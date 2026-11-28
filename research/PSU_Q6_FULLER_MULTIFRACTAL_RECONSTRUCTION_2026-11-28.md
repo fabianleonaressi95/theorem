@@ -508,3 +508,27 @@ The new multifractal reconstruction is a distinct 8-by-8 vector-fibre realizatio
 
 
 **CI confirmation:** workflow run 176 completed with conclusion success on the updated PR merge commit. It executed the new NumPy-only multifractal audit with the --spectrum option, together with the existing cubical, Cartan/SE(3), SU(2), Spin(6), Anti-Twin, graph-Dirac and T161 checks. All workflow steps passed. This validates the reproducibility scripts and finite algebraic identities; it does not upgrade the explicitly open continuum/Lorentzian claims to theorems.
+
+
+## 17. Lorentzian spin-connection closure: T169
+
+The next finite obstruction was addressed by T169. It combines the T163 \(4\times6\) Lorentzian cut-project frame, the T146 spatial \(SU(2)\) link lift (with the T129 bit relabelling), and the \(SL(2,\mathbb C)\) boost representation from T165. The boost rapidity for each of the six Q6 axes is fixed by the internal-time/spatial tilt of that projected edge:
+\[
+\chi_j=\operatorname{artanh}\!\left(\frac{(\Pi_4)_{0j}}{\|(\Pi_4)_{1:4,j}\|}\right).
+\]
+The combined link \(A_{gh}=B_jU_{gh}\) is in \(SL(2,\mathbb C)\); reverse links are exact inverses. The induced vector links lie in \(SO^+(1,3)\).
+
+The coframe is the T163 affine edge difference \(X_4(h)-X_4(g)\). Face curvature and the developed coframe closure defect are separately defined and gauge covariant. The six path orderings on each of the 160 Q6 3-cubes give the discrete cubical Bianchi identity.
+
+The audit verifies:
+- \(SL(2,\mathbb C)\) determinant residual below \(7\times10^{-16}\);
+- Lorentz metric residual below \(3\times10^{-15}\);
+- all 240 faces have nonzero curvature and torsion;
+- all 160 cubical Bianchi residuals below \(1.3\times10^{-11}\);
+- face holonomy and torsion gauge covariance below \(3.4\times10^{-13}\).
+
+The code is in scripts/audit_q6_lorentzian_sl2c_cartan.py, its unit tests in tests/test_q6_lorentzian_sl2c_cartan.py, and its theorem record is T169.
+
+**Integrated CI run 191 passed** on the branch after the NumPy-only import fix. It executed both the new multifractal audit and the T169 Lorentzian SL(2,C) tests and audit, in addition to the pre-existing Q6 cubical, Cartan, Spin(3), Spin(6), Anti-Twin and T161 checks.
+
+T169 closes the finite Lorentzian link-assignment problem on the branched complex. It does not resolve T166: the raw 4-skeleton still has non-manifold vertex links. It also does not derive a gravitational action, solve the axial \(U(1)\) anomaly gate in T148, close the continuum Dirac gap, or prove Mosco/Sakharov convergence.
