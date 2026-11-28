@@ -1,6 +1,6 @@
 # T166 — Q6 vertex-link obstruction to a direct PL 4-manifold assembly
 
-**Status:** exact combinatorial obstruction for the unmodified Q6 4-skeleton. This does not rule out a different, fully specified resolution; it proves that the 160 local three-branch replacements and their edge-level spin signs are not, by themselves, a global PL-manifold construction.
+**Status:** exact local PL vertex-link obstruction for the unmodified Q6 4-skeleton. T170 adds an independent global obstruction: its top homology is Z^11, so no connected compact 4-manifold can preserve its homotopy type. A topology-changing resolution remains possible.
 
 ## 1. Complex being audited
 
@@ -66,7 +66,7 @@ Neither fact changes the vertex-link calculation unless the construction also sp
 
 ## 5. Required next construction
 
-A valid global resolution must give, explicitly:
+A valid global resolution must change the raw 4-skeleton's homotopy type to remove its eleven independent top-dimensional homology classes, and must give explicitly:
 
 1. a new cell/triangulated complex (K') and a subdivision map on each of the 60 original 4-cells;
 2. compatible induced subdivisions on every shared 3-, 2-, 1- and 0-cell;
@@ -80,7 +80,7 @@ The link audit must be rerun on (K'); the old link (mathbb Z^5) is a baseline ob
 
 - **PROVED EXACTLY:** the raw 4-skeleton has 60 four-cells and 160 triple 3-faces; every cube-vertex link is the 3-skeleton of (Delta^5) with (H_3\cong\mathbb Z^5).
 - **PROVED EXACTLY:** the raw complex is not a PL 4-manifold at its vertices.
-- **NOT REFUTED:** existence of a different global PL resolution after additional compatible cell modifications.
+- **NOT REFUTED:** existence of a topology-changing global PL resolution after additional compatible cell modifications; T170 proves it cannot preserve the raw 4-skeleton homotopy type.
 - **OPEN:** explicit global (K'), its vertex-link certificates, global spin structure, Lorentzian Cartan fields and convergence.
 
 This theorem deliberately separates the exact obstruction from the still-open construction.
