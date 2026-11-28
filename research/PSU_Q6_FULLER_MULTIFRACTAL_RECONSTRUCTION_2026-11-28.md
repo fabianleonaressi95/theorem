@@ -472,3 +472,36 @@ All 240 faces have nonzero curvature and nonzero torsion for this explicit ansat
 | Spin lift / Dirac operator / Mosco convergence | **Open:** requires the preceding geometric and analytic structures |
 
 The symbolic multifractal layer, Hilbert realization, exact dimension formula, Fuller isotropy, and Q6-level Cartan observables are now explicit. The remaining items are not algebraic gaps in this finite graph: they require construction of a genuine four-dimensional spacetime complex and a compatible continuum limit.
+
+
+## 16. Integration with the repository's existing Q6 audits
+
+A repository audit found that several adjacent pieces were already implemented in the same branch. They are separate realizations and are not to be silently identified with the new \(p_b=\Gamma(t+Ab)\) reconstruction.
+
+The existing CI run 171 on this PR completed successfully for the following pre-existing tests and audits:
+
+1. **Oriented cubical complex.** The full Q6 cubical 6-cube has cell counts
+   \[
+   (C_0,\ldots,C_6)=(64,192,240,160,60,12,1),
+   \]
+   satisfies \(\partial_1\partial_2=0\) and \(\partial_2\partial_3=0\) exactly, and has Euler characteristic \(1\). The full cubical complex is contractible. The graph cycle rank \(129\) is a property of the 1-skeleton, not the Betti number of the filled 6-cube. The exact chain audit reports \(\operatorname{rank}B_1=63,\operatorname{rank}B_2=129,\operatorname{rank}B_3=111\); the closed 2-cochain dimension is \(129\) and the harmonic 2-cochain dimension is \(0\).
+
+2. **Spatial Cartan and affine Bianchi.** The archived RGS seed has a gauge-covariant \(SO(3)\) edge connection and developed face-coframe closure observable on all 240 squares. Its affine \(SE(3)\) packaging has exact reverse links. The 160 elementary 3-cubes satisfy the cubical Bianchi consistency identity with maximum rotation residual \(1.75\times10^{-14}\) and translation residual \(2.62\times10^{-14}\); full \(SE(3)\) gauge covariance is at approximately \(10^{-14}\). This is a finite spatial groupoid identity, not a Lorentzian field equation or continuum Cartan limit.
+
+3. **Golden Q6 and spin lifts.** The T129 golden \(3+3\) projection is reproduced from the centred Q6 cube with physical/internal projection residuals \(1.14\times10^{-16}\) and \(3.72\times10^{-16}\). It has 64 distinct projected states, 32 antipodal pairs, and radial shell populations \(12,20,20,12\). The existing edgewise spin lift is \(\operatorname{Spin}(3)=SU(2)\), not \(\operatorname{Spin}^{+}(1,3)\).
+
+4. **Euclidean Clifford/Spin(6).** The existing \(\mathrm{Cl}(6)\) module has complex Dirac dimension \(8\), Weyl dimensions \(4+4\), exact Clifford anticommutator and chirality identities, and a unitary \(\operatorname{Spin}(6)\) plane lift. It does not select a physical time direction or give a Lorentzian spin representation.
+
+5. **Graph Dirac obstruction.** The bare Q6 Clifford graph operator is anti-Hermitian and chiral, but
+   \[
+   D_{Q6}^2=-\frac32I_{512},\qquad
+   \operatorname{spec}(iD_{Q6})=
+   \{-\sqrt{3/2},+\sqrt{3/2}\},
+   \]
+   with multiplicity \(256\) for each sign. The minimum absolute eigenvalue is \(1.22474487139\). This is a rigorous finite obstruction to treating the identity-link operator as a massless Dirac discretization. The gauge-covariant Anti-Twin sheet exchange does not remove this gap.
+
+6. **T161 zonotope.** The golden internal projection is the exact Minkowski sum of six segments. The 20 generator triples are numerically independent (minimum absolute determinant \(0.02078134689\)); the resulting rhombic triacontahedron has \(32\) vertices, \(60\) edges and \(30\) rhombic facets. This is not an IVM/FCC isomorphism and does not establish a Lorentzian continuum limit.
+
+These results strengthen the finite Q6 geometry and spatial Cartan layers. They also sharpen the remaining boundary: the repository currently has exact cubical topology, spatial \(SO(3)/SE(3)\) Cartan transport, \(\operatorname{Spin}(3)\), and Euclidean \(\operatorname{Spin}(6)\), but not a derived \(\operatorname{Spin}^{+}(1,3)\) tetrad geometry or a gapless continuum Dirac operator.
+
+The new multifractal reconstruction is a distinct 8-by-8 vector-fibre realization of the same abstract 64-state Q6 graph. It must not be conflated with the T129 golden cut-and-project coordinates or the archived RGS coframe seed. A future bridge must provide an explicit map and state which structures it preserves.
