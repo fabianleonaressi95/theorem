@@ -89,7 +89,7 @@ def spectral_radius(matrix: np.ndarray) -> float:
 def tau_of_q(q: float, edges, probabilities) -> float:
     def equation(tau):
         return spectral_radius(transfer_matrix(q, tau, edges, probabilities)) - 1.0
-    lo, hi = -20.0, 20.0
+    lo, hi = -100.0, 100.0
     flo, fhi = equation(lo), equation(hi)
     if flo * fhi > 0:
         raise RuntimeError(f"Could not bracket tau({q}); endpoint values {flo}, {fhi}")
@@ -106,16 +106,14 @@ def main():
     x = full_states(p)
     edges = build_edges(p)
 
-    # Exact combinatorial counts for Q_6 = Q_3 □ Q_3.
     assert len(x) == 64
     assert len({tuple(np.round(row, 12)) for row in x}) == 64
-    assert len(edges) == 64 * 6 // 2 * 2  # 384 directed arcs = 192 undirected edges
+    assert len(edges) == 384  # 192 undirected Q6 edges, both orientations
     undirected_edges = len(edges) // 2
     assert undirected_edges == 192
     assert math.comb(6, 2) * 2**4 == 240
     assert undirected_edges - 64 + 1 == 129
 
-    # Covariance over all 64 signed states.
     covariance = x.T @ x / 64.0
     np.testing.assert_allclose(covariance, 1.25 * np.eye(3), atol=1e-12)
     np.testing.assert_allclose(covariance / 5.0, 0.25 * np.eye(3), atol=1e-12)
