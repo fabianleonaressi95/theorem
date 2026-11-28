@@ -12,9 +12,14 @@ from itertools import combinations, permutations, product
 import math
 import numpy as np
 
-from scripts.audit_q6_ivm_psu_spinor import (
-    q6_vectors, q6_edges, shortest_spin_lift, spinor_matrix
-)
+try:
+    from scripts.audit_q6_ivm_psu_spinor import (
+        q6_vectors, q6_edges, shortest_spin_lift, spinor_matrix
+    )
+except ModuleNotFoundError:
+    from audit_q6_ivm_psu_spinor import (
+        q6_vectors, q6_edges, shortest_spin_lift, spinor_matrix
+    )
 
 ETA = np.diag([1.0, -1.0, -1.0, -1.0])
 I2 = np.eye(2, dtype=complex)
