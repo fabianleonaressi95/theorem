@@ -110,7 +110,7 @@ def connection(edge, lookup):
     e = lookup[edge]
     L, axis = e[2], e[5]
     r = L/PARENT_DIAMETER
-    return expm(KAPPA*math.log(r)*cross_matrix(M[axis]))
+    return expm(KAPPA*math.log(r)*e[6]*cross_matrix(M[axis]))
 
 
 def coframe(edge, lookup):
