@@ -1,6 +1,6 @@
 # T165 — Quaternionic rotations and biquaternionic Lorentzian spin lift
 
-**Status:** exact finite-dimensional representation theorem; global lattice connection and field equations remain OPEN.
+**Status:** exact finite-dimensional representation theorem; T169 now supplies an explicit finite global SL(2,C) edge assignment on the T163 branched Q6 4-complex. A manifold spin structure, variational field equations and continuum limit remain OPEN.
 
 ## 1. Hermitian quaternion/Pauli representation of Minkowski vectors
 
