@@ -12,7 +12,6 @@ from itertools import combinations, permutations, product
 import math
 import numpy as np
 
-from audits.q6_lorentzian_4d_cut_project import q6_lorentzian_cut_project_frame
 from scripts.audit_q6_ivm_psu_spinor import (
     q6_vectors, q6_edges, shortest_spin_lift, spinor_matrix
 )
@@ -27,6 +26,31 @@ SIGMA = (
 )
 MASK = 53
 KAPPA_BOOST = 1.0
+
+
+
+def q6_lorentzian_cut_project_frame():
+    """NumPy-only reproduction of T163's selected 4x6 Lorentzian frame."""
+    phi = (1.0 + math.sqrt(5.0)) / 2.0
+    phi_star = (1.0 - math.sqrt(5.0)) / 2.0
+    def A(p):
+        return np.asarray([
+            [0.0, 0.0, 1.0, -1.0, p, p],
+            [1.0, -1.0, p, p, 0.0, 0.0],
+            [p, p, 0.0, 0.0, 1.0, -1.0],
+        ], dtype=float)
+    physical = A(phi) / math.sqrt(2.0 * (2.0 + phi))
+    internal = A(phi_star) / math.sqrt(2.0 * (2.0 + phi_star))
+    coeff = np.asarray([1.0, 1.0, 2.0])
+    time_row = coeff @ internal / np.linalg.norm(coeff)
+    frame = np.vstack((time_row, physical))
+    minors = [abs(float(np.linalg.det(frame[:, axes])))
+              for axes in combinations(range(6), 4)]
+    if np.linalg.norm(frame @ frame.T - np.eye(4)) > 1e-10:
+        raise AssertionError("T163 Lorentzian frame is not row-orthonormal")
+    if min(minors) <= 1e-10:
+        raise AssertionError("T163 selected time row has a degenerate 4x4 minor")
+    return frame, min(minors)
 
 
 def boost_spin(n: np.ndarray, rapidity: float) -> np.ndarray:
