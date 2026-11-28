@@ -1,6 +1,6 @@
 # T163 — Explicit 6D-to-Lorentzian-4D Q6 cut-and-project complex
 
-**Status:** exact finite-dimensional frame construction and combinatorial incidence audit; affine gradient patch numerically verified by an independent calculation. The resulting object is a **branched Lorentzian 4-complex, not a 4-manifold**. Its role as a continuum spacetime remains OPEN.
+**Status:** exact finite-dimensional frame construction and combinatorial incidence audit; affine gradient patch numerically verified. T169 now supplies a global finite SL(2,C) Cartan link assignment on this carrier. The result remains a **branched Lorentzian 4-complex, not a 4-manifold**; its role as a continuum spacetime remains OPEN.
 
 ## 1. Golden 6D frame
 
@@ -114,6 +114,8 @@ For a declared non-affine parity field (f_v=(-1)^{|v|_1}(1+v/64)), the maximum d
 This construction supplies a concrete 4D affine cell carrier on which one can now place:
 - vertex coframes (e^a{}_mu) and independent edge transports (L_{vw}in SO^+(1,3));
 - discrete torsion and curvature using the already established Cartan edge/face transport conventions;
+
+**T169 now supplies these two finite ingredients:** the T163 affine edge coframe and explicit inverse-edge-consistent SL(2,C) links, with all 240 face torsions/curvatures and 160 cubical Bianchi identities audited. The remaining items below are unchanged.
 - a cellwise Palatini–Cartan action with contributions from all incident branches;
 - a Dirac-type operator and its heat trace only after a spin lift and consistent treatment of the branched links are specified.
 
