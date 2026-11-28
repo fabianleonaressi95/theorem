@@ -532,3 +532,26 @@ The code is in scripts/audit_q6_lorentzian_sl2c_cartan.py, its unit tests in tes
 **Integrated CI run 191 passed** on the branch after the NumPy-only import fix. It executed both the new multifractal audit and the T169 Lorentzian SL(2,C) tests and audit, in addition to the pre-existing Q6 cubical, Cartan, Spin(3), Spin(6), Anti-Twin and T161 checks.
 
 T169 closes the finite Lorentzian link-assignment problem on the branched complex. It does not resolve T166: the raw 4-skeleton still has non-manifold vertex links. It also does not derive a gravitational action, solve the axial \(U(1)\) anomaly gate in T148, close the continuum Dirac gap, or prove Mosco/Sakharov convergence.
+
+
+## 18. T170: a global homological no-go for preserving the raw Q6 4-skeleton
+
+The vertex-link obstruction in T166 is not the only obstruction. T170 computes the integral homology of the truncated cubical 4-skeleton \(K=I^6_{(4)}\) using exact rational boundary ranks:
+\[
+(C_0,\ldots,C_4)=(64,192,240,160,60),\qquad
+(\operatorname{rank}\partial_1,\ldots,\operatorname{rank}\partial_5)
+=(63,129,111,49,11).
+\]
+Since the 5-cells are omitted from \(K\),
+\[
+\boxed{H_4(K;\mathbb Z)\cong\mathbb Z^{11}},
+\qquad
+(H_0,\ldots,H_4)=(\mathbb Z,0,0,0,\mathbb Z^{11}).
+\]
+A connected compact 4-manifold has top integral homology rank at most one: zero with boundary, and either zero or one when closed. Therefore **no connected compact PL 4-manifold can be homotopy equivalent to the unmodified Q6 cubical 4-skeleton**.
+
+This sharpens the design constraint for T164. A successful manifold resolution cannot merely repair the vertex links while preserving the full 4-skeleton homotopy type: it must change the 4D topology and remove/identify the eleven independent top-dimensional homology classes. T167's handlebody avoids the obstruction precisely because it retains only the Q6 square 2-skeleton as a spine; it does not retain the 160 triple 3-faces and 60 four-cells.
+
+T170 is recorded in theorems/T170-q6-4skeleton-homological-manifold-obstruction.md and reproduced by scripts/audit_q6_q6_4skeleton_homology_t170.py. Integrated CI run 200 passed, including the exact rational homology test, the multifractal audit, the Lorentzian SL(2,C) Cartan audit and the existing Q6 checks.
+
+The remaining PL task is now sharply specified: either construct a topology-changing resolution with certified vertex links, or extend the T167 square-spine manifold by new higher-cell attaching maps. Preserving the raw 60/160 cubical 4-skeleton homotopy type is ruled out.
