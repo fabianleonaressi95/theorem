@@ -2,8 +2,8 @@
 
 **Date:** 2026-11-28  
 **Status:** explicit finite-level reconstruction + symbolic graph-directed multifractal candidate  
-**Target:** \`fabianleonaressi95/theorem\`, branch \`rgs-q6-antitwin-spacetime-bridge\`  
-**Reproducibility:** \`scripts/psu_q6_fuller_multifractal.py\`
+**Target:** `fabianleonaressi95/theorem`, branch `rgs-q6-antitwin-spacetime-bridge`  
+**Reproducibility:** `scripts/psu_q6_fuller_multifractal.py`
 
 ## 1. Scope and provenance
 
@@ -277,10 +277,10 @@ A discrete torsion observable must be defined using the coframe/edge displacemen
 
 From the repository root:
 
-\`\`\`bash
+```bash
 python scripts/psu_q6_fuller_multifractal.py
 python scripts/psu_q6_fuller_multifractal.py --spectrum
-\`\`\`
+```
 
 The script asserts the 64 distinct states, 192 undirected Q6 edges, 240 square faces, graph cycle rank 129, both covariance normalizations, the 3+10 split of the 13 edge lengths, and stochastic row sums. It computes the pressure-root table with NumPy/SciPy.
 
