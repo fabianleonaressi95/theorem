@@ -223,7 +223,7 @@ def main():
     curv,tors=cartan_face_audit(edges)
     assert len(curv)==len(tors)==240
     assert np.min(curv)>1e-8
-    assert np.max(tors)>0
+    assert np.min(tors)>1e-8
 
     print(f"phi={PHI:.15f}")
     print(f"parent_diameter={PARENT_DIAMETER:.12f}")
