@@ -285,3 +285,190 @@ python scripts/psu_q6_fuller_multifractal.py --spectrum
 The script asserts the 64 distinct states, 192 undirected Q6 edges, 240 square faces, graph cycle rank 129, both covariance normalizations, the 3+10 split of the 13 edge lengths, and stochastic row sums. It computes the pressure-root table with NumPy/SciPy.
 
 No theorem number is assigned in this note: it is a research construction and computational audit, not a proved theorem.
+
+
+---
+
+## 11. Resolved symbolic geometry: canonical ultrametric and Hilbert embedding
+
+The symbolic path construction can be completed without pretending that the 64 vertices are a Euclidean fractal. Let \(\Sigma\) be the compact space of infinite directed paths, with the six outgoing choices at each state. For a path \(\omega=(e_1,e_2,\ldots)\), put
+\[
+R_0(\omega)=1,\qquad R_n(\omega)=\prod_{k=1}^n r_{e_k}.
+\]
+If two paths have the same initial vertex and share exactly their first \(n\) edges, define
+\[
+d_\Sigma(\omega,\eta)=R_n.
+\]
+If their initial vertices differ, set \(d_\Sigma(\omega,\eta)=1\). This is an ultrametric: the common-prefix length of any two of three paths is at least the minimum of the other two common-prefix lengths, and the scale \(R_n\) decreases along every extension. Since
+\[
+r_{\max}=\frac{3.535534}{4}<1,
+\]
+the cylinder diameters tend uniformly to zero. Finite branching therefore makes \((\Sigma,d_\Sigma)\) compact.
+
+There is also an explicit isometric embedding into a separable infinite-dimensional Hilbert space. Let \(\mathcal W\) be the countable set of nonempty finite admissible paths and \(\{u_w:w\in\mathcal W\}\) its orthonormal basis in \(\ell^2(\mathcal W)\). For \(\omega\in\Sigma\), write \(\omega|k\) for its length-\(k\) prefix and define
+\[
+\boxed{
+F(\omega)=\sum_{k\ge1}
+\sqrt{\frac{R_{k-1}(\omega)^2-R_k(\omega)^2}{2}}\,
+u_{\omega|k}.
+}
+\]
+The series converges because its squared coefficients telescope:
+\[
+\|F(\omega)\|^2
+=\frac12\sum_{k\ge1}(R_{k-1}^2-R_k^2)=\frac12.
+\]
+If two paths share exactly \(n\) edges, their Hilbert coordinates agree through level \(n\) and are orthogonal thereafter. Hence
+\[
+\|F(\omega)-F(\eta)\|^2
+=\sum_{k>n}(R_{k-1}^2-R_k^2)=R_n^2
+=d_\Sigma(\omega,\eta)^2.
+\]
+Thus \(F\) is an exact isometric embedding. The symbolic PSU carrier is therefore a genuine compact metric fractal in \(\ell^2\), not merely a formal list of paths. This does **not** assert an isometric or bi-Lipschitz embedding in physical \(\mathbb R^3\) or Lorentzian \(\mathbb R^{3,1}\).
+
+## 12. Dimension theorem and scale calibration
+
+For the stationary Markov chain, the transition kernel is reversible because the edge conductances are symmetric. Its stationary distribution is explicitly
+\[
+\pi_v=\frac{C_v}{\sum_u C_u},\qquad
+C_v=\sum_{e\in\operatorname{Out}(v)}L_e^{-1}.
+\]
+Define the entropy rate and scale Lyapunov exponent
+\[
+h=-\sum_v\pi_v\sum_wP_{vw}\log P_{vw},
+\qquad
+\chi=-\sum_v\pi_v\sum_wP_{vw}\log r_{vw}.
+\]
+The finite-state irreducible Markov shift is ergodic (period two prevents mixing but not ergodicity). By the ergodic theorem, for \(\mu\)-almost every path,
+\[
+-\frac1n\log\mu([\omega|n])\to h,\qquad
+-\frac1n\log\operatorname{diam}[\omega|n]\to\chi.
+\]
+Balls in the ultrametric are cylinders up to the finite set of adjacent scale thresholds, so the measure is exact-dimensional and
+\[
+\boxed{\dim_H\mu=\dim_{\rm loc}\mu=\frac h\chi.}
+\]
+For the default \(L_*=4\), the numerical audit gives
+\[
+h=1.589065043095,\quad
+\chi=1.514758440464,\quad
+D_1=1.049055084062.
+\]
+The support dimension is the pressure root
+\[
+\dim_H\Sigma=D_0=-\tau(0)=5.144288764450.
+\]
+The pressure function is analytic: the Q6 transition matrix is irreducible, its Perron root is simple even though the graph is periodic, and
+\[
+\partial_\tau\log\rho(M(q,\tau))
+=\mathbb E_{q,\tau}[-\log r_e]>0.
+\]
+The implicit-function theorem therefore gives a unique analytic root \(\tau(q)\). The numerical parametric spectrum is obtained from
+\[
+\alpha(q)=\tau'(q),\qquad f(\alpha(q))=q\alpha(q)-\tau(q).
+\]
+Representative values from centered finite differences (\(\varepsilon=10^{-4}\)) are:
+
+| \(q\) | \(\tau(q)\) | \(\alpha(q)\) | \(f(\alpha(q))\) |
+|---:|---:|---:|---:|
+| -1 | -23.969042 | 23.969041 | 0.000001 |
+| 0 | -5.144289 | 12.436841 | 5.144289 |
+| 0.5 | -0.854727 | 2.985054 | 2.347254 |
+| 1 | 0 | 1.049055 | 1.049055 |
+| 1.5 | 0.376095 | 0.519219 | 0.402733 |
+| 2 | 0.592198 | 0.380516 | 0.168834 |
+| 3 | 0.937961 | 0.327219 | 0.043696 |
+
+This is the multifractal spectrum of the **symbolic ultrametric Markov measure**. Its interpretation as a Euclidean PSU spectrum still depends on the geometry of a physical coding map.
+
+The default \(L_*=4\) gives \(D_0>4\), so this particular metric cannot be bi-Lipschitz embedded in four-dimensional Euclidean spacetime. This is not a contradiction in the Hilbert-space model; it is a constraint on any proposed physical embedding. The scale can be calibrated, rather than silently ignoring the obstruction. Solving
+\[
+\rho\!\left(\big[(L_{vw}/L_*)^D\big]_{vw}\right)=1
+\]
+gives:
+- \(D_0=3:\quad L_*=4.666541028241\);
+- \(D_0=4:\quad L_*=4.247157782298\).
+
+These are calibration values, not predictions: the physical PSU parent diameter must eventually be fixed independently. The script now supports the options --calibrate-dimension 3 and --calibrate-dimension 4.
+
+## 13. Fuller isotropy: separate transport probability from geometric frame weight
+
+There are six outgoing directions at each Q6 vertex, assigned one-to-one to the six cuboctahedral axes \(m_a\). The Markov conductance remains
+\[
+c_e=L_e^{-1},
+\]
+because it determines the nonuniform transition probabilities. It is generally anisotropic when used directly as a frame weight; the maximum relative Frobenius defect from its scalar part over the 64 vertices is \(0.470859300621\).
+
+The geometric frame weight is instead the dimensionless conductance-length product
+\[
+\widehat c_e:=c_eL_e=1.
+\]
+Consequently, at every vertex,
+\[
+G_v^{\rm Fuller}
+=\sum_{e\in\operatorname{Out}(v)}
+\widehat c_e\,m_{\sigma(e)}m_{\sigma(e)}^T
+=\sum_{a=1}^6m_am_a^T
+=\boxed{2I_3}.
+\]
+This resolves local Fuller isotropy exactly while preserving the nonuniform Markov measure. The two weights have different roles and must not be conflated: \(c_e\) controls path probabilities; \(\widehat c_e\) controls the isotropic directional frame.
+
+## 14. Explicit gauge-covariant discrete curvature and torsion on all Q6 squares
+
+The previous ansatz is now fixed with an orientation convention. Let \(\epsilon_e=\pm1\) change sign under edge reversal, let \(a(e)\in\{1,\ldots,6\}\) be the assigned Fuller axis, and set
+\[
+\Omega_e=\exp\!\left(\kappa\epsilon_e\log(r_e)[m_{a(e)}]_\times\right),
+\qquad
+\delta_e=\epsilon_eL_e\,m_{a(e)},\qquad \kappa=1.
+\]
+Then \(\Omega_{\bar e}=\Omega_e^{-1}\) and \(\delta_{\bar e}\) has the reversed orientation.
+
+For an oriented square \(v\to v_i\to v_{ij}\) and \(v\to v_j\to v_{ij}\), define path transports
+\[
+P_{ij}=\Omega_{v_i v_{ij}}\Omega_{v v_i},\qquad
+P_{ji}=\Omega_{v_j v_{ij}}\Omega_{v v_j},
+\]
+and based holonomy
+\[
+H_{ij}=P_{ji}^{-1}P_{ij}\in SO(3).
+\]
+The discrete curvature is \(H_{ij}-I\). Define the coframe closure defect, expressed in the frame at \(v\), by
+\[
+\boxed{
+\mathcal T_{ij}(v)=
+\delta_{v v_i}+\Omega_{v v_i}^{-1}\delta_{v_i v_{ij}}
+-\delta_{v v_j}-\Omega_{v v_j}^{-1}\delta_{v_j v_{ij}}.
+}
+\]
+Under a local frame change \(g_v\in SO(3)\),
+\[
+\Omega_{vw}\mapsto g_w\Omega_{vw}g_v^{-1},\qquad
+\delta_{vw}\mapsto g_v\delta_{vw},
+\]
+so \(H_{ij}\mapsto g_vH_{ij}g_v^{-1}\) and
+\(\mathcal T_{ij}(v)\mapsto g_v\mathcal T_{ij}(v)\). Thus curvature and torsion are distinct, gauge-covariant observables on the Q6 square complex.
+
+The updated script evaluates each of the 240 square faces once. At \(L_*=4,\kappa=1\), it gives:
+- curvature norm: minimum \(0.042936842960\), mean \(1.271928002236\), maximum \(2.755806990523\);
+- torsion norm: minimum \(1.189719022194\), mean \(3.074842036111\), maximum \(5.202814451965\).
+
+All 240 faces have nonzero curvature and nonzero torsion for this explicit ansatz. These are verified discrete observables, not yet continuum spacetime curvature/torsion.
+
+## 15. What is now closed and what remains genuinely open
+
+| Problem | Result |
+|---|---|
+| Infinite symbolic PSU geometry | **Closed:** compact ultrametric path space |
+| Explicit Euclidean realization | **Closed in \(\ell^2\):** exact isometric embedding |
+| Markov measure and exact information dimension | **Closed:** \(D_1=h/\chi\) |
+| Symbolic support dimension | **Closed:** pressure root \(D_0=-\tau(0)\) |
+| Multifractal pressure spectrum | **Numerically resolved** on the reported \(q\)-grid; analytic pressure root established |
+| Fuller local isotropy | **Closed:** \(G_v^{\rm Fuller}=2I_3\) at all 64 vertices |
+| Independent discrete connection | **Closed as an \(SO(3)\) edge connection** with inverse on reversed edges |
+| Discrete curvature and torsion | **Closed on the 240 Q6 square faces** with gauge-covariant definitions and numerical audit |
+| Physical embedding in \(\mathbb R^3\) or \(\mathbb R^{3,1}\) | **Open:** requires a dimension-compatible coding and overlap/compatibility analysis; default \(L_*=4\) is too high-dimensional for a bi-Lipschitz 4D embedding |
+| 4D Lorentzian cell complex and vertex links | **Open:** Q6's square complex is not a 4-manifold |
+| Lorentzian coframe, independent spin connection, and action variation | **Open:** requires a 4D oriented cell complex and a nondegenerate tetrad |
+| Spin lift / Dirac operator / Mosco convergence | **Open:** requires the preceding geometric and analytic structures |
+
+The symbolic multifractal layer, Hilbert realization, exact dimension formula, Fuller isotropy, and Q6-level Cartan observables are now explicit. The remaining items are not algebraic gaps in this finite graph: they require construction of a genuine four-dimensional spacetime complex and a compatible continuum limit.
