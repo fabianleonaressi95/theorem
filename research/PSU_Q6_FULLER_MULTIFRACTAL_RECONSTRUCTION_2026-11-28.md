@@ -505,3 +505,6 @@ The existing CI run 171 on this PR completed successfully for the following pre-
 These results strengthen the finite Q6 geometry and spatial Cartan layers. They also sharpen the remaining boundary: the repository currently has exact cubical topology, spatial \(SO(3)/SE(3)\) Cartan transport, \(\operatorname{Spin}(3)\), and Euclidean \(\operatorname{Spin}(6)\), but not a derived \(\operatorname{Spin}^{+}(1,3)\) tetrad geometry or a gapless continuum Dirac operator.
 
 The new multifractal reconstruction is a distinct 8-by-8 vector-fibre realization of the same abstract 64-state Q6 graph. It must not be conflated with the T129 golden cut-and-project coordinates or the archived RGS coframe seed. A future bridge must provide an explicit map and state which structures it preserves.
+
+
+**CI confirmation:** workflow run 176 completed with conclusion success on the updated PR merge commit. It executed the new NumPy-only multifractal audit with the --spectrum option, together with the existing cubical, Cartan/SE(3), SU(2), Spin(6), Anti-Twin, graph-Dirac and T161 checks. All workflow steps passed. This validates the reproducibility scripts and finite algebraic identities; it does not upgrade the explicitly open continuum/Lorentzian claims to theorems.
