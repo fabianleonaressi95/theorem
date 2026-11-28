@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PSU-Q6-Fuller symbolic multifractal and discrete Cartan audit.
 
-Dependencies: numpy, scipy.
+Dependency: numpy only.
 Run:
   python scripts/psu_q6_fuller_multifractal.py
   python scripts/psu_q6_fuller_multifractal.py --spectrum
@@ -11,8 +11,6 @@ from __future__ import annotations
 import argparse
 import math
 import numpy as np
-from scipy.linalg import eigvals, expm
-from scipy.optimize import brentq
 
 PHI = (1.0 + math.sqrt(5.0)) / 2.0
 A = np.array([
@@ -90,12 +88,20 @@ def transfer_matrix(q, tau, edges, probabilities):
 
 
 def rho(matrix):
-    return float(np.max(np.abs(eigvals(matrix))))
+    return float(np.max(np.abs(np.linalg.eigvals(matrix))))
 
 
 def tau_of_q(q, edges, probabilities):
     f = lambda tau: rho(transfer_matrix(q,tau,edges,probabilities))-1.0
-    return float(brentq(f,-100.0,100.0,xtol=1e-12))
+    lo, hi = -100.0, 100.0
+    flo, fhi = f(lo), f(hi)
+    if not (flo < 0.0 < fhi):
+        raise RuntimeError(f"pressure root not bracketed for q={q}: {flo}, {fhi}")
+    for _ in range(100):
+        mid = 0.5*(lo+hi)
+        if f(mid) > 0.0: hi = mid
+        else: lo = mid
+    return 0.5*(lo+hi)
 
 
 def cross_matrix(a):
@@ -110,7 +116,9 @@ def connection(edge, lookup):
     e = lookup[edge]
     L, axis = e[2], e[5]
     r = L/PARENT_DIAMETER
-    return expm(KAPPA*math.log(r)*e[6]*cross_matrix(M[axis]))
+    theta = KAPPA*math.log(r)*e[6]
+    K = cross_matrix(M[axis])
+    return np.eye(3) + math.sin(theta)*K + (1.0-math.cos(theta))*(K@K)
 
 
 def coframe(edge, lookup):
@@ -170,7 +178,14 @@ def main():
                 mat[e[0],e[1]] = (e[2]/scale)**target
             return rho(mat)-1.0
         lower = math.log(max(e[2] for e in edges)) + 1e-10
-        PARENT_DIAMETER = math.exp(brentq(calibration, lower, math.log(100.0)))
+        lo, hi = lower, math.log(100.0)
+        if not (calibration(lo) > 0.0 > calibration(hi)):
+            raise RuntimeError("ambient-dimension calibration root is not bracketed")
+        for _ in range(100):
+            mid = 0.5*(lo+hi)
+            if calibration(mid) > 0.0: lo = mid
+            else: hi = mid
+        PARENT_DIAMETER = math.exp(0.5*(lo+hi))
     probs, C = transition_probabilities(edges)
 
     assert len(x)==64 and len({tuple(np.round(z,12)) for z in x})==64
