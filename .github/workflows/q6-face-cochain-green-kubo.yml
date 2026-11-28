@@ -15,6 +15,9 @@ on:
       - "scripts/audit_q6_clifford_graph_dirac.py"
       - "scripts/audit_q6_golden_zonotope_t161.py"
       - "scripts/psu_q6_fuller_multifractal.py"
+      - "scripts/audit_q6_lorentzian_sl2c_cartan.py"
+      - "tests/test_q6_lorentzian_sl2c_cartan.py"
+      - "theorems/T169-q6-lorentzian-sl2c-cartan-links.md"
       - "research/PSU_Q6_FULLER_MULTIFRACTAL_RECONSTRUCTION_2026-11-28.md"
       - "theorems/T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift.md"
       - "research/Q6_GOLDEN_ZONOTOPE_IVM_LORENTZIAN_SPIN_SYNTHESIS_2026-11-27.md"
@@ -43,6 +46,9 @@ on:
       - "scripts/audit_q6_spin6_clifford.py"
       - "scripts/audit_q6_clifford_graph_dirac.py"
       - "scripts/psu_q6_fuller_multifractal.py"
+      - "scripts/audit_q6_lorentzian_sl2c_cartan.py"
+      - "tests/test_q6_lorentzian_sl2c_cartan.py"
+      - "theorems/T169-q6-lorentzian-sl2c-cartan-links.md"
       - "research/PSU_Q6_FULLER_MULTIFRACTAL_RECONSTRUCTION_2026-11-28.md"
       - "tests/test_q6_ivm_psu_spinor.py"
       - "tests/test_q6_spin6_clifford.py"
@@ -110,3 +116,7 @@ jobs:
         run: python -m unittest discover -s tests -p "test_q6_golden_zonotope_t161.py" -v
       - name: Audit T161 golden 6D frame and rhombic triacontahedron window
         run: python scripts/audit_q6_golden_zonotope_t161.py
+      - name: Test Lorentzian SL2C Cartan links on branched Q6 4-complex
+        run: python -m unittest discover -s tests -p "test_q6_lorentzian_sl2c_cartan.py" -v
+      - name: Audit Lorentzian SL2C face torsion, curvature and cubical Bianchi
+        run: python scripts/audit_q6_lorentzian_sl2c_cartan.py
