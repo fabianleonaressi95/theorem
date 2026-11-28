@@ -153,11 +153,24 @@ def cartan_face_audit(edges):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--spectrum", action="store_true")
+    parser.add_argument("--calibrate-dimension", choices=("3", "4"),
+                        help="choose parent diameter so symbolic support dimension is 3 or 4")
     args = parser.parse_args()
 
+    global PARENT_DIAMETER
     p = base_vectors()
     x = full_states(p)
     edges = build_edges(p)
+    if args.calibrate_dimension:
+        target = int(args.calibrate_dimension)
+        def calibration(log_scale):
+            scale = math.exp(log_scale)
+            mat = np.zeros((64,64), dtype=float)
+            for e in edges:
+                mat[e[0],e[1]] = (e[2]/scale)**target
+            return rho(mat)-1.0
+        lower = math.log(max(e[2] for e in edges)) + 1e-10
+        PARENT_DIAMETER = math.exp(brentq(calibration, lower, math.log(100.0)))
     probs, C = transition_probabilities(edges)
 
     assert len(x)==64 and len({tuple(np.round(z,12)) for z in x})==64
@@ -213,6 +226,7 @@ def main():
     assert np.max(tors)>0
 
     print(f"phi={PHI:.15f}")
+    print(f"parent_diameter={PARENT_DIAMETER:.12f}")
     print("base vectors:")
     for b,z in enumerate(p): print(f" {b:03b}: "+" ".join(f"{u:.9f}" for u in z))
     print("base lengths:",base_lengths)
