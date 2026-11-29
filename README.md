@@ -788,3 +788,18 @@ The MQ programme records exact quantum-tetrahedron results (MQ-002/003) and a fi
 - [Discrete Cartan construction proposal](research/DISCRETE_CARTAN_Q6_PSU_ANTITWIN_CONSTRUCTION_PROPOSAL_2026-11-27.md) — defines Lorentz links, edge coframes, face holonomy, transported coframe closure, gauge covariance, Bianchi obligations, spin-lift gates and the separation of Riemann–Cartan, teleparallel and torsion-free branches. Status: proposal/open, not a proved physical bridge.
 
 The Cartan proposal now includes an exact affine Poincare boundary identity on a tetrahedral 3-cell, with its finite-complex audit in the companion implementation repository. The identity is not promoted to a continuum Bianchi theorem.
+
+## Ecosystem
+
+Part of the RGS–PSU–PRISM–Q6 research ecosystem:
+
+- [theorem](https://github.com/fabianleonaressi95/theorem) — theorem register, proofs and audits
+- [theroem](https://github.com/fabianleonaressi95/theroem) — mathematical library and manuscripts
+- [rgs-qlg-quaternion-bridge](https://github.com/fabianleonaressi95/rgs-qlg-quaternion-bridge) — geometric/algebraic core (Q6, PRISM)
+- [biverse](https://github.com/fabianleonaressi95/biverse) — PSU/Anti-Twin programme archive
+- [ASTRAQ](https://github.com/fabianleonaressi95/ASTRAQ) — scaling-law analysis framework and app
+- [astra-q-core](https://github.com/fabianleonaressi95/astra-q-core) — ASTRA-Q core modules
+- [kilaw](https://github.com/fabianleonaressi95/kilaw) — computational research notebooks
+- [naressi-zuliani-law-quantum-morphodynamics](https://github.com/fabianleonaressi95/naressi-zuliani-law-quantum-morphodynamics) — quantum morphodynamics demonstrations
+- [q-proof](https://github.com/fabianleonaressi95/q-proof) — Q-Proof simulations (Apache-2.0)
+- [cosmodex](https://github.com/fabianleonaressi95/cosmodex) / [cosmodex-pwa](https://github.com/fabianleonaressi95/cosmodex-pwa) — applications
