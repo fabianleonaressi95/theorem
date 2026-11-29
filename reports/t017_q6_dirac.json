@@ -1,0 +1,154 @@
+{
+  "definition": "Q6_n = (Z/2^(n+1))^6, torus periodico; n=0 e' (Z/2)^6 con archi raddoppiati (ipercubo Q6 come grafo semplice)",
+  "status_legend": [
+    "PROVED",
+    "VERIFIED_NUMERICALLY",
+    "CANDIDATE",
+    "HYPOTHESIS",
+    "OPEN"
+  ],
+  "q6_level0_kernel_dims": {
+    "naive": 512,
+    "wilson": 8,
+    "overlap": 8,
+    "staggered": 64,
+    "slac": 512
+  },
+  "naive_kernel_dim_real_space": {
+    "d2_N2": 8,
+    "d2_N4": 8,
+    "d2_N6": 8,
+    "d2_N8": 8,
+    "d4_N2": 64,
+    "d4_N4": 64
+  },
+  "naive_symbol_zero_points_d6": {
+    "2": 64,
+    "4": 64,
+    "8": 64,
+    "16": 64
+  },
+  "corner_charges_sum": {
+    "2": 0,
+    "4": 0,
+    "6": 0
+  },
+  "kernel_dims_d4_N4": {
+    "naive": 64,
+    "wilson": 4,
+    "overlap": 4,
+    "staggered": 16
+  },
+  "kernel_dims_d2_N4_slac_even": 8,
+  "kernel_dims_d2_N5_slac_odd": 2,
+  "overlap_GW_residual_max": 2.930737149100498e-15,
+  "overlap_circle_deviation_max": 2.1094237467877974e-15,
+  "domain_wall_p0_smallest_sv": {
+    "4": [
+      0.04739379387153703,
+      0.04739379387153727,
+      0.8000978467980633
+    ],
+    "8": [
+      0.002929944603795736,
+      0.0029299446037960144,
+      0.5872115325467504
+    ],
+    "12": [
+      0.00018310556424687506,
+      0.00018310556424718844,
+      0.5384946328805145
+    ],
+    "16": [
+      1.144409182803537e-05,
+      1.1444091828245116e-05,
+      0.5212799054157088
+    ]
+  },
+  "domain_wall_corner_min_sv_Ls16": 1.5260951413104222,
+  "overlap_d2_kernel_log_slope": -0.861610645484844,
+  "slac_x_times_absK_range": [
+    0.9224547093695136,
+    0.9991966804850722
+  ],
+  "physical_branch_error": {
+    "naive": [
+      0.8857658763167322,
+      0.22662827397758178,
+      0.05698573926255435,
+      0.014267047574879399,
+      0.003568051300327113
+    ],
+    "wilson": [
+      4.769267157555214,
+      2.4463748198023776,
+      1.2310616939579997,
+      0.6165200867471934,
+      0.3083838536334067
+    ],
+    "overlap": [
+      5.159779092647611,
+      2.528920220131011,
+      1.2425575828670936,
+      0.6179940934790097,
+      0.3085692612092635
+    ],
+    "slac": [
+      0.0,
+      0.0,
+      7.105427357601002e-15,
+      7.105427357601002e-15,
+      3.375077994860476e-14
+    ]
+  },
+  "nn_hypothesis_matrix": {
+    "naive": {
+      "finite_range": true,
+      "exact_chiral_Gamma": true,
+      "single_species": false,
+      "continuous_symbol": true,
+      "evades_NN": false,
+      "note": "64 doublers in d=6, bilancio chirale 0"
+    },
+    "wilson": {
+      "finite_range": true,
+      "exact_chiral_Gamma": false,
+      "single_species": true,
+      "continuous_symbol": true,
+      "evades_NN": "n/a (ipotesi chirale violata)",
+      "note": "unico zero, massa 2r|eta|/a ai doublers"
+    },
+    "staggered": {
+      "finite_range": true,
+      "exact_chiral_Gamma": "solo U(1)_epsilon",
+      "single_species": false,
+      "continuous_symbol": true,
+      "evades_NN": "n/a",
+      "note": "2^(d/2)=8 gusti in d=6"
+    },
+    "overlap": {
+      "finite_range": false,
+      "exact_chiral_Gamma": "no: relazione GW",
+      "single_species": true,
+      "continuous_symbol": true,
+      "evades_NN": "n/a (chiralita' modificata, non ultralocale)",
+      "note": "localita' esponenziale verificata solo in d=2 libero"
+    },
+    "domain_wall": {
+      "finite_range": true,
+      "exact_chiral_Gamma": "approssimata, e^{-cLs}",
+      "single_species": true,
+      "continuous_symbol": true,
+      "evades_NN": "n/a (5a dimensione, Ls finito)",
+      "note": "modi chirali ai bordi: 8 sv ~ e^{-c Ls} a p=0"
+    },
+    "slac": {
+      "finite_range": false,
+      "exact_chiral_Gamma": true,
+      "single_species": "solo N dispari; N pari: 2^d zeri (Nyquist)",
+      "continuous_symbol": false,
+      "evades_NN": "n/a (ipotesi di continuita'/localita' violata)",
+      "note": "kernel ~1/x"
+    }
+  }
+}
