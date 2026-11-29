@@ -6,11 +6,25 @@ It brings together source literature, manuscript records, reproducible computati
 
 > **Scientific-status policy.** A symbolic proof, a numerical verification, a model-dependent conclusion, and a research hypothesis are different kinds of evidence. This repository labels them separately and does not treat computational agreement as a substitute for proof or physical validation.
 
+## Repository status at a glance (reorganized 2026-11-26)
+
+- **Purpose:** canonical home for theorem-level mathematics of the RGS–PSU–PRISM–Q6 programme — statements, proofs, audits, dependency graphs. Experimental software, datasets and application code live in companion repositories (see `docs/project/`).
+- **Theorem register:** every card under `theorems/` is inventoried in **[docs/THEOREM_MASTER_REGISTER.md](docs/THEOREM_MASTER_REGISTER.md)** / **[.csv](docs/THEOREM_MASTER_REGISTER.csv)** — one row per card, with epistemic status, proof type, verification scripts/tests, dependencies and limits. Regenerate with `python3 scripts/build_theorem_register.py`; validate with `python3 scripts/check_theorem_register.py`.
+- **Cards:** the live 27-November-2026 `main` tree contains **284 Markdown records** under `theorems/` (including `theorems/spectral/`). The status distribution in the checked-in master register is an older snapshot and must be regenerated with `python3 scripts/build_theorem_register.py` before quoting current status totals. Preserve full filename stems because legacy display IDs are reused.
+- **Known numbering issue:** some legacy card prefixes are reused by multiple files, including T154 and T155. The register preserves display IDs but now adds a unique `record_key` (the full filename stem) alongside the file path; graph node IDs use the same slug-based distinction. Renumbering theorem titles remains an author decision.
+- **Reproduce checks:** `python3 -m pytest tests/` (unit tests), `python3 scripts/check_theorem_register.py` (register consistency), plus per-workflow audit scripts under `scripts/` and `audits/`.
+- **Declared limits:** no card is EXPERIMENTALLY VALIDATED; numerical audits are not proofs; quarantined/unverified material is preserved under `archive/` rather than deleted.
+
 ## Research scope
-- [T143 follow-up — antipodal connection and holonomy audit](audits/T143-antipodal-connection-holonomy.md) — reconstructs the minimal SO(3) connection from the archived embedding, checks antipodal link/plaquette equivariance, and tests whether the Spin(3) holonomies admit a common invariant complex line. Direct replay of archived U_SU2 remains open.
-- [T143 follow-up — antipodal connection and holonomy audit](audits/T143-antipodal-connection-holonomy.md) — separates the exact conditional connection theorem from reconstructed-embedding results; see the original-archive certificate below for direct archived-link and all-240-plaquette replay.
+- [Q6–C60 restriction to V4](docs/Q6_C60_V4_EQUIVARIANCE.md) — verified 64D representation equivalence with an explicit orthogonal intertwiner (maximum residual 6.63e-15); all four V4 actions preserve Q6 adjacency. Only R_geo_tangent, not K0/P_G/T_transport, is V4-covariant on the archived 188D space. [Machine-readable audit](audits/Q6_C60_V4_equivariance.json).
+- [Q6–C60 V4 face-locality and exact-locality test](docs/Q6_C60_V4_LOCALITY.md) — a seeded search over O(16)^4 reduces nonadjacent energy to 1.7915% while preserving V4 intertwining (6.23e-15); 620 nonadjacent blocks remain above 1e-2, so exact locality is not found and remains open. [Exact-locality report](audits/Q6_C60_V4_exact_locality.json).
+- [Q6–C60 V4 face-locality and commutant optimization](docs/Q6_C60_V4_LOCALITY.md) — initial intertwiner has 76.73% nonadjacent energy; numerical optimization over O(16)^4 reduces this to 2.10% while preserving V4 intertwining (6.18e-15), but exact locality remains open. [Optimization report](audits/Q6_C60_V4_locality_optimization.json).
+- [Consolidated Q6–C60 equivariance audit (2026-11-26)](docs/Q6_C60_EQUIVARIANCE_CONSOLIDATED_2026-11-26.md) — consolidates the existing O_h/T_h character and 188D tangent-action audits. The actual 32-face C60 tangent representation is not equivalent to the tested Q6 64-state representation; spectral comparison is not authorized.
+- [T143 follow-up — antipodal connection and holonomy audit](audits/T143-antipodal-connection-holonomy.md) — reconstructs the minimal SO(3) connection from the archived embedding, checks antipodal link/plaquette equivariance, and tests whether the Spin(3) holonomies admit a common invariant complex line. It separates the exact conditional connection theorem from reconstructed-embedding results; the original-archive certificate covers direct archived-link and all-240-plaquette replay. Direct replay of archived U_SU2 remains open.
 
 The main research strands include:
+
+- [RGS coframe and spin-connection follow-up (2026-11-27)](docs/RGS_COFRAME_SPIN_CONNECTION_RECOVERED_IMPLEMENTATIONS_2026-11-27.md) — maps the deterministic 64-site vierbein reconstruction, static 3+1 lift, analytic Ellis coframe jet and local torsion-free Levi-Civita kernel found in the companion repository. Keeps derivatives of the 64 site coframes, continuum-to-Q6 holonomy identification, SU(2) reduction and TEGR inertial connection explicitly OPEN.\n\n- [RGS–Ellis radial reparametrization audit (2026-11-27)](audits/RGS_ELLIS_RADIAL_REPARAMETRIZATION_2026-11-27.md) — proves the unique global minimum of the stated areal-radius profile and the exact monotone reparametrization to the Ellis radial form, while explicitly classifying the wormhole identification as conditional on a separately chosen spatial metric. It does not claim that the original RGS ansatz derives the Ellis metric, lapse, Einstein source, or a valid global raccordo.
 
 - **RGS–PSU–PRISM:** discrete geometric structures, variable-space limits, Dirichlet forms, Hodge operators, and candidate continuum descriptions.
 - **Q6 and QLG:** the 64-state six-bit configuration space, its graph and cell structures, discrete Dirac constructions, and the question of how quaternionic or two-component fibres can be related to Lorentzian spinors.
@@ -27,24 +41,71 @@ The tree below summarizes the principal areas. The live repository may contain a
 
 ```text
 theorem/
-├── .github/workflows/       # Continuous-integration workflows
-├── archive/                 # Quarantined source files retained for provenance
-├── audits/                  # Reproducible mathematical/computational audits
-├── bibliography/             # Source literature and formula audits
-├── data/                    # Machine-readable data and audit outputs
-├── docs/                    # User and research documentation
-├── models/                  # Explicit mathematical and phenomenological models
-├── open-problems/           # Validation matrices and unresolved questions
-├── projects/                # Research-strand index
+├── .github/workflows/       # Continuous-integration workflows (80)
+├── theorems/                # 284 Markdown result records in the 27-Nov-2026 tree snapshot (+ spectral/)
+├── foundations/             # Established definitions, laws, results
+├── conjectures/             # Unproved hypotheses (reserved; see register)
+├── proofs/                  # Standalone formal proofs/certificates (reserved)
+├── verification/            # Symbolic/numerical verification suites
 ├── scripts/                 # Executable research and verification scripts
-├── tests/                   # Automated tests
-└── theorems/                # Numbered theorem statements and proof records
+├── tests/                   # Automated tests (pytest)
+├── src/                     # Reusable library modules (dec-se3, RGS, Q6)
+├── data/                    # Source datasets (incl. Hysteresis_datasets.xlsx)
+├── artifacts/               # Generated results and binary arrays (K0/P_G/Z_*/npz)
+├── audits/                  # Reproducible mathematical/computional audits + K0 JSON reports
+├── docs/                    # User and research documentation (+ project/ registry)
+├── research/                # Dossiers and in-progress research
+├── models/                  # Explicit mathematical and phenomenological models
+├── experiments/             # Computational experiments
+├── reports/                 # Generated report collections
+├── manuscripts/             # Manuscript records
+├── monographs/              # Book-length syntheses
+├── bibliography/            # Source literature, PDFs, formula audits
+├── applications/            # Application-specific records
+├── collaborations/          # External collaboration records
+├── documents/               # Formal documents (e.g. Document A1)
+├── evidence/                # Evidence bundles
+├── projects/                # Research-strand index (e.g. de Rham benchmark)
+├── herasymov_audit/         # Herasymov-related audit material
+├── morfodinamica-quantistica/ # Quantum morphodynamics material
+├── open-problems/           # Validation matrices and unresolved questions
+├── results/                 # Machine-readable JSON/NPZ results
+├── library-inventory/       # Library/source inventory
+├── archive/                 # Historical/superseded material (dec_se3_legacy, zips, orphans)
+├── conftest.py              # pytest configuration
+├── pyproject.toml           # Package metadata (dec-se3)
+└── requirements-audit.txt   # Pinned audit dependencies
 ```
 
-### Main indexes
+### Programme-wide integration
+
+- **[T161 programme-wide integration map](docs/T161_PROGRAMME_WIDE_INTEGRATION_MAP_2026-11-27.md)** — connects the 27-chapter monograph, the theorem corpus and the companion 51-step formal suite to the Q6–golden cut-and-project–rhombic triacontahedron–IVM–Lorentzian spin geometric spine. Programme membership and topic links are explicitly distinguished from proof dependencies; all theorem IDs and epistemic statuses are preserved.
+
+## Main indexes
+- **[In2Infinity technical contact brief](collaborations/in2infinity/01-initial-technical-contact-brief-2026-11-26.md)** — prepares the independently reconstructed five-solid coordinate/radius results, the unresolved multi-face IN convention, targeted questions for Colin Power and Dr Heike Bielek, and a carefully separated optional (S^3/2I) / Stergios Pellis discussion.
+- **[T155-RC→SC — Rhombic cuboctahedron to snub cube](theorems/T155-rhombic-cuboctahedron-snub-cube-transition.md)** — proves exact V/E/F and face-size compatibility of the reported twelve-square split; treats the 22.5° hinge motion, vertex correspondence and chirality as open. [incidence-count test](tests/test_t155_rhombic_cuboctahedron_snub_cube.py).
+- **[Sangaku Geometry — circle-construction classification](research/sangaku_geometry/README.md)** — independent workstream classifying marked circle configurations by incidence/tangency structure, Euclidean symmetry and normalized coordinate/distance fields. Includes the proved quadratic-tower theorem for intersection constructions, exact Vesica Piscis and pentagon records, a clearly conditional tangency model, SymPy checks and a source-verification protocol.
+- **[In2Infinity technical contact brief](collaborations/in2infinity/01-initial-technical-contact-brief-2026-11-26.md)** — prepares the independently reconstructed five-solid coordinate/radius results, the unresolved multi-face IN convention, targeted questions for Colin Power and Dr Heike Bielek, and a carefully separated optional (S^3/2I) / Stergios Pellis discussion.
+- **[T154 — In2Infinity Extended Jitterbug source and geometry audit](theorems/T154-in2infinity-extended-jitterbug-audit.md)** — records the source's five-solid sequence, IN/MID/OUT sphere model, truncation and 81-element radius claims; proves the explicit cuboctahedron decomposition and its polar rhombic-dodecahedron coordinates; keeps the five-solid interpolation and physical claims open. [source review and validation protocol](audits/in2infinity/T154-source-review-2026-11-26.md).
+- **[T156 — Rhombicuboctahedron-to-snub-cube incidence correspondence](theorems/T156-rhombicuboctahedron-snub-cube-incidence.md)** — identifies the 12 lateral squares in the cupola/prism decomposition and exhaustively checks all 4096 diagonal assignments; exactly the two alternating patterns reproduce the snub-cube vertex-face incidence structure. The 22.5° rigid motion and chirality map remain open. [audit](scripts/audit_t156_jitterbug_incidence.py) · [test](tests/test_t156_jitterbug_incidence.py).
+- **[T157 — Vertex-fixed metric obstruction for the Jitterbug split](theorems/T157-vertex-fixed-metric-obstruction-jitterbug.md)** — proves that splitting a unit square with fixed vertices creates a diagonal of length √2, hence right-isosceles rather than equilateral triangles; this rules out a static metric identification with the regular snub cube, but not a moving-panel mechanism. [test](tests/test_t157_vertex_fixed_metric_obstruction.py).
+- **[T158 — Standard snub-cube twist angle versus 22.5° claim](theorems/T158-standard-snub-cube-twist-angle.md)** — evaluates the standard Tribonacci snub twist as 16.4675604004° and compares it with the source-reported 22.5°; same-angle equivalence is not established, so the source's axis and reference frame must be specified. [test](tests/test_t158_snub_twist_angle.py).
+- **[T154-I2I — In2Infinity Extended Jitterbug source and geometry audit](theorems/T154-in2infinity-extended-jitterbug-audit.md)** — records the source's five-solid sequence, IN/MID/OUT sphere model, truncation and 81-element radius claims; proves the explicit cuboctahedron decomposition and its polar rhombic-dodecahedron coordinates; keeps the five-solid interpolation and physical claims open. [source review and validation protocol](audits/in2infinity/T154-source-review-2026-11-26.md).
+- **[T156 — Rhombicuboctahedron-to-snub-cube incidence correspondence](theorems/T156-rhombicuboctahedron-snub-cube-incidence.md)** — identifies the 12 lateral squares in the cupola/prism decomposition and exhaustively checks all 4096 diagonal assignments; exactly the two alternating patterns reproduce the snub-cube vertex-face incidence structure. The 22.5° rigid motion and chirality map remain open. [audit](scripts/audit_t156_jitterbug_incidence.py) · [test](tests/test_t156_jitterbug_incidence.py).
+- **[T159 — Vertex-fixed metric obstruction for the Jitterbug split](theorems/T159-vertex-fixed-metric-obstruction-jitterbug.md)** — proves that splitting a unit square with fixed vertices creates a diagonal of length √2, hence right-isosceles rather than equilateral triangles; this rules out a static metric identification with the regular snub cube, but not a moving-panel mechanism. [test](tests/test_t159_vertex_fixed_metric_obstruction.py).
+- **[T160 — Standard snub-cube twist angle versus 22.5° claim](theorems/T160-standard-snub-cube-twist-angle.md)** — evaluates the standard Tribonacci snub twist as 16.4675604004° and compares it with the source-reported 22.5°; same-angle equivalence is not established, so the source's axis and reference frame must be specified. [test](tests/test_t160_snub_twist_angle.py).
+- [Vesica–Moiré TM_z Maxwell polarization audit](docs/VESICA_MOIRE_TMZ_MAXWELL_AUDIT.md) — a 2-D TM_z polarization-reduced Maxwell generalized eigenproblem with an explicitly assumed positive dielectric modulation, PEC boundary conditions, an exact uniform-grid spectral control, focused tests and a small CI workflow. This is not a full 3-D solver and does not derive optical frequencies from Vesica geometry. [solver](audits/vesica_moire_tmz_maxwell.py) · [tests](tests/test_vesica_moire_tmz_maxwell.py) · [workflow](.github/workflows/vesica-moire-tmz.yml).
+- [Vesica Piscis–Moiré–RGS research note](docs/VESICA_MOIRE_RGS_RESEARCH.md) — exact \(\sqrt3\) Vesica geometry, radial-grating phase difference and local fringe-spacing derivation; includes a reproducible scalar graph-Laplacian audit and a carefully delimited open programme for compatible discrete Maxwell. The scalar model is not a Maxwell solver and makes no optical-spectrum prediction. [audit script](audits/vesica_moire_2d.py) · [tests](tests/test_vesica_moire_2d.py).
 - [Vesica–square–barycentre–dodecahedron–Q6 bridge](research/VESICA_SQUARE_BARYCENTRE_DODECAHEDRON_Q6_BRIDGE_2026-11-24.md) — exact inscribed-square, triangle-centroid and barycentric-gradient construction; isolates the missing dodecahedral-to-Q6 operator lift needed to derive the existing interpolation polynomial geometrically.
 
-- **[T146 — Dodecahedral dual-face barycentres lifted into Q6](theorems/T146-dodecahedral-dual-q6-barycentre-spectral-audit.md)** — exact 20-vertex/30-edge polar-dual incidence, antipodal-equivariant T141 face-barycentre lift, Q6-pulled-back and polar-metric Laplacians; records the failed ((0,4,6)) intertwining test rather than fitting weights. [script](scripts/audit_t146_dodecahedron_q6_dual_barycentre.py) · [tests](tests/test_t146_dodecahedron_q6_dual_barycentre.py) · [workflow](https://github.com/fabianleonaressi95/theorem/actions/runs/45452516147).
+- **[T155-DG — Dodecahedral Gauss-map Levi-Civita connection and covariant Hodge operator](theorems/T155-dodecahedral-gauss-map-levi-civita-hodge.md)** — constructs the 12-face SO(2) connection by minimal rotations of the primal icosahedral face normals; verifies antipodal frame covariance, each triangle's holonomy/area identity and the 4π Gauss–Bonnet total; the spectrum is regression-tested against both recorded controls. It assembles a geometric finite-volume Hodge operator. Its spectrum remains distinct from Q6 (0,4,6); extension to the full 32–90–60 Whitney complex and derivation of f remain open. [script](scripts/audit_t155_dodecahedral_levi_civita_hodge.py) · [tests](tests/test_t155_dodecahedral_levi_civita_hodge.py) · [workflow](.github/workflows/t155-levi-civita-hodge.yml).
+- **[T157 — Full 32–90–60 link-covariant Whitney model with curvature defect](theorems/T157-full-covariant-whitney-curvature.md)** — extends the T155 Gauss-map connection to all 32 centroid-fan nodes and 90 edges; constructs link-transported Whitney masses and a curvature-aware (D_0^A,D_1^A) sequence. The exact curvature identity `D_1^A D_0^A u=(1-H_{ijk})U_{ji}u_j` is audited on all 60 triangles; holonomies sum to (4\pi), gauge/antipodal covariance and positive masses pass. This is intentionally not a flat cochain complex; continuum connection, refinement convergence and the Q6/RGS map remain open. [script](scripts/audit_t157_full_covariant_whitney_curvature.py) · [tests](tests/test_t157_full_covariant_whitney_curvature.py) · [workflow](.github/workflows/t157-covariant-whitney.yml).
+- **[T158 — Interior pullback Levi-Civita connection and path-transported Whitney masses](theorems/T158-interior-pullback-covariant-whitney.md)** — specifies the piecewise-smooth normal map inside every 32–90–60 triangle, pulls back the unit-sphere Levi-Civita connection, and integrates path-transported Whitney masses. Order-8/order-12 quadrature agrees at about 10⁻¹⁴; T155 edge links, curvature defect, gauge covariance, positive masses and Hodge spectra pass. the covariant Whitney commuting-defect estimate, mesh-refinement convergence, a curved-FEEC error theorem and the Q6/RGS map remain open. [script](scripts/audit_t158_interior_covariant_whitney.py) · [tests](tests/test_t158_interior_covariant_whitney.py) · [workflow](.github/workflows/t158-interior-covariant-whitney.yml).
+- **[T159 — Curved dodecahedral FEEC mesh-refinement audit](theorems/T159-curved-feec-mesh-refinement.md)** — refines the fixed T158 parent normal map through factors 1–4 (32–90–60 to 482–1,440–960); antipodal covariance, curvature identity, Gauss-map holonomy and order-8/order-12 quadrature checks pass. The lowest covariant Hodge-0 triplet stabilizes numerically, but the covariant Whitney consistency defect, spectral convergence, Q6 intertwiner and derivation of f remain open. [script](scripts/audit_t159_curved_feec_refinement.py) · [tests](tests/test_t159_curved_feec_refinement.py) · [workflow](.github/workflows/t159-curved-feec-refinement.yml).
+- **[T156 — Vesica–Möbius elastic torsion and Farey half-threshold](theorems/T156-vesica-mobius-elastic-farey-half.md)** — separates the three half-thresholds, records the exact projective conjugacy, and adds a candidate Vesica aspect ratio plus a finite-width Möbius BVP. AUTO-07p continuation is the primary solver; SciPy collocation is retained as a diagnostic. Source endpoint-sign discrepancy is explicitly flagged. [algebra audit](scripts/audit_t156_vesica_mobius_farey.py) · [SciPy diagnostic](scripts/solve_t156_mobius_elastic_bvp.py) · [AUTO equations](scripts/t156_auto/mobius.f90) · [AUTO constants](scripts/t156_auto/c.mobius) · [tests](tests/test_t156_vesica_mobius_farey.py) · [BVP tests](tests/test_t156_mobius_elastic_bvp.py) · [workflow](.github/workflows/t156-mobius-elastic-bvp.yml).
+- **[T149 — Supergolden dodecahedral Whitney–Hodge construction](theorems/T149-supergolden-dodecahedral-whitney-hodge.md)** — executes the 32–90–60 centroid-fan FEEC assembly at the supergolden parameter and the regular φ control; verifies incidence, antipodal mass invariance, positive Whitney masses, parity spectra and scalar Schur condensation. The canonical Q6 intertwiner fails (residuals 5.7099 and 2.1937); T155 constructs the face-centred Levi-Civita connection and T157 extends it to a finite link-covariant Whitney model on all 32–90–60 cells. T158 now specifies a piecewise-smooth pullback connection inside each triangle; mesh-refinement convergence, a curved-FEEC error theorem, the Q6/RGS map and derivation of f remain open. [script](scripts/audit_t149_dodecahedron_feec_hodge.py) · [tests](tests/test_t149_dodecahedron_feec_hodge.py) · [workflow](.github/workflows/t149-feec-hodge.yml).\n- **[T146 — Dodecahedral dual-face barycentres lifted into Q6](theorems/T146-dodecahedral-dual-q6-barycentre-spectral-audit.md)** — exact 20-vertex/30-edge polar-dual incidence, antipodal-equivariant T141 face-barycentre lift, Q6-pulled-back and polar-metric Laplacians; records the failed ((0,4,6)) intertwining test rather than fitting weights. [script](scripts/audit_t146_dodecahedron_q6_dual_barycentre.py) · [tests](tests/test_t146_dodecahedron_q6_dual_barycentre.py) · [workflow](https://github.com/fabianleonaressi95/theorem/actions/runs/45452516147).
+- **[T147 — Golden tangential spectrum of the Fibonacci period-two trace orbit](theorems/T147-golden-tangential-spectrum-fibonacci-period-two.md)** — exact period-two branch, corrected monodromy, invariant limiting Fricke tangent plane, golden restricted spectrum \(\varphi^{\pm4}\), quadratic Fricke-level asymptotics, and convergence of regular tangential Floquet multipliers. Symbolic theorem; no numerical fitting.
+- **[T148 — Elliptic order-three tangential spectrum at the singular Fibonacci period-two endpoint](theorems/T148-elliptic-order-three-fibonacci-period-two-singularity.md)** — exact analysis of the other endpoint \(p_0=(0,0,0)\): invariant limiting tangent plane, order-three orthogonal restriction with eigenvalues \(e^{\pm2\pi i/3}\), and quadratic scaling \(I(p(x))+1\sim3x^2\). Symbolic theorem; no numerical fitting.
 - **[T145 — intrinsic ℤ₂ grading of the RGS carrier](theorems/T145-square-reflection-prism-biverse-rgs-carrier.md)** — verifies (S=2Z_S|_{\mathcal W}), rank-three parity projectors and the off-diagonal (Z_A) coupling; explicitly records that (K_0) mixes the grading sectors, so the grading does not explain its affine half-offset.
 
 - **[Factor 1/2, Liouville and literature dossier](theorems/FACTOR_HALF_ORIGINS_LIOUVILLE_LITERATURE_2026-11-24.md)** — integrates the established Liouville theorem, the D5 Bergman density, the Q6 Wilson marginal chain T003–T009, the PSU para-Kähler bridge, the RGS six-dimensional half-scale carrier, and the distinct algebraic, geometric, analytic and physical origins of 1/2. Separates proved results, numerical evidence and open identifications.
@@ -64,8 +125,9 @@ theorem/
 
 - **[TSMR-H — Half-balance principle](theorems/TSMR-H_half_balance_fractal_pentagon.md)** — proves the Bernoulli first-level overlap threshold at λ=1/2, the maximum-entropy probability p=1/2, and the pentagonal projector balance ||Pq||²=1/2; distinguishes the golden singular Bernoulli regime λ=φ⁻¹ from the uniform critical model and keeps the De Aquino coupling conditional. Reproducible audit: `audits/tsmr_h_half_balance.py`; tests: `tests/test_tsmr_h_half_balance.py`.
 
-- **[Unified theorem dependency graph](docs/UNIFIED_THEOREM_DEPENDENCY_GRAPH.md)** — all 239 theorem records and 14 companion catalogue entries are represented in a 292-node, 323-edge graph; see the machine-readable [edge registry](docs/UNIFIED_THEOREM_EDGES.json).
-- **[Unified two-repository theorem programme](docs/UNIFIED_TWO_REPOSITORY_THEOREM_PROGRAM.md)** — master architecture for the theorem inventory, proof-status schema, cross-repository dependencies, and the shared Pellis/Morandotti workstreams. The current revision inventories 239 theorem Markdown records in this repository; the companion RGS–QLG repository is linked by explicit typed arrows in the dependency graph.
+- **[Unified theorem dependency graph](docs/UNIFIED_THEOREM_DEPENDENCY_GRAPH.md)** — all 280 theorem records and 14 companion catalogue entries are represented in a 334-node, 370-edge graph; see the machine-readable [edge registry](docs/UNIFIED_THEOREM_EDGES.json).
+- **[Unified two-repository theorem programme](docs/UNIFIED_TWO_REPOSITORY_THEOREM_PROGRAM.md)** — master architecture for the theorem inventory, proof-status schema, cross-repository dependencies, and the shared Pellis/Morandotti workstreams. The current revision inventories 280 theorem Markdown records in this repository; the companion RGS–QLG repository is linked by explicit typed arrows in the dependency graph.
+- **[Unified two-repository theorem programme](docs/UNIFIED_TWO_REPOSITORY_THEOREM_PROGRAM.md)** — master architecture for the theorem inventory, proof-status schema, cross-repository dependencies, and the shared Pellis/Morandotti workstreams. The current revision inventories 280 theorem Markdown records in this repository; the companion RGS–QLG repository is linked by explicit typed arrows in the dependency graph.
 
 
 - **[Ricostruzione dalle fondamenta](monographs/00_FROM_FIRST_PRINCIPLES_LIGHT_CUBE_SPHERE_PHI_PSU_QAT.md)** — luce e unità di Planck, cubo-sfera, derivazione π→φ, icosaedro/quaternioni/2I, PSU–Anti-Twin, Q-ball, QAT e interfaccia Calabi–Yau. È il punto di partenza della ricostruzione; Q6 e PRISM vengono dopo.
@@ -537,7 +599,7 @@ The implementation integrates ordered edge transports for a smooth noncommuting 
 
 The two-core reconstruction has passed two successive GitHub Actions audits and both changes are merged:
 
-- [PR #161](https://github.com/fabianleonaressi95/theorem/pull/161) adds the interior-facet traction-jump decomposition into Frank/disclination, Burgers/dislocation, and the signed mixed cross term. It records the additivity residual and total/sector second-moment tensors in laboratory and longitudinal/transverse frames. See [MORANDOTTI_ANISOTROPY.md](MORANDOTTI_ANISOTROPY.md). The [PR audit run](https://github.com/fabianleonaressi95/theorem/actions/runs/43051485760) completed successfully.
+- [PR #161](https://github.com/fabianleonaressi95/theorem/pull/161) adds the interior-facet traction-jump decomposition into Frank/disclination, Burgers/dislocation, and the signed mixed cross term. It records the additivity residual and total/sector second-moment tensors in laboratory and longitudinal/transverse frames. See [MORANDOTTI_ANISOTROPY.md](docs/MORANDOTTI_ANISOTROPY.md). The [PR audit run](https://github.com/fabianleonaressi95/theorem/actions/runs/43051485760) completed successfully.
 - [PR #162](https://github.com/fabianleonaressi95/theorem/pull/162) adds a dedicated DOLFINx 0.11.0 refinement workflow at five mesh sizes, h = 0.08, 0.06, 0.045, 0.035, 0.027, retains the 13 algebraic reconstruction tests, and uploads the JSON report and per-level FE fields. The [five-level refinement run](https://github.com/fabianleonaressi95/theorem/actions/runs/43052448456) and [base two-core audit run](https://github.com/fabianleonaressi95/theorem/actions/runs/43052448351) both completed successfully.
 
 The five-level report records a nonzero signed Frank–Burgers traction cross term in the mixed-source case, with additivity residuals at roundoff level. The exact tensor composition identity, normalized axis-resolved anisotropy formula, and operator variation–residual sensitivity identity are formalized in [T091 — Frank–Burgers tensorial interaction and anisotropy composition law](theorems/T091-frank-burgers-tensorial-anisotropy-composition-law.md). These finite-dimensional identities are proved under their stated hypotheses; the continuum limit, constitutive interpretation and universal distance law remain open. The numerical evidence and limitations are documented in [the two-core audit](docs/rgs_defect_benchmark/MORANDOTTI_TWO_CORE_AUDIT.md).
@@ -661,6 +723,68 @@ These are finite mathematical/software checks. They do not establish physical ca
 
 ### T138 — Exact C6 two-sheet decomposition and the Spin(3) distinction
 
+### Fibonacci–Fricke periodic orbits and Q6 antipodal hexagrams — 25 November 2026
+
+- [Pellis / Golden Spheres Resonance — open-problems register](open-problems/PELLIS_GSR_OPEN_PROBLEMS.md) — 11 prioritized questions covering the Pellis coefficients, operator/state selection, golden scale, binary-icosahedral selection rules, two-sheet geometry, three-mode symmetry, and continuum limits; all unresolved gates remain explicitly open.
+- [Pellis correspondence — Fibonacci transfer, Fricke dynamics, and the Q6 antipodal orbit](docs/PELLIS_FIBONACCI_Q6_TWO_SHEET_BRIDGE.md): records the exact `SL(2)` Fibonacci trace recursion, the corrected orientation-reversing Jacobian determinant `det DT=-1`, the neck matching factor `2bd=0`, the D6/two-triangle and Q6 antipodal structures, and the remaining operator-intertwining requirements. It separates trace dynamics from the full matrix-entry data needed for Pellis resonances.
+
+- [T149 — Exact symmetric period-three and period-six Fibonacci–Fricke orbits](theorems/T149-symmetric-fibonacci-fricke-period-three-period-six-orbits.md): corrects the Jacobian determinant to `det DT=-1`, factors the symmetric `T^6`-fixed locus into branches A (period six), B (period two), and C (period six), records the A/C endpoint collisions at `p_0` and the period-three orbit, and proves the exact trace-cube identity linking the C period-six traces at `c=4` to the period-two traces. The classification is restricted to the reversor-symmetric locus; the singular period-three spectrum is ambient.
+- [T150 — D6-equivariant Fibonacci hexagonal orbit and Q6 antipodal two-sheet correspondence](theorems/T150-d6-fibonacci-hexagram-antipodal-two-sheet-correspondence.md): proves an explicit `D_6`-equivariant bijection between a reversor-symmetric Fibonacci period-six orbit and the six-state Q6 orbit of `000|111`, with `T^3=J` on that suborbit. It distinguishes the two alternating vertex triangles of the geometric Star of David from the consecutive lower/upper trigram blocks of an I Ching hexagram, and identifies the ambient order-three linearization at `p_0` with the real three-vertex `C_3` representation. Globally Q6 has 32 antipodal pairs. The full 64-state/Q6-operator and physical Pellis intertwiners remain open.
+
+**Connection to T147–T148:** T147 and T148 are the two distinct singular endpoint limits (p_1=(1,1,1)) and (p_0=(0,0,0)) of the same period-two branch. T149 adds other symmetric periodic families; T150 supplies the exact orbit-level D6/hexagram bridge. None of these finite dynamical results alone identifies the physical Pellis transfer operator.
+
 - [T138 — Exact two-sheet decomposition of the six-dimensional icosahedral matrix](theorems/T138-c6-exact-two-sheet-spin3-decomposition.md) proves over the integers that the displayed symmetric matrix satisfies \(C_6^2=5I_6\), establishes its \(3+3\) orthogonal eigenspace splitting, gives the graph parametrization of both sheets and records the induced \(\Lambda^2\) spectrum. It distinguishes a real Euclidean 3-space and its \(SO(3)\)/Spin(3) frame symmetry from an intrinsic quaternionic module.
 - Reproducibility: [exact integer audit](scripts/audit_t138_c6_two_sheet_spin3.py) and [regression tests](tests/test_t138_c6_two_sheet_spin3.py).
 - **Open gate:** no six-index \(2I^*\) generator action has yet been supplied or shown to commute with \(C_6\). The representation types of the sheets, a specific \(2I^*\) lift, and any physical/De Aquino interpretation remain open.
+
+
+- **T151 — Spectral expectation weights:** an exact lemma showing that a diagonal spectral expectation is a convex combination of eigenvalues and that a target value does not uniquely determine modal weights without an independent state-selection principle. This audits the expectation-value construction in the Golden Spheres Resonance preprint without ruling out a future variational derivation.
+
+
+### T152 — Binary McKay–ADE, Calabi–Yau orbifolds and crepant resolutions
+
+- **Graph reconciliation (27 November 2026):** the live inventory contains 280 theorem records, 14 companion catalogue entries, 334 graph nodes and 370 directed edges. MQ-T005 is indexed under RGS; both T154 records and both T155 records remain distinct by canonical filename stem. The Liouville half-factor literature dossier is excluded. The 60 direct typed crosswalks are unchanged; provisional topic arrows are not proof dependencies.
+
+- [T152 — Binary McKay–ADE correspondence, Calabi–Yau orbifolds and crepant resolutions](theorems/T152-mckay-ade-calabi-yau-crepant-resolutions.md) — integrates the \(2I\subset SU(2)\), \(\mathbb C^2/2I\), affine \(\widetilde E_8\) and minimal crepant resolution chain; distinguishes the surface theorem from the threefold \(G\)-Hilb/BKR derived equivalence and the special, non-general existence problem in dimensions \(n>3\). Cross-links T119, T121, T144, T146, A1 and T027 without duplicating their audits or claiming an unproved RGS/Q6 operator identification.
+
+
+### T153 — Pyramid bisection, polyhedral duality and the inter-sheet complex structure
+
+- [T153](theorems/T153-pyramid-cuboctahedron-rhombic-dodecahedron-j-complex-connection.md) formalizes the exact bisection of a square pyramid into two equal-volume tetrahedra, the cuboctahedron's tetrahedron/half-octahedron decomposition, cuboctahedron–rhombic-dodecahedron duality, Euler/angle-defect relations, and the distinction between soap-film form-finding and geometric torsion. It audits the supplied In2Infinity molecular/quantum/orbital claims without promoting them to established physics.
+- The central (J)-question is answered conditionally: (J) may be required to be parallel under a discrete connection, but this alone does not define torsion. A coframe, connection, discrete torsion operator and convergent refinement are still required. If the two sheets carry the inequivalent (A_5) modules (3) and (3'), ordinary (A_5)-equivariance of an inter-sheet exchange is obstructed by Schur's lemma; outer-automorphism covariance is a separate test.
+- [T153 source review](docs/T153-source-review-geometric-physics-claims.md) records access limitations and separates established geometry from unsupported physical extrapolations. No new numerical audit or continuum result is claimed.
+
+
+### Companion-repository crosswalk
+
+- [GEC-6 and RGS vierbein evidence crosswalk](research/COMPANION_RGS_GEC6_VIERBEIN_CROSSWALK_2026-11-27.md) — maps merged companion PRs #233–#235 to Q6/GEC-6, antipodal action and T154 without duplicating theorem statements.
+
+### T154-RGS — RGS spatial coframe and labelled constraint splitting
+
+- [T154-RGS](theorems/T154-rgs-spatial-coframe-constraint-splitting.md) proves the exact finite decomposition of the four constraint normals into three uniform Cartesian translations and one fixed-radius/radial normal, and the \(SO(3)\)-equivariant split \(\mathbb R^4=\mathbb R^3\oplus\mathbb R\) of the archived edge feature.
+- A13/A14 reports numerically verify the 188D tangent projector, the labelled 3+1 constraint-normal decomposition, common edge indexing, and the active \(SU(2)\to SO(3)\) lift. The fourth edge component is a radial scalar singlet, **not Lorentz time**.
+- The nonzero covariant face-torsion diagnostic is finite-graph evidence only. The raw edge coframe is used for the integrated cochain; the normalized edge feature is not. No continuum tetrad, Levi-Civita connection, teleparallel GR, or \(K_0\)-factorization theorem is claimed.
+
+
+### Cymatics and wave morphogenesis
+
+- [Cymatics / wave-morphogenesis research programme](projects/CYMATICS_WAVE_MORPHOGENESIS.md) — defines C01–C06, the scientific-status policy, the RGS/PRISM integration gates, and the separate helicon/plasma work packages.
+- [Monograph chapter: Cymatics and wave morphogenesis](docs/CYMATICS_WAVE_MORPHOGENESIS_CHAPTER.md) — distinguishes mechanical Chladni patterns from electromagnetic helicon modes and specifies the falsifiable validation protocol.
+- [CYM-T001 — Courant nodal-domain bound](theorems/CYM-T001-courant-nodal-domain-bound.md) is a classical theorem used as a scalar-mode constraint. [CYM-T002](open-problems/CYM-T002-spectral-morphology-stability.md) and [CYM-T003](open-problems/CYM-T003-rgs-prism-mode-compatibility.md) remain open; no new RGS morphogenesis theorem is claimed.
+- [C01–C04 numerical controls](scripts/cymatics_wave_benchmarks.py) and [regression tests](tests/test_cymatics_wave_benchmarks.py) cover a simply supported square Kirchhoff–Love plate, square-mode degeneracy, controlled symmetry breaking, and the exact Q6 hypercube graph spectrum. These controls are not experimental Chladni data or a plasma simulation.
+
+## Morfodinamica Quantistica — quantum geometry
+
+- [MQ research index](morfodinamica-quantistica/README.md) — MQ-002 proves the dimension-two four-valent spin-1/2 SU(2) intertwiner space; MQ-003 proves invariance under one-link gluing and distinguishes area matching from shape matching. Includes explicit flux matrices, NumPy audit, regression tests, and an explicit open gate for the RGS–QLG identification.
+
+
+## Morfodinamica Quantistica
+
+The MQ programme records exact quantum-tetrahedron results (MQ-002/003) and a finite RGS-carrier classical-flux construction (MQ-005), with explicit limits on Q6 incidence and spin quantization. See [morfodinamica-quantistica/README.md](morfodinamica-quantistica/README.md).
+
+
+## Discrete Cartan construction proposal
+
+- [Discrete Cartan construction proposal](research/DISCRETE_CARTAN_Q6_PSU_ANTITWIN_CONSTRUCTION_PROPOSAL_2026-11-27.md) — defines Lorentz links, edge coframes, face holonomy, transported coframe closure, gauge covariance, Bianchi obligations, spin-lift gates and the separation of Riemann–Cartan, teleparallel and torsion-free branches. Status: proposal/open, not a proved physical bridge.
+
+The Cartan proposal now includes an exact affine Poincare boundary identity on a tetrahedral 3-cell, with its finite-complex audit in the companion implementation repository. The identity is not promoted to a continuum Bianchi theorem.

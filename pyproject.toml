@@ -6,7 +6,13 @@ build-backend = "setuptools.build_meta"
 name = "dec-se3"
 version = "0.1.0"
 requires-python = ">=3.10"
-dependencies = ["numpy"]
+dependencies = ["numpy", "scipy"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["models*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
