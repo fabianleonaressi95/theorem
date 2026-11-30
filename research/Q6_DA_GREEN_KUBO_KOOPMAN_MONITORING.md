@@ -120,3 +120,11 @@ Do not compress these into a normative scalar until weights are calibrated on he
 - This document: scientific contract and falsification plan.
 
 No cryptographic key material is consumed. No block is accepted or rejected by these scores. The implementation is a research scaffold; no operational detection performance is claimed.
+
+
+## 9. Source provenance for the De Aquino map
+
+- F. De Aquino, *Mathematical Foundations of the Relativistic Theory of Quantum Gravity*, arXiv:physics/0212033 (2002; later revisions): https://arxiv.org/abs/physics/0212033. The displayed momentum-dependent gravitational/inertial-mass relation appears as Eq. (41) in the author's manuscript.
+- F. De Aquino, *Quantum Controller of Gravity* (2016 manuscript): https://frandeaquino.pro.br/Quantum%20Device.pdf, which restates the dimensionless ratio and defines Delta-p as the change in kinetic momentum.
+
+These are primary-source records for what De Aquino proposed, not independent experimental validation or a consensus result in gravitational physics.
