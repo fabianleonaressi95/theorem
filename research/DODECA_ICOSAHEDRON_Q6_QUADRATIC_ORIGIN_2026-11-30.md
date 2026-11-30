@@ -1109,7 +1109,7 @@ CI passed on run [46506837334](https://github.com/fabianleonaressi95/theorem/act
 It does not derive \(\Delta^2 f=1/120\), which remains **OPEN**.
 
 
-## 3.19 Nonzero antipodal transport with a local all-axis Q6 rule
+## 3.19 Local all-axis cycle and exact icosahedral A5 projection
 
 The first deterministic RREF solution of
 \[
@@ -1120,9 +1120,9 @@ the dodecahedral fundamental cycle \(z_D\) to zero. This is a choice of
 solution, not an obstruction: the face-filling equation has freedom by
 Q6 2-cycles.
 
-We now avoid selecting a distinguished antipodal pair of 3-cells. For
-every oriented Q6 3-cell, inspect its three fixed coordinate bits and
-assign coefficient
+A first local rule avoids selecting a distinguished antipodal pair of
+3-cells. For every oriented Q6 3-cell, inspect its three fixed coordinate
+bits and assign coefficient
 \[
 a(e)=
 \begin{cases}
@@ -1131,63 +1131,94 @@ a(e)=
 \end{cases}
 \]
 Let \(w_{\rm loc}\) be the sum of all 3-cells with these coefficients and
-put
-\[
-q_{\rm loc}=B_3w_{\rm loc}.
-\]
-This is a local, all-axis rule: it treats every coordinate triple by the
-same criterion and selects no particular triple or antipodal cell pair.
-The coefficient rule is invariant under complement of all bits
-(\(0^3\leftrightarrow1^3\)); the antipodal action reverses the orientation
-of each 3-cell. Consequently
+put \(q_{\rm loc}=B_3w_{\rm loc}\). This uses all six axes uniformly;
+\(\operatorname{supp}(w_{\rm loc})=40\) and
+\(\operatorname{supp}(q_{\rm loc})=144\). The coefficient rule is
+invariant under bitwise complement, while antipodal orientation reversal
+on 3-cells gives
 \[
 S_{Q,3}w_{\rm loc}=-w_{\rm loc},\qquad
-S_{Q,2}q_{\rm loc}=-q_{\rm loc}.
+S_{Q,2}q_{\rm loc}=-q_{\rm loc},\qquad
+B_2q_{\rm loc}=0.
 \]
-Cubical \(B_2B_3=0\) gives \(B_2q_{\rm loc}=0\). The audit explicitly
-checks that \(q_{\rm loc}\ne0\), its antipodal parity, and its exact
-closure. The rule is coordinate-permutation-covariant, not an assertion
-that the resulting oriented chain is a scalar invariant under every
-coordinate permutation.
 
-Since \(S_{D,2}z_D=-z_D\), define
+We then remove the remaining coordinate-choice dependence on the target
+cycle by applying the Reynolds projector of the exact proper icosahedral
+signed-axis group \(A_5\), whose order is 60. The group is constructed in
+\(\mathbb Z[\varphi]\) in
+\`audits/dodeca_icosa_q6_count_bridge.py\`. Its signed permutation action
+on cubical cells includes both coordinate flips and the induced
+orientation sign. The audit verifies the chain-action identity
+\[
+B_2P_{Q,3}(g)=P_{Q,2}(g)B_3
+\quad\text{for every }g\in A_5
+\]
+with exact zero residual. Set
+\[
+w_{A_5}=\frac1{60}\sum_{g\in A_5}P_{Q,3}(g)w_{\rm loc},
+\qquad q_{A_5}=B_3w_{A_5}.
+\]
+The exact audit gives
+\[
+\begin{gathered}
+\operatorname{supp}(w_{A_5})=160,\qquad
+\operatorname{supp}(q_{A_5})=180,\qquad q_{A_5}\ne0,\\
+P_{Q,3}(g)w_{A_5}=w_{A_5},\qquad
+P_{Q,2}(g)q_{A_5}=q_{A_5},\\
+S_{Q,3}w_{A_5}=-w_{A_5},\qquad
+S_{Q,2}q_{A_5}=-q_{A_5},\qquad B_2q_{A_5}=0.
+\end{gathered}
+\]
+All these identities have zero rational residual.
+
+There is, however, a precise obstruction to promoting this target-side
+\(A_5\)-invariance to full \(A_5\)-equivariance of the existing T146 map.
+The twelve Q6 vertex codes used by T146 are
+\[
+(3,5,58,60,9,17,46,54,33,6,57,30).
+\]
+The exact signed-axis \(A_5\) action has setwise stabilizer of order **1**
+on this 12-code set: no nonidentity element preserves the selected T146
+vertex-code subset. Thus the proper icosahedral action on six oriented
+axes does act on the Q6 cubical chain complex, but it does not induce an
+action on the twelve selected T146 vertex codes. This is why the audit
+does **not** claim that the full T146 dodecahedron-to-Q6 chain map is
+\(A_5\)-equivariant. Achieving that would require changing the T146
+vertex lift or constructing a different \(A_5\)-stable 12-code orbit.
+
+For the existing T146 lower maps, retain the exact antipodally equivariant
+face solution \(C_2\). With
 \[
 \ell(v)=\frac{\langle z_D,v\rangle}{\langle z_D,z_D\rangle},
-\qquad \ell(z_D)=1,\qquad \ell S_{D,2}=-\ell.
+\qquad \ell(z_D)=1,\qquad \ell S_{D,2}=-\ell,
 \]
-Starting from the exact antipodally equivariant RREF solution \(C_2\), set
+set
 \[
-K=q_{\rm loc}\ell,\qquad C'_2=C_2+K.
+K=q_{A_5}\ell,\qquad C'_2=C_2+K.
 \]
-The intended exact identities are
+Then the audit verifies exactly
 \[
 B_2C'_2=C_1D_2,\qquad
 S_{Q,2}C'_2=C'_2S_{D,2},\qquad
-C'_2z_D=q_{\rm loc}\ne0.
+C'_2z_D=q_{A_5}\ne0.
 \]
-The audit and regression test verify these identities over \(\mathbb Q\),
-together with a rational 3-chain filling \(q_{\rm loc}=B_3w_{\rm loc}\).
+A rational 3-chain filler exists with support 90 because
+\(q_{A_5}=B_3w_{A_5}\). Consequently the transported class is nonzero
+in the antipodal quotient of the Q6 2-skeleton with the orientation local
+system, but it is killed when Q6 3-cells are restored. It is not a
+nonzero class in \(H_2(Q_6;\mathbb Q)\), nor a physical charge.
 
-On the antipodal quotient of the Q6 2-skeleton with the sign/orientation
-local system, this gives a nonzero top-degree cycle: there are no 3-cells
-in that truncated complex to bound it. In the full cubical Q6 complex,
-however, \(q_{\rm loc}=B_3w_{\rm loc}\), so the class is killed when the
-3-cells are restored. This is nonzero truncated-skeleton transport, not a
-nonzero class in \(H_2(Q_6;\mathbb Q)\), which remains zero.
-
-The construction removes the arbitrary choice of a single cell pair and
-uses a uniform local rule on the Q6 coordinate cells. It is still a
-coordinate-level prescription, not yet a rule derived from the
-dodecahedron/icosahedron incidence geometry or an \(A_5\)-equivariant
-identification between their symmetry actions. It is not a chain
-equivalence or a physical charge.
+This is a stronger target-side symmetry result and a sharper obstruction:
+the local cycle can be made fully \(A_5\)-invariant, while the existing
+T146 vertex-code choice breaks that \(A_5\) action completely. The next
+geometric step is to construct or identify an \(A_5\)-stable 12-code set
+compatible with the icosahedral vertex action, without fitting it to the
+desired homology class.
 
 Implementation:
 - \`audits/dodeca_icosa_q6_dodecahedral_q6_3fill.py\`
 - \`tests/test_dodeca_icosa_q6_dodecahedral_q6_3fill.py\`
-- CI workflow executes the audit and regression tests.
+- \`audits/dodeca_icosa_q6_count_bridge.py\` (exact signed \(A_5\) action)
 
 The coefficient \(\Delta^2 f=1/120\) remains **OPEN**; this construction
 does not establish it.
-
-CI verification: [run 46509421694](https://github.com/fabianleonaressi95/theorem/actions/runs/46509421694) passed on the local all-axis construction: the exact audit completed and all 36 partition/two-sheet regression tests passed.
