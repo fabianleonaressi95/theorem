@@ -419,7 +419,7 @@ t_a=\min\{t\in[t_0,t_1]:a_t=1\}.
 \]
 If no such t exists, the event is missed. Otherwise TTD=t_a-t0 and TTD_seconds=(t_a-t0)Δt. If an independently defined reference time t_ref is supplied, lead time is t_ref-t_a. It must not be inferred from the alarm itself.
 
-The metric implementation is deterministic given scores, labels, events and parameters. Its interpretation depends on correct event annotations, a declared sampling interval, a defensible merge-gap convention and a representative evaluation set.
+The metric implementation is deterministic given scores, labels, events and parameters. Its interpretation depends on correct event annotations, a declared sampling interval, a defensible merge-gap convention and a representative evaluation set. An additional edge case needs explicit treatment: FAR is currently computed by applying the normal-regime mask to the alarm mask and then counting episodes. If a single alarm episode starts during a perturbation and remains latched into a normal regime, this intersection can count its normal fragment as a false-alarm episode. The intended episode attribution rule (episode onset in normal time versus any alarm occupancy in normal time) must be declared and tested.
 
 ## IV.6 Three-sensor comparison and time alignment
 
@@ -437,7 +437,7 @@ The Hodge, GK and Koopman channels are evaluated separately using their own froz
 | MON-02 | Confirmation/latch recurrence is prefix-causal | Upstream feature pipeline not tested for leakage |
 | MON-03 | Threshold equals the requested empirical normal quantile | No finite-sample out-of-sample FPR guarantee |
 | MON-04 | FPR is separately reported by declared regime | Depends on correct labels and sample representativeness |
-| MON-05 | Episode counter obeys selected merge-gap rule on one example | No universal event-segmentation correctness |
+| MON-05 | Episode counter obeys selected merge-gap rule on one example | No universal event-segmentation correctness; onset-regime attribution at normal/perturbation boundaries remains unspecified |
 | MON-06 | TTD, seconds, misses and detection rate match a constructed example | Depends on event-window annotations |
 | MON-07 | Lead time is computed only when an external reference is supplied | Does not establish that reference is physically meaningful |
 | MON-08 | The test constructs a frozen threshold before adding an unseen event | API does not enforce data provenance |
@@ -457,7 +457,7 @@ The following are open audit findings, not reasons to conceal or reinterpret the
 5. **End-to-end causality:** perturb future raw observations, rerun all feature extraction and normalization, and prove the prefix scores/alarms are unchanged.
 6. **Purged EDMD split:** expose a purge gap or accept pre-separated transition sets; test overlapping windows and memory features.
 7. **Threshold uncertainty:** report calibration sample size and order-statistic index; consider conformal/block-conformal calibration only with explicit dependence assumptions.
-8. **Event schema:** validate unique event names, bounds, positive dt_seconds, nonnegative merge gap and finite thresholds.
+8. **Event schema:** validate unique event names, bounds, positive dt_seconds, nonnegative merge gap and finite thresholds. Define whether false-alarm episodes are attributed by their onset regime or by any overlap with normal windows; test an alarm episode that crosses a perturbation/normal boundary.
 9. **Exact ranks:** keep the Fraction-based exact audit as the certificate; do not elevate NumPy rank output to an exact theorem.
 10. **Downstream semantics:** maintain the invariant anomaly detection ≠ attack attribution ≠ proof of violation ≠ ledger validity.
 
