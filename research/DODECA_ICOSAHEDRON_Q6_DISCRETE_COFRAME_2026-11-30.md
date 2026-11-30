@@ -145,3 +145,33 @@ The audit also reports the raw overlap singular values and counts rank-deficient
 The CI workflow runs both the numerical audit and its unit test. Numerical
 values and pass/fail status are recorded only after the corresponding
 workflow run completes.
+
+
+## 8. Numerical result and rank-deficiency boundary
+
+The successful GitHub Actions run on the audited head reports:
+
+- All 64 local frames have rank six; minimum local tangent Gram eigenvalue:
+  `0.39978071862607684`.
+- All 192 raw adjacent-frame overlaps are rank deficient; the smallest
+  singular value observed is `3.4382796684032277e-34`.
+- The fixed shift (2I_6) raises the minimum singular value of the
+  regularized overlaps to `1.0016134837379032`.
+- A5 covariance residual over 60 group elements and all 192 edges:
+  `6.308321920389659e-15`.
+- Reverse-edge transpose residual: `5.781616504996201e-15`.
+- Edge orthogonality residual: `2.6645352591003757e-15`.
+- All 240 square holonomies are non-identity, orthogonal to residual
+  `4.884981308350689e-15`, and have determinant (+1).
+- Their traces range from `5.970613150524923` to `5.994539687485818`.
+
+**Critical interpretation:** the unregularized overlap does not determine an
+invertible O(6) transport on any of the 192 edges. The (2I_6) shift is an
+explicit equivariant completion convention, not a theorem forced by the
+embedding. Consequently the nonzero holonomies are established for this
+regularized connection, but are not yet unique intrinsic curvature data.
+A parameter-sensitivity and alternative-completion audit is required before
+using them as a physical Cartan curvature. The complete partition workflow
+and all listed unit tests passed on commit
+`396c2a88bdbc8bff823105048d3ba32b2bf816e9` (run
+[46518566825](https://github.com/fabianleonaressi95/theorem/actions/runs/46518566825)).
