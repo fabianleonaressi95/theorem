@@ -25,7 +25,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.audit_t146_dodecahedron_q6_dual_barycentre import (
-    PSI_SG, dual_data, barycentre_lift, dodecahedron_edge_chain_lift,
+    PSI_SG, Q6_CODES, dual_data, barycentre_lift, dodecahedron_edge_chain_lift,
     dodecahedron_face_boundaries, q6_edge_complex, q6_square_complex,
 )
 from audits.dodeca_icosa_q6_count_bridge import icosahedral_signed_axis_group
@@ -278,6 +278,12 @@ def run_audit():
         image = apply_signed_permutation(w_local_vector, target3, orient3)
         w_a5_vector = [w_a5_vector[i] + image[i] / 60
                        for i in range(len(w_a5_vector))]
+    # Build the matching A5 action on the polar-dual dodecahedron and
+    # Reynolds-average the entire face map, not only its image cycle.
+    D1q = [[F(D1f[i, j]) for j in range(D1f.shape[1])]
+           for i in range(D1f.shape[0])]
+    B0q = [[F(B0f[i, j]) for j in range(B0f.shape[1])]
+           for i in range(B0f.shape[0])]
     q_a5_vector = [row[0] for row in matmul(B3, [[v] for v in w_a5_vector])]
     w_a5_invariance = max_abs([
         [v - w_a5_vector[i] for i, v in enumerate(
