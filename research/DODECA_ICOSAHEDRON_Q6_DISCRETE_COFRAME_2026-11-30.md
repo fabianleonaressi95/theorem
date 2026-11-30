@@ -99,3 +99,49 @@ The full workflow, including the 42-test unittest batch, completed
 successfully. These are numerical residuals for floating-point coordinate
 realizations; the source/target incidence and chain-boundary constructions
 remain the exact algebraic objects established by their own rational audits.
+
+
+## 7. A5-covariant nontrivial connection from local tangent planes
+
+The next construction now supplies additional geometric data instead of
+assigning identity transports. At each Q6 vertex (v), collect the six
+incident edge vectors in the coordinate-axis order,
+
+```
+E_v = [X(v xor e_0)-X(v), ..., X(v xor e_5)-X(v)].
+```
+
+Provided (E_v) has rank six, define the orthonormal local frame
+
+```
+F_v = E_v (E_v^T E_v)^(-1/2).
+```
+
+For an oriented edge (u -> v), define the O(6) transport by the orthogonal
+polar factor
+
+```
+U_uv = polar(F_v^T F_u).
+```
+
+This is the discrete Grassmann connection induced by the variation of the
+six-dimensional tangent planes inside the 55-dimensional Euclidean
+embedding. It is not the previous flat O(55) identity connection and it is
+not an arbitrary fitted matrix. The reverse edge must satisfy
+(U_{vu}=U_{uv}^T). The A5 action permutes the six local edge directions,
+so the transport law is tested against the induced signed-axis action on all
+192 edges and all 60 group elements.
+
+For every one of the 240 square faces, compute the ordered product of its
+four edge transports. Non-identity holonomy measures the extrinsic turning
+of the local tangent planes. It is a discrete O(6) connection result; it
+does not yet identify a physical SO(1,3) spin connection, a torsionful
+Cartan theory, or a continuum curvature tensor.
+
+The audit and regression test are:
+- `audits/dodeca_icosa_q6_grassmann_connection.py`
+- `tests/test_dodeca_icosa_q6_grassmann_connection.py`
+
+The CI workflow runs both the numerical audit and its unit test. Numerical
+values and pass/fail status are recorded only after the corresponding
+workflow run completes.
