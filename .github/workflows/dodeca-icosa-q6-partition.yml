@@ -33,11 +33,16 @@ on:
       - "audits/dodeca_icosa_q6_count_bridge.py"
       - "audits/dodeca_icosa_q6_c3.py"
       - "audits/dodeca_icosa_q6_relative_psu_antitwin.py"
+      - "audits/dodeca_icosa_q6_antipodal_local_system.py"
+      - "audits/dodeca_icosa_q6_dodecahedral_rp2_local_system.py"
       - "tests/test_dodeca_icosa_q6_partition_bridge.py"
       - "tests/test_dodeca_icosa_q6_equivariance_obstruction.py"
       - "tests/test_dodeca_icosa_q6_c3.py"
       - "tests/test_dodeca_icosa_q6_chain_homology.py"
       - "tests/test_dodeca_icosa_q6_relative_psu_antitwin.py"
+      - "tests/test_dodeca_icosa_q6_antipodal_local_system.py"
+      - "tests/test_dodeca_icosa_q6_dodecahedral_rp2_local_system.py"
+      - "research/DODECA_ICOSAHEDRON_Q6_QUADRATIC_ORIGIN_2026-11-30.md"
       - ".github/workflows/dodeca-icosa-q6-partition.yml"
   workflow_dispatch:
 
