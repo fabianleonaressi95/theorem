@@ -174,6 +174,28 @@ def koopman_prediction_residual(model,z_prev,z_now,input_now=None):
     return float(np.linalg.norm(y-pred)/(np.linalg.norm(p)+1e-12))
 
 
+def green_kubo_viscosity(stress,dt,max_lag,volume,temperature,kB=1.0):
+    """Scalar Green-Kubo estimate eta_GK = V/(kB T) * int_0^T C(t) dt.
+
+    ``stress`` must be an explicit 1-D stress observable series; a dataset
+    without a physical stress channel is rejected rather than silently
+    reinterpreted.  This is a correlation-integral estimate: it does not
+    by itself establish equilibrium or identify a physical viscosity.
+    """
+    if stress is None: raise ValueError("stress observable series is required")
+    x=np.asarray(stress,dtype=float)
+    if x.ndim!=1 or not np.all(np.isfinite(x)): raise ValueError("stress must be a finite 1-D series")
+    if max_lag<1 or x.size<max_lag+2: raise ValueError("max_lag too large for series")
+    if dt<=0 or volume<=0 or temperature<=0 or kB<=0: raise ValueError("dt, volume, temperature, kB must be positive")
+    x=x-x.mean()
+    cov=[]
+    for lag in range(max_lag+1):
+        a=x[lag:]; b=x[:len(x)-lag] if lag else x
+        cov.append(float(a@b/len(a)))
+    integral=dt*(0.5*cov[0]+sum(cov[1:-1])+0.5*cov[-1])
+    return float(volume/(kB*temperature)*integral)
+
+
 def koopman_alarm_components(prediction_residual,spectral_residuals,modal_weights,
                               spectral_drift,baseline,tau_res):
     sr=np.asarray(spectral_residuals,float); aw=np.asarray(modal_weights,float)

@@ -422,3 +422,114 @@ def calibrate_alarm_threshold(normal_validation_scores, target_fpr=.01):
     if not 0 < target_fpr < 1:
         raise ValueError("target_fpr must be in (0,1)")
     return float(np.quantile(x, 1-target_fpr, method="higher"))
+
+
+def moving_block_bootstrap_mean(values, block_length, n_boot=1000, seed=0):
+    """Bootstrap distribution of the sample mean via circular moving blocks.
+
+    Returns the bootstrap mean/median and a percentile interval. Use only
+    on series whose autocorrelation must be preserved; the circular
+    construction is a resampling convention, not a periodicity claim.
+    """
+    x = _finite_1d(values, "values")
+    if not 1 <= block_length <= len(x) or n_boot < 100:
+        raise ValueError("invalid block_length or n_boot (<100)")
+    rng = np.random.default_rng(seed)
+    n_blocks = int(np.ceil(len(x) / block_length))
+    offsets = np.arange(block_length)
+    estimates = np.empty(n_boot)
+    for b in range(n_boot):
+        starts = rng.integers(0, len(x), size=n_blocks)
+        sample = np.concatenate([x[(s + offsets) % len(x)] for s in starts])[:len(x)]
+        estimates[b] = float(np.mean(sample))
+    lo, med, hi = np.quantile(estimates, [0.025, 0.5, 0.975])
+    return {"mean": float(np.mean(estimates)), "median": float(med),
+            "ci_low": float(lo), "ci_high": float(hi),
+            "block_length": int(block_length), "n_boot": int(n_boot)}
+
+
+def _chunk_stability(times, values, relative_range_limit, relative_slope_limit,
+                     min_points):
+    """Count the longest run of adjacent length-min_points stable chunks."""
+    best = run = 0
+    n = len(values)
+    for start in range(0, n - min_points + 1, min_points):
+        yy = values[start:start + min_points]
+        tt = times[start:start + min_points]
+        scale = max(abs(float(np.median(yy))), 1e-12)
+        rr = float(np.ptp(yy) / scale)
+        slope = float(np.polyfit(tt, yy, 1)[0])
+        rs = abs(slope) * float(tt[-1] - tt[0]) / scale
+        stable = rr <= relative_range_limit and rs <= relative_slope_limit
+        run = run + 1 if stable else 0
+        best = max(best, run)
+    return best
+
+
+def plateau_window_report(times, eta_cumulative, relative_range_limit=.05,
+                          relative_slope_limit=.05, min_points=3,
+                          block_lengths=(4, 8, 16), n_boot=500, seed=0,
+                          ci_relative_limit=.20, persistence_windows=3):
+    """Screen plateau candidates with bootstrap CI, persistence, robustness.
+
+    A candidate window is accepted only if (a) at least
+    ``persistence_windows`` adjacent ``min_points`` chunks inside it are
+    themselves stable, and (b) the relative bootstrap CI width of the
+    window mean stays below ``ci_relative_limit`` for every block length.
+    This is a screening diagnostic, not a proof of convergence or of
+    physical equilibrium.
+    """
+    t = _finite_1d(times, "times")
+    y = _finite_1d(eta_cumulative, "eta_cumulative")
+    if t.shape != y.shape or np.any(np.diff(t) <= 0):
+        raise ValueError("times and values must align; times strictly increase")
+    if not block_lengths or any(b < 1 for b in block_lengths):
+        raise ValueError("block_lengths must be positive")
+    candidates = plateau_diagnostics(t, y, relative_range_limit,
+                                     relative_slope_limit, min_points)
+    # Keep only inclusion-maximal candidates: a window strictly contained in
+    # a larger stable window carries no additional plateau information and
+    # would multiply the bootstrap cost by O(n^2).
+    n = len(t)
+    max_end = np.full(n, -1, dtype=int)
+    for cand in candidates:
+        max_end[cand["start"]] = max(max_end[cand["start"]],
+                                     cand["end_exclusive"])
+    prefix_max = np.maximum.accumulate(max_end)
+    maximal = [cand for cand in candidates
+               if cand["end_exclusive"] == max_end[cand["start"]]
+               and (cand["start"] == 0
+                    or prefix_max[cand["start"] - 1]
+                    < cand["end_exclusive"])]
+    rows = []
+    for cand in maximal:
+        i, j = cand["start"], cand["end_exclusive"]
+        seg = y[i:j]
+        tt = t[i:j]
+        center = max(abs(float(np.median(seg))), 1e-12)
+        usable = [int(bl) for bl in block_lengths if int(bl) <= len(seg)]
+        boots = [moving_block_bootstrap_mean(seg, bl, n_boot, seed)
+                 for bl in usable]
+        ci_widths = [(b["ci_high"] - b["ci_low"]) / center for b in boots]
+        persistence = _chunk_stability(tt, seg, relative_range_limit,
+                                       relative_slope_limit, min_points)
+        accepted = (bool(boots) and persistence >= persistence_windows and
+                    all(w <= ci_relative_limit for w in ci_widths))
+        rows.append({"start": i, "end_exclusive": j,
+                     "start_time": float(tt[0]), "end_time": float(tt[-1]),
+                     "median_eta": float(np.median(seg)),
+                     "relative_range": cand["relative_range"],
+                     "relative_slope": cand["relative_slope"],
+                     "persistence_chunks": int(persistence),
+                     "bootstrap": boots,
+                     "ci_relative_widths": [float(w) for w in ci_widths],
+                     "accepted": bool(accepted)})
+    return {"candidates": rows,
+            "n_candidates": len(rows),
+            "n_accepted": sum(r["accepted"] for r in rows),
+            "parameters": {"relative_range_limit": relative_range_limit,
+                           "relative_slope_limit": relative_slope_limit,
+                           "min_points": min_points,
+                           "block_lengths": [int(b) for b in block_lengths],
+                           "ci_relative_limit": ci_relative_limit,
+                           "persistence_windows": persistence_windows}}
