@@ -303,77 +303,63 @@ def hodge_decomposition(f: Sequence[float], B1: np.ndarray,
     it is not defined as the reconstruction remainder. Invalid chain matrices,
     non-finite data and incompatible cochain dimensions raise ValueError.
     """
-    B1, B2 = _validated_boundaries(B1, B2, tol=tol)
-    f = np.asarray(f, dtype=float)
-    if f.ndim != 1 or f.shape[0] != B1.shape[1]:
-        raise ValueError("f must be a one-dimensional cochain with one value per edge")
-    if not np.all(np.isfinite(f)):
-        raise ValueError("f must contain only finite values")
-    # Construct directly after validation so the caller's tolerance is used
-    # consistently rather than reapplying the default tolerance.
-    D0 = B1 @ B1.T
-    D1 = B1.T @ B1 + B2 @ B2.T
-
-    # Orthogonal projection onto im(B1.T) and im(B2).
-    G = B1.T @ np.linalg.pinv(D0) @ B1 @ f if D0.size else np.zeros_like(f)
-    Gf = B2.T @ B2
-    C = B2 @ np.linalg.pinv(Gf) @ B2.T @ f if Gf.size else np.zeros_like(f)
-
-    # Independent harmonic projection: eigenvectors spanning ker(Delta1).
-    eigenvalues, eigenvectors = np.linalg.eigh(D1)
-    spectral_scale = max(1.0, float(np.max(np.abs(eigenvalues)))
-                         if eigenvalues.size else 1.0)
-    if eigenvalues.size and float(np.min(eigenvalues)) < -tol * spectral_scale:
-        raise ValueError("Delta1 is not positive semidefinite")
-    kernel = eigenvectors[:, eigenvalues <= tol * spectral_scale]
-    H = kernel @ (kernel.T @ f) if kernel.shape[1] else np.zeros_like(f)
-
-    residual = float(np.linalg.norm(f - G - C - H))
-    orthogonality = {
-        "gradient_co_gradient": float(G @ C),
-        "gradient_harmonic": float(G @ H),
-        "co_gradient_harmonic": float(C @ H),
-    }
-    harmonic_residual = float(np.linalg.norm(D1 @ H))
     B1 = np.asarray(B1, dtype=float)
     B2 = np.asarray(B2, dtype=float)
     if B1.ndim != 2 or B2.ndim != 2:
         raise ValueError("B1 and B2 must be two-dimensional matrices")
     if B1.shape[1] != B2.shape[0]:
         raise ValueError("B1 and B2 have incompatible chain dimensions")
+    f = np.asarray(f, dtype=float)
     if f.ndim != 1 or f.shape[0] != B1.shape[1]:
-        raise ValueError("f must be a one-dimensional edge cochain")
-    if not np.all(np.isfinite(f)) or not np.all(np.isfinite(B1)) or not np.all(np.isfinite(B2)):
+        raise ValueError(
+            "f must be a one-dimensional edge cochain "
+            "with one value per edge")
+    if not np.all(np.isfinite(f)) or not np.all(np.isfinite(B1)) \
+            or not np.all(np.isfinite(B2)):
         raise ValueError("f, B1 and B2 must contain only finite values")
-    chain_defect = float(np.linalg.norm(B1 @ B2, ord=np.inf)) if B2.shape[1] else 0.0
+    chain_defect = float(np.linalg.norm(B1 @ B2, ord=np.inf)) \
+        if B2.shape[1] else 0.0
     if chain_defect > 1e-12:
         raise ValueError(
-            f"invalid chain complex: ||B1 @ B2||_inf={chain_defect:.3e}"
-        )
-    D0, D1, D2 = hodge_laplacians(B1, B2)
+            "invalid chain complex: chain identity "
+            f"B1 @ B2 = 0 violated, ||B1 @ B2||_inf={chain_defect:.3e}")
+
+    D0 = B1 @ B1.T
+    D1 = B1.T @ B1 + B2 @ B2.T
 
     # Orthogonal projections onto im(B1.T) and im(B2).
     G = B1.T @ np.linalg.pinv(D0) @ B1 @ f if D0.size else np.zeros_like(f)
     face_gram = B2.T @ B2
-    C = B2 @ np.linalg.pinv(face_gram) @ B2.T @ f if face_gram.size else np.zeros_like(f)
-    H = f - G - C
+    C = B2 @ np.linalg.pinv(face_gram) @ B2.T @ f \
+        if face_gram.size else np.zeros_like(f)
 
-    # Independent harmonic certification: do not infer harmonicity from
-    # reconstruction alone (H is defined by subtraction above).
-    harmonic_boundary_norm = float(np.linalg.norm(B1 @ H))
-    harmonic_coboundary_norm = float(np.linalg.norm(B2.T @ H))
+    # Independent harmonic projection: eigenvectors spanning ker(Delta1).
+    eigenvalues, eigenvectors = np.linalg.eigh(D1)
+    spectral_scale = max(1.0, float(np.max(np.abs(eigenvalues)))
+                         if eigenvalues.size else 1.0)
+    if eigenvalues.size and float(np.min(eigenvalues)) \
+            < -tol * spectral_scale:
+        raise ValueError("Delta1 is not positive semidefinite")
+    kernel = eigenvectors[:, eigenvalues <= tol * spectral_scale]
+    H = kernel @ (kernel.T @ f) if kernel.shape[1] else np.zeros_like(f)
+
+    residual = float(np.linalg.norm(f - G - C - H))
     orthogonality = {
         "gradient_co_gradient": float(abs(G @ C)),
         "gradient_harmonic": float(abs(G @ H)),
         "co_gradient_harmonic": float(abs(C @ H)),
     }
+    harmonic_residual = float(np.linalg.norm(D1 @ H))
+    harmonic_boundary_norm = float(np.linalg.norm(B1 @ H))
+    harmonic_coboundary_norm = float(np.linalg.norm(B2.T @ H))
     flow_scale = max(1.0, float(np.linalg.norm(f)))
     harmonic_tolerance = 1e-9 * flow_scale
-    orthogonality_tolerance = 1e-9 * flow_scale**2
+    orthogonality_tolerance = 1e-9 * flow_scale ** 2
     harmonic_valid = (
         harmonic_boundary_norm <= harmonic_tolerance
         and harmonic_coboundary_norm <= harmonic_tolerance
-        and max(orthogonality.values(), default=0.0) <= orthogonality_tolerance
+        and max(orthogonality.values(), default=0.0)
+        <= orthogonality_tolerance
     )
     return {
         "gradient": G,
@@ -383,12 +369,9 @@ def hodge_decomposition(f: Sequence[float], B1: np.ndarray,
         "harmonic_norm": float(np.linalg.norm(H)),
         "harmonic_laplacian_residual": harmonic_residual,
         "orthogonality_residuals": orthogonality,
-        "reconstruction_residual": float(np.linalg.norm(f - (G + C + H))),
-        "harmonic_norm": float(np.linalg.norm(H)),
         "chain_defect_inf": chain_defect,
         "harmonic_boundary_norm": harmonic_boundary_norm,
         "harmonic_coboundary_norm": harmonic_coboundary_norm,
-        "orthogonality_residuals": orthogonality,
         "harmonic_validated": bool(harmonic_valid),
     }
 
