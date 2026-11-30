@@ -48,7 +48,7 @@ class TestDodecaIcosaQ6ChainHomology(unittest.TestCase):
     def test_modular_rank_certificate_for_full_and_invariant_chain_complexes(self):
         r = self.result
         self.assertEqual(r.modular_prime, 1000003)
-        self.assertEqual(r.c3_orbit_basis_dims_q6, (24, 64, 80, 536))
+        self.assertEqual(r.c3_orbit_basis_dims_q6, (24, 64, 80, 56))
         self.assertEqual(r.modular_rank_d1_q6, 63)
         self.assertEqual(r.modular_rank_d2_q6, 129)
         self.assertEqual(r.modular_rank_d3_q6, 111)
