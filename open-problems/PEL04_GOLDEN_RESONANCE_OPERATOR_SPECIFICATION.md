@@ -3,7 +3,7 @@
 **Date:** 30 November 2026  
 **Classification:** standard operator-theoretic constructions established conditionally; identification of a unique physical Golden Resonance Operator **OPEN**.  
 **Parent register:** [PELLIS_GSR_OPEN_PROBLEMS.md](PELLIS_GSR_OPEN_PROBLEMS.md)  
-**Related work:** [PEL-05 — Independent spectral-state selection](PEL05_INDEPENDENT_SPECTRAL_STATE_SELECTION.md); [T151 — Spectral expectation weights and state selection](../theorems/T151-spectral-expectation-weights-state-selection.md); [Fibonacci–Fricke/Q6 two-sheet bridge](../docs/PELLIS_FIBONACCI_Q6_TWO_SHEET_BRIDGE.md).
+**Related work:** [PEL-05 — Independent spectral-state selection](PEL05_INDEPENDENT_SPECTRAL_STATE_SELECTION.md); [T151 — Spectral expectation weights and state selection](../theorems/T151-spectral-expectation-weights-state-selection.md); [Fibonacci–Fricke/Q6 two-sheet bridge](../docs/PELLIS_FIBONACCI_Q6_TWO_SHEET_BRIDGE.md). The target-blind radial Dirichlet/Neumann benchmark is documented in [PEL-05 §7](PEL05_INDEPENDENT_SPECTRAL_STATE_SELECTION.md#7-explicit-blind-benchmark-radial-laplacian-on-a-ball-with-golden-shell-readout).
 
 ## 1. Audit result
 
