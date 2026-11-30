@@ -187,3 +187,21 @@ nonexistence theorem is the mathematical proof in the dedicated note, not
 a numerical conclusion. The fair product measure here is distinct from
 the finite-edge uniform-arclength Bernoulli law in the D4 metric-graph
 construction.
+
+
+## 13. Positive continuum selector on the Q6 square 2-skeleton
+
+The actual cubical 2-skeleton now supplies a specified compact metric carrier
+and a refinement-compatible action: the stored Anti-Twin and antipodal flips
+extend to a free Klein-four PL action. On this carrier the lexicographic
+orbit minimum is a Borel selector and the sorted orbit tuple is a complete
+Borel invariant. The theorem and refinement audit are in
+`research/Q6_CONTINUUM_BOREL_SELECTOR_2026-11-30.md`,
+`audits/q6_continuum_borel_selector.py`, and
+`tests/test_q6_continuum_borel_selector.py`.
+
+This is a genuine continuum result for the Q6 square 2-skeleton, which is a
+singular polyhedron. It does not extend automatically to the 188D RGS carrier:
+an induced RGS action and an intertwining/basis-provenance certificate remain
+open. It also does not imply FEEC continuum convergence or resolve E0,
+Vitali, or Banach–Tarski.
