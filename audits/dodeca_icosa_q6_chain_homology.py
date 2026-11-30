@@ -32,6 +32,9 @@ class ChainHomologyAuditResult:
     rel_intertwine_l0: float
     rel_intertwine_l1: float
     rel_intertwine_l2: float
+    rank_d3_q6: int
+    c3_inv_image_d3_dim: int
+    err_d2d3_q6: float
 
 
 def _rotation120(v):
@@ -149,6 +152,53 @@ def build_q6_complex_and_c3(R):
     return d1,d2,P0,P1,P2
 
 
+
+def build_q6_3_boundary_and_c3(Q2, Q0):
+    """Build the cubical boundary C3(Q6)->C2(Q6) and its coordinate C3 action."""
+    face_index = {frozenset(face): i for i, face in enumerate(Q2)}
+    cells = []
+    for axes in __import__("itertools").combinations(range(6), 3):
+        fixed = [b for b in range(6) if b not in axes]
+        for mask in range(8):
+            base = sum(((mask >> k) & 1) << b for k, b in enumerate(fixed))
+            cells.append((axes, base))
+    cell_index = {cell: i for i, cell in enumerate(cells)}
+    d3 = np.zeros((len(Q2), len(cells)), dtype=float)
+
+    def square_id(i, j, base):
+        verts = (base, base | (1 << i), base | (1 << i) | (1 << j), base | (1 << j))
+        return face_index[frozenset(verts)]
+
+    for col, (axes, base) in enumerate(cells):
+        for r, axis in enumerate(axes):
+            rem = tuple(a for a in axes if a != axis)
+            sign = (-1) ** r
+            lo = square_id(rem[0], rem[1], base)
+            hi = square_id(rem[0], rem[1], base | (1 << axis))
+            d3[hi, col] += sign
+            d3[lo, col] -= sign
+
+    # Recover the bit-coordinate permutation from the already-built C3 action on vertices.
+    perm = []
+    for b in range(6):
+        target = int(np.argmax(Q0[:, 1 << b]))
+        perm.append(next(k for k in range(6) if (target >> k) & 1))
+
+    P3 = sparse.lil_matrix((len(cells), len(cells)), dtype=float)
+    for col, (axes, base) in enumerate(cells):
+        mapped_axes = tuple(perm[a] for a in axes)
+        sorted_axes = tuple(sorted(mapped_axes))
+        inversions = sum(mapped_axes[i] > mapped_axes[j]
+                         for i in range(3) for j in range(i + 1, 3))
+        mapped_base = 0
+        for b in range(6):
+            if (base >> b) & 1:
+                mapped_base |= 1 << perm[b]
+        target = cell_index[(sorted_axes, mapped_base)]
+        P3[target, col] = -1.0 if inversions % 2 else 1.0
+    return d3, P3.tocsr()
+
+
 def _betti(d1,d2):
     r1=np.linalg.matrix_rank(d1,tol=1e-10)
     r2=np.linalg.matrix_rank(d2,tol=1e-10)
@@ -195,7 +245,16 @@ def _intertwiner_dim(Lq,Lh,Pq,Ph,tol):
 def run_audit(numerical_rank_tol=1e-8):
     h1,h2,H0,H1,H2,R=build_h3_complex_and_c3()
     q1,q2,Q0,Q1,Q2=build_q6_complex_and_c3(R)
+    q3,P3=build_q6_3_boundary_and_c3(
+        [tuple((base, base | (1 << i), base | (1 << i) | (1 << j), base | (1 << j)))
+         for i in range(6) for j in range(i+1,6)
+         for mask in range(16)
+         for base in [sum(((mask>>k)&1)<<b for k,b in enumerate([x for x in range(6) if x not in (i,j)]))]], Q0)
     err_bh=np.max(np.abs(h1@h2)); err_bq=np.max(np.abs(q1@q2))
+    err_d2d3=float(np.max(np.abs(q2@q3)))
+    rank_d3=int(np.linalg.matrix_rank(q3, tol=numerical_rank_tol))
+    Pi3=sparse.eye(P3.shape[0], format='csr') + P3 + P3@P3
+    inv_d3_dim=int(np.linalg.matrix_rank(q3@Pi3.toarray()/3.0, tol=numerical_rank_tol))
     err_o_h=max(np.max(np.abs(P@P@P-np.eye(P.shape[0]))) for P in (H0,H1,H2))
     err_o_q=max(np.max(np.abs(P@P@P-np.eye(P.shape[0]))) for P in (Q0,Q1,Q2))
     err_c_h=max(np.max(np.abs(H0@h1-h1@H1)),np.max(np.abs(H1@h2-h2@H2)))
@@ -240,7 +299,8 @@ def run_audit(numerical_rank_tol=1e-8):
         float(np.max(np.abs(q2@vlift))),
         float(np.max(np.abs(Q2@vlift-vlift))),numerical_rank_tol,
         i0[0]+i1[0]+i2[0],{0:i0[1],1:i1[1],2:i2[1]},
-        rel(L0q,Phi0,L0h),rel(L1q,Phi1,L1h),rel(L2q,Phi2,L2h))
+        rel(L0q,Phi0,L0h),rel(L1q,Phi1,L1h),rel(L2q,Phi2,L2h),
+        rank_d3,inv_d3_dim,err_d2d3)
 
 
 if __name__ == "__main__":
