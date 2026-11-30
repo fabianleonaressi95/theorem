@@ -189,16 +189,42 @@ def audit_q6_discrete_cartan_action():
         kappa_e=1.0, kappa_t=1.0, kappa_r=1.0,
     )
     face_lookup = {frozenset(face): i for i, face in enumerate(faces)}
-    covariance_residual = 0.0
+    torsion_covariance_residual = 0.0
+    holonomy_covariance_residual = 0.0
+    transport_covariance_residual = 0.0
+    coframe_covariance_residual = 0.0
     for qmap, _ in a5_actions:
+        permutation = []
+        for axis in range(6):
+            image_axis_code = int(qmap[1 << axis]) ^ int(qmap[0])
+            permutation.append(image_axis_code.bit_length() - 1)
+        p = np.zeros((6, 6), dtype=float)
+        for axis, image_axis in enumerate(permutation):
+            p[image_axis, axis] = 1.0
+        for (u, v), edge_value in coframe.items():
+            gu, gv = int(qmap[u]), int(qmap[v])
+            transport_covariance_residual = max(
+                transport_covariance_residual,
+                float(np.max(np.abs(
+                    transport[(gu, gv)] - p @ transport[(u, v)] @ p.T
+                ))),
+            )
+            mapped_coframe = _oriented_coframe(gu, gv, coframe, transport)
+            coframe_covariance_residual = max(
+                coframe_covariance_residual,
+                float(np.max(np.abs(mapped_coframe - p @ edge_value))),
+            )
         for index, face in enumerate(faces):
             image = frozenset(int(qmap[vertex]) for vertex in face)
             target = face_lookup[image]
             left = result["faces"][index]
             right = result["faces"][target]
-            covariance_residual = max(
-                covariance_residual,
+            torsion_covariance_residual = max(
+                torsion_covariance_residual,
                 abs(left["torsion_norm"] - right["torsion_norm"]),
+            )
+            holonomy_covariance_residual = max(
+                holonomy_covariance_residual,
                 abs(left["holonomy_trace"] - right["holonomy_trace"]),
             )
     orthogonality_residual = max(
@@ -210,7 +236,10 @@ def audit_q6_discrete_cartan_action():
         "q6_square_faces": len(faces),
         "action": {key: result[key] for key in ("total", "coframe_anchor", "torsion", "curvature")},
         "maximum_face_holonomy_orthogonality_residual": orthogonality_residual,
-        "a5_face_scalar_covariance_residual": covariance_residual,
+        "a5_face_torsion_norm_covariance_residual": torsion_covariance_residual,
+        "a5_face_holonomy_trace_covariance_residual": holonomy_covariance_residual,
+        "a5_edge_transport_covariance_residual": transport_covariance_residual,
+        "a5_edge_coframe_covariance_residual": coframe_covariance_residual,
         "a5_group_order": len(a5_actions),
     }
 
