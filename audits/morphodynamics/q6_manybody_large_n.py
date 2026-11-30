@@ -75,7 +75,8 @@ def q6_manybody_hamiltonian(particles, interaction, *, hopping=1.0):
                 new_occ = occ.copy()
                 new_occ[q] -= 1
                 new_occ[p] += 1
-                amp = np.sqrt(nq * (int(occ[p]) + 1)) * h[p, q]
+                amp = (float(nq) if p == q else
+                       float(np.sqrt(nq * (int(occ[p]) + 1)))) * h[p, q]
                 rows.append(lookup[tuple(int(v) for v in new_occ)])
                 cols.append(col)
                 data.append(float(amp))
