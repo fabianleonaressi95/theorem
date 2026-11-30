@@ -621,3 +621,58 @@ matrices. A geometric flag-to-Q6 chain map and the derivation of
 we must preserve coloured incidence data or use a different Q6 operator,
 not identify the flag graph with this pair-edge graph.
 
+
+
+## 3.14 C3-equivariant chain map: H3 cellular sphere to the Q6 cubical 2-skeleton
+
+A new audit constructs the two finite cellular chain complexes explicitly:
+
+- Dodecahedral boundary: \(C_2\to C_1\to C_0\), with dimensions \((12,30,20)\), i.e. \((C_0,C_1,C_2)=(20,30,12)\).
+- Cubical 2-skeleton of \(Q_6\): dimensions \((64,192,240)\).
+
+The audit constructs the boundary matrices and checks \(\partial_1\partial_2=0\). It also builds order-three chain automorphisms \(P_k\) and checks both \(P_k^3=I\) and
+\[
+P_{k-1}\partial_k=\partial_kP_k.
+\]
+
+**Representation boundary.** The Q6 action used in this chain-map experiment is the signed cyclic permutation of the three Cartesian coordinate-axis pairs induced by the chosen 120-degree rotation. It is a valid coordinate-axis \(C_3\) action. It is not identified with the signed \(A_5\) action on the six antipodal icosahedral axes from §§3.1–3.2; no such geometric identification is claimed.
+
+The construction produces matrices \(\Phi_k:C_k(H_3)\to C_k(Q_6^{(2)})\) satisfying the chain-map equations
+\[
+\partial_1^{Q_6}\Phi_1=\Phi_0\partial_1^{H_3},\qquad
+\partial_2^{Q_6}\Phi_2=\Phi_1\partial_2^{H_3},
+\]
+and the \(C_3\)-equivariance equations
+\[
+P_k^{Q_6}\Phi_k=\Phi_kP_k^{H_3}.
+\]
+The implementation reports numerical residuals rather than asserting symbolic exactness.
+
+### Homology and the non-uniqueness of the top-degree lift
+
+The expected real Betti numbers of these two *truncated* complexes are
+\[
+\beta(H_3)=(1,0,1),\qquad
+\beta(Q_6^{(2)})=(1,0,111).
+\]
+The target is specifically the cubical **2-skeleton**, not the full boundary complex of the 6-cube. Since no 3-cells are included in this target chain complex, every nonzero 2-cycle represents a nonzero class in its \(H_2\). This statement must not be transferred to the full 5-dimensional cube boundary, where 3-cell boundaries can kill 2-cycles.
+
+The least-Euclidean-norm solution for \(\Phi_2\) is orthogonal to \(\ker\partial_2^{Q_6}\). Its value on the oriented fundamental 2-cycle of the dodecahedral sphere is therefore zero. The audit then adds a \(C_3\)-invariant vector in
+\[
+\ker\partial_2^{Q_6}\cap\ker(P_2^{Q_6}-I),
+\]
+which leaves the chain-map equation unchanged but gives a nonzero closed 2-chain as the image of the source fundamental cycle. This demonstrates that the chain-map lift is non-unique and that the induced top-degree homology behavior depends on the chosen lift. It does **not** establish a canonical geometric map or a chain equivalence.
+
+### Laplacian intertwiners
+
+For each degree, the audit restricts the Sylvester equation
+\[
+L_k^{Q_6}\Phi_k-\Phi_kL_k^{H_3}=0
+\]
+to pairs of matching numerical eigenspaces and imposes \(C_3\)-equivariance on the reduced blocks. The reported numerical intertwiner nullity and numerical rank tolerance are floating-point diagnostics; they are not exact algebraic dimensions. Relative residuals for the constructed \(\Phi_k\) are reported separately. A chain map does not, by itself, intertwine the combinatorial Laplacians.
+
+Implementation:
+- audits/dodeca_icosa_q6_chain_homology.py
+- tests/test_dodeca_icosa_q6_chain_homology.py
+
+The partition workflow now installs NumPy and SciPy and includes this regression module. Numerical outputs and CI status must be recorded only after the corresponding workflow run is available. The conditional quadratic law and \(\Delta^2 f=1/120\) remain **OPEN**: this chain-map construction does not derive that recurrence.
