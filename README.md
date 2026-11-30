@@ -28,6 +28,7 @@ The main research strands include:
 
 - **RGS–PSU–PRISM:** discrete geometric structures, variable-space limits, Dirichlet forms, Hodge operators, and candidate continuum descriptions.
 - **Q6 multifractal log / anisotropic triplets / Cartan torsion** — [finite reconstruction and regression specification](research/Q6_MULTIFRACTAL_LOG_ANISOTROPIC_TRIPLETS_CARTAN_TORSION.md), cross-linked to the PSU–Q6–Fuller pressure model; distinguishes geometric Cartan torsion from integral homology torsion.
+- **Stochastic metallic/supergolden multifractal scales** — [seeded log-algebra and admissibility specification](research/Q6_STOCHASTIC_MULTIFRACTAL_LOGS_METALLIC_SUPERGOLDEN.md), with reproducible sparse integer combinations, positivity, and optional contraction by rejection rather than clipping.
 - **Q6 and QLG:** the 64-state six-bit configuration space, its graph and cell structures, discrete Dirac constructions, and the question of how quaternionic or two-component fibres can be related to Lorentzian spinors.
 - **Binary icosahedral geometry:** the group (2I), its irreducible representations, the Poincaré quotient (S^3/2I), and Rumin-type spectral and analytic-torsion calculations.
 - **Gauge theory and QFT:** Wilson operators, gauge-covariant discrete operators, QCD-related constructions, and continuum-resolvent questions.
