@@ -2,7 +2,13 @@
 from __future__ import annotations
 
 import json
-from scripts.audit_q6_singular_feec_refinement import build_q6_two_skeleton_refinement
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from scripts.audit_q6_singular_feec_refinement import build_q6_two_skeleton_refinement  # noqa: E402
 
 
 def _flip(point, axes, n):
