@@ -4,13 +4,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import numpy as np
-from scripts.audit_q6_archived_carrier_coframe import (
-    build_edge_lookup, q6_coordinate_squares, radial_frame, cycle_torsion
-)
-from scripts.audit_q6_se3_cartan_bianchi import (
-    IDENTITY, se3_mul, se3_inv, se3_distance, q6_cubes,
-    face_holonomy, random_se3_gauge
-)
 try:
     from scripts.audit_q6_archived_carrier_coframe import (
         build_edge_lookup, q6_coordinate_squares, radial_frame, cycle_torsion
