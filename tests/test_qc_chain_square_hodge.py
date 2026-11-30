@@ -1,6 +1,7 @@
 import unittest
 import numpy as np
 from audits.qc_chain_square_hodge import (
+    filled_square, hodge_decomposition, hodge_energy, hodge_quadratic_form,
     filled_square, hodge_decomposition, hodge_energy,
     hodge_energy_components, spectral_summary,
     reverse_edge_orientation, coherence_from_rayleigh,
@@ -31,11 +32,18 @@ class QCSquareHodgeTests(unittest.TestCase):
         np.testing.assert_allclose(exact, np.zeros(4))
         np.testing.assert_allclose(coexact, f)
         np.testing.assert_allclose(harmonic, np.zeros(4))
+        self.assertAlmostEqual(hodge_quadratic_form(f, self.K), 16.0)
+        self.assertAlmostEqual(hodge_energy(f, self.K), 8.0)
         self.assertAlmostEqual(hodge_energy(f, self.K), 16.0)
 
     def test_imbalanced_flow_energy_two_ways(self):
         f = np.array([2.5, 0.2, 1.5, 0.1])
         components = hodge_energy_components(f, self.K)
+        self.assertAlmostEqual(hodge_quadratic_form(f, self.K), 33.19)
+        self.assertAlmostEqual(hodge_energy(f, self.K), 16.595)
+        self.assertAlmostEqual(components["down_gradient_energy"], 7.35)
+        self.assertAlmostEqual(components["up_curl_energy"], 9.245)
+        self.assertAlmostEqual(components["total"], 16.595)
         self.assertAlmostEqual(hodge_energy(f, self.K), 33.19)
         self.assertAlmostEqual(components["down_gradient_energy"], 14.70)
         self.assertAlmostEqual(components["up_curl_energy"], 18.49)
