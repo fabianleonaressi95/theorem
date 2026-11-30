@@ -38,17 +38,17 @@ Let E be a countable Borel equivalence relation on a standard Borel space X. The
 \[
 R=E\cap(X\times T)
 \]
-has exactly one point in each vertical section R_x={t∈T:xEt}. Its graph therefore defines a Borel function r(x)=t. This is an orbit selector.
+has exactly one point in each vertical section R_x={t∈T:xEt}. The unique uniformization is Borel, and defines r(x)=t. This is an orbit selector.
 
 (3) ⇒ (1): Take Y=X and c=r. By the selector property, xEy implies r(x)=r(y). Conversely, if r(x)=r(y), then xEr(x)=r(y)Ey, so xEy.
 
-(1) ⇒ (2): Consider
+(1) ⇒ (2): Consider the Borel relation
 \[
-R=\{(x,y)\in X\times X:c(x)=c(y)\}.
+S=\{(y,x)\in Y\times X:c(x)=y\}.
 \]
-This is Borel. Since c classifies E-classes and E is countable, every vertical section R_x=c^{-1}({c(x)})=[x]_E is countable. By the Lusin–Novikov uniformization theorem, R is a countable union of graphs of partial Borel functions. Choose the first such function defined at each x, then take the least index in a fixed enumeration. This gives a Borel representative r(x)∈[x]_E. Since c is constant exactly on equivalence classes, this representative is constant on each class. Its range is a Borel transversal. □
+For each y, its vertical section S_y=c^{-1}({y}) is either empty or exactly one E-class. Since E is countable, every such section is countable. By the Lusin–Novikov theorem, S is a countable union of graphs of partial Borel functions g_n:Y⇀X. Their domains cover c(X). Partition c(X) into the Borel sets on which the first defined g_n has index n, and define g(y)=g_n(y) on that piece. Then g is Borel on c(X) (which is Borel by the countable-section projection theorem), and g(y) belongs to the unique E-class coded by y. Set r(x)=g(c(x)). This map is Borel, lies in [x]_E, and is constant on each E-class because c is. Its fixed-point set T={x:r(x)=x} is Borel and contains exactly one point from each class. Hence T is a Borel transversal. □
 
-**Meaning.** For countable Borel orbit relations, smoothness is not merely one sufficient condition among many: it is exactly the criterion for a Borel selector. Amenability is neither a replacement for smoothness nor a selector theorem.
+**Meaning.** For countable Borel orbit relations, smoothness is exactly the criterion for a Borel selector. Amenability is neither a replacement for smoothness nor a selector theorem.
 
 Reference: A. S. Kechris, *Classical Descriptive Set Theory*, Springer, 1995; Lusin–Novikov uniformization theorem.
 
@@ -100,7 +100,7 @@ Implementation:
 
 ## 5. What can be required of a Q6/RGS continuum limit
 
-A defensible positive continuum theorem must first specify a standard Borel limit carrier X_inf, a countable Borel acting group G_inf, and its orbit relation E_inf. Then a sufficient-and-necessary target is:
+A defensible positive continuum theorem must first specify a standard Borel limit carrier X_inf, a countable Borel acting group G_inf, and its orbit relation E_inf. Then a necessary-and-sufficient target is:
 
 \[
 E_\infty\text{ smooth}
