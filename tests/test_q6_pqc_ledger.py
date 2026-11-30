@@ -1,0 +1,61 @@
+import hashlib
+import unittest
+
+from scripts.q6_pqc_ledger import Q6Ledger, canonical_json, merkle_root, q6_edge
+
+
+class TestOnlySigner:
+    """Deterministic test double; emphatically NOT a cryptographic signature."""
+    key_id = "test-key"
+    secret = b"unit-test-only"
+
+    def sign(self, message: bytes) -> bytes:
+        return hashlib.sha256(self.secret + message).digest()
+
+
+def test_only_verify(key_id: str, message: bytes, signature: bytes) -> bool:
+    return key_id == "test-key" and signature == hashlib.sha256(
+        TestOnlySigner.secret + message
+    ).digest()
+
+
+class LedgerTests(unittest.TestCase):
+    def test_q6_edge_is_single_bit_and_canonical(self):
+        self.assertEqual(q6_edge(3, 2), (2, 3))
+        with self.assertRaises(ValueError):
+            q6_edge(0, 3)
+
+    def test_canonical_json_is_order_independent(self):
+        self.assertEqual(canonical_json({"b": 2, "a": 1}),
+                         canonical_json({"a": 1, "b": 2}))
+
+    def test_merkle_empty_and_odd_leaf(self):
+        self.assertEqual(merkle_root([]), hashlib.sha256(b"Q6EMPTY\x00").hexdigest())
+        leaves = [hashlib.sha256(bytes([i])).hexdigest() for i in range(3)]
+        self.assertEqual(merkle_root(leaves), merkle_root(leaves[:2] + [leaves[2]]))
+
+    def test_append_and_verify_chain(self):
+        ledger = Q6Ledger()
+        signer = TestOnlySigner()
+        first = ledger.append(0, 1, {"kind": "transfer", "amount": 7}, signer)
+        second = ledger.append(1, 3, {"kind": "state", "value": "ok"}, signer)
+        self.assertEqual(first.height, 0)
+        self.assertEqual(second.height, 1)
+        self.assertEqual(second.previous_hash, first.block_hash)
+        self.assertTrue(ledger.verify(test_only_verify))
+
+    def test_rejects_non_q6_transition(self):
+        with self.assertRaises(ValueError):
+            Q6Ledger().append(0, 7, {"kind": "bad"}, TestOnlySigner())
+
+    def test_detects_payload_tampering(self):
+        ledger = Q6Ledger()
+        ledger.append(0, 1, {"amount": 7}, TestOnlySigner())
+        block = ledger.blocks[0]
+        tx = block.transactions[0]
+        object.__setattr__(tx, "payload", {"amount": 8})
+        self.assertFalse(ledger.verify(test_only_verify))
+
+
+if __name__ == "__main__":
+    unittest.main()
