@@ -300,7 +300,7 @@ def run(fibre_path: Path, embedding_path: Path, output_path: Path) -> dict:
     report = {
         "title": "Q6 archived-connection carrier coframe and square path-sum audit",
         "classification": {
-            "archived_connection_alignment": "numerically_verified_if_run_passes",
+            "archived_connection_alignment": ("numerically_verified" if not failures else "failed"),
             "all_192_edge_coframes": "explicit_finite_construction",
             "240_square_path_sum": "gauge_covariant_discrete_candidate",
             "continuum_Cartan_limit": "open",

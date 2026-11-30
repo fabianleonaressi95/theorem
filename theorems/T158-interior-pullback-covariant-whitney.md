@@ -160,4 +160,4 @@ Machine-readable report: `results/json/t158_interior_covariant_whitney.json`. Wo
 
 ## 7. Refinement follow-up — T159
 
-[T159 — curved FEEC mesh-refinement audit](T159-curved-feec-mesh-refinement.md) refines the same 32–90–60 surface by factors 1–4 while keeping the parent T158 normal map fixed through parent barycentric coordinates. The lowest covariant Hodge-0 triplet stabilizes numerically from 2.28896737 to 2.37155870; the successive first-eigenvalue increments decrease. This is finite numerical evidence only: spectral convergence, a curved-FEEC error theorem, and the Q6/RGS intertwiner remain open.
+[T159 — curved FEEC mesh-refinement audit](T159-curved-feec-mesh-refinement.md) refines the same 32–90–60 surface by factors 1–4 while keeping the parent T158 normal map fixed through parent barycentric coordinates. [T162](T162-refined-covariant-whitney-commuting-defect.md) measures the covariant Whitney commuting defect on those same refinements and finds an approximately first-order surface-RMS decay. This is finite numerical evidence only: a uniform consistency bound, spectral convergence, a curved-FEEC error theorem, and the Q6/RGS intertwiner remain open.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T161: covariant Whitney commuting-defect scaling on T159 refinements."""
+"""T162: covariant Whitney commuting-defect scaling on T159 refinements."""
 from __future__ import annotations
 import importlib.util
 import json
@@ -14,8 +14,8 @@ def load_module(name, path):
     spec.loader.exec_module(module)
     return module
 
-T157 = load_module("t161_t157", ROOT/"scripts/audit_t157_full_covariant_whitney_curvature.py")
-T159 = load_module("t161_t159", ROOT/"scripts/audit_t159_curved_feec_refinement.py")
+T157 = load_module("t162_t157", ROOT/"scripts/audit_t157_full_covariant_whitney_curvature.py")
+T159 = load_module("t162_t159", ROOT/"scripts/audit_t159_curved_feec_refinement.py")
 FACTORS = (1, 2, 3, 4)
 STEPS = (1e-4, 5e-5)
 ORDER = 3
@@ -135,7 +135,7 @@ def main():
         vals=[x["surface_RMS"] for x in r["finite_difference_results"]]
         assert all(np.isfinite(vals)) and min(vals)>1e-8
         assert r["relative_step_change"]<2e-3
-    out=ROOT/"results/json/t161_refined_covariant_whitney_commuting_defect.json"
+    out=ROOT/"results/json/t162_refined_covariant_whitney_commuting_defect.json"
     out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,indent=2))

@@ -105,7 +105,7 @@ The vesica-axis chart fallback is used at 4, 14, 28 and 62 nodes for \(m=1,2,3,4
 
 **Still open:** the local covariant Whitney consistency/commuting defect \(\mathfrak C_{h,T}=\nabla^A I_{h,T}^0-I_{h,T}^1D_0^A\), including derivatives of the path-transport factors; a rigorous spectral-convergence theorem for this piecewise-smooth connection; a curved-FEEC approximation/error estimate; convergence of the complete Hodge spectra and eigenspaces; a compatible refined Q6/RGS chain map; and any first-principles derivation of \(f\).
 
-T160 subsequently measures the nonzero covariant Whitney commuting defect on the coarsest 32–90–60 mesh, including derivatives of the interior path transports. It does not yet measure the defect on the refined meshes, so its scaling with h remains unknown. The correct conclusion is a finite spectral refinement study plus a coarse-mesh consistency diagnostic, not a continuum theorem. The observed eigenvalue sequence is a useful target for a future convergence proof, while the mismatch with \((0,4,6)\) remains explicit.
+T160 measures the nonzero covariant Whitney commuting defect on the coarsest 32–90–60 mesh. T162 extends that diagnostic to all four refined meshes with the fixed parent normal map and observes approximately first-order RMS decay. This remains a finite numerical study, not a uniform consistency estimate or continuum theorem. The observed eigenvalue sequence is a useful target for a future convergence proof, while the mismatch with \\(0,4,6)\\) remains explicit.
 
 ## 7. Reproduction
 

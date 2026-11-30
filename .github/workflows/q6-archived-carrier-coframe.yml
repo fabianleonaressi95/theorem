@@ -1,0 +1,66 @@
+name: Q6 Archived Carrier Coframe
+
+on:
+  push:
+    paths:
+      - "scripts/audit_q6_archived_carrier_coframe.py"
+      - "src/rgs_seed_64_reconstruction.py"
+      - "data/psu_fibre_connection_matrices.npz"
+      - "data/RGS_PSU_all_matrices.npz"
+      - ".github/workflows/q6-archived-carrier-coframe.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_q6_archived_carrier_coframe.py"
+      - "src/rgs_seed_64_reconstruction.py"
+      - "data/psu_fibre_connection_matrices.npz"
+      - "data/RGS_PSU_all_matrices.npz"
+      - ".github/workflows/q6-archived-carrier-coframe.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: q6-archived-carrier-coframe-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Archived Q6 connection and coframe audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository and LFS data
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install audit dependency
+        run: python -m pip install --upgrade pip numpy
+
+      - name: Verify archived input files
+        run: |
+          test -s data/psu_fibre_connection_matrices.npz
+          test -s data/RGS_PSU_all_matrices.npz
+          test -s scripts/audit_q6_archived_carrier_coframe.py
+
+      - name: Run full-Q6 carrier coframe audit
+        run: |
+          python scripts/audit_q6_archived_carrier_coframe.py \
+            --fibre data/psu_fibre_connection_matrices.npz \
+            --embedding data/RGS_PSU_all_matrices.npz \
+            --out audits/Q6_ARCHIVED_CARRIER_COFRAME_2026-11-27.json
+
+      - name: Upload numerical audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-archived-carrier-coframe-report
+          path: audits/Q6_ARCHIVED_CARRIER_COFRAME_2026-11-27.json
+          if-no-files-found: warn
+          retention-days: 30

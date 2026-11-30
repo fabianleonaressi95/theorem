@@ -17,7 +17,7 @@ The programme does not assume that visual similarity between Chladni patterns, h
 | C02 | Square symmetry and modal degeneracy | Degeneracy/symmetry regression | Implemented baseline |
 | C03 | Perturbation and mode mixing | Controlled symmetry-breaking experiment | Implemented baseline |
 | C04 | Q6 hypercube graph spectral control | Exact graph-Laplacian multiplicity check | Implemented baseline; not a plasma model |
-| C05 | Helicon wave propagation | Geometry-aware electromagnetic eigenmode model | Open |
+| C05 | Helicon wave propagation | Cylindrical cold-plasma Maxwell eigenproblem and validation gate | Model specified; solver open |
 | C06 | Plasma current-drive coupling | Kinetic/EM coupling and comparison with published measurements | Open |
 
 C01–C04 are mathematical/computational controls. They do **not** yet establish predictive superiority of RGS or PRISM over classical spectral methods. C05–C06 remain separate physics work packages.
@@ -81,4 +81,5 @@ The script emits deterministic JSON metrics. It does not retrieve experimental d
 - Add a Kirchhoff–Love plate model with experimentally specified supports and damping.
 - Add measured Chladni nodal-set extraction with uncertainty estimates.
 - Define a geometry-derived RGS/PRISM operator and test it against the same benchmarks.
-- Only then formulate C05; C06 requires a kinetic/electromagnetic model and source-resolved experimental data.
+- Implement and validate the C05 cylindrical cold-plasma Maxwell eigenproblem specified in `projects/CYMATICS_C05_HELICON_MODEL.md`.
+- C06 requires a separate kinetic/electromagnetic absorption and current-drive model with source-resolved experimental data.

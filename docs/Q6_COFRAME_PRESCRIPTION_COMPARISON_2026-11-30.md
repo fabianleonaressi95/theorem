@@ -29,7 +29,7 @@ The B construction passes direct edge reversal, the coframe norm upper bound, 1,
 
 This comparison does **not** select a physical coframe. It shows that a nonzero, gauge-covariant face closure observable is not sufficient to determine the coframe prescription. A variational principle, a continuum reconstruction criterion, or independent geometric data must select between them.
 
-The calculation uses the reconstructed shortest-radial SO(3) connection. It does **not** load or replay the raw A13 NPZ arrays. The archived-link comparison remains a separate gate.
+The comparison script reconstructs the shortest-radial SO(3) connection rather than loading the raw A13 arrays itself. That separate archive gate has now been closed by the successful archive-backed run [46411114538](https://github.com/fabianleonaressi95/theorem/actions/runs/46411114538): it loaded both original NPZ files and verified the archived SO(3) links against the minimal-radial formula with maximum residual 3.77e-15. The archived-link coframe audit independently reproduced B's square path-sum statistics (minimum 0.0719948, mean 1.3223417, maximum 7.7403002) and gauge covariance residual 1.32e-14. Thus the B prescription is now verified against the archived connection, while the comparison script remains an independently reproducible reconstruction.
 
 No continuum Cartan limit, torsion Bianchi field equation, deWit-Nye density, Burgers vector, or physical field equation is claimed.
 

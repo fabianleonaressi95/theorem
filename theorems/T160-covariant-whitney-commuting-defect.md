@@ -73,7 +73,7 @@ This is a numerical derivative audit. It does not replace an analytic formula fo
 
 The supergolden per-triangle RMS ranges from 0.322432071 to 0.466202072. In the regular control, the per-triangle RMS is 0.160350547 to the displayed precision.
 
-The commutator is nonzero in both cases. This demonstrates that the transported nodal and edge Whitney interpolants used in T158 do not satisfy an exact commuting identity on this curved discrete connection. It is not, by itself, evidence of inconsistency under refinement: the scale dependence of this defect must be measured on the nested meshes of T159.
+T162 subsequently measures its scale dependence on the nested T159 meshes and finds approximately first-order RMS decay over refinement factors 1–4; this remains numerical evidence, not an analytic estimate.
 
 ## 4. Interpretation and limits
 
@@ -86,7 +86,7 @@ The commutator is nonzero in both cases. This demonstrates that the transported 
 **Still open**
 1. Derive (dQ_{v,T}) analytically from the pullback sphere connection, including the derivative of both minimal rotations.
 2. Prove a local bound for (|\mathfrak C_{h,T}u|) in terms of mesh size, curvature and suitable Sobolev norms of (u).
-3. Repeat the commutator audit on the nested T159 refinements using the *fixed parent normal map*, not a newly fitted or linearly re-normalized field on each fine triangle.
+3. T162 performs this audit on the nested T159 refinements using the *fixed parent normal map*, not a newly fitted field on each fine triangle; the observed RMS order is close to one.
 4. Establish whether the defect decays at the order required for a curved-FEEC approximation theorem.
 5. Only after these steps, assess spectral convergence and any Q6/RGS chain map. The observed Q6 mismatch remains unchanged.
 
