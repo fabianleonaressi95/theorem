@@ -1,99 +1,125 @@
 # Bach–Escher–Gödel–Measure bridge for Q6–RGS
 
 **Date:** 2026-11-30  
-**Status:** research specification; finite selector obstruction is an exact certificate; continuum claims remain OPEN.  
-**Scope:** formalize the distinction between recursive generation, local/global extension, formal provability, measurable selection, and invariant measure. This document does not claim to solve Banach–Tarski or eliminate the Axiom of Choice.
+**Status:** reuse of prior Q6 laws; finite identities are certified or numerically verified as labelled; continuum selector/measure claims remain OPEN.  
+**Scope:** connect recursion, symmetry, local-to-global obstructions, formal self-reference, regular selection and measure theory using the laws already established in the repository. This is not a claim to solve Banach–Tarski or remove AC.
 
-## 1. Mathematical separation
+## 1. Core correction: do not introduce a synthetic Q6 model
 
-Let a group (G) act on a set or standard Borel space (X).
+The bridge must reuse the repository's actual mathematical structures:
+- standard cubical (Q_6), with 64 vertices, 192 edges and 240 square faces;
+- canonical stored Walsh filtration (E_j), its nested conditional-expectation law and the hypercube Laplacian spectrum;
+- stored Anti-Twin and antipodal involutions, whose bit-flip provenance has been decoded;
+- the D4-orbit metric-graph masses and Bernoulli segment cumulants;
+- D4-Reynolds averaged positive masses and the existing weighted Hodge formulation;
+- the admissible-face (W_2) construction, without silently filling excluded nonplanar cycles.
 
-- **Algebraic layer:** orbits (Gx), stabilizers (G_x), and the quotient relation (E_G).
-- **Descriptive-set layer:** whether (E_G) admits a Borel (or otherwise regular) transversal/selector.
-- **Measure layer:** whether a specified sigma-algebra carries a countably additive invariant measure, or whether only a finitely additive invariant mean is available.
-- **Foundational layer:** the ambient theory (ZF, ZFC, ZF+AD, etc.) and the exact choice principles used in each construction.
+The earlier XOR-regular-action example is mathematically valid as an elementary example of a transitive action without a global fixed point, but it is not the project's operative symmetry/measure law. It is therefore not used as the central certificate in this bridge.
 
-These layers are related but not interchangeable. In particular, amenability concerns invariant means; it does not by itself provide a Borel transversal. A finite group is amenable, yet a nontrivial transitive action need not admit an equivariant section of the orbit map.
+## 2. Bach: the already established recursive/filtration law
 
-## 2. Bach: recursive generation (formal target)
+On the canonical 64-state space, (E_j) is conditional expectation onto functions of the first (j) bits:
+[
+(E_j f)(x)=2^{-(6-j)}sum_{y:,y_{1:j}=x_{1:j}} f(y).
+]
+The exact structural identities are
+[
+E_j^2=E_j=E_j^*,qquad operatorname{rank}E_j=2^j,
+qquad E_jE_k=E_{min(j,k)}.
+]
+The Walsh characters diagonalize the standard hypercube Laplacian:
+[
+L_{Q_6}chi_S=2|S|chi_S,qquad
+operatorname{mult}(2r)=inom 6r.
+]
+This is the actual recursive scale filtration available for the Bach layer. It is finite and nested; it is not by itself a fractal scaling limit.
 
-A recursive system is a tuple ((S,T,s_0)), with state space (S), transition (T:S	o S), and seed (s_0). Its generated orbit is (s_n=T^n(s_0)).
+Repository provenance: `experiments/quantum_fractal_q6/walsh_filtration.py`, `docs/QUANTUM_FRACTAL_Q6_WALSH_FILTRATION_AUDIT.md`, `tests/test_quantum_fractal_q6.py`.
 
-**Bach–Recursion target (OPEN):** specify effective encodings and prove that every generated finite-stage object is computable without invoking a choice function over an uncountable family. A recursion on a fixed, effectively presented sequence is not a general replacement for AC.
+## 3. Escher: use the real local-to-global obstruction and face geometry
 
-Q6 realization: vertices are bit strings in ({0,1}^6); all 64 states and finite transformations can be enumerated exactly.
+The D4 orbit graph has 64 vertices and 256 unoriented orbit edges, not the standard 192-edge cubical 1-skeleton. These are different carriers and must not be conflated.
 
-## 3. Escher: local-to-global obstruction (formal target)
+For an edge of length (L), the already derived local masses are
+[
+M_e^{(0)}=\frac L6\begin{pmatrix}2&1\\1&2\end{pmatrix},
+qquad (W_1)_{ee}=L^{-1}.
+]
+The D4 action is not automatically an ambient Euclidean isometry in the chosen embedding. The correct symmetry restoration is the finite Reynolds average
+[
+\overline W_k=\frac18\sum_{g\in D_4}P_k(g)^T W_{k,\mathrm{raw}}P_k(g),
+]
+which preserves positive definiteness and is D4-invariant.
 
-For a cover ({U_i}), local data (s_i) glue only if they agree on overlaps and satisfy the relevant cocycle/compatibility conditions. In geometric settings, obstruction classes (for example Čech cohomology classes) can prevent global extension.
+The geometric face audit classifies 384 cyclic faces. A combinatorial 2-cycle is not automatically a planar Euclidean square. (W_2) is assigned only on the explicitly admissible nondegenerate parallelogram subfamily, with the declared constant integrated 2-form convention (W_{2,FF}=1/A_F). The chain identity (B_1B_2=0) remains exact.
 
-**Escher Local-to-Global target (OPEN):** identify the carrier, cover, coefficient object, overlap maps, and obstruction class for each proposed Q6/RGS gluing problem. A picture of an impossible staircase is not itself a proof of an obstruction.
+The weighted Hodge stiffness and generalized eigenproblem are
+[
+K_1=B_1^TW_0B_1+B_2W_2B_2^T,qquad K_1x=\lambda W_1x.
+]
+This is the concrete local-to-global bridge: incidence closure, admissible fillings, equivariance and positive metric must all coexist. The full spectrum and continuum convergence are not claimed.
 
-Q6 realization: finite incidence and face-gluing checks are decidable; they do not prove that a continuum carrier is a manifold.
+Repository provenance: `docs/Q6_ORBIT_EDGE_BERNOULLI_MASSES.md`, `docs/Q6_ORBIT_FACE_GEOMETRY_AND_W2.md`, `docs/Q6_REYNOLDS_WEIGHTED_HODGE.md`, `docs/Q6_ADMISSIBLE_FACE_W2.md`, `audits/audit_q6_reynolds_weighted_hodge.py`.
 
-## 4. Gödel: formal systems and choice
+## 4. Bernoulli law already derived on the edge carrier
 
-Gödel's constructible universe gives the relative consistency result that if ZF is consistent, then so is ZF+AC (more precisely, (L\models ZFC)). Cohen's forcing established the independence of AC from ZF, relative to consistency assumptions.
+For arclength coordinate (t\sim\mathrm{Unif}[-1/2,1/2]),
+[
+M(z)=\frac{\sinh(z/2)}{z/2},qquad
+\log M(z)=\sum_{r\ge1}\frac{B_{2r}}{2r(2r)!}z^{2r}.
+]
+Thus
+[
+\mathbb E[t^{2r}]=\frac{1}{2^{2r}(2r+1)},quad
+(\kappa_2,\kappa_4,\kappa_6,\kappa_8)
+=\left(\frac1{12},-\frac1{120},\frac1{252},-\frac1{240}\right).
+]
+These are exact segment laws. They are not yet a face-level Bernoulli correction to (W_2): that requires moments of the actual admissible face measure and a declared quadrature.
 
-The correct statement is not that ZF proves either AC or its negation. Under the standard relative-consistency framing, if ZF is consistent then ZF proves neither AC nor ¬AC.
+## 5. Symmetry law already audited: Anti-Twin and antipodal maps
 
-**Gödel–Choice Independence target (OPEN as a project deliverable):** maintain a formal dependency ledger for each theorem: base theory, choice principle used, regularity assumptions, and whether the statement is known independent. We do not re-prove Gödel/Cohen.
+The canonical stored `Pi_AT` is the bit flip of columns 4,5,6 (1-based), not a coordinate swap. The antipodal operator flips all six bits. Both preserve every prefix conditional-expectation level (E_j); hence their commutators with each (E_j) vanish. This is a structural fact about the stored operators, not evidence for a nontrivial multifractal exponent or scale-hierarchy breaking.
 
-## 5. Measure and selection: precise distinctions
+A coordinate swap crossing the kept/averaged prefix boundary does break the filtration; the existing synthetic swap control demonstrates that the audit detects such a violation. Do not relabel that synthetic control as the stored Anti-Twin map.
 
-A Borel selector for an equivalence relation (E) on (X) is a Borel map (s:X/E\to X) choosing one representative from each class (with the quotient measurable structure specified carefully). For a group action, an equivariant section (s:X/G\to X), where (G) acts trivially on (X/G), must satisfy
-(s([x])=g\,s([x])) for every (g\in G). Thus its selected point must be fixed by all of (G). A nontrivial transitive orbit with no global fixed point has no equivariant section. This is a simple obstruction, not a general theorem about all Borel selectors.
+## 6. Gödel: dependency ledger, not a new theorem about AC
 
-**Equivariant Regular Selector target (OPEN):** state the category (Borel, analytic, Lebesgue measurable), action, quotient sigma-algebra, and equivariance requirement before asserting existence. The finite Q6 certificate below checks one explicit action only.
+Gödel's constructible universe gives the relative consistency of AC with ZF; Cohen's forcing establishes the independence of AC from ZF, under the usual consistency qualifications. The project contribution is an explicit dependency ledger for each statement:
+- base theory (ZF, ZFC, or a stated alternative);
+- choice principle used;
+- regularity class (Borel, analytic, Lebesgue measurable);
+- countable versus finite additivity;
+- constructive/effective versus arbitrary set-theoretic existence.
 
-Amenability of (G) means existence of an invariant mean on an appropriate function space. It does not imply existence of a countably additive invariant probability on every space or a Borel selector for every orbit equivalence relation.
+We do not claim to reprove Gödel or Cohen, and do not infer that a finite Q6 audit settles AC.
 
-**Amenability–Measure target (OPEN):** prove only implication statements with explicit hypotheses on the group, action, topology, sigma-algebra, and measure class. Keep invariant means (finitely additive) separate from countably additive probability measures.
+## 7. Selector and amenability questions: precise target
 
-## 6. Exact finite Q6 certificate
+For an action (G\curvearrowright X), distinguish:
+1. a set-theoretic transversal;
+2. a Borel/analytic/Lebesgue-measurable selector;
+3. an equivariant section of (X\to X/G);
+4. an invariant finitely additive mean;
+5. a countably additive invariant probability measure.
 
-Let (X=\{0,1\}^6) and (G=(\mathbb Z/2\mathbb Z)^6) act by coordinatewise XOR:
-(g\cdot x=x\oplus g).
+These are different existence questions. Amenability supplies invariant means in its appropriate setting; it does not by itself guarantee a Borel transversal or a countably additive invariant probability for every action.
 
-This action is regular and transitive: (|X|=|G|=64), every orbit has 64 elements, and the only point fixed by every group element would have to be fixed by all bit flips, which is impossible. Therefore the orbit map (X\to X/G) has no (G)-equivariant section.
+The actual Q6 symmetry tests currently certify the finite filtration and operator behavior above. They do not establish a general selector theorem. A new selector theorem must name the acting group, standard Borel carrier, orbit relation, quotient sigma-algebra, and required regularity/equivariance.
 
-The implementation in `audits/bach_escher_godel_measure_bridge.py` enumerates all states and group elements and computes the fixed-point set exactly. The result is a finite combinatorial certificate, not an appeal to floating-point numerics and not a statement about the continuum.
+## 8. Six deliverables and status
 
-## 7. Six deliverables and epistemic status
-
-| Deliverable | Precise target | Status |
+| Deliverable | Reused law / proof obligation | Status |
 |---|---|---|
-| Bach–Recursion | Effective finite-stage generation with explicit encoding | OPEN |
-| Escher Local-to-Global | Explicit gluing complex and obstruction class | OPEN |
-| Gödel–Choice Independence | Dependency ledger; classical independence theorem cited, not reproved | CONDITIONAL / OPEN |
-| Equivariant Regular Selector | Existence/nonexistence under stated descriptive-set hypotheses | OPEN; one finite obstruction certified |
-| Amenability–Measure Compatibility | Separate invariant means from countably additive measures | OPEN |
-| Q6 Continuum Regularity | Prove a specified convergence/regularity theorem for a specified sequence of carriers/measures | CONJECTURE |
+| Bach–Recursion | (E_j) nested conditional-expectation filtration; finite Walsh spectrum | Existing finite law; continuum extension OPEN |
+| Escher Local-to-Global | (B_1B_2=0), admissible face fillings, D4 Reynolds masses | Exact finite identities; global carrier/convergence OPEN |
+| Gödel–Choice Independence | formal dependency ledger; Gödel/Cohen results | Classical theorem; project ledger OPEN |
+| Equivariant Regular Selector | descriptive-set hypotheses for the actual group action | OPEN |
+| Amenability–Measure Compatibility | invariant mean vs countably additive measure | OPEN, hypotheses to be fixed |
+| Q6 Continuum Regularity | compatible carrier/action/measure sequence and convergence theorem | CONJECTURE |
 
-No item is labelled PROVED as a new general theorem. The finite XOR-action result is labelled EXACT_CERTIFICATE.
+## 9. Reproducible bridge audit
 
-## 8. Continuum bridge: what must be supplied
-
-A valid continuum-limit theorem must specify at least:
-1. a sequence of finite carriers (X_n), embeddings/projections, and compatible group actions;
-2. the topology and sigma-algebras on the limiting space;
-3. the measures (mu_n), their normalization and tightness/compactness assumptions;
-4. the mode of convergence (weak, setwise, projective, or another explicit topology);
-5. invariance and measurability properties that are stable under that convergence;
-6. whether selectors are required to be Borel, measurable, equivariant, or merely set-theoretic.
-
-Finite enumeration alone does not establish any of these continuum properties.
-
-## 9. References
-
-- K. Gödel, *The Consistency of the Axiom of Choice and of the Generalized Continuum-Hypothesis with the Axioms of Set Theory*, Annals of Mathematics Studies 3, Princeton (1940).
-- P. J. Cohen, *The Independence of the Continuum Hypothesis*, Proc. Natl. Acad. Sci. USA 50 (1963), 1143–1148; and *The Independence of the Continuum Hypothesis, II*, 51 (1964), 105–110. The forcing method also yields the standard independence framework for AC.
-- S. Banach and A. Tarski, *Sur la décomposition des ensembles de points en parties respectivement congruentes*, Fundamenta Mathematicae 6 (1924), 244–277.
-- J. von Neumann, *Zur allgemeinen Theorie des Masses*, Fundamenta Mathematicae 13 (1929), 73–116.
-- A. S. Kechris, *Classical Descriptive Set Theory*, Springer (1995).
-- A. L. T. Paterson, *Amenability*, American Mathematical Society (1988).
-
-## 10. Reproducibility
+`audits/bach_escher_godel_measure_bridge.py` now composes the existing Walsh filtration audit and exact Bernoulli segment law. Tests check the nested projections, Walsh Laplacian spectrum, stored Anti-Twin bit-flip provenance and cumulants. It does not generate a substitute Q6 action.
 
 Run:
 ```bash
@@ -101,7 +127,23 @@ python -m unittest tests.test_bach_escher_godel_measure_bridge -v
 python audits/bach_escher_godel_measure_bridge.py
 ```
 
-Expected exact audit:
-```json
-{"equivariant_section_exists": false, "global_fixed_points": 0, "group_order": 64, "orbit_size": 64, "status": "EXACT_CERTIFICATE", "vertices": 64}
-```
+## 10. Continuum theorem: minimum hypotheses
+
+To pass from the finite laws to a continuum statement, specify:
+1. a sequence of carriers and embeddings, including whether the carrier is the cubical (Q_6) complex or the distinct D4-orbit complex;
+2. compatible group actions and induced actions on cochains;
+3. sigma-algebras and regularity class;
+4. normalized measures, tightness/compactness and mode of convergence;
+5. stability of invariance, selector regularity and additivity under that convergence;
+6. whether the target is a transversal, measurable selector, invariant mean or countably additive probability.
+
+Finite enumeration, Walsh diagonalization and positive Reynolds masses do not alone prove a continuum regularity theorem or remove Banach–Tarski.
+
+## 11. References and repository provenance
+
+- K. Gödel, *The Consistency of the Axiom of Choice and of the Generalized Continuum-Hypothesis with the Axioms of Set Theory*, Annals of Mathematics Studies 3 (1940).
+- P. J. Cohen, *The Independence of the Continuum Hypothesis*, PNAS 50 (1963), 1143–1148; 51 (1964), 105–110.
+- S. Banach and A. Tarski, *Sur la décomposition des ensembles de points en parties respectivement congruentes*, Fundamenta Mathematicae 6 (1924), 244–277.
+- J. von Neumann, *Zur allgemeinen Theorie des Masses*, Fundamenta Mathematicae 13 (1929), 73–116.
+- A. S. Kechris, *Classical Descriptive Set Theory*, Springer (1995).
+- A. L. T. Paterson, *Amenability*, AMS (1988).
