@@ -29,3 +29,13 @@ def test_action_derived_metric_is_symmetric_positive_semidefinite():
     assert np.allclose(H, H.T, atol=1e-12)
     assert np.linalg.eigvalsh(H).min() > -1e-9
     assert np.linalg.norm(H @ np.ones(64)) < 1e-8
+
+
+def test_action_derived_ground_state_berry_control_is_trivial():
+    from audits.morphodynamics.q6_rgs_action_strain import action_derived_berry_holonomy
+    result = action_derived_berry_holonomy(
+        band_index=0, amplitude=0.02, steps=24
+    )
+    assert result["minimum_spectral_gap"] > 1e-9
+    assert result["minimum_neighbor_overlap"] > 0.99
+    assert abs(result["berry_phase_radians"]) < 1e-7
