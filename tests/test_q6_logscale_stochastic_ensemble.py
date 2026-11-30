@@ -5,6 +5,7 @@ import numpy as np
 
 from scripts.q6_logscale_stochastic_ensemble import (
     sample_logscale_ensemble, verify_log_product_identity,
+    connection_from_log_scale, coframe_from_log_scale,
 )
 
 
@@ -67,6 +68,20 @@ class TestStochasticLogScaleEnsemble(unittest.TestCase):
             max_active=2, contractions_only=False,
         )
         self.assertTrue(np.all(np.count_nonzero(ensemble.coefficients, axis=1) <= 2))
+
+    def test_generated_log_scale_builds_so3_connection(self):
+        axis = np.array([1.0, 0.0, 0.0])
+        omega = connection_from_log_scale(-0.73, axis, orientation=1, kappa=1.2)
+        reverse = connection_from_log_scale(-0.73, axis, orientation=-1, kappa=1.2)
+        np.testing.assert_allclose(omega.T @ omega, np.eye(3), atol=1e-12)
+        np.testing.assert_allclose(np.linalg.det(omega), 1.0, atol=1e-12)
+        np.testing.assert_allclose(reverse, omega.T, atol=1e-12)
+
+    def test_generated_log_scale_preserves_oriented_coframe(self):
+        axis = np.array([0.0, 1.0, 0.0])
+        delta = coframe_from_log_scale(-0.5, 4.0, axis, orientation=-1)
+        self.assertAlmostEqual(np.linalg.norm(delta), 4.0 * np.exp(-0.5))
+        np.testing.assert_allclose(delta, -4.0 * np.exp(-0.5) * axis)
 
     def test_invalid_nonpositive_source_rejected(self):
         bad = dict(self.sections)
