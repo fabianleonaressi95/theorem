@@ -1,0 +1,53 @@
+name: Q6 PQC ledger prototype
+
+on:
+  pull_request:
+    paths:
+      - "scripts/q6_pqc_ledger.py"
+      - "tests/test_q6_pqc_ledger.py"
+      - "scripts/q6_bft_consensus.py"
+      - "scripts/q6_face_response.py"
+      - "scripts/q6_geometry_audit.py"
+      - "tests/test_q6_geometry_audit.py"
+      - "tests/test_q6_bft_consensus.py"
+      - "tests/test_q6_face_response.py"
+      - "scripts/psu_q6_fuller_multifractal.py"
+      - "scripts/q6_geometry_audit.py"
+      - "tests/test_q6_geometry_audit.py"
+      - "research/Q6_PRISM_PQC_LEDGER_ARCHITECTURE.md"
+      - ".github/workflows/q6-pqc-ledger.yml"
+  push:
+    branches:
+      - main
+      - 'research/**'
+    paths:
+      - "scripts/q6_pqc_ledger.py"
+      - "tests/test_q6_pqc_ledger.py"
+      - "scripts/q6_bft_consensus.py"
+      - "tests/test_q6_bft_consensus.py"
+      - "scripts/q6_face_response.py"
+      - "tests/test_q6_face_response.py"
+      - "scripts/q6_geometry_audit.py"
+      - "tests/test_q6_geometry_audit.py"
+      - "scripts/psu_q6_fuller_multifractal.py"
+      - "research/Q6_PRISM_PQC_LEDGER_ARCHITECTURE.md"
+      - ".github/workflows/q6-pqc-ledger.yml"
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install geometry audit dependency
+        run: python -m pip install numpy
+      - name: Run Q6 ledger tests
+        run: python -m unittest discover -s tests -p 'test_q6_pqc_ledger.py' -v
+      - name: Run four-validator BFT tests
+        run: python -m unittest discover -s tests -p 'test_q6_bft_consensus.py' -v
+      - name: Run 120/240/1/2 face-response tests
+        run: python -m unittest discover -s tests -p 'test_q6_face_response.py' -v
+      - name: Run proof-carrying Q6 Cartan geometry audit tests
+        run: python -m unittest discover -s tests -p 'test_q6_geometry_audit.py' -v
