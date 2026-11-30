@@ -10,6 +10,7 @@ on:
   push:
     branches:
       - main
+      - 'research/**'
     paths:
       - "scripts/q6_pqc_ledger.py"
       - "tests/test_q6_pqc_ledger.py"
