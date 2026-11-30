@@ -73,8 +73,9 @@ after mapping the generated directional scales to the relevant edge family.
 
 The tests establish deterministic reproducibility for a fixed seed, exact
 log-product reconstruction to floating-point tolerance, positivity,
-optional contraction, signed coefficients, sparsity, and rejection of
-invalid input. They do **not** establish a universal multifractal spectrum,
+optional contraction, signed coefficients, sparsity, rejection of
+invalid input, SO(3) orthogonality/determinant and exact reverse-link
+inversion, plus oriented coframe reconstruction. They do **not** establish a universal multifractal spectrum,
 a probability law derived from material physics, or persistent nonzero Cartan
 torsion for every random realization.
 
