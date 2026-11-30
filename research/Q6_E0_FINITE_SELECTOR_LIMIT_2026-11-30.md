@@ -19,7 +19,7 @@ s_n(x)=0^n\,x_{n+1}x_{n+2}\cdots.
 \]
 For every n, this is in the same orbit as x under the finite subgroup G_n. The finite selector is continuous: it depends continuously on the unchanged tail and replaces a finite prefix by zero.
 
-The audit audits/q6_e0_limit.py exhaustively checks the finite-cube selector and finite-cylinder invariance identities. These are exact finite checks, not a proof of the continuum theorem.
+The audit script audits/q6_e0_limit.py exhaustively checks the finite-cube selector and finite-cylinder invariance identities. These are exact finite checks, not a proof of the continuum theorem.
 
 ## 2. The limit relation E0
 
