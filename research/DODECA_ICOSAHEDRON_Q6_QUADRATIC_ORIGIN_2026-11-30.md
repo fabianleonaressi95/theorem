@@ -1189,3 +1189,5 @@ Implementation:
 
 The coefficient \(\Delta^2 f=1/120\) remains **OPEN**; this construction
 does not establish it.
+
+CI verification: [run 46509421694](https://github.com/fabianleonaressi95/theorem/actions/runs/46509421694) passed on the local all-axis construction: the exact audit completed and all 36 partition/two-sheet regression tests passed.
