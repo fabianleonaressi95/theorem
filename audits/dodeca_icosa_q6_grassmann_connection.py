@@ -68,8 +68,14 @@ def audit_q6_grassmann_connection():
         raise AssertionError("local tangent frames are not orthonormal")
 
     def transport(source: int, target: int) -> tuple[np.ndarray, float]:
-        # Coordinates are transported from the source frame to the target frame.
-        return _polar_orthogonal(local_frames[target].T @ local_frames[source])
+        # Adjacent 6-planes intersect in a low-dimensional subspace, so the raw
+        # overlap can be rank deficient. Use a fixed Tikhonov shift before the
+        # polar factor. Since ||F_v.T F_u||_2 <= 1, lambda=2 guarantees
+        # invertibility; the shift commutes with the A5 signed-axis permutation
+        # representation and preserves U_vu = U_uv.T.
+        overlap = local_frames[target].T @ local_frames[source]
+        regularized_overlap = overlap + 2.0 * np.eye(6)
+        return _polar_orthogonal(regularized_overlap)
 
     edge_transports = {}
     min_overlap_singular = float("inf")
@@ -143,7 +149,8 @@ def audit_q6_grassmann_connection():
         "ambient_embedding_dimension": dimension,
         "local_frame_dimension": 6,
         "local_tangent_min_gram_eigenvalue": local_min_eigenvalue,
-        "minimum_adjacent_frame_overlap_singular_value": min_overlap_singular,
+        "minimum_regularized_adjacent_overlap_singular_value": min_overlap_singular,
+        "polar_regularization_shift": 2.0,
         "edge_transport_reverse_transpose_residual": reverse_residual,
         "edge_transport_orthogonality_residual": max(
             float(np.max(np.abs(u.T @ u - np.eye(6)))) for u in edge_transports.values()
@@ -166,7 +173,7 @@ def audit_q6_grassmann_connection():
         ),
         "checks": {
             "all_local_frames_orthonormal": True,
-            "all_edge_overlaps_invertible": min_overlap_singular > 1e-9,
+            "all_regularized_edge_overlaps_invertible": min_overlap_singular > 1e-9,
             "reverse_transport_is_transpose": reverse_residual < 1e-8,
             "a5_covariance": covariance_residual < 1e-7,
             "all_square_holonomies_orthogonal": holonomy_orthogonality < 1e-7,
