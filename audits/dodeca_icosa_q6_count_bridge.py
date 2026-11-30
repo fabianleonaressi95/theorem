@@ -161,3 +161,38 @@ def signed_symmetry_audit():
             "q6_square_count":len(q6_square_faces()),"square_orbit_sizes":sizes,
             "orbit_size_histogram":{n:sizes.count(n) for n in sorted(set(sizes))},
             "signed_action_transitive_on_squares":len(sizes)==1}
+
+
+def flag_normalized_taylor_data():
+    """Exact quadratic model from a uniform flag atom and equal curvature axiom.
+
+    The normalized counting measure assigns mass 1/120 to each of the 120
+    dodecahedral flags. The model postulates that both initial linear response
+    and constant second derivative equal this single-flag mass. This is an
+    explicit constitutive assumption, not a consequence of flag counting.
+    """
+    n_flags = platonic_flag_counts()[0]
+    atom = Fraction(1, n_flags)
+    f0, first_derivative, second_derivative = Fraction(1,2), atom, atom
+    coefficients = (f0, first_derivative, second_derivative / 2)
+    return {
+        "flag_count": n_flags,
+        "single_flag_mass": atom,
+        "f0": f0,
+        "first_derivative_at_zero": first_derivative,
+        "second_derivative": second_derivative,
+        "polynomial_coefficients": coefficients,
+        "polynomial_values_at_0_1_2": tuple(
+            evaluate(coefficients, x) for x in (0,1,2)
+        ),
+        "second_forward_difference": second_derivative,
+        "assumption_status": "CONDITIONAL: equal linear response and curvature per flag atom",
+    }
+
+
+def forward_difference(coefficients, x):
+    return evaluate(coefficients, x+1) - evaluate(coefficients, x)
+
+
+def second_forward_difference(coefficients, x):
+    return forward_difference(coefficients, x+1) - forward_difference(coefficients, x)
