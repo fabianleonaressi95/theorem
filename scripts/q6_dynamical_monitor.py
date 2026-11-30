@@ -92,7 +92,8 @@ def causal_green_kubo(history,dt,max_lag):
     x=np.asarray(history,dtype=float)
     if x.ndim!=2 or x.shape[1]!=6 or x.shape[0]<max_lag+2: raise ValueError("history must be (n,6)")
     if not np.all(np.isfinite(x)): raise ValueError("history must be finite")
-    if not np.isfinite(dt) or dt<=0 or not np.isfinite(max_lag) or max_lag<1: raise ValueError("dt and max_lag must be positive and finite")
+    if not np.isfinite(dt) or dt<=0 or not np.isfinite(max_lag) or not float(max_lag).is_integer() or max_lag<1: raise ValueError("dt and max_lag must be positive and finite; max_lag must be an integer")
+    max_lag=int(max_lag)
     x=x-x.mean(axis=0,keepdims=True); cov=[]
     for lag in range(max_lag+1):
         a=x[lag:]; b=x[:len(x)-lag] if lag else x
@@ -136,6 +137,20 @@ class EDMDModel:
     tau_res: float
     input_mean: np.ndarray
     input_scale: np.ndarray
+    train_end: int = -1
+    val_start: int = -1
+    n_transitions: int = -1
+
+
+def edmd_required_embargo(feature_lag):
+    """Minimum embargo (in transition units) for a feature pipeline whose
+    observable at window t depends on raw data going back ``feature_lag``
+    windows.  The purge must exceed the feature memory on BOTH sides of
+    the split, so the required embargo equals the feature lag itself.
+    """
+    if not float(feature_lag).is_integer() or feature_lag < 0:
+        raise ValueError("feature_lag must be a nonnegative integer")
+    return int(feature_lag)
 
 
 def fit_edmd(z,inputs=None,ridge=1e-6,tau_quantile=0.99,embargo=0):
@@ -144,7 +159,7 @@ def fit_edmd(z,inputs=None,ridge=1e-6,tau_quantile=0.99,embargo=0):
     if not np.all(np.isfinite(z)): raise ValueError("z must be finite")
     if embargo<0 or not float(embargo).is_integer(): raise ValueError("embargo must be a nonnegative integer")
     embargo=int(embargo)
-    if not np.isfinite(ridge) or ridge<0: raise ValueError("ridge must be finite and nonnegative")
+    if not np.isfinite(ridge) or ridge<=0: raise ValueError("ridge must be finite and positive (normal equations need lambda>0)")
     # Establish the chronological train/held-out boundary before fitting ANY
     # scale. Robust statistics must not see the held-out transitions.
     # Transitions are indexed t = 0..n-1 mapping psi[t] -> psi[t+1].
@@ -177,7 +192,8 @@ def fit_edmd(z,inputs=None,ridge=1e-6,tau_quantile=0.99,embargo=0):
         forced=(uval@(b.T@w)) if u.shape[1] else 0.0
         residuals.append(np.linalg.norm(yv@w-lam*(xv@w)-forced)/(np.linalg.norm(xv@w)+1e-12))
     residuals=np.asarray(residuals,float)
-    return EDMDModel(k,b,mu,sd,vals,vecs,residuals,calibrate_tau_res(residuals,tau_quantile),am,ass)
+    return EDMDModel(k,b,mu,sd,vals,vecs,residuals,calibrate_tau_res(residuals,tau_quantile),am,ass,
+                     tr_end,va_start,n)
 
 
 def koopman_prediction_residual(model,z_prev,z_now,input_now=None):
