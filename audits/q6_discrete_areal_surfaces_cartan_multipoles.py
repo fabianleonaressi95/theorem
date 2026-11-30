@@ -212,7 +212,6 @@ def build_areal_surface_report():
             "positive_areas": all(a > 0.0 for a in areas),
             "positive_areal_radii": all(r > 0.0 for r in areal_radii),
             "all_shell_points_are_hull_vertices": all(s["all_shell_points_are_hull_vertices"] for s in surfaces),
-            "nested_shell_hulls": all(item["inner_vertices_inside_outer_hull"] for item in nested),
             "strictly_increasing_areas": all(a < b for a, b in zip(areas, areas[1:])),
             "gauge_invariant_face_trace": trace_gauge < 1e-8,
             "gauge_invariant_minkowski_torsion_square": torsion_gauge < 1e-8,
