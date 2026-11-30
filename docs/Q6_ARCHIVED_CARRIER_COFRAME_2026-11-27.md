@@ -4,7 +4,7 @@
 
 This is the full-Q6 extension of the four-point carrier-derived construction. It uses the original 64-site embedding, the 192 archived oriented PSU links, and the 240 coordinate-square faces. Unlike the tetrahedral fixture, it uses the actual Q6 edge and square incidence.
 
-**Classification:** finite construction; archived-link alignment, edge identities, and gauge/ambient covariance numerically verified on the original NPZ archives (workflow run 46410861914). The square path sum remains a gauge-covariant discrete candidate; no continuum Cartan theorem or torsion Bianchi identity is asserted.
+**Classification:** finite construction; archived-link alignment, edge identities, and gauge/ambient covariance numerically verified on the original NPZ archives (workflow run 46411081324). The square path sum remains a gauge-covariant discrete candidate; no continuum Cartan theorem or torsion Bianchi identity is asserted.
 
 ## 1. Indexing and archive alignment
 
@@ -69,7 +69,7 @@ python scripts/audit_q6_archived_carrier_coframe.py
 
 The script writes `audits/Q6_ARCHIVED_CARRIER_COFRAME_2026-11-27.json`. It checks all 192 edge coframes, all 240 square path sums, direct edge reversal, radial-axis preservation, local (SO(3)) integrity, normal/embedding and archived-link formula fits, 1,000 independent local-frame gauge changes, and 100 common ambient rotations with the frames transported along with the carrier.
 
-Successful archive-backed run: [GitHub Actions run 46410861914](https://github.com/fabianleonaressi95/theorem/actions/runs/46410861914). The run consumed the checked-in A13 fibre archive and RGS embedding archive, completed with no failures, and uploaded the JSON report as artifact 15374180849.
+Successful archive-backed run: [GitHub Actions run 46411081324](https://github.com/fabianleonaressi95/theorem/actions/runs/46411081324). The run consumed the checked-in A13 fibre archive and RGS embedding archive, completed with no failures, and uploaded the JSON report as artifact 15374180849.
 
 Measured residuals (tolerance 1e-10):
 
