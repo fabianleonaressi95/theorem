@@ -142,18 +142,46 @@ def square_grid_complex(nx: int, ny: int) -> CellComplex:
 # Chain-complex identity and Hodge Laplacians
 # ---------------------------------------------------------------------------
 
+def _validated_boundaries(B1: np.ndarray, B2: np.ndarray,
+                         tol: float = 1e-10) -> tuple[np.ndarray, np.ndarray]:
+    """Validate dimensions, finite entries and the chain identity B1 @ B2 = 0."""
+    if not np.isfinite(tol) or tol <= 0:
+        raise ValueError("tol must be finite and positive")
+    B1 = np.asarray(B1, dtype=float)
+    B2 = np.asarray(B2, dtype=float)
+    if B1.ndim != 2 or B2.ndim != 2:
+        raise ValueError("B1 and B2 must be two-dimensional matrices")
+    if B1.shape[1] != B2.shape[0]:
+        raise ValueError("B1 columns must equal B2 rows")
+    if not np.all(np.isfinite(B1)) or not np.all(np.isfinite(B2)):
+        raise ValueError("boundary matrices must contain only finite values")
+    residual = float(np.max(np.abs(B1 @ B2))) if B1.shape[0] and B2.shape[1] else 0.0
+    scale = max(1.0, float(np.linalg.norm(B1, ord=np.inf)) *
+                float(np.linalg.norm(B2, ord=np.inf)))
+    if residual > tol * scale:
+        raise ValueError(f"chain identity B1 @ B2 = 0 violated (residual={residual:g})")
+    return B1, B2
+
+
 def check_chain_identity(B1: np.ndarray, B2: np.ndarray) -> float:
-    """Return ||B1 @ B2||_max; zero iff the chain identity holds."""
-    return float(np.max(np.abs(B1 @ B2)))
+    """Return ||B1 @ B2||_max; validates dimensions and finite entries."""
+    B1 = np.asarray(B1, dtype=float)
+    B2 = np.asarray(B2, dtype=float)
+    if B1.ndim != 2 or B2.ndim != 2 or B1.shape[1] != B2.shape[0]:
+        raise ValueError("incompatible boundary-matrix dimensions")
+    if not np.all(np.isfinite(B1)) or not np.all(np.isfinite(B2)):
+        raise ValueError("boundary matrices must contain only finite values")
+    product = B1 @ B2
+    return float(np.max(np.abs(product))) if product.size else 0.0
 
 
 def hodge_laplacians(B1: np.ndarray, B2: np.ndarray):
-    """Return (Delta0, Delta1, Delta2) Hodge Laplacians.
+    """Return (Delta0, Delta1, Delta2) after checking the chain-complex identity.
 
-    Delta0 = B1 @ B1.T          (vertex Laplacian)
-    Delta1 = B1.T @ B1 + B2 @ B2.T   (edge Laplacian)
-    Delta2 = B2.T @ B2          (face Laplacian)
+    Delta0 = B1 @ B1.T; Delta1 = B1.T @ B1 + B2 @ B2.T;
+    Delta2 = B2.T @ B2. A failed B1 @ B2 = 0 identity is rejected.
     """
+    B1, B2 = _validated_boundaries(B1, B2)
     return (B1 @ B1.T,
             B1.T @ B1 + B2 @ B2.T,
             B2.T @ B2)
@@ -268,35 +296,50 @@ def uniform_flow_energy(Delta1: np.ndarray, amplitude: float = 1.0) -> float:
 # ---------------------------------------------------------------------------
 
 def hodge_decomposition(f: Sequence[float], B1: np.ndarray,
-                        B2: np.ndarray) -> dict:
-    """Decompose an edge cochain f into gradient + co-gradient + harmonic.
+                        B2: np.ndarray, tol: float = 1e-10) -> dict:
+    """Orthogonally decompose f and independently project onto ker(Delta1).
 
-    Returns a dict with:
-      * ``gradient``    — component in im(B1.T)  (exact/coboundary part)
-      * ``co_gradient`` — component in im(B2)    (coexact part)
-      * ``harmonic``    — component in ker(Delta1) (harmonic part)
-      * ``reconstruction_residual`` — ||f - (g + c + h)||
-
-    The three components are mutually orthogonal when computed via
-    orthogonal projection onto the respective subspaces.
+    The harmonic component is computed from the numerical nullspace of Delta1;
+    it is not defined as the reconstruction remainder. Invalid chain matrices,
+    non-finite data and incompatible cochain dimensions raise ValueError.
     """
+    B1, B2 = _validated_boundaries(B1, B2, tol=tol)
     f = np.asarray(f, dtype=float)
-    D0, D1, D2 = hodge_laplacians(B1, B2)
+    if f.ndim != 1 or f.shape[0] != B1.shape[1]:
+        raise ValueError("f must be a one-dimensional cochain with one value per edge")
+    if not np.all(np.isfinite(f)):
+        raise ValueError("f must contain only finite values")
+    D0, D1, _ = hodge_laplacians(B1, B2)
 
-    # Gradient part: orthogonal projection of f onto im(B1.T).
+    # Orthogonal projection onto im(B1.T) and im(B2).
     G = B1.T @ np.linalg.pinv(D0) @ B1 @ f if D0.size else np.zeros_like(f)
-    # Co-gradient part: projection onto im(B2) via pinv of the face Gramian.
     Gf = B2.T @ B2
     C = B2 @ np.linalg.pinv(Gf) @ B2.T @ f if Gf.size else np.zeros_like(f)
-    H = f - G - C
 
+    # Independent harmonic projection: eigenvectors spanning ker(Delta1).
+    eigenvalues, eigenvectors = np.linalg.eigh(D1)
+    spectral_scale = max(1.0, float(np.max(np.abs(eigenvalues)))
+                         if eigenvalues.size else 1.0)
+    if eigenvalues.size and float(np.min(eigenvalues)) < -tol * spectral_scale:
+        raise ValueError("Delta1 is not positive semidefinite")
+    kernel = eigenvectors[:, eigenvalues <= tol * spectral_scale]
+    H = kernel @ (kernel.T @ f) if kernel.shape[1] else np.zeros_like(f)
+
+    residual = float(np.linalg.norm(f - G - C - H))
+    orthogonality = {
+        "gradient_co_gradient": float(G @ C),
+        "gradient_harmonic": float(G @ H),
+        "co_gradient_harmonic": float(C @ H),
+    }
+    harmonic_residual = float(np.linalg.norm(D1 @ H))
     return {
         "gradient": G,
         "co_gradient": C,
         "harmonic": H,
-        "reconstruction_residual":
-            float(np.linalg.norm(f - (G + C + H))),
+        "reconstruction_residual": residual,
         "harmonic_norm": float(np.linalg.norm(H)),
+        "harmonic_laplacian_residual": harmonic_residual,
+        "orthogonality_residuals": orthogonality,
     }
 
 
