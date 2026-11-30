@@ -95,3 +95,23 @@ For (V=\{v_0,v_1,v_2,v_3\}), one faulty validator is tolerated ((f=1)); each cer
 
 - `scripts/q6_bft_consensus.py`: vote domain, validator configuration, quorum certificates, anti-equivocation vote book and PREPARE→COMMIT coordinator.
 - `tests/test_q6_bft_consensus.py`: quorum threshold, signature and membership checks, duplicate/equivocation rejection, phase ordering and finalization tests.
+
+
+## Q6 face response map: 120 / 240 / 1/2 (research v0.1)
+
+We add the exact scalar map
+
+\[
+f(x)=\frac12+\frac{x}{120}+\frac{x^2}{240},\qquad x\in[-1,1].
+\]
+
+The constants are structurally motivated by the Q6 square-face count (240), its half-count (120), and the balanced baseline 1/2. For a normalized signed face observable, the linear term retains orientation sensitivity while the quadratic term contributes an even correction. On the declared domain,
+\[
+f'(x)=\frac{1+x}{120}\geq0,\qquad
+f([-1,1])=[119/240,123/240].
+\]
+The implementation uses exact rational arithmetic and applies the map independently to each of the 240 ordered face slots. It deliberately does not average the face profile, so anisotropy is retained.
+
+**Interpretation boundary:** the function is presently a bounded face-audit response map. The input (x) must be supplied by a separately specified and normalized geometric observable (for example, an oriented face-holonomy/curvature scalar); this PR does not claim that derivation is complete. The output is not a probability, consensus voting weight, validator stake, cryptographic hash, entropy source, or security parameter. BFT quorum remains unweighted at (2f+1=3) for the four-validator profile. A future coupling to Cartan/Hodge data must define units, orientation conventions, gauge covariance and refinement behavior before being used in consensus decisions.
+
+Files: `scripts/q6_face_response.py`, `tests/test_q6_face_response.py`.
