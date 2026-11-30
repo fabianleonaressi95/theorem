@@ -17,6 +17,8 @@ class TestAntipodalLocalSystem(unittest.TestCase):
         )
         self.assertEqual(r["untwisted"]["betti_degrees_0_to_5"],
                          [1, 0, 0, 0, 0, 1])
+        self.assertEqual(r["untwisted"]["boundary_ranks_degrees_1_to_5_mod_prime"],
+                         [31, 65, 55, 25, 5])
 
     def test_nontrivial_sign_local_system_is_acyclic_over_Q(self):
         r = self.result
@@ -25,6 +27,8 @@ class TestAntipodalLocalSystem(unittest.TestCase):
         self.assertEqual(r["twisted"]["betti_degrees_0_to_5"],
                          [0, 0, 0, 0, 0, 0])
         self.assertTrue(r["twisted"]["ranks_certified_over_Q"])
+        self.assertEqual(r["twisted"]["boundary_ranks_degrees_1_to_5_mod_prime"],
+                         [32, 64, 56, 24, 6])
         self.assertEqual(r["twisted"]["d_squared_max_abs_residuals"],
                          [0, 0, 0, 0])
 
