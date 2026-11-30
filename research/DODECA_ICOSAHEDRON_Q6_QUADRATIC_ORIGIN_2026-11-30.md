@@ -1109,54 +1109,67 @@ CI passed on run [46506837334](https://github.com/fabianleonaressi95/theorem/act
 It does not derive \(\Delta^2 f=1/120\), which remains **OPEN**.
 
 
-## 3.19 Exact rational dodecahedron-to-Q6 chain extension: a negative transport result
+## 3.19 Nonzero antipodal transport of the dodecahedral orientation class
 
-The T146 barycentric vertex map and averaged-shortest-path edge map already
-give rational chain data from the polar-dual dodecahedron into Q6. We now
-complete the pentagonal face map over \(\mathbb Q\), rather than using the
-floating-point Moore–Penrose pseudoinverse used in the older spectral audit.
+The first deterministic RREF solution of
+\[
+B_2C_2=C_1D_2
+\]
+with free variables set to zero, followed by antipodal averaging, happened
+to send the dodecahedral fundamental cycle \(z_D\) to zero. That was a
+choice of solution, not an obstruction: the face-filling equation has
+nontrivial freedom by Q6 2-cycles.
 
-Let \(C_0,C_1\) be the T146 maps, \(D_2\) the oriented dodecahedral
-pentagon boundary, and \(B_2\) the cubical Q6 square boundary. We solve
+We now construct an explicit nonzero equivariant extension without changing
+the already fixed vertex and edge maps. Choose the antipodal pair of
+oriented Q6 3-cells with free axes \((0,1,2)\) and fixed coordinates
+\((3,4,5)=(0,0,0)\) or \((1,1,1)\). Let \(e_0,e_1\) denote these cells and
+put
 \[
-B_2 C_2=C_1D_2
+w_Q=e_0+e_1,\qquad q_Q=B_3w_Q.
 \]
-by deterministic rational reduced row-echelon elimination (free variables
-set to zero), then impose exact antipodal equivariance by averaging:
+The antipodal action reverses the orientation of a 3-cell, so
 \[
-C_2^{\rm eq}=\frac12\left(
-C_2+S_{Q,2}C_2S_{D,2}^{-1}\right).
+S_{Q,3}w_Q=-w_Q,\qquad S_{Q,2}q_Q=-q_Q.
 \]
-All entries have denominator at most 72 in this construction. The chain
-identity and antipodal equivariance hold exactly over \(\mathbb Q\).
+The two cube boundaries have disjoint square support; hence \(q_Q\ne0\),
+while \(B_2q_Q=B_2B_3w_Q=0\).
 
-Let \(z_D\) be the oriented fundamental 2-cycle of the dodecahedral
-surface. The audit verifies
+Since \(S_{D,2}z_D=-z_D\), define the rational functional
 \[
-D_2z_D=0,\qquad S_{D,2}z_D=-z_D.
+\ell(v)=\frac{\langle z_D,v\rangle}{\langle z_D,z_D\rangle},
+\qquad \ell(z_D)=1,\qquad \ell S_{D,2}=-\ell.
 \]
-However, the decisive computed result is
+Starting from the exact antipodally equivariant RREF solution \(C_2\), set
 \[
-\boxed{C_2^{\rm eq}z_D=0.}
+K=q_Q\ell,\qquad C'_2=C_2+K.
 \]
-The selected rational, antipodally equivariant extension annihilates the
-dodecahedral fundamental cycle already in the Q6 2-chain group. Therefore
-there is no nonzero Q6 2-cycle from this map to be filled by Q6 3-cells.
-This is a negative result about this specific deterministic extension:
-it does **not** show that every possible equivariant chain map must
-annihilate the orientation class, and it does not establish a nontrivial
-topological transport from the RP2 orientation class into Q6.
+Then, exactly over \(\mathbb Q\),
+\[
+B_2C'_2=C_1D_2,\qquad S_{Q,2}C'_2=C'_2S_{D,2},
+\qquad C'_2z_D=q_Q\ne0.
+\]
+This is the desired nonzero transport: on the quotient of the Q6
+2-skeleton with the sign/orientation local system, \(q_Q\) is a nonzero
+top-degree cycle and cannot be a boundary because that truncated complex
+has no 3-cells. Thus the induced map carries the RP2 orientation class
+nontrivially into the twisted \(H_2\) of the quotient 2-skeleton.
 
-The full Q6 cubical boundary identity \(B_2B_3=0\) is also checked exactly.
-The distinction is important: the RP2 orientation class exists in the
-dodecahedral quotient with its sign local system, but the present chain map
-does not carry it to a nonzero class in the Q6 cubical 2-skeleton.
+There is an essential limitation. In the full cubical Q6 complex,
+\[
+q_Q=B_3w_Q,
+\]
+so the class is killed as soon as the 3-cells are restored. We have
+constructed a nonzero chain-level and truncated-skeleton homology transport,
+not a nonzero class in \(H_2(Q_6;\mathbb Q)\), which remains zero. The
+correction \(K\) is an explicit algebraic choice in the affine space of
+face fillings; it is not yet a canonical local/geometric filling rule,
+chain equivalence, or physical charge.
 
 Implementation:
 - \`audits/dodeca_icosa_q6_dodecahedral_q6_3fill.py\`
 - \`tests/test_dodeca_icosa_q6_dodecahedral_q6_3fill.py\`
-- CI workflow updated to run the audit and regression tests.
+- CI workflow executes the audit and regression tests.
 
-This does not derive \(\Delta^2 f=1/120\), which remains **OPEN**.
-
-CI passed on [run 46508100259](https://github.com/fabianleonaressi95/theorem/actions/runs/46508100259): the exact rational audit and all 34 partition/two-sheet regression tests completed successfully.
+The coefficient \(\Delta^2 f=1/120\) remains **OPEN** until independently
+derived; this construction does not establish it.
