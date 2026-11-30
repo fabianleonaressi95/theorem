@@ -259,8 +259,11 @@ def run_audit():
         q0_target = [signed_vertex_image(v, permutation, signs)
                      for v in range(64)]
         q1_target, q1_sign = signed_cell_action(edge_cells, permutation, signs)
+        target2, orient2 = signed_cell_action(
+            [(base, (i, j)) for base, i, j in squares], permutation, signs
+        )
         source_actions.append((d0_target, d1_target, d1_sign,
-                               d2_target, d2_sign))
+                               d2_target, d2_sign, target2, orient2))
         # C0 intertwines dodecahedral vertices with Q6 vertices.
         for j in range(len(faces)):
             image = [Fraction(0) for _ in range(64)]
@@ -284,18 +287,9 @@ def run_audit():
         for j in range(len(D2[0])):
             jt, sj = d2_target[j], d2_sign[j]
             for i in range(len(squares)):
-                it, si = a5_actions_2_placeholder[i] if False else (0, 0)
-        target2, orient2 = signed_cell_action(
-            [(base, (i, j)) for base, i, j in squares], permutation, signs
-        )
-        for j in range(len(D2[0])):
-            jt, sj = d2_target[j], d2_sign[j]
-            for i in range(len(squares)):
                 it, si = target2[i], orient2[i]
                 a5_C2[it][jt] += si * C2[i][j] * sj / 60
-        # The oriented fundamental cycle is invariant under proper A5.
-        ztest = [Fraction(0)] * len(D2[0])
-        # z is computed below; this placeholder is replaced after z is known.
+        # Fundamental-cycle invariance is checked after z is constructed.
 
     C2 = a5_C2
     face_residual = matmul(B2, C2)
@@ -316,6 +310,26 @@ def run_audit():
     dodeca_cycle_error = matmul(D2, [[v] for v in z])
     anti_z = matmul(Sd2, [[v] for v in z])
     orientation_error = [[anti_z[i][0] + z[i]] for i in range(len(z))]
+    a5_source_fundamental_error = Fraction(0)
+    a5_C2_equivariance_error = Fraction(0)
+    for (d0_target, d1_target, d1_sign, d2_target, d2_sign,
+         target2, orient2) in source_actions:
+        z_image = apply_signed_permutation(z, d2_target, d2_sign)
+        for i in range(len(z)):
+            a5_source_fundamental_error = max(
+                a5_source_fundamental_error, abs(z_image[i] - z[i])
+            )
+        for j in range(len(D2[0])):
+            image = [Fraction(0) for _ in squares]
+            for i in range(len(squares)):
+                image[target2[i]] += orient2[i] * C2[i][j]
+            target_column = [C2[i][d2_target[j]] * d2_sign[j]
+                             for i in range(len(squares))]
+            for i in range(len(squares)):
+                a5_C2_equivariance_error = max(
+                    a5_C2_equivariance_error,
+                    abs(image[i] - target_column[i])
+                )
 
     image_cycle = matmul(C2, [[v] for v in z])
     q_cycle_error = matmul(B2, image_cycle)
