@@ -27,6 +27,19 @@ class TestQ6GrassmannConnection(unittest.TestCase):
             1e-6,
         )
         self.assertTrue(all(row["nontrivial_face_holonomy_count"] == 240 for row in sweep))
+        alternatives = result["alternative_equivariant_completions"]
+        self.assertEqual(len(alternatives), 2)
+        self.assertEqual(
+            {row["invariant_projector_weight"] for row in alternatives},
+            {-0.5, 1.0},
+        )
+        self.assertLess(max(row["a5_edge_covariance_residual"] for row in alternatives), 1e-7)
+        self.assertTrue(all(row["nontrivial_face_holonomy_count"] == 240 for row in alternatives))
+        self.assertTrue(all(row["minimum_overlap_singular_value"] > 1e-9 for row in alternatives))
+        self.assertGreater(
+            max(row["max_frobenius_holonomy_delta_from_isotropic_lambda_2"] for row in alternatives),
+            1e-6,
+        )
 
 
 if __name__ == "__main__":
