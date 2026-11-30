@@ -56,7 +56,7 @@ def quotient_projection(target, sign, character):
     if character not in (-1, 1):
         raise ValueError("character must be +1 or -1")
     n = len(target)
-    representatives = sorted(min(i, target[i]) for i in range(n))
+    representatives = sorted({min(i, target[i]) for i in range(n)})
     if len(set(representatives)) * 2 != n:
         raise AssertionError("antipodal action must be free on cells")
     index = {cell: i for i, cell in enumerate(representatives)}
