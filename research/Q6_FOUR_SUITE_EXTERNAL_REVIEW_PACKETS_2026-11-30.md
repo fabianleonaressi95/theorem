@@ -142,3 +142,35 @@ The integrator must build a claim matrix with one row per theorem/implementation
 - Final classification (proved / exact certificate / numerical regression / statistical diagnostic / physical validation / open)
 
 Disagreements must remain visible until resolved. A majority vote among language models is not a mathematical proof. Final acceptance requires the derivation, exact/numerical reproducibility and source-level audit to agree.
+
+---
+
+## 6. Self-contained dispatch prompts (no repository access)
+
+Claude, Perplexity and Grok cannot clone `fabianleonaressi95/theorem`.
+For those reviewers, use the pre-built self-contained prompt files in this
+same directory instead of the repo-relative instructions in sections
+2–4. Each file embeds everything the reviewer needs (code bundle or
+bibliography) so it can be pasted verbatim into the model's chat.
+
+| Reviewer | Prompt file | Contents embedded |
+|---|---|---|
+| Claude | `research/Q6_REVIEW_PROMPT_CLAUDE_2026-11-30.md` | Full role brief + verbatim code bundle: `q6_dynamical_monitor.py`, `q6_monitoring_validation.py`, all three test files, `audits/q6_face_cochain_green_kubo.py` |
+| Grok | `research/Q6_REVIEW_PROMPT_GROK_2026-11-30.md` | Red-team brief + same code bundle + full audit dossier |
+| Perplexity | `research/Q6_REVIEW_PROMPT_PERPLEXITY_2026-11-30.md` | Literature-claim list + the dossier's DOI crosswalk section |
+
+Dispatch instructions for the operator:
+
+1. Open the prompt file, copy the ENTIRE contents, paste into the model.
+2. Save the model's complete response verbatim (do not paraphrase) to
+   `research/reviews/<model>_<YYYY-MM-DD>.md`.
+3. Record in the reconciliation matrix: model name/version, response date,
+   prompt file SHA-256 (`sha256sum research/Q6_REVIEW_PROMPT_*.md`), and
+   the reviewed source commit (`git rev-parse HEAD` on `main` at dispatch
+   time — note the embedded bundle corresponds to the commit recorded in
+   the dossier header).
+4. If `main` advances after dispatch, regenerate the bundle: the prompt
+   files are snapshots, not living documents.
+
+Gemini and Devin retain repo access and should follow sections 1 and 5
+respectively; their prompts need no embedded bundle.
