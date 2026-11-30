@@ -389,6 +389,7 @@ as the earlier quotient/lift identities. The geometric correspondence
 remains **OPEN** outside the precisely excluded natural action.
 
 
+
 ## 3.9 Stabilizer obstruction to the requested two-sheet equivariant bijection
 
 The requested map must be tested against orbit-stabilizer data before any
@@ -399,19 +400,19 @@ two determinant cosets, each of size 60. If the construction duplicates the
 flag set into two sheets, A5 cannot exchange the two sheet labels through a
 nontrivial homomorphism A5 -> C2 (A5 is simple). The two-sheet source
 therefore has four free A5-orbits:
-[
+\[
 (60,60,60,60).
-]
+\]
 
 The signed icosahedral action already constructed on the six antipodal axes
 acts on the 240 Q6 square faces with orbit sizes
-[
+\[
 (30,30,60,60,60).
-]
+\]
 The corresponding stabilizer orders are
-[
+\[
 (2,2,1,1,1).
-]
+\]
 An A5-equivariant bijection preserves orbit sizes and stabilizer
 conjugacy classes. Hence no A5-equivariant bijection exists from two
 copies of the 120-flag H3 torsor to the 240 Q6 squares for this signed
@@ -430,36 +431,35 @@ is not assumed from the cardinality 120.
 We now define the target operator directly from Q6 incidence, independently
 of any proposed flag matching. Two square 2-faces are adjacent exactly when
 they share a 1-face (an edge). Every Q6 edge lies in five squares, so each
-square has degree (4(5-1)=16) in this square-incidence graph. Let
-[
-A_{square}(F,F')=
-egin{cases}
-1,&F
-e F'	ext{ and }Fcap F'	ext{ is a Q6 edge},\
-0,&	ext{otherwise},
-end{cases}
-qquad L_{square}=16I-A_{square}.
-]
-For the distance-shell partition (mathcal B=(B_k)) from a fixed base
-square, define the block-indicator extension (E), block-mean restriction
-(R), and
-[
-RE=I,qquad P=ER,qquad
-L_{mathcal B}=RL_{square}E,qquad
-oxed{mathcal Q_{square}=(I-ER)L_{square}E}.
-]
+square has degree \(4(5-1)=16\) in this square-incidence graph. Let
+\[
+A_{\square}(F,F')=
+\begin{cases}
+1,&F\ne F'\text{ and }F\cap F'\text{ is a Q6 edge},\\
+0,&\text{otherwise},
+\end{cases}
+\qquad L_{\square}=16I-A_{\square}.
+\]
+For the distance-shell partition \(\mathcal B=(B_k)\) from a fixed base
+square, define the block-indicator extension \(E\), block-mean restriction
+\(R\), and
+\[
+RE=I,\qquad P=ER,\qquad
+L_{\mathcal B}=RL_{\square}E,\qquad
+\boxed{\mathcal Q_{\square}=(I-ER)L_{\square}E}.
+\]
 The audit reports the full shell sizes, quotient matrix, Frobenius and
-infinity norms of (mathcal Q_{square}), and the discrepancy
-[
-L_{mathcal B}h-rac1{120}mathbf1,qquad
-h_k=rac12+rac{k}{120}+rac{k^2}{240}.
-]
+infinity norms of \(\mathcal Q_{\square}\), and the discrepancy
+\[
+L_{\mathcal B}h-\frac1{120}\mathbf1,\qquad
+h_k=\frac12+\frac{k}{120}+\frac{k^2}{240}.
+\]
 Thus the unresolved part is exposed as an actual incidence residual rather
 than absorbed into a radial ansatz. The test requires the residual to be
 nonzero and the quadratic profile not to satisfy the proposed constant
 curvature equation for this unweighted square-incidence operator.
 
-**Conclusion:** the finite counts (120), (240), and the two-sheet
+**Conclusion:** the finite counts \(120\), \(240\), and the two-sheet
 cardinality identity remain exact. The specified signed A5 action obstructs
 the requested equivariant bijection, while the independent Q6 incidence
 operator supplies a concrete, reproducible quotient/residual test. The
