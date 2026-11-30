@@ -317,6 +317,53 @@ def test_grid_edge_energy_and_decomposition_consistency():
 
 
 # ---------------------------------------------------------------------------
+# Adversarial validation and independent harmonic projection
+# ---------------------------------------------------------------------------
+
+def test_hodge_rejects_broken_chain_identity(square):
+    B2_bad = square.B2.copy()
+    B2_bad[0, 0] *= -1.0
+    with pytest.raises(ValueError, match="chain identity"):
+        hodge_laplacians(square.B1, B2_bad)
+    with pytest.raises(ValueError, match="chain identity"):
+        hodge_decomposition(np.ones(4), square.B1, B2_bad)
+
+
+def test_hodge_rejects_nonfinite_inputs(square):
+    B1_bad = square.B1.copy()
+    B1_bad[0, 0] = np.nan
+    with pytest.raises(ValueError, match="finite"):
+        hodge_laplacians(B1_bad, square.B2)
+    with pytest.raises(ValueError, match="finite"):
+        hodge_decomposition([1.0, np.inf, 0.0, 0.0],
+                            square.B1, square.B2)
+
+
+def test_hodge_rejects_wrong_cochain_shape(square):
+    with pytest.raises(ValueError, match="one-dimensional"):
+        hodge_decomposition([[1.0, 0.0, 0.0, 0.0]],
+                            square.B1, square.B2)
+    with pytest.raises(ValueError, match="one value per edge"):
+        hodge_decomposition([1.0, 0.0], square.B1, square.B2)
+
+
+def test_unfilled_square_cycle_is_independently_harmonic(square):
+    B2_empty = np.zeros((square.B1.shape[1], 0))
+    f = np.ones(square.B1.shape[1])
+    dec = hodge_decomposition(f, square.B1, B2_empty)
+    assert dec["harmonic_norm"] == pytest.approx(2.0)
+    assert dec["harmonic_laplacian_residual"] < 1e-10
+    assert dec["reconstruction_residual"] < 1e-10
+    assert dec["orthogonality_residuals"]["gradient_harmonic"] == pytest.approx(0.0)
+    assert dec["orthogonality_residuals"]["co_gradient_harmonic"] == pytest.approx(0.0)
+
+
+def test_filled_square_has_independently_zero_harmonic_component(square):
+    dec = hodge_decomposition(np.array([2.5, 0.2, 1.5, 0.1]),
+                              square.B1, square.B2)
+    assert dec["harmonic_norm"] < 1e-10
+    assert dec["harmonic_laplacian_residual"] < 1e-10
+    assert max(abs(v) for v in dec["orthogonality_residuals"].values()) < 1e-10
 # Independent harmonic-cycle falsification controls
 # --------------------------------------------------------------------------------------
 
