@@ -36,4 +36,15 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install --disable-pip-version-check numpy scipy pytest
+      - name: Run interacting Q6 N=2,3 mean-field benchmark
+        run: |
+          python - <<'PY'
+          import json
+          from audits.morphodynamics.q6_manybody_large_n import run_large_n_convergence
+          result = run_large_n_convergence(
+              particle_numbers=(2, 3), interaction=0.5,
+              final_time=0.1, samples=5,
+          )
+          print(json.dumps(result, indent=2))
+          PY
       - run: python -m pytest -q tests/test_mqm1_q6_quantum_geometry.py tests/test_mqm1_q6_discriminant.py tests/test_mqm_dynamical_rgs_q6_symmetry.py tests/test_q6_manybody_meanfield.py tests/test_q6_rgs_berry_cycle.py tests/test_q6_rgs_action_strain.py tests/test_q6_manybody_large_n.py
