@@ -944,3 +944,106 @@ icosahedral rotations.
 choice of six oriented axis representatives. This certifies the signed
 representation and its finite orbit data; it does not construct an
 equivariant flag-to-square map, nor derive the quadratic response law.
+
+
+## 3.17 Geometric antipodal quotient and the nontrivial bridge local system
+
+The local-system choice is fixed from the existing golden cut-and-project
+geometry, not from a desired homology dimension. For the six signed
+icosahedral axes used by T129/T146, the physical projection satisfies
+\[
+F(1-b)=-F(b),\qquad b\in\{0,1\}^6.
+\]
+Thus the coordinate complement
+\[
+\iota(b)=1-b
+\]
+is the geometric antipodal involution. It must not be conflated with the
+internal PSU/Anti-Twin sheet exchange \(J_{\rm AT}=\tau_1\): these are
+different involutions acting on different factors.
+
+Take the full cubical boundary \(\partial I^6\), with cells in dimensions
+0 through 5 and counts
+\[
+(64,192,240,160,60,12).
+\]
+After centering the cube, \(\iota\) is the ordinary antipodal map on
+\(S^5\). It acts freely on every cell of this boundary complex: a proper
+cubical face has at least one fixed coordinate, which is changed by
+complementation. The quotient is therefore
+\[
+Y=\partial I^6/\langle\iota\rangle\cong\mathbb{RP}^5.
+\]
+On an oriented k-cell the cellular push-forward includes the orientation
+factor \((-1)^k\). We form both the trivial rank-one coefficient system
+and the nontrivial rank-one rational local system with deck monodromy
+\(-1\), using the corresponding coinvariant relation
+\[
+[\iota_*c]=\chi(\iota)[c],\qquad
+\chi(\iota)=+1\ \text{or}\ -1.
+\]
+The sign system is the nontrivial holonomy candidate fixed by the antipodal
+deck transformation; it is not a freely selected edge phase.
+
+### Quotient chain audit
+
+The quotient chain dimensions in degrees 0 through 5 are
+\[
+(32,96,120,80,30,6).
+\]
+The modular boundary ranks over \(\mathbb F_{1000003}\), with chain-complex
+upper bounds, are:
+
+| Coefficients | \(\partial_1,\ldots,\partial_5\) ranks | Betti numbers \(\beta_0,\ldots,\beta_5\) |
+|---|---:|---:|
+| Trivial | \((31,65,55,25,5)\) | \((1,0,0,0,0,1)\) |
+| Sign monodromy | \((32,64,56,24,6)\) | \((0,0,0,0,0,0)\) |
+
+For each row, the nonzero modular minors attain the chain-complex upper
+bounds; hence these ranks are certified over \(\mathbb Q\). The
+\(\partial^2=0\) residuals vanish exactly in the integer chain matrices.
+The trivial row agrees with the rational homology of \(\mathbb{RP}^5\).
+The nontrivial sign local system is rationally acyclic.
+
+### Consequence for the relative bridge
+
+Form the product cylinder pair
+\[
+(X,A)=(Y\times[0,1],Y\times\{0,1\}).
+\]
+With either coefficient system,
+\[
+H_k(X,A;\mathcal L)\cong H_{k-1}(Y;\mathcal L).
+\]
+The untwisted relative Betti numbers in degrees 1 through 6 are
+\((1,0,0,0,0,1)\). With the geometrically sourced nontrivial sign
+holonomy they are
+\[
+\boxed{(0,0,0,0,0,0).}
+\]
+Thus this particular nontrivial antipodal local system **removes** the
+rational degree-1 bridge class of §3.16; it does not create a new rational
+charge. The top-degree untwisted class also disappears in the sign sector.
+
+The cylinder reflection \(t\mapsto1-t\) still acts by \(-1\) on oriented
+vertical prisms. That chain-level sheet reflection is separate from the
+antipodal deck transformation and from the internal charge operator
+\(Q=q_0\tau_3\). Keeping all three actions distinct is mandatory.
+
+### Scope
+
+This is an exact finite cubical quotient construction with a nontrivial
+rank-one local system and finite-field rational-rank certificates. It
+provides a falsifiable negative result: the most direct antipodal sign
+holonomy does not support a rational inter-sheet bridge charge on this
+boundary quotient. It does not derive a matter action, a Q-ball, a local
+axial \(U(1)\), a continuum limit, or
+\(\Delta^2 f=1/120\), which remains **OPEN**.
+
+Implementation:
+- `audits/dodeca_icosa_q6_antipodal_local_system.py`
+- `tests/test_dodeca_icosa_q6_antipodal_local_system.py`
+- updated `.github/workflows/dodeca-icosa-q6-partition.yml`
+
+CI status is pending for the newly added audit at the time this section is
+written.
