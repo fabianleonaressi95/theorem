@@ -210,6 +210,72 @@ def audit_q6_grassmann_connection():
             )),
         })
 
+    # Alternative A5-equivariant completions in the commutant of the
+    # six-axis permutation representation. The rank-one projector onto the
+    # invariant all-ones direction commutes with every induced axis permutation.
+    # This gives completions not reducible to merely changing lambda.
+    invariant_projector = np.ones((6, 6), dtype=float) / 6.0
+    alternative_completions = []
+    for anisotropy in (-0.5, 1.0):
+        transports = {}
+        min_sigma = float("inf")
+        for u, v in edges:
+            for source, target in ((u, v), (v, u)):
+                overlap = local_frames[target].T @ local_frames[source]
+                matrix = overlap + 2.0 * np.eye(6) + anisotropy * invariant_projector
+                transport_matrix, sigma = _polar_orthogonal(matrix)
+                transports[(source, target)] = transport_matrix
+                min_sigma = min(min_sigma, sigma)
+
+        face_holonomies = []
+        for base, axis_i, axis_j in squares:
+            v0 = base
+            v1 = base | (1 << axis_i)
+            v2 = base | (1 << axis_i) | (1 << axis_j)
+            v3 = base | (1 << axis_j)
+            face_holonomies.append(
+                transports[(v3, v0)]
+                @ transports[(v2, v3)]
+                @ transports[(v1, v2)]
+                @ transports[(v0, v1)]
+            )
+        face_holonomies = np.asarray(face_holonomies)
+
+        equivariance = 0.0
+        for qmap, rho in a5_actions:
+            permutation = []
+            for axis in range(6):
+                image = int(qmap[1 << axis]) ^ int(qmap[0])
+                permutation.append(image.bit_length() - 1)
+            p = np.zeros((6, 6), dtype=float)
+            for axis, image_axis in enumerate(permutation):
+                p[image_axis, axis] = 1.0
+            for u, v in edges:
+                gu, gv = int(qmap[u]), int(qmap[v])
+                equivariance = max(
+                    equivariance,
+                    float(np.max(np.abs(
+                        transports[(gu, gv)] -
+                        p @ transports[(u, v)] @ p.T
+                    ))),
+                )
+
+        traces_alt = np.trace(face_holonomies, axis1=1, axis2=2)
+        alternative_completions.append({
+            "lambda": 2.0,
+            "invariant_projector_weight": anisotropy,
+            "minimum_overlap_singular_value": min_sigma,
+            "a5_edge_covariance_residual": equivariance,
+            "face_holonomy_trace_min": float(traces_alt.min()),
+            "face_holonomy_trace_max": float(traces_alt.max()),
+            "max_frobenius_holonomy_delta_from_isotropic_lambda_2": float(
+                np.linalg.norm(face_holonomies - reference_holonomies, axis=(1, 2)).max()
+            ),
+            "nontrivial_face_holonomy_count": int(np.count_nonzero(
+                np.max(np.abs(face_holonomies - np.eye(6)), axis=(1, 2)) > 1e-7
+            )),
+        })
+
     traces = np.asarray([np.trace(h) for h in holonomies], dtype=float)
     determinants = np.asarray([np.linalg.det(h) for h in holonomies], dtype=float)
     return {
@@ -225,6 +291,7 @@ def audit_q6_grassmann_connection():
         "minimum_regularized_adjacent_overlap_singular_value": min_overlap_singular,
         "polar_regularization_shift": 2.0,
         "regularization_sensitivity": sensitivity,
+        "alternative_equivariant_completions": alternative_completions,
         "edge_transport_reverse_transpose_residual": reverse_residual,
         "edge_transport_orthogonality_residual": max(
             float(np.max(np.abs(u.T @ u - np.eye(6)))) for u in edge_transports.values()
