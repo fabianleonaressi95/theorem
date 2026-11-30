@@ -58,8 +58,8 @@ This register prevents earlier user instructions from disappearing when work mov
 | #631 | De Aquino response hypothesis, pentagonal Gram feature, Q6/Hodge, GK-style memory and EDMD/Koopman | Existing PR; extend and test, do not duplicate |
 | #619–#620 | Anisotropic 3+3 log-scale, Cartan torsion distinct from B2, stochastic metallic/supergolden ensemble | **Both merged**; preserve anisotropy; do not isotropically average or conflate Cartan torsion with homological boundary |
 | #431 / #435 | The original review concern was resolved by #435: `Pi_AT` is the bit-flip of the last three coordinates, so it commutes with every prefix conditional expectation; the nonzero (2.828427, 4.0) values belong to the separate synthetic coordinate-swap control | **#435 merged**; do not reopen the obsolete swap hypothesis as a property of stored `Pi_AT` |
-| #398–#400 | Prior-chat identifiers for geometric raccordo work accepted to proceed in parallel with #431; these numbers are not GitHub PRs (GitHub PR lookup returned 404) | **Recovery task**: map the original chat decisions to actual files/commits before implementation; no content invented |
-| #401 / #411 | Dynamic Jitterbug task: 51 internal vertices/64 cells, cellwise deformation, compatibility on 240 edges, rank/continuation along trajectory. Related eight-coil inductive coupling implementation exists in #411 | **#411 merged**, but it is not evidence that the separate 51-vertex/64-cell deformation and rank-continuation task is complete |
+| #398–#400 | **Open GitHub issues**: Vesica phase ↔ eight-panel Jitterbug frame map (#398); complete mixed-frame/Ehresmann law for `A_a{}^m` (#399); full Cartan torsion and proposed `T B_perp` variational term (#400) | Original issue requirements recovered and linked in #632; panel-frame subtask now merged in #635; phase map, constitutive `A`, and action/variation remain open |
+| #401 / #411 | **Open GitHub issue #401**: construct and certify a dynamic 64-TG/FCC-D3 immersion into the standard Jitterbug; #411 is the separate eight-coil inductive coupling model | #411 merged; #635 supplies the eight-panel target frame field; the 64-TG incidence map, finite constrained continuation and rank/degeneracy audit remain open |
 | #585 | Discrete Cartan/SE(3), ten-family bridge, spacetime tetrads, Tesla fields, QHD, Maxwell and quaternionic transport | **Merged**; follow-up audit still needed for discrete covariant derivative, nonabelian Bianchi on 3-cubes, refinement limit, Lorentzian 4D lift and RGS/PSU dynamics |
 | #213–#214 | Möbius–Q6 and SU(2) transport; 2I–Q6–Clifford distinction | Pin lift/intertwiner and cocycle verification remain separate open work |
 
@@ -77,11 +77,21 @@ This register prevents earlier user instructions from disappearing when work mov
 
 - PR #631 is **merged**; merge commit `79c1a8dddeacd67e4ddb9cee2d5df2b4b5084991`. Its latest head `bf4783fedacc0a729108a179766218be3623e33e` passed GitHub Actions run `46443329877`: **23 tests passed in 0.41 s**.
 - The preceding Actions run `46443217502` exposed the default-pseudoinverse Hodge residual; the merged branch uses explicit-rank SVD projectors and the subsequent run passed.
-- PR #435 (Pi_AT decode correction), #411 (eight-coil Jitterbug coupling), #585 (Anti-Twin spacetime bridge), #619 and #620 are all **merged**.
+- PR #435 (Pi_AT decode correction), #411 (eight-coil Jitterbug coupling), #585 (Anti-Twin spacetime bridge), #619, #620 and #635 (eight-panel Jitterbug frame field) are all **merged**.
 - PR #629 remains a research specification, not a physical GK implementation. The #631 ledger-memory feature is explicitly not a viscosity estimator.
-- The #398–#401 labels were not resolvable as GitHub PR numbers; they are retained as recovered conversation work items and must be mapped to actual repository artifacts before claiming completion.
+- #398, #399, #400 and #401 are actual **open GitHub issues**, not PRs. Their full acceptance criteria are recorded in those issue bodies and cross-linked from #632. PR #635 closes only the panel-frame extraction subtask; it does not close #398 or #401.
 
 
 ## 7. GitHub follow-up tracker
 
 Open issue [#632 — Recovered actions: Q6 geometric raccordo, Jitterbug deformation and spacetime bridge follow-ups](https://github.com/fabianleonaressi95/theorem/issues/632) now tracks the unresolved work from prior conversations. It explicitly separates completed PRs (#435, #411, #585, #619, #620, #631) from unfinished reconstruction/implementation tasks (#398–#401 conversation work items, #585 follow-up mathematics, #628 logical representatives, #214 Clifford/Pin lift, and physical GK implementation under #629).
+
+
+## 8. Jitterbug frame-field follow-up (30 November 2026)
+
+- PR #635 is **merged** (merge commit `5e0456262dc512738d20c27b5299b2070fe8e226`).
+- Added `audits/jitterbug_panel_frames.py`, `tests/test_jitterbug_panel_frames.py`, `research/JITTERBUG_EIGHT_PANEL_FRAME_FIELD_2026-11-30.md`, and `.github/workflows/jitterbug-panel-frames.yml`.
+- GitHub Actions run [#46446618497](https://github.com/fabianleonaressi95/theorem/actions/runs/46446618497) passed all 4 tests under NumPy 2.5.5.
+- Audited counts: 12 joints, 24 struts, 8 panels, 24 panel-vertex incidences; each of the 12 vertices is incident to two panels.
+- Maximum residuals on the sampled pseudo-arclength path: frame orthogonality (5.39\times10^{-16}), determinant error (4.44\times10^{-16}), panel edge-length error (1.11\times10^{-16}).
+- This is a finite panel-frame reconstruction. The Vesica phase-to-panel map (#398), mixed-frame constitutive law (#399), full Cartan action (#400), and 64-TG immersion (#401) remain open.
