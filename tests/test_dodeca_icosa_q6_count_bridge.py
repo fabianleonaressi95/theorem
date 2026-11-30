@@ -38,6 +38,26 @@ class DodecaIcosaQ6CountBridgeTests(unittest.TestCase):
         self.assertEqual(sizes,(30,30,60,60,60))
         self.assertEqual(sum(sizes),240)
 
+    def test_flag_normalized_taylor_derivation_is_exact(self):
+        from audits.dodeca_icosa_q6_count_bridge import flag_normalized_taylor_data
+        result = flag_normalized_taylor_data()
+        self.assertEqual(result["flag_count"],120)
+        self.assertEqual(result["single_flag_mass"],Fraction(1,120))
+        self.assertEqual(result["polynomial_coefficients"],
+                         (Fraction(1,2),Fraction(1,120),Fraction(1,240)))
+        self.assertEqual(result["polynomial_values_at_0_1_2"],
+                         (Fraction(1,2),Fraction(41,80),Fraction(8,15)))
+
+    def test_constant_second_forward_difference(self):
+        from audits.dodeca_icosa_q6_count_bridge import (
+            second_forward_difference, interpolate_quadratic
+        )
+        coeffs=interpolate_quadratic()
+        self.assertEqual(
+            tuple(second_forward_difference(coeffs,x) for x in range(-5,6)),
+            (Fraction(1,120),)*11
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
