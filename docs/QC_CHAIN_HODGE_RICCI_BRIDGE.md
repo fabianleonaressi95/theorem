@@ -36,6 +36,13 @@ Delta1 = B1.T B1 + B2 B2.T
        = 3 I + P,
 ```
 
+where P swaps opposite edges and P²=I. Hence the spectrum is {2,2,4,4}, the trace is 12, the determinant is 64, and the Betti numbers of the filled square are (b0,b1,b2)=(1,0,0).
+
+For every f in R⁴, put m=(f0+f1+f2+f3)/4. Then f_coexact=m(1,1,1,1), f_exact=f-f_coexact and f_harmonic=0. The quadratic-form identity and the conventional half-energy are
+
+```
+f.T Delta1 f = ||B1 f||² + ||B2.T f||²
+E_H(f) = 1/2 f.T Delta1 f.
 where P swaps opposite edges and P²=I. Hence
 
 - spectrum: {2,2,4,4};
@@ -59,6 +66,10 @@ f.T Delta1 f = ||B1 f||² + ||B2.T f||².
 
 The uniform flow is purely coexact on the **filled** square. If the face is removed, the same perimeter cycle becomes harmonic. The local/global cycle split therefore depends on the declared 2-cell set.
 
+| Flow | 1/2 ||B1 f||² | 1/2 ||B2.T f||² | E_H(f) |
+|---|---:|---:|---:|
+| (1,1,1,1) | 0 | 8 | 8 |
+| (2.5,0.2,1.5,0.1) | 7.35 | 9.245 | 16.595 |
 | Flow | ||B1 f||² | ||B2.T f||² | f.T Delta1 f |
 |---|---:|---:|---:|
 | (1,1,1,1) | 0 | 16 | 16 |
@@ -68,11 +79,16 @@ The code tests the chain identity, exact matrix, spectrum, Betti numbers, two en
 
 ## 3. Coherence normalization
 
+The unnormalized expression exp(-beta E_H(f)) depends quadratically on the arbitrary scale of f, and beta carries the inverse units of the quadratic energy. It is not a scale-independent block score.
 The unnormalized expression exp(-beta f.T Delta1 f) depends quadratically on the arbitrary scale of f, and beta carries the inverse units of the quadratic energy. It is not a scale-independent block score.
 
 For exploratory comparison only, the module includes the Rayleigh-normalized quantity
 
 ```
+C_R(f) = exp(-beta * E_H(f)/(f.T f)), f != 0.
+```
+
+It is invariant under f→a f, a≠0. For this square the Rayleigh quotient of Delta1 lies in [2,4], so E_H(f)/(f.T f) lies in [1,2]. At beta=0.1, C_R lies in [exp(-0.2), exp(-0.1)]; a threshold of 0.40 can never reject any nonzero flow. It is **not** a replacement consensus threshold. A useful anomaly score must be calibrated against a declared null model, noise scale and application-specific flow units, and should preserve separate exact/coexact/harmonic residuals.
 C_R(f) = exp(-beta * (f.T Delta1 f)/(f.T f)), f != 0.
 ```
 
@@ -120,6 +136,7 @@ A_n = (
 
 Ricci fields are present only when a metric probe family and a full-rank moment matrix have actually been supplied. Hodge fields are computed from the transaction 1-cochain and declared cellular faces. Holonomy fields require an explicit connection. Missing channels must be marked unavailable, not filled with zero.
 
+Recommended policy: cryptographic validity and quorum remain hard protocol conditions; Hodge residuals are soft flow-consistency/anomaly indicators; Ricci estimates are geometric measurements with probe-design, scale and covariance provenance; holonomy/Regge curvature is reported as its own geometric channel. No weighted scalar blend or hard geometric rejection rule is introduced until a benchmark demonstrates calibration, false-positive control and robustness to face/weight choices.
 Recommended policy:
 
 1. cryptographic validity and quorum remain hard protocol conditions;

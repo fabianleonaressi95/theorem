@@ -74,6 +74,21 @@ def square_complex() -> CellComplex:
                        edges=edges, faces=faces)
 
 
+def unfilled_square_complex() -> CellComplex:
+    """Return the perimeter 4-cycle without the square 2-cell.
+
+    Same vertices and edges as ``square_complex`` but ``B2`` has zero
+    columns, so the perimeter flow is harmonic: Betti numbers are
+    ``(beta0, beta1, beta2) = (1, 1, 0)``.  Adding the 2-cell changes
+    beta1 from 1 to 0.
+    """
+    base = square_complex()
+    B2_empty = np.zeros((len(base.edges), 0), dtype=float)
+    return CellComplex(B1=base.B1, B2=B2_empty,
+                       vertices=base.vertices, edges=base.edges,
+                       faces=())
+
+
 def square_grid_complex(nx: int, ny: int) -> CellComplex:
     """Return an ``nx`` by ``ny`` grid of square cells (filled complex).
 
@@ -142,18 +157,57 @@ def square_grid_complex(nx: int, ny: int) -> CellComplex:
 # Chain-complex identity and Hodge Laplacians
 # ---------------------------------------------------------------------------
 
+def _validated_boundaries(B1: np.ndarray, B2: np.ndarray,
+                         tol: float = 1e-10) -> tuple[np.ndarray, np.ndarray]:
+    """Validate dimensions, finite entries and the chain identity B1 @ B2 = 0."""
+    if not np.isfinite(tol) or tol <= 0:
+        raise ValueError("tol must be finite and positive")
+    B1 = np.asarray(B1, dtype=float)
+    B2 = np.asarray(B2, dtype=float)
+    if B1.ndim != 2 or B2.ndim != 2:
+        raise ValueError("B1 and B2 must be two-dimensional matrices")
+    if B1.shape[1] != B2.shape[0]:
+        raise ValueError("B1 columns must equal B2 rows")
+    if not np.all(np.isfinite(B1)) or not np.all(np.isfinite(B2)):
+        raise ValueError("boundary matrices must contain only finite values")
+    residual = float(np.max(np.abs(B1 @ B2))) if B1.shape[0] and B2.shape[1] else 0.0
+    scale = max(1.0, float(np.linalg.norm(B1, ord=np.inf)) *
+                float(np.linalg.norm(B2, ord=np.inf)))
+    if residual > tol * scale:
+        raise ValueError(f"chain identity B1 @ B2 = 0 violated (residual={residual:g})")
+    return B1, B2
+
+
 def check_chain_identity(B1: np.ndarray, B2: np.ndarray) -> float:
-    """Return ||B1 @ B2||_max; zero iff the chain identity holds."""
-    return float(np.max(np.abs(B1 @ B2)))
+    """Return ||B1 @ B2||_max; validates dimensions and finite entries."""
+    B1 = np.asarray(B1, dtype=float)
+    B2 = np.asarray(B2, dtype=float)
+    if B1.ndim != 2 or B2.ndim != 2 or B1.shape[1] != B2.shape[0]:
+        raise ValueError("incompatible boundary-matrix dimensions")
+    if not np.all(np.isfinite(B1)) or not np.all(np.isfinite(B2)):
+        raise ValueError("boundary matrices must contain only finite values")
+    product = B1 @ B2
+    return float(np.max(np.abs(product))) if product.size else 0.0
+
+
+def validate_boundary_matrices(B1: np.ndarray, B2: np.ndarray,
+                               tol: float = 1e-10) -> None:
+    """Raise ``ValueError`` unless ``B1``, ``B2`` are a valid chain pair.
+
+    Public wrapper around ``_validated_boundaries``: checks that both
+    are two-dimensional, that the edge count matches, that entries are
+    finite, and that the chain identity ``B1 @ B2 = 0`` holds.
+    """
+    _validated_boundaries(B1, B2, tol=tol)
 
 
 def hodge_laplacians(B1: np.ndarray, B2: np.ndarray):
-    """Return (Delta0, Delta1, Delta2) Hodge Laplacians.
+    """Return (Delta0, Delta1, Delta2) after checking the chain-complex identity.
 
-    Delta0 = B1 @ B1.T          (vertex Laplacian)
-    Delta1 = B1.T @ B1 + B2 @ B2.T   (edge Laplacian)
-    Delta2 = B2.T @ B2          (face Laplacian)
+    Delta0 = B1 @ B1.T; Delta1 = B1.T @ B1 + B2 @ B2.T;
+    Delta2 = B2.T @ B2. A failed B1 @ B2 = 0 identity is rejected.
     """
+    B1, B2 = _validated_boundaries(B1, B2)
     return (B1 @ B1.T,
             B1.T @ B1 + B2 @ B2.T,
             B2.T @ B2)
@@ -218,6 +272,10 @@ def edge_energy(f: Sequence[float], Delta1: np.ndarray,
     it is zero for the flat square test complex.
     """
     f = np.asarray(f, dtype=float)
+    if f.ndim != 1 or f.shape[0] != Delta1.shape[0]:
+        raise ValueError(
+            f"flow length {f.shape} incompatible with Delta1 "
+            f"of shape {Delta1.shape}")
     return float(0.5 * f @ Delta1 @ f + lambda_geom * R_curv)
 
 
@@ -268,69 +326,82 @@ def uniform_flow_energy(Delta1: np.ndarray, amplitude: float = 1.0) -> float:
 # ---------------------------------------------------------------------------
 
 def hodge_decomposition(f: Sequence[float], B1: np.ndarray,
-                        B2: np.ndarray) -> dict:
-    """Decompose an edge cochain f into gradient + co-gradient + harmonic.
+                        B2: np.ndarray, tol: float = 1e-10) -> dict:
+    """Orthogonally decompose f and independently project onto ker(Delta1).
 
-    Returns a dict with:
-      * ``gradient``    — component in im(B1.T)  (exact/coboundary part)
-      * ``co_gradient`` — component in im(B2)    (coexact part)
-      * ``harmonic``    — component in ker(Delta1) (harmonic part)
-      * ``reconstruction_residual`` — ||f - (g + c + h)||
-
-    The three components are mutually orthogonal when computed via
-    orthogonal projection onto the respective subspaces.
+    The harmonic component is computed from the numerical nullspace of Delta1;
+    it is not defined as the reconstruction remainder. Invalid chain matrices,
+    non-finite data and incompatible cochain dimensions raise ValueError.
     """
-    f = np.asarray(f, dtype=float)
     B1 = np.asarray(B1, dtype=float)
     B2 = np.asarray(B2, dtype=float)
     if B1.ndim != 2 or B2.ndim != 2:
         raise ValueError("B1 and B2 must be two-dimensional matrices")
     if B1.shape[1] != B2.shape[0]:
         raise ValueError("B1 and B2 have incompatible chain dimensions")
+    f = np.asarray(f, dtype=float)
     if f.ndim != 1 or f.shape[0] != B1.shape[1]:
-        raise ValueError("f must be a one-dimensional edge cochain")
-    if not np.all(np.isfinite(f)) or not np.all(np.isfinite(B1)) or not np.all(np.isfinite(B2)):
+        raise ValueError(
+            "f must be a one-dimensional edge cochain "
+            "with one value per edge")
+    if not np.all(np.isfinite(f)) or not np.all(np.isfinite(B1)) \
+            or not np.all(np.isfinite(B2)):
         raise ValueError("f, B1 and B2 must contain only finite values")
-    chain_defect = float(np.linalg.norm(B1 @ B2, ord=np.inf)) if B2.shape[1] else 0.0
+    chain_defect = float(np.linalg.norm(B1 @ B2, ord=np.inf)) \
+        if B2.shape[1] else 0.0
     if chain_defect > 1e-12:
         raise ValueError(
-            f"invalid chain complex: ||B1 @ B2||_inf={chain_defect:.3e}"
-        )
-    D0, D1, D2 = hodge_laplacians(B1, B2)
+            "invalid chain complex: chain identity "
+            f"B1 @ B2 = 0 violated, ||B1 @ B2||_inf={chain_defect:.3e}")
+
+    D0 = B1 @ B1.T
+    D1 = B1.T @ B1 + B2 @ B2.T
 
     # Orthogonal projections onto im(B1.T) and im(B2).
     G = B1.T @ np.linalg.pinv(D0) @ B1 @ f if D0.size else np.zeros_like(f)
     face_gram = B2.T @ B2
-    C = B2 @ np.linalg.pinv(face_gram) @ B2.T @ f if face_gram.size else np.zeros_like(f)
-    H = f - G - C
+    C = B2 @ np.linalg.pinv(face_gram) @ B2.T @ f \
+        if face_gram.size else np.zeros_like(f)
 
-    # Independent harmonic certification: do not infer harmonicity from
-    # reconstruction alone (H is defined by subtraction above).
-    harmonic_boundary_norm = float(np.linalg.norm(B1 @ H))
-    harmonic_coboundary_norm = float(np.linalg.norm(B2.T @ H))
+    # Independent harmonic projection: eigenvectors spanning ker(Delta1).
+    eigenvalues, eigenvectors = np.linalg.eigh(D1)
+    spectral_scale = max(1.0, float(np.max(np.abs(eigenvalues)))
+                         if eigenvalues.size else 1.0)
+    if eigenvalues.size and float(np.min(eigenvalues)) \
+            < -tol * spectral_scale:
+        raise ValueError("Delta1 is not positive semidefinite")
+    kernel = eigenvectors[:, eigenvalues <= tol * spectral_scale]
+    H = kernel @ (kernel.T @ f) if kernel.shape[1] else np.zeros_like(f)
+
+    residual = float(np.linalg.norm(f - G - C - H))
     orthogonality = {
         "gradient_co_gradient": float(abs(G @ C)),
         "gradient_harmonic": float(abs(G @ H)),
         "co_gradient_harmonic": float(abs(C @ H)),
     }
+    harmonic_residual = float(np.linalg.norm(D1 @ H))
+    harmonic_boundary_norm = float(np.linalg.norm(B1 @ H))
+    harmonic_coboundary_norm = float(np.linalg.norm(B2.T @ H))
     flow_scale = max(1.0, float(np.linalg.norm(f)))
     harmonic_tolerance = 1e-9 * flow_scale
-    orthogonality_tolerance = 1e-9 * flow_scale**2
+    orthogonality_tolerance = 1e-9 * flow_scale ** 2
     harmonic_valid = (
         harmonic_boundary_norm <= harmonic_tolerance
         and harmonic_coboundary_norm <= harmonic_tolerance
-        and max(orthogonality.values(), default=0.0) <= orthogonality_tolerance
+        and max(orthogonality.values(), default=0.0)
+        <= orthogonality_tolerance
     )
     return {
         "gradient": G,
         "co_gradient": C,
         "harmonic": H,
-        "reconstruction_residual": float(np.linalg.norm(f - (G + C + H))),
+        "reconstruction_residual": residual,
         "harmonic_norm": float(np.linalg.norm(H)),
+        "harmonic_laplacian_residual": harmonic_residual,
+        "orthogonality_residuals": orthogonality,
         "chain_defect_inf": chain_defect,
         "harmonic_boundary_norm": harmonic_boundary_norm,
         "harmonic_coboundary_norm": harmonic_coboundary_norm,
-        "orthogonality_residuals": orthogonality,
         "harmonic_validated": bool(harmonic_valid),
     }
 
@@ -413,3 +484,115 @@ def benchmark_complex(nx: int, ny: int):
         "betti": rep.betti,
         "edge_spectrum": rep.eigenvalues["Delta1"],
     }
+
+
+# ---------------------------------------------------------------------------
+# Sparse operators and iterative spectral path
+# ---------------------------------------------------------------------------
+
+def hodge_laplacians_sparse(B1, B2):
+    """Return (Delta0, Delta1, Delta2) as ``scipy.sparse.csr_matrix``.
+
+    Same formulas as ``hodge_laplacians`` but avoids densifying the
+    boundary matrices.  Accepts dense or sparse inputs.
+    """
+    from scipy import sparse
+
+    B1s = sparse.csr_matrix(B1, dtype=float)
+    B2s = sparse.csr_matrix(B2, dtype=float)
+    return (B1s @ B1s.T,
+            B1s.T @ B1s + B2s @ B2s.T,
+            B2s.T @ B2s)
+
+
+def _smallest_eigenvalues(D, k: int, tol: float = 1e-10):
+    """Smallest ``k`` eigenvalues of a sparse PSD matrix.
+
+    Falls back to dense ``eigh`` when the matrix is too small for
+    ``eigsh`` (which requires k < N - 1).
+    """
+    from scipy import sparse
+    from scipy.sparse import linalg as sla
+
+    n = D.shape[0]
+    if n == 0:
+        return np.zeros(0)
+    k = min(k, n - 1) if n > 2 else n
+    if k < 1:
+        k = 1
+    if n <= k + 2:
+        # Too small for eigsh: return the full dense spectrum.
+        return np.sort(np.linalg.eigvalsh(D.toarray() if sparse.issparse(D)
+                                        else np.asarray(D)))
+    try:
+        w = sla.eigsh(D, k=k, which="SA", return_eigenvectors=False,
+                      tol=tol, maxiter=10000)
+        return np.sort(np.real(w))
+    except Exception:
+        # Iterative solver failed to converge: report honestly via dense
+        # path only for small matrices, otherwise re-raise.
+        if n <= 512:
+            return np.sort(np.linalg.eigvalsh(D.toarray()))
+        raise
+
+
+def betti_sparse(B1, B2, k_extra: int = 8,
+                 tol: float = 1e-8) -> dict:
+    """Betti numbers via sparse operators, without dense eigendecomposition.
+
+    * beta0: connected components of the 1-skeleton graph (exact).
+    * beta1: nullity of Delta1 estimated from its ``k_extra + margin``
+      smallest eigenvalues computed by ``eigsh``.
+    * beta2: same for Delta2 (zero when there are no 2-cells).
+
+    If the requested window is too small to contain the whole harmonic
+    space, the corresponding entry is flagged ``truncated`` — it is a
+    lower bound on the Betti number, not an exact value.
+    """
+    import scipy.sparse as sp
+    import scipy.sparse.csgraph as csgraph
+
+    B1s = sp.csr_matrix(B1, dtype=float)
+    B2s = sp.csr_matrix(B2, dtype=float)
+    n_v, n_e = B1s.shape
+    n_f = B2s.shape[1]
+
+    G = B1s.copy()
+    G.data[:] = 1.0
+    G.sum_duplicates()
+    adj = (G @ G.T).tocsr()          # vertex-vertex adjacency (n_v x n_v)
+    adj.setdiag(0)
+    adj.eliminate_zeros()
+    n_comp = int(csgraph.connected_components(adj, directed=False)[0])
+    beta0 = n_comp
+
+    D1 = B1s.T @ B1s + B2s @ B2s.T
+    D2 = B2s.T @ B2s
+
+    def nullity(D, dim):
+        if dim == 0:
+            return 0, np.zeros(0), False
+        k = min(dim, max(4, k_extra + 4))
+        w = _smallest_eigenvalues(D, k=k, tol=tol)
+        scale = max(1.0, float(w[-1]) if w.size else 1.0)
+        count = int(np.sum(w <= tol * scale))
+        truncated = count >= len(w) and len(w) < dim
+        return count, w, truncated
+
+    b1, w1, t1 = nullity(D1, n_e)
+    b2, w2, t2 = nullity(D2, n_f)
+    return {
+        "betti": (beta0, b1, b2),
+        "truncated": {"Delta1": t1, "Delta2": t2},
+        "smallest_eigenvalues": {"Delta1": w1, "Delta2": w2},
+    }
+
+
+def edge_energy_sparse(f, Delta1) -> float:
+    """E(f) = 0.5 f^T Delta1 f for a sparse ``Delta1`` (csr_matrix)."""
+    f = np.asarray(f, dtype=float)
+    if f.ndim != 1 or f.shape[0] != Delta1.shape[0]:
+        raise ValueError(
+            f"flow length {f.shape} incompatible with Delta1 "
+            f"of shape {Delta1.shape}")
+    return float(0.5 * float(f @ (Delta1 @ f)))
