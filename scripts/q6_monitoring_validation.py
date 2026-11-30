@@ -49,6 +49,14 @@ def moving_block_bootstrap_quantile(
             "n_boot": int(n_boot)}
 
 
+def calibrate_tau_res_block_bootstrap(normal_residuals, quantile=.95,
+                                      block_length=8, n_boot=1000, seed=0):
+    """Calibrate tau_res and uncertainty from normal calibration blocks only."""
+    return moving_block_bootstrap_quantile(
+        normal_residuals, quantile, block_length, n_boot, seed
+    )
+
+
 def robust_scale_reference(x, sigma_floor=0.0):
     """Positive training-only reference scale for a single channel."""
     a = _finite_1d(x, "x")
