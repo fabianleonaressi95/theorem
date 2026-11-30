@@ -26,6 +26,14 @@ def fibre_change(z):
     return np.array([y0 + x0 * y1, y1 + x1 * y0])
 
 
+def inverse_fibre_change(z_prime):
+    """Return old (x,y) coordinates for the supplied (x,y') coordinates."""
+    x0, x1, yp0, yp1 = z_prime
+    fibre_jacobian = np.array([[1.0, x0], [x1, 1.0]])
+    y0, y1 = np.linalg.solve(fibre_jacobian, np.array([yp0, yp1]))
+    return np.array([x0, x1, y0, y1])
+
+
 class MixedFrameEhresmannCartanTests(unittest.TestCase):
     def setUp(self):
         self.z = np.array([0.2, 0.1, 0.3, -0.2])
@@ -42,12 +50,17 @@ class MixedFrameEhresmannCartanTests(unittest.TestCase):
             frame, connection, fibre_change, self.z, 2, 2
         )
 
-        def transformed_A(z):
+        # The transformed coefficients A'(x,y') must be differentiated in
+        # the NEW fibre coordinates. Evaluating A'(x,f(x,y)) as a function
+        # of the old y coordinates gives the wrong partial_y derivatives.
+        def transformed_A(z_prime):
+            z_old = inverse_fibre_change(z_prime)
             return transform_connection(
-                frame, connection, fibre_change, z, 2, 2
+                frame, connection, fibre_change, z_old, 2, 2
             )[0]
 
-        Fprime, _ = ehresmann_curvature(frame, transformed_A, self.z, 2, 2)
+        z_prime = np.r_[self.z[:2], fibre_change(self.z)]
+        Fprime, _ = ehresmann_curvature(frame, transformed_A, z_prime, 2, 2)
         expected = transform_curvature(F, Jf)
         self.assertLess(np.max(np.abs(Fprime - expected)), 2e-6)
         self.assertEqual(Aprime.shape, (2, 2))
@@ -90,8 +103,13 @@ class MixedFrameEhresmannCartanTests(unittest.TestCase):
             return np.eye(4)
 
         omega0 = np.zeros((4, 4, 4))
+        # omega[M, A, B] = omega^A_{B M}; each omega[M] is
+        # antisymmetric in its frame indices. Put the two components on
+        # their corresponding coordinate directions.
         omega0[0, 0, 1] = 0.25
         omega0[0, 1, 0] = -0.25
+        omega0[1, 1, 0] = 0.25
+        omega0[1, 0, 1] = -0.25
 
         def omega(z):
             return omega0
