@@ -131,16 +131,18 @@ class EDMDModel:
 def fit_edmd(z,inputs=None,ridge=1e-6,tau_quantile=0.99):
     z=np.asarray(z,dtype=float)
     if z.ndim!=2 or z.shape[1] not in (500,504) or z.shape[0]<30: raise ValueError("z must have shape (n>=30,500 or 504)")
-    mu,sd=robust_location_scale(z[:-1]); x=(z-mu)/sd
+    # Establish the chronological train/held-out boundary before fitting ANY
+    # scale. Robust statistics must not see the held-out transitions.
+    n=len(z)-1; cut=max(20,int(.7*n))
+    if n-cut<5: raise ValueError("need at least five held-out transitions")
+    mu,sd=robust_location_scale(z[:cut+1]); x=(z-mu)/sd
     psi=np.vstack([koopman_dictionary(row) for row in x])
     if inputs is None:
         u=np.empty((len(psi)-1,0)); am=np.empty(0); ass=np.empty(0)
     else:
         a=np.asarray(inputs,dtype=float)
         if a.shape[0]!=len(z)-1: raise ValueError("inputs must align with z[t] -> z[t+1]")
-        am,ass=robust_location_scale(a); u=(a-am)/ass
-    n=len(psi)-1; cut=max(20,int(.7*n))
-    if n-cut<5: raise ValueError("need at least five held-out transitions")
+        am,ass=robust_location_scale(a[:cut]); u=(a-am)/ass
     xtr=np.hstack([psi[:cut],u[:cut]]); ytr=psi[1:cut+1]
     coef=np.linalg.solve(xtr.T@xtr+ridge*np.eye(xtr.shape[1]),xtr.T@ytr)
     k=coef[:psi.shape[1],:].T
