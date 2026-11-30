@@ -173,3 +173,65 @@ Until these steps are proved, the geometric origin of 1/120 and 1/240 remains OP
 Run: python -m unittest tests.test_dodeca_icosa_q6_count_bridge
 
 Tests cover exact counts, rational interpolation, construction of the 60-element degree-six PSL(2,5) permutation group, and the nine-orbit decomposition for the unsigned action. They do not certify the signed lift or the geometric map.
+
+
+## 3.5 Canonical graph-Poisson problem: Green potential on all 120 flags
+
+The next operator-level test solves a genuine Poisson equation on the
+three-coloured flag graph, rather than imposing a one-dimensional second
+difference. Let
+\[
+L=3I-A_0-A_1-A_2
+\]
+be its combinatorial Laplacian. Since the graph is connected,
+\(\ker L=\operatorname{span}\{\mathbf 1\}\). Consequently a Poisson
+equation \(Lu=\rho\) is solvable exactly when
+\(\sum_F\rho(F)=0\), and its solution is unique after imposing
+\(\sum_Fu(F)=0\).
+
+A spatially uniform positive source \(1/120\) on all flags is therefore
+not a valid standalone Poisson source: its total mass is one and it is not
+orthogonal to the constant kernel. The canonical point-source/neutralizing
+background choice is
+\[
+\rho(F)=\mathbf1_{F=F_0}-\frac1{120},\qquad
+LG(\cdot,F_0)=\rho,\qquad \sum_FG(F,F_0)=0.
+\]
+This is the discrete Green function of the flag graph.
+
+The new audit `audits/dodeca_icosa_q6_poisson.py` constructs the three
+Coxeter adjacency permutations, forms the 120-by-120 Laplacian, solves the
+grounded linear system, and shifts the solution to zero mean. It checks
+source compatibility, connectedness/degree, the Poisson residual, and
+the spread of Green-potential values within each distance shell. The
+corresponding tests are in
+`tests/test_dodeca_icosa_q6_poisson.py`.
+
+The computed solution has a small numerical residual (below the test
+tolerance), but is **not radial**: flags at the same distance from the base
+flag have different Green-potential values. Already at shell one the
+potential is not constant across its three flags. Thus the canonical
+graph-Poisson solution cannot be represented as a function of
+\(k=d(F,F_0)\) alone. In particular, the proposed quadratic
+\[
+h(k)=\frac12+\frac{k}{120}+\frac{k^2}{240}
+\]
+is not the Green potential of this graph-Poisson problem.
+
+This is a sharper conclusion than the earlier shell-count test. It does
+not say that Poisson theory is irrelevant; it identifies the actual
+canonical Poisson object and the obstruction to reducing it to one radial
+coordinate. The quadratic recurrence
+\(\Delta^2h=1/120\) remains an exact one-dimensional constitutive model,
+but it is not derived by the unweighted flag-graph Laplacian. A geometric
+route to the quadratic would now need an explicitly defined quotient,
+coarse-graining, or weighted operator together with a proof that its
+Poisson equation reduces to the stated recurrence.
+
+**Epistemic status:** graph counts and Coxeter relations are finite
+combinatorial facts; Poisson solvability/uniqueness follows from standard
+connected-graph Laplacian theory; the current numerical Green solve is
+verified computationally on the enumerated floating-point H3 realization;
+the proposed radial quadratic identification is rejected for this
+canonical operator. An exact \(\mathbb Q(\sqrt5)\) certificate for the
+Coxeter enumeration is still open.
