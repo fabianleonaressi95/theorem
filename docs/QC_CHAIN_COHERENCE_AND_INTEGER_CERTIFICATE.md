@@ -43,7 +43,7 @@ python scripts/compare_qc_chain_coherence_models.py --gamma-fixed 0.1 --samples 
 pytest -q tests/test_qc_chain_coherence_comparison.py
 ```
 
-The script reports `DeltaC` across the sampled `delta)-range, both
+The script reports `DeltaC` across the sampled `delta` range, both
 calibrations, and the critical point. It does not infer a preferred law.
 Selection requires a declared null model, empirical calibration, and
 out-of-sample false-positive/false-negative evaluation.
