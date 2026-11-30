@@ -1,0 +1,33 @@
+name: QC-Chain Hodge regression
+
+on:
+  pull_request:
+    paths:
+      - "models/qc_chain_hodge.py"
+      - "tests/test_qc_chain_hodge.py"
+      - ".github/workflows/qc-chain-hodge.yml"
+  push:
+    branches: [main]
+    paths:
+      - "models/qc_chain_hodge.py"
+      - "tests/test_qc_chain_hodge.py"
+      - ".github/workflows/qc-chain-hodge.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  square-hodge-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: python -m pip install --disable-pip-version-check numpy scipy pytest
+      - name: Run QC-Chain Hodge regression suite
+        run: python -m pytest tests/test_qc_chain_hodge.py -q

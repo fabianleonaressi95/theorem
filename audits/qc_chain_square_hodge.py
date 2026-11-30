@@ -2,6 +2,7 @@
 
 The module keeps the quadratic form and the conventional 1/2 energy distinct.
 It does not infer a Riemannian metric or Ricci tensor from incidence data.
+This module does not infer a Riemannian metric or Ricci tensor from incidence data.
 """
 from __future__ import annotations
 from dataclasses import dataclass
@@ -39,6 +40,7 @@ def hodge_decomposition(flow, complex_=None):
 
 
 def hodge_quadratic_form(flow, complex_=None):
+def hodge_energy(flow, complex_=None):
     """Return f.T Delta1 f = ||B1 f||² + ||B2.T f||²."""
     K = complex_ or filled_square()
     f = np.asarray(flow, dtype=float).reshape(-1)
@@ -54,12 +56,15 @@ def hodge_energy(flow, complex_=None):
 
 def hodge_energy_components(flow, complex_=None):
     """Return the 1/2-weighted down/up contributions and their sum."""
+def hodge_energy_components(flow, complex_=None):
     K = complex_ or filled_square()
     f = np.asarray(flow, dtype=float).reshape(-1)
     if f.shape != (4,):
         raise ValueError("flow must contain exactly four edge values")
     down = 0.5 * float(np.linalg.norm(K.B1 @ f) ** 2)
     up = 0.5 * float(np.linalg.norm(K.B2.T @ f) ** 2)
+    down = float(np.linalg.norm(K.B1 @ f) ** 2)
+    up = float(np.linalg.norm(K.B2.T @ f) ** 2)
     return {"down_gradient_energy": down, "up_curl_energy": up,
             "total": down + up}
 
@@ -99,6 +104,7 @@ def coherence_from_rayleigh(flow, beta=0.1, complex_=None):
     Uses the conventional half-energy divided by ||f||². For this fixture,
     the quotient is in [1,2], so beta=0.1 gives C in [exp(-0.2),exp(-0.1)].
     """
+    """Scale-invariant exploratory score; not a calibrated consensus threshold."""
     f = np.asarray(flow, dtype=float).reshape(-1)
     norm2 = float(f @ f)
     if norm2 == 0.0:

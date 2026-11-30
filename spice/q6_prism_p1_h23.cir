@@ -1,0 +1,44 @@
+* Q6-PRISM P1: H(2,3) = K3 square K3 passive RC network
+* Ideal-model transient only; no physical measurement is implied.
+.param RVAL=10k
+.param CVAL=10u
+
+* Row K3 edges
+RAB A B {RVAL}
+RAC A C {RVAL}
+RBC B C {RVAL}
+RDE D E {RVAL}
+RDF D F {RVAL}
+REF E F {RVAL}
+RGH G H {RVAL}
+RGI G I {RVAL}
+RHI H I {RVAL}
+
+* Column K3 edges
+RAD A D {RVAL}
+RAG A G {RVAL}
+RDG D G {RVAL}
+RBE B E {RVAL}
+RBH B H {RVAL}
+REH E H {RVAL}
+RCF C F {RVAL}
+RCI C I {RVAL}
+RFI F I {RVAL}
+
+* One capacitor from each graph node to the common reference
+CA A 0 {CVAL}
+CB B 0 {CVAL}
+CC C 0 {CVAL}
+CD D 0 {CVAL}
+CE E 0 {CVAL} ic=1
+CF F 0 {CVAL}
+CG G 0 {CVAL}
+CH H 0 {CVAL}
+CI I 0 {CVAL}
+
+* Localized initial condition at the centre node; all other nodes start at 0 V.
+* UIC starts from capacitor initial conditions without a DC operating-point solve.
+.ic V(A)=0 V(B)=0 V(C)=0 V(D)=0 V(E)=1 V(F)=0 V(G)=0 V(H)=0 V(I)=0
+.tran 0.1m 500m 0 0.1m uic
+.print tran V(A) V(B) V(C) V(D) V(E) V(F) V(G) V(H) V(I)
+.end
