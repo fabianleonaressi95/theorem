@@ -23,6 +23,16 @@ def _oriented_coframe(source, target, coframe, transport):
     raise KeyError(f"missing coframe for unoriented edge {{{source}, {target}}}")
 
 
+def _face_cycles(face):
+    """All dihedral re-rootings of a polygonal face."""
+    reverse = tuple(reversed(face))
+    return [
+        cycle[index:] + cycle[:index]
+        for cycle in (tuple(face), reverse)
+        for index in range(len(face))
+    ]
+
+
 def _face_kinematics(face, coframe, transport, dimension):
     """Return base-frame torsion, based holonomy, and prefix transports."""
     prefix = np.eye(dimension)
@@ -67,17 +77,24 @@ def discrete_cartan_action(
     curvature_term = 0.0
     face_records = []
     for face in faces:
-        torsion, holonomy, prefixes = _face_kinematics(
-            tuple(face), coframe, transport, dimension
-        )
-        t2 = float(np.dot(torsion, torsion))
-        torsion_term += 0.5 * kappa_t * t2
+        cycles = _face_cycles(tuple(face))
+        torsion_squared = []
+        cycle_holonomies = []
+        for cycle in cycles:
+            torsion, holonomy, _ = _face_kinematics(
+                cycle, coframe, transport, dimension
+            )
+            torsion_squared.append(float(np.dot(torsion, torsion)))
+            cycle_holonomies.append(holonomy)
+        mean_torsion_squared = float(np.mean(torsion_squared))
+        holonomy = cycle_holonomies[0]
+        torsion_term += 0.5 * kappa_t * mean_torsion_squared
         curvature_term += kappa_r * (dimension - float(np.trace(holonomy)))
         face_records.append({
-            "torsion_norm": float(np.sqrt(t2)),
+            "torsion_norm": float(np.sqrt(mean_torsion_squared)),
             "holonomy_trace": float(np.trace(holonomy)),
             "holonomy_orthogonality_residual": float(
-                np.max(np.abs(holonomy.T @ holonomy - np.eye(dimension)))
+                max(np.max(np.abs(h.T @ h - np.eye(dimension))) for h in cycle_holonomies)
             ),
         })
     return {
@@ -98,17 +115,20 @@ def coframe_gradient(faces, coframe, reference_coframe, transport, *, kappa_e=1.
     }
     dimension = int(np.asarray(next(iter(coframe.values()))).size)
     for face in faces:
-        torsion, _, prefixes = _face_kinematics(tuple(face), coframe, transport, dimension)
-        for (source, target), prefix in zip(
-            zip(face, face[1:] + face[:1]), prefixes
-        ):
-            key = (source, target)
-            if key in coframe:
-                gradient[key] += kappa_t * (prefix @ torsion)
-            else:
-                reverse = (target, source)
-                reverse_transport = np.asarray(transport[reverse], dtype=float)
-                gradient[reverse] -= kappa_t * (reverse_transport.T @ prefix @ torsion)
+        cycles = _face_cycles(tuple(face))
+        weight = kappa_t / len(cycles)
+        for cycle in cycles:
+            torsion, _, prefixes = _face_kinematics(cycle, coframe, transport, dimension)
+            for (source, target), prefix in zip(
+                zip(cycle, cycle[1:] + cycle[:1]), prefixes
+            ):
+                key = (source, target)
+                if key in coframe:
+                    gradient[key] += weight * (prefix @ torsion)
+                else:
+                    reverse = (target, source)
+                    reverse_transport = np.asarray(transport[reverse], dtype=float)
+                    gradient[reverse] -= weight * (reverse_transport.T @ prefix @ torsion)
     return gradient
 
 
