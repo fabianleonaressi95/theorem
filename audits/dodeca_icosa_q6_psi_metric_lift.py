@@ -11,8 +11,14 @@ antipodal pair classes, but it is a new invariant metric, not the original
 from __future__ import annotations
 
 from itertools import combinations
+from pathlib import Path
+import sys
 
 import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from audits.dodeca_icosa_q6_count_bridge import icosahedral_signed_axis_group
 from audits.dodeca_icosa_q6_a5_vertex_lift import (
