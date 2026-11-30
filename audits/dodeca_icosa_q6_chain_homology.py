@@ -311,7 +311,7 @@ def run_audit(numerical_rank_tol=1e-8):
         float(np.max(np.abs(Q2@vlift-vlift))),numerical_rank_tol,
         i0[0]+i1[0]+i2[0],{0:i0[1],1:i1[1],2:i2[1]},
         rel(L0q,Phi0,L0h),rel(L1q,Phi1,L1h),rel(L2q,Phi2,L2h),
-        rank_d3,inv_d3_dim,err_d2d3,err_o3_3,err_comm_3)
+        rank_d3,inv_d3_dim,err_d2d3,err_o3_3,err_comm_3,\n        prime,mod_r1,mod_r2,mod_r3,mod_r1_inv,mod_r2_inv,mod_r3_inv)
 
 
 if __name__ == "__main__":
