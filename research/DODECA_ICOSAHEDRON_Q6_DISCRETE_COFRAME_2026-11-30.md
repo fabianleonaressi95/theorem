@@ -367,15 +367,21 @@ For an oriented face f=(v0,v1,...,v_{m-1}), define prefix transports
 P0=I and P_{k+1}=U_{v_k v_{k+1}} P_k. The face torsion and holonomy
 based at v0 are
 \[
-T_f=\sum_{k=0}^{m-1}P_k^T e_{v_kv_{k+1}},
+T_{f,c}=\sum_{k=0}^{m-1}P_k^T e_{v_kv_{k+1}},
 \qquad
-H_f=P_m.
+H_f=P_m,
+\]
+where c ranges over the 2m cyclic re-rootings of both orientations of the
+same polygonal face. The torsion energy uses the dihedral average
+\[
+\overline{\|T_f\|^2}
+=\frac{1}{2m}\sum_{c\in D(f)}\|T_{f,c}\|^2.
 \]
 The proposed action is
 \[
 S[e,U]=
 \frac{\kappa_e}{2}\sum_{(u,v)}\|e_{uv}-e^0_{uv}\|^2
-+\frac{\kappa_T}{2}\sum_f\|T_f\|^2
++\frac{\kappa_T}{2}\sum_f\overline{\|T_f\|^2}
 +\kappa_R\sum_f\bigl(n-\operatorname{tr}H_f\bigr),
 \qquad \kappa_e,\kappa_T,\kappa_R\geq0.
 \]
@@ -389,17 +395,19 @@ action. It is not yet the continuum Einstein--Cartan/Palatini action.
 
 The coframe variation is explicit, but the reverse orientation is not a
 second independent variable: for a stored canonical edge (u,v),
-e_vu=-U_uv e_uv. If a face traverses the stored orientation, its
-contribution to the canonical-edge gradient is P_{f,k}T_f; if it traverses
-the edge backwards, the contribution is -U_uv^T P_{f,k}T_f. Thus
+e_vu=-U_uv e_uv. The face torsion energy averages over all 2m cyclic
+re-rootings of both orientations, removing dependence on an arbitrary
+base vertex or face orientation. The canonical-edge equation is therefore
 \[
 0=\frac{\partial S}{\partial e_{uv}}
 =\kappa_e(e_{uv}-e^0_{uv})
-+\kappa_T\sum_{f\ni e}\sigma_{f,e},
++\frac{\kappa_T}{2m_f}
+\sum_{f\ni e}\sum_{c\in D(f)}\sigma_{f,c,e},
 \]
-where sigma_{f,e} is the corresponding forward or reverse contribution.
-This is the exact Euclidean gradient implemented by the coframe-gradient
-routine and checked against finite differences in both orientations.
+where sigma is P_{f,k}T_{f,c} for a forward occurrence and
+-U_{uv}^T P_{f,k}T_{f,c} for a reverse occurrence. This is the exact
+Euclidean gradient implemented by the coframe-gradient routine and checked
+against finite differences in both orientations.
 For the connection, admissible variations are independent Lie-algebra
 variations on each unoriented edge:
 \[
@@ -438,10 +446,12 @@ tests/test_dodeca_icosa_q6_discrete_cartan_action.py, wired into the
 Q6 partition workflow. In addition to the O(3) one-square variation tests,
 the audit now instantiates the action on all 64 Q6 vertices, 192 edges and
 240 square faces, using the lexicographically selected O(6) connection
-from §12. It checks A5 invariance of the face torsion norms and holonomy
-traces over all 60 group elements, and checks orthogonality of all face
-holonomies. This is an evaluation at the selected connection, not a
-stationary-point solve.
+from §12. It separately reports A5 covariance residuals for edge coframes,
+transports, face torsion norms and holonomy traces over all 60 group
+elements, and checks orthogonality of all face holonomies. The torsion
+energy is averaged over face re-rootings and both orientations, so it does
+not privilege the bit-code-dependent canonical corner. This is an
+evaluation at the selected connection, not a stationary-point solve.
 
 **What this does and does not establish:** this supplies an independent
 finite-dimensional coframe/connection action and its first-variation
