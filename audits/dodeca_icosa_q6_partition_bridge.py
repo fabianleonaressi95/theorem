@@ -240,7 +240,7 @@ def _antipodal_pair_key(face):
 def _signed_action_on_face(face, signed_element):
     permutation, signs = signed_element
     varying, fixed = face
-    new_varying = frozenset(permutation[i] for i in varying)
+    new_varying = tuple(sorted(permutation[i] for i in varying))
     new_fixed = tuple(sorted(
         (permutation[i], bit if signs[i] == 1 else 1 - bit)
         for i, bit in fixed
