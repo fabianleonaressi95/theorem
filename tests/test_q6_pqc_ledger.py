@@ -32,7 +32,8 @@ class LedgerTests(unittest.TestCase):
     def test_merkle_empty_and_odd_leaf(self):
         self.assertEqual(merkle_root([]), hashlib.sha256(b"Q6EMPTY\x00").hexdigest())
         leaves = [hashlib.sha256(bytes([i])).hexdigest() for i in range(3)]
-        self.assertEqual(merkle_root(leaves), merkle_root(leaves[:2] + [leaves[2]]))
+        self.assertEqual(merkle_root(leaves), merkle_root(list(leaves)))
+        self.assertNotEqual(merkle_root(leaves), merkle_root(leaves[:2]))
 
     def test_append_and_verify_chain(self):
         ledger = Q6Ledger()
@@ -42,6 +43,11 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(first.height, 0)
         self.assertEqual(second.height, 1)
         self.assertEqual(second.previous_hash, first.block_hash)
+        self.assertEqual(first.transactions[0].source, 0)
+        self.assertEqual(first.transactions[0].target, 1)
+        reverse = ledger.append(1, 0, {"kind": "reverse"}, signer)
+        self.assertEqual(reverse.transactions[0].source, 1)
+        self.assertEqual(reverse.transactions[0].target, 0)
         self.assertTrue(ledger.verify(test_only_verify))
 
     def test_rejects_non_q6_transition(self):
