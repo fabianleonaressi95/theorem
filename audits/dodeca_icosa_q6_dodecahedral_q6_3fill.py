@@ -286,6 +286,12 @@ def run_audit():
             "Q6_image_cycle": str(max_abs(q_cycle_error)),
             "Q6_d2_d3": str(chain_identity_error),
             "Q6_three_chain_fill": str(max_abs(fill_error)),
+            "chosen_3chain_antipodal_odd": str(max_abs(w_anti_error)),
+            "chosen_2cycle_antipodal_odd": str(max_abs(q_anti_error)),
+            "corrected_C2_boundary": str(max_abs(corrected_boundary_error)),
+            "corrected_C2_antipodal_equivariance": str(max_abs(corrected_equiv_error)),
+            "corrected_fundamental_cycle_image": str(max_abs(corrected_image_error)),
+            "corrected_image_boundary": str(max_abs(corrected_image_boundary)),
         },
         "checks": checks,
         "interpretation": (
