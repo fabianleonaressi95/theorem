@@ -21,8 +21,8 @@ class TestDodecahedralQ6ThreeFill(unittest.TestCase):
         self.assertEqual(r["image_cycle_support"], 0)
         self.assertTrue(r["checks"]["q6_image_is_2_cycle"])
         self.assertTrue(r["checks"]["q6_d2_d3_zero_exact"])
-        self.assertTrue(r["checks"]["q6_image_bounds_in_3_chains"])
-        self.assertEqual(r["q6_three_chain_filler_support"], 0)
+        # The corrected map is tested separately below; its nonzero image
+        # is deliberately filled by a Q6 3-chain.
 
     def test_nonzero_antipodal_orientation_transport_to_q6_2_skeleton(self):
         r = self.result
