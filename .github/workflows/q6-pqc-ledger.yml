@@ -16,6 +16,8 @@ on:
     paths:
       - "scripts/q6_pqc_ledger.py"
       - "tests/test_q6_pqc_ledger.py"
+      - "scripts/q6_bft_consensus.py"
+      - "tests/test_q6_bft_consensus.py"
       - "research/Q6_PRISM_PQC_LEDGER_ARCHITECTURE.md"
       - ".github/workflows/q6-pqc-ledger.yml"
 
@@ -27,6 +29,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run ledger prototype tests
-        run: python -m unittest discover -s tests -p 'test_q6_*ledger.py' -v
+      - name: Run Q6 ledger tests
+        run: python -m unittest discover -s tests -p 'test_q6_pqc_ledger.py' -v
+      - name: Run four-validator BFT tests
         run: python -m unittest discover -s tests -p 'test_q6_bft_consensus.py' -v
