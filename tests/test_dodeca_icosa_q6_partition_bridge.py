@@ -68,5 +68,18 @@ class TestDodecaIcosaQ6PartitionBridge(unittest.TestCase):
         self.assertFalse(result["geometric_flag_to_plaquette_map_proved"])
 
 
+    def test_signed_a5_orbit_stabilizer_obstruction(self):
+        from audits.dodeca_icosa_q6_partition_bridge import (
+            signed_a5_antipodal_pair_orbit_audit,
+        )
+        result = signed_a5_antipodal_pair_orbit_audit()
+        self.assertEqual(result["group_order"], 60)
+        self.assertEqual(result["source_flag_orbit_sizes"], (60, 60))
+        self.assertEqual(result["target_antipodal_pair_count"], 120)
+        self.assertEqual(result["target_pair_orbit_sizes"], (15, 15, 30, 30, 30))
+        self.assertEqual(result["target_pair_stabilizer_sizes"], (2, 2, 2, 4, 4))
+        self.assertFalse(result["equivariant_bijection_exists"])
+
+
 if __name__ == "__main__":
     unittest.main()
