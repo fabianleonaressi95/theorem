@@ -164,7 +164,7 @@ def audit_nonradial_q6_embedding(simplex_scale: float = 1.0):
         orthogonality = max(orthogonality, float(np.max(np.abs(rho.T @ rho - np.eye(rho.shape[0])))))
         representation = max(
             representation,
-            float(np.max(np.abs(coordinates @ rho.T - coordinates[qmap]))),
+            float(np.max(np.abs(coordinates @ rho - coordinates[qmap]))),
         )
 
     selected_indices = np.asarray(selected_codes, dtype=int)
