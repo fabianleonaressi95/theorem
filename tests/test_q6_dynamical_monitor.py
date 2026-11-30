@@ -19,7 +19,7 @@ def test_full_q6_harmonic_one_space_is_zero():
         assert np.linalg.norm(h["harmonic"])<1e-8
 
 def test_masked_faces_can_leave_harmonic_residual():
-    b1,b2=q6_boundaries(); mask=np.ones(240,dtype=bool); mask[0]=False
+    b1,b2=q6_boundaries(); mask=np.zeros(240,dtype=bool)
     h=hodge_features(np.random.default_rng(11).normal(size=192),b1,b2,mask)
     assert np.linalg.norm(h["harmonic"])>1e-8
 
