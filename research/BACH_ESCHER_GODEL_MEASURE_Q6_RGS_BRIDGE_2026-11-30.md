@@ -205,3 +205,12 @@ singular polyhedron. It does not extend automatically to the 188D RGS carrier:
 an induced RGS action and an intertwining/basis-provenance certificate remain
 open. It also does not imply FEEC continuum convergence or resolve E0,
 Vitali, or Banach–Tarski.
+
+
+## 14. RGS tangent-lift obstruction for the continuum Klein-four action
+
+The Anti-Twin generator of the abstract Q6 Klein-four action is geometrically realized on the recovered RGS seed: XOR 7 corresponds to central inversion T=-I_3, and it induces an orthogonal involution on the reconstructed 188D tangent. The geometric feature frame A obeys R_7 A = A Pi_7.
+
+But the Q6 graph antipode XOR 63 is not the RGS coordinate inversion, and neither XOR 63 nor the product XOR 56 is induced by an orthogonal spatial symmetry of the recovered 64-point embedding. Therefore the full Klein-four action has no spatially induced lift to this RGS tangent carrier. See `research/Q6_RGS_KLEIN_FOUR_TANGENT_LIFT_OBSTRUCTION_2026-11-30.md`.
+
+This is a geometric obstruction, not a missing numerical fit. It rules out claiming a full-H RGS tangent intertwiner by arbitrarily extending a representation on the 64D feature image to its 124D complement. The positive Borel-selector theorem remains valid on the abstract Q6 square 2-skeleton; its RGS transfer is only established for the Anti-Twin C2 subgroup. The archived K0, P_G, Z_A, Z_S common-coordinate-basis question remains open, so no geometric commutator claim for those arrays is added here.
