@@ -196,3 +196,34 @@ def forward_difference(coefficients, x):
 
 def second_forward_difference(coefficients, x):
     return forward_difference(coefficients, x+1) - forward_difference(coefficients, x)
+
+
+def flag_count_identifiability_audit():
+    """Show exactly what 120 equiprobable flags do and do not determine.
+
+    The same 120-point probability space supports observables with different
+    second differences. Thus cardinality/uniform measure alone cannot fix
+    the curvature law; an observable and a geometric update operator are
+    additional data.
+    """
+    n = platonic_flag_counts()[0]
+    atom = Fraction(1, n)
+    domain = range(5)
+    zero = tuple(Fraction(0) for _ in domain)
+    unit_curvature = tuple(Fraction(k*(k-1), 2*n) for k in domain)
+    arbitrary_curvature = tuple(Fraction(7*k*(k-1), 2*n) for k in domain)
+    return {
+        "flag_count": n,
+        "uniform_atom_mass": atom,
+        "zero_observable_second_differences":
+            tuple(second_forward_difference((Fraction(0),)*3, k) for k in range(3)),
+        "unit_curvature_sequence": unit_curvature,
+        "unit_curvature_second_differences":
+            tuple(unit_curvature[k+2]-2*unit_curvature[k+1]+unit_curvature[k]
+                  for k in range(3)),
+        "sevenfold_curvature_sequence": arbitrary_curvature,
+        "sevenfold_curvature_second_differences":
+            tuple(arbitrary_curvature[k+2]-2*arbitrary_curvature[k+1]+arbitrary_curvature[k]
+                  for k in range(3)),
+        "conclusion": "flag count fixes atom mass only; curvature needs an observable and update law",
+    }
