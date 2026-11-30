@@ -1,6 +1,6 @@
 # PEL-05 — Independent spectral-state selection: criteria and no-go boundary
 
-**Date:** 27 November 2026  
+**Date:** 30 November 2026  
 **Classification:** operator-theoretic framework; conditional criteria proved; physical selection principle **OPEN**.  
 **Parent register:** [PELLIS_GSR_OPEN_PROBLEMS.md](../open-problems/PELLIS_GSR_OPEN_PROBLEMS.md)  
 **Related result:** [T151 — Spectral expectation values do not determine modal weights without state selection](../theorems/T151-spectral-expectation-weights-state-selection.md)
