@@ -27,11 +27,11 @@ A random local \(SL(2,\mathbb C)\) gauge transformation independently checks inv
 
 ## Topological and geometric checks
 
-The audit records, per shell, the number of hull vertices, edges and triangles, Euler characteristic, total area and areal radius. It also checks whether successive hulls are nested and whether areas and areal radii increase. A failed condition aborts the audit rather than silently promoting a non-nested collection to concentric spheres.
+The audit records, per shell, the number of hull vertices, edges and triangles, Euler characteristic, total area and areal radius. It measures whether successive hulls are nested and whether areas and areal radii increase. Non-nesting is retained as a geometric result; it is not repaired by redefining the shells. Thus four increasing areal radii do not by themselves establish four concentric nested surfaces.
 
 ## Interpretation boundary
 
-These are closed convex-hull surfaces of finite point sets in a preferred spatial slice. They are not yet dynamical level sets of a radial field, nor are they proven to approximate round spheres. The area radius is a finite discrete geometric observable, not a Schwarzschild areal coordinate derived from field equations. The T163 branched carrier/T166 manifold obstruction, lapse and mass derivation, continuum convergence, Schwarzschild matching and Kruskal extension remain open.
+These are closed convex-hull surfaces of finite point sets in a preferred spatial slice. The hulls need not be mutually nested (the audit records each containment violation), so they must not be interpreted as concentric radial shells. They are not yet dynamical level sets of a radial field, nor are they proven to approximate round spheres. The area radius is a finite discrete geometric observable, not a Schwarzschild areal coordinate derived from field equations. The T163 branched carrier/T166 manifold obstruction, lapse and mass derivation, continuum convergence, Schwarzschild matching and Kruskal extension remain open.
 
 ## Reproduction
 
