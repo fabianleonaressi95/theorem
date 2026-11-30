@@ -12,18 +12,23 @@ import pytest
 from models.qc_chain_hodge import (
     CellComplex,
     benchmark_complex,
+    betti_sparse,
     check_chain_identity,
     coherence,
     coherence_threshold_energy,
     edge_energy,
+    edge_energy_sparse,
     flip_edge_orientation,
     hodge_decomposition,
     hodge_laplacians,
+    hodge_laplacians_sparse,
     spectral_analysis,
     square_complex,
     square_grid_complex,
     transform_cochain_under_flip,
+    unfilled_square_complex,
     uniform_flow_energy,
+    validate_boundary_matrices,
 )
 
 
@@ -317,6 +322,189 @@ def test_grid_edge_energy_and_decomposition_consistency():
 
 
 # ---------------------------------------------------------------------------
+# v0.2: unfilled square fixture and the beta1 = 1 -> 0 transition
+# ---------------------------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def unfilled():
+    return unfilled_square_complex()
+
+
+def test_unfilled_square_has_empty_face_space(unfilled):
+    assert unfilled.B2.shape == (4, 0)
+    assert unfilled.faces == ()
+    # The chain identity holds trivially with no 2-cells.
+    assert check_chain_identity(unfilled.B1, unfilled.B2) == 0.0
+
+
+def test_unfilled_square_betti_is_one_one_zero(unfilled):
+    rep = spectral_analysis(unfilled.B1, unfilled.B2)
+    assert rep.betti == (1, 1, 0)
+    # Delta1 keeps a single zero mode: the perimeter harmonic cycle.
+    w = rep.eigenvalues["Delta1"]
+    assert np.sum(w <= 1e-10) == 1
+
+
+def test_filling_the_square_kills_beta1(square, unfilled):
+    """Adding the 2-cell changes beta1 from 1 to 0."""
+    assert spectral_analysis(unfilled.B1, unfilled.B2).betti[1] == 1
+    assert spectral_analysis(square.B1, square.B2).betti[1] == 0
+
+
+def test_perimeter_flow_is_harmonic_when_unfilled(unfilled):
+    f = np.ones(4)  # the perimeter cycle
+    dec = hodge_decomposition(f, unfilled.B1, unfilled.B2)
+    np.testing.assert_allclose(dec["harmonic"], f, atol=1e-10)
+    assert dec["harmonic_norm"] > 0.5
+    assert np.linalg.norm(dec["gradient"]) < 1e-10
+    assert np.linalg.norm(dec["co_gradient"]) < 1e-10
+
+
+def test_same_flow_loses_harmonic_part_when_filled(square, unfilled):
+    f = np.ones(4)
+    dec_open = hodge_decomposition(f, unfilled.B1, unfilled.B2)
+    dec_closed = hodge_decomposition(f, square.B1, square.B2)
+    # After filling, the cycle becomes a face boundary (co-gradient part).
+    assert dec_open["harmonic_norm"] > 0.5
+    assert dec_closed["harmonic_norm"] < 1e-10
+    assert np.linalg.norm(dec_closed["co_gradient"]) > 0.5
+
+
+# ---------------------------------------------------------------------------
+# v0.2: orientation covariance for both filled and unfilled complexes
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("complex_builder", [square_complex,
+                                              unfilled_square_complex])
+def test_orientation_covariance_energy(complex_builder):
+    c = complex_builder()
+    D1 = hodge_laplacians(c.B1, c.B2)[1]
+    f = np.array([1.0, -0.5, 0.25, 2.0])
+    for e in range(c.B1.shape[1]):
+        B1n, B2n = flip_edge_orientation(c.B1, c.B2, e)
+        fn = transform_cochain_under_flip(f, e)
+        D1n = hodge_laplacians(B1n, B2n)[1]
+        assert edge_energy(fn, D1n) == pytest.approx(edge_energy(f, D1))
+        assert coherence(fn, 0.3, Delta1=D1n) == \
+            pytest.approx(coherence(f, 0.3, Delta1=D1))
+
+
+def test_orientation_covariance_betti(unfilled):
+    rep0 = spectral_analysis(unfilled.B1, unfilled.B2)
+    for e in range(4):
+        B1n, B2n = flip_edge_orientation(unfilled.B1, unfilled.B2, e)
+        repn = spectral_analysis(B1n, B2n)
+        assert repn.betti == rep0.betti == (1, 1, 0)
+
+
+# ---------------------------------------------------------------------------
+# v0.2: grid tests over several rectangular sizes
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("nx,ny", [(1, 1), (2, 1), (1, 3), (2, 2),
+                                   (3, 2), (4, 3)])
+def test_grid_chain_identity_and_euler(nx, ny):
+    c = square_grid_complex(nx, ny)
+    assert check_chain_identity(c.B1, c.B2) == 0.0
+    chi = c.B1.shape[0] - c.B1.shape[1] + c.B2.shape[1]
+    assert chi == 1  # filled rectangular grid is a topological disk
+
+
+@pytest.mark.parametrize("nx,ny", [(1, 1), (2, 1), (1, 3), (2, 2),
+                                   (3, 2), (4, 3)])
+def test_grid_betti_is_disk(nx, ny):
+    c = square_grid_complex(nx, ny)
+    rep = spectral_analysis(c.B1, c.B2)
+    assert rep.betti == (1, 0, 0)
+
+
+# ---------------------------------------------------------------------------
+# v0.2: sparse operator path
+# ---------------------------------------------------------------------------
+
+def test_sparse_laplacians_match_dense(square):
+    pytest.importorskip("scipy")
+    D0s, D1s, D2s = hodge_laplacians_sparse(square.B1, square.B2)
+    D0, D1, D2 = hodge_laplacians(square.B1, square.B2)
+    for S, D in ((D0s, D0), (D1s, D1), (D2s, D2)):
+        np.testing.assert_allclose(S.toarray(), D, atol=1e-12)
+
+
+def test_sparse_energy_matches_dense(square):
+    pytest.importorskip("scipy")
+    _, D1s, _ = hodge_laplacians_sparse(square.B1, square.B2)
+    D1 = hodge_laplacians(square.B1, square.B2)[1]
+    f = np.array([1.0, -0.5, 0.25, 2.0])
+    assert edge_energy_sparse(f, D1s) == pytest.approx(edge_energy(f, D1))
+
+
+def test_betti_sparse_matches_dense_on_grids():
+    pytest.importorskip("scipy")
+    for nx, ny in [(1, 1), (2, 2), (3, 2)]:
+        c = square_grid_complex(nx, ny)
+        out = betti_sparse(c.B1, c.B2)
+        rep = spectral_analysis(c.B1, c.B2)
+        assert out["betti"] == rep.betti
+        assert out["truncated"]["Delta1"] is False
+        assert out["truncated"]["Delta2"] is False
+
+
+def test_betti_sparse_unfilled_square(unfilled):
+    pytest.importorskip("scipy")
+    out = betti_sparse(unfilled.B1, unfilled.B2)
+    assert out["betti"] == (1, 1, 0)
+
+
+# ---------------------------------------------------------------------------
+# v0.2: invalid input and zero-flow behaviour
+# ---------------------------------------------------------------------------
+
+def test_validate_boundary_matrices_accepts_valid(square, unfilled):
+    validate_boundary_matrices(square.B1, square.B2)
+    validate_boundary_matrices(unfilled.B1, unfilled.B2)
+
+
+def test_validate_boundary_matrices_rejects_bad_chain_identity(square):
+    B2_bad = square.B2.copy()
+    B2_bad[0, 0] = 2.0  # face boundary no longer closes
+    with pytest.raises(ValueError, match="chain identity"):
+        validate_boundary_matrices(square.B1, B2_bad)
+
+
+def test_validate_boundary_matrices_rejects_shape_mismatch(square):
+    with pytest.raises(ValueError, match="B1 columns must equal B2 rows"):
+        validate_boundary_matrices(square.B1, square.B2[:-1])
+    with pytest.raises(ValueError, match="two-dimensional"):
+        validate_boundary_matrices(square.B1.ravel(), square.B2)
+
+
+def test_edge_energy_rejects_wrong_flow_length(square):
+    D1 = hodge_laplacians(square.B1, square.B2)[1]
+    with pytest.raises(ValueError, match="incompatible"):
+        edge_energy(np.ones(3), D1)
+    with pytest.raises(ValueError, match="incompatible"):
+        edge_energy(np.ones((4, 1)), D1)
+
+
+def test_zero_flow_behaviour(square, unfilled):
+    pytest.importorskip("scipy")
+    for c in (square, unfilled):
+        D1 = hodge_laplacians(c.B1, c.B2)[1]
+        z = np.zeros(c.B1.shape[1])
+        assert edge_energy(z, D1) == 0.0
+        assert edge_energy_sparse(z, hodge_laplacians_sparse(c.B1, c.B2)[1]) \
+            == 0.0
+        assert coherence(z, 1.0, Delta1=D1) == pytest.approx(1.0)
+        dec = hodge_decomposition(z, c.B1, c.B2)
+        assert dec["harmonic_norm"] < 1e-12
+        np.testing.assert_allclose(
+            dec["gradient"] + dec["co_gradient"] + dec["harmonic"], z,
+            atol=1e-12)
+
+
+def test_coherence_rejects_missing_operators(square):
+    with pytest.raises(ValueError, match="provide Delta1"):
+        coherence(np.ones(4), 0.5)
 # Adversarial validation and independent harmonic projection
 # ---------------------------------------------------------------------------
 

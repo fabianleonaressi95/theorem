@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install test dependencies
-        run: python -m pip install --upgrade pip numpy pytest
+        run: python -m pip install --upgrade pip numpy scipy pytest
       - name: Run QC-Chain Hodge and coherence regressions
         run: |
           python -m pytest tests/test_qc_chain_hodge.py tests/test_qc_chain_coherence_comparison.py -q
