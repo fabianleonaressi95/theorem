@@ -30,7 +30,7 @@ class TestRelativePSUAntiTwinBridge(unittest.TestCase):
     def test_antitwin_exchange_is_an_odd_chain_involution(self):
         r = self.result
         self.assertEqual(r["sheet_exchange_square_residual"], 0.0)
-        self.assertEqual(r["sheet_exchange_chain_residuals"], [0.0, 0.0])
+        self.assertEqual(r["sheet_exchange_chain_residuals"], [0.0, 0.0, 0.0])
         self.assertEqual(r["sheet_exchange_h1_character"], -1)
         self.assertEqual(r["c3_invariant_bridge_cycle_augmentation"], 64)
         self.assertTrue(r["claims"]["bridge_mode_is_sheet_exchange_odd"])
