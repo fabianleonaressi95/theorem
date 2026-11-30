@@ -17,6 +17,21 @@ class TestDodecaIcosaQ6EquivarianceObstruction(unittest.TestCase):
         self.assertEqual(len(q6_square_faces()), 240)
         self.assertEqual(self.result["q6_antipodal_pair_count"], 120)
 
+    def test_signed_axis_group_is_exact_over_Z_phi(self):
+        from audits.dodeca_icosa_q6_count_bridge import icosahedral_signed_axis_group
+        group = icosahedral_signed_axis_group()
+        self.assertEqual(len(group), 60)
+        identity = (tuple(range(6)), (1, 1, 1, 1, 1, 1))
+        self.assertIn(identity, group)
+        # Exact closure under composition of signed permutations.
+        for p, s in group:
+            for q, t in group:
+                composed = (
+                    tuple(p[q[i]] for i in range(6)),
+                    tuple(s[q[i]] * t[i] for i in range(6)),
+                )
+                self.assertIn(composed, group)
+
     def test_signed_a5_orbit_stabilizers_obstruct_two_sheet_bijection(self):
         self.assertEqual(self.result["a5_order"], 60)
         self.assertEqual(self.result["flag_a5_orbits"], (60, 60))
