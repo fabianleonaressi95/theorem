@@ -19,6 +19,39 @@ Relevant repository results:
 
 The bridge must not bypass T163's branching obstruction or promote its finite Lorentzian chart to a smooth spacetime.
 
+## 1.1 Existing Lorentzian and cut-and-project construction — reuse, do not restart
+
+**Important correction of scope:** the Lorentzian signature, temporal coordinate, projected 4D carrier, coframe, and finite spin connection are not new tasks to be introduced from scratch. They already exist at finite level in T161–T169. The Fisher programme must be coupled to that established construction and must not reopen it as though the project had only a positive-definite parameter space.
+
+The concrete cut-and-project map is T163. Starting from the golden orthogonal 3+3 frame (P_\parallel,P_\perp), it selects the internal direction
+[
+\widehat c=(1,1,2)/\sqrt6
+]
+and defines
+[
+\Pi_4=
+\begin{pmatrix}
+\widehat c^{T}P_\perp\\
+P_\parallel
+\end{pmatrix},\qquad
+X_4(q)=\Pi_4(q-\tfrac12\mathbf1),\qquad
+\eta=\operatorname{diag}(1,-1,-1,-1).
+]
+The first projected coordinate is explicitly declared temporal; the remaining three are the T161 physical coordinates. This is already an explicit Lorentzian 4D cut-and-project chart and signature choice. The selected internal time direction is a reproducible nondegeneracy choice, not yet a unique time direction derived from Q6 dynamics or field equations.
+
+T163 also supplies the finite combinatorial carrier: 60 coordinate 4-cells, 160 coordinate 3-faces, 1,440 Freudenthal 4-simplices, with every coordinate 3-face incident to three 4-cells. Therefore the carrier is explicitly **branched**, not a 4-manifold. T166 identifies the vertex-link obstruction; T164/T167 investigate resolution/manifold-carrier alternatives. The Fisher bridge must carry this obstruction forward rather than silently treating the raw complex as a smooth spacetime.
+
+T161C already gives a conditional PSU–Anti-Twin timelike/spacelike decomposition, assuming the two sheet fields are future-directed unit timelike vectors in a common Minkowski space. T165 supplies the (SL(2,\mathbb C)\simeq\operatorname{Spin}^+(1,3)) representation and boost construction. T169 goes further: it defines the finite edge coframe increments
+[
+\theta_e=X_4(h)-X_4(g)
+]
+and explicit inverse-edge-consistent (SL(2,\mathbb C)) links on all 192 Q6 edges, with face curvature/torsion, gauge covariance, and cubical Bianchi identities numerically audited. Thus a finite Lorentzian coframe/connection layer is already present.
+
+**What remains distinct from those established finite constructions:** (a) a physically selected/dynamical time direction and a lapse/shift field equation, if the chosen spacetime formulation requires one; (b) resolution of the branched carrier into a suitable global manifold or a rigorously defined branched-spacetime theory; (c) a variational action and continuum limit. The current Fisher task is not “make Q6 Lorentzian.” It is “define and test how Fisher/statistical information couples to the already constructed Lorentzian Q6 geometry.”
+
+The appropriate first interface is a map from statistical parameters to the existing projected coordinates or coframe data, followed by a pullback/comparison of Fisher tensors with Lorentzian geometric observables. Since classical/quantum Fisher metrics are positive semidefinite, they are not to be identified directly with the ((1,3))-signature spacetime metric. They may instead define a positive information metric on parameter/state space, a spatial/rest-frame metric, or scalar/tensor fields coupled to the existing coframe. Any stronger signature-changing construction needs its own explicit theorem and dynamics.
+
+
 ## 2. Fisher geometry on a finite Q6 statistical family
 
 Let V(Q6)={0,1}^6, with 64 vertices. For parameters theta=(theta^1,...,theta^d), define a normalized family p_v(theta)>0 with sum_v p_v=1. The classical Fisher information metric is
@@ -97,13 +130,13 @@ T161/T163 projected coordinates may provide candidate charts, but they do not au
 
 ## 4. Lorentzian completion: lapse and coframe are additional data
 
-A static Lorentzian ansatz is
+A static Lorentzian ansatz, when a static chart is justified, is
 
 [
 ds^2=-N_F(x)^2c^2dt^2+h_{ij}(x)dx^i dx^j.
 ]
 
-The Fisher pullback may contribute to h_ij, but a positive lapse N_F, time coordinate, and Lorentzian coframe must be supplied by an independent dynamical construction. Lorentzian signature cannot be obtained by merely changing a sign in the Fisher matrix.
+The time coordinate, Lorentzian signature, projected 4D chart, and finite coframe/connection are already supplied at finite level by T163/T169 (with the conditional PSU–Anti-Twin tetrad relation in T161C). Do not reconstruct these from Fisher data. In this Fisher bridge, (N_F) is not a missing prerequisite for declaring Q6 Lorentzian; it is a possible additional lapse field only if the selected dynamical formulation requires one, and its equation/physical interpretation remains to be specified. Lorentzian signature cannot be obtained by changing a sign in the Fisher matrix.
 
 Use
 
