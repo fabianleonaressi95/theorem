@@ -323,3 +323,25 @@ The first executable milestone should stop after steps 1–3. Later geometric st
 - M. Visser, *Lorentzian Wormholes: From Einstein to Hawking*, AIP Press, 1995.
 
 Bibliographic metadata and page-level claims must be checked before manuscript submission. No reference is presented as evidence that Q6 already yields gravity.
+
+
+## 13. Executable finite Fisher–Cartan bridge — completed first milestone
+
+The first executable milestone is now implemented in:
+- `audits/q6_fisher_cartan_bridge.py`;
+- `tests/test_q6_fisher_cartan_bridge.py`;
+- `research/Q6_FISHER_CARTAN_EXECUTABLE_BRIDGE_2026-11-30.md`;
+- machine-readable result: `results/json/q6_fisher_cartan_bridge_2026-11-30.json`.
+
+It reuses the actual T163 projected coordinates and T169 Lorentzian links/coframes. It does not construct a second time coordinate or tetrad. On the four-dimensional natural-parameter family (p_v(\theta)\propto e^{\theta\cdot X_v}), it computes the positive Fisher covariance matrix and its response to two face observables: the Lorentz-conjugacy-invariant holonomy trace defect and the Lorentz-invariant signed torsion square.
+
+For (\theta=(0.20,-0.13,0.17,0.09)), the Fisher matrix has rank four, with eigenvalues
+[
+(0.24668317995188052,\;0.2491896422397294,\;
+0.2495674138757044,\;0.24984338009596735).
+]
+At (\theta=0), (g^F=\frac14 I_4) to residual (2.27\times10^{-16}). The analytic Fisher–Cartan response agrees with central finite differences to maximum absolute residual (4.804\times10^{-10}). Local Lorentz-gauge invariance is tested for both face diagnostics.
+
+The focused Q6 Cartan workflow passed, including all four new tests and the audit command: [GitHub Actions run 46470136585](https://github.com/fabianleonaressi95/theorem/actions/runs/46470136585).
+
+**Interpretation boundary:** this closes a finite Fisher–Cartan response benchmark only. It does not derive the Schwarzschild exterior, a mass/lapse/radial areal coordinate, or Kruskal regularity. Those remain open and require a physically calibrated radial/causal field equation and a resolution/refinement of the T163/T166 global carrier obstruction.
