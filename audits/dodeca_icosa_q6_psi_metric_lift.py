@@ -75,7 +75,24 @@ def audit_a5_metric_lift(t: float = PSI_SG) -> dict:
     gram = -0.5 * centering @ d2 @ centering
     gram = 0.5 * (gram + gram.T)
     eigenvalues = np.linalg.eigvalsh(gram)
-    rank = int(np.linalg.matrix_rank(gram, tol=1e-9))
+    eigenvalues, eigenvectors = np.linalg.eigh(gram)
+    positive = eigenvalues > 1e-9
+    rank = int(np.count_nonzero(positive))
+    # A concrete R^6 realization of the orbit-stacked metric.
+    coordinates = eigenvectors[:, positive] * np.sqrt(eigenvalues[positive])
+    representation_residual = 0.0
+    orthogonality_residual = 0.0
+    coordinate_pseudoinverse = np.linalg.pinv(coordinates, rcond=1e-12)
+    for action in actions:
+        orthogonal_action = coordinate_pseudoinverse @ coordinates[np.asarray(action)]
+        representation_residual = max(
+            representation_residual,
+            float(np.max(np.abs(coordinates @ orthogonal_action - coordinates[np.asarray(action)]))),
+        )
+        orthogonality_residual = max(
+            orthogonality_residual,
+            float(np.max(np.abs(orthogonal_action.T @ orthogonal_action - np.eye(rank)))),
+        )
 
     invariance_residual = max(
         float(np.max(np.abs(d2[np.ix_(action, action)] - d2)))
@@ -130,12 +147,17 @@ def audit_a5_metric_lift(t: float = PSI_SG) -> dict:
         "closed_form_residual": formula_residual,
         "centered_gram_min_eigenvalue": float(eigenvalues.min()),
         "centered_gram_rank": rank,
+        "six_dimensional_coordinate_shape": tuple(coordinates.shape),
+        "orthogonal_representation_residual": representation_residual,
+        "orthogonality_residual": orthogonality_residual,
         "squared_euclidean_certificate": bool(eigenvalues.min() >= -1e-9),
         "metric_triangle_excess": triangle_excess,
         "is_metric": bool(
             invariance_residual < 1e-9
             and eigenvalues.min() >= -1e-9
             and triangle_excess <= 1e-9
+            and representation_residual < 1e-8
+            and orthogonality_residual < 1e-8
             and np.all(distances[np.triu_indices(12, 1)] > 0)
         ),
         "edge_class_matches_q6_hamming_two_graph": len(edge_pairs) == 30,
