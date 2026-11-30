@@ -130,7 +130,8 @@ def fit_edmd(z,inputs=None,ridge=1e-6,tau_quantile=0.99):
     coef=np.linalg.solve(xtr.T@xtr+ridge*np.eye(xtr.shape[1]),xtr.T@ytr)
     k=coef[:psi.shape[1],:].T
     b=coef[psi.shape[1]:,:].T if u.shape[1] else np.zeros((psi.shape[1],0))
-    vals,vecs=np.linalg.eig(k); xv,yv=psi[cut:-1],psi[cut+1:]
+    # Koopman eigenfunctions are left eigenvectors of the fitted state-to-observable map.
+    vals,vecs=np.linalg.eig(k.T); xv,yv=psi[cut:-1],psi[cut+1:]
     residuals=[]
     uval=u[cut:]
     for lam,w in zip(vals,vecs.T):
