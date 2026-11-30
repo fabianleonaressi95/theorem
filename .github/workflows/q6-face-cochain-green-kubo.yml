@@ -15,6 +15,9 @@ on:
       - "scripts/audit_q6_clifford_graph_dirac.py"
       - "scripts/audit_q6_golden_zonotope_t161.py"
       - "scripts/psu_q6_fuller_multifractal.py"
+      - "scripts/q6_logscale_stochastic_ensemble.py"
+      - "tests/test_q6_logscale_stochastic_ensemble.py"
+      - "research/Q6_STOCHASTIC_MULTIFRACTAL_LOGS_METALLIC_SUPERGOLDEN.md"
       - "tests/test_q6_multifractal_triplet_cartan_torsion.py"
       - "research/Q6_MULTIFRACTAL_LOG_ANISOTROPIC_TRIPLETS_CARTAN_TORSION.md"
       - "scripts/audit_q6_lorentzian_sl2c_cartan.py"
@@ -114,6 +117,8 @@ jobs:
         run: python scripts/psu_q6_fuller_multifractal.py --spectrum
       - name: Test multifractal log-scale anisotropic-triplet Cartan torsion
         run: python -m unittest discover -s tests -p "test_q6_multifractal_triplet_cartan_torsion.py" -v
+      - name: Test stochastic metallic and supergolden log-scale ensemble
+        run: python -m unittest discover -s tests -p "test_q6_logscale_stochastic_ensemble.py" -v
       - name: Test PSU Anti-Twin chiral fluid gauge locking
         run: python -m unittest discover -s tests -p "test_q6_psu_antitwin_chiral_fluid.py" -v
       - name: Audit PSU Anti-Twin chiral fluid gauge locking and JSON artifact
