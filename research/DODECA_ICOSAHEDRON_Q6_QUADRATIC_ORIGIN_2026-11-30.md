@@ -26,6 +26,26 @@ f(x)=1/2+x/120+x^2/240
 =1/2+x/N_flag+x^2/N_Q6^(2).
 This is an exact count-level rewrite, not yet a derivation. The reduced interpolation on eigenvalues 0,4,6 gives values 1/2,3/5,7/10, but does not independently establish a quadratic functional calculus. For every c, f_c(x)=f(x)+c*x*(x-4)*(x-6) has the same three values.
 
+
+## 3.1 Signed icosahedral lift: computed orbit decomposition
+
+The signed action is constructed from the twelve icosahedron vertices
+(0,±1,±phi), (±1,±phi,0), (±phi,0,±1). The 60 orientation-preserving
+orthogonal symmetries are recovered by mapping one independent vertex triple
+to ordered triples with the same Gram matrix and retaining proper rotations
+preserving the full vertex set. One representative from each antipodal pair
+then yields a signed permutation on six axes for each rotation.
+
+Acting on Q6 square faces, including bit complementation whenever an axis sign
+is negative, gives five orbits: 30, 30, 60, 60, 60. Their sum is 240.
+The signed action is therefore not transitive, and differs from the unsigned
+nine-orbit model. This finite computation is implemented and unit-tested.
+
+This is not yet a no-go theorem for every equivariant two-sheeted flag map.
+That requires computing the A5 action on the 120 dodecahedral flags, defining
+the sheet action, and comparing orbit stabilizers with the five target orbits.
+The orbit decomposition also does not derive 1/120 or 1/240.
+
 ## 4. What is required next
 
 1. Explicit icosahedral vertex coordinates and six antipodal-axis representatives.
