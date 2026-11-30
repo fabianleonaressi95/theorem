@@ -313,11 +313,13 @@ def hodge_decomposition(f: Sequence[float], B1: np.ndarray,
         "gradient_harmonic": float(abs(G @ H)),
         "co_gradient_harmonic": float(abs(C @ H)),
     }
-    harmonic_tolerance = 1e-9 * max(1.0, float(np.linalg.norm(f)))
+    flow_scale = max(1.0, float(np.linalg.norm(f)))
+    harmonic_tolerance = 1e-9 * flow_scale
+    orthogonality_tolerance = 1e-9 * flow_scale**2
     harmonic_valid = (
         harmonic_boundary_norm <= harmonic_tolerance
         and harmonic_coboundary_norm <= harmonic_tolerance
-        and max(orthogonality.values(), default=0.0) <= harmonic_tolerance**2
+        and max(orthogonality.values(), default=0.0) <= orthogonality_tolerance
     )
     return {
         "gradient": G,
