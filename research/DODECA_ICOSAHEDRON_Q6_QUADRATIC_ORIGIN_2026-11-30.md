@@ -1107,3 +1107,61 @@ Implementation:
 
 CI passed on run [46506837334](https://github.com/fabianleonaressi95/theorem/actions/runs/46506837334): the standalone dodecahedral RP2 audit and all 31 partition/two-sheet unit tests completed successfully.
 It does not derive \(\Delta^2 f=1/120\), which remains **OPEN**.
+
+
+## 3.19 Exact dodecahedron-to-Q6 chain extension and 3-cell null-filling
+
+The RP2 orientation class from §3.18 must be compared with the *full*
+six-cube, not only its 2-skeleton. T146 already supplies the geometric
+polar-dual dodecahedral incidence, the barycentric map on vertices and the
+averaged-shortest-path map on edges. Its historical pentagon filling used a
+floating-point Moore–Penrose pseudoinverse. We now replace that step, for
+this homology question, by an explicit rational chain construction.
+
+Let \(C_0,C_1\) be the T146 maps and let \(D_2\) be the oriented
+dodecahedral pentagon boundary. Let \(B_2\) and \(B_3\) be the cubical
+boundaries of Q6. We solve
+\[
+B_2 C_2=C_1D_2
+\]
+over \(\mathbb Q\), setting free variables to zero in deterministic
+reduced row-echelon form. We then average with the signed antipodal actions:
+\[
+C_2^{\rm eq}=\frac12\left(
+C_2+S_{Q,2}C_2S_{D,2}^{-1}\right).
+\]
+The average remains a rational chain map and is exactly antipodally
+equivariant. This construction is a reproducible rational choice, not a
+canonical geometric embedding.
+
+Let \(z_D\) be the oriented fundamental 2-cycle of the dodecahedral
+surface. The audit verifies
+\[
+D_2z_D=0,\qquad S_{D,2}z_D=-z_D.
+\]
+Its image \(z_Q=C_2^{\rm eq}z_D\) is a Q6 2-cycle:
+\[
+B_2z_Q=0.
+\]
+The key next step is an explicit rational 3-chain \(w_Q\) satisfying
+\[
+\boxed{B_3w_Q=z_Q.}
+\]
+Thus the image of the dodecahedral orientation cycle is nonzero at the
+chain level in the chosen Q6 2-skeleton map, but is a boundary after the
+Q6 cubical 3-cells are restored. This is the concrete chain-level reason
+the dodecahedral top class cannot survive as a rational H2 class in the
+full cube.
+
+The implementation checks all equations exactly over \(\mathbb Q\),
+including \(B_2B_3=0\), and the antipodal chain-map identity. It reports
+the supports and denominator bounds of the constructed chains.
+
+Implementation:
+- `audits/dodeca_icosa_q6_dodecahedral_q6_3fill.py`
+- `tests/test_dodeca_icosa_q6_dodecahedral_q6_3fill.py`
+- CI workflow updated to run the audit and regression tests.
+
+CI verification is pending for this new exact rational extension.
+The result is a chain-level null-homology statement, not a physical charge,
+and does not derive \(\Delta^2 f=1/120\), which remains **OPEN**.
