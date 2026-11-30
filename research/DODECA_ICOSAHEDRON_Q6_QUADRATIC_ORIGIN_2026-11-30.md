@@ -1173,3 +1173,5 @@ Implementation:
 
 The coefficient \(\Delta^2 f=1/120\) remains **OPEN** until independently
 derived; this construction does not establish it.
+
+CI verification: [run 46508886152](https://github.com/fabianleonaressi95/theorem/actions/runs/46508886152) passed on the corrected audit and test commit. The standalone exact audit passed and all 35 partition/two-sheet regression tests passed.
