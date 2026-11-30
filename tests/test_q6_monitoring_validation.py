@@ -6,6 +6,8 @@ from scripts.q6_monitoring_validation import (
     spectral_pressure, fit_robust_normalizer, apply_robust_normalizer,
     sweep_tau_sigma, koopman_aggregate, confirmed_alarm_mask,
     evaluate_alarm_channel, compare_hodge_gk_koopman, plateau_diagnostics,
+    fit_robust_scale, fit_load_binned_normalizers,
+    apply_load_binned_normalizers, calibrate_alarm_threshold,
 )
 
 
@@ -112,3 +114,47 @@ def test_validation_rejects_bad_inputs():
         spectral_pressure([1, 2], [1], .1)
     with pytest.raises(ValueError):
         koopman_aggregate({"pred": -1, "spec": 0, "drift": 0})
+
+
+def test_mad_iqr_hybrid_scale_ablation_and_floor():
+    x = np.r_[np.zeros(80), np.ones(20)]
+    mad = fit_robust_scale(x, 1e-4, "mad")
+    iqr = fit_robust_scale(x, 1e-4, "iqr")
+    hybrid = fit_robust_scale(x, 1e-4, "hybrid")
+    assert mad["scale"] >= 1e-4
+    assert iqr["scale"] >= 1e-4
+    assert hybrid["scale"] == pytest.approx(max(mad["scale"], iqr["scale"]))
+    assert fit_robust_scale(np.zeros(50), .01)["floor_used"]
+
+
+def test_load_bins_shrinkage_and_global_fallback_are_explicit():
+    load = np.r_[np.zeros(40), np.ones(40), np.full(5, 2.0)]
+    signal = np.r_[np.zeros(40), np.ones(40), np.full(5, 3.0)]
+    fit = fit_load_binned_normalizers(
+        load, {"spec": signal}, n_bins=3, sigma_min=.01,
+        min_bin_count=10, shrinkage_kappa=20, scale_method="hybrid")
+    out = apply_load_binned_normalizers(load, {"spec": signal}, fit)["spec"]
+    assert out["score"].shape == signal.shape
+    assert set(out["fallback"]).issubset({"global", "shrinkage", "floor", None})
+    assert np.all(np.isfinite(out["score"]))
+
+
+def test_alarm_threshold_is_validation_normal_quantile():
+    x = np.arange(100.0)
+    assert calibrate_alarm_threshold(x, .01) == 99
+    with pytest.raises(ValueError):
+        calibrate_alarm_threshold(x, 1.0)
+
+
+def test_tau_sigma_sweep_accepts_window_by_mode_residuals():
+    rng = np.random.default_rng(42)
+    tr = rng.normal(0, .1, (100, 4))
+    vn = rng.normal(0, .1, (40, 4))
+    vp = rng.normal(.4, .1, (40, 4))
+    rows = sweep_tau_sigma(
+        tr, np.ones(4), vn, np.ones(4), vp, np.ones(4),
+        tau_quantiles=(.9, .99), sigma_etas=(.01, .1))
+    assert len(rows) == 4
+    assert all(r["normal_q99"] >= 0 for r in rows)
+    assert all(r["perturbation_activation_fraction"] if "perturbation_activation_fraction" in r else
+               r["validation_perturbation_activation_fraction"] >= 0 for r in rows)
