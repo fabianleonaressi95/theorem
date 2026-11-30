@@ -54,3 +54,19 @@ python audits/q6_radial_shell_isotropy.py
 ```
 
 **Epistemic boundary:** finite shell counts and angular moments are `NUMERICALLY_VERIFIED`; continuum spherical symmetry, an areal radius, lapse, mass, Schwarzschild matching, Kruskal regularity, and resolution of T163/T166 remain `OPEN`.
+
+
+## Recorded numerical values
+
+The four shell radii in the uncalibrated T163 spatial coordinate units are:
+
+| Radius | Vertices |
+|---:|---:|
+| 0.437016024449 | 12 |
+| 0.643886483299 | 20 |
+| 1.041830214874 | 20 |
+| 1.144122805635 | 12 |
+
+The radial moments are \(\langle r^2\rangle=0.75\) and \(\langle r^4\rangle=0.75\). The antipodal-pairing residual is exactly zero in the reported floating-point calculation. The second- and fourth-angular-moment Frobenius residuals are \(1.2423\times10^{-16}\) and \(1.8101\times10^{-16}\), respectively.
+
+The audit output is committed in `results/json/q6_radial_shell_isotropy_2026-11-30.json`; the full focused workflow passed in [run 46472053098](https://github.com/fabianleonaressi95/theorem/actions/runs/46472053098).
