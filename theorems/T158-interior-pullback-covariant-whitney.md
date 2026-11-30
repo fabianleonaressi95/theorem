@@ -133,7 +133,7 @@ The degree-one zero eigenvalue is a kernel of the curved Hodge operator, not a c
 
 **Still open**
 1. Prove a uniqueness/optimality principle for the area-weighted nodal normals inherited from T157.
-2. Establish the local covariant Whitney consistency/commuting-defect estimate. If \(I_{h,T}^0\) is the path-transported nodal interpolant and \(I_{h,T}^1\) is the edge-Whitney interpolant used by the current \(M_1^A\), quantify
+2. T160 now measures the finite-mesh local covariant Whitney consistency/commuting defect, including derivatives of the path-transport factors. An analytic estimate remains open. If \(I_{h,T}^0\) is the path-transported nodal interpolant and \(I_{h,T}^1\) is the edge-Whitney interpolant used by the current \(M_1^A\), quantify
    \[
    \mathfrak C_{h,T}u
    =\nabla^A I_{h,T}^0u-I_{h,T}^1(D_0^A u).
