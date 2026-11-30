@@ -175,3 +175,24 @@ using them as a physical Cartan curvature. The complete partition workflow
 and all listed unit tests passed on commit
 `396c2a88bdbc8bff823105048d3ba32b2bf816e9` (run
 [46518566825](https://github.com/fabianleonaressi95/theorem/actions/runs/46518566825)).
+
+
+## 9. Regularization-parameter sensitivity audit
+
+The audit now sweeps the equivariant polar completion
+(U_{uv}(\lambda)=\operatorname{polar}(F_v^T F_u+\lambda I_6))
+at
+\(\lambda\in\{1.01,1.05,1.1,1.25,1.5,2,3,5,10\}\).
+Every value is strictly greater than one, which guarantees invertibility
+because the overlap operator norm is at most one. For each value, the audit
+records the minimum regularized singular value, the maximum A5 edge
+covariance residual, the trace range of the 240 face holonomies, and the
+largest Frobenius difference from the \(\lambda=2\) holonomies.
+
+This is a sensitivity analysis of one equivariant completion family, not a
+proof that the family exhausts all possible completions. A5 covariance is
+tested independently at every parameter value. The regression test requires
+all 240 face holonomies to remain nontrivial throughout the sweep and requires
+a measurable change relative to \(\lambda=2\) somewhere in the sweep; it
+does not assume that the curvature is parameter-independent.
+
