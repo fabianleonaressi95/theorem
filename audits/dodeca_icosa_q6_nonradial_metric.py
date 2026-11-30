@@ -219,7 +219,7 @@ def audit_nonradial_q6_embedding(simplex_scale: float = 1.0):
         "square_max_edge_squared_length": max(max(r[0]) for r in square_records),
         "square_min_diagonal_squared_length": min(min(r[1]) for r in square_records),
         "square_max_diagonal_squared_length": max(max(r[1]) for r in square_records),
-        "all_square_data_finite": bool(np.isfinite(np.asarray(square_records)).all()),
+        "all_square_data_finite": bool(np.isfinite(np.asarray([value for record in square_records for group in record for value in group])).all()),
         "is_nonradial": bool(
             np.max(np.abs(d2 - np.asarray([
                 [d2[0, 0] if i == j else 0.0 for j in range(64)]
