@@ -220,6 +220,82 @@ def _spectral_projector_dimensions(permutation):
     return dimensions, errors, P, projectors
 
 
+
+def _square_boundary_edges(face):
+    """Return the four Q6 1-faces in the boundary of a square 2-face."""
+    varying, fixed = face
+    fixed_map = dict(fixed)
+    edges = set()
+    for axis in varying:
+        other_varying = next(i for i in varying if i != axis)
+        for bit in (0, 1):
+            assignments = dict(fixed_map)
+            assignments[other_varying] = bit
+            edges.add((axis, tuple(sorted(assignments.items()))))
+    return frozenset(edges)
+
+
+def q6_antipodal_pair_edge_incidence(pairs, faces, tau):
+    """Natural graph on antipodal square pairs: adjacency means sharing a Q6 edge.
+
+    This is an incidence-defined candidate target for the flag graph. It is
+    deliberately not tailored to force degree three.
+    """
+    pair_boundaries = []
+    for a, b in pairs:
+        pair_boundaries.append(
+            _square_boundary_edges(faces[a]) | _square_boundary_edges(faces[b])
+        )
+    n = len(pairs)
+    adjacency = np.zeros((n, n), dtype=int)
+    for i in range(n):
+        for j in range(i + 1, n):
+            if pair_boundaries[i] & pair_boundaries[j]:
+                adjacency[i, j] = adjacency[j, i] = 1
+    return adjacency, tuple(len(edges) for edges in pair_boundaries)
+
+
+def c3_incidence_bridge_audit(pair_permutation, pairs, faces, tau,
+                              flag_laplacian):
+    adjacency, boundary_sizes = q6_antipodal_pair_edge_incidence(
+        pairs, faces, tau
+    )
+    degree = adjacency.sum(axis=1)
+    if not np.array_equal(adjacency, adjacency.T):
+        raise AssertionError("Q6 pair edge-incidence graph is not symmetric")
+    P = np.zeros_like(adjacency)
+    P[pair_permutation, np.arange(len(pair_permutation))] = 1
+    equivariance_error = int(np.max(np.abs(P @ adjacency - adjacency @ P)))
+    flag_degree = np.diag(flag_laplacian)
+    pair_degree_histogram = {
+        int(value): int(np.sum(degree == value))
+        for value in sorted(set(degree.tolist()))
+    }
+    # Any graph isomorphism from the 3-regular flag graph to this incidence
+    # graph would preserve degrees. This test can reject this canonical
+    # incidence candidate without claiming to rule out all possible maps.
+    degree_obstruction = (
+        len(set(flag_degree.tolist())) == 1
+        and len(set(degree.tolist())) == 1
+        and int(flag_degree[0]) != int(degree[0])
+    )
+    return {
+        "q6_pair_boundary_edge_counts": tuple(sorted(set(boundary_sizes))),
+        "q6_pair_edge_incidence_degree_histogram": pair_degree_histogram,
+        "q6_pair_edge_incidence_regular_degree": (
+            int(degree[0]) if len(set(degree.tolist())) == 1 else None
+        ),
+        "q6_pair_edge_incidence_c3_commutator_inf": equivariance_error,
+        "flag_graph_degree": int(flag_degree[0]),
+        "canonical_edge_incidence_degree_obstruction": bool(degree_obstruction),
+        "interpretation": (
+            "The natural shared-Q6-edge adjacency on antipodal square pairs "
+            "is C3-invariant, but its degree differs from the 3-regular H3 "
+            "flag graph; hence no graph isomorphism can preserve this chosen "
+            "incidence adjacency. This rejects this candidate relation only."
+        ),
+    }
+
 def c3_audit():
     flag_permutation, h3_elements, reflections = _h3_flag_c3_permutation()
     flag_orbits = _cycles(flag_permutation)
@@ -269,6 +345,9 @@ def c3_audit():
         sector_spectra.append(tuple(float(x) for x in np.linalg.eigvalsh(restricted)))
 
     mapping = _equivariant_bijection(flag_permutation, pair_permutation)
+    incidence_bridge = c3_incidence_bridge_audit(
+        pair_permutation, pairs, faces, tau, L
+    )
     return {
         "a5_order": a5_order,
         "h3_flag_count": len(flag_permutation),
@@ -294,6 +373,7 @@ def c3_audit():
         "flag_pair_c3_equivariant_bijection_exists": True,
         "constructed_flag_to_pair_map": tuple(int(x) for x in mapping),
         "map_is_geometric_or_incidence_preserving": False,
+        "incidence_bridge_audit": incidence_bridge,
         "interpretation": (
             "Both 120-element C3-sets are free with forty 3-cycles, so they "
             "are isomorphic as C3-sets. The deterministic orbit matching is "
