@@ -1,0 +1,78 @@
+# Discrete coframe and transport audit: Q6 to the dodecahedral dual
+
+Date: 2026-11-30
+
+## 1. Edge coframe on the 64-vertex metric realization
+
+Let X:Q6 -> R^55 be the non-radial A5-equivariant Euclidean realization.
+For each canonically oriented cubical edge e=(u,v), define
+
+```
+theta(e) = X(v) - X(u).
+```
+
+This is an exact discrete 1-form: its integral along any edge path depends
+only on the endpoints. Therefore its sum around each of the 240 square
+boundaries is exactly zero. This is translational closure, not by itself a
+nontrivial Cartan torsion calculation.
+
+## 2. Compatibility with the polar-dual dodecahedron
+
+The existing T146 lift maps the 20 dodecahedral vertices (icosahedral
+triangular faces) to barycentres of the corresponding three Q6 codes.
+Each of the 30 dodecahedral edges is lifted to an averaged shortest-path
+1-chain in Q6. The audit compares the integral of theta along that Q6 chain
+with the difference of the two barycentre positions.
+
+It also integrates around all 12 pentagonal dodecahedral faces. The tests
+are:
+
+- edge-chain integral equals endpoint barycentre displacement;
+- every pentagonal boundary closes;
+- the antipodal edge-chain lift remains compatible.
+
+Thus the coframe is compatible with the existing C0/C1 chain-level dual
+bridge. It does not assert that the chain map is an isometry or chain
+equivalence.
+
+## 3. Reference transport and holonomy
+
+Choose the globally trivial O(55) connection: every oriented edge transports
+the ambient frame by the identity. Its holonomy around every Q6 square is
+the identity. This is a valid flat reference connection, but it is a choice,
+not a connection uniquely determined by the vertex metric.
+
+The resulting reference curvature is zero. Since theta is an exact
+difference, its translational closure is also zero. This establishes a
+baseline against which a nontrivial connection must be measured; it does not
+derive nonzero curvature or torsion.
+
+## 4. Square geometry obstruction
+
+For each square with corners x00,x10,x01,x11, compute the parallelogram
+defect
+
+```
+Delta = x00 + x11 - x10 - x01.
+```
+
+Even though the oriented boundary coframe sums to zero, Delta need not
+vanish. A nonzero defect means the four embedded vertices are not an affine
+parallelogram in the ambient Euclidean space. Thus closed edge coframes do
+not supply a canonical planar square filling.
+
+## 5. Next open problem
+
+A genuine discrete Cartan geometry needs additional data: a local frame at
+each vertex or cell, edge transports in O(55) (or a physically justified
+lower-dimensional subgroup), and a face prescription. Then compute
+
+```
+H_f = U_4 U_3 U_2 U_1
+```
+
+and compare its conjugacy class across A5-related faces. A nontrivial result
+must be distinguished from the flat identity-transport baseline. A
+four-dimensional Lorentzian model would require a separate construction of
+a rank-four Lorentzian coframe and SO(1,3) transport; it is not supplied by
+the present R^55 embedding.
