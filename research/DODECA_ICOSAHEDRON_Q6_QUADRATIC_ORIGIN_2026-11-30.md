@@ -121,6 +121,41 @@ f(0)=1/2,\quad \Delta f(0)=1/80,\quad
 which uniquely gives the target polynomial on the integer domain. Its
 geometric realization is still OPEN.
 
+
+## 3.4 Explicit dodecahedral flag graph (Coxeter H3)
+
+We now define the flag set and its three elementary adjacencies rather than
+using the number 120 alone. A flag is a nested incidence
+\(v\subset e\subset F\). For the regular dodecahedron, its flag-adjacency
+group is the Coxeter group \(H_3=[5,3]\), of order 120. The generators
+\(r_0,r_1,r_2\) change respectively the vertex, edge, and face while
+holding the other two entries fixed. They are involutions and satisfy
+\[
+r_i^2=1,\quad (r_0r_1)^5=1,\quad
+(r_1r_2)^3=1,\quad (r_0r_2)^2=1.
+\]
+The audit constructs the standard three-dimensional reflection realization
+from the simple-root Gram matrix with off-diagonal entries
+\(-\cos(\pi/5),-\cos(\pi/3),0\), enumerates its 120 elements, and
+builds the three degree-120 adjacency permutations.
+
+For a fixed base flag, the unweighted flag-graph distance shells are
+\[
+(1,3,5,7,9,11,12,12,12,12,11,9,7,5,3,1).
+\]
+They sum to 120, but their second differences are not constant and are not
+\(1/120\). Thus the most immediate candidate observable—distance-shell
+cardinality—does not produce the proposed curvature law. This is a useful
+negative result, not a failure of the flag construction.
+
+The current enumeration uses floating-point matrices rounded at tolerance
+\(10^{-8}\). It verifies the Coxeter relations computationally but is not
+yet an exact algebraic certificate over \(\mathbb Q(\sqrt5)\). Also, the
+shell-count observable is only one candidate; this does not rule out a
+different incidence observable, weighted transition operator, or two-sheet
+construction. The exact geometric origin of the initial values \(1/2\) and
+\(1/80\), and of constant second difference \(1/120\), remains OPEN.
+
 ## 4. What is required next
 
 1. Explicit icosahedral vertex coordinates and six antipodal-axis representatives.
