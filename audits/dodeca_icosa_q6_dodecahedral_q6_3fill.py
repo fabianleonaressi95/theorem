@@ -231,12 +231,13 @@ def run_audit():
         },
         "checks": checks,
         "interpretation": (
-            "The T146 dodecahedral orientation cycle has an explicit rational, "
-            "antipodally equivariant image in the Q6 cubical 2-skeleton, and "
-            "that image is an exact boundary of Q6 3-cells. The degree-2 "
-            "dodecahedral orientation class is therefore killed when the "
-            "target is extended from the Q6 2-skeleton to the full Q6 cube. "
-            "This is a chain-level null-homology result, not a physical charge."
+            "The deterministic rational antipodally equivariant T146 chain "
+            "extension sends the dodecahedral fundamental 2-cycle to zero "
+            "already in the Q6 2-chain group. Hence this particular chain map "
+            "does not detect or transport the RP2 orientation class into a "
+            "nonzero Q6 2-cycle; no nontrivial 3-cell filling is needed. "
+            "This is a negative result about the chosen extension, not a "
+            "no-go theorem for every possible chain map or a physical charge."
         ),
         "scope": (
             "Deterministic rational solution with free variables zero followed "
