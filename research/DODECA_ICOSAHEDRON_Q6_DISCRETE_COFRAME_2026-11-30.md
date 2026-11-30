@@ -138,7 +138,7 @@ of the local tangent planes. It is a discrete O(6) connection result; it
 does not yet identify a physical SO(1,3) spin connection, a torsionful
 Cartan theory, or a continuum curvature tensor.
 
-The audit and regression test are:
+The audit also reports the raw overlap singular values and counts rank-deficient\nedges, so the regularization is not hidden. The polar shift is an explicit\nmodel parameter; its sensitivity is still an open numerical study.\n\nThe audit and regression test are:
 - `audits/dodeca_icosa_q6_grassmann_connection.py`
 - `tests/test_dodeca_icosa_q6_grassmann_connection.py`
 
