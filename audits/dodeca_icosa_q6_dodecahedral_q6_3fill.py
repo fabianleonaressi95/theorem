@@ -311,12 +311,15 @@ def run_audit():
         target2, orient2 = signed_cell_action(square_cells, permutation, signs)
         a5_actions_3.append((target3, orient3))
         a5_actions_2.append((target2, orient2))
-        (d0_target, d0_sign, d1_target, d1_sign,
-         d2_target, d2_sign) = dodecahedral_signed_actions(
-            faces, edges, cycles, permutation, signs
-        )
         q0_target = [signed_vertex_image(v, permutation, signs)
                      for v in range(64)]
+        code_to_icosa_vertex = {code: i for i, code in enumerate(Q6_CODES)}
+        vertex_perm = [code_to_icosa_vertex[q0_target[code]]
+                       for code in Q6_CODES]
+        (d0_target, d0_sign, d1_target, d1_sign,
+         d2_target, d2_sign) = dodecahedral_signed_actions(
+            faces, edges, cycles, vertex_perm, signs
+        )
         q1_target, q1_sign = signed_cell_action(edge_cells, permutation, signs)
         # Verify the A5 action preserves the T146 vertex-code assignment.
         for j, face in enumerate(faces):
@@ -379,7 +382,9 @@ def run_audit():
     a5_C2_invariance = Fraction(0)
     for (target2, orient2), (d2_target, d2_sign) in zip(
         a5_actions_2, [
-            dodecahedral_signed_actions(faces, edges, cycles, p, s)[4:]
+            dodecahedral_signed_actions(faces, edges, cycles,
+                                           [ {code_to_icosa_vertex[signed_vertex_image(code, p, s)]}
+                                             for code in Q6_CODES ], s)[4:]
             for p, s in a5
         ]
     ):
