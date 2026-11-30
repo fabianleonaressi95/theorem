@@ -76,3 +76,7 @@ jobs:
         run: python -m unittest tests.test_q6_continuum_borel_selector -v
       - name: Emit Q6 continuum Borel-selector audit
         run: python audits/q6_continuum_borel_selector.py
+      - name: Run Q6/RGS Klein-four tangent-lift tests
+        run: python -m unittest tests.test_q6_rgs_klein_four_tangent_lift -v
+      - name: Emit Q6/RGS Klein-four tangent-lift audit
+        run: python audits/q6_rgs_klein_four_tangent_lift.py
