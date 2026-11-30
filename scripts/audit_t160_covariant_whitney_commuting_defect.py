@@ -87,7 +87,7 @@ def defect_for_step(step, vertices, triangles, edges, normals, frames):
 
             # Subtract I_h^1(D_A u), with local oriented edge data
             # c_ab = u_b - U_ab u_a in the fibre at b.
-            grad_I1 = np.zeros((3, 2), dtype=complex)
+            grad_I1 = np.zeros((3, 3), dtype=complex)
             for a, b in PAIRS:
                 lo, hi = sorted((tri[a], tri[b]))
                 U_lo_hi = _edge_link(lo, hi, edge_index, normals, frames)
