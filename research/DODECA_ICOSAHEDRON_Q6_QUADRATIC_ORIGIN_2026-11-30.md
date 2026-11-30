@@ -900,3 +900,47 @@ The standalone relative audit and regression suite passed on commit
 The audit reports zero residuals for \(\partial^2=0\), the sheet-exchange
 involution, and exchange compatibility with all three relative boundary
 maps.
+
+## 3.12 Exact algebraic certificate for the signed icosahedral axis action
+
+The previous signed-axis audit recovered rotations from floating-point
+orthogonal matrices. This has now been replaced by an exact construction in
+\(\mathbb Z[\varphi]\), with \(\varphi^2=\varphi+1\).
+
+Choose one oriented representative from each antipodal vertex pair:
+\[
+\begin{aligned}
+&(0,1,\varphi),\ (0,1,-\varphi),\\
+&(1,\varphi,0),\ (1,-\varphi,0),\\
+&(\varphi,0,1),\ (\varphi,0,-1).
+\end{aligned}
+\]
+All six vectors have squared norm \(1+\varphi^2\), and every off-diagonal
+inner product is \(+\varphi\) or \(-\varphi\). A signed permutation
+\((p,s)\in S_6\ltimes\{\pm1\}^6\) preserves the Gram matrix exactly iff
+\[
+s_i s_j\,\operatorname{sgn}\langle v_i,v_j\rangle
+=\operatorname{sgn}\langle v_{p(i)},v_{p(j)}\rangle
+\quad(i\ne j).
+\]
+The orientation condition is imposed by comparing the exact determinant of
+the image of the independent triple \((v_0,v_2,v_4)\) with that of the source
+triple. Arithmetic is performed on integer pairs \(a+b\varphi\); the sign
+test is reduced to an integer comparison involving \(\sqrt5\), so no
+floating-point tolerance enters the group construction.
+
+The resulting group has exactly 60 elements. The existing Q6-square orbit
+calculation is unchanged and returns
+\[
+(30,30,60,60,60),
+\]
+with stabilizer orders \((2,2,1,1,1)\). The tests additionally check closure
+under signed-permutation composition. Thus the representation-specific
+A5 orbit–stabilizer obstruction no longer depends on numerical recovery of
+icosahedral rotations.
+
+**Epistemic status:** exact finite algebraic construction in
+\(\mathbb Z[\varphi]\), conditional only on the stated coordinate model and
+choice of six oriented axis representatives. This certifies the signed
+representation and its finite orbit data; it does not construct an
+equivariant flag-to-square map, nor derive the quadratic response law.
