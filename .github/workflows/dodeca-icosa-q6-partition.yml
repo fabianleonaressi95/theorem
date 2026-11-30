@@ -26,10 +26,12 @@ on:
       - "audits/dodeca_icosa_q6_poisson.py"
       - "audits/dodeca_icosa_q6_equivariance_obstruction.py"
       - "audits/dodeca_icosa_q6_c3.py"
+      - "audits/dodeca_icosa_q6_relative_psu_antitwin.py"
       - "tests/test_dodeca_icosa_q6_partition_bridge.py"
       - "tests/test_dodeca_icosa_q6_equivariance_obstruction.py"
       - "tests/test_dodeca_icosa_q6_c3.py"
       - "tests/test_dodeca_icosa_q6_chain_homology.py"
+      - "tests/test_dodeca_icosa_q6_relative_psu_antitwin.py"
       - ".github/workflows/dodeca-icosa-q6-partition.yml"
   workflow_dispatch:
 
