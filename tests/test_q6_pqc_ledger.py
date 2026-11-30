@@ -62,6 +62,40 @@ class LedgerTests(unittest.TestCase):
         object.__setattr__(tx, "payload", {"amount": 8})
         self.assertFalse(ledger.verify(test_only_verify))
 
+    def test_geometry_commitment_is_bound_into_block_hash_and_validator_vote(self):
+        from scripts.q6_geometry_audit import build_q6_geometry_certificate
+        ledger = Q6Ledger()
+        cert = build_q6_geometry_certificate()
+        block = ledger.append(
+            0, 1, {"kind": "cartan-certified"}, TestOnlySigner(),
+            geometry_certificate=cert,
+        )
+        self.assertEqual(block.geometry_commitment, cert.commitment)
+        self.assertEqual(block.header()["geometry_commitment"], cert.commitment)
+        legacy = Q6Ledger().append(
+            0, 1, {"kind": "cartan-certified"}, TestOnlySigner()
+        )
+        self.assertNotEqual(block.block_hash, legacy.block_hash)
+        self.assertTrue(ledger.verify(
+            test_only_verify, geometry_verifier=lambda root: root == cert.commitment
+        ))
+        self.assertFalse(ledger.verify(test_only_verify))
+        object.__setattr__(block, "geometry_commitment", "0" * 64)
+        self.assertFalse(ledger.verify(
+            test_only_verify, geometry_verifier=lambda root: root == cert.commitment
+        ))
+
+    def test_ledger_rejects_forged_geometry_certificate(self):
+        from dataclasses import replace
+        from scripts.q6_geometry_audit import build_q6_geometry_certificate
+        cert = build_q6_geometry_certificate()
+        forged = replace(cert, commitment="0" * 64)
+        with self.assertRaisesRegex(ValueError, "geometry certificate"):
+            Q6Ledger().append(
+                0, 1, {"kind": "forged"}, TestOnlySigner(),
+                geometry_certificate=forged,
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

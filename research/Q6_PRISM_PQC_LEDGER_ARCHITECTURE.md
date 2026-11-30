@@ -115,3 +115,93 @@ The implementation uses exact rational arithmetic and applies the map independen
 **Interpretation boundary:** the function is presently a bounded face-audit response map. The input (x) must be supplied by a separately specified and normalized geometric observable (for example, an oriented face-holonomy/curvature scalar); this PR does not claim that derivation is complete. The output is not a probability, consensus voting weight, validator stake, cryptographic hash, entropy source, or security parameter. BFT quorum remains unweighted at (2f+1=3) for the four-validator profile. A future coupling to Cartan/Hodge data must define units, orientation conventions, gauge covariance and refinement behavior before being used in consensus decisions.
 
 Files: `scripts/q6_face_response.py`, `tests/test_q6_face_response.py`.
+
+
+## Proof-carrying Cartan face audit (research v0.2)
+
+The 240 Q6 face observables are reconstructed from the existing
+`psu_q6_fuller_multifractal` discrete Cartan prescription, not supplied as
+free input values. For each positively oriented square (p=(v;i,j)), the
+implementation computes:
+
+- the ordered SO(3) plaquette holonomy (H_p);
+- its signed curvature channel (c_p=n_{ij}\cdot\operatorname{vee}((H_p-H_p^T)/2));
+- the developed coframe closure defect (\tau_p=d_{ij}-d_{ji});
+- its signed, dimensionless torsion channel
+  (t_p=n_{ij}\cdot\tau_p/P_p), where (P_p) is the four-edge perimeter;
+- the normalized observable (x_p=(c_p+t_p)/2\in[-1,1]);
+- the exact rational response (f(x_p)=1/2+x_p/120+x_p^2/240).
+
+The six Fuller axes determine the oriented normal (n_{ij}). The face slots
+remain ordered and separate; no isotropic average is used. A deterministic
+SHA-256 commitment binds the canonical 240-record profile. Verification
+recomputes the complete profile from the declared model and rejects altered
+records, missing faces, wrong schema, or mismatched commitment.
+
+### Security boundary: validity is not majority
+
+This audit is a **proof-carrying validity layer**, not a replacement for
+distributed ordering. A block application can require a valid recomputed
+geometry certificate before accepting a state transition; a validator majority
+cannot make a geometrically invalid certificate pass this predicate. The BFT
+quorum only orders/finalizes admissible candidates and retains its explicit
+fault and synchrony assumptions.
+
+The geometry commitment alone is not a cryptographic proof of the physical
+model, does not prevent censorship or equivocation, and is not a signature.
+For an actual stronger security architecture, the next integration must bind
+the geometry commitment into the canonical block header and signed validator
+statement, use a vetted post-quantum signature implementation (e.g. a
+conformant ML-DSA implementation), persist anti-equivocation/lock state, and
+provide independent reproducible verification. A 240-face profile computed
+by one untrusted process is not enough.
+
+**Epistemic status:** finite, deterministic audit of the declared Q6
+multifractal Cartan prescription. The equal channel combination
+(x_p=(c_p+t_p)/2) is an explicit model convention, not a theorem that
+curvature and torsion have identical physical units or coupling. Continuum
+convergence and physical interpretation remain open.
+
+Files: `scripts/q6_geometry_audit.py`, `tests/test_q6_geometry_audit.py`.
+
+
+### Block binding (validity gate to ledger commitment)
+
+The geometry certificate can now be supplied to `Q6Ledger.append(...,
+geometry_certificate=...)`. The ledger independently recomputes the 240-face
+certificate before accepting the append, then places its commitment in the
+canonical block header. Consequently the block hash changes when the Cartan
+profile changes, and the existing BFT vote signature over that block hash
+transitively binds the geometry commitment. During chain verification, a
+certificate-bearing block is rejected unless a caller supplies an independent
+`geometry_verifier` that recomputes and accepts the committed root. Legacy
+blocks without a geometry certificate remain supported as explicitly
+uncertified records.
+
+This closes the data-binding gap for the prototype. It does not by itself
+upgrade BFT fault tolerance, implement view-change, or make the SHA-256
+commitment a proof of physical correctness. Production validators must run
+the same independently audited geometric verifier before signing PREPARE.
+
+
+### PREPARE hard gate
+
+`BFTCoordinator.add_prepare_certified(vote, block, verifier,
+geometry_verifier)` is the certified path: it requires a certificate-bearing
+block, independently checks the geometry commitment, recomputes the canonical
+block hash from its header, checks that the PREPARE vote names that exact hash,
+and only then admits the vote to the PREPARE collector. A failed geometry
+predicate is rejected before quorum counting. The legacy `add_prepare`
+entrypoint remains for isolated BFT tests and uncertified experiments; a
+production replica must expose only the certified entrypoint for state-changing
+blocks. The geometry gate is deterministic and local to each verifier, not a
+weighted vote.
+
+
+The secure BFT configuration now sets
+`BFTConfig.require_geometry_certificate=True` by default. In that mode the
+ordinary `add_prepare` path refuses PREPARE votes; only
+`add_prepare_certified` can admit one after the block-hash and geometry-root
+checks. Legacy quorum-only tests/experiments must opt out explicitly with
+`require_geometry_certificate=False`. Production deployments must not expose
+that opt-out configuration.

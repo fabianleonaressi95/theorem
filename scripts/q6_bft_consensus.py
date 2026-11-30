@@ -31,6 +31,7 @@ class BFTConfig:
     chain_id: str
     validator_ids: tuple[str, ...]
     f: int = 1
+    require_geometry_certificate: bool = True
 
     def __post_init__(self) -> None:
         if not self.chain_id:
@@ -179,7 +180,7 @@ class BFTCoordinator:
     commit_votes: dict[str, Vote] = field(default_factory=dict)
     prepared_block_hash: str | None = None
 
-    def add_prepare(self, vote: Vote, verifier: Verifier) -> QuorumCertificate | None:
+    def _accept_prepare(self, vote: Vote, verifier: Verifier) -> QuorumCertificate | None:
         if (vote.height, vote.view, vote.phase) != (self.height, self.view, "PREPARE"):
             raise BFTError("vote does not belong to this PREPARE round")
         if not verify_vote(vote, self.config, verifier):
@@ -192,6 +193,36 @@ class BFTCoordinator:
             self.prepared_block_hash = qc.block_hash
             return qc
         return None
+
+    def add_prepare(self, vote: Vote, verifier: Verifier) -> QuorumCertificate | None:
+        if self.config.require_geometry_certificate:
+            raise BFTError("certified PREPARE required by secure BFT configuration")
+        return self._accept_prepare(vote, verifier)
+
+    def add_prepare_certified(self, vote: Vote, block: object,
+                              verifier: Verifier,
+                              geometry_verifier: Callable[[str], bool]
+                              ) -> QuorumCertificate | None:
+        """Accept PREPARE only for a hash-bound, independently verified Cartan block.
+
+        Every production replica must call this gate before signing/counting
+        PREPARE. The ordinary add_prepare method remains for legacy experiments.
+        """
+        from scripts.q6_pqc_ledger import canonical_json, digest
+
+        commitment = getattr(block, "geometry_commitment", None)
+        block_hash = getattr(block, "block_hash", None)
+        header_method = getattr(block, "header", None)
+        if not commitment or not callable(header_method):
+            raise BFTError("PREPARE requires a certificate-bearing Q6 block")
+        if not geometry_verifier(commitment):
+            raise BFTError("Q6 Cartan geometry certificate rejected")
+        expected_hash = digest(b"Q6BLOCK\x00" + canonical_json(header_method()))
+        if expected_hash != block_hash:
+            raise BFTError("block header/hash mismatch")
+        if vote.block_hash != block_hash:
+            raise BFTError("PREPARE vote does not bind the certified block")
+        return self._accept_prepare(vote, verifier)
 
     def add_commit(self, vote: Vote, verifier: Verifier) -> QuorumCertificate | None:
         if self.prepared_block_hash is None:
