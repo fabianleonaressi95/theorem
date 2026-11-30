@@ -1,0 +1,73 @@
+{
+  "title": "Q6 archived-connection carrier coframe and square path-sum audit",
+  "classification": {
+    "archived_connection_alignment": "numerically_verified",
+    "all_192_edge_coframes": "explicit_finite_construction",
+    "240_square_path_sum": "gauge_covariant_discrete_candidate",
+    "continuum_Cartan_limit": "open",
+    "discrete_torsion_Bianchi": "not_defined_not_tested",
+    "deWit_Nye_Burgers_identification": "open",
+    "Q_tangent_edge_interpretation": "explicitly_not_used"
+  },
+  "source": {
+    "fibre_archive": "data/psu_fibre_connection_matrices.npz",
+    "embedding_archive": "data/RGS_PSU_all_matrices.npz",
+    "coordinate_order": "Q6_states verified against integer bit labels g=0,...,63",
+    "edge_order": "stored edges[g,h,d], validated by h=g xor (1<<d)"
+  },
+  "counts": {
+    "vertices": 64,
+    "edges": 192,
+    "coordinate_square_faces": 240,
+    "degree_min": 6,
+    "degree_max": 6
+  },
+  "definitions": {
+    "local_connection": "Rloc_gh = F_h^T R_SO3_gh F_g",
+    "carrier_coframe": "E_gh = 1/2 (F_g^T (X_h-X_g) + Rloc_gh^-1 F_h^T (X_h-X_g))",
+    "square_path_sum": "T_v0v1v2v3 = sum_r (R_{r-1}...R_0)^-1 E_{v_r v_{r+1}}",
+    "reverse_orientation": "E_hg = -Rloc_gh E_gh",
+    "gauge_action": "R'_gh=S_h R_gh S_g^-1; E'_gh=S_g E_gh; T'_square=S_v0 T_square"
+  },
+  "statistics": {
+    "coframe_to_chord_norm_ratio_min": 0.3372646228268856,
+    "coframe_to_chord_norm_ratio_max": 0.9806772228791297,
+    "square_path_sum_norm_min": 0.07199475748947544,
+    "square_path_sum_norm_mean": 1.3223417475306047,
+    "square_path_sum_norm_max": 7.74030018733938,
+    "square_path_sums_nonzero_gt_1e_10": 240
+  },
+  "residuals": {
+    "normal_embedding_alignment_max": 0,
+    "archived_SO3_minimal_rotation_fit_max": 3.76822190084106e-15,
+    "local_SO3_orthogonality_max": 1.687049560551204e-15,
+    "local_SO3_determinant_max": 1.2212453270876722e-15,
+    "local_radial_axis_fixed_max": 6.7051828240308e-16,
+    "direct_reverse_coframe_identity_max": 2.146838059451128e-15,
+    "coframe_norm_bound_excess_max": 0,
+    "plaquette_torsion_local_gauge_covariance_max": 1.3215385308228646e-14,
+    "ambient_SO3_covariance_max": 4.195869311153196e-14
+  },
+  "samples": {
+    "independent_vertex_gauges": 1000,
+    "ambient_rotations": 100
+  },
+  "seed": 20261127,
+  "tolerance": 1e-10,
+  "failures": {},
+  "provenance": {
+    "workflow_run_id": 46411081324,
+    "workflow_run_url": "https://github.com/fabianleonaressi95/theorem/actions/runs/46411081324",
+    "workflow_artifact_id": 15375090356,
+    "workflow_artifact_sha256": "8f0a880f58d964f9ffdff0f60b074fd3a44b0403a80cb25787407915387e886c",
+    "script_path": "scripts/audit_q6_archived_carrier_coframe.py",
+    "script_blob_sha": "76ea52d9bd5ef46e9e2de82dc3281c18fc73b9b2",
+    "note": "The run used the original checked-in A13 fibre NPZ and RGS embedding NPZ. The report's archived_connection_alignment status is normalized to numerically_verified because the successful run returned an empty failures map. The script is updated in this PR to emit numerically_verified or failed dynamically."
+  },
+  "evidence_boundary": [
+    "The square path sum is a finite gauge-covariant cochain candidate.",
+    "It is not identified with continuum Cartan torsion without a refinement/convergence theorem.",
+    "No torsion Bianchi identity, deWit-Nye density, or Burgers vector is asserted.",
+    "The four-point tetrahedron fixture in the preceding audit is not used as a Q6 incidence cell."
+  ]
+}
