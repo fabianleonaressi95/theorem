@@ -28,6 +28,16 @@ class DodecaIcosaQ6CountBridgeTests(unittest.TestCase):
         sizes = square_orbit_sizes_under_axis_permutations()
         self.assertEqual(sizes,(15,15,15,15,30,30,30,30,60))
         self.assertEqual(sum(sizes),240)
+    def test_signed_icosahedral_lift_has_order_60(self):
+        from audits.dodeca_icosa_q6_count_bridge import icosahedral_signed_axis_group
+        self.assertEqual(len(icosahedral_signed_axis_group()),60)
+
+    def test_signed_icosahedral_action_orbit_decomposition(self):
+        from audits.dodeca_icosa_q6_count_bridge import square_orbit_sizes_under_signed_icosahedral_action
+        sizes=square_orbit_sizes_under_signed_icosahedral_action()
+        self.assertEqual(sizes,(30,30,60,60,60))
+        self.assertEqual(sum(sizes),240)
+
 
 if __name__ == "__main__":
     unittest.main()
