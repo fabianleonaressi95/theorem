@@ -732,12 +732,48 @@ the (C_3)-invariant 3-chain sector of the full cube**. The nonzero lifted
 cycle from §3.14 is therefore not a persistent (H_2) class when the
 3-cells are restored: it is a class created by truncation.
 
-This is strong numerical evidence for the expected full-cube statement
-\(H_2(Q_6)=0\) in this sector, but it is not an exact integer-rank
-certificate: the ranks still use floating-point SVD with tolerance
-\(10^{-8}\). The new action and boundary identities are checked to zero
-in the computed arrays. An exact modular/rational rank certificate remains
-the next validation step.
+### Exact finite-field rank certificate
+
+The follow-up implementation constructs signed orbit-sum bases for the
+invariant chain spaces and computes exact ranks over
+\(\mathbb F_{1000003}\) by modular Gaussian elimination. CI reports:
+
+\[
+\begin{array}{c|ccc}
+&\partial_1&\partial_2&\partial_3\\
+Q_6&63&129&111\\
+C_3\text{-invariant}&23&41&39
+\end{array}
+\]
+
+These modular ranks certify the corresponding rational ranks, using the
+following upper bounds from the chain complex:
+
+- The Q6 1-skeleton is connected, so \(\operatorname{rank}_{\mathbb Q}
+  \partial_1\le63\); the modular lower bound is 63.
+- Since \(\partial_1\partial_2=0\), the rank of \(\partial_2\) is at
+  most \(192-63=129\); the modular lower bound is 129.
+- Since \(\partial_2\partial_3=0\), the rank of \(\partial_3\) is at
+  most \(240-129=111\); the modular lower bound is 111.
+- In the invariant sector, \(\dim C_0^{C_3}=24\) and the image of
+  \(\partial_1\) has augmentation zero, so its rank is at most 23; the
+  modular lower bound is 23.
+- The invariant chain dimensions are 64 and 80 in degrees 1 and 2.
+  Therefore the invariant rank of \(\partial_2\) is at most
+  \(64-23=41\); the modular lower bound is 41.
+- The invariant rank of \(\partial_3\) is at most \(80-41=39\);
+  the modular lower bound is 39.
+
+For an integer matrix, a nonzero minor modulo a prime is a nonzero integer
+minor, hence gives a lower bound on its rank over \(\mathbb Q\). Matching
+the chain-complex upper bounds therefore establishes all six rational ranks.
+In particular,
+\[
+\operatorname{im}(\partial_3|_{C_3\text{-inv}})
+=\ker(\partial_2|_{C_2\text{-inv}})
+\]
+over \(\mathbb Q\), both of dimension 39. The same rank argument gives
+\(H_2(Q_6;\mathbb Q)=0\) for the full cubical complex.
 
 The result changes the interpretation of cycle selection. Choosing one of
 the 39 invariant cycles cannot produce a persistent topological charge in
@@ -747,8 +783,8 @@ relative complex, boundary condition, defect/removed-cell set, or specified
 cohomology class), not merely select a nonzero element of this truncated
 kernel. It still does not derive \(\Delta^2 f=1/120\), which remains OPEN.
 
-CI run [46501261358](https://github.com/fabianleonaressi95/theorem/actions/runs/46501261358)
-completed successfully: the audit script passed and all 20 tests passed.
+CI run [46502365708](https://github.com/fabianleonaressi95/theorem/actions/runs/46502365708)
+completed successfully: the audit script passed and all 21 tests passed.
 
 
 ### Exact-rank certificate strategy (finite field)
