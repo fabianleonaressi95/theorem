@@ -208,6 +208,67 @@ def build_q6_3_boundary_and_c3(Q2, Q0):
     return d3, P3.tocsr()
 
 
+def _signed_permutation_orbit_basis(P):
+    """Integer basis of invariant vectors: one signed orbit sum per C3 orbit."""
+    if sparse.issparse(P):
+        coo = P.tocoo()
+        target = np.empty(P.shape[1], dtype=int)
+        sign = np.empty(P.shape[1], dtype=np.int64)
+        for r, c, v in zip(coo.row, coo.col, coo.data):
+            target[c] = r
+            sign[c] = int(round(v))
+    else:
+        target = np.argmax(np.abs(P), axis=0)
+        sign = P[target, np.arange(P.shape[1])].astype(np.int64)
+    n = P.shape[0]
+    seen = np.zeros(n, dtype=bool)
+    cols = []
+    for seed in range(n):
+        if seen[seed]:
+            continue
+        v = np.zeros(n, dtype=np.int64)
+        cur, coeff = seed, 1
+        for _ in range(3):
+            if seen[cur] and cur != seed:
+                break
+            v[cur] += coeff
+            seen[cur] = True
+            coeff *= int(sign[cur])
+            cur = int(target[cur])
+            if cur == seed:
+                break
+        if np.any(v):
+            cols.append(v)
+    return np.column_stack(cols)
+
+
+def _modular_rank(A, prime=1000003):
+    """Exact rank over F_prime for an integer matrix, using sparse row elimination."""
+    rows = []
+    A = np.asarray(A, dtype=np.int64)
+    for row in A:
+        d = {int(j): int(x % prime) for j, x in enumerate(row) if int(x % prime)}
+        rows.append(d)
+    pivots = {}
+    for row in rows:
+        while row:
+            col = min(row)
+            value = row[col] % prime
+            if col not in pivots:
+                inv = pow(value, prime - 2, prime)
+                pivots[col] = {j: (x * inv) % prime for j, x in row.items()
+                               if (x * inv) % prime}
+                break
+            pivot = pivots[col]
+            for j, x in pivot.items():
+                y = (row.get(j, 0) - value * x) % prime
+                if y:
+                    row[j] = y
+                elif j in row:
+                    del row[j]
+    return len(pivots)
+
+
 def _betti(d1,d2):
     r1=np.linalg.matrix_rank(d1,tol=1e-10)
     r2=np.linalg.matrix_rank(d2,tol=1e-10)
