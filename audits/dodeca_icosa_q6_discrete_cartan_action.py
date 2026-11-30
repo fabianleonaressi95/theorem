@@ -8,6 +8,21 @@ from __future__ import annotations
 import numpy as np
 
 
+def _oriented_coframe(source, target, coframe, transport):
+    """Read a canonical edge coframe in either orientation.
+
+    If only the reverse orientation is stored, e_(source,target) is
+    -U_(target,source) e_(target,source), expressed in the source frame.
+    """
+    if (source, target) in coframe:
+        return np.asarray(coframe[(source, target)], dtype=float)
+    if (target, source) in coframe:
+        return -np.asarray(transport[(target, source)], dtype=float) @ np.asarray(
+            coframe[(target, source)], dtype=float
+        )
+    raise KeyError(f"missing coframe for unoriented edge {{{source}, {target}}}")
+
+
 def _face_kinematics(face, coframe, transport, dimension):
     """Return base-frame torsion, based holonomy, and prefix transports."""
     prefix = np.eye(dimension)
@@ -15,7 +30,7 @@ def _face_kinematics(face, coframe, transport, dimension):
     prefixes = []
     for source, target in zip(face, face[1:] + face[:1]):
         prefixes.append(prefix.copy())
-        torsion += prefix.T @ np.asarray(coframe[(source, target)], dtype=float)
+        torsion += prefix.T @ _oriented_coframe(source, target, coframe, transport)
         prefix = np.asarray(transport[(source, target)], dtype=float) @ prefix
     return torsion, prefix, prefixes
 
@@ -36,8 +51,9 @@ def discrete_cartan_action(
       + k_t/2 sum_f ||T_f(e,U)||^2
       + k_r sum_f (n-tr(H_f(U))).
 
-    Every face is an oriented cyclic vertex tuple. Both orientations of each
-    edge used by a face must be supplied explicitly.
+    Every face is an oriented cyclic vertex tuple. Store one coframe vector per
+    unoriented edge, in the chosen canonical orientation. The reverse value
+    is derived as e_vu=-U_uv e_uv in the reverse local frame.
     """
     if not faces:
         raise ValueError("at least one oriented face is required")
@@ -87,7 +103,12 @@ def coframe_gradient(faces, coframe, reference_coframe, transport, *, kappa_e=1.
             zip(face, face[1:] + face[:1]), prefixes
         ):
             key = (source, target)
-            gradient[key] += kappa_t * (prefix @ torsion)
+            if key in coframe:
+                gradient[key] += kappa_t * (prefix @ torsion)
+            else:
+                reverse = (target, source)
+                reverse_transport = np.asarray(transport[reverse], dtype=float)
+                gradient[reverse] -= kappa_t * (reverse_transport.T @ prefix @ torsion)
     return gradient
 
 
