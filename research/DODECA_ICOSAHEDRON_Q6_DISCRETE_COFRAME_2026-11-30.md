@@ -462,3 +462,44 @@ SO(1,3) theory. A genuine six-dimensional Palatini action would also
 need a justified discrete dual-cell/volume prescription for pairing
 bivector-valued curvature with the coframe; the present Wilson term is
 explicitly a lattice curvature energy rather than that missing construction.
+
+
+### 13.3 Q6-wide numerical evaluation and CI
+
+The action was evaluated on the full Q6 2-skeleton at the §12
+lexicographically selected O(6) connection, with the embedded coframe as
+the reference coframe and unit couplings
+\\(\\kappa_e=\\kappa_T=\\kappa_R=1\\). The result is:
+
+- 64 vertices, 192 unoriented edges and 240 square faces.
+- Coframe-anchor contribution: 0 (the evaluation uses e=e0).
+- Dihedral-averaged torsion contribution: 211.8489090165018.
+- Wilson curvature contribution: 721.9167931658022.
+- Total action: 933.765702182304.
+- Maximum face-holonomy orthogonality residual:
+  \\(6.217248937900877\\times10^{-15}\\).
+
+The A5 covariance audit, over all 60 actions, reports:
+
+- Edge-coframe covariance residual:
+  \\(6.439293542825908\\times10^{-15}\\).
+- Edge-transport covariance residual:
+  \\(6.203371150093062\\times10^{-15}\\).
+- Face torsion-norm covariance residual:
+  \\(4.440892098500626\\times10^{-15}\\).
+- Face holonomy-trace covariance residual:
+  \\(1.1102230246251565\\times10^{-14}\\).
+
+On commit 70769f42cfd13667490a36647d9076b5bf2faea7, the Q6 partition
+workflow passed (run
+[46529603918](https://github.com/fabianleonaressi95/theorem/actions/runs/46529603918));
+the five dedicated discrete-action tests passed, followed by the 43-test
+partition regression batch. The companion flag-graph Poisson workflow also
+passed (run
+[46529603883](https://github.com/fabianleonaressi95/theorem/actions/runs/46529603883)).
+
+**Interpretation boundary:** these are reproducibility numbers for the
+declared lattice action at one selected connection and one unit-coupling
+normalization. They are not a minimized action, a coupling-independent
+invariant, an Einstein--Hilbert value, or a continuum observable. The
+connection Euler--Lagrange equations have not yet been solved on Q6.
