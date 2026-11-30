@@ -55,6 +55,8 @@ def build_report():
     for name, mask in H_MASKS.items():
         p = np.arange(64, dtype=np.int64) ^ mask
         Y = X[p]
+        gram = X @ X.T
+        gram_residual = gram - gram[np.ix_(p, p)]
         exact_T = None
         exact_residual = float("inf")
         for T in signed:
@@ -69,6 +71,8 @@ def build_report():
             "signed_coordinate_permutation_lift": exact_residual < 1e-10,
             "best_signed_permutation_fro_residual": exact_residual,
             "best_O3_procrustes_fro_residual": procrustes_residual,
+            "orthogonal_invariant_gram_residual_max": float(np.max(np.abs(gram_residual))),
+            "orthogonal_invariant_gram_residual_fro": float(np.linalg.norm(gram_residual, ord="fro")),
             "exact_spatial_matrix": exact_T.tolist() if exact_residual < 1e-10 else None,
             "best_O3_matrix": fit_T.tolist(),
         })
@@ -133,8 +137,8 @@ def build_report():
         "antitwin_feature_singular_values_min": float(singular_values.min()),
         "checks": {
             "antitwin_has_exact_signed_permutation_lift": by_name["antitwin"]["signed_coordinate_permutation_lift"],
-            "q6_antipode_has_no_O3_lift": by_name["q6_antipode"]["best_O3_procrustes_fro_residual"] > 1e-6,
-            "product_has_no_O3_lift": by_name["product"]["best_O3_procrustes_fro_residual"] > 1e-6,
+            "q6_antipode_has_no_O3_lift": by_name["q6_antipode"]["orthogonal_invariant_gram_residual_max"] > 1e-6,
+            "product_has_no_O3_lift": by_name["product"]["orthogonal_invariant_gram_residual_max"] > 1e-6,
             "antitwin_tangent_action_orthogonal": residuals["R_AT_orthogonality_fro"] < 1e-9,
             "antitwin_tangent_action_involutive": residuals["R_AT_involution_fro"] < 1e-9,
             "antitwin_feature_intertwining": residuals["R_AT_A_minus_A_Pi_AT_fro"] < 1e-9,
