@@ -195,7 +195,6 @@ def _intertwiner_dim(Lq,Lh,Pq,Ph,tol):
 def run_audit(numerical_rank_tol=1e-8):
     h1,h2,H0,H1,H2,R=build_h3_complex_and_c3()
     q1,q2,Q0,Q1,Q2=build_q6_complex_and_c3(R)
-    ecomp_h=max(np.max(np.abs(H0@h1-H1*0-H0@h1)),0) # shape-safe placeholder
     err_bh=np.max(np.abs(h1@h2)); err_bq=np.max(np.abs(q1@q2))
     err_o_h=max(np.max(np.abs(P@P@P-np.eye(P.shape[0]))) for P in (H0,H1,H2))
     err_o_q=max(np.max(np.abs(P@P@P-np.eye(P.shape[0]))) for P in (Q0,Q1,Q2))
