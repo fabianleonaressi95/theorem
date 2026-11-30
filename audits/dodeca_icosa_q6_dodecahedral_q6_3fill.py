@@ -29,6 +29,9 @@ from scripts.audit_t146_dodecahedron_q6_dual_barycentre import (
     dodecahedron_face_boundaries, q6_edge_complex, q6_square_complex,
 )
 from audits.dodeca_icosa_q6_count_bridge import icosahedral_signed_axis_group
+from audits.dodeca_icosa_q6_a5_vertex_lift import (
+    a5_equivariant_q6_codes, audit_a5_vertex_lift, act_q6_vertex,
+)
 
 
 def F(value):
@@ -162,9 +165,11 @@ def signed_vertex_image(state, permutation, signs):
 
 def run_audit():
     x, faces, dual, edges, anti_face, anti_vertex = dual_data(PSI_SG)
-    B0 = barycentre_lift(faces)
+    A5_CODES = a5_equivariant_q6_codes()
+    a5_vertex_audit = audit_a5_vertex_lift(faces)
+    B0 = barycentre_lift(faces, q6_codes=A5_CODES)
     D1, C1f, _, _, _, _, S1 = dodecahedron_edge_chain_lift(
-        faces, edges, B0, anti_face
+        faces, edges, B0, anti_face, q6_codes=A5_CODES
     )
     D2f, S2f, cycles = dodecahedron_face_boundaries(
         faces, edges, anti_face, anti_vertex, S1
