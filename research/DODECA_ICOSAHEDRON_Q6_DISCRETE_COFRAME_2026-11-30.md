@@ -224,3 +224,38 @@ conjugacy invariants differ, the current data do not determine a unique
 connection curvature. The test deliberately records this non-uniqueness
 rather than selecting one completion as canonical.
 
+
+
+## 11. Reproducible sensitivity and alternative-completion results
+
+The completed CI run on commit `cf21b7a65f80048b1cf1d762319111c81e41129c`
+([run 46520120931](https://github.com/fabianleonaressi95/theorem/actions/runs/46520120931))
+passes the complete partition workflow and all listed unit tests.
+
+For the scalar-shift sweep:
+- All nine values preserve A5 covariance, with maximum residual below
+  (1.5\times10^{-14}).
+- All 240 square holonomies remain non-identity at every tested value.
+- The largest face-holonomy Frobenius deviation from the \(\lambda=2\)
+  baseline is approximately 0.2780 at \(\lambda=1.01\), 0.0826 at
+  \(\lambda=1.5\), 0.0777 at \(\lambda=3\), 0.1387 at \(\lambda=5\),
+  and 0.1848 at \(\lambda=10\).
+- The trace range changes from approximately [5.87724, 5.96975] at
+  \(\lambda=1.01\) to [5.99828, 5.99980] at \(\lambda=10\).
+
+For the two anisotropic completions at fixed \(\lambda=2\):
+- \(\mu=-0.5\): A5 covariance residual (4.79\times10^{-15}), minimum
+  overlap singular value 0.65388, maximum holonomy Frobenius deviation
+  0.02497 from the isotropic completion.
+- \(\mu=1.0\): A5 covariance residual (6.91\times10^{-15}), minimum
+  overlap singular value 1.38492, maximum holonomy Frobenius deviation
+  0.03372.
+- All 240 square holonomies remain nontrivial in both alternatives.
+
+**Conclusion:** A5 covariance and nontriviality are robust across the tested
+family, but the holonomy matrices are not fixed by the Q6 embedding alone.
+The completion freedom changes the face transports even while preserving
+A5 covariance. This is positive evidence for a non-uniqueness obstruction:
+without an additional geometric or variational principle selecting a
+completion, these holonomies cannot be promoted to unique intrinsic
+curvature data.
