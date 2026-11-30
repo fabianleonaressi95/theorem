@@ -38,6 +38,43 @@ def _polar_orthogonal(matrix: np.ndarray, tol: float = 1e-9) -> tuple[np.ndarray
     return left @ right_t, float(singular.min())
 
 
+def _lexicographic_procrustes_completion(matrix: np.ndarray, tol: float = 1e-10):
+    """Solve a two-level orthogonal Procrustes problem.
+
+    Level 1 maximizes tr(U.T @ matrix), i.e. minimizes ||U-matrix||_F
+    over O(6). Level 2, among all level-1 minimizers, maximizes tr(U),
+    equivalently minimizes ||U-I||_F. The second level is a stated
+    minimum-displacement tie-break, not data forced by the embedding.
+
+    If A=L S V.T has numerical rank r, every primary minimizer is
+    L diag(I_r,W) V.T with W in O(6-r). The secondary objective reduces
+    to maximizing tr(C W), C=(V.T L)[r:,r:]. It has a unique solution
+    exactly when C is nonsingular.
+    """
+    left, singular, right_t = np.linalg.svd(matrix, full_matrices=True)
+    scale = max(float(singular[0]), 1.0)
+    rank = int(np.count_nonzero(singular > tol * scale))
+    nullity = matrix.shape[0] - rank
+    block = np.eye(matrix.shape[0])
+    secondary_min_singular = float("inf")
+    if nullity:
+        coupling = right_t[rank:, :] @ left[:, rank:]
+        cu, cs, cvt = np.linalg.svd(coupling, full_matrices=False)
+        secondary_min_singular = float(cs.min()) if len(cs) else 0.0
+        # The orthogonal maximizer of tr(coupling @ W) is W=V U.T.
+        w = cvt.T @ cu.T
+        block[rank:, rank:] = w
+    transport_matrix = left @ block @ right_t
+    return transport_matrix, {
+        "primary_rank": rank,
+        "nullity": nullity,
+        "secondary_uniqueness_margin": secondary_min_singular,
+        "secondary_unique": bool(not nullity or secondary_min_singular > tol),
+        "primary_alignment": float(np.trace(transport_matrix.T @ matrix)),
+        "secondary_trace": float(np.trace(transport_matrix)),
+    }
+
+
 def audit_q6_grassmann_connection():
     coordinates, orbits, selected_codes, a5_actions = build_nonradial_q6_embedding()
     edges, edge_index, _ = q6_edge_complex()
@@ -276,6 +313,62 @@ def audit_q6_grassmann_connection():
             )),
         })
 
+    # Two-level variational selection: exact Procrustes alignment first,
+    # then minimum displacement from the identity among primary minimizers.
+    variational_transports = {}
+    variational_records = []
+    for u, v in edges:
+        overlap = local_frames[v].T @ local_frames[u]
+        uv, record = _lexicographic_procrustes_completion(overlap)
+        vu, reverse_record = _lexicographic_procrustes_completion(overlap.T)
+        variational_transports[(u, v)] = uv
+        variational_transports[(v, u)] = vu
+        variational_records.append(record)
+        if not np.allclose(vu, uv.T, atol=1e-7, rtol=0.0):
+            raise AssertionError("lexicographic variational completion violates reverse-edge transpose")
+
+    variational_holonomies = []
+    for base, axis_i, axis_j in squares:
+        v0 = base
+        v1 = base | (1 << axis_i)
+        v2 = base | (1 << axis_i) | (1 << axis_j)
+        v3 = base | (1 << axis_j)
+        variational_holonomies.append(
+            variational_transports[(v3, v0)]
+            @ variational_transports[(v2, v3)]
+            @ variational_transports[(v1, v2)]
+            @ variational_transports[(v0, v1)]
+        )
+    variational_holonomies = np.asarray(variational_holonomies)
+
+    variational_covariance = 0.0
+    for qmap, rho in a5_actions:
+        permutation = []
+        for axis in range(6):
+            image = int(qmap[1 << axis]) ^ int(qmap[0])
+            permutation.append(image.bit_length() - 1)
+        p = np.zeros((6, 6), dtype=float)
+        for axis, image_axis in enumerate(permutation):
+            p[image_axis, axis] = 1.0
+        for u, v in edges:
+            gu, gv = int(qmap[u]), int(qmap[v])
+            variational_covariance = max(
+                variational_covariance,
+                float(np.max(np.abs(
+                    variational_transports[(gu, gv)]
+                    - p @ variational_transports[(u, v)] @ p.T
+                ))),
+            )
+
+    variational_unique_count = sum(r["secondary_unique"] for r in variational_records)
+    variational_trace = np.trace(variational_holonomies, axis1=1, axis2=2)
+    variational_holonomy_nontrivial = int(np.count_nonzero(
+        np.max(np.abs(variational_holonomies - np.eye(6)), axis=(1, 2)) > 1e-7
+    ))
+    variational_comparison = float(np.linalg.norm(
+        variational_holonomies - reference_holonomies, axis=(1, 2)
+    ).max())
+
     traces = np.asarray([np.trace(h) for h in holonomies], dtype=float)
     determinants = np.asarray([np.linalg.det(h) for h in holonomies], dtype=float)
     return {
@@ -304,6 +397,32 @@ def audit_q6_grassmann_connection():
         "square_holonomy_trace_min": float(traces.min()),
         "square_holonomy_trace_max": float(traces.max()),
         "square_holonomy_determinant_values_rounded": tuple(sorted(set(np.round(determinants, 9)))),
+        "variational_selection": {
+            "principle": "lexicographic O(6) Procrustes: maximize tr(U.T @ overlap), then maximize tr(U)",
+            "unique_edge_minimizers": variational_unique_count,
+            "edge_count": len(edges),
+            "minimum_secondary_uniqueness_margin": min(
+                r["secondary_uniqueness_margin"] for r in variational_records
+            ),
+            "maximum_reverse_transpose_residual": max(
+                float(np.max(np.abs(
+                    variational_transports[(v, u)] - variational_transports[(u, v)].T
+                )))
+                for u, v in edges
+            ),
+            "a5_covariance_residual": variational_covariance,
+            "nontrivial_square_holonomy_count": variational_holonomy_nontrivial,
+            "square_holonomy_trace_min": float(variational_trace.min()),
+            "square_holonomy_trace_max": float(variational_trace.max()),
+            "max_frobenius_holonomy_delta_from_lambda_2": variational_comparison,
+            "interpretation": (
+                "The first variational level is the unregularized frame-alignment "
+                "Procrustes problem. The second level is an explicit minimum-displacement "
+                "tie-break on its nullspace freedom. A unique edge solution is certified "
+                "only when every secondary nullspace coupling is nonsingular; this is a "
+                "selection convention, not a uniquely derived physical connection."
+            ),
+        },
         "connection_group": "O(6)",
         "construction": "Tikhonov-regularized polar overlap (shift 2 I_6) of symmetric-orthonormalized incident-edge tangent frames",
         "interpretation": (
