@@ -349,3 +349,100 @@ This confirms that the finite-shift curvature was completion-dependent.
 The selected connection is now reproducible and A5-covariant, but the
 minimum-displacement tie-break remains a modelling postulate. No claim of
 intrinsic or physical Cartan curvature is made.
+
+
+## 13. Independent coframe--connection action on the Q6 2-complex
+
+The lexicographic Procrustes rule in §12 selects one edge transport by a
+local alignment objective. It is not a field theory: it contains no
+face-coupling term and does not vary a coframe. To separate those questions,
+the new audit introduces a finite-dimensional first-order lattice action
+with independent variables:
+
+- an oriented edge coframe e_uv in R^n, represented in the source-vertex frame;
+- an orthogonal transport U_uv in O(n), mapping source-frame coordinates to target-frame coordinates, with U_vu=U_uv^T;
+- a reference coframe e0_uv, supplied by the embedded metric realization and transformed together with e under a change of local frame.
+
+For an oriented face f=(v0,v1,...,v_{m-1}), define prefix transports
+P0=I and P_{k+1}=U_{v_k v_{k+1}} P_k. The face torsion and holonomy
+based at v0 are
+\[
+T_f=\sum_{k=0}^{m-1}P_k^T e_{v_kv_{k+1}},
+\qquad
+H_f=P_m.
+\]
+The proposed action is
+\[
+S[e,U]=
+\frac{\kappa_e}{2}\sum_{(u,v)}\|e_{uv}-e^0_{uv}\|^2
++\frac{\kappa_T}{2}\sum_f\|T_f\|^2
++\kappa_R\sum_f\bigl(n-\operatorname{tr}H_f\bigr),
+\qquad \kappa_e,\kappa_T,\kappa_R\geq0.
+\]
+The first term anchors the independent coframe to the measured metric
+coframe; the second penalizes discrete Cartan torsion; the third is a
+Wilson-type curvature energy. This is a declared lattice model, not a
+claim that the Q6 embedding uniquely determines the couplings or the
+action. It is not yet the continuum Einstein--Cartan/Palatini action.
+
+### 13.1 Independent Euler--Lagrange variations
+
+The coframe variation is explicit. Since
+delta T_f=P_k^T delta e_{v_kv_{k+1}}, the edge equation is
+\[
+0=\frac{\partial S}{\partial e_{uv}}
+=\kappa_e(e_{uv}-e^0_{uv})
++\kappa_T\sum_{f\ni(u,v)}P_{f,k}\,T_f,
+\]
+where the sum uses each oriented occurrence of the edge in the chosen
+face orientations. This is the exact Euclidean gradient implemented by
+the coframe-gradient routine.
+
+For the connection, admissible variations are independent Lie-algebra
+variations on each unoriented edge:
+\[
+U_{uv}(\epsilon)=\exp(\epsilon X)U_{uv},\quad
+X\in\mathfrak{so}(n),\qquad U_{vu}(\epsilon)=U_{uv}(\epsilon)^T.
+\]
+The discrete connection equation is
+\[
+\left.\frac{d}{d\epsilon}
+S[e,U(\epsilon)]\right|_{\epsilon=0}=0
+\quad\text{for every }X\in\mathfrak{so}(n).
+\]
+Equivalently, for an ambient matrix gradient it is the vanishing of the
+skew projection of (nabla_{U_uv} S) U_uv^T. The implementation
+provides a central finite-difference directional derivative for coordinate
+two-plane generators; it does not yet solve this coupled nonlinear system
+or certify its Hessian.
+
+### 13.2 Gauge covariance and epistemic limits
+
+Under independent vertex-frame changes g_v in O(n),
+\[
+e_{uv}\mapsto g_u e_{uv},\qquad
+U_{uv}\mapsto g_vU_{uv}g_u^T,\qquad
+e^0_{uv}\mapsto g_u e^0_{uv}.
+\]
+Then T_f maps to g_{v0} T_f and
+H_f maps to g_{v0} H_f g_{v0}^T, so all three terms of the action
+are gauge invariant. Reversing a face sends its holonomy to the inverse;
+the Wilson term is unchanged. The action is nonnegative for orthogonal
+holonomies because tr(H_f) is at most n.
+
+The new executable audit is
+audits/dodeca_icosa_q6_discrete_cartan_action.py; regression tests are in
+tests/test_dodeca_icosa_q6_discrete_cartan_action.py, wired into the
+Q6 partition workflow. They check the exact coframe gradient against a
+central finite difference, local O(3) gauge covariance on a square, and
+finiteness of a connection-directional variation.
+
+**What this does and does not establish:** this supplies an independent
+finite-dimensional coframe/connection action and its first-variation
+equations. It does not yet compute a stationary Q6 solution, establish
+uniqueness, classify gauge zero modes, prove positivity of the Hessian, or
+derive a continuum limit. The O(6) Euclidean model is not a Lorentzian
+SO(1,3) theory. A genuine six-dimensional Palatini action would also
+need a justified discrete dual-cell/volume prescription for pairing
+bivector-valued curvature with the coframe; the present Wilson term is
+explicitly a lattice curvature energy rather than that missing construction.
