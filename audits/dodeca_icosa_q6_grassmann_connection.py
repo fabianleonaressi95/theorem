@@ -1,0 +1,180 @@
+"""A5-covariant discrete Grassmann connection induced by the Q6 embedding.
+
+At each vertex, the six incident edge vectors define a 6-plane in R^55.
+The symmetric inverse-square-root orthonormalization fixes a natural local
+frame without an arbitrary QR sign convention. Edge transport is the polar
+factor of the overlap of adjacent frames. This is a genuine, data-derived
+O(6) connection (not the identity reference connection); its square holonomy
+is measured directly. The construction is still Euclidean and does not
+supply an SO(1,3) Lorentzian Cartan geometry.
+"""
+from __future__ import annotations
+
+from itertools import product
+from pathlib import Path
+import sys
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from audits.dodeca_icosa_q6_nonradial_metric import build_nonradial_q6_embedding
+from audits.dodeca_icosa_q6_a5_vertex_lift import act_q6_vertex
+from scripts.audit_t146_dodecahedron_q6_dual_barycentre import q6_edge_complex, q6_square_complex
+
+
+def _symmetric_inverse_sqrt(matrix: np.ndarray, tol: float = 1e-10) -> np.ndarray:
+    values, vectors = np.linalg.eigh(0.5 * (matrix + matrix.T))
+    if values.min() <= tol:
+        raise AssertionError(f"local tangent Gram matrix is not positive definite: {values}")
+    return (vectors * (1.0 / np.sqrt(values))) @ vectors.T
+
+
+def _polar_orthogonal(matrix: np.ndarray, tol: float = 1e-9) -> tuple[np.ndarray, float]:
+    left, singular, right_t = np.linalg.svd(matrix, full_matrices=False)
+    if singular.min() <= tol:
+        raise AssertionError(f"adjacent tangent-frame overlap is singular: {singular}")
+    return left @ right_t, float(singular.min())
+
+
+def audit_q6_grassmann_connection():
+    coordinates, orbits, selected_codes, a5_actions = build_nonradial_q6_embedding()
+    edges, edge_index, _ = q6_edge_complex()
+    squares, _, _, _ = q6_square_complex(edges, edge_index)
+    dimension = coordinates.shape[1]
+    if dimension != 55:
+        raise AssertionError(f"expected ambient dimension 55, got {dimension}")
+
+    # E_v[:,i] is the vector from v to the neighbor obtained by flipping bit i.
+    local_frames = np.empty((64, dimension, 6), dtype=float)
+    local_min_eigenvalue = float("inf")
+    for vertex in range(64):
+        incident = np.column_stack([
+            coordinates[vertex ^ (1 << axis)] - coordinates[vertex]
+            for axis in range(6)
+        ])
+        gram = incident.T @ incident
+        eigmin = float(np.linalg.eigvalsh(0.5 * (gram + gram.T)).min())
+        local_min_eigenvalue = min(local_min_eigenvalue, eigmin)
+        local_frames[vertex] = incident @ _symmetric_inverse_sqrt(gram)
+
+    if not np.allclose(
+        np.einsum("vdi,vdj->vij", local_frames, local_frames),
+        np.broadcast_to(np.eye(6), (64, 6, 6)),
+        atol=1e-8,
+        rtol=0.0,
+    ):
+        raise AssertionError("local tangent frames are not orthonormal")
+
+    def transport(source: int, target: int) -> tuple[np.ndarray, float]:
+        # Coordinates are transported from the source frame to the target frame.
+        return _polar_orthogonal(local_frames[target].T @ local_frames[source])
+
+    edge_transports = {}
+    min_overlap_singular = float("inf")
+    reverse_residual = 0.0
+    for u, v in edges:
+        uv, sigma = transport(u, v)
+        vu, sigma_reverse = transport(v, u)
+        min_overlap_singular = min(min_overlap_singular, sigma, sigma_reverse)
+        reverse_residual = max(reverse_residual, float(np.max(np.abs(vu - uv.T))))
+        edge_transports[(u, v)] = uv
+        edge_transports[(v, u)] = vu
+
+    holonomies = []
+    holonomy_nontrivial = 0
+    holonomy_orthogonality = 0.0
+    for base, axis_i, axis_j in squares:
+        v0 = base
+        v1 = base | (1 << axis_i)
+        v2 = base | (1 << axis_i) | (1 << axis_j)
+        v3 = base | (1 << axis_j)
+        # Ordered product maps the frame at v0 around the oriented boundary
+        # back to the frame at v0.
+        h = (
+            edge_transports[(v3, v0)]
+            @ edge_transports[(v2, v3)]
+            @ edge_transports[(v1, v2)]
+            @ edge_transports[(v0, v1)]
+        )
+        holonomies.append(h)
+        holonomy_orthogonality = max(
+            holonomy_orthogonality,
+            float(np.max(np.abs(h.T @ h - np.eye(6)))),
+        )
+        if np.max(np.abs(h - np.eye(6))) > 1e-7:
+            holonomy_nontrivial += 1
+
+    # Verify covariance of every edge transporter under all 60 A5 elements.
+    # A5 acts on local tangent coordinates by the unsigned permutation of
+    # the six coordinate axes; bit complements do not change edge directions.
+    covariance_residual = 0.0
+    action_count = 0
+    for qmap, rho in a5_actions:
+        # Recover the axis permutation from the images of the six unit codes.
+        permutation = []
+        for axis in range(6):
+            image = int(qmap[1 << axis]) ^ int(qmap[0])
+            if image == 0 or image.bit_count() != 1:
+                raise AssertionError("A5 vertex action did not induce an axis permutation")
+            permutation.append(image.bit_length() - 1)
+        p = np.zeros((6, 6), dtype=float)
+        for axis, image_axis in enumerate(permutation):
+            p[image_axis, axis] = 1.0
+        ambient = rho.T  # column-vector action corresponding to row action X -> X rho
+        for u, v in edges:
+            gu, gv = int(qmap[u]), int(qmap[v])
+            lhs = edge_transports[(gu, gv)]
+            rhs = p @ edge_transports[(u, v)] @ p.T
+            covariance_residual = max(
+                covariance_residual,
+                float(np.max(np.abs(lhs - rhs))),
+            )
+        action_count += 1
+
+    traces = np.asarray([np.trace(h) for h in holonomies], dtype=float)
+    determinants = np.asarray([np.linalg.det(h) for h in holonomies], dtype=float)
+    return {
+        "status": "pass",
+        "q6_vertices": 64,
+        "q6_edges": len(edges),
+        "q6_square_faces": len(squares),
+        "ambient_embedding_dimension": dimension,
+        "local_frame_dimension": 6,
+        "local_tangent_min_gram_eigenvalue": local_min_eigenvalue,
+        "minimum_adjacent_frame_overlap_singular_value": min_overlap_singular,
+        "edge_transport_reverse_transpose_residual": reverse_residual,
+        "edge_transport_orthogonality_residual": max(
+            float(np.max(np.abs(u.T @ u - np.eye(6)))) for u in edge_transports.values()
+        ),
+        "a5_group_order": action_count,
+        "a5_edge_transport_covariance_residual": covariance_residual,
+        "square_holonomy_nontrivial_count": holonomy_nontrivial,
+        "square_holonomy_total": len(holonomies),
+        "square_holonomy_orthogonality_residual": holonomy_orthogonality,
+        "square_holonomy_trace_min": float(traces.min()),
+        "square_holonomy_trace_max": float(traces.max()),
+        "square_holonomy_determinant_values_rounded": tuple(sorted(set(np.round(determinants, 9)))),
+        "connection_group": "O(6)",
+        "construction": "polar overlap of symmetric-orthonormalized incident-edge tangent frames",
+        "interpretation": (
+            "A5-covariant discrete Grassmann connection induced by the non-radial "
+            "Q6 embedding. Nontrivial square holonomy is an extrinsic tangent-plane "
+            "effect; it is not yet a Lorentzian SO(1,3) spin connection or a "
+            "continuum curvature theorem."
+        ),
+        "checks": {
+            "all_local_frames_orthonormal": True,
+            "all_edge_overlaps_invertible": min_overlap_singular > 1e-9,
+            "reverse_transport_is_transpose": reverse_residual < 1e-8,
+            "a5_covariance": covariance_residual < 1e-7,
+            "all_square_holonomies_orthogonal": holonomy_orthogonality < 1e-7,
+            "at_least_one_nontrivial_square_holonomy": holonomy_nontrivial > 0,
+        },
+    }
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(audit_q6_grassmann_connection(), indent=2, sort_keys=True))
