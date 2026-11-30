@@ -364,3 +364,70 @@ def test_filled_square_has_independently_zero_harmonic_component(square):
     assert dec["harmonic_norm"] < 1e-10
     assert dec["harmonic_laplacian_residual"] < 1e-10
     assert max(abs(v) for v in dec["orthogonality_residuals"].values()) < 1e-10
+# Independent harmonic-cycle falsification controls
+# --------------------------------------------------------------------------------------
+
+def test_unfilled_square_cycle_is_harmonic():
+    sq = square_complex()
+    B2_unfilled = np.zeros((sq.B1.shape[1], 0), dtype=float)
+    f = np.ones(sq.B1.shape[1], dtype=float)
+    dec = hodge_decomposition(f, sq.B1, B2_unfilled)
+    np.testing.assert_allclose(dec["gradient"], 0.0, atol=1e-10)
+    np.testing.assert_allclose(dec["co_gradient"], 0.0, atol=1e-10)
+    np.testing.assert_allclose(dec["harmonic"], f, atol=1e-10)
+    assert dec["harmonic_validated"] is True
+    assert dec["harmonic_boundary_norm"] < 1e-10
+    assert dec["harmonic_coboundary_norm"] == 0.0
+    assert dec["harmonic_norm"] == pytest.approx(2.0)
+
+
+def test_filling_square_moves_cycle_out_of_harmonic_kernel(square):
+    f = np.ones(4, dtype=float)
+    unfilled = hodge_decomposition(f, square.B1, np.zeros((4, 0)))
+    filled = hodge_decomposition(f, square.B1, square.B2)
+    assert unfilled["harmonic_norm"] == pytest.approx(2.0)
+    assert filled["harmonic_norm"] < 1e-10
+    assert filled["co_gradient"] == pytest.approx(f)
+    assert filled["harmonic_validated"] is True
+
+
+def test_harmonic_energy_blind_spot_is_explicit(square):
+    from models.qc_chain_hodge import hodge_energy_components
+    f = np.ones(4, dtype=float)
+    unfilled = hodge_energy_components(f, square.B1, np.zeros((4, 0)))
+    assert unfilled["harmonic_norm"] == pytest.approx(2.0)
+    assert unfilled["harmonic_energy"] == 0.0
+    assert unfilled["total_energy"] == pytest.approx(0.0)
+    assert unfilled["energy_identity_residual"] < 1e-10
+
+
+def test_harmonic_certificate_rejects_invalid_chain(square):
+    bad_B2 = square.B2.copy()
+    bad_B2[0, 0] *= -1.0
+    with pytest.raises(ValueError, match="invalid chain complex"):
+        hodge_decomposition(np.ones(4), square.B1, bad_B2)
+
+
+def test_hodge_decomposition_rejects_wrong_flow_shape(square):
+    with pytest.raises(ValueError, match="one-dimensional edge cochain"):
+        hodge_decomposition(np.ones(3), square.B1, square.B2)
+
+
+def test_hodge_decomposition_rejects_nonfinite_flow(square):
+    f = np.ones(4)
+    f[0] = np.nan
+    with pytest.raises(ValueError, match="finite values"):
+        hodge_decomposition(f, square.B1, square.B2)
+
+
+def test_hodge_energy_components_matches_direct_quadratic(square):
+    from models.qc_chain_hodge import hodge_energy_components
+    f = np.array([2.0, 0.5, 1.0, -0.5])
+    out = hodge_energy_components(f, square.B1, square.B2)
+    assert out["gradient_energy"] == pytest.approx(5.5)
+    assert out["coexact_energy"] == pytest.approx(4.5)
+    assert out["harmonic_energy"] == 0.0
+    assert out["total_energy"] == pytest.approx(10.0)
+    assert out["direct_energy"] == pytest.approx(10.0)
+    assert out["energy_identity_residual"] < 1e-10
+    assert out["harmonic_validated"] is True
