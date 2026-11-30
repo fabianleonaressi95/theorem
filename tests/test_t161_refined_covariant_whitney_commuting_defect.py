@@ -1,11 +1,17 @@
+import json
 import unittest
-from scripts.audit_t161_refined_covariant_whitney_commuting_defect import build_report
+from pathlib import Path
+
+
+REPORT = (Path(__file__).resolve().parents[1] / "results" / "json"
+          / "t161_refined_covariant_whitney_commuting_defect.json")
 
 
 class T161RefinedCovariantWhitneyDefect(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.report=build_report()
+        with REPORT.open(encoding="utf-8") as handle:
+            cls.report = json.load(handle)
 
     def test_refined_meshes_and_parent_map(self):
         expected=[[32,90,60],[122,360,240],[272,810,540],[482,1440,960]]
