@@ -147,3 +147,43 @@ Finite enumeration, Walsh diagonalization and positive Reynolds masses do not al
 - J. von Neumann, *Zur allgemeinen Theorie des Masses*, Fundamenta Mathematicae 13 (1929), 73–116.
 - A. S. Kechris, *Classical Descriptive Set Theory*, Springer (1995).
 - A. L. T. Paterson, *Amenability*, AMS (1988).
+
+
+## 12. New continuum obstruction: finite selectors versus E0
+
+A separate, explicit increasing-cube construction is now documented in
+research/Q6_E0_FINITE_SELECTOR_LIMIT_2026-11-30.md. Let
+\[
+X=2^{\mathbb N},\quad
+G_{\rm fin}=\bigoplus_{n\in\mathbb N}\mathbb Z/2\mathbb Z,
+\quad xE_0y\iff x_n=y_n\text{ eventually}.
+\]
+For each finite prefix subgroup G_n, the map
+\[
+s_n(x)=0^n x_{>n}
+\]
+is a continuous selector for its finite-prefix orbit relation and satisfies
+s_n(x) in [x]_{E_0}. However s_n(x) converges coordinatewise to 0^infinity
+for every x, while x is not E0-equivalent to 0^infinity whenever x has
+infinitely many 1s. This failure occurs almost surely for fair Bernoulli
+product measure.
+
+More strongly, no Borel transversal for E0 exists. If T were one, the
+translates gT for g in G_fin would be pairwise disjoint and partition X.
+The fair Bernoulli product measure is invariant under every finite flip,
+so all translates have equal measure. Countable additivity over the
+countably infinite group makes their union have measure either zero or
+infinite, contradicting measure one. A Borel selector would yield a Borel
+transversal via T={x:r(x)=x}.
+
+This gives a rigorous amenability counterexample: G_fin is countable,
+locally finite and amenable, and its action preserves a countably additive
+probability measure, yet E0 has no Borel selector. Amenability and invariant
+measure do not imply Borel smoothness.
+
+The finite audit is implemented in audits/q6_e0_limit.py and tests/test_q6_e0_limit.py.
+Its computations check only finite cubes and finite cylinders; the
+nonexistence theorem is the mathematical proof in the dedicated note, not
+a numerical conclusion. The fair product measure here is distinct from
+the finite-edge uniform-arclength Bernoulli law in the D4 metric-graph
+construction.
