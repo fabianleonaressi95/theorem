@@ -257,12 +257,24 @@ def run_audit():
     w_a5_vector = [Fraction(0) for _ in cube3_cells]
     a5_actions_3 = []
     a5_actions_2 = []
+    a5_chain_action_error = Fraction(0)
     square_cells = [(base, (i, j)) for base, i, j in squares]
     for permutation, signs in a5:
         target3, orient3 = signed_cell_action(cube3_cells, permutation, signs)
         target2, orient2 = signed_cell_action(square_cells, permutation, signs)
         a5_actions_3.append((target3, orient3))
         a5_actions_2.append((target2, orient2))
+        # Verify the signed A5 action is a chain action: B2 P3 = P2 B2.
+        for col in range(len(cube3_cells)):
+            rhs_column = [Fraction(0) for _ in squares]
+            for source_row in range(len(squares)):
+                coefficient = B3[source_row][col]
+                if coefficient:
+                    rhs_column[target2[source_row]] += orient2[source_row] * coefficient
+            for row in range(len(squares)):
+                residual = orient3[col] * B3[row][target3[col]] - rhs_column[row]
+                if abs(residual) > a5_chain_action_error:
+                    a5_chain_action_error = abs(residual)
         image = apply_signed_permutation(w_local_vector, target3, orient3)
         w_a5_vector = [w_a5_vector[i] + image[i] / 60
                        for i in range(len(w_a5_vector))]
@@ -348,6 +360,7 @@ def run_audit():
         "local_all_axis_cycle_is_antipodally_odd": max_abs(q_local_anti_error) == 0,
         "local_all_axis_cycle_is_closed": max_abs(q_local_boundary) == 0,
         "local_all_axis_cycle_is_nonzero": q_local_nonzero,
+        "a5_signed_action_commutes_with_cubical_boundary": a5_chain_action_error == 0,
         "a5_reynolds_cycle_is_invariant": q_a5_invariance == 0,
         "a5_reynolds_3chain_is_invariant": w_a5_invariance == 0,
         "a5_reynolds_cycle_is_antipodally_odd": max_abs(q_a5_anti_error) == 0,
@@ -411,6 +424,7 @@ def run_audit():
             "local_3chain_antipodal_odd": str(max_abs(w_local_anti_error)),
             "local_2cycle_antipodal_odd": str(max_abs(q_local_anti_error)),
             "local_2cycle_boundary": str(max_abs(q_local_boundary)),
+            "A5_signed_action_chain_map": str(a5_chain_action_error),
             "A5_Reynolds_3chain_invariance": str(w_a5_invariance),
             "A5_Reynolds_2cycle_invariance": str(q_a5_invariance),
             "A5_Reynolds_3chain_antipodal_odd": str(max_abs(w_a5_anti_error)),
