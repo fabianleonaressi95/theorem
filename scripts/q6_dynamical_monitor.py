@@ -28,13 +28,13 @@ def de_aquino_response(xi):
 
 
 def de_aquino_observables(xi, xi_previous=None, dt=1.0):
-    \"\"\"Return [xi, F_DA(xi), delta-F, dxi/dt] as an optional feature block.\"\"\"
+    """Return [xi, F_DA(xi), delta-F, dxi/dt] as an optional feature block."""
     x=np.asarray(xi,dtype=float)
     f=de_aquino_response(x)
     if xi_previous is None:
         return np.stack([x,f,np.zeros_like(x),np.zeros_like(x)],axis=-1)
     xp=np.asarray(xi_previous,dtype=float)
-    if dt<=0: raise ValueError(\"dt must be positive\")
+    if dt<=0: raise ValueError("dt must be positive")
     fp=de_aquino_response(xp)
     return np.stack([x,f,f-fp,(x-xp)/dt],axis=-1)
 
@@ -69,7 +69,7 @@ def q6_snapshot(f,b1,b2,face_mask=None,memory_matrix=None):
     hd=hodge_features(f,b1,b2,face_mask)
     d=np.r_[hd["energies"],hd["divergence_energy"],hd["admitted_curl_energy"]]
     vertices=list(itertools.product((0,1),repeat=6))
-    edges=[(v,i) for v in vertices if v[i]==0 for i in range(6)]
+    edges=[(v,i) for v in vertices for i in range(6) if v[i]==0]
     phi=np.zeros(6); axis_e=np.zeros(6)
     for k,(_,a) in enumerate(edges): phi[a]+=f[k]; axis_e[a]+=f[k]**2
     pairs=list(itertools.combinations(range(6),2)); plane=np.zeros(15)
@@ -107,7 +107,7 @@ def calibrate_tau_res(validation_residuals,quantile=0.99):
 
 def koopman_dictionary(z):
     x=np.asarray(z,dtype=float).reshape(-1)
-    if x.size not in (500,504): raise ValueError(\"observable vector must have 500 base or 504 DA-augmented entries\")
+    if x.size not in (500,504): raise ValueError("observable vector must have 500 base or 504 DA-augmented entries")
     selected=list(range(192,197))+list(range(438,459))+[0,1,2,31,32,63,64,95,96,127,128,159,160,191]
     q=x[selected]
     da=x[500:504] if x.size==504 else np.empty(0)
@@ -130,7 +130,7 @@ class EDMDModel:
 
 def fit_edmd(z,inputs=None,ridge=1e-6,tau_quantile=0.99):
     z=np.asarray(z,dtype=float)
-    if z.ndim!=2 or z.shape[1]!=500 or z.shape[0]<30: raise ValueError("z must have shape (n>=30,500)")
+    if z.ndim!=2 or z.shape[1] not in (500,504) or z.shape[0]<30: raise ValueError("z must have shape (n>=30,500 or 504)")
     mu,sd=robust_location_scale(z[:-1]); x=(z-mu)/sd
     psi=np.vstack([koopman_dictionary(row) for row in x])
     if inputs is None:
