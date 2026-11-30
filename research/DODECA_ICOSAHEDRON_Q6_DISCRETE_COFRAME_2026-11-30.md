@@ -359,8 +359,8 @@ face-coupling term and does not vary a coframe. To separate those questions,
 the new audit introduces a finite-dimensional first-order lattice action
 with independent variables:
 
-- an oriented edge coframe e_uv in R^n, represented in the source-vertex frame;
-- an orthogonal transport U_uv in O(n), mapping source-frame coordinates to target-frame coordinates, with U_vu=U_uv^T;
+- one coframe vector e_uv in R^n per unoriented edge, stored in a canonical orientation and represented in the source-vertex frame;
+- an orthogonal transport U_uv in O(n), mapping source-frame coordinates to target-frame coordinates, with U_vu=U_uv^T; the reverse coframe is constrained by e_vu=-U_uv e_uv;
 - a reference coframe e0_uv, supplied by the embedded metric realization and transformed together with e under a change of local frame.
 
 For an oriented face f=(v0,v1,...,v_{m-1}), define prefix transports
