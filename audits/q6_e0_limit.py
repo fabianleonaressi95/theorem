@@ -73,6 +73,37 @@ def limit_obstruction_examples(length: int = 16) -> dict:
     }
 
 
+def finite_prefix_convergence_audit(x: tuple[int, ...], max_n: int | None = None) -> dict:
+    """Check coordinate stabilization on a finite prefix of a Cantor point.
+
+    This is a finite truncation of the product-topology argument only; it
+    does not establish convergence of an infinite sequence computationally.
+    """
+    if any(bit not in (0, 1) for bit in x):
+        raise ValueError("x must be a binary sequence")
+    if max_n is None:
+        max_n = len(x)
+    if max_n < 0 or max_n > len(x):
+        raise ValueError("max_n must lie between 0 and len(x)")
+
+    approximants = [finite_selector(x, n) for n in range(max_n + 1)]
+    coordinate_checks = 0
+    for coordinate in range(max_n):
+        # Once n >= coordinate + 1, the coordinate is in the zeroed prefix.
+        for n in range(coordinate + 1, max_n + 1):
+            assert approximants[n][coordinate] == 0
+            coordinate_checks += 1
+
+    return {
+        "status": "EXACT_FINITE_PREFIX_CHECK",
+        "input_length": len(x),
+        "max_selector_index": max_n,
+        "coordinate_stabilization_checks": coordinate_checks,
+        "law": "for each fixed coordinate k, s_n(x)[k]=0 whenever n>k",
+        "scope": "finite truncation; the infinite product-topology proof remains in the research note",
+    }
+
+
 def bernoulli_flip_invariance_checks(max_n: int = 8) -> dict:
     """Check finite-cylinder invariance of fair Bernoulli measure."""
     if max_n < 1:
@@ -100,6 +131,7 @@ def run_e0_limit_audit(max_n: int = 8) -> dict:
         "audit": "Q6_TO_E0_FINITE_SELECTOR_LIMIT_V1",
         "finite_cubes": finite_cube_selector_audit(max_n),
         "limit_obstruction": limit_obstruction_examples(max(16, max_n)),
+        "coordinate_convergence": finite_prefix_convergence_audit((1, 0, 1, 1, 0, 1, 0, 1), 8),
         "bernoulli_invariance": bernoulli_flip_invariance_checks(max_n),
         "group": "G_fin = direct_sum_{n>=0} Z/2Z",
         "orbit_relation": "x E_0 y iff x_n=y_n for all sufficiently large n",
