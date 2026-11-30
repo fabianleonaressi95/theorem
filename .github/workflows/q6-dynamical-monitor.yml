@@ -14,6 +14,9 @@ on:
     paths:
       - "scripts/q6_dynamical_monitor.py"
       - "tests/test_q6_dynamical_monitor.py"
+      - "scripts/q6_monitoring_validation.py"
+      - "tests/test_q6_monitoring_validation.py"
+      - "docs/Q6_CHAT_ACTION_REGISTER.md"
       - ".github/workflows/q6-dynamical-monitor.yml"
 jobs:
   q6-dynamical-monitor:
