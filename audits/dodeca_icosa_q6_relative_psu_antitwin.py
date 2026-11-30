@@ -15,7 +15,7 @@ from audits.dodeca_icosa_q6_chain_homology import (
     _signed_permutation_orbit_basis,
     build_q6_complex_and_c3,
     build_q6_3_boundary_and_c3,
-    _rotation120,
+    build_h3_complex_and_c3,
 )
 
 
@@ -34,7 +34,7 @@ def _q6_squares():
 
 
 def run_audit(prime=1000003):
-    R = _rotation120(np.array([1.0, 0.0, 0.0]))
+    _, _, _, _, _, R = build_h3_complex_and_c3()
     d1, d2, Q0, Q1, Q2 = build_q6_complex_and_c3(R)
     d3, P3 = build_q6_3_boundary_and_c3(_q6_squares(), Q0)
     P3 = P3.toarray()
@@ -57,7 +57,7 @@ def run_audit(prime=1000003):
     exchange_chain_residuals = tuple(
         float(np.max(np.abs(exchange[k-1] @ relative_boundaries[k-1]
                              - relative_boundaries[k-1] @ exchange[k])))
-        for k in range(1, 3)
+        for k in range(1, 4)
     )
 
     B0 = _signed_permutation_orbit_basis(Q0)
