@@ -84,8 +84,119 @@ No route can be promoted until its operator and hypotheses are explicit.
 | Are weights obtained without target fitting? | Blind derivation and independent reproduction | **Missing** |
 | Are weights stable under refinement? | Uniform estimates/convergence | **Missing** |
 
+
+## 7. Explicit blind benchmark: radial Laplacian on a ball with golden shell readout
+
+This is a fully specified **mathematical benchmark**, not a claim that the ball or its boundary condition is Pellis's physical geometry. It tests target-blind variational selection and exposes the remaining non-uniqueness.
+
+### 7.1 Configuration space and variational principle
+
+Fix \(R>0\) and use the radial Hilbert space
+\[
+\mathcal H_{\rm rad}=L^2_{\rm rad}(B_R,d^3x)
+\simeq L^2((0,R),4\pi r^2\,dr).
+\]
+Take the Dirichlet energy
+\[
+q[u]=4\pi\int_0^R |u'(r)|^2r^2\,dr.
+\]
+For the Dirichlet model, the form domain is the radial subspace of \(H_0^1(B_R)\). This is a densely defined, closed, nonnegative form. The representation theorem for closed semibounded forms gives the nonnegative self-adjoint radial Dirichlet Laplacian
+\[
+H_Du=-\frac1{r^2}\frac{d}{dr}\left(r^2u'(r)\right).
+\]
+The embedding \(H_0^1(B_R)\hookrightarrow L^2(B_R)\) is compact, so the resolvent is compact. The radial ground state is explicitly
+\[
+E_0=\frac{\pi^2}{R^2},\qquad
+u_D(r)=\frac{1}{\sqrt{2\pi R}}\frac{\sin(\pi r/R)}{r},
+\]
+with the value at \(r=0\) defined by continuity. Regularity at the origin and \(u(R)=0\) give \(kR=\pi\) for the lowest mode. This eigenvalue is simple in the radial sector, and \(u_D\) is strictly positive on \(0\le r<R\). The normalized ground-state ray is therefore unique.
+
+No Pellis coefficient, target expectation, fitted shell weight, or adjustable inter-shell coupling enters this construction.
+
+### 7.2 Golden shell projections and exact weights
+
+The golden ratio enters only through the *readout partition*, not through the selection operator. Define
+\[
+x_n=\varphi^{-n},\qquad
+I_n=(Rx_{n+1},Rx_n],\qquad n=0,1,\ldots.
+\]
+Let \(P_n\) be multiplication by the indicator of \(I_n\). These mutually orthogonal projections satisfy
+\[
+\sum_{n=0}^{\infty}P_n=I
+\]
+in the strong operator topology; the omitted point \(r=0\) has zero measure. The shell-occupancy weights of the selected Dirichlet ground state are
+\[
+w_n^{D}=\langle u_D,P_nu_D\rangle
+=4\pi\int_{Rx_{n+1}}^{Rx_n}|u_D(r)|^2r^2\,dr.
+\]
+Direct integration yields
+\[
+\boxed{
+w_n^{D}=x_n-x_{n+1}
+-\frac{\sin(2\pi x_n)-\sin(2\pi x_{n+1})}{2\pi}.
+}
+\]
+Every weight is strictly positive, and telescoping gives
+\[
+\sum_{n=0}^{\infty}w_n^D=1.
+\]
+The radius \(R\) cancels. The first values are
+\[
+(0.2744583919,\ 0.4510832162,\ 0.1969359597,\
+0.0579298808,\ 0.0148455303,\ 0.0036152249).
+\]
+These are derived shell probabilities of this benchmark state; they are **not** Pellis resonance coefficients and are not asserted to be eigenmode probabilities of a Golden Resonance Operator.
+
+### 7.3 Boundary-condition countercheck: Neumann model
+
+Keep the same ball, radial Hilbert space, and bulk energy, but take the full radial \(H^1(B_R)\) form domain. The associated operator is the radial Neumann Laplacian. Its ground energy is zero and its unique normalized ground-state ray is the constant function
+\[
+u_N(r)=\left(\frac{4\pi R^3}{3}\right)^{-1/2}.
+\]
+The same golden shell projections give
+\[
+\boxed{
+w_n^N=x_n^3-x_{n+1}^3
+=(1-\varphi^{-3})\varphi^{-3n}.
+}
+\]
+Thus the same radial geometry and golden partition produce a different hierarchy under a different admissible boundary condition:
+\[
+w_0^D\approx0.27446,\qquad
+w_0^N=1-\varphi^{-3}\approx0.76393.
+\]
+Both models have a unique ground-state ray. Uniqueness conditional on a specified operator and boundary condition does not imply that geometry alone selects which operator is physical.
+
+### 7.4 What is established — and what is not
+
+**Established conditionally and exactly:**
+1. the Dirichlet and Neumann forms define self-adjoint nonnegative radial Laplacians;
+2. each specified model has a unique ground-state ray;
+3. the golden shell projections are fixed independently of any target constant;
+4. the shell-occupancy weights are derived analytically and sum to one;
+5. the weights depend on the boundary condition, even though the bulk energy form and shell partition are the same.
+
+**Not established:**
+- that the physical GSR configuration is a Euclidean ball;
+- that its outer boundary is Dirichlet, Neumann, or any particular Robin/matching condition;
+- that the shell projections \(P_n\) are the physical resonance-mode projections required by Pellis's operator;
+- that either weight sequence produces the Pellis three-term expression, factor 360, or the fine-structure constant;
+- that the golden partition itself is dynamically selected rather than supplied as a geometric input.
+
+The benchmark provides a **blind, reproducible example of state selection**, together with a boundary-condition non-uniqueness obstruction. It does not close PEL-05. To close PEL-05, the physical geometry must independently determine the boundary/matching condition and observable projections, after which the resulting state and weights must be computed without reference to the target.
+
+### 7.5 Reproducibility
+
+Run:
+\`\`\`bash
+python scripts/audit_pel05_radial_shell_weights.py
+\`\`\`
+The script checks positivity, the closed-form shell weights, normalization including the analytic unresolved inner-ball tail, and the distinct Dirichlet/Neumann predictions. The analytic derivations above, not floating-point output, are the proof.
+
 ## 8. Conclusion and status
 
-**PEL-05 remains OPEN.** What is established here is a precise conditional route: an independently defined self-adjoint, lower-bounded selection operator with an isolated simple ground eigenvalue would determine a unique state ray and hence unique modal weights. What is not established is the existence of such an operator derived from the Pellis geometry, or that its ground state yields the proposed resonance hierarchy.
+**PEL-05 remains OPEN.** The radial Dirichlet/Neumann benchmark demonstrates target-blind variational selection and exact golden-shell readout under two fully specified boundary models. It also proves that the shell weights depend on the boundary condition. This is a conditional mathematical example, not the physical GSR operator and not a derivation of the Pellis coefficients.
 
-T151 remains the exact obstruction to extracting weights from a target expectation alone. This note sharpens the missing step; it does not solve it.
+What remains missing is a physical principle that fixes the configuration space, boundary/matching condition, and resonance projections independently of the target. Only then can the resulting ground state be claimed as the physical selected state.
+
+T151 remains the exact obstruction to extracting weights from a target expectation alone.
