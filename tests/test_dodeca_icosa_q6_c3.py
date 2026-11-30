@@ -46,8 +46,8 @@ class TestDodecaIcosaQ6C3(unittest.TestCase):
         audit = self.result["incidence_bridge_audit"]
         self.assertEqual(audit["q6_pair_boundary_edge_counts"], (8,))
         self.assertEqual(audit["q6_pair_edge_incidence_c3_commutator_inf"], 0)
-        self.assertIsNotNone(audit["q6_pair_edge_incidence_regular_degree"])
-        self.assertNotEqual(audit["q6_pair_edge_incidence_regular_degree"], 3)
+        self.assertEqual(audit["q6_pair_edge_incidence_regular_degree"], 16)
+        self.assertEqual(audit["q6_pair_edge_incidence_degree_histogram"], {16: 120})
         self.assertTrue(audit["canonical_edge_incidence_degree_obstruction"])
 
     def test_flag_pair_sets_are_c3_isomorphic_but_map_is_not_geometric(self):
