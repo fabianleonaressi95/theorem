@@ -402,6 +402,19 @@ def run_audit():
                              for i in range(len(squares))]
     corrected_image_boundary = matmul(B2, corrected_image)
     corrected_image_nonzero = any(row[0] for row in corrected_image)
+    corrected_a5_equivariance = Fraction(0)
+    for (target2, orient2), (d2_target, d2_sign) in zip(
+        a5_actions_2, [
+            dodecahedral_signed_actions(faces, edges, cycles, p, s)[4:]
+            for p, s in a5
+        ]
+    ):
+        for j in range(len(D2[0])):
+            for i in range(len(squares)):
+                residual = (orient2[i] * C2_nonzero[i][j]
+                            - d2_sign[j] * C2_nonzero[target2[i]][d2_target[j]])
+                if abs(residual) > corrected_a5_equivariance:
+                    corrected_a5_equivariance = abs(residual)
 
     filler, rank_d3 = rref_solve(B3, corrected_image)
     fill_error = [[v[0] - corrected_image[i][0]
@@ -445,6 +458,7 @@ def run_audit():
         "a5_reynolds_cycle_is_nonzero": q_a5_nonzero,
         "corrected_chain_map_boundary_exact": max_abs(corrected_boundary_error) == 0,
         "corrected_chain_map_antipodal_equivariance": max_abs(corrected_equiv_error) == 0,
+        "corrected_chain_map_a5_equivariance": corrected_a5_equivariance == 0,
         "corrected_fundamental_cycle_maps_to_q": max_abs(corrected_image_error) == 0,
         "corrected_image_is_nonzero": corrected_image_nonzero,
         "corrected_image_is_2_cycle": max_abs(corrected_image_boundary) == 0,
@@ -513,6 +527,7 @@ def run_audit():
             "A5_Reynolds_2cycle_boundary": str(max_abs(q_a5_boundary)),
             "corrected_C2_boundary": str(max_abs(corrected_boundary_error)),
             "corrected_C2_antipodal_equivariance": str(max_abs(corrected_equiv_error)),
+            "corrected_C2_A5_equivariance": str(corrected_a5_equivariance),
             "corrected_fundamental_cycle_image": str(max_abs(corrected_image_error)),
             "corrected_image_boundary": str(max_abs(corrected_image_boundary)),
         },
