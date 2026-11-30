@@ -675,4 +675,18 @@ Implementation:
 - audits/dodeca_icosa_q6_chain_homology.py
 - tests/test_dodeca_icosa_q6_chain_homology.py
 
-The partition workflow now installs NumPy and SciPy and includes this regression module. Numerical outputs and CI status must be recorded only after the corresponding workflow run is available. The conditional quadratic law and \(\Delta^2 f=1/120\) remain **OPEN**: this chain-map construction does not derive that recurrence.
+The partition workflow installs NumPy and SciPy, runs the audit script, and includes the regression module. On the recorded run, the output was:
+
+- Betti numbers: H3 \((1,0,1)\); Q6 2-skeleton \((1,0,111)\).
+- Boundary-composition, order-three, and boundary-commutation residuals: all exactly \(0.0\) in the computed arrays.
+- \(C_3\)-invariant dimensions: H3 \((8,10,4)\); Q6 \((24,64,80)\).
+- \(\dim_{\rm num}(\ker\partial_2^{Q_6}\cap V_{C_3,+1})=39\) at numerical tolerance \(10^{-8}\).
+- Chain-map residuals: \(5.80\times10^{-16}\) in degree 1 and \(4.30\times10^{-16}\) in degree 2; equivariance residual \(2.78\times10^{-17}\).
+- Augmentation degree on \(H_0\): \(1.0\).
+- Norm of the image of the source fundamental cycle under the least-norm lift: \(2.05\times10^{-17}\); after adding the invariant kernel cycle: \(12.0\). The lifted chain is closed to \(4.77\times10^{-15}\) and \(C_3\)-invariant to \(2.22\times10^{-16}\).
+- Numerical C3-equivariant Laplacian-intertwiner nullity: \(228\), with tolerance \(10^{-8}\). Common eigenvalues detected: degree 0 \(\{0,2\}\), degree 1 \(\{2,6\}\), degree 2 \(\{0,6\}\).
+- Relative Laplacian-intertwining residuals for the constructed maps: degree 0 \(4.0311\), degree 1 \(3.1473\), degree 2 \(5.94\times10^{-15}\). Thus the constructed chain map intertwines the degree-2 Laplacian numerically, but not the degree-0 or degree-1 Laplacians.
+
+These are floating-point results, including the Betti/rank and eigenspace computations; they are not an exact algebraic certificate. The partition workflow run [46499582200](https://github.com/fabianleonaressi95/theorem/actions/runs/46499582200) completed successfully: audit script passed and all 19 unittest cases passed.
+
+The conditional quadratic law and \(\Delta^2 f=1/120\) remain **OPEN**: this chain-map construction does not derive that recurrence.
