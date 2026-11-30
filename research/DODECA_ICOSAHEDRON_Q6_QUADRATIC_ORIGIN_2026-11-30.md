@@ -235,3 +235,104 @@ verified computationally on the enumerated floating-point H3 realization;
 the proposed radial quadratic identification is rejected for this
 canonical operator. An exact \(\mathbb Q(\sqrt5)\) certificate for the
 Coxeter enumeration is still open.
+
+
+## 3.6 Equitable A5 cosets, shell quotient, and cut-chain operator
+
+The new audit `audits/dodeca_icosa_q6_partition_bridge.py` makes the
+block reduction explicit. For a partition \(\mathcal B=(B_j)\), it uses
+the block-indicator extension \(E\), uniform block-mean restriction
+\(R\), and
+\[
+RE=I,\qquad P=ER,\qquad
+L_{\mathcal B}=RLE,\qquad
+\mathcal Q=(I-P)LE.
+\]
+Here \(P\) is the Euclidean orthogonal projection onto block-constant
+vectors. The quotient \(RLE\) is the volume-normalized quotient operator;
+the Galerkin matrix in the standard Euclidean inner product is instead
+\(E^TLE\). They are related by the block-mass matrix
+\(N=\operatorname{diag}(|B_j|)\), since \(R=N^{-1}E^T\).
+
+For the H3 flag graph, the determinant character of the reflection group
+splits the 120 elements into its two orientation cosets, each of size 60.
+Every Coxeter generator is an improper reflection and reverses this
+character. Consequently every vertex has exactly three neighbors in the
+opposite coset and none in its own coset. The two-coset partition is
+therefore equitable, with
+\[
+L_{A_5\backslash H_3}=
+\begin{pmatrix}3&-3\\-3&3\end{pmatrix},
+\qquad \mathcal Q=0.
+\]
+The same coset label is the parity of every word in the three reflections;
+hence it equals graph-distance parity from any fixed base flag. Thus
+intersecting a distance shell with the A5 coset does **not** refine it:
+each shell lies wholly in one coset. This rules out treating
+\((d,\text{sheet})\) as a finer partition in this particular Coxeter
+graph.
+
+The audit separately retains the full radial-shell partition and computes
+its \(RLE\), residual \(\mathcal Q\), all inter-shell cuts, and the
+volume-normalized cut-chain generator. For blocks \(B_a,B_b\), it uses
+\[
+c_{ab}=\sum_{u\in B_a,v\in B_b}A_{uv},\qquad
+(L_{\rm chain})_{ab}=-\frac{c_{ab}}{|B_a|}\quad(a\ne b),
+\]
+with diagonal chosen for zero row sums. Detailed balance is checked as
+\(|B_a|c_{ab}/|B_a|=c_{ab}=c_{ba}\). The quadratic profile
+\(h_k=1/2+k/120+k^2/240\) is evaluated against this actual cut operator;
+no equality with \(1/120\) is assumed. The numerical vector
+\(L_{\rm chain}h-(1/120)\mathbf1\) is retained as the measured
+cut-curvature discrepancy.
+
+## 3.7 Q6 antipodal plaquette sectors: algebraic lift versus geometric bridge
+
+The 240 Q6 square 2-faces are generated explicitly and paired by the
+six-bit antipodal map. This involution has no fixed plaquettes, so it
+produces 120 pairs and the exact sector dimensions
+\[
+\dim\mathcal H_+=\dim\mathcal H_-=120.
+\]
+The audit constructs an isometric extension \(E_{2s}\) by assigning one
+plaquette pair to each of the 120 flags and choosing the symmetric or
+antisymmetric normalized vector according to the H3 orientation coset.
+With \(R_{2s}=E_{2s}^T\), it checks
+\[
+R_{2s}E_{2s}=I,\quad
+P_{240}=E_{2s}R_{2s},\quad P_{240}^2=P_{240},
+\]
+and verifies the \(\tau\)-eigenvalue of every lifted column. The lifted
+neutral Poisson source is decomposed by
+\(\Pi_\pm=(I\pm\tau)/2\), and both components are returned to the
+120-dimensional coefficient space to check exact reconstruction.
+
+**Critical limitation:** the current pairing assigns the sorted Q6
+antipodal pairs to flag indices in deterministic enumeration order. It is
+a valid algebraic isometry and two-sector decomposition, but it is not an
+incidence-preserving, A5-equivariant, or geometrically canonical map.
+Consequently these identities do not prove a dodecahedron-to-Q6
+correspondence. No artificial \(L_{240}\) is introduced: an operator on
+Q6 plaquettes must first be defined from Q6 incidence, and its intertwining
+with the H3 flag operator must then be tested.
+
+## 3.8 Reproducibility and epistemic status of the partition audit
+
+Run:
+`python -m unittest tests.test_dodeca_icosa_q6_partition_bridge`
+
+The new workflow
+`.github/workflows/dodeca-icosa-q6-partition.yml` runs this test module.
+The test suite checks the shell profile, the equitable two-coset quotient,
+the nontrivial shell residual, cut-chain detailed balance, the 240-to-120
+antipodal pairing, sector dimensions, isometry, and source reconstruction.
+
+Status boundaries:
+- **Exact combinatorial identities:** 240 Q6 plaquettes; fixed-point-free
+  antipodal pairing; 120/120 eigenspace dimensions; algebra of the constructed
+  isometric lift; two-coset quotient once the H3 reflection action is fixed.
+- **Numerically verified:** the present floating-point H3 enumeration,
+  shell/cut data, and matrix residual norms.
+- **Not established:** an incidence-preserving/equivariant flag-to-plaquette
+  map, a canonical geometric sheet identification, or a derivation of
+  \(\Delta^2h=1/120\) from the dodecahedral cut geometry.
