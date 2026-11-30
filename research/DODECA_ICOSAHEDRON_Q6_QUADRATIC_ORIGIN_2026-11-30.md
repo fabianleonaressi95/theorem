@@ -694,14 +694,14 @@ The conditional quadratic law and \(\Delta^2 f=1/120\) remain **OPEN**: this cha
 
 ## 3.15 Restoring Q6 three-cells: are the invariant 2-cycles filled?
 
-Section 3.14 computes a 39-dimensional numerical (C_3)-invariant kernel of
+Section 3.14 computes a 39-dimensional \(C_3\)-invariant kernel of
 \(\partial_2\) in the *truncated* cubical 2-skeleton. Such cycles are
 nonzero classes in that truncated complex only because its 3-chain group is
 omitted. This audit restores all 3-cells of the six-cube. There are
 \[
 \binom{6}{3}2^3=160
 \]
-oriented cubical 3-cells. The signed (C_3)-orbit-sum basis dimensions
+oriented cubical 3-cells. The signed \(C_3\)-orbit-sum basis dimensions
 in degrees 0 through 3 are \((24,64,80,56)\).
 
 The implementation constructs the standard alternating cubical boundary
@@ -709,7 +709,7 @@ The implementation constructs the standard alternating cubical boundary
 C_3(Q_6)\xrightarrow{\partial_3}C_2(Q_6)
 \xrightarrow{\partial_2}C_1(Q_6)
 \]
-and the induced coordinate-axis (C_3) action on 3-cells, including the
+and the induced coordinate-axis \(C_3\) action on 3-cells, including the
 orientation sign from reordering the three axes. It checks
 \[
 \partial_2\partial_3=0,\qquad P_3^3=I,\qquad
@@ -722,16 +722,16 @@ The audit output gives:
 - \(\partial_2\partial_3=0\), the order-three residual on 3-chains,
   and the degree-3 boundary-equivariance residual: all \(0.0\) in the
   computed matrices.
-- Numerical rank of \(\partial_3\): \(111\) at tolerance \(10^{-8}\).
-- Numerical rank of the image of the invariant 3-chain sector under
+- Exact rational rank of \(\partial_3\): \(111\).
+- Exact rational rank of the image of the invariant 3-chain sector under
   \(\partial_3\): \(39\), matching
   \(\dim(\ker\partial_2\cap C_2^{C_3})=39\).
 
-Thus, over \\(\\mathbb Q\\), **every \\(C_3\\)-invariant
-2-cycle found in the truncated 2-skeleton lies in the boundary image of
-the (C_3)-invariant 3-chain sector of the full cube**. The nonzero lifted
-cycle from §3.14 is therefore not a persistent (H_2) class when the
-3-cells are restored: it is a class created by truncation.
+Thus, over \(\mathbb Q\), **every \(C_3\)-invariant 2-cycle found in the
+truncated 2-skeleton lies in the boundary image of the \(C_3\)-invariant
+3-chain sector of the full cube**. The nonzero lifted cycle from §3.14 is
+therefore not a persistent \(H_2\) class when the 3-cells are restored: it
+is a class created by truncation.
 
 ### Exact finite-field rank certificate
 
@@ -747,11 +747,13 @@ C_3\text{-invariant}&23&41&39
 \end{array}
 \]
 
-These modular ranks certify the corresponding rational ranks, using the
-following upper bounds from the chain complex:
+The signed orbit-sum basis dimensions are \((24,64,80,56)\) in degrees
+0 through 3. These modular ranks certify the corresponding rational ranks,
+using the following upper bounds from the chain complex:
 
-- The Q6 1-skeleton is connected, so \(\operatorname{rank}_{\mathbb Q}
-  \partial_1\le63\); the modular lower bound is 63.
+- The Q6 1-skeleton is connected, so
+  \(\operatorname{rank}_{\mathbb Q}\partial_1\le63\); the modular lower
+  bound is 63.
 - Since \(\partial_1\partial_2=0\), the rank of \(\partial_2\) is at
   most \(192-63=129\); the modular lower bound is 129.
 - Since \(\partial_2\partial_3=0\), the rank of \(\partial_3\) is at
