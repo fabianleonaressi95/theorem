@@ -1045,5 +1045,4 @@ Implementation:
 - `tests/test_dodeca_icosa_q6_antipodal_local_system.py`
 - updated `.github/workflows/dodeca-icosa-q6-partition.yml`
 
-CI status is pending for the newly added audit at the time this section is
-written.
+CI passed on run [46506000308](https://github.com/fabianleonaressi95/theorem/actions/runs/46506000308): the standalone antipodal local-system audit and the full partition/two-sheet unittest command both completed successfully.
