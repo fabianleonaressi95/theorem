@@ -76,3 +76,26 @@ must be distinguished from the flat identity-transport baseline. A
 four-dimensional Lorentzian model would require a separate construction of
 a rank-four Lorentzian coframe and SO(1,3) transport; it is not supplied by
 the present R^55 embedding.
+
+## 6. Reproducibility results
+
+The branch CI run reports:
+
+- A5 group order: 60.
+- Co-frame chain-map integral residual: 3.33e-16.
+- Dodecahedral pentagon-loop closure residual: 4.44e-16.
+- Q6 square-loop closure residual: 1.11e-16.
+- Antipodal ambient orthogonality residual: 5.22e-15.
+- Antipodal coframe covariance residual: 8.83e-15.
+- Trivial-connection square holonomy residual: exactly 0 in the implementation.
+- All 240 affine-parallelogram defects are nonzero; minimum 1.31656,
+  maximum 3.16226.
+
+The companion global metric audit on the same head reports A5 distance
+invariance 1.24e-14, coordinate equivariance 8.46e-15, Gram rank 55, and
+minimum Gram eigenvalue -2.36e-15 (floating-point roundoff around PSD).
+
+The full workflow, including the 42-test unittest batch, completed
+successfully. These are numerical residuals for floating-point coordinate
+realizations; the source/target incidence and chain-boundary constructions
+remain the exact algebraic objects established by their own rational audits.
