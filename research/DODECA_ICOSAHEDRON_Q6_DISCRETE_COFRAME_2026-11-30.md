@@ -432,12 +432,16 @@ are gauge invariant. Reversing a face sends its holonomy to the inverse;
 the Wilson term is unchanged. The action is nonnegative for orthogonal
 holonomies because tr(H_f) is at most n.
 
-The new executable audit is
+The executable audit is
 audits/dodeca_icosa_q6_discrete_cartan_action.py; regression tests are in
 tests/test_dodeca_icosa_q6_discrete_cartan_action.py, wired into the
-Q6 partition workflow. They check the exact coframe gradient against a
-central finite difference, local O(3) gauge covariance on a square, and
-finiteness of a connection-directional variation.
+Q6 partition workflow. In addition to the O(3) one-square variation tests,
+the audit now instantiates the action on all 64 Q6 vertices, 192 edges and
+240 square faces, using the lexicographically selected O(6) connection
+from §12. It checks A5 invariance of the face torsion norms and holonomy
+traces over all 60 group elements, and checks orthogonality of all face
+holonomies. This is an evaluation at the selected connection, not a
+stationary-point solve.
 
 **What this does and does not establish:** this supplies an independent
 finite-dimensional coframe/connection action and its first-variation
