@@ -39,6 +39,18 @@ class TestDodecahedralQ6ThreeFill(unittest.TestCase):
         self.assertGreater(r["corrected_image_cycle_support"], 0)
         self.assertGreater(r["q6_three_chain_filler_support"], 0)
 
+    def test_local_all_axis_cycle_is_antipodal_closed_and_nonzero(self):
+        r = self.result
+        for key in (
+            "local_all_axis_chain_is_antipodally_odd",
+            "local_all_axis_cycle_is_antipodally_odd",
+            "local_all_axis_cycle_is_closed",
+            "local_all_axis_cycle_is_nonzero",
+        ):
+            self.assertTrue(r["checks"][key], key)
+        self.assertGreater(r["local_q6_2cycle_support"], 0)
+        self.assertGreater(r["local_q6_3chain_support"], 0)
+
     def test_all_residuals_are_exactly_zero(self):
         self.assertTrue(all(v == "0" for v in self.result["exact_residuals"].values()))
 
