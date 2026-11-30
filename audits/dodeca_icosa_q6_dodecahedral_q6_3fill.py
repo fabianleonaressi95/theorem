@@ -324,6 +324,31 @@ def run_audit():
            for i in range(D1.shape[0])]
     B0q = [[F(B0[i, j]) for j in range(B0.shape[1])]
            for i in range(B0.shape[0])]
+    # The averaged face map is now A5-equivariant by construction.
+    C2 = a5_C2
+    face_residual_a5 = matmul(B2, C2)
+    face_error_a5 = [[face_residual_a5[i][j] - rhs[i][j]
+                      for j in range(len(rhs[0]))]
+                     for i in range(len(rhs))]
+    antipodal_left_a5 = matmul(S2, C2)
+    antipodal_right_a5 = matmul(C2, Sd2)
+    antipodal_error_a5 = [[antipodal_left_a5[i][j] - antipodal_right_a5[i][j]
+                           for j in range(len(D2[0]))]
+                          for i in range(len(squares))]
+    a5_C2_invariance = Fraction(0)
+    for (target2, orient2), (d2_target, d2_sign) in zip(
+        a5_actions_2, [
+            dodecahedral_signed_actions(faces, edges, cycles, p, s)[4:]
+            for p, s in a5
+        ]
+    ):
+        for j in range(len(D2[0])):
+            for i in range(len(squares)):
+                residual = (orient2[i] * C2[i][j]
+                            - d2_sign[j] * C2[target2[i]][d2_target[j]])
+                if abs(residual) > a5_C2_invariance:
+                    a5_C2_invariance = abs(residual)
+
     q_a5_vector = [row[0] for row in matmul(B3, [[v] for v in w_a5_vector])]
     w_a5_invariance = max_abs([
         [v - w_a5_vector[i] for i, v in enumerate(
@@ -407,6 +432,11 @@ def run_audit():
         "local_all_axis_cycle_is_closed": max_abs(q_local_boundary) == 0,
         "local_all_axis_cycle_is_nonzero": q_local_nonzero,
         "a5_signed_action_commutes_with_cubical_boundary": a5_chain_action_error == 0,
+        "a5_vertex_edge_lift_exact": a5_lower_map_error == 0,
+        "a5_fundamental_cycle_invariant": a5_source_cycle_error == 0,
+        "a5_reynolds_face_map_boundary_exact": max_abs(face_error_a5) == 0,
+        "a5_reynolds_face_map_antipodal_equivariant": max_abs(antipodal_error_a5) == 0,
+        "a5_reynolds_face_map_equivariant": a5_C2_invariance == 0,
         "a5_reynolds_cycle_is_invariant": q_a5_invariance == 0,
         "a5_reynolds_3chain_is_invariant": w_a5_invariance == 0,
         "a5_reynolds_cycle_is_antipodally_odd": max_abs(q_a5_anti_error) == 0,
@@ -471,6 +501,11 @@ def run_audit():
             "local_2cycle_antipodal_odd": str(max_abs(q_local_anti_error)),
             "local_2cycle_boundary": str(max_abs(q_local_boundary)),
             "A5_signed_action_chain_map": str(a5_chain_action_error),
+            "A5_lower_map_intertwining": str(a5_lower_map_error),
+            "A5_fundamental_cycle_invariance": str(a5_source_cycle_error),
+            "A5_C2_boundary": str(max_abs(face_error_a5)),
+            "A5_C2_antipodal_equivariance": str(max_abs(antipodal_error_a5)),
+            "A5_C2_equivariance": str(a5_C2_invariance),
             "A5_Reynolds_3chain_invariance": str(w_a5_invariance),
             "A5_Reynolds_2cycle_invariance": str(q_a5_invariance),
             "A5_Reynolds_3chain_antipodal_odd": str(max_abs(w_a5_anti_error)),
