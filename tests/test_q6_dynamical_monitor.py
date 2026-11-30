@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 from scripts.q6_dynamical_monitor import (
-    q6_boundaries,de_aquino_response,pentagonal_xi,hodge_features,q6_snapshot,
+    q6_boundaries,de_aquino_response,de_aquino_observables,pentagonal_xi,hodge_features,q6_snapshot,
     causal_green_kubo,calibrate_tau_res,fit_edmd,koopman_prediction_residual,
     koopman_alarm_components,
 )
@@ -29,10 +29,15 @@ def test_de_aquino_feature():
     assert de_aquino_response(xstar)==pytest.approx(0,abs=1e-12)
     assert np.all(np.diff(de_aquino_response([0,.5,1]))<0)
     assert np.allclose(pentagonal_xi([[1,0],[0,1]],np.diag([1,4])),[1,2])
+    da=de_aquino_observables(np.array([.5,1.]),np.array([.4,.9]),dt=.2)
+    assert da.shape==(2,4) and np.all(np.isfinite(da))
 
 def test_snapshot_and_causal_memory():
     b1,b2=q6_boundaries(); z,s,_=q6_snapshot(np.arange(192.),b1,b2)
     assert z.shape==(500,) and s.shape==(6,)
+    memory=np.eye(6)
+    zm,_,_=q6_snapshot(np.arange(192.),b1,b2,memory_matrix=memory)
+    assert np.allclose(zm[-36:],np.eye(6).reshape(-1))
     k=causal_green_kubo(np.arange(120.).reshape(20,6),.1,4)
     assert k.shape==(6,6)
 
