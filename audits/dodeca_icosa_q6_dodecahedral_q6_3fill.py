@@ -258,12 +258,52 @@ def run_audit():
     a5_actions_3 = []
     a5_actions_2 = []
     a5_chain_action_error = Fraction(0)
+    a5_lower_map_error = Fraction(0)
+    a5_source_cycle_error = Fraction(0)
+    a5_C2 = [[Fraction(0) for _ in range(len(D2[0]))]
+             for _ in range(len(squares))]
     square_cells = [(base, (i, j)) for base, i, j in squares]
+    edge_cells = [(u, (next(b for b in range(6) if (u ^ v) == (1 << b)),))
+                  for u, v in qedges]
     for permutation, signs in a5:
         target3, orient3 = signed_cell_action(cube3_cells, permutation, signs)
         target2, orient2 = signed_cell_action(square_cells, permutation, signs)
         a5_actions_3.append((target3, orient3))
         a5_actions_2.append((target2, orient2))
+        (d0_target, d0_sign, d1_target, d1_sign,
+         d2_target, d2_sign) = dodecahedral_signed_actions(
+            faces, edges, cycles, permutation, signs
+        )
+        q0_target = [signed_vertex_image(v, permutation, signs)
+                     for v in range(64)]
+        q1_target, q1_sign = signed_cell_action(edge_cells, permutation, signs)
+        # Verify the A5 action preserves the T146 vertex-code assignment.
+        for j, face in enumerate(faces):
+            image_codes = sorted(q0_target[Q6_CODES[v]] for v in face)
+            target_codes = sorted(Q6_CODES[v] for v in faces[d0_target[j]])
+            if image_codes != target_codes:
+                raise AssertionError("A5 does not intertwine the T146 vertex lift")
+        # Verify the averaged shortest-path edge lift is A5-equivariant.
+        for j in range(len(edges)):
+            image_column = [Fraction(0) for _ in qedges]
+            for i in range(len(qedges)):
+                if C1[i][j]:
+                    image_column[q1_target[i]] += q1_sign[i] * C1[i][j]
+            target_column = [C1[i][d1_target[j]] * d1_sign[j]
+                             for i in range(len(qedges))]
+            if image_column != target_column:
+                a5_lower_map_error = Fraction(1)
+        # The proper A5 action preserves the oriented dodecahedral fundamental cycle.
+        z_image = apply_signed_permutation(z, d2_target, d2_sign)
+        for i in range(len(z)):
+            if z_image[i] != z[i]:
+                a5_source_cycle_error = Fraction(1)
+        # Reynolds-average C2: P_Q2 C2 P_D2^{-1}.
+        for j in range(len(D2[0])):
+            jt, sj = d2_target[j], d2_sign[j]
+            for i in range(len(squares)):
+                it, si = target2[i], orient2[i]
+                a5_C2[it][jt] += si * C2[i][j] * sj / 60
         # Verify the signed A5 action is a chain action: B2 P3 = P2 B2.
         for col in range(len(cube3_cells)):
             rhs_column = [Fraction(0) for _ in squares]
