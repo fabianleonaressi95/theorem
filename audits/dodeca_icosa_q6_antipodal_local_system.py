@@ -182,6 +182,12 @@ def run_audit():
         raise AssertionError("untwisted RP5 homology mismatch")
     if twisted["betti_degrees_0_to_5"] != [0, 0, 0, 0, 0, 0]:
         raise AssertionError("sign-local-system homology should be rationally acyclic")
+    if untwisted["boundary_ranks_degrees_1_to_5_mod_prime"] != [31, 65, 55, 25, 5]:
+        raise AssertionError("unexpected untwisted quotient boundary ranks")
+    if twisted["boundary_ranks_degrees_1_to_5_mod_prime"] != [32, 64, 56, 24, 6]:
+        raise AssertionError("unexpected twisted quotient boundary ranks")
+    if not untwisted["ranks_certified_over_Q"] or not twisted["ranks_certified_over_Q"]:
+        raise AssertionError("quotient ranks lack rational certificates")
 
     return {
         "status": "pass",
