@@ -182,3 +182,17 @@ This closes the data-binding gap for the prototype. It does not by itself
 upgrade BFT fault tolerance, implement view-change, or make the SHA-256
 commitment a proof of physical correctness. Production validators must run
 the same independently audited geometric verifier before signing PREPARE.
+
+
+### PREPARE hard gate
+
+`BFTCoordinator.add_prepare_certified(vote, block, verifier,
+geometry_verifier)` is the certified path: it requires a certificate-bearing
+block, independently checks the geometry commitment, recomputes the canonical
+block hash from its header, checks that the PREPARE vote names that exact hash,
+and only then admits the vote to the PREPARE collector. A failed geometry
+predicate is rejected before quorum counting. The legacy `add_prepare`
+entrypoint remains for isolated BFT tests and uncertified experiments; a
+production replica must expose only the certified entrypoint for state-changing
+blocks. The geometry gate is deterministic and local to each verifier, not a
+weighted vote.
