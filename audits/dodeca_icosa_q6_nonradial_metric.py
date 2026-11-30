@@ -114,37 +114,26 @@ def build_nonradial_q6_embedding(simplex_scale: float = 1.0):
     if offset != total_dimension:
         raise AssertionError("coordinate block assembly dimension mismatch")
 
-    # Recover the orthogonal action on the selected six-dimensional block.
-    selected_index = {code: i for i, code in enumerate(selected_codes)}
-    pinv = np.linalg.pinv(x12, rcond=1e-12)
+    # Recover the full ambient orthogonal representation directly from the
+    # centered, full-column-rank 64x55 coordinate matrix. Since the A5 action
+    # preserves every pairwise distance and the point centroid is zero, this
+    # least-squares map is the unique linear orthogonal action on R^55.
+    coordinate_pinv = np.linalg.pinv(coordinates, rcond=1e-12)
     actions = []
     for group_element in group:
         perm, signs = group_element
         qmap = np.asarray([
             act_q6_vertex(code, perm, signs) for code in range(64)
         ], dtype=int)
-        permutation12 = [selected_index[qmap[code]] for code in selected_codes]
-        moved12 = x12[np.asarray(permutation12)]
-        rho = pinv @ moved12
-        if np.max(np.abs(x12 @ rho - moved12)) > 1e-8:
-            raise AssertionError("selected-orbit A5 action does not preserve its Reynolds metric")
-        matrix = np.zeros((total_dimension, total_dimension), dtype=float)
-        matrix[:rank12, :rank12] = rho
-        for orbit_index, orbit in enumerate(orbits):
-            if orbit == selected_orbit:
-                continue
-            start, stop = blocks[orbit_index]
-            local = {code: i for i, code in enumerate(orbit)}
-            permuted = [local[qmap[code]] for code in orbit]
-            # Orthogonal action on the centered simplex coordinates.
-            simplex = np.eye(len(orbit)) - np.ones((len(orbit), len(orbit))) / len(orbit)
-            _, _, vh = np.linalg.svd(simplex, full_matrices=False)
-            basis = vh[:len(orbit)-1].T
-            reduced = simplex @ basis * np.sqrt(simplex_scale / 2.0)
-            moved = reduced[np.asarray(permuted)]
-            local_rho = np.linalg.pinv(reduced, rcond=1e-12) @ moved
-            matrix[start:stop, start:stop] = local_rho
-        actions.append((qmap, matrix))
+        rho = coordinate_pinv @ coordinates[qmap]
+        representation_error = float(np.max(np.abs(coordinates @ rho - coordinates[qmap])))
+        orthogonality_error = float(np.max(np.abs(rho.T @ rho - np.eye(total_dimension))))
+        if representation_error > 1e-8 or orthogonality_error > 1e-8:
+            raise AssertionError(
+                "A5 action does not extend to an orthogonal ambient representation: "
+                f"representation={representation_error}, orthogonality={orthogonality_error}"
+            )
+        actions.append((qmap, rho))
 
     return coordinates, orbits, selected_codes, tuple(actions)
 
