@@ -336,3 +336,54 @@ Status boundaries:
 - **Not established:** an incidence-preserving/equivariant flag-to-plaquette
   map, a canonical geometric sheet identification, or a derivation of
   \(\Delta^2h=1/120\) from the dodecahedral cut geometry.
+
+
+## 3.9 Signed A5 orbit–stabilizer obstruction for the proposed two-sheet map
+
+The natural source action and target action can now be compared directly.
+The 120 dodecahedral flags are the elements of the H3 flag torsor. The
+orientation-preserving subgroup is A5 of order 60; its left multiplication
+on H3 is free, so the 120 source flags split into two A5-orbits of size
+\((60,60)\).
+
+On the target, take the actual signed icosahedral rotation action on the
+six antipodal axes, including a bit complement whenever a chosen axis
+representative is sent to its negative. This action commutes with the
+six-bit antipodal involution and therefore descends to the 120 antipodal
+pairs of Q6 square faces. The orbit–stabilizer audit gives target pair
+orbits
+\[
+(15,15,30,30,30),
+\]
+with stabilizer orders
+\[
+(4,4,2,2,2).
+\]
+The target action is therefore not a free A5 torsor. Its orbit structure
+cannot match the two free 60-element source orbits.
+
+It follows that **there is no A5-equivariant bijection** from dodecahedral
+flags to Q6 antipodal square pairs for these natural actions. In particular,
+an incidence-preserving map equivariant for this A5 action cannot exist,
+because it would induce the forbidden equivariant bijection. This is a
+genuine orbit–stabilizer obstruction, not merely a mismatch in the raw
+counts 120 and 120.
+
+The target orbit computation is generated from the floating-point
+icosahedral rotation realization already used by the signed-axis audit;
+the orbit counting itself is finite and exact once those signed
+permutations are fixed. The source freeness and its two 60-element cosets
+follow from the group action of A5 by left multiplication on H3.
+
+**Scope:** this rules out the proposed *natural signed A5-equivariant*
+two-sheet correspondence. It does not rule out a non-equivariant
+bijection, a different embedding/action of A5 on the six Q6 axes, a
+different target involution, or a correspondence based on a different
+incidence object. Nor does it derive the coefficients 1/120 and 1/240.
+The next viable route must either change the symmetry representation
+explicitly and justify that change, or abandon equivariance and identify
+the geometric structure that selects a noncanonical map.
+
+The test module now checks the orbit sizes and stabilizer orders as well
+as the earlier quotient/lift identities. The geometric correspondence
+remains **OPEN** outside the precisely excluded natural action.
