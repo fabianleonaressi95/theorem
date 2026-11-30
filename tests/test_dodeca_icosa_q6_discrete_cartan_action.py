@@ -3,6 +3,7 @@ import numpy as np
 
 from audits.dodeca_icosa_q6_discrete_cartan_action import (
     discrete_cartan_action, coframe_gradient, connection_directional_derivative,
+    audit_q6_discrete_cartan_action,
 )
 
 
@@ -23,6 +24,17 @@ class TestDiscreteCartanAction(unittest.TestCase):
         for (a, b), value in list(self.e.items()):
             self.u[(b, a)] = self.u[(a, b)].T
         self.e0 = {key: value.copy() for key, value in self.e.items()}
+
+    def test_full_q6_action_is_a5_covariant(self):
+        result = audit_q6_discrete_cartan_action()
+        self.assertEqual(result["q6_vertices"], 64)
+        self.assertEqual(result["q6_edges"], 192)
+        self.assertEqual(result["q6_square_faces"], 240)
+        self.assertEqual(result["a5_group_order"], 60)
+        self.assertLess(result["a5_face_scalar_covariance_residual"], 1e-7)
+        self.assertLess(result["maximum_face_holonomy_orthogonality_residual"], 1e-7)
+        self.assertTrue(np.isfinite(result["action"]["total"]))
+        self.assertGreaterEqual(result["action"]["total"], -1e-10)
 
     def test_action_and_exact_coframe_gradient(self):
         result = discrete_cartan_action(self.faces, self.e, self.e0, self.u)
