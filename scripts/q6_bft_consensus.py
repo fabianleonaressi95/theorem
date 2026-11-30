@@ -212,7 +212,7 @@ class BFTCoordinator:
             raise BFTError("PREPARE requires a certificate-bearing Q6 block")
         if not geometry_verifier(commitment):
             raise BFTError("Q6 Cartan geometry certificate rejected")
-        expected_hash = digest(b"Q6BLOCK\\x00" + canonical_json(header_method()))
+        expected_hash = digest(b"Q6BLOCK\x00" + canonical_json(header_method()))
         if expected_hash != block_hash:
             raise BFTError("block header/hash mismatch")
         if vote.block_hash != block_hash:
