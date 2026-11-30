@@ -281,22 +281,85 @@ def hodge_decomposition(f: Sequence[float], B1: np.ndarray,
     orthogonal projection onto the respective subspaces.
     """
     f = np.asarray(f, dtype=float)
+    B1 = np.asarray(B1, dtype=float)
+    B2 = np.asarray(B2, dtype=float)
+    if B1.ndim != 2 or B2.ndim != 2:
+        raise ValueError("B1 and B2 must be two-dimensional matrices")
+    if B1.shape[1] != B2.shape[0]:
+        raise ValueError("B1 and B2 have incompatible chain dimensions")
+    if f.ndim != 1 or f.shape[0] != B1.shape[1]:
+        raise ValueError("f must be a one-dimensional edge cochain")
+    if not np.all(np.isfinite(f)) or not np.all(np.isfinite(B1)) or not np.all(np.isfinite(B2)):
+        raise ValueError("f, B1 and B2 must contain only finite values")
+    chain_defect = float(np.linalg.norm(B1 @ B2, ord=np.inf)) if B2.shape[1] else 0.0
+    if chain_defect > 1e-12:
+        raise ValueError(
+            f"invalid chain complex: ||B1 @ B2||_inf={chain_defect:.3e}"
+        )
     D0, D1, D2 = hodge_laplacians(B1, B2)
 
-    # Gradient part: orthogonal projection of f onto im(B1.T).
+    # Orthogonal projections onto im(B1.T) and im(B2).
     G = B1.T @ np.linalg.pinv(D0) @ B1 @ f if D0.size else np.zeros_like(f)
-    # Co-gradient part: projection onto im(B2) via pinv of the face Gramian.
-    Gf = B2.T @ B2
-    C = B2 @ np.linalg.pinv(Gf) @ B2.T @ f if Gf.size else np.zeros_like(f)
+    face_gram = B2.T @ B2
+    C = B2 @ np.linalg.pinv(face_gram) @ B2.T @ f if face_gram.size else np.zeros_like(f)
     H = f - G - C
 
+    # Independent harmonic certification: do not infer harmonicity from
+    # reconstruction alone (H is defined by subtraction above).
+    harmonic_boundary_norm = float(np.linalg.norm(B1 @ H))
+    harmonic_coboundary_norm = float(np.linalg.norm(B2.T @ H))
+    orthogonality = {
+        "gradient_co_gradient": float(abs(G @ C)),
+        "gradient_harmonic": float(abs(G @ H)),
+        "co_gradient_harmonic": float(abs(C @ H)),
+    }
+    flow_scale = max(1.0, float(np.linalg.norm(f)))
+    harmonic_tolerance = 1e-9 * flow_scale
+    orthogonality_tolerance = 1e-9 * flow_scale**2
+    harmonic_valid = (
+        harmonic_boundary_norm <= harmonic_tolerance
+        and harmonic_coboundary_norm <= harmonic_tolerance
+        and max(orthogonality.values(), default=0.0) <= orthogonality_tolerance
+    )
     return {
         "gradient": G,
         "co_gradient": C,
         "harmonic": H,
-        "reconstruction_residual":
-            float(np.linalg.norm(f - (G + C + H))),
+        "reconstruction_residual": float(np.linalg.norm(f - (G + C + H))),
         "harmonic_norm": float(np.linalg.norm(H)),
+        "chain_defect_inf": chain_defect,
+        "harmonic_boundary_norm": harmonic_boundary_norm,
+        "harmonic_coboundary_norm": harmonic_coboundary_norm,
+        "orthogonality_residuals": orthogonality,
+        "harmonic_validated": bool(harmonic_valid),
+    }
+
+
+def hodge_energy_components(f: Sequence[float], B1: np.ndarray,
+                            B2: np.ndarray) -> dict:
+    """Return exact/coexact/harmonic contributions to the Hodge energy.
+
+    The convention is E_H = 1/2 f.T Delta1 f.  The harmonic component
+    has zero Hodge energy by construction; this is a documented blind
+    spot, not a claim that harmonic circulation is physically harmless.
+    """
+    dec = hodge_decomposition(f, B1, B2)
+    g, c, h = dec["gradient"], dec["co_gradient"], dec["harmonic"]
+    e_gradient = 0.5 * float(np.linalg.norm(B1 @ g) ** 2)
+    e_curl = 0.5 * float(np.linalg.norm(B2.T @ c) ** 2)
+    e_harmonic = 0.0
+    direct = 0.5 * float(np.asarray(f, dtype=float) @
+                         hodge_laplacians(B1, B2)[1] @
+                         np.asarray(f, dtype=float))
+    return {
+        "gradient_energy": e_gradient,
+        "coexact_energy": e_curl,
+        "harmonic_energy": e_harmonic,
+        "total_energy": e_gradient + e_curl + e_harmonic,
+        "direct_energy": direct,
+        "energy_identity_residual": abs(direct - (e_gradient + e_curl)),
+        "harmonic_norm": dec["harmonic_norm"],
+        "harmonic_validated": dec["harmonic_validated"],
     }
 
 
