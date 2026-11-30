@@ -697,40 +697,55 @@ The conditional quadratic law and \(\Delta^2 f=1/120\) remain **OPEN**: this cha
 Section 3.14 computes a 39-dimensional numerical (C_3)-invariant kernel of
 \(\partial_2\) in the *truncated* cubical 2-skeleton. Such cycles are
 nonzero classes in that truncated complex only because its 3-chain group is
-omitted. The next audit restores all 3-cells of the six-cube.
-
-There are
+omitted. This audit restores all 3-cells of the six-cube. There are
 \[
 \binom{6}{3}2^3=1600
 \]
-oriented cubical 3-cells. The new implementation constructs
+oriented cubical 3-cells.
+
+The implementation constructs the standard alternating cubical boundary
 \[
 C_3(Q_6)\xrightarrow{\partial_3}C_2(Q_6)
 \xrightarrow{\partial_2}C_1(Q_6)
 \]
-with the standard alternating cubical boundary, and constructs the induced
-coordinate-axis (C_3) action on 3-cells, including the orientation sign
-from reordering the three axes. It checks
+and the induced coordinate-axis (C_3) action on 3-cells, including the
+orientation sign from reordering the three axes. It checks
 \[
 \partial_2\partial_3=0,\qquad P_3^3=I,\qquad
 P_2\partial_3=\partial_3P_3.
 \]
 
-The decisive comparison is between the image of the invariant 3-chain sector
-and the invariant 2-cycle sector:
-\[
-\operatorname{im}(\partial_3|_{C_3\text{-inv}})
-\quad\text{versus}\quad
-\ker(\partial_2)\cap C_2\text{-inv}.
-\]
-If their dimensions agree, the (C_3)-invariant cycles found in §3.14
-are all boundaries once the full cubical 3-cells are restored. This would
-remove their status as persistent (H_2) classes of the full cube, while
-leaving the chain-map and Laplacian questions untouched.
+### CI result
 
-The audit reports numerical ranks at tolerance (10^{-8}), not exact
-integer-rank certificates. CI results are pending for this section; no
-numerical rank or filling conclusion is promoted to an exact theorem until
-the workflow output is inspected. Even a successful filling result would
-not by itself select a canonical source-to-target cycle or derive
-\(\Delta^2 f=1/120\), which remains OPEN.
+The audit output gives:
+- \(\partial_2\partial_3=0\), the order-three residual on 3-chains,
+  and the degree-3 boundary-equivariance residual: all \(0.0\) in the
+  computed matrices.
+- Numerical rank of \(\partial_3\): \(111\) at tolerance \(10^{-8}\).
+- Numerical rank of the image of the invariant 3-chain sector under
+  \(\partial_3\): \(39\), matching
+  \(\dim(\ker\partial_2\cap C_2^{C_3})=39\).
+
+Thus, at the reported numerical tolerance, **every (C_3)-invariant
+2-cycle found in the truncated 2-skeleton lies in the boundary image of
+the (C_3)-invariant 3-chain sector of the full cube**. The nonzero lifted
+cycle from §3.14 is therefore not a persistent (H_2) class when the
+3-cells are restored: it is a class created by truncation.
+
+This is strong numerical evidence for the expected full-cube statement
+\(H_2(Q_6)=0\) in this sector, but it is not an exact integer-rank
+certificate: the ranks still use floating-point SVD with tolerance
+\(10^{-8}\). The new action and boundary identities are checked to zero
+in the computed arrays. An exact modular/rational rank certificate remains
+the next validation step.
+
+The result changes the interpretation of cycle selection. Choosing one of
+the 39 invariant cycles cannot produce a persistent topological charge in
+the full cubical complex, because all are filled by 3-cells. A meaningful
+geometric selector must therefore use additional structure (for example a
+relative complex, boundary condition, defect/removed-cell set, or specified
+cohomology class), not merely select a nonzero element of this truncated
+kernel. It still does not derive \(\Delta^2 f=1/120\), which remains OPEN.
+
+CI run [46501261358](https://github.com/fabianleonaressi95/theorem/actions/runs/46501261358)
+completed successfully: the audit script passed and all 20 tests passed.
