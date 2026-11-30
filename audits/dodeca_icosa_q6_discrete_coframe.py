@@ -97,15 +97,26 @@ def audit_discrete_coframe_transport():
         holonomy = identity @ identity @ identity @ identity
         square_holonomy_residuals.append(float(np.max(np.abs(holonomy - identity))))
 
-    # Antipodal edge coframe covariance: e(-v -> -u) = -e(u -> v).
+    # Recover the orthogonal ambient action induced by the antipodal map.
+    # Since X has full column rank, R_iota is determined by X R_iota = X o iota.
+    antipodal_vertices = np.asarray([code ^ 63 for code in range(64)], dtype=int)
+    coordinate_pinv = np.linalg.pinv(coordinates, rcond=1e-12)
+    antipodal_transport = coordinate_pinv @ coordinates[antipodal_vertices]
+    antipodal_representation_residual = float(np.max(np.abs(
+        coordinates @ antipodal_transport - coordinates[antipodal_vertices]
+    )))
+    antipodal_orthogonality_residual = float(np.max(np.abs(
+        antipodal_transport.T @ antipodal_transport - np.eye(dimension)
+    )))
     edge_index = {edge: k for k, edge in enumerate(qedges)}
     antipodal_coframe_residual = 0.0
     for k, (u, v) in enumerate(qedges):
         opposite = (v ^ 63, u ^ 63)
         target = edge_index[opposite]
+        # The antipode reverses the canonical orientation of the target edge.
         antipodal_coframe_residual = max(
             antipodal_coframe_residual,
-            float(np.max(np.abs(edge_coframe[target] + edge_coframe[k]))),
+            float(np.max(np.abs(edge_coframe[target] + edge_coframe[k] @ antipodal_transport))),
         )
 
     # A5 invariance of the coframe metric and equivariance of coordinates
@@ -137,6 +148,8 @@ def audit_discrete_coframe_transport():
         "trivial_connection_curvature": "zero (reference connection only)",
         "translational_coframe_torsion": "zero on all cubical square boundaries",
         "antipodal_coframe_covariance_residual": antipodal_coframe_residual,
+        "antipodal_orthogonal_representation_residual": antipodal_representation_residual,
+        "antipodal_orthogonality_residual": antipodal_orthogonality_residual,
         "edge_length_min": float(edge_lengths.min()),
         "edge_length_max": float(edge_lengths.max()),
         "checks": {
@@ -144,7 +157,7 @@ def audit_discrete_coframe_transport():
             "all_pentagonal_faces_close": pentagon_closure < 1e-8,
             "all_q6_squares_close": square_closure < 1e-8,
             "reference_connection_has_identity_square_holonomy": max(square_holonomy_residuals) < 1e-12,
-            "antipodal_coframe_covariance": antipodal_coframe_residual < 1e-8,
+            "antipodal_coframe_covariance": antipodal_coframe_residual < 1e-8 and antipodal_representation_residual < 1e-8 and antipodal_orthogonality_residual < 1e-8,
             "nonzero_square_parallelogram_defect_detected": bool(np.any(square_parallelogram_defects > 1e-8)),
         },
         "scope": (
