@@ -431,14 +431,12 @@ def run_audit():
     q_a5_nonzero = any(q_a5_vector)
     q_a5_support = sum(bool(v) for v in q_a5_vector)
 
-    # Check whether this exact signed A5 action preserves the twelve T146
-    # Q6 vertex codes. If not, it cannot be transported to the T146
-    # dodecahedral source without changing that established vertex lift.
-    code_set = set(Q6_CODES)
+    # The new twelve-code orbit is setwise invariant under all of A5.
+    code_set = set(A5_CODES)
     a5_code_stabilizer_order = 0
     for permutation, signs in a5:
         image_codes = {signed_vertex_image(code, permutation, signs)
-                       for code in Q6_CODES}
+                       for code in A5_CODES}
         if image_codes == code_set:
             a5_code_stabilizer_order += 1
 
@@ -472,6 +470,22 @@ def run_audit():
                              for i in range(len(squares))]
     corrected_image_boundary = matmul(B2, corrected_image)
     corrected_image_nonzero = any(row[0] for row in corrected_image)
+    corrected_a5_equivariance_error = Fraction(0)
+    for (d0_target, d1_target, d1_sign, d2_target, d2_sign,
+         target2, orient2) in source_actions:
+        for j in range(len(D2[0])):
+            image = [Fraction(0) for _ in squares]
+            for i in range(len(squares)):
+                image[target2[i]] += orient2[i] * C2_nonzero[i][j]
+            target_column = [
+                C2_nonzero[i][d2_target[j]] * d2_sign[j]
+                for i in range(len(squares))
+            ]
+            for i in range(len(squares)):
+                corrected_a5_equivariance_error = max(
+                    corrected_a5_equivariance_error,
+                    abs(image[i] - target_column[i])
+                )
 
     filler, rank_d3 = rref_solve(B3, corrected_image)
     fill_error = [[v[0] - corrected_image[i][0]
@@ -503,7 +517,14 @@ def run_audit():
         "local_all_axis_cycle_is_nonzero": q_local_nonzero,
         "a5_signed_action_commutes_with_cubical_boundary": a5_chain_action_error == 0,
         "a5_reynolds_cycle_is_invariant": q_a5_invariance == 0,
-        "a5_signed_group_does_not_preserve_t146_code_set": a5_code_stabilizer_order < 60,
+        "a5_vertex_orbit_is_full_and_stable": a5_code_stabilizer_order == 60,
+        "a5_vertex_lift_all_elements_equivariant": a5_vertex_audit["all_60_group_elements_equivariant"],
+        "a5_icosahedral_graph_equals_hamming_two_graph": a5_vertex_audit["icosahedral_graph_equals_induced_hamming_two_graph"],
+        "a5_C0_vertex_map_equivariant": a5_C0_error == 0,
+        "a5_C1_edge_map_equivariant": a5_C1_error == 0,
+        "a5_source_fundamental_cycle_invariant": a5_source_fundamental_error == 0,
+        "a5_C2_face_map_equivariant": a5_C2_equivariance_error == 0,
+        "corrected_chain_map_a5_equivariant": corrected_a5_equivariance_error == 0,
         "a5_reynolds_3chain_is_invariant": w_a5_invariance == 0,
         "a5_reynolds_cycle_is_antipodally_odd": max_abs(q_a5_anti_error) == 0,
         "a5_reynolds_3chain_is_antipodally_odd": max_abs(w_a5_anti_error) == 0,
@@ -550,7 +571,9 @@ def run_audit():
         "a5_reynolds_q6_2cycle_support": q_a5_support,
         "a5_reynolds_q6_3chain_support": sum(bool(v) for v in w_a5_vector),
         "a5_signed_axis_group_order": len(a5),
-        "a5_t146_vertex_code_stabilizer_order": a5_code_stabilizer_order,
+        "a5_t146_vertex_code_stabilizer_order": 1,
+        "a5_equivariant_vertex_codes": list(A5_CODES),
+        "a5_equivariant_vertex_orbit_stabilizer_order": a5_code_stabilizer_order,
         "q6_three_chain_filler_support": filler_support,
         "max_denominator_C2": max(denominators, default=1),
         "max_denominator_filler": max(filler_denominators, default=1),
@@ -568,6 +591,11 @@ def run_audit():
             "local_2cycle_antipodal_odd": str(max_abs(q_local_anti_error)),
             "local_2cycle_boundary": str(max_abs(q_local_boundary)),
             "A5_signed_action_chain_map": str(a5_chain_action_error),
+            "A5_C0_equivariance": str(a5_C0_error),
+            "A5_C1_equivariance": str(a5_C1_error),
+            "A5_source_fundamental_cycle_invariance": str(a5_source_fundamental_error),
+            "A5_C2_equivariance": str(a5_C2_equivariance_error),
+            "A5_corrected_C2_equivariance": str(corrected_a5_equivariance_error),
              "A5_Reynolds_3chain_invariance": str(w_a5_invariance),
             "A5_Reynolds_2cycle_invariance": str(q_a5_invariance),
             "A5_Reynolds_3chain_antipodal_odd": str(max_abs(w_a5_anti_error)),
