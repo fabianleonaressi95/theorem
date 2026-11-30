@@ -48,8 +48,10 @@ def orbit_partition(items, action):
     while unseen:
         seed = min(unseen)
         orbit = {index[action(items[seed], g)] for g in GROUP}
-        if not orbit <= unseen | (set(range(len(items))) - unseen):
-            raise AssertionError("invalid orbit")
+        # A group orbit must be either wholly unseen or wholly contained in
+        # an already emitted orbit. A partial overlap signals a broken action.
+        if not orbit <= unseen:
+            raise AssertionError("group orbits overlap without coinciding")
         blocks.append(sorted(orbit))
         unseen.difference_update(orbit)
     return blocks
@@ -84,8 +86,11 @@ def signed_a5_pair_orbits():
     faces = q6_square_faces()
     tau, pairs = antipodal_pair_data(faces)
     pair_index = {pair: i for i, pair in enumerate(pairs)}
+    face_index = {face: i for i, face in enumerate(faces)}
     def action(pair, g):
-        image = act_on_pair(pair, g, faces, {f:i for i, f in enumerate(faces)}, tau)
+        image = act_on_pair(pair, g, faces, face_index, tau)
+        if tau[image[0]] != image[1]:
+            raise AssertionError("signed A5 action does not preserve antipodal pairs")
         return pairs[pair_index[image]]
     return orbit_partition(pairs, action)
 
