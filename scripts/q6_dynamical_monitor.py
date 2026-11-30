@@ -109,6 +109,8 @@ class EDMDModel:
     eigenvectors: np.ndarray
     spectral_residuals: np.ndarray
     tau_res: float
+    input_mean: np.ndarray
+    input_scale: np.ndarray
 
 
 def fit_edmd(z,inputs=None,ridge=1e-6,tau_quantile=0.99):
@@ -116,7 +118,8 @@ def fit_edmd(z,inputs=None,ridge=1e-6,tau_quantile=0.99):
     if z.ndim!=2 or z.shape[1]!=500 or z.shape[0]<30: raise ValueError("z must have shape (n>=30,500)")
     mu,sd=robust_location_scale(z[:-1]); x=(z-mu)/sd
     psi=np.vstack([koopman_dictionary(row) for row in x])
-    if inputs is None: u=np.empty((len(psi)-1,0))
+    if inputs is None:
+        u=np.empty((len(psi)-1,0)); am=np.empty(0); ass=np.empty(0)
     else:
         a=np.asarray(inputs,dtype=float)
         if a.shape[0]!=len(z)-1: raise ValueError("inputs must align with z[t] -> z[t+1]")
@@ -129,17 +132,21 @@ def fit_edmd(z,inputs=None,ridge=1e-6,tau_quantile=0.99):
     b=coef[psi.shape[1]:,:].T if u.shape[1] else np.zeros((psi.shape[1],0))
     vals,vecs=np.linalg.eig(k); xv,yv=psi[cut:-1],psi[cut+1:]
     residuals=[]
+    uval=u[cut:]
     for lam,w in zip(vals,vecs.T):
-        residuals.append(np.linalg.norm(yv@w-lam*(xv@w))/(np.linalg.norm(xv@w)+1e-12))
+        forced=(uval@(b.T@w)) if u.shape[1] else 0.0
+        residuals.append(np.linalg.norm(yv@w-lam*(xv@w)-forced)/(np.linalg.norm(xv@w)+1e-12))
     residuals=np.asarray(residuals,float)
-    return EDMDModel(k,b,mu,sd,vals,vecs,residuals,calibrate_tau_res(residuals,tau_quantile))
+    return EDMDModel(k,b,mu,sd,vals,vecs,residuals,calibrate_tau_res(residuals,tau_quantile),am,ass)
 
 
 def koopman_prediction_residual(model,z_prev,z_now,input_now=None):
     p=koopman_dictionary((np.asarray(z_prev)-model.mean)/model.scale)
     y=koopman_dictionary((np.asarray(z_now)-model.mean)/model.scale)
     pred=model.matrix@p
-    if input_now is not None and model.input_matrix.shape[1]: pred+=model.input_matrix@np.asarray(input_now,float)
+    if input_now is not None and model.input_matrix.shape[1]:
+        u=(np.asarray(input_now,float)-model.input_mean)/model.input_scale
+        pred+=model.input_matrix@u
     return float(np.linalg.norm(y-pred)/(np.linalg.norm(p)+1e-12))
 
 
