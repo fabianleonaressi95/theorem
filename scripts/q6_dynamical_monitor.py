@@ -27,6 +27,18 @@ def de_aquino_response(xi):
     return 3.0-2.0*np.sqrt(1.0+x*x)
 
 
+def de_aquino_observables(xi, xi_previous=None, dt=1.0):
+    \"\"\"Return [xi, F_DA(xi), delta-F, dxi/dt] as an optional feature block.\"\"\"
+    x=np.asarray(xi,dtype=float)
+    f=de_aquino_response(x)
+    if xi_previous is None:
+        return np.stack([x,f,np.zeros_like(x),np.zeros_like(x)],axis=-1)
+    xp=np.asarray(xi_previous,dtype=float)
+    if dt<=0: raise ValueError(\"dt must be positive\")
+    fp=de_aquino_response(xp)
+    return np.stack([x,f,f-fp,(x-xp)/dt],axis=-1)
+
+
 def pentagonal_xi(q, gram5):
     q=np.asarray(q,dtype=float); g=np.asarray(gram5,dtype=float)
     if g.ndim!=2 or g.shape!=(q.shape[-1],q.shape[-1]) or not np.allclose(g,g.T):
@@ -52,7 +64,7 @@ def hodge_features(f,b1,b2,face_mask=None):
             "admitted_curl_energy":float(np.linalg.norm(b2.T@f)**2)}
 
 
-def q6_snapshot(f,b1,b2,face_mask=None):
+def q6_snapshot(f,b1,b2,face_mask=None,memory_matrix=None):
     f=np.asarray(f,dtype=float).reshape(192); curl=np.asarray(b2,float).T@f
     hd=hodge_features(f,b1,b2,face_mask)
     d=np.r_[hd["energies"],hd["divergence_energy"],hd["admitted_curl_energy"]]
@@ -64,7 +76,8 @@ def q6_snapshot(f,b1,b2,face_mask=None):
     faces=[(v,i,j) for v in vertices for i in range(6) for j in range(i+1,6) if v[i]==v[j]==0]
     for k,(_,i,j) in enumerate(faces): plane[pairs.index((i,j))]+=curl[k]**2
     h=np.r_[phi,axis_e,plane]
-    z=np.r_[f,d,curl,h,np.zeros(36)]
+    g=np.zeros(36) if memory_matrix is None else np.asarray(memory_matrix,float).reshape(36)
+    z=np.r_[f,d,curl,h,g]
     assert z.size==500
     return z,phi,hd
 
@@ -94,9 +107,11 @@ def calibrate_tau_res(validation_residuals,quantile=0.99):
 
 def koopman_dictionary(z):
     x=np.asarray(z,dtype=float).reshape(-1)
+    if x.size not in (500,504): raise ValueError(\"observable vector must have 500 base or 504 DA-augmented entries\")
     selected=list(range(192,197))+list(range(438,459))+[0,1,2,31,32,63,64,95,96,127,128,159,160,191]
     q=x[selected]
-    return np.r_[1.0,x,q*q,np.sign(q)*np.log1p(np.abs(q))]
+    da=x[500:504] if x.size==504 else np.empty(0)
+    return np.r_[1.0,x,q*q,np.sign(q)*np.log1p(np.abs(q)),da*da]
 
 
 @dataclass
