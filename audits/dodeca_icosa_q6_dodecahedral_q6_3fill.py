@@ -143,7 +143,7 @@ def run_audit():
     # Sd2 is a signed permutation, so its inverse is its transpose.
     transported = matmul(matmul(S2, C2raw), transpose(Sd2))
     C2 = [[(C2raw[i][j] + transported[i][j]) / 2
-           for j in range(len(D2[0]))] for i in range(len(C2raw[0]))]
+           for j in range(len(D2[0]))] for i in range(len(C2raw))]
 
     face_residual = matmul(B2, C2)
     face_error = [[face_residual[i][j] - rhs[i][j]
