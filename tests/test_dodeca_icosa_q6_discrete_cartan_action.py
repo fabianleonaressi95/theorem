@@ -41,6 +41,28 @@ class TestDiscreteCartanAction(unittest.TestCase):
         ) / (2 * eps)
         self.assertAlmostEqual(fd, float(np.dot(gradient[key], direction)), places=6)
 
+    def test_reverse_face_uses_transport_derived_coframe(self):
+        forward = discrete_cartan_action(self.faces, self.e, self.e0, self.u)
+        reverse_face = [(0, 3, 2, 1)]
+        reverse = discrete_cartan_action(reverse_face, self.e, self.e0, self.u)
+        self.assertAlmostEqual(
+            forward["faces"][0]["holonomy_trace"],
+            reverse["faces"][0]["holonomy_trace"],
+            places=12,
+        )
+        gradient = coframe_gradient(reverse_face, self.e, self.e0, self.u)
+        key = (3, 0)
+        direction = np.array([0.3, 0.1, -0.2])
+        eps = 1e-6
+        plus, minus = dict(self.e), dict(self.e)
+        plus[key] = self.e[key] + eps * direction
+        minus[key] = self.e[key] - eps * direction
+        fd = (
+            discrete_cartan_action(reverse_face, plus, self.e0, self.u)["total"]
+            - discrete_cartan_action(reverse_face, minus, self.e0, self.u)["total"]
+        ) / (2 * eps)
+        self.assertAlmostEqual(fd, float(np.dot(gradient[key], direction)), places=6)
+
     def test_local_orthogonal_gauge_covariance(self):
         gauges = {
             0: np.array([[0., -1., 0.], [1., 0., 0.], [0., 0., 1.]]),
