@@ -132,10 +132,10 @@ def test_load_bins_shrinkage_and_global_fallback_are_explicit():
     signal = np.r_[np.zeros(40), np.ones(40), np.full(5, 3.0)]
     fit = fit_load_binned_normalizers(
         load, {"spec": signal}, n_bins=3, sigma_min=.01,
-        min_bin_count=10, shrinkage_kappa=20, scale_method="hybrid")
+        min_bin_count=50, shrinkage_kappa=20, scale_method="hybrid")
     out = apply_load_binned_normalizers(load, {"spec": signal}, fit)["spec"]
     assert out["score"].shape == signal.shape
-    assert set(out["fallback"]).issubset({"global", "shrinkage", "floor", None})
+    assert "shrinkage" in set(out["fallback"])
     assert np.all(np.isfinite(out["score"]))
 
 
