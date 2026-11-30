@@ -133,3 +133,25 @@ If the intended continuum orbit relation is E0, the criterion fails: E0 is non-s
 - A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156, Springer, 1995.
 - S. Gao, *Invariant Descriptive Set Theory*, CRC Press, 2009.
 - A. S. Kechris and B. D. Miller, *Topics in Orbit Equivalence*, Lecture Notes in Mathematics 1852, Springer, 2004.
+
+
+## 8. Continuum extension on the actual Q6 square 2-skeleton
+
+A stronger, but still carefully scoped, result is now recorded in
+`research/Q6_CONTINUUM_BOREL_SELECTOR_2026-11-30.md`. The carrier is the
+compact geometric square 2-skeleton
+[
+X=\{x\in[0,1]^6:\#\{i:0<x_i<1\}\leq2\},
+]
+not the 188D RGS space and not Cantor space. The stored Anti-Twin and
+antipodal bit flips extend to commuting PL involutions on X and generate a
+free Klein-four action. The lexicographically least orbit point is an
+explicit Borel selector, and the lexicographically sorted four-point orbit
+is a complete Borel invariant. The proof is continuous-carrier mathematics;
+the accompanying code audits compatibility with the repository's existing
+square-grid subdivisions at n=1,2,4,8.
+
+This closes the selector question for this one compact Q6 carrier/action.
+It does not prove an induced action/intertwiner on the archived 188D RGS
+tangent arrays, nor FEEC Mosco/resolvent convergence, full D4 smoothness,
+or a spacetime limit.
