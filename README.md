@@ -807,3 +807,8 @@ Part of the RGS–PSU–PRISM–Q6 research ecosystem:
 - [naressi-zuliani-law-quantum-morphodynamics](https://github.com/fabianleonaressi95/naressi-zuliani-law-quantum-morphodynamics) — quantum morphodynamics demonstrations
 - [q-proof](https://github.com/fabianleonaressi95/q-proof) — Q-Proof simulations (Apache-2.0)
 - [cosmodex](https://github.com/fabianleonaressi95/cosmodex) / [cosmodex-pwa](https://github.com/fabianleonaressi95/cosmodex-pwa) — applications
+
+
+## Post-quantum ledger research
+
+- [Q6–PRISM post-quantum ledger architecture](research/Q6_PRISM_PQC_LEDGER_ARCHITECTURE.md) — hybrid design separating Q6 state topology, Merkle/hash integrity, standardized post-quantum authentication, BFT consensus, and optional Hodge/Cartan audit layers. The current Python core is a single-process reference prototype; PQC integration and distributed consensus remain open.
