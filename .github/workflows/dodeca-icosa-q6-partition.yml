@@ -19,8 +19,10 @@ on:
       - "audits/dodeca_icosa_q6_partition_bridge.py"
       - "audits/dodeca_icosa_q6_poisson.py"
       - "audits/dodeca_icosa_q6_equivariance_obstruction.py"
+      - "audits/dodeca_icosa_q6_c3.py"
       - "tests/test_dodeca_icosa_q6_partition_bridge.py"
       - "tests/test_dodeca_icosa_q6_equivariance_obstruction.py"
+      - "tests/test_dodeca_icosa_q6_c3.py"
       - ".github/workflows/dodeca-icosa-q6-partition.yml"
   workflow_dispatch:
 
