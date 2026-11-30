@@ -13,6 +13,9 @@ class TestA5PsiMetricLift(unittest.TestCase):
         self.assertTrue(result["squared_euclidean_certificate"])
         self.assertTrue(result["is_metric"])
         self.assertEqual(result["centered_gram_rank"], 6)
+        self.assertEqual(result["six_dimensional_coordinate_shape"], (12, 6))
+        self.assertLess(result["orthogonal_representation_residual"], 1e-8)
+        self.assertLess(result["orthogonality_residual"], 1e-8)
         self.assertEqual(result["reynolds_metric_pair_classes"]["edge"]["count"], 30)
         self.assertEqual(
             result["reynolds_metric_pair_classes"]["other_nonantipodal"]["count"], 30
