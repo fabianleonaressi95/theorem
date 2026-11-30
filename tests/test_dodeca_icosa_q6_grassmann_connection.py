@@ -12,7 +12,7 @@ class TestQ6GrassmannConnection(unittest.TestCase):
         self.assertEqual(result["ambient_embedding_dimension"], 55)
         self.assertEqual(result["local_frame_dimension"], 6)
         self.assertEqual(result["a5_group_order"], 60)
-        self.assertGreater(result["minimum_adjacent_frame_overlap_singular_value"], 1e-9)
+        self.assertGreater(result["minimum_regularized_adjacent_overlap_singular_value"], 1e-9)
         self.assertLess(result["edge_transport_reverse_transpose_residual"], 1e-8)
         self.assertLess(result["a5_edge_transport_covariance_residual"], 1e-7)
         self.assertLess(result["square_holonomy_orthogonality_residual"], 1e-7)
