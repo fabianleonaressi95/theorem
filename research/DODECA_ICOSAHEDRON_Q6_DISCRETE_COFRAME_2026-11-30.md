@@ -196,3 +196,31 @@ all 240 face holonomies to remain nontrivial throughout the sweep and requires
 a measurable change relative to \(\lambda=2\) somewhere in the sweep; it
 does not assume that the curvature is parameter-independent.
 
+
+
+## 10. Alternative A5-equivariant completions
+
+The sensitivity sweep changes the scalar shift only. A second audit now tests
+two genuinely anisotropic completions at fixed \(\lambda=2\). Let
+\(P_0=\mathbf 1\mathbf 1^T/6\) be the rank-one projector onto the invariant
+all-ones axis of the six-coordinate permutation representation. It commutes
+with every induced A5 axis permutation. We test
+
+\[
+U_{uv}^{(\mu)}
+=\operatorname{polar}\left(F_v^TF_u+2I_6+\mu P_0\right),
+\qquad \mu\in\{-0.5,1.0\}.
+\]
+
+Both perturbations are symmetric and A5-equivariant. For these parameter
+values, the positive shift remains large enough to keep all edge matrices
+invertible. The audit checks edge covariance, minimum singular values,
+nontriviality of all square holonomies, and their maximum Frobenius deviation
+from the isotropic \(\lambda=2\) completion.
+
+These are explicit alternative equivariant completions, not gauge
+transformations assumed to be physically equivalent. If their face-holonomy
+conjugacy invariants differ, the current data do not determine a unique
+connection curvature. The test deliberately records this non-uniqueness
+rather than selecting one completion as canonical.
+
