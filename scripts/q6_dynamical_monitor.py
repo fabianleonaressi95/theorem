@@ -55,8 +55,14 @@ def hodge_features(f,b1,b2,face_mask=None):
         if mask.size!=b2.shape[1]: raise ValueError("face_mask must match face count")
         b2=b2[:,mask]
     if np.linalg.norm(b1@b2)>1e-9: raise ValueError("B1 @ B2 must vanish")
-    pe=np.linalg.pinv(b1)@b1
-    pc=b2@np.linalg.pinv(b2) if b2.shape[1] else np.zeros((f.size,f.size))
+    tol=1e-10
+    _,s,vh=np.linalg.svd(b1,full_matrices=False)
+    keep=s>tol*s[0]
+    vhk=vh[keep]
+    pe=vhk.T@vhk
+    u2,s2,_=np.linalg.svd(b2,full_matrices=False)
+    keep2=s2>tol*s2[0] if s2.size else np.zeros(0,dtype=bool)
+    pc=u2[:,keep2]@u2[:,keep2].T if keep2.any() else np.zeros((f.size,f.size))
     exact=pe@f; coexact=pc@f; harmonic=f-exact-coexact
     return {"exact":exact,"coexact":coexact,"harmonic":harmonic,
             "energies":np.array([exact@exact,coexact@coexact,harmonic@harmonic]),
