@@ -44,6 +44,7 @@ class ChainHomologyAuditResult:
     modular_rank_d1_q6_c3_inv: int
     modular_rank_d2_q6_c3_inv: int
     modular_rank_d3_q6_c3_inv_image: int
+    c3_orbit_basis_dims_q6: tuple[int, int, int, int]
 
 
 def _rotation120(v):
@@ -365,6 +366,7 @@ def run_audit(numerical_rank_tol=1e-8):
     i2=_intertwiner_dim(L2q,L2h,Q2,H2,numerical_rank_tol)
     # Exact finite-field certificates for the relevant integer boundary ranks.
     prime=1000003
+    B0=_signed_permutation_orbit_basis(Q0)
     B1=_signed_permutation_orbit_basis(Q1)
     B2=_signed_permutation_orbit_basis(Q2)
     B3=_signed_permutation_orbit_basis(P3)
@@ -384,7 +386,7 @@ def run_audit(numerical_rank_tol=1e-8):
         i0[0]+i1[0]+i2[0],{0:i0[1],1:i1[1],2:i2[1]},
         rel(L0q,Phi0,L0h),rel(L1q,Phi1,L1h),rel(L2q,Phi2,L2h),
         rank_d3,inv_d3_dim,err_d2d3,err_o3_3,err_comm_3,
-        prime,mod_r1,mod_r2,mod_r3,mod_r1_inv,mod_r2_inv,mod_r3_inv)
+        prime,mod_r1,mod_r2,mod_r3,mod_r1_inv,mod_r2_inv,mod_r3_inv,\n        (B0.shape[1],B1.shape[1],B2.shape[1],B3.shape[1]))
 
 
 if __name__ == "__main__":
