@@ -15,8 +15,14 @@ from __future__ import annotations
 from fractions import Fraction
 from itertools import combinations
 import json
+import sys
+from pathlib import Path
 
 import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from scripts.audit_t146_dodecahedron_q6_dual_barycentre import (
     PSI_SG, dual_data, barycentre_lift, dodecahedron_edge_chain_lift,
