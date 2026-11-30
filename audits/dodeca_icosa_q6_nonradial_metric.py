@@ -88,7 +88,7 @@ def build_nonradial_q6_embedding(simplex_scale: float = 1.0):
     rank12 = x12.shape[1]
     total_dimension = rank12 + sum(len(orbit) - 1 for orbit in orbits if orbit != selected_orbit)
     coordinates = np.zeros((64, total_dimension), dtype=float)
-    coordinates[list(selected), :rank12] = np.asarray([coords_by_code[c] for c in selected_codes])
+    coordinates[np.asarray(selected_codes, dtype=int), :rank12] = x12
 
     blocks = {}
     offset = rank12
