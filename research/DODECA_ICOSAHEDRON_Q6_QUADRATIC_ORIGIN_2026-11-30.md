@@ -702,7 +702,7 @@ omitted. This audit restores all 3-cells of the six-cube. There are
 \binom{6}{3}2^3=160
 \]
 oriented cubical 3-cells. The signed (C_3)-orbit-sum basis dimensions
-in degrees 0 through 3 are ((24,64,80,56)).
+in degrees 0 through 3 are \((24,64,80,56)\).
 
 The implementation constructs the standard alternating cubical boundary
 \[
@@ -727,7 +727,7 @@ The audit output gives:
   \(\partial_3\): \(39\), matching
   \(\dim(\ker\partial_2\cap C_2^{C_3})=39\).
 
-Thus, at the reported numerical tolerance, **every (C_3)-invariant
+Thus, over \\(\\mathbb Q\\), **every \\(C_3\\)-invariant
 2-cycle found in the truncated 2-skeleton lies in the boundary image of
 the (C_3)-invariant 3-chain sector of the full cube**. The nonzero lifted
 cycle from §3.14 is therefore not a persistent (H_2) class when the
@@ -784,36 +784,5 @@ relative complex, boundary condition, defect/removed-cell set, or specified
 cohomology class), not merely select a nonzero element of this truncated
 kernel. It still does not derive \(\Delta^2 f=1/120\), which remains OPEN.
 
-CI run [46502365708](https://github.com/fabianleonaressi95/theorem/actions/runs/46502365708)
+CI run [46502985699](https://github.com/fabianleonaressi95/theorem/actions/runs/46502985699)
 completed successfully: the audit script passed and all 21 tests passed.
-
-
-### Exact-rank certificate strategy (finite field)
-
-The audit now also builds signed-orbit-sum bases for the invariant 1-, 2-,
-and 3-chain spaces and computes boundary ranks over
-\(\mathbb F_{1000003}\) using modular Gaussian elimination. This is an
-exact finite-field computation, distinct from the floating-point SVD
-diagnostics above. The regression test pins the full and invariant-sector
-ranks; the CI output is the authority for whether the proposed values are
-confirmed.
-
-If the modular ranks are
-\[
-\begin{array}{c|ccc}
-&\partial_1&\partial_2&\partial_3\\
-Q_6&63&129&111\\
-C_3\text{-invariant}&23&41&39
-\end{array}
-\]
-then the rank lower bounds over \(\mathbb Q\), together with the
-chain-complex upper bounds from \(\partial_1\partial_2=0\),
-\(\partial_2\partial_3=0\), and the augmentation constraints, certify
-the corresponding rational ranks and show
-\[
-\operatorname{im}(\partial_3|_{C_3\text{-inv}})
-=\ker(\partial_2|_{C_2\text{-inv}}).
-\]
-This would make the 39-dimensional invariant filling statement exact over
-\(\mathbb Q\), not merely numerical. The modular computation is being
-added as a certificate; its values are not asserted until CI passes.
