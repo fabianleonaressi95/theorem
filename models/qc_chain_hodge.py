@@ -74,6 +74,21 @@ def square_complex() -> CellComplex:
                        edges=edges, faces=faces)
 
 
+def unfilled_square_complex() -> CellComplex:
+    """Return the perimeter 4-cycle without the square 2-cell.
+
+    Same vertices and edges as ``square_complex`` but ``B2`` has zero
+    columns, so the perimeter flow is harmonic: Betti numbers are
+    ``(beta0, beta1, beta2) = (1, 1, 0)``.  Adding the 2-cell changes
+    beta1 from 1 to 0.
+    """
+    base = square_complex()
+    B2_empty = np.zeros((len(base.edges), 0), dtype=float)
+    return CellComplex(B1=base.B1, B2=B2_empty,
+                       vertices=base.vertices, edges=base.edges,
+                       faces=())
+
+
 def square_grid_complex(nx: int, ny: int) -> CellComplex:
     """Return an ``nx`` by ``ny`` grid of square cells (filled complex).
 
@@ -144,7 +159,32 @@ def square_grid_complex(nx: int, ny: int) -> CellComplex:
 
 def check_chain_identity(B1: np.ndarray, B2: np.ndarray) -> float:
     """Return ||B1 @ B2||_max; zero iff the chain identity holds."""
-    return float(np.max(np.abs(B1 @ B2)))
+    P = np.asarray(B1) @ np.asarray(B2)
+    if P.size == 0:
+        return 0.0
+    return float(np.max(np.abs(P)))
+
+
+def validate_boundary_matrices(B1: np.ndarray, B2: np.ndarray,
+                               tol: float = 1e-9) -> None:
+    """Raise ``ValueError`` unless ``B1``, ``B2`` are a valid chain pair.
+
+    Checks that both are two-dimensional, that ``B1`` has one row per
+    vertex and ``B2`` has one row per edge with matching edge count,
+    and that the chain identity ``B1 @ B2 = 0`` holds within ``tol``.
+    """
+    B1 = np.asarray(B1)
+    B2 = np.asarray(B2)
+    if B1.ndim != 2 or B2.ndim != 2:
+        raise ValueError("B1 and B2 must be 2-D matrices")
+    if B1.shape[1] != B2.shape[0]:
+        raise ValueError(
+            f"edge count mismatch: B1 has {B1.shape[1]} columns but "
+            f"B2 has {B2.shape[0]} rows")
+    residual = check_chain_identity(B1, B2)
+    if residual > tol:
+        raise ValueError(
+            f"chain identity violated: ||B1 @ B2||_max = {residual}")
 
 
 def hodge_laplacians(B1: np.ndarray, B2: np.ndarray):
@@ -218,6 +258,10 @@ def edge_energy(f: Sequence[float], Delta1: np.ndarray,
     it is zero for the flat square test complex.
     """
     f = np.asarray(f, dtype=float)
+    if f.ndim != 1 or f.shape[0] != Delta1.shape[0]:
+        raise ValueError(
+            f"flow length {f.shape} incompatible with Delta1 "
+            f"of shape {Delta1.shape}")
     return float(0.5 * f @ Delta1 @ f + lambda_geom * R_curv)
 
 
@@ -350,3 +394,115 @@ def benchmark_complex(nx: int, ny: int):
         "betti": rep.betti,
         "edge_spectrum": rep.eigenvalues["Delta1"],
     }
+
+
+# ---------------------------------------------------------------------------
+# Sparse operators and iterative spectral path
+# ---------------------------------------------------------------------------
+
+def hodge_laplacians_sparse(B1, B2):
+    """Return (Delta0, Delta1, Delta2) as ``scipy.sparse.csr_matrix``.
+
+    Same formulas as ``hodge_laplacians`` but avoids densifying the
+    boundary matrices.  Accepts dense or sparse inputs.
+    """
+    from scipy import sparse
+
+    B1s = sparse.csr_matrix(B1, dtype=float)
+    B2s = sparse.csr_matrix(B2, dtype=float)
+    return (B1s @ B1s.T,
+            B1s.T @ B1s + B2s @ B2s.T,
+            B2s.T @ B2s)
+
+
+def _smallest_eigenvalues(D, k: int, tol: float = 1e-10):
+    """Smallest ``k`` eigenvalues of a sparse PSD matrix.
+
+    Falls back to dense ``eigh`` when the matrix is too small for
+    ``eigsh`` (which requires k < N - 1).
+    """
+    from scipy import sparse
+    from scipy.sparse import linalg as sla
+
+    n = D.shape[0]
+    if n == 0:
+        return np.zeros(0)
+    k = min(k, n - 1) if n > 2 else n
+    if k < 1:
+        k = 1
+    if n <= k + 2:
+        # Too small for eigsh: return the full dense spectrum.
+        return np.sort(np.linalg.eigvalsh(D.toarray() if sparse.issparse(D)
+                                        else np.asarray(D)))
+    try:
+        w = sla.eigsh(D, k=k, which="SA", return_eigenvectors=False,
+                      tol=tol, maxiter=10000)
+        return np.sort(np.real(w))
+    except Exception:
+        # Iterative solver failed to converge: report honestly via dense
+        # path only for small matrices, otherwise re-raise.
+        if n <= 512:
+            return np.sort(np.linalg.eigvalsh(D.toarray()))
+        raise
+
+
+def betti_sparse(B1, B2, k_extra: int = 8,
+                 tol: float = 1e-8) -> dict:
+    """Betti numbers via sparse operators, without dense eigendecomposition.
+
+    * beta0: connected components of the 1-skeleton graph (exact).
+    * beta1: nullity of Delta1 estimated from its ``k_extra + margin``
+      smallest eigenvalues computed by ``eigsh``.
+    * beta2: same for Delta2 (zero when there are no 2-cells).
+
+    If the requested window is too small to contain the whole harmonic
+    space, the corresponding entry is flagged ``truncated`` — it is a
+    lower bound on the Betti number, not an exact value.
+    """
+    import scipy.sparse as sp
+    import scipy.sparse.csgraph as csgraph
+
+    B1s = sp.csr_matrix(B1, dtype=float)
+    B2s = sp.csr_matrix(B2, dtype=float)
+    n_v, n_e = B1s.shape
+    n_f = B2s.shape[1]
+
+    G = B1s.copy()
+    G.data[:] = 1.0
+    G.sum_duplicates()
+    adj = (G @ G.T).tocsr()          # vertex-vertex adjacency (n_v x n_v)
+    adj.setdiag(0)
+    adj.eliminate_zeros()
+    n_comp = int(csgraph.connected_components(adj, directed=False)[0])
+    beta0 = n_comp
+
+    D1 = B1s.T @ B1s + B2s @ B2s.T
+    D2 = B2s.T @ B2s
+
+    def nullity(D, dim):
+        if dim == 0:
+            return 0, np.zeros(0), False
+        k = min(dim, max(4, k_extra + 4))
+        w = _smallest_eigenvalues(D, k=k, tol=tol)
+        scale = max(1.0, float(w[-1]) if w.size else 1.0)
+        count = int(np.sum(w <= tol * scale))
+        truncated = count >= len(w) and len(w) < dim
+        return count, w, truncated
+
+    b1, w1, t1 = nullity(D1, n_e)
+    b2, w2, t2 = nullity(D2, n_f)
+    return {
+        "betti": (beta0, b1, b2),
+        "truncated": {"Delta1": t1, "Delta2": t2},
+        "smallest_eigenvalues": {"Delta1": w1, "Delta2": w2},
+    }
+
+
+def edge_energy_sparse(f, Delta1) -> float:
+    """E(f) = 0.5 f^T Delta1 f for a sparse ``Delta1`` (csr_matrix)."""
+    f = np.asarray(f, dtype=float)
+    if f.ndim != 1 or f.shape[0] != Delta1.shape[0]:
+        raise ValueError(
+            f"flow length {f.shape} incompatible with Delta1 "
+            f"of shape {Delta1.shape}")
+    return float(0.5 * float(f @ (Delta1 @ f)))
