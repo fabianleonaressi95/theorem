@@ -7,11 +7,15 @@ on:
       - "audits/bach_escher_godel_measure_bridge.py"
       - "tests/test_bach_escher_godel_measure_bridge.py"
       - ".github/workflows/bach-escher-godel-measure-bridge.yml"
+      - "experiments/quantum_fractal_q6/walsh_filtration.py"
+      - "data/RGS_PSU_all_matrices.npz"
   pull_request:
     paths:
       - "audits/bach_escher_godel_measure_bridge.py"
       - "tests/test_bach_escher_godel_measure_bridge.py"
       - ".github/workflows/bach-escher-godel-measure-bridge.yml"
+      - "experiments/quantum_fractal_q6/walsh_filtration.py"
+      - "data/RGS_PSU_all_matrices.npz"
   workflow_dispatch:
 
 jobs:
@@ -22,7 +26,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run exact Q6 selector audit tests
+      - name: Install audit dependency
+        run: python -m pip install numpy
+      - name: Run reused Q6 law tests
         run: python -m unittest tests.test_bach_escher_godel_measure_bridge -v
-      - name: Emit exact certificate
+      - name: Emit reused-law audit
         run: python audits/bach_escher_godel_measure_bridge.py
