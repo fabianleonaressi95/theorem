@@ -62,6 +62,7 @@ jobs:
           name: q6-c60-v4-equivariance
           path: |
             audits/Q6_C60_V4_equivariance.json
+            audits/T055_V4_188D_decomposition.json
             artifacts/Q6_C60_V4_intertwiner.npz
             audits/Q6_C60_V4_locality.json
             artifacts/Q6_C60_V4_locality.npz
