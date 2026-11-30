@@ -319,3 +319,33 @@ not prove that this is the unique geometrically or physically correct
 connection. It does, however, replace a tunable regularization parameter
 with a transparent variational postulate whose nullspace uniqueness can be
 audited directly.
+
+
+### 12.1 Reproducible variational-selection result
+
+The partition workflow completed successfully on code/test commit
+`cb730582bc982ad2c6bed2aef010d320cafe6d28` (run
+[46521067458](https://github.com/fabianleonaressi95/theorem/actions/runs/46521067458)).
+The complete audit and 43-test batch passed. The two-level variational
+selection produced:
+
+- Unique secondary minimizer on all 192 of 192 oriented-edge pairs.
+- Minimum secondary uniqueness margin: (0.8540379666901693).
+- Maximum reverse-edge transpose residual:
+  (3.899658373995862\times10^{-15}).
+- A5 covariance residual over all 60 actions and all edges:
+  (6.203371150093062\times10^{-15}).
+- All 240 square holonomies are non-identity.
+- Their traces range from (2.4873356100044166) to
+  (3.258824855403029).
+- Maximum Frobenius difference from the finite-shift
+  (lambda=2) face holonomies: (2.685319901970834).
+
+The last result is important: the variationally selected connection is
+not a small perturbation of the regularized (lambda=2) connection.
+The selection removes the per-edge nullspace ambiguity *conditional on
+the secondary objective*, but it also changes the curvature substantially.
+This confirms that the finite-shift curvature was completion-dependent.
+The selected connection is now reproducible and A5-covariant, but the
+minimum-displacement tie-break remains a modelling postulate. No claim of
+intrinsic or physical Cartan curvature is made.
