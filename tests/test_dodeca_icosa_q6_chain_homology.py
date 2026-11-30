@@ -33,6 +33,18 @@ class TestDodecaIcosaQ6ChainHomology(unittest.TestCase):
         self.assertLess(r.err_cycle_closure, 1e-9)
         self.assertLess(r.err_c3_on_h2_cycle, 1e-9)
 
+    def test_full_q6_three_cell_filling_of_invariant_two_cycles(self):
+        r = self.result
+        # The full cubical Q6 complex has no H2: every 2-cycle is a 3-cell boundary.
+        # The C3-invariant boundary image must match the 39-dimensional invariant
+        # kernel found in the truncated 2-skeleton.
+        self.assertLess(r.err_d2d3_q6, 1e-12)
+        self.assertLess(r.err_order3_q6_3, 1e-10)
+        self.assertLess(r.err_boundary_comm_q6_3, 1e-10)
+        self.assertEqual(r.rank_d3_q6, 111)
+        self.assertEqual(r.c3_inv_image_d3_dim, r.ker2_q6_c3_inv_dim)
+        self.assertEqual(r.c3_inv_image_d3_dim, 39)
+
     def test_laplacian_intertwining_is_reported_as_numerical(self):
         r = self.result
         self.assertEqual(r.numerical_rank_tol, 1e-8)
