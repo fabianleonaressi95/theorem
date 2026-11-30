@@ -29,6 +29,8 @@ def run_comparison(beta: float = 0.1, c_min: float = 0.4,
                    gamma_fixed: float | None = None,
                    samples: int = 101) -> dict:
     """Return aligned-threshold and fixed-gamma comparisons over delta."""
+    if not math.isfinite(beta) or beta <= 0:
+        raise ValueError("beta must be finite and positive")
     if not (0.0 < c_min < 1.0):
         raise ValueError("c_min must lie strictly between zero and one")
     if not math.isfinite(energy_offset) or energy_offset < 0:
