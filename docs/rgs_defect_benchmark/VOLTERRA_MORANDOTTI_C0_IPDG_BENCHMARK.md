@@ -121,3 +121,30 @@ Additional diagnostics:
 ## 8. Core-radius refinement gate
 
 The updated workflow now fixes (d=0.48), varies (a\in\{0.06,0.04,0.03\}), and uses (h/a\in\{1,0.75\}). The next artifact will test whether the stress and bulk-energy discrepancies change as the cores shrink while the defect separation remains fixed. It does not by itself establish the full singular-core energy equivalence: the correct core-energy subtraction/renormalization from the 2024 variational theorem must be implemented before that claim can be tested.
+
+
+## 9. Completed core-radius sweep (CI run 46021127786)
+
+The second DOLFINx run completed successfully. It fixes (d=0.48), uses (a\in\{0.06,0.04,0.03\}), and for each radius tests (h/a\in\{1,0.75\}). The complete report is artifact `volterra-morandotti-three-core-c0-ipdg-46021127786-1` (artifact ID `15207079393`).
+
+| a | h/a | cells | P3 dofs | relative stress difference | relative bulk-energy difference | Hessian/Laplacian matrix discrepancy |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.060 | 1.00 | 2,332 | 10,681 | 0.9913 | 0.6667 | 4.834% |
+| 0.060 | 0.75 | 3,947 | 18,010 | 0.9890 | 0.6723 | 2.195% |
+| 0.040 | 1.00 | 5,227 | 23,788 | 1.0030 | 0.6985 | 0.178% |
+| 0.040 | 0.75 | 8,821 | 40,048 | 1.0055 | 0.6963 | 0.197% |
+| 0.030 | 1.00 | 9,147 | 41,506 | 1.0095 | 0.7239 | 0.347% |
+| 0.030 | 0.75 | 15,601 | 70,663 | 1.0083 | 0.7179 | 0.072% |
+
+Additional diagnostics:
+
+- Global first-moment residual is zero in all six configurations.
+- The local 3N source-vector difference remains nonzero and fixed at this fixed (d) and source amplitude.
+- Outer-boundary traction L2 residuals are approximately 4.0e-6 to 1.0e-5.
+- Core-boundary traction residuals remain substantially larger (roughly 2.1e-4 to 1.57e-3 across the two reconstructed cases); they remain a validation blocker.
+- The interaction matrix remains symmetric to assembled precision and positive in the reported minimum-eigenvalue diagnostic; its condition number is approximately 366–656.
+- Refining from (h/a=1) to (h/a=0.75) does not materially reduce the relative stress or bulk-energy discrepancy.
+
+**Interpretation:** this sweep does not show dipole-to-edge convergence as (a\to0) at fixed separation (d=0.48). The relative stress difference stays near 1 (about 99–101%), and the relative bulk-energy difference stays near 0.667–0.724. The trend is not toward zero in the tested range. This is a negative result for the *unrenormalized, bounded perforated-domain C0-IPDG observables used here*, not a contradiction of the 2024 singular-limit theorem: the benchmark energy omits the theorem's core self-energy subtraction/renormalization, and the boundary-value problem and admissible cell data must be checked against the theorem before interpreting the limit.
+
+**Status update:** the moment-matching identity is algebraically established and its tests pass; the finite-core C0-IPDG computation is reproducible and CI-verified; convergence of stress or energy in the singular-core regime is **not established**. Core traction residuals and the distinction between the benchmark's energy and the renormalized variational energy remain open.
