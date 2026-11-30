@@ -196,3 +196,12 @@ entrypoint remains for isolated BFT tests and uncertified experiments; a
 production replica must expose only the certified entrypoint for state-changing
 blocks. The geometry gate is deterministic and local to each verifier, not a
 weighted vote.
+
+
+The secure BFT configuration now sets
+`BFTConfig.require_geometry_certificate=True` by default. In that mode the
+ordinary `add_prepare` path refuses PREPARE votes; only
+`add_prepare_certified` can admit one after the block-hash and geometry-root
+checks. Legacy quorum-only tests/experiments must opt out explicitly with
+`require_geometry_certificate=False`. Production deployments must not expose
+that opt-out configuration.
