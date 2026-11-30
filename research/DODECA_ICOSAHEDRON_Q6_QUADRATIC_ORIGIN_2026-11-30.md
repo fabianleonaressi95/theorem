@@ -1105,5 +1105,5 @@ Implementation:
 - `tests/test_dodeca_icosa_q6_dodecahedral_rp2_local_system.py`
 - updated `.github/workflows/dodeca-icosa-q6-partition.yml`
 
-The new audit is pending CI verification at the time of this dossier edit.
+CI passed on run [46506837334](https://github.com/fabianleonaressi95/theorem/actions/runs/46506837334): the standalone dodecahedral RP2 audit and all 31 partition/two-sheet unit tests completed successfully.
 It does not derive \(\Delta^2 f=1/120\), which remains **OPEN**.
