@@ -70,3 +70,64 @@ def radial_interpolant_matrix(t: float = PSI_SG):
         dtype=float,
     )
     return matrix, {f"c{k}": float(value) for k, value in enumerate(coefficients)}
+
+
+def audit_q6_64_vertex_extension(t: float = PSI_SG):
+    """Audit the exact radial obstruction and the full signed-A5 square action."""
+    from audits.dodeca_icosa_q6_count_bridge import (
+        icosahedral_signed_axis_group,
+        q6_square_faces,
+    )
+    from audits.dodeca_icosa_q6_a5_vertex_lift import a5_equivariant_q6_codes
+
+    edge, nonedge, antipode = reynolds_pair_squared_distances(t)
+    gap = antipode - 3.0 * edge
+    matrix, coefficients = radial_interpolant_matrix(t)
+    centering = np.eye(64) - np.ones((64, 64)) / 64.0
+    gram = -0.5 * centering @ matrix @ centering
+    gram = 0.5 * (gram + gram.T)
+    min_eigenvalue = float(np.linalg.eigvalsh(gram).min())
+
+    squares = q6_square_faces()
+    group = tuple(sorted(icosahedral_signed_axis_group()))
+    images = set()
+    preserves = True
+    for varying, fixed in squares:
+        for permutation, signs in group:
+            image_varying = frozenset(permutation[axis] for axis in varying)
+            image_fixed = tuple(sorted(
+                (permutation[axis],
+                 bit if signs[axis] == 1 else 1 - bit)
+                for axis, bit in fixed
+            ))
+            image = (image_varying, image_fixed)
+            images.add(image)
+            preserves = preserves and image in squares
+
+    codes = tuple(a5_equivariant_q6_codes())
+    hamming_two_edges = sum(
+        1 for i, j in combinations(range(12), 2)
+        if hamming(codes[i], codes[j]) == 2
+    )
+    return {
+        "q6_vertex_count": 64,
+        "signed_a5_order": len(group),
+        "radial_extension_impossible": bool(gap > 0.0),
+        "radial_extension_obstruction_gap": float(gap),
+        "radial_squared_distances_h2_h4_h6": (float(edge), float(nonedge), float(antipode)),
+        "radial_interpolant_coefficients": coefficients,
+        "64x64_interpolant_shape": tuple(matrix.shape),
+        "64x64_centered_gram_min_eigenvalue": min_eigenvalue,
+        "64x64_interpolant_is_not_squared_euclidean": bool(min_eigenvalue < -1e-6),
+        "q6_square_count": len(squares),
+        "q6_square_boundary_edge_count": 4 * len(squares),
+        "signed_a5_images_of_q6_squares": len(images),
+        "signed_a5_preserves_all_240_squares": bool(preserves and images == squares),
+        "icosahedral_hamming_two_edge_count": hamming_two_edges,
+        "checks": {
+            "radial_inequality_violated": bool(gap > 0.0),
+            "interpolant_gram_indefinite": bool(min_eigenvalue < -1e-6),
+            "all_square_cells_preserved_by_signed_a5": bool(preserves and images == squares),
+            "icosahedral_edge_graph_has_30_hamming_two_pairs": hamming_two_edges == 30,
+        },
+    }
