@@ -302,6 +302,17 @@ def run_audit(numerical_rank_tol=1e-8):
     i0=_intertwiner_dim(L0q,L0h,Q0,H0,numerical_rank_tol)
     i1=_intertwiner_dim(L1q,L1h,Q1,H1,numerical_rank_tol)
     i2=_intertwiner_dim(L2q,L2h,Q2,H2,numerical_rank_tol)
+    # Exact finite-field certificates for the relevant integer boundary ranks.
+    prime=1000003
+    B1=_signed_permutation_orbit_basis(Q1)
+    B2=_signed_permutation_orbit_basis(Q2)
+    B3=_signed_permutation_orbit_basis(P3)
+    mod_r1=_modular_rank(q1,prime)
+    mod_r2=_modular_rank(q2,prime)
+    mod_r3=_modular_rank(q3,prime)
+    mod_r1_inv=_modular_rank(q1@B1,prime)
+    mod_r2_inv=_modular_rank(q2@B2,prime)
+    mod_r3_inv=_modular_rank(q3@B3,prime)
     return ChainHomologyAuditResult(
         _betti(h1,h2),_betti(q1,q2),float(err_bh),float(err_bq),
         float(err_o_h),float(err_o_q),float(err_c_h),float(err_c_q),
