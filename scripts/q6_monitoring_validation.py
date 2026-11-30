@@ -327,7 +327,7 @@ def compare_hodge_gk_koopman(scores: Mapping[str, np.ndarray],
     return {"channels": results, "alert_delta_vs_hodge": deltas}
 
 
-def _trend_fraction(times, values):
+def _linear_drift_score(times, values):
     """Fraction of increments aligned with the fitted trend direction.
 
     A deterministic monotone ramp has value 1 even when its relative slope
@@ -339,12 +339,16 @@ def _trend_fraction(times, values):
     slope = float(np.polyfit(times, values, 1)[0])
     if slope == 0.0 or not dy.size:
         return 0.0
-    return float(np.mean(np.sign(slope) * dy > 0.0))
+    directional_fraction = float(np.mean(np.sign(slope) * dy > 0.0))
+    increment_cv = float(np.std(dy) / (abs(float(np.mean(dy))) + 1e-12))
+    # A constant-slope ramp scores near 1; decaying increments in a
+    # saturating cumulative curve, or noise-dominated increments, score lower.
+    return directional_fraction * float(np.exp(-increment_cv))
 
 
 def plateau_diagnostics(times, eta_cumulative, relative_range_limit=.05,
                         relative_slope_limit=.05, min_points=3,
-                        trend_fraction_limit=.80):
+                        trend_linearity_limit=.80):
     """Return contiguous plateau-screen candidates, never a proof of convergence.
 
     In addition to relative range/slope, reject windows whose increments are
@@ -359,8 +363,8 @@ def plateau_diagnostics(times, eta_cumulative, relative_range_limit=.05,
         raise ValueError("relative limits must be in (0,1)")
     if not isinstance(min_points, (int, np.integer)) or min_points < 2:
         raise ValueError("min_points must be an integer >= 2")
-    if not np.isfinite(trend_fraction_limit) or not 0.5 < trend_fraction_limit <= 1:
-        raise ValueError("trend_fraction_limit must be finite and in (0.5,1]")
+    if not np.isfinite(trend_linearity_limit) or not 0.5 < trend_linearity_limit <= 1:
+        raise ValueError("trend_linearity_limit must be finite and in (0.5,1]")
     out = []
     for i in range(len(t) - min_points + 1):
         for j in range(i + min_points, len(t) + 1):
@@ -369,12 +373,12 @@ def plateau_diagnostics(times, eta_cumulative, relative_range_limit=.05,
             rr = float(np.ptp(yy) / scale)
             slope = float(np.polyfit(tt, yy, 1)[0])
             rs = abs(slope) * float(tt[-1] - tt[0]) / scale
-            tf = _trend_fraction(tt, yy)
+            tf = _linear_drift_score(tt, yy)
             if (rr <= relative_range_limit and rs <= relative_slope_limit
-                    and tf < trend_fraction_limit):
+                    and tf < trend_linearity_limit):
                 out.append({"start": i, "end_exclusive": j,
                             "relative_range": rr, "relative_slope": rs,
-                            "trend_fraction": tf,
+                            "linear_drift_score": tf,
                             "median": float(np.median(yy))})
     return out
 
@@ -506,7 +510,7 @@ def moving_block_bootstrap_mean(values, block_length, n_boot=1000, seed=0):
 
 
 def _chunk_stability(times, values, relative_range_limit, relative_slope_limit,
-                     min_points, trend_fraction_limit=.80):
+                     min_points, trend_linearity_limit=.80):
     """Longest run of consecutive stable length-``min_points`` windows.
 
     Windows slide with stride 1, so persistence does not depend on an
@@ -524,10 +528,10 @@ def _chunk_stability(times, values, relative_range_limit, relative_slope_limit,
         rr = float(np.ptp(yy) / scale)
         slope = float(np.polyfit(tt, yy, 1)[0])
         rs = abs(slope) * float(tt[-1] - tt[0]) / scale
-        tf = _trend_fraction(tt, yy)
+        tf = _linear_drift_score(tt, yy)
         stable[start] = (rr <= relative_range_limit and
                          rs <= relative_slope_limit and
-                         tf < trend_fraction_limit)
+                         tf < trend_linearity_limit)
     for flag in stable:
         run = run + 1 if flag else 0
         best = max(best, run)
@@ -538,7 +542,7 @@ def plateau_window_report(times, eta_cumulative, relative_range_limit=.05,
                           relative_slope_limit=.05, min_points=3,
                           block_lengths=(4, 8, 16), n_boot=500, seed=0,
                           ci_relative_limit=.20, persistence_windows=3,
-                          trend_fraction_limit=.80):
+                          trend_linearity_limit=.80):
     """Screen plateau candidates with bootstrap CI, persistence, robustness.
 
     A candidate window is accepted only if (a) at least
@@ -561,8 +565,8 @@ def plateau_window_report(times, eta_cumulative, relative_range_limit=.05,
         raise ValueError("persistence_windows must be a positive integer")
     if not np.isfinite(ci_relative_limit) or ci_relative_limit <= 0:
         raise ValueError("ci_relative_limit must be finite and positive")
-    if not np.isfinite(trend_fraction_limit) or not 0.5 < trend_fraction_limit <= 1:
-        raise ValueError("trend_fraction_limit must be finite and in (0.5,1]")
+    if not np.isfinite(trend_linearity_limit) or not 0.5 < trend_linearity_limit <= 1:
+        raise ValueError("trend_linearity_limit must be finite and in (0.5,1]")
     if not isinstance(n_boot, (int, np.integer)) or n_boot < 100:
         raise ValueError("n_boot must be an integer >= 100")
     if not block_lengths or any(
@@ -571,7 +575,7 @@ def plateau_window_report(times, eta_cumulative, relative_range_limit=.05,
         raise ValueError("block_lengths must be positive integers")
     candidates = plateau_diagnostics(t, y, relative_range_limit,
                                      relative_slope_limit, min_points,
-                                     trend_fraction_limit)
+                                     trend_linearity_limit)
     # Keep only inclusion-maximal candidates: a window strictly contained in
     # a larger stable window carries no additional plateau information and
     # would multiply the bootstrap cost by O(n^2).
@@ -598,7 +602,7 @@ def plateau_window_report(times, eta_cumulative, relative_range_limit=.05,
         ci_widths = [(b["ci_high"] - b["ci_low"]) / center for b in boots]
         persistence = _chunk_stability(tt, seg, relative_range_limit,
                                        relative_slope_limit, min_points,
-                                       trend_fraction_limit)
+                                       trend_linearity_limit)
         accepted = (bool(boots) and persistence >= persistence_windows and
                     all(w <= ci_relative_limit for w in ci_widths))
         rows.append({"start": i, "end_exclusive": j,
@@ -606,7 +610,7 @@ def plateau_window_report(times, eta_cumulative, relative_range_limit=.05,
                      "median_eta": float(np.median(seg)),
                      "relative_range": cand["relative_range"],
                      "relative_slope": cand["relative_slope"],
-                     "trend_fraction": cand["trend_fraction"],
+                     "linear_drift_score": cand["linear_drift_score"],
                      "persistence_chunks": int(persistence),
                      "usable_block_lengths": usable,
                      "bootstrap": boots,
@@ -621,4 +625,4 @@ def plateau_window_report(times, eta_cumulative, relative_range_limit=.05,
                            "block_lengths": [int(b) for b in block_lengths],
                            "ci_relative_limit": ci_relative_limit,
                            "persistence_windows": persistence_windows,
-                           "trend_fraction_limit": trend_fraction_limit}}
+                           "trend_linearity_limit": trend_linearity_limit}}
