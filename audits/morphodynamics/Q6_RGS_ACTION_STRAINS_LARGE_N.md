@@ -36,10 +36,13 @@ q_{ea}=rac{C_e^T E_a C_e}{C_e^T C_e}.
 ]
 Thus the ten principal strain generators are the eigenmodes of this
 finite-seed Hessian. The implementation canonicalizes each eigenvector sign.
-The Hessian is positive definite for the current seed (rank ten), subject to
-the repository test.
+The Hessian is positive definite for the current seed (rank ten). Its
+ascending eigenvalues are approximately 4.090726, 4.291440 (double), 4.903022,
+9.692206, 13.541513 (double), 37.572379, 38.404812, and 61.670948. We select
+indices 0 and 3 for the cycle to avoid choosing a basis vector from the repeated
+eigenvalue at indices 1 and 2.
 
-The closed Berry probe is then built from the first two Hessian modes:
+The closed Berry probe is then built from the first and fourth Hessian modes:
 (S(	heta)=epsilon(cos	heta,S_0+sin	heta,S_1)). Edge lengths are
 recomputed from (e^{S(	heta)}C_e), conductances are
 (ell_{mathrm{rms}}/ell_e(	heta)), and the weighted Q6 Laplacian supplies
