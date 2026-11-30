@@ -280,10 +280,10 @@ def run_audit():
                        for i in range(len(w_a5_vector))]
     # Build the matching A5 action on the polar-dual dodecahedron and
     # Reynolds-average the entire face map, not only its image cycle.
-    D1q = [[F(D1f[i, j]) for j in range(D1f.shape[1])]
-           for i in range(D1f.shape[0])]
-    B0q = [[F(B0f[i, j]) for j in range(B0f.shape[1])]
-           for i in range(B0f.shape[0])]
+    D1q = [[F(D1[i, j]) for j in range(D1.shape[1])]
+           for i in range(D1.shape[0])]
+    B0q = [[F(B0[i, j]) for j in range(B0.shape[1])]
+           for i in range(B0.shape[0])]
     q_a5_vector = [row[0] for row in matmul(B3, [[v] for v in w_a5_vector])]
     w_a5_invariance = max_abs([
         [v - w_a5_vector[i] for i, v in enumerate(
