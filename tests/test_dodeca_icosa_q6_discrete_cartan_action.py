@@ -1,0 +1,72 @@
+import unittest
+import numpy as np
+
+from audits.dodeca_icosa_q6_discrete_cartan_action import (
+    discrete_cartan_action, coframe_gradient, connection_directional_derivative,
+)
+
+
+class TestDiscreteCartanAction(unittest.TestCase):
+    def setUp(self):
+        self.face = (0, 1, 2, 3)
+        self.faces = [self.face]
+        self.e = {
+            (0, 1): np.array([1.0, 0.1, 0.0]),
+            (1, 2): np.array([0.0, 1.0, 0.2]),
+            (2, 3): np.array([-1.0, -0.1, 0.1]),
+            (3, 0): np.array([0.0, -1.0, -0.1]),
+        }
+        self.u = {
+            (0, 1): np.eye(3), (1, 2): np.eye(3),
+            (2, 3): np.eye(3), (3, 0): np.eye(3),
+        }
+        for (a, b), value in list(self.e.items()):
+            self.e[(b, a)] = -value.copy()
+            self.u[(b, a)] = self.u[(a, b)].T
+        self.e0 = {key: value.copy() for key, value in self.e.items()}
+
+    def test_action_and_exact_coframe_gradient(self):
+        result = discrete_cartan_action(self.faces, self.e, self.e0, self.u)
+        self.assertGreaterEqual(result["total"], -1e-12)
+        gradient = coframe_gradient(self.faces, self.e, self.e0, self.u)
+        key = (0, 1)
+        direction = np.array([0.2, -0.3, 0.4])
+        eps = 1e-6
+        plus = dict(self.e)
+        minus = dict(self.e)
+        plus[key] = self.e[key] + eps * direction
+        minus[key] = self.e[key] - eps * direction
+        fd = (
+            discrete_cartan_action(self.faces, plus, self.e0, self.u)["total"]
+            - discrete_cartan_action(self.faces, minus, self.e0, self.u)["total"]
+        ) / (2 * eps)
+        self.assertAlmostEqual(fd, float(np.dot(gradient[key], direction)), places=6)
+
+    def test_local_orthogonal_gauge_covariance(self):
+        gauges = {
+            0: np.array([[0., -1., 0.], [1., 0., 0.], [0., 0., 1.]]),
+            1: np.diag([-1., 1., 1.]),
+            2: np.eye(3),
+            3: np.array([[1., 0., 0.], [0., 0., -1.], [0., 1., 0.]]),
+        }
+        eg, e0g, ug = {}, {}, {}
+        for (a, b), value in self.e.items():
+            eg[(a, b)] = gauges[a] @ value
+            e0g[(a, b)] = gauges[a] @ self.e0[(a, b)]
+            ug[(a, b)] = gauges[b] @ self.u[(a, b)] @ gauges[a].T
+        base = discrete_cartan_action(self.faces, self.e, self.e0, self.u)
+        transformed = discrete_cartan_action(self.faces, eg, e0g, ug)
+        self.assertAlmostEqual(base["total"], transformed["total"], places=12)
+        self.assertAlmostEqual(base["torsion"], transformed["torsion"], places=12)
+        self.assertAlmostEqual(base["curvature"], transformed["curvature"], places=12)
+
+    def test_connection_directional_variation_is_finite(self):
+        generator = np.array([[0., -1., 0.], [1., 0., 0.], [0., 0., 0.]])
+        derivative = connection_directional_derivative(
+            self.faces, self.e, self.e0, self.u, (0, 1), generator
+        )
+        self.assertTrue(np.isfinite(derivative))
+
+
+if __name__ == "__main__":
+    unittest.main()
