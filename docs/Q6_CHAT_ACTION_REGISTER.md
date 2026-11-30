@@ -56,11 +56,11 @@ This register prevents earlier user instructions from disappearing when work mov
 | #629 | GK physical protocol, six symmetric stress channels and cross-correlations, causal memory, plateau/uncertainty, Einstein–Helfand/NEMD, GK-01..GK-12 | Specification; implementation and physical validation remain separate |
 | #630 | Hodge/GK/Koopman dynamic monitoring, no isotropic averaging, unseen holdout, anomaly ≠ attribution ≠ proof | Specification; implementation now added as research scaffold |
 | #631 | De Aquino response hypothesis, pentagonal Gram feature, Q6/Hodge, GK-style memory and EDMD/Koopman | Existing PR; extend and test, do not duplicate |
-| #619–#620 | Anisotropic 3+3 log-scale, Cartan torsion distinct from B2, stochastic metallic/supergolden ensemble | Preserve anisotropy; do not isotropically average or conflate Cartan torsion with homological boundary |
-| #431 | Walsh filtration audit: resolve Pi_AT discrepancy; previously reported commutator norms at levels j=2..5 as 0, 2.828427, 4, 0, 0; reported all-zero result was inconsistent | **Do not merge until independently recomputed and corrected** |
-| #398–#400 | Geometric raccordo work accepted to proceed in parallel with #431 | Recover exact branches/files before changing; do not claim completed from summary |
-| #401 | Dynamic Jitterbug: 51 internal vertices/64 cells, cellwise deformation, compatibility on 240 edges, rank/continuation along trajectory | Open implementation/verification task |
-| #585 | Discrete Cartan/SE(3): exact link inversion, nonabelian Bianchi on 3-cubes, affine-link convention, polariton hopping/Wilson-loop, Noether/Q-ball coupling | Pending items include covariant derivative, Bianchi verification, refinement limit, Lorentzian 4D lift and RGS/PSU dynamics |
+| #619–#620 | Anisotropic 3+3 log-scale, Cartan torsion distinct from B2, stochastic metallic/supergolden ensemble | **Both merged**; preserve anisotropy; do not isotropically average or conflate Cartan torsion with homological boundary |
+| #431 / #435 | The original review concern was resolved by #435: `Pi_AT` is the bit-flip of the last three coordinates, so it commutes with every prefix conditional expectation; the nonzero (2.828427, 4.0) values belong to the separate synthetic coordinate-swap control | **#435 merged**; do not reopen the obsolete swap hypothesis as a property of stored `Pi_AT` |
+| #398–#400 | Prior-chat identifiers for geometric raccordo work accepted to proceed in parallel with #431; these numbers are not GitHub PRs (GitHub PR lookup returned 404) | **Recovery task**: map the original chat decisions to actual files/commits before implementation; no content invented |
+| #401 / #411 | Dynamic Jitterbug task: 51 internal vertices/64 cells, cellwise deformation, compatibility on 240 edges, rank/continuation along trajectory. Related eight-coil inductive coupling implementation exists in #411 | **#411 merged**, but it is not evidence that the separate 51-vertex/64-cell deformation and rank-continuation task is complete |
+| #585 | Discrete Cartan/SE(3), ten-family bridge, spacetime tetrads, Tesla fields, QHD, Maxwell and quaternionic transport | **Merged**; follow-up audit still needed for discrete covariant derivative, nonabelian Bianchi on 3-cubes, refinement limit, Lorentzian 4D lift and RGS/PSU dynamics |
 | #213–#214 | Möbius–Q6 and SU(2) transport; 2I–Q6–Clifford distinction | Pin lift/intertwiner and cocycle verification remain separate open work |
 
 ## 4. Explicit non-goals
@@ -71,3 +71,12 @@ This register prevents earlier user instructions from disappearing when work mov
 - De Aquino's formula is treated as a sourced theoretical proposal, not an established physical law.
 - No anomaly score changes transaction, block, signature, geometry or consensus validity.
 - A clean statistical profile cannot override deterministic rejection; a dynamic anomaly cannot by itself prove a cryptographic violation.
+
+
+## 6. Verified GitHub status refresh (30 November 2026)
+
+- PR #631 is **merged**; merge commit `79c1a8dddeacd67e4ddb9cee2d5df2b4b5084991`. Its latest head `bf4783fedacc0a729108a179766218be3623e33e` passed GitHub Actions run `46443329877`: **23 tests passed in 0.41 s**.
+- The preceding Actions run `46443217502` exposed the default-pseudoinverse Hodge residual; the merged branch uses explicit-rank SVD projectors and the subsequent run passed.
+- PR #435 (Pi_AT decode correction), #411 (eight-coil Jitterbug coupling), #585 (Anti-Twin spacetime bridge), #619 and #620 are all **merged**.
+- PR #629 remains a research specification, not a physical GK implementation. The #631 ledger-memory feature is explicitly not a viscosity estimator.
+- The #398–#401 labels were not resolvable as GitHub PR numbers; they are retained as recovered conversation work items and must be mapped to actual repository artifacts before claiming completion.
