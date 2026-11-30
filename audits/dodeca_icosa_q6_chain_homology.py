@@ -35,6 +35,8 @@ class ChainHomologyAuditResult:
     rank_d3_q6: int
     c3_inv_image_d3_dim: int
     err_d2d3_q6: float
+    err_order3_q6_3: float
+    err_boundary_comm_q6_3: float
 
 
 def _rotation120(v):
@@ -252,6 +254,8 @@ def run_audit(numerical_rank_tol=1e-8):
          for base in [sum(((mask>>k)&1)<<b for k,b in enumerate([x for x in range(6) if x not in (i,j)]))]], Q0)
     err_bh=np.max(np.abs(h1@h2)); err_bq=np.max(np.abs(q1@q2))
     err_d2d3=float(np.max(np.abs(q2@q3)))
+    err_o3_3=float(np.max(np.abs((P3@P3@P3).toarray()-np.eye(P3.shape[0]))))
+    err_comm_3=float(np.max(np.abs(Q2@q3-q3@P3)))
     rank_d3=int(np.linalg.matrix_rank(q3, tol=numerical_rank_tol))
     Pi3=sparse.eye(P3.shape[0], format='csr') + P3 + P3@P3
     inv_d3_dim=int(np.linalg.matrix_rank(q3@Pi3.toarray()/3.0, tol=numerical_rank_tol))
@@ -300,7 +304,7 @@ def run_audit(numerical_rank_tol=1e-8):
         float(np.max(np.abs(Q2@vlift-vlift))),numerical_rank_tol,
         i0[0]+i1[0]+i2[0],{0:i0[1],1:i1[1],2:i2[1]},
         rel(L0q,Phi0,L0h),rel(L1q,Phi1,L1h),rel(L2q,Phi2,L2h),
-        rank_d3,inv_d3_dim,err_d2d3)
+        rank_d3,inv_d3_dim,err_d2d3,err_o3_3,err_comm_3)
 
 
 if __name__ == "__main__":
