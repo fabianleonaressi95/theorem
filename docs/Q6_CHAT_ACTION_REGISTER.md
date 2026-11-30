@@ -80,3 +80,8 @@ This register prevents earlier user instructions from disappearing when work mov
 - PR #435 (Pi_AT decode correction), #411 (eight-coil Jitterbug coupling), #585 (Anti-Twin spacetime bridge), #619 and #620 are all **merged**.
 - PR #629 remains a research specification, not a physical GK implementation. The #631 ledger-memory feature is explicitly not a viscosity estimator.
 - The #398–#401 labels were not resolvable as GitHub PR numbers; they are retained as recovered conversation work items and must be mapped to actual repository artifacts before claiming completion.
+
+
+## 7. GitHub follow-up tracker
+
+Open issue [#632 — Recovered actions: Q6 geometric raccordo, Jitterbug deformation and spacetime bridge follow-ups](https://github.com/fabianleonaressi95/theorem/issues/632) now tracks the unresolved work from prior conversations. It explicitly separates completed PRs (#435, #411, #585, #619, #620, #631) from unfinished reconstruction/implementation tasks (#398–#401 conversation work items, #585 follow-up mathematics, #628 logical representatives, #214 Clifford/Pin lift, and physical GK implementation under #629).
