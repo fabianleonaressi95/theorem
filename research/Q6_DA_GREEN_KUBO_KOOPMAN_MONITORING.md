@@ -17,12 +17,16 @@ Only item 3 establishes a protocol violation. A statistical alert never changes 
 
 ## 2. De Aquino feature: explicit hypothesis, not established physics
 
-The proposed response used in the historical De Aquino formulation is
+The proposed response in De Aquino's formulation is
 
 \[
-F_{\rm DA}(\xi)=3-2\sqrt{1+\xi^2},\qquad
-\xi_{\rm DA}=\frac{\Delta p}{m_i c}.
+\chi=\frac{m_g}{m_{i0}}=
+1-2\left[\sqrt{1+\left(\frac{\Delta p}{m_{i0}c}\right)^2}-1\right]
+=3-2\sqrt{1+\xi_{\rm DA}^2},\qquad
+\xi_{\rm DA}=\frac{\Delta p}{m_{i0}c}.
 \]
+
+Here \(m_{i0}\) is the rest inertial mass in the source formulation. This is De Aquino's theoretical proposal, not an established gravitational law.
 
 Its algebraic zero is at \(|\xi|=\sqrt5/2\). This is a property of the proposed expression, not an experimentally established threshold or a blockchain attack threshold.
 
@@ -32,7 +36,7 @@ For Q6/pentagonal experiments, supply an independently audited positive-semidefi
 \xi_{5,t}=\sqrt{q_t^TG_5q_t},\qquad F_{5,t}=F_{\rm DA}(\xi_{5,t}).
 \]
 
-Do not identify xi_5 with Delta-p/(m_i c) until the embedding, units, normalization and measurement map are derived and independently validated. The code accepts G5 and q explicitly; it does not invent the pentagonal embedding or infer it from 192 transaction flows. Stochastic model noise is denoted epsilon_t, not xi_t.
+Do not identify xi_5 with Delta-p/(m_i0 c) until the embedding, units, normalization and measurement map are derived and independently validated. The code accepts G5 and q explicitly; it does not invent the pentagonal embedding or infer it from 192 transaction flows. Stochastic model noise is denoted epsilon_t, not xi_t.
 
 The key test is incremental predictive value: compare held-out models with and without (xi_5,F_5,Delta F_5,dot xi_5), controlling for base Q6 features. If the De Aquino-derived block does not improve calibrated prediction/detection, its added value is unsupported.
 
