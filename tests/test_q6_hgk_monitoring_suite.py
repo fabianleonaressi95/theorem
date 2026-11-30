@@ -56,23 +56,29 @@ def test_Q6_05_boundary_closes_exactly():
 
 
 def test_Q6_06_boundary_ranks():
+    # exact rational certificate is the ground truth; matrix_rank is only
+    # a floating-point cross-check and cannot prove exact rank
+    report = build_report()
+    assert report["boundary_ranks_B1_B2_B3"] == {1: 63, 2: 129, 3: 111}
     b1, b2 = _b1_b2()
     assert np.linalg.matrix_rank(b1) == 63
     assert np.linalg.matrix_rank(b2) == 129
 
 
 def test_Q6_07_betti_of_two_skeleton():
-    # monitoring complex is the 2-skeleton: no 3-cells fill the faces
-    b1, b2 = _b1_b2()
-    r1 = np.linalg.matrix_rank(b1)
-    r2 = np.linalg.matrix_rank(b2)
-    beta0 = 64 - r1
-    beta1 = 192 - r1 - r2
-    beta2 = 240 - r2
-    assert (beta0, beta1, beta2) == (1, 0, 111)
-    # cross-check against the audited cubical report
+    # monitoring complex is the 2-skeleton: no 3-cells fill the faces.
+    # Betti numbers are derived from the EXACT ranks certificate, not
+    # from floating-point matrix_rank.
     report = build_report()
-    assert report["boundary_ranks_B1_B2_B3"] == {1: 63, 2: 129, 3: 111}
+    ranks = report["boundary_ranks_B1_B2_B3"]
+    beta0 = 64 - ranks[1]
+    beta1 = 192 - ranks[1] - ranks[2]
+    beta2 = 240 - ranks[2]
+    assert (beta0, beta1, beta2) == (1, 0, 111)
+    # floating-point cross-check (numerical only, not a proof)
+    b1, b2 = _b1_b2()
+    assert np.linalg.matrix_rank(b1) == ranks[1]
+    assert np.linalg.matrix_rank(b2) == ranks[2]
 
 
 def test_Q6_08_hodge_energy_nonnegative_and_operator_symmetric():
@@ -368,3 +374,90 @@ def test_MON_10_outputs_carry_no_validity_verdict():
     for row in out["channels"]["hodge"]["events"]:
         assert set(row) <= {"name", "kind", "alert", "detected",
                             "ttd_windows", "ttd_seconds", "lead_windows"}
+
+
+# ---------------- audit regression tests (external review findings) ----------------
+
+def test_AUDIT_event_validation_rejects_bad_inputs():
+    from scripts.q6_monitoring_validation import evaluate_alarm_channel, Event
+    labels = np.array(["stat"] * 6)
+    score = np.zeros(6)
+    with pytest.raises(ValueError):
+        evaluate_alarm_channel(score, 1.0, labels, [Event("e", 0, 5)],
+                               confirmation=1, dt_seconds=-1.0)
+    with pytest.raises(ValueError):
+        evaluate_alarm_channel(score, 1.0, labels, [Event("e", 0, 5)],
+                               confirmation=1, dt_seconds=np.nan)
+    with pytest.raises(ValueError):
+        evaluate_alarm_channel(score, np.nan, labels, [], confirmation=1)
+    with pytest.raises(ValueError):
+        evaluate_alarm_channel(score, 1.0, labels,
+                               [Event("e", 0, 5, reference=99)],
+                               confirmation=1)
+    with pytest.raises(ValueError):
+        evaluate_alarm_channel(score, 1.0, labels,
+                               [Event("dup", 0, 2), Event("dup", 3, 5)],
+                               confirmation=1)
+    with pytest.raises(ValueError):
+        evaluate_alarm_channel(score, 1.0, labels, [], confirmation=1,
+                               merge_gap=-1)
+
+
+def test_AUDIT_merge_gap_counts_inactive_windows():
+    from scripts.q6_monitoring_validation import _episode_count
+    # alarm indices 2 and 4 have exactly one inactive window (index 3)
+    # between them: they merge iff merge_gap >= 1
+    mask = np.zeros(6, dtype=bool); mask[[2, 4]] = True
+    assert _episode_count(mask, merge_gap=0) == 2
+    assert _episode_count(mask, merge_gap=1) == 1
+    # indices 2 and 5 have two inactive windows between: need merge_gap>=2
+    mask2 = np.zeros(7, dtype=bool); mask2[[2, 5]] = True
+    assert _episode_count(mask2, merge_gap=1) == 2
+    assert _episode_count(mask2, merge_gap=2) == 1
+
+
+def test_AUDIT_chunk_stability_is_partition_origin_invariant():
+    from scripts.q6_monitoring_validation import _chunk_stability
+    t = np.arange(30.0)
+    base = np.full(30, 5.0)
+    base[10:13] = 1.0  # unstable patch
+    a = _chunk_stability(t, base, .05, .05, 3)
+    b = _chunk_stability(t[1:], base[1:], .05, .05, 3)
+    # sliding windows: persistence is a run count of stable windows and
+    # must not depend on an arbitrary partition origin
+    assert a == b
+
+
+def test_AUDIT_plateau_report_validates_parameters():
+    t = np.arange(30.0); y = np.ones(30)
+    with pytest.raises(ValueError):
+        plateau_window_report(t, y, min_points=3, block_lengths=(4,),
+                              n_boot=10)
+    with pytest.raises(ValueError):
+        plateau_window_report(t, y, min_points=1, block_lengths=(4,),
+                              n_boot=100)
+    with pytest.raises(ValueError):
+        plateau_window_report(t, y, min_points=3, block_lengths=(4,),
+                              n_boot=100, persistence_windows=0)
+    # block length larger than any segment: reported, not silently accepted
+    report = plateau_window_report(t, y, min_points=3,
+                                   block_lengths=(100,), n_boot=100,
+                                   persistence_windows=3)
+    for row in report["candidates"]:
+        assert row["usable_block_lengths"] == []
+        assert not row["accepted"]
+
+
+def test_AUDIT_load_bins_reject_nonfinite_hyperparameters():
+    from scripts.q6_monitoring_validation import fit_load_binned_normalizers
+    load = np.arange(40.0); sig = {"x": np.arange(40.0)}
+    with pytest.raises(ValueError):
+        fit_load_binned_normalizers(load, sig, shrinkage_kappa=np.nan)
+    with pytest.raises(ValueError):
+        fit_load_binned_normalizers(load, sig, sigma_min=np.nan)
+    with pytest.raises(ValueError):
+        fit_load_binned_normalizers(load, sig, n_bins=2.5)
+    with pytest.raises(ValueError):
+        fit_load_binned_normalizers(load, sig, n_bins=0)
+
+

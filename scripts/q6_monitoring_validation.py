@@ -137,6 +137,13 @@ def sweep_tau_sigma(
     Residual input may be (windows,) or (windows,modes). For the latter,
     weights are either one per mode or one per window/mode. Validation data
     evaluate frozen candidates and never fit centers/scales.
+
+    NOTE: for 2-D residuals, ``tau_res`` pools ALL modes into a single
+    quantile. This assumes modes share a comparable residual scale; if
+    modes have heterogeneous scales, the largest-scale mode dominates
+    tau and suppresses the others. Per-mode calibration is NOT currently
+    implemented — normalize modes before sweeping or interpret results
+    accordingly.
     """
     tr = np.asarray(train_residuals, dtype=float)
     vn = np.asarray(validation_normal_residuals, dtype=float)
@@ -238,6 +245,10 @@ def confirmed_alarm_mask(score, threshold, confirmation=2):
 
 
 def _episode_count(mask, merge_gap=1):
+    """Count alarm episodes; ``merge_gap`` = max consecutive INACTIVE
+    windows tolerated between two alarm samples before they count as
+    separate episodes.  Alarm indices i<j merge iff the number of inactive
+    windows strictly between them (j-i-1) is <= merge_gap."""
     ix = np.flatnonzero(mask)
     return 0 if ix.size == 0 else 1 + int(np.sum(np.diff(ix) > merge_gap + 1))
 
@@ -248,6 +259,13 @@ def evaluate_alarm_channel(score, threshold, labels, events: Iterable[Event],
     lab = np.asarray(labels)
     if lab.shape != x.shape:
         raise ValueError("labels must align with score")
+    if not np.isfinite(threshold) or threshold < 0:
+        raise ValueError("threshold must be finite and nonnegative")
+    if not np.isfinite(dt_seconds) or dt_seconds <= 0:
+        raise ValueError("dt_seconds must be finite and positive")
+    if not isinstance(merge_gap, (int, np.integer)) or merge_gap < 0:
+        raise ValueError("merge_gap must be a nonnegative integer")
+    names = set()
     mask = confirmed_alarm_mask(x, threshold, confirmation)
     normal = np.isin(lab, ["stat", "load", "shift"])
     fpr = {}
@@ -260,8 +278,13 @@ def evaluate_alarm_channel(score, threshold, labels, events: Iterable[Event],
         max(1, int(normal.sum())))
     event_rows = []
     for ev in events:
+        if ev.name in names:
+            raise ValueError(f"duplicate event name: {ev.name}")
+        names.add(ev.name)
         if not (0 <= ev.onset <= ev.end < len(x)):
             raise ValueError(f"invalid event bounds: {ev.name}")
+        if ev.reference is not None and not (0 <= ev.reference < len(x)):
+            raise ValueError(f"invalid event reference: {ev.name}")
         hits = np.flatnonzero(mask[ev.onset:ev.end+1])
         alert = int(ev.onset + hits[0]) if hits.size else None
         event_rows.append({
@@ -359,8 +382,14 @@ def fit_load_binned_normalizers(load_train, signals_train, n_bins=4,
     shrink toward global training stats; empty bins use global fallback.
     """
     load = _finite_1d(load_train, "load_train")
-    if n_bins < 1 or min_bin_count < 1 or shrinkage_kappa < 0:
-        raise ValueError("invalid bin/shrinkage settings")
+    if not isinstance(n_bins, (int, np.integer)) or n_bins < 1:
+        raise ValueError("n_bins must be a positive integer")
+    if not isinstance(min_bin_count, (int, np.integer)) or min_bin_count < 1:
+        raise ValueError("min_bin_count must be a positive integer")
+    if not np.isfinite(sigma_min) or sigma_min <= 0:
+        raise ValueError("sigma_min must be finite and positive")
+    if not np.isfinite(shrinkage_kappa) or shrinkage_kappa < 0:
+        raise ValueError("shrinkage_kappa must be finite and nonnegative")
     if not signals_train:
         raise ValueError("signals_train cannot be empty")
     edges = np.unique(np.quantile(load, np.linspace(0, 1, n_bins + 1)))
@@ -450,18 +479,26 @@ def moving_block_bootstrap_mean(values, block_length, n_boot=1000, seed=0):
 
 def _chunk_stability(times, values, relative_range_limit, relative_slope_limit,
                      min_points):
-    """Count the longest run of adjacent length-min_points stable chunks."""
-    best = run = 0
+    """Longest run of consecutive stable length-``min_points`` windows.
+
+    Windows slide with stride 1, so persistence does not depend on an
+    arbitrary chunk partition origin.
+    """
     n = len(values)
-    for start in range(0, n - min_points + 1, min_points):
+    if n < min_points:
+        return 0
+    best = run = 0
+    stable = np.zeros(n - min_points + 1, dtype=bool)
+    for start in range(n - min_points + 1):
         yy = values[start:start + min_points]
         tt = times[start:start + min_points]
         scale = max(abs(float(np.median(yy))), 1e-12)
         rr = float(np.ptp(yy) / scale)
         slope = float(np.polyfit(tt, yy, 1)[0])
         rs = abs(slope) * float(tt[-1] - tt[0]) / scale
-        stable = rr <= relative_range_limit and rs <= relative_slope_limit
-        run = run + 1 if stable else 0
+        stable[start] = rr <= relative_range_limit and rs <= relative_slope_limit
+    for flag in stable:
+        run = run + 1 if flag else 0
         best = max(best, run)
     return best
 
@@ -483,8 +520,21 @@ def plateau_window_report(times, eta_cumulative, relative_range_limit=.05,
     y = _finite_1d(eta_cumulative, "eta_cumulative")
     if t.shape != y.shape or np.any(np.diff(t) <= 0):
         raise ValueError("times and values must align; times strictly increase")
-    if not block_lengths or any(b < 1 for b in block_lengths):
-        raise ValueError("block_lengths must be positive")
+    if not (0 < relative_range_limit < 1 and 0 < relative_slope_limit < 1):
+        raise ValueError("relative limits must be in (0,1)")
+    if not isinstance(min_points, (int, np.integer)) or min_points < 2:
+        raise ValueError("min_points must be an integer >= 2")
+    if not isinstance(persistence_windows, (int, np.integer)) \
+            or persistence_windows < 1:
+        raise ValueError("persistence_windows must be a positive integer")
+    if not np.isfinite(ci_relative_limit) or ci_relative_limit <= 0:
+        raise ValueError("ci_relative_limit must be finite and positive")
+    if not isinstance(n_boot, (int, np.integer)) or n_boot < 100:
+        raise ValueError("n_boot must be an integer >= 100")
+    if not block_lengths or any(
+            not isinstance(b, (int, np.integer)) or b < 1
+            for b in block_lengths):
+        raise ValueError("block_lengths must be positive integers")
     candidates = plateau_diagnostics(t, y, relative_range_limit,
                                      relative_slope_limit, min_points)
     # Keep only inclusion-maximal candidates: a window strictly contained in
@@ -521,6 +571,7 @@ def plateau_window_report(times, eta_cumulative, relative_range_limit=.05,
                      "relative_range": cand["relative_range"],
                      "relative_slope": cand["relative_slope"],
                      "persistence_chunks": int(persistence),
+                     "usable_block_lengths": usable,
                      "bootstrap": boots,
                      "ci_relative_widths": [float(w) for w in ci_widths],
                      "accepted": bool(accepted)})
