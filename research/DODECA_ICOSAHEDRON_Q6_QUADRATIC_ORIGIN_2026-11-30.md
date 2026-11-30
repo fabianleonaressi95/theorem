@@ -788,3 +788,104 @@ kernel. It still does not derive \(\Delta^2 f=1/120\), which remains OPEN.
 
 CI run [46502985699](https://github.com/fabianleonaressi95/theorem/actions/runs/46502985699)
 completed successfully: the audit script passed and all 21 tests passed.
+
+
+## 3.16 Relative PSU–Anti-Twin cylinder: the inter-sheet bridge class
+
+The full absolute cubical complex has \(H_2(Q_6;\mathbb Q)=0\), so its
+39-dimensional invariant 2-cycle kernel cannot supply a persistent
+absolute charge. The next construction does not delete 3-cells or relabel
+those cycles. It changes the topological question by making the two sheets
+the boundary of an explicit bridge geometry.
+
+Set
+\[
+X=Q_6\times[0,1],\qquad
+A=Q_6\times\{0,1\},\qquad
+(X,A)=\bigl(Q_6\times[0,1],Q_6\times\partial[0,1]\bigr).
+\]
+The PSU sheet is \(Q_6\times\{0\}\); the Anti-Twin sheet is
+\(Q_6\times\{1\}\). A relative \(k\)-cell is a prism
+\(\sigma^{k-1}\times[0,1]\). Endpoint cells lie in \(A\) and vanish in
+the relative quotient. Therefore
+\[
+C_k(X,A;\mathbb Q)\cong C_{k-1}(Q_6;\mathbb Q),\qquad
+\partial^{\rm rel}_k=\partial^{Q_6}_{k-1}.
+\]
+This is the cellular chain model of the mapping cylinder pair; it is not
+an ad hoc kernel selection.
+
+### Relative chain dimensions and homology
+
+The relative chain dimensions in degrees 1 through 4 are
+\[
+(64,192,240,160),
+\]
+and the \(C_3\)-invariant dimensions are
+\[
+(24,64,80,56).
+\]
+The relative boundary maps are precisely the already audited Q6 maps
+\(\partial_1,\partial_2,\partial_3\), shifted by one degree. Their modular
+ranks over \(\mathbb F_{1000003}\) are
+\[
+(63,129,111)
+\]
+in the full relative complex and
+\[
+(23,41,39)
+\]
+in the \(C_3\)-invariant subcomplex. The lower bounds from nonzero modular
+minors match the chain-complex upper bounds established in §3.15.
+Consequently, over \(\mathbb Q\),
+\[
+\bigl(\dim H_1(X,A),\dim H_2(X,A),\dim H_3(X,A)\bigr)=(1,0,0),
+\]
+and the same Betti tuple holds in the \(C_3\)-invariant subcomplex.
+
+The surviving relative class is a bridge class in degree 1, represented
+by a vertical prism \(\{v\}\times[0,1]\). The boundary of an edge-prism
+identifies the bridge classes at its two endpoint vertices. Since the Q6
+1-skeleton is connected, all 64 vertex bridges represent the same
+rational homology class. Their sum is \(C_3\)-invariant and represents
+64 times that generator; its normalized rational representative is
+\[
+b_{\rm inv}=\frac1{64}\sum_{v\in Q_6^{(0)}}[\,\{v\}\times[0,1]\,].
+\]
+This is the one-dimensional invariant bridge mode. There is no relative
+\(H_2\) mode in this product-cylinder construction.
+
+### Anti-Twin sheet exchange
+
+The sheet exchange is the reflection \(r(t)=1-t\). On oriented prism
+cells it reverses the interval factor:
+\[
+J_{\rm AT}(\sigma\times[0,1])
+=-\sigma\times[0,1],\qquad J_{\rm AT}^2=I.
+\]
+It therefore commutes with the relative boundary maps and acts on the
+surviving \(H_1(X,A)\) by the sign character \(-1\). This gives a precise
+topological realization of an exchange-odd inter-sheet bridge mode. It is
+compatible with the separate internal-sheet bookkeeping
+\(J_{\rm AT}=\tau_1\), \(Q=q_0\tau_3\), \(J_{\rm AT}QJ_{\rm AT}^{-1}=-Q\)
+recorded in the PSU–Anti-Twin gauge dossier; it does not identify the
+geometric chain involution with the internal charge operator.
+
+### Scope and remaining gates
+
+This result is an exact relative-chain construction with finite-field rank
+certificates and chain-complex upper bounds. It establishes one exchange-odd
+relative bridge class, not a 39-dimensional topological sector and not a
+nonzero relative \(H_2\). It does not yet derive a local PSU–Anti-Twin
+matter action, a dynamical bridge field, a Q-ball solution, an axial gauge
+symmetry, or a continuum limit. In particular, it does not derive
+\(\Delta^2 f=1/120\); that law remains OPEN.
+
+The next meaningful extension is no longer the absolute cylinder with
+contractible \(Q_6\), but a *decorated relative pair*: specify an actual
+interface/defect subcomplex \(D\subset Q_6\), or a bridge bundle with a
+nontrivial local system and its holonomy, and then compute
+\(H_\bullet(X,A\cup(D\times[0,1]))\) or the corresponding twisted relative
+complex. The choice of \(D\) or local system must be sourced from the
+existing PSU/Anti-Twin geometry and fixed before inspecting the resulting
+homology; it must not be tuned to manufacture a desired coefficient.
