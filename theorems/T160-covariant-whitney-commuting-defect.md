@@ -73,7 +73,7 @@ This is a numerical derivative audit. It does not replace an analytic formula fo
 
 The supergolden per-triangle RMS ranges from 0.322432071 to 0.466202072. In the regular control, the per-triangle RMS is 0.160350547 to the displayed precision.
 
-The commutator is nonzero in both cases. This demonstrates that the transported nodal and edge Whitney interpolants used in T158 do not satisfy an exact commuting identity on this curved discrete connection. It is not, by itself, evidence of inconsistency under refinement: the scale dependence of this defect must be measured on the nested meshes of T159.
+T162 subsequently measures its scale dependence on the nested T159 meshes and finds approximately first-order RMS decay over refinement factors 1–4; this remains numerical evidence, not an analytic estimate.
 
 ## 4. Interpretation and limits
 
