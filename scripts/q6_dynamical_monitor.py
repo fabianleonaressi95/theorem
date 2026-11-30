@@ -91,7 +91,8 @@ def q6_snapshot(f,b1,b2,face_mask=None,memory_matrix=None):
 def causal_green_kubo(history,dt,max_lag):
     x=np.asarray(history,dtype=float)
     if x.ndim!=2 or x.shape[1]!=6 or x.shape[0]<max_lag+2: raise ValueError("history must be (n,6)")
-    if dt<=0 or max_lag<1: raise ValueError("dt and max_lag must be positive")
+    if not np.all(np.isfinite(x)): raise ValueError("history must be finite")
+    if not np.isfinite(dt) or dt<=0 or not np.isfinite(max_lag) or max_lag<1: raise ValueError("dt and max_lag must be positive and finite")
     x=x-x.mean(axis=0,keepdims=True); cov=[]
     for lag in range(max_lag+1):
         a=x[lag:]; b=x[:len(x)-lag] if lag else x
@@ -100,8 +101,11 @@ def causal_green_kubo(history,dt,max_lag):
 
 
 def robust_location_scale(x,floor=1e-9):
-    x=np.asarray(x,dtype=float); med=np.nanmedian(x,axis=0)
-    mad=1.4826*np.nanmedian(np.abs(x-med),axis=0)
+    x=np.asarray(x,dtype=float)
+    if x.ndim!=2 or not np.all(np.isfinite(x)): raise ValueError("x must be a finite 2-D array")
+    if not np.isfinite(floor) or floor<0: raise ValueError("floor must be finite and nonnegative")
+    med=np.median(x,axis=0)
+    mad=1.4826*np.median(np.abs(x-med),axis=0)
     return med,np.maximum(mad,floor)
 
 
@@ -134,29 +138,41 @@ class EDMDModel:
     input_scale: np.ndarray
 
 
-def fit_edmd(z,inputs=None,ridge=1e-6,tau_quantile=0.99):
+def fit_edmd(z,inputs=None,ridge=1e-6,tau_quantile=0.99,embargo=0):
     z=np.asarray(z,dtype=float)
     if z.ndim!=2 or z.shape[1] not in (500,504) or z.shape[0]<30: raise ValueError("z must have shape (n>=30,500 or 504)")
+    if not np.all(np.isfinite(z)): raise ValueError("z must be finite")
+    if embargo<0 or not float(embargo).is_integer(): raise ValueError("embargo must be a nonnegative integer")
+    embargo=int(embargo)
+    if not np.isfinite(ridge) or ridge<0: raise ValueError("ridge must be finite and nonnegative")
     # Establish the chronological train/held-out boundary before fitting ANY
     # scale. Robust statistics must not see the held-out transitions.
+    # Transitions are indexed t = 0..n-1 mapping psi[t] -> psi[t+1].
+    # Training uses t in [0, cut-embargo); validation uses
+    # t in [cut+embargo, n). `embargo` drops transitions on BOTH sides of
+    # the boundary, implementing a purge gap for feature pipelines with
+    # memory longer than one step.
     n=len(z)-1; cut=max(20,int(.7*n))
-    if n-cut<5: raise ValueError("need at least five held-out transitions")
-    mu,sd=robust_location_scale(z[:cut+1]); x=(z-mu)/sd
+    tr_end=cut-embargo; va_start=cut+embargo
+    if tr_end<5 or n-va_start<5: raise ValueError("need at least five transitions on each side of the split")
+    mu,sd=robust_location_scale(z[:tr_end+1]); x=(z-mu)/sd
     psi=np.vstack([koopman_dictionary(row) for row in x])
     if inputs is None:
         u=np.empty((len(psi)-1,0)); am=np.empty(0); ass=np.empty(0)
     else:
         a=np.asarray(inputs,dtype=float)
+        if a.ndim==1: a=a.reshape(-1,1)
         if a.shape[0]!=len(z)-1: raise ValueError("inputs must align with z[t] -> z[t+1]")
-        am,ass=robust_location_scale(a[:cut]); u=(a-am)/ass
-    xtr=np.hstack([psi[:cut],u[:cut]]); ytr=psi[1:cut+1]
+        if not np.all(np.isfinite(a)): raise ValueError("inputs must be finite")
+        am,ass=robust_location_scale(a[:tr_end]); u=(a-am)/ass
+    xtr=np.hstack([psi[:tr_end],u[:tr_end]]); ytr=psi[1:tr_end+1]
     coef=np.linalg.solve(xtr.T@xtr+ridge*np.eye(xtr.shape[1]),xtr.T@ytr)
     k=coef[:psi.shape[1],:].T
     b=coef[psi.shape[1]:,:].T if u.shape[1] else np.zeros((psi.shape[1],0))
     # Koopman eigenfunctions are left eigenvectors of the fitted state-to-observable map.
-    vals,vecs=np.linalg.eig(k.T); xv,yv=psi[cut:-1],psi[cut+1:]
+    vals,vecs=np.linalg.eig(k.T); xv,yv=psi[va_start:-1],psi[va_start+1:]
     residuals=[]
-    uval=u[cut:]
+    uval=u[va_start:]
     for lam,w in zip(vals,vecs.T):
         forced=(uval@(b.T@w)) if u.shape[1] else 0.0
         residuals.append(np.linalg.norm(yv@w-lam*(xv@w)-forced)/(np.linalg.norm(xv@w)+1e-12))
@@ -185,8 +201,9 @@ def green_kubo_viscosity(stress,dt,max_lag,volume,temperature,kB=1.0):
     if stress is None: raise ValueError("stress observable series is required")
     x=np.asarray(stress,dtype=float)
     if x.ndim!=1 or not np.all(np.isfinite(x)): raise ValueError("stress must be a finite 1-D series")
-    if max_lag<1 or x.size<max_lag+2: raise ValueError("max_lag too large for series")
-    if dt<=0 or volume<=0 or temperature<=0 or kB<=0: raise ValueError("dt, volume, temperature, kB must be positive")
+    if max_lag<1 or not float(max_lag).is_integer() or x.size<int(max_lag)+2: raise ValueError("max_lag must be a positive integer fitting the series")
+    max_lag=int(max_lag)
+    if not all(np.isfinite(v) and v>0 for v in (dt,volume,temperature,kB)): raise ValueError("dt, volume, temperature, kB must be finite and positive")
     x=x-x.mean()
     cov=[]
     for lag in range(max_lag+1):
