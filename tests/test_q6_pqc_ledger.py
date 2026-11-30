@@ -72,6 +72,10 @@ class LedgerTests(unittest.TestCase):
         )
         self.assertEqual(block.geometry_commitment, cert.commitment)
         self.assertEqual(block.header()["geometry_commitment"], cert.commitment)
+        legacy = Q6Ledger().append(
+            0, 1, {"kind": "cartan-certified"}, TestOnlySigner()
+        )
+        self.assertNotEqual(block.block_hash, legacy.block_hash)
         self.assertTrue(ledger.verify(
             test_only_verify, geometry_verifier=lambda root: root == cert.commitment
         ))
