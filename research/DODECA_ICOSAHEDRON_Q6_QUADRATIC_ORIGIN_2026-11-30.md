@@ -465,3 +465,109 @@ the geometric structure that selects a noncanonical map.
 The test module now checks the orbit sizes and stabilizer orders as well
 as the earlier quotient/lift identities. The geometric correspondence
 remains **OPEN** outside the precisely excluded natural action.
+
+## 3.12 The ternary rotation: C3 orbit and spectral bridge
+
+A proper \(120^\circ\) rotation generates \(C_3\subset A_5\). The C3
+restriction is materially different from the full A5 action: the latter has
+different orbit-stabilizer profiles on H3 flags and Q6 antipodal square pairs,
+whereas the C3 actions below are both free.
+
+### Correct Q6 representation
+
+The six Q6 coordinates are identified with the six antipodal axes through
+the twelve icosahedral vertices. A proper icosahedral rotation acts on these
+six chosen representatives by a **signed permutation**: the permutation
+moves axes and a sign reversal complements the corresponding binary
+coordinate. This is the hyperoctahedral action already constructed in
+\`icosahedral_signed_axis_group()\`.
+
+The alternative construction that rotates the six Cartesian vectors
+\(\{\pm e_x,\pm e_y,\pm e_z\}\) and assigns each image to its nearest
+Cartesian vector is not a representation of the icosahedral rotation group:
+those six Cartesian directions are not preserved by a generic icosahedral
+120-degree rotation. Orbit counts obtained from that nearest-axis rule
+therefore cannot be used as a Q6 group-action audit.
+
+### C3 orbit counts
+
+For the order-three element in the H3 proper rotational subgroup, left
+multiplication on the 120 H3 flags is free:
+\[
+120=40\cdot3,\qquad
+\mathcal F_{H_3}\cong 40\,C_3.
+\]
+For an order-three element in the signed icosahedral A5 action on the six
+Q6 axes, the finite permutation audit gives:
+\[
+\begin{array}{c|c|c}
+\text{carrier}&\text{orbit sizes}&\text{fixed elements}\\
+\hline
+240\text{ Q6 square faces}&3^{\times80}&0\\
+120\text{ antipodal square pairs}&3^{\times40}&0\\
+120\text{ H3 flags}&3^{\times40}&0
+\end{array}
+\]
+Thus, for this natural signed action, **there are no fixed Q6 squares**.
+The general congruence \(F_1\equiv0\pmod3\) is true but does not determine
+\(F_1\); the actual signed action audit determines \(F_1=0\).
+
+The two 120-element C3-sets (flags and antipodal pairs) are therefore both
+free C3-sets with forty orbits. A deterministic orbit-by-orbit construction
+produces a C3-equivariant bijection between them. This establishes an
+isomorphism of C3-sets, not a geometric identification: the orbit pairing
+and phase choice are bookkeeping choices and do not preserve dodecahedral /
+Q6 incidence by construction. In particular, it does not contradict the
+A5 orbit-stabilizer obstruction in Sections 3.9–3.11.
+
+### Spectral projectors and flag Laplacian
+
+Let \(P\) be the permutation operator for the chosen order-three action and
+\(\omega=e^{2\pi i/3}\). The orthogonal complex projectors are
+\[
+\Pi_0=\frac{I+P+P^2}{3},\quad
+\Pi_1=\frac{I+\bar\omega P+\omega P^2}{3},\quad
+\Pi_2=\frac{I+\omega P+\bar\omega P^2}{3}.
+\]
+The exact finite orbit counts give
+\[
+\begin{array}{c|ccc}
+\text{space}&\dim\operatorname{im}\Pi_0&
+\dim\operatorname{im}\Pi_1&\dim\operatorname{im}\Pi_2\\
+\hline
+\mathbb C^{120}\text{ (flags)}&40&40&40\\
+\mathbb C^{240}\text{ (Q6 squares)}&80&80&80\\
+\mathbb C^{120}\text{ (antipodal pairs)}&40&40&40
+\end{array}
+\]
+On real flag functions, the invariant sector has dimension 40 and the
+combined oscillatory sector has real dimension 80.
+
+The H3 flag Laplacian is built from the three flag-adjacency involutions.
+The C3 action is left multiplication on the H3 group elements, while the
+flag edges are right multiplication by simple reflections. These actions
+commute, so
+\[
+[L_{\rm flag},P]=0,\qquad
+\Pi_rL_{\rm flag}\Pi_s=0\quad(r\ne s).
+\]
+The computed sector spectra have dimensions \(40,40,40\); the invariant
+sector contains the single constant zero mode, while both nontrivial complex
+sectors are strictly positive and hence invertible. This is a genuine
+block decomposition of the flag Laplacian, not a one-dimensional radial
+recurrence and not a derivation of
+\(\Delta^2 f=1/120\).
+
+### Epistemic status
+
+- **EXACT_COMBINATORIAL:** once the finite permutations are fixed, orbit
+  sizes, antipodal-pair descent, C3 projector ranks, and the existence of a
+  C3-set bijection between the two free 120-element carriers follow exactly.
+- **NUMERICALLY_VERIFIED:** the H3 Coxeter matrix realization and the signed
+  icosahedral rotation realization are constructed with floating-point
+  matrices and tolerances; the induced permutation identities and Laplacian
+  commutator are checked computationally.
+- **OPEN:** a canonical geometric, incidence-preserving flag-to-pair map; an
+  intertwiner for the full A5 action; and a derivation of the quadratic
+  coefficient \(1/120\) from a C3-sector operator.
+
