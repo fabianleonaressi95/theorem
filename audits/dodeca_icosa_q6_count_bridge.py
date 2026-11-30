@@ -227,3 +227,85 @@ def flag_count_identifiability_audit():
                   for k in range(3)),
         "conclusion": "flag count fixes atom mass only; curvature needs an observable and update law",
     }
+
+
+def dodecahedral_flag_coxeter_audit(tol=1e-8):
+    """Enumerate the 120 flags as the finite Coxeter group H3=[5,3].
+
+    The three involutions r0,r1,r2 change respectively vertex, edge, face
+    in a flag. Their simple-root Gram matrix has off-diagonal entries
+    -cos(pi/5), -cos(pi/3), and 0. Enumeration is floating-point with
+    tolerance; it is a computational Coxeter realization, not an exact
+    Q(sqrt(5)) certificate.
+    """
+    import numpy as np
+    from collections import deque, Counter
+    gram=np.array([[1.0,-np.cos(np.pi/5),0.0],
+                   [-np.cos(np.pi/5),1.0,-0.5],
+                   [0.0,-0.5,1.0]])
+    roots=np.linalg.cholesky(gram).T
+    reflections=[]
+    for i in range(3):
+        v=roots[:,i]
+        reflections.append(np.eye(3)-2.0*np.outer(v,v))
+    def key(M):
+        return tuple(np.round(M,8).ravel())
+    identity=np.eye(3)
+    matrices={key(identity):identity}
+    frontier=[identity]
+    while frontier:
+        M=frontier.pop()
+        for R in reflections:
+            N=M@R
+            k=key(N)
+            if k not in matrices:
+                matrices[k]=N
+                frontier.append(N)
+    elements=list(matrices.values())
+    index={key(M):i for i,M in enumerate(elements)}
+    generators=[
+        [index[key(M@R)] for M in elements]
+        for R in reflections
+    ]
+    # Cayley graph shortest-path shells from the identity flag.
+    root=index[key(identity)]
+    distances=[None]*len(elements)
+    distances[root]=0
+    queue=deque([root])
+    while queue:
+        u=queue.popleft()
+        for perm in generators:
+            v=perm[u]
+            if distances[v] is None:
+                distances[v]=distances[u]+1
+                queue.append(v)
+    shells=Counter(distances)
+    shell_sequence=tuple(shells[k] for k in range(max(shells)+1))
+    second_shell_difference=tuple(
+        shell_sequence[k+2]-2*shell_sequence[k+1]+shell_sequence[k]
+        for k in range(len(shell_sequence)-2)
+    )
+    # Verify Coxeter orders numerically at the matrix level.
+    def matrix_order(A, order):
+        return np.allclose(np.linalg.matrix_power(A,order),np.eye(3),atol=tol)
+    coxeter_relations={
+        "r0_squared":matrix_order(reflections[0],2),
+        "r1_squared":matrix_order(reflections[1],2),
+        "r2_squared":matrix_order(reflections[2],2),
+        "(r0r1)^5":matrix_order(reflections[0]@reflections[1],5),
+        "(r1r2)^3":matrix_order(reflections[1]@reflections[2],3),
+        "(r0r2)^2":matrix_order(reflections[0]@reflections[2],2),
+    }
+    return {
+        "flag_count":len(elements),
+        "generator_permutation_degrees":tuple(len(set(p)) for p in generators),
+        "generator_involutions":tuple(all(p[p[i]]==i for i in range(len(p))) for p in generators),
+        "coxeter_relations":coxeter_relations,
+        "connected":all(x is not None for x in distances),
+        "diameter":max(distances),
+        "shell_sizes":shell_sequence,
+        "shell_second_differences":second_shell_difference,
+        "constant_shell_curvature_1_over_120":
+            all(x==Fraction(1,120) for x in second_shell_difference),
+        "arithmetic":"FLOATING_POINT_Coxeter_H3_realization",
+    }
