@@ -34,6 +34,12 @@ class TestDodecaIcosaQ6EquivarianceObstruction(unittest.TestCase):
         )
 
     def test_flag_to_antipodal_pair_bijection_is_not_equivariant(self):
+        self.assertEqual(
+            self.result["q6_antipodal_pair_a5_orbits"], (15, 15, 30, 30, 30)
+        )
+        self.assertEqual(
+            self.result["pair_orbit_stabilizer_orders"], (4, 4, 2, 2, 2)
+        )
         self.assertEqual(sum(self.result["q6_antipodal_pair_a5_orbits"]), 120)
         self.assertFalse(
             self.result["flag_to_antipodal_pair_equivariant_bijection_possible"]
