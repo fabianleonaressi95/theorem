@@ -18,6 +18,8 @@ class TestQ6DiscreteCoframeTransport(unittest.TestCase):
         self.assertLess(result["all_240_q6_square_coframe_closures"], 1e-8)
         self.assertLess(result["trivial_connection_square_holonomy_max_residual"], 1e-12)
         self.assertLess(result["antipodal_coframe_covariance_residual"], 1e-8)
+        self.assertLess(result["antipodal_orthogonal_representation_residual"], 1e-8)
+        self.assertLess(result["antipodal_orthogonality_residual"], 1e-8)
         self.assertGreater(result["square_parallelogram_defect_nonzero_count"], 0)
 
 
