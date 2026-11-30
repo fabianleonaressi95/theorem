@@ -58,6 +58,16 @@ class DodecaIcosaQ6CountBridgeTests(unittest.TestCase):
             (Fraction(1,120),)*11
         )
 
+    def test_flag_count_alone_does_not_determine_curvature(self):
+        from audits.dodeca_icosa_q6_count_bridge import flag_count_identifiability_audit
+        result=flag_count_identifiability_audit()
+        self.assertEqual(result["uniform_atom_mass"],Fraction(1,120))
+        self.assertEqual(result["zero_observable_second_differences"],(0,0,0))
+        self.assertEqual(result["unit_curvature_second_differences"],
+                         (Fraction(1,120),)*3)
+        self.assertEqual(result["sevenfold_curvature_second_differences"],
+                         (Fraction(7,120),)*3)
+
 
 if __name__ == "__main__":
     unittest.main()
