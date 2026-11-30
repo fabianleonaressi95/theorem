@@ -54,8 +54,8 @@ class SignedTransaction:
     signature: str
 
     def unsigned(self) -> dict[str, Any]:
-        u, v = q6_edge(self.source, self.target)
-        return {"source": u, "target": v, "payload": dict(self.payload)}
+        q6_edge(self.source, self.target)  # validate adjacency without erasing orientation
+        return {"source": self.source, "target": self.target, "payload": dict(self.payload)}
 
     def signing_bytes(self) -> bytes:
         return canonical_json(self.unsigned())
@@ -108,10 +108,10 @@ class Q6Ledger:
 
     def append(self, source: int, target: int, payload: Mapping[str, Any],
                signer: Signer) -> Block:
-        u, v = q6_edge(source, target)
-        unsigned = {"source": u, "target": v, "payload": dict(payload)}
+        q6_edge(source, target)  # validate adjacency; preserve directed event orientation
+        unsigned = {"source": source, "target": target, "payload": dict(payload)}
         message = canonical_json(unsigned)
-        tx = SignedTransaction(u, v, dict(payload), signer.key_id,
+        tx = SignedTransaction(source, target, dict(payload), signer.key_id,
                                signer.sign(message).hex())
         txid = tx.txid
         previous = self.blocks[-1].block_hash if self.blocks else "0" * 64
