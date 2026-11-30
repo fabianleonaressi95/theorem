@@ -25,6 +25,11 @@ on:
       - "tests/test_q6_pqc_ledger.py"
       - "scripts/q6_bft_consensus.py"
       - "tests/test_q6_bft_consensus.py"
+      - "scripts/q6_face_response.py"
+      - "tests/test_q6_face_response.py"
+      - "scripts/q6_geometry_audit.py"
+      - "tests/test_q6_geometry_audit.py"
+      - "scripts/psu_q6_fuller_multifractal.py"
       - "research/Q6_PRISM_PQC_LEDGER_ARCHITECTURE.md"
       - ".github/workflows/q6-pqc-ledger.yml"
 
