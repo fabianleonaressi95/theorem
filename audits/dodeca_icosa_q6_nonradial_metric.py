@@ -115,14 +115,15 @@ def build_nonradial_q6_embedding(simplex_scale: float = 1.0):
         raise AssertionError("coordinate block assembly dimension mismatch")
 
     # Recover the orthogonal action on the selected six-dimensional block.
-    selected_permutations = a5_vertex_permutations()
+    selected_index = {code: i for i, code in enumerate(selected_codes)}
     pinv = np.linalg.pinv(x12, rcond=1e-12)
     actions = []
-    for group_element, permutation12 in zip(group, selected_permutations):
+    for group_element in group:
         perm, signs = group_element
         qmap = np.asarray([
             act_q6_vertex(code, perm, signs) for code in range(64)
         ], dtype=int)
+        permutation12 = [selected_index[qmap[code]] for code in selected_codes]
         moved12 = x12[np.asarray(permutation12)]
         rho = pinv @ moved12
         if np.max(np.abs(x12 @ rho - moved12)) > 1e-8:
