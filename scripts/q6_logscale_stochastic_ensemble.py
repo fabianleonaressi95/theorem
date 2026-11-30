@@ -121,3 +121,47 @@ def verify_log_product_identity(
     return bool(np.allclose(expected, ensemble.log_scales, atol=atol, rtol=0.0)
                 and np.allclose(np.exp(expected), ensemble.scales,
                                 atol=atol, rtol=1e-12))
+
+
+def _cross_matrix(axis: np.ndarray) -> np.ndarray:
+    x, y, z = np.asarray(axis, dtype=float)
+    return np.array([[0.0, -z, y], [z, 0.0, -x], [-y, x, 0.0]])
+
+
+def connection_from_log_scale(
+    log_scale: float, axis: object, orientation: int = 1, kappa: float = 1.0,
+) -> np.ndarray:
+    """Build the SO(3) Rodrigues link from one generated log-scale.
+
+    The caller supplies the already assigned unit Fuller axis; this routine
+    never randomizes or averages the 3+3 frame assignment.
+    """
+    m = np.asarray(axis, dtype=float)
+    if m.shape != (3,) or not np.all(np.isfinite(m)):
+        raise ValueError("axis must be a finite three-vector")
+    norm = float(np.linalg.norm(m))
+    if not np.isclose(norm, 1.0, atol=1e-12, rtol=0.0):
+        raise ValueError("axis must be unit length")
+    if orientation not in (-1, 1):
+        raise ValueError("orientation must be +1 or -1")
+    if not np.isfinite(log_scale) or not np.isfinite(kappa):
+        raise ValueError("log_scale and kappa must be finite")
+    K = _cross_matrix(m)
+    theta = orientation * kappa * float(log_scale)
+    return np.eye(3) + np.sin(theta) * K + (1.0 - np.cos(theta)) * (K @ K)
+
+
+def coframe_from_log_scale(
+    log_scale: float, parent_scale: float, axis: object, orientation: int = 1,
+) -> np.ndarray:
+    """Reconstruct the oriented coframe vector from a generated log-scale."""
+    m = np.asarray(axis, dtype=float)
+    if m.shape != (3,) or not np.all(np.isfinite(m)):
+        raise ValueError("axis must be a finite three-vector")
+    if not np.isclose(np.linalg.norm(m), 1.0, atol=1e-12, rtol=0.0):
+        raise ValueError("axis must be unit length")
+    if orientation not in (-1, 1):
+        raise ValueError("orientation must be +1 or -1")
+    if not np.isfinite(log_scale) or not np.isfinite(parent_scale) or parent_scale <= 0.0:
+        raise ValueError("log_scale must be finite and parent_scale positive")
+    return orientation * parent_scale * np.exp(log_scale) * m
