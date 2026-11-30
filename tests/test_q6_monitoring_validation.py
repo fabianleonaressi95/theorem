@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 from scripts.q6_monitoring_validation import (
-    Event, moving_block_bootstrap_quantile, robust_scale_reference,
+    Event, moving_block_bootstrap_quantile, calibrate_tau_res_block_bootstrap, robust_scale_reference,
     spectral_pressure, fit_robust_normalizer, apply_robust_normalizer,
     sweep_tau_sigma, koopman_aggregate, confirmed_alarm_mask,
     evaluate_alarm_channel, compare_hodge_gk_koopman, plateau_diagnostics,
@@ -158,3 +158,12 @@ def test_tau_sigma_sweep_accepts_window_by_mode_residuals():
     assert all(r["normal_q99"] >= 0 for r in rows)
     assert all(r["perturbation_activation_fraction"] if "perturbation_activation_fraction" in r else
                r["validation_perturbation_activation_fraction"] >= 0 for r in rows)
+
+
+def test_tau_res_block_bootstrap_calibration_contract():
+    x = np.sin(np.arange(240) / 5.0) + np.random.default_rng(8).normal(0, .05, 240)
+    out = calibrate_tau_res_block_bootstrap(x, .95, block_length=10,
+                                            n_boot=200, seed=3)
+    assert out["quantile"] == .95
+    assert out["block_length"] == 10
+    assert out["ci_low"] <= out["ci_high"]
