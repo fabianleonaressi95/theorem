@@ -387,17 +387,19 @@ action. It is not yet the continuum Einstein--Cartan/Palatini action.
 
 ### 13.1 Independent Euler--Lagrange variations
 
-The coframe variation is explicit. Since
-delta T_f=P_k^T delta e_{v_kv_{k+1}}, the edge equation is
+The coframe variation is explicit, but the reverse orientation is not a
+second independent variable: for a stored canonical edge (u,v),
+e_vu=-U_uv e_uv. If a face traverses the stored orientation, its
+contribution to the canonical-edge gradient is P_{f,k}T_f; if it traverses
+the edge backwards, the contribution is -U_uv^T P_{f,k}T_f. Thus
 \[
 0=\frac{\partial S}{\partial e_{uv}}
 =\kappa_e(e_{uv}-e^0_{uv})
-+\kappa_T\sum_{f\ni(u,v)}P_{f,k}\,T_f,
++\kappa_T\sum_{f\ni e}\sigma_{f,e},
 \]
-where the sum uses each oriented occurrence of the edge in the chosen
-face orientations. This is the exact Euclidean gradient implemented by
-the coframe-gradient routine.
-
+where sigma_{f,e} is the corresponding forward or reverse contribution.
+This is the exact Euclidean gradient implemented by the coframe-gradient
+routine and checked against finite differences in both orientations.
 For the connection, admissible variations are independent Lie-algebra
 variations on each unoriented edge:
 \[
