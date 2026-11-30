@@ -23,6 +23,8 @@ class TestA5PsiMetricLift(unittest.TestCase):
         self.assertEqual(result["reynolds_metric_pair_classes"]["antipodal"]["count"], 6)
         self.assertLess(result["closed_form_residual"], 1e-9)
         self.assertTrue(result["edge_class_matches_q6_hamming_two_graph"])
+        self.assertTrue(result["three_pair_classes_are_exact_a5_orbits"])
+        self.assertEqual(result["a5_pair_orbit_sizes"], {"edge": 30, "other_nonantipodal": 30, "antipodal": 6})
 
 
 if __name__ == "__main__":
