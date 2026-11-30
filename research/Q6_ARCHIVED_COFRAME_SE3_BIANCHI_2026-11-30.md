@@ -51,6 +51,26 @@ Writing \(\widehat\tau_k=\widehat R_k^{-1}\widehat t_k\), equivalently,
 
 This is an exact finite translation-sector consequence of the affine group identity. It is **not** by itself a proof of the continuum Cartan torsion identity \(D_\omega T=R\wedge e\): the face translations are affine closure observables, and a compatible continuum reconstruction/refinement theorem is still absent.
 
+## Numerical result
+
+The archive-backed workflow [46411742711](https://github.com/fabianleonaressi95/theorem/actions/runs/46411742711) completed successfully using the original A13 and RGS NPZ archives. All residuals are below the 1e-10 tolerance.
+
+| Check | Maximum residual |
+|---|---:|
+| Affine face closure vs archived square path sum | 1.31e-14 |
+| 160-cube Bianchi, rotation | 2.09e-14 |
+| 160-cube Bianchi, translation | 2.84e-14 |
+| Explicit translation-sector ordered sum | 3.25e-14 |
+| Face-holonomy gauge covariance, rotation | 2.10e-15 |
+| Face-holonomy gauge covariance, translation | 6.78e-15 |
+| Gauge-transformed cube Bianchi, rotation | 2.33e-14 |
+| Gauge-transformed cube Bianchi, translation | 3.82e-14 |
+| Gauge-transformed translation-sector sum | 3.57e-14 |
+
+The mean and maximum face-closure norms are 1.32234175 and 7.74030019. The machine-readable report is audits/Q6_ARCHIVED_COFRAME_SE3_BIANCHI_2026-11-30.json.
+
+This establishes the finite affine identity for the archived coframe and connection. It does not identify the face closure with a continuum Cartan torsion 2-form, and it does not prove the continuum differential Bianchi identity.
+
 ## Reproduction
 
     python scripts/audit_q6_archived_coframe_se3_bianchi.py
