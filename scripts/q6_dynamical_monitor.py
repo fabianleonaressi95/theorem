@@ -1,0 +1,160 @@
+"""NumPy-only Q6 nonlinear-response and dynamical-monitoring research scaffold."""
+from __future__ import annotations
+import itertools
+from dataclasses import dataclass
+from typing import Optional, Tuple, Dict
+import numpy as np
+
+
+def q6_boundaries() -> Tuple[np.ndarray, np.ndarray]:
+    vertices=list(itertools.product((0,1), repeat=6))
+    edges=[(v,i) for v in vertices if v[i]==0 for i in range(6)]
+    faces=[(v,i,j) for v in vertices for i in range(6) for j in range(i+1,6) if v[i]==v[j]==0]
+    vi={v:k for k,v in enumerate(vertices)}; ei={e:k for k,e in enumerate(edges)}
+    b1=np.zeros((64,192),dtype=np.int64); b2=np.zeros((192,240),dtype=np.int64)
+    for k,(v,i) in enumerate(edges):
+        w=list(v); w[i]=1; b1[vi[tuple(w)],k]=1; b1[vi[v],k]=-1
+    for k,(v,i,j) in enumerate(faces):
+        vi1=list(v); vi1[i]=1; vj1=list(v); vj1[j]=1
+        b2[ei[(v,i)],k]=1; b2[ei[(tuple(vi1),j)],k]=1
+        b2[ei[(v,j)],k]=-1; b2[ei[(tuple(vj1),i)],k]=-1
+    return b1,b2
+
+
+def de_aquino_response(xi):
+    x=np.asarray(xi,dtype=float)
+    if np.any(~np.isfinite(x)) or np.any(x<0): raise ValueError("xi must be finite and nonnegative")
+    return 3.0-2.0*np.sqrt(1.0+x*x)
+
+
+def pentagonal_xi(q, gram5):
+    q=np.asarray(q,dtype=float); g=np.asarray(gram5,dtype=float)
+    if g.ndim!=2 or g.shape!=(q.shape[-1],q.shape[-1]) or not np.allclose(g,g.T):
+        raise ValueError("gram5 must be symmetric and match q")
+    if np.linalg.eigvalsh(g).min() < -1e-10: raise ValueError("gram5 must be positive semidefinite")
+    return np.sqrt(np.maximum(np.einsum("...i,ij,...j->...",q,g,q),0.0))
+
+
+def hodge_features(f,b1,b2,face_mask=None):
+    f=np.asarray(f,dtype=float).reshape(-1); b1=np.asarray(b1,float); b2=np.asarray(b2,float)
+    if b1.shape[1]!=f.size or b2.shape[0]!=f.size: raise ValueError("incompatible dimensions")
+    if face_mask is not None:
+        mask=np.asarray(face_mask,dtype=bool).reshape(-1)
+        if mask.size!=b2.shape[1]: raise ValueError("face_mask must match face count")
+        b2=b2[:,mask]
+    pe=np.linalg.pinv(b1)@b1
+    pc=b2@np.linalg.pinv(b2) if b2.shape[1] else np.zeros((f.size,f.size))
+    exact=pe@f; coexact=pc@f; harmonic=f-exact-coexact
+    if np.linalg.norm(pe@pc)>1e-7: raise ValueError("B1 @ B2 must vanish")
+    return {"exact":exact,"coexact":coexact,"harmonic":harmonic,
+            "energies":np.array([exact@exact,coexact@coexact,harmonic@harmonic]),
+            "divergence_energy":float(np.linalg.norm(b1@f)**2),
+            "admitted_curl_energy":float(np.linalg.norm(b2.T@f)**2)}
+
+
+def q6_snapshot(f,b1,b2,face_mask=None):
+    f=np.asarray(f,dtype=float).reshape(192); curl=np.asarray(b2,float).T@f
+    hd=hodge_features(f,b1,b2,face_mask)
+    d=np.r_[hd["energies"],hd["divergence_energy"],hd["admitted_curl_energy"]]
+    vertices=list(itertools.product((0,1),repeat=6))
+    edges=[(v,i) for v in vertices if v[i]==0 for i in range(6)]
+    phi=np.zeros(6); axis_e=np.zeros(6)
+    for k,(_,a) in enumerate(edges): phi[a]+=f[k]; axis_e[a]+=f[k]**2
+    pairs=list(itertools.combinations(range(6),2)); plane=np.zeros(15)
+    faces=[(v,i,j) for v in vertices for i in range(6) for j in range(i+1,6) if v[i]==v[j]==0]
+    for k,(_,i,j) in enumerate(faces): plane[pairs.index((i,j))]+=curl[k]**2
+    h=np.r_[phi,axis_e,plane]
+    z=np.r_[f,d,curl,h,np.zeros(36)]
+    assert z.size==500
+    return z,phi,hd
+
+
+def causal_green_kubo(history,dt,max_lag):
+    x=np.asarray(history,dtype=float)
+    if x.ndim!=2 or x.shape[1]!=6 or x.shape[0]<max_lag+2: raise ValueError("history must be (n,6)")
+    if dt<=0 or max_lag<1: raise ValueError("dt and max_lag must be positive")
+    x=x-x.mean(axis=0,keepdims=True); cov=[]
+    for lag in range(max_lag+1):
+        a=x[lag:]; b=x[:len(x)-lag] if lag else x
+        cov.append(a.T@b/len(a))
+    return dt*(0.5*cov[0]+sum(cov[1:-1],np.zeros((6,6)))+0.5*cov[-1])
+
+
+def robust_location_scale(x,floor=1e-9):
+    x=np.asarray(x,dtype=float); med=np.nanmedian(x,axis=0)
+    mad=1.4826*np.nanmedian(np.abs(x-med),axis=0)
+    return med,np.maximum(mad,floor)
+
+
+def calibrate_tau_res(validation_residuals,quantile=0.99):
+    r=np.asarray(validation_residuals,dtype=float).reshape(-1); r=r[np.isfinite(r)]
+    if r.size<20 or not 0.5<quantile<1: raise ValueError("need >=20 finite held-out residuals and quantile in (0.5,1)")
+    return float(np.quantile(r,quantile,method="higher"))
+
+
+def koopman_dictionary(z):
+    x=np.asarray(z,dtype=float).reshape(-1)
+    selected=list(range(192,197))+list(range(438,459))+[0,1,2,31,32,63,64,95,96,127,128,159,160,191]
+    q=x[selected]
+    return np.r_[1.0,x,q*q,np.sign(q)*np.log1p(np.abs(q))]
+
+
+@dataclass
+class EDMDModel:
+    matrix: np.ndarray
+    input_matrix: np.ndarray
+    mean: np.ndarray
+    scale: np.ndarray
+    eigenvalues: np.ndarray
+    eigenvectors: np.ndarray
+    spectral_residuals: np.ndarray
+    tau_res: float
+
+
+def fit_edmd(z,inputs=None,ridge=1e-6,tau_quantile=0.99):
+    z=np.asarray(z,dtype=float)
+    if z.ndim!=2 or z.shape[1]!=500 or z.shape[0]<30: raise ValueError("z must have shape (n>=30,500)")
+    mu,sd=robust_location_scale(z[:-1]); x=(z-mu)/sd
+    psi=np.vstack([koopman_dictionary(row) for row in x])
+    if inputs is None: u=np.empty((len(psi)-1,0))
+    else:
+        a=np.asarray(inputs,dtype=float)
+        if a.shape[0]!=len(z)-1: raise ValueError("inputs must align with z[t] -> z[t+1]")
+        am,ass=robust_location_scale(a); u=(a-am)/ass
+    n=len(psi)-1; cut=max(20,int(.7*n))
+    if n-cut<5: raise ValueError("need at least five held-out transitions")
+    xtr=np.hstack([psi[:cut],u[:cut]]); ytr=psi[1:cut+1]
+    coef=np.linalg.solve(xtr.T@xtr+ridge*np.eye(xtr.shape[1]),xtr.T@ytr)
+    k=coef[:psi.shape[1],:].T
+    b=coef[psi.shape[1]:,:].T if u.shape[1] else np.zeros((psi.shape[1],0))
+    vals,vecs=np.linalg.eig(k); xv,yv=psi[cut:-1],psi[cut+1:]
+    residuals=[]
+    for lam,w in zip(vals,vecs.T):
+        residuals.append(np.linalg.norm(yv@w-lam*(xv@w))/(np.linalg.norm(xv@w)+1e-12))
+    residuals=np.asarray(residuals,float)
+    return EDMDModel(k,b,mu,sd,vals,vecs,residuals,calibrate_tau_res(residuals,tau_quantile))
+
+
+def koopman_prediction_residual(model,z_prev,z_now,input_now=None):
+    p=koopman_dictionary((np.asarray(z_prev)-model.mean)/model.scale)
+    y=koopman_dictionary((np.asarray(z_now)-model.mean)/model.scale)
+    pred=model.matrix@p
+    if input_now is not None and model.input_matrix.shape[1]: pred+=model.input_matrix@np.asarray(input_now,float)
+    return float(np.linalg.norm(y-pred)/(np.linalg.norm(p)+1e-12))
+
+
+def koopman_alarm_components(prediction_residual,spectral_residuals,modal_weights,
+                              spectral_drift,baseline,tau_res):
+    sr=np.asarray(spectral_residuals,float); aw=np.asarray(modal_weights,float)
+    if sr.shape!=aw.shape: raise ValueError("spectral residuals and weights must match")
+    pressure=float(np.sum(aw*np.maximum(0,sr-tau_res))/(np.sum(aw)+1e-12))
+    raw={"pred":prediction_residual,"spec":pressure,"drift":spectral_drift}; out={}
+    for key,value in raw.items():
+        med,scale=baseline[key]; out[key]=max(0.0,(float(value)-med)/(scale+1e-9))
+    return out
+
+
+def hodge_alarm(energies,baseline_median,baseline_mad):
+    e=np.asarray(energies,float); m=np.asarray(baseline_median,float)
+    s=np.maximum(np.asarray(baseline_mad,float),1e-9)
+    return float(np.linalg.norm(np.maximum(0,(e-m)/s)))
