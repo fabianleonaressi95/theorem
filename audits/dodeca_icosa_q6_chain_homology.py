@@ -69,9 +69,9 @@ def build_h3_complex_and_c3():
                             seen.add(key); faces.append(path[:])
                     return
                 for y in adj[x]:
-                    if y != start and y not in path:
+                    if y not in path:
                         walk(path+[y])
-            walk([nxt])
+            walk([start, nxt])
     F = []
     for face in faces:
         pts = V[face]
