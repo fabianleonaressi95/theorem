@@ -51,6 +51,22 @@ class TestDodecahedralQ6ThreeFill(unittest.TestCase):
         self.assertGreater(r["local_q6_2cycle_support"], 0)
         self.assertGreater(r["local_q6_3chain_support"], 0)
 
+    def test_exact_icosahedral_a5_reynolds_cycle(self):
+        r = self.result
+        for key in (
+            "a5_signed_action_commutes_with_cubical_boundary",
+            "a5_reynolds_cycle_is_invariant",
+            "a5_reynolds_3chain_is_invariant",
+            "a5_reynolds_cycle_is_antipodally_odd",
+            "a5_reynolds_3chain_is_antipodally_odd",
+            "a5_reynolds_cycle_is_closed",
+            "a5_reynolds_cycle_is_nonzero",
+        ):
+            self.assertTrue(r["checks"][key], key)
+        self.assertEqual(r["a5_signed_axis_group_order"], 60)
+        self.assertGreater(r["a5_reynolds_q6_2cycle_support"], 0)
+        self.assertGreater(r["a5_reynolds_q6_3chain_support"], 0)
+
     def test_all_residuals_are_exactly_zero(self):
         self.assertTrue(all(v == "0" for v in self.result["exact_residuals"].values()))
 
