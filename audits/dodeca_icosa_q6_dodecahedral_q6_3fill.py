@@ -163,6 +163,38 @@ def signed_vertex_image(state, permutation, signs):
     return image
 
 
+def dodecahedral_actions_from_icosa_vertex_permutation(
+    faces, edges, cycles, vertex_permutation
+):
+    """Induce signed actions on the polar-dual dodecahedral cell complex."""
+    face_index = {tuple(face): i for i, face in enumerate(faces)}
+    d0_target = []
+    for face in faces:
+        image_face = tuple(sorted(vertex_permutation[v] for v in face))
+        d0_target.append(face_index[image_face])
+    edge_index = {tuple(edge): i for i, edge in enumerate(edges)}
+    d1_target, d1_sign = [], []
+    for u, v in edges:
+        a, b = d0_target[u], d0_target[v]
+        d1_target.append(edge_index[tuple(sorted((a, b)))])
+        d1_sign.append(Fraction(1 if a < b else -1))
+    d2_target, d2_sign = [], []
+    for source_vertex, cycle in enumerate(cycles):
+        target_vertex = vertex_permutation[source_vertex]
+        target_cycle = cycles[target_vertex]
+        mapped = [d0_target[v] for v in cycle]
+        same = any(mapped == target_cycle[k:] + target_cycle[:k]
+                   for k in range(5))
+        reverse = list(reversed(mapped))
+        opposite = any(reverse == target_cycle[k:] + target_cycle[:k]
+                       for k in range(5))
+        if same == opposite:
+            raise AssertionError("induced A5 action does not preserve pentagonal face cycle")
+        d2_target.append(target_vertex)
+        d2_sign.append(Fraction(1 if same else -1))
+    return d0_target, d1_target, d1_sign, d2_target, d2_sign
+
+
 def run_audit():
     x, faces, dual, edges, anti_face, anti_vertex = dual_data(PSI_SG)
     A5_CODES = a5_equivariant_q6_codes()
@@ -198,6 +230,74 @@ def run_audit():
     C2 = [[(C2raw[i][j] + transported[i][j]) / 2
            for j in range(len(D2[0]))] for i in range(len(C2raw))]
 
+    # Lift the same exact A5 action to the source dodecahedral cells through
+    # the new equivariant icosahedral vertex-code bijection.
+    a5 = sorted(icosahedral_signed_axis_group())
+    code_to_vertex = {code: i for i, code in enumerate(A5_CODES)}
+    edge_cells = [
+        (u, (next(b for b in range(6) if (u ^ v) == (1 << b)),))
+        for u, v in qedges
+    ]
+    source_actions = []
+    a5_C2 = [[Fraction(0) for _ in range(len(D2[0]))]
+             for _ in range(len(squares))]
+    a5_C0_error = Fraction(0)
+    a5_C1_error = Fraction(0)
+    a5_source_fundamental_error = Fraction(0)
+    C0 = transpose([[F(B0[i, j]) for j in range(B0.shape[1])]
+                    for i in range(B0.shape[0])])
+    for permutation, signs in a5:
+        vertex_permutation = [
+            code_to_vertex[act_q6_vertex(code, permutation, signs)]
+            for code in A5_CODES
+        ]
+        d0_target, d1_target, d1_sign, d2_target, d2_sign = (
+            dodecahedral_actions_from_icosa_vertex_permutation(
+                faces, edges, cycles, vertex_permutation
+            )
+        )
+        q0_target = [signed_vertex_image(v, permutation, signs)
+                     for v in range(64)]
+        q1_target, q1_sign = signed_cell_action(edge_cells, permutation, signs)
+        source_actions.append((d0_target, d1_target, d1_sign,
+                               d2_target, d2_sign))
+        # C0 intertwines dodecahedral vertices with Q6 vertices.
+        for j in range(len(faces)):
+            image = [Fraction(0) for _ in range(64)]
+            for i in range(64):
+                image[q0_target[i]] += C0[i][j]
+            target_column = [C0[i][d0_target[j]] for i in range(64)]
+            for i in range(64):
+                a5_C0_error = max(a5_C0_error, abs(image[i] - target_column[i]))
+        # C1 intertwines oriented dodecahedral edges with Q6 edges.
+        for j in range(len(edges)):
+            image = [Fraction(0) for _ in qedges]
+            for i in range(len(qedges)):
+                if C1[i][j]:
+                    image[q1_target[i]] += q1_sign[i] * C1[i][j]
+            target_column = [C1[i][d1_target[j]] * d1_sign[j]
+                             for i in range(len(qedges))]
+            for i in range(len(qedges)):
+                a5_C1_error = max(a5_C1_error,
+                                  abs(image[i] - target_column[i]))
+        # Reynolds-average C2 by P_Q2(g) C2 P_D2(g)^(-1).
+        for j in range(len(D2[0])):
+            jt, sj = d2_target[j], d2_sign[j]
+            for i in range(len(squares)):
+                it, si = a5_actions_2_placeholder[i] if False else (0, 0)
+        target2, orient2 = signed_cell_action(
+            [(base, (i, j)) for base, i, j in squares], permutation, signs
+        )
+        for j in range(len(D2[0])):
+            jt, sj = d2_target[j], d2_sign[j]
+            for i in range(len(squares)):
+                it, si = target2[i], orient2[i]
+                a5_C2[it][jt] += si * C2[i][j] * sj / 60
+        # The oriented fundamental cycle is invariant under proper A5.
+        ztest = [Fraction(0)] * len(D2[0])
+        # z is computed below; this placeholder is replaced after z is known.
+
+    C2 = a5_C2
     face_residual = matmul(B2, C2)
     face_error = [[face_residual[i][j] - rhs[i][j]
                    for j in range(len(rhs[0]))] for i in range(len(rhs))]
