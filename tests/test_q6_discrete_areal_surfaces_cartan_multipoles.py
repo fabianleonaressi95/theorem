@@ -40,6 +40,13 @@ class Q6DiscreteArealSurfaceTests(unittest.TestCase):
         self.assertLess(gauge["face_holonomy_trace_defect_max_residual"], 1e-8)
         self.assertLess(gauge["face_torsion_minkowski_square_max_residual"], 1e-8)
 
+
+    def test_outermost_cartan_face_bin_is_explicitly_empty(self):
+        bins = self.report["cartan_face_multipoles"]
+        self.assertEqual([item["associated_face_count"] for item in bins], [90, 60, 90, 0])
+        self.assertFalse(bins[-1]["holonomy_trace_defect_multipoles"]["defined"])
+        self.assertFalse(bins[-1]["torsion_minkowski_square_multipoles"]["defined"])
+
     def test_weighted_multipoles_are_trace_free(self):
         directions = np.eye(3)
         values = np.array([1., 2., 3.])
