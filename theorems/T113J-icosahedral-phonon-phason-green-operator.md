@@ -101,10 +101,11 @@ Since \(\mathcal K(k)\) is degree two, \(\mathcal K(k)^{-1}\) is degree minus tw
 
 In the isotropic EKN control, the divergence equation reduces to a scalar longitudinal Green operator and yields the common \(c_L^2\) denominator for both isolated L and T packets. In the icosahedral case, the object replacing that scalar denominator is the full directional matrix contraction
 \[
-\mathscr G_{ij;KL}(\hat k)=
-\hat k_i\,[\mathcal K(\hat k)^{-1}]_{u_i,K}\,\hat k_j
+\mathscr G_{iI j}(\hat k)=
+\hat k_i\,[\mathcal K(\hat k)^{-1}]_{u_i,I}\,\hat k_j,
+\qquad I=1,\ldots,6
 \]
-with the appropriate phonon/phason source-sector indices \(K,L\). There is no justified replacement by \(c_\alpha(\hat k)^2\) until this contraction and the nonlinear source have been evaluated.
+where \(I\) labels the six-component generalized displacement source (three phonon and three phason components). There is no justified replacement by \(c_\alpha(\hat k)^2\) until this contraction and the nonlinear source have been evaluated.
 
 ## J.5 Falsifiable calculation sequence
 
