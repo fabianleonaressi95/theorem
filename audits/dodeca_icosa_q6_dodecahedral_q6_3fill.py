@@ -188,6 +188,34 @@ def run_audit():
     w[cell_index[(56, (0, 1, 2))]][0] = Fraction(1)
     q = matmul(B3, w)
     q_anti_error = matmul(S2, q)
+
+    # Canonical local alternative: include every oriented Q6 3-cell with
+    # coefficient 1 iff its three fixed bits are all equal (Hamming weight
+    # 0 or 3). This rule is invariant under complement and under relabelling
+    # of the six coordinate axes; it does not select a distinguished cell.
+    w_local = [[Fraction(0)] for _ in cube3_cells]
+    for j, (base, axes) in enumerate(cube3_cells):
+        fixed = [b for b in range(6) if b not in axes]
+        bits = [(base >> b) & 1 for b in fixed]
+        if sum(bits) in (0, 3):
+            w_local[j][0] = Fraction(1)
+    q_local = matmul(B3, w_local)
+    w_local_anti = matmul(S3, w_local)
+    w_local_anti_error = [[w_local_anti[i][0] + w_local[i][0]]
+                          for i in range(len(w_local))]
+    q_local_anti = matmul(S2, q_local)
+    q_local_anti_error = [[q_local_anti[i][0] + q_local[i][0]]
+                          for i in range(len(q_local))]
+    q_local_boundary = matmul(B2, q_local)
+    q_local_nonzero = any(row[0] for row in q_local)
+    q_local_support = sum(bool(row[0]) for row in q_local)
+
+    # Use the local all-axis construction, rather than a selected antipodal pair,
+    # for the rank-one equivariant correction.
+    q = q_local
+    q_anti_error = q_local_anti_error
+    w = w_local
+    w_anti_error = w_local_anti_error
     q_anti_error = [[q_anti_error[i][0] + q[i][0]] for i in range(len(q))]
     w_anti_error = matmul(S3, w)
     w_anti_error = [[w_anti_error[i][0] + w[i][0]] for i in range(len(w))]
@@ -239,6 +267,10 @@ def run_audit():
         "q6_image_bounds_in_3_chains": max_abs(fill_error) == 0,
         "chosen_3chain_is_antipodally_odd": max_abs(w_anti_error) == 0,
         "chosen_2cycle_is_antipodally_odd": max_abs(q_anti_error) == 0,
+        "local_all_axis_chain_is_antipodally_odd": max_abs(w_local_anti_error) == 0,
+        "local_all_axis_cycle_is_antipodally_odd": max_abs(q_local_anti_error) == 0,
+        "local_all_axis_cycle_is_closed": max_abs(q_local_boundary) == 0,
+        "local_all_axis_cycle_is_nonzero": q_local_nonzero,
         "corrected_chain_map_boundary_exact": max_abs(corrected_boundary_error) == 0,
         "corrected_chain_map_antipodal_equivariance": max_abs(corrected_equiv_error) == 0,
         "corrected_fundamental_cycle_maps_to_q": max_abs(corrected_image_error) == 0,
@@ -275,6 +307,8 @@ def run_audit():
         "corrected_image_cycle_nonzero": corrected_image_nonzero,
         "chosen_q6_2cycle_coefficients": [str(row[0]) for row in q],
         "chosen_q6_3chain_support": sum(bool(row[0]) for row in w),
+        "local_q6_2cycle_support": q_local_support,
+        "local_q6_3chain_support": sum(bool(row[0]) for row in w_local),
         "q6_three_chain_filler_support": filler_support,
         "max_denominator_C2": max(denominators, default=1),
         "max_denominator_filler": max(filler_denominators, default=1),
@@ -288,6 +322,9 @@ def run_audit():
             "Q6_three_chain_fill": str(max_abs(fill_error)),
             "chosen_3chain_antipodal_odd": str(max_abs(w_anti_error)),
             "chosen_2cycle_antipodal_odd": str(max_abs(q_anti_error)),
+            "local_3chain_antipodal_odd": str(max_abs(w_local_anti_error)),
+            "local_2cycle_antipodal_odd": str(max_abs(q_local_anti_error)),
+            "local_2cycle_boundary": str(max_abs(q_local_boundary)),
             "corrected_C2_boundary": str(max_abs(corrected_boundary_error)),
             "corrected_C2_antipodal_equivariance": str(max_abs(corrected_equiv_error)),
             "corrected_fundamental_cycle_image": str(max_abs(corrected_image_error)),
