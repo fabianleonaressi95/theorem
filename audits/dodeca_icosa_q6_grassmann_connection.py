@@ -145,6 +145,71 @@ def audit_q6_grassmann_connection():
             )
         action_count += 1
 
+    # Sensitivity of the equivariant completion to the regularization scale.
+    # For every lambda > 1, ||F_v.T F_u||_2 <= 1 implies overlap + lambda I
+    # is invertible. Each lambda gives an A5-equivariant completion, but not
+    # necessarily the same connection or the same face holonomy.
+    sensitivity = []
+    reference_holonomies = np.asarray(holonomies)
+    for regularization in (1.01, 1.05, 1.1, 1.25, 1.5, 2.0, 3.0, 5.0, 10.0):
+        transports = {}
+        min_sigma = float("inf")
+        for u, v in edges:
+            for source, target in ((u, v), (v, u)):
+                overlap = local_frames[target].T @ local_frames[source]
+                matrix = overlap + regularization * np.eye(6)
+                transport_matrix, sigma = _polar_orthogonal(matrix)
+                transports[(source, target)] = transport_matrix
+                min_sigma = min(min_sigma, sigma)
+
+        face_holonomies = []
+        for base, axis_i, axis_j in squares:
+            v0 = base
+            v1 = base | (1 << axis_i)
+            v2 = base | (1 << axis_i) | (1 << axis_j)
+            v3 = base | (1 << axis_j)
+            face_holonomies.append(
+                transports[(v3, v0)]
+                @ transports[(v2, v3)]
+                @ transports[(v1, v2)]
+                @ transports[(v0, v1)]
+            )
+        face_holonomies = np.asarray(face_holonomies)
+
+        equivariance = 0.0
+        for qmap, rho in a5_actions:
+            permutation = []
+            for axis in range(6):
+                image = int(qmap[1 << axis]) ^ int(qmap[0])
+                permutation.append(image.bit_length() - 1)
+            p = np.zeros((6, 6), dtype=float)
+            for axis, image_axis in enumerate(permutation):
+                p[image_axis, axis] = 1.0
+            for u, v in edges:
+                gu, gv = int(qmap[u]), int(qmap[v])
+                equivariance = max(
+                    equivariance,
+                    float(np.max(np.abs(
+                        transports[(gu, gv)] -
+                        p @ transports[(u, v)] @ p.T
+                    ))),
+                )
+
+        traces_lambda = np.trace(face_holonomies, axis1=1, axis2=2)
+        sensitivity.append({
+            "lambda": regularization,
+            "minimum_regularized_overlap_singular_value": min_sigma,
+            "a5_edge_covariance_residual": equivariance,
+            "face_holonomy_trace_min": float(traces_lambda.min()),
+            "face_holonomy_trace_max": float(traces_lambda.max()),
+            "max_frobenius_holonomy_delta_from_lambda_2": float(
+                np.linalg.norm(face_holonomies - reference_holonomies, axis=(1, 2)).max()
+            ),
+            "nontrivial_face_holonomy_count": int(np.count_nonzero(
+                np.max(np.abs(face_holonomies - np.eye(6)), axis=(1, 2)) > 1e-7
+            )),
+        })
+
     traces = np.asarray([np.trace(h) for h in holonomies], dtype=float)
     determinants = np.asarray([np.linalg.det(h) for h in holonomies], dtype=float)
     return {
@@ -159,6 +224,7 @@ def audit_q6_grassmann_connection():
         "raw_rank_deficient_edge_count": raw_rank_deficient_edges,
         "minimum_regularized_adjacent_overlap_singular_value": min_overlap_singular,
         "polar_regularization_shift": 2.0,
+        "regularization_sensitivity": sensitivity,
         "edge_transport_reverse_transpose_residual": reverse_residual,
         "edge_transport_orthogonality_residual": max(
             float(np.max(np.abs(u.T @ u - np.eye(6)))) for u in edge_transports.values()
@@ -174,10 +240,11 @@ def audit_q6_grassmann_connection():
         "connection_group": "O(6)",
         "construction": "Tikhonov-regularized polar overlap (shift 2 I_6) of symmetric-orthonormalized incident-edge tangent frames",
         "interpretation": (
-            "A5-covariant discrete Grassmann connection induced by the non-radial "
-            "Q6 embedding. Nontrivial square holonomy is an extrinsic tangent-plane "
-            "effect; it is not yet a Lorentzian SO(1,3) spin connection or a "
-            "continuum curvature theorem."
+            "A5-covariant regularized discrete connection built from the non-radial "
+            "Q6 embedding. All raw adjacent-frame overlaps are rank deficient; "
+            "the shift supplies a non-unique completion on missing directions. "
+            "Nontrivial square holonomy is completion-dependent and extrinsic, "
+            "not yet a Lorentzian SO(1,3) spin connection or a continuum theorem."
         ),
         "checks": {
             "all_local_frames_orthonormal": True,
