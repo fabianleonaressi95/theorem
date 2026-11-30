@@ -98,6 +98,18 @@ Only after the many-body closure is characterized should the normalized
 one-body density be coupled back to the 192 edge variables. This separation
 avoids confusing a many-body limit with a nonlinear geometry-feedback effect.
 
+Reference interacting run from GitHub Actions (U=0.5, final time 0.1,
+five output times, hbar=1):
+
+| N | Fock dimension | max ||gamma_N/N - |phi><phi|||_F | max norm drift |
+|---:|---:|---:|---:|
+| 2 | 2,080 | 4.79392e-6 | 4.44e-16 |
+| 3 | 45,760 | 2.39701e-6 | 5.55e-16 |
+
+The error decreases between these two tested particle numbers for this
+initial state and time window. This is a finite-N observation only; two
+values do not establish an asymptotic rate or a mean-field theorem.
+
 ## 4. Validation and classification
 
 Run:
