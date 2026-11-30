@@ -24,6 +24,9 @@ def _group_maps(n):
 def _edge_set(edges):
     return {frozenset(edge) for edge in edges}
 
+def _face_set(faces):
+    return {frozenset(face) for face in faces}
+
 
 def _orbit(point, maps):
     return tuple(sorted({action(point) for action in maps}))
