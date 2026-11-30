@@ -21,7 +21,6 @@ class TestDiscreteCartanAction(unittest.TestCase):
             (2, 3): np.eye(3), (3, 0): np.eye(3),
         }
         for (a, b), value in list(self.e.items()):
-            self.e[(b, a)] = -value.copy()
             self.u[(b, a)] = self.u[(a, b)].T
         self.e0 = {key: value.copy() for key, value in self.e.items()}
 
