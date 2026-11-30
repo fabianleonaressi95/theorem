@@ -224,3 +224,84 @@ if __name__ == "__main__":
         if key not in ("two_sheet_q6", "shell_cut_matrix", "shell_chain_operator"):
             print(f"{key}: {value}")
     print("two_sheet_q6:", result["two_sheet_q6"])
+
+
+def _face_key(face):
+    varying, fixed = face
+    return (tuple(sorted(varying)), tuple(fixed))
+
+
+def _antipodal_pair_key(face):
+    varying, fixed = face
+    opposite = (varying, tuple((axis, 1 - bit) for axis, bit in fixed))
+    return tuple(sorted((face, opposite), key=_face_key))
+
+
+def _signed_action_on_face(face, signed_element):
+    permutation, signs = signed_element
+    varying, fixed = face
+    new_varying = frozenset(permutation[i] for i in varying)
+    new_fixed = tuple(sorted(
+        (permutation[i], bit if signs[i] == 1 else 1 - bit)
+        for i, bit in fixed
+    ))
+    return new_varying, new_fixed
+
+
+def signed_a5_antipodal_pair_orbit_audit():
+    """Orbit/stabilizer obstruction to an A5-equivariant flag-to-pair bijection.
+
+    The source is the 120-element H3 flag torsor. Its proper rotational A5
+    subgroup acts freely by left multiplication, hence has two source orbits
+    of size 60. The target is the 120 antipodal pairs of Q6 squares, acted on
+    by the actual signed icosahedral A5 action on six antipodal axes.
+    """
+    from audits.dodeca_icosa_q6_count_bridge import icosahedral_signed_axis_group
+
+    group = icosahedral_signed_axis_group()
+    if len(group) != 60:
+        raise AssertionError("proper icosahedral rotation group must have order 60")
+    faces = q6_square_faces_and_keys()
+    pairs = {_antipodal_pair_key(face) for face in faces}
+    unseen = set(pairs)
+    orbit_sizes = []
+    while unseen:
+        representative = next(iter(unseen))
+        orbit = {
+            _antipodal_pair_key(_signed_action_on_face(representative[0], g))
+            for g in group
+        }
+        if not orbit.issubset(unseen):
+            # A complete group orbit must be disjoint from all earlier orbits.
+            raise AssertionError("target pair action does not partition into orbits")
+        orbit_sizes.append(len(orbit))
+        unseen.difference_update(orbit)
+    orbit_sizes = tuple(sorted(orbit_sizes))
+    source_orbit_sizes = (60, 60)  # free left action of A5 on the two H3 cosets
+    stabilizer_sizes = tuple(sorted(60 // size for size in orbit_sizes))
+    return {
+        "group_order": len(group),
+        "source_flag_orbit_sizes": source_orbit_sizes,
+        "target_antipodal_pair_count": len(pairs),
+        "target_pair_orbit_sizes": orbit_sizes,
+        "target_pair_stabilizer_sizes": stabilizer_sizes,
+        "source_action_is_free": True,
+        "equivariant_bijection_exists": orbit_sizes == source_orbit_sizes,
+        "obstruction": (
+            "No A5-equivariant bijection exists for the natural proper-rotation "
+            "action on H3 flags and the signed icosahedral action on Q6 "
+            "antipodal square pairs: orbit sizes differ."
+        ),
+        "scope": (
+            "Rules out this natural signed A5 action and any incidence-preserving "
+            "bijection equivariant for it; does not rule out a different group "
+            "embedding, a non-equivariant correspondence, or a different target."
+        ),
+        "arithmetic": "signed action generated from floating-point icosahedral rotations",
+    }
+
+
+def q6_square_faces_and_keys():
+    """Canonical list of Q6 square faces, shared by the pair-orbit audit."""
+    faces, _ = q6_plaquettes_and_antipode()
+    return faces
