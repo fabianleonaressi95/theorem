@@ -13,7 +13,8 @@ class Q6RgsKleinFourTangentLiftTests(unittest.TestCase):
         self.assertTrue(rows["antitwin"]["signed_coordinate_permutation_lift"])
         self.assertFalse(rows["q6_antipode"]["signed_coordinate_permutation_lift"])
         self.assertFalse(rows["product"]["signed_coordinate_permutation_lift"])
-        self.assertGreater(rows["q6_antipode"]["best_O3_procrustes_fro_residual"], 1e-6)
+        self.assertGreater(rows["q6_antipode"]["orthogonal_invariant_gram_residual_max"], 1e-6)
+        self.assertGreater(rows["product"]["orthogonal_invariant_gram_residual_max"], 1e-6)
         self.assertGreater(rows["product"]["best_O3_procrustes_fro_residual"], 1e-6)
 
     def test_antitwin_lifts_to_the_188d_tangent_and_feature_frame(self):
