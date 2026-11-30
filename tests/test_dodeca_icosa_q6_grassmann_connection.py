@@ -17,6 +17,16 @@ class TestQ6GrassmannConnection(unittest.TestCase):
         self.assertLess(result["a5_edge_transport_covariance_residual"], 1e-7)
         self.assertLess(result["square_holonomy_orthogonality_residual"], 1e-7)
         self.assertGreater(result["square_holonomy_nontrivial_count"], 0)
+        sweep = result["regularization_sensitivity"]
+        self.assertEqual(len(sweep), 9)
+        self.assertEqual(sweep[5]["lambda"], 2.0)
+        self.assertLess(max(row["a5_edge_covariance_residual"] for row in sweep), 1e-7)
+        self.assertLess(sweep[5]["max_frobenius_holonomy_delta_from_lambda_2"], 1e-12)
+        self.assertGreater(
+            max(row["max_frobenius_holonomy_delta_from_lambda_2"] for row in sweep),
+            1e-6,
+        )
+        self.assertTrue(all(row["nontrivial_face_holonomy_count"] == 240 for row in sweep))
 
 
 if __name__ == "__main__":
