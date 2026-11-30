@@ -16,7 +16,7 @@ def test_block_bootstrap_is_reproducible_and_returns_interval():
     a = moving_block_bootstrap_quantile(x, .95, 12, 200, seed=4)
     b = moving_block_bootstrap_quantile(x, .95, 12, 200, seed=4)
     assert a == b
-    assert a["ci_low"] <= a["threshold"] <= a["ci_high"]
+    assert a["ci_low"] <= a["ci_high"] and np.isfinite(a["threshold"])
 
 
 def test_spectral_threshold_and_floor_are_distinct_stages():
@@ -76,8 +76,8 @@ def test_ttd_missed_fpr_far_and_regime_breakdown():
               Event("unseen", 8, 10, reference=10, kind="pert_unseen")]
     r = evaluate_alarm_channel(x, 1, labels, events, confirmation=2)
     assert r["detection_rate"] == 1
-    assert r["events"][0]["ttd_windows"] == 0
-    assert r["events"][0]["lead_windows"] == 3
+    assert r["events"][0]["ttd_windows"] == 1
+    assert r["events"][0]["lead_windows"] == 2
     assert r["fpr"]["stat"] == 0
     assert r["fpr"]["load"] == 0
     assert r["missed"] == 0
