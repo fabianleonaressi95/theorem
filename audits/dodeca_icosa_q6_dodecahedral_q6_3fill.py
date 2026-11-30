@@ -290,7 +290,7 @@ def run_audit():
     q_local_support = sum(bool(row[0]) for row in q_local)
 
     # Reynolds projection over the exact proper icosahedral signed-axis A5
-    # (order 60). The action includes coordinate flips and orientation signs.
+    # (order 60), acting on the cubical Q6 chain complex.
     a5 = sorted(icosahedral_signed_axis_group())
     if len(a5) != 60:
         raise AssertionError("the exact icosahedral signed-axis group must have order 60")
@@ -299,55 +299,12 @@ def run_audit():
     a5_actions_3 = []
     a5_actions_2 = []
     a5_chain_action_error = Fraction(0)
-    a5_lower_map_error = Fraction(0)
-    a5_source_cycle_error = Fraction(0)
-    a5_C2 = [[Fraction(0) for _ in range(len(D2[0]))]
-             for _ in range(len(squares))]
     square_cells = [(base, (i, j)) for base, i, j in squares]
-    edge_cells = [(u, (next(b for b in range(6) if (u ^ v) == (1 << b)),))
-                  for u, v in qedges]
     for permutation, signs in a5:
         target3, orient3 = signed_cell_action(cube3_cells, permutation, signs)
         target2, orient2 = signed_cell_action(square_cells, permutation, signs)
         a5_actions_3.append((target3, orient3))
         a5_actions_2.append((target2, orient2))
-        q0_target = [signed_vertex_image(v, permutation, signs)
-                     for v in range(64)]
-        code_to_icosa_vertex = {code: i for i, code in enumerate(Q6_CODES)}
-        vertex_perm = [code_to_icosa_vertex[q0_target[code]]
-                       for code in Q6_CODES]
-        (d0_target, d0_sign, d1_target, d1_sign,
-         d2_target, d2_sign) = dodecahedral_signed_actions(
-            faces, edges, cycles, vertex_perm, signs
-        )
-        q1_target, q1_sign = signed_cell_action(edge_cells, permutation, signs)
-        # Verify the A5 action preserves the T146 vertex-code assignment.
-        for j, face in enumerate(faces):
-            image_codes = sorted(q0_target[Q6_CODES[v]] for v in face)
-            target_codes = sorted(Q6_CODES[v] for v in faces[d0_target[j]])
-            if image_codes != target_codes:
-                raise AssertionError("A5 does not intertwine the T146 vertex lift")
-        # Verify the averaged shortest-path edge lift is A5-equivariant.
-        for j in range(len(edges)):
-            image_column = [Fraction(0) for _ in qedges]
-            for i in range(len(qedges)):
-                if C1[i][j]:
-                    image_column[q1_target[i]] += q1_sign[i] * C1[i][j]
-            target_column = [C1[i][d1_target[j]] * d1_sign[j]
-                             for i in range(len(qedges))]
-            if image_column != target_column:
-                a5_lower_map_error = Fraction(1)
-        # The proper A5 action preserves the oriented dodecahedral fundamental cycle.
-        z_image = apply_signed_permutation(z, d2_target, d2_sign)
-        for i in range(len(z)):
-            if z_image[i] != z[i]:
-                a5_source_cycle_error = Fraction(1)
-        # Reynolds-average C2: P_Q2 C2 P_D2^{-1}.
-        for j in range(len(D2[0])):
-            jt, sj = d2_target[j], d2_sign[j]
-            for i in range(len(squares)):
-                it, si = target2[i], orient2[i]
-                a5_C2[it][jt] += si * C2[i][j] * sj / 60
         # Verify the signed A5 action is a chain action: B2 P3 = P2 B2.
         for col in range(len(cube3_cells)):
             rhs_column = [Fraction(0) for _ in squares]
@@ -362,38 +319,6 @@ def run_audit():
         image = apply_signed_permutation(w_local_vector, target3, orient3)
         w_a5_vector = [w_a5_vector[i] + image[i] / 60
                        for i in range(len(w_a5_vector))]
-    # Build the matching A5 action on the polar-dual dodecahedron and
-    # Reynolds-average the entire face map, not only its image cycle.
-    D1q = [[F(D1[i, j]) for j in range(D1.shape[1])]
-           for i in range(D1.shape[0])]
-    B0q = [[F(B0[i, j]) for j in range(B0.shape[1])]
-           for i in range(B0.shape[0])]
-    # The averaged face map is now A5-equivariant by construction.
-    C2 = a5_C2
-    face_residual_a5 = matmul(B2, C2)
-    face_error_a5 = [[face_residual_a5[i][j] - rhs[i][j]
-                      for j in range(len(rhs[0]))]
-                     for i in range(len(rhs))]
-    antipodal_left_a5 = matmul(S2, C2)
-    antipodal_right_a5 = matmul(C2, Sd2)
-    antipodal_error_a5 = [[antipodal_left_a5[i][j] - antipodal_right_a5[i][j]
-                           for j in range(len(D2[0]))]
-                          for i in range(len(squares))]
-    a5_C2_invariance = Fraction(0)
-    for (target2, orient2), (d2_target, d2_sign) in zip(
-        a5_actions_2, [
-            dodecahedral_signed_actions(faces, edges, cycles,
-                                           [ {code_to_icosa_vertex[signed_vertex_image(code, p, s)]}
-                                             for code in Q6_CODES ], s)[4:]
-            for p, s in a5
-        ]
-    ):
-        for j in range(len(D2[0])):
-            for i in range(len(squares)):
-                residual = (orient2[i] * C2[i][j]
-                            - d2_sign[j] * C2[target2[i]][d2_target[j]])
-                if abs(residual) > a5_C2_invariance:
-                    a5_C2_invariance = abs(residual)
 
     q_a5_vector = [row[0] for row in matmul(B3, [[v] for v in w_a5_vector])]
     w_a5_invariance = max_abs([
@@ -418,13 +343,24 @@ def run_audit():
     q_a5_nonzero = any(q_a5_vector)
     q_a5_support = sum(bool(v) for v in q_a5_vector)
 
-    # Use the A5-Reynolds-projected local cycle for the chain-map correction.
+    # Check whether this exact signed A5 action preserves the twelve T146
+    # Q6 vertex codes. If not, it cannot be transported to the T146
+    # dodecahedral source without changing that established vertex lift.
+    code_set = set(Q6_CODES)
+    a5_code_stabilizer_order = 0
+    for permutation, signs in a5:
+        image_codes = {signed_vertex_image(code, permutation, signs)
+                       for code in Q6_CODES}
+        if image_codes == code_set:
+            a5_code_stabilizer_order += 1
+
+    # Use the A5-invariant local cycle for the antipodally equivariant
+    # rank-one correction. This does not claim that the full T146 map
+    # is A5-equivariant: the code-set stabilizer is audited separately.
     q = [[v] for v in q_a5_vector]
     q_anti_error = q_a5_anti_error
     w = [[v] for v in w_a5_vector]
     w_anti_error = w_a5_anti_error
-    w_anti_error = matmul(S3, w)
-    w_anti_error = [[w_anti_error[i][0] + w[i][0]] for i in range(len(w))]
 
     # Rank-one correction K=q*l^T, where l(z)=1 and l is antipodally odd.
     # Since B2*q=0, this preserves the face-boundary equation.
@@ -491,12 +427,8 @@ def run_audit():
         "local_all_axis_cycle_is_closed": max_abs(q_local_boundary) == 0,
         "local_all_axis_cycle_is_nonzero": q_local_nonzero,
         "a5_signed_action_commutes_with_cubical_boundary": a5_chain_action_error == 0,
-        "a5_vertex_edge_lift_exact": a5_lower_map_error == 0,
-        "a5_fundamental_cycle_invariant": a5_source_cycle_error == 0,
-        "a5_reynolds_face_map_boundary_exact": max_abs(face_error_a5) == 0,
-        "a5_reynolds_face_map_antipodal_equivariant": max_abs(antipodal_error_a5) == 0,
-        "a5_reynolds_face_map_equivariant": a5_C2_invariance == 0,
         "a5_reynolds_cycle_is_invariant": q_a5_invariance == 0,
+        "a5_signed_group_does_not_preserve_t146_code_set": a5_code_stabilizer_order < 60,
         "a5_reynolds_3chain_is_invariant": w_a5_invariance == 0,
         "a5_reynolds_cycle_is_antipodally_odd": max_abs(q_a5_anti_error) == 0,
         "a5_reynolds_3chain_is_antipodally_odd": max_abs(w_a5_anti_error) == 0,
@@ -504,8 +436,7 @@ def run_audit():
         "a5_reynolds_cycle_is_nonzero": q_a5_nonzero,
         "corrected_chain_map_boundary_exact": max_abs(corrected_boundary_error) == 0,
         "corrected_chain_map_antipodal_equivariance": max_abs(corrected_equiv_error) == 0,
-        "corrected_chain_map_a5_equivariance": corrected_a5_equivariance == 0,
-        "corrected_fundamental_cycle_maps_to_q": max_abs(corrected_image_error) == 0,
+         "corrected_fundamental_cycle_maps_to_q": max_abs(corrected_image_error) == 0,
         "corrected_image_is_nonzero": corrected_image_nonzero,
         "corrected_image_is_2_cycle": max_abs(corrected_image_boundary) == 0,
     }
@@ -544,6 +475,7 @@ def run_audit():
         "a5_reynolds_q6_2cycle_support": q_a5_support,
         "a5_reynolds_q6_3chain_support": sum(bool(v) for v in w_a5_vector),
         "a5_signed_axis_group_order": len(a5),
+        "a5_t146_vertex_code_stabilizer_order": a5_code_stabilizer_order,
         "q6_three_chain_filler_support": filler_support,
         "max_denominator_C2": max(denominators, default=1),
         "max_denominator_filler": max(filler_denominators, default=1),
@@ -561,20 +493,14 @@ def run_audit():
             "local_2cycle_antipodal_odd": str(max_abs(q_local_anti_error)),
             "local_2cycle_boundary": str(max_abs(q_local_boundary)),
             "A5_signed_action_chain_map": str(a5_chain_action_error),
-            "A5_lower_map_intertwining": str(a5_lower_map_error),
-            "A5_fundamental_cycle_invariance": str(a5_source_cycle_error),
-            "A5_C2_boundary": str(max_abs(face_error_a5)),
-            "A5_C2_antipodal_equivariance": str(max_abs(antipodal_error_a5)),
-            "A5_C2_equivariance": str(a5_C2_invariance),
-            "A5_Reynolds_3chain_invariance": str(w_a5_invariance),
+             "A5_Reynolds_3chain_invariance": str(w_a5_invariance),
             "A5_Reynolds_2cycle_invariance": str(q_a5_invariance),
             "A5_Reynolds_3chain_antipodal_odd": str(max_abs(w_a5_anti_error)),
             "A5_Reynolds_2cycle_antipodal_odd": str(max_abs(q_a5_anti_error)),
             "A5_Reynolds_2cycle_boundary": str(max_abs(q_a5_boundary)),
             "corrected_C2_boundary": str(max_abs(corrected_boundary_error)),
             "corrected_C2_antipodal_equivariance": str(max_abs(corrected_equiv_error)),
-            "corrected_C2_A5_equivariance": str(corrected_a5_equivariance),
-            "corrected_fundamental_cycle_image": str(max_abs(corrected_image_error)),
+             "corrected_fundamental_cycle_image": str(max_abs(corrected_image_error)),
             "corrected_image_boundary": str(max_abs(corrected_image_boundary)),
         },
         "checks": checks,
