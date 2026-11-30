@@ -86,7 +86,7 @@ T162 subsequently measures its scale dependence on the nested T159 meshes and fi
 **Still open**
 1. Derive (dQ_{v,T}) analytically from the pullback sphere connection, including the derivative of both minimal rotations.
 2. Prove a local bound for (|\mathfrak C_{h,T}u|) in terms of mesh size, curvature and suitable Sobolev norms of (u).
-3. Repeat the commutator audit on the nested T159 refinements using the *fixed parent normal map*, not a newly fitted or linearly re-normalized field on each fine triangle.
+3. T162 performs this audit on the nested T159 refinements using the *fixed parent normal map*, not a newly fitted field on each fine triangle; the observed RMS order is close to one.
 4. Establish whether the defect decays at the order required for a curved-FEEC approximation theorem.
 5. Only after these steps, assess spectral convergence and any Q6/RGS chain map. The observed Q6 mismatch remains unchanged.
 
