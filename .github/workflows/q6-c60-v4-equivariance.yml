@@ -44,7 +44,13 @@ jobs:
             data/RGS_PSU_all_matrices.npz \
             --out audits/Q6_C60_V4_equivariance.json \
             --matrices artifacts/Q6_C60_V4_intertwiner.npz
-      - name: Run T055 188D V4 isotypic decomposition audit\n        run: |\n          python scripts/audit_t055_v4_188d_decomposition.py \\\n            data/RGS_PSU_all_matrices.npz \\\n            --v4 artifacts/Q6_C60_V4_intertwiner.npz \\\n            --out audits/T055_V4_188D_decomposition.json\n      - name: Run face-adjacency locality diagnostic
+      - name: Run T055 188D V4 isotypic decomposition audit
+        run: |
+          python scripts/audit_t055_v4_188d_decomposition.py \
+            data/RGS_PSU_all_matrices.npz \
+            --v4 artifacts/Q6_C60_V4_intertwiner.npz \
+            --out audits/T055_V4_188D_decomposition.json
+      - name: Run face-adjacency locality diagnostic
         run: |
           python scripts/audit_q6_c60_v4_locality.py \
             data/RGS_PSU_all_matrices.npz \
