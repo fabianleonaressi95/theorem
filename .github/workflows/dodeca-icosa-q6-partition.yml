@@ -103,4 +103,5 @@ jobs:
       - run: python audits/dodeca_icosa_q6_q6_64_metric_extension.py
       - run: python audits/dodeca_icosa_q6_nonradial_metric.py
       - run: python audits/dodeca_icosa_q6_discrete_coframe.py
+      - run: python audits/dodeca_icosa_q6_grassmann_connection.py
       - run: python -m unittest tests.test_dodeca_icosa_q6_partition_bridge tests.test_dodeca_icosa_q6_equivariance_obstruction tests.test_dodeca_icosa_q6_c3 tests.test_dodeca_icosa_q6_chain_homology tests.test_dodeca_icosa_q6_relative_psu_antitwin tests.test_dodeca_icosa_q6_antipodal_local_system tests.test_dodeca_icosa_q6_dodecahedral_rp2_local_system tests.test_dodeca_icosa_q6_dodecahedral_q6_3fill tests.test_dodeca_icosa_q6_a5_vertex_lift tests.test_dodeca_icosa_q6_psi_metric_lift tests.test_dodeca_icosa_q6_q6_64_metric_extension tests.test_dodeca_icosa_q6_nonradial_metric tests.test_dodeca_icosa_q6_discrete_coframe tests.test_dodeca_icosa_q6_grassmann_connection
