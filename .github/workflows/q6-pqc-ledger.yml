@@ -12,6 +12,8 @@ on:
       - "tests/test_q6_bft_consensus.py"
       - "tests/test_q6_face_response.py"
       - "scripts/psu_q6_fuller_multifractal.py"
+      - "scripts/q6_geometry_audit.py"
+      - "tests/test_q6_geometry_audit.py"
       - "research/Q6_PRISM_PQC_LEDGER_ARCHITECTURE.md"
       - ".github/workflows/q6-pqc-ledger.yml"
   push:
@@ -34,6 +36,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install geometry audit dependency
+        run: python -m pip install numpy
       - name: Run Q6 ledger tests
         run: python -m unittest discover -s tests -p 'test_q6_pqc_ledger.py' -v
       - name: Run four-validator BFT tests
