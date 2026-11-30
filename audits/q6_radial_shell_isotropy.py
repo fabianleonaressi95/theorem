@@ -10,8 +10,7 @@ import json
 from pathlib import Path
 import numpy as np
 
-from scripts.audit_q6_lorentzian_sl2c_cartan import build_lorentzian_links
-
+try:\n    from scripts.audit_q6_lorentzian_sl2c_cartan import build_lorentzian_links\nexcept ModuleNotFoundError:  # direct execution: add repository root to import path\n    import sys\n    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))\n    from scripts.audit_q6_lorentzian_sl2c_cartan import build_lorentzian_links\n
 
 def radial_shell_isotropy_audit():
     geometry = build_lorentzian_links()
