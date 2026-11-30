@@ -14,6 +14,11 @@ on:
       - "audits/morphodynamics/q6_manybody_meanfield.py"
       - "audits/morphodynamics/q6_rgs_berry_cycle.py"
       - "audits/morphodynamics/Q6_MANYBODY_BERRY_BENCHMARKS.md"
+      - "audits/morphodynamics/q6_rgs_action_strain.py"
+      - "audits/morphodynamics/q6_manybody_large_n.py"
+      - "audits/morphodynamics/Q6_RGS_ACTION_STRAINS_LARGE_N.md"
+      - "tests/test_q6_rgs_action_strain.py"
+      - "tests/test_q6_manybody_large_n.py"
       - "tests/test_q6_manybody_meanfield.py"
       - "tests/test_q6_rgs_berry_cycle.py"
       - "tests/test_mqm1_q6_discriminant.py"
@@ -31,4 +36,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install --disable-pip-version-check numpy scipy pytest
-      - run: python -m pytest -q tests/test_mqm1_q6_quantum_geometry.py tests/test_mqm1_q6_discriminant.py tests/test_mqm_dynamical_rgs_q6_symmetry.py tests/test_q6_manybody_meanfield.py tests/test_q6_rgs_berry_cycle.py
+      - run: python -m pytest -q tests/test_mqm1_q6_quantum_geometry.py tests/test_mqm1_q6_discriminant.py tests/test_mqm_dynamical_rgs_q6_symmetry.py tests/test_q6_manybody_meanfield.py tests/test_q6_rgs_berry_cycle.py tests/test_q6_rgs_action_strain.py tests/test_q6_manybody_large_n.py
