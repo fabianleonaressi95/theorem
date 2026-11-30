@@ -142,3 +142,74 @@ def connection_directional_derivative(
         )["total"]
 
     return float((shifted(+1) - shifted(-1)) / (2.0 * epsilon))
+
+
+def audit_q6_discrete_cartan_action():
+    """Instantiate the independent action on all Q6 edges and square faces."""
+    from audits.dodeca_icosa_q6_nonradial_metric import build_nonradial_q6_embedding
+    from audits.dodeca_icosa_q6_grassmann_connection import (
+        _lexicographic_procrustes_completion, _symmetric_inverse_sqrt,
+    )
+    from scripts.audit_t146_dodecahedron_q6_dual_barycentre import (
+        q6_edge_complex, q6_square_complex,
+    )
+
+    coordinates, _, _, a5_actions = build_nonradial_q6_embedding()
+    edges, edge_index, _ = q6_edge_complex()
+    squares, _, _, _ = q6_square_complex(edges, edge_index)
+    frames = np.empty((64, coordinates.shape[1], 6), dtype=float)
+    for vertex in range(64):
+        incident = np.column_stack([
+            coordinates[vertex ^ (1 << axis)] - coordinates[vertex]
+            for axis in range(6)
+        ])
+        frames[vertex] = incident @ _symmetric_inverse_sqrt(incident.T @ incident)
+
+    coframe = {}
+    transport = {}
+    for first, second in edges:
+        u, v = (first, second) if first < second else (second, first)
+        coframe[(u, v)] = frames[u].T @ (coordinates[v] - coordinates[u])
+        uv, record = _lexicographic_procrustes_completion(frames[v].T @ frames[u])
+        if not record["secondary_unique"]:
+            raise AssertionError("Q6 action requires a unique selected edge transport")
+        transport[(u, v)] = uv
+        transport[(v, u)] = uv.T
+
+    faces = []
+    for base, axis_i, axis_j in squares:
+        faces.append((
+            base,
+            base | (1 << axis_i),
+            base | (1 << axis_i) | (1 << axis_j),
+            base | (1 << axis_j),
+        ))
+    result = discrete_cartan_action(
+        faces, coframe, coframe, transport,
+        kappa_e=1.0, kappa_t=1.0, kappa_r=1.0,
+    )
+    face_lookup = {frozenset(face): i for i, face in enumerate(faces)}
+    covariance_residual = 0.0
+    for qmap, _ in a5_actions:
+        for index, face in enumerate(faces):
+            image = frozenset(int(qmap[vertex]) for vertex in face)
+            target = face_lookup[image]
+            left = result["faces"][index]
+            right = result["faces"][target]
+            covariance_residual = max(
+                covariance_residual,
+                abs(left["torsion_norm"] - right["torsion_norm"]),
+                abs(left["holonomy_trace"] - right["holonomy_trace"]),
+            )
+    orthogonality_residual = max(
+        row["holonomy_orthogonality_residual"] for row in result["faces"]
+    )
+    return {
+        "q6_vertices": 64,
+        "q6_edges": len(edges),
+        "q6_square_faces": len(faces),
+        "action": {key: result[key] for key in ("total", "coframe_anchor", "torsion", "curvature")},
+        "maximum_face_holonomy_orthogonality_residual": orthogonality_residual,
+        "a5_face_scalar_covariance_residual": covariance_residual,
+        "a5_group_order": len(a5_actions),
+    }
