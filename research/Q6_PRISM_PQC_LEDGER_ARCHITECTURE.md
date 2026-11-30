@@ -163,3 +163,22 @@ curvature and torsion have identical physical units or coupling. Continuum
 convergence and physical interpretation remain open.
 
 Files: `scripts/q6_geometry_audit.py`, `tests/test_q6_geometry_audit.py`.
+
+
+### Block binding (validity gate to ledger commitment)
+
+The geometry certificate can now be supplied to `Q6Ledger.append(...,
+geometry_certificate=...)`. The ledger independently recomputes the 240-face
+certificate before accepting the append, then places its commitment in the
+canonical block header. Consequently the block hash changes when the Cartan
+profile changes, and the existing BFT vote signature over that block hash
+transitively binds the geometry commitment. During chain verification, a
+certificate-bearing block is rejected unless a caller supplies an independent
+`geometry_verifier` that recomputes and accepts the committed root. Legacy
+blocks without a geometry certificate remain supported as explicitly
+uncertified records.
+
+This closes the data-binding gap for the prototype. It does not by itself
+upgrade BFT fault tolerance, implement view-change, or make the SHA-256
+commitment a proof of physical correctness. Production validators must run
+the same independently audited geometric verifier before signing PREPARE.
