@@ -213,3 +213,8 @@ def audit_q6_discrete_cartan_action():
         "a5_face_scalar_covariance_residual": covariance_residual,
         "a5_group_order": len(a5_actions),
     }
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(audit_q6_discrete_cartan_action(), indent=2, sort_keys=True))
