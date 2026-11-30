@@ -3,6 +3,7 @@ import unittest
 from audits.q6_e0_limit import (
     bernoulli_flip_invariance_checks,
     finite_cube_selector_audit,
+    finite_prefix_convergence_audit,
     finite_flip_equivalent,
     finite_selector,
     limit_obstruction_examples,
@@ -29,6 +30,13 @@ class TestQ6E0FiniteSelectorLimit(unittest.TestCase):
         self.assertIn("not by finite truncation", result["warning"])
         for example in result["examples"].values():
             self.assertTrue(example["finite_selectors_are_in_finite_flip_orbit"])
+
+    def test_coordinatewise_stabilization_on_finite_prefix(self):
+        x = (1, 0, 1, 1, 0, 1, 0, 1)
+        result = finite_prefix_convergence_audit(x, len(x))
+        self.assertEqual(result["status"], "EXACT_FINITE_PREFIX_CHECK")
+        self.assertGreater(result["coordinate_stabilization_checks"], 0)
+        self.assertIn("finite truncation", result["scope"])
 
     def test_bernoulli_finite_cylinder_invariance(self):
         result = bernoulli_flip_invariance_checks(5)
