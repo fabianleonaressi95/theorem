@@ -22,7 +22,7 @@ on:
       - "research/Q6_MULTIFRACTAL_LOG_ANISOTROPIC_TRIPLETS_CARTAN_TORSION.md"
       - "scripts/audit_q6_lorentzian_sl2c_cartan.py"
       - "tests/test_q6_lorentzian_sl2c_cartan.py"
-      - "audits/q6_fisher_cartan_bridge.py"
+      - "audits/q6_radial_shell_isotropy.py"\n      - "tests/test_q6_radial_shell_isotropy.py"\n      - "research/Q6_RADIAL_SHELL_ISOTROPY_PREFLIGHT_2026-11-30.md"\n      - "audits/q6_fisher_cartan_bridge.py"
       - "tests/test_q6_fisher_cartan_bridge.py"
       - "research/Q6_FISHER_CARTAN_EXECUTABLE_BRIDGE_2026-11-30.md"
       - "theorems/T169-q6-lorentzian-sl2c-cartan-links.md"
@@ -63,7 +63,7 @@ on:
       - "research/Q6_STOCHASTIC_MULTIFRACTAL_LOGS_METALLIC_SUPERGOLDEN.md"
       - "scripts/audit_q6_lorentzian_sl2c_cartan.py"
       - "tests/test_q6_lorentzian_sl2c_cartan.py"
-      - "audits/q6_fisher_cartan_bridge.py"
+      - "audits/q6_radial_shell_isotropy.py"\n      - "tests/test_q6_radial_shell_isotropy.py"\n      - "research/Q6_RADIAL_SHELL_ISOTROPY_PREFLIGHT_2026-11-30.md"\n      - "audits/q6_fisher_cartan_bridge.py"
       - "tests/test_q6_fisher_cartan_bridge.py"
       - "research/Q6_FISHER_CARTAN_EXECUTABLE_BRIDGE_2026-11-30.md"
       - "theorems/T169-q6-lorentzian-sl2c-cartan-links.md"
@@ -149,7 +149,7 @@ jobs:
         run: python -m unittest discover -s tests -p "test_q6_fisher_cartan_bridge.py" -v
       - name: Audit finite Q6 Fisher-Cartan response tensor
         run: python -m audits.q6_fisher_cartan_bridge
-      - name: Test exact Q6 4-skeleton homological obstruction
+      - name: Test Q6 radial-shell and angular-isotropy preflight\n        run: python -m unittest discover -s tests -p "test_q6_radial_shell_isotropy.py" -v\n      - name: Audit Q6 radial shells and angular isotropy\n        run: python audits/q6_radial_shell_isotropy.py\n      - name: Test exact Q6 4-skeleton homological obstruction
         run: python -m unittest discover -s tests -p "test_q6_4skeleton_homology_t170.py" -v
       - name: Audit exact Q6 4-skeleton homology over the rationals
         run: python scripts/audit_q6_q6_4skeleton_homology_t170.py
