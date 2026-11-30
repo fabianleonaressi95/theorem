@@ -42,6 +42,14 @@ class TestDodecaIcosaQ6C3(unittest.TestCase):
         self.assertEqual(sum(abs(x) < 1e-9 for x in spectra[0]), 1)
         self.assertTrue(all(x > 1e-9 for s in spectra[1:] for x in s))
 
+    def test_natural_q6_edge_incidence_is_c3_invariant_but_not_flag_graph_isomorphic(self):
+        audit = self.result["incidence_bridge_audit"]
+        self.assertEqual(audit["q6_pair_boundary_edge_counts"], (8,))
+        self.assertEqual(audit["q6_pair_edge_incidence_c3_commutator_inf"], 0)
+        self.assertIsNotNone(audit["q6_pair_edge_incidence_regular_degree"])
+        self.assertNotEqual(audit["q6_pair_edge_incidence_regular_degree"], 3)
+        self.assertTrue(audit["canonical_edge_incidence_degree_obstruction"])
+
     def test_flag_pair_sets_are_c3_isomorphic_but_map_is_not_geometric(self):
         self.assertTrue(self.result["flag_pair_c3_equivariant_bijection_exists"])
         self.assertFalse(self.result["map_is_geometric_or_incidence_preserving"])
