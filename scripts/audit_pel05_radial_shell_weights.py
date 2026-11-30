@@ -45,11 +45,11 @@ def main() -> None:
 
     assert all(w > 0.0 for w in wd)
     assert all(w > 0.0 for w in wn)
-    assert isclose(sum(wd) + dirichlet_inner_tail(n_shells), 1.0, abs_tol=TOL)
-    assert isclose(sum(wn) + neumann_inner_tail(n_shells), 1.0, abs_tol=TOL)
+    assert isclose(sum(wd) + dirichlet_inner_tail(n_shells), 1.0, rel_tol=0.0, abs_tol=TOL)
+    assert isclose(sum(wn) + neumann_inner_tail(n_shells), 1.0, rel_tol=0.0, abs_tol=TOL)
     assert abs(wd[0] - wn[0]) > 0.4
-    assert isclose(wd[0], 0.27445839190778487, abs_tol=5.0e-15)
-    assert isclose(wn[0], 0.7639320225002103, abs_tol=5.0e-15)
+    assert isclose(wd[0], 0.27445839190778487, rel_tol=0.0, abs_tol=5.0e-15)
+    assert isclose(wn[0], 0.7639320225002103, rel_tol=0.0, abs_tol=5.0e-15)
 
     print("PEL-05 radial shell-weight audit: PASS")
     print(f"phi = {PHI:.15f}")
