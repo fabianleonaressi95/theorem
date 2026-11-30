@@ -86,32 +86,31 @@ def q6_manybody_hamiltonian(particles, interaction, *, hopping=1.0):
 
 
 def one_body_density_matrix(state, particles):
-    """Return gamma[p,q]=<a_q^dagger a_p>, with trace gamma=N."""
+    """Return gamma[p,q]=<a_q^dagger a_p>, with trace gamma=N.
+
+    Compute the 64 annihilated (N-1)-body vectors and form their Gram matrix.
+    This is algebraically identical to summing all Fock transitions, but avoids
+    an O(64^2 * dim(F_N)) Python-level transition loop.
+    """
     N = int(particles)
+    if N < 2:
+        raise ValueError("particles must be >=2")
     basis = fock_basis(N)
-    state = np.asarray(state, dtype=complex)
-    if state.shape != (len(basis),):
+    lower_basis = fock_basis(N - 1)
+    if np.asarray(state).shape != (len(basis),):
         raise ValueError("state dimension does not match the N-boson Fock basis")
-    lookup = {occ: i for i, occ in enumerate(basis)}
-    gamma = np.zeros((64, 64), dtype=complex)
+    lower_lookup = {occ: i for i, occ in enumerate(lower_basis)}
+    annihilated = np.zeros((64, len(lower_basis)), dtype=complex)
+    state = np.asarray(state, dtype=complex)
     for source, occ_tuple in enumerate(basis):
-        occ = np.asarray(occ_tuple, dtype=np.int16)
         amplitude = state[source]
-        for p in np.flatnonzero(occ):
-            np_count = int(occ[p])
-            for q in range(64):
-                if p == q:
-                    target = source
-                    factor = float(np_count)
-                else:
-                    new_occ = occ.copy()
-                    new_occ[p] -= 1
-                    nq = int(new_occ[q])
-                    new_occ[q] += 1
-                    target = lookup[tuple(int(v) for v in new_occ)]
-                    factor = float(np.sqrt(np_count * (nq + 1)))
-                gamma[p, q] += np.conjugate(state[target]) * amplitude * factor
-    return gamma
+        for p, count in enumerate(occ_tuple):
+            if count:
+                lower = list(occ_tuple)
+                lower[p] -= 1
+                target = lower_lookup[tuple(lower)]
+                annihilated[p, target] = np.sqrt(count) * amplitude
+    return annihilated @ annihilated.conj().T
 
 
 def hartree_fixed_geometry(phi0, interaction, *, final_time=0.1, samples=9,
