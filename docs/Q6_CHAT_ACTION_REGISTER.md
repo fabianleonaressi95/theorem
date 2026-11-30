@@ -71,3 +71,10 @@ This register prevents earlier user instructions from disappearing when work mov
 - De Aquino's formula is treated as a sourced theoretical proposal, not an established physical law.
 - No anomaly score changes transaction, block, signature, geometry or consensus validity.
 - A clean statistical profile cannot override deterministic rejection; a dynamic anomaly cannot by itself prove a cryptographic violation.
+
+
+## 5. CI finding and numerical correction
+
+The first integrated Actions run (run 33, commit `83c7854`) reported 22 passing tests and one failure: the full-Q6 Hodge harmonic residual was approximately 0.289 under the runner's NumPy/LAPACK stack. This was a numerical projector issue, not a change to the combinatorial Betti result.
+
+The branch now constructs the exact/coexact orthogonal projectors from SVD bases with an explicit relative singular-value cutoff, rather than relying on default `numpy.linalg.pinv` rank heuristics. The chronological train-only EDMD scaling correction is retained. The corrected branch must be rerun in Actions before this regression is marked passed.
