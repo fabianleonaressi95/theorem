@@ -98,56 +98,82 @@ def apply_robust_normalizer(values, fitted):
     return np.maximum(0.0, (x - fitted["median"]) / fitted["scale"])
 
 
+def _spectral_series(residuals, weights, tau):
+    r = np.asarray(residuals, dtype=float)
+    w = np.asarray(weights, dtype=float)
+    if r.ndim == 1:
+        if w.shape != r.shape:
+            raise ValueError("1-D residuals require matching per-window weights")
+        if np.any(w < 0) or not np.all(np.isfinite(r)) or not np.all(np.isfinite(w)):
+            raise ValueError("invalid residuals/weights")
+        return w * np.maximum(0.0, r - tau)
+    if r.ndim == 2:
+        if w.shape == (r.shape[1],):
+            w = np.broadcast_to(w, r.shape)
+        if w.shape != r.shape or np.any(w < 0):
+            raise ValueError("2-D weights must be per-mode or match residual matrix")
+        if not np.all(np.isfinite(r)) or not np.all(np.isfinite(w)):
+            raise ValueError("invalid residuals/weights")
+        return np.sum(w * np.maximum(0.0, r - tau), axis=1) / (np.sum(w, axis=1) + 1e-12)
+    raise ValueError("residual arrays must be 1-D or 2-D")
+
+
 def sweep_tau_sigma(
     train_residuals, train_weights, validation_normal_residuals,
     validation_normal_weights, validation_perturbation_residuals,
     validation_perturbation_weights, tau_quantiles=(0.90, 0.95, 0.975, 0.99),
     sigma_etas=(1e-4, 1e-3, 1e-2, 5e-2, 1e-1, 0.25, 0.5),
 ):
-    """Joint validation sweep; never accepts final-test data.
+    """Joint validation sweep; tau from train-normal residuals only.
 
-    tau candidates come from TRAIN-NORMAL residual quantiles. The baseline
-    normalizer is fitted to TRAIN-NORMAL raw spectral pressure for each tau.
-    Validation normal/perturbation are evaluation-only.
+    Residual input may be (windows,) or (windows,modes). For the latter,
+    weights are either one per mode or one per window/mode. Validation data
+    evaluate frozen candidates and never fit centers/scales.
     """
-    tr = _finite_1d(train_residuals, "train_residuals")
-    vn = _finite_1d(validation_normal_residuals, "validation_normal_residuals")
-    vp = _finite_1d(validation_perturbation_residuals, "validation_perturbation_residuals")
-    tw = np.asarray(train_weights, float)
-    nw = np.asarray(validation_normal_weights, float)
-    pw = np.asarray(validation_perturbation_weights, float)
-    if tw.shape != tr.shape or nw.shape != vn.shape or pw.shape != vp.shape:
-        raise ValueError("each weight vector must match its residual vector")
+    tr = np.asarray(train_residuals, dtype=float)
+    vn = np.asarray(validation_normal_residuals, dtype=float)
+    vp = np.asarray(validation_perturbation_residuals, dtype=float)
+    if tr.ndim not in (1, 2) or vn.ndim != tr.ndim or vp.ndim != tr.ndim:
+        raise ValueError("train/validation residual arrays must share 1-D or 2-D shape")
+    if tr.shape[1:] != vn.shape[1:] or tr.shape[1:] != vp.shape[1:]:
+        raise ValueError("train and validation mode dimensions must match")
+    if not all(np.all(np.isfinite(x)) for x in (tr, vn, vp)):
+        raise ValueError("residuals must be finite")
     if not tau_quantiles or not sigma_etas or any(e <= 0 for e in sigma_etas):
         raise ValueError("invalid sweep grid")
     rows = []
     for q in tau_quantiles:
         if not 0.5 < q < 1:
             raise ValueError("tau quantiles must be in (0.5,1)")
-        tau = float(np.quantile(tr, q, method="higher"))
-        train_raw = np.maximum(0.0, tr - tau) * tw
-        train_raw = train_raw / (np.sum(tw) + 1e-12)
+        tau = float(np.quantile(tr.reshape(-1), q, method="higher"))
+        train_raw = _spectral_series(tr, train_weights, tau)
+        normal_raw = _spectral_series(vn, validation_normal_weights, tau)
+        perturb_raw = _spectral_series(vp, validation_perturbation_weights, tau)
+        center = float(np.median(train_raw))
+        mad = float(1.4826 * np.median(np.abs(train_raw - center)))
+        q25, q75 = np.quantile(train_raw, [.25, .75])
+        iqr = float(.7413 * (q75 - q25))
         ref = robust_scale_reference(train_raw)
-        train_center = float(np.median(train_raw))
-        vn_raw = spectral_pressure(vn, nw, tau)
-        vp_raw = spectral_pressure(vp, pw, tau)
         for eta in sigma_etas:
             floor = float(eta * ref)
-            fit = {"median": train_center, "scale": max(
-                1.4826 * np.median(np.abs(train_raw - train_center)),
-                0.7413 * (np.quantile(train_raw, .75) - np.quantile(train_raw, .25)),
-                floor), "floor_used": False}
-            fit["floor_used"] = fit["scale"] == floor
-            sn = max(0.0, (vn_raw - fit["median"]) / fit["scale"])
-            sp = max(0.0, (vp_raw - fit["median"]) / fit["scale"])
-            rows.append({"tau_quantile": float(q), "tau_res": tau,
-                         "sigma_eta": float(eta), "sigma_min": floor,
-                         "validation_normal_score": sn,
-                         "validation_perturbation_score": sp,
-                         "separation": sp - sn,
-                         "floor_dominates": fit["floor_used"]})
+            scale = max(mad, iqr, floor)
+            sn = np.maximum(0.0, (normal_raw - center) / scale)
+            sp = np.maximum(0.0, (perturb_raw - center) / scale)
+            rows.append({
+                "tau_quantile": float(q), "tau_res": tau,
+                "sigma_eta": float(eta), "sigma_min": floor,
+                "normal_q95": float(np.quantile(sn, .95)),
+                "normal_q99": float(np.quantile(sn, .99)),
+                "normal_max": float(np.max(sn)),
+                "perturbation_median": float(np.median(sp)),
+                "perturbation_q90": float(np.quantile(sp, .90)),
+                "separation": float(np.median(sp) - np.quantile(sn, .99)),
+                "floor_dominates": bool(scale == floor),
+                "train_activation_fraction": float(np.mean(train_raw > 0)),
+                "validation_normal_activation_fraction": float(np.mean(normal_raw > 0)),
+                "validation_perturbation_activation_fraction": float(np.mean(perturb_raw > 0)),
+            })
     return rows
-
 
 def koopman_aggregate(scores, weights=(1/3, 1/3, 1/3), kappa=None):
     """Aggregate three nonnegative z-scores while preserving attribution."""
@@ -292,3 +318,99 @@ def plateau_diagnostics(times, eta_cumulative, relative_range_limit=.05,
                             "relative_range": rr, "relative_slope": rs,
                             "median": float(np.median(yy))})
     return out
+
+
+def fit_robust_scale(values, sigma_min, method="hybrid"):
+    """MAD, IQR or hybrid robust scale; all values must be training-normal."""
+    x = _finite_1d(values, "values")
+    if sigma_min <= 0:
+        raise ValueError("sigma_min must be positive")
+    med = float(np.median(x))
+    mad = float(1.4826 * np.median(np.abs(x - med)))
+    q25, q75 = np.quantile(x, [.25, .75])
+    iqr = float(.7413 * (q75 - q25))
+    if method == "mad":
+        raw = mad
+    elif method == "iqr":
+        raw = iqr
+    elif method == "hybrid":
+        raw = max(mad, iqr)
+    else:
+        raise ValueError("method must be mad, iqr or hybrid")
+    return {"median": med, "mad_scale": mad, "iqr_scale": iqr,
+            "scale": max(raw, float(sigma_min)),
+            "floor_used": bool(raw < sigma_min), "method": method}
+
+
+def fit_load_binned_normalizers(load_train, signals_train, n_bins=4,
+                                sigma_min=1e-6, min_bin_count=20,
+                                shrinkage_kappa=20.0, scale_method="hybrid"):
+    """Fit load quantiles and robust channel stats on training-normal only.
+
+    signals_train maps channel -> 1-D array aligned to load_train. Sparse bins
+    shrink toward global training stats; empty bins use global fallback.
+    """
+    load = _finite_1d(load_train, "load_train")
+    if n_bins < 1 or min_bin_count < 1 or shrinkage_kappa < 0:
+        raise ValueError("invalid bin/shrinkage settings")
+    if not signals_train:
+        raise ValueError("signals_train cannot be empty")
+    edges = np.unique(np.quantile(load, np.linspace(0, 1, n_bins + 1)))
+    if edges.size < 2:
+        edges = np.array([-np.inf, np.inf])
+    bins = np.clip(np.digitize(load, edges[1:-1], right=False), 0, len(edges)-2)
+    fitted = {"edges": edges.tolist(), "n_bins": int(len(edges)-1), "channels": {}}
+    for name, values in signals_train.items():
+        x = _finite_1d(values, f"signals_train[{name}]")
+        if x.shape != load.shape:
+            raise ValueError("all signal arrays must align with load_train")
+        global_fit = fit_robust_scale(x, sigma_min, scale_method)
+        local = []
+        for b in range(len(edges)-1):
+            xb = x[bins == b]
+            n = len(xb)
+            if n == 0:
+                local.append({"median": global_fit["median"], "scale": global_fit["scale"],
+                              "count": 0, "fallback": "global"})
+                continue
+            raw = fit_robust_scale(xb, sigma_min, scale_method)
+            if n < min_bin_count:
+                gamma = n / (n + shrinkage_kappa) if n + shrinkage_kappa else 1.0
+                median = gamma * raw["median"] + (1-gamma) * global_fit["median"]
+                scale = gamma * raw["scale"] + (1-gamma) * global_fit["scale"]
+                fallback = "shrinkage"
+            else:
+                median, scale, fallback = raw["median"], raw["scale"], (
+                    "floor" if raw["floor_used"] else None)
+            local.append({"median": float(median), "scale": float(scale),
+                          "count": n, "fallback": fallback})
+        fitted["channels"][name] = {"global": global_fit, "bins": local}
+    return fitted
+
+
+def apply_load_binned_normalizers(load_values, signals, fitted):
+    load = _finite_1d(load_values, "load_values")
+    edges = np.asarray(fitted["edges"], dtype=float)
+    bins = np.clip(np.digitize(load, edges[1:-1], right=False), 0, len(edges)-2)
+    output = {}
+    for name, values in signals.items():
+        x = _finite_1d(values, f"signals[{name}]")
+        if x.shape != load.shape:
+            raise ValueError("signal and load arrays must align")
+        cfg = fitted["channels"][name]
+        z = np.empty_like(x)
+        fallback = np.empty(len(x), dtype=object)
+        for i, b in enumerate(bins):
+            params = cfg["bins"][int(b)]
+            z[i] = max(0.0, (x[i] - params["median"]) / params["scale"])
+            fallback[i] = params["fallback"]
+        output[name] = {"score": z, "fallback": fallback, "bin": bins.copy()}
+    return output
+
+
+def calibrate_alarm_threshold(normal_validation_scores, target_fpr=.01):
+    """Freeze a per-channel threshold from normal validation only."""
+    x = _finite_1d(normal_validation_scores, "normal_validation_scores")
+    if not 0 < target_fpr < 1:
+        raise ValueError("target_fpr must be in (0,1)")
+    return float(np.quantile(x, 1-target_fpr, method="higher"))
