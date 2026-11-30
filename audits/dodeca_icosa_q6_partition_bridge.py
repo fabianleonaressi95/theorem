@@ -278,7 +278,7 @@ def signed_a5_antipodal_pair_orbit_audit():
         unseen.difference_update(orbit)
     orbit_sizes = tuple(sorted(orbit_sizes))
     source_orbit_sizes = (60, 60)  # free left action of A5 on the two H3 cosets
-    stabilizer_sizes = tuple(sorted(60 // size for size in orbit_sizes))
+    stabilizer_sizes = tuple(60 // size for size in orbit_sizes)
     return {
         "group_order": len(group),
         "source_flag_orbit_sizes": source_orbit_sizes,
