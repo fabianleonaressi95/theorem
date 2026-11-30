@@ -94,53 +94,107 @@ if __name__ == "__main__":
     print(symmetry_audit())
 
 
+def _phi_add(x, y):
+    return (x[0] + y[0], x[1] + y[1])
+
+
+def _phi_mul(x, y):
+    """Multiply a+b*phi in Z[phi], using phi**2 = phi+1."""
+    a, b = x
+    c, d = y
+    return (a*c + b*d, a*d + b*c + b*d)
+
+
+def _phi_sign(x):
+    """Exact sign of a+b*phi, phi=(1+sqrt(5))/2; no floating point."""
+    a, b = x
+    y, z = 2*a + b, b  # sign(a+b*phi) = sign(y+z*sqrt(5))
+    if z == 0:
+        return (y > 0) - (y < 0)
+    if y == 0:
+        return (z > 0) - (z < 0)
+    if y > 0 and z > 0:
+        return 1
+    if y < 0 and z < 0:
+        return -1
+    if y > 0 and z < 0:
+        return 1 if y*y > 5*z*z else (-1 if y*y < 5*z*z else 0)
+    return 1 if 5*z*z > y*y else (-1 if 5*z*z < y*y else 0)
+
+
+def _phi_det3(matrix):
+    """Exact determinant of a 3x3 matrix over Z[phi]."""
+    def p(x, y, z):
+        return _phi_mul(_phi_mul(x, y), z)
+    terms = (
+        p(matrix[0][0], matrix[1][1], matrix[2][2]),
+        p(matrix[0][1], matrix[1][2], matrix[2][0]),
+        p(matrix[0][2], matrix[1][0], matrix[2][1]),
+        tuple(-v for v in p(matrix[0][2], matrix[1][1], matrix[2][0])),
+        tuple(-v for v in p(matrix[0][1], matrix[1][0], matrix[2][2])),
+        tuple(-v for v in p(matrix[0][0], matrix[1][2], matrix[2][1])),
+    )
+    return (sum(term[0] for term in terms),
+            sum(term[1] for term in terms))
+
+
 def icosahedral_signed_axis_group():
-    """Actual signed action of proper icosahedral rotations on six antipodal axes."""
-    import itertools
-    import numpy as np
-    phi=(1.0+5.0**0.5)/2.0
-    vertices=[]
-    for a in (-1,1):
-        for b in (-1,1):
-            vertices.extend((np.array((0.0,a,b*phi)),np.array((a,b*phi,0.0)),np.array((b*phi,0.0,a))))
-    unique=[]
-    for v in vertices:
-        if not any(np.allclose(v,w,atol=1e-10) for w in unique): unique.append(v)
-    vertices=unique
-    assert len(vertices)==12
-    reps,used=[],set()
-    for i,v in enumerate(vertices):
-        if i in used: continue
-        j=next(k for k,w in enumerate(vertices) if np.allclose(w,-v,atol=1e-10))
-        reps.append(v); used.update((i,j))
-    assert len(reps)==6
-    triple=next(t for t in itertools.combinations(range(12),3)
-                if abs(np.linalg.det(np.column_stack([vertices[i] for i in t])))>1e-9)
-    source=np.column_stack([vertices[i] for i in triple]); gram=source.T@source
-    rotations={}
-    for target_ids in itertools.permutations(range(12),3):
-        target=np.column_stack([vertices[i] for i in target_ids])
-        if not np.allclose(target.T@target,gram,atol=1e-9): continue
-        R=target@np.linalg.inv(source)
-        if np.linalg.det(R)<0.999999 or not np.allclose(R.T@R,np.eye(3),atol=1e-9): continue
-        image=[]
-        for v in vertices:
-            w=R@v
-            j=next((k for k,z in enumerate(vertices) if np.allclose(w,z,atol=1e-8)),None)
-            if j is None: break
-            image.append(j)
-        if len(image)==12: rotations[tuple(image)]=R
-    assert len(rotations)==60
-    group=set()
-    for R in rotations.values():
-        p,s=[],[]
-        for v in reps:
-            w=R@v
-            j=next(k for k,z in enumerate(reps) if np.allclose(w,z,atol=1e-8) or np.allclose(w,-z,atol=1e-8))
-            p.append(j); s.append(1 if np.allclose(w,reps[j],atol=1e-8) else -1)
-        group.add((tuple(p),tuple(s)))
-    assert len(group)==60
+    """Exact proper icosahedral action on six oriented antipodal axes.
+
+    Coordinates and Gram signs are computed in Z[phi], not by floating-point
+    rotation recovery. A signed permutation is accepted iff it preserves all
+    pairwise inner-product signs and has positive orientation on one basis
+    triple. Since all six vectors have equal norm and pairwise dot products
+    are +/-phi, these conditions preserve the full Gram matrix exactly.
+    """
+    # One representative from each antipodal pair of icosahedron vertices.
+    # Each coordinate is stored as (a,b) for a+b*phi.
+    vertices = (
+        ((0, 0), (1, 0), (0, 1)),
+        ((0, 0), (1, 0), (0, -1)),
+        ((1, 0), (0, 1), (0, 0)),
+        ((1, 0), (0, -1), (0, 0)),
+        ((0, 1), (0, 0), (1, 0)),
+        ((0, 1), (0, 0), (-1, 0)),
+    )
+
+    def dot_sign(i, j):
+        value = (0, 0)
+        for x, y in zip(vertices[i], vertices[j]):
+            value = _phi_add(value, _phi_mul(x, y))
+        return _phi_sign(value)
+
+    gram_sign = tuple(tuple(dot_sign(i, j) for j in range(6))
+                      for i in range(6))
+    basis = (0, 2, 4)
+    source = [[vertices[i][row] for i in basis] for row in range(3)]
+    source_orientation = _phi_sign(_phi_det3(source))
+    group = set()
+
+    for permutation in itertools.permutations(range(6)):
+        for signs in itertools.product((1, -1), repeat=6):
+            if any(
+                signs[i] * signs[j] * gram_sign[i][j]
+                != gram_sign[permutation[i]][permutation[j]]
+                for i in range(6) for j in range(i + 1, 6)
+            ):
+                continue
+            image_basis = [
+                [tuple(signs[col] * value
+                       for value in vertices[permutation[col]][row])
+                 for col in basis]
+                for row in range(3)
+            ]
+            if _phi_sign(_phi_det3(image_basis)) != source_orientation:
+                continue
+            group.add((tuple(permutation), tuple(signs)))
+
+    if len(group) != 60:
+        raise AssertionError(
+            f"exact proper icosahedral signed-axis group has order {len(group)}, expected 60"
+        )
     return group
+
 
 def square_orbit_sizes_under_signed_icosahedral_action():
     group=icosahedral_signed_axis_group()
