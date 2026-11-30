@@ -423,6 +423,7 @@ def test_grid_betti_is_disk(nx, ny):
 # ---------------------------------------------------------------------------
 
 def test_sparse_laplacians_match_dense(square):
+    pytest.importorskip("scipy")
     D0s, D1s, D2s = hodge_laplacians_sparse(square.B1, square.B2)
     D0, D1, D2 = hodge_laplacians(square.B1, square.B2)
     for S, D in ((D0s, D0), (D1s, D1), (D2s, D2)):
@@ -430,6 +431,7 @@ def test_sparse_laplacians_match_dense(square):
 
 
 def test_sparse_energy_matches_dense(square):
+    pytest.importorskip("scipy")
     _, D1s, _ = hodge_laplacians_sparse(square.B1, square.B2)
     D1 = hodge_laplacians(square.B1, square.B2)[1]
     f = np.array([1.0, -0.5, 0.25, 2.0])
@@ -437,6 +439,7 @@ def test_sparse_energy_matches_dense(square):
 
 
 def test_betti_sparse_matches_dense_on_grids():
+    pytest.importorskip("scipy")
     for nx, ny in [(1, 1), (2, 2), (3, 2)]:
         c = square_grid_complex(nx, ny)
         out = betti_sparse(c.B1, c.B2)
@@ -447,6 +450,7 @@ def test_betti_sparse_matches_dense_on_grids():
 
 
 def test_betti_sparse_unfilled_square(unfilled):
+    pytest.importorskip("scipy")
     out = betti_sparse(unfilled.B1, unfilled.B2)
     assert out["betti"] == (1, 1, 0)
 
@@ -468,9 +472,9 @@ def test_validate_boundary_matrices_rejects_bad_chain_identity(square):
 
 
 def test_validate_boundary_matrices_rejects_shape_mismatch(square):
-    with pytest.raises(ValueError, match="edge count mismatch"):
+    with pytest.raises(ValueError, match="B1 columns must equal B2 rows"):
         validate_boundary_matrices(square.B1, square.B2[:-1])
-    with pytest.raises(ValueError, match="2-D"):
+    with pytest.raises(ValueError, match="two-dimensional"):
         validate_boundary_matrices(square.B1.ravel(), square.B2)
 
 
@@ -483,6 +487,7 @@ def test_edge_energy_rejects_wrong_flow_length(square):
 
 
 def test_zero_flow_behaviour(square, unfilled):
+    pytest.importorskip("scipy")
     for c in (square, unfilled):
         D1 = hodge_laplacians(c.B1, c.B2)[1]
         z = np.zeros(c.B1.shape[1])

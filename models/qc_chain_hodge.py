@@ -179,33 +179,6 @@ def _validated_boundaries(B1: np.ndarray, B2: np.ndarray,
 
 
 def check_chain_identity(B1: np.ndarray, B2: np.ndarray) -> float:
-    """Return ||B1 @ B2||_max; zero iff the chain identity holds."""
-    P = np.asarray(B1) @ np.asarray(B2)
-    if P.size == 0:
-        return 0.0
-    return float(np.max(np.abs(P)))
-
-
-def validate_boundary_matrices(B1: np.ndarray, B2: np.ndarray,
-                               tol: float = 1e-9) -> None:
-    """Raise ``ValueError`` unless ``B1``, ``B2`` are a valid chain pair.
-
-    Checks that both are two-dimensional, that ``B1`` has one row per
-    vertex and ``B2`` has one row per edge with matching edge count,
-    and that the chain identity ``B1 @ B2 = 0`` holds within ``tol``.
-    """
-    B1 = np.asarray(B1)
-    B2 = np.asarray(B2)
-    if B1.ndim != 2 or B2.ndim != 2:
-        raise ValueError("B1 and B2 must be 2-D matrices")
-    if B1.shape[1] != B2.shape[0]:
-        raise ValueError(
-            f"edge count mismatch: B1 has {B1.shape[1]} columns but "
-            f"B2 has {B2.shape[0]} rows")
-    residual = check_chain_identity(B1, B2)
-    if residual > tol:
-        raise ValueError(
-            f"chain identity violated: ||B1 @ B2||_max = {residual}")
     """Return ||B1 @ B2||_max; validates dimensions and finite entries."""
     B1 = np.asarray(B1, dtype=float)
     B2 = np.asarray(B2, dtype=float)
@@ -215,6 +188,17 @@ def validate_boundary_matrices(B1: np.ndarray, B2: np.ndarray,
         raise ValueError("boundary matrices must contain only finite values")
     product = B1 @ B2
     return float(np.max(np.abs(product))) if product.size else 0.0
+
+
+def validate_boundary_matrices(B1: np.ndarray, B2: np.ndarray,
+                               tol: float = 1e-10) -> None:
+    """Raise ``ValueError`` unless ``B1``, ``B2`` are a valid chain pair.
+
+    Public wrapper around ``_validated_boundaries``: checks that both
+    are two-dimensional, that the edge count matches, that entries are
+    finite, and that the chain identity ``B1 @ B2 = 0`` holds.
+    """
+    _validated_boundaries(B1, B2, tol=tol)
 
 
 def hodge_laplacians(B1: np.ndarray, B2: np.ndarray):
