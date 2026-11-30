@@ -45,6 +45,17 @@ class TestDodecaIcosaQ6ChainHomology(unittest.TestCase):
         self.assertEqual(r.c3_inv_image_d3_dim, r.ker2_q6_c3_inv_dim)
         self.assertEqual(r.c3_inv_image_d3_dim, 39)
 
+    def test_modular_rank_certificate_for_full_and_invariant_chain_complexes(self):
+        r = self.result
+        self.assertEqual(r.modular_prime, 1000003)
+        self.assertEqual(r.modular_rank_d1_q6, 63)
+        self.assertEqual(r.modular_rank_d2_q6, 129)
+        self.assertEqual(r.modular_rank_d3_q6, 111)
+        self.assertEqual(r.modular_rank_d1_q6_c3_inv, 23)
+        self.assertEqual(r.modular_rank_d2_q6_c3_inv, 41)
+        self.assertEqual(r.modular_rank_d3_q6_c3_inv_image, 39)
+        self.assertEqual(r.c3_inv_image_d3_dim, r.ker2_q6_c3_inv_dim)
+
     def test_laplacian_intertwining_is_reported_as_numerical(self):
         r = self.result
         self.assertEqual(r.numerical_rank_tol, 1e-8)
