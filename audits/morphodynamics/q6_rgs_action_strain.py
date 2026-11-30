@@ -95,7 +95,7 @@ def derived_strain_modes(coframes=None):
 
 
 def action_derived_metric_hamiltonian(theta, *, amplitude=0.04,
-                                      mode_indices=(0, 1), coframes=None):
+                                      mode_indices=(0, 3), coframes=None):
     """Weighted Q6 Laplacian along two Hessian-derived Sym(4) modes."""
     if not np.isfinite(amplitude) or amplitude < 0:
         raise ValueError("amplitude must be finite and nonnegative")
@@ -120,7 +120,7 @@ def action_derived_metric_hamiltonian(theta, *, amplitude=0.04,
 
 
 def action_derived_berry_holonomy(*, band_index=8, amplitude=0.04,
-                                  steps=240, mode_indices=(0, 1),
+                                  steps=240, mode_indices=(0, 3),
                                   gap_tolerance=1e-9, overlap_tolerance=1e-4):
     """Wilson phase for a loop whose strain directions come from the action Hessian."""
     if steps < 8 or band_index < 0:
