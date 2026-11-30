@@ -60,6 +60,15 @@ The code reports a Wilson sign holonomy only when the selected eigenline
 remains spectrally isolated and neighboring overlaps pass tolerance. No pi
 phase is assumed or guaranteed.
 
+For the current Hessian-mode pair (0,3), band index 8, amplitude 0.04 and
+240 samples, the overlap guard rejects the loop: the minimum neighboring
+overlap is 8.00806e-12, below the 1e-4 threshold. Therefore **no excited-band
+Berry phase is assigned** to this action-derived cycle. The ground-state
+control (band 0) passes with trivial holonomy. This is an informative
+resolution failure, not a zero-phase result; identifying a stable excited
+eigenline requires a different mode pair, a revised loop, or a gap-aware
+subspace/Wilson treatment.
+
 **Interpretation boundary:** this is a well-defined variational extension
 candidate on the archived RGS coframes. It is not the current A13 action.
 A physical derivation requires adding this scalar metric sector (or another
