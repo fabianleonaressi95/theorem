@@ -168,8 +168,55 @@ def run_audit():
     q_cycle_error = matmul(B2, image_cycle)
 
     B3 = q6_cube_3_boundary(squares, qd2f)
-    filler, rank_d3 = rref_solve(B3, image_cycle)
-    fill_error = [[v[0] - image_cycle[i][0]
+    # Choose antipodal 3-cells with free axes (0,1,2), fixed bits
+    # (3,4,5) all zero / all one. The antipode reverses a 3-cell
+    # orientation, so the SUM of the pair is antipodally odd.
+    cube3_cells = []
+    for axes in combinations(range(6), 3):
+        fixed = [b for b in range(6) if b not in axes]
+        for mask in range(8):
+            base = sum(((mask >> k) & 1) << b for k, b in enumerate(fixed))
+            cube3_cells.append((base, axes))
+    cell_index = {cell: i for i, cell in enumerate(cube3_cells)}
+    S3 = [[Fraction(0) for _ in cube3_cells] for _ in cube3_cells]
+    for j, (base, axes) in enumerate(cube3_cells):
+        free_mask = sum(1 << a for a in axes)
+        opposite_base = (base ^ 63) & ~free_mask
+        S3[cell_index[(opposite_base, axes)]][j] = Fraction(-1)
+    w = [[Fraction(0)] for _ in cube3_cells]
+    w[cell_index[(0, (0, 1, 2))]][0] = Fraction(1)
+    w[cell_index[(56, (0, 1, 2))]][0] = Fraction(1)
+    q = matmul(B3, w)
+    q_anti_error = matmul(S2, q)
+    q_anti_error = [[q_anti_error[i][0] + q[i][0]] for i in range(len(q))]
+    w_anti_error = matmul(S3, w)
+    w_anti_error = [[w_anti_error[i][0] + w[i][0]] for i in range(len(w))]
+
+    # Rank-one correction K=q*l^T, where l(z)=1 and l is antipodally odd.
+    # Since B2*q=0, this preserves the face-boundary equation.
+    z_norm_sq = sum(v * v for v in z)
+    ell = [v / z_norm_sq for v in z]
+    K = [[q[i][0] * ell[j] for j in range(len(z))]
+         for i in range(len(squares))]
+    C2_nonzero = [[C2[i][j] + K[i][j] for j in range(len(z))]
+                  for i in range(len(squares))]
+    corrected_boundary = matmul(B2, C2_nonzero)
+    corrected_boundary_error = [[corrected_boundary[i][j] - rhs[i][j]
+                                 for j in range(len(rhs[0]))]
+                                for i in range(len(rhs))]
+    corrected_equiv_left = matmul(S2, C2_nonzero)
+    corrected_equiv_right = matmul(C2_nonzero, Sd2)
+    corrected_equiv_error = [[corrected_equiv_left[i][j] - corrected_equiv_right[i][j]
+                              for j in range(len(z))]
+                             for i in range(len(squares))]
+    corrected_image = matmul(C2_nonzero, [[v] for v in z])
+    corrected_image_error = [[corrected_image[i][0] - q[i][0]]
+                             for i in range(len(squares))]
+    corrected_image_boundary = matmul(B2, corrected_image)
+    corrected_image_nonzero = any(row[0] for row in corrected_image)
+
+    filler, rank_d3 = rref_solve(B3, corrected_image)
+    fill_error = [[v[0] - corrected_image[i][0]
                    for i, v in enumerate(matmul(B3, filler))]]
 
     # Verify the Q6 cubical chain identity d2*d3=0 exactly.
@@ -190,6 +237,13 @@ def run_audit():
         "q6_image_is_2_cycle": max_abs(q_cycle_error) == 0,
         "q6_d2_d3_zero_exact": chain_identity_error == 0,
         "q6_image_bounds_in_3_chains": max_abs(fill_error) == 0,
+        "chosen_3chain_is_antipodally_odd": max_abs(w_anti_error) == 0,
+        "chosen_2cycle_is_antipodally_odd": max_abs(q_anti_error) == 0,
+        "corrected_chain_map_boundary_exact": max_abs(corrected_boundary_error) == 0,
+        "corrected_chain_map_antipodal_equivariance": max_abs(corrected_equiv_error) == 0,
+        "corrected_fundamental_cycle_maps_to_q": max_abs(corrected_image_error) == 0,
+        "corrected_image_is_nonzero": corrected_image_nonzero,
+        "corrected_image_is_2_cycle": max_abs(corrected_image_boundary) == 0,
     }
     if not all(checks.values()):
         raise AssertionError({
@@ -217,6 +271,10 @@ def run_audit():
         "dodecahedron_fundamental_cycle": [str(v) for v in z],
         "image_cycle_support": image_support,
         "image_cycle_nonzero": bool(image_support),
+        "corrected_image_cycle_support": sum(bool(row[0]) for row in corrected_image),
+        "corrected_image_cycle_nonzero": corrected_image_nonzero,
+        "chosen_q6_2cycle_coefficients": [str(row[0]) for row in q],
+        "chosen_q6_3chain_support": sum(bool(row[0]) for row in w),
         "q6_three_chain_filler_support": filler_support,
         "max_denominator_C2": max(denominators, default=1),
         "max_denominator_filler": max(filler_denominators, default=1),
@@ -231,18 +289,19 @@ def run_audit():
         },
         "checks": checks,
         "interpretation": (
-            "The deterministic rational antipodally equivariant T146 chain "
-            "extension sends the dodecahedral fundamental 2-cycle to zero "
-            "already in the Q6 2-chain group. Hence this particular chain map "
-            "does not detect or transport the RP2 orientation class into a "
-            "nonzero Q6 2-cycle; no nontrivial 3-cell filling is needed. "
-            "This is a negative result about the chosen extension, not a "
-            "no-go theorem for every possible chain map or a physical charge."
+            "The zero-free-variable RREF extension annihilates the source "
+            "fundamental cycle, but an explicit rank-one correction by an "
+            "antipodally odd Q6 2-cycle gives a second exact equivariant chain "
+            "map that sends the dodecahedral fundamental cycle to a nonzero "
+            "class in the Q6 2-skeleton. That class is a boundary after the "
+            "Q6 3-cells are restored, so it is nonzero in truncated-skeleton "
+            "homology but zero in full-cube homology."
         ),
         "scope": (
-            "Deterministic rational solution with free variables zero followed "
-            "by antipodal averaging. It is not a canonical embedding, chain "
-            "equivalence, or derivation of 1/120."
+            "The corrected map is a rational equivariant chain map, but its "
+            "rank-one cycle correction is a controlled algebraic choice, not "
+            "a canonical geometric face filling or chain equivalence. It does "
+            "not derive 1/120."
         ),
     }
 
