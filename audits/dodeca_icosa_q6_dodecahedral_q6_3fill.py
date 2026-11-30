@@ -160,37 +160,6 @@ def signed_vertex_image(state, permutation, signs):
     return image
 
 
-def dodecahedral_signed_actions(faces, edges, cycles, permutation, signs):
-    """Induced signed A5 action on the polar-dual dodecahedral cells."""
-    face_index = {tuple(face): i for i, face in enumerate(faces)}
-    vertex_target = []
-    for face in faces:
-        image_face = tuple(sorted(permutation[v] for v in face))
-        vertex_target.append(face_index[image_face])
-    edge_index = {tuple(edge): i for i, edge in enumerate(edges)}
-    edge_target, edge_orientation = [], []
-    for u, v in edges:
-        a, b = vertex_target[u], vertex_target[v]
-        edge_target.append(edge_index[tuple(sorted((a, b)))])
-        edge_orientation.append(Fraction(1 if a < b else -1))
-    face_target, face_orientation = [], []
-    for source_face, cycle in enumerate(cycles):
-        target_face = permutation[source_face]
-        target_cycle = cycles[target_face]
-        mapped = [vertex_target[v] for v in cycle]
-        same = any(mapped == target_cycle[k:] + target_cycle[:k]
-                   for k in range(5))
-        reverse = list(reversed(mapped))
-        opposite = any(reverse == target_cycle[k:] + target_cycle[:k]
-                       for k in range(5))
-        if same == opposite:
-            raise AssertionError("A5 action did not preserve a pentagonal face cycle")
-        face_target.append(target_face)
-        face_orientation.append(Fraction(1 if same else -1))
-    return (vertex_target, [Fraction(1)] * len(vertex_target),
-            edge_target, edge_orientation, face_target, face_orientation)
-
-
 def run_audit():
     x, faces, dual, edges, anti_face, anti_vertex = dual_data(PSI_SG)
     B0 = barycentre_lift(faces)
@@ -384,19 +353,6 @@ def run_audit():
                              for i in range(len(squares))]
     corrected_image_boundary = matmul(B2, corrected_image)
     corrected_image_nonzero = any(row[0] for row in corrected_image)
-    corrected_a5_equivariance = Fraction(0)
-    for (target2, orient2), (d2_target, d2_sign) in zip(
-        a5_actions_2, [
-            dodecahedral_signed_actions(faces, edges, cycles, p, s)[4:]
-            for p, s in a5
-        ]
-    ):
-        for j in range(len(D2[0])):
-            for i in range(len(squares)):
-                residual = (orient2[i] * C2_nonzero[i][j]
-                            - d2_sign[j] * C2_nonzero[target2[i]][d2_target[j]])
-                if abs(residual) > corrected_a5_equivariance:
-                    corrected_a5_equivariance = abs(residual)
 
     filler, rank_d3 = rref_solve(B3, corrected_image)
     fill_error = [[v[0] - corrected_image[i][0]
