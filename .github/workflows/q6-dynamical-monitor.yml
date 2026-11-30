@@ -6,6 +6,9 @@ on:
     paths:
       - "scripts/q6_dynamical_monitor.py"
       - "tests/test_q6_dynamical_monitor.py"
+      - "scripts/q6_monitoring_validation.py"
+      - "tests/test_q6_monitoring_validation.py"
+      - "docs/Q6_CHAT_ACTION_REGISTER.md"
       - ".github/workflows/q6-dynamical-monitor.yml"
   pull_request:
     paths:
@@ -21,4 +24,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install --upgrade pip numpy pytest
-      - run: python -m pytest -q tests/test_q6_dynamical_monitor.py
+      - run: python -m pytest -q tests/test_q6_dynamical_monitor.py tests/test_q6_monitoring_validation.py
