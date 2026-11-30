@@ -699,9 +699,10 @@ Section 3.14 computes a 39-dimensional numerical (C_3)-invariant kernel of
 nonzero classes in that truncated complex only because its 3-chain group is
 omitted. This audit restores all 3-cells of the six-cube. There are
 \[
-\binom{6}{3}2^3=1600
+\binom{6}{3}2^3=160
 \]
-oriented cubical 3-cells.
+oriented cubical 3-cells. The signed (C_3)-orbit-sum basis dimensions
+in degrees 0 through 3 are ((24,64,80,56)).
 
 The implementation constructs the standard alternating cubical boundary
 \[
