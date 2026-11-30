@@ -8,7 +8,7 @@ import numpy as np
 
 def q6_boundaries() -> Tuple[np.ndarray, np.ndarray]:
     vertices=list(itertools.product((0,1), repeat=6))
-    edges=[(v,i) for v in vertices if v[i]==0 for i in range(6)]
+    edges=[(v,i) for v in vertices for i in range(6) if v[i]==0]
     faces=[(v,i,j) for v in vertices for i in range(6) for j in range(i+1,6) if v[i]==v[j]==0]
     vi={v:k for k,v in enumerate(vertices)}; ei={e:k for k,e in enumerate(edges)}
     b1=np.zeros((64,192),dtype=np.int64); b2=np.zeros((192,240),dtype=np.int64)
