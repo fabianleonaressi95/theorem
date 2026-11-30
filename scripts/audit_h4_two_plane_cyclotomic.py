@@ -180,6 +180,27 @@ assert matrix_add_exact(
     matmul_exact(G_exact, K3_exact)
 ) == [[ZERO for _ in range(4)] for _ in range(4)]
 
+# ---------------- Exact Vesica-to-pentagon length bridge ----------------
+# Sparavigna-Baldi construction, with common radius r=1:
+# Vesica chord / centre distance = sqrt(3).
+# The auxiliary construction gives OH/r = 1/phi and
+# (pentagon side/r)^2=(5-sqrt(5))/2,
+# (pentagon diagonal/r)^2=(5+sqrt(5))/2.
+phi_exact = (F(1, 2), F(1, 2))
+invphi_exact = (F(-1, 2), F(1, 2))
+phi2_exact = qmul(phi_exact, phi_exact)
+invphi2_exact = qmul(invphi_exact, invphi_exact)
+ell2_exact = qadd(ONE, invphi2_exact)
+diag2_exact = qadd(ONE, phi2_exact)
+s36_2_exact = qsub((F(2), F(0)), qscale(cos72, F(2)))
+s72_2_exact = qsub((F(2), F(0)), qscale(cos144, F(2)))
+assert invphi2_exact == (F(3, 2), F(-1, 2))
+assert ell2_exact == (F(5, 2), F(-1, 2))
+assert diag2_exact == (F(5, 2), F(1, 2))
+assert ell2_exact == s36_2_exact
+assert diag2_exact == s72_2_exact
+assert qmul(ell2_exact, phi2_exact) == diag2_exact
+
 # ---------------- Floating-point full-group enumeration ----------------
 PHI = (1.0 + math.sqrt(5.0)) / 2.0
 G = np.array([
