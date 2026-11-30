@@ -34,7 +34,7 @@ class TestDiscreteCartanAction(unittest.TestCase):
         self.assertLess(result["a5_edge_transport_covariance_residual"], 1e-7)
         self.assertLess(result["a5_face_holonomy_trace_covariance_residual"], 1e-7)
         self.assertLess(result["a5_face_torsion_norm_covariance_residual"], 1e-7)
-        self.assertTrue(np.isfinite(result["a5_edge_coframe_covariance_residual"]))
+        self.assertLess(result["a5_edge_coframe_covariance_residual"], 1e-7)
         self.assertTrue(np.isfinite(result["a5_face_torsion_norm_covariance_residual"]))
         self.assertLess(result["maximum_face_holonomy_orthogonality_residual"], 1e-7)
         self.assertTrue(np.isfinite(result["action"]["total"]))
@@ -95,7 +95,8 @@ class TestDiscreteCartanAction(unittest.TestCase):
         for (a, b), value in self.e.items():
             eg[(a, b)] = gauges[a] @ value
             e0g[(a, b)] = gauges[a] @ self.e0[(a, b)]
-            ug[(a, b)] = gauges[b] @ self.u[(a, b)] @ gauges[a].T
+        for (a, b), value in self.u.items():
+            ug[(a, b)] = gauges[b] @ value @ gauges[a].T
         base = discrete_cartan_action(self.faces, self.e, self.e0, self.u)
         transformed = discrete_cartan_action(self.faces, eg, e0g, ug)
         self.assertAlmostEqual(base["total"], transformed["total"], places=12)
