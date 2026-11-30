@@ -187,3 +187,114 @@ The exact mapping between the reported simulator model and the finite Q6 constru
 | PSU/Anti-Twin identification | OPEN |
 | Continuum and physical realization | OPEN |
 | New theorem or experimental validation | None claimed |
+
+
+## 12. Multidimensional Green–Kubo bridge
+
+### 12.1 Meaning of “multidimensional”
+
+In this dossier the term has three distinct meanings, which must not be conflated:
+
+1. **Representation dimension:** an irreducible representation of the permutation group indexed by a Young diagram may have dimension greater than one. This is the exchange/statistics layer.
+2. **Physical and mode indices:** observables may carry spatial, lattice-direction, internal-colour, particle-sector, and current-component indices. This is the tensor/multimode layer.
+3. **Data and response dimension:** correlation, covariance, spectral, and response functions are matrices or higher-rank tensors. This is the analysis layer.
+
+A multidimensional data tensor does not by itself establish multidimensional exchange statistics. Conversely, a higher-dimensional exchange representation does not guarantee anisotropic transport.
+
+### 12.2 Green algebra and representation bookkeeping
+
+For each candidate order p, record the selected Green parafield convention (parabosonic or parafermionic), its trilinear relations, the operator domain, vacuum representation, and number-sector restrictions. The trilinear relations are the algebraic definition to be tested; they are not replaceable by an ad hoc pairwise exchange phase.
+
+The familiar Green-ansatz realizations connect parabosonic generators with orthogonal Lie-algebra structures and parafermionic generators with symplectic structures; in superalgebraic formulations, the corresponding oscillator relations are organized using orthosymplectic Lie superalgebras such as osp(1|2n). The exact real form, parity convention, and generator normalization depend on the chosen convention and must be stated rather than inferred from the algebra name.
+
+For each particle number N, decompose the permutation representation into Young sectors:
+H_N = direct_sum_lambda (M_lambda tensor V_lambda),
+where V_lambda carries the irreducible S_N representation and M_lambda is its multiplicity space in the chosen physical Hilbert space. Record the allowed partitions, dimensions, multiplicities, and projectors. For bosons and fermions the relevant S_N irreducibles are one-dimensional; general parastatistics can involve higher-dimensional V_lambda.
+
+In spatial dimension two, braid-group representations may be relevant when configuration-space topology permits them. Do not identify a generic B_N representation or anyonic phase with Green parastatistics without a derivation. For the present Q6 graph model, begin with S_N and introduce braid data only after defining a collision-free configuration space and its topology.
+
+### 12.3 Sector-resolved current operators
+
+Let a,b label current channels. At minimum, the Q6 benchmark should distinguish:
+- six lattice directions (or an explicitly declared reduced directional basis);
+- internal colour/fibre channels;
+- particle-number and Young-diagram sectors;
+- energy/interaction contributions to the current, where the Hamiltonian defines such a decomposition.
+
+Construct a current vector J_a from the continuity equation for the chosen conserved density. Do not define a “current” merely by analogy: specify the density, continuity equation, boundary convention, and Hamiltonian. For a finite graph, edge currents should be oriented consistently with the canonical Q6 edge orientation.
+
+The correlation object is a matrix (or tensor if additional indices are retained):
+C_ab(t) = < delta J_a(t) delta J_b(0) >.
+For quantum equilibrium response, specify the ensemble and use the appropriate Kubo-transformed correlation, for example
+C^K_ab(t) = (1/beta) integral_0^beta d lambda < delta J_a(-i hbar lambda) delta J_b(t) >,
+with beta=1/(k_B T). State whether the reported quantity is unsymmetrized, symmetrized, or Kubo-transformed; these are not interchangeable at finite frequency.
+
+For a response matrix, define the normalization from the relevant linear-response convention. For heat transport in a calibrated volume V, one common convention is
+kappa_ab = 1/(k_B T^2 V) integral_0^infinity C^K_{J_a J_b}(t) dt.
+For other conserved currents, derive the prefactor from the chosen perturbation and response variable rather than reusing the thermal-conductivity prefactor. On a finite abstract Q6 graph, report the unnormalized integrated correlation or a clearly declared graph-normalized coefficient until a physical volume and units have been supplied.
+
+### 12.4 Sector and channel decomposition
+
+For a sector projector P_lambda, define the sector-restricted equilibrium state only when the Hamiltonian preserves that sector:
+[H_N,P_lambda]=0.
+Then compute C_ab^(lambda)(t) using the normalized trace or state restricted to P_lambda H_N. If sectors are coupled by the Hamiltonian, the sector-resolved equilibrium trace is not stationary; report the coupling and use the full density matrix instead.
+
+The full correlation is not automatically a simple average of sector correlations. If the equilibrium state is block diagonal with sector probabilities w_lambda, then
+C_ab(t)=sum_lambda w_lambda C_ab^(lambda)(t)
+only when the sector decomposition and normalization satisfy the stated block-diagonal assumptions. Preserve cross-sector coherences when they are physically present.
+
+For the multidimensional representation space V_lambda, retain matrix elements before taking a trace:
+C_ab^(lambda)[mu,nu](t),
+where mu,nu index a declared basis in the representation/multiplicity space. Trace or average over these indices only when justified by the state, symmetry, or superselection rule. This is the direct bridge from representation dimension to matrix-valued response; it avoids erasing the very structure the analysis is meant to detect.
+
+### 12.5 Spectral and multivariate diagnostics
+
+For every current pair, compute the finite-window estimator and its uncertainty, and compare time- and frequency-domain results:
+- C_ab(t) and the cross-spectrum S_ab(omega);
+- the Hermitian spectral matrix and its eigenvalues;
+- zero-frequency integrated response;
+- directional anisotropy and off-diagonal cross-channel terms;
+- dependence on p, particle number, Young sector, colour, interaction, and temperature;
+- covariance and mutual-information diagnostics for selected mode/colour partitions, with estimator bias and finite-size controls.
+
+The spectral matrix must satisfy the appropriate Hermiticity and positivity constraints for the selected correlation convention. Report violations as diagnostics, not as values to clip silently. Mutual information is supplementary: it is not a transport coefficient and does not replace Green–Kubo response.
+
+Use a tensor layout with named axes, e.g.
+C[time, current_a, current_b, p, N, young_sector, colour_a, colour_b].
+Store axis labels and units in machine-readable metadata. Do not flatten axes before testing symmetry, covariance, or sector structure.
+
+### 12.6 Green–Kubo validation ladder
+
+| ID | Test | Required control |
+|---|---|---|
+| GK-PX-01 | Current from continuity equation | Verify discrete continuity exactly for the declared Hamiltonian |
+| GK-PX-02 | Equilibrium stationarity | Check rho commutes with H; verify time-translation invariance within tolerance |
+| GK-PX-03 | Tensor symmetries | Check Hermiticity, index exchange, and symmetry relations appropriate to the chosen convention |
+| GK-PX-04 | Spectral positivity | Check eigenvalues of the Hermitian spectral matrix against numerical tolerance |
+| GK-PX-05 | Sector resolution | Compare full trace with weighted sector traces when block-diagonal assumptions hold |
+| GK-PX-06 | Green-order controls | Compare admissible p values and recover ordinary boson/fermion limiting sectors |
+| GK-PX-07 | Finite-window convergence | Vary trajectory length, sampling interval, burn-in, and integration cutoff |
+| GK-PX-08 | Anisotropy controls | Compare directional channels under Q6 graph automorphisms and declared symmetry breaking |
+| GK-PX-09 | Independent spectral route | Compare time-integral and zero-frequency spectral estimates |
+| GK-PX-10 | Multivariate controls | Compare covariance/information diagnostics against shuffled and factorized null controls |
+
+The established Q6 phonon–phason Green–Kubo work (T131) and the coupled phonon–phason Ornstein–Uhlenbeck benchmark (T132) are methodological precedents for finite-window estimators, correlation-block bookkeeping, and exact stochastic controls. They do not already validate a parastatistical current or a paraparticle transport coefficient. The new bridge must reuse their validated estimator conventions only after matching observable definitions and assumptions.
+
+### 12.7 Falsifiable target
+
+The central hypothesis is not that parastatistics necessarily produces a new transport law. It is:
+
+> At fixed Q6 carrier, Hamiltonian parameters, conserved density, and ensemble, changing the admissible exchange representation may change sector-resolved current correlations or their spectral matrix in a reproducible way that cannot be reproduced by an ordinary boson/fermion model with the same declared hidden internal degrees of freedom.
+
+Test this against a strong null model: ordinary bosons or fermions with explicit internal colours and matched one-body spectrum, interactions, and state preparation. A difference counts as evidence for a distinct effective description only if it survives this control, finite-size analysis, basis/gauge changes, and uncertainty estimates.
+
+If all observables can be reproduced by an ordinary-statistics model with internal degrees of freedom, record the equivalence rather than claiming a new transport signature. No new transport theorem, universal Green–Kubo coefficient, or physical paraparticle realization is claimed here.
+
+### 12.8 Crosswalk and open gates
+
+- T131: finite Q6 phonon–phason normal modes and Green–Kubo transport; reuse only the estimator/audit methodology after observable matching.
+- T132: exactly solvable coupled phonon–phason OU Green–Kubo benchmark; use as a stochastic bookkeeping and exact-correlation control, not as a parastatistics model.
+- PEX-01–PEX-09: exchange, projector, Hamiltonian, gauge, occupancy, and finite-size gates from this dossier.
+- GK-PX-01–GK-PX-10: current construction, equilibrium, tensor, spectral, sector, and convergence gates introduced here.
+
+Open: construct the Green current for a concrete Q6 parafield Hamiltonian; derive the corresponding continuity equation; establish sector stationarity; determine whether the Young-sector matrix structure survives the physical trace; compare with matched ordinary-statistics models; and only then assess any PSU/Anti-Twin or geometric-holonomy coupling.
