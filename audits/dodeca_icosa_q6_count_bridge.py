@@ -1,5 +1,6 @@
 """Exact count and symmetry-orbit audit for the dodecahedron/icosahedron/Q6 bridge."""
 from fractions import Fraction
+import itertools
 from itertools import combinations, product
 from math import comb
 
