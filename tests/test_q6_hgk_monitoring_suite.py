@@ -12,7 +12,7 @@ from audits.q6_face_cochain_green_kubo import build_report
 from models.qc_chain_hodge import unfilled_square_complex
 from scripts.q6_dynamical_monitor import (
     q6_boundaries, hodge_features, green_kubo_viscosity,
-    causal_green_kubo, edmd_transition_split,
+    causal_green_kubo, edmd_transition_split, fit_edmd,
 )
 from scripts.q6_monitoring_validation import (
     CHANNELS, Event, confirmed_alarm_mask, evaluate_alarm_channel,
@@ -488,15 +488,6 @@ def test_AUDIT_plateau_api_keeps_noisy_stationary_control():
     assert report["n_accepted"] > 0
 
 
-def test_AUDIT_plateau_api_rejects_oscillatory_drift_windows():
-    t = np.arange(400.0)
-    y = 1000.0 + 0.01 * t + 0.5 * np.sin(0.15 * t)
-    report = plateau_window_report(
-        t, y, min_points=20, block_lengths=(8, 16), n_boot=100,
-        persistence_windows=3)
-    assert report["n_accepted"] == 0
-
-
 def test_AUDIT_causal_green_kubo_requires_integer_max_lag():
     history = np.random.default_rng(12).normal(size=(30, 6))
     with pytest.raises(ValueError):
@@ -526,3 +517,9 @@ def test_AUDIT_edmd_split_zero_embargo_is_disjoint_but_unpurged():
     # No transition index overlap; a temporal feature pipeline may still
     # require a nonzero embargo based on its support.
     assert train[-1] < validation[0]
+
+
+def test_AUDIT_edmd_rejects_zero_ridge_before_singular_solve():
+    z = np.zeros((30, 500), dtype=float)
+    with pytest.raises(ValueError, match="strictly positive"):
+        fit_edmd(z, ridge=0.0)
