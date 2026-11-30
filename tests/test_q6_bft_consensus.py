@@ -102,6 +102,38 @@ class BFTTests(unittest.TestCase):
         with self.assertRaisesRegex(BFTError, "3f"):
             BFTConfig("bad", ("v0", "v1", "v2"), f=1)
 
+    def test_prepare_requires_independently_verified_cartan_block(self):
+        from scripts.q6_geometry_audit import build_q6_geometry_certificate
+        from scripts.q6_pqc_ledger import Q6Ledger
+        cert = build_q6_geometry_certificate()
+        class TestLedgerSigner:
+            key_id = "ledger-test"
+            def sign(self, message):
+                return hashlib.sha256(b"ledger-test|" + message).digest()
+        block = Q6Ledger().append(
+            0, 1, {"kind": "cartan"}, TestLedgerSigner(),
+            geometry_certificate=cert,
+        )
+        node = BFTCoordinator(config(), height=0, view=0)
+        signed_vote = make_vote(
+            config(), 0, 0, "PREPARE", block.block_hash,
+            TestOnlyValidator("v0"),
+        )
+        with self.assertRaisesRegex(BFTError, "certificate rejected"):
+            node.add_prepare_certified(
+                signed_vote, block, test_verifier, lambda _root: False
+            )
+        with self.assertRaisesRegex(BFTError, "requires a certificate"):
+            node.add_prepare_certified(
+                signed_vote, object(), test_verifier, lambda _root: True
+            )
+        result = node.add_prepare_certified(
+            signed_vote, block, test_verifier,
+            lambda root: root == cert.commitment,
+        )
+        self.assertIsNone(result)
+        self.assertEqual(len(node.prepare_votes), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
