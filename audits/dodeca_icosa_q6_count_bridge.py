@@ -92,3 +92,72 @@ def count_level_rewrite():
 if __name__ == "__main__":
     print(count_level_rewrite())
     print(symmetry_audit())
+
+
+def icosahedral_signed_axis_group():
+    """Actual signed action of proper icosahedral rotations on six antipodal axes."""
+    import itertools
+    import numpy as np
+    phi=(1.0+5.0**0.5)/2.0
+    vertices=[]
+    for a in (-1,1):
+        for b in (-1,1):
+            vertices.extend((np.array((0.0,a,b*phi)),np.array((a,b*phi,0.0)),np.array((b*phi,0.0,a))))
+    unique=[]
+    for v in vertices:
+        if not any(np.allclose(v,w,atol=1e-10) for w in unique): unique.append(v)
+    vertices=unique
+    assert len(vertices)==12
+    reps,used=[],set()
+    for i,v in enumerate(vertices):
+        if i in used: continue
+        j=next(k for k,w in enumerate(vertices) if np.allclose(w,-v,atol=1e-10))
+        reps.append(v); used.update((i,j))
+    assert len(reps)==6
+    triple=next(t for t in itertools.combinations(range(12),3)
+                if abs(np.linalg.det(np.column_stack([vertices[i] for i in t])))>1e-9)
+    source=np.column_stack([vertices[i] for i in triple]); gram=source.T@source
+    rotations={}
+    for target_ids in itertools.permutations(range(12),3):
+        target=np.column_stack([vertices[i] for i in target_ids])
+        if not np.allclose(target.T@target,gram,atol=1e-9): continue
+        R=target@np.linalg.inv(source)
+        if np.linalg.det(R)<0.999999 or not np.allclose(R.T@R,np.eye(3),atol=1e-9): continue
+        image=[]
+        for v in vertices:
+            w=R@v
+            j=next((k for k,z in enumerate(vertices) if np.allclose(w,z,atol=1e-8)),None)
+            if j is None: break
+            image.append(j)
+        if len(image)==12: rotations[tuple(image)]=R
+    assert len(rotations)==60
+    group=set()
+    for R in rotations.values():
+        p,s=[],[]
+        for v in reps:
+            w=R@v
+            j=next(k for k,z in enumerate(reps) if np.allclose(w,z,atol=1e-8) or np.allclose(w,-z,atol=1e-8))
+            p.append(j); s.append(1 if np.allclose(w,reps[j],atol=1e-8) else -1)
+        group.add((tuple(p),tuple(s)))
+    assert len(group)==60
+    return group
+
+def square_orbit_sizes_under_signed_icosahedral_action():
+    group=icosahedral_signed_axis_group()
+    unseen=q6_square_faces(); sizes=[]
+    while unseen:
+        face=next(iter(unseen)); orbit=set()
+        for p,s in group:
+            varying,fixed=face
+            nv=frozenset(p[i] for i in varying)
+            nf=tuple(sorted((p[i],bit if s[i]==1 else 1-bit) for i,bit in fixed))
+            orbit.add((nv,nf))
+        sizes.append(len(orbit)); unseen.difference_update(orbit)
+    return tuple(sorted(sizes))
+
+def signed_symmetry_audit():
+    sizes=square_orbit_sizes_under_signed_icosahedral_action()
+    return {"signed_icosahedral_group_order":len(icosahedral_signed_axis_group()),
+            "q6_square_count":len(q6_square_faces()),"square_orbit_sizes":sizes,
+            "orbit_size_histogram":{n:sizes.count(n) for n in sorted(set(sizes))},
+            "signed_action_transitive_on_squares":len(sizes)==1}
