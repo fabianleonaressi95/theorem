@@ -259,3 +259,63 @@ A5 covariance. This is positive evidence for a non-uniqueness obstruction:
 without an additional geometric or variational principle selecting a
 completion, these holonomies cannot be promoted to unique intrinsic
 curvature data.
+
+
+## 12. Lexicographic variational selection of the edge transport
+
+The scalar polar shift and the anisotropic completions above demonstrate
+non-uniqueness. The next audit therefore replaces the finite Tikhonov shift
+by an explicit two-level variational rule on each oriented edge. Write
+\(A_{uv}=F_v^T F_u\) and seek \(U_{uv}\in O(6)\).
+
+**Primary variational problem (best frame alignment):**
+\[
+\min_{U\in O(6)}\|U-A_{uv}\|_F^2
+\quad\Longleftrightarrow\quad
+\max_{U\in O(6)}\operatorname{tr}(U^T A_{uv}).
+\]
+This is the orthogonal Procrustes problem. If \(A=L\Sigma V^T\) has
+rank \(r<6\), its complete set of minimizers is
+\[
+U=L\begin{pmatrix}I_r&0\\0&W\end{pmatrix}V^T,
+\qquad W\in O(6-r).
+\]
+Thus the primary alignment criterion alone does not remove the nullspace
+freedom.
+
+**Secondary variational problem (minimum displacement):** among all primary
+minimizers, minimize \(\|U-I\|_F^2\), equivalently maximize
+\(\operatorname{tr}U\). With
+\(C=(V^T L)_{[r+1:6,r+1:6]}\), this reduces to
+\[
+\max_{W\in O(6-r)}\operatorname{tr}(CW).
+\]
+The secondary minimizer is unique exactly when \(C\) is nonsingular; it is
+then obtained by the orthogonal polar factor of \(C^T\). If \(C\) is
+singular, the audit must report residual non-uniqueness rather than silently
+choosing a basis-dependent completion.
+
+This is a lexicographic variational selection principle. It removes the
+arbitrary finite scalar shift and is covariant under simultaneous changes
+\(A\mapsto PAP^T\), \(U\mapsto PUP^T\), because both Frobenius objectives
+and the identity tie-break are conjugation invariant. It is also compatible
+with reversing an edge: uniqueness implies
+\(U_{vu}=U_{uv}^T\). The identity tie-break is an explicit modelling
+postulate (minimum displacement in the shared axis-label frame); it is not
+derived from the embedded metric alone and is not claimed to be a physical
+Cartan action.
+
+The updated audit computes the rank, nullity, secondary uniqueness margin,
+reverse-edge residual, all 60 A5 covariance tests, and all 240 square
+holonomies for this selected connection. It compares its face holonomies
+with the earlier finite-shift completion. The accompanying regression test
+requires a unique secondary minimizer on every edge, A5 covariance, reverse
+consistency, and nontrivial face holonomy. Numerical claims are recorded
+only after the corresponding GitHub Actions run completes.
+
+**Epistemic boundary:** even if the secondary minimizer is unique on all
+edges, uniqueness is conditional on the stated two-level objective. It does
+not prove that this is the unique geometrically or physically correct
+connection. It does, however, replace a tunable regularization parameter
+with a transparent variational postulate whose nullspace uniqueness can be
+audited directly.
