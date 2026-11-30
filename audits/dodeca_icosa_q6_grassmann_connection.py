@@ -79,8 +79,14 @@ def audit_q6_grassmann_connection():
 
     edge_transports = {}
     min_overlap_singular = float("inf")
+    min_raw_overlap_singular = float("inf")
+    raw_rank_deficient_edges = 0
     reverse_residual = 0.0
     for u, v in edges:
+        raw_overlap = local_frames[v].T @ local_frames[u]
+        raw_min = float(np.linalg.svd(raw_overlap, compute_uv=False).min())
+        min_raw_overlap_singular = min(min_raw_overlap_singular, raw_min)
+        raw_rank_deficient_edges += int(raw_min <= 1e-9)
         uv, sigma = transport(u, v)
         vu, sigma_reverse = transport(v, u)
         min_overlap_singular = min(min_overlap_singular, sigma, sigma_reverse)
@@ -149,6 +155,8 @@ def audit_q6_grassmann_connection():
         "ambient_embedding_dimension": dimension,
         "local_frame_dimension": 6,
         "local_tangent_min_gram_eigenvalue": local_min_eigenvalue,
+        "minimum_raw_adjacent_overlap_singular_value": min_raw_overlap_singular,
+        "raw_rank_deficient_edge_count": raw_rank_deficient_edges,
         "minimum_regularized_adjacent_overlap_singular_value": min_overlap_singular,
         "polar_regularization_shift": 2.0,
         "edge_transport_reverse_transpose_residual": reverse_residual,
@@ -164,7 +172,7 @@ def audit_q6_grassmann_connection():
         "square_holonomy_trace_max": float(traces.max()),
         "square_holonomy_determinant_values_rounded": tuple(sorted(set(np.round(determinants, 9)))),
         "connection_group": "O(6)",
-        "construction": "polar overlap of symmetric-orthonormalized incident-edge tangent frames",
+        "construction": "Tikhonov-regularized polar overlap (shift 2 I_6) of symmetric-orthonormalized incident-edge tangent frames",
         "interpretation": (
             "A5-covariant discrete Grassmann connection induced by the non-radial "
             "Q6 embedding. Nontrivial square holonomy is an extrinsic tangent-plane "
