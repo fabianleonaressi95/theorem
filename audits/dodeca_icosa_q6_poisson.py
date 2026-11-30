@@ -60,8 +60,8 @@ def flag_graph_poisson_audit():
 
     adjacency = np.zeros((n, n), dtype=float)
     for permutation in permutations:
-        for source, target in enumerate(permutation):
-            adjacency[source, target] += 1.0
+        for vertex, target in enumerate(permutation):
+            adjacency[vertex, target] += 1.0
 
     if not np.allclose(adjacency, adjacency.T):
         raise AssertionError("flag adjacency is not symmetric")
@@ -82,16 +82,16 @@ def flag_graph_poisson_audit():
     if any(distance < 0 for distance in distances):
         raise AssertionError("flag graph is disconnected")
 
-    source = np.full(n, -1.0 / n)
-    source[0] += 1.0
+    source_rhs = np.full(n, -1.0 / n)
+    source_rhs[0] += 1.0
     # Ground one vertex to remove the constant kernel, solve the remaining
     # equations, then shift the solution to zero mean.
     grounded = laplacian[1:, 1:]
     potential = np.zeros(n)
-    potential[1:] = np.linalg.solve(grounded, source[1:])
+    potential[1:] = np.linalg.solve(grounded, source_rhs[1:])
     potential -= potential.mean()
 
-    residual = float(np.linalg.norm(laplacian @ potential - source, ord=np.inf))
+    residual = float(np.linalg.norm(laplacian @ potential - source_rhs, ord=np.inf))
     shell_sizes = Counter(distances)
     shell_ranges = {}
     shell_means = {}
@@ -106,7 +106,7 @@ def flag_graph_poisson_audit():
         "flag_count": n,
         "degree": 3,
         "source": "delta_base_minus_uniform_1_over_120",
-        "source_sum": float(source.sum()),
+        "source_sum": float(source_rhs.sum()),
         "potential_mean": float(potential.mean()),
         "poisson_residual_inf": residual,
         "connected": True,
