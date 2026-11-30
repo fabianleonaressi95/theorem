@@ -17,6 +17,7 @@ class Signer(Protocol):
 
 
 Verifier = Callable[[str, bytes, bytes], bool]
+GeometryVerifier = Callable[[str], bool]
 
 
 def canonical_json(value: Any) -> bytes:
@@ -90,6 +91,7 @@ class Block:
     transactions: tuple[SignedTransaction, ...]
     merkle_root: str
     block_hash: str
+    geometry_commitment: str | None = None
 
     def header(self) -> dict[str, Any]:
         return {
@@ -97,6 +99,7 @@ class Block:
             "previous_hash": self.previous_hash,
             "transaction_ids": list(self.transaction_ids),
             "merkle_root": self.merkle_root,
+            "geometry_commitment": self.geometry_commitment,
         }
 
 
@@ -107,7 +110,7 @@ class Q6Ledger:
         self.blocks: list[Block] = []
 
     def append(self, source: int, target: int, payload: Mapping[str, Any],
-               signer: Signer) -> Block:
+               signer: Signer, geometry_certificate: object | None = None) -> Block:
         q6_edge(source, target)  # validate adjacency; preserve directed event orientation
         unsigned = {"source": source, "target": target, "payload": dict(payload)}
         message = canonical_json(unsigned)
@@ -117,14 +120,24 @@ class Q6Ledger:
         previous = self.blocks[-1].block_hash if self.blocks else "0" * 64
         height = len(self.blocks)
         root = merkle_root([txid])
+        geometry_commitment = None
+        if geometry_certificate is not None:
+            # Import lazily: ordinary ledger-only users do not need NumPy.
+            from scripts.q6_geometry_audit import verify_q6_geometry_certificate
+            if not verify_q6_geometry_certificate(geometry_certificate):
+                raise ValueError("invalid Q6 Cartan geometry certificate")
+            geometry_commitment = geometry_certificate.commitment
         header = {"height": height, "previous_hash": previous,
-                  "transaction_ids": [txid], "merkle_root": root}
+                  "transaction_ids": [txid], "merkle_root": root,
+                  "geometry_commitment": geometry_commitment}
         block_hash = digest(b"Q6BLOCK\x00" + canonical_json(header))
-        block = Block(height, previous, (txid,), (tx,), root, block_hash)
+        block = Block(height, previous, (txid,), (tx,), root, block_hash,
+                      geometry_commitment)
         self.blocks.append(block)
         return block
 
-    def verify(self, verifier: Verifier) -> bool:
+    def verify(self, verifier: Verifier,
+               geometry_verifier: GeometryVerifier | None = None) -> bool:
         previous = "0" * 64
         for height, block in enumerate(self.blocks):
             if block.height != height or block.previous_hash != previous:
@@ -132,6 +145,9 @@ class Q6Ledger:
             txids = tuple(tx.txid for tx in block.transactions)
             if txids != block.transaction_ids or merkle_root(list(txids)) != block.merkle_root:
                 return False
+            if block.geometry_commitment is not None:
+                if geometry_verifier is None or not geometry_verifier(block.geometry_commitment):
+                    return False
             for tx in block.transactions:
                 try:
                     tx.unsigned()
