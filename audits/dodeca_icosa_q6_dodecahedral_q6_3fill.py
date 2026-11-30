@@ -216,7 +216,6 @@ def run_audit():
     q_anti_error = q_local_anti_error
     w = w_local
     w_anti_error = w_local_anti_error
-    q_anti_error = [[q_anti_error[i][0] + q[i][0]] for i in range(len(q))]
     w_anti_error = matmul(S3, w)
     w_anti_error = [[w_anti_error[i][0] + w[i][0]] for i in range(len(w))]
 
