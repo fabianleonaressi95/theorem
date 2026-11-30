@@ -1159,4 +1159,4 @@ Implementation:
 
 This does not derive \(\Delta^2 f=1/120\), which remains **OPEN**.
 
-CI passed on [run 46508100259](https://github.com/fabianleonaressi95/theorem/actions/runs/46508100259): the exact rational audit and all 31 partition/two-sheet regression tests completed successfully.
+CI passed on [run 46508100259](https://github.com/fabianleonaressi95/theorem/actions/runs/46508100259): the exact rational audit and all 34 partition/two-sheet regression tests completed successfully.
