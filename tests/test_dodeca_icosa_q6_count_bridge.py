@@ -68,6 +68,23 @@ class DodecaIcosaQ6CountBridgeTests(unittest.TestCase):
         self.assertEqual(result["sevenfold_curvature_second_differences"],
                          (Fraction(7,120),)*3)
 
+    def test_dodecahedral_flag_coxeter_graph_has_120_flags(self):
+        from audits.dodeca_icosa_q6_count_bridge import dodecahedral_flag_coxeter_audit
+        result=dodecahedral_flag_coxeter_audit()
+        self.assertEqual(result["flag_count"],120)
+        self.assertEqual(result["generator_permutation_degrees"],(120,120,120))
+        self.assertEqual(result["generator_involutions"],(True,True,True))
+        self.assertTrue(all(result["coxeter_relations"].values()))
+        self.assertTrue(result["connected"])
+        self.assertEqual(sum(result["shell_sizes"]),120)
+
+    def test_flag_graph_shell_count_does_not_have_constant_curvature(self):
+        from audits.dodeca_icosa_q6_count_bridge import dodecahedral_flag_coxeter_audit
+        result=dodecahedral_flag_coxeter_audit()
+        self.assertEqual(result["shell_sizes"],
+                         (1,3,5,7,9,11,12,12,12,12,11,9,7,5,3,1))
+        self.assertFalse(result["constant_shell_curvature_1_over_120"])
+
 
 if __name__ == "__main__":
     unittest.main()
