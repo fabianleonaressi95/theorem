@@ -690,3 +690,47 @@ The partition workflow installs NumPy and SciPy, runs the audit script, and incl
 These are floating-point results, including the Betti/rank and eigenspace computations; they are not an exact algebraic certificate. The partition workflow run [46499582200](https://github.com/fabianleonaressi95/theorem/actions/runs/46499582200) completed successfully: audit script passed and all 19 unittest cases passed.
 
 The conditional quadratic law and \(\Delta^2 f=1/120\) remain **OPEN**: this chain-map construction does not derive that recurrence.
+
+
+## 3.15 Restoring Q6 three-cells: are the invariant 2-cycles filled?
+
+Section 3.14 computes a 39-dimensional numerical (C_3)-invariant kernel of
+\(\partial_2\) in the *truncated* cubical 2-skeleton. Such cycles are
+nonzero classes in that truncated complex only because its 3-chain group is
+omitted. The next audit restores all 3-cells of the six-cube.
+
+There are
+\[
+\binom{6}{3}2^3=1600
+\]
+oriented cubical 3-cells. The new implementation constructs
+\[
+C_3(Q_6)\xrightarrow{\partial_3}C_2(Q_6)
+\xrightarrow{\partial_2}C_1(Q_6)
+\]
+with the standard alternating cubical boundary, and constructs the induced
+coordinate-axis (C_3) action on 3-cells, including the orientation sign
+from reordering the three axes. It checks
+\[
+\partial_2\partial_3=0,\qquad P_3^3=I,\qquad
+P_2\partial_3=\partial_3P_3.
+\]
+
+The decisive comparison is between the image of the invariant 3-chain sector
+and the invariant 2-cycle sector:
+\[
+\operatorname{im}(\partial_3|_{C_3\text{-inv}})
+\quad\text{versus}\quad
+\ker(\partial_2)\cap C_2\text{-inv}.
+\]
+If their dimensions agree, the (C_3)-invariant cycles found in §3.14
+are all boundaries once the full cubical 3-cells are restored. This would
+remove their status as persistent (H_2) classes of the full cube, while
+leaving the chain-map and Laplacian questions untouched.
+
+The audit reports numerical ranks at tolerance (10^{-8}), not exact
+integer-rank certificates. CI results are pending for this section; no
+numerical rank or filling conclusion is promoted to an exact theorem until
+the workflow output is inspected. Even a successful filling result would
+not by itself select a canonical source-to-target cycle or derive
+\(\Delta^2 f=1/120\), which remains OPEN.
