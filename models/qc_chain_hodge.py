@@ -309,7 +309,10 @@ def hodge_decomposition(f: Sequence[float], B1: np.ndarray,
         raise ValueError("f must be a one-dimensional cochain with one value per edge")
     if not np.all(np.isfinite(f)):
         raise ValueError("f must contain only finite values")
-    D0, D1, _ = hodge_laplacians(B1, B2)
+    # Construct directly after validation so the caller's tolerance is used
+    # consistently rather than reapplying the default tolerance.
+    D0 = B1 @ B1.T
+    D1 = B1.T @ B1 + B2 @ B2.T
 
     # Orthogonal projection onto im(B1.T) and im(B2).
     G = B1.T @ np.linalg.pinv(D0) @ B1 @ f if D0.size else np.zeros_like(f)
