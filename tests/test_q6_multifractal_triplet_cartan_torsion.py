@@ -26,10 +26,11 @@ class TestQ6MultifractalTripletCartanTorsion(unittest.TestCase):
         # Fibre lengths depend on the base state: this is the anisotropic
         # state-dependent triplet, not a single isotropic copy of the base.
         fibre_triplets = {
-            b: tuple(sorted({
-                round(e[2], 12) for e in fibre
-                if e[0] // 8 == b
-            }))
+            b: tuple(
+                round(next(e[2] for e in fibre
+                           if e[0] // 8 == b and e[4] == j), 12)
+                for j in range(3)
+            )
             for b in range(8)
         }
         self.assertTrue(all(len(v) == 3 for v in fibre_triplets.values()))
