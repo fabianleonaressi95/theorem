@@ -46,5 +46,16 @@ jobs:
               final_time=0.1, samples=5,
           )
           print(json.dumps(result, indent=2))
+          from audits.morphodynamics.q6_rgs_action_strain import action_derived_berry_holonomy
+          try:
+              berry = action_derived_berry_holonomy(
+                  band_index=8, amplitude=0.04, steps=240
+              )
+              print(json.dumps({"action_derived_berry": berry}, indent=2))
+          except ValueError as exc:
+              print(json.dumps({"action_derived_berry": {
+                  "status": "rejected_by_gap_or_overlap_guard",
+                  "reason": str(exc),
+              }}, indent=2))
           PY
       - run: python -m pytest -q tests/test_mqm1_q6_quantum_geometry.py tests/test_mqm1_q6_discriminant.py tests/test_mqm_dynamical_rgs_q6_symmetry.py tests/test_q6_manybody_meanfield.py tests/test_q6_rgs_berry_cycle.py tests/test_q6_rgs_action_strain.py tests/test_q6_manybody_large_n.py
