@@ -889,3 +889,14 @@ nontrivial local system and its holonomy, and then compute
 complex. The choice of \(D\) or local system must be sourced from the
 existing PSU/Anti-Twin geometry and fixed before inspecting the resulting
 homology; it must not be tuned to manufacture a desired coefficient.
+
+### CI verification
+
+The standalone relative audit and regression suite passed on commit
+`47ce25116a0ee2f410abefb57e3c3a6620c502dd`:
+- push check [46504487103](https://github.com/fabianleonaressi95/theorem/actions/runs/46504487103): PASS;
+- pull-request check [46504503772](https://github.com/fabianleonaressi95/theorem/actions/runs/46504503772): PASS;
+- 24 unit tests passed, including the three new relative-cylinder tests.
+The audit reports zero residuals for \(\partial^2=0\), the sheet-exchange
+involution, and exchange compatibility with all three relative boundary
+maps.
