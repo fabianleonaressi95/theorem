@@ -23,7 +23,7 @@ def test_verifier(key_id, message, signature):
 
 
 def config():
-    return BFTConfig("q6-testnet", ("v0", "v1", "v2", "v3"), f=1)
+    return BFTConfig("q6-testnet", ("v0", "v1", "v2", "v3"), f=1, require_geometry_certificate=False)
 
 
 def vote(validator, phase, block_hash="a" * 64):
@@ -114,11 +114,17 @@ class BFTTests(unittest.TestCase):
             0, 1, {"kind": "cartan"}, TestLedgerSigner(),
             geometry_certificate=cert,
         )
-        node = BFTCoordinator(config(), height=0, view=0)
+        secure_config = BFTConfig(
+            "q6-testnet", ("v0", "v1", "v2", "v3"), f=1,
+            require_geometry_certificate=True,
+        )
+        node = BFTCoordinator(secure_config, height=0, view=0)
         signed_vote = make_vote(
             config(), 0, 0, "PREPARE", block.block_hash,
             TestOnlyValidator("v0"),
         )
+        with self.assertRaisesRegex(BFTError, "certified PREPARE required"):
+            node.add_prepare(signed_vote, test_verifier)
         with self.assertRaisesRegex(BFTError, "certificate rejected"):
             node.add_prepare_certified(
                 signed_vote, block, test_verifier, lambda _root: False
