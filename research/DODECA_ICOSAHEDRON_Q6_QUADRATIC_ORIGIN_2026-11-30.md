@@ -1109,69 +1109,83 @@ CI passed on run [46506837334](https://github.com/fabianleonaressi95/theorem/act
 It does not derive \(\Delta^2 f=1/120\), which remains **OPEN**.
 
 
-## 3.19 Nonzero antipodal transport of the dodecahedral orientation class
+## 3.19 Nonzero antipodal transport with a local all-axis Q6 rule
 
 The first deterministic RREF solution of
 \[
 B_2C_2=C_1D_2
 \]
-with free variables set to zero, followed by antipodal averaging, happened
-to send the dodecahedral fundamental cycle \(z_D\) to zero. That was a
-choice of solution, not an obstruction: the face-filling equation has
-nontrivial freedom by Q6 2-cycles.
+with free variables set to zero, followed by antipodal averaging, sends
+the dodecahedral fundamental cycle \(z_D\) to zero. This is a choice of
+solution, not an obstruction: the face-filling equation has freedom by
+Q6 2-cycles.
 
-We now construct an explicit nonzero equivariant extension without changing
-the already fixed vertex and edge maps. Choose the antipodal pair of
-oriented Q6 3-cells with free axes \((0,1,2)\) and fixed coordinates
-\((3,4,5)=(0,0,0)\) or \((1,1,1)\). Let \(e_0,e_1\) denote these cells and
+We now avoid selecting a distinguished antipodal pair of 3-cells. For
+every oriented Q6 3-cell, inspect its three fixed coordinate bits and
+assign coefficient
+\[
+a(e)=
+\begin{cases}
+1,&\text{if the three fixed bits are all equal},\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+Let \(w_{\rm loc}\) be the sum of all 3-cells with these coefficients and
 put
 \[
-w_Q=e_0+e_1,\qquad q_Q=B_3w_Q.
+q_{\rm loc}=B_3w_{\rm loc}.
 \]
-The antipodal action reverses the orientation of a 3-cell, so
+This is a local, all-axis rule: it treats every coordinate triple by the
+same criterion and selects no particular triple or antipodal cell pair.
+The coefficient rule is invariant under complement of all bits
+(\(0^3\leftrightarrow1^3\)); the antipodal action reverses the orientation
+of each 3-cell. Consequently
 \[
-S_{Q,3}w_Q=-w_Q,\qquad S_{Q,2}q_Q=-q_Q.
+S_{Q,3}w_{\rm loc}=-w_{\rm loc},\qquad
+S_{Q,2}q_{\rm loc}=-q_{\rm loc}.
 \]
-The two cube boundaries have disjoint square support; hence \(q_Q\ne0\),
-while \(B_2q_Q=B_2B_3w_Q=0\).
+Cubical \(B_2B_3=0\) gives \(B_2q_{\rm loc}=0\). The audit explicitly
+checks that \(q_{\rm loc}\ne0\), its antipodal parity, and its exact
+closure. The rule is coordinate-permutation-covariant, not an assertion
+that the resulting oriented chain is a scalar invariant under every
+coordinate permutation.
 
-Since \(S_{D,2}z_D=-z_D\), define the rational functional
+Since \(S_{D,2}z_D=-z_D\), define
 \[
 \ell(v)=\frac{\langle z_D,v\rangle}{\langle z_D,z_D\rangle},
 \qquad \ell(z_D)=1,\qquad \ell S_{D,2}=-\ell.
 \]
 Starting from the exact antipodally equivariant RREF solution \(C_2\), set
 \[
-K=q_Q\ell,\qquad C'_2=C_2+K.
+K=q_{\rm loc}\ell,\qquad C'_2=C_2+K.
 \]
-Then, exactly over \(\mathbb Q\),
+The intended exact identities are
 \[
-B_2C'_2=C_1D_2,\qquad S_{Q,2}C'_2=C'_2S_{D,2},
-\qquad C'_2z_D=q_Q\ne0.
+B_2C'_2=C_1D_2,\qquad
+S_{Q,2}C'_2=C'_2S_{D,2},\qquad
+C'_2z_D=q_{\rm loc}\ne0.
 \]
-This is the desired nonzero transport: on the quotient of the Q6
-2-skeleton with the sign/orientation local system, \(q_Q\) is a nonzero
-top-degree cycle and cannot be a boundary because that truncated complex
-has no 3-cells. Thus the induced map carries the RP2 orientation class
-nontrivially into the twisted \(H_2\) of the quotient 2-skeleton.
+The audit and regression test verify these identities over \(\mathbb Q\),
+together with a rational 3-chain filling \(q_{\rm loc}=B_3w_{\rm loc}\).
 
-There is an essential limitation. In the full cubical Q6 complex,
-\[
-q_Q=B_3w_Q,
-\]
-so the class is killed as soon as the 3-cells are restored. We have
-constructed a nonzero chain-level and truncated-skeleton homology transport,
-not a nonzero class in \(H_2(Q_6;\mathbb Q)\), which remains zero. The
-correction \(K\) is an explicit algebraic choice in the affine space of
-face fillings; it is not yet a canonical local/geometric filling rule,
-chain equivalence, or physical charge.
+On the antipodal quotient of the Q6 2-skeleton with the sign/orientation
+local system, this gives a nonzero top-degree cycle: there are no 3-cells
+in that truncated complex to bound it. In the full cubical Q6 complex,
+however, \(q_{\rm loc}=B_3w_{\rm loc}\), so the class is killed when the
+3-cells are restored. This is nonzero truncated-skeleton transport, not a
+nonzero class in \(H_2(Q_6;\mathbb Q)\), which remains zero.
+
+The construction removes the arbitrary choice of a single cell pair and
+uses a uniform local rule on the Q6 coordinate cells. It is still a
+coordinate-level prescription, not yet a rule derived from the
+dodecahedron/icosahedron incidence geometry or an \(A_5\)-equivariant
+identification between their symmetry actions. It is not a chain
+equivalence or a physical charge.
 
 Implementation:
 - \`audits/dodeca_icosa_q6_dodecahedral_q6_3fill.py\`
 - \`tests/test_dodeca_icosa_q6_dodecahedral_q6_3fill.py\`
 - CI workflow executes the audit and regression tests.
 
-The coefficient \(\Delta^2 f=1/120\) remains **OPEN** until independently
-derived; this construction does not establish it.
-
-CI verification: [run 46508886152](https://github.com/fabianleonaressi95/theorem/actions/runs/46508886152) passed on the corrected audit and test commit. The standalone exact audit passed and all 35 partition/two-sheet regression tests passed.
+The coefficient \(\Delta^2 f=1/120\) remains **OPEN**; this construction
+does not establish it.
