@@ -74,7 +74,6 @@ def audit_a5_metric_lift(t: float = PSI_SG) -> dict:
     centering = np.eye(12) - np.ones((12, 12)) / 12.0
     gram = -0.5 * centering @ d2 @ centering
     gram = 0.5 * (gram + gram.T)
-    eigenvalues = np.linalg.eigvalsh(gram)
     eigenvalues, eigenvectors = np.linalg.eigh(gram)
     positive = eigenvalues > 1e-9
     rank = int(np.count_nonzero(positive))
@@ -134,6 +133,18 @@ def audit_a5_metric_lift(t: float = PSI_SG) -> dict:
         abs(classes[name]["mean_squared_distance"] - expected[name])
         for name in expected
     )
+    pair_orbit_sizes = {}
+    for name, pair_set in (
+        ("edge", edge_pairs),
+        ("other_nonantipodal", other_pairs),
+        ("antipodal", antipodal_pairs),
+    ):
+        representative = min(pair_set)
+        orbit = {
+            tuple(sorted((action[representative[0]], action[representative[1]])))
+            for action in actions
+        }
+        pair_orbit_sizes[name] = len(orbit)
     return {
         "group_order": len(actions),
         "original_psi_metric_is_A5_invariant": original_metric_distortion < 1e-9,
@@ -143,6 +154,7 @@ def audit_a5_metric_lift(t: float = PSI_SG) -> dict:
         }),
         "reynolds_metric_A5_invariance_residual": invariance_residual,
         "reynolds_metric_pair_classes": classes,
+        "a5_pair_orbit_sizes": pair_orbit_sizes,
         "closed_form_squared_distances": expected,
         "closed_form_residual": formula_residual,
         "centered_gram_min_eigenvalue": float(eigenvalues.min()),
@@ -161,6 +173,9 @@ def audit_a5_metric_lift(t: float = PSI_SG) -> dict:
             and np.all(distances[np.triu_indices(12, 1)] > 0)
         ),
         "edge_class_matches_q6_hamming_two_graph": len(edge_pairs) == 30,
+        "three_pair_classes_are_exact_a5_orbits": pair_orbit_sizes == {
+            "edge": 30, "other_nonantipodal": 30, "antipodal": 6
+        },
         "interpretation": (
             "A5-equivariant Euclidean lift in a six-dimensional centered "
             "representation; not an isometry of the original 3D psi embedding"
