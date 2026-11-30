@@ -164,3 +164,49 @@ Recommended policy:
 ```bash
 python -m unittest tests.test_qc_chain_square_hodge
 ```
+
+
+## 8. Q6 hexagram–Betti bridge
+
+The 64 six-bit configurations are the vertices of the canonical hypercube graph (Q_6). With one-bit flips as edges, the graph has 64 vertices, 192 edges and cycle-space dimension 129. Adding all 240 elementary coordinate squares gives the cubical 2-skeleton with
+[
+(b_0,b_1,b_2)=(1,0,111).
+]
+The 160 elementary 3-cubes have boundary rank 111 and kill these degree-two classes; the full cubical 6-cube is contractible. The exact theorem and proof are recorded in [Q6 — Hexagram states and cubical Betti bridge](../theorems/Q6-hexagram-cubical-betti-bridge.md). This extends, but does not replace, T137's real weighted Hodge framework.
+
+**Interpretive safeguard:** the graph's 129 independent cycles are not the same as harmonic 1-cochains after all square faces are filled. In the cubical 2-skeleton those 129 graph cycles are boundaries of square 2-cells, so (b_1=0); the 111 remaining classes are in degree two and require 3-cells to be filled.
+
+For QC-Chain, Q6 is a possible state-space scaffold, not an automatic encoding of ledger transactions. A concrete encoder, one-bit transition semantics, and a defensible admission predicate for each square face are required. Automatically filling every canonical Q6 square in a transaction graph could erase genuine global loop-flow signals. Report the admitted-cell set and its provenance with every Betti/Hodge result.
+
+## 9. Literature review and corrections
+
+The bibliography supports the mathematical tools, but several novelty statements need a narrower formulation:
+
+| Source | Mathematical object / contribution | QC-Chain relevance |
+|---|---|---|
+| Dodziuk (1976), DOI [10.2307/2373615](https://doi.org/10.2307/2373615) | Finite-difference approximation of Hodge theory for harmonic forms | Background for discrete Hodge operators |
+| Jiang–Lim–Yao–Ye (2011), DOI [10.1007/s10107-010-0419-x](https://doi.org/10.1007/s10107-010-0419-x) | Hodge decomposition of edge flows and ranking inconsistency | Prior art for exact/coexact/harmonic flow decomposition |
+| Lim (2020), DOI [10.1137/18M1223101](https://doi.org/10.1137/18M1223101) | Hodge Laplacians, cohomology and matrix identity (AB=0) | Algebraic foundation |
+| Forman (2003), DOI [10.1007/s00454-002-0743-x](https://doi.org/10.1007/s00454-002-0743-x) | Combinatorial curvature assigned to cells of a cell complex | Candidate cell-local curvature, but use the paper's exact weighted formula; do not substitute a guessed face-count formula |
+| Ollivier (2007), DOI [10.1016/j.crma.2007.10.041](https://doi.org/10.1016/j.crma.2007.10.041) | Transport contraction of probability measures on metric spaces | Graph curvature on a metric 1-skeleton; independent of 2-cell filling |
+| Ikeda–Chakraborty (2023), DOI [10.7566/jpscp.40.011004](https://doi.org/10.7566/jpscp.40.011004) | Hodge loop-flow analysis of XRP Ledger remittances | Prior art for Hodge-based transaction-loop features |
+| Islambekov et al. (2024), DOI [10.3934/fods.2024024](https://doi.org/10.3934/fods.2024024) | Persistent-homology summaries of higher-order interactions in time-varying cryptocurrency graphs | Prior art for TDA/persistent-homology anomaly features |
+| DAO anomaly paper (2024), DOI [10.1007/s00146-024-02166-w](https://doi.org/10.1007/s00146-024-02166-w) | Feature inventory includes Hodge loop components, Betti/TDA and optimal-transport Ricci curvature | Explicitly rules out a broad claim that these feature families have not been proposed together |
+
+**Corrections to earlier draft claims.**
+1. The XRP Ledger Hodge paper is a 2023 conference-proceedings publication (not 2025).
+2. The DAO anomaly paper explicitly lists Hodge loop components, Betti/TDA features, and optimal-transport Ricci curvature. Therefore it is not correct to say that no crypto anomaly paper combines Hodge and Ollivier-type Ricci features.
+3. The FODS 2024 paper explicitly studies persistent homology and anomaly/change-point detection in time-varying cryptocurrency transaction graphs. Do not claim novelty for persistent homology on crypto graphs.
+4. The possible novelty to investigate is narrower: semantically justified, oriented CW/cubical face admission on transaction data, and a controlled study of how filling selected 2-cells changes harmonic loop-flow diagnostics. This is a research gap hypothesis, not a priority claim.
+5. The elementary square's (Delta_1), spectrum and Betti numbers do not define a Ricci tensor. Forman, Ollivier, Regge, T136 metric Ricci and T157–T158 connection curvature must remain separately specified.
+
+### References and verification links
+- Dodziuk: https://doi.org/10.2307/2373615
+- Jiang et al.: https://doi.org/10.1007/s10107-010-0419-x
+- Lim: https://doi.org/10.1137/18M1223101
+- Forman: https://doi.org/10.1007/s00454-002-0743-x
+- Ollivier: https://doi.org/10.1016/j.crma.2007.10.041
+- Regge: https://doi.org/10.1007/BF02733251
+- Ikeda & Chakraborty: https://doi.org/10.7566/jpscp.40.011004
+- Islambekov et al.: https://doi.org/10.3934/fods.2024024
+- DAO anomaly paper: https://doi.org/10.1007/s00146-024-02166-w
