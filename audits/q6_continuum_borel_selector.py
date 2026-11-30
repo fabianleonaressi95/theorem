@@ -2,8 +2,6 @@
 from __future__ import annotations
 
 import json
-from collections import Counter
-
 from scripts.audit_q6_singular_feec_refinement import build_q6_two_skeleton_refinement
 
 
@@ -25,10 +23,6 @@ def _group_maps(n):
 
 def _edge_set(edges):
     return {frozenset(edge) for edge in edges}
-
-
-def _face_set(faces):
-    return {frozenset(face) for face in faces}
 
 
 def _orbit(point, maps):
