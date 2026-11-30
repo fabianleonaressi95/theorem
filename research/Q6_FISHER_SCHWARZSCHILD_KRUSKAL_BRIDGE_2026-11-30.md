@@ -1,0 +1,292 @@
+
+# Q6–RGS Fisher information geometry to Schwarzschild–Kruskal
+
+**Date:** 2026-11-30  
+**Epistemic status:** CANDIDATE / research specification. No emergent-gravity theorem, Schwarzschild derivation, traversable wormhole, or continuum limit is claimed.
+
+## 1. Purpose and repository crosswalk
+
+This dossier specifies a falsifiable route connecting (i) probability families on Q6, (ii) Fisher information geometry, (iii) an independently constructed Lorentzian coframe and lapse, (iv) the Schwarzschild exterior as a matched-limit target, (v) the Kruskal–Szekeres extension as a horizon-regularity test, and (vi) PSU–Anti-Twin as an optional two-sheet statistical sector.
+
+Relevant repository results:
+- **T148:** PSU–Anti-Twin chiral/two-sheet structure. Its involution is not, by itself, a spacetime bridge.
+- **T154:** RGS spatial coframe and constraint splitting.
+- **T157:** covariant Whitney curvature framework.
+- **T161:** golden 6D frame, projected cube/triacontahedral spatial geometry, conditional Lorentzian spin lift.
+- **T162:** local gradient and conditional Lorentzian tangent lift.
+- **T163:** explicit 6D-to-Lorentzian-4D Q6 cut-and-project construction. It is a branched Lorentzian 4-complex, not a 4-manifold; continuum spacetime remains OPEN.
+- **T169:** finite SL(2,C) Cartan link assignment on the T163 carrier; use only after checking its exact assumptions and status.
+
+The bridge must not bypass T163's branching obstruction or promote its finite Lorentzian chart to a smooth spacetime.
+
+## 2. Fisher geometry on a finite Q6 statistical family
+
+Let V(Q6)={0,1}^6, with 64 vertices. For parameters theta=(theta^1,...,theta^d), define a normalized family p_v(theta)>0 with sum_v p_v=1. The classical Fisher information metric is
+
+[
+g^F_{ij}(\theta)=\sum_{v\in Q_6}p_v(\theta)\,
+\partial_i\log p_v(\theta)\,
+\partial_j\log p_v(\theta).
+]
+
+It is positive semidefinite and positive definite only on identifiable parameter directions. Null directions must be reported, not silently regularized away.
+
+### 2.1 Gibbs family
+
+A concrete benchmark is
+
+[
+p_v(\theta)=\frac{\exp[-\beta E_v(\theta)]}{Z(\theta)},\qquad
+Z(\theta)=\sum_{w\in Q_6}\exp[-\beta E_w(\theta)].
+]
+
+For this classical commuting family, at fixed beta,
+
+[
+g^F_{ij}=\beta^2\operatorname{Cov}_{p}
+(\partial_i E,\partial_j E).
+]
+
+This identity assumes differentiability, full support, fixed beta, and the stated Gibbs parametrization. If beta is also a parameter, include its score and cross terms. For noncommuting quantum operators, ordinary covariance is not generally the quantum Fisher metric: specify the selected metric (for example Bures/SLD or Bogoliubov–Kubo–Mori) and its convention.
+
+Candidate parameter blocks, declared explicitly:
+- spatial/cut-and-project coordinates or calibrated shape parameters;
+- Q6 directional anisotropies;
+- interaction and correlation parameters;
+- PSU–Anti-Twin coupling;
+- external field or connection parameters.
+
+### 2.2 Two-sheet statistical family
+
+For a sheet label s in {+1,-1}, write
+
+[
+p(v,s\mid\theta)=p(s\mid\theta)p(v\mid s,\theta).
+]
+
+The classical Fisher chain decomposition is
+
+[
+g^F_{ij}=g^{F,\mathrm{sheet}}_{ij}
++\sum_{s=\pm1}p(s\mid\theta)
+g^{F,\mathrm{conditional},s}_{ij}.
+]
+
+This is a statistical decomposition, not evidence that the two sheets are separate spacetime regions. If the T148 involution S is used, state its action on configurations and probabilities, verify S^2=I, and distinguish P_±=(I±S)/2 from a probabilistic mixture. Coherent quantum superpositions across sheets require a density-matrix treatment.
+
+## 3. From positive Fisher geometry to a spatial metric
+
+Fisher geometry is Riemannian (positive semidefinite); it cannot alone supply Lorentzian signature. Select an identifiable three-dimensional parameter submanifold and a calibrated map x=x(theta) in R^3. If locally invertible, define
+
+[
+h_{ij}(x)=L_F^2 g^F_{ab}(\theta(x))
+\frac{\partial\theta^a}{\partial x^i}
+\frac{\partial\theta^b}{\partial x^j}.
+]
+
+L_F is an independently calibrated length scale. Its value and units must come from the physical model or a stated calibration protocol, not from fitting the Schwarzschild target.
+
+Required conditions:
+1. selected Fisher block has rank three;
+2. parameter-to-space map is locally one-to-one;
+3. pullback is positive definite;
+4. metric is stable under admissible reparametrizations;
+5. length calibration is independent of the target metric.
+
+T161/T163 projected coordinates may provide candidate charts, but they do not automatically identify statistical parameters with physical positions. That map is an explicit input to audit.
+
+## 4. Lorentzian completion: lapse and coframe are additional data
+
+A static Lorentzian ansatz is
+
+[
+ds^2=-N_F(x)^2c^2dt^2+h_{ij}(x)dx^i dx^j.
+]
+
+The Fisher pullback may contribute to h_ij, but a positive lapse N_F, time coordinate, and Lorentzian coframe must be supplied by an independent dynamical construction. Lorentzian signature cannot be obtained by merely changing a sign in the Fisher matrix.
+
+Use
+
+[
+g_{\mu\nu}=\eta_{ab}e^a{}_{\mu}e^b{}_{\nu},
+\qquad \eta=\operatorname{diag}(-1,+1,+1,+1)
+]
+
+for the (-+++) convention in this dossier. If reusing T161/T163 formulas written with (+---), convert consistently and record the conversion. Keep the Cartan connection independent:
+
+[
+T^a=de^a+\omega^a{}_b\wedge e^b,\qquad
+R^a{}_b=d\omega^a{}_b+\omega^a{}_c\wedge\omega^c{}_b.
+]
+
+No torsion-free or teleparallel restriction is assumed. Any such restriction is a separate model branch.
+
+A candidate lapse may depend on a scalar potential or field equation of the discrete model. It must be computed without inserting the Schwarzschild lapse by hand. Setting N_F^2=1-r_s/r as a definition would reproduce a target metric, not derive it from Fisher geometry.
+
+## 5. Schwarzschild exterior as a matched-limit target
+
+In the (-+++) convention,
+
+[
+ds^2=-f(r)c^2dt^2+f(r)^{-1}dr^2+r^2d\Omega^2,
+\qquad f(r)=1-\frac{r_s}{r},\quad r>r_s,
+]
+
+where r_s=2GM/c^2.
+
+A successful limit must establish, under a declared radial coordinate map,
+
+[
+N_F^2(r)\to f(r),\qquad
+h_{rr}(r)\to f(r)^{-1},\qquad
+h_{\Omega\Omega}(r)\to r^2d\Omega^2.
+]
+
+The angular sector must have the correct areal radius. The mass M (or r_s) must be extracted from model parameters or conserved charges independently of fitting all metric components.
+
+The first comparison is an exterior, static, spherically symmetric limit. Q6 is finite and anisotropic; spherical symmetry must be demonstrated as an emergent/refined limit or stated as an averaging assumption. It is not a property of the 64-vertex cube.
+
+### 5.1 Invariant checks
+
+For Schwarzschild,
+
+[
+R=0,\quad R_{\mu\nu}R^{\mu\nu}=0,\quad
+R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}
+=\frac{48G^2M^2}{c^4r^6}=\frac{12r_s^2}{r^6}.
+]
+
+The Kretschmann scalar is finite at r=r_s and diverges at r=0. A coordinate blow-up at r_s is not by itself a curvature singularity. Compute invariants from the candidate model's own metric/connection.
+
+## 6. Kruskal–Szekeres extension and horizon test
+
+Define
+
+[
+r_*=r+r_s\log\left|\frac r{r_s}-1\right|,
+\quad u=ct-r_*,\quad v=ct+r_*.
+]
+
+In the right exterior, choose
+
+[
+U=-\exp[-u/(2r_s)],\qquad V=\exp[v/(2r_s)].
+]
+
+Then
+
+[
+UV=\left(1-\frac r{r_s}\right)e^{r/r_s},
+]
+
+and
+
+[
+ds^2=-\frac{4r_s^3}{r}e^{-r/r_s}\,dU\,dV+r^2d\Omega^2.
+]
+
+Other sign choices label other Kruskal quadrants; keep conventions consistent.
+
+The horizon gate is not “the Fisher matrix remains finite in Schwarzschild coordinates.” It is:
+1. construct the candidate Lorentzian metric in an exterior chart;
+2. identify its candidate horizon from lapse/causal structure;
+3. construct a coordinate extension analogous to (U,V);
+4. verify nondegeneracy and sufficient differentiability across the horizon;
+5. evaluate curvature and torsion invariants on and across it;
+6. distinguish coordinate singularities from genuine degeneracies or curvature singularities.
+
+A regular Kruskal-like extension is a global geometric test. It is not supplied by a finite Fisher matrix or by the existence of two internal sheets.
+
+## 7. PSU–Anti-Twin interpretation: controlled hypotheses only
+
+Three interpretations must remain distinct:
+- **internal two-state degree of freedom:** a fibre label or internal symmetry;
+- **two coordinate patches/sectors:** a chart or solution-space decomposition;
+- **two asymptotic spacetime regions:** a global causal/geometric statement requiring an extended Lorentzian solution.
+
+No implication from the first to the third is automatic. The maximally extended Schwarzschild solution contains an Einstein–Rosen bridge, but it is non-traversable. A traversable PSU–Anti-Twin throat requires a different solution and a separate stress-energy/energy-condition analysis. It must not be claimed as the Schwarzschild–Kruskal limit.
+
+If a coupling lambda_AT is introduced, define the decoupling limit lambda_AT -> 0. Test whether metric, connection, and observables converge to the declared single-sheet exterior Schwarzschild solution. This does not prove a second asymptotic region or traversability at nonzero coupling.
+
+## 8. Fisher–Green–Kubo interface
+
+Fisher information and Green–Kubo response are related through fluctuations but are not the same object. For the classical Gibbs family, Fisher is an equal-time covariance of generalized forces:
+
+[
+g^F_{ij}=\beta^2\langle\delta(\partial_iE)
+\delta(\partial_jE)\rangle.
+]
+
+A Green–Kubo transport or friction tensor instead involves real-time correlations, with convention-dependent prefactor, for example
+
+[
+\zeta_{ij}\propto\beta\int_0^\infty
+\langle\delta X_i(0)\delta X_j(t)\rangle\,dt.
+]
+
+The observables X_i, dynamics, ensemble, convergence assumptions, and prefactor must be derived for the selected response problem. The integral may fail to converge.
+
+For noncommuting quantum observables, distinguish the selected quantum Fisher metric, the BKM/static imaginary-time covariance, and real-time Kubo response/dissipation. A research question is whether a normalized dynamical friction tensor induces a metric on the same parameter manifold and how it compares with static Fisher. Equality is not assumed. T131/T132 are methodological precedents only after matching observables and assumptions.
+
+## 9. Falsifiable audit ladder
+
+| ID | Test | Acceptance evidence |
+|---|---|---|
+| FSK-01 | Probability normalization | sum_v p_v=1, positivity, reproducible derivatives |
+| FSK-02 | Fisher symmetry/PSD | symmetric matrix; eigenvalues nonnegative within tolerance |
+| FSK-03 | Identifiability | rank and null directions reported |
+| FSK-04 | Reparametrization covariance | pullback agrees under smooth coordinate changes |
+| FSK-05 | Spatial calibration | rank-three chart, units and L_F independently declared |
+| FSK-06 | Lorentzian completion | nondegenerate coframe, correct signature, independent lapse |
+| FSK-07 | Static spherical limit | spherical symmetry and areal radius demonstrated |
+| FSK-08 | Schwarzschild matching | all metric components converge with one common r_s |
+| FSK-09 | Curvature invariants | Ricci and Kretschmann targets reproduced |
+| FSK-10 | Kruskal extension | regular horizon-crossing chart and finite invariants |
+| FSK-11 | Two-sheet factorization | classical chain rule or quantum block treatment verified |
+| FSK-12 | Decoupling | lambda_AT -> 0 recovers declared single-sheet solution |
+| FSK-13 | Green–Kubo comparison | conventions and finite-window controls declared |
+| FSK-14 | Continuum/refinement | convergence under specified refinement; T163 branching resolved |
+
+### Stop conditions
+
+Reject or narrow the claim if Fisher rank is insufficient; the spatial map or length scale is fitted to force Schwarzschild; the lapse is inserted rather than derived; the coframe is degenerate or has wrong signature; T163 branching is ignored; horizon regularity is judged without invariants; the Kruskal-like extension is not differentiable/nondegenerate; a sheet label is presented as a second universe without a global solution; a traversable throat is inferred from the non-traversable Einstein–Rosen bridge; or Fisher and Green–Kubo tensors are equated without derivation.
+
+## 10. Minimal implementation sequence
+
+1. Implement a normalized Gibbs family on the 64 Q6 vertices with a small explicit parameter vector.
+2. Compute analytic/automatic derivatives, the Fisher matrix, eigenvalues, rank, and finite-difference cross-checks.
+3. Add a declared binary sheet variable and verify the classical Fisher chain decomposition.
+4. Select a rank-three parameter chart and independently calibrated length scale; report conditioning.
+5. Supply independently defined lapse/coframe field equations and verify signature/nondegeneracy.
+6. Only after a refinement/averaging prescription exists, compare the exterior metric and invariants.
+7. Construct and test a horizon-crossing Kruskal-like chart.
+8. Add real-time correlations and compare Green–Kubo response with static Fisher.
+
+The first executable milestone should stop after steps 1–3. Later geometric stages depend on additional model equations and resolution of the T163 branched-complex obstruction.
+
+## 11. Status ledger
+
+| Claim | Status |
+|---|---|
+| Classical Fisher definition and Gibbs covariance identity under stated assumptions | STANDARD / exact identity |
+| Fisher chain decomposition for a classical joint sheet distribution | STANDARD / exact identity |
+| Q6 Gibbs-family Fisher matrix | CANDIDATE implementation target |
+| Fisher pullback as calibrated spatial metric | CONDITIONAL |
+| Lorentzian lapse/coframe from Q6 statistical data | OPEN |
+| Schwarzschild exterior limit | OPEN |
+| Kruskal-regular extension | OPEN |
+| PSU–Anti-Twin as two asymptotic regions | OPEN |
+| Traversable throat | NOT ESTABLISHED; not implied by Schwarzschild–Kruskal |
+| Fisher–Green–Kubo equality or universal relation | OPEN |
+| Continuum spacetime from T163 branched carrier | OPEN |
+
+## 12. References for manuscript verification
+
+- S. Amari and H. Nagaoka, *Methods of Information Geometry*, AMS/Oxford, 2000.
+- C. R. Rao, “Information and the accuracy attainable in the estimation of statistical parameters,” *Bulletin of the Calcutta Mathematical Society* 37 (1945), 81–91.
+- S. L. Braunstein and C. M. Caves, “Statistical distance and the geometry of quantum states,” *Physical Review Letters* 72 (1994), 3439–3443, DOI: 10.1103/PhysRevLett.72.3439.
+- D. Petz, “Monotone metrics on matrix spaces,” *Linear Algebra and its Applications* 244 (1996), 81–96.
+- M. S. Morris and K. S. Thorne, “Wormholes in spacetime and their use for interstellar travel,” *American Journal of Physics* 56 (1988), 395–412, DOI: 10.1119/1.15620.
+- M. Visser, *Lorentzian Wormholes: From Einstein to Hawking*, AIP Press, 1995.
+
+Bibliographic metadata and page-level claims must be checked before manuscript submission. No reference is presented as evidence that Q6 already yields gravity.
