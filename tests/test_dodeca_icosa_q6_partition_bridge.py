@@ -77,7 +77,7 @@ class TestDodecaIcosaQ6PartitionBridge(unittest.TestCase):
         self.assertEqual(result["source_flag_orbit_sizes"], (60, 60))
         self.assertEqual(result["target_antipodal_pair_count"], 120)
         self.assertEqual(result["target_pair_orbit_sizes"], (15, 15, 30, 30, 30))
-        self.assertEqual(result["target_pair_stabilizer_sizes"], (2, 2, 2, 4, 4))
+        self.assertEqual(result["target_pair_stabilizer_sizes"], (4, 4, 2, 2, 2))
         self.assertFalse(result["equivariant_bijection_exists"])
 
 
