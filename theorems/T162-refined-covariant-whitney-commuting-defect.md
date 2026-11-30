@@ -4,6 +4,8 @@
 **Classification:** finite numerical refinement study of the T160 local covariant Whitney commutator, using the fixed parent normal map of T158/T159.  
 **Status:** the measured surface-RMS defect decreases approximately as (m^{-1}) over refinement factors (m=1,2,3,4). This is evidence for first-order decay on the tested meshes, not an analytic estimate or a curved-FEEC convergence theorem.
 
+**CI:** [GitHub Actions run 46411784669 — all steps successful](https://github.com/fabianleonaressi95/theorem/actions/runs/46411784669). Machine-readable artifact: [t162-refined-covariant-whitney-commuting-defect](https://github.com/fabianleonaressi95/theorem/actions/runs/46411784669/artifacts/15374531580).
+
 ## 1. Fixed geometry and connection
 
 T159 refines the 32–90–60 centroid-fan mesh by conforming barycentric subdivisions. T162 evaluates the T160 commutator on exactly those four meshes:
