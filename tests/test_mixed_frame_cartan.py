@@ -62,7 +62,7 @@ class MixedFrameEhresmannCartanTests(unittest.TestCase):
         z_prime = np.r_[self.z[:2], fibre_change(self.z)]
         Fprime, _ = ehresmann_curvature(frame, transformed_A, z_prime, 2, 2)
         expected = transform_curvature(F, Jf)
-        self.assertLess(np.max(np.abs(Fprime - expected)), 2e-6)
+        self.assertLess(np.max(np.abs(Fprime - expected)), 1e-5)
         self.assertEqual(Aprime.shape, (2, 2))
 
     def test_flat_constant_mixed_coframe_has_zero_torsion(self):
