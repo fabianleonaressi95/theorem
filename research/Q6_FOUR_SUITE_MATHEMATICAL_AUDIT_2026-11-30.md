@@ -497,3 +497,123 @@ CI:
 - .github/workflows/q6-dynamical-monitor.yml
 
 PR #633 is merged (merge commit eb4f4136bf403bee6acb6ac525bd32c0307b3d3b). Its head commit f9435b6627bebc30e4b33f88fb548ba71b4f329c has a successful q6-dynamical-monitor check (Actions run 46446186144). GitHub Actions run 46446186144 was inspected directly: NumPy 2.5.5 / Python 3.12.16; 51 passed in 2.59 s.
+
+
+---
+
+# VII. Independent review intake, adversarial adjudication and literature corrections
+
+**Review intake date:** 30 November 2026  
+**Baseline dossier:** PR #637 merge commit 58168cff170bebc652279da0a8d471a94beb463a  
+**Status:** review intake / errata; not external sign-off.
+
+## VII.1 Provenance of external reviews
+
+The following two reports were pasted into the project conversation and are treated as received review material, not as independently authenticated executions:
+
+| Reviewer | Report received | Scope | Status |
+|---|---|---|---|
+| Perplexity | Literature matrix and citation corrections, dated 2026-11-30 | DOI-first source attribution, Green–Kubo, bootstrap, EDMD and De Aquino | RECEIVED-USER-SUPPLIED; source spot-check below |
+| Grok 4 | Seven adversarial attacks, dated 2026-11-30 | GK plateau, bootstrap, masked homology, EDMD, leakage and semantics | RECEIVED-USER-SUPPLIED; adjudicated below |
+| Gemini | None received in this dossier | Independent Q6 proof referee | PENDING |
+| Claude | None received in this dossier | Code-to-equation and leakage audit | PENDING |
+| Devin | None received in this dossier | Implementation and CI lane | PENDING |
+
+A report is not an authenticated external review merely because its text names a model. Before changing a reviewer status to VERIFIED, store the complete response, model/version, date, exact prompt hash, reviewed commit SHA and artifact SHA-256. A model vote is never a substitute for a derivation or reproducible counterexample.
+
+## VII.2 Adjudication of the Grok adversarial attacks
+
+### Attack 1 — late linear drift falsely accepted as a plateau
+
+**Verdict: CONFIRMED mathematical counterexample to the current screening implication.**
+
+For y(t)=t and a fixed-width window W_T=[T,T+L], the relative range statistic obeys
+
+    R(W_T) = L / (T + L/2 + O(1)) -> 0 as T -> infinity,
+
+and the normalized slope statistic obeys the same O(L/T) bound because the slope is exactly one. Every fixed-size adjacent chunk has the same asymptotic property. Moreover, any bootstrap interval formed from values lying in this window has width bounded by L, while its relative normalization is of order T; its relative width therefore also tends to zero. Consequently, a strictly increasing unbounded curve can pass all current relative tests sufficiently late.
+
+The existing exponential-growth regression does not test this case. Until the rule is changed, a returned candidate must be described as a locally flat relative window, not a converged plateau. Add late linear and slow unbounded drift regressions. A conservative trend warning/rejection is a screening policy, not a theorem about physical convergence.
+
+### Attack 2 — block length near sample size
+
+**Verdict: asymptotic concern confirmed; the supplied “necessarily artificially narrow” conclusion is not proved.**
+
+For standard stationary block-bootstrap consistency, a representative regime is b_n -> infinity and b_n/n -> 0, under additional process and statistic assumptions. A finite-sample choice b approximately n is therefore outside the usual asymptotic regime and can yield an unstable/degenerate resampling design. It does not follow that every such choice must produce a narrow interval. Report b/n, flag large ratios, and perform block-length sensitivity analysis rather than imposing a universal theorem such as “b > n/2 is invalid.”
+
+### Attack 3 — masked faces change homology
+
+**Verdict: mathematical observation confirmed; API defect only if the caller assumes full-skeleton topology.**
+
+For any face-selection matrix M, the masked boundary is B2,M = B2 M, and
+
+    B1 B2,M = (B1 B2) M = 0.
+
+Thus the chain identity remains true. Removing faces can nevertheless reduce rank(B2,M), increase beta_1, and create harmonic edge cochains. This is the correct homology of the masked subcomplex, not a violation of boundary nilpotency. The API must identify the active subcomplex and must not silently reuse the full-Q6 claim beta_1=0 after masking.
+
+### Attack 4 — singular EDMD Gram matrix
+
+**Verdict: conditional on the regularization parameter.**
+
+If X is finite and lambda > 0, then for every nonzero v,
+
+    v^T (X^T X + lambda I) v = ||Xv||_2^2 + lambda ||v||_2^2 > 0.
+
+Therefore the ridge normal matrix is positive definite even when the dictionary is rank deficient. A singular solve is possible at lambda=0, or with invalid/nonfinite parameters. The implementation should reject nonfinite or nonpositive ridge values (or use an explicitly rank-revealing least-squares alternative) and report conditioning. The supplied counterexample uses ridge=0, not the positive default.
+
+### Attack 5 — overlapping windows and future leakage
+
+**Verdict: genuine conditional design gap; supplied snippet is not a standalone reproducer.**
+
+A chronological cut and training-only scaling prevent direct fitting on held-out rows. They do not prevent leakage if the rows themselves contain raw samples from both sides of the cut, use look-ahead features, or have overlapping memory support. The exact purge gap must be derived from the support of the feature map. If features are pointwise snapshots with no overlap, a positive purge gap is not automatically required. The implementation contract must therefore specify feature support and either enforce a sufficient gap or accept pre-separated transition sets.
+
+### Attack 6 — inclusion-maximal plateau windows
+
+**Verdict: selection limitation confirmed, not necessarily an implementation bug.**
+
+Inclusion-maximal means only that a candidate is not contained in a larger candidate satisfying the same numerical inequalities. It does not mean latest, most physically meaningful, or closest to an asymptotic transport coefficient. Preserve all disjoint maximal candidates and report their diagnostics; do not describe the pruning rule as a scientific selector.
+
+### Attack 7 — semantic token ban
+
+**Verdict: proposed static token ban rejected as overbroad.**
+
+The documentation must use terms such as attack, violation and invalidity to explain why an anomaly score does not prove any of them. Enforce typed output schemas that do not emit cryptographic verdict fields; do not ban scientific vocabulary from prose.
+
+## VII.3 Source-level implementation obligations
+
+The current source review adds the following explicit regression obligations:
+
+1. fit_edmd must validate ridge as finite and strictly positive if it uses the normal-equation solve. A positive ridge makes the Gram matrix positive definite; it does not cure dictionary misspecification or poor conditioning.
+2. green_kubo_viscosity must validate dt, volume, temperature and kB as finite as well as positive. Comparisons such as NaN <= 0 are false, so positivity-only checks do not reject NaN. Validate max_lag as an integer.
+3. compare_hodge_gk_koopman must accept and compare shared timestamps or immutable window IDs. Equal array lengths do not establish equal sampling grids.
+4. The EDMD split must document the temporal support of every 500/504-dimensional feature. A purge gap is determined by the maximum overlap/memory support, not by an arbitrary constant.
+5. The FAR episode convention must say whether an episode crossing a perturbation/normal boundary is attributed by its onset or by its normal-time occupancy. The current computation counts episodes on the intersected normal mask; test the boundary case explicitly.
+6. Face masking must either recompute/report the masked complex's Betti data or mark the Hodge output as belonging to a masked subcomplex.
+
+## VII.4 DOI-first literature spot-check and corrected attribution
+
+The following primary-source records were checked independently against publisher, author-hosted or stable index records. The full equation/page-level bibliography review remains assigned to Perplexity.
+
+| Topic | Verified source | Correct use and limitation |
+|---|---|---|
+| Finite-difference/combinatorial Hodge theory | J. Dodziuk, “Finite-Difference Approach to the Hodge Theory of Harmonic Forms,” American Journal of Mathematics 98(1), 79–104 (1976), DOI [10.2307/2373615](https://doi.org/10.2307/2373615) | Foundational finite-difference Hodge reference; do not make a single-author priority claim without a history review. |
+| Combinatorial Laplacians | D. Horak and J. Jost, “Spectra of Combinatorial Laplace Operators on Simplicial Complexes,” Advances in Mathematics 244, 303–336 (2013), DOI [10.1016/j.aim.2013.05.007](https://doi.org/10.1016/j.aim.2013.05.007) | Supports simplicial combinatorial Laplacian definitions/spectral analysis; not automatically a theorem for arbitrary cubical weighted Hodge stars. |
+| Fluid Green–Kubo | M. S. Green, “Markoff Random Processes and the Statistical Mechanics of Time-Dependent Phenomena. II. Irreversible Processes in Fluids,” Journal of Chemical Physics 22(3), 398–413 (1954), DOI [10.1063/1.1740082](https://doi.org/10.1063/1.1740082) | The fluid-specific Green paper for transport coefficients expressed through autocorrelation functions. |
+| Shear-viscosity MD comparison | J.-P. Ryckaert, A. Bellemans, G. Ciccotti and G. V. Paolini, “Evaluation of Transport Coefficients of Simple Fluids by Molecular Dynamics: Comparison of Green–Kubo and Nonequilibrium Approaches for Shear Viscosity,” Physical Review A 39(1), 259–267 (1989), DOI [10.1103/PhysRevA.39.259](https://doi.org/10.1103/PhysRevA.39.259) | Directly compares Green–Kubo and NEMD shear-viscosity estimates in a linear-response setting. |
+| Stationary dependent bootstrap | H. R. Künsch, “The Jackknife and the Bootstrap for General Stationary Observations,” Annals of Statistics 17(3), 1217–1241 (1989), DOI [10.1214/aos/1176347265](https://doi.org/10.1214/aos/1176347265) | Consistency requires an appropriate block regime; the paper states b_n -> infinity, b_n/n -> 0 under suitable conditions. |
+| EDMD method | M. O. Williams, I. G. Kevrekidis and C. W. Rowley, “A Data-Driven Approximation of the Koopman Operator: Extending Dynamic Mode Decomposition,” Journal of Nonlinear Science 25(6), 1307–1346 (2015), DOI [10.1007/s00332-015-9258-5](https://doi.org/10.1007/s00332-015-9258-5) | Method/dictionary/snapshot-pair reference; not by itself a convergence guarantee for this fixed Q6 dictionary. |
+| EDMD convergence | M. Korda and I. Mezić, “On Convergence of Extended Dynamic Mode Decomposition to the Koopman Operator,” Journal of Nonlinear Science 28(2), 687–710 (2018), DOI [10.1007/s00332-017-9423-0](https://doi.org/10.1007/s00332-017-9423-0) | State the sampling, measure and approximation hypotheses; do not imply convergence for arbitrary nonstationary input. |
+
+**De Aquino provenance remains unresolved.** The arXiv record [physics/0212033](https://arxiv.org/abs/physics/0212033) identifies Fran De Aquino's Mathematical Foundations of the Relativistic Theory of Quantum Gravity and a 2010 Pacific Journal of Science and Technology reference. The particular xi_DA and 3 - 2 sqrt(1 + xi^2) expression has not yet been located at an exact equation/page in that primary text. Therefore its algebraic zero xi=sqrt(5)/2 is only conditional on the assumed function; do not present the formula's provenance or physical interpretation as verified.
+
+## VII.5 Review allocation and acceptance matrix
+
+| Reviewer | Exclusive responsibility | Required output | Current status |
+|---|---|---|---|
+| Gemini | Q6 proof referee | Independent derivations of cell counts, exact ranks/Betti, Hodge splitting/PSD, orientation covariance, masked-subcomplex cases | PENDING |
+| Claude | Code-to-equation audit | Line-specific audit of EDMD, scaling, leakage, timestamps, alarms and executable counterexamples | PENDING |
+| Perplexity | Literature referee | Primary-source DOI matrix, exact equation/page, corrected BibTeX, scope limitations | USER-SUPPLIED REPORT RECEIVED; independent primary-source check partly completed |
+| Grok | Adversarial red team | Minimal counterexamples with exact claim falsified and severity | USER-SUPPLIED REPORT RECEIVED; attacks adjudicated above |
+| Devin | Implementation lane | Separate patch branch, targeted/full CI, exact SHA and workflow IDs | PENDING |
+
+No PR from this review stream is accepted solely because Actions is green. The reconciliation matrix must retain disagreements and classify each claim as theorem/proof, exact certificate, numerical regression, statistical diagnostic, physical validation or open.
