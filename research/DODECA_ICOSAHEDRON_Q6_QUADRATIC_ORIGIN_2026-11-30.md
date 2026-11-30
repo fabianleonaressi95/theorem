@@ -1046,3 +1046,64 @@ Implementation:
 - updated `.github/workflows/dodeca-icosa-q6-partition.yml`
 
 CI passed on run [46506000308](https://github.com/fabianleonaressi95/theorem/actions/runs/46506000308): the standalone antipodal local-system audit and the full partition/two-sheet unittest command both completed successfully.
+
+
+## 3.18 The dodecahedral antipodal quotient: \(\mathbb{RP}^2\) and its orientation local system
+
+Section 3.17 treated the antipodal quotient of the full Q6 boundary,
+\(S^5/\iota=\mathbb{RP}^5\). The dodecahedron must also be retained as
+its own geometric carrier: the T146 polar-dual cell complex is a
+2-sphere with 20 vertices, 30 edges and 12 pentagonal faces. Its geometric
+antipodal involution is free on all cells and induces
+\[
+S^2/\iota\cong\mathbb{RP}^2.
+\]
+This is computed from the actual T146 dual incidence and signed antipodal
+actions on oriented edges and pentagonal faces, not from an abstract
+one-cell-per-dimension model.
+
+For each oriented cell, quotient coinvariants are formed with
+\[
+[\iota_*c]=\chi(\iota)[c],\qquad \chi=+1,-1.
+\]
+The quotient chain dimensions are \((10,15,6)\) in degrees 0,1,2.
+The integer quotient boundary matrices satisfy \(d_1d_2=0\) exactly.
+Their ranks over \(\mathbb F_{1000003}\) attain the chain-complex upper
+bounds, certifying the rational ranks:
+
+| Coefficient system | \(\operatorname{rank}d_1,\operatorname{rank}d_2\) | \((\beta_0,\beta_1,\beta_2)\) |
+|---|---:|---:|
+| Trivial | \((9,6)\) | \((1,0,0)\) |
+| Sign / orientation | \((10,5)\) | \((0,0,1)\) |
+
+The sign local system on \(\mathbb{RP}^2\) is its orientation local
+system. Unlike the same sign system on \(\mathbb{RP}^5\), it retains a
+top-degree rational class:
+\[
+H_2(\mathbb{RP}^2;\mathcal O)\cong\mathbb Q.
+\]
+This difference is dimension-sensitive and is not a contradiction with
+the acyclicity result in §3.17.
+
+For the two-sheet cylinder pair
+\[
+(X,A)=(\mathbb{RP}^2\times I,\mathbb{RP}^2\times\partial I),
+\]
+the relative homology shifts by one degree. In degrees 1 through 3:
+\[
+\beta^{\rm rel}_{\rm trivial}=(1,0,0),\qquad
+\beta^{\rm rel}_{\rm orientation}=(0,0,1).
+\]
+Thus the orientation-twisted dodecahedral carrier supports a degree-3
+relative class, not a degree-1 bridge charge. This is the first
+dodecahedron-specific topological sector in the present chain of audits;
+it is not identified with a physical particle, Q-ball, or axial gauge
+charge.
+
+Implementation:
+- `audits/dodeca_icosa_q6_dodecahedral_rp2_local_system.py`
+- `tests/test_dodeca_icosa_q6_dodecahedral_rp2_local_system.py`
+- updated `.github/workflows/dodeca-icosa-q6-partition.yml`
+
+The new audit is pending CI verification at the time of this dossier edit.
+It does not derive \(\Delta^2 f=1/120\), which remains **OPEN**.
