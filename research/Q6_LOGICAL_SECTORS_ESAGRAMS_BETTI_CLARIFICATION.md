@@ -96,17 +96,11 @@ Until these data are linked to the earlier esagram construction, this note prese
 
 The 64 I Ching hexagrams are the 64 binary words of \(\{0,1\}^6\), hence the 64 vertices/computational-basis labels of Q6. This is the six-bit configuration space; it is **not**, by itself, a demonstration of 64 encoded logical qubits.
 
-A separate complete-cube CSS audit used 240 face qubits and the full boundary data, with the convention
-\[
-H_X=B_2,\qquad H_Z=B_3^T,
-\qquad \operatorname{rank}B_2=129,\quad
-\operatorname{rank}B_3=111.
-\]
-It gave
-\[
+A separate complete-cube CSS audit used 240 face qubits and the two boundary-derived check families. Their ranks were 129 and 111, giving
+\\[
 k=240-129-111=0.
-\]
-Swapping X/Z convention gives the equivalent dimension count. This agrees with contractibility of the full six-cube. It is distinct from the 192-edge CSS pair and from the truncated 2-skeleton Betti calculation.
+\\]
+The invariant statement is the rank count; matrix transposes and the X/Z naming depend on the boundary-matrix convention, so they must be dimension-checked against the actual stored incidence matrices before being copied into code. This agrees with contractibility of the full six-cube. It is distinct from the 192-edge CSS pair and from the truncated 2-skeleton Betti calculation.
 
 The earlier research direction for nonzero logical sectors was to change the topology or boundary data—periodic Q6 (torus-type identifications), relative boundary conditions/punctures, or a two-sheet/biverso-Möbius construction—and then recompute homology and logical operators. The historical material retrieved for this correction did **not** contain a verified list of logical representatives or a proven nonzero encoded-qubit count for those variants. Therefore these are identified construction routes, not results to be advertised as already proved.
 
