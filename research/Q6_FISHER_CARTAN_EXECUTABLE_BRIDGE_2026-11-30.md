@@ -46,3 +46,33 @@ The test suite checks probability normalization, the exact uniform Fisher baseli
 The holonomy trace defect and torsion Minkowski square are finite-lattice Cartan diagnostics. They are not continuum Ricci or Kretschmann scalars. The audit does not derive a radial areal coordinate, Schwarzschild mass/lapse, Schwarzschild exterior, or Kruskal extension. Those require a resolved/refined spacetime carrier and a dynamical radial/causal solution. T163's branched 4-complex obstruction remains explicit.
 
 **Epistemic label:** `NUMERICALLY_VERIFIED` for the stated finite-carrier identities and tests only; `OPEN` for Fisher-induced gravity, Schwarzschild matching, and Kruskal regularity.
+
+## CI-verified numerical result (2026-11-30)
+
+The focused Q6 Cartan workflow completed successfully on commit `ffb12390817fab2c5fa126e4d5ffe53665ee8f29` (GitHub Actions run [46470136585](https://github.com/fabianleonaressi95/theorem/actions/runs/46470136585)). The four dedicated `unittest` cases passed, and the audit command completed with all eight checks true.
+
+For the declared tilt
+[
+\theta=(0.20,-0.13,0.17,0.09),
+]
+the Fisher eigenvalues are
+[
+(0.24668317995188052,;0.2491896422397294,;
+0.2495674138757044,;0.24984338009596735).
+]
+Thus this particular finite statistical family has rank four and a positive-definite Fisher matrix. At the uniform point, the computed matrix agrees with (\frac14 I_4) to residual (2.27\times10^{-16}).
+
+The (4\times2) response matrix (rows: four natural parameters; columns: holonomy-trace defect and torsion Minkowski square) is
+[
+\begin{pmatrix}
+-0.1260042844 & -0.0080177548\\
+-0.1052417118 & -0.0078205402\\
+ 0.0153941531 &  0.0294720221\\
+ 0.0169259330 & -0.0876904242
+\end{pmatrix}.
+]
+Its maximum absolute discrepancy from central finite differences is (4.804\times10^{-10}). The face diagnostics are Lorentz-gauge invariant in the dedicated test.
+
+The full machine-readable output is stored at `results/json/q6_fisher_cartan_bridge_2026-11-30.json`.
+
+These results validate only the finite Q6 exponential-family/Fisher–Cartan response calculation on the existing T163/T169 carrier. They do **not** derive a Schwarzschild radial metric, mass, lapse, horizon, or Kruskal extension.
