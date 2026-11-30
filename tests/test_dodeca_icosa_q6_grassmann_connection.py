@@ -42,5 +42,14 @@ class TestQ6GrassmannConnection(unittest.TestCase):
         )
 
 
+        variational = result["variational_selection"]
+        self.assertEqual(variational["edge_count"], 192)
+        self.assertEqual(variational["unique_edge_minimizers"], 192)
+        self.assertGreater(variational["minimum_secondary_uniqueness_margin"], 1e-10)
+        self.assertLess(variational["maximum_reverse_transpose_residual"], 1e-7)
+        self.assertLess(variational["a5_covariance_residual"], 1e-7)
+        self.assertEqual(variational["nontrivial_square_holonomy_count"], 240)
+
+
 if __name__ == "__main__":
     unittest.main()
