@@ -77,3 +77,21 @@ Not claimed: quantum-native consensus, QKD, quantum advantage, a new lattice-bas
 - **G6 — performance and external review:** throughput, latency, storage growth, key/signature sizes, fuzzing and independent security audit.
 
 The present code addresses only a small part of G0. G1–G6 remain open.
+
+
+## BFT quorum-certificate prototype (v0.2)
+
+The follow-on prototype fixes a four-validator configuration with (n=3f+1=4), (f=1), and quorum (q=2f+1=3). Votes are bound to a domain string, chain ID, height, view, phase, block hash and validator identity. A PREPARE quorum certificate must exist before COMMIT votes are accepted; a COMMIT certificate for the same block is the finality witness in this limited model.
+
+The implementation contains a replica-local vote book that rejects duplicate votes and detects conflicting block hashes from one validator in the same height/view/phase. Certificate construction rejects mixed statements, duplicate validator identities, unauthorized validators, malformed signatures and insufficient quorums. Signatures are injected through a verifier callback; tests use an explicitly insecure deterministic test double.
+
+**Scope boundary:** this is a deterministic quorum-certificate/state-machine component, not a complete PBFT deployment. It does not implement leader selection, proposal dissemination, network transport, timeout handling, view-change/new-view proofs, durable anti-equivocation storage, state transfer, validator admission, or crash/recovery. The safety argument relies on the standard (n=3f+1), (q=2f+1) intersection setting and honest replicas persisting their vote locks; the in-memory test object alone does not provide production persistence or liveness.
+
+### Four-validator check
+
+For (V=\{v_0,v_1,v_2,v_3\}), one faulty validator is tolerated ((f=1)); each certificate requires three distinct validators. Two quorums of size three intersect in at least two validators, exceeding (f). This intersection is the combinatorial safety basis, conditional on honest validators not signing conflicting statements in the same height/view/phase and on the protocol's lock/view-change rules, which remain to be implemented.
+
+### New files
+
+- `scripts/q6_bft_consensus.py`: vote domain, validator configuration, quorum certificates, anti-equivocation vote book and PREPARE→COMMIT coordinator.
+- `tests/test_q6_bft_consensus.py`: quorum threshold, signature and membership checks, duplicate/equivocation rejection, phase ordering and finalization tests.
