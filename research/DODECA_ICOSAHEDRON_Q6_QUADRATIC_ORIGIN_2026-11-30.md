@@ -88,6 +88,39 @@ f(0)=\frac12,\quad f(1)=\frac{41}{80},\quad f(2)=\frac8{15}.
 Those points verify the algebra but do not independently establish the
 response postulate or the degree-two truncation.
 
+
+## 3.3 Identifiability boundary: 120 flags do not determine a curvature
+
+The flag set and its uniform probability measure determine
+\(\mu(\{F\})=1/120\), but do not determine an observable \(f\), a
+coordinate \(x\), or an update operator. This is not a technical gap that
+can be filled by rearranging the count: it is an identifiability obstruction.
+
+An exact finite audit exhibits the same 120-point probability space alongside
+three sequences whose second differences are respectively 0, 1/120, and
+7/120. All share the same flag count and uniform atom mass. Therefore the
+implication
+\[
+|\mathcal F_D|=120\quad\Longrightarrow\quad
+\Delta^2 f=1/120
+\]
+is false without extra structure.
+
+The missing geometric input must specify (i) what x indexes (e.g. a chosen
+flag-graph walk level, not an unspecified integer), (ii) an observable on
+flags, and (iii) a transition/incidence operator whose action yields the
+second-difference identity. The initial value 1/2 and increment 1/80 must
+then be derived from that same construction, not fitted separately.
+
+This update deliberately does not invent such an operator. The exact
+conditional recurrence remains
+\[
+f(0)=1/2,\quad \Delta f(0)=1/80,\quad
+\Delta^2f(k)=1/120,
+\]
+which uniquely gives the target polynomial on the integer domain. Its
+geometric realization is still OPEN.
+
 ## 4. What is required next
 
 1. Explicit icosahedral vertex coordinates and six antipodal-axis representatives.
