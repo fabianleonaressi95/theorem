@@ -28,6 +28,7 @@ from scripts.audit_t146_dodecahedron_q6_dual_barycentre import (
     PSI_SG, dual_data, barycentre_lift, dodecahedron_edge_chain_lift,
     dodecahedron_face_boundaries, q6_edge_complex, q6_square_complex,
 )
+from audits.dodeca_icosa_q6_count_bridge import icosahedral_signed_axis_group
 
 
 def F(value):
@@ -110,6 +111,43 @@ def q6_cube_3_boundary(squares, square_boundary):
                 col[low] -= sign
             columns.append(col)
     return transpose(columns)
+
+
+def signed_cell_action(cells, permutation, signs):
+    """Signed action on oriented cubical cells induced by an A5 signed-axis element."""
+    index = {cell: i for i, cell in enumerate(cells)}
+    target = []
+    orientation = []
+    for base, axes in cells:
+        mapped_axes_raw = tuple(permutation[a] for a in axes)
+        mapped_axes = tuple(sorted(mapped_axes_raw))
+        inversions = sum(
+            mapped_axes_raw[i] > mapped_axes_raw[j]
+            for i in range(len(axes)) for j in range(i + 1, len(axes))
+        )
+        orient = Fraction((-1) ** inversions)
+        for axis in axes:
+            orient *= signs[axis]
+        mapped_base = 0
+        axis_set = set(axes)
+        for bit_axis in range(6):
+            if bit_axis in axis_set:
+                continue
+            bit = (base >> bit_axis) & 1
+            image_bit = bit if signs[bit_axis] == 1 else 1 - bit
+            if image_bit:
+                mapped_base |= 1 << permutation[bit_axis]
+        target_cell = (mapped_base, mapped_axes)
+        target.append(index[target_cell])
+        orientation.append(orient)
+    return target, orientation
+
+
+def apply_signed_permutation(vector, target, orientation):
+    result = [Fraction(0) for _ in vector]
+    for source, coefficient in enumerate(vector):
+        result[target[source]] += orientation[source] * coefficient
+    return result
 
 
 def run_audit():
@@ -210,12 +248,52 @@ def run_audit():
     q_local_nonzero = any(row[0] for row in q_local)
     q_local_support = sum(bool(row[0]) for row in q_local)
 
-    # Use the local all-axis construction, rather than a selected antipodal pair,
-    # for the rank-one equivariant correction.
-    q = q_local
-    q_anti_error = q_local_anti_error
-    w = w_local
-    w_anti_error = w_local_anti_error
+    # Reynolds projection over the exact proper icosahedral signed-axis A5
+    # (order 60). The action includes coordinate flips and orientation signs.
+    a5 = sorted(icosahedral_signed_axis_group())
+    if len(a5) != 60:
+        raise AssertionError("the exact icosahedral signed-axis group must have order 60")
+    w_local_vector = [row[0] for row in w_local]
+    w_a5_vector = [Fraction(0) for _ in cube3_cells]
+    a5_actions_3 = []
+    a5_actions_2 = []
+    square_cells = [(base, (i, j)) for base, i, j in squares]
+    for permutation, signs in a5:
+        target3, orient3 = signed_cell_action(cube3_cells, permutation, signs)
+        target2, orient2 = signed_cell_action(square_cells, permutation, signs)
+        a5_actions_3.append((target3, orient3))
+        a5_actions_2.append((target2, orient2))
+        image = apply_signed_permutation(w_local_vector, target3, orient3)
+        w_a5_vector = [w_a5_vector[i] + image[i] / 60
+                       for i in range(len(w_a5_vector))]
+    q_a5_vector = [row[0] for row in matmul(B3, [[v] for v in w_a5_vector])]
+    w_a5_invariance = max_abs([
+        [v - w_a5_vector[i] for i, v in enumerate(
+            apply_signed_permutation(w_a5_vector, target, orient)
+        )]
+        for target, orient in a5_actions_3
+    ])
+    q_a5_invariance = max_abs([
+        [v - q_a5_vector[i] for i, v in enumerate(
+            apply_signed_permutation(q_a5_vector, target, orient)
+        )]
+        for target, orient in a5_actions_2
+    ])
+    w_a5_anti = matmul(S3, [[v] for v in w_a5_vector])
+    w_a5_anti_error = [[w_a5_anti[i][0] + w_a5_vector[i]]
+                       for i in range(len(w_a5_vector))]
+    q_a5_anti = matmul(S2, [[v] for v in q_a5_vector])
+    q_a5_anti_error = [[q_a5_anti[i][0] + q_a5_vector[i]]
+                       for i in range(len(q_a5_vector))]
+    q_a5_boundary = matmul(B2, [[v] for v in q_a5_vector])
+    q_a5_nonzero = any(q_a5_vector)
+    q_a5_support = sum(bool(v) for v in q_a5_vector)
+
+    # Use the A5-Reynolds-projected local cycle for the chain-map correction.
+    q = [[v] for v in q_a5_vector]
+    q_anti_error = q_a5_anti_error
+    w = [[v] for v in w_a5_vector]
+    w_anti_error = w_a5_anti_error
     w_anti_error = matmul(S3, w)
     w_anti_error = [[w_anti_error[i][0] + w[i][0]] for i in range(len(w))]
 
@@ -270,6 +348,12 @@ def run_audit():
         "local_all_axis_cycle_is_antipodally_odd": max_abs(q_local_anti_error) == 0,
         "local_all_axis_cycle_is_closed": max_abs(q_local_boundary) == 0,
         "local_all_axis_cycle_is_nonzero": q_local_nonzero,
+        "a5_reynolds_cycle_is_invariant": q_a5_invariance == 0,
+        "a5_reynolds_3chain_is_invariant": w_a5_invariance == 0,
+        "a5_reynolds_cycle_is_antipodally_odd": max_abs(q_a5_anti_error) == 0,
+        "a5_reynolds_3chain_is_antipodally_odd": max_abs(w_a5_anti_error) == 0,
+        "a5_reynolds_cycle_is_closed": max_abs(q_a5_boundary) == 0,
+        "a5_reynolds_cycle_is_nonzero": q_a5_nonzero,
         "corrected_chain_map_boundary_exact": max_abs(corrected_boundary_error) == 0,
         "corrected_chain_map_antipodal_equivariance": max_abs(corrected_equiv_error) == 0,
         "corrected_fundamental_cycle_maps_to_q": max_abs(corrected_image_error) == 0,
@@ -308,6 +392,9 @@ def run_audit():
         "chosen_q6_3chain_support": sum(bool(row[0]) for row in w),
         "local_q6_2cycle_support": q_local_support,
         "local_q6_3chain_support": sum(bool(row[0]) for row in w_local),
+        "a5_reynolds_q6_2cycle_support": q_a5_support,
+        "a5_reynolds_q6_3chain_support": sum(bool(v) for v in w_a5_vector),
+        "a5_signed_axis_group_order": len(a5),
         "q6_three_chain_filler_support": filler_support,
         "max_denominator_C2": max(denominators, default=1),
         "max_denominator_filler": max(filler_denominators, default=1),
@@ -324,6 +411,11 @@ def run_audit():
             "local_3chain_antipodal_odd": str(max_abs(w_local_anti_error)),
             "local_2cycle_antipodal_odd": str(max_abs(q_local_anti_error)),
             "local_2cycle_boundary": str(max_abs(q_local_boundary)),
+            "A5_Reynolds_3chain_invariance": str(w_a5_invariance),
+            "A5_Reynolds_2cycle_invariance": str(q_a5_invariance),
+            "A5_Reynolds_3chain_antipodal_odd": str(max_abs(w_a5_anti_error)),
+            "A5_Reynolds_2cycle_antipodal_odd": str(max_abs(q_a5_anti_error)),
+            "A5_Reynolds_2cycle_boundary": str(max_abs(q_a5_boundary)),
             "corrected_C2_boundary": str(max_abs(corrected_boundary_error)),
             "corrected_C2_antipodal_equivariance": str(max_abs(corrected_equiv_error)),
             "corrected_fundamental_cycle_image": str(max_abs(corrected_image_error)),
