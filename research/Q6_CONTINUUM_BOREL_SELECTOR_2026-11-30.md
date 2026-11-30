@@ -112,3 +112,8 @@ python audits/q6_continuum_borel_selector.py
 ```
 
 The audit imports the repository's existing `build_q6_two_skeleton_refinement`; it does not create a replacement Q6 complex.
+
+
+## 8. Transfer boundary to the RGS embedding
+
+The abstract Q6 Klein-four action does not transfer wholesale to the recovered RGS 64-point embedding in R^3. The RGS coordinate inversion is XOR 7, whereas the abstract graph antipode is XOR 63. The geometric tangent audit in `research/Q6_RGS_KLEIN_FOUR_TANGENT_LIFT_OBSTRUCTION_2026-11-30.md` shows that XOR 7 has the spatial lift T=-I_3, while XOR 63 and the product XOR 56 have no orthogonal spatial lift for this seed. Thus the Anti-Twin C2 subgroup has a basis-aware 188D tangent intertwiner; the full Klein-four geometric lift is obstructed for this embedding. This does not invalidate the Borel selector on the abstract Q6 square 2-skeleton.
