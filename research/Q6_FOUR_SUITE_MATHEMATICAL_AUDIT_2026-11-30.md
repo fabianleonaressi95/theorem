@@ -496,4 +496,4 @@ Regression suites:
 CI:
 - .github/workflows/q6-dynamical-monitor.yml
 
-PR #633 is merged (merge commit eb4f4136bf403bee6acb6ac525bd32c0307b3d3b). Its head commit f9435b6627bebc30e4b33f88fb548ba71b4f329c has a successful q6-dynamical-monitor check (Actions run 46446186144). The exact 51-test count should be copied from the CI log before the dossier uses it as a formal claim.
+PR #633 is merged (merge commit eb4f4136bf403bee6acb6ac525bd32c0307b3d3b). Its head commit f9435b6627bebc30e4b33f88fb548ba71b4f329c has a successful q6-dynamical-monitor check (Actions run 46446186144). GitHub Actions run 46446186144 was inspected directly: NumPy 2.5.5 / Python 3.12.16; 51 passed in 2.59 s.
