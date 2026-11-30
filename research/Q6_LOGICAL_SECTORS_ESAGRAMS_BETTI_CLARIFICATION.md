@@ -91,6 +91,28 @@ For every previously claimed logical sector, the repository record should identi
 
 Until these data are linked to the earlier esagram construction, this note preserves the distinction without inventing a one-to-one identification between every esagram degree of freedom and a protected qubit.
 
+
+### 4.1 Recovered historical audit: what was and was not established
+
+The 64 I Ching hexagrams are the 64 binary words of \(\{0,1\}^6\), hence the 64 vertices/computational-basis labels of Q6. This is the six-bit configuration space; it is **not**, by itself, a demonstration of 64 encoded logical qubits.
+
+A separate complete-cube CSS audit used 240 face qubits and the full boundary data, with the convention
+\[
+H_X=B_2,\qquad H_Z=B_3^T,
+\qquad \operatorname{rank}B_2=129,\quad
+\operatorname{rank}B_3=111.
+\]
+It gave
+\[
+k=240-129-111=0.
+\]
+Swapping X/Z convention gives the equivalent dimension count. This agrees with contractibility of the full six-cube. It is distinct from the 192-edge CSS pair and from the truncated 2-skeleton Betti calculation.
+
+The earlier research direction for nonzero logical sectors was to change the topology or boundary data—periodic Q6 (torus-type identifications), relative boundary conditions/punctures, or a two-sheet/biverso-Möbius construction—and then recompute homology and logical operators. The historical material retrieved for this correction did **not** contain a verified list of logical representatives or a proven nonzero encoded-qubit count for those variants. Therefore these are identified construction routes, not results to be advertised as already proved.
+
+A previously circulated Freudenthal triangulation claim with nonzero ordinary Betti numbers for the unmodified cube (including claims such as \(b_3=49\)) was rejected in the audit: the full cube is contractible. Do not reuse those numbers as logical-qubit evidence. For periodic \(T^6\), the ordinary Betti numbers are instead \(b_k=\binom{6}{k}\), including \(b_3=20\); the actual discrete code still needs its own incidence matrices and distance analysis.
+
+
 ## 5. Required correction to Q6-LATTICE
 
 The sentence “Equivalently, \(\beta_1=0\)” in the edge-CSS section is valid only for the edge-qubit realization. It must not be read as a statement that all Q6 Betti sectors vanish. The document must carry the following companion statement:
