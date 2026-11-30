@@ -31,6 +31,7 @@ class BFTConfig:
     chain_id: str
     validator_ids: tuple[str, ...]
     f: int = 1
+    require_geometry_certificate: bool = True
 
     def __post_init__(self) -> None:
         if not self.chain_id:
@@ -179,7 +180,7 @@ class BFTCoordinator:
     commit_votes: dict[str, Vote] = field(default_factory=dict)
     prepared_block_hash: str | None = None
 
-    def add_prepare(self, vote: Vote, verifier: Verifier) -> QuorumCertificate | None:
+    def _accept_prepare(self, vote: Vote, verifier: Verifier) -> QuorumCertificate | None:
         if (vote.height, vote.view, vote.phase) != (self.height, self.view, "PREPARE"):
             raise BFTError("vote does not belong to this PREPARE round")
         if not verify_vote(vote, self.config, verifier):
@@ -193,6 +194,10 @@ class BFTCoordinator:
             return qc
         return None
 
+    def add_prepare(self, vote: Vote, verifier: Verifier) -> QuorumCertificate | None:
+        if self.config.require_geometry_certificate:
+            raise BFTError("certified PREPARE required by secure BFT configuration")
+        return self._accept_prepare(vote, verifier)
 
     def add_prepare_certified(self, vote: Vote, block: object,
                               verifier: Verifier,
@@ -217,7 +222,7 @@ class BFTCoordinator:
             raise BFTError("block header/hash mismatch")
         if vote.block_hash != block_hash:
             raise BFTError("PREPARE vote does not bind the certified block")
-        return self.add_prepare(vote, verifier)
+        return self._accept_prepare(vote, verifier)
 
     def add_commit(self, vote: Vote, verifier: Verifier) -> QuorumCertificate | None:
         if self.prepared_block_hash is None:
