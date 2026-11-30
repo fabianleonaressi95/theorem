@@ -55,7 +55,14 @@ class TestDodecahedralQ6ThreeFill(unittest.TestCase):
         r = self.result
         for key in (
             "a5_signed_action_commutes_with_cubical_boundary",
-            "a5_signed_group_does_not_preserve_t146_code_set",
+            "a5_vertex_orbit_is_full_and_stable",
+            "a5_vertex_lift_all_elements_equivariant",
+            "a5_icosahedral_graph_equals_hamming_two_graph",
+            "a5_C0_vertex_map_equivariant",
+            "a5_C1_edge_map_equivariant",
+            "a5_source_fundamental_cycle_invariant",
+            "a5_C2_face_map_equivariant",
+            "corrected_chain_map_a5_equivariant",
             "a5_reynolds_cycle_is_invariant",
             "a5_reynolds_3chain_is_invariant",
             "a5_reynolds_cycle_is_antipodally_odd",
@@ -65,7 +72,8 @@ class TestDodecahedralQ6ThreeFill(unittest.TestCase):
         ):
             self.assertTrue(r["checks"][key], key)
         self.assertEqual(r["a5_signed_axis_group_order"], 60)
-        self.assertLess(r["a5_t146_vertex_code_stabilizer_order"], 60)
+        self.assertEqual(r["a5_t146_vertex_code_stabilizer_order"], 1)
+        self.assertEqual(r["a5_equivariant_vertex_orbit_stabilizer_order"], 60)
         self.assertGreater(r["a5_reynolds_q6_2cycle_support"], 0)
         self.assertGreater(r["a5_reynolds_q6_3chain_support"], 0)
 
