@@ -170,6 +170,7 @@ The script builds the simple reflections from G, verifies G-orthogonality and de
 The earlier hand-chosen block matrix is withdrawn as evidence for H4. Its elementary SO(4) calculations may remain as a generic illustration only, explicitly labelled as a constructed example.
 
 
+
 ## 8. Exact Vesica Piscis–pentagon bridge
 
 The previous sections identify the order-three and order-five chord scales in
@@ -180,71 +181,76 @@ from a Vesica Piscis, described by A. C. Sparavigna and M. M. Baldi,
 *A Study of the Regular Pentagon with a Classic Geometric Approach*
 (2016; see the construction and equations (25)–(27) in the paper).
 
-Let the common circle radius be r and choose coordinates
-`O=(0,0)`, `A=(0,-r)`. The first circle has centre O and radius r;
-the second has centre A and radius r. Their centre distance is OA=r, so
-they form a Vesica Piscis. Their intersections are
-[
-E,F=left(pm\frac{\sqrt3}{2}r,-\frac12r\right),
+Let the common circle radius be \(r\) and choose coordinates
+\(O=(0,0)\), \(A=(0,-r)\). The first circle has centre \(O\) and radius \(r\);
+the second has centre \(A\) and radius \(r\). Their centre distance is
+\(OA=r\), so they form a Vesica Piscis. Their intersections are
+\[
+E,F=\left(\pm\frac{\sqrt3}{2}r,-\frac12r\right),
 \qquad EF=\sqrt3\,r.
-]
+\]
 Thus the Vesica ratio is
-[
-\boxed{EF/OA=\sqrt3.}
-]
+\[
+\boxed{\frac{EF}{OA}=\sqrt3.}
+\]
 
-Now let `C=(r,0)` on the circle centred at O, perpendicular to OA, and let
-`G=(0,-r/2)` be the midpoint of OA. Then
-[
+Now let \(C=(r,0)\) on the circle centred at \(O\), perpendicular to \(OA\),
+and let \(G=(0,-r/2)\) be the midpoint of \(OA\). Then
+\[
 GC^2=OC^2+OG^2=r^2+\frac{r^2}{4},
 \qquad GC=\frac{\sqrt5}{2}r.
-]
-On the ray from G through O, mark H so that GH=GC. It follows that
-[
+\]
+On the ray from \(G\) through \(O\), mark \(H\) so that \(GH=GC\). It follows
+that
+\[
 OH=GH-OG=\frac{\sqrt5-1}{2}r=\frac r\varphi,
 \qquad \varphi=\frac{1+\sqrt5}{2}.
-]
-The auxiliary point is therefore `H=(0,r/phi)`. The segment CH has length
-[
+\]
+The auxiliary point is therefore \(H=(0,r/\varphi)\). The segment \(CH\)
+has length
+\[
 \ell=CH
 =r\sqrt{1+\frac1{\varphi^2}}
 =2r\sin36^\circ.
-]
-With centre C and radius CH, intersect the original circle (centre O,
-radius r). Either intersection P satisfies CP=CH=ell and OP=OC=r;
-the isosceles triangle OCP has central angle 72 degrees. Repeating this
-chord around the circle constructs the regular pentagon. Its diagonal d is
-[
+\]
+With centre \(C\) and radius \(CH\), intersect the original circle (centre
+\(O\), radius \(r\)). Either intersection \(P\) satisfies \(CP=CH=\ell\)
+and \(OP=OC=r\); the isosceles triangle \(OCP\) has central angle
+\(72^\circ\). Repeating this chord around the circle constructs the regular
+pentagon. Its diagonal \(d\) is
+\[
 d=\varphi\ell=2r\sin72^\circ
 =r\sqrt{1+\varphi^2}.
-]
+\]
 Consequently,
-[
+\[
 \boxed{\frac{\ell}{r}=2\sin36^\circ,\qquad
 \frac d r=2\sin72^\circ,\qquad \frac d\ell=\varphi.}
-]
+\]
 
 ### Exact match with the H4 order-five chord operator
 
-For the order-five element U5 above, the singular values of I-U5 are
-[
+For the order-five element \(U_5\) above, the singular values of \(I-U_5\)
+are
+\[
 s_{36}=2\sin36^\circ,\qquad s_{72}=2\sin72^\circ.
-]
+\]
 Therefore the match is not just the ratio:
-[
-\boxed{\ell/r=s_{36},\qquad d/r=s_{72},\qquad d/\ell=s_{72}/s_{36}=\varphi.}
-]
+\[
+\boxed{\frac{\ell}{r}=s_{36},\qquad
+\frac d r=s_{72},\qquad \frac d\ell=\frac{s_{72}}{s_{36}}=\varphi.}
+\]
 The Vesica-generated pentagon side and diagonal are precisely the two
 order-five chord singular values, after normalising lengths by the common
-circumradius r.
+circumradius \(r\).
 
 ### Exact match with the H4 order-three chord operator
 
-For U3, both singular values of I-U3 are sqrt(3). The Vesica intersection
-chord has length EF=sqrt(3)r. Hence
-[
-\boxed{EF/r=s(U3)=\sqrt3.}
-]
+For \(U_3\), both singular values of \(I-U_3\) are \(\sqrt3\). The Vesica
+intersection chord has length \(EF=\sqrt3r\). Hence
+\[
+\boxed{\frac{EF}{r}=s(U_3)=\sqrt3.}
+\]
 
 ### What the bridge does—and does not—say
 
@@ -262,14 +268,16 @@ geometric correspondence of lengths; it is not, by itself, an intertwiner
 between H4 representations, nor a derivation of a physical interaction or
 of an RGS/PRISM operator.
 
-The squared identities are algebraic in Q(sqrt(5)):
-[
-(\ell/r)^2=\frac{5-\sqrt5}{2}=4\sin^2 36^\circ,
+The squared identities are algebraic in \(\mathbb Q(\sqrt5)\):
+\[
+\left(\frac{\ell}{r}\right)^2
+=\frac{5-\sqrt5}{2}=4\sin^2 36^\circ,
 \qquad
-(d/r)^2=\frac{5+\sqrt5}{2}=4\sin^2 72^\circ,
-]
+\left(\frac d r\right)^2
+=\frac{5+\sqrt5}{2}=4\sin^2 72^\circ,
+\]
 and their ratio is
-[
+\[
 \frac{(d/r)^2}{(\ell/r)^2}=\varphi^2.
-]
+\]
 This is the exact comparison used by the companion audit script.
