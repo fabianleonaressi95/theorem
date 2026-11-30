@@ -37,6 +37,13 @@ class ChainHomologyAuditResult:
     err_d2d3_q6: float
     err_order3_q6_3: float
     err_boundary_comm_q6_3: float
+    modular_prime: int
+    modular_rank_d1_q6: int
+    modular_rank_d2_q6: int
+    modular_rank_d3_q6: int
+    modular_rank_d1_q6_c3_inv: int
+    modular_rank_d2_q6_c3_inv: int
+    modular_rank_d3_q6_c3_inv_image: int
 
 
 def _rotation120(v):
