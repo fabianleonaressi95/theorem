@@ -46,6 +46,48 @@ That requires computing the A5 action on the 120 dodecahedral flags, defining
 the sheet action, and comparing orbit stabilizers with the five target orbits.
 The orbit decomposition also does not derive 1/120 or 1/240.
 
+
+## 3.2 Flag-normalized Taylor construction
+
+Let F_D be the 120 barycentric flags of the dodecahedron and equip them with
+uniform counting probability μ({F})=1/120. The mass of one flag atom is
+therefore exactly 1/120.
+
+We now state the additional response postulate explicitly:
+\[
+f(0)=\frac12,\qquad f'(0)=\mu(\{F\})=\frac1{120},\qquad
+f''(x)=\mu(\{F\})=\frac1{120}.
+\]
+The last equality is a constant-curvature/constant-susceptibility assumption:
+the same flag atom controls the initial response and the curvature at every x.
+It is not implied by the uniform measure or by the flag count alone.
+
+Under the exact-quadratic hypothesis (equivalently, constant second derivative
+with no higher-order terms), integration gives
+\[
+f(x)=\frac12+\frac{x}{120}+\frac{x^2}{240}
+=\frac12+\frac{x(x+2)}{240}.
+\]
+This supplies a transparent conditional derivation from a single flag
+normalization plus the equal-curvature postulate. It is stronger and more
+economical than treating 1/120 and 1/240 as unrelated counts, but the
+postulate still requires a geometric/dynamical derivation.
+
+For integer x, the exact second forward difference is
+\[
+\Delta^2 f(x)=f(x+2)-2f(x+1)+f(x)=\frac1{120}.
+\]
+This is the discrete counterpart of f''=1/120. Notice that
+\(\Delta f(0)=1/80\), not 1/120; the derivative and forward difference at
+the origin must not be conflated.
+
+The same polynomial interpolates
+\[
+f(0)=\frac12,\quad f(1)=\frac{41}{80},\quad f(2)=\frac8{15}.
+\]
+Those points verify the algebra but do not independently establish the
+response postulate or the degree-two truncation.
+
 ## 4. What is required next
 
 1. Explicit icosahedral vertex coordinates and six antipodal-axis representatives.
