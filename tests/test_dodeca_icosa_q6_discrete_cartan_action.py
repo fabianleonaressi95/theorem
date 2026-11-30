@@ -33,6 +33,7 @@ class TestDiscreteCartanAction(unittest.TestCase):
         self.assertEqual(result["a5_group_order"], 60)
         self.assertLess(result["a5_edge_transport_covariance_residual"], 1e-7)
         self.assertLess(result["a5_face_holonomy_trace_covariance_residual"], 1e-7)
+        self.assertLess(result["a5_face_torsion_norm_covariance_residual"], 1e-7)
         self.assertTrue(np.isfinite(result["a5_edge_coframe_covariance_residual"]))
         self.assertTrue(np.isfinite(result["a5_face_torsion_norm_covariance_residual"]))
         self.assertLess(result["maximum_face_holonomy_orthogonality_residual"], 1e-7)
@@ -60,6 +61,11 @@ class TestDiscreteCartanAction(unittest.TestCase):
         forward = discrete_cartan_action(self.faces, self.e, self.e0, self.u)
         reverse_face = [(0, 3, 2, 1)]
         reverse = discrete_cartan_action(reverse_face, self.e, self.e0, self.u)
+        self.assertAlmostEqual(
+            forward["faces"][0]["torsion_norm"],
+            reverse["faces"][0]["torsion_norm"],
+            places=12,
+        )
         self.assertAlmostEqual(
             forward["faces"][0]["holonomy_trace"],
             reverse["faces"][0]["holonomy_trace"],
