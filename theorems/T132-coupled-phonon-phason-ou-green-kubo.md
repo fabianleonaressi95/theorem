@@ -127,3 +127,6 @@ This formula is the exact 64-dimensional Gaussian benchmark. The nine ordered se
 The graph-only limit \(V_{\rm int}=0\) is the null/control model. In that limit the Walsh basis diagonalizes \(K_0\), so all two-point correlations between distinct Walsh coordinates vanish. Comparing the coupled calculation with this control isolates effects of the specified interaction. This does not by itself establish material phonon–phason coupling: that interpretation still requires the microscopic displacement/internal-variable map and calibrated constitutive energy required by T131.
 
 **Classification:** [P] the product-Walsh spectrum and the finite-dimensional OU/Wick/integral identities under the hypotheses above; [N] a 64-dimensional implementation and its tests; [O] physical identification of the sectors, derivation of \(V_{\rm int}\), stress calibration, and material transport.
+
+
+Implementation of the full-space audit: `audits/phonon_phason/q6_green_kubo_64.py`. Tests: `tests/test_q6_green_kubo_64.py`. The script checks the product-Walsh basis, both factor Laplacians, the 1+7+7+49 projector ranks, positive stiffness, and the symmetric positive-semidefinite integrated OU response for a declared synthetic cross-factor perturbation. The perturbation is a reproducibility fixture, not a fitted or material-derived interaction.
