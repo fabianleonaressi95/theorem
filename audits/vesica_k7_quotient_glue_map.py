@@ -146,6 +146,31 @@ assert A * g + g == -e2
 assert integral_L0_coordinates(A * g + g)
 
 # ---------------------------------------------------------------------
+# Integral lift to the K7 overlattice
+# ---------------------------------------------------------------------
+# Define the Z-linear lift F(a+b*w)=(a+b)g into O_K7.
+# It is not a ring homomorphism and is not an isometry.
+# Crucially, F(pi)=3g=e1-e2-s, the integral glue relation.
+def lift_to_k7(x):
+    return (x[0] + x[1]) * g
+
+
+assert lift_to_k7(one) == g
+assert lift_to_k7(w) == g
+assert lift_to_k7(pi) == 3 * g
+assert lift_to_k7(pi) == e1 - e2 - sp.eye(6)[:, 3]
+
+# The lift is C6-equivariant after projection to A(L0): on generators
+# F(zeta6*x)-sigma(F(x)) belongs to L0.
+def integral_L0_coordinates(v):
+    c = B.gauss_jordan_solve(v)[0]
+    return all(x.q == 1 for x in c)
+
+
+assert integral_L0_coordinates(lift_to_k7(emul(zeta6, one)) - A * lift_to_k7(one))
+assert integral_L0_coordinates(lift_to_k7(emul(zeta6, w)) - A * lift_to_k7(w))
+
+# ---------------------------------------------------------------------
 # The quotient-to-glue map and its exact properties
 # ---------------------------------------------------------------------
 # Define Psi(a+b*w)=(a+b)h. This is additive and surjective.
@@ -168,7 +193,9 @@ print("[Eisenstein] det(M_pi)=3; ker(a+bw -> a+b mod 3)=(pi)")
 print("[K7] g=st lies in L0*, order([g])=3, norm(g)=30 (isotropic mod 2Z)")
 print("[K7] 3g=e1-e2-s; adjoining g to L0 gives a unimodular basis of O_K7")
 print("[C6] zeta6 acts by -1 on E/(pi); sigma([g])=-[g]")
+print("[LIFT] F(a+bw)=(a+b)st is Z-linear; F(pi)=3st=e1-e2-s")
+print("[LIFT] C6-equivariant modulo L0 (exact membership checks on generators)")
 print("[MAP] Psi(a+bw)=(a+b)[st] has kernel (pi)")
 print("[MAP] induced E/(pi) ~= <[st]> is an exact C6-equivariant isomorphism")
-print("[SCOPE] Vesica chord pi maps to 0; normalized centre segment 1 maps to [st].")
+print("[SCOPE] chord pi maps to glue vector 3st in O_K7 and to 0 in A(L0); centre segment 1 maps to [st].")
 print("ALL T159 QUOTIENT-TO-GLUE CHECKS PASSED")
