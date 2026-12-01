@@ -54,7 +54,7 @@ Combining the diagonal lift with factor swap gives a permutation of order 6, but
 \[
 1^2 2^1 3^2 6^9,
 \]
-not the regular six-cycle action on six direction labels. It still moves the K'un reference state. An order-six permutation can therefore be manufactured on the 64-cell grid, but it does not establish the desired regular \(C_6\) representation or preserve the K'un decomposition.
+not the regular six-cycle action on six direction labels. More specifically, the K'un reference state lies on a 3-cycle under this lift, while the lift has nine other 6-cycles. An order-six permutation can therefore be manufactured on the 64-cell grid, but the reference configuration is not in one of its regular six-point orbits; it does not establish the desired K'un-centred \(C_6\) representation or preserve the K'un decomposition.
 
 ## Trigram transformations
 
