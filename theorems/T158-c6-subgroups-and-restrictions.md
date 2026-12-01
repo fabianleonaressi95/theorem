@@ -196,7 +196,7 @@ The corresponding linear coefficients of the transformed quasipolynomial are
 \]
 The T032 Molien numerators have degree at most \(30\) and denominator
 \((1-t^{12})(1-t^{20})\). After cumulative summation, the common denominator is
-\((1-t)(1-t^{12})(1-t^{20})\), which divides \((1-t^{60})^3\). Therefore \(\mathcal T(m)\) is an exact degree-two quasipolynomial of period dividing \(60\) after the finite initial range; the audit verifies the third \(60\)-step difference vanishes for \(m\geq178\).
+\((1-t)(1-t^{12})(1-t^{20})\), which divides \((1-t^{60})^3\). Therefore \(\mathcal T(m)\) is an exact degree-two quasipolynomial of period dividing \(60\) after the finite initial range; the audit verifies the third \(60\)-step difference vanishes for \(m\geq180\) in the executable recurrence check.
 
 ### 5.3 Scope
 
