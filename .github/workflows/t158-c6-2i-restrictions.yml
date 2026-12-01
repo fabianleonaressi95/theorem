@@ -1,4 +1,4 @@
-name: T158 C6 subgroups and restrictions in 2I
+name: T158 exact C6 subgroup, normalizer, and restriction certificate
 
 on:
   push:
