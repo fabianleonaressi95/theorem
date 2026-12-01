@@ -73,7 +73,7 @@ emathbf1}rac{d_ho^2}{lambda_ho},
 qquad
 G_{g,g}=rac1{120}operatorname{tr}G.
 ]
-The companion script evaluates these expressions in (mathbb Q(sqrt5)). This is a genuine spectral Green calculation; it is distinct from the rejected scalar graph-distance ansatz in T156.
+The companion script evaluates these expressions exactly and obtains **tr(L^+) = 3701/315** and **(L^+)_{g,g} = 3701/37800** at every vertex, by vertex-transitivity. This is a genuine spectral Green calculation; it is distinct from the rejected scalar graph-distance ansatz in T156.
 
 ## 4. Comparison with T144 — what is and is not established
 
