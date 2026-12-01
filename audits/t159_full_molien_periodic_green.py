@@ -92,10 +92,10 @@ def audit():
         assert sum(DIMS[label]*series[label][m] for label in NUMERATORS) == m+1
 
     # Exact rational-function identity:
-    # (1-t^60)^2 F_rho(t) is a polynomial of degree <= 177, since
-    # (1-t^60)^2/((1-t)(1-t^12)(1-t^20)) has degree 147
+    # (1-t^60)^3 F_rho(t) is a polynomial of degree <= 177, since
+    # (1-t^60)^3/((1-t)(1-t^12)(1-t^20)) has degree 147
     # and every Molien numerator has degree <= 30.
-    # Hence Delta_60^2 B_rho(m)=0 for m>=178.
+    # Hence Delta_60^3 B_rho(m)=0 for m>=178.
     for label, B in cumulative.items():
         for m in range(178, max_degree + 1):
             assert B[m] - 3*B[m-60] + 3*B[m-120] - B[m-180] == 0
