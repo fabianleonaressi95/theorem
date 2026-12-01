@@ -51,6 +51,16 @@ Field subtleties verified:
   - Sign of kappa is convention-dependent (chi <-> chi-bar); the
     absolute value, the even minimal polynomial and the generated
     field are identical.
+  - IDENTIFICATION WITH THE DAVENPORT-HEILBRONN CONSTANT (exact):
+    kappa_5 is literally the constant kappa in
+        f(s) = (1-i kappa)/2 L(s,chi) + (1+i kappa)/2 L(s,chibar)
+    for the odd quartic character chi mod 5.  Its closed form is
+        kappa_DH = (sqrt(10-2 sqrt(5)) - 2)/(sqrt(5) - 1)
+                 = 0.284079043840412296028291832393...
+    and sympy.minpoly gives EXACTLY x^4+2x^3-6x^2-2x+1 -- the same
+    quartic as kappa_5.  The DH function is the q=5 member of this
+    kappa-family, NOT kappa_7: the two live in different cyclic
+    fields (quartic vs sextic).
   - CONSTRUCTIVE field identity (PARI algdep/polredabs):
     kappa_7/sqrt(3) has minimal polynomial x^3+9x^2-x-1 over Q,
     polynomial discriminant 3136 = 2^6*7^2, polredabs
@@ -234,6 +244,16 @@ def main():
         assert resid < mp.mpf("1e-60"), \
             f"kappa_{q} does not satisfy the claimed minimal polynomial"
         assert len(coeffs) - 1 == deg
+
+    # Davenport-Heilbronn identification: kappa_5 equals the closed
+    # form (sqrt(10-2 sqrt5)-2)/(sqrt5-1) to full working precision.
+    k5 = kappas[5]
+    k5_dh = (mp.sqrt(10 - 2 * mp.sqrt(5)) - 2) / (mp.sqrt(5) - 1)
+    dh_resid = abs(k5 - k5_dh)
+    print(f"\nkappa_5 = {mp.nstr(k5, 30)}")
+    print(f"kappa_DH closed form = {mp.nstr(k5_dh, 30)}")
+    print(f"|kappa_5 - kappa_DH| = {mp.nstr(dh_resid, 4)}")
+    assert dh_resid < mp.mpf("1e-100")
 
     # Direct chord-only derivation and independent cross-check for q=7.
     (k7_chord, chord_factor_resid, direct_resid,
