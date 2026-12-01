@@ -115,10 +115,10 @@ The six axial support states form an independent set in Q6.  Since
 T_hex is diagonal, it commutes with the parity gauge P.  It follows
 that the Hodge commutator has the same exact norm:
 
-    ||[T_hex,D_0]||_F^2 = ||[T_full,D^2]||_F^2 = 5976,
+    ||[T_full,D^2]||_F^2 = ||[T_hex,Delta_0]||_F^2 = 5976,
 
-where D_0^2=B B^T is the 0-cochain Hodge block.  Equivalently, the
-vertex Green block I-C C^T = D_0^2 - 11 I has the same commutator
+where Delta_0=B B^T is the 0-cochain Hodge block.  Equivalently, the
+vertex Green block I-C C^T = Delta_0 - 11 I has the same commutator
 norm.
 
 **Conclusion:** Knill's operator provides an exact integral Green
