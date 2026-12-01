@@ -83,6 +83,24 @@ assert G_E.det() == 5292
 assert G.det() == (G_C.det() * G_E.det()) // index**2
 assert 7056 * 5292 // 9 == 4_148_928
 
+# Explicit discriminant-form gluing.
+# g=st is the glue vector. In the orthogonal-sum basis
+# (1,t,t^2,s,e1,e2), it has coordinates (0,0,0,-1/3,1/3,-1/3).
+g = sp.Matrix([0, 0, 0, 0, 1, 0])
+glue_coordinates = Q.inv() * g
+assert glue_coordinates == sp.Matrix([0, 0, 0, -sp.Rational(1, 3),
+                                       sp.Rational(1, 3), -sp.Rational(1, 3)])
+assert 3 * glue_coordinates == sp.Matrix([0, 0, 0, -1, 1, -1])
+assert any(x.q != 1 for x in glue_coordinates)  # g is not in C direct-sum E
+assert Q.T * G * g == sp.Matrix([0, 0, 0, 0, 42, -42])
+assert (g.T * G * g)[0] == 30
+
+# Thus [g] has exact order 3 in the discriminant group of C direct-sum E,
+# belongs to its dual, and is isotropic for the even-lattice discriminant form.
+assert all(x.q == 1 for x in Q.T * G * g)
+assert (g.T * G * g)[0] % 2 == 0
+assert (3 * g).T * G * (3 * g) == sp.Matrix([[270]])
+
 print("PASS: A^6=I and A^T G A=G")
 print("PASS: trace Gram determinant = field discriminant = 4148928")
 print("PASS: saturated Phi_6(A)-kernel has rank 2")
@@ -91,6 +109,8 @@ print("PASS: Eisenstein C6 action R_E = [[0,1],[-1,1]], order 6")
 print("PASS: R_E^T G_E R_E = G_E")
 print("PASS: orthogonal complement Gram determinant = 7056")
 print("RESULT: orthogonal sum has index 3 in O_K7")
+print("PASS: explicit glue vector g=st has order 3 in the discriminant group")
+print("PASS: glue class (-s/3, (e1-e2)/3) is isotropic")
 print("RESULT: discriminant gluing: 7056 * 5292 / 3^2 = 4148928")
 print("BOUNDARY: exact integral Eisenstein sublattice;")
 print("          not an integral orthogonal direct-sum decomposition of O_K7.")
