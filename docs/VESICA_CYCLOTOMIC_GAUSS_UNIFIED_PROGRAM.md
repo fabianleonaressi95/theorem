@@ -103,7 +103,58 @@ So the spectrum of the hexagram operator determines kappa_7 and
 hence the Gauss phase W(chi).  This closes the arithmetic<->
 geometric loop at the 6-dimensional level.
 
-## 8. Obstructions already certified  [OBSTRUCTED]
+## 8. Knill connection Laplacian on the 1-skeleton of Q6  [PROVEN]
+
+Take the simplicial complex consisting of the 64 vertices and 192
+edges of the six-cube.  Its 256 nonempty simplices index the connection
+matrix L_conn, defined by L(x,y)=1 iff simplices x and y intersect.
+
+Let C be the **unsigned** vertex-edge incidence matrix (64 x 192).
+Then the exact block form is
+
+    L_conn = [[I_64, C], [C^T, C^T C - I_192]].
+
+The Schur complement of I_64 is -I_192, hence
+
+    det(L_conn) = (-1)^192 = +1.
+
+Its inverse is the integral matrix
+
+    L_conn^(-1) = [[I_64 - C C^T, C], [C^T, -I_192]].
+
+The exact energy sum is
+
+    sum_{x,y} L_conn^(-1)(x,y) = 64 - 192 = -128 = chi(Q6).
+
+The vertex block has spectrum 2k-11 with multiplicity binomial(6,k),
+k=0,...,6.  This follows from C C^T = 6I + A(Q6), and is an exact
+integer Green-function statement.
+
+**Important distinction:** L_conn is Knill's connection Laplacian,
+not the Hodge Laplacian and not a positive-definite metric.  It acts
+on the same 256-dimensional simplex-indexed space, but is a different
+canonical operator.  Its unimodularity does not by itself provide an
+integral Eisenstein embedding or a Hodge-compatible metric.
+
+For T_full, extend T_hex to the 256-dimensional simplex space by
+putting its six conjugate eigenvalues on the privileged axial vertices
+and zero on the other 58 vertices and all 192 edges.  Since every
+vertex has degree 6 and the sextic
+S(x)=x^6-249x^4+171x^2-27 has root-square sum 498, the block
+commutator is
+
+    [T_full,L_conn] = [[0, T_hex C], [-C^T T_hex, 0]],
+    ||[T_full,L_conn]||_F^2 = 2 * 6 * 498 = 5976.
+
+The vertex Green block is Delta_0 - 11 I, so its commutator with
+T_hex has the same squared Frobenius norm 5976.  Thus the connection
+Laplacian supplies an exact integral Green coupling and Euler-energy
+identity, but it does **not** remove the Hodge-compatibility
+obstruction: the kappa operator does not commute with it.
+
+Audit: audits/knill_connection_laplacian_q6.py.
+
+## 9. Obstructions already certified  [OBSTRUCTED]
 
   - No equivariant surjection 64 -> 7 for <A,B,C> (|G|=1536,
     7 does not divide |G|).
@@ -120,16 +171,18 @@ geometric loop at the 6-dimensional level.
     isometry intertwiner exists; the real one is unique up to the
     discrete choices (6 rotations x 2 orientations).
 
-## 9. Open problems  [OPEN]
+## 10. Open problems  [OPEN]
 
   O1. Integral identification: does the Eisenstein lattice Z[omega]
       embed in the hexagram state lattice compatibly with ROT and
       the K'un sectors?  (Real isometry exists; integral one unknown.)
-  O2. Hodge compatibility: find a metric on R^64 (deformed from
-      Euclidean) and/or a nonstandard Laplacian for which T_full
-      (chi = S(x)^9 x^10) is self-adjoint and commutes with the
-      incidence operators.  [T,L_cube] = 0 is IMPOSSIBLE for the
-      standard cube metric -- a deformed metric is required.
+  O2. Hodge compatibility: find incidence-derived Hodge data for which
+      T_full is self-adjoint and commutes with the resulting Laplacian.
+      Changing the inner product alone cannot change an algebraic
+      commutator.  Both the standard cube Laplacian and the Knill
+      connection Laplacian have the exact obstruction 5976 for the
+      stated T_full.  Any replacement must be derived from the
+      incidence complex, not chosen merely to force commutation.
   O3. Gauss-phase classification: for which (q, chi) does kappa(q,chi)
       generate a field sharing a quadratic subfield with
       Q(sqrt(2),sqrt(3)) = Q(zeta_24)^+?  Cases q=5,7,13 computed;
@@ -137,7 +190,7 @@ geometric loop at the 6-dimensional level.
   O4. Spinorial/Lorentzian lift: relate the C6 Galois action to a
       spin structure on the hexagram complex (not started).
 
-## 10. The proposed theorem (working statement)
+## 11. The proposed theorem (working statement)
 
 **Cyclotomic compatibility theorem (Vesica--polygons--Gauss phases).**
 
