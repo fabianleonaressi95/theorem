@@ -161,64 +161,95 @@ def q6_quaternion_audit():
             "unsigned_supports_preserve_face_adjacency": True}
 
 
-def matmul_c(a, b):
-    return [[sum(a[i][k] * b[k][j] for k in range(len(b)))
-             for j in range(len(b[0]))] for i in range(len(a))]
+# Gaussian integers are represented as pairs (real, imaginary), both integers.
+G0 = (0, 0)
+G1 = (1, 0)
+GI = (0, 1)
 
 
-def add_c(a, b):
-    return [[a[i][j] + b[i][j] for j in range(len(a[0]))]
+def gadd(a, b):
+    return (a[0] + b[0], a[1] + b[1])
+
+
+def gmul(a, b):
+    return (a[0] * b[0] - a[1] * b[1],
+            a[0] * b[1] + a[1] * b[0])
+
+
+def matmul_g(a, b):
+    out = []
+    for i in range(len(a)):
+        row = []
+        for j in range(len(b[0])):
+            value = G0
+            for k in range(len(b)):
+                value = gadd(value, gmul(a[i][k], b[k][j]))
+            row.append(value)
+        out.append(row)
+    return out
+
+
+def add_g(a, b):
+    return [[gadd(a[i][j], b[i][j]) for j in range(len(a[0]))]
             for i in range(len(a))]
 
 
-def sub_c(a, b):
-    return [[a[i][j] - b[i][j] for j in range(len(a[0]))]
+def sub_g(a, b):
+    return [[(a[i][j][0] - b[i][j][0],
+              a[i][j][1] - b[i][j][1]) for j in range(len(a[0]))]
             for i in range(len(a))]
 
 
-def scale_c(c, a):
-    return [[c * x for x in row] for row in a]
+def scale_g(c, a):
+    return [[gmul(c, x) for x in row] for row in a]
 
 
-def kron_c(a, b):
-    return [[a[i][j] * b[p][q]
+def kron_g(a, b):
+    return [[gmul(a[i][j], b[p][q])
              for j in range(len(a[0])) for q in range(len(b[0]))]
             for i in range(len(a)) for p in range(len(b))]
 
 
-def zero_c(a):
-    return all(x == 0 for row in a for x in row)
+def zero_g(a):
+    return all(x == G0 for row in a for x in row)
+
+
+def adjoint_g(a):
+    return [[(a[j][i][0], -a[j][i][1]) for j in range(len(a))]
+            for i in range(len(a[0]))]
 
 
 def clifford_audit():
-    one = [[1, 0], [0, 1]]
-    s1 = [[0, 1], [1, 0]]
-    s2 = [[0, -1j], [1j, 0]]
-    s3 = [[1, 0], [0, -1]]
+    one = [[G1, G0], [G0, G1]]
+    s1 = [[G0, G1], [G1, G0]]
+    s2 = [[G0, (0, -1)], [GI, G0]]
+    s3 = [[G1, G0], [G0, (-1, 0)]]
     gammas = [
-        kron_c(kron_c(s1, one), one),
-        kron_c(kron_c(s2, one), one),
-        kron_c(kron_c(s3, s1), one),
-        kron_c(kron_c(s3, s2), one),
-        kron_c(kron_c(s3, s3), s1),
-        kron_c(kron_c(s3, s3), s2),
+        kron_g(kron_g(s1, one), one),
+        kron_g(kron_g(s2, one), one),
+        kron_g(kron_g(s3, s1), one),
+        kron_g(kron_g(s3, s2), one),
+        kron_g(kron_g(s3, s3), s1),
+        kron_g(kron_g(s3, s3), s2),
     ]
-    i8 = [[complex(x) for x in row] for row in eye(8)]
+    i8 = [[G1 if i == j else G0 for j in range(8)] for i in range(8)]
     for r in range(6):
+        assert adjoint_g(gammas[r]) == gammas[r]
         for s in range(6):
-            anti = add_c(matmul_c(gammas[r], gammas[s]),
-                         matmul_c(gammas[s], gammas[r]))
-            target = scale_c(2 if r == s else 0, i8)
-            assert zero_c(sub_c(anti, target))
+            anti = add_g(matmul_g(gammas[r], gammas[s]),
+                         matmul_g(gammas[s], gammas[r]))
+            target = scale_g((2, 0) if r == s else G0, i8)
+            assert zero_g(sub_g(anti, target))
 
     product = i8
     for gamma in gammas:
-        product = matmul_c(product, gamma)
-    gamma7 = scale_c(1j, product)
-    assert zero_c(sub_c(matmul_c(gamma7, gamma7), i8))
+        product = matmul_g(product, gamma)
+    gamma7 = scale_g(GI, product)
+    assert adjoint_g(gamma7) == gamma7
+    assert zero_g(sub_g(matmul_g(gamma7, gamma7), i8))
     for gamma in gammas:
-        assert zero_c(add_c(matmul_c(gamma7, gamma),
-                            matmul_c(gamma, gamma7)))
+        assert zero_g(add_g(matmul_g(gamma7, gamma),
+                            matmul_g(gamma, gamma7)))
 
     # Q6 Laplacian eigenvalues: 2k with binomial multiplicities.
     # D^2 = 2 L therefore D^2 eigenvalues are 4k.
@@ -227,11 +258,11 @@ def clifford_audit():
     for k in range(1, 7):
         multiplicity_each_sign = 4 * comb(6, k)
         total += 2 * multiplicity_each_sign
-        spectrum.append((k, 2 * (k ** 0.5), multiplicity_each_sign))
+        spectrum.append((k, f"+/- 2 sqrt({k})", multiplicity_each_sign))
     assert total == 512
     assert sum(comb(6, k) for k in range(7)) == 64
     return {"clifford_relations": "PASS",
-            "chirality_square_and_anticommutation": "PASS",
+            "hermiticity_and_chirality": "PASS",
             "D_squared_equals_2L": "PASS (symbolic factorization)",
             "spectrum_dimension": total,
             "positive_negative_multiplicities": spectrum}
