@@ -191,18 +191,17 @@ So \(\kappa_7\) does **not** act as an internal scalar or endomorphism of the Ve
 
 ## 5. Relation to the six-state hexagram orbit
 
-If the selected six-state orbit is identified with a regular \(C_6\)-module and its generator is \(ROT\), then the representation-level identification
+For the forward orbit convention \(ROT\,e_j=e_{j+1}\), the embedding-coordinate action is
 \[
-ROT\longleftrightarrow\sigma
+E\sigma E^{-1}=ROT^{-1},\qquad E\sigma^{-1}E^{-1}=ROT.
 \]
-makes the Vesica plane the \(\Phi_6\)-isotypic component. The antipodal map is
+Thus the field generator corresponding to the forward hexagram shift is \(\sigma^{-1}\), not \(\sigma\). The antipodal element is independent of this orientation choice:
 \[
-S=ROT^3=\sigma^3.
+ROT^3=\sigma^3=S.
 \]
-The reported relation \(STS=-T\) for the hexagram operator is therefore compatible with the exact field identity
-\(\sigma^3(\kappa_7)=-\kappa_7\).
+The six-state diagonal operator with entries \(\sigma^j(\kappa_7)\) is the transported multiplication operator \(E M_{\kappa_7}E^{-1}\), as established in Section 8, when the orbit labels use the documented order.
 
-This compatibility is a theorem about the cyclic representation and parity grading. It does **not**, by itself, prove that a previously constructed six-state diagonal operator is identical to \(M_\kappa\) in a chosen normal basis. That stronger equality requires the explicit intertwiner and matrix comparison on the same ordered orbit basis.
+The identity \(STS=-T\) is therefore the same antipodal oddness as \(S M_{\kappa_7}S=-M_{\kappa_7}\), expressed in embedding coordinates. This is an operator identity on the six-state space; it does not assert commutation of \(T\) with the generator \(ROT\).
 
 ## 6. Reproducible exact audit
 
@@ -221,16 +220,105 @@ The audit checks, using exact rational/algebraic arithmetic:
 - the exact odd-parity identity \(SM_\kappa S=-M_\kappa\);
 - rank-three exchange of the two parity sectors and rank-two transfer from the Vesica plane.
 
-## 7. Epistemic status and remaining gates
 
-**Exact finite-algebra results:** the Vesica chord norm, Eisenstein \(C_6\) module, \(\Phi_6\) occurrence in the regular Galois module of \(K\), trace-metric self-adjointness, antipodal oddness, and the stated block ranks.
+## 8. Exact embedding intertwiner and identification of the six-state operator
 
-**Not established by this note:**
+The remaining comparison can be made without a normal-basis whitening or a numerical eigenvector fit. Let
+\[
+b=(1,t,t^2,s,st,st^2)
+\]
+and let \(\sigma\) be the order-six automorphism specified above. Define the real-embedding matrix \(E\) by
+\[
+E_{ji}=\sigma^j(b_i),\qquad 0\leq j,i<6.
+\]
+Thus, if \(x=\sum_i c_i b_i\), its embedding-coordinate vector is
+\[
+(Ec)_j=\sigma^j(x).
+\]
+Let
+\[
+\lambda_j=\sigma^j(\kappa_7),\qquad
+D_\kappa=\operatorname{diag}(\lambda_0,\ldots,\lambda_5).
+\]
+Multiplicativity of each embedding gives, entry by entry,
+\[
+(E M_{\kappa_7})_{ji}
+=\sigma^j(\kappa_7b_i)
+=\sigma^j(\kappa_7)\sigma^j(b_i)
+=(D_\kappa E)_{ji}.
+\]
+Consequently
+\[
+\boxed{D_\kappa=E M_{\kappa_7}E^{-1}.}
+\]
+This is an exact algebraic identity, not a numerical diagonalization.
 
-1. equality of the specific user-reported hexagram \(T_{\rm hex}\) matrix with \(M_\kappa\) under the actual orbit ordering and normal-basis intertwiner;
-2. equality of the induced integral lattice on \(W_{\Phi_6}\) with the standard Eisenstein lattice (the rational module isomorphism does not imply an integral isometry);
-3. compatibility with the full Q6 incidence/Hodge operators;
-4. a Lorentzian \(4\)-dimensional metric or a spinorial lift derived from the esagram data;
-5. a continuum limit or a physical interpretation.
+### Similarity is not unitarity
 
-The next decisive computation is to construct the explicit normal-basis intertwiner for the selected six-state orbit, express \(M_\kappa\) in that exact ordered basis, and compare it entry-by-entry with the archived \(T_{\rm hex}\). Only after that comparison should the bridge be promoted from an exact representation-theoretic correspondence to an exact identification of the two operators.
+The identity above is a real change-of-coordinates similarity. It must not be described as a unitary equivalence in the standard Euclidean coordinates. The embedding matrix satisfies
+\[
+E^T E=G,
+\]
+where \(G\) is the trace Gram matrix and is not the identity. Thus \(E\) is not an orthogonal matrix in the displayed basis. One may whiten the trace metric over \(\mathbb R\) to obtain an orthonormal embedding-coordinate map, but that is a separate metric normalization and does not establish an integral lattice isometry. The exact statement used here is
+\[
+D_\kappa=E M_{\kappa_7}E^{-1},
+\]
+with the trace metric transported by \(E\), not a claim of Euclidean unitarity.
+
+
+The matrix is invertible for an exact reason:
+\[
+E^T E=G,\qquad
+\det(E)^2=\det(G)=4\,148\,928\ne0.
+\]
+The six rows are the six real embeddings in the order \(1,\sigma,\ldots,\sigma^5\).
+
+For the orbit basis ordered as
+\[
+\begin{aligned}
+h_0&=(K'un,Gen),&
+h_1&=(Zhen,K'un),&
+h_2&=(Kan,K'un),\\
+h_3&=(Gen,K'un),&
+h_4&=(K'un,Zhen),&
+h_5&=(K'un,Kan),
+\end{aligned}
+\]
+the archived `audits/hexagram_kappa7_orbit_operator.py` assigns the following entries in exactly this orbit order
+\[
+(\lambda_0,\ldots,\lambda_5)\approx
+(0.6651818900149436,\ 0.4957272551674839,\
+-15.7579119029673554,\
+-0.6651818900149436,\
+-0.4957272551674839,\
+15.7579119029673554).
+\]
+These are precisely the ordered conjugates \(\sigma^j(\kappa_7)\). Therefore, **provided the six orbit labels are assigned to the embedding coordinates in the order displayed**, the previously reported operator is exactly
+\[
+\boxed{T_{\rm hex}=D_\kappa=E M_{\kappa_7}E^{-1}.}
+\]
+This closes the operator-identification question at the six-state level. It does not assert that \(E\) is an integral isometry or that the same identification extends to all 64 states.
+
+### Rotation convention
+
+If \(ROT\,e_j=e_{j+1}\) is the forward cyclic shift on the six orbit coordinates, then the embedding-coordinate action of \(\sigma\) is the inverse shift:
+\[
+E\sigma E^{-1}=ROT^{-1},\qquad
+E\sigma^{-1}E^{-1}=ROT.
+\]
+This is only a convention for whether the field generator or its inverse labels the forward orbit. It avoids silently reversing the Galois cycle. The antipodal element is unaffected:
+\[
+ROT^3=\sigma^3=S.
+\]
+The covariance statement is conjugation of the diagonal operator into its Galois conjugate, not commutation of \(T_{\rm hex}\) with \(ROT\).
+
+### Correction to the first audit implementation
+
+The first draft of the audit formed the images of \(st\) and \(st^2\) incorrectly by applying \(\sigma\) to \(s\) while leaving \(t\) unchanged in those products. The corrected implementation uses
+\[
+\sigma(st)=\sigma(s)\sigma(t),\qquad
+\sigma(st^2)=\sigma(s)\sigma(t)^2.
+\]
+It now asserts \(\sigma^6=I\), \(\sigma^3=\operatorname{diag}(1,1,1,-1,-1,-1)\), and checks the embedding-intertwiner identity directly in the quotient algebra. The corrected audit supersedes the earlier implementation.
+
+**Updated epistemic status:** the exact six-state operator identification is established at the real-embedding level; the archived six-state script confirms the required orbit/eigenvalue ordering. Integral Eisenstein-lattice identification, compatibility with all Q6 incidence/Hodge operators, Lorentzian/spinorial emergence, and continuum convergence remain separate open problems.
