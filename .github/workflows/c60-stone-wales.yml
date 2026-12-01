@@ -35,7 +35,7 @@ jobs:
       - run: python scripts/classify_c60_sw_orbits.py --out c60_stone_wales_audit/orbit_classification.json
       - run: python scripts/audit_c60_sw_pi_density.py --out c60_stone_wales_audit/pi_density_q6_parity.json
       - run: python scripts/audit_c60_curvature_dual_spectrum.py --out-dir c60_stone_wales_audit
-      - run: pytest -q tests/test_c60_stone_wales.py tests/test_c60_sw_orbits.py tests/test_c60_sw_pi_density.py
+      - run: pytest -q tests/test_c60_stone_wales.py tests/test_c60_sw_orbits.py tests/test_c60_sw_pi_density.py tests/test_c60_curvature_dual_spectrum.py
       - run: pytest -q tests/test_c60_stone_wales.py
       - uses: actions/upload-artifact@v4
         with:
