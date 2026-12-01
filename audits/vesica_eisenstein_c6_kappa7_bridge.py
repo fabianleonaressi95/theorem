@@ -42,7 +42,6 @@ def mul(a, b):
 
 
 one = sp.Matrix([1, 0, 0, 0, 0, 0])
-tvec = sp.Matrix([0, 1, 0, 0, 0, 0])
 svec = sp.Matrix([0, 0, 0, 1, 0, 0])
 t_image = sp.Matrix([-2, 0, 1, 0, 0, 0])  # sigma(t)=t^2-2
 s_image = -svec
@@ -124,7 +123,7 @@ P_minus = P_sign + P_phi6
 P_plus = P_triv + P_phi3
 assert S * P_minus == -P_minus
 assert S * P_plus == P_plus
-assert P_plus * M * P_minus == P_plus * M * P_minus  # exact block exists
+assert P_plus * M * P_minus != sp.zeros(6)
 assert (P_plus * M * P_minus).rank() == 3
 assert (P_minus * M * P_plus).rank() == 3
 assert P_plus * M * P_plus == sp.zeros(6)
