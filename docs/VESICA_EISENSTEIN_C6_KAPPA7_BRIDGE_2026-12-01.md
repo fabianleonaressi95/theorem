@@ -253,6 +253,19 @@ Consequently
 \]
 This is an exact algebraic identity, not a numerical diagonalization.
 
+### Similarity is not unitarity
+
+The identity above is a real change-of-coordinates similarity. It must not be described as a unitary equivalence in the standard Euclidean coordinates. The embedding matrix satisfies
+\[
+E^T E=G,
+\]
+where \(G\) is the trace Gram matrix and is not the identity. Thus \(E\) is not an orthogonal matrix in the displayed basis. One may whiten the trace metric over \(\mathbb R\) to obtain an orthonormal embedding-coordinate map, but that is a separate metric normalization and does not establish an integral lattice isometry. The exact statement used here is
+\[
+D_\kappa=E M_{\kappa_7}E^{-1},
+\]
+with the trace metric transported by \(E\), not a claim of Euclidean unitarity.
+
+
 The matrix is invertible for an exact reason:
 \[
 E^T E=G,\qquad
