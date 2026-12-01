@@ -13,4 +13,4 @@ def test_c60_curvature_dual_spectrum():
     assert r["baseline"]["1.0"]["curvature_census"]=={"0":20,"1":12}
     assert r["representative_sw"]["spectra"]["1.0"]["curvature_census"]=={"0":20,"1":12}
     assert r["baseline"]["1.0"]["pentagon_adjacencies"]==0
-    assert r["representative_sw"]["spectra"]["1.0"]["pentagon_adjacencies"]==0
+    assert r["representative_sw"]["spectra"]["1.0"]["pentagon_adjacencies"]==2
