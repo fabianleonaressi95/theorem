@@ -275,3 +275,40 @@ The next nontrivial problem is to introduce edge parallel transports \(U_{xy}\) 
 U_{xy}L_a=L_aU_{xy},
 \]
 and compute its holonomy. A nontrivial connection satisfying this condition has structure group contained in the centralizer of the chosen quaternionic action. No such nontrivial connection is claimed in this note.
+
+
+## 10. Exact nontrivial Sp(1) edge connection and Q6 plaquette holonomy
+
+### 10.1 Link variables and parallel quaternionic structure
+
+On every positively oriented edge in coordinate direction r, assign the unit quaternion
+
+\[
+q_1=i,\qquad q_2=j,\qquad q_3=q_4=q_5=q_6=1.
+\]
+
+The reverse edge carries q_r^{-1}. Let the fibre transport be right multiplication U_r=R_{q_r}: v maps to v q_r on H ≅ R^4. Since left and right multiplication commute by associativity, [R_{q_r},L_a]=0 for a=i,j,k. Thus the previously chosen left quaternionic structure is exactly parallel for this connection. The link matrices are signed permutation matrices with integer entries; all identities below are exact.
+
+### 10.2 Curvature on the 240 square faces
+
+For the oriented elementary square in coordinate directions r<s, based at a vertex whose r- and s-bits are zero, the path is x → x+e_r → x+e_r+e_s → x+e_s → x. Its fibre holonomy is the quaternionic commutator
+
+\[
+\mathcal W_{rs}=q_rq_sq_r^{-1}q_s^{-1}.
+\]
+
+For the selected links, W_12 = i j i^{-1} j^{-1} = -1, while W_rs=1 for every other coordinate pair. There are 2^(6-2)=16 square faces in each coordinate plane and binom(6,2)=15 coordinate planes. Hence all 240 faces are enumerated:
+
+\[
+\boxed{16\text{ faces have holonomy }-I_4,\quad 224\text{ faces have holonomy }I_4.}
+\]
+
+The nontrivial holonomy is central in Sp(1), so it commutes with the entire left quaternionic action as required.
+
+This is a non-flat, exactly specified lattice connection with a central Z_2 plaquette flux. It is not yet a dynamical gauge field: no action, field equation, continuum scaling limit, or coupling to a nontrivial covariant Dirac operator has been established. In particular, the present audit certifies the link holonomy and parallel left structure; it does not by itself prove a continuum curvature tensor or gravitational torsion.
+
+### 10.3 Reproducibility
+
+- Audit: audits/q6_quaternionic_sp1_connection.py
+- Tests: tests/test_q6_quaternionic_sp1_connection.py
+- CI runs this audit and test module alongside the earlier Q6 Clifford and intertwiner checks.
