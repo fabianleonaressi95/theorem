@@ -17,6 +17,8 @@ It brings together source literature, manuscript records, reproducible computati
 
 ## Research scope
 
+- [PSU–Anti-Twin Q6 two-sheet coupling (2026-12-01)](research/PSU_ANTITWIN_Q6_TWO_SHEET_COUPLING_2026-12-01.md) — exact exchange-parity decomposition of two cubical Q6 copies, positive inter-sheet coupling, shifted spectra, heat supertrace, and rational sector products; physical Möbius/gauge interpretation explicitly remains open.
+
 - [Q6 cubical Hodge spectra and exact spectral products (2026-12-01)](research/Q6_CUBICAL_HODGE_SPECTRAL_PRODUCTS_2026-12-01.md) — exact degree-wise spectra for all seven cubical cochain spaces, rational shifted products P_p(2), finite spectral zeta functions, coboundary ranks, Betti numbers, and the Q6 spanning-tree count; includes a standard-library exact audit and tests. This extends T102 without claiming a Riemann-zeta identity or a continuum/physical limit.
 - [Q6–C60 restriction to V4](docs/Q6_C60_V4_EQUIVARIANCE.md) — verified 64D representation equivalence with an explicit orthogonal intertwiner (maximum residual 6.63e-15); all four V4 actions preserve Q6 adjacency. Only R_geo_tangent, not K0/P_G/T_transport, is V4-covariant on the archived 188D space. [Machine-readable audit](audits/Q6_C60_V4_equivariance.json).
 - [Q6–C60 V4 face-locality and exact-locality test](docs/Q6_C60_V4_LOCALITY.md) — a seeded search over O(16)^4 reduces nonadjacent energy to 1.7915% while preserving V4 intertwining (6.23e-15); 620 nonadjacent blocks remain above 1e-2, so exact locality is not found and remains open. [Exact-locality report](audits/Q6_C60_V4_exact_locality.json).
