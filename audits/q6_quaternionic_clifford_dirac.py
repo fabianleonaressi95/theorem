@@ -5,7 +5,6 @@ Uses only the Python standard library. Quaternion matrices and commutator
 ranks are checked over Q; Clifford matrices are checked over Gaussian integers.
 """
 from fractions import Fraction
-from itertools import combinations
 from math import comb
 
 
@@ -131,7 +130,13 @@ def q6_quaternion_audit():
         jl = matmul(j, l2)
         lj = matmul(l2, j)
         comm_ranks.append(rank_q(sub(jl, lj)) * 16)
-        anti_ranks.append(rank_q(add(jl, lj)) * 16)
+        # On the full Q6, L6=L2 tensor I + I tensor L4. Decompose
+        # L4 by its exact eigenvalues 2m and multiplicities C(4,m).
+        full_anticommutator_rank = sum(
+            comb(4, m) * rank_q(add(add(jl, lj), scale(4 * m, j)))
+            for m in range(5)
+        )
+        anti_ranks.append(full_anticommutator_rank)
     assert comm_ranks == [32, 64, 64]
     assert anti_ranks == [64, 64, 64]
 
