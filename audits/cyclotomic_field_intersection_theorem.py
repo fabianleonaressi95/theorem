@@ -31,6 +31,12 @@ _, disc5 = round_two(sp.Poly(p5, x))
 _, disc7 = round_two(sp.Poly(p7, x))
 assert disc5 == 2000
 assert disc7 == 4148928
+# For a Galois extension with cyclic group C_n (n even), the sign
+# character of the regular permutation action is the unique quadratic
+# character. Its fixed quadratic field has discriminant square-class
+# equal to the field discriminant square-class.
+assert disc5 == 5 * 20**2
+assert disc7 == 12 * 588**2
 
 # F24 = Q(zeta_24): all eight units modulo 24 are self-inverse.
 units24 = [a for a in range(1, 24) if gcd(a, 24) == 1]
@@ -40,8 +46,9 @@ assert all((a*a) % 24 == 1 for a in units24)
 # Q(sqrt(2)), Q(sqrt(3)), Q(sqrt(6)).
 quadratic_discriminants_F24 = {8, 12, 24}
 
-# The unique quadratic subfields of cyclic K5 and K7 are respectively
-# Q(sqrt(5)) and Q(sqrt(3)); their discriminants are 5 and 12.
+# The cyclic groups have unique quadratic quotients. The field
+# discriminant square-classes above identify their quadratic fields:
+# Q(sqrt(5)) (disc 5) and Q(sqrt(3)) (disc 12).
 quadratic_discriminants_K5 = {5}
 quadratic_discriminants_K7 = {12}
 assert quadratic_discriminants_K5.isdisjoint(quadratic_discriminants_K7)
