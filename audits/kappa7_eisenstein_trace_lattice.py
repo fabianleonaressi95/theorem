@@ -91,13 +91,13 @@ glue_coordinates = Q.inv() * g
 assert glue_coordinates == sp.Matrix([0, 0, 0, -sp.Rational(1, 3),
                                        sp.Rational(1, 3), -sp.Rational(1, 3)])
 assert 3 * glue_coordinates == sp.Matrix([0, 0, 0, -1, 1, -1])
-assert any(x.q != 1 for x in glue_coordinates)  # g is not in C direct-sum E
+assert any(not x.is_Integer for x in glue_coordinates)  # g is not in C direct-sum E
 assert Q.T * G * g == sp.Matrix([0, 0, 0, 0, 42, -42])
 assert (g.T * G * g)[0] == 30
 
 # Thus [g] has exact order 3 in the discriminant group of C direct-sum E,
 # belongs to its dual, and is isotropic for the even-lattice discriminant form.
-assert all(x.q == 1 for x in Q.T * G * g)
+assert all(x.is_Integer for x in Q.T * G * g)
 assert (g.T * G * g)[0] % 2 == 0
 assert (3 * g).T * G * (3 * g) == sp.Matrix([[270]])
 
