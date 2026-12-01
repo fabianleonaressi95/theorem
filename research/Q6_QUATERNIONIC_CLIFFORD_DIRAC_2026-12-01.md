@@ -103,7 +103,7 @@ Define \(B_r=I_{64}-X_r\) and
 \[
 D_6=\sum_{r=1}^6\gamma_r\otimes B_r
 \quad\text{on}\quad
-\mathcal H_{\mathbb C}=\mathbb C^{64}\otimes\mathbb C^8.
+\mathcal H_{\mathbb C}=\mathbb C^8_{\rm spin}\otimes\mathbb C^{64}_{\rm graph}.
 \]
 The \(B_r\) commute with one another and \(B_r^2=2B_r\). Pairing the \(r,s\) and \(s,r\) terms, the Clifford anticommutation relations cancel every cross term:
 \[
