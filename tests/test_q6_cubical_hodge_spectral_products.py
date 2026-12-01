@@ -3,7 +3,8 @@ from math import comb
 
 from audits.q6_cubical_hodge_spectral_products import (
     N, cell_dimensions, degree_spectrum, shifted_product,
-    coboundary_ranks, heat_supertrace_identity,
+    coboundary_ranks, heat_supertrace_polynomial,
+    pseudodeterminant_degree_zero, prime_factorization,
 )
 
 
@@ -52,8 +53,15 @@ def test_coboundary_ranks_and_betti_numbers():
     assert [1, 0, 0, 0, 0, 0, 0] == [1] + [0] * 6
 
 
-def test_supertrace_closed_form():
-    assert heat_supertrace_identity() == "((1+x)-x)^6 = 1"
+def test_supertrace_polynomial_is_exactly_one():
+    assert heat_supertrace_polynomial() == [1, 0, 0, 0, 0, 0, 0]
+
+
+def test_kirchhoff_pseudodeterminant_and_tree_count():
+    pseudodet = pseudodeterminant_degree_zero()
+    assert prime_factorization(pseudodet) == {"2": 109, "3": 21, "5": 6}
+    tree_count = pseudodet // 64
+    assert prime_factorization(tree_count) == {"2": 103, "3": 21, "5": 6}
 
 
 def test_invalid_inputs():
