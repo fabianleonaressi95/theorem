@@ -98,7 +98,8 @@ def audit():
     # Hence Delta_60^3 B_rho(m)=0 for m>=178.
     for label, B in cumulative.items():
         for m in range(178, max_degree + 1):
-            previous_180 = B[m-180] if m >= 180 else 0\n            assert B[m] - 3*B[m-60] + 3*B[m-120] - previous_180 == 0
+            previous_180 = B[m-180] if m >= 180 else 0
+            assert B[m] - 3*B[m-60] + 3*B[m-120] - previous_180 == 0
 
     residue_data = {}
     for label, B in cumulative.items():
