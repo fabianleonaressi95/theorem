@@ -114,7 +114,9 @@ assert sp.Matrix([[1, 1]]) * P_EIS == sp.Matrix([[3, -3]])
 
 # Verify the Galois action on the actual glue representative:
 # sigma(st)=-st^2+2s, hence sigma(st)-2st=s-e1 in the L0 basis.
-sigma_g_minus_2g_power = sp.Matrix([0, 0, 0, 2, -2, -1])
+sigma_g_power = sp.Matrix([0, 0, 0, 2, 0, -1])
+twice_g_power = sp.Matrix([0, 0, 0, 0, 2, 0])
+sigma_g_minus_2g_power = sigma_g_power - twice_g_power
 s_minus_e1_power = sp.Matrix([0, 0, 0, 2, -2, -1])
 assert sigma_g_minus_2g_power == s_minus_e1_power
 assert Q_L0 * sp.Matrix([0, 0, 0, 1, -1, 0]) == s_minus_e1_power
