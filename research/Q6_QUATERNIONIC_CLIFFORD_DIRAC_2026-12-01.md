@@ -173,3 +173,104 @@ The formal decomposition \(\mathbb C^8\cong\mathbb C^4\otimes\mathbb C^2\) is on
 - Workflow: \`.github/workflows/q6-quaternionic-clifford-dirac.yml\`
 
 The audit uses exact integer arithmetic for the quaternion relations, commutator ranks and support permutations, and exact finite combinatorics for the spectrum. Complex entries in the Clifford matrices are Gaussian integers, so the Clifford identities are checked without floating-point tolerances.
+
+
+## 9. Intertwiner obstruction and commuting internal-fibre extension
+
+### 9.1 Tensor-order convention
+
+The operator is
+\[
+D_6=\sum_{r=1}^6\gamma_r\otimes B_r,
+\qquad B_r=I_{64}-X_r,
+\]
+so its Hilbert space is ordered as
+\[
+\mathbb C^8_{\rm spin}\otimes\mathbb C^{64}_{\rm graph}.
+\]
+This ordering is used consistently below.
+
+### 9.2 No quaternionic triple acting only on the graph factor can commute with \(D_6\)
+
+Suppose \(K\) is a complex-linear operator on the graph factor and
+\[
+[I_8\otimes K,D_6]=0.
+\]
+Then
+\[
+\sum_{r=1}^6\gamma_r\otimes[K,B_r]=0.
+\]
+The six Clifford generators are trace-orthogonal:
+\[
+\operatorname{tr}(\gamma_s\gamma_r)=8\delta_{sr}.
+\]
+Multiplying by \(\gamma_s\) and taking the partial trace over the spin factor yields
+\[
+[K,B_s]=0,\qquad s=1,\ldots,6.
+\]
+Thus \(K\) commutes with every bit flip \(X_s=I-B_s\).
+
+The six bit flips have the Walsh characters as a joint eigenbasis. The joint eigenvalue tuple associated with a label \(a\in\{0,1\}^6\) is
+\[
+\big((-1)^{a_1},\ldots,(-1)^{a_6}\big),
+\]
+and all 64 tuples are distinct. Consequently, every operator commuting with all six bit flips is diagonal in the Walsh basis. Their common commutant is therefore abelian.
+
+An abelian algebra cannot contain two operators \(K_1,K_2\) satisfying
+\[
+K_1K_2=-K_2K_1
+\]
+with \(K_1K_2\) invertible. Hence:
+
+\[
+\boxed{\text{No quaternionic triple acting only on the graph factor can commute with }D_6.}
+\]
+
+This is an exact obstruction, not a numerical failure of the particular blockwise \(J_a\).
+
+### 9.3 Exact commuting extension on an internal quaternionic fibre
+
+There is a direct product extension. Add a four-dimensional real quaternionic fibre, complexified as \(\mathbb C^4\):
+\[
+\widehat{\mathcal H}
+=\mathbb C^8_{\rm spin}\otimes
+ \mathbb C^{64}_{\rm graph}\otimes\mathbb C^4_{\mathbb H}.
+\]
+Define
+\[
+\widehat D_6
+=\sum_{r=1}^6\gamma_r\otimes B_r\otimes I_4
+\]
+and let \(L_i,L_j,L_k\) be left multiplication by the quaternion units on the last factor:
+\[
+\widehat J_a=I_8\otimes I_{64}\otimes L_a.
+\]
+Then, by the tensor-factor placement,
+\[
+[\widehat D_6,\widehat J_a]=0
+\]
+and
+\[
+\widehat J_a\widehat J_b
+=-\delta_{ab}I+\varepsilon_{abc}\widehat J_c.
+\]
+Also,
+\[
+\boxed{\widehat D_6^{\,2}
+=2I_8\otimes L_6\otimes I_4.}
+\]
+The extended complex dimension is \(8\cdot64\cdot4=2048\), and every eigenvalue multiplicity of \(D_6\) is multiplied by four.
+
+This is an exact commuting quaternionic internal-fibre extension. It is **not** an intertwiner identifying the original vertex-mixing \(J_a\) with the new fibre action, and it is a trivial product connection: no nontrivial gauge field, holonomy, curvature, or torsion has been introduced.
+
+### 9.4 Reproducibility and next gate
+
+- Obstruction and fibre-extension audit: \`audits/q6_quaternionic_dirac_intertwiner.py\`
+- Tests: \`tests/test_q6_quaternionic_dirac_intertwiner.py\`
+- The existing workflow now runs both Q6 audits and both focused test modules.
+
+The next nontrivial problem is to introduce edge parallel transports \(U_{xy}\) acting on the quaternionic fibre and define a covariant graph Dirac operator. One must then test whether the fibre quaternionic structure is parallel,
+\[
+U_{xy}L_a=L_aU_{xy},
+\]
+and compute its holonomy. A nontrivial connection satisfying this condition has structure group contained in the centralizer of the chosen quaternionic action. No such nontrivial connection is claimed in this note.
