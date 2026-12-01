@@ -86,7 +86,7 @@ construction generates the geometric figure.
 ## 2. Field of definition: ambient field versus generated field
 
 The character values lie in \(\mathbb Q(\zeta_6)\), the heptagon
-sines lie in \(\mathbb Q(\zeta_7)\), and the normalization
+sines lie in the real subfield \(\mathbb Q(\zeta_{28})^+\), and the normalization
 \(\sqrt7\) is contained in \(\mathbb Q(\zeta_{28})\):
 the quadratic field \(\mathbb Q(\sqrt7)\) has conductor 28.
 Because 6, 7, and 28 all divide 84, all these quantities lie in the
