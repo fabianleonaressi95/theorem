@@ -76,6 +76,15 @@ tau = -1.17557 + 1.90211 i = sqrt(5) e^{i 121.72 deg}, and only this
 tau yields kappa_DH = 0.284079.  The Cayley identity itself is a
 general fact, not a classification theorem.
 
+CONDUCTOR (Kronecker-Weber): every kappa(q,chi) field has abelian
+Galois group (C4 or C6 in our cases), hence lies in a cyclotomic
+field with a conductor.  This FORCES the ambient fields used in
+audits/davenport_heilbronn_kappa_fields.py: sqrt(3) = 2cos(pi/6) in
+Q(zeta_12)^+, so Q(kappa_7) = Q(zeta_7)^+(sqrt(3)) sits in
+Q(zeta_lcm(12,7))^+ = Q(zeta_84)^+; likewise Q(zeta_20)^+ for q=5
+and Q(zeta_52)^+ for q=13.  Reference: Knill, "Some fundamental
+theorems in mathematics" (cyclotomic fields / Kronecker-Weber).
+
 ## 6. kappa_7 -> hexagram orbit operator  [PROVEN]
 
 On the unique K'un-axial free ROT-orbit (3 lower + 3 upper, 0 mixed):
