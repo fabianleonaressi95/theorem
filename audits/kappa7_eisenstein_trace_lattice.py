@@ -95,6 +95,19 @@ assert any(not x.is_Integer for x in glue_coordinates)  # g is not in C direct-s
 assert Q.T * G * g == sp.Matrix([0, 0, 0, -6, 42, -42])
 assert (g.T * G * g)[0] == 30
 
+# Exact C6-module identification with the Vesica Eisenstein quotient.
+# The Galois generator acts on the glue class by inversion:
+# sigma(st) - 2*st = s - e1, which lies in L0.
+assert A * g - 2 * g == C[:, 3] - E[:, 0]
+# For omega^2+omega+1=0, pi=1+2*omega has Eisenstein norm 3.
+# The quotient map Z[omega] -> F_3, a+b*omega |-> a+b mod 3,
+# has kernel (pi), and zeta_6=1+omega maps to -1.
+assert 1**2 - 1*2 + 2**2 == 3
+assert (1 + 2) % 3 == 0                 # pi maps to zero
+assert (1 + 1) % 3 == 2                 # zeta_6 maps to -1
+# Therefore [1] -> [g] is an isomorphism of C6-modules
+# Z[omega]/(pi) -> <[g]>.
+
 # Thus [g] has exact order 3 in the discriminant group of C direct-sum E,
 # belongs to its dual, and is isotropic for the even-lattice discriminant form.
 assert all(x.is_Integer for x in Q.T * G * g)
