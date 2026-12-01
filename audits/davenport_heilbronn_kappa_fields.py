@@ -67,6 +67,7 @@ Field subtleties verified:
     y^3-249y^2+171y-27 identically -- the cubic for kappa_7^2 is
     derived, not fitted. The sextic is its even extension.
   - EXPLICIT CLOSED FORM (sympy remainder = 0 mod minpoly of t):
+  - EXPLICIT CLOSED FORM (integer-only polynomial reduction modulo the minpoly of t):
     with t = 2*cos(2*pi/7) (root of x^3+x^2-2x-1),
         gamma = 1 + 2t - 2t^2 = 1 + 4cos(2pi/7) - 8cos^2(2pi/7)
     satisfies gamma^3+9gamma^2-gamma-1 = 0 exactly, hence
@@ -171,6 +172,56 @@ def direct_chord_audit(kappa_gauss):
     return kappa_from_chords, chord_factor_residual, direct_residual, gauss_residual
 
 
+def reduce_mod_t_minpoly(poly):
+    """Reduce Z[t] modulo t^3+t^2-2t-1, returning c0+c1*t+c2*t^2."""
+    p = list(poly) + [0] * max(0, 3 - len(poly))
+    for k in range(len(p) - 1, 2, -1):
+        coeff = p[k]
+        if coeff:
+            # t^k = -t^(k-1) + 2*t^(k-2) + t^(k-3)
+            p[k - 1] -= coeff
+            p[k - 2] += 2 * coeff
+            p[k - 3] += coeff
+    return p[:3]
+
+
+def exact_mul_t_basis(a, b):
+    """Exact multiplication in Z[t]/(t^3+t^2-2t-1)."""
+    product = [0] * (len(a) + len(b) - 1)
+    for i, ai in enumerate(a):
+        for j, bj in enumerate(b):
+            product[i + j] += ai * bj
+    return reduce_mod_t_minpoly(product)
+
+
+def exact_q7_basis_audit():
+    """Integer-only proof of gamma and kappa^2 polynomial identities."""
+    # t = 2*cos(2*pi/7), with t^3+t^2-2*t-1 = 0.
+    # gamma = 1+2*t-2*t^2.
+    gamma = [1, 2, -2]
+    gamma2 = exact_mul_t_basis(gamma, gamma)
+    gamma3 = exact_mul_t_basis(gamma2, gamma)
+    gamma_residual = [
+        gamma3[i] + 9 * gamma2[i] - gamma[i] - (1 if i == 0 else 0)
+        for i in range(3)
+    ]
+    assert gamma2 == [-11, -16, 20]
+    assert gamma3 == [101, 146, -182]
+    assert gamma_residual == [0, 0, 0]
+
+    # kappa^2 = 3*gamma^2; its cubic is the resultant/elimination polynomial.
+    y = [3 * a for a in gamma2]
+    y2 = exact_mul_t_basis(y, y)
+    y3 = exact_mul_t_basis(y2, y)
+    y_residual = [
+        y3[i] - 249 * y2[i] + 171 * y[i] - (27 if i == 0 else 0)
+        for i in range(3)
+    ]
+    assert y == [-33, -48, 60]
+    assert y_residual == [0, 0, 0]
+    return gamma2, gamma3, gamma_residual, y, y_residual
+
+
 def main():
     print(f"{'q':>3} {'ord':>4} {'kappa':>24} {'|minpoly(kappa)|':>18}")
     kappas = {}
@@ -202,6 +253,16 @@ def main():
     print(f"\nkappa_7/sqrt(3) = {mp.nstr(gamma, 20)}")
     print(f"|cubic residual| = {mp.nstr(g_resid, 4)}")
     assert g_resid < mp.mpf("1e-60")
+
+    # Integer-only exact arithmetic in Z[t]/(t^3+t^2-2t-1):
+    # no floating-point residual is used for these polynomial identities.
+    (gamma2_basis, gamma3_basis, gamma_exact_residual,
+     y_basis, y_exact_residual) = exact_q7_basis_audit()
+    print(f"exact gamma^2 basis coefficients = {gamma2_basis}")
+    print(f"exact gamma^3 basis coefficients = {gamma3_basis}")
+    print(f"exact gamma-cubic remainder = {gamma_exact_residual}")
+    print(f"exact kappa^2 basis coefficients = {y_basis}")
+    print(f"exact kappa^2-cubic remainder = {y_exact_residual}")
     print("""
 All candidate minimal polynomials verified to >60 digits:
   kappa_5  : x^4 + 2x^3 - 6x^2 - 2x + 1     (degree 4 = phi(5))
