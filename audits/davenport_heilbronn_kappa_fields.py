@@ -62,6 +62,20 @@ Field subtleties verified:
     minimal polynomial of sqrt(3)*gamma. Since a cubic field has
     no quadratic subfields, sqrt(3) is independent and the degree
     is exactly 6, not merely <=6.
+  - EXACT elimination (PARI polresultant):
+    resultant_gamma(x^3+9x^2-x-1, y-3*gamma^2) =
+    y^3-249y^2+171y-27 identically -- the cubic for kappa_7^2 is
+    derived, not fitted. The sextic is its even extension.
+  - EXPLICIT CLOSED FORM (sympy remainder = 0 mod minpoly of t):
+    with t = 2*cos(2*pi/7) (root of x^3+x^2-2x-1),
+        gamma = 1 + 2t - 2t^2 = 1 + 4cos(2pi/7) - 8cos^2(2pi/7)
+    satisfies gamma^3+9gamma^2-gamma-1 = 0 exactly, hence
+        kappa_7 = sqrt(3) * (1 + 2t - 2t^2).
+    The three roots of the gamma cubic in this basis are
+    1+2t-2t^2 (~0.3840), -9+2t+4t^2 (~-0.2862), -1-4t-2t^2
+    (~-9.0978); all six conjugates of kappa_7 are REAL (the field
+    is totally real), so the sextic is NOT excluded as a
+    symmetric-matrix spectrum.
 """
 
 import mpmath as mp
