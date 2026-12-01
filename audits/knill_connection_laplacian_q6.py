@@ -133,7 +133,10 @@ Q = sp.SparseMatrix.vstack(
     sp.SparseMatrix.hstack(sp.SparseMatrix.zeros(E, N), I1),
 )
 L_minus_Green = L - Green
-Hodge_D2 = sp.SparseMatrix.diag(B_signed * B_signed.T, B_signed.T * B_signed)
+Hodge_D2 = sp.SparseMatrix.vstack(
+    sp.SparseMatrix.hstack(B_signed * B_signed.T, sp.SparseMatrix(N, E, {})),
+    sp.SparseMatrix.hstack(sp.SparseMatrix(E, N, {}), B_signed.T * B_signed),
+)
 assert Q * L_minus_Green * Q == Hodge_D2
 # Equivalently, L_conn - L_conn^{-1} is gauge-equivalent to D^2.
 assert L_minus_Green == sp.SparseMatrix.diag(C * C.T, C.T * C)
