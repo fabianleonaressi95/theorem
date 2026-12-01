@@ -215,6 +215,70 @@ n6 = osize.get(6, 0)
 print("free (size-6) orbits =", n6,
       "-> permutation rep contains", n6, "copies of the regular C6")
 
+# ---- resolve the nine regular C6 copies by K'un-sector profile ----
+# Each free orbit is a six-state coordinate subspace. Record its exact
+# intersections with {reference, lower-only, upper-only, mixed}.
+SECTOR_NAMES = ("ref", "lower", "upper", "mixed")
+def sector_name(h):
+    return SECT[sector_of(h)]
+
+free_orbits = [o for o in orbits if len(o) == 6]
+orbit_profiles = []
+for number, orb in enumerate(free_orbits, start=1):
+    states = [H[i] for i in orb]
+    profile = tuple(sum(sector_name(h) == s for h in states)
+                    for s in SECTOR_NAMES)
+    orbit_profiles.append(profile)
+    print(f"free orbit {number}:",
+          " -> ".join(f"{NAME[a]}/{NAME[b]}" for a, b in states),
+          "profile(ref,lower,upper,mixed) =", profile)
+
+assert len(free_orbits) == 9
+assert Counter(orbit_profiles) == Counter({
+    (0, 3, 3, 0): 1,
+    (0, 2, 2, 2): 1,
+    (0, 1, 1, 4): 2,
+    (0, 0, 0, 6): 5,
+})
+
+# There is exactly one free orbit lying wholly in the two axial 7-sectors.
+axial_orbits = [
+    (orb, profile) for orb, profile in zip(free_orbits, orbit_profiles)
+    if profile[3] == 0
+]
+assert len(axial_orbits) == 1
+AXIAL_ORBIT, AXIAL_PROFILE = axial_orbits[0]
+assert AXIAL_PROFILE == (0, 3, 3, 0)
+
+# The reference (K'un,K'un) is a fixed point, not part of any regular orbit.
+kun_ref = IDX[(KUN, KUN)]
+assert ROT[kun_ref] == kun_ref
+assert all(kun_ref not in orb for orb in free_orbits)
+
+# The regular orbit's six coordinate vectors are orthonormal in the
+# standard permutation-space metric. ROT acts by the regular 6-cycle.
+# This is an exact isometric C6 copy, but choosing among nine copies is
+# noncanonical until extra geometric/sector data are imposed.
+assert all(len(set(orb)) == 6 for orb in free_orbits)
+assert order(ROT) == 6
+assert power(ROT, 3) == S
+
+# Exact real-isotypic multiplicities from the orbit decomposition:
+# each length-d orbit contributes one copy of each real irrep occurring
+# in the cyclic permutation representation on C6/C_{6/d}.
+m_triv = len(orbits)
+m_sign = sum(1 for orb in orbits if len(orb) in (2, 6))
+m_w60 = sum(1 for orb in orbits if len(orb) == 6)
+m_w120 = sum(1 for orb in orbits if len(orb) in (3, 6))
+assert (m_triv, m_sign, m_w60, m_w120) == (14, 10, 9, 11)
+assert m_triv + m_sign + 2*m_w60 + 2*m_w120 == 64
+print("exact real C6 isotypic multiplicities:",
+      f"{m_triv}*1 + {m_sign}*sign + {m_w60}*W60 + {m_w120}*W120")
+print("unique purely axial regular orbit profile:", AXIAL_PROFILE)
+print("unique purely axial orbit:",
+      " -> ".join(f"{NAME[H[i][0]]}/{NAME[H[i][1]]}"
+                  for i in AXIAL_ORBIT))
+
 # isotypic multiplicities of R^64 under C6=<ROT>
 # real irreps: triv [1]*6, sign [(-1)^k], W1=2cos(pi k/3),
 # W2=2cos(2 pi k/3); for complex-type 2D irreps the real inner
