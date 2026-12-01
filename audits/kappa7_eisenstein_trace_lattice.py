@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Exact trace-lattice / Eisenstein sublattice audit for K_7.
+
+The audit constructs the trace form on O_K7 in the integral basis
+(1,t,t^2,s,st,st^2), with t^3+t^2-2t-1=0 and s^2=3.
+It isolates the Phi_6-isotypic lattice and proves that it is a scaled
+Eisenstein lattice, while recording the index-3 gluing to its orthogonal
+complement. All computations are over Z/Q; no floating-point arithmetic.
+"""
+from __future__ import annotations
+
+from itertools import combinations
+from math import gcd
+import sympy as sp
+
+G = sp.Matrix([
+    [6, -2, 10, 0, 0, 0],
+    [-2, 10, -8, 0, 0, 0],
+    [10, -8, 26, 0, 0, 0],
+    [0, 0, 0, 18, -6, 30],
+    [0, 0, 0, -6, 30, -24],
+    [0, 0, 0, 30, -24, 78],
+])
+
+# sigma(s)=-s, sigma(t)=t^2-2, in the stated integral basis.
+A = sp.Matrix([
+    [1, -2, 3, 0, 0, 0],
+    [0, 0, -1, 0, 0, 0],
+    [0, 1, -1, 0, 0, 0],
+    [0, 0, 0, -1, 2, -3],
+    [0, 0, 0, 0, 0, 1],
+    [0, 0, 0, 0, -1, 1],
+])
+
+I6 = sp.eye(6)
+Phi6_A = A**2 - A + I6
+lam = sp.Symbol("lambda")
+assert A**6 == I6
+assert A.T * G * A == G
+assert A.charpoly().as_expr().factor() == (
+    (lam - 1) * (lam + 1) * (lam**2 - lam + 1) * (lam**2 + lam + 1)
+)
+assert G.det() == 4_148_928
+
+# Saturated Z-kernel of Phi_6(A), in the integral basis b.
+E = sp.Matrix([
+    [0, 0],
+    [0, 0],
+    [0, 0],
+    [-1, -2],
+    [2, -1],
+    [1, 1],
+])
+assert Phi6_A * E == sp.zeros(6, 2)
+maximal_minors = [
+    int(E[list(rows), :].det()) for rows in combinations(range(6), 2)
+]
+minor_gcd = 0
+for m in maximal_minors:
+    minor_gcd = gcd(minor_gcd, abs(m))
+assert minor_gcd == 1  # saturation / primitivity
+
+# Exact Eisenstein metric and C6 action on this rank-two lattice.
+G_E = E.T * G * E
+R_E = G_E.inv() * E.T * G * A * E
+assert G_E == 42 * sp.Matrix([[2, -1], [-1, 2]])
+assert R_E == sp.Matrix([[0, 1], [-1, 1]])
+assert R_E**6 == sp.eye(2)
+assert R_E.T * G_E * R_E == G_E
+
+# Orthogonal complement: span_Z(1,t,t^2,s).
+C = sp.eye(6)[:, :4]
+G_C = C.T * G * C
+assert C.T * G * E == sp.zeros(4, 2)
+assert G_C.det() == 7056
+
+# The orthogonal sum is an index-three sublattice of O_K7.
+Q = sp.Matrix.hstack(C, E)
+index = abs(int(Q.det()))
+assert index == 3
+assert G_E.det() == 5292
+assert G.det() == (G_C.det() * G_E.det()) // index**2
+assert 7056 * 5292 // 9 == 4_148_928
+
+print("PASS: A^6=I and A^T G A=G")
+print("PASS: trace Gram determinant = field discriminant = 4148928")
+print("PASS: saturated Phi_6(A)-kernel has rank 2")
+print("PASS: Eisenstein metric G_E = 42 * [[2,-1],[-1,2]]")
+print("PASS: Eisenstein C6 action R_E = [[0,1],[-1,1]], order 6")
+print("PASS: R_E^T G_E R_E = G_E")
+print("PASS: orthogonal complement Gram determinant = 7056")
+print("RESULT: orthogonal sum has index 3 in O_K7")
+print("RESULT: discriminant gluing: 7056 * 5292 / 3^2 = 4148928")
+print("BOUNDARY: exact integral Eisenstein sublattice;")
+print("          not an integral orthogonal direct-sum decomposition of O_K7.")
