@@ -64,6 +64,41 @@ python audits/t156_h4_600cell_molien_green.py
 
 The script uses NumPy and float64 arithmetic. The orbit enumeration, nearest-neighbour threshold, eigendecomposition and least-squares fit are numerical. The output must not be labelled an exact certificate.
 
-## 6. Status boundary
+
+
+## 7. Reference numerical outcome
+
+An independent float64 calculation using the same H4 metric, fourth-fundamental-weight orbit, adjacency threshold and Green pseudoinverse gives:
+
+| Quantity | Observed value |
+|---|---:|
+| H4 orbit vertices | 120 |
+| Graph edges | 720 |
+| Degree | 12 |
+| Distance-shell populations | (1,12,32,42,32,1) |
+| Graph diameter | 5 |
+| Laplacian zero modes | 1 |
+| Smallest positive Laplacian eigenvalue | (2.291796067500626) |
+| Green Poisson infinity residual | (4.9\times10^{-16}) |
+| Green column mean | (\approx-6.3\times10^{-18}) |
+| (f(d_G)) Poisson infinity residual after mean removal | (1.1416666666666662) |
+| Maximum within-shell Green spread | (2.956349206349222\times10^{-3}) |
+| Best affine-fit relative error of centred (f(d_G)) | (0.7706869735743663) |
+
+**Preliminary result:** the graph-distance substitution (f(d_G)) is not the Green column for the 600-cell vertex graph. The Green column is not exactly radial in graph distance from the chosen base vertex, and the affine fit is poor. The Poisson residual is many orders of magnitude above numerical solve error.
+
+These numbers are a reference computation of the stated construction, not yet a CI-generated artifact or an exact-arithmetic certificate. The committed script remains the reproducibility target; its execution in the repository CI is still required before promoting this record's status.
+
+## 8. What remains open
+
+The failed substitution (m=d_G) does not rule out a correspondence based on irreducible degree, Casimir eigenvalue, adjacency eigenvalue, or a spectral-projector label. The next valid experiment would construct the (2I) Cayley generating set from the 12 nearest-neighbour quaternions and compare the Fourier blocks
+\[
+\widehat L(\rho)=12I-\sum_{s\in S}\rho(s)
+\]
+with the T144 cumulative multiplicity data. That is a different test from evaluating (f) on graph distance and must be kept separate.
+
+**Current classification:** NUMERICALLY_VERIFIED rejection of the graph-distance Green ansatz in the stated reference calculation; representation-theoretic Molien–Green correspondence remains OPEN.
+
+## 9. Status boundary
 
 Until the script has been executed and its output reviewed, all numerical claims are **OPEN**. In particular, this record does not claim that (f) is a Green function, a heat kernel, a spectral zeta function, or a physical law. It isolates the correct finite graph on which the next falsifiable test should be run.
