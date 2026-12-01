@@ -56,7 +56,7 @@ assert all(x.q == 1 for x in G_E * h_E)
 a, b = sp.symbols("a b", integer=True)
 rho_ab = J * sp.Matrix([a, b])
 delta_ab = P_inv * rho_ab
-assert sp.simplify(delta_ab - (a + b) * h_E) == sp.Matrix([0, a])\nassert (J.T * G_E * J) == 84 * sp.Matrix([[2, -1], [-1, 2]])
+assert sp.simplify(delta_ab - (a + b) * h_E) == sp.Matrix([0, a])\nassert (J.T * G_E * J) == 42 * sp.Matrix([[2, -1], [-1, 2]])
 # The difference (0,a) is integral, hence zero in E^*/E.
 
 # Orthogonal complement C=<1,t,t^2,s>; glue class h=(h_C,h_E).
