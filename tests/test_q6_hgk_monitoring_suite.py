@@ -464,6 +464,109 @@ def test_AUDIT_load_bins_reject_nonfinite_hyperparameters():
 
 
 
+# ---------------- targeted regressions (post-#640 audit follow-up) ----------------
+
+def test_GK_DRIFT_01_late_linear_drift_is_not_a_plateau():
+    # y(t)=t: relative range and relative slope on late windows both
+    # vanish (~L/T), but the level grows without bound. The level-
+    # consistency guard must reject every candidate as convergence.
+    t = np.arange(200.0)
+    y = t.copy()
+    report = plateau_window_report(
+        t, y, min_points=5, block_lengths=(8, 16), n_boot=200, seed=13,
+        persistence_windows=3)
+    assert report["n_accepted"] == 0
+    # candidates may exist (locally flat windows) but must carry a large
+    # level_deviation, never a silent acceptance
+    for row in report["candidates"]:
+        assert row["level_deviation"] > 0.5 or not row["accepted"]
+
+
+def test_GK_DRIFT_02_stationary_noisy_plateau_still_accepted():
+    rng = np.random.default_rng(14)
+    t = np.arange(120.0)
+    y = np.concatenate([np.linspace(0, 4, 25),
+                        4.0 + rng.normal(0, 0.01, 95)])
+    report = plateau_window_report(
+        t, y, min_points=5, block_lengths=(8,), n_boot=200, seed=15,
+        persistence_windows=3)
+    assert report["n_accepted"] >= 1
+    acc = [r for r in report["candidates"] if r["accepted"]]
+    assert all(abs(r["median_eta"] - 4.0) < 0.05 for r in acc)
+
+
+def test_GK_STRESS_01_drift_inflates_viscosity_estimate():
+    from scripts.q6_dynamical_monitor import green_kubo_viscosity
+    rng = np.random.default_rng(16)
+    n = 2000
+    stationary = rng.normal(0, 1, n)
+    drifting = np.linspace(-5, 5, n) + rng.normal(0, 0.1, n)
+    constant = np.ones(n)
+    eta_stat = green_kubo_viscosity(stationary, 0.01, 100, 1.0, 300.0)
+    eta_drift = green_kubo_viscosity(drifting, 0.01, 100, 1.0, 300.0)
+    eta_const = green_kubo_viscosity(constant, 0.01, 100, 1.0, 300.0)
+    assert eta_const == pytest.approx(0.0, abs=1e-12)
+    # a trending stress series is NOT stationary: the estimator returns a
+    # large positive value, demonstrating why drift must be rejected
+    # upstream rather than trusted as a viscosity
+    assert eta_drift > 10 * abs(eta_stat)
+
+
+def test_EDMD_PURGE_01_index_sequences_and_required_embargo():
+    from scripts.q6_dynamical_monitor import fit_edmd, edmd_required_embargo
+    z = _edmd_series()
+    m = fit_edmd(z, ridge=1e-3, embargo=4)
+    n = len(z) - 1
+    cut = max(20, int(.7 * n))
+    # exposed index contract: train t in [0, train_end), purge
+    # [train_end, val_start), validation t in [val_start, n)
+    assert m.train_end == cut - 4
+    assert m.val_start == cut + 4
+    assert m.n_transitions == n
+    assert m.val_start - m.train_end == 8  # 2*embargo transitions dropped
+    assert m.val_start < m.n_transitions
+    # required embargo derives from feature memory, not a magic constant
+    assert edmd_required_embargo(3) == 3
+    assert edmd_required_embargo(0) == 0
+    with pytest.raises(ValueError):
+        edmd_required_embargo(-1)
+    with pytest.raises(ValueError):
+        edmd_required_embargo(2.5)
+    # fitting with the memory-derived embargo must succeed
+    m2 = fit_edmd(z, ridge=1e-3, embargo=edmd_required_embargo(2))
+    assert np.isfinite(m2.tau_res)
+
+
+def test_EDMD_RIDGE_01_normal_equations_require_positive_ridge():
+    from scripts.q6_dynamical_monitor import fit_edmd
+    z = _edmd_series()
+    with pytest.raises(ValueError):
+        fit_edmd(z, ridge=0)
+    with pytest.raises(ValueError):
+        fit_edmd(z, ridge=np.nan)
+    with pytest.raises(ValueError):
+        fit_edmd(z, ridge=-1e-3)
+    m = fit_edmd(z, ridge=1e-6)
+    assert np.all(np.isfinite(m.matrix))
+
+
+def test_GK_MAXLAG_01_causal_green_kubo_requires_integer_lag():
+    from scripts.q6_dynamical_monitor import causal_green_kubo
+    hist = np.random.default_rng(3).normal(size=(30, 6))
+    with pytest.raises(ValueError):
+        causal_green_kubo(hist, 0.1, 3.5)
+    with pytest.raises(ValueError):
+        causal_green_kubo(hist, 0.1, 0)
+    out = causal_green_kubo(hist, 0.1, 3)
+    assert out.shape == (6, 6) and np.all(np.isfinite(out))
+
+
+def _edmd_series(n=90, seed=19):
+    rng = np.random.default_rng(seed); z = np.zeros((n, 500)); x = 0.
+    for t in range(n):
+        x = .8 * x + .05 * rng.normal()
+        z[t, 0] = x; z[t, 192] = x * x; z[t, 438] = abs(x)
+    return z
 # ---------------- targeted post-#640 audit regressions ----------------
 
 def test_AUDIT_plateau_api_rejects_offset_linear_drift():
@@ -521,5 +624,5 @@ def test_AUDIT_edmd_split_zero_embargo_is_disjoint_but_unpurged():
 
 def test_AUDIT_edmd_rejects_zero_ridge_before_singular_solve():
     z = np.zeros((30, 500), dtype=float)
-    with pytest.raises(ValueError, match="strictly positive"):
+    with pytest.raises(ValueError, match="positive"):
         fit_edmd(z, ridge=0.0)

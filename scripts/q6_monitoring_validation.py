@@ -542,15 +542,30 @@ def plateau_window_report(times, eta_cumulative, relative_range_limit=.05,
                           relative_slope_limit=.05, min_points=3,
                           block_lengths=(4, 8, 16), n_boot=500, seed=0,
                           ci_relative_limit=.20, persistence_windows=3,
+                          level_consistency_limit=0.5,
+                          tail_consistency_limit=0.05,
                           trend_linearity_limit=.80):
     """Screen plateau candidates with bootstrap CI, persistence, robustness.
 
     A candidate window is accepted only if (a) at least
     ``persistence_windows`` adjacent ``min_points`` chunks inside it are
-    themselves stable, and (b) the relative bootstrap CI width of the
-    window mean stays below ``ci_relative_limit`` for every block length.
-    This is a screening diagnostic, not a proof of convergence or of
-    physical equilibrium.
+    themselves stable, (b) the relative bootstrap CI width of the
+    window mean stays below ``ci_relative_limit`` for every block length,
+    and (c) the candidate level is consistent with the GLOBAL median of
+    the whole series within ``level_consistency_limit`` (relative), and
+    (d) the series TAIL is stationary: the last ~20% of samples split in
+    two halves must have medians agreeing within
+    ``tail_consistency_limit`` (relative).  Criterion (d) is the
+    asymptotic-plateau guard: an asymptotic plateau must persist to the
+    final observation, whereas a monotone drift keeps tilting even its
+    flattest-looking late windows.
+
+    Criteria (c)-(d) are anti-drift guards: purely relative range/slope
+    criteria are scale-free, so a strictly monotone drift y(t)=t produces
+    arbitrarily "flat" late windows (relative range ~ L/T -> 0) whose
+    level keeps growing without bound.  A drift slower than the tail
+    tolerance can still evade detection — this is a screening diagnostic,
+    not a proof of convergence or of physical equilibrium.
     """
     t = _finite_1d(times, "times")
     y = _finite_1d(eta_cumulative, "eta_cumulative")
@@ -573,6 +588,27 @@ def plateau_window_report(times, eta_cumulative, relative_range_limit=.05,
             not isinstance(b, (int, np.integer)) or b < 1
             for b in block_lengths):
         raise ValueError("block_lengths must be positive integers")
+    if not np.isfinite(level_consistency_limit) \
+            or level_consistency_limit <= 0:
+        raise ValueError("level_consistency_limit must be finite and positive")
+    if not np.isfinite(tail_consistency_limit) \
+            or tail_consistency_limit <= 0:
+        raise ValueError("tail_consistency_limit must be finite and positive")
+    global_med = float(np.median(y))
+    gscale = max(abs(global_med), 1e-12)
+    # Tail stationarity: split the last ~20% (at least 4 points) in halves.
+    n_pre = len(y)
+    tail_n = max(4, n_pre // 5)
+    tail_assessed = tail_n >= 2 * min_points and tail_n <= n_pre
+    if tail_assessed:
+        tail = y[-tail_n:]
+        h = tail_n // 2
+        tail_med_hi = float(np.median(tail[h:]))
+        tail_scale = max(abs(tail_med_hi), 1e-12)
+        tail_dev = abs(float(np.median(tail[:h])) - tail_med_hi) / tail_scale
+        tail_stationary = tail_dev <= tail_consistency_limit
+    else:
+        tail_dev, tail_stationary = None, True
     candidates = plateau_diagnostics(t, y, relative_range_limit,
                                      relative_slope_limit, min_points,
                                      trend_linearity_limit)
@@ -601,13 +637,16 @@ def plateau_window_report(times, eta_cumulative, relative_range_limit=.05,
                  for bl in usable]
         ci_widths = [(b["ci_high"] - b["ci_low"]) / center for b in boots]
         persistence = _chunk_stability(tt, seg, relative_range_limit,
-                                       relative_slope_limit, min_points,
-                                       trend_linearity_limit)
+                                       relative_slope_limit, min_points)
+        level_dev = abs(float(np.median(seg)) - global_med) / gscale
         accepted = (bool(boots) and persistence >= persistence_windows and
-                    all(w <= ci_relative_limit for w in ci_widths))
+                    all(w <= ci_relative_limit for w in ci_widths) and
+                    level_dev <= level_consistency_limit and
+                    tail_assessed and tail_stationary)
         rows.append({"start": i, "end_exclusive": j,
                      "start_time": float(tt[0]), "end_time": float(tt[-1]),
                      "median_eta": float(np.median(seg)),
+                     "level_deviation": float(level_dev),
                      "relative_range": cand["relative_range"],
                      "relative_slope": cand["relative_slope"],
                      "linear_drift_score": cand["linear_drift_score"],
@@ -625,4 +664,10 @@ def plateau_window_report(times, eta_cumulative, relative_range_limit=.05,
                            "block_lengths": [int(b) for b in block_lengths],
                            "ci_relative_limit": ci_relative_limit,
                            "persistence_windows": persistence_windows,
+                           "level_consistency_limit": level_consistency_limit,
+                           "tail_consistency_limit": tail_consistency_limit,
+                           "tail_stationary": bool(tail_stationary),
+                           "tail_assessed": bool(tail_assessed),
+                           "tail_drift_deviation": tail_dev,
+                           "global_median": global_med,
                            "trend_linearity_limit": trend_linearity_limit}}
