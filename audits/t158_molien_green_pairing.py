@@ -110,7 +110,6 @@ def transform(m, data):
 
 def audit():
     data = load_character_data()
-    assert sum(t032.IRREP_DIMENSIONS.values())**2 != 0
     assert sum(d*d for d in t032.IRREP_DIMENSIONS.values()) == 120
 
     # The numerator N_rho(1) has total coefficient 2*d_rho for all nine rows.
@@ -160,10 +159,10 @@ def audit():
     # after clearing denominators has degree at most 30+180-33=177.
     samples = [transform(m, data) for m in range(0, 301)]
     for m in range(178, 301):
-        delta3 = q5_add(
-            q5_sub(
-                q5_add(samples[m], q5_scale(samples[m-60], F(-3))),
-                q5_scale(samples[m-120], F(-3)),
+        delta3 = q5_sub(
+            q5_add(
+                q5_sub(samples[m], q5_scale(samples[m-60], F(3))),
+                q5_scale(samples[m-120], F(3)),
             ),
             samples[m-180],
         )
