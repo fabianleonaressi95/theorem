@@ -152,7 +152,7 @@ python audits/q6_cubical_hodge_spectral_products.py
 pytest -q tests/test_q6_cubical_hodge_spectral_products.py
 \`\`\`
 
-The audit uses only the Python standard library and exact integer/Fraction arithmetic. It checks all seven spectra, cell dimensions, coboundary ranks, Betti numbers, all seven P_p(2), the heat-supertrace binomial identity at rational sample values, and the Kirchhoff factorization.
+The audit uses only the Python standard library and exact integer/Fraction arithmetic. It checks all seven spectra, cell dimensions, coboundary ranks, Betti numbers, all seven P_p(2), the exact polynomial expansion of the heat-supertrace binomial identity, and the Kirchhoff factorization.
 
 ## 8. Evidence boundary
 
