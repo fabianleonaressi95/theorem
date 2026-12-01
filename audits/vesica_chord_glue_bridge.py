@@ -108,7 +108,8 @@ print("[K7] sigma(h) = -h = 2h  -- matches zeta_6 = -1 in F_3  (C6-equivariant)"
 # abstract isomorphism: F3 -> <h>,  n -> n*h ; kernel contains pi
 # pi = 1+2w -> (1+2) h = 3h = 0  OK ; well-defined since index(ker)=3=N(pi)
 print("[Map] phi: Z[w]/(pi) ~ F_3 ~ <h>  is a C6-equivariant iso")
-print("\nSTATUS: abstract C6-module isomorphism VERIFIED.")
-print("OPEN: natural geometric map Psi: C_0(Vesica) -> A(L_0)")
-print("with Psi([Q]-[P]) = [st] -- not constructed, not implied.")
+print("\nSTATUS: quotient-to-glue C6-module isomorphism VERIFIED.")
+print("MAP: Psi(a+b*w)=(a+b)[st], kernel=(pi).")
+print("SCOPE: chord pi maps to zero; normalized centre segment 1 maps to [st].")
+print("A separate C0 map sending the chord itself to [st] is not asserted.")
 print("Norm/order caveat: N(pi)=3 (norm) vs |h|=3 (group order).")
