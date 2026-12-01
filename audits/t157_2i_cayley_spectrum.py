@@ -88,7 +88,10 @@ def build_2i():
     return sorted(elements)
 
 def norm2(q):
-    return sum((mul(x,x) for x in q), ZERO)
+    total = ZERO
+    for x in q:
+        total = add(total, mul(x, x))
+    return total
 
 def fmt(x):
     a,b=x
