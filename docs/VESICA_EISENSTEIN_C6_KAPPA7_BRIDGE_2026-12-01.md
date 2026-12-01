@@ -191,18 +191,17 @@ So \(\kappa_7\) does **not** act as an internal scalar or endomorphism of the Ve
 
 ## 5. Relation to the six-state hexagram orbit
 
-If the selected six-state orbit is identified with a regular \(C_6\)-module and its generator is \(ROT\), then the representation-level identification
+For the forward orbit convention \(ROT\,e_j=e_{j+1}\), the embedding-coordinate action is
 \[
-ROT\longleftrightarrow\sigma
+E\sigma E^{-1}=ROT^{-1},\qquad E\sigma^{-1}E^{-1}=ROT.
 \]
-makes the Vesica plane the \(\Phi_6\)-isotypic component. The antipodal map is
+Thus the field generator corresponding to the forward hexagram shift is \(\sigma^{-1}\), not \(\sigma\). The antipodal element is independent of this orientation choice:
 \[
-S=ROT^3=\sigma^3.
+ROT^3=\sigma^3=S.
 \]
-The reported relation \(STS=-T\) for the hexagram operator is therefore compatible with the exact field identity
-\(\sigma^3(\kappa_7)=-\kappa_7\).
+The six-state diagonal operator with entries \(\sigma^j(\kappa_7)\) is the transported multiplication operator \(E M_{\kappa_7}E^{-1}\), as established in Section 8, when the orbit labels use the documented order.
 
-This compatibility is a theorem about the cyclic representation and parity grading. It does **not**, by itself, prove that a previously constructed six-state diagonal operator is identical to \(M_\kappa\) in a chosen normal basis. That stronger equality requires the explicit intertwiner and matrix comparison on the same ordered orbit basis.
+The identity \(STS=-T\) is therefore the same antipodal oddness as \(S M_{\kappa_7}S=-M_{\kappa_7}\), expressed in embedding coordinates. This is an operator identity on the six-state space; it does not assert commutation of \(T\) with the generator \(ROT\).
 
 ## 6. Reproducible exact audit
 
