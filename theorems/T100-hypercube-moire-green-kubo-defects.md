@@ -344,3 +344,54 @@ Passing these tests would validate the specified model, not establish that all I
 ## 9. Relation to T099
 
 T099 supplies the finite graph and conditional Kirchhoff network. T100 adds the node-charge correlation model, conditional spatial reconstruction, equilibrium dynamics, transport observables and defect reconstruction. T100 does not alter T099 and does not promote any of its open physical interpretations to theorem status.
+
+
+
+## 6.4 Exact lower/upper Walsh resolution and the Green–Kubo boundary
+
+Write each vertex as \(h=(\ell,u)\in\{0,1\}^3\times\{0,1\}^3\). For \(A,B\subseteq\{1,2,3\}\), define the normalized product-Walsh functions
+\[
+\phi_{A,B}(\ell,u)=\frac18(-1)^{|A\cap\ell|+|B\cap u|}.
+\]
+They form an orthonormal basis of \(\mathbb R^{64}\). The two edge-family Laplacians act independently:
+\[
+L_-\phi_{A,B}=2|A|\phi_{A,B},\qquad
+L_+\phi_{A,B}=2|B|\phi_{A,B}.
+\]
+Thus
+\[
+L_g\phi_{A,B}=2(g_-|A|+g_+|B|)\phi_{A,B},
+\]
+with multiplicity \(\binom3p\binom3q\) for the joint pair \((p,q)=(|A|,|B|)\). This is an exact refinement of the one-index Q6 spectrum: it retains which of the two three-line factors contributes to each graph frequency.
+
+For the homogeneous thermal RC benchmark \(C_{\rm node}=cI\), \(g_-,g_+>0\), and the zero-total-charge subspace, the Langevin equation is
+\[
+dQ=-c^{-1}L_gQ\,dt+\sqrt{2k_BT L_g}\,dW_t.
+\]
+Its stationary covariance on that subspace is \(k_BT cI\), and each nonconstant product-Walsh mode has correlation
+\[
+\langle Q_{A,B}(t)Q_{A,B}(0)\rangle
+=k_BT c\exp\!\left[-\frac{2(g_-|A|+g_+|B|)}{c}|t|\right].
+\]
+Distinct Walsh modes have zero two-time cross-covariance in this unperturbed model. The constant mode is projected out; it is not a relaxing mode.
+
+This exact result establishes two independently tunable graph relaxation contributions, not a physical phonon/phason identification. The product-Walsh space separates into: the constant mode (1); lower-only modes \(A\ne\varnothing,B=\varnothing\) (7); upper-only modes \(A=\varnothing,B\ne\varnothing\) (7); and mixed modes \(A\ne\varnothing,B\ne\varnothing\) (49). These are graph-theoretic subspaces. Calling the lower-only and upper-only subspaces phonon and phason sectors requires an independent material map; the 49 mixed modes cannot be silently discarded.
+
+A coupled equilibrium extension must use a symmetric positive-definite 64-dimensional stiffness \(K\), for example
+\[
+K=mI+\kappa_-L_-+\kappa_+L_++V_{\rm int},
+\qquad K=K^T\succ0,
+\]
+where \(V_{\rm int}\) is derived from a specified energy/geometry or independently calibrated data. In a reversible overdamped benchmark,
+\[
+dQ=-\mu KQ\,dt+\sqrt{2\mu k_BT}\,dW_t,
+\qquad \Sigma=k_BT K^{-1}.
+\]
+For a common strain-dependent energy \(H_\varepsilon(Q)=\tfrac12Q^TK(\varepsilon)Q\), define the conjugate centered stress channel by \(S_a=-\partial K/\partial\varepsilon_a\) and \(\Pi_a=\tfrac12(Q^TS_aQ-\operatorname{tr}(S_a\Sigma))\). Wick's identity then gives
+\[
+C_{ab}(t)=\frac12\operatorname{tr}[S_aE(t)S_bE(t)^T],
+\qquad E(t)=e^{-\mu Kt}\Sigma,
+\]
+and the benchmark response is \(L_{ab}=(k_BT)^{-1}\int_0^\infty C_{ab}(t)\,dt\). This is finite-dimensional classical OU linear response under the stated equilibrium assumptions; it is not the material viscosity until the variables, strain derivatives, flux normalization, and relaxation law have been physically derived.
+
+**Acceptance boundary.** The product-Walsh identities and the uncoupled RC correlations are [P] exact graph/model results. A nonzero cross-sector response in the coupled model is [P] only after the actual \(V_{\rm int}\) and strain derivatives are specified and evaluated. The interpretation of the factors as phonon/phason degrees of freedom, and any material Green–Kubo coefficient, remain [O] until the microscopic map and dynamics required by T131 are supplied.
