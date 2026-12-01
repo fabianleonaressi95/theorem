@@ -262,7 +262,8 @@ def clifford_audit():
     assert total == 512
     assert sum(comb(6, k) for k in range(7)) == 64
     return {"clifford_relations": "PASS",
-            "hermiticity_and_chirality": "PASS",
+            "chirality_square_and_anticommutation": "PASS",
+            "hermiticity": "PASS",
             "D_squared_equals_2L": "PASS (symbolic factorization)",
             "spectrum_dimension": total,
             "positive_negative_multiplicities": spectrum}
