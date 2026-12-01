@@ -1,6 +1,6 @@
 # T144 — Cumulative Molien–Hilbert counting of 2I invariants and the odd-degree polynomial correspondence
 
-**Classification:** proved exact theorem for the trivial isotypic component (invariant ring of the defining representation of the binary icosahedral group); a separately stated conjecture for the remaining eight irreducible representations; one coefficient of the compared polynomial is explicitly left unexplained.
+**Classification:** proved exact theorem for the trivial isotypic component and proved general quadratic/linear asymptotics for all nine irreducible covariants by the Molien pole argument in §5; the additive constant of the compared polynomial is explicitly left unexplained.
 
 **Dependencies:** T021/T032 (Molien covariant numerators for the nine irreps of \(2I\)); T034 (exact reconstruction of the nine-character table of \(2I\)); Klein's classical presentation of the invariant ring of the binary polyhedral groups.
 
@@ -223,7 +223,7 @@ The additive constant \(1/2\) in the separate comparison polynomial \(f\) remain
 
 ## 6. Scope
 
-The proved content of this record is the exact quasipolynomial (6)–(8) for the trivial isotypic component of \(2I\) and the exact coefficient correspondence (9) on odd degrees. The nine-irrep quadratic and parity-dependent linear coefficient laws are proved by the Molien pole argument above; the additive constant \(\frac12\) of \(f\) remains unexplained. no connection to the Mandelbrot family \(z^{2}+c\), to Poincaré maps, or to the Q6–RGS spectral program is established or claimed.
+The proved content of this record is the exact quasipolynomial (6)–(8) for the trivial isotypic component of \(2I\) and the exact coefficient correspondence (9) on odd degrees. The nine-irrep quadratic and parity-dependent linear coefficient laws are proved by the Molien pole argument above; the additive constant \(\frac12\) of \(f\) remains unexplained. No connection to the Mandelbrot family \(z^{2}+c\), to Poincaré maps, or to the Q6–RGS spectral program is established or claimed.
 
 ---
 
