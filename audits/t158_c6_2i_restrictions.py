@@ -10,9 +10,20 @@ from __future__ import annotations
 import json
 from fractions import Fraction as F
 from pathlib import Path
+import importlib.util
 
-from audits.t157_2i_cayley_spectrum import (
-    ZERO, ONE, build_2i, qprod, qconj, neg,
+# Load the existing T157 quaternion model by file path: audits/ is not a
+# Python package in this repository, so a normal dotted import is invalid.
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location(
+    "t157_2i_cayley_spectrum", ROOT / "audits" / "t157_2i_cayley_spectrum.py"
+)
+t157 = importlib.util.module_from_spec(spec)
+assert spec.loader is not None
+spec.loader.exec_module(t157)
+ZERO, ONE = t157.ZERO, t157.ONE
+build_2i, qprod, qconj, neg = (
+    t157.build_2i, t157.qprod, t157.qconj, t157.neg
 )
 
 IDENTITY = (ONE, ZERO, ZERO, ZERO)
@@ -126,8 +137,7 @@ def audit():
     assert len(group) == 120
     c6_data = c6_subgroup_audit(group)
 
-    root = Path(__file__).resolve().parents[1]
-    table_path = root / "data" / "t034_2i_character_table.json"
+    table_path = ROOT / "data" / "t034_2i_character_table.json"
     table = json.loads(table_path.read_text(encoding="utf-8"))
     assert table["order"] == 120
     assert table["class_element_orders"] == [1, 2, 3, 4, 5, 5, 6, 10, 10]
