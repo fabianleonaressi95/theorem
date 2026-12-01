@@ -67,7 +67,7 @@ def cumulative_series(label, max_degree):
     return h, B
 
 def fit_residue(B, residue):
-    # The exact second-difference recurrence starts at degree 178.
+    # The exact third-difference recurrence starts at degree 178.
     # q=2,3,4 determine B(60q+r)=Aq^2+Bq+C; recurrence proves it
     # for every q>=2.
     y2, y3, y4 = (B[60*q + residue] for q in (2, 3, 4))
@@ -98,7 +98,7 @@ def audit():
     # Hence Delta_60^2 B_rho(m)=0 for m>=178.
     for label, B in cumulative.items():
         for m in range(178, max_degree + 1):
-            assert B[m] - 2*B[m-60] + B[m-120] == 0
+            assert B[m] - 3*B[m-60] + 3*B[m-120] - B[m-180] == 0
 
     residue_data = {}
     for label, B in cumulative.items():
@@ -153,7 +153,7 @@ def audit():
         "irreducibles": 9,
         "period": 60,
         "cumulative_quasipolynomial_valid_for": "m=60q+r, 0<=r<60, q>=2",
-        "second_difference_identity": "B(m)-2B(m-60)+B(m-120)=0 for m>=178",
+        "third_difference_identity": "B(m)-3B(m-60)+3B(m-120)-B(m-180)=0 for m>=178",
         "degreewise_dimension_decomposition": "sum_rho d_rho*b_(m,rho)=m+1",
         "molien_quadratic_coefficients": "A_rho=15*d_rho in q; equivalently d_rho/240 in m",
         "full_residue_table_sha256": digest,
