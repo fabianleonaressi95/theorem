@@ -140,7 +140,7 @@ def main():
     # Direct chord-only derivation and independent cross-check for q=7.
     (k7_chord, chord_factor_resid, direct_resid,
      gauss_resid) = direct_chord_audit(kappas[7])
-    print(f"\\nkappa_7 direct chord/vesica form = {mp.nstr(k7_chord, 30)}")
+    print(f"\nkappa_7 direct chord/vesica form = {mp.nstr(k7_chord, 30)}")
     print(f"heptagon chord-factor residual = {mp.nstr(chord_factor_resid, 5)}")
     print(f"A,B-to-chord algebra residual = {mp.nstr(direct_resid, 5)}")
     print(f"Gauss-to-chord residual = {mp.nstr(gauss_resid, 5)}")
