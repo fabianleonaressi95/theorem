@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python -m pip install sympy
+      - run: python -m pip install sympy pytest
       - name: Run exact Vesica-to-K7 audit
         run: python audits/vesica_k7_quotient_glue_map.py
       - name: Run focused regression test
