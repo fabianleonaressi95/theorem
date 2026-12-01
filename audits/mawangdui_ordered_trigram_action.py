@@ -74,6 +74,14 @@ def pair_index_action(a, b):
     return tuple(a[i] * N + b[j] for i in range(N) for j in range(N))
 
 
+def orbit(p, start):
+    out, current = [], start
+    while current not in out:
+        out.append(current)
+        current = p[current]
+    return tuple(out)
+
+
 def sector(state):
     lo, hi = state
     if lo == KUN and hi == KUN:
@@ -135,6 +143,9 @@ def main():
     assert cycle_type(p_diagonal_then_swap) == {1: 2, 2: 1, 3: 2, 6: 9}
 
     kun_index = INDEX[(KUN, KUN)]
+    # The only order-six lift considered has nine six-cycles, but the
+    # K'un reference itself lies on a 3-cycle, not on one of them.
+    assert len(orbit(p_diagonal_then_swap, kun_index)) == 3
     assert p_diagonal[kun_index] != kun_index
     assert sector_transition(p_diagonal)["1"] == {"49": 1}
 
@@ -177,6 +188,8 @@ def main():
     print("p-lift diagonal cycle type:", cycle_type(p_diagonal))
     print("p-diagonal followed by factor swap: order 6, cycle type:",
           cycle_type(p_diagonal_then_swap))
+    print("K'un reference orbit length under that order-six lift:",
+          len(orbit(p_diagonal_then_swap, kun_index)))
     print("K'un sector sizes:", dict(sizes))
     print("diagonal p-lift sector transition:", sector_transition(p_diagonal))
     print("swap sector transition:", sector_transition(swap))
