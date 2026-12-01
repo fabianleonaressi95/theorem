@@ -90,6 +90,12 @@ assert Q_L0.det() == 3 or Q_L0.det() == -3
 h_C = sp.Matrix([0, 0, 0, sp.Rational(-1, 3)])
 h_L0 = sp.Matrix([0, 0, 0, sp.Rational(-1, 3),
                   sp.Rational(1, 3), sp.Rational(-1, 3)])
+assert all(x.q == 1 for x in G_L0 * h_L0)
+assert (h_L0.T * G_L0 * h_L0)[0] == 30
+assert any(x.q != 1 for x in h_L0)
+assert h_L0[3] == h_C[3]
+assert h_L0[4:] == h_E
+
 assert 3 * h_L0 == sp.Matrix([0, 0, 0, -1, 1, -1])
 assert h_L0[3:] == sp.Matrix([-sp.Rational(1, 3),
                               sp.Rational(1, 3),
