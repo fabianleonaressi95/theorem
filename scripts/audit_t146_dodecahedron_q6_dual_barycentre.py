@@ -78,12 +78,19 @@ def q6_laplacian() -> np.ndarray:
     return L
 
 
-def barycentre_lift(faces) -> np.ndarray:
-    """B[f,g]=1/3 when Q6 code g labels a vertex of icosahedral face f."""
+def barycentre_lift(faces, q6_codes=None) -> np.ndarray:
+    """B[f,g]=1/3 when Q6 code g labels a vertex of icosahedral face f.
+
+    q6_codes optionally supplies an alternate, explicitly audited vertex lift;
+    the historical T146 assignment remains the default.
+    """
+    codes = Q6_CODES if q6_codes is None else np.asarray(q6_codes, dtype=int)
+    if codes.shape != (12,) or len(set(map(int, codes))) != 12:
+        raise ValueError("q6_codes must contain twelve distinct Q6 vertices")
     B = np.zeros((len(faces), 64), dtype=float)
     for i, face in enumerate(faces):
         for vertex in face:
-            B[i, Q6_CODES[vertex]] += 1.0 / 3.0
+            B[i, codes[vertex]] += 1.0 / 3.0
     return B
 
 
@@ -203,7 +210,7 @@ def q6_edge_complex():
     return edges, index, boundary
 
 
-def dodecahedron_edge_chain_lift(faces, dual_edges, B, antipodal_face):
+def dodecahedron_edge_chain_lift(faces, dual_edges, B, antipodal_face, q6_codes=None):
     """Antipodal-equivariant averaged-shortest-path lift of dual edges.
 
     For adjacent dual vertices f_i,f_j, the barycentre difference is
@@ -212,6 +219,9 @@ def dodecahedron_edge_chain_lift(faces, dual_edges, B, antipodal_face):
     1/3. Averaging over every bit-flip order makes the chain independent of
     an arbitrary path ordering and restores reversal/antipodal equivariance.
     """
+    codes = Q6_CODES if q6_codes is None else np.asarray(q6_codes, dtype=int)
+    if codes.shape != (12,) or len(set(map(int, codes))) != 12:
+        raise ValueError("q6_codes must contain twelve distinct Q6 vertices")
     qedges, qindex, qboundary = q6_edge_complex()
     D = np.zeros((len(faces), len(dual_edges)), dtype=float)
     C = np.zeros((len(qedges), len(dual_edges)), dtype=float)
@@ -222,7 +232,7 @@ def dodecahedron_edge_chain_lift(faces, dual_edges, B, antipodal_face):
         fi, fj = set(faces[i]), set(faces[j])
         a = next(iter(fi - fj))
         b = next(iter(fj - fi))
-        start, target = int(Q6_CODES[a]), int(Q6_CODES[b])
+        start, target = int(codes[a]), int(codes[b])
         bits = [bit for bit in range(6) if ((start ^ target) >> bit) & 1]
         orders = tuple(permutations(bits))
         path_lengths[len(bits)] += 1

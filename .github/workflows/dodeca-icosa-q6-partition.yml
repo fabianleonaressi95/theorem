@@ -1,0 +1,113 @@
+name: Dodecahedron Q6 partition and two-sheet audit
+
+on:
+  pull_request:
+    paths:
+      - "audits/dodeca_icosa_q6_partition_bridge.py"
+      - "audits/dodeca_icosa_q6_poisson.py"
+      - "audits/dodeca_icosa_q6_equivariance_obstruction.py"
+      - "audits/dodeca_icosa_q6_count_bridge.py"
+      - "audits/dodeca_icosa_q6_c3.py"
+      - "audits/dodeca_icosa_q6_chain_homology.py"
+      - "audits/dodeca_icosa_q6_relative_psu_antitwin.py"
+      - "audits/dodeca_icosa_q6_antipodal_local_system.py"
+      - "audits/dodeca_icosa_q6_dodecahedral_rp2_local_system.py"
+      - "audits/dodeca_icosa_q6_dodecahedral_q6_3fill.py"
+      - "audits/dodeca_icosa_q6_a5_vertex_lift.py"
+      - "audits/dodeca_icosa_q6_psi_metric_lift.py"
+      - "audits/dodeca_icosa_q6_q6_64_metric_extension.py"
+      - "audits/dodeca_icosa_q6_nonradial_metric.py"
+      - "audits/dodeca_icosa_q6_discrete_coframe.py"
+      - "audits/dodeca_icosa_q6_grassmann_connection.py"
+      - "audits/dodeca_icosa_q6_discrete_cartan_action.py"
+      - "scripts/audit_t146_dodecahedron_q6_dual_barycentre.py"
+      - "tests/test_dodeca_icosa_q6_partition_bridge.py"
+      - "tests/test_dodeca_icosa_q6_equivariance_obstruction.py"
+      - "tests/test_dodeca_icosa_q6_c3.py"
+      - "tests/test_dodeca_icosa_q6_chain_homology.py"
+      - "tests/test_dodeca_icosa_q6_relative_psu_antitwin.py"
+      - "tests/test_dodeca_icosa_q6_antipodal_local_system.py"
+      - "tests/test_dodeca_icosa_q6_dodecahedral_rp2_local_system.py"
+      - "tests/test_dodeca_icosa_q6_dodecahedral_q6_3fill.py"
+      - "tests/test_dodeca_icosa_q6_a5_vertex_lift.py"
+      - "tests/test_dodeca_icosa_q6_psi_metric_lift.py"
+      - "tests/test_dodeca_icosa_q6_q6_64_metric_extension.py"
+      - "tests/test_dodeca_icosa_q6_nonradial_metric.py"
+      - "tests/test_dodeca_icosa_q6_discrete_coframe.py"
+      - "tests/test_dodeca_icosa_q6_grassmann_connection.py"
+      - "tests/test_dodeca_icosa_q6_discrete_cartan_action.py"
+      - "research/DODECA_ICOSAHEDRON_Q6_QUADRATIC_ORIGIN_2026-11-30.md"
+      - "research/DODECA_ICOSAHEDRON_Q6_A5_PSI_METRIC_LIFT_2026-11-30.md"
+      - "research/DODECA_ICOSAHEDRON_Q6_64_VERTEX_METRIC_EXTENSION_2026-11-30.md"
+      - "research/DODECA_ICOSAHEDRON_Q6_NONRADIAL_METRIC_2026-11-30.md"
+      - "research/DODECA_ICOSAHEDRON_Q6_DISCRETE_COFRAME_2026-11-30.md"
+      - "research/Q6_PSU_ANTITWIN_CHIRAL_FLUID_GAUGE_2026-11-27.md"
+      - ".github/workflows/dodeca-icosa-q6-partition.yml"
+  push:
+    branches:
+      - "research/dodeca-icosa-q6-polynomial-origin-2026-11-30"
+    paths:
+      - "audits/dodeca_icosa_q6_chain_homology.py"
+      - "audits/dodeca_icosa_q6_partition_bridge.py"
+      - "audits/dodeca_icosa_q6_poisson.py"
+      - "audits/dodeca_icosa_q6_equivariance_obstruction.py"
+      - "audits/dodeca_icosa_q6_count_bridge.py"
+      - "audits/dodeca_icosa_q6_c3.py"
+      - "audits/dodeca_icosa_q6_relative_psu_antitwin.py"
+      - "audits/dodeca_icosa_q6_antipodal_local_system.py"
+      - "audits/dodeca_icosa_q6_dodecahedral_rp2_local_system.py"
+      - "audits/dodeca_icosa_q6_dodecahedral_q6_3fill.py"
+      - "audits/dodeca_icosa_q6_psi_metric_lift.py"
+      - "research/DODECA_ICOSAHEDRON_Q6_NONRADIAL_METRIC_2026-11-30.md"
+      - "research/DODECA_ICOSAHEDRON_Q6_DISCRETE_COFRAME_2026-11-30.md"
+      - "tests/test_dodeca_icosa_q6_nonradial_metric.py"
+      - "tests/test_dodeca_icosa_q6_discrete_coframe.py"
+      - "tests/test_dodeca_icosa_q6_grassmann_connection.py"
+      - "tests/test_dodeca_icosa_q6_discrete_cartan_action.py"
+      - "audits/dodeca_icosa_q6_nonradial_metric.py"
+      - "audits/dodeca_icosa_q6_discrete_coframe.py"
+      - "audits/dodeca_icosa_q6_grassmann_connection.py"
+      - "audits/dodeca_icosa_q6_discrete_cartan_action.py"
+      - "audits/dodeca_icosa_q6_q6_64_metric_extension.py"
+      - "tests/test_dodeca_icosa_q6_q6_64_metric_extension.py"
+      - "research/DODECA_ICOSAHEDRON_Q6_64_VERTEX_METRIC_EXTENSION_2026-11-30.md"
+      - "tests/test_dodeca_icosa_q6_partition_bridge.py"
+      - "tests/test_dodeca_icosa_q6_equivariance_obstruction.py"
+      - "tests/test_dodeca_icosa_q6_c3.py"
+      - "tests/test_dodeca_icosa_q6_chain_homology.py"
+      - "tests/test_dodeca_icosa_q6_relative_psu_antitwin.py"
+      - "tests/test_dodeca_icosa_q6_antipodal_local_system.py"
+      - "tests/test_dodeca_icosa_q6_dodecahedral_rp2_local_system.py"
+      - "tests/test_dodeca_icosa_q6_dodecahedral_q6_3fill.py"
+      - "tests/test_dodeca_icosa_q6_a5_vertex_lift.py"
+      - "tests/test_dodeca_icosa_q6_psi_metric_lift.py"
+      - "research/DODECA_ICOSAHEDRON_Q6_QUADRATIC_ORIGIN_2026-11-30.md"
+      - "research/DODECA_ICOSAHEDRON_Q6_A5_PSI_METRIC_LIFT_2026-11-30.md"
+      - ".github/workflows/dodeca-icosa-q6-partition.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  partition-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy scipy
+      - run: python audits/dodeca_icosa_q6_chain_homology.py
+      - run: python audits/dodeca_icosa_q6_relative_psu_antitwin.py
+      - run: python audits/dodeca_icosa_q6_antipodal_local_system.py
+      - run: python audits/dodeca_icosa_q6_dodecahedral_rp2_local_system.py
+      - run: python audits/dodeca_icosa_q6_dodecahedral_q6_3fill.py
+      - run: python audits/dodeca_icosa_q6_psi_metric_lift.py
+      - run: python audits/dodeca_icosa_q6_q6_64_metric_extension.py
+      - run: python audits/dodeca_icosa_q6_nonradial_metric.py
+      - run: python audits/dodeca_icosa_q6_discrete_coframe.py
+      - run: python audits/dodeca_icosa_q6_grassmann_connection.py
+      - run: python audits/dodeca_icosa_q6_discrete_cartan_action.py
+      - run: python -m unittest tests.test_dodeca_icosa_q6_discrete_cartan_action
+      - run: python -m unittest tests.test_dodeca_icosa_q6_partition_bridge tests.test_dodeca_icosa_q6_equivariance_obstruction tests.test_dodeca_icosa_q6_c3 tests.test_dodeca_icosa_q6_chain_homology tests.test_dodeca_icosa_q6_relative_psu_antitwin tests.test_dodeca_icosa_q6_antipodal_local_system tests.test_dodeca_icosa_q6_dodecahedral_rp2_local_system tests.test_dodeca_icosa_q6_dodecahedral_q6_3fill tests.test_dodeca_icosa_q6_a5_vertex_lift tests.test_dodeca_icosa_q6_psi_metric_lift tests.test_dodeca_icosa_q6_q6_64_metric_extension tests.test_dodeca_icosa_q6_nonradial_metric tests.test_dodeca_icosa_q6_discrete_coframe tests.test_dodeca_icosa_q6_grassmann_connection
