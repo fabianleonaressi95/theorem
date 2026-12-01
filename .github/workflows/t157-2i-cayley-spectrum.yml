@@ -1,0 +1,25 @@
+name: T157 exact 2I Cayley spectrum
+
+on:
+  push:
+    paths:
+      - "audits/t157_2i_cayley_spectrum.py"
+      - "theorems/T157-2i-cayley-600cell-exact-spectrum.md"
+      - ".github/workflows/t157-2i-cayley-spectrum.yml"
+  pull_request:
+    paths:
+      - "audits/t157_2i_cayley_spectrum.py"
+      - "theorems/T157-2i-cayley-600cell-exact-spectrum.md"
+      - ".github/workflows/t157-2i-cayley-spectrum.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-spectrum:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact Q(sqrt(5)) audit
+        run: python audits/t157_2i_cayley_spectrum.py
