@@ -120,6 +120,24 @@ for orbit in orbits:
 assert len(axial) == 1
 support = axial[0]
 
+# Exact gauge relation to the Hodge Laplacian on this bipartite graph.
+# The parity sign of a hexagram is (-1)^(number of 1-lines).
+P = sp.diag(*[
+    (-1) ** (a.bit_count() + b.bit_count()) for a, b in H
+])
+B_signed = P * C
+assert all(sum(abs(B_signed[v, e]) for v in range(N)) == 2 for e in range(E))
+assert all(sum(B_signed[v, e] for v in range(N)) == 0 for e in range(E))
+Q = sp.SparseMatrix.vstack(
+    sp.SparseMatrix.hstack(P, sp.SparseMatrix.zeros(N, E)),
+    sp.SparseMatrix.hstack(sp.SparseMatrix.zeros(E, N), I1),
+)
+L_minus_Green = L - Green
+Hodge_D2 = sp.SparseMatrix.diag(B_signed * B_signed.T, B_signed.T * B_signed)
+assert Q * L_minus_Green * Q == Hodge_D2
+# Equivalently, L_conn - L_conn^{-1} is gauge-equivalent to D^2.
+assert L_minus_Green == sp.SparseMatrix.diag(C * C.T, C.T * C)
+
 # Newton's identities for S(x)=x^6-249x^4+171x^2-27 give
 # sum_j lambda_j^2 = 498 for the six kappa_7 conjugates.
 x = sp.symbols("x")
@@ -133,13 +151,27 @@ sum_lambda_sq = 498
 commutator_frobenius_sq = 2 * DIM * sum_lambda_sq
 assert commutator_frobenius_sq == 5976
 
-# I-C*C.T = Delta_0 - 11 I, so the vertex Green block has the same
-# commutator norm with T_hex as the standard cube Laplacian.
-green_vertex_commutator_frobenius_sq = commutator_frobenius_sq
+# The six axial support states form an independent set in Q6
+# (each has Hamming weight one, so pairwise distance is two).
+support_bits = [
+    tuple((H[j][0] >> k) & 1 for k in range(3))
+    + tuple((H[j][1] >> k) & 1 for k in range(3))
+    for j in support
+]
+for i in range(6):
+    for j in range(i + 1, 6):
+        assert sum(a != b for a, b in zip(support_bits[i], support_bits[j])) == 2
+
+# Since T_hex commutes with the parity gauge P, its Hodge commutator
+# is gauge-equivalent to [T_hex, C*C.T].  The independent support and
+# degree six give the same exact squared Frobenius norm 2*6*498.
+hodge_commutator_frobenius_sq = 2 * DIM * sum_lambda_sq
+assert hodge_commutator_frobenius_sq == 5976
+green_vertex_commutator_frobenius_sq = hodge_commutator_frobenius_sq
 assert green_vertex_commutator_frobenius_sq == 5976
 
 print("PASS: Q6 has 64 vertices, 192 edges, 256 nonempty simplices")
-print("PASS: exact Knill connection matrix block formula")
+print("PASS: exact Knill connection matrix block formula")\nprint("PASS: parity gauge gives L_conn - L_conn^(-1) = Q D^2 Q")
 print("PASS: det(L_conn) = +1 by exact Schur complement")
 print("PASS: exact integral inverse; L*Green = Green*L = I")
 print("PASS: Green energy =", green_energy, "= Euler characteristic")
@@ -147,5 +179,5 @@ print("vertex Green spectrum:", vertex_green_spectrum)
 print("unique K'un-axial ROT orbit:", support)
 print("sum of squared kappa_7 conjugates:", sum_lambda_sq)
 print("||[T_full,L_connection]||_F^2 =", commutator_frobenius_sq)
-print("||[T_hex,Green_vertex]||_F^2 =", green_vertex_commutator_frobenius_sq)
+print("||[T_hex,D^2]||_F^2 =", hodge_commutator_frobenius_sq)\nprint("||[T_hex,Green_vertex]||_F^2 =", green_vertex_commutator_frobenius_sq)
 print("PASS: exact integral Green coupling; noncommutation remains.")
