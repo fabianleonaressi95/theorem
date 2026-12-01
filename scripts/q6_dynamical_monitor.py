@@ -90,10 +90,16 @@ def q6_snapshot(f,b1,b2,face_mask=None,memory_matrix=None):
 
 def causal_green_kubo(history,dt,max_lag):
     x=np.asarray(history,dtype=float)
-    if x.ndim!=2 or x.shape[1]!=6 or x.shape[0]<max_lag+2: raise ValueError("history must be (n,6)")
+    if x.ndim!=2 or x.shape[1]!=6: raise ValueError("history must have shape (n,6)")
+    if x.shape[0] < 3: raise ValueError("history must contain at least three samples")
     if not np.all(np.isfinite(x)): raise ValueError("history must be finite")
     if not np.isfinite(dt) or dt<=0 or not np.isfinite(max_lag) or not float(max_lag).is_integer() or max_lag<1: raise ValueError("dt and max_lag must be positive and finite; max_lag must be an integer")
     max_lag=int(max_lag)
+    if not np.isfinite(dt) or dt<=0: raise ValueError("dt must be finite and positive")
+    if isinstance(max_lag, (bool, np.bool_)) or not isinstance(max_lag, (int, np.integer)):
+        raise ValueError("max_lag must be an integer")
+    if max_lag < 1 or max_lag >= x.shape[0]-1:
+        raise ValueError("max_lag must satisfy 1 <= max_lag < n-1")
     x=x-x.mean(axis=0,keepdims=True); cov=[]
     for lag in range(max_lag+1):
         a=x[lag:]; b=x[:len(x)-lag] if lag else x
@@ -153,13 +159,39 @@ def edmd_required_embargo(feature_lag):
     return int(feature_lag)
 
 
+def edmd_transition_split(n_transitions, cut, embargo=0):
+    """Return disjoint train, purge, validation transition indices.
+
+    Transition t maps z[t] -> z[t+1]. The purge removes embargo transitions
+    on each side of the chronological boundary. Its required size depends
+    on the temporal support of the feature/label pipeline; this helper does
+    not infer that support.
+    """
+    if not isinstance(n_transitions, (int, np.integer)) or n_transitions < 10:
+        raise ValueError("n_transitions must be an integer >= 10")
+    if not isinstance(cut, (int, np.integer)) or not 1 <= cut < n_transitions:
+        raise ValueError("cut must be an integer inside transition range")
+    if isinstance(embargo, (bool, np.bool_)) or not isinstance(embargo, (int, np.integer)) or embargo < 0:
+        raise ValueError("embargo must be a nonnegative integer")
+    train_end = int(cut) - int(embargo)
+    validation_start = int(cut) + int(embargo)
+    if train_end < 5 or n_transitions - validation_start < 5:
+        raise ValueError("need at least five transitions on each side of the split")
+    train = np.arange(0, train_end, dtype=int)
+    purge = np.arange(train_end, validation_start, dtype=int)
+    validation = np.arange(validation_start, n_transitions, dtype=int)
+    return train, purge, validation
+
+
 def fit_edmd(z,inputs=None,ridge=1e-6,tau_quantile=0.99,embargo=0):
     z=np.asarray(z,dtype=float)
     if z.ndim!=2 or z.shape[1] not in (500,504) or z.shape[0]<30: raise ValueError("z must have shape (n>=30,500 or 504)")
     if not np.all(np.isfinite(z)): raise ValueError("z must be finite")
-    if embargo<0 or not float(embargo).is_integer(): raise ValueError("embargo must be a nonnegative integer")
+    if isinstance(embargo, (bool, np.bool_)) or not isinstance(embargo, (int, np.integer)) or embargo < 0:
+        raise ValueError("embargo must be a nonnegative integer")
     embargo=int(embargo)
     if not np.isfinite(ridge) or ridge<=0: raise ValueError("ridge must be finite and positive (normal equations need lambda>0)")
+    if not np.isfinite(ridge) or ridge<=0: raise ValueError("ridge must be finite and strictly positive")
     # Establish the chronological train/held-out boundary before fitting ANY
     # scale. Robust statistics must not see the held-out transitions.
     # Transitions are indexed t = 0..n-1 mapping psi[t] -> psi[t+1].
@@ -168,8 +200,9 @@ def fit_edmd(z,inputs=None,ridge=1e-6,tau_quantile=0.99,embargo=0):
     # the boundary, implementing a purge gap for feature pipelines with
     # memory longer than one step.
     n=len(z)-1; cut=max(20,int(.7*n))
-    tr_end=cut-embargo; va_start=cut+embargo
-    if tr_end<5 or n-va_start<5: raise ValueError("need at least five transitions on each side of the split")
+    tr_idx, purge_idx, va_idx = edmd_transition_split(n, cut, embargo)
+    tr_end = int(tr_idx[-1]) + 1
+    va_start = int(va_idx[0])
     mu,sd=robust_location_scale(z[:tr_end+1]); x=(z-mu)/sd
     psi=np.vstack([koopman_dictionary(row) for row in x])
     if inputs is None:
@@ -180,14 +213,14 @@ def fit_edmd(z,inputs=None,ridge=1e-6,tau_quantile=0.99,embargo=0):
         if a.shape[0]!=len(z)-1: raise ValueError("inputs must align with z[t] -> z[t+1]")
         if not np.all(np.isfinite(a)): raise ValueError("inputs must be finite")
         am,ass=robust_location_scale(a[:tr_end]); u=(a-am)/ass
-    xtr=np.hstack([psi[:tr_end],u[:tr_end]]); ytr=psi[1:tr_end+1]
+    xtr=np.hstack([psi[tr_idx],u[tr_idx]]); ytr=psi[tr_idx+1]
     coef=np.linalg.solve(xtr.T@xtr+ridge*np.eye(xtr.shape[1]),xtr.T@ytr)
     k=coef[:psi.shape[1],:].T
     b=coef[psi.shape[1]:,:].T if u.shape[1] else np.zeros((psi.shape[1],0))
     # Koopman eigenfunctions are left eigenvectors of the fitted state-to-observable map.
-    vals,vecs=np.linalg.eig(k.T); xv,yv=psi[va_start:-1],psi[va_start+1:]
+    vals,vecs=np.linalg.eig(k.T); xv,yv=psi[va_idx],psi[va_idx+1]
     residuals=[]
-    uval=u[va_start:]
+    uval=u[va_idx]
     for lam,w in zip(vals,vecs.T):
         forced=(uval@(b.T@w)) if u.shape[1] else 0.0
         residuals.append(np.linalg.norm(yv@w-lam*(xv@w)-forced)/(np.linalg.norm(xv@w)+1e-12))
