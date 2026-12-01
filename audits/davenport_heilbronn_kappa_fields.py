@@ -66,6 +66,7 @@ Field subtleties verified:
     resultant_gamma(x^3+9x^2-x-1, y-3*gamma^2) =
     y^3-249y^2+171y-27 identically -- the cubic for kappa_7^2 is
     derived, not fitted. The sextic is its even extension.
+  - EXPLICIT CLOSED FORM (sympy remainder = 0 mod minpoly of t):
   - EXPLICIT CLOSED FORM (integer-only polynomial reduction modulo the minpoly of t):
     with t = 2*cos(2*pi/7) (root of x^3+x^2-2x-1),
         gamma = 1 + 2t - 2t^2 = 1 + 4cos(2pi/7) - 8cos^2(2pi/7)

@@ -186,6 +186,7 @@ while frontier and len(group) < 200000:
             frontier.append(h)
 assert len(group) == 768 and not frontier
 print("\ngroup <S,C,I,ROT,flips> size:", len(group))
+print("\ngroup <S,C,I,ROT,flips> size (capped 200k):", len(group))
 
 # character of ROT on R^64: trace = #fixed points
 def trace(p_):
@@ -318,3 +319,96 @@ print("\nCONCLUSION: the hexagram line-rotation C6 contains the regular")
 print("rep (hence a model of Gal(Q(kappa_7))) with multiplicity")
 print(min(m_triv, m_sign, m_w1, m_w2), "-- non-unique; selection")
 print("requires sector/metric data, not representation theory alone.")
+
+# ================= ORBIT / SECTOR INTERSECTION EXPLORATION =================
+print("\n" + "=" * 60)
+print("ORBIT-TO-SECTOR INTERSECTION ANALYSIS")
+print("=" * 60)
+
+# label each state by trigram names for readability
+def hname(h):
+    return f"{NAME[h[0]]}/{NAME[h[1]]}"
+
+# ROT orbits with sector composition
+seen = [False] * N
+rot_orbits = []
+for i in range(N):
+    if seen[i]:
+        continue
+    orb, cur = [], i
+    while not seen[cur]:
+        seen[cur] = True
+        orb.append(cur)
+        cur = ROT[cur]
+    rot_orbits.append(orb)
+
+print("\nROT orbits (size, sector multiset, contains (K,K)?):")
+for oi, orb in enumerate(rot_orbits):
+    sects = [SECT[sector_of(H[i])] for i in orb]
+    from collections import Counter as Cn
+    sc = Cn(sects)
+    has_kun_kun = any(H[i] == (KUN, KUN) for i in orb)
+    print(f"  orbit {oi}: size={len(orb)} sectors={dict(sc)} "
+          f"KK={'YES' if has_kun_kun else 'no'}")
+    if len(orb) <= 6:
+        print("    states:", [hname(H[i]) for i in orb])
+
+# does any size-6 orbit avoid mixing in a way compatible with
+# eigenvalue assignment? Check orbit of (K,K) under ROT:
+kk_orb = [i for i in range(N) if H[i] == (KUN, KUN)][0]
+cur = kk_orb
+deg = []
+for _ in range(6):
+    deg.append(hname(H[cur]))
+    cur = ROT[cur]
+print("\norbit of (K'un,K'un) under ROT:", deg)
+
+# p-action (Mawangdui relative permutation) lifted to pairs:
+# p acts on trigram POSITIONS; as permutation of trigram values via
+# index map: trigram at upper pos i -> trigram at lower pos p(i)
+# build the induced permutation on T values:
+# value_perm[t] = trigram whose lower-position index equals upper pos
+UPPER_TRIS = UPPER
+LOWER_TRIS = LOWER
+# induced map on trigram values: for trigram x, find its upper index
+# iu, lower index il; the relative perm sends position iu -> il
+val_perm = {}
+for x in TRI.values():
+    iu = UPPER.index(x)
+    il = p[iu]
+    val_perm[x] = LOWER[il]
+# check it's a permutation of the 8 values
+assert sorted(val_perm.values()) == sorted(TRI.values())
+print("\ninduced trigram-value permutation from p:")
+print({NAME[k]: NAME[v] for k, v in val_perm.items()})
+vp = [TRI[NAME[x]] if False else 0 for x in []]  # noop
+# as index permutation on sorted trigram list
+tris_sorted = sorted(TRI.values())
+vp_idx = [tris_sorted.index(val_perm[t]) for t in tris_sorted]
+print("cycle structure:", sorted(len(c) for c in cycles(vp_idx)),
+      cycles(vp_idx))
+
+# action on pairs: apply val_perm to BOTH factors (diagonal)
+Pdiag = perm_of(lambda a, b: (val_perm[a], val_perm[b]))
+print("Pdiag order:", order(Pdiag))
+# orbit of (K,K) under Pdiag
+cur = kk_orb
+orb = []
+seen2 = set()
+while cur not in seen2:
+    seen2.add(cur)
+    orb.append(hname(H[cur]))
+    cur = Pdiag[cur]
+print("(K,K) orbit under Pdiag:", orb)
+
+# combined g = Pdiag o ROT : order?
+G1 = compose(Pdiag, ROT)
+print("\norder(Pdiag*ROT):", order(G1))
+cur = kk_orb
+orb = []
+seen2 = set()
+while cur not in seen2 and len(orb) < 20:
+    seen2.add(cur)
+    orb.append(hname(H[cur]))
+    cur = G1[cur]
+print("(K,K) orbit under Pdiag*ROT:", orb)
