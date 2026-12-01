@@ -15,4 +15,4 @@ def test_vesica_quotient_to_k7_glue_audit():
         check=True,
     )
     assert "ALL T159 QUOTIENT-TO-GLUE CHECKS PASSED" in result.stdout
-    assert "chord pi maps to 0" in result.stdout
+    assert "chord pi maps to glue vector 3st in O_K7 and to 0 in A(L0)" in result.stdout
