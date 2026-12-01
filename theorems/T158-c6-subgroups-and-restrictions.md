@@ -112,13 +112,121 @@ This is a genuine group-theoretic obstruction, not a numerical mismatch. It does
 
 The distinction is important: the **two-dimensional Vesica plane** does occur as a \(C_6\)-submodule inside several \(2I\)-irreducibles (WP2), but the **one-dimensional order-three glue module** with its nontrivial \(C_6\) action cannot itself be extended as an invariant line for the full perfect group \(2I\).
 
-## 5. Epistemic status and next gate
+## 5. WP5 — the exact Molien–Green spectral pairing
+
+Let \(U=\mathbb C^2\) be the defining \(SU(2)\)-representation of \(2I\), and let \(b_{k,\rho}\) be the multiplicity of \(\rho\) in \(\operatorname{Sym}^k U\). Define the cumulative Molien multiplicity
+\[
+B_\rho(m)=\sum_{k=0}^{m}b_{k,\rho}.
+\]
+Its generating function is
+\[
+\sum_{m\geq0}B_\rho(m)t^m
+=\frac{1}{1-t}\,
+\frac1{120}\sum_{g\in2I}
+\frac{\overline{\chi_\rho(g)}}{\det(I-t\,U(g))}.
+\]
+
+### 5.1 Exact leading and linear coefficients
+
+Only the identity has eigenvalue \(1\) in the faithful defining representation \(U\). Its Molien summand is
+\[
+\frac{d_\rho}{120(1-t)^2}.
+\]
+After cumulative summation this becomes \(d_\rho/[120(1-t)^3]\), whose coefficient of \(t^m\) is
+\[
+\frac{d_\rho}{120}\binom{m+2}{2}
+=\frac{d_\rho}{240}m^2+\frac{d_\rho}{80}m+\frac{d_\rho}{120}.
+\]
+Thus, for all nine irreducibles,
+\[
+\boxed{[m^2]B_\rho(m)=\frac{d_\rho}{240}.}
+\]
+This is a theorem from the Molien pole at \(t=1\), not a finite-range conjecture.
+
+The only other double pole comes from the central element \(-I\), whose character is \(\epsilon_\rho d_\rho\), with \(\epsilon_\rho\in\{+1,-1\}\). Its cumulative summand is
+\[
+\frac{\epsilon_\rho d_\rho}{120(1-t)(1+t)^2}.
+\]
+All noncentral elements contribute at most simple poles and hence only bounded periodic terms. Consequently the exact linear coefficient is
+\[
+\boxed{
+\ell_\rho(m)=\frac{d_\rho}{240}
+\left(3+\epsilon_\rho(-1)^m\right).
+}
+\]
+In particular it alternates between \(d_\rho/60\) and \(d_\rho/120\); the order is determined by the central character. This corrects the earlier T144 wording that gave \(0\) and \(d_\rho/120\). The additive constant \(1/2\) in the separate comparison polynomial \(f\) is not explained by this pole calculation.
+
+### 5.2 The central Molien operator and Green operator
+
+Let \(P_\rho\) be the central isotypic projector in the regular representation \(\mathbb C[2I]\). Its rank is \(d_\rho^2\). Define the cumulative Molien operator
+\[
+\mathcal M_m=\sum_\rho B_\rho(m)P_\rho.
+\]
+For the T157 Cayley graph, the Laplacian and its Moore–Penrose inverse are central:
+\[
+L=\sum_\rho\lambda_\rho P_\rho,\qquad
+L^+=\sum_{\rho\ne\mathbf1}\lambda_\rho^{-1}P_\rho.
+\]
+They commute with \(\mathcal M_m\). The canonical trace pairing is therefore
+\[
+\boxed{
+\mathcal T(m)=\operatorname{Tr}(L^+\mathcal M_m)
+=\sum_{\rho\ne\mathbf1}
+\frac{d_\rho^2}{\lambda_\rho}B_\rho(m).
+}
+\]
+This is the Molien–Green transform established here: a linear, central spectral pairing, with no fitted normalization and no identification of Molien degree with graph distance.
+
+The T157 exact spectrum gives
+\[
+\operatorname{Tr}(L^+)=\sum_{\rho\ne\mathbf1}\frac{d_\rho^2}{\lambda_\rho}
+=\frac{3701}{315}.
+\]
+Combining the Molien quadratic coefficients with the regular-representation ranks gives
+\[
+[m^2]\mathcal T(m)
+=\frac1{240}\sum_{\rho\ne\mathbf1}\frac{d_\rho^3}{\lambda_\rho}
+=\boxed{\frac{30223}{151200}}.
+\]
+The corresponding linear coefficients of the transformed quasipolynomial are
+\[
+[m]_{\mathrm{even}}\mathcal T(m)=\frac{21863}{37800},
+\qquad
+[m]_{\mathrm{odd}}\mathcal T(m)=\frac{46943}{75600}.
+\]
+The T032 Molien numerators have degree at most \(30\) and denominator
+\((1-t^{12})(1-t^{20})\). After cumulative summation, the common denominator is
+\((1-t)(1-t^{12})(1-t^{20})\), which divides \((1-t^{60})^3\). Therefore \(\mathcal T(m)\) is an exact degree-two quasipolynomial of period dividing \(60\) after the finite initial range; the audit verifies the third \(60\)-step difference vanishes for \(m\geq178\).
+
+### 5.3 Scope
+
+**PROVED / EXACT_CERTIFICATE**
+- The Molien quadratic coefficient \(d_\rho/240\) for all nine irreducibles.
+- The parity-dependent linear coefficient \(d_\rho(3+\epsilon_\rho(-1)^m)/240\).
+- The central operator formula for \(\mathcal T(m)\).
+- The exact leading coefficient \(30223/151200\) and the two linear coefficients above.
+- The exact \(60\)-step third-difference recurrence.
+
+**NOT CLAIMED**
+- An equality between Molien multiplicities \(B_\rho(m)\) and graph spectral multiplicities \(d_\rho^2\).
+- A map from polynomial degree \(m\) to graph distance.
+- A pointwise identity between the Molien generating functions and the graph Green kernel.
+- A physical Green–Kubo law or an explanation of the additive constant \(1/2\) in \(f\).
+
+Reproduce with:
+\`\`\`bash
+python audits/t158_molien_green_pairing.py
+python -m pytest -q tests/test_t158_molien_green_pairing.py
+\`\`\`
+
+## 6. Epistemic status and next gate
 
 **PROVED / EXACT_CERTIFICATE**
 - There are exactly ten cyclic order-six subgroups of \(2I\).
 - They form one conjugacy class; each normalizer has order twelve and is binary dihedral.
 - The exact restriction table for all nine irreducibles is as displayed.
 - The Vesica rational \(C_6\)-plane occurs in four irreducible \(2I\)-representations, with multiplicity two in the \(6\).
+- The Molien–Green central trace pairing and its exact leading/linear coefficients are proved in WP5.
 - The exact quaternion model verifies that every element of \(2I\) is a commutator; in particular \(2I\) is perfect.
 
 **OBSTRUCTION TO CANONICITY**
@@ -129,7 +237,7 @@ The distinction is important: the **two-dimensional Vesica plane** does occur as
 **STILL OPEN**
 - A marked 600-cell axis/incidence datum that selects one subgroup and a specific representation extension.
 - Any alternative full-\(2I\) lattice action that changes or enlarges the T159 glue data.
-- Any Molien–Green transform.
+- A stronger operator intertwiner between the Molien covariant spaces and graph functions; WP5 establishes only the central trace pairing.
 
 Reproduce with:
 \`\`\`bash
