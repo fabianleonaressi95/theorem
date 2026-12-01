@@ -1,0 +1,108 @@
+# T158 WP1–WP2 — Cyclic \(C_6\) subgroups of \(2I\) and exact restrictions
+
+**Status:** exact finite-group classification and exact character restriction theorem, using the T035 quaternion model, T034 character table, and T157 class convention.
+
+## 1. Classification of \(C_6\leq 2I\)
+
+The binary icosahedral group has order \(120\). In the fixed T034 class convention, its unique order-six conjugacy class has size \(20\). Every element \(r\) of order six generates a cyclic subgroup containing the central element \(-1=r^3\). Each subgroup has exactly two generators of order six, \(r\) and \(r^{-1}\). Hence
+\[
+\#\{C_6\leq 2I\}=\frac{20}{2}=10.
+\]
+
+The exact quaternion audit constructs all 120 elements, enumerates all order-six elements, generates the ten subgroups, and checks that they form one conjugacy orbit. Thus there is one conjugacy class of \(C_6\) subgroups. The normalizer of each has order
+\[
+|N_{2I}(C_6)|=\frac{120}{10}=12.
+\]
+The audit also finds an element \(x\notin C_6\) with
+\[
+x^2=-1=r^3,\qquad xrx^{-1}=r^{-1},
+\]
+so the normalizer is the binary dihedral group
+\[
+\operatorname{Dic}_3
+=\langle r,x\mid r^6=1,\ x^2=r^3,\ xrx^{-1}=r^{-1}\rangle,
+\]
+of order \(12\).
+
+The quotient \(C_6/\{\pm1\}\) has order three. Equivalently, each \(C_6\) is the full inverse image of a cyclic order-three subgroup of \(A_5=2I/\{\pm1\}\).
+
+### Geometric consequence
+
+The unmarked 600-cell does **not** select one \(C_6\) subgroup: its ten candidates form a single conjugacy orbit. A marked threefold axis (or an equivalent marked order-six quaternion generator) selects one. Thus an embedding of the Vesica's oriented \(C_6\) rotation into \(2I\) is canonical only relative to such a marking; without it, the result is defined up to conjugacy.
+
+## 2. Exact restriction of all nine irreducibles
+
+Fix any order-six generator \(r\). Its powers lie in the T034 classes in the order
+\[
+1A,\ 6A,\ 3A,\ (-1),\ 3A,\ 6A.
+\]
+Let \(\chi_k\) denote the one-dimensional character of \(C_6\) with
+\[
+\chi_k(r)=\zeta_6^k,\qquad \zeta_6=e^{\pi i/3},\quad k=0,\ldots,5.
+\]
+For a real-valued \(2I\) character with values
+\[
+(d,c_6,c_3,c_{-1},c_3,c_6)
+\]
+on these powers, Fourier inversion gives
+\[
+\begin{aligned}
+m_0&=(d+2c_6+2c_3+c_{-1})/6,\\
+m_1=m_5&=(d+c_6-c_3-c_{-1})/6,\\
+m_2=m_4&=(d-c_6-c_3+c_{-1})/6,\\
+m_3&=(d-2c_6+2c_3-c_{-1})/6.
+\end{aligned}
+\]
+Applying these formulas to the exact T034 table gives:
+
+| \(2I\) irrep | Dimension | \(\operatorname{Res}_{C_6}\) |
+|---|---:|---|
+| \(1\) | 1 | \(\chi_0\) |
+| \(2\) | 2 | \(\chi_1+\chi_5\) |
+| \(2'\) | 2 | \(\chi_1+\chi_5\) |
+| \(3\) | 3 | \(\chi_0+\chi_2+\chi_4\) |
+| \(3'\) | 3 | \(\chi_0+\chi_2+\chi_4\) |
+| \(4\) | 4 | \(2\chi_0+\chi_2+\chi_4\) |
+| \(4'\) | 4 | \(\chi_1+2\chi_3+\chi_5\) |
+| \(5\) | 5 | \(\chi_0+2\chi_2+2\chi_4\) |
+| \(6\) | 6 | \(2\chi_1+2\chi_3+2\chi_5\) |
+
+Every multiplicity is a nonnegative integer, and the dimensions reconstruct exactly. The audit independently reconstructs all six character values from each restriction.
+
+## 3. Comparison with the Vesica module
+
+The oriented Eisenstein plane is the rational two-dimensional \(C_6\)-module
+\[
+W_{\mathrm{Vesica}}\otimes_{\mathbb Q}\mathbb C
+=\chi_1\oplus\chi_5,
+\]
+with the generator acting by primitive sixth roots \(\zeta_6,\zeta_6^{-1}\). The restriction table shows that this module occurs:
+- once in \(2\);
+- once in \(2'\);
+- once in \(4'\);
+- twice in \(6\).
+
+Thus the representation-theoretic compatibility is real and exact, but it is not unique. Even after selecting a particular \(C_6\leq2I\), the Vesica plane has multiple possible extensions to \(2I\); the two inequivalent spinorial representations \(2\) and \(2'\) already give distinct extensions with the same restricted \(C_6\)-module. The \(6\)-dimensional irrep contains two copies, adding a multiplicity-space choice.
+
+## 4. Epistemic status and next gate
+
+**PROVED / EXACT_CERTIFICATE**
+- There are exactly ten cyclic order-six subgroups of \(2I\).
+- They form one conjugacy class; each normalizer has order twelve and is binary dihedral.
+- The exact restriction table for all nine irreducibles is as displayed.
+- The Vesica rational \(C_6\)-plane occurs in four irreducible \(2I\)-representations, with multiplicity two in the \(6\).
+
+**OBSTRUCTION TO CANONICITY**
+- The unmarked 600-cell does not distinguish one of the ten \(C_6\) subgroups.
+- The Vesica \(C_6\)-module does not determine a unique \(2I\)-irrep extension.
+
+**STILL OPEN**
+- A marked 600-cell axis/incidence datum that selects one subgroup and a specific representation extension.
+- Compatibility of the K7 glue with the selected \(2I\)-action as an integral lattice action.
+- Any Molien–Green transform.
+
+Reproduce with:
+\`\`\`bash
+python audits/t158_c6_2i_restrictions.py
+python -m pytest -q tests/test_t158_c6_2i_restrictions.py
+\`\`\`
