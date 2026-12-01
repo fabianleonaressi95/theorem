@@ -178,7 +178,8 @@ green_vertex_commutator_frobenius_sq = hodge_commutator_frobenius_sq
 assert green_vertex_commutator_frobenius_sq == 5976
 
 print("PASS: Q6 has 64 vertices, 192 edges, 256 nonempty simplices")
-print("PASS: exact Knill connection matrix block formula")\nprint("PASS: parity gauge gives L_conn - L_conn^(-1) = Q D^2 Q")
+print("PASS: exact Knill connection matrix block formula")
+print("PASS: parity gauge gives L_conn - L_conn^(-1) = Q D^2 Q")
 print("PASS: det(L_conn) = +1 by exact Schur complement")
 print("PASS: exact integral inverse; L*Green = Green*L = I")
 print("PASS: Green energy =", green_energy, "= Euler characteristic")
@@ -186,5 +187,6 @@ print("vertex Green spectrum:", vertex_green_spectrum)
 print("unique K'un-axial ROT orbit:", support)
 print("sum of squared kappa_7 conjugates:", sum_lambda_sq)
 print("||[T_full,L_connection]||_F^2 =", commutator_frobenius_sq)
-print("||[T_hex,D^2]||_F^2 =", hodge_commutator_frobenius_sq)\nprint("||[T_hex,Green_vertex]||_F^2 =", green_vertex_commutator_frobenius_sq)
+print("||[T_hex,D^2]||_F^2 =", hodge_commutator_frobenius_sq)
+print("||[T_hex,Green_vertex]||_F^2 =", green_vertex_commutator_frobenius_sq)
 print("PASS: exact integral Green coupling; noncommutation remains.")
