@@ -109,7 +109,7 @@ assert 3 * h_C == sp.Matrix([0, 0, 0, -1])
 assert 3 * h_E == sp.Matrix([1, -1])
 
 # The Eisenstein quotient map f(a+b*omega)=a+b mod 3 has kernel (pi):
-f is surjective, and the two columns of P_EIS map to multiples of 3.
+# f is surjective, and the two columns of P_EIS map to multiples of 3.
 assert sp.Matrix([[1, 1]]) * P_EIS == sp.Matrix([[3, -3]])
 
 # Verify the Galois action on the actual glue representative:
