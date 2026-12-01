@@ -17,7 +17,7 @@ The 600-cell has 120 vertices and its vertex set can be identified with the bina
 
 ## 2. Graph and Poisson problem
 
-Construct the 120-vertex H4 orbit of the first fundamental weight in simple-root coordinates, normalise the vertices in the H4 metric, and join two vertices precisely when their inner product is
+Construct the 120-vertex H4 orbit of the fourth fundamental weight in simple-root coordinates, normalise the vertices in the H4 metric, and join two vertices precisely when their inner product is
 \[
 \cos(\pi/5)=\frac{\varphi}{2}.
 \]
