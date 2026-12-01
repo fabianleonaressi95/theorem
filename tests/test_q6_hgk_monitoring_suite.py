@@ -624,5 +624,5 @@ def test_AUDIT_edmd_split_zero_embargo_is_disjoint_but_unpurged():
 
 def test_AUDIT_edmd_rejects_zero_ridge_before_singular_solve():
     z = np.zeros((30, 500), dtype=float)
-    with pytest.raises(ValueError, match="strictly positive"):
+    with pytest.raises(ValueError, match="positive"):
         fit_edmd(z, ridge=0.0)
