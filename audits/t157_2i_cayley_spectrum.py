@@ -178,6 +178,8 @@ def audit():
     assert total_mult == 120
     assert trace_A == ZERO
     assert trace_A2 == (F(1440),F(0))
+    assert green_trace == (F(3701,315),F(0))
+    assert div(green_trace,(F(120),F(0))) == (F(3701,37800),F(0))
     assert sum(r[1]**2 for r in rows) == 120
     assert all(
         (F(0),F(0)) == (F(0),F(0)) if d == 1 else True
