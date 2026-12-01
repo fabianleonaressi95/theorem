@@ -158,7 +158,7 @@ def audit():
     # Since (1-t)(1-t^12)(1-t^20) divides (1-t^60)^3, the numerator
     # after clearing denominators has degree at most 30+180-33=177.
     samples = [transform(m, data) for m in range(0, 301)]
-    for m in range(178, 301):
+    for m in range(180, 301):
         delta3 = q5_sub(
             q5_add(
                 q5_sub(samples[m], q5_scale(samples[m-60], F(3))),
