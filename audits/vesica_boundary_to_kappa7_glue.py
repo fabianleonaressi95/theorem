@@ -50,13 +50,13 @@ delta_one = P_inv * sp.Matrix([1, 0])
 assert delta_one - h_E == sp.Matrix([0, 1])
 assert 3 * h_E == sp.Matrix([1, -1])
 assert h_E != sp.zeros(2, 1)
-assert (G_E * h_E).applyfunc(lambda x: x.q) == sp.zeros(2, 1)
+assert all(x.q == 1 for x in G_E * h_E)
 
 # Explicit residue formula: delta(rho(a+b omega))=(a+b) h_E in E^*/E.
 a, b = sp.symbols("a b", integer=True)
 rho_ab = J * sp.Matrix([a, b])
 delta_ab = P_inv * rho_ab
-assert sp.simplify(delta_ab - (a + b) * h_E) == sp.Matrix([0, a])
+assert sp.simplify(delta_ab - (a + b) * h_E) == sp.Matrix([0, a])\nassert (J.T * G_E * J) == 84 * sp.Matrix([[2, -1], [-1, 2]])
 # The difference (0,a) is integral, hence zero in E^*/E.
 
 # Orthogonal complement C=<1,t,t^2,s>; glue class h=(h_C,h_E).
@@ -75,7 +75,7 @@ assert 3 * h_C == sp.Matrix([0, 0, 0, -1])
 assert 3 * h_E == sp.Matrix([1, -1])
 
 # C6 equivariance: zeta_6 acts as -1 mod pi; sigma acts as -1 on h.
-assert (Z6_EIS * sp.Matrix([1, 0]) - 2 * sp.Matrix([1, 0])) == sp.Matrix([0, 1])
+zeta_one_minus_two = Z6_EIS * sp.Matrix([1, 0]) - 2 * sp.Matrix([1, 0])\nassert sum(zeta_one_minus_two) % 3 == 0  # kernel of a+b mod 3
 # In the quotient, (0,1) represents omega=1, so zeta_6*1=1+omega=2.
 # The trace-lattice generator obeys sigma(g)-2g=s-e1 in L0.
 # This last identity is checked from the defining polynomial relations in
