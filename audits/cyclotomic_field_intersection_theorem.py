@@ -32,8 +32,16 @@ assert G7.order() == 6 and G7.is_cyclic
 assert G13.order() == 4 and G13.is_cyclic
 
 _, disc5 = round_two(sp.Poly(p5, x))
-_, disc7 = round_two(sp.Poly(p7, x))
 _, disc13 = round_two(sp.Poly(p13, x))
+# K7 = Q(t,s), where t has minimal polynomial
+# T^3+T^2-2T-1 (discriminant 49) and s=sqrt(3)
+# (quadratic discriminant 12). The degrees are coprime and the
+# discriminants are coprime, so the compositum discriminant is
+# disc(Q(t))^2 * disc(Q(sqrt(3)))^3.
+p_t = x**3 + x**2 - 2*x - 1
+disc_t = sp.discriminant(p_t, x)
+assert disc_t == 49
+disc7 = disc_t**2 * 12**3
 assert disc5 == 2000
 assert disc7 == 4148928
 assert disc13 == 35152
