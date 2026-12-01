@@ -111,7 +111,8 @@ def main():
     M = sp.Matrix.hstack(*[
         coords(pair_mul(kappa, b)) for b in basis
     ])
-    sextic = sp.Symbol("x")**6 - 249*sp.Symbol("x")**4 + 171*sp.Symbol("x")**2 - 27
+    lam = sp.Symbol("lambda")
+    sextic = (lam**6 - 249*lam**4 + 171*lam**2 - 27)
     assert sp.expand(M.charpoly().as_expr() - sextic) == 0
     M_beta = B.inv() * M * B
 
