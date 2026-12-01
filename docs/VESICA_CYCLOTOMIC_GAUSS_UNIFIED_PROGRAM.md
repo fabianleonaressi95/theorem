@@ -130,11 +130,25 @@ The vertex block has spectrum 2k-11 with multiplicity binomial(6,k),
 k=0,...,6.  This follows from C C^T = 6I + A(Q6), and is an exact
 integer Green-function statement.
 
-**Important distinction:** L_conn is Knill's connection Laplacian,
-not the Hodge Laplacian and not a positive-definite metric.  It acts
-on the same 256-dimensional simplex-indexed space, but is a different
-canonical operator.  Its unimodularity does not by itself provide an
-integral Eisenstein embedding or a Hodge-compatible metric.
+**Exact connection to Hodge theory:** Q6 is bipartite.  Let P be the
+diagonal vertex-parity matrix, P(v,v)=(-1)^(Hamming weight(v)), and
+let Q=diag(P,I_192).  Then B=P C is a signed oriented incidence
+matrix, and D=[[0,B],[B^T,0]] is the corresponding discrete Dirac
+operator.  Direct block algebra gives
+
+    Q (L_conn - L_conn^(-1)) Q = D^2.
+
+Thus Knill's connection operator and the cubical Hodge Laplacian are
+not unrelated alternatives: their difference-resolvent combination
+is exactly gauge-equivalent to the Hodge Laplacian on this bipartite
+complex.  This is the parity-gauged form of the 1-dimensional
+connection/Dirac identity.
+
+**Important distinction:** L_conn itself is not the Hodge
+Laplacian and is not a positive-definite metric.  It acts on the same
+256-dimensional simplex-indexed space, but is a different canonical
+operator.  Its unimodularity does not by itself provide an integral
+Eisenstein embedding or make T_hex commute with the Hodge operator.
 
 For T_full, extend T_hex to the 256-dimensional simplex space by
 putting its six conjugate eigenvalues on the privileged axial vertices
@@ -147,10 +161,13 @@ commutator is
     ||[T_full,L_conn]||_F^2 = 2 * 6 * 498 = 5976.
 
 The vertex Green block is Delta_0 - 11 I, so its commutator with
-T_hex has the same squared Frobenius norm 5976.  Thus the connection
-Laplacian supplies an exact integral Green coupling and Euler-energy
-identity, but it does **not** remove the Hodge-compatibility
-obstruction: the kappa operator does not commute with it.
+T_hex has the same squared Frobenius norm 5976.  The parity-gauged
+identity above also gives ||[T_hex,D^2]||_F^2=5976, because T_hex
+is diagonal (hence commutes with P) and its six-state support is an
+independent set in Q6.  Thus the connection Laplacian supplies an
+exact integral Green coupling and an exact bridge to Hodge theory,
+but it does **not** remove the Hodge-compatibility obstruction:
+the kappa operator does not commute with D^2.
 
 Audit: audits/knill_connection_laplacian_q6.py.
 
