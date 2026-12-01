@@ -122,15 +122,16 @@ support = axial[0]
 
 # Exact gauge relation to the Hodge Laplacian on this bipartite graph.
 # The parity sign of a hexagram is (-1)^(number of 1-lines).
-P = sp.diag(*[
-    (-1) ** (a.bit_count() + b.bit_count()) for a, b in H
-])
+P = sp.SparseMatrix(N, N, {
+    (i, i): (-1) ** (a.bit_count() + b.bit_count())
+    for i, (a, b) in enumerate(H)
+})
 B_signed = P * C
 assert all(sum(abs(B_signed[v, e]) for v in range(N)) == 2 for e in range(E))
 assert all(sum(B_signed[v, e] for v in range(N)) == 0 for e in range(E))
 Q = sp.SparseMatrix.vstack(
-    sp.SparseMatrix.hstack(P, sp.SparseMatrix.zeros(N, E)),
-    sp.SparseMatrix.hstack(sp.SparseMatrix.zeros(E, N), I1),
+    sp.SparseMatrix.hstack(P, sp.SparseMatrix(N, E, {})),
+    sp.SparseMatrix.hstack(sp.SparseMatrix(E, N, {}), I1),
 )
 L_minus_Green = L - Green
 Hodge_D2 = sp.SparseMatrix.vstack(
@@ -139,7 +140,10 @@ Hodge_D2 = sp.SparseMatrix.vstack(
 )
 assert Q * L_minus_Green * Q == Hodge_D2
 # Equivalently, L_conn - L_conn^{-1} is gauge-equivalent to D^2.
-assert L_minus_Green == sp.SparseMatrix.diag(C * C.T, C.T * C)
+assert L_minus_Green == sp.SparseMatrix.vstack(
+    sp.SparseMatrix.hstack(C * C.T, sp.SparseMatrix(N, E, {})),
+    sp.SparseMatrix.hstack(sp.SparseMatrix(E, N, {}), C.T * C),
+)
 
 # Newton's identities for S(x)=x^6-249x^4+171x^2-27 give
 # sum_j lambda_j^2 = 498 for the six kappa_7 conjugates.
