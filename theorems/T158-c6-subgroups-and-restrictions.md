@@ -119,11 +119,12 @@ The distinction is important: the **two-dimensional Vesica plane** does occur as
 - They form one conjugacy class; each normalizer has order twelve and is binary dihedral.
 - The exact restriction table for all nine irreducibles is as displayed.
 - The Vesica rational \(C_6\)-plane occurs in four irreducible \(2I\)-representations, with multiplicity two in the \(6\).
+- The exact quaternion model verifies that every element of \(2I\) is a commutator; in particular \(2I\) is perfect.
 
 **OBSTRUCTION TO CANONICITY**
 - The unmarked 600-cell does not distinguish one of the ten \(C_6\) subgroups.
 - The Vesica \(C_6\)-module does not determine a unique \(2I\)-irrep extension.
-- The T159 glue line admits no nontrivial extension of its (C_6) action to all of (2I).
+- The T159 glue line admits no nontrivial extension of its \(C_6\) action to all of \(2I\).
 
 **STILL OPEN**
 - A marked 600-cell axis/incidence datum that selects one subgroup and a specific representation extension.
