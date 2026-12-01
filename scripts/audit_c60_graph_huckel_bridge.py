@@ -31,7 +31,9 @@ def audit_bridge():
         if abs(r["huckel_gap_over_t"]-ref["huckel_gap_over_t"])>1e-10: raise AssertionError("labelled representatives disagree in Huckel gap")
         if abs(r["site_population_anisotropy"]-ref["site_population_anisotropy"])>1e-10: raise AssertionError("labelled representatives disagree in pi anisotropy")
         for a in alphas:
-            if not r["dual_spectral_distances"][str(a)]["same_spectrum"]: raise AssertionError("labelled representatives disagree in dual spectrum")
+            if r["dual_spectral_distances"][str(a)]["same_spectrum"]: raise AssertionError("pristine and SW dual spectra unexpectedly coincide")
+            if abs(r["dual_spectral_distances"][str(a)]["l2_distance"]-ref["dual_spectral_distances"][str(a)]["l2_distance"])>1e-9:
+                raise AssertionError("labelled SW representatives have inconsistent spectral distances")
     gap1=ref["huckel_gap_over_t"]
     return {"status":"computed_paired_graph_and_huckel_comparison","scope":"pristine C60 versus one unlabelled pyracylene Stone-Wales postgraph class; 30 labelled flips are symmetry-equivalent representatives",
       "pristine":{"huckel_gap_over_t":h0_gap,"site_population_anisotropy":h0_aniso,"site_population_std":h0["site_population_covariance"]["population_std"],"dual_spectra":s0},
