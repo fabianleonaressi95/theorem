@@ -149,9 +149,10 @@ The zero eigenspace is the constant vertex mode tensored with \(\mathbb C^8\); i
 The construction is finite and algebraic. It does **not** yet prove:
 
 - that the chosen \(\mathbb H^{16}\) block structure is canonical or selected by the full \(Q_6\) symmetry;
-- that any \(J_a\) commutes with the scalar Laplacian or with \(D_6\);
-- an intertwiner between the quaternionic module and the six-dimensional Clifford module;
-- a gauge-covariant Dirac operator with a nontrivial connection;
+- that the original vertex-mixing \(J_a\) commute with the scalar graph Laplacian;
+- a graph-factor quaternionic triple commuting with \(D_6\); Section 9 proves an exact obstruction;
+- an intertwiner identifying the original vertex-mixing quaternionic action with the separate internal-fibre action introduced in Section 9;
+- a nontrivial gauge-covariant Dirac operator, holonomy, curvature, or torsion;
 - a cut-and-project map \(Q_6\to\mathbb R^{3,1}\), a Lorentzian signature, or a vierbein;
 - convergence under graph refinement to a continuum Dirac operator;
 - a physical spinor, gauge, gravitational, or RGS–PRISM model.
@@ -160,9 +161,9 @@ The formal decomposition \(\mathbb C^8\cong\mathbb C^4\otimes\mathbb C^2\) is on
 
 ## 7. Next mathematical gates
 
-1. Compute the full commutant of the chosen quaternionic action and of the cubical Laplacian.
-2. Determine whether a connection-valued edge operator can make a specified quaternionic subalgebra covariantly constant.
-3. Construct and test an explicit intertwiner, or prove an obstruction, between the quaternionic and Clifford actions.
+1. Construct a nontrivial edge connection on the internal quaternionic fibre and compute its holonomy.
+2. Test covariant constancy of the quaternionic generators and classify the allowed connection subgroup.
+3. Determine whether the original vertex-mixing module can be related to the internal-fibre module by a map preserving additional graph data; no such map is currently claimed.
 4. Define a refinement family and prove a resolvent/strong-resolvent or other suitable convergence theorem.
 5. Only after these steps, investigate a 3+1 cut-and-project construction and its Lorentzian spin geometry.
 
