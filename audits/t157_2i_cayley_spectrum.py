@@ -19,7 +19,7 @@ import json
 ZERO = (F(0), F(0))
 ONE = (F(1), F(0))
 SQRT5 = (F(0), F(1))
-PHI = (F(1, 2), F(1, 2))
+PHI = (F(1, 2), F(1, 2))\nNEIGHBOUR_SCALAR = (F(1, 4), F(1, 4))
 
 def add(x, y):
     return (x[0] + y[0], x[1] + y[1])
@@ -82,7 +82,7 @@ def build_2i():
         for signs in product((1,-1), repeat=3):
             v = list(values)
             for i,s in zip(nz, signs):
-                v[i] = scale(v[i], s)
+                v[i] = scale(v[i], F(s,2))
             elements.add(tuple(v))
     return sorted(elements)
 
@@ -106,7 +106,7 @@ def audit():
     assert all(qprod(g,qconj(g)) == identity for g in group)
 
     # The nearest-neighbour shell of the identity is exactly class 10A.
-    S = [g for g in group if g[0] == PHI]
+    S = [g for g in group if g[0] == NEIGHBOUR_SCALAR]
     assert len(S) == 12
     assert all(qconj(s) in S for s in S), "generator class must be inverse closed"
 
@@ -189,7 +189,7 @@ def audit():
         "arithmetic": "exact Q(sqrt(5))",
         "group_order": len(group),
         "nearest_neighbour_conjugacy_class": "10A",
-        "nearest_neighbour_scalar_part": fmt(PHI),
+        "nearest_neighbour_scalar_part": fmt(NEIGHBOUR_SCALAR),
         "class_size_degree": len(S),
         "vertex_count": 120,
         "edge_count": edge_count,
