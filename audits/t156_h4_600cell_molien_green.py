@@ -33,8 +33,8 @@ def metric_key(v, digits=10):
 
 
 def h4_vertex_orbit():
-    """Orbit of fundamental weight omega_1; expected 120 vertices."""
-    omega = np.linalg.solve(G, np.array([1.0, 0.0, 0.0, 0.0]))
+    """Orbit of fundamental weight omega_4; expected 120 vertices."""
+    omega = np.linalg.solve(G, np.array([0.0, 0.0, 0.0, 1.0]))
     norm2 = float(omega @ G @ omega)
     omega = omega / math.sqrt(norm2)
     vertices = {metric_key(omega): omega}
