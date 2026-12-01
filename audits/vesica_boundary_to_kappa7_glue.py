@@ -59,6 +59,32 @@ delta_ab = P_inv * rho_ab
 assert sp.simplify(delta_ab - (a + b) * h_E) == sp.Matrix([0, a])\nassert (J.T * G_E * J) == 42 * sp.Matrix([[2, -1], [-1, 2]])
 # The difference (0,a) is integral, hence zero in E^*/E.
 
+# Reconstruct the full trace Gram matrix and the L0 basis from the
+# integral power basis (1,t,t^2,s,st,st^2).
+G = sp.Matrix([
+    [6, -2, 10, 0, 0, 0],
+    [-2, 10, -8, 0, 0, 0],
+    [10, -8, 26, 0, 0, 0],
+    [0, 0, 0, 18, -6, 30],
+    [0, 0, 0, -6, 30, -24],
+    [0, 0, 0, 30, -24, 78],
+])
+Q_L0 = sp.Matrix.hstack(
+    sp.eye(6)[:, 0], sp.eye(6)[:, 1], sp.eye(6)[:, 2], sp.eye(6)[:, 3],
+    sp.Matrix([0, 0, 0, -1, 2, 1]),
+    sp.Matrix([0, 0, 0, -2, -1, 1]),
+)
+G_L0 = Q_L0.T * G * Q_L0
+G_C = G_L0[:4, :4]
+assert G_L0[:4, 4:] == sp.zeros(4, 2)
+assert G_L0[4:, :4] == sp.zeros(2, 4)
+assert G_L0[4:, 4:] == G_E
+assert G_C.det() == 7056
+assert G_E.det() == 5292
+assert G.det() == 4148928
+assert (G_L0.det() // 9) == G.det()
+assert Q_L0.det() == 3 or Q_L0.det() == -3
+
 # Orthogonal complement C=<1,t,t^2,s>; glue class h=(h_C,h_E).
 # In the ordered L0 basis (1,t,t^2,s,e1,e2), h_C=-s/3.
 h_C = sp.Matrix([0, 0, 0, sp.Rational(-1, 3)])
