@@ -1,132 +1,106 @@
 # T158 — Exact Molien-to-Green spectral transform for the 600-cell
 
 **Classification:** exact finite-group asymptotic theorem plus exact finite-dimensional spectral identity.  
-**Dependencies:** T034 (character table of (2I)); T144 (cumulative Molien counting); T157 (exact 600-cell Laplacian spectrum and Green trace).
+**Dependencies:** T034 (character table of 2I); T144 (cumulative Molien counting); T157 (exact 600-cell Laplacian spectrum and Green trace).
 
 ## 1. Statement
 
-Let (G=2I), (|G|=120), and let (widehat G) be its nine irreducible complex representations. Write (d_ho=dimho). Let (B_ho(m)) be the cumulative multiplicity of (ho) in the symmetric powers of the defining two-dimensional representation:
-[
-B_ho(m)=sum_{k=0}^{m}dimoperatorname{Hom}_{G}
-igl(ho,operatorname{Sym}^{k}mathbb C^2igr).
-]
+Let G = 2I, |G| = 120, and let ρ range over its nine irreducible complex representations. Write d_ρ = dim ρ. Let
+
+B_ρ(m) = Σ_{k=0}^m dim Hom_G(ρ, Sym^k(C²))
+
+be the cumulative multiplicity of ρ in the symmetric powers of the defining two-dimensional representation.
 
 The leading quadratic coefficient is
-[
-oxed{a_ho=[m^2]B_ho(m)=rac{d_ho}{2|G|}
-=rac{d_ho}{240}.}
-	ag{1}
-]
-Unlike the all-nine-irrep quasipolynomial statement in T144, (1) is an asymptotic coefficient theorem and does not require the periodic constants or linear terms to be identified.
 
-For each nontrivial irreducible sector, let (lambda_ho) be the corresponding T157 Laplacian eigenvalue. Define the spectral transfer weight
-[
-oxed{T_ho=rac{2|G|,d_ho}{lambda_ho}
-=rac{240d_ho}{lambda_ho}.}
-	ag{2}
-]
+    a_ρ = [m²] B_ρ(m) = d_ρ/(2|G|) = d_ρ/240.                 (1)
+
+This is an asymptotic coefficient theorem. It does not require the periodic constants or linear terms of the quasipolynomials to be identified.
+
+For each nontrivial irreducible sector, let λ_ρ be the corresponding T157 Laplacian eigenvalue. Define
+
+    T_ρ = 2|G| d_ρ / λ_ρ = 240 d_ρ / λ_ρ.                    (2)
+
 Then
-[
-oxed{
-operatorname{tr}L^+
-=sum_{ho
-emathbf1}a_ho T_ho
-=sum_{ho
-emathbf1}rac{d_ho^2}{lambda_ho}
-=rac{3701}{315}.
-}
-	ag{3}
-]
-The trivial representation is omitted because (lambda_{mathbf1}=0) and (L^+) is the inverse only on the orthogonal complement of the constants.
+
+    tr(L⁺) = Σ_{ρ ≠ 1} a_ρ T_ρ
+           = Σ_{ρ ≠ 1} d_ρ²/λ_ρ
+           = 3701/315.                                      (3)
+
+The trivial representation is omitted because λ_1 = 0 and L⁺ is the inverse only on the orthogonal complement of the constants.
 
 Equation (3) is the precise T158 Molien-to-Green transform: a linear functional on the vector of Molien quadratic coefficients, with weights determined by the exact T157 spectrum.
 
-## 2. Why the coefficient (d_ho/240) is exact
+## 2. Why the coefficient d_ρ/240 is exact
 
-The multiplicity in degree (k) is given by the character projector:
-[
-b_{k,ho}
-=rac1{120}sum_{gin G}
-overline{chi_ho(g)},
-chi_{operatorname{Sym}^kmathbb C^2}(g).
-	ag{4}
-]
-For (g=1), the symmetric-power character is (k+1), so the identity contribution is
-[
-rac{d_ho}{120}(k+1).
-]
-For (g
-e1), the eigenvalues of (g) on (mathbb C^2) are (z,z^{-1}), and
-[
-chi_{operatorname{Sym}^k}(g)
-=z^k+z^{k-1}z^{-1}+cdots+z^{-k}
-=rac{z^{k+1}-z^{-(k+1)}}{z-z^{-1}}
-]
-when (z
-e z^{-1}). For noncentral (g), this is bounded as (k) varies. For (g=-1), it is ((-1)^k(k+1)); its cumulative sum is (O(m)). Thus every nonidentity class contributes at most (O(m)) to the cumulative count. Summing the identity term gives
-[
-B_ho(m)
-=rac{d_ho}{120}sum_{k=0}^{m}(k+1)+O(m)
-=rac{d_ho}{240}m^2+O(m).
-]
-This proves (1) for every irreducible (ho). It does not prove a specific linear coefficient or periodic constant.
+The degree-k multiplicity is given by the character projector:
+
+    b_{k,ρ} = (1/120) Σ_{g∈G} conjugate(χ_ρ(g)) χ_{Sym^k(C²)}(g).   (4)
+
+For g = 1, the symmetric-power character is k+1, so the identity contribution is d_ρ(k+1)/120.
+
+For g ≠ 1, the eigenvalues of g on C² are z,z⁻¹. For noncentral g, z ≠ z⁻¹ and
+
+    χ_{Sym^k}(g) = (z^(k+1) - z^(-(k+1))) / (z-z⁻¹)
+
+is bounded as k varies, because |z|=1 and the denominator is nonzero. For g = -1, the character is (-1)^k(k+1); its cumulative sum is O(m). Thus every nonidentity element contributes at most O(m) to the cumulative count.
+
+Summing the identity term gives
+
+    B_ρ(m) = (d_ρ/120) Σ_{k=0}^m (k+1) + O(m)
+           = (d_ρ/240)m² + O(m).
+
+This proves (1) for every irreducible ρ. It does not prove a specific linear coefficient or periodic constant.
 
 ## 3. Exact transform table
 
-The table below uses the exact T157 Laplacian eigenvalues. The transfer weight is (240d_ho/lambda_ho), and the Green contribution is (a_ho T_ho=d_ho^2/lambda_ho).
+The transfer weight is T_ρ = 240d_ρ/λ_ρ, and the Green contribution is a_ρ T_ρ = d_ρ²/λ_ρ.
 
-| (ho) | (d_ho) | (a_ho=d_ho/240) | (lambda_ho) | (T_ho) | (a_ho T_ho) |
+| ρ | d_ρ | a_ρ = d_ρ/240 | λ_ρ | T_ρ | a_ρ T_ρ |
 |---|---:|---:|---:|---:|---:|
-| (mathbf1) | 1 | (1/240) | (0) | — | omitted |
-| (mathbf2) | 2 | (1/120) | (9-3sqrt5) | (120+40sqrt5) | (10+ rac{10}{3}sqrt5) |
-| (mathbf2') | 2 | (1/120) | (9+3sqrt5) | (120-40sqrt5) | (10- rac{10}{3}sqrt5) |
-| (mathbf3) | 3 | (1/80) | (10-2sqrt5) | (90+18sqrt5) | (rac{45}{2}+rac{9}{2}sqrt5) |
-| (mathbf3') | 3 | (1/80) | (10+2sqrt5) | (90-18sqrt5) | (rac{45}{2}-rac{9}{2}sqrt5) |
-| (mathbf4) | 4 | (1/60) | (15) | (64) | (16/15) |
-| (mathbf4') | 4 | (1/60) | (9) | (320/3) | (16/9) |
-| (mathbf5) | 5 | (1/48) | (12) | (100) | (25/12) |
-| (mathbf6) | 6 | (1/40) | (14) | (720/7) | (18/7) |
+| 1 | 1 | 1/240 | 0 | — | omitted |
+| 2 | 2 | 1/120 | 9−3√5 | 120+40√5 | 1+√5/3 |
+| 2' | 2 | 1/120 | 9+3√5 | 120−40√5 | 1−√5/3 |
+| 3 | 3 | 1/80 | 10−2√5 | 90+18√5 | 9/8+9√5/40 |
+| 3' | 3 | 1/80 | 10+2√5 | 90−18√5 | 9/8−9√5/40 |
+| 4 | 4 | 1/60 | 15 | 64 | 16/15 |
+| 4' | 4 | 1/60 | 9 | 320/3 | 16/9 |
+| 5 | 5 | 1/48 | 12 | 100 | 25/12 |
+| 6 | 6 | 1/40 | 14 | 720/7 | 18/7 |
 
-Pairing Galois-conjugate sectors cancels the (sqrt5) terms. The exact sum is
-[
-egin{aligned}
-operatorname{tr}L^+
-&=20+45+rac{16}{15}+rac{16}{9}
-+rac{25}{12}+rac{18}{7}\
-&=oxed{rac{3701}{315}}.
-end{aligned}
-]
+Pairing Galois-conjugate sectors cancels the √5 terms. The exact sum is
+
+    tr(L⁺) = 2 + 9/4 + 16/15 + 16/9 + 25/12 + 18/7
+           = 3701/315.
+
 Vertex transitivity gives the diagonal:
-[
-(L^+)_{v,v}=rac1{120}operatorname{tr}L^+
-=oxed{rac{3701}{37800}}.
-]
+
+    (L⁺)_(v,v) = tr(L⁺)/120 = 3701/37800.
 
 ## 4. Interpretation and limits
 
 What is established:
 
-1. The (m^2) coefficient of every cumulative (2I)-covariant multiplicity is exactly (d_ho/240).
-2. The T157 Laplacian eigenvalue in the same irreducible sector supplies the exact transfer weight (240d_ho/lambda_ho).
-3. Their product is exactly the regular-representation Green contribution (d_ho^2/lambda_ho).
+1. The m² coefficient of every cumulative 2I-covariant multiplicity is exactly d_ρ/240.
+2. The T157 Laplacian eigenvalue in the same irreducible sector supplies the exact transfer weight 240d_ρ/λ_ρ.
+3. Their product is exactly the regular-representation Green contribution d_ρ²/λ_ρ.
 4. Summing the nontrivial sectors recovers the exact T157 Green trace.
 
 What is **not** established:
 
-- The full quasipolynomial (B_ho(m)) is not a Green function.
+- The full quasipolynomial B_ρ(m) is not a Green function.
 - The periodic and constant terms of the Molien quasipolynomials are not reconstructed by this transform.
-- The transform is a finite-dimensional representation-indexed spectral functional, not yet a geometric map from degree (m) to graph position or distance.
+- The transform is a finite-dimensional representation-indexed spectral functional, not yet a geometric map from degree m to graph position or distance.
 - No continuum limit, dynamical law, or physical interpretation is asserted.
 
-In particular, the constant (1/2) in the comparison polynomial (f(m)) is not derived by T158.
+In particular, the constant 1/2 in the comparison polynomial f(m) is not derived by T158.
 
 ## 5. Reproducibility
 
 Run:
-```bash
-python audits/t158_molien_green_transform.py
-```
 
-The standard-library audit uses exact (mathbb Q(sqrt5)) arithmetic and checks all nine dimensions, all nonzero Laplacian eigenvalues, every transfer weight, equality of the transformed and direct Green sums, and the exact diagonal value.
+    python audits/t158_molien_green_transform.py
 
-**Acceptance criterion:** the script must return `status: PASS`, `green_trace_from_molien_coefficients: 3701/315`, and `green_diagonal: 3701/37800`.
+The standard-library audit uses exact Q(√5) arithmetic and checks all nine dimensions, all nonzero Laplacian eigenvalues, every transfer weight, equality of the transformed and direct Green sums, and the exact diagonal value.
+
+**Acceptance criterion:** the script must return status PASS, green_trace_from_molien_coefficients = 3701/315, and green_diagonal = 3701/37800.
