@@ -93,9 +93,8 @@ def causal_green_kubo(history,dt,max_lag):
     if x.ndim!=2 or x.shape[1]!=6: raise ValueError("history must have shape (n,6)")
     if x.shape[0] < 3: raise ValueError("history must contain at least three samples")
     if not np.all(np.isfinite(x)): raise ValueError("history must be finite")
-    if not np.isfinite(dt) or dt<=0 or not np.isfinite(max_lag) or not float(max_lag).is_integer() or max_lag<1: raise ValueError("dt and max_lag must be positive and finite; max_lag must be an integer")
-    max_lag=int(max_lag)
-    if not np.isfinite(dt) or dt<=0: raise ValueError("dt must be finite and positive")
+    if not np.isfinite(dt) or dt <= 0:
+        raise ValueError("dt must be finite and positive")
     if isinstance(max_lag, (bool, np.bool_)) or not isinstance(max_lag, (int, np.integer)):
         raise ValueError("max_lag must be an integer")
     if max_lag < 1 or max_lag >= x.shape[0]-1:
@@ -154,7 +153,7 @@ def edmd_required_embargo(feature_lag):
     windows.  The purge must exceed the feature memory on BOTH sides of
     the split, so the required embargo equals the feature lag itself.
     """
-    if not float(feature_lag).is_integer() or feature_lag < 0:
+    if isinstance(feature_lag, (bool, np.bool_)) or not isinstance(feature_lag, (int, np.integer)) or feature_lag < 0:
         raise ValueError("feature_lag must be a nonnegative integer")
     return int(feature_lag)
 
@@ -190,8 +189,8 @@ def fit_edmd(z,inputs=None,ridge=1e-6,tau_quantile=0.99,embargo=0):
     if isinstance(embargo, (bool, np.bool_)) or not isinstance(embargo, (int, np.integer)) or embargo < 0:
         raise ValueError("embargo must be a nonnegative integer")
     embargo=int(embargo)
-    if not np.isfinite(ridge) or ridge<=0: raise ValueError("ridge must be finite and positive (normal equations need lambda>0)")
-    if not np.isfinite(ridge) or ridge<=0: raise ValueError("ridge must be finite and strictly positive")
+    if not np.isfinite(ridge) or ridge <= 0:
+        raise ValueError("ridge must be finite and positive (normal equations need lambda>0)")
     # Establish the chronological train/held-out boundary before fitting ANY
     # scale. Robust statistics must not see the held-out transitions.
     # Transitions are indexed t = 0..n-1 mapping psi[t] -> psi[t+1].
