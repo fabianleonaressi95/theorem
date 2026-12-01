@@ -69,3 +69,50 @@ Run:
 python audits/kappa7_eisenstein_trace_lattice.py
 ```
 The audit uses exact SymPy integer/rational matrix arithmetic and asserts the action, metric, saturated kernel, Gram determinants, and index-three gluing. It contains no floating-point tests.
+
+
+## Formal discriminant-form gluing (order three)
+
+Write C = <1,t,t²,s> and E = <e₁,e₂>, so L₀ = C ⊥ E is the orthogonal direct sum inside O_K7. Let c₄=s denote the fourth basis vector of C. The missing integral generator is
+
+    g = st.
+
+The defining vectors satisfy the exact relation
+
+    3g = e₁ − e₂ − c₄,
+
+because e₁ − e₂ = s + 3st. Therefore
+
+    O_K7 = L₀ + Z g,       [O_K7 : L₀] = 3.
+
+In the rational coordinates of the orthogonal-sum basis (1,t,t²,s,e₁,e₂),
+
+    g = (0, 0, 0, −1/3, 1/3, −1/3).
+
+Thus g is not in L₀, while 3g is in L₀. Its class [g] in the discriminant group A(L₀)=L₀*/L₀ has exact order three.
+
+The pairings with the orthogonal-sum basis are
+
+    (g,1)=(g,t)=(g,t²)=(g,s)=0,
+    (g,e₁)=42,   (g,e₂)=−42,
+    (g,g)=30.
+
+They are all integral, so g belongs to L₀*. Since L₀ is even and (g,g)=30 is even, [g] is isotropic for the discriminant quadratic form q₀([x])=(x,x) mod 2Z.
+
+More explicitly, under A(L₀)=A(C)⊕A(E), the glue class is
+
+    h = ( [−s/3], [(e₁−e₂)/3] ).
+
+Both components have order three. Their norms are respectively 2 and 28, so q₀(h)=2+28=30=0 mod 2Z. The overlattice is exactly the isotropic overlattice associated with H=<h>≅Z/3Z:
+
+    O_K7 = { x in L₀* : [x] in H }.
+
+Its discriminant is consequently
+
+    disc(O_K7) = disc(L₀) / |H|²
+               = (7056 · 5292) / 9
+               = 4,148,928.
+
+This is the full gluing datum, not merely an index calculation. It identifies the order-three subgroup of the discriminant form and its explicit generator. The gluing couples the rank-four complement and the Eisenstein plane; it is not a direct product decomposition of their discriminant groups.
+
+The audit now checks the glue vector, its rational coordinates, exact order, dual-lattice pairings, evenness/isotropy, and discriminant formula using exact integer/rational arithmetic.
