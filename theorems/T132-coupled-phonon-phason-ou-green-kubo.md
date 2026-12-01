@@ -85,3 +85,48 @@ The benchmark uses synthetic \(K\) and \(S_a\) matrices. It does not contain Q6-
 - **[O]** Derive \(K\) and all \(S_a\) from a common strain-dependent Q6/material Hamiltonian; specify physical masses and geometry; derive phason kinetics and anharmonic relaxation rather than inserting a bath by convenience; derive the microscopic momentum flux; test finite-size and long-time convergence; only then interpret an integrated response as a material transport coefficient.
 
 No isotropic average over the six Q6 directions is introduced. A future Q6 realization must retain the six-axis anisotropy and report the full response tensor before any symmetry reduction.
+
+
+
+## 7. Full Q6-space extension and non-arbitrary stress derivatives
+
+The two-coordinate model above is an algebra benchmark. To connect it to the full 64-state Q6 substrate without choosing two Walsh modes by hand, let \(Q\in\mathbb R^{64}\) and use the exact product-Walsh basis from T100/T131. Its graph-only uncoupled stiffness is
+\[
+K_0=mI+\kappa_-L_-+\kappa_+L_+,
+\]
+with \(m>0\), \(\kappa_\pm\ge0\). A coupled extension is
+\[
+K(\varepsilon)=K_0+V_{\rm int}(\varepsilon),\qquad K(0)=K(0)^T\succ0.
+\]
+The matrix \(V_{\rm int}\) must be obtained from a declared interaction energy or independent calibration; it is not fixed by the graph factorization. The lower-only, upper-only and mixed Walsh subspaces have dimensions 7, 7 and 49 (plus the constant mode). They are not, without a separate material map, phonon, phason and interaction sectors.
+
+For a single strain-dependent quadratic energy
+\[
+H_\varepsilon(Q)=\frac12Q^TK(\varepsilon)Q,
+\]
+define each conjugate observable by differentiation, not by an independently selected stress matrix:
+\[
+S_a=-\left.\frac{\partial K}{\partial\varepsilon_a}\right|_{\varepsilon=0},
+\qquad
+\Pi_a=\frac12\left(Q^TS_aQ-\operatorname{tr}(S_a\Sigma)\right).
+\]
+For the reversible OU process \(dQ=-\mu KQ\,dt+\sqrt{2\mu k_BT}\,dW_t\), the invariant covariance is \(\Sigma=k_BT K^{-1}\). With \(E(t)=e^{-\mu Kt}\Sigma\), the exact correlation and integrated response are
+\[
+C_{ab}(t)=\frac12\operatorname{tr}[S_aE(t)S_bE(t)^T],
+\qquad
+L_{ab}=\frac1{k_BT}\int_0^\infty C_{ab}(t)\,dt.
+\]
+The integral converges for finite-dimensional \(K\succ0\), \(\mu>0\). In an eigenbasis \(K=U\operatorname{diag}(\lambda_i)U^T\), it can be evaluated without time discretization:
+\[
+L_{ab}=\frac{k_BT}{2\mu}\sum_{i,j=1}^{64}
+\frac{(U^TS_aU)_{ij}(U^TS_bU)_{ji}}
+{\lambda_i\lambda_j(\lambda_i+\lambda_j)}.
+\]
+This formula is the exact 64-dimensional Gaussian benchmark. The nine ordered sector-pair blocks of the three declared channels still sum bilinearly to the total-stress response, but the channel definitions must all come from the same \(K(\varepsilon)\). A nonzero off-diagonal entry is not guaranteed merely by writing \(V_{\rm int}\ne0\); it must be calculated, and symmetry may force selected entries to vanish.
+
+The graph-only limit \(V_{\rm int}=0\) is the null/control model. In that limit the Walsh basis diagonalizes \(K_0\), so all two-point correlations between distinct Walsh coordinates vanish. Comparing the coupled calculation with this control isolates effects of the specified interaction. This does not by itself establish material phonon–phason coupling: that interpretation still requires the microscopic displacement/internal-variable map and calibrated constitutive energy required by T131.
+
+**Classification:** [P] the product-Walsh spectrum and the finite-dimensional OU/Wick/integral identities under the hypotheses above; [N] a 64-dimensional implementation and its tests; [O] physical identification of the sectors, derivation of \(V_{\rm int}\), stress calibration, and material transport.
+
+
+Implementation of the full-space audit: `audits/phonon_phason/q6_green_kubo_64.py`. Tests: `tests/test_q6_green_kubo_64.py`. The script checks the product-Walsh basis, both factor Laplacians, the 1+7+7+49 projector ranks, positive stiffness, and the symmetric positive-semidefinite integrated OU response for a declared synthetic cross-factor perturbation. The perturbation is a reproducibility fixture, not a fitted or material-derived interaction.
