@@ -184,7 +184,8 @@ while frontier and len(group) < 200000:
         if h not in group:
             group.add(h)
             frontier.append(h)
-print("\ngroup <S,C,I,ROT,flips> size (capped 200k):", len(group))
+assert len(group) == 768 and not frontier
+print("\ngroup <S,C,I,ROT,flips> size:", len(group))
 
 # character of ROT on R^64: trace = #fixed points
 def trace(p_):
