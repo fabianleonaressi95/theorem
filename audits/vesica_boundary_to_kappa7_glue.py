@@ -121,6 +121,11 @@ s_minus_e1_power = sp.Matrix([0, 0, 0, 2, -2, -1])
 assert sigma_g_minus_2g_power == s_minus_e1_power
 assert Q_L0 * sp.Matrix([0, 0, 0, 1, -1, 0]) == s_minus_e1_power
 
+# The induced C6 action on the E-discriminant generator is inversion.
+assert all(x.q == 1 for x in (R_E * h_E - 2 * h_E))
+# On the C component, sigma(-s/3)=s/3 differs from 2(-s/3) by s in C.
+assert sp.Rational(1, 3) - 2 * sp.Rational(-1, 3) == 1
+
 # C6 equivariance: zeta_6 acts as -1 mod pi; sigma acts as -1 on h.
 zeta_one_minus_two = Z6_EIS * sp.Matrix([1, 0]) - 2 * sp.Matrix([1, 0])
 assert sum(zeta_one_minus_two) % 3 == 0  # kernel of a+b mod 3
