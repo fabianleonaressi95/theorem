@@ -221,16 +221,92 @@ The audit checks, using exact rational/algebraic arithmetic:
 - the exact odd-parity identity \(SM_\kappa S=-M_\kappa\);
 - rank-three exchange of the two parity sectors and rank-two transfer from the Vesica plane.
 
-## 7. Epistemic status and remaining gates
 
-**Exact finite-algebra results:** the Vesica chord norm, Eisenstein \(C_6\) module, \(\Phi_6\) occurrence in the regular Galois module of \(K\), trace-metric self-adjointness, antipodal oddness, and the stated block ranks.
+## 8. Exact embedding intertwiner and identification of the six-state operator
 
-**Not established by this note:**
+The remaining comparison can be made without a normal-basis whitening or a numerical eigenvector fit. Let
+\[
+b=(1,t,t^2,s,st,st^2)
+\]
+and let \(\sigma\) be the order-six automorphism specified above. Define the real-embedding matrix \(E\) by
+\[
+E_{ji}=\sigma^j(b_i),\qquad 0\leq j,i<6.
+\]
+Thus, if \(x=\sum_i c_i b_i\), its embedding-coordinate vector is
+\[
+(Ec)_j=\sigma^j(x).
+\]
+Let
+\[
+\lambda_j=\sigma^j(\kappa_7),\qquad
+D_\kappa=\operatorname{diag}(\lambda_0,\ldots,\lambda_5).
+\]
+Multiplicativity of each embedding gives, entry by entry,
+\[
+(E M_{\kappa_7})_{ji}
+=\sigma^j(\kappa_7b_i)
+=\sigma^j(\kappa_7)\sigma^j(b_i)
+=(D_\kappa E)_{ji}.
+\]
+Consequently
+\[
+\boxed{D_\kappa=E M_{\kappa_7}E^{-1}.}
+\]
+This is an exact algebraic identity, not a numerical diagonalization.
 
-1. equality of the specific user-reported hexagram \(T_{\rm hex}\) matrix with \(M_\kappa\) under the actual orbit ordering and normal-basis intertwiner;
-2. equality of the induced integral lattice on \(W_{\Phi_6}\) with the standard Eisenstein lattice (the rational module isomorphism does not imply an integral isometry);
-3. compatibility with the full Q6 incidence/Hodge operators;
-4. a Lorentzian \(4\)-dimensional metric or a spinorial lift derived from the esagram data;
-5. a continuum limit or a physical interpretation.
+The matrix is invertible for an exact reason:
+\[
+E^T E=G,\qquad
+\det(E)^2=\det(G)=4\,148\,928\ne0.
+\]
+The six rows are the six real embeddings in the order \(1,\sigma,\ldots,\sigma^5\).
 
-The next decisive computation is to construct the explicit normal-basis intertwiner for the selected six-state orbit, express \(M_\kappa\) in that exact ordered basis, and compare it entry-by-entry with the archived \(T_{\rm hex}\). Only after that comparison should the bridge be promoted from an exact representation-theoretic correspondence to an exact identification of the two operators.
+For the orbit basis ordered as
+\[
+\begin{aligned}
+h_0&=(K'un,Gen),&
+h_1&=(Zhen,K'un),&
+h_2&=(Kan,K'un),\\
+h_3&=(Gen,K'un),&
+h_4&=(K'un,Zhen),&
+h_5&=(K'un,Kan),
+\end{aligned}
+\]
+the diagonal operator reported in the six-state audit has entries
+\[
+(\lambda_0,\ldots,\lambda_5)\approx
+(0.6651818900149436,\ 0.4957272551674839,\
+-15.7579119029673554,\
+-0.6651818900149436,\
+-0.4957272551674839,\
+15.7579119029673554).
+\]
+These are precisely the ordered conjugates \(\sigma^j(\kappa_7)\). Therefore, **provided the six orbit labels are assigned to the embedding coordinates in the order displayed**, the previously reported operator is exactly
+\[
+\boxed{T_{\rm hex}=D_\kappa=E M_{\kappa_7}E^{-1}.}
+\]
+This closes the operator-identification question at the six-state level. It does not assert that \(E\) is an integral isometry or that the same identification extends to all 64 states.
+
+### Rotation convention
+
+If \(ROT\,e_j=e_{j+1}\) is the forward cyclic shift on the six orbit coordinates, then the embedding-coordinate action of \(\sigma\) is the inverse shift:
+\[
+E\sigma E^{-1}=ROT^{-1},\qquad
+E\sigma^{-1}E^{-1}=ROT.
+\]
+This is only a convention for whether the field generator or its inverse labels the forward orbit. It avoids silently reversing the Galois cycle. The antipodal element is unaffected:
+\[
+ROT^3=\sigma^3=S.
+\]
+The covariance statement is conjugation of the diagonal operator into its Galois conjugate, not commutation of \(T_{\rm hex}\) with \(ROT\).
+
+### Correction to the first audit implementation
+
+The first draft of the audit formed the images of \(st\) and \(st^2\) incorrectly by applying \(\sigma\) to \(s\) while leaving \(t\) unchanged in those products. The corrected implementation uses
+\[
+\sigma(st)=\sigma(s)\sigma(t),\qquad
+\sigma(st^2)=\sigma(s)\sigma(t)^2.
+\]
+It now asserts \(\sigma^6=I\), \(\sigma^3=\operatorname{diag}(1,1,1,-1,-1,-1)\), and checks the embedding-intertwiner identity directly in the quotient algebra. The corrected audit supersedes the earlier implementation.
+
+**Updated epistemic status:** the exact six-state operator identification is established at the real-embedding level, conditional only on the stated orbit/eigenvalue ordering from the six-state construction. Integral Eisenstein-lattice identification, compatibility with all Q6 incidence/Hodge operators, Lorentzian/spinorial emergence, and continuum convergence remain separate open problems.
