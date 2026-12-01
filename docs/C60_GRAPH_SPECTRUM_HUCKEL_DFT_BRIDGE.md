@@ -41,12 +41,13 @@ An optional PySCF driver is included:
 
 ```bash
 python -m pip install pyscf
-python scripts/run_c60_sw_pyscf_dft.py --out-dir c60_pyscf_dft --xc pbe0 --basis def2-svp
+python scripts/run_c60_sw_pyscf_dft.py --out-dir c60_pyscf_dft --xc pbe0 --basis sto-3g --grid 60
+# higher-quality follow-up after the pilot: --basis def2-svp
 ```
 
 It separately relaxes pristine and Stone–Wales connectivity models with RDKit MMFF94s, then performs neutral-singlet PBE0/def2-SVP DFT single points and exports electron-density cube files. The script records total energies, frontier orbital energies, density-matrix electron counts and the cube filenames.
 
-**This DFT calculation has not been run in the current CI.** The script's DFT single points use MMFF94s-relaxed geometries, not DFT-optimized geometries. No DFT energy, HOMO–LUMO gap, density difference or physical conclusion is claimed until the PySCF calculation converges and its outputs are independently inspected. For pointwise density subtraction, the two cube grids must first be aligned/interpolated onto the same spatial grid. A later validation should include a functional/basis sensitivity check and DFT geometry optimization.
+The GitHub Actions workflow now includes a separate DFT pilot job using PBE0/STO-3G single points. This is a minimal-basis feasibility run, not a basis-converged production result. The script's DFT single points use MMFF94s-relaxed geometries, not DFT-optimized geometries. Do not treat any pilot output as a robust molecular prediction until SCF convergence, electron count, grid quality and basis/functional sensitivity have been checked. For pointwise density subtraction, the two cube grids must first be aligned/interpolated onto the same spatial grid. A later validation should include a functional/basis sensitivity check and DFT geometry optimization.
 
 ## Reproduction
 
