@@ -84,7 +84,35 @@ with the generator acting by primitive sixth roots \(\zeta_6,\zeta_6^{-1}\). The
 
 Thus the representation-theoretic compatibility is real and exact, but it is not unique. Even after selecting a particular \(C_6\leq2I\), the Vesica plane has multiple possible extensions to \(2I\); the two inequivalent spinorial representations \(2\) and \(2'\) already give distinct extensions with the same restricted \(C_6\)-module. The \(6\)-dimensional irrep contains two copies, adding a multiplicity-space choice.
 
-## 4. Epistemic status and next gate
+## 4. WP4 — exact obstruction to extending the K7 glue action to all of (2I)
+
+T159 gives the order-three glue group
+[
+H_{mathrm{glue}}=langle hangle,qquad h=[st],qquad sigma(h)=-h,
+]
+where (sigma) generates the cyclic Galois group (C_6). The selected subgroup (C_6=langle rangleleq2I) can therefore act on the glue group by identifying (rmapstosigma). This is a valid, nontrivial (C_6)-action: (r) sends (h) to (-h).
+
+However, this action cannot extend to all of (2I) while preserving the same glue subgroup. The exact quaternion audit checks all (120^2=14,400) commutators and finds
+[
+{ghg^{-1}h^{-1}:g,hin2I}=2I.
+]
+In particular (2I=[2I,2I]) is perfect. Since
+[
+operatorname{Aut}(H_{mathrm{glue}})
+congoperatorname{Aut}(C_3)cong C_2
+]
+is abelian, every homomorphism (2I	ooperatorname{Aut}(H_{mathrm{glue}})) is trivial. Its restriction to any (C_6) would therefore also be trivial, contradicting (r(h)=-h).
+
+Hence:
+[
+oxed{	ext{The nontrivial T159 }C_6	ext{ glue action does not extend to }2I
+	ext{ if }langle hangle	ext{ is preserved.}}
+]
+This is a genuine group-theoretic obstruction, not a numerical mismatch. It does not exclude a different construction in which the full (2I) action changes the lattice/glue data or does not preserve this order-three subgroup; such a construction would no longer be the T159 (L_0subsetmathcal O_{K_7}) gluing action.
+
+The distinction is important: the **two-dimensional Vesica plane** does occur as a (C_6)-submodule inside several (2I)-irreducibles (WP2), but the **one-dimensional order-three glue module** with its nontrivial (C_6) action cannot itself be extended as an invariant line for the full perfect group (2I).
+
+## 5. Epistemic status and next gate
 
 **PROVED / EXACT_CERTIFICATE**
 - There are exactly ten cyclic order-six subgroups of \(2I\).
