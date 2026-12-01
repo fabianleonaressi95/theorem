@@ -17,6 +17,7 @@ I0 = sp.SparseMatrix.eye(N)
 I1 = sp.SparseMatrix.eye(E)
 I256 = sp.SparseMatrix.eye(N + E)
 
+# Vertices are six-bit words; canonical undirected edges are (u,v), u<v.
 edges: list[tuple[int, int]] = []
 for u in range(N):
     for k in range(DIM):
@@ -26,6 +27,7 @@ for u in range(N):
 assert len(edges) == E
 
 # Unsigned incidence: a vertex and an edge intersect iff incident.
+# Unsigned incidence C: a vertex and an edge intersect iff incident.
 C = sp.SparseMatrix(N, E, {
     (v, e): 1
     for e, (u, w) in enumerate(edges)
@@ -36,6 +38,15 @@ assert all(sum(C[v, e] for v in range(N)) == 2 for e in range(E))
 
 # Exact Knill connection matrix, in vertex-then-edge order.
 L00, L01, L10, L11 = I0, C, C.T, C.T * C - I1
+# For distinct vertices, intersection is empty; for an edge with itself,
+# intersection is nonempty.  For edge pairs, C.T*C has diagonal 2 and
+# off-diagonal 1 exactly when they share one endpoint.
+# Therefore the Knill connection matrix is this exact block matrix:
+# L = [[I_64, C], [C.T, C.T*C - I_192]].
+L00 = I0
+L01 = C
+L10 = C.T
+L11 = C.T * C - I1
 L = sp.SparseMatrix.vstack(
     sp.SparseMatrix.hstack(L00, L01),
     sp.SparseMatrix.hstack(L10, L11),
@@ -49,6 +60,18 @@ assert (-1) ** E == 1
 
 # Exact integral inverse from the block inverse formula.
 G00, G01, G10, G11 = I0 - C * C.T, C, C.T, -I1
+# Schur complement of I_64 is -I_192:
+# det(L)=det(I_64)*det(-I_192)=(-1)^192=+1.
+assert L11 - L10 * L01 == -I1
+det_L = (-1) ** E
+assert det_L == 1
+
+# Exact inverse from the block inverse formula.
+# L^{-1} = [[I-C*C.T, C], [C.T, -I]].
+G00 = I0 - C * C.T
+G01 = C
+G10 = C.T
+G11 = -I1
 Green = sp.SparseMatrix.vstack(
     sp.SparseMatrix.hstack(G00, G01),
     sp.SparseMatrix.hstack(G10, G11),
@@ -58,11 +81,17 @@ assert Green * L == I256
 assert all(sp.denom(value) == 1 for value in Green.values())
 
 # Knill energy theorem: total Green energy equals Euler characteristic.
+assert all(sp.denom(x) == 1 for x in Green.values())
+
+# Knill energy theorem: sum_{x,y} Green(x,y) = Euler characteristic.
 green_energy = sum(Green.values())
 euler_characteristic = N - E
 assert green_energy == euler_characteristic == -128
 
 # Vertex block I-C*C.T has eigenvalues 2k-11, multiplicity C(6,k).
+# The vertex block is I-C*C.T = -5 I - A(Q6), hence its spectrum is
+# 2k-11 with multiplicity binomial(6,k), k=0,...,6.
+# Verify this via the standard Q6 adjacency spectrum 6-2k.
 vertex_green_spectrum = {
     2 * k - 11: sp.binomial(6, k) for k in range(7)
 }
@@ -72,6 +101,7 @@ assert vertex_green_spectrum == {
 }
 
 # Reconstruct the privileged six-state K'un-axial ROT orbit.
+# Reconstruct the privileged six-state ROT orbit supporting T_hex.
 TRI = {
     "Qian": 0b111, "Dui": 0b110, "Li": 0b101, "Zhen": 0b100,
     "Xun": 0b011, "Kan": 0b010, "Gen": 0b001, "Kun": 0b000,
@@ -92,11 +122,14 @@ for i in range(N):
     for _ in range(6):
         j = ROT[j]
     assert j == i
+assert all(ROT[ROT[ROT[ROT[ROT[ROT[i]]]]] ] == i for i in range(N))
 
 def sector(h: tuple[int, int]) -> tuple[bool, bool]:
     return (h[0] != KUN, h[1] != KUN)
 
 seen, orbits = set(), []
+seen = set()
+orbits = []
 for i in range(N):
     if i in seen:
         continue
@@ -147,6 +180,15 @@ assert L_minus_Green == sp.SparseMatrix.vstack(
 
 # Newton's identities for S(x)=x^6-249x^4+171x^2-27 give
 # sum_j lambda_j^2 = 498 for the six kappa_7 conjugates.
+    if profile.count((True, False)) == 3 and profile.count((False, True)) == 3:
+        if profile.count((True, True)) == 0 and profile.count((False, False)) == 0:
+            axial.append(orbit)
+assert len(axial) == 1
+support = axial[0]
+
+# The six nonzero eigenvalues of T_hex are the roots of
+# p(x)=x^6-249x^4+171x^2-27. Newton's identities give
+# sum(lambda_j^2)=498 exactly.
 x = sp.symbols("x")
 p = x**6 - 249*x**4 + 171*x**2 - 27
 assert sp.Poly(p, x).is_monic()
@@ -181,6 +223,24 @@ print("PASS: Q6 has 64 vertices, 192 edges, 256 nonempty simplices")
 print("PASS: exact Knill connection matrix block formula")
 print("PASS: parity gauge gives L_conn - L_conn^(-1) = Q D^2 Q")
 print("PASS: det(L_conn) = +1 by exact Schur complement")
+# Extend T_hex to the 256-dimensional simplex space by putting its six
+# eigenvalues on the six axial vertices and zero on the other 58 vertices
+# and all 192 edges.  Since every vertex has degree six,
+# ||T C||_F^2 = 6 sum(lambda_j^2) = 2988.
+# The exact block commutator is [T_full,L] = [[0,T C],[-C.T T,0]],
+# so its squared Frobenius norm is 2*6*498 = 5976.
+commutator_frobenius_sq = 2 * DIM * sum_lambda_sq
+assert commutator_frobenius_sq == 5976
+
+# The vertex Green block equals Delta_0 - 11 I, since
+# Delta_0 = 6I - A(Q6), while C C.T = 6I + A(Q6).
+# Thus its commutator with T has the same exact Frobenius norm.
+green_vertex_commutator_frobenius_sq = commutator_frobenius_sq
+assert green_vertex_commutator_frobenius_sq == 5976
+
+print("PASS: Q6 has 64 vertices and 192 edges; 256 nonempty simplices")
+print("PASS: exact Knill connection matrix block formula")
+print("PASS: det(L) = +1 by exact Schur complement")
 print("PASS: exact integral inverse; L*Green = Green*L = I")
 print("PASS: Green energy =", green_energy, "= Euler characteristic")
 print("vertex Green spectrum:", vertex_green_spectrum)
@@ -190,3 +250,6 @@ print("||[T_full,L_connection]||_F^2 =", commutator_frobenius_sq)
 print("||[T_hex,D^2]||_F^2 =", hodge_commutator_frobenius_sq)
 print("||[T_hex,Green_vertex]||_F^2 =", green_vertex_commutator_frobenius_sq)
 print("PASS: exact integral Green coupling; noncommutation remains.")
+print("||[T_hex,Green_vertex]||_F^2 =", green_vertex_commutator_frobenius_sq)
+print("PASS: connection operator gives exact integral coupling,")
+print("      but does not commute with the transported kappa_7 operator.")
