@@ -32,6 +32,14 @@ Using \((Kun,Kun)\) as reference gives the exact disjoint partition
 \]
 of sizes \(1+7+7+49\). The two seven-element sectors are ordered and distinct.
 
+## Manuscript sequence, not merely a matrix
+
+The figure also marks the eight diagonal representative cells with upward arrows: each representative \((t,t)\) is moved to the head of the eight-hexagram group with fixed upper trigram \(t\). Thus the manuscript sequence is not simply a row-major traversal of the 8 by 8 matrix. The audit explicitly constructs the 64-term sequence
+\[
+(t,t),\quad (u_1,t),\ldots,(u_7,t),
+\]
+for each upper trigram \(t\) in upper-order succession, where \(u_1,\ldots,u_7\) are the remaining lower trigrams in the lower-order succession. It asserts that all 64 ordered pairs occur exactly once and that the eight group heads are \((t,t)\).
+
 ## Exact action tests
 
 The audit constructs several possible lifts of \(p\):
