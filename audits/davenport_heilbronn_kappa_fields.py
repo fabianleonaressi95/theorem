@@ -85,21 +85,43 @@ CASES = [
 
 
 def chord_form_kappa7():
-    """Closed chord form of kappa_7, derived without writing W as a
-    complex number:
+    """Direct positive-convention chord formula, with W eliminated."""
+    s1 = 2 * mp.sin(mp.pi / 7)
+    d2 = 2 * mp.sin(2 * mp.pi / 7)
+    d3 = 2 * mp.sin(3 * mp.pi / 7)
+    vesica_height = mp.sqrt(3)
+    numerator = vesica_height * (d3 + s1)
+    denominator = 2 * mp.sqrt(7) + 2 * d2 - d3 + s1
+    return numerator / denominator
 
-        kappa_7 = sqrt(3) (d3 + s1) / (2 sqrt(7) + 2 d2 - d3 + s1)
 
-    where s1, d2, d3 are the three chord lengths of the regular heptagon
-    inscribed in the unit circle (chord subtending k*2pi/7 has length
-    2 sin(k pi/7)). Numerator: sqrt(3) (character factor) times a cubic
-    -field chord sum; denominator: sqrt(7) (Gauss normalization) plus
-    an alternating chord combination, also in the cyclic cubic field.
+def direct_chord_audit(kappa_gauss):
+    """Check the chord derivation without constructing the complex phase.
+
+    A = d2 - d3/2 + s1/2 and B = sqrt(3)(d3+s1)/2.
+    Thus kappa = B/(sqrt(7)+A), which is the boxed chord ratio.
     """
     s1 = 2 * mp.sin(mp.pi / 7)
     d2 = 2 * mp.sin(2 * mp.pi / 7)
     d3 = 2 * mp.sin(3 * mp.pi / 7)
-    return mp.sqrt(3) * (d3 + s1) / (2 * mp.sqrt(7) + 2 * d2 - d3 + s1)
+    sqrt3, sqrt7 = mp.sqrt(3), mp.sqrt(7)
+    A = d2 - d3 / 2 + s1 / 2
+    B = sqrt3 * (d3 + s1) / 2
+    kappa_from_A_B = B / (sqrt7 + A)
+    kappa_from_chords = sqrt3 * (d3 + s1) / (
+        2 * sqrt7 + 2 * d2 - d3 + s1
+    )
+    chord_factor_residual = abs(
+        d3 + s1 - 2 * d2 * mp.cos(mp.pi / 7)
+    )
+    direct_residual = abs(kappa_from_A_B - kappa_from_chords)
+    gauss_residual = abs(kappa_gauss - kappa_from_chords)
+    assert chord_factor_residual < mp.mpf("1e-90")
+    assert direct_residual < mp.mpf("1e-90")
+    assert gauss_residual < mp.mpf("1e-90")
+    # sqrt(3) is the exact unit-vesica height; this checks its radical value.
+    assert sqrt3**2 == 3
+    return kappa_from_chords, chord_factor_residual, direct_residual, gauss_residual
 
 
 def main():
@@ -115,17 +137,14 @@ def main():
             f"kappa_{q} does not satisfy the claimed minimal polynomial"
         assert len(coeffs) - 1 == deg
 
-    # chord-form cross-check for kappa_7
-    k7_chord = chord_form_kappa7()
-    diff = abs(k7_chord - kappas[7])
-    print(f"\nkappa_7 chord form = {mp.nstr(k7_chord, 20)}")
-    print(f"|chord form - Gauss-sum form| = {mp.nstr(diff, 4)}")
-    assert diff < mp.mpf("1e-50")
-    # numerator factorization check: d3 + s1 = 2 d2 cos(pi/7)
-    s1 = 2 * mp.sin(mp.pi / 7)
-    d2 = 2 * mp.sin(2 * mp.pi / 7)
-    d3 = 2 * mp.sin(3 * mp.pi / 7)
-    assert abs(d3 + s1 - 2 * d2 * mp.cos(mp.pi / 7)) < mp.mpf("1e-50")
+    # Direct chord-only derivation and independent cross-check for q=7.
+    (k7_chord, chord_factor_resid, direct_resid,
+     gauss_resid) = direct_chord_audit(kappas[7])
+    print(f"\\nkappa_7 direct chord/vesica form = {mp.nstr(k7_chord, 30)}")
+    print(f"heptagon chord-factor residual = {mp.nstr(chord_factor_resid, 5)}")
+    print(f"A,B-to-chord algebra residual = {mp.nstr(direct_resid, 5)}")
+    print(f"Gauss-to-chord residual = {mp.nstr(gauss_resid, 5)}")
+
     print("""
 All candidate minimal polynomials verified to >60 digits:
   kappa_5  : x^4 + 2x^3 - 6x^2 - 2x + 1     (degree 4 = phi(5))
