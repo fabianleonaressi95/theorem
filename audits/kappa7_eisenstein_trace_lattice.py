@@ -34,6 +34,7 @@ A = sp.Matrix([
 
 I6 = sp.eye(6)
 Phi6_A = A**2 - A + I6
+assert Phi6_A.rank() == 4  # the rational kernel has dimension exactly two
 lam = sp.Symbol("lambda")
 assert A**6 == I6
 assert A.T * G * A == G
