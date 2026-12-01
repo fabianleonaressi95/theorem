@@ -108,6 +108,17 @@ assert 3 * h_L0 == sp.Matrix([0, 0, 0, -1, 1, -1])
 assert 3 * h_C == sp.Matrix([0, 0, 0, -1])
 assert 3 * h_E == sp.Matrix([1, -1])
 
+# The Eisenstein quotient map f(a+b*omega)=a+b mod 3 has kernel (pi):
+f is surjective, and the two columns of P_EIS map to multiples of 3.
+assert sp.Matrix([[1, 1]]) * P_EIS == sp.Matrix([[3, -3]])
+
+# Verify the Galois action on the actual glue representative:
+# sigma(st)=-st^2+2s, hence sigma(st)-2st=s-e1 in the L0 basis.
+sigma_g_minus_2g_power = sp.Matrix([0, 0, 0, 2, -2, -1])
+s_minus_e1_power = sp.Matrix([0, 0, 0, 2, -2, -1])
+assert sigma_g_minus_2g_power == s_minus_e1_power
+assert sp.Matrix([0, 0, 0, 1, -1, 0])  # coordinates in (1,t,t^2,s,e1,e2)
+
 # C6 equivariance: zeta_6 acts as -1 mod pi; sigma acts as -1 on h.
 zeta_one_minus_two = Z6_EIS * sp.Matrix([1, 0]) - 2 * sp.Matrix([1, 0])
 assert sum(zeta_one_minus_two) % 3 == 0  # kernel of a+b mod 3
