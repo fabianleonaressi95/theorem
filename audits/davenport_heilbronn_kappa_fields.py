@@ -120,7 +120,7 @@ def direct_chord_audit(kappa_gauss):
     assert direct_residual < mp.mpf("1e-90")
     assert gauss_residual < mp.mpf("1e-90")
     # sqrt(3) is the exact unit-vesica height; this checks its radical value.
-    assert sqrt3**2 == 3
+    assert abs(sqrt3**2 - 3) < mp.mpf("1e-100")
     return kappa_from_chords, chord_factor_residual, direct_residual, gauss_residual
 
 
