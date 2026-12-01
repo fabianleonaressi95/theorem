@@ -93,11 +93,12 @@ Thus g is not in L₀, while 3g is in L₀. Its class [g] in the discriminant gr
 
 The pairings with the orthogonal-sum basis are
 
-    (g,1)=(g,t)=(g,t²)=(g,s)=0,
+    (g,1)=(g,t)=(g,t²)=0,
+    (g,s)=−6,
     (g,e₁)=42,   (g,e₂)=−42,
     (g,g)=30.
 
-They are all integral, so g belongs to L₀*. Since L₀ is even and (g,g)=30 is even, [g] is isotropic for the discriminant quadratic form q₀([x])=(x,x) mod 2Z.
+These are all integral, so g belongs to L₀*. The earlier zero claimed for (g,s) is corrected: the trace Gram matrix gives (st,s)=−6. Since L₀ is even and (g,g)=30 is even, [g] is isotropic for the discriminant quadratic form q₀([x])=(x,x) mod 2Z.
 
 More explicitly, under A(L₀)=A(C)⊕A(E), the glue class is
 
