@@ -271,7 +271,7 @@ h_4&=(K'un,Zhen),&
 h_5&=(K'un,Kan),
 \end{aligned}
 \]
-the diagonal operator reported in the six-state audit has entries
+the archived `audits/hexagram_kappa7_orbit_operator.py` assigns the following entries in exactly this orbit order
 \[
 (\lambda_0,\ldots,\lambda_5)\approx
 (0.6651818900149436,\ 0.4957272551674839,\
@@ -308,4 +308,4 @@ The first draft of the audit formed the images of \(st\) and \(st^2\) incorrectl
 \]
 It now asserts \(\sigma^6=I\), \(\sigma^3=\operatorname{diag}(1,1,1,-1,-1,-1)\), and checks the embedding-intertwiner identity directly in the quotient algebra. The corrected audit supersedes the earlier implementation.
 
-**Updated epistemic status:** the exact six-state operator identification is established at the real-embedding level, conditional only on the stated orbit/eigenvalue ordering from the six-state construction. Integral Eisenstein-lattice identification, compatibility with all Q6 incidence/Hodge operators, Lorentzian/spinorial emergence, and continuum convergence remain separate open problems.
+**Updated epistemic status:** the exact six-state operator identification is established at the real-embedding level; the archived six-state script confirms the required orbit/eigenvalue ordering. Integral Eisenstein-lattice identification, compatibility with all Q6 incidence/Hodge operators, Lorentzian/spinorial emergence, and continuum convergence remain separate open problems.
