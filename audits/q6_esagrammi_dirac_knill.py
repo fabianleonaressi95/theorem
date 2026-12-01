@@ -5,10 +5,8 @@ The seven-state graph is Q3 with the reference (K'un) vertex removed.
 The 64-state set is Q3 x Q3, split relative to that reference in each factor.
 The cubical complex is the full standard 6-cube, not the 7-vertex graph.
 
-Numerical spectral checks are labelled as such.  The topological conclusion
-that the cube is contractible is exact (straight-line cubical contraction /
-product of six intervals); modular ranks are diagnostics, not rational-rank
-proofs.
+Numerical spectral checks are labelled as such. The topological conclusion
+that the cube is contractible is exact (product of six intervals).
 """
 from itertools import product
 from math import comb
@@ -51,7 +49,6 @@ def check_seven_state_sqrt7():
     laplacian = degrees - B
     commutator = P * laplacian - laplacian * P
     assert commutator != sp.zeros(7)
-
     print("7-state graph vertices:", len(vertices))
     print("charpoly(B):", charpoly)
     print("P7 exact projector: symmetric, idempotent, rank 2")
@@ -75,9 +72,7 @@ def check_64_state_split():
     cuts = {}
     for a in states:
         for b in states:
-            if a < b and (
-                hamming(a[0], b[0]) + hamming(a[1], b[1]) == 1
-            ):
+            if a < b and hamming(a[0], b[0]) + hamming(a[1], b[1]) == 1:
                 u, v = owner[a], owner[b]
                 if u != v:
                     key = tuple(sorted((u, v)))
@@ -146,27 +141,34 @@ def check_cubical_hodge():
             counts[k-2], counts[k]
         )
 
-    # Betti numbers are exact from contractibility of I^6.  This also
-    # determines the boundary ranks recursively from the chain dimensions.
+    # Contractibility of I^6 gives these exact Betti numbers. The chain
+    # dimensions then determine ranks of partial_1,...,partial_6.
     betti = [1, 0, 0, 0, 0, 0, 0]
-    ranks = []
+    ranks_with_terminal_zero = []
     previous_rank = 0
     for k in range(n + 1):
         rank_dk = counts[k] - betti[k] - previous_rank
-        ranks.append(rank_dk)
+        ranks_with_terminal_zero.append(rank_dk)
         previous_rank = rank_dk
-    assert ranks == [63, 129, 111, 49, 11, 1, 0]
+    assert ranks_with_terminal_zero == [63, 129, 111, 49, 11, 1, 0]
+    boundary_ranks = ranks_with_terminal_zero[:-1]
     euler = sum((-1)**k * counts[k] for k in range(n+1))
     assert euler == 1
 
-    # Numerical Hodge blocks and McKean-Singer supertrace.
-    # H_k = d_k^T d_k + d_(k+1) d_(k+1)^T.
+    # H_k = partial_k^T partial_k + partial_(k+1) partial_(k+1)^T.
     hodge = []
     for k in range(n + 1):
         dk = boundaries[k]
-        dnext = boundaries[k+1] if k < n else sp.zeros(0, counts[k])
-        Hk = dk.T * dk + dnext * dnext.T
+        if k < n:
+            dnext = boundaries[k+1]
+            upper_term = dnext * dnext.T
+        else:
+            upper_term = sp.zeros(counts[k], counts[k])
+        Hk = dk.T * dk + upper_term
         hodge.append(np.array(Hk.tolist(), dtype=float))
+
+    # Numerical McKean-Singer check; exact identity follows from the
+    # finite-dimensional Hodge theorem and the exact Betti numbers above.
     for t in (0.1, 0.5, 1.0, 2.0):
         st = 0.0
         for k, Hk in enumerate(hodge):
@@ -176,9 +178,9 @@ def check_cubical_hodge():
         print(f"McKean-Singer numerical supertrace t={t}: {st:.15g}")
 
     print("cubical cell counts:", counts)
-    print("boundary ranks (exact from contractibility + chain dimensions):", ranks)
+    print("boundary ranks rank(partial_k), k=1..6:", boundary_ranks)
     print("Betti numbers:", betti, "Euler characteristic:", euler)
-    print("d_(k-1) d_k = 0: exact integer checks")
+    print("partial_(k-1) partial_k = 0: exact integer checks")
 
 
 def main():
