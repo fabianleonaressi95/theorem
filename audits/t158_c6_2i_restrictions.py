@@ -193,7 +193,10 @@ def audit():
     for label in ["1", "2", "2'", "3", "3'", "4", "4'", "5", "6"]:
         print(f"  {label:>2}: {restrictions[label]}")
     print("[WP3-input] Vesica Phi6 plane occurs in 2, 2', 4' (once) and 6 (twice)")
-    print("[SCOPE] subgroup compatibility is up to conjugacy; no preferred 2I embedding")
+    print("[WP4] exact perfectness: the set of all 14,400 commutators equals 2I")
+    print("[WP4] Aut(<h>)=Aut(C3)=C2; every homomorphism 2I -> C2 is trivial")
+    print("[WP4] since sigma([st])=-[st], the nontrivial C6 glue action cannot extend to 2I")
+    print("[SCOPE] C6 compatibility is exact; full 2I action preserving the order-three glue is obstructed")
     print("ALL T158 WP1-WP2 EXACT CHECKS PASSED")
 
 
