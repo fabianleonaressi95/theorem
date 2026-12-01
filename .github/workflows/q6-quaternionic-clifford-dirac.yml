@@ -6,16 +6,20 @@ on:
       - "audits/q6_quaternionic_clifford_dirac.py"
       - "audits/q6_quaternionic_dirac_intertwiner.py"
       - "audits/q6_quaternionic_sp1_connection.py"
+      - "audits/q6_quaternionic_sp1_connection.py"
       - "tests/test_q6_quaternionic_clifford_dirac.py"
       - "tests/test_q6_quaternionic_dirac_intertwiner.py"
+      - "tests/test_q6_quaternionic_sp1_connection.py"
       - "tests/test_q6_quaternionic_sp1_connection.py"
       - ".github/workflows/q6-quaternionic-clifford-dirac.yml"
   pull_request:
     paths:
       - "audits/q6_quaternionic_clifford_dirac.py"
       - "audits/q6_quaternionic_dirac_intertwiner.py"
+      - "audits/q6_quaternionic_sp1_connection.py"
       - "tests/test_q6_quaternionic_clifford_dirac.py"
       - "tests/test_q6_quaternionic_dirac_intertwiner.py"
+      - "tests/test_q6_quaternionic_sp1_connection.py"
       - ".github/workflows/q6-quaternionic-clifford-dirac.yml"
 
 jobs:
