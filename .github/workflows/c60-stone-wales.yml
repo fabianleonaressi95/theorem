@@ -24,6 +24,7 @@ on:
       - "tests/test_c60_stone_wales.py"
       - "docs/C60_STONE_WALES_90_DEGREE_GRAPH_AUDIT.md"
       - "docs/C60_CURVATURE_DUAL_SPECTRUM_AUDIT.md"
+      - "docs/C60_GRAPH_SPECTRUM_HUCKEL_DFT_BRIDGE.md"
       - ".github/workflows/c60-stone-wales.yml"
   workflow_dispatch:
 jobs:
