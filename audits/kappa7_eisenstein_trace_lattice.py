@@ -92,7 +92,7 @@ assert glue_coordinates == sp.Matrix([0, 0, 0, -sp.Rational(1, 3),
                                        sp.Rational(1, 3), -sp.Rational(1, 3)])
 assert 3 * glue_coordinates == sp.Matrix([0, 0, 0, -1, 1, -1])
 assert any(not x.is_Integer for x in glue_coordinates)  # g is not in C direct-sum E
-assert Q.T * G * g == sp.Matrix([0, 0, 0, 0, 42, -42])
+assert Q.T * G * g == sp.Matrix([0, 0, 0, -6, 42, -42])
 assert (g.T * G * g)[0] == 30
 
 # Thus [g] has exact order 3 in the discriminant group of C direct-sum E,
