@@ -169,6 +169,13 @@ exact integral Green coupling and an exact bridge to Hodge theory,
 but it does **not** remove the Hodge-compatibility obstruction:
 the kappa operator does not commute with D^2.
 
+Reference: O. Knill, "The energy of a simplicial complex",
+Linear Algebra and its Applications 600 (2020), 96-129,
+doi:10.1016/j.laa.2020.04.013; arXiv:1907.03369.
+The connection/Dirac relation for 1-dimensional complexes is also
+discussed in Knill, "Remarks about connection and Dirac matrices"
+(2026).
+
 Audit: audits/knill_connection_laplacian_q6.py.
 
 ## 9. Obstructions already certified  [OBSTRUCTED]
