@@ -117,7 +117,7 @@ assert sp.Matrix([[1, 1]]) * P_EIS == sp.Matrix([[3, -3]])
 sigma_g_minus_2g_power = sp.Matrix([0, 0, 0, 2, -2, -1])
 s_minus_e1_power = sp.Matrix([0, 0, 0, 2, -2, -1])
 assert sigma_g_minus_2g_power == s_minus_e1_power
-assert sp.Matrix([0, 0, 0, 1, -1, 0])  # coordinates in (1,t,t^2,s,e1,e2)
+assert Q_L0 * sp.Matrix([0, 0, 0, 1, -1, 0]) == s_minus_e1_power
 
 # C6 equivariance: zeta_6 acts as -1 mod pi; sigma acts as -1 on h.
 zeta_one_minus_two = Z6_EIS * sp.Matrix([1, 0]) - 2 * sp.Matrix([1, 0])
