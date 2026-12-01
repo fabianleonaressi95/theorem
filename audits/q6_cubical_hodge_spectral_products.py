@@ -52,9 +52,33 @@ def heat_trace(p: int, t: Fraction, n: int = N) -> Fraction | float:
     ) ** (n - p)
 
 
-def heat_supertrace_identity(n: int = N) -> str:
-    """Return the exact binomial simplification, without numerical exponentials."""
-    return "((1+x)-x)^%d = 1" % n
+def heat_supertrace_polynomial(n: int = N) -> list[int]:
+    """Expand sum_p (-1)^p C(n,p) x^p (1+x)^(n-p) exactly."""
+    coefficients = [0] * (n + 1)
+    for p in range(n + 1):
+        sign = -1 if p % 2 else 1
+        for j in range(n - p + 1):
+            coefficients[p + j] += sign * comb(n, p) * comb(n - p, j)
+    return coefficients
+
+
+def pseudodeterminant_degree_zero(n: int = N) -> int:
+    return __import__("math").prod(
+        (2 * k) ** comb(n, k) for k in range(1, n + 1)
+    )
+
+
+def prime_factorization(value: int) -> dict[str, int]:
+    factors: dict[str, int] = {}
+    divisor = 2
+    while divisor * divisor <= value:
+        while value % divisor == 0:
+            factors[str(divisor)] = factors.get(str(divisor), 0) + 1
+            value //= divisor
+        divisor += 1
+    if value > 1:
+        factors[str(value)] = factors.get(str(value), 0) + 1
+    return factors
 
 
 def audit() -> dict:
@@ -62,9 +86,8 @@ def audit() -> dict:
     products = [shifted_product(p) for p in range(N + 1)]
     dims = cell_dimensions()
     ranks = coboundary_ranks()
-    tree_factorization = {
-        "two": 103, "three": 21, "five": 6
-    }
+    pseudodet = pseudodeterminant_degree_zero()
+    tree_count = pseudodet // (2 ** N)
     return {
         "cell_dimensions": dims,
         "total_cells": sum(dims),
@@ -80,9 +103,10 @@ def audit() -> dict:
             {"numerator": x.numerator, "denominator": x.denominator}
             for x in products
         ],
-        "supertrace_identity": heat_supertrace_identity(),
-        "q6_tree_count_factorization": tree_factorization,
-        "q6_tree_count": str(2**103 * 3**21 * 5**6),
+        "supertrace_polynomial_coefficients": heat_supertrace_polynomial(),
+        "degree_zero_pseudodeterminant_factorization": prime_factorization(pseudodet),
+        "q6_tree_count_factorization": prime_factorization(tree_count),
+        "q6_tree_count": str(tree_count),
     }
 
 
