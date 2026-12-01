@@ -20,6 +20,17 @@ The phase-field audits identify:
   \((\mathbb Z/24\mathbb Z)^\times\simeq C_2^3\), and quadratic subfields
   \(\mathbb Q(\sqrt2),\mathbb Q(\sqrt3),\mathbb Q(\sqrt6)\).
 
+The number-field discriminants obtained from the minimal-polynomial audits are
+\[
+\operatorname{disc}(K_5)=2000=5\cdot20^2,\qquad
+\operatorname{disc}(K_7)=4,148,928=12\cdot588^2.
+\]
+For a cyclic Galois extension of even degree, the regular permutation
+representation has a unique nontrivial sign character; its quadratic
+fixed field is the unique quadratic subfield. The discriminant
+square-class therefore identifies these fields as
+\(\mathbb Q(\sqrt5)\) and \(\mathbb Q(\sqrt3)\), respectively.
+
 The relevant fundamental discriminants are:
 \[
 \begin{array}{c|ccc}
