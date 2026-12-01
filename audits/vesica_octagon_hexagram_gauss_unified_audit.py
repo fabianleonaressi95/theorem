@@ -147,9 +147,8 @@ C8 = tuple(INDEX[(lower_cycle[a], upper_cycle[b])] for a, b in H)
 
 assert perm_order(ROT) == 6
 assert perm_order(C8) == 8
-assert perm_compose(ROT, ROT) != perm_compose(ROT, IDENTITY)
 assert perm_compose(ROT, ROT) != IDENTITY
-assert perm_compose(perm_compose(ROT, ROT), perm_compose(ROT, ROT)) == S
+assert perm_compose(perm_compose(ROT, ROT), ROT) == S
 # The C6 positional rotation and this Mawangdui C8 trigram-cycle lift do not
 # commute. The commutator moves all 64 states, an exact obstruction to these
 # two particular actions extending to C6 x C8 or to one common cyclic C24.
