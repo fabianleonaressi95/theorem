@@ -259,3 +259,29 @@ L_{AB}(\mathcal B)=\epsilon_A\epsilon_B L_{BA}(-\mathcal B).
 Ordinary mechanical stress conjugate to strain is normally even under time reversal. At zero time-reversal-odd field, even stress variables therefore give the usual reciprocal symmetry; in a field, the Casimir reversal must be retained. The dissipative part is the symmetric Onsager part in work-conjugate flux/force coordinates. An antisymmetric part does not contribute to the quadratic entropy-production form and can describe a nondissipative Hall/gyroscopic response only when the symmetries permit it.
 
 For numerical analysis, test symmetry-forced zeros and reciprocal relations, then assemble the total stress correlation from all consistently defined sector blocks. The correlation itself must decay or have a controlled long-time tail; it is the running Green–Kubo integral that should approach a stable plateau when the integral exists. In a three-dimensional diffusive hydrodynamic regime a \(t^{-3/2}\) tail is integrable but produces a slow \(t_{\max}^{-1/2}\) truncation error; a two-dimensional \(t^{-1}\) tail gives a logarithmic divergence and no finite plateau. These exponents apply only after the relevant slow modes and their diffusive \(k^2\) relaxation have been established. They are not assigned to Q6–PRISM without a derived dynamical model.
+
+
+
+## 11. Q6 two-factor Walsh resolution: exact graph result versus material sectors
+
+Use the factorization already fixed in T100, \(Q_6=Q_3^-\square Q_3^+\), and write a node field as \(Q(\ell,u)\). The normalized product-Walsh basis
+\[
+\phi_{A,B}(\ell,u)=\frac18(-1)^{|A\cap\ell|+|B\cap u|},\qquad A,B\subseteq\{1,2,3\},
+\]
+obeys
+\[
+L_-\phi_{A,B}=2|A|\phi_{A,B},\qquad L_+\phi_{A,B}=2|B|\phi_{A,B}.
+\]
+For \(L_g=g_-L_-+g_+L_+\), the joint eigenvalue is \(2(g_-|A|+g_+|B|)\) and the multiplicity at \((p,q)\) is \(\binom3p\binom3q\). The 64-dimensional space therefore splits exactly into a constant mode, 7 lower-only modes, 7 upper-only modes and 49 mixed modes.
+
+This is a graph-factor decomposition, not a physical polarization theorem. The 7+7 one-factor subspaces are candidates for comparison with independently constructed displacement and internal-variable subspaces; the 49 mixed modes are part of the full Q6 state space and must be retained in any complete calculation. A physical identification requires an explicit map from site variables to material displacements \(u\), internal/phason variables \(w\), masses, and a common microscopic energy. In particular, a graph charge/circuit variable is not automatically a mechanical displacement.
+
+For an uncoupled homogeneous RC realization, T100's exact mode correlations follow directly from the product-Walsh eigenvalues. For mechanical transport, instead construct a 64-dimensional Hessian (or a larger block Hessian if each graph site carries multiple physical coordinates) from a declared potential. Its mass-weighted eigenproblem remains the one in Sections 2–4. A graph Laplacian may contribute to a Hessian only when the constitutive energy and units justify that contribution.
+
+If a 64-dimensional reversible OU benchmark is used to test the stress algebra, specify \(K=K^T\succ0\), \(H_\varepsilon=\tfrac12Q^TK(\varepsilon)Q\), and \(S_a=-\partial K/\partial\varepsilon_a\). Then \(\Sigma=k_BT K^{-1}\), \(E(t)=e^{-\mu Kt}\Sigma\), and the exact centered quadratic-stress correlation is
+\[
+C_{ab}(t)=\frac12\operatorname{tr}[S_aE(t)S_bE(t)^T].
+\]
+This provides a direct full-space extension of T132 without selecting arbitrary two-mode coordinates. It remains a benchmark until \(K(\varepsilon)\), its mechanical meaning, and the OU relaxation law are derived or calibrated. The lower/upper Walsh split alone does not supply these inputs and does not prove that the two factors are phonons and phasons.
+
+**Acceptance tests for a physical sector claim:** (i) construct the material displacement/internal-variable map and report its rank and residual; (ii) derive the mass matrix and Hessian from the same geometry/potential; (iii) retain and report the 49 mixed graph modes; (iv) derive every stress channel by differentiating the same strain-dependent energy; (v) establish equilibrium noise/detailed balance or a justified non-equilibrium response theory; and (vi) compare the Green–Kubo integral with an independent linear-response calculation. Until then, retain the [P]/[N]/[O] classification of this record and do not relabel graph eigenmodes as material branches.
