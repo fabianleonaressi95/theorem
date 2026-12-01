@@ -10,6 +10,16 @@ N = 8
 STATES = tuple((lo, hi) for lo in TRIGRAMS for hi in TRIGRAMS)
 INDEX = {state: i for i, state in enumerate(STATES)}
 KUN = "Kun"
+
+# Mawangdui group order: for each upper trigram, move the matching
+# (lower, upper) representative to the head, then list the other lower
+# trigrams in the documented lower-order sequence.
+MAWANGDUI_SEQUENCE = tuple(
+    [(upper, upper)]
+    + [(lower, upper) for lower in LOWER_ORDER if lower != upper]
+    for upper in UPPER_ORDER
+)
+MAWANGDUI_SEQUENCE = tuple(state for group in MAWANGDUI_SEQUENCE for state in group)
 BITS = {
     "Qian": (1, 1, 1), "Kun": (0, 0, 0), "Zhen": (1, 0, 0),
     "Xun": (0, 1, 1), "Kan": (0, 1, 0), "Li": (1, 0, 1),
@@ -101,6 +111,14 @@ def main():
     assert cycle_type(p) == {1: 2, 3: 2}
     assert permutation_order(p) == 3
 
+    # The manuscript does not simply scan the matrix row-major: the matching
+    # (t,t) representative is moved to the head of each upper-trigram group.
+    assert len(MAWANGDUI_SEQUENCE) == 64
+    assert len(set(MAWANGDUI_SEQUENCE)) == 64
+    assert tuple(MAWANGDUI_SEQUENCE[8*j] for j in range(8)) == tuple(
+        (t, t) for t in UPPER_ORDER
+    )
+
     id8 = identity(8)
     p_left = pair_index_action(p, id8)
     p_right = pair_index_action(id8, p)
@@ -150,6 +168,9 @@ def main():
 
     print("Mawangdui upper order:", UPPER_ORDER)
     print("Mawangdui lower order:", LOWER_ORDER)
+    print("Mawangdui sequence length / unique states:",
+          len(MAWANGDUI_SEQUENCE), len(set(MAWANGDUI_SEQUENCE)))
+    print("eight group heads:", tuple(MAWANGDUI_SEQUENCE[8*j] for j in range(8)))
     print("relative coordinate permutation p:", p)
     print("p cycle type:", cycle_type(p), "order:", permutation_order(p))
     print("p-lift left cycle type:", cycle_type(p_left))
