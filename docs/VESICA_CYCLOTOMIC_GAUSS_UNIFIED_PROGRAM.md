@@ -9,6 +9,7 @@ Status of each bridge: **[PROVEN]** = certified in repo audits;
 Two unit circles centered at 0 and 1 in C meet at
 P = 1/2 + i sqrt(3)/2, Q = 1/2 - i sqrt(3)/2.
 
+    P - Q = i sqrt(3) = 1 + 2 omega,   omega = e^{2 pi i/3}
     P - Q = i sqrt(3) = 1 + 2 omega,   omega = e^(2 pi i/3)
     N(1 + 2 omega) = 3,   3 = -omega^2 (1 - omega)^2   (3 ramifies)
 
@@ -31,6 +32,9 @@ cut-and-project.
 
 64 = 8 x 8 ordered trigram pairs.  Canonical cubical structure:
 Hamming-1 adjacency = 6-cube graph, B_1 incidence (64 x 192),
+Delta_0 = B_1 B_1^T with spectrum {0,2,4,...,12}, multiplicities
+C(6,k).  The K'un reference gives the combinatorial partition
+64 = 1 + 7 + 7 + 49.
 Delta_0 = B_1 B_1^T (= 6-cube graph Laplacian) with spectrum
 {0,2,4,...,12}, multiplicities C(6,k).  The K'un reference gives
 the combinatorial partition 64 = 1 + 7 + 7 + 49.
@@ -53,6 +57,7 @@ by the sign).  Certified:
 So C6 = (Z/7)^* acts on the chain complex, not only on vertices.
 Reference: audits/gauss_phase_cubical_bridge.py.
 
+## 5. Gauss phases -> Cayley kappa  [PROVEN]
 ## 5. Gauss phases -> Cayley kappa  [PROVEN; classical identity]
 
 For odd primitive chi mod q:
@@ -70,6 +75,9 @@ Certified identifications:
       Q(kappa_7) = Q(zeta_7)^+(sqrt(3)).
   q=13, order-4: kappa_13, minpoly x^4-6x^3-6x^2+6x+1, C4.
 
+CAUTION (verified): a claimed alternative tau(chi) = sqrt(5) e^{i pi/4}
+for the mod-5 character is WRONG; direct computation gives
+tau = -1.17557 + 1.90211 i = sqrt(5) e^{i 121.72 deg}, and only this
 CAUTION (verified): a claimed alternative tau(chi) = sqrt(5) e^(i pi/4)
 for the mod-5 character is WRONG; direct computation gives
 tau = -1.17557 + 1.90211 i = sqrt(5) e^(i 121.72 deg), and only this
@@ -84,6 +92,7 @@ On the unique K'un-axial free ROT-orbit (3 lower + 3 upper, 0 mixed):
 
 Certified at 80 digits (audits/hexagram_kappa7_orbit_operator.py):
   spectrum = six conjugates;  chi = S(x) x^58 on R^64;
+  ROT^T T ROT = T^{(sigma)}  exactly;
   ROT^T T ROT = T^(sigma)  exactly;
   S T S = -T  exactly  ({S,T}=0: T is S-odd);
   sector-odd compression: <u_L|T|u_L> = -<u_U|T|u_U> = -+5.3091;
@@ -93,6 +102,7 @@ with E^T E = G (trace form), det G = 4148928.
 ## 7. Gauss phase <-> T_hex spectrum  [PROVEN]
 
 For chi mod 7 order 6:  kappa_Cayley = 0.665181890014943 =
+kappa_7 = the eigenvalue of T_hex at o_0, and
 kappa_7, the eigenvalue of T_hex at o_0, and
 
     W(chi) = (1 + i lambda_0)/(1 - i lambda_0)
@@ -100,6 +110,8 @@ kappa_7, the eigenvalue of T_hex at o_0, and
                                         to 9e-16)
 
 So the spectrum of the hexagram operator determines kappa_7 and
+hence the Gauss phase W(chi).  This closes the arithmetic<->
+geometric loop at the 6-dimensional level.
 hence the Gauss phase W(chi).  This closes the arithmetic<->geometric
 loop at the 6-dimensional level.
 
@@ -130,6 +142,25 @@ The vertex block has spectrum 2k-11 with multiplicity binomial(6,k),
 k=0,...,6.  This follows from C C^T = 6I + A(Q6), and is an exact
 integer Green-function statement.
 
+**Exact connection to Hodge theory:** Q6 is bipartite.  Let P be the
+diagonal vertex-parity matrix, P(v,v)=(-1)^(Hamming weight(v)), and
+let Q=diag(P,I_192).  Then B=P C is a signed oriented incidence
+matrix, and D=[[0,B],[B^T,0]] is the corresponding discrete Dirac
+operator.  Direct block algebra gives
+
+    Q (L_conn - L_conn^(-1)) Q = D^2.
+
+Thus Knill's connection operator and the cubical Hodge Laplacian are
+not unrelated alternatives: their difference-resolvent combination
+is exactly gauge-equivalent to the Hodge Laplacian on this bipartite
+complex.  This is the parity-gauged form of the 1-dimensional
+connection/Dirac identity.
+
+**Important distinction:** L_conn itself is not the Hodge
+Laplacian and is not a positive-definite metric.  It acts on the same
+256-dimensional simplex-indexed space, but is a different canonical
+operator.  Its unimodularity does not by itself provide an integral
+Eisenstein embedding or make T_hex commute with the Hodge operator.
 **Important distinction:** L_conn is Knill's connection Laplacian,
 not the Hodge Laplacian and not a positive-definite metric.  It acts
 on the same 256-dimensional simplex-indexed space, but is a different
@@ -147,6 +178,20 @@ commutator is
     ||[T_full,L_conn]||_F^2 = 2 * 6 * 498 = 5976.
 
 The vertex Green block is Delta_0 - 11 I, so its commutator with
+T_hex has the same squared Frobenius norm 5976.  The parity-gauged
+identity above also gives ||[T_hex,D^2]||_F^2=5976, because T_hex
+is diagonal (hence commutes with P) and its six-state support is an
+independent set in Q6.  Thus the connection Laplacian supplies an
+exact integral Green coupling and an exact bridge to Hodge theory,
+but it does **not** remove the Hodge-compatibility obstruction:
+the kappa operator does not commute with D^2.
+
+Reference: O. Knill, "The energy of a simplicial complex",
+Linear Algebra and its Applications 600 (2020), 96-129,
+doi:10.1016/j.laa.2020.04.013; arXiv:1907.03369.
+The connection/Dirac relation for 1-dimensional complexes is also
+discussed in Knill, "Remarks about connection and Dirac matrices"
+(2026).
 T_hex has the same squared Frobenius norm 5976.  Thus the connection
 Laplacian supplies an exact integral Green coupling and Euler-energy
 identity, but it does **not** remove the Hodge-compatibility
@@ -176,6 +221,13 @@ Audit: audits/knill_connection_laplacian_q6.py.
   O1. Integral identification: does the Eisenstein lattice Z[omega]
       embed in the hexagram state lattice compatibly with ROT and
       the K'un sectors?  (Real isometry exists; integral one unknown.)
+  O2. Hodge compatibility: find incidence-derived Hodge data for which
+      T_full is self-adjoint and commutes with the resulting Laplacian.
+      Changing the inner product alone cannot change an algebraic
+      commutator.  Both the standard cube Laplacian and the Knill
+      connection Laplacian have the exact obstruction 5976 for the
+      stated T_full.  Any replacement must be derived from the
+      incidence complex, not chosen merely to force commutation.
 
   O2. Hodge compatibility: find an incidence-derived operator or
       deformed Hodge data for which T_full is self-adjoint and
@@ -200,6 +252,13 @@ Audit: audits/knill_connection_laplacian_q6.py.
 
 P1. The Vesica chord sqrt(3) R is the modulus of the Eisenstein
     integer 1+2 omega of norm 3.                                  [P1 proven]
+P2. Hexagon and octagon symmetries generate Q(zeta_24) with real
+    subfield Q(sqrt(2),sqrt(3)).                                  [P2 proven]
+P3. The 64-hexagram chain complex carries a C6 = (Z/7)^* action
+    commuting with B_1, and the axial orbit supports an operator
+    unitarily equivalent to multiplication by kappa_7.            [P3 proven]
+P4. The eigenvalues of that operator recover the Gauss phase
+    W(chi) of the mod-7 character via the Cayley transform.        [P4 proven]
 
 P2. Hexagon and octagon symmetries generate Q(zeta_24) with real
     subfield Q(sqrt(2),sqrt(3)).                                  [P2 proven]
