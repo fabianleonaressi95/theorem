@@ -543,7 +543,7 @@ def plateau_window_report(times, eta_cumulative, relative_range_limit=.05,
                           block_lengths=(4, 8, 16), n_boot=500, seed=0,
                           ci_relative_limit=.20, persistence_windows=3,
                           level_consistency_limit=0.5,
-                          tail_consistency_limit=0.05):
+                          tail_consistency_limit=0.05,
                           trend_linearity_limit=.80):
     """Screen plateau candidates with bootstrap CI, persistence, robustness.
 
@@ -639,12 +639,10 @@ def plateau_window_report(times, eta_cumulative, relative_range_limit=.05,
         persistence = _chunk_stability(tt, seg, relative_range_limit,
                                        relative_slope_limit, min_points)
         level_dev = abs(float(np.median(seg)) - global_med) / gscale
-                                       relative_slope_limit, min_points,
-                                       trend_linearity_limit)
         accepted = (bool(boots) and persistence >= persistence_windows and
                     all(w <= ci_relative_limit for w in ci_widths) and
                     level_dev <= level_consistency_limit and
-                    tail_stationary)
+                    tail_assessed and tail_stationary)
         rows.append({"start": i, "end_exclusive": j,
                      "start_time": float(tt[0]), "end_time": float(tt[-1]),
                      "median_eta": float(np.median(seg)),
@@ -671,5 +669,5 @@ def plateau_window_report(times, eta_cumulative, relative_range_limit=.05,
                            "tail_stationary": bool(tail_stationary),
                            "tail_assessed": bool(tail_assessed),
                            "tail_drift_deviation": tail_dev,
-                           "global_median": global_med}}
+                           "global_median": global_med,
                            "trend_linearity_limit": trend_linearity_limit}}
