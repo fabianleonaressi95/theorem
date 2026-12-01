@@ -19,12 +19,16 @@ Chain certified here:
   (mod 3 coefficients) is a well-defined C6-equivariant group
   isomorphism with kernel exactly (pi).
 
-  HONEST STATUS: phi is an ABSTRACT isomorphism of C6-modules.
-  It does NOT prove that the Vesica chord geometrically produces
-  the class [st]: the map Psi : C_0(Vesica) -> A(L_0) with
-  Psi([Q]-[P]) = [st] is still OPEN.  Also note the norm/order
-  distinction: N(pi) = 3 is a norm in Z[omega]; |h| = 3 is an
-  order in the discriminant group A(L_0).
+  GEOMETRIC QUOTIENT MAP (see audits/vesica_k7_quotient_glue_map.py):
+  With the normalized oriented centre segment AB=1 and common chord
+  P-Q=pi, define Psi(a+b*omega)=(a+b)h.  Its kernel is (pi), so it
+  induces E/(pi) ~= <h>.  The chord pi maps to zero; the centre
+  segment class 1 maps to h.  A map factoring through E/(pi) cannot
+  send the chord itself to h.  A separate 0-chain map with that
+  contradictory assignment is not claimed.
+  The isomorphism is C6-equivariant after fixing h=[st] and the
+  generator convention.  Also note norm/order distinction:
+  N(pi)=3 is a norm in Z[omega]; |h|=3 is a group order in A(L_0).
 """
 import sympy as sp
 
