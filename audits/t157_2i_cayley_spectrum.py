@@ -19,7 +19,8 @@ import json
 ZERO = (F(0), F(0))
 ONE = (F(1), F(0))
 SQRT5 = (F(0), F(1))
-PHI = (F(1, 2), F(1, 2))\nNEIGHBOUR_SCALAR = (F(1, 4), F(1, 4))
+PHI = (F(1, 2), F(1, 2))
+NEIGHBOUR_SCALAR = (F(1, 4), F(1, 4))
 
 def add(x, y):
     return (x[0] + y[0], x[1] + y[1])
