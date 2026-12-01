@@ -10,6 +10,7 @@ Two unit circles centered at 0 and 1 in C meet at
 P = 1/2 + i sqrt(3)/2, Q = 1/2 - i sqrt(3)/2.
 
     P - Q = i sqrt(3) = 1 + 2 omega,   omega = e^{2 pi i/3}
+    P - Q = i sqrt(3) = 1 + 2 omega,   omega = e^(2 pi i/3)
     N(1 + 2 omega) = 3,   3 = -omega^2 (1 - omega)^2   (3 ramifies)
 
 The Vesica chord of length sqrt(3) R is the modulus of an
@@ -34,6 +35,9 @@ Hamming-1 adjacency = 6-cube graph, B_1 incidence (64 x 192),
 Delta_0 = B_1 B_1^T with spectrum {0,2,4,...,12}, multiplicities
 C(6,k).  The K'un reference gives the combinatorial partition
 64 = 1 + 7 + 7 + 49.
+Delta_0 = B_1 B_1^T (= 6-cube graph Laplacian) with spectrum
+{0,2,4,...,12}, multiplicities C(6,k).  The K'un reference gives
+the combinatorial partition 64 = 1 + 7 + 7 + 49.
 
 Actions certified (all exact permutations):
   ROT = cyclic shift of the six lines, order 6, ROT^3 = S (swap);
@@ -54,6 +58,7 @@ So C6 = (Z/7)^* acts on the chain complex, not only on vertices.
 Reference: audits/gauss_phase_cubical_bridge.py.
 
 ## 5. Gauss phases -> Cayley kappa  [PROVEN]
+## 5. Gauss phases -> Cayley kappa  [PROVEN; classical identity]
 
 For odd primitive chi mod q:
     W(chi) = tau(chi)/(i sqrt(q)),  |W| = 1
@@ -73,6 +78,9 @@ Certified identifications:
 CAUTION (verified): a claimed alternative tau(chi) = sqrt(5) e^{i pi/4}
 for the mod-5 character is WRONG; direct computation gives
 tau = -1.17557 + 1.90211 i = sqrt(5) e^{i 121.72 deg}, and only this
+CAUTION (verified): a claimed alternative tau(chi) = sqrt(5) e^(i pi/4)
+for the mod-5 character is WRONG; direct computation gives
+tau = -1.17557 + 1.90211 i = sqrt(5) e^(i 121.72 deg), and only this
 tau yields kappa_DH = 0.284079.  The Cayley identity itself is a
 general fact, not a classification theorem.
 
@@ -85,6 +93,7 @@ On the unique K'un-axial free ROT-orbit (3 lower + 3 upper, 0 mixed):
 Certified at 80 digits (audits/hexagram_kappa7_orbit_operator.py):
   spectrum = six conjugates;  chi = S(x) x^58 on R^64;
   ROT^T T ROT = T^{(sigma)}  exactly;
+  ROT^T T ROT = T^(sigma)  exactly;
   S T S = -T  exactly  ({S,T}=0: T is S-odd);
   sector-odd compression: <u_L|T|u_L> = -<u_U|T|u_U> = -+5.3091;
 Intertwiner form (PR #660): T_hex = E M_kappa E^{-1} = D_kappa,
@@ -94,6 +103,7 @@ with E^T E = G (trace form), det G = 4148928.
 
 For chi mod 7 order 6:  kappa_Cayley = 0.665181890014943 =
 kappa_7 = the eigenvalue of T_hex at o_0, and
+kappa_7, the eigenvalue of T_hex at o_0, and
 
     W(chi) = (1 + i lambda_0)/(1 - i lambda_0)
            = 0.38651 + 0.92228 i      (matches tau/(i sqrt7)
@@ -102,6 +112,8 @@ kappa_7 = the eigenvalue of T_hex at o_0, and
 So the spectrum of the hexagram operator determines kappa_7 and
 hence the Gauss phase W(chi).  This closes the arithmetic<->
 geometric loop at the 6-dimensional level.
+hence the Gauss phase W(chi).  This closes the arithmetic<->geometric
+loop at the 6-dimensional level.
 
 ## 8. Knill connection Laplacian on the 1-skeleton of Q6  [PROVEN]
 
@@ -149,6 +161,11 @@ Laplacian and is not a positive-definite metric.  It acts on the same
 256-dimensional simplex-indexed space, but is a different canonical
 operator.  Its unimodularity does not by itself provide an integral
 Eisenstein embedding or make T_hex commute with the Hodge operator.
+**Important distinction:** L_conn is Knill's connection Laplacian,
+not the Hodge Laplacian and not a positive-definite metric.  It acts
+on the same 256-dimensional simplex-indexed space, but is a different
+canonical operator.  Its unimodularity does not by itself provide an
+integral Eisenstein embedding or a Hodge-compatible metric.
 
 For T_full, extend T_hex to the 256-dimensional simplex space by
 putting its six conjugate eigenvalues on the privileged axial vertices
@@ -175,6 +192,10 @@ doi:10.1016/j.laa.2020.04.013; arXiv:1907.03369.
 The connection/Dirac relation for 1-dimensional complexes is also
 discussed in Knill, "Remarks about connection and Dirac matrices"
 (2026).
+T_hex has the same squared Frobenius norm 5976.  Thus the connection
+Laplacian supplies an exact integral Green coupling and Euler-energy
+identity, but it does **not** remove the Hodge-compatibility
+obstruction: the kappa operator does not commute with it.
 
 Audit: audits/knill_connection_laplacian_q6.py.
 
@@ -207,10 +228,21 @@ Audit: audits/knill_connection_laplacian_q6.py.
       connection Laplacian have the exact obstruction 5976 for the
       stated T_full.  Any replacement must be derived from the
       incidence complex, not chosen merely to force commutation.
+
+  O2. Hodge compatibility: find an incidence-derived operator or
+      deformed Hodge data for which T_full is self-adjoint and
+      commutes with the resulting Laplacian.  Changing the inner
+      product alone cannot change an algebraic commutator.  The
+      standard cube Laplacian and the Knill connection Laplacian
+      both have the exact obstruction 5976 for the stated T_full.
+      Any proposed replacement must be derived from the incidence
+      complex, not chosen merely to force commutation.
+
   O3. Gauss-phase classification: for which (q, chi) does kappa(q,chi)
       generate a field sharing a quadratic subfield with
       Q(sqrt(2),sqrt(3)) = Q(zeta_24)^+?  Cases q=5,7,13 computed;
       general theorem open.
+
   O4. Spinorial/Lorentzian lift: relate the C6 Galois action to a
       spin structure on the hexagram complex (not started).
 
@@ -227,5 +259,16 @@ P3. The 64-hexagram chain complex carries a C6 = (Z/7)^* action
     unitarily equivalent to multiplication by kappa_7.            [P3 proven]
 P4. The eigenvalues of that operator recover the Gauss phase
     W(chi) of the mod-7 character via the Cayley transform.        [P4 proven]
+
+P2. Hexagon and octagon symmetries generate Q(zeta_24) with real
+    subfield Q(sqrt(2),sqrt(3)).                                  [P2 proven]
+
+P3. The 64-hexagram chain complex carries a C6 = (Z/7)^* action
+    commuting with B_1, and the axial orbit supports an operator
+    unitarily equivalent to multiplication by kappa_7.            [P3 proven]
+
+P4. The eigenvalues of that operator recover the Gauss phase
+    W(chi) of the mod-7 character via the Cayley transform.        [P4 proven]
+
 P5. The full 64-state operator extends compatibly with a Hodge
     structure.                                                    [OPEN - obstructed for standard metric]
