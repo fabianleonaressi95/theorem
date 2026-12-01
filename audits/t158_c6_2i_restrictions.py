@@ -45,6 +45,20 @@ def generated_cyclic(q):
     return {qpow(q, k) for k in range(6)}
 
 
+def generated_subgroup(generators):
+    subgroup = {IDENTITY}
+    frontier = [IDENTITY]
+    while frontier:
+        current = frontier.pop()
+        for generator in generators:
+            for candidate in (qprod(current, generator),
+                              qprod(current, qconj(generator))):
+                if candidate not in subgroup:
+                    subgroup.add(candidate)
+                    frontier.append(candidate)
+    return subgroup
+
+
 def c6_subgroup_audit(group):
     group_set = set(group)
     order6 = [
@@ -86,6 +100,8 @@ def c6_subgroup_audit(group):
     assert qpow(r, 3) == MINUS_IDENTITY
     assert qprod(x, x) == qpow(r, 3)
     assert conjugate(x, r) == qconj(r)
+    normalizer_generated = generated_subgroup([r, x])
+    assert normalizer_generated == set(normalizer)
 
     # Every C6 subgroup has the same normalizer size and lies in the same orbit.
     assert len(group_set) == 120
@@ -94,7 +110,7 @@ def c6_subgroup_audit(group):
     return {
         "order_6_elements": len(order6),
         "cyclic_order_6_subgroups": len(subgroups),
-        "conjugacy_orbits": len(conjugates) and 1,
+        "conjugacy_orbits": 1,
         "normalizer_order": len(normalizer),
         "normalizer_index": len(group) // len(normalizer),
         "normalizer_binary_dihedral_witness": True,
