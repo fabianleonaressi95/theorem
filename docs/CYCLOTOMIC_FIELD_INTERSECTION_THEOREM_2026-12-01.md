@@ -1,115 +1,140 @@
-# Three-field intersection theorem: Gauss phases and polygonal cyclotomy
+# Four-field intersection theorem: Gauss phases and polygonal cyclotomy
 
 **Date:** 2026-12-01  
-**Status:** exact Galois-theoretic theorem, conditional only on the already certified field identifications for the two phase constants.
+**Status:** exact q=5, q=7 and q=13 phase-field inputs; Galois-theoretic intersection theorem.
 
-## 1. Fields
+## 1. The phase fields and polygonal field
 
-Let
+Set
 \[
-K_5=\mathbb Q(\kappa_5),\qquad
-K_7=\mathbb Q(\kappa_7),\qquad
-F_{24}=\mathbb Q(\zeta_{24}).
+K_5=\mathbb Q(\kappa_5),\quad K_7=\mathbb Q(\kappa_7),\quad
+K_{13}=\mathbb Q(\kappa_{13}),\quad F_{24}=\mathbb Q(\zeta_{24}).
 \]
 
-The phase-field audits identify:
+| Field | Degree | Galois group | Field discriminant | Unique quadratic subfield |
+|---|---:|---|---:|---|
+| \(K_5\) | 4 | \(C_4\) | \(2000=5\cdot20^2\) | \(\mathbb Q(\sqrt5)\) |
+| \(K_7\) | 6 | \(C_6\) | \(4,148,928=12\cdot588^2\) | \(\mathbb Q(\sqrt3)\) |
+| \(K_{13}\) | 4 | \(C_4\) | \(35,152=13\cdot52^2\) | \(\mathbb Q(\sqrt{13})\) |
+| \(F_{24}\) | 8 | \(C_2^3\) | — | \(\mathbb Q(\sqrt2),\mathbb Q(\sqrt3),\mathbb Q(\sqrt6)\) |
 
-- \(K_5/\mathbb Q\) as cyclic of degree 4, with unique quadratic subfield \(\mathbb Q(\sqrt5)\);
-- \(K_7/\mathbb Q\) as cyclic of degree 6, with unique quadratic subfield \(\mathbb Q(\sqrt3)\);
-- \(F_{24}/\mathbb Q\) as Galois of degree 8 with group
-  \((\mathbb Z/24\mathbb Z)^\times\simeq C_2^3\), and quadratic subfields
-  \(\mathbb Q(\sqrt2),\mathbb Q(\sqrt3),\mathbb Q(\sqrt6)\).
+## 2. Exact q=13 Gauss phase
 
-The number-field discriminants obtained from the minimal-polynomial audits are
+Choose the primitive quartic character modulo 13 with \(\chi(2)=i\). Since 2 is primitive modulo 13, this specifies the character, and \(\chi(-1)=i^6=-1\). With
 \[
-\operatorname{disc}(K_5)=2000=5\cdot20^2,\qquad
-\operatorname{disc}(K_7)=4,148,928=12\cdot588^2.
+\tau(\chi)=\sum_{a\bmod13}\chi(a)e^{2\pi ia/13},
+\qquad W_{13}=\frac{\tau(\chi)}{i\sqrt{13}},
 \]
-For a cyclic Galois extension of even degree, the regular permutation
-representation has a unique nontrivial sign character; its quadratic
-fixed field is the unique quadratic subfield. The discriminant
-square-class therefore identifies these fields as
-\(\mathbb Q(\sqrt5)\) and \(\mathbb Q(\sqrt3)\), respectively.
-
-The relevant fundamental discriminants are:
+define
 \[
-\begin{array}{c|ccc}
-\text{quadratic field}&\mathbb Q(\sqrt2)&\mathbb Q(\sqrt3)&\mathbb Q(\sqrt6)\\
-\hline
-\text{discriminant}&8&12&24
-\end{array}
+\kappa_{13}=\frac{\operatorname{Im}W_{13}}{1+\operatorname{Re}W_{13}}.
 \]
-while \(\mathbb Q(\sqrt5)\) has discriminant 5 and
-\(\mathbb Q(\sqrt{15})\) has discriminant 60.
 
-## 2. Theorem
-
-**Theorem.** Under the field identifications above,
+The exact computation is performed in \(\mathbb Q(\zeta_{52})\), with
+\(z=\zeta_{52}\), \(i=z^{13}\), and
 \[
-\boxed{K_5\cap K_7=\mathbb Q,}
+\sqrt{13}=\sum_{a=1}^{12}\left(\frac a{13}\right)z^{4a}.
+\]
+After reducing numerator and denominator modulo \(\Phi_{52}(z)\), the exact resultant is
+\[
+\operatorname{Res}_z\!\left(\Phi_{52}(z),d(z)Y-n(z)\right)
+=\frac{2^{24}}{13^6}
+\left(Y^4-6Y^3-6Y^2+6Y+1\right)^6,
+\]
+where \(n,d\) are the reduced numerator and denominator of the Cayley expression. The denominator is invertible modulo \(\Phi_{52}\), and the quartic is irreducible over \(\mathbb Q\). Therefore the minimal polynomial is
+\[
+p_{13}(Y)=Y^4-6Y^3-6Y^2+6Y+1.
+\]
+For the stated character and exponential convention, the selected positive real root is
+\[
+\kappa_{13}\approx0.7420559691808208.
+\]
+
+The polynomial discriminant is \(562,432\); the number-field discriminant is \(35,152=13\cdot52^2\). The Galois group is \(C_4\), and its unique quadratic subfield is \(\mathbb Q(\sqrt{13})\). By the conductor–discriminant formula, the two order-four characters have conductor 52 and the quadratic character has conductor 13. Thus \(K_{13}\) is the unique quartic subfield of
+\[
+\mathbb Q(\zeta_{52})^+,
+\]
+whose degree is 12.
+
+The exact reproducible computation is audits/gauss_root_number_cayley_q13.py.
+
+## 3. Intersection theorem
+
+**Theorem.** With the fields above,
+\[
+K_5\cap K_7=\mathbb Q,\qquad
+K_5\cap K_{13}=\mathbb Q,\qquad
+K_7\cap K_{13}=\mathbb Q,
+\]
+\[
+K_5\cap F_{24}=\mathbb Q,\qquad
+K_7\cap F_{24}=\mathbb Q(\sqrt3),\qquad
+K_{13}\cap F_{24}=\mathbb Q.
+\]
+Moreover,
+\[
+K_5K_7\cap F_{24}=\mathbb Q(\sqrt3),
 \qquad
-\boxed{K_5\cap F_{24}=\mathbb Q,}
+K_{13}\cap K_5K_7F_{24}=\mathbb Q,
 \]
+and hence
 \[
-\boxed{K_7\cap F_{24}=\mathbb Q(\sqrt3),}
-\]
-and, more strongly,
-\[
-\boxed{K_5K_7\cap F_{24}=\mathbb Q(\sqrt3).}
-\]
-Consequently,
-\[
-\boxed{[K_5K_7F_{24}:\mathbb Q]=96.}
+\boxed{[K_5K_7F_{24}:\mathbb Q]=96},
+\qquad
+\boxed{[K_5K_7K_{13}F_{24}:\mathbb Q]=384}.
 \]
 
 ### Proof
 
-Because \(K_5\) and \(K_7\) are Galois, their intersection is Galois and its degree divides
-\(\gcd(4,6)=2\). Their unique quadratic subfields are different,
-\(\mathbb Q(\sqrt5)\) and \(\mathbb Q(\sqrt3)\), so the intersection is \(\mathbb Q\).
+For two finite Galois extensions, their intersection is Galois. Since \(K_5,K_{13}\) are cyclic quartic, any nontrivial intersection with either one contains its unique quadratic subfield. The quadratic subfields \(\mathbb Q(\sqrt5)\), \(\mathbb Q(\sqrt3)\), and \(\mathbb Q(\sqrt{13})\) are distinct, so the pairwise intersections among \(K_5,K_7,K_{13}\) are trivial (for \(K_7\), the intersection degree with a quartic field also divides \(\gcd(6,4)=2\)).
 
-The intersection \(K_5\cap F_{24}\) has degree dividing 4 and, if nontrivial, contains a quadratic subfield of \(K_5\), namely \(\mathbb Q(\sqrt5)\). But the quadratic subfields of \(F_{24}\) are exactly those generated by \(\sqrt2,\sqrt3,\sqrt6\). Thus this intersection is \(\mathbb Q\).
+The field \(F_{24}\) has Galois group \(C_2^3\) and quadratic subfields \(\mathbb Q(\sqrt2),\mathbb Q(\sqrt3),\mathbb Q(\sqrt6)\). Therefore \(K_5\cap F_{24}=\mathbb Q\), because \(\mathbb Q(\sqrt5)\) is not in \(F_{24}\). Also \([K_7\cap F_{24}:\mathbb Q]\) divides 2, and the common field \(\mathbb Q(\sqrt3)\) is present, so \(K_7\cap F_{24}=\mathbb Q(\sqrt3)\). Finally \(K_{13}\cap F_{24}=\mathbb Q\), since \(\mathbb Q(\sqrt{13})\) is not one of the quadratic subfields of \(F_{24}\).
 
-Similarly, \([K_7\cap F_{24}:\mathbb Q]\) divides 2. Since \(\mathbb Q(\sqrt3)\) is contained in both fields, the intersection is exactly \(\mathbb Q(\sqrt3)\).
-
-For the stronger statement, linear disjointness of \(K_5\) and \(K_7\) gives
+Because \(K_5\) and \(K_7\) are linearly disjoint,
 \[
-\operatorname{Gal}(K_5K_7/\mathbb Q)
-\simeq C_4\times C_6.
+\operatorname{Gal}(K_5K_7/\mathbb Q)\simeq C_4\times C_6.
 \]
-Its maximal elementary-2 subextension has the three quadratic subfields
+Its quadratic subfields are exactly
 \[
-\mathbb Q(\sqrt5),\quad
-\mathbb Q(\sqrt3),\quad
-\mathbb Q(\sqrt{15}).
+\mathbb Q(\sqrt5),\quad\mathbb Q(\sqrt3),\quad\mathbb Q(\sqrt{15}).
 \]
-Every subfield of \(F_{24}\) is elementary abelian over \(\mathbb Q\), because its Galois group is \(C_2^3\). The only quadratic field common to this list and the three quadratic subfields of \(F_{24}\) is \(\mathbb Q(\sqrt3)\). There cannot be a common biquadratic subfield: such a field would contain two distinct common quadratic subfields. Therefore
+Every subfield of \(F_{24}\) is elementary abelian over \(\mathbb Q\). The only common quadratic field is \(\mathbb Q(\sqrt3)\), and a common biquadratic field would require two independent common quadratic subfields. Thus
 \[
-K_5K_7\cap F_{24}=\mathbb Q(\sqrt3).
+K_5K_7\cap F_{24}=\mathbb Q(\sqrt3),
 \]
-Finally,
+and
 \[
 [K_5K_7F_{24}:\mathbb Q]
-=\frac{[K_5K_7:\mathbb Q][F_{24}:\mathbb Q]}
-{[K_5K_7\cap F_{24}:\mathbb Q]}
-=\frac{24\cdot8}{2}=96.
+=\frac{4\cdot6\cdot8}{2}=96.
+\]
+
+Let \(M=K_5K_7F_{24}\). Its quadratic subfields are generated by the independent squareclasses \(2,3,5\), namely the seven fields with squareclasses
+\[
+2,\ 3,\ 5,\ 6,\ 10,\ 15,\ 30.
+\]
+None is \(\mathbb Q(\sqrt{13})\). Since \(K_{13}/\mathbb Q\) is cyclic quartic, any nontrivial intersection \(K_{13}\cap M\) would contain its unique quadratic subfield \(\mathbb Q(\sqrt{13})\), a contradiction. Hence \(K_{13}\cap M=\mathbb Q\), and the degree multiplies by four:
+\[
+[K_5K_7K_{13}F_{24}:\mathbb Q]=4\cdot96=384.
 \]
 \(\square\)
 
-## 3. Interpretation for the Vesica–polygon–Gauss program
+## 4. Interpretation for the Vesica–polygon–Gauss program
 
-This gives a precise arithmetic compatibility statement:
+- \(K_5\) is disjoint from \(F_{24}\), with quadratic signature \(\sqrt5\).
+- \(K_7\) shares exactly \(\mathbb Q(\sqrt3)\) with \(F_{24}\).
+- \(K_{13}\) is disjoint from the entire compositum \(K_5K_7F_{24}\), with new quadratic signature \(\sqrt{13}\).
+- The four-field compositum has degree 384.
 
-- the q=5 Davenport–Heilbronn phase field is disjoint from the hexagon–octagon cyclotomic field;
-- the q=7 phase field shares exactly its quadratic factor \(\mathbb Q(\sqrt3)\) with that field;
-- combining both phase fields with the polygonal field produces a degree-96 compositum, not a degree-24 identification.
+The recurring radicals are not all the same field: \(\sqrt3\) is the precise q=7/polygonal intersection, while \(\sqrt5\) and \(\sqrt{13}\) introduce independent quadratic directions.
 
-Thus the recurring \(\sqrt3\) is not evidence that all three fields coincide. It is the exact common quadratic subfield of \(K_7\) and \(F_{24}\), and the unique nontrivial intersection of \(K_5K_7\) with \(F_{24}\).
+This is an arithmetic field-intersection theorem. It does **not** yet construct an integral Eisenstein-lattice embedding, a common representation on all 64 hexagrams, or a dynamical coupling between Gauss phases and polygonal rotations.
 
-This is a field-intersection theorem. It does **not** yet construct an integral Eisenstein-lattice embedding, a common representation on all 64 hexagrams, or a dynamical coupling between the Gauss phases and polygonal rotations.
+## 5. Reproducibility and epistemic status
 
-## 4. Reproducibility and epistemic status
+Companion audits:
+- audits/gauss_root_number_cayley_q13.py
+- audits/cyclotomic_field_intersection_theorem.py
 
-The companion audit is `audits/cyclotomic_field_intersection_theorem.py`. It checks the irreducible phase polynomials, cyclic Galois groups, number-field discriminants, the elementary-2 structure of \(\operatorname{Gal}(F_{24}/\mathbb Q)\), and the quadratic-subfield intersection argument.
+The q=13 resultant, irreducibility, field discriminant, and cyclic Galois group have been checked with exact symbolic arithmetic in the development environment. The GitHub pytest/CI workflow has not yet been run; no CI pass is claimed.
 
-**Status:** PROVED as a Galois-theoretic deduction from the certified field identifications; executable audit pending an actual run and CI result.
+**Status:** PROVED, conditional on the specified q=5, q=7 and q=13 character/phase identifications. The general classification of \(\kappa(q,\chi)\) as the modulus and character vary remains OPEN.
