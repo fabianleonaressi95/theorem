@@ -117,3 +117,47 @@ Its discriminant is consequently
 This is the full gluing datum, not merely an index calculation. It identifies the order-three subgroup of the discriminant form and its explicit generator. The gluing couples the rank-four complement and the Eisenstein plane; it is not a direct product decomposition of their discriminant groups.
 
 The audit now checks the glue vector, its rational coordinates, exact order, dual-lattice pairings, evenness/isotropy, and discriminant formula using exact integer/rational arithmetic.
+
+
+## Vesica chord and the glue subgroup: exact C6-module theorem
+
+Let \(\omega^2+\omega+1=0\), \(\mathcal E=\mathbb Z[\omega]\), and let
+\[
+\pi=1+2\omega=\omega(1-\omega).
+\]
+Its Eisenstein norm is \(N(\pi)=3\). Since \(\omega\) is a unit,
+\((\pi)=(1-\omega)\), and
+\[
+\mathcal E/(\pi)\simeq\mathbb Z/3\mathbb Z=\mathbb F_3,
+\]
+via \(a+b\omega\mapsto a+b\pmod3\). The sixth root of unity
+\(\zeta_6=1+\omega\) maps to \(2=-1\) in this quotient. Thus the
+natural \(C_6\)-action on \(\mathcal E/(\pi)\) is inversion.
+
+On the trace-lattice side, put \(g=st\) and \(h=[g]\in A(L_0)\).
+For the Galois generator \(\sigma(s)=-s,\ \sigma(t)=t^2-2\),
+\[
+\sigma(g)=-st^2+2s,
+\qquad
+\sigma(g)-2g=s-e_1\in L_0.
+\]
+Consequently \(\sigma(h)=2h=-h\). Since \(h\) has exact order three,
+the map
+\[
+\boxed{\quad
+\mathbb Z[\omega]/(1+2\omega)\longrightarrow\langle h\rangle,
+\qquad [1]\longmapsto h=[st],
+\quad}
+\]
+is a well-defined isomorphism of cyclic groups and is \(C_6\)-equivariant,
+where multiplication by \(\zeta_6\) on the left corresponds to \(\sigma\)
+on the right. This proves an exact arithmetic/representation-theoretic
+identification between the Vesica chord quotient and the order-three
+discriminant glue subgroup.
+
+**Metric limitation.** This is an isomorphism of finite \(C_6\)-modules,
+not an isometry sending the chord vector to \(g\). Their lattice norms are
+\(N(\pi)=3\) and \((g,g)=30\), respectively; no norm-preserving
+identification of those vectors is asserted. The theorem identifies the
+order-three quotient and its rotational/Galois action, not the full
+rank-six Vesica lattice with the trace lattice.
