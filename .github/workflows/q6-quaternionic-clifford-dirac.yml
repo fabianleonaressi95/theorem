@@ -4,12 +4,16 @@ on:
   push:
     paths:
       - "audits/q6_quaternionic_clifford_dirac.py"
+      - "audits/q6_quaternionic_dirac_intertwiner.py"
       - "tests/test_q6_quaternionic_clifford_dirac.py"
+      - "tests/test_q6_quaternionic_dirac_intertwiner.py"
       - ".github/workflows/q6-quaternionic-clifford-dirac.yml"
   pull_request:
     paths:
       - "audits/q6_quaternionic_clifford_dirac.py"
+      - "audits/q6_quaternionic_dirac_intertwiner.py"
       - "tests/test_q6_quaternionic_clifford_dirac.py"
+      - "tests/test_q6_quaternionic_dirac_intertwiner.py"
       - ".github/workflows/q6-quaternionic-clifford-dirac.yml"
 
 jobs:
@@ -20,9 +24,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run exact audit
-        run: python audits/q6_quaternionic_clifford_dirac.py
+      - name: Run exact Q6 audits
+        run: |
+          python audits/q6_quaternionic_clifford_dirac.py
+          python audits/q6_quaternionic_dirac_intertwiner.py
       - name: Run focused tests
         run: |
           python -m pip install pytest
-          python -m pytest -q tests/test_q6_quaternionic_clifford_dirac.py
+          python -m pytest -q tests/test_q6_quaternionic_clifford_dirac.py tests/test_q6_quaternionic_dirac_intertwiner.py
