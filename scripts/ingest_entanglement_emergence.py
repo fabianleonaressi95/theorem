@@ -69,6 +69,12 @@ def as_int(value: Any) -> int:
     except (TypeError, ValueError):
         return 0
 
+def clean_doi_candidate(value: str) -> str:
+    candidate = value.rstrip(".,;:")
+    while candidate.endswith(")") and candidate.count(")") > candidate.count("("):
+        candidate = candidate[:-1]
+    return candidate
+
 def normalize(row: dict[str, Any], row_number: int) -> dict[str, Any]:
     text = str(pick(row, FIELD_ALIASES["text"]) or "")
     title = str(pick(row, FIELD_ALIASES["title"]) or "")
@@ -83,7 +89,7 @@ def normalize(row: dict[str, Any], row_number: int) -> dict[str, Any]:
     searchable = "\\n".join([title, text, str(row.get("previewTitle") or ""),
                                str(row.get("previewDescription") or "")])
     doi_blob = "\\n".join([searchable, *url_values])
-    dois = list(dict.fromkeys(m.rstrip(".,;:") for m in DOI_RE.findall(doi_blob)))
+    dois = list(dict.fromkeys(clean_doi_candidate(m) for m in DOI_RE.findall(doi_blob)))
     themes = [name for name, pattern in THEMES.items() if re.search(pattern, searchable, re.I)]
     metrics = {k: as_int(pick(row, FIELD_ALIASES[k])) for k in ("likes", "comments", "shares")}
     return {
