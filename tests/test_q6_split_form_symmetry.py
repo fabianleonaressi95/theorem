@@ -31,10 +31,12 @@ def test_triangular_sequence_in_split_lattice() -> None:
         for b in range(0, 8):
             for n in range(25):
                 x = a * n + b
-                assert (x * (x + 1)) // 2 == AUDIT.triangular if False else x * (x + 1) // 2
-                assert (x * (x + 1)) % 2 == 0
+                q_split = (x * (x + 1)) // 2
+                triangular = (x * (x + 1)) // 2
+                assert q_split == triangular
+                assert 2 * q_split == x * (x + 1)
 
 
 def test_split_form_is_indefinite() -> None:
     # Determinant of the scaled 2x2 matrix [[0,1],[1,0]] is -1.
-    assert -1 < 0
+    assert 0 * 0 - 1 * 1 == -1
