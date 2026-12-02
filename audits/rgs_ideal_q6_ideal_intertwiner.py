@@ -7,15 +7,10 @@ by 1 - s*g_all imposes the sheet relation s = g_all and defines a
 All checks below are exact permutation/integer checks.
 """
 from __future__ import annotations
-from itertools import product
 import json
 
 N = 64
 ALL = 63
-
-
-def flip(v: int, mask: int) -> int:
-    return v ^ mask
 
 
 def q6_laplacian_on_vertex(v: int):
@@ -35,10 +30,6 @@ def embed(v: int):
 
 def tau(vector):
     return {((i + N) % (2*N)): c for i, c in vector.items()}
-
-
-def q6_antipode(vector):
-    return {(i ^ ALL): c for i, c in vector.items()}
 
 
 def apply_double_laplacian(vector):
@@ -79,7 +70,7 @@ def audit():
             rhs = add(rhs, scale(embed(w), c))
         laplacian_intertwining &= lhs == rhs
         # (s*g_all) Uv = Uv, hence (1-s*g_all) annihilates the image.
-        sg = {((idx // N)*N + ((idx % N) ^ ALL)): c
+        sg = {((1 - idx // N)*N + ((idx % N) ^ ALL)): c
               for idx, c in Uv.items()}
         image_in_ideal_sector &= sg == Uv
 
