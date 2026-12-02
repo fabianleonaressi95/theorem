@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 """Normalize social-media literature leads without treating posts as scholarly evidence.
 
-The importer is deliberately conservative:
-- preserves source text and source URL;
-- extracts DOI/URL candidates, not verified references;
-- assigns multi-label topic tags by transparent keyword rules;
-- leaves scholarly identity and epistemic status UNASSESSED.
+The importer preserves provenance, extracts unverified DOI/URL candidates, applies
+transparent multi-label keyword tags, and leaves all scientific statuses UNASSESSED.
 """
 from __future__ import annotations
 
@@ -17,8 +14,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-DOI_RE = re.compile(r"\\b10\\.\\d{4,9}/[-._;()/:A-Z0-9]+", re.I)
-URL_RE = re.compile(r"https?://[^\\s<>\\]\\)\\\"]+", re.I)
+DOI_RE = re.compile(r"\b10\.\d{4,9}/[-._;()/:A-Z0-9]+", re.I)
+URL_RE = re.compile(r'https?://[^\s<>"\]]+', re.I)
 
 FIELD_ALIASES = {
     "text": ("text", "message", "postText", "post_text", "content", "caption", "description"),
@@ -32,16 +29,16 @@ FIELD_ALIASES = {
 }
 
 THEMES = {
-    "qca_discrete_dynamics": r"quantum cellular automata|\\bqca\\b|quantum walk|local automorph",
+    "qca_discrete_dynamics": r"quantum cellular automata|\bqca\b|quantum walk|local automorph",
     "noninvertible_and_generalized_symmetry": r"non.?invertible|higher.?form|generalized symmetr|duality defect|categorical symmetr|non.?group",
-    "qft_cft_and_conformal": r"quantum field theory|\\bqft\\b|\\bcft\\b|conformal field|operator product expansion|\\bope\\b|renormaliz",
-    "gravity_holography_spacetime": r"quantum gravity|gravity|gravitational|spacetime|black hole|holograph|wormhole|\\bads[0-9]?\\b|\\bds[0-9]?\\b|de sitter",
+    "qft_cft_and_conformal": r"quantum field theory|\bqft\b|\bcft\b|conformal field|operator product expansion|\bope\b|renormaliz",
+    "gravity_holography_spacetime": r"quantum gravity|gravity|gravitational|spacetime|black hole|holograph|wormhole|\bads[0-9]?\b|\bds[0-9]?\b|de sitter",
     "condensed_matter_topology": r"condensed matter|fractional quantum hall|topological order|topological phase|anyon|spin liquid|superconduct|moir[eé]",
     "quantum_information_entanglement": r"entangl|quantum information|qubit|quantum error correction|tensor network|mutual information",
     "fermions_dirac_anomalies": r"weyl fermion|chiral fermion|dirac operator|fermion|anomal(y|ies)|overlap fermion",
     "many_body_statistical": r"many.?body|statistical mechanics|random matrix|thermalization|integrability|bethe ansatz",
     "mathematical_geometry_topology": r"discrete geometry|differential geometry|operator algebra|representation theory|lie group|lie algebra|simplicial|triangulat|lattice gauge",
-    "susy_supertrace": r"supersymmetr|\\bsusy\\b|supertrace|superalgebra|supercharge",
+    "susy_supertrace": r"supersymmetr|\bsusy\b|supertrace|superalgebra|supercharge",
 }
 
 CROSSWALK = {
@@ -110,7 +107,7 @@ def main() -> None:
         for i, row in enumerate(reader, start=2):
             records.append(normalize(row, i))
     (args.outdir / "posts.normalized.jsonl").write_text(
-        "".join(json.dumps(r, ensure_ascii=False) + "\\n" for r in records), encoding="utf-8"
+        "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records), encoding="utf-8"
     )
     counts = Counter(theme for r in records for theme in r["themes_keyword_screen"])
     summary = {
@@ -128,7 +125,7 @@ def main() -> None:
             "Engagement is not scientific significance.",
         ],
     }
-    (args.outdir / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    (args.outdir / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2, ensure_ascii=False))
 
 if __name__ == "__main__":
