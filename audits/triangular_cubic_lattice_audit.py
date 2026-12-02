@@ -6,6 +6,8 @@ Uses integer arithmetic only. Run:
 """
 from __future__ import annotations
 
+from fractions import Fraction
+
 
 def triangular(m: int) -> int:
     if m < 0:
@@ -61,13 +63,13 @@ def audit() -> None:
     # The lattice quadratic form Q(x,y)=xy/2 has
     # H=[[0,1/2],[1/2,0]]. For d=(a,a), d^T H d=a^2.
     for a in range(1, 11):
-        assert a * a == a**2
+        d_h_d = a * Fraction(a, 2) + a * Fraction(a, 2)
+        assert d_h_d == a * a
 
     assert triangular(17) == 153
     assert 541 - 100 == 21**2
     assert 1301 - 212 == 33**2
-    assert 66 * 21 == 22 * 7 * 21 / 7  # arithmetic check below is exact
-    assert 66 * 7 == 22 * 21
+    assert 66 * 7 == 22 * 21  # equivalent to 66/21 = 22/7
     assert 4 * 36525 == 1461 * 100  # exact integer check of 4 * 365.25
 
     print(f"PASS: {cases} affine triangular cumulative values checked")
