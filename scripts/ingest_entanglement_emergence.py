@@ -24,7 +24,8 @@ FIELD_ALIASES = {
     "likes": ("likesCount", "likes", "reactionsCount", "reactionCount"),
     "comments": ("commentsCount", "comments", "commentCount"),
     "shares": ("sharesCount", "shares", "shareCount"),
-    "author": ("author", "userName", "profileName", "ownerName"),
+    "author": ("author", "user/name", "userName", "profileName", "ownerName"),
+    "group_url": ("facebookUrl", "inputUrl"),
     "title": ("title", "headline", "postTitle"),
 }
 
@@ -70,20 +71,29 @@ def as_int(value: Any) -> int:
 
 def normalize(row: dict[str, Any], row_number: int) -> dict[str, Any]:
     text = str(pick(row, FIELD_ALIASES["text"]) or "")
-    urls = list(dict.fromkeys(URL_RE.findall(text)))
+    title = str(pick(row, FIELD_ALIASES["title"]) or "")
     source_url = str(pick(row, FIELD_ALIASES["url"]) or "")
+    group_url = str(pick(row, FIELD_ALIASES["group_url"]) or "")
+    # Apify's Facebook Groups Scraper uses nested URL columns and user/name.
+    url_values = [str(v) for k, v in row.items()
+                  if v and ("url" in str(k).lower() or "link" in str(k).lower())]
+    urls = list(dict.fromkeys(URL_RE.findall("\\n".join([text, *url_values]))))
     if source_url and source_url not in urls:
         urls.insert(0, source_url)
-    dois = list(dict.fromkeys(m.rstrip(".,;:") for m in DOI_RE.findall(text)))
-    themes = [name for name, pattern in THEMES.items() if re.search(pattern, text, re.I)]
+    searchable = "\\n".join([title, text, str(row.get("previewTitle") or ""),
+                               str(row.get("previewDescription") or "")])
+    doi_blob = "\\n".join([searchable, *url_values])
+    dois = list(dict.fromkeys(m.rstrip(".,;:") for m in DOI_RE.findall(doi_blob)))
+    themes = [name for name, pattern in THEMES.items() if re.search(pattern, searchable, re.I)]
     metrics = {k: as_int(pick(row, FIELD_ALIASES[k])) for k in ("likes", "comments", "shares")}
     return {
         "source_row": row_number,
         "source_platform": "Facebook",
         "source_url": source_url,
+        "group_url": group_url,
         "date_raw": str(pick(row, FIELD_ALIASES["date"]) or ""),
         "author_raw": str(pick(row, FIELD_ALIASES["author"]) or ""),
-        "title_raw": str(pick(row, FIELD_ALIASES["title"]) or ""),
+        "title_raw": title,
         "text": text,
         "urls_found": urls,
         "doi_candidates_unverified": dois,
