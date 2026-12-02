@@ -209,7 +209,6 @@ The following identifiers and records were visible in the supplied export. They 
 - [arXiv:2606.00214](https://arxiv.org/abs/2606.00214) — q-Möbius overlap / central-charge extraction lead.
 - [arXiv:2606.07380](https://arxiv.org/abs/2606.07380) — topologically enforced Lifshitz multicriticality lead.
 - [arXiv:2606.08558](https://arxiv.org/abs/2606.08558), [arXiv:2606.20472](https://arxiv.org/abs/2606.20472), [arXiv:2605.10943](https://arxiv.org/abs/2605.10943) — links supplied without enough abstract text for classification.
-- [arXiv:2606.???](https://arxiv.org/) — do not infer missing identifiers from linkless posts; recover them from the original scrape before citation.
 
 Other excerpt records include colloquium/workshop announcements, a handbook mention, a quantum-groups/hydrodynamics statement without a paper link, and the truncated cosmology announcement. They should be recovered from the original export before being added to a formal bibliography.
 
