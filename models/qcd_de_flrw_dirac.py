@@ -19,10 +19,10 @@ def _edge_matrix(dims, axis, coefficient, periodic):
             A[i, j] += v; A[j, i] -= v
     return A
 
-def build_dirac(nt=3, ns=2, dt=0.5, dx=1.0, scale_factor=(1., 1.05, 1.1)):
+def build_dirac(nt=3, ns=3, dt=0.5, dx=1.0, scale_factor=(1., 1.05, 1.1)):
     """D=sum A_mu tensor gamma_mu; time open, space periodic."""
     a = np.asarray(scale_factor, dtype=float)
-    if nt < 2 or ns < 2 or dt <= 0 or dx <= 0:
+    if nt < 2 or ns < 3 or dt <= 0 or dx <= 0:
         raise ValueError("invalid lattice dimensions or spacing")
     if a.shape != (nt,) or not np.all(np.isfinite(a)) or np.any(a <= 0):
         raise ValueError("scale_factor must contain nt positive finite values")
