@@ -41,13 +41,13 @@ An optional PySCF driver is included:
 
 ```bash
 python -m pip install pyscf
-python scripts/run_c60_sw_pyscf_dft.py --out-dir c60_pyscf_dft --xc pbe0 --basis sto-3g --grid 60
+python scripts/run_c60_sw_pyscf_dft.py --out-dir c60_pyscf_dft --xc pbe0 --basis sto-3g --density-grid 100
 # higher-quality follow-up after the pilot: --basis def2-svp
 ```
 
-It separately relaxes pristine and Stone–Wales connectivity models with RDKit MMFF94s, then performs neutral-singlet PBE0/def2-SVP DFT single points and exports electron-density cube files. The script records total energies, frontier orbital energies, density-matrix electron counts and the cube filenames.
+It separately relaxes pristine and Stone–Wales connectivity models with RDKit MMFF94s, then performs neutral-singlet PBE0 DFT single points. It evaluates both all-electron densities directly on one common Cartesian grid after rigid Kabsch alignment, exports the two densities and their difference as cube files, and reports integrated density-difference norms. It also compares per-atom Mulliken charge changes with the graph-derived change in vertex curvature load. Mulliken analysis is basis-dependent and exploratory.
 
-The GitHub Actions workflow now includes a separate DFT pilot job using PBE0/STO-3G single points. This is a minimal-basis feasibility run, not a basis-converged production result. The script's DFT single points use MMFF94s-relaxed geometries, not DFT-optimized geometries. Do not treat any pilot output as a robust molecular prediction until SCF convergence, electron count, grid quality and basis/functional sensitivity have been checked. For pointwise density subtraction, the two cube grids must first be aligned/interpolated onto the same spatial grid. A later validation should include a functional/basis sensitivity check and DFT geometry optimization.
+The GitHub Actions workflow includes a separate PBE0/STO-3G pilot. This is a minimal-basis feasibility run, not a basis-converged production result. The DFT single points use MMFF94s-relaxed geometries, not DFT-optimized geometries. The density difference includes both electronic redistribution and the effect of nuclear displacements. Mulliken charges are basis-dependent. Do not treat pilot outputs as robust molecular predictions until grid convergence, basis/functional sensitivity and DFT geometry optimization have been checked. For pointwise density subtraction, the two cube grids must first be aligned/interpolated onto the same spatial grid. The report includes the Kabsch-fit RMSD, integrated electron counts on the common grid, signed and absolute density-difference integrals, and exploratory Pearson/Spearman correlations between Mulliken charge changes and changes in vertex curvature load. A later validation should include a functional/basis sensitivity check and DFT geometry optimization.
 
 ## Reproduction
 
