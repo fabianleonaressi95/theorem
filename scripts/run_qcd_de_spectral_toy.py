@@ -1,5 +1,5 @@
 """Print exact finite-cycle spectral checks (not a cosmological fit)."""
-from .qcd_de_spectral_toy import (
+from models.qcd_de_spectral_toy import (
     analytic_delta_gamma,
     delta_one_loop_proxy,
     finite_difference_rate,
