@@ -4,7 +4,7 @@
 
 ## Construction
 
-Use a lattice of size $(N_t,N_s,N_s,N_s)$, open nearest-neighbour Euclidean time and periodic spatial directions. At time slice $j$, the spatial scale factor is $a_j>0$. Temporal edge coefficients are $1/\Delta t$; spatial edge coefficients are $1/(a_j\Delta x)$.
+Use a lattice of size $(N_t,N_s,N_s,N_s)$, open nearest-neighbour Euclidean time and periodic spatial directions with at least three sites per spatial axis (to avoid the two-site central-difference degeneracy). At time slice $j$, the spatial scale factor is $a_j>0$. Temporal edge coefficients are $1/\Delta t$; spatial edge coefficients are $1/(a_j\Delta x)$.
 
 Each oriented edge contributes a skew-symmetric matrix $A_\mu$. With the repository's Hermitian Euclidean Clifford matrices $\gamma_\mu$, define
 
