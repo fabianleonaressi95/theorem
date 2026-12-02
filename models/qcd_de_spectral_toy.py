@@ -91,8 +91,11 @@ def heat_trace(n: int, circumference: float, proper_time: float) -> float:
     """Trace exp(-s L), including the constant zero mode."""
     if not np.isfinite(proper_time) or proper_time < 0:
         raise ValueError("proper_time must be finite and nonnegative")
-    eigenvalues = np.linalg.eigvalsh(cycle_laplacian(n, circumference))
-    return float(np.sum(np.exp(-proper_time * eigenvalues)))
+    # Evaluate the known constant mode exactly instead of retaining a
+    # floating-point eigenvalue near zero at large proper_time.
+    return float(1.0 + np.sum(
+        np.exp(-proper_time * nonzero_spectrum(n, circumference))
+    ))
 
 
 def analytic_delta_gamma(n: int, a_initial: float, a_final: float) -> float:
