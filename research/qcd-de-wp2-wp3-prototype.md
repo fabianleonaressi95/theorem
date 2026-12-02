@@ -70,7 +70,7 @@ Run:
 
 ```bash
 pytest -q tests/test_qcd_de_spectral_toy.py
-python -m models.qcd_de_spectral_toy
+python scripts/run_qcd_de_spectral_toy.py
 ```
 
 The tests cover the zero mode, positive spectrum, exact pseudodeterminant scaling, cancellation of the arbitrary reference scale in the difference, logarithmic Hubble-rate identity, heat-trace limits and invalid inputs.
