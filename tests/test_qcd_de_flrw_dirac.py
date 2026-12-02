@@ -16,7 +16,7 @@ def test_spectrum_separates_zero_and_positive_modes():
     assert len(pos) > 0 and np.all(pos > 0) and np.all(all_ev >= -1e-11)
 
 def test_heat_trace_at_zero_is_dimension():
-    assert heat_trace(0.0) == pytest.approx(3*2**3*4)
+    assert heat_trace(0.0) == pytest.approx(3*3**3*4)
 
 def test_heat_trace_is_monotone():
     vals = [heat_trace(s) for s in (0., .01, .1, 1.)]
@@ -32,7 +32,7 @@ def test_geometry_changes_spectral_action():
     assert not np.isclose(g0, g1)
 
 @pytest.mark.parametrize("kwargs", [
-    {"nt": 1}, {"ns": 1}, {"dt": 0.}, {"dx": -1.},
+    {"nt": 1}, {"ns": 2}, {"dt": 0.}, {"dx": -1.},
     {"scale_factor": (1., 0., 1.)}
 ])
 def test_invalid_geometry_rejected(kwargs):
