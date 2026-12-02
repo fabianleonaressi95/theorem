@@ -48,6 +48,10 @@ The following are specific scholarly-source candidates found in the export and c
 | [Discretising 2D Fermionic CFTs](https://arxiv.org/abs/2611.11807) | Addresses exact discretisation of non-chiral fermionic 2D CFTs and spin structures. | Candidate comparator for discrete Dirac/Kähler and spin-structure work; dimension and hypotheses differ from the Q6 target. |
 | [Center anomalies without twists: torsion, exact degeneracies, and condensates](https://arxiv.org/abs/2611.21743) | Connects center anomalies, torsion, degeneracies, and condensates in a Hamiltonian setting. | Potential anomaly/torsion comparator; requires exact identification of cohomological and operator data. |
 
+## Follow-up technical dossier
+
+The eight shortlisted papers have been expanded into individual technical sheets, a comparison matrix, transfer limitations, and a staged work plan in [ENTANGLEMENT_EMERGENCE_EIGHT_PAPER_DOSSIER.md](ENTANGLEMENT_EMERGENCE_EIGHT_PAPER_DOSSIER.md). That dossier is explicitly record/abstract-level; full-PDF proof audits remain outstanding.
+
 ## Provisional THEOREM research priorities
 
 1. **Generalized/non-invertible symmetry:** highest-value interface. Build a comparison table of symmetry type, defect codimension, fusion/composition, adjoints, anomaly, and observables. Keep T120/T122 OPEN and T143 CONDITIONAL unless the exact hypotheses are met.
