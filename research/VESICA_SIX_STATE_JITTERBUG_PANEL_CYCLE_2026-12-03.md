@@ -1,0 +1,74 @@
+# Vesica six-state sector and the eight Jitterbug panels: exact graph-level bridge
+
+**Date:** 3 December 2026  
+**Status:** exact finite graph correspondence; geometric and kinematic lifts remain open.
+
+## Observation
+
+The standard Jitterbug panel audit labels its eight rigid triangular panels by sign triples in {+1,-1}^3. Their panel-contact graph is Q3: two labels are adjacent when they differ in exactly one sign.
+
+The T142 Vesica sector is the six-point regular hexagon {1, omega, omega^2, -1, -omega, -omega^2}, where omega = exp(2 pi i / 3). Its cyclic order is:
+
+1, -omega^2, omega, -1, omega^2, -omega.
+
+The antipodal involution sends position j to position j+3 modulo 6.
+
+## Exact correspondence
+
+There is no bijection between six states and eight panels. Instead, omit one antipodal pair of cube vertices. For the canonical choice (+,+,+) and (-,-,-), the six remaining labels in cyclic order are:
+
+1. (+,+,-)
+2. (+,-,-)
+3. (+,-,+)
+4. (-,-,+)
+5. (-,+,+)
+6. (-,+,-)
+
+Every consecutive pair, including the last and first, differs in exactly one sign. No other edges occur among these six vertices. Their induced subgraph is therefore exactly C6.
+
+The correspondence is:
+
+| Vesica state | Jitterbug panel |
+|---|---|
+| 1 | (+,+,-) |
+| -omega^2 | (+,-,-) |
+| omega | (+,-,+) |
+| -1 | (-,-,+) |
+| omega^2 | (-,+,+) |
+| -omega | (-,+,-) |
+
+It is a graph isomorphism from the hexagon cycle to the induced six-panel cycle and it intertwines antipodal involutions: z -> -z corresponds to epsilon -> -epsilon. The two omitted panels are themselves antipodal.
+
+The accompanying audit and tests enumerate Q3, compute the induced adjacency, verify the six-cycle and check antipodal compatibility. Deleting any of the four antipodal pairs of Q3 leaves an induced six-cycle. The chosen omitted pair is thus a coordinate convention, not a uniquely selected physical pair.
+
+## What this establishes and what remains open
+
+Established exactly: a six-state-to-six-panel-subset combinatorial correspondence compatible with antipodality. It is not a six-to-eight bijection.
+
+Not established:
+- the two omitted panels are physically absent, suppressed or dynamically redundant;
+- the six 3D panel frames reproduce the planar Vesica geometry;
+- the map is selected by the Möbius boundary phase g(t), T101 trigram phases or Gray kinematic parameter;
+- oriented hinge/frame transport compatibility along the full Gray branch;
+- a geometric immersion of Q6/64-TG;
+- a map to In2Infinity's five-solid Extended Jitterbug.
+
+The four equivalent antipodal-pair choices expose a residual Q3 symmetry choice. A physical or phase-based principle must select one, or show the result is gauge-equivalent and independent of that choice.
+
+## Next mathematical gate
+
+Use this discrete map as a seed and compare it with the SO(3) panel frames in audits/jitterbug_panel_frames.py:
+1. pull back the eight panel frames to the six selected labels;
+2. compute the six edge-relative transports around the induced cycle;
+3. compare their ordered product (cycle holonomy) with the planar six-state antipodal transport;
+4. test whether the two omitted panel frames follow from a symmetry/closure condition;
+5. only then test dependence on the Vesica coordinate and Gray pseudo-arclength.
+
+The frame/holonomy test is a new task, not part of the exact graph result. Nontrivial cycle holonomy is not automatically a defect; interpretation depends on the frame convention and chosen connection.
+
+## Reproduction
+
+    python scripts/audit_vesica_c6_jitterbug_panel_cycle.py
+    python -m unittest tests.test_vesica_c6_jitterbug_panel_cycle -v
+
+**Epistemic classification:** exact combinatorial isomorphism; candidate geometric/kinematic correspondence; global phase selection and frame transport open.
