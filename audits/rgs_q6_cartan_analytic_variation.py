@@ -216,7 +216,7 @@ def gauge_covariance_residual(links=q.LINKS, edge_values=q.EDGE_COFRAMES,
     }
     transformed_links = q.gauge_transform_links(links, gauge)
     transformed_edges = q.gauge_transform_coframe(edge_values, gauge)
-    source, _target, _ = key
+    source = key[0]
     Xprime = q.mm(q.mm(gauge[source], X), q.inv(gauge[source]))
     lhs = action_directional_derivative(
         links, edge_values, varied_link=key, X=X, cells=cells)
