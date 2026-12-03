@@ -69,6 +69,17 @@ Terminology warning: do not conflate In2Infinity's "Rhombic Cuboctahedron" with 
 
 A follow-on audit has been added on a branch stacked on PR #699. It uses the actual Gray-continuation panel frames, reconstructs each of the six shared point joints independently from its two incident panel frames, and measures relative SO(3) frame rotations along the sampled path. It also checks that the two omitted panels each retain three contacts with the selected cycle.
 
+Important limitation: the standard Jitterbug panels share point joints, not common edges. The data therefore do not define a unique hinge axis or hinge transport. The ordered product of relative frame matrices around the cycle telescopes to the identity by construction; it is explicitly classified as a frame-gauge identity, not physical holonomy or zero Cartan curvature. GitHub Actions run 47136239068 completed successfully: the exact C6 audit and 3D frame audit passed, and all 6 regression tests passed. At ds=0.02 the maximum shared-joint reconstruction residual is 2.22e-16, relative-rotation orthogonality residual 1.29e-15, determinant error 8.88e-16, and cycle-product-minus-identity residual 2.96e-15. These establish numerical consistency of the implemented frame convention only; they do not supply a physical hinge connection, Cartan curvature or nontrivial holonomy.
+
+### Candidate point-joint transport comparison (draft PR #703)
+
+A further numerical stage tests two explicit shortest-arc SO(3) transport conventions on the six selected panel contacts:
+- centroid-ray transport, mapping the joint-to-centroid ray of panel a to that of panel b;
+- a label-dependent edge-ray comparator, mapping joint-to-lowest-index-other-vertex rays.
+
+CI run 47138507150 passed the C6 audit, the existing 3D frame audit, candidate audits at ds=0.02/0.01/0.005, and 9 regression tests. The centroid-ray endpoint cycle angle converges to approximately 0.71225 rad; the edge-ray comparator converges to approximately 2.05539 rad. The sampled centroid-ray maximum approaches pi under refinement and is not claimed converged.
+
+The disagreement between the two endpoint angles (approximately 1.34313 rad) demonstrates that point-joint incidence alone does not determine a unique transport. Both constructions are geometric conventions, not physical hinge laws. This comparison therefore strengthens the open-problem statement: a physical connection must be selected by additional kinematic, variational or constitutive data, not by panel incidence alone. See PR #703 and research/VESICA_JITTERBUG_JOINT_RAY_TRANSPORT_CANDIDATE_2026-12-03.md.
 Important limitation: the standard Jitterbug panels share point joints, not common edges. The data therefore do not define a unique hinge axis or hinge transport. The ordered product of relative frame matrices around the cycle telescopes to the identity by construction; it is explicitly classified as a frame-gauge identity, not physical holonomy or zero Cartan curvature. The numerical audit and tests are committed but execution/CI validation is still pending.
 
 ## 4. Issue status and closure conditions
@@ -128,3 +139,17 @@ The immediate deliverable after the meeting should be a correspondence table wit
 - **OPEN:** the global Vesica phase map, the Q6/64-TG geometric lift, the constitutive A-field, the T B_perp action and full electromechanical validation.
 
 This document is an internal preparation note, not a statement endorsed by In2Infinity and not a claim that the Extended Jitterbug has already been reconstructed.
+
+
+## 9. New result: path-derived angular velocity and point-joint nullity (3 Dec 2026)
+
+PR #703 now includes a separate kinematic audit, validated by GitHub Actions run [47139953566](https://github.com/fabianleonaressi95/theorem/actions/runs/47139953566). It differentiates the numerical Gray continuation, reconstructs each triangular panel's spatial angular velocity from all three vertex trajectories, and cross-checks it against the derivative of the panel frame.
+
+At ds=0.02 (38 samples), residuals are:
+- rigid-panel velocity fit: 3.9632e-4;
+- frame derivative versus vertex-fit angular velocity: 1.44e-14;
+- shared-joint velocity mismatch: 3.5423e-4.
+
+For every one of the six selected C6 contacts and every sampled configuration, the point-joint angular-velocity compatibility matrix has rank 3 and nullity 3 when the two panel centroid velocities are fixed by the path. Thus the full three-vertex panel trajectories reconstruct a path tangent, but the point-joint constraint alone still leaves three angular-velocity degrees of freedom. The maximum relative angular-velocity norm is 2.83350 per unit pseudo-arclength parameter; it is not a physical angular speed.
+
+This strengthens the dossier's distinction between exact incidence, numerically reconstructed kinematics, and a physically selected connection. No mechanical hinge law, physical-time parametrization, action principle or Cartan connection has yet been derived. See `research/VESICA_JITTERBUG_KINEMATIC_ANGULAR_VELOCITY_AUDIT_2026-12-03.md`.
