@@ -1,0 +1,30 @@
+import unittest
+import numpy as np
+from scripts.audit_vesica_jitterbug_case3_static_local_isolation import audit, pack_candidate, analytic_jacobian, finite_difference_jacobian
+
+class Case3StaticLocalIsolationTests(unittest.TestCase):
+    def test_augmented_analytic_jacobian_matches_finite_difference(self):
+        z = pack_candidate()
+        J = analytic_jacobian(z)
+        Jfd = finite_difference_jacobian(z, step=1e-6)
+        self.assertEqual(J.shape, (48, 46))
+        self.assertLess(np.linalg.norm(J-Jfd)/max(1.0, np.linalg.norm(Jfd)), 1e-8)
+
+    def test_central_candidate_and_translation_gauge(self):
+        report = audit()
+        self.assertEqual(report['status'], 'PASS')
+        self.assertLess(report['residual_l2'], 1e-12)
+        self.assertEqual(report['raw_jacobian']['rank_at_1e-10_relative'], 43)
+        self.assertEqual(report['raw_jacobian']['nullity'], 3)
+        self.assertEqual(set(report['translation_gauge_fixed_jacobian']['rank_by_relative_threshold'].values()), {43})
+        self.assertGreater(report['translation_gauge_fixed_jacobian']['smallest_singular_value'], 1e-3)
+
+    def test_translation_modes_are_exact_kernel_modes(self):
+        J = analytic_jacobian(pack_candidate())
+        modes = np.zeros((46, 3))
+        for axis in range(3):
+            modes[axis:36:3, axis] = 1.0
+        self.assertLess(np.linalg.norm(J @ modes), 1e-12)
+
+if __name__ == '__main__':
+    unittest.main()
