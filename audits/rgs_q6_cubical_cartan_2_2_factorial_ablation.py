@@ -64,8 +64,11 @@ def _path_to(base, target, axes):
 
 
 def _transported_face_variation(free, base, face_base, i, j, links,
-                                varied_link, X, transport_mode):
+                                varied_link, X, transport_mode, cache=None):
     """Return based dF and metadata for one oriented face."""
+    cache_key = (tuple(free), base, face_base, i, j, transport_mode)
+    if cache is not None and cache_key in cache:
+        return cache[cache_key]
     path = _path_to(base, face_base, free)
     P, dP = av.path_and_derivative(path, links, varied_link, X)
     face = (face_base, face_base | (1 << i),
@@ -80,10 +83,14 @@ def _transported_face_variation(free, base, face_base, i, j, links,
         based_dOmega = q.madd(
             q.madd(q.mm(q.mm(dP, Omega), Pinv), based_dOmega),
             q.mm(q.mm(P, Omega), dPinv))
-    return q.lorentz_generator_from_sl2(based_dOmega), face, P
+    result = (q.lorentz_generator_from_sl2(based_dOmega), face, P)
+    if cache is not None:
+        cache[cache_key] = result
+    return result
 
 
-def _face_average(free, base, I, J, links, varied_link, X, transport_mode):
+def _face_average(free, base, I, J, links, varied_link, X, transport_mode,
+                  cache=None):
     transverse = tuple(I)
     total = [[0.0] * 4 for _ in range(4)]
     keys = []
@@ -91,7 +98,7 @@ def _face_average(free, base, I, J, links, varied_link, X, transport_mode):
         face_base = base | sum(bit << axis for bit, axis in zip(bits, transverse))
         dF, face, _ = _transported_face_variation(
             free, base, face_base, J[0], J[1], links,
-            varied_link, X, transport_mode)
+            varied_link, X, transport_mode, cache)
         keys.append((face_base, J[0], J[1]))
         for a in range(4):
             for b in range(4):
@@ -100,24 +107,30 @@ def _face_average(free, base, I, J, links, varied_link, X, transport_mode):
 
 
 def _single_face(free, base, I, J, placement, links,
-                 varied_link, X, transport_mode):
+                 varied_link, X, transport_mode, cache=None):
     if placement == "aw":
         face_base = base | sum(1 << axis for axis in I)
     else:
         face_base = base
     dF, face, _ = _transported_face_variation(
         free, base, face_base, J[0], J[1], links,
-        varied_link, X, transport_mode)
+        varied_link, X, transport_mode, cache)
     return dF, ((face_base, J[0], J[1]),)
 
 
 def _bivector(free, base, p, r, I, placement, mode,
-              links, edge_values, e_cell):
+              links, edge_values, e_cell, cache=None):
+    cache_key = (tuple(free), base, p, r, placement, mode)
+    if cache is not None and cache_key in cache:
+        return cache[cache_key]
     if mode == "cell":
         A, B = e_cell[p], e_cell[r]
-        return tuple(tuple(
+        result = tuple(tuple(
             0.5 * (A[a] * B[b] - A[b] * B[a])
             for b in range(4)) for a in range(4))
+        if cache is not None:
+            cache[cache_key] = result
+        return result
     if placement == "aw":
         face_base = base
     else:
@@ -130,8 +143,11 @@ def _bivector(free, base, p, r, I, placement, mode,
     if face_base != base:
         P = q.path_transport(_path_to(base, face_base, free), links)
         Bface = c.transport_bivector(P, Bface)
-    return tuple(tuple(0.5 * Bface[a][b] for b in range(4))
-                 for a in range(4))
+    result = tuple(tuple(0.5 * Bface[a][b] for b in range(4))
+                   for a in range(4))
+    if cache is not None:
+        cache[cache_key] = result
+    return result
 
 
 def _contract(B, dF, orientation):
@@ -143,9 +159,16 @@ def _contract(B, dF, orientation):
 
 
 def pairing_cell(free, base, links, edge_values, varied_link, X,
-                 placement, sampling, bivector_mode, transport_mode):
-    e_cell, _ = av.cell_coframe_and_derivative(
-        free, base, links, edge_values, varied_link, X)
+                 placement, sampling, bivector_mode, transport_mode,
+                 cache=None, e_cache=None):
+    e_key = (tuple(free), base)
+    if e_cache is not None and e_key in e_cache:
+        e_cell = e_cache[e_key]
+    else:
+        e_cell, _ = av.cell_coframe_and_derivative(
+            free, base, links, edge_values, varied_link, X)
+        if e_cache is not None:
+            e_cache[e_key] = e_cell
     total = 0.0
     split_records = []
     for p, r in itertools.combinations(range(4), 2):
@@ -158,15 +181,15 @@ def pairing_cell(free, base, links, edge_values, varied_link, X,
         for pos in placements:
             B = _bivector(
                 free, base, p, r, I, pos, bivector_mode,
-                links, edge_values, e_cell)
+                links, edge_values, e_cell, cache)
             if sampling == "single":
                 dF, face_keys = _single_face(
                     free, base, I, J, pos, links, varied_link, X,
-                    transport_mode)
+                    transport_mode, cache)
             else:
                 dF, face_keys = _face_average(
                     free, base, I, J, links, varied_link, X,
-                    transport_mode)
+                    transport_mode, cache)
             value = _contract(B, dF, orientation)
             placement_values.append(value)
             split_records.append({
@@ -179,13 +202,15 @@ def pairing_cell(free, base, links, edge_values, varied_link, X,
 
 def evaluate_configuration(links, edge_values, varied_link, X, cells,
                            placement, sampling, bivector_mode,
-                           transport_mode, target=None):
+                           transport_mode, target=None, cache=None,
+                           e_cache=None):
     value = 0.0
     cell_records = {}
     for free, base in cells:
         cell_value, splits = pairing_cell(
             free, base, links, edge_values, varied_link, X,
-            placement, sampling, bivector_mode, transport_mode)
+            placement, sampling, bivector_mode, transport_mode,
+            cache, e_cache)
         value += cell_value
         cell_records[(tuple(free), base)] = {
             "value": cell_value, "splits": splits,
@@ -217,10 +242,11 @@ def run_factorial_matrix(links=q.LINKS, edge_values=q.EDGE_COFRAMES):
         for generator_index, X in enumerate(basis):
             target = av.action_directional_derivative_split(
                 links, edge_values, key, X, cells=cells)
+            cache, e_cache = {}, {}
             for P, A, B, T in configurations:
                 result = evaluate_configuration(
                     links, edge_values, key, X, cells, P, A, B, T,
-                    target=target)
+                    target=target, cache=cache, e_cache=e_cache)
                 records.append({
                     "link": key, "hamming_weight": weight,
                     "generator": generator_index,
