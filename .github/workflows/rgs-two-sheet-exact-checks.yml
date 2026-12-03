@@ -7,7 +7,7 @@ on:
       - research/two-sheeted-coverings-q6
     paths:
       - "audits/rgs_q6_two_sheeted_exact_checks.py"
-      - "audits/bagua_rishon_so10_exact_checks.py"
+      - "audits/bagua_rishon_so10_exact_checks.py"\n      - "audits/rgs_quaternionic_tetrad_bridge.py"\n      - "docs/RGS_QUATERNIONIC_TETRAD_GAUGE_AUDIT.md"
       - ".github/workflows/rgs-two-sheet-exact-checks.yml"
   pull_request:
     paths:
