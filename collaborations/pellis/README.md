@@ -11,6 +11,7 @@ This folder contains the source-grounded technical material and the four-documen
 2. [Geometric Self-Adjoint Operators](07_GEOMETRIC_SELF_ADJOINT_OPERATORS.md) — finite two-sector construction, Q6 operators, connection Laplacians and continuum obligations.
 3. [RGS–PSU–PRISM Integration](08_RGS_PSU_PRISM_INTEGRATION.md) — Q6, PRISM, Poincaré sphere, D6/Fibonacci and PSU/Anti-Twin status.
 4. [Computational Verification](09_COMPUTATIONAL_VERIFICATION.md) — scripts, tests, exact/numerical evidence and clean-room rerun protocol.
+5. [First Exact Operator Intertwiner](10_FIRST_EXACT_OPERATOR_INTERTWINER.md) — a proved 64-dimensional ideal-selected scalar Q6 double-cover theorem, with exact finite proof and scope limits.
 
 ## Supporting technical notes
 
