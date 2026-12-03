@@ -34,6 +34,7 @@ The main research strands include:
 - **Q6 and QLG:** the 64-state six-bit configuration space, its graph and cell structures, discrete Dirac constructions, and the question of how quaternionic or two-component fibres can be related to Lorentzian spinors.
 - **Binary icosahedral geometry:** the group (2I), its irreducible representations, the Poincaré quotient (S^3/2I), and Rumin-type spectral and analytic-torsion calculations.
 - **Gauge theory and QFT:** Wilson operators, gauge-covariant discrete operators, QCD-related constructions, and continuum-resolvent questions.
+- **Quantum matter and emergent geometry literature map (2026-12-02):** [research/QUANTUM_MATTER_EMERGENT_GEOMETRY_LITERATURE_MAP_2026-12-02.md](research/QUANTUM_MATTER_EMERGENT_GEOMETRY_LITERATURE_MAP_2026-12-02.md) — triages the supplied research-group scrape into graph-emulated geometry, fracton/higher-rank gauge theories, topological order and anomalies, fermionic stabilizers, quantum LDPC codes, CFT/Lindbladian dynamics, chirality, QCA/K-theory and cosmology. External posts are explicitly treated as discovery leads, not validation of THEOREM claims.
 - **Einstein–Cartan and teleparallel gravity:** algebraic torsion, spin currents, Weyssenhoff-fluid assumptions, and the distinction between phenomenological closures and field-equation-derived results.
 - **Quantum-light and emergent-spacetime foundations:** a critical mathematical review of candidate geometric models, with conjectural physical interpretations kept separate from established results.
 
