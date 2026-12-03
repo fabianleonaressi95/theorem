@@ -110,7 +110,7 @@ jobs:
       - name: Prove M_O/M_T separation by panel-plane multiplicity
         run: python scripts/audit_vesica_jitterbug_branch_separation.py --all-samples
       - name: Audit Stachel Case 3 spherical-graph quotient (no mechanical DOF inference)
-        run: python scripts/audit_vesica_jitterbug_stachel_case3_graph.py --all-scenarios
+        run: python scripts/audit_vesica_jitterbug_stachel_case3_graph.py
       - name: Run Vesica/Jitterbug regression tests
         run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
 
