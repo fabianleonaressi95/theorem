@@ -208,3 +208,12 @@ If matter couples only to \(g_+\), the operational meaning of a path through the
 5. Only after these steps, investigate Lorentzian numerical solutions and throat conditions.
 
 **Conclusion:** P3 now has an explicit, auditable first-order action and a clear variational/constraint roadmap. The decisive result—whether the torsionful two-sheet theory has the required constraint structure and a healthy spectrum—remains an open calculation.
+
+
+## 12. Canonical follow-up and conditional torsionless reduction
+
+The companion note [P3.1 — Canonical 3+1 structure and torsionless bimetric branch](P3_1_CANONICAL_3PLUS1_TORSIONLESS_BIMETRIC_BRANCH_2026-12-03.md) now records the first-order canonical split, the primary momentum relations, the role of temporal coframe/connection components as multipliers, and the conditional elimination of auxiliary connections.
+
+**Important refinement:** the general torsionful independent-connection extension is still not proved ghost-free. However, in vacuum, with invertible coframes and no additional torsion/connection operators, the Einstein–Cartan connection equations impose \(T_+=T_-=0\) separately. On the symmetric-vierbein branch, the reduced action is the standard metric bimetric theory with its established ghost-free constraint structure. That result applies only after the reduction and branch conditions are verified; it does not establish a propagating torsional Anti-Twin sector.
+
+The exact lapse/shift Poisson-bracket analysis and explicit relative-Lorentz reduction remain open.
