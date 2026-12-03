@@ -29,7 +29,7 @@ def normal_basis_intertwiner():
         if not any(coeffs):
             continue
         v = sp.Matrix(coeffs)
-        cols = [power(sigma, j) * v for j in range(6)]
+        cols = [sigma**j * v for j in range(6)]
         X = sp.Matrix.hstack(*cols)
         det = sp.factor(X.det())
         if det != 0:
@@ -61,8 +61,9 @@ def audit():
     )
     # Similarity preserves characteristic polynomial: the two weighted
     # operators cannot be directly similar (nor jointly C6-intertwined).
-    char_A = sp.factor(A_DIR.charpoly().as_expr())
-    char_M = sp.factor(M_KAPPA7.charpoly().as_expr())
+    x = sp.Symbol("x")
+    char_A = sp.factor(A_DIR.charpoly(x).as_expr())
+    char_M = sp.factor(M_KAPPA7.charpoly(x).as_expr())
     assert char_A == (sp.Symbol("x") - 1) * (sp.Symbol("x") - sp.Rational(1,5))**5
     assert char_M == sp.Symbol("x")**6 - 249*sp.Symbol("x")**4 + 171*sp.Symbol("x")**2 - 27
     assert char_A != char_M
