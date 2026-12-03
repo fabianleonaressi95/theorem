@@ -77,7 +77,7 @@ def cell_coframe_and_derivative(free, base, links, edge_values,
             a, b, _ = q.edge_key(start, end)
             E = edge_values[(a, b)]
             dE = ZERO
-            if varied_coframe == (a, b, None):
+            if varied_coframe is not None and varied_coframe[:2] == (a, b):
                 dE = q.hermitian_vector(tuple(
                     1.0 if n == varied_coframe[2] else 0.0
                     for n in range(4)))
