@@ -47,6 +47,17 @@ GitHub Actions run **47138079323** completed successfully. It ran the exact C6 a
 
 The final angle is converging under refinement: the difference between the 0.01 and 0.005 results is about (9.63\times10^{-5}) rad. The sampled maximum moves toward \(\pi\) as the step is refined; it is therefore not reported as a converged maximum. It may be associated with a near-half-turn region and needs a dedicated local refinement and conditioning audit.
 
+### Noncanonical edge-ray comparator
+
+A second local rule was added to expose the underdetermination of point-joint transport. At each contact it selects the lowest-index non-joint vertex in each incident panel and maps the two joint-to-vertex edge rays by a shortest-arc rotation. This is deliberately label-dependent and is not proposed as the physical rule.
+
+Its final cycle angle under refinement is:
+- ds=0.02: 2.055862 rad;
+- ds=0.01: 2.055482 rad;
+- ds=0.005: 2.055387 rad.
+
+The centroid-ray rule gives 0.712253 rad at ds=0.005. The two well-defined conventions therefore yield materially different endpoint cycle angles (difference about 1.34313 rad). This is a concrete demonstration that the point-joint incidence alone does not select a unique transport. The edge-ray comparator is a sensitivity test, not a competing physical prediction.
+
 At the initial configuration all six source/target ray dot products equal (-1/3), and each shortest-arc link angle is (\arccos(-1/3)\approx1.910633) rad. Despite these nontrivial individual link rotations, the ordered six-link product is the identity at that symmetric initial configuration. Along the Gray continuation it becomes nontrivial.
 
 The maximum residuals for the ds=0.02 candidate audit were:
@@ -69,4 +80,4 @@ What is not established:
 - convergence of the entire holonomy profile, especially the near-\(\pi\) maximum;
 - a variational principle, action, or constitutive law selecting this transport.
 
-The correct epistemic label is **GEOMETRIC CONNECTION CANDIDATE / NUMERICALLY VERIFIED UNDER DECLARED CONVENTION**. The next test is to compare this rule against alternative natural joint-local constructions (for example, transports using the two panel-edge rays at the shared joint) and determine whether any invariant survives those choices. A physical interpretation requires independent kinematic or variational justification.
+The correct epistemic label is **GEOMETRIC CONNECTION CANDIDATE / NUMERICALLY VERIFIED UNDER DECLARED CONVENTION**. The second local rule produces a different endpoint holonomy, confirming that the transport convention is underdetermined by point-joint incidence. The next test is to compare this rule against alternative natural joint-local constructions (for example, transports using the two panel-edge rays at the shared joint) and determine whether any invariant survives those choices. A physical interpretation requires independent kinematic or variational justification.
