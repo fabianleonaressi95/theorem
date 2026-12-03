@@ -441,3 +441,32 @@ which is the projection of torsion onto the selected internal 2-plane; it does *
 | Existence of a nontrivial stationary solution | **OPEN** until the connection class and coframe/polarization constraints are fixed |
 
 **Practical conclusion.** The current \(S_{TB}\) proposal is not yet a completed Cartan/Palatini model. The unrestricted connection equation can obstruct nonzero \(u\), while a metric-compatible or block-restricted connection changes the equation. This is a genuine model-selection decision, not a free coefficient to be fitted. The former §7 statement that the spin-connection variation was undefined is withdrawn.
+
+
+### 11.2.1 Explicit internal metric-compatible \(SO(2)\) case
+
+Specialize to \(n_f=2\), an orthonormal internal coframe, and vary the
+internal metric-compatible connection \(\omega_{ij}=-\omega_{ji}\).
+There is one independent component,
+\(\delta\omega^1{}_2=-\delta\omega^2{}_1\) in the Euclidean
+internal convention. Its coefficient in the first variation is
+\[
+\kappa\,(u_1E^2-u_2E^1)\wedge\star(E^1\wedge E^2).
+\]
+The forms \(E^1\wedge\star Q\) and \(E^2\wedge\star Q\) are
+linearly independent, so the connection equation forces
+\[
+u_1=u_2=0.
+\]
+The same conclusion follows in a nondegenerate two-dimensional
+pseudo-orthonormal internal plane: the metric signs change the
+coefficient convention but not the linear independence of the two
+(N−1)-forms.
+
+Therefore the literal proposed \(n_f=2\) action with a freely varied
+internal metric-compatible \(SO(2)\) connection has no stationary
+point with nonzero internal polarization. A nontrivial model requires
+changing the field content or allowed connection variations, or adding
+terms whose connection variation balances this source. Those are new
+model assumptions, not consequences of the present \(T\cdot B_\perp\)
+term.
