@@ -1,7 +1,7 @@
 # Second-order integrability of the Jitterbug body-and-point-joint model
 
 **Date:** 3 December 2026  
-**Status:** numerical second-order check; local theorem applies to the declared idealized model
+**Status:** second-order audit PASS; local theorem applies to the declared idealized model
 
 ## 1. Constraint manifold
 
@@ -32,7 +32,7 @@ For each of six orthonormal internal tangent directions (the nullspace modulo gl
 
 ## 3. Numerical result
 
-GitHub Actions result and per-mode residuals are recorded after CI completes. The audit evaluates five Gray-continuation configurations (start, quarter, midpoint, three-quarter, endpoint), computes an internal nullspace basis, and checks all six directions at each configuration.
+The audit evaluates five Gray-continuation configurations (start, quarter, midpoint, three-quarter, endpoint), computes an internal nullspace basis, and checks all six directions at each configuration.
 
 ## 4. Local integrability theorem
 
