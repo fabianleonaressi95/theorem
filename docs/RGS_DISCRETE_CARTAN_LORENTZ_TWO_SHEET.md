@@ -99,3 +99,8 @@ The GitHub Actions workflow runs this audit together with the existing Q6, Bagua
 | Lorentz-covariant discrete Cartan action and field equations | OPEN |
 | Six-to-four physical cut-and-project and continuum limit | OPEN |
 | Wormhole throat, regularity, traversability and energy conditions | OPEN |
+
+
+## 7. Automated result
+
+GitHub Actions run [47102420197](https://github.com/fabianleonaressi95/theorem/actions/runs/47102420197) completed successfully on the branch head for the Q6 double-cover, Bagua/Clifford, gauge/quaternionic-tetrad, and Lorentzian Cartan/two-sheet audit scripts. The Lorentz Lie-algebra commutator test was corrected to sum over the structure constants before this successful run.
