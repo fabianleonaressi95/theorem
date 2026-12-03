@@ -1,0 +1,31 @@
+name: Vesica to K7 quotient-glue exact audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "audits/vesica_k7_quotient_glue_map.py"
+      - "tests/test_vesica_k7_quotient_glue_map.py"
+      - "docs/T159_VESICA_K7_QUOTIENT_GLUE.md"
+      - ".github/workflows/vesica-k7-quotient-glue.yml"
+  pull_request:
+    paths:
+      - "audits/vesica_k7_quotient_glue_map.py"
+      - "tests/test_vesica_k7_quotient_glue_map.py"
+      - "docs/T159_VESICA_K7_QUOTIENT_GLUE.md"
+      - ".github/workflows/vesica-k7-quotient-glue.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-quotient-glue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy pytest
+      - name: Run exact Vesica-to-K7 audit
+        run: python audits/vesica_k7_quotient_glue_map.py
+      - name: Run focused regression test
+        run: python -m pytest -q tests/test_vesica_k7_quotient_glue_map.py

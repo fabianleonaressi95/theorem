@@ -1,6 +1,6 @@
 # T144 — Cumulative Molien–Hilbert counting of 2I invariants and the odd-degree polynomial correspondence
 
-**Classification:** proved exact theorem for the trivial isotypic component (invariant ring of the defining representation of the binary icosahedral group); a separately stated conjecture for the remaining eight irreducible representations; one coefficient of the compared polynomial is explicitly left unexplained.
+**Classification:** proved exact theorem for the trivial isotypic component and proved general quadratic/linear asymptotics for all nine irreducible covariants by the Molien pole argument in §5; the additive constant of the compared polynomial is explicitly left unexplained.
 
 **Dependencies:** T021/T032 (Molien covariant numerators for the nine irreps of \(2I\)); T034 (exact reconstruction of the nine-character table of \(2I\)); Klein's classical presentation of the invariant ring of the binary polyhedral groups.
 
@@ -142,33 +142,88 @@ the quadratic coefficient \(1/240=2\cdot\frac{1}{480}\) is twice the Ehrhart are
 
 **Open coefficient.** The constant \(\frac12\) of \(f\) is *not* reproduced: no \(D_r\) equals \(\frac12\), and \(f\) must be regarded as \(N(m)+\frac12-D_{m\bmod60}\) on odd \(m\), i.e. the comparison fixes only the two nonconstant coefficients. Whether \(\frac12\) has an invariant-theoretic origin (covariants, a reduced count, or an unrelated normalization) is unresolved.
 
-## 5. Conjecture for the nine irreducible representations
+## 5. General nine-irrep leading and linear coefficients — proved
 
-Let \(\rho\) run over the nine irreducible representations of \(2I\) with dimensions \(d_\rho\in\{1,2,2,3,3,4,4,5,6\}\) (so \(\sum_\rho d_\rho^{2}=120\); see `src/t032_2i_molien.py`), and let \(b_{k,\rho}\) be the multiplicity of \(\rho\) in \(\operatorname{Sym}^{k}\mathbb C^{2}\). Numerical-exact verification (rational arithmetic, all classes modulo \(60\), degrees through \(3600\)) shows that each cumulative multiplicity
-
+Let \(\rho\) run over the nine irreducible representations of \(2I\), let \(d_\rho\) be its dimension, and let \(b_{k,\rho}\) be the multiplicity of \(\rho\) in \(\operatorname{Sym}^{k}\mathbb C^{2}\). Define
 \[
-B_\rho(m)=\sum_{k\le m}b_{k,\rho}
+B_\rho(m)=\sum_{k=0}^{m}b_{k,\rho}.
 \]
-
-is a quasipolynomial with quadratic coefficient
-
+The equivariant Molien formula is
 \[
-[m^{2}]B_\rho(m)=\frac{d_\rho}{240}=\frac{d_\rho}{2|2I|},
-\tag{10}
+M_\rho(t)=\sum_{k\geq0}b_{k,\rho}t^k
+=\frac1{120}\sum_{g\in2I}
+\frac{\overline{\chi_\rho(g)}}{\det(I-t\,U(g))},
 \]
+where \(U\) is the faithful defining two-dimensional representation of \(2I\subset SU(2)\). The cumulative generating function is \(M_\rho(t)/(1-t)\).
 
-and a linear coefficient taking the two values \(0\) and \(d_\rho/120\) according to parity class. This suggests the general law
+### 5.1 Quadratic coefficient
 
+Only the identity has eigenvalue \(1\) in \(U\). Its summand is
 \[
-B_\rho(m)\sim \frac{d_\rho}{240}\,m^{2}+\frac{d_\rho}{120}\,m+O(1),
-\tag{11}
+\frac{d_\rho}{120(1-t)^2}.
 \]
+After cumulative summation this contributes
+\[
+\frac{d_\rho}{120(1-t)^3}.
+\]
+Since
+\[
+[t^m](1-t)^{-3}=\binom{m+2}{2}
+=\frac12m^2+\frac32m+1,
+\]
+and all nonidentity terms have pole order at most two at roots of unity other than \(t=1\), the quadratic coefficient is exactly
+\[
+\boxed{[m^2]B_\rho(m)=\frac{d_\rho}{240}
+=\frac{d_\rho}{2|2I|}.}
+\]
+This holds for all nine irreducibles, not merely for the finite range tested in the earlier audit.
 
-consistent with \(\sum_\rho d_\rho\,b_{k,\rho}=k+1=\dim\operatorname{Sym}^{k}\mathbb C^{2}\). **Status: conjecture.** A proof requires the symbolically derived equivariant Molien series for each of the nine numerators \(N_\rho(t)\), not only the exact finite verification performed here. No constant term \(1/2\) occurs in any of the nine cumulative series tested.
+### 5.2 Parity-dependent linear coefficient
+
+Let \(\epsilon_\rho\in\{\pm1\}\) be the central character, so
+\[
+\chi_\rho(-I)=\epsilon_\rho d_\rho.
+\]
+The central element \(-I\) contributes
+\[
+\frac{\epsilon_\rho d_\rho}{120(1+t)^2}
+\]
+to \(M_\rho(t)\), hence
+\[
+\frac{\epsilon_\rho d_\rho}{120(1-t)(1+t)^2}
+\]
+to the cumulative generating function. Its coefficient sequence has linear term
+\[
+\frac{\epsilon_\rho d_\rho}{240}(-1)^m m.
+\]
+All noncentral elements have distinct eigenvalues in \(U\), so their cumulative contributions have at most simple poles and affect only bounded periodic terms. Combining the identity and central contributions gives
+\[
+\boxed{
+B_\rho(m)=
+\frac{d_\rho}{240}m^2+
+\frac{d_\rho}{240}\left(3+\epsilon_\rho(-1)^m\right)m
++O(1),
+}
+\]
+where \(O(1)\) is bounded and periodic. Thus the linear coefficient is \(d_\rho/60\) on one parity and \(d_\rho/120\) on the other:
+- if \(\epsilon_\rho=+1\), it is \(d_\rho/60\) for even \(m\), \(d_\rho/120\) for odd \(m\);
+- if \(\epsilon_\rho=-1\), the two values are reversed.
+
+**Correction to the previous wording:** the linear coefficients are not \(0\) and \(d_\rho/120\). The formula above follows directly from the identity and central \(-I\) poles and supersedes that statement.
+
+### 5.3 Quasipolynomial period
+
+Every eigenvalue of \(U(g)\) is a root of unity whose order divides the order of \(g\). The element orders in \(2I\) are \(1,2,3,4,5,6,10\), so the cumulative Molien coefficients are quasipolynomial with period dividing
+\[
+\operatorname{lcm}(1,2,3,4,5,6,10)=60.
+\]
+The T032 exact numerator representation independently gives the same period through the denominator \((1-t^{12})(1-t^{20})\).
+
+The additive constant \(1/2\) in the separate comparison polynomial \(f\) remains unexplained; this pole calculation determines the quadratic and linear coefficients, not that constant.
 
 ## 6. Scope
 
-The proved content of this record is the exact quasipolynomial (6)–(8) for the trivial isotypic component of \(2I\) and the exact coefficient correspondence (9) on odd degrees. The generalization (11) is a conjecture with exact finite verification; the constant \(\frac12\) of \(f\) is unexplained; no connection to the Mandelbrot family \(z^{2}+c\), to Poincaré maps, or to the Q6–RGS spectral program is established or claimed.
+The proved content of this record is the exact quasipolynomial (6)–(8) for the trivial isotypic component of \(2I\) and the exact coefficient correspondence (9) on odd degrees. The nine-irrep quadratic and parity-dependent linear coefficient laws are proved by the Molien pole argument above; the additive constant \(\frac12\) of \(f\) remains unexplained. No connection to the Mandelbrot family \(z^{2}+c\), to Poincaré maps, or to the Q6–RGS spectral program is established or claimed.
 
 ---
 
