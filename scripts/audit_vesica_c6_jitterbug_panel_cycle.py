@@ -1,0 +1,148 @@
+"""Exact combinatorial Vesica C6 -> Jitterbug panel-cycle correspondence.
+
+The map is a graph isomorphism onto the induced six-panel subgraph obtained
+by deleting one antipodal pair from the panel-contact cube Q3. It is not a
+3D frame-field equivalence or a kinematic embedding.
+"""
+from __future__ import annotations
+
+import json
+from itertools import product
+from pathlib import Path
+import argparse
+
+
+# Bits are converted to panel signs by 0 -> +1 and 1 -> -1.
+# This cyclic order follows the six unit-circle points
+# 1, -omega^2, omega, -1, omega^2, -omega.
+VESICA_CYCLE = (
+    (1, 1, -1),   # 001
+    (1, -1, -1),  # 011
+    (1, -1, 1),   # 010
+    (-1, -1, 1),  # 110
+    (-1, 1, 1),   # 100
+    (-1, 1, -1),  # 101
+)
+OMITTED_ANTIPODAL_PAIR = ((1, 1, 1), (-1, -1, -1))
+
+
+def hamming_distance(a: tuple[int, ...], b: tuple[int, ...]) -> int:
+    return sum(x != y for x, y in zip(a, b))
+
+
+def cube_vertices() -> tuple[tuple[int, int, int], ...]:
+    return tuple(product((1, -1), repeat=3))
+
+
+def cube_edges(vertices=None) -> set[tuple[tuple[int, ...], tuple[int, ...]]]:
+    vertices = cube_vertices() if vertices is None else tuple(vertices)
+    edges = set()
+    for i, a in enumerate(vertices):
+        for b in vertices[i + 1:]:
+            if hamming_distance(a, b) == 1:
+                edges.add((a, b))
+    return edges
+
+
+def canonical_edge(a, b):
+    return tuple(sorted((tuple(a), tuple(b))))
+
+
+def audit() -> dict:
+    vertices = cube_vertices()
+    omitted = set(OMITTED_ANTIPODAL_PAIR)
+    selected = tuple(v for v in vertices if v not in omitted)
+    selected_edges = {
+        canonical_edge(a, b)
+        for a, b in cube_edges(selected)
+    }
+    cycle_edges = {
+        canonical_edge(VESICA_CYCLE[i], VESICA_CYCLE[(i + 1) % 6])
+        for i in range(6)
+    }
+    degrees = {v: 0 for v in selected}
+    for a, b in selected_edges:
+        degrees[a] += 1
+        degrees[b] += 1
+
+    # Every antipodal pair in Q3 gives an equivalent six-cycle deletion.
+    antipodal_pairs = []
+    for v in vertices:
+        w = tuple(-x for x in v)
+        pair = tuple(sorted((v, w)))
+        if pair not in antipodal_pairs:
+            antipodal_pairs.append(pair)
+    all_four_are_cycles = True
+    for pair in antipodal_pairs:
+        remaining = [v for v in vertices if v not in set(pair)]
+        edges = cube_edges(remaining)
+        deg = {v: 0 for v in remaining}
+        for a, b in edges:
+            deg[a] += 1
+            deg[b] += 1
+        all_four_are_cycles = all_four_are_cycles and (
+            len(edges) == 6 and all(d == 2 for d in deg.values())
+        )
+
+    # Antipodal involution is preserved by the cyclic correspondence.
+    antipodal_ok = all(
+        VESICA_CYCLE[(i + 3) % 6] ==
+        tuple(-x for x in VESICA_CYCLE[i])
+        for i in range(6)
+    )
+
+    return {
+        "status": "PASS" if (
+            len(vertices) == 8
+            and len(selected) == 6
+            and len(selected_edges) == 6
+            and selected_edges == cycle_edges
+            and all(d == 2 for d in degrees.values())
+            and antipodal_ok
+            and len(antipodal_pairs) == 4
+            and all_four_are_cycles
+        ) else "FAIL",
+        "classification": "EXACT_COMBINATORIAL_GRAPH_ISOMORPHISM",
+        "vesica_cyclic_order": [
+            "1", "-omega^2", "omega", "-1", "omega^2", "-omega"
+        ],
+        "panel_cycle": [list(v) for v in VESICA_CYCLE],
+        "omitted_antipodal_panels": [list(v) for v in OMITTED_ANTIPODAL_PAIR],
+        "counts": {
+            "Q3_panel_vertices": len(vertices),
+            "selected_panels": len(selected),
+            "induced_edges": len(selected_edges),
+            "selected_panel_degrees": sorted(degrees.values()),
+            "antipodal_pairs_in_Q3": len(antipodal_pairs),
+            "antipodal_pair_deletions_yielding_C6": 4 if all_four_are_cycles else 0,
+        },
+        "checks": {
+            "induced_edges_equal_cycle_edges": selected_edges == cycle_edges,
+            "all_selected_degrees_two": all(d == 2 for d in degrees.values()),
+            "antipodal_involution_intertwined": antipodal_ok,
+            "all_antipodal_pair_deletions_are_C6": all_four_are_cycles,
+        },
+        "limitations": [
+            "No bijection from six Vesica states to all eight panels is claimed.",
+            "The chosen omitted antipodal pair is a coordinate convention, not a phase-selected physical result.",
+            "No equality of 3D panel frames, hinge transports, or Gray-path dynamics is proved.",
+            "The map does not construct the Q6/64-TG geometric immersion.",
+        ],
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=None)
+    args = parser.parse_args()
+    result = audit()
+    rendered = json.dumps(result, indent=2)
+    if args.output:
+        args.output.write_text(rendered + "\\n", encoding="utf-8")
+    print(rendered)
+    if result["status"] != "PASS":
+        raise SystemExit("Vesica/Jitterbug panel-cycle audit failed")
+
+
+if __name__ == "__main__":
+    main()
