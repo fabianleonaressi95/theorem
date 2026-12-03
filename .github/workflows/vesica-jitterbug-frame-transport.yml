@@ -65,5 +65,7 @@ jobs:
         run: python scripts/audit_vesica_jitterbug_second_order_integrability.py --ds 0.02
       - name: Audit literature-derived revolute-linkage architecture and mobility count
         run: python scripts/audit_vesica_jitterbug_revolute_linkage_model.py
+      - name: Run candidate point-joint transport audit
+        run: python scripts/audit_vesica_jitterbug_joint_transport.py --ds 0.02
       - name: Run Vesica/Jitterbug regression tests
         run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
