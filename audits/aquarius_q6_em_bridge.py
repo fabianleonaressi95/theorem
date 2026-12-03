@@ -100,8 +100,9 @@ def audit():
     expected=[]
     for _v00,_v10,_v11,_v01 in F:
         # Face orientations follow increasing coordinate pair.
-        i=next(k for k in range(N) if _v10==(_v00^(1<<k)))
-        j=next(k for k in range(N) if _v01==(_v00^(1<<k)))
+        x00=np.asarray(vertices[_v00]); x10=np.asarray(vertices[_v10]); x01=np.asarray(vertices[_v01])
+        i=int(np.flatnonzero(x00!=x10)[0])
+        j=int(np.flatnonzero(x00!=x01)[0])
         expected.append(c[i]*p[j]-c[j]*p[i])
     a7=float(np.max(np.abs(wedge-np.asarray(expected))))
     # A8: every face-generated edge current is divergence-free (Kirchhoff).
