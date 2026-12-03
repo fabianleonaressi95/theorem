@@ -17,6 +17,8 @@ on:
       - "docs/RGS_DISCRETE_CARTAN_ACTION_VARIATION.md"
       - "docs/RGS_CARTAN_GAUGE_INTEGRATION_STATUS.md"
       - "docs/RGS_Q6_LINK_CARTAN_FEEC_PROGRAM.md"
+      - "docs/RGS_QUATERNIONIC_TETRAD_GAUGE_AUDIT.md"
+      - "docs/RGS_DISCRETE_CARTAN_LORENTZ_TWO_SHEET.md"
       - ".github/workflows/rgs-two-sheet-exact-checks.yml"
   pull_request:
     paths:
