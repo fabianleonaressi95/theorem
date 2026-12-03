@@ -18,6 +18,9 @@ class Case3SecondOrderTests(unittest.TestCase):
         jac = self.report["jacobian"]
         self.assertEqual(jac["rank"], 113)
         self.assertEqual(jac["legacy_rank"], 113)
+        self.assertTrue(jac["analytic_derivative"])
+        self.assertLess(jac["direct_signed_jacobian_relative_gap"], 1e-8)
+        self.assertLess(jac["analytic_vs_numeric_relative_gap"], 1e-8)
         self.assertLess(jac["row_space_projector_gap"], 1e-5)
         self.assertLess(jac["internal_tangent_residual"], 1e-6)
 
