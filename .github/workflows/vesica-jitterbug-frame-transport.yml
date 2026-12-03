@@ -7,6 +7,7 @@ on:
       - "research/stachel-case3-degeneracy-audit-2026-12-03"
       - "research/case3-panel-lift-constraints-2026-12-03"
       - "research/case3-local-frame-hessian-2026-12-03"
+      - "research/case3-generic-static-lift-scan-2026-12-03"
     paths:
       - "scripts/audit_vesica_jitterbug_joint_transport.py"
       - "tests/test_vesica_jitterbug_joint_transport.py"
@@ -40,6 +41,8 @@ on:
       - "tests/test_vesica_jitterbug_case3_lift_jacobian.py"
       - "scripts/audit_vesica_jitterbug_case3_second_order.py"
       - "tests/test_vesica_jitterbug_case3_second_order.py"
+      - "scripts/audit_vesica_jitterbug_case3_generic_lift_scan.py"
+      - "tests/test_vesica_jitterbug_case3_generic_lift_scan.py"
       - "scripts/audit_vesica_jitterbug_revolute_linkage_model.py"
       - "tests/test_vesica_jitterbug_revolute_linkage_model.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
@@ -150,6 +153,10 @@ jobs:
         run: python scripts/audit_vesica_jitterbug_case3_second_order.py
       - name: Test Case-3 nonlinear closure and Hessian projection
         run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_second_order.py" -v
+      - name: Screen generic Case-3 graph and panel-incidence configurations
+        run: python scripts/audit_vesica_jitterbug_case3_generic_lift_scan.py --grid 5
+      - name: Test generic Case-3 graph and panel-incidence screen
+        run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_generic_lift_scan.py" -v
       - name: Run Vesica/Jitterbug regression tests
         run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
 
