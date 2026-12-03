@@ -46,6 +46,8 @@ on:
       - "tests/test_vesica_jitterbug_frame_transport.py"
       - "scripts/audit_vesica_jitterbug_mechanical_transport.py"
       - "tests/test_vesica_jitterbug_mechanical_transport.py"
+      - "scripts/audit_vesica_jitterbug_finite_transport.py"
+      - "tests/test_vesica_jitterbug_finite_transport.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
   workflow_dispatch:
 
