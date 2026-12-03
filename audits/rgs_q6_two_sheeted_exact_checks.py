@@ -103,8 +103,9 @@ class Q6TwoSheetExactChecks(unittest.TestCase):
         self.assertEqual(len(vertices), 128)
         self.assertEqual(len(edges), 384)
         self.assertEqual(len(components(vertices, edges)), 2)
-        self.assertTrue(all(sum(1 for x in c if x[0] == 0) == 64 for c in components(vertices, edges)))
-        self.assertTrue(all(sum(1 for x in c if x[0] == 1) == 64 for c in components(vertices, edges)))
+        sheet_sets = {frozenset(x[0] for x in component) for component in components(vertices, edges)}
+        self.assertEqual(sheet_sets, {frozenset({0}), frozenset({1})})
+        self.assertEqual(sorted(len(component) for component in components(vertices, edges)), [64, 64])
 
     def test_cartesian_double_counts_and_degree(self):
         vertices, edges = cartesian_double_q6()
