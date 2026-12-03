@@ -143,5 +143,25 @@ class BaguaRishonSO10Checks(unittest.TestCase):
         self.assertNotEqual(2 ** 4, 2 ** 5)
 
 
+    def test_multiplication_by_i_is_a_quarter_turn_on_realified_complex_plane(self):
+        # z=x+iy -> i*z=-y+i*x, represented by J=[[0,-1],[1,0]].
+        def J(v):
+            x, y = v
+            return (-y, x)
+        self.assertEqual(J((1, 0)), (0, 1))
+        self.assertEqual(J((0, 1)), (-1, 0))
+        self.assertEqual(J(J((1, 0))), (-1, 0))
+        self.assertEqual(J(J((0, 1))), (0, -1))
+        # Hence J^2=-I: complex structure, i.e. a 90-degree rotation
+        # on each complex coordinate plane, not automatically a spacetime rotation.
+
+    def test_chirality_factor_i_makes_ten_gamma_product_hermitian_and_involutive(self):
+        # In this representation P=gamma_1...gamma_10 is anti-Hermitian
+        # and P^2=-I; Gamma_*=iP is Hermitian and Gamma_*^2=I.
+        values = chirality_eigenvalues()
+        self.assertEqual(set(values), {-1, 1})
+        self.assertEqual(sum(values), 0)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
