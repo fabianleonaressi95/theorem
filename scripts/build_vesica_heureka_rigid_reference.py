@@ -25,6 +25,12 @@ import numpy as np
 COS_ALPHA = 1.0 / 3.0
 SIN_ALPHA = float(np.sqrt(1.0 - COS_ALPHA**2))
 ALPHA = float(np.arccos(COS_ALPHA))
+KNOT_LABELS = {
+    (-1, -1, -1): "K123", (1, -1, -1): "K124",
+    (-1, 1, -1): "K236", (1, 1, -1): "K246",
+    (-1, -1, 1): "K135", (1, -1, 1): "K145",
+    (-1, 1, 1): "K356", (1, 1, 1): "K456",
+}
 
 
 @dataclass
@@ -230,6 +236,9 @@ def build_reference(t=0.5):
         "dap_axis_angle_deg": float(np.degrees(ALPHA)),
         "dap_axis_dot": COS_ALPHA,
         "body_count": len(bodies),
+        "panel_knot_labels": {
+            face["face_id"]: KNOT_LABELS[face["signs"]] for face in faces
+        },
         "panel_count": sum(b.kind == "triangular_panel" for b in bodies),
         "dap_count": sum(b.kind == "binary_DAP_sector" for b in bodies),
         "joint_count": len(joints),
