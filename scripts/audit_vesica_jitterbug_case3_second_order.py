@@ -151,6 +151,8 @@ def analytic_jacobian(poses, body_ids, attachments):
       dx = v + omega x (x - body_origin).
     At aligned hinge axes, differentiating the cross-product residual gives
     -P_perp(omega_panel - omega_DAP); q1,q2 span that plane.
+    At the aligned hinge axes, differentiating the cross-product residual
+    gives -P_perp(omega_panel - omega_DAP); q1,q2 span that plane.
     """
     body_index = {bid: i for i, bid in enumerate(body_ids)}
     J = np.zeros((5 * len(attachments), 6 * len(body_ids)))
@@ -173,6 +175,7 @@ def analytic_jacobian(poses, body_ids, attachments):
         J[row:row+3, ip+3:ip+6] = -_skew(rp)
         J[row:row+3, idap:idap+3] = -np.eye(3)
         J[row:row+3, idap+3:idap+6] = _skew(rd)
+        # d(a_panel x a_DAP) = -P_perp(omega_panel - omega_DAP).
         J[row+3, ip+3:ip+6] = -q1
         J[row+3, idap+3:idap+6] = q1
         J[row+4, ip+3:ip+6] = -q2
@@ -253,6 +256,7 @@ def second_order_test():
         "status": "PASS" if (np.linalg.norm(F0) < 1e-10 and rank == 113
                               and tangent_residual < 1e-6 and row_projector_gap < 1e-5
                               and direct_jacobian_gap < 1e-8) else "FAIL",
+                              and tangent_residual < 1e-6 and row_projector_gap < 1e-5\n                              and direct_jacobian_gap < 1e-8) else "FAIL",
         "model": {
             "bodies": len(body_ids), "revolute_joints": len(attachments),
             "scalar_constraints": len(F0),
