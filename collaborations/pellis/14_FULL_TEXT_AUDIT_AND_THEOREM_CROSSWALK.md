@@ -269,3 +269,36 @@ The paper studies SU(2) Yang–Mills at θ=π and N=1 SYM on RP³. Torsion in th
 6. Can one give a held-out prediction with uncertainty that is not used to select the Pellis coefficients?
 
 **Bottom line:** the GSR has a mathematically expressible hierarchy and operator ansatz, and Pellis's own text identifies the missing dynamical selection principle. The 2023 unity relations can be audited algebraically, but their micro-lattice premise must be treated as an explicit assumption. The 2026 literature offers strong technical tools for discrete topology and quantum operator constructions; none currently proves the full Q6/RGS/PSU unification.
+
+
+## 9. Additional exact consistency check — GSR expectation bound
+
+The GSR manuscript states that the Golden Resonance Operator has eigenvalues \(\varphi^{-n}\) with geometric decay (section 10/11; the text explicitly reiterates this at the regularization discussion). If this is the complete spectrum of the self-adjoint operator on the stated orthonormal mode basis, then for a normalized state
+\[
+|\Psi\rangle=\sum_n c_n|n\rangle,\qquad \sum_n|c_n|^2=1,
+\]
+the expectation is
+\[
+\langle\Psi|R|\Psi\rangle=\sum_n|c_n|^2\varphi^{-n}.
+\]
+Since \(0<\varphi^{-n}\le 1\) for \(n\ge0\) (and the upper bound is even smaller if indexing starts at 1), positivity and normalization imply
+\[
+0\le \langle R\rangle\le 1.
+\]
+Therefore this normalized expectation cannot equal \(\alpha^{-1}\approx137\) without an additional scale factor, a different operator spectrum, a non-normalized functional, or another explicitly defined contribution. The manuscript's permission to absorb the normalization constant into the operator is precisely where such a scale factor can enter; unless fixed independently, it is not a prediction. This bound is a direct consequence of the stated spectral values and normalization, not a numerical approximation.
+
+This is a **conditional internal consistency objection**: it applies to the diagonal operator with the stated \(\varphi^{-n}\) spectrum and normalized state. Before issuing a definitive correction to the author, transcribe equations (112)–(130) from page images and verify that no prefactor or degeneracy sector changes the spectrum used in the expectation formula.
+
+## 10. Additional review of the proposed variational completion
+
+The manuscript does not stop at the abstract proposal of a variational state. In its later variational section (approximately equations 139–155), it proposes a Hamiltonian with diagonal shell energies \(\epsilon_n\), adjustable couplings \(V_{nm}\), and an optional nonlinear term. It then suggests selecting these quantities so the ground-state modal weights reproduce the Pellis coefficients; the finite toy model explicitly suggests tuning a coupling parameter to obtain the desired distribution, and the text also mentions inverse-design optimization.
+
+This is a possible research programme, but it does not yet close the predictive gap:
+
+- If \(V_{nm}\), degeneracy factors, penalty terms or cutoff are selected by fitting the target coefficients, the resulting state is an inverse-designed representation.
+- A genuine prediction requires these quantities to be fixed from independent geometry/dynamics before the target constant is evaluated.
+- The variational problem must be well-posed: specify the Hilbert space, self-adjoint Hamiltonian, domain, lower boundedness, boundary conditions, truncation limit and uniqueness/stability of the ground state.
+- The model must then produce at least one held-out observable, not used to select the couplings.
+
+This strengthens rather than weakens the earlier conclusion: Pellis himself identifies the right next steps, but the current manuscript has not yet supplied an independently fixed dynamical selection principle.
+
