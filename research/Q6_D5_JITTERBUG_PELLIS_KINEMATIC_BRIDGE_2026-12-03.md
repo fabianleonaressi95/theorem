@@ -46,7 +46,7 @@ It preserves the embedded Q3 and has order
 \[
  |W(D_3)|=2^{3-1}3!=24.
 \]
-The action is faithful on the eight Q3 vertices. In three dimensions this is the orientation-preserving octahedral/cubic rotation group. Consequently there is an exact subgroup chain
+The action is faithful on the eight Q3 vertices. The exact enumeration and edge-preservation checks are implemented in `scripts/audit_jitterbug_q3_wd3.py` and covered by `tests/test_jitterbug_q3_wd3.py`. In three dimensions this is the orientation-preserving octahedral/cubic rotation group. Consequently there is an exact subgroup chain
 \[
  W(D_3)\cong S_4
  \hookrightarrow W(D_5)
@@ -162,6 +162,7 @@ A valid bridge would require a constructed state space for the mechanical branch
 | Coordinate Q3 embeds as an induced subgraph of Q6 | **EXACT CERTIFICATE** |
 | W(D5) contains a faithful W(D3) subgroup preserving this Q3 | **EXACT GROUP-THEORETIC CONSTRUCTION** |
 | The subgroup has order 24 and acts faithfully on the eight panels | **EXACT CERTIFICATE** |
+| The W(D3) enumeration and Q3 edge preservation have repository regression tests | **IMPLEMENTED; CI NOT YET REPORTED** |
 | The resulting action equals Stachel's full spatial HEUREKA symmetry representation | **CANDIDATE / TO COMPARE** |
 | The W(D3) action lifts to the full continuous \(M_O\) and \(M_T\) mechanisms | **OPEN** |
 | Shared-vertex velocity compatibility has been verified for all panels | **OPEN** |
