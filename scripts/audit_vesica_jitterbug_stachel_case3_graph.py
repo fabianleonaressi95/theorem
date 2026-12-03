@@ -128,7 +128,7 @@ def _on_circle_about_b(phi):
 
 
 def _closing_azimuth(theta):
-    """Choose one continuous branch so A-C-E-B-A has all sides alpha."""
+    """Choose one continuous branch so A-C-D-B-A has all sides alpha."""
     point = _on_circle_about_a(theta)
     p = SIN_BAR * float(_E1 @ point)
     q = SIN_BAR * float(_E2 @ point)
@@ -160,10 +160,10 @@ NODE_NAMES = ("A", "B", "C", "D", "E", "F")
 GRAPH_EDGES = (
     (0, 1),  # A-B, the common edge of the two quadrangles
     (0, 2),  # A-C
-    (2, 3),  # C-E
-    (3, 1),  # E-B
-    (0, 4),  # A-D
-    (4, 5),  # D-F
+    (2, 3),  # C-D
+    (3, 1),  # D-B
+    (0, 4),  # A-E
+    (4, 5),  # E-F
     (5, 1),  # F-B
 )
 
