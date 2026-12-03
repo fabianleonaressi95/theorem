@@ -9,7 +9,17 @@ constraints and therefore never labels a sample a static mechanical lift.
 from __future__ import annotations
 import argparse
 import json
+import sys
+from pathlib import Path
+
 import numpy as np
+
+# Support both direct execution (python scripts/<file>.py) and package imports
+# (from scripts.<module> import ...). Direct execution puts scripts/, not the
+# repository root, on sys.path; the sibling modules use scripts.* imports.
+_REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPOSITORY_ROOT))
 
 from scripts.audit_vesica_jitterbug_stachel_case3_graph import (
     configuration, spherical_jacobian, GRAPH_EDGES, COS_BAR,
