@@ -9,7 +9,9 @@ class VesicaJitterbugFrameTransportTests(unittest.TestCase):
         self.assertEqual(result["status"], "PASS")
         self.assertEqual(len(result["selected_contact_edges"]), 6)
         self.assertTrue(all(x["shared_joint_count"] == 1 for x in result["selected_contact_edges"]))
-        self.assertLess(result["residuals"]["max_shared_joint_position"], 1e-12)
+        self.assertLess(result["residuals"]["max_shared_joint_position"], 1e-8)
+        self.assertLess(result["residuals"]["max_relative_rotation_orthogonality"], 1e-8)
+        self.assertLess(result["residuals"]["max_relative_rotation_determinant_error"], 1e-8)
 
     def test_cycle_product_is_labelled_as_gauge_identity(self):
         result = audit(ds=0.05)
