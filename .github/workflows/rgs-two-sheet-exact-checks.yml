@@ -11,7 +11,7 @@ on:
       - "audits/rgs_quaternionic_tetrad_bridge.py"
       - "audits/rgs_cartan_lorentz_two_sheet.py"\n      - "audits/rgs_discrete_cartan_action.py"
       - "docs/RGS_QUATERNIONIC_TETRAD_GAUGE_AUDIT.md"
-      - "docs/RGS_DISCRETE_CARTAN_LORENTZ_TWO_SHEET.md"
+      - "docs/RGS_DISCRETE_CARTAN_LORENTZ_TWO_SHEET.md"\n      - "docs/RGS_DISCRETE_CARTAN_ACTION_VARIATION.md"
       - "docs/RGS_CARTAN_GAUGE_INTEGRATION_STATUS.md"
       - ".github/workflows/rgs-two-sheet-exact-checks.yml"
   pull_request:
