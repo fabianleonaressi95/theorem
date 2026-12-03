@@ -1,7 +1,7 @@
 # Stachel's tetrahedral HEUREKA branch M_T: source audit and curvature implications
 
 **Date:** 3 December 2026  
-**Status:** literature audit plus analytical ideal-coordinate reconstruction implemented; full 20-body Jacobian and M_O/M_T labelled-state tangent comparison remain open.  
+**Status:** analytical M_T reconstruction and 20-body Jacobian audit implemented; CI green. A plane-multiplicity invariant proves M_O and M_T are disjoint as full panel configurations.  
 **Baseline:** stacked on the finite-transport audit branch (PR #711); no changes to the existing M_O calculations.
 
 ## 1. Primary source
@@ -71,53 +71,71 @@ The three landmark vertex multiplicities are also checked directly:
 
 The endpoints \(\lambda=0,1/2\) are singular labelled-panel configurations: the complementary panels coincide there. The regular coordinate/Jacobian audit therefore samples only \(0<\lambda<1/2\).
 
-## 4. Consequence for the configuration-space dimension
+## 4. Mechanical mobility and a stronger branch-separation result
 
-Stachel explicitly calls M_T a one-parametric motion. Therefore, after quotienting global rigid motions, the source-supported dimensions are
-
+The same 20-body / 24-revolute-joint constraint model used for M_O has now been assembled for M_T. At five interior samples
 \[
-\dim M_O=1,\qquad \dim M_T=1.
+\lambda\in\{0.1,\ 0.2,\ 1/3,\ 0.4,\ 0.49\},
 \]
+the \(120\times120\) Jacobian has
+\[
+\operatorname{rank}J=113,\qquad \dim\ker J=7.
+\]
+Six null directions are global \(SE(3)\) motions; the seventh is the M_T branch tangent. Its relative constraint residual is between \(1.08\times10^{-11}\) and \(4.03\times10^{-11}\), including after quotienting global rigid motions. The sampled smallest nonzero singular value decreases from about \(0.184\) at \(\lambda=0.1\) to \(0.00742\) at \(\lambda=0.49\), indicating worsening conditioning as the singular octahedral endpoint is approached.
 
-Neither branch separately supplies two independent tangent directions. In particular,
+This is **NUMERICALLY VERIFIED instantaneous mobility along the ideal M_T coordinate family**, not a physical validation or a proof of global finite mobility beyond the explicitly reconstructed branch.
 
+### The two branches do not meet as full panel configurations
+
+A stronger invariant removes the apparent need to compare their endpoint tangents. Stachel's two alternatives have different panel-plane multiplicities:
+
+- On \(M_O\), the eight triangular panels occupy the eight distinct face planes of an octahedron. The multiplicity pattern is
+  \[
+  \{1,1,1,1,1,1,1,1\}.
+  \]
+- On \(M_T\), opposite panel-plane pairs coincide and define the four planes of a regular tetrahedron. The multiplicity pattern is
+  \[
+  \{2,2,2,2\}.
+  \]
+
+The number of distinct unoriented planes and their multiplicities are invariant under every rigid motion and every permutation of the panel labels. Therefore the two families cannot intersect as configurations of the **same eight rigid panels**, at any regular parameter value.
+
+At the special endpoint, both constructions can have an octahedral convex hull, but the panel coverings differ: \(M_O\) has eight distinct octahedral face panels, whereas \(M_T\) has four distinct face planes, each covered twice. Equality of convex hulls is not equality of mechanism configurations. The endpoint tangent-comparison proposal is therefore not a valid route to a two-dimensional configuration surface.
+
+The executable comparison in scripts/audit_vesica_jitterbug_branch_separation.py checks the plane multiplicity patterns at five samples on each branch. This is a geometric invariant, not a numerical coincidence.
+
+### Curvature consequence
+
+Each regular branch remains one-dimensional after quotienting global \(SE(3)\):
+\[
+\dim(M_O/SE(3))=\dim(M_T/SE(3))=1.
+\]
+Hence the pullback of any curvature two-form to either branch vanishes:
 \[
 \iota_{M_O}^{*}\Omega=0,\qquad
-\iota_{M_T}^{*}\Omega=0
+\iota_{M_T}^{*}\Omega=0.
 \]
+Their disjoint union does not supply a two-dimensional admissible family or a closed mechanical loop. A nonzero mechanical curvature test still requires a separately established two-dimensional configuration family (or a larger configuration base with two independent admissible directions) and a specified connection.
 
-for every curvature two-form \(\Omega\) on a larger configuration base, simply because the pullback of a 2-form to a one-dimensional manifold vanishes.
+Stachel's p. 458, Case 3, notes a two-parametric motion of the *spherical graph* in a degenerate case, but explicitly says that no corresponding motion of the HEUREKA polyhedron had been found. That graph-level freedom is not a mechanical two-DOF result. It is the remaining literature lead, not a demonstrated solution.
 
-There is, however, a meaningful question at the octahedral landmark: M_O and M_T both contain an octahedral geometric configuration. This gives a **candidate branch junction in the unlabelled geometric image**. It does *not* yet prove that the two branches meet at the same point of the fully labelled configuration space:
-- panel labels and their cyclic vertex order must agree;
-- the twelve DAP-sector assignments must agree;
-- the alternating oriented hinge-axis convention on M_T must match the M_O joint state;
-- the two branch tangent vectors must be compared after removing the same six global SE(3) modes.
-
-If all these conditions hold, the two branch tangents might be independent at a singular/junction configuration. Even then, two intersecting curves do not by themselves establish a smooth two-dimensional admissible configuration surface or a nontrivial curvature loop. One must construct an admissible 2D neighbourhood or a verified closed path assembled from allowed mechanism motions, and specify the connection whose holonomy is measured.
-
-Stachel's p. 458, Case 3, separately notes a two-parametric motion of the *spherical graph* in a degenerate case, but says that no corresponding motion of the HEUREKA polyhedron had been found. This graph-level freedom must not be promoted to a two-DOF mechanical motion.
-
-## 5. Implementation and next mechanical gate
+## 5. Implementation and next research gate
 
 **Completed in this branch:**
-1. Explicit regular-tetrahedron coordinates and outward face ordering.
-2. Closed-form coordinates for the two complementary equilateral panels on each face.
-3. Pairing of all 24 panel-vertex incidences into 12 shared DAP points, with two points on each tetrahedron edge.
-4. Alternating oriented normals and the 24 ideal hinge-axis directions.
-5. Five interior-parameter identity checks, plus exact multiplicity checks at the three Stachel landmarks.
-6. Unit-test coverage and a CI workflow step for the new reconstruction.
+1. Closed-form M_T tetrahedral coordinates for all eight panels, twelve shared vertices, and 24 ideal hinge-axis lines.
+2. Five-sample geometric identity checks and all three landmark vertex multiplicity checks.
+3. Full \(120\times120\) M_T revolute-joint Jacobian at five interior parameters.
+4. Rank/nullity audit, with rank 113, nullity 7, and branch-tangent residual below \(4.1\times10^{-11}\).
+5. Rigid-motion-invariant plane-multiplicity comparison proving M_O/M_T branch separation.
+6. Regression tests and CI integration.
 
-The code does **not** yet instantiate the 20 rigid bodies and 24 revolute-joint constraints for M_T. That is the next stage:
+The next research task is no longer to join M_O to M_T. That route is excluded by the panel-plane invariant. Instead:
+1. Re-examine Stachel's degenerate spherical-graph Case 3 and determine which graph degrees of freedom survive the full rigid-panel and DAP constraints.
+2. Search for any additional mechanically admissible branch not covered by the M_O/M_T plane-incidence alternatives, without assuming that graph mobility lifts to body mobility.
+3. If a second admissible direction exists, assemble the full nonlinear constraint set and test second-order/finite integrability before defining a 2D configuration base.
+4. Only then specify a mechanical connection and compute holonomy/curvature on a nontrivial admissible loop.
 
-1. Build the M_T body poses and local hinge data using the same body ordering and twist convention as scripts/audit_vesica_jitterbug_revolute_jacobian.py.
-2. Assemble the 120-by-120 constraint Jacobian at interior M_T samples; test rank, nullity, and the analytic branch tangent.
-3. Approach the singular octahedral endpoint from both branches. Reconcile panel labels, cyclic vertex order, DAP assignments, and oriented axes before comparing tangent vectors.
-4. Project out the same six global SE(3) modes and compute the rank of the span of the M_O and M_T non-rigid tangents.
-5. Test whether a branch switch is mechanically admissible and whether the local configuration set is a genuine two-dimensional neighbourhood rather than two curves meeting at a singular point.
-6. Only after a 2D admissible family or a verified closed mechanical loop is established, define a connection and calculate its holonomy/curvature.
-
-The coordinate reconstruction is analytically specified and numerically identity-checked. No M_T Jacobian rank, tangent independence, smooth 2D configuration surface, or mechanical curvature is claimed.
+No nonzero mechanical curvature is claimed.
 
 ## 6. Epistemic ledger
 
@@ -129,10 +147,10 @@ The coordinate reconstruction is analytically specified and numerically identity
 | The r=0, 1:2 and 1:1 landmark descriptions | **LITERATURE-SUPPORTED; VERTEX MULTIPLICITIES NUMERICALLY CHECKED** |
 | Eight M_T panel coordinates and twelve DAP shared points for 0<lambda<1/2 | **ANALYTICALLY RECONSTRUCTED; NUMERICALLY VERIFIED** |
 | Unit panel edges and Stachel's oriented DAP angle across five interior samples | **NUMERICALLY VERIFIED** |
-| M_T has one internal degree of freedom on its regular branch | **LITERATURE-SUPPORTED** as Stachel's one-parameter motion; full Jacobian verification pending |
-| M_O and M_T meet at the same fully labelled mechanism state | **OPEN** |
-| Their tangent vectors are independent at the common endpoint | **OPEN** |
-| Their union forms a smooth 2D admissible configuration surface | **NOT ESTABLISHED** |
+| M_T has one internal degree of freedom on its regular branch | **NUMERICALLY VERIFIED** at five samples: rank 113, nullity 7, tangent residual below 4.1e-11 |
+| M_O and M_T share an octahedral convex-hull landmark | **LITERATURE-SUPPORTED** |
+| M_O and M_T intersect as full eight-panel configurations | **EXCLUDED** by distinct plane-multiplicity invariants |
+| Their disjoint union supplies a smooth 2D admissible configuration surface | **EXCLUDED**; no common panel state |
 | M_T supplies nonzero mechanical curvature | **NOT ESTABLISHED** |
 
 ## References

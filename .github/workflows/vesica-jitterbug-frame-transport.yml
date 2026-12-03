@@ -25,6 +25,8 @@ on:
       - "tests/test_vesica_jitterbug_stachel_mt_reconstruction.py"
       - "scripts/audit_vesica_jitterbug_mt_revolute_jacobian.py"
       - "tests/test_vesica_jitterbug_mt_revolute_jacobian.py"
+      - "scripts/audit_vesica_jitterbug_branch_separation.py"
+      - "tests/test_vesica_jitterbug_branch_separation.py"
       - "scripts/audit_vesica_jitterbug_revolute_linkage_model.py"
       - "tests/test_vesica_jitterbug_revolute_linkage_model.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
@@ -56,6 +58,8 @@ on:
       - "tests/test_vesica_jitterbug_stachel_mt_reconstruction.py"
       - "scripts/audit_vesica_jitterbug_mt_revolute_jacobian.py"
       - "tests/test_vesica_jitterbug_mt_revolute_jacobian.py"
+      - "scripts/audit_vesica_jitterbug_branch_separation.py"
+      - "tests/test_vesica_jitterbug_branch_separation.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
   workflow_dispatch:
 
@@ -101,7 +105,10 @@ jobs:
         run: python scripts/audit_vesica_jitterbug_stachel_mt_reconstruction.py --all-samples
       - name: Audit full 20-body / 24-revolute-joint Jacobian along Stachel M_T
         run: python scripts/audit_vesica_jitterbug_mt_revolute_jacobian.py --all-samples
+      - name: Prove M_O/M_T separation by panel-plane multiplicity
+        run: python scripts/audit_vesica_jitterbug_branch_separation.py --all-samples
       - name: Run Vesica/Jitterbug regression tests
         run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
 
+# M_T branch-separation follow-up: run the geometric invariant and regression tests on PR changes.
 # Finite transport follow-up: run on the updated integration audit.
