@@ -37,7 +37,7 @@ def face_log_variation_cochain(links=q.LINKS, varied_link=None, X=None,
 
 def compare_2_2_to_curvature_sector(
         links=q.LINKS, edge_values=q.EDGE_COFRAMES,
-        varied_link=None, X=None, cells=None):
+        varied_link=None, X=None, cells=None, faces=None):
     """Compare the 2+2 holonomy-only pairing with the Palatini F-sector.
 
     B is the repository's cubical Whitney face coframe wedge. deltaF is the
@@ -51,7 +51,7 @@ def compare_2_2_to_curvature_sector(
     selected = q.q6_four_cells() if cells is None else tuple(cells)
     B = c.all_face_wedge_coframes(links, edge_values)
     deltaF = face_log_variation_cochain(
-        links, varied_link=varied_link, X=X)
+        links, varied_link=varied_link, X=X, faces=faces)
     candidate_2_2 = p22.pairing_2_2(
         B, deltaF, links=links, cells=selected)
     split = av.action_directional_derivative_split(
