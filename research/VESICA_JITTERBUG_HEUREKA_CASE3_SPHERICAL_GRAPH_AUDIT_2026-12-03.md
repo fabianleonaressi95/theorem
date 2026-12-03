@@ -38,3 +38,17 @@ The mechanical lift must solve simultaneously for eight unit-edge triangular pan
 - **Not claimed:** a two-dimensional HEUREKA mechanism, a Cartan connection, or physical curvature.
 
 The negative result at the mechanical level is currently absence of a constructed lift, not proof that no lift exists. Stachel's conjecture that only MO and MT are realizable remains a conjecture, not a theorem established by this audit.
+
+## 6. Explicit graph-to-panel lift system (new audit gate)
+
+The quotient graph has six normal directions, but the mechanical assembly still has eight labelled triangular panels and twelve physical DAP joints. The Case-3 identifications identify panel normals; they do not merge physical panels or DAP joints. The seven distinct quotient bars must not replace the twelve physical joints in a lift calculation.
+
+Let V be the original cube-graph panel set (|V|=8) and E its physical DAP-edge set (|E|=12). Assign one shared joint point x_e in R^3 to each physical edge and a plane offset h_f to each panel. The normal n_f is read from the explicit two-parameter Case-3 spherical family, with the two identified pairs sharing their normal. The ideal static constraints are:
+
+- Panel-plane incidence: n_f dot x_e = h_f for every incidence e containing f (24 linear equations).
+- Rigid triangular panels: for each panel and each pair of its three incident DAP points, ||x_ei - x_ej||^2 = 1 (24 quadratic equations; unit side is the normalization used by the Stachel reconstruction).
+- DAP axis geometry: the two axes at edge e=(f,g) pass through the same x_e, have directions n_f,n_g, and retain n_f dot n_g = 1/3 for all twelve physical edges.
+
+The executable assembly is scripts/audit_vesica_jitterbug_case3_panel_lift.py. It expands the quotient back to eight panels and twelve joints, assembles the 24x44 plane-incidence matrix, checks its row rank, and enumerates all 24 quadratic side constraints. It deliberately does not solve the nonlinear metric system or infer a mechanical DOF count.
+
+Status: constraint system assembled; existence of a solution, its local Jacobian/nullity, second-order integrability, and finite continuation remain open. This makes the next computation well-defined without turning the graph's two infinitesimal modes into an unsupported two-DOF mechanism claim.
