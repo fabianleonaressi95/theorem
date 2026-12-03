@@ -1,0 +1,23 @@
+import unittest
+from scripts.audit_vesica_c6_jitterbug_panel_cycle import VESICA_CYCLE, OMITTED_ANTIPODAL_PAIR, audit
+
+class VesicaJitterbugPanelCycleTests(unittest.TestCase):
+    def test_selected_six_panels_form_induced_cycle(self):
+        result = audit()
+        self.assertEqual(result["status"], "PASS")
+        self.assertEqual(result["counts"]["Q3_panel_vertices"], 8)
+        self.assertEqual(result["counts"]["selected_panels"], 6)
+        self.assertEqual(result["counts"]["induced_edges"], 6)
+        self.assertEqual(result["counts"]["selected_panel_degrees"], [2] * 6)
+        self.assertTrue(result["checks"]["induced_edges_equal_cycle_edges"])
+
+    def test_antipodal_involution_is_preserved(self):
+        for i in range(6):
+            self.assertEqual(VESICA_CYCLE[(i + 3) % 6], tuple(-x for x in VESICA_CYCLE[i]))
+        self.assertEqual(OMITTED_ANTIPODAL_PAIR[1], tuple(-x for x in OMITTED_ANTIPODAL_PAIR[0]))
+
+    def test_all_four_antipodal_deletions_give_a_six_cycle(self):
+        self.assertEqual(audit()["counts"]["antipodal_pair_deletions_yielding_C6"], 4)
+
+if __name__ == "__main__":
+    unittest.main()
