@@ -7,16 +7,20 @@ on:
       - "audits/rgs_ideal_q6_psu_intertwiner.py"
       - "audits/rgs_ideal_q6_joint_spectrum_obstruction.py"
       - "audits/rgs_ideal_q6_rank2_connection.py"
+      - "audits/rgs_q6_link_cartan_feec.py"
+      - "audits/rgs_q6_cartan_analytic_variation.py"
       - "tests/test_rgs_ideal_q6_ideal_intertwiner.py"
       - "tests/test_rgs_ideal_q6_psu_intertwiner.py"
       - "tests/test_rgs_ideal_q6_joint_spectrum_obstruction.py"
       - "tests/test_rgs_ideal_q6_rank2_connection.py"
+      - "tests/test_rgs_q6_cartan_analytic_variation.py"
       - "collaborations/pellis/**"
       - ".github/workflows/pellis-q6-operator-checks.yml"
   push:
     branches:
       - main
       - pellis-collaboration-dossier-2026-12-03
+      - q6-cartan-analytic-variation-2026-12-03
     paths:
       - "audits/rgs_ideal_q6_ideal_intertwiner.py"
       - "audits/rgs_ideal_q6_psu_intertwiner.py"
@@ -46,5 +50,7 @@ jobs:
         run: python audits/rgs_ideal_q6_joint_spectrum_obstruction.py
       - name: Run rank-two SU(2) deck-covariance audit
         run: python audits/rgs_ideal_q6_rank2_connection.py
+      - name: Run analytic Q6 Cartan variation audit
+        run: python -m pytest -q tests/test_rgs_q6_cartan_analytic_variation.py
       - name: Run focused pytest suite
-        run: python -m pytest -q tests/test_rgs_ideal_q6_ideal_intertwiner.py tests/test_rgs_ideal_q6_psu_intertwiner.py tests/test_rgs_ideal_q6_joint_spectrum_obstruction.py tests/test_rgs_ideal_q6_rank2_connection.py
+        run: python -m pytest -q tests/test_rgs_ideal_q6_ideal_intertwiner.py tests/test_rgs_ideal_q6_psu_intertwiner.py tests/test_rgs_ideal_q6_joint_spectrum_obstruction.py tests/test_rgs_ideal_q6_rank2_connection.py tests/test_rgs_q6_cartan_analytic_variation.py
