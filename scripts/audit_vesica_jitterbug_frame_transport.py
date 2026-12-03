@@ -31,6 +31,7 @@ def audit(ds: float = 0.02) -> dict:
     panel_vertices = {tuple(k): tuple(v) for k, v in incidence["panel_vertices"].items()}
     vertices = field["vertices"]
     rotations = field["rotations"]
+    centroids = field["centroids"]
 
     edge_records = []
     max_joint_position_residual = 0.0
@@ -53,7 +54,9 @@ def audit(ds: float = 0.02) -> dict:
         pair_frame_angles = []
         pair_temporal_angles = []
         pair_joint_residuals = []
-        pair_products = []
+        # Reconstruct the common joint independently from each panel rigid frame.
+        local_a = rotations[0, ia].T @ (vertices[0, joint] - centroids[0, ia])
+        local_b = rotations[0, ib].T @ (vertices[0, joint] - centroids[0, ib])
 
         for k in range(len(vertices)):
             Ra, Rb = rotations[k, ia], rotations[k, ib]
@@ -68,9 +71,9 @@ def audit(ds: float = 0.02) -> dict:
                 max_relative_rotation_determinant_error,
                 abs(float(np.linalg.det(Uab)) - 1.0),
             )
-            # Both panels reference the same global joint coordinate.
-            pa = vertices[k, joint]
-            pb = vertices[k, joint]
+            # Compare two independent rigid-frame reconstructions of the shared joint.
+            pa = centroids[k, ia] + rotations[k, ia] @ local_a
+            pb = centroids[k, ib] + rotations[k, ib] @ local_b
             residual = float(np.linalg.norm(pa - pb))
             pair_joint_residuals.append(residual)
             max_joint_position_residual = max(max_joint_position_residual, residual)
