@@ -105,26 +105,17 @@ def face_holonomy_and_derivative(face, links, varied_key=None, X=None):
 def log_series_and_derivative(H, dH, terms=80):
     """Derivative of exactly the truncated Log(I+Z) polynomial used by q."""
     Z = q.msub(H, q.I2)
-    dZ = dH
-    power, dpower = Z, dZ
+    power, dpower = Z, dH
     result, dresult = ZERO, ZERO
     for n in range(1, terms + 1):
         coefficient = (1 if n % 2 else -1) / n
         result = add(result, scale(coefficient, power))
         dresult = add(dresult, scale(coefficient, dpower))
-        next_dpower = ZERO
-        for k in range(n):
-            left = q.I2
-            right = q.I2
-            for _ in range(k):
-                left = mul(left, Z)
-            for _ in range(n - 1 - k):
-                right = mul(right, Z)
-            next_dpower = add(next_dpower, mul(mul(left, dZ), right))
-        dpower = next_dpower
+        # D(Z^(n+1)) = D(Z^n) Z + Z^n D(Z), an O(n) recurrence.
+        next_dpower = add(mul(dpower, Z), mul(power, dH))
         power = mul(power, Z)
+        dpower = next_dpower
     return result, dresult
-
 
 def cell_face_curvature_and_derivative(free, base, i, j, links,
                                         varied_link=None, X=None):
