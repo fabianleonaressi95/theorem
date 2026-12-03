@@ -207,3 +207,19 @@ No P1–P10 entry is to be promoted because of an analogy, a source author's ass
 **Conditional result:** in vacuum, invertible-coframe Einstein–Cartan sectors with no extra torsion operators have \(T_s=0\) independently. On the symmetric-vierbein branch, elimination of the auxiliary connections reduces to standard metric bimetric gravity. The established seven-mode/ghost-free result is applicable to this reduced branch, not to an arbitrary torsionful extension.
 
 **Still OPEN:** exact relative-Lorentz equation, lapse/shift redefinition and Poisson-bracket closure in the first-order variables; full constraint analysis with spin matter, nonminimal couplings or propagating torsion; proportional-background spectrum and any PSU interpretation.
+
+## P3.2 — Relative Lorentz and ADM scalar-constraint audit
+
+**Companion calculation:** [P3.2 relative-Lorentz and ADM bimetric constraint audit](../research/P3_2_RELATIVE_LORENTZ_AND_ADM_BIMETRIC_CONSTRAINT_AUDIT_2026-12-03.md).
+
+The two decisive reductions are now kept separate:
+
+- Relative Lorentz variation gives an algebraic antisymmetric frame equation. On the regular standard two-vierbein bimetric branch, this is equivalent to the symmetric-vierbein condition. The explicit coefficient-level current for the chosen \(\beta_n\) convention and branch regularity still require calculation.
+- In the standard metric bimetric theory, a nonlinear relative-shift redefinition makes the Hamiltonian linear in lapse multipliers; preservation of the scalar primary constraint produces a secondary constraint. Their Poisson-bracket rank removes the Boulware–Deser scalar. The convention-fixed shift map and the complete bracket calculation have not yet been reproduced for this repository action.
+
+**Additional domain condition:** a common ADM foliation must exist for the two metric cones. The relative Lorentz equation and the lapse/shift analysis are not valid as unrestricted identities on arbitrary pairs of Lorentzian coframes.
+
+**Conditional transfer rule:** the standard seven-mode result applies only after the vacuum, invertible-coframe Einstein–Cartan equations eliminate both connections as auxiliary torsion-free connections, the symmetric-vierbein branch is verified, and the reduced potential is exactly the standard Hassan–Rosen potential. Any propagating torsion, nonminimal connection coupling, cross-connection term or uncontrolled composite matter coupling requires a fresh first-order constraint analysis.
+
+**Status:** relative-Lorentz equation structurally identified; explicit \(\beta\)-dependent variation OPEN. ADM mechanism specified; shift map, primary/secondary constraints and Poisson-bracket matrix OPEN. No general torsionful ghost-free claim.
+
