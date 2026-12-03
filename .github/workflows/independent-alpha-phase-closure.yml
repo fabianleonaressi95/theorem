@@ -1,0 +1,27 @@
+name: Independent alpha phase-closure audit
+
+on:
+  push:
+    paths:
+      - "audits/independent_alpha_phase_closure.py"
+      - "tests/test_independent_alpha_phase_closure.py"
+      - ".github/workflows/independent-alpha-phase-closure.yml"
+  pull_request:
+    paths:
+      - "audits/independent_alpha_phase_closure.py"
+      - "tests/test_independent_alpha_phase_closure.py"
+      - ".github/workflows/independent-alpha-phase-closure.yml"
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run tree-level audit
+        run: python -m audits.independent_alpha_phase_closure
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -p 'test_independent_alpha_phase_closure.py' -v
