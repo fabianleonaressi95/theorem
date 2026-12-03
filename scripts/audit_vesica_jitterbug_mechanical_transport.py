@@ -49,6 +49,7 @@ def audit_sample(t: float, eps: float = 2e-6) -> dict:
     point_residuals = []
     transverse_residuals = []
     ray_axis_alignments = []
+    dap_axis_angle_errors = []
     joint_details = []
 
     for joint_index in range(0, len(joint_records), 2):
@@ -59,6 +60,11 @@ def audit_sample(t: float, eps: float = 2e-6) -> dict:
         panel_omegas = []
         panel_centroids = []
         point = np.asarray(pair[0]["point"], dtype=float)
+        dap_axis_0 = unit(pair[0]["world_axis"])
+        dap_axis_1 = unit(pair[1]["world_axis"])
+        # Stachel DAP geometry: adjacent outward panel normals have dot +1/3.
+        dap_axis_cosine = float(dap_axis_0 @ dap_axis_1)
+        dap_axis_angle_errors.append(abs(dap_axis_cosine - 1.0/3.0))
 
         for axis_record in pair:
             panel_id, dap_id = axis_record["panel_id"], axis_record["dap_id"]
@@ -108,6 +114,9 @@ def audit_sample(t: float, eps: float = 2e-6) -> dict:
         "body_count": len(poses),
         "revolute_joint_count": len(joint_records),
         "hinge_axis_count": len(rates),
+        "dap_axis_cosines": [float(unit(pair[0]["world_axis"]) @ unit(pair[1]["world_axis"])) for pair in [joint_records[k:k+2] for k in range(0, len(joint_records), 2)]],
+        "max_abs_dap_axis_cosine_minus_one_third": max(dap_axis_angle_errors),
+        "dap_axis_angle_rad": float(np.arccos(1.0/3.0)),
         "hinge_rates_signed_per_pseudo_arclength": rates,
         "max_joint_point_velocity_mismatch": max(point_residuals),
         "max_transverse_relative_angular_velocity": max(transverse_residuals),
@@ -136,6 +145,7 @@ def audit() -> dict:
         and max(x["max_joint_point_velocity_mismatch"] for x in reports) < 2e-5
         and max(x["max_transverse_relative_angular_velocity"] for x in reports) < 2e-5
         and max(rate_diffs) < 2e-5
+      and max(x["max_abs_dap_axis_cosine_minus_one_third"] for x in reports) < 2e-8
     )
     return {
         "status": "PASS" if accepted else "FAIL",
@@ -157,15 +167,24 @@ def audit() -> dict:
             "max_abs_hinge_rate_difference": float(max(rate_diffs)),
             "per_sample_max_abs_differences": [float(x) for x in rate_diffs],
         },
+        "dap_sector_geometry": {
+            "definition": "theta_DAP = arccos(n_a dot n_b) for the two DAP axes; this is a geometric sector angle, not the fine-structure constant alpha_fs",
+            "expected_cosine": 1.0/3.0,
+            "dap_sector_angle_rad": float(np.arccos(1.0/3.0)),
+            "max_abs_cosine_error": max(x["max_abs_dap_axis_cosine_minus_one_third"] for x in reports),
+            "status": "NUMERICALLY_CHECKED_ON_M_O_REFERENCE_BRANCH; DISTINCT_FROM_ALPHA_FS",
+        },
         "residuals": {
             "max_joint_point_velocity_mismatch": max(
                 x["max_joint_point_velocity_mismatch"] for x in reports),
             "max_transverse_relative_angular_velocity": max(
                 x["max_transverse_relative_angular_velocity"] for x in reports),
+            "max_abs_dap_axis_cosine_minus_one_third": max(x["max_abs_dap_axis_cosine_minus_one_third"] for x in reports),
         },
+        "max_abs_dap_axis_cosine_minus_one_third": max(x["max_abs_dap_axis_cosine_minus_one_third"] for x in reports),
         "samples": reports,
         "epistemic_status": (
-            "NUMERICALLY_RECONSTRUCTED_KINEMATIC_TANGENT_AND_HINGE_RATES; "
+            "NUMERICALLY_RECONSTRUCTED_DAP_ALPHA_GEOMETRY_AND_KINEMATIC_TANGENT; "
             "NOT_A_FINITE_CARTAN_CONNECTION; NOT_PHYSICAL_TIME_OR_DYNAMICS; "
             "NO_CURVATURE_CLAIM"
         ),

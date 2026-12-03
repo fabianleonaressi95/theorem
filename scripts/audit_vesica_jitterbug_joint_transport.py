@@ -93,6 +93,31 @@ def audit(ds: float = 0.02) -> dict:
                 })
         products.append(product_matrix)
 
+    # Comparator: use one deterministic panel-edge ray at each joint.
+    # This is intentionally a different, label-dependent local choice and
+    # demonstrates that point-joint incidence alone does not select a ray.
+    edge_products = []
+    edge_mapping_residual = 0.0
+    edge_min_dot = 1.0
+    for k, config in enumerate(vertices):
+        edge_product = np.eye(3)
+        for i, a in enumerate(VESICA_CYCLE):
+            b = VESICA_CYCLE[(i + 1) % len(VESICA_CYCLE)]
+            ia, ib = label_index[tuple(a)], label_index[tuple(b)]
+            joint = int(next(iter(set(panel_vertices[tuple(a)]) & set(panel_vertices[tuple(b)]))))
+            xa = min(v for v in panel_vertices[tuple(a)] if v != joint)
+            xb = min(v for v in panel_vertices[tuple(b)] if v != joint)
+            ea = config[xa] - config[joint]
+            eb = config[xb] - config[joint]
+            na, nb = ea / np.linalg.norm(ea), eb / np.linalg.norm(eb)
+            edge_min_dot = min(edge_min_dot, float(na @ nb))
+            Uedge = shortest_arc_rotation(na, nb)
+            edge_mapping_residual = max(edge_mapping_residual,
+                                         float(np.linalg.norm(Uedge @ na - nb)))
+            edge_product = Uedge @ edge_product
+        edge_products.append(edge_product)
+
+    edge_angles = np.array([rotation_angle(P) for P in edge_products])
     angles = np.array([rotation_angle(P) for P in products])
     axes = []
     for P in products:
@@ -124,6 +149,15 @@ def audit(ds: float = 0.02) -> dict:
             "max_rotation_orthogonality": max_orthogonality,
             "max_rotation_determinant_error": max_determinant_error,
             "minimum_source_target_ray_dot": min_ray_dot,
+        },
+        "alternative_edge_ray_comparator": {
+            "definition": "At each contact, choose the lowest-index non-joint vertex in each incident panel and map the two resulting joint-to-vertex edge rays by the shortest-arc rotation. This is label-dependent and is included only as a noncanonical comparator.",
+            "angle_rad_initial": float(edge_angles[0]),
+            "angle_rad_max": float(edge_angles.max()),
+            "angle_rad_final": float(edge_angles[-1]),
+            "max_difference_from_centroid_ray_angle_rad": float(np.max(np.abs(edge_angles - angles))),
+            "minimum_source_target_ray_dot": edge_min_dot,
+            "max_ray_mapping_residual": edge_mapping_residual,
         },
         "cycle_holonomy_candidate": {
             "angle_rad_min": float(angles.min()),
