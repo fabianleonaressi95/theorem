@@ -263,3 +263,65 @@ The committed regression tests use conservative tolerances (10^{-9} for closure 
 5. Compare the resulting 24-element panel/joint representation with Stachel's reported even permutations of the four face axes.
 
 The Stachel source explicitly defines the special joints and proves the constrained M_O and M_T branches; it also gives the M_O vertex trajectory used in the earlier section.
+
+
+## 9. Independent source-level audit of the tetrahedral branch M_T
+
+The tetrahedral branch is audited separately; it is not inferred from the octahedral coordinate construction.
+
+### 9.1 What the primary source establishes exactly
+
+Stachel (1991), pp. 456–457, derives the second solution
+\[
+a_2=-(a_1-d)=-b_1,\qquad b_2=a_2-d=-a_1.
+\]
+The opposite face-plane pairs are
+\[
+(\varepsilon_1,\varepsilon_8),\quad
+(\varepsilon_2,\varepsilon_7),\quad
+(\varepsilon_3,\varepsilon_6),\quad
+(\varepsilon_4,\varepsilon_5).
+\]
+They coincide pairwise and form the four planes of a regular tetrahedron. The oriented normals to ε1, ε3, ε5, ε7 point outward from that tetrahedron and are opposite to the normals for ε2, ε4, ε6, ε8.
+
+The tetrahedral dihedral angle is π−φ. Since the HEUREKA adjacent-panel angle satisfies
+\[
+\tan(\varphi/2)=\sqrt2,
+\]
+the half-angle identity gives
+\[
+\cos\varphi=\frac{1-2}{1+2}=-\frac13,\qquad
+\boxed{\cos(\pi-\varphi)=\frac13}.
+\]
+This is the regular-tetrahedron dihedral cosine, so the angular compatibility is exact.
+
+Stachel describes the branch as a symmetric pair of regular triangles in each tetrahedron face. The reported configurations are: twofold-covered tetrahedron at edge ratio r=0, truncated tetrahedron at r=1:2, and octahedral configuration at r=1:1. The theorem on p. 456 explicitly states that both M_O and M_T are constrained motions of the HEUREKA polyhedron.
+
+### 9.2 Executable exact consistency checks
+
+Added:
+- scripts/audit_jitterbug_mt_source.py
+- tests/test_jitterbug_mt_source.py
+
+The audit checks the exact dihedral cosine, the four opposite-plane pairs as a partition of all eight planes, the alternating oriented-normal assignment, the algebraic second-solution relations, and the reported edge-ratio landmarks.
+
+### 9.3 What is not yet verified
+
+This source-level check is not an independent screw-theory verification of the full M_T path. Stachel's text gives the geometric construction and theorem, but the repository does not yet contain a fully reconstructed, parameterized set of eight rigid panel frames for M_T, with all twelve shared-joint coordinates and their oriented axes.
+
+Therefore:
+- M_T as a constrained motion is SOURCE-THEOREM CONFIRMED;
+- its tetrahedral dihedral compatibility is EXACTLY CHECKED;
+- its panel-level Jacobian rank/nullity and explicit tangent residual are OPEN;
+- no numerical mobility claim is made for M_T.
+
+This is deliberate. A guessed tetrahedral panel parameterization can pass endpoint checks while failing rigid-panel constraints in the interior. The next valid step is to reconstruct the eight panel frames from Fig. 7–8 and the edge-division construction, then test all twelve joints and the complete Jacobian independently of the M_O implementation.
+
+### 9.4 Combined branch status
+
+| Branch | Source-level status | Panel Jacobian | Mobility claim |
+|---|---|---|---|
+| M_O | Stachel construction and angle identities confirmed | 48×42; numerical rank 41/nullity 1 at nine samples | NUMERICALLY VERIFIED, conditional on the stated HEUREKA two-axis joint model; not symbolic/global |
+| M_T | Second solution, tetrahedral planes, normal orientations and ratio landmarks checked | Not yet reconstructed | SOURCE-THEOREM CONFIRMED; INDEPENDENT NUMERICAL AUDIT OPEN |
+
+The M_O audit was merged in PR #739. The GitHub Actions lookup for its merge commit returned no workflow runs; this report therefore does not claim CI passed. The M_T source-level audit is added separately and does not upgrade the open Jacobian status.
