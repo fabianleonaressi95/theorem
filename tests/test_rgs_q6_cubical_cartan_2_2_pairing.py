@@ -36,7 +36,10 @@ class Q6CubicalCartan22PairingTests(unittest.TestCase):
         G = q.mm(q.boost(1,0.021),q.rotation(2,0.017))
         Bt = {k:c.transport_bivector(G,v) for k,v in B.items()}
         Ft = {k:c.transport_bivector(G,v) for k,v in F.items()}
-        self.assertAlmostEqual(p.pairing_2_2(B,F),p.pairing_2_2(Bt,Ft),places=6)
+        gauge = {vertex:G for vertex in range(64)}
+        links_t = q.gauge_transform_links(q.LINKS,gauge)
+        self.assertAlmostEqual(p.pairing_2_2(B,F),
+                               p.pairing_2_2(Bt,Ft,links=links_t),places=6)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
