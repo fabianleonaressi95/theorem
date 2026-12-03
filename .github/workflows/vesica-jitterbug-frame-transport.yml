@@ -6,6 +6,7 @@ on:
       - "vesica-jitterbug-joint-ray-transport-v2-2026-12-03"
       - "research/stachel-case3-degeneracy-audit-2026-12-03"
       - "research/case3-panel-lift-constraints-2026-12-03"
+      - "research/case3-local-frame-hessian-2026-12-03"
     paths:
       - "scripts/audit_vesica_jitterbug_joint_transport.py"
       - "tests/test_vesica_jitterbug_joint_transport.py"
@@ -37,6 +38,8 @@ on:
       - "tests/test_vesica_jitterbug_stachel_case3_graph.py"
       - "tests/test_vesica_jitterbug_case3_panel_lift.py"
       - "tests/test_vesica_jitterbug_case3_lift_jacobian.py"
+      - "scripts/audit_vesica_jitterbug_case3_second_order.py"
+      - "tests/test_vesica_jitterbug_case3_second_order.py"
       - "scripts/audit_vesica_jitterbug_revolute_linkage_model.py"
       - "tests/test_vesica_jitterbug_revolute_linkage_model.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
@@ -81,6 +84,8 @@ on:
       - "tests/test_vesica_jitterbug_stachel_case3_graph.py"
       - "tests/test_vesica_jitterbug_case3_panel_lift.py"
       - "tests/test_vesica_jitterbug_case3_lift_jacobian.py"
+      - "scripts/audit_vesica_jitterbug_case3_second_order.py"
+      - "tests/test_vesica_jitterbug_case3_second_order.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
   workflow_dispatch:
 
@@ -141,6 +146,10 @@ jobs:
         run: python scripts/audit_vesica_jitterbug_case3_lift_jacobian.py
       - name: Run Case-3 lift Jacobian tests
         run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_lift_jacobian.py" -v
+      - name: Reconstruct local DAP frames and evaluate Case-3 second-order obstruction
+        run: python scripts/audit_vesica_jitterbug_case3_second_order.py
+      - name: Test Case-3 nonlinear closure and Hessian projection
+        run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_second_order.py" -v
       - name: Run Vesica/Jitterbug regression tests
         run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
 
