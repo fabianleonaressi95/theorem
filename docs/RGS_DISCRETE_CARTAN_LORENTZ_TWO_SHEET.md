@@ -14,6 +14,7 @@ Its determinant is
 \[
 \det X=t^2-x^2-y^2-z^2.
 \]
+This spinor section uses signature \\( (+---) \\). The quaternionic tetrad audit used \\( (-+++) \\); these differ by an overall metric sign, not by the Lorentz group, but the convention must be fixed consistently when coupling the modules.
 For \(G\in SL(2,\mathbb C)\), the action
 \[
 X\longmapsto X'=GXG^\dagger
