@@ -180,11 +180,12 @@ def second_order_test():
     # Compare row spaces of independently assembled first derivatives.
     old_s = np.linalg.svd(J_old, compute_uv=False)
     old_rank = int(np.sum(old_s > max(J_old.shape)*np.finfo(float).eps*old_s[0]*100.0))
-    Uo, _, _ = np.linalg.svd(J_old, full_matrices=False)
-    Un, _, _ = np.linalg.svd(J, full_matrices=False)
+    _, _, Vho = np.linalg.svd(J_old, full_matrices=True)
+    _, _, Vhn = np.linalg.svd(J, full_matrices=True)
+    Vo = Vho[:old_rank, :].T
+    Vn = Vhn[:rank, :].T
     row_projector_gap = float(np.linalg.norm(
-        Uo[:, :old_rank] @ Uo[:, :old_rank].T -
-        Un[:, :rank] @ Un[:, :rank].T
+        Vo @ Vo.T - Vn @ Vn.T
     ))
 
     # Directional Hessian by central second difference along the chart line.
