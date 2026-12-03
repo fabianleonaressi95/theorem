@@ -202,7 +202,7 @@ incident 4-cells per link. The focused tests passed (5 passed).
 The table reports mean and maximum absolute residual
 \(|K^{(F)}_{\rm Palatini}-K_{2+2}|\) for each 144-case configuration:
 
-| P | A | B | T | Mean absolute residual | Maximum | Exact-zero cases |
+| P | A | B | T | Mean absolute residual | Maximum | Cases with residual ≤ 1e-10 |
 |---|---|---|---|---:|---:|---:|
 | AW | single | Whitney | frozen | 1.371767 | 6.064552 | 0/144 |
 | AW | single | Whitney | full | 1.372102 | 6.064552 | 0/144 |
