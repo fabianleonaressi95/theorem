@@ -10,9 +10,26 @@ This dossier distinguishes:
 2. the **Extended Jitterbug** as described by the In2Infinity group and its book, which must be studied from their own definitions before asserting equivalence;
 3. the repository's **Q6 / 64-TG / Vesica constructions**, which may provide combinatorial, geometric or kinematic correspondences but are not automatically embeddings of the mechanism.
 
-No identity between the standard and extended mechanisms is assumed. The first meeting should establish the exact configuration spaces, constraints, state variables, allowed deformations, and what the authors mean by "extended".
+No identity between the standard and extended mechanisms is assumed. In2Infinity's public description identifies the Extended Jitterbug as a five-solid sequence:
+Octahedron -> Icosahedron -> Cuboctahedron -> Snub Cube -> Rhombic Cuboctahedron.
+The Cuboctahedron is central; the Snub Cube and Rhombic Cuboctahedron extend the classical sequence. Their D-orbital articles associate the sequence with geometric radii/ratios and discuss dual polyhedra. The first meeting should establish the exact configuration spaces, constraints, state variables, allowed deformations, and what "continuous transformation" means mathematically in their construction.
 
-## 2. Verified repository baseline
+Primary In2Infinity sources to read:
+- [D-orbital Geometry, Part 1](https://in2infinity.com/d-orbital-geometry-part-1)
+- [D-orbital Geometry, Part 2](https://in2infinity.com/d-orbital-geometry-part-2)
+- [Geo-Quantum Mechanics](https://in2infinity.com/theory/geo-quantum-mechanics)
+- [The Geometric Universe (2023)](https://www.in2infinity.com/books/geometric-universe)
+- [Books catalogue](https://in2infinity.com/books/)
+
+## 2. What In2Infinity publicly describes
+
+The public account says the standard cuboctahedron -> icosahedron -> octahedron Jitterbug is extended by the Snub Cube and Rhombic Cuboctahedron, producing a five-form sequence. Part 2 associates the forms with ratios: Octahedron (1:sqrt(2)), Icosahedron (golden ratio), Cuboctahedron (equal edge/radius), Snub Cube (Tribonacci constant), and Rhombic Cuboctahedron (silver-ratio expressions). Part 1 discusses a compound with duals, including Cuboctahedron/Rhombic Dodecahedron and Icosahedron/Dodecahedron pairs, and describes a Rhombic Cuboctahedral model of 4D hypercubic space.
+
+These are descriptions of In2Infinity's proposed geometric framework, not independently verified claims in this repository. Before mathematical comparison, we need their exact coordinate definitions, scale conventions, vertex/edge/face incidence, transformation parameter, and proofs or numerical procedures for the claimed ratios and radius assignments.
+
+Terminology warning: do not conflate In2Infinity's "Rhombic Cuboctahedron" with the repository's rhombic triacontahedron/PRISM zonotope. The names denote different constructions unless an explicit coordinate/face-lattice isomorphism is produced. Likewise, the dual rhombic dodecahedron is not the rhombic triacontahedron.
+
+## 3. Verified repository baseline
 
 ### Standard Jitterbug kinematics and panels
 - Gray-based standard Jitterbug path and its 12-joint / 24-strut reference mechanism are implemented in `audits/jitterbug_gray_kinematics.py`.
@@ -63,13 +80,15 @@ No identity between the standard and extended mechanisms is assumed. The first m
 
 ## 5. Questions for the first technical conversation
 
-1. What precise mathematical object is called the Extended Jitterbug in the In2Infinity book: a linkage, a family of polyhedral transformations, a higher-dimensional configuration space, or a more general geometric construction?
-2. What are its primitive state variables, constraints, symmetry group and admissible deformations?
-3. Which parts of the construction are exact and which are physical, numerical or interpretive?
-4. Is there a canonical correspondence between its panels/vertices/rods and the standard eight-panel, 12-joint, 24-strut Jitterbug?
-5. Does it have a natural phase variable or covering structure that could clarify the repository's open Vesica/hexagram-to-panel map (#398)?
-6. Are there known invariants, conserved quantities, stress/energy functionals or connection/frame fields in their formulation?
-7. What would the authors regard as a meaningful, falsifiable mathematical comparison or joint result?
+1. For the five-form sequence (Octahedron, Icosahedron, Cuboctahedron, Snub Cube, Rhombic Cuboctahedron), what are the exact vertex coordinates and face/edge incidence at each stage?
+2. What is the transformation parameter and what constraints are maintained continuously between successive forms? Is it one linkage path, a sequence of distinct transformations, or a higher-dimensional family?
+3. What are its primitive state variables, constraints, symmetry group and admissible deformations?
+4. Which parts of the construction are exact and which are physical, numerical or interpretive?
+5. Is there a canonical correspondence between its panels/vertices/rods and the standard eight-panel, 12-joint, 24-strut Jitterbug?
+6. Does it have a natural phase variable or covering structure that could clarify the repository's open Vesica/hexagram-to-panel map (#398)?
+7. How are the dual solids used, especially the Cuboctahedron/Rhombic Dodecahedron dual pair and the proposed 4D hypercubic-space construction? Is there a precise face-lattice or coordinate relation to our Q6/PRISM constructions?
+8. Are there known invariants, conserved quantities, stress/energy functionals or connection/frame fields in their formulation?
+9. What would the authors regard as a meaningful, falsifiable mathematical comparison or joint result?
 
 ## 6. Proposed agenda and deliverable
 
