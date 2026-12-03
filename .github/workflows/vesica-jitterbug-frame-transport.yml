@@ -121,10 +121,7 @@ jobs:
         run: python scripts/audit_vesica_jitterbug_branch_separation.py --all-samples
       - name: Audit Stachel Case-3 spherical graph quotient and generic mobility
         run: python scripts/audit_vesica_jitterbug_case3_spherical_graph.py
-      - name: Run Vesica/Jitterbug regression tests
-        run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
-
-# M_T branch-separation follow-up: run the geometric invariant and regression tests on PR changes.
+# M_T branch-separation follow-up: run the geometric invariant on PR changes.
       - name: Audit Stachel Case 3 spherical-graph quotient (no mechanical DOF inference)
         run: python scripts/audit_vesica_jitterbug_stachel_case3_graph.py
       - name: Run Vesica/Jitterbug regression tests
