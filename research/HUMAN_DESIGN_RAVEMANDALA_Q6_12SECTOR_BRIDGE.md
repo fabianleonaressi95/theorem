@@ -103,7 +103,7 @@ There is an exact rotational symmetry that survives in the *joint incidence matr
 [
 M_{(s+3)\bmod12,,(i+16)\bmod64}=M_{s,i}.
 ]
-Thus the coupled sign/Gate incidence structure has a (C_4) action. The first nonzero zodiac rotation preserving the Gate partition is 90 degrees; 30 and 60 degrees do not preserve it. This is stronger than merely noting that both partitions live on a circle: it is an exact equivariance statement with a specified action on rows and columns.
+Thus the coupled sign/Gate incidence structure has a (C_4) action. The first nonzero zodiac rotation preserving the Gate partition is 90 degrees; 30 and 60 degrees do not preserve it. Testing all twelve reflections of the zodiac dihedral group (D_{12}) gives no reflection that preserves the Gate boundary set. Therefore the intersection of the zodiac (D_{12}) transformations with the symmetries of the Gate partition is exactly the rotational subgroup (C_4). This is an exact equivariance statement with a specified action on rows and columns.
 
 However, this (C_4) action does **not** extend to an automorphism of the Q6 graph under the King Wen binary encoding specified below. Under the induced Gate permutation (G_i\mapsto G_{i+16}\), only 128 of the 192 Q6 edges map to Q6 edges; the other 64 map to pairs at Hamming distance 5. The C4 symmetry belongs to the angular incidence data, not to Q6 adjacency.
 
@@ -200,3 +200,5 @@ Neither the Rave Mandala nor the CRT identity establishes a physical mechanism i
 - *How an angle becomes a gate*: https://www.herzwandler.net/en/human-design/the-64-gates/
 - Repository source paper (3).tex, The Unifier, Theorem T14 and the twelve-fold CRT/zodiac example.
 - Repository source paper.tex, Aquarius v1.8.0, abstract and twelve-vessel ring.
+- YiAtlas, *64 I Ching Hexagrams: King Wen Sequence and Line Patterns*, bottom-to-top line encoding: https://yiatlas.com/en/hexagrams
+- The Human Design System, *The Rave Mandala*, Gate 41 anchor and Gate order: https://thehumandesignsystem.com/astrology/rave-mandala
