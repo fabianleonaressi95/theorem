@@ -22,10 +22,10 @@ New executable audit:
 - `scripts/audit_vesica_jitterbug_stachel_reconstruction.py`
 - `tests/test_vesica_jitterbug_stachel_reconstruction.py`
 
-For each signed octahedral face ((s_x,s_y,s_z)\in\{\pm1\}^3), the three vertices are the shared points on its three octahedron edges. The octahedron is represented with vertices (\pm e_i/\sqrt2), so its edge length is one. The edge division is globally consistent: for the edge joining (s_i e_i/\sqrt2) to (s_j e_j/\sqrt2), the shared point is
-\[
-x_{ij}(t)=\frac{(1-t)s_i e_i+t s_j e_j}{\sqrt2\,l(t)}.
-\]
+For each signed octahedral face \((s_x,s_y,s_z)\in\{\pm1\}^3\), the three vertices are the shared points on its three octahedron edges. The octahedron is represented with vertices \(\pm e_i/\sqrt2\), so its edge length is one.
+
+A crucial orientation detail is that the octahedral face-adjacency graph is bipartite. Faces with \(s_xs_ys_z>0\) use cyclic order \(x\to y\to z\to x\); faces with negative sign product use the reversed order \(x\to z\to y\to x\). Directed edge fractions are complementary on the two classes, so neighboring faces produce exactly the same shared point. In canonical coordinate ordering \(i<j\), the shared point uses fraction \(t\) from endpoint \(i\) for pairs \((0,1)\) and \((1,2)\), and fraction \(1-t\) for pair \((0,2)\). This implements Stachel's common-vertex condition without an inconsistent all-faces-same-orientation shortcut.
+
 The panel normal is computed from its ordered triangle vertices and oriented outward. At each of the 12 octahedron-edge points, the two incident panel normals define two hinge-axis lines through that point.
 
 This produces:
