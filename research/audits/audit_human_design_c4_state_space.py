@@ -132,8 +132,6 @@ def main() -> None:
     # (1,2,2,1,2,2,1,2,1,2,2,1,1,2,1,2) pattern only reaches rank 63 mod 101
     # and is NOT a certificate; do not reuse it.
     binary_rates = [1, 2, 2, 2, 1, 2, 2, 1, 2, 1, 1, 1, 1, 2, 2, 1]
-    # A two-valued positive orbit-rate witness: nine rates are 2, seven are 1.
-    binary_rates = [1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 1, 2, 1, 2]
     d_binary = [
         [4050 * binary_rates[i % 16] if i == j else 0 for j in range(64)]
         for i in range(64)
@@ -146,8 +144,8 @@ def main() -> None:
     assert binary_profile == [12, 24, 36, 48, 60, 64], binary_profile
 
     # Unaugmented baseline D=0: the Krylov row space stabilizes at rank 34.
-    # Exact rational rank is 34 (proved by exact QQ rank of the k<=3 and k<=4
-    # block rows plus H-invariance of their span; see the companion document).
+    # The GF(101) profile stabilizes at 34. This proves rational rank >= 34,
+    # but a modular rank alone does not establish the matching rational upper bound.
     h_zero = [
         [2 * k[i][j] + l_scaled[i][j] for j in range(64)]
         for i in range(64)
@@ -167,9 +165,7 @@ def main() -> None:
         for i in range(64)
     ]
     uniform_profile = modular_observability_profile(m, h_uniform, P)
-    assert uniform_profile[:4] == [12, 23, 30, 34]
-    assert set(uniform_profile[4:]) == {34}
-    assert uniform_profile == [12, 24, 33, 37, 37, 37], uniform_profile
+    assert uniform_profile == zero_profile, (uniform_profile, zero_profile)
 
     print({
         "state_dimension": 64,
@@ -181,6 +177,9 @@ def main() -> None:
         "binary_observability_rank_profile_GF101": binary_profile,
         "uniform_rate_observability_rank_profile_GF101": uniform_profile,
         "unaugmented_D0_rank_profile_GF101": zero_profile,
+        "uniform_equals_D0_profile_GF101": uniform_profile == zero_profile,
+        "baseline_rational_rank_lower_bound": 34,
+        "baseline_rational_rank_exact": None,
         "modulus": P,
         "observability_rank_profile_GF101": profile,
         "rational_observability_rank": 64,
