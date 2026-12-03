@@ -32,6 +32,8 @@ on:
       - "tests/test_vesica_jitterbug_body_pin_constraints.py"
       - "scripts/audit_vesica_jitterbug_second_order_integrability.py"
       - "tests/test_vesica_jitterbug_second_order_integrability.py"
+      - "scripts/audit_vesica_jitterbug_revolute_linkage_model.py"
+      - "tests/test_vesica_jitterbug_revolute_linkage_model.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
   workflow_dispatch:
 
