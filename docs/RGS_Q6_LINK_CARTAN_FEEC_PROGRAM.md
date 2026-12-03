@@ -2,7 +2,7 @@
 
 **Purpose:** make the symbolic, barycentric, cubical and cut-and-project constructions serve the derivation of curvature, torsion and the independent Cartan equations on Q6.
 
-**Status:** link/face kinematics and cubical FEEC gradient identities are implemented and tested. A gauge-covariant Palatini action built from these data, its complete discrete gradients, and a discrete Cartan-equation theorem are still OPEN.
+**Status:** link/face kinematics, cubical FEEC gradient identities, and a first gauge-covariant link-based Palatini functional are implemented and CI-tested. Complete gradient evaluators are available (coframe derivatives by central differences of a quadratic functional; link derivatives as left-trivialized Lie-group finite differences). The discrete Cartan-equation theorem and continuum/refinement recovery remain OPEN.
 
 ## 1. The actual discrete variables
 
@@ -122,7 +122,7 @@ is checked exactly on every square of a 4-cube. It is the discrete boundary-of-b
 
 ## 5. From face data to a 4-cell Palatini functional
 
-The intended action is not the previous constant-field commutator truncation. It must be assembled from the independent edge coframes and face holonomies:
+The implemented first link-based action is not the previous constant-field commutator truncation. It is assembled from independent edge coframes and face holonomies. In each Q6 coordinate 4-cell, directional coframes are averaged from its eight parallel edges after transport to a common base vertex; each complementary face curvature is averaged from the four parallel square-face logarithms after transport to that base. This defines a one-point cubical quadrature for:
 \[
 e_h\in W_h^1\otimes\mathbb R^{1,3},\qquad
 F_h\in W_h^2\otimes\mathfrak{so}(1,3),
@@ -153,7 +153,7 @@ For every link \(U_\alpha\) and basis generator \(X\in\mathfrak{sl}(2,\mathbb C)
 \left.\frac{d}{dt}
 S_h(\ldots,e^{tX}U_\alpha,\ldots)\right|_{t=0}.
 \]
-The complete gradients must be evaluated while holding the other variable family fixed. Gauge covariance of both gradients is a required test.
+The code exposes `full_coframe_gradient` (all 192×4 edge components) and `full_link_gradient` (all 192×6 left-trivialized Lorentz directions), as well as `local_directional_gradients` for one edge. Since the action is quadratic in the edge coframes, central differences recover their derivatives exactly up to floating-point error. Link derivatives use group-direction central differences and require step-size convergence checks. Gauge covariance of both gradients remains a required test.
 
 The continuum first-order target equations in vacuum are, schematically,
 \[
