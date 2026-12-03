@@ -65,11 +65,17 @@ Terminology warning: do not conflate In2Infinity's "Rhombic Cuboctahedron" with 
 - PR #638 (merged) supplies finite-difference audit kernels for a non-holonomic Ehresmann curvature, fibre-coordinate transformation, full mixed coframe, exterior derivative and Cartan torsion with a supplied spin connection.
 - It verifies local identities for supplied fields. It does not derive the mixed field A from Vesica phases or Jitterbug panel geometry, and it does not define a physical torsion action.
 
+### New 3D frame-audit stage (draft PR #700)
+
+A follow-on audit has been added on a branch stacked on PR #699. It uses the actual Gray-continuation panel frames, reconstructs each of the six shared point joints independently from its two incident panel frames, and measures relative SO(3) frame rotations along the sampled path. It also checks that the two omitted panels each retain three contacts with the selected cycle.
+
+Important limitation: the standard Jitterbug panels share point joints, not common edges. The data therefore do not define a unique hinge axis or hinge transport. The ordered product of relative frame matrices around the cycle telescopes to the identity by construction; it is explicitly classified as a frame-gauge identity, not physical holonomy or zero Cartan curvature. The numerical audit and tests are committed but execution/CI validation is still pending.
+
 ## 4. Issue status and closure conditions
 
 | Issue | Current status | Completed subtask | Still required |
 |---|---|---|---|
-| #398 Vesica phase -> eight panel frames | OPEN (reopened 3 Dec; combinatorial seed added in draft PR #699) | #635 canonical panel frames; #422 Q6/Q3 quotient; PR #699 exact C6-to-six-panel-subset graph isomorphism preserving antipodality | Select among four equivalent omitted antipodal pairs; reconcile the new panel map with T143's fibrewise xor-7 AntiTwin versus the xor-63 Q6 complement and the edge-section no-go; derive phase selection, SO(3) frame/shared-joint transport and compatibility along full Gray branch; no 6-to-8 bijection |
+| #398 Vesica phase -> eight panel frames | OPEN (reopened 3 Dec; graph seed in #699; 3D frame audit harness in stacked draft #700) | #635 canonical panel frames; #422 Q6/Q3 quotient; PR #699 exact C6-to-six-panel-subset graph isomorphism preserving antipodality | Select among four equivalent omitted antipodal pairs; reconcile the new panel map with T143's fibrewise xor-7 AntiTwin versus the xor-63 Q6 complement and the edge-section no-go; derive phase selection, SO(3) frame/shared-joint transport and compatibility along full Gray branch; no 6-to-8 bijection |
 | #399 mixed frame A | OPEN | #638 local Ehresmann transformation/curvature audit | Derive/select A from the geometric phase-to-panel lift; non-fitted variational or kinematic principle |
 | #400 Cartan torsion / T B_perp | OPEN | #638 full coframe and torsion computational kernels | Typed B_perp, invariant density, dimensions, independent variations and boundary terms; decide whether a nonzero coupling exists |
 | #401 dynamic 64-TG -> Jitterbug lift | OPEN | #422 graph quotient; #635 target panel frames | Within-fibre coordinates y(a,b;t), higher-cell map, geometric immersion/obstruction, finite constrained continuation and collision/rigidity/closure checks |
