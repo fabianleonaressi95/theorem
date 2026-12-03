@@ -35,7 +35,11 @@ jobs:
         run: python scripts/audit_vesica_c6_jitterbug_panel_cycle.py
       - name: Run 3D frame transport audit
         run: python scripts/audit_vesica_jitterbug_frame_transport.py --ds 0.02
-      - name: Run candidate point-joint transport audit
+      - name: Run candidate point-joint transport audit (ds=0.02)
         run: python scripts/audit_vesica_jitterbug_joint_transport.py --ds 0.02
+      - name: Check candidate transport sampling refinement (ds=0.01)
+        run: python scripts/audit_vesica_jitterbug_joint_transport.py --ds 0.01
+      - name: Check candidate transport sampling refinement (ds=0.005)
+        run: python scripts/audit_vesica_jitterbug_joint_transport.py --ds 0.005
       - name: Run Vesica/Jitterbug regression tests
         run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
