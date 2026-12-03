@@ -314,7 +314,8 @@ class GaugeGeneratorAudit(unittest.TestCase):
                              for i in range(5) if (state >> i) & 1)
                 spectrum[round(charge, 10)] += 1
         self.assertEqual(spectrum, Counter({
-            -2/3: 3, -1/2: 2, 0.0: 1, 1/6: 6, 1/3: 3, 1.0: 1
+            -0.6666666667: 3, -0.5: 2, 0.0: 1,
+            0.1666666667: 6, 0.3333333333: 3, 1.0: 1
         }))
 
     def test_all_gauge_generators_preserve_16_plus_16_chirality(self):
