@@ -41,6 +41,14 @@ It is a graph isomorphism from the hexagon cycle to the induced six-panel cycle 
 
 The accompanying audit imports the actual panel-incidence map, reconstructs the shared-vertex contact graph and verifies that it equals Q3; it then computes the induced adjacency, verifies the six-cycle and checks antipodal compatibility. Deleting any of the four antipodal pairs of Q3 leaves an induced six-cycle. The chosen omitted pair is thus a coordinate convention, not a uniquely selected physical pair.
 
+## Relation to the existing T143 RGS embedding: a non-composition result
+
+T143 embeds the six Vesica basis states at Q6 integer labels (3, 5, 9, 4, 2, 14), with its archive-documented AntiTwin involution p(g) = g xor 7. PR #422 defines the panel quotient by the first three bits of a six-bit word. With the standard six-bit integer encoding, that projection is g >> 3. The six T143 labels therefore project to (000, 000, 001, 000, 000, 001): only **two** distinct panel labels, not the six vertices of the C6 above.
+
+This is not a contradiction in either component result. It means the T143 embedding and the new panel-cycle map are different constructions and cannot be silently composed. Under the PR #422 split, xor 7 flips the last three fibre bits and leaves the panel label fixed; the combinatorial Q6 antipode xor 63 flips both blocks and therefore flips the panel label. The RGS AntiTwin p(g) = g xor 7 and the Q6 complement J(x) = x xor 63 are distinct involutions. The new audit records this explicitly.
+
+A future bridge must decide whether to construct a new six-state Q6 lift that projects to the C6 panel subset, whether to alter/derive the quotient split, or whether the RGS AntiTwin is intentionally a fibre involution distinct from panel antipodality. No identification of these involutions is assumed.
+
 ## What this establishes and what remains open
 
 Established exactly: a six-state-to-six-panel-subset combinatorial correspondence compatible with antipodality. It is not a six-to-eight bijection.
@@ -49,6 +57,7 @@ Not established:
 - the two omitted panels are physically absent, suppressed or dynamically redundant; they retain six shared-vertex contacts with the selected six panels;
 - the six 3D panel frames reproduce the planar Vesica geometry;
 - the map is selected by the Möbius boundary phase g(t), T101 trigram phases or Gray kinematic parameter;
+- compatibility with the existing T143 Q6 embedding: its xor-7 AntiTwin projects to only two panel labels under the PR #422 quotient and is fibrewise, unlike panel antipodality;
 - oriented shared-joint/frame transport compatibility along the full Gray branch;
 - a geometric immersion of Q6/64-TG;
 - a map to In2Infinity's five-solid Extended Jitterbug.
@@ -62,7 +71,8 @@ Use this discrete map as a seed and compare it with the SO(3) panel frames in au
 2. compute the six shared-vertex contact transports around the induced cycle;
 3. compare their ordered product (cycle holonomy) with the planar six-state antipodal transport;
 4. test whether the two omitted panel frames follow from a symmetry/closure condition;
-5. only then test dependence on the Vesica coordinate and Gray pseudo-arclength.
+5. reconcile the new panel-level C6 map with T143's six-state Q6 embedding and the distinct xor-7 versus xor-63 involutions;
+6. only then test dependence on the Vesica coordinate and Gray pseudo-arclength.
 
 The frame/holonomy test is a new task, not part of the exact graph result. Nontrivial cycle holonomy is not automatically a defect; interpretation depends on the frame convention and chosen connection.
 
