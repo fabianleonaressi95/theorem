@@ -1,7 +1,7 @@
 # Aquarius active-flow-control proposal: sustaining an ellipsoidal vortex under no-slip conditions
 
 **Status:** research proposal / falsifiable experimental-computational programme.  
-**Version:** 0.1 — 3 December 2026.  
+**Version:** 0.2 — 3 December 2026.  
 **Scope:** active flow control for the ellipsoidal vortex family used in Aquarius A1–A5.  
 **Epistemic rule:** reported analytical identities, numerical outputs, proposed models, and future validation results are kept in separate categories. No experimental result or validated controller is claimed.
 
@@ -136,6 +136,20 @@ P_{\rm net}=P_{\rm wall}+P_{\rm jets}+P_{\rm pumps}
 
 with each term measured or bounded. The target is not merely low fluid dissipation: it is favourable performance after actuator and ancillary costs are counted.
 
+### 3.4 Exact symbolic audit of the supplied interior field
+
+A reproducible SymPy audit has been added at `research/audits/audit_aquarius_ellipsoid_kinematics.py`. The symbolic derivation confirms, for the supplied velocity field:
+
+- \(\nabla\cdot\mathbf u=0\) exactly;
+- the listed symmetric strain tensor \(\mathbf D\) exactly;
+- the rigid azimuthal swirl contributes zero symmetric strain;
+- \(2\mu\mathbf D:\mathbf D\) equals the supplied local dissipation polynomial;
+- integration over the ellipsoid gives \(\frac{8\pi\mu U^2R}{15\eta^3}(16\eta^4-2\eta^2+1)\);
+- the meridional and swirl kinetic-energy integrals equal the supplied expressions;
+- the normal velocity on the ellipsoid is zero: if \(F=x^2/R^2+y^2/R^2+z^2/H^2-1\), then \(\mathbf u\cdot\nabla F=-2UzF/H^2\), which vanishes on \(F=0\).
+
+This is a useful refinement of the boundary critique: the ideal field is **impermeable/tangential at the ellipsoid**, not a field that penetrates the wall. It nevertheless has a non-zero tangential trace at generic boundary points and therefore violates stationary-wall no-slip. The symbolic audit verifies the *interior analytic identities*; it does not solve the no-slip Navier–Stokes problem, derive the boundary-layer spin-down, or reproduce the reported time histories.
+
 ## 4. Audit of the supplied spin-down estimates
 
 The numerical values in the supplied report are treated as **reported preliminary outputs**, not independently reproduced results. Before they become proposal baselines, the following must be fixed and archived:
@@ -232,7 +246,7 @@ A controller succeeds only if it meets the predeclared circulation/field toleran
 
 ### WP1 — Reproduce and correct the baseline (Months 1–2)
 
-- Re-derive the supplied velocity gradient, symmetric strain tensor, \(\Phi\), volume integral and kinetic energy independently.
+- Re-derive the supplied velocity gradient, symmetric strain tensor, \(\Phi\), volume integral and kinetic energy independently; the exact symbolic identities are now recorded in §3.4 and the audit script.
 - Verify incompressibility and the exact boundary trace of the target field.
 - Implement unforced no-slip spin-down with a boundary-resolving solver.
 - Run mesh, time-step and domain-geometry convergence studies.
@@ -356,10 +370,9 @@ The project will not claim zero viscous dissipation, passive perpetual circulati
 
 ## 12. Immediate next technical tasks
 
-1. Recompute the analytic \(\nabla\mathbf u\), \(\mathbf D\), \(\nabla\cdot\mathbf u\), \(\Phi\), \(E_k\) and boundary trace from the stated velocity field using symbolic differentiation.
-2. Recover the exact spin-down ODE/PDE and boundary-layer formula used for the reported \(t_{50}\), \(t_{90}\), \(\delta_0\) and turn counts.
-3. Build a minimal 3D no-slip solver benchmark for the ellipsoid and verify energy-balance closure.
-4. Define the mechanical actuator geometry and measure its input power.
-5. Only after these steps, train and test the reduced-order / A0 / Q6 control layer.
+1. Recover the exact spin-down ODE/PDE and boundary-layer formula used for the reported \(t_{50}\), \(t_{90}\), \(\delta_0\) and turn counts.
+2. Build a minimal 3D no-slip solver benchmark for the ellipsoid and verify energy-balance closure.
+3. Define the mechanical actuator geometry and measure its input power.
+4. Only after these steps, train and test the reduced-order / A0 / Q6 control layer.
 
 **Decision:** proceed with a mechanically actuated, instrumented no-slip ellipsoid as the first physical baseline. Treat magnetic actuation and Q6-derived spatial discretisation as later extensions requiring their own physical justification.
