@@ -138,3 +138,17 @@ The immediate deliverable after the meeting should be a correspondence table wit
 - **OPEN:** the global Vesica phase map, the Q6/64-TG geometric lift, the constitutive A-field, the T B_perp action and full electromechanical validation.
 
 This document is an internal preparation note, not a statement endorsed by In2Infinity and not a claim that the Extended Jitterbug has already been reconstructed.
+
+
+## 9. New result: path-derived angular velocity and point-joint nullity (3 Dec 2026)
+
+PR #703 now includes a separate kinematic audit, validated by GitHub Actions run [47139953566](https://github.com/fabianleonaressi95/theorem/actions/runs/47139953566). It differentiates the numerical Gray continuation, reconstructs each triangular panel's spatial angular velocity from all three vertex trajectories, and cross-checks it against the derivative of the panel frame.
+
+At ds=0.02 (38 samples), residuals are:
+- rigid-panel velocity fit: 3.9632e-4;
+- frame derivative versus vertex-fit angular velocity: 1.44e-14;
+- shared-joint velocity mismatch: 3.5423e-4.
+
+For every one of the six selected C6 contacts and every sampled configuration, the point-joint angular-velocity compatibility matrix has rank 3 and nullity 3 when the two panel centroid velocities are fixed by the path. Thus the full three-vertex panel trajectories reconstruct a path tangent, but the point-joint constraint alone still leaves three angular-velocity degrees of freedom. The maximum relative angular-velocity norm is 2.83350 per unit pseudo-arclength parameter; it is not a physical angular speed.
+
+This strengthens the dossier's distinction between exact incidence, numerically reconstructed kinematics, and a physically selected connection. No mechanical hinge law, physical-time parametrization, action principle or Cartan connection has yet been derived. See `research/VESICA_JITTERBUG_KINEMATIC_ANGULAR_VELOCITY_AUDIT_2026-12-03.md`.
