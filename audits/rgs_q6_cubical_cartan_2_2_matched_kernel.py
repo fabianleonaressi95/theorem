@@ -83,6 +83,10 @@ def identity_gate(links=q.LINKS, edge_values=q.EDGE_COFRAMES,
 if __name__ == "__main__":
     import json
     cell = ((0, 1, 2, 3), 0)
-    print(json.dumps(identity_gate(
+    result = identity_gate(
         varied_link=(0, 1), X=q.lorentz_sl2_basis()[0],
-        cells=(cell,)), indent=2))
+        cells=(cell,))
+    result["cell_contributions"] = {
+        str(key): value for key, value in result["cell_contributions"].items()
+    }
+    print(json.dumps(result, indent=2))
