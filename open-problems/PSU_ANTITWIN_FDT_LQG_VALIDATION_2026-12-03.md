@@ -192,3 +192,18 @@ No P1–P10 entry is to be promoted because of an analogy, a source author's ass
 7. Only after the above, seek Lorentzian solutions and assess any throat, energy-condition, traversability and stability claims.
 
 **Current status:** CANDIDATE ACTION / FORMAL VARIATIONAL STRUCTURE. Ghost freedom, constraint closure, healthy spectrum and wormhole solutions remain OPEN. The wedge potential's familiar metric-branch properties must not be transferred automatically to the torsionful first-order extension.
+
+
+## P3.1 — Canonical 3+1 split and torsionless bimetric reduction
+
+**Companion calculation:** [P3.1 canonical split and torsionless branch](../research/P3_1_CANONICAL_3PLUS1_TORSIONLESS_BIMETRIC_BRANCH_2026-12-03.md).
+
+**Derived constraint skeleton**
+- \(e_s^a=e_{s0}^a dt+E_{si}^a dx^i\), \(\omega_s^{ab}=\omega_{s0}^{ab}dt+\Omega_{si}^{ab}dx^i\).
+- The action is first order in \(\dot\Omega_{si}^{ab}\), with no \(\dot E_{si}^a\).
+- Primary momentum relations include \(p_{s,a}^{\,i}\approx0\), the tetrad-bivector simplicity relation for \(\Pi_s^i{}_{ab}\), and vanishing momenta for temporal multipliers.
+- Temporal connections impose Lorentz/Gauss constraints; temporal coframes impose the four gravitational constraints per sheet before interaction/relative-sector reduction.
+
+**Conditional result:** in vacuum, invertible-coframe Einstein–Cartan sectors with no extra torsion operators have \(T_s=0\) independently. On the symmetric-vierbein branch, elimination of the auxiliary connections reduces to standard metric bimetric gravity. The established seven-mode/ghost-free result is applicable to this reduced branch, not to an arbitrary torsionful extension.
+
+**Still OPEN:** exact relative-Lorentz equation, lapse/shift redefinition and Poisson-bracket closure in the first-order variables; full constraint analysis with spin matter, nonminimal couplings or propagating torsion; proportional-background spectrum and any PSU interpretation.
