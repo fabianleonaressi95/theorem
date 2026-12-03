@@ -198,3 +198,25 @@ The repository should not identify these interpretations by naming convention al
 ## 9. Epistemic warning
 
 This dossier is a research specification, not a claim that RGS, PSU, Anti-Twin, Q6, or Haramein's PSU proposal has been experimentally validated or shown equivalent to established NCG or wormhole models. Literature results are cited only for the mathematical models actually studied by their authors. All RGS identifications and physical interpretations remain explicitly provisional until the listed constructions and tests are completed.
+
+
+## 10. Exact finite checks added
+
+The repository now includes `audits/rgs_q6_two_sheeted_exact_checks.py`, a standard-library-only executable audit. It checks:
+
+- Q6: 64 vertices, 192 undirected edges, degree 6, one connected component;
+- disjoint double: 128 vertices, 384 within-sheet edges, two components;
+- Cartesian double: 128 vertices, 448 edges, one component, degree 7;
+- exactly 64 matched cross-sheet edges in the Cartesian product;
+- Hermiticity of the finite two-point operator for representative real and complex couplings;
+- eigenvalues \(\pm|m|\) and the zero-coupling limit.
+
+Run locally with:
+
+```bash
+python audits/rgs_q6_two_sheeted_exact_checks.py
+```
+
+A GitHub Actions workflow, `.github/workflows/rgs-two-sheet-exact-checks.yml`, runs this audit on relevant pushes and pull requests.
+
+**Validation boundary:** the finite combinatorial and 2×2 operator checks are exact finite checks. They do not test a Lorentzian spectral triple, a continuum limit, a branched-cover bridge, a wormhole throat, traversability, energy conditions, or any physical prediction.
