@@ -253,3 +253,17 @@ Deliver a 3–5 page main bibliography and research-positioning note; source-by-
 7. Can Pellis's modal weights be derived from an independent variational/dynamical principle rather than selected to reproduce a target constant?
 
 **Conclusion:** this bibliography gives Pellis a disciplined map of mathematical tools, direct comparators, his own claims to reconstruct, and exploratory leads requiring primary-source recovery. It does not imply that RGS–PSU–PRISM has already been derived or physically validated.
+
+
+## 8. Phase-II update (3 December 2026)
+
+The follow-on source-level audit is now recorded in [14 — Full-text audit and THEOREM crosswalk](14_FULL_TEXT_AUDIT_AND_THEOREM_CROSSWALK.md). This addendum supersedes the earlier sentence in §3 that described the entire eight-paper shortlist as awaiting PDF retrieval.
+
+- Full-text renderings reviewed: Pellis GSR (2025), Pellis *Unity Formulas* (2023, selected dependency chain), Pace–Schäfer-Nameki–Zhang SymTFT review, Umasankar Rényi defect-line paper, Sun et al. QCA (main construction and selected appendices), and Anber center-anomaly paper (main text and key sections).
+- Partial text reviewed: Hou et al. spinal reflected entropy; Cheng et al. fermionic CFT.
+- Abstract/metadata only: Yang–Chen higher-group statistics; Lu–Shao reflection positivity.
+- No external calculation has yet been independently reproduced. Full-text inspection is not equivalent to a referee-level proof audit.
+- A new exact conditional check was identified in GSR: if the stated spectrum is \(\varphi^{-n}\) and the modal state is normalized, the expectation is bounded above by 1. It cannot equal \(\alpha^{-1}\) without an independently fixed scale factor or a different operator spectrum. The precise equations should be checked against page images before sending a formal correction.
+- The GSR manuscript's own variational section proposes adjustable inter-shell couplings and inverse design to reproduce target weights. These parameters must be fixed independently of \(\alpha\) for the model to make a prediction.
+- The 2023 Unity Formulas chain explicitly invokes a micro-lattice cell-count postulate linking \(N_A\), the Bohr/hydrogen scale and \(l_{Pl}\). That premise is treated as an input until independently derived.
+
