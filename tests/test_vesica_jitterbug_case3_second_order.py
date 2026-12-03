@@ -24,9 +24,11 @@ class Case3SecondOrderTests(unittest.TestCase):
     def test_directional_hessian_projection_is_finite_and_refined(self):
         vals = self.report["second_order"]["directional_hessian"]
         self.assertEqual(set(vals), {"0.002", "0.001", "0.0005"})
+        projections = [value["norm_left_null_projection"] for value in vals.values()]
+        self.assertGreater(min(projections), 0.05)
+        self.assertLess((max(projections) - min(projections)) / min(projections), 1e-5)
         for value in vals.values():
             self.assertTrue(value["norm_Hvv"] >= 0.0)
-            self.assertTrue(value["norm_left_null_projection"] >= 0.0)
 
 
 if __name__ == "__main__":
