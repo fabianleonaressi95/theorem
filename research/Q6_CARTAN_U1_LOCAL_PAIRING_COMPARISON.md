@@ -18,7 +18,7 @@ K^{\mathrm{pair}}_{(0,2^b)}[X]=0
 
 This support statement is exact for the current `pairing_3_1()` implementation, including when all 60 four-cells are selected.
 
-The Palatini action, in contrast, depends on those origin links through face holonomies and through the parallel transports used to construct the cell coframes and based curvatures. On the selected cell, central differences of `action_value_on_cells()` give the following left-trivialized directional derivatives for the four origin links in that cell. Generator order is the repository's `lorentz_sl2_basis()`: boosts `(σ1/2, σ2/2, σ3/2)`, then rotations `(-iσ1/2, -iσ2/2, -iσ3/2)`.
+The Palatini action, in contrast, depends on those origin links through face holonomies and through the parallel transports used to construct the cell coframes and based curvatures. On the selected cell, an independent numerical reimplementation of the repository's matrix-path, 80-term-log and cell-action formulas gives the following central-difference estimates for the left-trivialized directional derivatives of the four origin links in that cell. The repository-native reproduction snippet below is provided, but was not executed in a checked-out repository environment during this audit. Generator order is the repository's `lorentz_sl2_basis()`: boosts `(σ1/2, σ2/2, σ3/2)`, then rotations `(-iσ1/2, -iσ2/2, -iσ3/2)`.
 
 | Origin link | Boost 1 | Boost 2 | Boost 3 | Rotation 1 | Rotation 2 | Rotation 3 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -33,7 +33,7 @@ For `(0,1)` in the first boost direction, the derivative was stable under centra
 - `h=1e-6`: 0.508134719020
 - `h=1e-7`: 0.508134718955
 
-Thus the pairing covector is zero in all six directions on this link, while the Palatini derivative is approximately 0.508134719 in the first boost direction. This is a concrete numerical mismatch on the stated default field and cell. The Palatini numbers are finite-difference checks, not a new exact-arithmetic certificate; they use the same finite 80-term logarithm polynomial as the repository action.
+Thus the pairing covector is zero in all six directions on this link, while the Palatini derivative is approximately 0.508134719 in the first boost direction. This is a concrete numerical mismatch on the stated default field and cell. The Palatini numbers are finite-difference checks of that independent reimplementation, not a new exact-arithmetic certificate or a CI result; they use the same finite 80-term logarithm polynomial and formulas as the repository action. The repository-native snippet below should be run to confirm the values directly against the checked-out modules.
 
 ## Reproduction
 
