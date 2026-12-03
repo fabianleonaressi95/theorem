@@ -41,7 +41,7 @@ Terminology warning: do not conflate In2Infinity's "Rhombic Cuboctahedron" with 
 - PR #635 (merged) adds all eight ordered sign-triple triangular panel frames along the sampled path: `audits/jitterbug_panel_frames.py`, tests and research note.
 - The panel labels are `epsilon in {+1,-1}^3`; the panel-contact graph is Q3 (8 panel labels, 12 contacts, degree 3). The frames are right-handed SO(3) frames reconstructed from ordered panel vertices.
 - The sampled path parameter is pseudo-arclength, not physical time.
-- New exact combinatorial bridge (PR #699, draft): the T142 six-state Vesica hexagon is isomorphic to an induced C6 in the Q3 panel-contact graph after deleting one antipodal panel pair. The map preserves antipodality. Four antipodal-pair deletions are equivalent; the chosen pair is not yet physically or phase-selected. This is not a 3D frame or kinematic lift.
+- New exact combinatorial bridge (PR #699, draft): the T142 six-state Vesica hexagon is isomorphic to an induced C6 in the Q3 panel-contact graph after deleting one antipodal panel pair. The map preserves antipodality. Four antipodal-pair deletions are equivalent; the chosen pair is not yet physically or phase-selected. The omitted pair still has six shared-vertex contacts to the selected panels. This is not a 3D frame or kinematic lift.
 
 ### Q6 relation
 - PR #422 (merged) establishes the exact combinatorial quotient `Q6 = Q3 x Q3 -> Q3_panel`, with 8:1 fibres, and a chain-map identity on the graph 1-skeleton.
@@ -63,28 +63,28 @@ Terminology warning: do not conflate In2Infinity's "Rhombic Cuboctahedron" with 
 - PR #638 (merged) supplies finite-difference audit kernels for a non-holonomic Ehresmann curvature, fibre-coordinate transformation, full mixed coframe, exterior derivative and Cartan torsion with a supplied spin connection.
 - It verifies local identities for supplied fields. It does not derive the mixed field A from Vesica phases or Jitterbug panel geometry, and it does not define a physical torsion action.
 
-## 3. Issue status and closure conditions
+## 4. Issue status and closure conditions
 
 | Issue | Current status | Completed subtask | Still required |
 |---|---|---|---|
-| #398 Vesica phase -> eight panel frames | OPEN (reopened 3 Dec; combinatorial seed added in draft PR #699) | #635 canonical panel frames; #422 Q6/Q3 quotient; PR #699 exact C6-to-six-panel-subset graph isomorphism preserving antipodality | Select among four equivalent omitted antipodal pairs; derive phase selection, SO(3) frame/hinge transport and compatibility along full Gray branch; no 6-to-8 bijection |
+| #398 Vesica phase -> eight panel frames | OPEN (reopened 3 Dec; combinatorial seed added in draft PR #699) | #635 canonical panel frames; #422 Q6/Q3 quotient; PR #699 exact C6-to-six-panel-subset graph isomorphism preserving antipodality | Select among four equivalent omitted antipodal pairs; derive phase selection, SO(3) frame/shared-joint transport and compatibility along full Gray branch; no 6-to-8 bijection |
 | #399 mixed frame A | OPEN | #638 local Ehresmann transformation/curvature audit | Derive/select A from the geometric phase-to-panel lift; non-fitted variational or kinematic principle |
 | #400 Cartan torsion / T B_perp | OPEN | #638 full coframe and torsion computational kernels | Typed B_perp, invariant density, dimensions, independent variations and boundary terms; decide whether a nonzero coupling exists |
 | #401 dynamic 64-TG -> Jitterbug lift | OPEN | #422 graph quotient; #635 target panel frames | Within-fibre coordinates y(a,b;t), higher-cell map, geometric immersion/obstruction, finite constrained continuation and collision/rigidity/closure checks |
 | #409 eight-coil extension | OPEN for validation | #414 actual-motion coupled receiver model | Full source/actuator energy balance, winding/lead geometry, convergence, force/actuator dynamics and experiment |
 | #402 unified graph/bibliography | OPEN | Existing crosswalk and provenance records | Reconcile theorem/issue provenance, bibliography and typed dependency edges without treating themes as proof dependencies |
 
-## 4. Immediate scientific risks to avoid
+## 5. Immediate scientific risks to avoid
 
 - Do not identify the planar six-state Vesica sector with all eight spatial panels: the new exact graph bridge selects six panels after omitting an antipodal pair, and does not establish that the other two are physically redundant.
 - Do not call the Q6 -> Q3 panel quotient a geometric immersion.
 - Do not call the 12-point congruence an FCC/Jitterbug cell-complex embedding.
-- Do not identify a Jitterbug shared-vertex contact automatically with a full rigid hinge without checking the mechanism constraints.
+- Do not treat a Jitterbug shared-vertex spherical joint as a rigid hinge: the current panel incidence records point contacts, and any additional hinge constraint would need separate evidence.
 - Do not identify Ehresmann curvature with Cartan torsion.
 - Do not claim a T B_perp action, generator output, energy gain or physical validation without the missing fields, action and full energy balance.
 - Do not assume the Extended Jitterbug is merely a reparametrization of Gray's standard Jitterbug.
 
-## 5. Questions for the first technical conversation
+## 6. Questions for the first technical conversation
 
 1. For the five-form sequence (Octahedron, Icosahedron, Cuboctahedron, Snub Cube, Rhombic Cuboctahedron), what are the exact vertex coordinates and face/edge incidence at each stage?
 2. In the Rhombic-Cuboctahedron-to-Snub-Cube step, what exactly rotates by 22.5 degrees, how are the 24 vertices tracked, and how is the clockwise/anticlockwise chiral branch selected?
@@ -98,7 +98,7 @@ Terminology warning: do not conflate In2Infinity's "Rhombic Cuboctahedron" with 
 10. Are there known invariants, conserved quantities, stress/energy functionals or connection/frame fields in their formulation?
 11. What would the authors regard as a meaningful, falsifiable mathematical comparison or joint result?
 
-## 6. Proposed agenda and deliverable
+## 7. Proposed agenda and deliverable
 
 The first meeting should be exploratory rather than a claim of unification:
 - 10 min: Heike/Colin explain the Extended Jitterbug definitions and the book's central construction.
@@ -109,7 +109,7 @@ The first meeting should be exploratory rather than a claim of unification:
 The immediate deliverable after the meeting should be a correspondence table with columns:
 `In2Infinity object | repository object | proposed map | exact/numerical/candidate/open | test or obstruction`.
 
-## 7. Epistemic labels
+## 8. Epistemic labels
 
 - **EXACT / PROVED:** finite combinatorial definitions and identities explicitly established in the repository.
 - **NUMERICALLY VERIFIED:** sampled Gray-path frames, finite-difference geometry and tests with declared tolerances.
