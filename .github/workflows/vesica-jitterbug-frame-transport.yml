@@ -110,4 +110,5 @@ jobs:
       - name: Run Vesica/Jitterbug regression tests
         run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
 
+# M_T branch-separation follow-up: run the geometric invariant and regression tests on PR changes.
 # Finite transport follow-up: run on the updated integration audit.
