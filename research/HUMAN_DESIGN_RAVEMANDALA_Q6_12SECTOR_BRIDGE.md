@@ -133,6 +133,19 @@ This gives a bijection between the 64 hexagrams and the 64 vertices of Q6. It is
 
 Once the convention is fixed, the Rave Mandala sequence induces a cyclic ordering of the 64 Q6 vertices. It is a Hamiltonian cycle only if every consecutive pair, including the last and first, has Hamming distance exactly one. This must be tested. Even if it is Hamiltonian, the remaining 128 Q6 edges are extra adjacency relations not specified by the circular order.
 
+Using the received King Wen numbering and the six-bit convention **bottom line first, yang = 1, yin = 0**, the fixed Gate sequence can be tested directly against Q6 adjacency. The Hamming-distance distribution between successive Gates (including the wrap from Gate 60 back to Gate 41) is:
+
+| Hamming distance | Number of successive pairs |
+|---:|---:|
+| 1 | 34 |
+| 2 | 16 |
+| 3 | 8 |
+| 4 | 4 |
+| 5 | 2 |
+| **Total** | **64** |
+
+Only 34 of the 64 consecutive Gate transitions are Q6 edges. Therefore the Rave Mandala circular ordering is a cyclic ordering of all 64 Q6 vertices, but **not a Hamiltonian cycle in Q6** under this standard line encoding. This conclusion is encoding-convention dependent only up to bit-coordinate permutations/complement conventions that preserve Hamming distance; reversing line order or swapping yin/yang globally does not change the distribution.
+
 The 76-cell common refinement is a second object:
 - each cell maps to one Gate and one zodiac sign;
 - each cell inherits a Gate vertex label in Q6;
