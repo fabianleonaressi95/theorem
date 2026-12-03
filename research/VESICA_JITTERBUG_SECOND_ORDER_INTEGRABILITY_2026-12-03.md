@@ -49,3 +49,10 @@ Consequently, at a regular configuration every tangent direction in \(\ker J\) i
 This result does **not** show that a real Jitterbug device has six freely accessible mechanisms. The idealized model imposes only rigid triangular panels and shared point coincidence. Additional actual rod-end hinge axes, sliders, guide constraints, actuators, contacts/collisions, prestress, or dynamics may reduce or select the mobility. Those features must be obtained from the actual mechanism design, not inserted ad hoc.
 
 The result also does not select a physical connection or Cartan curvature. It tells us that point-joint coincidence alone leaves a six-dimensional local internal configuration space, so a physical transport law needs further mechanical structure.
+
+
+## Numerical validation
+
+GitHub Actions run **47142315978** completed successfully. The new second-order audit ran at five continuation configurations and checked all six internal tangent directions at each configuration (30 mode checks). Across all 30 second-order acceleration solves, the maximum constraint residual was **3.74e-15** (minimum 2.88e-16). Every sample had rank 36, nullity 12, and six internal tangent directions after removing global SE(3) modes. The full targeted Vesica/Jitterbug suite passed: **15 tests**.
+
+This confirms the second-order compatibility equations numerically. The stronger local-integrability statement follows mathematically from full row rank of the smooth 36-constraint map, and is restricted to this idealized body-and-point-joint model.
