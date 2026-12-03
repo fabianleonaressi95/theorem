@@ -251,7 +251,8 @@ def second_order_test():
 
     return {
         "status": "PASS" if (np.linalg.norm(F0) < 1e-10 and rank == 113
-                              and tangent_residual < 1e-6 and row_projector_gap < 1e-5\n                              and direct_jacobian_gap < 1e-8) else "FAIL",
+                              and tangent_residual < 1e-6 and row_projector_gap < 1e-5
+                              and direct_jacobian_gap < 1e-8) else "FAIL",
         "model": {
             "bodies": len(body_ids), "revolute_joints": len(attachments),
             "scalar_constraints": len(F0),
