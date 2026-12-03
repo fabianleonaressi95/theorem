@@ -138,7 +138,7 @@ def main():
     result = audit()
     rendered = json.dumps(result, indent=2)
     if args.output:
-        args.output.write_text(rendered + "\\n", encoding="utf-8")
+        args.output.write_text(rendered + "\n", encoding="utf-8")
     print(rendered)
     if result["status"] != "PASS":
         raise SystemExit("Vesica/Jitterbug panel-cycle audit failed")
