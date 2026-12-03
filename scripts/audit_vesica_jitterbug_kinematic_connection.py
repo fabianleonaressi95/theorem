@@ -60,7 +60,7 @@ def audit(ds: float = 0.02) -> dict:
             q = W[k, ids] - C[k, p]
             u = dW[k, ids] - dC[k, p]
             # u_i = omega x q_i = -[q_i]_x omega
-            A = np.vstack([-sk(qi) for qi in q])
+            A = np.vstack([-skew(qi) for qi in q])
             b = u.reshape(-1)
             omega, *_ = np.linalg.lstsq(A, b, rcond=None)
             omegas[k, p] = omega
@@ -98,7 +98,7 @@ def audit(ds: float = 0.02) -> dict:
             # equality is A [omega_a, omega_b] = dC_b-dC_a.
             ra = W[k, jid] - C[k, ia]
             rb = W[k, jid] - C[k, ib]
-            Arel = np.hstack([-sk(ra), sk(rb)])
+            Arel = np.hstack([-skew(ra), skew(rb)])
             singular = np.linalg.svd(Arel, compute_uv=False)
             rank = int(np.sum(singular > max(Arel.shape) * np.finfo(float).eps * singular[0]))
             local_ranks.append(rank)
