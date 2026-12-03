@@ -27,6 +27,8 @@ on:
       - "tests/test_vesica_jitterbug_mt_revolute_jacobian.py"
       - "scripts/audit_vesica_jitterbug_branch_separation.py"
       - "tests/test_vesica_jitterbug_branch_separation.py"
+      - "scripts/audit_vesica_jitterbug_case3_spherical_graph.py"
+      - "tests/test_vesica_jitterbug_case3_spherical_graph.py"
       - "scripts/audit_vesica_jitterbug_revolute_linkage_model.py"
       - "tests/test_vesica_jitterbug_revolute_linkage_model.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
@@ -60,6 +62,8 @@ on:
       - "tests/test_vesica_jitterbug_mt_revolute_jacobian.py"
       - "scripts/audit_vesica_jitterbug_branch_separation.py"
       - "tests/test_vesica_jitterbug_branch_separation.py"
+      - "scripts/audit_vesica_jitterbug_case3_spherical_graph.py"
+      - "tests/test_vesica_jitterbug_case3_spherical_graph.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
   workflow_dispatch:
 
@@ -107,6 +111,8 @@ jobs:
         run: python scripts/audit_vesica_jitterbug_mt_revolute_jacobian.py --all-samples
       - name: Prove M_O/M_T separation by panel-plane multiplicity
         run: python scripts/audit_vesica_jitterbug_branch_separation.py --all-samples
+      - name: Audit Stachel Case-3 spherical graph quotient and generic mobility
+        run: python scripts/audit_vesica_jitterbug_case3_spherical_graph.py
       - name: Run Vesica/Jitterbug regression tests
         run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
 
