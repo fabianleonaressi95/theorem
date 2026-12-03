@@ -321,7 +321,7 @@ class Q6LinkCartanAudit(unittest.TestCase):
         for f in q6_faces():
             total=((0j,0j),(0j,0j))
             for n in range(4):
-                total=madd(total,edge_coframe(f[n],f[(n+1)%4]))
+                total=madd(total,edge_coframe(f[n],f[(n+1)%4],links=flat))
             self.assertLess(err(total,((0j,0j),(0j,0j))),TOL)
 
     def test_torsion_defect_transforms_covariantly(self):
