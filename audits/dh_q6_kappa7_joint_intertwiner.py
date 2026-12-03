@@ -64,8 +64,8 @@ def audit():
     x = sp.Symbol("x")
     char_A = sp.factor(A_DIR.charpoly(x).as_expr())
     char_M = sp.factor(M_KAPPA7.charpoly(x).as_expr())
-    assert char_A == (sp.Symbol("x") - 1) * (sp.Symbol("x") - sp.Rational(1,5))**5
-    assert char_M == sp.Symbol("x")**6 - 249*sp.Symbol("x")**4 + 171*sp.Symbol("x")**2 - 27
+    assert sp.expand(char_A - (x - 1) * (x - sp.Rational(1,5))**5) == 0
+    assert sp.expand(char_M - (x**6 - 249*x**4 + 171*x**2 - 27)) == 0
     assert char_A != char_M
     return {
         "normal_basis_vector": tuple(v),
