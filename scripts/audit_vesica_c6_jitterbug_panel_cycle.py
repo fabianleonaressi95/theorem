@@ -11,6 +11,8 @@ from itertools import product
 from pathlib import Path
 import argparse
 
+from audits.jitterbug_panel_frames import panel_incidence
+
 
 # Bits are converted to panel signs by 0 -> +1 and 1 -> -1.
 # This cyclic order follows the six unit-circle points
@@ -48,13 +50,27 @@ def canonical_edge(a, b):
     return tuple(sorted((tuple(a), tuple(b))))
 
 
+def actual_panel_contact_edges():
+    incidence = panel_incidence()
+    contacts = set()
+    multiplicities = []
+    for panels in incidence["vertex_panels"].values():
+        multiplicities.append(len(panels))
+        if len(panels) == 2:
+            contacts.add(canonical_edge(panels[0], panels[1]))
+    return contacts, multiplicities
+
+
 def audit() -> dict:
     vertices = cube_vertices()
+    actual_contacts, vertex_panel_multiplicities = actual_panel_contact_edges()
+    abstract_q3_edges = {canonical_edge(a, b) for a, b in cube_edges(vertices)}
+    actual_graph_is_q3 = actual_contacts == abstract_q3_edges
     omitted = set(OMITTED_ANTIPODAL_PAIR)
     selected = tuple(v for v in vertices if v not in omitted)
     selected_edges = {
-        canonical_edge(a, b)
-        for a, b in cube_edges(selected)
+        edge for edge in actual_contacts
+        if edge[0] in set(selected) and edge[1] in set(selected)
     }
     cycle_edges = {
         canonical_edge(VESICA_CYCLE[i], VESICA_CYCLE[(i + 1) % 6])
@@ -101,8 +117,16 @@ def audit() -> dict:
             and antipodal_ok
             and len(antipodal_pairs) == 4
             and all_four_are_cycles
+            and actual_graph_is_q3
+            and len(vertex_panel_multiplicities) == 12
+            and all(m == 2 for m in vertex_panel_multiplicities)
         ) else "FAIL",
         "classification": "EXACT_COMBINATORIAL_GRAPH_ISOMORPHISM",
+        "actual_panel_incidence": {
+            "panel_contact_graph_is_Q3": actual_graph_is_q3,
+            "panel_contact_edges": len(actual_contacts),
+            "vertex_panel_multiplicities": sorted(vertex_panel_multiplicities),
+        },
         "vesica_cyclic_order": [
             "1", "-omega^2", "omega", "-1", "omega^2", "-omega"
         ],
@@ -112,11 +136,13 @@ def audit() -> dict:
             "Q3_panel_vertices": len(vertices),
             "selected_panels": len(selected),
             "induced_edges": len(selected_edges),
+            "contacts_to_omitted_panels": len(actual_contacts) - len(selected_edges),
             "selected_panel_degrees": sorted(degrees.values()),
             "antipodal_pairs_in_Q3": len(antipodal_pairs),
             "antipodal_pair_deletions_yielding_C6": 4 if all_four_are_cycles else 0,
         },
         "checks": {
+            "actual_panel_contact_graph_is_Q3": actual_graph_is_q3,
             "induced_edges_equal_cycle_edges": selected_edges == cycle_edges,
             "all_selected_degrees_two": all(d == 2 for d in degrees.values()),
             "antipodal_involution_intertwined": antipodal_ok,
@@ -125,6 +151,7 @@ def audit() -> dict:
         "limitations": [
             "No bijection from six Vesica states to all eight panels is claimed.",
             "The chosen omitted antipodal pair is a coordinate convention, not a phase-selected physical result.",
+            "The two omitted panels remain connected to the selected six by six additional panel-contact joints; they are not discarded from the mechanism.",
             "No equality of 3D panel frames, hinge transports, or Gray-path dynamics is proved.",
             "The map does not construct the Q6/64-TG geometric immersion.",
         ],
