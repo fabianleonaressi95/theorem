@@ -21,8 +21,8 @@ class DHQ6Kappa7JointIntertwinerTests(unittest.TestCase):
         x=sp.Symbol("x")
         cp=sp.factor(A_DIR.charpoly(x).as_expr())
         cq=sp.factor(M_KAPPA7.charpoly(x).as_expr())
-        self.assertEqual(cp,(x-1)*(x-sp.Rational(1,5))**5)
-        self.assertEqual(cq,x**6-249*x**4+171*x**2-27)
+        self.assertEqual(sp.expand(cp-(x-1)*(x-sp.Rational(1,5))**5),0)
+        self.assertEqual(sp.expand(cq-(x**6-249*x**4+171*x**2-27)),0)
         self.assertNotEqual(cp,cq)
 
     def test_audit_labels_representation_and_operator_results_separately(self):
