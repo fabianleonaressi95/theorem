@@ -28,6 +28,8 @@ on:
       - "tests/test_vesica_jitterbug_kinematic_connection.py"
       - "scripts/audit_vesica_jitterbug_body_pin_constraints.py"
       - "tests/test_vesica_jitterbug_body_pin_constraints.py"
+      - "scripts/audit_vesica_jitterbug_second_order_integrability.py"
+      - "tests/test_vesica_jitterbug_second_order_integrability.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
   workflow_dispatch:
 
