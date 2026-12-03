@@ -164,11 +164,14 @@ def audit():
     # The three exact translation null vectors are independently checked.
     translation_modes = np.zeros((46, 3))
     for axis in range(3):
-        translation_modes[axis::3, axis] = 1.0
-    # Restrict the assignment to the 36 coordinate variables only.
-    translation_modes[:] = 0.0
-    for axis in range(3):
         translation_modes[axis:36:3, axis] = 1.0
+    # A translated point cloud also translates each panel plane:
+    # dh_f = n_f dot t. Omitting these offset components would falsely
+    # classify translations as non-kernel directions.
+    normals_at_candidate, _, _ = graph_normals_and_derivatives(z[44], z[45])
+    for pi, panel in enumerate(PANELS):
+        ni = NAMES.index(NORMAL_NODE[PANEL_LABELS[panel]])
+        translation_modes[36+pi, :] = normals_at_candidate[ni]
     translation_residual = float(np.linalg.norm(J @ translation_modes))
 
     return {
