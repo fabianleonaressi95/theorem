@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Reproducible mathematical audits of Pellis GSR and Unity Formulas.
 
+Audit schema version: 1.0
+
 No third-party dependencies. This script checks consequences of explicitly
 stated definitions and assumptions; it does not validate the physical models.
 """
