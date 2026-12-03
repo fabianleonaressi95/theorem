@@ -1,15 +1,15 @@
 """Induced SO(2) connection on the tangent planes of the Vesica C6 panel cycle.
 
-Each panel frame supplies an oriented Stiefel coframe Q_a in R^(3x2) and
-normal n_a. Along a C6 contact, Levi-Civita parallel transport on the unit
-normal sphere is the shortest SO(3) rotation taking n_b to n_a. Its tangent
-restriction gives U_ab = Q_a^T S_ab Q_b in SO(2).
+Panel normals are oriented outward using the panel-centroid radial direction.
+Each C6 link uses shortest-geodesic parallel transport on the unit normal
+sphere, then restricts it to the two tangent planes.
 
-This is a canonical connection on the rank-two tangent-plane bundle over the
-selected panel cycle. It is NOT the physical HEUREKA hinge law, not the
-continuous fibre coframe phi(y) of issue #400, and not a Cartan torsion
-calculation. The nontrivial loop holonomy is the spherical area enclosed by
-the six panel normals (modulo 2*pi), i.e. Gauss-map/Levi-Civita holonomy.
+The selected six normals occur in antipodal pairs. Consequently the second
+half of the C6 repeats the first half's three SO(3) link rotations, while the
+first-half transport maps n_0 to -n_0 and squares to identity. The resulting
+full SO(2) holonomy is trivial. This is a geometric bundle result, not a
+physical hinge law, not the continuous fibre coframe phi(y) of issue #400,
+and not a Cartan torsion calculation.
 """
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ def shortest_rotation(source: np.ndarray, target: np.ndarray) -> np.ndarray:
     v = np.cross(a, b)
     s = float(np.linalg.norm(v))
     if c < -1.0 + 1e-10:
-        raise ValueError("antipodal normals do not define a unique shortest arc")
+        raise ValueError("antipodal adjacent normals do not define a unique shortest arc")
     if s < 1e-14:
         return np.eye(3)
     K = skew(v)
@@ -68,45 +68,42 @@ def so2_angle(U: np.ndarray) -> float:
     return float(np.arctan2(U[1, 0] - U[0, 1], U[0, 0] + U[1, 1]))
 
 
-def spherical_triangle_area(a: np.ndarray, b: np.ndarray, c: np.ndarray) -> float:
-    """Signed oriented area of a unit-sphere geodesic triangle."""
-    numerator = float(np.linalg.det(np.column_stack((a, b, c))))
-    denominator = float(1.0 + a @ b + b @ c + c @ a)
-    return float(2.0 * np.arctan2(numerator, denominator))
-
-
-def spherical_polygon_area(normals: np.ndarray) -> float:
-    """Fan-triangulated oriented area, valid modulo 4*pi."""
-    n = np.asarray(normals, dtype=float)
-    return float(sum(
-        spherical_triangle_area(n[0], n[i], n[i + 1])
-        for i in range(1, len(n) - 1)
-    ))
-
-
-def panel_tangent_connection(rotations: np.ndarray, labels: list[tuple[int, ...]]) -> dict:
-    """Build the C6 tangent-plane SO(2) connection and its loop holonomy."""
+def oriented_panel_frames(rotations: np.ndarray, centroids: np.ndarray,
+                          labels: list[tuple[int, ...]]) -> tuple[np.ndarray, np.ndarray]:
+    """Return outward-oriented Stiefel frames Q_a and their unit normals."""
     index = {tuple(label): i for i, label in enumerate(labels)}
-    Q = []
-    normals = []
+    frames, normals = [], []
     for label in VESICA_CYCLE:
-        R = rotations[index[tuple(label)]]
-        Q.append(R[:, :2])
-        normals.append(unit(R[:, 2]))
-    Q = np.asarray(Q)
-    normals = np.asarray(normals)
+        j = index[tuple(label)]
+        R = np.asarray(rotations[j], dtype=float).copy()
+        Q = R[:, :2].copy()
+        n = unit(R[:, 2])
+        # Flip one tangent vector together with n to preserve det(R)=+1.
+        if float(n @ centroids[j]) < 0.0:
+            Q[:, 1] *= -1.0
+            n = -n
+        frames.append(Q)
+        normals.append(n)
+    return np.asarray(frames), np.asarray(normals)
 
-    links = []
-    transports = []
+
+def panel_tangent_connection(rotations: np.ndarray, centroids: np.ndarray,
+                             labels: list[tuple[int, ...]]) -> dict:
+    """Build the C6 SO(2) connection, its holonomy and antipodal cancellation."""
+    Q, normals = oriented_panel_frames(rotations, centroids, labels)
+    links, rotations_3d, transports_2d = [], [], []
     max_map = 0.0
     max_so2 = 0.0
+
     for i, a in enumerate(VESICA_CYCLE):
-        j = (i + 1) % len(VESICA_CYCLE)
+        j = (i + 1) % 6
         b = VESICA_CYCLE[j]
-        S = shortest_rotation(normals[j], normals[i])
-        U = Q[i].T @ S @ Q[j]
-        transports.append(U)
-        max_map = max(max_map, float(np.linalg.norm(S @ normals[j] - normals[i])))
+        # T_i maps the ambient tangent plane at n_i to the plane at n_(i+1).
+        T = shortest_rotation(normals[i], normals[j])
+        U = Q[j].T @ T @ Q[i]
+        rotations_3d.append(T)
+        transports_2d.append(U)
+        max_map = max(max_map, float(np.linalg.norm(T @ normals[i] - normals[j])))
         max_so2 = max(
             max_so2,
             float(np.linalg.norm(U.T @ U - np.eye(2))),
@@ -119,25 +116,41 @@ def panel_tangent_connection(rotations: np.ndarray, labels: list[tuple[int, ...]
             "transport_angle_rad": so2_angle(U),
         })
 
+    # Column-vector convention: first U_01, then U_12, ..., then U_50.
     H = np.eye(2)
-    for U in transports:
-        H = H @ U
+    for U in transports_2d:
+        H = U @ H
     holonomy_angle = wrap_angle(so2_angle(H))
 
-    area = spherical_polygon_area(normals)
-    area_angle = wrap_angle(area)
-    area_error = min(
-        abs(wrap_angle(holonomy_angle - area_angle)),
-        abs(wrap_angle(holonomy_angle + area_angle)),
+    # Antipodal symmetry: n_(i+3)=-n_i and T_(i+3)=T_i for i=0,1,2.
+    antipodal_residual = max(
+        float(np.linalg.norm(normals[i + 3] + normals[i])) for i in range(3)
     )
+    paired_link_residual = max(
+        float(np.linalg.norm(rotations_3d[i + 3] - rotations_3d[i])) for i in range(3)
+    )
+    half_transport = np.eye(3)
+    for T in rotations_3d[:3]:
+        half_transport = T @ half_transport
+    half_map_residual = float(np.linalg.norm(
+        half_transport @ normals[0] - normals[3]
+    ))
+    half_square_residual = float(np.linalg.norm(
+        half_transport @ half_transport - np.eye(3)
+    ))
+    full_ambient = np.eye(3)
+    for T in rotations_3d:
+        full_ambient = T @ full_ambient
+    full_ambient_residual = float(np.linalg.norm(full_ambient - np.eye(3)))
 
+    # Under Q_i -> Q_i G_i, U_i -> G_(i+1)^T U_i G_i and
+    # H -> G_0^T H G_0. The holonomy angle is invariant.
     gauges = [rot2(0.137 * (i + 1)) for i in range(6)]
     H_gauge = np.eye(2)
-    for i, U in enumerate(transports):
+    for i, U in enumerate(transports_2d):
         j = (i + 1) % 6
-        H_gauge = H_gauge @ (gauges[i].T @ U @ gauges[j])
-    expected_H_gauge = gauges[0].T @ H @ gauges[0]
-    gauge_residual = float(np.linalg.norm(H_gauge - expected_H_gauge))
+        H_gauge = (gauges[j].T @ U @ gauges[i]) @ H_gauge
+    gauge_residual = float(np.linalg.norm(H_gauge - gauges[0].T @ H @ gauges[0]))
     gauge_angle_residual = abs(wrap_angle(so2_angle(H_gauge) - holonomy_angle))
 
     return {
@@ -145,13 +158,15 @@ def panel_tangent_connection(rotations: np.ndarray, labels: list[tuple[int, ...]
         "holonomy_matrix": H.tolist(),
         "holonomy_angle_rad": holonomy_angle,
         "holonomy_angle_deg": float(np.degrees(holonomy_angle)),
-        "spherical_area_oriented_rad": area,
-        "spherical_area_principal_rad": area_angle,
-        "area_holonomy_error_mod_sign_rad": float(area_error),
-        "gauge_conjugacy_residual": gauge_residual,
-        "gauge_angle_residual_rad": float(gauge_angle_residual),
+        "full_ambient_holonomy_residual": full_ambient_residual,
+        "antipodal_normal_residual": antipodal_residual,
+        "paired_link_rotation_residual": paired_link_residual,
+        "half_transport_maps_to_antipode_residual": half_map_residual,
+        "half_transport_squared_identity_residual": half_square_residual,
         "max_normal_transport_residual": max_map,
         "max_SO2_residual": max_so2,
+        "gauge_conjugacy_residual": gauge_residual,
+        "gauge_angle_residual_rad": float(gauge_angle_residual),
         "normal_dot_min": float(min(normals[i] @ normals[(i + 1) % 6] for i in range(6))),
         "normal_dot_max": float(max(normals[i] @ normals[(i + 1) % 6] for i in range(6))),
     }
@@ -160,64 +175,66 @@ def panel_tangent_connection(rotations: np.ndarray, labels: list[tuple[int, ...]
 def audit(ds: float = 0.02) -> dict:
     field = build_panel_frame_field(ds=ds)
     records = [
-        panel_tangent_connection(field["rotations"][k], field["labels"])
+        panel_tangent_connection(
+            field["rotations"][k], field["centroids"][k], field["labels"]
+        )
         for k in range(len(field["rotations"]))
     ]
-    max_map = max(x["max_normal_transport_residual"] for x in records)
-    max_so2 = max(x["max_SO2_residual"] for x in records)
-    max_area = max(x["area_holonomy_error_mod_sign_rad"] for x in records)
-    max_gauge = max(x["gauge_conjugacy_residual"] for x in records)
-    max_gauge_angle = max(x["gauge_angle_residual_rad"] for x in records)
-    initial = records[0]
-    expected = 2.0 * np.pi / 3.0
-    initial_angle_error = abs(abs(initial["holonomy_angle_rad"]) - expected)
-    accepted = (
-        max_map < 1e-10
-        and max_so2 < 1e-9
-        and max_area < 1e-8
-        and max_gauge < 1e-9
-        and max_gauge_angle < 1e-9
-        and initial_angle_error < 1e-8
+    keys = (
+        "max_normal_transport_residual", "max_SO2_residual",
+        "antipodal_normal_residual", "paired_link_rotation_residual",
+        "half_transport_maps_to_antipode_residual",
+        "half_transport_squared_identity_residual",
+        "full_ambient_holonomy_residual", "gauge_conjugacy_residual",
+        "gauge_angle_residual_rad",
     )
+    maxima = {key: max(float(x[key]) for x in records) for key in keys}
     angles = np.asarray([x["holonomy_angle_rad"] for x in records])
+    accepted = (
+        maxima["max_normal_transport_residual"] < 1e-10
+        and maxima["max_SO2_residual"] < 1e-9
+        and maxima["antipodal_normal_residual"] < 1e-10
+        and maxima["paired_link_rotation_residual"] < 1e-10
+        and maxima["half_transport_maps_to_antipode_residual"] < 1e-10
+        and maxima["half_transport_squared_identity_residual"] < 1e-9
+        and maxima["full_ambient_holonomy_residual"] < 1e-9
+        and maxima["gauge_conjugacy_residual"] < 1e-9
+        and maxima["gauge_angle_residual_rad"] < 1e-9
+        and float(np.max(np.abs(angles))) < 1e-9
+    )
     return {
         "status": "PASS" if accepted else "FAIL",
         "classification": {
             "bundle": "RANK_TWO_TANGENT_BUNDLE_OVER_THE_VESICA_C6_PANEL_CYCLE",
-            "connection": "INDUCED_LEVI_CIVITA_CONNECTION_FROM_GEODESIC_TRANSPORT_OF_PANEL_NORMALS",
-            "holonomy": "GAUSS_MAP_SPHERICAL_AREA; NONTRIVIAL_AND_LOCAL_FRAME_GAUGE_COVARIANT",
+            "connection": "INDUCED_LEVI_CIVITA_CONNECTION_FROM_SHORTEST_GEODESICS_OF_OUTWARD_PANEL_NORMALS",
+            "holonomy": "TRIVIAL_BY_ANTIPODAL_C6_CANCELLATION",
             "relation_to_issue_400_phi": "STIEFEL_3x2_PANEL_COFRAME_CANDIDATE_ONLY; NOT_THE_CONTINUOUS_FIBRE_COFRAME_phi(y)",
             "physical_hinge_law": "NOT_IDENTIFIED",
-            "cartan_torsion": "NOT_COMPUTED; A RANK-TWO CONNECTION/HOLONOMY DOES NOT BY ITSELF DEFINE T=dE+omega^E",
+            "cartan_torsion": "NOT_COMPUTED",
         },
         "parameters": {"ds": ds, "path_samples": len(records)},
         "initial_configuration": {
-            "holonomy_angle_rad": initial["holonomy_angle_rad"],
-            "holonomy_angle_deg": initial["holonomy_angle_deg"],
-            "expected_abs_angle_rad": expected,
-            "absolute_angle_error_rad": float(initial_angle_error),
-            "spherical_area_oriented_rad": initial["spherical_area_oriented_rad"],
+            "holonomy_angle_rad": records[0]["holonomy_angle_rad"],
+            "holonomy_angle_deg": records[0]["holonomy_angle_deg"],
+            "antipodal_normal_residual": records[0]["antipodal_normal_residual"],
+            "paired_link_rotation_residual": records[0]["paired_link_rotation_residual"],
+            "half_transport_squared_identity_residual": records[0]["half_transport_squared_identity_residual"],
         },
         "along_gray_path": {
             "holonomy_angle_rad_min": float(angles.min()),
             "holonomy_angle_rad_max": float(angles.max()),
             "holonomy_angle_rad_final": float(angles[-1]),
-            "max_step_change_rad": float(np.max(np.abs(np.diff(angles)))) if len(angles) > 1 else 0.0,
+            "max_abs_holonomy_angle_rad": float(np.max(np.abs(angles))),
         },
-        "residuals": {
-            "max_normal_transport": max_map,
-            "max_SO2": max_so2,
-            "max_area_holonomy": max_area,
-            "max_gauge_conjugacy": max_gauge,
-            "max_gauge_angle": max_gauge_angle,
-        },
-        "initial_links": initial["links"],
+        "residuals": maxima,
+        "initial_links": records[0]["links"],
         "epistemic_limits": [
             "The 3x2 Stiefel frame Q_a is the oriented tangent frame of a rigid panel; it is not an invertible 2x2 coframe on a common fibre chart.",
-            "The shortest-arc normal transport is the Levi-Civita connection of the unit normal sphere, a canonical geometric choice rather than a mechanically selected HEUREKA hinge law.",
-            "The loop holonomy is a global C6 quantity and is not a local Cartan torsion component.",
+            "The shortest-geodesic normal transport is a canonical Levi-Civita connection on the unit normal sphere, not a mechanically selected HEUREKA hinge law.",
+            "The three antipodal panel pairs force the first-half ambient transport to square to identity; the resulting C6 holonomy is trivial.",
+            "A trivial loop holonomy does not prove that every local connection coefficient vanishes in every frame.",
             "The Gray parameter is pseudo-arclength, not physical time.",
-            "The Case-3 local-frame/Hessian obstruction in PR #756 is a separate static-lift result and does not change this bundle construction.",
+            "This rank-two bundle construction does not define a Cartan torsion component T^i_jk.",
         ],
         "reproduction": [
             "python scripts/audit_vesica_panel_tangent_bundle.py --ds 0.02",
