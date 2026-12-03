@@ -34,6 +34,9 @@ on:
       - "tests/test_vesica_c6_jitterbug_panel_cycle.py"
       - "tests/test_vesica_jitterbug_frame_transport.py"
       - "tests/test_vesica_jitterbug_joint_transport.py"
+      - "tests/test_vesica_c6_jitterbug_panel_cycle.py"
+      - "tests/test_vesica_jitterbug_frame_transport.py"
+      - "tests/test_vesica_jitterbug_joint_transport.py"
       - "scripts/audit_vesica_jitterbug_kinematic_connection.py"
       - "tests/test_vesica_jitterbug_kinematic_connection.py"
       - "scripts/audit_vesica_jitterbug_body_pin_constraints.py"
@@ -89,6 +92,8 @@ jobs:
         run: python scripts/audit_vesica_jitterbug_mechanical_transport.py
       - name: Integrate finite HEUREKA body twists and audit panel-frame cocycles
         run: python scripts/audit_vesica_jitterbug_finite_transport.py
+      - name: Run candidate point-joint transport audit
+        run: python scripts/audit_vesica_jitterbug_joint_transport.py --ds 0.02
       - name: Run Vesica/Jitterbug regression tests
         run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
 
