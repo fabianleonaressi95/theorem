@@ -14,12 +14,14 @@ rather than identifying the two cochains pointwise.
 ## Pairing convention
 
 For each oriented coordinate 4-cell with sorted free directions
-\((i_1,i_2,i_3,i_4)\), average over its 24 permutations. For a permutation
-\((a,b,c,d)\), pair the 3-face based at the lower corner and spanned by
-\((a,b,c)\) with the positive \(d\)-edge based at the opposite
-3-corner. Transport the edge generator back to the 4-cell base along the
-ordered path \((a,b,c)\), include the permutation sign, and multiply by
-\(1/24\).
+\((i_1,i_2,i_3,i_4)\), choose each missing axis \(d\) once. The remaining
+three sorted axes span the lower 3-cell based at the 4-cell base; the
+complementary positive edge lies at the opposite 3-corner. Its orientation
+sign is the parity of the ordered list (three axes, missing axis) relative
+to the 4-cell orientation. Transport the edge generator back to the 4-cell
+base along the ordered path through the three axes. There is no permutation
+average: averaging all six orderings of the same 3-cell would cancel the
+alternating signs and make the flat-transport pairing degenerate.
 
 The Lorentz contraction is
 \[
@@ -32,10 +34,10 @@ where \(\Omega^a{}_b\) is the vector representation of the
 is
 \[
 \mathcal P_4(C,\delta A)
-=\sum_{\sigma^4}\frac1{24}
-\sum_{\pi\in S_4}\operatorname{sgn}(\pi)
-\left\langle C_{\sigma^3_\pi},
-\operatorname{Ad}_{P_\pi}(\delta A_{e_\pi})\right\rangle_{\rm Lor}.
+=\sum_{\sigma^4}\sum_{d\in\sigma^4}
+\epsilon(\widehat d,d)
+\left\langle C_{\sigma^3_{\widehat d}},
+\operatorname{Ad}_{P_{\widehat d}}(\delta A_{e_d})\right\rangle_{\rm Lor},
 \]
 Its finite-dimensional transpose gives an edge covector in a declared
 six-generator basis.
@@ -50,7 +52,7 @@ for a future Stokes/integration-by-parts identity.
 
 ## Established
 
-- A specified, executable cubical 3+1 pairing.
+- A specified, executable cubical 3+1 incidence pairing using actual primal 3-cells (160 on Q6), not square-face cochains.
 - A Lorentz-invariant bivector/Lie-algebra contraction.
 - An induced edge covector obtained by exact finite-dimensional
   transposition in a declared basis.
@@ -58,7 +60,7 @@ for a future Stokes/integration-by-parts identity.
 
 ## Not established
 
-This is a chosen symmetrized cubical cup-type convention. It has not been
+This is a chosen oriented cubical cup-type convention. It has not been
 proved to be the unique Whitney wedge pairing or to satisfy a covariant
 graded Leibniz rule. Curvature/transport effects mean an ordinary cochain
 Stokes formula cannot simply be assumed.
