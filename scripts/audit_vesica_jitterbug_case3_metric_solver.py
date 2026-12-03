@@ -241,6 +241,9 @@ def solve_joint_parameter_search(starts=32, max_nfev=1200, seed=20261204):
     translation-gauge Jacobian blocks are analytic.
     """
     plane_weight = 20.0
+    repulsion_distance = 0.05  # search heuristic only; not an acceptance threshold
+    repulsion_weight = 1.0
+    repulsion_pairs = np.asarray(list(itertools.combinations(range(12), 2)), dtype=int)
     candidates = []
     attempts = []
     best = None
@@ -254,11 +257,14 @@ def solve_joint_parameter_search(starts=32, max_nfev=1200, seed=20261204):
         delta = xyz[pairs[:, 0]] - xyz[pairs[:, 1]]
         metric = np.einsum("ij,ij->i", delta, delta) - 1.0
         centroid = xyz.mean(axis=0)
+        rep_delta = xyz[repulsion_pairs[:, 0]] - xyz[repulsion_pairs[:, 1]]
+        rep_distance = np.linalg.norm(rep_delta, axis=1)
+        repulsion = repulsion_weight * np.maximum(0.0, repulsion_distance - rep_distance)
         residual = np.concatenate((plane_weight * (A @ q), metric,
-                                   GAUGE_WEIGHT * centroid))
+                                   GAUGE_WEIGHT * centroid, repulsion))
         if not with_jac:
             return residual
-        J = np.zeros((51, 46), dtype=float)
+        J = np.zeros((117, 46), dtype=float)
         J[:24, :44] = plane_weight * A
         for col, (dtc, dtd) in enumerate(((h, 0.0), (0.0, h))):
             _dp, Ap, _Np, _pp, _sp = prepare(tc + dtc, td + dtd)
@@ -270,6 +276,12 @@ def solve_joint_parameter_search(starts=32, max_nfev=1200, seed=20261204):
             J[24 + row, 3*ib:3*ib+3] = -d
         for axis in range(3):
             J[48 + axis, axis:36:3] = GAUGE_WEIGHT / 12.0
+        for row, (ia, ib) in enumerate(repulsion_pairs):
+            dist = rep_distance[row]
+            if dist < repulsion_distance and dist > 1e-12:
+                grad = -repulsion_weight * rep_delta[row] / dist
+                J[51 + row, 3*ia:3*ia+3] = grad
+                J[51 + row, 3*ib:3*ib+3] = -grad
         return residual, J
 
     for k in range(int(starts)):
@@ -311,18 +323,28 @@ def solve_joint_parameter_search(starts=32, max_nfev=1200, seed=20261204):
                 **check,
             })
 
+    degenerate_roots = [a for a in attempts
+                        if a["max_plane_residual"] <= PLANE_TOL
+                        and a["max_squared_edge_residual"] <= METRIC_TOL
+                        and a["centroid_norm"] <= 1e-7
+                        and a["minimum_physical_joint_separation"] <= SEPARATION_TOL]
     return {
-        "status": "FEASIBLE_NUMERICALLY_VERIFIED" if candidates
-                  else "NO_ROOT_FOUND_IN_SEARCH",
+        "status": ("FEASIBLE_NUMERICALLY_VERIFIED" if candidates else
+                   "DEGENERATE_METRIC_ROOTS_ONLY" if degenerate_roots else
+                   "NO_ROOT_FOUND_IN_SEARCH"),
         "search": "joint optimization over theta_C, theta_D and 44 panel variables",
         "starts": int(starts), "max_nfev_per_start": int(max_nfev),
         "seed": int(seed), "plane_residual_weight": plane_weight,
+        "joint_separation_search_barrier": {"distance": repulsion_distance, "weight": repulsion_weight},
         "parameter_bounds": [0.35, 2.2],
-        "candidate_count": len(candidates), "candidates": candidates,
+        "candidate_count": len(candidates), "degenerate_metric_root_count": len(degenerate_roots),
+        "candidates": candidates,
         "best_attempt": best, "attempts": attempts,
         "interpretation": (
             "A candidate passes all independent plane, metric, centroid, and joint-separation checks."
             if candidates else
+            "Exact metric roots were found only with collapsed physical joints."
+            if degenerate_roots else
             "No feasible candidate was found by this bounded joint parameter search; "
             "this is not a proof of nonexistence."
         ),
