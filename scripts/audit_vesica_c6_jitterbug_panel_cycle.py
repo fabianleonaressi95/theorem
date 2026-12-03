@@ -65,6 +65,10 @@ def actual_panel_contact_edges():
     return contacts, multiplicities
 
 
+def sign_to_bit(signs):
+    return tuple(0 if x == 1 else 1 for x in signs)
+
+
 def audit() -> dict:
     vertices = cube_vertices()
     actual_contacts, vertex_panel_multiplicities = actual_panel_contact_edges()
@@ -104,6 +108,24 @@ def audit() -> dict:
             len(edges) == 6 and all(d == 2 for d in deg.values())
         )
 
+    # A graph-preserving section of the C6 panel cycle into Q6 must keep
+    # the last-three-bit fibre coordinate constant along every cycle edge.
+    fibre = (0, 0, 0)
+    q6_section = tuple(sign_to_bit(panel) + fibre for panel in VESICA_CYCLE)
+    q6_edge_lift_ok = all(
+        sum(a != b for a, b in zip(q6_section[i], q6_section[(i + 1) % 6])) == 1
+        for i in range(6)
+    )
+    q6_base_antipode_ok = all(
+        q6_section[(i + 3) % 6] ==
+        tuple(1 - b for b in q6_section[i][:3]) + q6_section[i][3:]
+        for i in range(6)
+    )
+    q6_full_complement_ok = all(
+        q6_section[(i + 3) % 6] ==
+        tuple(1 - b for b in q6_section[i])
+        for i in range(6)
+    )
     # T143 does not project injectively to the Q3 panel base: its RGS
     # involution g -> g xor 7 changes only the last three (fibre) bits.
     t143_panel_bits = tuple(g >> 3 for g in T143_IMAGE)
@@ -138,8 +160,17 @@ def audit() -> dict:
             and t143_unique_panel_labels == 2
             and t143_rgs_antitwin_preserves_panel
             and t143_q6_complement_flips_panel
+            and q6_edge_lift_ok
+            and q6_base_antipode_ok
+            and not q6_full_complement_ok
         ) else "FAIL",
         "classification": "EXACT_COMBINATORIAL_GRAPH_ISOMORPHISM",
+        "Q6_section_lift": {
+            "constant_fibre_section_is_edge_preserving": q6_edge_lift_ok,
+            "base_antipode_xor_56_intertwined": q6_base_antipode_ok,
+            "full_complement_xor_63_intertwined": q6_full_complement_ok,
+            "interpretation": "An edge-preserving section over connected C6 has constant fibre bits; it intertwines base antipodality, not the full Q6 complement. No such section can be full-complement equivariant.",
+        },
         "T143_to_Q3_quotient": {
             "T143_Q6_vertex_labels": list(T143_IMAGE),
             "projected_first_three_bits": [format(x, "03b") for x in t143_panel_bits],
