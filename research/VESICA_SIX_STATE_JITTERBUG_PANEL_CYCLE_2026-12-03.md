@@ -49,6 +49,12 @@ This is not a contradiction in either component result. It means the T143 embedd
 
 A future bridge must decide whether to construct a new six-state Q6 lift that projects to the C6 panel subset, whether to alter/derive the quotient split, or whether the RGS AntiTwin is intentionally a fibre involution distinct from panel antipodality. No identification of these involutions is assumed.
 
+## Q6 section-lift obstruction
+
+Write Q6 = Q3_panel x Q3_fibre using the PR #422 first-three-bit quotient. Suppose a map s from the selected C6 into Q6 is a section of the panel quotient and sends every C6 edge to a single Q6 edge. Along each C6 edge, the panel coordinate already changes by one bit. For the lifted Q6 edge to have Hamming length one, its fibre coordinate must therefore stay unchanged. Since C6 is connected, the fibre coordinate is constant on all six states.
+
+Consequently this edge-preserving section intertwines the C6 antipode with the **base-only** antipode (flip the first three bits, integer XOR 56), not with the full Q6 complement (flip all six bits, XOR 63). The full complement also flips the constant fibre coordinate, so it cannot agree with the section at the antipodal state. The audit exhibits a constant-fibre section and verifies these identities. This proves a no-go for an edge-preserving, quotient-section lift that is equivariant under XOR 63; it does not rule out a lift that maps edges to longer paths, uses multiple fibre states, or changes the quotient.
+
 ## What this establishes and what remains open
 
 Established exactly: a six-state-to-six-panel-subset combinatorial correspondence compatible with antipodality. It is not a six-to-eight bijection.
@@ -58,6 +64,7 @@ Not established:
 - the six 3D panel frames reproduce the planar Vesica geometry;
 - the map is selected by the Möbius boundary phase g(t), T101 trigram phases or Gray kinematic parameter;
 - compatibility with the existing T143 Q6 embedding: its xor-7 AntiTwin projects to only two panel labels under the PR #422 quotient and is fibrewise, unlike panel antipodality;
+- an edge-preserving Q6 section over the C6 cannot intertwine the panel antipode with the full xor-63 Q6 complement; the exact obstruction is the forced constancy of fibre bits;
 - oriented shared-joint/frame transport compatibility along the full Gray branch;
 - a geometric immersion of Q6/64-TG;
 - a map to In2Infinity's five-solid Extended Jitterbug.
@@ -72,7 +79,8 @@ Use this discrete map as a seed and compare it with the SO(3) panel frames in au
 3. compare their ordered product (cycle holonomy) with the planar six-state antipodal transport;
 4. test whether the two omitted panel frames follow from a symmetry/closure condition;
 5. reconcile the new panel-level C6 map with T143's six-state Q6 embedding and the distinct xor-7 versus xor-63 involutions;
-6. only then test dependence on the Vesica coordinate and Gray pseudo-arclength.
+6. decide whether a non-edge-preserving or multi-fibre Q6 lift is mathematically required;
+7. only then test dependence on the Vesica coordinate and Gray pseudo-arclength.
 
 The frame/holonomy test is a new task, not part of the exact graph result. Nontrivial cycle holonomy is not automatically a defect; interpretation depends on the frame convention and chosen connection.
 
