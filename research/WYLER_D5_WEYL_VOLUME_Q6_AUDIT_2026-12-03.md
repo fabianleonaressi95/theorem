@@ -1,0 +1,132 @@
+# Wyler's \(2^4 5!\) factor: D5 Weyl-group audit (2026-12-03)
+
+## Status and question
+
+This note tests a concrete structural observation:
+
+\[
+2^4 5! = 16\cdot120 = 1920 = |W(D_5)|.
+\]
+
+The order of the Weyl group of the root system \(D_5\) is exactly the denominator appearing in the quoted Euclideanized volume
+\[
+V(D^5)=\frac{\pi^5}{2^4 5!}.
+\]
+
+This is an exact group-theoretic identity. It is **not yet** a derivation of Wyler's volume from RGS--Q6, nor a derivation of the fine-structure constant. The open task is to construct and verify the relevant D5 action, invariant measure, and quotient/fundamental-domain statement from the model, without inserting the factor by hand.
+
+## 1. Three different statements that must not be conflated
+
+### 1.1 Complex Euclidean ball
+
+For the unit ball in \(\mathbb C^5\), with ordinary Lebesgue measure on \(\mathbb R^{10}\),
+\[
+B^5_{\mathbb C}=\{z\in\mathbb C^5:\|z\|<1\},\qquad
+\operatorname{Vol}(B^5_{\mathbb C})=\frac{\pi^5}{\Gamma(6)}
+=\frac{\pi^5}{5!}.
+\]
+This follows from the standard \(2n\)-dimensional ball volume formula. It explains a factorial in a five-complex-dimensional ball volume, but it does not identify that ball with the type-IV Lie ball used in the Wyler construction.
+
+### 1.2 Wyler's quoted Lie-ball volume
+
+The expression commonly quoted in the Wyler formula is
+\[
+V(D^5)=\frac{\pi^5}{2^4 5!}.
+\]
+Here \(D^5\) is described in the literature as a five-dimensional Lie ball / bounded symmetric domain, and the volume is an Euclideanized or regularized volume in the cited construction. The extra \(2^4\) must be tied to the domain and measure convention; it must not be silently inferred from the ordinary complex ball formula.
+
+### 1.3 D5 Weyl group
+
+The root system
+\[
+D_5=\{\pm e_i\pm e_j:1\le i<j\le5\}
+\]
+has Weyl group consisting of permutations of five coordinates together with an even number of sign changes:
+\[
+W(D_5)\cong (\mathbb Z_2)^4\rtimes S_5,
+\qquad |W(D_5)|=2^4\,5!=1920.
+\]
+Thus the numerical denominator is exactly the order of \(W(D_5)\). This makes a Weyl-chamber/orbit-volume explanation a concrete candidate, not an established explanation.
+
+## 2. What would make the Weyl-group explanation valid?
+
+A factor \(1/|W(D_5)|\) appears in a quotient-volume calculation only if all required hypotheses are met. At minimum:
+
+1. There is a specified five-dimensional real Cartan space (or a precisely defined rank-five slice) in the Q6-derived construction.
+2. The model carries an actual action of \(W(D_5)\) preserving the relevant domain and measure.
+3. The action is generically free, or stabilizers are explicitly accounted for.
+4. The integration region is a full orbit or a union of Weyl chambers with the correct boundary identifications.
+5. The measure is invariant and its normalization is fixed independently of the target value of \(\alpha\).
+6. The factor \(2^4 5!\) arises from the quotient or chamber decomposition, not from defining the volume to contain that denominator.
+
+A group order by itself does not prove a volume formula. Fixed points, non-free orbits, noncompactness, boundary terms, and the distinction between Euclidean and invariant (Bergman/Lebesgue) measures can all change the result.
+
+## 3. Q6 checks and the precise gap
+
+The six coordinate directions of Q6 naturally carry coordinate permutations by \(S_6\). A distinguished-coordinate stabilizer is isomorphic to \(S_5\), so its order is \(5!=120\). But this alone does not produce \(W(D_5)\): the D5 Weyl group additionally requires the even signed-permutation subgroup \((\mathbb Z_2)^4\), acting on a rank-five space.
+
+The full Q6 automorphism group is the hyperoctahedral group
+\[
+\operatorname{Aut}(Q_6)\cong (\mathbb Z_2)^6\rtimes S_6,
+\]
+which is not \(W(D_5)\). A candidate route is to select a rank-five invariant subspace/slice and show that the induced action contains (or equals) the D5 even signed-permutation group. That restriction and its compatibility with the proposed domain have not been constructed here.
+
+In particular, the facts \(|V(Q_6)|=64\), \(|E(Q_6)|=192\), and degree six do not by themselves imply a D5 Weyl quotient or the factor 1920.
+
+## 4. Falsifiable acceptance tests for an RGS--Q6 derivation
+
+A future implementation or proof must supply all of the following:
+
+- An explicit rank-five lattice/vector space \(L_5\) and a basis.
+- Explicit generator matrices for five simple reflections of \(D_5\), satisfying \(s_i^2=I\) and the Coxeter relations:
+  - \((s_i s_j)^3=I\) for adjacent nodes of the D5 Dynkin diagram;
+  - \((s_i s_j)^2=I\) for non-adjacent nodes.
+- A proof or exact computation that the generated group has 1920 elements and acts on the proposed domain.
+- An invariant volume form and a domain decomposition into 1920 equal-measure chambers (or an explicit orbit-stabilizer correction).
+- A derivation of the \(2^4\) and \(5!\) factors separately from the even sign subgroup and coordinate permutations.
+- A normalization fixed without reference to the measured \(\alpha_{\rm fs}\).
+
+A numerical match to \(\alpha\), or merely finding 1920 among graph counts, is not an acceptance test.
+
+## 5. Relation to the scale objection and the running coupling
+
+Robertson's 1971 objection is specific: the agreement of Wyler's expression with experiment requires setting the radii of the relevant Euclidean spaces to one, and he states that no reason for this choice was known. Gilmore's 1972 response argues that this choice makes all elements of the bounded domain coset representatives and hence group operations. This is a proposed geometric response to the scaling objection; it does not by itself establish that the construction describes QED or derives the renormalized coupling at arbitrary energy.
+
+The fine-structure constant is scale-dependent in QED. Any proposed geometric result must therefore state which renormalization scheme and reference scale it targets. A static geometric number cannot be compared indiscriminately with \(\alpha(q^2)\) at every scale.
+
+## 6. Numerical reference
+
+Using the quoted expression,
+\[
+\alpha_W=\frac{9}{8\pi^4}
+\left(\frac{\pi^5}{2^4 5!}\right)^{1/4},
+\qquad
+\alpha_W^{-1}\approx137.0360824481643.
+\]
+For comparison, the commonly quoted low-energy reference \(\alpha^{-1}\approx137.035999084\) differs by about
+\[
+\Delta(\alpha^{-1})\approx 8.3364\times10^{-5}.
+\]
+This numerical discrepancy is descriptive only; it is not used to fit any geometric parameter.
+
+## 7. Epistemic classification
+
+| Claim | Status |
+|---|---|
+| \(|W(D_5)|=2^4 5!=1920\) | **PROVED** (finite group/root-system identity) |
+| \(\operatorname{Vol}(B^5_{\mathbb C})=\pi^5/5!\) for standard Lebesgue measure | **PROVED** |
+| The quoted Wyler volume contains \(2^4 5!\) | **DOCUMENTED FORMULA** |
+| The \(2^4 5!\) in Wyler's volume is caused by a D5 Weyl quotient | **HYPOTHESIS** |
+| The required D5 action is induced by RGS--Q6 | **OPEN** |
+| The normalized volume yields the physical \(\alpha_{\rm fs}\) | **OPEN** |
+| A derivation of the running coupling follows | **OPEN** |
+
+## References
+
+- B. Robertson, “Wyler's Expression for the Fine-Structure Constant \(\alpha\),” *Physical Review Letters* **27**, 1545 (1971), DOI: 10.1103/PhysRevLett.27.1545. Robertson's abstract explicitly identifies the unit-radius issue.
+- R. Gilmore, “Scaling of Wyler's Expression for \(\alpha\),” *Physical Review Letters* **28**, 462 (1972), DOI: 10.1103/PhysRevLett.28.462. Gilmore argues for the unit-radius choice through the coset-representative/group-operation property.
+- The volume formula \(V(D^5)=\pi^5/(2^4 5!)\) is reproduced in later literature discussing the Wyler construction; the precise domain and volume convention must be checked against the original Hua/Wyler definitions before using it as a model-independent geometric identity.
+
+## Next mathematical step
+
+Construct the D5 simple-reflection representation on an explicitly defined rank-five subspace of the Q6 data, then test whether the proposed D5 domain and its measure are invariant. Until that is done, the D5/Wyler denominator is a strong structural coincidence worth testing, not a derivation.
