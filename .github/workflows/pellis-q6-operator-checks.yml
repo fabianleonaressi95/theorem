@@ -34,6 +34,12 @@ on:
       - "tests/test_rgs_ideal_q6_psu_intertwiner.py"
       - "tests/test_rgs_ideal_q6_joint_spectrum_obstruction.py"
       - "tests/test_rgs_ideal_q6_rank2_connection.py"
+      - "audits/rgs_q6_cubical_cartan_3cochain.py"
+      - "audits/rgs_q6_cubical_cartan_adjoint.py"
+      - "audits/rgs_q6_cartan_analytic_variation.py"
+      - "tests/test_rgs_q6_cubical_cartan_3cochain.py"
+      - "tests/test_rgs_q6_cubical_cartan_adjoint.py"
+      - "tests/test_rgs_q6_cartan_analytic_variation.py"
       - ".github/workflows/pellis-q6-operator-checks.yml"
 
 jobs:
