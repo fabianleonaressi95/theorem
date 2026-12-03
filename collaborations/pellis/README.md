@@ -14,6 +14,10 @@ This folder contains the source-grounded technical material and the four-documen
 5. [First Exact Operator Intertwiner](10_FIRST_EXACT_OPERATOR_INTERTWINER.md) — a proved 64-dimensional ideal-selected scalar Q6 double-cover theorem, with exact finite proof and scope limits.
 6. [Rank-Two SU(2) Deck Covariance](11_RANK_TWO_SU2_DECK_COVARIANCE.md) — a rank-two covariant Q6 Laplacian, the necessary deck-covariance condition, an exact reducing-sector theorem and a non-Abelian finite audit.
 
+## Bibliography and source review
+
+- [12 — Consolidated bibliography review from the repository and prior conversations](12_CONSOLIDATED_BIBLIOGRAPHY_REVIEW.md) — critical source map for Q6/Cartan/FEEC, Pellis papers, spin geometry, emergent spacetime, the 2 December literature scrape, and earlier chat references including rishons, Corbucci, Haramein/PSU, QCD dark energy and unresolved Medium/parastatistics citations.
+
 ## Supporting technical notes
 
 - [01 — Exact scalar spectrum of the Poincaré sphere](01_exact_scalar_spectrum_poincare_sphere.md)
