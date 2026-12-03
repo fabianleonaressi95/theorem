@@ -49,8 +49,14 @@ def covariant_coboundary_adjoint_3_to_2(
         wf = float(face_weights.get(face, 1.0))
         if wf <= 0:
             raise ValueError("face weights must be strictly positive")
-        result[face] = c._scale4(1.0 / wf, result[face])
+        result[face] = antisymmetrize_bivector(
+            c._scale4(1.0 / wf, result[face]))
     return result
+
+def antisymmetrize_bivector(B):
+    """Orthogonal projection onto Lambda^2 under the Frobenius pairing."""
+    return tuple(tuple(0.5 * (B[a][b] - B[b][a])
+                       for b in range(4)) for a in range(4))
 
 def weighted_pairing(left, right, weights=None):
     weights = {} if weights is None else weights
