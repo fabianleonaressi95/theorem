@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import argparse
 import json
-from collections import defaultdict
 
 import numpy as np
 
@@ -58,16 +57,6 @@ class UnionFind:
         a, b = self.find(a), self.find(b)
         if a != b:
             self.parent[b] = a
-
-
-def _canonical_cycle(cycle):
-    """Canonicalize a cyclic sequence up to rotation and reversal."""
-    values = tuple(cycle)
-    candidates = []
-    for seq in (values, tuple(reversed(values))):
-        for i in range(len(seq)):
-            candidates.append(seq[i:] + seq[:i])
-    return min(candidates)
 
 
 def quotient_graph():
@@ -319,9 +308,7 @@ def audit():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--all-scenarios", action="store_true",
-                        help="reserved for future additional Q2/Q3 collapse branches")
-    args = parser.parse_args()
+    parser.parse_args()
     report = audit()
     print(json.dumps(report, indent=2))
     if report["status"] != "PASS":
