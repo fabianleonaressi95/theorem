@@ -55,9 +55,14 @@ def integrate_body_poses(t0,t1,steps,eps=1e-5):
 
 def panel_cycles(t):
     _,joints=configuration(t)
+    by_dap={}
+    for rec in joints:
+        by_dap.setdefault(rec["dap_id"],set()).add(rec["panel_id"][1])
     adjacency=set()
-    for j in joints:
-        a,b=(tuple(x) for x in j["incident_faces"])
+    for incident in by_dap.values():
+        if len(incident)!=2:
+            raise AssertionError("each DAP sector must join exactly two panel bodies")
+        a,b=sorted(incident)
         adjacency.add(tuple(sorted((a,b))))
     vertices=sorted({x for edge in adjacency for x in edge})
     cycles=set()
