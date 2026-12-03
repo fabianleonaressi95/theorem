@@ -79,7 +79,7 @@ This registry separates (i) measured actuator data, (ii) measured magnetic mater
 
 ## Current implementation boundary
 
-The repository contains synthetic/reference implementations of Preisach, Prandtl–Ishlinskii and Bouc–Wen. The Jiles–Atherton scalar quasi-static model is being added with unit-consistent parameters. No model has yet been fitted to the datasets above in this repository. No industrial performance, cost reduction or actuator lifetime claim is made.
+The repository contains reference implementations of Preisach, Prandtl–Ishlinskii and Bouc–Wen, plus a scalar quasi-static Jiles–Atherton simulator and fitting routine in `models/constitutive_hysteresis.py` and `scripts/audit_hysteresis_dataset.py`. The committed `data/Hysteresis_datasets.xlsx` workbook (Zenodo 17053338; byte size and MD5 checked against the record) has been audited by GitHub Actions run [42653094685](https://github.com/fabianleonaressi95/theorem/actions/runs/42653094685): seven material sheets, one complete measured loop per material, and seven in-sample JA calibrations. These are calibration results, **not held-out validation**; one loop per material cannot support leave-one-loop-out validation. The repository also contains local identifiability and antipodal-symmetry diagnostics, but full practical identifiability and Anti-Twin symmetry are not established. No dynamic-loss fit, industrial performance, cost reduction or actuator-lifetime claim is made.
 
 
 ## Additional measured-loop sources recovered — 2026-12-03
