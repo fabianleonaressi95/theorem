@@ -17,6 +17,8 @@ on:
       - "tests/test_vesica_jitterbug_stachel_reconstruction.py"
       - "scripts/audit_vesica_jitterbug_revolute_jacobian.py"
       - "tests/test_vesica_jitterbug_revolute_jacobian.py"
+      - "scripts/audit_vesica_jitterbug_mechanical_transport.py"
+      - "tests/test_vesica_jitterbug_mechanical_transport.py"
       - "scripts/audit_vesica_jitterbug_revolute_linkage_model.py"
       - "tests/test_vesica_jitterbug_revolute_linkage_model.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
@@ -40,6 +42,8 @@ on:
       - "tests/test_vesica_jitterbug_revolute_linkage_model.py"
       - "tests/test_vesica_c6_jitterbug_panel_cycle.py"
       - "tests/test_vesica_jitterbug_frame_transport.py"
+      - "scripts/audit_vesica_jitterbug_mechanical_transport.py"
+      - "tests/test_vesica_jitterbug_mechanical_transport.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
   workflow_dispatch:
 
@@ -77,5 +81,7 @@ jobs:
         run: python scripts/audit_vesica_jitterbug_stachel_reconstruction.py --all-samples
       - name: Audit full 20-body / 24-revolute-joint Jacobian along Stachel M_O
         run: python scripts/audit_vesica_jitterbug_revolute_jacobian.py --all-samples
+      - name: Extract mechanical hinge rates and compare centroid-ray axes
+        run: python scripts/audit_vesica_jitterbug_mechanical_transport.py
       - name: Run Vesica/Jitterbug regression tests
         run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
