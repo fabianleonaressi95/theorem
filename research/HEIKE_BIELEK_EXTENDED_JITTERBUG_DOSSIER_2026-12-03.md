@@ -80,6 +80,7 @@ A further numerical stage tests two explicit shortest-arc SO(3) transport conven
 CI run 47138507150 passed the C6 audit, the existing 3D frame audit, candidate audits at ds=0.02/0.01/0.005, and 9 regression tests. The centroid-ray endpoint cycle angle converges to approximately 0.71225 rad; the edge-ray comparator converges to approximately 2.05539 rad. The sampled centroid-ray maximum approaches pi under refinement and is not claimed converged.
 
 The disagreement between the two endpoint angles (approximately 1.34313 rad) demonstrates that point-joint incidence alone does not determine a unique transport. Both constructions are geometric conventions, not physical hinge laws. This comparison therefore strengthens the open-problem statement: a physical connection must be selected by additional kinematic, variational or constitutive data, not by panel incidence alone. See PR #703 and research/VESICA_JITTERBUG_JOINT_RAY_TRANSPORT_CANDIDATE_2026-12-03.md.
+Important limitation: the standard Jitterbug panels share point joints, not common edges. The data therefore do not define a unique hinge axis or hinge transport. The ordered product of relative frame matrices around the cycle telescopes to the identity by construction; it is explicitly classified as a frame-gauge identity, not physical holonomy or zero Cartan curvature. The numerical audit and tests are committed but execution/CI validation is still pending.
 
 ## 4. Issue status and closure conditions
 
