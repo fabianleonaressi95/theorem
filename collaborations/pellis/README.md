@@ -18,6 +18,7 @@ This folder contains the source-grounded technical material and the four-documen
 
 - [12 — Consolidated bibliography review from the repository and prior conversations](12_CONSOLIDATED_BIBLIOGRAPHY_REVIEW.md) — broad source map and recovered references from earlier chats.
 - [13 — Core bibliography and source-level audit](13_CORE_BIBLIOGRAPHY_AND_SOURCE_AUDIT.md) — 25-source prioritized core, source-status corrections, Pellis corpus inventory, eight-paper Facebook discovery shortlist, and separate annex for Rishons, Alfaro/FDT, Corbucci, Haramein/PSU, Ighina and related leads.
+- [14 — Full-text audit and THEOREM crosswalk](14_FULL_TEXT_AUDIT_AND_THEOREM_CROSSWALK.md) — technical review of the GSR operator and 2023 Unity Formulas, source-level audit of the 2026 shortlist, transfer limits, and concrete tests for Q6.
 
 ## Supporting technical notes
 
