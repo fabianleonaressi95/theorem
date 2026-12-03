@@ -114,6 +114,9 @@ def audit_sample(t: float, eps: float = 2e-6) -> dict:
         "body_count": len(poses),
         "revolute_joint_count": len(joint_records),
         "hinge_axis_count": len(rates),
+        "signed_hinge_rates_per_dt": rates,
+        "max_joint_point_velocity_mismatch": max(point_residuals),
+        "max_transverse_relative_angular_velocity": max(transverse_residuals),
         "dap_axis_cosines": [float(unit(pair[0]["world_axis"]) @ unit(pair[1]["world_axis"])) for pair in [joint_records[k:k+2] for k in range(0, len(joint_records), 2)]],
         "max_abs_dap_axis_cosine_minus_one_third": max(dap_axis_angle_errors),
         "dap_axis_angle_rad": float(np.arccos(1.0/3.0)),
@@ -174,6 +177,8 @@ def audit() -> dict:
             "max_abs_cosine_error": max(x["max_abs_dap_axis_cosine_minus_one_third"] for x in reports),
             "status": "NUMERICALLY_CHECKED_ON_M_O_REFERENCE_BRANCH; DISTINCT_FROM_ALPHA_FS",
         },
+        "max_joint_point_velocity_mismatch": max(x["max_joint_point_velocity_mismatch"] for x in reports),
+        "max_transverse_relative_angular_velocity": max(x["max_transverse_relative_angular_velocity"] for x in reports),
         "residuals": {
             "max_joint_point_velocity_mismatch": max(
                 x["max_joint_point_velocity_mismatch"] for x in reports),
