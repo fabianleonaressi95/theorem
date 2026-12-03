@@ -138,3 +138,22 @@ four-face curvature derivative primitives. Its identity gate is therefore
 an assembly/regression check, not an independent derivation of the action
 variation. The 16 factorial variants remain unimplemented; no causal
 attribution is made until those variants are independently constructed.
+
+## First identity-gate result
+
+GitHub Actions run 47161439485 passed the diagnostic and both pytest tests.
+For the representative cell ((0,1,2,3), base=0), varied link (0,1), and
+first real sl(2,C) generator, the emitted values were:
+
+- matched cell contraction: 0.5096402422031999;
+- Palatini curvature-sector derivative: 0.5096402422031998;
+- residual: 1.1102230246251565e-16;
+- coframe-transport sector: -0.0015055232587578944;
+- total derivative: 0.508134718944442.
+
+The six ordered coframe-pair contributions were emitted individually. This
+numerically confirms the cell-local assembly gate to machine precision for
+the tested cell and direction. It does not identify the cause of the
+144-case holonomy-only gap: the matched kernel is constructed from the
+same action derivative primitives, and the 16 factorial ablations remain
+the next task.
