@@ -1,3 +1,4 @@
+from fractions import Fraction
 import importlib.util
 from pathlib import Path
 import unittest
@@ -13,8 +14,8 @@ class TestJitterbugTetrahedralSourceAudit(unittest.TestCase):
     def test_exact_dihedral_cosines(self):
         report = AUDIT.audit()
         self.assertEqual(report["tan_half_phi_squared"], 2)
-        self.assertEqual(report["cos_phi_exact"], -1 / 3)
-        self.assertEqual(report["cos_tetrahedral_dihedral_exact"], 1 / 3)
+        self.assertEqual(report["cos_phi_exact"], Fraction(-1, 3))
+        self.assertEqual(report["cos_tetrahedral_dihedral_exact"], Fraction(1, 3))
 
     def test_opposite_plane_pairing_and_normal_orientation(self):
         report = AUDIT.audit()
