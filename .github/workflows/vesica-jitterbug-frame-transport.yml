@@ -152,6 +152,10 @@ jobs:
         run: python scripts/audit_vesica_jitterbug_case3_second_order.py
       - name: Test Case-3 nonlinear closure and Hessian projection
         run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_second_order.py" -v
+      - name: Test deterministic Case-3 multistart panel-lift scan
+        run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_panel_lift_multistart.py" -v
+      - name: Smoke-test Case-3 multistart scan
+        run: python scripts/audit_vesica_jitterbug_case3_panel_lift_multistart.py --offsets 0.0 --seeds 2 --max-iter 8
       - name: Run Vesica/Jitterbug regression tests
         run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
 
