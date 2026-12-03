@@ -97,10 +97,10 @@ Every PASS above is a finite computational check. Per the repositories' own evid
 | `src/rgs_q6_{u1_transfer_operator,u1_character_electric_flux,equivariant_cochains,euclidean_time_wilson,oh_action,d5_*}.py` | Ported Q6/RGS modules — **subset of the companion repo's `src/`, see drift note §7.5** | `4476655b` (2026-11-09) |
 | `src/t03x–t04x_*.py` | Binary-icosahedral (2I) representation, Rumin, torsion, zeta audits | various |
 | `theorems/` (311 records), `docs/UNIFIED_THEOREM_EDGES.json` | Theorem register and dependency graph | — |
-| `collaborations/pellis/01–11` | Merged Pellis dossier (PR #689) | `24b319c6` |
+| `collaborations/pellis/01–11` (this file is `12`) | Merged Pellis dossier (PR #689) | `24b319c6` |
 | `docs/RGS_Q6_{LINK_CARTAN_FEEC_PROGRAM,EXACT_LINK_VARIATION_AND_CARTAN_EQUATIONS,TWO_SHEETED_COVERINGS_NCG_WORMHOLE_BRANCHING,U1_*}.md` | Cartan/FEEC specs and two-sheet taxonomy | `5dda5d2a` |
 
-Scale: 2,099 tracked files; directories of note — `theorems/` (311), `audits/` (381 files), `tests/` (652 files, 326 test modules), `docs/` (207), `src/` (72), `models/` (78), `scripts/` (381), `collaborations/` (13). ~120 CI workflows under `.github/workflows/` (per-audit, not a single suite).
+Scale: 2,099 tracked files; directories of note — `theorems/` (311), `audits/` (381 files), `tests/` (326 test modules), `docs/` (207), `src/` (72), `models/` (78), `scripts/` (381), `collaborations/` (13). ~120 CI workflows under `.github/workflows/` (per-audit, not a single suite).
 
 ### 3.2 `rgs-qlg-quaternion-bridge` @ `7842c60` — relevant modules
 
