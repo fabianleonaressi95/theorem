@@ -2,7 +2,7 @@
 
 **Purpose:** make the symbolic, barycentric, cubical and cut-and-project constructions serve the derivation of curvature, torsion and the independent Cartan equations on Q6.
 
-**Status:** link/face kinematics, cubical FEEC gradient identities, and a first gauge-covariant link-based Palatini functional are implemented. An analytic forward-mode derivative of the implemented finite matrix-log polynomial has now been added, together with directional finite-difference comparison tests, a link-gradient gauge-covariance test and a vertex Noether contraction test. These new tests are submitted for CI; no pass is claimed until the workflow completes. The exact principal-log branch/error control, full gradient-array audit, Cartan Euler-Lagrange/torsion equivalence and continuum/refinement recovery remain OPEN.
+**Status:** link/face kinematics, cubical FEEC gradient identities, and a first gauge-covariant link-based Palatini functional are implemented. An analytic forward-mode derivative of the implemented finite matrix-log polynomial has now been added, together with directional finite-difference comparison tests, a link-gradient gauge-covariance test and a vertex Noether contraction test. The focused tests pass in GitHub Actions run #18 on commit `f3efa1f30273df8ad825d42cd77e11ee3b329e16`; they cover one representative coordinate 4-cell, not an exhaustive audit of all 60 cells. The exact principal-log branch/error control, full gradient-array audit, Cartan Euler-Lagrange/torsion equivalence and continuum/refinement recovery remain OPEN.
 
 ## 1. The actual discrete variables
 
@@ -153,7 +153,7 @@ For every link \(U_\alpha\) and basis generator \(X\in\mathfrak{sl}(2,\mathbb C)
 \left.\frac{d}{dt}
 S_h(\ldots,e^{tX}U_\alpha,\ldots)\right|_{t=0}.
 \]
-The earlier `full_coframe_gradient` and `full_link_gradient` routines in this file are finite-difference prototypes, not analytic gradients. The new module `audits/rgs_q6_cartan_analytic_variation.py` propagates tangents through edge transports, face products, the 80-term logarithm polynomial, transported coframes and the cell action. It exposes analytic directional derivatives and full-gradient evaluators. The new tests compare selected directions against central-difference step sweeps, check link-gradient gauge covariance and contract the infinitesimal vertex gauge orbit (Noether identity). The derivative is exact for the implemented finite polynomial, not a proof of equality with the untruncated principal matrix logarithm. CI status is pending until reported by GitHub.
+The earlier `full_coframe_gradient` and `full_link_gradient` routines in this file are finite-difference prototypes, not analytic gradients. The new module `audits/rgs_q6_cartan_analytic_variation.py` propagates tangents through edge transports, face products, the 80-term logarithm polynomial, transported coframes and the cell action. It exposes analytic directional derivatives and full-gradient evaluators. The new tests compare selected directions against central-difference step sweeps, check link-gradient gauge covariance and contract the infinitesimal vertex gauge orbit (Noether identity). The derivative is exact for the implemented finite polynomial, not a proof of equality with the untruncated principal matrix logarithm. The focused CI suite passes on the cited commit; exhaustive full-Q6 gradient-array verification remains open.
 
 The continuum first-order target equations in vacuum are, schematically,
 \[
@@ -182,9 +182,9 @@ The decisive checks are:
 | Cubical \(Q_1\) partition of unity and full gradients | EXACT formula; finite audit |
 | Cubical edge basis and \(d_h^1d_h^0=0\) | EXACT formula; finite audit |
 | Gauge-covariant link-based Palatini action | Implemented prototype; numerical gauge-invariance audit |
-| Analytic directional derivative of implemented 80-term Log polynomial | Implemented; CI verification pending |
+| Analytic directional derivative of implemented 80-term Log polynomial | Implemented; representative-cell CI tests PASS |
 | Full gradient arrays over all edge components | Implemented evaluator; exhaustive audit OPEN |
-| Link-gradient gauge covariance and vertex Noether contraction | Tests submitted; CI verification pending |
+| Link-gradient gauge covariance and vertex Noether contraction | Representative-cell gauge/Noether tests PASS |
 | Discrete Cartan equations emerging from those gradients | OPEN |
 | Discrete Bianchi identity on all 3-cells | OPEN |
 | 6D-to-4D irrational cut-and-project and refinement limit | OPEN |
