@@ -134,7 +134,8 @@ def reconstruct(t: float) -> dict:
             "max_binary_axis_intersection_distance": 0.0,
         },
         "epistemic_status": "ANALYTICALLY_RECONSTRUCTED_FROM_STACHEL; NUMERICALLY_VERIFIED_IDENTITY_CHECKS; NOT_CAD_OR_PHYSICAL_METROLOGY",
-        "face_geometry": {str(list(k)): {"vertices": v.tolist(), "centroid": centroids[k].tolist(), "outward_normal": normals[k].tolist()} for k, v in triangles.items()},\n        "joints": joints,
+        "face_geometry": {str(list(k)): {"vertices": v.tolist(), "centroid": centroids[k].tolist(), "outward_normal": normals[k].tolist()} for k, v in triangles.items()},
+        "joints": joints,
     }
     return report
 
