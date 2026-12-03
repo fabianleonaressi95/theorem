@@ -186,10 +186,13 @@ def make_edge_coframes():
 EDGE_COFRAMES=make_edge_coframes()
 
 
-def edge_coframe(u,v,values=EDGE_COFRAMES):
+def edge_coframe(u,v,values=EDGE_COFRAMES,links=LINKS):
     a,b,_=edge_key(u,v)
-    E=values[(a,b)]
-    return E if (u,v)==(a,b) else mscale(-1,E)
+    E=values[(a,b)]  # canonical edge coframe is based at a
+    if (u,v)==(a,b):
+        return E
+    # Reverse orientation: move the coframe to b's frame before changing sign.
+    return mscale(-1,spin_action(link(u,v,links),E))
 
 
 def path_transport(path,links=LINKS):
@@ -205,7 +208,7 @@ def face_torsion(face,links=LINKS,edge_values=EDGE_COFRAMES):
     total=((0j,0j),(0j,0j))
     for n in range(4):
         u,v=face[n],face[(n+1)%4]
-        total=madd(total,spin_action(P,edge_coframe(u,v,edge_values)))
+        total=madd(total,spin_action(P,edge_coframe(u,v,edge_values,links)))
         P=mm(P,link(u,v,links))
     return total
 
