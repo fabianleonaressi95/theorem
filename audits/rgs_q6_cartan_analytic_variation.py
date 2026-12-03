@@ -153,10 +153,10 @@ def cell_face_curvature_and_derivative(free, base, i, j, links,
 
 def action_directional_derivative(links=q.LINKS, edge_values=q.EDGE_COFRAMES,
                                   varied_link=None, X=None,
-                                  varied_coframe=None):
-    """Exact directional derivative of the discrete action's implemented formula."""
+                                  varied_coframe=None, cells=None):
+    """Exact directional derivative of the implemented action on selected cells."""
     total = 0.0
-    for free, base in q.q6_four_cells():
+    for free, base in (q.q6_four_cells() if cells is None else cells):
         e, de = cell_coframe_and_derivative(
             free, base, links, edge_values, varied_link, X, varied_coframe)
         for p in range(4):
@@ -198,8 +198,13 @@ def full_link_gradient(links=q.LINKS, edge_values=q.EDGE_COFRAMES):
     return result
 
 
+
+def action_value_on_cells(links, edge_values, cells):
+    return sum(q.palatini_cell_from_links(free, base, links, edge_values)
+               for free, base in cells)
+
 def gauge_covariance_residual(links=q.LINKS, edge_values=q.EDGE_COFRAMES,
-                              key=None, generator_index=0):
+                              key=None, generator_index=0, cells=None):
     """Compare directional derivative before/after a finite vertex gauge map."""
     if key is None:
         key = next(iter(links))
@@ -214,19 +219,30 @@ def gauge_covariance_residual(links=q.LINKS, edge_values=q.EDGE_COFRAMES,
     source, _target, _ = key
     Xprime = q.mm(q.mm(gauge[source], X), q.inv(gauge[source]))
     lhs = action_directional_derivative(
-        links, edge_values, varied_link=key, X=X)
+        links, edge_values, varied_link=key, X=X, cells=cells)
     rhs = action_directional_derivative(
-        transformed_links, transformed_edges, varied_link=key, X=Xprime)
+        transformed_links, transformed_edges, varied_link=key, X=Xprime,
+        cells=cells)
     return abs(lhs - rhs), lhs, rhs
 
 
 def infinitesimal_gauge_orbit_derivative(vertex, generator_index=0,
                                          links=q.LINKS,
-                                         edge_values=q.EDGE_COFRAMES):
+                                         edge_values=q.EDGE_COFRAMES,
+                                         cells=None):
     """Noether contraction for one vertex gauge generator."""
     eps = q.lorentz_sl2_basis()[generator_index]
     total = 0.0
-    for key, U in links.items():
+    selected = q.q6_four_cells() if cells is None else cells
+    active_edges = set()
+    for free, base in selected:
+        for bits in itertools.product((0, 1), repeat=4):
+            v = base | sum(bit << direction for bit, direction in zip(bits, free))
+            for direction in free:
+                if not (v & (1 << direction)):
+                    active_edges.add(q.edge_key(v, v | (1 << direction))[:2])
+    for key in sorted(active_edges):
+        U = links[key]
         a, b = key
         if vertex not in (a, b):
             continue
@@ -240,7 +256,7 @@ def infinitesimal_gauge_orbit_derivative(vertex, generator_index=0,
             coframe_direction = None
         total += action_directional_derivative(
             links, edge_values, varied_link=key, X=X,
-            varied_coframe=coframe_direction)
+            varied_coframe=coframe_direction, cells=selected)
     return total
 
 
