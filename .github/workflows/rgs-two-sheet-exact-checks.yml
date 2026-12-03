@@ -7,11 +7,15 @@ on:
       - research/two-sheeted-coverings-q6
     paths:
       - "audits/rgs_q6_two_sheeted_exact_checks.py"
-      - "audits/bagua_rishon_so10_exact_checks.py"\n      - "audits/rgs_quaternionic_tetrad_bridge.py"\n      - "docs/RGS_QUATERNIONIC_TETRAD_GAUGE_AUDIT.md"
+      - "audits/bagua_rishon_so10_exact_checks.py"
+      - "audits/rgs_quaternionic_tetrad_bridge.py"
+      - "docs/RGS_QUATERNIONIC_TETRAD_GAUGE_AUDIT.md"
       - ".github/workflows/rgs-two-sheet-exact-checks.yml"
   pull_request:
     paths:
       - "audits/rgs_q6_two_sheeted_exact_checks.py"
+      - "audits/bagua_rishon_so10_exact_checks.py"
+      - "audits/rgs_quaternionic_tetrad_bridge.py"
       - ".github/workflows/rgs-two-sheet-exact-checks.yml"
 
 jobs:
@@ -22,5 +26,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run exact finite checks
+      - name: Run Q6 two-sheet exact checks
         run: python audits/rgs_q6_two_sheeted_exact_checks.py
+      - name: Run Bagua and Clifford checks
+        run: python audits/bagua_rishon_so10_exact_checks.py
+      - name: Run gauge and quaternionic tetrad checks
+        run: python audits/rgs_quaternionic_tetrad_bridge.py
