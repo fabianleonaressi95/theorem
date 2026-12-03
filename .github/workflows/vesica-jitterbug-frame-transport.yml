@@ -11,6 +11,8 @@ on:
       - "tests/test_vesica_c6_jitterbug_panel_cycle.py"
       - "tests/test_vesica_jitterbug_frame_transport.py"
       - "tests/test_vesica_jitterbug_joint_transport.py"
+      - "tests/test_vesica_c6_jitterbug_panel_cycle.py"
+      - "tests/test_vesica_jitterbug_frame_transport.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
   workflow_dispatch:
 
