@@ -18,6 +18,10 @@ import csv
 import runpy
 from pathlib import Path
 
+from sympy import Matrix
+from sympy.polys.matrices import DomainMatrix
+from sympy.polys.domains import QQ
+
 P = 101
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "research" / "data" / "HUMAN_DESIGN_GATE_SIGN_INCIDENCE_EIGHTHS_DEG.csv"
@@ -27,6 +31,26 @@ SOURCE_AUDIT = Path(__file__).with_name("audit_human_design_ravemandala_q6.py")
 def matmul_mod(a: list[list[int]], b: list[list[int]], p: int) -> list[list[int]]:
     bt = list(zip(*b))
     return [[sum(x * y for x, y in zip(row, col)) % p for col in bt] for row in a]
+
+
+def matmul_int(a: list[list[int]], b: list[list[int]]) -> list[list[int]]:
+    bt = list(zip(*b))
+    return [[sum(x * y for x, y in zip(row, col)) for col in bt] for row in a]
+
+
+def exact_rank_over_q(rows: list[list[int]]) -> int:
+    """Exact rational rank, using the pinned SymPy audit dependency."""
+    return DomainMatrix.from_Matrix(Matrix(rows)).convert_to(QQ).rank()
+
+
+def exact_observability_rank(m: list[list[int]], h: list[list[int]], blocks: int) -> int:
+    """Exact rank over Q of the stacked rows M, MH, ..., MH^(blocks-1)."""
+    current = [row[:] for row in m]
+    stacked: list[list[int]] = []
+    for _ in range(blocks):
+        stacked.extend(current)
+        current = matmul_int(current, h)
+    return exact_rank_over_q(stacked)
 
 
 def modular_observability_profile(m: list[list[int]], h: list[list[int]], p: int) -> list[int]:
@@ -154,6 +178,13 @@ def main() -> None:
     assert zero_profile[:4] == [12, 23, 30, 34]
     assert set(zero_profile[4:]) == {34}
 
+    # Exact QQ certificate: adding M*H^4 does not increase the rank beyond 34.
+    # The span of M,...,M*H^3 is therefore H-invariant, so no later power adds rank.
+    baseline_rank_through_h3 = exact_observability_rank(m, h_zero, blocks=4)
+    baseline_rank_through_h4 = exact_observability_rank(m, h_zero, blocks=5)
+    assert baseline_rank_through_h3 == 34, baseline_rank_through_h3
+    assert baseline_rank_through_h4 == 34, baseline_rank_through_h4
+
     # Uniform D is only a scalar shift of H; it gives the same rank profile.
     d_uniform = [
         [4050 if i == j else 0 for j in range(64)]
@@ -177,8 +208,9 @@ def main() -> None:
         "uniform_rate_observability_rank_profile_GF101": uniform_profile,
         "unaugmented_D0_rank_profile_GF101": zero_profile,
         "uniform_equals_D0_profile_GF101": uniform_profile == zero_profile,
-        "baseline_rational_rank_lower_bound": 34,
-        "baseline_rational_rank_exact": None,
+        "baseline_rational_observability_rank": baseline_rank_through_h4,
+        "baseline_unobservable_dimension": 64 - baseline_rank_through_h4,
+        "baseline_krylov_closure_certified": baseline_rank_through_h3 == baseline_rank_through_h4,
         "modulus": P,
         "observability_rank_profile_GF101": profile,
         "rational_observability_rank": 64,
