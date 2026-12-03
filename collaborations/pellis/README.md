@@ -13,6 +13,7 @@ This folder contains the source-grounded technical material and the four-documen
 4. [Computational Verification](09_COMPUTATIONAL_VERIFICATION.md) — scripts, tests, exact/numerical evidence and clean-room rerun protocol.
 5. [First Exact Operator Intertwiner](10_FIRST_EXACT_OPERATOR_INTERTWINER.md) — a proved 64-dimensional ideal-selected scalar Q6 double-cover theorem, with exact finite proof and scope limits.
 6. [Rank-Two SU(2) Deck Covariance](11_RANK_TWO_SU2_DECK_COVARIANCE.md) — a rank-two covariant Q6 Laplacian, the necessary deck-covariance condition, an exact reducing-sector theorem and a non-Abelian finite audit.
+7. [Unified Two-Repository Audit](12_UNIFIED_TWO_REPOSITORY_AUDIT.md) — joint audit of `theorem` and `rgs-qlg-quaternion-bridge`: module maps, reproduced tests, correspondence map, proved/numerical/conditional/open/obstructed bridges, minimal unified formulation and targeted questions for Pellis.
 
 ## Supporting technical notes
 
