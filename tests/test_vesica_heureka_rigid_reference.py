@@ -48,7 +48,7 @@ class HeurekaRigidReferenceGeometryTests(unittest.TestCase):
     def test_each_dap_has_two_intersecting_axes_at_the_correct_angle(self):
         for dap in self.model["daps"]:
             axes = np.asarray(dap["world_axes"])
-            self.assertLess(np.linalg.norm(np.cross(axes[0], axes[1])) - np.sin(ALPHA), 1e-10)
+            self.assertLess(abs(np.linalg.norm(np.cross(axes[0], axes[1])) - np.sin(ALPHA)), 1e-10)
             self.assertAlmostEqual(float(axes[0] @ axes[1]), COS_ALPHA, places=12)
             self.assertAlmostEqual(dap["axis_dot"], COS_ALPHA, places=12)
 
