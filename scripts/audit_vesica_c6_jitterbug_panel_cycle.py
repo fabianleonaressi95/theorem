@@ -152,7 +152,7 @@ def audit() -> dict:
             "No bijection from six Vesica states to all eight panels is claimed.",
             "The chosen omitted antipodal pair is a coordinate convention, not a phase-selected physical result.",
             "The two omitted panels remain connected to the selected six by six additional panel-contact joints; they are not discarded from the mechanism.",
-            "No equality of 3D panel frames, hinge transports, or Gray-path dynamics is proved.",
+            "No equality of 3D panel frames, shared-joint transports, or Gray-path dynamics is proved.",
             "The map does not construct the Q6/64-TG geometric immersion.",
         ],
     }
