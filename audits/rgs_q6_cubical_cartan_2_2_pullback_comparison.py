@@ -29,7 +29,7 @@ def face_log_variation_cochain(links=q.LINKS, varied_link=None, X=None,
         face = (base, base | (1 << i),
                 base | (1 << i) | (1 << j), base | (1 << j))
         H, dH = av.face_holonomy_and_derivative(
-            face, links, varied_link=varied_link, X=X)
+            face, links, varied_key=varied_link, X=X)
         _, dOmega = av.log_series_and_derivative(H, dH)
         result[(base, i, j)] = q.lorentz_generator_from_sl2(dOmega)
     return result
