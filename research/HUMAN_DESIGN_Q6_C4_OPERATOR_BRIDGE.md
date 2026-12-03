@@ -109,3 +109,89 @@ The key next calculation is the exact C4-isotypic block decomposition of (K=M^TM
 Established here: exact integer incidence matrix, exact C4 intertwining, full rational row rank, exact Gram operator, and the failure of the induced C4 permutation to preserve Q6 adjacency.
 
 Not established: an automorphism of Q6, a physical (C_4) symmetry of the fluid, a controller, a reduction of Navier–Stokes, a relation to MHD forces, or a mechanism for reducing viscous power. The AFC proposal is a possible downstream application; it is not evidence for the incidence structure and should not determine its algebraic definitions.
+
+
+## 7. Exact Smith form and C4 spectral audit (3 December 2026)
+
+The integer Smith normal form of the checked-in matrix is
+
+\[
+\operatorname{SNF}(M)=
+\operatorname{diag}(1,1,1,1,1,1,1,1,1,1,1,45).
+\]
+
+Thus the integer image has index 45 in \(\mathbb Z^{12}\), and
+\[
+\operatorname{coker}(M)\cong\mathbb Z/45\mathbb Z.
+\]
+In particular, \(M\) is surjective over \(\mathbb Q\) but **not** surjective as a map of integer lattices. The sole nontrivial invariant factor is 45. This resolves the first open arithmetic question and is stronger than the full-row-rank statement.
+
+### Fourier blocks
+
+Use the free-orbit coordinates \(s=b+3q\) (\(b=0,1,2\), \(q\in\mathbb Z_4\)) on sectors and \(i=b+16q\) (\(b=0,\ldots,15\)) on Gate positions. For \(j=0,1,2,3\), use the character \(q\mapsto\mathrm i^{jq}\). The sector space has four 3-dimensional character blocks; the Gate space has four 16-dimensional character blocks.
+
+The four 3×3 blocks of \(G=MM^T\), whose eigenvalues are exactly the nonzero eigenvalues of the corresponding 16×16 blocks of \(K=M^TM\), are:
+
+\[
+G_0=\begin{pmatrix}9902&464&434\\464&10292&44\\434&44&10322\end{pmatrix},
+\quad
+G_1=\begin{pmatrix}9902&464&-434\mathrm i\\464&10292&44\\434\mathrm i&44&10322\end{pmatrix},
+\]
+\[
+G_2=\begin{pmatrix}9902&464&-434\\464&10292&44\\-434&44&10322\end{pmatrix},
+\quad G_3=\overline{G_1}.
+\]
+
+Their characteristic polynomials are:
+\[
+\chi_0(\lambda)=(\lambda-10800)(\lambda^2-19716\lambda+97015464),
+\]
+\[
+\chi_1(\lambda)=\chi_3(\lambda)
+=\lambda^3-30516\lambda^2+309948264\lambda-1047749290112,
+\]
+\[
+\chi_2(\lambda)
+=\lambda^3-30516\lambda^2+309948264\lambda-1047731569024.
+\]
+Each 16×16 Gate-side block of \(K\) has rank exactly 3; its remaining 13 eigenvalues are zero. The nonzero eigenvalues are the roots of the corresponding cubic above. Numerically, the three positive eigenvalues in blocks \(j=0,1,2,3\), respectively, are approximately:
+- \(j=0\): 9452.16752225, 10263.83247775, 10800;
+- \(j=1\): 9436.45951755, 10305.84044619, 10773.70003626;
+- \(j=2\): 9421.63636018, 10351.72388064, 10742.63975918;
+- \(j=3\): same as \(j=1\).
+
+### Reynolds-averaged Q6 adjacency and residual
+
+Construct \(A_{Q_6}\) in the checked-in King Wen bit convention and Gate-position order, and define
+\[
+A_{C_4}=\frac14\sum_{k=0}^3P^{-k}A_{Q_6}P^k,
+\qquad R=A_{Q_6}-A_{C_4}.
+\]
+Exact rational arithmetic gives:
+- \(\operatorname{rank}(A_{C_4})=52\), and \(\|A_{C_4}\|_F^2=320\), hence \(\|A_{C_4}\|_F=8\sqrt5\);
+- \(\operatorname{rank}(R)=16\), and \(\|R\|_F^2=64\), hence \(\|R\|_F=8\);
+- \(A_{C_4}\) commutes with \(P\), whereas \(R\) does not;
+- \(\|[A_{Q_6},P]\|_F^2=256\), hence \(\|[A_{Q_6},P]\|_F=16\).
+
+The exact spectrum of the 64×64 real symmetric Reynolds average is:
+\[
+\operatorname{spec}(A_{C_4})=
+\{-6^{(1)},-4^{(2)},-2^{(23)},0^{(12)},2^{(23)},4^{(2)},6^{(1)}\},
+\]
+where exponents denote multiplicities. Its four 16-dimensional character-block spectra are:
+- \(j=0\): \(-2\) (5), \(2\) (10), \(6\) (1);
+- \(j=1\): \(-4\) (1), \(-2\) (4), \(0\) (6), \(2\) (4), \(4\) (1);
+- \(j=2\): \(-6\) (1), \(-2\) (11), \(2\) (4);
+- \(j=3\): same as \(j=1\).
+
+The residual spectrum is
+\[
+\operatorname{spec}(R)=\{-2^{(8)},0^{(48)},2^{(8)}\}.
+\]
+The average and residual are therefore both nontrivial. The Reynolds projection does not simply preserve a small perturbation: it extracts a rank-52 invariant weighted operator and leaves a rank-16 symmetry-breaking residual. The residual is not itself C4-equivariant.
+
+These results are finite exact linear algebra under the specified King Wen encoding. They do not identify \(A_{C_4}\) with a physical adjacency, a Laplacian, a transport operator, or a fluid-control generator. The Fourier spectra are algebraic descriptors of the chosen coupled incidence/Q6 construction only.
+
+### Reproducibility and status
+
+The SNF and matrix ranks are exact integer/rational calculations. The Fourier block matrices and characteristic polynomials are exact over \(\mathbb Q(\mathrm i)\); the displayed decimal roots are numerical approximations to those exact polynomials. The Reynolds average has entries in \(\frac14\mathbb Z\), and its reported ranks, Frobenius norms squared, and spectra are exact. No CI run is claimed in this update.
