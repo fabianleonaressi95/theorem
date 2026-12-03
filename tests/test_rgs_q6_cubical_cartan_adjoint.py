@@ -3,7 +3,7 @@ from audits import rgs_q6_cubical_cartan_3cochain as c
 from audits import rgs_q6_cubical_cartan_adjoint as a
 
 def antisym(seed):
-    return tuple(tuple(0.013 * (seed + 1) * (i-j) * (1+i+2*j)
+    return tuple(tuple(0.013 * (seed + 1) * (i-j) * (1+i+j)
                        if i != j else 0.0 for j in range(4))
                  for i in range(4))
 
