@@ -18,6 +18,7 @@ Primary In2Infinity sources to read:
 - [D-orbital Geometry, Part 1](https://in2infinity.com/d-orbital-geometry-part-1)
 - [D-orbital Geometry, Part 2](https://in2infinity.com/d-orbital-geometry-part-2)
 - [Geo-Quantum Mechanics](https://in2infinity.com/theory/geo-quantum-mechanics)
+- [Brillouin Zones and the Geometry of Ferromagnetic and Electrically Conductive Waves](https://in2infinity.com/brillouin-zones-and-the-geometry-of-ferromagnetic-and-electrically-conductive-waves/)
 - [The Geometric Universe (2023)](https://www.in2infinity.com/books/geometric-universe)
 - [Books catalogue](https://in2infinity.com/books/)
 
@@ -27,7 +28,9 @@ Access note: In2Infinity describes *The Geometric Universe* as a printed book, w
 
 The public account says the standard cuboctahedron -> icosahedron -> octahedron Jitterbug is extended by the Snub Cube and Rhombic Cuboctahedron, producing a five-form sequence. Part 2 associates the forms with ratios: Octahedron (1:sqrt(2)), Icosahedron (golden ratio), Cuboctahedron (equal edge/radius), Snub Cube (Tribonacci constant), and Rhombic Cuboctahedron (silver-ratio expressions). Part 1 discusses a compound with duals, including Cuboctahedron/Rhombic Dodecahedron and Icosahedron/Dodecahedron pairs, and describes a Rhombic Cuboctahedral model of 4D hypercubic space.
 
-These are descriptions of In2Infinity's proposed geometric framework, not independently verified claims in this repository. Before mathematical comparison, we need their exact coordinate definitions, scale conventions, vertex/edge/face incidence, transformation parameter, and proofs or numerical procedures for the claimed ratios and radius assignments.
+More specifically, their public D-orbital article describes the Rhombic Cuboctahedron-to-Snub-Cube transition as a 22.5-degree rotation of square faces about the x, y and z axes. It states that the Snub Cube is chiral, with clockwise and anticlockwise variants, and that both forms have 24 vertices; it associates the transition with a change in the proposed out-sphere radius from 1.4 Å to 1.35 Å. The Geo-Quantum Mechanics page separately describes the five-form sequence and a truncation operation, plus nested cube/octahedron compounds with nominal 50 pm and 100 pm mid-sphere scales. These are claims made by In2Infinity, not results reproduced by this repository.
+
+For mathematical comparison, we need exact coordinate definitions and face lattices for the Rhombic Cuboctahedron and Snub Cube, the full vertex correspondence during the 22.5-degree twist, whether the transformation preserves specified edge lengths or only selected radii, the chirality branch convention, and the parameterization connecting all five forms. For the atomic claims, we also need the radius convention and source dataset, uncertainties, and a predeclared comparison protocol; matching selected radii is not by itself a validation of the geometric mechanism.
 
 Terminology warning: do not conflate In2Infinity's "Rhombic Cuboctahedron" with the repository's rhombic triacontahedron/PRISM zonotope. The names denote different constructions unless an explicit coordinate/face-lattice isomorphism is produced. Likewise, the dual rhombic dodecahedron is not the rhombic triacontahedron.
 
@@ -84,14 +87,16 @@ Terminology warning: do not conflate In2Infinity's "Rhombic Cuboctahedron" with 
 ## 5. Questions for the first technical conversation
 
 1. For the five-form sequence (Octahedron, Icosahedron, Cuboctahedron, Snub Cube, Rhombic Cuboctahedron), what are the exact vertex coordinates and face/edge incidence at each stage?
-2. What is the transformation parameter and what constraints are maintained continuously between successive forms? Is it one linkage path, a sequence of distinct transformations, or a higher-dimensional family?
-3. What are its primitive state variables, constraints, symmetry group and admissible deformations?
-4. Which parts of the construction are exact and which are physical, numerical or interpretive?
-5. Is there a canonical correspondence between its panels/vertices/rods and the standard eight-panel, 12-joint, 24-strut Jitterbug?
-6. Does it have a natural phase variable or covering structure that could clarify the repository's open Vesica/hexagram-to-panel map (#398)?
-7. How are the dual solids used, especially the Cuboctahedron/Rhombic Dodecahedron dual pair and the proposed 4D hypercubic-space construction? Is there a precise face-lattice or coordinate relation to our Q6/PRISM constructions?
-8. Are there known invariants, conserved quantities, stress/energy functionals or connection/frame fields in their formulation?
-9. What would the authors regard as a meaningful, falsifiable mathematical comparison or joint result?
+2. In the Rhombic-Cuboctahedron-to-Snub-Cube step, what exactly rotates by 22.5 degrees, how are the 24 vertices tracked, and how is the clockwise/anticlockwise chiral branch selected?
+3. What is the transformation parameter and what constraints are maintained continuously between successive forms? Is it one linkage path, a sequence of distinct transformations, or a higher-dimensional family?
+4. What are its primitive state variables, constraints, symmetry group and admissible deformations?
+5. Which parts of the construction are exact and which are physical, numerical or interpretive?
+6. Is there a canonical correspondence between its panels/vertices/rods and the standard eight-panel, 12-joint, 24-strut Jitterbug?
+7. Does it have a natural phase variable or covering structure that could clarify the repository's open Vesica/hexagram-to-panel map (#398)?
+8. How are the dual solids used, especially the Cuboctahedron/Rhombic Dodecahedron dual pair and the proposed 4D hypercubic-space construction? Is there a precise face-lattice or coordinate relation to our Q6/PRISM constructions?
+9. What radius definition and empirical data are used for the proposed 1.35/1.4 Å and related correspondences, and what out-of-sample test would count as a successful prediction?
+10. Are there known invariants, conserved quantities, stress/energy functionals or connection/frame fields in their formulation?
+11. What would the authors regard as a meaningful, falsifiable mathematical comparison or joint result?
 
 ## 6. Proposed agenda and deliverable
 
