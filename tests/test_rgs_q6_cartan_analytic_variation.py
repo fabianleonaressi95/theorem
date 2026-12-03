@@ -44,7 +44,7 @@ class AnalyticCartanVariationTests(unittest.TestCase):
     def test_vertex_noether_identity(self):
         # Local infinitesimal gauge orbit: six incident links and their
         # source-based coframes, differentiated analytically.
-        residual = a.infinitesimal_gauge_orbit_derivative(vertex=0)
+        residual = a.infinitesimal_gauge_orbit_derivative(vertex=1)
         self.assertLess(abs(residual), 2e-6)
 
 
