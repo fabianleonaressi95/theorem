@@ -1,0 +1,113 @@
+# The coupled incidence structure I = (Z12, Z64, M, C4): first operator audit
+
+**Status:** exact finite-dimensional results under the Rave Mandala / King Wen conventions recorded in `HUMAN_DESIGN_RAVEMANDALA_Q6_12SECTOR_BRIDGE.md`. This is a mathematical incidence model, not a physical law.
+
+## 1. Definition as a C4-equivariant integer-lattice map
+
+Let rows be zodiac-sector indices (s\in\mathbb Z_{12}), columns be Rave-Mandala Gate positions (i\in\mathbb Z_{64}), with Gate labels supplied by the fixed Mandala order. Let
+
+\[
+M_{s i}=8\,\operatorname{length}(S_s\cap I_i)\in\mathbb Z_{\ge0},
+\]
+
+so entries are overlap lengths in units of one eighth of a degree. This gives an integer matrix (M\in\operatorname{Mat}_{12\times64}(\mathbb Z)), hence a homomorphism of free abelian groups (M:\mathbb Z^{64}\to\mathbb Z^{12}).
+
+Define permutation operators (P_{12}) and (P_{64}) by the cyclic shifts (s\mapsto s+3\pmod{12}) and (i\mapsto i+16\pmod{64}), respectively. The exact incidence identity is
+
+\[
+P_{12}M=MP_{64}.
+\]
+
+Equivalently, (M_{s+3,i+16}=M_{s,i}), with indices reduced modulo 12 and 64. Both permutations have order four and act freely. Thus (M) is an intertwiner for two permutation representations of (C_4).
+
+The arithmetic factorizations
+\[
+\mathbb Z_{12}\cong\mathbb Z_3\times\mathbb Z_4,
+\qquad
+\mathbb Z_{64}\cong\mathbb Z_{16}\times\mathbb Z_4
+\]
+make the action transparent: (C_4) increments the (mathbb Z_4) coordinate in both index sets, while the (mathbb Z_3) and (mathbb Z_{16}) coordinates remain fixed. This is the precise sense in which the (3\times4) and (16\times4) decompositions are coupled. It does **not** identify the separate CRT coordinates with physical states.
+
+## 2. Exact matrix checks
+
+For the stored integer matrix:
+
+- dimensions: (12\times64);
+- every row sum is 240, corresponding to 30 degrees;
+- every column sum is 45, corresponding to (45/8=5.625) degrees;
+- total sum is (12\cdot240=64\cdot45=2880) eighth-degree units, i.e. 360 degrees;
+- exact rational rank is 12 (full row rank);
+- the nonzero support of each row consists of 6 or 7 consecutive Gate positions, with pattern (6,6,7) repeated four times;
+- the C4 intertwining identity holds entrywise.
+
+Full row rank means that the twelve sector-observation functionals are linearly independent over \(\mathbb Q\). It does not by itself imply that (M:\mathbb Z^{64}\to\mathbb Z^{12}) is surjective over the integers. The Smith normal form and its invariant factors remain to be computed.
+
+## 3. Sector Gram operator
+
+The exact (12\times12) Gram matrix (G=MM^T) is
+
+\[
+G=\begin{pmatrix}
+9902&464&0&0&0&0&0&0&0&0&0&434\\
+464&10292&44&0&0&0&0&0&0&0&0&0\\
+0&44&10322&434&0&0&0&0&0&0&0&0\\
+0&0&434&9902&464&0&0&0&0&0&0&0\\
+0&0&0&464&10292&44&0&0&0&0&0&0\\
+0&0&0&0&44&10322&434&0&0&0&0&0\\
+0&0&0&0&0&434&9902&464&0&0&0&0\\
+0&0&0&0&0&0&464&10292&44&0&0&0\\
+0&0&0&0&0&0&0&44&10322&434&0&0\\
+0&0&0&0&0&0&0&0&434&9902&464&0\\
+0&0&0&0&0&0&0&0&0&464&10292&44\\
+434&0&0&0&0&0&0&0&0&0&44&10322
+\end{pmatrix}.
+\]
+
+It is symmetric positive definite because (M) has full row rank. It is invariant under the same three-sector cyclic shift:
+\[
+P_{12}G P_{12}^{T}=G.
+\]
+Its sparsity is cyclic nearest-neighbour in sector order, with a repeating three-sector coefficient pattern. This gives a concrete finite operator induced by the incidence matrix, without assuming any fluid or electromagnetic interpretation.
+
+The Gate-side Gram operator (K=M^TM\in\operatorname{Mat}_{64\times64}(\mathbb Z)) is positive semidefinite, has rank 12, and commutes with (P_{64}). Its 64-dimensional space therefore splits into four (C_4)-isotypic subspaces (over \(\mathbb C\), each of dimension 16); (K) preserves each subspace. This is a natural first spectral problem.
+
+## 4. The Q6 adjacency obstruction and a controlled projection
+
+Let (A_{Q_6}\) be the 64-by-64 adjacency matrix induced by the fixed King Wen six-bit encoding, expressed in Gate-position order. The same (P_{64}) is **not** a graph automorphism: 128 of the 192 Q6 edges map to Q6 edges, while 64 map to pairs at Hamming distance five. Consequently,
+\[
+[A_{Q_6},P_{64}]\ne0.
+\]
+
+Do not force this discrepancy away. A canonical C4-invariant comparison operator is the Reynolds average
+\[
+A_{C_4}=\frac14\sum_{k=0}^{3}P_{64}^{-k}A_{Q_6}P_{64}^{k}.
+\]
+It commutes with (P_{64}), and the residual
+\[
+R=A_{Q_6}-A_{C_4}
+\]
+measures the part of Q6 adjacency that is not C4-equivariant in the Mandala ordering. (A_{C_4}) is a weighted operator obtained by group averaging; it is not the original Q6 adjacency and must not be presented as such.
+
+This separates two structures cleanly:
+1. the exact C4-equivariant angular incidence operator (M);
+2. the Q6 Hamming adjacency (A_{Q_6}), which breaks that C4 action in the chosen Gate ordering.
+
+The key next calculation is the exact C4-isotypic block decomposition of (K=M^TM), (A_{C_4}), and (R), followed by comparison of their invariant subspaces and spectra.
+
+## 5. Research questions, in priority order
+
+1. Compute the Smith normal form of (M). Determine the integer image and cokernel, not only the rational rank.
+2. Construct the four exact C4 Fourier projectors
+   \[
+   \Pi_j=\frac14\sum_{k=0}^{3}\mathrm i^{-jk}P_{64}^{k},\quad j=0,1,2,3,
+   \]
+   and block-diagonalize (K) and (A_{C_4}) on their images.
+3. Compute (A_{C_4}) and (R) exactly; report their rational entries, ranks, Frobenius norms, spectra, and commutator norms.
+4. Compare the eigenspaces of (K) with the C4 blocks and with the Q6 Hamming Laplacian (L_{Q_6}=6I-A_{Q_6}).
+5. Only after these finite algebraic questions are resolved, define any candidate map from the 12-sector/64-Gate state to Aquarius observations or AFC control variables. No such physical map is established here.
+
+## 6. Epistemic boundary
+
+Established here: exact integer incidence matrix, exact C4 intertwining, full rational row rank, exact Gram operator, and the failure of the induced C4 permutation to preserve Q6 adjacency.
+
+Not established: an automorphism of Q6, a physical (C_4) symmetry of the fluid, a controller, a reduction of Navier–Stokes, a relation to MHD forces, or a mechanism for reducing viscous power. The AFC proposal is a possible downstream application; it is not evidence for the incidence structure and should not determine its algebraic definitions.
