@@ -19,17 +19,19 @@ This document consolidates `collaborations/pellis/12_UNIFIED_TWO_REPOSITORY_AUDI
 | 7. Cartan-side 3-object | Cubical Whitney product `(E∧_hE)^{{ab}}_f = ¼ Σ_{s,t}(A_s^a B_t^b − B_t^a A_s^b)` on 240 faces; covariant coboundary `D_A(E∧_hE)∈C³(Q6;Λ²R^{1,3})` on 160 cells with transported upper faces; weighted adjoint `D_A*:C³→C²` | `face_wedge_coframe()`, `all_face_wedge_coframes()`, `covariant_coboundary_2_to_3()`, `all_covariant_three_cell_residuals()` (`rgs_q6_cubical_cartan_3cochain.py`); `covariant_coboundary_adjoint_3_to_2()`, `adjoint_identity_residual()` (`rgs_q6_cubical_cartan_adjoint.py`) | **NUMERICALLY VERIFIED** constructions: gauge covariance of product and 3-cochain PASS; weighted adjoint pairing identity PASS; `max|D_A(E∧_hE)|=0.04658` nonzero torsion-side residual |
 | 8. Palatini action | `S_h(E,U)=Σ_{60 cells}∫_C ε_{abcd} e^a∧e^b∧F^{cd}` — one-point cell contraction | `link_palatiniaction`-family functions in `rgs_q6_link_cartan_feec.py`; `action_value_on_cells()` in `rgs_q6_cartan_analytic_variation.py` | **NUMERICALLY VERIFIED** prototype: finite, gauge invariant, nonzero variation |
 | 9. Independent variations | Analytic forward-mode directional derivatives through the whole chain: links+inverses → ordered holonomies → transports → transported coframes → log series → curvature → action contraction | `action_directional_derivative()`, `full_coframe_gradient()`, `full_link_gradient()`, `infinitesimal_gauge_orbit_derivative()` | **NUMERICALLY VERIFIED** on one representative 4-cell: directional derivative 0.5207, gauge-covariance residual 1.3e-15; **all-60-cell exhaustive check OPEN**; replaces finite differences |
-| 10. Pairings to a link covector | Cubical 3+1 pairing `P₄(C,δA)` (permutation-symmetrized `¼?`—concretely each missing axis once per 4-cell, no 24-average; see doc) inducing `K_e^{pair}`; cubical 2+2 Alexander–Whitney pairing `P_{22}(B,δF)` | `pairing_3_1()`, `link_covector_from_3cochain()`, `four_cell_boundary_faces()`/`boundary_3_chain()` (`rgs_q6_cubical_cartan_4d_pairing.py`); `pairing_2_2()`, `pairing_2_2_cellwise()` (`rgs_q6_cubical_cartan_2_2_pairing.py`) | **NUMERICALLY VERIFIED** conventions; covariant-Stokes/boundary identity **not proved**; equality with Palatini gradient **OPEN** |
+| 10. Pairings to a link covector | Cubical 3+1 pairing `P₄(C,δA)` inducing `K_e^{pair}`; cubical 2+2 Alexander–Whitney pairing `P_{22}(B,δF)` | `pairing_3_1()`, `link_covector_from_3cochain()`, `four_cell_boundary_faces()`/`boundary_3_chain()` (`rgs_q6_cubical_cartan_4d_pairing.py`); `pairing_2_2()`, `pairing_2_2_cellwise()` (`rgs_q6_cubical_cartan_2_2_pairing.py`) | 3+1 **NUMERICALLY REFUTED as the complete Palatini transpose on the U1 representative cell** (support mismatch + nonzero Palatini derivative); 2+2 and global comparison **OPEN**; covariant-Stokes/boundary identity **not proved** |
 | 11. Field equations | Link EL covector `K_e[X]=d/dt S_h|_{U_e(t)=e^{tX}U_e}` | `action_directional_derivative` per edge direction | **NUMERICALLY VERIFIED** as a covector on `𝔰𝔩(2,ℂ)` per edge; **not yet identified** with any torsion/curvature equation |
 
 ## 2. The decisive open problem: `K_e^{pair}` vs `K_e^{Palatini}`
 
-Two candidate link covectors now exist and have **never been compared**:
+Two candidate link covectors exist. The first local comparison has now been performed (full numerical record: `research/Q6_CARTAN_U1_LOCAL_PAIRING_COMPARISON.md`):
 
 - `K_e^{Palatini}` — the analytic gradient of the implemented logarithmic Palatini action (stage 9), a linear functional on `X∈𝔰𝔩(2,ℂ)` attached to each of the 192 edges.
 - `K_e^{pair}` — the link covector induced by pairing the Cartan 3-cochain `C=D_A(E∧_hE)` against link variations `δA` through the cubical 3+1 pairing (stage 10), or the curvature side through the 2+2 pairing.
 
-The required computation is:
+The decisive U1 test on `free=(0,1,2,3)`, `base=0` finds `K^{pair}_{(0,1)}[X_0]=0` exactly, while the Palatini directional derivative is `0.508134719` numerically stable for `h=10^{-4}…10^{-7}`. The same support mismatch holds for all six origin links in the full 3+1 construction. Therefore the current 3+1 pairing is **not** the complete transpose of the implemented Palatini variation. This is a local counterexample for the default field and 80-term log action, not a theorem about every possible pairing.
+
+The remaining computation is:
 
 ```
 K_e^{pair}  ?=  K_e^{Palatini}      for all 192 edges, all cells,
@@ -37,9 +39,9 @@ K_e^{pair}  ?=  K_e^{Palatini}      for all 192 edges, all cells,
 
 Possible outcomes and their meaning:
 
-1. **Equality holds** (possibly after a derived normalization): the discrete Cartan equation `D_A(E∧_hE)`-side is *derived* from the action — the programme's central goal.
-2. **Equality fails by a boundary term**: a covariant discrete Stokes/integration-by-parts identity is missing; the pairings' boundary functions (`four_cell_boundary_faces`, `boundary_3_chain`) exist precisely for this and the identity is **unproved**.
-3. **Equality fails structurally**: the 3+1 and 2+2 pairings are different conventions; the correct one must be selected by a derived principle, not fitted.
+1. The current 3+1 formula already fails locally; multiplying it by a normalization cannot repair a zero-versus-nonzero support mismatch.
+2. A different pairing may still work, but it must include the missing link dependencies from the Palatini variation and be derived from the action, not fitted.
+3. The 2+2 pairing and a covariant discrete Stokes/integration-by-parts identity remain untested against the full link gradient.
 
 Additional caveats already documented in the sources:
 
@@ -113,3 +115,8 @@ What is missing for any Cartan continuum claim: a refinement family of the *link
 3. Run gauge covariance + Noether + gradient comparison on **all 60 cells** (vectorize the existing representative-cell code).
 4. Resolve the 80-term log scope: compare `log_series_and_derivative` against a high-precision reference `logm` on random near-identity `H_f`.
 5. Only then: coframe EL equation, `D_A(E∧E)` vs `ε e∧T` Cartan correspondence, and any continuum programme.
+
+
+## U1 update — 3 December 2026
+
+The representative-cell comparison is now recorded in `research/Q6_CARTAN_U1_LOCAL_PAIRING_COMPARISON.md`. The implemented 3+1 pairing omits all links leaving the origin because its complementary edge always starts at the top vertex of a 3-face. On the cell `(0,1,2,3)` at base `0`, the Palatini derivative for link `(0,1)` and the first boost generator is `0.508134719` (central-difference stable over four step sizes), whereas the 3+1 pairing covector is exactly zero. Thus U1 is **partially resolved negatively**: the present 3+1 formula is not the complete Palatini transpose. The full transpose, 2+2 comparison, covariant Stokes identity, and 60-cell verification remain open.
