@@ -180,7 +180,7 @@ Added regression tests in \`tests/test_rgs_q6_palatiniaction_pullback_split.py\`
 2. an independent coframe variation lies entirely in the coframe sector;
 3. the split equals the existing derivative for one link over the full 60-cell action.
 
-**Execution caveat:** these tests have been authored but have not been run in a checked-out repository environment in this session. They must pass in CI before the code is treated as verified.
+**CI verification:** GitHub Actions run [#47155108706](https://github.com/fabianleonaressi95/theorem/actions/runs/47155108706) completed successfully on 3 December 2026. The `Pellis Q6 finite operator theorem checks` workflow passed, including the analytic Q6 Cartan variation audit, cubical Cartan 3-cochain audit, weighted cubical adjoint audit, 3+1 and 2+2 pairing audits, and focused pytest suite. This verifies the tests executed by that workflow on this PR commit; it does not establish the continuum claims listed below.
 
 ## 8. What this does and does not establish
 
