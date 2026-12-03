@@ -191,11 +191,17 @@ class LorentzSpinAudit(unittest.TestCase):
                            else 0)
         for i in range(3):
             for j in range(3):
+                rhs_jj=[[0j,0j],[0j,0j]]
+                rhs_jk=[[0j,0j],[0j,0j]]
+                rhs_kk=[[0j,0j],[0j,0j]]
                 for k in range(3):
                     e=eps(i,j,k)
-                    self.assertLess(err(comm(J[i],J[j]),mscale(e,J[k])),TOL)
-                    self.assertLess(err(comm(J[i],K[j]),mscale(e,K[k])),TOL)
-                    self.assertLess(err(comm(K[i],K[j]),mscale(-e,J[k])),TOL)
+                    rhs_jj=madd(rhs_jj,mscale(e,J[k]))
+                    rhs_jk=madd(rhs_jk,mscale(e,K[k]))
+                    rhs_kk=madd(rhs_kk,mscale(-e,J[k]))
+                self.assertLess(err(comm(J[i],J[j]),rhs_jj),TOL)
+                self.assertLess(err(comm(J[i],K[j]),rhs_jk),TOL)
+                self.assertLess(err(comm(K[i],K[j]),rhs_kk),TOL)
 
 
 class DiscreteCartanAudit(unittest.TestCase):
