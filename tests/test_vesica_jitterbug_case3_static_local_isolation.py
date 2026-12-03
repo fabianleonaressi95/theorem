@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from scripts.audit_vesica_jitterbug_case3_static_local_isolation import audit, pack_candidate, analytic_jacobian, finite_difference_jacobian
+from scripts.audit_vesica_jitterbug_case3_static_local_isolation import audit, pack_candidate, analytic_jacobian, finite_difference_jacobian, graph_normals_and_derivatives, PANELS, NAMES, NORMAL_NODE, PANEL_LABELS
 
 class Case3StaticLocalIsolationTests(unittest.TestCase):
     def test_augmented_analytic_jacobian_matches_finite_difference(self):
@@ -24,6 +24,10 @@ class Case3StaticLocalIsolationTests(unittest.TestCase):
         modes = np.zeros((46, 3))
         for axis in range(3):
             modes[axis:36:3, axis] = 1.0
+        normals, _, _ = graph_normals_and_derivatives(2*np.pi/3, 2*np.pi/3)
+        for pi, panel in enumerate(PANELS):
+            ni = NAMES.index(NORMAL_NODE[PANEL_LABELS[panel]])
+            modes[36+pi, :] = normals[ni]
         self.assertLess(np.linalg.norm(J @ modes), 1e-12)
 
 if __name__ == '__main__':
