@@ -17,7 +17,8 @@ It is deliberately a **research bridge**, not a theorem card. It extends, rather
 
 - [S011 — FDT density-cone / Riemann–Cartan / Kathara–Maxwell candidate action](../theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md); merged in [PR #210](https://github.com/fabianleonaressi95/theorem/pull/210).
 - [Q6 two-sheet geometric ZPE finite spectral audit](../docs/Q6_GEOMETRIC_ZPE_TWO_SHEETS.md); associated with [PR #682](https://github.com/fabianleonaressi95/theorem/pull/682).
-- [P3 two-sheet Einstein–Cartan candidate action and consistency audit](P3_TWO_SHEET_EINSTEIN_CARTAN_PSU_ANTITWIN_2026-12-03.md), which makes the bimetric first-order action explicit while leaving constraint closure and ghost freedom open.
+- [P3 two-sheet Einstein–Cartan candidate action and consistency audit](P3_TWO_SHEET_EINSTEIN_CARTAN_PSU_ANTITWIN_2026-12-03.md), which makes the bimetric first-order action explicit.
+- [P3.1 canonical 3+1 analysis](P3_1_CANONICAL_3PLUS1_TORSIONLESS_BIMETRIC_BRANCH_2026-12-03.md), which identifies the primary constraint skeleton and the conditional torsionless reduction to standard metric bimetric gravity; the general torsionful extension remains open.
 - [Discrete Cartan Q6–PSU–Anti-Twin construction proposal](DISCRETE_CARTAN_Q6_PSU_ANTITWIN_CONSTRUCTION_PROPOSAL_2026-11-27.md).
 - [FDT/Ratti bibliography and critical integration](FDT_RATTI_BIBLIOGRAPHY_AND_CRITICAL_INTEGRATION.md).
 - [Morfodinamica Quantistica index](../morfodinamica-quantistica/README.md).
