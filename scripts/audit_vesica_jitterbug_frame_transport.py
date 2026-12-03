@@ -38,7 +38,6 @@ def audit(ds: float = 0.02) -> dict:
     max_relative_rotation_orthogonality = 0.0
     max_relative_rotation_determinant_error = 0.0
     cycle_product_residuals = []
-    contact_angles = []
     relative_frame_angles = []
     temporal_relative_angles = []
 
@@ -51,7 +50,6 @@ def audit(ds: float = 0.02) -> dict:
         joint = int(shared[0])
 
         pair_angles = []
-        pair_frame_angles = []
         pair_temporal_angles = []
         pair_joint_residuals = []
         # Reconstruct the common joint independently from each panel rigid frame.
@@ -62,7 +60,6 @@ def audit(ds: float = 0.02) -> dict:
             Ra, Rb = rotations[k, ia], rotations[k, ib]
             Uab = Ra.T @ Rb
             pair_angles.append(rotation_angle(Uab))
-            pair_frame_angles.append(rotation_angle(Uab))
             max_relative_rotation_orthogonality = max(
                 max_relative_rotation_orthogonality,
                 float(np.linalg.norm(Uab.T @ Uab - np.eye(3))),
@@ -94,8 +91,7 @@ def audit(ds: float = 0.02) -> dict:
             ),
             "max_shared_joint_position_residual": float(max(pair_joint_residuals)),
         })
-        contact_angles.extend(pair_angles)
-        relative_frame_angles.extend(pair_frame_angles)
+        relative_frame_angles.extend(pair_angles)
         temporal_relative_angles.extend(pair_temporal_angles)
 
     # Product of U_ab = R_a^T R_b around the ordered cycle telescopes exactly.
@@ -115,8 +111,16 @@ def audit(ds: float = 0.02) -> dict:
             for selected in VESICA_CYCLE
         ))
 
+    accepted = (
+        max_joint_position_residual < 1e-8
+        and max_relative_rotation_orthogonality < 1e-8
+        and max_relative_rotation_determinant_error < 1e-8
+        and max(cycle_product_residuals, default=0.0) < 1e-8
+        and len(edge_records) == 6
+        and omitted_contact_counts == [3, 3]
+    )
     return {
-        "status": "PASS",
+        "status": "PASS" if accepted else "FAIL",
         "classification": {
             "panel_frames": "numerically reconstructed from actual Gray constraint path",
             "shared_joint_geometry": "exact incidence; common global vertex coordinates",
@@ -165,6 +169,8 @@ def main():
     if args.output:
         args.output.write_text(rendered + "\\n", encoding="utf-8")
     print(rendered)
+    if result["status"] != "PASS":
+        raise SystemExit("Vesica/Jitterbug 3D frame audit failed")
 
 
 if __name__ == "__main__":
