@@ -12,6 +12,7 @@ This folder contains the source-grounded technical material and the four-documen
 3. [RGS–PSU–PRISM Integration](08_RGS_PSU_PRISM_INTEGRATION.md) — Q6, PRISM, Poincaré sphere, D6/Fibonacci and PSU/Anti-Twin status.
 4. [Computational Verification](09_COMPUTATIONAL_VERIFICATION.md) — scripts, tests, exact/numerical evidence and clean-room rerun protocol.
 5. [First Exact Operator Intertwiner](10_FIRST_EXACT_OPERATOR_INTERTWINER.md) — a proved 64-dimensional ideal-selected scalar Q6 double-cover theorem, with exact finite proof and scope limits.
+6. [Rank-Two SU(2) Deck Covariance](11_RANK_TWO_SU2_DECK_COVARIANCE.md) — a rank-two covariant Q6 Laplacian, the necessary deck-covariance condition, an exact reducing-sector theorem and a non-Abelian finite audit.
 
 ## Supporting technical notes
 
@@ -31,4 +32,4 @@ This folder contains the source-grounded technical material and the four-documen
 
 ## Important limits
 
-The finite antipodal involution is a rigorous two-sector decomposition, but does not alone establish two physical sheets. The D6/Fibonacci result is restricted to its declared six-state sub-orbit. The full Pellis operator intertwiner, continuum self-adjointness, Mosco convergence, independent Cartan variations and physical resonance-weight derivation remain open. No derivation of the fine-structure constant is claimed.
+The finite antipodal involution is a rigorous two-sector decomposition, but does not alone establish two physical sheets. The D6/Fibonacci result is restricted to its declared six-state sub-orbit. The rank-two theorem applies only when every link transporter obeys the deck-covariance condition; the actual RGS/PRISM-derived connection has not yet been shown to satisfy it. The full Pellis operator intertwiner, continuum self-adjointness, Mosco convergence, independent Cartan variations and physical resonance-weight derivation remain open. No derivation of the fine-structure constant is claimed.
