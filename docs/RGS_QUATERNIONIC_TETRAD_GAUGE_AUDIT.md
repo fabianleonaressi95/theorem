@@ -34,7 +34,7 @@ The audit checks the Lie-bracket homomorphism
 \[
 [d\Gamma(A),d\Gamma(B)]=d\Gamma([A,B]),
 \]
-the mutual commutation of the colour, weak and hypercharge algebras, Hermiticity, and preservation of fermion-number parity.
+the mutual commutation of the colour, weak and hypercharge algebras, Hermiticity, and preservation of fermion-number parity. Quadratic Casimirs \(C_2(SU(3))=\sum_a T_aT_a\) and \(C_2(SU(2))=\sum_r t_rt_r\) are also checked on the even sector, resolving the six charge blocks into the expected triplet/antitriplet, doublet and singlet factors.
 
 The even sector has dimension 16 and its hypercharge multiplicities are:
 
@@ -116,7 +116,7 @@ python audits/rgs_quaternionic_tetrad_bridge.py
 The standard-library test suite covers:
 - 8 + 3 gauge generators and the hypercharge operator on all 32 Fock states;
 - second-quantized Lie brackets and commuting gauge factors;
-- the even/odd 16+16 split and even-sector hypercharge multiplicities;
+- the even/odd 16+16 split, even-sector hypercharge multiplicities, and SU(3)/SU(2) quadratic-Casimir eigenvalues;
 - the complex structure \(J^2=-I\);
 - quaternion multiplication and its 2×2 complex representation;
 - Q6 edge/face counts, inverse link transport and face holonomies;
