@@ -156,6 +156,7 @@ def main() -> None:
     # (1,2,2,1,2,2,1,2,1,2,2,1,1,2,1,2) pattern only reaches rank 63 mod 101
     # and is NOT a certificate; do not reuse it.
     binary_rates = [1, 2, 2, 2, 1, 2, 2, 1, 2, 1, 1, 1, 1, 2, 2, 1]
+    assert binary_rates.count(1) == 8 and binary_rates.count(2) == 8
     d_binary = [
         [4050 * binary_rates[i % 16] if i == j else 0 for j in range(64)]
         for i in range(64)
