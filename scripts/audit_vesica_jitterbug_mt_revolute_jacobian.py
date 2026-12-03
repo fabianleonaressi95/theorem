@@ -212,6 +212,7 @@ def audit():
         "status": "PASS" if all(
             x["branch_tangent_relative_constraint_residual"] < 2e-5
             and x["branch_tangent_after_SE3_quotient_relative_residual"] < 2e-5
+            and x["matches_one_internal_dof"]
             for x in reports
         ) else "FAIL",
         "model": "Stachel HEUREKA tetrahedral branch M_T: 8 panels + 12 DAP bodies + 24 revolute joints",
