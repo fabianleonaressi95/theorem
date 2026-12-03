@@ -127,12 +127,40 @@ def main() -> None:
     profile = modular_observability_profile(m, h, P)
     assert profile == [12, 24, 36, 48, 60, 64], profile
 
+    # A two-valued positive orbit-rate witness: nine rates are 2, seven are 1.
+    binary_rates = [1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 1, 2, 1, 2]
+    d_binary = [
+        [4050 * binary_rates[i % 16] if i == j else 0 for j in range(64)]
+        for i in range(64)
+    ]
+    h_binary = [
+        [2 * k[i][j] + l_scaled[i][j] + d_binary[i][j] for j in range(64)]
+        for i in range(64)
+    ]
+    binary_profile = modular_observability_profile(m, h_binary, P)
+    assert binary_profile == [12, 24, 36, 48, 60, 64], binary_profile
+
+    # Uniform D is only a scalar shift; it does not yield full observability.
+    d_uniform = [
+        [4050 if i == j else 0 for j in range(64)]
+        for i in range(64)
+    ]
+    h_uniform = [
+        [2 * k[i][j] + l_scaled[i][j] + d_uniform[i][j] for j in range(64)]
+        for i in range(64)
+    ]
+    uniform_profile = modular_observability_profile(m, h_uniform, P)
+    assert uniform_profile == [12, 24, 33, 37, 37, 37], uniform_profile
+
     print({
         "state_dimension": 64,
         "output_dimension": 12,
         "input_dimension": 12,
         "C4_invariant": True,
         "orbit_rates": orbit_rates,
+        "binary_two_value_rates": binary_rates,
+        "binary_observability_rank_profile_GF101": binary_profile,
+        "uniform_rate_observability_rank_profile_GF101": uniform_profile,
         "modulus": P,
         "observability_rank_profile_GF101": profile,
         "rational_observability_rank": 64,

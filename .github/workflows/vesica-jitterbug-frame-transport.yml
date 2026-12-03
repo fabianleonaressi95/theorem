@@ -7,6 +7,10 @@ on:
       - "audits/jitterbug_gray_kinematics.py"
       - "scripts/audit_vesica_c6_jitterbug_panel_cycle.py"
       - "scripts/audit_vesica_jitterbug_frame_transport.py"
+      - "scripts/audit_vesica_jitterbug_joint_transport.py"
+      - "tests/test_vesica_c6_jitterbug_panel_cycle.py"
+      - "tests/test_vesica_jitterbug_frame_transport.py"
+      - "tests/test_vesica_jitterbug_joint_transport.py"
       - "tests/test_vesica_c6_jitterbug_panel_cycle.py"
       - "tests/test_vesica_jitterbug_frame_transport.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
@@ -26,5 +30,7 @@ jobs:
         run: python scripts/audit_vesica_c6_jitterbug_panel_cycle.py
       - name: Run 3D frame transport audit
         run: python scripts/audit_vesica_jitterbug_frame_transport.py --ds 0.02
+      - name: Run candidate point-joint transport audit
+        run: python scripts/audit_vesica_jitterbug_joint_transport.py --ds 0.02
       - name: Run Vesica/Jitterbug regression tests
         run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
