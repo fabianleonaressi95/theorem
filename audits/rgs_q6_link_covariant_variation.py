@@ -40,7 +40,7 @@ def face_holonomy_left_log_derivative(face,key,generator,links=q.LINKS):
             if (u,v)==key:
                 Y=adjoint(P,generator)
             else:
-                Pinv=q.mm(P,q.inv(q.link(u,v,links)))
+                Pinv=q.mm(P,q.link(u,v,links))
                 Y=scale(-1,adjoint(Pinv,generator))
             result=add(result,Y)
         P=q.mm(P,q.link(u,v,links))
