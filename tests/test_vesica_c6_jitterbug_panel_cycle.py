@@ -10,6 +10,9 @@ class VesicaJitterbugPanelCycleTests(unittest.TestCase):
         self.assertEqual(result["counts"]["induced_edges"], 6)
         self.assertEqual(result["counts"]["selected_panel_degrees"], [2] * 6)
         self.assertTrue(result["checks"]["induced_edges_equal_cycle_edges"])
+        self.assertTrue(result["checks"]["actual_panel_contact_graph_is_Q3"])
+        self.assertEqual(result["actual_panel_incidence"]["panel_contact_edges"], 12)
+        self.assertEqual(result["counts"]["contacts_to_omitted_panels"], 6)
 
     def test_antipodal_involution_is_preserved(self):
         for i in range(6):
