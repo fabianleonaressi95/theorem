@@ -179,7 +179,7 @@ def pairing_cell(free, base, links, edge_values, varied_link, X,
 
 def evaluate_configuration(links, edge_values, varied_link, X, cells,
                            placement, sampling, bivector_mode,
-                           transport_mode):
+                           transport_mode, target=None):
     value = 0.0
     cell_records = {}
     for free, base in cells:
@@ -190,8 +190,9 @@ def evaluate_configuration(links, edge_values, varied_link, X, cells,
         cell_records[(tuple(free), base)] = {
             "value": cell_value, "splits": splits,
         }
-    target = av.action_directional_derivative_split(
-        links, edge_values, varied_link, X, cells=cells)
+    if target is None:
+        target = av.action_directional_derivative_split(
+            links, edge_values, varied_link, X, cells=cells)
     return {
         "pairing": value,
         "palatini_curvature_sector": target["curvature_sector"],
@@ -214,9 +215,12 @@ def run_factorial_matrix(links=q.LINKS, edge_values=q.EDGE_COFRAMES):
         if len(cells) != 10:
             raise AssertionError(f"{key}: expected 10 incident cells")
         for generator_index, X in enumerate(basis):
+            target = av.action_directional_derivative_split(
+                links, edge_values, key, X, cells=cells)
             for P, A, B, T in configurations:
                 result = evaluate_configuration(
-                    links, edge_values, key, X, cells, P, A, B, T)
+                    links, edge_values, key, X, cells, P, A, B, T,
+                    target=target)
                 records.append({
                     "link": key, "hamming_weight": weight,
                     "generator": generator_index,
