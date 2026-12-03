@@ -39,7 +39,6 @@ Terminology warning: do not conflate In2Infinity's "Rhombic Cuboctahedron" with 
 - The panel labels are `epsilon in {+1,-1}^3`; the panel-contact graph is Q3 (8 panel labels, 12 contacts, degree 3). The frames are right-handed SO(3) frames reconstructed from ordered panel vertices.
 - The sampled path parameter is pseudo-arclength, not physical time.
 - New exact combinatorial bridge (PR #699, draft): the T142 six-state Vesica hexagon is isomorphic to an induced C6 in the Q3 panel-contact graph after deleting one antipodal panel pair. The map preserves antipodality. Four antipodal-pair deletions are equivalent; the chosen pair is not yet physically or phase-selected. This is not a 3D frame or kinematic lift.
-- New exact combinatorial bridge (PR #699, draft): the T142 six-state Vesica hexagon is isomorphic to an induced C6 in the Q3 panel-contact graph after deleting one antipodal panel pair. The map preserves antipodality. Four antipodal-pair deletions are equivalent; the chosen pair is not yet physically or phase-selected. This is not a 3D frame or kinematic lift.
 
 ### Q6 relation
 - PR #422 (merged) establishes the exact combinatorial quotient `Q6 = Q3 x Q3 -> Q3_panel`, with 8:1 fibres, and a chain-map identity on the graph 1-skeleton.
