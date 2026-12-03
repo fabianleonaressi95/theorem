@@ -86,9 +86,22 @@ def main() -> None:
     assert sum(map(sum, overlap), Fraction(0)) == TURN
     assert all(width > 0 for row in overlap for width in row if width)
     assert all(sum(row) == SIGN_WIDTH for row in overlap)
+    assert all(sum(overlap[s][i] for s in range(12)) == GATE_WIDTH for i in range(64))
 
-    # A 30-degree rotation must not preserve the Gate-boundary set.
+    # Exact C4 equivariance: +90 degrees = +3 signs = +16 Gate slots.
+    c4_incidence = all(
+        overlap[(s + 3) % 12][(i + 16) % 64] == overlap[s][i]
+        for s in range(12) for i in range(64)
+    )
+    assert c4_incidence
+
+    # A 30-degree rotation does not preserve the Gate-boundary set.
     assert all((b + SIGN_WIDTH) % TURN not in gate_boundaries for b in gate_boundaries)
+    # No smaller positive zodiac rotation (30 or 60 degrees) preserves the
+    # boundary set; the first nontrivial preserving rotation is 90 degrees.
+    for rotation in (SIGN_WIDTH, 2 * SIGN_WIDTH):
+        assert any((b + rotation) % TURN not in gate_boundaries for b in gate_boundaries)
+    assert all((b + 3 * SIGN_WIDTH) % TURN in gate_boundaries for b in gate_boundaries)
 
     hamming = []
     for i, gate in enumerate(GATE_ORDER):
@@ -98,6 +111,19 @@ def main() -> None:
         hamming.append((a ^ b).bit_count())
     distance_counts = Counter(hamming)
     assert distance_counts == {1: 34, 2: 16, 3: 8, 4: 4, 5: 2}
+
+    # The +90-degree C4 action is not an automorphism of Q6.
+    gate_rotation = {GATE_ORDER[i]: GATE_ORDER[(i + 16) % 64] for i in range(64)}
+    q6_edges = [
+        (a, b) for a in range(1, 65) for b in range(a + 1, 65)
+        if (int(KING_WEN_BITS[a - 1], 2) ^ int(KING_WEN_BITS[b - 1], 2)).bit_count() == 1
+    ]
+    image_edge_distances = Counter(
+        (int(KING_WEN_BITS[gate_rotation[a] - 1], 2)
+         ^ int(KING_WEN_BITS[gate_rotation[b] - 1], 2)).bit_count()
+        for a, b in q6_edges
+    )
+    assert image_edge_distances == {1: 128, 5: 64}
 
     # CRT reconstruction in The Unifier T14, checked on every residue.
     for x in range(12):
@@ -111,6 +137,9 @@ def main() -> None:
         "sign_width_degrees": "30",
         "gate_sign_boundary_coincidences": 0,
         "common_refinement_cells": len(cells),
+        "incidence_matrix_units": "eighths of a degree; rows=12 signs; columns=64 Gates in Mandala order",
+        "incidence_matrix_c4_equivariant": c4_incidence,
+        "first_nontrivial_rotation_preserving_gate_partition": "90 degrees (3 signs, 16 Gates)",
         "gate_sign_overlap_total_degrees": "360",
         "gate_order_is_permutation": True,
         "king_wen_bit_convention": "bottom-to-top; yang=1; yin=0",
@@ -118,6 +147,8 @@ def main() -> None:
             str(k): distance_counts[k] for k in sorted(distance_counts)
         },
         "mandala_order_is_q6_hamiltonian_cycle": False,
+        "c4_gate_permutation_is_q6_automorphism": False,
+        "q6_edge_image_hamming_distances_under_c4": {"1": 128, "5": 64},
         "crt_t14_all_12_residues": True,
     }
     print(json.dumps(report, indent=2))
