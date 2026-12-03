@@ -46,18 +46,20 @@ def invariant_bivector_lie_pairing(B, Omega):
                for a in range(4) for b in range(4))
 
 def pairing_3_1(three_cochain, edge_variations, links=q.LINKS, cells=None):
-    """Symmetrized cubical cup-type pairing <C^(3),delta A^(1)> over 4-cells.
+    """Cubical 3+1 pairing, one complementary edge per 3-cell/4-cell incidence.
 
-    For each 4-cell and each of its 24 axis orderings, pair the 3-face
-    spanned by the first three ordered axes at the lower corner with the
-    positive edge in the remaining direction at the opposite 3-corner.
+    In each oriented 4-cell with sorted axes, each choice of missing axis
+    determines one positively oriented 3-cell and its complementary edge.
+    The sign is the orientation of (three-cell axes, complementary axis)
+    relative to the 4-cell orientation. No permutation averaging is used:
+    averaging the same 3-cell six times would cancel its alternating signs.
     """
     selected = q.q6_four_cells() if cells is None else tuple(cells)
     total = 0.0
     for free, base in selected:
-        for ordering in itertools.permutations(free):
-            triple, last = ordering[:3], ordering[3]
-            three_cell_key = (base, tuple(sorted(triple)))
+        for last in free:
+            triple = tuple(axis for axis in free if axis != last)
+            three_cell_key = (base, triple)
             if three_cell_key not in three_cochain:
                 continue
             edge_start = base | sum(1 << axis for axis in triple)
@@ -69,8 +71,9 @@ def pairing_3_1(three_cochain, edge_variations, links=q.LINKS, cells=None):
             P = _transport_path(base, triple, links)
             X_at_base = q.mm(q.mm(P, X), q.inv(P))
             Omega = q.lorentz_generator_from_sl2(X_at_base)
-            total += (permutation_sign(ordering) / 24.0) * (
-                invariant_bivector_lie_pairing(three_cochain[three_cell_key], Omega))
+            sign = permutation_sign(tuple(triple) + (last,))
+            total += sign * invariant_bivector_lie_pairing(
+                three_cochain[three_cell_key], Omega)
     return total
 
 def link_covector_from_3cochain(three_cochain, links=q.LINKS, cells=None):
