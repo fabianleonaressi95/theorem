@@ -104,7 +104,7 @@ However, the proposed transfer of C6 anisotropy to Q6 by edge weights (w_e=|C_{6
 Run:
 ```bash
 python -m audits.independent_alpha_phase_closure
-python -m unittest tests.test_independent_alpha_phase_closure -v
+python -m unittest discover -s tests -p 'test_independent_alpha_phase_closure.py' -v
 ```
 
 The tests cover the overlap formula, the tree-level root, the angular-measure sensitivity, and finite correction terms. They do not validate the physical model or the higher-order series.
