@@ -80,7 +80,9 @@ def audit(ds: float = 0.02) -> dict:
             max_mapping_residual = max(max_mapping_residual, float(np.linalg.norm(U @ na - nb)))
             max_orthogonality = max(max_orthogonality, float(np.linalg.norm(U.T @ U - np.eye(3))))
             max_determinant_error = max(max_determinant_error, abs(float(np.linalg.det(U)) - 1.0))
-            product_matrix = product_matrix @ U
+            # Column-vector convention: apply U_ab first, then the next link;
+            # therefore compose by left multiplication along the path.
+            product_matrix = U @ product_matrix
             if k == 0:
                 records.append({
                     "from_panel": list(a),
