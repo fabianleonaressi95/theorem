@@ -1,0 +1,33 @@
+# Pellis collaboration dossier
+
+**Prepared for Stergios Pellis — 3 December 2026**  
+**Repository:** `fabianleonaressi95/theorem`
+
+This folder contains the source-grounded technical material and the four-document response package. The package is deliberately conservative: exact finite results, conditional operator models, historical claims and open bridges are labelled separately.
+
+## Four documents requested
+
+1. [Pellis Correspondence](06_PELLIS_CORRESPONDENCE.md) — Hilbert spaces, representations, intertwiners, operator domains and theorem programme.
+2. [Geometric Self-Adjoint Operators](07_GEOMETRIC_SELF_ADJOINT_OPERATORS.md) — finite two-sector construction, Q6 operators, connection Laplacians and continuum obligations.
+3. [RGS–PSU–PRISM Integration](08_RGS_PSU_PRISM_INTEGRATION.md) — Q6, PRISM, Poincaré sphere, D6/Fibonacci and PSU/Anti-Twin status.
+4. [Computational Verification](09_COMPUTATIONAL_VERIFICATION.md) — scripts, tests, exact/numerical evidence and clean-room rerun protocol.
+
+## Supporting technical notes
+
+- [01 — Exact scalar spectrum of the Poincaré sphere](01_exact_scalar_spectrum_poincare_sphere.md)
+- [02 — PRISM cycles, Kathara, Krist-All and multidimensional analysis](02_prism_kathara_kristall_multidimensional.md)
+- [03 — Geometric self-adjoint operators (source audit)](03_geometric_self_adjoint_operators.md)
+- [04 — Pellis Functions, Golden Spheres and resonance](04_pellis_functions_golden_spheres_resonance.md)
+- [05 — Q6, Green–Kubo, Liouville–Bergman geometry and golden hierarchies](05_q6_green_kubo_liouville_golden_synthesis.md)
+
+## Status convention
+
+- **Proved / exact:** follows from stated definitions and hypotheses.
+- **Numerically verified:** supported by a reproducible finite computation, not a continuum theorem.
+- **Conditional:** valid only under explicitly stated additional assumptions.
+- **Historical claim / provenance incomplete:** reported in source material but not independently reconstructed from available data.
+- **Open:** requires a new definition, proof, data source or convergence argument.
+
+## Important limits
+
+The finite antipodal involution is a rigorous two-sector decomposition, but does not alone establish two physical sheets. The D6/Fibonacci result is restricted to its declared six-state sub-orbit. The full Pellis operator intertwiner, continuum self-adjointness, Mosco convergence, independent Cartan variations and physical resonance-weight derivation remain open. No derivation of the fine-structure constant is claimed.
