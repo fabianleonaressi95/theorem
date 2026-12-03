@@ -135,3 +135,8 @@ The standard-library test suite covers:
 | Quaternionic link field defines a physical spacetime connection | HYPOTHESIS |
 | Current tetrad scaffold gives full Cartan torsion/curvature dynamics | NOT IMPLEMENTED |
 | Lorentzian continuum limit and Einstein–Cartan/Sakharov dynamics | OPEN |
+
+
+## 8. Lorentzian and Cartan extension
+
+The next implementation is documented separately in [RGS_DISCRETE_CARTAN_LORENTZ_TWO_SHEET.md](RGS_DISCRETE_CARTAN_LORENTZ_TWO_SHEET.md). It adds an SL(2,C) spinor representation of Lorentz rotations and boosts, independent Q6 link connections, transported coframe-closure torsion diagnostics, face holonomies, and a two-sheet exchange/mixing operator. These are finite kinematic constructions; a covariant discrete Cartan action, field equations, physical cut-and-project and continuum limit remain open.
