@@ -144,6 +144,43 @@ def numeric_jacobian(poses, body_ids, attachments, step=2e-6):
     return J
 
 
+def analytic_jacobian(poses, body_ids, attachments):
+    """Exact derivative of the implemented 5-residual revolute closure blocks.
+
+    Translation/rotation increments are world-frame twists:
+      dx = v + omega x (x - body_origin).
+    At the aligned hinge axes, differentiating the cross-product residual
+    gives -P_perp(omega_panel - omega_DAP); q1,q2 span that plane.
+    """
+    body_index = {bid: i for i, bid in enumerate(body_ids)}
+    J = np.zeros((5 * len(attachments), 6 * len(body_ids)))
+    for k, a in enumerate(attachments):
+        ip = 6 * body_index[a["panel_id"]]
+        idap = 6 * body_index[a["dap_id"]]
+        Rp, pp = poses[a["panel_id"]]
+        Rd, pd = poses[a["dap_id"]]
+        xp = pp + Rp @ a["panel_point"]
+        xd = pd + Rd @ a["dap_point"]
+        rp, rd = xp - pp, xd - pd
+        axis = unit(a["world_axis"])
+        ref = np.array([1.0, 0.0, 0.0])
+        if abs(float(axis @ ref)) > 0.8:
+            ref = np.array([0.0, 1.0, 0.0])
+        q1 = unit(np.cross(axis, ref))
+        q2 = unit(np.cross(axis, q1))
+        row = 5 * k
+        J[row:row+3, ip:ip+3] = np.eye(3)
+        J[row:row+3, ip+3:ip+6] = -_skew(rp)
+        J[row:row+3, idap:idap+3] = -np.eye(3)
+        J[row:row+3, idap+3:idap+6] = _skew(rd)
+        # d(a_panel x a_DAP) = -P_perp(omega_panel - omega_DAP).
+        J[row+3, ip+3:ip+6] = -q1
+        J[row+3, idap+3:idap+6] = q1
+        J[row+4, ip+3:ip+6] = -q2
+        J[row+4, idap+3:idap+6] = q2
+    return J
+
+
 def rigid_modes(poses, body_ids):
     G = np.zeros((6*len(body_ids), 6))
     for i, bid in enumerate(body_ids):
@@ -161,7 +198,12 @@ def second_order_test():
         exact_candidate_points(), normals, edges,
         {p: [e for e in edges if p in e] for p in PANEL_LABELS}
     )
-    J = numeric_jacobian(poses, body_ids, attachments)
+    J_numeric = numeric_jacobian(poses, body_ids, attachments)
+    J = analytic_jacobian(poses, body_ids, attachments)
+    numeric_gap = float(np.linalg.norm(J_numeric - J) / max(1.0, np.linalg.norm(J)))
+    numeric_s = np.linalg.svd(J_numeric, compute_uv=False)
+    numeric_tol = max(1e-9, numeric_s[0] * 1e-9)
+    numeric_rank = int(np.sum(numeric_s > numeric_tol))
     s = np.linalg.svd(J, compute_uv=False)
     tol = max(1e-9, s[0] * 1e-9)
     rank = int(np.sum(s > tol))
@@ -210,7 +252,7 @@ def second_order_test():
 
     return {
         "status": "PASS" if (np.linalg.norm(F0) < 1e-10 and rank == 113
-                              and tangent_residual < 1e-6 and row_projector_gap < 1e-5) else "FAIL",
+                              and tangent_residual < 1e-6 and row_projector_gap < 1e-5\n                              and direct_jacobian_gap < 1e-8) else "FAIL",
         "model": {
             "bodies": len(body_ids), "revolute_joints": len(attachments),
             "scalar_constraints": len(F0),
@@ -223,9 +265,12 @@ def second_order_test():
                     "max_abs_residual": float(np.max(np.abs(F0)))},
         "jacobian": {
             "shape": list(J.shape), "rank": rank, "nullity": int(J.shape[1]-rank),
+            "numeric_finite_difference_rank": numeric_rank,
+            "analytic_vs_numeric_relative_gap": numeric_gap,
             "singular_values": s.tolist(), "legacy_rank": old_rank,
             "row_space_projector_gap": row_projector_gap,
             "direct_signed_jacobian_relative_gap": direct_jacobian_gap,
+            "analytic_derivative": True,
             "body_order_matches_legacy": body_order_match,
             "internal_tangent_residual": tangent_residual,
             "projected_nullspace_singular_values": ps.tolist(),
