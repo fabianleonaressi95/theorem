@@ -167,12 +167,12 @@ def audit() -> dict:
             "max_abs_hinge_rate_difference": float(max(rate_diffs)),
             "per_sample_max_abs_differences": [float(x) for x in rate_diffs],
         },
-        "alpha_geometry": {
-            "definition": "alpha = arccos(n_a dot n_b) for the two DAP axes",
+        "dap_sector_geometry": {
+            "definition": "theta_DAP = arccos(n_a dot n_b) for the two DAP axes; this is a geometric sector angle, not the fine-structure constant alpha_fs",
             "expected_cosine": 1.0/3.0,
-            "alpha_rad": float(np.arccos(1.0/3.0)),
+            "dap_sector_angle_rad": float(np.arccos(1.0/3.0)),
             "max_abs_cosine_error": max(x["max_abs_dap_axis_cosine_minus_one_third"] for x in reports),
-            "status": "NUMERICALLY_CHECKED_ON_M_O_REFERENCE_BRANCH",
+            "status": "NUMERICALLY_CHECKED_ON_M_O_REFERENCE_BRANCH; DISTINCT_FROM_ALPHA_FS",
         },
         "residuals": {
             "max_joint_point_velocity_mismatch": max(
