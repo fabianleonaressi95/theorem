@@ -267,3 +267,10 @@ The follow-on source-level audit is now recorded in [14 — Full-text audit and 
 - The GSR manuscript's own variational section proposes adjustable inter-shell couplings and inverse design to reproduce target weights. These parameters must be fixed independently of \(\alpha\) for the model to make a prediction.
 - The 2023 Unity Formulas chain explicitly invokes a micro-lattice cell-count postulate linking \(N_A\), the Bohr/hydrogen scale and \(l_{Pl}\). That premise is treated as an input until independently derived.
 
+
+
+## 9. Executable audit update
+
+The GSR and Unity Formula checks are now implemented in `audits/pellis_constant_audits.py`, tested in `tests/test_pellis_constant_audits.py`, and configured in GitHub Actions. See [the audit protocol](../../docs/PELLIS_CONSTANT_AUDITS.md) and [the full-text crosswalk, §11](14_FULL_TEXT_AUDIT_AND_THEOREM_CROSSWALK.md).
+
+Important refinement: Pellis's Eq. (43) in the 2023 paper is an identity after substituting the standard definitions of the Planck length, electron gravitational coupling, and Bohr radius. The additional micro-lattice cell-count postulate is the substantive extra premise; Eq. (44) follows algebraically after that postulate. The numerical comparison with exact SI Avogadro constant is recorded in the executable report, with the limited uncertainty caveat stated there.
