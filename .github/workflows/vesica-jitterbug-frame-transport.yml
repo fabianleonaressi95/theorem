@@ -158,6 +158,8 @@ jobs:
         run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_panel_lift_multistart.py" -v
       - name: Smoke-test Case-3 multistart scan
         run: python scripts/audit_vesica_jitterbug_case3_panel_lift_multistart.py --offsets 0.0 --seeds 2 --max-iter 8
+      - name: Run Case-3 multistart parameter grid
+        run: python scripts/audit_vesica_jitterbug_case3_panel_lift_multistart.py --offsets -0.25 0.0 0.25 --seeds 4 --max-iter 160
       - name: Run Vesica/Jitterbug regression tests
         run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
 
