@@ -63,7 +63,8 @@ def reconstruct(t: float) -> dict:
         k = ({0, 1, 2} - {i, j}).pop()
         for si, sj in itertools.product((1, -1), repeat=2):
             edge = (i, si, j, sj)
-            point = _edge_point(i, si, j, sj, t) / side
+            edge_t = (1.0 - t) if (i, j) == (0, 2) else t
+            point = _edge_point(i, si, j, sj, edge_t) / side
             face_a = [None, None, None]
             face_b = [None, None, None]
             face_a[i], face_a[j], face_a[k] = si, sj, 1
