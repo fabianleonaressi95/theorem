@@ -7,6 +7,7 @@ on:
       - research/two-sheeted-coverings-q6
     paths:
       - "audits/rgs_q6_two_sheeted_exact_checks.py"
+      - "audits/bagua_rishon_so10_exact_checks.py"
       - ".github/workflows/rgs-two-sheet-exact-checks.yml"
   pull_request:
     paths:
