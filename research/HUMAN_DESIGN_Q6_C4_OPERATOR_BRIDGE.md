@@ -239,3 +239,70 @@ The exact commutator checks are:
 Since \([K,L_{Q_6}]=-[K,A_{Q_6}]\), the first commutator result also applies to the Hamming Laplacian. In particular, even after C4-averaging Q6 adjacency, the resulting invariant operator does not commute with the incidence Gram operator \(K\).
 
 **Interpretation boundary:** the overlap calculation is a precise finite-dimensional comparison of subspaces. It does not show that the incidence Gram operator approximates the Q6 Laplacian, nor that its eigenspaces represent physical modes. The one shared constant mode is expected for a balanced incidence construction and is not, by itself, evidence of a physical correspondence.
+
+
+## 9. A C4-equivariant state-space construction: observability and controllability
+
+The incidence operator can now be used as an observation map in a finite-dimensional linear system. This is a mathematical test-bed, not yet a fluid or AFC model.
+
+Let the state be \(x\in\mathbb R^{64}\), the input \(u\in\mathbb R^{12}\), and the output \(y\in\mathbb R^{12}\):
+\[
+\dot x=-H x+M^T u,\qquad y=Mx.
+\]
+Use the dimensionless positive semidefinite operators
+\[
+K_*=\frac{M^TM}{45^2},\qquad
+L_{C_4}=6I-A_{C_4},
+\]
+and a positive C4-invariant diagonal orbit-rate operator
+\[
+D_{ii}=d_{i\bmod16},\qquad d_b=b+1,\quad b=0,\ldots,15.
+\]
+Then set
+\[
+H=K_*+L_{C_4}+D.
+\]
+The 16 rates are repeated over the four positions in each C4 orbit. This makes D commute with the +16 Gate shift. Since K_* and L_C4 are positive semidefinite and D is positive definite, H is positive definite. Therefore the unforced dynamics are strictly dissipative:
+\[
+\frac{d}{dt}\frac12\|x\|^2=-x^THx<0\quad(x\ne0).
+\]
+The generator is C4-equivariant, and M remains the C4-intertwining output map. With B=M^T, the input map is the transpose-dual incidence map.
+
+### Exact observability certificate
+
+The integer matrix
+\[
+\widehat H=4050H
+=2M^TM+4050L_{C_4}+4050D
+\]
+has integer entries. The observability matrix is
+\[
+\mathcal O=(M^T,(MH)^T,(MH^2)^T,\ldots)^T.
+\]
+Multiplying H by the nonzero scalar 4050 does not change its observability rank. A modular Gaussian-elimination certificate over \(\mathbb F_{101}\), using the first six block rows \(M,M\widehat H,\ldots,M\widehat H^5\), gives the cumulative ranks
+\[
+12,24,36,48,60,64.
+\]
+The final rank is full. Since \(\widehat H\) and M are integer matrices, a 64×64 minor nonzero modulo 101 is also a nonzero integer minor; hence
+\[
+\boxed{\operatorname{rank}_{\mathbb Q}\mathcal O=64.}
+\]
+Thus every state coordinate is observable from the 12 outputs over a finite observation horizon for this specified generator.
+
+Because H is symmetric, the controllability matrix for input B=M^T is the transpose of the observability matrix. Therefore
+\[
+\boxed{\operatorname{rank}_{\mathbb Q}\mathcal C(H,M^T)=64.}
+\]
+The same construction is both controllable and observable as a finite-dimensional linear system.
+
+### Why the orbit-rate term matters
+
+For the unaugmented choice \(H_0=K_*+L_{C_4}\), exact rational Krylov-rank calculations stabilize at 34 (the rank is 34 after adding powers through \(H_0^6\), with no increase at the next step). That version leaves a 30-dimensional unobservable/uncontrollable subspace. The positive C4-invariant D term with rates \(1,2,\ldots,16\) removes this degeneracy in the exhibited model.
+
+The rate profile is an explicit symmetry-preserving heterogeneity, **not a result derived from the Rave Mandala, the 12-sector incidence, or a physical vessel**. Its numerical values are an existence witness chosen to establish that a C4-equivariant 64-state system with 12 incidence outputs can be made fully controllable and observable. To use it physically, the 16 orbit rates must be independently motivated, measured, or estimated; the model must also be compared with alternative profiles and subjected to parameter sensitivity tests.
+
+### Reproducibility
+
+The modular certificate is implemented in
+research/audits/audit_human_design_c4_state_space.py.
+It reads the checked-in incidence CSV and the King Wen convention from the existing audit script, constructs the Reynolds average and the integer-scaled generator, and asserts the exact rank profile modulo 101. No physical AFC parameters, fluid velocity fields, or experimental observations enter this calculation.
