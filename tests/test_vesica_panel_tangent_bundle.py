@@ -12,26 +12,21 @@ class VesicaPanelTangentBundleTests(unittest.TestCase):
     def test_connection_is_SO2_and_gauge_covariant(self):
         r = self.report
         self.assertEqual(r["status"], "PASS")
-        self.assertLess(r["residuals"]["max_SO2"], 1e-9)
-        self.assertLess(r["residuals"]["max_gauge_conjugacy"], 1e-9)
-        self.assertLess(r["residuals"]["max_gauge_angle"], 1e-9)
+        self.assertLess(r["residuals"]["max_SO2_residual"], 1e-9)
+        self.assertLess(r["residuals"]["gauge_conjugacy_residual"], 1e-9)
+        self.assertLess(r["residuals"]["gauge_angle_residual_rad"], 1e-9)
 
-    def test_holonomy_equals_spherical_area(self):
+    def test_antipodal_cancellation_makes_holonomy_trivial(self):
         r = self.report
-        self.assertLess(r["residuals"]["max_area_holonomy"], 1e-8)
-        self.assertLess(r["initial_configuration"]["absolute_angle_error_rad"], 1e-8)
-        self.assertAlmostEqual(
-            abs(r["initial_configuration"]["holonomy_angle_deg"]),
-            120.0,
-            places=7,
-        )
+        self.assertLess(r["residuals"]["antipodal_normal_residual"], 1e-10)
+        self.assertLess(r["residuals"]["paired_link_rotation_residual"], 1e-10)
+        self.assertLess(r["residuals"]["half_transport_squared_identity_residual"], 1e-9)
+        self.assertLess(r["residuals"]["full_ambient_holonomy_residual"], 1e-9)
+        self.assertLess(r["along_gray_path"]["max_abs_holonomy_angle_rad"], 1e-9)
 
     def test_no_physical_torsion_claim(self):
         r = self.report
-        self.assertEqual(
-            r["classification"]["cartan_torsion"],
-            "NOT_COMPUTED; A RANK-TWO CONNECTION/HOLONOMY DOES NOT BY ITSELF DEFINE T=dE+omega^E",
-        )
+        self.assertEqual(r["classification"]["cartan_torsion"], "NOT_COMPUTED")
         self.assertEqual(
             r["classification"]["relation_to_issue_400_phi"],
             "STIEFEL_3x2_PANEL_COFRAME_CANDIDATE_ONLY; NOT_THE_CONTINUOUS_FIBRE_COFRAME_phi(y)",
