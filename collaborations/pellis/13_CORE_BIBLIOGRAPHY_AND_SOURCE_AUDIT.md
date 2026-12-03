@@ -76,8 +76,8 @@ No source below proves the complete Q6 → Lorentzian 4D → PSU/RGS constructio
 **12. Bär, C. (1996).** “The Dirac Operator on Space Forms of Positive Curvature.” *Journal of the Mathematical Society of Japan* 48(1), 69–83. DOI: https://doi.org/10.2969/jmsj/04810069.  
 **Priority A/B. Metadata and abstract checked.** Calculates Dirac spectra on spherical space forms and characterizes manifolds with many Killing spinors. **Use:** compare the exact spinorial spectrum of S³/2I with the repository's scalar spectrum and representation conventions. **Transfer limit:** it does not identify a finite Q6 Dirac operator with the continuum quotient operator.
 
-**13. Ikeda, A. (1995).** Spherical-space-form spectral reference cited in the repository's S013 dossier.  
-**Priority B; bibliographic locator pending.** Existing S013 uses Ikeda as a general spherical-space-form reference. Do not send this citation until exact title, venue, volume, pages and theorem locator are confirmed.
+**13. Ikeda, A. (1995).** “On the Spectrum of Homogeneous Spherical Space Forms.” *Kodai Mathematical Journal* 18, 57–67. DOI: https://doi.org/10.2996/kmj/1138043353.  
+**Priority A/B. Metadata and primary PDF checked.** Gives explicit spectra for homogeneous spherical space forms through their generating functions. Particularly relevant to the scalar spectrum comparison for the Poincaré quotient. The 1980 companion foundation is “On the spectrum of a Riemannian manifold of positive constant curvature,” *Osaka Journal of Mathematics* 17(1), 75–93, DOI: https://doi.org/10.18910/5171. **Use:** source-level check of quotient multiplicities and generating functions; do not infer observed cosmic topology from the spectral calculation.
 
 **14. Witt, F. (2008).** “Special metrics and Triality.” *Advances in Mathematics* 219, 1972–2005. DOI: https://doi.org/10.1016/j.aim.2008.07.017; arXiv:math/0602414.  
 **Priority B.** Relevant to special structures, triality and spinorial geometry. **Use:** representation/structure comparison only; not a derivation of the physical PSU interpretation.
