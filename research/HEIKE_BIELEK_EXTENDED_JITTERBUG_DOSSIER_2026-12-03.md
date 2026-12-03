@@ -47,6 +47,7 @@ Terminology warning: do not conflate In2Infinity's "Rhombic Cuboctahedron" with 
 - PR #422 (merged) establishes the exact combinatorial quotient `Q6 = Q3 x Q3 -> Q3_panel`, with 8:1 fibres, and a chain-map identity on the graph 1-skeleton.
 - This is a graph quotient/product projection, not a graph covering, not an edge bijection and not a geometric immersion of the full Q6 complex.
 - The split into first and last three bits is a declared convention. A physical phase/symmetry principle selecting it has not yet been derived.
+- Important non-composition result: T143's six-state image at Q6 labels (3, 5, 9, 4, 2, 14) projects under the PR #422 first-three-bit quotient to only two panel labels (000 and 001). Its RGS AntiTwin p(g)=g xor 7 flips the last-three-bit fibre and leaves the panel label fixed. The Q6 complement xor 63 instead flips both blocks and changes the panel label. Thus T143's RGS AntiTwin and the Q6 complement are distinct involutions; the new C6 panel map is not obtained by naively composing T143 with the quotient.
 
 ### 64-TG / FCC-D3 reference geometry
 - The 12 distinguished cuboctahedral points are congruent, after scale normalization, to the 12 Jitterbug joints.
@@ -67,7 +68,7 @@ Terminology warning: do not conflate In2Infinity's "Rhombic Cuboctahedron" with 
 
 | Issue | Current status | Completed subtask | Still required |
 |---|---|---|---|
-| #398 Vesica phase -> eight panel frames | OPEN (reopened 3 Dec; combinatorial seed added in draft PR #699) | #635 canonical panel frames; #422 Q6/Q3 quotient; PR #699 exact C6-to-six-panel-subset graph isomorphism preserving antipodality | Select among four equivalent omitted antipodal pairs; derive phase selection, SO(3) frame/shared-joint transport and compatibility along full Gray branch; no 6-to-8 bijection |
+| #398 Vesica phase -> eight panel frames | OPEN (reopened 3 Dec; combinatorial seed added in draft PR #699) | #635 canonical panel frames; #422 Q6/Q3 quotient; PR #699 exact C6-to-six-panel-subset graph isomorphism preserving antipodality | Select among four equivalent omitted antipodal pairs; reconcile the new panel map with T143's fibrewise xor-7 AntiTwin versus the xor-63 Q6 complement; derive phase selection, SO(3) frame/shared-joint transport and compatibility along full Gray branch; no 6-to-8 bijection |
 | #399 mixed frame A | OPEN | #638 local Ehresmann transformation/curvature audit | Derive/select A from the geometric phase-to-panel lift; non-fitted variational or kinematic principle |
 | #400 Cartan torsion / T B_perp | OPEN | #638 full coframe and torsion computational kernels | Typed B_perp, invariant density, dimensions, independent variations and boundary terms; decide whether a nonzero coupling exists |
 | #401 dynamic 64-TG -> Jitterbug lift | OPEN | #422 graph quotient; #635 target panel frames | Within-fibre coordinates y(a,b;t), higher-cell map, geometric immersion/obstruction, finite constrained continuation and collision/rigidity/closure checks |
@@ -78,6 +79,7 @@ Terminology warning: do not conflate In2Infinity's "Rhombic Cuboctahedron" with 
 
 - Do not identify the planar six-state Vesica sector with all eight spatial panels: the new exact graph bridge selects six panels after omitting an antipodal pair, and does not establish that the other two are physically redundant.
 - Do not call the Q6 -> Q3 panel quotient a geometric immersion.
+- Do not identify T143's RGS AntiTwin xor 7 with the Q6 bitwise complement xor 63; under the PR #422 quotient they act differently on the panel base and fibre.
 - Do not call the 12-point congruence an FCC/Jitterbug cell-complex embedding.
 - Do not treat a Jitterbug shared-vertex spherical joint as a rigid hinge: the current panel incidence records point contacts, and any additional hinge constraint would need separate evidence.
 - Do not identify Ehresmann curvature with Cartan torsion.
