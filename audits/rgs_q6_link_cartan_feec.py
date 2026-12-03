@@ -276,6 +276,160 @@ def cubical_interpolant(values,x):
     return sum(values[v]*q4_shape(v,x) for v in q4_vertices())
 
 
+
+
+ETA=(-1.0,1.0,1.0,1.0)
+
+
+def lorentz_generator_from_sl2(X):
+    """Differential of SL(2,C) action on Hermitian Minkowski matrices."""
+    columns=[]
+    for basis in SIGMA:
+        Y=madd(mm(X,basis),mm(basis,dagger(X)))
+        columns.append(vector_from_hermitian(Y))
+    return tuple(tuple(columns[mu][a] for mu in range(4))
+                 for a in range(4))
+
+
+def epsilon(indices):
+    if len(set(indices))!=len(indices):
+        return 0
+    inversions=sum(indices[i]>indices[j]
+                   for i in range(len(indices))
+                   for j in range(i+1,len(indices)))
+    return -1 if inversions%2 else 1
+
+
+def q6_four_cells():
+    cells=[]
+    for free in itertools.combinations(range(6),4):
+        fixed=tuple(i for i in range(6) if i not in free)
+        for bits in itertools.product((0,1),repeat=2):
+            base=sum(bit<<i for i,bit in zip(fixed,bits))
+            cells.append((tuple(free),base))
+    return tuple(cells)
+
+
+def cell_path(base,target,free,links):
+    path=[base]
+    current=base
+    for bit in free:
+        if target&(1<<bit):
+            current|=1<<bit
+            path.append(current)
+    return path_transport(path,links)
+
+
+def cell_coframe(free,base,links=LINKS,edge_values=EDGE_COFRAMES):
+    """Average each directional edge coframe after transport to cell base."""
+    out=[]
+    for direction in free:
+        total=(0.0,0.0,0.0,0.0)
+        transverse=[i for i in free if i!=direction]
+        for bits in itertools.product((0,1),repeat=3):
+            start=base|sum(bit<<i for i,bit in zip(transverse,bits))
+            P=cell_path(base,start,free,links)
+            E=edge_coframe(start,start|(1<<direction),edge_values,links)
+            v=vector_from_hermitian(spin_action(P,E))
+            total=tuple(total[a]+v[a]/8.0 for a in range(4))
+        out.append(total)
+    return tuple(out)
+
+
+def cell_face_curvature(free,base,i,j,links=LINKS):
+    """Average log-holonomy curvature of the four ij-faces, based at cell base."""
+    transverse=[k for k in free if k not in (i,j)]
+    total=[[0.0]*4 for _ in range(4)]
+    for bits in itertools.product((0,1),repeat=2):
+        start=base|sum(bit<<k for k,bit in zip(transverse,bits))
+        face=(start,start|(1<<i),start|(1<<i)|(1<<j),start|(1<<j))
+        P=cell_path(base,start,free,links)
+        X=sl2_log_near_identity(face_holonomy(face,links))
+        Xbase=mm(mm(P,X),inv(P))
+        F=lorentz_generator_from_sl2(Xbase)
+        for a in range(4):
+            for b in range(4):
+                total[a][b]+=F[a][b]/4.0
+    return tuple(tuple(row) for row in total)
+
+
+def palatini_cell_from_links(free,base,links=LINKS,edge_values=EDGE_COFRAMES):
+    """One-point cubical FEEC quadrature of epsilon e wedge e wedge log(H)."""
+    e=cell_coframe(free,base,links,edge_values)
+    total=0.0
+    for p in range(4):
+        for q in range(p+1,4):
+            i,j=free[p],free[q]
+            kl=[k for k in free if k not in (i,j)]
+            k,l=kl
+            F=cell_face_curvature(free,base,k,l,links)
+            # Raise the second Lorentz index with eta.
+            internal=0.0
+            for a,b,c,d in itertools.permutations(range(4)):
+                internal+=epsilon((a,b,c,d))*e[p][a]*e[q][b]*F[c][d]/ETA[d]
+            total+=epsilon((p,q,free.index(k),free.index(l)))*internal
+    return total
+
+
+def link_palatiniaction(links=LINKS,edge_values=EDGE_COFRAMES):
+    return sum(palatini_cell_from_links(free,base,links,edge_values)
+               for free,base in q6_four_cells())
+
+
+def perturb_edge_coframe_values(values,key,component,amount):
+    out=dict(values)
+    v=list(vector_from_hermitian(out[key]))
+    v[component]+=amount
+    out[key]=hermitian_vector(tuple(v))
+    return out
+
+
+def perturb_link_values(values,key,generator,amount):
+    out=dict(values)
+    X=mscale(amount,generator)
+    out[key]=mm(exp_sl2(X),out[key])
+    return out
+
+
+def central_derivative(fun,h=1e-5):
+    return (fun(h)-fun(-h))/(2*h)
+
+
+def sl2_test_generators():
+    return (mscale(0.5,PAULI[0]),mscale(-0.5j,PAULI[1]))
+
+
+
+class LinkPalatiniActionAudit(unittest.TestCase):
+    def test_action_is_finite_and_gauge_invariant(self):
+        value=link_palatiniaction()
+        self.assertTrue(math.isfinite(value))
+        gauge={v:mm(boost(v%3,0.001*((v%5)+1)),
+                    rotation((v+1)%3,0.001*((v%7)+1)))
+               for v in range(64)}
+        Uprime=gauge_transform_links(LINKS,gauge)
+        Eprime=gauge_transform_coframe(EDGE_COFRAMES,gauge)
+        transformed=link_palatiniaction(Uprime,Eprime)
+        self.assertAlmostEqual(value,transformed,places=6)
+
+    def test_independent_edge_coframe_variation(self):
+        key=next(iter(EDGE_COFRAMES))
+        derivative=central_derivative(
+            lambda h: link_palatiniaction(
+                LINKS,perturb_edge_coframe_values(EDGE_COFRAMES,key,0,h)))
+        self.assertTrue(math.isfinite(derivative))
+        self.assertGreater(abs(derivative),1e-10)
+
+    def test_independent_link_variation(self):
+        key=next(iter(LINKS))
+        generator=sl2_test_generators()[0]
+        derivative=central_derivative(
+            lambda h: link_palatiniaction(
+                perturb_link_values(LINKS,key,generator,h),EDGE_COFRAMES))
+        self.assertTrue(math.isfinite(derivative))
+        self.assertGreater(abs(derivative),1e-10)
+
+
 class Q6LinkCartanAudit(unittest.TestCase):
     def test_q6_has_192_edges_and_240_faces(self):
         self.assertEqual(len(q6_edges()),192)
