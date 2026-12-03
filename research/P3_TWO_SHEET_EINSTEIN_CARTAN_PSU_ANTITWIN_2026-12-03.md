@@ -217,3 +217,7 @@ The companion note [P3.1 — Canonical 3+1 structure and torsionless bimetric br
 **Important refinement:** the general torsionful independent-connection extension is still not proved ghost-free. However, in vacuum, with invertible coframes and no additional torsion/connection operators, the Einstein–Cartan connection equations impose \(T_+=T_-=0\) separately. On the symmetric-vierbein branch, the reduced action is the standard metric bimetric theory with its established ghost-free constraint structure. That result applies only after the reduction and branch conditions are verified; it does not establish a propagating torsional Anti-Twin sector.
 
 The exact lapse/shift Poisson-bracket analysis and explicit relative-Lorentz reduction remain open.
+
+## 13. Relative-Lorentz and ADM constraint audit
+
+The next-stage analysis is recorded in [P3.2 — Relative Lorentz equation and ADM constraint audit](P3_2_RELATIVE_LORENTZ_AND_ADM_BIMETRIC_CONSTRAINT_AUDIT_2026-12-03.md). In particular, the relative Lorentz equation and the Boulware–Deser scalar constraint are distinct calculations; neither is marked complete for the general first-order torsionful theory.
