@@ -26,6 +26,6 @@ jobs:
       - name: Install numerical dependencies
         run: python -m pip install numpy scipy
       - name: Search the full 5x5 Case-3 parameter grid
-        run: python scripts/audit_vesica_jitterbug_case3_metric_solver.py --grid 5 --starts 16 --max-nfev 600
+        run: python scripts/audit_vesica_jitterbug_case3_metric_solver.py --joint-parameter-search --starts 48 --max-nfev 1200
       - name: Test Case-3 metric solver
         run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_metric_solver.py" -v
