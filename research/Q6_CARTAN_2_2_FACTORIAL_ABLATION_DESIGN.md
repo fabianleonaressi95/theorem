@@ -126,7 +126,32 @@ different subsets as though they were paired observations.
 
 ## Current status
 
-**Design specified; first cell-local matched kernel implemented.**
+**The 16-way factorial audit is now implemented.**
+
+`audits/rgs_q6_cubical_cartan_2_2_factorial_ablation.py` evaluates all
+(2^4=16) combinations on the same 24 representative links, six generators
+per link, and ten incident 4-cells per link (2,304 paired comparisons).
+The four factors are implemented as follows:
+
+- P: AW lower-I/upper-J placement versus the symmetric mean of AW and
+  reverse upper-I/lower-J placement.
+- A: placement-selected single complementary face versus the average of
+  all four parallel complementary faces.
+- B: Whitney face bivector versus the half-antisymmetrized wedge of
+  cell-averaged coframes.
+- T: frozen base transport versus the full derivative of
+  (P\Omega P^{-1}), including (dP) and (dP^{-1}).
+
+Every contraction uses the same cell orientation, internal epsilon, and
+(1/\eta_d) factor as the action. The dedicated workflow now emits the
+16 configuration summaries and runs the new regression tests.
+
+The matched corner (AW, four-face, cell bivector, full transport) is checked
+against the action's curvature-sector derivative. This remains an assembly
+identity check because the target derivative primitives are reused; it is
+not an independent discrete Stokes theorem.
+
+**Numerical factorial conclusions are pending the new CI run.**
 `audits/rgs_q6_cubical_cartan_2_2_matched_kernel.py` assembles the six
 ordered coframe-pair/curvature-pair contributions for one cell, preserving
 the action's epsilon, orientation, and `1/eta_d` conventions. A dedicated
