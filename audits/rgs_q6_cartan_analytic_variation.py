@@ -176,6 +176,67 @@ def action_directional_derivative(links=q.LINKS, edge_values=q.EDGE_COFRAMES,
     return total
 
 
+
+def action_directional_derivative_split(
+        links=q.LINKS, edge_values=q.EDGE_COFRAMES,
+        varied_link=None, X=None, varied_coframe=None, cells=None):
+    """Split the exact derivative into coframe-sector and curvature-sector terms.
+
+    The coframe sector differentiates the transported cell coframes e_p.
+    The curvature sector differentiates the averaged based face logarithms F_kl.
+    For a link variation these include, respectively, derivatives of the
+    cell-base transports in cell_coframe_and_derivative(), and derivatives
+    of both face holonomies/logarithms and their base transports in
+    cell_face_curvature_and_derivative().
+
+    Returns a dictionary whose three entries satisfy total = coframe + curvature
+    up to floating-point summation error. This is the exact forward derivative
+    of the implemented 80-term logarithm polynomial.
+    """
+    coframe_part = 0.0
+    curvature_part = 0.0
+    selected = q.q6_four_cells() if cells is None else cells
+    for free, base in selected:
+        e, de = cell_coframe_and_derivative(
+            free, base, links, edge_values, varied_link, X, varied_coframe)
+        for p in range(4):
+            for r in range(p + 1, 4):
+                i, j = free[p], free[r]
+                k, l = [z for z in free if z not in (i, j)]
+                F, dF = cell_face_curvature_and_derivative(
+                    free, base, k, l, links, varied_link, X)
+                cell_sign = q.epsilon((p, r, free.index(k), free.index(l)))
+                for a, b, c, d in itertools.permutations(range(4)):
+                    prefactor = cell_sign * q.epsilon((a, b, c, d)) / q.ETA[d]
+                    coframe_part += prefactor * (
+                        de[p][a] * e[r][b] * F[c][d]
+                        + e[p][a] * de[r][b] * F[c][d])
+                    curvature_part += prefactor * (
+                        e[p][a] * e[r][b] * dF[c][d])
+    return {
+        "coframe_sector": coframe_part,
+        "curvature_sector": curvature_part,
+        "total": coframe_part + curvature_part,
+    }
+
+
+def link_covector_split(links=q.LINKS, edge_values=q.EDGE_COFRAMES,
+                        cells=None):
+    """Return the full 192x6 left-trivialized link covector, split by sector.
+
+    Each component is an exact directional derivative in the fixed real
+    six-generator basis of sl(2,C), for the implemented truncated-log action.
+    """
+    basis = q.lorentz_sl2_basis()
+    result = {}
+    for edge in q.q6_edges():
+        key = edge[:2]
+        for n, X in enumerate(basis):
+            result[(key, n)] = action_directional_derivative_split(
+                links, edge_values, varied_link=key, X=X, cells=cells)
+    return result
+
+
 def full_coframe_gradient(links=q.LINKS, edge_values=q.EDGE_COFRAMES):
     """All 192x4 exact coordinate derivatives (no step-size parameter)."""
     result = {}
