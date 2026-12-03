@@ -77,10 +77,8 @@ def cell_coframe_and_derivative(free, base, links, edge_values,
             a, b, _ = q.edge_key(start, end)
             E = edge_values[(a, b)]
             dE = ZERO
-            if varied_coframe is not None and varied_coframe[:2] == (a, b):
-                dE = q.hermitian_vector(tuple(
-                    1.0 if n == varied_coframe[2] else 0.0
-                    for n in range(4)))
+            if varied_coframe is not None and varied_coframe[0] == (a, b):
+                dE = varied_coframe[1]
             # The cell's positively oriented directional edge is canonical.
             transported = q.spin_action(P, E)
             dtransported = spin_action_derivative(P, dP, E, dE)
@@ -192,9 +190,10 @@ def full_coframe_gradient(links=q.LINKS, edge_values=q.EDGE_COFRAMES):
     result = {}
     for key in edge_values:
         for component in range(4):
+            direction = q.hermitian_vector(tuple(
+                1.0 if n == component else 0.0 for n in range(4)))
             result[(key, component)] = action_directional_derivative(
-                links, edge_values,
-                varied_coframe=(key[0], key[1], component))
+                links, edge_values, varied_coframe=(key, direction))
     return result
 
 
@@ -228,6 +227,30 @@ def gauge_covariance_residual(links=q.LINKS, edge_values=q.EDGE_COFRAMES,
     rhs = action_directional_derivative(
         transformed_links, transformed_edges, varied_link=key, X=Xprime)
     return abs(lhs - rhs), lhs, rhs
+
+
+def infinitesimal_gauge_orbit_derivative(vertex, generator_index=0,
+                                         links=q.LINKS,
+                                         edge_values=q.EDGE_COFRAMES):
+    """Noether contraction for one vertex gauge generator."""
+    eps = q.lorentz_sl2_basis()[generator_index]
+    total = 0.0
+    for key, U in links.items():
+        a, b = key
+        if vertex not in (a, b):
+            continue
+        if vertex == a:
+            X = eps
+            E = edge_values[key]
+            dE = add(mul(eps, E), mul(E, q.dagger(eps)))
+            coframe_direction = (key, dE)
+        else:
+            X = scale(-1, mul(mul(U, eps), q.inv(U)))
+            coframe_direction = None
+        total += action_directional_derivative(
+            links, edge_values, varied_link=key, X=X,
+            varied_coframe=coframe_direction)
+    return total
 
 
 if __name__ == "__main__":
