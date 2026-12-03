@@ -1,4 +1,4 @@
-""""Alexander-Whitney-type cubical 2+2 pairing on Q6 four-cells."""
+"""Alexander-Whitney-type cubical 2+2 pairing on Q6 four-cells."""
 from __future__ import annotations
 import itertools
 from audits import rgs_q6_link_cartan_feec as q
