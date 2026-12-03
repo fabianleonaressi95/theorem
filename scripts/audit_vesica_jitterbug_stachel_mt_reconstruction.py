@@ -50,6 +50,34 @@ def _point_key(p):
     return tuple(np.round(np.asarray(p, dtype=float), 11))
 
 
+def landmark_vertex_sets() -> dict:
+    """Return unique geometric vertex counts at Stachel's three landmarks."""
+    vertices = tetrahedron()
+    faces = oriented_faces(vertices)
+    result = {}
+    for label, lam in (("tetrahedron", 0.0), ("truncated_tetrahedron", 1.0 / 3.0),
+                       ("octahedron", 0.5)):
+        side_factor = float(np.sqrt(3.0 * lam * lam - 3.0 * lam + 1.0))
+        scale = 1.0 / side_factor
+        points = []
+        for face in faces:
+            for fraction in (lam, 1.0 - lam):
+                tri = np.array([
+                    (1.0 - fraction) * vertices[face[k]]
+                    + fraction * vertices[face[(k + 1) % 3]]
+                    for k in range(3)
+                ]) * scale
+                points.extend(tri)
+        unique = {_point_key(p) for p in points}
+        result[label] = {
+            "unique_vertex_count": len(unique),
+            "panel_vertex_incidence_count": len(points),
+            "multiplicity_set": sorted({sum(_point_key(p) == key for p in points)
+                                        for key in unique}),
+        }
+    return result
+
+
 def reconstruct(lam: float) -> dict:
     """Reconstruct 8 panels, 12 shared vertices and 24 ideal hinge-axis lines."""
     if not (0.0 < lam < 0.5):
