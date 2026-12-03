@@ -18,8 +18,13 @@ class Q6CubicalCartan4DPairingTests(unittest.TestCase):
         self.assertTrue(boundary)
         self.assertTrue(all(value.is_integer() for value in boundary.values()))
 
+    def test_pairing_uses_all_160_primal_three_cells(self):
+        C = {cell: antisym(n+1) for n, cell in enumerate(c.q6_three_cells())}
+        self.assertEqual(len(C), 160)
+        self.assertNotEqual(p.pairing_3_1(C, {q.q6_edges()[0][:2]: q.lorentz_sl2_basis()[0]}), 0.0)
+
     def test_pairing_is_linear_in_link_variation(self):
-        C = {face: antisym(n+1) for n, face in enumerate(c.q6_face_indices())}
+        C = {cell: antisym(n+1) for n, cell in enumerate(c.q6_three_cells())}
         edges = q.q6_edges()[:3]
         Xs = q.lorentz_sl2_basis()
         variations = {edge[:2]: q.madd(q.mscale(0.3, Xs[0]),
@@ -30,7 +35,7 @@ class Q6CubicalCartan4DPairingTests(unittest.TestCase):
         self.assertAlmostEqual(lhs, rhs, places=10)
 
     def test_induced_edge_covector_reconstructs_pairing(self):
-        C = {face: antisym(n+2) for n, face in enumerate(c.q6_face_indices())}
+        C = {cell: antisym(n+2) for n, cell in enumerate(c.q6_three_cells())}
         covector = p.link_covector_from_3cochain(C)
         basis = q.lorentz_sl2_basis()
         coeffs = (0.11, -0.07, 0.05, 0.03, -0.02, 0.09)
