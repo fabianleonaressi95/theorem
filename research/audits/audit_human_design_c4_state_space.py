@@ -18,6 +18,10 @@ import csv
 import runpy
 from pathlib import Path
 
+from sympy import Matrix
+from sympy.polys.matrices import DomainMatrix
+from sympy.polys.domains import QQ
+
 P = 101
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "research" / "data" / "HUMAN_DESIGN_GATE_SIGN_INCIDENCE_EIGHTHS_DEG.csv"
@@ -27,6 +31,26 @@ SOURCE_AUDIT = Path(__file__).with_name("audit_human_design_ravemandala_q6.py")
 def matmul_mod(a: list[list[int]], b: list[list[int]], p: int) -> list[list[int]]:
     bt = list(zip(*b))
     return [[sum(x * y for x, y in zip(row, col)) % p for col in bt] for row in a]
+
+
+def matmul_int(a: list[list[int]], b: list[list[int]]) -> list[list[int]]:
+    bt = list(zip(*b))
+    return [[sum(x * y for x, y in zip(row, col)) for col in bt] for row in a]
+
+
+def exact_rank_over_q(rows: list[list[int]]) -> int:
+    """Exact rational rank, using the pinned SymPy audit dependency."""
+    return DomainMatrix.from_Matrix(Matrix(rows)).convert_to(QQ).rank()
+
+
+def exact_observability_rank(m: list[list[int]], h: list[list[int]], blocks: int) -> int:
+    """Exact rank over Q of the stacked rows M, MH, ..., MH^(blocks-1)."""
+    current = [row[:] for row in m]
+    stacked: list[list[int]] = []
+    for _ in range(blocks):
+        stacked.extend(current)
+        current = matmul_int(current, h)
+    return exact_rank_over_q(stacked)
 
 
 def modular_observability_profile(m: list[list[int]], h: list[list[int]], p: int) -> list[int]:
@@ -127,8 +151,12 @@ def main() -> None:
     profile = modular_observability_profile(m, h, P)
     assert profile == [12, 24, 36, 48, 60, 64], profile
 
-    # A two-valued positive orbit-rate witness: nine rates are 2, seven are 1.
-    binary_rates = [1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 1, 2, 1, 2]
+    # A two-valued positive orbit-rate witness: eight rates are 2, eight are 1.
+    # Verified: cumulative profile reaches 64. The previously listed
+    # (1,2,2,1,2,2,1,2,1,2,2,1,1,2,1,2) pattern only reaches rank 63 mod 101
+    # and is NOT a certificate; do not reuse it.
+    binary_rates = [1, 2, 2, 2, 1, 2, 2, 1, 2, 1, 1, 1, 1, 2, 2, 1]
+    assert binary_rates.count(1) == 8 and binary_rates.count(2) == 8
     d_binary = [
         [4050 * binary_rates[i % 16] if i == j else 0 for j in range(64)]
         for i in range(64)
@@ -140,7 +168,25 @@ def main() -> None:
     binary_profile = modular_observability_profile(m, h_binary, P)
     assert binary_profile == [12, 24, 36, 48, 60, 64], binary_profile
 
-    # Uniform D is only a scalar shift; it does not yield full observability.
+    # Unaugmented baseline D=0: the GF(101) profile stabilizes at rank 34.
+    # This proves rational rank >= 34, but not the matching rational upper bound.
+    # but a modular rank alone does not establish the matching rational upper bound.
+    h_zero = [
+        [2 * k[i][j] + l_scaled[i][j] for j in range(64)]
+        for i in range(64)
+    ]
+    zero_profile = modular_observability_profile(m, h_zero, P)
+    assert zero_profile[:4] == [12, 23, 30, 34]
+    assert set(zero_profile[4:]) == {34}
+
+    # Exact QQ certificate: adding M*H^4 does not increase the rank beyond 34.
+    # The span of M,...,M*H^3 is therefore H-invariant, so no later power adds rank.
+    baseline_rank_through_h3 = exact_observability_rank(m, h_zero, blocks=4)
+    baseline_rank_through_h4 = exact_observability_rank(m, h_zero, blocks=5)
+    assert baseline_rank_through_h3 == 34, baseline_rank_through_h3
+    assert baseline_rank_through_h4 == 34, baseline_rank_through_h4
+
+    # Uniform D is only a scalar shift of H; it gives the same rank profile.
     d_uniform = [
         [4050 if i == j else 0 for j in range(64)]
         for i in range(64)
@@ -150,7 +196,7 @@ def main() -> None:
         for i in range(64)
     ]
     uniform_profile = modular_observability_profile(m, h_uniform, P)
-    assert uniform_profile == [12, 24, 33, 37, 37, 37], uniform_profile
+    assert uniform_profile == zero_profile, (uniform_profile, zero_profile)
 
     print({
         "state_dimension": 64,
@@ -161,6 +207,11 @@ def main() -> None:
         "binary_two_value_rates": binary_rates,
         "binary_observability_rank_profile_GF101": binary_profile,
         "uniform_rate_observability_rank_profile_GF101": uniform_profile,
+        "unaugmented_D0_rank_profile_GF101": zero_profile,
+        "uniform_equals_D0_profile_GF101": uniform_profile == zero_profile,
+        "baseline_rational_observability_rank": baseline_rank_through_h4,
+        "baseline_unobservable_dimension": 64 - baseline_rank_through_h4,
+        "baseline_krylov_closure_certified": baseline_rank_through_h3 == baseline_rank_through_h4,
         "modulus": P,
         "observability_rank_profile_GF101": profile,
         "rational_observability_rank": 64,
