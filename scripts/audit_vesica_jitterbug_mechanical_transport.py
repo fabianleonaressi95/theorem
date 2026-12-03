@@ -181,6 +181,7 @@ def audit() -> dict:
                 x["max_transverse_relative_angular_velocity"] for x in reports),
             "max_abs_dap_axis_cosine_minus_one_third": max(x["max_abs_dap_axis_cosine_minus_one_third"] for x in reports),
         },
+        "max_abs_dap_axis_cosine_minus_one_third": max(x["max_abs_dap_axis_cosine_minus_one_third"] for x in reports),
         "samples": reports,
         "epistemic_status": (
             "NUMERICALLY_RECONSTRUCTED_DAP_ALPHA_GEOMETRY_AND_KINEMATIC_TANGENT; "
