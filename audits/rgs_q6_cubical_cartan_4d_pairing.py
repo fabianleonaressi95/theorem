@@ -57,8 +57,8 @@ def pairing_3_1(three_cochain, edge_variations, links=q.LINKS, cells=None):
     for free, base in selected:
         for ordering in itertools.permutations(free):
             triple, last = ordering[:3], ordering[3]
-            face_key = (base, tuple(sorted(triple)))
-            if face_key not in three_cochain:
+            three_cell_key = (base, tuple(sorted(triple)))
+            if three_cell_key not in three_cochain:
                 continue
             edge_start = base | sum(1 << axis for axis in triple)
             edge_end = edge_start | (1 << last)
@@ -70,7 +70,7 @@ def pairing_3_1(three_cochain, edge_variations, links=q.LINKS, cells=None):
             X_at_base = q.mm(q.mm(P, X), q.inv(P))
             Omega = q.lorentz_generator_from_sl2(X_at_base)
             total += (permutation_sign(ordering) / 24.0) * (
-                invariant_bivector_lie_pairing(three_cochain[face_key], Omega))
+                invariant_bivector_lie_pairing(three_cochain[three_cell_key], Omega))
     return total
 
 def link_covector_from_3cochain(three_cochain, links=q.LINKS, cells=None):
