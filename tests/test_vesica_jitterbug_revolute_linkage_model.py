@@ -16,11 +16,12 @@ class JitterbugRevoluteLinkageModelTests(unittest.TestCase):
     def test_generic_mobility_count_is_overconstrained(self):
         self.assertEqual(audit()["generic_spatial_mobility_count"], -6)
 
-    def test_missing_axis_geometry_is_not_misreported_as_pass(self):
+    def test_analytical_axes_available_but_physical_validation_open(self):
         geometry = audit()["geometric_axis_audit"]
-        self.assertEqual(geometry["status"], "NOT_RUN")
-        self.assertIn("No measured or CAD-derived", geometry["reason"])
-        self.assertIn("PHYSICAL_AXIS_GEOMETRY_OPEN", audit()["epistemic_status"])
+        self.assertEqual(geometry["status"], "ANALYTICAL_RECONSTRUCTION_AVAILABLE; CAD_METROLOGY_NOT_RUN")
+        self.assertIn("Stachel analytical M_O", geometry["source_derived_geometry"])
+        self.assertIn("Manufacturing tolerances", geometry["physical_validation_open"])
+        self.assertIn("ANALYTICAL_AXIS_RECONSTRUCTION", audit()["epistemic_status"])
 
 if __name__ == "__main__":
     unittest.main()
