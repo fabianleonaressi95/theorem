@@ -338,7 +338,9 @@ def main():
     parser.add_argument("--joint-parameter-search", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    report = (solve_joint_parameter_search(args.starts, args.max_nfev)\n              if args.joint_parameter_search else\n              run_grid(args.grid, args.starts, args.max_nfev))
+    report = (solve_joint_parameter_search(args.starts, args.max_nfev)
+              if args.joint_parameter_search else
+              run_grid(args.grid, args.starts, args.max_nfev))
     rendered = json.dumps(report, indent=2)
     print(rendered)
     if args.output:
