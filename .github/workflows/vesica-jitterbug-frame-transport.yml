@@ -1,6 +1,13 @@
 name: Vesica Jitterbug 3D frame transport audit
 
 on:
+  push:
+    branches:
+      - "vesica-jitterbug-joint-ray-transport-v2-2026-12-03"
+    paths:
+      - "scripts/audit_vesica_jitterbug_joint_transport.py"
+      - "tests/test_vesica_jitterbug_joint_transport.py"
+      - ".github/workflows/vesica-jitterbug-frame-transport.yml"
   pull_request:
     paths:
       - "audits/jitterbug_panel_frames.py"
