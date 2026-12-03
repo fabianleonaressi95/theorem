@@ -1,7 +1,7 @@
 # Analytic Q6 Cartan variation: implementation and theorem boundary
 
 **Date:** 3 December 2026  
-**Status:** implementation submitted for CI; no successful test result is claimed until the associated GitHub Actions run completes.
+**Status:** CI PASS on commit `f3efa1f30273df8ad825d42cd77e11ee3b329e16` (workflow run #18). Four focused analytic-variation tests pass, together with the existing Q6 scalar/rank-two checks. The tests cover one representative coordinate 4-cell, not the exhaustive 60-cell gradient arrays.
 
 ## 1. What changed
 
