@@ -232,7 +232,7 @@ def run_grid(grid=3, starts=6, max_nfev=300):
     }
 
 
-def solve_joint_parameter_search(starts=32, max_nfev=1200, seed=20261204):
+def solve_joint_parameter_search(starts=32, max_nfev=1200, seed=20261204, avoid_collapses=True):
     """Search jointly over the two Case-3 flex parameters and 44 panel variables.
 
     This avoids restricting the nonlinear metric solve to a finite parameter
@@ -241,8 +241,8 @@ def solve_joint_parameter_search(starts=32, max_nfev=1200, seed=20261204):
     translation-gauge Jacobian blocks are analytic.
     """
     plane_weight = 20.0
-    repulsion_distance = 0.05  # search heuristic only; not an acceptance threshold
-    repulsion_weight = 1.0
+    repulsion_distance = 0.05 if avoid_collapses else 0.0  # heuristic only
+    repulsion_weight = 1.0 if avoid_collapses else 0.0
     repulsion_pairs = np.asarray(list(itertools.combinations(range(12), 2)), dtype=int)
     candidates = []
     attempts = []
@@ -358,9 +358,12 @@ def main():
     parser.add_argument("--starts", type=int, default=6)
     parser.add_argument("--max-nfev", type=int, default=300)
     parser.add_argument("--joint-parameter-search", action="store_true")
+    parser.add_argument("--allow-degenerate", action="store_true",
+                        help="disable the joint-separation search barrier to expose degenerate exact roots")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    report = (solve_joint_parameter_search(args.starts, args.max_nfev)
+    report = (solve_joint_parameter_search(args.starts, args.max_nfev,
+                                            avoid_collapses=not args.allow_degenerate)
               if args.joint_parameter_search else
               run_grid(args.grid, args.starts, args.max_nfev))
     rendered = json.dumps(report, indent=2)
