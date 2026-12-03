@@ -89,6 +89,26 @@ Thus:
 
 A 12-fold permutation action on Gate labels would require a separately defined combinatorial rule. It must not be called the geometric zodiac rotation.
 
+## 4. Exact 12-by-64 incidence matrix and the surviving C4 symmetry
+
+Define the overlap matrix (M\in\mathbb Q^{12\times64}) by
+[
+M_{s,i}=\operatorname{length}(S_s\cap I_i).
+]
+Rows are the 12 zodiac signs in Aries-to-Pisces order. Columns are the 64 Gates in the Rave Mandala order listed above. The machine-readable matrix is stored in
+`research/data/HUMAN_DESIGN_GATE_SIGN_INCIDENCE_EIGHTHS_DEG.csv`.
+Its entries are integers in units of (1/8) degree, so the exact angle is (M_{s,i}/8) degrees. Every row sums to 240 units (30 degrees), every column to 45 units (5.625 degrees), and all entries are nonnegative integers.
+
+There is an exact rotational symmetry that survives in the *joint incidence matrix*. A 90-degree rotation is three zodiac sectors and exactly sixteen Gate intervals:
+[
+M_{(s+3)\bmod12,,(i+16)\bmod64}=M_{s,i}.
+]
+Thus the coupled sign/Gate incidence structure has a (C_4) action. The first nonzero zodiac rotation preserving the Gate partition is 90 degrees; 30 and 60 degrees do not preserve it. This is stronger than merely noting that both partitions live on a circle: it is an exact equivariance statement with a specified action on rows and columns.
+
+However, this (C_4) action does **not** extend to an automorphism of the Q6 graph under the King Wen binary encoding specified below. Under the induced Gate permutation (G_i\mapsto G_{i+16}\), only 128 of the 192 Q6 edges map to Q6 edges; the other 64 map to pairs at Hamming distance 5. The C4 symmetry belongs to the angular incidence data, not to Q6 adjacency.
+
+This distinction is central: the Human Design wheel supplies a cyclic/geometric action, while Q6 supplies a Hamming graph. They share the 64-element label set, but the angular symmetry is not a cubical symmetry.
+
 ## 4. The independent arithmetic twelve in The Unifier and Aquarius
 
 The Unifier's Theorem T14 states
