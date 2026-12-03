@@ -69,9 +69,9 @@ The full Q6 automorphism group is the hyperoctahedral group
 \[
 \operatorname{Aut}(Q_6)\cong (\mathbb Z_2)^6\rtimes S_6,
 \]
-which is not \(W(D_5)\). A candidate route is to select a rank-five invariant subspace/slice and show that the induced action contains (or equals) the D5 even signed-permutation group. That restriction and its compatibility with the proposed domain have not been constructed here.
+which is larger than \(W(D_5)\). The earlier coordinate-stabilizer observation alone did not produce the even signed-permutation subgroup. **Section 8 now closes this representation gap:** the five explicit simple reflections act on the first five coordinates, fix the sixth, satisfy the D5 Coxeter relations, generate exactly 1920 matrices, and preserve all Q6 vertices and edges.
 
-In particular, the facts \(|V(Q_6)|=64\), \(|E(Q_6)|=192\), and degree six do not by themselves imply a D5 Weyl quotient or the factor 1920.
+This is an exact graph-action result. It does not by itself establish a quotient of the Wyler Lie ball or its volume normalization. In particular, the facts \(|V(Q_6)|=64\), \(|E(Q_6)|=192\), and degree six do not by themselves imply the Wyler volume formula.
 
 ## 4. Falsifiable acceptance tests for an RGS--Q6 derivation
 
@@ -81,7 +81,8 @@ A future implementation or proof must supply all of the following:
 - Explicit generator matrices for five simple reflections of \(D_5\), satisfying \(s_i^2=I\) and the Coxeter relations:
   - \((s_i s_j)^3=I\) for adjacent nodes of the D5 Dynkin diagram;
   - \((s_i s_j)^2=I\) for non-adjacent nodes.
-- A proof or exact computation that the generated group has 1920 elements and acts on the proposed domain.
+- [x] A proof or exact computation that the generated group has 1920 elements and acts on Q6 (Section 8).
+- [ ] An action on the specific complex domain and its invariant measure; the Q6 graph action alone is insufficient.
 - An invariant volume form and a domain decomposition into 1920 equal-measure chambers (or an explicit orbit-stabilizer correction).
 - A derivation of the \(2^4\) and \(5!\) factors separately from the even sign subgroup and coordinate permutations.
 - A normalization fixed without reference to the measured \(\alpha_{\rm fs}\).
@@ -117,7 +118,8 @@ This numerical discrepancy is descriptive only; it is not used to fit any geomet
 | \(\operatorname{Vol}(B^5_{\mathbb C})=\pi^5/5!\) for standard Lebesgue measure | **PROVED** |
 | The quoted Wyler volume contains \(2^4 5!\) | **DOCUMENTED FORMULA** |
 | The \(2^4 5!\) in Wyler's volume is caused by a D5 Weyl quotient | **HYPOTHESIS** |
-| The required D5 action is induced by RGS--Q6 | **OPEN** |
+| A faithful W(D5) action is realized inside Aut(Q6) | **EXACT_CERTIFICATE** |
+| The W(D5) action identifies the Wyler Lie ball as a quotient with the quoted volume | **OPEN** |
 | The normalized volume yields the physical \(\alpha_{\rm fs}\) | **OPEN** |
 | A derivation of the running coupling follows | **OPEN** |
 
@@ -129,7 +131,7 @@ This numerical discrepancy is descriptive only; it is not used to fit any geomet
 
 ## Next mathematical step
 
-Construct the D5 simple-reflection representation on an explicitly defined rank-five subspace of the Q6 data, then test whether the proposed D5 domain and its measure are invariant. Until that is done, the D5/Wyler denominator is a strong structural coincidence worth testing, not a derivation.
+The exact D5 simple-reflection representation on Q6 is now constructed in Section 8. The next step is no longer to find the group action: it is to identify the relevant complex Lie-ball domain, prove invariance of the precise volume measure used in Wyler's construction, and establish whether the quotient/fundamental-domain factor is actually 1920. Until those steps are completed, the D5/Wyler denominator remains a structural candidate, not a derivation.
 
 
 ## 8. Explicit D5 action on Q6: exact construction
