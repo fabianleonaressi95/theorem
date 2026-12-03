@@ -43,7 +43,7 @@ def reconstruct(t: float) -> dict:
         raw[signs] = np.array([
             _edge_point(0, sx, 1, sy, t),
             _edge_point(1, sy, 2, sz, t),
-            _edge_point(2, sz, 0, sx, t),
+            _edge_point(0, sx, 2, sz, t),
         ])
     side = float(np.sqrt(3.0*t*t - 3.0*t + 1.0))
     triangles = {k: v / side for k, v in raw.items()}
