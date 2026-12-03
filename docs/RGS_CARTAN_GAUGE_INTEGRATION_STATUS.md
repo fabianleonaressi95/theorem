@@ -16,3 +16,8 @@ The intended GitHub Actions workflow is `.github/workflows/rgs-two-sheet-exact-c
 ## First-order discrete Cartan action
 
 A constant-field Palatini/Cartan functional on the 60 four-dimensional subcubes of Q6 has been added, with independent coframe and Lorentz-connection variables and a two-sheet exchange-even locking ansatz. The implementation and its numerical directional-variation audit are documented in [RGS_DISCRETE_CARTAN_ACTION_VARIATION.md](RGS_DISCRETE_CARTAN_ACTION_VARIATION.md), with executable checks in `audits/rgs_discrete_cartan_action.py`. This is a finite truncation: derivative curvature, exact lattice Euler–Lagrange equations, matter spin current and continuum convergence remain open.
+
+
+## Q6 link-based Cartan and cubical FEEC foundation
+
+Added `audits/rgs_q6_link_cartan_feec.py` and `docs/RGS_Q6_LINK_CARTAN_FEEC_PROGRAM.md`. The new audit constructs distinct SL(2,C) variables on the 192 oriented Q6 edges, computes based holonomies on all 240 square faces, checks the face-log conjugation law and transported coframe-closure covariance, and verifies Q4 tensor-product shape gradients plus the cubical (d_h^1d_h^0=0) identity. This is the kinematic foundation only: a link-based Palatini functional, its complete independent gradients, and emergence of discrete Cartan equations remain OPEN. The earlier constant-field commutator action is retained as a prototype and is not to be mistaken for the link-based variational model.
