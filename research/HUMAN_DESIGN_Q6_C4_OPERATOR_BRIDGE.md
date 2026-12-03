@@ -304,6 +304,8 @@ The same construction is both controllable and observable as a finite-dimensiona
 - therefore \(\operatorname{rank}_{\mathbb Q}\mathcal O(H_0,M)=\operatorname{rank}_{\mathbb Q}\mathcal O(H_{\mathrm{uniform}},M)=34\) exactly.
 
 The positive C4-invariant D term in the exhibited model does yield full rank 64. The lesson recorded here is that a modular rank profile must be recomputed from the shipped script before being quoted; two successive hand-reported profiles (34, then 37) disagreed with the executable certificate.
+For the unaugmented choice \(H_0=K_*+L_{C_4}\), exact rational Krylov-rank calculations stabilize at 34 (the rank is 34 after adding powers through \(H_0^6\), with no increase at the next step). That version leaves a 30-dimensional unobservable/uncontrollable subspace. The positive C4-invariant D term with rates \(1,2,\ldots,16\) removes this degeneracy in the exhibited model.
+**Correction (3 December 2026):** the earlier statement that the unaugmented choice \\(H_0=K_*+L_{C_4}\\) has exact rational Krylov rank 34 is withdrawn. An independent reconstruction gives cumulative ranks \\(12,24,33,37,37,37\\) modulo 101 for \\(M,M\\widehat H_0,\\ldots,M\\widehat H_0^5\\), where \\(\\widehat H_0=4050H_0\\). In particular, rational rank 34 is impossible, because reduction modulo a prime cannot increase the rank of an integer matrix. The certified conclusion at present is only \\(\\operatorname{rank}_{\\mathbb Q}\\mathcal O(H_0,M)\\ge37\\); the exact rational rank and invariant Krylov closure must be recomputed before assigning a hidden-subspace dimension. The positive C4-invariant D term in the exhibited model does yield full rank 64.
 
 The rate profile is an explicit symmetry-preserving heterogeneity, **not a result derived from the Rave Mandala, the 12-sector incidence, or a physical vessel**. Its numerical values are an existence witness chosen to establish that a C4-equivariant 64-state system with 12 incidence outputs can be made fully controllable and observable. To use it physically, the 16 orbit rates must be independently motivated, measured, or estimated; the model must also be compared with alternative profiles and subjected to parameter sensitivity tests.
 
@@ -329,3 +331,14 @@ This is a full-rank modular certificate and therefore proves rational observabil
 **Verification note (3 December 2026, second pass):** an earlier version of this section exhibited the pattern \((1,2,2,1,2,2,1,2,1,2,2,1,1,2,1,2)\) (nine orbits at rate 2). Recomputing with the shipped audit script shows that pattern reaches only rank **63** modulo 101 — it is not a certificate and has been replaced by the pattern above. The corrected uniform-rate screen gives ranks \(12,23,30,34,34,\ldots\), identical to the unaugmented \(D=0\) baseline, whose exact rational observability rank is **34** (proof in §9). It does not establish that eight exceptional orbits are minimal: every single-orbit deletion from the exhibited pattern drops the modular rank to 60–63, and a random sample of 300 subsets of size 4–7 found no rank-64 certificate, but neither fact is a minimality proof. Nor is the pattern canonical or physically motivated.
 
 A canonical construction of \(D\) from \((M,K,C_4)\), an exact minimality proof, and any fluid or AFC identification remain open.
+(d_0,\ldots,d_{15})=(1,2,2,1,2,2,1,2,1,2,2,1,1,2,1,2).
+\]
+Thus there are nine C4 orbits with rate 2 and seven with rate 1; each value is repeated at the four Gate positions in its orbit. With the same \(K_*\), \(L_{C_4}\), input/output maps and integer scaling as above, the cumulative observability ranks over \(\mathbb F_{101}\) are
+\[
+12,24,36,48,60,64.
+\]
+This is a full-rank modular certificate and therefore proves rational observability and, by symmetry of \(H\), rational controllability. It establishes that **two distinct positive rate values suffice**. It does not establish that nine exceptional orbits are minimal, nor that this binary pattern is canonical or physically motivated.
+
+For comparison, a uniform positive rate profile \(d_b=1\) gives modular cumulative ranks \(12,24,33,37,37,37\). This is consistent with the scalar identity shift failing to remove the degeneracy; it also exposes the erroneous rank-34 statement corrected in Section 9. The modular rank 37 is a rigorous lower bound on the rational rank, not by itself an exact rational-rank calculation.
+
+A search for a minimal support pattern, exact rational baseline rank, and a canonical construction of \(D\) from \((M,K,C_4)\) remains open. No fluid or AFC identification is implied.

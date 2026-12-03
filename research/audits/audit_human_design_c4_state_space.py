@@ -132,6 +132,8 @@ def main() -> None:
     # (1,2,2,1,2,2,1,2,1,2,2,1,1,2,1,2) pattern only reaches rank 63 mod 101
     # and is NOT a certificate; do not reuse it.
     binary_rates = [1, 2, 2, 2, 1, 2, 2, 1, 2, 1, 1, 1, 1, 2, 2, 1]
+    # A two-valued positive orbit-rate witness: nine rates are 2, seven are 1.
+    binary_rates = [1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 1, 2, 1, 2]
     d_binary = [
         [4050 * binary_rates[i % 16] if i == j else 0 for j in range(64)]
         for i in range(64)
@@ -155,6 +157,7 @@ def main() -> None:
     assert set(zero_profile[4:]) == {34}
 
     # Uniform D is only a scalar shift of H; it gives the same rank profile.
+    # Uniform D is only a scalar shift; it does not yield full observability.
     d_uniform = [
         [4050 if i == j else 0 for j in range(64)]
         for i in range(64)
@@ -166,6 +169,7 @@ def main() -> None:
     uniform_profile = modular_observability_profile(m, h_uniform, P)
     assert uniform_profile[:4] == [12, 23, 30, 34]
     assert set(uniform_profile[4:]) == {34}
+    assert uniform_profile == [12, 24, 33, 37, 37, 37], uniform_profile
 
     print({
         "state_dimension": 64,

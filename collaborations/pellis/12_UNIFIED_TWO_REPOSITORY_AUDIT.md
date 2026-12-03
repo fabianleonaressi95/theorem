@@ -29,6 +29,36 @@ Both repositories were fully accessible. No part of this audit is simulated or i
 
 **Non-goals.** This audit does not modify code, data or the theorem register; it does not merge the repositories; it does not promote numerical audits to theorems; it does not derive any physical interpretation (wormhole, gravity, PSU as a physical object, fine-structure constant) that is not already derived in the sources.
 
+### 1.1 Post-audit update — `theorem` `main` advanced to `f90cde93`
+
+This audit was written against `5dda5d2a`; the dossier PR (#707) has since been merged and `main` has advanced through several further merges. Sections 2–12 below describe the state **at `5dda5d2a`** and remain the primary record; this subsection records what changed afterwards so readers can reconcile the two.
+
+New `main` HEAD: `f90cde93` ("Unified two-repository audit dossier … (#707)"). Merged PRs materially affecting this audit's subject matter:
+
+| PR | Content | Effect on this audit |
+|---|---|---|
+| #691 | `audits/rgs_q6_cartan_analytic_variation.py` — exact forward-mode analytic variation of the link Palatini action (`U_e(t)=e^{tX}U_e` convention), gauge covariance + vertex Noether check on one representative 4-cell; `audits/rgs_q6_cubical_cartan_3cochain.py` + `audits/rgs_q6_cubical_cartan_adjoint.py` — cubical Whitney product `E∧_hE`, covariant 3-cochain `D_A(E∧_hE)`, weighted adjoint `D_A*:C³→C²`; docs `RGS_Q6_ANALYTIC_CARTAN_VARIATION_IMPLEMENTATION.md`, `RGS_Q6_CUBICAL_WHITNEY_CARTAN_3COCHAIN.md`, `RGS_Q6_CUBICAL_CARTAN_ADJOINT.md`, `RGS_Q6_LINK_EL_VS_FACE_TORSION_TYPE_AUDIT.md` | Resolves gaps §6.4(1)–(2) **partially**; redefines gap (3) — see §6.4 update below |
+| #693 | `audits/rgs_q6_cubical_cartan_4d_pairing.py` — cubical 3+1 pairing `C³⊗C¹→C⁴` inducing a link covector `K_e^{pair}`; antisymmetry fix projecting `D_A*` onto `Λ²` | New candidate object; equality `K_e^{pair} =? K_e^{Palatini}` is **OPEN** |
+| #695 | `audits/rgs_q6_cubical_cartan_2_2_pairing.py` — Alexander–Whitney-type 2+2 pairing `B=E∧_hE` with face curvature variations `δF` | Second pairing convention; relation to #693's 3+1 pairing not yet compared |
+| #696 | `audits/dh_q6_central_phase_operator.py` — Davenport–Heilbronn order-4 phase lifted to Q6 cubical cochains via the 90-element `(4,1,1)` conjugacy class of `S₆` | New arithmetic-to-geometry candidate; selection of the class not derived from a variational principle |
+| #698 | `audits/dh_q6_kappa7_bigraded_action.py` (+ `joint_intertwiner`, `q6_hodge_action`) — two-sheet bigraded action `H = I₂⊗(A+I+B²) + τ_x⊗B`, `B=diag(σ^j M_{κ7} σ^{-j})` on the induced `C₆` orbit; **exact** positivity certificate `H_± = A+(B±½I)²+¾I ≥ 19/20 I`; Q6 Hodge coupling with `D₁D₀=0` chain maps | Exact finite results (PROVED as finite certificates); **not** a derivation of α, of a coupling constant, or of a field equation |
+| #692/#694 | `audits/pellis_constant_audits.py` — dependency-free checks of the GSR spectral bound and the Unity Formula `N_cells` vs Avogadro count | Confirms doc 04/14 conclusions: algebraic identities only, conditional on declared spectra |
+
+**Re-run evidence on `f90cde93` (this machine, same environment as §2):**
+
+- `PYTHONPATH=. python3 -m audits.rgs_q6_cartan_analytic_variation` — directional derivative `0.5206975892022416`; gauge-covariance residual `1.33e-15`. Module's own scope note: derivative of the **80-term Log polynomial**, not yet proved equal to the differential of the untruncated principal logarithm.
+- `PYTHONPATH=. python3 -m audits.rgs_q6_cubical_cartan_3cochain` — 160 oriented 3-cells, 240 face wedge cochains; `max|D_A(E∧_hE)| = 0.04658` — a **nonzero torsion-side residual**, explicitly *not* the link Euler–Lagrange covector.
+- `python3 -m pytest` on the ten new test files (`test_rgs_q6_cartan_analytic_variation`, `test_rgs_q6_cubical_cartan_{3cochain,adjoint,4d_pairing,2_2_pairing}`, `test_dh_q6_{kappa7_bigraded_action,kappa7_q6_hodge_action,kappa7_joint_intertwiner,central_phase_operator}`, `test_pellis_constant_audits`) — **54 passed** in 50.5 s.
+
+**Status changes relative to the tables below** (details in §6.4, §9):
+
+- Row 14 (analytic gradients): **partially resolved** — analytic link/coframe gradients now implemented and gauge-covariant on a representative 4-cell; exhaustive verification over all 60 cells still pending.
+- Row 15 (Noether): **partially resolved** — vertex Noether identity verified on the representative cell only.
+- Row 16 (link EL = torsion): **refined, still OPEN** — `RGS_Q6_LINK_EL_VS_FACE_TORSION_TYPE_AUDIT.md` proves the two current objects live in different degrees (edge covector `K_e[X]` vs face 2-cochain `T_f`); direct identification is *not defined*. The correct Cartan object `D_A(E∧_hE)∈C³` now exists; what remains is the pairing/adjoint computation showing whether `K_e^{pair}` reproduces `K_e^{Palatini}`.
+- New row: κ7 bigraded two-sheet action — exact positivity **PROVED** as a finite certificate; physical/variational derivation **OPEN**.
+
+**Bookkeeping note:** `collaborations/pellis/` now contains *two* files numbered `12` (`12_UNIFIED_TWO_REPOSITORY_AUDIT.md` and `12_CONSOLIDATED_BIBLIOGRAPHY_REVIEW.md`); numbering should be reconciled in a future docs pass.
+
 ---
 
 ## 2. Reproduction environment and execution log
@@ -169,7 +199,10 @@ All three constructions describe the same abstract cubical complex — the 2-ske
 | Edge coframe / tetrad | `hermitian_vector` ↔ `R^{1,3}` in `rgs_q6_link_cartan_feec.py` | `discrete_cartan_geometry.py` edge coframes, `discrete_spin_geometry.py` vertex coframes `e_v`, `unified_discrete_action.py` `coframe (64,4,4)` | **CANDIDATE** — three different coframe data models |
 | Face holonomy `H_f`, curvature `log H_f` | `rgs_q6_link_cartan_feec.py` (`sl2_log_near_identity`), T101/T104 theorems | `holonomies.py`, `discrete_cartan_geometry.py` (metric-compatible version) | **NUMERICALLY VERIFIED** on both sides, different structure groups |
 | Torsion/closure defect `T_f` | `face_torsion` in `rgs_q6_link_cartan_feec.py` | `discrete_cartan_geometry.py` face torsion | **NUMERICALLY VERIFIED** both; equivalence to an Euler–Lagrange residual is **OPEN** |
-| Palatini-type action `S_h[e,U]=Σε e∧e∧F` | `link_palatiniaction` in `rgs_q6_link_cartan_feec.py`, `rgs_discrete_cartan_action.py` | `unified_discrete_action.py` (different Euclidean prototype, **with analytic gradients**) | **NUMERICALLY VERIFIED** prototype; **not the same action**; analytic gradients **OPEN** in theorem, **present** in rgs for its own action |
+| Palatini-type action `S_h[e,U]=Σε e∧e∧F` | `link_palatiniaction` in `rgs_q6_link_cartan_feec.py`, `rgs_discrete_cartan_action.py`; **analytic** variation in `rgs_q6_cartan_analytic_variation.py` (post-audit, PR #691) | `unified_discrete_action.py` (different Euclidean prototype, **with analytic gradients**) | **NUMERICALLY VERIFIED** prototype; **not the same action**; analytic gradients now implemented in theorem for its own action (see §1.1) |
+| Cubical Whitney product `E∧_hE` on faces; Cartan 3-cochain `D_A(E∧_hE)∈C³(Λ²)`; adjoint `D_A*:C³→C²` | `rgs_q6_cubical_cartan_3cochain.py`, `rgs_q6_cubical_cartan_adjoint.py` (PR #691) | — (no counterpart found in rgs) | **NUMERICALLY VERIFIED** construction; identification with link EL covector **OPEN** |
+| Cubical 3+1 pairing `P₄(C,δA)` → link covector `K_e^{pair}`; 2+2 Alexander–Whitney pairing | `rgs_q6_cubical_cartan_4d_pairing.py` (PR #693), `rgs_q6_cubical_cartan_2_2_pairing.py` (PR #695) | — | **NUMERICALLY VERIFIED** conventions; equality `K_e^{pair}=?K_e^{Palatini}` **OPEN** |
+| κ7 bigraded two-sheet action `H=I₂⊗(A+I+B²)+τ_x⊗B`; DH order-4 phase on cochains; Q6 Hodge coupling | `dh_q6_kappa7_bigraded_action.py`, `dh_q6_kappa7_q6_hodge_action.py`, `dh_q6_kappa7_joint_intertwiner.py`, `dh_q6_central_phase_operator.py` (PRs #696/#698) | κ7/Eisenstein audits in `src/` (`kappa7*`), DH phase material in Pellis dossiers | **PROVED** finite certificates (positivity `H_±≥19/20 I`, `C₆`-intertwiner); **CANDIDATE** as geometry/action — no field equation derived |
 | Cubical FEEC / Whitney–Nédélec gradients | `q4_*` functions in `rgs_q6_link_cartan_feec.py` | `q6_barycentric_fem.py`, `barycentric_cell_action.py`, `q6_whitney_hodge.py`, `q6_geometric_hodge.py` | **EXACT formulas + NUMERICALLY VERIFIED** on both sides |
 | Combinatorial/geometric Hodge Laplacians | T137 (real weighted Hodge–Green), `q6_face_cochain_green_kubo` tests | `q6_hodge_laplacian.py`, `q6_geometric_hodge.py`, `q6_whitney_hodge.py` | **NUMERICALLY VERIFIED**; cross-repo spectral comparison **OPEN** |
 | Dirac–Kähler / Hodge–Dirac operator | T114 (full 729-cell cubical DK with SU(2) links) | `rgs_q6_su2_connection.py::dirac_kaehler_operator` (1-skeleton version), `discrete_dirac.py`, `dirac_kahler.py` | **NUMERICALLY VERIFIED**; T114 is the degree-complete version — relation between them should be written down explicitly |
@@ -181,6 +214,11 @@ All three constructions describe the same abstract cubical complex — the 2-ske
 | Refinement / Mosco / continuum limit | T048–T049 programme references; `docs/` monitoring specs | `flat_torus_*`, `mosco_torus.py`, `wilson_refinement.py`, `q6_dyadic_refinement.py`, `rgs_q6_cubical_refinement.py`, `docs/FLAT_TORUS_G6_P1_MOSCO_PROOF.md`, `docs/RGS_MOSCO_CURVED_REFINEMENT_PROGRAM.md` | **PROVED** flat periodic P1 Mosco (rgs, stated hypotheses); **OPEN** curved/Q6/spinorial limit |
 | Pellis functions / GSR operator | `collaborations/pellis/04`, `06` | `docs/PELLIS_{A–D}` | **OPEN** — source operator not fully defined (§6.7) |
 | Duplicated `src/rgs_q6_*` modules | 10 files in `theorem/src/` (8 shared, 2 theorem-only) | 36 files in `rgs-main/src/` | **DRIFT** — 3 of 8 shared files differ (§7.5) |
+| This audit dossier + post-audit update | theorem | `1f6ad112`+`4b7850da` — PR #707 (merged, = `f90cde93`); update PR on `docs/pellis-audit-update-cartan` |
+| Analytic Cartan variation + Whitney 3-cochain + adjoint | theorem | `4a44aa2a` — PR #691 (merged) |
+| Cubical 3+1 / 2+2 pairings | theorem | `b98e10f1`, `c1813fc8` — PRs #693, #695 (merged) |
+| DH phase operator + κ7 bigraded/Hodge/joint-intertwiner actions | theorem | `710d1404`, `ce2a1070` — PRs #696, #698 (merged) |
+| Pellis constant audits (GSR, Unity Formula) | theorem | `087467d5`–`e09fd75e` — PRs #692/#694 (merged) |
 
 ---
 
@@ -218,18 +256,18 @@ is necessary and sufficient for `[L_A,J_R]=0` and yields an exact 128-dim reduci
 
 ### 6.4 B-CARTAN: discrete Cartan/Palatini layer
 
-**What exists (theorem).** `audits/rgs_q6_link_cartan_feec.py` implements: 192 SL(2,ℂ) links, based face holonomies `H_f`, near-identity logarithm `F_f = log H_f`, transported coframe-closure defect `T_f`, a one-point cubical Palatini action `S_h[e,U] = Σ_{60 cells} ∫_C ε_{abcd} e^a∧e^b∧F^{cd}`, and *finite-difference* gradient evaluators `full_coframe_gradient`/`full_link_gradient` (192×4 and 192×6 components). All 15 audit tests pass (row 8). `docs/RGS_Q6_LINK_CARTAN_FEEC_PROGRAM.md` documents the programme; `docs/RGS_Q6_EXACT_LINK_VARIATION_AND_CARTAN_EQUATIONS.md` gives the exact analytic variation formulas (§2: `δH_f H_f⁻¹ = Ad_P X`, `δΩ = dexp⁻¹_Ω(Y)`) and the 8-step test ladder — all still **OPEN**.
+**What exists (theorem).** `audits/rgs_q6_link_cartan_feec.py` implements: 192 SL(2,ℂ) links, based face holonomies `H_f`, near-identity logarithm `F_f = log H_f`, transported coframe-closure defect `T_f`, a one-point cubical Palatini action `S_h[e,U] = Σ_{60 cells} ∫_C ε_{abcd} e^a∧e^b∧F^{cd}`, and *finite-difference* gradient evaluators `full_coframe_gradient`/`full_link_gradient` (192×4 and 192×6 components). All 15 audit tests pass (row 8). **Post-audit (PR #691):** `audits/rgs_q6_cartan_analytic_variation.py` adds exact forward-mode analytic variation of this action. `docs/RGS_Q6_LINK_CARTAN_FEEC_PROGRAM.md` documents the programme; `docs/RGS_Q6_EXACT_LINK_VARIATION_AND_CARTAN_EQUATIONS.md` gives the exact analytic variation formulas (§2: `δH_f H_f⁻¹ = Ad_P X`, `δΩ = dexp⁻¹_Ω(Y)`) — the remaining ladder steps are tracked in §1.1.
 
 **What exists (rgs).** `src/discrete_cartan_geometry.py` implements a *metric-compatible* connection `U_(v←u)` with vertex metrics `G_v` — a different variable set (no independent coframe 1-cochain, no Palatini action). `src/unified_discrete_action.py` + `unified_discrete_gradients.py` implement a coupled coframe/SU(2)/two-PSU-sheet **Euclidean** action **with analytic directional derivatives** verified against finite differences (`test_unified_discrete_gradients.py`, passed in the 1019-suite). `src/discrete_spin_geometry.py` supplies a Spin(4) frame-alignment connection explicitly *not* claimed to be Levi-Civita or TEGR.
 
-**Gaps (all OPEN).**
-1. Analytic (non-finite-difference) gradients of the theorem Palatini action.
-2. Gauge covariance of the *full* gradient arrays; discrete Noether identity.
-3. Equivalence of the link Euler–Lagrange residual with a transported-torsion equation, and of the coframe residual with a discrete Einstein–Cartan equation.
+**Gaps (all OPEN at `5dda5d2a`; post-audit status in parentheses).**
+1. Analytic (non-finite-difference) gradients of the theorem Palatini action. *(Post-audit: implemented in `rgs_q6_cartan_analytic_variation.py`, PR #691 — gauge covariance verified on one representative 4-cell; all-60-cell matrix check still pending; scope limited to the 80-term Log polynomial.)*
+2. Gauge covariance of the *full* gradient arrays; discrete Noether identity. *(Post-audit: partially done — covariance residual 1.3e-15 and vertex Noether contraction verified on the representative cell; full arrays OPEN.)*
+3. Equivalence of the link Euler–Lagrange residual with a transported-torsion equation, and of the coframe residual with a discrete Einstein–Cartan equation. *(Post-audit: type audit `RGS_Q6_LINK_EL_VS_FACE_TORSION_TYPE_AUDIT.md` shows `K_e[X]` (edge covector) and `T_f` (face 2-cochain) are different objects — direct identification NOT DEFINED. Correct Cartan 3-cochain `D_A(E∧_hE)` and adjoint `D_A*` implemented; 3+1 (PR #693) and 2+2 (PR #695) pairings give candidate link covectors; equality with `K_e^{Palatini}` remains OPEN.)*
 4. Relation between the theorem SL(2,ℂ)-link/Palatini model, the rgs metric-compatible `discrete_cartan_geometry`, and the rgs Euclidean `unified_discrete_action` — three different discrete gravity prototypes with no proved map between them.
 5. Any 6D→4D cut-and-project data (projections, window, orientation, volumes, refinement family) — unspecified on both sides.
 
-**Status.** Kinematics (holonomies, torsion defect, gauge laws): **NUMERICALLY VERIFIED** both repos. Variational layer: **NUMERICALLY VERIFIED prototype** (theorem) / **NUMERICALLY VERIFIED with analytic directional derivatives** (rgs, different action). Cartan equations, Noether identity, continuum limit: **OPEN**.
+**Status.** Kinematics (holonomies, torsion defect, gauge laws): **NUMERICALLY VERIFIED** both repos. Variational layer: **NUMERICALLY VERIFIED prototype** (theorem, now with analytic directional derivatives) / **NUMERICALLY VERIFIED with analytic directional derivatives** (rgs, different action). Cartan-side geometric objects (`E∧_hE`, `D_A`, `D_A*`, pairings): **NUMERICALLY VERIFIED constructions** post-#691/#693/#695, not yet tied to the action's EL equations. Cartan equations, full Noether identity, continuum limit: **OPEN**.
 
 ### 6.5 B-D6: the Fibonacci/D6 six-orbit two-sheet structure
 
@@ -383,9 +421,9 @@ Any continuum claim requires, at minimum: (i) a refinement family of cubical com
 | 11 | Q6 ↪ existing PRISM product | **REFUTED** | rgs obstruction theorem + test |
 | 12 | Face holonomy/torsion kinematics + gauge laws | NUMERICALLY VERIFIED | audit rows 6–8; rgs `discrete_cartan_geometry` tests |
 | 13 | Palatini prototype action finite + gauge invariant | NUMERICALLY VERIFIED | audit row 8 |
-| 14 | Analytic link/coframe gradients of that action | **OPEN** | spec doc; finite differences only |
-| 15 | Gauge covariance of full gradients; discrete Noether | **OPEN** | spec §4–5 |
-| 16 | Link EL equation = torsion residual; coframe EL = Cartan eq. | **OPEN** | spec §5 |
+| 14 | Analytic link/coframe gradients of that action | **PARTIALLY RESOLVED** post-#691 (representative cell; full 60-cell matrix OPEN) | `rgs_q6_cartan_analytic_variation.py`; §1.1 |
+| 15 | Gauge covariance of full gradients; discrete Noether | **PARTIALLY RESOLVED** post-#691 (representative cell only) | §1.1; full arrays OPEN |
+| 16 | Link EL equation = torsion residual; coframe EL = Cartan eq. | **OPEN — type mismatch proved** (`K_e` covector vs `T_f` 2-cochain); `D_A(E∧_hE)` + pairings exist, `K_e^{pair}=?K_e^{Palatini}` OPEN | `RGS_Q6_LINK_EL_VS_FACE_TORSION_TYPE_AUDIT.md`; PRs #691/#693/#695 |
 | 17 | rgs Euclidean `unified_discrete_action` + analytic gradients | NUMERICALLY VERIFIED (different action) | `test_unified_discrete_gradients.py` in 1019-suite |
 | 18 | Cubical FEEC identities (`d²=0`, partition of unity, Whitney edge basis) | PROVED formulas + NUMERICALLY VERIFIED | audit row 8; rgs FEM tests |
 | 19 | Flat periodic P1 Mosco convergence | PROVED under stated hypotheses | rgs `FLAT_TORUS_G6_P1_MOSCO_PROOF.md` |
@@ -395,6 +433,10 @@ Any continuum claim requires, at minimum: (i) a refinement family of cubical com
 | 23 | Signature consistency of theorem Palatini contraction | **FLAGGED inconsistency** | §7.4, reproduced |
 | 24 | theorem `main` full pytest suite green | **REFUTED as stated** — 10 collection errors pre-exist | §2.1 |
 | 25 | `src/rgs_q6_*` copies identical across repos | **REFUTED** — 3 of 8 shared files drifted; 2 theorem-only, 28 rgs-only | §7.5 |
+| 26 | Cubical Whitney `E∧_hE`, `D_A(E∧_hE)∈C³`, adjoint `D_A*:C³→C²` (weighted pairing identity) | NUMERICALLY VERIFIED constructions (post-#691); nonzero residual 0.0466 is torsion-side, not EL | §1.1; 54 focused tests pass |
+| 27 | κ7 bigraded two-sheet action `H_± = A+(B±½I)²+¾I ≥ 19/20 I` | **PROVED** exact finite positivity certificate; derivation of the action itself **CANDIDATE/OPEN** | PR #698; `test_dh_q6_kappa7_bigraded_action.py` |
+| 28 | DH order-4 phase operator on Q6 cochains; κ7 joint intertwiner (`C₆` rep equivalence exact, operator identification obstructed) | PROVED finite rep equivalence; geometry/action coupling **CANDIDATE** | PRs #696/#698 |
+| 29 | `K_e^{pair}` (3+1 or 2+2 pairing) equals Palatini link gradient `K_e` | **OPEN** — decisive next computation | PRs #693/#695 |
 
 ---
 
@@ -408,6 +450,7 @@ Any continuum claim requires, at minimum: (i) a refinement family of cubical com
 6. **Q6:** The Pellis-side "Golden Resonance Operator" is not defined with domain/inner product/weights in the source. Can Pellis supply the precise operator definition (or confirm the `collaborations/pellis/04` reconstruction programme)? Without it, level-3 operator intertwining cannot even be stated.
 7. **Q7:** Doc fixes requested: align the §7 epistemic table of `RGS_Q6_LINK_CARTAN_FEEC_PROGRAM.md` with its §5–6 status line; fix the `Aut(Q6)` docstring in `rgs-main/src/q6/__init__.py`; decide single-sourcing for the drifted `src/rgs_q6_*` copies.
 8. **Q8:** Should the canonical Q6 convention be C3 (`q6_complex.py`)? If Pellis's own computations use yet another labelling, we will add the dictionary.
+9. **Q9 (post-audit, decisive):** The two candidate link covectors — `K_e^{Palatini}` from `rgs_q6_cartan_analytic_variation.py` and `K_e^{pair}` from the cubical 3+1 (`rgs_q6_cubical_cartan_4d_pairing.py`) / 2+2 (`rgs_q6_cubical_cartan_2_2_pairing.py`) pairings — have not been compared. Should the equality be tested first on the representative 4-cell, or is a covariant discrete Stokes/integration-by-parts identity required before any pointwise comparison is meaningful? Also: does Pellis's own discrete Cartan programme use a 3+1 or 2+2 incidence convention?
 
 ---
 
@@ -448,6 +491,22 @@ python3 -m pytest tests/test_t149_dodecahedron_feec_hodge.py \
     tests/test_q6_qlg_dirac_intertwiner.py \
     tests/test_q6_qlg_dirac_lorentz_chirality.py -q       # 18 passed
 # Full suite: see §2.1 — 10 pre-existing collection errors on main.
+
+# --- post-audit additions on theorem main @ f90cde93 (PRs #691/#693/#695/#696/#698) ---
+cd theorem   # at f90cde93 or later
+PYTHONPATH=. python3 -m audits.rgs_q6_cartan_analytic_variation   # directional derivative + gauge covariance
+PYTHONPATH=. python3 -m audits.rgs_q6_cubical_cartan_3cochain      # 160 cells, torsion-side residual
+python3 -m pytest tests/test_rgs_q6_cartan_analytic_variation.py \
+    tests/test_rgs_q6_cubical_cartan_3cochain.py \
+    tests/test_rgs_q6_cubical_cartan_adjoint.py \
+    tests/test_rgs_q6_cubical_cartan_4d_pairing.py \
+    tests/test_rgs_q6_cubical_cartan_2_2_pairing.py \
+    tests/test_dh_q6_kappa7_bigraded_action.py \
+    tests/test_dh_q6_kappa7_q6_hodge_action.py \
+    tests/test_dh_q6_kappa7_joint_intertwiner.py \
+    tests/test_dh_q6_central_phase_operator.py \
+    tests/test_pellis_constant_audits.py -q                        # 54 passed (~50 s)
+python3 audits/pellis_constant_audits.py --json                   # dependency-free GSR/Unity checks
 
 # --- rgs-qlg-quaternion-bridge @ 7842c60 ---
 cd rgs-qlg-quaternion-bridge

@@ -28,6 +28,9 @@ class VesicaJitterbugJointTransportTests(unittest.TestCase):
         self.assertLess(report["residuals"]["max_rotation_orthogonality"], 1e-8)
         self.assertLess(report["residuals"]["max_rotation_determinant_error"], 1e-8)
         self.assertTrue(report["cycle_holonomy_candidate"]["not_a_telescoping_identity"])
+        hol = report["cycle_holonomy_candidate"]
+        self.assertLess(hol["angle_rad_initial"], 1e-7)
+        self.assertGreater(hol["angle_rad_max"], 1.0)
 
 
 if __name__ == "__main__":
