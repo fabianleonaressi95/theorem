@@ -123,11 +123,16 @@ Prior chats mentioned Nassim Haramein/PSU, The Schwarzschild Proton, The Connect
 
 Pier Luigi Ighina, Legge del Ritmo material: https://fortunadrago.wordpress.com/approfondimenti/pier-luigi-ighina/legge-del-ritmo. Separate attributed excerpts from editorial commentary. Fran De Aquino, Gravitational Energy Control (February 2026 Library PDF), requires independent dimensional, mathematical and experimental audit. Fabio Mosca, “L’Etere verticale rivelato”, exact publication record unresolved. Edward Leedskalnin, Magnetic Current, primary text required before attribution.
 
-### Medium article and Manuel Álvaro / parastatistics: exact source recovery outstanding
+### Medium article: source now identified — Manuel Alfaro
 
-The user explicitly corrected the prior conversation: the article “Open sourcing the universes” / “rebuilding Loop Quantum Gravity from first principles” was published on Medium. Its exact canonical URL, byline and title were not recovered in this pass. Do not replace it with a generic LQG reference. Retrieve the exact link from the prior chat before citing.
+- Manuel Alfaro, **“Open-Sourcing the Universe’s Code: Rebuilding Loop Quantum Gravity from First Principles”**, Medium, 14 September 2025: https://medium.com/@m.alfaro.007/open-sourcing-the-universes-code-rebuilding-loop-quantum-gravity-from-first-principles-727ea83f7b0d.
+- The article states that its proposed Fundamental Density Theory (FDT) reconstructs LQG from a maximum inward pressure bound, helical worldlines, linking numbers, and density/pressure interpretations. It is an author-posted Medium essay, not itself a peer-reviewed LQG paper. Its target paper is given as Manuel Alfaro, **“Geometric Reconstruction of Loop Quantum Gravity: Universal Pressure, Light Cone Topology, and the Emergence of Quantum Spacetime from Fmax=c⁴/4G”**, Fundamental Density Theory Research (2025); publication record and independently reviewable full paper need verification.
+- Review protocol: check each claimed derivation against standard LQG definitions of holonomy, flux, spin networks and constraints; test dimensions and the status of the proposed Fmax bound; distinguish an analogy between linking numbers and spin labels from a representation-theoretic derivation; demand derivations of area/volume spectra and the Hamiltonian constraint. Do not cite the Medium essay as an independent proof of LQG or as established physics.
+- Other installments in the same Medium series are separate commentaries on experimental papers, for example “Quantum Gravity on the Tabletop” (6 June 2025): https://medium.com/@m.alfaro.007/open-sourcing-the-universes-code-quantum-gravity-on-the-tabletop-the-fdt-revolution-is-here-e30d7cf5b383. They must be assessed against their cited target papers, not treated as independent experimental evidence for FDT.
 
-“Manuel Álvaro” and parastatistics were also mentioned in the 3 December discussion, but exact spelling, title and publication record remain unresolved. Keep as an explicit retrieval task rather than inventing a citation.
+### Manuel Álvaro / parastatistics: unresolved distinct lead
+
+The exact article, author identity and spelling for “Manuel Álvaro” in connection with parastatistics remain unverified. Do not conflate this name with **Manuel Alfaro**, the Medium author above. Keep as an explicit source-recovery task until the exact prior-chat link or article title is found.
 
 ## 8. Sakharov induced gravity, SUSY and supertraces: high-priority bibliography gap
 
