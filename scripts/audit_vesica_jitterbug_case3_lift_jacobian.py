@@ -178,7 +178,7 @@ def audit():
         },
         "full_mechanical_jacobian": {
             "shape": list(J.shape), "bodies": len(body_ids),
-            "revolute_joints": len(joint_records), "scalar_constraints": 120,
+            "revolute_joints": 2 * len(edges), "scalar_constraints": 120,
             "rank": rank, "nullity_including_SE3": nullity,
             "SE3_gauge_dimension": 6, "instantaneous_internal_nullity": nullity - 6,
             "smallest_nonzero_singular_value": float(singular_values[rank-1]),
