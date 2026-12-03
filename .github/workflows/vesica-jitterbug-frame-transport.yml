@@ -5,6 +5,7 @@ on:
     branches:
       - "vesica-jitterbug-joint-ray-transport-v2-2026-12-03"
       - "research/stachel-case3-degeneracy-audit-2026-12-03"
+      - "research/case3-panel-lift-constraints-2026-12-03"
     paths:
       - "scripts/audit_vesica_jitterbug_joint_transport.py"
       - "tests/test_vesica_jitterbug_joint_transport.py"
@@ -31,7 +32,11 @@ on:
       - "scripts/audit_vesica_jitterbug_case3_spherical_graph.py"
       - "tests/test_vesica_jitterbug_case3_spherical_graph.py"
       - "scripts/audit_vesica_jitterbug_stachel_case3_graph.py"
+      - "scripts/audit_vesica_jitterbug_case3_panel_lift.py"
+      - "scripts/audit_vesica_jitterbug_case3_lift_jacobian.py"
       - "tests/test_vesica_jitterbug_stachel_case3_graph.py"
+      - "tests/test_vesica_jitterbug_case3_panel_lift.py"
+      - "tests/test_vesica_jitterbug_case3_lift_jacobian.py"
       - "scripts/audit_vesica_jitterbug_revolute_linkage_model.py"
       - "tests/test_vesica_jitterbug_revolute_linkage_model.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
@@ -71,7 +76,11 @@ on:
       - "scripts/audit_vesica_jitterbug_case3_spherical_graph.py"
       - "tests/test_vesica_jitterbug_case3_spherical_graph.py"
       - "scripts/audit_vesica_jitterbug_stachel_case3_graph.py"
+      - "scripts/audit_vesica_jitterbug_case3_panel_lift.py"
+      - "scripts/audit_vesica_jitterbug_case3_lift_jacobian.py"
       - "tests/test_vesica_jitterbug_stachel_case3_graph.py"
+      - "tests/test_vesica_jitterbug_case3_panel_lift.py"
+      - "tests/test_vesica_jitterbug_case3_lift_jacobian.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
   workflow_dispatch:
 
@@ -124,6 +133,14 @@ jobs:
 # M_T branch-separation follow-up: run the geometric invariant on PR changes.
       - name: Audit Stachel Case 3 spherical-graph quotient (no mechanical DOF inference)
         run: python scripts/audit_vesica_jitterbug_stachel_case3_graph.py
+      - name: Assemble Stachel Case 3 rigid-panel lift constraints
+        run: python scripts/audit_vesica_jitterbug_case3_panel_lift.py
+      - name: Run Case-3 panel-lift assembly tests
+        run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_panel_lift.py" -v
+      - name: Audit exact Case-3 lift and full mechanical Jacobian
+        run: python scripts/audit_vesica_jitterbug_case3_lift_jacobian.py
+      - name: Run Case-3 lift Jacobian tests
+        run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_lift_jacobian.py" -v
       - name: Run Vesica/Jitterbug regression tests
         run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
 
