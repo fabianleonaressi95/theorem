@@ -143,8 +143,8 @@ def main() -> None:
     binary_profile = modular_observability_profile(m, h_binary, P)
     assert binary_profile == [12, 24, 36, 48, 60, 64], binary_profile
 
-    # Unaugmented baseline D=0: the Krylov row space stabilizes at rank 34.
-    # The GF(101) profile stabilizes at 34. This proves rational rank >= 34,
+    # Unaugmented baseline D=0: the GF(101) profile stabilizes at rank 34.
+    # This proves rational rank >= 34, but not the matching rational upper bound.
     # but a modular rank alone does not establish the matching rational upper bound.
     h_zero = [
         [2 * k[i][j] + l_scaled[i][j] for j in range(64)]
@@ -155,7 +155,6 @@ def main() -> None:
     assert set(zero_profile[4:]) == {34}
 
     # Uniform D is only a scalar shift of H; it gives the same rank profile.
-    # Uniform D is only a scalar shift; it does not yield full observability.
     d_uniform = [
         [4050 if i == j else 0 for j in range(64)]
         for i in range(64)
