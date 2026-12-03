@@ -60,3 +60,21 @@ The complete trajectories of all three vertices of each rigid panel do select a 
 ## Next discriminating step
 
 To promote the path tangent into a physically meaningful transport law, add independent mechanical information: a specified actuator/drive law, inertia and force balance, a variational principle, or additional constraints that remove the three-dimensional local angular-velocity nullspace. Then compare the resulting connection with the centroid-ray and edge-ray candidates without treating either candidate as ground truth.
+
+
+## Numerical validation
+
+GitHub Actions run **47139953566** completed successfully. It passed the exact C6 audit, the existing 3D frame audit, the centroid/edge-ray transport checks at three step sizes, the new kinematic angular-velocity audit, and the Vesica/Jitterbug regression suite.
+
+At ds=0.02 (38 continuation samples), the reported residuals were:
+- maximum rigid-panel velocity fit: (3.9632\times10^{-4});
+- independent frame-derivative versus vertex-fit angular velocity: (1.44\times10^{-14});
+- maximum shared-joint velocity mismatch: (3.5423\times10^{-4}).
+
+The frame-derivative comparison is at floating-point precision because both constructions differentiate the same ordered panel frame and rigid vertex data. The larger rigid-fit and shared-joint residuals are consistent with finite-difference differentiation of the sampled continuation; they are below the declared (10^{-3}) acceptance threshold and should be refined before interpreting small angular effects.
+
+Across all six selected cycle contacts and all sampled configurations, the local (3\times6) angular-velocity constraint had rank exactly 3 and nullity exactly 3. The maximum reconstructed relative angular-velocity norm along the path was 2.83350 per unit pseudo-arclength parameter. This is not a physical angular speed because the continuation parameter is not physical time.
+
+## Conclusion
+
+The new audit does not produce a unique hinge law. It verifies the local three-dimensional angular-velocity nullspace and reconstructs the actual path tangent from the full three-vertex rigid-panel trajectories. To obtain a physically selected connection, the next model must supply additional mechanics (for example a specified actuator law, inertia/force balance, or a variational principle) and a physical time parametrization.
