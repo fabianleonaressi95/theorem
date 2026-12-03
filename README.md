@@ -812,3 +812,11 @@ Part of the RGS–PSU–PRISM–Q6 research ecosystem:
 ## Post-quantum ledger research
 
 - [Q6–PRISM post-quantum ledger architecture](research/Q6_PRISM_PQC_LEDGER_ARCHITECTURE.md) — hybrid design separating Q6 state topology, Merkle/hash integrity, standardized post-quantum authentication, BFT consensus, and optional Hodge/Cartan audit layers. The current Python core is a single-process reference prototype; PQC integration and distributed consensus remain open.
+
+
+## PSU–Anti-Twin / FDT–LQG / induced-gravity research bridge
+
+- [Integrated research dossier](research/PSU_ANTITWIN_FDT_LQG_SAKHAROV_PARASTATISTICS_2026-12-03.md) — links Manuel Alfaro's FDT/LQG proposal to the existing S011 action, Q6 two-sheet spectral audit, PSU–Anti-Twin hypothesis, Sakharov induced gravity, and the 2026 quantum-permutation/parastatistics result. Source claims and established results are kept separate.
+- [Validation register P1–P10](open-problems/PSU_ANTITWIN_FDT_LQG_VALIDATION_2026-12-03.md) — source recovery, PSU ontology, two-sheet constraints, Lorentzian continuum, statistics, SUSY, induced action, wormhole regularity, FDT measurement map and spectral convergence.
+- Existing foundations: [S011 / PR #210](https://github.com/fabianleonaressi95/theorem/pull/210), [Q6 two-sheet ZPE audit / PR #682](https://github.com/fabianleonaressi95/theorem/pull/682), [discrete Cartan Q6–PSU–Anti-Twin proposal](research/DISCRETE_CARTAN_Q6_PSU_ANTITWIN_CONSTRUCTION_PROPOSAL_2026-11-27.md).
+
