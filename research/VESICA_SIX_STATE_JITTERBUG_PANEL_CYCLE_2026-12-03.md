@@ -37,19 +37,19 @@ The correspondence is:
 | omega^2 | (-,+,+) |
 | -omega | (-,+,-) |
 
-It is a graph isomorphism from the hexagon cycle to the induced six-panel cycle and it intertwines antipodal involutions: z -> -z corresponds to epsilon -> -epsilon. The two omitted panels are themselves antipodal.
+It is a graph isomorphism from the hexagon cycle to the induced six-panel cycle and it intertwines antipodal involutions: z -> -z corresponds to epsilon -> -epsilon. The two omitted panels are themselves antipodal. They are not redundant or disconnected: each has three shared-vertex contacts, giving six additional contacts from the omitted pair to the selected six-cycle. The selected C6 therefore accounts for six of the mechanism's 12 panel-contact joints; the other six contacts still involve the omitted panels.
 
-The accompanying audit and tests enumerate Q3, compute the induced adjacency, verify the six-cycle and check antipodal compatibility. Deleting any of the four antipodal pairs of Q3 leaves an induced six-cycle. The chosen omitted pair is thus a coordinate convention, not a uniquely selected physical pair.
+The accompanying audit imports the actual panel-incidence map, reconstructs the shared-vertex contact graph and verifies that it equals Q3; it then computes the induced adjacency, verifies the six-cycle and checks antipodal compatibility. Deleting any of the four antipodal pairs of Q3 leaves an induced six-cycle. The chosen omitted pair is thus a coordinate convention, not a uniquely selected physical pair.
 
 ## What this establishes and what remains open
 
 Established exactly: a six-state-to-six-panel-subset combinatorial correspondence compatible with antipodality. It is not a six-to-eight bijection.
 
 Not established:
-- the two omitted panels are physically absent, suppressed or dynamically redundant;
+- the two omitted panels are physically absent, suppressed or dynamically redundant; they retain six shared-vertex contacts with the selected six panels;
 - the six 3D panel frames reproduce the planar Vesica geometry;
 - the map is selected by the Möbius boundary phase g(t), T101 trigram phases or Gray kinematic parameter;
-- oriented hinge/frame transport compatibility along the full Gray branch;
+- oriented shared-joint/frame transport compatibility along the full Gray branch;
 - a geometric immersion of Q6/64-TG;
 - a map to In2Infinity's five-solid Extended Jitterbug.
 
@@ -59,7 +59,7 @@ The four equivalent antipodal-pair choices expose a residual Q3 symmetry choice.
 
 Use this discrete map as a seed and compare it with the SO(3) panel frames in audits/jitterbug_panel_frames.py:
 1. pull back the eight panel frames to the six selected labels;
-2. compute the six edge-relative transports around the induced cycle;
+2. compute the six shared-vertex contact transports around the induced cycle;
 3. compare their ordered product (cycle holonomy) with the planar six-state antipodal transport;
 4. test whether the two omitted panel frames follow from a symmetry/closure condition;
 5. only then test dependence on the Vesica coordinate and Gray pseudo-arclength.
