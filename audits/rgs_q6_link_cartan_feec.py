@@ -400,6 +400,61 @@ def sl2_test_generators():
 
 
 
+
+
+def lorentz_sl2_basis():
+    """Six real generators: three boosts and three rotations of sl(2,C)."""
+    return tuple(mscale(0.5,s) for s in PAULI)+tuple(
+        mscale(-0.5j,s) for s in PAULI)
+
+
+def full_coframe_gradient(links=LINKS,edge_values=EDGE_COFRAMES,h=1e-5):
+    """All 192x4 coframe derivatives; central difference is exact for this
+    action's quadratic dependence on edge coframe data, up to roundoff."""
+    gradient={}
+    for key in edge_values:
+        for component in range(4):
+            plus=perturb_edge_coframe_values(edge_values,key,component,h)
+            minus=perturb_edge_coframe_values(edge_values,key,component,-h)
+            gradient[(key,component)]=(
+                link_palatiniaction(links,plus)-link_palatiniaction(links,minus)
+            )/(2*h)
+    return gradient
+
+
+def full_link_gradient(links=LINKS,edge_values=EDGE_COFRAMES,h=2e-6):
+    """All 192x6 left-trivialized link derivatives in a fixed sl(2,C) basis.
+    These are numerical Lie-group directional derivatives; step convergence
+    must be checked before interpreting them as field-equation residuals.
+    """
+    gradient={}
+    basis=lorentz_sl2_basis()
+    for key in links:
+        for generator_index,X in enumerate(basis):
+            plus=perturb_link_values(links,key,X,h)
+            minus=perturb_link_values(links,key,X,-h)
+            gradient[(key,generator_index)]=(
+                link_palatiniaction(plus,edge_values)
+                -link_palatiniaction(minus,edge_values)
+            )/(2*h)
+    return gradient
+
+
+def local_directional_gradients(key,links=LINKS,edge_values=EDGE_COFRAMES):
+    """All four coframe and six connection directions for one selected edge."""
+    egrad=[]
+    for component in range(4):
+        egrad.append(central_derivative(
+            lambda h: link_palatiniaction(
+                links,perturb_edge_coframe_values(edge_values,key,component,h))))
+    agrad=[]
+    for X in lorentz_sl2_basis():
+        agrad.append(central_derivative(
+            lambda h: link_palatiniaction(
+                perturb_link_values(links,key,X,h),edge_values)))
+    return tuple(egrad),tuple(agrad)
+
+
 class LinkPalatiniActionAudit(unittest.TestCase):
     def test_action_is_finite_and_gauge_invariant(self):
         value=link_palatiniaction()
