@@ -2,7 +2,7 @@
 from __future__ import annotations
 import sympy as sp
 from audits.dh_q6_central_phase_operator import q6_complex, induced_actions
-from audits.dh_q6_kappa7_bigraded_action import H, G72, T, I72
+from audits.dh_q6_kappa7_bigraded_action import H, G72, T
 
 def sparse_int(a):
     return sp.SparseMatrix(a.tolist())
