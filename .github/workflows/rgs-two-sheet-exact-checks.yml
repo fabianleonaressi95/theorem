@@ -10,11 +10,13 @@ on:
       - "audits/bagua_rishon_so10_exact_checks.py"
       - "audits/rgs_quaternionic_tetrad_bridge.py"
       - "audits/rgs_cartan_lorentz_two_sheet.py"
-      - "audits/rgs_discrete_cartan_action.py"\n      - "audits/rgs_q6_link_cartan_feec.py"
+      - "audits/rgs_discrete_cartan_action.py"
+      - "audits/rgs_q6_link_cartan_feec.py"
       - "docs/RGS_QUATERNIONIC_TETRAD_GAUGE_AUDIT.md"
       - "docs/RGS_DISCRETE_CARTAN_LORENTZ_TWO_SHEET.md"
       - "docs/RGS_DISCRETE_CARTAN_ACTION_VARIATION.md"
       - "docs/RGS_CARTAN_GAUGE_INTEGRATION_STATUS.md"
+      - "docs/RGS_Q6_LINK_CARTAN_FEEC_PROGRAM.md"
       - ".github/workflows/rgs-two-sheet-exact-checks.yml"
   pull_request:
     paths:
@@ -23,6 +25,7 @@ on:
       - "audits/rgs_quaternionic_tetrad_bridge.py"
       - "audits/rgs_cartan_lorentz_two_sheet.py"
       - "audits/rgs_discrete_cartan_action.py"
+      - "audits/rgs_q6_link_cartan_feec.py"
       - ".github/workflows/rgs-two-sheet-exact-checks.yml"
 
 jobs:
@@ -43,3 +46,5 @@ jobs:
         run: python audits/rgs_cartan_lorentz_two_sheet.py
       - name: Run discrete Palatini action and independent variations
         run: python audits/rgs_discrete_cartan_action.py
+      - name: Run Q6 link Cartan and cubical FEEC checks
+        run: python audits/rgs_q6_link_cartan_feec.py
