@@ -163,7 +163,7 @@ def second_order_test():
     )
     J = numeric_jacobian(poses, body_ids, attachments)
     s = np.linalg.svd(J, compute_uv=False)
-    tol = max(J.shape) * np.finfo(float).eps * s[0] * 100.0
+    tol = max(1e-9, s[0] * 1e-9)
     rank = int(np.sum(s > tol))
     U, sv, Vh = np.linalg.svd(J, full_matrices=True)
     null_basis = Vh[rank:].T
@@ -184,7 +184,7 @@ def second_order_test():
     direct_jacobian_gap = float(np.linalg.norm(J - legacy_signed) / max(1.0, np.linalg.norm(J)))
     body_order_match = bool(body_ids == old_ids)
     old_s = np.linalg.svd(J_old, compute_uv=False)
-    old_rank = int(np.sum(old_s > max(J_old.shape)*np.finfo(float).eps*old_s[0]*100.0))
+    old_rank = int(np.sum(old_s > max(1e-9, old_s[0]*1e-9)))
     _, _, Vho = np.linalg.svd(J_old, full_matrices=True)
     _, _, Vhn = np.linalg.svd(J, full_matrices=True)
     Vo = Vho[:old_rank, :].T
