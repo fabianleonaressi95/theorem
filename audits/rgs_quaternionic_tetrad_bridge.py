@@ -318,6 +318,35 @@ class GaugeGeneratorAudit(unittest.TestCase):
             0.1666666667: 6, 0.3333333333: 3, 1.0: 1
         }))
 
+    def test_quadratic_casimirs_resolve_even_sector_irreducible_blocks(self):
+        def casimir(generators):
+            result = zeros(DIM)
+            for G in generators:
+                result = mat_add(result, mat_mul(G, G))
+            return result
+        C3 = casimir(self.su3)
+        C2 = casimir(self.su2)
+        expected = {
+            -2/3: (4/3, 0.0),
+            -1/2: (0.0, 3/4),
+            0.0: (0.0, 0.0),
+            1/6: (4/3, 3/4),
+            1/3: (4/3, 0.0),
+            1.0: (0.0, 0.0),
+        }
+        for state in range(DIM):
+            if state.bit_count() % 2:
+                continue
+            charge = sum((-1/3 if i < 3 else 1/2)
+                         for i in range(5) if (state >> i) & 1)
+            y = round(charge, 10)
+            c3, c2 = expected[y]
+            for row in range(DIM):
+                target3 = c3 if row == state else 0.0
+                target2 = c2 if row == state else 0.0
+                self.assertLessEqual(abs(C3[row][state] - target3), 1e-9)
+                self.assertLessEqual(abs(C2[row][state] - target2), 1e-9)
+
     def test_all_gauge_generators_preserve_16_plus_16_chirality(self):
         generators = self.su3 + self.su2 + [self.y]
         for G in generators:
