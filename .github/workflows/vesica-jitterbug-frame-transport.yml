@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "vesica-jitterbug-joint-ray-transport-v2-2026-12-03"
+      - "research/stachel-case3-degeneracy-audit-2026-12-03"
     paths:
       - "scripts/audit_vesica_jitterbug_joint_transport.py"
       - "tests/test_vesica_jitterbug_joint_transport.py"
@@ -27,6 +28,8 @@ on:
       - "tests/test_vesica_jitterbug_mt_revolute_jacobian.py"
       - "scripts/audit_vesica_jitterbug_branch_separation.py"
       - "tests/test_vesica_jitterbug_branch_separation.py"
+      - "scripts/audit_vesica_jitterbug_stachel_case3_graph.py"
+      - "tests/test_vesica_jitterbug_stachel_case3_graph.py"
       - "scripts/audit_vesica_jitterbug_revolute_linkage_model.py"
       - "tests/test_vesica_jitterbug_revolute_linkage_model.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
