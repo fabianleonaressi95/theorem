@@ -177,7 +177,12 @@ def second_order_test():
     internal /= np.linalg.norm(internal)
     tangent_residual = float(np.linalg.norm(J @ internal))
 
-    # Compare row spaces of independently assembled first derivatives.
+    # Compare row spaces and direct entries of independently assembled first derivatives.
+    legacy_signed = J_old.copy()
+    for row in range(0, len(legacy_signed), 5):
+        legacy_signed[row+3:row+5, :] *= -1.0
+    direct_jacobian_gap = float(np.linalg.norm(J - legacy_signed) / max(1.0, np.linalg.norm(J)))
+    body_order_match = bool(body_ids == old_ids)
     old_s = np.linalg.svd(J_old, compute_uv=False)
     old_rank = int(np.sum(old_s > max(J_old.shape)*np.finfo(float).eps*old_s[0]*100.0))
     _, _, Vho = np.linalg.svd(J_old, full_matrices=True)
@@ -220,6 +225,8 @@ def second_order_test():
             "shape": list(J.shape), "rank": rank, "nullity": int(J.shape[1]-rank),
             "singular_values": s.tolist(), "legacy_rank": old_rank,
             "row_space_projector_gap": row_projector_gap,
+            "direct_signed_jacobian_relative_gap": direct_jacobian_gap,
+            "body_order_matches_legacy": body_order_match,
             "internal_tangent_residual": tangent_residual,
             "projected_nullspace_singular_values": ps.tolist(),
         },
