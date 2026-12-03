@@ -62,6 +62,8 @@ on:
       - "tests/test_vesica_jitterbug_mt_revolute_jacobian.py"
       - "scripts/audit_vesica_jitterbug_branch_separation.py"
       - "tests/test_vesica_jitterbug_branch_separation.py"
+      - "scripts/audit_vesica_jitterbug_case3_spherical_graph.py"
+      - "tests/test_vesica_jitterbug_case3_spherical_graph.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
   workflow_dispatch:
 
