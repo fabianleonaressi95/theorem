@@ -32,6 +32,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install test dependency
+        run: python -m pip install pytest
       - name: Run exact ideal-selected intertwiner audit
         run: python audits/rgs_ideal_q6_ideal_intertwiner.py
       - name: Run six-state orbit and dimension audit
