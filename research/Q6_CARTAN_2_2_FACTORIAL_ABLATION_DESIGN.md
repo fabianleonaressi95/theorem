@@ -126,7 +126,15 @@ different subsets as though they were paired observations.
 
 ## Current status
 
-**Design specified; numerical factorial audit not yet implemented.**
-The immediate implementation target is the cell-local kernel and its
-identity gate. Only after that passes should the full representative
-link-generator matrix be expanded to all 16 variants.
+**Design specified; first cell-local matched kernel implemented.**
+`audits/rgs_q6_cubical_cartan_2_2_matched_kernel.py` assembles the six
+ordered coframe-pair/curvature-pair contributions for one cell, preserving
+the action's epsilon, orientation, and `1/eta_d` conventions. A dedicated
+pytest module checks the single-cell and two-cell identity gates. A dedicated
+GitHub Actions workflow runs the diagnostic and tests.
+
+This kernel deliberately reuses the action's exact cell-coframe and
+four-face curvature derivative primitives. Its identity gate is therefore
+an assembly/regression check, not an independent derivation of the action
+variation. The 16 factorial variants remain unimplemented; no causal
+attribution is made until those variants are independently constructed.
