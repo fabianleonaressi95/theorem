@@ -39,6 +39,8 @@ def skew(x):
 
 
 def face_key(value):
+    if isinstance(value, str):
+        value = json.loads(value)
     return tuple(int(x) for x in value)
 
 
