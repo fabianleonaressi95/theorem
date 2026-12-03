@@ -13,6 +13,10 @@ on:
       - "tests/test_vesica_jitterbug_body_pin_constraints.py"
       - "scripts/audit_vesica_jitterbug_second_order_integrability.py"
       - "tests/test_vesica_jitterbug_second_order_integrability.py"
+      - "scripts/audit_vesica_jitterbug_stachel_reconstruction.py"
+      - "tests/test_vesica_jitterbug_stachel_reconstruction.py"
+      - "scripts/audit_vesica_jitterbug_revolute_jacobian.py"
+      - "tests/test_vesica_jitterbug_revolute_jacobian.py"
       - "scripts/audit_vesica_jitterbug_revolute_linkage_model.py"
       - "tests/test_vesica_jitterbug_revolute_linkage_model.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
@@ -67,5 +71,9 @@ jobs:
         run: python scripts/audit_vesica_jitterbug_revolute_linkage_model.py
       - name: Run candidate point-joint transport audit
         run: python scripts/audit_vesica_jitterbug_joint_transport.py --ds 0.02
+      - name: Reconstruct Stachel HEUREKA hinge axes analytically
+        run: python scripts/audit_vesica_jitterbug_stachel_reconstruction.py --all-samples
+      - name: Audit full 20-body / 24-revolute-joint Jacobian along Stachel M_O
+        run: python scripts/audit_vesica_jitterbug_revolute_jacobian.py --all-samples
       - name: Run Vesica/Jitterbug regression tests
         run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
