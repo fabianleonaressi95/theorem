@@ -21,6 +21,8 @@ Primary In2Infinity sources to read:
 - [The Geometric Universe (2023)](https://www.in2infinity.com/books/geometric-universe)
 - [Books catalogue](https://in2infinity.com/books/)
 
+Access note: In2Infinity describes *The Geometric Universe* as a printed book, with no digital edition, while its page offers a free preview containing sample pages and the complete table of contents. This dossier uses the public articles and book-page description; it does not claim to have read the full 248-page book. The preview or a copy is needed for a chapter-by-chapter audit.
+
 ## 2. What In2Infinity publicly describes
 
 The public account says the standard cuboctahedron -> icosahedron -> octahedron Jitterbug is extended by the Snub Cube and Rhombic Cuboctahedron, producing a five-form sequence. Part 2 associates the forms with ratios: Octahedron (1:sqrt(2)), Icosahedron (golden ratio), Cuboctahedron (equal edge/radius), Snub Cube (Tribonacci constant), and Rhombic Cuboctahedron (silver-ratio expressions). Part 1 discusses a compound with duals, including Cuboctahedron/Rhombic Dodecahedron and Icosahedron/Dodecahedron pairs, and describes a Rhombic Cuboctahedral model of 4D hypercubic space.
@@ -36,6 +38,7 @@ Terminology warning: do not conflate In2Infinity's "Rhombic Cuboctahedron" with 
 - PR #635 (merged) adds all eight ordered sign-triple triangular panel frames along the sampled path: `audits/jitterbug_panel_frames.py`, tests and research note.
 - The panel labels are `epsilon in {+1,-1}^3`; the panel-contact graph is Q3 (8 panel labels, 12 contacts, degree 3). The frames are right-handed SO(3) frames reconstructed from ordered panel vertices.
 - The sampled path parameter is pseudo-arclength, not physical time.
+- New exact combinatorial bridge (PR #699, draft): the T142 six-state Vesica hexagon is isomorphic to an induced C6 in the Q3 panel-contact graph after deleting one antipodal panel pair. The map preserves antipodality. Four antipodal-pair deletions are equivalent; the chosen pair is not yet physically or phase-selected. This is not a 3D frame or kinematic lift.
 - New exact combinatorial bridge (PR #699, draft): the T142 six-state Vesica hexagon is isomorphic to an induced C6 in the Q3 panel-contact graph after deleting one antipodal panel pair. The map preserves antipodality. Four antipodal-pair deletions are equivalent; the chosen pair is not yet physically or phase-selected. This is not a 3D frame or kinematic lift.
 
 ### Q6 relation
