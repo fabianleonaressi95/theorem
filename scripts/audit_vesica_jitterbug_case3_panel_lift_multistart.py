@@ -148,18 +148,16 @@ def scan(offsets=(-0.25, 0.0, 0.25), seeds=4, random_seed=20261203, max_iter=160
                 perturbed = base_points + rng.normal(0.0, 0.15 * len(starts), base_points.shape)
                 starts.append(pack(perturbed))
             trials = []
+            solutions = []
             for si, start in enumerate(starts):
                 solution, residual_norm, iterations, status = _damped_gauss_newton(
                     fun, start, max_iter=max_iter
                 )
+                solutions.append(solution.copy())
                 trials.append({
                     "seed": si, "status": status,
                     "residual_norm": residual_norm, "iterations": iterations,
                 })
-                if status == "near_exact" and (
-                    continuation is None or residual_norm < min(t["residual_norm"] for t in trials)
-                ):
-                    continuation = solution.copy()
             best_index = int(np.argmin([t["residual_norm"] for t in trials]))
             best = trials[best_index]
             records.append({
@@ -175,7 +173,7 @@ def scan(offsets=(-0.25, 0.0, 0.25), seeds=4, random_seed=20261203, max_iter=160
                 "trials": trials,
             })
             if best["status"] == "near_exact":
-                continuation = starts[best["seed"]].copy() if best["seed"] < len(starts) else None
+                continuation = solutions[best_index].copy()
             else:
                 continuation = None
     return {
