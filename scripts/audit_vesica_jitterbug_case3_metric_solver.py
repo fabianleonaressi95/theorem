@@ -232,14 +232,113 @@ def run_grid(grid=3, starts=6, max_nfev=300):
     }
 
 
+def solve_joint_parameter_search(starts=32, max_nfev=1200, seed=20261204):
+    """Search jointly over the two Case-3 flex parameters and 44 panel variables.
+
+    This avoids restricting the nonlinear metric solve to a finite parameter
+    grid. The plane-incidence equations are included explicitly and differentiated
+    with respect to theta_C/theta_D by centred finite differences; the metric and
+    translation-gauge Jacobian blocks are analytic.
+    """
+    plane_weight = 20.0
+    candidates = []
+    attempts = []
+    best = None
+    h = 1e-6
+
+    def evaluate(x, with_jac=False):
+        q = x[:44]
+        tc, td = float(x[44]), float(x[45])
+        data, A, _N, pairs, _singular = prepare(tc, td)
+        xyz = q[:36].reshape(12, 3)
+        delta = xyz[pairs[:, 0]] - xyz[pairs[:, 1]]
+        metric = np.einsum("ij,ij->i", delta, delta) - 1.0
+        centroid = xyz.mean(axis=0)
+        residual = np.concatenate((plane_weight * (A @ q), metric,
+                                   GAUGE_WEIGHT * centroid))
+        if not with_jac:
+            return residual
+        J = np.zeros((51, 46), dtype=float)
+        J[:24, :44] = plane_weight * A
+        for col, (dtc, dtd) in enumerate(((h, 0.0), (0.0, h))):
+            _dp, Ap, _Np, _pp, _sp = prepare(tc + dtc, td + dtd)
+            _dm, Am, _Nm, _pm, _sm = prepare(tc - dtc, td - dtd)
+            J[:24, 44 + col] = plane_weight * (((Ap - Am) / (2*h)) @ q)
+        for row, (ia, ib) in enumerate(pairs):
+            d = 2.0 * delta[row]
+            J[24 + row, 3*ia:3*ia+3] = d
+            J[24 + row, 3*ib:3*ib+3] = -d
+        for axis in range(3):
+            J[48 + axis, axis:36:3] = GAUGE_WEIGHT / 12.0
+        return residual, J
+
+    for k in range(int(starts)):
+        rng = np.random.default_rng(int(seed) + 7919*k)
+        tc0 = float(rng.uniform(0.38, 2.17))
+        td0 = float(rng.uniform(0.38, 2.17))
+        data, _A, N, _pairs, _singular = prepare(tc0, td0)
+        z0 = initial_coordinates(data, N, rng)
+        q0 = unpack(z0, N)
+        x0 = np.concatenate((q0, [tc0, td0]))
+        result = least_squares(
+            lambda x: evaluate(x),
+            x0,
+            jac=lambda x: evaluate(x, with_jac=True)[1],
+            bounds=(np.concatenate((np.full(44, -np.inf), [0.35, 0.35])),
+                    np.concatenate((np.full(44, np.inf), [2.2, 2.2]))),
+            method="trf",
+            max_nfev=int(max_nfev),
+            ftol=1e-12, xtol=1e-12, gtol=1e-12,
+        )
+        q = result.x[:44]
+        tc, td = map(float, result.x[44:46])
+        data, A, _N, pairs, singular = prepare(tc, td)
+        check = verify_candidate(q, A, pairs)
+        record = {
+            "start": k, "theta_C": tc, "theta_D": td,
+            "success": bool(result.success), "nfev": int(result.nfev),
+            "cost": float(result.cost), "optimality": float(result.optimality),
+            **{key: value for key, value in check.items() if key != "all_24_metric_residuals"},
+        }
+        attempts.append(record)
+        if best is None or result.cost < best["cost"]:
+            best = {"cost": float(result.cost), "record": record,
+                    "coordinates": xyz_payload(q),
+                    "all_24_metric_residuals": check["all_24_metric_residuals"]}
+        if check["feasible"]:
+            candidates.append({
+                "theta_C": tc, "theta_D": td, "coordinates": xyz_payload(q),
+                **check,
+            })
+
+    return {
+        "status": "FEASIBLE_NUMERICALLY_VERIFIED" if candidates
+                  else "NO_ROOT_FOUND_IN_SEARCH",
+        "search": "joint optimization over theta_C, theta_D and 44 panel variables",
+        "starts": int(starts), "max_nfev_per_start": int(max_nfev),
+        "seed": int(seed), "plane_residual_weight": plane_weight,
+        "parameter_bounds": [0.35, 2.2],
+        "candidate_count": len(candidates), "candidates": candidates,
+        "best_attempt": best, "attempts": attempts,
+        "interpretation": (
+            "A candidate passes all independent plane, metric, centroid, and joint-separation checks."
+            if candidates else
+            "No feasible candidate was found by this bounded joint parameter search; "
+            "this is not a proof of nonexistence."
+        ),
+        "mechanical_lift_status": "NOT_ESTABLISHED",
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--grid", type=int, default=3)
     parser.add_argument("--starts", type=int, default=6)
     parser.add_argument("--max-nfev", type=int, default=300)
+    parser.add_argument("--joint-parameter-search", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    report = run_grid(args.grid, args.starts, args.max_nfev)
+    report = (solve_joint_parameter_search(args.starts, args.max_nfev)\n              if args.joint_parameter_search else\n              run_grid(args.grid, args.starts, args.max_nfev))
     rendered = json.dumps(report, indent=2)
     print(rendered)
     if args.output:
