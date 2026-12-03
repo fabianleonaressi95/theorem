@@ -16,6 +16,9 @@ class VesicaJitterbugPanelCycleTests(unittest.TestCase):
         self.assertEqual(result["T143_to_Q3_quotient"]["distinct_panel_labels"], 2)
         self.assertTrue(result["T143_to_Q3_quotient"]["RGS_involution_xor_7_preserves_panel_fibre"])
         self.assertTrue(result["T143_to_Q3_quotient"]["Q6_complement_xor_63_flips_panel_label"])
+        self.assertTrue(result["Q6_section_lift"]["constant_fibre_section_is_edge_preserving"])
+        self.assertTrue(result["Q6_section_lift"]["base_antipode_xor_56_intertwined"])
+        self.assertFalse(result["Q6_section_lift"]["full_complement_xor_63_intertwined"])
 
     def test_antipodal_involution_is_preserved(self):
         for i in range(6):
