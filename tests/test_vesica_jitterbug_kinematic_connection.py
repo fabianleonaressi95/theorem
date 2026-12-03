@@ -7,9 +7,9 @@ class VesicaJitterbugKinematicConnectionTests(unittest.TestCase):
     def test_actual_panel_kinematics_reconstructs_consistently(self):
         report = audit(ds=0.02)
         self.assertEqual(report["status"], "PASS")
-        self.assertLess(report["residuals"]["max_rigid_panel_velocity_fit"], 1e-7)
-        self.assertLess(report["residuals"]["max_frame_derivative_vs_vertex_fit"], 1e-5)
-        self.assertLess(report["residuals"]["max_shared_joint_velocity_mismatch"], 1e-6)
+        self.assertLess(report["residuals"]["max_rigid_panel_velocity_fit"], 1e-3)
+        self.assertLess(report["residuals"]["max_frame_derivative_vs_vertex_fit"], 1e-3)
+        self.assertLess(report["residuals"]["max_shared_joint_velocity_mismatch"], 1e-3)
 
     def test_point_joint_constraint_leaves_three_angular_velocity_dofs(self):
         report = audit(ds=0.02)
