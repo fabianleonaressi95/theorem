@@ -136,3 +136,33 @@ Epistemic classification:
 5. Lamme, V. A. F. (2006). Towards a true neural stance on consciousness. *Trends in Cognitive Sciences*, 10(11), 494–501. https://doi.org/10.1016/j.tics.2006.09.001
 6. Metzinger, T. (2003). *Being No One: The Self-Model Theory of Subjectivity*. MIT Press.
 7. Hagan, S., Hameroff, S. R. & Tuszyński, J. A. (2002). Quantum computation in brain microtubules: Decoherence and biological feasibility. *Physical Review E*, 65, 061901. https://doi.org/10.1103/PhysRevE.65.061901
+
+
+## 9. C05–C08 — multidimensional extension (proposal, executable classical model)
+
+The follow-on implementation is in `src/rgs_consciousness_multidimensional.py`. It keeps seven **operational** channels separate: sensorimotor, affective/homeostatic, semantic, social, temporal-memory, metacognitive-monitor, and executive-control. These are engineering coordinates for model comparison, not a canonical taxonomy of consciousness and not the eight Leary/Wilson circuits. The channel list is a working design choice; empirical work must validate or replace it.
+
+### C05 — multidimensional state
+
+For sheet \(s\in\{+,-\}\), node \(i\), and operational channel \(a\), the state is \(x_{sia}\). A channel-coupling matrix \(K_{ab}\) is explicit and independently ablatable. No scalar “consciousness score” is formed. A useful next test is whether the multidimensional model predicts held-out neural/behavioral variables better than (i) a single-channel model and (ii) a channel-shuffled control, with complexity penalties and preregistered outcomes.
+
+### C06 — recursive monitoring, carefully bounded
+
+The model adds a leaky trace \(m\) and a monitor \(q\) of the absolute prediction residual \(|x-m|\). This is a minimal second-order monitoring mechanism, **not yet metacognition in the full psychological sense**: it has no explicit confidence calibration, report, counterfactual reasoning, or learned model of its own inference. C06 therefore remains a candidate mechanism. It must be compared with no-monitor, shuffled-monitor, and calibrated confidence/report baselines. If \(q\) adds no out-of-sample predictive or causal value, the recursive-monitor hypothesis fails.
+
+### C07 — PSU two-sheet / cross-dimensional coupling
+
+The state has two sheets with symmetric coupling \(\kappa\), plus an explicit cross-channel matrix \(K\). The implementation makes sheet exchange symmetry testable and allows \(\kappa=0\) ablation. This is a mathematical two-sheet architecture, not evidence for anatomical hemispheres or a physical PSU substrate. The exchange-symmetry test is exact only for exchange-symmetric initial conditions and drives; asymmetric conditions are expected to break trajectory-level equality even when the equations remain equivariant.
+
+### C08 — phenomenal bridge
+
+There is deliberately **no phenomenal coordinate in the simulated state**. Adding an unobservable variable and fitting it to the same operational metrics would be circular. The code exposes an explicit status returning OPEN. A bridge requires a separately specified psychophysical identity/law, independently characterized phenomenology, and risky predictions that distinguish the proposal from IIT, GNWT, recurrent-processing, higher-order, and predictive-processing accounts. Access, report, attention, memory, or monitoring cannot be relabelled as phenomenal experience.
+
+### C05–C08 acceptance gates
+
+- M1: preregister channel definitions and show measurement reliability; test single-channel, full-channel, and channel-shuffled models on held-out data.
+- M2: establish whether the monitor tracks calibrated metacognitive accuracy rather than generic prediction error.
+- M3: compare symmetric two-sheet, uncoupled, asymmetric, and degree-/capacity-matched null architectures.
+- M4: leave phenomenal status OPEN until an independently testable psychophysical bridge is derived; do not infer it from model outputs.
+
+The new unit tests verify dimensions, finite trajectories, exchange-symmetric trajectories under symmetric initial conditions, uncoupled-sheet independence, cross-channel influence, and input validation. They do not test awareness or phenomenal consciousness.
