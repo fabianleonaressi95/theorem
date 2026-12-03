@@ -121,7 +121,10 @@ def _bivector(free, base, p, r, I, placement, mode,
     if placement == "aw":
         face_base = base
     else:
-        face_base = base | sum(1 << axis for axis in I)
+        # The complementary placement moves the I-face to the upper
+        # complementary (J) boundary, not along its own free I axes.
+        face_base = base | sum(
+            1 << axis for axis in free if axis not in I)
     Bface = c.face_wedge_coframe(
         face_base, I[0], I[1], links, edge_values)
     if face_base != base:
