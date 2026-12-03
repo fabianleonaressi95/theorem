@@ -302,3 +302,51 @@ This is a possible research programme, but it does not yet close the predictive 
 
 This strengthens rather than weakens the earlier conclusion: Pellis himself identifies the right next steps, but the current manuscript has not yet supplied an independently fixed dynamical selection principle.
 
+
+
+## 11. Reproducible implementation and a correction to the Unity Formula status
+
+The executable audit is now in `audits/pellis_constant_audits.py`, with tests in `tests/test_pellis_constant_audits.py` and CI in `.github/workflows/pellis-constant-audits.yml`. Usage and assumptions are documented in `docs/PELLIS_CONSTANT_AUDITS.md`.
+
+### GSR: convex-hull statement made explicit
+
+Section 11 says the eigenvalues decay as \(\varphi^{-n}\) and uses a normalized modal state. For a self-adjoint diagonal operator with this spectrum and no additional scale factor,
+\[
+\langle R\rangle=\sum_n |c_n|^2\varphi^{-n},\qquad
+|c_n|^2\geq0,\quad\sum_n|c_n|^2=1.
+\]
+This is a convex combination, so it lies in the convex hull of the eigenvalues. If indexing starts at zero, \(0<\langle R\rangle\leq1\); if it starts at one, the upper bound is \(\varphi^{-1}\). Thus it cannot equal the inverse fine-structure constant without an additional scale/prefactor or a different spectrum. Moreover, the phrase “any convergent φ-series” is too broad for a normalized expectation: signed coefficients or coefficients outside the probability simplex cannot be represented as \(|c_n|^2\). The script makes the spectral scale and index convention explicit rather than silently assuming them away.
+
+This remains a conditional audit of the operator as stated in §11. Equations (112)–(117) contain a more general hierarchy over shell and harmonic labels; a complete spectral reconstruction must establish whether multiplicities or prefactors change the spectrum used in §11. The source's own text identifies the missing independent derivation of the coefficients and dynamical selection of the state (around equations 131 and the subsequent predictive criteria).
+
+### Unity Formulas: exact dependency chain and numerical diagnostic
+
+The source gives
+\[
+l_{Pl}=\sqrt{\hbar G/c^3},\quad
+\alpha_G=Gm_e^2/(\hbar c),\quad
+a_0=\hbar/(\alpha m_ec).
+\]
+Substitution yields
+\[
+\alpha^2\alpha_G a_0^2=\hbar G/c^3=l_{Pl}^2,
+\]
+so Eq. (43), \(l_{Pl}=\alpha\sqrt{\alpha_G}a_0\), is an algebraic identity under these definitions. It is not a new independent constraint.
+
+The next step introduces the distinct micro-lattice premise: exactly \(N_A\) cells fit along the hydrogen/Bohr radius, each with separation \(2e l_{Pl}\), i.e.
+\[
+N_{cells}=a_0/(2e l_{Pl}).
+\]
+Then Eq. (44), \(4e^2\alpha^2\alpha_G N_A^2=1\), follows algebraically if \(N_A\) is identified with that geometrically defined cell count. Thus Eq. (44) is not an independent derivation of Avogadro's constant unless the cell structure and spacing are independently derived.
+
+Using the source's CODATA-era inputs (\(\alpha=0.0072973525693\), \(G=6.67430\times10^{-11}\), \(m_e=9.1093837015\times10^{-31}\,kg\), \(\hbar=1.054571817\times10^{-34}\,J\,s\), exact \(c\), and exact SI \(N_A\)), the script obtains:
+- \(\alpha_G\approx1.7518093951\times10^{-45}\);
+- \(l_{Pl}\approx1.6162550239\times10^{-35}\,m\);
+- \(a_0\approx5.2917721058\times10^{-11}\,m\);
+- \(N_{cells}\approx6.0223607545\times10^{23}\), about \(+36.53\) ppm relative to the exact SI Avogadro constant;
+- Eq. (44) left side with measured \(N_A\): \(0.9999269421\), residual \(-7.31\times10^{-5}\);
+- Eq. (44) left side with \(N_{cells}=a_0/(2e l_{Pl})\): exactly 1 up to floating-point rounding, by construction.
+
+The quoted relative standard uncertainty of \(G\) is \(2.2\times10^{-5}\), giving a G-only relative uncertainty of about \(1.1\times10^{-5}\) in \(N_{cells}\). The 36.5 ppm offset is about 3.32 times this G-only standard uncertainty. This is a diagnostic, not a complete correlated uncertainty analysis; it should be revisited with a consistent CODATA covariance treatment and the exact source-era values. It must not be presented as a decisive statistical rejection on this calculation alone.
+
+**Status after implementation:** code-level checks are defined; CI is configured. The algebraic identity and conditional convex-hull bound are tested by unit tests. No physical model is validated and no independent experimental prediction has been established.
