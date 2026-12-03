@@ -10,15 +10,16 @@ from audits import rgs_q6_link_cartan_feec as q
 def add(A,B): return q.madd(A,B)
 def sub(A,B): return q.msub(A,B)
 def scale(a,A): return q.mscale(a,A)
+def adjoint(G,X): return q.mm(q.mm(G,X),q.inv(G))
 
 def covariant_edge_difference(u,v,section,links=q.LINKS):
     """(D_A phi)_uv = Ad(U_uv) phi_v - phi_u, based at u."""
-    return sub(q.spin_action(q.link(u,v,links),section[v]),section[u])
+    return sub(adjoint(q.link(u,v,links),section[v]),section[u])
 
 def face_covariant_defect(face,section,links=q.LINKS):
     """Holonomy obstruction (D_A^2 phi)_f = Ad(H_f)phi_base - phi_base."""
     H=q.face_holonomy(face,links)
-    return sub(q.spin_action(H,section[face[0]]),section[face[0]])
+    return sub(adjoint(H,section[face[0]]),section[face[0]])
 
 def face_holonomy_left_log_derivative(face,key,generator,links=q.LINKS):
     """Return delta H H^-1 for U_key(t)=exp(tX)U_key, exactly by insertion.
@@ -37,10 +38,10 @@ def face_holonomy_left_log_derivative(face,key,generator,links=q.LINKS):
         if (a,b)==key:
             hits+=1
             if (u,v)==key:
-                Y=q.spin_action(P,generator)
+                Y=adjoint(P,generator)
             else:
                 Pinv=q.mm(P,q.inv(q.link(u,v,links)))
-                Y=scale(-1,q.spin_action(Pinv,generator))
+                Y=scale(-1,adjoint(Pinv,generator))
             result=add(result,Y)
         P=q.mm(P,q.link(u,v,links))
     if hits!=1:
@@ -49,15 +50,15 @@ def face_holonomy_left_log_derivative(face,key,generator,links=q.LINKS):
 
 def section_covariance_error(face,section,links,gauge):
     U2=q.gauge_transform_links(links,gauge)
-    phi2={v:q.spin_action(gauge[v],x) for v,x in section.items()}
+    phi2={v:adjoint(gauge[v],x) for v,x in section.items()}
     for n in range(4):
         u,v=face[n],face[(n+1)%4]
         lhs=covariant_edge_difference(u,v,phi2,U2)
-        rhs=q.spin_action(gauge[u],covariant_edge_difference(u,v,section,links))
+        rhs=adjoint(gauge[u],covariant_edge_difference(u,v,section,links))
         if q.err(lhs,rhs)>2e-8: return q.err(lhs,rhs)
     before=face_covariant_defect(face,section,links)
     after=face_covariant_defect(face,phi2,U2)
-    expected=q.spin_action(gauge[face[0]],before)
+    expected=adjoint(gauge[face[0]],before)
     return q.err(after,expected)
 
 def audit():
