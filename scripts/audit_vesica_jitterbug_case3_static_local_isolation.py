@@ -148,8 +148,13 @@ def audit():
     z = pack_candidate()
     r = residual(z)
     J = analytic_jacobian(z)
-    Jfd = finite_difference_jacobian(z)
-    fd_gap = float(np.linalg.norm(J-Jfd)/max(1.0, np.linalg.norm(Jfd)))
+    fd_gaps = {}
+    for step in (1e-5, 1e-6, 1e-7):
+        Jfd = finite_difference_jacobian(z, step=step)
+        fd_gaps[f"{step:.0e}"] = float(
+            np.linalg.norm(J-Jfd)/max(1.0, np.linalg.norm(Jfd))
+        )
+    fd_gap = fd_gaps["1e-06"]
 
     # Unit scales are physically natural here: lengths are normalized to one,
     # offsets/coordinates are in the same length unit, and angles are radians.
@@ -183,8 +188,8 @@ def audit():
         "parameters": {"theta_C": float(z[44]), "theta_D": float(z[45])},
         "max_abs_residual": float(np.max(np.abs(r))),
         "residual_l2": float(np.linalg.norm(r)),
+        "analytic_vs_central_fd_relative_frobenius_gap_by_step": fd_gaps,
         "analytic_vs_central_fd_relative_frobenius_gap": fd_gap,
-        "fd_steps": [1e-5, 1e-6, 1e-7],
         "raw_jacobian": {
             "shape": list(J.shape),
             "singular_values": singular.tolist(),
