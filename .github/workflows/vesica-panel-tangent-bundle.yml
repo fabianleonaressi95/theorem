@@ -1,0 +1,34 @@
+name: Vesica panel tangent-bundle holonomy
+
+on:
+  pull_request:
+    paths:
+      - "audits/jitterbug_panel_frames.py"
+      - "scripts/audit_vesica_c6_jitterbug_panel_cycle.py"
+      - "scripts/audit_vesica_panel_tangent_bundle.py"
+      - "tests/test_vesica_panel_tangent_bundle.py"
+      - "research/VESICA_PANEL_TANGENT_BUNDLE_HOLONOMY_2026-12-03.md"
+      - ".github/workflows/vesica-panel-tangent-bundle.yml"
+  push:
+    branches:
+      - "research/vesica-panel-tangent-bundle-holonomy-2026-12-03"
+    paths:
+      - "scripts/audit_vesica_panel_tangent_bundle.py"
+      - "tests/test_vesica_panel_tangent_bundle.py"
+      - ".github/workflows/vesica-panel-tangent-bundle.yml"
+  workflow_dispatch:
+
+jobs:
+  tangent-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numerical dependency
+        run: python -m pip install numpy
+      - name: Run panel tangent-bundle holonomy audit
+        run: python scripts/audit_vesica_panel_tangent_bundle.py --ds 0.02
+      - name: Run regression tests
+        run: python -m unittest tests.test_vesica_panel_tangent_bundle -v
