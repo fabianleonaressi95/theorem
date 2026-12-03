@@ -36,7 +36,7 @@ def mat_sub(A, B):
 
 
 def mat_mul(A, B):
-    return [[sum(A[i][k] * B[k][j] for k in range(len(B)), 0j)
+    return [[sum((A[i][k] * B[k][j] for k in range(len(B))), 0j)
              for j in range(len(B[0]))] for i in range(len(A))]
 
 
