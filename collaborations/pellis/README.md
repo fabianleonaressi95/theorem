@@ -16,7 +16,8 @@ This folder contains the source-grounded technical material and the four-documen
 
 ## Bibliography and source review
 
-- [12 — Consolidated bibliography review from the repository and prior conversations](12_CONSOLIDATED_BIBLIOGRAPHY_REVIEW.md) — critical source map for Q6/Cartan/FEEC, Pellis papers, spin geometry, emergent spacetime, the 2 December literature scrape, and earlier chat references including rishons, Corbucci, Haramein/PSU, QCD dark energy and unresolved Medium/parastatistics citations.
+- [12 — Consolidated bibliography review from the repository and prior conversations](12_CONSOLIDATED_BIBLIOGRAPHY_REVIEW.md) — broad source map and recovered references from earlier chats.
+- [13 — Core bibliography and source-level audit](13_CORE_BIBLIOGRAPHY_AND_SOURCE_AUDIT.md) — 25-source prioritized core, source-status corrections, Pellis corpus inventory, eight-paper Facebook discovery shortlist, and separate annex for Rishons, Alfaro/FDT, Corbucci, Haramein/PSU, Ighina and related leads.
 
 ## Supporting technical notes
 
