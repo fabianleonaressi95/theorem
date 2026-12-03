@@ -20,13 +20,11 @@ P_{12}M=MP_{64}.
 
 Equivalently, (M_{s+3,i+16}=M_{s,i}), with indices reduced modulo 12 and 64. Both permutations have order four and act freely. Thus (M) is an intertwiner for two permutation representations of (C_4).
 
-The arithmetic factorizations
+The arithmetic factorization
 \[
-\mathbb Z_{12}\cong\mathbb Z_3\times\mathbb Z_4,
-\qquad
-\mathbb Z_{64}\cong\mathbb Z_{16}\times\mathbb Z_4
+\mathbb Z_{12}\cong\mathbb Z_3\times\mathbb Z_4
 \]
-make the action transparent: (C_4) increments the (mathbb Z_4) coordinate in both index sets, while the (mathbb Z_3) and (mathbb Z_{16}) coordinates remain fixed. This is the precise sense in which the (3\times4) and (16\times4) decompositions are coupled. It does **not** identify the separate CRT coordinates with physical states.
+is a genuine Chinese-remainder isomorphism because 3 and 4 are coprime. For the Gate positions, do **not** write \(\mathbb Z_{64}\cong\mathbb Z_{16}\times\mathbb Z_4\): 16 and 4 are not coprime, and that direct-product group is not cyclic. What is valid is a decomposition of the \(C_4\)-set of Gate positions into 16 free orbits: write each index uniquely as \(i=b+16q\), with \(b\in\{0,\ldots,15\}\) and \(q\in\mathbb Z_4\). The generator \(i\mapsto i+16\) fixes \(b\) and increments \(q\). Thus the row index set is a \(C_4\)-set with 3 free orbits, and the column index set is a \(C_4\)-set with 16 free orbits. This is the precise coupled-action statement; only the 12-index decomposition uses the CRT group isomorphism. It does **not** identify these coordinates with physical states.
 
 ## 2. Exact matrix checks
 
