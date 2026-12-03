@@ -43,3 +43,22 @@ The independently reconstructed Gray-path tangent is also inserted into the body
 ## Next decision
 
 If the body-and-pin Jacobian has internal null modes, the next model must identify which physical feature removes them: actual rod connectivity and hinge geometry, an actuator/drive constraint, additional contacts, or a variational/dynamic law. Only constraints supported by the actual mechanism specification should be added.
+
+
+## Numerical validation
+
+GitHub Actions run **47140660213** completed successfully. The exact C6 audit, 3D frame audit, centroid/edge-ray transport refinements, path-derived angular-velocity audit, body-and-pin Jacobian audit, and the full targeted regression suite passed (**13 tests**).
+
+At five continuation samples (indices 0, 9, 19, 28, 37; ds=0.02), the 36-by-48 Jacobian had:
+- rank exactly **36** at every sample;
+- nullity exactly **12** at every sample;
+- six global Euclidean modes, with residual **0**;
+- therefore a six-dimensional internal infinitesimal mechanism space after quotienting global rigid motions.
+
+The smallest singular value among the reported samples decreased from 0.55923 to 0.43202 and remained well separated from the numerical rank threshold (about 2.61e-14). The Gray-path tangent satisfies the assembled body-pin constraints with maximum residual **1.2271e-3** at this finite-difference resolution.
+
+## Mechanical conclusion
+
+For this idealized 8-rigid-triangle/12-point-joint model, the actual 24 struts and their triangular rigidity do **not** select a unique one-parameter motion: the unconstrained assembly has six internal infinitesimal mechanisms in addition to global rigid motion. The Gray continuation is one symmetry-reduced admissible branch, not the unique motion of the unconstrained mechanism.
+
+This is the key new obstruction. To select a physical path/connection, we must now identify a real additional constraint or law (for example a specified actuator/drive, additional contact/guide constraints, or a justified energy/dynamic principle). We must not add such constraints merely to force the desired result. The rank count is infinitesimal; finite-mobility and nonlinear constraint analysis remain open.
