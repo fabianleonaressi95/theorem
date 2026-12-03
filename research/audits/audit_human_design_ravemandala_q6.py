@@ -102,6 +102,12 @@ def main() -> None:
     for rotation in (SIGN_WIDTH, 2 * SIGN_WIDTH):
         assert any((b + rotation) % TURN not in gate_boundaries for b in gate_boundaries)
     assert all((b + 3 * SIGN_WIDTH) % TURN in gate_boundaries for b in gate_boundaries)
+    # No reflection in the zodiac dihedral group D12 preserves the Gate grid.
+    reflection_preserving = [
+        k for k in range(12)
+        if all((k * SIGN_WIDTH - b) % TURN in gate_boundaries for b in gate_boundaries)
+    ]
+    assert reflection_preserving == []
 
     hamming = []
     for i, gate in enumerate(GATE_ORDER):
@@ -140,6 +146,8 @@ def main() -> None:
         "incidence_matrix_units": "eighths of a degree; rows=12 signs; columns=64 Gates in Mandala order",
         "incidence_matrix_c4_equivariant": c4_incidence,
         "first_nontrivial_rotation_preserving_gate_partition": "90 degrees (3 signs, 16 Gates)",
+        "zodiac_D12_reflections_preserving_gate_partition": [],
+        "intersection_with_zodiac_D12_as_partition_symmetries": "C4 rotations only",
         "gate_sign_overlap_total_degrees": "360",
         "gate_order_is_permutation": True,
         "king_wen_bit_convention": "bottom-to-top; yang=1; yin=0",
