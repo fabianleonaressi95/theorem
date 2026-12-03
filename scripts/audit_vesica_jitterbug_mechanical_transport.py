@@ -145,7 +145,7 @@ def audit() -> dict:
         and max(x["max_joint_point_velocity_mismatch"] for x in reports) < 2e-5
         and max(x["max_transverse_relative_angular_velocity"] for x in reports) < 2e-5
         and max(rate_diffs) < 2e-5
-      and max(x["max_abs_dap_axis_cosine_minus_one_third"] for x in coarse) < 2e-8
+      and max(x["max_abs_dap_axis_cosine_minus_one_third"] for x in reports) < 2e-8
     )
     return {
         "status": "PASS" if accepted else "FAIL",
@@ -167,15 +167,23 @@ def audit() -> dict:
             "max_abs_hinge_rate_difference": float(max(rate_diffs)),
             "per_sample_max_abs_differences": [float(x) for x in rate_diffs],
         },
+        "alpha_geometry": {
+            "definition": "alpha = arccos(n_a dot n_b) for the two DAP axes",
+            "expected_cosine": 1.0/3.0,
+            "alpha_rad": float(np.arccos(1.0/3.0)),
+            "max_abs_cosine_error": max(x["max_abs_dap_axis_cosine_minus_one_third"] for x in reports),
+            "status": "NUMERICALLY_CHECKED_ON_M_O_REFERENCE_BRANCH",
+        },
         "residuals": {
             "max_joint_point_velocity_mismatch": max(
                 x["max_joint_point_velocity_mismatch"] for x in reports),
             "max_transverse_relative_angular_velocity": max(
                 x["max_transverse_relative_angular_velocity"] for x in reports),
+            "max_abs_dap_axis_cosine_minus_one_third": max(x["max_abs_dap_axis_cosine_minus_one_third"] for x in reports),
         },
         "samples": reports,
         "epistemic_status": (
-            "NUMERICALLY_RECONSTRUCTED_KINEMATIC_TANGENT_AND_HINGE_RATES; "
+            "NUMERICALLY_RECONSTRUCTED_DAP_ALPHA_GEOMETRY_AND_KINEMATIC_TANGENT; "
             "NOT_A_FINITE_CARTAN_CONNECTION; NOT_PHYSICAL_TIME_OR_DYNAMICS; "
             "NO_CURVATURE_CLAIM"
         ),
