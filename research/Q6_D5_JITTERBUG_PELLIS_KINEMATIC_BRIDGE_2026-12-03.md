@@ -186,3 +186,81 @@ The proposed bridge must be weakened or rejected if any of the following occurs:
 - H. F. Verheyen, *The complete set of Jitterbug transformers and the analysis of their motion*, *Computers & Mathematics with Applications* 17 (1989), 203–250, cited by Stachel.
 - G. Kiper and E. Söylemez, “Homothetic Jitterbug-like linkages,” *Mechanism and Machine Theory* 51 (2012), 145–158, DOI: 10.1016/j.mechmachtheory.2011.11.014.
 - Related Q6/D5 exact construction: PR #736, https://github.com/fabianleonaressi95/theorem/pull/736
+
+
+## 8. Numerical screw-theory audit of the octahedral branch M_O
+
+This section turns the shared-vertex condition into an explicit panel-level Jacobian for Stachel's M_O construction.
+
+### 8.1 Reconstructing the eight rigid panels
+
+Take a regular octahedron with vertices
+\[
+(\pm a,0,0),\quad(0,\pm a,0),\quad(0,0,\pm a),
+\qquad a=1/\sqrt2,
+\]
+so its edge length is one. Its eight faces are indexed by sign triples
+\[
+f=(s_1,s_2,s_3)\in\{-1,+1\}^3.
+\]
+In each face, inscribe the equilateral triangle by placing one panel vertex on each of its three edges, using the same oriented edge-division parameter t. The orientation of each face is chosen outward; the parity s_1s_2s_3 determines whether the local interpolation parameter is t or 1-t. This makes the two panels adjacent to any octahedron edge select exactly the same physical point.
+
+The side length before dilation is
+\[
+\ell(t)=\sqrt{3t^2-3t+1},
+\]
+as in Stachel. Dilating all points by 1/ell(t) makes all eight panels rigid unit-side equilateral triangles. This produces 8 rigid panels and 12 common panel vertices (the 12 octahedron edges).
+
+### 8.2 Special-joint screw constraints
+
+At a special HEUREKA joint shared by panels f and g, let x be the common spatial point and n_f,n_g the unit normals of the two panel planes. Stachel's special joint uses a connecting sector with two rotational axes perpendicular to the corresponding panel planes. Its instantaneous relative angular velocity must therefore lie in
+\[
+\operatorname{span}\{n_f,n_g\}.
+\]
+The four scalar joint constraints are
+\[
+v_f+\omega_f\times x
+=
+v_g+\omega_g\times x,
+\]
+(three point-velocity equations) and
+\[
+(\omega_f-\omega_g)\cdot(n_f\times n_g)=0,
+\]
+(one angular equation). Here (v,omega) is the spatial twist, with point velocity v+omega cross x.
+
+Grounding one panel leaves 7×6=42 unknown twist components. Twelve special joints contribute 12×4=48 scalar rows, giving a 48×42 constraint Jacobian J(t). The overconstrained count alone does not determine mobility; its rank must be computed.
+
+### 8.3 Reproducible numerical result
+
+Added:
+- `scripts/audit_jitterbug_mo_jacobian.py`
+- `tests/test_jitterbug_mo_jacobian.py`
+
+The script reconstructs the eight panels, checks closure at all twelve joints, forms J(t), computes its singular values, and independently differentiates the explicit panel frames along t to test the M_O tangent.
+
+At nine sample values
+\[
+t\in\{0.05,0.1,0.25,(3-\sqrt5)/2,1/2,
+(\sqrt5-1)/2,0.75,0.9,0.95\},
+\]
+the finite-difference calculation returns:
+- 8 panels and 12 special joints;
+- Jacobian size 48×42;
+- numerical rank 41 and nullity 1 at every sample;
+- maximum joint-position mismatch below 10^{-15} in the authoring calculation;
+- relative residual ||J(t)q'(t)||/||q'(t)|| below 10^{-9} in the authoring calculation.
+
+The committed regression tests use conservative tolerances (10^{-9} for closure and 10^{-6} for tangent residual). The rank threshold is relative to the largest singular value (10^{-8}).
+
+**Epistemic status:** NUMERICALLY_VERIFIED for the specified reconstructed M_O geometry and the stated two-axis special-joint model. This is stronger than merely checking a few shared-vertex velocities: it checks the full 48×42 instantaneous constraint system and the explicit one-parameter tangent. It is not yet an exact symbolic rank proof, a global integration theorem, or a test of Stachel's separate M_T branch. The result is conditional on the precise joint interpretation stated above; it should be checked against the physical HEUREKA joint drawings before claiming a complete hardware model.
+
+### 8.4 Next falsifiable steps
+
+1. Replace the finite-difference frame derivative with closed-form derivatives in t and certify the null vector symbolically.
+2. Prove the rank is 41 on the full open interval, isolating any exceptional parameter values.
+3. Build the independent tetrahedral M_T panel construction and its own joint Jacobian; do not infer it from M_O.
+4. Compute the induced action of W(D3) on the 12 joints, oriented joint axes and Jacobian rows, and test equivariance.
+5. Compare the resulting 24-element panel/joint representation with Stachel's reported even permutations of the four face axes.
+
+The Stachel source explicitly defines the special joints and proves the constrained M_O and M_T branches; it also gives the M_O vertex trajectory used in the earlier section. See pp. 449–456 and 457 of the source cited above.
