@@ -23,6 +23,11 @@ class Q6CubicalCartan4DPairingTests(unittest.TestCase):
         self.assertEqual(len(C), 160)
         self.assertNotEqual(p.pairing_3_1(C, {q.q6_edges()[0][:2]: q.lorentz_sl2_basis()[0]}), 0.0)
 
+    def test_pairing_uses_all_160_primal_three_cells(self):
+        C = {cell: antisym(n+1) for n, cell in enumerate(c.q6_three_cells())}
+        self.assertEqual(len(C), 160)
+        self.assertNotEqual(p.pairing_3_1(C, {q.q6_edges()[0][:2]: q.lorentz_sl2_basis()[0]}), 0.0)
+
     def test_pairing_is_linear_in_link_variation(self):
         C = {cell: antisym(n+1) for n, cell in enumerate(c.q6_three_cells())}
         edges = q.q6_edges()[:3]
