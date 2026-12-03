@@ -17,6 +17,7 @@ It brings together source literature, manuscript records, reproducible computati
 
 ## Research scope
 - [Human Design Rave Mandala ↔ 12-sector cycle ↔ Q6](research/HUMAN_DESIGN_RAVEMANDALA_Q6_12SECTOR_BRIDGE.md) — exact 64 Gate / 12 sign overlay, 76-cell common refinement, 12×64 rational incidence matrix, surviving C4 angular equivariance (90° = 3 signs = 16 Gates), and failure of that action to preserve Q6 adjacency. Matrix: `research/data/HUMAN_DESIGN_GATE_SIGN_INCIDENCE_EIGHTHS_DEG.csv`; audit: `research/audits/audit_human_design_ravemandala_q6.py`. No physical identification is asserted.
+- [C4-equivariant operator bridge for the 12×64 incidence structure](research/HUMAN_DESIGN_Q6_C4_OPERATOR_BRIDGE.md) — exact integer-lattice map, full row rank 12, sector and Gate Gram operators, C4-isotypic decomposition, and the explicit Q6-adjacency obstruction. Smith normal form and exact Fourier blocks remain open.
 
 - [Aqua-Matrix Universe — critical audit and RGS–PRISM research interface](research/aqua_matrix_universe/README.md) — source-grounded audit of §§5, 9, 17, 19 and 25 of the user-provided manuscript; separates correct algebra/arithmetic from circular derivations, inconsistent lightning-table values, underdetermined cosmological inputs, and unclosed gravastar matching. Includes a reproducible arithmetic script and tests; no unified-field or emergent-spacetime claim is promoted.
 
