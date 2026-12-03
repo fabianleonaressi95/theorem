@@ -28,6 +28,7 @@ The main research strands include:
 
 - [RGS coframe and spin-connection follow-up (2026-11-27)](docs/RGS_COFRAME_SPIN_CONNECTION_RECOVERED_IMPLEMENTATIONS_2026-11-27.md) — maps the deterministic 64-site vierbein reconstruction, static 3+1 lift, analytic Ellis coframe jet and local torsion-free Levi-Civita kernel found in the companion repository. Keeps derivatives of the 64 site coframes, continuum-to-Q6 holonomy identification, SU(2) reduction and TEGR inertial connection explicitly OPEN.\n\n- [RGS–Ellis radial reparametrization audit (2026-11-27)](audits/RGS_ELLIS_RADIAL_REPARAMETRIZATION_2026-11-27.md) — proves the unique global minimum of the stated areal-radius profile and the exact monotone reparametrization to the Ellis radial form, while explicitly classifying the wormhole identification as conditional on a separately chosen spatial metric. It does not claim that the original RGS ansatz derives the Ellis metric, lapse, Einstein source, or a valid global raccordo.
 
+- **PSU–Anti-Twin P3 constraint audit (2026-12-03):** [P3.2 relative-Lorentz and ADM bimetric constraint audit](research/P3_2_RELATIVE_LORENTZ_AND_ADM_BIMETRIC_CONSTRAINT_AUDIT_2026-12-03.md) separates the symmetric-vierbein equation from the primary/secondary scalar constraint needed to remove the Boulware–Deser mode. It records the common-foliation and lapse-linearity requirements; explicit β-current, convention-fixed shift map and full Poisson-bracket closure remain OPEN.
 - **RGS–PSU–PRISM:** discrete geometric structures, variable-space limits, Dirichlet forms, Hodge operators, and candidate continuum descriptions.
 - **Q6 multifractal log / anisotropic triplets / Cartan torsion** — [finite reconstruction and regression specification](research/Q6_MULTIFRACTAL_LOG_ANISOTROPIC_TRIPLETS_CARTAN_TORSION.md), cross-linked to the PSU–Q6–Fuller pressure model; distinguishes geometric Cartan torsion from integral homology torsion.
 - **Stochastic metallic/supergolden multifractal scales** — [seeded log-algebra and admissibility specification](research/Q6_STOCHASTIC_MULTIFRACTAL_LOGS_METALLIC_SUPERGOLDEN.md), with reproducible sparse integer combinations, positivity, and optional contraction by rejection rather than clipping.
@@ -816,3 +817,13 @@ Part of the RGS–PSU–PRISM–Q6 research ecosystem:
 ## Post-quantum ledger research
 
 - [Q6–PRISM post-quantum ledger architecture](research/Q6_PRISM_PQC_LEDGER_ARCHITECTURE.md) — hybrid design separating Q6 state topology, Merkle/hash integrity, standardized post-quantum authentication, BFT consensus, and optional Hodge/Cartan audit layers. The current Python core is a single-process reference prototype; PQC integration and distributed consensus remain open.
+
+
+## PSU–Anti-Twin / FDT–LQG / induced-gravity research bridge
+
+- [Integrated research dossier](research/PSU_ANTITWIN_FDT_LQG_SAKHAROV_PARASTATISTICS_2026-12-03.md) — links Manuel Alfaro's FDT/LQG proposal to the existing S011 action, Q6 two-sheet spectral audit, PSU–Anti-Twin hypothesis, Sakharov induced gravity, and the 2026 quantum-permutation/parastatistics result. Source claims and established results are kept separate.
+- [Validation register P1–P10](open-problems/PSU_ANTITWIN_FDT_LQG_VALIDATION_2026-12-03.md) — source recovery, PSU ontology, two-sheet constraints, Lorentzian continuum, statistics, SUSY, induced action, wormhole regularity, FDT measurement map and spectral convergence.
+- [P3 two-sheet Einstein–Cartan action](research/P3_TWO_SHEET_EINSTEIN_CARTAN_PSU_ANTITWIN_2026-12-03.md) — independent coframes/connections, wedge interaction and formal variations.
+- [P3.1 canonical 3+1 analysis](research/P3_1_CANONICAL_3PLUS1_TORSIONLESS_BIMETRIC_BRANCH_2026-12-03.md) — primary constraint skeleton and the conditional reduction to standard ghost-free metric bimetric gravity on the torsionless symmetric-vierbein branch; general torsionful stability remains open.
+- Existing foundations: [S011 / PR #210](https://github.com/fabianleonaressi95/theorem/pull/210), [Q6 two-sheet ZPE audit / PR #682](https://github.com/fabianleonaressi95/theorem/pull/682), [discrete Cartan Q6–PSU–Anti-Twin proposal](research/DISCRETE_CARTAN_Q6_PSU_ANTITWIN_CONSTRUCTION_PROPOSAL_2026-11-27.md).
+
