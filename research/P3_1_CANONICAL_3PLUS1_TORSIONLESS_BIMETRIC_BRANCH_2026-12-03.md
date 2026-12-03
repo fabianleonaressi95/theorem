@@ -141,3 +141,7 @@ The proposed baseline fails if any of the following occurs:
 - the proportional background has a wrong-sign kinetic term or an unstable massive mode.
 
 **Conclusion:** the canonical split identifies the primary constraints and, more importantly, a tractable torsionless vacuum branch that reduces to standard ghost-free bimetric gravity under explicit assumptions. The general torsionful PSU–Anti-Twin theory remains unproved. The next rigorous deliverable is the explicit relative-Lorentz and lapse/shift reduction, not a physical wormhole claim.
+
+## 9. Relative-Lorentz and ADM follow-up
+
+See [P3.2 — Relative Lorentz equation and ADM constraint audit](P3_2_RELATIVE_LORENTZ_AND_ADM_BIMETRIC_CONSTRAINT_AUDIT_2026-12-03.md). It distinguishes the symmetric-vierbein condition from the primary/secondary scalar constraint pair and records the common-foliation, lapse-linearity and Poisson-bracket checks still required.
