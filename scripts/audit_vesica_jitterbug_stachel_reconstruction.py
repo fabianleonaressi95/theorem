@@ -90,7 +90,7 @@ def reconstruct(t: float) -> dict:
     for label, tri in triangles.items():
         lengths = [np.linalg.norm(tri[(q+1) % 3] - tri[q]) for q in range(3)]
         side_errors.extend(abs(float(x) - 1.0) for x in lengths)
-        face_joints = [j for j in joints if label in j["incident_faces"]]
+        face_joints = [j for j in joints if list(label) in j["incident_faces"]]
         dirs = [np.asarray(next(a["direction"] for a in j["axes"] if a["face"] == list(label)))
                 for j in face_joints]
         pts = [np.asarray(j["point"]) for j in face_joints]
