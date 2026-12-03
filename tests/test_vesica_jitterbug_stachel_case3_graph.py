@@ -19,8 +19,8 @@ class StachelCase3SphericalGraphTests(unittest.TestCase):
 
     def test_case3_face_identifications(self):
         graph = quotient_graph()
-        self.assertEqual(graph["face_edge_sets"]["Q1"].__len__(), 2)
-        self.assertEqual(graph["face_edge_sets"]["Q6"].__len__(), 2)
+        self.assertEqual(len(graph["face_edge_sets"]["Q1"]), 2)
+        self.assertEqual(len(graph["face_edge_sets"]["Q6"]), 2)
         self.assertEqual(graph["face_edge_sets"]["Q2"], graph["face_edge_sets"]["Q4"])
         self.assertEqual(graph["face_edge_sets"]["Q3"], graph["face_edge_sets"]["Q5"])
 
