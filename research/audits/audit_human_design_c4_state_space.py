@@ -127,8 +127,11 @@ def main() -> None:
     profile = modular_observability_profile(m, h, P)
     assert profile == [12, 24, 36, 48, 60, 64], profile
 
-    # A two-valued positive orbit-rate witness: nine rates are 2, seven are 1.
-    binary_rates = [1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 1, 2, 1, 2]
+    # A two-valued positive orbit-rate witness: eight rates are 2, eight are 1.
+    # Verified: cumulative profile reaches 64. The previously listed
+    # (1,2,2,1,2,2,1,2,1,2,2,1,1,2,1,2) pattern only reaches rank 63 mod 101
+    # and is NOT a certificate; do not reuse it.
+    binary_rates = [1, 2, 2, 2, 1, 2, 2, 1, 2, 1, 1, 1, 1, 2, 2, 1]
     d_binary = [
         [4050 * binary_rates[i % 16] if i == j else 0 for j in range(64)]
         for i in range(64)
@@ -140,7 +143,18 @@ def main() -> None:
     binary_profile = modular_observability_profile(m, h_binary, P)
     assert binary_profile == [12, 24, 36, 48, 60, 64], binary_profile
 
-    # Uniform D is only a scalar shift; it does not yield full observability.
+    # Unaugmented baseline D=0: the Krylov row space stabilizes at rank 34.
+    # Exact rational rank is 34 (proved by exact QQ rank of the k<=3 and k<=4
+    # block rows plus H-invariance of their span; see the companion document).
+    h_zero = [
+        [2 * k[i][j] + l_scaled[i][j] for j in range(64)]
+        for i in range(64)
+    ]
+    zero_profile = modular_observability_profile(m, h_zero, P)
+    assert zero_profile[:4] == [12, 23, 30, 34]
+    assert set(zero_profile[4:]) == {34}
+
+    # Uniform D is only a scalar shift of H; it gives the same rank profile.
     d_uniform = [
         [4050 if i == j else 0 for j in range(64)]
         for i in range(64)
@@ -150,7 +164,8 @@ def main() -> None:
         for i in range(64)
     ]
     uniform_profile = modular_observability_profile(m, h_uniform, P)
-    assert uniform_profile == [12, 24, 33, 37, 37, 37], uniform_profile
+    assert uniform_profile[:4] == [12, 23, 30, 34]
+    assert set(uniform_profile[4:]) == {34}
 
     print({
         "state_dimension": 64,
@@ -161,6 +176,7 @@ def main() -> None:
         "binary_two_value_rates": binary_rates,
         "binary_observability_rank_profile_GF101": binary_profile,
         "uniform_rate_observability_rank_profile_GF101": uniform_profile,
+        "unaugmented_D0_rank_profile_GF101": zero_profile,
         "modulus": P,
         "observability_rank_profile_GF101": profile,
         "rational_observability_rank": 64,
