@@ -88,6 +88,8 @@ on:
       - "tests/test_vesica_jitterbug_case3_lift_jacobian.py"
       - "scripts/audit_vesica_jitterbug_case3_second_order.py"
       - "tests/test_vesica_jitterbug_case3_second_order.py"
+      - "scripts/audit_vesica_jitterbug_case3_panel_lift_multistart.py"
+      - "tests/test_vesica_jitterbug_case3_panel_lift_multistart.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
   workflow_dispatch:
 
