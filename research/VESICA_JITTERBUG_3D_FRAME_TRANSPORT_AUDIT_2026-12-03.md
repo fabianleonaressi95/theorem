@@ -25,7 +25,7 @@ The Jitterbug incidence used here is a **point-joint** incidence: two triangular
 
 The ordered product
 [
-(R_1^T R_2)(R_2^T R_3)cdots(R_6^T R_1)=I
+`(R_1^T R_2)(R_2^T R_3) ... (R_6^T R_1) = I`
 ]
 is a telescoping identity for the chosen panel frames. It is labelled `FRAME_GAUGE_TELESCOPING_IDENTITY_NOT_PHYSICAL_HOLONOMY`. It cannot be cited as evidence that the physical Cartan curvature or a connection holonomy vanishes.
 
