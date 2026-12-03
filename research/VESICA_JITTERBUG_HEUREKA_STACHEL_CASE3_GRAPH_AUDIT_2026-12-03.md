@@ -16,32 +16,35 @@ The earlier audit's broad reference to Fig. 9 as a Case 3 figure was imprecise. 
 
 ## 2. Reconstructing the quotient graph
 
-Use a cube-symmetry representative with the following four named corners on (Q_1) and (Q_6):
+A cube vertex (K_{ijk}) is incident to the three spherical quadrangles (Q_i,Q_j,Q_k). The six cube faces therefore have these cyclic knot boundaries:
 
-| Cube corner | Stachel knot |
+| Face | Cyclic boundary |
 |---|---|
-| ((+,-,-)) | (K_{123}) |
-| ((-,+,-)) | (K_{145}) |
-| ((+,+,-)) | (K_{124}) |
-| ((-,-,-)) | (K_{246}) |
-| ((+,-,+)) | (K_{236}) |
-| ((-,+,+)) | (K_{456}) |
+| (Q_1) | (K_{123},K_{124},K_{145},K_{135}) |
+| (Q_6) | (K_{236},K_{246},K_{456},K_{356}) |
+| (Q_2) | (K_{123},K_{124},K_{246},K_{236}) |
+| (Q_4) | (K_{124},K_{145},K_{456},K_{246}) |
+| (Q_3) | (K_{123},K_{135},K_{356},K_{236}) |
+| (Q_5) | (K_{135},K_{145},K_{456},K_{356}) |
 
-The two remaining cube corners are left explicitly unnamed. The Case 3 quotient identifies the two pairs
+The two Case 3 identifications are
 [
-K_{123}sim K_{145},qquad K_{236}sim K_{456}.
+K_{123}sim K_{145}=A,qquad K_{236}sim K_{456}=B.
 ]
+Write (C=K_{124}), (D=K_{246}), (E=K_{135}), (F=K_{356}). The quotient has **six vertices and seven distinct bars**:
+[
+A-C, C-D, D-B, B-A,quad A-E, E-F, F-B.
+]
+The two surviving quadrangles are
+[
+Q_2=Q_4:quad A-C-D-B-A,
+]
+[
+Q_3=Q_5:quad A-E-F-B-A.
+]
+The remaining quadrangles collapse to the dyads (A-C-A-E) and (B-D-B-F). The two surviving quadrangles share the edge (A-B).
 
-The resulting quotient has **six vertices and seven distinct bars**. Its two non-degenerate quadrangles are:
-[
-Q_2=Q_4:quad A-C-E-B-A,
-]
-[
-Q_3=Q_5:quad A-D-F-B-A,
-]
-where (A=[K_{123}]=[K_{145}]) and (B=[K_{236}]=[K_{456}]). The remaining two quadrangles (Q_1,Q_6) collapse to dyads. The two surviving quadrangles share the edge (A-B).
-
-The complete cube incidence, quotient classes, and seven edge classes are generated in `scripts/audit_vesica_jitterbug_stachel_case3_graph.py`, rather than guessed from the Case 2 drawing.
+The implementation generates the full cube incidence from these labelled face boundaries, applies the two equivalence relations, and verifies all four face identities.
 
 ## 3. Spherical bar length
 
@@ -57,7 +60,7 @@ n_icdot n_j=rac13.
 
 ## 4. Explicit two-parameter realization
 
-Fix two adjacent framework nodes (A,Bin S^2) at distance (alpha). Each surviving quadrangle is a spherical four-bar loop with the same side length (alpha). The first loop (A-C-E-B-A) can flex through one parameter (	heta_C); independently, the second loop (A-D-F-B-A) can flex through (	heta_D).
+Fix two adjacent framework nodes (A,Bin S^2) at distance (alpha). Each surviving quadrangle is a spherical four-bar loop with the same side length (alpha). The first loop (A-C-D-B-A) can flex through one parameter (	heta_C); independently, the second loop (A-E-F-B-A) can flex through (	heta_D).
 
 The implementation constructs both loops directly on the unit sphere. Thus it gives an explicit two-parameter family, not just a count based on the number of bars.
 
