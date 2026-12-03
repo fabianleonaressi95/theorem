@@ -33,8 +33,10 @@ on:
       - "tests/test_vesica_jitterbug_case3_spherical_graph.py"
       - "scripts/audit_vesica_jitterbug_stachel_case3_graph.py"
       - "scripts/audit_vesica_jitterbug_case3_panel_lift.py"
+      - "scripts/audit_vesica_jitterbug_case3_lift_jacobian.py"
       - "tests/test_vesica_jitterbug_stachel_case3_graph.py"
       - "tests/test_vesica_jitterbug_case3_panel_lift.py"
+      - "tests/test_vesica_jitterbug_case3_lift_jacobian.py"
       - "scripts/audit_vesica_jitterbug_revolute_linkage_model.py"
       - "tests/test_vesica_jitterbug_revolute_linkage_model.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
@@ -75,8 +77,10 @@ on:
       - "tests/test_vesica_jitterbug_case3_spherical_graph.py"
       - "scripts/audit_vesica_jitterbug_stachel_case3_graph.py"
       - "scripts/audit_vesica_jitterbug_case3_panel_lift.py"
+      - "scripts/audit_vesica_jitterbug_case3_lift_jacobian.py"
       - "tests/test_vesica_jitterbug_stachel_case3_graph.py"
       - "tests/test_vesica_jitterbug_case3_panel_lift.py"
+      - "tests/test_vesica_jitterbug_case3_lift_jacobian.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
   workflow_dispatch:
 
@@ -133,6 +137,10 @@ jobs:
         run: python scripts/audit_vesica_jitterbug_case3_panel_lift.py
       - name: Run Case-3 panel-lift assembly tests
         run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_panel_lift.py" -v
+      - name: Audit exact Case-3 lift and full mechanical Jacobian
+        run: python scripts/audit_vesica_jitterbug_case3_lift_jacobian.py
+      - name: Run Case-3 lift Jacobian tests
+        run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_lift_jacobian.py" -v
       - name: Run Vesica/Jitterbug regression tests
         run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
 
