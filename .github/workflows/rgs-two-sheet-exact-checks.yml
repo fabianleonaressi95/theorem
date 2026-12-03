@@ -8,14 +8,17 @@ on:
     paths:
       - "audits/rgs_q6_two_sheeted_exact_checks.py"
       - "audits/bagua_rishon_so10_exact_checks.py"
-      - "audits/rgs_quaternionic_tetrad_bridge.py"\n      - "audits/rgs_cartan_lorentz_two_sheet.py"
+      - "audits/rgs_quaternionic_tetrad_bridge.py"
+      - "audits/rgs_cartan_lorentz_two_sheet.py"
       - "docs/RGS_QUATERNIONIC_TETRAD_GAUGE_AUDIT.md"
+      - "docs/RGS_DISCRETE_CARTAN_LORENTZ_TWO_SHEET.md"
       - ".github/workflows/rgs-two-sheet-exact-checks.yml"
   pull_request:
     paths:
       - "audits/rgs_q6_two_sheeted_exact_checks.py"
       - "audits/bagua_rishon_so10_exact_checks.py"
       - "audits/rgs_quaternionic_tetrad_bridge.py"
+      - "audits/rgs_cartan_lorentz_two_sheet.py"
       - ".github/workflows/rgs-two-sheet-exact-checks.yml"
 
 jobs:
@@ -32,3 +35,5 @@ jobs:
         run: python audits/bagua_rishon_so10_exact_checks.py
       - name: Run gauge and quaternionic tetrad checks
         run: python audits/rgs_quaternionic_tetrad_bridge.py
+      - name: Run Lorentzian Cartan and two-sheet checks
+        run: python audits/rgs_cartan_lorentz_two_sheet.py
