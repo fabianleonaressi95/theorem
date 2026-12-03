@@ -38,3 +38,42 @@ The mechanical lift must solve simultaneously for eight unit-edge triangular pan
 - **Not claimed:** a two-dimensional HEUREKA mechanism, a Cartan connection, or physical curvature.
 
 The negative result at the mechanical level is currently absence of a constructed lift, not proof that no lift exists. Stachel's conjecture that only MO and MT are realizable remains a conjecture, not a theorem established by this audit.
+
+## 6. Explicit graph-to-panel lift system
+
+The quotient graph has six normal directions, but the mechanism retains eight labelled triangular panels and twelve physical DAP joints. The Case-3 identifications identify panel normals; they do not merge physical panels or joints. The seven distinct quotient bars must therefore be expanded back to the twelve original cube-graph edges.
+
+Let V be the original cube-graph panel set (|V|=8) and E its physical DAP-edge set (|E|=12). Assign one shared joint point x_e in R^3 to each physical edge and a plane offset h_f to each panel. The normal n_f is taken from the explicit two-parameter Case-3 spherical family. The ideal static constraints are:
+
+- Panel-plane incidence: n_f dot x_e = h_f for every incidence e containing f (24 linear equations).
+- Rigid triangular panels: for each panel and each pair of its three incident DAP points, ||x_ei - x_ej||^2 = 1 (24 quadratic equations; unit side is the Stachel reconstruction normalization).
+- DAP axis geometry: the two axes at edge e=(f,g) pass through the same x_e, have directions n_f,n_g, and satisfy n_f dot n_g = 1/3 on all twelve physical edges.
+
+The executable assembly is scripts/audit_vesica_jitterbug_case3_panel_lift.py. It assembles the 24x44 plane-incidence matrix, verifies full row rank 24, and enumerates all 24 quadratic side constraints. It does not by itself solve the nonlinear metric system.
+
+## 7. Special exact static lift and full mechanical tangent
+
+A numerical feasibility search found a special solution at theta_C=theta_D=2*pi/3. The twelve shared joint coordinates were then reconstructed in radicals and independently checked against all static constraints. In the physical-edge order emitted by the audit, the coordinates are:
+
+| Joint | Exact coordinate |
+|---|---|
+| K123-K124 | (0, -1/2, -sqrt(6)/4) |
+| K123-K135 | (-sqrt(3)/2, 0, -sqrt(6)/4) |
+| K123-K236 | (0, 1/2, -sqrt(6)/4) |
+| K124-K145 | (-1/(2sqrt(3)), -1, sqrt(6)/12) |
+| K124-K246 | (1/sqrt(3), -1/2, sqrt(6)/12) |
+| K135-K145 | (-1/(2sqrt(3)), 0, sqrt(6)/12) |
+| K135-K356 | (0, 1/2, -sqrt(6)/4) |
+| K145-K456 | (1/sqrt(3), -1/2, sqrt(6)/12) |
+| K236-K246 | (-1/(2sqrt(3)), 0, sqrt(6)/12) |
+| K236-K356 | (-1/(2sqrt(3)), 1, sqrt(6)/12) |
+| K246-K456 | (1/(2sqrt(3)), 0, 5sqrt(6)/12) |
+| K356-K456 | (1/sqrt(3), 1/2, sqrt(6)/12) |
+
+Static residuals are at floating-point roundoff: maximum panel-plane residual 2.22e-16, unit-side-squared residual 4.44e-16, and DAP-axis cosine residual 1.11e-16. There are eight distinct panel planes. However, three pairs of distinct DAP joint centres coincide (edge-index pairs (2,6), (4,7), (5,8)); additionally, the special graph point has C=E and D=F normal coincidences. This is a singular ideal configuration, not a generic or collision-free assembly.
+
+The full 20-body / 24-revolute-joint Jacobian is 120x120. Its numerical rank is 113, nullity is 7 including the six SE(3) gauge modes, hence instantaneous internal nullity is 1. The non-rigid tangent residual is 1.32e-15 and the smallest nonzero singular value is 0.0481635.
+
+At the same spherical graph point, the 7x12 graph Jacobian has rank 7 and two internal directions modulo SO(3); the two explicit parameter tangents have rank 2. But the unique non-rigid full-mechanism tangent changes the two panels in each identified-normal pair at different rates: mismatch 0.258919 in both pairs A=(K123,K145) and B=(K236,K456). A common global rotation cannot remove this difference. Thus the Case-3 quotient tangent does not lift at this particular static candidate, even though a static panel lift exists.
+
+**Status:** exact static incidence/metric lift found at one singular graph point; full instantaneous Jacobian audited; the two quotient graph modes are not tangent to the full mechanism at this point. Second-order integrability, finite continuation, other Case-3 points, and collision-free/CAD realization remain open. No generic non-lift theorem is claimed.
