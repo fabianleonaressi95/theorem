@@ -1,80 +1,99 @@
-# Stachel HEUREKA Case 3: exact graph quotient and mechanical-lift gate
+# Stachel HEUREKA Case 3: spherical graph reconstruction and Jacobian
 
 **Date:** 3 December 2026  
-**Status:** source-derived graph identifications formalized; numerical graph rank and mechanical mobility remain open.  
-**Baseline:** PR #716 merge commit `8ba6f6ac532873abedcb9f6a34ffb2c1fe64a9c0` on `heureka-finite-transport-audit-2026-12-03`.
+**Status:** spherical Case 3 graph reconstructed and numerically verified; rigid-panel lift remains open.  
+**Baseline:** PR #716 merge commit `8ba6f6ac532873abedcb9f6a34ffb2c1fe64a9c0`.
 
-## 1. Primary source and exact statement
+## 1. Source reading and figure correction
 
-H. Stachel, “The HEUREKA-Polyhedron,” *Colloquia Mathematica Societatis János Bolyai* 63, *Intuitive Geometry* (1994), pp. 447–459, p. 458, Case 3. Author-hosted source: <https://www.geometrie.tuwien.ac.at/stachel/060_Heureka.pdf>.
+H. Stachel, “The HEUREKA-Polyhedron,” *Colloquia Mathematica Societatis János Bolyai* 63, *Intuitive Geometry* (1994), pp. 447–459.
 
-Stachel assumes the coincidence (K_{145}=K_{123}). Completing the quadrangle with (K_{124}) and (K_{246}) yields (Q_2=Q_4), hence (K_{236}=K_{456}). The quadrangle (Q_6) collapses and (Q_3=Q_5). He then permits an additional collapse of (Q_2), (Q_3), or both.
+- pp. 452–453, Fig. 5: the spherical component is an eight-knot, twelve-bar graph on the unit sphere; its six quadrangles are the faces of the cube graph.
+- p. 458, Fig. 9: **Figure 9 depicts Case 2**, not Case 3. It supplies the knot-label convention used in the discussion, but it is not itself a picture of the Case 3 quotient.
+- p. 458, Case 3 prose: `K145=K123`, completion gives `Q2=Q4`, hence `K236=K456`; `Q6` collapses and `Q3=Q5`.
 
-The paper's conclusion is deliberately two-level:
-- the **spherical graph** allows a two-parametric motion;
-- no corresponding motion of the **HEUREKA polyhedron** had been found;
-- Stachel conjectures that (M_O) and (M_T) may be the only motions realizable by the polyhedron.
+The earlier audit's broad reference to Fig. 9 as a Case 3 figure was imprecise. This revision corrects that point.
 
-The first statement must not be silently promoted to the second.
+## 2. Reconstructing the quotient graph
 
-## 2. Implemented exact quotient
+A cube vertex `K_ijk` is incident to the three spherical quadrangles `Q_i,Q_j,Q_k`. The six cube faces therefore have these cyclic knot boundaries:
 
-`scripts/audit_vesica_jitterbug_stachel_case3_graph.py` records the named knot identifications and quadrangle equivalences, then enumerates all four source-described cases:
-
-| Scenario | Collapsed quadrangles |
+| Face | Cyclic boundary |
 |---|---|
-| Primary Case 3 | (Q_1,Q_6) |
-| Additional (Q_2) collapse | (Q_1,Q_2,Q_4,Q_6) |
-| Additional (Q_3) collapse | (Q_1,Q_3,Q_5,Q_6) |
-| Both additional collapses | (Q_1,ldots,Q_6) |
+| Q1 | K123, K124, K145, K135 |
+| Q6 | K236, K246, K456, K356 |
+| Q2 | K123, K124, K246, K236 |
+| Q4 | K124, K145, K456, K246 |
+| Q3 | K123, K135, K356, K236 |
+| Q5 | K135, K145, K456, K356 |
 
-The named-knot quotient records (K_{145}sim K_{123}) and (K_{236}sim K_{456}). The quadrangle quotient records (Q_2sim Q_4) and (Q_3sim Q_5).
+The two Case 3 identifications are:
 
-These are **symbolic consequences of the text**, not a reconstructed complete graph embedding.
+- `K123 ~ K145 = A`
+- `K236 ~ K456 = B`
 
-## 3. Why no Jacobian rank is reported yet
+Write `C=K124`, `D=K246`, `E=K135`, and `F=K356`. The quotient has **six vertices and seven distinct bars**:
 
-The paper defines the spherical framework globally as eight knots and twelve equal-length bars, with six spherical quadrangles. The Case 3 paragraph gives some identifications, but does not print a complete ordered endpoint list for all twelve bars or the complete ordered boundary incidence of all six quadrangles.
+`A-C, C-D, D-B, B-A, A-E, E-F, F-B`.
 
-A rank calculation based on an invented completion would be non-reproducible. More importantly, even a correct spherical-graph Jacobian would only test the graph-level motion. It would not establish that the normals lift to eight labelled panel poses satisfying the DAP constraints.
+The two surviving quadrangles are:
 
-The current audit therefore reports:
-- graph two-parameter mobility: **LITERATURE-REPORTED, NOT RECOMPUTED**;
-- graph Jacobian rank: **OPEN**;
-- full 20-body / 24-revolute Jacobian rank in Case 3: **OPEN**;
-- second-order compatibility: **OPEN**;
-- finite two-parameter HEUREKA motion: **NOT ESTABLISHED**.
+- `Q2=Q4: A-C-D-B-A`
+- `Q3=Q5: A-E-F-B-A`
 
-## 4. Data required to complete the numerical test
+The remaining quadrangles collapse to the dyads `A-C-A-E` and `B-D-B-F`. The two surviving quadrangles share the edge `A-B`.
 
-The next implementation gate is explicit and finite:
+The implementation generates the full cube incidence from these labelled face boundaries, applies the two equivalence relations, and verifies all four face identities.
 
-1. Transcribe the full ordered endpoint incidence of the 12 spherical bars from Stachel's figures/notation.
-2. Transcribe the ordered boundary incidence of (Q_1,ldots,Q_6), including the quotient identifications.
-3. Define the eight panel-normal labels and their correspondence with the spherical knots.
-4. Construct a candidate lift from each spherical state to all eight labelled rigid-panel poses.
-5. Express each DAP attachment point and oriented revolute axis in its incident body's local frame.
-6. Assemble the full nonlinear constraint map and its Jacobian; compare the nullity with the six global (SE(3)) modes.
-7. For any candidate second internal tangent, test second-order compatibility and then finite continuation.
+## 3. Spherical bar length
 
-A mechanical two-DOF claim requires a full Jacobian nullity of at least eight at a regular lifted state (six rigid motions plus two internal directions), followed by integrability/continuation checks. A rank drop at a singular configuration alone is insufficient.
+Stachel gives the dihedral angle `phi` with `cos(phi)=-1/3`, and the spherical bars have length `alpha=pi-phi`. Therefore:
 
-## 5. Epistemic ledger
+`cos(alpha)=1/3`, and `alpha=arccos(1/3) approximately 70.528779 degrees`.
 
-| Claim | Status |
-|---|---|
-| (K_{145}=K_{123}), (Q_2=Q_4), (K_{236}=K_{456}), (Q_6) collapses, (Q_3=Q_5) | **LITERATURE-SUPPORTED; SYMBOLICALLY FORMALIZED** |
-| Optional collapse of (Q_2), (Q_3), or both | **LITERATURE-SUPPORTED; CASES ENUMERATED** |
-| Spherical graph has two-parametric motion | **LITERATURE-REPORTED; NOT NUMERICALLY RECOMPUTED** |
-| Numerical spherical graph rank/nullity | **OPEN** |
-| Second internal DOF of the full HEUREKA mechanism | **NOT ESTABLISHED** |
-| Finite two-parameter rigid-panel motion | **NOT ESTABLISHED** |
+For unit normal vectors `n_i`, every quotient edge imposes:
 
-## 6. Reproduction
+`n_i dot n_j = 1/3`.
+
+## 4. Explicit two-parameter realization
+
+Fix two adjacent framework nodes `A,B` on the unit sphere at distance `alpha`. Each surviving quadrangle is a spherical four-bar loop with the same side length `alpha`. The first loop `A-C-D-B-A` flexes through one parameter `theta_C`; independently, the second loop `A-E-F-B-A` flexes through `theta_D`.
+
+The implementation constructs both loops directly on the unit sphere. Thus it gives an explicit two-parameter family, not just a count based on the number of bars.
+
+## 5. Jacobian result
+
+At the non-symmetric sample `(theta_C,theta_D)=(0.7,1.3)`, the tangent-coordinate constraint Jacobian is `7 x 12`.
+
+| Quantity | Result |
+|---|---:|
+| Distinct spherical nodes | 6 |
+| Distinct equal-length bars | 7 |
+| Jacobian rank | 7 |
+| Tangent nullity before rotations | 5 |
+| Global SO(3) modes | 3 |
+| Internal spherical-framework dimension | **2** |
+| Rank of the two explicit parameter tangents | 2 |
+
+The seven singular values are approximately:
+
+`(1.96373380, 1.66224457, 1.53448349, 1.28445491, 0.94705095, 0.87053180, 0.40735968)`.
+
+The maximum edge-dot-product residual is below `6e-17`; the two finite-difference parameter tangents lie in the Jacobian kernel with residual about `5.5e-11`.
+
+Since the Jacobian has full row rank at this realization, the local spherical configuration manifold has dimension `12-7=5`. Quotienting the free global rotation action removes three dimensions, leaving two internal dimensions. This is a local regular-framework result, not a rank-drop artifact.
+
+## 6. What this does and does not establish
+
+**NUMERICALLY VERIFIED:** Stachel's Case 3 quotient graph has a two-dimensional local spherical-framework motion. The two degrees of freedom are the independent flexes of the two surviving spherical quadrilaterals.
+
+**NOT ESTABLISHED:** a corresponding two-parameter motion of the HEUREKA polyhedron. The spherical normals do not uniquely supply the eight rigid-panel poses, DAP attachment frames, or the full 20-body configuration. Stachel explicitly notes that no corresponding polyhedron motion had been found and conjectures that `M_O` and `M_T` may be the only realizable motions.
+
+The next mechanical test must construct a compatible lift and evaluate the full 20-body / 24-revolute-joint Jacobian, followed by second-order compatibility and finite continuation. No mechanical DOF is inferred here.
+
+## 7. Reproduction
 
 ```bash
-python scripts/audit_vesica_jitterbug_stachel_case3_graph.py --all-scenarios
+python scripts/audit_vesica_jitterbug_stachel_case3_graph.py
 python -m unittest tests.test_vesica_jitterbug_stachel_case3_graph -v
 ```
-
-The tests verify only the exact quotient bookkeeping and the guard against promoting graph mobility to mechanical mobility. They do not claim a numerical kinematic result.

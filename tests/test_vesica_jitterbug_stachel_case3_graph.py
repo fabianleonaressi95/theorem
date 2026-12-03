@@ -1,49 +1,55 @@
 import unittest
 
+import numpy as np
+
 from scripts.audit_vesica_jitterbug_stachel_case3_graph import (
-    Case3Scenario,
-    audit_all,
+    COS_BAR,
+    GRAPH_EDGES,
+    audit,
+    configuration,
+    quotient_graph,
 )
 
 
-class StachelCase3GraphTests(unittest.TestCase):
-    def test_primary_case3_identifications(self):
-        report = Case3Scenario().audit()
-        self.assertIn(["K123", "K145"], report["knot_equivalence_classes_among_named_knots"])
-        self.assertIn(["K236", "K456"], report["knot_equivalence_classes_among_named_knots"])
-        self.assertIn(["Q2", "Q4"], report["quadrangle_equivalence_classes"])
-        self.assertIn(["Q3", "Q5"], report["quadrangle_equivalence_classes"])
-        self.assertEqual(report["collapsed_quadrangles"], ["Q1", "Q6"])
+class StachelCase3SphericalGraphTests(unittest.TestCase):
+    def test_exact_cube_quotient_has_six_vertices_and_seven_bars(self):
+        graph = quotient_graph()
+        self.assertEqual(len(graph["nodes"]), 6)
+        self.assertEqual(len(graph["edges"]), 7)
 
-    def test_q2_additional_degeneracy(self):
-        report = Case3Scenario(collapse_q2=True).audit()
-        self.assertEqual(report["collapsed_quadrangles"], ["Q1", "Q2", "Q4", "Q6"])
+    def test_case3_face_identifications(self):
+        graph = quotient_graph()
+        self.assertEqual(len(graph["face_edge_sets"]["Q1"]), 2)
+        self.assertEqual(len(graph["face_edge_sets"]["Q6"]), 2)
+        self.assertEqual(graph["face_edge_sets"]["Q2"], graph["face_edge_sets"]["Q4"])
+        self.assertEqual(graph["face_edge_sets"]["Q3"], graph["face_edge_sets"]["Q5"])
 
-    def test_q3_additional_degeneracy(self):
-        report = Case3Scenario(collapse_q3=True).audit()
-        self.assertEqual(report["collapsed_quadrangles"], ["Q1", "Q3", "Q5", "Q6"])
+    def test_explicit_configuration_satisfies_all_seven_equal_bar_constraints(self):
+        points = configuration()
+        self.assertEqual(points.shape, (6, 3))
+        np.testing.assert_allclose(np.sum(points * points, axis=1), 1.0, atol=1e-12)
+        for i, j in GRAPH_EDGES:
+            self.assertAlmostEqual(float(points[i] @ points[j]), COS_BAR, places=12)
 
-    def test_both_additional_degeneracies(self):
-        report = Case3Scenario(collapse_q2=True, collapse_q3=True).audit()
-        self.assertEqual(
-            report["collapsed_quadrangles"],
-            ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"],
-        )
-
-    def test_no_mechanical_dof_is_fabricated(self):
-        for scenario in audit_all()["scenarios"]:
-            self.assertEqual(scenario["mechanism_mobility"]["status"], "NOT_ESTABLISHED")
-            self.assertIsNone(scenario["mechanism_mobility"]["internal_dof"])
-            self.assertEqual(
-                scenario["graph_mobility"]["status"],
-                "LITERATURE_REPORTED_NOT_RECOMPUTED",
-            )
-
-    def test_audit_marks_missing_incidence_as_blocker(self):
-        report = audit_all()
+    def test_spherical_jacobian_has_two_internal_directions(self):
+        report = audit()
         self.assertEqual(report["status"], "PASS")
-        self.assertIn("complete ordered endpoint incidence for all 12 spherical bars",
-                      report["blocking_data"])
+        result = report["numerical_framework"]
+        self.assertEqual(result["jacobian_shape"], [7, 12])
+        self.assertEqual(result["jacobian_rank"], 7)
+        self.assertEqual(result["tangent_space_dimension_before_quotient_by_SO3"], 5)
+        self.assertEqual(result["global_rotation_mode_rank"], 3)
+        self.assertEqual(result["internal_dimension_after_SO3_quotient"], 2)
+
+    def test_two_parameter_tangents_are_independent_and_in_kernel(self):
+        result = audit()["numerical_framework"]["explicit_two_parameter_family"]
+        self.assertEqual(result["parameter_tangent_rank"], 2)
+        self.assertLess(result["parameter_tangent_kernel_residual"], 1e-8)
+
+    def test_no_rigid_mechanism_mobility_is_inferred(self):
+        result = audit()["mechanical_lift"]
+        self.assertEqual(result["status"], "NOT_ESTABLISHED")
+        self.assertEqual(result["full_20_body_24_revolute_jacobian"], "NOT_COMPUTED")
 
 
 if __name__ == "__main__":
