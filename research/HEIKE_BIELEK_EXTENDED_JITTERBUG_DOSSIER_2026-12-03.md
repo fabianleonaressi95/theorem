@@ -71,6 +71,16 @@ A follow-on audit has been added on a branch stacked on PR #699. It uses the act
 
 Important limitation: the standard Jitterbug panels share point joints, not common edges. The data therefore do not define a unique hinge axis or hinge transport. The ordered product of relative frame matrices around the cycle telescopes to the identity by construction; it is explicitly classified as a frame-gauge identity, not physical holonomy or zero Cartan curvature. GitHub Actions run 47136239068 completed successfully: the exact C6 audit and 3D frame audit passed, and all 6 regression tests passed. At ds=0.02 the maximum shared-joint reconstruction residual is 2.22e-16, relative-rotation orthogonality residual 1.29e-15, determinant error 8.88e-16, and cycle-product-minus-identity residual 2.96e-15. These establish numerical consistency of the implemented frame convention only; they do not supply a physical hinge connection, Cartan curvature or nontrivial holonomy.
 
+### Candidate point-joint transport comparison (draft PR #703)
+
+A further numerical stage tests two explicit shortest-arc SO(3) transport conventions on the six selected panel contacts:
+- centroid-ray transport, mapping the joint-to-centroid ray of panel a to that of panel b;
+- a label-dependent edge-ray comparator, mapping joint-to-lowest-index-other-vertex rays.
+
+CI run 47138507150 passed the C6 audit, the existing 3D frame audit, candidate audits at ds=0.02/0.01/0.005, and 9 regression tests. The centroid-ray endpoint cycle angle converges to approximately 0.71225 rad; the edge-ray comparator converges to approximately 2.05539 rad. The sampled centroid-ray maximum approaches pi under refinement and is not claimed converged.
+
+The disagreement between the two endpoint angles (approximately 1.34313 rad) demonstrates that point-joint incidence alone does not determine a unique transport. Both constructions are geometric conventions, not physical hinge laws. This comparison therefore strengthens the open-problem statement: a physical connection must be selected by additional kinematic, variational or constitutive data, not by panel incidence alone. See PR #703 and research/VESICA_JITTERBUG_JOINT_RAY_TRANSPORT_CANDIDATE_2026-12-03.md.
+
 ## 4. Issue status and closure conditions
 
 | Issue | Current status | Completed subtask | Still required |
