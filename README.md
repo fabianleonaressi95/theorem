@@ -818,6 +818,7 @@ Part of the RGS–PSU–PRISM–Q6 research ecosystem:
 
 - [Integrated research dossier](research/PSU_ANTITWIN_FDT_LQG_SAKHAROV_PARASTATISTICS_2026-12-03.md) — links Manuel Alfaro's FDT/LQG proposal to the existing S011 action, Q6 two-sheet spectral audit, PSU–Anti-Twin hypothesis, Sakharov induced gravity, and the 2026 quantum-permutation/parastatistics result. Source claims and established results are kept separate.
 - [Validation register P1–P10](open-problems/PSU_ANTITWIN_FDT_LQG_VALIDATION_2026-12-03.md) — source recovery, PSU ontology, two-sheet constraints, Lorentzian continuum, statistics, SUSY, induced action, wormhole regularity, FDT measurement map and spectral convergence.
-- [P3 two-sheet Einstein–Cartan action](research/P3_TWO_SHEET_EINSTEIN_CARTAN_PSU_ANTITWIN_2026-12-03.md) — independent coframes/connections, wedge interaction, formal variations, relative modes and the still-open Dirac–Bergmann/ghost-stability tests.
+- [P3 two-sheet Einstein–Cartan action](research/P3_TWO_SHEET_EINSTEIN_CARTAN_PSU_ANTITWIN_2026-12-03.md) — independent coframes/connections, wedge interaction and formal variations.
+- [P3.1 canonical 3+1 analysis](research/P3_1_CANONICAL_3PLUS1_TORSIONLESS_BIMETRIC_BRANCH_2026-12-03.md) — primary constraint skeleton and the conditional reduction to standard ghost-free metric bimetric gravity on the torsionless symmetric-vierbein branch; general torsionful stability remains open.
 - Existing foundations: [S011 / PR #210](https://github.com/fabianleonaressi95/theorem/pull/210), [Q6 two-sheet ZPE audit / PR #682](https://github.com/fabianleonaressi95/theorem/pull/682), [discrete Cartan Q6–PSU–Anti-Twin proposal](research/DISCRETE_CARTAN_Q6_PSU_ANTITWIN_CONSTRUCTION_PROPOSAL_2026-11-27.md).
 
