@@ -57,7 +57,7 @@ def make_initial_frames():
     for panel in PANEL_LABELS:
         ids = [edge_index[e] for e in incident[panel]]
         tri = points[ids]
-        origin = tri[0]
+        origin = tri.mean(axis=0)
         e1 = unit(tri[1] - origin)
         e3 = unit(normals[panel])
         e2 = unit(np.cross(e3, e1))
