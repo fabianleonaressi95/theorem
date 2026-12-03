@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 
-from scripts.audit_vesica_jitterbug_stachel_mt_reconstruction import audit, reconstruct
+from scripts.audit_vesica_jitterbug_stachel_mt_reconstruction import audit, landmark_vertex_sets, reconstruct
 
 
 class StachelTetrahedralBranchTests(unittest.TestCase):
@@ -45,6 +45,15 @@ class StachelTetrahedralBranchTests(unittest.TestCase):
         report = audit()
         self.assertEqual(report["status"], "PASS")
         self.assertEqual(len(report["sample_reports"]), 5)
+
+    def test_three_landmark_vertex_multiplicities(self):
+        landmarks = landmark_vertex_sets()
+        self.assertEqual(landmarks["tetrahedron"]["unique_vertex_count"], 4)
+        self.assertEqual(landmarks["tetrahedron"]["multiplicity_set"], [6])
+        self.assertEqual(landmarks["truncated_tetrahedron"]["unique_vertex_count"], 12)
+        self.assertEqual(landmarks["truncated_tetrahedron"]["multiplicity_set"], [2])
+        self.assertEqual(landmarks["octahedron"]["unique_vertex_count"], 6)
+        self.assertEqual(landmarks["octahedron"]["multiplicity_set"], [4])
 
     def test_epistemic_label_excludes_physical_validation(self):
         self.assertIn("NOT_CAD_OR_PHYSICAL_METROLOGY", reconstruct(1.0 / 3.0)["epistemic_status"])
