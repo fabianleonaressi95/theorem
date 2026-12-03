@@ -18,7 +18,6 @@ on:
       - "tests/test_rgs_ideal_q6_rank2_connection.py"
       - "tests/test_rgs_q6_cartan_analytic_variation.py"
       - "tests/test_rgs_q6_cubical_cartan_3cochain.py"
-      - "tests/test_rgs_q6_cubical_cartan_4d_pairing.py"
       - "tests/test_rgs_q6_cubical_cartan_adjoint.py"
       - "tests/test_rgs_q6_cubical_cartan_4d_pairing.py"
       - "collaborations/pellis/**"
@@ -45,6 +44,7 @@ on:
       - "tests/test_rgs_q6_cubical_cartan_3cochain.py"
       - "tests/test_rgs_q6_cubical_cartan_adjoint.py"
       - "tests/test_rgs_q6_cartan_analytic_variation.py"
+      - "tests/test_rgs_q6_cubical_cartan_4d_pairing.py"
       - ".github/workflows/pellis-q6-operator-checks.yml"
 
 jobs:
