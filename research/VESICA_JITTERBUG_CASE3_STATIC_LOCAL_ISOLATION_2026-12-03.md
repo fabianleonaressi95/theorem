@@ -16,7 +16,7 @@ At (theta_C,theta_D)=(2pi/3,2pi/3), using the exact-radical point coordinates al
 
 - 48 residuals, 46 variables;
 - residual 2-norm approximately 1.26e-15;
-- analytic Jacobian vs central finite-difference relative Frobenius gap is checked by the executable audit;
+- analytic-vs-central-FD relative Frobenius gaps: 2.0504e-11 (step 1e-5), 3.3740e-11 (1e-6), and 4.6148e-10 (1e-7);
 - raw Jacobian numerical rank: 43, nullity 3;
 - the three null directions are global translations of all 12 physical joint centres;
 - after fixing the first joint centre as translation gauge, the matrix is 48 by 43 and has full column rank 43;
