@@ -22,24 +22,25 @@ BAR_ANGLE_RAD = float(np.arccos(COS_BAR))
 
 # Cube corners, with only the labels actually named by Stachel assigned.
 CORNER_LABELS = {
-    (1, -1, -1): "K123",
-    (-1, 1, -1): "K145",
-    (1, 1, -1): "K124",
-    (-1, -1, -1): "K246",
-    (1, -1, 1): "K236",
-    (-1, 1, 1): "K456",
-    (1, 1, 1): "U_plus_plus",   # unnamed in the Case 3 paragraph
-    (-1, -1, 1): "U_minus_minus",  # unnamed in the Case 3 paragraph
+    (-1, -1, -1): "K123",
+    (1, -1, -1): "K124",
+    (-1, 1, -1): "K236",
+    (1, 1, -1): "K246",
+    (-1, -1, 1): "K135",
+    (1, -1, 1): "K145",
+    (-1, 1, 1): "K356",
+    (1, 1, 1): "K456",
 }
 
-# Cyclic cube-face boundaries in one symmetry-fixed representative.
+# A cube vertex K_ijk is incident to the three spherical quadrangles
+# Q_i,Q_j,Q_k. These cyclic face boundaries follow that incidence.
 FACE_CYCLES = {
-    "Q1": ("K123", "K124", "K145", "K246"),
-    "Q6": ("K236", "U_plus_plus", "K456", "U_minus_minus"),
-    "Q2": ("K123", "K124", "U_plus_plus", "K236"),
-    "Q4": ("K145", "K124", "U_plus_plus", "K456"),
-    "Q3": ("K145", "K246", "U_minus_minus", "K456"),
-    "Q5": ("K123", "K246", "U_minus_minus", "K236"),
+    "Q1": ("K123", "K124", "K145", "K135"),
+    "Q6": ("K236", "K246", "K456", "K356"),
+    "Q2": ("K123", "K124", "K246", "K236"),
+    "Q4": ("K124", "K145", "K456", "K246"),
+    "Q3": ("K123", "K135", "K356", "K236"),
+    "Q5": ("K135", "K145", "K456", "K356"),
 }
 
 
@@ -140,7 +141,7 @@ def _closing_azimuth(theta):
 
 
 def configuration(theta_c=0.7, theta_d=1.3):
-    """A two-parameter Case 3 realization, ordered A,B,C,E,D,F.
+    """A two-parameter Case 3 realization, ordered A,B,C,D,E,F.
 
     A and B are fixed at spherical distance alpha. The two remaining
     spherical quadrilaterals flex independently through theta_c and theta_d.
@@ -153,9 +154,9 @@ def configuration(theta_c=0.7, theta_d=1.3):
 
 
 # Quotient graph edges:
-# Q2=Q4: A-C-E-B-A; Q3=Q5: A-D-F-B-A.
-# Q1 and Q6 are the dyads A-C-A-D and B-E-B-F.
-NODE_NAMES = ("A", "B", "C", "E", "D", "F")
+# Q2=Q4: A-C-D-B-A; Q3=Q5: A-E-F-B-A.
+# Q1 and Q6 are the dyads A-C-A-E and B-D-B-F.
+NODE_NAMES = ("A", "B", "C", "D", "E", "F")
 GRAPH_EDGES = (
     (0, 1),  # A-B, the common edge of the two quadrangles
     (0, 2),  # A-C
