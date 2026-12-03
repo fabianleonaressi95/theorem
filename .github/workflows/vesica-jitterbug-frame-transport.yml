@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "vesica-jitterbug-joint-ray-transport-v2-2026-12-03"
+      - "research/stachel-case3-degeneracy-audit-2026-12-03"
     paths:
       - "scripts/audit_vesica_jitterbug_joint_transport.py"
       - "tests/test_vesica_jitterbug_joint_transport.py"
@@ -29,6 +30,8 @@ on:
       - "tests/test_vesica_jitterbug_branch_separation.py"
       - "scripts/audit_vesica_jitterbug_case3_spherical_graph.py"
       - "tests/test_vesica_jitterbug_case3_spherical_graph.py"
+      - "scripts/audit_vesica_jitterbug_stachel_case3_graph.py"
+      - "tests/test_vesica_jitterbug_stachel_case3_graph.py"
       - "scripts/audit_vesica_jitterbug_revolute_linkage_model.py"
       - "tests/test_vesica_jitterbug_revolute_linkage_model.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
@@ -39,6 +42,9 @@ on:
       - "scripts/audit_vesica_c6_jitterbug_panel_cycle.py"
       - "scripts/audit_vesica_jitterbug_frame_transport.py"
       - "scripts/audit_vesica_jitterbug_joint_transport.py"
+      - "tests/test_vesica_c6_jitterbug_panel_cycle.py"
+      - "tests/test_vesica_jitterbug_frame_transport.py"
+      - "tests/test_vesica_jitterbug_joint_transport.py"
       - "tests/test_vesica_c6_jitterbug_panel_cycle.py"
       - "tests/test_vesica_jitterbug_frame_transport.py"
       - "tests/test_vesica_jitterbug_joint_transport.py"
@@ -64,6 +70,8 @@ on:
       - "tests/test_vesica_jitterbug_branch_separation.py"
       - "scripts/audit_vesica_jitterbug_case3_spherical_graph.py"
       - "tests/test_vesica_jitterbug_case3_spherical_graph.py"
+      - "scripts/audit_vesica_jitterbug_stachel_case3_graph.py"
+      - "tests/test_vesica_jitterbug_stachel_case3_graph.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
   workflow_dispatch:
 
@@ -117,4 +125,9 @@ jobs:
         run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
 
 # M_T branch-separation follow-up: run the geometric invariant and regression tests on PR changes.
+      - name: Audit Stachel Case 3 spherical-graph quotient (no mechanical DOF inference)
+        run: python scripts/audit_vesica_jitterbug_stachel_case3_graph.py
+      - name: Run Vesica/Jitterbug regression tests
+        run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
+
 # Finite transport follow-up: run on the updated integration audit.
