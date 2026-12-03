@@ -36,6 +36,7 @@ Terminology warning: do not conflate In2Infinity's "Rhombic Cuboctahedron" with 
 - PR #635 (merged) adds all eight ordered sign-triple triangular panel frames along the sampled path: `audits/jitterbug_panel_frames.py`, tests and research note.
 - The panel labels are `epsilon in {+1,-1}^3`; the panel-contact graph is Q3 (8 panel labels, 12 contacts, degree 3). The frames are right-handed SO(3) frames reconstructed from ordered panel vertices.
 - The sampled path parameter is pseudo-arclength, not physical time.
+- New exact combinatorial bridge (PR #699, draft): the T142 six-state Vesica hexagon is isomorphic to an induced C6 in the Q3 panel-contact graph after deleting one antipodal panel pair. The map preserves antipodality. Four antipodal-pair deletions are equivalent; the chosen pair is not yet physically or phase-selected. This is not a 3D frame or kinematic lift.
 
 ### Q6 relation
 - PR #422 (merged) establishes the exact combinatorial quotient `Q6 = Q3 x Q3 -> Q3_panel`, with 8:1 fibres, and a chain-map identity on the graph 1-skeleton.
@@ -61,7 +62,7 @@ Terminology warning: do not conflate In2Infinity's "Rhombic Cuboctahedron" with 
 
 | Issue | Current status | Completed subtask | Still required |
 |---|---|---|---|
-| #398 Vesica phase -> eight panel frames | OPEN (reopened 3 Dec; closed state was premature) | #635 canonical panel frames; #422 Q6/Q3 combinatorial quotient | Actual phase-to-panel map, branches, multiplicities/covering classification, compatibility along full Gray branch; no assumed 6-to-8 bijection |
+| #398 Vesica phase -> eight panel frames | OPEN (reopened 3 Dec; combinatorial seed added in draft PR #699) | #635 canonical panel frames; #422 Q6/Q3 quotient; PR #699 exact C6-to-six-panel-subset graph isomorphism preserving antipodality | Select among four equivalent omitted antipodal pairs; derive phase selection, SO(3) frame/hinge transport and compatibility along full Gray branch; no 6-to-8 bijection |
 | #399 mixed frame A | OPEN | #638 local Ehresmann transformation/curvature audit | Derive/select A from the geometric phase-to-panel lift; non-fitted variational or kinematic principle |
 | #400 Cartan torsion / T B_perp | OPEN | #638 full coframe and torsion computational kernels | Typed B_perp, invariant density, dimensions, independent variations and boundary terms; decide whether a nonzero coupling exists |
 | #401 dynamic 64-TG -> Jitterbug lift | OPEN | #422 graph quotient; #635 target panel frames | Within-fibre coordinates y(a,b;t), higher-cell map, geometric immersion/obstruction, finite constrained continuation and collision/rigidity/closure checks |
@@ -70,7 +71,7 @@ Terminology warning: do not conflate In2Infinity's "Rhombic Cuboctahedron" with 
 
 ## 4. Immediate scientific risks to avoid
 
-- Do not identify the planar six-sector Vesica/hexagram data with the eight spatial panels.
+- Do not identify the planar six-state Vesica sector with all eight spatial panels: the new exact graph bridge selects six panels after omitting an antipodal pair, and does not establish that the other two are physically redundant.
 - Do not call the Q6 -> Q3 panel quotient a geometric immersion.
 - Do not call the 12-point congruence an FCC/Jitterbug cell-complex embedding.
 - Do not identify a Jitterbug shared-vertex contact automatically with a full rigid hinge without checking the mechanism constraints.
