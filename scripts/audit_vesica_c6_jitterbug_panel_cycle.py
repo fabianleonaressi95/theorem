@@ -27,6 +27,10 @@ VESICA_CYCLE = (
 )
 OMITTED_ANTIPODAL_PAIR = ((1, 1, 1), (-1, -1, -1))
 
+# T143's archived six-state embedding into Q6, indexed by integer vertex labels.
+# PR #422's quotient takes the first three bits, i.e. g >> 3.
+T143_IMAGE = (3, 5, 9, 4, 2, 14)
+
 
 def hamming_distance(a: tuple[int, ...], b: tuple[int, ...]) -> int:
     return sum(x != y for x, y in zip(a, b))
@@ -100,6 +104,17 @@ def audit() -> dict:
             len(edges) == 6 and all(d == 2 for d in deg.values())
         )
 
+    # T143 does not project injectively to the Q3 panel base: its RGS
+    # involution g -> g xor 7 changes only the last three (fibre) bits.
+    t143_panel_bits = tuple(g >> 3 for g in T143_IMAGE)
+    t143_unique_panel_labels = len(set(t143_panel_bits))
+    t143_rgs_antitwin_preserves_panel = all(
+        ((g ^ 7) >> 3) == (g >> 3) for g in T143_IMAGE
+    )
+    t143_q6_complement_flips_panel = all(
+        ((g ^ 63) >> 3) == ((g >> 3) ^ 7) for g in T143_IMAGE
+    )
+
     # Antipodal involution is preserved by the cyclic correspondence.
     antipodal_ok = all(
         VESICA_CYCLE[(i + 3) % 6] ==
@@ -120,8 +135,19 @@ def audit() -> dict:
             and actual_graph_is_q3
             and len(vertex_panel_multiplicities) == 12
             and all(m == 2 for m in vertex_panel_multiplicities)
+            and t143_unique_panel_labels == 2
+            and t143_rgs_antitwin_preserves_panel
+            and t143_q6_complement_flips_panel
         ) else "FAIL",
         "classification": "EXACT_COMBINATORIAL_GRAPH_ISOMORPHISM",
+        "T143_to_Q3_quotient": {
+            "T143_Q6_vertex_labels": list(T143_IMAGE),
+            "projected_first_three_bits": [format(x, "03b") for x in t143_panel_bits],
+            "distinct_panel_labels": t143_unique_panel_labels,
+            "RGS_involution_xor_7_preserves_panel_fibre": t143_rgs_antitwin_preserves_panel,
+            "Q6_complement_xor_63_flips_panel_label": t143_q6_complement_flips_panel,
+            "interpretation": "T143 is not a six-panel embedding under the PR422 quotient; its archive-documented xor-7 AntiTwin acts within fibres.",
+        },
         "actual_panel_incidence": {
             "panel_contact_graph_is_Q3": actual_graph_is_q3,
             "panel_contact_edges": len(actual_contacts),
@@ -154,6 +180,7 @@ def audit() -> dict:
             "The two omitted panels remain connected to the selected six by six additional panel-contact joints; they are not discarded from the mechanism.",
             "No equality of 3D panel frames, shared-joint transports, or Gray-path dynamics is proved.",
             "The map does not construct the Q6/64-TG geometric immersion.",
+            "The existing T143 RGS embedding projects to only two Q3 panel labels; it is not the new six-panel cycle map.",
         ],
     }
 
