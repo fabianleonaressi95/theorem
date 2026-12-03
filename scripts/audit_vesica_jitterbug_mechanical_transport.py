@@ -7,6 +7,10 @@ compares panel-to-panel angular-velocity axes with the centroid-ray comparator.
 
 The comparison is diagnostic only: a tangent vector is not itself a finite
 SO(3) connection, and axis alignment does not establish a Cartan connection.
+
+The Case-3 spherical graph lift is audited separately: its two graph modes do not
+imply a rigid-panel mechanism unless the shared DAP-point and panel-metric
+constraints are simultaneously feasible.
 """
 from __future__ import annotations
 
