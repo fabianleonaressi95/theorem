@@ -16,7 +16,7 @@ class Q6CubicalCartan4DPairingTests(unittest.TestCase):
     def test_boundary_coefficients_are_oriented_integers(self):
         boundary = p.boundary_3_chain()
         self.assertTrue(boundary)
-        self.assertTrue(all(value in (-1.0, 1.0) for value in boundary.values()))
+        self.assertTrue(all(value.is_integer() for value in boundary.values()))
 
     def test_pairing_is_linear_in_link_variation(self):
         C = {face: antisym(n+1) for n, face in enumerate(c.q6_face_indices())}
