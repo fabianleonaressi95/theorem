@@ -31,20 +31,21 @@ def audit() -> dict:
             "binary_links": "preserve the dihedral angle along supporting-polyhedron edges",
         },
         "geometric_axis_audit": {
-            "status": "NOT_RUN",
-            "reason": (
-                "No measured or CAD-derived 3D hinge-axis coordinates are "
-                "present in this repository. Axis coincidence, parallelism, "
-                "equidistance, intersection, and the rank of the full "
-                "constraint Jacobian cannot be numerically asserted."
+            "status": "ANALYTICAL_RECONSTRUCTION_AVAILABLE; CAD_METROLOGY_NOT_RUN",
+            "source_derived_audit": "scripts/audit_vesica_jitterbug_stachel_reconstruction.py",
+            "source_derived_geometry": (
+                "Stachel analytical M_O reconstruction supplies all 24 ideal "
+                "axis lines from octahedral edge points and incident panel normals; "
+                "the new audit checks parallelism, unit spacing, intersection, "
+                "and the constant DAP included angle."
             ),
-            "required_input": (
-                "For each of 24 revolute joints: two incident rigid-link IDs, "
-                "a point on the axis, a unit direction, and a common coordinate "
-                "frame; plus link-local transforms and the configuration path."
+            "physical_validation_open": (
+                "No CAD-derived or measured specimen coordinates are present. "
+                "Manufacturing tolerances, physical link transforms, actuator "
+                "geometry, and the full 20-body constraint Jacobian remain open."
             ),
         },
-        "epistemic_status": "LITERATURE_ARCHITECTURE_AND_COUNT_AUDITED; PHYSICAL_AXIS_GEOMETRY_OPEN",
+        "epistemic_status": "LITERATURE_ARCHITECTURE_AND_ANALYTICAL_AXIS_RECONSTRUCTION; PHYSICAL_CAD_VALIDATION_AND_MOBILITY_OPEN",
     }
 
 def main() -> None:
