@@ -19,12 +19,16 @@ Chain certified here:
   (mod 3 coefficients) is a well-defined C6-equivariant group
   isomorphism with kernel exactly (pi).
 
-  HONEST STATUS: phi is an ABSTRACT isomorphism of C6-modules.
-  It does NOT prove that the Vesica chord geometrically produces
-  the class [st]: the map Psi : C_0(Vesica) -> A(L_0) with
-  Psi([Q]-[P]) = [st] is still OPEN.  Also note the norm/order
-  distinction: N(pi) = 3 is a norm in Z[omega]; |h| = 3 is an
-  order in the discriminant group A(L_0).
+  GEOMETRIC QUOTIENT MAP (see audits/vesica_k7_quotient_glue_map.py):
+  With the normalized oriented centre segment AB=1 and common chord
+  P-Q=pi, define Psi(a+b*omega)=(a+b)h.  Its kernel is (pi), so it
+  induces E/(pi) ~= <h>.  The chord pi maps to zero; the centre
+  segment class 1 maps to h.  A map factoring through E/(pi) cannot
+  send the chord itself to h.  A separate 0-chain map with that
+  contradictory assignment is not claimed.
+  The isomorphism is C6-equivariant after fixing h=[st] and the
+  generator convention.  Also note norm/order distinction:
+  N(pi)=3 is a norm in Z[omega]; |h|=3 is a group order in A(L_0).
 """
 import sympy as sp
 
@@ -104,7 +108,8 @@ print("[K7] sigma(h) = -h = 2h  -- matches zeta_6 = -1 in F_3  (C6-equivariant)"
 # abstract isomorphism: F3 -> <h>,  n -> n*h ; kernel contains pi
 # pi = 1+2w -> (1+2) h = 3h = 0  OK ; well-defined since index(ker)=3=N(pi)
 print("[Map] phi: Z[w]/(pi) ~ F_3 ~ <h>  is a C6-equivariant iso")
-print("\nSTATUS: abstract C6-module isomorphism VERIFIED.")
-print("OPEN: natural geometric map Psi: C_0(Vesica) -> A(L_0)")
-print("with Psi([Q]-[P]) = [st] -- not constructed, not implied.")
+print("\nSTATUS: quotient-to-glue C6-module isomorphism VERIFIED.")
+print("MAP: Psi(a+b*w)=(a+b)[st], kernel=(pi).")
+print("SCOPE: chord pi maps to zero; normalized centre segment 1 maps to [st].")
+print("A separate C0 map sending the chord itself to [st] is not asserted.")
 print("Norm/order caveat: N(pi)=3 (norm) vs |h|=3 (group order).")
