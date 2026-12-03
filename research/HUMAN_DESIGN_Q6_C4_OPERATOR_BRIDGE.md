@@ -195,3 +195,47 @@ These results are finite exact linear algebra under the specified King Wen encod
 ### Reproducibility and status
 
 The SNF and matrix ranks are exact integer/rational calculations. The Fourier block matrices and characteristic polynomials are exact over \(\mathbb Q(\mathrm i)\); the displayed decimal roots are numerical approximations to those exact polynomials. The Reynolds average has entries in \(\frac14\mathbb Z\), and its reported ranks, Frobenius norms squared, and spectra are exact. No CI run is claimed in this update.
+
+
+## 8. Exact comparison with the Q6 Hamming Laplacian
+
+Let \(L_{Q_6}=6I-A_{Q_6}\). Its exact spectrum is \(2r\) with multiplicity \(\binom6r\), for \(r=0,\ldots,6\). The Walsh characters give an orthogonal eigenbasis. The rank-12 image of \(K=M^TM\) was compared with these seven eigenspaces using exact rational projectors.
+
+The exact intersection dimensions are:
+\[
+\dim(\operatorname{im}K\cap E_{2r}(L_{Q_6}))=
+\begin{cases}
+1,&r=0,\\
+0,&r=1,2,3,4,5,6.
+\end{cases}
+\]
+Thus the only exact common Laplacian eigendirection is the constant mode. There is no nonzero vector in \(\operatorname{im}K\) that is a pure Q6 Laplacian eigenvector at any nonzero eigenvalue.
+
+For additional quantitative comparison, let \(\Pi_K\) be the orthogonal projector onto \(\operatorname{im}K\), and \(\Pi_{2r}\) the orthogonal projector onto the Q6 Laplacian eigenspace with eigenvalue \(2r\). The exact overlap traces \(\operatorname{tr}(\Pi_K\Pi_{2r})\), which sum to \(\operatorname{rank}K=12\), are:
+\[
+\begin{array}{c|rrrrrrr}
+2r&0&2&4&6&8&10&12\\ \hline
+\operatorname{tr}(\Pi_K\Pi_{2r})
+&1&
+2.9466695913&
+4.1457646917&
+2.7801444375&
+0.8392007901&
+0.2731859712&
+0.0150345182
+\end{array}
+\]
+The non-integer traces for \(r>0\) indicate partial subspace overlap, not shared eigenvectors. They are sums of squared cosines of principal angles between the two subspaces.
+
+The exact commutator checks are:
+\[
+\operatorname{rank}[K,A_{Q_6}]=22,
+\qquad \|[K,A_{Q_6}]\|_F^2=4663021120,
+\]
+\[
+\operatorname{rank}[K,A_{C_4}]=22,
+\qquad \|[K,A_{C_4}]\|_F^2=4111929472.
+\]
+Since \([K,L_{Q_6}]=-[K,A_{Q_6}]\), the first commutator result also applies to the Hamming Laplacian. In particular, even after C4-averaging Q6 adjacency, the resulting invariant operator does not commute with the incidence Gram operator \(K\).
+
+**Interpretation boundary:** the overlap calculation is a precise finite-dimensional comparison of subspaces. It does not show that the incidence Gram operator approximates the Q6 Laplacian, nor that its eigenspaces represent physical modes. The one shared constant mode is expected for a balanced incidence construction and is not, by itself, evidence of a physical correspondence.
