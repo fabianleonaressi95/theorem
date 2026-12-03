@@ -1,5 +1,7 @@
 import unittest
 
+# Regression coverage for the path-derived rigid-panel angular velocities.
+
 from scripts.audit_vesica_jitterbug_kinematic_connection import audit
 
 
