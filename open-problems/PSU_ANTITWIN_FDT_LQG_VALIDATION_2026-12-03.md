@@ -167,3 +167,28 @@ S=S_{EC}[e_+,\omega_+]+S_{EC}[e_-,\omega_-]+S_{int}+S_m.
 - **OPEN:** unresolved derivation or test.
 
 No P1–P10 entry is to be promoted because of an analogy, a source author's assertion, a finite graph calculation, or an unverified simulation.
+
+
+## P3 — Two-sheet Einstein–Cartan action and constraint stability
+
+**Companion construction:** [P3 two-sheet Einstein–Cartan action and consistency audit](../research/P3_TWO_SHEET_EINSTEIN_CARTAN_PSU_ANTITWIN_2026-12-03.md).
+
+**Question.** Does a theory with independent \((e_+,\omega_+)\) and \((e_-,\omega_-)\), coupled by a vierbein wedge potential, retain a healthy bimetric constraint structure when the connections and torsion are treated independently?
+
+**Candidate now specified**
+- First-order Einstein–Cartan kinetic and cosmological terms for each sheet.
+- Cross-sheet wedge potential with coefficients \(\beta_0,\ldots,\beta_4\).
+- Matter coupling stated explicitly rather than assumed to couple to both metrics.
+- Diagonal Lorentz/diffeomorphism symmetry distinguished from relative transformations.
+- Common/relative coframe and connection variables defined.
+
+**Required calculations**
+1. Expand both potential variations \(\mathcal P_{\pm,a}\) explicitly and check all signs and combinatorial factors.
+2. Solve the proportional-background equations \(\bar e_-=c\bar e_+\), \(\bar\omega_-=\bar\omega_+\).
+3. Linearize the full first-order theory, including connection perturbations and spin currents; verify positive kinetic terms and Fierz–Pauli tuning.
+4. Perform a 3+1 Dirac–Bergmann analysis. Identify primary and secondary constraints, verify closure, and establish whether the Boulware–Deser scalar is removed.
+5. Count degrees of freedom. The familiar metric bimetric target is \(2+5=7\), but this is **not** established for an independent torsionful connection extension.
+6. Test invertibility/regularity of both coframes, strong-coupling limits, and the \(m\to0\), identical-sheet and GR limits.
+7. Only after the above, seek Lorentzian solutions and assess any throat, energy-condition, traversability and stability claims.
+
+**Current status:** CANDIDATE ACTION / FORMAL VARIATIONAL STRUCTURE. Ghost freedom, constraint closure, healthy spectrum and wormhole solutions remain OPEN. The wedge potential's familiar metric-branch properties must not be transferred automatically to the torsionful first-order extension.
