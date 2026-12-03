@@ -441,3 +441,37 @@ which is the projection of torsion onto the selected internal 2-plane; it does *
 | Existence of a nontrivial stationary solution | **OPEN** until the connection class and coframe/polarization constraints are fixed |
 
 **Practical conclusion.** The current \(S_{TB}\) proposal is not yet a completed Cartan/Palatini model. The unrestricted connection equation can obstruct nonzero \(u\), while a metric-compatible or block-restricted connection changes the equation. This is a genuine model-selection decision, not a free coefficient to be fitted. The former §7 statement that the spin-connection variation was undefined is withdrawn.
+
+
+### 11.2.1 Explicit two-dimensional internal metric-compatible block
+
+For the proposed case \(n_f=2\), choose an orthonormal coframe with
+\(Q=E^1\wedge E^2\), and allow the internal metric-compatible
+connection \(\omega_{ij}=-\omega_{ji}\). There is one independent
+internal component, \(\delta\omega_{12}=-\delta\omega_{21}\).
+Its coefficient in the first variation is, up to the overall sign
+convention for lowering the second index,
+\[
+\kappa\,(u_1E^2-u_2E^1)\wedge\star(E^1\wedge E^2).
+\]
+The two \((N-1)\)-forms \(E^1\wedge\star Q\) and
+\(E^2\wedge\star Q\) are linearly independent. Therefore the
+internal connection equation forces
+\[
+u_1=u_2=0
+\]
+for a freely varied internal \(SO(2)\) connection. If mixed
+internal/base connection components are also varied, their direct
+coefficients vanish in this orthonormal adapted frame because
+\(E^a\wedge\star Q=0\) for base directions \(a\) orthogonal to the
+selected internal 2-plane. This does not rescue a nonzero internal
+polarization.
+
+Thus, for the literal \(n_f=2\) proposal with an independent
+metric-compatible internal spin connection, the action has no
+nonzero fixed-polarization stationary point: its connection equation
+sets the proposed polarization to zero. A nontrivial model would need
+to change the field content (for example, a different representation
+for \(B_\perp\), a constrained connection, or additional terms whose
+connection variation balances this source). Such additions are new
+model assumptions and are not inferred by this calculation.
