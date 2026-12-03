@@ -2,6 +2,7 @@
 
 **Data:** 3 dicembre 2026  
 **Base matematica:** PR #718, pullback a due settori dell'azione discreta Palatini.  
+**Stato:** confronto implementato; test dedicato e suite CI superati sul commit `fe6fec6`. Il report numerico completo viene ora emesso esplicitamente dal workflow CI aggiornato; non è ancora riportato qui un valore numerico verificato.
 **Stato:** confronto implementato; esecuzione CI del nuovo audit ancora da verificare.
 
 ## 1. Le due quantità messe a confronto
