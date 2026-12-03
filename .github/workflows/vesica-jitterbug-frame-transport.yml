@@ -160,7 +160,11 @@ jobs:
         run: python scripts/audit_vesica_jitterbug_case3_generic_lift_scan.py --grid 5
       - name: Test generic Case-3 graph and panel-incidence screen
         run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_generic_lift_scan.py" -v
-      - name: Solve Case-3 quadratic panel metric feasibility search\n        run: python scripts/audit_vesica_jitterbug_case3_metric_solver.py --grid 3 --starts 6 --max-nfev 300\n      - name: Test Case-3 quadratic panel metric solver\n        run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_metric_solver.py" -v\n      - name: Run Vesica/Jitterbug regression tests
+      - name: Solve Case-3 quadratic panel metric feasibility search
+        run: python scripts/audit_vesica_jitterbug_case3_metric_solver.py --grid 3 --starts 6 --max-nfev 300
+      - name: Test Case-3 quadratic panel metric solver
+        run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_metric_solver.py" -v
+      - name: Run Vesica/Jitterbug regression tests
         run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
 
 # Finite transport follow-up: run on the updated integration audit.
