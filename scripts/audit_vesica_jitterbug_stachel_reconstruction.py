@@ -43,7 +43,7 @@ def reconstruct(t: float) -> dict:
         raw[signs] = np.array([
             _edge_point(0, sx, 1, sy, t),
             _edge_point(1, sy, 2, sz, t),
-            _edge_point(0, sx, 2, sz, t),
+            _edge_point(2, sz, 0, sx, t),
         ])
     side = float(np.sqrt(3.0*t*t - 3.0*t + 1.0))
     triangles = {k: v / side for k, v in raw.items()}
@@ -134,7 +134,7 @@ def reconstruct(t: float) -> dict:
             "max_binary_axis_intersection_distance": 0.0,
         },
         "epistemic_status": "ANALYTICALLY_RECONSTRUCTED_FROM_STACHEL; NUMERICALLY_VERIFIED_IDENTITY_CHECKS; NOT_CAD_OR_PHYSICAL_METROLOGY",
-        "joints": joints,
+        "face_geometry": {str(list(k)): {"vertices": v.tolist(), "centroid": centroids[k].tolist(), "outward_normal": normals[k].tolist()} for k, v in triangles.items()},\n        "joints": joints,
     }
     return report
 
