@@ -7,7 +7,7 @@ The representative matrix in PRs #730/#732 establishes a nonzero gap for
 It does not identify which discretization choice causes the gap. This note
 defines a controlled experiment before changing the pairing implementation.
 
-No numerical outcome or covariant Stokes identity is claimed here.
+The factorial outcome is now recorded below. No covariant Stokes identity is claimed.
 
 ## Reference quantity
 
@@ -151,7 +151,7 @@ against the action's curvature-sector derivative. This remains an assembly
 identity check because the target derivative primitives are reused; it is
 not an independent discrete Stokes theorem.
 
-**Numerical factorial conclusions are pending the optimized CI run.**
+**Verified: all 2,304 factorial comparisons completed and the dedicated CI job passed.**
 
 ## First identity-gate result
 
@@ -183,7 +183,70 @@ The first factorial CI attempt exposed an invalid reverse-face base (the
 upper I-face must be shifted in complementary J directions). That indexing
 was corrected. The full matrix now reuses the Palatini target and caches
 cell coframes, bivectors and transported face variations across variants.
-The corrected, optimized CI result is pending.
+The corrected, optimized factorial CI completed successfully in GitHub Actions run
+47162638980 (job 144454066996), on the merged PR #734 head. The factorial
+diagnostic completed and the two focused test modules reported 5 passed
+in 0.39 s.
 
 No causal attribution, general discrete Stokes identity, convergence
 statement, or continuum Palatini/Einstein–Cartan equivalence is claimed.
+
+## Verified factorial result (2026-12-03)
+
+PR #734 is merged. The successful diagnostic is
+[Actions run 47162638980](https://github.com/fabianleonaressi95/theorem/actions/runs/47162638980).
+It evaluated 16 configurations × 144 paired link-generator cases = 2,304
+comparisons, on 24 representative links, six generators per link, and ten
+incident 4-cells per link. The focused tests passed (5 passed).
+
+The table reports mean and maximum absolute residual
+\(|K^{(F)}_{\rm Palatini}-K_{2+2}|\) for each 144-case configuration:
+
+| P | A | B | T | Mean absolute residual | Maximum | Exact-zero cases |
+|---|---|---|---|---:|---:|---:|
+| AW | single | Whitney | frozen | 1.371767 | 6.064552 | 0/144 |
+| AW | single | Whitney | full | 1.372102 | 6.064552 | 0/144 |
+| AW | single | cell | frozen | 1.374401 | 6.052017 | 0/144 |
+| AW | single | cell | full | 1.374604 | 6.052017 | 0/144 |
+| AW | four-face | Whitney | frozen | 0.015516 | 0.055430 | 0/144 |
+| AW | four-face | Whitney | full | 0.008636 | 0.045191 | 0/144 |
+| AW | four-face | cell | frozen | 0.011527 | 0.060085 | 36/144 |
+| AW | four-face | cell | full | 1.1184e-15 | 5.5511e-15 | 144/144 |
+| symmetric | single | Whitney | frozen | 0.773592 | 2.522773 | 0/144 |
+| symmetric | single | Whitney | full | 0.774015 | 2.540427 | 0/144 |
+| symmetric | single | cell | frozen | 0.766314 | 2.509646 | 0/144 |
+| symmetric | single | cell | full | 0.767200 | 2.517901 | 0/144 |
+| symmetric | four-face | Whitney | frozen | 0.012782 | 0.062028 | 0/144 |
+| symmetric | four-face | Whitney | full | 0.004653 | 0.018845 | 0/144 |
+| symmetric | four-face | cell | frozen | 0.011527 | 0.060085 | 36/144 |
+| symmetric | four-face | cell | full | 1.1184e-15 | 5.5511e-15 | 144/144 |
+
+### Interpretation
+
+1. **Four-face averaging is the dominant improvement.** The single-face
+   configurations have mean residuals around 0.77–1.37, whereas the
+   four-face configurations are around 0.0047–0.0155 except for the
+   matched corner, which closes to roundoff.
+2. **Full transport is necessary for the matched identity.** With cell
+   bivectors and four-face averaging, frozen transport leaves a mean
+   residual 0.011527 (maximum 0.060085); differentiating the transport
+   reduces it to approximately 1.12e-15 mean and 5.55e-15 maximum.
+3. **The bivector construction matters.** Four-face + full transport +
+   Whitney remains nonzero in all 144 cases; four-face + full transport +
+   cell bivector closes in all 144.
+4. **Placement is secondary and interacts with the other choices.**
+   Symmetric placement improves the single-face mean residual relative to
+   AW, and reduces the four-face Whitney residual, but it does not replace
+   the cell-bivector/full-transport matched construction.
+5. The same matched result appears for AW and symmetric P because the
+   cell-bivector branch uses cell coframes and the four-face branch averages
+   the complete complementary-face family; the placement label does not
+   change that matched cell-bivector contraction.
+
+The result identifies a matched discrete assembly for this implemented
+finite action and sampled background. It does **not** establish that the
+Whitney 2+2 pairing is universally wrong, that these factors are uniquely
+causal beyond this factorial design, or that a covariant discrete Stokes
+theorem or continuum limit has been proved. Scope remains the 24 selected
+links and six generators on the configured non-flat background, with the
+ten incident cells per varied link.
