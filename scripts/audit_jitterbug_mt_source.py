@@ -15,12 +15,13 @@ def audit() -> dict[str, object]:
     cos_tetrahedral_dihedral = -cos_phi
 
     # Work in coefficient vectors for affine forms c_a*a1 + c_d*d.
-    # b1 = a1-d; a2 = -(a1-d); b2 = a2-d.
-    b1 = (1, -1)
-    a2 = (-1, 1)
-    b2 = (-1, 0)
+    a1 = (1, 0)
+    d = (0, 1)
+    b1 = tuple(x - y for x, y in zip(a1, d))
+    a2 = tuple(-x for x in b1)
+    b2 = tuple(x - y for x, y in zip(a2, d))
     neg_b1 = tuple(-x for x in b1)
-    neg_a1 = (-1, 0)
+    neg_a1 = tuple(-x for x in a1)
 
     opposite_plane_pairs = ((1, 8), (2, 7), (3, 6), (4, 5))
     covered_planes = sorted({i for pair in opposite_plane_pairs for i in pair})
@@ -34,7 +35,7 @@ def audit() -> dict[str, object]:
         "cos_tetrahedral_dihedral_exact": cos_tetrahedral_dihedral,
         "opposite_plane_pairs": opposite_plane_pairs,
         "all_eight_planes_paired_once": covered_planes == list(range(1, 9)),
-        "oriented_normal_pattern": orientation_pattern,
+        "oriented_normal_pattern_as_reported": orientation_pattern,
         "second_solution_relations_exact": a2 == neg_b1 and b2 == neg_a1,
         "reported_intermediate_edge_ratio": (1, 2),
         "reported_endpoint_edge_ratios": ((0, 1), (1, 1)),
