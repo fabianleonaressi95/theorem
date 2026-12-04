@@ -332,3 +332,66 @@ The opposite-pair identity is necessary and sufficient for eight labelled points
 The audit deliberately reports geometric overlap as **not tested**. Face incidence and centroid identities alone do not prove that tetrahedra have disjoint interiors or tile a specified region. A later stage must add robust tetrahedron-intersection and boundary-coverage checks, once the actual coordinates and intended domain are supplied.
 
 The test file `tests/test_q3_tetrahedron_geometric_incidence.py` covers the 12-edge Q3 target, a shared triangular face, the exact opposite-pair identity for cube vertices, and rejection of a perturbed centroid set. These are unit tests of the audit machinery, not evidence that the Haramein star has passed it.
+
+
+## 12. Explicit 64-tetrahedron construction generated from Q6
+
+We can construct a concrete candidate without waiting for externally supplied tetrahedron coordinates. This section defines one such construction. It is a **Q6-derived point configuration**, not a claim that the resulting tetrahedra reproduce Haramein's geometry.
+
+### 12.1 Six rational axes and 64 projected states
+
+Choose the six integer vectors
+\[
+\begin{aligned}
+n_1&=(-1,-1,1),& n_2&=(0,-1,-2),\\
+n_3&=(-2,0,2),& n_4&=(0,-1,1),\\
+n_5&=(-6,7,-7),& n_6&=(-1,-2,6).
+\end{aligned}
+\]
+For each Q6 state \(b\in\{0,1\}^6\), define
+\[
+X(b)=\sum_{k=1}^6(-1)^{b_k}n_k.
+\]
+These choices give 64 distinct points in \(\mathbb Z^3\). The vectors are explicit rational data, not fitted to Haramein source figures.
+
+### 12.2 Four-neighbour tetrahedron at every Q6 state
+
+For each state \(b\), let
+\[
+\tau_b=\operatorname{conv}\{
+X(b\oplus e_1),X(b\oplus e_2),
+X(b\oplus e_3),X(b\oplus e_4)\}.
+\]
+This constructs exactly 64 labelled tetrahedra from the 64 hexagrams. Each tetrahedron uses four distinct projected Q6 vertices. The construction is deterministic and uses no SVD, optimization, or floating-point fitting.
+
+An exact integer determinant audit gives 64 nonzero signed six-volume determinants. Their absolute values are
+\[
+8,\ 24,\ 40,\ 56,\ 72,\ 88,\ 120,
+\]
+with multiplicities respectively
+\[
+8,\ 8,\ 8,\ 8,\ 8,\ 8,\ 8.
+\]
+Thus every tetrahedron is nondegenerate, and the ordinary Euclidean volumes are the corresponding values divided by six. The script scripts/audit_q6_constructed_64_tetrahedra.py generates the coordinates and reports these exact integer checks; tests/test_q6_constructed_64_tetrahedra.py locks the counts and determinant spectrum.
+
+### 12.3 The important obstruction: this is not yet a tetrahedral mesh
+
+The construction is explicit, but its incidence audit exposes a limitation rather than concealing it:
+
+- 64 distinct projected Q6 vertices;
+- 64 nondegenerate tetrahedra;
+- 0 pairs sharing a complete triangular face;
+- 192 pairs sharing an edge (two vertices);
+- geometric interior overlap and domain coverage are not tested.
+
+The zero shared-face result follows from the chosen four-neighbour rule: two distinct tetrahedra tau_b, tau_c can share at most two of their four Q6-labelled vertices. Hence their face-dual graph is empty. This candidate therefore cannot be advertised as a face-to-face tetrahedralization or as a connected tetrahedral complex. Projection may also create geometric intersections not captured by the abstract vertex-incidence count.
+
+This is still useful: it gives a fully explicit 64-tetrahedron realization indexed by Q6, and it pinpoints exactly what the first naive construction does not achieve. The next construction must change the four-vertex selection rule or add a subdivision/gluing operation so that triangular faces are shared with opposite orientations. It must then pass robust interior-overlap and boundary-coverage tests.
+
+### 12.4 Epistemic classification
+
+- **Exact:** 64 Q6 labels; 64 distinct integer-coordinate points; 64 nondegenerate tetrahedra; determinant spectrum; abstract edge/face incidence counts.
+- **Not tested:** geometric intersections, non-overlap, domain coverage, boundary topology, IVM alignment, and the 64→512 refinement.
+- **Not established:** equivalence with Haramein's 64 tetrahedra or with the eight stellated-tetrahedron construction.
+
+The construction is a first explicit model, not the final geometric answer. Its incidence obstruction is part of the result.
