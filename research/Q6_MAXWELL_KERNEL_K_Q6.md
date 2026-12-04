@@ -80,6 +80,31 @@ edge-norm precision — the factor being the top Hodge eigenvalue.
 The normalization ambiguity between the two actions is therefore a
 single rational factor, not a free parameter.
 
+### Why the factor is forced (mechanism, proved)
+
+Let `V` be the 192×5 rational basis of the eigenvalue-12 eigenspace
+(`KV = 12V`, `V ⊂ ker D0ᵀ`), `C` the 129×192 integer cycle basis,
+`P = mode_map = C·V` (verified exactly). For the edge Gram
+`M = C·Cᵀ`, the matrix `CᵀM⁻¹C` is the **orthogonal projector**
+`Π_coexact` onto `ker D0ᵀ ⊂ R¹⁹²`.
+
+**Claim:** every Gaussian fiber minimizer `A* = a*C` lies in
+`span(V)`. Proof: `A*·u = a*·(Cu)` vanishes for all `u ⊥ V` iff
+`Cu ∈ ker(PᵀM⁻¹)`, i.e. `PᵀM⁻¹Cu = VᵀΠ_coexact u = 0`. For `u ⊥ V`,
+`Π_coexact u = u − Π_exact u` with `Π_exact u ∈ im d0`; since
+`V ⊂ (im d0)⊥` (coexact ⊥ exact), `VᵀΠ_exact u = 0` and
+`Vᵀu = 0`, hence `VᵀΠ_coexact u = 0`. ∎
+
+On `span(V)`, `K = 12·I`, so the plaquette cost of the minimizer is
+exactly `12 ×` its edge cost → `min_K = 12·min_edge` →
+`S_K⁻¹ = 12 S⁻¹` → `S_K = S/12`. The same argument with the
+`K`-orthogonal projector (using `K⁻¹V = V/12` and `VᵀD0 = 0`) proves
+the plaquette-metric minimizer is also a top-mode field.
+
+Numerical confirmation (seed 1): both minimizers project onto
+`span(V)` with residual ~1e-15 and coincide (`‖A_K‖/‖A*‖ = 1`);
+`A*ᵀKA*/A*ᵀA* = 12.000000000000002`.
+
 ## 5. Reproducible tests
 
 `tests/test_q6_maxwell_kernel.py` — 5 tests, deterministic seed
@@ -120,6 +145,8 @@ A finite graph proves nothing about 4D continuum. Required, in order:
 | coexact spectrum `{4:15,…,12:5}` integral | NUMERICALLY_VERIFIED (eigvalsh, 1e-8) |
 | gauge invariance of action | NUMERICALLY_VERIFIED (exact for integer λ) |
 | `S_K = S/12` plaquette vs edge Schur | EXACT_CERTIFICATE (`is_exactly_S_over_12`, tr=80/3, det=2¹⁶/3⁴) |
+| fiber ground state lies in eigenvalue-12 eigenspace (both metrics) | PROOF SKETCH ABOVE + NUMERIC 1e-15 — linear-algebra argument complete, formal write-up pending |
+| `covol²(im_Z P) = 192²` = edge-count² | EXACT_CERTIFICATE; interpretation = covolume of cycle lattice projected onto D5 mode space; mechanism OPEN |
 | continuum 4D Maxwell limit | OPEN — needs refinement theorem |
 | α / Wyler / Pellis normalization | NOT ADDRESSED — forbidden input |
 
