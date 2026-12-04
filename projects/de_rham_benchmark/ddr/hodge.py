@@ -19,10 +19,14 @@ It is self-adjoint w.r.t. M_k, i.e. B_k := M_k Delta_k is symmetric.
 Eigenvalues are computed from the generalized problem
     B_k x = lambda M_k x .
 
+The legacy hodge_matrices routine below uses diagonal mass weights.
+For full consistent sparse FEEC masses, consistent_hodge_energy_operator
+provides the same symmetric energy form matrix-free, without forming
+dense inverse or energy matrices. It also supports singular Q6 2-skeletons
+with only the degree matrices and mass matrices actually present.
+
 No boundary conditions are imposed: this is the algebraic Hodge
-Laplacian of the full cubical complex (absolute-type).  On the
-contractible domain [0,1]^d the expected Betti numbers are
-(1, 0, ..., 0), hence dim ker Delta_k should equal beta_k.
+Laplacian of the supplied cochain complex (absolute-type).
 """
 from __future__ import annotations
 
@@ -207,3 +211,61 @@ def inner_product_stats(M):
             "cond": float(np.max(m) / np.min(m)) if np.min(m) > 0 else np.inf,
         })
     return stats
+
+
+def consistent_hodge_energy_operator(d_lower, d_upper, masses, k):
+    """Return the matrix-free symmetric energy operator B_k = M_k Delta_k.
+
+    The generalized Hodge eigenproblem is B_k x = lambda M_k x.
+    d_lower is D_{k-1}: C^{k-1}->C^k (or None at k=0);
+    d_upper is D_k: C^k->C^{k+1} (or None at the top degree).
+    Full consistent sparse mass matrices are required. The lower term is
+    applied with a sparse factorization of M_{k-1}; no inverse or dense
+    energy matrix is formed.
+
+    B_k = M_k D_{k-1} M_{k-1}^{-1} D_{k-1}^T M_k
+          + D_k^T M_{k+1} D_k.
+    """
+    from scipy.sparse.linalg import LinearOperator, splu
+
+    k = int(k)
+    if k < 0 or k >= len(masses):
+        raise ValueError("k is outside the supplied mass-matrix range")
+    Mk = masses[k].tocsr()
+    n = Mk.shape[0]
+    lower_factor = None
+    if d_lower is not None:
+        if k == 0:
+            raise ValueError("d_lower must be None for k=0")
+        Mprev = masses[k - 1].tocsc()
+        Dm = d_lower.tocsr()
+        if Dm.shape != (n, Mprev.shape[0]):
+            raise ValueError("d_lower has incompatible dimensions")
+        lower_factor = splu(Mprev)
+    else:
+        Dm = None
+    if d_upper is not None:
+        if k + 1 >= len(masses):
+            raise ValueError("d_upper requires M_{k+1} in masses")
+        Dp = d_upper.tocsr()
+        Mnext = masses[k + 1].tocsr()
+        if Dp.shape != (Mnext.shape[0], n):
+            raise ValueError("d_upper has incompatible dimensions")
+    else:
+        Dp = None
+        Mnext = None
+
+    def matvec(x):
+        x = np.asarray(x, dtype=float).reshape(-1)
+        if x.size != n:
+            raise ValueError("input vector has incompatible size")
+        out = np.zeros(n, dtype=float)
+        if Dm is not None:
+            rhs = np.asarray(Dm.T @ (Mk @ x)).reshape(-1)
+            lower = lower_factor.solve(rhs)
+            out += np.asarray(Mk @ (Dm @ lower)).reshape(-1)
+        if Dp is not None:
+            out += np.asarray(Dp.T @ (Mnext @ (Dp @ x))).reshape(-1)
+        return out
+
+    return LinearOperator((n, n), matvec=matvec, rmatvec=matvec, dtype=float)
