@@ -111,6 +111,10 @@ A fixed anisotropic material response can produce a \(2\omega\) scalar modulatio
 
 The full twelve-centre Kathara diagram has **not** yet been pixel-digitized: only the source-constrained three-centre orbit (6, 9, 12) and the central-axis/width ratios are algebraically reconstructed. The full labelled vertex/edge incidence and coordinate uncertainty are an open extraction task; the new module specifies the required data and does not invent the missing coordinates.
 
+### 2.6 Aquarius: Ohm, Kirchhoff and rotating-flux circuit layer
+
+The earlier Aquarius bridge [PR #701](https://github.com/fabianleonaressi95/theorem/pull/701) already establishes the finite Q6 incidence/Whitney identities for A6–A8, including face-current KCL. The added [AQUARIUS_OHM_KIRCHHOFF_Q6_2026-12-04.md](AQUARIUS_OHM_KIRCHHOFF_Q6_2026-12-04.md) separates the laws that must not be conflated: Ohm is the branch constitutive relation \(v=Ri\); KCL is \(D_0^Ti=b\); KVL is \(D_1v=0\) only in the static zero-flux case, with Faraday correction \(D_1v=-\partial_t\Phi\). The weighted nodal equation and Joule power balance are included with a finite resistor-square audit. This provides a well-defined circuit path from a rotating magnetic flux to induced voltage and current, but it does not derive material resistance, AC impedance, a winding map, or Cartan torsion from Kathara/Kristall geometry.
+
 ## 3. M3 orbit complex, three harmonic modes and Anti-Twin
 
 The orbit-edge complex used in the harmonic calculation has 64 vertices, 256 edges and 384 labelled square 2-cells. Exact ranks are
