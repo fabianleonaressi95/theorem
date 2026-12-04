@@ -294,7 +294,9 @@ def q6_d5_rank124_coordinate_projection_tail_bound(
 
 
 
-def q6_d5_rank124_full_fiber_sum_upper_bound(beta_time: float, dimension: int = 124) -> dict:
+def q6_d5_rank124_full_fiber_sum_upper_bound(
+    beta_time: float, dimension: int = 124, lattice_data: dict | None = None
+) -> dict:
     """A closed-form upper bound for the complete positive Wilson fibre sum.
 
     Under an injective integer coordinate projection n -> y in Z^d, keep only
@@ -307,6 +309,9 @@ def q6_d5_rank124_full_fiber_sum_upper_bound(beta_time: float, dimension: int = 
     beta = float(beta_time)
     if not math.isfinite(beta) or beta <= 0 or dimension < 1:
         raise ValueError("beta_time and dimension must be positive")
+    data = build_q6_d5_rank124_reduced_edge_lattice() if lattice_data is None else lattice_data
+    if len(data.get("pivot_columns", [])) != dimension or data.get("pivot_minor_determinant", 0) == 0:
+        raise ArithmeticError("complete-fibre bound requires a verified injective coordinate projection")
     scaled_i0 = float(ive(0, beta))
     if not math.isfinite(scaled_i0) or not (0.0 < scaled_i0 <= 1.0):
         raise ArithmeticError("scaled I0 is not finite and positive")
