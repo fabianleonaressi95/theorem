@@ -939,3 +939,51 @@ T160 evaluates the local covariant Whitney commutator with the derivative of the
 \]
 for \(m=1,2,3,4\), respectively; the products \(mC_m\) are approximately constant and the observed orders are close to one. This supports an \(O(m^{-1})\) empirical scaling for the specified diagnostic and fixed parent normal map. It is not a uniform analytic bound, a commuting-projection theorem, Mosco convergence, or a curved-FEEC spectral limit. In particular, the defect must not be hidden by importing the flat FEEC commuting theorem.
 
+
+
+## C.6. Six-state Vesica hexagon, antipodal projectors and mixing (T142)
+
+Let \(\omega=e^{2\pi i/3}\) and \(\mathcal H=\{\pm1,\pm\omega,\pm\omega^2\}\). On \(\ell^2(\mathcal H)\), define \(J\delta_z=\delta_{-z}\). Then \(J^\dagger=J\), \(J^2=I\), and
+\[
+P_\pm=\frac{I\pm J}{2}
+\]
+are orthogonal projectors of rank three. For \(z_0=1,z_1=\omega,z_2=\omega^2\), the vectors \(e_k^\pm=(\delta_{z_k}\pm\delta_{-z_k})/\sqrt2\) form orthonormal bases of the two eigenspaces.
+
+Let \(X\) and \(Y\) multiply by \(\operatorname{Re}z\) and \(\operatorname{Im}z\), respectively. They are Hermitian, \(X^2+Y^2=I\), and \(JXJ=-X\), \(JYJ=-Y\). Direct evaluation on the three representatives gives
+\[
+[P_-XP_+]_{-+}=\operatorname{diag}(1,-1/2,-1/2),\qquad
+[P_-YP_+]_{-+}=\operatorname{diag}(0,\sqrt3/2,-\sqrt3/2).
+\]
+Thus the even-to-odd block ranks are exactly 3 and 2. This is a finite-dimensional geometric mixing operator; it does not by itself identify the two parity spaces with physical PSU and Anti-Twin sectors.
+
+## C.7. Embedding the six-state Vesica into Q6 (T143)
+
+Adopt the archive-documented RGS involution \(p(g)=g\oplus7\) on the 64 vertex labels. The three Vesica pairs are \((2,5),(3,4),(9,14)\). Define an isometry \(\iota:\mathbb C^6\to\mathbb C^{64}\) by
+\[
+\iota\delta_1=e_3,\quad \iota\delta_\omega=e_5,\quad
+\iota\delta_{\omega^2}=e_9,\quad
+\iota\delta_{-1}=e_4,\quad
+\iota\delta_{-\omega}=e_2,\quad
+\iota\delta_{-\omega^2}=e_{14}.
+\]
+The six images are distinct orthonormal coordinate vectors, so \(\iota^\dagger\iota=I_6\). The partner relations give \(J_{\rm RGS}\iota=\iota J_6\), where \(J_6\) exchanges each point with its antipode. For the six-state coordinate multipliers \(X,Y\), define \(\widetilde X_0=\iota X\iota^\dagger\), \(\widetilde Y_0=\iota Y\iota^\dagger\), and \(\Pi=\iota\iota^\dagger\). Then
+\[
+\widetilde X_0^2+\widetilde Y_0^2=\Pi,\qquad
+J_{\rm RGS}\widetilde X_0J_{\rm RGS}=-\widetilde X_0,\qquad
+J_{\rm RGS}\widetilde Y_0J_{\rm RGS}=-\widetilde Y_0.
+\]
+The right-hand side is the rank-six image projector, not \(I_{64}\). The orthogonal complement has dimension 58. These identities are exact conditional on the adopted involution \(p(g)=g\oplus7\); its extraction from the archived RGS coordinate matrices is documented but not independently replayed in this theorem. The 29-angle diagonal extension is a family within a diagonal ansatz, not a canonical extension or a classification of all extensions.
+
+## C.8. Pair covariance and the two distinct antipodes (T069)
+
+For a fixed-point-free involution \(a\) on 64 labels, choose one representative from each pair and write \(m_i=(X_i+X_{a(i)})/2\), \(d_i=(X_i-X_{a(i)})/2\). A uniformly chosen pair and an independent symmetric sign give \(X=m_i+\sigma d_i\). The law of total covariance yields
+\[
+\operatorname{Cov}(X)=\frac1{32}\sum_i d_id_i^T
++\frac1{32}\sum_i(m_i-\bar m)(m_i-\bar m)^T.
+\]
+For Walsh characters \(\chi_S(v)=(-1)^{v\cdot S}\), a bit flip \(a_r(v)=v\oplus r\) acts by
+\[
+\chi_S(a_r(v))=(-1)^{\operatorname{popcount}(r\mathbin{\&}S)}\chi_S(v).
+\]
+The canonical graph antipode is \(r=63\); the archived RGS coordinate inversion is \(r=7\). They are different maps and induce different Walsh parity sectors. A point-cloud covariance, a paired covariance and the within-triangle covariance of C.3 are distinct measures; no equality among them follows without an explicit pushforward map and normalization.
+
