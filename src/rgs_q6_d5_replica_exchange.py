@@ -12,6 +12,37 @@ from scipy.special import ive
 from src.rgs_q6_d5_periodic_hmc import periodic_hmc, _autocorrelation_ess
 
 
+def exact_vacuum_lower_bound_log(edge_count: int, beta: float) -> float:
+    """Exact log lower bound for the scaled vacuum integral."""
+    if not isinstance(edge_count, int) or edge_count < 1:
+        raise ValueError("edge_count must be a positive integer")
+    if not math.isfinite(beta) or beta < 0:
+        raise ValueError("beta must be finite and nonnegative")
+    return float(edge_count * math.log(float(ive(0, beta))))
+
+
+def ti_lower_bound_gate(log_estimate: float, edge_count: int, beta: float,
+                        tolerance: float = 1e-8) -> dict:
+    """Reject an empirical TI estimate that violates the exact vacuum bound."""
+    if not math.isfinite(log_estimate) or not math.isfinite(tolerance) or tolerance < 0:
+        raise ValueError("estimate and tolerance must be finite; tolerance nonnegative")
+    lower = exact_vacuum_lower_bound_log(edge_count, beta)
+    passed = log_estimate >= lower - tolerance
+    return {
+        "name": "exact_vacuum_lower_bound",
+        "decision": "PASS" if passed else "REJECT",
+        "estimate_log_value": float(log_estimate),
+        "lower_bound_log_value": lower,
+        "margin_above_lower_bound": float(log_estimate - lower),
+        "tolerance": float(tolerance),
+        "reason": (
+            "estimate respects the exact vacuum lower bound"
+            if passed else
+            "TI estimate lies below an exact lower bound and is scientifically inadmissible"
+        ),
+    }
+
+
 def _observable(theta: np.ndarray, edge_map: np.ndarray) -> float:
     return float(np.cos(edge_map @ theta).sum() - edge_map.shape[0])
 
@@ -159,7 +190,7 @@ def replica_exchange_ti(
         },
         "log_scaled_integral_trapezoid": log_i,
         "exact_vacuum_lower_bound": {
-            "log_value": float(t.shape[0] * math.log(float(ive(0, beta_max)))),
+            "log_value": exact_vacuum_lower_bound_log(t.shape[0], beta_max),
             "formula": "edge_count * log(exp(-beta_max) * I_0(beta_max))",
             "edge_count": int(t.shape[0]),
             "beta_max": beta_max,
