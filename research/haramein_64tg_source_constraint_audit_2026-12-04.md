@@ -16,7 +16,7 @@ This audit deliberately separates:
 
 ### 2.1 The 40+24 account
 
-Jerry Gin's 2016 article *Fundamental Pattern and Consciousness* describes an IVM built in layers of 10+6+3+1=20 tetrahedra. It describes two IVMs merged into a star-tetrahedron structure, giving 40 tetrahedra, then 24 additional tetrahedra (three associated with each of the eight star vertices), giving 64. The same passage also says the resulting structure can be viewed as eight star tetrahedra coming together.
+Jerry Gin's 2016 article *Fundamental Pattern and Consciousness* describes an IVM built in layers of $10+6+3+1=20$ tetrahedra. It describes two IVMs merged into a star-tetrahedron structure, giving 40 tetrahedra, then 24 additional tetrahedra (three associated with each of the eight star vertices), giving 64. The same passage also says the resulting structure can be viewed as eight star tetrahedra coming together.
 
 Source: https://www.academia.edu/80760246/Fundamental_Pattern_and_Consciousness (section “The Fundamental Pattern of the Isotropic Vector Matrix”).
 
@@ -33,11 +33,11 @@ This account is not yet a coordinate-level construction either. In particular, t
 ### 2.3 The 14-cavity account
 
 Bruno R. Galeffi's preprint *On the 14-Octahedron Backbone of the Bimetric 64-Tetrahedron Grid Universe* reports:
-- 64 adjacent tetrahedral cells, each with edge (a/2);
+- 64 adjacent tetrahedral cells, each with edge $a/2$;
 - 63 nodes and 240 segments;
-- 14 octahedral cavities of edge (a/2): eight nested in eight stellated-octahedron units and six in the central octahedron;
-- 24 square-pyramidal cavities of edge (a/2);
-- 112 tetrahedral faces corresponding to the 14 octahedral cavity faces, leaving 144 bare triangular faces.
+- 14 octahedral cavities of edge $a/2$: eight nested in eight stellated-octahedron units and six in the central octahedron;
+- 24 square-pyramidal cavities of edge $a/2$;
+- 112 tetrahedral faces corresponding to the 14 octahedral cavity boundaries, leaving 144 bare triangular faces.
 
 The preprint explicitly notes that the structure is “without formal mathematical corroboration”; we therefore treat its data as reported constraints to audit, not as independently established geometry.
 
@@ -45,49 +45,43 @@ Source: https://rxiv.org/pdf/2412.0104v1.pdf (Sections 1 and 4–7, especially F
 
 ## 3. Exact arithmetic consequences
 
-Use the coefficient field (mathbb Q\sqrt2,a^3). For regular cells with edge (a/2):
-[
-V_{T_{a/2}}=\frac{\sqrt2}{96}a^3,\qquad
-V_{O_{a/2}}=\frac{\sqrt2}{24}a^3,\qquad
-V_{P_{a/2}}=\frac{\sqrt2}{48}a^3,
-]
-where (T), (O), and (P) denote a regular tetrahedron, regular octahedron, and the reported square pyramid, respectively.
+Use the coefficient field $\mathbb{Q}\sqrt{2}\,a^3$. For regular cells with edge $a/2$:
+$$
+V_{T_{a/2}}=\frac{\sqrt{2}}{96}a^3,\qquad
+V_{O_{a/2}}=\frac{\sqrt{2}}{24}a^3,\qquad
+V_{P_{a/2}}=\frac{\sqrt{2}}{48}a^3,
+$$
+where $T$, $O$, and $P$ denote a regular tetrahedron, regular octahedron, and the reported square pyramid, respectively.
 
-The cuboctahedron of edge (a) has volume (5\sqrt2 a^3/3). The reported decomposition is exactly:
-[
-\frac{5\sqrt2}{3}a^3
+The cuboctahedron of edge $a$ has volume $5\sqrt{2}a^3/3$. The reported decomposition is exactly:
+$$
+\frac{5\sqrt{2}}{3}a^3
 =56V_{T_{a/2}}+24V_{P_{a/2}}+14V_{O_{a/2}}.
-]
-In coefficients of (\sqrt2 a^3), this is
-[
-\frac53=\frac7{12}+\frac12+\frac7{12}.
-]
+$$
+In coefficients of $\sqrt{2}a^3$, this is
+$$
+\frac{5}{3}=\frac{7}{12}+\frac{1}{2}+\frac{7}{12}.
+$$
 
 The reported 64-TG volume has two matching decompositions:
-[
+$$
 V_{64TG}=64V_{T_{a/2}}+14V_{O_{a/2}}
-=\frac{5\sqrt2}{4}a^3,
-]
+=\frac{5\sqrt{2}}{4}a^3,
+$$
 and, in the alternative nested-solid account,
-[
+$$
 V_{64TG}=V_{8\,\mathrm{stellated\ octahedra}}+6V_{O_{a/2}}
-=\sqrt2 a^3+\frac{\sqrt2}{4}a^3.
-]
-The corresponding tetrahedral packing fractions are (8/15) in the reported 64-TG volume and (7/20) within the cuboctahedron.
+=\sqrt{2}a^3+\frac{\sqrt{2}}{4}a^3.
+$$
+The corresponding tetrahedral packing fractions are $8/15$ in the reported 64-TG volume and $7/20$ within the cuboctahedron. These fractions are below 1: the source object is a tetrahedral framework with substantial octahedral/pyramidal voids, not a tetrahedralization of a filled 3-ball.
 
 The face-incidence arithmetic is also exact:
-[
+$$
 64\cdot4=256,\qquad 14\cdot8=112,\qquad 256-112=144.
-]
+$$
 Thus 144 is consistent as the number of tetrahedron faces not assigned to the 14 octahedral cavity boundaries, under the source's incidence convention.
 
-The reported 63-node, 240-segment connected 1-skeleton would have cycle rank
-[
-\beta_1=E-V+1=240-63+1=178.
-]
-This is a useful invariant for any recovered coordinate/incidence list.
-
-The script `scripts/audit_haramein_64tg_source_constraints.py` performs all these calculations using exact rational arithmetic; no decimal tolerances are used.
+The script scripts/audit_haramein_64tg_source_constraints.py performs all these calculations using exact rational arithmetic; no decimal tolerances are used.
 
 ## 4. Comparison with our current Q6 construction
 
@@ -97,13 +91,13 @@ Our connected Q6 chain has:
 - 153 unique triangular faces, of which 50 are boundary triangles;
 - tetrahedra with three squared edge lengths 1 and three squared edge lengths 2 (after the current normalization), not regular tetrahedra with all six edges equal.
 
-The reported 64-TG instead specifies 63 nodes, 240 segments, 144 bare triangular faces, and tetrahedra of common edge (a/2). The equal cell count (64) is therefore not enough to identify the constructions. The Q6 chain is a separate exact geometric model, not a reconstruction of the published 64-TG.
+The reported 64-TG instead specifies 63 nodes, 240 segments, 144 bare triangular faces, and tetrahedra of common edge $a/2$. The equal cell count 64 is therefore not enough to identify the constructions. The Q6 chain is a separate exact geometric model, not a reconstruction of the published 64-TG.
 
 ## 5. Required next reconstruction data
 
 A genuine source-matching reconstruction must provide, in one coordinate system:
 1. the 63 distinct vertex coordinates and 240 segment list;
-2. the 64 tetrahedra, each with four vertex IDs and a proof that all six edge lengths equal (a/2);
+2. the 64 tetrahedra, each with four vertex IDs and a proof that all six edge lengths equal $a/2$;
 3. the 40+24 partition, with the two IVMs and the 24 vertex-associated additions identified;
 4. the eight star units and their placements/orientations in the doubled cube;
 5. the 14 octahedral cavities and 24 square-pyramidal cavities, including their incidences;
