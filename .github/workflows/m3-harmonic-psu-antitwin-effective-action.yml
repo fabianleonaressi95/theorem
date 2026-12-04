@@ -6,6 +6,20 @@ on:
       - "audits/audit_m3_harmonic_psu_antitwin_effective_action.py"
       - "audits/audit_m3_microscopic_harmonic_edge_action.py"
       - "audits/audit_m3_maxwell_harmonic_constitutive_reduction.py"
+      - "audits/audit_m3_d4_harmonic_h1_representation.py"
+      - "audits/audit_m3_d4_orbit_edge_hodge.py"
+      - "models/q6_topological_synchronization.py"
+      - "tests/test_m3_harmonic_psu_antitwin_effective_action.py"
+      - "tests/test_m3_microscopic_harmonic_edge_action.py"
+      - "tests/test_m3_maxwell_harmonic_constitutive_reduction.py"
+      - ".github/workflows/m3-harmonic-psu-antitwin-effective-action.yml"
+  push:
+    branches:
+      - "research/m3-harmonic-psu-antitwin-effective-action-2026-12-04"
+      - "research/m3-harmonic-psu-antitwin-refresh-2026-12-04"
+    paths:
+      - "audits/audit_m3_harmonic_psu_antitwin_effective_action.py"
+      - "audits/audit_m3_microscopic_harmonic_edge_action.py"
       - "audits/audit_m3_maxwell_harmonic_constitutive_reduction.py"
       - "audits/audit_m3_d4_harmonic_h1_representation.py"
       - "audits/audit_m3_d4_orbit_edge_hodge.py"
@@ -13,19 +27,6 @@ on:
       - "tests/test_m3_harmonic_psu_antitwin_effective_action.py"
       - "tests/test_m3_microscopic_harmonic_edge_action.py"
       - "tests/test_m3_maxwell_harmonic_constitutive_reduction.py"
-      - "tests/test_m3_maxwell_harmonic_constitutive_reduction.py"
-      - ".github/workflows/m3-harmonic-psu-antitwin-effective-action.yml"
-  push:
-    branches:
-      - "research/m3-harmonic-psu-antitwin-effective-action-2026-12-04"
-    paths:
-      - "audits/audit_m3_harmonic_psu_antitwin_effective_action.py"
-      - "audits/audit_m3_microscopic_harmonic_edge_action.py"
-      - "audits/audit_m3_d4_harmonic_h1_representation.py"
-      - "audits/audit_m3_d4_orbit_edge_hodge.py"
-      - "models/q6_topological_synchronization.py"
-      - "tests/test_m3_harmonic_psu_antitwin_effective_action.py"
-      - "tests/test_m3_microscopic_harmonic_edge_action.py"
       - ".github/workflows/m3-harmonic-psu-antitwin-effective-action.yml"
   workflow_dispatch:
 
