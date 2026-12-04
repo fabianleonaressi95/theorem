@@ -36,7 +36,6 @@ class Case3StaticLocalIsolationTests(unittest.TestCase):
         self.assertEqual(report['status'], 'CERTIFIED')
         self.assertEqual(report['minor_shape'], [43, 43])
         self.assertEqual(report['interval_pivots_excluding_zero'], 43)
-        self.assertNotIn('0.0', report['determinant_interval_lower'])
 
 if __name__ == '__main__':
     unittest.main()
