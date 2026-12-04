@@ -48,3 +48,20 @@ class TestRGSQ6OH16AnisotropicTriplets(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_committed_archive_report_is_valid_json_and_records_oh16_stabilizer():
+    import json
+    from pathlib import Path
+
+    report_path = (Path(__file__).resolve().parents[1] / "reports" /
+                   "RGS_Q6_ANISOTROPIC_TRIPLETS_ACTUAL_ARCHIVE_AUDIT_2026-12-04.json")
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    oh16 = report["T113D_Oh16_action"]
+    assert oh16["total_induced_elements"] == 48
+    assert oh16["q6_adjacency_preserving_elements"] == 16
+    assert oh16["subgroup_closure_verified"] is True
+    assert oh16["triplet_invariance_counts"] == {
+        "A": 1, "B": 1, "joint": 1, "group_order": 16
+    }
+    assert [row["n"] for row in oh16["n_refinement_summary"]] == [1, 2, 3, 4]
