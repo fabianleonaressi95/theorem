@@ -372,3 +372,8 @@ A row marked with an appendix reference means proof text or a numerical/open-bou
 6. retain the distinction between proof dependencies and thematic/index links.
 
 No aggregate status count is used as evidence in this ledger.
+
+
+## Generated master-register integrity
+
+The current primary master-register artifacts are concatenated snapshots: Markdown has 564 table rows / 284 unique theorem paths; CSV has two headers (18-column legacy and 19-column current) and 564 data rows / 284 unique paths. The current generator writes one 19-column schema in overwrite mode. Regenerate from the 311-file tree; do not hand-edit. Required postcondition: exactly one header, 311 unique paths, one row per path, and exact Markdown/CSV path parity.
