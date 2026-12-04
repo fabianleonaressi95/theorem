@@ -5,6 +5,7 @@ from audits.aquarius_q6_em_bridge import D0,D1,E,V
 from audits.aquarius_q6_geometric_inductance import q6_projected_edge_segments,q6_geometric_inductance_matrix,q6_wire_resistance_from_geometry
 from audits.q6_projected_face_flux import project_q6_square_faces,q6_face_flux_linkages
 from audits.aquarius_rotating_field_flux import rotating_three_phase_field_phasor
+from audits.q6_boundary_operators import q6_three_cell_boundary_operator
 
 def q6_winding_current_operator(winding_paths):
     """Build W (n_coils x 192) from closed ordered vertex-index cycles."""
@@ -63,6 +64,15 @@ def solve_q6_winding_network(winding_paths,projection,magnetic_field_phasor,omeg
     L=q6_geometric_inductance_matrix(segments,wire_radius=wire_radius,quadrature_order=quadrature_order)
     projected=project_q6_square_faces(projection,scale=scale,origin=origin)
     flux_faces=q6_face_flux_linkages(projected,magnetic_field_phasor,turns=1)
+    # A spanning 2-chain is not unique. Require the closed 3-cell relations
+    # to carry zero flux, so changing S by a closed cubical 2-chain cannot
+    # change the coil flux linkage.
+    d3=q6_three_cell_boundary_operator()["D3"]
+    compatibility=d3.T@flux_faces
+    flux_scale=max(float(np.max(np.abs(flux_faces))),np.finfo(float).tiny)
+    compatibility_rel=float(np.max(np.abs(compatibility)))/flux_scale
+    if compatibility_rel>1e-10:
+        raise ValueError(f"face flux violates cubical 3-cell compatibility ({compatibility_rel:.3e})")
     S=q6_winding_spanning_face_chains(W)
     coil_flux=nturn*(S@flux_faces)
     omega=float(omega)
@@ -82,6 +92,7 @@ def solve_q6_winding_network(winding_paths,projection,magnetic_field_phasor,omeg
         "kvl_max_residual":float(np.max(np.abs(kvl))),"source_average_power":psource,
         "joule_average_power":pjoule,"power_balance_abs_error":abs(psource-pjoule),
         "winding_count":ncoil,"turns_per_winding":nturn,
+        "face_flux_3cell_compatibility_rel_residual":compatibility_rel,
         "scope":"explicit graph-edge winding paths; projected straight-edge conductor approximation; not a hardware winding layout"}
 
 def solve_rotating_field_q6_winding_network(winding_paths,projection,phase_peak_tesla,omega,*,
