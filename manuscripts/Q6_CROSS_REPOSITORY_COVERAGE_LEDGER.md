@@ -180,3 +180,15 @@ The paper is not complete until:
 - all open physical and continuum bridges remain explicitly labelled as open.
 
 No formal proof-assistant verification or full CI run is claimed by this ledger.
+
+
+### Register artifact integrity finding
+
+A structural inspection of both generated outputs found that the 284-record register is not a clean single-generation artifact:
+
+- `THEOREM_MASTER_REGISTER.md` contains **564 table rows but only 284 unique file paths**: the 284-card table has been concatenated twice.
+- `THEOREM_MASTER_REGISTER.csv` contains **two concatenated schema blocks**: the first header has 18 columns and 280 rows; the second header has 19 columns and 284 rows. Across both blocks there are 564 data rows, 284 unique theorem paths, and 280 duplicated paths.
+- The four primary cards present in the Markdown table but absent from the CSV's first schema block are T157/T158/T159/T160 vertex-fixed / snub-cube records; the second schema block contains them.
+- The generator script on primary main currently writes one 19-column schema and uses `open(..., "w")`; its intended output should be regenerated from the current 311-file tree. Do not repair either generated file by hand.
+
+Therefore “284 registered paths” means the unique path set in the human-readable Markdown and the union of the two CSV schema blocks, **not** a valid current generated register. Regeneration must replace both files cleanly and verify one header, one row per path, and exactly 311 unique paths.
