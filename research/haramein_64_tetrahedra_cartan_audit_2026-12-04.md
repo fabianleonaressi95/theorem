@@ -237,3 +237,98 @@ The Q6 bridge should be classified into one of three outcomes:
 - **Rejected correspondence:** no assignment satisfies the declared incidence/transition constraints. The shared 64 then remains a cardinality coincidence.
 
 Until coordinates and tetrahedron incidence are available, the correct status is **testable hypothesis, not established correspondence**.
+
+
+## 10. Exact factorization: \(Q_6=Q_3\square Q_3\) as eight candidate star blocks
+
+A stronger decomposition than an arbitrary 8-by-8 partition is obtained by splitting each six-bit label into two ordered triples:
+\[
+b=(s_1,s_2,s_3\mid t_1,t_2,t_3)=(s\mid t).
+\]
+This gives the exact Cartesian-product identity
+\[
+Q_6\cong Q_3^{(s)}\square Q_3^{(t)}.
+\]
+Use \(s\in\{0,1\}^3\) as the candidate label of one of eight stellated-tetrahedron blocks, and \(t\in\{0,1\}^3\) as the candidate label of one of eight tetrahedron slots inside that block:
+\[
+\mathcal B_s=\{(s\mid t):t\in\{0,1\}^3\},\qquad |\mathcal B_s|=8.
+\]
+This is an exact combinatorial partition, not a geometric identification.
+
+### 10.1 Exact counts
+
+For each fixed \(s\), the induced subgraph on \(\mathcal B_s\) is exactly a 3-cube:
+- 8 vertices;
+- 12 internal edges;
+- degree 3 at every vertex;
+- 6 internal square faces.
+
+Across all eight blocks this gives 96 internal edges and 48 internal squares. The other three Q6 generators flip one of the prefix bits \(s_i\); they give 96 cross-block edges. Thus:
+\[
+192=8\cdot12+96=96_{\rm internal}+96_{\rm cross}.
+\]
+Every Q6 vertex has a precise degree split \(3+3\): three transitions within its candidate star block and three transitions to other star blocks. The quotient graph on the eight blocks is another \(Q_3\); each adjacent pair of blocks is joined by eight matching edges (one for each suffix \(t\)).
+
+The 240 Q6 squares split into 48 wholly internal squares and 192 squares that involve at least one prefix direction. This decomposition is generated exactly by the six coordinate directions; no numerical fitting is involved.
+
+### 10.2 Why this is more than a count match
+
+If the eight tetrahedra inside each stellated-tetrahedron unit are face-adjacent according to a cube graph, the internal Q3 degree 3 is compatible with the upper bound of four face-neighbours for a tetrahedron. This is a plausible adjacency hypothesis to compare with Haramein's geometric construction. It is not yet a claim that the eight tetrahedra actually have Q3 face-dual adjacency.
+
+The remaining three Q6 transitions per tetrahedron cannot all be interpreted as additional face-neighbours if the internal three already use three face slots. They must represent another declared relation (edge/vertex contact, orientation transport, long-range channel, or a connection/field degree of freedom), or this proposed interpretation must be rejected. This makes the model testable rather than forcing all six graph edges into face adjacency.
+
+### 10.3 Exact computational audit
+
+The branch adds:
+- `scripts/audit_q6_q3xq3_stellated_blocks.py`: standard-library construction of Q6 vertices, edges and square faces; computes the block partition and all counts;
+- `tests/test_q6_q3xq3_stellated_blocks.py`: regression tests for the 64/192/240 baseline, eight blocks of eight, 12 internal edges per block, 96+96 edge split, degree split 3+3 and 48 internal squares.
+
+An independent execution of the same finite combinatorial construction gives:
+\[
+|V|=64,\quad |E|=192,\quad |F_2|=240,\quad
+|E_{\rm internal}|=96,\quad |E_{\rm cross}|=96.
+\]
+The tests validate only this graph factorization. They do not validate tetrahedral coordinates, face incidence, a physical vector field, or the Haramein 64→512 refinement.
+
+
+### 10.4 Signed-sum geometry: each block is a translated 3-parallelotope
+
+Combine this block split with the six-antipodal-axis candidate from `research/q6_haramein_64_tetrahedra_correspondence_2026-12-04.md`. Write the six axes as \(n_1,\ldots,n_6\), and split the label as \(b=(s\mid t)\). Then
+\[
+X(s,t)=\sum_{i=1}^{3}(-1)^{s_i}n_i+
+       \sum_{j=1}^{3}(-1)^{t_j}n_{j+3}
+       =A_s+B_t.
+\]
+For fixed \(s\), the eight points are a translate by \(A_s\) of the eight signed sums of \(n_4,n_5,n_6\). If these three vectors are linearly independent, they are the eight vertices of a 3-parallelotope (a possibly oblique parallelepiped); its 12 edges are exactly the induced Q3 edges. The eight values of \(s\) give eight translated copies, with cross-block Q6 edges changing one of the first three signs.
+
+This is the most concrete geometric interpretation of the factorization so far:
+- each candidate 8-tetrahedron star block has the combinatorics of a Q3;
+- under the signed-sum embedding, each block has the geometry of a translated 3-parallelotope;
+- the full 64-state set is the sum of two 3-generator signed-sum sets.
+
+It is **not** yet a tetrahedralization of the parallelotope. Eight tetrahedra do not follow from eight parallelotope vertices without an explicit subdivision, and a parallelotope has six quadrilateral boundary faces rather than four triangular faces. The next geometric test must determine whether the eight tetrahedra in a Haramein star can be placed/labelled so their centroids or transport channels correspond to these eight points, and whether their face incidence realizes the Q3 edges without overlap or missing faces.
+
+
+## 11. Next falsifiable step: an eight-tetrahedron geometric incidence audit
+
+The Q3 block hypothesis now has a concrete input contract rather than relying on a visual comparison. The new script `scripts/audit_q3_tetrahedron_geometric_incidence.py` accepts one proposed star as eight labelled tetrahedra, each specified by four vertex IDs, plus a coordinate table in \(\mathbb R^3\).
+
+For one star, it checks:
+
+1. exactly eight unique suffix labels \(t\in\{0,1\}^3\);
+2. four distinct vertices and nonzero signed volume for every tetrahedron;
+3. triangular-face incidence no greater than two;
+4. the face-dual graph against the 12 edges of \(Q_3\), reporting missing and extra adjacencies separately;
+5. the centroid-parallelotope identity. For the four opposite pairs, the sums
+   \[
+   c_{000}+c_{111},\quad c_{001}+c_{110},\quad
+   c_{010}+c_{101},\quad c_{011}+c_{100}
+   \]
+   must all agree within the declared tolerance;
+6. full dimensionality of the centroid parallelepiped through the determinant of three independent centroid edge vectors.
+
+The opposite-pair identity is necessary and sufficient for eight labelled points to be the vertices of an affine image of a 3-cube, with nonzero determinant selecting the full-dimensional case. It is stronger than merely fitting a scale and rotation to arbitrary points.
+
+The audit deliberately reports geometric overlap as **not tested**. Face incidence and centroid identities alone do not prove that tetrahedra have disjoint interiors or tile a specified region. A later stage must add robust tetrahedron-intersection and boundary-coverage checks, once the actual coordinates and intended domain are supplied.
+
+The test file `tests/test_q3_tetrahedron_geometric_incidence.py` covers the 12-edge Q3 target, a shared triangular face, the exact opposite-pair identity for cube vertices, and rejection of a perturbed centroid set. These are unit tests of the audit machinery, not evidence that the Haramein star has passed it.
