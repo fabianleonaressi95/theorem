@@ -3,6 +3,10 @@ import numpy as np
 
 from audits.jitterbug_nonuniform_triangular_flux import (
     triangle_quadrature, build_nonuniform_panel_flux_run,
+    deterministic_jitterbug_path,
+)
+from audits.jitterbug_gray_kinematics import (
+    cuboctahedron, tetrahedral_group, orbit_data,
 )
 
 
@@ -31,6 +35,18 @@ class TestNonuniformTriangularPanelFlux(unittest.TestCase):
         self.assertGreater(report["max_abs_emf_from_source_time_variation_V"], 0.0)
         self.assertLess(report["max_flux_increment_split_residual_Wb_turn"], 1e-12)
         self.assertLess(report["max_emf_split_residual_V"], 1e-10)
+
+    def test_collapse_event_location_is_stable_under_step_refinement(self):
+        vertices = cuboctahedron()
+        group = tetrahedral_group()
+        orbit, forms = orbit_data(vertices, group)
+        durations = []
+        for ds in (0.08, 0.04):
+            path = deterministic_jitterbug_path(vertices, orbit, forms, ds=ds)
+            duration = np.linalg.norm(np.diff(path, axis=0), axis=1).sum()
+            durations.append(float(duration))
+        relative_difference = abs(durations[0]-durations[1])/durations[1]
+        self.assertLess(relative_difference, 1e-3)
 
     def test_static_source_has_zero_source_time_component(self):
         report = build_nonuniform_panel_flux_run(
