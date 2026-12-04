@@ -96,3 +96,17 @@ Not established:
 The next physical step is to derive \(M,Q\) and the sheet coupling from a
 microscopic action or a specified continuum constitutive law, then test
 convergence and coupling to the Maxwell/Cartan sectors.
+
+
+## Gauge-theory boundary of the projected oscillator
+
+The exact edge-space variation is performed on the restricted domain
+\(a=Hq\in\mathcal H^1\), not on arbitrary edge cochains. The resulting
+quadratic oscillator is therefore not claimed to satisfy the full-edge
+Maxwell Ward identity. In fact, its proposed full-edge Hessian
+\(A=I+\epsilon W_{\mathcal O}+\eta\Pi_-^{(1)}\) has
+\(A B_1^\top\ne0\) (rank-63 residual already at zero couplings).
+The three-mode action is an exact restricted model, not yet a gauge-invariant
+microscopic PSU theory. A gauge-theory completion must satisfy the finite
+Ward condition in the separate Maxwell protocol and specify any large-gauge
+identifications of compact holonomies.
