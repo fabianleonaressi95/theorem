@@ -34,6 +34,7 @@ def test_end_to_end_winding_network_closes_kcl_kvl_and_power():
     assert result["kcl_max_residual"]<1e-10
     assert result["kvl_max_residual"]<1e-8
     assert result["power_balance_abs_error"]<1e-10
+    assert result["face_flux_3cell_compatibility_rel_residual"]<1e-10
 
 def test_series_turn_count_scales_current_operator_and_flux():
     p=square_path(); field=np.array([.01+0j,0-.01j,0j])
