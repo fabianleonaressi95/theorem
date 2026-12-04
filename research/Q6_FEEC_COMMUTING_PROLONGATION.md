@@ -58,3 +58,21 @@ The local matrices are assembled globally using shared vertex and edge trace DOF
 This is the FEEC-subspace norm-preservation identity expected when a coarse lowest-order field is represented on its subdivision. The implementation evaluates the sparse matrix defect in floating point with a 1e-10 tolerance; it is therefore a numerical mass-assembly check, not an exact-rational proof. It establishes isometry of the coarse image for the specified intrinsic square-stratum metric. It does not bound arbitrary fine-scale modes, prove uniform discrete compactness, or imply spectral/Mosco convergence.
 
 Reproduce with: python -m pytest -q tests/test_q6_feec_mass_isometry.py and python scripts/audit_q6_feec_mass_isometry.py.
+
+## Low-lying generalized Hodge spectrum (numerical diagnostic)
+
+The follow-up spectral audit forms the symmetric stiffness
+
+    A1 = M1 d0 M0^{-1} d0.T M1 + d1.T M2 d1
+
+and solves A1 x = lambda M1 x. This is the degree-1 Hodge Laplacian for the assembled intrinsic masses. The six lowest generalized eigenvalues are:
+
+| refinement n | first six eigenvalues |
+|---:|---|
+| 1 | 1.7142857143 (×3), 1.8461538462 (×3) |
+| 2 | 1.6415192067 (×2), 1.6613340158 (×2), 2.7648076535 (×2) |
+| 3 | 1.6247807524 (×2), 1.6322956702 (×2), 2.6849412862 (×2) |
+
+The maximum relative generalized eigen-residuals reported by CI are approximately 1.13e-15, 1.10e-11, and 6.19e-11 for n=1,2,3 respectively. The lowest eigenvalues move downward as the mesh is refined and the multiplicity pattern changes. This is evidence that the weighted spectrum is not simply the unweighted integer spectrum of the coarse combinatorial kernel. Three levels do not establish convergence or identify a limiting constant; the multiplicity changes also require eigenspace tracking rather than scalar eigenvalue matching.
+
+The spectral audit is explicitly diagnostic. It does not identify these eigenmodes as photons, does not imply a Lorentzian/4D limit, and does not establish Mosco, norm-resolvent, or spectral convergence.
