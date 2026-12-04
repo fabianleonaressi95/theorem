@@ -219,3 +219,100 @@ def audit_q6_u1_antitwin(seed=20261204):
                     "three-dimensional Coulomb Green-function limit",
                     "continuum Maxwell/QED or a physical Anti-Twin interpretation"
                 ]}}
+
+
+def q6_green_kubo_response(relaxation, covariance, observables, kBT=1.0,
+                           volume=1.0, tol=1e-10):
+    r"""Finite Green-Kubo response for a declared symmetric relaxation model.
+
+    State x obeys dx = -A x dt + noise, with A symmetric PSD and stationary
+    covariance Sigma when the implied Lyapunov noise Q=A Sigma+Sigma A is
+    positive semidefinite. Columns of B are observables (e.g. total-current
+    components). The correlation matrix is C(t)=B.T exp(-A t) Sigma B.
+
+    The improper integral exists iff its complete zero-eigenspace coefficient
+    B.T P0 Sigma B vanishes. If so, integral C dt = B.T A^+ Sigma B.
+    The returned normalized response is integral/(kBT*volume). This is a
+    finite-dimensional linear-response kernel, not a calibrated conductivity.
+    """
+    A = np.asarray(relaxation, dtype=float)
+    Sigma = np.asarray(covariance, dtype=float)
+    B = np.asarray(observables, dtype=float)
+    if A.ndim != 2 or A.shape[0] != A.shape[1]:
+        raise ValueError("relaxation must be a square matrix")
+    n = A.shape[0]
+    if Sigma.shape != (n, n):
+        raise ValueError("covariance must have the same square shape as relaxation")
+    if B.ndim == 1:
+        B = B[:, None]
+    if B.ndim != 2 or B.shape[0] != n:
+        raise ValueError("observables must have shape (n,) or (n,m)")
+    if kBT <= 0 or volume <= 0:
+        raise ValueError("kBT and volume must be positive")
+    if not np.allclose(A, A.T, atol=tol, rtol=0.0):
+        raise ValueError("relaxation must be symmetric")
+    if not np.allclose(Sigma, Sigma.T, atol=tol, rtol=0.0):
+        raise ValueError("covariance must be symmetric")
+    evals, Q = np.linalg.eigh(A)
+    scale = max(1.0, float(np.max(np.abs(evals))))
+    if evals[0] < -tol * scale:
+        raise ValueError("relaxation must be positive semidefinite")
+    svals = np.linalg.eigvalsh(Sigma)
+    if svals[0] < -tol * max(1.0, float(np.max(np.abs(svals)))):
+        raise ValueError("covariance must be positive semidefinite")
+
+    zero = evals <= tol * scale
+    P0 = Q[:, zero] @ Q[:, zero].T if np.any(zero) else np.zeros_like(A)
+    zero_coefficient = B.T @ P0 @ Sigma @ B
+    zero_scale = max(1.0, float(np.linalg.norm(B.T @ Sigma @ B)))
+    converges = bool(np.linalg.norm(zero_coefficient) <= tol * zero_scale)
+
+    # The Lyapunov equation for a stationary OU process fixes the noise
+    # covariance; PSD is necessary and sufficient for a real diffusion factor.
+    noise_covariance = A @ Sigma + Sigma @ A
+    noise_evals = np.linalg.eigvalsh(0.5 * (noise_covariance + noise_covariance.T))
+    stationary_ou_compatible = bool(
+        noise_evals[0] >= -tol * max(1.0, float(np.max(np.abs(noise_evals))))
+    )
+
+    coeffs = []
+    for lam in np.unique(evals):
+        P = Q[:, np.abs(evals - lam) <= tol * scale] @ Q[:, np.abs(evals - lam) <= tol * scale].T
+        coeffs.append({"eigenvalue": float(lam),
+                       "coefficient": B.T @ P @ Sigma @ B})
+    if not converges:
+        return {
+            "converges": False,
+            "zero_mode_coefficient": zero_coefficient,
+            "integral": None,
+            "normalized_response": None,
+            "stationary_ou_compatible": stationary_ou_compatible,
+            "implied_noise_covariance": noise_covariance,
+            "spectral_coefficients": coeffs,
+            "interpretation": "zero-mode current correlation prevents an ordinary Green-Kubo integral",
+        }
+
+    Aplus = (Q[:, ~zero] / evals[~zero]) @ Q[:, ~zero].T if np.any(~zero) else np.zeros_like(A)
+    integral = B.T @ Aplus @ Sigma @ B
+    return {
+        "converges": True,
+        "zero_mode_coefficient": zero_coefficient,
+        "integral": integral,
+        "normalized_response": integral / (float(kBT) * float(volume)),
+        "stationary_ou_compatible": stationary_ou_compatible,
+        "implied_noise_covariance": noise_covariance,
+        "spectral_coefficients": coeffs,
+        "interpretation": (
+            "finite Green-Kubo response for the declared relaxation/covariance/observable data; "
+            "physical conductivity requires calibrated current, equilibrium, time, temperature and volume"
+        ),
+    }
+
+
+def q6_green_kubo_current_response(relaxation, covariance, edge_current_observables,
+                                   kBT, volume, tol=1e-10):
+    """Named wrapper for current observables; columns represent current components."""
+    return q6_green_kubo_response(
+        relaxation, covariance, edge_current_observables,
+        kBT=kBT, volume=volume, tol=tol
+    )
