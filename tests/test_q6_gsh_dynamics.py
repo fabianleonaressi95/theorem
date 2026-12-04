@@ -52,7 +52,7 @@ def test_gauss_constraint_vanishes_for_transverse_electric_field():
     raw = rng.normal(size=192)
     D0 = d["D0"].astype(float)
     # Orthogonal projection onto ker(D0^T).
-    correction = D0 @ np.linalg.solve(D0.T @ D0, D0.T @ raw)
+    correction = D0 @ (np.linalg.pinv(D0.T @ D0) @ (D0.T @ raw))
     E = raw - correction
     residual = q6_gauss_residual(E, np.zeros(64), d)
     assert np.linalg.norm(residual) < 1e-10
