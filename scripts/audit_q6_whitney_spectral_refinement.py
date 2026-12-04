@@ -252,13 +252,14 @@ def hodge1_coexact_sector_audit(mesh: Q6WhitneyMesh, harmonic_dimension: int = 1
         raise AssertionError(f"prolonged H2 harmonic basis is not closed: {harmonic_chain_residual}")
     m2_diag = np.asarray(mesh.mass2.diagonal(), dtype=float)
     if np.any(m2_diag <= 0): raise AssertionError("M2 must be positive definite")
-    inv_sqrt_m2 = 1.0 / np.sqrt(m2_diag)
+    sqrt_m2 = np.sqrt(m2_diag)
+    inv_sqrt_m2 = 1.0 / sqrt_m2
     m1_factor = splu(mesh.mass1.tocsc())
     def apply_h2(y):
-        v = inv_sqrt_m2 * np.asarray(y)
-        edge_rhs = np.asarray(mesh.d1.T @ v).ravel()
+        weighted_y = sqrt_m2 * np.asarray(y)
+        edge_rhs = np.asarray(mesh.d1.T @ weighted_y).ravel()
         edge_solution = m1_factor.solve(edge_rhs)
-        return inv_sqrt_m2 * np.asarray(mesh.d1 @ edge_solution).ravel()
+        return sqrt_m2 * np.asarray(mesh.d1 @ edge_solution).ravel()
     operator = LinearOperator((nf, nf), matvec=apply_h2, rmatvec=apply_h2, dtype=float)
     initial = np.column_stack([np.sin((np.arange(nf) + 1) * (j + 1) * 0.017) for j in range(positive_modes)])
     values, vectors = lobpcg(operator, initial, Y=harmonic_basis, largest=False, tol=1.0e-8, maxiter=500)
