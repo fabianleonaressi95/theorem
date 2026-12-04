@@ -56,3 +56,38 @@ def test_poisson_matrix_is_symmetric_positive_semidefinite():
     assert np.allclose(L, L.T, atol=1e-12)
     assert np.linalg.eigvalsh(L)[0] >= -1e-10
     assert np.linalg.matrix_rank(L, tol=1e-9) == 63
+
+
+def test_green_kubo_integral_matches_spectral_sum():
+    from src.q6_u1_antitwin_electrostatics import q6_green_kubo_response
+
+    A = np.diag([1.0, 2.0])
+    Sigma = np.diag([2.0, 3.0])
+    B = np.eye(2)
+    result = q6_green_kubo_response(A, Sigma, B, kBT=2.0, volume=5.0)
+    assert result["converges"]
+    assert result["stationary_ou_compatible"]
+    assert np.allclose(result["integral"], np.diag([2.0, 1.5]))
+    assert np.allclose(result["normalized_response"], np.diag([0.2, 0.15]))
+    assert np.allclose(A @ Sigma + Sigma @ A, np.diag([4.0, 12.0]))
+
+
+def test_green_kubo_zero_mode_observable_controls_convergence():
+    from src.q6_u1_antitwin_electrostatics import q6_green_kubo_response
+
+    A = np.diag([0.0, 2.0])
+    Sigma = np.eye(2)
+    divergent = q6_green_kubo_response(A, Sigma, np.array([1.0, 0.0]))
+    assert not divergent["converges"]
+    assert divergent["integral"] is None
+    convergent = q6_green_kubo_response(A, Sigma, np.array([0.0, 1.0]))
+    assert convergent["converges"]
+    assert np.allclose(convergent["integral"], [[0.5]])
+    assert convergent["stationary_ou_compatible"]
+
+
+def test_green_kubo_rejects_non_psd_relaxation():
+    from src.q6_u1_antitwin_electrostatics import q6_green_kubo_response
+
+    with pytest.raises(ValueError, match="positive semidefinite"):
+        q6_green_kubo_response(np.diag([1.0, -0.1]), np.eye(2), np.ones(2))
