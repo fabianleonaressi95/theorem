@@ -216,6 +216,35 @@ Thus the observed exact-energy defect is not a failure of the projected adjoint 
 **Updated acceptance:** coexact pullback defect < 1e-9; projected codifferential defect < 1e-8; exact-energy excess factorization defect < 1e-8. A nonzero fine-scale excess is expected and is not forced to vanish. These identities establish a finite-level variational decomposition only; they do not prove convergence as n tends to infinity.
 
 
+## Correction: the compressed commutant is not a representation certificate
+
+The follow-up excess-symmetry script initially described a two-dimensional
+commutant as certifying two inequivalent irreducible triplets. That inference
+is not justified by the computed data. For the 11 signed coordinate generators,
+the six-dimensional low spectral space has large leakage (approximately
+0.60–0.78 in the reported relative metric), and the compressed matrices are
+not an orthogonal representation on that space. The reported commutant
+dimension 2 is therefore only an algebraic property of a set of compressed
+matrices. It does not establish irreducibility, inequivalence, Schur-lemma
+scalarity, or symmetry-forced degeneracy.
+
+The new full-complex audit checks the prerequisite identities on vertices,
+oriented edges, and oriented faces: chain-map compatibility, invariance of
+all three assembled masses, and equivariance of the Hodge-1 stiffness.
+Only after those checks pass can the full finite-dimensional operator be
+called B6-equivariant. A separate invariant-subspace check is still required
+before interpreting any compressed action as a representation.
+
+Reproduce with:
+
+```bash
+python -m pytest -q tests/test_q6_feec_full_symmetry.py
+python scripts/audit_q6_feec_full_symmetry.py
+```
+
+**Epistemic status:** full-complex B6 symmetry is a finite-dimensional
+structural question under audit; representation-theoretic conclusions for
+the six-mode compression remain OPEN until subspace invariance is established.
 ## Symmetry audit of the exact-energy excess
 
 The audit in `scripts/audit_q6_feec_excess_symmetry.py` now checks the
