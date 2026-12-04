@@ -44,11 +44,11 @@ jobs:
         run: python -m unittest discover -s tests -p "test_jitterbug_aquarius_q6_convergence.py" -v
       - name: Execute coupled audit
         run: python -m audits.jitterbug_aquarius_q6_coupling --output coupled-audit.json
-      - name: Execute isolated temporal convergence audit
-        run: python -m audits.jitterbug_aquarius_q6_convergence --skip-geometry-refinement --output temporal-convergence.json
+      - name: Execute separated geometry/source and temporal convergence audit
+        run: python -m audits.jitterbug_aquarius_q6_convergence --output convergence-audit.json
       - uses: actions/upload-artifact@v4
         with:
           name: jitterbug-aquarius-q6-convergence
           path: |
             coupled-audit.json
-            temporal-convergence.json
+            convergence-audit.json
