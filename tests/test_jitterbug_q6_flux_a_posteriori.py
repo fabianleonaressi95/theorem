@@ -41,6 +41,43 @@ class JitterbugFluxAPosterioriTests(unittest.TestCase):
         self.assertTrue(np.isfinite(
             report["circuit_diagnostics"]["energy_balance_abs_error_J"]))
 
+
+
+    def test_conditional_certificate_bounds_quadratic_interpolation_error(self):
+        from audits.jitterbug_q6_flux_a_posteriori import (
+            certified_flux_interpolation_bound,
+        )
+        times = np.array([0.0, 0.1, 0.35, 0.8, 1.0])
+        coefficients = np.array([1.0, 2.0, 0.5])
+        flux = np.column_stack((
+            coefficients[0]*times**2,
+            -coefficients[1]*times**2,
+            coefficients[2]*times**2,
+        ))
+        curvature = np.tile(2.0*np.abs(coefficients), (len(times)-1, 1))
+        report = certified_flux_interpolation_bound(times, curvature)
+        h = np.diff(times)
+        exact_error = (h[:, None]**2/4.0)*np.abs(coefficients)[None, :]
+        upper = report["flux_interpolation_error_upper_bound_Wb_turn"]
+        self.assertEqual(upper.shape, exact_error.shape)
+        self.assertTrue(np.all(upper >= exact_error))
+        self.assertIn("CONDITIONAL", report["certificate_status"])
+        self.assertTrue(np.all(np.isfinite(upper)))
+
+    def test_conditional_certificate_rejects_invalid_enclosures(self):
+        from audits.jitterbug_q6_flux_a_posteriori import (
+            certified_flux_interpolation_bound,
+        )
+        times = [0.0, 0.5, 1.0]
+        with self.assertRaises(ValueError):
+            certified_flux_interpolation_bound(times, np.ones((1, 2)))
+        with self.assertRaises(ValueError):
+            certified_flux_interpolation_bound(times, np.ones((2, 0)))
+        with self.assertRaises(ValueError):
+            certified_flux_interpolation_bound(times, -np.ones((2, 1)))
+        with self.assertRaises(ValueError):
+            certified_flux_interpolation_bound(times, np.array([[1.0], [np.inf]]))
+
     def test_rejects_nonmonotone_time(self):
         with self.assertRaises(ValueError):
             flux_curvature_indicator([0.0, 0.2, 0.1],
