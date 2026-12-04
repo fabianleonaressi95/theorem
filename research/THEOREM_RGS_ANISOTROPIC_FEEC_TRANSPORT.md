@@ -114,6 +114,39 @@ By (5), \(E_s\succeq0\), and the transported exact-energy tensor is
 where \(\operatorname{dev}(X)=X-\tfrac13\operatorname{tr}(X)I_3\).
 Thus anisotropy is guaranteed to survive whenever the right-hand side is strictly positive. Positivity of the excess alone does not force anisotropy to survive: an isotropic positive excess can shift all three principal values equally, while an anisotropic excess can reinforce or partially cancel the original traceless tensor.
 
+## 2.1. Exact hypothesis audit and general identity
+
+The isometry of (I_0) in (1) is essential for the stated remainder-only
+splitting. To make the dependence explicit, retain the commuting identities,
+the degree-one isometry, and the degree-two isometry, but do not assume
+(I_0^TM_{0,f}I_0=M_{0,c}). Define the level-zero metric defect
+[
+Delta_0=I_0^TM_{0,f}I_0-M_{0,c}.
+]
+Using (R=delta_fI_1-I_0delta_c), the exact transport of the (d^1)
+contribution and the expansion of the codifferential contribution give
+[
+egin{aligned}
+I_1^TA_{1,f}I_1-A_{1,c}
+={}&delta_c^TDelta_0delta_c
++delta_c^TI_0^TM_{0,f}R\
+&+R^TM_{0,f}I_0delta_c
++R^TM_{0,f}R.
+end{aligned}
+	ag{5a}
+]
+Thus, if (I_0) is not an isometry, the formula containing only the cross
+term and the residual is incomplete: it must also contain the metric-defect
+term (delta_c^TDelta_0delta_c). Under the full hypotheses (1),
+(Delta_0=0), and the projected codifferential identity (2) implies
+(I_0^TM_{0,f}R=0); (5a) then reduces to (5).
+
+This separates the roles of the assumptions: the degree-two isometry and
+(d_f^1I_1=I_2d_c^1) preserve the (d^1)-energy; the degree-zero isometry
+and projected codifferential identity remove the metric-defect and mixed
+terms. The degree-one isometry is used in the projected codifferential
+intertwining (2).
+
 ## 3. Proof
 
 For (a), use the commuting identity and the degree-one mass isometry:
