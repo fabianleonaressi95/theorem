@@ -170,10 +170,6 @@ def main():
     print(rendered)
 
 
-if __name__ == "__main__":
-    main()
-
-
 def certified_flux_interpolation_bound(times_s, curvature_bound_Wb_turn_per_s2):
     """Return conditional rigorous bounds from supplied curvature enclosures.
 
@@ -221,3 +217,8 @@ def certified_flux_interpolation_bound(times_s, curvature_bound_Wb_turn_per_s2):
             "source polygonization, path geometry, or circuit-model error."
         ),
     }
+
+
+
+if __name__ == "__main__":
+    main()
