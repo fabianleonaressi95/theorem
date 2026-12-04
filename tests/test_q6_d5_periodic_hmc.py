@@ -10,7 +10,7 @@ from src.rgs_q6_d5_periodic_hmc import (
 
 def test_torus_metric_is_positive_definite_and_gradient_is_analytic():
     t = np.array([[1], [1]], dtype=int)
-    _, gram, _ = torus_geometry(t)
+    _, gram, _, _ = torus_geometry(t)
     assert gram[0, 0] == 2
     x = np.array([0.37])
     u, grad = potential_and_gradient(x, t, 0.8)
