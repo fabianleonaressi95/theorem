@@ -13,6 +13,11 @@ def _axis_of_edge(a, b):
     return changed[0]
 
 
+def _signed_direction(origin, neighbor):
+    axis = _axis_of_edge(origin, neighbor)
+    return (axis, 1 if neighbor[axis] > origin[axis] else -1)
+
+
 def q6_two_skeleton():
     vertices = list(product((0, 1), repeat=6))
     edges = set()
@@ -43,9 +48,6 @@ def q6_two_skeleton():
             for k in range(4):
                 e = tuple(sorted((corners[k], corners[(k + 1) % 4])))
                 edge_to_faces[e].add(face)
-
-            # A square contributes one link-edge at each of its four
-            # vertices: the two coordinate directions of its incident sides.
             for k, v in enumerate(corners):
                 axis_a = _axis_of_edge(v, corners[(k - 1) % 4])
                 axis_b = _axis_of_edge(v, corners[(k + 1) % 4])
@@ -103,9 +105,9 @@ def grid_two_skeleton(n):
                         e = tuple(sorted((corners[k], corners[(k + 1) % 4])))
                         edge_to_faces[e].add(face)
                     for k, v in enumerate(corners):
-                        axis_a = _axis_of_edge(v, corners[(k - 1) % 4])
-                        axis_b = _axis_of_edge(v, corners[(k + 1) % 4])
-                        vertex_link_edges[v].add(tuple(sorted((axis_a, axis_b))))
+                        direction_a = _signed_direction(v, corners[(k - 1) % 4])
+                        direction_b = _signed_direction(v, corners[(k + 1) % 4])
+                        vertex_link_edges[v].add(tuple(sorted((direction_a, direction_b))))
     return vertices, edges, edge_to_faces, vertex_link_edges
 
 
@@ -123,21 +125,12 @@ def test_level_one_full_cube_grid_has_position_dependent_edge_pages():
 def test_fully_interior_grid_vertex_link_is_complete_six_partite():
     _, _, _, links = grid_two_skeleton(2)
     center = (1, 1, 1, 1, 1, 1)
+    directions = {(axis, sign) for axis in range(6) for sign in (-1, 1)}
     expected = {
-        tuple(sorted((6 * axis + sign, 6 * other_axis + other_sign)))
-        for axis, other_axis in combinations(range(6), 2)
-        for sign in (0, 1)
-        for other_sign in (0, 1)
+        tuple(sorted((a, b)))
+        for a, b in combinations(directions, 2)
+        if a[0] != b[0]
     }
-    # Link directions are represented by signed coordinate labels. Rebuild
-    # the expected link directly from the 60 possible cross-part pairs.
-    assert len(links[center]) == 60
+    assert len(directions) == 12
     assert len(expected) == 60
-    assert links[center] == {
-        tuple(sorted((axis, other_axis)))
-        for axis, other_axis in combinations(range(6), 2)
-    } | {
-        # The link graph stores only axis labels, so each axis pair appears
-        # once even though the geometric link has two signed directions
-        # in each coordinate class. The multiplicity is checked separately.
-    }
+    assert links[center] == expected
