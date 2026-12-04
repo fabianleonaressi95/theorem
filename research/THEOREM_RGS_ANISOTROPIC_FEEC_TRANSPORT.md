@@ -31,6 +31,17 @@ The degree-one Hodge energies are
 \|\delta_\bullet x\|_{M_{0,\bullet}}^2+
 \|d_\bullet^1x\|_{M_{2,\bullet}}^2.
 \]
+The associated symmetric stiffness matrices are
+\[
+A_{1,\bullet}^{\rm exact}
+=M_{1,\bullet}d_\bullet^0M_{0,\bullet}^{-1}(d_\bullet^0)^TM_{1,\bullet},
+\qquad
+A_{1,\bullet}^{\rm coexact}
+=(d_\bullet^1)^TM_{2,\bullet}d_\bullet^1,
+\]
+and \(A_{1,\bullet}=A_{1,\bullet}^{\rm exact}
++A_{1,\bullet}^{\rm coexact}\), so that
+\(\mathcal E_{1,\bullet}(x)=x^TA_{1,\bullet}x\).
 
 ## 2. Theorem (finite-dimensional anisotropic transport)
 
