@@ -8,7 +8,6 @@ need not commute automatically; its defect is measured explicitly.
 """
 from __future__ import annotations
 
-import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.sparse.linalg import norm as sparse_norm, splu
 
@@ -21,8 +20,8 @@ def _hodge_parts(complex_, masses):
     d0, d1 = complex_.d0.astype(float), complex_.d1.astype(float)
     rhs = (d0.T @ M1).toarray()
     solved = splu(M0.tocsc()).solve(rhs)
-    delta = csr_matrix(solved)
-    exact = (M1 @ d0 @ delta @ d0.T @ M1).tocsr()
+    delta = csr_matrix(solved)  # M0^{-1} d0^T M1
+    exact = (M1 @ d0 @ delta).tocsr()
     coexact = (d1.T @ M2 @ d1).tocsr()
     return delta, exact, coexact
 
@@ -38,7 +37,6 @@ def pullback_hodge_energy_audit(n_values=(2, 3, 4)):
         Mc = assemble_l2_masses(coarse)
         Mf = assemble_l2_masses(fine)
         M0c, M1c, M2c = Mc
-        M0f, M1f, M2f = Mf
 
         I0 = P0.astype(float) / (n * n)
         I1 = P1.astype(float) / (n * n)
