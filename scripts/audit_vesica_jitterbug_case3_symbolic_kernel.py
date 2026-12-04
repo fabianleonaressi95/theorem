@@ -138,7 +138,7 @@ def main():
     rendered = json.dumps(report, indent=2)
     if args.output:
         from pathlib import Path
-        Path(args.output).write_text(rendered + "\\n", encoding="utf-8")
+        Path(args.output).write_text(rendered + "\n", encoding="utf-8")
     print(rendered)
     if report["status"] != "EXACT_SYMBOLIC_RANK15_CHART":
         raise SystemExit("symbolic Case-3 kernel chart is not rank 15")
