@@ -196,8 +196,7 @@ def certified_flux_interpolation_bound(times_s, curvature_bound_Wb_turn_per_s2):
     dt = np.diff(t)
     if np.any(dt <= 0):
         raise ValueError("times_s must be strictly increasing")
-    if bound.ndim != 2 or bound.shape != (len(dt), 0) and (
-            bound.shape[0] != len(dt) or bound.shape[1] == 0):
+    if bound.ndim != 2 or bound.shape[0] != len(dt) or bound.shape[1] == 0:
         raise ValueError("curvature bounds must have shape (intervals, panels)")
     if not np.all(np.isfinite(bound)) or np.any(bound < 0):
         raise ValueError("curvature bounds must be finite and nonnegative")
