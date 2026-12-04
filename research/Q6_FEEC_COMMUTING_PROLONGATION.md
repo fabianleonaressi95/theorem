@@ -94,3 +94,31 @@ Reproduce with:
     python scripts/audit_q6_feec_eigenspace_transport.py
 
 Interpretation is deliberately limited. A small principal angle would indicate that a coarse low mode is well captured by the fine low spectral subspace; a large angle would indicate mixing with higher fine modes or a change of the low subspace. Neither outcome alone proves convergence. The comparison uses one fixed coarse reference level, a fixed six-mode cutoff, and the specified stratified square-stratum metric. A convergence result still requires uniform stability/control of fine-scale complements, a consistent Hilbert-space identification, and refinement-independent spectral cluster separation. No photon, continuum, Lorentzian, or 4D interpretation is inferred.
+
+
+## Spectral-window capture and Rayleigh-Ritz audit
+
+The fixed six-dimensional coarse eigenspace can appear poorly aligned with the first six fine eigenvectors for two distinct reasons: a genuine change in the low spectral subspace, or simply a too-small fine spectral cutoff. The follow-up audit separates these cases by comparing the transported coarse space with nested fine windows of dimensions 6, 12, and 24.
+
+For each window it reports the six principal angles and the captured squared-norm fraction
+
+    (1/6) * || U_fine(k).T M1_fine U_coarse->fine ||_F^2.
+
+Because the fine windows are nested, the maximum principal angle should be non-increasing as k grows (up to numerical tolerance). The audit also forms the fine Rayleigh-Ritz matrix on the transported space,
+
+    H_RR = U_coarse->fine.T A1_fine U_coarse->fine,
+
+and reports its six Ritz values and the normalized invariance residual
+
+    || A1_fine U - M1_fine U H_RR ||_F
+    ------------------------------------------------.
+    || A1_fine U ||_F + || M1_fine U H_RR ||_F
+
+This provides a direct diagnostic of whether the transported coarse space is approximately invariant under the fine operator, independently of how the fine eigenvalue cutoff is chosen.
+
+Reproduce with:
+
+    python -m pytest -q tests/test_q6_feec_spectral_window_capture.py
+    python scripts/audit_q6_feec_spectral_window_capture.py
+
+This remains a finite-level numerical diagnostic. Increasing the spectral window can reveal where the transported coarse modes sit in the fine spectrum, but does not prove spectral convergence, compactness, or a continuum limit.
