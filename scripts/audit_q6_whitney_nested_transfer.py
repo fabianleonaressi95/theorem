@@ -293,5 +293,5 @@ if __name__ == "__main__":
     report = build_report()
     output = Path("results/json/q6_whitney_nested_transfer_2026-12-04.json")
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+    output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
