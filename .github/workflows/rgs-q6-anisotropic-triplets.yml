@@ -12,6 +12,8 @@ on:
     paths:
       - "scripts/audit_rgs_q6_anisotropic_triplets.py"
       - "tests/test_rgs_q6_anisotropic_triplets.py"
+      - "tests/test_rgs_anisotropic_feec_theorem.py"
+      - "research/THEOREM_RGS_ANISOTROPIC_FEEC_TRANSPORT.md"
       - "research/RGS_Q6_ANISOTROPIC_TRIPLETS.md"
       - ".github/workflows/rgs-q6-anisotropic-triplets.yml"
   workflow_dispatch:
