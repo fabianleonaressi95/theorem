@@ -32,7 +32,9 @@ jobs:
       - name: Run exact D4 harmonic H1 audit
         run: python -m pytest -q tests/test_m3_d4_harmonic_h1_representation.py
       - name: Emit exact representation report
-        run: python audits/audit_m3_d4_harmonic_h1_representation.py > m3-d4-harmonic-h1-report.json
+        # Module invocation keeps the repository root on sys.path, so the
+        # audit's imports work identically in CI and from a local checkout.
+        run: python -m audits.audit_m3_d4_harmonic_h1_representation > m3-d4-harmonic-h1-report.json
       - name: Upload exact representation report
         uses: actions/upload-artifact@v4
         with:
