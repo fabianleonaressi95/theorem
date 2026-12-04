@@ -1320,3 +1320,53 @@ H_p\mapsto\Lambda(S_v)H_p\Lambda(S_v)^{-1},
 \]
 Thus curvature holonomy and torsion closure are distinct gauge-covariant observables. The implementation reports nonzero curvature and torsion on the 240 squares and numerical Bianchi residuals on the 160 3-cubes. Those residuals verify the finite implementation at the displayed precision; they do not supply a variational Cartan equation, branch-matching rule, manifold spin structure, or continuum limit.
 
+
+
+## H.1A. The 64 golden signed vectors and the cut-and-project mask (T146)
+
+Let \(\phi=(1+\sqrt5)/2\) and define six unit icosahedral axes
+\[
+\begin{aligned}
+n_1&=(0,1,\phi)/\sqrt{1+\phi^2},&
+n_2&=(0,1,-\phi)/\sqrt{1+\phi^2},\\
+n_3&=(1,\phi,0)/\sqrt{1+\phi^2},&
+n_4&=(1,-\phi,0)/\sqrt{1+\phi^2},\\
+n_5&=(\phi,0,1)/\sqrt{1+\phi^2},&
+n_6&=(\phi,0,-1)/\sqrt{1+\phi^2}.
+\end{aligned}
+\]
+For \(b\in\{0,1\}^6\), put
+\[
+F_\phi(b)=\sum_{i=1}^6(-1)^{b_i}n_i,\qquad
+\widehat F_\phi(b)=F_\phi(b)/\|F_\phi(b)\|.
+\]
+Then \(F_\phi(\mathbf1-b)=-F_\phi(b)\), so the 64 labels form 32 exact antipodal pairs. Flipping bit \(i\) changes the unscaled vector by \(2n_i\), hence every Q6 edge has Euclidean chord length exactly two in this signed-vector realization. Distinctness of all 64 projected points and the four radial-shell multiplicities are finite numerical audit results, not consequences of the antipodal identity alone.
+
+With the fixed low-bit-first convention and mask \(m=53\), the golden cut-and-project frame satisfies the exact column identity
+\[
+P_\parallel(b-\tfrac12\mathbf1)
+=\frac1{2\sqrt2}F_\phi(b\oplus53).
+\]
+The same identity holds for the internal projection with the algebraic conjugate \(\phi_*=(1-\sqrt5)/2\) and the corresponding signed axes \(F_{\phi_*}\). The mask is part of the coordinate convention; changing bit order changes its numerical representation. This is a 64-point realization of the Q6 carrier, not an adjacency isomorphism with the 32-vertex rhombic triacontahedron or the 64-tetrahedron IVM.
+
+## H.2A. Four-dimensional affine gradient and barycentric covariance (T162–T163)
+
+For a declared projected shape map \(X_4:Q_6\to\mathbb R^{1,3}\), let \(d_{vw}=X_4(w)-X_4(v)\) on the six incident edges at \(v\). Using the positive auxiliary chart norm, define
+\[
+G_v^{(4)}=\sum_{w\sim v}\frac{d_{vw}d_{vw}^T}{d_{vw}^Td_{vw}},
+\qquad
+b_v^{(4)}=\sum_{w\sim v}
+\frac{d_{vw}(f_w-f_v)}{d_{vw}^Td_{vw}}.
+\]
+If the six-star vectors span \(\mathbb R^4\), \(G_v^{(4)}\) is invertible. For an affine field \(f_v=a_\mu X_4^\mu(v)+c\), every difference is \(f_w-f_v=a^Td_{vw}\), so \(b_v^{(4)}=G_v^{(4)}a\) and the six-neighbour reconstruction is exactly \(a\).
+
+On a nondegenerate projected 4-simplex, the affine \(P_1\) gradient is the unique vector satisfying the four independent edge-difference equations. It therefore also equals \(a\) for affine data. A 4-volume-weighted average of these cell gradients remains \(a\), proving exact affine-patch agreement between the six-neighbour and barycentric \(P_1\) operators under the stated rank/nondegeneracy hypotheses.
+
+For the uniform measure on a 4-simplex with vertices \(X_0,\ldots,X_4\), the five barycentric coordinates have the Dirichlet\((1,1,1,1,1)\) law. Its covariance gives
+\[
+c_\sigma=\frac15\sum_{i=0}^4X_i,\qquad
+\Sigma_\sigma=\frac1{30}\sum_{i=0}^4
+(X_i-c_\sigma)(X_i-c_\sigma)^T.
+\]
+This is the four-dimensional counterpart of C.3. For non-affine fields the two discrete gradient operators need not agree; the reported parity-field discrepancy is a finite operator-mismatch diagnostic, not a convergence estimate. The two-dimensional Q6 gradient in C.4 and this four-dimensional Lorentzian-chart gradient are different declared operators.
+
