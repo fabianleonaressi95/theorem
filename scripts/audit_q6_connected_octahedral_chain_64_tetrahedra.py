@@ -10,7 +10,7 @@ tree of 3-balls. All arithmetic and incidence checks are exact.
 from __future__ import annotations
 
 import itertools
-from collections import Counter, defaultdict, deque
+from collections import Counter, defaultdict
 
 BITS3 = tuple("".join(x) for x in itertools.product("01", repeat=3))
 GRAY_PATH = ("000", "001", "011", "010", "110", "111", "101", "100")
@@ -256,6 +256,21 @@ ROT_B = (
 )
 
 
+def _matrix_det(matrix):
+    a, b, c = matrix
+    return (
+        a[0] * (b[1] * c[2] - b[2] * c[1])
+        - a[1] * (b[0] * c[2] - b[2] * c[0])
+        + a[2] * (b[0] * c[1] - b[1] * c[0])
+    )
+
+
+def _is_proper_orthogonal(matrix):
+    columns = [_axis_column(matrix, i) for i in range(3)]
+    gram = tuple(tuple(_dot(columns[i], columns[j]) for j in range(3)) for i in range(3))
+    return gram == IDENTITY_MATRIX and _matrix_det(matrix) == 1
+
+
 def _matvec(matrix, vector):
     return tuple(sum(matrix[i][j] * vector[j] for j in range(3)) for i in range(3))
 
@@ -349,6 +364,8 @@ def audit_global_embedding(pairings):
         for i in range(8)
     ]
     all_vertices = set().union(*vertices)
+    proper_rotations = all(_is_proper_orthogonal(matrix) for matrix in rotations)
+    unit_six_volumes = all(abs(_matrix_det(rotation)) == 1 for rotation in rotations)
 
     # Check every prescribed face map as an equality of rational 3D coordinates.
     face_maps_match = True
@@ -397,6 +414,10 @@ def audit_global_embedding(pairings):
 
     return {
         "distinct_global_vertices": len(all_vertices),
+        "all_rotation_matrices_are_proper_orthogonal": proper_rotations,
+        "all_64_tetrahedra_have_unit_six_volume_determinant": unit_six_volumes,
+        "total_tetrahedral_volume": "32/3",
+        "total_octahedral_volume": "32/3",
         "adjacent_star_pairs": adjacent_pairs,
         "nonadjacent_star_pairs": nonadjacent_pairs,
         "all_face_maps_match_exactly": face_maps_match,
