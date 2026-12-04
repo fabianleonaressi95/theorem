@@ -3,8 +3,9 @@ import numpy as np
 import pytest
 
 from scripts.audit_vesica_jitterbug_case3_rational_spherical import (
-    audit, four_bar_nodes, rational_configuration,
+    audit, four_bar_nodes, rational_configuration, rational_panel_data,
 )
+from scripts.audit_vesica_jitterbug_case3_line_coordinates import audit as line_chart_audit
 from scripts.audit_vesica_jitterbug_stachel_case3_graph import (
     configuration, GRAPH_EDGES, COS_BAR,
 )
@@ -42,3 +43,20 @@ def test_rational_audit_passes():
 def test_invalid_stereographic_parameters_are_rejected(bad_t):
     with pytest.raises(ValueError):
         four_bar_nodes(bad_t)
+
+
+
+@pytest.mark.parametrize("theta_c,theta_d", [
+    (0.7, 1.3),
+    (1.2446686345053117, 1.2446686345053117),
+    (2.0943951023931953, 2.0943951023931953),
+])
+def test_rational_normals_feed_the_full_line_coordinate_chart(theta_c, theta_d):
+    tc = np.tan(theta_c / 2.0)
+    td = np.tan(theta_d / 2.0)
+    data = rational_panel_data(tc, td)
+    assert max(abs(value - COS_BAR) for value in data["dap_cosines"]) < 2e-14
+    report = line_chart_audit(data=data, samples=4, seed=7)
+    assert report["status"] == "PASS"
+    assert report["incidence"]["line_map_rank"] == 20
+    assert report["incidence"]["nullspace_projector_spectral_error"] < 1e-9
