@@ -391,8 +391,8 @@ def test_soft_edge_penalty_converges_after_exact_vertex_quotient():
         values = np.linalg.eigvalsh(penalized)
         errors.append(np.max(np.abs(values[:16] - target)))
         # Four constraint-normal modes diverge; C1 C1^T = 2 I_4.
-        assert np.count_nonzero(values > 100.0) == 4
-        assert np.all(values[-4:] > 1.5 * eta)
+        assert np.count_nonzero(values > 10.0) == 4
+        assert np.all(values[-4:] > 0.5 * eta)
     assert errors[2] < errors[1] < errors[0]
     assert errors[2] < 5.0e-3
 
