@@ -36,3 +36,10 @@ The current implementation establishes the analytic derivative and a well-condit
 Run: python scripts/audit_vesica_jitterbug_case3_static_local_isolation.py
 
 Run tests: python -m unittest tests.test_vesica_jitterbug_case3_static_local_isolation -v
+
+
+## Interval minor certification attempt
+
+A follow-on script selects 43 independent residual rows from the translation-gauge-fixed 48x43 Jacobian using deterministic re-orthogonalized pivoting. It then reconstructs the selected minor with outward-rounded interval arithmetic at 80 decimal digits and performs interval Gaussian elimination. The certificate is accepted only if every pivot interval and the final determinant interval exclude zero. The row selection is numerical, but this does not weaken the determinant enclosure: once the row indices are fixed, the interval calculation encloses that exact minor.
+
+The script is deliberately limited to the specified candidate and branch. A successful nonzero determinant enclosure certifies full column rank of the augmented static Jacobian at this point, and hence infinitesimal isolation modulo translations. It does not by itself establish global uniqueness, finite mechanical motion, or nonexistence of other lifts.
