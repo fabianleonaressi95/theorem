@@ -91,6 +91,7 @@ def replica_exchange_ti(
     kept = sweeps - burnin
     all_traces = np.empty((chains, replicas, kept), dtype=float)
     local_accept = np.zeros((chains, replicas), dtype=float)
+    attempted_count = np.zeros((chains, replicas), dtype=int)
     swap_attempt = np.zeros((chains, replicas - 1), dtype=int)
     swap_accept = np.zeros((chains, replicas - 1), dtype=int)
     round_trips = np.zeros((chains, replicas), dtype=int)
@@ -154,6 +155,7 @@ def replica_exchange_ti(
                     all_traces[c, r, sweep - burnin] = _observable(states[r], t)
 
         local_accept[c] = accepted_local / np.maximum(attempted_local, 1)
+        attempted_count[c] = attempted_local
 
     means = all_traces.mean(axis=(0, 2))
     per_chain_means = all_traces.mean(axis=2)
@@ -175,9 +177,9 @@ def replica_exchange_ti(
                 "observable_mean": float(means[r]),
                 "between_chain_se": float(chain_se[r]),
                 "minimum_chain_ess": float(ess[r]),
-                "mean_metric_displacement_per_local_update": float(displacement_sum[:, r].sum() / max(1, attempted_local[:, r].sum())),
-                "mean_absolute_action_jump_per_local_update": float(action_jump_sum[:, r].sum() / max(1, attempted_local[:, r].sum())),
-                "mean_absolute_energy_error_per_local_update": float(energy_error_sum[:, r].sum() / max(1, attempted_local[:, r].sum())),
+                "mean_metric_displacement_per_local_update": float(displacement_sum[:, r].sum() / max(1, attempted_count[:, r].sum())),
+                "mean_absolute_action_jump_per_local_update": float(action_jump_sum[:, r].sum() / max(1, attempted_count[:, r].sum())),
+                "mean_absolute_energy_error_per_local_update": float(energy_error_sum[:, r].sum() / max(1, attempted_count[:, r].sum())),
                 "local_hmc_acceptance": [float(x) for x in local_accept[:, r]],
             }
             for r in range(replicas)
@@ -214,9 +216,9 @@ def replica_exchange_ti(
             "minimum_ess": float(np.min(ess)),
             "minimum_hmc_acceptance": float(np.min(local_accept)),
             "minimum_swap_acceptance": float(np.min(swap_accept_total / np.maximum(1, swap_attempt_total))),
-            "mean_metric_displacement": float(displacement_sum.sum() / max(1, attempted_local.sum())),
-            "mean_absolute_action_jump": float(action_jump_sum.sum() / max(1, attempted_local.sum())),
-            "mean_absolute_energy_error": float(energy_error_sum.sum() / max(1, attempted_local.sum())),
+            "mean_metric_displacement": float(displacement_sum.sum() / max(1, attempted_count.sum())),
+            "mean_absolute_action_jump": float(action_jump_sum.sum() / max(1, attempted_count.sum())),
+            "mean_absolute_energy_error": float(energy_error_sum.sum() / max(1, attempted_count.sum())),
             "effective_leapfrog_steps": int(effective_leapfrog_steps),
             "effective_trajectory_length": float(step_size * effective_leapfrog_steps),
             "metric_condition_number": float(np.linalg.cond(gram)),
