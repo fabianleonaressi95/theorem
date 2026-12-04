@@ -43,6 +43,17 @@ def build_q6_d5_rank124_reduced_edge_lattice() -> dict:
     if reduced.rank() != 124 or reduced * reduced.T != (reduced * reduced.T).T:
         raise ArithmeticError("reduced edge lattice has invalid rank or Gram symmetry")
 
+    # Select 124 edge coordinates whose restriction is injective on the
+    # rank-124 row lattice. Exact RREF pivot columns provide a nonsingular
+    # 124x124 minor; the coordinate projection is therefore injective.
+    _, pivot_columns = reduced.rref()
+    if len(pivot_columns) != 124:
+        raise ArithmeticError("could not select 124 independent edge coordinates")
+    pivot_minor = reduced[:, list(pivot_columns)]
+    pivot_minor_det = sp.factor(pivot_minor.det())
+    if pivot_minor_det == 0:
+        raise ArithmeticError("selected edge-coordinate minor is singular")
+
     gram = reduced * reduced.T
     gram_det = sp.factor(gram.det())
     if not gram_det.is_Integer or gram_det <= 0:
@@ -84,6 +95,8 @@ def build_q6_d5_rank124_reduced_edge_lattice() -> dict:
         "unimodular_transform": transform,
         "gram": gram,
         "gram_determinant": gram_det,
+        "pivot_columns": list(pivot_columns),
+        "pivot_minor_determinant": pivot_minor_det,
         "radius_twice": radius_twice,
         "triangle_radius_twice": triangle_radius_twice,
         "spectral_radius_twice": spectral_radius_twice,
@@ -186,6 +199,93 @@ def q6_d5_rank124_lattice_tail_bound(beta_time: float, min_edge_l1: int,
             "each cell lies within radius R of its lattice point",
             "124-dimensional ball volume bounds lattice point count",
             "normalized Bessel factorial majorant",
+            "geometric bound for the remaining shell series",
+        ],
+    }
+
+
+
+def _log_rank124_coordinate_projection_shell_bound(beta: float, shell: int,
+                                                    dimension: int = 124,
+                                                    edge_count: int = 192) -> float:
+    """Bound a fibre shell by injective projection into Z^dimension.
+
+    For a rank-d lattice basis B, choose d independent edge columns J.
+    The map n=zB -> n_J=z B_J is injective because det(B_J)!=0, and
+    ||n_J||_1 <= ||n||_1. Thus the number of fibre points with ||n||_1=s
+    is at most the number of integer y in Z^d with ||y||_1<=s, bounded by
+    2^d * binomial(s+d,d).
+    """
+    if shell < 0:
+        return -math.inf
+    log_count = (
+        dimension * math.log(2.0)
+        + math.lgamma(shell + dimension + 1.0)
+        - math.lgamma(dimension + 1.0)
+        - math.lgamma(shell + 1.0)
+    )
+    log_weight = (
+        shell * math.log(0.5 * beta * edge_count)
+        - math.lgamma(shell + 1.0)
+    )
+    return log_count + log_weight
+
+
+def q6_d5_rank124_coordinate_projection_tail_bound(
+    beta_time: float, min_edge_l1: int, dimension: int = 124,
+    edge_count: int = 192,
+) -> dict:
+    """Rigorous rank-124 tail bound from an injective edge-coordinate projection."""
+    beta = float(beta_time)
+    cutoff = int(min_edge_l1)
+    if not math.isfinite(beta) or beta <= 0 or cutoff < 0:
+        raise ValueError("beta_time must be positive finite and cutoff nonnegative")
+    if dimension < 1 or edge_count < dimension:
+        raise ValueError("invalid projection or ambient dimension")
+
+    def log_ratio(shell: int) -> float:
+        return (
+            math.log(0.5 * beta * edge_count)
+            + math.log(shell + dimension + 1.0)
+            - 2.0 * math.log(shell + 1.0)
+        )
+
+    start = cutoff
+    while log_ratio(start) >= 0.0:
+        start += 1
+    log_terms = [
+        _log_rank124_coordinate_projection_shell_bound(
+            beta, shell, dimension, edge_count
+        )
+        for shell in range(cutoff, start)
+    ]
+    ratio = math.exp(log_ratio(start))
+    log_terms.append(
+        _log_rank124_coordinate_projection_shell_bound(
+            beta, start, dimension, edge_count
+        ) - math.log1p(-ratio)
+    )
+    maximum = max(log_terms)
+    log_bound = maximum + math.log(sum(math.exp(value - maximum) for value in log_terms))
+    return {
+        "bound_method": "injective_projection_to_Z124_l1_ball_count",
+        "beta_time": beta,
+        "first_omitted_edge_l1_shell": cutoff,
+        "geometric_start_shell": start,
+        "geometric_ratio": ratio,
+        "rank": dimension,
+        "ambient_edge_dimension": edge_count,
+        "projection_count_bound": "2^d * binomial(s+d,d)",
+        "log_upper_bound": log_bound,
+        "upper_bound": math.exp(log_bound) if -745.0 < log_bound < 709.0 else None,
+        "arithmetic_status": "analytic combinatorial majorant; log evaluation in float64, not directed-rounding interval arithmetic",
+        "proof_components": [
+            "exact rank-124 integer edge-flux basis",
+            "exactly selected nonsingular 124x124 edge-coordinate minor",
+            "coordinate projection is injective on the fibre lattice",
+            "projected l1 norm does not exceed full edge-flux l1 norm",
+            "integer l1-ball count in Z^124 is 2^124*binomial(s+124,124)",
+            "existing normalized Bessel factorial majorant",
             "geometric bound for the remaining shell series",
         ],
     }
