@@ -34,11 +34,13 @@ def squares():
             for k in range(6):
                 if k not in (i, j):
                     x[k] = next(it)
-            a = tuple(x)
-            b = a[:i] + (1 - a[i],) + a[i + 1 :]
-            c = a[:j] + (1 - a[j],) + a[j + 1 :]
-            d = b[:j] + (1 - b[j],) + b[j + 1 :]
-            out.add(tuple(sorted((a, b, c, d))))
+            base = tuple(x)
+            corners = []
+            for bi, bj in product((0, 1), repeat=2):
+                y = list(base)
+                y[i], y[j] = bi, bj
+                corners.append(tuple(y))
+            out.add(tuple(sorted(corners)))
     return out
 
 
