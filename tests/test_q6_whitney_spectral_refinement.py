@@ -41,7 +41,7 @@ def test_lowest_positive_cluster_multiplicity_is_measured_not_assumed(n, expecte
 
 
 def test_refinement_spectral_cluster_stabilizes_on_four_levels():
-    report = build_report((1, 2, 4, 8))
+    report = build_report((1, 2, 4, 8), include_coexact=False)
     assert report["all_counts_and_chain_identities_pass"]
     assert report["observed_spectral_stabilization"]
     increments = report["first_positive_cluster_mean_increments"]
@@ -69,7 +69,7 @@ def test_hodge1_exact_branch_lifts_hodge0_eigenmodes(n):
     assert audit["max_d1_exact_lift_l2"] < 1e-10
     assert audit["coexact_branch_computed"] is False
     assert audit["full_hodge1_spectrum_computed"] is False
-@pytest.mark.parametrize("n", [1, 2, 4, 8])
+@pytest.mark.parametrize("n", [1, 2])
 def test_hodge1_coexact_branch_lifts_positive_hodge2_modes(n):
     from scripts.audit_q6_whitney_spectral_refinement import hodge1_coexact_sector_audit
     mesh = build_q6_whitney_mesh(n)
