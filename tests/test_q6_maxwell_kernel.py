@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+import sympy as sp
 
 from src.q6_maxwell_kernel import (
     audit_q6_maxwell_kernel,
@@ -20,6 +21,7 @@ def test_exact_complex_identities():
     # d1 d0 = 0 over Z, hence K d0 = 0 exactly
     assert np.all(D1 @ D0 == 0)
     assert np.all(K @ D0 == 0)
+    assert np.issubdtype(K.dtype, np.integer)
     assert np.array_equal(K, K.T)
 
 
@@ -81,3 +83,13 @@ def test_full_audit_passes():
     assert report["all_checks_passed"]
     assert report["checks"]["top_eigenvalue_is_12_mult5"]
     assert report["checks"]["harmonic_dimension_zero"]
+
+
+def test_exact_integer_ranks_and_betti_one():
+    d = build_q6_maxwell_kernel()
+    D0, D1 = d["D0"], d["D1"]
+    rank_D0 = sp.Matrix(D0.tolist()).rank()
+    rank_D1 = sp.Matrix(D1.tolist()).rank()
+    assert rank_D0 == 63
+    assert rank_D1 == 129
+    assert 192 - rank_D0 - rank_D1 == 0
