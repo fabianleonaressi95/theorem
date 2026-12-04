@@ -80,6 +80,75 @@ residual is zero at report precision, and the RL energy-balance residual is
 9.59e-32 J. The latter two check the algebraic circuit solve, not the
 continuous-field accuracy.
 
+
+## Conditional mathematical certificate
+
+The sampled secant-jump quantity above remains a **heuristic**. A separate
+certificate kernel is now provided by
+`certified_flux_interpolation_bound(times_s, curvature_bound)`. It accepts
+one nonnegative finite value (M_{k,j}) for each interval and panel, with the
+explicit contract that the caller has independently validated
+
+\[
+M_{k,j}\;\geq\;
+\sup_{t\in[t_k,t_{k+1}]}
+\left|\frac{d^2\Phi_j}{dt^2}(t)\right|.
+\]
+
+For (\Phi_j\in C^2([t_k,t_{k+1}])), let (I_k\Phi_j) be its endpoint
+linear interpolant. The interpolation remainder theorem gives, for every
+(t\in[t_k,t_{k+1}]),
+
+\[
+\Phi_j(t)-I_k\Phi_j(t)
+=\frac{\Phi_j''(\xi_t)}{2}
+(t-t_k)(t-t_{k+1})
+\]
+
+for some (\xi_t\in(t_k,t_{k+1})) (with the usual endpoint interpretation).
+Since
+
+\[
+\max_{t\in[t_k,t_{k+1}]}
+|(t-t_k)(t-t_{k+1})|=\frac{h_k^2}{4},
+\]
+
+it follows that
+
+\[
+\boxed{
+\|\Phi_j-I_k\Phi_j\|_{L^\infty(t_k,t_{k+1})}
+\leq \frac{h_k^2}{8}M_{k,j}.
+}
+\]
+
+The implementation validates array dimensions, finiteness, nonnegativity,
+and strictly increasing times. It rounds positive arithmetic intermediates
+outward by one representable floating-point value. This arithmetic treatment
+does not validate the supplied (M_{k,j}): the result is **rigorous only
+conditional on independently valid outward curvature enclosures** and on
+the stated floating-point inputs representing the intended interval data.
+
+### What is and is not certified
+
+- If the (M_{k,j}) are valid supremum bounds for the second derivative of
+  the *continuous panel flux*, the returned values bound the panel-wise
+  piecewise-linear interpolation error on those time intervals.
+- The current Jitterbug pipeline does not yet produce validated (M_{k,j}).
+  Therefore the present repository result is a conditional certificate
+  kernel, not a certified Jitterbug field result.
+- This theorem does not bound the error in the polygonal source approximation,
+  Biot–Savart evaluation, triangle quadrature, path continuation, panel
+  geometry, or the synthetic RL constitutive model.
+- Dividing a flux interpolation bound by (h_k) is **not** asserted to be
+  a rigorous pointwise EMF error bound; a derivative-specific enclosure is
+  required for that claim.
+
+**Epistemic classification:** the interpolation theorem is exact under its
+(C^2) and validated-curvature hypotheses; the software kernel is a
+conditional certificate propagator; obtaining the hypotheses for the
+actual Jitterbug flux remains OPEN.
+
 ## Scope and limitations
 
 - The flux history is computed on the actual eight sampled Jitterbug triangle
