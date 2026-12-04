@@ -38,9 +38,9 @@ the identity
 \frac{d}{dt}\log I(t)
 =\mathbb E_t\left[\sum_e\cos x_e-192\right]
 \]
-is exact. The pilot estimates the expectation at a beta grid using multiple independently seeded HMC chains and trapezoidal integration.
+is exact. The first HMC pilot exposed severe autocorrelation and a violation of the exact lower bound, so its numerical TI estimate is rejected. The replacement uses parallel tempering: each independent ladder contains replicas at an increasing beta grid, HMC updates each replica, and adjacent configurations are exchanged with Metropolis probability based on the exact log-target ratio. Independent ladders provide between-chain TI dispersion.
 
-The module reports per-grid-point acceptance rates, energy errors, minimum chain ESS, between-chain standard error, and the metric condition number. These are diagnostics, not rigorous mixing or quadrature bounds.
+The replica-exchange module reports per-temperature HMC acceptance, adjacent-swap acceptance, minimum ESS, independent-ladder TI estimates and their between-ladder standard error, plus the exact independent-edge Bessel lower bound. A deterministic guard rejects an estimate below that bound. Passing the guard is necessary but not sufficient evidence of convergence.
 
 ## Validation and limitations
 
@@ -50,4 +50,4 @@ A two-edge one-dimensional toy model has \(T=(1,1)^T\), so its exact marginal is
 \]
 The tests compare HMC against this closed-form Bessel ratio, check the analytic gradient by finite differences, and exercise the TI diagnostic.
 
-**Not claimed:** a certified MCMC error, a rigorous mixing-time bound, a certified TI quadrature error, replica-exchange validation, or a numerical evaluation of the complete rank-124 Wilson fibre sum. A Q6 pilot should be accepted only after independent-chain agreement, adequate ESS, stable acceptance/energy errors, and grid/burn-in/step-size sensitivity have been demonstrated.
+**Not claimed:** a certified MCMC error, a rigorous mixing-time bound, a certified TI quadrature error, or a numerical evaluation of the complete rank-124 Wilson fibre sum. Replica exchange is implemented and toy-tested, but Q6 mixing, ladder spacing, swap efficiency, and beta-grid refinement remain empirical questions. A Q6 pilot should be accepted only after independent-chain agreement, adequate ESS, stable acceptance/energy errors, and grid/burn-in/step-size sensitivity have been demonstrated.
