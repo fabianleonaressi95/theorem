@@ -96,7 +96,7 @@ def exact_defect_decomposition(M0c, M1c, M0f, M1f, d0c, d0f,
             "M0_mass_isometry_relative_frobenius": relnorm(mass0_defect, M0c),
             "M1_mass_isometry_relative_frobenius": relnorm(mass1_defect, M1c),
             "d0_commuting_relative_frobenius": relnorm(
-                commuting_defect, np.asarray(I1Y @ d0c)),
+                commuting_defect, I1Y @ d0c),
         },
         "codifferential_remainder": {
             "frobenius_norm": float(np.linalg.norm(remainder, "fro")),
@@ -131,8 +131,8 @@ def exact_defect_decomposition(M0c, M1c, M0f, M1f, d0c, d0f,
         },
         "tolerance": float(tolerance),
         "checks_pass": bool(
-            max(relnorm(mass0_defect, M0c.toarray()),
-                relnorm(mass1_defect, M1c.toarray()),
+            max(relnorm(mass0_defect, M0c),
+                relnorm(mass1_defect, M1c),
                 relnorm(commuting_defect, I1Y @ d0c),
                 relnorm(cross, Hc),
                 relnorm(Hf - reconstructed, Hf)) <= tolerance
