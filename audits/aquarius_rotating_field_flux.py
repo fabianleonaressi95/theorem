@@ -23,7 +23,7 @@ def polygon_area_vector(vertices, *, planarity_rtol=1e-10):
         raise ValueError("vertices must be finite")
     centered = p - p.mean(axis=0)
     _, singular, vh = np.linalg.svd(centered, full_matrices=False)
-    scale = max(float(singular[0]), 1.0)
+    scale = max(float(singular[0]), np.finfo(float).tiny)
     if singular.size < 2 or singular[1] <= 1e-14 * scale:
         raise ValueError("polygon is degenerate")
     if singular.size >= 3 and singular[2] > planarity_rtol * scale:
