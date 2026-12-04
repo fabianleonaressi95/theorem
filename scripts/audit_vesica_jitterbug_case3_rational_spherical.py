@@ -36,6 +36,7 @@ from scripts.audit_vesica_jitterbug_stachel_case3_graph import (
     GRAPH_EDGES,
     COS_BAR,
 )
+from scripts.audit_vesica_jitterbug_case3_panel_lift import assemble_from_normals
 
 
 SQRT2 = float(np.sqrt(2.0))
@@ -68,6 +69,11 @@ def rational_configuration(t_c: float, t_d: float) -> np.ndarray:
     a, b, c, d = four_bar_nodes(t_c)
     _a, _b, e, f = four_bar_nodes(t_d)
     return np.asarray([a, b, c, d, e, f], dtype=float)
+
+
+def rational_panel_data(t_c: float, t_d: float) -> dict:
+    """Assemble the original 8-panel/12-joint constraints from rational normals."""
+    return assemble_from_normals(rational_configuration(t_c, t_d))
 
 
 def audit(samples: int = 17) -> dict:
