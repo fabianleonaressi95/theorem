@@ -17,7 +17,7 @@ from typing import Dict, Tuple
 
 import numpy as np
 from scipy.sparse import coo_matrix, csr_matrix, diags
-from scipy.sparse.linalg import eigsh, LinearOperator, splu, lobpcg
+from scipy.sparse.linalg import eigsh, LinearOperator, splu
 from scipy.linalg import null_space
 
 Vertex = Tuple[int, int, int, int, int, int]
@@ -260,10 +260,17 @@ def hodge1_coexact_sector_audit(mesh: Q6WhitneyMesh, harmonic_dimension: int = 1
         edge_rhs = np.asarray(mesh.d1.T @ weighted_y).ravel()
         edge_solution = m1_factor.solve(edge_rhs)
         return sqrt_m2 * np.asarray(mesh.d1 @ edge_solution).ravel()
-    operator = LinearOperator((nf, nf), matvec=apply_h2, rmatvec=apply_h2, dtype=float)
-    initial = np.column_stack([np.sin((np.arange(nf) + 1) * (j + 1) * 0.017) for j in range(positive_modes)])
-    values, vectors = lobpcg(operator, initial, Y=harmonic_basis, largest=False, tol=1.0e-8, maxiter=500)
+    def apply_deflated(y):
+        y = np.asarray(y)
+        harmonic_projection = harmonic_basis @ (harmonic_basis.T @ y)
+        return apply_h2(y) + 1.0e4 * harmonic_projection
+    operator = LinearOperator((nf, nf), matvec=apply_deflated, rmatvec=apply_deflated, dtype=float)
+    values, vectors = eigsh(operator, k=positive_modes, which="SM", tol=1.0e-8,
+                            maxiter=20000, ncv=min(nf, max(2 * positive_modes + 1, 40)),
+                            v0=np.linspace(1.0, 2.0, nf))
     order = np.argsort(np.real(values)); values, vectors = np.real(values[order]), np.real(vectors[:, order])
+    if np.max(np.abs(harmonic_basis.T @ vectors)) > 1.0e-7:
+        raise AssertionError("deflated positive modes are not orthogonal to the H2 harmonic kernel")
     records = []
     for lam, y in zip(values, vectors.T):
         if lam <= 1.0e-7: raise AssertionError(f"non-positive mode after H2 harmonic deflation: {lam}")
