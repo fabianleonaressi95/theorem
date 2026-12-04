@@ -57,11 +57,10 @@ def _m_orthonormalize(X: np.ndarray, M) -> np.ndarray:
 
 def compare_low_eigenspaces(n_values=(2, 3, 4), k=6):
     """Compare each fine low-k eigenspace with the transported coarse one."""
-    coarse, _, _, _, _ = _hodge1_eigensystem(1, k)
-    _, M1_coarse, coarse_values, coarse_vectors, coarse_residuals = _hodge1_eigensystem(1, k)
+    _, _, coarse_values, coarse_vectors, coarse_residuals = _hodge1_eigensystem(1, k)
     rows = []
     for n in n_values:
-        _, fine, _, P1, _ = build_commuting_prolongations(int(n))
+        _, _, _, P1, _ = build_commuting_prolongations(int(n))
         fine_complex, M1_fine, fine_values, fine_vectors, fine_residuals = _hodge1_eigensystem(int(n), k)
 
         # P1 is stored as n^2 times the actual integrated Nedelec map.
