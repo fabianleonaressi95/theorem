@@ -10,7 +10,7 @@ on:
       - '.github/workflows/q6-d5-periodic-hmc.yml'
   push:
     branches:
-      - research/q6-d5-periodic-hmc-pilot-2026-12-04
+      - research/q6-d5-replica-exchange-ti-2026-12-04
     paths:
       - 'src/rgs_q6_d5_periodic_hmc.py'
       - 'tests/test_q6_d5_periodic_hmc.py'
