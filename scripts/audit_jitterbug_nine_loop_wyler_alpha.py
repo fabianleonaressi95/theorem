@@ -1,6 +1,15 @@
 #!/usr/bin/env python3
 """Audit the current Jitterbug graph count against Wyler's prefactor."""
 from fractions import Fraction
+from pathlib import Path
+import sys
+
+# Running ``python scripts/<name>.py`` puts only ``scripts/`` on sys.path.
+# Add the repository root so the sibling ``audits`` namespace is importable
+# both in CI and from a source checkout, independent of the caller directory.
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
 from audits.jitterbug_gray_kinematics import (
     cuboctahedron,
