@@ -161,3 +161,166 @@ The Q6/Whitney/FEEC infrastructure can test the discrete differential-geometric 
 4. Haramein, N. (2010), “The Schwarzschild Proton”, *AIP Conference Proceedings* 1303, 95–100. DOI: [10.1063/1.3527190](https://doi.org/10.1063/1.3527190).
 
 **No claim in this report is labelled proved unless a derivation or reproducible test is supplied. No merge is authorized by this report.**
+
+
+## 11. Source-equation reconstruction from the original PDF (pp. 156–161)
+
+The following is a transcription of the displayed equations, checked against the page images of the source PDF. OCR alone is not used as the authority for the algebra.
+
+### 11.1 Equation (14): proposed torque tensor
+
+The displayed expression is
+
+\[
+\tau_{\mu\nu}=\frac{\Theta_{\mu\nu}\,W r^4}{4\pi R^2}.
+\tag{14}
+\]
+
+The accompanying text calls \(W\) a generalized modulus associated with the shear tensor of a fluid-torsion medium, calls \(R\) a scalar curvature path in \(U_4\), and calls \(r\) the radius of twist. It states that this is a tensor form usable in Einstein's field equations. The preceding rod formula (12) is
+
+\[
+\tau=\frac{M r^4\Theta}{4\pi d},
+\]
+
+where \(M\) is the shear modulus, \(d\) the rod length and \(\Theta\) the twist angle. The paper explicitly assigns torque units dyne-cm to (12).
+
+**Dimensional gate for (14).** If \(W\) has the ordinary shear-modulus dimensions \([W]=\mathrm{force}/\mathrm{length}^2\), and both \(r\) and \(R\) are lengths, then
+
+\[
+[W r^4/R^2]= (\mathrm{force}/L^2)L^2=\mathrm{force},
+\]
+
+not torque. This is a conditional calculation: the paper's generalized \(W\) and its scalar \(R\) need an explicit dimensional definition. The source does not provide one unambiguously in the paragraph defining (14). If \(W\) is assigned a different dimension, that assignment must be stated and physically justified. In addition, \(\Theta_{\mu\nu}\) must be defined as a genuine rank-two spacetime tensor (including its index variance and transformation law), not merely described as a rotation tensor.
+
+### 11.2 Equations (38)–(44): Planck rescaling and field equation
+
+The page image of p. 160 gives (38) as
+
+\[
+\mathbf T^{\mu\nu}
+=\frac{8\pi c^4}{G}T^{\mu\nu}
++\frac{8\pi G}{c^4}\,\ell\,\tau^{\mu\nu},
+\tag{38}
+\]
+
+and defines
+
+\[
+F=\frac{c^4}{G},\qquad
+\ell=\left(\frac{G\hbar}{c^3}\right)^{1/2}
+=\left(\frac{c\hbar}{F}\right)^{1/2}.
+\tag{39--41}
+\]
+
+It then rewrites the torque contribution as
+
+\[
+\frac{8\pi}{F}\left(\frac{c\hbar}{F}\right)^{1/2}
+\tau^{\mu\nu}
+=\frac{8\pi(c\hbar)^{1/2}}{F^{3/2}}\tau^{\mu\nu},
+\tag{42}
+\]
+
+and
+
+\[
+\mathbf T^{\mu\nu}
+=8\pi F\left[
+T^{\mu\nu}
++\frac{(c\hbar)^{1/2}}{F^{5/2}}\tau^{\mu\nu}
+\right].
+\tag{43}
+\]
+
+Equation (44), on p. 161, is printed as
+
+\[
+R_{\mu\nu}-\frac12 R\eta_{\mu\nu}
+-\Lambda\eta_{\mu\nu}
+=\frac{8\pi c^4}{G}T_{\mu\nu}
++\frac{8\pi G}{c^4}\ell\,\tau_{\mu\nu}.
+\tag{44}
+\]
+
+The transcription preserves the source's placement of constants; it is not silently replaced by the conventional Einstein equation.
+
+**Dimensional audit.** In ordinary cgs dimensions,
+\([F]=\mathrm{dyn}\), \([\ell]=L\), and if (14) really has torque units then \([\tau]=\mathrm{dyn}\,L\). Consequently the second term in (44) has dimensions
+\[
+[G/c^4]\,[\ell]\,[\tau]
+=(L/(\mathrm{g}))\,L\,(\mathrm{g}L^2/\mathrm{s}^2)
+=L^4/\mathrm{s}^2,
+\]
+when interpreted literally in cgs; this is not a curvature dimension \(L^{-2}\). More fundamentally, the first source term as printed, \((c^4/G)T_{\mu\nu}=F T_{\mu\nu}\), does not have curvature dimensions if \(T_{\mu\nu}\) is the usual physical stress-energy density. The conventional coupling in Einstein's equation is \(G/c^4\), not its reciprocal. The source also describes the left side as having units of length squared, whereas curvature components in the usual convention have units \(L^{-2}\).
+
+This is now a **strong dimensional/convention inconsistency in the printed equations**, not yet a final claim about authorial intent. It can only be repaired if the symbols \(T_{\mu\nu}\), \(\tau_{\mu\nu}\), coordinates, or the field equation have nonstandard normalized dimensions that are explicitly defined and used consistently throughout. The paper calls \(T_{\mu\nu}\) the usual stress-energy tensor and does not state such a complete alternative convention alongside (38)–(44). A correction/erratum or a fully specified unit convention would be needed to remove the ambiguity.
+
+A further internal check is required: (38), (43), and (44) must be algebraically equivalent under the stated definitions. In particular, (38) and (44) display the same source-side factors, while (43) factors out \(8\pi F\); this factorization is algebraically consistent only if the bracketed torque coefficient is exactly \(\ell/F^2\), which equals \((c\hbar)^{1/2}/F^{5/2}\) only after substituting \(\ell=(c\hbar/F)^{1/2}\). This identity is correct, but it does not resolve the physical-unit mismatch.
+
+### 11.3 Equation (21): the proposed field equation is not yet a complete variational system
+
+The paper writes a vacuum variational statement (20), then an equation (21) involving the Einstein tensor in \(U_4\), a covariant divergence of a torque tensor, and a derivative of that tensor. It subsequently defines source tensors by metric and potential variations in (23a,b), introduces a torque coupling \(K\), and writes a generalized source in (24)–(29).
+
+The key gap is not merely notation: the paper does not present a single unambiguous action with independent coframe and Lorentz connection variables, nor a complete set of Euler–Lagrange equations for both. In particular, the equation defining torsion as the antisymmetric part of an affine connection is kinematic; it does not by itself determine the connection dynamically or derive torsion from a matter spin current.
+
+### 11.4 Coriolis term: distinguish frame kinematics from a new source
+
+Equation (36) explicitly contains the ordinary rotating-frame Coriolis contribution \(2\boldsymbol\omega\times\mathbf v\), together with acceleration and an additional velocity/acceleration term. The paper itself describes Coriolis effects as secondary effects of the rotational frame/torque construction. The occurrence of this term in a non-inertial frame is standard kinematics; it is not, without a covariant action and independent observable, evidence for an additional gravitational field source. A valid extension must show which part is a frame-dependent inertial term and which part remains in curvature, torsion, or gauge-invariant observables.
+
+## 12. Independent variational benchmark: a minimal Cartan model
+
+Fix conventions: Lorentzian signature \((-+++ )\), oriented coframe \(e^a\), metric-compatible Lorentz connection \(\omega^{ab}=-\omega^{ba}\), curvature and torsion
+
+\[
+T^a=de^a+\omega^a{}_b\wedge e^b,\qquad
+R^{ab}=d\omega^{ab}+\omega^a{}_c\wedge\omega^{cb}.
+\]
+
+A baseline action (up to the stated convention for \(\kappa\) and boundary terms) is
+
+\[
+S[e,\omega,A,\psi]
+=\frac{1}{4\kappa}\int\epsilon_{abcd}
+\left(e^a\wedge e^b\wedge R^{cd}
+-\frac{\Lambda}{6}e^a\wedge e^b\wedge e^c\wedge e^d\right)
++S_{m}[e,\omega,A,\psi]
+-\frac{1}{2}\int F\wedge *F.
+\]
+
+Define the matter currents by the variation, rather than postulating their tensor form:
+
+\[
+\delta S_m
+=\int \delta e^a\wedge\Sigma_a
++\frac12\delta\omega^{ab}\wedge\mathfrak{s}_{ab}
++\delta A\wedge J
++\text{matter equations}.
+\]
+
+Here \(\Sigma_a\) is the energy-momentum 3-form and \(\mathfrak{s}_{ab}\) the spin-current 3-form. The independent variations give:
+
+- \(\delta e^a\): the coframe/gravitational equation sourced by \(\Sigma_a\);
+- \(\delta\omega^{ab}\): the Cartan connection equation, with the algebraic torsion-spin relation in minimal ECSK;
+- \(\delta A\): Maxwell's equation \(d*F=J\), with \(dF=0\);
+- \(\delta\psi\): the matter field equations.
+
+The local Lorentz and diffeomorphism Noether identities couple the antisymmetric energy-momentum balance to the covariant divergence of \(\mathfrak{s}_{ab}\). Thus the physical torque balance is not a substitute for the spin current: it must arise from the appropriate angular-momentum/Noether identity or from a separately defined field and coupling.
+
+**Haramein-compatible extension (candidate, not validated).** Keep the above as the GR/ECSK control model. Add a new torque sector only after defining a covariant field/current with a specified representation and dimensions. For a propagating torsion sector, one possible class is a quadratic invariant in torsion/curvature, e.g. terms built from \(T^a\wedge *T_a\) or \(R^{ab}\wedge *R_{ab}\), with independent coefficients. These terms change the connection equation and introduce additional degrees of freedom; stability, constraints, and the GR/ECSK limit must be checked. They must not be added merely to force agreement with (14) or (44).
+
+The first bridge to the discrete programme is then well-typed: discretize \(e^a\) as edge/cochain data and \(\omega^{ab}\) as a discrete connection; compute face holonomies and torsion/curvature defects; verify gauge covariance and discrete Bianchi identities; only after that compare with Whitney/FEEC mass and Hodge operators. A classical three-vector torque cannot be inserted directly as a Q6 2-cochain without a representation map, a unit conversion, and a conservation law.
+
+## 13. Updated epistemic verdict
+
+| Item | Status after source-page reconstruction |
+|---|---|
+| Equation (14) transcription | Reconstructed from source page image |
+| Dimensions of (14) | Conditional mismatch if \(W\) is an ordinary shear modulus and \(R,r\) are lengths; source does not define a different dimension clearly |
+| Equations (38)–(44) transcription | Reconstructed from source page images |
+| Standard-unit consistency of (38)/(44) | Strong apparent inconsistency if \(T_{\mu\nu}\) is the usual physical stress-energy; nonstandard normalization is not specified sufficiently |
+| Torque tensor transformation law | Open; \(\Theta_{\mu\nu}\) and index structure need a covariant definition |
+| Coriolis term (36) | Standard rotating-frame term identified; independent gravitational source not established |
+| Cartan/ECSK action above | Standard benchmark formulation; not a derivation of Haramein's model |
+| Haramein-to-Q6 discrete map | Candidate programme; no physical derivation or convergence theorem yet |
+
+**Decision:** keep PR #860 in draft. Do not merge until the source conventions are either reconstructed consistently or the dimensional gap is acknowledged explicitly in the paper's proposed equations. No claim is made that the Haramein proposal as a whole has been disproved; the current result is that its central torque-to-field-equation bridge is not dimensionally closed under the ordinary meanings of the symbols printed in the source.
