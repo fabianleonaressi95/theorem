@@ -1,90 +1,32 @@
-# Q6→D5 discrete fiber: exact Poisson-dual formulation
+# Q6→D5 discrete fiber: Skellam probability identity supplement
 
-**Status: exact reformulation; numerical evaluation still open.**  
+**Status: exact reformulation; no new Q6 numerical evaluation.**  
 Date: 2026-12-04  
-Baseline: merged Q6 Maxwell kernel (#813) and exact block-Schur audit (#827).
+Baseline: issue #84 and the existing exact annihilator-torus treatment in `docs/Q6_D5_WILSON_FIVE_TORUS_MARGINAL.md`.
 
-## 1. The object that must be evaluated
+## 1. Scope and non-duplication
 
-Let
+The exact annihilator-torus formula, its Smith-normal-form component analysis, the connected 68-torus result for the Q6 lattice, and the scaled scrambled-Sobol proposal are already documented in `docs/Q6_D5_WILSON_FIVE_TORUS_MARGINAL.md`. The saturated rank-124 kernel and global factorial Bessel majorants are already implemented in `src/rgs_q6_d5_saturated_kernel_bounds.py` and `src/rgs_q6_d5_fiber_bessel_majorant.py`.
 
-- (C\in\mathbb Z^{129\times192}) be the fundamental-cycle matrix, with rows a basis of \(\ker_{\mathbb Z}D_0^T\);
-- (P\in\mathbb Q^{129\times5}\) be the five-mode map;
-- (P_{\rm int}\) be the column-wise denominator-cleared integer map;
-- (B\in\mathbb Z^{124\times129}\) be a saturated row basis of \(\ker_{\mathbb Z}(P_{\rm int}^T)\);
-- (L=BC\in\mathbb Z^{124\times192}\), whose rows generate the edge-flux fiber lattice;
-- (x=a_0^TC\in\mathbb Z^{192}\) be one representative of the chosen quotient fiber.
+This note adds one exact probabilistic interpretation of the same discrete marginal. It does not claim a new torus reduction or a computed value.
 
-For \(\beta>0\), the exact character-expansion fiber weight (normalized by the vacuum single-link factor) is
+## 2. Exact Skellam probability identity
+
+Let \(\Lambda\subset\mathbb Z^{192}\) be the rank-124 edge-flux fiber lattice and let \(x\in\mathbb Z^{192}\) be a representative. The exact positive fiber marginal is
 
 \[
-W_\beta(x)=\sum_{z\in\mathbb Z^{124}}
-\prod_{e=1}^{192}
-\frac{I_{|(a_0+B^Tz)^TC|_e}(\beta)}{I_0(\beta)}
-=\sum_{\ell\in\Lambda}\prod_e\frac{I_{|x_e+\ell_e|}(\beta)}{I_0(\beta)},
-\qquad \Lambda=\operatorname{row}_{\mathbb Z}(L).
+W_\beta(x)=\sum_{\ell\in\Lambda}
+\prod_{e=1}^{192}\frac{I_{|x_e+\ell_e|}(\beta)}{I_0(\beta)},
+\qquad \beta>0.
 \]
 
-This is the discrete sum. It is not the continuous Gaussian fiber integral from the Schur complement.
-
-## 2. Exact Fourier / Poisson-dual identity
-
-Define the annihilator subtorus
+Let \(N_e^+,N_e^-\) be independent Poisson variables of mean \(\beta/2\), independently for each edge, and define the Skellam variables \(X_e=N_e^+-N_e^-\). Their probability mass function is
 
 \[
-H_\Lambda=\{\theta\in(\mathbb R/\mathbb Z)^{192}:
-L\theta=0\pmod{\mathbb Z^{124}}\}.
+\Pr(X_e=n)=e^{-\beta}I_{|n|}(\beta).
 \]
 
-The lattice \(\Lambda\) is primitive in \(\mathbb Z^{192}\): the graph cycle lattice \(\ker_{\mathbb Z}D_0^T\) is primitive, and \(\ker_{\mathbb Z}P_{\rm int}^T\) is saturated in the cycle coordinates. Thus \(H_\Lambda\) is a connected 68-torus. Let \(d\mu_H\) be its normalized Haar measure.
-
-For every integer representative \(x\), character orthogonality gives
-
-\[
-\boxed{
-W_\beta(x)=
-\int_{H_\Lambda}
-e^{-2\pi i\langle\theta,x\rangle}
-\left[
-\frac{e^{\beta\cos(2\pi\theta_1)}}{I_0(\beta)}
-\cdots
-\frac{e^{\beta\cos(2\pi\theta_{192})}}{I_0(\beta)}
-\right]d\mu_H(\theta).
-}
-\]
-
-Proof: the Fourier series
-\[
-\sum_{n\in\mathbb Z}\frac{I_{|n|}(\beta)}{I_0(\beta)}
-e^{2\pi i n t}=\frac{e^{\beta\cos(2\pi t)}}{I_0(\beta)}
-\]
-is absolutely convergent. Expand the product, integrate termwise, and use
-\(\int_H e^{2\pi i\langle\theta,n-x\rangle}d\mu_H=1\)
-iff \(n-x\in\Lambda\), and zero otherwise. The surviving terms are exactly the discrete fiber sum. Absolute convergence justifies termwise integration.
-
-Because \(\Lambda\) is primitive, choose a saturated integer basis
-\(T\in\mathbb Z^{192\times68}\) of \(\ker_{\mathbb Z}L\). Then \(\theta=T\phi\pmod1\), with \(\phi\in\mathbb T^{68}\), parametrizes \(H_\Lambda\) once, and
-
-\[
-W_\beta(x)=\int_{[0,1]^{68}}
-e^{-2\pi i\phi^TT^Tx}
-\prod_{e=1}^{192}
-\frac{e^{\beta\cos(2\pi(T\phi)_e)}}{I_0(\beta)}
-\,d^{68}\phi.
-\]
-
-This is an exact 68-dimensional dual integral, not a Gaussian approximation. It trades a rank-124 lattice sum for integration over its 68-dimensional annihilator torus.
-
-## 3. Exact probabilistic representation
-
-Let \(X_1,\ldots,X_{192}\) be independent Skellam variables
-\[
-X_e=N_e^+-N_e^-,
-\qquad N_e^+,N_e^-\overset{\rm iid}{\sim}\operatorname{Poisson}(\beta/2).
-\]
-Their mass function is
-\(\Pr(X_e=n)=e^{-\beta}I_{|n|}(\beta)\).
-Consequently,
+Therefore, with \(X=(X_1,\ldots,X_{192})\),
 
 \[
 \boxed{
@@ -94,30 +36,39 @@ W_\beta(x)=
 }
 \]
 
-This is an exact identity and gives a probabilistic interpretation of the quotient weight. It does **not** make naive Monte Carlo practical: the lattice-membership event may be rare. Any estimator must report effective sample size and a confidence interval, and must not confuse a zero-hit run with a zero fiber weight.
+**Proof.** Expand the event probability over its disjoint lattice points:
+\[
+\Pr\{X-x\in\Lambda\}
+=\sum_{\ell\in\Lambda}\Pr(X=x+\ell)
+=e^{-192\beta}\sum_{\ell\in\Lambda}
+\prod_e I_{|x_e+\ell_e|}(\beta).
+\]
+Multiplication by \((e^\beta/I_0(\beta))^{192}\) gives the stated identity.
 
-## 4. What this enables computationally
+The identity is exact for every \(\beta>0\), every integer representative \(x\), and the complete lattice \(\Lambda\). It is equivalent to the Bessel fiber sum, not an approximation.
 
-1. Compute a saturated basis \(T\) of \(\ker_{\mathbb Z}L\) with exact Smith/Hermite normal form and verify \(LT=0\), rank 68, and saturation.
-2. Parameterize the 68-torus using \(T\). Verify invariance under changing the integer basis of \(\ker L\).
-3. Evaluate the dual integral using deterministic lattice rules / sparse grids or randomized QMC with independent scrambles. The integrand is periodic analytic, but its effective dimension and oscillation must be measured, not assumed.
-4. Produce a certified truncation or quadrature error. A finite Fourier cutoff \(N\) has one-link uniform tail bounded by \(2\sum_{n>N}I_n(\beta)/I_0(\beta)\); propagate this bound through the 192-factor product before reporting a certified interval.
-5. Cross-check at small toy lattices where direct fiber enumeration is feasible, and compare direct sum, dual integral, and the Skellam event identity.
-6. Only after these checks attempt the Q6 numerical integral. The exact 124D discrete sum remains unevaluated until a controlled numerical interval is produced.
+## 3. Computational interpretation
 
-## 5. Epistemic ledger
+This representation suggests importance-sampling and rare-event methods, but it does not by itself solve the numerical problem. In particular:
+
+- Naive iid Skellam sampling estimates a lattice-membership probability that may be extremely small.
+- A zero-hit simulation is not evidence that \(W_\beta(x)=0\); strict positivity is already proved by the positive Bessel coefficients.
+- Any estimator must report the proposal distribution, likelihood ratio, effective sample size, independent replication/scramble information, and a valid uncertainty interval.
+- The exact annihilator-torus integral remains the deterministic Fourier-dual route. The Skellam identity supplies an independent probabilistic cross-check, not a replacement for certified quadrature.
+- The existing global factorial majorant remains a rigorous upper bound, but not a narrow enclosure unless its numerical value is useful at the selected cutoff.
+
+A practical next experiment is a small-dimensional toy lattice for which direct enumeration, the annihilator integral, and the Skellam event probability can all be compared. Only after that validation should a rare-event estimator be attempted on Q6.
+
+## 4. Epistemic ledger
 
 | Statement | Status |
 |---|---|
-| Integer fiber is a rank-124 saturated lattice | Exact from the existing HNF/kernel construction |
-| Fiber lattice \(\Lambda=\operatorname{row}_{\mathbb Z}(BC)\) is primitive in \(\mathbb Z^{192}\) | Exact, using primitivity of graph cycle lattice and saturated kernel |
-| 68D annihilator-torus identity | Exact theorem, proof above |
-| Skellam probability identity | Exact theorem |
-| Actual Q6 value of \(W_\beta(x)\) at useful \(\beta\) | Open |
-| Certified quadrature / QMC error for Q6 | Open |
-| Replacement of discrete weight by Gaussian Schur integral | Not justified without a controlled limit |
-| Physical coupling, \(\alpha\), Wyler/Pellis normalization | Open; no target constant is inserted |
+| Skellam probability identity | Exact theorem, proof above |
+| Existing annihilator-torus identity | Already established in `docs/Q6_D5_WILSON_FIVE_TORUS_MARGINAL.md` |
+| Saturated rank-124 kernel and factorial global tail | Already implemented; see issue #84 |
+| Actual Q6 value of \(W_\beta(x)\) with certified error | Open |
+| Efficient certified Q6 quadrature / rare-event estimate | Open |
+| Gaussian Schur integral equals exact discrete sum | Not claimed; requires a controlled asymptotic theorem |
+| Physical coupling, \(\alpha\), Wyler/Pellis normalization, 3+1D limit | Open |
 
-## 6. Important scope
-
-This construction is still on the original cubical Q6 2-skeleton: 64 vertices, 192 edges, 240 square faces, cycle rank 129, and \(\beta_1=0\). It does not import the three harmonic modes from the distinct 256-edge D4-orbit complex. Nor does it establish a 3+1D continuum limit.
+The underlying complex remains the original cubical Q6 2-skeleton, not the separate D4-orbit complex.
