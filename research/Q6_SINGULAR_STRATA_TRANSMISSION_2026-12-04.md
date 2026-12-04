@@ -1,0 +1,126 @@
+# Q6 singular strata and transmission conditions — 2026-12-04
+
+## Purpose and scope
+
+This note isolates the singular-stratum issue that must be settled before interpreting a refined Q6 1-form spectrum as a continuum Maxwell spectrum. It concerns the **2-skeleton** of the 6-cube, not the full six-dimensional cube. These are different geometric objects:
+
+- The full cubical 6-cell is a six-dimensional manifold with corners; its interior is not singular.
+- Its 2-skeleton, considered by itself as a two-dimensional polyhedral complex, is non-manifold along every edge and at every vertex.
+
+The local combinatorics below are exact. The analytic self-adjoint realization and its continuum limit remain open.
+
+## 1. Exact local links of the Q6 2-skeleton
+
+Write the vertices of the 6-cube as (v\in\{0,1\}^6). Its 2-skeleton has
+
+\[
+N_0=2^6=64,\qquad N_1=6\,2^5=192,\qquad
+N_2=\binom62 2^4=240.
+\]
+
+Every edge is parallel to one coordinate axis. A square containing that edge is obtained by choosing one of the other five coordinate axes. Thus
+
+\[
+\boxed{\text{each 1-cell belongs to exactly five square 2-cells}.}
+\]
+
+At an interior point of an edge, a sufficiently small transverse link in the 2-skeleton is therefore a set of five points, not the two points that occur for a surface without boundary. The local model is a **five-page book**: five half-planes share their common boundary line.
+
+At a vertex, the link has six vertices (the six coordinate directions) and one link-edge for every pair of directions (the corresponding square corner). Hence
+
+\[
+\boxed{\operatorname{Lk}(v)=K_6,\quad |V(K_6)|=6,\quad |E(K_6)|=15.}
+\]
+
+A surface vertex would have link a circle (or an interval at a boundary); (K_6) is neither. This proves that the 2-skeleton is not a 2-manifold at its vertices either.
+
+These statements are independent of any metric, mass matrix, eigensolver, or spectral threshold.
+
+## 2. What the singularity means analytically
+
+A differential operator on this stratified complex is not specified by incidence matrices alone. One must choose:
+
+1. a Hilbert space and inner product on each open square (and compatible edge/vertex trace spaces);
+2. a global form domain specifying which traces are identified across the five pages;
+3. a closed differential (d) and its Hilbert adjoint (\delta);
+4. boundary conditions on the external boundary, if any;
+5. the resulting self-adjoint operator domain.
+
+For a scalar (H^1)-type energy on the five-page book, the natural glued form domain identifies the five page traces on the common spine. The weak Euler–Lagrange equation then gives a Kirchhoff balance: the sum of the five outward conormal fluxes is zero, in the absence of a line source. This is a **candidate natural transmission condition**, not a theorem about every possible extension.
+
+For a 1-form Maxwell/Hodge problem, the analogous construction must be made from the global de Rham complex. In a conforming lowest-order discretization, the edge degree of freedom is single-valued and shared by all incident pages. This enforces the discrete tangential-trace identification. The complementary flux balance must arise from the adjoint and the chosen energy form; it must not be inserted as an arbitrary extra penalty.
+
+At vertices, the (K_6) link creates a second junction problem. Edgewise conditions alone do not automatically settle the vertex domain. The vertex trace/capacity behavior and any residual vertex flux balance must be derived from the closure of the global quadratic form.
+
+## 3. Variational definition to use for the Maxwell audit
+
+Let (C^0\xrightarrow{D_0}C^1\xrightarrow{D_1}C^2) be the cochain complex, with positive definite mass matrices (M_0,M_1,M_2). The natural discrete 1-form energy is
+
+\[
+q_1(\omega)=
+\|M_0^{-1/2}D_0^TM_1\omega\|_2^2+
+\|M_2^{1/2}D_1\omega\|_2^2.
+\]
+
+Equivalently,
+
+\[
+q_1(\omega)=
+(D_0^TM_1\omega)^TM_0^{-1}(D_0^TM_1\omega)
++(D_1\omega)^TM_2(D_1\omega).
+\]
+
+The generalized eigenproblem is
+
+\[
+\boxed{
+\left(M_1D_0M_0^{-1}D_0^TM_1+D_1^TM_2D_1\right)\omega
+=\lambda M_1\omega.
+}
+\]
+
+This formula is for the stated cochain inner products and incidence convention. It makes the role of the mass matrices explicit. The unweighted matrix (D_0D_0^T+D_1^TD_1) is a combinatorial probe, not the geometric Maxwell operator on a specified continuum domain.
+
+For a refined complex, the mass assembly must respect the same global trace identifications. Otherwise a numerically stable spectrum can correspond to a different operator/domain.
+
+## 4. A controlled five-page local model
+
+Before solving the full Q6 refinement problem, construct a local model consisting of five unit squares glued along one common edge. Assemble:
+
+- one shared pair of spine vertices and one shared spine edge;
+- five independent outer vertex pairs and their page edges;
+- one square per page;
+- local (M_0,M_1,M_2) contributions, assembled by identifying shared global degrees of freedom.
+
+Then compare three explicitly different domains:
+
+A. **Conforming/glued:** one shared trace on the spine (the canonical complex assembled from shared DOFs).
+
+B. **Decoupled pages:** duplicate spine DOFs, so each page has its own trace. This is a direct sum of five page operators, not the glued Q6 operator.
+
+C. **Penalty coupling:** duplicate traces with a penalty \(\eta\sum_{a<b}\|\operatorname{tr}_a-\operatorname{tr}_b\|^2\). Track eigenvalues as \(\eta\to\infty\). This is a convergence experiment toward A, not a substitute for defining A.
+
+For each model, check positivity, kernel dimension, exact chain identity, and eigenvalue behavior. Do not compare raw eigenvalues across models without accounting for their different mass matrices and domains.
+
+## 5. Required falsification checks
+
+- The five-page edge incidence is exactly five at every Q6 edge.
+- Every vertex link is exactly (K_6).
+- The assembled incidence maps satisfy (D_1D_0=0) exactly over integers.
+- Shared edge degrees of freedom are represented once in the conforming model.
+- The mass matrices are symmetric positive definite on the assembled spaces (after any explicitly declared essential constraints).
+- The generalized Maxwell operator is self-adjoint in the (M_1) inner product and nonnegative.
+- Kernel dimensions are reported, not silently discarded; harmonic 1-forms must be interpreted using the topology and boundary conditions.
+- Refinement comparisons use the same geometric domain and compatible mass scaling.
+
+## 6. Epistemic status
+
+**EXACT_CERTIFICATE:** Q6 cell counts; five square pages per edge; vertex link (K_6); non-manifold character of the 2-skeleton.
+
+**MATHEMATICAL_FORMULATION:** global cochain energy and the mass-weighted generalized 1-form eigenproblem above.
+
+**CANDIDATE:** five-page local FEEC transmission benchmark and penalty-to-glued comparison.
+
+**OPEN:** precise closed form domain at edge and vertex strata; proof of self-adjointness for the chosen stratified realization; compactness/resolvent convergence under cubical refinement; Mosco convergence; convergence of Maxwell eigenspaces; relation between the 2-skeleton model and the full six-dimensional cubical-cell model.
+
+No continuum Maxwell convergence claim is made here.
