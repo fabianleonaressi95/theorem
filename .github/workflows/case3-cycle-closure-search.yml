@@ -1,5 +1,9 @@
 name: Case-3 joint cycle-closure search
 
+concurrency:
+  group: case3-joint-search-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches:
@@ -20,11 +24,11 @@ jobs:
           python-version: "3.12"
       - name: Install numerical dependencies
         run: python -m pip install numpy scipy
-      - name: Search all chirality branches jointly in theta_C and theta_D
+      - name: Bounded one-start search across all 256 chirality branches jointly in theta_C and theta_D
         run: |
           python scripts/audit_vesica_jitterbug_case3_cycle_solver.py \
-            --starts-per-chirality 3 \
-            --max-nfev 350 \
+            --starts-per-chirality 1 \
+            --max-nfev 120 \
             --seed 20261204 \
             --output case3_cycle_search.json
       - name: Upload reproducible search report
