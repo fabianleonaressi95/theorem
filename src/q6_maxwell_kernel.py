@@ -36,9 +36,9 @@ from src.rgs_q6_equivariant_cochains import build_q6_cochain_complex
 def build_q6_maxwell_kernel(face_weights=None):
     """Return the Maxwell kernel K = D1^T W D1 and the cochain data.
 
-    face_weights: optional 240x240 SPD matrix; default identity (unit
-    plaquette weights). The choice is a convention, documented in the
-    research note; gauge invariance and K d0 = 0 hold for any W.
+    face_weights: optional 240x240 symmetric PSD matrix; default identity
+    (unit plaquette weights). Gauge invariance follows from D1 D0 = 0;
+    positivity of K is guaranteed when W is PSD.
     """
     c = build_q6_cochain_complex()
     D0 = np.asarray(c["D0"], dtype=np.int64)   # 192 x 64
@@ -49,6 +49,10 @@ def build_q6_maxwell_kernel(face_weights=None):
         W = np.asarray(face_weights, dtype=float)
         if W.shape != (240, 240):
             raise ValueError("face_weights must be 240x240")
+        if not np.allclose(W, W.T, atol=1e-12, rtol=0.0):
+            raise ValueError("face_weights must be symmetric")
+        if np.linalg.eigvalsh(W)[0] < -1e-12:
+            raise ValueError("face_weights must be positive semidefinite")
     K = D1.T @ W @ D1                          # 192 x 192
     return {
         "complex": c,
@@ -193,8 +197,8 @@ def audit_q6_maxwell_kernel(seed=20261204, n_random=8):
                 "integer lambda since d1 d0 = 0)",
             ],
             "open": [
-                "Schur-complement quotient form vs S = 32(I+U) and S^-1 "
-                "(precision vs covariance) - separate exact computation",
+                "continuum quotient interpretation and physical normalization "
+                "of the exact finite Schur form remain open",
                 "continuum 4D Maxwell limit: needs refinement/scaling "
                 "theorem; single finite graph proves nothing",
                 "face-weight W convention: W = I chosen; alternatives "
