@@ -207,87 +207,93 @@ def _hmc_transition(theta, beta, edge_map, chol, gram_inverse, rng,
 
 
 def replica_exchange_thermodynamic_integration(
-    edge_map, beta_max, *, replicas=4, samples=500, burnin=500,
+    edge_map, beta_max, *, replicas=7, chains=4, samples=500, burnin=500,
     step_size=0.04, leapfrog_steps=8, seed=20261204,
 ):
-    """Parallel-tempered HMC on a beta ladder, with TI and exact-bound guard.
+    """Parallel-tempered HMC on independent beta ladders, with TI and guard.
 
-    Each independent ladder contains replicas at beta in [0,beta_max].
-    Adjacent configurations are exchanged with the exact Metropolis ratio.
-    The returned estimates remain empirical; the lower-bound check is a
-    fail-closed diagnostic, not a proof of convergence.
+    replicas is the number of temperatures in each ladder; chains is the
+    number of independently seeded ladders. Adjacent configurations exchange
+    with the exact Metropolis ratio. Estimates are empirical, not certified.
     """
     from scipy.special import ive
 
     t, gram, chol, gram_inverse = torus_geometry(edge_map)
     beta_max = float(beta_max)
     if (not math.isfinite(beta_max) or beta_max < 0 or replicas < 2
-            or samples < 4 or burnin < 0 or step_size <= 0
+            or chains < 2 or samples < 4 or burnin < 0 or step_size <= 0
             or leapfrog_steps < 1):
         raise ValueError("invalid replica-exchange HMC parameters")
     betas = np.linspace(0.0, beta_max, int(replicas))
-    rngs = [np.random.default_rng(seed + 104729 * r) for r in range(replicas)]
-    positions = [rng.uniform(-math.pi, math.pi, t.shape[1]) for rng in rngs]
-    retained = [[] for _ in betas]
-    hmc_accept = np.zeros(replicas, dtype=np.int64)
-    hmc_total = np.zeros(replicas, dtype=np.int64)
-    swap_accept = np.zeros(max(0, replicas - 1), dtype=np.int64)
-    swap_total = np.zeros(max(0, replicas - 1), dtype=np.int64)
+    rngs = [[np.random.default_rng(seed + 104729 * c + 1009 * r)
+             for r in range(replicas)] for c in range(chains)]
+    positions = [[rng.uniform(-math.pi, math.pi, t.shape[1]) for rng in row]
+                 for row in rngs]
+    retained = np.empty((chains, replicas, samples), dtype=float)
+    hmc_accept = np.zeros((chains, replicas), dtype=np.int64)
+    swap_accept = np.zeros((chains, replicas - 1), dtype=np.int64)
+    swap_total = np.zeros((chains, replicas - 1), dtype=np.int64)
     total = burnin + samples
 
     def action(theta):
         return float(np.cos(t @ theta).sum() - t.shape[0])
 
     for sweep in range(total):
-        for j, beta in enumerate(betas):
-            positions[j], accepted, _ = _hmc_transition(
-                positions[j], float(beta), t, chol, gram_inverse, rngs[j],
-                step_size, leapfrog_steps,
-            )
-            hmc_accept[j] += int(accepted)
-            hmc_total[j] += 1
+        for c in range(chains):
+            for j, beta in enumerate(betas):
+                positions[c][j], accepted, _ = _hmc_transition(
+                    positions[c][j], float(beta), t, chol, gram_inverse,
+                    rngs[c][j], step_size, leapfrog_steps,
+                )
+                hmc_accept[c, j] += int(accepted)
+            parity = sweep % 2
+            for j in range(parity, replicas - 1, 2):
+                left_action = action(positions[c][j])
+                right_action = action(positions[c][j + 1])
+                log_ratio = (betas[j] - betas[j + 1]) * (right_action - left_action)
+                swap_total[c, j] += 1
+                if math.log(rngs[c][j].uniform()) < min(0.0, float(log_ratio)):
+                    positions[c][j], positions[c][j + 1] = positions[c][j + 1], positions[c][j]
+                    swap_accept[c, j] += 1
+            if sweep >= burnin:
+                retained[c, :, sweep - burnin] = [action(x) for x in positions[c]]
 
-        # Alternating even/odd adjacent swaps avoid deterministic pairing bias.
-        parity = sweep % 2
-        for j in range(parity, replicas - 1, 2):
-            left_action = action(positions[j])
-            right_action = action(positions[j + 1])
-            log_ratio = (betas[j] - betas[j + 1]) * (right_action - left_action)
-            swap_total[j] += 1
-            if math.log(rngs[j].uniform()) < min(0.0, float(log_ratio)):
-                positions[j], positions[j + 1] = positions[j + 1], positions[j]
-                swap_accept[j] += 1
-
-        if sweep >= burnin:
-            for j in range(replicas):
-                retained[j].append(action(positions[j]))
-
-    traces = np.asarray(retained, dtype=float)  # beta x retained sweeps
-    means = traces.mean(axis=1)
-    ess = np.asarray([_autocorrelation_ess(trace) for trace in traces])
-    # One ladder yields one TI estimate; independent ladders are independent chains.
-    log_integral = float(np.sum(0.5 * (means[:-1] + means[1:]) * np.diff(betas)))
-    # Exact Jensen/independent-edge lower bound for the scaled integral.
+    chain_means = retained.mean(axis=2)
+    beta_means = chain_means.mean(axis=0)
+    beta_ess = np.asarray([
+        min(_autocorrelation_ess(retained[c, j]) for c in range(chains))
+        for j in range(replicas)
+    ])
+    chain_log_integrals = np.asarray([
+        np.sum(0.5 * (m[:-1] + m[1:]) * np.diff(betas))
+        for m in chain_means
+    ])
+    log_integral = float(chain_log_integrals.mean())
+    between_chain_se = float(chain_log_integrals.std(ddof=1) / math.sqrt(chains))
     lower_bound = float(t.shape[0] * math.log(float(ive(0, beta_max))))
-    # The comparison is deterministic for this run; no pseudo-rigorous error bar.
     violation = log_integral < lower_bound - 1e-10
+    hmc_rates = hmc_accept / total
+    swap_rates = swap_accept / np.maximum(1, swap_total)
     return {
         "audit": "Q6_D5_REPLICA_EXCHANGE_TI_PILOT_V1",
         "method": "parallel_tempered_periodic_hmc",
+        "chains": int(chains),
+        "replicas_per_chain": int(replicas),
         "beta_grid": [
             {
                 "beta": float(betas[j]),
-                "observable_mean": float(means[j]),
-                "observable_ess": float(ess[j]),
-                "hmc_acceptance_rate": float(hmc_accept[j] / max(1, hmc_total[j])),
+                "observable_mean": float(beta_means[j]),
+                "minimum_chain_ess": float(beta_ess[j]),
+                "hmc_acceptance_rates": [float(x) for x in hmc_rates[:, j]],
             }
             for j in range(replicas)
         ],
-        "swap_acceptance_rates": [
-            float(swap_accept[j] / max(1, swap_total[j]))
-            for j in range(replicas - 1)
+        "swap_acceptance_rates_by_gap": [
+            [float(x) for x in swap_rates[:, j]] for j in range(replicas - 1)
         ],
+        "chain_log_scaled_integrals": [float(x) for x in chain_log_integrals],
         "log_scaled_integral_trapezoid": log_integral,
+        "between_chain_standard_error": between_chain_se,
         "exact_log_lower_bound": lower_bound,
         "lower_bound_margin": float(log_integral - lower_bound),
         "lower_bound_check": "FAIL" if violation else "PASS",
@@ -297,9 +303,9 @@ def replica_exchange_thermodynamic_integration(
         ),
         "quadrature": "trapezoidal over the replica beta ladder; refinement required",
         "diagnostics": {
-            "minimum_ess": float(np.min(ess)),
-            "minimum_hmc_acceptance": float(np.min(hmc_accept / np.maximum(1, hmc_total))),
-            "minimum_swap_acceptance": float(np.min(swap_accept / np.maximum(1, swap_total))) if replicas > 1 else 0.0,
+            "minimum_ess": float(np.min(beta_ess)),
+            "minimum_hmc_acceptance": float(np.min(hmc_rates)),
+            "minimum_swap_acceptance": float(np.min(swap_rates)),
             "metric_condition_number": float(np.linalg.cond(gram)),
         },
         "scope": {
@@ -309,9 +315,10 @@ def replica_exchange_thermodynamic_integration(
                 "independent-edge Bessel lower bound",
             ],
             "empirical": [
-                "replica-exchange trajectories",
+                "independent replica-exchange ladders",
                 "HMC and swap acceptance",
                 "autocorrelation ESS",
+                "between-chain dispersion",
                 "trapezoidal TI estimate",
             ],
             "not_claimed": [
