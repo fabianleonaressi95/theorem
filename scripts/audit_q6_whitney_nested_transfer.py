@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 from itertools import combinations
+from pathlib import Path
 
 import numpy as np
 import scipy.linalg as sla
@@ -192,6 +193,11 @@ def _local_star_flux_residual(n_fine: int, A, B, coarse, fine):
     worst = 0.0
     worst_support = 0
     for row, point in enumerate(fine.vertices):
+        # Isolate face-interior nodes: exactly two coordinates are interior.
+        # Boundary/edge nodes belong to several coarse face stars and are not
+        # the clean local test for midpoint versus off-midpoint symmetry.
+        if sum(0 < x < n_fine for x in point) != 2:
+            continue
         allowed = set()
         for i, j in combinations(range(6), 2):
             fixed = [k for k in range(6) if k not in (i, j)]
@@ -284,4 +290,8 @@ def build_report() -> dict:
 
 
 if __name__ == "__main__":
-    print(json.dumps(build_report(), indent=2))
+    report = build_report()
+    output = Path("results/json/q6_whitney_nested_transfer_2026-12-04.json")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+    print(json.dumps(report, indent=2))
