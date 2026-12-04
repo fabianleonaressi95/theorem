@@ -7,7 +7,7 @@ successive mesh levels and records the solver residuals.
 from __future__ import annotations
 
 import numpy as np
-from scipy.sparse import diags
+from scipy.sparse import csr_matrix
 from scipy.sparse.linalg import eigsh, splu
 
 from scripts.audit_q6_singular_feec_refinement import build_q6_two_skeleton_refinement
@@ -23,7 +23,7 @@ def generalized_hodge1_spectrum(n: int, k: int = 6):
     # A = M1 d0 M0^{-1} d0^T M1 + d1^T M2 d1.
     rhs = (d0.T @ M1).toarray()
     solved = splu(M0.tocsc()).solve(rhs)
-    A = (M1 @ d0 @ solved + d1.T @ M2 @ d1).tocsr()
+    A = (M1 @ d0 @ csr_matrix(solved) + d1.T @ M2 @ d1).tocsr()
     A = ((A + A.T) * 0.5).tocsr()
 
     count = min(int(k), A.shape[0] - 2)
