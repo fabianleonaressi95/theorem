@@ -113,7 +113,10 @@ def grid_two_skeleton(n):
 
 def test_level_one_full_cube_grid_has_position_dependent_edge_pages():
     vertices, edges, edge_to_faces, _ = grid_two_skeleton(2)
-    return vertices, edges, edge_to_faces
+    assert len(vertices) == 3**6
+    assert len(edges) == 6 * 2 * 3**5
+    assert len(edge_to_faces) == len(edges)
+    assert {len(fs) for fs in edge_to_faces.values()} == set(range(5, 11))
 
 
 def test_level_one_full_cube_grid_has_position_dependent_singular_links():
