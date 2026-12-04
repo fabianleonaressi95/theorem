@@ -87,30 +87,69 @@ Under exact commutation and isometry only the first term survives.
 When only `Delta_0 != 0`, `Q = -Delta_0 delta_c` and the metric defect
 enters as `R^T M_{0,f} R - delta_c^T Delta_0 delta_c`.
 
-## Kernel structure of R on coarse 1-cochains
+## Kernel structure of R on coarse 1-cochains — n=1 -> n=2 ONLY
 
-`R : C_c^1 -> C_f^0`, domain dimension 192. Numerical rank 62 with a
-clean spectral gap (>3e14 between the smallest retained and largest
-discarded singular value).
+`R : C_c^1 -> C_f^0`, domain dimension 192. At n=1 -> n=2 the numerical
+rank is 62 with a clean spectral gap (>3e14 between the smallest
+retained and largest discarded singular value).
 
 - `dim ker(delta_c) = 129` (co-closed subspace, the
   `M_{1,c}`-orthogonal complement of `im(d_{0,c})`, `dim im = 63`).
-- `R` annihilates `ker(delta_c)`: co-closed coarse fields prolong to
-  exactly co-closed fine fields (`||R c|| / ||c|| ~ 1e-15`).
-- `R` factors through the exact component: `R(c) = R(Pi_exact c)` with
-  `Pi_exact` the `M_{1,c}`-orthogonal projection onto `im(d_{0,c})`
-  (residual ~2e-15). All of the defect is carried by gradient/exact
-  fields; one exact direction also lies in `ker(R)` (rank 62 < 63).
-- Field-class table: constant-per-axis fields have the largest
-  *relative* defect (~1.32); random fields ~1.0; exact fields the
-  largest absolute defect; co-closed fields exactly zero.
+- At n=1 -> n=2, `R` annihilates `ker(delta_c)`: co-closed coarse
+  fields prolong to exactly co-closed fine fields (`||R c|| / ||c||
+  ~ 1e-15`).
+- Equivalent factorization at n=1 -> n=2 (verified to ~1e-13): there is
+  a degree-0 map `J : C_c^0 -> C_f^0`, determined on the source
+  subspace `im(delta_c)` (codimension 1), such that
 
-Consequence for the Maxwell bridge: the codifferential defect never
-touches divergence-free (co-closed) coarse fields, and its image is
-`M_{0,f}`-orthogonal to `im(I_0)`, so it cannot be detected by any
-coarse probe — it only redistributes fine-scale "sources". Whether this
-is sufficient for a controlled Maxwell coupling is an open modelling
-question, not a verified result.
+  ```
+  delta_f I_1 = J delta_c,   hence   R = (J - I_0) delta_c.
+  ```
+
+  Equivalently the mass-weighted flux divergence intertwines:
+  `d_{0,f}^T M_{1,f} I_1 = T d_{0,c}^T M_{1,c}` for some `T` (the
+  stacked matrix `[d_{0,c}^T M_{1,c}; d_{0,f}^T M_{1,f} I_1]` has rank
+  63 = rank of `d_{0,c}^T M_{1,c}`). The unweighted version
+  `d_{0,f}^T I_1 = T' d_{0,c}^T` also holds. Then
+  `ker(delta_c) subset ker(R)` is immediate algebra: `J` is **not**
+  the Whitney `I_0`, so `R` is exactly the failure of the Whitney
+  choice on sources.
+- At n=1 -> n=2, `R` factors through the exact component:
+  `R(c) = R(Pi_exact c)` with `Pi_exact` the `M_{1,c}`-orthogonal
+  projection onto `im(d_{0,c})` (residual ~2e-15). All of the defect is
+  carried by gradient/exact fields; one exact direction also lies in
+  `ker(R)` (rank 62 < 63).
+
+### Falsification at n=1 -> n=3
+
+The factorization is **not generic**. For the same coarse complex
+refined directly to n=3 (fine counts 1408/3456/2160), with
+commutation and all three mass isometries still exact (~1e-15):
+
+| Quantity | n=1 -> n=2 | n=1 -> n=3 |
+|---|---|---|
+| `||delta_f I_1 - J delta_c|| / ||delta_f I_1||` | ~1e-13 | **0.238** |
+| `||R - (J - I_0) delta_c|| / ||R||` | ~1e-13 | **0.232** |
+| worst `||R c|| / ||c||` over `c in ker(delta_c)` | ~1e-15 | **2.24** |
+
+So co-closed coarse fields do **not** prolong to co-closed fine fields
+at n=3: the n=2 factorization is an accident of the smallest
+refinement (plausibly its extra 2x2 symmetry), not a Whitney theorem.
+Reproduce with
+`scripts.audit_q6_whitney_refinement_defects.codifferential_intertwining_residual(3)`
+(expensive: dense mass solves on the n=3 complex).
+
+### Consequence for the Maxwell bridge — corrected
+
+The earlier hope that divergence-free fields are preserved exactly by
+Whitney refinement is **falsified already at n=3**. What survives at
+every tested level: commutation and mass isometry are exact, `R` is
+genuinely nonzero, `R`'s image is `M_{0,f}`-orthogonal to `im(I_0)`
+(invisible to coarse probes), and the energy identity
+`I_1^T A_{1,f} I_1 - A_{1,c} = R^T M_{0,f} R` holds under the exact
+hypotheses. Whether the fine-scale codifferential defect is
+controllable for a Maxwell coupling remains open — it is NOT absorbed
+by any co-closed subspace preservation.
 
 ## Reproduction
 
