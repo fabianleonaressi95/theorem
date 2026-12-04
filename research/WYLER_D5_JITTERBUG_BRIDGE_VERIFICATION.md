@@ -147,6 +147,33 @@ normalization. The honest status:
   explicit operator `D` + intertwiner `T` with `DT = TM_T` or the
   domain-map for the Wyler route — both OPEN.
 
+### D4 orbit-edge Hodge result (2026-12-04)
+
+The full labelled D4-orbit edge complex has now been audited exactly:
+256 edges, 384 cyclic square 2-cells, 352 distinct square vertex sets
+(32 sets occur with two different cyclic boundaries),
+\(\operatorname{rank}B_1=63\), \(\operatorname{rank}B_2=190\), and
+\[
+\beta_1=256-63-190=3.
+\]
+Its positive coexact spectrum has multiplicities
+\[
+(2:11,\;4:20,\;6:29,\;8:50,\;10:53,\;12:24,\;14:3).
+\]
+There is **no positive five-dimensional coexact eigenspace** in this
+particular 256-edge orbit complex. The coexact inverse trace, restricted
+to \(\operatorname{im}B_2\) and excluding the three harmonic modes, is
+\(12221/420\). The full transverse space contains the harmonic sector, so
+the unrestricted inverse is singular.
+
+This is a finite-complex obstruction to obtaining the desired five-mode
+coexact sector from this specific orbit cellulation; it is not a no-go for
+every possible Q6 quotient, refinement, induced module, or continuum map.
+The result is documented in
+docs/Q6_D5_D4_LIOUVILLE_BRIDGE.md and
+reports/m3_d4_orbit_edge_hodge_exact_2026-12-04.json. The strengthened
+reproduction tests are in tests/test_m3_d4_orbit_edge_hodge.py.
+
 ## What would count as progress (falsifiable)
 
 - [x] `π⁵/(2⁴·5!)` identified as the Lie-ball (type-IV) volume
