@@ -166,7 +166,18 @@ def run_coupled_audit(ds=0.16, source_segments=128):
         "time_integrator": "implicit trapezoidal rule",
         "max_time_step_s": float(dt.max()),
     }
-    return result
+    def jsonable(value):
+        if isinstance(value, np.ndarray):
+            return value.tolist()
+        if isinstance(value, (np.floating, np.integer)):
+            return value.item()
+        if isinstance(value, dict):
+            return {key: jsonable(item) for key, item in value.items()}
+        if isinstance(value, (list, tuple)):
+            return [jsonable(item) for item in value]
+        return value
+
+    return jsonable(result)
 
 
 def main():
