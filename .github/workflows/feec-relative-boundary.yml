@@ -12,6 +12,9 @@ on:
     paths:
       - "projects/de_rham_benchmark/**"
       - ".github/workflows/feec-relative-boundary.yml"
+      - "scripts/audit_q6_whitney_spectral_refinement.py"
+      - "tests/test_q6_whitney_spectral_refinement.py"
+      - "research/Q6_WHITNEY_FEEC_SPECTRAL_REFINEMENT_2026-12-04.md"
   workflow_dispatch:
 
 jobs:
