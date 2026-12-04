@@ -395,3 +395,71 @@ This is still useful: it gives a fully explicit 64-tetrahedron realization index
 - **Not established:** equivalence with Haramein's 64 tetrahedra or with the eight stellated-tetrahedron construction.
 
 The construction is a first explicit model, not the final geometric answer. Its incidence obstruction is part of the result.
+
+
+## 13. Face-to-face construction: 64 tetrahedra as eight octahedral stars
+
+The first four-neighbour construction in Section 12 was nondegenerate but had no shared triangular faces. A better construction uses the exact Q6 factorization from Section 10 and a standard geometric fact: **joining the centre of an octahedron to each of its eight triangular boundary faces partitions the octahedron into eight tetrahedra**.
+
+### 13.1 One octahedral star
+
+Let the octahedron be
+\[
+\mathcal O=\operatorname{conv}\{\pm e_1,\pm e_2,\pm e_3\}
+=\{x\in\mathbb R^3:|x_1|+|x_2|+|x_3|\leq1\},
+\]
+with centre \(O=0\). Its eight triangular facets are indexed by
+\(t=(t_1,t_2,t_3)\in\{0,1\}^3\), with vertices
+\[
+v_1(t)=(-1)^{t_1}e_1,\quad
+v_2(t)=(-1)^{t_2}e_2,\quad
+v_3(t)=(-1)^{t_3}e_3.
+\]
+Define
+\[
+\tau_t=\operatorname{conv}\{O,v_1(t),v_2(t),v_3(t)\}.
+\]
+These are eight nondegenerate tetrahedra. Each has volume \(1/6\), so their total volume is \(8/6=4/3\), exactly the volume of \(\mathcal O\). More strongly, every ray from the centre meets exactly one boundary facet except on shared edges, so the eight cones cover the octahedron with disjoint interiors. Their common intersections are precisely the prescribed shared triangular faces, edges and vertices.
+
+Two tetrahedra \(\tau_t,\tau_{t'}\) share a triangular face exactly when \(t,t'\) differ in one bit. Indeed, they share the centre and the two signed axis vertices corresponding to the unchanged bits. Thus the face-dual graph is exactly \(Q_3\): 8 tetrahedra, 12 shared triangular faces, and 8 outer boundary triangles. Every tetrahedron has three internal face-neighbours and one boundary face.
+
+### 13.2 Eight stars and the Q6 product labels
+
+Use the exact split \(b=(s\mid t)\) with \(s,t\in\{0,1\}^3\). Place eight translated octahedra at
+\[
+C_s=4(s_1,s_2,s_3),\qquad s\in\{0,1\}^3,
+\]
+and define
+\[
+\tau_{s,t}=\operatorname{conv}\{
+C_s,\ C_s+(-1)^{t_1}e_1,\ C_s+(-1)^{t_2}e_2,\
+C_s+(-1)^{t_3}e_3
+\}.
+\]
+The prefix \(s\) labels the star; the suffix \(t\) labels one of its eight tetrahedra. This gives exactly
+\[
+8\text{ stars}\times8\text{ tetrahedra per star}=64
+\]
+tetrahedra, with a direct bijection to the Q6 states.
+
+The octahedra have \(\ell^1\)-radius 1 and distinct centres separated by at least 4 in \(\ell^1\), so their interiors and closures are disjoint. The result is a union of eight disjoint tetrahedral 3-balls. Within each star the face-dual graph is exactly Q3. The other three Q6 generators, which flip a prefix bit \(s_i\), connect star labels in the quotient Q3; in this realization they are **inter-star transition labels, not shared tetrahedral faces**. This distinction preserves the degree-six Q6 structure without falsely assigning six face-neighbours to a tetrahedron.
+
+### 13.3 Exact incidence and volume counts
+
+Across all eight stars:
+- 64 tetrahedra, each with signed six-volume determinant \(\pm1\), hence volume \(1/6\);
+- 56 distinct geometric vertices (one centre and six octahedron vertices per star);
+- 96 shared triangular faces (12 per star);
+- 64 boundary triangles (8 per star);
+- no face has incidence greater than two;
+- total tetrahedral volume \(64/6=32/3\), equal to eight octahedron volumes \(8\cdot4/3=32/3\).
+
+These are exact integer/rational facts. The script scripts/audit_q6_octahedral_star_64_tetrahedra.py constructs the 64 cells and reports the counts; tests/test_q6_octahedral_star_64_tetrahedra.py checks the per-star Q3 face-dual graph, face incidence and exact determinant/volume data.
+
+### 13.4 What this construction establishes—and what it does not
+
+**Established mathematically:** a face-to-face tetrahedralization of eight octahedra into 64 tetrahedra, indexed by Q6 through the exact product split \(Q_6=Q_3\square Q_3\). It gives a concrete geometric realization of the 8×8 combinatorial organization and a natural role for the two triples of bits.
+
+**Not established:** that Haramein's eight stellated tetrahedra are these octahedra, that the original construction uses this incidence, or that its 40+24 description is equivalent to this partition. The present construction is an explicit, internally consistent candidate geometry. To claim reproduction of Haramein, compare the source's actual coordinates, orientations, boundary identifications and symmetries against this model.
+
+It also does not yet produce one connected 64-tetrahedron 3-manifold: the eight stars are disjoint components. Connecting them by face-pairings would change the boundary and incidence data and must be specified explicitly, not inferred from the Q6 cross-block edges.
