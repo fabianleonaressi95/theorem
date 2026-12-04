@@ -370,3 +370,6 @@ The regression evaluates \(\eta=10^2,10^3,10^4\), checks decreasing low-spectrum
 **NUMERICALLY_VERIFIED:** the five-page sequence at the three finite penalty parameters and the four stiff modes.
 
 **IMPORTANT LIMITATION:** this is a *nested* construction: the (C^0) trace has already been quotiented exactly to define the correct adjoint; only the remaining (C^1) trace is softened. It is not a simultaneous soft penalty for both degrees, nor does it establish Mosco/norm-resolvent convergence on a continuum stratified space, uniformity under cubical refinement, or a physical Maxwell limit. Those questions remain open.
+
+
+The extension of the quotient form away from the constraint kernel is part of the penalty model, not intrinsic data of the glued complex. The constrained limit is intrinsic; finite-parameter corrections may depend on the chosen symmetric extension.
