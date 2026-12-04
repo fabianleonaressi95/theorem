@@ -17,6 +17,11 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from scripts.audit_vesica_jitterbug_case3_panel_lift import (
     NORMAL_NODE,
@@ -136,6 +141,8 @@ def build_polynomial_system():
     s_c_den = (1 + s_c**2) * (9 + s_c**2)
     s_d_den = (1 + s_d**2) * (9 + s_d**2)
     common_denominator = sp.expand(s_c_den * s_d_den)
+    rational_scalar_clearance = 72
+    clearing_factor = rational_scalar_clearance * common_denominator**2
     y = tuple(sp.symbols("h0:8")) + tuple(sp.symbols("ell0:12"))
 
     equations = []
@@ -157,6 +164,7 @@ def build_polynomial_system():
                 ]
                 max_active_variables = max(max_active_variables, len(active))
                 expression = -common_denominator**2
+                expression = -clearing_factor
                 encoded_terms = []
 
                 for position, i in enumerate(active):
@@ -165,6 +173,7 @@ def build_polynomial_system():
                             sum(delta[axis, i] * delta[axis, j]
                                 for axis in range(3))
                             * common_denominator**2
+                            * clearing_factor
                         ))
                         if i != j:
                             coefficient *= 2
@@ -189,6 +198,7 @@ def build_polynomial_system():
 
                 constant_poly, degree, count = _encode_parameter_polynomial(
                     sp, -common_denominator**2, s_c, s_d, sqrt2
+                    sp, -clearing_factor, s_c, s_d, sqrt2
                 )
                 total_parameter_terms += count
                 max_parameter_degree = max(max_parameter_degree, degree)
@@ -215,6 +225,11 @@ def build_polynomial_system():
         "common_positive_denominator": sp.sstr(common_denominator),
         "cleared_equation": (
             "sum_{i<=j} P_kij(s_C,s_D) y_i y_j - L(s_C,s_D)^2 = 0"
+        "parameter_denominator": sp.sstr(common_denominator),
+        "rational_scalar_clearance": rational_scalar_clearance,
+        "polynomial_clearing_factor": sp.sstr(clearing_factor),
+        "cleared_equation": (
+            "sum_{i<=j} P_kij(s_C,s_D) y_i y_j - 72 L(s_C,s_D)^2 = 0"
         ),
         "exact_incidence_certificate": {
             "A_shape": [24, 44],

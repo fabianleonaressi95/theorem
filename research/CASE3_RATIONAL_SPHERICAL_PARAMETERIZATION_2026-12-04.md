@@ -99,6 +99,11 @@ L=(1+s_C^2)(9+s_C^2)(1+s_D^2)(9+s_D^2);
 multiplication by \(L^2\) clears the denominators of the quadratic metric
 forms. Since \(L>0\) for real parameters, this clearing introduces no
 real-domain solutions by denominator zeros.
+multiplication by \(72L^2\) clears both the parameter denominators and
+the remaining rational scalar coefficients of the quadratic metric forms.
+The factor 72 is the exact common scalar denominator in the generated
+coefficient list. Since \(L>0\) for real parameters, this clearing
+introduces no real-domain solutions by denominator zeros.
 
 ## 3. Implemented regression coverage
 
