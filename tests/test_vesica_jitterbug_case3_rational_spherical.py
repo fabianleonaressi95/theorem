@@ -16,7 +16,7 @@ def test_rational_four_bar_matches_existing_branch(theta):
     t = np.tan(theta / 2.0)
     rational = np.asarray(four_bar_nodes(t))
     trigonometric = configuration(theta, theta)
-    assert np.allclose(rational, trigonometric, atol=2e-14, rtol=2e-14)
+    assert np.allclose(rational, trigonometric[:4], atol=2e-14, rtol=2e-14)
 
 
 @pytest.mark.parametrize("t", [0.1, 0.3, 0.7, 1.0, 1.8, 3.0])
