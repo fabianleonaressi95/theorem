@@ -281,3 +281,63 @@ def test_whitney_full_complex_penalty_uses_geometric_generalized_mass():
         )
         assert np.allclose(values[:33], target, atol=2e-7)
         assert np.allclose(values[33:], eta * expected_slopes, atol=2e-6)
+
+
+
+def test_whitney_rational_hodge_spectra_and_penalty_slopes_exact():
+    import sympy as sp
+
+    g = sp.Matrix([[sp.Rational(1, 3), sp.Rational(1, 6)],
+                   [sp.Rational(1, 6), sp.Rational(1, 3)]])
+    m0_local = sp.kronecker_product(g, g)
+    m1_local = sp.zeros(4)
+    vertical = sp.Matrix([[sp.Rational(1, 3), -sp.Rational(1, 6)],
+                          [-sp.Rational(1, 6), sp.Rational(1, 3)]])
+    for indices, block in (([0, 2], g), ([1, 3], vertical)):
+        for i, ii in enumerate(indices):
+            for j, jj in enumerate(indices):
+                m1_local[ii, jj] = block[i, j]
+
+    m0_dec, m1_dec = sp.zeros(20), sp.zeros(20)
+    for page in range(5):
+        for i in range(4):
+            for j in range(4):
+                m0_dec[4 * page + i, 4 * page + j] = m0_local[i, j]
+                m1_dec[4 * page + i, 4 * page + j] = m1_local[i, j]
+    m_dec = sp.diag(m0_dec, m1_dec, sp.eye(5))
+
+    p0, p1, c0, c1 = _trace_data()
+    p = sp.zeros(45, 33)
+    p[:20, :12] = sp.Matrix(p0.tolist())
+    p[20:40, 12:28] = sp.Matrix(p1.tolist())
+    p[40:45, 28:33] = sp.eye(5)
+    c = sp.zeros(12, 45)
+    c[:8, :20] = sp.Matrix(c0.tolist())
+    c[8:12, 20:40] = sp.Matrix(c1.tolist())
+
+    d0, d1 = _complex(True)
+    d0, d1 = sp.Matrix(d0.tolist()), sp.Matrix(d1.tolist())
+    m_q = p.T * m_dec * p
+    m0_q, m1_q, m2_q = m_q[:12, :12], m_q[12:28, 12:28], m_q[28:33, 28:33]
+    k0 = d0.T * m1_q * d0
+    delta1 = m0_q.inv() * d0.T * m1_q
+    k1 = m1_q * d0 * delta1 + d1.T * m2_q * d1
+    delta2 = m1_q.inv() * d1.T * m2_q
+    k2 = m2_q * d1 * delta2
+
+    lam = sp.symbols("lam")
+    assert sp.factor((k0 - lam * m0_q).det()) == (
+        sp.Rational(25, 2821109907456) * lam * (lam - 24)
+        * (lam - 15)**4 * (lam - 12)**2 * (lam - 3)**4
+    )
+    assert sp.factor((k1 - lam * m1_q).det()) == (
+        sp.Rational(5, 241864704) * (lam - 24)**2
+        * (lam - 15)**8 * (lam - 12)**2 * (lam - 3)**4
+    )
+    assert sp.factor((k2 - lam * m2_q).det()) == (
+        -(lam - 24) * (lam - 15)**4
+    )
+    assert sp.factor((c * m_dec.inv() * c.T).charpoly(lam).as_expr()) == (
+        (lam - 120) * (lam - 40) * (lam - 24)**3
+        * (lam - 20) * (lam - 8)**3 * (lam - 4)**3
+    )
