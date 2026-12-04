@@ -42,3 +42,11 @@ def test_larger_base_dimension():
     assert r["dtheta_decomposition"] < TOL
     assert r["dEi_decomposition"] < TOL
     assert r["internal_torsion_eA_independence"] == 0.0
+
+
+def test_internal_torsion_gl_covariance():
+    from audits.cartan_torsion_decomposition_audit import (
+        internal_torsion_gl_covariance)
+    out = internal_torsion_gl_covariance(nb=2, nf=2, seed=3)
+    assert out["gl_vector_residual"] < 1e-6
+    assert out["volume_ratio_minus_detG"] < 1e-9
