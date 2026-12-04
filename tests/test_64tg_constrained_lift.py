@@ -25,18 +25,28 @@ class Constrained64TGLiftTests(unittest.TestCase):
         self.assertEqual(self.report["epistemic_status"]["global_injectivity"], "NOT_TESTED")
         self.assertEqual(self.report["epistemic_status"]["physical_elasticity"], "NOT_CLAIMED")
 
-    def test_known_continuation_failure_is_reported_not_conflated(self):
-        # Regression for the documented ds=0.06 run: SLSQP may report a
-        # line-search failure while still returning feasible iterates before
-        # frame 20. The first genuinely infeasible iterate is frame 20.
+    def test_solver_failure_and_geometric_infeasibility_are_separate(self):
+        # The exact failure frame can vary with SciPy/SLSQP versions. The
+        # invariant regression is that an unsuccessful optimizer status can
+        # occur while the returned iterate is still orientation-feasible,
+        # and that the first genuinely infeasible iterate is recorded later.
         report = audit(ds=0.06, maxiter=250, max_frames=21)
-        self.assertEqual(report["counts"]["frames_solved"], 21)
-        self.assertEqual(report["first_infeasible_frame"], 20)
-        self.assertEqual(report["first_solver_failure_frame"], 13)
-        self.assertTrue(all(f["orientation_feasible"] for f in report["frames"][:20]))
-        self.assertFalse(report["frames"][20]["orientation_feasible"])
+        frames = report["frames"]
+        first_bad = report["first_infeasible_frame"]
+        first_solver_failure = report["first_solver_failure_frame"]
+
+        self.assertIsNotNone(first_solver_failure)
+        self.assertIsNotNone(first_bad)
+        self.assertLess(first_solver_failure, first_bad)
+        self.assertEqual(report["counts"]["frames_solved"], first_bad + 1)
+        self.assertTrue(all(f["orientation_feasible"] for f in frames[:first_bad]))
+        self.assertFalse(frames[first_bad]["orientation_feasible"])
         self.assertFalse(report["all_solver_calls_success"])
         self.assertFalse(report["all_returned_iterates_feasible"])
+        self.assertTrue(any(
+            not f["solver_success"] and f["orientation_feasible"]
+            for f in frames[:first_bad]
+        ))
 
 
 if __name__ == "__main__":
