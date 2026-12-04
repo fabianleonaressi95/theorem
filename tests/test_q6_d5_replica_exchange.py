@@ -14,6 +14,11 @@ def test_replica_exchange_swap_rates_are_bounded_and_ti_is_finite():
     assert len(result["beta_grid"]) == 4
     assert len(result["swap_acceptance"]) == 3
     assert all(0.0 <= x["rate"] <= 1.0 for x in result["swap_acceptance"])
+    assert all(len(x["per_chain_rate"]) == 2 for x in result["swap_acceptance"])
+    assert np.isfinite(result["log_scaled_integral_trapezoid"])
+    assert all(x["minimum_chain_ess"] >= 1.0 for x in result["beta_grid"])
+    assert result["round_trips"]["total"] >= 0
+    assert len(result["round_trips"]["per_chain_per_walker"]) == 2
     assert np.isfinite(result["log_scaled_integral_trapezoid"])
     assert all(x["minimum_chain_ess"] >= 1.0 for x in result["beta_grid"])
 
