@@ -48,7 +48,6 @@
       "parent_face_intersections": {
         "parent_face_count": 240,
         "self_energy_sum": 12.6375846842076,
-        "cross_trace_sum": -3.616082477395093,
         "vector_reconstruction_error": 1.0067776313279604e-14,
         "categories": {
           "shared_edge": {
@@ -69,7 +68,9 @@
             "absolute_pair_trace_sum": 8.409141114192323,
             "rms_pair_trace": 0.0005826081998816832
           }
-        }
+        },
+        "ordered_off_diagonal_gram_trace_sum": -3.616082477395093,
+        "unordered_pair_trace_sum": -1.8080412386975464
       }
     },
     {
@@ -100,7 +101,6 @@
       "parent_face_intersections": {
         "parent_face_count": 240,
         "self_energy_sum": 27.436413306930106,
-        "cross_trace_sum": -3.5830261890792663,
         "vector_reconstruction_error": 2.0830910078265713e-14,
         "categories": {
           "shared_edge": {
@@ -121,7 +121,9 @@
             "absolute_pair_trace_sum": 6.441675316055683,
             "rms_pair_trace": 0.00040784048774118693
           }
-        }
+        },
+        "ordered_off_diagonal_gram_trace_sum": -3.5830261890792663,
+        "unordered_pair_trace_sum": -1.7915130945396331
       }
     },
     {
@@ -152,7 +154,6 @@
       "parent_face_intersections": {
         "parent_face_count": 240,
         "self_energy_sum": 40.796359291833,
-        "cross_trace_sum": -4.4599185618924935,
         "vector_reconstruction_error": 3.2546497940280216e-14,
         "categories": {
           "shared_edge": {
@@ -173,7 +174,9 @@
             "absolute_pair_trace_sum": 7.233931532225911,
             "rms_pair_trace": 0.000475014924697778
           }
-        }
+        },
+        "ordered_off_diagonal_gram_trace_sum": -4.4599185618924935,
+        "unordered_pair_trace_sum": -2.2299592809462467
       }
     }
   ]
