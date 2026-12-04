@@ -422,5 +422,4 @@
     ],
     "interpretation": "The full O_h16 action preserves the FEEC M1 metric at every tested refinement, but only the identity preserves archived A, B, or A+B. The other 15 maps have large leakage. The result is stable from n=1 through n=4 because the affine signed-cube lift commutes with the exact FEEC prolongation."
   }
-  "conclusion": "At source level K0, A and B are separately invariant, uncoupled, and anisotropic. After transport to the intrinsic FEEC Q6 edge metric, a small metric overlap and nonzero Hodge energy coupling appear. Under the tested full B6 action, A, B, and A+B all leak strongly, so none defines a B6-invariant representation. The first complete low FEEC six-mode eigenspace is not identified with A+B. These are finite-level results only."
 }
