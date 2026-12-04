@@ -42,6 +42,8 @@ def main():
     parser.add_argument("--step-size", type=float, default=0.04)
     parser.add_argument("--leapfrog-steps", type=int, default=5)
     parser.add_argument("--seed", type=int, default=20261204)
+    parser.add_argument("--ladder-power", type=float, default=0.7)
+    parser.add_argument("--bound-tolerance", type=float, default=1e-8)
     parser.add_argument("--output", type=Path, default=Path("reports/q6_d5_replica_exchange_ti_pilot.json"))
     args = parser.parse_args()
     edge_map = build_q6_edge_map()
@@ -49,7 +51,23 @@ def main():
         edge_map, args.beta_max, replicas=args.replicas, chains=args.chains,
         sweeps=args.sweeps, burnin=args.burnin, step_size=args.step_size,
         leapfrog_steps=args.leapfrog_steps, seed=args.seed,
+        ladder_power=args.ladder_power,
     )
+    lower = report["exact_vacuum_lower_bound"]["log_value"]
+    estimate = report["log_scaled_integral_trapezoid"]
+    report["scientific_gate"] = {
+        "name": "exact_vacuum_lower_bound",
+        "decision": "PASS" if estimate >= lower - args.bound_tolerance else "REJECT",
+        "estimate_log_value": estimate,
+        "lower_bound_log_value": lower,
+        "margin_above_lower_bound": estimate - lower,
+        "tolerance": args.bound_tolerance,
+        "reason": (
+            "estimate respects the exact vacuum lower bound"
+            if estimate >= lower - args.bound_tolerance
+            else "TI estimate lies below an exact lower bound and is scientifically inadmissible"
+        ),
+    }
     report["geometry"] = {
         "edge_map_shape": list(edge_map.shape),
         "torus_dimension": int(edge_map.shape[1]),
