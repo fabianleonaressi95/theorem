@@ -31,6 +31,11 @@ class TestJitterbugTriangularPanelFlux(unittest.TestCase):
         self.assertEqual(result["counts"]["vertices"],12)
         self.assertGreater(result["counts"]["frames"],2)
         self.assertLess(result["max_panel_edge_length_residual_m"],1e-10)
+        # Along the sampled Gray path the eight rigid triangular panels translate
+        # without changing their oriented area vectors (uniform-field motion emf = 0).
+        self.assertLess(result["max_panel_area_vector_change_m2"],1e-12)
+        self.assertLess(result["max_panel_normal_change"],1e-12)
+        self.assertLess(result["max_abs_emf_from_panel_motion_V"],1e-10)
         self.assertGreater(result["max_abs_flux_linkage_Wb_turn"],0.0)
         self.assertGreater(result["max_abs_emf_total_V"],0.0)
         self.assertLess(result["max_emf_decomposition_residual_V"],1e-10)
