@@ -298,13 +298,6 @@ def second_order_test():
     for h in (2e-3, 1e-3, 5e-4):
         fp = residual_from_poses(retract(poses, body_ids, internal, h), body_ids, attachments)
         fm = residual_from_poses(retract(poses, body_ids, internal, -h), body_ids, attachments)
-        Hvv = (fp - 2.0*F0 + fm) / (h*h)
-        left = U[:, rank:]
-        obstruction = left.T @ Hvv
-        hessian_projections[str(h)] = {
-            "norm_Hvv": float(np.linalg.norm(Hvv)),
-            "norm_left_null_projection": float(np.linalg.norm(obstruction)),
-            "max_abs_left_null_component": float(np.max(np.abs(obstruction))),
         Hvv_fd = (fp - 2.0*F0 + fm) / (h*h)
         obstruction_fd = left.T @ Hvv_fd
         hessian_projections[str(h)] = {
@@ -346,11 +339,6 @@ def second_order_test():
         "second_order": {
             "chart": "p(t)=p0+t*v; R(t)=Exp(t*omega)*R0",
             "left_nullity": int(J.shape[0]-rank),
-            "directional_hessian": hessian_projections,
-            "interpretation": (
-                "A stable nonzero left-null projection is a second-order obstruction "
-                "for this explicitly reconstructed rigid-sector model. A zero result "
-                "passes only this necessary test and does not prove finite mobility."
             "analytic_directional_hessian": True,
             "analytic_norm_Hvv": float(np.linalg.norm(Hvv_analytic)),
             "analytic_left_null_projection_norm": float(np.linalg.norm(analytic_obstruction)),
