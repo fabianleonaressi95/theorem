@@ -14,7 +14,7 @@ if str(ROOT) not in sys.path:
 from src.rgs_q6_d5_wilson_fiber_torus import smith_torus_parameterization
 from src.rgs_q6_d5_integer_fiber_quotient import build_q6_d5_rational_integer_quotient
 from src.rgs_q6_d5_saturated_kernel_bounds import build_q6_d5_saturated_integer_kernel
-from src.rgs_q6_d5_replica_exchange import replica_exchange_ti
+from src.rgs_q6_d5_replica_exchange import replica_exchange_ti, ti_lower_bound_gate
 
 
 def build_q6_edge_map():
@@ -53,21 +53,10 @@ def main():
         leapfrog_steps=args.leapfrog_steps, seed=args.seed,
         ladder_power=args.ladder_power,
     )
-    lower = report["exact_vacuum_lower_bound"]["log_value"]
-    estimate = report["log_scaled_integral_trapezoid"]
-    report["scientific_gate"] = {
-        "name": "exact_vacuum_lower_bound",
-        "decision": "PASS" if estimate >= lower - args.bound_tolerance else "REJECT",
-        "estimate_log_value": estimate,
-        "lower_bound_log_value": lower,
-        "margin_above_lower_bound": estimate - lower,
-        "tolerance": args.bound_tolerance,
-        "reason": (
-            "estimate respects the exact vacuum lower bound"
-            if estimate >= lower - args.bound_tolerance
-            else "TI estimate lies below an exact lower bound and is scientifically inadmissible"
-        ),
-    }
+    report["scientific_gate"] = ti_lower_bound_gate(
+        report["log_scaled_integral_trapezoid"], edge_count=edge_map.shape[0],
+        beta=args.beta_max, tolerance=args.bound_tolerance,
+    )
     report["geometry"] = {
         "edge_map_shape": list(edge_map.shape),
         "torus_dimension": int(edge_map.shape[1]),
