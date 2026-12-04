@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from audits.jitterbug_near_diagonal_quadrature import regularized_segment_pair_integral
+from audits.jitterbug_near_diagonal_quadrature import regularized_segment_pair_integral, segment_segment_distance
 
 
 class TestJitterbugNearDiagonalQuadrature(unittest.TestCase):
@@ -25,6 +25,20 @@ class TestJitterbugNearDiagonalQuadrature(unittest.TestCase):
         fine = regularized_segment_pair_integral(
             a,b,b,d,0.0002,rtol=2e-9,max_panels=128)
         self.assertAlmostEqual(coarse,fine,delta=2e-8*abs(fine))
+
+
+    def test_segment_distance_detects_crossing_parallel_and_skew_cases(self):
+        self.assertAlmostEqual(segment_segment_distance(
+            [0,0,0], [1,0,0], [0.5,-1,0], [0.5,1,0]), 0.0, places=14)
+        self.assertAlmostEqual(segment_segment_distance(
+            [0,0,0], [1,0,0], [0,1,0], [1,1,0]), 1.0, places=14)
+        self.assertAlmostEqual(segment_segment_distance(
+            [0,0,0], [1,0,0], [0,0,2], [1,0,2]), 2.0, places=14)
+
+    def test_segment_distance_rejects_degenerate_segments(self):
+        with self.assertRaises(ValueError):
+            segment_segment_distance([0,0,0], [0,0,0],
+                                     [0,1,0], [1,1,0])
 
     def test_invalid_segments_and_core_rejected(self):
         with self.assertRaises(ValueError):
