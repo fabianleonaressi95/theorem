@@ -56,6 +56,16 @@ def charpoly(A):
     for k in range(1,n+1): c.append(-sum(c[k-i]*traces[i] for i in range(1,k+1))/k)
     return tuple(c)
 
+def t068_covariance_r1():
+    # Coordinates relative to the centroid: x=(-1/2,1/2,0),
+    # y=sqrt(3)*(-1/6,-1/6,1/3). Sigma=(1/12) sum d_i d_i^T.
+    dx=(F(-1,2),F(1,2),F(0))
+    dy=(F(-1,6),F(-1,6),F(1,3))  # coefficient of sqrt(3)
+    xx=sum(v*v for v in dx)/12
+    yy=3*sum(v*v for v in dy)/12
+    xy=sum(dx[i]*dy[i] for i in range(3))/12
+    return xx,yy,xy
+
 def audit():
     A=mm(inv(M0),K0); cp=charpoly(A); minors=leading_minors(M0)
     # M^-1 K = 40/r^2 A; roots(A) = 0, 1/2 (x2), 2, 3 (x2).
@@ -73,7 +83,7 @@ def audit():
       "P2_single_triangle_spectrum": single==(0,20,20,80,120,120),
       "paired_spectrum_multiplicities": len(paired)==12 and (paired.count(0),paired.count(20),paired.count(80),paired.count(120))==(2,4,2,4),
       "comparison_scale_keeps_level_one": (normalized.count(1),normalized.count(4),normalized.count(6))==(4,2,4),
-      "T068_covariance": F(1,24)==F(1,24),
+      "T068_covariance": t068_covariance_r1()==(F(1,24),F(1,24),F(0)),
       "Wyler_alpha_inverse": abs(1/alpha-137.0360824481643)<2e-10,
       "W_D5_order": 2**4*math.factorial(5)==1920,
       "nine_current_topology": circuit["matrix"]["dimension"]==9 and circuit["geometry"]["receiver_loops"]==8,
