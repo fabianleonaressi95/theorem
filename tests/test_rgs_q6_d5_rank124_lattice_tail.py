@@ -1,5 +1,10 @@
 import math
-from src.rgs_q6_d5_rank124_lattice_tail import _log_rank124_shell_bound, q6_d5_rank124_lattice_tail_bound
+from src.rgs_q6_d5_rank124_lattice_tail import (
+    _log_rank124_shell_bound,
+    _log_rank124_coordinate_projection_shell_bound,
+    q6_d5_rank124_lattice_tail_bound,
+    q6_d5_rank124_coordinate_projection_tail_bound,
+)
 
 def test_rank124_lattice_volume_shell_bound_is_finite():
     value = _log_rank124_shell_bound(beta=2.0, shell=500, radius_twice=1000, covolume_lower=10)
@@ -15,3 +20,19 @@ def test_rank124_lattice_tail_has_geometric_remainder():
     assert math.isfinite(coarse["log_upper_bound"])
     assert tighter["log_upper_bound"] < coarse["log_upper_bound"]
     assert coarse["bound_method"].startswith("actual_rank124")
+
+
+
+def test_rank124_coordinate_projection_count_and_tail():
+    # The projection count is 2^d * C(s+d,d), with the Bessel factorial
+    # majorant applied per fibre vector.
+    value = _log_rank124_coordinate_projection_shell_bound(
+        beta=2.0, shell=500, dimension=124, edge_count=192
+    )
+    assert math.isfinite(value)
+    coarse = q6_d5_rank124_coordinate_projection_tail_bound(2.0, 500)
+    tighter = q6_d5_rank124_coordinate_projection_tail_bound(2.0, 600)
+    assert coarse["rank"] == 124
+    assert coarse["geometric_ratio"] < 1.0
+    assert math.isfinite(coarse["log_upper_bound"])
+    assert tighter["log_upper_bound"] < coarse["log_upper_bound"]
