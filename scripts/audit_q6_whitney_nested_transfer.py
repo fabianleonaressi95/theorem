@@ -1,0 +1,287 @@
+"""Structural flux and common-refinement transfer audit for Q6 Whitney FEEC.
+
+Two distinct questions are handled without conflating them:
+1. nested n_c -> n_f inclusions, allowed only when n_c divides n_f;
+2. the non-nested uniform grids n=2 and n=3, compared through their common
+   refinement n=6 and an L2 projection transfer.
+
+The decisive co-closed criterion is a row-space inclusion for weighted
+flux-divergence matrices. This avoids constructing a huge dense codifferential.
+"""
+from __future__ import annotations
+
+import json
+from itertools import combinations
+
+import numpy as np
+import scipy.linalg as sla
+from scipy.sparse import coo_matrix
+
+from scripts.audit_q6_whitney_spectral_refinement import build_q6_whitney_mesh
+
+
+def _edge(a, b):
+    return (a, b) if a < b else (b, a)
+
+
+def _face_vertices(base, i, j):
+    q00 = list(base)
+    q10 = list(base)
+    q10[i] = base[i] + 1
+    q11 = list(q10)
+    q11[j] = base[j] + 1
+    q01 = list(base)
+    q01[j] = base[j] + 1
+    return tuple(map(tuple, (q00, q10, q11, q01)))
+
+
+def _consistent_row(candidates, tolerance=1e-12):
+    if not candidates:
+        raise AssertionError("fine entity is not contained in a coarse Q6 face")
+    reference = candidates[0]
+    for candidate in candidates[1:]:
+        keys = set(reference) | set(candidate)
+        defect = max(
+            (abs(reference.get(k, 0.0) - candidate.get(k, 0.0)) for k in keys),
+            default=0.0,
+        )
+        if defect > tolerance:
+            raise AssertionError(f"incompatible shared-trace interpolation: {defect}")
+    return reference
+
+
+def build_nested_whitney_prolongations(n_coarse: int, n_fine: int):
+    """Build lowest-order cubical Whitney inclusions for nested uniform grids.
+
+    Coordinates on each original Q6 square are integer grids [0,n].
+    A true inclusion exists exactly when n_fine/n_coarse is an integer.
+    """
+    for value, name in ((n_coarse, "n_coarse"), (n_fine, "n_fine")):
+        if not isinstance(value, int) or isinstance(value, bool) or value < 1:
+            raise ValueError(f"{name} must be a positive integer")
+    if n_fine % n_coarse:
+        raise ValueError(
+            "uniform grids are not nested: n_fine must be an integer multiple "
+            "of n_coarse; use the common-refinement L2 transfer instead"
+        )
+    ratio = n_fine // n_coarse
+    coarse = build_q6_whitney_mesh(n_coarse)
+    fine = build_q6_whitney_mesh(n_fine)
+    coarse_vi = {v: i for i, v in enumerate(coarse.vertices)}
+    coarse_ei = {e: i for i, e in enumerate(coarse.edges)}
+    coarse_fi = {f: i for i, f in enumerate(coarse.faces)}
+
+    # Degree 0: evaluate coarse tensor-product Q1 nodal basis at fine vertices.
+    r0, c0, v0 = [], [], []
+    for row, point in enumerate(fine.vertices):
+        candidates = []
+        for i, j in combinations(range(6), 2):
+            fixed = [k for k in range(6) if k not in (i, j)]
+            if not all(point[k] in (0, n_fine) for k in fixed):
+                continue
+            base = [0] * 6
+            for k in fixed:
+                base[k] = point[k] // ratio
+            base[i] = min(point[i] // ratio, n_coarse - 1)
+            base[j] = min(point[j] // ratio, n_coarse - 1)
+            u = point[i] / ratio - base[i]
+            v = point[j] / ratio - base[j]
+            qverts = _face_vertices(base, i, j)
+            weights = (
+                (1-u)*(1-v), u*(1-v), u*v, (1-u)*v
+            )
+            candidates.append({
+                coarse_vi[q]: float(w)
+                for q, w in zip(qverts, weights) if abs(w) > 1e-15
+            })
+        for col, value in _consistent_row(candidates).items():
+            if abs(value) > 1e-15:
+                r0.append(row); c0.append(col); v0.append(value)
+    P0 = coo_matrix(
+        (v0, (r0, c0)), shape=(len(fine.vertices), len(coarse.vertices))
+    ).tocsr()
+
+    # Degree 1: integrate the coarse tensor-product Nedelec basis on each
+    # fine edge. Each fine edge lies in one coarse cell because ratio is integer.
+    r1, c1, v1 = [], [], []
+    for row, (a, b) in enumerate(fine.edges):
+        axis_list = [k for k in range(6) if a[k] != b[k]]
+        if len(axis_list) != 1:
+            raise AssertionError("fine edge must vary in one coordinate")
+        axis = axis_list[0]
+        candidates = []
+        for i, j in combinations(range(6), 2):
+            if axis not in (i, j):
+                continue
+            fixed = [k for k in range(6) if k not in (i, j)]
+            if not all(a[k] == b[k] and a[k] in (0, n_fine) for k in fixed):
+                continue
+            base = [0] * 6
+            for k in fixed:
+                base[k] = a[k] // ratio
+            base[i] = min(a[i] // ratio, n_coarse - 1)
+            base[j] = min(a[j] // ratio, n_coarse - 1)
+            q00, q10, q11, q01 = _face_vertices(base, i, j)
+            if axis == i:
+                v = a[j] / ratio - base[j]
+                parents = (_edge(q00, q10), _edge(q01, q11))
+                weights = ((1-v)/ratio, v/ratio)
+            else:
+                u = a[i] / ratio - base[i]
+                parents = (_edge(q00, q01), _edge(q10, q11))
+                weights = ((1-u)/ratio, u/ratio)
+            candidates.append({
+                coarse_ei[parent]: float(w)
+                for parent, w in zip(parents, weights) if abs(w) > 1e-15
+            })
+        for col, value in _consistent_row(candidates).items():
+            r1.append(row); c1.append(col); v1.append(value)
+    P1 = coo_matrix(
+        (v1, (r1, c1)), shape=(len(fine.edges), len(coarse.edges))
+    ).tocsr()
+
+    # Degree 2: fine face flux is the coarse flux times the area ratio.
+    r2, c2, v2 = [], [], []
+    for row, face in enumerate(fine.faces):
+        p00, p10, _, p01 = face
+        i = next(k for k in range(6) if p10[k] != p00[k])
+        j = next(k for k in range(6) if p01[k] != p00[k])
+        base = [0] * 6
+        for k in range(6):
+            if k not in (i, j):
+                base[k] = p00[k] // ratio
+            else:
+                base[k] = min(p00[k] // ratio, n_coarse - 1)
+        parent = tuple(_face_vertices(base, i, j))
+        r2.append(row); c2.append(coarse_fi[parent]); v2.append(1.0/(ratio*ratio))
+    P2 = coo_matrix(
+        (v2, (r2, c2)), shape=(len(fine.faces), len(coarse.faces))
+    ).tocsr()
+    return coarse, fine, P0, P1, P2
+
+
+def _rowspace_defect(A, B):
+    """Return min ||A-JB||_F/||A||_F and rank(B), via QR of B^T."""
+    Ad = np.asarray(A.toarray() if hasattr(A, "toarray") else A, dtype=float)
+    Bd = np.asarray(B.toarray() if hasattr(B, "toarray") else B, dtype=float)
+    Q, R, _ = sla.qr(Bd.T, mode="economic", pivoting=True)
+    diagonal = np.abs(np.diag(R))
+    threshold = max(Bd.shape) * np.finfo(float).eps * (
+        diagonal[0] if diagonal.size else 1.0
+    ) * 100.0
+    rank = int(np.sum(diagonal > threshold))
+    Q = Q[:, :rank]
+    residual = Ad - (Ad @ Q) @ Q.T
+    return {
+        "relative_frobenius_residual": float(
+            np.linalg.norm(residual, "fro") / max(np.linalg.norm(Ad, "fro"), 1e-300)
+        ),
+        "absolute_frobenius_residual": float(np.linalg.norm(residual, "fro")),
+        "rank_source_flux": rank,
+        "source_flux_shape": list(Bd.shape),
+        "target_flux_shape": list(Ad.shape),
+    }
+
+
+def _local_star_flux_residual(n_fine: int, A, B, coarse, fine):
+    """Test whether each fine-vertex flux row uses only its parent coarse star."""
+    ratio = n_fine  # coarse level is 1
+    coarse_vi = {v: i for i, v in enumerate(coarse.vertices)}
+    Bd = B.toarray()
+    Ad = A.toarray()
+    worst = 0.0
+    worst_support = 0
+    for row, point in enumerate(fine.vertices):
+        allowed = set()
+        for i, j in combinations(range(6), 2):
+            fixed = [k for k in range(6) if k not in (i, j)]
+            if not all(point[k] in (0, n_fine) for k in fixed):
+                continue
+            base = [0] * 6
+            for k in fixed:
+                base[k] = point[k] // ratio
+            qverts = _face_vertices(base, i, j)
+            allowed.update(coarse_vi[q] for q in qverts)
+        ids = sorted(allowed)
+        worst_support = max(worst_support, len(ids))
+        local = Bd[ids, :]
+        coeff, *_ = sla.lstsq(local.T, Ad[row, :], cond=1e-12)
+        residual = Ad[row, :] - local.T @ coeff
+        worst = max(worst, float(np.linalg.norm(residual)) /
+                    max(float(np.linalg.norm(Ad[row, :])), 1e-300))
+    return {"max_relative_local_star_residual": worst,
+            "max_parent_star_vertex_count": worst_support}
+
+
+def flux_intertwining_report(n_fine: int) -> dict:
+    """Compare F_f I_1 with the coarse weighted flux divergence F_c, n=1 -> n."""
+    coarse, fine, P0, P1, P2 = build_nested_whitney_prolongations(1, n_fine)
+    A = (fine.d0.T @ fine.mass1 @ P1).tocsr()
+    B = (coarse.d0.T @ coarse.mass1).tocsr()
+    result = _rowspace_defect(A, B)
+    result["refinement"] = f"1->{n_fine}"
+    result["commuting_d0_nnz"] = int((fine.d0 @ P0 - P1 @ coarse.d0).nnz)
+    result["commuting_d1_nnz"] = int((fine.d1 @ P1 - P2 @ coarse.d1).nnz)
+    result["local_star"] = _local_star_flux_residual(n_fine, A, B, coarse, fine)
+    return result
+
+
+def common_refinement_2_to_3_report() -> dict:
+    """Compare n=2 and n=3 through common refinement n=6 and L2 projection.
+
+    Let I_26 and I_36 be the nested inclusions into V_6. The L2 transfer
+    from V_2 to V_3 in degree one is
+        T1 = M1_3^{-1} I_36^T M1_6 I_26.
+    For c in ker(delta_2), T1 c is co-closed at level 3 iff
+        A c = 0, A = d0_3^T I_36^T M1_6 I_26.
+    Since ker(delta_2)=ker(B), B=d0_2^T M1_2, this is equivalent to
+    row(A) subset row(B). We test this without forming dense inverse masses.
+    """
+    c2, common_a, P0_26, P1_26, P2_26 = build_nested_whitney_prolongations(2, 6)
+    c3, common_b, P0_36, P1_36, P2_36 = build_nested_whitney_prolongations(3, 6)
+    if common_a.cell_counts != common_b.cell_counts:
+        raise AssertionError("the two injections must land on the same n=6 complex")
+    M1_6 = common_a.mass1
+    # M1_3 T1 = I_36^T M1_6 I_26, so d0_3^T M1_3 T1 is sparse A below.
+    A = (c3.d0.T @ P1_36.T @ M1_6 @ P1_26).tocsr()
+    B = (c2.d0.T @ c2.mass1).tocsr()
+    result = _rowspace_defect(A, B)
+    result.update({
+        "transfer": "L2 projection V_2 -> V_3 through common refinement V_6",
+        "nested_inclusions": ["V_2 -> V_6", "V_3 -> V_6"],
+        "coarse_n": 2,
+        "target_n": 3,
+        "common_n": 6,
+        "counts_n2": list(c2.cell_counts),
+        "counts_n3": list(c3.cell_counts),
+        "counts_n6": list(common_a.cell_counts),
+        "commuting_2_to_6_d0_nnz": int((common_a.d0 @ P0_26 - P1_26 @ c2.d0).nnz),
+        "commuting_3_to_6_d0_nnz": int((common_b.d0 @ P0_36 - P1_36 @ c3.d0).nnz),
+        "direct_2_to_3_nested_inclusion": False,
+    })
+    return result
+
+
+def build_report() -> dict:
+    return {
+        "title": "Q6 Whitney flux-intertwining structure and n=2 to n=3 common-refinement transfer",
+        "epistemic_status": (
+            "FINITE_DIMENSIONAL_ROWSPACE_CERTIFICATE_NUMERICALLY_VERIFIED; "
+            "LOCAL_MIDPOINT_SYMMETRY_MECHANISM_TESTED; "
+            "CONTINUUM_MAXWELL_AND_REFINEMENT_CONVERGENCE_OPEN"
+        ),
+        "nested_flux_intertwining": [
+            flux_intertwining_report(2),
+            flux_intertwining_report(3),
+        ],
+        "non_nested_2_to_3": common_refinement_2_to_3_report(),
+        "interpretation": {
+            "criterion": "ker(delta_c) subset ker(delta_f I1) iff row(d0_f^T M1_f I1) is contained in row(d0_c^T M1_c).",
+            "structural_probe": "The local_star residual tests whether each fine-vertex flux row can be represented using only coarse divergence rows in its parent-face star. A small n=2 residual supports a local flux-balance explanation; it is not assumed in advance.",
+            "non_nested_warning": "Uniform n=2 and n=3 grids are not nested. The 2->3 result is for the stated common-refinement L2 projection, not a Whitney inclusion.",
+        },
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(build_report(), indent=2))
