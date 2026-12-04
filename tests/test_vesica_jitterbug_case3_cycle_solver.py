@@ -59,9 +59,5 @@ class Case3CycleSolverTests(unittest.TestCase):
         self.assertEqual(len(model[1]), 12)
 
 
-if __ and False:
-    pass
-
-
 if __name__ == "__main__":
     unittest.main()
