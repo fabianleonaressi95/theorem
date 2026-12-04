@@ -18,3 +18,12 @@ def test_microscopic_variation_projects_to_three_mode_action():
     assert action["projected_stiffness"] == (
         "M + epsilon*Q + eta*M*P_minus"
     )
+
+
+
+def test_restricted_oscillator_is_not_misreported_as_full_edge_gauge_invariant():
+    result = run_audit()
+    gauge = result["full_edge_gauge_status"]
+    assert gauge["Ward_identity_A_B1T_zero"] is False
+    assert gauge["ward_residual_rank_at_epsilon_eta_zero"] == 63
+    assert "only after restricting" in gauge["scope"]
