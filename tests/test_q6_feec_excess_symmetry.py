@@ -18,7 +18,14 @@ def test_q6_feec_excess_symmetry_is_measured_without_assuming_invariance():
         assert len(item["triplet_subspace_leakage_relative"]) == 2
         assert all(np.isfinite(x) for x in item["triplet_subspace_leakage_relative"])
 
+    # The measured six-space is not invariant: do not interpret the
+    # compressed commutant as a representation commutant or invoke Schur.
+    assert result["coarse_subspace_invariant_under_all_generators"] is False
+    assert result["restricted_representation_commutant_dimension"] is None
+    assert max(x["full_subspace_leakage_relative"] for x in result["generator_checks"]) > 0.5
+
     row = result["rows"][0]
+    assert row["max_generator_equivariance_defect"] > 0.5
     assert np.isfinite(row["max_generator_equivariance_defect"])
     assert np.isfinite(row["inter_cluster_coupling_relative"])
     assert len(row["triplet_blocks"]) == 2
