@@ -54,9 +54,6 @@ def build_q6_d5_rank124_reduced_edge_lattice() -> dict:
     # with |t_i|<=1/2, hence 2R <= ceil(sqrt(124*max_row_sum(|G|))).
     # Take the smaller integer upper bound.
     triangle_radius_twice = 0
-    # R = 1/2 sum_i ||b_i|| is an exact covering-radius upper bound
-    # for the centred fundamental parallelotope.
-    radius_twice = 0
     row_norm_squares = []
     for row in reduced.tolist():
         norm2 = sum(int(value) ** 2 for value in row)
@@ -75,7 +72,6 @@ def build_q6_d5_rank124_reduced_edge_lattice() -> dict:
         else spectral_root_floor + 1
     )
     radius_twice = min(triangle_radius_twice, spectral_radius_twice)
-        radius_twice += ceil_root
 
     # floor(sqrt(det Gram)) is a positive exact lower bound on covolume.
     covolume_lower = math.isqrt(int(gram_det))
