@@ -4,7 +4,7 @@ from scripts.audit_ivm_ansatz_feec_codifferential import coefficient_intertwinin
 
 def test_nonzero_cochain_solution_is_not_confused_with_zero_mapping_kernel():
     R=np.array([[1.,0.]])
-    B=np.array([[0.,1.],[0.,0.]])
+    B=np.array([[0.,0.],[1.,0.]])
     out=coefficient_intertwining_feasibility(R,B,rtol=1e-12)
     assert out["coefficient_nullity_satisfying_RB_zero"] == 2
     assert out["coefficient_nullity_mapping_to_zero_cochain"] == 1
