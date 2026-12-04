@@ -22,8 +22,6 @@
     "JA_rank": 3,
     "JB_rank": 3,
     "J_rank": 6,
-    "JA_euclidean_gram_max_defect": 1.3e-16,
-    "JB_euclidean_gram_max_defect": 1e-16,
     "JA_JB_euclidean_cross_frobenius": 1.3170150979829726e-16,
     "archived_edge_order_matches_Q6_FEEC": true,
     "Q6_cells": [
@@ -31,7 +29,9 @@
       192,
       240
     ],
-    "d1_d0_nnz": 0
+    "d1_d0_nnz": 0,
+    "JA_euclidean_gram_frobenius_defect": 3.672901282592836e-16,
+    "JB_euclidean_gram_frobenius_defect": 1.6351972837858982e-15
   },
   "source_K0": {
     "JA_restricted_eigenvalues": [
@@ -176,7 +176,7 @@
       [
         "swap_4_5",
         0.9368500285225557,
-        0.931237152610069,
+        0.9312371526100267,
         0.9231070425257927,
         0.24870104384455596,
         0.24743037190422495
