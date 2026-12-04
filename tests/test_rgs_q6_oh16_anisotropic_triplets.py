@@ -1,5 +1,6 @@
 import unittest
 import numpy as np
+from scipy.sparse import eye
 
 from scripts.audit_rgs_q6_oh16_anisotropic_triplets import (
     _induced_vertex_permutation, _q6_adjacency, _cube_affine_map, _edge_action
@@ -30,6 +31,7 @@ class TestRGSQ6OH16AnisotropicTriplets(unittest.TestCase):
                 self.assertIn(tuple(int(x) for x in p[q]), selected)
 
     def test_selected_maps_extend_as_signed_cube_isometries(self):
+        identity = eye(192, format="csr", dtype=np.int8)
         for _, p in self.induced:
             P = np.zeros((64, 64), dtype=np.int8)
             P[p, np.arange(64)] = 1
@@ -40,7 +42,7 @@ class TestRGSQ6OH16AnisotropicTriplets(unittest.TestCase):
                                 for i, v in enumerate(self.coarse.vertices)))
             T1 = _edge_action(self.coarse, transform)
             self.assertEqual(T1.shape, (192, 192))
-            self.assertEqual((T1.T @ T1 - np.eye(192)).nnz, 0)
+            self.assertEqual((T1.T @ T1 - identity).nnz, 0)
 
 
 if __name__ == "__main__":
