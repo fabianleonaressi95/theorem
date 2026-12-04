@@ -1,0 +1,50 @@
+name: 64-TG constrained-lift multi-start audit
+
+on:
+  pull_request:
+    paths:
+      - "audits/audit_64tg_constrained_lift_multistart.py"
+      - "tests/test_64tg_constrained_lift_multistart.py"
+      - ".github/workflows/64tg-constrained-lift-multistart.yml"
+      - "audits/audit_64tg_constrained_lift.py"
+      - "audits/audit_64tg_gray_harmonic_lift.py"
+      - "audits/jitterbug_gray_kinematics.py"
+      - "data/64tg_fcc_coordinates.json"
+  push:
+    branches:
+      - "research/64tg-constrained-lift-multistart-2026-12-04"
+    paths:
+      - "audits/audit_64tg_constrained_lift_multistart.py"
+      - "tests/test_64tg_constrained_lift_multistart.py"
+      - ".github/workflows/64tg-constrained-lift-multistart.yml"
+      - "audits/audit_64tg_constrained_lift.py"
+      - "audits/audit_64tg_gray_harmonic_lift.py"
+      - "audits/jitterbug_gray_kinematics.py"
+      - "data/64tg_fcc_coordinates.json"
+
+permissions:
+  contents: read
+
+jobs:
+  multistart-feasibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numerical dependencies
+        run: python -m pip install numpy scipy
+      - name: Run focused regression tests
+        run: python -m unittest discover -s tests -p "test_64tg_constrained_lift_multistart.py" -v
+      - name: Revisit first failed continuation sample with multiple initializations
+        run: >-
+          python audits/audit_64tg_constrained_lift_multistart.py
+          --ds 0.06 --eps 1e-5 --target-frame 20 --collapse-tol 0.03
+          --output 64tg-constrained-lift-multistart-report.json
+      - name: Upload multi-start feasibility report
+        uses: actions/upload-artifact@v4
+        with:
+          name: 64tg-constrained-lift-multistart-report
+          path: 64tg-constrained-lift-multistart-report.json

@@ -1,0 +1,66 @@
+name: 64-TG constrained-lift fallback continuation
+
+on:
+  pull_request:
+    paths:
+      - "audits/audit_64tg_constrained_lift_restart_continuation.py"
+      - "tests/test_64tg_constrained_lift_restart_continuation.py"
+      - ".github/workflows/64tg-constrained-lift-fallback-continuation.yml"
+      - "audits/audit_64tg_constrained_lift.py"
+      - "audits/audit_64tg_gray_harmonic_lift.py"
+      - "audits/jitterbug_gray_kinematics.py"
+      - "data/64tg_fcc_coordinates.json"
+  push:
+    branches:
+      - "research/64tg-constrained-lift-multistart-2026-12-04"
+    paths:
+      - "audits/audit_64tg_constrained_lift_restart_continuation.py"
+      - "tests/test_64tg_constrained_lift_restart_continuation.py"
+      - ".github/workflows/64tg-constrained-lift-fallback-continuation.yml"
+      - "audits/audit_64tg_constrained_lift.py"
+      - "audits/audit_64tg_gray_harmonic_lift.py"
+      - "audits/jitterbug_gray_kinematics.py"
+      - "data/64tg_fcc_coordinates.json"
+
+permissions:
+  contents: read
+
+jobs:
+  fallback-continuation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numerical dependencies
+        run: python -m pip install numpy scipy
+      - name: Run focused regression tests
+        run: python -m unittest discover -s tests -p "test_64tg_constrained_lift_restart_continuation.py" -v
+      - name: Continue the constrained lift with deterministic fallback starts
+        run: >-
+          python audits/audit_64tg_constrained_lift_restart_continuation.py
+          --ds 0.06 --eps 1e-5 --maxiter 500 --max-frames 60
+          --random-starts 3 --collapse-tol 0.03
+          --output 64tg-constrained-lift-fallback-continuation.json
+      - name: Repeat fallback continuation at half pseudo-arclength step
+        run: >-
+          python audits/audit_64tg_constrained_lift_restart_continuation.py
+          --ds 0.03 --eps 1e-5 --maxiter 500 --max-frames 120
+          --random-starts 3 --collapse-tol 0.03
+          --output 64tg-constrained-lift-fallback-continuation-ds003.json
+      - name: Run default-scale Gray path audit (ds=0.01)
+        run: >-
+          python audits/audit_64tg_constrained_lift_restart_continuation.py
+          --ds 0.01 --eps 1e-5 --maxiter 500 --max-frames 200
+          --random-starts 3 --collapse-tol 0.03
+          --output 64tg-constrained-lift-fallback-continuation-ds001.json
+      - name: Upload fallback continuation reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: 64tg-constrained-lift-fallback-continuation
+          path: |
+            64tg-constrained-lift-fallback-continuation.json
+            64tg-constrained-lift-fallback-continuation-ds003.json
+            64tg-constrained-lift-fallback-continuation-ds001.json

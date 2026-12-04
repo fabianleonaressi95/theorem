@@ -28,6 +28,9 @@ vertices, oriented edges, and oriented square faces. Check:
    ]
 4. generalized eigenproblem residuals and leakage of the selected low-six
    eigenspace under each generator.
+   eigenspace under each generator, using the measured M1 Gram matrix in the
+   metric projector; direct A1/M1 commutators and transformed eigenvector
+   residuals are recorded independently.
 
 The first three groups of checks are structural prerequisites for a genuine
 symmetry of the discrete Hodge problem. The last check is a separate
@@ -45,6 +48,13 @@ spectral-subspace diagnostic.
   not invariant, investigate eigensolver residuals, eigenvalue cluster
   completeness, or an implementation error in the action before interpreting
   the compressed commutant.
+- The metric projector must use G=X^T M1 X, namely
+  D=G^{-1}X^T M1 T X; assuming G=I without checking it can create a false
+  leakage diagnostic. Independently test [A1,T]=0, [M1,T]=0, and the
+  generalized residuals of every transformed eigenvector.
+- If these direct checks pass, the complete low-six eigenspace must be
+  invariant; any contrary leakage value indicates a projector/normalization
+  diagnostic error, not a physical symmetry breaking.
 - Even a successful finite-level (B_6) audit proves no Mosco,
   norm-resolvent, discrete-compactness, or continuum spectral convergence.
 

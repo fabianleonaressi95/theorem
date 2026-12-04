@@ -290,3 +290,74 @@ def test_edge_only_penalty_is_not_the_glued_maxwell_domain():
     assert np.allclose(ev_penalty[:16], constrained_limit, atol=2e-4)
     glued_spectrum = np.array([1, 1, 1, 1, 2, 2] + [3] * 8 + [4, 4])
     assert not np.allclose(constrained_limit, glued_spectrum)
+
+
+
+def five_page_trace_maps_and_constraints():
+    """Build local-to-glued maps and exact jump constraints in C0 and C1."""
+    p0 = np.zeros((20, 12), dtype=np.int64)
+    p1 = np.zeros((20, 16), dtype=np.int64)
+    c0 = np.zeros((8, 20), dtype=np.int64)
+    c1 = np.zeros((4, 20), dtype=np.int64)
+    for page in range(5):
+        # Local page vertices -> global glued vertices.
+        p0[4 * page, 0] = 1
+        p0[4 * page + 1, 1] = 1
+        p0[4 * page + 2, 2 + 2 * page] = 1
+        p0[4 * page + 3, 3 + 2 * page] = 1
+        # Local page edges -> global glued edges.
+        p1[4 * page, 0] = 1
+        for local_edge in range(3):
+            p1[4 * page + 1 + local_edge, 1 + 3 * page + local_edge] = 1
+        if page:
+            # Identify both spine endpoint values with page zero.
+            c0[2 * (page - 1), 0] = 1
+            c0[2 * (page - 1), 4 * page] = -1
+            c0[2 * (page - 1) + 1, 1] = 1
+            c0[2 * (page - 1) + 1, 4 * page + 1] = -1
+            # Identify the spine-edge coefficient with page zero.
+            c1[page - 1, 0] = 1
+            c1[page - 1, 4 * page] = -1
+    return p0, p1, c0, c1
+
+
+def test_compatible_zero_and_one_cochain_trace_constraints():
+    """Both trace kernels define the same quotient cochain complex."""
+    d0g, d1g = five_page_book_complex(glued=True)
+    d0d, d1d = five_page_book_complex(glued=False)
+    p0, p1, c0, c1 = five_page_trace_maps_and_constraints()
+
+    # Exact trace constraints: ker(C_k) = im(P_k), certified by
+    # annihilation plus matching rank/nullity.
+    assert np.array_equal(c0 @ p0, np.zeros((8, 12), dtype=np.int64))
+    assert np.array_equal(c1 @ p1, np.zeros((4, 16), dtype=np.int64))
+    assert np.linalg.matrix_rank(c0) == 8
+    assert np.linalg.matrix_rank(c1) == 4
+    assert np.linalg.matrix_rank(p0) == 12
+    assert np.linalg.matrix_rank(p1) == 16
+    assert 20 - np.linalg.matrix_rank(c0) == np.linalg.matrix_rank(p0)
+    assert 20 - np.linalg.matrix_rank(c1) == np.linalg.matrix_rank(p1)
+
+    # The quotient maps commute with both differentials. This is the
+    # compatibility condition missing from an edge-only penalty.
+    assert np.array_equal(d0d @ p0, p1 @ d0g)
+    assert np.array_equal(d1d @ p1, d1g)
+
+    # Induced local-unit masses and the adjoint are formed AFTER quotienting.
+    m0 = p0.T @ p0
+    m1 = p1.T @ p1
+    m2 = np.eye(5)
+    delta1 = np.linalg.solve(m0, d0g.T @ m1)
+    k1 = m1 @ d0g @ delta1 + d1g.T @ m2 @ d1g
+    ev = _symmetric_generalized_eigenvalues(k1, m1)
+    expected = [1, 1, 1, 1, 2, 2] + [3] * 8 + [4, 4]
+    assert np.allclose(ev, expected, atol=1e-10)
+
+    # The mass-weighted codifferential is the adjoint of D0:
+    # <D0 u,w>_M1 = <u,delta1 w>_M0 for arbitrary cochains.
+    rng = np.random.default_rng(834)
+    u = rng.normal(size=12)
+    w = rng.normal(size=16)
+    lhs = (d0g @ u) @ (m1 @ w)
+    rhs = u @ (m0 @ (delta1 @ w))
+    assert np.isclose(lhs, rhs, atol=1e-11)

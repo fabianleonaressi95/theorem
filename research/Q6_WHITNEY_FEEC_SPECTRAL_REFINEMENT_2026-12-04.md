@@ -144,22 +144,38 @@ The implementation uses a mass-symmetrized matrix-free Hodge-2 operator, with sy
 **Scope:** this tests five low coexact modes, not the complete coexact spectrum. Together with the exact branch it supplies evidence for both non-harmonic Hodge-1 sectors at all four tested refinement levels. It does not construct an explicit orthonormal basis of all 111 harmonic 2-forms as part of the final Hodge-1 basis, nor compute the complete coexact spectrum or assemble one complete Hodge-1 eigensystem. Singular-edge operator domain, spectral/Mosco convergence, and continuum/4D Maxwell limit remain open.
 ### Coexact Hodge-1 low modes
 
-The five lowest positive coexact eigenvalues obtained through Hodge-2 are:
+The five lowest positive coexact modes obtained through the revised
+constrained block LOBPCG solve are:
 
 | Refinement n | Five lowest positive coexact eigenvalues |
 |---:|---|
-| 1 | 1.8461538462 (multiplicity 5) |
-| 2 | 1.6613340158 (multiplicity 5) |
-| 4 | 1.6224943693 (multiplicity 3), 2.6579232996 (multiplicity 2) |
-| 8 | 1.6133086284 (multiplicity 3), 2.6324556351 (multiplicity 2) |
+| 1 | 1.8461538462 (five orthonormal modes in the lowest cluster) |
+| 2 | 1.6613340158 (five orthonormal modes in the lowest cluster) |
+| 4 | 1.6224943693 (five orthonormal modes in the lowest cluster) |
+| 8 | 1.6133086284 (five orthonormal modes in the lowest cluster) |
 
-The maximum relative Hodge-2 residuals at n=1,2,4,8 are 6.38e-12, 5.00e-13,
-2.10e-10, and 1.54e-8. The corresponding lifted Hodge-1 coexact residuals
-are 3.49e-12, 6.33e-13, 3.61e-10, and 6.21e-8. Co-closedness residuals
-remain below 4.0e-16 at all four levels. The code enforces thresholds 1e-6
-for both eigen-equation residuals and 1e-8 for co-closedness.
+The maximum relative Hodge-2 residuals at n=1,2,4,8 are approximately
+5.79e-9, 8.85e-9, 9.76e-9, and 7.77e-9. The corresponding lifted Hodge-1
+coexact residuals are approximately 5.10e-9, 1.68e-8, 4.00e-8, and 6.91e-8.
+Co-closedness residuals remain below 3.6e-16 at all four levels. The
+regression test enforces thresholds 1e-6 for both eigen-equation residuals
+and 1e-8 for co-closedness, and also checks orthonormality of the five
+computed modes.
 
-The first coexact cluster changes from fivefold at n=1,2 to threefold at
-n=4,8; the next two computed modes form a separate pair at the latter
-levels. This is recorded rather than forced into a persistent fivefold
-degeneracy.
+**Multiplicity correction:** the earlier single-start ARPACK table reporting
+a three-plus-two split at n=4 and n=8 is withdrawn. Single-vector Lanczos
+under-counted the highly degenerate lowest eigenspace. The revised block
+method finds at least five orthonormal modes at the lowest positive
+eigenvalue on every tested level. It does not claim to determine the full
+multiplicity or the complete coexact spectrum.
+
+The n=8 solver path is now constrained block LOBPCG with a sparse SPD
+preconditioner. In the measured local run, the exact M1 factorization took
+about 12.2 s, the sparse preconditioner factorization about 4.1 s, and the
+five-vector LOBPCG solve about 7.4 s. The previous single-start
+matrix-free eigsh(which="SM") path exceeded eight minutes. These timings are
+environment-dependent and are reported as a performance comparison, not a
+portable runtime guarantee. The redundant Gram shift-invert factorization
+used only to reconstruct the harmonic kernel has also been removed: the
+constant top-form injection already satisfies the cycle condition to
+roundoff, so its prolonged 111-dimensional basis can be used directly.

@@ -130,6 +130,8 @@ def full_hypercube_symmetry_audit(n=1, low_k=6):
     # Do not assume the eigensolver returned an exactly M1-orthonormal basis.
     # Build the metric projector using the measured Gram matrix, and audit
     # commutators plus transformed generalized-eigenvector residuals directly.
+    # Use the actual M1 Gram matrix in the metric projector. The previous
+    # diagnostic implicitly assumed X.T M1 X = I without measuring it.
     G = np.asarray(X.T @ (M1e @ X), dtype=float)
     G = 0.5 * (G + G.T)
     gram_defect = float(np.linalg.norm(G - np.eye(low_k)))
