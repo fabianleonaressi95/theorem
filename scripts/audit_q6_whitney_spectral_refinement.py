@@ -216,9 +216,10 @@ def build_report(levels=(1, 2, 4, 8)) -> dict:
             "K_Q6_A_AND_MAXWELL_1_FORM_LIMIT_NOT_TESTED"
         ),
         "interpretation": (
-            "The sixfold first positive Hodge-0 cluster stabilizes over the "
-            "tested levels. This is finite numerical evidence on the singular "
-            "Q6 2-skeleton, not a proof of a continuum limit."
+            "The first positive Hodge-0 spectral cluster stabilizes over the "
+            "tested levels, while its measured multiplicity changes from six "
+            "at n=1 to five at n=2,4,8. This is finite numerical evidence on "
+            "the singular Q6 2-skeleton, not a proof of a continuum limit."
         ),
     }
 
