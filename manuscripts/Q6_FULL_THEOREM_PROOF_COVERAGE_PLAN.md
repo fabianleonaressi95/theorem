@@ -264,3 +264,14 @@ The article now also includes:
 - **Appendix E.1:** determinant/coframe variation of the Einstein–Cartan axial contact term under the explicit fixed-local-state prescription. The result is deliberately labelled as the explicit contact contribution, not the complete on-shell Dirac stress tensor or a cosmological equation of state.
 
 The independent-connection Cartan equation, full Dirac-plus-contact variation, discrete action variation, 3-cell Bianchi identities, throat matching, and continuum convergence remain separate obligations. The companion EC source fixes conventions \\(\\eta=(-+++)\\), \\(\\kappa=8\\pi G\\), and the axial-current normalization; no coefficient is imported without those conventions.
+
+
+## 14. Proof extraction progress — FEEC, discrete gauge and curved Whitney
+
+Added Appendix F to the article:
+
+- **F.1 (T055):** exact integer parent-to-child subdivision chain maps and fine-cell counts for the canonical midpoint refinement.
+- **F.2 (T090):** exact nodal/edge gauge invariance from (B_1B_2=0), plus the finite-dimensional phase and connection gradients of the quadratic Whitney energy.
+- **F.3 (T157–T162):** exact curvature-defect composition for the link-covariant derivative sequence, together with a source-faithful account of the interior-transport masses and refinement diagnostics.
+
+The status boundary is explicit: T157's composition identity is algebraic; T158 mass quadrature, T159 spectral stabilization, T160 finite-difference commutator and T162 near-first-order decay are numerical evidence. None is promoted to a uniform curved-FEEC estimate, commuting projection, Mosco convergence or spectral limit.
