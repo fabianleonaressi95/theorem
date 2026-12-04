@@ -1,6 +1,6 @@
 # A finite discrete calculus on the six-cube: topology, FEEC transport, gauge geometry, and Wilson fibre marginals
 
-**Working research article — version 0.6, 4 December 2026**  
+**Working research article — version 0.7, 4 December 2026**  
 **Repository:** fabianleonaressi95/theorem  
 **Status:** preliminary architectural draft only. It is not the complete theorem paper and is not publication-ready. The complete proof-coverage requirements for both repositories and all 27 canonical chapters are specified in [Q6_FULL_THEOREM_PROOF_COVERAGE_PLAN.md](Q6_FULL_THEOREM_PROOF_COVERAGE_PLAN.md). Every logically necessary theorem must appear with its hypotheses and proof in the main text or proof appendices; source links alone are insufficient.
 
