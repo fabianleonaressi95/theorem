@@ -21,7 +21,9 @@ def test_symbolic_kernel_returns_seven_exact_block_norm_equations():
     assert len(chart["minor_columns_zero_based"]) == 15
     assert chart["free_column_zero_based"] not in chart["minor_columns_zero_based"]
     assert chart["minor_numerator"] != "0"
-    assert chart["validity_condition"].endswith(" != 0")
+    assert "minor_numerator" in chart["validity_condition"]
+    assert "minor_denominator" in chart["validity_condition"]
+    assert all("validity_condition" in equation for equation in result["equations"])
     assert "another maximal minor" in chart["interpretation"]
 
 
