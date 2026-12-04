@@ -96,3 +96,32 @@ substitute for those results.
 python scripts/audit_q6_whitney_spectral_refinement.py
 python -m pytest tests/test_q6_whitney_spectral_refinement.py -q
 \`\`\`
+
+## Hodge-1 extension: exact branch (2026-12-04)
+
+For a positive scalar eigenpair
+\[D_0^T M_1D_0u=\lambda M_0u,\qquad \lambda>0,\]
+set \(x=D_0u\). The chain identity \(D_1D_0=0\) gives \(D_1x=0\),
+so the coexact term in the degree-one Hodge operator vanishes on \(x\).
+Furthermore,
+\[
+D_0M_0^{-1}D_0^TM_1x
+=D_0M_0^{-1}D_0^TM_1D_0u
+=\lambda D_0u
+=\lambda x.
+\]
+Every positive Hodge-0 eigenmode therefore lifts algebraically to an exact
+Hodge-1 eigenmode with the same eigenvalue. The script now computes these
+lifts at n=1,2,4,8 and records the mass-weighted relative residual and
+\(\|D_1x\|_2\).
+
+**Scope boundary:** this verifies only the exact branch \(\operatorname{im}D_0\).
+It does not compute the coexact branch \(\operatorname{im}\delta_2\), the
+harmonic sector, or the complete Hodge-1 spectrum. It is not yet a complete
+Maxwell spectral calculation. The coexact branch, singular-edge operator
+domain/transmission analysis, and continuum limit remain open. No claim is
+made about \(K_{Q6}[A]\) or a 4D Maxwell limit.
+
+The regression test requires lifted eigenpair residuals below \(10^{-8}\)
+in the \(M_1\) norm and \(D_1D_0u\) below \(10^{-10}\) in Euclidean norm
+on all four refinement levels.
