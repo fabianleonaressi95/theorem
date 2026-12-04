@@ -52,13 +52,13 @@ def test_global_prolongation_rescaling_cancels_after_sector_whitening():
     # A small exact/coexact chain complex: d1 @ d0 = 0.
     d0 = np.zeros((8, 4))
     d0[:4, :] = np.eye(4)
-    d1 = np.zeros((5, 8))
-    d1[:, 4:] = np.eye(5)
+    d1 = np.zeros((4, 8))
+    d1[:, 4:] = np.eye(4)
     rng = np.random.default_rng(20261204)
     Y = rng.normal(size=(8, 6))
     result = audit_global_prolongation_scale_covariance(
         Y, eye(4, format="csc"), eye(8, format="csc"),
-        eye(5, format="csc"), d0, d1, scales=(1.0, 1/16, 3.75)
+        eye(4, format="csc"), d0, d1, scales=(1.0, 1/16, 3.75)
     )
     for row in result["rows"]:
         c = row["scale"]
