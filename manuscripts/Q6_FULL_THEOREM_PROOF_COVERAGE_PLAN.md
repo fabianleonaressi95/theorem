@@ -345,3 +345,14 @@ The primary generated register currently has 284 unique file paths against 311 l
 ## 20. Generated register integrity defect
 
 A line/schema audit found the generated primary register files themselves are concatenated snapshots, not clean single-generation outputs: the Markdown contains 564 rows / 284 unique paths; the CSV contains two headers (18-column legacy plus 19-column current) and 564 data rows / 284 unique paths. The current generator script writes a single 19-column output using overwrite mode, so both files should be regenerated from the current 311-card tree rather than manually edited. The release gate is strengthened to require one header, one row per file, 311 unique paths, and exact parity between CSV and Markdown path sets.
+
+
+## 21. Companion suite proof tranche — S14, S17 and S46
+
+Appendix I now transcribes three results from the companion QLG/RGS formal suite:
+
+- **S14 / I.1:** exact rank bound for the pullback Gram matrix of any (Q6\to\mathbb R^3) seed; it is positive semidefinite but has rank at most three, so it cannot be a nondegenerate six-dimensional metric.
+- **S17 / I.2:** complete Mosco M1 weak-liminf and M2 strong-recovery argument for the flat periodic Freudenthal P1 family in a common (L^2) space. This remains a flat reference theorem only; the curved RGS-Q6 transfer is explicitly open.
+- **S46 / I.3:** basis-independent spectral-projector formula for the finite OU relaxation correlation and exact zero-mode convergence criterion. The source's PSD assumptions alone do not prove stationarity; the manuscript now separately requires the OU Lyapunov equation (A\Sigma+\Sigma A=BB^T) before a stationary-process interpretation, and leaves physical viscosity open.
+
+S47's (S^3/2I) scalar spectrum, S48 operator-domain result and S49–S51 D6 symmetry results are deliberately not promoted by the group-order or sheet-projector appendices; their complete derivations and hypotheses remain separate.
