@@ -32,14 +32,8 @@ def wrap_angle(theta):
     return (np.asarray(theta, dtype=float) + np.pi) % (2.0 * np.pi) - np.pi
 
 
-def q6_u1_gauge_transform(theta, alpha, charge=1, D0=None):
-    """Compact link transformation a -> a + d alpha; alpha is vertex-valued.
-
-    The integer charge is used for matter representations; the connection
-    itself transforms with unit weight.
-    """
-    if not isinstance(charge, (int, np.integer)):
-        raise TypeError("charge must be an integer representation weight")
+def q6_u1_gauge_transform(theta, alpha, D0=None):
+    """Compact connection transformation a -> a + d alpha."""
     if D0 is None:
         D0, _ = q6_incidence()
     theta = np.asarray(theta, dtype=float)
@@ -65,6 +59,34 @@ def q6_u1_wilson_action(theta, beta=1.0, D1=None):
         raise ValueError("beta must be nonnegative")
     F = q6_u1_plaquette_angles(theta, D1=D1)
     return float(beta * np.sum(1.0 - np.cos(F)))
+
+
+def q6_matter_gauge_transform(psi, alpha, charge=1):
+    """Transform a vertex matter field in the integer U(1) character n."""
+    if not isinstance(charge, (int, np.integer)):
+        raise TypeError("charge must be an integer representation weight")
+    psi = np.asarray(psi, dtype=complex)
+    alpha = np.asarray(alpha, dtype=float)
+    if psi.shape != (64,) or alpha.shape != (64,):
+        raise ValueError("psi and alpha must both have shape (64,)")
+    return np.exp(1j * int(charge) * alpha) * psi
+
+
+def q6_covariant_edge_difference(theta, psi, charge=1, D0=None):
+    """Oriented edge covariant difference exp(-i n a_e) psi_head - psi_tail."""
+    if not isinstance(charge, (int, np.integer)):
+        raise TypeError("charge must be an integer representation weight")
+    if D0 is None:
+        D0, _ = q6_incidence()
+    D0 = np.asarray(D0, dtype=np.int64)
+    theta = np.asarray(theta, dtype=float)
+    psi = np.asarray(psi, dtype=complex)
+    if theta.shape != (192,) or psi.shape != (64,):
+        raise ValueError("theta must have shape (192,), psi shape (64,)")
+    # Each row of D0 has one -1 at the tail and one +1 at the head.
+    tails = np.argmax(D0 < 0, axis=1)
+    heads = np.argmax(D0 > 0, axis=1)
+    return np.exp(-1j * int(charge) * theta) * psi[heads] - psi[tails]
 
 
 def q6_antitwin_link(theta):
@@ -154,6 +176,16 @@ def audit_q6_u1_antitwin(seed=20261204):
     action0 = q6_u1_wilson_action(theta, D1=D1)
     action1 = q6_u1_wilson_action(theta_g, D1=D1)
 
+    # Covariance of the charged matter edge difference for both signs.
+    psi = rng.normal(size=64) + 1j * rng.normal(size=64)
+    n = 2
+    from src.q6_u1_antitwin_electrostatics import q6_matter_gauge_transform, q6_covariant_edge_difference
+    psi_g = q6_matter_gauge_transform(psi, alpha, charge=n)
+    Dpsi = q6_covariant_edge_difference(theta, psi, charge=n, D0=D0)
+    Dpsi_g = q6_covariant_edge_difference(theta_g, psi_g, charge=n, D0=D0)
+    tails = np.argmax(D0 < 0, axis=1)
+    matter_covariant = np.allclose(Dpsi_g, np.exp(1j * n * alpha[tails]) * Dpsi, atol=1e-10)
+
     U = q6_antitwin_link(theta)
     tau1 = np.array([[0, 1], [1, 0]], dtype=complex)
     exchange = np.einsum("ab,ebc,cd->ead", tau1, U, tau1)
@@ -167,6 +199,7 @@ def audit_q6_u1_antitwin(seed=20261204):
         "curvature_gauge_invariant_mod_2pi": bool(np.allclose(np.exp(1j * F0), np.exp(1j * F1), atol=1e-11)),
         "wilson_action_gauge_invariant": abs(action0 - action1) < 1e-10,
         "antitwin_exchange_is_inverse": bool(np.allclose(exchange, Uinv, atol=1e-12)),
+        "integer_charge_matter_covariance": bool(matter_covariant),
         "poisson_residual_small": poisson["residual"] < 1e-10,
         "poisson_zero_mean_gauge": abs(poisson["mean_potential"]) < 1e-12,
         "poisson_energy_nonnegative": poisson["energy"] >= -1e-12,
