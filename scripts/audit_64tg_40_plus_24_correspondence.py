@@ -39,6 +39,19 @@ def octahedron_faces(center):
     return sorted(faces)
 
 
+def signed_six_volume(tetrahedron):
+    """Signed 6-volume using the canonical lexicographic vertex order."""
+    p0, p1, p2, p3 = tetrahedron
+    u = tuple(p1[i] - p0[i] for i in range(3))
+    v = tuple(p2[i] - p0[i] for i in range(3))
+    w = tuple(p3[i] - p0[i] for i in range(3))
+    return (
+        u[0] * (v[1] * w[2] - v[2] * w[1])
+        - u[1] * (v[0] * w[2] - v[2] * w[0])
+        + u[2] * (v[0] * w[1] - v[1] * w[0])
+    )
+
+
 def audit():
     model = build_model()
     tetrahedra = [tuple(tuple(p) for p in tet) for tet in model["tetrahedra"]]
@@ -114,8 +127,19 @@ def audit():
     assert Counter(multiplicity[i] for i in added_24) == Counter({1: 24})
     assert Counter(multiplicity[i] for i in base_40) == Counter({0: 32, 3: 8})
 
-    # The source's two-20-vertex-structure and 10+6+3+1 layer assignment
-    # are not inferred merely from the 40-cell cardinality.
+    # A canonical coordinate orientation splits the 40-cell complement
+    # into 20 positive and 20 negative tetrahedra. This is a candidate
+    # correspondence to the two 20-cell IVMs, not yet a geometric proof:
+    # the 10+6+3+1 layer structure must still be reconstructed.
+    orientation = {
+        i: ("positive" if signed_six_volume(tet) > 0 else "negative")
+        for i, tet in enumerate(tetrahedra)
+    }
+    base_orientation = Counter(orientation[i] for i in base_40)
+    added_orientation = Counter(orientation[i] for i in added_24)
+    assert base_orientation == Counter({"positive": 20, "negative": 20})
+    assert added_orientation == Counter({"positive": 12, "negative": 12})
+
     return {
         "audit": "64TG_SOURCE_40_PLUS_24_AXIAL_INCIDENCE_RECONSTRUCTION",
         "coordinate_model": {
@@ -143,6 +167,23 @@ def audit():
             "base_cells_per_star": [5] * 8,
             "records": per_star,
         },
+        "candidate_two_ivm_orientation_split": {
+            "canonical_orientation": "signed determinant under lexicographic vertex ordering",
+            "base_40": {
+                "positive": base_orientation["positive"],
+                "negative": base_orientation["negative"],
+            },
+            "added_24": {
+                "positive": added_orientation["positive"],
+                "negative": added_orientation["negative"],
+            },
+            "interpretation": (
+                "The 40-cell complement has an exact 20/20 signed-orientation "
+                "split, a candidate for the two source IVMs; orientation count "
+                "alone does not establish their internal geometry."
+            ),
+            "status": "EXACT_COUNT_CANDIDATE_GEOMETRY_OPEN",
+        },
         "remaining_ivm_question": {
             "two_20_cell_ivms_identified": False,
             "10_6_3_1_layering_verified": False,
@@ -157,7 +198,7 @@ def audit():
         "epistemic_status": {
             "24_added_cells_equal_eight_times_three": "EXACT_FROM_INTEGER_INCIDENCE",
             "complementary_40_cells": "EXACT_FROM_INTEGER_INCIDENCE",
-            "two_20_cell_ivm_geometry": "NOT_RECONSTRUCTED",
+            "two_20_cell_ivm_geometry": "CANDIDATE_20_PLUS_20_ORIENTATION_SPLIT_ONLY",
             "10_6_3_1_layering": "NOT_RECONSTRUCTED",
             "historical_identity_with_gin_haramein_diagram": "NOT_ESTABLISHED",
         },
