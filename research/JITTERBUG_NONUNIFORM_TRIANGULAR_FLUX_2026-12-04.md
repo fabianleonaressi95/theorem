@@ -67,6 +67,24 @@ Their sum is exactly (Phi(x_1,I_1)-Phi(x_0,I_0)), up to floating-point evaluatio
 | Path-step convergence in physical time | Must be checked by refinement |
 | Coupled primary-source/receiver/actuator energy balance | Open |
 
+## Refinement audit result
+
+The dedicated GitHub Actions run 47374378594 completed successfully, including the seven-case refinement script. It compares flux histories over the common physical-time interval (not by stretching each path to its own normalized duration), and compares emf at common interval-midpoint times. The reference is the finest sampled case, (ds=0.04), seven-point triangle quadrature, 512 source segments; it is not an exact solution.
+
+| Case | Frames | Duration (s) | Relative flux error | Relative emf error |
+|---|---:|---:|---:|---:|
+| (ds=0.16), q7, 256 segments | 6 | 7.33649 | 2.03e-3 | 3.68e-2 |
+| (ds=0.08), q7, 256 segments | 11 | 7.35712 | 4.27e-4 | 7.22e-3 |
+| (ds=0.04), q7, 256 segments | 20 | 7.36211 | 1.07e-4 | 2.01e-4 |
+| (ds=0.08), q3, 256 segments | 11 | 7.35712 | 7.66e-4 | 2.13e-2 |
+| (ds=0.08), q7, 128 segments | 11 | 7.35712 | 5.37e-4 | 6.79e-3 |
+| (ds=0.08), q7, 512 segments | 11 | 7.35712 | 5.34e-4 | 7.33e-3 |
+| Reference (ds=0.04), q7, 512 segments | 20 | 7.36211 | 0 | 0 |
+
+All errors are (L^infty) relative errors against the reference on the common physical-time overlap. The (ds=0.08) duration differs from the reference by (6.79e-4), and (ds=0.16) by (3.48e-3). A collapse-event detector now samples corrected substeps and bisects the first threshold crossing; this prevents a coarse continuation step from jumping over the near-collision stopping surface. The unit suite includes a regression requiring the (ds=0.08) and (0.04) event locations to agree within (10^{-3}) in total pseudo-arclength.
+
+Interpretation: the flux history is stable to about (4.3e-4) relative (L^infty) error at (ds=0.08) for the stated q7/256-segment setup, while the emf history is more sensitive (about (7.2e-3)). The q3 rule and coarser source segmentation have larger errors. This is a finite refinement comparison, not a proof of asymptotic convergence or physical calibration.
+
 ## Reproduction and refinement
 
 ```bash
