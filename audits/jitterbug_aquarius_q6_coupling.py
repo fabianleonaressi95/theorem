@@ -158,6 +158,9 @@ def run_coupled_audit(ds=0.16, source_segments=128):
         "source_segments": source_segments,
         "path_step_ds": ds,
     }
+    result["times_s"] = geom["times_s"]
+    result["panel_emf_motion_V"] = geom["emf_panel_motion_V"]
+    result["panel_emf_source_V"] = geom["emf_source_time_variation_V"]
     result["model_inputs"] = {
         "edge_resistance_ohm": "1.0 + 1e-3*edge_index",
         "edge_inductance_H": "0.02*I + 0.005*w*w.T, w=C[:,0]+0.5*C[:,1]",
