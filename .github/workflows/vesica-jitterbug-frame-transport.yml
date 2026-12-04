@@ -212,6 +212,7 @@ jobs:
         run: python -m unittest discover -s tests -p "test_64tg_radial_cone_lift.py" -v
       # The geometric W(D3) representation uses a parity compensator in coordinate four.
       # The orbit-parameter action remains an explicit open check; do not assume full O-equivariance.
+      # Physical edge-orbit partition is tested separately from the quadratic-form action on w.
       - name: Audit exact W(D5) to Q6 to W(D3) Jitterbug symmetry bridge
         run: python audits/audit_wd5_q6_jitterbug_symmetry.py
       - name: Test Weyl group orders, Q6 orbits and Jitterbug equivariance
