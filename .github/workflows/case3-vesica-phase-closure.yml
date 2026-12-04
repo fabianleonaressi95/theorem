@@ -45,6 +45,7 @@ jobs:
           python scripts/audit_vesica_jitterbug_case3_phase_closure.py
           --theta-c "${{ matrix.theta_c }}"
           --theta-d "${{ matrix.theta_d }}"
+          --starts-per-parity 1
           --starts-per-parity 4
           --max-nfev 500
           --output "case3-phase-${{ matrix.label }}.json"
