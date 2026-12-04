@@ -44,8 +44,16 @@ jobs:
           --ds 0.06 --eps 1e-5 --maxiter 500 --max-frames 60
           --random-starts 3 --collapse-tol 0.03
           --output 64tg-constrained-lift-fallback-continuation.json
-      - name: Upload fallback continuation report
+      - name: Repeat fallback continuation at half pseudo-arclength step
+        run: >-
+          python audits/audit_64tg_constrained_lift_restart_continuation.py
+          --ds 0.03 --eps 1e-5 --maxiter 500 --max-frames 120
+          --random-starts 3 --collapse-tol 0.03
+          --output 64tg-constrained-lift-fallback-continuation-ds003.json
+      - name: Upload fallback continuation reports
         uses: actions/upload-artifact@v4
         with:
           name: 64tg-constrained-lift-fallback-continuation
-          path: 64tg-constrained-lift-fallback-continuation.json
+          path: |
+            64tg-constrained-lift-fallback-continuation.json
+            64tg-constrained-lift-fallback-continuation-ds003.json
