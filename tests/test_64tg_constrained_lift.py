@@ -6,7 +6,7 @@ from audits.audit_64tg_constrained_lift import audit
 class Constrained64TGLiftTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.report = audit(ds=0.08, maxiter=180, max_frames=3)
+        cls.report = audit(ds=0.02, maxiter=180, max_frames=3)
 
     def test_complete_source_geometry_is_loaded(self):
         c = self.report["counts"]
@@ -20,6 +20,13 @@ class Constrained64TGLiftTests(unittest.TestCase):
         self.assertEqual(self.report["counts"]["frames_solved"], 3)
         self.assertTrue(all(f["orientation_feasible"] for f in self.report["frames"]))
         self.assertTrue(all(f["minimum_oriented_simplex_volume_ratio"] > 0 for f in self.report["frames"]))
+
+    def test_path_termination_at_anchor_collapse_is_explicit(self):
+        sampling = self.report["path_sampling"]
+        self.assertEqual(sampling["termination_reason"], "ANCHOR_COLLAPSE_TOLERANCE")
+        self.assertLess(sampling["terminal_min_anchor_separation"], sampling["collapse_tol"])
+        self.assertGreater(sampling["generated_frames"], sampling["audited_frames"])
+        self.assertFalse(sampling["entire_generated_segment_audited"])
 
     def test_report_does_not_overclaim_global_embedding(self):
         self.assertEqual(self.report["epistemic_status"]["global_injectivity"], "NOT_TESTED")
