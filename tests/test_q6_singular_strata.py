@@ -361,3 +361,40 @@ def test_compatible_zero_and_one_cochain_trace_constraints():
     lhs = (d0g @ u) @ (m1 @ w)
     rhs = u @ (m0 @ (delta1 @ w))
     assert np.isclose(lhs, rhs, atol=1e-11)
+
+
+def test_soft_edge_penalty_converges_after_exact_vertex_quotient():
+    """Finite-dimensional penalty theorem with C0 already quotiented.
+
+    The vertex trace is imposed exactly when constructing the quotient
+    codifferential (hence K_glue). The remaining C1 trace is imposed by
+    eta*C1.T*C1 on the decoupled edge-coordinate space.
+    """
+    d0g, d1g = five_page_book_complex(glued=True)
+    p0, p1, c0, c1 = five_page_trace_maps_and_constraints()
+    m0 = p0.T @ p0
+    m1 = p1.T @ p1
+    m2 = np.eye(5)
+    delta1 = np.linalg.solve(m0, d0g.T @ m1)
+    k_glued = m1 @ d0g @ delta1 + d1g.T @ m2 @ d1g
+
+    # Minimum-norm left inverse of the local-copy injection. This defines
+    # one symmetric nonnegative extension of the quotient form off ker(C1).
+    left_inverse = np.linalg.solve(m1, p1.T)
+    ambient_stiffness = left_inverse.T @ k_glued @ left_inverse
+    assert np.allclose(ambient_stiffness, ambient_stiffness.T, atol=1e-12)
+
+    target = np.array([1, 1, 1, 1, 2, 2] + [3] * 8 + [4, 4], dtype=float)
+    for eta in (1.0e2, 1.0e3, 1.0e4):
+        penalized = ambient_stiffness + eta * (c1.T @ c1)
+        values = np.linalg.eigvalsh(penalized)
+        assert np.allclose(values[:16], target, atol=1e-10)
+        assert np.allclose(values[-4:], eta * np.array([1, 1, 1, 5]), atol=1e-9)
+        # Four constraint-normal modes diverge; C1 C1^T has eigenvalues 1,1,1,5.
+        assert np.count_nonzero(values > 10.0) == 4
+        assert np.all(values[-4:] > 0.5 * eta)
+
+    # The limiting constrained generalized problem is precisely the
+    # quotient problem: P1.T A P1 = K_glue, P1.T P1 = M1.
+    assert np.allclose(p1.T @ ambient_stiffness @ p1, k_glued, atol=1e-11)
+    assert np.array_equal(c1 @ p1, np.zeros((4, 16), dtype=np.int64))
