@@ -225,7 +225,7 @@ def _low_spectral_clusters(n=1, k=24, relative_gap=1e-7):
     scale = max(float(np.max(np.abs(values))), 1.0)
     cuts = [i for i in range(len(values)-1)
             if abs(float(values[i+1]-values[i])) >
-            relative_gap * max(abs(float(values[i])), abs(float(values[i+1])), scale*1e-8)]
+            relative_gap * max(abs(float(values[i])), abs(float(values[i+1])), scale)]
     bounds = [0] + [i+1 for i in cuts] + [len(values)]
     clusters = []
     for a, b in zip(bounds[:-1], bounds[1:]):
