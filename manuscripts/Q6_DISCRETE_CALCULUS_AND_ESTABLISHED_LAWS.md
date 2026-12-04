@@ -622,3 +622,179 @@ Invertibility of the coframe ensures that \(g\) is nondegenerate with the signat
 
 This is a pointwise algebraic theorem. It does not construct a spin connection, a spin structure, a self-adjoint Dirac operator, or a continuum limit.
 
+
+
+# Appendix C — Vesica geometry, barycentric moments, gradients and Liouville measure
+
+## C.1. Equal-circle Vesica and the exact \\(\\sqrt3\\) chord (T137)
+
+Let two circles have radius \\(R>0\\) and centres \\(O_1=(-R/2,0)\\), \\(O_2=(R/2,0)\\). Their common chord is perpendicular to the centre line and bisects it. If \\(P\\) is either intersection, the right triangle with hypotenuse \\(R\\) and horizontal leg \\(R/2\\) gives
+\\[
+\\frac{|PQ|}{2}=\\sqrt{R^2-(R/2)^2}=\\frac{\\sqrt3}{2}R,
+\\qquad |PQ|=\\sqrt3R.
+\\]
+Each boundary arc subtends angle \\(2\\pi/3\\), hence the perimeter is \\(4\\pi R/3\\). Each circular segment is a sector minus an equilateral triangle:
+\\[
+A_{\\rm seg}=\\frac12R^2\\frac{2\\pi}{3}-\\frac{\\sqrt3}{4}R^2.
+\\]
+Adding the two segments yields
+\\[
+|\\mathcal V|=R^2\\left(\\frac{2\\pi}{3}-\\frac{\\sqrt3}{2}\\right),
+\\quad
+\\frac{|\\mathcal V|}{|PQ|^2}=\\frac{2\\pi}{9}-\\frac{\\sqrt3}{6},
+\\quad
+\\frac{P(\\mathcal V)}{|PQ|}=\\frac{4\\pi}{3\\sqrt3}.
+\\]
+For a regular hexagon of side \\(R\\), the short diagonal subtending (120^\\circ) is \\(2R\\sin60^\\circ=\\sqrt3R\\), proving the shared chord length. This proves a metric correspondence only; it does not identify the Vesica domain with the hexagon or prove a Dirichlet-to-Neumann spectral identity.
+
+## C.2. Two-circle positive-gradient / negative-barycentre duality (T098)
+
+Let \\(C_1,C_2\\in\\mathbb R^2\\), \\(r=|C_2-C_1|>0\\), \\(u=(C_2-C_1)/r\\), and let \\(u^\\perp\\) be the positive quarter-turn. Put
+\\[
+M=\\frac{C_1+C_2}{2},\\qquad
+P_\\pm=M\\pm\\frac{\\sqrt3r}{2}u^\\perp.
+\\]
+Then
+\\[
+|P_\\pm-C_1|^2=|P_\\pm-C_2|^2
+=\\frac{r^2}{4}+\\frac{3r^2}{4}=r^2.
+\\]
+Thus the two equal-radius circles intersect at \\(P_\\pm\\), and \\(\\Delta_\\pm=\\operatorname{conv}(C_1,C_2,P_\\pm)\\) are equilateral with opposite orientations and area \\(\\sqrt3r^2/4\\).
+
+The reflection across the line of centres is
+\\[
+\\mathcal R(x)=M+Q(x-M),\\qquad Q=2uu^T-I.
+\\]
+Since \\(Qu=u\\), \\(Qu^\\perp=-u^\\perp\\), it exchanges \\(P_+\\) and \\(P_-\\). The triangle centroid formula gives
+\\[
+B_\\pm=\\frac{C_1+C_2+P_\\pm}{3}
+=M\\pm\\frac{r}{2\\sqrt3}u^\\perp,
+\\]
+so \\(B_+-B_-=ru^\\perp/\\sqrt3\\) and \\((B_++B_-)/2=M\\).
+
+For \\(f\\in C^1(\\overline{\\Delta_+})\\), define the cell-average gradient
+\\[
+\\mathcal G_+[f]=|\\Delta_+|^{-1}\\int_{\\Delta_+}\\nabla f\\,dA.
+\\]
+The planar divergence theorem, applied to each component, yields
+\\[
+\\mathcal G_+[f]=|\\Delta_+|^{-1}\\int_{\\partial\\Delta_+}f n_+\\,ds.
+\\]
+For \\(f_-=f\\circ\\mathcal R^{-1}\\), the chain rule gives
+\\(
+abla f_-(x)=Q\\nabla f(\\mathcal R^{-1}x)\\); changing variables by the isometry \\(\\mathcal R\\) therefore gives \\(\\mathcal G_-[f_-]=Q\\mathcal G_+[f]\\). The sign of the oriented area is not inserted into the positive area average. This proves the geometric duality. It does not identify the gradient with a physical gauge or fluid field without a separate constitutive map.
+
+## C.3. Dirichlet barycentres, covariance and quadrature remainder (T068–T070)
+
+Let a nondegenerate planar triangle have vertices \\(v_0,v_1,v_2\\), area \\(A_F\\), diameter \\(h_F\\), and barycentric coordinates \\(\\lambda_i\\). For positive parameters \\(a_i\\), set \\(S=\\sum_i a_i\\) and normalize the density \\(\\prod_i\\lambda_i^{a_i-1}\\) on the triangle. The Dirichlet moment formula is
+\\[
+\\mathbb E\\prod_i\\lambda_i^{m_i}
+=\\frac{\\Gamma(S)}{\\Gamma(S+\\sum_i m_i)}
+\\prod_i\\frac{\\Gamma(a_i+m_i)}{\\Gamma(a_i)}.
+\\]
+Taking first and second moments gives
+\\[
+\\mathbb E\\lambda_i=\\frac{a_i}{S},\\qquad
+C_{ij}=\\operatorname{Cov}(\\lambda_i,\\lambda_j)
+=\\frac{a_i(S\\delta_{ij}-a_j)}{S^2(S+1)}.
+\\]
+Writing \\(V\\) for the matrix with vertex rows, the physical barycentre and covariance are
+\\[
+c_{F,a}=V^T\\frac aS,\\qquad
+\\Sigma_{F,a}=V^TCV.
+\\]
+Positive semidefiniteness follows because (C) is a covariance matrix; rank is at most two because the triangle lies in an affine plane. For \\(a=(1,1,1)\\), this reduces to the uniform centroid and
+\\[
+\\Sigma_F=\\frac1{12}\\sum_{i=0}^2(v_i-c_F)(v_i-c_F)^T.
+\\]
+
+For \\(g\\in C^3(U)\\) on a neighbourhood of the triangle, Taylor's theorem at (c_{F,a}) gives
+\\[
+g(x)=g(c)+Dg(c)[x-c]+\\frac12D^2g(c)[x-c,x-c]+r_3(x),
+\\quad |r_3(x)|\\le\\frac{h_F^3}{6}\\sup_F\\|D^3g\\|_{op}.
+\\]
+The linear term integrates to zero by the definition of the barycentre; the quadratic term integrates to \\(D^2g(c):\\Sigma_{F,a}/2\\). Hence
+\\[
+\\int_Fg\\,d\\mu_{F,a}
+=g(c_{F,a})+\\frac12D^2g(c_{F,a}):\\Sigma_{F,a}+R_{F,a},
+\\quad |R_{F,a}|\\le\\frac{h_F^3}{6}\\sup_F\\|D^3g\\|_{op}.
+\\]
+Quadratic polynomials are integrated exactly. This is a local cell theorem; it does not prove a global mesh limit or a Bernoulli expansion.
+
+The shared barycentric tensor may be applied separately to a right/gauge scalar density and a left/fluid scalar density. Their Hessians and covariant derivatives remain distinct; the common covariance is geometry, not an identification of the sectors. In particular, a gauge gradient is a section of (T^*F\\otimes E_R), whereas a fluid Bernoulli gradient is an ordinary tangent covector. Any contraction with a tangent anisotropy must respect both the internal gauge action and the tangent-frame action.
+
+## C.4. Discrete Q6 gradient and resistance identities (T130)
+
+For projected vertex positions (x_v\\in\\mathbb R^2), scalar samples (f_v), and positive edge weights, define at a vertex
+\\[
+G_v=\\sum_{w\\sim v}\\omega_{vw}(x_w-x_v)(x_w-x_v)^T,
+\\quad
+b_v=\\sum_{w\\sim v}\\omega_{vw}(x_w-x_v)(f_w-f_v).
+\\]
+If (G_v) is positive definite, the least-squares gradient is (G_v^{-1}b_v). For affine (f(x)=a^Tx+c), each difference satisfies (f_w-f_v=a^T(x_w-x_v)), so (b_v=G_va) and the reconstructed gradient equals (a) exactly.
+
+For quadrature points with weights (w_i>0), the weighted barycentre is (x_c=\\sum_iw_ix_i/\\sum_iw_i). The moment about (c) obeys
+\\[
+M_c=\\sum_iw_i(x_i-x_c)\\times t_i
+=M_o-(x_c-o)\\times F_h,
+\\]
+by expanding (x_i-x_c=(x_i-o)-(x_c-o)) and using (F_h=\\sum_iw_it_i).
+
+If local velocities are (J_i\\dot q) and each drag tensor (D_i) is symmetric positive definite, then
+\\[
+R_h=\\sum_iw_iJ_i^TD_iJ_i=R_h^T,qquad
+\\dot q^TR_h\\dot q
+=\\sum_iw_i(J_i\\dot q)^TD_i(J_i\\dot q)\\ge0.
+\\]
+If the body block (R_{bb}) is positive definite, completing the square (equivalently, minimizing the quadratic dissipation over body velocity) gives the Schur complement (R_{ss}-R_{sb}R_{bb}^{-1}R_{bs}), which is positive semidefinite. These are identities for the declared local-drag model, not a proof of nonlocal Stokes resistance or hydrodynamic calibration.
+
+## C.5. Liouville preservation and the distinct origins of one-half (T001, T010–T011)
+
+On a symplectic manifold \\((M,\\omega)\\), let (X_H) satisfy \\(\\iota_{X_H}\\omega=-dH\\). Since (d\\omega=0\\), Cartan's formula yields
+\\[
+\\mathcal L_{X_H}\\omega
+=d(\\iota_{X_H}\\omega)+\\iota_{X_H}d\\omega
+=-d^2H=0.
+\\]
+For its local flow \\(\\Phi_t\\), \\(d(\\Phi_t^*\\omega)/dt=\\Phi_t^*(\\mathcal L_{X_H}\\omega)=0\\), hence \\(\\Phi_t^*\\omega=\\omega\\) and
+\\[
+\\boxed{\\Phi_t^*(\\omega^n/n!)=\\omega^n/n!.}
+\\]
+The same proof applies to para-Kähler data only after the neutral metric, integrable para-complex structure, compatible closed nondegenerate two-form, and Hamiltonian vector field have been established. A bare involution (J^2=I) is insufficient.
+
+The numerical coefficient (1/2) has several independent sources: (i) (P_\\pm=(I\\pm J)/2) for an involution; (ii) the antisymmetric tensor convention (F=F_{\\mu\\nu}dx^\\mu\\wedge dx^\\nu/2); (iii) the quadratic Hamiltonian normalization; and (iv) the oscillator zero-point term. The Liouville volume instead uses (1/n!), equal to (1/120) for five canonical pairs. These constants must not be conflated. The five-pair Liouville law conserves (d^5q,d^5p); the D5 Bergman density (N(z)^{-5}) follows from a separate metric determinant and requires an explicit Jacobian before the measures can be identified. T010 and T011 are duplicate formulations of the same conditional theorem, not independent evidence.
+
+# Appendix D — Maxwell fourth-moment obstruction and finite supersymmetric/Sakharov boundary
+
+## D.1. No direct fourth-moment (RFF) term (S007)
+
+Let (R_{ijkl}) be fully symmetric and (F_{ij}=-F_{ji}). Put (S=R_{ijkl}F_{ij}F_{kl}). Interchanging dummy indices (i,j) and using symmetry of (R) gives
+\\[
+S=R_{jikl}F_{ji}F_{kl}=-R_{ijkl}F_{ij}F_{kl}=-S.
+\\]
+Thus (S=0). This is an exact algebraic no-go, not a numerical cancellation. The fully symmetric fourth-moment residual cannot directly serve as a nonzero Riemann-type constitutive tensor in this contraction.
+
+A valid intermediate candidate uses an independently specified symmetric trace-free tensor (Q), with (A(Q)_{ij}=R_{ijkl}Q_{kl}). Pair-trace-freeness of (R) implies \\(A(Q)_{ii}=0\\), and symmetry gives (A(Q)_{ij}=A(Q)_{ji}). Thus (A(Q)\\in\\operatorname{Sym}_0(3)). A constitutive ansatz (Z_E=z_EI+g_EA(Q)), (Z_B=z_BI+g_BA(Q)) is positive definite if \\(|g_E|\\|A(Q)\\|_2<z_E\\) and \\(|g_B|\\|A(Q)\\|_2<z_B\\). This is a candidate response model, not a derived Q6/Wilson prediction.
+
+The full (A_5) and (O_h) groups cannot be identified: a nontrivial homomorphism from simple (A_5) to (O_h) would be injective, but (60) does not divide (48). After restriction to a common (A_4), the stated five-dimensional representations decompose as (1'\\oplus1''\\oplus3) on both sides. This establishes existence of an intertwiner only after the subgroup embeddings and representation actions are fixed; it does not make the intertwiner canonical or connection-preserving.
+
+## D.2. Cubical supersymmetry and the exact finite supertrace (T102)
+
+For the full six-cube, the number of (k)-cells is (N_k=\\binom6k2^{6-k}), namely ((64,192,240,160,60,12,1)). With the standard cubical boundary matrices (B_k), \\(B_{k-1}B_k=0\\). On \\(\\mathcal H=\\oplus_{k=0}^6C_k\\), set (d=\\oplus_kB_k^T), (Q=d+d^\\dagger), and (H=Q^2). Then (Q^2=H), \\([H,Q]=0\\), and \\({(-1)^F,Q}=0\\), where \\((-1)^F|_{C_k}=(-1)^k\\).
+
+The nonzero spectrum of (H) is paired between even and odd degree: if (H\psi=\lambda\psi), \\(\lambda>0\\), then (Q\psi/\sqrt\lambda\\) is a nonzero eigenvector of the same (H)-eigenvalue and opposite parity. Therefore all positive-eigenvalue contributions cancel in
+\\[
+\\operatorname{Str}(e^{-tH})=\\sum_{k=0}^6(-1)^k\\operatorname{Tr}_{C_k}(e^{-t\\Delta_k}).
+\\]
+The remaining zero modes are harmonic cochains, whose alternating dimension is the Euler characteristic. Since the cube is contractible, its Betti numbers are \\(1,0,0,0,0,0,0\\), and
+\\[
+\\boxed{\\operatorname{Str}(e^{-tH})=\\chi([0,1]^6)=1.}
+\\]
+At degree zero, the Q6 graph Laplacian has eigenvalues (2m) with multiplicities \\(\\binom6m\\), so its ordinary heat trace is \\(K_0(t)=(1+e^{-2t})^6\\). This is not the graded supertrace.
+
+## D.3. Sakharov boundary: what the finite proof does not give
+
+For a continuum Laplace-type operator on a specified smooth four-dimensional background, a short-proper-time heat-kernel expansion has local coefficients; the coefficient involving scalar curvature can contribute to an Einstein–Hilbert term after a regulator and field content are specified. The finite cube supertrace above supplies neither a four-dimensional metric operator nor its continuum heat-kernel coefficients. In particular, it does not determine (a_2), a Newton constant, a cosmological constant, torsion couplings, or a physical supersymmetric multiplet.
+
+The three objects must remain distinct: the Q6 graph/covariant operator and its heat trace; the 188-dimensional RGS geometric operator (K_0), which has negative eigenvalues and does not commute with the proposed 64/124 grading; and the algebraic candidate (H=Q^2) with its separately defined grading. Anti-Twin sheet exchange is not fermion parity. A physical induced-Cartan action requires the actual coframe and independent connection, field/ghost content, gauge fixing, throat/interface boundary conditions, regulator, and Seeley–DeWitt calculation. These are open workstreams, not consequences of the finite index.
+
