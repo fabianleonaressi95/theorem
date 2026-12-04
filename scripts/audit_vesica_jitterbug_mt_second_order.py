@@ -103,8 +103,8 @@ def audit_sample(lam):
     U,s,Vh=np.linalg.svd(J,full_matrices=True); rank=int(np.sum(s>max(1e-9,s[0]*1e-9)))
     Y=U[:,rank:]; Q,_=np.linalg.qr(rigid_modes(poses,ids))
     N=Vh[rank:,:].T; P=N-Q@(Q.T@N)
-    _,ps,_=np.linalg.svd(P,full_matrices=False)
-    mode=P[:,0]/np.linalg.norm(P[:,0]); alignment=abs(float(v@mode))
+    projected_modes,ps,_=np.linalg.svd(P,full_matrices=False)
+    mode=projected_modes[:,0]; alignment=abs(float(v@mode))
     hess={}
     for h in (2e-3,1e-3,5e-4):
         H=(residual(retract(poses,ids,v,h),att)-2*F0+residual(retract(poses,ids,v,-h),att))/h**2
