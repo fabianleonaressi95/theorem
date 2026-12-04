@@ -60,6 +60,7 @@ def replica_exchange_ti(
     seed: int = 20261204,
     ladder_power: float = 1.0,
     trajectory_length: float = 1.0,
+    beta_grid: np.ndarray | None = None,
 ):
     """Run independent replica ladders and estimate TI on their beta grid.
 
@@ -84,8 +85,23 @@ def replica_exchange_ti(
     ):
         raise ValueError("invalid edge map, beta range, replica/chain counts, or HMC parameters")
 
-    ladder_coordinate = np.linspace(0.0, 1.0, replicas)
-    betas = beta_max * np.power(ladder_coordinate, ladder_power)
+    if beta_grid is None:
+        ladder_coordinate = np.linspace(0.0, 1.0, replicas)
+        betas = beta_max * np.power(ladder_coordinate, ladder_power)
+        ladder_type = "power"
+    else:
+        betas = np.asarray(beta_grid, dtype=float)
+        if (
+            betas.shape != (replicas,)
+            or not np.isfinite(betas).all()
+            or not np.isclose(betas[0], 0.0, rtol=0.0, atol=1e-12)
+            or not np.isclose(betas[-1], beta_max, rtol=0.0, atol=1e-12)
+            or np.any(np.diff(betas) <= 0.0)
+        ):
+            raise ValueError("beta_grid must be finite, strictly increasing, length=replicas, and span [0, beta_max]")
+        betas = betas.copy()
+        betas[0], betas[-1] = 0.0, beta_max
+        ladder_type = "explicit"
     effective_leapfrog_steps = max(int(leapfrog_steps), int(math.ceil(trajectory_length / step_size)))
     _, gram, chol, gram_inverse = torus_geometry(t)
     kept = sweeps - burnin
@@ -231,6 +247,7 @@ def replica_exchange_ti(
             "step_size": step_size,
             "trajectory_length_effective": step_size * effective_leapfrog_steps,
             "seed": seed, "ladder_power": ladder_power,
+            "ladder_type": ladder_type, "beta_grid": [float(x) for x in betas],
         },
         "scope": {
             "exact": [
