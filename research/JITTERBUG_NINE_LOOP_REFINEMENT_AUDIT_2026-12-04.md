@@ -16,3 +16,6 @@ python audits/jitterbug_nine_loop_refinement.py --core-radius-m 0.005 --output j
 \`\`\`
 
 **Epistemic status:** numerical sensitivity audit. No asymptotic convergence theorem, calibrated winding model, physical actuator solution or experimental validation is claimed.
+
+
+The companion workflow is deliberately isolated from the primary nine-loop circuit workflow so failures and numerical claims remain separately attributable.
