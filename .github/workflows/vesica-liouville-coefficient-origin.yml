@@ -25,4 +25,4 @@ jobs:
       - name: Run exact audit
         run: python scripts/audit_vesica_liouville_coefficient_origin.py
       - name: Run regression tests
-        run: python -m unittest discover -s tests -p "test_vesica_liouville_coefficient_origin.py" -v
+        run: python -c "import sys, unittest; sys.path.insert(0, 'tests'); import test_vesica_liouville_coefficient_origin as tests; unittest.main(module=tests, verbosity=2)"
