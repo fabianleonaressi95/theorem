@@ -1,22 +1,18 @@
-"""Test whether the localized Q6 FEEC exact-energy excess is symmetry-forced.
+"""Audit symmetry and subspace leakage for the Q6 FEEC excess diagnostic.
 
-The signed coordinate-permutation/reflection generators of the six-cube
-act on oriented edge cochains. We restrict this action to the six-dimensional
-coarse low eigenspace, test equivariance of the pulled-back excess Gramian,
-and compute the commutant dimension of the restricted representation.
-
-A two-dimensional commutant, together with the two invariant three-dimensional
-coarse eigenspaces, certifies that these are inequivalent irreducible real
-representations (up to the usual real-Schur qualification), forcing every
-equivariant symmetric excess operator to be scalar on each triplet.
+Signed coordinate-permutation/reflection generators act on oriented edge
+cochains. Their compressions to the six-dimensional coarse low eigenspace are
+not assumed to form a representation: the audit measures metric invariance,
+leakage outside the six-space, compressed orthogonality, and excess
+equivariance separately. A compressed commutant is only an algebraic
+diagnostic unless the representation hypotheses are verified.
 """
 from __future__ import annotations
 
 import numpy as np
 from scipy.sparse import csr_matrix
-from scipy.sparse.linalg import splu
 
-from scripts.audit_q6_feec_eigenspace_transport import _hodge1_eigensystem, _m_orthonormalize
+from scripts.audit_q6_feec_eigenspace_transport import _hodge1_eigensystem
 from scripts.audit_q6_feec_commuting_prolongation import build_commuting_prolongations
 from scripts.audit_q6_feec_mass_isometry import assemble_l2_masses
 from scripts.audit_q6_feec_pullback_hodge_energy import _hodge_parts
@@ -75,9 +71,6 @@ def _commutant_dimension(representations, tol=1e-8):
 
 def excess_symmetry_audit(n_values=(2, 3, 4), coarse_k=6, cluster_size=3):
     coarse, M1c, coarse_values, X, _ = _hodge1_eigensystem(1, coarse_k)
-    # eigsh returns generalized eigenvectors normalized in M1, but explicitly
-    # re-orthonormalize to make the coordinate representation auditable.
-    X = _m_orthonormalize(X, M1c)
     Mc = assemble_l2_masses(coarse)
     delta_c, _, _ = _hodge_parts(coarse, Mc)
 
@@ -119,7 +112,8 @@ def excess_symmetry_audit(n_values=(2, 3, 4), coarse_k=6, cluster_size=3):
         })
     compressed_commutant_dim, commutant_singular = _commutant_dimension(restricted)
     representation_invariant = all(
-        item["full_subspace_leakage_relative"] < 1e-10
+        item["mass_invariance_defect_relative"] < 1e-10
+        and item["full_subspace_leakage_relative"] < 1e-10
         and item["compressed_action_orthogonality_defect"] < 1e-10
         for item in generator_rows
     )
