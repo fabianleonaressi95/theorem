@@ -36,6 +36,7 @@ The audit enumerates all 1920 W(D5) elements, all 24 geometric octahedral elemen
 - the cuboctahedron is exactly the Q3 edge-midpoint set;
 - the 63-vertex FCC set and its 240-edge graph are invariant under O;
 - the two Gray edge-orbit quadratic constraints are preserved as an unordered pair by O.
+- the partition of the 24 cuboctahedral edges into the two Gray T-orbits is preserved as an unordered pair by O.
 
 The canonical root-system matrix realization of W(D3), embedded naively on the first three coordinates, does **not** preserve the Gray constraint pair. The parity-compensated geometric O subgroup is compatible with the cuboctahedral set and the FCC graph, but a further check shows that its naive linear action on the orbit representative (w\in\mathbb R^3) does **not** preserve the two quadratic forms as an unordered pair. Thus one must still derive the induced action/cocycle on the orbit parameter; the current Gray continuation is certified under T, not under all 24 elements of O. This distinction prevents us from overstating full W(D3)-equivariance.
 

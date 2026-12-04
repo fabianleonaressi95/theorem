@@ -62,3 +62,13 @@ python -m unittest tests.test_64tg_gray_harmonic_lift -v
 \`\`\`
 
 **Epistemic ledger:** exact 12-anchor reference congruence; explicit graph-harmonic extension rule; numerical local-orientation audit; global self-intersection and physical elasticity remain open.
+
+## 7. Second extension candidate: radial cone
+
+A second explicit extension is audited in `audits/audit_64tg_radial_cone_lift.py`. Triangulate the cuboctahedron boundary into its eight triangular faces plus two triangles on each of its six square faces. For an interior point (x), let (p=s(x)x) be its radial projection to that boundary, interpolate the moving boundary point (f_t(p)) barycentrically on the containing boundary triangle, and set
+\[
+F_t^{\rm rad}(x)=s(x)^{-1}f_t(p).
+\]
+The eight cube-corner vertices outside the cuboctahedron are pinned. At the reference frame this map is exactly the identity. This is a cone extension, not a graph-harmonic displacement.
+
+The radial candidate was subsequently executed successfully in CI run 47344456794. It also loses local orientation, earlier than the graph-harmonic candidate: first degeneration/orientation reversal at frame 11/26 (about 44% pseudo-arclength), with minimum oriented simplex-volume ratio \\(-0.17243048\\). Its reference identity error is \\(1.24\\times10^{-16}\\), boundary interpolation residual below \\(5.6\\times10^{-17}\\), and FCC edge stretch ranges from 0.36274 to 1.72809. Thus the radial-cone rule is another explicit full-vertex map, but it is **not** a full-path immersion.

@@ -26,6 +26,7 @@ class WeylQ6JitterbugBridgeTests(unittest.TestCase):
         r=self.r
         self.assertTrue(r["64TG_FCC_vertex_set_geometric_O3_invariant"])
         self.assertTrue(r["64TG_FCC_240_edge_graph_geometric_O3_invariant"])
+        self.assertTrue(r["Gray_edge_orbit_partition_geometric_O3_invariant"])
         # The naive linear action on the orbit representative w is not yet the induced action/cocycle.
         self.assertFalse(r["Gray_two_edge_orbit_constraint_pair_geometric_O3_invariant"])
 if __name__=="__main__": unittest.main()

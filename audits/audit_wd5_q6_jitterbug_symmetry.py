@@ -104,6 +104,27 @@ def audit():
             if tuple(sorted((aa,bb))) not in edge_set: fcc_edge_invariant=False; break
 
     A,Qs=orbit_data(V0,Tgray)
+    # Test the actual edge-orbit partition in physical cuboctahedron coordinates.
+    # This is distinct from naively applying M^T Q M to the orbit representative w.
+    D=np.linalg.norm(V0[:,None,:]-V0[None,:,:],axis=-1)
+    edges=[(i,j) for i in range(12) for j in range(i+1,12) if abs(D[i,j]-1)<1e-9]
+    def vertex_perm(M):
+        return tuple(int(np.argmin(np.linalg.norm(V0-(M@V0[i]),axis=1))) for i in range(12))
+    T_perms=[vertex_perm(M) for M in Tgray]
+    O_perms=[vertex_perm(M) for M in O3]
+    seen=set(); edge_orbits=[]
+    for i,j in edges:
+        e=tuple(sorted((i,j)))
+        if e in seen: continue
+        orb={tuple(sorted((p[i],p[j]))) for p in T_perms}
+        seen |= orb; edge_orbits.append(orb)
+    edge_partition_O3_invariant=True
+    for p in O_perms:
+        for orb in edge_orbits:
+            image={tuple(sorted((p[i],p[j]))) for i,j in orb}
+            if not any(image==other for other in edge_orbits):
+                edge_partition_O3_invariant=False; break
+        if not edge_partition_O3_invariant: break
     qform_pair_O3_invariant=True
     for M in O3:
         for Q in Qs:
@@ -137,6 +158,7 @@ def audit():
       "Q6_to_Q3_projection_geometric_O3_equivariant":projection_equivariant,
       "64TG_FCC_vertex_set_geometric_O3_invariant":fcc_vertex_invariant,
       "64TG_FCC_240_edge_graph_geometric_O3_invariant":fcc_edge_invariant,
+      "Gray_edge_orbit_partition_geometric_O3_invariant":edge_partition_O3_invariant,
       "Gray_two_edge_orbit_constraint_pair_geometric_O3_invariant":qform_pair_O3_invariant,
       "canonical_root_WD3_matrix_embedding_preserves_Gray_pair":qform_pair_root_WD3_invariant,
       "wyler_interpretation":"1920 is exactly |W(D5)|; this group-order identity does not derive Wyler's domain measure or 1/alpha."
@@ -150,6 +172,7 @@ def main():
       "Gray_T_is_subgroup_of_geometric_O3","cuboctahedron_is_edge_midpoint_set_of_Q3",
       "Q6_to_Q3_projection_geometric_O3_equivariant","64TG_FCC_vertex_set_geometric_O3_invariant",
       "64TG_FCC_240_edge_graph_geometric_O3_invariant")
+      "64TG_FCC_240_edge_graph_geometric_O3_invariant","Gray_edge_orbit_partition_geometric_O3_invariant")
     failed=[k for k in checks if not r[k]]
     if failed: raise SystemExit("geometric Weyl/Jitterbug bridge failed: "+", ".join(failed))
 if __name__=="__main__": main()
