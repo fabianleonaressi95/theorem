@@ -83,6 +83,26 @@ def symbolic_rank15_block_norm_equations(chirality):
         }
 
     generator = nullspace.to_list()[0]
+
+    # DomainMatrix returns a rational-function kernel vector.  A coordinate
+    # that is identically 1 identifies a free column; deleting that column
+    # gives a concrete 15x15 minor defining the open chart on which this
+    # normalized generator is valid.
+    free_columns = [
+        j for j, value in enumerate(generator)
+        if sp.cancel(field.to_sympy(value) - 1) == 0
+    ]
+    if not free_columns:
+        raise ArithmeticError("could not identify the normalized free column")
+    free_column = free_columns[0]
+    minor_columns = [j for j in range(16) if j != free_column]
+    chart_minor = sp.factor(matrix[:, minor_columns].det())
+    chart_numerator, chart_denominator = sp.fraction(sp.cancel(chart_minor))
+    chart_numerator = sp.factor(chart_numerator)
+    chart_denominator = sp.factor(chart_denominator)
+    if chart_numerator == 0:
+        raise ArithmeticError("selected rank-15 chart minor vanished identically")
+
     norms = [
         generator[2 * p] ** 2 + generator[2 * p + 1] ** 2
         for p in range(8)
@@ -111,6 +131,24 @@ def symbolic_rank15_block_norm_equations(chirality):
         "chirality": "".join("+" if x > 0 else "-" for x in chirality),
         "kernel_generator": [sp.sstr(field.to_sympy(x)) for x in generator],
         "block_norms": [sp.sstr(field.to_sympy(x)) for x in norms],
+        "rank15_chart": {
+            "free_column_zero_based": free_column,
+            "minor_columns_zero_based": minor_columns,
+            "minor_determinant": sp.sstr(sp.cancel(chart_minor)),
+            "minor_numerator": sp.sstr(chart_numerator),
+            "minor_denominator": sp.sstr(chart_denominator),
+            "validity_condition": "minor_numerator(s_C,s_D) != 0",
+            "geometric_parameter_domain": "s_C > 0 and s_D > 0",
+            "interpretation": (
+                "This is one rank-15 chart only. Its complement is not "
+                "automatically a rank-drop locus; another maximal minor "
+                "may be nonzero there."
+            ),
+        },
+        "block_norm_equations_validity": (
+            "The seven cleared equations characterize equal nonzero block "
+            "norms only on the displayed rank-15 chart."
+        ),
         "equations": equations,
         "status": "EXACT_SYMBOLIC_RANK15_CHART",
         "epistemic_limit": (
