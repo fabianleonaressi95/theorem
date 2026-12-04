@@ -181,7 +181,7 @@ def main():
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     report = audit_archived_refinements(args.rgs_bundle, args.a13_bundle, args.n)
-    Path(args.output).write_text(json.dumps(report, indent=2, allow_nan=False)+"\\n",
+    Path(args.output).write_text(json.dumps(report, indent=2, allow_nan=False)+"\n",
                                  encoding="utf-8")
     print(json.dumps(report, indent=2, allow_nan=False))
 
