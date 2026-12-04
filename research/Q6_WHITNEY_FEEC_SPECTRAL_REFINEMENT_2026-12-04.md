@@ -142,3 +142,24 @@ is co-closed, D0^T M1 x=0, and satisfies
 The implementation uses a mass-symmetrized matrix-free Hodge-2 operator, with symmetric representative M2^(1/2) D1 M1^(-1) D1^T M2^(1/2), prolongs an explicit 111-dimensional harmonic-cycle basis from the base Q6 complex and deflates it in a constrained LOBPCG solve, and checks the Hodge-2 residual, lifted Hodge-1 residual, and co-closed condition. Five positive modes are audited at each of n=1,2,4,8.
 
 **Scope:** this tests five low coexact modes, not the complete coexact spectrum. Together with the exact branch it supplies evidence for both non-harmonic Hodge-1 sectors at all four tested refinement levels. It does not construct an explicit orthonormal basis of all 111 harmonic 2-forms as part of the final Hodge-1 basis, nor compute the complete coexact spectrum or assemble one complete Hodge-1 eigensystem. Singular-edge operator domain, spectral/Mosco convergence, and continuum/4D Maxwell limit remain open.
+### Coexact Hodge-1 low modes
+
+The five lowest positive coexact eigenvalues obtained through Hodge-2 are:
+
+| Refinement n | Five lowest positive coexact eigenvalues |
+|---:|---|
+| 1 | 1.8461538462 (multiplicity 5) |
+| 2 | 1.6613340158 (multiplicity 5) |
+| 4 | 1.6224943693 (multiplicity 3), 2.6579232996 (multiplicity 2) |
+| 8 | 1.6133086284 (multiplicity 3), 2.6324556351 (multiplicity 2) |
+
+The maximum relative Hodge-2 residuals at n=1,2,4,8 are 6.38e-12, 5.00e-13,
+2.10e-10, and 1.54e-8. The corresponding lifted Hodge-1 coexact residuals
+are 3.49e-12, 6.33e-13, 3.61e-10, and 6.21e-8. Co-closedness residuals
+remain below 4.0e-16 at all four levels. The code enforces thresholds 1e-6
+for both eigen-equation residuals and 1e-8 for co-closedness.
+
+The first coexact cluster changes from fivefold at n=1,2 to threefold at
+n=4,8; the next two computed modes form a separate pair at the latter
+levels. This is recorded rather than forced into a persistent fivefold
+degeneracy.
