@@ -291,3 +291,41 @@ def q6_d5_rank124_coordinate_projection_tail_bound(
             "geometric bound for the remaining shell series",
         ],
     }
+
+
+
+def q6_d5_rank124_full_fiber_sum_upper_bound(beta_time: float, dimension: int = 124) -> dict:
+    """A closed-form upper bound for the complete positive Wilson fibre sum.
+
+    Under an injective integer coordinate projection n -> y in Z^d, keep only
+    the d projected Bessel factors and bound all remaining factors by one.
+    Since sum_{k in Z} I_|k|(beta)/I_0(beta) = exp(beta)/I_0(beta),
+    the full fibre sum is at most (exp(beta)/I_0(beta))^d.
+    """
+    from scipy.special import ive
+
+    beta = float(beta_time)
+    if not math.isfinite(beta) or beta <= 0 or dimension < 1:
+        raise ValueError("beta_time and dimension must be positive")
+    scaled_i0 = float(ive(0, beta))
+    if not math.isfinite(scaled_i0) or not (0.0 < scaled_i0 <= 1.0):
+        raise ArithmeticError("scaled I0 is not finite and positive")
+    log_upper = -dimension * math.log(scaled_i0)
+    return {
+        "bound_method": "injective_coordinate_projection_and_exact_Bessel_generating_function",
+        "beta_time": beta,
+        "projection_rank": dimension,
+        "lower_bound": 1.0,
+        "log_upper_bound": log_upper,
+        "upper_bound": math.exp(log_upper) if log_upper < 709.0 else None,
+        "scaled_I0": scaled_i0,
+        "exact_identity": "sum_{k in Z} I_|k|(beta)/I_0(beta) = exp(beta)/I_0(beta) = 1/ive(0,beta)",
+        "proof_components": [
+            "exact rank-124 coordinate projection is injective",
+            "each omitted non-pivot Bessel ratio I_|n|(beta)/I_0(beta) is at most one",
+            "sum over projected integer coordinates factorizes",
+            "Bessel generating function sums each coordinate exactly",
+            "vacuum term gives the lower bound one",
+        ],
+        "arithmetic_status": "closed-form analytic enclosure; numerical evaluation of log uses float64",
+    }
