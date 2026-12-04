@@ -89,3 +89,6 @@ The first 28-temperature refinement (1,200 retained sweeps, three ladders, indep
 - minimum local-update acceptance: 96.1%.
 
 Its estimate differs from the 18-temperature run (-140.905) by about 0.437, larger than the combined reported between-ladder standard errors. Therefore beta-grid/Monte-Carlo stability is **not yet demonstrated**. The 28-temperature run is being lengthened to separate quadrature sensitivity from residual sampling error; neither estimate is being promoted as the final Wilson weight.
+
+
+An additional same-sample quadrature comparison can be made from the 28-temperature run itself: selecting the 18 nodes of the previous schedule from the 28-node observable table gives a coarse-grid trapezoid of -141.233, versus -141.342 on all 28 nodes. The same-run refinement shift is -0.109, within the reported between-ladder standard error 0.127. This is a more controlled quadrature check than comparing independent runs, but it remains an empirical estimate and does not address all MCMC bias.
