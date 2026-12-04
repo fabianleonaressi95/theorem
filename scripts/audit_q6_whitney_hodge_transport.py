@@ -182,8 +182,8 @@ def audit_n1_to_n2() -> dict:
     iso1 = P1.T @ M1f @ P1 - M1c
     iso2 = P2.T @ fine.mass2 @ P2 - coarse.mass2
 
-    delta_c = splu(M0c.tocsc()).solve(np.asarray(d0c.T @ M1c))
-    delta_f = splu(M0f.tocsc()).solve(np.asarray(d0f.T @ M1f))
+    delta_c = splu(M0c.tocsc()).solve((d0c.T @ M1c).toarray())
+    delta_f = splu(M0f.tocsc()).solve((d0f.T @ M1f).toarray())
     R = delta_f @ P1.toarray() - P0.toarray() @ delta_c
     orthogonality = P0.T @ (M0f @ R)
     projected_codifferential = (
