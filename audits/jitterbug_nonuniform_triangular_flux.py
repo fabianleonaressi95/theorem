@@ -66,6 +66,82 @@ def triangle_quadrature(vertices, order=7):
     return bary @ p, area*weights, avec
 
 
+def deterministic_jitterbug_path(V0, A, Qs, ds=0.01, max_steps=20000,
+                              collapse_tol=0.03):
+    """Constrained continuation with canonical tangent and collapse event search.
+
+    The raw SVD null vector has arbitrary sign. In addition, checking the
+    collapse threshold only at accepted endpoints can let a coarse step jump
+    over a near-collision. We therefore canonicalize the initial tangent and
+    monitor 16 corrected substeps inside each arclength step, bisecting the
+    first threshold crossing.
+    """
+    def F(w):
+        return np.array([w @ Qs[0] @ w - 1, w @ Qs[1] @ w - 1])
+
+    def Jf(w):
+        return np.array([2*w @ Qs[0], 2*w @ Qs[1]])
+
+    def correct(w_start, tangent, step, alpha):
+        w = w_start + (alpha*step)*tangent
+        for _ in range(60):
+            matrix = np.vstack([Jf(w), tangent])
+            dw = np.linalg.lstsq(
+                matrix, np.concatenate([-F(w), [0.0]]), rcond=None)[0]
+            w = w + dw
+            if np.linalg.norm(dw) < 1e-13:
+                break
+        return w
+
+    def minimum_pair_distance(w):
+        positions = np.asarray([M @ w for M in A])
+        distances = np.linalg.norm(
+            positions[:, None, :] - positions[None, :, :], axis=-1)
+        np.fill_diagonal(distances, np.inf)
+        return float(distances.min())
+
+    w = np.asarray(V0[0], dtype=float).copy()
+    _, _, vt = np.linalg.svd(Jf(w))
+    tangent = vt[-1]
+    nz = np.flatnonzero(np.abs(tangent) > 1e-12)
+    if len(nz) and tangent[nz[0]] < 0:
+        tangent = -tangent
+    path = [w.copy()]
+    for _ in range(max_steps):
+        previous_alpha = 0.0
+        event_bracket = None
+        candidate = None
+        for alpha in np.linspace(1.0/16.0, 1.0, 16):
+            probe = correct(w, tangent, float(ds), float(alpha))
+            if minimum_pair_distance(probe) < collapse_tol:
+                event_bracket = (previous_alpha, float(alpha))
+                break
+            previous_alpha = float(alpha)
+            candidate = probe
+        if event_bracket is not None:
+            low, high = event_bracket
+            for _ in range(40):
+                mid = 0.5*(low+high)
+                probe = correct(w, tangent, float(ds), mid)
+                if minimum_pair_distance(probe) < collapse_tol:
+                    high = mid
+                else:
+                    low = mid
+            w = correct(w, tangent, float(ds), low)
+            path.append(w.copy())
+            break
+        if candidate is None:
+            break
+        w = candidate
+        path.append(w.copy())
+        _, _, vtn = np.linalg.svd(Jf(w))
+        next_tangent = vtn[-1]
+        if next_tangent @ tangent < 0:
+            next_tangent = -next_tangent
+        tangent = next_tangent
+    return np.asarray(path)
+
+
 def source_current(times, dc_current_A, ac_amplitude_A=0.0,
                    frequency_hz=0.0, phase_rad=0.0):
     t = np.asarray(times, dtype=float)
@@ -112,7 +188,7 @@ def build_nonuniform_panel_flux_run(
     V0 = cuboctahedron()
     T = tetrahedral_group()
     A, Qs = orbit_data(V0, T)
-    path = jitterbug_path(V0, A, Qs, ds=ds)
+    path = deterministic_jitterbug_path(V0, A, Qs, ds=ds)
     Wcfg = configs(path, A)*float(edge_length_m)
     tris = rigid_triangles(V0)
     labels = list(tris.keys())
