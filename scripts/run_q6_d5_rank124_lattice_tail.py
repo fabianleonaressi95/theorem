@@ -16,7 +16,12 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("reports/q6_d5_rank124_lattice_tail.json"))
     args = parser.parse_args()
     lattice = build_q6_d5_rank124_reduced_edge_lattice()
-    rank124 = q6_d5_rank124_lattice_tail_bound(args.beta_time, args.edge_l1_cutoff, lattice)
+    cutoffs = sorted(set([0, 1, 2, 10, 100, args.edge_l1_cutoff]))
+    tail_bounds = {
+        str(cutoff): q6_d5_rank124_lattice_tail_bound(args.beta_time, cutoff, lattice)
+        for cutoff in cutoffs
+    }
+    rank124 = tail_bounds[str(args.edge_l1_cutoff)]
     ambient = q6_d5_certified_fiber_tail_bound(args.beta_time, args.edge_l1_cutoff)
     report = {
         "audit": "Q6_D5_RANK124_LATTICE_VOLUME_TAIL",
@@ -31,6 +36,7 @@ def main():
             "row_norm_square_max": max(lattice["row_norm_squares"]),
         },
         "rank124_lattice_tail": rank124,
+        "rank124_tail_sensitivity": tail_bounds,
         "ambient_Z192_tail_comparison": {
             "log_upper_bound": ambient["log_upper_bound"],
             "bound_method": ambient["bound_method"],
