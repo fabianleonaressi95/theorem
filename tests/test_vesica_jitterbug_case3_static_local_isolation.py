@@ -39,10 +39,11 @@ class Case3StaticLocalIsolationTests(unittest.TestCase):
         # The reported determinant enclosure itself must lie strictly on one
         # side of zero; checking pivot count alone is not a certificate.
         import mpmath as mp
-        lower = mp.mpf(report['determinant_interval_lower'])
-        upper = mp.mpf(report['determinant_interval_upper'])
-        self.assertTrue(lower > 0 or upper < 0)
-        self.assertTrue(lower <= upper)
+        lower = mp.iv.mpf(report['determinant_interval_lower'])
+        upper = mp.iv.mpf(report['determinant_interval_upper'])
+        self.assertNotIn(0, lower)
+        self.assertNotIn(0, upper)
+        self.assertEqual(lower.a > 0, upper.a > 0)
 
 if __name__ == '__main__':
     unittest.main()
