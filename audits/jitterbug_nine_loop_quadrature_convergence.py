@@ -16,6 +16,8 @@ DEFAULT_LEVELS = (
     (64, 3), (96, 3), (128, 3),
     (64, 4), (64, 6),
     (96, 4), (128, 6),
+    (192, 6), (256, 6),
+    (128, 8), (128, 10),
 )
 
 def run_quadrature_audit(levels=DEFAULT_LEVELS, *, ds=0.24,
@@ -45,6 +47,15 @@ def run_quadrature_audit(levels=DEFAULT_LEVELS, *, ds=0.24,
 
     reference = matrices[-1]
     reference_norm = float(np.linalg.norm(reference.ravel()))
+    block_slices = {
+        "source_self": (slice(None), slice(0, 1), slice(0, 1)),
+        "source_receiver": (slice(None), slice(0, 1), slice(1, None)),
+        "receiver_receiver": (slice(None), slice(1, None), slice(1, None)),
+    }
+    reference_block_norms = {
+        name: float(np.linalg.norm(reference[sl].ravel()))
+        for name, sl in block_slices.items()
+    }
     records = []
     for (ns, nt), report, matrix_seq in zip(levels, reports, matrices):
         if matrix_seq.shape != reference.shape:
@@ -52,7 +63,15 @@ def run_quadrature_audit(levels=DEFAULT_LEVELS, *, ds=0.24,
         delta = matrix_seq - reference
         relative_frobenius = float(np.linalg.norm(delta.ravel()) /
                                    max(reference_norm, 1e-30))
+        block_errors = {
+            "relative_" + name + "_frobenius_error_vs_finest": float(
+                np.linalg.norm(delta[sl].ravel()) /
+                max(reference_block_norms[name], 1e-30)
+            )
+            for name, sl in block_slices.items()
+        }
         records.append({
+            **block_errors,
             "source_segments": ns,
             "triangle_edge_subdivisions": nt,
             "frames": int(matrix_seq.shape[0]),
@@ -82,7 +101,7 @@ def run_quadrature_audit(levels=DEFAULT_LEVELS, *, ds=0.24,
             "receiver_pitch_m": float(receiver_pitch_m),
             "core_radius_m": float(core_radius_m),
             "geometry_drive_resistances_and_path": "held fixed across levels",
-            "comparison": "relative Frobenius norm of the complete frame-by-frame 9x9 inductance matrix sequence against the finest tested level",
+            "comparison": "relative Frobenius norm of the complete frame-by-frame 9x9 inductance matrix sequence and its source-self, source-receiver and receiver-receiver blocks against the finest tested level",
             "limitations": (
                 "20 source turns and 5 receiver turns per panel; fixed regularization; "
                 "midpoint polygonal Neumann quadrature; finite conductor cross-section, "
