@@ -75,7 +75,7 @@ def audit(ds=0.06, eps=1e-5, maxiter=250, max_frames=None):
     cfun, cjac = _constraint_factory(X, interior, simplices, base_dets, eps)
     z = np.zeros((len(interior), 3))
     frames = []
-    solver_all = True
+    solver_success_all = True
     first_failure = None
     for k, joints in enumerate(W):
         uA = np.zeros((len(anchors), 3))
@@ -97,6 +97,8 @@ def audit(ds=0.06, eps=1e-5, maxiter=250, max_frames=None):
         result = minimize(objective, z.ravel(), jac=objective_jac,
             constraints=constraints, method="SLSQP",
             options={"maxiter":int(maxiter), "ftol":1e-10, "disp":False})
+        if not result.success:
+            solver_success_all = False
         candidate = result.x.reshape(len(interior), 3)
         vals = cfun(result.x, fixed)
         min_ratio = float(np.min(vals) + eps)
@@ -133,7 +135,7 @@ def audit(ds=0.06, eps=1e-5, maxiter=250, max_frames=None):
       "counts":{"vertices":n,"anchors":len(anchors),"interior":len(interior),"fcc_edges":len(edge_ids),
         "orientation_test_simplices":len(simplices),"path_frames_requested":len(W),"frames_solved":len(frames)},
       "orientation_margin_eps":eps,"first_infeasible_frame":first_failure,
-      "all_solver_calls_success":solver_all,"frames":frames,
+      "all_solver_calls_success":solver_success_all,"all_returned_iterates_feasible":all(f["orientation_feasible"] for f in frames),"frames":frames,
       "epistemic_status":{
         "anchor_motion":"EXACT_GRAY_JITTERBUG_PATH",
         "interior_map":"NONLINEAR_CONSTRAINED_GRAPH_DIRICHLET_MINIMIZER_CANDIDATE",
