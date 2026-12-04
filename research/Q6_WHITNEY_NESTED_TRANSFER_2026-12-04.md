@@ -92,7 +92,7 @@ This is the key structural finding:
 
 So the exceptional \(1\to2\) property is a **near-global algebraic cancellation associated with the midpoint refinement**, not a simple cell-by-cell flux conservation law. The exact rank certificate proves that the cancellation exists at \(n=2\); the radius study localizes where it fails to be local. A symbolic derivation of the midpoint/global cancellation remains open.
 
-## 3. Correct \(2\to3\) comparison: common-refinement L2 transfer
+## 4. Correct \(2\to3\) comparison: common-refinement L2 transfer
 
 Uniform \(n=2\) and \(n=3\) subdivisions of the same unit square are not nested: their interior coordinate sets \(\{1/2\}\) and \(\{1/3,2/3\}\) are disjoint. Thus there is no canonical nested Whitney inclusion \(V_2\hookrightarrow V_3\).
 
