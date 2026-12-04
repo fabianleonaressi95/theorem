@@ -52,7 +52,7 @@ def test_ti_runs_and_reports_independent_chain_diagnostics():
 def test_replica_exchange_ti_respects_exact_lower_bound_on_toy_torus():
     result = replica_exchange_thermodynamic_integration(
         np.array([[1], [1]], dtype=int), 0.5,
-        replicas=9, chains=4, samples=1600, burnin=400,
+        replicas=9, beta_ladder=[0.0, 0.03, 0.07, 0.12, 0.2, 0.3, 0.4, 0.45, 0.5], chains=4, samples=1600, burnin=400,
         step_size=0.12, leapfrog_steps=6, seed=1907,
     )
     assert result["method"] == "parallel_tempered_periodic_hmc_with_exact_beta0_heatbath"
