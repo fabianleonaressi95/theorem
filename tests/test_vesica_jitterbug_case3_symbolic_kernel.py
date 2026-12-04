@@ -17,6 +17,12 @@ def test_symbolic_kernel_returns_seven_exact_block_norm_equations():
     assert result["kernel_dimension"] == 1
     assert len(result["equations"]) == 7
     assert all("cleared_numerator" in equation for equation in result["equations"])
+    chart = result["rank15_chart"]
+    assert len(chart["minor_columns_zero_based"]) == 15
+    assert chart["free_column_zero_based"] not in chart["minor_columns_zero_based"]
+    assert chart["minor_numerator"] != "0"
+    assert chart["validity_condition"].endswith(" != 0")
+    assert "another maximal minor" in chart["interpretation"]
 
 
 def test_symbolic_matrix_specializes_to_independent_exact_builder():
