@@ -36,9 +36,17 @@ def _frame(normal):
     """Deterministic right-handed orthonormal frame of normal perpendicular."""
     n = np.asarray(normal, dtype=float)
     n = n / np.linalg.norm(n)
-    ref = np.eye(3)[int(np.argmin(np.abs(n)))]
+    # A fixed generic reference keeps the frame smooth as theta_C/theta_D
+    # vary. Choosing the least-aligned coordinate axis would introduce gauge
+    # jumps when the minimizing coordinate changes, corrupting parameter
+    # finite-difference Jacobian columns.
+    ref = np.array([1.0, 2.0, 3.0], dtype=float)
+    ref /= np.linalg.norm(ref)
     a = ref - n * float(ref @ n)
-    a /= np.linalg.norm(a)
+    norm_a = float(np.linalg.norm(a))
+    if norm_a < 1e-8:
+        raise ValueError("fixed frame reference became parallel to a panel normal")
+    a /= norm_a
     b = np.cross(n, a)
     return a, b
 
