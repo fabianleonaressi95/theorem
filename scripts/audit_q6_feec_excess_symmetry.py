@@ -84,6 +84,17 @@ def excess_symmetry_audit(n_values=(2, 3, 4), coarse_k=6, cluster_size=3):
     for name, S in generators:
         D = np.asarray(X.T @ (M1c @ (S @ X)), dtype=float)
         restricted.append(D)
+        residual = S @ X - X @ D
+        residual_mass = float(np.trace(residual.T @ (M1c @ residual)))
+        transformed_mass = float(np.trace((S @ X).T @ (M1c @ (S @ X))))
+        full_leakage = np.sqrt(max(residual_mass, 0.0)) / max(np.sqrt(max(transformed_mass, 0.0)), 1e-30)
+        triplet_leakage = []
+        for start in range(0, coarse_k, cluster_size):
+            stop = min(start + cluster_size, coarse_k)
+            residual_block = S @ X[:, start:stop] - X @ D[:, start:stop]
+            block_mass = float(np.trace(residual_block.T @ (M1c @ residual_block)))
+            source_mass = float(np.trace((S @ X[:, start:stop]).T @ (M1c @ (S @ X[:, start:stop]))))
+            triplet_leakage.append(float(np.sqrt(max(block_mass, 0.0)) / max(np.sqrt(max(source_mass, 0.0)), 1e-30)))
         generator_rows.append({
             "generator": name,
             "edge_action_orthogonality_defect": float(
@@ -96,12 +107,19 @@ def excess_symmetry_audit(n_values=(2, 3, 4), coarse_k=6, cluster_size=3):
             "compressed_action_orthogonality_defect": float(
                 np.linalg.norm(D.T @ D - np.eye(coarse_k))
             ),
-            "cluster_leakage": float(
+            "full_subspace_leakage_relative": float(full_leakage),
+            "triplet_subspace_leakage_relative": triplet_leakage,
+            "cluster_mixing_inside_compressed_space": float(
                 np.linalg.norm(D[:cluster_size, cluster_size:])
                 + np.linalg.norm(D[cluster_size:, :cluster_size])
             ),
         })
-    commutant_dim, commutant_singular = _commutant_dimension(restricted)
+    compressed_commutant_dim, commutant_singular = _commutant_dimension(restricted)
+    representation_invariant = all(
+        item["full_subspace_leakage_relative"] < 1e-10
+        and item["compressed_action_orthogonality_defect"] < 1e-10
+        for item in generator_rows
+    )
 
     rows = []
     for n in n_values:
@@ -150,16 +168,21 @@ def excess_symmetry_audit(n_values=(2, 3, 4), coarse_k=6, cluster_size=3):
     return {
         "group": "hyperoctahedral automorphism group B6=(Z2)^6 semidirect S6",
         "generators": "five adjacent coordinate swaps and six coordinate reflections",
-        "restricted_representation_commutant_dimension": commutant_dim,
+        "coarse_subspace_invariant_under_all_generators": representation_invariant,
+        "restricted_representation_commutant_dimension": (compressed_commutant_dim if representation_invariant else None),
+        "compressed_matrices_commutant_dimension_not_a_representation_claim": compressed_commutant_dim,
         "commutant_singular_values": commutant_singular,
         "coarse_eigenvalues": [float(x) for x in coarse_values],
         "generator_checks": generator_rows,
         "rows": rows,
         "interpretation": (
-            "Symmetry-forced triplet scalarity is supported only if the assembled "
-            "M1 metric is invariant, the six-dimensional coarse space (and "
-            "each triplet) is invariant, and the excess is equivariant under "
-            "every generator."
+            "A Schur-lemma interpretation is permitted only if the assembled "
+            "M1 metric is invariant, the full six-dimensional coarse space "
+            "is invariant under every generator (including leakage outside "
+            "the six-space), the compressed actions are orthogonal, and the "
+            "excess is equivariant. Otherwise the compressed commutant is "
+            "reported only as an algebraic diagnostic, not as a group "
+            "representation commutant."
         ),
         "status": "finite-dimensional symmetry diagnostic; invariance conditions are measured rather than assumed; no continuum convergence claim",
     }
