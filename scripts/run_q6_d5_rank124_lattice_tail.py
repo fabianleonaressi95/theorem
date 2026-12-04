@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Generate the actual rank-124 lattice-volume tail report."""
+from __future__ import annotations
+import argparse, json
+from pathlib import Path
+from src.rgs_q6_d5_rank124_lattice_tail import build_q6_d5_rank124_reduced_edge_lattice, q6_d5_rank124_lattice_tail_bound
+from src.rgs_q6_d5_saturated_kernel_bounds import q6_d5_certified_fiber_tail_bound
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--beta-time", type=float, default=2.0)
+    parser.add_argument("--edge-l1-cutoff", type=int, default=500)
+    parser.add_argument("--output", type=Path, default=Path("reports/q6_d5_rank124_lattice_tail.json"))
+    args = parser.parse_args()
+    lattice = build_q6_d5_rank124_reduced_edge_lattice()
+    rank124 = q6_d5_rank124_lattice_tail_bound(args.beta_time, args.edge_l1_cutoff, lattice)
+    ambient = q6_d5_certified_fiber_tail_bound(args.beta_time, args.edge_l1_cutoff)
+    report = {
+        "audit": "Q6_D5_RANK124_LATTICE_VOLUME_TAIL",
+        "all_exact_lattice_checks_passed": all(lattice["checks"].values()),
+        "lattice": {
+            "rank": 124, "ambient_dimension": 192,
+            "gram_determinant_exact": str(lattice["gram_determinant"]),
+            "fundamental_parallelotope_radius_upper": f'{lattice["radius_twice"]}/2',
+            "covolume_lower_bound": str(lattice["covolume_lower"]),
+            "checks": lattice["checks"],
+            "row_norm_square_min": min(lattice["row_norm_squares"]),
+            "row_norm_square_max": max(lattice["row_norm_squares"]),
+        },
+        "rank124_lattice_tail": rank124,
+        "ambient_Z192_tail_comparison": {
+            "log_upper_bound": ambient["log_upper_bound"],
+            "bound_method": ambient["bound_method"],
+        },
+        "interpretation": "Rigorous analytic majorant; logarithm evaluated in float64, not directed-rounding interval arithmetic. It bounds omitted mass only; a complete fibre value still requires an explicitly enumerated finite partial sum and a two-sided enclosure."
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + chr(10))
+    print(json.dumps(report, indent=2, sort_keys=True))
+
+if __name__ == "__main__":
+    main()
