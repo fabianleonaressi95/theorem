@@ -241,11 +241,17 @@ def replica_exchange_thermodynamic_integration(
     for sweep in range(total):
         for c in range(chains):
             for j, beta in enumerate(betas):
-                positions[c][j], accepted, _ = _hmc_transition(
-                    positions[c][j], float(beta), t, chol, gram_inverse,
-                    rngs[c][j], step_size, leapfrog_steps,
-                )
-                hmc_accept[c, j] += int(accepted)
+                if j == 0:
+                    # At beta=0 the target is exactly Haar-uniform: refresh
+                    # the hot replica directly instead of diffusing by HMC.
+                    positions[c][j] = rngs[c][j].uniform(-math.pi, math.pi, t.shape[1])
+                    hmc_accept[c, j] += 1
+                else:
+                    positions[c][j], accepted, _ = _hmc_transition(
+                        positions[c][j], float(beta), t, chol, gram_inverse,
+                        rngs[c][j], step_size, leapfrog_steps,
+                    )
+                    hmc_accept[c, j] += int(accepted)
             parity = sweep % 2
             for j in range(parity, replicas - 1, 2):
                 left_action = action(positions[c][j])
@@ -276,7 +282,7 @@ def replica_exchange_thermodynamic_integration(
     swap_rates = swap_accept / np.maximum(1, swap_total)
     return {
         "audit": "Q6_D5_REPLICA_EXCHANGE_TI_PILOT_V1",
-        "method": "parallel_tempered_periodic_hmc",
+        "method": "parallel_tempered_periodic_hmc_with_exact_beta0_heatbath",
         "chains": int(chains),
         "replicas_per_chain": int(replicas),
         "beta_grid": [
@@ -284,7 +290,7 @@ def replica_exchange_thermodynamic_integration(
                 "beta": float(betas[j]),
                 "observable_mean": float(beta_means[j]),
                 "minimum_chain_ess": float(beta_ess[j]),
-                "hmc_acceptance_rates": [float(x) for x in hmc_rates[:, j]],
+                "local_update_acceptance_rates": [float(x) for x in hmc_rates[:, j]],\n                "beta_zero_heatbath_refresh_rate": 1.0 if j == 0 else None,
             }
             for j in range(replicas)
         ],
