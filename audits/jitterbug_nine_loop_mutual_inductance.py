@@ -276,7 +276,8 @@ def build_nine_loop_run(
     source_resistance_ohm=2.0, receiver_resistance_ohm=8.0,
     source_voltage_peak_V=12.0, source_frequency_hz=5.0,
     source_turn_pitch_m=1e-4, receiver_turn_pitch_m=1e-4,
-    include_inductance_matrices=False, accurate_self_quadrature=False,\n    accurate_near_mutual_quadrature=False,
+    include_inductance_matrices=False, accurate_self_quadrature=False,
+    accurate_near_mutual_quadrature=False,
 ):
     """Solve one driven primary coupled to eight moving receiver winding packs."""
     scalars = [
@@ -328,6 +329,7 @@ def build_nine_loop_run(
         L = build_inductance_matrix(
             loops, [1] * (nreceiver + 1), core_radius_m,
             accurate_self_quadrature=accurate_self_quadrature,
+            accurate_near_mutual_quadrature=accurate_near_mutual_quadrature,
         )
         Lseq[k] = L
         reciprocity_residual = max(
