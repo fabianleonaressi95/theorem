@@ -4,7 +4,9 @@ on:
   pull_request:
     paths:
       - "audits/aquarius_ohm_kirchhoff.py"
+      - "audits/aquarius_q6_ac_impedance.py"
       - "audits/aquarius_q6_em_bridge.py"
+      - "research/AQUARIUS_Q6_AC_IMPEDANCE_MUTUAL_INDUCTANCE_2026-12-04.md"
       - "tests/test_aquarius_ohm_kirchhoff.py"
       - ".github/workflows/aquarius-ohm-kirchhoff.yml"
   push:
