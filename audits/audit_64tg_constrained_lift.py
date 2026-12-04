@@ -166,7 +166,8 @@ def audit(ds=0.06, eps=1e-5, maxiter=250, max_frames=None, collapse_tol=0.03):
         if not feasible:
             break
 
-    all_feasible = (len(frames) == len(W) == path_frames_generated\n                    and all(f["orientation_feasible"] for f in frames))
+    all_feasible = (len(frames) == len(W) == path_frames_generated
+                    and all(f["orientation_feasible"] for f in frames))
     return {
         "status": (
             "ORIENTATION_PRESERVING_CONSTRAINED_LIFT_ON_SAMPLED_PATH"
