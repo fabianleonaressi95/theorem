@@ -26,7 +26,8 @@ class Constrained64TGLiftTests(unittest.TestCase):
         self.assertEqual(sampling["termination_reason"], "ANCHOR_COLLAPSE_TOLERANCE")
         self.assertLess(sampling["terminal_min_anchor_separation"], sampling["collapse_tol"])
         self.assertGreater(sampling["generated_frames"], sampling["audited_frames"])
-        self.assertFalse(sampling["entire_generated_segment_audited"])\n        self.assertFalse(self.report["status"] == "ORIENTATION_PRESERVING_CONSTRAINED_LIFT_ON_SAMPLED_PATH")
+        self.assertFalse(sampling["entire_generated_segment_audited"])
+        self.assertFalse(self.report["status"] == "ORIENTATION_PRESERVING_CONSTRAINED_LIFT_ON_SAMPLED_PATH")
 
     def test_report_does_not_overclaim_global_embedding(self):
         self.assertEqual(self.report["epistemic_status"]["global_injectivity"], "NOT_TESTED")
