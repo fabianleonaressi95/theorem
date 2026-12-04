@@ -217,7 +217,7 @@ jobs:
         run: python -m unittest discover -s tests -p "test_64tg_radial_cone_lift.py" -v
       # Nonlinear orientation-constrained candidate; infeasibility is recorded as a research result, not hidden.
       - name: Solve orientation-constrained 64-TG lift along Gray path
-        run: python audits/audit_64tg_constrained_lift.py --ds 0.06 --maxiter 250 --output 64tg-constrained-lift-report.json || test $? -eq 2
+        run: python audits/audit_64tg_constrained_lift.py --ds 0.02 --maxiter 250 --output 64tg-constrained-lift-report.json || test $? -eq 2
       - name: Upload constrained 64-TG lift report
         uses: actions/upload-artifact@v4
         with:
