@@ -88,6 +88,18 @@ def audit_hodge_scaling(report):
 
 
 
+
+def _sym(A):
+    A = np.asarray(A, dtype=float)
+    return 0.5 * (A + A.T)
+
+
+def _invsqrt_spd(G, floor=1e-12):
+    values, vectors = np.linalg.eigh(_sym(G))
+    if values.min() <= floor:
+        raise ValueError(f"non-positive metric Gram: {values.min()}")
+    return (vectors / np.sqrt(values)[None, :]) @ vectors.T
+
 def whitened_hodge_blocks(Y6, M0, M1, M2, d0, d1, prolongation_scale=1.0):
     """Assemble A/B Hodge blocks and whiten them after a global Y rescaling.
 
