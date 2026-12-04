@@ -859,3 +859,83 @@ T^a=de^a+\omega^a{}_b\wedge e^b,\qquad
 R^{ab}=d\omega^{ab}+\omega^a{}_c\wedge\omega^{cb}.
 \]
 The displayed contact-term variation does not replace the independent-connection variation, does not prove a Q6 discrete action principle, and does not close the PSU–Anti-Twin throat equations. Those remain separate proof obligations.
+
+
+# Appendix F — Exact refinement, gauge covariance and curved Whitney defects
+
+## F.1. Dyadic subdivision is a chain map (T055)
+
+Let \(K\) be the cubical 2-skeleton of \([0,1]^6\), with 64 vertices, 192 edges and 240 square faces. Its midpoint subdivision \(K'\) has vertices in \(\{0,1,2\}^6\) with at most two midpoint coordinates, edges with at most one midpoint among the five fixed coordinates, and all four children of each parent square. Direct counting gives
+\[
+|K'_0|=\sum_{j=0}^2\binom6j2^{6-j}=496,\quad
+|K'_1|=6\cdot2(2^5+5\cdot2^4)=1344,\quad
+|K'_2|=\binom62\,2^4\,2^2=960.
+\]
+Define \(S_0\) by retaining each parent vertex, \(S_1\) by replacing each parent edge with its two oriented half-edges, and \(S_2\) by replacing each parent square with its four consistently oriented child squares. The boundary of the two half-edges is the terminal fine vertex minus the initial fine vertex, so \(B'_1S_1=S_0B_1\). In the boundary of the four child squares, each internal edge occurs twice with opposite orientations and cancels; the remaining eight half-edges are precisely the subdivision of the parent boundary. Hence \(B'_2S_2=S_1B_2\). These identities hold on each basis cell and therefore on all chains. They are exact integer chain-map identities for this midpoint subdivision; they do not identify this refinement with the separate Kathara/Krist-All construction.
+
+## F.2. Exact gauge invariance and first variations of the Whitney gauge–fluid energy (T090)
+
+Let \(B_1B_2=0\), let \(\theta\) be a nodal phase, \(a\) an edge connection, and \(q\) the charge. The covariant edge cochain is
+\[
+v=B_1^T\theta-qa,\qquad c=B_2^Ta-f_{\rm ext}.
+\]
+Under a nodal gauge parameter \(\chi\), set
+\[
+\theta'=\theta+q\chi,\qquad a'=a+B_1^T\chi.
+\]
+Then
+\[
+v'=B_1^T\theta+qB_1^T\chi-q(a+B_1^T\chi)=v,
+\]
+and
+\[
+c'=B_2^Ta+B_2^TB_1^T\chi-f_{\rm ext}=c,
+\]
+because \(B_2^TB_1^T=(B_1B_2)^T=0\). Thus any energy depending on \((\theta,a)\) only through \(v,c\), and gauge-invariant density terms, is exactly invariant.
+
+For the quadratic phase/connection part
+\[
+E_{\theta,a}=\frac12v^TM_\rho v+
+\frac1{2g^2}c^T A_f^{-1}c,
+\]
+where \(M_\rho\) is symmetric positive definite and \(A_f\) is the positive diagonal face-area matrix, variation gives
+\[
+\delta_\theta E=(B_1^T\delta\theta)^TM_\rho v
+=\delta\theta^TB_1M_\rho v,
+\]
+and
+\[
+\delta_a E=(-q\delta a)^TM_\rho v+
+\frac1{g^2}(B_2^T\delta a)^TA_f^{-1}c.
+\]
+Therefore
+\[
+\nabla_\theta E=B_1M_\rho v,\qquad
+\nabla_a E=-qM_\rho v+\frac1{g^2}B_2A_f^{-1}c.
+\]
+These are exact finite-dimensional derivatives of the declared quadratic dependence. They do not prove a mesh limit, nonlinear fluid dynamics, or a calibrated seam constitutive law.
+
+## F.3. Curvature is the covariant-complex defect (T157–T158)
+
+On an oriented triangle \((i,j,k)\), let unitary edge transports satisfy \(U_{ji}=U_{ij}^{-1}\), and define
+\[
+(D_0^Au)_{ij}=u_j-U_{ij}u_i,\qquad
+(D_1^Ac)_{ijk}=U_{ji}c_{ij}+U_{ki}c_{jk}+c_{ki}.
+\]
+Substituting the edge differences and cancelling the base-vertex terms gives
+\[
+(D_1^AD_0^Au)_{ijk}
+=(U_{ji}-U_{ki}U_{jk})u_j
+=(1-H_{ijk})U_{ji}u_j,
+\quad H_{ijk}=U_{ij}U_{jk}U_{ki}.
+\]
+The final equality is the same ordered holonomy convention as the source definition. Thus \(D_1^AD_0^A\) vanishes in the flat-holonomy case \(H_{ijk}=1\), but is generally nonzero in a curved connection. A covariant derivative sequence with nonzero curvature is not a cochain complex; imposing \(D_1^AD_0^A=0\) would erase the curvature being modelled.
+
+T158 supplies an interior pullback connection and path-transported Whitney masses. Its reported order-8/order-12 mass quadrature agreement is numerical, not an exact integration theorem. T159 refines the fixed parent normal map on factors \(m=1,2,3,4\); the lowest generalized Hodge-0 eigenvalue triplet changes from approximately \(2.28897\) to \(2.37156\). This is observed stabilization on four meshes, not a spectral-convergence proof.
+
+T160 evaluates the local covariant Whitney commutator with the derivative of the interior path transports included. Its centred-difference estimate is stable across three step sizes, but remains a numerical diagnostic. T162 reports surface-RMS values
+\[
+0.375602027,\quad0.192179908,\quad0.128823249,\quad0.096858272
+\]
+for \(m=1,2,3,4\), respectively; the products \(mC_m\) are approximately constant and the observed orders are close to one. This supports an \(O(m^{-1})\) empirical scaling for the specified diagnostic and fixed parent normal map. It is not a uniform analytic bound, a commuting-projection theorem, Mosco convergence, or a curved-FEEC spectral limit. In particular, the defect must not be hidden by importing the flat FEEC commuting theorem.
+
