@@ -16,8 +16,15 @@ from __future__ import annotations
 
 from collections import Counter
 from itertools import product
+from pathlib import Path
+import sys
 
-from scripts.audit_64tg_fcc_coordinates import build_model
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "scripts"
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+
+from audit_64tg_fcc_coordinates import build_model
 
 
 def _octahedron_faces(center):
