@@ -73,7 +73,7 @@ def audit():
     for octa in axial_octahedra:
         faces = set(octahedron_faces(tuple(octa["center_n"])))
         for i, tet in enumerate(tetrahedra):
-            if any(face.issubset(tet) for face in faces):
+            if any(set(face).issubset(tet) for face in faces):
                 axial_membership[i].append(tuple(octa["center_n"]))
 
     multiplicity = {
@@ -90,7 +90,7 @@ def audit():
         faces = set(octahedron_faces(center))
         indices = [
             i for i, tet in enumerate(tetrahedra)
-            if any(face.issubset(tet) for face in faces)
+            if any(set(face).issubset(tet) for face in faces)
         ]
         assert len(indices) == 8
         corner_star_members[center] = indices
