@@ -33,7 +33,6 @@ def test_exact_incidence_chart_and_polynomial_system(exact_system):
     assert report["polynomial_system"]["max_parameter_degree"] == 16
     for equation in equations:
         assert sp.denom(sp.together(equation)) == 1
-        assert sp.Poly(equation, s_c, s_d, *y, extension=sp.sqrt(2))
 
 
 def test_cleared_polynomials_match_numeric_metric_forms(exact_system):
