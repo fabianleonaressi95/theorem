@@ -320,16 +320,18 @@ def common_refinement_2_to_3_report() -> dict:
 
 
 def exact_flux_intertwining_certificate(n_fine: int) -> dict:
-    """Exact rational certificate for A = T B (or an exact witness of failure).
+    """Exact rational rank certificate for A = T B (or proof of failure).
 
     The local Whitney mass M1 has entries in (1/6)Z and the nested edge
     injection at level n has entries in (1/n^2)Z. Thus multiplying M1 by 6
     and P1 by n^2 gives integer matrices without changing the row spaces.
-    For the connected coarse Q6 graph, the first 63 rows of B have rank 63;
-    use them as a basis and solve for the unique coefficients on a selected
-    63-column invertible minor. SymPy performs all subsequent arithmetic over Q.
+    The identity row(A) subset row(B) is equivalent to
+    rank_Q([B; A]) = rank_Q(B). SymPy's DomainMatrix computes these ranks
+    exactly over Q; no floating-point tolerance enters this certificate.
     """
     import sympy as sp
+    from sympy.polys.matrices import DomainMatrix
+    from sympy.polys.domains import QQ, ZZ
 
     if n_fine not in (2, 3):
         raise ValueError("exact certificate is currently specified for n_fine=2 or 3")
@@ -346,36 +348,17 @@ def exact_flux_intertwining_certificate(n_fine: int) -> dict:
 
     M1c6 = integer_scaled(coarse.mass1, 6)
     M1f6 = integer_scaled(fine.mass1, 6)
-    P1n = integer_scaled(P1, n_fine * n_fine)
+    P1n2 = integer_scaled(P1, n_fine * n_fine)
     B_np = (coarse.d0.T.astype(np.int64) @ M1c6).toarray().astype(np.int64)
-    A_np = (fine.d0.T.astype(np.int64) @ M1f6 @ P1n).toarray().astype(np.int64)
-    B = sp.Matrix(B_np.tolist())
-    A = sp.Matrix(A_np.tolist())
-    basis = B[:63, :]
-    basis_rank = int(basis.rank())
-    if basis_rank != 63:
-        raise AssertionError(f"expected 63 independent coarse flux rows, got {basis_rank}")
-    pivot_columns = list(basis.rref()[1])
-    if len(pivot_columns) != 63:
-        raise AssertionError("failed to find a full-rank 63-column coarse flux minor")
-    minor = basis[:, pivot_columns]
-    if minor.det() == 0:
-        raise AssertionError("selected coarse flux minor is singular")
-    coefficients = A[:, pivot_columns] * minor.inv()
-    residual = coefficients * basis - A
-    witness = None
-    nonzero_count = 0
-    for i in range(residual.rows):
-        for j in range(residual.cols):
-            value = residual[i, j]
-            if value != 0:
-                nonzero_count += 1
-                if witness is None:
-                    witness = {
-                        "fine_vertex_row": i,
-                        "coarse_edge_column": j,
-                        "exact_residual": str(value),
-                    }
+    A_np = (fine.d0.T.astype(np.int64) @ M1f6 @ P1n2).toarray().astype(np.int64)
+    B_dm = DomainMatrix.from_list(B_np.tolist(), ZZ)
+    stacked_dm = DomainMatrix.from_list(
+        np.vstack((B_np, A_np)).tolist(), ZZ
+    )
+    rank_B = int(B_dm.convert_to(QQ).rank())
+    rank_stacked = int(stacked_dm.convert_to(QQ).rank())
+    if rank_B != 63:
+        raise AssertionError(f"expected exact coarse flux rank 63, got {rank_B}")
     return {
         "refinement": f"1->{n_fine}",
         "integer_scaling": {
@@ -383,16 +366,15 @@ def exact_flux_intertwining_certificate(n_fine: int) -> dict:
             "fine_mass_factor": 6,
             "whitney_edge_injection_factor": n_fine * n_fine,
         },
-        "coarse_flux_basis_rank_Q": basis_rank,
-        "coarse_flux_basis_rows": list(range(63)),
-        "pivot_columns": pivot_columns,
-        "exact_residual_nonzero_entries": nonzero_count,
-        "exact_rowspace_inclusion": nonzero_count == 0,
-        "failure_witness": witness,
+        "coarse_flux_rank_Q": rank_B,
+        "stacked_flux_rank_Q": rank_stacked,
+        "exact_rank_excess": rank_stacked - rank_B,
+        "exact_rowspace_inclusion": rank_stacked == rank_B,
+        "certificate": "rank_Q([B; A]) = rank_Q(B) iff row(A) subset row(B)",
         "interpretation": (
-            "Exact rational identity A=T B; hence ker(delta_c) is annihilated."
-            if nonzero_count == 0 else
-            "Exact rational counterexample to row(A) subset row(B); hence some co-closed coarse field is not annihilated."
+            "Exact rational identity row(A) subset row(B); hence ker(delta_c) is annihilated."
+            if rank_stacked == rank_B else
+            "Exact rational rank obstruction to row(A) subset row(B); hence some co-closed coarse field is not annihilated."
         ),
     }
 
