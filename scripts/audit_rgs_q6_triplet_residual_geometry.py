@@ -130,9 +130,8 @@ def audit_residual_geometry(rgs_bundle, a13_bundle, n_values=(2, 3, 4)):
                 signs.append(1.0 if (a, b) == key else -1.0)
             edge_ids = np.asarray(edge_ids, dtype=int)
             signs = np.asarray(signs)
-            local_mass = _LOCAL_M1 * signs[:, None] * signs[None, :]
             local_values = signs[:, None] * X[edge_ids, :]
-            local_flux = local_mass @ local_values
+            local_flux = _LOCAL_M1 @ local_values
 
             incidence = np.zeros((4, 4), dtype=float)
             for k, (a, b) in enumerate(local_edges):
