@@ -45,7 +45,7 @@ def q6_electromagnetic_fields(A, Adot, varphi, data=None):
         raise ValueError("A, Adot, varphi shapes must be (192,), (192,), (64,)")
     if not all(np.all(np.isfinite(x)) for x in (A, Adot, varphi)):
         raise ValueError("fields must be finite")
-    E = Adot - d["D0"].T.astype(float).T @ varphi
+    E = Adot - d["D0"].astype(float) @ varphi
     B = d["D1"].astype(float) @ A
     return {"E": E, "B": B}
 
