@@ -378,6 +378,88 @@ def exact_flux_intertwining_certificate(n_fine: int) -> dict:
         ),
     }
 
+
+def exact_representative_edge_star_certificate(n_fine: int, graph_radius: int = 3) -> dict:
+    """Exact local-row certificate on one representative original Q6 edge.
+
+    The hyperoctahedral automorphism group of Q6 is transitive on original
+    edges and preserves the unit cubical Whitney masses and nested maps.
+    For n=2 there is one midpoint per edge; for n=3 the two off-midpoints
+    are exchanged by reflection. Thus the representative edge and point
+    determine the corresponding result on every edge by symmetry.
+    """
+    import sympy as sp
+    from sympy.polys.matrices import DomainMatrix
+    from sympy.polys.domains import QQ, ZZ
+
+    if n_fine not in (2, 3):
+        raise ValueError("representative edge certificate supports n=2 or n=3")
+    coarse, fine, _, P1, _ = build_nested_whitney_prolongations(1, n_fine)
+
+    def integer_scaled(matrix, factor):
+        out = (matrix * factor).tocsr()
+        rounded = np.rint(out.data)
+        if np.max(np.abs(out.data - rounded), initial=0.0) > 1e-12:
+            raise AssertionError("claimed rational scaling did not produce integers")
+        out.data = rounded.astype(np.int64)
+        out.eliminate_zeros()
+        return out
+
+    M1c6 = integer_scaled(coarse.mass1, 6)
+    M1f6 = integer_scaled(fine.mass1, 6)
+    P1n2 = integer_scaled(P1, n_fine * n_fine)
+    B = (coarse.d0.T.astype(np.int64) @ M1c6).toarray().astype(np.int64)
+    A = (fine.d0.T.astype(np.int64) @ M1f6 @ P1n2).toarray().astype(np.int64)
+
+    representative = tuple([1] + [0] * 5)
+    row = fine.vertices.index(representative)
+    coarse_vi = {v: i for i, v in enumerate(coarse.vertices)}
+    allowed = set()
+    for i, j in combinations(range(6), 2):
+        fixed = [k for k in range(6) if k not in (i, j)]
+        if not all(representative[k] in (0, n_fine) for k in fixed):
+            continue
+        base = [0] * 6
+        for k in fixed:
+            base[k] = representative[k] // n_fine
+        allowed.update(coarse_vi[q] for q in _face_vertices(base, i, j))
+
+    adjacency = [set() for _ in coarse.vertices]
+    for a, b in coarse.edges:
+        ia, ib = coarse_vi[a], coarse_vi[b]
+        adjacency[ia].add(ib)
+        adjacency[ib].add(ia)
+    current = set(allowed)
+    for _ in range(graph_radius):
+        expanded = set(current)
+        for vertex in current:
+            expanded.update(adjacency[vertex])
+        current = expanded
+    ids = sorted(current)
+
+    local_rows = B[ids, :]
+    augmented_rows = np.vstack((local_rows, A[row:row+1, :]))
+    local_rank = int(DomainMatrix.from_list(local_rows.tolist(), ZZ).convert_to(QQ).rank())
+    augmented_rank = int(DomainMatrix.from_list(
+        augmented_rows.tolist(), ZZ
+    ).convert_to(QQ).rank())
+    return {
+        "refinement": f"1->{n_fine}",
+        "representative_fine_vertex": list(representative),
+        "representative_type": "edge midpoint" if n_fine == 2 else "one-third edge point",
+        "graph_radius": graph_radius,
+        "coarse_vertex_support_size": len(ids),
+        "coarse_vertex_support": ids,
+        "local_flux_rank_Q": local_rank,
+        "local_flux_with_target_row_rank_Q": augmented_rank,
+        "exact_local_edge_row_inclusion": local_rank == augmented_rank,
+        "rank_excess": augmented_rank - local_rank,
+        "symmetry_extension": (
+            "Q6 hyperoctahedral symmetry is transitive on original edges; "
+            "for n=3 reflection exchanges the 1/3 and 2/3 points."
+        ),
+    }
+
 def build_report() -> dict:
     return {
         "title": "Q6 Whitney flux-intertwining structure and n=2 to n=3 common-refinement transfer",
@@ -394,6 +476,10 @@ def build_report() -> dict:
         "exact_flux_certificates": [
             exact_flux_intertwining_certificate(2),
             exact_flux_intertwining_certificate(3),
+        ],
+        "exact_representative_edge_star_certificates": [
+            exact_representative_edge_star_certificate(2, 3),
+            exact_representative_edge_star_certificate(3, 3),
         ],
         "interpretation": {
             "criterion": "ker(delta_c) subset ker(delta_f I1) iff row(d0_f^T M1_f I1) is contained in row(d0_c^T M1_c).",
