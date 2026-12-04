@@ -84,3 +84,37 @@ The workflow stores the resulting report as an Actions artifact. Do not call thi
 
 
 The follow-up PR adds the exact Gram-row-sum radius estimate and must pass the same CI job. The previous report's numeric comparison is retained here deliberately so a weaker bound cannot be mistaken for progress.
+
+
+## Stronger rank-124 count by a unimodular coordinate projection
+
+The report now selects 124 independent edge coordinates J from the exact LLL-reduced basis B. The corresponding square minor B_J has exact determinant -1 in the current Q6-D5 data. Thus
+\[
+\pi_J:L\longrightarrow\mathbb Z^{124},\qquad n\mapsto n_J
+\]
+is a lattice isomorphism, not merely an injection. For every edge-flux vector n,
+\[
+\|n_J\|_1\leq\|n\|_1.
+\]
+Therefore the number N_s of fibre vectors with full edge-l1 norm exactly s is bounded by the number of integer vectors in the 124-dimensional l1 ball of radius s:
+\[
+N_s\leq \#\{y\in\mathbb Z^{124}:\|y\|_1\leq s\}
+\leq 2^{124}\binom{s+124}{124}.
+\]
+Combining this with the existing per-vector Wilson/Bessel bound
+\[
+w_\beta(n)\leq\frac{(96\beta)^s}{s!}
+\]
+gives the shell majorant
+\[
+b_s=2^{124}\binom{s+124}{124}\frac{(96\beta)^s}{s!},
+\]
+with ratio
+\[
+\frac{b_{s+1}}{b_s}=\frac{96\beta(s+125)}{(s+1)^2}.
+\]
+After this ratio falls below one, the omitted tail is bounded by a geometric series.
+
+This coordinate-projection count is the current best bound. At beta=2 and cutoff 500 its log upper bound is 411.938, compared with 555.238 for the ambient-Z^192 count. The first and second volume-packing bounds are weaker (647.688 and 624.738 respectively) and remain in the report only as negative controls.
+
+The report now evaluates cutoffs 0,1,2,10,100,500,1000,2000,5000. Even a small tail at a large cutoff is not a full certificate unless the finite contribution below that cutoff is also enclosed. Log arithmetic remains float64, not directed rounding.
