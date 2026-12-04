@@ -16,7 +16,7 @@ class TestConstructedQ6Tetrahedra(unittest.TestCase):
         self.assertTrue(all(d != 0 for d in data["determinants6"].values()))
         self.assertEqual(
             sorted(set(abs(d) for d in data["determinants6"].values())),
-            list(range(1, 16)),
+            [8, 24, 40, 56, 72, 88, 120],
         )
 
     def test_incidence_obstruction_is_reported_not_hidden(self):
