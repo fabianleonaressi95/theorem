@@ -6,6 +6,8 @@ on:
       - "scripts/audit_q6_singular_feec_refinement.py"
       - "scripts/audit_q6_feec_commuting_prolongation.py"
       - "tests/test_q6_feec_commuting_prolongation.py"
+      - "scripts/audit_q6_feec_mass_isometry.py"
+      - "tests/test_q6_feec_mass_isometry.py"
       - ".github/workflows/q6-feec-commuting-prolongation.yml"
   pull_request:
     paths:
@@ -26,3 +28,5 @@ jobs:
       - run: python -m pip install --upgrade pip numpy scipy pytest
       - run: python -m pytest -q tests/test_q6_feec_commuting_prolongation.py
       - run: python scripts/audit_q6_feec_commuting_prolongation.py
+      - run: python -m pytest -q tests/test_q6_feec_mass_isometry.py
+      - run: python scripts/audit_q6_feec_mass_isometry.py
