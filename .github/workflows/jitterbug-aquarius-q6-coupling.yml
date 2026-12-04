@@ -55,7 +55,7 @@ jobs:
         run: python -m unittest discover -s tests -p "test_jitterbug_q6_flux_a_posteriori.py" -v
       - name: Execute flux a-posteriori audit
         run: python -m audits.jitterbug_q6_flux_a_posteriori --ds 0.005 --output flux-a-posteriori.json
-      - name: Execute separated geometry/source and temporal convergence audit
+      - name: Execute fine-step flux a-posteriori audit\n        run: python -m audits.jitterbug_q6_flux_a_posteriori --ds 0.0025 --output flux-a-posteriori-fine.json\n      - name: Execute separated geometry/source and temporal convergence audit
         run: python -m audits.jitterbug_aquarius_q6_convergence --output convergence-audit.json
       - uses: actions/upload-artifact@v4
         with:
@@ -63,4 +63,4 @@ jobs:
           path: |
             coupled-audit.json
             convergence-audit.json
-            flux-a-posteriori.json
+            flux-a-posteriori.json\n            flux-a-posteriori-fine.json
