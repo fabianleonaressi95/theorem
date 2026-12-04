@@ -1275,7 +1275,7 @@ For Lorentzian signature, represent \(x=(t,\mathbf x)\) by the Hermitian matrix 
 \[
 \det X(x)=t^2-|\mathbf x|^2=x^T\eta x.
 \]
-For \(A\in SL(2,\mathbb C)\), \(X\mapsto AXA^\dagger\) preserves the determinant and induces \(\Lambda(A)^T\eta\Lambda(A)=\eta\). The connected action gives the standard double cover \(SL(2,\mathbb C)\to SO^+(1,3)\), with kernel \(\{\pm I\}\). This is the Lorentzian spin representation; it does not supply a spin structure on a non-manifold branched carrier.
+For \(A\in SL(2,\mathbb C)\), \(X\mapsto AXA^\dagger\) preserves the determinant and induces \(\Lambda(A)^T\eta\Lambda(A)=\eta\). If the action fixes every Hermitian matrix, then (A) commutes with every Hermitian matrix, so (A) is scalar; (det A=1) gives the kernel \(\{\pm I\}\). The derivative identifies the six-real-dimensional Lie algebra \(\mathfrak{sl}_2(\mathbb C)\) with \(\mathfrak{so}(1,3)\). The image is therefore an open connected subgroup of the connected identity component \(SO^+(1,3)\), hence is all of it. Thus this action is the standard double cover. This is the Lorentzian spin representation; it does not supply a spin structure on a non-manifold branched carrier.
 
 On the doubled sheet space, let \(J_{\rm AT}=I\otimes\tau_1\), \(Q=q_0\tau_3\), and \(\mathscr C_{RL}=\gamma^5\otimes\tau_3\). Then \(J_{\rm AT}^2=I\), \(J_{\rm AT}QJ_{\rm AT}^{-1}=-Q\), and
 \[
