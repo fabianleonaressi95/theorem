@@ -15,6 +15,7 @@ on:
       - "research/Q6_MAXWELL_4D_FEEC_REFINEMENT_2026-12-04.md"
       - ".github/workflows/q6-maxwell-4d-feec-refinement.yml"
       - "projects/de_rham_benchmark/ddr/**"
+      - "projects/de_rham_benchmark/tests/**"
       - "projects/de_rham_benchmark/run_feec_study.py"
   workflow_dispatch:
 
