@@ -18,7 +18,8 @@ class CoupledRLConvergenceTests(unittest.TestCase):
             "panel_emf_motion_V": motion,
             "panel_emf_source_V": source,
         }, factors=(1, 2, 4, 8, 16, 32))
-        self.assertEqual(report["reference_factor"], 32)\n        levels = report["levels"]
+        self.assertEqual(report["reference_factor"], 32)
+        levels = report["levels"]
         errors = [levels[k]["final_current_error_vs_finest_A"]
                   for k in (1, 2, 4, 8, 16)]
         self.assertTrue(all(np.isfinite(errors)))
