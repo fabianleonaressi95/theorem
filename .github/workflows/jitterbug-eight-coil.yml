@@ -6,16 +6,23 @@ on:
     paths:
       - "audits/jitterbug_eight_coil_coupling.py"
       - "audits/jitterbug_triangular_panel_flux.py"
+      - "audits/jitterbug_nonuniform_triangular_flux.py"
       - "audits/jitterbug_eight_coil_validation.py"
+      - "audits/jitterbug_nonuniform_triangular_flux.py"
+      - "audits/jitterbug_triangular_panel_flux.py"
       - "audits/jitterbug_actual_field_dn.py"
       - "audits/jitterbug_coil_coupling.py"
       - "audits/jitterbug_gray_kinematics.py"
       - "tests/test_jitterbug_eight_coil_coupling.py"
       - "tests/test_jitterbug_triangular_panel_flux.py"
+      - "tests/test_jitterbug_nonuniform_triangular_flux.py"
       - "tests/test_jitterbug_eight_coil_validation.py"
+      - "tests/test_jitterbug_nonuniform_triangular_flux.py"
+      - "tests/test_jitterbug_triangular_panel_flux.py"
       - "tests/test_jitterbug_actual_field_dn.py"
       - "research/JITTERBUG_EIGHT_COIL_VALIDATION.md"
       - "research/JITTERBUG_TRIANGULAR_PANEL_ROTATING_FLUX_2026-12-04.md"
+      - "research/JITTERBUG_NONUNIFORM_TRIANGULAR_FLUX_2026-12-04.md"
       - "research/JITTERBUG_NEUMANN_DIRICHLET_BRIDGE.md"
       - ".github/workflows/jitterbug-eight-coil.yml"
   pull_request:
@@ -29,6 +36,8 @@ on:
       - "tests/test_jitterbug_eight_coil_validation.py"
       - "tests/test_jitterbug_actual_field_dn.py"
       - "research/JITTERBUG_EIGHT_COIL_VALIDATION.md"
+      - "research/JITTERBUG_NONUNIFORM_TRIANGULAR_FLUX_2026-12-04.md"
+      - "research/JITTERBUG_TRIANGULAR_PANEL_ROTATING_FLUX_2026-12-04.md"
       - "research/JITTERBUG_NEUMANN_DIRICHLET_BRIDGE.md"
       - ".github/workflows/jitterbug-eight-coil.yml"
   workflow_dispatch:
@@ -59,6 +68,9 @@ jobs:
       - name: Run actual triangular-panel rotating-flux tests
         run: python -m unittest tests.test_jitterbug_triangular_panel_flux -v
 
+      - name: Run nonuniform finite-source triangular-panel flux tests
+        run: python -m unittest tests.test_jitterbug_nonuniform_triangular_flux -v
+
       - name: Run actual-field and energy tests
         run: python -m unittest tests.test_jitterbug_actual_field_dn -v
 
@@ -73,6 +85,9 @@ jobs:
 
       - name: Execute actual Gray/Jitterbug triangular-panel rotating-flux model
         run: python audits/jitterbug_triangular_panel_flux.py --ds 0.08 --output jitterbug-triangular-panel-flux-report.json
+
+      - name: Execute nonuniform finite-source flux on actual triangular panels
+        run: python audits/jitterbug_nonuniform_triangular_flux.py --ds 0.08 --quadrature-order 7 --source-segments 256 --output jitterbug-nonuniform-triangular-flux-report.json
 
       - name: Execute actual Gray/Jitterbug finite-surface field model
         run: python audits/jitterbug_actual_field_dn.py --ds 0.08 --segments 48 --output jitterbug-actual-field-dn-report.json
@@ -89,5 +104,6 @@ jobs:
             jitterbug-eight-coil-validation.json
             jitterbug-actual-field-dn-report.json
             jitterbug-triangular-panel-flux-report.json
+            jitterbug-nonuniform-triangular-flux-report.json
           if-no-files-found: error
           retention-days: 90
