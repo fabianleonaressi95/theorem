@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """Exact P2 Vesica triangle spectrum and Jitterbug nine-loop/Wyler cross-audit."""
 from fractions import Fraction as F
+from pathlib import Path
+import sys
 import math
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 M0 = (
     (6,-1,-1,0,-4,0),(-1,6,-1,0,0,-4),(-1,-1,6,-4,0,0),
