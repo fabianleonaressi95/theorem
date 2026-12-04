@@ -15,8 +15,8 @@ def test_periodic_incidence_is_a_cochain_complex_and_hodge_weights_are_positive(
     d = build_periodic_cubical_3d(4, length=2.0)
     assert d["dims"] == {"C0": 64, "C1": 192, "C2": 192}
     assert (d["D1"] @ d["D0"]).nnz == 0
-    assert np.all(d["star1"] == pytest.approx(0.5))
-    assert np.all(d["star2"] == pytest.approx(2.0))
+    assert np.allclose(d["star1"], 0.5)
+    assert np.allclose(d["star2"], 2.0)
     assert np.all(d["star1"] > 0)
     assert np.all(d["star2"] > 0)
 
@@ -43,7 +43,7 @@ def test_gauss_constraint_on_projected_transverse_electric_field():
     # Project in the star1 inner product onto ker(D0.T star1).
     D0 = d["D0"].astype(float)
     W = d["star1"]
-    lap = (D0.T @ D0).toarray()
+    lap = (D0.T @ (W[:, None] * D0)).toarray()
     rhs = np.asarray(D0.T @ (W * raw)).ravel()
     potential = np.linalg.pinv(lap) @ rhs
     E = raw - D0 @ potential
