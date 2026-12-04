@@ -185,22 +185,26 @@ def _rowspace_defect(A, B):
 
 
 def _local_star_flux_residual(n_fine: int, A, B, coarse, fine):
-    """Test whether each fine-vertex flux row uses only its parent coarse star."""
+    """Separate face-interior null rows from edge-interior flux rows.
+
+    Face-interior rows are expected to vanish for lowest-order tensor-product
+    Nedelec fields, whose in-cell divergence is zero. The discriminating
+    local test is therefore on points interior to original Q6 edges.
+    """
     ratio = n_fine  # coarse level is 1
     coarse_vi = {v: i for i, v in enumerate(coarse.vertices)}
     Bd = B.toarray()
     Ad = A.toarray()
-    worst = 0.0
-    worst_support = 0
-    row_norm_min = float("inf")
-    row_norm_max = 0.0
-    zero_rows = 0
-    tested_rows = 0
+    face_rows = []
+    edge_worst = 0.0
+    edge_worst_support = 0
+    edge_rows = 0
     for row, point in enumerate(fine.vertices):
-        # Isolate face-interior nodes: exactly two coordinates are interior.
-        # Boundary/edge nodes belong to several coarse face stars and are not
-        # the clean local test for midpoint versus off-midpoint symmetry.
-        if sum(0 < x < n_fine for x in point) != 2:
+        interior_axes = [k for k, x in enumerate(point) if 0 < x < n_fine]
+        if len(interior_axes) == 2:
+            face_rows.append(float(np.linalg.norm(Ad[row, :])))
+            continue
+        if len(interior_axes) != 1:
             continue
         allowed = set()
         for i, j in combinations(range(6), 2):
@@ -213,23 +217,29 @@ def _local_star_flux_residual(n_fine: int, A, B, coarse, fine):
             qverts = _face_vertices(base, i, j)
             allowed.update(coarse_vi[q] for q in qverts)
         ids = sorted(allowed)
-        worst_support = max(worst_support, len(ids))
+        edge_worst_support = max(edge_worst_support, len(ids))
         local = Bd[ids, :]
         coeff, *_ = sla.lstsq(local.T, Ad[row, :], cond=1e-12)
         residual = Ad[row, :] - local.T @ coeff
         row_norm = float(np.linalg.norm(Ad[row, :]))
-        row_norm_min = min(row_norm_min, row_norm)
-        row_norm_max = max(row_norm_max, row_norm)
-        zero_rows += int(row_norm < 1e-13)
-        tested_rows += 1
-        worst = max(worst, float(np.linalg.norm(residual)) / max(row_norm, 1e-300))
-    return {"max_relative_local_star_residual": worst,
-            "max_parent_star_vertex_count": worst_support,
-            "face_interior_rows_tested": tested_rows,
-            "zero_flux_rows_below_1e-13": zero_rows,
-            "face_interior_row_norm_min": row_norm_min,
-            "face_interior_row_norm_max": row_norm_max}
-
+        edge_worst = max(
+            edge_worst,
+            float(np.linalg.norm(residual)) / max(row_norm, 1e-300)
+        )
+        edge_rows += 1
+    return {
+        "face_interior": {
+            "rows_tested": len(face_rows),
+            "zero_rows_below_1e-13": int(sum(x < 1e-13 for x in face_rows)),
+            "row_norm_min": min(face_rows, default=0.0),
+            "row_norm_max": max(face_rows, default=0.0),
+        },
+        "edge_interior": {
+            "rows_tested": edge_rows,
+            "max_relative_edge_star_residual": edge_worst,
+            "max_edge_star_vertex_count": edge_worst_support,
+        },
+    }
 
 def flux_intertwining_report(n_fine: int) -> dict:
     """Compare F_f I_1 with the coarse weighted flux divergence F_c, n=1 -> n."""
