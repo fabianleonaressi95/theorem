@@ -166,7 +166,7 @@ def audit(ds=0.06, eps=1e-5, maxiter=250, max_frames=None, collapse_tol=0.03):
         if not feasible:
             break
 
-    all_feasible = len(frames) == len(W) and all(f["orientation_feasible"] for f in frames)
+    all_feasible = (len(frames) == len(W) == path_frames_generated\n                    and all(f["orientation_feasible"] for f in frames))
     return {
         "status": (
             "ORIENTATION_PRESERVING_CONSTRAINED_LIFT_ON_SAMPLED_PATH"
@@ -187,7 +187,7 @@ def audit(ds=0.06, eps=1e-5, maxiter=250, max_frames=None, collapse_tol=0.03):
                 if terminal_min_anchor_separation < collapse_tol
                 else "MAX_STEPS_OR_OTHER_STOP"
             ),
-            "entire_generated_segment_audited": len(W) == path_frames_generated,
+            "entire_generated_segment_audited": len(W) == path_frames_generated,\n            "all_generated_path_frames_audited": len(frames) == path_frames_generated,
         },
         "counts": {
             "vertices": n,
