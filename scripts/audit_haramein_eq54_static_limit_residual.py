@@ -77,6 +77,18 @@ def main():
     if any(value != 0 for value in baseline):
         raise AssertionError("C=0 failed to recover vacuum Schwarzschild.")
 
+    # Horizon regularity gate in ingoing Eddington-Finkelstein coordinates.
+    # With v=t+r_* and dr_*/dr=1/f, the radial sector becomes
+    # -f dv^2 + 2 dv dr + A dr^2, A=C r^4 cos(theta)^2.
+    r, th = coords[1], coords[2]
+    f_static = 1 - 2 * m / r
+    A = C * r**4 * sp.cos(th)**2
+    ef_det = sp.factor((-1 - f_static * A) * r**4 * sp.sin(th)**2)
+    horizon_det = sp.simplify(ef_det.subs(r, 2 * m))
+    expected_horizon_det = -16 * m**4 * sp.sin(th)**2
+    if sp.simplify(horizon_det - expected_horizon_det) != 0:
+        raise AssertionError("Ingoing EF determinant is not regular at r=2m.")
+
     # Modified-metric gate: at a regular generic point the GR Einstein
     # tensor must be nonzero.  This is not a test of the HR torsion source.
     point = {m: sp.Integer(1), coords[1]: sp.Integer(8),
@@ -92,6 +104,8 @@ def main():
 
     print("PASS: C=0 gives G_ab=0 (Schwarzschild vacuum).")
     print("PASS: modified static metric has nonzero Levi-Civita G_ab.")
+    print("PASS: ingoing Eddington-Finkelstein determinant is finite and "
+          "nonzero at r=2m away from the axis.")
     print("Coordinates: (t, r, theta, phi); test point m=1, r=8, "
           "theta=pi/3, C=1/1000.")
     for i, j, value in evaluated:
