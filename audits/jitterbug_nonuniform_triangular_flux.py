@@ -118,7 +118,7 @@ def build_nonuniform_panel_flux_run(
     labels = list(tris.keys())
     times = np.concatenate(([0.0], np.cumsum(
         np.linalg.norm(np.diff(path, axis=0), axis=1)
-        *float(edge_length_m)/float(speed_m_s)))
+        *float(edge_length_m)/float(speed_m_s))))
     source_pts, source_dl = circular_source_segments(
         source_radius_m, np.zeros(3), np.array([0., 0., 1.]),
         int(source_segments))
