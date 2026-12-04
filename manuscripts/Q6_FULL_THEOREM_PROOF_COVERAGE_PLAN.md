@@ -7,7 +7,7 @@
 
 ## 1. Editorial decision
 
-The current 1,373-line Q6 article (version 0.6) is a **proof-bearing partial draft**, not a complete theorem paper or publication-ready manuscript. It is not the complete theorem paper and must not be submitted or described as one. Its present role is to establish a conservative narrative and prevent unsupported physical claims.
+The current 1,469-line Q6 article (version 0.7) is a **proof-bearing partial draft**, not a complete theorem paper or publication-ready manuscript. It is not the complete theorem paper and must not be submitted or described as one. Its present role is to establish a conservative narrative and prevent unsupported physical claims.
 
 The complete work must collect every theorem, lemma, proposition, exact law, and standard mathematical/physical identity that is **logically necessary for the declared unified construction**, and put its statement and proof in the manuscript. The current cross-repository ledger separately enumerates 311 live primary theorem files, the companion formal suite S01–S51, and the 14-entry overlapping catalogue. A hyperlink to a source card is provenance, not a substitute for a proof.
 
@@ -213,7 +213,7 @@ The manuscript will be longer than a conventional short article if the complete 
 
 At the present PR snapshot:
 
-- The 436-line Q6 article is an initial synthesis and does **not** yet contain the complete theorem corpus or complete proofs.
+- The 1,469-line Q6 article (version 0.7, Appendices A–I) is a proof-bearing partial synthesis; it does **not** yet contain the complete dependency closure or complete proofs for all required records.
 - The live primary theorem tree has 311 Markdown records, while the generated register indexes 284 and the older crosswalk/graph snapshots index 239/280; reconcile these exact 27 missing records before freezing the 27-chapter proof map.
 - The companion formal suite has 51 records and the stable companion catalogue has 14 entries.
 - The primary and companion repositories already contain distinct exact proofs, conditional derivations, numerical audits and open gates. They must be preserved and cross-linked without collapsing their epistemic categories.
