@@ -158,7 +158,7 @@ whereas \(g_{rr}=\rho^2/\Delta\) is dimensionless in length coordinates. This is
 | (54) solves coupled Einstein–Maxwell | **OPEN** | No accompanying \(A_\mu\), \(F_{\mu\nu}\), or Maxwell residual in this section |
 | Added \(g_{rr}\) term is dimensionless | **CONDITIONAL / FAILS under standard geometric units** | The displayed factors give \(L^2\) if \(W\) is an energy density and \(m,R,r,\ell\) are lengths |
 | First bracket of (54) is exactly the same Kerr–Newman structure as (50) | **CHECKED** | Page-163 image/source transcription reads `a`; apparent “2” is OCR artifact |
-| The torque parameter vanishes to recover Kerr–Newman | **CANDIDATE TEST, NOT SHOWN** | Setting \(W\Theta=0\) removes the extra radial term, but the first-bracket discrepancy must also be resolved |
+| The torque parameter vanishes to recover Kerr–Newman | **CANDIDATE TEST, NOT SHOWN** | Setting \\(W\\Theta=0\\) removes the extra radial term and leaves the Kerr–Newman metric form |
 
 ## 6. Reproducible falsification programme
 
