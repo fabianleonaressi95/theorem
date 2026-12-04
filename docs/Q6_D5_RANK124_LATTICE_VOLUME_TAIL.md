@@ -81,3 +81,6 @@ Run: python scripts/run_q6_d5_rank124_lattice_tail.py --beta-time 2 --edge-l1-cu
 Test: pytest -q tests/test_rgs_q6_d5_rank124_lattice_tail.py
 
 The workflow stores the resulting report as an Actions artifact. Do not call this a complete rank-124 fibre certificate unless the finite partial sum and directed-rounding enclosure are also supplied.
+
+
+The follow-up PR adds the exact Gram-row-sum radius estimate and must pass the same CI job. The previous report's numeric comparison is retained here deliberately so a weaker bound cannot be mistaken for progress.
