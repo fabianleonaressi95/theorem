@@ -49,8 +49,29 @@ jobs:
         run: >-
           python scripts/run_q6_d5_replica_exchange_ti.py
           --beta-max 2 --replicas 5 --chains 2 --sweeps 80 --burnin 20
-          --step-size 0.04 --leapfrog-steps 5 --seed 20261204
+          --step-size 0.04 --leapfrog-steps 5 --ladder-power 0.7 --seed 20261204
           --output reports/q6_d5_replica_exchange_ti_pilot_ci.json
+      - name: Verify the exact lower-bound gate is present and internally consistent
+        env:
+          PYTHONPATH: .
+        run: |
+          python - <<'PY'
+          import json, math
+          from pathlib import Path
+          report = json.loads(Path("reports/q6_d5_replica_exchange_ti_pilot_ci.json").read_text())
+          gate = report["scientific_gate"]
+          assert gate["decision"] in {"PASS", "REJECT"}
+          assert math.isclose(
+              gate["margin_above_lower_bound"],
+              gate["estimate_log_value"] - gate["lower_bound_log_value"],
+              rel_tol=0.0, abs_tol=1e-10,
+          )
+          if gate["decision"] == "REJECT":
+              assert gate["estimate_log_value"] < gate["lower_bound_log_value"] - gate["tolerance"]
+          else:
+              assert gate["estimate_log_value"] >= gate["lower_bound_log_value"] - gate["tolerance"]
+          print("Exact vacuum lower-bound gate verified:", gate["decision"])
+          PY
       - name: Upload Q6-D5 replica-exchange diagnostics
         uses: actions/upload-artifact@v4
         with:
