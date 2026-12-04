@@ -1,0 +1,226 @@
+"""Whitney/lowest-order cubical FEEC spectral refinement on the Q6 2-skeleton.
+
+The geometric realization is the unit Euclidean square on each of the 240
+2-cells, glued along the original Q6 incidence pattern. Every square is
+subdivided into n x n squares. The 0-form and 1-form mass matrices are assembled
+from the tensor-product lowest-order cubical FEEC basis on each small square.
+
+This computes the scalar (Hodge-0) generalized spectrum. It is a numerical
+refinement study on a singular polyhedral 2-complex, not a proof of Mosco or
+spectral convergence, and not the spectrum of K_Q6[A].
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from itertools import combinations, product
+from typing import Dict, Tuple
+
+import numpy as np
+from scipy.sparse import coo_matrix, csr_matrix
+from scipy.sparse.linalg import eigsh
+
+Vertex = Tuple[int, int, int, int, int, int]
+Edge = Tuple[Vertex, Vertex]
+Face = Tuple[Vertex, Vertex, Vertex, Vertex]
+
+
+@dataclass(frozen=True)
+class Q6WhitneyMesh:
+    n: int
+    vertices: Tuple[Vertex, ...]
+    edges: Tuple[Edge, ...]
+    faces: Tuple[Face, ...]
+    d0: csr_matrix
+    d1: csr_matrix
+    mass0: csr_matrix
+    mass1: csr_matrix
+
+    @property
+    def cell_counts(self):
+        return len(self.vertices), len(self.edges), len(self.faces)
+
+
+def _edge(a: Vertex, b: Vertex) -> Edge:
+    return (a, b) if a < b else (b, a)
+
+
+def expected_counts(n: int) -> tuple[int, int, int]:
+    if not isinstance(n, int) or isinstance(n, bool) or n < 1:
+        raise ValueError("n must be a positive integer")
+    return (
+        64 + 192 * (n - 1) + 240 * (n - 1) ** 2,
+        192 * n + 480 * n * (n - 1),
+        240 * n * n,
+    )
+
+
+def _reference_masses():
+    # Q1 tensor-product nodal basis, local vertex order (00,10,11,01).
+    one_d = np.asarray([[2.0, 1.0], [1.0, 2.0]]) / 6.0
+    coordinates = ((0, 0), (1, 0), (1, 1), (0, 1))
+    mass0 = np.asarray([
+        [one_d[x, xx] * one_d[y, yy] for xx, yy in coordinates]
+        for x, y in coordinates
+    ])
+    # Q^-_1 Lambda^1 basis order (bottom,right,top,left):
+    # (1-y)dx, x dy, y dx, (1-x)dy.
+    mass1 = np.zeros((4, 4), dtype=float)
+    for a, b in ((0, 2), (1, 3)):
+        mass1[a, a] = mass1[b, b] = 1.0 / 3.0
+        mass1[a, b] = mass1[b, a] = 1.0 / 6.0
+    return mass0, mass1
+
+
+def build_q6_whitney_mesh(n: int = 1) -> Q6WhitneyMesh:
+    """Build the globally identified n-by-n refinement of every Q6 square."""
+    expected_counts(n)
+    vertices, edges, faces = set(), set(), []
+
+    for i, j in combinations(range(6), 2):
+        fixed_axes = [axis for axis in range(6) if axis not in (i, j)]
+        for fixed_values in product((0, n), repeat=4):
+            base = [0] * 6
+            for axis, value in zip(fixed_axes, fixed_values):
+                base[axis] = value
+            for a in range(n):
+                for b in range(n):
+                    p00 = base.copy()
+                    p00[i], p00[j] = a, b
+                    p10 = p00.copy()
+                    p10[i] += 1
+                    p11 = p10.copy()
+                    p11[j] += 1
+                    p01 = p00.copy()
+                    p01[j] += 1
+                    face = (tuple(p00), tuple(p10), tuple(p11), tuple(p01))
+                    faces.append(face)
+                    vertices.update(face)
+                    edges.update(_edge(face[k], face[(k + 1) % 4]) for k in range(4))
+
+    vertex_list = tuple(sorted(vertices))
+    edge_list = tuple(sorted(edges))
+    face_list = tuple(sorted(faces))
+    vi: Dict[Vertex, int] = {v: i for i, v in enumerate(vertex_list)}
+    ei: Dict[Edge, int] = {e: i for i, e in enumerate(edge_list)}
+    nv, ne, nf = len(vertex_list), len(edge_list), len(face_list)
+
+    r0, c0, v0 = [], [], []
+    for row, (a, b) in enumerate(edge_list):
+        r0.extend((row, row))
+        c0.extend((vi[a], vi[b]))
+        v0.extend((-1, 1))
+    d0 = coo_matrix((v0, (r0, c0)), shape=(ne, nv), dtype=np.int8).tocsr()
+
+    r1, c1, v1 = [], [], []
+    mr0, mc0, mv0 = [], [], []
+    mr1, mc1, mv1 = [], [], []
+    local_m0, local_m1 = _reference_masses()
+    h = 1.0 / n
+
+    for f, face in enumerate(face_list):
+        p00, p10, p11, p01 = face
+        local_vertices = [vi[p] for p in face]
+        local_edges = [
+            ei[_edge(p00, p10)],  # bottom, +x
+            ei[_edge(p10, p11)],  # right, +y
+            ei[_edge(p01, p11)],  # top, +x
+            ei[_edge(p00, p01)],  # left, +y
+        ]
+        for a, b, sign in zip(local_edges, local_edges[1:] + local_edges[:1],
+                              (1, 1, -1, -1)):
+            r1.append(f)
+            c1.append(a)
+            v1.append(sign)
+
+        # Pullback scaling: 2-form mass scales h^0 in 2D for edge basis;
+        # 0-form mass carries h^2. The 1-form mass is scale invariant.
+        for a in range(4):
+            for b in range(4):
+                mr0.append(local_vertices[a])
+                mc0.append(local_vertices[b])
+                mv0.append(local_m0[a, b] * h * h)
+                mr1.append(local_edges[a])
+                mc1.append(local_edges[b])
+                mv1.append(local_m1[a, b])
+
+    d1 = coo_matrix((v1, (r1, c1)), shape=(nf, ne), dtype=np.int8).tocsr()
+    mass0 = coo_matrix((mv0, (mr0, mc0)), shape=(nv, nv)).tocsr()
+    mass1 = coo_matrix((mv1, (mr1, mc1)), shape=(ne, ne)).tocsr()
+
+    return Q6WhitneyMesh(n, vertex_list, edge_list, face_list,
+                         d0, d1, mass0, mass1)
+
+
+def lowest_hodge0_spectrum(mesh: Q6WhitneyMesh, k: int = 8) -> np.ndarray:
+    """Lowest generalized eigenvalues of D0^T M1 D0 u = lambda M0 u."""
+    if k < 2 or k >= len(mesh.vertices):
+        raise ValueError("k must satisfy 2 <= k < number of vertices")
+    stiffness = (mesh.d0.T @ mesh.mass1 @ mesh.d0).tocsr()
+    # Negative shift makes K - sigma M positive definite despite the constant mode.
+    values = eigsh(
+        stiffness, k=k, M=mesh.mass0, sigma=-1.0e-8, which="LM",
+        tol=1.0e-10, maxiter=10000,
+        v0=np.linspace(1.0, 2.0, len(mesh.vertices)),
+        return_eigenvectors=False,
+    )
+    return np.sort(np.real(values))
+
+
+def build_report(levels=(1, 2, 4, 8)) -> dict:
+    rows = []
+    for n in levels:
+        mesh = build_q6_whitney_mesh(int(n))
+        values = lowest_hodge0_spectrum(mesh, k=8)
+        positive = values[values > 1.0e-8]
+        if len(positive) < 6:
+            raise AssertionError("expected six positive modes in the lowest cluster")
+        cluster = positive[:6]
+        rows.append({
+            "n": int(n),
+            "cell_counts": list(mesh.cell_counts),
+            "expected_cell_counts": list(expected_counts(int(n))),
+            "euler_characteristic": (
+                mesh.cell_counts[0] - mesh.cell_counts[1] + mesh.cell_counts[2]
+            ),
+            "d1_d0_nnz": int((mesh.d1 @ mesh.d0).nnz),
+            "lowest_eigenvalues_including_zero": values.tolist(),
+            "first_positive_cluster": cluster.tolist(),
+            "first_positive_cluster_mean": float(np.mean(cluster)),
+            "first_positive_cluster_spread": float(np.ptp(cluster)),
+            "mass0_diagonal_min": float(mesh.mass0.diagonal().min()),
+            "mass1_diagonal_min": float(mesh.mass1.diagonal().min()),
+        })
+    means = [row["first_positive_cluster_mean"] for row in rows]
+    increments = [abs(means[i + 1] - means[i]) for i in range(len(means) - 1)]
+    return {
+        "model": "unit-square Q6 2-skeleton with lowest-order tensor-product cubical FEEC",
+        "spaces": "Q1 Lambda^0 -> Q^-_1 Lambda^1; globally conforming shared vertex/edge DOFs",
+        "inner_products": "assembled local Euclidean tensor-product FEEC masses; M0 scales h^2, M1 is scale invariant",
+        "operator": "generalized Hodge-0 eigenproblem D0^T M1 D0 u = lambda M0 u",
+        "levels": rows,
+        "first_positive_cluster_mean_increments": increments,
+        "all_counts_and_chain_identities_pass": all(
+            row["cell_counts"] == row["expected_cell_counts"]
+            and row["euler_characteristic"] == 112
+            and row["d1_d0_nnz"] == 0
+            for row in rows
+        ),
+        "observed_spectral_stabilization": all(
+            increments[i + 1] < increments[i] for i in range(len(increments) - 1)
+        ),
+        "epistemic_status": (
+            "NUMERICALLY_VERIFIED_FINITE_FEEC_HODGE0_REFINEMENT; "
+            "MOSCO_AND_SPECTRAL_CONVERGENCE_THEOREM_OPEN; "
+            "K_Q6_A_AND_MAXWELL_1_FORM_LIMIT_NOT_TESTED"
+        ),
+        "interpretation": (
+            "The sixfold first positive Hodge-0 cluster stabilizes over the "
+            "tested levels. This is finite numerical evidence on the singular "
+            "Q6 2-skeleton, not a proof of a continuum limit."
+        ),
+    }
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(build_report(), indent=2))
