@@ -9,7 +9,7 @@ import math
 import numpy as np
 from scipy.special import ive
 
-from src.rgs_q6_d5_periodic_hmc import periodic_hmc, _autocorrelation_ess
+from src.rgs_q6_d5_periodic_hmc import torus_geometry, _hmc_transition, _autocorrelation_ess
 
 
 def exact_vacuum_lower_bound_log(edge_count: int, beta: float) -> float:
@@ -59,6 +59,7 @@ def replica_exchange_ti(
     leapfrog_steps: int = 5,
     seed: int = 20261204,
     ladder_power: float = 1.0,
+    trajectory_length: float = 1.0,
 ):
     """Run independent replica ladders and estimate TI on their beta grid.
 
@@ -78,18 +79,25 @@ def replica_exchange_ti(
         or not isinstance(burnin, int) or burnin < 0 or burnin >= sweeps
         or not math.isfinite(step_size) or step_size <= 0
         or not math.isfinite(ladder_power) or ladder_power <= 0
+        or not math.isfinite(trajectory_length) or trajectory_length <= 0
         or not isinstance(leapfrog_steps, int) or leapfrog_steps < 1
     ):
         raise ValueError("invalid edge map, beta range, replica/chain counts, or HMC parameters")
 
     ladder_coordinate = np.linspace(0.0, 1.0, replicas)
     betas = beta_max * np.power(ladder_coordinate, ladder_power)
+    effective_leapfrog_steps = max(int(leapfrog_steps), int(math.ceil(trajectory_length / step_size)))
+    _, gram, chol, gram_inverse = torus_geometry(t)
     kept = sweeps - burnin
     all_traces = np.empty((chains, replicas, kept), dtype=float)
     local_accept = np.zeros((chains, replicas), dtype=float)
+    attempted_count = np.zeros((chains, replicas), dtype=int)
     swap_attempt = np.zeros((chains, replicas - 1), dtype=int)
     swap_accept = np.zeros((chains, replicas - 1), dtype=int)
     round_trips = np.zeros((chains, replicas), dtype=int)
+    displacement_sum = np.zeros((chains, replicas), dtype=float)
+    action_jump_sum = np.zeros((chains, replicas), dtype=float)
+    energy_error_sum = np.zeros((chains, replicas), dtype=float)
 
     for c in range(chains):
         rng = np.random.default_rng(seed + 1000003 * c)
@@ -104,15 +112,20 @@ def replica_exchange_ti(
 
         for sweep in range(sweeps):
             for r, beta in enumerate(betas):
-                update = periodic_hmc(
-                    t, float(beta), samples=2, burnin=0,
-                    step_size=step_size, leapfrog_steps=leapfrog_steps,
-                    seed=seed + 1000003 * c + 7919 * sweep + 101 * r,
-                    initial=states[r],
-                )
-                states[r] = update["chain"][-1]
-                accepted_local[r] += int(round(update["acceptance_rate"] * 2))
-                attempted_local[r] += 2
+                for _ in range(2):
+                    before = states[r].copy()
+                    before_action = _observable(before, t)
+                    states[r], accepted, abs_delta_h = _hmc_transition(
+                        states[r], float(beta), t, chol, gram_inverse,
+                        rng, step_size, effective_leapfrog_steps,
+                    )
+                    delta = states[r] - before
+                    delta = (delta + math.pi) % (2 * math.pi) - math.pi
+                    displacement_sum[c, r] += math.sqrt(max(0.0, float(delta @ gram @ delta)))
+                    action_jump_sum[c, r] += abs(_observable(states[r], t) - before_action)
+                    energy_error_sum[c, r] += abs_delta_h
+                    accepted_local[r] += int(accepted)
+                    attempted_local[r] += 1
 
             # Alternate even and odd bonds; update the configuration labels
             # together with the configurations themselves.
@@ -142,6 +155,7 @@ def replica_exchange_ti(
                     all_traces[c, r, sweep - burnin] = _observable(states[r], t)
 
         local_accept[c] = accepted_local / np.maximum(attempted_local, 1)
+        attempted_count[c] = attempted_local
 
     means = all_traces.mean(axis=(0, 2))
     per_chain_means = all_traces.mean(axis=2)
@@ -163,6 +177,9 @@ def replica_exchange_ti(
                 "observable_mean": float(means[r]),
                 "between_chain_se": float(chain_se[r]),
                 "minimum_chain_ess": float(ess[r]),
+                "mean_metric_displacement_per_local_update": float(displacement_sum[:, r].sum() / max(1, attempted_count[:, r].sum())),
+                "mean_absolute_action_jump_per_local_update": float(action_jump_sum[:, r].sum() / max(1, attempted_count[:, r].sum())),
+                "mean_absolute_energy_error_per_local_update": float(energy_error_sum[:, r].sum() / max(1, attempted_count[:, r].sum())),
                 "local_hmc_acceptance": [float(x) for x in local_accept[:, r]],
             }
             for r in range(replicas)
@@ -195,11 +212,25 @@ def replica_exchange_ti(
             "edge_count": int(t.shape[0]),
             "beta_max": beta_max,
         },
+        "diagnostics": {
+            "minimum_ess": float(np.min(ess)),
+            "minimum_hmc_acceptance": float(np.min(local_accept)),
+            "minimum_swap_acceptance": float(np.min(swap_accept_total / np.maximum(1, swap_attempt_total))),
+            "mean_metric_displacement": float(displacement_sum.sum() / max(1, attempted_count.sum())),
+            "mean_absolute_action_jump": float(action_jump_sum.sum() / max(1, attempted_count.sum())),
+            "mean_absolute_energy_error": float(energy_error_sum.sum() / max(1, attempted_count.sum())),
+            "effective_leapfrog_steps": int(effective_leapfrog_steps),
+            "effective_trajectory_length": float(step_size * effective_leapfrog_steps),
+            "metric_condition_number": float(np.linalg.cond(gram)),
+        },
         "execution": {
             "replicas": replicas, "chains": chains, "sweeps": sweeps,
-            "burnin": burnin, "step_size": step_size,
-            "leapfrog_steps": leapfrog_steps, "seed": seed,
-            "ladder_power": ladder_power,
+            "burnin": burnin,
+            "leapfrog_steps_requested": leapfrog_steps,
+            "leapfrog_steps_effective": effective_leapfrog_steps,
+            "step_size": step_size,
+            "trajectory_length_effective": step_size * effective_leapfrog_steps,
+            "seed": seed, "ladder_power": ladder_power,
         },
         "scope": {
             "exact": [
