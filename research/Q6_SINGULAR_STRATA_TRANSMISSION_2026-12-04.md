@@ -315,3 +315,90 @@ for a deterministic numerical probe. The resulting generalized spectrum is exact
 **NUMERICALLY_VERIFIED:** the quotient Maxwell matrix has the stated finite-dimensional spectrum for the declared unit page-local masses.
 
 **NOT YET PROVED:** convergence of a soft penalty family as \(\eta\to\infty\), norm-resolvent or Mosco convergence, or uniform estimates under refinement. In particular, adding \(\eta C_0^TC_0\) and \(\eta C_1^TC_1\) to unrelated blocks of a decoupled Laplacian is not automatically a valid Maxwell penalty: the adjoint must be induced by the constrained masses. The new test therefore certifies the compatible **hard quotient** and its adjoint first. A soft-penalty theorem must be built from this quotient form and proved separately; no penalty-convergence claim is made in this PR.
+
+
+## 11. Simultaneous soft penalty on the full cochain complex
+
+The nested construction in §10 still imposed the 0-cochain trace exactly. The next finite-dimensional step softens the **0- and 1-cochain trace constraints simultaneously**, while retaining the quotient differential and its induced adjoint as the target operator.
+
+### Full quotient data
+
+Let the decoupled page-local complex have dimensions
+\[
+(\dim C^0_{\rm dec},\dim C^1_{\rm dec},\dim C^2_{\rm dec})=(20,20,5),
+\]
+and the glued quotient have dimensions
+\[
+(\dim C^0_{\rm glue},\dim C^1_{\rm glue},\dim C^2_{\rm glue})=(12,16,5).
+\]
+Set
+\[
+\mathcal P=\operatorname{diag}(P_0,P_1,I_5):\mathbb R^{33}\to\mathbb R^{45},
+\qquad
+\mathcal C=\operatorname{diag}(C_0,C_1,0):\mathbb R^{45}\to\mathbb R^{12}.
+\]
+The face variables are already page-distinct, so there is no C2 jump constraint in this five-page model. The exact identities
+\[
+\mathcal C\mathcal P=0,\qquad
+\ker\mathcal C=\operatorname{im}\mathcal P,\qquad
+\operatorname{rank}\mathcal C=12
+\]
+follow from the degree-wise trace certificates. The chain-map identities remain
+\[
+D_0^{\rm dec}P_0=P_1D_0^{\rm glue},\qquad
+D_1^{\rm dec}P_1=D_1^{\rm glue}.
+\]
+
+### Quotient Hodge form
+
+With the induced positive masses
+\[
+M_k=P_k^TP_k\quad(k=0,1),\qquad M_2=I_5,
+\]
+form the three symmetric coordinate stiffness matrices
+\[
+K_0=D_0^TM_1D_0,
+\]
+\[
+K_1=M_1D_0M_0^{-1}D_0^TM_1+D_1^TM_2D_1,
+\]
+\[
+K_2=M_2D_1M_1^{-1}D_1^TM_2.
+\]
+Here and below, the D matrices in the quotient formulas are the glued incidence maps. These are the degree-wise Hodge Laplacian quadratic forms (M_k\Delta_k), not three unrelated penalties. Their generalized spectra retain the harmonic dimensions: for this contractible five-page book, \(b_0=1\), \(b_1=b_2=0\).
+
+Write \(K=\operatorname{diag}(K_0,K_1,K_2)\) and \(M=\operatorname{diag}(M_0,M_1,M_2)=\mathcal P^T\mathcal P\). A minimum-norm left inverse and one symmetric nonnegative ambient extension are
+\[
+R=M^{-1}\mathcal P^T,\qquad A=R^TKR.
+\]
+Then
+\[
+R\mathcal P=I_{33},\qquad
+\mathcal P^TA\mathcal P=K,\qquad
+\mathcal P^T\mathcal P=M.
+\]
+Thus the restricted Rayleigh quotient on \(\ker\mathcal C=\operatorname{im}\mathcal P\) is exactly the full quotient Hodge problem in all three degrees.
+
+### Simultaneous penalty and its exact spectrum
+
+Define
+\[
+A_\eta=A+\eta\mathcal C^T\mathcal C,\qquad \eta>0,
+\]
+on the 45-dimensional ambient direct-sum cochain space with Euclidean mass. Since \(A\) has range in \(\operatorname{im}\mathcal P=\ker\mathcal C\), the quotient and constraint-normal subspaces are orthogonal invariant blocks for this chosen extension. Therefore, in this particular minimum-norm extension, the 33 low eigenvalues are **exactly** the union (with multiplicity) of the three quotient generalized Hodge spectra, while the 12 stiff eigenvalues are exactly
+\[
+\eta\,\operatorname{spec}_{>0}(\mathcal C\mathcal C^T)
+=\eta\,(1^{(9)},5^{(3)}).
+\]
+The Gram spectrum follows from the actual jump rows: the eight C0 rows form two copies of \(I_4+\mathbf1\mathbf1^T\), and the four C1 rows form one copy. No C2 rows are present. This exact block split is stronger than merely observing convergence at large \(\eta\).
+
+For a general symmetric extension that couples the quotient and constraint-normal subspaces, the finite-dimensional min-max penalty theorem gives convergence of the low eigenvalues to the constrained quotient spectrum and divergence of the 12 normal modes; finite-\(\eta\) corrections need not vanish. The exact finite-\(\eta\) equality above is specific to the stated minimum-norm extension.
+
+### Verification and epistemic status
+
+The regression checks exact integer chain-map and trace-kernel identities, positive induced masses, nonnegative degree-wise Hodge spectra, the Betti kernel dimensions, the 33-dimensional constrained spectrum, and all 12 stiff slopes at \(\eta=10^2,10^3,10^4\).
+
+- **PROVED (finite-dimensional):** the quotient restriction and orthogonal block decomposition for the specified extension; the penalty spectrum is the quotient spectrum plus the 12 exact stiff modes.
+- **EXACT_CERTIFICATE:** \(\mathcal C\mathcal P=0\), rank/nullity, chain-map identities, and the Gram eigenvalue multiplicities \(1^{(9)},5^{(3)}\).
+- **NUMERICALLY_VERIFIED:** computed finite matrices, positivity, harmonic dimensions, and the three penalty values.
+- **OPEN:** geometric Whitney/Hodge mass matrices; a continuum closed-form domain on the stratified book; Mosco or norm-resolvent convergence on a stratified space; uniform estimates under refinement; and any physical Maxwell limit. This finite-dimensional result does not settle those analytic or physical questions.
