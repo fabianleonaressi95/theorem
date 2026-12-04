@@ -50,6 +50,12 @@ jobs:
           --ds 0.03 --eps 1e-5 --maxiter 500 --max-frames 120
           --random-starts 3 --collapse-tol 0.03
           --output 64tg-constrained-lift-fallback-continuation-ds003.json
+      - name: Run default-scale Gray path audit (ds=0.01)
+        run: >-
+          python audits/audit_64tg_constrained_lift_restart_continuation.py
+          --ds 0.01 --eps 1e-5 --maxiter 500 --max-frames 200
+          --random-starts 3 --collapse-tol 0.03
+          --output 64tg-constrained-lift-fallback-continuation-ds001.json
       - name: Upload fallback continuation reports
         uses: actions/upload-artifact@v4
         with:
@@ -57,3 +63,4 @@ jobs:
           path: |
             64tg-constrained-lift-fallback-continuation.json
             64tg-constrained-lift-fallback-continuation-ds003.json
+            64tg-constrained-lift-fallback-continuation-ds001.json
