@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'scripts/audit_vesica_jitterbug_case3_static_local_isolation.py'
+      - 'scripts/audit_vesica_jitterbug_case3_static_minor_interval.py'
       - 'tests/test_vesica_jitterbug_case3_static_local_isolation.py'
       - '.github/workflows/case3-static-local-isolation.yml'
   pull_request:
