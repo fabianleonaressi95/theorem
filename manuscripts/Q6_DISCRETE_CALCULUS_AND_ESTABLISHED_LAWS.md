@@ -1168,3 +1168,155 @@ Since \(M\) is finite,
 \]
 Consequently \(r_{a_t}(n)^{\lfloor t/a_t\rfloor}\to e^{-t\mathcal E(n)}\) pointwise. Also \(0<I_k(\beta)\leq I_0(\beta)\), so these diagonal multipliers lie in \([0,1]\). For any \(\psi\in\ell^2(\mathbb Z^E)\), the squared norm of the difference is a counting-measure sum dominated by \(4|\psi(n)|^2\). Dominated convergence proves strong convergence to \(e^{-tH_E}\), with \(H_E\) the diagonal electric Hamiltonian. The same proof holds on any invariant Gauss-law subspace. This is a temporal limit at fixed spatial lattice, not a spatial continuum or interacting non-Abelian limit.
 
+
+
+# Appendix H — IVM geometry, Lorentzian cut-and-project carrier, spin lift and manifold obstruction
+
+## H.1. Golden cut-and-project window as a zonotope (T161)
+
+Let \(P_\perp:\mathbb R^6\to\mathbb R^3\) be the internal projection of the orthogonal golden \(3+3\) frame, and let \(g_i=P_\perp e_i/2\). The image of the centred six-cube is exactly
+\[
+W=P_\perp([-\tfrac12,\tfrac12]^6)
+=\left\{\sum_{i=1}^6t_ig_i:-1\leq t_i\leq1\right\}
+=[-g_1,g_1]\oplus\cdots\oplus[-g_6,g_6].
+\]
+This is a three-dimensional zonotope. If every triple of generators is linearly independent, the standard general-position count for a 3D zonotope with six generators gives 32 vertices, 60 edges and 30 parallelogram facets. For the stated golden frame, general position is numerically audited; the exact Minkowski-sum identity does not depend on that numerical test. In the icosahedral golden configuration the facets are rhombi, giving the rhombic triacontahedron.
+
+The 64 cube corners project to 64 points
+\[
+X_\perp(q)=\sum_{i=1}^6(2q_i-1)g_i,\qquad q\in\{0,1\}^6,
+\]
+with exact antipodal relation \(X_\perp(\mathbf1-q)=-X_\perp(q)\). These are projected cube-corner images, not 64 extreme vertices of the zonotope. The 32+32 parity bipartition of Q6 and the 32 antipodal pairs are different partitions.
+
+The IVM/FCC vector equilibrium is a separate symmetry sector: its six independent directions form a cubic \(O_h\)-symmetric tight frame, while the golden zonotope has icosahedral \(I_h\) symmetry. The identity \(NN^T=2I_3\) for the IVM frame does not identify its generators with the golden \(g_i\). No adjacency-, metric-, or group-preserving Q6-to-64-tetrahedron identification is proved here.
+
+## H.2. A finite Lorentzian four-coordinate projection (T163)
+
+Let \(P_\parallel,P_\perp\) be the golden orthogonal \(3+3\) projections, with
+\[
+P_\parallel P_\parallel^T=I_3,\quad
+P_\perp P_\perp^T=I_3,\quad
+P_\parallel P_\perp^T=0.
+\]
+Choose the declared unit internal direction \(\widehat c=(1,1,2)/\sqrt6\) and define
+\[
+\Pi_4=
+\begin{pmatrix}
+\widehat c^TP_\perp\\
+P_\parallel
+\end{pmatrix}\in\mathbb R^{4\times6}.
+\]
+The first row has unit norm and is orthogonal to the three physical rows, so \(\Pi_4\Pi_4^T=I_4\). For \(q\in\{0,1\}^6\), set \(X_4(q)=\Pi_4(q-\tfrac12\mathbf1)\) and declare \(\eta=\operatorname{diag}(1,-1,-1,-1)\). This defines a finite affine Lorentzian coordinate carrier. The choice of \(\widehat c\) is a reproducible internal-axis choice, not a time direction selected by Q6 dynamics or field equations.
+
+The six-cube has 60 coordinate 4-faces and 160 coordinate 3-faces. Every 3-face is contained in exactly three 4-faces: a 3-face fixes three coordinates, and freeing any one of them gives a distinct incident 4-face. Thus the raw 4-skeleton has three top-dimensional cells incident at each codimension-one 3-face. This is a branched 4-complex, not a 4-manifold. The 4-by-4 minors of the chosen projection are reported nonzero in the numerical audit; this establishes nondegeneracy of each individual projected 4-face at the checked precision, not global injectivity or absence of overlaps between distinct projected cells.
+
+Each coordinate 4-cube can be triangulated into \(4!=24\) Freudenthal 4-simplices using a global order of its free axes, giving 1440 simplices. The common-axis order makes the combinatorial subdivision agree on shared coordinate faces. Nondegenerate projected simplex volumes and Lorentzian Gram determinants are numerical certificates for the selected frame, not a continuum theorem.
+
+## H.3. Exact obstruction to treating the raw 4-skeleton as spacetime (T166, T170)
+
+At any cube vertex, the link in the raw cubical 4-skeleton is the 3-skeleton of the 5-simplex:
+\[
+\operatorname{Lk}_K(v)=(\Delta^5)^{(3)},\qquad
+(f_0,f_1,f_2,f_3)=(6,15,20,15).
+\]
+In the full 5-simplex, exactness gives \(\ker\partial_3=\operatorname{im}\partial_4\). The group \(C_4(\Delta^5)\) has rank six and \(\partial_5:C_5\to C_4\) has rank one, so \(\operatorname{rank}\operatorname{im}\partial_4=5\). Truncating at dimension three removes \(\partial_4\), hence
+\[
+H_3(\operatorname{Lk}_K(v);\mathbb Z)\cong\mathbb Z^5.
+\]
+A vertex link in a PL 4-manifold must be \(S^3\), or a 3-ball at a boundary vertex. The link above is neither. This is a local PL obstruction.
+
+There is also a global integral-homology obstruction. The raw cubical 4-skeleton \(K=I^6_{(4)}\) has chain-group ranks
+\[
+(C_0,C_1,C_2,C_3,C_4)=(64,192,240,160,60).
+\]
+The full six-cube is contractible, so its cellular chain complex is exact in positive degrees. Successive rank-nullity gives
+\[
+\operatorname{rank}\partial_1=63,\quad
+\operatorname{rank}\partial_2=129,\quad
+\operatorname{rank}\partial_3=111,\quad
+\operatorname{rank}\partial_4=49,\quad
+\operatorname{rank}\partial_5=11.
+\]
+The truncated 4-skeleton has no 5-cells, so
+\[
+H_4(K;\mathbb Z)=\ker\partial_4\cong\mathbb Z^{60-49}
+=\mathbb Z^{11},
+\]
+and its lower positive homology vanishes. A connected compact 4-manifold has top integral homology rank at most one (rank zero with boundary or when closed nonorientable, rank one when closed orientable). Therefore no connected compact 4-manifold can be homotopy equivalent to this raw 4-skeleton. Any successful manifold resolution must change its homotopy type and repair all vertex links; ordinary subdivision cannot remove the obstruction while preserving PL type.
+
+## H.4. A distinct 4-manifold carrier for the Q6 square spine (T167–T168)
+
+The Q6 square 2-skeleton \(X=Q_6^{(2)}\) has \(\pi_1(X)=0\), \(H_2(X;\mathbb Z)\cong\mathbb Z^{111}\), and Euler characteristic 112. Choose a spanning tree of the Q6 graph. Its 63 edges are tree edges; the remaining 129 edges give free generators for the graph's fundamental group. Each of the 240 coordinate squares determines a closed word in these generators by reading its four oriented edges and cancelling tree paths. Fixing a root, breadth-first traversal and lexicographic neighbour order makes these attaching words deterministic.
+
+A compact smooth 4-dimensional handlebody can be built from one 0-handle, 129 1-handles and 240 2-handles attached along a disjoint framed link in the connected 3-manifold boundary of the 1-handlebody. The link components represent the 240 square attaching words. The resulting handle spine is homotopy equivalent to \(X\). The integer framings are additional choices: the combinatorial words determine free homotopy classes, not embeddings or canonical normal framings.
+
+This is a manifold thickening of the square 2-skeleton only. It does not carry the 160 triple 3-faces or 60 four-cells of the raw 4-skeleton automatically. It is therefore a different carrier, not a resolution preserving the full 4-skeleton.
+
+## H.5. Spin(6), Lorentzian Spin(1,3), and the chiral sheet lock (T147–T148, T165)
+
+The six Pauli-tensor matrices
+\[
+\begin{aligned}
+\Gamma_1&=\sigma_1\otimes I\otimes I,&
+\Gamma_2&=\sigma_2\otimes I\otimes I,\\
+\Gamma_3&=\sigma_3\otimes\sigma_1\otimes I,&
+\Gamma_4&=\sigma_3\otimes\sigma_2\otimes I,\\
+\Gamma_5&=\sigma_3\otimes\sigma_3\otimes\sigma_1,&
+\Gamma_6&=\sigma_3\otimes\sigma_3\otimes\sigma_2
+\end{aligned}
+\]
+satisfy \(\{\Gamma_I,\Gamma_J\}=2\delta_{IJ}I_8\). The chirality matrix \(\Gamma_*=i\Gamma_1\cdots\Gamma_6\) is Hermitian, squares to \(I_8\), and anticommutes with every \(\Gamma_I\); its two projectors have rank four. The plane-rotation lift
+\[
+S_{IJ}(\theta)=\exp(-\tfrac\theta2\Gamma_I\Gamma_J)
+\]
+implements the corresponding vector rotation by conjugation and satisfies \(S_{IJ}(2\pi)=-I_8\), \(S_{IJ}(4\pi)=I_8\). This is the finite \(\operatorname{Spin}(6)\) representation identity. The \(3+3\) restriction gives bi-spinor representations \((\mathbf2,\mathbf2)\) on each chiral module; it does not identify the internal \(SU(2)\) with time rotations.
+
+For Lorentzian signature, represent \(x=(t,\mathbf x)\) by the Hermitian matrix \(X(x)=tI+\mathbf x\cdot\sigma\). Then
+\[
+\det X(x)=t^2-|\mathbf x|^2=x^T\eta x.
+\]
+For \(A\in SL(2,\mathbb C)\), \(X\mapsto AXA^\dagger\) preserves the determinant and induces \(\Lambda(A)^T\eta\Lambda(A)=\eta\). The connected action gives the standard double cover \(SL(2,\mathbb C)\to SO^+(1,3)\), with kernel \(\{\pm I\}\). This is the Lorentzian spin representation; it does not supply a spin structure on a non-manifold branched carrier.
+
+On the doubled sheet space, let \(J_{\rm AT}=I\otimes\tau_1\), \(Q=q_0\tau_3\), and \(\mathscr C_{RL}=\gamma^5\otimes\tau_3\). Then \(J_{\rm AT}^2=I\), \(J_{\rm AT}QJ_{\rm AT}^{-1}=-Q\), and
+\[
+P_{\rm lock}=\frac{I+\mathscr C_{RL}}2
+\]
+projects onto \((P_R\mathcal S\otimes\mathcal H_+)\oplus(P_L\mathcal S\otimes\mathcal H_-)\). This is an exact finite projector identity. Bare sheet exchange swaps locked and anti-locked subspaces; parity combined with sheet exchange preserves the locked subspace. The proposed continuous relative \(U(1)\), the physical interpretation as a right/left fluid, and mass generation remain conditional. The validated symmetry is the discrete \(Z_2\) exchange, not a proven local sheet gauge symmetry.
+
+## H.6. The bare Q6 Clifford graph operator has no low-energy Dirac cone (T149)
+
+For each coordinate direction \(i\), let \(T_i\) be the partial shift on \(\mathbb C^{64}\) and \(K_i=T_i-T_i^\dagger\). The 32 disjoint edges in direction \(i\) give \(K_i^\dagger=-K_i\), \(K_i^2=-I\), and the coordinate shifts commute. With the Hermitian \(\operatorname{Cl}(6)\) matrices above, set
+\[
+D_{Q6}=\frac12\sum_{i=1}^6K_i\otimes\Gamma_i.
+\]
+The Clifford anticommutator removes all mixed terms:
+\[
+D_{Q6}^2
+=\frac14\sum_iK_i^2\otimes I
++\frac14\sum_{i<j}K_iK_j\otimes
+(\Gamma_i\Gamma_j+\Gamma_j\Gamma_i)
+=-\frac32I_{512}.
+\]
+Therefore \(iD_{Q6}\) has only eigenvalues \(\pm\sqrt{3/2}\), each with multiplicity 256; there are no zero modes and no low-energy Dirac cone in this identity-link operator. Restoring a lattice scale rescales the gap but does not create a massless branch. This is a diagnostic baseline, not a no-go theorem for every modified Q6 operator.
+
+Nielsen–Ninomiya applies under hypotheses involving an infinite periodic lattice, locality, translation invariance and a continuous Brillouin torus. The finite graph Q6 is not a counterexample and does not evade the theorem. A proposed refinement sequence must identify which hypotheses hold or fail in its limit; a single finite graph cannot establish an undoubled chiral continuum fermion.
+
+## H.7. Finite Lorentzian Cartan links on the branched carrier (T169)
+
+Use the T163 affine coframe increment \(\theta_e=X_4(h)-X_4(g)\). For an edge in coordinate direction \(j\), let \(B_j\) be the pure \(SL(2,\mathbb C)\) boost fixed by the internal-time tilt of the projected coordinate axis, and \(U_{gh}\in SU(2)\) the spatial spin lift from the golden signed-vector realization. Define
+\[
+A_{gh}=B_jU_{gh}\in SL(2,\mathbb C),\qquad A_{hg}=A_{gh}^{-1}.
+\]
+This is an explicit finite connection ansatz, not the stationary point of an action. Its vector representation preserves \(\eta\) and the proper time orientation.
+
+For an oriented square \(p\), let \(P_{ij},P_{ji}\) be the two ordered Lorentz transports along its two coordinate paths and set \(H_p=P_{ji}^{-1}P_{ij}\). Define the developed coframe closure defect
+\[
+T_p=\sum_{e=(u,w)\in\partial p}P_{v\to u}^{-1}\theta_e.
+\]
+Under local \(S_v\in SL(2,\mathbb C)\), with edge transformation \(A_{vw}\mapsto S_wA_{vw}S_v^{-1}\) and coframe transformation \(\theta_{vw}\mapsto\Lambda(S_v)\theta_{vw}\), the face observables transform as
+\[
+H_p\mapsto\Lambda(S_v)H_p\Lambda(S_v)^{-1},
+\qquad T_p\mapsto\Lambda(S_v)T_p.
+\]
+Thus curvature holonomy and torsion closure are distinct gauge-covariant observables. The implementation reports nonzero curvature and torsion on the 240 squares and numerical Bianchi residuals on the 160 3-cubes. Those residuals verify the finite implementation at the displayed precision; they do not supply a variational Cartan equation, branch-matching rule, manifold spin structure, or continuum limit.
+
