@@ -16,8 +16,14 @@ def test_d4_action_and_irreducible_decomposition_are_exact():
     result = run_audit()
     assert result["D4"]["order"] == 8
     assert result["D4"]["relations_exact"]
-    assert sum(
-        mult * (2 if name == "E" else 1)
-        for name, mult in result["irreducible_decomposition"].items()
-    ) == 3
-    assert all(mult >= 0 for mult in result["irreducible_decomposition"].values())
+    assert result["D4"]["character"] == [3, -3, 3, -3, 3, -3, 3, -3]
+    assert result["D4"]["generator_matrices"]["R"] == [
+        [-1, 0, 0], [0, -1, 0], [0, 0, -1]
+    ]
+    assert result["D4"]["generator_matrices"]["S"] == [
+        [1, 0, 0], [0, 1, 0], [0, 0, 1]
+    ]
+    assert result["irreducible_decomposition"] == {
+        "A1": 0, "A2": 0, "B1": 3, "B2": 0, "E": 0
+    }
+    assert result["dimension_check"] == 3
