@@ -25,8 +25,12 @@ The generator matrices in the computed rational basis are
 \boxed{\rho(R)=-I_3,\qquad \rho(S)=I_3.}
 \]
 They satisfy (R^4=S^2=I) and (SRS=R^{-1}) exactly. The representation
-therefore factors through the quotient (D_4/\langle R^2\rangle\cong
-\mathbb Z_2).
+therefore factors through the quotient by its kernel
+\[
+D_4/\langle R^2,S\rangle\cong\mathbb Z_2.
+\]
+In particular, (R^2) and (S) act trivially, while the coset represented
+by (R) acts by (-I_3).
 
 Using the convention that the one-dimensional irreducible (B_1) has
 (R\mapsto-1), (S\mapsto+1), the decomposition is
