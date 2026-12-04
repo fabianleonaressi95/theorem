@@ -7,9 +7,9 @@
 
 ## 1. Editorial decision
 
-The current 436-line Q6 article is an **architectural first draft only**. It is not the complete theorem paper and must not be submitted or described as one. Its present role is to establish a conservative narrative and prevent unsupported physical claims.
+The current 1,373-line Q6 article (version 0.6) is a **proof-bearing partial draft**, not a complete theorem paper or publication-ready manuscript. It is not the complete theorem paper and must not be submitted or described as one. Its present role is to establish a conservative narrative and prevent unsupported physical claims.
 
-The complete work must collect every theorem, lemma, proposition, exact law, and standard mathematical/physical identity that is **logically necessary for the declared unified construction**, and put its statement and proof in the manuscript. A hyperlink to a source card is provenance, not a substitute for a proof.
+The complete work must collect every theorem, lemma, proposition, exact law, and standard mathematical/physical identity that is **logically necessary for the declared unified construction**, and put its statement and proof in the manuscript. The current cross-repository ledger separately enumerates 311 live primary theorem files, the companion formal suite S01–S51, and the 14-entry overlapping catalogue. A hyperlink to a source card is provenance, not a substitute for a proof.
 
 This does **not** mean copying all unrelated records from the 284-card \`theorems/\` directory into one paper. The inclusion criterion is the dependency closure of the paper's declared mathematical objects and claims. Every inventoried record must nevertheless receive an explicit disposition:
 
@@ -327,3 +327,16 @@ Appendix H now also records:
 - The (SL(2,\mathbb C)) double-cover argument is stated through determinant preservation, its ({\pm I}) kernel and the Lie-algebra isomorphism to (mathfrak{so}(1,3)).
 
 The ledger now maps the newly discovered T146–T170 records to the appropriate appendices or explicitly marks them pending/conditional. This is not yet a full source-by-source proof audit of all 311 files.
+
+
+## 19. Cross-repository reconciliation — companion QLG/RGS repository included
+
+The coverage is not limited to `fabianleonaressi95/theorem`. The companion `fabianleonaressi95/rgs-qlg-quaternion-bridge` has been re-read at main commit `7842c60ff2cf6ce5554fe6d6c528355545293489`. Its three distinct layers are now included in [Q6_CROSS_REPOSITORY_COVERAGE_LEDGER.md](Q6_CROSS_REPOSITORY_COVERAGE_LEDGER.md):
+
+1. **S01–S51:** 51 formal records in `docs/INTEGRATED_MATHEMATICAL_SUITE_FORMALIZATION_2026-11-25.md`, cross-checked against the 51-row `docs/51_STEP_EVIDENCE_MATRIX_2026-11-26.md`. The ledger retains each record's source status, implementation, exact test path, artifact and next obligation.
+2. **14-entry master catalogue:** the 14 stable IDs in `results/catalogue/laws_theorems_registry.json`, with the general catalogue and Phase 6–10 addendum as human-readable sources. These are overlapping summaries, not 14 extra independent theorems.
+3. **Unified graph v5:** 420 nodes / 804 edges at the 27-November snapshot. Its 284 primary theorem count is stale relative to the 4-December live primary tree (311); its 306 declared dependency edges remain explicitly provisional, with 101 ambiguous and 3 unresolved display-ID tokens. No provisional arrow is upgraded to a proof dependency.
+
+The companion suite's exact status boundaries are preserved: S18 curved Mosco is open; S37 general-modulus gap is open; S39's A5 bridge is candidate/open; S48 operator domain is conditional; S50 physical maps remain open; S51 triplet degeneracy is conditional. Tests are evidence of implementation properties only.
+
+The primary generated register currently has 284 unique file paths against 311 live theorem files; 27 exact paths are listed in the primary ledger. The companion dependency graph, primary register and 27-chapter map must be regenerated/reconciled before final release. The full article dependency closure must be decided by mathematical inspection, not by filename, topic hub or graph arrow.
