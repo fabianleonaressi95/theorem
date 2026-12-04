@@ -1,5 +1,5 @@
 import numpy as np
-from scipy.sparse import eye
+from scipy.sparse import csr_matrix, eye
 from scripts.audit_rgs_q6_exact_defect_scaling import exact_defect_decomposition
 
 
@@ -14,6 +14,7 @@ def test_exact_energy_splits_into_coarse_lift_and_positive_defect():
     d0f = np.zeros((7, 8))
     d0f[:, :7] = I1 @ d0c
     d0f[0, 7] = 1.0  # fine-only 0-form direction visible to I1
+    I0, I1 = csr_matrix(I0), csr_matrix(I1)
     rng = np.random.default_rng(20261204)
     Yc = rng.normal(size=(6, 6))
 
