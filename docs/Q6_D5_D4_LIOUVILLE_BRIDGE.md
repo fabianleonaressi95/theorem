@@ -128,7 +128,7 @@ Until these steps are completed, the relation between the M3 D4 action and the p
 - **Exact:** Q6 rational five-mode quotient and saturated rank-124 integer kernel (repository audit).
 - **Exact:** Liouville–Bergman density formula in the stated D5 chart.
 - **Exact conditional lemma:** any real orthogonal five-dimensional D4 representation acting diagonally on \((q,\pi)\) preserves the canonical Liouville measure, \(N\), and the Bergman density.
-- **Open:** deriving the relevant five-dimensional representation from the M3 Q6 orbit complex and constructing an explicit intertwiner.
+- **Refined by exact orbit-edge audit:** the full 256-edge D4 orbit complex has no positive five-dimensional coexact eigenspace; the earlier five-dimensional vertex-Laplacian module therefore cannot be identified with such a coexact sector in this complex. A different quotient/refinement or induced construction is required.
 - **Open:** deriving the Bergman density or its Hua generic-norm regulator as a limit/pushforward of the finite-coupling Wilson fibre marginal.
 
 The formula \(dV_B=N^{-5}d\mu_L\) must not be presented as the evaluation of \(W_{\rm eff}\), nor as a consequence of the rank-five integer quotient.
@@ -318,15 +318,60 @@ J_0B_1=B_1J_1,\qquad J_1B_2=B_2J_2.
 Consequently \(H_1^{\rm orb}\) commutes with every \(J_1\), and each of its
 eigenspaces is a D4 module.
 
-The executable exact-arithmetic construction is
+The exact-arithmetic construction is
 \`audits/audit_m3_d4_orbit_edge_hodge.py\`; its regression tests are in
-\`tests/test_m3_d4_orbit_edge_hodge.py\`. It reports the orbit 2-cell count,
-integer boundary ranks, first Betti number, exact edge-Hodge spectrum, and
-the D4 character traces on every eigenspace. The computation has been
-committed but **has not yet been executed**. In particular, this document
-does not pre-announce a five-dimensional positive eigenspace: its existence,
-eigenvalue, and D4 character are outputs to be established by running the
-audit.
+\`tests/test_m3_d4_orbit_edge_hodge.py\`. An independent exact SymPy
+reconstruction of the same boundary maps and Hodge operators gives the
+following results (the script and regression tests have now been strengthened
+to reproduce these exact values):
+
+- ( |F_{\rm orb}|=384 ) labelled cyclic square cells, but only 352 distinct
+  four-vertex sets; 32 vertex sets occur with two different cyclic boundaries.
+  Those cells must remain separately labelled.
+- (\operatorname{rank}B_1=63), (\operatorname{rank}B_2=190), and
+  (B_1B_2=0), hence
+  [
+  \boxed{\beta_1=256-63-190=3.}
+  ]
+- The full edge Hodge spectrum is
+  [
+  \begin{array}{c|rrrrrrr}
+  \lambda&2&4&6&8&10&12&14\\\hline
+  m_{H_1^{\rm orb}}&14&25&40&69&70&31&4
+  \end{array}
+  ]
+  with zero multiplicity 3.
+- The coexact spectrum is
+  [
+  \begin{array}{c|rrrrrrr}
+  \lambda&2&4&6&8&10&12&14\\\hline
+  m_{H_{1,co}^{\rm orb}}&11&20&29&50&53&24&3
+  \end{array}
+  ]
+  with zero multiplicity 66 = 63 gauge modes + 3 harmonic modes.
+- All eight signed D4 actions are exact chain maps, and every full-Hodge
+  and coexact eigenspace is D4-invariant.
+- **There is no positive five-dimensional coexact eigenspace** in this
+  256-edge orbit complex. Thus the earlier five-dimensional vertex
+  Laplacian module does not reappear as a five-dimensional coexact
+  edge-Hodge module.
+
+On the coexact subspace (\operatorname{im}B_2), after excluding harmonic
+modes, the exact inverse trace is
+[
+\boxed{\operatorname{Tr}_{\operatorname{im}B_2}
+  ((B_2B_2^T)^{-1})=\frac{12221}{420}.}
+]
+This is **not** the trace of an inverse on the whole transverse space:
+(\ker B_1=\operatorname{im}B_2\oplus\mathcal H^1) and
+\(\dim\mathcal H^1=3\). The three harmonic modes must be separated
+(e.g. by fixing their global holonomies/flux sector) before an inverse or
+Gaussian determinant is defined.
+
+The machine-readable result is
+\`reports/m3_d4_orbit_edge_hodge_exact_2026-12-04.json\`. These results
+are exact finite-complex statements; they do not establish a 3+1D continuum
+limit or identify a Maxwell coupling.
 
 The resulting object is an equivariant chain complex. Whether it is a
 regular square CW complex is a separate question: the audit must retain and
