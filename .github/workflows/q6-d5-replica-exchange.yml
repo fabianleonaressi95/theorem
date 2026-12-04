@@ -13,6 +13,7 @@ on:
       - research/q6-d5-replica-overlap-ladder-2026-12-04
       - research/q6-d5-roundtrip-3000-sweeps-2026-12-04
       - research/q6-d5-ti-chain-uncertainty-2026-12-04
+      - research/q6-d5-refined-midbeta-ladder-2026-12-04
     paths:
       - 'src/rgs_q6_d5_replica_exchange.py'
       - 'tests/test_q6_d5_replica_exchange.py'
@@ -52,7 +53,7 @@ jobs:
         run: >-
           python scripts/run_q6_d5_replica_exchange_ti.py
           --beta-max 2 --replicas 15 --chains 4 --sweeps 3000 --burnin 750
-          --step-size 0.04 --leapfrog-steps 5 --ladder-power 1.0 --beta-grid 0,0.16666666666666666,0.3333333333333333,0.4166666666666667,0.5,0.5833333333333334,0.6666666666666666,0.8333333333333333,1,1.1666666666666667,1.3333333333333333,1.5,1.6666666666666667,1.8333333333333333,2 --seed 20261204
+          --step-size 0.04 --leapfrog-steps 5 --ladder-power 1.0 --beta-grid 0,0.25,0.375,0.425,0.475,0.525,0.575,0.625,0.675,0.75,1,1.25,1.5,1.75,2 --seed 20261204
           --output reports/q6_d5_replica_exchange_ti_pilot_ci.json
       - name: Verify the exact lower-bound gate is present and internally consistent
         env:
