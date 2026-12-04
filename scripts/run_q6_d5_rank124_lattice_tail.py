@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from src.rgs_q6_d5_rank124_lattice_tail import build_q6_d5_rank124_reduced_edge_lattice, q6_d5_rank124_lattice_tail_bound
+from src.rgs_q6_d5_rank124_lattice_tail import build_q6_d5_rank124_reduced_edge_lattice, q6_d5_rank124_lattice_tail_bound, q6_d5_rank124_coordinate_projection_tail_bound
 from src.rgs_q6_d5_saturated_kernel_bounds import q6_d5_certified_fiber_tail_bound
 
 def main():
@@ -22,6 +22,12 @@ def main():
         for cutoff in cutoffs
     }
     rank124 = tail_bounds[str(args.edge_l1_cutoff)]
+    coordinate_projection = {
+        str(cutoff): q6_d5_rank124_coordinate_projection_tail_bound(
+            args.beta_time, cutoff, dimension=124, edge_count=192
+        )
+        for cutoff in cutoffs
+    }
     ambient = q6_d5_certified_fiber_tail_bound(args.beta_time, args.edge_l1_cutoff)
     report = {
         "audit": "Q6_D5_RANK124_LATTICE_VOLUME_TAIL",
@@ -33,6 +39,8 @@ def main():
             "triangle_radius_twice": lattice["triangle_radius_twice"],
             "spectral_radius_twice": lattice["spectral_radius_twice"],
             "max_gram_abs_row_sum": lattice["max_gram_abs_row_sum"],
+            "pivot_columns": lattice["pivot_columns"],
+            "pivot_minor_determinant": str(lattice["pivot_minor_determinant"]),
             "covolume_lower_bound": str(lattice["covolume_lower"]),
             "checks": {key: bool(value) for key, value in lattice["checks"].items()},
             "row_norm_square_min": min(lattice["row_norm_squares"]),
@@ -40,6 +48,8 @@ def main():
         },
         "rank124_lattice_tail": rank124,
         "rank124_tail_sensitivity": tail_bounds,
+        "rank124_coordinate_projection_tail": coordinate_projection[str(args.edge_l1_cutoff)],
+        "rank124_coordinate_projection_sensitivity": coordinate_projection,
         "ambient_Z192_tail_comparison": {
             "log_upper_bound": ambient["log_upper_bound"],
             "bound_method": ambient["bound_method"],
