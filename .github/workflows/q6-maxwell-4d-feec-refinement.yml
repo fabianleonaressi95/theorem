@@ -11,7 +11,7 @@ on:
   pull_request:
     paths:
       - "projects/de_rham_benchmark/configs/q6_maxwell_4d_feec.json"
-      - "research/Q6_MAXWELL_4D_FEEC_REFINEMENT.md"
+      - "research/Q6_MAXWELL_4D_FEEC_REFINEMENT_2026-12-04.md"
       - ".github/workflows/q6-maxwell-4d-feec-refinement.yml"
       - "projects/de_rham_benchmark/ddr/**"
       - "projects/de_rham_benchmark/run_feec_study.py"
@@ -37,17 +37,29 @@ jobs:
           from pathlib import Path
           data = json.loads(Path("/tmp/q6-maxwell-4d/feec_results.json").read_text())
           assert len(data["cases"]) == 2
+          failures = []
           for case in data["cases"]:
               assert case["dim"] == 4
               assert [row["N"] for row in case["levels"]] == [1, 2, 3]
               for row in case["levels"]:
                   geom = row["geometry_checks"]
-                  assert geom["min_det_jac"] > 0
-                  assert geom["face_conformity_ok"]
-                  for forms in row["forms"].values():
+                  assert geom["min_det_jac"] > 0, (case["name"], row["N"], "nonpositive Jacobian")
+                  assert geom["face_conformity_ok"], (case["name"], row["N"], "face conformity")
+                  for degree, forms in row["forms"].items():
                       for form in forms:
-                          if "commutator" in form:
-                              assert form["commutator"]["rel_inf_residual"] < 1e-8
+                          comm = form.get("commutator")
+                          if comm is not None and comm["rel_inf_residual"] >= 1e-8:
+                              failures.append({
+                                  "case": case["name"], "N": row["N"],
+                                  "degree": degree, "form": form["name"],
+                                  "rel_inf_residual": comm["rel_inf_residual"],
+                                  "inf_residual": comm["inf_residual"],
+                                  "rhs_inf": comm["rhs_inf"],
+                              })
+          if failures:
+              print("DE RHAM COMMUTATOR FAILURES:")
+              print(json.dumps(failures, indent=2))
+              raise AssertionError(f"{len(failures)} commuting-projection residual(s) exceed 1e-8")
           print("4D FEEC geometry and commuting-projection checks passed")
           PY
       - name: Audit exact Q6 coordinate Q4 inclusion and FEEC prolongation
