@@ -1,0 +1,95 @@
+# Q6 lowest-order cubical FEEC spectral refinement — 2026-12-04
+
+## Question
+
+Does the Q6 2-skeleton admit a geometrically weighted, conforming refinement for
+which a low Hodge spectrum can be followed under mesh refinement, rather than
+using identity cochain weights?
+
+## Model and discretization
+
+The geometric realization assigns the unit Euclidean square metric to each
+of the 240 square 2-cells of the Q6 2-skeleton, glued by the original
+incidence pattern. Every square is subdivided into an n-by-n grid. The
+resulting polyhedral complex is singular along original Q6 edges: five square
+faces meet at each such edge. The target is therefore a stratified/polyhedral
+2-complex with shared-trace continuity, not a smooth six-dimensional cube or
+a smooth 4-manifold.
+
+On each small square use the lowest-order tensor-product cubical FEEC spaces
+\[
+Q_1\Lambda^0\xrightarrow{d}Q^-_1\Lambda^1.
+\]
+The 0-form basis is bilinear nodal Q1. The 1-form basis is
+\[
+(1-y)\,dx,\quad x\,dy,\quad y\,dx,\quad(1-x)\,dy
+\]
+in bottom/right/top/left edge-DOF order. Shared vertices and edges are
+identified globally. Assemble the Euclidean local mass matrices cell by cell;
+for mesh width h=1/n, M0 scales as h^2 and M1 is scale invariant under the
+covariant Piola pullback.
+
+The scalar generalized Hodge problem is
+\[
+D_0^T M_1D_0u=\lambda M_0u.
+\]
+This is a genuine geometric FEEC mass assembly, unlike the identity diagonal
+reference stars in the earlier MQ-006 scaffold.
+
+## Exact combinatorics
+
+For each level n, the cell counts are
+\[
+N_0=64+192(n-1)+240(n-1)^2,\quad
+N_1=192n+480n(n-1),\quad N_2=240n^2.
+\]
+The implementation reconstructs the oriented incidence matrices and checks
+\[
+D_1D_0=0
+\]
+exactly over integer coefficients, together with Euler characteristic 112.
+
+## Numerical spectral screen
+
+The script computes the lowest eight generalized Hodge-0 eigenvalues at
+n=1,2,4,8 with sparse shift-invert eigensolvers. The first positive cluster
+has multiplicity six on all tested levels. The first positive cluster means
+are expected near:
+
+| n | Vertices | Edges | Faces | First positive eigenvalue (sixfold cluster) |
+|---:|---:|---:|---:|---:|
+| 1 | 64 | 192 | 240 | 1.7142857143 |
+| 2 | 496 | 1,344 | 960 | 1.6415192067 |
+| 4 | 2,800 | 6,528 | 3,840 | 1.61865024 |
+| 8 | 13,168 | 28,416 | 15,360 | 1.61252049 |
+
+The observed absolute increments decrease across these four levels. The
+implementation records raw eigenvalues, cluster spread and increments so CI
+can catch regressions. These are finite numerical observations, not a proof
+that the sequence converges to a particular continuum eigenvalue.
+
+## What this does and does not establish
+
+**Established by exact construction/tests:** globally conforming cell
+identification, closed-form cell counts, integer incidence, D1D0=0, Euler
+characteristic, local FEEC mass assembly.
+
+**Numerically verified:** positivity on test vectors and stabilization of the
+lowest positive Hodge-0 cluster over four refinement levels.
+
+**Still open:** a precise self-adjoint operator domain and transmission
+conditions at the singular edges; uniform cochain projections; a discrete
+Rellich/compactness estimate; Mosco liminf and recovery sequence; resolvent
+convergence; convergence of eigenspaces and higher-degree Hodge spectra.
+
+**Not tested:** the user-specific weighted operator K_Q6[A], the Maxwell
+Hodge-1 sector, the Q6-to-4D cut-and-project map, or a continuum Maxwell
+limit. The scalar Hodge-0 study is the first FEEC refinement brick, not a
+substitute for those results.
+
+## Reproduction
+
+\`\`\`bash
+python scripts/audit_q6_whitney_spectral_refinement.py
+python -m pytest tests/test_q6_whitney_spectral_refinement.py -q
+\`\`\`
