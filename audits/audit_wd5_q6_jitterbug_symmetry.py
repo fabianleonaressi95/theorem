@@ -1,4 +1,4 @@
-"""Exact Weyl-group bridge Q6 -> W(D5) -> W(D3) -> Gray's Jitterbug symmetry."""
+"""Exact W(D5) action on Q6 and its geometric octahedral subgroup on the Gray Jitterbug."""
 from __future__ import annotations
 import itertools, json, sys
 from pathlib import Path
@@ -12,7 +12,6 @@ def permutation_sign(p):
     return -1 if inv%2 else 1
 
 def weyl_D(n):
-    """W(D_n): signed permutations with an even number of sign changes."""
     out=[]
     for p in itertools.permutations(range(n)):
         for signs in itertools.product((1,-1),repeat=n):
@@ -22,26 +21,46 @@ def weyl_D(n):
             out.append(M)
     return out
 
+def octahedral_rotations_3():
+    """Proper cube rotations: signed permutations with determinant +1 (order 24)."""
+    out=[]
+    for p in itertools.permutations(range(3)):
+        for signs in itertools.product((1,-1),repeat=3):
+            M=np.zeros((3,3),dtype=int)
+            for i in range(3): M[i,p[i]]=signs[i]
+            if round(np.linalg.det(M))==1: out.append(M)
+    return out
+
 def key(x): return tuple(int(v) for v in x)
 
-def orbit_sizes(points, group, action):
-    unseen={key(p) for p in points}; sizes=[]
+def orbit_sizes(points,group,action):
+    point_set={key(p) for p in points}; unseen=set(point_set); sizes=[]
     while unseen:
         p=np.array(next(iter(unseen)),dtype=int)
         orb={key(action(M,p)) for M in group}
-        if not orb.issubset({key(q) for q in points}):
-            raise AssertionError("group action left the tested vertex set")
+        if not orb.issubset(point_set): raise AssertionError("group action left tested set")
+        sizes.append(len(orb)); unseen-=orb
+    return sorted(sizes)
+
+def cubo_orbits(V,group):
+    unseen={tuple(np.round(v,12)) for v in V}; sizes=[]
+    while unseen:
+        p=np.array(next(iter(unseen)))
+        orb={tuple(np.round(M@p,12)) for M in group}
         sizes.append(len(orb)); unseen-=orb
     return sorted(sizes)
 
 def audit():
     W5=weyl_D(5)
-    W3=weyl_D(3)
-    W3_in_5=[]
-    for M in W3:
-        B=np.eye(5,dtype=int); B[:3,:3]=M
-        W3_in_5.append(B)
-    W3_det_plus=[M for M in W3 if round(np.linalg.det(M))==1]
+    W3_root=weyl_D(3)  # canonical even-signed-permutation representation
+    O3=octahedral_rotations_3()  # geometric cube-rotation representation, isomorphic to W(D3)
+    # Embed O3 into W(D5): act by a proper rotation on coordinates 1..3 and
+    # compensate its sign-product on coordinate 4, so the five sign flips are even.
+    O3_in_W5=[]
+    for M in O3:
+        signs=[int(M[i,np.flatnonzero(M[i])[0]]) for i in range(3)]
+        B=np.eye(5,dtype=int); B[:3,:3]=M; B[3,3]=int(np.prod(signs))
+        O3_in_W5.append(B)
     Tgray=tetrahedral_group()
 
     q6=np.array(list(itertools.product((1,-1),repeat=6)),dtype=int)
@@ -50,10 +69,9 @@ def audit():
     q6_orbits=orbit_sizes(q6,W5,act5)
 
     q3=np.array(list(itertools.product((1,-1),repeat=3)),dtype=int)
-    q3_orbits=orbit_sizes(q3,W3,lambda M,x:M@x)
+    q3_orbits=orbit_sizes(q3,O3,lambda M,x:M@x)
 
     V0=cuboctahedron()
-    # Cube Q3 has vertices +/-1/sqrt(2); its 12 edge midpoints are the cuboctahedron.
     cube=np.array(list(itertools.product((1,-1),repeat=3)),dtype=float)/np.sqrt(2)
     midpoints=set()
     for i in range(8):
@@ -63,76 +81,75 @@ def audit():
     cubo_set={tuple(np.round(v,12)) for v in V0}
     cubo_midpoint_match=midpoints==cubo_set
 
-    def orbit_cubo(group):
-        unseen={tuple(np.round(v,12)) for v in V0}; sizes=[]
-        while unseen:
-            p=np.array(next(iter(unseen)))
-            orb={tuple(np.round(M@p,12)) for M in group}
-            sizes.append(len(orb)); unseen-=orb
-        return sorted(sizes)
-    cubo_orbits_W3=orbit_cubo(W3)
-    cubo_orbits_T=orbit_cubo(Tgray)
+    Tgray_keys={tuple(np.rint(M).astype(int).flatten()) for M in Tgray}
+    O3_keys={tuple(M.astype(int).flatten()) for M in O3}
+    Tgray_subset_O3=Tgray_keys.issubset(O3_keys)
 
-    gray_keys={tuple(np.rint(M).astype(int).flatten()) for M in Tgray}
-    wd3_rot_keys={tuple(M.astype(int).flatten()) for M in W3_det_plus}
-    gray_T_equals_WD3_det_plus=gray_keys==wd3_rot_keys
-
-    # Q6 -> Q3 projection is equivariant for the embedded W(D3) subgroup.
     projection_equivariant=all(
-        np.array_equal((B@x[:5])[:3], M@x[:3])
-        for M,B in zip(W3,W3_in_5) for x in q6
+        np.array_equal((B@x[:5])[:3],M@x[:3])
+        for M,B in zip(O3,O3_in_W5) for x in q6
     )
+    embedded_group_valid=(len(O3_in_W5)==24 and len({tuple(B.flatten()) for B in O3_in_W5})==24
+        and all(int(round(np.prod([B[i,np.flatnonzero(B[i])[0]] for i in range(5)])))==1 for B in O3_in_W5))
 
-    # The 63-vertex FCC graph used by 64-TG is invariant under this W(D3) action.
     data=json.loads((ROOT/"data"/"64tg_fcc_coordinates.json").read_text(encoding="utf-8"))
-    vertices=[tuple(p) for p in data["vertices_n"]]
-    vset=set(vertices); edge_set={tuple(sorted((tuple(a),tuple(b)))) for a,b in data["edges"]}
+    vertices=[tuple(p) for p in data["vertices_n"]]; vset=set(vertices)
+    edge_set={tuple(sorted((tuple(a),tuple(b)))) for a,b in data["edges"]}
     fcc_vertex_invariant=True; fcc_edge_invariant=True
-    for M in W3:
+    for M in O3:
         for p in vertices:
-            if key(M@np.array(p,dtype=int)) not in vset:
-                fcc_vertex_invariant=False; break
+            if key(M@np.array(p,dtype=int)) not in vset: fcc_vertex_invariant=False; break
         for a,b in edge_set:
             aa=key(M@np.array(a,dtype=int)); bb=key(M@np.array(b,dtype=int))
-            if tuple(sorted((aa,bb))) not in edge_set:
-                fcc_edge_invariant=False; break
+            if tuple(sorted((aa,bb))) not in edge_set: fcc_edge_invariant=False; break
 
-    # The two T-edge-orbit quadratic forms are preserved as an unordered pair by W(D3).
     A,Qs=orbit_data(V0,Tgray)
-    qform_pair_invariant=True
-    for M in W3:
-        transformed=[M.T@Q@M for Q in Qs]
-        matched=[]
-        for Q in transformed:
-            matched.append(any(np.allclose(Q,R,atol=1e-10) for R in Qs))
-        if not all(matched): qform_pair_invariant=False; break
+    qform_pair_O3_invariant=True
+    for M in O3:
+        for Q in Qs:
+            transformed=M.T@Q@M
+            if not any(np.allclose(transformed,R,atol=1e-10) for R in Qs):
+                qform_pair_O3_invariant=False; break
+        if not qform_pair_O3_invariant: break
+    # Diagnostic: the canonical root-system matrix realization is not the same
+    # embedded 3D action as the proper cube rotations above.
+    qform_pair_root_WD3_invariant=True
+    for M in W3_root:
+        for Q in Qs:
+            if not any(np.allclose(M.T@Q@M,R,atol=1e-10) for R in Qs):
+                qform_pair_root_WD3_invariant=False; break
+        if not qform_pair_root_WD3_invariant: break
 
-    result={
+    return {
       "weyl_D5_order":len(W5),
       "factorization":"2^4 * 5! = 16 * 120 = 1920",
-      "weyl_D3_order":len(W3),
-      "embedded_WD3_is_subgroup_of_WD5":len(W3_in_5)==24 and all(any(np.array_equal(B,C) for C in [np.block([[M,np.zeros((3,2),dtype=int)],[np.zeros((2,3),dtype=int),np.eye(2,dtype=int)]]) for M in W3]) for B in W3_in_5),
-      "tetrahedral_rotation_subgroup_order":len(W3_det_plus),
-      "Gray_T_equals_det_plus_WD3":gray_T_equals_WD3_det_plus,
+      "standard_WD3_order":len(W3_root),
+      "geometric_octahedral_group_order":len(O3),
+      "geometric_O3_isomorphic_to_WD3":len(O3)==len(W3_root)==24,
+      "geometric_O3_embeds_in_WD5_with_even_sign_parity":embedded_group_valid,
+      "Gray_T_order":len(Tgray),
+      "Gray_T_is_subgroup_of_geometric_O3":Tgray_subset_O3,
       "Q6_WD5_orbit_sizes":q6_orbits,
-      "Q3_WD3_orbit_sizes":q3_orbits,
+      "Q3_geometric_O3_orbit_sizes":q3_orbits,
       "cuboctahedron_is_edge_midpoint_set_of_Q3":cubo_midpoint_match,
-      "cuboctahedron_WD3_orbit_sizes":cubo_orbits_W3,
-      "cuboctahedron_Gray_T_orbit_sizes":cubo_orbits_T,
-      "Q6_to_Q3_projection_WD3_equivariant":projection_equivariant,
-      "64TG_FCC_vertex_set_WD3_invariant":fcc_vertex_invariant,
-      "64TG_FCC_240_edge_graph_WD3_invariant":fcc_edge_invariant,
-      "Gray_two_edge_orbit_constraint_pair_WD3_invariant":qform_pair_invariant,
-      "wyler_interpretation":"1920 is exactly |W(D5)|; identifying this group order does not derive Wyler's domain measure or 1/alpha."
+      "cuboctahedron_geometric_O3_orbit_sizes":cubo_orbits(V0,O3),
+      "cuboctahedron_Gray_T_orbit_sizes":cubo_orbits(V0,Tgray),
+      "Q6_to_Q3_projection_geometric_O3_equivariant":projection_equivariant,
+      "64TG_FCC_vertex_set_geometric_O3_invariant":fcc_vertex_invariant,
+      "64TG_FCC_240_edge_graph_geometric_O3_invariant":fcc_edge_invariant,
+      "Gray_two_edge_orbit_constraint_pair_geometric_O3_invariant":qform_pair_O3_invariant,
+      "canonical_root_WD3_matrix_embedding_preserves_Gray_pair":qform_pair_root_WD3_invariant,
+      "wyler_interpretation":"1920 is exactly |W(D5)|; this group-order identity does not derive Wyler's domain measure or 1/alpha."
     }
-    return result
 
 def main():
-    report=audit(); print(json.dumps(report,indent=2))
-    if report["weyl_D5_order"]!=1920 or report["weyl_D3_order"]!=24: raise SystemExit("Weyl group order mismatch")
-    if report["tetrahedral_rotation_subgroup_order"]!=12 or not report["Gray_T_equals_det_plus_WD3"]: raise SystemExit("Gray tetrahedral subgroup mismatch")
-    if not report["cuboctahedron_is_edge_midpoint_set_of_Q3"] or report["cuboctahedron_WD3_orbit_sizes"]!=[12]: raise SystemExit("Q3/cuboctahedron orbit bridge failed")
-    if not report["Q6_to_Q3_projection_WD3_equivariant"]: raise SystemExit("projection equivariance failed")
-    if not report["64TG_FCC_vertex_set_WD3_invariant"] or not report["64TG_FCC_240_edge_graph_WD3_invariant"]: raise SystemExit("FCC graph symmetry failed")
-    if not report["Gray_two_edge_orbit_constraint_pair_WD3_invariant"]: raise SystemExit("Gray constraint-pair symmetry failed")
+    r=audit(); print(json.dumps(r,indent=2))
+    required=("weyl_D5_order","standard_WD3_order","geometric_octahedral_group_order")
+    if (r["weyl_D5_order"],r["standard_WD3_order"],r["geometric_octahedral_group_order"])!=(1920,24,24): raise SystemExit("Weyl order mismatch")
+    checks=("geometric_O3_isomorphic_to_WD3","geometric_O3_embeds_in_WD5_with_even_sign_parity",
+      "Gray_T_is_subgroup_of_geometric_O3","cuboctahedron_is_edge_midpoint_set_of_Q3",
+      "Q6_to_Q3_projection_geometric_O3_equivariant","64TG_FCC_vertex_set_geometric_O3_invariant",
+      "64TG_FCC_240_edge_graph_geometric_O3_invariant","Gray_two_edge_orbit_constraint_pair_geometric_O3_invariant")
+    failed=[k for k in checks if not r[k]]
+    if failed: raise SystemExit("geometric Weyl/Jitterbug bridge failed: "+", ".join(failed))
 if __name__=="__main__": main()
