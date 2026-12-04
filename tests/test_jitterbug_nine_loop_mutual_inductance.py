@@ -3,6 +3,8 @@ import unittest
 import numpy as np
 
 from audits.jitterbug_nine_loop_mutual_inductance import (
+    subdivided_polygon, triangle_winding, regularized_neumann,
+    build_inductance_matrix, build_nine_loop_run,
     subdivided_polygon, triangle_winding, regularized_neumann, stacked_loop_pack,
     _stack_self_integral,
     build_inductance_matrix, build_nine_loop_run, receiver_triangles_at_frames,

@@ -315,3 +315,61 @@ for a deterministic numerical probe. The resulting generalized spectrum is exact
 **NUMERICALLY_VERIFIED:** the quotient Maxwell matrix has the stated finite-dimensional spectrum for the declared unit page-local masses.
 
 **NOT YET PROVED:** convergence of a soft penalty family as \(\eta\to\infty\), norm-resolvent or Mosco convergence, or uniform estimates under refinement. In particular, adding \(\eta C_0^TC_0\) and \(\eta C_1^TC_1\) to unrelated blocks of a decoupled Laplacian is not automatically a valid Maxwell penalty: the adjoint must be induced by the constrained masses. The new test therefore certifies the compatible **hard quotient** and its adjoint first. A soft-penalty theorem must be built from this quotient form and proved separately; no penalty-convergence claim is made in this PR.
+
+
+## 10. A finite-dimensional soft-penalty limit after the exact vertex quotient
+
+The hard quotient in §9 permits a controlled soft-penalty construction, provided the order of operations is respected. The (C^0) trace is imposed **exactly first**: construct (M_0=P_0^TP_0), (M_1=P_1^TP_1), and the quotient codifferential
+\[
+\delta_1=M_0^{-1}(D_0^{\rm glue})^TM_1,
+\]
+then form the glued stiffness (K_1). This is essential: a penalty acting only on 1-cochains cannot repair a codifferential built with the wrong, decoupled 0-cochain space.
+
+For the remaining (C^1) constraint, write (P=P_1\in\mathbb R^{20\times16}), (C=C_1\in\mathbb R^{4\times20}), and (M=P^TP=M_1\). Since (P) has full column rank and \(\ker C=\operatorname{im}P\), define its left inverse
+\[
+R=(P^TP)^{-1}P^T=M^{-1}P^T.
+\]
+One symmetric nonnegative extension of the quotient energy to the decoupled edge-coordinate space is
+\[
+A=R^TK_1R.
+\]
+Use the ambient Euclidean mass (I_{20}) and the penalized family
+\[
+A_\eta=A+\eta C^TC,\qquad \eta>0.
+\]
+
+This is not an arbitrary addition to the decoupled Maxwell Laplacian. Its defining property is
+\[
+P^TAP=K_1,\qquad P^TIP=M_1.
+\]
+Therefore the restriction of the ambient quadratic form to the constraint kernel is exactly the glued generalized eigenproblem. In particular, the constrained Rayleigh quotient is
+\[
+\frac{x^TAx}{x^Tx}\bigg|_{x=Py}
+=\frac{y^TK_1y}{y^TM_1y}.
+\]
+
+### Finite-dimensional penalty theorem
+
+For fixed finite-dimensional real symmetric (A\), positive semidefinite (C^TC), and Euclidean mass, the min-max principle implies that, as \(\eta\to\infty\):
+
+1. the lowest \(\dim\ker C\) eigenvalues of (A+\eta C^TC) converge, with multiplicity, to the eigenvalues of the restriction of (A) to \(\ker C\), with the induced Euclidean inner product;
+2. the remaining \(\operatorname{rank}C\) eigenvalues diverge to (+\infty\), with leading slopes given by the positive eigenvalues of (C^TC\) on \((\ker C)^\perp\).
+
+Here \(\dim\ker C_1=16\) and \(\operatorname{rank}C_1=4\). Since the four jump rows share the page-zero spine coefficient, \(C_1C_1^T=I_4+\mathbf 1\mathbf 1^T\), with eigenvalues 1 (multiplicity 3) and 5 (multiplicity 1). Thus three eigenvalues grow with slope 1 and one with slope 5, while the other sixteen are the glued spectrum
+\[
+1^{(4)},\quad 2^{(2)},\quad 3^{(8)},\quad 4^{(2)}.
+\]
+The regression evaluates \(\eta=10^2,10^3,10^4\), checks decreasing low-spectrum error, and verifies that exactly four modes become stiff.
+
+### Scope
+
+**PROVED (finite-dimensional penalty principle):** convergence of the finite spectrum to the constrained spectrum follows from the finite-dimensional min-max / penalty argument under the stated symmetric-matrix hypotheses.
+
+**EXACT_CERTIFICATE (model construction):** \(\ker C_1=\operatorname{im}P_1\), \(P_1^TAP_1=K_1\), and \(P_1^TP_1=M_1\).
+
+**NUMERICALLY_VERIFIED:** the five-page sequence at the three finite penalty parameters and the four stiff modes.
+
+**IMPORTANT LIMITATION:** this is a *nested* construction: the (C^0) trace has already been quotiented exactly to define the correct adjoint; only the remaining (C^1) trace is softened. It is not a simultaneous soft penalty for both degrees, nor does it establish Mosco/norm-resolvent convergence on a continuum stratified space, uniformity under cubical refinement, or a physical Maxwell limit. Those questions remain open.
+
+
+The extension of the quotient form away from the constraint kernel is part of the penalty model, not intrinsic data of the glued complex. The constrained limit is intrinsic; finite-parameter corrections may depend on the chosen symmetric extension.

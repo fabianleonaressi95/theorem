@@ -27,6 +27,7 @@ vertices, oriented edges, and oriented square faces. Check:
    A_1=M_1d_0M_0^{-1}d_0^TM_1+d_1^TM_2d_1.
    ]
 4. generalized eigenproblem residuals and leakage of the selected low-six
+   eigenspace under each generator.
    eigenspace under each generator, using the measured M1 Gram matrix in the
    metric projector; direct A1/M1 commutators and transformed eigenvector
    residuals are recorded independently.
@@ -43,6 +44,10 @@ spectral-subspace diagnostic.
 - Only if the selected eigenspace is also invariant may its compressed
   matrices be interpreted as a representation and its commutant be used
   representation-theoretically.
+- If the full operator is equivariant but the reported low-six subspace is
+  not invariant, investigate eigensolver residuals, eigenvalue cluster
+  completeness, or an implementation error in the action before interpreting
+  the compressed commutant.
 - The metric projector must use G=X^T M1 X, namely
   D=G^{-1}X^T M1 T X; assuming G=I without checking it can create a false
   leakage diagnostic. Independently test [A1,T]=0, [M1,T]=0, and the

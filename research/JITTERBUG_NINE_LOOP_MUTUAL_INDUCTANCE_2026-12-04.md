@@ -6,6 +6,7 @@
 
 This step replaces the ideal surface-flux receiver abstraction with explicit conductor centerlines. Each of the eight receiver windings follows the perimeter of one actual rigid triangle on the Gray/Jitterbug branch. A ninth loop is a fixed circular primary. The complete \(9\times9\) inductance matrix is assembled from one regularized polygonal Neumann kernel, including every self term and every source/receiver and receiver/receiver mutual term.
 
+The receiver turns are coincident ideal turns along each perimeter. This makes the path geometrically explicit, but it is not yet a manufacturable winding pack: turn spacing, insulation, leads, crossovers, finite conductor cross-section and thermal limits are omitted.
 Each turn is represented by a separate polygonal filament layer. Receiver turns are translated along the actual triangle normal by a declared centre-to-centre pitch; primary turns are stacked along the source axis. This removes the coincident-turn assumption at the centreline level. It is still not a manufacturable winding pack: finite conductor cross-section, insulation, leads, crossovers, thermal limits and resistance derived from wire geometry are omitted. The regularization radius remains an independent numerical parameter and is not identified with wire radius.
 
 ## Geometric Neumann kernel

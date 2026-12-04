@@ -1,0 +1,27 @@
+name: Jitterbug Wyler nine-loop and covariance audit
+
+on:
+  push:
+    paths:
+      - "scripts/audit_jitterbug_wyler_nine_loop_covariance.py"
+      - "docs/research/jitterbug-wyler-nine-loop-covariance.md"
+      - ".github/workflows/jitterbug-wyler-nine-loop-covariance.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_jitterbug_wyler_nine_loop_covariance.py"
+      - "docs/research/jitterbug-wyler-nine-loop-covariance.md"
+      - ".github/workflows/jitterbug-wyler-nine-loop-covariance.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/audit_jitterbug_wyler_nine_loop_covariance.py
