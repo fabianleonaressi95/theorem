@@ -295,7 +295,7 @@ def hodge1_coexact_sector_audit(mesh: Q6WhitneyMesh, harmonic_dimension: int = 1
             "max_d0_adjoint_coclosed_relative_residual": max(r["d0_adjoint_coclosed_relative_residual"] for r in records),
             "full_hodge1_spectrum_computed": False}
 
-def build_report(levels=(1, 2, 4, 8)) -> dict:
+def build_report(levels=(1, 2, 4, 8), include_coexact: bool = True) -> dict:
     rows = []
     for n in levels:
         mesh = build_q6_whitney_mesh(int(n))
@@ -306,7 +306,8 @@ def build_report(levels=(1, 2, 4, 8)) -> dict:
         cluster_tol = max(1.0e-8, 1.0e-7 * float(positive[0]))
         cluster = positive[positive <= positive[0] + cluster_tol]
         exact_audit = hodge1_exact_sector_audit(mesh, k=8)
-        coexact_audit = hodge1_coexact_sector_audit(mesh, harmonic_dimension=111, positive_modes=5)
+        coexact_audit = (hodge1_coexact_sector_audit(mesh, harmonic_dimension=111, positive_modes=5)
+                         if include_coexact else None)
         rows.append({
             "n": int(n),
             "hodge1_exact_sector": exact_audit,
