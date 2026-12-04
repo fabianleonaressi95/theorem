@@ -517,8 +517,42 @@ The executable audit is scripts/audit_q6_connected_octahedral_chain_64_tetrahedr
 
 This is now a **connected, orientable, face-to-face PL 3-ball** with 64 tetrahedra and an explicit Q6 labelling. It is stronger than the disjoint-star construction in Section 13.
 
-It is not a global straight-line embedding of all 64 tetrahedra in one Euclidean \(\mathbb R^3\): the construction is defined intrinsically by local octahedral coordinates and isometric face gluings. A globally non-overlapping Euclidean realization, and a comparison with Haramein's actual coordinates/orientations, remain separate tasks.
+### 14.4 Exact global Euclidean realization
+
+The face gluings admit an explicit straight-line realization in one Euclidean \(\mathbb R^3\). Let
+\[
+C_k=\frac{2k}{3}(1,1,1),\qquad k=0,\ldots,7.
+\]
+Use the identity orientation for the first octahedron and alternate the following two rational orthogonal matrices thereafter:
+\[
+R_A=\frac13
+\begin{pmatrix}
+-2&1&-2\\
+1&-2&-2\\
+-2&-2&1
+\end{pmatrix},\qquad
+R_B=
+\begin{pmatrix}
+0&-1&0\\
+-1&0&0\\
+0&0&-1
+\end{pmatrix}.
+\]
+Thus \(R_0=I\), \(R_1=R_A\), and for \(k\ge2\), \(R_k=R_A\) when k is odd and \(R_k=R_B\) when k is even. The vertices of star k are
+\[
+C_k,\qquad C_k\pm R_ke_1,\quad
+C_k\pm R_ke_2,\quad C_k\pm R_ke_3.
+\]
+All coordinates are rational. Direct substitution verifies that each prescribed pair of triangular facets has exactly the same three coordinates under its specified axis permutation.
+
+We then apply the **exact separating-axis theorem** to every pair of octahedra. The candidate axes are the face normals of both octahedra and all cross-products of an edge direction from each. All projections are rational, so no tolerance is used:
+- the seven consecutive pairs have maximum interval gap exactly zero and share exactly their prescribed triangular face;
+- the other 21 pairs have a strictly positive separating-axis gap and no common vertex;
+- the eight octahedra therefore have pairwise disjoint interiors, with intersections only along the seven prescribed faces;
+- the union has exactly 35 distinct geometric vertices.
+
+The code records the rational centres and rotation matrices and performs this exact SAT audit in audit_global_embedding; the focused tests require all 28 pairwise checks to pass. Consequently the connected tetrahedral complex is not merely abstract: it has a **global non-overlapping Euclidean realization as a face-to-face chain of eight octahedra, each subdivided into eight tetrahedra**.
 
 Only seven of the twelve prefix-Q3 transitions are used as face gluings (a Hamiltonian path). The other five prefix transitions remain labelled inter-star channels, not additional face adjacencies. This is forced by the local face budget: each tetrahedron already has three internal face-neighbours and has only one outer face available. We do not identify all six Q6 generators with six tetrahedral face-neighbours, which is impossible for a tetrahedron.
 
-**Status:** exact combinatorial construction and local PL-manifold audit; global Euclidean embedding and equivalence to Haramein's specific geometry remain open.
+**Status:** exact Q6 labelling; exact rational global embedding; exact separating-axis non-overlap audit; orientable PL 3-ball and manifold-link checks. Equivalence to Haramein's specific coordinates and the 40+24 construction remains open.
