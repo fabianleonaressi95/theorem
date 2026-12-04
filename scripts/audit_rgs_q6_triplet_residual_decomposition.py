@@ -111,3 +111,5 @@ if __name__ == "__main__":
     p.add_argument("--n", type=int, nargs="+", default=[2, 3, 4])
     a = p.parse_args()
     print(json.dumps(audit_decomposition(a.rgs_bundle, a.a13_bundle, tuple(a.n)), indent=2))
+
+# Reproducible finite-level replay; archive inputs are supplied via the CLI.
