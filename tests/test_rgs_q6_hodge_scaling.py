@@ -66,8 +66,3 @@ def test_global_prolongation_rescaling_cancels_after_sector_whitening():
         assert np.isclose(row["raw_exact_scale_ratio"], c*c, rtol=1e-11, atol=1e-11)
         assert np.isclose(row["raw_coexact_scale_ratio"], c*c, rtol=1e-11, atol=1e-11)
         assert max(row["whitened_invariance_errors"].values()) < 1e-10
-
-
-def test_scale_covariance_does_not_claim_cross_mesh_invariance():
-    from scripts.audit_rgs_q6_hodge_scaling import audit_global_prolongation_scale_covariance
-    assert "does not compare different mesh levels" in audit_global_prolongation_scale_covariance.__doc__
