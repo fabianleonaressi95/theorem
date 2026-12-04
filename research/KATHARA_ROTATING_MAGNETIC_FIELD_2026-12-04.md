@@ -44,7 +44,7 @@ p_1-p_{12}\parallel \hat y,\quad
 \]
 and, for the spiral-stage overlay,
 \[
-p^{(n+1)}_9=T p^{(n)}_{12}\ \text{in the declared source convention},
+T p^{(n)}_9=p^{(n)}_{12}\ \text{in the declared source convention},
 \]
 with the already reconstructed stage map \(T=\sqrt2R_{-\pi/4}\). The precise point/line conventions must be checked against the scan before converting these constraints into a full graph.
 
