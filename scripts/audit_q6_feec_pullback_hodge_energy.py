@@ -1,10 +1,10 @@
 """Pullback consistency audit for the Q6 FEEC Hodge-1 stiffness.
 
-The de Rham prolongations commute and the assembled L2 masses are
-isometric. This audit asks whether the two Hodge-energy summands also pull
-back under the 1-form inclusion. The coexact term should commute from
-d1 I1 = I2 d1 and the 2-form mass isometry. The exact/codifferential term
-need not commute automatically; its defect is measured explicitly.
+The coexact pullback is controlled by d1-commutation and M2-isometry.
+For the exact term, distinguish strong codifferential intertwining from
+the variationally relevant projected identity. The fine codifferential may
+have a component orthogonal to the coarse 0-form image; its squared M0 norm
+is the positive-semidefinite excess in the pulled-back exact energy.
 """
 from __future__ import annotations
 
@@ -37,6 +37,7 @@ def pullback_hodge_energy_audit(n_values=(2, 3, 4)):
         Mc = assemble_l2_masses(coarse)
         Mf = assemble_l2_masses(fine)
         M0c, M1c, M2c = Mc
+        M0f, M1f, M2f = Mf
 
         I0 = P0.astype(float) / (n * n)
         I1 = P1.astype(float) / (n * n)
@@ -50,7 +51,28 @@ def pullback_hodge_energy_audit(n_values=(2, 3, 4)):
         total_c = (exact_c + coexact_c).tocsr()
         total_pullback = (exact_pullback + coexact_pullback).tocsr()
 
-        codifferential_defect = (delta_f @ I1 - I0 @ delta_c).tocsr()
+        fine_codiff_on_coarse = (delta_f @ I1).tocsr()
+        coarse_codiff_image = (I0 @ delta_c).tocsr()
+        strong_codiff_defect = (fine_codiff_on_coarse - coarse_codiff_image).tocsr()
+
+        # M0-orthogonal projection of fine 0-forms onto im(I0).
+        # Mass isometry gives I0.T M0f I0 = M0c.
+        I0_adjoint = csr_matrix(
+            splu(M0c.tocsc()).solve((I0.T @ M0f).toarray())
+        )
+        projected_codiff = (I0_adjoint @ fine_codiff_on_coarse).tocsr()
+        projected_codiff_defect = (projected_codiff - delta_c).tocsr()
+
+        # Orthogonal fine-scale remainder. Its M0 Gram is the exact-energy
+        # excess: I1.T A1_exact,f I1 - A1_exact,c = R.T M0f R.
+        fine_complement = strong_codiff_defect
+        exact_energy_excess = (
+            fine_complement.T @ M0f @ fine_complement
+        ).tocsr()
+        exact_factorization_defect = (
+            exact_pullback - exact_c - exact_energy_excess
+        ).tocsr()
+
         rows.append({
             "n": int(n),
             "coexact_energy_pullback_relative_defect": _relative_frobenius(
@@ -62,9 +84,16 @@ def pullback_hodge_energy_audit(n_values=(2, 3, 4)):
             "full_hodge_energy_pullback_relative_defect": _relative_frobenius(
                 total_pullback - total_c, total_c
             ),
-            "codifferential_intertwining_relative_defect": _relative_frobenius(
-                codifferential_defect, I0 @ delta_c
+            "strong_codifferential_intertwining_relative_defect": _relative_frobenius(
+                strong_codiff_defect, coarse_codiff_image
             ),
+            "projected_codifferential_intertwining_relative_defect": _relative_frobenius(
+                projected_codiff_defect, delta_c
+            ),
+            "exact_energy_excess_factorization_relative_defect": _relative_frobenius(
+                exact_factorization_defect, exact_c
+            ),
+            "exact_energy_excess_frobenius": float(sparse_norm(exact_energy_excess)),
             "coarse_exact_energy_frobenius": float(sparse_norm(exact_c)),
             "coarse_coexact_energy_frobenius": float(sparse_norm(coexact_c)),
         })
@@ -72,7 +101,8 @@ def pullback_hodge_energy_audit(n_values=(2, 3, 4)):
     return {
         "operator": "intrinsic FEEC generalized Hodge-1 stiffness",
         "identity": "I1.T A1_fine I1 versus A1_coarse, split into exact and coexact energies",
-        "expected_exact_structure": "coexact pullback follows from d1 I1=I2 d1 and I2.T M2_f I2=M2_c; codifferential intertwining is separately tested",
+        "coexact_structure": "coexact pullback follows from d1 I1=I2 d1 and I2.T M2_f I2=M2_c",
+        "exact_structure": "projected codifferential intertwining follows from d0 I0=I1 d0 and M1-isometry; the orthogonal fine-scale codifferential remainder contributes a positive-semidefinite exact-energy excess",
         "status": "finite-level variational consistency audit; global spectral convergence OPEN",
         "rows": rows,
     }
