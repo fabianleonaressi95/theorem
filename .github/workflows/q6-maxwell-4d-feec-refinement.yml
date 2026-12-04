@@ -83,8 +83,8 @@ jobs:
       - name: Run 4D grading and bridge regression tests
         run: |
           PYTHONPATH=../.. python -m pytest -q tests/test_4d_form_degree_grading.py tests/test_q6_feec_bridge.py
-      - name: Run Q6 surface FEEC adapter and matrix-free Hodge tests
-        run: PYTHONPATH=../.. python -m pytest -q tests/test_q6_surface_feec_adapter.py
+      - name: Run full-Q6 6D FEEC mass and matrix-free Hodge tests
+        run: PYTHONPATH=../.. python -m pytest -q tests/test_q6_6d_feec.py
       - name: Upload finite-level 4D report
         uses: actions/upload-artifact@v4
         with:
