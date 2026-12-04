@@ -402,3 +402,116 @@ The regression checks exact integer chain-map and trace-kernel identities, posit
 - **EXACT_CERTIFICATE:** \(\mathcal C\mathcal P=0\), rank/nullity, chain-map identities, and the Gram eigenvalue multiplicities \(1^{(9)},5^{(3)}\).
 - **NUMERICALLY_VERIFIED:** computed finite matrices, positivity, harmonic dimensions, and the three penalty values.
 - **OPEN:** geometric Whitney/Hodge mass matrices; a continuum closed-form domain on the stratified book; Mosco or norm-resolvent convergence on a stratified space; uniform estimates under refinement; and any physical Maxwell limit. This finite-dimensional result does not settle those analytic or physical questions.
+
+
+## 12. Geometric cubical Whitney/FEEC masses on the five-page book
+
+Section 11 used identity page-local cochain masses. This section replaces that simplifying inner product with **geometric local mass matrices** for the Euclidean unit square. The result is still a finite five-page benchmark; it is not yet a refinement or continuum theorem.
+
+### Local tensor-product Whitney basis
+
+Use local vertex order \((00,10,01,11)\), local edge order \((\text{bottom},\text{left},\text{top},\text{right})\), and the orientations already encoded by the local incidence matrices. In particular, the right edge is oriented downward, which fixes the negative sign in the vertical off-diagonal mass entry.
+
+For the one-dimensional linear basis on \([0,1]\), set
+\[
+G=\begin{pmatrix}1/3&1/6\\1/6&1/3\end{pmatrix}.
+\]
+The degree-zero tensor-product mass is
+\[
+M_{0,\mathrm{loc}}=G\otimes G
+=\begin{pmatrix}
+1/9&1/18&1/18&1/36\\
+1/18&1/9&1/36&1/18\\
+1/18&1/36&1/9&1/18\\
+1/36&1/18&1/18&1/9
+\end{pmatrix}.
+\]
+For the cubical Whitney 1-form basis, the horizontal and vertical blocks are orthogonal in the Euclidean metric:
+\[
+M_{1,\mathrm{loc}}=
+\begin{pmatrix}
+1/3&0&1/6&0\\
+0&1/3&0&-1/6\\
+1/6&0&1/3&0\\
+0&-1/6&0&1/3
+\end{pmatrix}.
+\]
+The degree-two basis is the constant unit-area form, so
+\[
+M_{2,\mathrm{loc}}=(1).
+\]
+These are integrals of the local tensor-product basis inner products over the unit square, not identity or lumped masses. Both nontrivial local mass matrices are symmetric positive definite.
+
+### Geometric assembly and quotient
+
+Let \(M_{\mathrm{dec}}=\operatorname{diag}(M_{0,\mathrm{dec}},M_{1,\mathrm{dec}},M_{2,\mathrm{dec}})\) be assembled as the direct sum of the five local square contributions. The geometric quotient mass is the pullback
+\[
+M_{\mathrm{q}}=\mathcal P^T M_{\mathrm{dec}}\mathcal P
+=\operatorname{diag}(M_{0,\mathrm{q}},M_{1,\mathrm{q}},M_{2,\mathrm{q}}).
+\]
+This replaces the previous counting masses \(P_k^TP_k\). The quotient differentials remain the same exact glued incidence maps, and their codifferentials are recomputed from the geometric masses:
+\[
+\delta_1=M_{0,\mathrm{q}}^{-1}D_0^TM_{1,\mathrm{q}},
+\qquad
+\delta_2=M_{1,\mathrm{q}}^{-1}D_1^TM_{2,\mathrm{q}}.
+\]
+The three coordinate Hodge stiffnesses are
+\[
+K_0=D_0^TM_{1,\mathrm{q}}D_0,
+\]
+\[
+K_1=M_{1,\mathrm{q}}D_0\delta_1+D_1^TM_{2,\mathrm{q}}D_1,
+\qquad
+K_2=M_{2,\mathrm{q}}D_1\delta_2.
+\]
+The generalized problems are \(K_kx=\lambda M_{k,\mathrm{q}}x\). Thus the metric enters both the energy and the Hilbert adjoint.
+
+### Correctly weighted soft penalty
+
+A geometric mass changes the orthogonal complement of the trace kernel. The ambient left inverse must therefore be mass weighted:
+\[
+R=M_{\mathrm{q}}^{-1}\mathcal P^TM_{\mathrm{dec}},
+\qquad R\mathcal P=I,
+\qquad A=R^TKR.
+\]
+The penalty eigenproblem is now the generalized problem
+\[
+\boxed{(A+\eta\mathcal C^T\mathcal C)x
+=\lambda M_{\mathrm{dec}}x.}
+\]
+It would be incorrect to retain the Euclidean-mass formula from §11 unchanged. In the ambient geometric inner product, the quotient and constraint-normal spaces split orthogonally for this minimum-norm extension. The twelve stiff slopes are the positive eigenvalues of
+\[
+\mathcal C M_{\mathrm{dec}}^{-1}\mathcal C^T,
+\]
+which the assembled unit-square Whitney matrices give as
+\[
+\boxed{(4,4,4,8,8,8,20,24,24,24,40,120).}
+\]
+Consequently the 33 quotient eigenvalues are exactly the union of the degree-wise geometric Hodge spectra, and the 12 stiff eigenvalues are \(\eta\) times the listed slopes for this particular extension.
+
+### Numerical spectrum and status
+
+For the Euclidean unit-square convention above, the degree-wise generalized spectra are:
+
+\[
+\operatorname{spec}(\Delta_0)=
+(0,3^{(4)},12^{(2)},15^{(4)},24),
+\]
+\[
+\operatorname{spec}(\Delta_1)=
+(3^{(4)},12^{(2)},15^{(10)},24^{(2)}),
+\]
+\[
+\operatorname{spec}(\Delta_2)=
+(15^{(4)},24).
+\]
+The multiplicities sum to dimensions 12, 16, and 5 respectively. There is one harmonic 0-form and no harmonic 1- or 2-forms, as expected for this contractible complex with the stated cochain realization.
+
+The regression assembles the local masses, checks positive definiteness, verifies the geometric pullback mass and mass-weighted left inverse, and compares all 45 generalized eigenvalues at \(\eta=10^2,10^3,10^4\) against the exact quotient-plus-stiff-mode split.
+
+- **PROVED (finite-dimensional):** the weighted orthogonal splitting and exact penalty spectrum for the specified cubical Whitney masses and minimum-norm extension.
+- **EXACT_CERTIFICATE:** local mass formulas by basis integration; trace kernel and chain-map identities inherited from the integer quotient maps.
+- **NUMERICALLY_VERIFIED:** positive definiteness, degree-wise generalized spectra, and the 12 geometric penalty slopes and full spectrum at three penalty strengths.
+- **OPEN:** anisotropic/non-unit cell geometry; higher-order cubical or simplicial FEEC spaces; mass assembly on the refined Q6 grid; refinement-uniform spectral estimates; convergence of discrete resolvents/eigenspaces; a closed continuum domain at the book spine and its vertices.
+
+The result is a genuine geometric FEEC mass benchmark on five unit squares, but not a continuum Maxwell convergence theorem and not yet a full-Q6 refinement result.
