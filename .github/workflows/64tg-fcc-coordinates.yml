@@ -14,6 +14,8 @@ on:
       - "data/64tg_fcc_coordinates.json"
       - "scripts/audit_64tg_fcc_coordinates.py"
       - "tests/test_64tg_fcc_coordinates.py"
+      - "scripts/audit_64tg_rigid_cell_face_adjacency.py"
+      - "tests/test_64tg_rigid_cell_face_adjacency.py"
       - ".github/workflows/64tg-fcc-coordinates.yml"
 
 jobs:
