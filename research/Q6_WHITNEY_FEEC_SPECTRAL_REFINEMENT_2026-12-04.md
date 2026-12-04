@@ -56,12 +56,12 @@ n=1,2,4,8 with sparse shift-invert eigensolvers. The first positive cluster
 has multiplicity six on all tested levels. The first positive cluster means
 are expected near:
 
-| n | Vertices | Edges | Faces | First positive eigenvalue (sixfold cluster) |
-|---:|---:|---:|---:|---:|
-| 1 | 64 | 192 | 240 | 1.7142857143 |
-| 2 | 496 | 1,344 | 960 | 1.6415192067 |
-| 4 | 2,800 | 6,528 | 3,840 | 1.61865024 |
-| 8 | 13,168 | 28,416 | 15,360 | 1.61252049 |
+| n | Vertices | Edges | Faces | Cluster multiplicity | First positive eigenvalue |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 64 | 192 | 240 | 6 | 1.7142857143 |
+| 2 | 496 | 1,344 | 960 | 5 | 1.6415192067 |
+| 4 | 2,800 | 6,528 | 3,840 | 5 | 1.6186502408 |
+| 8 | 13,168 | 28,416 | 15,360 | 5 | 1.6125204867 |
 
 The observed absolute increments decrease across these four levels. The
 implementation records raw eigenvalues, detected cluster multiplicity,
