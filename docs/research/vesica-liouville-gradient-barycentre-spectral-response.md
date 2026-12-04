@@ -257,3 +257,49 @@ T097/T098 gradient–barycentre kinematics, weighted by the exact
 chart-level Liouville density, and evaluated by the exact reduced
 quadratic spectral response. Its invariance and physical interpretation
 are concrete, falsifiable open problems.
+
+
+### 6.1 An explicit canonical lift and a proved Liouville-invariance subcase
+
+There is a natural candidate lift for the planar T098 reflection. Choose coordinates
+so that the line of centres is the first coordinate axis, and extend the planar
+reflection to the five real configuration coordinates by
+\[
+R_5=\operatorname{diag}(1,-1,1,1,1).
+\]
+On the cotangent phase space set
+\[
+\widetilde{\mathcal R}(q,p)=(R_5q,R_5p).
+\tag{11}
+\]
+Then \(R_5^TR_5=I\), \(R_5^2=I\), and the block map
+\(A=\operatorname{diag}(R_5,R_5)\) is symplectic:
+\[
+A^T\begin{pmatrix}0&I\\-I&0\end{pmatrix}A
+=\begin{pmatrix}0&I\\-I&0\end{pmatrix}.
+\]
+It is also an involution and \(|\det A|=|\det R_5|^2=1\).
+
+For the stated chart
+\[
+\Phi(q,p)=\frac{\sqrt\omega q+i\,p/\sqrt\omega}{\sqrt{20}},
+\]
+the lift satisfies \(\Phi(\widetilde{\mathcal R}(q,p))=R_5\Phi(q,p)\).
+Because \(R_5\) is real orthogonal,
+\[
+(R_5z)^*(R_5z)=z^*z,\qquad
+|(R_5z)^T(R_5z)|^2=|z^Tz|^2.
+\]
+Therefore \(N(R_5z)=N(z)\), and equation (9) holds exactly for this
+cotangent lift. Thus the \(N^{-5}d\mu_L\) density is invariant under this
+specific extension of the Vesica reflection.
+
+This closes the *existence* and algebraic-invariance subcase of the Liouville
+test. It does not yet prove that this is the physically correct action on
+the actual \(B,D_5\) variables, nor that the model's gradient/barycentre
+operator \(X\) is covariant under it. Those remain separate tests.
+
+The executable regression script at scripts/audit_vesica_liouville_spectral_response.py
+checks the two-circle barycentre reflection, the quadratic response values,
+the \(\mathbb Z_2\) projectors, symplecticity of the cotangent lift, and
+invariance of \(N\) and the pulled-back density on a nontrivial sample.
