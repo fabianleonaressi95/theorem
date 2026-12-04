@@ -33,7 +33,8 @@ selection is deterministic and invariant under that finite group. Define
 [
 L_{mathrm{edge}}[a]=rac12dot a^Tdot a
 -rac{kappa}{2}a^T
-left(I+epsilon W_{mathcal O}+etaPi_-^{(1)}ight)a,
+left(I+epsilon W_{mathcal O}+etaPi_-^{(1)}
+ight)a,
 qquad a(t)inmathcal H^1_{mathrm{orb}}.
 ]
 Here (epsilon) weights a symmetry-invariant edge constitutive
@@ -44,13 +45,17 @@ These are explicit constitutive choices, not parameters inferred from data.
 
 The induced harmonic action is
 [
-ho_T=M^{-1}H^TJ_TH,qquad J_TH=Hho_T,
+
+ho_T=M^{-1}H^TJ_TH,qquad J_TH=H
+ho_T,
 ]
-and (P_-=(I-ho_T)/2). Therefore
+and (P_-=(I-
+ho_T)/2). Therefore
 [
 H^TPi_-^{(1)}H
 =rac12(H^TH-H^TJ_TH)
-=rac12M(I-ho_T)
+=rac12M(I-
+ho_T)
 =MP_-.
 ]
 For (Q=H^TW_{mathcal O}H), substituting (a=Hq) gives
