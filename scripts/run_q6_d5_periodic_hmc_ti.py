@@ -13,7 +13,7 @@ if str(ROOT) not in sys.path:
 from src.rgs_q6_d5_wilson_fiber_torus import smith_torus_parameterization
 from src.rgs_q6_d5_integer_fiber_quotient import build_q6_d5_rational_integer_quotient
 from src.rgs_q6_d5_saturated_kernel_bounds import build_q6_d5_saturated_integer_kernel
-from src.rgs_q6_d5_periodic_hmc import thermodynamic_integration
+from src.rgs_q6_d5_periodic_hmc import replica_exchange_thermodynamic_integration
 
 
 def build_q6_edge_map():
@@ -35,7 +35,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--beta-max", type=float, default=2.0)
     parser.add_argument("--grid-points", type=int, default=9)
-    parser.add_argument("--chains", type=int, default=4)
+    parser.add_argument("--chains", type=int, default=4)\n    parser.add_argument("--replicas", type=int, default=9)
     parser.add_argument("--samples", type=int, default=400)
     parser.add_argument("--burnin", type=int, default=300)
     parser.add_argument("--step-size", type=float, default=0.04)
