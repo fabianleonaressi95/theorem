@@ -34,7 +34,6 @@ def build_q6_edge_map():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--beta-max", type=float, default=2.0)
-    parser.add_argument("--grid-points", type=int, default=9)
     parser.add_argument("--chains", type=int, default=4)
     parser.add_argument("--replicas", type=int, default=9)
     parser.add_argument("--beta-ladder", type=str, default=None)
