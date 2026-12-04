@@ -114,12 +114,15 @@ def _relative_defect(A, B):
 
 def audit_oh16_triplets(rgs_bundle, a13_bundle, n_values=(1, 2, 3, 4)):
     # The archive-backed triplets and edge bridge are loaded by the established audit.
-    from scripts.audit_rgs_q6_anisotropic_triplets import _load_archives
-    from scripts.audit_q6_feec_full_symmetry import _hodge1_stiffness
+    from scripts.audit_rgs_q6_anisotropic_triplets import _load_archives, _edge_order_matches
     A, Q, K0b, archived_edges, hashes = _load_archives(rgs_bundle, a13_bundle)
+    if not np.allclose(A["K0"], K0b, atol=1e-12, rtol=1e-12):
+        raise ValueError("K0 differs between the two supplied archives")
     JA, JB = np.asarray(A["J_A"], float), np.asarray(A["J_B"], float)
     induced = _induced_vertex_permutation()
     coarse = build_q6_two_skeleton_refinement(1)
+    if not _edge_order_matches(coarse, archived_edges):
+        raise ValueError("archived A13 edge ordering does not match the Q6 FEEC edge order")
     adjacency = _q6_adjacency()
     selected = []
     for g, p in induced:
