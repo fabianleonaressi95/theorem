@@ -26,7 +26,7 @@ def main():
             "gram_determinant_exact": str(lattice["gram_determinant"]),
             "fundamental_parallelotope_radius_upper": f'{lattice["radius_twice"]}/2',
             "covolume_lower_bound": str(lattice["covolume_lower"]),
-            "checks": lattice["checks"],
+            "checks": {key: bool(value) for key, value in lattice["checks"].items()},
             "row_norm_square_min": min(lattice["row_norm_squares"]),
             "row_norm_square_max": max(lattice["row_norm_squares"]),
         },
