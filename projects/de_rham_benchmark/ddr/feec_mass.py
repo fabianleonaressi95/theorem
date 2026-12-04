@@ -102,3 +102,112 @@ def consistent_hodge_matrices(mesh, masses):
             energy += Dp.T @ masses[k + 1].toarray() @ Dp
         result.append(energy)
     return result
+
+
+def assemble_q6_surface_masses(mesh):
+    """Assemble consistent FEEC M0, M1, M2 on a refined Q6 2-skeleton.
+
+    mesh follows the Q6WhitneyMesh data contract: n, vertices, edges
+    (oriented endpoint pairs), and faces (oriented (p00,p10,p11,p01)
+    square cycles). Each square is intrinsically a unit Euclidean square
+    subdivided into n-by-n cells. This is a singular 2-complex embedded in
+    R^6, not a six-dimensional volume mesh.
+
+    The local matrices are the exact tensor-product lowest-order FEEC
+    matrices: Q1 Lambda^0, Q^-_1 Lambda^1, and Q^-_1 Lambda^2. Edge
+    orientation changes are handled by congruence with the local sign
+    matrix. The routine deliberately assembles only degrees 0,1,2.
+    """
+    n = int(mesh.n)
+    if n < 1:
+        raise ValueError("mesh.n must be a positive integer")
+    vertices = tuple(tuple(int(x) for x in v) for v in mesh.vertices)
+    edges = tuple((tuple(int(x) for x in e[0]),
+                   tuple(int(x) for x in e[1])) for e in mesh.edges)
+    faces = tuple(tuple(tuple(int(x) for x in p) for p in f)
+                  for f in mesh.faces)
+    if any(len(v) != 6 for v in vertices):
+        raise ValueError("Q6 surface vertices must have six coordinates")
+    if len(set(vertices)) != len(vertices):
+        raise ValueError("duplicate Q6 surface vertices")
+    if any(len(f) != 4 for f in faces):
+        raise ValueError("each Q6 2-cell must be an oriented four-vertex square")
+
+    vertex_index = {v: i for i, v in enumerate(vertices)}
+    edge_index = {}
+    for i, (a, b) in enumerate(edges):
+        key = tuple(sorted((a, b)))
+        if key in edge_index:
+            raise ValueError("duplicate geometric edge")
+        edge_index[key] = (i, 1 if (a, b) == key else -1)
+
+    # Reference Q1 tensor-product nodal mass, in vertex order 00,10,11,01.
+    one_d = np.asarray([[2.0, 1.0], [1.0, 2.0]], dtype=float) / 6.0
+    coords = ((0, 0), (1, 0), (1, 1), (0, 1))
+    local_m0 = np.asarray([
+        [one_d[x, xx] * one_d[y, yy] for xx, yy in coords]
+        for x, y in coords
+    ]) / (n * n)
+
+    # Q^-_1 Lambda^1 basis: (1-y)dx, x dy, y dx, (1-x)dy.
+    local_m1 = np.zeros((4, 4), dtype=float)
+    for a, b in ((0, 2), (1, 3)):
+        local_m1[a, a] = local_m1[b, b] = 1.0 / 3.0
+        local_m1[a, b] = local_m1[b, a] = 1.0 / 6.0
+
+    r0, c0, v0 = [], [], []
+    r1, c1, v1 = [], [], []
+    r2, c2, v2 = [], [], []
+    for fid, face in enumerate(faces):
+        p00, p10, p11, p01 = face
+        if any(p not in vertex_index for p in face):
+            raise ValueError(f"face {fid} references an unknown vertex")
+        dx = tuple(b - a for a, b in zip(p00, p10))
+        dy = tuple(b - a for a, b in zip(p00, p01))
+        if (sum(abs(v) for v in dx) != 1
+                or sum(abs(v) for v in dy) != 1
+                or sum(abs(a - b) for a, b in zip(dx, dy)) != 2):
+            raise ValueError(f"face {fid} is not an axis-aligned unit square")
+        expected_p10 = tuple(a + b for a, b in zip(p00, dx))
+        expected_p01 = tuple(a + b for a, b in zip(p00, dy))
+        expected_p11 = tuple(a + b + c for a, b, c in zip(p00, dx, dy))
+        if p10 != expected_p10 or p01 != expected_p01 or p11 != expected_p11:
+            raise ValueError(f"face {fid} has inconsistent square-cycle ordering")
+
+        local_vertices = [vertex_index[p] for p in face]
+        local_edges, signs = [], []
+        # All local basis edges are oriented in the positive coordinate direction.
+        for a, b in ((p00, p10), (p10, p11), (p01, p11), (p00, p01)):
+            key = tuple(sorted((a, b)))
+            if key not in edge_index:
+                raise ValueError(f"face {fid} references an unknown edge")
+            eid, _ = edge_index[key]
+            local_edges.append(eid)
+            signs.append(1 if (a, b) == key else -1)
+        signed_m1 = local_m1 * np.outer(signs, signs)
+
+        for a in range(4):
+            for b in range(4):
+                r0.append(local_vertices[a]); c0.append(local_vertices[b])
+                v0.append(local_m0[a, b])
+                r1.append(local_edges[a]); c1.append(local_edges[b])
+                v1.append(signed_m1[a, b])
+        r2.append(fid); c2.append(fid); v2.append(float(n * n))
+
+    nv, ne, nf = len(vertices), len(edges), len(faces)
+    masses = [
+        sp.coo_matrix((v0, (r0, c0)), shape=(nv, nv)).tocsr(),
+        sp.coo_matrix((v1, (r1, c1)), shape=(ne, ne)).tocsr(),
+        sp.coo_matrix((v2, (r2, c2)), shape=(nf, nf)).tocsr(),
+    ]
+    diagnostics = []
+    for k, M in enumerate(masses):
+        M.sum_duplicates()
+        M.eliminate_zeros()
+        asym = M - M.T
+        diagnostics.append({
+            "k": k, "n": int(M.shape[0]), "nnz": int(M.nnz),
+            "max_abs_asymmetry": float(np.max(np.abs(asym.data))) if asym.nnz else 0.0,
+            "min_diagonal": float(np.min(M.diagonal())) if M.shape[0] else 0.0,
+        })
+    return masses, diagnostics
