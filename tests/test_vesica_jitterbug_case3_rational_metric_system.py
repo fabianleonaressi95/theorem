@@ -55,7 +55,7 @@ def test_cleared_polynomials_match_numeric_metric_forms(exact_system):
     denominator_value = float(common_denominator.subs({
         s_c: sc_value, s_d: sd_value
     }))
-    scale = denominator_value**2
+    scale = 72.0 * denominator_value**2
 
     for index, equation in enumerate(equations):
         exact_value = float(equation.subs(substitutions).evalf())
