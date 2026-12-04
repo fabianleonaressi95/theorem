@@ -355,7 +355,7 @@ For fixed finite-dimensional real symmetric (A\), positive semidefinite (C^TC), 
 1. the lowest \(\dim\ker C\) eigenvalues of (A+\eta C^TC) converge, with multiplicity, to the eigenvalues of the restriction of (A) to \(\ker C\), with the induced Euclidean inner product;
 2. the remaining \(\operatorname{rank}C\) eigenvalues diverge to (+\infty\), with leading slopes given by the positive eigenvalues of (C^TC\) on \((\ker C)^\perp\).
 
-Here \(\dim\ker C_1=16\), \(\operatorname{rank}C_1=4\), and \(C_1C_1^T=2I_4\). Thus four eigenvalues grow with leading slope 2, while the other sixteen converge to the glued spectrum
+Here \(\dim\ker C_1=16\) and \(\operatorname{rank}C_1=4\). Since the four jump rows share the page-zero spine coefficient, \(C_1C_1^T=I_4+\mathbf 1\mathbf 1^T\), with eigenvalues 1 (multiplicity 3) and 5 (multiplicity 1). Thus three eigenvalues grow with leading slope 1 and one with leading slope 5, while the other sixteen converge to the glued spectrum
 \[
 1^{(4)},\quad 2^{(2)},\quad 3^{(8)},\quad 4^{(2)}.
 \]
