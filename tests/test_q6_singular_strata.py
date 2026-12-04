@@ -290,3 +290,111 @@ def test_edge_only_penalty_is_not_the_glued_maxwell_domain():
     assert np.allclose(ev_penalty[:16], constrained_limit, atol=2e-4)
     glued_spectrum = np.array([1, 1, 1, 1, 2, 2] + [3] * 8 + [4, 4])
     assert not np.allclose(constrained_limit, glued_spectrum)
+
+
+
+def five_page_trace_maps_and_constraints():
+    """Build local-to-glued maps and exact jump constraints in C0 and C1."""
+    p0 = np.zeros((20, 12), dtype=np.int64)
+    p1 = np.zeros((20, 16), dtype=np.int64)
+    c0 = np.zeros((8, 20), dtype=np.int64)
+    c1 = np.zeros((4, 20), dtype=np.int64)
+    for page in range(5):
+        # Local page vertices -> global glued vertices.
+        p0[4 * page, 0] = 1
+        p0[4 * page + 1, 1] = 1
+        p0[4 * page + 2, 2 + 2 * page] = 1
+        p0[4 * page + 3, 3 + 2 * page] = 1
+        # Local page edges -> global glued edges.
+        p1[4 * page, 0] = 1
+        for local_edge in range(3):
+            p1[4 * page + 1 + local_edge, 1 + 3 * page + local_edge] = 1
+        if page:
+            # Identify both spine endpoint values with page zero.
+            c0[2 * (page - 1), 0] = 1
+            c0[2 * (page - 1), 4 * page] = -1
+            c0[2 * (page - 1) + 1, 1] = 1
+            c0[2 * (page - 1) + 1, 4 * page + 1] = -1
+            # Identify the spine-edge coefficient with page zero.
+            c1[page - 1, 0] = 1
+            c1[page - 1, 4 * page] = -1
+    return p0, p1, c0, c1
+
+
+def test_compatible_zero_and_one_cochain_trace_constraints():
+    """Both trace kernels define the same quotient cochain complex."""
+    d0g, d1g = five_page_book_complex(glued=True)
+    d0d, d1d = five_page_book_complex(glued=False)
+    p0, p1, c0, c1 = five_page_trace_maps_and_constraints()
+
+    # Exact trace constraints: ker(C_k) = im(P_k), certified by
+    # annihilation plus matching rank/nullity.
+    assert np.array_equal(c0 @ p0, np.zeros((8, 12), dtype=np.int64))
+    assert np.array_equal(c1 @ p1, np.zeros((4, 16), dtype=np.int64))
+    assert np.linalg.matrix_rank(c0) == 8
+    assert np.linalg.matrix_rank(c1) == 4
+    assert np.linalg.matrix_rank(p0) == 12
+    assert np.linalg.matrix_rank(p1) == 16
+    assert 20 - np.linalg.matrix_rank(c0) == np.linalg.matrix_rank(p0)
+    assert 20 - np.linalg.matrix_rank(c1) == np.linalg.matrix_rank(p1)
+
+    # The quotient maps commute with both differentials. This is the
+    # compatibility condition missing from an edge-only penalty.
+    assert np.array_equal(d0d @ p0, p1 @ d0g)
+    assert np.array_equal(d1d @ p1, d1g)
+
+    # Induced local-unit masses and the adjoint are formed AFTER quotienting.
+    m0 = p0.T @ p0
+    m1 = p1.T @ p1
+    m2 = np.eye(5)
+    delta1 = np.linalg.solve(m0, d0g.T @ m1)
+    k1 = m1 @ d0g @ delta1 + d1g.T @ m2 @ d1g
+    ev = _symmetric_generalized_eigenvalues(k1, m1)
+    expected = [1, 1, 1, 1, 2, 2] + [3] * 8 + [4, 4]
+    assert np.allclose(ev, expected, atol=1e-10)
+
+    # The mass-weighted codifferential is the adjoint of D0:
+    # <D0 u,w>_M1 = <u,delta1 w>_M0 for arbitrary cochains.
+    rng = np.random.default_rng(834)
+    u = rng.normal(size=12)
+    w = rng.normal(size=16)
+    lhs = (d0g @ u) @ (m1 @ w)
+    rhs = u @ (m0 @ (delta1 @ w))
+    assert np.isclose(lhs, rhs, atol=1e-11)
+
+
+def test_soft_edge_penalty_converges_after_exact_vertex_quotient():
+    """Finite-dimensional penalty theorem with C0 already quotiented.
+
+    The vertex trace is imposed exactly when constructing the quotient
+    codifferential (hence K_glue). The remaining C1 trace is imposed by
+    eta*C1.T*C1 on the decoupled edge-coordinate space.
+    """
+    d0g, d1g = five_page_book_complex(glued=True)
+    p0, p1, c0, c1 = five_page_trace_maps_and_constraints()
+    m0 = p0.T @ p0
+    m1 = p1.T @ p1
+    m2 = np.eye(5)
+    delta1 = np.linalg.solve(m0, d0g.T @ m1)
+    k_glued = m1 @ d0g @ delta1 + d1g.T @ m2 @ d1g
+
+    # Minimum-norm left inverse of the local-copy injection. This defines
+    # one symmetric nonnegative extension of the quotient form off ker(C1).
+    left_inverse = np.linalg.solve(m1, p1.T)
+    ambient_stiffness = left_inverse.T @ k_glued @ left_inverse
+    assert np.allclose(ambient_stiffness, ambient_stiffness.T, atol=1e-12)
+
+    target = np.array([1, 1, 1, 1, 2, 2] + [3] * 8 + [4, 4], dtype=float)
+    for eta in (1.0e2, 1.0e3, 1.0e4):
+        penalized = ambient_stiffness + eta * (c1.T @ c1)
+        values = np.linalg.eigvalsh(penalized)
+        assert np.allclose(values[:16], target, atol=1e-10)
+        assert np.allclose(values[-4:], eta * np.array([1, 1, 1, 5]), atol=1e-9)
+        # Four constraint-normal modes diverge; C1 C1^T has eigenvalues 1,1,1,5.
+        assert np.count_nonzero(values > 10.0) == 4
+        assert np.all(values[-4:] > 0.5 * eta)
+
+    # The limiting constrained generalized problem is precisely the
+    # quotient problem: P1.T A P1 = K_glue, P1.T P1 = M1.
+    assert np.allclose(p1.T @ ambient_stiffness @ p1, k_glued, atol=1e-11)
+    assert np.array_equal(c1 @ p1, np.zeros((4, 16), dtype=np.int64))

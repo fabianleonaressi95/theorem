@@ -181,6 +181,26 @@ def replica_exchange_ti(
         for r in range(replicas)
     ])
     log_i = float(np.sum(0.5 * (means[:-1] + means[1:]) * np.diff(betas)))
+    # Each chain is an independent replica ladder. Integrating its own beta
+    # means gives a between-chain diagnostic for the complete TI estimator.
+    per_chain_log_i = np.sum(
+        0.5 * (per_chain_means[:, :-1] + per_chain_means[:, 1:])
+        * np.diff(betas)[None, :],
+        axis=1,
+    )
+    ti_chain_mean = float(np.mean(per_chain_log_i))
+    ti_chain_sd = float(np.std(per_chain_log_i, ddof=1))
+    ti_chain_se = float(ti_chain_sd / math.sqrt(chains))
+
+    # A nested coarse-grid comparison is a sensitivity diagnostic, not a
+    # rigorous quadrature-error bound.
+    coarse_indices = np.arange(0, replicas, 2, dtype=int)
+    if coarse_indices[-1] != replicas - 1:
+        coarse_indices = np.append(coarse_indices, replicas - 1)
+    coarse_log_i = float(np.sum(
+        0.5 * (means[coarse_indices[:-1]] + means[coarse_indices[1:]])
+        * np.diff(betas[coarse_indices])
+    ))
     swap_attempt_total = swap_attempt.sum(axis=0)
     swap_accept_total = swap_accept.sum(axis=0)
 
@@ -222,6 +242,28 @@ def replica_exchange_ti(
             "chains_with_at_least_one": int(np.count_nonzero(round_trips.sum(axis=1))),
         },
         "log_scaled_integral_trapezoid": log_i,
+        "ti_chain_diagnostics": {
+            "chain_log_integral_estimates": [float(x) for x in per_chain_log_i],
+            "mean_log_integral": ti_chain_mean,
+            "sample_standard_deviation": ti_chain_sd,
+            "standard_error_between_independent_chains": ti_chain_se,
+            "independent_chains": chains,
+            "interpretation": (
+                "empirical between-chain dispersion only; not a certified MCMC "
+                "error bound or confidence guarantee"
+            ),
+        },
+        "beta_grid_sensitivity": {
+            "method": "every_other_beta_node_with_endpoint",
+            "coarse_node_count": int(len(coarse_indices)),
+            "coarse_log_integral_trapezoid": coarse_log_i,
+            "full_grid_log_integral_trapezoid": log_i,
+            "coarse_minus_full": float(coarse_log_i - log_i),
+            "interpretation": (
+                "empirical grid-sensitivity diagnostic only; not a rigorous "
+                "thermodynamic-integration quadrature-error bound"
+            ),
+        },
         "exact_vacuum_lower_bound": {
             "log_value": exact_vacuum_lower_bound_log(t.shape[0], beta_max),
             "formula": "edge_count * log(exp(-beta_max) * I_0(beta_max))",

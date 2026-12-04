@@ -249,3 +249,260 @@ This negative control is important. A penalty on tangential 1-form traces alone 
 - **OPEN:** a penalty family on the full compatible 0-/1-cochain trace system whose resolvents converge to the assembled glued operator; replacement of unit local masses by metric/Whitney mass matrices; uniform estimates as the number of pages and refinement level grow.
 
 No continuum or physical Maxwell claim follows from this local toy spectrum.
+
+
+## 9. Compatible trace quotient: identify C0 and C1 before taking the adjoint
+
+The edge-only negative control in §8.4 leaves the two spine endpoint values duplicated. The corrected algebraic construction therefore introduces **two** jump maps on the five-page decoupled complex:
+
+- (C_0:C^0_{\rm dec}\to\mathbb R^8): four page-to-page comparisons for each of the two spine endpoint values;
+- (C_1:C^1_{\rm dec}\to\mathbb R^4): four comparisons of the five spine-edge coefficients.
+
+Let (P_0:C^0_{\rm glue}\to C^0_{\rm dec}) and (P_1:C^1_{\rm glue}\to C^1_{\rm dec}) be the local-copy injections. The exact constraints are
+
+\[
+C_0P_0=0,\qquad C_1P_1=0,
+\]
+\[
+\ker C_0=\operatorname{im}P_0,\qquad
+\ker C_1=\operatorname{im}P_1.
+\]
+
+The regression certifies the equalities by exact integer annihilation and matching rank/nullity:
+\[
+\operatorname{rank}C_0=8,\quad \operatorname{rank}P_0=12,
+\qquad
+\operatorname{rank}C_1=4,\quad \operatorname{rank}P_1=16.
+\]
+
+The quotient must commute with the differential:
+\[
+D_0^{\rm dec}P_0=P_1D_0^{\rm glue},\qquad
+D_1^{\rm dec}P_1=D_1^{\rm glue}.
+\]
+This is the chain-map compatibility condition. It is stronger than merely forcing equality of the five edge coefficients.
+
+### Adjoint after quotienting
+
+With identity page-local masses, the induced global masses are
+\[
+M_0=P_0^TP_0,\qquad M_1=P_1^TP_1,\qquad M_2=I_5.
+\]
+The codifferential is then defined on the quotient complex, not copied from the five disconnected pages:
+\[
+\delta_1=M_0^{-1}(D_0^{\rm glue})^TM_1.
+\]
+Consequently,
+\[
+K_1=M_1D_0^{\rm glue}\delta_1
+ +(D_1^{\rm glue})^TM_2D_1^{\rm glue},
+\qquad K_1x=\lambda M_1x.
+\]
+The regression additionally checks the adjoint identity
+\[
+\langle D_0u,w\rangle_{M_1}
+=\langle u,\delta_1w\rangle_{M_0}
+\]
+for a deterministic numerical probe. The resulting generalized spectrum is exactly the previously reported glued benchmark
+\[
+1^{(4)},\;2^{(2)},\;3^{(8)},\;4^{(2)}.
+\]
+
+### What this does—and does not—establish
+
+**EXACT_CERTIFICATE:** both trace kernels are precisely the images of their quotient injections; both differentials commute with the quotient; induced masses are positive definite; the codifferential satisfies the mass-adjoint identity.
+
+**NUMERICALLY_VERIFIED:** the quotient Maxwell matrix has the stated finite-dimensional spectrum for the declared unit page-local masses.
+
+**NOT YET PROVED:** convergence of a soft penalty family as \(\eta\to\infty\), norm-resolvent or Mosco convergence, or uniform estimates under refinement. In particular, adding \(\eta C_0^TC_0\) and \(\eta C_1^TC_1\) to unrelated blocks of a decoupled Laplacian is not automatically a valid Maxwell penalty: the adjoint must be induced by the constrained masses. The new test therefore certifies the compatible **hard quotient** and its adjoint first. A soft-penalty theorem must be built from this quotient form and proved separately; no penalty-convergence claim is made in this PR.
+
+
+## 10. A finite-dimensional soft-penalty limit after the exact vertex quotient
+
+The hard quotient in §9 permits a controlled soft-penalty construction, provided the order of operations is respected. The (C^0) trace is imposed **exactly first**: construct (M_0=P_0^TP_0), (M_1=P_1^TP_1), and the quotient codifferential
+\[
+\delta_1=M_0^{-1}(D_0^{\rm glue})^TM_1,
+\]
+then form the glued stiffness (K_1). This is essential: a penalty acting only on 1-cochains cannot repair a codifferential built with the wrong, decoupled 0-cochain space.
+
+For the remaining (C^1) constraint, write (P=P_1\in\mathbb R^{20\times16}), (C=C_1\in\mathbb R^{4\times20}), and (M=P^TP=M_1\). Since (P) has full column rank and \(\ker C=\operatorname{im}P\), define its left inverse
+\[
+R=(P^TP)^{-1}P^T=M^{-1}P^T.
+\]
+One symmetric nonnegative extension of the quotient energy to the decoupled edge-coordinate space is
+\[
+A=R^TK_1R.
+\]
+Use the ambient Euclidean mass (I_{20}) and the penalized family
+\[
+A_\eta=A+\eta C^TC,\qquad \eta>0.
+\]
+
+This is not an arbitrary addition to the decoupled Maxwell Laplacian. Its defining property is
+\[
+P^TAP=K_1,\qquad P^TIP=M_1.
+\]
+Therefore the restriction of the ambient quadratic form to the constraint kernel is exactly the glued generalized eigenproblem. In particular, the constrained Rayleigh quotient is
+\[
+\frac{x^TAx}{x^Tx}\bigg|_{x=Py}
+=\frac{y^TK_1y}{y^TM_1y}.
+\]
+
+### Finite-dimensional penalty theorem
+
+For fixed finite-dimensional real symmetric (A\), positive semidefinite (C^TC), and Euclidean mass, the min-max principle implies that, as \(\eta\to\infty\):
+
+1. the lowest \(\dim\ker C\) eigenvalues of (A+\eta C^TC) converge, with multiplicity, to the eigenvalues of the restriction of (A) to \(\ker C\), with the induced Euclidean inner product;
+2. the remaining \(\operatorname{rank}C\) eigenvalues diverge to (+\infty\), with leading slopes given by the positive eigenvalues of (C^TC\) on \((\ker C)^\perp\).
+
+Here \(\dim\ker C_1=16\) and \(\operatorname{rank}C_1=4\). Since the four jump rows share the page-zero spine coefficient, \(C_1C_1^T=I_4+\mathbf 1\mathbf 1^T\), with eigenvalues 1 (multiplicity 3) and 5 (multiplicity 1). Thus three eigenvalues grow with slope 1 and one with slope 5, while the other sixteen are the glued spectrum
+\[
+1^{(4)},\quad 2^{(2)},\quad 3^{(8)},\quad 4^{(2)}.
+\]
+The regression evaluates \(\eta=10^2,10^3,10^4\), checks decreasing low-spectrum error, and verifies that exactly four modes become stiff.
+
+### Scope
+
+**PROVED (finite-dimensional penalty principle):** convergence of the finite spectrum to the constrained spectrum follows from the finite-dimensional min-max / penalty argument under the stated symmetric-matrix hypotheses.
+
+**EXACT_CERTIFICATE (model construction):** \(\ker C_1=\operatorname{im}P_1\), \(P_1^TAP_1=K_1\), and \(P_1^TP_1=M_1\).
+
+**NUMERICALLY_VERIFIED:** the five-page sequence at the three finite penalty parameters and the four stiff modes.
+
+**IMPORTANT LIMITATION:** this is a *nested* construction: the (C^0) trace has already been quotiented exactly to define the correct adjoint; only the remaining (C^1) trace is softened. It is not a simultaneous soft penalty for both degrees, nor does it establish Mosco/norm-resolvent convergence on a continuum stratified space, uniformity under cubical refinement, or a physical Maxwell limit. Those questions remain open.
+
+
+The extension of the quotient form away from the constraint kernel is part of the penalty model, not intrinsic data of the glued complex. The constrained limit is intrinsic; finite-parameter corrections may depend on the chosen symmetric extension.
+
+
+## 11. Geometric cubical Whitney/FEEC masses on the five-page book
+
+The preceding sections use identity/counting page-local cochain masses. This section replaces that simplifying inner product with **geometric local mass matrices** for the Euclidean unit square. The result is a finite five-page benchmark; it is not yet a refinement or continuum theorem.
+
+### Local tensor-product Whitney basis
+
+Use local vertex order \((00,10,01,11)\), local edge order \((\text{bottom},\text{left},\text{top},\text{right})\), and the orientations encoded by the local incidence matrices. In particular, the right edge is oriented downward, fixing the negative sign in the vertical off-diagonal mass entry.
+
+For the one-dimensional linear basis on \([0,1]\), set
+\[
+G=\begin{pmatrix}1/3&1/6\\1/6&1/3\end{pmatrix}.
+\]
+The degree-zero tensor-product mass is
+\[
+M_{0,\mathrm{loc}}=G\otimes G
+=\begin{pmatrix}
+1/9&1/18&1/18&1/36\\
+1/18&1/9&1/36&1/18\\
+1/18&1/36&1/9&1/18\\
+1/36&1/18&1/18&1/9
+\end{pmatrix}.
+\]
+For the cubical Whitney 1-form basis, the horizontal and vertical blocks are orthogonal in the Euclidean metric:
+\[
+M_{1,\mathrm{loc}}=
+\begin{pmatrix}
+1/3&0&1/6&0\\
+0&1/3&0&-1/6\\
+1/6&0&1/3&0\\
+0&-1/6&0&1/3
+\end{pmatrix}.
+\]
+The degree-two basis is the constant unit-area form, so
+\[
+M_{2,\mathrm{loc}}=(1).
+\]
+These are integrals of the local tensor-product basis inner products over the unit square, not identity or lumped masses. Both nontrivial local mass matrices are symmetric positive definite.
+
+### Geometric assembly and quotient
+
+Let \(M_{\mathrm{dec}}=\operatorname{diag}(M_{0,\mathrm{dec}},M_{1,\mathrm{dec}},M_{2,\mathrm{dec}})\) be assembled as the direct sum of the five local square contributions. The geometric quotient mass is the pullback
+\[
+M_{\mathrm{q}}=\mathcal P^T M_{\mathrm{dec}}\mathcal P
+=\operatorname{diag}(M_{0,\mathrm{q}},M_{1,\mathrm{q}},M_{2,\mathrm{q}}).
+\]
+This replaces the previous counting masses \(P_k^TP_k\). The quotient differentials remain the exact glued incidence maps, and their codifferentials are recomputed from the geometric masses:
+\[
+\delta_1=M_{0,\mathrm{q}}^{-1}D_0^TM_{1,\mathrm{q}},
+\qquad
+\delta_2=M_{1,\mathrm{q}}^{-1}D_1^TM_{2,\mathrm{q}}.
+\]
+The three coordinate Hodge stiffnesses are
+\[
+K_0=D_0^TM_{1,\mathrm{q}}D_0,
+\]
+\[
+K_1=M_{1,\mathrm{q}}D_0\delta_1+D_1^TM_{2,\mathrm{q}}D_1,
+\qquad
+K_2=M_{2,\mathrm{q}}D_1\delta_2.
+\]
+The generalized problems are \(K_kx=\lambda M_{k,\mathrm{q}}x\). Thus the metric enters both the energy and the Hilbert adjoint.
+
+### Correctly weighted soft penalty
+
+A geometric mass changes the orthogonal complement of the trace kernel. The ambient left inverse must therefore be mass weighted:
+\[
+R=M_{\mathrm{q}}^{-1}\mathcal P^TM_{\mathrm{dec}},
+\qquad R\mathcal P=I,
+\qquad A=R^TKR.
+\]
+The penalty eigenproblem is the generalized problem
+\[
+\boxed{(A+\eta\mathcal C^T\mathcal C)x
+=\lambda M_{\mathrm{dec}}x.}
+\]
+It would be incorrect to retain the Euclidean-mass formula from the preceding unit-mass section unchanged. In the ambient geometric inner product, the quotient and constraint-normal spaces split orthogonally for this minimum-norm extension. The twelve stiff slopes are the positive eigenvalues of
+\[
+\mathcal C M_{\mathrm{dec}}^{-1}\mathcal C^T,
+\]
+which the assembled unit-square Whitney matrices give as
+\[
+\boxed{(4,4,4,8,8,8,20,24,24,24,40,120).}
+\]
+Consequently the 33 quotient eigenvalues are exactly the union of the degree-wise geometric Hodge spectra, and the 12 stiff eigenvalues are \(\eta\) times the listed slopes for this particular extension.
+
+### Exact spectra and status
+
+For the Euclidean unit-square convention above, the degree-wise generalized spectra are
+\[
+\operatorname{spec}(\Delta_0)=
+(0,3^{(4)},12^{(2)},15^{(4)},24),
+\]
+\[
+\operatorname{spec}(\Delta_1)=
+(3^{(4)},12^{(2)},15^{(8)},24^{(2)}),
+\]
+\[
+\operatorname{spec}(\Delta_2)=
+(15^{(4)},24).
+\]
+The multiplicities sum to dimensions 12, 16, and 5 respectively. There is one harmonic 0-form and no harmonic 1- or 2-forms, as expected for this contractible complex with the stated cochain realization.
+
+With the local mass entries represented as exact rationals, the degree-wise generalized characteristic polynomials factor as
+\[
+\det(K_0-\lambda M_{0,\mathrm{q}})=
+\frac{25}{2821109907456}\lambda(\lambda-24)
+(\lambda-15)^4(\lambda-12)^2(\lambda-3)^4,
+\]
+\[
+\det(K_1-\lambda M_{1,\mathrm{q}})=
+\frac{5}{241864704}(\lambda-24)^2
+(\lambda-15)^8(\lambda-12)^2(\lambda-3)^4,
+\]
+\[
+\det(K_2-\lambda M_{2,\mathrm{q}})=
+-(\lambda-24)(\lambda-15)^4.
+\]
+The exact characteristic polynomial of the geometric constraint Gram matrix is
+\[
+\det(\lambda I-\mathcal C M_{\mathrm{dec}}^{-1}\mathcal C^T)
+=(\lambda-120)(\lambda-40)(\lambda-24)^3
+(\lambda-20)(\lambda-8)^3(\lambda-4)^3.
+\]
+The regression checks these factorizations over rational arithmetic using SymPy, and independently checks the floating-point generalized penalty spectra for \(\eta=10^2,10^3,10^4\).
+
+- **PROVED (finite-dimensional):** the weighted orthogonal splitting and exact penalty spectrum for the specified cubical Whitney masses and minimum-norm extension.
+- **EXACT_CERTIFICATE:** local mass formulas by basis integration; exact rational characteristic polynomials; the twelve generalized penalty slopes; trace-kernel and chain-map identities inherited from the integer quotient maps.
+- **NUMERICALLY_VERIFIED:** positive definiteness and the full generalized penalty spectra at three penalty strengths.
+- **OPEN:** anisotropic/non-unit cell geometry; higher-order cubical or simplicial FEEC spaces; mass assembly on the refined Q6 grid; refinement-uniform spectral estimates; convergence of discrete resolvents/eigenspaces; a closed continuum domain at the book spine and its vertices.
+
+This is a geometric FEEC mass benchmark on five unit squares, not a continuum Maxwell convergence theorem and not yet a full-Q6 refinement result.
