@@ -249,3 +249,69 @@ This negative control is important. A penalty on tangential 1-form traces alone 
 - **OPEN:** a penalty family on the full compatible 0-/1-cochain trace system whose resolvents converge to the assembled glued operator; replacement of unit local masses by metric/Whitney mass matrices; uniform estimates as the number of pages and refinement level grow.
 
 No continuum or physical Maxwell claim follows from this local toy spectrum.
+
+
+## 9. Compatible trace quotient: identify C0 and C1 before taking the adjoint
+
+The edge-only negative control in §8.4 leaves the two spine endpoint values duplicated. The corrected algebraic construction therefore introduces **two** jump maps on the five-page decoupled complex:
+
+- (C_0:C^0_{\rm dec}\to\mathbb R^8): four page-to-page comparisons for each of the two spine endpoint values;
+- (C_1:C^1_{\rm dec}\to\mathbb R^4): four comparisons of the five spine-edge coefficients.
+
+Let (P_0:C^0_{\rm glue}\to C^0_{\rm dec}) and (P_1:C^1_{\rm glue}\to C^1_{\rm dec}) be the local-copy injections. The exact constraints are
+
+\[
+C_0P_0=0,\qquad C_1P_1=0,
+\]
+\[
+\ker C_0=\operatorname{im}P_0,\qquad
+\ker C_1=\operatorname{im}P_1.
+\]
+
+The regression certifies the equalities by exact integer annihilation and matching rank/nullity:
+\[
+\operatorname{rank}C_0=8,\quad \operatorname{rank}P_0=12,
+\qquad
+\operatorname{rank}C_1=4,\quad \operatorname{rank}P_1=16.
+\]
+
+The quotient must commute with the differential:
+\[
+D_0^{\rm dec}P_0=P_1D_0^{\rm glue},\qquad
+D_1^{\rm dec}P_1=D_1^{\rm glue}.
+\]
+This is the chain-map compatibility condition. It is stronger than merely forcing equality of the five edge coefficients.
+
+### Adjoint after quotienting
+
+With identity page-local masses, the induced global masses are
+\[
+M_0=P_0^TP_0,\qquad M_1=P_1^TP_1,\qquad M_2=I_5.
+\]
+The codifferential is then defined on the quotient complex, not copied from the five disconnected pages:
+\[
+\delta_1=M_0^{-1}(D_0^{\rm glue})^TM_1.
+\]
+Consequently,
+\[
+K_1=M_1D_0^{\rm glue}\delta_1
+ +(D_1^{\rm glue})^TM_2D_1^{\rm glue},
+\qquad K_1x=\lambda M_1x.
+\]
+The regression additionally checks the adjoint identity
+\[
+\langle D_0u,w\rangle_{M_1}
+=\langle u,\delta_1w\rangle_{M_0}
+\]
+for a deterministic numerical probe. The resulting generalized spectrum is exactly the previously reported glued benchmark
+\[
+1^{(4)},\;2^{(2)},\;3^{(8)},\;4^{(2)}.
+\]
+
+### What this does—and does not—establish
+
+**EXACT_CERTIFICATE:** both trace kernels are precisely the images of their quotient injections; both differentials commute with the quotient; induced masses are positive definite; the codifferential satisfies the mass-adjoint identity.
+
+**NUMERICALLY_VERIFIED:** the quotient Maxwell matrix has the stated finite-dimensional spectrum for the declared unit page-local masses.
+
+**NOT YET PROVED:** convergence of a soft penalty family as \(\eta\to\infty\), norm-resolvent or Mosco convergence, or uniform estimates under refinement. In particular, adding \(\eta C_0^TC_0\) and \(\eta C_1^TC_1\) to unrelated blocks of a decoupled Laplacian is not automatically a valid Maxwell penalty: the adjoint must be induced by the constrained masses. The new test therefore certifies the compatible **hard quotient** and its adjoint first. A soft-penalty theorem must be built from this quotient form and proved separately; no penalty-convergence claim is made in this PR.
