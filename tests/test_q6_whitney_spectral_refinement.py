@@ -57,3 +57,15 @@ def test_refinement_spectral_cluster_stabilizes_on_four_levels():
 def test_rejects_invalid_refinement():
     with pytest.raises(ValueError):
         expected_counts(0)
+
+@pytest.mark.parametrize("n", [1, 2, 4, 8])
+def test_hodge1_exact_branch_lifts_hodge0_eigenmodes(n):
+    from scripts.audit_q6_whitney_spectral_refinement import hodge1_exact_sector_audit
+
+    mesh = build_q6_whitney_mesh(n)
+    audit = hodge1_exact_sector_audit(mesh, k=8)
+    assert audit["modes_checked"] >= 5
+    assert audit["max_relative_hodge1_lift_residual"] < 1e-8
+    assert audit["max_d1_exact_lift_l2"] < 1e-10
+    assert audit["coexact_branch_computed"] is False
+    assert audit["full_hodge1_spectrum_computed"] is False
