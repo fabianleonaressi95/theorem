@@ -131,12 +131,12 @@ def solve_q6_time_domain_rl(
     }
 
 
-def run_coupled_audit(ds=0.16, source_segments=128):
+def run_coupled_audit(ds=0.16, source_segments=128, quadrature_order=7):
     geom = build_nonuniform_panel_flux_run(
         ds=ds, edge_length_m=0.1, speed_m_s=0.01, turns=100,
         source_radius_m=0.20, source_segments=source_segments,
         source_dc_current_A=1.0, source_ac_amplitude_A=0.25,
-        source_frequency_hz=2.0, quadrature_order=7)
+        source_frequency_hz=2.0, quadrature_order=quadrature_order)
     n_edges = D0.shape[0]
     resistance = 1.0 + 1e-3*np.arange(n_edges)
     C = D1[np.arange(8), :].T.astype(float)
@@ -155,8 +155,8 @@ def run_coupled_audit(ds=0.16, source_segments=128):
         "max_source_time_emf_V": geom["max_abs_emf_from_source_time_variation_V"],
         "max_total_emf_V": geom["max_abs_emf_total_V"],
         "max_emf_split_residual_V": geom["max_emf_split_residual_V"],
-        "source_segments": source_segments,
-        "path_step_ds": ds,
+        "source_segments": source_segments,\n        "quadrature_order": quadrature_order,
+        "path_step_ds": ds,\n        "quadrature_order": quadrature_order,
     }
     result["times_s"] = geom["times_s"]
     result["panel_emf_motion_V"] = geom["emf_panel_motion_V"]
@@ -187,9 +187,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=None)
     parser.add_argument("--ds", type=float, default=0.16)
-    parser.add_argument("--source-segments", type=int, default=128)
+    parser.add_argument("--source-segments", type=int, default=128)\n    parser.add_argument("--quadrature-order", type=int, choices=(3, 7), default=7)
     args = parser.parse_args()
-    rendered = json.dumps(run_coupled_audit(args.ds, args.source_segments), indent=2)
+    rendered = json.dumps(run_coupled_audit(args.ds, args.source_segments, args.quadrature_order), indent=2)
     if args.output:
         args.output.write_text(rendered+"\n", encoding="utf-8")
     print(rendered)
