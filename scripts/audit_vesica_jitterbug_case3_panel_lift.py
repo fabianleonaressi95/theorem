@@ -49,10 +49,12 @@ def panel_incidence():
     incident = {panel: [edge for edge in edges if panel in edge] for panel in PANEL_LABELS}
     return edges, incident
 
-def assemble(theta_c=0.7, theta_d=1.3):
-    """Assemble normals, linear plane incidence, and quadratic metric rows."""
+def assemble_from_normals(normals):
+    """Assemble the physical panel system from six A,B,C,D,E,F unit normals."""
     names = ("A", "B", "C", "D", "E", "F")
-    normals = configuration(theta_c, theta_d)
+    normals = np.asarray(normals, dtype=float)
+    if normals.shape != (6, 3):
+        raise ValueError(f"expected six 3D normals, got shape {normals.shape}")
     normal_by_panel = {panel: normals[names.index(NORMAL_NODE[label])]
                        for panel, label in PANEL_LABELS.items()}
     edges, incident = panel_incidence()
@@ -82,6 +84,11 @@ def assemble(theta_c=0.7, theta_d=1.3):
         "metric_pairs": metric_pairs, "dap_cosines": dap_cosines,
         "plane_rank": plane_rank, "plane_singular_values": singular_values,
     }
+
+
+def assemble(theta_c=0.7, theta_d=1.3):
+    """Assemble using the original trigonometric spherical parametrization."""
+    return assemble_from_normals(configuration(theta_c, theta_d))
 
 def audit(theta_c=0.7, theta_d=1.3):
     data = assemble(theta_c, theta_d)

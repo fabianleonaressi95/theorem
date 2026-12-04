@@ -1,8 +1,11 @@
+> **Superseded status (2026-12-03, after merged PR #756):** The prerequisite stated below (“nonlinear closure map not yet defined”) was subsequently met by `scripts/audit_vesica_jitterbug_case3_second_order.py`. PR #756 reconstructed the 20-body / 24-revolute ideal DAP mechanism from the Stachel axis geometry, built the nonlinear 120-residual closure map, reconciled its Jacobian against the legacy tangent matrix, and found a stable nonzero left-null Hessian projection. The resulting local second-order obstruction is recorded in `research/VESICA_JITTERBUG_CASE3_SECOND_ORDER_OBSTRUCTION_2026-12-03.md`. This does **not** contradict the separate point-joint eight-panel model in PR #703, whose 36×48 constraint Jacobian has full row rank and whose local constraint set is a 12-manifold (six internal dimensions after quotienting SE(3)). These are different mechanical models: point-joint panels versus the Stachel HEUREKA binary-DAP revolute linkage. Do not mix their mobility conclusions.
+
 # Case-3 second-order integrability: required nonlinear closure data
 
 **Date:** 3 December 2026  
 **Baseline:** `main` at `0e466133b4edac8f7e97e029af8876e396b0ae8e` (merged PR #754)  
 **Status:** second-order compatibility criterion derived; numerical obstruction **not evaluated** because the current lift audit does not define a complete nonlinear 20-body constraint map.
+**Historical status at initial drafting:** second-order compatibility criterion derived; the nonlinear 20-body constraint map was then incomplete. See the superseding status note above for the result after PR #756.
 
 ## 1. Why the next calculation is not yet determined
 

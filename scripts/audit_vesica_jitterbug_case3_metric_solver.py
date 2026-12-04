@@ -242,6 +242,7 @@ def solve_joint_parameter_search(starts=32, max_nfev=1200, seed=20261204, avoid_
     """
     plane_weight = 20.0
     repulsion_distance = 0.05 if avoid_collapses else 0.0  # heuristic only
+    repulsion_distance = 0.05 if avoid_collapses else 0.0  # search heuristic only
     repulsion_weight = 1.0 if avoid_collapses else 0.0
     repulsion_pairs = np.asarray(list(itertools.combinations(range(12), 2)), dtype=int)
     candidates = []
@@ -366,6 +367,15 @@ def main():
                                             avoid_collapses=not args.allow_degenerate)
               if args.joint_parameter_search else
               run_grid(args.grid, args.starts, args.max_nfev))
+    report = (
+        solve_joint_parameter_search(
+            args.starts,
+            args.max_nfev,
+            avoid_collapses=not args.allow_degenerate,
+        )
+        if args.joint_parameter_search
+        else run_grid(args.grid, args.starts, args.max_nfev)
+    )
     rendered = json.dumps(report, indent=2)
     print(rendered)
     if args.output:

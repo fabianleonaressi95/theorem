@@ -79,4 +79,38 @@ This registry separates (i) measured actuator data, (ii) measured magnetic mater
 
 ## Current implementation boundary
 
-The repository contains synthetic/reference implementations of Preisach, Prandtl–Ishlinskii and Bouc–Wen. The Jiles–Atherton scalar quasi-static model is being added with unit-consistent parameters. No model has yet been fitted to the datasets above in this repository. No industrial performance, cost reduction or actuator lifetime claim is made.
+The repository contains reference implementations of Preisach, Prandtl–Ishlinskii and Bouc–Wen, plus a scalar quasi-static Jiles–Atherton simulator and fitting routine in `models/constitutive_hysteresis.py` and `scripts/audit_hysteresis_dataset.py`. The committed `data/Hysteresis_datasets.xlsx` workbook (Zenodo 17053338; byte size and MD5 checked against the record) has been audited by GitHub Actions run [42653094685](https://github.com/fabianleonaressi95/theorem/actions/runs/42653094685): seven material sheets, one complete measured loop per material, and seven in-sample JA calibrations. These are calibration results, **not held-out validation**; one loop per material cannot support leave-one-loop-out validation. The repository also contains local identifiability and antipodal-symmetry diagnostics, but full practical identifiability and Anti-Twin symmetry are not established. No dynamic-loss fit, industrial performance, cost reduction or actuator-lifetime claim is made.
+
+
+## Additional measured-loop sources recovered — 2026-12-03
+
+The following public records were located after the initial registry checkpoint. They are external candidates; no raw archive is copied into this repository and no fit result is claimed until the archive bytes, schema, licence and measurement metadata are inspected.
+
+### Experimental non-standard dynamic hysteresis loops (FeSi)
+
+- Record: https://doi.org/10.5281/zenodo.17579041 (version v1; published 2025-11-11).
+- Authors: Clémentine Delaunay, Luigi Solimene, Olivier de la Barrière, Carlo Stefano Ragusa.
+- Files listed by Zenodo: DatasetCover.pdf (MD5 6e714ca971baa3d93031003dba06c7f2), Ring20_Dataset_Txt.zip (328.0 MB; MD5 b37ee99b7e4f57e0efc8ba12245cf166), and Ring35_Dataset_Txt.zip (267.5 MB; MD5 026d6bc932667b6522032bad008d4ce0). Total record size 595.9 MB.
+- Source description: measured loops on two non-oriented FeSi samples (thick and thin), including sinusoidal conditions, explicitly quasi-static conditions, DC bias and PWM-like excitation.
+- Intended use: the explicitly quasi-static subset is a candidate for scalar quasi-static Jiles–Atherton calibration and, only if independent repeated loops/specimens exist, held-out validation. PWM/DC-biased/dynamic records must be treated separately; a quasi-static JA fit cannot be presented as a dynamic-loss model.
+- Not yet verified: file-level schema, units, sample/condition map, number of independent loops, temperature, waveform details, full checksum verification and the record's data licence. Do not redistribute or add the 595.9 MB archives to Git until these are checked.
+
+### HEFMAG amorphous / nanocrystalline ribbons — measured loss and complex permeability
+
+- Record: https://doi.org/10.5281/zenodo.8292861 (version 1.0.0; published 2023-08-28).
+- Files: PDF (463.4 kB; MD5 af3119dde10beb38c269b0f6b4a575f9) and EMPIR 19ENG06 HEFMAG dataset Co67 & Fmet.zip (120.1 kB; MD5 55c4daeee6e8c25e5cac672f73696c7b).
+- Source description: measured magnetic losses and complex permeability on transverse-field-annealed Co-based amorphous alloys and nanocrystalline Finemet-type ribbons, using fluxmetric and transmission-line methods from DC to high frequency.
+- Intended use: separate loss/permeability benchmark and possible source for a later dynamic-loss audit. Do not assume it is a directly usable quasi-static major-loop dataset until the ZIP and paper are inspected. Its record-level licence is not established by the retrieved landing-page metadata; verify before redistribution.
+
+### Status of the original HEFMAG loop records
+
+- The official HEFMAG project page continues to identify 10.5281/zenodo.5910892 as the primary “Hysteresis Loops Dataset”; its direct Zenodo record metadata/files were not retrievable in this audit. Preserve this as the primary target and do not substitute another record under that DOI.
+- 10.5281/zenodo.5910893 remains a distinct NO/GO sample-loop archive (318.9 kB; MD5 2ae32cfbcf0841e4a320d0adaf4e6355); its Zenodo Rights/License field is blank, so no redistribution is authorised by the evidence currently recorded.
+
+### Execution gate
+
+1. Download candidate archives directly from their record pages and verify the published MD5 values before parsing.
+2. Inspect the cover/data dictionary and raw file headers; record per-file units, sample identity, temperature, excitation waveform, frequency and cycle count.
+3. Keep data partitions by specimen and excitation condition. A held-out loop is independent only if it is not a segment or resampling of a training loop from the same raw trace.
+4. Run scalar quasi-static JA only on explicitly quasi-static loops. Evaluate dynamic records with separately specified dynamic models and physical inputs.
+5. Keep the existing 17053338 workbook result classified as one complete loop per material and in-sample calibration only. The new FeSi record is a candidate source, not yet a completed held-out validation.
