@@ -222,13 +222,20 @@ def commutation_residual(mesh, geometry, form, k, nqf=5, Mnext=None):
     rhs = face_dofs(mesh, geometry, du.eval, k + 1, nqf)
     r = lhs - rhs
     num = float(np.max(np.abs(r)))
-    # normalise by the largest relevant DOF magnitude so that exactly
-    # closed forms (du == 0, rhs ~ 0) still give a meaningful residual
-    scale = max(float(np.max(np.abs(cu))),
-                float(np.max(np.abs(rhs))), 1e-300)
+    # A purely relative denominator is ill-conditioned when the sampled
+    # cochain is zero (e.g. compactly supported bump forms on the N=1
+    # boundary-only grid): both sides then contain roundoff-sized values,
+    # and their ratio can be O(1) although the absolute Stokes defect is
+    # O(machine epsilon).  Use a unit reference floor, appropriate to this
+    # unit reference domain, while retaining the raw absolute defect.
+    cu_inf = float(np.max(np.abs(cu))) if cu.size else 0.0
+    rhs_inf = float(np.max(np.abs(rhs))) if rhs.size else 0.0
+    scale = max(cu_inf, rhs_inf, 1.0)
     out = {"level": k, "inf_residual": num,
            "rel_inf_residual": num / scale,
-           "rhs_inf": float(np.max(np.abs(rhs)))}
+           "normalization_scale": scale,
+           "near_zero_cochain": bool(max(cu_inf, rhs_inf) <= 100 * np.finfo(float).eps),
+           "rhs_inf": rhs_inf}
     if Mnext is not None:
         out["m_norm_residual"] = float(np.sqrt(max(discrete_norm2(r, Mnext), 0.0)))
         out["m_norm_rhs"] = float(np.sqrt(max(discrete_norm2(rhs, Mnext), 0.0)))
@@ -518,14 +525,13 @@ def feec_spectrum(mesh, Mfeec, beta, k_eig=10, k_max=3):
 # Test-form suite
 # ====================================================================== #
 def default_test_forms(dim, seed=0):
-    """Deterministic suite of smooth forms, one per degree plus extras."""
+    """Deterministic smooth test suite with one correctly graded form per degree."""
     from .test_forms import ScalarField, Form
     forms = {}
     f0 = ScalarField.mixed(dim, seed=seed)
     fb = ScalarField.bump(dim)
     forms[0] = [("scalar_mixed", Form(dim, 0, [(f0, ())])),
                 ("scalar_bump", Form(dim, 0, [(fb, ())]))]
-    # generic (non-exact) 1-form: independent coefficients per direction
     f1 = [ScalarField.mixed(dim, seed=seed + 10 + i) for i in range(dim)]
     forms[1] = [
         ("generic_1form", Form(dim, 1, [(f1[i], (i,)) for i in range(dim)])),
@@ -535,17 +541,31 @@ def default_test_forms(dim, seed=0):
     if dim == 2:
         forms[2] = [("top_form", Form.from_scalar_top(dim, f0)),
                     ("compact_top", Form.from_scalar_top(dim, fb))]
-    else:
-        # generic 2-form + top form
-        g01 = ScalarField.mixed(dim, seed=seed + 30)
-        g12 = ScalarField.mixed(dim, seed=seed + 31)
-        forms[2] = [
-            ("generic_2form",
-             Form(dim, 2, [(g01, (0, 1)), (g12, (1, 2))])),
-            ("compact_2form", Form.single(dim, 2, fb, (0, 1))),
-        ]
+        return forms
+
+    g01 = ScalarField.mixed(dim, seed=seed + 30)
+    g12 = ScalarField.mixed(dim, seed=seed + 31)
+    forms[2] = [
+        ("generic_2form", Form(dim, 2, [(g01, (0, 1)), (g12, (1, 2))])),
+        ("compact_2form", Form.single(dim, 2, fb, (0, 1))),
+    ]
+    if dim == 3:
         forms[3] = [("top_form", Form.from_scalar_top(dim, f0)),
                     ("compact_top", Form.from_scalar_top(dim, fb))]
+        return forms
+
+    # In dimensions >=4, degree 3 is not the top degree.  Use genuine
+    # (d-1)-forms there, and reserve degree d for top forms.
+    I0 = tuple(range(dim - 1))
+    I1 = tuple(range(1, dim))
+    g0 = ScalarField.mixed(dim, seed=seed + 40)
+    g1 = ScalarField.mixed(dim, seed=seed + 41)
+    forms[dim - 1] = [
+        (f"generic_{dim-1}form", Form(dim, dim - 1, [(g0, I0), (g1, I1)])),
+        (f"compact_{dim-1}form", Form.single(dim, dim - 1, fb, I0)),
+    ]
+    forms[dim] = [("top_form", Form.from_scalar_top(dim, f0)),
+                  ("compact_top", Form.from_scalar_top(dim, fb))]
     return forms
 
 

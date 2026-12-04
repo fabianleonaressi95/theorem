@@ -24,12 +24,21 @@ def _minor_matrix(inv_g, components):
     return W
 
 
-def assemble_consistent_masses(mesh, geometry):
-    """Assemble sparse consistent Gram matrices for all form degrees."""
+def assemble_consistent_masses(mesh, geometry, max_degree=None):
+    """Assemble sparse consistent Gram matrices through max_degree.
+
+    By default all degrees 0..dim are assembled. For a low-degree operator
+    such as the 1-form Hodge Laplacian, max_degree=2 avoids constructing
+    unused higher-degree mass matrices while retaining the full ambient
+    cubical-cell geometry.
+    """
     d = mesh.dim
+    kmax = d if max_degree is None else int(max_degree)
+    if kmax < 0 or kmax > d:
+        raise ValueError("max_degree must lie between 0 and mesh.dim")
     pts, qw = geometry.xiq, geometry.wq
     masses, diagnostics = [], []
-    for k in range(d + 1):
+    for k in range(kmax + 1):
         components = list(combinations(range(d), k))
         comp_id = {I: j for j, I in enumerate(components)}
         rows, cols, data = [], [], []

@@ -280,6 +280,11 @@ def hodge1_coexact_sector_audit(mesh: Q6WhitneyMesh, harmonic_dimension: int = 1
         raise AssertionError(
             f"exact H2 kernel does not match coarse prolongation: "
             f"defect {prolongation_defect}")
+    harmonic_basis = coarse_basis[np.asarray(prolongation_rows, dtype=int), :]
+    harmonic_basis, _ = np.linalg.qr(harmonic_basis, mode="reduced")
+    harmonic_chain_residual = float(np.linalg.norm(mesh.d1.T @ harmonic_basis))
+    if harmonic_chain_residual > 1.0e-9:
+        raise AssertionError(f"prolonged H2 harmonic basis is not closed: {harmonic_chain_residual}")
     m2_diag = np.asarray(mesh.mass2.diagonal(), dtype=float)
     if np.any(m2_diag <= 0): raise AssertionError("M2 must be positive definite")
     sqrt_m2 = np.sqrt(m2_diag)
@@ -303,6 +308,14 @@ def hodge1_coexact_sector_audit(mesh: Q6WhitneyMesh, harmonic_dimension: int = 1
         harmonic_projection = harmonic_basis @ (harmonic_basis.T @ y2)
         out = apply_h2(y2) + 1.0e4 * harmonic_projection
         return out[:, 0] if one_d else out
+        weighted_y = sqrt_m2 * np.asarray(y)
+        edge_rhs = np.asarray(mesh.d1.T @ weighted_y).ravel()
+        edge_solution = m1_factor.solve(edge_rhs)
+        return sqrt_m2 * np.asarray(mesh.d1 @ edge_solution).ravel()
+    def apply_deflated(y):
+        y = np.asarray(y)
+        harmonic_projection = harmonic_basis @ (harmonic_basis.T @ y)
+        return apply_h2(y) + 1.0e4 * harmonic_projection
     operator = LinearOperator((nf, nf), matvec=apply_deflated, rmatvec=apply_deflated, dtype=float)
     values, vectors = eigsh(operator, k=positive_modes, which="SM", tol=1.0e-8,
                             maxiter=20000, ncv=min(nf, max(2 * positive_modes + 1, 40)),

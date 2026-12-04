@@ -97,6 +97,24 @@ The consulted *Kathara Levels 2 & 3 Foundations* manual contains the heading “
 
 A falsifiable comparison must begin with the diagram itself: digitize vertices/edges and marked angles, document perspective/scale uncertainty, compute incidence and symmetry invariants, and test exact or interval-certified ratio data. Only then compare with Q6/M3/Vesica/Jitterbug through an explicit incidence-preserving map or metric embedding with a stated error bound. Until such a map is constructed, **Kathara/Kristall-to-Q6 correspondence is OPEN**; the ratio identities are exact algebra, and the source terminology is documented, but they are not yet connected by a theorem.
 
+### 2.5 Rotating magnetic fields: Kathara stage comparison and Maxwell/MHD boundary
+
+The rotating-field module is recorded separately in [KATHARA_ROTATING_MAGNETIC_FIELD_2026-12-04.md](KATHARA_ROTATING_MAGNETIC_FIELD_2026-12-04.md), with an exact symbolic audit and regression tests. For balanced three-phase stator axes at \(0,120,240\) degrees and balanced currents, the Ferraris resultant is
+\[
+\mathbf B(t)=\frac{3B_m}{2}(\cos\omega_e t,\sin\omega_e t),
+\]
+with constant magnitude; reversing phase sequence reverses the rotation direction. For \(P\) poles and \(p=P/2\) pole pairs, \(\theta_e=p\theta_m\). In a four-pole machine, 90 mechanical degrees correspond to 180 electrical degrees; the three-phase 120-degree phase separation is electrical, not mechanical.
+
+The normalized Kathara stage rotates by \(-45^\circ\); two stages rotate by \(-90^\circ\). If, conditionally, the Kathara plane is identified with the machine's mechanical field plane, a two-stage Kathara turn maps to \(-180^\circ\) electrical phase in a four-pole machine. This is a geometric phase-step comparison, not a derivation of the stator winding or a physical identification of Kathara centres with coils.
+
+A fixed anisotropic material response can produce a \(2\omega\) scalar modulation under a rotating field, but only through relative rotation between the field and the material axes. The earlier external-\(Q\) torsion ansatz was superseded in merged #209; no claim that magnetic rotation alone generates Cartan torsion is made. S011's \(F_{\mu\nu}\Omega^{\mu\nu}\) term remains a phenomenological candidate, and electromagnetic \(F\), medium vorticity \(\Omega\), and Cartan torsion remain distinct.
+
+The full twelve-centre Kathara diagram has **not** yet been pixel-digitized: only the source-constrained three-centre orbit (6, 9, 12) and the central-axis/width ratios are algebraically reconstructed. The full labelled vertex/edge incidence and coordinate uncertainty are an open extraction task; the new module specifies the required data and does not invent the missing coordinates.
+
+### 2.6 Aquarius: Ohm, Kirchhoff and rotating-flux circuit layer
+
+The earlier Aquarius bridge [PR #701](https://github.com/fabianleonaressi95/theorem/pull/701) already establishes the finite Q6 incidence/Whitney identities for A6–A8, including face-current KCL. The added [AQUARIUS_OHM_KIRCHHOFF_Q6_2026-12-04.md](AQUARIUS_OHM_KIRCHHOFF_Q6_2026-12-04.md) separates the laws that must not be conflated: Ohm is the branch constitutive relation \(v=Ri\); KCL is \(D_0^Ti=b\); KVL is \(D_1v=0\) only in the static zero-flux case, with Faraday correction \(D_1v=-\partial_t\Phi\). The weighted nodal equation and Joule power balance are included with a finite resistor-square audit. This provides a well-defined circuit path from a rotating magnetic flux to induced voltage and current, but it does not derive material resistance, AC impedance, a winding map, or Cartan torsion from Kathara/Kristall geometry.
+
 ## 3. M3 orbit complex, three harmonic modes and Anti-Twin
 
 The orbit-edge complex used in the harmonic calculation has 64 vertices, 256 edges and 384 labelled square 2-cells. Exact ranks are
@@ -202,3 +220,12 @@ remain parallel results until a common operator/lattice map is proved.
 - Finite Q6 Maxwell kernel implementation: [#813](https://github.com/fabianleonaressi95/theorem/pull/813); exact quotient refinements: [#827](https://github.com/fabianleonaressi95/theorem/pull/827).
 
 This note is an index and synthesis. It does not replace the source derivations, tests, machine-readable certificates or the open issue acceptance criteria.
+
+### Aquarius AC circuit extension
+
+The resistor/Kirchhoff layer is extended by [AQUARIUS_Q6_AC_IMPEDANCE_MUTUAL_INDUCTANCE_2026-12-04.md](AQUARIUS_Q6_AC_IMPEDANCE_MUTUAL_INDUCTANCE_2026-12-04.md): a phasor-domain reciprocal RL operator, selected Q6 face-boundary loop coordinates, prescribed Faraday flux forcing, mutual inductance, and numerical checks of KCL/KVL and average Joule power. This is a finite circuit model; physical flux calibration, windings, capacitance and a Kathara-derived inductance remain open.
+
+
+### Rotating-field flux geometry
+
+The Aquarius field-to-flux interface is specified in [AQUARIUS_ROTATING_FIELD_FLUX_MAP_2026-12-04.md](AQUARIUS_ROTATING_FIELD_FLUX_MAP_2026-12-04.md): balanced three-phase field phasor, oriented polygon area vectors, turn-count-weighted flux linkage and Faraday emf. The physical polygon is an explicit input; no Q6 embedding or coil assignment is assumed.
