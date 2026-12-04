@@ -1,3 +1,4 @@
+"""Radial-cone extension of the 64-TG vertex map along the Gray Jitterbug path."""
 """Radial-cone extension of the 64-TG vertex map along the Gray Jitterbug path.
 
 This candidate is tested independently from the graph-harmonic extension.
