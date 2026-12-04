@@ -17,7 +17,7 @@ For an oriented edge-current vector \(i\in\mathbb R^{192}\), define the signed n
 \[
 b=B_1i=D_0^Ti.
 \]
-Here \(b_v\) is the net current entering vertex \(v\) under the chosen edge orientation. Kirchhoff's current law (KCL) is \(D_0^Ti=b_{\rm ext}\); for a source-free interior network, \(D_0^Ti=0\). A face-generated current \(i=D_1^T\psi=B_2\psi\) is automatically divergence-free because \(D_0^TD_1^T=(D_1D_0)^T=0\). This is the exact discrete circulation sector already present in #701.
+Here \(b_v\) is the net current entering vertex \(v\) under the chosen edge orientation. Kirchhoff's current law (KCL) is \(D_0^Ti=b_{\rm ext}\); for a source-free interior network, \(D_0^Ti=0\). A face-generated current \(i=D_1^T\psi=B_2\psi\) is automatically divergence-free because \(D_0^TD_1^T=(D_1D_0)^T=0\). This is the exact discrete circulation sector already present in #701. Moreover, for this particular cubical Q6 complex, the previously certified exact ranks are rank(D0)=63 and rank(D1)=129 (#813). Hence dim ker(D0.T)=192-63=129=rank(D1.T); together with D0.T D1.T=0, this proves ker(D0.T)=im(D1.T) over the reals. Thus every divergence-free 1-current on this finite Q6 complex is a face boundary; there is no residual harmonic 1-current because beta_1=0. This converse is specific to Q6 and should not be generalized to an arbitrary graph or cell complex.
 
 ## 2. Ohm's law as an edge constitutive relation
 
