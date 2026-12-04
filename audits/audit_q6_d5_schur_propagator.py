@@ -21,6 +21,7 @@ This audit computes, over Q/Z:
 from __future__ import annotations
 
 import math
+import numpy as np
 import sympy as sp
 
 from src.rgs_q6_d5_integer_fiber_quotient import (
@@ -167,6 +168,43 @@ def build_q6_d5_schur_propagator():
                 "enumeration problem of issue #84",
             ],
         },
+    }
+
+
+def build_q6_plaquette_schur_complement():
+    """Schur complement for the plaquette (Maxwell) quadratic form.
+
+    Edge-norm (Wilson-Gaussian) weight uses Gram M = cycles cycles^T.
+    The plaquette-Maxwell weight exp(-A^T K A / 2 beta) with
+    K = D1^T D1 (the Q6 Maxwell kernel, see src/q6_maxwell_kernel.py)
+    uses Gram M_K = cycles K cycles^T on the same cycle coordinates.
+    Both fiber integrals share the mode map P = mode_map.
+
+    Result (exact): S_K = S / 12, i.e. the plaquette quotient precision
+    is exactly 12 times the edge-norm precision — the factor being the
+    top Hodge eigenvalue. Runtime ~2 min (exact rational LU solve).
+    """
+    from src.q6_maxwell_kernel import build_q6_maxwell_kernel
+
+    q = build_q6_d5_rational_integer_quotient()
+    cycles = sp.Matrix(q["cycles"].tolist())          # 129 x 192
+    P = q["mode_map_rational"]                        # 129 x 5 rational
+    d = build_q6_maxwell_kernel()
+    K = sp.Matrix(np.asarray(d["K"], dtype=np.int64).tolist())  # 192 x 192
+    M_K = cycles * K * cycles.T                       # 129 x 129 integer
+    S_K = P.T * M_K.LUsolve(P)                        # 5 x 5 rational
+    S_edge = P.T * (cycles * cycles.T).LUsolve(P)     # reuse: = 32(I+U)
+    return {
+        "audit": "Q6_D5_PLAQUETTE_SCHUR_COMPLEMENT",
+        "S_plaquette": S_K,
+        "S_edge": S_edge,
+        "difference_12SK_minus_Sedge": sp.simplify(S_K * 12 - S_edge),
+        "is_exactly_S_over_12": sp.simplify(S_K * 12 - S_edge) == sp.zeros(5, 5),
+        "trace_S_plaquette": sp.trace(S_K),
+        "det_S_plaquette": S_K.det(),
+        "eigenvalues_numeric": np.linalg.eigvalsh(
+            np.array(S_K.tolist(), dtype=float)
+        ).tolist(),
     }
 
 

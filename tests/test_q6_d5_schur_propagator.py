@@ -3,7 +3,10 @@ from __future__ import annotations
 
 import sympy as sp
 
-from audits.audit_q6_d5_schur_propagator import _kernel_basis_z
+from audits.audit_q6_d5_schur_propagator import (
+    _kernel_basis_z,
+    build_q6_plaquette_schur_complement,
+)
 
 
 def test_kernel_basis_z_small_cases():
@@ -39,3 +42,13 @@ def test_kernel_basis_z_saturation():
     # solve B^T y = v over Q; entries must be integers if B saturated
     y = (B * B.T).inv() * B * v
     assert all(x.is_integer for x in y)
+
+
+def test_plaquette_schur_is_exactly_S_over_12():
+    """Exact rational check: plaquette (Maxwell) quotient Schur complement
+    equals the edge-norm one divided by the top Hodge eigenvalue 12.
+    Heavy (~3 min exact rational solves) but fully deterministic."""
+    r = build_q6_plaquette_schur_complement()
+    assert r["is_exactly_S_over_12"]
+    assert r["trace_S_plaquette"] == sp.Rational(80, 3)
+    assert r["det_S_plaquette"] == sp.Rational(65536, 81)
