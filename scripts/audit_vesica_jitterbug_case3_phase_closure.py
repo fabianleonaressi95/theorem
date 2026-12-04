@@ -132,9 +132,6 @@ def reconstruct_centres(system, phases, parities):
         joints[:, None, :] - joints[None, :, :], axis=2
     )
     pair_distances += np.eye(12) * 1e6
-    return {
-        "centres": centres,
-        "joints": joints,
     edge_labels = [f"{left}--{right}" for left, right in system["edge_panels"]]
     coincident_pairs = [
         {"joint_a": edge_labels[i], "joint_b": edge_labels[j],
@@ -258,7 +255,6 @@ def main():
     rendered = json.dumps(report, indent=2)
     print(rendered)
     if args.output:
-        args.output.write_text(rendered + "\\n", encoding="utf-8")
         args.output.write_text(rendered + "\n", encoding="utf-8")
 
 
