@@ -58,7 +58,7 @@ The T068 quadrature correction is
 \[
 \frac12D^2g(c_F):\Sigma_F.
 \]
-For affine \(P_1\) fields, \(D^2g=0\) on each triangle. Consequently the T068/T070 covariance correction is exactly zero on the current P1 trial space. This is not a missing numerical coefficient: it is a structural obstruction to obtaining a nonzero extra spectral level by simply inserting the cell covariance into the P1 affine scalar quadrature formula.
+When the quantity \(g\) to which T068 is applied is itself the affine \(P_1\) scalar observable, \(D^2g=0\) on each triangle and the covariance correction is exactly zero. A nonlinear constitutive density built from \(P_1\) fields can have a nonzero Hessian; its explicit formula and derivatives must be computed rather than assumed to vanish. Thus the direct covariance correction to the affine scalar observable cannot supply a nonzero extra spectral level. A nonzero term requires a \(P_2\)/non-affine observable, a specified nonlinear density, or a separately defined transported-gradient/inter-sheet form.
 
 A nonzero covariance term requires at least one of:
 1. a \(P_2\) or otherwise non-affine field for which the Hessian is defined and nonzero;
@@ -69,7 +69,7 @@ Any such extension must be defined as a bilinear form, checked for mass self-adj
 
 ## 4. Consequence for the Vesica spectral response
 
-The P1 baseline in the parent research note gives the dimensionless spectrum \(\{0,4\}\) (with multiplicities 2 and 4). The direct T068 covariance-Hessian correction vanishes on this P1 space, so it cannot supply the missing 6. The next valid route is to construct a \(P_2\) or transported-gradient extension from T068/T070 and the actual Jitterbug panel transports. Its spectrum, positivity, reflection commutation, and refinement behaviour remain to be tested.
+The P1 baseline in the parent research note gives the dimensionless spectrum \(\{0,4\}\) (with multiplicities 2 and 4). For the affine P1 scalar observable, the direct T068 covariance-Hessian correction vanishes, so that particular correction cannot supply the missing 6. A nonlinear density derived from P1 fields is a distinct candidate and has not yet been assembled as an operator. The next valid route is to construct a \(P_2\) or transported-gradient extension from T068/T070 and the actual Jitterbug panel transports. Its spectrum, positivity, reflection commutation, and refinement behaviour remain to be tested.
 
 The coefficients \(1/120\) and \(1/240\) in
 \[
