@@ -120,7 +120,7 @@ def test_level_one_full_cube_grid_has_position_dependent_edge_pages():
 
 
 def test_level_one_full_cube_grid_has_position_dependent_singular_links():
-    vertices, edges, edge_to_faces = grid_two_skeleton(2)
+    vertices, edges, edge_to_faces, _ = grid_two_skeleton(2)
     assert (len(vertices), len(edges), sum(map(len, edge_to_faces.values())) // 4) == (
         729, 2916, 4860
     )
