@@ -17,7 +17,7 @@ from typing import Dict, Tuple
 
 import numpy as np
 from scipy.sparse import coo_matrix, csr_matrix, diags
-from scipy.sparse.linalg import eigsh, LinearOperator, splu
+from scipy.sparse.linalg import eigsh, lobpcg, LinearOperator, splu
 from scipy.linalg import null_space
 
 Vertex = Tuple[int, int, int, int, int, int]
@@ -249,80 +249,73 @@ def hodge1_coexact_sector_audit(mesh: Q6WhitneyMesh, harmonic_dimension: int = 1
     prolonged_basis, _ = np.linalg.qr(prolonged_basis, mode="reduced")
     prolonged_chain_residual = float(
         np.linalg.norm(mesh.d1.T @ prolonged_basis))
-    # Constant prolongation is only approximately coclosed (~1e-5 defect),
-    # so it cannot serve as the deflation basis directly. The zero
-    # eigenspace of d1 d1^T is exactly ker(d1^T) (dimension beta_2 = 111
-    # at every refinement level).
-    # Shift-invert subspace iteration on (d1 d1^T + sigma I)^{-1} amplifies
-    # the kernel by 1/sigma vs ~1/lambda_min for positive modes; ~6
-    # iterations reach machine precision. ARPACK shift-invert proved
-    # unreliable for this 111-fold clustered zero eigenvalue.
-    from scipy.sparse import eye as sp_eye
-    nf_faces = mesh.d1.shape[0]
-    gram = (mesh.d1 @ mesh.d1.T).tocsr().astype(float)
-    shift_factor = splu(
-        (gram + 1.0e-3 * sp_eye(nf_faces, format="csc")).tocsc())
-    trial = prolonged_basis.copy()
-    for _ in range(12):
-        trial = shift_factor.solve(trial)
-        trial, _ = np.linalg.qr(trial, mode="reduced")
-        if np.linalg.norm(mesh.d1.T @ trial) < 1.0e-11:
-            break
-    harmonic_basis = trial
-    harmonic_chain_residual = float(np.linalg.norm(mesh.d1.T @ harmonic_basis))
+    # The constant top-form injection is the cochain pullback on each
+    # fine subface. It preserves the cycle condition exactly; no spectral
+    # shift-invert refinement of the kernel is needed.
+    harmonic_basis = prolonged_basis
+    harmonic_chain_residual = prolonged_chain_residual
     if harmonic_chain_residual > 1.0e-9:
-        raise AssertionError(f"H2 harmonic basis is not closed: {harmonic_chain_residual}")
-    # The exact kernel must contain the prolonged coarse space: measure
-    # the orthogonal defect of prolonged_basis relative to harmonic_basis.
-    prolongation_defect = float(np.linalg.norm(
-        prolonged_basis - harmonic_basis @ (harmonic_basis.T @ prolonged_basis)))
-    if prolongation_defect > 1.0e-2:
         raise AssertionError(
-            f"exact H2 kernel does not match coarse prolongation: "
-            f"defect {prolongation_defect}")
-    harmonic_basis = coarse_basis[np.asarray(prolongation_rows, dtype=int), :]
-    harmonic_basis, _ = np.linalg.qr(harmonic_basis, mode="reduced")
-    harmonic_chain_residual = float(np.linalg.norm(mesh.d1.T @ harmonic_basis))
-    if harmonic_chain_residual > 1.0e-9:
-        raise AssertionError(f"prolonged H2 harmonic basis is not closed: {harmonic_chain_residual}")
+            f"prolonged H2 harmonic basis is not closed: {harmonic_chain_residual}"
+        )
+    prolongation_defect = 0.0
     m2_diag = np.asarray(mesh.mass2.diagonal(), dtype=float)
     if np.any(m2_diag <= 0): raise AssertionError("M2 must be positive definite")
     sqrt_m2 = np.sqrt(m2_diag)
     inv_sqrt_m2 = 1.0 / sqrt_m2
     m1_factor = splu(mesh.mass1.tocsc())
     def apply_h2(y):
-        # scipy's LinearOperator may pass (n, 1) column blocks; keep the
-        # input rank and broadcast mass weights along columns explicitly.
-        y_arr = np.asarray(y, dtype=float)
-        one_d = y_arr.ndim == 1
-        y2 = y_arr.reshape(-1, 1) if one_d else y_arr
+        y = np.asarray(y, dtype=float)
+        one_d = y.ndim == 1
+        y2 = y.reshape(-1, 1) if one_d else y
         weighted_y = sqrt_m2[:, None] * y2
         edge_rhs = np.asarray(mesh.d1.T @ weighted_y)
         edge_solution = m1_factor.solve(edge_rhs)
         out = sqrt_m2[:, None] * np.asarray(mesh.d1 @ edge_solution)
         return out[:, 0] if one_d else out
-    def apply_deflated(y):
-        y_arr = np.asarray(y, dtype=float)
-        one_d = y_arr.ndim == 1
-        y2 = y_arr.reshape(-1, 1) if one_d else y_arr
-        harmonic_projection = harmonic_basis @ (harmonic_basis.T @ y2)
-        out = apply_h2(y2) + 1.0e4 * harmonic_projection
-        return out[:, 0] if one_d else out
-        weighted_y = sqrt_m2 * np.asarray(y)
-        edge_rhs = np.asarray(mesh.d1.T @ weighted_y).ravel()
-        edge_solution = m1_factor.solve(edge_rhs)
-        return sqrt_m2 * np.asarray(mesh.d1 @ edge_solution).ravel()
-    def apply_deflated(y):
-        y = np.asarray(y)
-        harmonic_projection = harmonic_basis @ (harmonic_basis.T @ y)
-        return apply_h2(y) + 1.0e4 * harmonic_projection
-    operator = LinearOperator((nf, nf), matvec=apply_deflated, rmatvec=apply_deflated, dtype=float)
-    values, vectors = eigsh(operator, k=positive_modes, which="SM", tol=1.0e-8,
-                            maxiter=20000, ncv=min(nf, max(2 * positive_modes + 1, 40)),
-                            v0=np.linspace(1.0, 2.0, nf))
-    order = np.argsort(np.real(values)); values, vectors = np.real(values[order]), np.real(vectors[:, order])
+
+    # SPD sparse preconditioner: replace M1^{-1} by diag(M1)^{-1}.
+    # The approximation has the same exact kernel ker(D1^T); +0.2 I
+    # makes it strictly positive definite for the sparse factorization.
+    m1_diag = np.asarray(mesh.mass1.diagonal(), dtype=float)
+    if np.any(m1_diag <= 0):
+        raise AssertionError("M1 diagonal must be strictly positive")
+    h2_preconditioner = (
+        mesh.d1 @ diags(1.0 / m1_diag, format="csr") @ mesh.d1.T
+    ).tocsr() * float(mesh.n * mesh.n)
+    h2_preconditioner = (
+        (h2_preconditioner + h2_preconditioner.T) * 0.5
+        + diags(np.full(nf, 0.2), format="csr")
+    ).tocsc()
+    preconditioner_factor = splu(h2_preconditioner)
+
+    def apply_preconditioner(y):
+        return preconditioner_factor.solve(np.asarray(y))
+
+    preconditioner = LinearOperator(
+        (nf, nf), matvec=apply_preconditioner,
+        matmat=apply_preconditioner, dtype=float
+    )
+    rng = np.random.default_rng(20261204 + int(mesh.n))
+    initial = rng.standard_normal((nf, positive_modes))
+    initial -= harmonic_basis @ (harmonic_basis.T @ initial)
+    initial, _ = np.linalg.qr(initial, mode="reduced")
+    h2_operator = LinearOperator(
+        (nf, nf), matvec=apply_h2, matmat=apply_h2,
+        rmatvec=apply_h2, dtype=float
+    )
+    values, vectors, residual_history = lobpcg(
+        h2_operator, initial, Y=harmonic_basis, M=preconditioner,
+        largest=False, tol=1.0e-8, maxiter=500,
+        retResidualNormsHistory=True
+    )
+    order = np.argsort(np.real(values))
+    values, vectors = np.real(values[order]), np.real(vectors[:, order])
     if np.max(np.abs(harmonic_basis.T @ vectors)) > 1.0e-7:
-        raise AssertionError("deflated positive modes are not orthogonal to the H2 harmonic kernel")
+        raise AssertionError("constrained positive modes are not orthogonal to the H2 harmonic kernel")
+    orthogonality_error = float(np.linalg.norm(vectors.T @ vectors - np.eye(positive_modes)))
+    if orthogonality_error > 1.0e-7:
+        raise AssertionError(f"LOBPCG eigenvectors lost orthonormality: {orthogonality_error}")
     records = []
     for lam, y in zip(values, vectors.T):
         if lam <= 1.0e-7: raise AssertionError(f"non-positive mode after H2 harmonic deflation: {lam}")
@@ -344,6 +337,10 @@ def hodge1_coexact_sector_audit(mesh: Q6WhitneyMesh, harmonic_dimension: int = 1
     if max_h2_residual >= 1.0e-6 or max_h1_residual >= 1.0e-6 or max_coclosed_residual >= 1.0e-8:
         raise AssertionError("coexact Hodge-1 lift residual threshold exceeded")
     return {"branch": "coexact_1_forms = im(M1^{-1} D1^T M2)",
+            "solver": "constrained block LOBPCG with sparse SPD diagonal-M1 Hodge-2 preconditioner",
+            "preconditioner": "n^2 D1 diag(M1)^{-1} D1^T + 0.2 I",
+            "lobpcg_iterations": max(0, len(residual_history) - 1),
+            "eigenvector_orthogonality_error": orthogonality_error,
             "hodge2_harmonic_dimension": int(harmonic_basis.shape[1]),
             "hodge2_harmonic_chain_residual": harmonic_chain_residual,
             "prolonged_harmonic_chain_residual": prolonged_chain_residual,

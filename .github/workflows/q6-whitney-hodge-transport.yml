@@ -1,0 +1,32 @@
+name: Q6 Whitney Hodge transport audit
+
+on:
+  push:
+    paths:
+      - "scripts/audit_q6_whitney_hodge_transport.py"
+      - "scripts/audit_q6_whitney_spectral_refinement.py"
+      - "tests/test_q6_whitney_hodge_transport.py"
+      - "research/Q6_WHITNEY_HODGE_TRANSPORT_AUDIT_2026-12-04.md"
+      - ".github/workflows/q6-whitney-hodge-transport.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_q6_whitney_hodge_transport.py"
+      - "scripts/audit_q6_whitney_spectral_refinement.py"
+      - "tests/test_q6_whitney_hodge_transport.py"
+      - "research/Q6_WHITNEY_HODGE_TRANSPORT_AUDIT_2026-12-04.md"
+      - ".github/workflows/q6-whitney-hodge-transport.yml"
+  workflow_dispatch:
+
+jobs:
+  q6-whitney-hodge-transport:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy scipy pytest
+      - name: Run nested Whitney injection and Hodge transport tests
+        run: python -m pytest -q tests/test_q6_whitney_hodge_transport.py
+      - name: Emit n=1 to n=2 transport report
+        run: python -m scripts.audit_q6_whitney_hodge_transport
