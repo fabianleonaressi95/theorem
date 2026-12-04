@@ -37,6 +37,7 @@ def main():
     parser.add_argument("--grid-points", type=int, default=9)
     parser.add_argument("--chains", type=int, default=4)
     parser.add_argument("--replicas", type=int, default=9)
+    parser.add_argument("--beta-ladder", type=str, default=None)
     parser.add_argument("--samples", type=int, default=400)
     parser.add_argument("--burnin", type=int, default=300)
     parser.add_argument("--step-size", type=float, default=0.04)
