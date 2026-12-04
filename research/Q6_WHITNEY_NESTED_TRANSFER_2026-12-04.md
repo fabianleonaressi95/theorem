@@ -92,6 +92,15 @@ This is the key structural finding:
 
 So the exceptional \(1\to2\) property is a **near-global algebraic cancellation associated with the midpoint refinement**, not a simple cell-by-cell flux conservation law. The exact rank certificate proves that the cancellation exists at \(n=2\); the radius study localizes where it fails to be local. A symbolic derivation of the midpoint/global cancellation remains open.
 
+At graph radius 3 the edge-star test is now also exact. For the representative coarse edge \((0,0,0,0,0,0)\)--\((1,0,0,0,0,0)\), use the fine point \((1,0,0,0,0,0)\), i.e. the midpoint for \(n=2\) and the one-third point for \(n=3\). The radius-3 support has 62 coarse vertices. Exact rational ranks are:
+
+| Refinement | Local-star rank | Rank after adding target flux row | Result |
+|---|---:|---:|---|
+| \(1\to2\) | 62 | 62 | exact local edge-row inclusion |
+| \(1\to3\) | 62 | 63 | exact obstruction |
+
+The Q6 hyperoctahedral automorphism group is transitive on the 192 original edges and preserves the cubical Whitney masses and prolongation. For \(n=3\), reflection along the edge exchanges the one-third and two-thirds points. Therefore the representative-edge certificate extends to every original edge-interior point at these two refinement levels. Combined with the vanishing face-interior rows and the exact global rank certificate, this gives a finite-dimensional proof of the midpoint-versus-trisection distinction. The support is still near-global (62/64 vertices), not a local law on one page or one edge star.
+
 ## 4. Correct \(2\to3\) comparison: common-refinement L2 transfer
 
 Uniform \(n=2\) and \(n=3\) subdivisions of the same unit square are not nested: their interior coordinate sets \(\{1/2\}\) and \(\{1/3,2/3\}\) are disjoint. Thus there is no canonical nested Whitney inclusion \(V_2\hookrightarrow V_3\).
@@ -140,4 +149,4 @@ results/json/q6_whitney_nested_transfer_2026-12-04.json.
 - **PROVED (exact finite-dimensional rational certificate):** the \(1\to2\) co-closed kernel inclusion for the specified Whitney masses; exact failure at \(1\to3\), with rank excess 129.
 - **PROVED (linear algebra):** the kernel-inclusion/row-space equivalence and the common-refinement transfer criterion.
 - **NUMERICALLY VERIFIED:** nested \(2\to6\) and \(3\to6\) commuting and mass-isometry identities; edge-star residuals by graph radius; the \(2\to3\) common-refinement L2-transfer defect (relative residual about 0.12310).
-- **OPEN:** a symbolic derivation of the near-global midpoint cancellation; whether the edge-star radius-3 pattern persists at larger dimensions/refinements; the physical acceptability of the fine-scale codifferential defect; continuum Maxwell convergence.
+- **OPEN:** whether the radius-3/62-vertex mechanism persists at larger dimensions or refinements; a closed-form expression for the rational edge-star coefficients; the physical acceptability of the fine-scale codifferential defect; continuum Maxwell convergence.
