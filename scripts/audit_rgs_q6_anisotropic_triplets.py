@@ -152,8 +152,12 @@ def audit_rgs_q6_anisotropic_triplets(rgs_bundle, a13_bundle, n_values=(1,2,3,4)
         Hcross = Hex6[:3,3:]+Hco6[:3,3:]
         metric_cross = WA @ GAB @ WB
         energy_cross = WA @ Hcross @ WB
+        extended_checks = audit_triplet_symmetry_and_spectral_alignment(
+            Y6[:, :3], Y6[:, 3:], M1, n=int(n), spectral_k=24
+        )
         rows.append({
             "n": int(n),
+            "triplet_symmetry_and_spectral_alignment": extended_checks,
             "A_triplet": _triplet(Y6[:,:3],M1,Hex6[:3,:3],Hco6[:3,:3],K0,JA),
             "B_triplet": _triplet(Y6[:,3:],M1,Hex6[3:,3:],Hco6[3:,3:],K0,JB),
             "metric_cross_block_whitened": metric_cross.tolist(),
@@ -186,3 +190,107 @@ if __name__ == "__main__":
     a=p.parse_args()
     print(json.dumps(audit_rgs_q6_anisotropic_triplets(
         a.rgs_bundle,a.a13_bundle,tuple(a.n)),indent=2))
+
+
+def metric_principal_angles(X, Y, M):
+    """Principal angles between subspaces in the M metric."""
+    X, Y = np.asarray(X, dtype=float), np.asarray(Y, dtype=float)
+    GX = _sym(X.T @ (M @ X))
+    GY = _sym(Y.T @ (M @ Y))
+    WX, WY = _invsqrt_spd(GX), _invsqrt_spd(GY)
+    cross = WX @ (X.T @ (M @ Y)) @ WY
+    singular = np.clip(np.linalg.svd(cross, compute_uv=False), 0.0, 1.0)
+    return np.degrees(np.arccos(singular))
+
+
+def metric_action_restriction(X, T, M):
+    """M-orthogonal compression and leakage of T(im X) outside im X."""
+    G = _sym(X.T @ (M @ X))
+    TX = T @ X
+    R = np.linalg.solve(G, np.asarray(X.T @ (M @ TX), dtype=float))
+    residual = TX - X @ R
+    numerator = np.sqrt(max(float(np.trace(residual.T @ (M @ residual))), 0.0))
+    denominator = max(np.sqrt(max(float(np.trace(TX.T @ (M @ TX))), 0.0)), 1e-30)
+    return {
+        "coefficient_action": R.tolist(),
+        "relative_M1_leakage": float(numerator / denominator),
+        "metric_orthogonality_defect": float(np.linalg.norm(R.T @ G @ R - G)),
+    }
+
+
+def _low_spectral_clusters(n=1, k=24, relative_gap=1e-7):
+    """Return complete low spectral clusters; flag a cluster cut by k."""
+    from scripts.audit_q6_feec_eigenspace_transport import _hodge1_eigensystem
+    _, M1, values, vectors, residuals = _hodge1_eigensystem(n, k)
+    scale = max(float(np.max(np.abs(values))), 1.0)
+    cuts = [i for i in range(len(values)-1)
+            if abs(float(values[i+1]-values[i])) >
+            relative_gap * max(abs(float(values[i])), abs(float(values[i+1])), scale*1e-8)]
+    bounds = [0] + [i+1 for i in cuts] + [len(values)]
+    clusters = []
+    for a, b in zip(bounds[:-1], bounds[1:]):
+        closed = b < len(values)
+        clusters.append({
+            "indices": [int(a), int(b)],
+            "dimension": int(b-a),
+            "eigenvalue_interval": [float(values[a]), float(values[b-1])],
+            "closed_at_upper_boundary": bool(closed),
+            "max_relative_residual": float(max(residuals[a:b], default=0.0)),
+            "vectors": vectors[:, a:b],
+        })
+    return M1, clusters
+
+
+def audit_triplet_symmetry_and_spectral_alignment(YA, YB, M1, n=1, spectral_k=24):
+    """Test A/B/joint invariance and compare with complete low FEEC clusters."""
+    from scripts.audit_q6_feec_full_symmetry import _generators, _actions
+    from scripts.audit_q6_singular_feec_refinement import build_q6_two_skeleton_refinement
+    complex_ = build_q6_two_skeleton_refinement(int(n))
+    Y = np.column_stack((YA, YB))
+    symmetry_rows = []
+    for name, transform in _generators(complex_.n):
+        _, T1, _ = _actions(complex_, transform)
+        whole = metric_action_restriction(Y, T1, M1)
+        part_a = metric_action_restriction(YA, T1, M1)
+        part_b = metric_action_restriction(YB, T1, M1)
+        cross = np.asarray(whole["coefficient_action"], dtype=float)
+        symmetry_rows.append({
+            "generator": name,
+            "joint": {k: v for k, v in whole.items() if k != "coefficient_action"},
+            "A_separately": {k: v for k, v in part_a.items() if k != "coefficient_action"},
+            "B_separately": {k: v for k, v in part_b.items() if k != "coefficient_action"},
+            "joint_action_blocks": {
+                "AA": cross[:3, :3].tolist(), "AB": cross[:3, 3:].tolist(),
+                "BA": cross[3:, :3].tolist(), "BB": cross[3:, 3:].tolist(),
+                "AB_frobenius": float(np.linalg.norm(cross[:3, 3:], "fro")),
+                "BA_frobenius": float(np.linalg.norm(cross[3:, :3], "fro")),
+            },
+        })
+
+    spectral_rows = []
+    if int(n) == 1:
+        Ms, clusters = _low_spectral_clusters(n=1, k=int(spectral_k))
+        for cluster in clusters:
+            if not cluster["closed_at_upper_boundary"]:
+                continue
+            Z = cluster.pop("vectors")
+            row = {k: v for k, v in cluster.items()}
+            row["A_principal_angles_degrees"] = (
+                metric_principal_angles(YA, Z, Ms).tolist() if Z.shape[1] == 3 else None
+            )
+            row["B_principal_angles_degrees"] = (
+                metric_principal_angles(YB, Z, Ms).tolist() if Z.shape[1] == 3 else None
+            )
+            row["AB_principal_angles_degrees"] = (
+                metric_principal_angles(Y, Z, Ms).tolist() if Z.shape[1] == 6 else None
+            )
+            spectral_rows.append(row)
+    return {
+        "symmetry_action": symmetry_rows,
+        "complete_low_spectral_cluster_comparison_n1": spectral_rows,
+        "spectral_cluster_note": (
+            "Only clusters closed by a resolved upper eigenvalue gap are compared; "
+            "A/B angles are reported for 3D clusters and AB angles for 6D clusters. "
+            "No match is inferred from a truncated spectral window."
+        ),
+    }
