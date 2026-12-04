@@ -48,6 +48,8 @@ def _zip_npy(z, name):
 
 
 def _load_archives(rgs_path, a13_path):
+    hrgs = hashlib.sha256(open(rgs_path, "rb").read()).hexdigest()
+    ha13 = hashlib.sha256(open(a13_path, "rb").read()).hexdigest()
     with zipfile.ZipFile(rgs_path) as z:
         A = {k: _zip_npy(z, k + ".npy") for k in ("K0", "J_A", "J_B", "J", "P_G")}
         hja = hashlib.sha256(z.read("J_A.npy")).hexdigest()
@@ -61,7 +63,7 @@ def _load_archives(rgs_path, a13_path):
         Q, K0b, edges = m["Q_tangent"], m["K0"], e["edges"]
         hq = hashlib.sha256(np.ascontiguousarray(Q).tobytes()).hexdigest()
     return A, Q, K0b, edges, {"J_A_sha256": hja, "J_B_sha256": hjb,
-                              "Q_tangent_array_sha256": hq}
+                              "Q_tangent_array_sha256": hq,\n                              "188D_bundle_sha256": hrgs,\n                              "A13_bundle_sha256": ha13}
 
 
 def _edge_order_matches(complex_, archived_edges):
