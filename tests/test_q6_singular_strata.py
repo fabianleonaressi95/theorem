@@ -385,18 +385,15 @@ def test_soft_edge_penalty_converges_after_exact_vertex_quotient():
     assert np.allclose(ambient_stiffness, ambient_stiffness.T, atol=1e-12)
 
     target = np.array([1, 1, 1, 1, 2, 2] + [3] * 8 + [4, 4], dtype=float)
-    errors = []
     for eta in (1.0e2, 1.0e3, 1.0e4):
         penalized = ambient_stiffness + eta * (c1.T @ c1)
         values = np.linalg.eigvalsh(penalized)
-        errors.append(np.max(np.abs(values[:16] - target)))
+        assert np.allclose(values[:16], target, atol=1e-10)
+        assert np.allclose(values[-4:], eta * np.array([1, 1, 1, 5]), atol=1e-9)
         # Four constraint-normal modes diverge; C1 C1^T has eigenvalues 1,1,1,5.
         assert np.count_nonzero(values > 10.0) == 4
         assert np.all(values[-4:] > 0.5 * eta)
-    assert errors[1] < errors[0]
-    assert errors[2] < 1.0e-8
-
-    # The limiting constrained generalized problem is precisely the
+\n    # The limiting constrained generalized problem is precisely the
     # quotient problem: P1.T A P1 = K_glue, P1.T P1 = M1.
     assert np.allclose(p1.T @ ambient_stiffness @ p1, k_glued, atol=1e-11)
     assert np.array_equal(c1 @ p1, np.zeros((4, 16), dtype=np.int64))
