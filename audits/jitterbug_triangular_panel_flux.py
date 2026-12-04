@@ -76,6 +76,8 @@ def build_actual_panel_flux_run(edge_length_m=0.1, speed_m_s=0.01, turns=100,
     flux, emf_motion, emf_field, emf_total = decompose_flux_emf(area_vectors, field, times, turns)
     areas = np.linalg.norm(area_vectors, axis=2)
     normals = area_vectors / areas[:, :, None]
+    max_area_vector_change = float(np.max(np.abs(area_vectors-area_vectors[0:1])))
+    max_normal_change = float(np.max(np.abs(normals-normals[0:1])))
     return {
         "model": "eight ideal N-turn windings spanning actual Gray/Jitterbug triangular panel surfaces",
         "status": "conditional kinematic-electromagnetic model; no measured apparatus validation",
@@ -86,6 +88,8 @@ def build_actual_panel_flux_run(edge_length_m=0.1, speed_m_s=0.01, turns=100,
         "field": {"model": "uniform balanced three-phase Ferraris fundamental", "phase_peak_tesla": float(phase_peak_tesla), "resultant_peak_tesla": float(1.5*phase_peak_tesla), "electrical_frequency_hz": float(electrical_frequency_hz), "phase_rad": float(phase), "phase_sequence": int(phase_sequence)},
         "turns_per_panel": int(turns),
         "max_panel_edge_length_residual_m": float(max(edge_residuals)),
+        "max_panel_area_vector_change_m2": max_area_vector_change,
+        "max_panel_normal_change": max_normal_change,
         "min_panel_area_m2": float(areas.min()), "max_panel_area_m2": float(areas.max()),
         "max_abs_flux_linkage_Wb_turn": float(np.max(np.abs(flux))),
         "max_abs_emf_total_V": float(np.max(np.abs(emf_total))),
