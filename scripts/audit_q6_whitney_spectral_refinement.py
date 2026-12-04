@@ -166,6 +166,57 @@ def lowest_hodge0_spectrum(mesh: Q6WhitneyMesh, k: int = 8) -> np.ndarray:
     return np.sort(np.real(values))
 
 
+
+def hodge1_exact_sector_audit(mesh: Q6WhitneyMesh, k: int = 8) -> dict:
+    """Lift low positive Hodge-0 eigenmodes into the exact Hodge-1 sector.
+
+    This audits im(D0) only; it does not compute the coexact branch.
+    """
+    if k < 2 or k >= len(mesh.vertices):
+        raise ValueError("k must satisfy 2 <= k < number of vertices")
+    stiffness0 = (mesh.d0.T @ mesh.mass1 @ mesh.d0).tocsr()
+    values, vectors = eigsh(
+        stiffness0, k=k, M=mesh.mass0, sigma=-1.0e-8, which="LM",
+        tol=1.0e-10, maxiter=10000,
+        v0=np.linspace(1.0, 2.0, len(mesh.vertices)),
+        return_eigenvectors=True,
+    )
+    order = np.argsort(np.real(values))
+    values = np.real(values[order])
+    vectors = np.real(vectors[:, order])
+    from scipy.sparse.linalg import splu
+    mass0_factor = splu(mesh.mass0.tocsc())
+    records = []
+    for lam, u in zip(values, vectors.T):
+        if lam <= 1.0e-8:
+            continue
+        x = np.asarray(mesh.d0 @ u).ravel()
+        rhs = np.asarray(mesh.d0.T @ (mesh.mass1 @ x)).ravel()
+        lifted = np.asarray(mesh.d0 @ mass0_factor.solve(rhs)).ravel()
+        residual = lifted - float(lam) * x
+        mx = np.asarray(mesh.mass1 @ x).ravel()
+        mr = np.asarray(mesh.mass1 @ residual).ravel()
+        denominator = float(np.sqrt(max(float(x @ mx), 0.0)))
+        rel = float(np.sqrt(max(float(residual @ mr), 0.0))) / denominator if denominator > 0 else float("inf")
+        d1x = np.asarray(mesh.d1 @ x).ravel()
+        records.append({
+            "hodge0_eigenvalue": float(lam),
+            "hodge1_exact_lift_residual": rel,
+            "d1_of_exact_lift_l2": float(np.linalg.norm(d1x)),
+            "exact_lift_mass1_norm": denominator,
+        })
+    if not records:
+        raise AssertionError("no positive Hodge-0 modes available to lift")
+    return {
+        "branch": "exact_1_forms = im(D0)",
+        "modes_checked": len(records),
+        "modes": records,
+        "max_relative_hodge1_lift_residual": max(r["hodge1_exact_lift_residual"] for r in records),
+        "max_d1_exact_lift_l2": max(r["d1_of_exact_lift_l2"] for r in records),
+        "coexact_branch_computed": False,
+        "full_hodge1_spectrum_computed": False,
+    }
+
 def build_report(levels=(1, 2, 4, 8)) -> dict:
     rows = []
     for n in levels:
@@ -176,8 +227,10 @@ def build_report(levels=(1, 2, 4, 8)) -> dict:
             raise AssertionError("expected a positive Hodge-0 spectrum")
         cluster_tol = max(1.0e-8, 1.0e-7 * float(positive[0]))
         cluster = positive[positive <= positive[0] + cluster_tol]
+        exact_audit = hodge1_exact_sector_audit(mesh, k=8)
         rows.append({
             "n": int(n),
+            "hodge1_exact_sector": exact_audit,
             "cell_counts": list(mesh.cell_counts),
             "expected_cell_counts": list(expected_counts(int(n))),
             "euler_characteristic": (
@@ -198,7 +251,8 @@ def build_report(levels=(1, 2, 4, 8)) -> dict:
         "model": "unit-square Q6 2-skeleton with lowest-order tensor-product cubical FEEC",
         "spaces": "Q1 Lambda^0 -> Q^-_1 Lambda^1; globally conforming shared vertex/edge DOFs",
         "inner_products": "assembled local Euclidean tensor-product FEEC masses; M0 scales h^2, M1 is scale invariant",
-        "operator": "generalized Hodge-0 eigenproblem D0^T M1 D0 u = lambda M0 u",
+        "operator": "Hodge-0 generalized eigenproblem plus exact Hodge-1 lifts x=D0u",
+        "hodge1_scope": "exact branch im(D0) only; coexact branch and full spectrum remain uncomputed",
         "levels": rows,
         "first_positive_cluster_mean_increments": increments,
         "all_counts_and_chain_identities_pass": all(
@@ -213,13 +267,13 @@ def build_report(levels=(1, 2, 4, 8)) -> dict:
         "epistemic_status": (
             "NUMERICALLY_VERIFIED_FINITE_FEEC_HODGE0_REFINEMENT; "
             "MOSCO_AND_SPECTRAL_CONVERGENCE_THEOREM_OPEN; "
-            "K_Q6_A_AND_MAXWELL_1_FORM_LIMIT_NOT_TESTED"
+            "HODGE1_EXACT_BRANCH_NUMERICALLY_VERIFIED; HODGE1_COEXACT_BRANCH_AND_MAXWELL_LIMIT_OPEN"
         ),
         "interpretation": (
             "The first positive Hodge-0 spectral cluster stabilizes over the "
             "tested levels, while its measured multiplicity changes from six "
             "at n=1 to five at n=2,4,8. This is finite numerical evidence on "
-            "the singular Q6 2-skeleton, not a proof of a continuum limit."
+            "the singular Q6 2-skeleton, not a proof of a continuum limit. Exact Hodge-1 lifts are checked, but the coexact branch and full Maxwell spectrum remain open."
         ),
     }
 
