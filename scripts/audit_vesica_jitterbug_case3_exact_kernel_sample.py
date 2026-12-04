@@ -57,21 +57,8 @@ def _four_bar_nodes(parameter: sp.Expr):
     return a, b, c, d
 
 
-def exact_phase_cycle_matrix(s_c, s_d, chirality):
-    """Build the exact 15x16 phase matrix over Q(sqrt(2),sqrt(3)).
-
-    Parameters are exact SymPy rationals (or rational-compatible values).
-    Rows follow the same fundamental cycle and coordinate ordering as the
-    floating-point implementation.
-    """
-    sc = sp.Rational(s_c)
-    sd = sp.Rational(s_d)
-    if sc <= 0 or sd <= 0:
-        raise ValueError("s_C and s_D must be positive")
-    signs = tuple(int(value) for value in chirality)
-    if len(signs) != 8 or any(value not in (-1, 1) for value in signs):
-        raise ValueError("chirality must contain eight signs in {-1,+1}")
-
+def _exact_geometry(sc, sd):
+    """Build and validate parameter-dependent exact frames once."""
     a, b, c, d = _four_bar_nodes(sc)
     _a, _b, e, f = _four_bar_nodes(sd)
     nodes = dict(zip(("A", "B", "C", "D", "E", "F"), (a, b, c, d, e, f)))
@@ -101,6 +88,28 @@ def exact_phase_cycle_matrix(s_c, s_d, chirality):
 
     edges, incident = panel_incidence()
     cycles = fundamental_cycle_matrix()
+    return frames, edges, incident, cycles
+
+
+def exact_phase_cycle_matrix(s_c, s_d, chirality, *, _geometry=None):
+    """Build the exact 15x16 phase matrix over Q(sqrt(2),sqrt(3)).
+
+    Parameters are exact SymPy rationals (or rational-compatible values).
+    Rows follow the same fundamental cycle and coordinate ordering as the
+    floating-point implementation.
+    """
+    sc = sp.Rational(s_c)
+    sd = sp.Rational(s_d)
+    if sc <= 0 or sd <= 0:
+        raise ValueError("s_C and s_D must be positive")
+    signs = tuple(int(value) for value in chirality)
+    if len(signs) != 8 or any(value not in (-1, 1) for value in signs):
+        raise ValueError("chirality must contain eight signs in {-1,+1}")
+
+    if _geometry is None:
+        _geometry = _exact_geometry(sc, sd)
+    frames, edges, incident, cycles = _geometry
+
     matrix = sp.zeros(15, 16)
 
     for edge_index, edge in enumerate(edges):
@@ -130,7 +139,7 @@ def exact_phase_cycle_matrix(s_c, s_d, chirality):
                     cycle_sign * edge_map
                 )
 
-    return matrix.applyfunc(sp.cancel)
+    return matrix
 
 
 def _domain_matrix(matrix, cache):
@@ -187,8 +196,9 @@ def exact_sample_screen(s_c="1/2", s_d="1/3"):
     rank_distribution = {}
     compatible_patterns = []
     lower_rank_patterns = []
+    geometry = _exact_geometry(sc, sd)
     for pattern in itertools.product((-1, 1), repeat=8):
-        matrix = exact_phase_cycle_matrix(sc, sd, pattern)
+        matrix = exact_phase_cycle_matrix(sc, sd, pattern, _geometry=geometry)
         result = exact_kernel_block_norms(matrix, conversion_cache=cache)
         rank = result["rank"]
         rank_distribution[str(rank)] = rank_distribution.get(str(rank), 0) + 1
