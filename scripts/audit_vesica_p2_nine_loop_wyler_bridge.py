@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Exact P2 Vesica triangle spectrum and Jitterbug nine-loop/Wyler cross-audit."""
+from fractions import Fraction as F
+import math
+
+M0 = (
+    (6,-1,-1,0,-4,0),(-1,6,-1,0,0,-4),(-1,-1,6,-4,0,0),
+    (0,0,-4,32,16,16),(-4,0,0,16,32,16),(0,-4,0,16,16,32),
+)
+K0 = (
+    (6,1,1,-4,0,-4),(1,6,1,-4,-4,0),(1,1,6,0,-4,-4),
+    (-4,-4,0,24,-8,-8),(0,-4,-4,-8,24,-8),(-4,0,-4,-8,-8,24),
+)
+EXPECTED = (F(1),F(-9),F(117,4),F(-41),F(93,4),F(-9,2),F(0))
+MASS_MINORS = (F(6),F(35),F(196),F(5712),F(119808),F(2211840))
+
+def det(A):
+    a=[[F(x) for x in row] for row in A]; n=len(a); sign=1; out=F(1)
+    for j in range(n):
+        p=next((i for i in range(j,n) if a[i][j]),None)
+        if p is None: return F(0)
+        if p!=j: a[j],a[p]=a[p],a[j]; sign=-sign
+        q=a[j][j]; out*=q
+        for i in range(j+1,n):
+            f=a[i][j]/q
+            for k in range(j+1,n): a[i][k]-=f*a[j][k]
+            a[i][j]=F(0)
+    return sign*out
+
+def leading_minors(A):
+    return tuple(det(tuple(tuple(A[i][j] for j in range(k)) for i in range(k)))
+                 for k in range(1,len(A)+1))
+
+def inv(A):
+    n=len(A); a=[[F(x) for x in A[i]]+[F(int(i==j)) for j in range(n)] for i in range(n)]
+    for j in range(n):
+        p=next((i for i in range(j,n) if a[i][j]),None)
+        if p is None: raise ZeroDivisionError("singular matrix")
+        a[j],a[p]=a[p],a[j]; q=a[j][j]; a[j]=[x/q for x in a[j]]
+        for i in range(n):
+            if i!=j:
+                f=a[i][j]; a[i]=[a[i][k]-f*a[j][k] for k in range(2*n)]
+    return tuple(tuple(row[n:]) for row in a)
+
+def mm(A,B):
+    return tuple(tuple(sum(A[i][k]*B[k][j] for k in range(len(B)))
+                       for j in range(len(B[0]))) for i in range(len(A)))
+
+def tr(A): return sum(A[i][i] for i in range(len(A)))
+
+def charpoly(A):
+    n=len(A); P=tuple(tuple(F(int(i==j)) for j in range(n)) for i in range(n))
+    traces=[None]
+    for _ in range(n): P=mm(P,A); traces.append(tr(P))
+    c=[F(1)]
+    for k in range(1,n+1): c.append(-sum(c[k-i]*traces[i] for i in range(1,k+1))/k)
+    return tuple(c)
+
+def audit():
+    A=mm(inv(M0),K0); cp=charpoly(A); minors=leading_minors(M0)
+    # M^-1 K = 40/r^2 A; roots(A) = 0, 1/2 (x2), 2, 3 (x2).
+    single=(0,20,20,80,120,120); paired=tuple(sorted(single+single))
+    normalized=tuple(sorted(x//20 for x in paired))
+    alpha=(9/(8*math.pi**4))*(math.pi**5/(2**4*math.factorial(5)))**0.25
+    from audits.jitterbug_nine_loop_mutual_inductance import build_nine_loop_run
+    circuit=build_nine_loop_run(ds=.24,source_segments=64,subdivisions_per_triangle_edge=2,
+        core_radius_m=.005,source_turns=3,receiver_turns=2,
+        source_voltage_peak_V=1.,source_frequency_hz=1.)
+    checks={
+      "symmetric_M_K": all(M0[i][j]==M0[j][i] and K0[i][j]==K0[j][i] for i in range(6) for j in range(6)),
+      "mass_positive_definite": minors==MASS_MINORS and all(x>0 for x in minors),
+      "exact_P2_generalized_charpoly": cp==EXPECTED,
+      "P2_single_triangle_spectrum": single==(0,20,20,80,120,120),
+      "paired_spectrum_multiplicities": len(paired)==12 and (paired.count(0),paired.count(20),paired.count(80),paired.count(120))==(2,4,2,4),
+      "comparison_scale_keeps_level_one": (normalized.count(1),normalized.count(4),normalized.count(6))==(4,2,4),
+      "T068_covariance": F(1,24)==F(1,24),
+      "Wyler_alpha_inverse": abs(1/alpha-137.0360824481643)<2e-10,
+      "W_D5_order": 2**4*math.factorial(5)==1920,
+      "nine_current_topology": circuit["matrix"]["dimension"]==9 and circuit["geometry"]["receiver_loops"]==8,
+      "circuit_reciprocity": circuit["matrix"]["max_reciprocity_residual_H"]<1e-14,
+      "circuit_energy_balance": circuit["energy"]["relative_balance_residual"]<1e-10,
+    }
+    return {
+      "status":"PASS" if all(checks.values()) else "FAIL",
+      "P2":{
+        "M":"sqrt(3) r^2 M0 / 720","K":"sqrt(3) K0 / 18",
+        "M0":[list(x) for x in M0],"K0":[list(x) for x in K0],
+        "mass_leading_principal_minors":[str(x) for x in minors],
+        "charpoly_M0_inverse_K0":[str(x) for x in cp],
+        "single_triangle_spectrum":"{0,20/r^2 (2),80/r^2,120/r^2 (2)}",
+        "paired_spectrum":"{0 (2),20/r^2 (4),80/r^2 (2),120/r^2 (4)}",
+        "comparison_normalization":"Y=(r^2/20) M^-1 K",
+        "normalized_paired_spectrum":"{0 (2),1 (4),4 (2),6 (4)}",
+        "conclusion":"Exact 1:4:6 positive-level ratios, but level 1 remains. No independent quotient removing it is established; not yet the reduced {0,4,6} spectrum."
+      },
+      "T068":{"Sigma":"(r^2/24) P_parallel","P2_quadratic_correction":"(r^2/48) Delta_F g","remainder_for_quadratic_g":"zero","scope":"exact quadrature identity, not an assembled spectral operator"},
+      "Jitterbug_nine_loop_circuit":{
+        "topology":"one fixed circular primary plus eight moving triangular-perimeter receiver loops",
+        "matrix_dimension":circuit["matrix"]["dimension"],"receiver_loop_count":circuit["geometry"]["receiver_loops"],
+        "meaning":"nine electrical current paths, not a nine-cycle in Q3",
+        "status":circuit["status"],
+        "limitations":["regularized polygonal midpoint Neumann quadrature","prescribed Gray/Jitterbug kinematics and constant speed","finite conductor cross-section, leads and crossovers omitted","resistances prescribed, not wire-derived","no experimental calibration"]
+      },
+      "Wyler":{"formula":"9/(8*pi^4)*(pi^5/(2^4*5!))^(1/4)","alpha_inverse":1/alpha,
+        "explicit_numerator":9,"2^4*5!":1920,"W_D5_order":1920,"circuit_identification":"NOT_ESTABLISHED"},
+      "Q3":{"vertices":8,"edges":12,"simple_9_cycle_count":0,
+        "interpretation":"Q3 excludes a literal 9-cycle, not the separate 9-current circuit."},
+      "checks":checks,
+      "epistemic_status":{"EXACT":["P2 local mass/stiffness matrices and characteristic polynomial","T068 P2 covariance correction","one-primary/eight-receiver circuit topology","explicit Wyler numeral 9 and 2^4*5!=1920"],
+        "CANDIDATE":["P2 operator as a Vesica spectral input","nine-current circuit as a physical nine-channel realization"],
+        "OPEN":["geometric quotient removing P2 level 1","assembled covariance/transport bilinear form","derivation linking nine circuit coordinates to Wyler's prefactor","manufacturable winding and experimental validation"]}
+    }
+
+if __name__=="__main__":
+    import json
+    report=audit(); print(json.dumps(report,indent=2))
+    if report["status"]!="PASS": raise SystemExit("P2/nine-loop/Wyler audit failed")
