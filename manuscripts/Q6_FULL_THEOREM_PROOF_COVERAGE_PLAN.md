@@ -254,3 +254,13 @@ A second self-contained tranche has been added to the article:
 - **Appendices D.2–D.3 (T102):** finite cubical supersymmetric algebra and McKean–Singer supertrace, with a precise boundary around Sakharov-induced gravity.
 
 This tranche deliberately does not promote the candidate Maxwell constitutive response, the Q6-to-STF map, the PSU para-Kähler realization, or the continuum Sakharov coefficients to proved results.
+
+
+## 13. Proof extraction progress — Cartan covariance and controlled EC variation
+
+The article now also includes:
+
+- **Appendix D.4:** direct proof of finite local-Lorentz covariance for link holonomy and transported coframe closure, including the exact-coframe zero-torsion check. Curvature and torsion are kept as separate observables.
+- **Appendix E.1:** determinant/coframe variation of the Einstein–Cartan axial contact term under the explicit fixed-local-state prescription. The result is deliberately labelled as the explicit contact contribution, not the complete on-shell Dirac stress tensor or a cosmological equation of state.
+
+The independent-connection Cartan equation, full Dirac-plus-contact variation, discrete action variation, 3-cell Bianchi identities, throat matching, and continuum convergence remain separate obligations. The companion EC source fixes conventions \\(\\eta=(-+++)\\), \\(\\kappa=8\\pi G\\), and the axial-current normalization; no coefficient is imported without those conventions.
