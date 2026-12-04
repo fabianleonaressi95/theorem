@@ -47,8 +47,13 @@ def test_face_interior_flux_rows_vanish_and_edge_strata_are_isolated(report):
     assert n3["face_interior"]["zero_rows_below_1e-13"] == 960
     assert n2["edge_interior"]["rows_tested"] == 192
     assert n3["edge_interior"]["rows_tested"] == 384
-    assert np.isfinite(n2["edge_interior"]["max_relative_edge_star_residual"])
-    assert np.isfinite(n3["edge_interior"]["max_relative_edge_star_residual"])
+    r2 = n2["edge_interior"]["max_relative_residual_by_graph_radius"]
+    r3 = n3["edge_interior"]["max_relative_residual_by_graph_radius"]
+    for residuals in (r2, r3):
+        values = [residuals[str(radius)] for radius in range(4)]
+        assert all(np.isfinite(value) for value in values)
+        assert all(values[k+1] <= values[k] + 1e-12 for k in range(3))
+    assert r3["0"] > r2["0"]
 
 
 def test_common_refinement_transfer_2_to_3_does_not_assume_nesting(report):

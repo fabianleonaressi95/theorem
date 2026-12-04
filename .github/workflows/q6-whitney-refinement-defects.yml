@@ -11,6 +11,7 @@ on:
       - "tests/test_q6_whitney_nested_transfer.py"
       - "research/Q6_WHITNEY_REFINEMENT_DEFECT_AUDIT_2026-12-04.md"
       - "research/Q6_WHITNEY_NESTED_TRANSFER_2026-12-04.md"
+      - "research/Q6_WHITNEY_EDGE_STAR_RADIUS_2026-12-04.md"
       - "results/json/q6_whitney_nested_transfer_2026-12-04.json"
       - ".github/workflows/q6-whitney-refinement-defects.yml"
   pull_request:

@@ -185,20 +185,28 @@ def _rowspace_defect(A, B):
 
 
 def _local_star_flux_residual(n_fine: int, A, B, coarse, fine):
-    """Separate face-interior null rows from edge-interior flux rows.
+    """Measure edge-flux representation on expanding coarse vertex stars.
 
-    Face-interior rows are expected to vanish for lowest-order tensor-product
-    Nedelec fields, whose in-cell divergence is zero. The discriminating
-    local test is therefore on points interior to original Q6 edges.
+    Face-interior rows are reported separately; they vanish for the local
+    lowest-order tensor-product Nedelec space. For each point interior to an
+    original Q6 edge, start with the union of corners of its five incident
+    original faces, then expand by graph distance 0,1,2,3 in the coarse Q6
+    1-skeleton. This identifies the smallest tested patch supporting the
+    exceptional n=2 flux relation.
     """
     ratio = n_fine  # coarse level is 1
     coarse_vi = {v: i for i, v in enumerate(coarse.vertices)}
     Bd = B.toarray()
     Ad = A.toarray()
+    adjacency = [set() for _ in coarse.vertices]
+    for a, b in coarse.edges:
+        ia, ib = coarse_vi[a], coarse_vi[b]
+        adjacency[ia].add(ib)
+        adjacency[ib].add(ia)
     face_rows = []
-    edge_worst = 0.0
-    edge_worst_support = 0
     edge_rows = 0
+    worst_by_radius = {r: 0.0 for r in range(4)}
+    support_by_radius = {r: 0 for r in range(4)}
     for row, point in enumerate(fine.vertices):
         interior_axes = [k for k, x in enumerate(point) if 0 < x < n_fine]
         if len(interior_axes) == 2:
@@ -216,16 +224,23 @@ def _local_star_flux_residual(n_fine: int, A, B, coarse, fine):
                 base[k] = point[k] // ratio
             qverts = _face_vertices(base, i, j)
             allowed.update(coarse_vi[q] for q in qverts)
-        ids = sorted(allowed)
-        edge_worst_support = max(edge_worst_support, len(ids))
-        local = Bd[ids, :]
-        coeff, *_ = sla.lstsq(local.T, Ad[row, :], cond=1e-12)
-        residual = Ad[row, :] - local.T @ coeff
-        row_norm = float(np.linalg.norm(Ad[row, :]))
-        edge_worst = max(
-            edge_worst,
-            float(np.linalg.norm(residual)) / max(row_norm, 1e-300)
-        )
+        current = set(allowed)
+        for radius in range(4):
+            if radius:
+                expanded = set(current)
+                for vertex in current:
+                    expanded.update(adjacency[vertex])
+                current = expanded
+            ids = sorted(current)
+            support_by_radius[radius] = max(support_by_radius[radius], len(ids))
+            local = Bd[ids, :]
+            coeff, *_ = sla.lstsq(local.T, Ad[row, :], cond=1e-12)
+            residual = Ad[row, :] - local.T @ coeff
+            row_norm = float(np.linalg.norm(Ad[row, :]))
+            worst_by_radius[radius] = max(
+                worst_by_radius[radius],
+                float(np.linalg.norm(residual)) / max(row_norm, 1e-300)
+            )
         edge_rows += 1
     return {
         "face_interior": {
@@ -236,8 +251,12 @@ def _local_star_flux_residual(n_fine: int, A, B, coarse, fine):
         },
         "edge_interior": {
             "rows_tested": edge_rows,
-            "max_relative_edge_star_residual": edge_worst,
-            "max_edge_star_vertex_count": edge_worst_support,
+            "max_relative_residual_by_graph_radius": {
+                str(r): worst_by_radius[r] for r in range(4)
+            },
+            "max_star_vertex_count_by_graph_radius": {
+                str(r): support_by_radius[r] for r in range(4)
+            },
         },
     }
 
