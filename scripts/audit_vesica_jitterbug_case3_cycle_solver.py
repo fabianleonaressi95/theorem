@@ -396,15 +396,15 @@ def solve_joint_parameters(starts_per_chirality=4, max_nfev=700,
     for branch_index, chirality_tuple in enumerate(branches):
         chirality = np.asarray(chirality_tuple, dtype=float)
         for start_index in range(int(starts_per_chirality)):
-            if start_index == 0:
+            if start_index == 0 and branch_index == 0:
+                # Retain the diagonal parameter as a deterministic reference
+                # start for the all-negative chirality branch.
                 phases0 = np.zeros(8, dtype=float)
                 tc0 = 1.2446686345053117
                 td0 = 1.2446686345053117
-            elif start_index == 1:
-                phases0 = np.zeros(8, dtype=float)
-                tc0 = 2.0 * np.pi / 3.0
-                td0 = 2.0 * np.pi / 3.0
             else:
+                # One reproducible, branch-specific point per remaining branch
+                # avoids spending the entire budget at the same phase vector.
                 rng = np.random.default_rng(
                     int(seed) + 1009 * branch_index + 9176 * start_index
                 )
