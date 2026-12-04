@@ -46,7 +46,7 @@ def audit_resistor_square():
     kvl_residual = np.array([np.dot(np.array(signs, dtype=float), v)])
     # Since edge orientation signs are represented in A, the loop sum is
     # the face boundary applied to global edge voltage; compute directly.
-    D1_face = D1[0, edge_ids].astype(float) * np.array(signs)
+    D1_face = D1[0, edge_ids].astype(float)
     kvl_residual = np.array([D1_face @ v])
     ohm_residual = v - r * i
     p_joule = float(i @ (r * i))
