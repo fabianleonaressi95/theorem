@@ -29,8 +29,10 @@ def fit_q6_affine_embedding(
     """
     x = np.asarray(anchor_vertices, dtype=float)
     y = np.asarray(measured_positions_m, dtype=float)
-    if x.ndim != 2 or x.shape[1] != 6 or len(x) < 7 or not np.all(np.isfinite(x)):
-        raise ValueError("anchor_vertices must be a finite (n>=7, 6) array")
+    if x.ndim != 2 or x.shape[1] != 6 or not np.all(np.isfinite(x)):
+        raise ValueError("anchor_vertices must be a finite (n, 6) array")
+    if len(x) < 7:
+        raise ValueError("calibration design rank cannot reach 7: at least seven anchors are required")
     if not np.all((x == 0.0) | (x == 1.0)):
         raise ValueError("anchor_vertices must contain binary Q6 coordinates")
     if y.shape != (len(x), 3) or not np.all(np.isfinite(y)):
