@@ -245,25 +245,64 @@ def hodge1_coexact_sector_audit(mesh: Q6WhitneyMesh, harmonic_dimension: int = 1
         c11 = list(c10); c11[j] = 1; c11 = tuple(c11)
         c01 = list(base); c01[j] = 1; c01 = tuple(c01)
         prolongation_rows.append(coarse_face_index[(c00, c10, c11, c01)])
-    harmonic_basis = coarse_basis[np.asarray(prolongation_rows, dtype=int), :]
-    harmonic_basis, _ = np.linalg.qr(harmonic_basis, mode="reduced")
+    prolonged_basis = coarse_basis[np.asarray(prolongation_rows, dtype=int), :]
+    prolonged_basis, _ = np.linalg.qr(prolonged_basis, mode="reduced")
+    prolonged_chain_residual = float(
+        np.linalg.norm(mesh.d1.T @ prolonged_basis))
+    # Constant prolongation is only approximately coclosed (~1e-5 defect),
+    # so it cannot serve as the deflation basis directly. The zero
+    # eigenspace of d1 d1^T is exactly ker(d1^T) (dimension beta_2 = 111
+    # at every refinement level).
+    # Shift-invert subspace iteration on (d1 d1^T + sigma I)^{-1} amplifies
+    # the kernel by 1/sigma vs ~1/lambda_min for positive modes; ~6
+    # iterations reach machine precision. ARPACK shift-invert proved
+    # unreliable for this 111-fold clustered zero eigenvalue.
+    from scipy.sparse import eye as sp_eye
+    nf_faces = mesh.d1.shape[0]
+    gram = (mesh.d1 @ mesh.d1.T).tocsr().astype(float)
+    shift_factor = splu(
+        (gram + 1.0e-3 * sp_eye(nf_faces, format="csc")).tocsc())
+    trial = prolonged_basis.copy()
+    for _ in range(12):
+        trial = shift_factor.solve(trial)
+        trial, _ = np.linalg.qr(trial, mode="reduced")
+        if np.linalg.norm(mesh.d1.T @ trial) < 1.0e-11:
+            break
+    harmonic_basis = trial
     harmonic_chain_residual = float(np.linalg.norm(mesh.d1.T @ harmonic_basis))
     if harmonic_chain_residual > 1.0e-9:
-        raise AssertionError(f"prolonged H2 harmonic basis is not closed: {harmonic_chain_residual}")
+        raise AssertionError(f"H2 harmonic basis is not closed: {harmonic_chain_residual}")
+    # The exact kernel must contain the prolonged coarse space: measure
+    # the orthogonal defect of prolonged_basis relative to harmonic_basis.
+    prolongation_defect = float(np.linalg.norm(
+        prolonged_basis - harmonic_basis @ (harmonic_basis.T @ prolonged_basis)))
+    if prolongation_defect > 1.0e-2:
+        raise AssertionError(
+            f"exact H2 kernel does not match coarse prolongation: "
+            f"defect {prolongation_defect}")
     m2_diag = np.asarray(mesh.mass2.diagonal(), dtype=float)
     if np.any(m2_diag <= 0): raise AssertionError("M2 must be positive definite")
     sqrt_m2 = np.sqrt(m2_diag)
     inv_sqrt_m2 = 1.0 / sqrt_m2
     m1_factor = splu(mesh.mass1.tocsc())
     def apply_h2(y):
-        weighted_y = sqrt_m2 * np.asarray(y)
-        edge_rhs = np.asarray(mesh.d1.T @ weighted_y).ravel()
+        # scipy's LinearOperator may pass (n, 1) column blocks; keep the
+        # input rank and broadcast mass weights along columns explicitly.
+        y_arr = np.asarray(y, dtype=float)
+        one_d = y_arr.ndim == 1
+        y2 = y_arr.reshape(-1, 1) if one_d else y_arr
+        weighted_y = sqrt_m2[:, None] * y2
+        edge_rhs = np.asarray(mesh.d1.T @ weighted_y)
         edge_solution = m1_factor.solve(edge_rhs)
-        return sqrt_m2 * np.asarray(mesh.d1 @ edge_solution).ravel()
+        out = sqrt_m2[:, None] * np.asarray(mesh.d1 @ edge_solution)
+        return out[:, 0] if one_d else out
     def apply_deflated(y):
-        y = np.asarray(y)
-        harmonic_projection = harmonic_basis @ (harmonic_basis.T @ y)
-        return apply_h2(y) + 1.0e4 * harmonic_projection
+        y_arr = np.asarray(y, dtype=float)
+        one_d = y_arr.ndim == 1
+        y2 = y_arr.reshape(-1, 1) if one_d else y_arr
+        harmonic_projection = harmonic_basis @ (harmonic_basis.T @ y2)
+        out = apply_h2(y2) + 1.0e4 * harmonic_projection
+        return out[:, 0] if one_d else out
     operator = LinearOperator((nf, nf), matvec=apply_deflated, rmatvec=apply_deflated, dtype=float)
     values, vectors = eigsh(operator, k=positive_modes, which="SM", tol=1.0e-8,
                             maxiter=20000, ncv=min(nf, max(2 * positive_modes + 1, 40)),
@@ -294,6 +333,8 @@ def hodge1_coexact_sector_audit(mesh: Q6WhitneyMesh, harmonic_dimension: int = 1
     return {"branch": "coexact_1_forms = im(M1^{-1} D1^T M2)",
             "hodge2_harmonic_dimension": int(harmonic_basis.shape[1]),
             "hodge2_harmonic_chain_residual": harmonic_chain_residual,
+            "prolonged_harmonic_chain_residual": prolonged_chain_residual,
+            "prolongation_orthogonal_defect": prolongation_defect,
             "positive_modes_checked": len(records), "modes": records,
             "max_hodge2_relative_residual": max_h2_residual,
             "max_hodge1_coexact_relative_residual": max_h1_residual,
