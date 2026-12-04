@@ -184,6 +184,73 @@ The existing generator builds the exact 24 polynomial metric equations in 22 unk
 
 Reference note: [Case-3 rational spherical parameterization](https://github.com/fabianleonaressi95/theorem/blob/main/research/CASE3_RATIONAL_SPHERICAL_PARAMETERIZATION_2026-12-04.md). PR #812 was closed unmerged as an empty duplicate; it did not solve or certify feasibility.
 
+
+### 4.6 Square root of two, silver ratio, and the Kristall/Kathara correspondence
+
+This section records the mathematical and documentary strands separately. The comparison is a research cross-reference, not an endorsement of the metaphysical or physical claims made in the Kathara literature.
+
+#### A. Exact Euclidean and algebraic identities
+
+The square root of two enters the Case-3 normal coordinates explicitly through the fixed components \(2\sqrt2/3\) and \(4\sqrt2\). It is therefore structural in the chosen coordinate chart, not a numerical fit introduced after the calculation.
+
+The silver ratio and its inverse are
+\[
+\delta_S=1+\sqrt2,\qquad
+\delta_S^{-1}=\sqrt2-1,\qquad
+\delta_S-\delta_S^{-1}=2.
+\]
+For the rational spherical parameter \(s=\tan(\theta/2)\), the special value
+\[
+s=\sqrt2-1
+\]
+corresponds exactly to \(\theta=\pi/4\), while \(s=1+\sqrt2\) corresponds to \(\theta=3\pi/4\). These are exact special configurations of the parameter chart. The present closure equations do **not** force either value; no silver-ratio law has been proved for the full Jitterbug assembly.
+
+Other useful exact identities to keep available in the geometric ledger are
+\[
+(1+\sqrt2)^2=3+2\sqrt2,\qquad
+(\sqrt2-1)^2=3-2\sqrt2,
+\]
+and
+\[
+(1+\sqrt2)(\sqrt2-1)=1.
+\]
+They may be used to simplify exact Gram entries, diagonal products, and candidate phase relations, but any proposed occurrence in a physical observable must be derived from the governing equations rather than selected because it is aesthetically suggestive.
+
+#### B. What the Kathara/Kristall sources actually document
+
+The consulted *Kathara Levels 2 & 3 Foundations* manual contains a section titled “The Krist Code & Kathara Grid Proportions & Partiki Phasing” (printed page 16). It describes a “Krist Code” and “Kathara Grid” through its own terminology of proportions, angular relationships, 12 Kathara cells/signals, and Partiki phasing. The *Kathara 1 — Diagrams* collection labels a diagram “Kathara Level-2 Crystal Seals Grid” (page 6) and identifies a “9th Silver Star Crystal Seal” in the Hara-level material (page 13).
+
+Primary-source pointers:
+- [Kathara Levels 2 & 3 Foundations, page 16](https://krysthl.org/Docs/SR_PartikiPhas.pdf#page=16) — Krist Code, Kathara Grid proportions, Partiki phasing.
+- [Kathara Levels 2 & 3 Foundations, page 57](https://krysthl.org/Docs/SR_KatharaGrid.pdf#page=57) — additional Kathara Grid material.
+- [Kathara 1 — Diagrams, page 6](https://krysthl.org/Docs/SR_crystalSeal.pdf#page=5) — Level-2 Crystal Seals Grid.
+- [Kathara 1 — Diagrams, page 13](https://krysthl.org/Docs/SR_crystalSeal.pdf#page=12) — “9th Silver Star Crystal Seal”.
+
+**Source-critical distinction:** in these documents, “Silver” appears as the name/color designation of a Crystal Seal. The cited passages do not establish that this Seal is defined by the mathematical silver ratio \(1+\sqrt2\), nor that the Kathara diagrams encode the Case-3 spherical quadrilateral, Q6, or the Jitterbug metric system. The manual's claims about Partiki, perpetual motion, dimensional anatomy, or particle generation are claims of that source tradition; they are not established scientific results of this repository.
+
+#### C. A falsifiable comparison programme
+
+A legitimate mathematical comparison can still be made, provided it starts from digitized source geometry rather than from verbal resemblance:
+
+1. Obtain the actual Kathara/Kristall grid diagram at sufficient resolution and define its vertices, edges, incidence, and marked angular/proportional data.
+2. Extract exact or interval-certified coordinates from the diagram, documenting scale, perspective distortion, and measurement uncertainty.
+3. Compute its graph/complex invariants, symmetry group, angle set, and ratio field.
+4. Test whether \(\sqrt2\), \(1+\sqrt2\), or \(\sqrt2-1\) occur as exact consequences of those coordinates, rather than as approximate visual matches.
+5. Compare the resulting labelled graph and metric data with Q6, the M3 orbit complex, the Vesica/Jitterbug panels, and the Case-3 Gram matrix. Require an explicit graph map, incidence-preserving map, or metric embedding with a stated error bound.
+6. Treat a match as a new theorem only if it survives alternative diagram readings and independent reconstruction. Otherwise label it a numerical/diagrammatic correspondence or a hypothesis.
+
+This gives a precise bridge:
+\[
+\text{Kathara/Kristall diagram}
+\longrightarrow
+\text{digitized incidence + metric data}
+\longrightarrow
+\text{exact ratio/symmetry audit}
+\longrightarrow
+\text{comparison maps to Q6/Vesica/Jitterbug}.
+\]
+At present, the documentary terminology is identified, the silver-ratio identities are exact mathematics, but the diagram-to-Q6/Jitterbug map is **OPEN**.
+
 ## 5. Q6–D5–Bergman–Liouville / Wyler route: separate exact identities from missing arrows
 
 The exact finite group action \(W(D_5)\) of order 1920 on Q6 and the established Bergman–Liouville pullback identity are separate results. The type-IV domain of complex dimension five has automorphism group \(SO_0(2,5)\), not \(SO^*(10)\). The Euclidean type-IV volume \(\pi^5/1920\) is not, without an additional argument, the required Bergman volume or a physical coupling.
@@ -252,6 +319,9 @@ Important non-implications:
 | Pure Maxwell stiffness on \(\mathcal H^1\) | EXACT_CERTIFICATE | Exactly zero for the stated constitutive choice |
 | Case-3 Vesica \(1/\sqrt3\) panel radius | PROVED | Exact Euclidean identity and three-orientation construction |
 | Case-3 rational normal parameterization | PROVED / exact algebra | Exact coordinates and dot-product identities |
+| Silver-ratio identities and special half-angle values | PROVED | Exact algebra; not forced by the closure equations |
+| Kathara/Kristall source terminology | DOCUMENTED (source claim) | Primary-source wording and diagram labels; no scientific validation |
+| Kathara/Kristall diagram-to-Q6/Vesica map | OPEN | Requires digitization, incidence/metric extraction, and explicit comparison map |
 | 24 metric equations / 22 unknowns | EXACT_FORMULATION | Polynomial system generated; feasibility not solved |
 | Phase-cycle ranks at sampled parameters | NUMERICALLY_VERIFIED | Only named samples and chirality patterns |
 | \(2\pi/3\) degenerate closure | PROVED (degenerate) | Exact closure with three joint coincidences |
