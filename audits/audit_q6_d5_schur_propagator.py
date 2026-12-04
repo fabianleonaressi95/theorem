@@ -194,12 +194,42 @@ def build_q6_plaquette_schur_complement():
     M_K = cycles * K * cycles.T                       # 129 x 129 integer
     S_K = P.T * M_K.LUsolve(P)                        # 5 x 5 rational
     S_edge = P.T * (cycles * cycles.T).LUsolve(P)     # reuse: = 32(I+U)
+    # Explicit block-Gaussian integration over the 124-dimensional fiber.
+    # N is a saturated integer basis of ker(P^T); Q is a right inverse:
+    # P^T Q = I. In a = Q q + N z, integrate z by a Schur complement.
+    P_int = _integer_mode_map(P)
+    N = sp.Matrix(_kernel_basis_z(P_int.T)).T       # 129 x 124
+    Q = P * (P.T * P).inv()                         # 129 x 5
+    assert P.T * Q == sp.eye(5)
+    assert P.T * N == sp.zeros(5, 124)
+    Gqq = Q.T * M_K * Q
+    Gqz = Q.T * M_K * N
+    Gzz = N.T * M_K * N
+    schur_precision = Gqq - Gqz * Gzz.LUsolve(Gqz.T)
+    direct_precision = S_K.inv()
+    block_schur_matches_direct = (
+        sp.simplify(schur_precision - direct_precision) == sp.zeros(5, 5)
+    )
+
+    # Q is orthogonal to N, hence |det[Q N]|^2 is exactly this rational.
+    jacobian_squared = sp.factor((N.T * N).det() / (P.T * P).det())
+    fiber_precision_det = Gzz.det()
+    gaussian_prefactor_squared = sp.factor(
+        jacobian_squared / fiber_precision_det
+    )
+
     return {
         "audit": "Q6_D5_PLAQUETTE_SCHUR_COMPLEMENT",
         "S_plaquette": S_K,
         "S_edge": S_edge,
         "difference_12SK_minus_Sedge": sp.simplify(S_K * 12 - S_edge),
         "is_exactly_S_over_12": sp.simplify(S_K * 12 - S_edge) == sp.zeros(5, 5),
+        "block_schur_precision": schur_precision,
+        "direct_precision": direct_precision,
+        "block_schur_matches_direct": block_schur_matches_direct,
+        "fiber_precision_det": fiber_precision_det,
+        "coordinate_jacobian_squared": jacobian_squared,
+        "gaussian_fiber_prefactor_squared": gaussian_prefactor_squared,
         "trace_S_plaquette": sp.trace(S_K),
         "det_S_plaquette": S_K.det(),
         "eigenvalues_numeric": np.linalg.eigvalsh(
