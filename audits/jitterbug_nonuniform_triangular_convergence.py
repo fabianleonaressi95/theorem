@@ -28,10 +28,9 @@ CASES = [
 def _resample(history, times, grid):
     values = np.asarray(history, dtype=float)
     t = np.asarray(times, dtype=float)
-    x = t / t[-1]
     out = np.empty((len(grid), values.shape[1]))
     for j in range(values.shape[1]):
-        out[:, j] = np.interp(grid, x, values[:, j])
+        out[:, j] = np.interp(grid, t, values[:, j])
     return out
 
 
@@ -45,11 +44,22 @@ def run_refinement_study():
         )
     ref_name = "reference_ds0p04_q7_seg512"
     ref = reports[ref_name]
-    grid = np.linspace(0.0, 1.0, 201)
+    # Compare only the common physical-time interval. Normalizing every
+    # trajectory to [0,1] would conceal branch-endpoint mismatches.
+    common_end = min(float(rep["times_s"][-1]) for rep in reports.values())
+    grid = np.linspace(0.0, common_end, 201)
+    all_emf_times = [
+        0.5*(np.asarray(rep["times_s"], float)[1:]
+             +np.asarray(rep["times_s"], float)[:-1])
+        for rep in reports.values()
+    ]
+    emf_start = max(float(t[0]) for t in all_emf_times)
+    emf_end = min(float(t[-1]) for t in all_emf_times)
+    emf_grid = np.linspace(emf_start, emf_end, 199)
     ref_flux = _resample(ref["flux_linkage_Wb_turn"], ref["times_s"], grid)
     ref_times = np.asarray(ref["times_s"], float)
     ref_emf_times = 0.5*(ref_times[1:]+ref_times[:-1])
-    ref_emf = _resample(ref["emf_total_V"], ref_emf_times, grid[1:-1])
+    ref_emf = _resample(ref["emf_total_V"], ref_emf_times, emf_grid)
     rows = []
     for case in CASES:
         name = case["name"]
@@ -57,7 +67,7 @@ def run_refinement_study():
         flux = _resample(rep["flux_linkage_Wb_turn"], rep["times_s"], grid)
         ts = np.asarray(rep["times_s"], float)
         emf_times = 0.5*(ts[1:]+ts[:-1])
-        emf = _resample(rep["emf_total_V"], emf_times, grid[1:-1])
+        emf = _resample(rep["emf_total_V"], emf_times, emf_grid)
         flux_abs = float(np.max(np.abs(flux-ref_flux)))
         emf_abs = float(np.max(np.abs(emf-ref_emf)))
         flux_scale = max(float(np.max(np.abs(ref_flux))), 1e-30)
@@ -66,6 +76,7 @@ def run_refinement_study():
             **case,
             "frames": rep["counts"]["frames"],
             "duration_s": rep["kinematic_clock"]["duration_s"],
+            "duration_relative_difference_vs_reference": abs(rep["kinematic_clock"]["duration_s"]-ref["kinematic_clock"]["duration_s"])/max(ref["kinematic_clock"]["duration_s"],1e-30),
             "max_abs_flux_Wb_turn": rep["max_abs_flux_linkage_Wb_turn"],
             "max_abs_emf_V": rep["max_abs_emf_total_V"],
             "flux_Linf_error_vs_reference_Wb_turn": flux_abs,
@@ -78,7 +89,7 @@ def run_refinement_study():
         "model": "refinement study for finite-source flux on actual Gray/Jitterbug triangular panels",
         "status": "numerical comparison against finest sampled reference; not a proof of convergence",
         "reference": ref_name,
-        "comparison": "histories linearly resampled to 201 common normalized-time points; emf compared at interval midpoints",
+        "comparison": "histories compared on common physical-time overlap; flux resampled to 201 points and emf to 199 common interval-midpoint points. Different branch durations are reported separately.",
         "cases": rows,
         "interpretation": "Relative errors quantify sensitivity to the declared path step, triangle quadrature rule, and polygonal source segmentation. The finest case is a reference, not an exact solution.",
     }
