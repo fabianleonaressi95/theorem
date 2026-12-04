@@ -1,4 +1,7 @@
-"""Regression tests for the exact 64-TG IVM simplex reconstruction."""
+"""Regression tests for the exact 64-TG IVM simplex reconstruction.
+
+The 24-cell complement is intentionally distinguished from the axial-incidence set.
+"""
 import unittest
 
 from scripts.audit_64tg_ivm_tetrahedral_layers import audit
