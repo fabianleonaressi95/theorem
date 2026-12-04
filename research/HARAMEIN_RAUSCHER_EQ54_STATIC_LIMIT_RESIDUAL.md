@@ -65,6 +65,51 @@ expressions or a global statement. In particular, the nonzero
 \\(G_{r\\theta}\\) component is consistent with the explicit
 \\(\\theta\\)-dependence of the added radial metric coefficient.
 
+The same run (updated script, run
+[47384882255](https://github.com/fabianleonaressi95/theorem/actions/runs/47384882255))
+also emitted the exact factored component functions. Define
+\\[
+D=1+C r^3(r-2m)\\cos^2\\theta.
+\\]
+The independent nonzero components are
+\\[
+G_{tt}=\\frac{C(r-2m)^2}{rD^2}
+\\left[
+-6Cmr^4\\cos^4\\theta+3Cr^5\\cos^4\\theta
+-6m\\cos^2\\theta-r\\sin^2\\theta+7r\\cos^2\\theta
+\\right],
+\\]
+\\[
+G_{rr}=-Cr^2\\cos^2\\theta,
+\\qquad
+G_{r\\theta}=-\\frac{Cr^2(r-m)\\sin\\theta\\cos\\theta}{D},
+\\]
+\\[
+\\begin{aligned}
+G_{\\theta\\theta}=-\\frac{Cr^2\\cos^2\\theta}{D^2}
+\\bigl[&
+4Cm^2r^4\\cos^2\\theta-4Cmr^5\\cos^2\\theta
++Cr^6\\cos^2\\theta\\\\
+&+3m^2-7mr+3r^2
+\\bigr],
+\\end{aligned}
+\\]
+\\[
+\\begin{aligned}
+G_{\\phi\\phi}=-\\frac{Cr^2\\sin^2\\theta}{D^2}
+\\bigl[&
+4Cm^2r^4\\cos^4\\theta-4Cmr^5\\cos^4\\theta
++Cr^6\\cos^4\\theta+3m^2\\cos^2\\theta\\\\
+&+2mr\\sin^2\\theta-7mr\\cos^2\\theta
+-r^2\\sin^2\\theta+3r^2\\cos^2\\theta
+\\bigr].
+\\end{aligned}
+\\]
+All remaining components vanish in this coordinate basis, apart from
+symmetry \\(G_{\\theta r}=G_{r\\theta}\\). These formulae are the
+Levi-Civita Einstein tensor of this static metric, not the complete
+Haramein–Rauscher field-equation residual.
+
 ## Interpretation and limits
 
 A nonzero Levi-Civita Einstein tensor shows that the deformed metric is not
