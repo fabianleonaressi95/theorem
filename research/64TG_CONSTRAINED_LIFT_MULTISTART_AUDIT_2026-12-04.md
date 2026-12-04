@@ -19,3 +19,14 @@ Reproduce with:
 python -m unittest tests.test_64tg_constrained_lift_multistart -v
 python audits/audit_64tg_constrained_lift_multistart.py --ds 0.06 --eps 1e-5 --target-frame 20
 ```
+
+
+## Path-step audit correction
+
+The first fallback run at `ds=0.06` reached frame 30, but the subsequent half-step comparison exposed a path-sampling defect: the coarse `ds=0.06` pseudo-arclength samples jump across the first octahedral collapse and continue on the post-collapse branch. Its representative radius falls below the octahedral value (1/\sqrt{2}) (minimum approximately 0.57735), and the sampled radius is not monotone. Therefore the frame-20/frame-31 continuation results at `ds=0.06` are useful optimizer diagnostics on that coarse continued branch, but **must not be interpreted as the standard cuboctahedron-to-octahedron Jitterbug segment**.
+
+At `ds=0.03`, the path generator stops at its first sampled collapse-threshold event after 26 frames. The representative radius ends at approximately 0.708323 (octahedral endpoint radius (1/\sqrt{2}\approx0.707107)); the terminal minimum anchor separation is approximately 0.004862, below the configured 0.03 collapse threshold. All 26 sampled frames returned feasible 63-vertex extensions satisfying the 168 signed-volume inequalities to the declared tolerance. Frame 24 had an SLSQP warning, but its returned iterate remained feasible; the minimum sampled oriented-volume ratio was approximately (9.97821\times10^{-6}).
+
+A default-scale `ds=0.01` run is now included to audit the canonical path more finely. The report records representative-radius monotonicity, first sample below the octahedral radius, and anchor-separation/collapse diagnostics so that a coarse step cannot silently skip the singular endpoint again. The ds=0.01 result is pending CI.
+
+**Interpretation:** the ds=0.03 finite sampled path is numerically orientation-feasible under this constrained graph-Dirichlet rule. This is not a proof of a continuous-time immersion between samples, global injectivity, absence of nonlocal collisions, or physical elasticity.
