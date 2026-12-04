@@ -120,3 +120,46 @@ independent validation, not a derivation from Q6.
   https://doi.org/10.1017/S0962492910000010
 - D. Arnold and J. Guzmán, *Local L2-bounded commuting projections
   in FEEC*, https://doi.org/10.1051/m2an/2021054
+
+## 7. Exact coordinate 4-face bridge now implemented
+
+The first nontrivial bridge is the coordinate 4-face of the six-cube:
+`x_4=x_5=0`, with coordinates `x_0,...,x_3` free.  In bit encoding
+the inclusion is `v_4 -> (v_4 << 2)`.  The module
+`projects/de_rham_benchmark/ddr/q6_feec_bridge.py` constructs the
+integer injection matrices
+
+- `P0: C0(Q4) -> C0(Q6)`, dimensions 64 x 16;
+- `P1: C1(Q4) -> C1(Q6)`, dimensions 192 x 32;
+- `P2: C2(Q4) -> C2(Q6)`, dimensions 240 x 24.
+
+It verifies over integers:
+`D0_Q6 P0 = P1 D0_Q4` and
+`D1_Q6 P1 = P2 D1_Q4`.
+For unit face weights it also verifies the exact quadratic-form identity
+`P1.T K_Q6 P1 = K_Q4`, where both kernels are `D1.T D1`.
+This is an exact chain inclusion and restriction identity, not a generic
+orthogonal cut-and-project and not a derivation of the complete Q6
+six-dimensional Maxwell operator's low-energy sector.
+
+The same module builds tensor-product lowest-order cubical Whitney
+prolongations from the unit Q4 cell to uniform N=2 and N=4 refinements.
+For each degree k=0,...,4 it verifies the cochain commuting square
+`D_k^fine P_k = P_{k+1} D_k^coarse` to floating-point roundoff.
+The prolongation is the standard tensor-product multilinear/Whitney
+extension: a fine k-face receives the factor N^{-k} times the product of
+the endpoint hat functions in its fixed coordinates.
+
+**Important boundary of the result:** the stored Q6 object is only its
+2-skeleton.  Thus the Q6 inclusion is certified only in degrees 0,1,2.
+The Q4 3- and 4-cell incidence operators are supplied by the canonical
+cubical completion in the FEEC mesh generator; they are not claimed to
+come from stored Q6 3- or 4-cells.  The coordinate 4-face is a controlled
+first bridge, not yet the desired irrational cut-and-project or a
+Lorentzian construction.
+
+A 4D test-form grading defect in the pre-existing FEEC study was also
+fixed: degree 3 now contains genuine 3-forms, and degree 4 contains the
+top forms. Regression tests guard against silently placing a 4-form in
+the degree-3 slot.
+
