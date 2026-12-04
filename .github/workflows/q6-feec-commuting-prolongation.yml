@@ -35,6 +35,8 @@ on:
       - "tests/test_q6_feec_pullback_hodge_energy.py"
       - "scripts/audit_q6_feec_excess_mode_localization.py"
       - "tests/test_q6_feec_excess_mode_localization.py"
+      - "scripts/audit_q6_feec_excess_symmetry.py"
+      - "tests/test_q6_feec_excess_symmetry.py"
       - "scripts/audit_q6_feec_mass_isometry.py"
       - "tests/test_q6_feec_mass_isometry.py"
       - "scripts/audit_q6_singular_feec_refinement.py"
