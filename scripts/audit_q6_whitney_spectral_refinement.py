@@ -17,7 +17,8 @@ from typing import Dict, Tuple
 
 import numpy as np
 from scipy.sparse import coo_matrix, csr_matrix, diags
-from scipy.sparse.linalg import eigsh, LinearOperator, splu
+from scipy.sparse.linalg import eigsh, LinearOperator, splu, lobpcg
+from scipy.linalg import null_space
 
 Vertex = Tuple[int, int, int, int, int, int]
 Edge = Tuple[Vertex, Vertex]
@@ -220,13 +221,37 @@ def hodge1_exact_sector_audit(mesh: Q6WhitneyMesh, k: int = 8) -> dict:
     }
 
 def hodge1_coexact_sector_audit(mesh: Q6WhitneyMesh, harmonic_dimension: int = 111, positive_modes: int = 5) -> dict:
-    """Audit coexact 1-forms via the equivalent mass-symmetrized Hodge-2 operator."""
+    """Audit coexact 1-forms via Hodge-2, deflating H2 cycles explicitly.
+    The coarse Q6 harmonic basis is computed on the 240-face base complex
+    and prolonged constantly to every subface before the positive solve.
+    """
     nf = len(mesh.faces)
-    if harmonic_dimension < 0 or harmonic_dimension + positive_modes >= nf:
-        raise ValueError("invalid harmonic dimension / positive mode request")
+    if harmonic_dimension != 111 or positive_modes < 1 or harmonic_dimension + positive_modes >= nf:
+        raise ValueError("expected beta_2=111 and a valid positive mode count")
+    coarse = build_q6_whitney_mesh(1) if mesh.n != 1 else mesh
+    coarse_basis = null_space(coarse.d1.T.toarray())
+    if coarse_basis.shape != (len(coarse.faces), harmonic_dimension):
+        raise AssertionError(f"unexpected coarse H2 harmonic dimension: {coarse_basis.shape}")
+    coarse_face_index = {face: i for i, face in enumerate(coarse.faces)}
+    prolongation_rows = []
+    for face in mesh.faces:
+        p00, p10, p11, p01 = face
+        i = next(axis for axis in range(6) if p10[axis] != p00[axis])
+        j = next(axis for axis in range(6) if p01[axis] != p00[axis])
+        base = list(p00); base[i] = 0; base[j] = 0
+        base = [int(value // mesh.n) for value in base]
+        c00 = tuple(base)
+        c10 = list(base); c10[i] = 1; c10 = tuple(c10)
+        c11 = list(c10); c11[j] = 1; c11 = tuple(c11)
+        c01 = list(base); c01[j] = 1; c01 = tuple(c01)
+        prolongation_rows.append(coarse_face_index[(c00, c10, c11, c01)])
+    harmonic_basis = coarse_basis[np.asarray(prolongation_rows, dtype=int), :]
+    harmonic_basis, _ = np.linalg.qr(harmonic_basis, mode="reduced")
+    harmonic_chain_residual = float(np.linalg.norm(mesh.d1.T @ harmonic_basis))
+    if harmonic_chain_residual > 1.0e-9:
+        raise AssertionError(f"prolonged H2 harmonic basis is not closed: {harmonic_chain_residual}")
     m2_diag = np.asarray(mesh.mass2.diagonal(), dtype=float)
-    if np.any(m2_diag <= 0):
-        raise AssertionError("M2 must be positive definite")
+    if np.any(m2_diag <= 0): raise AssertionError("M2 must be positive definite")
     inv_sqrt_m2 = 1.0 / np.sqrt(m2_diag)
     m1_factor = splu(mesh.mass1.tocsc())
     def apply_h2(y):
@@ -235,34 +260,27 @@ def hodge1_coexact_sector_audit(mesh: Q6WhitneyMesh, harmonic_dimension: int = 1
         edge_solution = m1_factor.solve(edge_rhs)
         return inv_sqrt_m2 * np.asarray(mesh.d1 @ edge_solution).ravel()
     operator = LinearOperator((nf, nf), matvec=apply_h2, rmatvec=apply_h2, dtype=float)
-    k = harmonic_dimension + positive_modes
-    ncv = min(nf, max(2 * k + 1, 256))
-    values, vectors = eigsh(operator, k=k, which="SM", tol=1.0e-8, maxiter=50000,
-                            ncv=ncv, v0=np.linspace(1.0, 2.0, nf))
-    order = np.argsort(np.real(values))
-    values, vectors = np.real(values[order]), np.real(vectors[:, order])
-    zero_cutoff = 1.0e-7
-    positive_indices = np.flatnonzero(values > zero_cutoff)
-    if len(positive_indices) < positive_modes:
-        raise AssertionError(f"only {len(positive_indices)} positive Hodge-2 modes resolved")
+    initial = np.column_stack([np.sin((np.arange(nf) + 1) * (j + 1) * 0.017) for j in range(positive_modes)])
+    values, vectors = lobpcg(operator, initial, Y=harmonic_basis, largest=False, tol=1.0e-8, maxiter=500)
+    order = np.argsort(np.real(values)); values, vectors = np.real(values[order]), np.real(vectors[:, order])
     records = []
-    for idx in positive_indices[:positive_modes]:
-        lam, y = float(values[idx]), vectors[:, idx]
+    for lam, y in zip(values, vectors.T):
+        if lam <= 1.0e-7: raise AssertionError(f"non-positive mode after H2 harmonic deflation: {lam}")
         v = inv_sqrt_m2 * y
         x = m1_factor.solve(np.asarray(mesh.d1.T @ (m2_diag * v)).ravel())
-        h2_res = apply_h2(y) - lam * y
+        h2_res = apply_h2(y) - float(lam) * y
         h2_rel = float(np.linalg.norm(h2_res)) / max(float(np.linalg.norm(y)), 1.0e-300)
         h1_lhs = np.asarray(mesh.d1.T @ (mesh.mass2 @ (mesh.d1 @ x))).ravel()
-        h1_rhs = lam * np.asarray(mesh.mass1 @ x).ravel()
+        h1_rhs = float(lam) * np.asarray(mesh.mass1 @ x).ravel()
         h1_rel = float(np.linalg.norm(h1_lhs - h1_rhs)) / max(float(np.linalg.norm(h1_rhs)), 1.0e-300)
         coclosed = np.asarray(mesh.d0.T @ (mesh.mass1 @ x)).ravel()
         coclosed_rel = float(np.linalg.norm(coclosed)) / max(float(np.linalg.norm(mesh.mass1 @ x)), 1.0e-300)
-        records.append({"hodge2_eigenvalue": lam, "hodge2_relative_residual": h2_rel,
+        records.append({"hodge2_eigenvalue": float(lam), "hodge2_relative_residual": h2_rel,
                         "hodge1_coexact_relative_residual": h1_rel,
                         "d0_adjoint_coclosed_relative_residual": coclosed_rel})
     return {"branch": "coexact_1_forms = im(M1^{-1} D1^T M2)",
-            "hodge2_harmonic_zero_modes_expected": harmonic_dimension,
-            "hodge2_zero_modes_detected": int(np.count_nonzero(values <= zero_cutoff)),
+            "hodge2_harmonic_dimension": int(harmonic_basis.shape[1]),
+            "hodge2_harmonic_chain_residual": harmonic_chain_residual,
             "positive_modes_checked": len(records), "modes": records,
             "max_hodge2_relative_residual": max(r["hodge2_relative_residual"] for r in records),
             "max_hodge1_coexact_relative_residual": max(r["hodge1_coexact_relative_residual"] for r in records),
