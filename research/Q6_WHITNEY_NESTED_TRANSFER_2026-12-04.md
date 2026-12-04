@@ -124,7 +124,7 @@ Since \(\ker\delta_2=\ker B_2\), where \(B_2=d_{0,2}^{T}M_{1,2}\), the exact cri
 \]
 The implementation tests this row-space inclusion directly, without forming dense inverse mass matrices. It also checks that both embeddings into \(n=6\) commute with the coboundary.
 
-## 4. Implementation and reproducibility
+## 5. Implementation and reproducibility
 
 Run:
 ~~~bash
