@@ -35,23 +35,26 @@ def build_q6_edge_map():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--beta-max", type=float, default=2.0)
-    parser.add_argument("--replicas", type=int, default=5)
-    parser.add_argument("--chains", type=int, default=2)
-    parser.add_argument("--sweeps", type=int, default=80)
-    parser.add_argument("--burnin", type=int, default=20)
+    parser.add_argument("--replicas", type=int, default=13)
+    parser.add_argument("--chains", type=int, default=4)
+    parser.add_argument("--sweeps", type=int, default=600)
+    parser.add_argument("--burnin", type=int, default=150)
     parser.add_argument("--step-size", type=float, default=0.04)
     parser.add_argument("--leapfrog-steps", type=int, default=5)
     parser.add_argument("--seed", type=int, default=20261204)
-    parser.add_argument("--ladder-power", type=float, default=0.7)
+    parser.add_argument("--ladder-power", type=float, default=1.0)
+    parser.add_argument("--beta-grid", type=str, default=None,
+                        help="optional comma-separated explicit beta ladder from 0 to beta-max")
     parser.add_argument("--bound-tolerance", type=float, default=1e-8)
     parser.add_argument("--output", type=Path, default=Path("reports/q6_d5_replica_exchange_ti_pilot.json"))
     args = parser.parse_args()
     edge_map = build_q6_edge_map()
+    beta_grid = None if args.beta_grid is None else [float(x) for x in args.beta_grid.split(",")]
     report = replica_exchange_ti(
         edge_map, args.beta_max, replicas=args.replicas, chains=args.chains,
         sweeps=args.sweeps, burnin=args.burnin, step_size=args.step_size,
         leapfrog_steps=args.leapfrog_steps, seed=args.seed,
-        ladder_power=args.ladder_power,
+        ladder_power=args.ladder_power, beta_grid=beta_grid,
     )
     report["scientific_gate"] = ti_lower_bound_gate(
         report["log_scaled_integral_trapezoid"], edge_count=edge_map.shape[0],
