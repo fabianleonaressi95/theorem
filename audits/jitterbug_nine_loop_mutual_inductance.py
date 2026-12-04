@@ -20,7 +20,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from audits.jitterbug_gray_kinematics import (
-    cuboctahedron, tetrahedral_group, orbit_data, jitterbug_path, configs,
+    cuboctahedron, tetrahedral_group, orbit_data, jitterbug_path_collapse_safe, configs,
     rigid_triangles,
 )
 from audits.jitterbug_actual_field_dn import circular_source_segments
@@ -122,7 +122,7 @@ def receiver_triangles_at_frames(edge_length_m=0.1, ds=0.12):
     V0 = cuboctahedron()
     T = tetrahedral_group()
     A, Qs = orbit_data(V0, T)
-    path = jitterbug_path(V0, A, Qs, ds=ds)
+    path = jitterbug_path_collapse_safe(V0, A, Qs, ds=ds)
     Wcfg = configs(path, A) * float(edge_length_m)
     tris = rigid_triangles(V0)
     labels = list(tris.keys())
