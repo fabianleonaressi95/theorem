@@ -117,6 +117,9 @@ def symbolic_rank15_block_norm_equations(chirality):
             "rational_function": sp.sstr(sp.cancel(difference)),
             "cleared_numerator": sp.sstr(numerator),
             "denominator": sp.sstr(denominator),
+            "validity_condition": (
+                f"({sp.sstr(denominator)}) != 0"
+            ),
             "identically_zero": numerator == 0,
             "numerator_total_degree": (
                 int(sp.Poly(numerator, s_c, s_d).total_degree())
@@ -137,7 +140,10 @@ def symbolic_rank15_block_norm_equations(chirality):
             "minor_determinant": sp.sstr(sp.cancel(chart_minor)),
             "minor_numerator": sp.sstr(chart_numerator),
             "minor_denominator": sp.sstr(chart_denominator),
-            "validity_condition": "minor_numerator(s_C,s_D) != 0",
+            "validity_condition": (
+                "minor_numerator(s_C,s_D) != 0 and "
+                "minor_denominator(s_C,s_D) != 0"
+            ),
             "geometric_parameter_domain": "s_C > 0 and s_D > 0",
             "interpretation": (
                 "This is one rank-15 chart only. Its complement is not "
@@ -146,8 +152,10 @@ def symbolic_rank15_block_norm_equations(chirality):
             ),
         },
         "block_norm_equations_validity": (
-            "The seven cleared equations characterize equal nonzero block "
-            "norms only on the displayed rank-15 chart."
+            "The seven cleared numerators are equivalent to their rational "
+            "block-norm equations only where each listed denominator is "
+            "nonzero, and characterize equal nonzero block norms only "
+            "on the displayed rank-15 chart."
         ),
         "equations": equations,
         "status": "EXACT_SYMBOLIC_RANK15_CHART",
