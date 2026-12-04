@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import math
 import numpy as np
+from scipy.special import ive
 
 from src.rgs_q6_d5_periodic_hmc import periodic_hmc, _autocorrelation_ess
 
@@ -26,6 +27,7 @@ def replica_exchange_ti(
     step_size: float = 0.04,
     leapfrog_steps: int = 5,
     seed: int = 20261204,
+    ladder_power: float = 1.0,
 ):
     """Run independent replica ladders and estimate TI on their beta grid.
 
@@ -44,11 +46,13 @@ def replica_exchange_ti(
         or not isinstance(sweeps, int) or sweeps < 2
         or not isinstance(burnin, int) or burnin < 0 or burnin >= sweeps
         or not math.isfinite(step_size) or step_size <= 0
+        or not math.isfinite(ladder_power) or ladder_power <= 0
         or not isinstance(leapfrog_steps, int) or leapfrog_steps < 1
     ):
         raise ValueError("invalid edge map, beta range, replica/chain counts, or HMC parameters")
 
-    betas = np.linspace(0.0, beta_max, replicas)
+    ladder_coordinate = np.linspace(0.0, 1.0, replicas)
+    betas = beta_max * np.power(ladder_coordinate, ladder_power)
     kept = sweeps - burnin
     all_traces = np.empty((chains, replicas, kept), dtype=float)
     local_accept = np.zeros((chains, replicas), dtype=float)
@@ -154,10 +158,17 @@ def replica_exchange_ti(
             "chains_with_at_least_one": int(np.count_nonzero(round_trips.sum(axis=1))),
         },
         "log_scaled_integral_trapezoid": log_i,
+        "exact_vacuum_lower_bound": {
+            "log_value": float(t.shape[0] * math.log(float(ive(0, beta_max)))),
+            "formula": "edge_count * log(exp(-beta_max) * I_0(beta_max))",
+            "edge_count": int(t.shape[0]),
+            "beta_max": beta_max,
+        },
         "execution": {
             "replicas": replicas, "chains": chains, "sweeps": sweeps,
             "burnin": burnin, "step_size": step_size,
             "leapfrog_steps": leapfrog_steps, "seed": seed,
+            "ladder_power": ladder_power,
         },
         "scope": {
             "exact": [
