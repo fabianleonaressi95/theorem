@@ -1,0 +1,223 @@
+# Complete theorem-and-law coverage plan for the RGS–PSU–PRISM–Q6 article
+
+**Editorial control document — 4 December 2026**  
+**Target manuscript:** \`manuscripts/Q6_DISCRETE_CALCULUS_AND_ESTABLISHED_LAWS.md\`  
+**Primary repository:** \`fabianleonaressi95/theorem\`  
+**Companion repository:** \`fabianleonaressi95/rgs-qlg-quaternion-bridge\`
+
+## 1. Editorial decision
+
+The current 436-line Q6 article is an **architectural first draft only**. It is not the complete theorem paper and must not be submitted or described as one. Its present role is to establish a conservative narrative and prevent unsupported physical claims.
+
+The complete work must collect every theorem, lemma, proposition, exact law, and standard mathematical/physical identity that is **logically necessary for the declared unified construction**, and put its statement and proof in the manuscript. A hyperlink to a source card is provenance, not a substitute for a proof.
+
+This does **not** mean copying all unrelated records from the 284-card \`theorems/\` directory into one paper. The inclusion criterion is the dependency closure of the paper's declared mathematical objects and claims. Every inventoried record must nevertheless receive an explicit disposition:
+
+- **Core theorem:** full statement, hypotheses, proof, corollaries and limitations in the main text or a self-contained appendix.
+- **Standard law used:** precise convention and hypotheses, derivation or a complete cited standard proof where appropriate, and a proof of how it applies to the model.
+- **Exact finite certificate:** exact input, integer/rational construction, certificate and verification argument; numerical residuals are supplemental only.
+- **Numerical result:** method, data, precision, seed, tolerance, artifact and reproducibility instructions; never relabelled as a theorem.
+- **Conditional/candidate/open bridge:** state the conditional proposition or conjecture, identify the missing implication, and do not use it as a proved premise.
+- **Independent/out of scope:** preserve the record and explain why it is not in the dependency closure of this article; it remains available for a separate paper.
+
+No theorem identifier is to be renumbered, merged with a different result, or silently upgraded. Reused display IDs with distinct canonical filenames remain distinct records.
+
+## 2. Two-repository source of truth
+
+### 2.1 Primary theorem repository
+
+The current primary inventory contains **284 Markdown records under \`theorems/\`**. The generated \`docs/THEOREM_MASTER_REGISTER.md\` is an index, not a proof source and not an author-certified epistemic classification. The individual theorem cards, their proof files, exact certificates, tests and source data control.
+
+Mandatory primary source maps:
+
+- \`docs/THEOREM_MASTER_REGISTER.md\`
+- \`docs/THEOREM_MASTER_REGISTER.csv\`
+- \`foundations/ESTABLISHED_AND_RGS_LAW_CATALOGUE.md\`
+- \`docs/UNIFIED_THEOREM_DEPENDENCY_GRAPH.md\`
+- \`research/UNIFIED_PROGRAM_27_CHAPTER_CROSSWALK_2026-11-24.md\`
+- \`monographs/RGS_PSU_PRISM_Q6_QLG_MONOGRAPH_27_CHAPTERS.md\`
+- \`docs/UNIFIED_THEOREM_EDGES.json\` and the proof/audit files named by each theorem card.
+
+The older 239-record crosswalk snapshot is not the current inventory. The inventory reconciliation and current register must be rerun before the final coverage table is frozen.
+
+### 2.2 Companion quaternion/QLG repository
+
+The companion repository is not merely an implementation appendix. Its formal catalogue and proof suite contain independent statements and prerequisites that must be reconciled with the primary theorem cards.
+
+Mandatory companion sources:
+
+- \`docs/MASTER_CATALOGUE_LAWS_THEOREMS.md\` — 14 stable catalogue entries.
+- \`docs/MASTER_CATALOGUE_PHASE6_10_ADDENDUM.md\` — Q6–Dirac–Wilson–overlap statements.
+- \`docs/INTEGRATED_MATHEMATICAL_SUITE_FORMALIZATION_2026-11-25.md\` — formal suite S01–S51.
+- \`docs/UNIFIED_THEOREM_DEPENDENCY_GRAPH.md\` and \`UNIFIED_THEOREM_EDGES.json\`.
+- The canonical source modules, proof notes, exact outputs and tests named by those entries.
+
+The cross-repository graph explicitly distinguishes proof dependency from implementation, comparison, thematic indexing and open-obligation arrows. Only a reviewed proof-dependency edge may be used in a proof chain.
+
+## 3. Complete architecture of the paper
+
+The final paper preserves the canonical 27-chapter architecture. The paper may compress narrative chapters, but it may not drop a theorem needed by a later derivation. The following is the minimum coverage map; the final theorem IDs must be resolved from the live register and each source card.
+
+| Canonical chapter | Required theorem/law families | Required proof content / status boundary |
+|---|---|---|
+| 1. RGS–PSU–PRISM–Q6 architecture | Definitions of Q6, RGS seed, PSU variables, PRISM product, QLG spinorial sector; source/target maps | Define each state space and map. Prove only the finite identities actually supplied. Keep the common action and physical identification open until derived. |
+| 2. Boolean cube Q6 | T015–T020, T069, T071, T108; companion S05–S06 and Q6-SP-002 | Prove counts, parity bipartition, Walsh basis, adjacency/Laplacian spectrum, heat trace and spectral zeta formula under the combinatorial normalization. |
+| 3. Cubical 2-skeleton and Anti-Twin | T055, T060, T062, T068, T069, T071, T116, T117 and relevant T143 records; S07–S10, Q6-CX-001 | Prove incidence identities, oriented boundary maps, ranks/Betti numbers from exact certificates, antipodal chain-map identities and distinctions among graph cycles, filled-complex homology and closed cochains. |
+| 4. Trigrams, bit coding and Kathara | T060, T062, T116, T117; S21–S26 and TSMR coding records | Prove encoding bijections and chain-map identities. State the degeneracy of Gate C and the exact scope/open gates of Gate D; do not identify Q3 and Q6 constructions without a map. |
+| 5. Q6 cohomology and Hodge | T015–T020, T048, T055, T062, T071, T102, T108, T114–T117; FEEC and Whitney audits; S09, S17–S18, S28 | Prove finite Hodge decomposition for declared positive masses, commuting maps, and any exact mass identities. Give separate proof obligations for compactness, Mosco and spectral convergence. |
+| 6. SU(2), SU(3), links and gauge covariance | T013, T014, T020, T049A–T049D, T063, T064, T118, T121, T123; S01–S04, S19–S20 | Prove quaternion group facts, SU(2) double cover, intertwiner statements under irreducibility, link transformation laws, operator covariance and color-singlet invariance. Do not infer a Yang–Mills measure from covariance alone. |
+| 7. Q6–D5 integer quotient and Wilson fibres | T002–T009; Q6-D5 exact integer certificates; companion catalogue | Prove integer kernel saturation, Smith invariants, quotient and annihilator-torus dimensions from the actual matrices. State the exact fibre sum and normalization. |
+| 8. Wilson, Bergman and Hua | T002–T009; Bessel bounds, Skellam identity, Fourier–Haar identity, atomic-marginal no-go and weak-limit criteria | Prove each identity with its measure, normalization and integrability assumptions. Keep the Wilson-to-Bergman implication conditional on the required push-forward and weak-convergence hypotheses. |
+| 9. Clifford, Dirac and Nielsen–Ninomiya | T014–T020, T049C–T049D, T114, T115, T118, T123; RGS-GEO-003, RGS-DIRAC-005, RGS-WILSON-006/007, DK-Q6-010, OVERLAP-GW-011/012 | Prove the Clifford relation from an invertible coframe with fixed signature, finite Dirac–Kähler identities, gauge covariance, Wilson convention and finite Ginsparg–Wilson identity. Locality and continuum/doubling claims remain separately gated. |
+| 10. Binary icosahedral group and Poincaré quotient | T021–T027, T032–T036, T045, T063, T121, T123; S03–S04, S47 | Include exact group/representation definitions, character and projector calculations, and proofs for the specific scalar/spinorial sectors claimed. Do not conflate scalar, spinorial, equivariant-bundle and Rumin spectra. |
+| 11. Rumin complex, torsion and determinants | T010, T021–T046 (resolve duplicate identifiers by filename) | Prove the complex, equivariance, harmonic decomposition, kernels, zeta continuation and determinant/finite-part formulae in dependency order. A multiplicity table alone is not an analytic-torsion proof. |
+| 12. Quaternions and intertwiners | T063, T064, T049C–T049D, T118, T138, T142–T143; S01–S04, S48–S51 | Prove quaternionic identities and SU(2)→SO(3); prove each intertwiner under its actual representation/domain assumptions. Distinguish linear from antilinear maps and spatial rotations from Lorentz boosts. |
+| 13. RGS 188D reconstruction | RGS data lineage, K0 provenance, constraint Jacobian, tangent/normal decomposition, Oh representations and T1u/T2u sectors | Give exact source hashes, coordinate conventions and algebraic rank proof where possible; report floating-point eigenvectors and residuals as numerical. Do not infer physical modes from labels alone. |
+| 14. PSU, Anti-Twin and Lorentz symmetry | T068–T073, T103–T107, T113D–T113F, T118, T123, T142–T143D; relevant S10, S48–S51 | Prove finite involution/commutation identities. Treat two-sheet spacetime, Lorentz invariance, Q-ball and wormhole identifications as open unless a metric/action-preserving map is proved. |
+| 15. PRISM product graph | T048, T073, T112–T113F, T125–T127; S29–S38 | Prove product counts/spectra and restricted embedding/winding obstructions with exact hypotheses. Preserve the distinction between the original five-factor PRISM, the A5 root-Cayley alternative and arbitrary path-valued maps. |
+| 16. Krist-All | T056–T058, T139 and source-specific class/geometry records | Prove exact permutation/similarity statements; separate recovered source geometry, numerical coordinate fits and open physical interpretation. |
+| 17. FEEC, de Rham and curved geometry | T068, T070, T079–T082, T091–T097, T133–T136; FEEC/Whitney records and tests | Prove commuting diagrams and variational identities with explicit masses and maps. Derive barycentric gradient, moment and resistance identities from definitions. State the exact refinement level and whether the claim is algebraic or numerical. |
+| 18. Golden and supergolden refinements | T078, T081–T084, T112, S009–S010 and relevant exact number-theory records | Prove algebraic identities for φ, ψ, eta/zeta/Gamma/Beta only under stated transformations. Separate exact number theory from fitted scaling or physical constants. |
+| 19. Mosco and continuum limit | T017–T020, T048, T073, T079, T133–T135; companion S17–S18 and MOSCO-TORUS-009 | Reproduce the flat benchmark theorem and its hypotheses. Present the curved Ellis–RGS/Q6 Mosco result as open until liminf, recovery, common Hilbert reconstruction, uniform bounds and compactness are proved. |
+| 20. Einstein–Cartan and Weyssenhoff fluid | T091, T113A–T113F, T115, T125–T127; standard Cartan/Noether/Bianchi laws | Derive curvature, torsion, spin source, conservation identities and variations from one explicitly specified action. Mark model-specific constitutive laws as conditional. |
+| 21. Teleparallelism and scalar–torsion actions | T115, T052 and relevant torsion/coframe records | State conventions for coframe, independent connection, torsion, curvature and boundary terms. Include full variation, not only scalar variation; distinguish teleparallel identity from a dynamical equivalence claim. |
+| 22. QLG spinorial interface | T049A–T049D, T113D–T113F, T114–T123; quaternion companion suite | Prove spin representation, connection action, Dirac intertwining and axial-current identities under explicit domains. Spinorial continuum convergence remains open. |
+| 23. QAT and topological light | T118, T137, T142–T143; relevant QAT and spectral records | Prove finite topology/operator statements. Treat photon/light interpretation and holographic identification as hypotheses absent a derived observable map and dynamics. |
+| 24. Wormholes and stability | Ellis benchmark identities, RGS–PSU BVP records, T169–T170 and related open-problem files | Derive throat regularity, field equations, energy conditions and stability from a declared action. Keep numerical BVP solutions separate from analytic existence/stability proofs. |
+| 25. Spin glass and cellular dynamics | T069, T072, T078, T099–T108, T110–T113, T131–T132; S45–S46 | Prove detailed balance and finite OU Green–Kubo identities under stability assumptions. Separate algorithmic Monte Carlo time from physical time and empirical correlators from transport coefficients. |
+| 26. Synchronization, hysteresis and applications | T076, T078–T082, T091–T097, T100–T110, T112–T113, T125–T136 | Include only derivations that are part of the claimed bridge; state constitutive assumptions, boundary conditions and calibrated data. Engineering validations remain empirical. |
+| 27. Unified theory and closure | T091–T109 and cross-cutting theorem dependency graph; S50–S51 | Prove the interfaces, not just the sector theorems: define source/target/map/property for every bridge. Give an explicit dependency DAG and list every missing edge. |
+
+## 4. Companion formal suite S01–S51: mandatory reconciliation
+
+All 51 companion records must appear in the coverage ledger. They are not all automatically main-text theorems: each is either reproduced with proof, used as a standard prerequisite, recorded as a finite/numerical result, or excluded with an explicit reason.
+
+| ID range | Topic | Required treatment |
+|---|---|---|
+| S01–S04 | Hamilton quaternions; SU(2) double cover; binary icosahedral group; Schur/intertwiners | Full proofs with group and irreducibility hypotheses |
+| S05–S10 | Q6 graph; Walsh spectrum; square complex; homology; weighted Hodge; antipodal involution | Full finite proofs and exact rank/orientation certificates |
+| S11–S18 | RGS seed; Oh; metrics; pullback rank; graph FEM; curved mesh; flat Mosco; curved Mosco | Proofs for algebraic statements; provenance/numerical classification for seed/metric; curved Mosco explicitly open |
+| S19–S22 | qutrit chain; gauge-covariant embedding; switching networks; trigram/hexagram encoding | Finite model definitions and exact covariance/encoding proofs; numerical spectra labelled |
+| S23–S28 | Kathara transcription/chain complex; Krystal Spiral; chain-map gates; barycentric quadrature; dyadic subdivision | Full conditional/exact proofs, including degeneracy and orientation caveats |
+| S29–S38 | Five-factor obstruction; cubical fold; winding obstruction; path-valued homology; A6 equivariance; exterior-square target; A5 Cayley graph and spectrum/gap | Full proofs with the exact map class, target action and normalization; global minimum certificate required for gap limit |
+| S39–S44 | De Aquino threshold; pentagon normalization; shear derivative; inverse-square link weight; metric plaquette response; two-sheet matter energy | Prove algebraic/conditional statements; identify physical bridge as candidate where not derived |
+| S45–S46 | Gibbs detailed balance; finite OU Green–Kubo | Full proof under detailed-balance/stability and covariance hypotheses; keep estimates numerical |
+| S47–S51 | Scalar S3/2I spectrum; two-sheet self-adjoint operators; D6 channel; bridge discipline; triplet degeneracy | Full representation/operator proofs under domain assumptions; retain candidate/open labels for physical selection and Lorentzian/spinorial bridge |
+
+## 5. Companion catalogue and Phase 6–10 addendum
+
+The 14 stable catalogue entries are individually reconciled. The current register includes:
+
+- Q6-CX-001 — Q6 cellular complex and incidence.
+- Q6-SP-002 — hypercube Laplacian spectrum.
+- RGS-GEO-003 — curved Clifford field from coframe.
+- RGS-SPIN-004 — polar SO(3)-to-SU(2) edge lift.
+- RGS-DIRAC-005 — spatial discrete Dirac operator.
+- RGS-WILSON-006 — covariant Wilson graph Laplacian.
+- RGS-WILSON-007 — Euclidean Wilson convention correction.
+- WILSON-SCALE-008 — Wilson scaling window.
+- MOSCO-TORUS-009 — flat periodic-torus Mosco prototype.
+- DK-Q6-010 — combinatorial Dirac–Kähler operator.
+- OVERLAP-GW-011 — finite overlap Ginsparg–Wilson identity.
+- OVERLAP-LOC-012 — finite overlap locality diagnostics.
+- THERM-MOB-013 — finite Möbius spectral thermodynamics.
+- WEILER-EQV-014 — geometric equivariance constraints.
+
+The article must reproduce proofs for the proven finite/algebraic statements and state exact hypotheses. For numeric/model/open entries it must report the construction and evidence class without converting them into theorems. In particular, overlap locality on a refinement family and curved RGS–Q6 Mosco convergence remain open in the companion addendum.
+
+## 6. Established laws that must be derived into the model
+
+The law catalogue \`foundations/ESTABLISHED_AND_RGS_LAW_CATALOGUE.md\` is the authoritative cross-cutting law map. The final paper must not merely list famous equations; it must show where each enters and derive the discrete form or explain why it is not yet available.
+
+At minimum, audit the following families against the live catalogue and primary references:
+
+1. **Algebra and geometry:** quaternion norm/multiplication, SU(2) double cover of SO(3), Schur's lemma, Clifford relations, representation restriction and Reynolds projectors.
+2. **Discrete topology:** boundary-of-boundary, chain maps/homotopies, cellular homology, Euler–Poincaré, discrete Stokes, de Rham/FEEC commuting diagrams.
+3. **Metric analysis:** positive mass matrices, adjoints, Hodge decomposition, Rayleigh quotient, spectral theorem, variational min–max, Mosco convergence and resolvent convergence.
+4. **Gauge theory:** local gauge covariance, link/plaquette holonomy, Wilson action, Bianchi identity, Noether identities and Gauss constraints. SU(3) colour and SU(3) flavour must remain distinct.
+5. **Spin and gravity:** Cartan structure equations, curvature/torsion, Bianchi identities, tetrad variation, Einstein–Cartan and teleparallel boundary identities; all sign and normalization conventions must be explicit.
+6. **Statistical mechanics and transport:** Gibbs detailed balance, fluctuation–dissipation theorem, Green–Kubo, OU covariance and Wick contractions. Algorithmic Monte Carlo time is not physical time.
+7. **Wilson/D5 analysis:** Bessel Fourier expansion, integer-lattice saturation/SNF, Pontryagin duality, Haar integration, Skellam law, factorial tail bounds and weak-convergence criteria.
+8. **Spectral geometry:** heat trace, zeta regularization, Molien/Reynolds formulas, Rumin complex and analytic torsion, with separate scalar and spinorial sectors.
+9. **Induced gravity and SUSY:** Sakharov heat-kernel expansion, supertrace cancellations and graded symmetry algebra. These must be derived for a specified fluctuation operator, field content, regulator and boundary conditions; otherwise they remain open research questions.
+10. **Morphodynamics and constitutive mechanics:** barycentric moments, gradient/barycentre dualities, Frank–Burgers composition, Morandotti variational identities, hysteresis and Green–Kubo bridges, each with its exact domain and constitutive assumptions.
+
+The catalogue contains rejected, blocked and speculative claims as well. They are to be included in a short “non-theorems and excluded claims” table where needed to prevent accidental reuse, not promoted to the proved theorem chain.
+
+## 7. Proof format required for every included result
+
+Every included theorem/lemma/proposition must use the following structure.
+
+1. **Canonical ID and source:** exact ID, canonical filename, repository, commit or immutable source revision.
+2. **Statement:** self-contained mathematical statement with all symbols defined.
+3. **Hypotheses:** dimensions, field/ring, topology, orientation, metric, boundary conditions, regularity, group action, normalization and nondegeneracy assumptions.
+4. **Dependencies:** only genuine logical prerequisites, each labelled by relation type.
+5. **Proof:** complete derivation, not “see code”, not a numerical residual, and not an unexplained assertion that it follows from a known theorem.
+6. **Exact certificate:** where finite integer/rational claims are involved, include the matrix convention and certificate or a compact reproducible certificate.
+7. **Numerical supplement:** if applicable, separate algorithm, seed, precision, tolerance, raw artifact and test from the proof.
+8. **Corollaries:** state precisely what follows and what does not.
+9. **Failure modes/non-conclusions:** counterexamples, missing hypotheses and forbidden physical inferences.
+10. **Reproducibility:** source script, test, data and workflow artifact.
+
+A proof may invoke a standard theorem, but must state the theorem, verify its hypotheses for the present objects, and cite a primary source. A source card or passing CI test is never itself a proof.
+
+## 8. Dependency-closure and coverage protocol
+
+The final editorial pass must produce a machine-readable table with one row per theorem card (all 284 current primary records), each of the 14 companion catalogue entries, and S01–S51. Required columns:
+
+\`record_id, repository, canonical_path, chapter, mathematical_object, status_reviewed, disposition, proof_location, dependency_ids, exact_certificate, numerical_artifact, unresolved_hypotheses, reviewer_note\`.
+
+Rules:
+
+- Every record gets a disposition; no record silently disappears.
+- Every theorem used in the paper has a complete proof in the body or appendices.
+- Every proof dependency is acyclic and has a source-to-claim trace.
+- A numerical theorem card is not promoted by a prose rewrite.
+- Duplicate human-readable IDs are disambiguated by canonical path and object, not overwritten.
+- The current 27-chapter crosswalk is updated from the live tree; historical snapshots are retained as provenance.
+- The 14 companion catalogue entries and all 51 formal-suite records are reconciled one by one.
+- The theorem register's machine-derived statuses are reviewed against each original card before they are quoted in the manuscript.
+- The paper's appendices contain the actual derivations. The register and repository links serve as provenance and reproducibility references only.
+
+## 9. Planned manuscript structure
+
+**Main text**
+1. Scope, objects, conventions and evidence policy.
+2. Q6/RGS/PRISM finite geometry and exact topology.
+3. Quaternionic, Clifford and representation-theoretic foundations.
+4. Discrete de Rham, Hodge, Whitney and FEEC.
+5. Gauge links, Wilson operators and Q6-D5 fibre quotient.
+6. Vesica, barycentres, gradients, anisotropy and morphodynamic laws.
+7. Independent coframe/connection, curvature, torsion and variational equations.
+8. Spectral, statistical and Green–Kubo sectors.
+9. Proposed Lorentzian/PSU–Anti-Twin, Q-ball and induced-gravity interfaces, clearly marked conditional/open.
+10. Dependency theorem and precise statement of what is proved.
+
+**Proof appendices**
+- A. Q6 incidence, homology, Walsh spectrum and Anti-Twin chain maps.
+- B. Quaternion, SU(2), SO(3), 2I, Clifford and representation proofs.
+- C. FEEC/Whitney commuting maps, mass identities, codifferential defect and energy identities.
+- D. Vesica/two-circle, barycentric moments, gradient laws and exact finite geometry.
+- E. Gauge covariance, plaquette holonomy, Dirac–Kähler, Wilson and overlap identities.
+- F. Q6-D5 integer quotient, SNF, Bessel, Fourier–Haar, Skellam and tail bounds.
+- G. Cartan coframe/connection variation, torsion, curvature and Bianchi identities.
+- H. Rumin/2I spectral projectors, zeta and determinant proofs.
+- I. PRISM/A5, golden/supergolden and transfer-operator identities.
+- J. OU, FDT, Green–Kubo and Gibbs detailed-balance proofs.
+- K. Theorem-by-theorem proof dependency DAG and complete coverage ledger.
+- L. Open problems, counterexamples and excluded physical claims.
+
+The manuscript will be longer than a conventional short article if the complete proof corpus is retained. A journal submission may later split it into a coherent series, but no proof is to be dropped merely to meet a page limit.
+
+## 10. Current state and release gate
+
+At the present PR snapshot:
+
+- The 436-line Q6 article is an initial synthesis and does **not** yet contain the complete theorem corpus or complete proofs.
+- The primary live theorem inventory has 284 records; the 27-chapter crosswalk is a thematic map and must be reconciled with the current inventory.
+- The companion formal suite has 51 records and the stable companion catalogue has 14 entries.
+- The primary and companion repositories already contain distinct exact proofs, conditional derivations, numerical audits and open gates. They must be preserved and cross-linked without collapsing their epistemic categories.
+- The general Whitney-defect comparison reported on 4 December 2026 (mass-induced norm, rank and perturbed energy identity) is pending independent integration and must not be asserted as a theorem until its source branch, tests and reproducible artifacts are reviewed.
+- Sakharov/SUSY, curved Mosco, Lorentzian 4-complex, spinorial continuum limit, and PSU–Anti-Twin physical dynamics remain open unless the corresponding proof obligations are actually discharged.
+
+**Release criterion:** the paper is not called complete, submitted, or publication-ready until the coverage ledger has no unclassified required records, every included theorem has its proof in the manuscript, every standard law has a verified application derivation, and every open/candidate/numerical result is labelled accurately.
