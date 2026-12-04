@@ -11,6 +11,8 @@ on:
       - ".github/workflows/q6-feec-commuting-prolongation.yml"
   pull_request:
     paths:
+      - "scripts/audit_q6_feec_mass_isometry.py"
+      - "tests/test_q6_feec_mass_isometry.py"
       - "scripts/audit_q6_singular_feec_refinement.py"
       - "scripts/audit_q6_feec_commuting_prolongation.py"
       - "tests/test_q6_feec_commuting_prolongation.py"
