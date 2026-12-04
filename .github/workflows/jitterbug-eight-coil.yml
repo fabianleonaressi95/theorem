@@ -27,6 +27,10 @@ on:
       - ".github/workflows/jitterbug-eight-coil.yml"
   pull_request:
     paths:
+      - "audits/jitterbug_nonuniform_triangular_flux.py"
+      - "audits/jitterbug_triangular_panel_flux.py"
+      - "tests/test_jitterbug_nonuniform_triangular_flux.py"
+      - "tests/test_jitterbug_triangular_panel_flux.py"
       - "audits/jitterbug_eight_coil_coupling.py"
       - "audits/jitterbug_eight_coil_validation.py"
       - "audits/jitterbug_actual_field_dn.py"
