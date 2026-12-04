@@ -162,10 +162,10 @@ def _frobenius(matrix):
 def _pulled_back_hodge1(mesh, prolongation):
     d0, d1 = mesh.d0.astype(float), mesh.d1.astype(float)
     M0, M1, M2 = mesh.mass0, mesh.mass1, mesh.mass2
-    rhs = np.asarray(d0.T @ (M1 @ prolongation))
+    rhs = (d0.T @ (M1 @ prolongation)).toarray()
     solved = splu(M0.tocsc()).solve(rhs)
     exact = np.asarray(prolongation.T @ (M1 @ (d0 @ solved)))
-    coexact = np.asarray(prolongation.T @ (d1.T @ (M2 @ (d1 @ prolongation))))
+    coexact = (prolongation.T @ (d1.T @ (M2 @ (d1 @ prolongation)))).toarray()
     return exact + coexact
 
 
@@ -187,7 +187,7 @@ def audit_n1_to_n2() -> dict:
     R = delta_f @ P1.toarray() - P0.toarray() @ delta_c
     orthogonality = P0.T @ (M0f @ R)
     projected_codifferential = (
-        P0.T @ (M0f @ (delta_f @ P1.toarray())) - d0c.T @ M1c
+        P0.T @ (M0f @ (delta_f @ P1.toarray())) - (d0c.T @ M1c).toarray()
     )
 
     pullback_f = _pulled_back_hodge1(fine, P1)
