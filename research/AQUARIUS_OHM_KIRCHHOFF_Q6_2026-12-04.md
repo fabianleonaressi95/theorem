@@ -135,3 +135,8 @@ For a time-harmonic AC network, the scalar resistance matrix must be replaced by
 | Kathara geometry determines resistance, impedance or winding | OPEN; no such constitutive map has been derived |
 
 The important correction is that **Kirchhoff conservation is not Ohm's law**: incidence supplies KCL/KVL constraints, while Ohm's law supplies the material/branch constitutive relation. A physical electromagnetic model needs both, plus Faraday induction when the magnetic field rotates. No derivation of a new force, torsion source, QED or continuum limit is claimed.
+
+
+## 8. AC impedance and mutual inductance
+
+The resistor-only circuit layer is extended in [AQUARIUS_Q6_AC_IMPEDANCE_MUTUAL_INDUCTANCE_2026-12-04.md](AQUARIUS_Q6_AC_IMPEDANCE_MUTUAL_INDUCTANCE_2026-12-04.md). It uses the reciprocal RL edge operator \(Z_e=R+i\omega L\), reduces it to selected Q6 face-boundary loops, imposes the Faraday emf \(-i\omega\widehat\Phi\), and checks KCL, KVL, reciprocity and average Joule power. The fluxes and constitutive matrices are explicit external inputs: no physical winding, permeability, capacitance or Kathara-derived inductance is claimed.
