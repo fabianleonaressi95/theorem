@@ -44,11 +44,10 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("reports/q6_d5_periodic_hmc_ti_pilot.json"))
     args = parser.parse_args()
     edge_map = build_q6_edge_map()
-    report = thermodynamic_integration(
-        edge_map, args.beta_max, grid_points=args.grid_points,
-        chains=args.chains, samples=args.samples, burnin=args.burnin,
-        step_size=args.step_size, leapfrog_steps=args.leapfrog_steps,
-        seed=args.seed,
+    report = replica_exchange_thermodynamic_integration(
+        edge_map, args.beta_max, replicas=args.replicas, chains=args.chains,
+        samples=args.samples, burnin=args.burnin, step_size=args.step_size,
+        leapfrog_steps=args.leapfrog_steps, seed=args.seed,
     )
     report["execution"] = vars(args) | {"output": str(args.output)}
     report["geometry"] = {
