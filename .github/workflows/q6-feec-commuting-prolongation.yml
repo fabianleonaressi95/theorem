@@ -8,6 +8,7 @@ on:
       - "tests/test_q6_feec_commuting_prolongation.py"
       - "scripts/audit_q6_feec_mass_isometry.py"
       - "tests/test_q6_feec_mass_isometry.py"
+      - "research/Q6_FEEC_COMMUTING_PROLONGATION.md"
       - "scripts/audit_q6_feec_spectral_refinement.py"
       - "tests/test_q6_feec_spectral_refinement.py"
       - ".github/workflows/q6-feec-commuting-prolongation.yml"
