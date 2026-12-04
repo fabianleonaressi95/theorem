@@ -52,6 +52,11 @@ def _wilson_log_scale(beta: float, ambient_dimension: int):
     return ambient_dimension * (beta - log_i0)
 
 
+def _scaled_vacuum_log_lower_bound(beta: float, ambient_dimension: int):
+    """For the zero quotient class, log of the exact scaled lower bound W>=1."""
+    return ambient_dimension * math.log(float(i0e(beta)))
+
+
 def q6_d5_wilson_annihilator_torus_integral(
     representative=None, beta_time: float = 2.0, power: int = 10,
     scrambles: int = 8, seed: int = 20261204, quotient=None,
@@ -126,10 +131,23 @@ def q6_d5_wilson_annihilator_torus_integral(
     log_real_estimate = (
         log_scale + math.log(mean.real) if mean.real > 0 else -math.inf
     )
-    real_estimate = (
+    raw_qmc_real_estimate = (
         math.exp(log_real_estimate)
         if math.log(np.finfo(float).tiny) < log_real_estimate < math.log(np.finfo(float).max)
         else None
+    )
+    zero_class = not bool(np.any(c))
+    log_scaled_mean = math.log(mean.real) if mean.real > 0 else -math.inf
+    log_vacuum_lower = _scaled_vacuum_log_lower_bound(beta, ambient) if zero_class else None
+    vacuum_bound_consistent = (
+        log_scaled_mean >= log_vacuum_lower - 1e-12
+        if zero_class else None
+    )
+    underresolved = bool(zero_class and not vacuum_bound_consistent)
+    real_estimate = None if underresolved else raw_qmc_real_estimate
+    qmc_status = (
+        "UNDERRESOLVED_QMC_ESTIMATE_VIOLATES_EXACT_VACUUM_LOWER_BOUND"
+        if underresolved else "RANDOMIZED_QMC_ESTIMATE_NOT_CERTIFIED_INTERVAL"
     )
     return {
         "audit": "Q6_D5_WILSON_ANNIHILATOR_TORUS_QMC_V2",
@@ -159,11 +177,17 @@ def q6_d5_wilson_annihilator_torus_integral(
             "scaled_real_standard_error": re_se,
             "scaled_imag_standard_error": im_se,
             "log_real_estimate": log_real_estimate,
+            "raw_qmc_real_estimate_before_exact_bound_check": raw_qmc_real_estimate,
             "real_estimate": real_estimate,
+            "zero_quotient_class": zero_class,
+            "log_scaled_vacuum_lower_bound": log_vacuum_lower,
+            "empirical_estimate_consistent_with_exact_vacuum_lower_bound": vacuum_bound_consistent,
+            "underresolved_by_exact_vacuum_check": underresolved,
+            "log_scaled_qmc_mean": log_scaled_mean,
             "relative_scramble_error": re_se / abs(mean.real) if mean.real else None,
             "imaginary_to_real_ratio": abs(mean.imag / mean.real) if mean.real else None,
             "replicate_real_means": means.real.tolist(),
-            "status": "RANDOMIZED_QMC_ESTIMATE_NOT_CERTIFIED_INTERVAL",
+            "status": qmc_status,
         },
         "scope": {
             "exact": [
