@@ -179,3 +179,146 @@ def thermodynamic_integration(
             "not_claimed": ["rigorous mixing bound", "certified MCMC error", "certified TI quadrature error", "complete Wilson fibre sum evaluation"],
         },
     }
+
+
+
+def _hmc_transition(theta, beta, edge_map, chol, gram_inverse, rng,
+                   step_size, leapfrog_steps):
+    """One reversible HMC transition; returns position, acceptance, |dH|."""
+    momentum = chol @ rng.normal(size=theta.size)
+    old_position = theta.copy()
+    old_momentum = momentum.copy()
+    old_u, old_grad = potential_and_gradient(old_position, edge_map, beta)
+    old_h = old_u + 0.5 * float(old_momentum @ gram_inverse @ old_momentum)
+    momentum -= 0.5 * step_size * old_grad
+    position = old_position.copy()
+    grad = old_grad
+    for leap in range(leapfrog_steps):
+        position = (position + step_size * (gram_inverse @ momentum) + math.pi) % (2 * math.pi) - math.pi
+        new_u, grad = potential_and_gradient(position, edge_map, beta)
+        if leap != leapfrog_steps - 1:
+            momentum -= step_size * grad
+    momentum -= 0.5 * step_size * grad
+    momentum = -momentum
+    new_h = new_u + 0.5 * float(momentum @ gram_inverse @ momentum)
+    delta = new_h - old_h
+    accept = math.log(rng.uniform()) < min(0.0, -delta)
+    return (position if accept else old_position), accept, abs(float(delta))
+
+
+def replica_exchange_thermodynamic_integration(
+    edge_map, beta_max, *, replicas=4, samples=500, burnin=500,
+    step_size=0.04, leapfrog_steps=8, seed=20261204,
+):
+    """Parallel-tempered HMC on a beta ladder, with TI and exact-bound guard.
+
+    Each independent ladder contains replicas at beta in [0,beta_max].
+    Adjacent configurations are exchanged with the exact Metropolis ratio.
+    The returned estimates remain empirical; the lower-bound check is a
+    fail-closed diagnostic, not a proof of convergence.
+    """
+    from scipy.special import ive
+
+    t, gram, chol, gram_inverse = torus_geometry(edge_map)
+    beta_max = float(beta_max)
+    if (not math.isfinite(beta_max) or beta_max < 0 or replicas < 2
+            or samples < 4 or burnin < 0 or step_size <= 0
+            or leapfrog_steps < 1):
+        raise ValueError("invalid replica-exchange HMC parameters")
+    betas = np.linspace(0.0, beta_max, int(replicas))
+    rngs = [np.random.default_rng(seed + 104729 * r) for r in range(replicas)]
+    positions = [rng.uniform(-math.pi, math.pi, t.shape[1]) for rng in rngs]
+    retained = [[] for _ in betas]
+    hmc_accept = np.zeros(replicas, dtype=np.int64)
+    hmc_total = np.zeros(replicas, dtype=np.int64)
+    swap_accept = np.zeros(max(0, replicas - 1), dtype=np.int64)
+    swap_total = np.zeros(max(0, replicas - 1), dtype=np.int64)
+    total = burnin + samples
+
+    def action(theta):
+        return float(np.cos(t @ theta).sum() - t.shape[0])
+
+    for sweep in range(total):
+        for j, beta in enumerate(betas):
+            positions[j], accepted, _ = _hmc_transition(
+                positions[j], float(beta), t, chol, gram_inverse, rngs[j],
+                step_size, leapfrog_steps,
+            )
+            hmc_accept[j] += int(accepted)
+            hmc_total[j] += 1
+
+        # Alternating even/odd adjacent swaps avoid deterministic pairing bias.
+        parity = sweep % 2
+        for j in range(parity, replicas - 1, 2):
+            left_action = action(positions[j])
+            right_action = action(positions[j + 1])
+            log_ratio = (betas[j] - betas[j + 1]) * (right_action - left_action)
+            swap_total[j] += 1
+            if math.log(rngs[j].uniform()) < min(0.0, float(log_ratio)):
+                positions[j], positions[j + 1] = positions[j + 1], positions[j]
+                swap_accept[j] += 1
+
+        if sweep >= burnin:
+            for j in range(replicas):
+                retained[j].append(action(positions[j]))
+
+    traces = np.asarray(retained, dtype=float)  # beta x retained sweeps
+    means = traces.mean(axis=1)
+    ess = np.asarray([_autocorrelation_ess(trace) for trace in traces])
+    # One ladder yields one TI estimate; independent ladders are independent chains.
+    log_integral = float(np.sum(0.5 * (means[:-1] + means[1:]) * np.diff(betas)))
+    # Exact Jensen/independent-edge lower bound for the scaled integral.
+    lower_bound = float(t.shape[0] * math.log(float(ive(0, beta_max))))
+    # The comparison is deterministic for this run; no pseudo-rigorous error bar.
+    violation = log_integral < lower_bound - 1e-10
+    return {
+        "audit": "Q6_D5_REPLICA_EXCHANGE_TI_PILOT_V1",
+        "method": "parallel_tempered_periodic_hmc",
+        "beta_grid": [
+            {
+                "beta": float(betas[j]),
+                "observable_mean": float(means[j]),
+                "observable_ess": float(ess[j]),
+                "hmc_acceptance_rate": float(hmc_accept[j] / max(1, hmc_total[j])),
+            }
+            for j in range(replicas)
+        ],
+        "swap_acceptance_rates": [
+            float(swap_accept[j] / max(1, swap_total[j]))
+            for j in range(replicas - 1)
+        ],
+        "log_scaled_integral_trapezoid": log_integral,
+        "exact_log_lower_bound": lower_bound,
+        "lower_bound_margin": float(log_integral - lower_bound),
+        "lower_bound_check": "FAIL" if violation else "PASS",
+        "status": (
+            "REJECTED_EXACT_LOWER_BOUND_VIOLATION" if violation
+            else "EMPIRICAL_REPLICA_EXCHANGE_PILOT_NOT_CERTIFIED"
+        ),
+        "quadrature": "trapezoidal over the replica beta ladder; refinement required",
+        "diagnostics": {
+            "minimum_ess": float(np.min(ess)),
+            "minimum_hmc_acceptance": float(np.min(hmc_accept / np.maximum(1, hmc_total))),
+            "minimum_swap_acceptance": float(np.min(swap_accept / np.maximum(1, swap_total))) if replicas > 1 else 0.0,
+            "metric_condition_number": float(np.linalg.cond(gram)),
+        },
+        "scope": {
+            "exact": [
+                "adjacent-replica Metropolis exchange ratio",
+                "thermodynamic-integration derivative identity",
+                "independent-edge Bessel lower bound",
+            ],
+            "empirical": [
+                "replica-exchange trajectories",
+                "HMC and swap acceptance",
+                "autocorrelation ESS",
+                "trapezoidal TI estimate",
+            ],
+            "not_claimed": [
+                "rigorous mixing-time bound",
+                "certified MCMC error",
+                "certified TI quadrature error",
+                "complete Wilson fibre sum evaluation",
+            ],
+        },
+    }
