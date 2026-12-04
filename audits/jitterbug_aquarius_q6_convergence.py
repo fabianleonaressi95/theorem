@@ -89,8 +89,9 @@ def temporal_refinement_report(geometry, factors=(1, 2, 4, 8, 16, 32, 64)):
     }
 
 
-def _run(ds, segments):
-    return run_coupled_audit(ds=float(ds), source_segments=int(segments))
+def _run(ds, segments, quadrature_order=7):
+    return run_coupled_audit(ds=float(ds), source_segments=int(segments),
+                             quadrature_order=int(quadrature_order))
 
 
 def _common_time_current_error(coarse, fine, samples=401):
@@ -119,17 +120,18 @@ def _common_time_current_error(coarse, fine, samples=401):
 
 
 def geometry_source_refinement_report():
-    """Vary path step and source polygon independently, one axis at a time."""
+    """Vary path step, source polygon, and triangle quadrature independently."""
     cache = {}
 
-    def get(ds, segments):
-        key = (float(ds), int(segments))
+    def get(ds, segments, quadrature_order=7):
+        key = (float(ds), int(segments), int(quadrature_order))
         if key not in cache:
             cache[key] = _run(*key)
         return cache[key]
 
-    # Path continuation step: source polygon is fixed.
-    path_levels = [(0.16, 256), (0.08, 256), (0.04, 256)]
+    # Path continuation step: source polygon and quadrature are fixed.
+    path_levels = [(0.16, 256, 7), (0.08, 256, 7),
+                   (0.04, 256, 7), (0.02, 256, 7)]
     path_runs = [get(*x) for x in path_levels]
     path_comparison = []
     for i in range(len(path_runs)-1):
@@ -139,8 +141,8 @@ def geometry_source_refinement_report():
             **_common_time_current_error(path_runs[i], path_runs[i+1]),
         })
 
-    # Polygonal source refinement: geometry path step is fixed.
-    source_levels = [(0.08, 128), (0.08, 256), (0.08, 512)]
+    # Polygonal source refinement: path step and quadrature are fixed.
+    source_levels = [(0.08, 128, 7), (0.08, 256, 7), (0.08, 512, 7)]
     source_runs = [get(*x) for x in source_levels]
     source_comparison = []
     for i in range(len(source_runs)-1):
@@ -150,11 +152,21 @@ def geometry_source_refinement_report():
             **_common_time_current_error(source_runs[i], source_runs[i+1]),
         })
 
+    # Triangle quadrature refinement: path and source polygon are fixed.
+    quadrature_levels = [(0.08, 256, 3), (0.08, 256, 7)]
+    quadrature_runs = [get(*x) for x in quadrature_levels]
+    quadrature_comparison = _common_time_current_error(
+        quadrature_runs[0], quadrature_runs[1])
+
     def metadata(levels, runs, axis):
+        def axis_value(level):
+            return {"ds": level[0], "source_segments": level[1],
+                    "quadrature_order": level[2]}[axis]
         return [{
-            axis: (level[0] if axis == "ds" else level[1]),
-            "source_segments": level[1],
+            axis: axis_value(level),
             "ds": level[0],
+            "source_segments": level[1],
+            "quadrature_order": level[2],
             "frames": int(run["geometry_source"]["frames"]),
             "duration_s": float(run["geometry_source"]["duration_s"]),
             "peak_current_A": float(np.max(np.abs(
@@ -165,13 +177,21 @@ def geometry_source_refinement_report():
     return {
         "path_step_refinement": {
             "fixed_source_segments": 256,
+            "fixed_quadrature_order": 7,
             "levels": metadata(path_levels, path_runs, "ds"),
             "adjacent_common_physical_time_comparisons": path_comparison,
         },
         "source_polygon_refinement": {
             "fixed_ds": 0.08,
+            "fixed_quadrature_order": 7,
             "levels": metadata(source_levels, source_runs, "source_segments"),
             "adjacent_common_physical_time_comparisons": source_comparison,
+        },
+        "triangle_quadrature_refinement": {
+            "fixed_ds": 0.08,
+            "fixed_source_segments": 256,
+            "levels": metadata(quadrature_levels, quadrature_runs, "quadrature_order"),
+            "common_physical_time_comparison": quadrature_comparison,
         },
         "comparison_method": (
             "linearly interpolate each loop-current history onto a common "
@@ -183,7 +203,6 @@ def geometry_source_refinement_report():
             "constant arclength speed; source and circuit parameters remain synthetic."
         ),
     }
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
