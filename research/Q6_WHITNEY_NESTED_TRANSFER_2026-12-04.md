@@ -35,21 +35,22 @@ Therefore
 \]
 This is an exact finite-dimensional equivalence. The numerical audit measures the distance of each row of A from the row space of B, using a rank-revealing QR factorization. It does not infer the kernel relation from a few random fields.
 
-## 2. Structural probe: local parent-face flux balance
+## 2. Structural probe: face interior versus original-edge strata
 
-For \(1\to2\) and \(1\to3\), the audit additionally restricts each fine-vertex flux row to the coarse divergence rows at the four vertices of its parent original square. Only fine vertices strictly interior to an original square are included; these are the clean comparison points:
+The first CI replay shows that the face-interior rows of
+\[
+A=d_{0,f}^{T}M_{1,f}I_1
+\]
+are zero to roundoff at both \(n=2\) and \(n=3\). There are 240 such rows at \(n=2\) and 960 at \(n=3\). This is consistent with the local tensor-product lowest-order Nedelec space: inside each original square its 1-form components have the form \(a(y)\,dx+b(x)\,dy\), whose classical divergence is zero in the cell interior.
 
-- \(n=2\): one face-centre point per original square;
-- \(n=3\): four off-centre points per original square.
+Consequently, face-interior points do not explain the difference between the two refinements. The discriminating stratum is the interior of the original Q6 edges:
 
-The resulting local-star residual distinguishes two possibilities:
+- \(n=2\): one midpoint per original edge (192 edge-interior vertices);
+- \(n=3\): two off-midpoint points per original edge (384 edge-interior vertices).
 
-- if it is at roundoff for \(n=2\), the exceptional intertwining has a genuinely local parent-face representation;
-- if it is not, the \(n=2\) identity is only a global row-space relation, and “cell-by-cell flux conservation” is not its explanation.
+The audit now computes, for each such fine vertex, the best representation of its weighted flux row using only coarse divergence rows at the vertices of the incident original-face star. The resulting edge-star residual is reported separately for \(n=2\) and \(n=3\). This is the appropriate locality test for the five-page book geometry: each original edge is shared by five original squares, so a single-face patch is too small.
 
-The \(n=3\) result tests whether the same local representation survives away from the midpoint. The candidate mechanism is the reflection symmetry of the \(2\times2\) subdivision: the face centre is fixed by both coordinate reflections, whereas the \(3\times3\) subdivision has off-centre interior nodes. This is a structural hypothesis to be judged by the computed local-star residual, not assumed as a theorem.
-
-The earlier \(1\to3\) falsification remains decisive against a general Whitney co-closed-preservation law. The local-star test only identifies the mechanism of the exceptional \(1\to2\) instance.
+The global row-space results remain: \(1\to2\) has residual at roundoff, while \(1\to3\) has a nonzero residual. The edge-star comparison is the next structural discriminator. Even if it supports a local explanation, an exact rational/local derivation is still needed before promoting it to a formal lemma.
 
 ## 3. Correct \(2\to3\) comparison: common-refinement L2 transfer
 
