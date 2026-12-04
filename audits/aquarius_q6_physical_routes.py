@@ -156,7 +156,7 @@ def solve_q6_physical_route_network(
     ncoil = len(normalized)
     incidence = np.zeros((ncoil, len(segments)))
     incidence[owners, np.arange(len(segments))] = 1.0
-    coil_r = np.diag(incidence @ segment_r)
+    coil_r = incidence @ segment_r
     coil_l = incidence @ segment_l @ incidence.T
     flux = physical_route_flux_linkages(normalized, magnetic_field_phasor)
     emf = -1j * omega * flux
