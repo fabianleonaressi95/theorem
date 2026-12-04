@@ -29,4 +29,4 @@ jobs:
       - name: Run Ohm and Kirchhoff regression tests
         run: python -m unittest discover -s tests -p "test_aquarius_ohm_kirchhoff.py" -v
       - name: Run resistor-network audit
-        run: python audits/aquarius_ohm_kirchhoff.py
+        run: python -m audits.aquarius_ohm_kirchhoff
