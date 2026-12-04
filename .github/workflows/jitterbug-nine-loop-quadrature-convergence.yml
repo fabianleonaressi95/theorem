@@ -31,7 +31,7 @@ jobs:
         run: python -m py_compile audits/jitterbug_nine_loop_mutual_inductance.py audits/jitterbug_nine_loop_quadrature_convergence.py tests/test_jitterbug_nine_loop_quadrature_convergence.py
       - name: Run convergence regression tests
         run: python -m unittest tests.test_jitterbug_nine_loop_quadrature_convergence -v
-      - name: Run seven-level quadrature refinement
+      - name: Run eleven-level quadrature refinement
         run: python audits/jitterbug_nine_loop_quadrature_convergence.py --ds 0.24 --output jitterbug-nine-loop-quadrature-convergence.json
       - uses: actions/upload-artifact@v4
         with:
