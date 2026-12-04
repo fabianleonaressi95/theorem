@@ -364,12 +364,14 @@ def certify():
         "interval_certificates": {
             "jacobian_minor_shape": [113,113],
             "jacobian_minor_determinant_interval": str(det_J),
+            "jacobian_minor_excludes_zero": True,
             "jacobian_minimum_pivot_abs_lower_bound": min_pivot_J,
             "augmented_minor_shape": [114,114],
             "augmented_minor_determinant_interval": str(det_aug),
+            "augmented_minor_excludes_zero": True,
             "augmented_minimum_pivot_abs_lower_bound": min_pivot_aug,
             "internal_tangent_component_interval_count": len(vi),
-            "Jv_interval_components_contain_zero": len(jv_interval),
+            "Jv_interval_components_contain_zero": all(interval_contains_zero(x) for x in jv_interval),
         },
         "rank_conclusion": {
             "rank_J": 113,
