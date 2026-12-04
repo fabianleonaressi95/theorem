@@ -22,7 +22,9 @@ class Test64TGIVMTetrahedralLayers(unittest.TestCase):
             {"IVM_A": 20, "IVM_B": 20, "middle_24": 24},
         )
         self.assertTrue(part["disjoint_and_exhaustive"])
-        self.assertTrue(part["middle_24_equals_axial_incidence_one"])
+        self.assertFalse(part["middle_24_equals_axial_incidence_one"])
+        self.assertEqual(part["middle_24_intersection_with_axial_incidence_one"], 6)
+        self.assertEqual(part["middle_24_symmetric_difference_from_axial_incidence_one"], 36)
 
     def test_both_ivms_have_10_6_3_1_layers(self):
         for cluster in self.report["ivm_clusters"].values():
@@ -43,8 +45,12 @@ class Test64TGIVMTetrahedralLayers(unittest.TestCase):
             "EXACT_IN_THIS_FCC_D3_COORDINATE_MODEL",
         )
         self.assertEqual(
-            status["historical_identity_with_source_diagram"],
-            "STRONG_STRUCTURAL_MATCH_NOT_INDEPENDENTLY_AUTHENTICATED",
+            status["simplex_middle_24_equals_pr895_axial_incidence_one"],
+            "FALSE_INTERSECTION_6_OF_24",
+        )
+        self.assertEqual(
+            status["historical_40_plus_24_source_correspondence"],
+            "OPEN_DUE_TO_DISTINCT_24_CELL_SUBSETS",
         )
 
 
