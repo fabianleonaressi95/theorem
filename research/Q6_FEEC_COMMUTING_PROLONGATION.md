@@ -154,3 +154,38 @@ The coexact pullback is expected to follow from the commuting identity d1_fine I
     python scripts/audit_q6_feec_pullback_hodge_energy.py
 
 This is a finite-level variational-consistency diagnostic. Its purpose is to locate the source of the spectral mismatch before making any continuum-convergence claim.
+
+
+### Numerical results: Hodge-energy pullback (CI, HEAD 1e80e60)
+
+The audit was run at n=2,3,4. The relative Frobenius defects are:
+
+| n | coexact energy | exact energy | full Hodge-1 energy | codifferential intertwining |
+|---:|---:|---:|---:|---:|
+| 2 | 0.0000 | 0.371592 | 0.286715 | 1.105378 |
+| 3 | 0.0000 | 0.919834 | 0.709731 | 1.703685 |
+| 4 | 0.0000 | 1.395214 | 1.076527 | 1.890604 |
+
+The coexact identity is satisfied to the reported floating-point precision at all three levels. This is the expected consequence of
+`d1_f I1 = I2 d1_c` and `I2.T M2_f I2 = M2_c`.
+
+The exact term is not pullback-consistent for the present inclusion. With
+`delta = M0^{-1} d0.T M1` and
+`A1_exact = M1 d0 delta`, exact-energy pullback would follow from the
+degree-0/1 commuting identity, the degree-1 mass isometry, and the additional
+codifferential intertwining identity
+`delta_f I1 = I0 delta_c`. The latter is not satisfied: its relative defect
+is greater than one at all three tested refinements and increases over
+n=2,3,4. Consequently the full Hodge-1 energy pullback also fails and its
+relative defect increases over these levels.
+
+**Interpretation:** this is a concrete obstruction for the current
+prolongation-plus-mass choice, not evidence that every possible FEEC
+identification fails. Do not repair it by changing a mass matrix solely to
+force the defect to zero. The next mathematical task is to determine whether
+the codifferential defect comes from (i) the chosen degree-0/1 Hilbert
+identification, (ii) the induced adjoint of the prolongation, or (iii) the
+stratified square-stratum mass assembly. A candidate alternative must be
+derived variationally and then tested against all three commuting identities
+and all mass pullbacks. No Mosco, norm-resolvent, spectral, or continuum
+convergence is claimed.
