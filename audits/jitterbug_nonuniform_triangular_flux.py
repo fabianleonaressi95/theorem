@@ -66,6 +66,51 @@ def triangle_quadrature(vertices, order=7):
     return bary @ p, area*weights, avec
 
 
+def deterministic_jitterbug_path(V0, A, Qs, ds=0.01, max_steps=20000,
+                              collapse_tol=0.03):
+    """Same constrained continuation, with a canonical initial tangent sign.
+
+    The raw SVD null vector is sign-indeterminate. Canonicalizing its first
+    nonzero component prevents different ds values from starting on opposite
+    directions of the same kinematic branch.
+    """
+    def F(w):
+        return np.array([w @ Qs[0] @ w - 1, w @ Qs[1] @ w - 1])
+
+    def Jf(w):
+        return np.array([2*w @ Qs[0], 2*w @ Qs[1]])
+
+    w = np.asarray(V0[0], dtype=float).copy()
+    _, _, vt = np.linalg.svd(Jf(w))
+    tangent = vt[-1]
+    nz = np.flatnonzero(np.abs(tangent) > 1e-12)
+    if len(nz) and tangent[nz[0]] < 0:
+        tangent = -tangent
+    path = [w.copy()]
+    for _ in range(max_steps):
+        wp = w + float(ds)*tangent
+        for _ in range(60):
+            matrix = np.vstack([Jf(wp), tangent])
+            dw = np.linalg.lstsq(
+                matrix, np.concatenate([-F(wp), [0.0]]), rcond=None)[0]
+            wp = wp + dw
+            if np.linalg.norm(dw) < 1e-13:
+                break
+        _, _, vtn = np.linalg.svd(Jf(wp))
+        next_tangent = vtn[-1]
+        if next_tangent @ tangent < 0:
+            next_tangent = -next_tangent
+        w, tangent = wp, next_tangent
+        path.append(w.copy())
+        positions = np.asarray([matrix @ w for matrix in A])
+        distances = np.linalg.norm(
+            positions[:, None, :] - positions[None, :, :], axis=-1)
+        np.fill_diagonal(distances, np.inf)
+        if distances.min() < collapse_tol:
+            break
+    return np.asarray(path)
+
+
 def source_current(times, dc_current_A, ac_amplitude_A=0.0,
                    frequency_hz=0.0, phase_rad=0.0):
     t = np.asarray(times, dtype=float)
@@ -112,7 +157,7 @@ def build_nonuniform_panel_flux_run(
     V0 = cuboctahedron()
     T = tetrahedral_group()
     A, Qs = orbit_data(V0, T)
-    path = jitterbug_path(V0, A, Qs, ds=ds)
+    path = deterministic_jitterbug_path(V0, A, Qs, ds=ds)
     Wcfg = configs(path, A)*float(edge_length_m)
     tris = rigid_triangles(V0)
     labels = list(tris.keys())
