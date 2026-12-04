@@ -49,6 +49,12 @@ def audit(ds=0.06, eps=1e-5, maxiter=500, max_frames=60,
     requested = min(int(max_frames), len(W))
     if requested < 1:
         raise ValueError("max_frames must be positive")
+    radii = np.linalg.norm(path, axis=1)
+    pair_distances = np.linalg.norm(W[:, :, None, :] - W[:, None, :, :], axis=-1)
+    diagonal = np.arange(12)
+    pair_distances[:, diagonal, diagonal] = np.inf
+    minimum_anchor_separation = np.min(pair_distances, axis=(1, 2))
+    octahedral_radius = 1.0 / np.sqrt(2.0)
 
     cfun, cjac = _constraint_factory(X, interior, simplices, base_dets, eps)
     z = np.zeros((len(interior), 3)).ravel()
@@ -157,6 +163,21 @@ def audit(ds=0.06, eps=1e-5, maxiter=500, max_frames=60,
             "requested_frames": int(requested),
             "audited_frames": int(len(frames)),
             "collapse_tolerance": float(collapse_tol),
+            "representative_radius_start": float(radii[0]),
+            "representative_radius_end": float(radii[-1]),
+            "representative_radius_minimum": float(np.min(radii)),
+            "representative_radius_monotone_nonincreasing": bool(np.all(np.diff(radii) <= 1e-8)),
+            "octahedral_endpoint_radius": float(octahedral_radius),
+            "minimum_anchor_separation_over_samples": float(np.min(minimum_anchor_separation)),
+            "terminal_minimum_anchor_separation": float(minimum_anchor_separation[-1]),
+            "first_sample_below_octahedral_radius": next(
+                (int(i) for i, value in enumerate(radii) if value < octahedral_radius - 1e-6),
+                None,
+            ),
+            "first_sample_below_collapse_tolerance": next(
+                (int(i) for i, value in enumerate(minimum_anchor_separation) if value < collapse_tol),
+                None,
+            ),
         },
         "problem": {
             "vertices": int(n),
