@@ -539,7 +539,7 @@ Thus \(R_0=I\), \(R_1=R_A\), and for \(k\ge2\), \(R_k=R_A\) when k is odd and \(
 C_k,\qquad C_k\pm R_ke_1,\quad
 C_k\pm R_ke_2,\quad C_k\pm R_ke_3.
 \]
-All coordinates are rational. Direct substitution verifies that each prescribed pair of triangular facets has exactly the same three coordinates under its specified axis permutation.
+All coordinates are rational. Direct substitution verifies that each prescribed pair of triangular facets has exactly the same three coordinates under its specified axis permutation. The matrices satisfy exactly \\(R_A^TR_A=R_B^TR_B=I\\) and \\(\\det R_A=\\det R_B=1\\); consequently every tetrahedron has absolute six-volume determinant 1 and volume \\(1/6\\). The total volume is \\(64/6=32/3\\), equal to the sum of the eight octahedron volumes \\(8\\cdot4/3=32/3\\).
 
 We then apply the **exact separating-axis theorem** to every pair of octahedra. The candidate axes are the face normals of both octahedra and all cross-products of an edge direction from each. All projections are rational, so no tolerance is used:
 - the seven consecutive pairs have maximum interval gap exactly zero and share exactly their prescribed triangular face;
