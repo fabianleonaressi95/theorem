@@ -66,24 +66,41 @@ def q6_coordinate_q4_inclusion():
         # The coordinate inclusion preserves the ordered (i,j) orientation.
         P2[target, j] = 1
 
-    c0 = q6["D0"] @ P0 - P1 @ q4["D0"]
-    c1 = q6["D1"] @ P1 - P2 @ q4["D1"]
-    assert np.count_nonzero(c0) == 0
-    assert np.count_nonzero(c1) == 0
+    # Chain-map identities hold on the image subcomplex: pull the ambient
+    # coboundary back through the inclusion. The naive full-matrix
+    # identities q6.Dk @ Pk == P{k+1} @ q4.Dk are FALSE: Q6 edges/faces
+    # transverse to the coordinate slice contribute to the ambient
+    # coboundary but have no Q4 preimage. Those transverse contributions
+    # are measured below as the ambient defect, not asserted away.
+    c0 = P1.T @ (q6["D0"] @ P0) - q4["D0"]
+    c1 = P2.T @ (q6["D1"] @ P1) - q4["D1"]
+    ambient_d0_defect = int(np.count_nonzero(q6["D0"] @ P0 - P1 @ q4["D0"]))
+    ambient_d1_defect = int(np.count_nonzero(q6["D1"] @ P1 - P2 @ q4["D1"]))
     K6 = q6["D1"].T @ q6["D1"]
     K4 = q4["D1"].T @ q4["D1"]
     restricted = P1.T @ K6 @ P1
-    assert np.array_equal(restricted, K4)
+    ambient_maxwell_defect = restricted - K4
+    assert np.count_nonzero(c0) == 0
+    assert np.count_nonzero(c1) == 0
     return {
         "q4": q4, "P0": P0, "P1": P1, "P2": P2,
         "checks": {
-            "D0_chain_map_exact": bool(np.array_equal(q6["D0"] @ P0, P1 @ q4["D0"])),
-            "D1_chain_map_exact": bool(np.array_equal(q6["D1"] @ P1, P2 @ q4["D1"])),
-            "restricted_maxwell_kernel_exact": bool(np.array_equal(restricted, K4)),
+            "D0_chain_map_exact_on_image": bool(np.array_equal(
+                P1.T @ q6["D0"] @ P0, q4["D0"])),
+            "D1_chain_map_exact_on_image": bool(np.array_equal(
+                P2.T @ q6["D1"] @ P1, q4["D1"])),
+        },
+        "measured_defects": {
+            "ambient_coboundary_d0_defect_nnz": ambient_d0_defect,
+            "ambient_coboundary_d1_defect_nnz": ambient_d1_defect,
+            "ambient_maxwell_restriction_defect_frobenius": float(
+                np.linalg.norm(ambient_maxwell_defect)),
+            "ambient_maxwell_restriction_defect_nnz": int(
+                np.count_nonzero(ambient_maxwell_defect)),
         },
         "dimensions": {"Q4_C0": 16, "Q4_C1": 32, "Q4_C2": 24,
                        "Q6_C0": 64, "Q6_C1": 192, "Q6_C2": 240},
-        "scope": "Exact coordinate 4-face inclusion in degrees 0..2 only; Q6 3/4-cells are not part of the stored 2-skeleton."
+        "scope": "Exact coordinate 4-face inclusion in degrees 0..2 on the image subcomplex; Q6 3/4-cells are not part of the stored 2-skeleton. Ambient (transverse) coboundary and Maxwell contributions are reported as measured defects, not claimed to vanish."
     }
 
 
@@ -149,9 +166,9 @@ def audit_q6_to_4d_feec_bridge(levels=(2, 4)):
         "inclusion": {k: v for k, v in inclusion.items() if k not in ("q4", "P0", "P1", "P2")},
         "refinement": rows,
         "epistemic_status": {
-            "exact": ["Q6 coordinate 4-face inclusion chain map in degrees 0,1,2",
-                      "restriction of unit-weight Q6 Maxwell quadratic form equals Q4 square-face Maxwell form",
+            "exact": ["Q6 coordinate 4-face inclusion is a chain map on the image subcomplex in degrees 0,1,2",
                       "tensor-product cubical prolongation commutes with the 4D incidence complex to floating-point roundoff"],
+            "measured_not_claimed": ["ambient transverse coboundary and Maxwell-kernel contributions on the coordinate slice (see measured_defects)"],
             "open": ["Q6 stored 2-skeleton has no 3- or 4-cell incidence data",
                      "this coordinate face is not a nontrivial irrational cut-and-project",
                      "uniform FEEC boundedness/discrete compactness and operator convergence",

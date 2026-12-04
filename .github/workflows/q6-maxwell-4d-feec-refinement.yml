@@ -49,7 +49,10 @@ jobs:
                   for degree, forms in row["forms"].items():
                       for form in forms:
                           comm = form.get("commutator")
-                          if comm is not None and comm["rel_inf_residual"] >= 1e-8:
+                          # Fail on the absolute DOF residual; rel_inf_residual
+                          # is only a normalized diagnostic (it reads 1.0 for
+                          # exactly-closed forms whose both sides are ~1e-16).
+                          if comm is not None and comm["inf_residual"] >= 1e-8:
                               failures.append({
                                   "case": case_name, "N": row["N"],
                                   "degree": int(degree), "form": form.get("name", "unnamed_form"),

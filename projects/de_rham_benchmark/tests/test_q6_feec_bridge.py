@@ -25,6 +25,11 @@ def test_q6_coordinate_q4_face_is_exact_chain_subcomplex():
     assert all(result["checks"].values())
     assert result["dimensions"]["Q4_C1"] == 32
     assert result["dimensions"]["Q4_C2"] == 24
+    # Ambient transverse contributions are measured, not claimed to vanish.
+    defects = result["measured_defects"]
+    assert defects["ambient_coboundary_d0_defect_nnz"] > 0
+    assert defects["ambient_maxwell_restriction_defect_nnz"] > 0
+    assert defects["ambient_maxwell_restriction_defect_frobenius"] > 0
 
 
 def test_cubical_whitney_prolongation_commutes_in_all_4d_degrees():
