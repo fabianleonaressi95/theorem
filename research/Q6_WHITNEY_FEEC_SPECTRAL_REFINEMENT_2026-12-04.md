@@ -64,9 +64,12 @@ are expected near:
 | 8 | 13,168 | 28,416 | 15,360 | 1.61252049 |
 
 The observed absolute increments decrease across these four levels. The
-implementation records raw eigenvalues, cluster spread and increments so CI
-can catch regressions. These are finite numerical observations, not a proof
-that the sequence converges to a particular continuum eigenvalue.
+implementation records raw eigenvalues, detected cluster multiplicity,
+cluster spread and increments so CI can catch regressions. The change in
+multiplicity from six to five is a genuine feature of the computed sequence;
+the code does not assert that the original sixfold degeneracy persists.
+These are finite numerical observations, not a proof that the sequence
+converges to a particular continuum eigenvalue.
 
 ## What this does and does not establish
 
