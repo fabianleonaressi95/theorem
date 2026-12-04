@@ -68,17 +68,37 @@ def triangle_quadrature(vertices, order=7):
 
 def deterministic_jitterbug_path(V0, A, Qs, ds=0.01, max_steps=20000,
                               collapse_tol=0.03):
-    """Same constrained continuation, with a canonical initial tangent sign.
+    """Constrained continuation with canonical tangent and collapse event search.
 
-    The raw SVD null vector is sign-indeterminate. Canonicalizing its first
-    nonzero component prevents different ds values from starting on opposite
-    directions of the same kinematic branch.
+    The raw SVD null vector has arbitrary sign. In addition, checking the
+    collapse threshold only at accepted endpoints can let a coarse step jump
+    over a near-collision. We therefore canonicalize the initial tangent and
+    monitor 16 corrected substeps inside each arclength step, bisecting the
+    first threshold crossing.
     """
     def F(w):
         return np.array([w @ Qs[0] @ w - 1, w @ Qs[1] @ w - 1])
 
     def Jf(w):
         return np.array([2*w @ Qs[0], 2*w @ Qs[1]])
+
+    def correct(w_start, tangent, step, alpha):
+        w = w_start + (alpha*step)*tangent
+        for _ in range(60):
+            matrix = np.vstack([Jf(w), tangent])
+            dw = np.linalg.lstsq(
+                matrix, np.concatenate([-F(w), [0.0]]), rcond=None)[0]
+            w = w + dw
+            if np.linalg.norm(dw) < 1e-13:
+                break
+        return w
+
+    def minimum_pair_distance(w):
+        positions = np.asarray([M @ w for M in A])
+        distances = np.linalg.norm(
+            positions[:, None, :] - positions[None, :, :], axis=-1)
+        np.fill_diagonal(distances, np.inf)
+        return float(distances.min())
 
     w = np.asarray(V0[0], dtype=float).copy()
     _, _, vt = np.linalg.svd(Jf(w))
@@ -88,26 +108,37 @@ def deterministic_jitterbug_path(V0, A, Qs, ds=0.01, max_steps=20000,
         tangent = -tangent
     path = [w.copy()]
     for _ in range(max_steps):
-        wp = w + float(ds)*tangent
-        for _ in range(60):
-            matrix = np.vstack([Jf(wp), tangent])
-            dw = np.linalg.lstsq(
-                matrix, np.concatenate([-F(wp), [0.0]]), rcond=None)[0]
-            wp = wp + dw
-            if np.linalg.norm(dw) < 1e-13:
+        previous_alpha = 0.0
+        event_bracket = None
+        candidate = None
+        for alpha in np.linspace(1.0/16.0, 1.0, 16):
+            probe = correct(w, tangent, float(ds), float(alpha))
+            if minimum_pair_distance(probe) < collapse_tol:
+                event_bracket = (previous_alpha, float(alpha))
                 break
-        _, _, vtn = np.linalg.svd(Jf(wp))
+            previous_alpha = float(alpha)
+            candidate = probe
+        if event_bracket is not None:
+            low, high = event_bracket
+            for _ in range(40):
+                mid = 0.5*(low+high)
+                probe = correct(w, tangent, float(ds), mid)
+                if minimum_pair_distance(probe) < collapse_tol:
+                    high = mid
+                else:
+                    low = mid
+            w = correct(w, tangent, float(ds), low)
+            path.append(w.copy())
+            break
+        if candidate is None:
+            break
+        w = candidate
+        path.append(w.copy())
+        _, _, vtn = np.linalg.svd(Jf(w))
         next_tangent = vtn[-1]
         if next_tangent @ tangent < 0:
             next_tangent = -next_tangent
-        w, tangent = wp, next_tangent
-        path.append(w.copy())
-        positions = np.asarray([matrix @ w for matrix in A])
-        distances = np.linalg.norm(
-            positions[:, None, :] - positions[None, :, :], axis=-1)
-        np.fill_diagonal(distances, np.inf)
-        if distances.min() < collapse_tol:
-            break
+        tangent = next_tangent
     return np.asarray(path)
 
 
