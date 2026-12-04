@@ -28,3 +28,4 @@ jobs:
           tests/test_vesica_jitterbug_case3_line_coordinates.py
           tests/test_vesica_jitterbug_case3_rational_spherical.py
           tests/test_vesica_jitterbug_case3_rational_metric_system.py
+          tests/test_vesica_jitterbug_case3_phase_cycle_reduction.py
