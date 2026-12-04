@@ -29,6 +29,11 @@ jobs:
           python scripts/audit_vesica_jitterbug_case3_cycle_solver.py \
             --starts-per-chirality 1 \
             --max-nfev 120 \
+      - name: Search all chirality branches jointly in theta_C and theta_D
+        run: |
+          python scripts/audit_vesica_jitterbug_case3_cycle_solver.py \
+            --starts-per-chirality 3 \
+            --max-nfev 350 \
             --seed 20261204 \
             --output case3_cycle_search.json
       - name: Upload reproducible search report

@@ -405,6 +405,15 @@ def solve_joint_parameters(starts_per_chirality=4, max_nfev=700,
             else:
                 # One reproducible, branch-specific point per remaining branch
                 # avoids spending the entire budget at the same phase vector.
+            if start_index == 0:
+                phases0 = np.zeros(8, dtype=float)
+                tc0 = 1.2446686345053117
+                td0 = 1.2446686345053117
+            elif start_index == 1:
+                phases0 = np.zeros(8, dtype=float)
+                tc0 = 2.0 * np.pi / 3.0
+                td0 = 2.0 * np.pi / 3.0
+            else:
                 rng = np.random.default_rng(
                     int(seed) + 1009 * branch_index + 9176 * start_index
                 )
