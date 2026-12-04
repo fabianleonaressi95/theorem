@@ -73,7 +73,7 @@ The 27 missing paths below are not silently discarded. The master register must 
 | `theorems/MQM1-q6-quantum-geometry-backreaction.md` | heuristic: PROVED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/MQM1-rgs-metric-reference.md` | heuristic: CANDIDATE | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/MQM2-dynamical-rgs-q6-symmetry.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/Q6-hexagram-cubical-betti-bridge.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
+| `theorems/Q6-hexagram-cubical-betti-bridge.md` | UNREGISTERED — absent from current master register | A.1–A.3 — Q6 cubical counts and Betti bridge; implementation certificate still separate |
 | `theorems/Q6_FACE_COCHAINS_HODGE_GREEN_KUBO_2026-11-23.md` | heuristic: CONDITIONAL | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/Q6_GREEN_KUBO_KRYSTALLO_SCALE_BRIDGE_2026-11-23.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/RGS_HALF_SCALE_CARRIER_PROPOSITION_2026-11-24.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
@@ -114,7 +114,7 @@ The 27 missing paths below are not silently discarded. The master register must 
 | `theorems/T014-q6-graph-dirac-gauge-covariance.md` | heuristic: CONDITIONAL | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T015-q6-clifford-free-spectrum.md` | heuristic: OPEN | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T016-nielsen-ninomiya-q6-audit.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T016-nielsen-ninomiya.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
+| `theorems/T016-nielsen-ninomiya.md` | UNREGISTERED — absent from current master register | H.6 — Nielsen–Ninomiya hypothesis boundary; finite Q6 is not a counterexample |
 | `theorems/T017-q6-dirac-refinement.md` | heuristic: CONDITIONAL | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T019-q6-free-strong-resolvent.md` | heuristic: PROVED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T020-gauge-covariant-q6-strong-resolvent.md` | heuristic: PROVED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
@@ -236,7 +236,7 @@ The 27 missing paths below are not silently discarded. The master register must 
 | `theorems/T113G-cut-project-symmetry-rank-two-isotropy.md` | heuristic: EXACT_CERTIFICATE | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T113H-metric-variation-control-suite.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T113I-ekn-solid-nonlinear-tail-and-mass.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T113J-icosahedral-phonon-phason-green-operator.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
+| `theorems/T113J-icosahedral-phonon-phason-green-operator.md` | UNREGISTERED — absent from current master register | Pending thematic/dependency review; not included by analogy |
 | `theorems/T114-q6-gauge-covariant-cubical-dirac-kaehler.md` | heuristic: PROVED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T115-rgs-curved-clifford-coframe-identity.md` | heuristic: PROVED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T116-nondegenerate-kathara-q6-integral-chain-map.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
@@ -277,12 +277,12 @@ The 27 missing paths below are not silently discarded. The master register must 
 | `theorems/T144-2i-molien-cumulative-hilbert-odd-degree-correspondence.md` | heuristic: CONDITIONAL | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T145-square-reflection-prism-biverse-rgs-carrier.md` | heuristic: CONDITIONAL | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T146-dodecahedral-dual-q6-barycentre-spectral-audit.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T146-q6-ivm-psu-spinorial-lift.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
+| `theorems/T146-q6-ivm-psu-spinorial-lift.md` | UNREGISTERED — absent from current master register | H.1A — exact golden signed-vector/cut-project column identity; IVM identification remains open |
 | `theorems/T147-golden-tangential-spectrum-fibonacci-period-two.md` | heuristic: PROVED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
+| `theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md` | UNREGISTERED — absent from current master register | H.5 — finite Spin(6) Clifford and chiral representation identities |
 | `theorems/T148-elliptic-order-three-fibonacci-period-two-singularity.md` | heuristic: PROVED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T148-psu-antitwin-chiral-fluid-gauge.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T149-q6-clifford-graph-dirac-spectrum.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
+| `theorems/T148-psu-antitwin-chiral-fluid-gauge.md` | UNREGISTERED — absent from current master register | H.5 — exact sheet/chirality lock projector; continuous gauge and dynamics conditional |
+| `theorems/T149-q6-clifford-graph-dirac-spectrum.md` | UNREGISTERED — absent from current master register | H.6 — exact bare graph-Dirac spectrum and no-low-energy-cone result |
 | `theorems/T149-supergolden-dodecahedral-whitney-hodge.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T149-symmetric-fibonacci-fricke-period-three-period-six-orbits.md` | heuristic: OPEN | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T150-d6-fibonacci-hexagram-antipodal-two-sheet-correspondence.md` | heuristic: CONDITIONAL | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
@@ -293,34 +293,34 @@ The 27 missing paths below are not silently discarded. The master register must 
 | `theorems/T154-rgs-spatial-coframe-constraint-splitting.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T155-dodecahedral-gauss-map-levi-civita-hodge.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T155-rhombic-cuboctahedron-snub-cube-transition.md` | heuristic: OPEN | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T156-h4-600cell-molien-green-comparison.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
+| `theorems/T156-h4-600cell-molien-green-comparison.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review |
 | `theorems/T156-rhombicuboctahedron-snub-cube-incidence.md` | heuristic: OPEN | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T156-vesica-mobius-elastic-farey-half.md` | heuristic: CANDIDATE | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T157-2i-cayley-600cell-exact-spectrum.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
+| `theorems/T157-2i-cayley-600cell-exact-spectrum.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review |
 | `theorems/T157-full-covariant-whitney-curvature.md` | heuristic: NUMERICALLY_VERIFIED | F.3 — exact curvature-defect composition; finite link model |
 | `theorems/T157-vertex-fixed-metric-obstruction-jitterbug.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T158-c6-subgroups-and-restrictions.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T158-exact-molien-green-spectral-transform.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
+| `theorems/T158-c6-subgroups-and-restrictions.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review |
+| `theorems/T158-exact-molien-green-spectral-transform.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review |
 | `theorems/T158-interior-pullback-covariant-whitney.md` | heuristic: NUMERICALLY_VERIFIED | F.3 — numerical interior-transport mass audit only |
 | `theorems/T158-standard-snub-cube-twist-angle.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T159-curved-feec-mesh-refinement.md` | heuristic: NUMERICALLY_VERIFIED | F.3 — numerical four-level spectral refinement only |
-| `theorems/T159-full-molien-periodic-green.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
+| `theorems/T159-full-molien-periodic-green.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review |
 | `theorems/T159-vertex-fixed-metric-obstruction-jitterbug.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T160-covariant-gradient-galerkin.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
+| `theorems/T160-covariant-gradient-galerkin.md` | UNREGISTERED — absent from current master register | Pending numerical Galerkin review; not a convergence theorem |
 | `theorems/T160-covariant-whitney-commuting-defect.md` | UNREGISTERED — absent from current master register | F.3 — numerical finite-difference commutator only |
 | `theorems/T160-standard-snub-cube-twist-angle.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T160-vesica-frame-naturality.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T162-q6-barycentric-gradient-lorentzian-lift.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
+| `theorems/T160-vesica-frame-naturality.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review |
+| `theorems/T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift.md` | UNREGISTERED — absent from current master register | H.1–H.2 — zonotope identity, Lorentzian carrier and IVM separation |
+| `theorems/T162-q6-barycentric-gradient-lorentzian-lift.md` | UNREGISTERED — absent from current master register | H.2A — exact affine gradient patch and 4-simplex barycentric covariance; general-field residual open |
 | `theorems/T162-refined-covariant-whitney-commuting-defect.md` | UNREGISTERED — absent from current master register | F.3 — numerical near-first-order scaling only |
-| `theorems/T163-q6-golden-cut-project-lorentzian-4complex.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T164-quaternionic-three-branch-spin-resolution.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T165-biquaternionic-lorentzian-spin-lift.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T166-q6-vertex-link-pl-obstruction.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T167-q6-square-complex-4d-handlebody-thickening.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T168-q6-deterministic-square-attaching-words.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T169-q6-lorentzian-sl2c-cartan-links.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T170-q6-4skeleton-homological-manifold-obstruction.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
+| `theorems/T163-q6-golden-cut-project-lorentzian-4complex.md` | UNREGISTERED — absent from current master register | H.2/H.3 — finite Lorentzian 4-complex and branching obstruction |
+| `theorems/T164-quaternionic-three-branch-spin-resolution.md` | UNREGISTERED — absent from current master register | H.3–H.4 — local junction context; global PL resolution remains open |
+| `theorems/T165-biquaternionic-lorentzian-spin-lift.md` | UNREGISTERED — absent from current master register | H.5 — exact SL(2,C) Lorentz spin representation |
+| `theorems/T166-q6-vertex-link-pl-obstruction.md` | UNREGISTERED — absent from current master register | H.3 — exact vertex-link homology obstruction |
+| `theorems/T167-q6-square-complex-4d-handlebody-thickening.md` | UNREGISTERED — absent from current master register | H.4 — square-spine 4D handlebody construction; higher-cell extension open |
+| `theorems/T168-q6-deterministic-square-attaching-words.md` | UNREGISTERED — absent from current master register | H.4 — deterministic attaching words; canonical framing open |
+| `theorems/T169-q6-lorentzian-sl2c-cartan-links.md` | UNREGISTERED — absent from current master register | H.7 — finite SL(2,C) Cartan link ansatz; action/continuum open |
+| `theorems/T170-q6-4skeleton-homological-manifold-obstruction.md` | UNREGISTERED — absent from current master register | H.3 — exact H4=Z^11 global manifold-preserving no-go |
 | `theorems/TSMR-C-I_iching_golden_q6_lift.md` | heuristic: EXACT_CERTIFICATE | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/TSMR-C_cumulative_morphodynamics.md` | heuristic: CONDITIONAL | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/TSMR-F_multifractal_morphological_equation.md` | heuristic: CANDIDATE | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
