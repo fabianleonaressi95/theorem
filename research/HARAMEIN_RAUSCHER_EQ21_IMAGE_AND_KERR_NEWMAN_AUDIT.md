@@ -122,7 +122,7 @@ The scan displays
 [
 \begin{aligned}
 ds^2={}&-\frac{\Delta}{\rho^2}
-\bigl(dt-2\sin^2\theta\,d\phi\bigr)^2
+\bigl(dt-a\sin^2\theta\,d\phi\bigr)^2
 +\frac{\sin^2\theta}{\rho^2}
 \bigl((r^2+a^2)d\phi-a\,dt\bigr)^2
 +\frac{\rho^2}{\Delta}dr^2+\rho^2d\theta^2\\
@@ -130,7 +130,7 @@ ds^2={}&-\frac{\Delta}{\rho^2}
 \end{aligned}
 \tag{54, source-image transcription}
 ]
-The first bracket appears in the image as \(dt-2\sin^2\theta d\phi\), whereas equation (50) has \(dt-a\sin^2\theta d\phi\). This may be a typographical/OCR/source-printing error, but it must not be silently repaired. If the printed coefficient really is the numeral 2, the expression is not the general Kerr–Newman bracket and has a dimensional problem when \(t,r,a\) carry length units and \(\phi\) is dimensionless. A source-image recheck at higher resolution is required before classifying it as a definite typo.
+Cross-checking the page-163 image against the page-162 baseline (50) and the higher-quality source transcription confirms that equation (54) uses \\(dt-a\\sin^2\\theta\\,d\\phi\\). The apparent numeral “2” in the low-resolution rendering/OCR is an OCR artifact, not an authorial or printed-metric discrepancy. The first bracket therefore retains the Kerr–Newman form; no separate bracket anomaly is claimed.
 
 The added radial coefficient is
 [
@@ -157,14 +157,14 @@ whereas \(g_{rr}=\rho^2/\Delta\) is dimensionless in length coordinates. This is
 | (54) solves the modified equations (29)/(44) | **OPEN** | No substitution/residual calculation; source tensors and connection are not fixed |
 | (54) solves coupled Einstein–Maxwell | **OPEN** | No accompanying \(A_\mu\), \(F_{\mu\nu}\), or Maxwell residual in this section |
 | Added \(g_{rr}\) term is dimensionless | **CONDITIONAL / FAILS under standard geometric units** | The displayed factors give \(L^2\) if \(W\) is an energy density and \(m,R,r,\ell\) are lengths |
-| First bracket of (54) is exactly the same Kerr–Newman structure as (50) | **OPEN** | Scan appears to show 2 where (50) has \(a\); requires source erratum or author clarification |
+| First bracket of (54) is exactly the same Kerr–Newman structure as (50) | **CHECKED** | Page-163 image/source transcription reads `a`; apparent “2” is OCR artifact |
 | The torque parameter vanishes to recover Kerr–Newman | **CANDIDATE TEST, NOT SHOWN** | Setting \(W\Theta=0\) removes the extra radial term, but the first-bracket discrepancy must also be resolved |
 
 ## 6. Reproducible falsification programme
 
 A genuine verification should be implemented in this order:
 
-1. **Freeze the exact printed metric.** Keep both interpretations of the first bracket (literal numeral 2 and hypothesized \(a\)) as separate branches; do not overwrite the source transcription.
+1. **Freeze the corrected source transcription.** Use \\(dt-a\\sin^2\\theta\\,d\\phi\\) in (54), matching (50); do not retain the low-resolution OCR artifact as a second physical branch.
 2. **Define the source model.** Give \(T_{\mu\nu}\), \(\tau_{\mu\nu}\), the higher-rank torsion field, its potential, and the affine/spin connection, with dimensions and symmetries.
 3. **Compute geometric residuals.** Symbolically or with validated tensor algebra, calculate \(G_{\mu\nu}[g]\), the torsion/contorsion contributions, and the residual of (29) for the declared source. Report componentwise residuals, not visual similarity to Kerr–Newman.
 4. **Check Maxwell independently.** Supply \(A_\mu\), calculate \(F=dA\), test \(dF=0\), \(\nabla_\mu F^{\mu\nu}=J^\nu\), and verify that the electromagnetic stress tensor used in the metric equation is the one derived from that same field.
@@ -177,6 +177,7 @@ A genuine verification should be implemented in this order:
 - **[SOURCE-TRANSCRIBED]** equations and claims read from page images 158, 162, 163.
 - **[CHECKED]** equation (21) contains an Einstein-like term plus torsion divergence/quadratic terms; the earlier pure-Weitzenböck interpretation is too strong.
 - **[CONDITIONAL]** dimensional mismatch in the extra \(g_{rr}\) term under standard geometric-unit assignments.
-- **[OPEN]** exact interpretation of eta, coefficient in (26), first bracket in (54), full action/source definitions, Bianchi compatibility, Maxwell potential, and field-equation residual.
+- **[CHECKED]** first bracket in (54) is the Kerr–Newman bracket with coefficient \\(a\\); the apparent “2” was an OCR artifact.
+- **[OPEN]** exact interpretation of eta, coefficient in (26), full action/source definitions, Bianchi compatibility, Maxwell potential, and field-equation residual.
 - **[NOT CLAIMED]** no validation or refutation of the complete Haramein–Rauscher model, and no numerical or symbolic solution residual has yet been computed.
 
