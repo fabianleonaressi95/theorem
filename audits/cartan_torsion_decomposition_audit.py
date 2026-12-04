@@ -406,6 +406,59 @@ def internal_torsion(fields, x):
     return T
 
 
+def internal_torsion_gl_covariance(nb=2, nf=2, seed=0, det_target=1.7):
+    """Check T^i transforms as an internal vector under constant GL(nf).
+
+    For a constant matrix G, phi -> G @ phi gives E^i -> G^i_j E^j and the
+    adapted frame v_j -> (G^{-1})^k_j v_k. Hence T^i(v_j,v_k) transforms as
+    an internal (1,2)-tensor:
+        T_new[i,j,k] = G[i,l] (G^{-1})[j,p] (G^{-1})[k,q] T_old[l,p,q].
+    The internal volume form evaluated on the FIXED vertical frame w_n is
+    det(phi), so vol_f -> det(G) vol_f; the contraction T^i ^ B_i with
+    B_i an internal covector (B_i -> (G^{-1})^j_i B'_j) is then invariant.
+    """
+    fields = make_fields(nb, nf, seed=seed)
+    rng = np.random.default_rng(seed + 55)
+    x = rng.uniform(-1.0, 1.0, nb + nf)
+    T_old = internal_torsion(fields, x)
+
+    # constant GL(nf) matrix with prescribed determinant
+    G = np.eye(nf)
+    G[0, 0] = det_target
+    G[1, 0] = 0.3 if nf > 1 else 0.0
+    if nf > 1:
+        G[0, 1] = -0.2
+        G[1, 1] = 1.0 / det_target * (1.0 + 0.3 * 0.2)  # keep det ~ det_target
+    # recompute det directly; exact value not required, just record it
+    detG = float(np.linalg.det(G))
+
+    fields_g = dict(fields)
+    fields_g["phi"] = lambda z, G=G: G @ fields["phi"](z)
+    T_new = internal_torsion(fields_g, x)
+
+    T_pred = np.einsum("il,jp,kq,lpq->ijk", G, np.linalg.inv(G),
+                       np.linalg.inv(G), T_old)
+    vec_res = float(np.max(np.abs(T_new - T_pred)))
+
+    # internal volume form on the FIXED vertical frame w_n:
+    # vol_f(w_1..w_nf) = det(E^i(w_j)) = det(phi); scales by det(G).
+    def int_volume_w(f):
+        fr = Frame(f, x)
+        ws = [fr.w_vec(n) for n in range(nf)]
+        M = np.array([[float(np.dot(fr.Ei[i], w)) for w in ws]
+                      for i in range(nf)])
+        return float(np.linalg.det(M))
+    vol_old = int_volume_w(fields)
+    vol_new = int_volume_w(fields_g)
+    vol_res = abs(vol_new / vol_old - detG) if abs(vol_old) > 1e-12 else float("nan")
+    return {
+        "gl_vector_residual": vec_res,
+        "det_G": detG,
+        "volume_ratio_minus_detG": vol_res,
+        "volume_old": vol_old,
+    }
+
+
 def run_audit(nb=2, nf=2, n_points=2, seed=0, e_ydep=True):
     fields = make_fields(nb, nf, seed=seed, e_ydep=e_ydep)
     rng = np.random.default_rng(seed + 100)

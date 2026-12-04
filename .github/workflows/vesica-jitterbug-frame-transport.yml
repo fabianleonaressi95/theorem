@@ -46,6 +46,8 @@ on:
       - "scripts/audit_vesica_jitterbug_case3_metric_solver.py"
       - "tests/test_vesica_jitterbug_case3_metric_solver.py"
       - "tests/test_vesica_jitterbug_case3_generic_lift_scan.py"
+      - "scripts/audit_vesica_jitterbug_case3_panel_lift_multistart.py"
+      - "tests/test_vesica_jitterbug_case3_panel_lift_multistart.py"
       - "scripts/audit_vesica_jitterbug_revolute_linkage_model.py"
       - "tests/test_vesica_jitterbug_revolute_linkage_model.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
@@ -92,6 +94,8 @@ on:
       - "tests/test_vesica_jitterbug_case3_lift_jacobian.py"
       - "scripts/audit_vesica_jitterbug_case3_second_order.py"
       - "tests/test_vesica_jitterbug_case3_second_order.py"
+      - "scripts/audit_vesica_jitterbug_case3_panel_lift_multistart.py"
+      - "tests/test_vesica_jitterbug_case3_panel_lift_multistart.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
   workflow_dispatch:
 
@@ -164,6 +168,12 @@ jobs:
         run: python scripts/audit_vesica_jitterbug_case3_metric_solver.py --grid 3 --starts 6 --max-nfev 300
       - name: Test Case-3 quadratic panel metric solver
         run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_metric_solver.py" -v
+      - name: Test deterministic Case-3 multistart panel-lift scan
+        run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_panel_lift_multistart.py" -v
+      - name: Smoke-test Case-3 multistart scan
+        run: python scripts/audit_vesica_jitterbug_case3_panel_lift_multistart.py --offsets 0.0 --seeds 2 --max-iter 8
+      - name: Run Case-3 multistart parameter grid
+        run: python scripts/audit_vesica_jitterbug_case3_panel_lift_multistart.py --offsets -0.25 0.0 0.25 --seeds 4 --max-iter 160
       - name: Run Vesica/Jitterbug regression tests
         run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
 
