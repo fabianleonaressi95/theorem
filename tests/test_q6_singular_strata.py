@@ -60,3 +60,50 @@ def test_every_vertex_link_is_complete_graph_k6():
     assert len(vertices) == 64
     assert all(links[v] == expected for v in vertices)
     assert len(expected) == 15
+
+
+def grid_two_skeleton(n):
+    """2-skeleton of the full [0,n]^6 cubical grid."""
+    from itertools import combinations, product
+    vertices = list(product(range(n + 1), repeat=6))
+    edges = set()
+    edge_to_faces = defaultdict(set)
+    for v in vertices:
+        for axis in range(6):
+            if v[axis] < n:
+                w = list(v)
+                w[axis] += 1
+                edges.add(tuple(sorted((v, tuple(w)))))
+    for axes in combinations(range(6), 2):
+        fixed_axes = [i for i in range(6) if i not in axes]
+        for fixed in product(range(n + 1), repeat=4):
+            base = [0] * 6
+            for i, value in zip(fixed_axes, fixed):
+                base[i] = value
+            for a in range(n):
+                for b in range(n):
+                    p00 = base.copy()
+                    p00[axes[0]], p00[axes[1]] = a, b
+                    p10 = p00.copy()
+                    p10[axes[0]] += 1
+                    p11 = p10.copy()
+                    p11[axes[1]] += 1
+                    p01 = p00.copy()
+                    p01[axes[1]] += 1
+                    corners = (tuple(p00), tuple(p10), tuple(p11), tuple(p01))
+                    face = corners
+                    for k in range(4):
+                        e = tuple(sorted((corners[k], corners[(k + 1) % 4])))
+                        edge_to_faces[e].add(face)
+    return vertices, edges, edge_to_faces
+
+
+def test_level_one_full_cube_grid_has_position_dependent_singular_links():
+    vertices, edges, edge_to_faces = grid_two_skeleton(2)
+    assert (len(vertices), len(edges), sum(map(len, edge_to_faces.values())) // 4) == (
+        729, 2916, 4860
+    )
+    page_counts = {len(fs) for fs in edge_to_faces.values()}
+    assert min(page_counts) == 5
+    assert max(page_counts) == 10
+    assert page_counts == set(range(5, 11))
