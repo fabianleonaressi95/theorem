@@ -163,7 +163,6 @@ def build_polynomial_system():
                     if any(delta[axis, j] != 0 for axis in range(3))
                 ]
                 max_active_variables = max(max_active_variables, len(active))
-                expression = -common_denominator**2
                 expression = -clearing_factor
                 encoded_terms = []
 
@@ -172,7 +171,6 @@ def build_polynomial_system():
                         coefficient = sp.cancel(sp.together(
                             sum(delta[axis, i] * delta[axis, j]
                                 for axis in range(3))
-                            * common_denominator**2
                             * clearing_factor
                         ))
                         if i != j:
@@ -197,7 +195,6 @@ def build_polynomial_system():
                         })
 
                 constant_poly, degree, count = _encode_parameter_polynomial(
-                    sp, -common_denominator**2, s_c, s_d, sqrt2
                     sp, -clearing_factor, s_c, s_d, sqrt2
                 )
                 total_parameter_terms += count
@@ -222,9 +219,6 @@ def build_polynomial_system():
             *[f"h_{PANEL_LABELS[p]}" for p in panel_list],
             *[f"ell_edge_{i}" for i in range(len(edges))],
         ],
-        "common_positive_denominator": sp.sstr(common_denominator),
-        "cleared_equation": (
-            "sum_{i<=j} P_kij(s_C,s_D) y_i y_j - L(s_C,s_D)^2 = 0"
         "parameter_denominator": sp.sstr(common_denominator),
         "rational_scalar_clearance": rational_scalar_clearance,
         "polynomial_clearing_factor": sp.sstr(clearing_factor),
