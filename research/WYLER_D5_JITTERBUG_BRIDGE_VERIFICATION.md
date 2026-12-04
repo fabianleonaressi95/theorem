@@ -147,6 +147,42 @@ normalization. The honest status:
   explicit operator `D` + intertwiner `T` with `DT = TM_T` or the
   domain-map for the Wyler route — both OPEN.
 
+### Step 4 progress (2026-12-04): exact quotient propagator computed
+
+Following the Gaussian approximation of the Wilson/Bessel weight
+(`I_m(β)/I_0(β) ≈ exp(−m²/2β)`), the induced quadratic form on the
+rank-129 integer cycle lattice is `aᵀMa` with `M = cycles·cyclesᵀ`.
+The fiber integral over `{a : aP = q}` (P = mode_map, 129×5) is a
+Gaussian with:
+
+- **Schur complement (exact, rational):**
+  `S = PᵀM⁻¹P = 32(I₅+U₅)` — eigenvalues `{32×4, 192×1}`,
+  `Tr(S)=320`, `det(S)=2²⁶·3`, `Tr(S⁻¹)=25/192`.
+  The minimum fiber action is `qᵀS⁻¹q` — so **S⁻¹ is the precision
+  (kinetic operator) and S the covariance** on the quotient; the
+  notation must not be conflated (per review instruction).
+- **Saturated kernel basis** via column-style HNF with transform
+  tracking (124×129, verified `B·P_int = 0`, rank 124).
+- **Exact lattice identity verified:**
+  `det(M) = det(BMBᵀ)·det(S⁻¹)·covol²(im P)` — all terms exact.
+- **Clean covolume:** `covol²(im_Z P) = 36864 = 192²` — the quotient
+  lattice covolume equals the edge count squared.
+- **Fiber fluctuation factor:** `(2πβ)⁶²/√det(BMBᵀ)` with
+  `det(BMBᵀ) = 9052209845850270345191978576756195614261248000000`
+  (163 bits) — a pure Q6-derived number, candidate for the
+  measure-normalization role, but **not yet identified** with any
+  classical domain measure.
+
+Audit: `audits/audit_q6_d5_schur_propagator.py` (all 8 checks pass;
+tests in `tests/test_q6_d5_schur_propagator.py`).
+
+**Still open for Step 4:** (a) the exact non-Gaussian Bessel fiber sum
+remains the rank-124 enumeration problem of #84; (b) `K_Q6[A]` as a
+finite gauge operator with `Kd₀=0` is the active WP per the #779
+coordination comment; (c) no α or Wyler normalization is implied by
+any of these numbers yet — `Tr(S)=320`, `covol=192`, `det(S)=2²⁶·3`
+are exact Q6 outputs awaiting a coupling prescription.
+
 ## What would count as progress (falsifiable)
 
 - [x] `π⁵/(2⁴·5!)` identified as the Lie-ball (type-IV) volume
@@ -164,6 +200,13 @@ normalization. The honest status:
 - [x] ~~Action-level identification W(D₃)↔cuboctahedron rotations~~ —
       **REFUTED**: the two S₄ actions on 8 panels are provably
       inequivalent (see Step 2).
+- [x] Exact quotient propagator `S = 32(I₅+U₅)` + saturated kernel +
+      lattice identity + `covol²(im P)=192²` — computed exactly
+      (`audits/audit_q6_d5_schur_propagator.py`).
+- [ ] `K_Q6[A]` finite gauge operator: `Kd₀=0`, PSD, gauge-invariant
+      action, Schur-consistency — active WP per #779 coordination.
+- [ ] Identification of `det(BMBᵀ)^{-1/2}` / `covol=192` with a
+      classical domain measure — OPEN.
 
 ## Epistemic ledger
 
