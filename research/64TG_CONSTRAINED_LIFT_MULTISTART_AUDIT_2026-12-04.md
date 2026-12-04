@@ -30,3 +30,18 @@ At `ds=0.03`, the path generator stops at its first sampled collapse-threshold e
 A default-scale `ds=0.01` run is now included to audit the canonical path more finely. The report records representative-radius monotonicity, first sample below the octahedral radius, and anchor-separation/collapse diagnostics so that a coarse step cannot silently skip the singular endpoint again. The ds=0.01 result is pending CI.
 
 **Interpretation:** the ds=0.03 finite sampled path is numerically orientation-feasible under this constrained graph-Dirichlet rule. This is not a proof of a continuous-time immersion between samples, global injectivity, absence of nonlocal collisions, or physical elasticity.
+
+
+## Default-step result
+
+The `ds=0.01` run (workflow run `47379820904`) generated 75 samples and returned a feasible constrained extension at all 75 samples:
+
+- No multi-start fallback was required.
+- The representative radius is monotone nonincreasing from 1 to 0.71298178 and does not cross below the octahedral radius (1/\sqrt{2}\approx0.70710678).
+- The terminal minimum anchor separation is 0.02340633, below the configured collapse cutoff 0.03; the singular collapse itself is not sampled.
+- The minimum oriented-volume ratio is (9.98468\times10^{-6}) at frame 73.
+- SLSQP reports warnings at frames 60 and 73, but the returned iterates satisfy the 168 inequalities within the declared (2\times10^{-7}) tolerance.
+
+The `ds=0.03` path is consistent: 26/26 samples feasible, monotone radius, and terminal anchor separation 0.00486180. The `ds=0.06` path is too coarse: it misses the first collapse, its radius becomes non-monotone, and it continues onto a post-collapse branch. The ds=0.06 frame-20/frame-31 obstruction is therefore withdrawn as a statement about the canonical Jitterbug segment.
+
+**Supported conclusion:** the constrained graph-Dirichlet rule yields a numerically orientation-feasible 63-vertex extension on every one of the 75 default-step samples from the cuboctahedron to the pre-collapse cutoff near the octahedron. It does not prove a continuous-time immersion between samples, global injectivity, absence of nonlocal collisions, or physical elasticity.
