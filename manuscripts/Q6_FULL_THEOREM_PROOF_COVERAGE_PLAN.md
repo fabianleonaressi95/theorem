@@ -316,3 +316,14 @@ Appendix H incorporates the newly discovered live theorem records that were abse
 - **H.7 (T169):** explicit finite (SL(2,\mathbb C)) Cartan-link ansatz and gauge-covariant face curvature/torsion observables; Bianchi residuals are numerical checks, not a variational equation.
 
 A live coverage ledger has been added. Direct tree reconciliation found **311 Markdown files**, while the generated master register contains **284 unique paths**: 27 files are missing from the register. The older 239-path crosswalk and 280-node dependency-graph snapshots are not current inventories. This discrepancy is now explicit and blocks publication readiness until the register and 27-chapter map are reconciled.
+
+
+## 18. Additional Lorentzian geometry and 4D gradient identities
+
+Appendix H now also records:
+
+- **H.1A (T146):** the six normalized golden icosahedral axes, 64 signed-vector realization, exact antipodal relation, edge-chord length and fixed XOR-53 cut-and-project column identity. Distinctness/radial-shell counts remain finite audits; the 64-tetrahedron IVM identification remains open.
+- **H.2A (T162–T163):** exact affine-patch reproduction by the six-neighbour 4D gradient and volume-averaged (P_1) gradient, plus the uniform 4-simplex covariance (1/30\sum_i(X_i-c)(X_i-c)^T). Non-affine mismatch is kept numerical.
+- The (SL(2,\mathbb C)) double-cover argument is stated through determinant preservation, its ({\pm I}) kernel and the Lie-algebra isomorphism to (mathfrak{so}(1,3)).
+
+The ledger now maps the newly discovered T146–T170 records to the appropriate appendices or explicitly marks them pending/conditional. This is not yet a full source-by-source proof audit of all 311 files.
