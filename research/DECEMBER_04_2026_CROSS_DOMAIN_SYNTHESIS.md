@@ -220,3 +220,7 @@ remain parallel results until a common operator/lattice map is proved.
 - Finite Q6 Maxwell kernel implementation: [#813](https://github.com/fabianleonaressi95/theorem/pull/813); exact quotient refinements: [#827](https://github.com/fabianleonaressi95/theorem/pull/827).
 
 This note is an index and synthesis. It does not replace the source derivations, tests, machine-readable certificates or the open issue acceptance criteria.
+
+### Aquarius AC circuit extension
+
+The resistor/Kirchhoff layer is extended by [AQUARIUS_Q6_AC_IMPEDANCE_MUTUAL_INDUCTANCE_2026-12-04.md](AQUARIUS_Q6_AC_IMPEDANCE_MUTUAL_INDUCTANCE_2026-12-04.md): a phasor-domain reciprocal RL operator, selected Q6 face-boundary loop coordinates, prescribed Faraday flux forcing, mutual inductance, and numerical checks of KCL/KVL and average Joule power. This is a finite circuit model; physical flux calibration, windings, capacitance and a Kathara-derived inductance remain open.
