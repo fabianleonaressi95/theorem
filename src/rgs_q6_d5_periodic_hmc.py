@@ -20,7 +20,10 @@ def torus_geometry(edge_map):
         raise ValueError("edge_map must have full column rank")
     gram = t.T @ t
     chol = np.linalg.cholesky(gram)
-    return t, gram, chol
+    gram_inverse = np.linalg.inv(gram)
+    if not np.isfinite(gram_inverse).all():
+        raise ArithmeticError("non-finite inverse of the torus mass metric")
+    return t, gram, chol, gram_inverse
 
 
 def potential_and_gradient(theta, edge_map, beta):
@@ -63,7 +66,7 @@ def periodic_hmc(
     leapfrog_steps=8, seed=20261204, initial=None,
 ):
     """Run fixed-step HMC with mass matrix G=T.T@T on a periodic torus."""
-    t, gram, chol = torus_geometry(edge_map)
+    t, gram, chol, gram_inverse = torus_geometry(edge_map)
     beta = float(beta)
     if not math.isfinite(beta) or beta < 0:
         raise ValueError("beta must be finite and nonnegative")
@@ -78,8 +81,7 @@ def periodic_hmc(
     theta = (theta + math.pi) % (2 * math.pi) - math.pi
 
     def kinetic(momentum):
-        velocity = np.linalg.solve(gram, momentum)
-        return 0.5 * float(momentum @ velocity)
+        return 0.5 * float(momentum @ gram_inverse @ momentum)
 
     def trajectory(position):
         momentum = chol @ rng.normal(size=dim)
@@ -91,7 +93,7 @@ def periodic_hmc(
         position = old_position.copy()
         grad = old_grad
         for leap in range(leapfrog_steps):
-            position = (position + step_size * np.linalg.solve(gram, momentum) + math.pi) % (2 * math.pi) - math.pi
+            position = (position + step_size * (gram_inverse @ momentum) + math.pi) % (2 * math.pi) - math.pi
             new_u, grad = potential_and_gradient(position, t, beta)
             if leap != leapfrog_steps - 1:
                 momentum -= step_size * grad
