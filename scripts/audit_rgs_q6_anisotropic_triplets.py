@@ -63,7 +63,9 @@ def _load_archives(rgs_path, a13_path):
         Q, K0b, edges = m["Q_tangent"], m["K0"], e["edges"]
         hq = hashlib.sha256(np.ascontiguousarray(Q).tobytes()).hexdigest()
     return A, Q, K0b, edges, {"J_A_sha256": hja, "J_B_sha256": hjb,
-                              "Q_tangent_array_sha256": hq,\n                              "188D_bundle_sha256": hrgs,\n                              "A13_bundle_sha256": ha13}
+                              "Q_tangent_array_sha256": hq,
+                              "188D_bundle_sha256": hrgs,
+                              "A13_bundle_sha256": ha13}
 
 
 def _edge_order_matches(complex_, archived_edges):
