@@ -58,7 +58,11 @@ def exact_defect_decomposition(M0c, M1c, M0f, M1f, d0c, d0f,
     mass1_defect = I1Y.T @ (M1f @ I1Y) - M1c
     commuting_defect = d0f @ I0Y - I1Y @ d0c
 
+    def dense(A):
+        return A.toarray() if hasattr(A, "toarray") else np.asarray(A, dtype=float)
+
     def relnorm(A, B):
+        A, B = dense(A), dense(B)
         return float(np.linalg.norm(A, "fro") /
                      max(np.linalg.norm(B, "fro"), 1e-30))
 
@@ -89,8 +93,8 @@ def exact_defect_decomposition(M0c, M1c, M0f, M1f, d0c, d0f,
     return {
         "status": "FINITE_LEVEL_CODEGREE_DEFECT_DECOMPOSITION",
         "hypothesis_defects": {
-            "M0_mass_isometry_relative_frobenius": relnorm(mass0_defect, M0c.toarray()),
-            "M1_mass_isometry_relative_frobenius": relnorm(mass1_defect, M1c.toarray()),
+            "M0_mass_isometry_relative_frobenius": relnorm(mass0_defect, M0c),
+            "M1_mass_isometry_relative_frobenius": relnorm(mass1_defect, M1c),
             "d0_commuting_relative_frobenius": relnorm(
                 commuting_defect, np.asarray(I1Y @ d0c)),
         },
@@ -129,7 +133,7 @@ def exact_defect_decomposition(M0c, M1c, M0f, M1f, d0c, d0f,
         "checks_pass": bool(
             max(relnorm(mass0_defect, M0c.toarray()),
                 relnorm(mass1_defect, M1c.toarray()),
-                relnorm(commuting_defect, np.asarray(I1Y @ d0c)),
+                relnorm(commuting_defect, I1Y @ d0c),
                 relnorm(cross, Hc),
                 relnorm(Hf - reconstructed, Hf)) <= tolerance
             and np.linalg.eigvalsh(Hexcess).min() >= -tolerance
