@@ -334,9 +334,10 @@ def test_whitney_rational_hodge_spectra_and_penalty_slopes_exact():
         sp.Rational(5, 241864704) * (lam - 24)**2
         * (lam - 15)**8 * (lam - 12)**2 * (lam - 3)**4
     )
-    assert sp.factor((k2 - lam * m2_q).det()) == (
-        -(lam - 24) * (lam - 15)**4
-    )
+    assert sp.expand(
+        sp.factor((k2 - lam * m2_q).det())
+        + (lam - 24) * (lam - 15)**4
+    ) == 0
     assert sp.factor((c * m_dec.inv() * c.T).charpoly(lam).as_expr()) == (
         (lam - 120) * (lam - 40) * (lam - 24)**3
         * (lam - 20) * (lam - 8)**3 * (lam - 4)**3
