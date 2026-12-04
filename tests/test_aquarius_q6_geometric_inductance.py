@@ -38,3 +38,19 @@ def test_full_q6_geometric_matrix_is_192_by_192_and_finite():
     assert L.shape==(192,192) and np.all(np.isfinite(L))
     np.testing.assert_allclose(L,L.T,atol=0.,rtol=0.)
     assert np.linalg.eigvalsh(L).min()>=-1e-12
+
+
+def test_geometry_derived_r_and_l_drive_rotating_field_solver():
+    from audits.aquarius_q6_geometric_inductance import (
+        solve_rotating_field_q6_ac_from_geometry,
+    )
+    result = solve_rotating_field_q6_ac_from_geometry(
+        P, 0.01, 50.0, wire_radius=0.002, resistivity=1.7e-8,
+        scale=0.1, quadrature_order=6, face_indices=[0, 1, 2],
+    )
+    assert result["edge_resistance_ohm"].shape == (192,)
+    assert result["edge_inductance_h"].shape == (192, 192)
+    assert result["loop_currents"].shape == (3,)
+    assert result["kcl_max_residual"] < 1e-10
+    assert result["kvl_max_residual"] < 1e-8
+    assert result["inductance_min_eigenvalue_h"] >= -1e-12
