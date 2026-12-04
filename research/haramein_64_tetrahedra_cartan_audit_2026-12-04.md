@@ -168,3 +168,72 @@ The 12+24 IVM direction families may be used as a basis for a spatial vector ans
 ## 8. Next source-verification step
 
 Extract the PDF's exact pages containing the displayed metric equation, definitions of every symbol, torque/Coriolis derivation and any stated field equations. Record page and equation numbers verbatim, then revise Section 4. Until that is done, this note must remain marked preliminary and must not be cited as a verified reproduction of the paper.
+
+
+## 9. Candidate Q6 ↔ 64-tetrahedron correspondence (new research hypothesis)
+
+The shared cardinality suggests a candidate bijection, but the useful question is whether it can preserve **labelled local structure**. Let
+\[
+b=(b_1,\ldots,b_6)\in\{0,1\}^6,
+\qquad
+\tau_b\in T_0,
+\]
+where \(b\) is the six-line binary encoding of an hexagram and \(\tau_b\) is one tetrahedron. A bijection \(F:b\mapsto\tau_b\) is only the first layer; it has no mathematical content until its incidence constraints are tested.
+
+### 9.1 What matches, and what does not
+
+- Q6 has 64 vertices, 192 edges and degree 6. Its six incident edges at \(b\) are labelled by the six bit flips \(b\mapsto b\oplus e_i\).
+- The bipartition is canonical: \(\epsilon(b)=(-1)^{b_1+\cdots+b_6}\). It gives 32 even and 32 odd vertices. Under \(F\), this could encode two tetrahedron orientation classes, two star families, or two sheets. Which interpretation is correct must be decided by the actual coordinates and orientations.
+- A tetrahedron has six **edges**, four triangular faces and four face-neighbour slots. Therefore Q6's degree six cannot be identified with ordinary face-sharing adjacency of tetrahedra: a tetrahedron has at most four face-neighbours. A degree-six Q6 relation would need to encode a different local relation (for example six labelled edge/direction channels), or the proposed graph is not the face-dual graph. This is a useful falsification constraint, not a reason to discard the correspondence.
+- Q6's 240 square 2-faces are also not automatically the triangular faces of the tetrahedral mesh. Any map between them must specify what a square represents (a commuting pair of bit flips, a closed transport loop, or a cell in a separate cubical complex).
+
+### 9.2 A stronger, testable structure-preserving map
+
+Use the six Q6 generators as six **labelled transition channels**, not prematurely as six tetrahedron face-neighbours. For each \(b\) and bit index \(i\), define
+\[
+F(b\oplus e_i)=N_i(F(b)),
+\]
+where \(N_i\) is a geometrically defined transition on the tetrahedral data. The six transitions must be globally consistent and satisfy
+\[
+N_iN_j(\tau_b)=N_jN_i(\tau_b)
+\]
+whenever the corresponding Q6 square is present, with the appropriate orientation/holonomy convention. If transitions are not involutions, or if the square transport has nontrivial holonomy, record that explicitly rather than calling it a graph isomorphism.
+
+At minimum, test these invariants:
+
+1. **Bijection:** all 64 tetrahedra occur exactly once.
+2. **Six labelled transitions:** every tetrahedron has six well-defined transition incidences, one per bit coordinate.
+3. **Involution:** \(N_i^2=1\) if the bit flip is meant to reverse along the same undirected relation.
+4. **Commuting squares:** all 240 Q6 squares close as combinatorial paths; geometric transport around them has recorded holonomy.
+5. **Parity/orientation:** determine whether \(\epsilon(b)\) matches tetrahedron orientation, star membership, or another independently defined binary label.
+6. **Symmetry:** compare the subgroup of Q6 automorphisms preserving the tetrahedral coordinates/incidence with the actual geometric symmetry group; do not infer equality from vertex count.
+
+### 9.3 Six tetrahedral edges as a possible local carrier
+
+A tetrahedron has six edges, so a natural *candidate* is to associate the six Q6 bit labels \(i=1,\ldots,6\) with its six local edge slots. This is not yet a canonical global assignment: the edge slots must be ordered consistently across all 64 tetrahedra, and adjacent tetrahedra may share edges. The test is whether the Haramein construction supplies a global edge-colouring/parallelization that makes the six channels well-defined and compatible with the 64-cell incidence.
+
+If such a labelling exists, it gives a concrete bridge between the six binary coordinates and a local tetrahedral frame. It could also provide a discrete transport basis for the IVM vector field. If it does not exist, the failure identifies exactly where the analogy breaks.
+
+### 9.4 Relationship to the 12+24 IVM directions
+
+The IVM's 12 radial plus 24 edge directions form a 36-direction catalogue, whereas Q6 supplies six labelled generator directions at each vertex. These counts describe different levels: a global direction catalogue versus local transition labels. A possible model is to assign each of the six Q6 channels a pair of opposite spatial directions, yielding 12 oriented radial channels; the remaining 24 IVM edge directions would then need an independently specified mapping (for example, as secondary/face transport channels). This is only a candidate factorization, not a derived identity. It must be checked against the actual IVM coordinates and the tetrahedral edge vectors.
+
+### 9.5 Relation to the 8 stellated tetrahedra and the 64→512 step
+
+The Q6 decomposition into 32 even and 32 odd vertices is a two-colour split, not an eightfold split. To connect it to eight stellated tetrahedra, one must provide an additional partition map
+\[
+\pi:\{0,1\}^6\to\{1,\ldots,8\}
+\]
+with eight fibres of eight vertices each (or a different explicitly justified block structure). The natural candidate is to split the six bits into three pairs and use three binary block labels, but that is a combinatorial choice only; it has no geometric status until aligned with the eight star centres/axes in the tetrahedral construction.
+
+Likewise, the Q6 vertex set alone does not determine the 64→512 geometric refinement. A refinement correspondence would require a map from the eight children of each parent tetrahedron to a specified eight-state extension of its binary label, plus coordinate-level tiling and scale checks. The number 8 is compatible with both constructions, but is not proof of a shared substitution rule.
+
+### 9.6 Falsification outcomes
+
+The Q6 bridge should be classified into one of three outcomes:
+
+- **Strong correspondence:** a bijection preserves a declared six-channel transition system, parity/orientation, square closure and the required geometric symmetries.
+- **Partial correspondence:** a bijection and some invariants survive, but the six channels or square holonomies do not reproduce the tetrahedral incidence. This may still be useful as a state-space or indexing scheme, not as geometric equivalence.
+- **Rejected correspondence:** no assignment satisfies the declared incidence/transition constraints. The shared 64 then remains a cardinality coincidence.
+
+Until coordinates and tetrahedron incidence are available, the correct status is **testable hypothesis, not established correspondence**.
