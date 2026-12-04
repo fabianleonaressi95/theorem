@@ -122,3 +122,35 @@ Reproduce with:
     python scripts/audit_q6_feec_spectral_window_capture.py
 
 This remains a finite-level numerical diagnostic. Increasing the spectral window can reveal where the transported coarse modes sit in the fine spectrum, but does not prove spectral convergence, compactness, or a continuum limit.
+
+
+### Results of the spectral-window audit (CI run 47365576423)
+
+The audit passed for n=2,3,4. The maximum principal angle and captured squared-norm fraction were:
+
+| n | max angle, k=6 | max angle, k=12 | max angle, k=24 | captured fraction, k=24 | relative invariance residual |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 90.00° | 70.16° | 70.07° | 0.7484 | 0.6137 |
+| 3 | 90.00° | 73.73° | 64.46° | 0.7127 | 0.6874 |
+| 4 | 90.00° | 70.29° | 68.45° | 0.6788 | 0.7512 |
+
+For all three refinements, three principal angles remain small (about 12.1°, 13.4°, and 13.9° respectively), while the other three remain large even in the 24-dimensional fine window. The maximum angle decreases monotonically under the nested windows, as required, but the transported six-space is not close to invariant: the normalized residual rises from 0.614 to 0.751. The fine Rayleigh-Ritz spectra on the transported space also contain a higher triplet (approximately 3.45, 4.62, and 6.10 for n=2,3,4).
+
+**Conclusion:** the 90° angles were partly a cutoff effect, but the full six-dimensional coarse low space is not captured by the first 24 fine modes and is not approximately invariant under the fine operator at these levels. This is evidence against the naive claim that the entire coarse six-space is a stable low-energy cluster. It does not rule out a stable three-dimensional subcluster, nor prove non-convergence of a suitably reformulated operator.
+
+## Hodge-energy pullback consistency audit
+
+The large Rayleigh-Ritz residual motivates splitting the stiffness pullback into its exact and coexact parts. The new audit compares
+
+    I1.T A1_fine I1  with  A1_coarse
+
+and separately reports the relative Frobenius defects for the exact-energy term, the coexact-energy term, and the full Hodge-1 stiffness. It also measures whether the discrete codifferential intertwines with the degree-0 and degree-1 inclusions:
+
+    delta_fine I1  versus  I0 delta_coarse.
+
+The coexact pullback is expected to follow from the commuting identity d1_fine I1 = I2 d1_coarse and the degree-2 mass isometry. The codifferential intertwining is a separate property and is not assumed. Reproduce with:
+
+    python -m pytest -q tests/test_q6_feec_pullback_hodge_energy.py
+    python scripts/audit_q6_feec_pullback_hodge_energy.py
+
+This is a finite-level variational-consistency diagnostic. Its purpose is to locate the source of the spectral mismatch before making any continuum-convergence claim.
