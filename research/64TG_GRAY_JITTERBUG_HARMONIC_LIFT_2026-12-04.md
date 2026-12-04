@@ -71,4 +71,4 @@ F_t^{\rm rad}(x)=s(x)^{-1}f_t(p).
 \]
 The eight cube-corner vertices outside the cuboctahedron are pinned. At the reference frame this map is exactly the identity. This is a cone extension, not a graph-harmonic displacement.
 
-The radial candidate is evaluated on the same 168 orientation-test tetrahedra and the same Gray path. Its independent report is uploaded as the `64tg-radial-cone-report` CI artifact. No conclusion about its success or failure is stated in this note until that run completes.
+The radial candidate is implemented against the same 168 orientation-test tetrahedra and Gray path. The first attempted CI execution (run 47343524178) stopped before evaluating it because the script imported helper functions that were not exported by the harmonic audit. The import was corrected in the PR branch, but a successful rerun has not yet been observed. Therefore the radial candidate remains **UNVERIFIED**; no orientation-preservation conclusion is claimed.
