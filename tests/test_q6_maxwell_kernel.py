@@ -23,6 +23,15 @@ def test_exact_complex_identities():
     assert np.array_equal(K, K.T)
 
 
+def test_face_weight_validation_and_psd():
+    d = build_q6_maxwell_kernel(face_weights=np.eye(240))
+    assert np.linalg.eigvalsh(d["K"].astype(float))[0] > -1e-9
+    with pytest.raises(ValueError, match="symmetric"):
+        build_q6_maxwell_kernel(face_weights=np.triu(np.ones((240, 240)), 1))
+    with pytest.raises(ValueError, match="positive semidefinite"):
+        build_q6_maxwell_kernel(face_weights=-np.eye(240))
+
+
 def test_kernel_and_psd():
     d = build_q6_maxwell_kernel()
     K = d["K"].astype(float)
