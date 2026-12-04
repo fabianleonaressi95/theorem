@@ -19,10 +19,14 @@ It is self-adjoint w.r.t. M_k, i.e. B_k := M_k Delta_k is symmetric.
 Eigenvalues are computed from the generalized problem
     B_k x = lambda M_k x .
 
+The legacy hodge_matrices routine below uses diagonal mass weights.
+For full consistent sparse FEEC masses, consistent_hodge_energy_operator
+provides the same symmetric energy form matrix-free, without forming
+dense inverse or energy matrices. It also supports singular Q6 2-skeletons
+with only the degree matrices and mass matrices actually present.
+
 No boundary conditions are imposed: this is the algebraic Hodge
-Laplacian of the full cubical complex (absolute-type).  On the
-contractible domain [0,1]^d the expected Betti numbers are
-(1, 0, ..., 0), hence dim ker Delta_k should equal beta_k.
+Laplacian of the supplied cochain complex (absolute-type).
 """
 from __future__ import annotations
 
