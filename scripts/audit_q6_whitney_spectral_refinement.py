@@ -307,7 +307,7 @@ def build_report(levels=(1, 2, 4, 8), include_coexact: bool = True) -> dict:
         cluster = positive[positive <= positive[0] + cluster_tol]
         exact_audit = hodge1_exact_sector_audit(mesh, k=8)
         coexact_audit = (hodge1_coexact_sector_audit(mesh, harmonic_dimension=111, positive_modes=5)
-                         if include_coexact else None)
+                         if include_coexact and int(n) <= 4 else None)
         rows.append({
             "n": int(n),
             "hodge1_exact_sector": exact_audit,
@@ -333,7 +333,7 @@ def build_report(levels=(1, 2, 4, 8), include_coexact: bool = True) -> dict:
         "spaces": "Q1 Lambda^0 -> Q^-_1 Lambda^1; globally conforming shared vertex/edge DOFs",
         "inner_products": "assembled local Euclidean tensor-product FEEC masses; M0 scales h^2, M1 is scale invariant",
         "operator": "Hodge-0 generalized eigenproblem plus exact Hodge-1 lifts x=D0u",
-        "hodge1_scope": "exact and coexact branches audited separately via Hodge-0 and Hodge-2; complete spectrum and harmonic representatives not assembled as one basis",
+        "hodge1_scope": "exact branch audited at n=1,2,4,8; five coexact modes audited at n=1,2,4; n=8 coexact solve and complete spectrum remain open",
         "levels": rows,
         "first_positive_cluster_mean_increments": increments,
         "all_counts_and_chain_identities_pass": all(
@@ -348,13 +348,13 @@ def build_report(levels=(1, 2, 4, 8), include_coexact: bool = True) -> dict:
         "epistemic_status": (
             "NUMERICALLY_VERIFIED_FINITE_FEEC_HODGE0_REFINEMENT; "
             "MOSCO_AND_SPECTRAL_CONVERGENCE_THEOREM_OPEN; "
-            "HODGE1_EXACT_AND_COEXACT_BRANCHES_NUMERICALLY_VERIFIED; FULL_HODGE1_SPECTRUM_ASSEMBLY_AND_CONTINUUM_MAXWELL_LIMIT_OPEN"
+            "HODGE1_EXACT_BRANCH_NUMERICALLY_VERIFIED_N1_TO_N8; FIVE_COEXACT_MODES_NUMERICALLY_VERIFIED_N1_TO_N4; N8_COEXACT_AND_CONTINUUM_MAXWELL_LIMIT_OPEN"
         ),
         "interpretation": (
             "The first positive Hodge-0 spectral cluster stabilizes over the "
             "tested levels, while its measured multiplicity changes from six "
             "at n=1 to five at n=2,4,8. This is finite numerical evidence on "
-            "the singular Q6 2-skeleton, not a proof of a continuum limit. Exact and coexact Hodge-1 branches are numerically lifted through degrees zero and two. Harmonic representatives and a single assembled full Hodge-1 eigensystem, as well as a continuum Maxwell limit, remain open."
+            "the singular Q6 2-skeleton, not a proof of a continuum limit. Exact Hodge-1 modes are checked at n=1,2,4,8; five low coexact modes are checked at n=1,2,4. The n=8 coexact solve is not included because the matrix-free smallest-eigenvalue solve is too costly at that level. Harmonic representatives, a single assembled full Hodge-1 eigensystem, and a continuum Maxwell limit remain open."
         ),
     }
 
