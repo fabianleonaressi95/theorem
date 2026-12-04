@@ -13,7 +13,9 @@ def test_residual_split_is_m0_orthogonal_and_pythagorean():
     split = residual_decomposition(F, C, I, M)
     assert split["projection_orthogonality_fro"] < 1e-12
     assert split["pythagorean_abs"] < 1e-12
-    assert weighted_norm(split["parallel"], M) < 1e-12
+    coeff, *_ = np.linalg.lstsq(I.toarray(), split["parallel"], rcond=None)
+    assert np.linalg.norm(split["parallel"] - I @ coeff) < 1e-12
+    assert weighted_norm(split["parallel"], M) > 1e-3
 
 
 def test_cross_metrics_reports_canonical_correlations():
