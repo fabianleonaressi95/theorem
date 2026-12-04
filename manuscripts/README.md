@@ -4,7 +4,7 @@ This directory contains cleaned mathematical notes, critical audits, and records
 
 ## Integrated research synthesis
 
-- [Q6 discrete calculus and established laws](Q6_DISCRETE_CALCULUS_AND_ESTABLISHED_LAWS.md) — initial finite-dimensional synthesis; not yet the complete theorem paper.
+- [Q6 discrete calculus and established laws](Q6_DISCRETE_CALCULUS_AND_ESTABLISHED_LAWS.md) — version 0.3 partial proof-bearing synthesis with appendices A–F; not yet the complete theorem paper.
 - [Complete theorem-and-law proof coverage plan](Q6_FULL_THEOREM_PROOF_COVERAGE_PLAN.md) — mandatory two-repository inventory, 27-chapter theorem map, companion S01–S51 reconciliation, 14-entry catalogue, proof format, dependency-closure rules and publication release gate.
 - [RGS–PSU–PRISM–Q6–QLG: 27-chapter integrated monograph](../monographs/RGS_PSU_PRISM_Q6_QLG_MONOGRAPH_27_CHAPTERS.md) — principal synthesis with definitions, theorem interfaces, source provenance, numerical boundaries and open derivations.
 - [Canonical synthesis and closure programme](SINTESI_CANONICA_RGS_PSU_PRISM_Q6_QLG.md) — concise architectural overview.
