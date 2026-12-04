@@ -307,3 +307,28 @@ This is the most concrete geometric interpretation of the factorization so far:
 - the full 64-state set is the sum of two 3-generator signed-sum sets.
 
 It is **not** yet a tetrahedralization of the parallelotope. Eight tetrahedra do not follow from eight parallelotope vertices without an explicit subdivision, and a parallelotope has six quadrilateral boundary faces rather than four triangular faces. The next geometric test must determine whether the eight tetrahedra in a Haramein star can be placed/labelled so their centroids or transport channels correspond to these eight points, and whether their face incidence realizes the Q3 edges without overlap or missing faces.
+
+
+## 11. Next falsifiable step: an eight-tetrahedron geometric incidence audit
+
+The Q3 block hypothesis now has a concrete input contract rather than relying on a visual comparison. The new script `scripts/audit_q3_tetrahedron_geometric_incidence.py` accepts one proposed star as eight labelled tetrahedra, each specified by four vertex IDs, plus a coordinate table in \(\mathbb R^3\).
+
+For one star, it checks:
+
+1. exactly eight unique suffix labels \(t\in\{0,1\}^3\);
+2. four distinct vertices and nonzero signed volume for every tetrahedron;
+3. triangular-face incidence no greater than two;
+4. the face-dual graph against the 12 edges of \(Q_3\), reporting missing and extra adjacencies separately;
+5. the centroid-parallelotope identity. For the four opposite pairs, the sums
+   \[
+   c_{000}+c_{111},\quad c_{001}+c_{110},\quad
+   c_{010}+c_{101},\quad c_{011}+c_{100}
+   \]
+   must all agree within the declared tolerance;
+6. full dimensionality of the centroid parallelepiped through the determinant of three independent centroid edge vectors.
+
+The opposite-pair identity is necessary and sufficient for eight labelled points to be the vertices of an affine image of a 3-cube, with nonzero determinant selecting the full-dimensional case. It is stronger than merely fitting a scale and rotation to arbitrary points.
+
+The audit deliberately reports geometric overlap as **not tested**. Face incidence and centroid identities alone do not prove that tetrahedra have disjoint interiors or tile a specified region. A later stage must add robust tetrahedron-intersection and boundary-coverage checks, once the actual coordinates and intended domain are supplied.
+
+The test file `tests/test_q3_tetrahedron_geometric_incidence.py` covers the 12-edge Q3 target, a shared triangular face, the exact opposite-pair identity for cube vertices, and rejection of a perturbed centroid set. These are unit tests of the audit machinery, not evidence that the Haramein star has passed it.
