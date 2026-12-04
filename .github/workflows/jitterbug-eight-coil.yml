@@ -5,10 +5,12 @@ on:
     branches:
       - main
       - research/jitterbug-nonuniform-triangular-flux-2026-12-04
+      - research/jitterbug-nonuniform-refinement-followup-2026-12-04
     paths:
       - "audits/jitterbug_eight_coil_coupling.py"
       - "audits/jitterbug_triangular_panel_flux.py"
       - "audits/jitterbug_nonuniform_triangular_flux.py"
+      - "audits/jitterbug_nonuniform_triangular_convergence.py"
       - "audits/jitterbug_eight_coil_validation.py"
       - "audits/jitterbug_actual_field_dn.py"
       - "audits/jitterbug_coil_coupling.py"
@@ -88,6 +90,9 @@ jobs:
       - name: Execute nonuniform finite-source flux on actual triangular panels
         run: python audits/jitterbug_nonuniform_triangular_flux.py --ds 0.08 --quadrature-order 7 --source-segments 256 --output jitterbug-nonuniform-triangular-flux-report.json
 
+      - name: Execute nonuniform triangular-panel refinement study
+        run: python audits/jitterbug_nonuniform_triangular_convergence.py --output jitterbug-nonuniform-triangular-convergence.json
+
       - name: Execute actual Gray/Jitterbug finite-surface field model
         run: python audits/jitterbug_actual_field_dn.py --ds 0.08 --segments 48 --output jitterbug-actual-field-dn-report.json
 
@@ -104,5 +109,6 @@ jobs:
             jitterbug-actual-field-dn-report.json
             jitterbug-triangular-panel-flux-report.json
             jitterbug-nonuniform-triangular-flux-report.json
+            jitterbug-nonuniform-triangular-convergence.json
           if-no-files-found: error
           retention-days: 90
