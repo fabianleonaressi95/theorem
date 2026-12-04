@@ -16,7 +16,7 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("reports/q6_d5_rank124_lattice_tail.json"))
     args = parser.parse_args()
     lattice = build_q6_d5_rank124_reduced_edge_lattice()
-    cutoffs = sorted(set([0, 1, 2, 10, 100, args.edge_l1_cutoff]))
+    cutoffs = sorted(set([0, 1, 2, 10, 100, 500, 1000, 2000, 5000, args.edge_l1_cutoff]))
     tail_bounds = {
         str(cutoff): q6_d5_rank124_lattice_tail_bound(args.beta_time, cutoff, lattice)
         for cutoff in cutoffs
@@ -54,7 +54,7 @@ def main():
             "log_upper_bound": ambient["log_upper_bound"],
             "bound_method": ambient["bound_method"],
         },
-        "interpretation": "Rigorous analytic majorant; logarithm evaluated in float64, not directed-rounding interval arithmetic. It bounds omitted mass only; a complete fibre value still requires an explicitly enumerated finite partial sum and a two-sided enclosure."
+        "interpretation": "The exact pivot minor determinant is reported below; when it is +/-1, the selected 124-coordinate projection is a lattice isomorphism. The coordinate-projection majorant improves the ambient count at the tested beta/cutoff, but its absolute size and the finite partial sum still determine whether a complete certificate is practical. Logarithms are evaluated in float64, not directed-rounding interval arithmetic."
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + chr(10))
