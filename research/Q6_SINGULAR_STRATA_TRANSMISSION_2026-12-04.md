@@ -499,7 +499,7 @@ For the Euclidean unit-square convention above, the degree-wise generalized spec
 \]
 \[
 \operatorname{spec}(\Delta_1)=
-(3^{(4)},12^{(2)},15^{(10)},24^{(2)}),
+(3^{(4)},12^{(2)},15^{(8)},24^{(2)}),
 \]
 \[
 \operatorname{spec}(\Delta_2)=
