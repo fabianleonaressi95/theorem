@@ -62,7 +62,7 @@ finite permutation actions.
 - Jitterbug *configurations* (continuous flexes) are curves, not finite
   orbits — the orbit picture applies only to discrete panel incidence.
 
-### Step 3 — Measure: derive π⁵/1920 without inserting it — **PARTIALLY RESOLVED (classical identification verified, 2026-12-04)**
+### Step 3 — Measure: derive π⁵/1920 without inserting it — **PARTIALLY RESOLVED (volume verified; symmetry interpretation corrected 2026-12-04)**
 
 **What the literature gives (verified this session):** the volume of
 the Lie ball — the type-IV bounded symmetric domain `ℜⁿ_IV ⊂ ℂⁿ` — is
@@ -81,27 +81,54 @@ confirmed in Rakhmonov–Abdullayev, *Vestnik Udmurt. Univ.* 2019, and
 Khudayberganov–Abdullayev, *J. Sib. Fed. Univ.* 2020, which quote
 `V(ℜⁿ_IV) = πⁿ/2^{n−1}n!` explicitly).
 
-**Structural upgrade:** the type-IV domain in complex dimension n has
-automorphism group `SO*(2n)` — for n=5, `SO*(10)`, which is a **type
-D₅** group. Its Weyl group is W(D₅) of order `2⁴·5! = 1920`. So the
-coincidence is no longer "1920 appears in a formula": the denominator
-is simultaneously (a) `|W(D₅)|` and (b) the γ-product denominator of
-the D₅-type domain volume. This strongly suggests the correct statement
-is: **the Lie ball is the Hermitian symmetric space of type D₅, and
-its Bergman volume's denominator IS the order of its own Weyl group** —
-a general fact for these domains, not a Q₆-specific derivation.
+**Correction (2026-12-04, user review — accepted):** an earlier version
+of this note claimed the type-IV domain has automorphism group
+`SO*(10)` of type D₅. **That was wrong.** The Lie ball `ℜⁿ_IV` is the
+Cartan type-IV domain with automorphism group `SO₀(2,n)` (mod centre);
+for n=5 this is `SO₀(2,5)`, complexification `𝔰𝔬(7,ℂ)`, root system
+**B₃** — NOT type D₅. `W(D₅)` (order 1920) is therefore **not** the Weyl
+group of the domain, and the `2⁴·5!` factor is **not** explained by the
+domain's own symmetry. The coincidence returns to unexplained
+CANDIDATE status.
+
+**Euclidean vs Bergman measure (distinction required):** the formula
+`V(ℜⁿ_IV)=πⁿ/(2^{n−1}n!)` is the **Euclidean** volume on
+`ℂⁿ≅ℝ^{2n}` with Lebesgue measure — the same convention as Wyler's
+quoted `V(D⁵)`. The Bergman measure on the same domain is
+`N(z)^{-n}dμ_L` (see `docs/Q6_D5_D4_LIOUVILLE_BRIDGE.md` §2) and has a
+different total volume. The two must not be conflated.
+
+**Exact factorization + numerical check (this session):**
+`πⁿ/(2^{n−1}n!) = Vol(unit 2n-ball)/2^{n−1}`; for n=5,
+`V(L₅) = Vol(B^{10})/16`. Monte Carlo on the domain
+`{N(z)>0, |zᵀz|<1} ⊂ ℂ⁵` (4×10⁵ samples in the unit 10-ball):
+estimated volume `0.15997 ± 0.00098` vs `π⁵/1920 = 0.15939` —
+consistent within ~1σ. The Euclidean volume claim is NUMERICALLY
+VERIFIED; the closed form is classical.
+
+**The Q6→domain map partially exists already:**
+`docs/Q6_D5_D4_LIOUVILLE_BRIDGE.md` constructs the five-mode space
+`E₅=ker(H₁−12I)` (the same rank-5 quotient as the fibre work), the
+Liouville–Bergman chart `(q,π)↦z∈D₅⊂ℂ⁵`, the Bergman density
+`dV_B=N^{-5}dμ_L`, and an exact D4-invariant five-dimensional module on
+the M3 orbit graph — with an exact no-go for the naive intertwiner
+between the two five-dimensional sectors (`audits/
+audit_q6_d5_m3_d4_intertwiner_obstruction.py`). So the chain
+`Q6 → E₅ → (q,π) → z ∈ L₅` is partially built; what is missing is the
+measure normalization matching Wyler's Euclidean convention and the
+coupling to `g_eff`.
 
 **What remains open:**
 1. Whether Wyler's original construction uses exactly this domain and
-   measure convention ( Robertson's 1971 objection about unit-radius
-   normalization still applies — see
-   `WYLER_D5_WEYL_VOLUME_Q6_AUDIT` §5).
-2. Whether the Q₆/Jitterbug construction selects this domain — still
-   no map from the 64-vertex polytope or panel mechanism to `ℜ⁵_IV`.
-3. Whether W(D₅) acts on the domain preserving the measure with
-   fundamental domain of volume `V/1920` — the quotient interpretation
-   is now the *natural* one (Weyl group of the domain's own type) but
-   is not proved.
+   measure convention (Robertson's 1971 objection still applies).
+2. Why `2^{n−1}` appears in the volume — it equals the order of the
+   even sign-change subgroup `(Z₂)^{n−1}`, but no proved mechanism
+   connects it to Q₆/Jitterbug data.
+3. Whether `W(D₅)` acts on the domain or on a Q₆-derived object with
+   fundamental domain `V/1920` — unproved; the domain's own Weyl group
+   is `W(B₃)` (order 48), so any D₅ action must come from outside the
+   domain's automorphism group.
+4. Deriving `g_eff` (hence `α`) — see Step 4.
 
 ### Step 4 — Coupling: normalization → EM kinetic term → α — **OPEN (structural obstruction documented)**
 
@@ -147,10 +174,13 @@ normalization. The honest status:
 | W(D₃)≅S₄ on each tetrahedron ↔ M_T branch | STRUCTURAL CANDIDATE (action verified, mechanism link open) |
 | W(D₃) and cube-rotation actions on panels equivalent | **REFUTED** (orbit structure 4+4 vs 8; cycle types differ) |
 | `α_W` numerical value | DOCUMENTED FORMULA |
-| `π⁵/1920` = Lie-ball (type-IV) volume `πⁿ/(2^{n−1}n!)` at n=5 | **VERIFIED (classical, sourced)** |
-| type-IV domain = type D₅ symmetric space, `\|W(D₅)\|` = volume denominator | STRUCTURAL CANDIDATE (strong) |
-| W(D₅) acts on domain with fundamental domain `V/1920` | CANDIDATE — unproved |
-| Q₆/Jitterbug selects the Lie ball | OPEN — no map exists |
+| `π⁵/1920` = Lie-ball (type-IV) Euclidean volume `πⁿ/(2^{n−1}n!)` at n=5 | **VERIFIED (classical + Monte Carlo ~1σ)** |
+| Lie ball `V(L₅)=Vol(B^{10})/16` exact factorization | VERIFIED (algebra) |
+| type-IV domain has D₅ symmetry / `W(D₅)` = domain Weyl group | **FALSE — corrected: Aut = SO₀(2,n), n=5 → B₃, `W(B₃)`=48** |
+| 1920 = `|W(D₅)|` = `2⁴·5!` factorization of denominator | EXACT (arithmetic); **meaning unexplained** |
+| `2^{n−1}` = order of even sign subgroup `(Z₂)^{n−1}` | VERIFIED (group theory); link to Q₆ open |
+| Q6→E₅→(q,π)→z∈L₅ chain | PARTIALLY BUILT (`Q6_D5_D4_LIOUVILLE_BRIDGE.md`); Euclidean-measure matching OPEN |
+| W(D₅) acts on domain with fundamental domain `V/1920` | CANDIDATE — unproved; domain Weyl group is `W(B₃)` |
 | derivation of α from this chain | OPEN |
 
 ## References (existing repo records)
