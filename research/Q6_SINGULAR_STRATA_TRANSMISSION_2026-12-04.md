@@ -141,3 +141,100 @@ Thus (5\le p(e)\le10): a boundary-transverse edge has five pages, while an edge 
 This distinction is essential: the original Q6 boundary 2-skeleton has edge link five points and vertex link (K_6); the refined full-cube 2-skeleton has position-dependent edge and vertex links. Neither should be confused with the full six-dimensional cubical complex, whose higher-dimensional cells fill these local sectors. The singularity analysis must state which of these three objects is being refined.
 
 The regression suite reconstructs vertex links from the incident square corners (rather than hard-coding the expected graph). For the fully interior level-1 grid vertex it uses signed coordinate directions and verifies all 60 cross-axis link edges of the complete 6-partite graph. The focused GitHub Actions run `47359729861` passed after this stronger incidence-based check.
+
+
+## 8. Five-page book: explicit cochain benchmark
+
+### 8.1 Incidence model
+
+Take five oriented unit squares. In page i, orient the boundary as
+
+`-s + a_i + c_i + b_i`,
+
+where s is the common spine edge and (a_i,c_i,b_i) are the three page-private edges. The page has two spine endpoints and two private vertices.
+
+- **Glued complex:** 12 vertices, 16 edges (one shared spine edge), 5 faces.
+- **Decoupled complex:** 20 vertices, 20 edges, 5 faces (each page has its own spine copy).
+
+With the incidence convention used in the regression, the integer matrices satisfy (D_1D_0=0) exactly. Their ranks are respectively
+
+- glued: rank (D_0=11), rank (D_1=5);
+- decoupled: rank (D_0=15), rank (D_1=5).
+
+In both cases (dim C^1=operatorname{rank}D_0+operatorname{rank}D_1), so the first cohomology and harmonic 1-form kernel vanish. This agrees with the topology: a union of disks glued along a common interval is contractible.
+
+### 8.2 Conforming assembly from page-local unit masses
+
+Let (P_0) and (P_1) duplicate the two shared spine vertices and the shared spine edge into the five page-local copies. They obey the exact chain-map identities
+
+[
+D_0^{m dec}P_0=P_1D_0^{m glue},qquad
+D_1^{m dec}P_1=D_1^{m glue}.
+]
+
+Thus both the 0-cochain and 1-cochain traces are identified compatibly with the differential. Starting from identity local masses on each page, the assembled masses are
+
+[
+M_0=P_0^TP_0=operatorname{diag}(5,5,1,ldots,1),
+qquad
+M_1=P_1^TP_1=operatorname{diag}(5,1,ldots,1),
+qquad M_2=I_5.
+]
+
+For this explicitly stated toy inner product, the 1-form stiffness is
+
+[
+K_1=M_1D_0M_0^{-1}D_0^TM_1+D_1^TM_2D_1,
+qquad K_1x=lambda M_1x.
+]
+
+The regression computes the generalized spectrum
+
+[
+oxed{1^{(4)}, 2^{(2)}, 3^{(8)}, 4^{(2)}}.
+]
+
+The superscript denotes multiplicity. This is a finite-dimensional benchmark with unit page-local cochain masses, **not** a geometric Whitney mass matrix or a continuum Maxwell prediction.
+
+### 8.3 Decoupled pages
+
+For five independent unit-mass square complexes, the direct-sum 1-form matrix is
+
+[
+K_1^{m dec}=D_0^{m dec}(D_0^{m dec})^T+
+(D_1^{m dec})^TD_1^{m dec}.
+]
+
+Its spectrum is
+
+[
+oxed{2^{(10)}, 4^{(10)}}.
+]
+
+The difference from the glued spectrum is expected: this is a different cochain complex and a different operator domain, not a numerical approximation to the glued one.
+
+### 8.4 Edge-only penalty: a deliberate negative control
+
+Let (B) compare the five copies of the spine **1-cochain** and set
+
+[
+K_eta=K_1^{m dec}+eta B^TB.
+]
+
+As (eta	oinfty), four jump modes become stiff. The remaining 16 eigenvalues converge to the spectrum of the edge-equality constrained subspace:
+
+[
+oxed{2^{(6)}, 3^{(4)}, 4^{(6)}}.
+]
+
+This is **not** the conforming glued spectrum above. The reason is structural, not a failed eigensolver: the penalty identifies the common edge coefficient but leaves the duplicated spine endpoint 0-cochains independent. It therefore does not impose the full subcomplex identification, nor the adjoint associated with the assembled (M_0,M_1).
+
+This negative control is important. A penalty on tangential 1-form traces alone cannot be advertised as convergence to the glued Maxwell operator. A valid penalty-to-glued theorem must couple the 0- and 1-cochain trace constraints compatibly and derive the adjoint from the resulting constrained inner products.
+
+### 8.5 Status and next analytic step
+
+- **EXACT_CERTIFICATE:** incidence chain identities; chain-map identities for (P_0,P_1); page/vertex/edge/face counts; vanishing first cohomology for these finite complexes.
+- **NUMERICALLY_VERIFIED:** the three spectra for the stated finite matrices and unit local masses; four penalty jump modes diverge while the 16 edge-constrained modes approach the edge-only limit.
+- **OPEN:** a penalty family on the full compatible 0-/1-cochain trace system whose resolvents converge to the assembled glued operator; replacement of unit local masses by metric/Whitney mass matrices; uniform estimates as the number of pages and refinement level grow.
+
+No continuum or physical Maxwell claim follows from this local toy spectrum.
