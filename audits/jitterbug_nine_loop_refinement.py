@@ -60,6 +60,7 @@ def run_refinement_audit(
     quadrature = []
     matrices = []
     for source_n, tri_n in [(64, 3), (128, 6), (256, 12)]:
+    for source_n, tri_n in [(128, 6), (256, 12), (512, 24)]:
         loops = _loops_at_frame(
             frame0, tris, labels, source_radius_m, source_height_m,
             source_n, tri_n)
@@ -101,6 +102,7 @@ def run_refinement_audit(
 
     path_sensitivity = []
     for ds in [0.24, 0.12, 0.06]:
+    for ds in [0.06, 0.03, 0.015]:
         _, _, _, arc = receiver_triangles_at_frames(edge_length_m, ds)
         path_sensitivity.append({
             "ds": float(ds),
