@@ -11,26 +11,26 @@ The local combinatorics below are exact. The analytic self-adjoint realization a
 
 ## 1. Exact local links of the Q6 2-skeleton
 
-Write the vertices of the 6-cube as (v\in\{0,1\}^6). Its 2-skeleton has
+Write the vertices of the 6-cube as (v\\in\\{0,1\\}^6). Its 2-skeleton has
 
-\[
-N_0=2^6=64,\qquad N_1=6\,2^5=192,\qquad
-N_2=\binom62 2^4=240.
-\]
+\\[
+N_0=2^6=64,\\qquad N_1=6\\,2^5=192,\\qquad
+N_2=\\binom62 2^4=240.
+\\]
 
 Every edge is parallel to one coordinate axis. A square containing that edge is obtained by choosing one of the other five coordinate axes. Thus
 
-\[
-\boxed{\text{each 1-cell belongs to exactly five square 2-cells}.}
-\]
+\\[
+\\boxed{\\text{each 1-cell belongs to exactly five square 2-cells}.}
+\\]
 
 At an interior point of an edge, a sufficiently small transverse link in the 2-skeleton is therefore a set of five points, not the two points that occur for a surface without boundary. The local model is a **five-page book**: five half-planes share their common boundary line.
 
 At a vertex, the link has six vertices (the six coordinate directions) and one link-edge for every pair of directions (the corresponding square corner). Hence
 
-\[
-\boxed{\operatorname{Lk}(v)=K_6,\quad |V(K_6)|=6,\quad |E(K_6)|=15.}
-\]
+\\[
+\\boxed{\\operatorname{Lk}(v)=K_6,\\quad |V(K_6)|=6,\\quad |E(K_6)|=15.}
+\\]
 
 A surface vertex would have link a circle (or an interval at a boundary); (K_6) is neither. This proves that the 2-skeleton is not a 2-manifold at its vertices either.
 
@@ -42,7 +42,7 @@ A differential operator on this stratified complex is not specified by incidence
 
 1. a Hilbert space and inner product on each open square (and compatible edge/vertex trace spaces);
 2. a global form domain specifying which traces are identified across the five pages;
-3. a closed differential (d) and its Hilbert adjoint (\delta);
+3. a closed differential (d) and its Hilbert adjoint (\\delta);
 4. boundary conditions on the external boundary, if any;
 5. the resulting self-adjoint operator domain.
 
@@ -54,30 +54,30 @@ At vertices, the (K_6) link creates a second junction problem. Edgewise conditio
 
 ## 3. Variational definition to use for the Maxwell audit
 
-Let (C^0\xrightarrow{D_0}C^1\xrightarrow{D_1}C^2) be the cochain complex, with positive definite mass matrices (M_0,M_1,M_2). The natural discrete 1-form energy is
+Let (C^0\\xrightarrow{D_0}C^1\\xrightarrow{D_1}C^2) be the cochain complex, with positive definite mass matrices (M_0,M_1,M_2). The natural discrete 1-form energy is
 
-\[
-q_1(\omega)=
-\|M_0^{-1/2}D_0^TM_1\omega\|_2^2+
-\|M_2^{1/2}D_1\omega\|_2^2.
-\]
+\\[
+q_1(\\omega)=
+\\|M_0^{-1/2}D_0^TM_1\\omega\\|_2^2+
+\\|M_2^{1/2}D_1\\omega\\|_2^2.
+\\]
 
 Equivalently,
 
-\[
-q_1(\omega)=
-(D_0^TM_1\omega)^TM_0^{-1}(D_0^TM_1\omega)
-+(D_1\omega)^TM_2(D_1\omega).
-\]
+\\[
+q_1(\\omega)=
+(D_0^TM_1\\omega)^TM_0^{-1}(D_0^TM_1\\omega)
++(D_1\\omega)^TM_2(D_1\\omega).
+\\]
 
 The generalized eigenproblem is
 
-\[
-\boxed{
-\left(M_1D_0M_0^{-1}D_0^TM_1+D_1^TM_2D_1\right)\omega
-=\lambda M_1\omega.
+\\[
+\\boxed{
+\\left(M_1D_0M_0^{-1}D_0^TM_1+D_1^TM_2D_1\\right)\\omega
+=\\lambda M_1\\omega.
 }
-\]
+\\]
 
 This formula is for the stated cochain inner products and incidence convention. It makes the role of the mass matrices explicit. The unweighted matrix (D_0D_0^T+D_1^TD_1) is a combinatorial probe, not the geometric Maxwell operator on a specified continuum domain.
 
@@ -98,7 +98,7 @@ A. **Conforming/glued:** one shared trace on the spine (the canonical complex as
 
 B. **Decoupled pages:** duplicate spine DOFs, so each page has its own trace. This is a direct sum of five page operators, not the glued Q6 operator.
 
-C. **Penalty coupling:** duplicate traces with a penalty \(\eta\sum_{a<b}\|\operatorname{tr}_a-\operatorname{tr}_b\|^2\). Track eigenvalues as \(\eta\to\infty\). This is a convergence experiment toward A, not a substitute for defining A.
+C. **Penalty coupling:** duplicate traces with a penalty \\eta\\sum_{a<b}\\|\\operatorname{tr}_a-\\operatorname{tr}_b\\|^2. Track eigenvalues as \\eta\\to\\infty. This is a convergence experiment toward A, not a substitute for defining A.
 
 For each model, check positivity, kernel dimension, exact chain identity, and eigenvalue behavior. Do not compare raw eigenvalues across models without accounting for their different mass matrices and domains.
 
@@ -130,12 +130,16 @@ No continuum Maxwell convergence claim is made here.
 
 The five-page statement above applies to the **unrefined boundary Q6 2-skeleton**. Devin's (3^6)-vertex level-1 grid is a different object: the 2-skeleton of the full subdivided six-cube. Its local incidence varies with the position of an edge.
 
-For an edge parallel to axis (i), let (k_j\in\{0,1,2\}) be its fixed grid coordinate on each transverse axis (j\ne i). The number of unit squares containing that edge is exactly
+For an edge parallel to axis (i), let (k_j\\in\\{0,1,2\\}) be its fixed grid coordinate on each transverse axis (j\\ne i). The number of unit squares containing that edge is exactly
 
-\[
-p(e)=\sum_{j\ne i}\left(\mathbf 1_{k_j>0}+\mathbf 1_{k_j<2}\right).
-\]
+\\[
+p(e)=\\sum_{j\\ne i}\\left(\\mathbf 1_{k_j>0}+\\mathbf 1_{k_j<2}\\right).
+\\]
 
-Thus (5\le p(e)\le10\): a boundary-transverse edge has five pages, while an edge interior in all five transverse coordinates has ten. At a grid vertex (v\), let (m_i(v)\in\{1,2\}) be the number of available incident coordinate directions along axis (i). The link graph of the 2-skeleton has (\sum_i m_i(v)\) vertices and, for every pair (i\ne j), all (m_i(v)m_j(v)\) edges joining the two direction classes. At a fully interior grid vertex this is the complete 6-partite graph with two vertices in each part, with 12 vertices and 60 edges.
+Thus (5\\le p(e)\\le10): a boundary-transverse edge has five pages, while an edge interior in all five transverse coordinates has ten. At a grid vertex (v\\), let (m_i(v)\\in\\{1,2\\}) be the number of available incident coordinate directions along axis (i). The link graph of the 2-skeleton has (\\sum_i m_i(v)) vertices and, for every pair (i\\ne j), all (m_i(v)m_j(v)) edges joining the two direction classes. At a fully interior grid vertex this is the complete 6-partite graph with two vertices in each part, with 12 vertices and 60 edges.
+
+This distinction is essential: the original Q6 boundary 2-skeleton has edge link five points and vertex link (K_6); the refined full-cube 2-skeleton has position-dependent edge and vertex links. Neither should be confused with the full six-dimensional cubical complex, whose higher-dimensional cells fill these local sectors. The singularity analysis must state which of these three objects is being refined.
+
+The regression suite reconstructs vertex links from the incident square corners (rather than hard-coding the expected graph). For the fully interior level-1 grid vertex it uses signed coordinate directions and verifies all 60 cross-axis link edges of the complete 6-partite graph. The focused GitHub Actions run `47359729861` passed after this stronger incidence-based check.
 
 This distinction is essential: the original Q6 boundary 2-skeleton has edge link five points and vertex link (K_6); the refined full-cube 2-skeleton has position-dependent edge and vertex links. Neither should be confused with the full six-dimensional cubical complex, whose higher-dimensional cells fill these local sectors. The singularity analysis must state which of these three objects is being refined.
