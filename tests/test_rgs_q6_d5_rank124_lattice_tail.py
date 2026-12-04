@@ -4,6 +4,7 @@ from src.rgs_q6_d5_rank124_lattice_tail import (
     _log_rank124_coordinate_projection_shell_bound,
     q6_d5_rank124_lattice_tail_bound,
     q6_d5_rank124_coordinate_projection_tail_bound,
+    q6_d5_rank124_full_fiber_sum_upper_bound,
 )
 
 def test_rank124_lattice_volume_shell_bound_is_finite():
@@ -36,3 +37,13 @@ def test_rank124_coordinate_projection_count_and_tail():
     assert coarse["geometric_ratio"] < 1.0
     assert math.isfinite(coarse["log_upper_bound"])
     assert tighter["log_upper_bound"] < coarse["log_upper_bound"]
+
+
+
+def test_full_fiber_sum_has_closed_form_projection_upper_bound():
+    bound = q6_d5_rank124_full_fiber_sum_upper_bound(2.0, 124)
+    assert bound["lower_bound"] == 1.0
+    assert bound["upper_bound"] is not None
+    assert bound["upper_bound"] > bound["lower_bound"]
+    assert bound["projection_rank"] == 124
+    assert math.isfinite(bound["log_upper_bound"])
