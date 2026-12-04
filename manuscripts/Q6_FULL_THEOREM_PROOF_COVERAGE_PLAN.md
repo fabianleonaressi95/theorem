@@ -239,3 +239,18 @@ The preliminary article now contains actual self-contained proofs in:
 These are the first completed proof blocks, not evidence that the whole 27-chapter theorem closure is complete. Their source statements are to be cross-checked against the corresponding canonical cards and companion S01–S10 before final acceptance. The remaining proof tranches are: exact FEEC/Whitney identities and mass/energy relations; Vesica/barycentric/gradient laws; gauge/Dirac/Wilson/overlap; integer Q6-D5/SNF/Bessel/Fourier–Haar; 2I/Rumin/zeta/determinants; Cartan/Einstein–Cartan/teleparallel variations; PRISM/A5/supergolden; OU/FDT/Green–Kubo; and the full cross-sector dependency theorem.
 
 **Review note:** the manuscript's proof text is authored derivation. It must still be checked line-by-line against source conventions, exact orientation choices, and the canonical theorem cards. No CI or formal proof-assistant verification is claimed by this documentation change.
+
+
+## 12. Proof extraction progress — Vesica, barycentric and Maxwell/Sakharov tranche
+
+A second self-contained tranche has been added to the article:
+
+- **Appendix C.1 (T137):** equal-circle Vesica chord, perimeter, area and regular-hexagon short diagonal.
+- **Appendix C.2 (T098):** paired equilateral triangles, reflected barycentres, divergence-theorem mean gradient and reflection covariance.
+- **Appendix C.3 (T068–T070):** Dirichlet normalization/moments, weighted barycentre/covariance and the quadratic Taylor rule with cubic remainder.
+- **Appendix C.4 (T130):** affine exactness of the Q6 least-squares gradient, moment-origin shift, positive local resistance and Schur-complement dissipation.
+- **Appendix C.5 (T001, T010–T011):** Liouville volume preservation and the distinct mathematical origins of (1/2); T010/T011 are treated as duplicate formulations, and the PSU para-Kähler application remains conditional.
+- **Appendix D.1 (S007):** exact (R_{ijkl}F_{ij}F_{kl}=0) obstruction and the restricted (A_4) intertwiner boundary.
+- **Appendices D.2–D.3 (T102):** finite cubical supersymmetric algebra and McKean–Singer supertrace, with a precise boundary around Sakharov-induced gravity.
+
+This tranche deliberately does not promote the candidate Maxwell constitutive response, the Q6-to-STF map, the PSU para-Kähler realization, or the continuum Sakharov coefficients to proved results.
