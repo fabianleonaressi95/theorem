@@ -1,14 +1,18 @@
-"""Test whether the localized Q6 FEEC exact-energy excess is symmetry-forced.
+"""Finite-dimensional diagnostic for the Q6 FEEC excess and cube symmetries.
 
-The signed coordinate-permutation/reflection generators of the six-cube
-act on oriented edge cochains. We restrict this action to the six-dimensional
-coarse low eigenspace, test equivariance of the pulled-back excess Gramian,
-and compute the commutant dimension of the restricted representation.
+The signed coordinate-permutation/reflection generators act on oriented edge
+cochains. Their compressions to the six-dimensional coarse low spectral space
+are measured together with leakage outside that space, mass invariance,
+equivariance of the pulled-back excess Gramian, and an algebraic commutant
+dimension.
 
-A two-dimensional commutant, together with the two invariant three-dimensional
-coarse eigenspaces, certifies that these are inequivalent irreducible real
-representations (up to the usual real-Schur qualification), forcing every
-equivariant symmetric excess operator to be scalar on each triplet.
+A compressed commutant is representation-theoretically meaningful only when
+the selected subspace is invariant under every generator and the compressed
+actions form an orthogonal representation. In the current numerical audit,
+the full six-space has large measured leakage; therefore its compressed
+commutant dimension is reported only as an algebraic diagnostic. No
+irreducibility, inequivalence, Schur-lemma scalarity, or symmetry-forced
+triplet conclusion is certified by this script.
 """
 from __future__ import annotations
 
