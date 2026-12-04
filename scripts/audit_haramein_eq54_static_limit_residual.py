@@ -96,6 +96,13 @@ def main():
           "theta=pi/3, C=1/1000.")
     for i, j, value in evaluated:
         print(f"G[{i},{j}] = {value}")
+
+    # Emit the exact factored component functions as well as the pointwise
+    # witness, so the symbolic residual is inspectable from the CI log.
+    print("Exact symbolic components (factored):")
+    for i, j in ((0, 0), (1, 1), (1, 2), (2, 2), (3, 3)):
+        print(f"G[{i},{j}] = {sp.factor(G[i, j])}")
+
     print("SCOPE: this does not evaluate torsion terms, T_ab, tau_ab, "
           "Maxwell equations, or the full Haramein-Rauscher field equations.")
 
