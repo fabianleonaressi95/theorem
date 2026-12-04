@@ -4,7 +4,7 @@ from scipy.special import ive
 
 from src.rgs_q6_d5_periodic_hmc import (
     periodic_hmc, potential_and_gradient, thermodynamic_integration,
-    torus_geometry,
+    torus_geometry, replica_exchange_thermodynamic_integration,
 )
 
 
