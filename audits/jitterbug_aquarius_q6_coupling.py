@@ -193,8 +193,7 @@ def main():
     args = parser.parse_args()
     rendered = json.dumps(run_coupled_audit(args.ds, args.source_segments, args.quadrature_order), indent=2)
     if args.output:
-        args.output.write_text(rendered+"
-", encoding="utf-8")
+        args.output.write_text(rendered+"\\n", encoding="utf-8")
     print(rendered)
 
 
