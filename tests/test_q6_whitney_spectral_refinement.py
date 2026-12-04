@@ -29,13 +29,15 @@ def test_assembled_feec_masses_are_positive_on_random_vectors(n):
     assert np.all(mesh.mass1.diagonal() > 0)
 
 
-def test_coarse_spectrum_has_one_constant_and_sixfold_first_positive_cluster():
-    mesh = build_q6_whitney_mesh(1)
+@pytest.mark.parametrize(("n", "expected_multiplicity"), [(1, 6), (2, 5), (4, 5), (8, 5)])
+def test_lowest_positive_cluster_multiplicity_is_measured_not_assumed(n, expected_multiplicity):
+    mesh = build_q6_whitney_mesh(n)
     values = lowest_hodge0_spectrum(mesh, k=8)
     assert abs(values[0]) < 1e-10
-    cluster = values[1:7]
+    positive = values[values > 1e-8]
+    cluster = positive[positive <= positive[0] + max(1e-8, 1e-7 * positive[0])]
+    assert len(cluster) == expected_multiplicity
     assert np.ptp(cluster) < 1e-9
-    assert np.all(cluster > 0)
 
 
 def test_refinement_spectral_cluster_stabilizes_on_four_levels():
@@ -46,6 +48,8 @@ def test_refinement_spectral_cluster_stabilizes_on_four_levels():
     assert len(increments) == 3
     assert increments[2] < increments[1] < increments[0]
     means = [row["first_positive_cluster_mean"] for row in report["levels"]]
+    multiplicities = [row["first_positive_cluster_multiplicity"] for row in report["levels"]]
+    assert multiplicities == [6, 5, 5, 5]
     assert means[0] > means[1] > means[2] > means[3]
     assert "CONVERGENCE_THEOREM_OPEN" in report["epistemic_status"]
 
