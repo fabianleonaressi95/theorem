@@ -94,7 +94,7 @@ def main():
     args = parser.parse_args()
     source = json.loads(Path(args.input).read_text(encoding="utf-8"))
     result = audit_hodge_scaling(source)
-    Path(args.output).write_text(json.dumps(result, indent=2, allow_nan=False)+"\\n",
+    Path(args.output).write_text(json.dumps(result, indent=2, allow_nan=False)+"\n",
                                  encoding="utf-8")
     print(json.dumps(result, indent=2, allow_nan=False))
 
