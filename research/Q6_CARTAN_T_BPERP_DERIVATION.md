@@ -301,9 +301,7 @@ For the §5 candidate `S_TB = κ∫ u_i T^i ∧ ⋆(E^1∧E^2)`:
 - **Vary `A`:** `T^i_{jk}` is `A`-independent; `A` enters only through
   `⋆(E^1∧E^2)` algebraically ⇒ `A`-EL is algebraic (a constraint, no
   `A`-derivatives appear).
-- **Vary `ω`:** the term contains no `ω`; at `ω=0` the spin-connection
-  variation is undefined — `ω` stays pure gauge unless a
-  curvature/quadratic term is added (OPEN).
+- **Vary `ω` before gauge fixing:** because `T^i=dE^i+ω^i{}_A∧E^A`, the action does contain the spin connection. Its exact first variation is derived in §11 below. The earlier statement that the `ω` variation is undefined was incorrect and is superseded.
 - **Boundary terms:** since `L` is first-order in `φ`,
   `δS|_∂ = κ∫_{∂P} u_i (∂𝓛/∂(∂_nφ^i_m)) δφ^i_m vol_{∂}` — a standard
   Gibbons–Hawking-type boundary term exists and is computable once `u_i`
@@ -372,3 +370,103 @@ statement about the full theory.
    kinematics gives `∂_nφ`-anholonomy (item 8).
 5. Compare on-shell with teleparallel torsion-scalar actions once a
    quadratic term is added.
+
+
+---
+
+## 11. Correction: independent spin-connection variation (2026-12-03)
+
+This section supersedes the last bullet of §7. The action must be varied **before** imposing the Weitzenböck gauge. Setting \(\omega=0\) in the Lagrangian and then varying it would discard the connection equation.
+
+Write
+\[
+Q:=E^1\wedge E^2,\qquad
+S_{TB}=\kappa\int_P u_i T^i\wedge\star Q,
+\qquad
+T^i=dE^i+\omega^i{}_A\wedge E^A.
+\]
+Here \(\star\) is the Hodge operator of the metric defined by the full coframe. Hold the coframe, \(u_i\), and metric fixed when taking the partial variation with respect to the connection. Then
+\[
+\delta_\omega T^i=\delta\omega^i{}_A\wedge E^A,
+\qquad
+\boxed{\delta_\omega S_{TB}
+=\kappa\int_P u_i\,\delta\omega^i{}_A\wedge E^A\wedge\star Q.}
+\]
+There is no integration-by-parts boundary term in this partial variation: the connection enters algebraically, not through its exterior derivative.
+
+### 11.1 Unconstrained linear connection
+
+If every component \(\omega^i{}_A\) is independently varied as an arbitrary 1-form, the connection Euler–Lagrange equation is
+\[
+\boxed{u_i E^A\wedge\star Q=0
+\quad\text{for every varied pair }(i,A).}
+\]
+For a nonzero fixed \(u_i\), this is generically an overconstraining condition, not a propagating equation for \(\omega\). In an orthonormal coframe with \(Q=E^1\wedge E^2\), the forms \(E^1\wedge\star Q\) and \(E^2\wedge\star Q\) are nonzero; for frame directions outside the selected 1–2 plane, the wedge vanishes because of a repeated basis form. Thus the unrestricted connection equation is not identically satisfied. The proposed action alone does not furnish a generic unconstrained-connection solution for nonzero \(u\) and \(\kappa\).
+
+### 11.2 Metric-compatible connection
+
+If the connection is metric-compatible, the allowed variations obey
+\[
+\delta\omega_{AB}=-\delta\omega_{BA}.
+\]
+The equation is then the antisymmetric projection of the connection source, not the unrestricted equation in §11.1. Its explicit components depend on (i) the internal/base block structure of \(\omega^A{}_B\), (ii) the signature and metric used to raise/lower frame indices, and (iii) whether mixed blocks \(\omega^i{}_a\) are allowed. Those data were not fixed in the proposal, so a unique reduced equation cannot be asserted yet. They must be fixed before claiming a locally Lorentz-covariant variational theory.
+
+### 11.3 Coframe and polarization variations
+
+For completeness, before integrating by parts the full first variation contains
+\[
+\begin{aligned}
+\delta S_{TB}=\kappa\int_P&
+\delta u_i\,T^i\wedge\star Q
++u_i\bigl(d\delta E^i+\omega^i{}_A\wedge\delta E^A
++\delta\omega^i{}_A\wedge E^A\bigr)\wedge\star Q\\
+&+u_iT^i\wedge\delta(\star Q).
+\end{aligned}
+\]
+The last term includes both the variation of \(Q=E^1\wedge E^2\) and the metric dependence of the Hodge star. The polarization equation for unconstrained \(u_i\) remains
+\[
+T^i\wedge\star Q=0,
+\]
+which is the projection of torsion onto the selected internal 2-plane; it does **not** imply that every component of torsion vanishes. The coframe equation requires a declared metric signature, dimension, index-block convention, and whether \(u_i\) is fixed, constrained, or dynamical. No fully expanded coframe Euler–Lagrange equation is claimed before those choices are fixed.
+
+### 11.4 Corrected status and consequence
+
+| Claim | Correct status |
+|---|---|
+| The displayed \(T\cdot B_\perp\) action contains no spin connection | **FALSE** for the issue's fixed definition of Cartan torsion |
+| Independent unrestricted \(\omega\) variation | **DERIVED**; gives the algebraic constraint in §11.1 |
+| Metric-compatible \(\omega\) variation | **PARTIAL**; requires the precise allowed connection blocks and metric |
+| Weitzenböck-gauge action varied after setting \(\omega=0\) | Not an admissible substitute for the independent-connection variation |
+| Full local-frame covariance | Requires transforming \(\omega\), \(u\), and the selected 2-plane together |
+| Existence of a nontrivial stationary solution | **OPEN** until the connection class and coframe/polarization constraints are fixed |
+
+**Practical conclusion.** The current \(S_{TB}\) proposal is not yet a completed Cartan/Palatini model. The unrestricted connection equation can obstruct nonzero \(u\), while a metric-compatible or block-restricted connection changes the equation. This is a genuine model-selection decision, not a free coefficient to be fitted. The former §7 statement that the spin-connection variation was undefined is withdrawn.
+
+
+### 11.2.1 Explicit internal metric-compatible \(SO(2)\) case
+
+Specialize to \(n_f=2\), an orthonormal internal coframe, and vary the
+internal metric-compatible connection \(\omega_{ij}=-\omega_{ji}\).
+There is one independent component,
+\(\delta\omega^1{}_2=-\delta\omega^2{}_1\) in the Euclidean
+internal convention. Its coefficient in the first variation is
+\[
+\kappa\,(u_1E^2-u_2E^1)\wedge\star(E^1\wedge E^2).
+\]
+The forms \(E^1\wedge\star Q\) and \(E^2\wedge\star Q\) are
+linearly independent, so the connection equation forces
+\[
+u_1=u_2=0.
+\]
+The same conclusion follows in a nondegenerate two-dimensional
+pseudo-orthonormal internal plane: the metric signs change the
+coefficient convention but not the linear independence of the two
+(N−1)-forms.
+
+Therefore the literal proposed \(n_f=2\) action with a freely varied
+internal metric-compatible \(SO(2)\) connection has no stationary
+point with nonzero internal polarization. A nontrivial model requires
+changing the field content or allowed connection variations, or adding
+terms whose connection variation balances this source. Those are new
+model assumptions, not consequences of the present \(T\cdot B_\perp\)
+term.

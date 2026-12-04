@@ -182,6 +182,48 @@ finite gauge operator with `Kd₀=0` is the active WP per the #779
 coordination comment; (c) no α or Wyler normalization is implied by
 any of these numbers yet — `Tr(S)=320`, `covol=192`, `det(S)=2²⁶·3`
 are exact Q6 outputs awaiting a coupling prescription.
+### D4 orbit-edge Hodge result (2026-12-04)
+
+The full labelled D4-orbit edge complex has now been audited exactly:
+256 edges, 384 cyclic square 2-cells, 352 distinct square vertex sets
+(32 sets occur with two different cyclic boundaries),
+\(\operatorname{rank}B_1=63\), \(\operatorname{rank}B_2=190\), and
+\[
+\beta_1=256-63-190=3.
+\]
+Its positive coexact spectrum has multiplicities
+\[
+(2:11,\;4:20,\;6:29,\;8:50,\;10:53,\;12:24,\;14:3).
+\]
+There is **no positive five-dimensional coexact eigenspace** in this
+particular 256-edge orbit complex. The coexact inverse trace, restricted
+to \(\operatorname{im}B_2\) and excluding the three harmonic modes, is
+\(12221/420\). The full transverse space contains the harmonic sector, so
+the unrestricted inverse is singular.
+
+This is a finite-complex obstruction to obtaining the desired five-mode
+coexact sector from this specific orbit cellulation; it is not a no-go for
+every possible Q6 quotient, refinement, induced module, or continuum map.
+The result is documented in
+docs/Q6_D5_D4_LIOUVILLE_BRIDGE.md and
+reports/m3_d4_orbit_edge_hodge_exact_2026-12-04.json. The strengthened
+reproduction tests are in tests/test_m3_d4_orbit_edge_hodge.py.
+
+**Coupling-normalization boundary:** the exact coexact inverse trace
+\(12221/420\) is a finite propagator sum, not the coefficient of
+\(F\wedge\star F\). For a lattice gauge cochain the bare quadratic action
+has the form
+\[
+S_{\rm lat}[A]=\frac{1}{2g_0^2}\|B_2^TA\|^2,
+\]
+so the coupling is the prefactor, not the inverse trace. An induced
+\(F^2\) coefficient requires an explicitly background-dependent,
+gauge-covariant operator \(\mathcal K[A]\) and the second variation of
+\(\frac12\operatorname{Tr}'\log\mathcal K[A]\), followed by a proved
+four-dimensional continuum limit and a declared renormalization scheme.
+The D4-orbit complex has three harmonic modes; the original cubical Q6
+2-skeleton has \(\beta_1=0\). These distinct complexes cannot share their
+zero-mode count by assumption.
 
 ## What would count as progress (falsifiable)
 
@@ -192,6 +234,12 @@ are exact Q6 outputs awaiting a coupling prescription.
 - [ ] W(D₅) action on the type-IV domain `ℜ⁵_IV` (automorphism group
       SO*(10), type D₅): invariance of the Bergman measure, generic
       freeness, chamber/orbit count = 1920.
+- [ ] Any external W(D₅) action on the type-IV domain or a Q₆-derived
+      object: prove measure invariance, generic freeness, and an orbit/
+      chamber count of 1920. The domain automorphism group is
+      SO₀(2,5), complex type B₃, with Weyl order 48; W(D₅) is not its
+      Weyl group and cannot be attributed to the domain's intrinsic
+      automorphisms.
 - [ ] A Q₆/Jitterbug-derived object (not the bare graph) that maps onto
       that domain — e.g. a moment-map/image construction from the
       64-vertex polytope or the panel mechanism.
