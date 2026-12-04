@@ -132,6 +132,16 @@ def audit_oh16_triplets(rgs_bundle, a13_bundle, n_values=(1, 2, 3, 4)):
                              "affine": affine})
     if len(induced) != 48 or len(selected) != 16:
         raise AssertionError(f"T113-D expected 48 induced maps and 16 Q6 automorphisms; got {len(induced)}, {len(selected)}")
+    selected_perms = {tuple(int(x) for x in item["permutation"]) for item in selected}
+    identity = tuple(range(64))
+    if identity not in selected_perms:
+        raise AssertionError("induced Q6-preserving O_h set lacks the identity")
+    closure = all(
+        tuple(int(x) for x in item["permutation"][other["permutation"]]) in selected_perms
+        for item in selected for other in selected
+    )
+    if not closure:
+        raise AssertionError("the 16 selected transformations are not closed under composition")
 
     rows = []
     for n in n_values:
@@ -149,6 +159,7 @@ def audit_oh16_triplets(rgs_bundle, a13_bundle, n_values=(1, 2, 3, 4)):
             def fine_transform(v, transform=transform, n=int(n)):
                 return transform(v, n=n)
             T1 = _edge_action(fine, fine_transform)
+            mass1_defect = _relative_defect(T1.T @ M1 @ T1, M1)
             whole = metric_action_restriction(Y, T1, M1)
             part_a = metric_action_restriction(YA, T1, M1)
             part_b = metric_action_restriction(YB, T1, M1)
@@ -159,6 +170,7 @@ def audit_oh16_triplets(rgs_bundle, a13_bundle, n_values=(1, 2, 3, 4)):
                 "A_leakage": part_a["relative_M1_leakage"],
                 "B_leakage": part_b["relative_M1_leakage"],
                 "joint_leakage": whole["relative_M1_leakage"],
+                "M1_invariance_relative_defect": mass1_defect,
                 "A_metric_orthogonality_defect": part_a["metric_orthogonality_defect"],
                 "B_metric_orthogonality_defect": part_b["metric_orthogonality_defect"],
                 "joint_metric_orthogonality_defect": whole["metric_orthogonality_defect"],
@@ -169,6 +181,7 @@ def audit_oh16_triplets(rgs_bundle, a13_bundle, n_values=(1, 2, 3, 4)):
             "n": int(n),
             "cell_counts": list(fine.cell_counts),
             "group_order": len(op_rows),
+            "max_M1_invariance_relative_defect": max(x["M1_invariance_relative_defect"] for x in op_rows),
             "A_leakage_range": [min(x["A_leakage"] for x in op_rows), max(x["A_leakage"] for x in op_rows)],
             "B_leakage_range": [min(x["B_leakage"] for x in op_rows), max(x["B_leakage"] for x in op_rows)],
             "joint_leakage_range": [min(x["joint_leakage"] for x in op_rows), max(x["joint_leakage"] for x in op_rows)],
@@ -187,6 +200,7 @@ def audit_oh16_triplets(rgs_bundle, a13_bundle, n_values=(1, 2, 3, 4)):
             "induced_Oh_order": len(induced),
             "Q6_adjacency_preserving_order": len(selected),
             "non_automorphisms_excluded": len(induced) - len(selected),
+            "selected_set_closed_under_composition": closure,
             "selection_rule": "P A_Q6 P^T == A_Q6 exactly",
             "no_Reynolds_replacement": True,
         },
