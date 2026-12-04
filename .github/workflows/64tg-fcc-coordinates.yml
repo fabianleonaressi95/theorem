@@ -35,4 +35,4 @@ jobs:
       - name: Audit exact 64-TG rigid-cell face adjacency
         run: python scripts/audit_64tg_rigid_cell_face_adjacency.py
       - name: Run rigid-cell adjacency regression tests
-        run: python -m pytest -q tests/test_64tg_rigid_cell_face_adjacency.py
+        run: python -m unittest discover -s tests -p "test_64tg_rigid_cell_face_adjacency.py" -v
