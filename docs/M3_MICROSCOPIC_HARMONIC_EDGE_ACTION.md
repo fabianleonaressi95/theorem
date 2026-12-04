@@ -94,3 +94,26 @@ Run:
 
 and:
 `python -m audits.audit_m3_microscopic_harmonic_edge_action`
+
+
+## Gauge-status boundary (finite Maxwell Ward protocol)
+
+The edge quadratic above is defined **after restricting** the field to
+\(a=Hq\in\mathcal H^1\). It must not be read as a gauge-invariant
+quadratic action on all 256 edge cochains. Its full-edge Hessian is
+\(A=I+\epsilon W_{\mathcal O}+\eta\Pi_-^{(1)}\), and the finite Ward
+condition from the Maxwell protocol would be
+\[
+A B_1^\top=0.
+\]
+This condition fails already at \(\epsilon=\eta=0\), where the residual
+is \(B_1^\top\) with rank 63. The audit now records this failure explicitly.
+
+Thus the exact Euler-Lagrange reduction is a legitimate finite-dimensional
+oscillator model on the harmonic coordinates, but it is **not yet** a
+full-edge U(1) gauge theory or a local Maxwell effective action. To promote
+it to one, replace the full-edge potential by a gauge-covariant operator
+whose Hessian satisfies \(\Pi B_1^\top=0\). If compact U(1) holonomies
+are intended, large-gauge identifications and a periodic holonomy potential
+must also be specified. This distinction is consistent with the separate
+finite Ward acceptance protocol.
