@@ -127,7 +127,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install numerical dependency
-        run: python -m pip install numpy scipy mpmath
+        run: python -m pip install numpy scipy mpmath pytest sympy
       - name: Run exact C6 panel-cycle audit
         run: python scripts/audit_vesica_c6_jitterbug_panel_cycle.py
       - name: Run 3D frame transport audit

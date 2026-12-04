@@ -95,8 +95,9 @@ def quadratic_metric_matrices(data, B):
     return np.asarray(matrices), metadata
 
 
-def audit(theta_c=0.7, theta_d=1.3, seed=20261204, samples=8):
-    data = assemble(theta_c, theta_d)
+def audit(theta_c=0.7, theta_d=1.3, seed=20261204, samples=8, data=None):
+    if data is None:
+        data = assemble(theta_c, theta_d)
     A = np.asarray(data["plane_matrix"], dtype=float)
     B, lines = line_coordinate_map(data)
     rank_B = int(np.linalg.matrix_rank(B, tol=1e-10))
