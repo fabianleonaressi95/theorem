@@ -26,7 +26,7 @@ Run the full study:
 python -m audits.jitterbug_aquarius_q6_convergence --output /tmp/q6-convergence.json
 ```
 
-- Path step: `ds = 0.16, 0.08, 0.04, 0.02`, with 256 source segments and
+- Path step: `ds = 0.16, 0.08, 0.04, 0.02, 0.01, 0.005, 0.0025`, with 256 source segments and
   quadrature order 7 fixed.
 - Source polygon: 128, 256, 512 segments, with `ds = 0.08` and quadrature
   order 7 fixed.
@@ -56,6 +56,37 @@ python -m audits.jitterbug_aquarius_q6_convergence --skip-geometry-refinement \
 The finest subdivision is used as a numerical reference for final loop
 current. This is not an exact solution, but a controlled refinement
 comparison. Energy-balance residuals are reported at each level.
+
+
+## CI-observed sensitivity (run 47386407025)
+
+The full path/source/quadrature audit completed successfully. The path-step
+relative L2 differences between adjacent loop-current histories were:
+
+| Path refinement | Relative L2 difference |
+|---|---:|
+| 0.16 → 0.08 | 1.069 |
+| 0.08 → 0.04 | 0.743 |
+| 0.04 → 0.02 | 1.030 |
+| 0.02 → 0.01 | 0.647 |
+| 0.01 → 0.005 | 0.0777 |
+| 0.005 → 0.0025 | 0.0173 |
+
+The coarse levels are strongly under-resolved and are not monotone. At the
+two finest levels the successive differences fall substantially. The peak
+total EMF changes from 1.2050e-8 V at ds=0.005 to 1.2050e-8 V at ds=0.0025;
+peak loop current changes from 2.909e-9 A to 2.839e-9 A. This is evidence of
+improved numerical stability at fine path resolution, not yet a certified
+continuum limit.
+
+At fixed ds=0.08, the 128→256 and 256→512 source-segment refinements give
+relative L2 differences 4.182e-4 and 1.045e-4, respectively. At the same
+geometry and source resolution, changing triangle quadrature from 3 to 7
+points gives relative L2 current-history difference 6.216e-4.
+
+The source-polygon and triangle-quadrature sensitivities are much smaller
+than the coarse path-step sensitivity. All values remain conditional on the
+synthetic circuit and prescribed source/kinematic inputs.
 
 ## Circuit benchmark assumptions retained
 
