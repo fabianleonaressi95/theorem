@@ -45,6 +45,26 @@ tensor directly from this metric using exact SymPy expressions.
    reproducible component-level witness, not a proof about all parameter
    values or all radii.
 
+## Recorded CI result
+
+GitHub Actions run [47384586475](https://github.com/fabianleonaressi95/theorem/actions/runs/47384586475)
+completed successfully on 2026-12-04. The exact baseline gate passed, and the
+deformed metric produced the following nonzero covariant Einstein-tensor
+components at the declared sample point:
+
+| Component | Numerical value |
+|---|---:|
+| \\(G_{tt}\\) | 0.0159913034131160 |
+| \\(G_{rr}\\) | -0.0160000000000000 |
+| \\(G_{r\\theta}\\) | -0.109722675592599 |
+| \\(G_{\\theta\\theta}\\) | -0.900186318871440 |
+| \\(G_{\\phi\\phi}\\) | -0.122325505210786 |
+
+These are pointwise values for the stated parameter choice, not closed-form
+expressions or a global statement. In particular, the nonzero
+\\(G_{r\\theta}\\) component is consistent with the explicit
+\\(\\theta\\)-dependence of the added radial metric coefficient.
+
 ## Interpretation and limits
 
 A nonzero Levi-Civita Einstein tensor shows that the deformed metric is not
