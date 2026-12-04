@@ -3,6 +3,7 @@ import unittest
 import numpy as np
 
 from audits.jitterbug_aquarius_q6_convergence import temporal_refinement_report
+from audits.jitterbug_aquarius_q6_coupling import run_coupled_audit
 
 
 class CoupledRLConvergenceTests(unittest.TestCase):
@@ -25,6 +26,12 @@ class CoupledRLConvergenceTests(unittest.TestCase):
         self.assertTrue(all(np.isfinite(errors)))
         self.assertTrue(all(a > b for a, b in zip(errors, errors[1:])))
         self.assertLess(levels[32]["energy_balance_abs_error_J"], 1e-12)
+
+    def test_triangle_quadrature_order_is_exposed(self):
+        out = run_coupled_audit(ds=0.32, source_segments=64, quadrature_order=3)
+        self.assertEqual(out["geometry_source"]["quadrature_order"], 3)
+        self.assertEqual(out["geometry_source"]["panels"], 8)
+        self.assertTrue(np.isfinite(out["total"]["energy_balance_abs_error_J"]))
 
 
 if __name__ == "__main__":
