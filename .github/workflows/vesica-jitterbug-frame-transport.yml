@@ -54,8 +54,10 @@ on:
       - "audits/64tg-gray-harmonic-lift-2026-12-04"
       - "audits/audit_64tg_gray_harmonic_lift.py"
       - "audits/audit_64tg_radial_cone_lift.py"
+      - "audits/audit_wd5_q6_jitterbug_symmetry.py"
       - "tests/test_64tg_gray_harmonic_lift.py"
       - "tests/test_64tg_radial_cone_lift.py"
+      - "tests/test_wd5_q6_jitterbug_symmetry.py"
       - "tests/test_64tg_gray_harmonic_lift.py"
       - "data/64tg_fcc_coordinates.json"
       - "audits/jitterbug_gray_kinematics.py"
@@ -208,6 +210,10 @@ jobs:
           path: 64tg-radial-cone-report.json
       - name: Test radial-cone extension and cell orientation diagnostics
         run: python -m unittest discover -s tests -p "test_64tg_radial_cone_lift.py" -v
+      - name: Audit exact W(D5) to Q6 to W(D3) Jitterbug symmetry bridge
+        run: python audits/audit_wd5_q6_jitterbug_symmetry.py
+      - name: Test Weyl group orders, Q6 orbits and Jitterbug equivariance
+        run: python -m unittest discover -s tests -p "test_wd5_q6_jitterbug_symmetry.py" -v
       - name: Test deterministic Case-3 multistart panel-lift scan
         run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_panel_lift_multistart.py" -v
       - name: Smoke-test Case-3 multistart scan
