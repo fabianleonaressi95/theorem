@@ -30,6 +30,12 @@ class Test64TGSource40Plus24(unittest.TestCase):
         self.assertEqual(stars["added_cells_per_star"], [3] * 8)
         self.assertEqual(stars["base_cells_per_star"], [5] * 8)
 
+    def test_complement_has_candidate_20_plus_20_orientation_split(self):
+        split = self.report["candidate_two_ivm_orientation_split"]
+        self.assertEqual(split["base_40"], {"positive": 20, "negative": 20})
+        self.assertEqual(split["added_24"], {"positive": 12, "negative": 12})
+        self.assertEqual(split["status"], "EXACT_COUNT_CANDIDATE_GEOMETRY_OPEN")
+
     def test_ivm_layering_is_not_claimed_without_geometry(self):
         result = self.report["remaining_ivm_question"]
         self.assertFalse(result["two_20_cell_ivms_identified"])
