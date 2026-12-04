@@ -21,6 +21,9 @@ def test_exact_complex_identities():
     # d1 d0 = 0 over Z, hence K d0 = 0 exactly
     assert np.all(D1 @ D0 == 0)
     assert np.all(K @ D0 == 0)
+    assert np.array_equal(K, K.T)
+
+
     assert np.issubdtype(K.dtype, np.integer)
     assert np.array_equal(K, K.T)
 
