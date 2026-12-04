@@ -118,3 +118,21 @@ After this ratio falls below one, the omitted tail is bounded by a geometric ser
 This coordinate-projection count is the current best bound. At beta=2 and cutoff 500 its log upper bound is 411.938, compared with 555.238 for the ambient-Z^192 count. The first and second volume-packing bounds are weaker (647.688 and 624.738 respectively) and remain in the report only as negative controls.
 
 The report now evaluates cutoffs 0,1,2,10,100,500,1000,2000,5000. Even a small tail at a large cutoff is not a full certificate unless the finite contribution below that cutoff is also enclosed. Log arithmetic remains float64, not directed rounding.
+
+
+## Closed-form upper bound for the complete fibre sum
+
+The unimodular pivot projection gives a second bound that applies to the **entire** positive fibre sum, not only to a tail. Write the 124 pivot edge fluxes as y in Z^124. The remaining 68 edge Bessel ratios satisfy 0 < I_|m|(beta)/I_0(beta) <= 1, so dropping them gives
+\[
+Z_{\rm fibre}(\beta)
+=\sum_{n\in L}\prod_{e=1}^{192}\frac{I_{|n_e|}(\beta)}{I_0(\beta)}
+\leq
+\sum_{y\in\mathbb Z^{124}}\prod_{j=1}^{124}\frac{I_{|y_j|}(\beta)}{I_0(\beta)}.
+\]
+The generating-function identity \(\sum_{k\in\mathbb Z} I_{|k|}(\beta)=e^\beta\) factorizes the right side:
+\[
+\boxed{1\leq Z_{\rm fibre}(\beta)\leq
+\left(\frac{e^\beta}{I_0(\beta)}\right)^{124}
+=\operatorname{ive}(0,\beta)^{-124}.}
+\]
+The lower bound is the vacuum term. The inequality \(I_m(\beta)\leq I_0(\beta)\) follows from the integer-order integral representation and \(|\cos(m\theta)|\leq1\). This is a genuine two-sided enclosure of the full positive sum, but it is intentionally conservative because it discards all 68 non-pivot factors. The report evaluates it alongside the tail bounds. No claim of a narrow numerical certificate is made.
