@@ -14,7 +14,7 @@ on:
       - 'research/Q6_MAXWELL_KERNEL_K_Q6.md'
       - '.github/workflows/q6-maxwell-kernel.yml'
   push:
-    branches: [research/q6-maxwell-kernel-wp-2026-12-04]
+    branches: [research/q6-maxwell-kernel-audit-refinement-2026-12-04]
     paths:
       - 'src/q6_maxwell_kernel.py'
       - 'src/rgs_q6_equivariant_cochains.py'
