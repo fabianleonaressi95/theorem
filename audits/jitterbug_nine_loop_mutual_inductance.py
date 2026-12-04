@@ -196,6 +196,7 @@ def build_nine_loop_run(
     source_resistance_ohm=2.0, receiver_resistance_ohm=8.0,
     source_voltage_peak_V=12.0, source_frequency_hz=5.0,
     source_turn_pitch_m=1.0e-4, receiver_turn_pitch_m=1.0e-4,
+    include_inductance_matrices=False,
 ):
     """Solve the driven primary and eight moving triangular receiver loops."""
     scalars = [edge_length_m, speed_m_s, source_radius_m, source_height_m,
@@ -281,7 +282,7 @@ def build_nine_loop_run(
         abs(source_work), abs(joule_heat) + abs(magnetic_change)
         + abs(mechanical_work), 1e-30)
     mutual_source = Lseq[:, 0, 1:]
-    return {
+    result = {
         "model": "one voltage-driven circular primary plus eight moving triangular-perimeter receiver windings",
         "status": "conditional regularized-Neumann circuit model; no measured apparatus validation",
         "winding_definition": {
@@ -344,6 +345,9 @@ def build_nine_loop_run(
             "actuator dynamics": "OPEN: prescribed Gray path and constant speed",
         },
     }
+    if include_inductance_matrices:
+        result["inductance_matrices_H"] = Lseq.tolist()
+    return result
 
 
 def main():
