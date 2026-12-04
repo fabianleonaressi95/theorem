@@ -1,0 +1,30 @@
+name: Vesica-Liouville coefficient-origin audit
+
+on:
+  push:
+    paths:
+      - "scripts/audit_vesica_liouville_coefficient_origin.py"
+      - "tests/test_vesica_liouville_coefficient_origin.py"
+      - "docs/research/vesica-liouville-coefficient-origin.md"
+      - ".github/workflows/vesica-liouville-coefficient-origin.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_vesica_liouville_coefficient_origin.py"
+      - "tests/test_vesica_liouville_coefficient_origin.py"
+      - "docs/research/vesica-liouville-coefficient-origin.md"
+      - ".github/workflows/vesica-liouville-coefficient-origin.yml"
+
+jobs:
+  exact-coefficient-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test runner
+        run: python -m pip install pytest
+      - name: Run exact audit
+        run: python scripts/audit_vesica_liouville_coefficient_origin.py
+      - name: Run regression tests
+        run: python -m pytest -q tests/test_vesica_liouville_coefficient_origin.py
