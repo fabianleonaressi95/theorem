@@ -52,3 +52,8 @@ def test_plaquette_schur_is_exactly_S_over_12():
     assert r["is_exactly_S_over_12"]
     assert r["trace_S_plaquette"] == sp.Rational(80, 3)
     assert r["det_S_plaquette"] == sp.Rational(65536, 81)
+    assert r["block_schur_matches_direct"]
+    assert r["block_schur_precision"] == r["direct_precision"]
+    assert r["fiber_precision_det"] > 0
+    assert r["coordinate_jacobian_squared"] > 0
+    assert r["gaussian_fiber_prefactor_squared"] > 0

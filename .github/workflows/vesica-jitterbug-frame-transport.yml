@@ -132,6 +132,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install numerical dependency
+        run: python -m pip install numpy scipy
+        run: python -m pip install numpy scipy mpmath
+        run: python -m pip install numpy scipy
         run: python -m pip install numpy scipy mpmath pytest sympy
       - name: Run exact C6 panel-cycle audit
         run: python scripts/audit_vesica_c6_jitterbug_panel_cycle.py
@@ -215,6 +218,8 @@ jobs:
           path: 64tg-radial-cone-report.json
       - name: Test radial-cone extension and cell orientation diagnostics
         run: python -m unittest discover -s tests -p "test_64tg_radial_cone_lift.py" -v
+      # The geometric W(D3) representation uses a parity compensator in coordinate four.
+      # The orbit-parameter action remains an explicit open check; do not assume full O-equivariance.
       # Nonlinear orientation-constrained candidate; infeasibility is recorded as a research result, not hidden.
       - name: Solve orientation-constrained 64-TG lift along Gray path
         run: python audits/audit_64tg_constrained_lift.py --ds 0.02 --maxiter 250 --output 64tg-constrained-lift-report.json || test $? -eq 2
