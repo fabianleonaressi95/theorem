@@ -1370,3 +1370,99 @@ c_\sigma=\frac15\sum_{i=0}^4X_i,\qquad
 \]
 This is the four-dimensional counterpart of C.3. For non-affine fields the two discrete gradient operators need not agree; the reported parity-field discrepancy is a finite operator-mismatch diagnostic, not a convergence estimate. The two-dimensional Q6 gradient in C.4 and this four-dimensional Lorentzian-chart gradient are different declared operators.
 
+
+
+# Appendix I — Pullback-rank bound, flat P1 Mosco limit and finite Green–Kubo integral
+
+## I.1. Rank obstruction for a three-coordinate Q6 pullback (S14)
+
+Let \(X:\{0,1\}^6\to\mathbb R^3\) be any map. At a vertex \(v\), collect its six oriented finite-difference columns into a matrix \(J_v\in\mathbb R^{3\times6}\). Its pullback Gram matrix is
+\[
+G_v=J_v^{T}J_v.
+\]
+For every \(z\in\mathbb R^6\),
+\[
+z^TG_vz=\|J_vz\|_{\mathbb R^3}^2\ge0,
+\]
+so \(G_v\) is positive semidefinite. Moreover
+\[
+\operatorname{rank}G_v=\operatorname{rank}J_v\le3,
+\qquad \dim\ker G_v\ge3.
+\]
+The rank equality follows from \(\ker(J_v^TJ_v)=\ker J_v\). Thus the pullback is necessarily degenerate as a six-dimensional metric. This conclusion is independent of the particular coordinates \(X(v)\); it is a dimension bound, not a numerical observation. In particular, a recovered \(Q6\to\mathbb R^3\) seed cannot by itself define a nondegenerate six-dimensional Riemannian metric.
+
+## I.2. Mosco convergence of the flat periodic P1 Dirichlet forms (S17)
+
+Fix \(d\in\{2,3\}\), a flat torus \(\mathbb T_L^d\), and periodic Freudenthal triangulations \(K_h\) with \(h=L/N\), \(N\to\infty\). Let \(V_h\subset H^1(\mathbb T_L^d)\) be the continuous periodic piecewise-affine space. Regard every \(V_h\) as a subspace of the same Hilbert space \(L^2(\mathbb T_L^d)\), and define the extended quadratic forms
+\[
+\mathcal Q_h(u)=
+\begin{cases}
+\displaystyle\int_{\mathbb T_L^d}|\nabla u|^2\,dx,&u\in V_h,\\
++\infty,&u\notin V_h,
+\end{cases}
+\quad
+\mathcal Q(u)=
+\begin{cases}
+\displaystyle\int_{\mathbb T_L^d}|\nabla u|^2\,dx,&u\in H^1(\mathbb T_L^d),\\
++\infty,&u\notin H^1(\mathbb T_L^d).
+\end{cases}
+\]
+For nodal coordinates \(u_h\), the finite-element identities are exactly
+\[
+\mathcal Q_h(J_hu_h)=u_h^TK_hu_h,\qquad
+\|J_hu_h\|_{L^2}^2=u_h^TM_hu_h,
+\]
+where \(K_h\) and \(M_h\) are the consistent stiffness and mass matrices and \(J_h\) is the P1 reconstruction.
+
+**M1 — weak liminf.** Suppose \(u_h\rightharpoonup u\) in \(L^2\) and \(\liminf_h\mathcal Q_h(u_h)<\infty\). Pass to a subsequence realizing the liminf. Its members lie in \(V_h\), and weak \(L^2\) convergence bounds their \(L^2\) norms. The energy bound therefore gives
+\[
+\sup_h\bigl(\|u_h\|_{L^2}^2+\|\nabla u_h\|_{L^2}^2\bigr)<\infty.
+\]
+The sequence is bounded in \(H^1\), so a subsequence converges weakly in \(H^1\). Compactness of \(H^1(\mathbb T_L^d)\hookrightarrow L^2(\mathbb T_L^d)\) gives strong \(L^2\) convergence along a further subsequence. Its limit must be the prescribed weak \(L^2\) limit \(u\). Hence \(u\in H^1\), and weak lower semicontinuity yields
+\[
+\mathcal Q(u)=\|\nabla u\|_{L^2}^2
+\le\liminf_{h\to0}\|\nabla u_h\|_{L^2}^2
+=\liminf_{h\to0}\mathcal Q_h(u_h).
+\]
+If the liminf is infinite, the inequality is immediate.
+
+**M2 — strong recovery.** For smooth periodic \(u\), let \(I_hu\) be its nodal P1 interpolant. Every Freudenthal simplex is a scaled copy of one of finitely many reference simplices; hence the family is uniformly shape-regular and quasi-uniform. The standard P1 interpolation estimate, with a constant uniform over these reference shapes, gives
+\[
+\|I_hu-u\|_{L^2}+\|\nabla I_hu-\nabla u\|_{L^2}\longrightarrow0.
+\]
+Thus \(I_hu\to u\) strongly in \(L^2\) and \(\mathcal Q_h(I_hu)\to\mathcal Q(u)\). For arbitrary \(u\in H^1\), choose smooth periodic \(u^{(m)}\to u\) in \(H^1\), apply the smooth construction at each \(m\), and choose a diagonal sequence \(m=m(h)\to\infty\) sufficiently slowly. It is a strong \(L^2\) recovery sequence with the required upper bound. For \(u\notin H^1\), the upper-bound condition is vacuous because \(\mathcal Q(u)=+\infty\); strong approximation is available from the density of smooth periodic functions in \(L^2\).
+
+M1 and M2 prove Mosco convergence of this flat periodic P1 family to the torus Dirichlet form. The hypotheses are essential: periodicity, a common \(L^2\) embedding, exact Euclidean element geometry, and uniform shape regularity/quasi-uniformity. This is a flat reference theorem, not a curved RGS-Q6 theorem. Curved transfer still needs a specified refinement family, uniform bi-Lipschitz element maps, metric ellipticity and measure consistency, common-space embeddings, liminf and recovery estimates. No spinorial, SU(2), Wilson/overlap or Yang–Mills Mosco limit follows from this result.
+
+## I.3. Finite-dimensional Green–Kubo integral for symmetric relaxation (S46)
+
+Let \(A=A^T\succeq0\) act on a finite-dimensional real Hilbert space, let \(\Sigma=\Sigma^T\) be a finite matrix, and let \(b\) be a centered stress vector. Define the specified relaxation correlation for \(t\ge0\) by
+\[
+C(t)=b^Te^{-At}\Sigma b.
+\]
+Let \(P_\lambda\) be the orthogonal spectral projector of \(A\) for eigenvalue \(\lambda\), and set \(c_\lambda=b^TP_\lambda\Sigma b\). The spectral theorem gives the exact finite sum
+\[
+C(t)=\sum_{\lambda\in\sigma(A)}c_\lambda e^{-\lambda t}.
+\]
+Consequently the improper integral is finite if and only if the total zero-mode coefficient \(c_0=b^TP_0\Sigma b\) vanishes. When it vanishes,
+\[
+\int_0^\infty C(t)\,dt
+=\sum_{\lambda>0}\frac{c_\lambda}{\lambda}
+=b^TA^+\Sigma b,
+\]
+where \(A^+\) is the Moore–Penrose inverse. If \(c_0\ne0\), the zero-mode contribution is constant in time and the integral does not converge. This condition is basis-independent even when eigenvalues are repeated, because it is stated with spectral projectors rather than individual eigenvectors.
+
+For positive \(T,V\), the normalized finite response is
+\[
+\eta_{\rm GK}=\frac{1}{k_BT\,V}\,b^TA^+\Sigma b
+\]
+when the zero-mode condition holds. In the single-mode case \(C(t)=G_0e^{-2\kappa t}\), \(\kappa>0\), direct integration gives
+\[
+\eta_{\rm GK}=\frac{G_0}{2\kappa k_BT\,V}.
+\]
+
+**Stationarity and physical interpretation are additional hypotheses.** The algebra above integrates the declared matrix correlation; symmetry and positive semidefiniteness of \(A,\Sigma\) alone do not prove that it is the stationary autocorrelation of an Ornstein–Uhlenbeck process. For \(dX=-AX\,dt+B\,dW_t\) with a stationary covariance \(\Sigma\), the Lyapunov relation \(A\Sigma+\Sigma A=BB^T\) and the treatment of zero modes must also be supplied. A physical viscosity interpretation further requires a calibrated stress, equilibrium measure, temperature, volume, time scale and a justified linear-response limit. The finite theorem does not derive PSU viscosity, a continuum FDT, or a physical mobility from Q6.
+
+## I.4. Scope of the companion spectral and model results
+
+The companion suite also records the scalar Laplacian spectrum on \(S^3/2I\) (S47), the two-sheet self-adjoint operator programme (S48), and the D6 intertwiner/splitting results (S49–S51). Appendix B.3 proves the order of the binary icosahedral preimage, and Appendix H.5 proves a finite sheet/chirality projector identity; neither is a substitute for the Molien multiplicity derivation, a self-adjoint domain proof, or the conditional D6 symmetry argument. Those results remain separately scoped until their complete hypotheses and derivations are transcribed.
