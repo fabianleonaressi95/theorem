@@ -209,3 +209,16 @@ If the minimum relative eigenvalue gap is below tolerance, individual principal 
 A/B metric overlap and Hodge energy-coupling norms are reported at each level alongside sector diagnostics. This separates persistence of anisotropy within each triplet, transport of principal directions in the archived coefficient basis, and coupling between the two triplets.
 
 This is a finite-level diagnostic, not a continuum theorem. It does not establish convergence, a physical preferred frame, or an invariant representation. Reproduce the full numerical output with: `python -m scripts.audit_rgs_q6_anisotropic_triplets --rgs-bundle 188D_FINAL_BUNDLE.zip --a13-bundle A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip --n 1 2 3 4 --output reports/RGS_Q6_ANISOTROPY_AXIS_TRANSPORT_2026-12-04.json`.
+
+
+## 8. Independent archive replay at n = 1, 2, 3, 4
+
+An independent replay using the two hash-identified Library archives has now evaluated the exact/coexact forms and A/B cross blocks at all four levels. The machine-readable result is `reports/RGS_Q6_ANISOTROPY_AXIS_TRANSPORT_2026-12-04.json`. Its n=1 values reproduce the previously committed actual-archive audit to numerical precision, and the archived A13 edge ordering matches the Q6 FEEC coarse edge order.
+
+The relative anisotropy of A is 0.0726, 0.0717, 0.0783, 0.0842; for B it is 0.0436, 0.0512, 0.0767, 0.0934. Thus both remain anisotropic, but the scalar strength is not constant across refinement. The coexact eigenvalues are constant to numerical precision across n=1..4, whereas the exact eigenvalues increase with refinement.
+
+In the fixed archived coefficient basis, A's axes move by about 3-8 degrees over n=1->2 and n=2->3, but two axes move by about 25-27 degrees over n=3->4. B moves more over n=1->3 (about 7-23 degrees, with an optimal first/second-axis matching swap at n=2->3) and then by about 3-5 degrees over n=3->4. The B minimum relative eigenvalue gaps at n=2 and n=3 are below 1%; A at n=4 is also below 1%, so those individual directions are sensitive to small perturbations.
+
+The whitened metric cross norm remains 0.033866, while relative Hodge coupling rises from 0.04017 to 0.08514 over n=1..4. This distinguishes a stable metric overlap from a growing operator coupling. The principal-axis angles are basis-dependent diagnostics after mapping W_n V_n back to the fixed archived coefficient coordinates; they are not invariant physical angles.
+
+The four-level replay is still only finite-level evidence. In particular, the A-axis change at n=3->4 and the changing anisotropy/coupling scalars prevent a continuum-limit claim.
