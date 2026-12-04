@@ -32,6 +32,11 @@ S[A] = ½ Fᵀ W F = ½ Aᵀ K A
 - `K` is 192×192, **symmetric** and **positive semidefinite** by
   construction (`K = BᵀB` form with `B = √W D1`).
 - `K d0 = d1ᵀ W (d1 d0) = 0` **exactly over ℤ** — gauge directions
+  are exact zero modes for *any* face weight W.
+- Face weights W: `I` chosen as the canonical convention; the
+  construction is W-independent for the gauge/kernel statements.
+  Alternative weight choices (e.g. Hodge-dual weights) are an OPEN
+  convention choice, documented not silently fixed.
   are exact zero modes for any W; K is PSD when W is symmetric PSD.
 - Face weights W: `I` chosen as the canonical convention. The module
   accepts only symmetric positive-semidefinite W; this ensures K is PSD.
@@ -122,6 +127,7 @@ Numerical confirmation (seed 1): both minimizers project onto
 
 ## 5. Reproducible tests
 
+`tests/test_q6_maxwell_kernel.py` — 5 tests, deterministic seed
 `tests/test_q6_maxwell_kernel.py` — 7 tests, including exact SymPy ranks, deterministic seed
 20261204:
 
@@ -159,6 +165,7 @@ A finite graph proves nothing about 4D continuum. Required, in order:
 | ker K = im d0 (dim 63), coexact dim 129, harmonic = 0 | EXACT (rank/nullity) + numeric |
 | coexact spectrum `{4:15,…,12:5}` integral | NUMERICALLY_VERIFIED (eigvalsh, 1e-8) |
 | gauge invariance of action | NUMERICALLY_VERIFIED (exact for integer λ) |
+| `S_K = S/12` plaquette vs edge Schur | EXACT_CERTIFICATE (`is_exactly_S_over_12`, tr=80/3, det=2¹⁶/3⁴) |
 | `S_K = S/12` plaquette vs edge covariance | EXACT_CERTIFICATE |
 | explicit block Schur precision equals `(PᵀM_K⁻¹P)⁻¹` | EXACT_CERTIFICATE |
 | fiber determinant and squared coordinate Jacobian | EXACT_CERTIFICATE |
@@ -171,6 +178,7 @@ A finite graph proves nothing about 4D continuum. Required, in order:
 ## Files
 
 - `src/q6_maxwell_kernel.py` — construction + audit
+- `tests/test_q6_maxwell_kernel.py` — 5 tests
 - `tests/test_q6_maxwell_kernel.py` — 7 tests
 - `audits/audit_q6_d5_schur_propagator.py::build_q6_plaquette_schur_complement`
   — exact plaquette Schur complement
