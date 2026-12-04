@@ -20,7 +20,7 @@ class Test64TGEightStarDecomposition(unittest.TestCase):
         self.assertEqual(stars["star_count"], 8)
         self.assertEqual(stars["tetrahedra_per_star"], [8] * 8)
         self.assertEqual(stars["unique_tetrahedra_covered"], 64)
-        self.assertEqual(stars["partition_multiplicity"], {"1": 64})
+        self.assertEqual(stars["partition_multiplicity"], {1: 64})
         self.assertEqual(stars["inside_outside_per_star"], [[7, 1]] * 8)
 
     def test_all_octahedral_faces_have_one_tetrahedral_incident_cell(self):
