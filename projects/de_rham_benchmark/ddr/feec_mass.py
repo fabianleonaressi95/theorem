@@ -139,7 +139,7 @@ def assemble_q6_surface_masses(mesh):
         key = tuple(sorted((a, b)))
         if key in edge_index:
             raise ValueError("duplicate geometric edge")
-        edge_index[key] = (i, 1 if (a, b) == key else -1)
+        edge_index[key] = i
 
     # Reference Q1 tensor-product nodal mass, in vertex order 00,10,11,01.
     one_d = np.asarray([[2.0, 1.0], [1.0, 2.0]], dtype=float) / 6.0
@@ -164,9 +164,11 @@ def assemble_q6_surface_masses(mesh):
             raise ValueError(f"face {fid} references an unknown vertex")
         dx = tuple(b - a for a, b in zip(p00, p10))
         dy = tuple(b - a for a, b in zip(p00, p01))
-        if (sum(abs(v) for v in dx) != 1
-                or sum(abs(v) for v in dy) != 1
-                or sum(abs(a - b) for a, b in zip(dx, dy)) != 2):
+        ax_dx = [i for i, value in enumerate(dx) if value]
+        ax_dy = [i for i, value in enumerate(dy) if value]
+        if (len(ax_dx) != 1 or len(ax_dy) != 1
+                or ax_dx[0] == ax_dy[0]
+                or abs(dx[ax_dx[0]]) != 1 or abs(dy[ax_dy[0]]) != 1):
             raise ValueError(f"face {fid} is not an axis-aligned unit square")
         expected_p10 = tuple(a + b for a, b in zip(p00, dx))
         expected_p01 = tuple(a + b for a, b in zip(p00, dy))
@@ -181,9 +183,9 @@ def assemble_q6_surface_masses(mesh):
             key = tuple(sorted((a, b)))
             if key not in edge_index:
                 raise ValueError(f"face {fid} references an unknown edge")
-            eid, _ = edge_index[key]
+            eid = edge_index[key]
             local_edges.append(eid)
-            signs.append(1 if (a, b) == key else -1)
+            signs.append(1 if edges[eid] == (a, b) else -1)
         signed_m1 = local_m1 * np.outer(signs, signs)
 
         for a in range(4):
