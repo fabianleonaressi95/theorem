@@ -68,3 +68,14 @@ A targeted 18-temperature schedule concentrated around beta 0.45–0.75 improved
 - HMC local-update acceptance: 94.8% minimum.
 
 The targeted ladder removes the severe swap bottleneck, but the minimum ESS remains low and the estimate is not certified. A longer retained run is therefore being tested before any numerical value is promoted. The CI green status establishes execution and toy-test correctness only; it does not certify the Q6 integral.
+
+
+The longer 18-temperature run (1,200 retained sweeps per ladder, 600 burn-in, three independent ladders) improved the diagnostics further:
+- scaled log-TI estimate: -140.905;
+- exact lower bound: -225.793 (guard passes);
+- between-ladder standard error: 0.051;
+- minimum ESS: 58.17;
+- minimum adjacent-swap acceptance: 23%;
+- minimum local-update acceptance: 95.9%.
+
+The 300-sweep and 1,200-sweep estimates differ by about 0.46 log units; the latter's between-ladder standard error is much smaller. This is encouraging but does not establish a certified error. A denser 28-temperature schedule is now being run to check beta-grid sensitivity. The minimum ESS of 58 remains a reason to keep the result provisional.
