@@ -92,3 +92,18 @@ Its estimate differs from the 18-temperature run (-140.905) by about 0.437, larg
 
 
 An additional same-sample quadrature comparison can be made from the 28-temperature run itself: selecting the 18 nodes of the previous schedule from the 28-node observable table gives a coarse-grid trapezoid of -141.233, versus -141.342 on all 28 nodes. The same-run refinement shift is -0.109, within the reported between-ladder standard error 0.127. This is a more controlled quadrature check than comparing independent runs, but it remains an empirical estimate and does not address all MCMC bias.
+
+
+The final longer 28-temperature run (2,400 retained sweeps, 1,200 burn-in, three independent ladders) gives:
+- scaled log-TI estimate: -141.248;
+- exact lower bound: -225.793 (guard passes);
+- between-ladder standard error: 0.122;
+- minimum ESS: 157.88;
+- minimum adjacent-swap acceptance: 23.17%;
+- minimum local-update acceptance: 95.97%.
+
+The 1,200- and 2,400-sweep 28-node estimates differ by 0.093, below their combined reported between-ladder uncertainty. On the same 2,400-sweep sample, the 18-node subset gives -141.187 versus -141.248 on all 28 nodes, a quadrature shift of 0.061, also below the reported standard error. These are positive empirical stability checks. The provisional numerical estimate is therefore around
+\[
+\log I_{\mathrm{scaled}}(2)\approx -141.25,
+\]
+but it remains an MCMC/TI estimate, not a rigorous bound or certified Wilson fibre sum. No exact evaluation of the rank-124 integer fibre sum is claimed.
