@@ -483,7 +483,7 @@ def build_report() -> dict:
         ],
         "interpretation": {
             "criterion": "ker(delta_c) subset ker(delta_f I1) iff row(d0_f^T M1_f I1) is contained in row(d0_c^T M1_c).",
-            "structural_probe": "Face-interior flux rows vanish at roundoff. Edge-interior rows are tested on expanding coarse Q6 graph stars: n=2 reaches roundoff by radius 3 (62 of 64 coarse vertices), while n=3 retains a 0.16394 residual. Exact rational rank certificates prove the n=1->2 row-space inclusion and the n=1->3 obstruction. The midpoint/global mechanism is still not derived symbolically.",
+            "structural_probe": "Face-interior flux rows vanish at roundoff. Edge-interior rows are tested on expanding coarse Q6 graph stars: n=2 reaches roundoff by radius 3 (62 of 64 coarse vertices), while n=3 retains a 0.16394 residual. Exact rational rank certificates prove the global n=1->2 inclusion, the n=1->3 obstruction, and the representative radius-3 edge-star inclusion at n=2 versus its failure at n=3; hyperoctahedral symmetry extends the representative result to every original edge.",
             "non_nested_warning": "Uniform n=2 and n=3 grids are not nested. The 2->3 result is for the stated common-refinement L2 projection, not a Whitney inclusion.",
         },
     }
