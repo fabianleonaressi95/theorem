@@ -18,6 +18,7 @@ from audits.aquarius_q6_ac_impedance import solve_q6_phasor_loops
 from audits.q6_projected_face_flux import (
     project_q6_square_faces,
     q6_face_flux_linkages,
+    q6_face_vertices,
 )
 
 
@@ -69,11 +70,10 @@ def _check_face_order_alignment(projected):
         raise ValueError("projected face count does not match Aquarius Q6 complex")
     vertex_index = {tuple(vertex): n for n, vertex in enumerate(V)}
     for face_index, face in enumerate(projected["faces"]):
-        expected = tuple(vertex_index[tuple(v.astype(int))]
-                         for v in __import__(
-                             "audits.q6_projected_face_flux",
-                             fromlist=["q6_face_vertices"],
-                         ).q6_face_vertices(face))
+        expected = tuple(
+            vertex_index[tuple(v.astype(int))]
+            for v in q6_face_vertices(face)
+        )
         if expected != tuple(F[face_index]):
             raise ValueError(
                 "projected face ordering/orientation differs from Aquarius D1"
