@@ -17,6 +17,10 @@ class ConstrainedLiftFallbackContinuationTests(unittest.TestCase):
         self.assertEqual(self.report["problem"]["vertices"], 63)
         self.assertEqual(self.report["problem"]["orientation_constraints"], 168)
         self.assertTrue(self.report["failure_is_not_a_geometric_no_go"])
+        path = self.report["path"]
+        self.assertGreater(path["representative_radius_start"], path["representative_radius_end"])
+        self.assertGreater(path["octahedral_endpoint_radius"], 0.0)
+        self.assertGreaterEqual(path["terminal_minimum_anchor_separation"], 0.0)
         for frame in self.report["frames"]:
             self.assertGreaterEqual(frame["attempt_count"], 1)
 
