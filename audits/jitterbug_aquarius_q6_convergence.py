@@ -55,8 +55,8 @@ def temporal_refinement_report(geometry, factors=(1, 2, 4, 8, 16, 32, 64)):
     diagnostics = {}
     for factor in factors:
         t, em, es = _subdivide_history(
-            geometry["times_s"], geometry["emf_panel_motion_V"],
-            geometry["emf_source_time_variation_V"], factor)
+            geometry["times_s"], geometry["panel_emf_motion_V"],
+            geometry["panel_emf_source_V"], factor)
         out = solve_q6_time_domain_rl(
             t, em, es, resistance, inductance, faces,
             panel_to_loop=np.eye(8))
