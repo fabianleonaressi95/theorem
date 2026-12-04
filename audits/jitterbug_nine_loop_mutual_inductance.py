@@ -107,8 +107,6 @@ def regularized_neumann(loop_i, loop_j, turns_i, turns_j, core_radius_m):
         pj, dj = pj[None, ...], dj[None, ...]
     if pi.ndim != 3 or pj.ndim != 3 or di.shape != pi.shape or dj.shape != pj.shape:
         raise ValueError("loop packs must have shape (turns, segments, 3)")
-    if pi.shape[0] != int(turns_i) or pj.shape[0] != int(turns_j):
-        raise ValueError("packed loop counts must match turns_i and turns_j")
     total = 0.0
     for a in range(pi.shape[0]):
         for b in range(pj.shape[0]):
