@@ -131,3 +131,14 @@ These are finite-level diagnostics, not limiting alignment claims. The
 relative anisotropy remains nonzero in both sectors; the A/B energy coupling
 also grows over the tested refinements. No symmetry argument or isotropic
 triplet approximation is used.
+
+## Relation to the six-mode FEEC result in PR #846
+
+The two triplets used here are the archived 188D RGS bases (J_A,J_B),
+transported by (Q_{\mathrm{tangent}}). They are **not** the first and second
+three-eigenvector clusters of the coarse FEEC eigensystem used in PR #846.
+Therefore the near-zero inter-cluster block coupling reported in PR #846
+(∼ (10^{-14})) is a statement about those FEEC eigen-clusters only.
+It cannot be attributed to, or substituted for, the coupling of the RGS
+anisotropic triplets. After the explicit RGS-to-edge map, the latter coupling
+is nonzero and increases over n=1,2,3,4 as reported above.
