@@ -211,6 +211,7 @@ jobs:
           path: 64tg-radial-cone-report.json
       - name: Test radial-cone extension and cell orientation diagnostics
         run: python -m unittest discover -s tests -p "test_64tg_radial_cone_lift.py" -v
+      # The geometric W(D3) representation uses a parity compensator in coordinate four.
       - name: Audit exact W(D5) to Q6 to W(D3) Jitterbug symmetry bridge
         run: python audits/audit_wd5_q6_jitterbug_symmetry.py
       - name: Test Weyl group orders, Q6 orbits and Jitterbug equivariance
