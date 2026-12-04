@@ -70,8 +70,14 @@ def run_quadrature_audit(levels=DEFAULT_LEVELS, *, ds=0.24,
             )
             for name, sl in block_slices.items()
         }
+        source_self = matrix_seq[:, 0, 0]
+        receiver_self = np.diagonal(matrix_seq[:, 1:, 1:], axis1=1, axis2=2)
         records.append({
             **block_errors,
+            "source_self_inductance_min_H": float(np.min(source_self)),
+            "source_self_inductance_max_H": float(np.max(source_self)),
+            "receiver_self_inductance_min_H": float(np.min(receiver_self)),
+            "receiver_self_inductance_max_H": float(np.max(receiver_self)),
             "source_segments": ns,
             "triangle_edge_subdivisions": nt,
             "frames": int(matrix_seq.shape[0]),
