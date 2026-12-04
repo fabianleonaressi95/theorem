@@ -80,12 +80,22 @@ cap; it is not a failed eigensolver or evidence of spectral instability.**
 The workflow asserts positive Jacobians, face conformity and the discrete
 commutator tolerance, and stores the full JSON output as a CI artifact.
 
-A diagnostic wrapper bug was found in the first workflow run: the report
-stores the case identifier under `case`, while the wrapper attempted to
-read `name`, causing a `KeyError` before it could print the commutator
-residual list. The wrapper now uses the stored case identifier with a
-fallback. The actual commutator residuals remain pending the rerun; no
-numerical failure or success is inferred from that interrupted diagnostic.
+Two diagnostic defects were isolated from the workflow logs. First,
+the report stores the case identifier under `case`, while the original
+wrapper attempted to read `name`; this caused a `KeyError` before the
+residual list could be printed. The wrapper now reads `case` with a
+fallback. Second, the old workflow gated on `rel_inf_residual` alone.
+For compact bump forms on the coarsest N=1 grid, all sampled cochain
+degrees of freedom vanish at boundary vertices/faces; the numerator and
+denominator are then both roundoff-sized, producing a meaningless ratio
+of 1. The workflow now gates on the absolute cochain defect
+`inf_residual < 1e-8`, while the diagnostic normalization uses
+`max(||c_u||_inf, ||pi_h du||_inf, 1)` on this unit reference domain and
+records the scale and near-zero-cochain flag. No operator, mass matrix,
+or acceptance tolerance has been changed. The logged N=1 defects were
+between approximately 1e-18 and 1e-16, consistent with floating-point
+roundoff; the corrected run must still verify all later bridge and
+regression steps.
 
 This is deliberately a baseline, not a calibration to the Q6 integer
 spectrum {4,6,8,10,12}. Those unweighted eigenvalues are tied to the
