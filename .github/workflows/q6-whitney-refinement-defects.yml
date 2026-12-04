@@ -10,6 +10,8 @@ on:
       - "tests/test_q6_whitney_refinement_defects.py"
       - "tests/test_q6_whitney_nested_transfer.py"
       - "research/Q6_WHITNEY_REFINEMENT_DEFECT_AUDIT_2026-12-04.md"
+      - "research/Q6_WHITNEY_NESTED_TRANSFER_2026-12-04.md"
+      - "results/json/q6_whitney_nested_transfer_2026-12-04.json"
       - ".github/workflows/q6-whitney-refinement-defects.yml"
   pull_request:
     paths:
@@ -36,3 +38,8 @@ jobs:
         run: python -m scripts.audit_q6_whitney_nested_transfer
       - name: Emit n=1 to n=2 defect report
         run: python -m scripts.audit_q6_whitney_refinement_defects
+      - name: Upload nested-transfer report
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-whitney-nested-transfer-2026-12-04
+          path: results/json/q6_whitney_nested_transfer_2026-12-04.json
