@@ -6,9 +6,32 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path: sys.path.insert(0,str(ROOT))
 from audits.jitterbug_gray_kinematics import cuboctahedron, rigid_triangles, tetrahedral_group, orbit_data, jitterbug_path, configs
-from audits.audit_64tg_gray_harmonic_lift import _build_extension, _simplex_metrics, _surface_triangles
+from audits.audit_64tg_gray_harmonic_lift import _build_extension, _simplex_audit_set, _tet_det
 
 DATA=ROOT/"data"/"64tg_fcc_coordinates.json"
+
+
+def surface_triangles(V0,tris):
+    faces=[tuple(int(i) for i in ids) for ids in tris.values()]
+    for axis in range(3):
+        other=[k for k in range(3) if k!=axis]
+        for sign in (-1.0,1.0):
+            ids=[i for i,p in enumerate(V0) if abs(p[axis]-sign/np.sqrt(2.0))<1e-10]
+            if len(ids)!=4: raise AssertionError("square face must have four vertices")
+            ids.sort(key=lambda i:np.arctan2(V0[i,other[1]],V0[i,other[0]]))
+            faces.extend(((ids[0],ids[1],ids[2]),(ids[0],ids[2],ids[3])))
+    if len(faces)!=20: raise AssertionError("expected 20 cuboctahedron boundary triangles")
+    return faces
+
+def simplex_metrics(positions,X,edge_ids,simplices,base_dets):
+    ratios=[]; min_sigma=float("inf")
+    for k,(_,ids) in enumerate(simplices):
+        p=positions[ids]; ratios.append(_tet_det(p)/base_dets[k])
+        Xm=np.column_stack((X[ids[1]]-X[ids[0]],X[ids[2]]-X[ids[0]],X[ids[3]]-X[ids[0]]))
+        Ym=np.column_stack((p[1]-p[0],p[2]-p[0],p[3]-p[0]))
+        min_sigma=min(min_sigma,float(np.linalg.svd(Ym@np.linalg.inv(Xm),compute_uv=False)[-1]))
+    er=[float(np.linalg.norm(positions[i]-positions[j])/np.linalg.norm(X[i]-X[j])) for i,j in edge_ids]
+    return float(min(ratios)),min_sigma,min(er),max(er)
 
 def barycentric(point, tri):
     a,b,c=tri; e1=b-a; e2=c-a; v=point-a
@@ -43,7 +66,7 @@ def audit(ds=0.03):
     X,anchors,interior,edge_ids,extension,anchor_to_gray,simplices,base_dets=_build_extension(data)
     V0=cuboctahedron(); T=tetrahedral_group(); A,Qs=orbit_data(V0,T)
     path=jitterbug_path(V0,A,Qs,ds=ds); W=configs(path,A)
-    tris=rigid_triangles(V0); surface_faces=_surface_triangles(V0,tris)
+    tris=rigid_triangles(V0); surface_faces=surface_triangles(V0,tris)
     anchor_error=float(np.max(np.min(np.linalg.norm(X[anchors,None,:]-V0[None,:,:],axis=2),axis=1)))
     frames=[]; first_bad=None; min_ratio_global=float("inf"); min_edge=float("inf"); max_edge=0.0
     max_lookup=0.0; initial_error=None
@@ -51,7 +74,7 @@ def audit(ds=0.03):
         pos,lookup=radial_map(X,data["vertices_n"],joints,V0,surface_faces)
         max_lookup=max(max_lookup,lookup)
         if k==0: initial_error=float(np.max(np.linalg.norm(pos-X,axis=1)))
-        vmin,smin,emin,emax=_simplex_metrics(pos,X,edge_ids,simplices,base_dets)
+        vmin,smin,emin,emax=simplex_metrics(pos,X,edge_ids,simplices,base_dets)
         min_ratio_global=min(min_ratio_global,vmin); min_edge=min(min_edge,emin); max_edge=max(max_edge,emax)
         if first_bad is None and vmin<=1e-8: first_bad=k
         arc=float(np.sum(np.linalg.norm(np.diff(path[:k+1],axis=0),axis=1)))
