@@ -7,7 +7,7 @@
       "map": {"type": "identity"},
       "metric": {"type": "identity"},
       "nq": 3,
-      "nqf": 4,
+      "nqf": 10,
       "nq_l2": 3,
       "spectral_max_n": 250
     },
@@ -18,7 +18,7 @@
       "map": {"type": "sinusoid", "amplitude": 0.03, "freq": 1},
       "metric": {"type": "identity"},
       "nq": 3,
-      "nqf": 4,
+      "nqf": 10,
       "nq_l2": 3,
       "spectral_max_n": 250
     }
