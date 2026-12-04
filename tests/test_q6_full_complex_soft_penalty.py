@@ -147,3 +147,137 @@ def test_simultaneous_soft_penalty_recovers_full_quotient_hodge_spectrum():
         assert np.allclose(values[33:], eta * np.array([1] * 9 + [5] * 3),
                            atol=2e-8)
         assert np.count_nonzero(values > 10.0) == 12
+
+
+
+def _whitney_mass_data():
+    """Assemble Euclidean cubical tensor-product Whitney masses on five unit squares."""
+    d0g, d1g = _complex(True)
+    p0, p1, c0, c1 = _trace_data()
+    p2 = np.eye(5, dtype=np.int64)
+
+    # 1D linear Whitney 0-form mass on [0, 1].
+    m = np.array([[1.0 / 3.0, 1.0 / 6.0],
+                  [1.0 / 6.0, 1.0 / 3.0]])
+    # Vertex order (00, 10, 01, 11): tensor-product Q1 basis.
+    m0_local = np.kron(m, m)
+
+    # Edge order (bottom, left, top, right). The right edge is oriented
+    # downward in _complex(), hence the negative off-diagonal vertical block.
+    m1_local = np.zeros((4, 4))
+    m1_local[np.ix_([0, 2], [0, 2])] = m
+    m1_local[np.ix_([1, 3], [1, 3])] = np.array(
+        [[1.0 / 3.0, -1.0 / 6.0],
+         [-1.0 / 6.0, 1.0 / 3.0]]
+    )
+    # The unit 2-form basis is dx wedge dy, with unit L2 mass.
+    m2_local = np.ones((1, 1))
+
+    m0_dec = np.zeros((20, 20))
+    m1_dec = np.zeros((20, 20))
+    m2_dec = np.eye(5)
+    for page in range(5):
+        sl = slice(4 * page, 4 * page + 4)
+        m0_dec[sl, sl] = m0_local
+        m1_dec[sl, sl] = m1_local
+
+    m_dec = np.zeros((45, 45))
+    m_dec[:20, :20] = m0_dec
+    m_dec[20:40, 20:40] = m1_dec
+    m_dec[40:, 40:] = m2_dec
+
+    p = np.zeros((45, 33))
+    p[:20, :12] = p0
+    p[20:40, 12:28] = p1
+    p[40:45, 28:33] = p2
+    c = np.zeros((12, 45))
+    c[:8, :20] = c0
+    c[8:12, 20:40] = c1
+
+    # Geometric quotient masses are assembled by pullback, not by counting DOFs.
+    m_q = p.T @ m_dec @ p
+    m0_q, m1_q, m2_q = m_q[:12, :12], m_q[12:28, 12:28], m_q[28:, 28:]
+
+    k0 = d0g.T @ m1_q @ d0g
+    delta1 = np.linalg.solve(m0_q, d0g.T @ m1_q)
+    k1 = m1_q @ d0g @ delta1 + d1g.T @ m2_q @ d1g
+    delta2 = np.linalg.solve(m1_q, d1g.T @ m2_q)
+    k2 = m2_q @ d1g @ delta2
+
+    k = np.zeros((33, 33))
+    k[:12, :12] = k0
+    k[12:28, 12:28] = k1
+    k[28:, 28:] = k2
+    return (p, c, m_dec, m_q, k, (k0, k1, k2),
+            (m0_q, m1_q, m2_q), (m0_local, m1_local, m2_local))
+
+
+def _whitney_generalized_spectrum(stiffness, mass):
+    """Symmetric reduction of K x = lambda M x for SPD M."""
+    chol = np.linalg.cholesky(mass)
+    left = np.linalg.solve(chol, stiffness)
+    symmetric = np.linalg.solve(chol, left.T).T
+    return np.linalg.eigvalsh(0.5 * (symmetric + symmetric.T))
+
+
+def test_cubical_whitney_local_masses_are_geometric_and_positive():
+    *_, local_masses = _whitney_mass_data()
+    m0, m1, m2 = local_masses
+    one_d = np.array([[1.0 / 3.0, 1.0 / 6.0],
+                      [1.0 / 6.0, 1.0 / 3.0]])
+    expected_m1 = np.array([
+        [1.0 / 3.0, 0.0, 1.0 / 6.0, 0.0],
+        [0.0, 1.0 / 3.0, 0.0, -1.0 / 6.0],
+        [1.0 / 6.0, 0.0, 1.0 / 3.0, 0.0],
+        [0.0, -1.0 / 6.0, 0.0, 1.0 / 3.0],
+    ])
+    assert np.allclose(m0, np.kron(one_d, one_d), atol=1e-14)
+    assert np.allclose(m1, expected_m1, atol=1e-14)
+    assert np.allclose(m2, [[1.0]], atol=1e-14)
+    assert np.min(np.linalg.eigvalsh(m0)) > 0.0
+    assert np.min(np.linalg.eigvalsh(m1)) > 0.0
+
+
+def test_whitney_assembled_quotient_has_mass_adjoint_hodge_spectra():
+    p, c, m_dec, m_q, k, k_blocks, m_blocks, _ = _whitney_mass_data()
+    assert np.allclose(m_q, p.T @ m_dec @ p, atol=1e-14)
+    assert np.min(np.linalg.eigvalsh(m_dec)) > 0.0
+    assert np.min(np.linalg.eigvalsh(m_q)) > 0.0
+    assert np.allclose(c @ p, 0.0, atol=0.0)
+
+    spectra = [
+        _whitney_generalized_spectrum(kk, mm)
+        for kk, mm in zip(k_blocks, m_blocks)
+    ]
+    assert np.count_nonzero(np.abs(spectra[0]) < 1e-9) == 1
+    assert np.count_nonzero(np.abs(spectra[1]) < 1e-9) == 0
+    assert np.count_nonzero(np.abs(spectra[2]) < 1e-9) == 0
+    assert all(np.min(values) >= -1e-9 for values in spectra)
+    assert all(np.all(np.isfinite(values)) for values in spectra)
+
+
+def test_whitney_full_complex_penalty_uses_geometric_generalized_mass():
+    p, c, m_dec, m_q, k, k_blocks, m_blocks, _ = _whitney_mass_data()
+    # M-dec-orthogonal left inverse; its restriction to im(P) is identity.
+    r = np.linalg.solve(m_q, p.T @ m_dec)
+    a = r.T @ k @ r
+    assert np.allclose(r @ p, np.eye(33), atol=1e-12)
+    assert np.allclose(p.T @ a @ p, k, atol=1e-10)
+    assert np.allclose(a, a.T, atol=1e-10)
+
+    target = np.sort(np.concatenate([
+        _whitney_generalized_spectrum(kk, mm)
+        for kk, mm in zip(k_blocks, m_blocks)
+    ]))
+    # The penalty is measured in the ambient geometric Hilbert space:
+    # (A + eta C^T C)x = lambda M_dec x.
+    slopes = np.linalg.eigvalsh(c @ np.linalg.solve(m_dec, c.T))
+    expected_slopes = np.array([4, 4, 4, 8, 8, 8, 20, 24, 24, 24, 40, 120])
+    assert np.allclose(slopes, expected_slopes, atol=1e-10)
+
+    for eta in (1.0e2, 1.0e3, 1.0e4):
+        values = _whitney_generalized_spectrum(
+            a + eta * (c.T @ c), m_dec
+        )
+        assert np.allclose(values[:33], target, atol=2e-7)
+        assert np.allclose(values[33:], eta * expected_slopes, atol=2e-6)
