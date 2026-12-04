@@ -323,8 +323,8 @@ def exact_flux_intertwining_certificate(n_fine: int) -> dict:
     """Exact rational certificate for A = T B (or an exact witness of failure).
 
     The local Whitney mass M1 has entries in (1/6)Z and the nested edge
-    injection at level n has entries in (1/n)Z. Thus multiplying M1 by 6
-    and P1 by n gives integer matrices without changing the row spaces.
+    injection at level n has entries in (1/n^2)Z. Thus multiplying M1 by 6
+    and P1 by n^2 gives integer matrices without changing the row spaces.
     For the connected coarse Q6 graph, the first 63 rows of B have rank 63;
     use them as a basis and solve for the unique coefficients on a selected
     63-column invertible minor. SymPy performs all subsequent arithmetic over Q.
@@ -346,7 +346,7 @@ def exact_flux_intertwining_certificate(n_fine: int) -> dict:
 
     M1c6 = integer_scaled(coarse.mass1, 6)
     M1f6 = integer_scaled(fine.mass1, 6)
-    P1n = integer_scaled(P1, n_fine)
+    P1n = integer_scaled(P1, n_fine * n_fine)
     B_np = (coarse.d0.T.astype(np.int64) @ M1c6).toarray().astype(np.int64)
     A_np = (fine.d0.T.astype(np.int64) @ M1f6 @ P1n).toarray().astype(np.int64)
     B = sp.Matrix(B_np.tolist())
@@ -381,7 +381,7 @@ def exact_flux_intertwining_certificate(n_fine: int) -> dict:
         "integer_scaling": {
             "coarse_mass_factor": 6,
             "fine_mass_factor": 6,
-            "whitney_edge_injection_factor": n_fine,
+            "whitney_edge_injection_factor": n_fine * n_fine,
         },
         "coarse_flux_basis_rank_Q": basis_rank,
         "coarse_flux_basis_rows": list(range(63)),
