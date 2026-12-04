@@ -50,6 +50,7 @@ def main():
         edge_map, args.beta_max, replicas=args.replicas, chains=args.chains,
         samples=args.samples, burnin=args.burnin, step_size=args.step_size,
         leapfrog_steps=args.leapfrog_steps, seed=args.seed,
+        beta_ladder=([float(x) for x in args.beta_ladder.split(",")] if args.beta_ladder else None),
     )
     report["execution"] = vars(args) | {"output": str(args.output)}
     report["geometry"] = {
