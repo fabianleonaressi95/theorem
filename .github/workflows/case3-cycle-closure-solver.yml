@@ -33,3 +33,5 @@ jobs:
         run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_cycle_solver.py" -v
       - name: Compile solver
         run: python -m py_compile scripts/audit_vesica_jitterbug_case3_cycle_solver.py
+      - name: Run bounded joint search across all 256 chirality branches
+        run: python scripts/audit_vesica_jitterbug_case3_cycle_solver.py --starts-per-chirality 3 --max-nfev 350 --seed 20261204 --output case3_cycle_search.json
