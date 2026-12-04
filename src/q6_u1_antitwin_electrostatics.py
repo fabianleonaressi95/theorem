@@ -179,7 +179,6 @@ def audit_q6_u1_antitwin(seed=20261204):
     # Covariance of the charged matter edge difference for both signs.
     psi = rng.normal(size=64) + 1j * rng.normal(size=64)
     n = 2
-    from src.q6_u1_antitwin_electrostatics import q6_matter_gauge_transform, q6_covariant_edge_difference
     psi_g = q6_matter_gauge_transform(psi, alpha, charge=n)
     Dpsi = q6_covariant_edge_difference(theta, psi, charge=n, D0=D0)
     Dpsi_g = q6_covariant_edge_difference(theta_g, psi_g, charge=n, D0=D0)
