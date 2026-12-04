@@ -125,3 +125,20 @@ made about \(K_{Q6}[A]\) or a 4D Maxwell limit.
 The regression test requires lifted eigenpair residuals below \(10^{-8}\)
 in the \(M_1\) norm and \(D_1D_0u\) below \(10^{-10}\) in Euclidean norm
 on all four refinement levels.
+## Hodge-1 extension: coexact branch via Hodge-2 (2026-12-04)
+
+The coexact degree-one sector is audited through the equivalent degree-two Hodge problem. With top-form mass matrix M2=n^2 I, define
+
+\[H_2=M_2^{-1}D_1M_1^{-1}D_1^TM_2.\]
+
+The harmonic 2-form kernel is ker(D1^T); its expected dimension is beta_2=111, unchanged by subdivision. For every positive eigenpair H2 v=lambda v, the lifted 1-form
+
+\[x=M_1^{-1}D_1^TM_2v\]
+
+is co-closed, D0^T M1 x=0, and satisfies
+
+\[D_1^TM_2D_1x=\lambda M_1x.\]
+
+The implementation uses a mass-symmetrized matrix-free Hodge-2 operator, requests enough low eigenpairs to pass the 111-dimensional harmonic kernel, and checks the Hodge-2 residual, lifted Hodge-1 residual, and co-closed condition. Five positive modes are audited at each refinement.
+
+**Scope:** this tests five low coexact modes, not the complete coexact spectrum. Together with the exact branch it supplies evidence for both non-harmonic Hodge-1 sectors. It does not construct an explicit orthonormal basis of all 111 harmonic 2-forms, nor assemble one complete Hodge-1 eigensystem. Singular-edge operator domain, spectral/Mosco convergence, and continuum/4D Maxwell limit remain open.
