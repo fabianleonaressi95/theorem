@@ -84,3 +84,32 @@ def test_explicit_beta_grid_rejects_bad_endpoints_order_and_length():
     for ladder in ([0.1, 0.4, 0.7, 1.0], [0.0, 0.6, 0.5, 1.0], [0.0, 0.3, 0.7]):
         with pytest.raises(ValueError):
             replica_exchange_ti(**common, beta_grid=ladder)
+
+
+def test_ti_chain_dispersion_and_beta_grid_sensitivity_are_reported():
+    edge_map = np.array([[1], [1]], dtype=int)
+    result = replica_exchange_ti(
+        edge_map, 0.9, replicas=5, chains=3, sweeps=160, burnin=40,
+        step_size=0.12, leapfrog_steps=4, seed=3344,
+    )
+    chain = result["ti_chain_diagnostics"]
+    assert len(chain["chain_log_integral_estimates"]) == 3
+    assert np.isclose(
+        np.mean(chain["chain_log_integral_estimates"]),
+        result["log_scaled_integral_trapezoid"],
+        rtol=0.0, atol=1e-10,
+    )
+    assert chain["sample_standard_deviation"] >= 0.0
+    assert chain["standard_error_between_independent_chains"] >= 0.0
+    assert "not a certified MCMC" in chain["interpretation"]
+
+    grid = result["beta_grid_sensitivity"]
+    assert grid["method"] == "every_other_beta_node_with_endpoint"
+    assert grid["coarse_node_count"] == 3
+    assert np.isfinite(grid["coarse_log_integral_trapezoid"])
+    assert np.isclose(
+        grid["coarse_minus_full"],
+        grid["coarse_log_integral_trapezoid"] - grid["full_grid_log_integral_trapezoid"],
+        rtol=0.0, atol=1e-12,
+    )
+    assert "not a rigorous" in grid["interpretation"]
