@@ -4,7 +4,7 @@ from scipy.special import ive
 
 from src.rgs_q6_d5_periodic_hmc import (
     periodic_hmc, potential_and_gradient, thermodynamic_integration,
-    torus_geometry,
+    torus_geometry, replica_exchange_thermodynamic_integration,
 )
 
 
@@ -46,3 +46,20 @@ def test_ti_runs_and_reports_independent_chain_diagnostics():
     assert len(result["beta_grid"]) == 4
     assert all(len(row["acceptance_rates"]) == 2 for row in result["beta_grid"])
     assert np.isfinite(result["log_scaled_integral_trapezoid"])
+
+
+
+def test_replica_exchange_ti_respects_exact_lower_bound_on_toy_torus():
+    result = replica_exchange_thermodynamic_integration(
+        np.array([[1], [1]], dtype=int), 0.5,
+        replicas=9, beta_ladder=[0.0, 0.03, 0.07, 0.12, 0.2, 0.3, 0.4, 0.45, 0.5], chains=4, samples=1600, burnin=400,
+        step_size=0.12, leapfrog_steps=6, seed=1907,
+    )
+    assert result["method"] == "parallel_tempered_periodic_hmc_with_exact_beta0_heatbath"
+    assert result["chains"] == 4
+    assert len(result["beta_grid"]) == 9
+    assert len(result["swap_acceptance_rates_by_gap"]) == 8
+    assert result["lower_bound_check"] == "PASS"
+    assert result["log_scaled_integral_trapezoid"] >= result["exact_log_lower_bound"]
+    assert np.isfinite(result["between_chain_standard_error"])
+    assert result["diagnostics"]["minimum_ess"] > 20

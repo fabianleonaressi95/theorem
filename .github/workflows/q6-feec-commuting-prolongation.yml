@@ -23,6 +23,9 @@ on:
       - "tests/test_q6_feec_excess_mode_localization.py"
       - "scripts/audit_q6_feec_excess_symmetry.py"
       - "tests/test_q6_feec_excess_symmetry.py"
+      - "scripts/audit_q6_feec_full_symmetry.py"
+      - "tests/test_q6_feec_full_symmetry.py"
+      - "research/Q6_FEEC_FULL_HYPERCUBE_SYMMETRY.md"
       - "scripts/audit_rgs_q6_anisotropic_triplets.py"
       - "tests/test_rgs_q6_anisotropic_triplets.py"
       - ".github/workflows/q6-feec-commuting-prolongation.yml"
@@ -41,6 +44,9 @@ on:
       - "tests/test_q6_feec_excess_mode_localization.py"
       - "scripts/audit_q6_feec_excess_symmetry.py"
       - "tests/test_q6_feec_excess_symmetry.py"
+      - "scripts/audit_q6_feec_full_symmetry.py"
+      - "tests/test_q6_feec_full_symmetry.py"
+      - "research/Q6_FEEC_FULL_HYPERCUBE_SYMMETRY.md"
       - "scripts/audit_q6_feec_mass_isometry.py"
       - "tests/test_q6_feec_mass_isometry.py"
       - "scripts/audit_q6_singular_feec_refinement.py"
@@ -76,4 +82,6 @@ jobs:
       - run: python scripts/audit_q6_feec_excess_mode_localization.py
       - run: python -m pytest -q tests/test_q6_feec_excess_symmetry.py
       - run: python scripts/audit_q6_feec_excess_symmetry.py
+      - run: python -m pytest -q tests/test_q6_feec_full_symmetry.py
+      - run: python scripts/audit_q6_feec_full_symmetry.py
       - run: python -m pytest -q tests/test_rgs_q6_anisotropic_triplets.py

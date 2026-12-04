@@ -1,11 +1,18 @@
-"""Audit symmetry and subspace leakage for the Q6 FEEC excess diagnostic.
+"""Finite-dimensional diagnostic for the Q6 FEEC excess and cube symmetries.
 
-Signed coordinate-permutation/reflection generators act on oriented edge
-cochains. Their compressions to the six-dimensional coarse low eigenspace are
-not assumed to form a representation: the audit measures metric invariance,
-leakage outside the six-space, compressed orthogonality, and excess
-equivariance separately. A compressed commutant is only an algebraic
-diagnostic unless the representation hypotheses are verified.
+The signed coordinate-permutation/reflection generators act on oriented edge
+cochains. Their compressions to the six-dimensional coarse low spectral space
+are measured together with leakage outside that space, mass invariance,
+equivariance of the pulled-back excess Gramian, and an algebraic commutant
+dimension.
+
+A compressed commutant is representation-theoretically meaningful only when
+the selected subspace is invariant under every generator and the compressed
+actions form an orthogonal representation. In the current numerical audit,
+the full six-space has large measured leakage; therefore its compressed
+commutant dimension is reported only as an algebraic diagnostic. No
+irreducibility, inequivalence, Schur-lemma scalarity, or symmetry-forced
+triplet conclusion is certified by this script.
 """
 from __future__ import annotations
 
@@ -48,9 +55,13 @@ def _cube_generators(complex_):
             key = (aa, bb) if aa < bb else (bb, aa)
             row = edge_index[key]
             sign = 1.0 if (aa, bb) == key else -1.0
-            rows.append(row); cols.append(col); data.append(sign)
-        S = csr_matrix((data, (rows, cols)),
-                       shape=(len(complex_.edges), len(complex_.edges))).toarray()
+            rows.append(row)
+            cols.append(col)
+            data.append(sign)
+        S = csr_matrix(
+            (data, (rows, cols)),
+            shape=(len(complex_.edges), len(complex_.edges)),
+        ).toarray()
         generators.append((name, S))
     return generators
 
@@ -59,9 +70,10 @@ def _commutant_dimension(representations, tol=1e-8):
     """Dimension of {C: C D_g = D_g C for every generator}."""
     d = representations[0].shape[0]
     eye = np.eye(d)
-    constraints = []
-    for D in representations:
-        constraints.append(np.kron(eye, D) - np.kron(D.T, eye))
+    constraints = [
+        np.kron(eye, D) - np.kron(D.T, eye)
+        for D in representations
+    ]
     stacked = np.vstack(constraints)
     singular = np.linalg.svd(stacked, compute_uv=False)
     threshold = tol * max(float(singular[0]), 1.0)
@@ -132,11 +144,10 @@ def excess_symmetry_audit(n_values=(2, 3, 4), coarse_k=6, cluster_size=3):
         B = np.asarray(X.T @ G @ X, dtype=float)
         B = (B + B.T) * 0.5
 
-        equivariance = []
-        for D in restricted:
-            equivariance.append(float(
-                np.linalg.norm(D.T @ B @ D - B) / max(np.linalg.norm(B), 1e-30)
-            ))
+        equivariance = [
+            float(np.linalg.norm(D.T @ B @ D - B) / max(np.linalg.norm(B), 1e-30))
+            for D in restricted
+        ]
         blocks = []
         for start in range(0, coarse_k, cluster_size):
             stop = min(start + cluster_size, coarse_k)
@@ -166,7 +177,9 @@ def excess_symmetry_audit(n_values=(2, 3, 4), coarse_k=6, cluster_size=3):
         "group": "hyperoctahedral automorphism group B6=(Z2)^6 semidirect S6",
         "generators": "five adjacent coordinate swaps and six coordinate reflections",
         "coarse_subspace_invariant_under_all_generators": representation_invariant,
-        "restricted_representation_commutant_dimension": (compressed_commutant_dim if representation_invariant else None),
+        "restricted_representation_commutant_dimension": (
+            compressed_commutant_dim if representation_invariant else None
+        ),
         "compressed_matrices_commutant_dimension_not_a_representation_claim": compressed_commutant_dim,
         "commutant_singular_values": commutant_singular,
         "coarse_eigenvalues": [float(x) for x in coarse_values],
