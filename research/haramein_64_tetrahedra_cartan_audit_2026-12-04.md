@@ -237,3 +237,55 @@ The Q6 bridge should be classified into one of three outcomes:
 - **Rejected correspondence:** no assignment satisfies the declared incidence/transition constraints. The shared 64 then remains a cardinality coincidence.
 
 Until coordinates and tetrahedron incidence are available, the correct status is **testable hypothesis, not established correspondence**.
+
+
+## 10. Exact factorization: \(Q_6=Q_3\square Q_3\) as eight candidate star blocks
+
+A stronger decomposition than an arbitrary 8-by-8 partition is obtained by splitting each six-bit label into two ordered triples:
+\[
+b=(s_1,s_2,s_3\mid t_1,t_2,t_3)=(s\mid t).
+\]
+This gives the exact Cartesian-product identity
+\[
+Q_6\cong Q_3^{(s)}\square Q_3^{(t)}.
+\]
+Use \(s\in\{0,1\}^3\) as the candidate label of one of eight stellated-tetrahedron blocks, and \(t\in\{0,1\}^3\) as the candidate label of one of eight tetrahedron slots inside that block:
+\[
+\mathcal B_s=\{(s\mid t):t\in\{0,1\}^3\},\qquad |\mathcal B_s|=8.
+\]
+This is an exact combinatorial partition, not a geometric identification.
+
+### 10.1 Exact counts
+
+For each fixed \(s\), the induced subgraph on \(\mathcal B_s\) is exactly a 3-cube:
+- 8 vertices;
+- 12 internal edges;
+- degree 3 at every vertex;
+- 6 internal square faces.
+
+Across all eight blocks this gives 96 internal edges and 48 internal squares. The other three Q6 generators flip one of the prefix bits \(s_i\); they give 96 cross-block edges. Thus:
+\[
+192=8\cdot12+96=96_{\rm internal}+96_{\rm cross}.
+\]
+Every Q6 vertex has a precise degree split \(3+3\): three transitions within its candidate star block and three transitions to other star blocks. The quotient graph on the eight blocks is another \(Q_3\); each adjacent pair of blocks is joined by eight matching edges (one for each suffix \(t\)).
+
+The 240 Q6 squares split into 48 wholly internal squares and 192 squares that involve at least one prefix direction. This decomposition is generated exactly by the six coordinate directions; no numerical fitting is involved.
+
+### 10.2 Why this is more than a count match
+
+If the eight tetrahedra inside each stellated-tetrahedron unit are face-adjacent according to a cube graph, the internal Q3 degree 3 is compatible with the upper bound of four face-neighbours for a tetrahedron. This is a plausible adjacency hypothesis to compare with Haramein's geometric construction. It is not yet a claim that the eight tetrahedra actually have Q3 face-dual adjacency.
+
+The remaining three Q6 transitions per tetrahedron cannot all be interpreted as additional face-neighbours if the internal three already use three face slots. They must represent another declared relation (edge/vertex contact, orientation transport, long-range channel, or a connection/field degree of freedom), or this proposed interpretation must be rejected. This makes the model testable rather than forcing all six graph edges into face adjacency.
+
+### 10.3 Exact computational audit
+
+The branch adds:
+- `scripts/audit_q6_q3xq3_stellated_blocks.py`: standard-library construction of Q6 vertices, edges and square faces; computes the block partition and all counts;
+- `tests/test_q6_q3xq3_stellated_blocks.py`: regression tests for the 64/192/240 baseline, eight blocks of eight, 12 internal edges per block, 96+96 edge split, degree split 3+3 and 48 internal squares.
+
+An independent execution of the same finite combinatorial construction gives:
+\[
+|V|=64,\quad |E|=192,\quad |F_2|=240,\quad
+|E_{\rm internal}|=96,\quad |E_{\rm cross}|=96.
+\]
+The tests validate only this graph factorization. They do not validate tetrahedral coordinates, face incidence, a physical vector field, or the Haramein 64→512 refinement.
