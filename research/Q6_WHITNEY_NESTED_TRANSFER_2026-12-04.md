@@ -146,7 +146,7 @@ results/json/q6_whitney_nested_transfer_2026-12-04.json.
 
 ## Epistemic status
 
-- **PROVED (exact finite-dimensional rational certificate):** the \(1\to2\) co-closed kernel inclusion for the specified Whitney masses; exact failure at \(1\to3\), with rank excess 129.
+- **PROVED (exact finite-dimensional rational certificate):** the \(1\to2\) co-closed kernel inclusion for the specified Whitney masses; exact failure at \(1\to3\), with rank excess 129; and the radius-3 representative edge-star inclusion at \(n=2\) versus its exact failure at \(n=3\), extended by Q6 hyperoctahedral symmetry.
 - **PROVED (linear algebra):** the kernel-inclusion/row-space equivalence and the common-refinement transfer criterion.
 - **NUMERICALLY VERIFIED:** nested \(2\to6\) and \(3\to6\) commuting and mass-isometry identities; edge-star residuals by graph radius; the \(2\to3\) common-refinement L2-transfer defect (relative residual about 0.12310).
 - **OPEN:** whether the radius-3/62-vertex mechanism persists at larger dimensions or refinements; a closed-form expression for the rational edge-star coefficients; the physical acceptability of the fine-scale codifferential defect; continuum Maxwell convergence.
