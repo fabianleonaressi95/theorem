@@ -27,3 +27,13 @@ def test_log_scale_factorization():
     log_i0 = beta + math.log(0.308508322553671)
     assert math.isclose(scale, 192 * (beta - log_i0), rel_tol=0, abs_tol=1e-12)
     assert np.isfinite(scale)
+
+from src.rgs_q6_d5_wilson_fiber_torus import _scaled_vacuum_log_lower_bound
+
+
+def test_zero_class_has_exact_vacuum_lower_bound_in_scaled_integral():
+    # W_eff([0]) >= 1, hence the scaled Haar integral is >= ive(0,beta)^E.
+    beta = 2.0
+    expected = 192 * math.log(0.308508322553671)
+    assert math.isclose(_scaled_vacuum_log_lower_bound(beta, 192), expected,
+                        rel_tol=0, abs_tol=1e-12)
