@@ -93,3 +93,10 @@ The Aquarius A6/A7/A8 force expressions remain separate: a reciprocal RL circuit
 | Kathara/Kristall geometry determines a real winding or inductance matrix | OPEN; no such map has been derived |
 
 The result is a reproducible finite AC circuit layer. It does not claim that a geometric 45°/90° step determines an electrical phase, that an abstract face is a physical coil, or that the network by itself establishes a new electromagnetic force law.
+
+
+## 7. Explicit geometry-to-flux interface
+
+The follow-on module [aquarius_rotating_field_flux.py](../audits/aquarius_rotating_field_flux.py) supplies the previously external flux phasor from an explicit planar loop polygon. It computes the oriented area vector, applies the balanced three-phase field phasor, multiplies by the declared turn count, and returns \(\widehat\lambda=N\mathbf A\cdot\widehat{\mathbf B}\) and \(\widehat{\mathcal E}=-i\omega\widehat\lambda\). Its tests cover orientation, translation invariance, phase, frequency scaling and polygon planarity.
+
+This closes the analytic field-to-flux step **for a uniform prescribed field and an explicitly specified physical polygon**. It does not embed Q6 in physical space: the Q6-face-to-winding assignment, physical scale, finite-field gradients and measured parameters remain open. See [AQUARIUS_ROTATING_FIELD_FLUX_MAP_2026-12-04.md](AQUARIUS_ROTATING_FIELD_FLUX_MAP_2026-12-04.md).
