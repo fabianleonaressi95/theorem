@@ -19,6 +19,8 @@ def test_replica_exchange_swap_rates_are_bounded_and_ti_is_finite():
     assert all(x["minimum_chain_ess"] >= 1.0 for x in result["beta_grid"])
     assert result["round_trips"]["total"] >= 0
     assert len(result["round_trips"]["per_chain_per_walker"]) == 2
+    assert np.isfinite(result["log_scaled_integral_trapezoid"])
+    assert all(x["minimum_chain_ess"] >= 1.0 for x in result["beta_grid"])
 
 
 def test_replica_exchange_toy_observable_trends_toward_aligned_limit():
