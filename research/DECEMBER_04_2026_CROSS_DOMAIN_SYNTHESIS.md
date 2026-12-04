@@ -224,3 +224,8 @@ This note is an index and synthesis. It does not replace the source derivations,
 ### Aquarius AC circuit extension
 
 The resistor/Kirchhoff layer is extended by [AQUARIUS_Q6_AC_IMPEDANCE_MUTUAL_INDUCTANCE_2026-12-04.md](AQUARIUS_Q6_AC_IMPEDANCE_MUTUAL_INDUCTANCE_2026-12-04.md): a phasor-domain reciprocal RL operator, selected Q6 face-boundary loop coordinates, prescribed Faraday flux forcing, mutual inductance, and numerical checks of KCL/KVL and average Joule power. This is a finite circuit model; physical flux calibration, windings, capacitance and a Kathara-derived inductance remain open.
+
+
+### Rotating-field flux geometry
+
+The Aquarius field-to-flux interface is specified in [AQUARIUS_ROTATING_FIELD_FLUX_MAP_2026-12-04.md](AQUARIUS_ROTATING_FIELD_FLUX_MAP_2026-12-04.md): balanced three-phase field phasor, oriented polygon area vectors, turn-count-weighted flux linkage and Faraday emf. The physical polygon is an explicit input; no Q6 embedding or coil assignment is assumed.
