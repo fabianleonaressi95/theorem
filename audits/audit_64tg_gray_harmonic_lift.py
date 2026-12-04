@@ -138,6 +138,7 @@ def audit(ds=0.03):
     max_harmonic_residual = 0.0
     min_edge_ratio_global = float("inf")
     max_edge_ratio_global = 0.0
+    initial_identity_error = None
     for frame_index, joints in enumerate(W):
         displacement_anchor = np.zeros((len(X), 3), dtype=float)
         for vertex_id, gray_id in anchor_to_gray.items():
@@ -145,6 +146,8 @@ def audit(ds=0.03):
         displacement = displacement_anchor.copy()
         displacement[interior] = extension @ displacement_anchor[anchors]
         positions = X + displacement
+        if frame_index == 0:
+            initial_identity_error = float(np.max(np.linalg.norm(positions - X, axis=1)))
 
         harmonic_residual = L_residual = None
         # Reconstruct L u on the interior directly, avoiding a hidden solver residual.
@@ -201,9 +204,6 @@ def audit(ds=0.03):
             "graph_harmonic_residual": harmonic_residual,
         })
 
-    initial_error = float(np.max(np.linalg.norm(
-        (X + np.zeros_like(X)) - X, axis=1
-    )))
     status = "ORIENTATION_PRESERVED_ON_SAMPLED_PATH" if first_bad is None else "CELL_DEGENERATION_OR_FOLD_DETECTED"
     return {
         "status": status,
@@ -225,7 +225,7 @@ def audit(ds=0.03):
         },
         "boundary_match_max_error": float(np.max(np.min(
             np.linalg.norm(X[anchors, None, :] - V0[None, :, :], axis=2), axis=1))),
-        "initial_identity_error": initial_error,
+        "initial_identity_error": initial_identity_error,
         "max_graph_harmonic_residual": max_harmonic_residual,
         "min_oriented_simplex_volume_ratio_over_path": min_ratio_global,
         "first_degenerate_or_flipped_frame": first_bad,
