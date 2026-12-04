@@ -127,17 +127,38 @@ def full_hypercube_symmetry_audit(n=1, low_k=6):
     # This metric leakage is a diagnostic; it is not used to define a group
     # representation if it is appreciable.
     _, M1e, values, X, residuals = _hodge1_eigensystem(n, low_k)
+    # Use the actual M1 Gram matrix in the metric projector. The previous
+    # diagnostic implicitly assumed X.T M1 X = I without measuring it.
+    G = np.asarray(X.T @ (M1e @ X), dtype=float)
+    G = 0.5 * (G + G.T)
+    gram_defect = float(np.linalg.norm(G - np.eye(low_k)))
     leakage = []
     for name, transform in _generators(complex_.n):
         _, T1, _ = _actions(complex_, transform)
-        D = np.asarray(X.T @ (M1e @ (T1 @ X)), dtype=float)
-        R = T1 @ X - X @ D
+        TX = T1 @ X
+        cross = np.asarray(X.T @ (M1e @ TX), dtype=float)
+        D = np.linalg.solve(G, cross)
+        R = TX - X @ D
         numerator = np.sqrt(max(float(np.trace(R.T @ (M1e @ R))), 0.0))
-        denominator = max(np.sqrt(max(float(np.trace((T1 @ X).T @ (M1e @ (T1 @ X)))), 0.0)), 1e-30)
+        denominator = max(np.sqrt(max(float(np.trace(TX.T @ (M1e @ TX))), 0.0)), 1e-30)
+        comm_A = _relative_sparse_defect(A @ T1, T1 @ A)
+        comm_M = _relative_sparse_defect(M1 @ T1, T1 @ M1)
+        transformed_residuals = []
+        for j, value in enumerate(values):
+            y = TX[:, j]
+            Ay = A @ y
+            My = M1e @ y
+            transformed_residuals.append(float(
+                np.linalg.norm(Ay - value * My)
+                / max(np.linalg.norm(Ay) + abs(value) * np.linalg.norm(My), 1e-30)
+            ))
         leakage.append({
             "generator": name,
-            "compressed_action_orthogonality_defect": float(np.linalg.norm(D.T @ D - np.eye(low_k))),
+            "compressed_action_orthogonality_defect": float(np.linalg.norm(D.T @ G @ D - G)),
             "low_spectral_subspace_leakage_relative": float(numerator / denominator),
+            "Hodge1_stiffness_commutator_relative_defect": comm_A,
+            "M1_commutator_relative_defect": comm_M,
+            "max_transformed_eigenvector_relative_residual": max(transformed_residuals, default=0.0),
         })
 
     keys = [
@@ -162,6 +183,7 @@ def full_hypercube_symmetry_audit(n=1, low_k=6):
         "cell_counts": list(complex_.cell_counts),
         "low_spectrum": [float(x) for x in values],
         "max_generalized_eigen_residual": float(max(residuals, default=0.0)),
+        "eigenvector_M1_gram_defect_from_identity": gram_defect,
         "generator_checks": rows,
         "max_full_complex_defects": maxima,
         "full_complex_symmetry_verified": bool(full_complex_invariant),
