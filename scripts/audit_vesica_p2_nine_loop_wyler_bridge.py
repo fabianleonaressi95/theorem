@@ -72,8 +72,66 @@ def t068_covariance_r1():
     xy=sum(dx[i]*dy[i] for i in range(3))/12
     return xx,yy,xy
 
+
+def poly_add(A, B):
+    C=dict(A)
+    for key,value in B.items():
+        C[key]=C.get(key,F(0))+value
+    return {key:value for key,value in C.items() if value}
+
+def poly_scale(c, A):
+    return {key:c*value for key,value in A.items() if c*value}
+
+def poly_mul(A, B):
+    C={}
+    for (i,j),a in A.items():
+        for (k,l),b in B.items():
+            C[(i+k,j+l)]=C.get((i+k,j+l),F(0))+a*b
+    return {key:value for key,value in C.items() if value}
+
+def poly_derivative(A, axis):
+    C={}
+    for (i,j),value in A.items():
+        if axis==0 and i: C[(i-1,j)]=value*i
+        if axis==1 and j: C[(i,j-1)]=value*j
+    return C
+
+def simplex_integral(A):
+    # Integral over x>=0, y>=0, x+y<=1:
+    # int x^i y^j dxdy = i! j! / (i+j+2)!.
+    return sum((value*F(math.factorial(i)*math.factorial(j),
+                        math.factorial(i+j+2))
+                for (i,j),value in A.items()),F(0))
+
+def integrate_p2_element_matrices():
+    one={(0,0):F(1)}; x={(1,0):F(1)}; y={(0,1):F(1)}
+    l1=poly_add(poly_add(one,poly_scale(F(-1),x)),poly_scale(F(-1),y))
+    basis=(
+        poly_mul(l1,poly_add(poly_scale(F(2),l1),poly_scale(F(-1),one))),
+        poly_mul(x,poly_add(poly_scale(F(2),x),poly_scale(F(-1),one))),
+        poly_mul(y,poly_add(poly_scale(F(2),y),poly_scale(F(-1),one))),
+        poly_scale(F(4),poly_mul(l1,x)),
+        poly_scale(F(4),poly_mul(x,y)),
+        poly_scale(F(4),poly_mul(y,l1)),
+    )
+    mass=[]; stiffness=[]
+    for bi in basis:
+        mr=[]; kr=[]
+        bix,biy=poly_derivative(bi,0),poly_derivative(bi,1)
+        for bj in basis:
+            bjx,bjy=poly_derivative(bj,0),poly_derivative(bj,1)
+            mr.append(360*simplex_integral(poly_mul(bi,bj)))
+            gx=poly_add(poly_scale(F(-1),bix),poly_scale(F(2),biy))
+            gy=poly_add(poly_scale(F(-1),bjx),poly_scale(F(2),bjy))
+            energy=poly_add(poly_mul(bix,bjx),
+                            poly_scale(F(1,3),poly_mul(gx,gy)))
+            kr.append(9*simplex_integral(energy))
+        mass.append(tuple(mr)); stiffness.append(tuple(kr))
+    return tuple(mass),tuple(stiffness)
+
 def audit():
     A=mm(inv(M0),K0); cp=charpoly(A); minors=leading_minors(M0)
+    integrated_M0,integrated_K0=integrate_p2_element_matrices()
     # M^-1 K = 40/r^2 A; roots(A) = 0, 1/2 (x2), 2, 3 (x2).
     single=(0,20,20,80,120,120); paired=tuple(sorted(single+single))
     normalized=tuple(sorted(x//20 for x in paired))
@@ -83,6 +141,7 @@ def audit():
         core_radius_m=.005,source_turns=3,receiver_turns=2,
         source_voltage_peak_V=1.,source_frequency_hz=1.)
     checks={
+      "direct_exact_P2_mass_stiffness_integration": (integrated_M0==tuple(tuple(F(x) for x in row) for row in M0) and integrated_K0==tuple(tuple(F(x) for x in row) for row in K0)),
       "symmetric_M_K": all(M0[i][j]==M0[j][i] and K0[i][j]==K0[j][i] for i in range(6) for j in range(6)),
       "mass_positive_definite": minors==MASS_MINORS and all(x>0 for x in minors),
       "exact_P2_generalized_charpoly": cp==EXPECTED,
