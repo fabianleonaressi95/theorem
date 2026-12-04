@@ -416,7 +416,9 @@ def audit_global_embedding(pairings):
         ],
     }
 
-\n\ndef audit():
+
+
+def audit():
     tetrahedra, pairings = build_quotient()
     vertices, edges, face_owners = simplex_incidence(tetrahedra)
     face_counts = Counter(len(owners) for owners in face_owners.values())
