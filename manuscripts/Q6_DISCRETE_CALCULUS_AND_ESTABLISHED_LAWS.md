@@ -800,3 +800,62 @@ For a continuum Laplace-type operator on a specified smooth four-dimensional bac
 
 The three objects must remain distinct: the Q6 graph/covariant operator and its heat trace; the 188-dimensional RGS geometric operator \(K_0\), which has negative eigenvalues and does not commute with the proposed 64/124 grading; and the algebraic candidate \(H=Q^2\) with its separately defined grading. Anti-Twin sheet exchange is not fermion parity. A physical induced-Cartan action requires the actual coframe and independent connection, field/ghost content, gauge fixing, throat/interface boundary conditions, regulator, and Seeley–DeWitt calculation. These are open workstreams, not consequences of the finite index.
 
+
+
+## D.4. Finite Cartan link covariance: curvature and torsion remain distinct
+
+Let an oriented edge \(v\to w\) carry a Lorentz link \(L_{vw}\) and a coframe vector \(E_{vw}\), with local frame changes \(h_v\) acting by
+\[
+L_{vw}'=h_vL_{vw}h_w^{-1},\qquad E_{vw}'=h_vE_{vw}.
+\]
+For an oriented triangular face \(f=(0,1,2)\), define
+\[
+H_f=L_{01}L_{12}L_{20},\qquad
+\mathcal T_f=E_{01}+L_{01}E_{12}+L_{01}L_{12}E_{20}.
+\]
+Substitution of the edge transformation laws gives
+\[
+\begin{aligned}
+H_f'&=(h_0L_{01}h_1^{-1})(h_1L_{12}h_2^{-1})(h_2L_{20}h_0^{-1})
+=h_0H_fh_0^{-1},\\
+\mathcal T_f'&=h_0E_{01}
++h_0L_{01}E_{12}
++h_0L_{01}L_{12}E_{20}
+=h_0\mathcal T_f.
+\end{aligned}
+\]
+Thus face holonomy is curvature data transforming by conjugation at the base vertex, while transported coframe closure is torsion data transforming as a vector at that vertex. They are not interchangeable. If \(L_{vw}=I\) and \(E_{vw}=x_w-x_v\), then \(\mathcal T_f=(x_1-x_0)+(x_2-x_1)+(x_0-x_2)=0\), the exact-coframe closure test. This finite covariance proof does not establish a continuum limit, a 3-cell Bianchi theorem for arbitrary base paths, or a variational field equation.
+
+# Appendix E — A controlled Einstein–Cartan coframe variation
+
+## E.1. Explicit fixed-state variation of the axial contact term
+
+Use \(\eta_{ab}=\operatorname{diag}(-1,1,1,1)\), \(e=\det(e^a{}_\mu)>0\), \(g_{\mu\nu}=\eta_{ab}e^a{}_\mu e^b{}_\nu\), and hold the local orthonormal-frame components of the axial current \(J_5^a\) fixed during the explicit coframe variation. Let
+\[
+\mathcal L_{4f}=\alpha\,\eta_{ab}J_5^aJ_5^b,\qquad
+S_{4f}=\int d^4x\,e\,\mathcal L_{4f}.
+\]
+For any invertible coframe, the determinant variation is
+\[
+\delta e=e\,\operatorname{tr}(e^{-1}\delta e)
+=e\,e_a{}^\mu\delta e^a{}_\mu.
+\]
+Under the fixed-local-state prescription, \(\delta\mathcal L_{4f}=0\). Therefore
+\[
+\delta S_{4f}
+=\int d^4x\,e\,\mathcal L_{4f}\,e_a{}^\mu\delta e^a{}_\mu.
+\]
+With the convention \(\delta S_m=\int d^4x\,e\,T^\mu{}_a\delta e^a{}_\mu\), this gives
+\[
+T^\mu{}_a\big|_{4f,\mathrm{explicit}}=e_a{}^\mu\mathcal L_{4f},
+\qquad
+T_{\mu\nu}^{(4f,\mathrm{explicit})}=g_{\mu\nu}\mathcal L_{4f}.
+\]
+This is the explicit fixed-state contribution only. If the spinor state, occupation numbers, current moments, or local-frame components respond to the coframe, their variations must be added. The result is not the complete on-shell Dirac stress tensor, a separately conserved fluid, or a cosmological equation of state.
+
+The first-order Einstein–Cartan conventions used by the companion derivation keep \(e^a\) and \(\omega^{ab}\) independent:
+\[
+T^a=de^a+\omega^a{}_b\wedge e^b,\qquad
+R^{ab}=d\omega^{ab}+\omega^a{}_c\wedge\omega^{cb}.
+\]
+The displayed contact-term variation does not replace the independent-connection variation, does not prove a Q6 discrete action principle, and does not close the PSU–Anti-Twin throat equations. Those remain separate proof obligations.
