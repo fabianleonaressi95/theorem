@@ -13,7 +13,10 @@ from itertools import combinations
 import numpy as np
 from scipy.sparse import coo_matrix
 
-from scripts.audit_q6_singular_feec_refinement import build_q6_two_skeleton_refinement
+try:
+    from scripts.audit_q6_singular_feec_refinement import build_q6_two_skeleton_refinement
+except ModuleNotFoundError:  # direct execution: scripts/ is sys.path[0]
+    from audit_q6_singular_feec_refinement import build_q6_two_skeleton_refinement
 
 
 def _varying_axes(vertices):
