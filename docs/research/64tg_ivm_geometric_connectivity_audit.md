@@ -1,48 +1,43 @@
-# 64-TG: geometric-connectivity audit of the candidate IVM split
+# 64-TG: connectivity audit and corrected IVM partition
 
-## Question
+## First result: determinant sign is not the IVM split
 
-The exact axial-incidence reconstruction identifies a 40-cell complement to the 24 cells assigned to the eight corner stars. A canonical determinant sign divides those 40 cells into two sets of 20. This numerical balance was previously recorded as a *candidate* correspondence to the two 20-tetrahedron isotropic vector matrices (IVMs) described by Jerry Gin.
+The 40-cell complement to the 24 axial-incidence-one tetrahedra admits a
+canonical signed-determinant count of 20 positive and 20 negative cells.
+That split is exact arithmetically, but each sign class has shared-vertex
+component sizes 16+1+1+1+1 and no shared-edge or shared-face contacts.
+Therefore the determinant classes are not the two geometric IVMs.
 
-Gin's text describes an IVM as a tetrahedral pyramid with four layers containing 10, 6, 3, and 1 tetrahedra, and describes two IVMs as composing the 40-cell star-tetrahedron structure. See Jerry Gin, *Fundamental Pattern and Consciousness* (2016), pp. 107–109:
-https://cosmosandhistory.org/index.php/journal/article/view/553
+This negative result remains valid and is retained as a regression test.
 
-## Exact test
+## Corrected geometric reconstruction
 
-The audit regenerates the same FCC/D3 coordinate model and the exact 40-cell base set. It then builds three contact graphs on the tetrahedra:
+A second exact coordinate derived from each tetrahedron's barycentre gives
+a bijection from all 64 tetrahedra to the grid {0,1,2,3}^3. Under this
+coordinate the two IVM clusters are the opposite corner simplexes:
 
-1. two tetrahedra are adjacent if they share a vertex;
-2. two tetrahedra are adjacent if they share an edge;
-3. two tetrahedra are adjacent if they share a triangular face.
+- IVM A: q0+q1+q2 <= 3 (20 tetrahedra);
+- IVM B: q0+q1+q2 >= 6 (20 tetrahedra);
+- middle band q0+q1+q2 in {4,5} (24 tetrahedra).
 
-For each of the two 20-cell determinant-sign classes, the exact component sizes are:
+The middle band is exactly the 24 axial-incidence-one tetrahedra. Each
+20-cell simplex has outer-to-inner shell counts 10+6+3+1. Both clusters
+are connected by shared vertices and shared edges, and exact central
+inversion p -> -p maps one cluster to the other.
 
-| Contact relation | Positive class | Negative class |
-|---|---:|---:|
-| Shared vertex | 16 + 1 + 1 + 1 + 1 | 16 + 1 + 1 + 1 + 1 |
-| Shared edge | 1 repeated 20 times | 1 repeated 20 times |
-| Shared triangular face | 1 repeated 20 times | 1 repeated 20 times |
+The full derivation and independent regression suite are in
+docs/research/64tg_ivm_tetrahedral_simplex_reconstruction.md and
+scripts/audit_64tg_ivm_tetrahedral_layers.py.
 
-The full 40-cell base set, in contrast, is connected under shared-vertex incidence.
+## Epistemic status
 
-## Result and interpretation
+- determinant-sign 20/20: EXACT_ARITHMETIC_COUNT_ONLY; REJECTED_AS_IVM_PARTITION
+- barycentre grid bijection: EXACT
+- two opposite 20-cell simplex clusters: EXACT_IN_THE_FCC_D3_MODEL
+- 10+6+3+1 shell structure: EXACT
+- central-inversion pairing: EXACT
+- historical identity with Gin/Haramein's original diagram: STRONG_STRUCTURAL_MATCH_NOT_INDEPENDENTLY_AUTHENTICATED
 
-The 20/20 signed-determinant split is an exact arithmetic count, but **it is not a geometric partition into two contact-connected IVMs** under any of these natural simplicial contact relations. In particular, it cannot be used as evidence for the source's 10+6+3+1 layering.
-
-This is a negative result about the *orientation partition*, not a proof that no two-20-cell IVM decomposition exists in the 64-TG. An alternative geometric partition and a source-faithful layer rule remain open. No historical identity with Gin's figure is claimed.
-
-## Reproduction
-
-```bash
-python scripts/audit_64tg_ivm_geometric_connectivity.py
-python -m unittest discover -s tests -p 'test_64tg_ivm_geometric_connectivity.py' -v
-```
-
-Epistemic labels:
-
-- 40-cell base set: `EXACT_FROM_INTEGER_AXIAL_INCIDENCE`
-- 20+20 determinant count: `EXACT_ARITHMETIC_COUNT_ONLY`
-- determinant classes as two IVMs: `REJECTED_AS_CONTACT_CONNECTED_IVMS`
-- alternative two-IVM partition: `OPEN`
-- 10+6+3+1 layering: `OPEN`
-- historical identity: `NOT_ESTABLISHED`
+The exact coordinate construction resolves the combinatorial IVM question
+inside the current FCC/D3 model. Historical source identity still requires
+independent registration against the original diagram or source coordinates.
