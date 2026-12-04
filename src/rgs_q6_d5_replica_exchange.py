@@ -29,7 +29,7 @@ def replica_exchange_ti(
 ):
     """Run independent replica ladders and estimate TI on their beta grid.
 
-    Each replica receives one HMC transition per sweep. Adjacent swaps alternate
+    Each replica receives two HMC transitions per sweep. Adjacent swaps alternate
     even/odd bonds. The beta ladder is uniform; swap acceptance is exact
     Metropolis-Hastings for exp(beta * observable).
     """
@@ -59,8 +59,8 @@ def replica_exchange_ti(
                     initial=states[r],
                 )
                 states[r] = update["chain"][-1]
-                accepted_local[r] += int(update["acceptance_rate"] > 0)
-                attempted_local[r] += 1
+                accepted_local[r] += int(round(update["acceptance_rate"] * 2))
+                attempted_local[r] += 2
             parity = sweep % 2
             for left in range(parity, replicas - 1, 2):
                 right = left + 1
