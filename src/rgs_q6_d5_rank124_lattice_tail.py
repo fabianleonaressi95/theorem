@@ -48,16 +48,30 @@ def build_q6_d5_rank124_reduced_edge_lattice() -> dict:
     if not gram_det.is_Integer or gram_det <= 0:
         raise ArithmeticError("edge-lattice Gram determinant is not a positive integer")
 
-    # R = 1/2 sum_i ||b_i|| is an exact covering-radius upper bound
-    # for the centred fundamental parallelotope.
-    radius_twice = 0
+    # Two exact upper bounds for the centred parallelotope radius:
+    # (i) triangle inequality: R <= 1/2 sum_i ||b_i||;
+    # (ii) spectral/Gershgorin: ||B^T t||^2 <= ||G||_infinity ||t||^2
+    # with |t_i|<=1/2, hence 2R <= ceil(sqrt(124*max_row_sum(|G|))).
+    # Take the smaller integer upper bound.
+    triangle_radius_twice = 0
     row_norm_squares = []
     for row in reduced.tolist():
         norm2 = sum(int(value) ** 2 for value in row)
         row_norm_squares.append(norm2)
         root_floor = math.isqrt(norm2)
         ceil_root = root_floor if root_floor * root_floor == norm2 else root_floor + 1
-        radius_twice += ceil_root
+        triangle_radius_twice += ceil_root
+    max_gram_abs_row_sum = max(
+        sum(abs(int(value)) for value in gram.row(i))
+        for i in range(124)
+    )
+    spectral_radius_square_bound = 124 * max_gram_abs_row_sum
+    spectral_root_floor = math.isqrt(spectral_radius_square_bound)
+    spectral_radius_twice = (
+        spectral_root_floor if spectral_root_floor * spectral_root_floor == spectral_radius_square_bound
+        else spectral_root_floor + 1
+    )
+    radius_twice = min(triangle_radius_twice, spectral_radius_twice)
 
     # floor(sqrt(det Gram)) is a positive exact lower bound on covolume.
     covolume_lower = math.isqrt(int(gram_det))
@@ -71,6 +85,9 @@ def build_q6_d5_rank124_reduced_edge_lattice() -> dict:
         "gram": gram,
         "gram_determinant": gram_det,
         "radius_twice": radius_twice,
+        "triangle_radius_twice": triangle_radius_twice,
+        "spectral_radius_twice": spectral_radius_twice,
+        "max_gram_abs_row_sum": max_gram_abs_row_sum,
         "covolume_lower": covolume_lower,
         "row_norm_squares": row_norm_squares,
         "checks": {
