@@ -301,3 +301,18 @@ Appendix G now contains:
 - **G.7 (T001):** the fixed-spatial-lattice temporal Wilson strong limit, explicitly not a spatial continuum limit.
 
 The Wilson-to-Bergman identification remains open: no map/refinement family, tightness, derived push-forward density or proof of the required cell-mass convergence has been supplied. The finite-coupling positive-support theorem also excludes a hard cutoff at finite \\(\\beta>0\\).
+
+
+## 17. Proof extraction progress — Lorentzian 4-complex, spin lift and topology obstruction
+
+Appendix H incorporates the newly discovered live theorem records that were absent from the generated register:
+
+- **H.1 (T161):** exact golden cut-and-project zonotope/Minkowski-sum identity; the 32/60/30 rhombic-triacontahedron count is conditional on the numerically checked general-position property. The IVM/FCC frame is kept as a distinct (O_h) sector.
+- **H.2 (T163):** explicit (6D\to4D) row-orthonormal projection with the declared internal-time choice, plus the exact 60/160 cell counts and threefold codimension-one incidence. The carrier is branched, not a 4-manifold.
+- **H.3 (T166, T170):** exact local vertex-link (H_3=\mathbb Z^5) obstruction and global (H_4=\mathbb Z^{11}) obstruction. No connected compact 4-manifold can preserve the raw 4-skeleton homotopy type.
+- **H.4 (T167–T168):** distinct 4D handlebody thickening of the square 2-skeleton, with deterministic square attaching words but noncanonical framings; it does not carry the 160/60 higher cells automatically.
+- **H.5 (T147–T148, T165):** finite Spin(6) Clifford/chirality identities, the (SL(2,\mathbb C)\to SO^+(1,3)) double cover, and the exact two-sheet right/left lock projector; physical gauge dynamics remain conditional.
+- **H.6 (T149, T016):** exact bare Q6 graph-Dirac spectrum with no low-energy cone, and the correct Nielsen–Ninomiya boundary for finite graphs.
+- **H.7 (T169):** explicit finite (SL(2,\mathbb C)) Cartan-link ansatz and gauge-covariant face curvature/torsion observables; Bianchi residuals are numerical checks, not a variational equation.
+
+A live coverage ledger has been added. Direct tree reconciliation found **311 Markdown files**, while the generated master register contains **284 unique paths**: 27 files are missing from the register. The older 239-path crosswalk and 280-node dependency-graph snapshots are not current inventories. This discrepancy is now explicit and blocks publication readiness until the register and 27-chapter map are reconciled.
