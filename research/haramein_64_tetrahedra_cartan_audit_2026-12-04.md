@@ -463,3 +463,62 @@ These are exact integer/rational facts. The script scripts/audit_q6_octahedral_s
 **Not established:** that Haramein's eight stellated tetrahedra are these octahedra, that the original construction uses this incidence, or that its 40+24 description is equivalent to this partition. The present construction is an explicit, internally consistent candidate geometry. To claim reproduction of Haramein, compare the source's actual coordinates, orientations, boundary identifications and symmetries against this model.
 
 It also does not yet produce one connected 64-tetrahedron 3-manifold: the eight stars are disjoint components. Connecting them by face-pairings would change the boundary and incidence data and must be specified explicitly, not inferred from the Q6 cross-block edges.
+
+
+## 14. Connected construction: glue the eight octahedral stars along a Q3 Hamiltonian path
+
+Section 13 constructed eight disjoint octahedral stars. Here we connect them by explicit triangular face-pairings, while retaining the exact 8×8 Q6 labelling and checking the local topology of the quotient.
+
+### 14.1 Prefix path and face selection
+
+Choose the Gray/Hamiltonian path in the prefix cube
+\[
+000\to001\to011\to010\to110\to111\to101\to100.
+\]
+Each consecutive pair differs in exactly one prefix bit, so these are seven of the twelve edges of the prefix \(Q_3\). For each star, use one octahedral facet for the incoming gluing and one for the outgoing gluing:
+- first star: outgoing facet \(t=000\);
+- each intermediate star: incoming facet \(t=000\), outgoing facet \(t=111\);
+- last star: incoming facet \(t=000\).
+
+The incoming and outgoing facets of every intermediate octahedron are opposite and therefore disjoint. The seven pairings form a tree (a path) of octahedral 3-balls.
+
+### 14.2 Explicit face maps and orientation
+
+The facet indexed by \(t\) has vertices \(v_i(t)=(-1)^{t_i}e_i\), \(i=1,2,3\). Pair corresponding vertices by an axis permutation. To reverse the induced boundary orientation:
+- for a \(000\leftrightarrow000\) pairing, swap axes 1 and 2;
+- for a \(111\leftrightarrow000\) pairing, use the identity axis map.
+
+This is the parity rule
+\[
+\operatorname{sgn}(\pi)=
+-(-1)^{|t_{\rm right}|-|t_{\rm left}|},
+\]
+equivalently the permutation parity is odd when the two facet sign parities agree and even when they differ. Every face map is an isometry of the equilateral triangular facet and reverses its induced boundary orientation. The quotient is therefore orientable.
+
+### 14.3 Exact combinatorial and local-manifold audit
+
+The quotient contains:
+- 64 tetrahedra, still bijectively labelled by \(b=(s\mid t)\in Q_6\);
+- 7 inter-star triangular face pairings, following a Hamiltonian path in the prefix \(Q_3\);
+- 103 interior shared faces (96 within the eight octahedral stars plus 7 inter-star gluings);
+- 50 boundary triangles;
+- no face with incidence greater than two;
+- f-vector \((V,E,F,T)=(35,123,153,64)\), Euler characteristic 1;
+- connected tetrahedron face-dual graph;
+- 35 vertex links: 27 disks and 8 spheres;
+- 123 edge links: all paths or cycles;
+- boundary surface: 50 triangles, 75 edges, 27 vertices, connected, every boundary edge incident to two boundary triangles, Euler characteristic 2.
+
+The construction starts with eight 3-balls and glues consecutive balls along one boundary triangle, with no cycle in the cell-gluing graph. Inductively, gluing a new 3-ball along a boundary 2-disk produces a 3-ball. The link audits independently verify the local manifold condition, and the boundary audit gives a connected triangulated 2-sphere.
+
+The executable audit is scripts/audit_q6_connected_octahedral_chain_64_tetrahedra.py; focused regression tests are tests/test_q6_connected_octahedral_chain_64_tetrahedra.py. The dedicated workflow .github/workflows/q6-connected-octahedral-chain.yml runs the exact construction and tests.
+
+### 14.4 What is connected—and what remains open
+
+This is now a **connected, orientable, face-to-face PL 3-ball** with 64 tetrahedra and an explicit Q6 labelling. It is stronger than the disjoint-star construction in Section 13.
+
+It is not a global straight-line embedding of all 64 tetrahedra in one Euclidean \(\mathbb R^3\): the construction is defined intrinsically by local octahedral coordinates and isometric face gluings. A globally non-overlapping Euclidean realization, and a comparison with Haramein's actual coordinates/orientations, remain separate tasks.
+
+Only seven of the twelve prefix-Q3 transitions are used as face gluings (a Hamiltonian path). The other five prefix transitions remain labelled inter-star channels, not additional face adjacencies. This is forced by the local face budget: each tetrahedron already has three internal face-neighbours and has only one outer face available. We do not identify all six Q6 generators with six tetrahedral face-neighbours, which is impossible for a tetrahedron.
+
+**Status:** exact combinatorial construction and local PL-manifold audit; global Euclidean embedding and equivalence to Haramein's specific geometry remain open.
