@@ -110,6 +110,8 @@ def build_q6_d5_rank124_reduced_edge_lattice() -> dict:
             "lll_transform_identity": transform * original == reduced,
             "reduced_basis_rank_124": reduced.rank() == 124,
             "gram_positive_determinant": gram_det > 0,
+            "coordinate_projection_minor_nonzero": pivot_minor_det != 0,
+            "coordinate_projection_minor_unimodular": pivot_minor_det in (sp.Integer(1), sp.Integer(-1)),
             "covolume_lower_positive": covolume_lower >= 1,
         },
     }
