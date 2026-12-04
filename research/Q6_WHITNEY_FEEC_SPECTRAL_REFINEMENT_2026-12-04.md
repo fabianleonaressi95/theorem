@@ -53,8 +53,8 @@ exactly over integer coefficients, together with Euler characteristic 112.
 
 The script computes the lowest eight generalized Hodge-0 eigenvalues at
 n=1,2,4,8 with sparse shift-invert eigensolvers. The first positive cluster
-has multiplicity six on all tested levels. The first positive cluster means
-are expected near:
+has multiplicity six at n=1 and five at n=2,4,8. Its mean values are
+expected near:
 
 | n | Vertices | Edges | Faces | Cluster multiplicity | First positive eigenvalue |
 |---:|---:|---:|---:|---:|---:|
