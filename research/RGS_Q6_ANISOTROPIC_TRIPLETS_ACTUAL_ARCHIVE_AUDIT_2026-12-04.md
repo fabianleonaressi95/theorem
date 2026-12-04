@@ -10,7 +10,8 @@ This audit uses the supplied `188D_FINAL_BUNDLE.zip` and
 digests and the numerical report are recorded in
 `reports/RGS_Q6_ANISOTROPIC_TRIPLETS_ACTUAL_ARCHIVE_AUDIT_2026-12-04.json`.
 
-The replay checks the archived (K_0,J_A,J_B,J,Q_{m tangent}), the archived
+The replay checks the archived (K_0,J_A,J_B,J,Q_{
+m tangent}), the archived
 Q6 edge ordering, and the repository's (n=1) intrinsic FEEC construction.
 It is a finite-dimensional check. Hashes identify the supplied bytes but do
 not independently certify their historical producer provenance.
