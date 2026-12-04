@@ -7,6 +7,7 @@ on:
       - "research/Q6_MAXWELL_4D_FEEC_REFINEMENT.md"
       - ".github/workflows/q6-maxwell-4d-feec-refinement.yml"
       - "projects/de_rham_benchmark/ddr/**"
+      - "projects/de_rham_benchmark/tests/**"
       - "projects/de_rham_benchmark/run_feec_study.py"
   pull_request:
     paths:
@@ -81,6 +82,8 @@ jobs:
       - name: Run 4D grading and bridge regression tests
         run: |
           PYTHONPATH=../.. python -m pytest -q tests/test_4d_form_degree_grading.py tests/test_q6_feec_bridge.py
+      - name: Run Q6 surface FEEC adapter and matrix-free Hodge tests
+        run: PYTHONPATH=../.. python -m pytest -q tests/test_q6_surface_feec_adapter.py
       - name: Upload finite-level 4D report
         uses: actions/upload-artifact@v4
         with:
