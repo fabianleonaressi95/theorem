@@ -91,6 +91,10 @@ def report():
         "all_tetrahedra_nondegenerate": all(d != 0 for d in dets),
         "absolute_six_volume_determinant_range": [min(map(abs, dets)),
                                                    max(map(abs, dets))],
+        "absolute_six_volume_determinant_spectrum": {
+            str(value): sum(abs(d) == value for d in dets)
+            for value in sorted(set(map(abs, dets)))
+        },
         "ordinary_shared_triangular_faces": data["face_pairs"],
         "pairs_sharing_an_edge": data["shared_edges"],
         "geometric_interior_overlap": "not tested",
@@ -109,7 +113,7 @@ def main():
     result = report()
     rendered = json.dumps(result, indent=2)
     if args.json:
-        args.json.write_text(rendered + "\\n", encoding="utf-8")
+        args.json.write_text(rendered + "\n", encoding="utf-8")
     print(rendered)
 
 
