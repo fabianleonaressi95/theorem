@@ -132,8 +132,8 @@ def full_hypercube_symmetry_audit(n=1, low_k=6):
         _, T1, _ = _actions(complex_, transform)
         D = np.asarray(X.T @ (M1e @ (T1 @ X)), dtype=float)
         R = T1 @ X - X @ D
-        numerator = np.sqrt(max(float(np.trace(R.T @ (M1e @ R)), 0.0))
-        denominator = max(np.sqrt(max(float(np.trace((T1 @ X).T @ (M1e @ (T1 @ X))), 0.0)), 1e-30)
+        numerator = np.sqrt(max(float(np.trace(R.T @ (M1e @ R))), 0.0))
+        denominator = max(np.sqrt(max(float(np.trace((T1 @ X).T @ (M1e @ (T1 @ X)))), 0.0)), 1e-30)
         leakage.append({
             "generator": name,
             "compressed_action_orthogonality_defect": float(np.linalg.norm(D.T @ D - np.eye(low_k))),
