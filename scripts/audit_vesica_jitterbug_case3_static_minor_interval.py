@@ -49,7 +49,7 @@ def _loop_and_derivative(theta, cb, sb, A, B, E1, E2):
     ddelta = (p*dq-q*dp)/(radius*radius)
     u = target/radius
     du = (dtarget*radius-target*dradius)/(radius*radius)
-    phi = delta-iv.acos(u)
+    phi = delta-iv.atan2(iv.sqrt(1-u*u), u)
     dphi = ddelta+du/iv.sqrt(1-u*u)
     e = _add(_scale(cb, B), _scale(sb, [
         iv.cos(phi)*E1[i]+iv.sin(phi)*E2[i] for i in range(3)
@@ -109,8 +109,6 @@ def interval_gauge_fixed_jacobian(dps=80):
     for _, ia, ib in METRIC_PAIRS:
         delta = _sub(points[ia], points[ib])
         row = [zero for _ in range(43)]
-        for k in range(3):
-            row[3*ia+k-3 if 3*ia+k >= 3 else 0] = row[3*ia+k-3 if 3*ia+k >= 3 else 0]
         # Map original coordinate columns 3..35 to reduced columns 0..32.
         for k in range(3):
             ca, cb_ = 3*ia+k, 3*ib+k
