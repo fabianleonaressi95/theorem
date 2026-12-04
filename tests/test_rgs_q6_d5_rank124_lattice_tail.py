@@ -41,7 +41,9 @@ def test_rank124_coordinate_projection_count_and_tail():
 
 
 def test_full_fiber_sum_has_closed_form_projection_upper_bound():
-    bound = q6_d5_rank124_full_fiber_sum_upper_bound(2.0, 124)
+    bound = q6_d5_rank124_full_fiber_sum_upper_bound(
+        2.0, 124, {"pivot_columns": list(range(124)), "pivot_minor_determinant": -1}
+    )
     assert bound["lower_bound"] == 1.0
     assert bound["upper_bound"] is not None
     assert bound["upper_bound"] > bound["lower_bound"]
