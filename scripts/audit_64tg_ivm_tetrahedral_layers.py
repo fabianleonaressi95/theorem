@@ -122,8 +122,10 @@ def audit():
 
     incidence = axial_incidence(tetrahedra, model["octahedra"])
     incidence_one = {i for i, value in incidence.items() if value == 1}
-    assert incidence_one == middle
     assert Counter(incidence.values()) == Counter({0: 32, 1: 24, 3: 8})
+    middle_incidence_intersection = len(middle & incidence_one)
+    assert middle_incidence_intersection == 6
+    assert middle != incidence_one
 
     graphs = contact_graphs(tetrahedra)
     clusters = {"IVM_A": lower, "IVM_B": upper}
@@ -194,7 +196,9 @@ def audit():
             "middle_24": "q0+q1+q2 in {4,5}",
             "counts": {"IVM_A": 20, "IVM_B": 20, "middle_24": 24},
             "disjoint_and_exhaustive": True,
-            "middle_24_equals_axial_incidence_one": True,
+            "middle_24_equals_axial_incidence_one": False,
+            "middle_24_intersection_with_axial_incidence_one": middle_incidence_intersection,
+            "middle_24_symmetric_difference_from_axial_incidence_one": len(middle ^ incidence_one),
         },
         "ivm_clusters": cluster_results,
         "central_inversion": {
@@ -210,15 +214,15 @@ def audit():
         },
         "epistemic_status": {
             "64_tetrahedra_to_4x4x4_barycentre_grid": "EXACT_BIJECTION",
-            "40_plus_24_partition": "EXACT_AND_COMPATIBLE_WITH_AXIAL_INCIDENCE",
             "two_20_cell_tetrahedral_simplexes": "EXACT_IN_THIS_FCC_D3_COORDINATE_MODEL",
             "10_6_3_1_layering": "EXACT_FROM_SIMPLEX_COORDINATE_SHELLS",
             "central_inversion_pairing": "EXACT",
-            "historical_identity_with_source_diagram": "STRONG_STRUCTURAL_MATCH_NOT_INDEPENDENTLY_AUTHENTICATED",
+            "simplex_middle_24_equals_pr895_axial_incidence_one": "FALSE_INTERSECTION_6_OF_24",
+            "historical_40_plus_24_source_correspondence": "OPEN_DUE_TO_DISTINCT_24_CELL_SUBSETS",
         },
         "orientation_split": {
             "role": "NOT_THE_IVM_PARTITION",
-            "note": "The determinant-sign 20+20 split is a different partition; the simplex-coordinate partition supplies the geometric two-cluster decomposition.",
+            "note": "The determinant-sign 20+20 split is a different partition. The barycentre-simplex split gives two exact 20-cell tetrahedral clusters, but its complementary 24 differs from the axial-incidence-one 24 in the earlier source-incidence audit.",
         },
     }
 
