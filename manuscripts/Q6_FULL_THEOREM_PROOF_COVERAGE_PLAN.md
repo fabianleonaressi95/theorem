@@ -340,3 +340,8 @@ The coverage is not limited to `fabianleonaressi95/theorem`. The companion `fabi
 The companion suite's exact status boundaries are preserved: S18 curved Mosco is open; S37 general-modulus gap is open; S39's A5 bridge is candidate/open; S48 operator domain is conditional; S50 physical maps remain open; S51 triplet degeneracy is conditional. Tests are evidence of implementation properties only.
 
 The primary generated register currently has 284 unique file paths against 311 live theorem files; 27 exact paths are listed in the primary ledger. The companion dependency graph, primary register and 27-chapter map must be regenerated/reconciled before final release. The full article dependency closure must be decided by mathematical inspection, not by filename, topic hub or graph arrow.
+
+
+## 20. Generated register integrity defect
+
+A line/schema audit found the generated primary register files themselves are concatenated snapshots, not clean single-generation outputs: the Markdown contains 564 rows / 284 unique paths; the CSV contains two headers (18-column legacy plus 19-column current) and 564 data rows / 284 unique paths. The current generator script writes a single 19-column output using overwrite mode, so both files should be regenerated from the current 311-card tree rather than manually edited. The release gate is strengthened to require one header, one row per file, 311 unique paths, and exact parity between CSV and Markdown path sets.
