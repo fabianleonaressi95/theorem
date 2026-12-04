@@ -55,7 +55,7 @@ def test_replica_exchange_ti_respects_exact_lower_bound_on_toy_torus():
         replicas=9, chains=4, samples=1600, burnin=400,
         step_size=0.12, leapfrog_steps=6, seed=1907,
     )
-    assert result["method"] == "parallel_tempered_periodic_hmc"
+    assert result["method"] == "parallel_tempered_periodic_hmc_with_exact_beta0_heatbath"
     assert result["chains"] == 4
     assert len(result["beta_grid"]) == 9
     assert len(result["swap_acceptance_rates_by_gap"]) == 8
