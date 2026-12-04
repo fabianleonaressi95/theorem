@@ -286,13 +286,18 @@ def hodge1_coexact_sector_audit(mesh: Q6WhitneyMesh, harmonic_dimension: int = 1
         records.append({"hodge2_eigenvalue": float(lam), "hodge2_relative_residual": h2_rel,
                         "hodge1_coexact_relative_residual": h1_rel,
                         "d0_adjoint_coclosed_relative_residual": coclosed_rel})
+    max_h2_residual = max(r["hodge2_relative_residual"] for r in records)
+    max_h1_residual = max(r["hodge1_coexact_relative_residual"] for r in records)
+    max_coclosed_residual = max(r["d0_adjoint_coclosed_relative_residual"] for r in records)
+    if max_h2_residual >= 1.0e-6 or max_h1_residual >= 1.0e-6 or max_coclosed_residual >= 1.0e-8:
+        raise AssertionError("coexact Hodge-1 lift residual threshold exceeded")
     return {"branch": "coexact_1_forms = im(M1^{-1} D1^T M2)",
             "hodge2_harmonic_dimension": int(harmonic_basis.shape[1]),
             "hodge2_harmonic_chain_residual": harmonic_chain_residual,
             "positive_modes_checked": len(records), "modes": records,
-            "max_hodge2_relative_residual": max(r["hodge2_relative_residual"] for r in records),
-            "max_hodge1_coexact_relative_residual": max(r["hodge1_coexact_relative_residual"] for r in records),
-            "max_d0_adjoint_coclosed_relative_residual": max(r["d0_adjoint_coclosed_relative_residual"] for r in records),
+            "max_hodge2_relative_residual": max_h2_residual,
+            "max_hodge1_coexact_relative_residual": max_h1_residual,
+            "max_d0_adjoint_coclosed_relative_residual": max_coclosed_residual,
             "full_hodge1_spectrum_computed": False}
 
 def build_report(levels=(1, 2, 4, 8), include_coexact: bool = True) -> dict:
