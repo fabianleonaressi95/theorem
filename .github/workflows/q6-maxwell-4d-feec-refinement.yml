@@ -1,0 +1,57 @@
+name: Q6 Maxwell 4D FEEC refinement baseline
+
+on:
+  push:
+    paths:
+      - "projects/de_rham_benchmark/configs/q6_maxwell_4d_feec.json"
+      - "research/Q6_MAXWELL_4D_FEEC_REFINEMENT.md"
+      - ".github/workflows/q6-maxwell-4d-feec-refinement.yml"
+      - "projects/de_rham_benchmark/ddr/**"
+      - "projects/de_rham_benchmark/run_feec_study.py"
+  pull_request:
+    paths:
+      - "projects/de_rham_benchmark/configs/q6_maxwell_4d_feec.json"
+      - "research/Q6_MAXWELL_4D_FEEC_REFINEMENT.md"
+      - ".github/workflows/q6-maxwell-4d-feec-refinement.yml"
+      - "projects/de_rham_benchmark/ddr/**"
+      - "projects/de_rham_benchmark/run_feec_study.py"
+  workflow_dispatch:
+
+jobs:
+  four-dimensional-feec:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/de_rham_benchmark
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt
+      - name: Run 4D affine and curved FEEC refinement
+        run: |
+          python run_feec_study.py configs/q6_maxwell_4d_feec.json --out /tmp/q6-maxwell-4d
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("/tmp/q6-maxwell-4d/feec_results.json").read_text())
+          assert len(data["cases"]) == 2
+          for case in data["cases"]:
+              assert case["dim"] == 4
+              assert [row["N"] for row in case["levels"]] == [1, 2, 3]
+              for row in case["levels"]:
+                  geom = row["geometry_checks"]
+                  assert geom["min_det_jac"] > 0
+                  assert geom["face_conformity_ok"]
+                  for forms in row["forms"].values():
+                      for form in forms:
+                          if "commutator" in form:
+                              assert form["commutator"]["rel_inf_residual"] < 1e-8
+          print("4D FEEC geometry and commuting-projection checks passed")
+          PY
+      - name: Upload finite-level 4D report
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-maxwell-4d-feec-refinement
+          path: /tmp/q6-maxwell-4d/feec_results.json
