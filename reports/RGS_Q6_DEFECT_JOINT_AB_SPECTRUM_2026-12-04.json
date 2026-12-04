@@ -1,0 +1,127 @@
+{
+  "title": "RGS-Q6 joint A/B codifferential-defect spectral invariants",
+  "date": "2026-12-04",
+  "status": "DERIVED_FROM_ARCHIVE_BACKED_FINITE_LEVEL_REPORT",
+  "source_report": "RGS_Q6_CODEGREE_DEFECT_ANISOTROPY_2026-12-04.json",
+  "levels": [
+    {
+      "n": 1,
+      "joint_eigenvalues_ascending": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "joint_trace": 0,
+      "joint_trace_square": 0,
+      "joint_determinant": 0,
+      "A_trace": 0,
+      "B_trace": 0,
+      "cross_block_frobenius": 0,
+      "normalized_cross_block": 0,
+      "sector_preserving_decoupling_possible": true,
+      "characteristic_polynomial_coefficients_descending": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 2,
+      "joint_eigenvalues_ascending": [
+        0.552564652,
+        0.666556113,
+        0.709823041,
+        0.942108097,
+        1.13951869,
+        1.430267522
+      ],
+      "joint_trace": 5.440838115,
+      "joint_trace_square": 5.485209201,
+      "joint_determinant": 0.40142958,
+      "A_trace": 2.552591742,
+      "B_trace": 2.886995888,
+      "cross_block_frobenius": 0.382983924,
+      "normalized_cross_block": 0.141080432,
+      "sector_preserving_decoupling_possible": false,
+      "characteristic_polynomial_coefficients_descending": [
+        1,
+        -5.440838115138538,
+        12.05875509689216,
+        -13.94326872269572,
+        8.877380532327521,
+        -2.9533079172626566,
+        0.4014295802301845
+      ]
+    },
+    {
+      "n": 3,
+      "joint_eigenvalues_ascending": [
+        1.539748462,
+        1.837013279,
+        1.934150549,
+        2.557192512,
+        2.88097017,
+        3.654230059
+      ],
+      "joint_trace": 14.403305021,
+      "joint_trace_square": 37.679001417,
+      "joint_determinant": 147.282252913,
+      "A_trace": 6.799446167,
+      "B_trace": 7.599985257,
+      "cross_block_frobenius": 0.937298022,
+      "normalized_cross_block": 0.130387079,
+      "sector_preserving_decoupling_possible": false,
+      "characteristic_polynomial_coefficients_descending": [
+        1,
+        -14.403305021110992,
+        84.88809705699148,
+        -262.1609068429548,
+        447.6737586919109,
+        -400.99891813003717,
+        147.28225291328803
+      ]
+    },
+    {
+      "n": 4,
+      "joint_eigenvalues_ascending": [
+        2.36062475,
+        2.808917273,
+        2.9590073,
+        3.895560482,
+        4.37716505,
+        5.54089975
+      ],
+      "joint_trace": 21.942174582,
+      "joint_trace_square": 87.254824866,
+      "joint_determinant": 1853.76682449,
+      "A_trace": 10.36503313,
+      "B_trace": 11.571164511,
+      "cross_block_frobenius": 1.408974982,
+      "normalized_cross_block": 0.128655809,
+      "sector_preserving_decoupling_possible": false,
+      "characteristic_polynomial_coefficients_descending": [
+        1,
+        -21.9421745815934,
+        197.1021002517725,
+        -928.203013096362,
+        2418.0405789710035,
+        -3305.662691122238,
+        1853.7668244902356
+      ]
+    }
+  ],
+  "conclusion": "For n=2,3,4 the A/B cross block is nonzero and cannot be removed by any O(3)xO(3) transformation preserving the sector split. A full O(6) diagonalization is possible but generally mixes A and B.",
+  "limits": [
+    "The source report stores the cross-block Frobenius norm but not its full 3x3 matrix.",
+    "No cross-block singular values, singular vectors, or joint eigenvector mixing weights are claimed.",
+    "Only the six archived triplet directions and four finite levels are covered.",
+    "No continuum convergence or physical interpretation is claimed."
+  ]
+}
