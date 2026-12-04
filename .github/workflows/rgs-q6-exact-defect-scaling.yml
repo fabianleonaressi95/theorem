@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - "scripts/audit_rgs_q6_exact_defect_scaling.py"
+      - "scripts/audit_rgs_q6_hodge_scaling.py"
+      - "tests/test_rgs_q6_hodge_scaling.py"
+      - "research/RGS_Q6_HODGE_SCALING_AUDIT_2026-12-04.md"
       - "tests/test_rgs_q6_exact_defect_scaling.py"
       - "research/RGS_Q6_EXACT_DEFECT_SCALING_2026-12-04.md"
       - ".github/workflows/rgs-q6-exact-defect-scaling.yml"
