@@ -79,3 +79,13 @@ The longer 18-temperature run (1,200 retained sweeps per ladder, 600 burn-in, th
 - minimum local-update acceptance: 95.9%.
 
 The 300-sweep and 1,200-sweep estimates differ by about 0.46 log units; the latter's between-ladder standard error is much smaller. This is encouraging but does not establish a certified error. A denser 28-temperature schedule is now being run to check beta-grid sensitivity. The minimum ESS of 58 remains a reason to keep the result provisional.
+
+
+The first 28-temperature refinement (1,200 retained sweeps, three ladders, independent seed) also passed the exact lower-bound guard:
+- scaled log-TI estimate: -141.342;
+- between-ladder standard error: 0.127;
+- minimum ESS: 174.2;
+- minimum adjacent-swap acceptance: 21.3%;
+- minimum local-update acceptance: 96.1%.
+
+Its estimate differs from the 18-temperature run (-140.905) by about 0.437, larger than the combined reported between-ladder standard errors. Therefore beta-grid/Monte-Carlo stability is **not yet demonstrated**. The 28-temperature run is being lengthened to separate quadrature sensitivity from residual sampling error; neither estimate is being promoted as the final Wilson weight.
