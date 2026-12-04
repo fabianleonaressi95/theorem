@@ -51,3 +51,20 @@ A two-edge one-dimensional toy model has \(T=(1,1)^T\), so its exact marginal is
 The tests compare HMC against this closed-form Bessel ratio, check the analytic gradient by finite differences, and exercise the TI diagnostic.
 
 **Not claimed:** a certified MCMC error, a rigorous mixing-time bound, a certified TI quadrature error, or a numerical evaluation of the complete rank-124 Wilson fibre sum. Replica exchange is implemented and toy-tested, but Q6 mixing, ladder spacing, swap efficiency, and beta-grid refinement remain empirical questions. A Q6 pilot should be accepted only after independent-chain agreement, adequate ESS, stable acceptance/energy errors, and grid/burn-in/step-size sensitivity have been demonstrated.
+
+
+## Q6-D5 empirical refinement record
+
+The first parallel-tempering pilot (7 temperatures, 3 ladders, 120 retained sweeps) failed the exact lower-bound guard: its scaled log-TI estimate was approximately -273.04, versus the exact lower bound -225.79. Its minimum ESS was 2.46 and minimum adjacent-swap acceptance was 4.5%. This run is rejected.
+
+A second run (13 uniformly spaced temperatures, 3 ladders, 300 retained sweeps, step size 0.12) passed the lower-bound guard, but still had minimum ESS 6.44 and a minimum swap rate of 2%. It is also insufficient.
+
+A targeted 18-temperature schedule concentrated around beta 0.45–0.75 improved the third pilot:
+- scaled log-TI estimate: -140.443;
+- exact lower bound: -225.793 (guard passes);
+- between-ladder standard error: 0.767;
+- minimum ESS: 14.92;
+- minimum adjacent-swap acceptance: 21.7%;
+- HMC local-update acceptance: 94.8% minimum.
+
+The targeted ladder removes the severe swap bottleneck, but the minimum ESS remains low and the estimate is not certified. A longer retained run is therefore being tested before any numerical value is promoted. The CI green status establishes execution and toy-test correctness only; it does not certify the Q6 integral.
