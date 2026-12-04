@@ -1,0 +1,25 @@
+name: Q6 Kun null-root audit
+
+on:
+  push:
+    branches:
+      - research/q6-kun-null-rooted-hexagram-index-2026-12-04
+  pull_request:
+    paths:
+      - scripts/audit_q6_kun_null_root.py
+      - tests/test_q6_kun_null_root.py
+      - research/q6_kun_null_rooted_hexagram_index_2026-12-04.md
+      - .github/workflows/q6-kun-null-root-audit.yml
+
+jobs:
+  exact-q6-root-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run exact Q6 root audit
+        run: python scripts/audit_q6_kun_null_root.py
+      - name: Run focused unit tests
+        run: python -m unittest discover -s tests -p 'test_q6_kun_null_root.py' -v
