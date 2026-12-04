@@ -9,8 +9,10 @@ on:
       - "scripts/audit_64tg_ivm_tetrahedral_layers.py"
       - "scripts/audit_64tg_40_plus_24_correspondence.py"
       - "scripts/audit_64tg_fcc_coordinates.py"
+      - "scripts/audit_64tg_t098_gradient_barycentre_bridge.py"
       - "tests/test_64tg_ivm_geometric_connectivity.py"
       - "tests/test_64tg_ivm_tetrahedral_layers.py"
+      - "tests/test_64tg_t098_gradient_barycentre_bridge.py"
       - "data/64tg_fcc_coordinates.json"
       - ".github/workflows/64tg-ivm-geometric-connectivity.yml"
   pull_request:
@@ -40,5 +42,9 @@ jobs:
         run: python -m unittest discover -s tests -p "test_64tg_ivm_geometric_connectivity.py" -v
       - name: Run targeted IVM layer regression tests
         run: python -m unittest discover -s tests -p "test_64tg_ivm_tetrahedral_layers.py" -v
+      - name: Run 64-TG T098 gradient-barycentre bridge audit
+        run: python scripts/audit_64tg_t098_gradient_barycentre_bridge.py
+      - name: Run T098 gradient-barycentre bridge regression tests
+        run: python -m unittest discover -s tests -p "test_64tg_t098_gradient_barycentre_bridge.py" -v
       - name: Re-run 40+24 source-incidence regression
         run: python -m unittest discover -s tests -p "test_64tg_40_plus_24_correspondence.py" -v
