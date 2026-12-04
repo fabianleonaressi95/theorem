@@ -208,7 +208,7 @@ def _hmc_transition(theta, beta, edge_map, chol, gram_inverse, rng,
 
 def replica_exchange_thermodynamic_integration(
     edge_map, beta_max, *, replicas=7, chains=4, samples=500, burnin=500,
-    step_size=0.04, leapfrog_steps=8, seed=20261204,
+    step_size=0.04, leapfrog_steps=8, seed=20261204, beta_ladder=None,
 ):
     """Parallel-tempered HMC on independent beta ladders, with TI and guard.
 
@@ -224,7 +224,16 @@ def replica_exchange_thermodynamic_integration(
             or chains < 2 or samples < 4 or burnin < 0 or step_size <= 0
             or leapfrog_steps < 1):
         raise ValueError("invalid replica-exchange HMC parameters")
-    betas = np.linspace(0.0, beta_max, int(replicas))
+    if beta_ladder is None:
+        betas = np.linspace(0.0, beta_max, int(replicas))
+    else:
+        betas = np.asarray(beta_ladder, dtype=float)
+        if (betas.ndim != 1 or betas.size < 2 or not np.isfinite(betas).all()
+                or abs(float(betas[0])) > 1e-12
+                or abs(float(betas[-1]) - beta_max) > 1e-12
+                or np.any(np.diff(betas) <= 0)):
+            raise ValueError("beta_ladder must increase strictly from 0 to beta_max")
+        replicas = int(betas.size)
     rngs = [[np.random.default_rng(seed + 104729 * c + 1009 * r)
              for r in range(replicas)] for c in range(chains)]
     positions = [[rng.uniform(-math.pi, math.pi, t.shape[1]) for rng in row]
