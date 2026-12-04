@@ -87,6 +87,11 @@ def _triplet(Y, M1, H_exact, H_coexact, K0, J):
     Hk0 = _sym(W @ (J.T @ K0 @ J) @ W)
     _, Vk = np.linalg.eigh(Hk0)
     _, Vf = np.linalg.eigh(H)
+    # Map whitened eigenvectors back to the fixed archived coefficient basis.
+    axes_coeff = W @ Vf
+    axes_coeff = axes_coeff / np.maximum(np.linalg.norm(axes_coeff, axis=0)[None, :], 1e-30)
+    eigenvalues = np.linalg.eigvalsh(H)
+    gaps = np.diff(eigenvalues)
     return {
         "metric_gram": G.tolist(),
         "exact": anisotropy_summary(Hex),
@@ -94,8 +99,86 @@ def _triplet(Y, M1, H_exact, H_coexact, K0, J):
         "total_hodge": anisotropy_summary(H),
         "K0_in_same_whitened_frame": anisotropy_summary(Hk0),
         "absolute_axis_overlap_K0_vs_FEEC": np.abs(Vk.T @ Vf).tolist(),
+        "principal_axes_in_archived_coefficient_basis_columns": axes_coeff.tolist(),
+        "minimum_adjacent_eigenvalue_gap": float(np.min(gaps)) if len(gaps) else 0.0,
+        "relative_minimum_eigenvalue_gap": float(np.min(gaps) /
+            max(float(np.linalg.norm(eigenvalues)), 1e-30)) if len(gaps) else 0.0,
         "raw_exact_form": Hex0.tolist(),
         "raw_coexact_form": Hco0.tolist(),
+    }
+
+
+
+def summarize_anisotropy_transport(rows, degeneracy_tolerance=1e-8):
+    """Compare anisotropy invariants and principal axes across FEEC levels."""
+    from scipy.optimize import linear_sum_assignment
+
+    output = {}
+    for sector in ("A_triplet", "B_triplet"):
+        levels = []
+        for row in rows:
+            triplet = row[sector]
+            total = triplet["total_hodge"]
+            eig = np.asarray(total["eigenvalues_ascending"], dtype=float)
+            axes = np.asarray(
+                triplet["principal_axes_in_archived_coefficient_basis_columns"],
+                dtype=float)
+            levels.append({
+                "n": int(row["n"]),
+                "eigenvalues": eig.tolist(),
+                "tr_D2": float(total["tr_D2"]),
+                "det_D": float(total["det_D"]),
+                "relative_anisotropy": float(total["relative_anisotropy"]),
+                "relative_minimum_eigenvalue_gap": float(
+                    triplet["relative_minimum_eigenvalue_gap"]),
+                "axes_identifiable_at_tolerance": bool(
+                    triplet["relative_minimum_eigenvalue_gap"] > degeneracy_tolerance),
+                "_axes": axes,
+            })
+        transitions = []
+        for left, right in zip(levels[:-1], levels[1:]):
+            overlap = np.abs(left["_axes"].T @ right["_axes"])
+            ii, jj = linear_sum_assignment(-overlap)
+            matched = overlap[ii, jj]
+            transitions.append({
+                "from_n": left["n"], "to_n": right["n"],
+                "axis_assignment": [[int(i), int(j)] for i, j in zip(ii, jj)],
+                "matched_absolute_axis_overlaps": matched.tolist(),
+                "matched_axis_angles_degrees": np.degrees(
+                    np.arccos(np.clip(matched, 0.0, 1.0))).tolist(),
+                "minimum_matched_overlap": float(np.min(matched)),
+                "mean_matched_overlap": float(np.mean(matched)),
+                "both_endpoint_axes_identifiable": bool(
+                    left["axes_identifiable_at_tolerance"] and
+                    right["axes_identifiable_at_tolerance"]),
+                "relative_change_tr_D2": float(
+                    (right["tr_D2"] - left["tr_D2"]) /
+                    max(abs(left["tr_D2"]), 1e-30)),
+                "relative_change_anisotropy": float(
+                    (right["relative_anisotropy"] - left["relative_anisotropy"]) /
+                    max(abs(left["relative_anisotropy"]), 1e-30)),
+            })
+        for level in levels:
+            level.pop("_axes")
+        output["A" if sector == "A_triplet" else "B"] = {
+            "levels": levels,
+            "adjacent_level_axis_transport": transitions,
+        }
+
+    output["coupling_transport"] = [{
+        "n": int(row["n"]),
+        "metric_overlap_frobenius": float(row["metric_A_B_overlap_frobenius"]),
+        "hodge_coupling_frobenius": float(row["A_B_energy_coupling_frobenius"]),
+        "relative_hodge_coupling": float(row["A_B_energy_coupling_relative"]),
+    } for row in rows]
+    return {
+        "method": ("Compare eigenvalues and rotational invariants across levels. "
+                   "Map whitened principal axes to the fixed archived coefficient "
+                   "basis and match by maximum absolute overlap. Near-degenerate "
+                   "axes are flagged, not interpreted."),
+        "degeneracy_tolerance": float(degeneracy_tolerance),
+        "sectors": output,
+        "convergence_claim": "NONE: finite-level comparison only",
     }
 
 
@@ -177,19 +260,9 @@ def audit_rgs_q6_anisotropic_triplets(rgs_bundle, a13_bundle, n_values=(1,2,3,4)
         "source_triplet_checks": source,
         "metric": "intrinsic Q1/Nedelec/constant-2-form assembled L2 metric",
         "normalization": "Each 3x3 form is whitened by its own FEEC M1 Gram",
+        "anisotropy_transport_summary": summarize_anisotropy_transport(rows),
         "rows": rows,
     }
-
-
-if __name__ == "__main__":
-    import argparse, json
-    p=argparse.ArgumentParser()
-    p.add_argument("--rgs-bundle",required=True)
-    p.add_argument("--a13-bundle",required=True)
-    p.add_argument("--n",type=int,nargs="+",default=[1,2,3,4])
-    a=p.parse_args()
-    print(json.dumps(audit_rgs_q6_anisotropic_triplets(
-        a.rgs_bundle,a.a13_bundle,tuple(a.n)),indent=2))
 
 
 def metric_principal_angles(X, Y, M):
@@ -294,3 +367,21 @@ def audit_triplet_symmetry_and_spectral_alignment(YA, YB, M1, n=1, spectral_k=24
             "No match is inferred from a truncated spectral window."
         ),
     }
+
+if __name__ == "__main__":
+    import argparse
+    import json
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--rgs-bundle", required=True)
+    parser.add_argument("--a13-bundle", required=True)
+    parser.add_argument("--n", type=int, nargs="+", default=[1, 2, 3, 4])
+    parser.add_argument("--output", help="optional path for the full JSON audit")
+    args = parser.parse_args()
+    result = audit_rgs_q6_anisotropic_triplets(
+        args.rgs_bundle, args.a13_bundle, tuple(args.n))
+    rendered = json.dumps(result, indent=2, allow_nan=False)
+    if args.output:
+        Path(args.output).write_text(rendered + chr(10), encoding="utf-8")
+    print(rendered)
