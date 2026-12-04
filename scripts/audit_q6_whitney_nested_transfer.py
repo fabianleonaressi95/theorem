@@ -318,6 +318,66 @@ def common_refinement_2_to_3_report() -> dict:
     return result
 
 
+
+def exact_flux_intertwining_certificate(n_fine: int) -> dict:
+    """Exact rational rank certificate for A = T B (or proof of failure).
+
+    The local Whitney mass M1 has entries in (1/6)Z and the nested edge
+    injection at level n has entries in (1/n^2)Z. Thus multiplying M1 by 6
+    and P1 by n^2 gives integer matrices without changing the row spaces.
+    The identity row(A) subset row(B) is equivalent to
+    rank_Q([B; A]) = rank_Q(B). SymPy's DomainMatrix computes these ranks
+    exactly over Q; no floating-point tolerance enters this certificate.
+    """
+    import sympy as sp
+    from sympy.polys.matrices import DomainMatrix
+    from sympy.polys.domains import QQ, ZZ
+
+    if n_fine not in (2, 3):
+        raise ValueError("exact certificate is currently specified for n_fine=2 or 3")
+    coarse, fine, _, P1, _ = build_nested_whitney_prolongations(1, n_fine)
+
+    def integer_scaled(matrix, factor):
+        out = (matrix * factor).tocsr()
+        rounded = np.rint(out.data)
+        if np.max(np.abs(out.data - rounded), initial=0.0) > 1e-12:
+            raise AssertionError("claimed rational scaling did not produce integers")
+        out.data = rounded.astype(np.int64)
+        out.eliminate_zeros()
+        return out
+
+    M1c6 = integer_scaled(coarse.mass1, 6)
+    M1f6 = integer_scaled(fine.mass1, 6)
+    P1n2 = integer_scaled(P1, n_fine * n_fine)
+    B_np = (coarse.d0.T.astype(np.int64) @ M1c6).toarray().astype(np.int64)
+    A_np = (fine.d0.T.astype(np.int64) @ M1f6 @ P1n2).toarray().astype(np.int64)
+    B_dm = DomainMatrix.from_list(B_np.tolist(), ZZ)
+    stacked_dm = DomainMatrix.from_list(
+        np.vstack((B_np, A_np)).tolist(), ZZ
+    )
+    rank_B = int(B_dm.convert_to(QQ).rank())
+    rank_stacked = int(stacked_dm.convert_to(QQ).rank())
+    if rank_B != 63:
+        raise AssertionError(f"expected exact coarse flux rank 63, got {rank_B}")
+    return {
+        "refinement": f"1->{n_fine}",
+        "integer_scaling": {
+            "coarse_mass_factor": 6,
+            "fine_mass_factor": 6,
+            "whitney_edge_injection_factor": n_fine * n_fine,
+        },
+        "coarse_flux_rank_Q": rank_B,
+        "stacked_flux_rank_Q": rank_stacked,
+        "exact_rank_excess": rank_stacked - rank_B,
+        "exact_rowspace_inclusion": rank_stacked == rank_B,
+        "certificate": "rank_Q([B; A]) = rank_Q(B) iff row(A) subset row(B)",
+        "interpretation": (
+            "Exact rational identity row(A) subset row(B); hence ker(delta_c) is annihilated."
+            if rank_stacked == rank_B else
+            "Exact rational rank obstruction to row(A) subset row(B); hence some co-closed coarse field is not annihilated."
+        ),
+    }
+
 def build_report() -> dict:
     return {
         "title": "Q6 Whitney flux-intertwining structure and n=2 to n=3 common-refinement transfer",
@@ -331,9 +391,13 @@ def build_report() -> dict:
             flux_intertwining_report(3),
         ],
         "non_nested_2_to_3": common_refinement_2_to_3_report(),
+        "exact_flux_certificates": [
+            exact_flux_intertwining_certificate(2),
+            exact_flux_intertwining_certificate(3),
+        ],
         "interpretation": {
             "criterion": "ker(delta_c) subset ker(delta_f I1) iff row(d0_f^T M1_f I1) is contained in row(d0_c^T M1_c).",
-            "structural_probe": "The local_star residual tests whether each face-interior fine-vertex flux row can be represented using only the four coarse divergence rows at its parent-face corners. A large n=2 residual falsifies this strictly cell-local explanation even though the global row-space relation holds; the mechanism must be more global or use a larger coarse star.",
+            "structural_probe": "Face-interior flux rows vanish at roundoff. Edge-interior rows are tested on expanding coarse Q6 graph stars: n=2 reaches roundoff by radius 3 (62 of 64 coarse vertices), while n=3 retains a 0.16394 residual. Exact rational rank certificates prove the n=1->2 row-space inclusion and the n=1->3 obstruction. The midpoint/global mechanism is still not derived symbolically.",
             "non_nested_warning": "Uniform n=2 and n=3 grids are not nested. The 2->3 result is for the stated common-refinement L2 projection, not a Whitney inclusion.",
         },
     }
