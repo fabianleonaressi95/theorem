@@ -306,12 +306,98 @@
     "At n=1 the defect vanishes on the triplet span; at n=2,3,4 the restricted map has rank six.",
     "Both A and B defect blocks are anisotropic. Relative anisotropy falls between n=2 and n=4 but remains nonzero.",
     "The absolute A/B cross-block norm increases with refinement, while its normalization by the geometric mean of sector traces decreases from 0.1411 to 0.1287.",
-    "Matched principal axes are stable from n=3 to n=4: all angles are below 0.45 degrees for A and 0.30 degrees for B."
+    "Matched principal axes are stable from n=3 to n=4: all angles are below 0.45 degrees for A and 0.30 degrees for B.",
+    "The defect principal axes are not identical to the archived K0 principal axes in the same sector-whitened FEEC frame; their angular offsets remain substantial (roughly 24–45 degrees for A and 34–53 degrees for B) but are stable between n=3 and n=4."
   ],
   "epistemic_limits": [
     "Rank is only on the six-dimensional archived triplet span.",
     "Only n=1,2,3,4 are studied; no asymptotic or continuum convergence follows.",
     "Axes are matched by maximum absolute overlap; their signs are immaterial.",
     "The FEEC metric is the intrinsic stratified square-cell metric encoded in the repository; no smooth-manifold or physical interpretation is asserted."
-  ]
+  ],
+  "source_K0_axis_alignment_in_same_sector_whitened_FEEC_frame": {
+    "A": [
+      {
+        "n": 2,
+        "matched_absolute_overlaps": [
+          0.8145,
+          0.8874,
+          0.7021
+        ],
+        "matched_angles_degrees": [
+          35.46,
+          27.45,
+          45.41
+        ]
+      },
+      {
+        "n": 3,
+        "matched_absolute_overlaps": [
+          0.8482,
+          0.9133,
+          0.7657
+        ],
+        "matched_angles_degrees": [
+          31.99,
+          24.04,
+          40.03
+        ]
+      },
+      {
+        "n": 4,
+        "matched_absolute_overlaps": [
+          0.8493,
+          0.9133,
+          0.7679
+        ],
+        "matched_angles_degrees": [
+          31.86,
+          24.04,
+          39.83
+        ]
+      }
+    ],
+    "B": [
+      {
+        "n": 2,
+        "matched_absolute_overlaps": [
+          0.8333,
+          0.6027,
+          0.7124
+        ],
+        "matched_angles_degrees": [
+          33.56,
+          52.94,
+          44.57
+        ]
+      },
+      {
+        "n": 3,
+        "matched_absolute_overlaps": [
+          0.8254,
+          0.626,
+          0.7677
+        ],
+        "matched_angles_degrees": [
+          34.37,
+          51.25,
+          39.86
+        ]
+      },
+      {
+        "n": 4,
+        "matched_absolute_overlaps": [
+          0.8262,
+          0.6296,
+          0.7706
+        ],
+        "matched_angles_degrees": [
+          34.29,
+          50.98,
+          39.6
+        ]
+      }
+    ],
+    "method": "Compare eigenvectors of each defect block with eigenvectors of J_s^T K0 J_s after whitening both with the same coarse FEEC sector Gram; match by maximum absolute overlap."
+  }
 }
