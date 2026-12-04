@@ -37,11 +37,19 @@ def test_cubical_whitney_prolongation_commutes_in_all_4d_degrees():
             assert np.max(np.abs(residual)) < 1e-14
 
 
-def test_prolongation_preserves_coarse_dof_integrals():
+def test_prolongation_restricts_to_each_coarse_face_with_unit_total():
     coarse = CubicalMesh(1, 4)
-    fine = CubicalMesh(2, 4)
+    N = 2
+    fine = CubicalMesh(N, 4)
     Ps = cubical_whitney_prolongation(coarse, fine)
-    # Each coarse oriented k-face DOF is the sum of its fine subface DOFs.
     for k in range(5):
-        sums = np.ones(fine.nk[k]) @ Ps[k]
-        assert np.allclose(sums, np.ones(coarse.nk[k]), atol=1e-14)
+        for cid, cface in enumerate(coarse.faces[k]):
+            fixed_bits = dict(cface.fixed)
+            selected = []
+            for fid, fface in enumerate(fine.faces[k]):
+                if tuple(fface.vary) != tuple(cface.vary):
+                    continue
+                if all(dict(fface.fixed)[a] == bit * N
+                       for a, bit in fixed_bits.items()):
+                    selected.append(fid)
+            assert np.isclose(Ps[k][selected, cid].sum(), 1.0, atol=1e-14)
