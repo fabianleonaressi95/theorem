@@ -130,4 +130,26 @@ relations are specified. The rotating/charged case \((a,q)\ne(0,0)\),
 Maxwell equations, Bianchi/Noether compatibility, dimensional assignments,
 and horizon/axis regularity are not tested here.
 
+## Static-horizon coordinate check
+
+The same CI script changes to ingoing Eddington–Finkelstein time
+\\(v=t+r_*\\), with \\(dr_*/dr=f^{-1}\\). The metric becomes
+\\[
+ds^2=-f,dv^2+2,dv,dr
++Cr^4\\cos^2\\theta,dr^2
++r^2d\\theta^2+r^2\\sin^2\\theta d\\phi^2.
+\\]
+Its determinant is
+\\[
+\\det g_{EF}
+=-\\left(1+fCr^4\\cos^2\\theta\\right)r^4\\sin^2\\theta,
+\\]
+so at \\(r=2m\\) it is
+\\(-16m^4\\sin^2\\theta\\), finite and nonzero for
+\\(0<\\theta<\\pi\\). CI run
+[47385143985](https://github.com/fabianleonaressi95/theorem/actions/runs/47385143985)
+passes this check. This establishes regularity of this coordinate chart at
+the static horizon away from the polar coordinate axis; it does not establish
+global regularity, geodesic completeness, or traversability.
+
 No claim of a full Haramein–Rauscher solution or refutation is made.
