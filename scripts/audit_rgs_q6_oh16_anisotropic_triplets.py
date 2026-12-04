@@ -83,10 +83,10 @@ def _cube_affine_map(complex_, p):
             raise ValueError("induced map is not an affine cube isometry")
     source_to_target = tuple(target_axes)
 
-    def transform(v):
+    def transform(v, n=complex_.n):
         w = [0] * 6
         for source_axis, target_axis in enumerate(source_to_target):
-            w[target_axis] = v[source_axis] if flip[target_axis] == 0 else complex_.n - v[source_axis]
+            w[target_axis] = v[source_axis] if flip[target_axis] == 0 else n - v[source_axis]
         return tuple(w)
 
     if any(transform(v) != vertices[int(p[i])] for i, v in enumerate(vertices)):
@@ -146,8 +146,8 @@ def audit_oh16_triplets(rgs_bundle, a13_bundle, n_values=(1, 2, 3, 4)):
         for item in selected:
             transform = item["transform"]
             # The affine cube map recovered at n=1 extends to the n-grid.
-            def fine_transform(v, transform=transform):
-                return transform(v)
+            def fine_transform(v, transform=transform, n=int(n)):
+                return transform(v, n=n)
             T1 = _edge_action(fine, fine_transform)
             whole = metric_action_restriction(Y, T1, M1)
             part_a = metric_action_restriction(YA, T1, M1)
