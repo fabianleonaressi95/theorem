@@ -66,3 +66,30 @@ def test_common_refinement_transfer_2_to_3_does_not_assume_nesting(report):
     # A nonzero row-space defect is exactly a co-closed counterexample
     # for the common-refinement L2 transfer.
     assert item["relative_frobenius_residual"] > 1e-6
+
+
+def test_exact_rational_flux_intertwining_certificate(report):
+    certs = {item["refinement"]: item for item in report["exact_flux_certificates"]}
+    assert certs["1->2"]["coarse_flux_rank_Q"] == 63
+    assert certs["1->2"]["stacked_flux_rank_Q"] == 63
+    assert certs["1->2"]["exact_rank_excess"] == 0
+    assert certs["1->2"]["exact_rowspace_inclusion"] is True
+    assert certs["1->3"]["coarse_flux_rank_Q"] == 63
+    assert certs["1->3"]["stacked_flux_rank_Q"] > 63
+    assert certs["1->3"]["exact_rank_excess"] > 0
+    assert certs["1->3"]["exact_rowspace_inclusion"] is False
+
+
+def test_exact_representative_edge_star_certificate_by_q6_symmetry(report):
+    certs = {item["refinement"]: item
+             for item in report["exact_representative_edge_star_certificates"]}
+    n2 = certs["1->2"]
+    n3 = certs["1->3"]
+    assert n2["graph_radius"] == 3
+    assert n2["coarse_vertex_support_size"] == 62
+    assert n2["exact_local_edge_row_inclusion"] is True
+    assert n2["rank_excess"] == 0
+    assert n3["graph_radius"] == 3
+    assert n3["coarse_vertex_support_size"] == 62
+    assert n3["exact_local_edge_row_inclusion"] is False
+    assert n3["rank_excess"] > 0
