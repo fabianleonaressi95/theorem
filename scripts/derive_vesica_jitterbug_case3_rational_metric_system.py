@@ -141,6 +141,8 @@ def build_polynomial_system():
     s_c_den = (1 + s_c**2) * (9 + s_c**2)
     s_d_den = (1 + s_d**2) * (9 + s_d**2)
     common_denominator = sp.expand(s_c_den * s_d_den)
+    rational_scalar_clearance = 72
+    clearing_factor = rational_scalar_clearance * common_denominator**2
     y = tuple(sp.symbols("h0:8")) + tuple(sp.symbols("ell0:12"))
 
     equations = []
@@ -161,7 +163,7 @@ def build_polynomial_system():
                     if any(delta[axis, j] != 0 for axis in range(3))
                 ]
                 max_active_variables = max(max_active_variables, len(active))
-                expression = -common_denominator**2
+                expression = -clearing_factor
                 encoded_terms = []
 
                 for position, i in enumerate(active):
@@ -169,7 +171,7 @@ def build_polynomial_system():
                         coefficient = sp.cancel(sp.together(
                             sum(delta[axis, i] * delta[axis, j]
                                 for axis in range(3))
-                            * common_denominator**2
+                            * clearing_factor
                         ))
                         if i != j:
                             coefficient *= 2
@@ -193,7 +195,7 @@ def build_polynomial_system():
                         })
 
                 constant_poly, degree, count = _encode_parameter_polynomial(
-                    sp, -common_denominator**2, s_c, s_d, sqrt2
+                    sp, -clearing_factor, s_c, s_d, sqrt2
                 )
                 total_parameter_terms += count
                 max_parameter_degree = max(max_parameter_degree, degree)
@@ -217,9 +219,11 @@ def build_polynomial_system():
             *[f"h_{PANEL_LABELS[p]}" for p in panel_list],
             *[f"ell_edge_{i}" for i in range(len(edges))],
         ],
-        "common_positive_denominator": sp.sstr(common_denominator),
+        "parameter_denominator": sp.sstr(common_denominator),
+        "rational_scalar_clearance": rational_scalar_clearance,
+        "polynomial_clearing_factor": sp.sstr(clearing_factor),
         "cleared_equation": (
-            "sum_{i<=j} P_kij(s_C,s_D) y_i y_j - L(s_C,s_D)^2 = 0"
+            "sum_{i<=j} P_kij(s_C,s_D) y_i y_j - 72 L(s_C,s_D)^2 = 0"
         ),
         "exact_incidence_certificate": {
             "A_shape": [24, 44],
