@@ -515,3 +515,29 @@ The regression assembles the local masses, checks positive definiteness, verifie
 - **OPEN:** anisotropic/non-unit cell geometry; higher-order cubical or simplicial FEEC spaces; mass assembly on the refined Q6 grid; refinement-uniform spectral estimates; convergence of discrete resolvents/eigenspaces; a closed continuum domain at the book spine and its vertices.
 
 The result is a genuine geometric FEEC mass benchmark on five unit squares, but not a continuum Maxwell convergence theorem and not yet a full-Q6 refinement result.
+
+
+### Exact rational characteristic-polynomial certificate
+
+The geometric spectra and penalty slopes are not merely rounded eigenvalue observations. With the local mass entries represented as exact rationals, the degree-wise generalized characteristic polynomials factor as
+\[
+\det(K_0-\lambda M_{0,\mathrm q})=
+\frac{25}{2821109907456}\lambda(\lambda-24)
+(\lambda-15)^4(\lambda-12)^2(\lambda-3)^4,
+\]
+\[
+\det(K_1-\lambda M_{1,\mathrm q})=
+\frac{5}{241864704}(\lambda-24)^2
+(\lambda-15)^8(\lambda-12)^2(\lambda-3)^4,
+\]
+\[
+\det(K_2-\lambda M_{2,\mathrm q})=
+-(\lambda-24)(\lambda-15)^4.
+\]
+The exact characteristic polynomial of the geometric constraint Gram matrix is
+\[
+\det(\lambda I-\mathcal C M_{\mathrm{dec}}^{-1}\mathcal C^T)
+=(\lambda-120)(\lambda-40)(\lambda-24)^3
+(\lambda-20)(\lambda-8)^3(\lambda-4)^3.
+\]
+The test suite checks these factorizations over rational arithmetic using SymPy. Accordingly, the displayed degree-wise eigenvalue multisets and all twelve penalty slopes have **EXACT_CERTIFICATE** status for the declared unit-square cubical Whitney convention; the floating-point penalty runs remain an independent numerical regression.
