@@ -196,3 +196,16 @@ For every refinement level and every tested generator, record:
 
 No isotropy, Schur-scalar conclusion, physical interpretation, or continuum
 claim is implied by this framework.
+
+
+## 7. Cross-refinement anisotropy and principal-axis transport
+
+The archive replay emits a separate transport summary for the requested refinement levels. For each sector and level it records total-Hodge generalized eigenvalues, tr(D_s^2), det(D_s), relative anisotropy, and the minimum relative eigenvalue gap.
+
+Eigenvectors of the whitened form live in a level-dependent orthonormal frame. They are mapped back to the fixed archived coefficient coordinates using c = W_s u, where u is a whitened eigenvector and W_s = G_ss^(-1/2). Adjacent levels are compared by maximizing the absolute axis-overlap assignment (Hungarian matching); eigenvector signs are immaterial. The report records matched overlaps and angles, as well as relative changes in tr(D_s^2) and relative anisotropy.
+
+If the minimum relative eigenvalue gap is below tolerance, individual principal axes are flagged as unidentifiable: a nearly degenerate eigenspace can rotate internally without changing the tensor. In that case scalar invariants and eigenvalue clusters remain meaningful, but an individual-axis interpretation is withheld.
+
+A/B metric overlap and Hodge energy-coupling norms are reported at each level alongside sector diagnostics. This separates persistence of anisotropy within each triplet, transport of principal directions in the archived coefficient basis, and coupling between the two triplets.
+
+This is a finite-level diagnostic, not a continuum theorem. It does not establish convergence, a physical preferred frame, or an invariant representation. Reproduce the full numerical output with: `python -m scripts.audit_rgs_q6_anisotropic_triplets --rgs-bundle 188D_FINAL_BUNDLE.zip --a13-bundle A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip --n 1 2 3 4 --output reports/RGS_Q6_ANISOTROPY_AXIS_TRANSPORT_2026-12-04.json`.
