@@ -290,7 +290,8 @@ def replica_exchange_thermodynamic_integration(
                 "beta": float(betas[j]),
                 "observable_mean": float(beta_means[j]),
                 "minimum_chain_ess": float(beta_ess[j]),
-                "local_update_acceptance_rates": [float(x) for x in hmc_rates[:, j]],\n                "beta_zero_heatbath_refresh_rate": 1.0 if j == 0 else None,
+                "local_update_acceptance_rates": [float(x) for x in hmc_rates[:, j]],
+                "beta_zero_heatbath_refresh_rate": 1.0 if j == 0 else None,
             }
             for j in range(replicas)
         ],
