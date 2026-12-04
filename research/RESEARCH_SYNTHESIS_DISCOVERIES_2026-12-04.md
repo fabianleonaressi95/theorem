@@ -33,7 +33,7 @@ D_1\in\mathbb Z^{240\times192},\qquad D_1D_0=0.
 \]
 For \(K=D_1^TD_1\), the audit establishes symmetry, positive semidefiniteness, \(KD_0^T=0\) in the corresponding convention, and the exact coexact spectrum \(\{4,6,8,10,12\}\). The reported decomposition is 63 exact / 129 coexact / 0 harmonic for this particular 1-cochain Laplacian. The normalization \(S_K=S/12\) is exact in that audit.
 
-Reference: [PR #779](https://github.com/fabianleonaressi95/theorem/pull/779) (merged; inspect its files and artifacts for the exact convention and certificate).
+**Source-link audit still needed:** the exact script/test path for this separate cubical-kernel computation has not yet been cross-linked here. Do not cite PR #779 for this result: #779 is the separate Wyler-bridge ledger below.
 
 **Boundary:** this 192-edge cubical complex is not the 256-edge M3 orbit-edge complex below. The zero harmonic count here does not contradict \(\beta_1=3\) for the other complex.
 
