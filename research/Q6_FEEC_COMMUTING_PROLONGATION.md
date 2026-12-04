@@ -245,3 +245,34 @@ python scripts/audit_q6_feec_full_symmetry.py
 **Epistemic status:** full-complex B6 symmetry is a finite-dimensional
 structural question under audit; representation-theoretic conclusions for
 the six-mode compression remain OPEN until subspace invariance is established.
+## Symmetry audit of the exact-energy excess
+
+The audit in `scripts/audit_q6_feec_excess_symmetry.py` now checks the
+hypotheses needed before interpreting the compressed coordinate actions as a
+group representation. It measures the full six-space leakage, leakage of
+each coarse triplet, the assembled (M_1)-metric invariance, compressed
+orthogonality, and equivariance of the excess Gramian. The commutant dimension
+is reported as a representation commutant only if the metric, invariance, and
+orthogonality checks all pass.
+
+CI run 47374771503 passed on head
+`33a0da81bcb00ad1e55c50afbff8a63025a4f728`. For (n=2,3,4), the maximum
+generator equivariance defects of the excess are respectively
+(0.576907), (0.576787), and (0.576999). The relative coupling between
+the two compressed triplet blocks is at roundoff level
+((1.06\times10^{-14}), (9.89\times10^{-15}), and
+(1.06\times10^{-14})). However, the full six-dimensional coarse space
+has substantial leakage under the generators (for example, up to
+(0.78) for the (n=2) list), and the compressed actions are not orthogonal.
+Thus the compressed commutant is only an algebraic diagnostic: **Schur's
+lemma does not explain the scalar-looking blocks**. The first triplet carries
+a much larger excess than the second; the latter is numerically zero at
+(n=2), then nonzero at (n=3,4).
+
+Reproduce with:
+
+    python -m pytest -q tests/test_q6_feec_excess_symmetry.py
+    python scripts/audit_q6_feec_excess_symmetry.py
+
+This is a finite-dimensional diagnostic. It does not establish a continuum
+symmetry, a stable representation under refinement, or spectral convergence.
