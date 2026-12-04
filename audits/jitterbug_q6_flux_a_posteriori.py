@@ -56,7 +56,7 @@ def flux_curvature_indicator(times_s, flux_linkage_Wb_turn):
         if n_intervals > 2:
             curvature[1:-1] = np.maximum(estimates[:-1], estimates[1:])
 
-    eta_flux = (h[:, None]**2/8.0)*curvature
+    # Suppress only roundoff-level secant jumps (e.g. an exactly linear flux\n    # represented in binary floating point). The scale is per panel.\n    slope_scale = np.max(np.abs(secant), axis=0)\n    curvature_floor = (64.0*np.finfo(float).eps*slope_scale\n                       / max(float(np.min(h)), np.finfo(float).tiny))\n    curvature = np.where(curvature <= curvature_floor[None, :], 0.0, curvature)\n    eta_flux = (h[:, None]**2/8.0)*curvature
     eta_emf = eta_flux/h[:, None]
     local_scale = np.maximum(
         np.max(np.abs(flux), axis=0),
