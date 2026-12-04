@@ -10,6 +10,7 @@ on:
   push:
     branches:
       - research/q6-d5-replica-exchange-audit-2026-12-04
+      - research/q6-d5-replica-overlap-ladder-2026-12-04
     paths:
       - 'src/rgs_q6_d5_replica_exchange.py'
       - 'tests/test_q6_d5_replica_exchange.py'
