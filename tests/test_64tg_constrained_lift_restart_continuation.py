@@ -24,6 +24,15 @@ class ConstrainedLiftFallbackContinuationTests(unittest.TestCase):
         for frame in self.report["frames"]:
             self.assertGreaterEqual(frame["attempt_count"], 1)
 
+    def test_coarse_step_reports_collapse_overshoot(self):
+        path = self.report["path"]
+        self.assertFalse(path["representative_radius_monotone_nonincreasing"])
+        self.assertIsNotNone(path["first_sample_below_octahedral_radius"])
+        self.assertLess(
+            path["representative_radius_minimum"],
+            path["octahedral_endpoint_radius"],
+        )
+
     def test_no_global_claim_is_made(self):
         self.assertEqual(
             self.report["epistemic_status"]["global_nonexistence"],
