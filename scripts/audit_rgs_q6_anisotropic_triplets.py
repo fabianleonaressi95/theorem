@@ -6,9 +6,9 @@ but historical provenance of their producers is not certified.
 from __future__ import annotations
 import hashlib, io, zipfile
 import numpy as np
+from scipy.sparse.linalg import splu
 from scripts.audit_q6_feec_commuting_prolongation import build_commuting_prolongations
 from scripts.audit_q6_feec_mass_isometry import assemble_l2_masses
-from scripts.audit_q6_feec_pullback_hodge_energy import _hodge_parts
 from scripts.audit_q6_singular_feec_refinement import build_q6_two_skeleton_refinement
 
 
@@ -74,10 +74,10 @@ def _edge_order_matches(complex_, archived_edges):
     return np.array_equal(np.asarray(rows, dtype=int), archived_edges)
 
 
-def _triplet(Y, M1, Aex, Aco, K0, J):
+def _triplet(Y, M1, H_exact, H_coexact, K0, J):
     G = _sym(Y.T @ (M1 @ Y))
     W = _invsqrt_spd(G)
-    Hex0, Hco0 = _sym(Y.T @ (Aex @ Y)), _sym(Y.T @ (Aco @ Y))
+    Hex0, Hco0 = _sym(H_exact), _sym(H_coexact)
     Hex, Hco = _sym(W @ Hex0 @ W), _sym(W @ Hco0 @ W)
     H = _sym(Hex + Hco)
     Hk0 = _sym(W @ (J.T @ K0 @ J) @ W)
@@ -128,28 +128,37 @@ def audit_rgs_q6_anisotropic_triplets(rgs_bundle, a13_bundle, n_values=(1,2,3,4)
     }
     rows = []
     for n in n_values:
-        c, f, _, P1, _ = build_commuting_prolongations(int(n))
+        c, fine, _, P1, _ = build_commuting_prolongations(int(n))
         if c.cell_counts != coarse.cell_counts:
             raise RuntimeError("coarse FEEC complex mismatch")
         I1 = P1.astype(float)/(int(n)**2)
-        M0, M1, M2 = assemble_l2_masses(f)
-        _, Aex, Aco = _hodge_parts(f, (M0,M1,M2))
-        YA_f, YB_f = I1@YA, I1@YB
-        ba = _triplet(YA_f,M1,Aex,Aco,K0,JA)
-        bb = _triplet(YB_f,M1,Aex,Aco,K0,JB)
-        Y6 = np.column_stack((YA_f,YB_f))
-        G6 = _sym(Y6.T@(M1@Y6))
-        W6 = _invsqrt_spd(G6)
-        H6 = _sym(Y6.T@((Aex+Aco)@Y6))
-        H6w = _sym(W6@H6@W6)
-        coupling = H6w[:3,3:]
+        M0, M1, M2 = assemble_l2_masses(fine)
+        d0, d1 = fine.d0.astype(float), fine.d1.astype(float)
+        Y6 = I1 @ np.column_stack((YA,YB))
+        # Reduced exact/coexact quadratic forms; solve only six right-hand sides.
+        rhs = np.asarray(d0.T @ (M1 @ Y6))
+        deltaY = splu(M0.tocsc()).solve(rhs)
+        Hex6 = _sym(rhs.T @ deltaY)
+        curlY = d1 @ Y6
+        Hco6 = _sym(curlY.T @ (M2 @ curlY))
+        G6 = _sym(Y6.T @ (M1 @ Y6))
+        GA, GB, GAB = G6[:3,:3], G6[3:,3:], G6[:3,3:]
+        WA, WB = _invsqrt_spd(GA), _invsqrt_spd(GB)
+        HA, HB = Hex6[:3,:3]+Hco6[:3,:3], Hex6[3:,3:]+Hco6[3:,3:]
+        Hcross = Hex6[:3,3:]+Hco6[:3,3:]
+        metric_cross = WA @ GAB @ WB
+        energy_cross = WA @ Hcross @ WB
         rows.append({
-            "n": int(n), "A_triplet": ba, "B_triplet": bb,
-            "combined_M1_gram": G6.tolist(),
-            "combined_whitened_Hodge_matrix": H6w.tolist(),
-            "A_B_coupling_frobenius": float(np.linalg.norm(coupling,"fro")),
-            "A_B_coupling_relative": float(np.linalg.norm(coupling,"fro")/
-                                              max(np.linalg.norm(H6w,"fro"),1e-30)),
+            "n": int(n),
+            "A_triplet": _triplet(Y6[:,:3],M1,Hex6[:3,:3],Hco6[:3,:3],K0,JA),
+            "B_triplet": _triplet(Y6[:,3:],M1,Hex6[3:,3:],Hco6[3:,3:],K0,JB),
+            "metric_cross_block_whitened": metric_cross.tolist(),
+            "metric_A_B_overlap_frobenius": float(np.linalg.norm(metric_cross,"fro")),
+            "energy_cross_block_whitened": energy_cross.tolist(),
+            "A_B_energy_coupling_frobenius": float(np.linalg.norm(energy_cross,"fro")),
+            "A_B_energy_coupling_relative": float(np.linalg.norm(energy_cross,"fro") /
+                max(np.sqrt(np.linalg.norm(WA@HA@WA,"fro")**2+
+                             np.linalg.norm(WB@HB@WB,"fro")**2),1e-30)),
         })
     return {
         "status": "FINITE_LEVEL_ANISOTROPIC_RGS_TO_Q6_FEEC_TRANSPORT",
