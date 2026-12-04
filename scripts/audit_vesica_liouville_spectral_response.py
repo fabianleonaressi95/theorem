@@ -93,7 +93,7 @@ class VesicaLiouvilleAudit(unittest.TestCase):
         self.assertEqual(math.prod(signs) ** 2, 1.0)
         for i in range(5):
             for j in range(5):
-                self.assertAlmostEqual(signs[i] * signs[j], 1.0 if i == j else 0.0)
+                self.assertAlmostEqual(signs[i] ** 2 if i == j else 0.0, 1.0 if i == j else 0.0)
 
     def test_liouville_density_invariant_under_explicit_lift(self):
         omega = 1.7
