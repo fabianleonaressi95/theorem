@@ -132,3 +132,52 @@ The next targeted computation is the induced action of the geometry-compatible
 leakage and AB/BA block diagnostics. Then repeat at (n=2,3,4) and test
 whether the conclusions persist under FEEC prolongation. No continuum
 convergence claim is made.
+
+
+## 6. T113-D induced O_h subgroup: archive-backed n=1..4 action test
+
+The 48 signed 3D coordinate permutations were reconstructed from the
+hash-checked 64-site RGS seed. Their induced permutations on the 64 Q6
+vertices were tested against the canonical adjacency matrix. Exactly 16
+satisfy the exact identity
+\[
+P A_{Q_6}P^T=A_{Q_6}.
+\]
+The selected set contains the identity and is closed under composition.
+The other 32 transformations are excluded; they are not treated as Q6
+symmetries. The 16 maps are lifted as signed coordinate permutations of the
+refined six-cube, not replaced by a Reynolds average.
+
+For each of n=1,2,3,4, the lifted edge actions preserve the assembled FEEC
+M1 matrix exactly (relative sparse defect 0). The induced triplet tests give:
+
+| n | A leakage range | B leakage range | joint A+B leakage range |
+|---:|---:|---:|---:|
+| 1 | 0 to 0.995832 | 0 to 0.996270 | 0 to 0.986558 |
+| 2 | 0 to 0.995832 | 0 to 0.996270 | 0 to 0.986558 |
+| 3 | 0 to 0.995832 | 0 to 0.996270 | 0 to 0.986558 |
+| 4 | 0 to 0.995832 | 0 to 0.996270 | 0 to 0.986558 |
+
+**Only the identity among the 16 induced transformations preserves A, B,
+or their joint six-dimensional span.** The other 15 maps have substantial
+leakage in all three tests. Their compressed AB and BA blocks are nonzero;
+the maximum Frobenius norms are 0.310968 and 0.311626, respectively.
+
+The same leakage extrema at all four refinements are consistent with the
+exact signed-cube lift commuting with the integrated Nedelec prolongation.
+This is a finite-refinement invariance statement for this specific FEEC
+construction, not a continuum-limit result.
+
+### Interpretation
+
+The correct T113-D subgroup does **not** restore an O_h16 representation on
+the archived anisotropic triplets. The FEEC metric is O_h16-invariant, but
+the archived A/B subspaces are not. Thus the failure is not caused by
+testing the wrong 32 O_h maps or by loss of the FEEC metric symmetry.
+It is a mismatch between the archived RGS triplet subspaces and the
+O_h16 action induced on Q6.
+
+The identity is the only stabilizer element found in this six-dimensional
+subspace test. This does not exclude a different invariant subspace obtained
+by decomposing the full 188D representation or by constructing new
+O_h-equivariant combinations; neither is claimed here.
