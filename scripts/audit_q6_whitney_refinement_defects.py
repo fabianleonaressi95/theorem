@@ -27,6 +27,11 @@ Structural findings encoded as checks (see ``kernel_analysis``):
 
 * R annihilates the co-closed subspace ker(delta_c): co-closed coarse
   fields prolong to exactly co-closed fine fields (defect ~ roundoff).
+* Equivalent exact factorization: there exists a degree-0 map
+  J : C_c^0 -> C_f^0 (determined on im(delta_c), the source subspace)
+  such that delta_f I_1 = J delta_c, hence R = (J - I_0) delta_c.
+  Equivalently the mass-weighted flux divergence intertwines:
+  d_{0,f}^T M_{1,f} I_1 = T d_{0,c}^T M_{1,c} for some T.
 * R factors through the exact component: R(c) = R(Pi_exact c) where
   Pi_exact is the M_{1,c}-orthogonal projection onto im(d_{0,c}).
   rank(R) = 62 while dim im(d_{0,c}) = 63: one exact direction is also
@@ -200,6 +205,30 @@ def refinement_defect_report(n_fine: int = 2) -> dict:
     }
     out["codifferential_defect"]["R_is_nonzero"] = bool(
         np.linalg.norm(R) > 1.0e-8)
+
+    # ---- codifferential intertwining: delta_f I_1 = J delta_c -------- #
+    # J is determined on im(delta_c) (codimension-1 source subspace);
+    # the minimum-norm least-squares solution is reported.
+    dfI1 = delta_f @ I[1]
+    J = sla.lstsq(delta_c.T, dfI1.T)[0].T
+    flux_lhs = df[0].T @ Mf[1] @ I[1]
+    flux_rhs = dc[0].T @ Mc[1]
+    T = sla.lstsq(flux_rhs.T, flux_lhs.T)[0].T
+    out["codifferential_intertwining"] = {
+        "delta_f_I1_equals_J_delta_c_residual": float(
+            np.linalg.norm(dfI1 - J @ delta_c)),
+        "flux_intertwining_residual": float(
+            np.linalg.norm(flux_lhs - T @ flux_rhs)),
+        "R_equals_J_minus_I0_times_delta_c_residual": float(
+            np.linalg.norm(R - (J - I[0]) @ delta_c)),
+        "note": (
+            "delta_f I_1 = J delta_c for an explicit degree-0 map J "
+            "(determined on im(delta_c)); hence R = (J - I_0) delta_c "
+            "and ker(delta_c) is contained in ker(R). J is NOT the "
+            "Whitney I_0: the fine codifferential intertwines only "
+            "after replacing the degree-0 prolongation on sources."
+        ),
+    }
 
     # ---- orthogonality defect I_0^T M_{0,f} R : C_c^1 -> C_c^0 --------- #
     P = I[0].T @ (Mf[0] @ R)

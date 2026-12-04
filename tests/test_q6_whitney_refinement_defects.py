@@ -101,6 +101,16 @@ def test_R_factors_through_exact_component(data):
             np.linalg.norm(R @ c), 1.0)
 
 
+def test_codifferential_intertwining_factorization(report):
+    # delta_f I_1 = J delta_c for an explicit degree-0 map J, hence
+    # R = (J - I_0) delta_c and ker(delta_c) subset ker(R). This is the
+    # algebraic reason co-closed fields prolong to co-closed fields.
+    tw = report["codifferential_intertwining"]
+    assert tw["delta_f_I1_equals_J_delta_c_residual"] < 1e-10
+    assert tw["flux_intertwining_residual"] < 1e-10
+    assert tw["R_equals_J_minus_I0_times_delta_c_residual"] < 1e-10
+
+
 def test_kernel_analysis_consistency(report):
     ka = report["kernel_analysis"]
     assert ka["rank_R"] == 62

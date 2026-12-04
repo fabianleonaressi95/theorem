@@ -97,6 +97,23 @@ discarded singular value).
   `M_{1,c}`-orthogonal complement of `im(d_{0,c})`, `dim im = 63`).
 - `R` annihilates `ker(delta_c)`: co-closed coarse fields prolong to
   exactly co-closed fine fields (`||R c|| / ||c|| ~ 1e-15`).
+- Equivalent exact factorization (verified to ~1e-15): there is a
+  degree-0 map `J : C_c^0 -> C_f^0`, determined on the source subspace
+  `im(delta_c)` (codimension 1), such that
+
+  ```
+  delta_f I_1 = J delta_c,   hence   R = (J - I_0) delta_c.
+  ```
+
+  Equivalently, the mass-weighted flux divergence intertwines:
+  `d_{0,f}^T M_{1,f} I_1 = T d_{0,c}^T M_{1,c}` for some `T`
+  (rank of the stacked matrix `[d_{0,c}^T M_{1,c}; d_{0,f}^T M_{1,f} I_1]`
+  equals 63 = rank of `d_{0,c}^T M_{1,c}`). Then
+  `ker(delta_c) subset ker(R)` is immediate: the fine codifferential of
+  a prolonged field depends only on the coarse codifferential, through
+  a *modified* degree-0 prolongation `J` that is **not** the Whitney
+  `I_0`. The defect `R` is exactly the failure of the Whitney choice
+  `I_0` to serve as that intertwining map on sources.
 - `R` factors through the exact component: `R(c) = R(Pi_exact c)` with
   `Pi_exact` the `M_{1,c}`-orthogonal projection onto `im(d_{0,c})`
   (residual ~2e-15). All of the defect is carried by gradient/exact
