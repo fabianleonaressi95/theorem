@@ -192,3 +192,6 @@ A structural inspection of both generated outputs found that the 284-record regi
 - The generator script on primary main currently writes one 19-column schema and uses `open(..., "w")`; its intended output should be regenerated from the current 311-file tree. Do not repair either generated file by hand.
 
 Therefore “284 registered paths” means the unique path set in the human-readable Markdown and the union of the two CSV schema blocks, **not** a valid current generated register. Regeneration must replace both files cleanly and verify one header, one row per path, and exactly 311 unique paths.
+
+
+**Companion documentation PR:** [rgs-qlg-quaternion-bridge #248](https://github.com/fabianleonaressi95/rgs-qlg-quaternion-bridge/pull/248) marks graph v5 historical and adds the current inventory to its machine-readable registry without changing the historical v5 node/edge totals.
