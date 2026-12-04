@@ -4,7 +4,7 @@ import numpy as np
 
 from audits.jitterbug_nine_loop_mutual_inductance import (
     subdivided_polygon, triangle_winding, regularized_neumann,
-    build_inductance_matrix, build_nine_loop_run,
+    build_inductance_matrix, build_nine_loop_run, receiver_triangles_at_frames,
 )
 
 
@@ -40,6 +40,15 @@ class TestJitterbugNineLoopMutualInductance(unittest.TestCase):
         self.assertGreater(report["matrix"]["minimum_eigenvalue_H"], -1e-10)
         self.assertLess(report["energy"]["relative_balance_residual"], 1e-10)
         self.assertGreater(report["currents"]["max_abs_primary_current_A"], 0.0)
+
+
+    def test_receiver_geometry_uses_collapse_safe_continuation(self):
+        lengths = []
+        for ds in (0.06, 0.03, 0.015):
+            _, _, _, arc = receiver_triangles_at_frames(ds=ds)
+            lengths.append(float(arc[-1]))
+        relative = abs(lengths[0] - lengths[-1]) / lengths[-1]
+        self.assertLess(relative, 5e-3, msg=f"safe receiver path lengths: {lengths}")
 
 
 if __name__ == "__main__":
