@@ -987,3 +987,184 @@ For Walsh characters \(\chi_S(v)=(-1)^{v\cdot S}\), a bit flip \(a_r(v)=v\oplus 
 \]
 The canonical graph antipode is \(r=63\); the archived RGS coordinate inversion is \(r=7\). They are different maps and induce different Walsh parity sectors. A point-cloud covariance, a paired covariance and the within-triangle covariance of C.3 are distinct measures; no equality among them follows without an explicit pushforward map and normalization.
 
+
+
+# Appendix G — Wilson fibre, annihilator torus, D5 volume and limiting criteria
+
+## G.1. Positive Wilson fibre sum and Fourier–Haar identity (T005)
+
+Let \(C\in\mathbb Z^{129\times192}\) be the integral cycle basis, \(K_{\mathbb Z}\) the saturated rank-124 kernel of the selected rational five-mode map, and \(L=K_{\mathbb Z}C\subset\mathbb Z^{192}\). For \(\beta>0\), set
+\[
+w_\beta(n)=\prod_{e=1}^{192}\frac{I_{|n_e|}(\beta)}{I_0(\beta)},\qquad
+W_\beta([c])=\sum_{k\in K_{\mathbb Z}}w_\beta((c+k)C).
+\]
+The Bessel generating function gives
+\[
+\frac{e^{\beta\cos x}}{I_0(\beta)}
+=\sum_{m\in\mathbb Z}\frac{I_{|m|}(\beta)}{I_0(\beta)}e^{imx}.
+\]
+All coefficients are positive, and the sum of their absolute values is
+\[
+\sum_{m\in\mathbb Z}\frac{I_{|m|}(\beta)}{I_0(\beta)}
+=\frac{e^\beta}{I_0(\beta)}<\infty.
+\]
+Taking the product over 192 edges yields an absolutely and uniformly convergent Fourier series on \(\mathbb T^{192}\),
+\[
+f_\beta(x)=\prod_e\frac{e^{\beta\cos x_e}}{I_0(\beta)}
+=\sum_{n\in\mathbb Z^{192}}w_\beta(n)e^{in\cdot x}.
+\]
+Since a fibre is a subset of \(\mathbb Z^{192}\), its sum is bounded by the full coefficient sum \((e^\beta/I_0(\beta))^{192}\); hence it converges absolutely. It is strictly positive because it contains positive terms, including \(k=0\), and is independent of the representative by the translation \(k\mapsto k+k_0\).
+
+Define the annihilator
+\[
+H_L=\{x\in\mathbb T^{192}:\ell\cdot x=0\pmod{2\pi}\ \text{for all }\ell\in L\}.
+\]
+Orthogonality of compact-group characters gives
+\[
+\int_{H_L}e^{i(n-cC)\cdot x}\,d\mu_{H_L}(x)
+=\begin{cases}1,&n-cC\in L,\\0,&n-cC\notin L.\end{cases}
+\]
+Termwise integration of the absolutely convergent Fourier series therefore yields
+\[
+\boxed{
+W_\beta([c])=\int_{H_L}f_\beta(x)e^{-i(cC)\cdot x}\,d\mu_{H_L}(x).
+}
+\]
+This is the exact 68-dimensional annihilator-torus representation; it does not yet reduce the integral to five variables.
+
+## G.2. The effective gauge quotient is a 5-torus (T006)
+
+Let \(D_0\in\mathbb Z^{64\times192}\) be the vertex-edge incidence matrix. Since Q6 is connected, \(\operatorname{rank}D_0=63\), and its integral cycle lattice \(Z_1=\ker D_0\) has rank 129. Let \(G=\operatorname{im}D_0^T\subset\mathbb T^{192}\) be the vertex gauge subgroup. Since every \(\ell\in L\) is a cycle, \(G\subset H_L\).
+
+For a closed subgroup \(H\subset\mathbb T^{192}\), write \(H^\perp\subset\mathbb Z^{192}\) for its character annihilator. By construction,
+\[
+H_L^\perp=L,\qquad G^\perp=Z_1.
+\]
+The character group of the compact quotient is consequently
+\[
+(H_L/G)^\wedge=G^\perp/H_L^\perp=Z_1/L.
+\]
+The cycle basis identifies \(Z_1/L\cong\mathbb Z^{129}/K_{\mathbb Z}\). The five-mode map \(P:\mathbb Z^{129}\to\mathbb Q^5\) has kernel \(K_{\mathbb Z}\), so the first isomorphism theorem gives
+\[
+\mathbb Z^{129}/K_{\mathbb Z}\cong P(\mathbb Z^{129}).
+\]
+This image is a finitely generated torsion-free abelian group of rank five, hence isomorphic to \(\mathbb Z^5\). By compact Pontryagin duality,
+\[
+\boxed{H_L/G\cong\mathbb T^5.}
+\]
+The unreduced annihilator has dimension 68 and the gauge subgroup dimension 63; their quotient has dimension five. The exact integer quotient has no finite torsion factor. The corresponding Wilson coefficient is a Fourier coefficient of the gauge-averaged function on this effective torus, not an integral of the unaveraged function treated as gauge invariant.
+
+## G.3. Gauge-averaged Fourier series (T007)
+
+Average \(f_\beta\) over \(G\):
+\[
+\bar f_\beta(x)=\int_G f_\beta(x+g)\,d\mu_G(g).
+\]
+Substituting its absolutely convergent Fourier series and using character orthogonality,
+\[
+\int_Ge^{in\cdot g}\,d\mu_G(g)
+=\int_{\mathbb T^{64}}e^{i(D_0n)\cdot\theta}\,d\theta
+=\mathbf1_{\{D_0n=0\}},
+\]
+shows that
+\[
+\bar f_\beta(x)=
+\sum_{n\in Z_1}w_\beta(n)e^{in\cdot x}.
+\]
+The series remains absolutely and uniformly convergent because
+\(\sum_{n\in Z_1}w_\beta(n)\leq\sum_{n\in\mathbb Z^{192}}w_\beta(n)<\infty\).
+On \(H_L/G\), characters that differ by \(L\) coincide. Grouping them gives
+\[
+\bar f_\beta([x])=
+\sum_{[n]\in Z_1/L}W_\beta([n])e^{in\cdot x}.
+\]
+The coefficient of each class is precisely the complete positive fibre sum. Thus the exact five-torus reduction is a Fourier-series statement after gauge averaging; it is not a five-variable integral of the raw product-cosine function.
+
+## G.4. The D5 Bergman density is geometric, not a Liouville consequence (T002)
+
+On
+\[
+D_5=\{z\in\mathbb C^5:N(z)>0,\ |z^Tz|<1\},\qquad
+N=1-2z^\dagger z+|z^Tz|^2,
+\]
+let \(s=z^\dagger z\), \(t=z^Tz\). Direct differentiation gives
+\[
+N_i=-2\bar z_i+2z_i\bar t,\qquad
+N_{i\bar j}=-2\delta_{ij}+4z_i\bar z_j.
+\]
+For \(g_{i\bar j}=-5\partial_i\partial_{\bar j}\log N\),
+\[
+g_{i\bar j}=-\frac5{N^2}(NN_{i\bar j}-N_iN_{\bar j}).
+\]
+Writing \(U=(z,\bar z)\), the rank-two determinant reduction (matrix determinant lemma) gives
+\[
+\det(NN_{i\bar j}-N_iN_{\bar j})=(-2N)^5.
+\]
+Indeed the reduced \(2\times2\) determinant is one after using \(N=1-2s+|t|^2\). Hence
+\[
+\boxed{\det(g_{i\bar j})=\frac{10^5}{N^5}.}
+\]
+With \(dV_g=2^5\det(g)\,d^{10}z\),
+\[
+dV_g=N^{-5}d\mu_0,\qquad d\mu_0=20^5d^{10}z.
+\]
+For \(z=(q+ip)/\sqrt2\), \(d^{10}z=2^{-5}d^5q\,d^5p\), so \(d\mu_0=10^5d\mu_L\) under this coordinate normalization. This proves the geometric density. It does not show that the Wilson measure pushes forward to it.
+
+## G.5. Atomic finite marginal no-go and the weak-convergence criterion (T003, T008)
+
+Let \(\mathcal F\) be a countable flux space with positive finite total weight \(Z\), and \(\Pi:\mathcal F\to D_5\) any deterministic map. The normalized push-forward is
+\[
+\mu_\Pi=\Pi_*\left(Z^{-1}\sum_{n\in\mathcal F}w(n)\delta_n\right)
+=\sum_{y\in\Pi(\mathcal F)}a_y\delta_y.
+\]
+Its support is countable. A countable subset of \(\mathbb R^{10}\) has Lebesgue measure zero, so \(\mu_\Pi\) cannot equal a nonzero measure absolutely continuous with density \(N^{-5}\) on a region of positive volume. Summing all weights in a fibre changes \(a_y\), not the countability of the support. This excludes exact finite-scale equality, not weak convergence of a sequence of atomic measures.
+
+For a compact \(K\subset D_5\), let \(\nu\) be the normalized Bergman target measure on \(K\), \(\mu_k\) the normalized candidate measures, and \(P_k\) a measurable partition of \(K\) with maximum cell diameter \(\delta_k\). Let \(p_{kj}\) and \(q_{kj}\) be the cell masses of \(\mu_k\) conditioned on \(K\) and of \(\nu\), respectively. Put
+\[
+E_k=\sum_j|p_{kj}-q_{kj}|,\qquad
+\ell_k=\mu_k(D_5\setminus K).
+\]
+Replacing a 1-Lipschitz test function on each cell by its value at a representative changes each integral by at most \(\delta_k\); the discrete mass mismatch contributes at most \(\operatorname{diam}(K)E_k/2\), and the outside mass contributes at most \(2\ell_k\). Therefore
+\[
+d_{\rm BL}(\mu_k,\nu)
+\leq 2\delta_k+\frac{\operatorname{diam}(K)}2E_k+2\ell_k.
+\]
+If all three quantities tend to zero, then \(\mu_k\Rightarrow\nu\). This is a sufficient criterion only. The Q6 Wilson construction still needs a refinement family, maps into \(D_5\), a derived normalized measure, a tail bound and verification that \(\delta_k,E_k,\ell_k\to0\).
+
+## G.6. Conditional Gaussian fibre form (T009)
+
+Let \(C\in\mathbb R^{m\times n}\), \(R\in\mathbb R^{r\times m}\), \(A=RC\), and assume \(\operatorname{rank}C=m\), \(\operatorname{rank}A=r\). Let
+\[
+P_\perp=I-A^T(AA^T)^{-1}A
+\]
+be the orthogonal projection onto \(\operatorname{row}(A)^\perp\). For \(x=cC\), minimizing \(\|x+tA\|^2\) over \(t\in\mathbb R^r\) gives \(xP_\perp x^T\). Thus the effective quadratic form on the quotient is \(Q_{\rm eff}=CP_\perp C^T\).
+
+Since \(P_\perp=P_\perp^T=P_\perp^2\),
+\[
+\operatorname{rank}(CP_\perp C^T)=\operatorname{rank}(CP_\perp).
+\]
+The row space of \(A\) is contained in the row space of \(C\), and the kernel of \(P_\perp\) restricted to \(\operatorname{row}(C)\) is exactly \(\operatorname{row}(A)\). Rank–nullity therefore gives
+\[
+\boxed{\operatorname{rank}(CP_\perp C^T)=\operatorname{rank}C-\operatorname{rank}A=m-r.}
+\]
+For the Q6 ranks \(129\) and \(124\), this is five, provided those exact ranks are certified for the selected matrices. The Gaussian integral along the continuous fibre is an exact Gaussian identity, but replacing the integer theta sum by that integral requires uniform Bessel asymptotics and tail/Poisson-summation control. The resulting Gaussian is not automatically a D5 Bergman measure.
+
+## G.7. Fixed-spatial-lattice temporal Wilson limit (T001)
+
+Fix a finite graph with \(M\) edges, spatial spacing \(a_s>0\), coupling \(g^2>0\), and temporal spacing \(a_t\downarrow0\). Put \(\beta_t=a_s^4/(g^2a_t)\) and
+\[
+r_{a_t}(n)=\prod_{e=1}^M\frac{I_{|n_e|}(\beta_t)}{I_0(\beta_t)}.
+\]
+For each fixed integer \(k\), the fixed-order Bessel asymptotic is
+\[
+\frac{I_k(\beta)}{I_0(\beta)}
+=1-\frac{k^2}{2\beta}+O(\beta^{-2}).
+\]
+Since \(M\) is finite,
+\[
+-\frac1{a_t}\log r_{a_t}(n)
+\longrightarrow
+\frac{g^2}{2a_s^4}\sum_en_e^2=:\mathcal E(n).
+\]
+Consequently \(r_{a_t}(n)^{\lfloor t/a_t\rfloor}\to e^{-t\mathcal E(n)}\) pointwise. Also \(0<I_k(\beta)\leq I_0(\beta)\), so these diagonal multipliers lie in \([0,1]\). For any \(\psi\in\ell^2(\mathbb Z^E)\), the squared norm of the difference is a counting-measure sum dominated by \(4|\psi(n)|^2\). Dominated convergence proves strong convergence to \(e^{-tH_E}\), with \(H_E\) the diagonal electric Hamiltonian. The same proof holds on any invariant Gauss-law subspace. This is a temporal limit at fixed spatial lattice, not a spatial continuum or interacting non-Abelian limit.
+
