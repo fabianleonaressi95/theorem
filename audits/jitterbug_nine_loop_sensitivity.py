@@ -3,7 +3,13 @@ from __future__ import annotations
 import argparse, json
 from itertools import product
 from pathlib import Path
+import sys
 import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from audits.jitterbug_nine_loop_mutual_inductance import build_nine_loop_run
 
 DEFAULT_SOURCE_PITCHES_M = (5e-5, 1e-4, 2e-4)
