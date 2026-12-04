@@ -10,6 +10,9 @@ on:
       - "scripts/audit_vesica_panel_tangent_bundle.py"
       - "tests/test_vesica_panel_tangent_bundle.py"
       - "research/VESICA_PANEL_TANGENT_BUNDLE_HOLONOMY_2026-12-03.md"
+      - "scripts/audit_t101_trigram_to_jitterbug_panel_frames.py"
+      - "tests/test_t101_trigram_to_jitterbug_panel_frames.py"
+      - "research/T101_TRIGRAM_EIGHT_JITTERBUG_PANEL_FRAME_MAP_2026-12-04.md"
       - ".github/workflows/jitterbug-panel-frames.yml"
   pull_request:
     paths:
@@ -20,6 +23,9 @@ on:
       - "scripts/audit_vesica_panel_tangent_bundle.py"
       - "tests/test_vesica_panel_tangent_bundle.py"
       - "research/VESICA_PANEL_TANGENT_BUNDLE_HOLONOMY_2026-12-03.md"
+      - "scripts/audit_t101_trigram_to_jitterbug_panel_frames.py"
+      - "tests/test_t101_trigram_to_jitterbug_panel_frames.py"
+      - "research/T101_TRIGRAM_EIGHT_JITTERBUG_PANEL_FRAME_MAP_2026-12-04.md"
       - ".github/workflows/jitterbug-panel-frames.yml"
 
 jobs:
@@ -40,3 +46,7 @@ jobs:
         run: python -m unittest tests.test_vesica_panel_tangent_bundle -v
       - name: Run regression tests
         run: python -m unittest discover -s tests -p "test_jitterbug_panel_frames.py" -v
+      - name: Audit T101 trigram to eight-panel frame map
+        run: python scripts/audit_t101_trigram_to_jitterbug_panel_frames.py --ds 0.02
+      - name: Run T101 trigram-panel bridge tests
+        run: python -m unittest discover -s tests -p "test_t101_trigram_to_jitterbug_panel_frames.py" -v

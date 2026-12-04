@@ -1,6 +1,7 @@
 import unittest
 import numpy as np
 from scripts.audit_vesica_jitterbug_case3_static_local_isolation import audit, pack_candidate, analytic_jacobian, finite_difference_jacobian, graph_normals_and_derivatives, PANELS, NAMES, NORMAL_NODE, PANEL_LABELS
+from scripts.audit_vesica_jitterbug_case3_static_minor_interval import certify
 
 class Case3StaticLocalIsolationTests(unittest.TestCase):
     def test_augmented_analytic_jacobian_matches_finite_difference(self):
@@ -29,6 +30,20 @@ class Case3StaticLocalIsolationTests(unittest.TestCase):
             ni = NAMES.index(NORMAL_NODE[PANEL_LABELS[panel]])
             modes[36+pi, :] = normals[ni]
         self.assertLess(np.linalg.norm(J @ modes), 1e-12)
+
+    def test_interval_minor_determinant_excludes_zero(self):
+        report = certify(dps=60)
+        self.assertEqual(report['status'], 'CERTIFIED')
+        self.assertEqual(report['minor_shape'], [43, 43])
+        self.assertEqual(report['interval_pivots_excluding_zero'], 43)
+        # The reported determinant enclosure itself must lie strictly on one
+        # side of zero; checking pivot count alone is not a certificate.
+        import mpmath as mp
+        lower = mp.iv.mpf(report['determinant_interval_lower'])
+        upper = mp.iv.mpf(report['determinant_interval_upper'])
+        self.assertNotIn(0, lower)
+        self.assertNotIn(0, upper)
+        self.assertEqual(lower.a > 0, upper.a > 0)
 
 if __name__ == '__main__':
     unittest.main()
