@@ -8,7 +8,7 @@ The independent pitch/core study established sensitivity to the declared regular
 
 ## Controlled experiment
 
-Seven levels vary source-circle segment count and subdivisions per triangle edge:
+Eleven levels vary source-circle segment count and subdivisions per triangle edge:
 
 | Source segments | Triangle subdivisions per edge | Purpose |
 |---:|---:|---|
@@ -18,7 +18,11 @@ Seven levels vary source-circle segment count and subdivisions per triangle edge
 | 64 | 4 | receiver-only refinement |
 | 64 | 6 | further receiver-only refinement |
 | 96 | 4 | paired intermediate refinement |
-| 128 | 6 | finest tested reference |
+| 128 | 6 | intermediate paired refinement |
+| 192 | 6 | source-only high refinement |
+| 256 | 6 | further source-only refinement |
+| 128 | 8 | receiver-only high refinement |
+| 128 | 10 | finest tested reference |
 
 All other parameters are fixed: ds=0.24, 20 primary turns, 5 receiver turns per panel, 0.10 mm source and receiver pitch, and 0.20 mm regularization radius. The path, drive and resistances are identical.
 
