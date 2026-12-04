@@ -146,6 +146,89 @@ def jitterbug_path(V0, A, Qs, ds=0.01, max_steps=20000, collapse_tol=0.03):
     return np.array(path)
 
 
+
+def jitterbug_path_collapse_safe(
+    V0, A, Qs, ds=0.01, max_steps=20000, collapse_tol=0.03,
+    max_probe_step=0.001,
+):
+    """Pseudo-arclength continuation with interior collapse-event detection.
+
+    The legacy jitterbug_path checks the collapse threshold only at accepted
+    endpoints. A large predictor-corrector step can jump across a narrow
+    collapsed region and continue on the far side. This variant probes
+    corrected points along every proposed step and bisects the first detected
+    threshold crossing. max_probe_step is measured in continuation-coordinate
+    units, not physical metres.
+    """
+    if ds <= 0 or max_probe_step <= 0 or collapse_tol <= 0:
+        raise ValueError("ds, max_probe_step and collapse_tol must be positive")
+
+    def F(w):
+        return np.array([w @ Qs[0] @ w - 1, w @ Qs[1] @ w - 1])
+
+    def Jf(w):
+        return np.array([2 * w @ Qs[0], 2 * w @ Qs[1]])
+
+    def correct(w, tangent, step):
+        wp = w + step * tangent
+        for _ in range(60):
+            M = np.vstack([Jf(wp), tangent])
+            rhs = np.concatenate([-F(wp), [0.0]])
+            dw = np.linalg.lstsq(M, rhs, rcond=None)[0]
+            wp = wp + dw
+            if np.linalg.norm(dw) < 1e-13:
+                break
+        return wp
+
+    def minimum_separation(w):
+        W = np.array([Mi @ w for Mi in A])
+        D = np.linalg.norm(W[:, None, :] - W[None, :, :], axis=-1)
+        np.fill_diagonal(D, np.inf)
+        return float(D.min())
+
+    w = V0[0].copy()
+    _, _, Vt = np.linalg.svd(Jf(w))
+    tangent = Vt[-1]
+    path = [w.copy()]
+    for _ in range(max_steps):
+        nprobe = max(8, int(np.ceil(ds / max_probe_step)))
+        safe_alpha = 0.0
+        accepted = None
+        crossed = False
+        for j in range(1, nprobe + 1):
+            alpha = j / nprobe
+            probe = correct(w, tangent, ds * alpha)
+            if minimum_separation(probe) < collapse_tol:
+                lo, hi = safe_alpha, alpha
+                for _ in range(40):
+                    mid = 0.5 * (lo + hi)
+                    candidate = correct(w, tangent, ds * mid)
+                    if minimum_separation(candidate) < collapse_tol:
+                        hi = mid
+                    else:
+                        lo = mid
+                boundary = correct(w, tangent, ds * lo)
+                if lo > 0:
+                    path.append(boundary.copy())
+                crossed = True
+                break
+            safe_alpha = alpha
+            accepted = probe
+
+        if crossed:
+            break
+        if accepted is None:
+            break
+        _, _, Vtn = np.linalg.svd(Jf(accepted))
+        next_tangent = Vtn[-1]
+        if next_tangent @ tangent < 0:
+            next_tangent = -next_tangent
+        w, tangent = accepted, next_tangent
+        path.append(w.copy())
+        if minimum_separation(w) < collapse_tol:
+            break
+    return np.array(path)
+
 def configs(path, A):
     return np.array([[Mi @ w for Mi in A] for w in path])
 
