@@ -54,3 +54,8 @@ Reproduction:
 python -m unittest tests.test_jitterbug_nine_loop_mutual_inductance -v
 python audits/jitterbug_nine_loop_mutual_inductance.py --ds 0.12 --source-segments 192
 \`\`\`
+
+
+## Continuation correction
+
+The receiver geometry now uses `jitterbug_path_collapse_safe`, which probes corrected interior points and bisects the first detected collapse-threshold crossing. This avoids the endpoint-only event miss found in coarse continuation. A regression test compares the receiver path arclength at ds=0.06, 0.03 and 0.015. The event detector remains numerical with a declared probe spacing; it is not a universal proof against arbitrarily narrow events.
