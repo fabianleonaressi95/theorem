@@ -157,7 +157,7 @@ def main():
     source = json.loads(Path(args.source_report).read_text(encoding="utf-8"))
     report = analyze_report(source)
     rendered = json.dumps(report, indent=2, allow_nan=False)
-    Path(args.output).write_text(rendered + "\\n", encoding="utf-8")
+    Path(args.output).write_text(rendered + chr(10), encoding="utf-8")
     print(rendered)
 
 
