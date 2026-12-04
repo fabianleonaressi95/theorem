@@ -275,3 +275,14 @@ Added Appendix F to the article:
 - **F.3 (T157–T162):** exact curvature-defect composition for the link-covariant derivative sequence, together with a source-faithful account of the interior-transport masses and refinement diagnostics.
 
 The status boundary is explicit: T157's composition identity is algebraic; T158 mass quadrature, T159 spectral stabilization, T160 finite-difference commutator and T162 near-first-order decay are numerical evidence. None is promoted to a uniform curved-FEEC estimate, commuting projection, Mosco convergence or spectral limit.
+
+
+## 15. Proof extraction progress — Vesica/Anti-Twin six-state bridge
+
+Appendix C now also contains:
+
+- **C.6 (T142):** exact six-point hexagon coordinate operators, antipodal projectors, anticommutation and rank-3/rank-2 mixing blocks.
+- **C.7 (T143):** the six-state isometry into the 64-dimensional Q6 vertex space, conditional intertwining under the archive-documented (g\mapsto g\oplus7) involution, and the zero-extension identity with the rank-six image projector.
+- **C.8 (T069):** finite law of total covariance and Walsh action under a specified bit-flip mask, explicitly distinguishing the canonical graph antipode (\oplus63) from the RGS coordinate inversion (\oplus7).
+
+The archived extraction of (g\mapsto g\oplus7) from the RGS coordinate matrices is still not independently replayed here. The paper therefore states the embedding theorem conditionally on that documented convention, rather than upgrading the archive claim.
