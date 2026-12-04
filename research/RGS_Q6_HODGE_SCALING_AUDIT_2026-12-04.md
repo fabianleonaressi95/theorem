@@ -37,3 +37,27 @@ Empirical exponents summarize those four levels only; they do not prove an
 asymptotic exponent or continuum convergence. The normalization and metric
 whitening are inherited from the source audit. Any physical interpretation
 requires a separately justified continuum scaling and units.
+
+
+## Global prolongation-scale covariance control
+
+A separate fixed-mesh control now rescales the full prolonged six-column field
+as Y -> cY, and recomputes the Gram matrix, exact form, coexact form, and
+sector whiteners consistently. The expected transformation is
+
+- G -> c² G,
+- H_exact -> c² H_exact,
+- H_coexact -> c² H_coexact,
+- G^(-1/2) -> |c|^(-1) G^(-1/2).
+
+Consequently each whitened A/B exact, coexact, and total form, as well as the
+whitened metric and Hodge cross-blocks and relative coupling, is invariant.
+Regression tests exercise c=1, c=1/16 (the explicit n=4 factor in P1/n²),
+and c=3.75 on a small exact/coexact chain complex.
+
+This isolates the explicit scalar factor 1/n²: at a fixed mesh it cannot by
+itself explain the observed growth of the whitened spectra. It does **not**
+prove that the cross-level growth is intrinsic, because the geometric
+prolongation image, FEEC mass matrices, and differential operators all change
+with n. That remaining question requires a mesh-dependent covariance or
+dimensionally consistent renormalization study.

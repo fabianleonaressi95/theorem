@@ -43,3 +43,26 @@ def test_archive_scaling_report_is_valid_and_finite_level():
     for sector in ("A","B"):
         for component in ("exact","coexact","total"):
             assert len(data["sectors"][sector][component]["eigenvalue_modes"]) == 3
+
+
+def test_global_prolongation_rescaling_cancels_after_sector_whitening():
+    from scipy.sparse import eye
+    from scripts.audit_rgs_q6_hodge_scaling import audit_global_prolongation_scale_covariance
+
+    # A small exact/coexact chain complex: d1 @ d0 = 0.
+    d0 = np.zeros((8, 4))
+    d0[:4, :] = np.eye(4)
+    d1 = np.zeros((4, 8))
+    d1[:, 4:] = np.eye(4)
+    rng = np.random.default_rng(20261204)
+    Y = rng.normal(size=(8, 6))
+    result = audit_global_prolongation_scale_covariance(
+        Y, eye(4, format="csc"), eye(8, format="csc"),
+        eye(4, format="csc"), d0, d1, scales=(1.0, 1/16, 3.75)
+    )
+    for row in result["rows"]:
+        c = row["scale"]
+        assert np.isclose(row["raw_gram_scale_ratio"], c*c, rtol=1e-11, atol=1e-11)
+        assert np.isclose(row["raw_exact_scale_ratio"], c*c, rtol=1e-11, atol=1e-11)
+        assert np.isclose(row["raw_coexact_scale_ratio"], c*c, rtol=1e-11, atol=1e-11)
+        assert max(row["whitened_invariance_errors"].values()) < 1e-10
