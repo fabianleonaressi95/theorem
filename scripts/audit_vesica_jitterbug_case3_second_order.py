@@ -193,6 +193,54 @@ def rigid_modes(poses, body_ids):
     return G
 
 
+
+def analytic_directional_hessian(poses, body_ids, attachments, z):
+    """Exact second directional derivative of all closure residuals along z.
+
+    Uses p(t)=p0+t*v and R(t)=Exp(t*[omega])R0. For a world attachment
+    vector r, r'(0)=omega x r and r''(0)=omega x (omega x r).
+    The last two residuals are fixed transverse components of a_p x a_d.
+    """
+    body_index = {bid: i for i, bid in enumerate(body_ids)}
+    out = np.zeros(5 * len(attachments), dtype=float)
+    for k, a in enumerate(attachments):
+        ip = 6 * body_index[a["panel_id"]]
+        idap = 6 * body_index[a["dap_id"]]
+        Rp, pp = poses[a["panel_id"]]
+        Rd, pd = poses[a["dap_id"]]
+        rp = Rp @ a["panel_point"]
+        rd = Rd @ a["dap_point"]
+        wp = z[ip+3:ip+6]
+        wd = z[idap+3:idap+6]
+
+        # Second derivative of xp(t)-xd(t).
+        out[5*k:5*k+3] = (
+            np.cross(wp, np.cross(wp, rp))
+            - np.cross(wd, np.cross(wd, rd))
+        )
+
+        ap = Rp @ a["panel_axis"]
+        ad = Rd @ a["dap_axis"]
+        axis = unit(a["world_axis"])
+        ref = np.array([1.0, 0.0, 0.0])
+        if abs(float(axis @ ref)) > 0.8:
+            ref = np.array([0.0, 1.0, 0.0])
+        q1 = unit(np.cross(axis, ref))
+        q2 = unit(np.cross(axis, q1))
+
+        app = np.cross(wp, ap)
+        adp = np.cross(wd, ad)
+        app2 = np.cross(wp, app)
+        adp2 = np.cross(wd, adp)
+        cross_second = (
+            np.cross(app2, ad)
+            + 2.0 * np.cross(app, adp)
+            + np.cross(ap, adp2)
+        )
+        out[5*k+3] = float(q1 @ cross_second)
+        out[5*k+4] = float(q2 @ cross_second)
+    return out
+
 def second_order_test():
     poses, body_ids, attachments, normals, edges = make_initial_frames()
     F0 = residual_from_poses(poses, body_ids, attachments)
@@ -237,19 +285,27 @@ def second_order_test():
         Vo @ Vo.T - Vn @ Vn.T
     ))
 
-    # Directional Hessian by central second difference along the chart line.
-    # Report step refinement; no acceleration is included in this chart.
+    # Exact directional Hessian in the same body-twist chart, independently
+    # checked against central second differences at three step sizes.
+    Hvv_analytic = analytic_directional_hessian(
+        poses, body_ids, attachments, internal
+    )
+    left = U[:, rank:]
+    analytic_obstruction = left.T @ Hvv_analytic
     hessian_projections = {}
     for h in (2e-3, 1e-3, 5e-4):
         fp = residual_from_poses(retract(poses, body_ids, internal, h), body_ids, attachments)
         fm = residual_from_poses(retract(poses, body_ids, internal, -h), body_ids, attachments)
-        Hvv = (fp - 2.0*F0 + fm) / (h*h)
-        left = U[:, rank:]
-        obstruction = left.T @ Hvv
+        Hvv_fd = (fp - 2.0*F0 + fm) / (h*h)
+        obstruction_fd = left.T @ Hvv_fd
         hessian_projections[str(h)] = {
-            "norm_Hvv": float(np.linalg.norm(Hvv)),
-            "norm_left_null_projection": float(np.linalg.norm(obstruction)),
-            "max_abs_left_null_component": float(np.max(np.abs(obstruction))),
+            "norm_Hvv": float(np.linalg.norm(Hvv_fd)),
+            "norm_left_null_projection": float(np.linalg.norm(obstruction_fd)),
+            "max_abs_left_null_component": float(np.max(np.abs(obstruction_fd))),
+            "analytic_vs_fd_relative_gap": float(
+                np.linalg.norm(Hvv_analytic - Hvv_fd)
+                / max(1.0, np.linalg.norm(Hvv_analytic))
+            ),
         }
 
     return {
@@ -281,11 +337,16 @@ def second_order_test():
         "second_order": {
             "chart": "p(t)=p0+t*v; R(t)=Exp(t*omega)*R0",
             "left_nullity": int(J.shape[0]-rank),
+            "analytic_directional_hessian": True,
+            "analytic_norm_Hvv": float(np.linalg.norm(Hvv_analytic)),
+            "analytic_left_null_projection_norm": float(np.linalg.norm(analytic_obstruction)),
+            "analytic_max_abs_left_null_component": float(np.max(np.abs(analytic_obstruction))),
             "directional_hessian": hessian_projections,
             "interpretation": (
-                "A stable nonzero left-null projection is a second-order obstruction "
-                "for this explicitly reconstructed rigid-sector model. A zero result "
-                "passes only this necessary test and does not prove finite mobility."
+                "A nonzero left-null projection of the analytic directional Hessian "
+                "obstructs a C2 finite-motion branch with this tangent in the stated "
+                "ideal rigid-sector model. It does not prove global rigidity or exclude "
+                "branches at other configurations."
             ),
         },
         "epistemic_limits": [
