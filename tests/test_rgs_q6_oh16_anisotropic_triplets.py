@@ -23,6 +23,11 @@ class TestRGSQ6OH16AnisotropicTriplets(unittest.TestCase):
                 preserved.append((matrix, p))
         self.assertEqual(len(self.induced), 48)
         self.assertEqual(len(preserved), 16)
+        selected = {tuple(int(x) for x in p) for _, p in preserved}
+        self.assertIn(tuple(range(64)), selected)
+        for _, p in preserved:
+            for _, q in preserved:
+                self.assertIn(tuple(int(x) for x in p[q]), selected)
 
     def test_selected_maps_extend_as_signed_cube_isometries(self):
         for _, p in self.induced:
