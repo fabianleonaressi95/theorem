@@ -71,6 +71,32 @@ This does not select the silver ratio. The silver-ratio parameter is a special v
 
 **Status:** EXACT parameterization and incidence/nullspace certificate; REAL FEASIBILITY OPEN. The 24-equation system is not solved, and no nondegenerate-locus emptiness certificate exists. [Issue #768](https://github.com/fabianleonaressi95/theorem/issues/768) remains the canonical gate. [PR #812](https://github.com/fabianleonaressi95/theorem/pull/812) was closed as an empty duplicate and contributes no additional theorem.
 
+
+### 2.4 Square root of two, silver ratio, and Kristall/Kathara source geometry
+
+The Case-3 spherical normal chart is defined over \(\mathbb Q(\sqrt2)\); its fixed normal components include \(2\sqrt2/3\) and \(4\sqrt2\). The silver ratio and its inverse are
+\[
+\delta_S=1+\sqrt2,\qquad \delta_S^{-1}=\sqrt2-1,\qquad
+\delta_S-\delta_S^{-1}=2,
+\]
+with
+\[
+(1+\sqrt2)^2=3+2\sqrt2,\quad
+(\sqrt2-1)^2=3-2\sqrt2,\quad
+(1+\sqrt2)(\sqrt2-1)=1.
+\]
+For \(s=\tan(\theta/2)\), the special values \(s=\sqrt2-1\) and \(s=1+\sqrt2\) correspond respectively to \(\theta=\pi/4\) and \(3\pi/4\). These are exact parameter values, but the Case-3 closure equations do **not** force them; there is no proved silver-ratio law for the full assembly.
+
+The consulted *Kathara Levels 2 & 3 Foundations* manual contains the heading “The Krist Code & Kathara Grid Proportions & Partiki Phasing” (printed page 16), and further Kathara Grid material on page 57. The *Kathara 1 — Diagrams* collection labels a “Kathara Level-2 Crystal Seals Grid” (page 6) and a “9th Silver Star Crystal Seal” (page 13). Primary-source pointers:
+- [Kathara Levels 2 & 3 Foundations, page 16](https://krysthl.org/Docs/SR_PartikiPhas.pdf#page=16).
+- [Kathara Levels 2 & 3 Foundations, page 57](https://krysthl.org/Docs/SR_KatharaGrid.pdf#page=57).
+- [Kathara 1 — Diagrams, page 6](https://krysthl.org/Docs/SR_crystalSeal.pdf#page=5).
+- [Kathara 1 — Diagrams, page 13](https://krysthl.org/Docs/SR_crystalSeal.pdf#page=12).
+
+**Source-critical boundary:** in these documents, “Silver” is a diagram/Crystal-Seal label. The cited material does not define that seal by the mathematical silver ratio \(1+\sqrt2\), nor does it establish a map to the Case-3 spherical quadrilateral, Q6, the M3 orbit complex, or the Jitterbug. Statements about Partiki, perpetual motion, dimensional anatomy or particle generation are claims of the source tradition, not scientific results established here.
+
+A falsifiable comparison must begin with the diagram itself: digitize vertices/edges and marked angles, document perspective/scale uncertainty, compute incidence and symmetry invariants, and test exact or interval-certified ratio data. Only then compare with Q6/M3/Vesica/Jitterbug through an explicit incidence-preserving map or metric embedding with a stated error bound. Until such a map is constructed, **Kathara/Kristall-to-Q6 correspondence is OPEN**; the ratio identities are exact algebra, and the source terminology is documented, but they are not yet connected by a theorem.
+
 ## 3. M3 orbit complex, three harmonic modes and Anti-Twin
 
 The orbit-edge complex used in the harmonic calculation has 64 vertices, 256 edges and 384 labelled square 2-cells. Exact ranks are
@@ -95,7 +121,9 @@ D_1D_0=0,\qquad K_{Q6}=D_1^TD_1,\qquad K_{Q6}D_0=0.
 ]
 The Gram form makes (K_{Q6}) symmetric positive semidefinite. Its exact gauge sector has dimension 63, coexact sector dimension 129 and harmonic 1-sector dimension zero ((\beta_1=0)). The coexact spectrum has been numerically verified as ({4:15,6:40,8:45,10:24,12:5}). The quotient action identity (S_K=S_{edge}/12) is part of the finite construction.
 
-This is the subject of active [PR #820](https://github.com/fabianleonaressi95/theorem/pull/820).
+The implementation and research record are in [PR #813](https://github.com/fabianleonaressi95/theorem/pull/813), merged; the verification refinements are in [PR #827](https://github.com/fabianleonaressi95/theorem/pull/827), also merged. Canonical files are src/q6_maxwell_kernel.py, tests/test_q6_maxwell_kernel.py, and research/Q6_MAXWELL_KERNEL_K_Q6.md. The quotient/Schur audit is in audits/audit_q6_d5_schur_propagator.py and tests/test_q6_d5_schur_propagator.py.
+
+The chain identity \(D_1D_0=0\), and hence \(K D_0=0\), is exact over integers for the canonical integer-weight path. Exact SymPy rank checks give \(\operatorname{rank}D_0=63\), \(\operatorname{rank}D_1=129\), hence \(\beta_1=0\). The coexact eigenvalue list \(\{4:15,6:40,8:45,10:24,12:5\}\) is recorded as **NUMERICALLY VERIFIED**, not as an exact characteristic-polynomial certificate. PR #827 also adds the exact rational block-Schur equality, saturated fibre basis, and squared coordinate-Jacobian/fibre-prefactor audit. These are finite quotient results, not a continuum coupling.
 
 **Critical distinction:** the three harmonic modes in §3 belong to the M3 orbit complex, not this cubical Q6 complex. The two complexes must not be identified. The needed bridge is an explicit chain/cochain map, with commutative boundary/coboundary diagrams and induced maps on cohomology.
 
@@ -103,7 +131,7 @@ This is the subject of active [PR #820](https://github.com/fabianleonaressi95/th
 
 There are two exact statements that currently carry a factor 12:
 1. In the Gaussian fibre minimization problem, every minimizer lies in the eigenvalue-12 eigenspace of the relevant operator; this follows from the complete linear-algebraic minimization argument.
-2. In the finite Q6 Maxwell quotient, the plaquette action obeys (S_K=S_{edge}/12), as audited in #820.
+2. In the finite Q6 Maxwell quotient, the plaquette action obeys (S_K=S_{edge}/12), as audited in #813 and strengthened by the explicit block-Schur and Jacobian calculations in #827.
 
 **Status:** each statement has its own derivation in its own setting. A common origin is **not established**. Do not infer that the minimizer theorem explains the Maxwell action normalization until a map between the quadratic forms, measures and subspaces is explicitly constructed.
 
@@ -171,6 +199,6 @@ remain parallel results until a common operator/lattice map is proved.
 - Vesica phase/frame and Ehresmann field: [#398](https://github.com/fabianleonaressi95/theorem/issues/398), [#399](https://github.com/fabianleonaressi95/theorem/issues/399).
 - Cartan/torsion: [#400](https://github.com/fabianleonaressi95/theorem/issues/400).
 - Dynamic 64-TG/Jitterbug immersion: [#401](https://github.com/fabianleonaressi95/theorem/issues/401).
-- Finite Q6 Maxwell kernel: [#820](https://github.com/fabianleonaressi95/theorem/pull/820).
+- Finite Q6 Maxwell kernel implementation: [#813](https://github.com/fabianleonaressi95/theorem/pull/813); exact quotient refinements: [#827](https://github.com/fabianleonaressi95/theorem/pull/827).
 
 This note is an index and synthesis. It does not replace the source derivations, tests, machine-readable certificates or the open issue acceptance criteria.
