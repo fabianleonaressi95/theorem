@@ -4,7 +4,7 @@ This directory contains cleaned mathematical notes, critical audits, and records
 
 ## Integrated research synthesis
 
-- [Q6 discrete calculus and established laws](Q6_DISCRETE_CALCULUS_AND_ESTABLISHED_LAWS.md) — version 0.6 partial proof-bearing synthesis with appendices A–H; not yet the complete theorem paper.
+- [Q6 discrete calculus and established laws](Q6_DISCRETE_CALCULUS_AND_ESTABLISHED_LAWS.md) — version 0.7 partial proof-bearing synthesis with appendices A–I; not yet the complete theorem paper.
 - [Live theorem coverage ledger](Q6_THEOREM_COVERAGE_LEDGER.md) — 311-file snapshot, 284 registered paths, 27 unregistered live records, and article-level proof/disposition tracking.
 - [Cross-repository theorem and law coverage ledger](Q6_CROSS_REPOSITORY_COVERAGE_LEDGER.md) — 311 primary theorem files, 51 companion formal records, 14 overlapping catalogue summaries, exact source snapshots and article dispositions.
 - [Complete theorem-and-law proof coverage plan](Q6_FULL_THEOREM_PROOF_COVERAGE_PLAN.md) — mandatory two-repository inventory, 27-chapter theorem map, companion S01–S51 reconciliation, 14-entry catalogue, proof format, dependency-closure rules and publication release gate.
