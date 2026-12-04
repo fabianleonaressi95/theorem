@@ -43,7 +43,7 @@ def test_gauss_constraint_on_projected_transverse_electric_field():
     # Project in the star1 inner product onto ker(D0.T star1).
     D0 = d["D0"].astype(float)
     W = d["star1"]
-    lap = (D0.T @ (W[:, None] * D0)).toarray()
+    lap = float(W[0]) * (D0.T @ D0).toarray()
     rhs = np.asarray(D0.T @ (W * raw)).ravel()
     potential = np.linalg.pinv(lap) @ rhs
     E = raw - D0 @ potential
