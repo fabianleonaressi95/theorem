@@ -90,8 +90,13 @@ def audit(data, tolerance=1e-10):
         str(k): tuple(float(x) for x in v)
         for k, v in data["coordinates"].items()
     }
+    if tolerance <= 0:
+        raise ValueError("tolerance must be positive")
     if len(tetrahedra) != 8:
         raise ValueError(f"expected 8 tetrahedra, got {len(tetrahedra)}")
+    ids = [tet["id"] for tet in tetrahedra]
+    if len(set(ids)) != len(ids):
+        raise ValueError("tetrahedron IDs must be unique")
 
     by_bits = {}
     for tet in tetrahedra:
@@ -109,8 +114,8 @@ def audit(data, tolerance=1e-10):
             pts = [coordinates[str(v)] for v in tet["vertices"]]
         except KeyError as exc:
             raise ValueError(f"missing coordinate for vertex ID {exc.args[0]}") from exc
-        if any(len(p) != 3 for p in pts):
-            raise ValueError("all coordinates must be three-dimensional")
+        if any(len(p) != 3 or not all(math.isfinite(x) for x in p) for p in pts):
+            raise ValueError("all coordinates must be finite three-dimensional vectors")
         volume = tetra_signed_volume(pts)
         signed_volumes[bits] = volume
         if abs(volume) <= tolerance:
