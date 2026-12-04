@@ -543,9 +543,9 @@ For \(K^{(2)}_6\), Theorem A.4 therefore gives harmonic dimensions \((1,0,111)\)
 
 ## A.4. Cellular complement / Anti-Twin chain map
 
-Write an oriented k-cell as \([x; i_1,\ldots,i_k]\), where the \(i_r\) are the varying coordinate directions and the remaining coordinates are fixed. Let \(c(x)=x\oplus(1,\ldots,1)\). Define
+Write an oriented k-cell as \([x;I]\), where \(I\) is the ordered set of varying coordinate directions and the coordinates of x in I are zero; the remaining coordinates are fixed. Let \(c_I(x)\) complement only the fixed coordinates and leave the varying coordinates equal to zero. Define
 \[
-J_k[x;i_1,\ldots,i_k]=(-1)^k[c(x);i_1,\ldots,i_k].
+J_k[x;I]=(-1)^k[c_I(x);I].
 \]
 
 **Theorem A.7 (complement chain involution).** With the standard cubical orientation convention,
@@ -553,7 +553,7 @@ J_k[x;i_1,\ldots,i_k]=(-1)^k[c(x);i_1,\ldots,i_k].
 B_kJ_k=J_{k-1}B_k,\qquad J_k^2=I.
 \]
 
-**Proof.** Complementation reverses each varying coordinate on a k-cell. The induced orientation change is the product of k sign reversals, hence \((-1)^k\). The boundary of an oriented cube is the alternating sum of its lower and upper coordinate faces. Complementation exchanges the lower and upper face in each varying direction; the orientation factor \((-1)^k\) converts this exchange into exactly the boundary orientation factor \((-1)^{k-1}\) on each resulting \((k-1)\)-face. Therefore the cellular map commutes with the boundary. Applying the map twice complements the fixed coordinates twice and multiplies the orientation by \((-1)^{2k}=1\), so \(J_k^2=I\). \(\square\)
+**Proof.** The coordinate-complement map is a cellular homeomorphism of the cube. On the tangent k-plane of each k-cell its derivative is \(-I_k\), so its orientation sign is \(\det(-I_k)=(-1)^k\), exactly the factor in the definition of \(J_k\). The cellular boundary is natural under cellular homeomorphisms: the image of the oriented boundary of a cell is the oriented boundary of its image. Hence \(\partial J_k=J_{k-1}\partial\), or \(B_kJ_k=J_{k-1}B_k\). Complementing the fixed coordinates twice returns the original cell, and the orientation factor squares to one, so \(J_k^2=I\). \(\square\)
 
 The theorem is a finite cellular symmetry statement. It does not identify the involution with charge conjugation, antimatter, time reversal or a second physical spacetime sheet.
 
