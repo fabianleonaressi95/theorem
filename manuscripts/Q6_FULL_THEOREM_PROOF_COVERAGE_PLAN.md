@@ -221,3 +221,21 @@ At the present PR snapshot:
 - Sakharov/SUSY, curved Mosco, Lorentzian 4-complex, spinorial continuum limit, and PSU–Anti-Twin physical dynamics remain open unless the corresponding proof obligations are actually discharged.
 
 **Release criterion:** the paper is not called complete, submitted, or publication-ready until the coverage ledger has no unclassified required records, every included theorem has its proof in the manuscript, every standard law has a verified application derivation, and every open/candidate/numerical result is labelled accurately.
+
+
+## 11. Proof extraction progress — first exact tranche
+
+The preliminary article now contains actual self-contained proofs in:
+
+- **Appendix A.1:** Q6 counts, parity bipartition, Walsh eigenbasis and combinatorial Laplacian spectrum; heat trace and finite spectral zeta corollary.
+- **Appendix A.2:** 240 square count and \(B_1B_2=0\).
+- **Appendix A.3:** induction proof that elementary square boundaries generate the full integral graph cycle lattice; ranks and \((\beta_0,\beta_1,\beta_2)=(1,0,111)\) for the square-filled 2-skeleton.
+- **Appendix A.4:** weighted finite-dimensional Hodge decomposition and harmonic/cohomology isomorphism.
+- **Appendix A.5:** cellular complement/Anti-Twin chain involution, with its finite scope explicitly delimited.
+- **Appendix B.1–B.3:** unit quaternion group, \(SU(2)\to SO(3)\) double cover and order-120 binary icosahedral preimage.
+- **Appendix B.2:** Schur's lemma in the precise finite-dimensional complex irreducible form used by the intertwiners.
+- **Appendix B.3:** curved Clifford relation induced by an invertible coframe.
+
+These are the first completed proof blocks, not evidence that the whole 27-chapter theorem closure is complete. Their source statements are to be cross-checked against the corresponding canonical cards and companion S01–S10 before final acceptance. The remaining proof tranches are: exact FEEC/Whitney identities and mass/energy relations; Vesica/barycentric/gradient laws; gauge/Dirac/Wilson/overlap; integer Q6-D5/SNF/Bessel/Fourier–Haar; 2I/Rumin/zeta/determinants; Cartan/Einstein–Cartan/teleparallel variations; PRISM/A5/supergolden; OU/FDT/Green–Kubo; and the full cross-sector dependency theorem.
+
+**Review note:** the manuscript's proof text is authored derivation. It must still be checked line-by-line against source conventions, exact orientation choices, and the canonical theorem cards. No CI or formal proof-assistant verification is claimed by this documentation change.
