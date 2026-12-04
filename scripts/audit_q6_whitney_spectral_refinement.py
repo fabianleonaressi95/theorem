@@ -229,7 +229,7 @@ def hodge1_coexact_sector_audit(mesh: Q6WhitneyMesh, harmonic_dimension: int = 1
     if harmonic_dimension != 111 or positive_modes < 1 or harmonic_dimension + positive_modes >= nf:
         raise ValueError("expected beta_2=111 and a valid positive mode count")
     coarse = build_q6_whitney_mesh(1) if mesh.n != 1 else mesh
-    coarse_basis = null_space(coarse.d1.T.toarray())
+    coarse_basis = null_space(coarse.d1.T.toarray().astype(float))
     if coarse_basis.shape != (len(coarse.faces), harmonic_dimension):
         raise AssertionError(f"unexpected coarse H2 harmonic dimension: {coarse_basis.shape}")
     coarse_face_index = {face: i for i, face in enumerate(coarse.faces)}
