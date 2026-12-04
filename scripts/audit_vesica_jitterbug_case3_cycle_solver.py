@@ -348,17 +348,191 @@ def solve(theta_c=0.7, theta_d=1.3, starts_per_chirality=3,
     }
 
 
+
+def solve_joint_parameters(starts_per_chirality=4, max_nfev=700,
+                           seed=20261204, root_tolerance=1e-8,
+                           parameter_bounds=(0.35, 2.2)):
+    """Search the full ten-dimensional system: eight phases plus theta_C/theta_D.
+
+    Phase derivatives are analytic. The two geometry-parameter columns are
+    centred finite differences of the exact cycle residual, with the panel
+    frames rebuilt at each perturbed parameter value.
+    """
+    panels = list(PANEL_LABELS)
+    branches = list(itertools.product((-1, 1), repeat=len(panels)))
+    roots, attempts = [], []
+    lower, upper = map(float, parameter_bounds)
+    h = 2e-6
+
+    def residual_and_jacobian_joint(x, chirality):
+        phases = np.asarray(x[:8], dtype=float)
+        tc, td = map(float, x[8:10])
+        _data, model = build_model(tc, td)
+        residual, phase_jac = cycle_residual_and_jacobian(
+            phases, chirality, model
+        )
+        jac = np.zeros((15, 10), dtype=float)
+        jac[:, :8] = phase_jac
+        for col, (dtc, dtd) in enumerate(((h, 0.0), (0.0, h))):
+            _dp, model_p = build_model(tc + dtc, td + dtd)
+            _dm, model_m = build_model(tc - dtc, td - dtd)
+            rp = cycle_residual_and_jacobian(
+                phases, chirality, model_p
+            )[0]
+            rm = cycle_residual_and_jacobian(
+                phases, chirality, model_m
+            )[0]
+            jac[:, 8 + col] = (rp - rm) / (2.0 * h)
+        return residual, jac, model
+
+    for branch_index, chirality_tuple in enumerate(branches):
+        chirality = np.asarray(chirality_tuple, dtype=float)
+        for start_index in range(int(starts_per_chirality)):
+            if start_index == 0:
+                phases0 = np.zeros(8, dtype=float)
+                tc0 = 1.2446686345053117
+                td0 = 1.2446686345053117
+            elif start_index == 1:
+                phases0 = np.zeros(8, dtype=float)
+                tc0 = 2.0 * np.pi / 3.0
+                td0 = 2.0 * np.pi / 3.0
+            else:
+                rng = np.random.default_rng(
+                    int(seed) + 1009 * branch_index + 9176 * start_index
+                )
+                phases0 = rng.uniform(-np.pi, np.pi, size=8)
+                tc0 = float(rng.uniform(lower + 0.03, upper - 0.03))
+                td0 = float(rng.uniform(lower + 0.03, upper - 0.03))
+            x0 = np.concatenate((phases0, [tc0, td0]))
+
+            def fun(x):
+                return residual_and_jacobian_joint(x, chirality)[0]
+
+            def jac(x):
+                return residual_and_jacobian_joint(x, chirality)[1]
+
+            result = least_squares(
+                fun, x0, jac=jac,
+                bounds=(
+                    np.concatenate((np.full(8, -np.inf), [lower, lower])),
+                    np.concatenate((np.full(8, np.inf), [upper, upper])),
+                ),
+                method="trf", max_nfev=int(max_nfev),
+                ftol=1e-12, xtol=1e-12, gtol=1e-12,
+            )
+            residual, _jac, model = residual_and_jacobian_joint(
+                result.x, chirality
+            )
+            residual_norm = float(np.linalg.norm(residual))
+            record = {
+                "branch_index": branch_index,
+                "chirality": list(chirality_tuple),
+                "start_index": start_index,
+                "theta_C": float(result.x[8]),
+                "theta_D": float(result.x[9]),
+                "success": bool(result.success),
+                "nfev": int(result.nfev),
+                "cost": float(result.cost),
+                "cycle_residual_norm": residual_norm,
+            }
+            attempts.append(record)
+            if residual_norm > root_tolerance:
+                continue
+
+            checked = reconstruct(result.x[:8], chirality, model)
+            admissible = (
+                checked["max_plane_residual"] <= PLANE_TOL
+                and checked["max_squared_edge_residual"] <= METRIC_TOL
+                and checked["max_cycle_residual"] <= root_tolerance
+                and checked["centroid_norm"] <= 1e-7
+            )
+            degenerate = (
+                checked["minimum_physical_joint_separation"] <= SEPARATION_TOL
+            )
+            status = (
+                "NONDEGENERATE_ROOT" if admissible and not degenerate else
+                "DEGENERATE_ROOT" if admissible and degenerate else
+                "CYCLE_ROOT_FAILED_INDEPENDENT_CHECK"
+            )
+            if status == "CYCLE_ROOT_FAILED_INDEPENDENT_CHECK":
+                continue
+            phases = np.asarray(result.x[:8]) % TAU
+            duplicate = any(
+                root["status"] == status
+                and tuple(root["chirality"]) == chirality_tuple
+                and abs(root["theta_C"] - float(result.x[8])) < 1e-6
+                and abs(root["theta_D"] - float(result.x[9])) < 1e-6
+                and _phase_distance(root["phases"], phases) < 1e-6
+                for root in roots
+            )
+            if not duplicate:
+                roots.append({
+                    "status": status,
+                    "chirality": list(chirality_tuple),
+                    "phases": phases.tolist(),
+                    "theta_C": float(result.x[8]),
+                    "theta_D": float(result.x[9]),
+                    **checked,
+                })
+
+    nondegenerate = sum(r["status"] == "NONDEGENERATE_ROOT" for r in roots)
+    degenerate = sum(r["status"] == "DEGENERATE_ROOT" for r in roots)
+    return {
+        "status": (
+            "NONDEGENERATE_ROOTS_FOUND" if nondegenerate else
+            "DEGENERATE_ROOTS_ONLY" if degenerate else
+            "NO_ROOT_FOUND_IN_SEARCH"
+        ),
+        "unknowns": [
+            "phi_K123", "phi_K124", "phi_K135", "phi_K145",
+            "phi_K236", "phi_K246", "phi_K356", "phi_K456",
+            "theta_C", "theta_D",
+        ],
+        "search": {
+            "chirality_branches": len(branches),
+            "branches_visited": len(branches),
+            "starts_per_chirality": int(starts_per_chirality),
+            "total_starts": len(attempts),
+            "max_nfev_per_start": int(max_nfev),
+            "seed": int(seed),
+            "parameter_bounds": [lower, upper],
+            "geometry_parameter_jacobian": "centred finite differences, h=2e-6",
+            "phase_jacobian": "analytic",
+            "root_tolerance": float(root_tolerance),
+        },
+        "cycle_basis": {
+            "edge_count": 12,
+            "vertex_count": 8,
+            "cycle_rank": 5,
+            "scalar_residual_count": 15,
+        },
+        "attempt_count": len(attempts),
+        "root_count": len(roots),
+        "nondegenerate_root_count": nondegenerate,
+        "degenerate_root_count": degenerate,
+        "roots": roots,
+        "attempts": attempts,
+        "epistemic_note": (
+            "This is a finite deterministic search over all 256 chirality branches "
+            "and the stated starts. Roots pass independent plane, metric and 66-pair "
+            "separation checks. Failure to find a nondegenerate root is not a proof "
+            "of nonexistence; certified interval/algebraic exclusion remains open."
+        ),
+        "mechanical_lift_status": "NOT_ESTABLISHED",
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--theta-c", type=float, default=0.7)
     parser.add_argument("--theta-d", type=float, default=1.3)
-    parser.add_argument("--starts-per-chirality", type=int, default=3)
+    parser.add_argument("--starts-per-chirality", type=int, default=4)
     parser.add_argument("--max-nfev", type=int, default=500)
     parser.add_argument("--seed", type=int, default=20261204)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    report = solve(args.theta_c, args.theta_d, args.starts_per_chirality,
-                   args.max_nfev, args.seed)
+    report = solve_joint_parameters(args.starts_per_chirality, args.max_nfev,
+                                    args.seed)
     rendered = json.dumps(report, indent=2)
     print(rendered)
     if args.output:
