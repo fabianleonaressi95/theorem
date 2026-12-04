@@ -56,7 +56,7 @@ This internal tangent is an exact algebraic vector, not an SVD vector widened af
 
 ## 3. Outward-rounded interval rank certificates
 
-All exact algebraic entries are embedded into 100-decimal-digit outward-rounded mpmath intervals. The algebraic-number-field representation is evaluated by interval Horner arithmetic. Floating-point pivoting was used only to select the fixed row/column minors; every pivot and determinant is independently checked with interval arithmetic.
+All exact algebraic entries are embedded into 100-decimal-digit outward-rounded `mpmath.iv` intervals. The algebraic-number-field representation is evaluated by interval Horner arithmetic. Floating-point pivoting was used only to select the fixed row/column minors; every pivot and determinant is independently checked with interval arithmetic.
 
 ### Jacobian minor
 
