@@ -1,4 +1,5 @@
 name: Q6 projected face flux and boundary-chain audit
+# Includes calibration-derived Q6-to-3D embedding and physical cycle-route tests.
 
 on:
   pull_request:
