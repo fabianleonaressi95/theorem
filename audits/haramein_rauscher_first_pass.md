@@ -169,29 +169,31 @@ The following is a transcription of the displayed equations, checked against the
 
 ### 11.1 Equation (14): proposed torque tensor
 
-The displayed expression is
+The dedicated source-image audit gives the page-156 expression as
 
 \[
-\tau_{\mu\nu}=\frac{\Theta_{\mu\nu}\,W r^4}{4\pi R^2}.
+\tau_{\mu\nu}=\frac{\pi W r^4\Theta_{\mu\nu}}{2R}.
 \tag{14}
 \]
 
-The accompanying text calls \(W\) a generalized modulus associated with the shear tensor of a fluid-torsion medium, calls \(R\) a scalar curvature path in \(U_4\), and calls \(r\) the radius of twist. It states that this is a tensor form usable in Einstein's field equations. The preceding rod formula (12) is
+The preceding mechanical expression (12) is
 
 \[
-\tau=\frac{M r^4\Theta}{4\pi d},
+\tau=\frac{\pi M r^4\Theta}{2d},
 \]
 
-where \(M\) is the shear modulus, \(d\) the rod length and \(\Theta\) the twist angle. The paper explicitly assigns torque units dyne-cm to (12).
+with \(M\) the shear modulus, \(d\) the rod length and \(\Theta\) the twist angle. The paper assigns torque units (force × length) to this mechanical expression. In (14), the text describes \(W\) as a generalized modulus, \(r\) as the twist radius, and \(R\) as a scalar curvature path in \(U_4\).
 
-**Dimensional gate for (14).** If \(W\) has the ordinary shear-modulus dimensions \([W]=\mathrm{force}/\mathrm{length}^2\), and both \(r\) and \(R\) are lengths, then
+**Dimensional gate for (14).** If \([W]=\mathrm{force}/L^2\), \([r]=[R]=L\), and \(\Theta_{\mu\nu}\) is dimensionless, then
 
 \[
-[W r^4/R^2]= (\mathrm{force}/L^2)L^2=\mathrm{force},
+[W r^4/R]=(F L^{-2})L^4L^{-1}=FL,
 \]
 
-not torque. This is a conditional calculation: the paper's generalized \(W\) and its scalar \(R\) need an explicit dimensional definition. The source does not provide one unambiguously in the paragraph defining (14). If \(W\) is assigned a different dimension, that assignment must be stated and physically justified. In addition, \(\Theta_{\mu\nu}\) must be defined as a genuine rank-two spacetime tensor (including its index variance and transformation law), not merely described as a rotation tensor.
+which is torque, not force. This is compatible with the mechanical dimensions of (12). It does **not** establish that \(\tau_{\mu\nu}\) is a stress-energy density: a torque has dimensions of energy, whereas a local stress-energy density has dimensions of energy per volume. The tensorial definition, index symmetries, and transformation law of \(\Theta_{\mu\nu}\), and the precise dimensions/geometric meaning of \(W\) and \(R\), remain proof obligations.
 
+**Correction to the earlier draft text:** the previous expression \(\Theta_{\mu\nu}Wr^4/(4\pi R^2)\) and its resulting force-dimension calculation are inconsistent with the dedicated page-image transcription. Use the expression above as the current transcription, subject to independent second-source verification.
+ 
 ### 11.2 Equations (38)–(44): Planck rescaling and field equation
 
 The page image of p. 160 gives (38) as
