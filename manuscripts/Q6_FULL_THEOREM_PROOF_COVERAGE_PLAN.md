@@ -286,3 +286,18 @@ Appendix C now also contains:
 - **C.8 (T069):** finite law of total covariance and Walsh action under a specified bit-flip mask, explicitly distinguishing the canonical graph antipode (\oplus63) from the RGS coordinate inversion (\oplus7).
 
 The archived extraction of (g\mapsto g\oplus7) from the RGS coordinate matrices is still not independently replayed here. The paper therefore states the embedding theorem conditionally on that documented convention, rather than upgrading the archive claim.
+
+
+## 16. Proof extraction progress — Q6–D5 Wilson fibre and Bergman boundary
+
+Appendix G now contains:
+
+- **G.1 (T005):** absolute convergence and positivity of the Wilson fibre sum, with the exact Fourier–Haar representation on the 68-torus annihilator.
+- **G.2 (T006):** Pontryagin-dual proof that quotienting by the 63-dimensional vertex gauge subgroup yields an effective 5-torus, with character lattice (Z_1/Lcongmathbb Z^5).
+- **G.3 (T007):** exact gauge-averaged Fourier series and grouping by fibre classes.
+- **G.4 (T002):** the D5 Bergman determinant and volume density (N^{-5}), with its normalization separated from Liouville volume.
+- **G.5 (T003, T008):** the finite-scale atomic-versus-absolutely-continuous no-go and a quantitative sufficient weak-convergence criterion.
+- **G.6 (T009):** the conditional rank-five Gaussian quotient form and the distinction between an integer theta sum and its continuous Gaussian approximation.
+- **G.7 (T001):** the fixed-spatial-lattice temporal Wilson strong limit, explicitly not a spatial continuum limit.
+
+The Wilson-to-Bergman identification remains open: no map/refinement family, tightness, derived push-forward density or proof of the required cell-mass convergence has been supplied. The finite-coupling positive-support theorem also excludes a hard cutoff at finite \\(\\beta>0\\).
