@@ -192,6 +192,10 @@ def _local_star_flux_residual(n_fine: int, A, B, coarse, fine):
     Ad = A.toarray()
     worst = 0.0
     worst_support = 0
+    row_norm_min = float("inf")
+    row_norm_max = 0.0
+    zero_rows = 0
+    tested_rows = 0
     for row, point in enumerate(fine.vertices):
         # Isolate face-interior nodes: exactly two coordinates are interior.
         # Boundary/edge nodes belong to several coarse face stars and are not
@@ -213,10 +217,18 @@ def _local_star_flux_residual(n_fine: int, A, B, coarse, fine):
         local = Bd[ids, :]
         coeff, *_ = sla.lstsq(local.T, Ad[row, :], cond=1e-12)
         residual = Ad[row, :] - local.T @ coeff
-        worst = max(worst, float(np.linalg.norm(residual)) /
-                    max(float(np.linalg.norm(Ad[row, :])), 1e-300))
+        row_norm = float(np.linalg.norm(Ad[row, :]))
+        row_norm_min = min(row_norm_min, row_norm)
+        row_norm_max = max(row_norm_max, row_norm)
+        zero_rows += int(row_norm < 1e-13)
+        tested_rows += 1
+        worst = max(worst, float(np.linalg.norm(residual)) / max(row_norm, 1e-300))
     return {"max_relative_local_star_residual": worst,
-            "max_parent_star_vertex_count": worst_support}
+            "max_parent_star_vertex_count": worst_support,
+            "face_interior_rows_tested": tested_rows,
+            "zero_flux_rows_below_1e-13": zero_rows,
+            "face_interior_row_norm_min": row_norm_min,
+            "face_interior_row_norm_max": row_norm_max}
 
 
 def flux_intertwining_report(n_fine: int) -> dict:
@@ -226,8 +238,15 @@ def flux_intertwining_report(n_fine: int) -> dict:
     B = (coarse.d0.T @ coarse.mass1).tocsr()
     result = _rowspace_defect(A, B)
     result["refinement"] = f"1->{n_fine}"
-    result["commuting_d0_nnz"] = int((fine.d0 @ P0 - P1 @ coarse.d0).nnz)
-    result["commuting_d1_nnz"] = int((fine.d1 @ P1 - P2 @ coarse.d1).nnz)
+    comm0 = (fine.d0 @ P0 - P1 @ coarse.d0).tocsr()
+    comm1 = (fine.d1 @ P1 - P2 @ coarse.d1).tocsr()
+    result["commuting_d0_nnz_raw"] = int(comm0.nnz)
+    result["commuting_d1_nnz_raw"] = int(comm1.nnz)
+    result["commuting_d0_frobenius"] = float(np.linalg.norm(comm0.data))
+    result["commuting_d1_frobenius"] = float(np.linalg.norm(comm1.data))
+    result["commuting_max_abs"] = max(
+        float(np.max(np.abs(comm0.data), initial=0.0)),
+        float(np.max(np.abs(comm1.data), initial=0.0)))
     result["local_star"] = _local_star_flux_residual(n_fine, A, B, coarse, fine)
     return result
 
@@ -261,8 +280,10 @@ def common_refinement_2_to_3_report() -> dict:
         "counts_n2": list(c2.cell_counts),
         "counts_n3": list(c3.cell_counts),
         "counts_n6": list(common_a.cell_counts),
-        "commuting_2_to_6_d0_nnz": int((common_a.d0 @ P0_26 - P1_26 @ c2.d0).nnz),
-        "commuting_3_to_6_d0_nnz": int((common_b.d0 @ P0_36 - P1_36 @ c3.d0).nnz),
+        "commuting_2_to_6_d0_nnz_raw": int((common_a.d0 @ P0_26 - P1_26 @ c2.d0).nnz),
+        "commuting_3_to_6_d0_nnz_raw": int((common_b.d0 @ P0_36 - P1_36 @ c3.d0).nnz),
+        "commuting_2_to_6_d0_frobenius": float(np.linalg.norm((common_a.d0 @ P0_26 - P1_26 @ c2.d0).data)),
+        "commuting_3_to_6_d0_frobenius": float(np.linalg.norm((common_b.d0 @ P0_36 - P1_36 @ c3.d0).data)),
         "direct_2_to_3_nested_inclusion": False,
     })
     return result
@@ -283,7 +304,7 @@ def build_report() -> dict:
         "non_nested_2_to_3": common_refinement_2_to_3_report(),
         "interpretation": {
             "criterion": "ker(delta_c) subset ker(delta_f I1) iff row(d0_f^T M1_f I1) is contained in row(d0_c^T M1_c).",
-            "structural_probe": "The local_star residual tests whether each fine-vertex flux row can be represented using only coarse divergence rows in its parent-face star. A small n=2 residual supports a local flux-balance explanation; it is not assumed in advance.",
+            "structural_probe": "The local_star residual tests whether each face-interior fine-vertex flux row can be represented using only the four coarse divergence rows at its parent-face corners. A large n=2 residual falsifies this strictly cell-local explanation even though the global row-space relation holds; the mechanism must be more global or use a larger coarse star.",
             "non_nested_warning": "Uniform n=2 and n=3 grids are not nested. The 2->3 result is for the stated common-refinement L2 projection, not a Whitney inclusion.",
         },
     }
