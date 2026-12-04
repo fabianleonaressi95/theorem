@@ -19,8 +19,11 @@ on:
       - "audits/aquarius_ohm_kirchhoff.py"
       - "audits/aquarius_q6_ac_impedance.py"
       - "audits/aquarius_q6_em_bridge.py"
+      - "audits/aquarius_rotating_field_flux.py"
       - "research/AQUARIUS_Q6_AC_IMPEDANCE_MUTUAL_INDUCTANCE_2026-12-04.md"
+      - "research/AQUARIUS_ROTATING_FIELD_FLUX_MAP_2026-12-04.md"
       - "tests/test_aquarius_ohm_kirchhoff.py"
+      - "tests/test_aquarius_rotating_field_flux.py"
       - ".github/workflows/aquarius-ohm-kirchhoff.yml"
 
 jobs:
