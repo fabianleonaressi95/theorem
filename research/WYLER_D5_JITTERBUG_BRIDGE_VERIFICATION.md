@@ -174,6 +174,22 @@ docs/Q6_D5_D4_LIOUVILLE_BRIDGE.md and
 reports/m3_d4_orbit_edge_hodge_exact_2026-12-04.json. The strengthened
 reproduction tests are in tests/test_m3_d4_orbit_edge_hodge.py.
 
+**Coupling-normalization boundary:** the exact coexact inverse trace
+\(12221/420\) is a finite propagator sum, not the coefficient of
+\(F\wedge\star F\). For a lattice gauge cochain the bare quadratic action
+has the form
+\[
+S_{\rm lat}[A]=\frac{1}{2g_0^2}\|B_2^TA\|^2,
+\]
+so the coupling is the prefactor, not the inverse trace. An induced
+\(F^2\) coefficient requires an explicitly background-dependent,
+gauge-covariant operator \(\mathcal K[A]\) and the second variation of
+\(\frac12\operatorname{Tr}'\log\mathcal K[A]\), followed by a proved
+four-dimensional continuum limit and a declared renormalization scheme.
+The D4-orbit complex has three harmonic modes; the original cubical Q6
+2-skeleton has \(\beta_1=0\). These distinct complexes cannot share their
+zero-mode count by assumption.
+
 ## What would count as progress (falsifiable)
 
 - [x] `π⁵/(2⁴·5!)` identified as the Lie-ball (type-IV) volume
