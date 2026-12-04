@@ -114,3 +114,91 @@ The current flat periodic P1 Mosco theorem in Appendix I is a reference result o
 The test suite checks: \(D_1D_0=0\); compact curvature and Wilson-action gauge invariance; \(\tau_1U\tau_1=U^{-1}\); Poisson compatibility, zero-mean gauge, residual and nonnegative energy; and \(\operatorname{rank}L_0=63\). Numerical tolerances apply only to floating-point solves and exponentials; the incidence identity is integer exact.
 
 Open items are: spacetime/temporal-link construction; source and Noether continuity derivation; physical charge-unit calibration; RGS-compatible positive Hodge star; Coulomb Green convergence; and the relation, if any, between the Anti-Twin involution and physical charge conjugation. No values \(1/2,1/120,1/240\) are inserted: none is derived as an electromagnetic coupling by the present construction.
+
+
+## 7. Green–Kubo response on a finite Q6 state space
+
+This section imports and specializes the finite Green–Kubo result already proved as S46 in Appendix I of the parent manuscript. It does not claim a new continuum fluctuation–dissipation theorem. The distinction between the two Green operators is essential:
+
+- the **Poisson Green operator** \(G_0=L_0^\dagger\) maps a static charge source to a static potential;
+- the **Green–Kubo time integral** maps a declared equilibrium current-correlation function to a linear-response coefficient.
+
+They are not interchangeable. The former is a spatial inverse of an elliptic operator; the latter is an integral of a temporal correlation.
+
+Let \(A=A^T\succeq0\) be a finite relaxation operator on a real state space, \(\Sigma=\Sigma^T\succeq0\) a proposed equilibrium covariance, and let \(B=(b_1,\ldots,b_m)\) collect current observables (for example, three components of a total current, once a spatial embedding and physical current map have been fixed). Define
+\[
+C(t)=B^T e^{-At}\Sigma B,\qquad t\ge0.
+\]
+If \(P_\lambda\) denotes the orthogonal spectral projector of \(A\), then
+\[
+C(t)=\sum_{\lambda\in\sigma(A)}
+e^{-\lambda t}B^TP_\lambda\Sigma B.
+\]
+The ordinary improper integral converges exactly when the full zero-mode coefficient vanishes:
+\[
+B^TP_0\Sigma B=0.
+\]
+Under this condition,
+\[
+\boxed{\int_0^\infty C(t)\,dt
+=B^TA^+\Sigma B.}
+\]
+Otherwise a non-decaying current component remains and the ordinary integral diverges. The code reports this obstruction rather than silently deleting it.
+
+For a classical equilibrium current \(J\), the conventional conductivity tensor is
+\[
+\sigma_{ij}=\frac{1}{k_BT\,\mathcal V}
+\int_0^\infty
+\langle J_i(t)J_j(0)\rangle_{\rm eq}\,dt,
+\]
+subject to the usual equilibrium, stationarity, thermodynamic-limit and convergence hypotheses. The finite code's normalized matrix
+\[
+R_{\rm GK}=\frac{1}{k_BT\,\mathcal V}B^TA^+\Sigma B
+\]
+has this physical interpretation only after \(B,A,\Sigma\), time units, temperature and volume have been calibrated to the actual current process. Until then it is a finite response functional, not a predicted conductivity or a derived value of \(\varepsilon_0\).
+
+### Stationary OU consistency
+
+If the declared relaxation model is the Ornstein–Uhlenbeck process
+\[
+dX_t=-AX_t\,dt+Q^{1/2}dW_t,
+\]
+a stationary covariance \(\Sigma\) must satisfy the Lyapunov equation
+\[
+A\Sigma+\Sigma A=Q,\qquad Q\succeq0.
+\]
+The implementation computes this implied noise covariance and reports whether it is positive semidefinite. This is a consistency check, not an independent derivation of the equilibrium measure. In particular, symmetry and positivity of \(A,\Sigma\) alone do not guarantee that the proposed pair is a stationary OU covariance.
+
+### How this couples to Q6 electromagnetism
+
+The intended chain is now explicit:
+1. the cochain incidence matrices \(D_0,D_1\) define the finite gauge geometry;
+2. \(L_0=D_0^TW_1D_0\) and \(G_0=L_0^\dagger\) define the static charge-to-potential map;
+3. a separately specified gauge-compatible dynamics and current observable \(B\) define \(A,\Sigma\);
+4. the Green–Kubo integral gives the finite current-response matrix, provided its zero-mode test passes;
+5. only a proved refinement/continuum limit and physical calibration can identify this response with conductivity, mobility or another measured transport coefficient.
+
+The finite graph Poisson solve does not determine the current autocorrelation, and Green–Kubo does not by itself determine the Coulomb Green kernel. A complete electromagnetic derivation must couple both sectors through one action/dynamics, derive the continuity equation and Ward identity, and prove that the current observable is gauge invariant (or appropriately covariant) and conserved.
+
+### Quantitative unit test
+
+For \(A=\operatorname{diag}(1,2)\), \(\Sigma=\operatorname{diag}(2,3)\), and \(B=I\),
+\[
+C(t)=\operatorname{diag}(2e^{-t},3e^{-2t}),\qquad
+\int_0^\infty C(t)dt=\operatorname{diag}(2,3/2).
+\]
+For \(A=\operatorname{diag}(0,2)\), \(\Sigma=I\), an observable overlapping the first coordinate has a nonzero zero-mode coefficient and its integral diverges; an observable supported only on the second coordinate has integral \(1/2\). These cases are covered by the tests.
+
+## 8. Updated open obligations
+
+The exact finite additions now include compact \(U(1)\), the Anti-Twin opposite-weight doublet, the graph Poisson solve, and the spectral Green–Kubo response functional with a zero-mode convergence test and OU Lyapunov consistency check. The following remain open:
+
+- derive the spacetime/temporal-link action and source coupling on the RGS carrier;
+- derive the discrete continuity equation and gauge Ward identity from that action;
+- construct the physical current observable from matter/gauge degrees of freedom rather than supplying \(B\);
+- derive or calibrate the equilibrium covariance and relaxation generator;
+- prove the Coulomb Green-kernel limit and the Green–Kubo/linear-response limit under a common refinement scheme;
+- calibrate SI charge, time, temperature and volume scales;
+- establish any physical interpretation of the Anti-Twin sheet exchange.
+
+The finite Green–Kubo integral S46 in Appendix I is reused as a proved algebraic result under its stated hypotheses. This implementation adds a reproducible numerical interface and explicit OU consistency diagnostics; it does not upgrade S46 into a physical transport theorem.
