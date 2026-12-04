@@ -289,3 +289,21 @@ An independent execution of the same finite combinatorial construction gives:
 |E_{\rm internal}|=96,\quad |E_{\rm cross}|=96.
 \]
 The tests validate only this graph factorization. They do not validate tetrahedral coordinates, face incidence, a physical vector field, or the Haramein 64→512 refinement.
+
+
+### 10.4 Signed-sum geometry: each block is a translated 3-parallelotope
+
+Combine this block split with the six-antipodal-axis candidate from `research/q6_haramein_64_tetrahedra_correspondence_2026-12-04.md`. Write the six axes as \(n_1,\ldots,n_6\), and split the label as \(b=(s\mid t)\). Then
+\[
+X(s,t)=\sum_{i=1}^{3}(-1)^{s_i}n_i+
+       \sum_{j=1}^{3}(-1)^{t_j}n_{j+3}
+       =A_s+B_t.
+\]
+For fixed \(s\), the eight points are a translate by \(A_s\) of the eight signed sums of \(n_4,n_5,n_6\). If these three vectors are linearly independent, they are the eight vertices of a 3-parallelotope (a possibly oblique parallelepiped); its 12 edges are exactly the induced Q3 edges. The eight values of \(s\) give eight translated copies, with cross-block Q6 edges changing one of the first three signs.
+
+This is the most concrete geometric interpretation of the factorization so far:
+- each candidate 8-tetrahedron star block has the combinatorics of a Q3;
+- under the signed-sum embedding, each block has the geometry of a translated 3-parallelotope;
+- the full 64-state set is the sum of two 3-generator signed-sum sets.
+
+It is **not** yet a tetrahedralization of the parallelotope. Eight tetrahedra do not follow from eight parallelotope vertices without an explicit subdivision, and a parallelotope has six quadrilateral boundary faces rather than four triangular faces. The next geometric test must determine whether the eight tetrahedra in a Haramein star can be placed/labelled so their centroids or transport channels correspond to these eight points, and whether their face incidence realizes the Q3 edges without overlap or missing faces.
