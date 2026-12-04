@@ -172,7 +172,12 @@ jobs:
       - name: Test M_T second-order compatibility and step refinement
         run: python -m unittest discover -s tests -p "test_vesica_jitterbug_mt_second_order.py" -v
       - name: Audit full 64-TG graph-harmonic lift along Gray Jitterbug path
-        run: python audits/audit_64tg_gray_harmonic_lift.py
+        run: python audits/audit_64tg_gray_harmonic_lift.py --output 64tg-gray-harmonic-lift-report.json
+      - name: Upload full 64-TG lift report
+        uses: actions/upload-artifact@v4
+        with:
+          name: 64tg-gray-harmonic-lift-report
+          path: 64tg-gray-harmonic-lift-report.json
       - name: Test full 64-TG harmonic lift and cell orientation diagnostics
         run: python -m unittest discover -s tests -p "test_64tg_gray_harmonic_lift.py" -v
       - name: Test deterministic Case-3 multistart panel-lift scan
