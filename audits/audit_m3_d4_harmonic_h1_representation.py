@@ -137,6 +137,10 @@ def run_audit():
         raise ArithmeticError("D4 generator order relation failed")
     if rho_S * rho_R * rho_S != rho_R.inv():
         raise ArithmeticError("D4 conjugation relation failed")
+    if any(not entry.is_Integer for matrix in (rho_R, rho_S) for entry in matrix):
+        raise ArithmeticError("generator matrices are not integral in the computed basis")
+    if rho_R != -identity3 or rho_S != identity3:
+        raise ArithmeticError("unexpected harmonic D4 generator matrices")
 
     return {
         "audit": "M3_D4_HARMONIC_H1_REPRESENTATION",
