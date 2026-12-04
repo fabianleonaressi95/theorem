@@ -77,10 +77,6 @@ def grid_two_skeleton(n):
     edges = set()
     edge_to_faces = defaultdict(set)
     vertex_link_edges = defaultdict(set)
-    from itertools import combinations, product
-    vertices = list(product(range(n + 1), repeat=6))
-    edges = set()
-    edge_to_faces = defaultdict(set)
     for v in vertices:
         for axis in range(6):
             if v[axis] < n:
