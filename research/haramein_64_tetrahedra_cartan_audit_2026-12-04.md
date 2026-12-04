@@ -513,10 +513,6 @@ The construction starts with eight 3-balls and glues consecutive balls along one
 
 The executable audit is scripts/audit_q6_connected_octahedral_chain_64_tetrahedra.py; focused regression tests are tests/test_q6_connected_octahedral_chain_64_tetrahedra.py. The dedicated workflow .github/workflows/q6-connected-octahedral-chain.yml runs the exact construction and tests.
 
-### 14.4 What is connected—and what remains open
-
-This is now a **connected, orientable, face-to-face PL 3-ball** with 64 tetrahedra and an explicit Q6 labelling. It is stronger than the disjoint-star construction in Section 13.
-
 ### 14.4 Exact global Euclidean realization
 
 The face gluings admit an explicit straight-line realization in one Euclidean \(\mathbb R^3\). Let
@@ -553,6 +549,8 @@ We then apply the **exact separating-axis theorem** to every pair of octahedra. 
 
 The code records the rational centres and rotation matrices and performs this exact SAT audit in audit_global_embedding; the focused tests require all 28 pairwise checks to pass. Consequently the connected tetrahedral complex is not merely abstract: it has a **global non-overlapping Euclidean realization as a face-to-face chain of eight octahedra, each subdivided into eight tetrahedra**.
 
-### 14.5 Remaining structural limits\n\nOnly seven of the twelve prefix-Q3 transitions are used as face gluings (a Hamiltonian path). The other five prefix transitions remain labelled inter-star channels, not additional face adjacencies. This is forced by the local face budget: each tetrahedron already has three internal face-neighbours and has only one outer face available. We do not identify all six Q6 generators with six tetrahedral face-neighbours, which is impossible for a tetrahedron.
+### 14.5 Remaining structural limits
+
+Only seven of the twelve prefix-Q3 transitions are used as face gluings (a Hamiltonian path). The other five prefix transitions remain labelled inter-star channels, not additional face adjacencies. This is forced by the local face budget: each tetrahedron already has three internal face-neighbours and has only one outer face available. We do not identify all six Q6 generators with six tetrahedral face-neighbours, which is impossible for a tetrahedron.
 
 **Status:** exact Q6 labelling; exact rational global embedding; exact separating-axis non-overlap audit; orientable PL 3-ball and manifold-link checks. Equivalence to Haramein's specific coordinates and the 40+24 construction remains open.
