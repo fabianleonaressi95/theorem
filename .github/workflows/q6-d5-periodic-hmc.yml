@@ -8,15 +8,6 @@ on:
       - 'tests/test_q6_d5_periodic_hmc.py'
       - 'scripts/run_q6_d5_periodic_hmc_ti.py'
       - '.github/workflows/q6-d5-periodic-hmc.yml'
-  push:
-    branches:
-      - research/q6-d5-replica-exchange-ti-2026-12-04
-    paths:
-      - 'src/rgs_q6_d5_periodic_hmc.py'
-      - 'tests/test_q6_d5_periodic_hmc.py'
-      - 'scripts/run_q6_d5_periodic_hmc_ti.py'
-      - '.github/workflows/q6-d5-periodic-hmc.yml'
-
 permissions:
   contents: read
 
@@ -51,7 +42,7 @@ jobs:
           PYTHONPATH: .
         run: >-
           python scripts/run_q6_d5_periodic_hmc_ti.py
-          --beta-max 2 --replicas 18 --chains 3 --samples 300 --burnin 300 --beta-ladder 0,0.1666667,0.3333333,0.45,0.5,0.525,0.55,0.575,0.6,0.625,0.65,0.675,0.75,0.9,1.1,1.35,1.65,2
+          --beta-max 2 --replicas 18 --chains 3 --samples 1200 --burnin 600 --beta-ladder 0,0.1666667,0.3333333,0.45,0.5,0.525,0.55,0.575,0.6,0.625,0.65,0.675,0.75,0.9,1.1,1.35,1.65,2
           --step-size 0.16 --leapfrog-steps 10 --seed 20261204
           --output reports/q6_d5_periodic_hmc_ti_pilot_ci.json
       - name: Upload Q6 HMC/TI diagnostic
