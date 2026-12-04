@@ -99,6 +99,10 @@ on:
       - "tests/test_vesica_jitterbug_case3_second_order.py"
       - "scripts/audit_vesica_jitterbug_case3_panel_lift_multistart.py"
       - "tests/test_vesica_jitterbug_case3_panel_lift_multistart.py"
+      - "audits/audit_64tg_gray_harmonic_lift.py"
+      - "tests/test_64tg_gray_harmonic_lift.py"
+      - "data/64tg_fcc_coordinates.json"
+      - "audits/jitterbug_gray_kinematics.py"
       - ".github/workflows/vesica-jitterbug-frame-transport.yml"
   workflow_dispatch:
 
