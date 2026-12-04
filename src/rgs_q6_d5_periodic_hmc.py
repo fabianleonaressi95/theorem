@@ -139,9 +139,10 @@ def thermodynamic_integration(
 ):
     """Empirical trapezoidal TI for log integral of exp(beta*(sum cos-E))."""
     t = np.asarray(edge_map, dtype=float)
-    if t.ndim != 2 or grid_points < 2 or chains < 2:
-        raise ValueError("need a matrix edge_map, >=2 grid points and >=2 chains")
-    grid = np.linspace(0.0, float(beta_max), int(grid_points))
+    beta_max = float(beta_max)
+    if t.ndim != 2 or not math.isfinite(beta_max) or beta_max < 0 or grid_points < 2 or chains < 2:
+        raise ValueError("need a matrix edge_map, finite beta_max >= 0, >=2 grid points and >=2 chains")
+    grid = np.linspace(0.0, beta_max, int(grid_points))
     rows = []
     for i, beta in enumerate(grid):
         runs = []
@@ -163,7 +164,7 @@ def thermodynamic_integration(
             "mean_abs_energy_errors": [run["mean_abs_energy_error"] for run in runs],
         })
     means = np.array([row["observable_mean"] for row in rows])
-    log_integral = float(np.trapezoid(means, grid))
+    log_integral = float(np.sum(0.5 * (means[:-1] + means[1:]) * np.diff(grid)))
     return {
         "audit": "Q6_D5_PERIODIC_HMC_THERMODYNAMIC_INTEGRATION_PILOT_V1",
         "beta_grid": rows,
