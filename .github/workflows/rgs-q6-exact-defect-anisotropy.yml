@@ -1,0 +1,28 @@
+name: RGS Q6 codifferential defect anisotropy
+
+on:
+  push:
+    paths:
+      - "scripts/audit_rgs_q6_exact_defect_anisotropy.py"
+      - "tests/test_rgs_q6_exact_defect_anisotropy.py"
+      - ".github/workflows/rgs-q6-exact-defect-anisotropy.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_rgs_q6_exact_defect_anisotropy.py"
+      - "tests/test_rgs_q6_exact_defect_anisotropy.py"
+      - ".github/workflows/rgs-q6-exact-defect-anisotropy.yml"
+  workflow_dispatch:
+
+jobs:
+  defect-anisotropy:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip numpy scipy pytest
+      - run: python -m compileall -q scripts/audit_rgs_q6_exact_defect_anisotropy.py
+      - run: python -m pytest -q tests/test_rgs_q6_exact_defect_anisotropy.py
