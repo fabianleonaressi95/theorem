@@ -16,7 +16,7 @@ import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.sparse.linalg import splu
 
-from scripts.audit_q6_feec_eigenspace_transport import _hodge1_eigensystem
+from scripts.audit_q6_feec_eigenspace_transport import _hodge1_eigensystem, _m_orthonormalize
 from scripts.audit_q6_feec_commuting_prolongation import build_commuting_prolongations
 from scripts.audit_q6_feec_mass_isometry import assemble_l2_masses
 from scripts.audit_q6_feec_pullback_hodge_energy import _hodge_parts
@@ -75,6 +75,9 @@ def _commutant_dimension(representations, tol=1e-8):
 
 def excess_symmetry_audit(n_values=(2, 3, 4), coarse_k=6, cluster_size=3):
     coarse, M1c, coarse_values, X, _ = _hodge1_eigensystem(1, coarse_k)
+    # eigsh returns generalized eigenvectors normalized in M1, but explicitly
+    # re-orthonormalize to make the coordinate representation auditable.
+    X = _m_orthonormalize(X, M1c)
     Mc = assemble_l2_masses(coarse)
     delta_c, _, _ = _hodge_parts(coarse, Mc)
 
