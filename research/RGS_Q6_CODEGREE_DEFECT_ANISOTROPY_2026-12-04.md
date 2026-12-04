@@ -62,6 +62,22 @@ maximum absolute overlap:
 Thus the principal axes are already comparatively stable at n=3 to n=4.
 This is finite-level stability, not proof of convergence.
 
+
+### Alignment with the archived K0 anisotropy
+
+As a separate comparison, the K0-restricted form and defect form were both
+whitened by the same coarse FEEC sector Gram before comparing their principal
+axes. The matched angular offsets are not small:
+
+- A: approximately 24.0°–45.4° over n=2,3,4.
+- B: approximately 34.3°–52.9° over n=2,3,4.
+
+They are nevertheless stable from n=3 to n=4. This means the defect has its
+own anisotropy orientation: it is not simply a scalar amplification of the
+archived K0 anisotropy. The detailed matched overlaps and angles are in the
+JSON report. This comparison is made in the common sector-whitened FEEC
+frame, not by comparing raw-coordinate eigenvectors.
+
 ## Reproduction
 
 ```bash
