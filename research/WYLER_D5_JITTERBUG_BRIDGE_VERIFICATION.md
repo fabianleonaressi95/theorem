@@ -179,9 +179,19 @@ tests in `tests/test_q6_d5_schur_propagator.py`).
 **Still open for Step 4:** (a) the exact non-Gaussian Bessel fiber sum
 remains the rank-124 enumeration problem of #84; (b) `K_Q6[A]` as a
 finite gauge operator with `Kd₀=0` is the active WP per the #779
-coordination comment; (c) no α or Wyler normalization is implied by
-any of these numbers yet — `Tr(S)=320`, `covol=192`, `det(S)=2²⁶·3`
-are exact Q6 outputs awaiting a coupling prescription.
+coordination comment — **delivered** in
+`research/Q6_MAXWELL_KERNEL_K_Q6.md` (K=D1ᵀD1, exact kernel, integral
+coexact spectrum {4:15,…,12:5}); (c) no α or Wyler normalization is
+implied by any of these numbers yet — `Tr(S)=320`, `covol=192`,
+`det(S)=2²⁶·3` are exact Q6 outputs awaiting a coupling prescription.
+
+**Scope limit (honest):** everything above is the *Gaussian/saddle
+approximation* of the Wilson weight. It produces rational and integer
+data only — it cannot generate `π⁵/1920`, which is a property of the
+*exact* fiber-summed measure (the #84 rank-124 enumeration). The
+Gaussian→exact gap is precisely where a π-power could enter; until
+the exact sum is evaluated or bounded, the Wyler-measure connection
+stays OPEN.
 ### D4 orbit-edge Hodge result (2026-12-04)
 
 The full labelled D4-orbit edge complex has now been audited exactly:
