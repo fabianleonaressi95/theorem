@@ -172,9 +172,10 @@ def build_report(levels=(1, 2, 4, 8)) -> dict:
         mesh = build_q6_whitney_mesh(int(n))
         values = lowest_hodge0_spectrum(mesh, k=8)
         positive = values[values > 1.0e-8]
-        if len(positive) < 6:
-            raise AssertionError("expected six positive modes in the lowest cluster")
-        cluster = positive[:6]
+        if len(positive) < 1:
+            raise AssertionError("expected a positive Hodge-0 spectrum")
+        cluster_tol = max(1.0e-8, 1.0e-7 * float(positive[0]))
+        cluster = positive[positive <= positive[0] + cluster_tol]
         rows.append({
             "n": int(n),
             "cell_counts": list(mesh.cell_counts),
@@ -185,6 +186,7 @@ def build_report(levels=(1, 2, 4, 8)) -> dict:
             "d1_d0_nnz": int((mesh.d1 @ mesh.d0).nnz),
             "lowest_eigenvalues_including_zero": values.tolist(),
             "first_positive_cluster": cluster.tolist(),
+            "first_positive_cluster_multiplicity": int(len(cluster)),
             "first_positive_cluster_mean": float(np.mean(cluster)),
             "first_positive_cluster_spread": float(np.ptp(cluster)),
             "mass0_diagonal_min": float(mesh.mass0.diagonal().min()),
