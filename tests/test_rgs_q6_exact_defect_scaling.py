@@ -15,7 +15,7 @@ def test_exact_energy_splits_into_coarse_lift_and_positive_defect():
     d0f[:, :7] = I1 @ d0c
     d0f[6, 7] = 1.0  # one fine-only codifferential direction
     rng = np.random.default_rng(20261204)
-    Yc = rng.normal(size=(7, 6))
+    Yc = rng.normal(size=(6, 6))
 
     result = exact_defect_decomposition(
         eye(7, format="csc"), eye(6, format="csc"),
