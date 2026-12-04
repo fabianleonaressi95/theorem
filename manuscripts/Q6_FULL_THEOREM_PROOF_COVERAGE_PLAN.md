@@ -163,7 +163,7 @@ A proof may invoke a standard theorem, but must state the theorem, verify its hy
 
 ## 8. Dependency-closure and coverage protocol
 
-The final editorial pass must produce a machine-readable table with one row per theorem card (all 284 current primary records), each of the 14 companion catalogue entries, and S01–S51. Required columns:
+The final editorial pass must produce a machine-readable table with one row per theorem card (all 311 live primary records), each of the 14 companion catalogue entries, and S01–S51. Required columns:
 
 \`record_id, repository, canonical_path, chapter, mathematical_object, status_reviewed, disposition, proof_location, dependency_ids, exact_certificate, numerical_artifact, unresolved_hypotheses, reviewer_note\`.
 
@@ -214,7 +214,7 @@ The manuscript will be longer than a conventional short article if the complete 
 At the present PR snapshot:
 
 - The 436-line Q6 article is an initial synthesis and does **not** yet contain the complete theorem corpus or complete proofs.
-- The primary live theorem inventory has 284 records; the 27-chapter crosswalk is a thematic map and must be reconciled with the current inventory.
+- The live primary theorem tree has 311 Markdown records, while the generated register indexes 284 and the older crosswalk/graph snapshots index 239/280; reconcile these exact 27 missing records before freezing the 27-chapter proof map.
 - The companion formal suite has 51 records and the stable companion catalogue has 14 entries.
 - The primary and companion repositories already contain distinct exact proofs, conditional derivations, numerical audits and open gates. They must be preserved and cross-linked without collapsing their epistemic categories.
 - The general Whitney-defect comparison reported on 4 December 2026 (mass-induced norm, rank and perturbed energy identity) is pending independent integration and must not be asserted as a theorem until its source branch, tests and reproducible artifacts are reviewed.
