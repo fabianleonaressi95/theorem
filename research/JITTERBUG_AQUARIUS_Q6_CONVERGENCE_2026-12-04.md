@@ -3,45 +3,50 @@
 **Status:** numerical sensitivity audit for a conditional benchmark; not a
 physical-device validation.
 
-## Why this audit is split in two
+## Separate discretization axes
 
-The coupled model contains distinct discretizations that must not be conflated:
+The coupled model contains four distinct numerical controls:
 
-1. **Geometry/source discretization:** pseudo-arclength continuation step
-   `ds`, polygonal source-filament segment count, and triangle quadrature.
-2. **Circuit time integration:** implicit trapezoidal integration of the
-   reduced Q6 RL system for a supplied interval-EMF history.
+1. **Jitterbug path step** `ds` in pseudo-arclength continuation.
+2. **Finite-source polygon** segment count in the Biot–Savart approximation.
+3. **Triangle surface quadrature** order (degree-2 rule with 3 points versus
+   degree-5 Dunavant rule with 7 points).
+4. **Circuit time integration** step in the implicit trapezoidal RL solver.
 
-The audit separates these effects. This prevents a change in the geometry
-sampling from being mislabeled as convergence of the RL integrator.
+The audit varies these axes independently. Loop-current histories are
+linearly interpolated onto a common absolute-physical-time grid, truncated
+at the shorter run duration. Reported relative L2 and maximum absolute
+differences are sensitivity diagnostics, not formal error bounds.
 
-## Geometry and source refinement
+## Geometry/source refinement
 
-Run the full sensitivity study with:
+Run the full study:
 
 ```bash
 python -m audits.jitterbug_aquarius_q6_convergence --output /tmp/q6-convergence.json
 ```
 
-Two one-parameter comparisons are made:
+- Path step: `ds = 0.16, 0.08, 0.04, 0.02`, with 256 source segments and
+  quadrature order 7 fixed.
+- Source polygon: 128, 256, 512 segments, with `ds = 0.08` and quadrature
+  order 7 fixed.
+- Triangle quadrature: order 3 versus 7, with `ds = 0.08` and 256 source
+  segments fixed.
 
-- Path step: `ds = 0.16, 0.08, 0.04`, with 256 source segments fixed.
-- Source polygon: 128, 256, 512 segments, with `ds = 0.08` fixed.
-
-For each adjacent pair, the eight loop-current histories are linearly
-interpolated onto a common absolute-physical-time grid, truncated at the
-shorter run duration. The report gives relative L2 and maximum absolute
-current differences, frame counts, and run durations. This is a sensitivity
-study, not a proof of convergence; a future study should also vary triangle
-quadrature order and establish a systematic error estimator.
+The path-step comparison is expected to be the difficult axis: earlier
+levels showed large changes in the loop-current history, so no path
+convergence claim is made until the finer level is inspected. Source polygon
+refinement showed a much smaller successive current difference, but remains
+a numerical approximation study. Quadrature order 3 versus 7 is a separate
+sensitivity check; it is not a certified quadrature error estimate.
 
 ## Isolated time-integrator refinement
 
 The time-step audit takes one fixed geometry/source run and subdivides each
 original interval into 1, 2, 4, 8, 16, 32, and 64 subintervals. The interval
 EMF is held piecewise constant on each subdivision. Thus only the trapezoidal
-time step changes; the path, source polygon, quadrature, and circuit matrices
-are held fixed.
+time step changes; path, source polygon, quadrature, and circuit matrices
+remain fixed.
 
 ```bash
 python -m audits.jitterbug_aquarius_q6_convergence --skip-geometry-refinement \
@@ -63,9 +68,8 @@ experimental voltage/power is inferred.
 
 ## Reproducibility and epistemic limits
 
-CI runs the isolated temporal-refinement test and audit, in addition to the
-parent coupled tests. The full geometry/source refinement is available as a
-manual reproducible audit because it requires several finite-source geometry
-runs. Any observed reduction in successive differences is **NUMERICALLY
-OBSERVED SENSITIVITY**, not an exact convergence theorem or experimental
-validation.
+CI runs parent coupled tests, the isolated temporal-refinement test, and the
+full path/source/quadrature sensitivity audit. Any observed reduction in
+successive differences is **NUMERICALLY OBSERVED SENSITIVITY**, not an exact
+convergence theorem or experimental validation. The path-step refinement
+must be judged separately from the much smaller source-polygon sensitivity.
