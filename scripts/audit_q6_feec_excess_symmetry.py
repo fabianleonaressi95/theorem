@@ -86,7 +86,16 @@ def excess_symmetry_audit(n_values=(2, 3, 4), coarse_k=6, cluster_size=3):
         restricted.append(D)
         generator_rows.append({
             "generator": name,
-            "orthogonality_defect": float(np.linalg.norm(D.T @ D - np.eye(coarse_k))),
+            "edge_action_orthogonality_defect": float(
+                np.linalg.norm(S.T @ S - np.eye(S.shape[0]))
+            ),
+            "mass_invariance_defect_relative": float(
+                np.linalg.norm((S.T @ M1c @ S - M1c).toarray())
+                / max(np.linalg.norm(M1c.toarray()), 1e-30)
+            ),
+            "compressed_action_orthogonality_defect": float(
+                np.linalg.norm(D.T @ D - np.eye(coarse_k))
+            ),
             "cluster_leakage": float(
                 np.linalg.norm(D[:cluster_size, cluster_size:])
                 + np.linalg.norm(D[cluster_size:, :cluster_size])
@@ -147,11 +156,12 @@ def excess_symmetry_audit(n_values=(2, 3, 4), coarse_k=6, cluster_size=3):
         "generator_checks": generator_rows,
         "rows": rows,
         "interpretation": (
-            "Symmetry-forced triplet scalarity is supported if the commutant "
-            "dimension is exactly two, each coarse triplet is invariant, and "
-            "the excess is equivariant under every generator."
+            "Symmetry-forced triplet scalarity is supported only if the assembled "
+            "M1 metric is invariant, the six-dimensional coarse space (and "
+            "each triplet) is invariant, and the excess is equivariant under "
+            "every generator."
         ),
-        "status": "finite-dimensional symmetry audit; no continuum convergence claim",
+        "status": "finite-dimensional symmetry diagnostic; invariance conditions are measured rather than assumed; no continuum convergence claim",
     }
 
 
