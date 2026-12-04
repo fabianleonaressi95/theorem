@@ -51,8 +51,8 @@ jobs:
           PYTHONPATH: .
         run: >-
           python scripts/run_q6_d5_periodic_hmc_ti.py
-          --beta-max 2 --replicas 7 --chains 3 --samples 120 --burnin 100
-          --step-size 0.04 --leapfrog-steps 5 --seed 20261204
+          --beta-max 2 --replicas 13 --chains 3 --samples 300 --burnin 300
+          --step-size 0.12 --leapfrog-steps 10 --seed 20261204
           --output reports/q6_d5_periodic_hmc_ti_pilot_ci.json
       - name: Upload Q6 HMC/TI diagnostic
         uses: actions/upload-artifact@v4
