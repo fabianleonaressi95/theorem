@@ -71,14 +71,22 @@ Two natural Gaussian weights on the integer cycle lattice
 | edge/Wilson-Gaussian `exp(−‖A‖²/2β)` | `M = C·Cᵀ` | `S = 32(I₅+U₅)` |
 | plaquette/Maxwell `exp(−AᵀKA/2β)` | `M_K = C·K·Cᵀ` | `S_K = S/12` (exact) |
 
-The fiber minimum action is `qᵀS⁻¹q` resp. `qᵀS_K⁻¹q`:
-**S⁻¹ is the precision (kinetic operator), S the covariance** —
-the two are never conflated.
+**S⁻¹ is the precision (kinetic operator), S the covariance**.
+The audit constructs a saturated fiber basis N for ker(Pᵀ) and a right
+inverse Q with PᵀQ=I. In coordinates a=Qq+Nz, it forms the full block
+precision and integrates out z by the explicit Schur complement
 
-Result: the plaquette quotient precision is **exactly 12 times** the
-edge-norm precision — the factor being the top Hodge eigenvalue.
-The normalization ambiguity between the two actions is therefore a
-single rational factor, not a free parameter.
+`K_eff = QᵀM_KQ − QᵀM_KN(NᵀM_KN)⁻¹NᵀM_KQ`.
+
+This is checked exactly over Q against `(PᵀM_K⁻¹P)⁻¹`. The fiber
+precision determinant and the exact squared coordinate Jacobian
+`det(NᵀN)/det(PᵀP)` are reported; their ratio fixes the Gaussian
+fiber prefactor up to the conventional `(2πβ)^62` factor.
+
+Result: the plaquette quotient covariance is **exactly S/12**, so its
+precision is exactly 12 times the edge-norm precision. This is a finite
+Gaussian statement on the specified quotient coordinates, not yet a
+continuum coupling or a classical measure identification.
 
 ## 5. Reproducible tests
 
@@ -119,7 +127,9 @@ A finite graph proves nothing about 4D continuum. Required, in order:
 | ker K = im d0 (dim 63), coexact dim 129, harmonic = 0 | EXACT (rank/nullity) + numeric |
 | coexact spectrum `{4:15,…,12:5}` integral | NUMERICALLY_VERIFIED (eigvalsh, 1e-8) |
 | gauge invariance of action | NUMERICALLY_VERIFIED (exact for integer λ) |
-| `S_K = S/12` plaquette vs edge Schur | EXACT_CERTIFICATE (`is_exactly_S_over_12`, tr=80/3, det=2¹⁶/3⁴) |
+| `S_K = S/12` plaquette vs edge covariance | EXACT_CERTIFICATE |
+| explicit block Schur precision equals `(PᵀM_K⁻¹P)⁻¹` | EXACT_CERTIFICATE |
+| fiber determinant and squared coordinate Jacobian | EXACT_CERTIFICATE |
 | continuum 4D Maxwell limit | OPEN — needs refinement theorem |
 | α / Wyler / Pellis normalization | NOT ADDRESSED — forbidden input |
 
