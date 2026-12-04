@@ -1,8 +1,8 @@
 # A finite discrete calculus on the six-cube: topology, FEEC transport, gauge geometry, and Wilson fibre marginals
 
-**Working research article — version 0.1, 4 December 2026**  
+**Working research article — version 0.2, 4 December 2026**  
 **Repository:** fabianleonaressi95/theorem  
-**Status:** synthesis of finite-dimensional results and audited constructions; not a claim of a completed continuum or unified physical theory.
+**Status:** preliminary architectural draft only. It is not the complete theorem paper and is not publication-ready. The complete proof-coverage requirements for both repositories and all 27 canonical chapters are specified in [Q6_FULL_THEOREM_PROOF_COVERAGE_PLAN.md](Q6_FULL_THEOREM_PROOF_COVERAGE_PLAN.md). Every logically necessary theorem must appear with its hypotheses and proof in the main text or proof appendices; source links alone are insufficient.
 
 ## Abstract
 
@@ -41,7 +41,7 @@ The article has four boundaries.
 3. **Conditional constructions.** A variational identity for a specified action, or a gauge-covariance statement for a specified operator, is not promoted beyond its actual definitions.
 4. **Open physical interpretation.** Continuum limits, Lorentzian reconstruction, particle interpretation, PSU–Anti-Twin dynamics, and induced gravity require independent derivations.
 
-The repository contains a broader 27-chapter monograph and a theorem register. This article is a focused research synthesis of the discrete mathematical spine, not a replacement for the complete register. The register currently contains hundreds of records with mixed epistemic status; its machine-assisted labels are not author-certified and must be checked at card level before external citation.
+The repository contains a broader 27-chapter monograph, a theorem register with 284 current primary theorem cards, and a companion quaternion/QLG repository with a 14-entry stable catalogue and a 51-record formal suite. This draft covers only a subset of that dependency network. The complete manuscript must reconcile every primary theorem card, every companion entry and every formal-suite record, assigning each a justified disposition and reproducing the proofs of all results in the dependency closure. The generated register's machine-assisted labels are not author-certified and must be checked at card level before external citation.
 
 ## 2. The canonical finite complex
 
