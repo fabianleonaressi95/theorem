@@ -21,9 +21,15 @@ non-arbitrary incidence rule for the 24 cells:
 This establishes the **24 = 8 × 3 incidence correspondence** and an exact,
 disjoint 40+24 partition of the FCC candidate.
 
-It does **not** yet establish that the 40 cells are geometrically two IVMs
-of 20 cells each, nor that either IVM has the source's 10+6+3+1 layering.
-Those remain explicit open reconstruction problems. No historical identity
+A second exact count is suggestive: using the signed determinant of each
+tetrahedron under canonical lexicographic vertex ordering, the 40-cell
+complement splits into **20 positive + 20 negative** cells (the 24-cell
+subset splits 12+12). This is a candidate correspondence to the two
+oppositely oriented 20-cell IVMs in Gin's description.
+
+The orientation count alone does **not** prove that these two sets have the
+geometric IVM structure or the source's 10+6+3+1 layering. Those remain
+explicit open reconstruction problems. No historical identity
 with every source diagram is claimed.
 
 Reproduce:
