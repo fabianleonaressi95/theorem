@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from src.rgs_q6_d5_rank124_lattice_tail import build_q6_d5_rank124_reduced_edge_lattice, q6_d5_rank124_lattice_tail_bound, q6_d5_rank124_coordinate_projection_tail_bound
+from src.rgs_q6_d5_rank124_lattice_tail import build_q6_d5_rank124_reduced_edge_lattice, q6_d5_rank124_lattice_tail_bound, q6_d5_rank124_coordinate_projection_tail_bound, q6_d5_rank124_full_fiber_sum_upper_bound
 from src.rgs_q6_d5_saturated_kernel_bounds import q6_d5_certified_fiber_tail_bound
 
 def main():
@@ -29,6 +29,7 @@ def main():
         for cutoff in cutoffs
     }
     ambient = q6_d5_certified_fiber_tail_bound(args.beta_time, args.edge_l1_cutoff)
+    full_fiber_sum_bound = q6_d5_rank124_full_fiber_sum_upper_bound(args.beta_time, 124)
     report = {
         "audit": "Q6_D5_RANK124_LATTICE_VOLUME_TAIL",
         "all_exact_lattice_checks_passed": all(lattice["checks"].values()),
@@ -50,6 +51,7 @@ def main():
         "rank124_tail_sensitivity": tail_bounds,
         "rank124_coordinate_projection_tail": coordinate_projection[str(args.edge_l1_cutoff)],
         "rank124_coordinate_projection_sensitivity": coordinate_projection,
+        "complete_fiber_sum_enclosure": full_fiber_sum_bound,
         "ambient_Z192_tail_comparison": {
             "log_upper_bound": ambient["log_upper_bound"],
             "bound_method": ambient["bound_method"],
