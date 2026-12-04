@@ -211,7 +211,7 @@ def main():
     s = json.dumps(r, indent=2)
     print(s)
     if a.output:
-        a.output.write_text(s + "\\n", encoding="utf-8")
+        a.output.write_text(s + "\n", encoding="utf-8")
     if r["status"] != "ORIENTATION_PRESERVING_CONSTRAINED_LIFT_ON_SAMPLED_PATH":
         raise SystemExit(2)
 
