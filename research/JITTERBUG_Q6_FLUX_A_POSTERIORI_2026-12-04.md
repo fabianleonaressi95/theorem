@@ -53,6 +53,33 @@ python -m audits.jitterbug_q6_flux_a_posteriori \
 The CI artifact includes the interval indicators, selected interval indices,
 ranked refinement priorities, and basic RL diagnostics.
 
+
+## CI-observed path-step comparison
+
+CI run [47388598562](https://github.com/fabianleonaressi95/theorem/actions/runs/47388598562)
+evaluated the same source polygon (256 segments), triangle quadrature
+(order 7), source waveform, and synthetic Q6 RL network at three path steps:
+
+| ds | Frames | Maximum relative flux indicator | Intervals above 0.1% |
+|---:|---:|---:|---:|
+| 0.005 | 149 | 0.009546 | 147 / 148 (99.3%) |
+| 0.0025 | 296 | 0.002446 | 236 / 295 (80.0%) |
+| 0.00125 | 591 | 0.0006154 | 0 / 590 (0%) |
+
+The maximum indicator falls by factors of about 3.90 and 3.98 at successive
+halvings of ds, consistent with the expected second-order scaling of a
+piecewise-linear interpolation indicator on this sampled trajectory. At
+ds=0.00125, all intervals fall below the configured relative threshold
+1e-3. This is a useful resolution-selection result for this parameter set,
+not a proof that the continuous path or flux error is bounded by the
+indicator.
+
+At the finest run, the maximum absolute flux indicator is
+2.999e-12 Wb-turn, the maximum EMF indicator is 2.399e-10 V, the KCL
+residual is zero at report precision, and the RL energy-balance residual is
+9.59e-32 J. The latter two check the algebraic circuit solve, not the
+continuous-field accuracy.
+
 ## Scope and limitations
 
 - The flux history is computed on the actual eight sampled Jitterbug triangle
