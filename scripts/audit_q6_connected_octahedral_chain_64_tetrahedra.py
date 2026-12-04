@@ -10,7 +10,7 @@ tree of 3-balls. All arithmetic and incidence checks are exact.
 from __future__ import annotations
 
 import itertools
-from collections import Counter, defaultdict, deque
+from collections import Counter, defaultdict
 
 BITS3 = tuple("".join(x) for x in itertools.product("01", repeat=3))
 GRAY_PATH = ("000", "001", "011", "010", "110", "111", "101", "100")
@@ -233,6 +233,210 @@ def audit_boundary_surface(face_owners):
         "euler_characteristic": euler,
         "is_sphere": connected and closed_2_manifold and euler == 2,
     }
+
+
+
+from fractions import Fraction
+
+F = Fraction
+IDENTITY_MATRIX = (
+    (F(1), F(0), F(0)),
+    (F(0), F(1), F(0)),
+    (F(0), F(0), F(1)),
+)
+ROT_A = (
+    (F(-2, 3), F(1, 3), F(-2, 3)),
+    (F(1, 3), F(-2, 3), F(-2, 3)),
+    (F(-2, 3), F(-2, 3), F(1, 3)),
+)
+ROT_B = (
+    (F(0), F(-1), F(0)),
+    (F(-1), F(0), F(0)),
+    (F(0), F(0), F(-1)),
+)
+
+
+def _matrix_det(matrix):
+    a, b, c = matrix
+    return (
+        a[0] * (b[1] * c[2] - b[2] * c[1])
+        - a[1] * (b[0] * c[2] - b[2] * c[0])
+        + a[2] * (b[0] * c[1] - b[1] * c[0])
+    )
+
+
+def _is_proper_orthogonal(matrix):
+    columns = [_axis_column(matrix, i) for i in range(3)]
+    gram = tuple(tuple(_dot(columns[i], columns[j]) for j in range(3)) for i in range(3))
+    return gram == IDENTITY_MATRIX and _matrix_det(matrix) == 1
+
+
+def _matvec(matrix, vector):
+    return tuple(sum(matrix[i][j] * vector[j] for j in range(3)) for i in range(3))
+
+
+def _vadd(a, b):
+    return tuple(x + y for x, y in zip(a, b))
+
+
+def _vneg(a):
+    return tuple(-x for x in a)
+
+
+def _dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+def _cross(a, b):
+    return (
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0],
+    )
+
+
+def _star_geometry():
+    """Exact rational rigid placements realizing the seven face pairings."""
+    centers = [tuple(F(2 * k, 3) for _ in range(3)) for k in range(8)]
+    rotations = [IDENTITY_MATRIX] + [
+        ROT_A if k % 2 == 1 else ROT_B for k in range(1, 8)
+    ]
+    return centers, rotations
+
+
+def _axis_column(matrix, i):
+    return tuple(matrix[row][i] for row in range(3))
+
+
+def _octahedron_vertices(center, rotation):
+    vertices = []
+    for i in range(3):
+        axis = _axis_column(rotation, i)
+        vertices.append(_vadd(center, axis))
+        vertices.append(_vadd(center, _vneg(axis)))
+    return set(vertices)
+
+
+def _facet_points(center, rotation, bits):
+    return tuple(
+        _vadd(
+            center,
+            _axis_column(rotation, i)
+            if bits[i] == "0" else _vneg(_axis_column(rotation, i)),
+        )
+        for i in range(3)
+    )
+
+
+def _face_normals(rotation):
+    return [
+        _matvec(rotation, signs)
+        for signs in itertools.product((F(-1), F(1)), repeat=3)
+    ]
+
+
+def _edge_directions(rotation):
+    directions = []
+    for i, j in itertools.combinations(range(3), 2):
+        for a, b in itertools.product((F(-1), F(1)), repeat=2):
+            local = [F(0), F(0), F(0)]
+            local[i], local[j] = a, b
+            directions.append(_matvec(rotation, local))
+    return directions
+
+
+def _separating_axis_max_gap(vertices_a, vertices_b, axes):
+    gaps = []
+    for axis in axes:
+        if axis == (F(0), F(0), F(0)):
+            continue
+        pa = [_dot(point, axis) for point in vertices_a]
+        pb = [_dot(point, axis) for point in vertices_b]
+        gaps.append(max(min(pb) - max(pa), min(pa) - max(pb)))
+    return max(gaps)
+
+
+def audit_global_embedding(pairings):
+    """Exact SAT proof that the eight placed octahedra meet only at paired faces."""
+    centers, rotations = _star_geometry()
+    vertices = [
+        _octahedron_vertices(centers[i], rotations[i])
+        for i in range(8)
+    ]
+    all_vertices = set().union(*vertices)
+    proper_rotations = all(_is_proper_orthogonal(matrix) for matrix in rotations)
+    unit_six_volumes = all(abs(_matrix_det(rotation)) == 1 for rotation in rotations)
+
+    # Check every prescribed face map as an equality of rational 3D coordinates.
+    face_maps_match = True
+    for pairing in pairings:
+        i = GRAY_PATH.index(pairing["left_star"])
+        j = GRAY_PATH.index(pairing["right_star"])
+        left_points = _facet_points(
+            centers[i], rotations[i], pairing["left_face"]
+        )
+        right_points = _facet_points(
+            centers[j], rotations[j], pairing["right_face"]
+        )
+        permutation = pairing["axis_permutation"]
+        face_maps_match = face_maps_match and all(
+            left_points[k] == right_points[permutation[k]]
+            for k in range(3)
+        )
+
+    adjacent_pairs = 0
+    nonadjacent_pairs = 0
+    adjacent_share_only_face = True
+    nonadjacent_are_disjoint = True
+    sat_separation_exact = True
+
+    for i in range(8):
+        for j in range(i + 1, 8):
+            shared = vertices[i] & vertices[j]
+            axes = (
+                _face_normals(rotations[i])
+                + _face_normals(rotations[j])
+                + [
+                    _cross(a, b)
+                    for a in _edge_directions(rotations[i])
+                    for b in _edge_directions(rotations[j])
+                ]
+            )
+            gap = _separating_axis_max_gap(vertices[i], vertices[j], axes)
+            if j == i + 1:
+                adjacent_pairs += 1
+                adjacent_share_only_face = adjacent_share_only_face and len(shared) == 3
+                sat_separation_exact = sat_separation_exact and gap == 0
+            else:
+                nonadjacent_pairs += 1
+                nonadjacent_are_disjoint = nonadjacent_are_disjoint and not shared
+                sat_separation_exact = sat_separation_exact and gap > 0
+
+    return {
+        "distinct_global_vertices": len(all_vertices),
+        "all_rotation_matrices_are_proper_orthogonal": proper_rotations,
+        "all_64_tetrahedra_have_unit_six_volume_determinant": unit_six_volumes,
+        "total_tetrahedral_volume": "32/3",
+        "total_octahedral_volume": "32/3",
+        "adjacent_star_pairs": adjacent_pairs,
+        "nonadjacent_star_pairs": nonadjacent_pairs,
+        "all_face_maps_match_exactly": face_maps_match,
+        "adjacent_pairs_share_exactly_one_triangle": adjacent_share_only_face,
+        "nonadjacent_pairs_have_no_common_vertices": nonadjacent_are_disjoint,
+        "exact_separating_axis_test_passes": sat_separation_exact,
+        "all_octahedra_have_pairwise_disjoint_interiors": (
+            face_maps_match and adjacent_share_only_face
+            and nonadjacent_are_disjoint and sat_separation_exact
+        ),
+        "centres": [
+            [str(value) for value in center] for center in centers
+        ],
+        "rotation_matrices": [
+            [[str(value) for value in row] for row in matrix]
+            for matrix in rotations
+        ],
+    }
+
 
 
 def audit():

@@ -13,7 +13,7 @@ if str(ROOT) not in sys.path:
 from src.rgs_q6_d5_wilson_fiber_torus import smith_torus_parameterization
 from src.rgs_q6_d5_integer_fiber_quotient import build_q6_d5_rational_integer_quotient
 from src.rgs_q6_d5_saturated_kernel_bounds import build_q6_d5_saturated_integer_kernel
-from src.rgs_q6_d5_periodic_hmc import thermodynamic_integration
+from src.rgs_q6_d5_periodic_hmc import replica_exchange_thermodynamic_integration
 
 
 def build_q6_edge_map():
@@ -34,8 +34,9 @@ def build_q6_edge_map():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--beta-max", type=float, default=2.0)
-    parser.add_argument("--grid-points", type=int, default=9)
     parser.add_argument("--chains", type=int, default=4)
+    parser.add_argument("--replicas", type=int, default=9)
+    parser.add_argument("--beta-ladder", type=str, default=None)
     parser.add_argument("--samples", type=int, default=400)
     parser.add_argument("--burnin", type=int, default=300)
     parser.add_argument("--step-size", type=float, default=0.04)
@@ -44,11 +45,11 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("reports/q6_d5_periodic_hmc_ti_pilot.json"))
     args = parser.parse_args()
     edge_map = build_q6_edge_map()
-    report = thermodynamic_integration(
-        edge_map, args.beta_max, grid_points=args.grid_points,
-        chains=args.chains, samples=args.samples, burnin=args.burnin,
-        step_size=args.step_size, leapfrog_steps=args.leapfrog_steps,
-        seed=args.seed,
+    report = replica_exchange_thermodynamic_integration(
+        edge_map, args.beta_max, replicas=args.replicas, chains=args.chains,
+        samples=args.samples, burnin=args.burnin, step_size=args.step_size,
+        leapfrog_steps=args.leapfrog_steps, seed=args.seed,
+        beta_ladder=([float(x) for x in args.beta_ladder.split(",")] if args.beta_ladder else None),
     )
     report["execution"] = vars(args) | {"output": str(args.output)}
     report["geometry"] = {

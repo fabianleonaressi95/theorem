@@ -17,6 +17,8 @@ on:
       - "research/AQUARIUS_Q6_GEOMETRIC_INDUCTANCE_2026-12-04.md"
       - "tests/test_aquarius_q6_projected_ac.py"
       - "tests/test_aquarius_q6_geometric_inductance.py"
+      - "research/AQUARIUS_Q6_PROJECTED_FACE_AC_COUPLING_2026-12-04.md"
+      - "tests/test_aquarius_q6_projected_ac.py"
       - "tests/test_q6_projected_face_flux.py"
       - "tests/test_q6_boundary_operators.py"
       - ".github/workflows/q6-projected-face-flux.yml"
