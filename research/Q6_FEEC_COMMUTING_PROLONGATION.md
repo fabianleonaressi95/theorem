@@ -189,3 +189,28 @@ stratified square-stratum mass assembly. A candidate alternative must be
 derived variationally and then tested against all three commuting identities
 and all mass pullbacks. No Mosco, norm-resolvent, spectral, or continuum
 convergence is claimed.
+
+
+### Refinement of the exact-energy interpretation: projected codifferential
+
+The strong comparison `delta_f I1 = I0 delta_c` is stronger than the variational identity required by the nested FEEC spaces. Define the mass adjoint (orthogonal projection) of the 0-form inclusion by
+
+    I0* = M0_c^{-1} I0.T M0_f.
+
+Using `d0_f I0 = I1 d0_c` and `I1.T M1_f I1 = M1_c`, the correct projected identity is
+
+    I0* delta_f I1 = delta_c.
+
+The fine codifferential can also contain a component orthogonal to the coarse 0-form image:
+
+    R = delta_f I1 - I0 delta_c,     I0.T M0_f R = 0.
+
+The exact-energy pullback therefore has the orthogonal decomposition
+
+    I1.T A1_exact,f I1
+      = delta_c.T M0_c delta_c + R.T M0_f R
+      = A1_exact,c + R.T M0_f R.
+
+Thus the observed exact-energy defect is not a failure of the projected adjoint identity. It is the positive-semidefinite fine-scale excess `R.T M0_f R` carried by the fine 0-form complement. The revised audit tests both the projected identity and this factorization directly; it retains the strong-defect diagnostic but no longer treats strong intertwining as the acceptance condition.
+
+**Updated acceptance:** coexact pullback defect < 1e-9; projected codifferential defect < 1e-8; exact-energy excess factorization defect < 1e-8. A nonzero fine-scale excess is expected and is not forced to vanish. These identities establish a finite-level variational decomposition only; they do not prove convergence as n tends to infinity.
