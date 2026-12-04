@@ -48,8 +48,8 @@ jobs:
           PYTHONPATH: .
         run: >-
           python scripts/run_q6_d5_replica_exchange_ti.py
-          --beta-max 2 --replicas 5 --chains 2 --sweeps 80 --burnin 20
-          --step-size 0.04 --leapfrog-steps 5 --ladder-power 0.7 --seed 20261204
+          --beta-max 2 --replicas 13 --chains 2 --sweeps 240 --burnin 60
+          --step-size 0.04 --leapfrog-steps 5 --ladder-power 1.0 --seed 20261204
           --output reports/q6_d5_replica_exchange_ti_pilot_ci.json
       - name: Verify the exact lower-bound gate is present and internally consistent
         env:
