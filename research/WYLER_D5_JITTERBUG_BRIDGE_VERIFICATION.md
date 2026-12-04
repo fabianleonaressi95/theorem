@@ -196,9 +196,12 @@ zero-mode count by assumption.
       `πⁿ/(2^{n−1}n!)` at n=5 — classical formula verified against
       literature this session. Remaining sub-item: confirm Wyler's
       original convention matches this measure (Robertson objection).
-- [ ] W(D₅) action on the type-IV domain `ℜ⁵_IV` (automorphism group
-      SO*(10), type D₅): invariance of the Bergman measure, generic
-      freeness, chamber/orbit count = 1920.
+- [ ] Any external W(D₅) action on the type-IV domain or a Q₆-derived
+      object: prove measure invariance, generic freeness, and an orbit/
+      chamber count of 1920. The domain automorphism group is
+      SO₀(2,5), complex type B₃, with Weyl order 48; W(D₅) is not its
+      Weyl group and cannot be attributed to the domain's intrinsic
+      automorphisms.
 - [ ] A Q₆/Jitterbug-derived object (not the bare graph) that maps onto
       that domain — e.g. a moment-map/image construction from the
       64-vertex polytope or the panel mechanism.
