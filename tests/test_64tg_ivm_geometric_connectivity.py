@@ -1,3 +1,5 @@
+"""Regression tests for the exact 64-TG contact-connectivity audit."""
+
 import unittest
 
 from scripts.audit_64tg_ivm_geometric_connectivity import audit
