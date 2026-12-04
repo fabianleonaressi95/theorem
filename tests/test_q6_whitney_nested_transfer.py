@@ -1,0 +1,63 @@
+import numpy as np
+import pytest
+
+from scripts.audit_q6_whitney_nested_transfer import (
+    build_nested_whitney_prolongations,
+    build_report,
+)
+
+
+@pytest.fixture(scope="module")
+def report():
+    return build_report()
+
+
+def test_nested_inclusions_2_to_6_and_3_to_6_are_commuting_and_isometric():
+    for nc, nf in ((2, 6), (3, 6)):
+        coarse, fine, P0, P1, P2 = build_nested_whitney_prolongations(nc, nf)
+        assert np.linalg.norm((fine.d0 @ P0 - P1 @ coarse.d0).data) < 1e-10
+        assert np.linalg.norm((fine.d1 @ P1 - P2 @ coarse.d1).data) < 1e-10
+        for P, Mf, Mc in (
+            (P0, fine.mass0, coarse.mass0),
+            (P1, fine.mass1, coarse.mass1),
+            (P2, fine.mass2, coarse.mass2),
+        ):
+            defect = P.T @ Mf @ P - Mc
+            assert defect.nnz == 0 or abs(defect.data).max(initial=0.0) < 1e-11
+
+
+def test_uniform_2_to_3_is_not_a_nested_inclusion():
+    with pytest.raises(ValueError, match="not nested"):
+        build_nested_whitney_prolongations(2, 3)
+
+
+def test_midpoint_flux_intertwining_is_special_to_n2(report):
+    rows = {r["refinement"]: r for r in report["nested_flux_intertwining"]}
+    assert rows["1->2"]["relative_frobenius_residual"] < 1e-10
+    assert rows["1->3"]["relative_frobenius_residual"] > 1e-2
+
+
+def test_face_interior_flux_rows_vanish_and_edge_strata_are_isolated(report):
+    rows = {r["refinement"]: r for r in report["nested_flux_intertwining"]}
+    n2 = rows["1->2"]["local_star"]
+    n3 = rows["1->3"]["local_star"]
+    assert n2["face_interior"]["rows_tested"] == 240
+    assert n2["face_interior"]["zero_rows_below_1e-13"] == 240
+    assert n3["face_interior"]["rows_tested"] == 960
+    assert n3["face_interior"]["zero_rows_below_1e-13"] == 960
+    assert n2["edge_interior"]["rows_tested"] == 192
+    assert n3["edge_interior"]["rows_tested"] == 384
+    assert np.isfinite(n2["edge_interior"]["max_relative_edge_star_residual"])
+    assert np.isfinite(n3["edge_interior"]["max_relative_edge_star_residual"])
+
+
+def test_common_refinement_transfer_2_to_3_does_not_assume_nesting(report):
+    item = report["non_nested_2_to_3"]
+    assert item["direct_2_to_3_nested_inclusion"] is False
+    assert item["common_n"] == 6
+    assert item["commuting_2_to_6_d0_frobenius"] < 1e-10
+    assert item["commuting_3_to_6_d0_frobenius"] < 1e-10
+    assert item["rank_source_flux"] == 495
+    # A nonzero row-space defect is exactly a co-closed counterexample
+    # for the common-refinement L2 transfer.
+    assert item["relative_frobenius_residual"] > 1e-6

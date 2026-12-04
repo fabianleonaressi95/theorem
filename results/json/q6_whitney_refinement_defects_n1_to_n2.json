@@ -224,7 +224,13 @@
       "relative_defect": 7.727091196711605e-16
     }
   },
+  "codifferential_intertwining": {
+    "delta_f_I1_equals_J_delta_c_residual": 2.43201642313346e-13,
+    "flux_intertwining_residual": 4.198969347054668e-14,
+    "R_equals_J_minus_I0_times_delta_c_residual": 2.414687080453703e-13,
+    "note": "At n=1 -> n=2: delta_f I_1 = J delta_c for an explicit degree-0 map J (determined on im(delta_c)); hence R = (J - I_0) delta_c and ker(delta_c) subset ker(R). This factorization FAILS at n=1 -> n=3 (relative residual ~0.24): it is a property of this smallest refinement, not a general Whitney theorem. See codifferential_intertwining_residual(n_fine=3)."
+  },
   "scope": "finite-dimensional defect measurement on the singular Q6 2-skeleton; algebraic identities verified exactly, norm values at floating-point roundoff; not a proof of or obstruction to FEEC/Mosco/spectral convergence or any continuum Maxwell limit",
-  "epistemic_status": "FINITE_NESTED_FEEC_INJECTION_NUMERICALLY_VERIFIED; COMMUTATION_AND_MASS_ISOMETRY_EXACT_BY_CONSTRUCTION; ORTHOGONALITY_AND_ENERGY_IDENTITIES_EXACT_ALGEBRAIC_IDENTITIES UNDER_STATED_HYPOTHESES; R_FACTORIZATION_THROUGH_EXACT_SUBSPACE_NUMERICALLY_VERIFIED; MOSCO_AND_CONTINUUM_SPECTRAL_CONVERGENCE_OPEN",
+  "epistemic_status": "FINITE_NESTED_FEEC_INJECTION_NUMERICALLY_VERIFIED; COMMUTATION_AND_MASS_ISOMETRY_EXACT_BY_CONSTRUCTION; ORTHOGONALITY_AND_ENERGY_IDENTITIES_EXACT_ALGEBRAIC_IDENTITIES UNDER_STATED_HYPOTHESES; N2_ONLY_CODEFFERENTIAL_FACTORIZATION_NUMERICALLY_VERIFIED_AND FALSIFIED_AT_N3; MOSCO_AND_CONTINUUM_SPECTRAL_CONVERGENCE_OPEN",
   "general_energy_identity_perturbed_residual": 7.381029687094306e-13
 }
