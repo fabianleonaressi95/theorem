@@ -7,6 +7,7 @@ on:
       - "research/stachel-case3-degeneracy-audit-2026-12-03"
       - "research/case3-panel-lift-constraints-2026-12-03"
       - "research/case3-local-frame-hessian-2026-12-03"
+      - "research/mt-second-order-integrability-2026-12-04"
     paths:
       - "scripts/audit_vesica_jitterbug_joint_transport.py"
       - "tests/test_vesica_jitterbug_joint_transport.py"
@@ -40,6 +41,8 @@ on:
       - "tests/test_vesica_jitterbug_case3_lift_jacobian.py"
       - "scripts/audit_vesica_jitterbug_case3_second_order.py"
       - "tests/test_vesica_jitterbug_case3_second_order.py"
+      - "scripts/audit_vesica_jitterbug_mt_second_order.py"
+      - "tests/test_vesica_jitterbug_mt_second_order.py"
       - "scripts/audit_vesica_jitterbug_case3_panel_lift_multistart.py"
       - "tests/test_vesica_jitterbug_case3_panel_lift_multistart.py"
       - "scripts/audit_vesica_jitterbug_revolute_linkage_model.py"
@@ -154,6 +157,10 @@ jobs:
         run: python scripts/audit_vesica_jitterbug_case3_second_order.py
       - name: Test Case-3 nonlinear closure and Hessian projection
         run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_second_order.py" -v
+      - name: Audit second-order compatibility on Stachel M_T tetrahedral branch
+        run: python scripts/audit_vesica_jitterbug_mt_second_order.py
+      - name: Test M_T second-order compatibility and step refinement
+        run: python -m unittest discover -s tests -p "test_vesica_jitterbug_mt_second_order.py" -v
       - name: Test deterministic Case-3 multistart panel-lift scan
         run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_panel_lift_multistart.py" -v
       - name: Smoke-test Case-3 multistart scan
