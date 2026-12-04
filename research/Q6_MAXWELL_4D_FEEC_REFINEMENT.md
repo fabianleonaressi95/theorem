@@ -74,9 +74,18 @@ Configuration:
 It runs affine Euclidean 4D and a small smooth boundary-preserving curved
 map at N=1,2,3. Spectral output is enabled only where the largest degree
 space is at most 250 DOFs; larger levels still run geometry, commuting
-projection and mass diagnostics. The workflow asserts positive Jacobians,
-face conformity and the discrete commutator tolerance, and stores the
-full JSON output as a CI artifact.
+projection and mass diagnostics. **Consequently `spectral=False` at N=3
+means that the dense spectral audit is deliberately skipped by the DOF
+cap; it is not a failed eigensolver or evidence of spectral instability.**
+The workflow asserts positive Jacobians, face conformity and the discrete
+commutator tolerance, and stores the full JSON output as a CI artifact.
+
+A diagnostic wrapper bug was found in the first workflow run: the report
+stores the case identifier under `case`, while the wrapper attempted to
+read `name`, causing a `KeyError` before it could print the commutator
+residual list. The wrapper now uses the stored case identifier with a
+fallback. The actual commutator residuals remain pending the rerun; no
+numerical failure or success is inferred from that interrupted diagnostic.
 
 This is deliberately a baseline, not a calibration to the Q6 integer
 spectrum {4,6,8,10,12}. Those unweighted eigenvalues are tied to the
@@ -106,7 +115,7 @@ independent validation, not a derivation from Q6.
 | Q6 finite kernel `D1^T D1`, gauge nullity and finite Schur identities | Exact finite-dimensional results already audited |
 | Existing Q6 square-stratum prolongation commutes | Exact integer identities on the 2-skeleton |
 | Standard 4D cubical de Rham incidence complex | Exact by construction; checked in CI |
-| 4D FEEC commuting projection and mass/spectral diagnostics at N=1,2,3 | Numerical, pending CI run |
+| 4D FEEC commuting projection and mass/spectral diagnostics at N=1,2,3 | Numerical, pending clean diagnostic rerun |
 | Uniform boundedness of projections / discrete compactness in 4D | Open |
 | Mosco or norm-resolvent convergence of the 4D Maxwell operator | Open |
 | Q6-to-4D cut-and-project chain map and metric control | Open |
@@ -124,8 +133,8 @@ independent validation, not a derivation from Q6.
 ## 7. Exact coordinate 4-face bridge now implemented
 
 The first nontrivial bridge is the coordinate 4-face of the six-cube:
-`x_4=x_5=0`, with coordinates `x_0,...,x_3` free.  In bit encoding
-the inclusion is `v_4 -> (v_4 << 2)`.  The module
+`x_4=x_5=0`, with coordinates `x_0,...,x_3` free. In bit encoding
+the inclusion is `v_4 -> (v_4 << 2)`. The module
 `projects/de_rham_benchmark/ddr/q6_feec_bridge.py` constructs the
 integer injection matrices
 
@@ -151,10 +160,10 @@ extension: a fine k-face receives the factor N^{-k} times the product of
 the endpoint hat functions in its fixed coordinates.
 
 **Important boundary of the result:** the stored Q6 object is only its
-2-skeleton.  Thus the Q6 inclusion is certified only in degrees 0,1,2.
+2-skeleton. Thus the Q6 inclusion is certified only in degrees 0,1,2.
 The Q4 3- and 4-cell incidence operators are supplied by the canonical
 cubical completion in the FEEC mesh generator; they are not claimed to
-come from stored Q6 3- or 4-cells.  The coordinate 4-face is a controlled
+come from stored Q6 3- or 4-cells. The coordinate 4-face is a controlled
 first bridge, not yet the desired irrational cut-and-project or a
 Lorentzian construction.
 
@@ -162,4 +171,3 @@ A 4D test-form grading defect in the pre-existing FEEC study was also
 fixed: degree 3 now contains genuine 3-forms, and degree 4 contains the
 top forms. Regression tests guard against silently placing a 4-form in
 the degree-3 slot.
-
