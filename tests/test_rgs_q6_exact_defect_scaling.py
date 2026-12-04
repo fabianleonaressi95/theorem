@@ -5,6 +5,7 @@ from scripts.audit_rgs_q6_exact_defect_scaling import exact_defect_decomposition
 
 def test_exact_energy_splits_into_coarse_lift_and_positive_defect():
     # Coarse 0/1 spaces have dimensions 7/6; fine spaces 8/7.
+    # Sparse maps mirror the actual FEEC prolongation objects used by the CLI.
     I0 = np.zeros((8, 7))
     I0[:7, :] = np.eye(7)
     I1 = np.zeros((7, 6))
