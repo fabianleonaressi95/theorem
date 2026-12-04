@@ -69,3 +69,14 @@ def test_hodge1_exact_branch_lifts_hodge0_eigenmodes(n):
     assert audit["max_d1_exact_lift_l2"] < 1e-10
     assert audit["coexact_branch_computed"] is False
     assert audit["full_hodge1_spectrum_computed"] is False
+@pytest.mark.parametrize("n", [1, 2, 4, 8])
+def test_hodge1_coexact_branch_lifts_positive_hodge2_modes(n):
+    from scripts.audit_q6_whitney_spectral_refinement import hodge1_coexact_sector_audit
+    mesh = build_q6_whitney_mesh(n)
+    audit = hodge1_coexact_sector_audit(mesh, harmonic_dimension=111, positive_modes=5)
+    assert audit["hodge2_zero_modes_detected"] == 111
+    assert audit["positive_modes_checked"] == 5
+    assert audit["max_hodge2_relative_residual"] < 1e-6
+    assert audit["max_hodge1_coexact_relative_residual"] < 1e-6
+    assert audit["max_d0_adjoint_coclosed_relative_residual"] < 1e-8
+    assert audit["full_hodge1_spectrum_computed"] is False
