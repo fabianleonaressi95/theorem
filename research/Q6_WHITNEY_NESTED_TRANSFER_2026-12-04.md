@@ -35,22 +35,62 @@ Therefore
 \]
 This is an exact finite-dimensional equivalence. The numerical audit measures the distance of each row of A from the row space of B, using a rank-revealing QR factorization. It does not infer the kernel relation from a few random fields.
 
-## 2. Structural probe: face interior versus original-edge strata
+## 2. Exact rational certificate for the nested kernel statement
 
-The first CI replay shows that the face-interior rows of
+The row-space criterion is not left at floating-point SVD/QR. For the unit-square cubical Whitney masses, every entry of \(6M_1\) is integral, and the degree-one nested inclusion at level \(n\) has entries in \((1/n^2)\mathbb Z\). Thus define integer matrices
+\[
+B_{\mathbb Z}=d_{0,c}^{T}(6M_{1,c}),\qquad
+A_{\mathbb Z}=d_{0,f}^{T}(6M_{1,f})(n^2I_1).
+\]
+Their row spaces over \(\mathbb Q\) are the same as those of \(B\) and \(A\). The exact criterion is
+\[
+\operatorname{row}_{\mathbb Q}(A)\subseteq\operatorname{row}_{\mathbb Q}(B)
+\iff
+\operatorname{rank}_{\mathbb Q}
+\begin{pmatrix}B_{\mathbb Z}\\A_{\mathbb Z}\end{pmatrix}
+=
+\operatorname{rank}_{\mathbb Q}(B_{\mathbb Z}).
+\]
+SymPy DomainMatrix evaluates these ranks exactly over \(\mathbb Q\), not with a numerical tolerance.
+
+The CI certificate gives:
+
+| Refinement | \(\operatorname{rank}_{\mathbb Q}(B)\) | \(\operatorname{rank}_{\mathbb Q}([B;A])\) | Result |
+|---|---:|---:|---|
+| \(1\to2\) | 63 | 63 | exact inclusion |
+| \(1\to3\) | 63 | 192 | exact obstruction, rank excess 129 |
+
+Therefore, for the specified finite cubical Whitney complexes, the \(1\to2\) kernel inclusion is **PROVED by an exact rational rank certificate**, and the corresponding \(1\to3\) inclusion is **exactly false**. This does not establish a general theorem for all refinements.
+
+## 3. Structural probe: face interior versus original-edge strata
+
+The weighted flux matrix
 \[
 A=d_{0,f}^{T}M_{1,f}I_1
 \]
-are zero to roundoff at both \(n=2\) and \(n=3\). There are 240 such rows at \(n=2\) and 960 at \(n=3\). This is consistent with the local tensor-product lowest-order Nedelec space: inside each original square its 1-form components have the form \(a(y)\,dx+b(x)\,dy\), whose classical divergence is zero in the cell interior.
+has zero face-interior rows to roundoff at both levels: 240 of 240 at \(n=2\), and 960 of 960 at \(n=3\). This is consistent with the in-cell divergence-free structure of lowest-order tensor-product Nedelec 1-forms, whose components on an original square have the form \(a(y)\,dx+b(x)\,dy\).
 
-Consequently, face-interior points do not explain the difference between the two refinements. The discriminating stratum is the interior of the original Q6 edges:
+The discriminating rows lie in the interiors of the original Q6 edges:
 
-- \(n=2\): one midpoint per original edge (192 edge-interior vertices);
-- \(n=3\): two off-midpoint points per original edge (384 edge-interior vertices).
+- \(n=2\): 192 edge-midpoint rows;
+- \(n=3\): 384 off-midpoint rows.
 
-The audit now computes, for each such fine vertex, the best representation of its weighted flux row using only coarse divergence rows at the vertices of the incident original-face star. The resulting edge-star residual is reported separately for \(n=2\) and \(n=3\). This is the appropriate locality test for the five-page book geometry: each original edge is shared by five original squares, so a single-face patch is too small.
+For each such row, the audit solves the best representation using coarse divergence rows on an expanding graph neighbourhood of the five incident original faces. The maximum relative residuals are:
 
-The global row-space results remain: \(1\to2\) has residual at roundoff, while \(1\to3\) has a nonzero residual. The edge-star comparison is the next structural discriminator. Even if it supports a local explanation, an exact rational/local derivation is still needed before promoting it to a formal lemma.
+| Coarse Q6 graph radius | Max support size | \(1\to2\) residual | \(1\to3\) residual |
+|---:|---:|---:|---:|
+| 0 (five-face star) | 12 | 0.0407697 | 0.1691660 |
+| 1 | 32 | 0.0095543 | 0.1647355 |
+| 2 | 52 | 0.0018498 | 0.1639565 |
+| 3 | 62 | \(3.77\times10^{-15}\) | 0.1639440 |
+
+This is the key structural finding:
+
+- the \(n=2\) identity is not cell-local and is not explained by the five-face edge star alone;
+- it becomes exact only after the support expands to radius 3, covering 62 of the 64 coarse vertices;
+- the \(n=3\) edge rows retain a residual of about 0.164 even at the same radius.
+
+So the exceptional \(1\to2\) property is a **near-global algebraic cancellation associated with the midpoint refinement**, not a simple cell-by-cell flux conservation law. The exact rank certificate proves that the cancellation exists at \(n=2\); the radius study localizes where it fails to be local. A symbolic derivation of the midpoint/global cancellation remains open.
 
 ## 3. Correct \(2\to3\) comparison: common-refinement L2 transfer
 
