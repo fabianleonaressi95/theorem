@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Generate the actual rank-124 lattice-volume tail report."""
 from __future__ import annotations
-import argparse, json
+import argparse, json, sys
 from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from src.rgs_q6_d5_rank124_lattice_tail import build_q6_d5_rank124_reduced_edge_lattice, q6_d5_rank124_lattice_tail_bound
 from src.rgs_q6_d5_saturated_kernel_bounds import q6_d5_certified_fiber_tail_bound
 
