@@ -95,7 +95,7 @@ def mass_isometry_audit(n_values=(2, 3, 4)):
         "identity_tested": "I_k.T @ M_k(fine) @ I_k = M_k(coarse), I_k=P_k/n^2",
         "status": "assembled finite-level mass isometry; global FEEC convergence open",
         "rows": rows,
-        "all_isometry_checks_passed": all(r["isometry_within_1_10"] for r in rows),
+        "all_isometry_checks_passed": all(r["isometry_within_1e_10"] for r in rows),
     }
 
 
