@@ -27,6 +27,12 @@ The Kathara Level-2 Crystal Seals Grid is identified in *Kathara 1 — Diagrams*
 
 **Honest extraction boundary:** the indexed/OCR material identifies labels and page locations, but the source-image pixels were not available in the repository workspace in this run. Therefore no pixel coordinates, full twelve-node adjacency list, or image-derived angle measurements are claimed here. The full diagram digitization remains OPEN. The exact partial coordinates above come from the already-committed algebraic reconstruction, not from invented pixel measurements.
 
+A **preliminary visual seed** has now been transcribed from the 512×512 preview reproduced at [Géométrie sacrée de la grille Kathara](https://www.les-ailes-du-karma.com/blog/articles/geometrie-sacree-de-la-grille-kathara). It is a secondary reproduction, not the primary Kathara scan. The twelve numbered node centres were visually estimated to the nearest few pixels and saved in [kathara_grid_visual_seed_2026-12-04.csv](data/kathara_grid_visual_seed_2026-12-04.csv), with a conservative \(\sigma=5\) px per coordinate. Three unnumbered bridge markers are recorded separately as Rajna, AzurA and Eumbi; this follows the source's separate description of the three bridging points and must not silently turn the twelve numbered centres into fifteen numbered centres. The visual estimate gives
+\[
+\frac{y_1-y_{12}}{x_7-x_6}\simeq\frac{427-41}{356-154}=1.911\pm0.075,
+\]
+where the uncertainty is propagated from the rough pixel localization. This is compatible with 2 at the resolution of this preview, but is **not** an exact measurement or proof of the 2:1 ratio. The source text independently states the ratio as exact. The line/edge set is not yet transcribed with enough confidence for an incidence certificate.
+
 For a reproducible full extraction, preserve the original scan and record:
 1. source URL, edition, printed page, PDF page index, file SHA-256, pixel dimensions and crop;
 2. a calibration frame: AzurA origin, 1–12 axis, orientation sign, and the 6–7 width;
