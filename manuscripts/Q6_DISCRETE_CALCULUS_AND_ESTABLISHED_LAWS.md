@@ -1450,7 +1450,7 @@ Consequently the improper integral is finite if and only if the total zero-mode 
 =\sum_{\lambda>0}\frac{c_\lambda}{\lambda}
 =b^TA^+\Sigma b,
 \]
-where \(A^+\) is the Moore–Penrose inverse. If \(c_0\ne0\), the zero-mode contribution is constant in time and the integral does not converge. This condition is basis-independent even when eigenvalues are repeated, because it is stated with spectral projectors rather than individual eigenvectors.
+where \(A^+\) is the Moore–Penrose inverse. If \(c_0\ne0\), the zero-mode contribution is constant in time and the integral does not converge. This condition is basis-independent even when eigenvalues are repeated, because it is stated with spectral projectors rather than individual eigenvectors. Under only the algebraic assumptions above, the finite integral need not be nonnegative; positivity requires the additional stationary-covariance/detailed-balance structure relevant to the chosen process.
 
 For positive \(T,V\), the normalized finite response is
 \[
