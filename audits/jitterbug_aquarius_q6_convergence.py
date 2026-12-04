@@ -132,7 +132,8 @@ def geometry_source_refinement_report():
     # Path continuation step: source polygon and quadrature are fixed.
     path_levels = [(0.16, 256, 7), (0.08, 256, 7),
                    (0.04, 256, 7), (0.02, 256, 7),
-                   (0.01, 256, 7), (0.005, 256, 7),\n                   (0.0025, 256, 7)]
+                   (0.01, 256, 7), (0.005, 256, 7),
+                   (0.0025, 256, 7)]
     path_runs = [get(*x) for x in path_levels]
     path_comparison = []
     for i in range(len(path_runs)-1):
