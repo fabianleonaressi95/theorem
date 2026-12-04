@@ -69,7 +69,7 @@ Their sum is exactly (Phi(x_1,I_1)-Phi(x_0,I_0)), up to floating-point evaluatio
 
 ## Refinement audit result
 
-The dedicated GitHub Actions run 47374102778 completed successfully, including the seven-case refinement script. It compares flux histories over the common physical-time interval (not by stretching each path to its own normalized duration), and compares emf at common interval-midpoint times. The reference is the finest sampled case, (ds=0.04), seven-point triangle quadrature, 512 source segments; it is not an exact solution.
+The dedicated GitHub Actions run 47374378594 completed successfully, including the seven-case refinement script. It compares flux histories over the common physical-time interval (not by stretching each path to its own normalized duration), and compares emf at common interval-midpoint times. The reference is the finest sampled case, (ds=0.04), seven-point triangle quadrature, 512 source segments; it is not an exact solution.
 
 | Case | Frames | Duration (s) | Relative flux error | Relative emf error |
 |---|---:|---:|---:|---:|
