@@ -369,3 +369,82 @@ These are finite-complex results. They do not establish a 3+1D continuum
 limit, a Maxwell kinetic normalization, or a physical value of alpha.
 The orbit complex is an algebraic labelled-cell complex; whether it admits
 a regular square-CW realization is a separate topological question.
+
+
+## 10. Why an inverse trace is not yet the electromagnetic coupling
+
+For the labelled orbit complex, the discrete gauge transformation of an edge
+1-cochain is
+\[
+A\longmapsto A+B_1^T\lambda.
+\]
+Since \(B_1B_2=0\),
+\[
+B_2^T(A+B_1^T\lambda)=B_2^TA.
+\]
+Thus the quadratic cochain action
+\[
+S_{\rm lat}[A]=\frac{1}{2g_0^2}
+\langle B_2^TA,B_2^TA\rangle
+=\frac{1}{2g_0^2}A^T(B_2B_2^T)A
+\]
+is exactly gauge invariant and nonnegative. Its Hessian is
+\(g_0^{-2}B_2B_2^T\). This is the finite-complex Maxwell-type quadratic
+form; it is not yet a four-dimensional continuum Maxwell action.
+
+The inverse trace
+\[
+\operatorname{Tr}_{\operatorname{im}B_2}
+((B_2B_2^T)^{-1})=\frac{12221}{420}
+\]
+is a propagator/covariance sum for the specified unit-weight finite
+complex. It is **not** the coefficient \(g_0^{-2}\): the latter is the
+overall normalization multiplying the action. The trace also changes
+under rescaling of the edge/face inner products and therefore cannot fix
+a dimensionless coupling until the physical normalization and scale are
+specified.
+
+A genuine induced-coupling calculation requires a background connection
+\(A\) entering a gauge-covariant auxiliary operator \(\mathcal K[A]\).
+For a real Gaussian auxiliary field, integrating it out gives
+\[
+\Gamma_1[A]=\frac12\operatorname{Tr}'\log\mathcal K[A].
+\]
+At \(A=0\), write \(\mathcal K_0=\mathcal K[0]\). Its exact finite-dimensional
+second variation is
+\[
+\frac{\partial^2\Gamma_1}{\partial A_e\partial A_f}\bigg|_{0}
+=\frac12\operatorname{Tr}'\left[
+\mathcal K_0^{-1}\mathcal K_{,ef}
+-\mathcal K_0^{-1}\mathcal K_{,e}
+ \mathcal K_0^{-1}\mathcal K_{,f}
+\right]_{A=0}.
+\]
+The prime means that gauge and harmonic zero modes have been treated
+consistently. Fermionic and ghost determinants contribute with their
+respective signs. If \(\mathcal K[A]\) is independent of \(A\), both
+derivatives vanish and the determinant induces no \(F^2\) term. Thus a
+bare number such as \(\operatorname{Tr}'\mathcal K_0^{-1}\), by itself,
+cannot produce the Maxwell normalization.
+
+The required continuum test is to construct a four-dimensional
+cut-and-project/refinement map, a physical metric and weighted Hodge
+operator, and a gauge-covariant \(\mathcal K[A]\). Only after proving
+\[
+\Gamma[A]\supset
+\frac{1}{4g_R^2(\mu)}
+\int d^4x\,\sqrt{|g|}\,
+F_{\mu\nu}F^{\mu\nu}
+\]
+with a specified field normalization, regulator, and renormalization
+scheme can one define
+\[
+\alpha(\mu)=\frac{g_R^2(\mu)}{4\pi}.
+\]
+No target value of \(\alpha\) may enter the construction.
+
+**Topological scope warning:** the result \(\beta_1=3\) above belongs to
+the 256-edge labelled D4-orbit complex. The original cubical Q6
+2-skeleton has \(\beta_1=0\) (its edge cycle rank and square-boundary rank
+are both 129). These are different complexes and their harmonic sectors
+must not be conflated.
