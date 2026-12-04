@@ -28,7 +28,7 @@ Harlan Emil Gruber's 2022 book *Portal to the New Earth*, Chapter 2, describes t
 
 Source: https://www.academia.edu/114908509/Portal_to_the_New_Earth_Sound_Sacred_Geometry_and_Grid_Energies_for_Personal_and_Planetary_Transfromation (printed pages 60–62).
 
-This account is not yet a coordinate-level construction either. In particular, the exact placement/orientation of the eight star units and the meaning of “144 triangular faces” (exposed faces versus all cell-face incidences) must be made explicit.
+This account is not yet a coordinate-level construction either. In particular, the exact placement/orientation of the eight star units and the meaning of “144 triangular faces” (exposed faces versus all cell-face incidences) must be made explicit. Its local incidence is also not the same as the Q6 chain in PR #872: the source unit has tetrahedra surrounding a central octahedron, whereas the Q6 chain cones the octahedron's facets to one centre point.
 
 ### 2.3 The 14-cavity account
 
