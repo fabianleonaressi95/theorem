@@ -90,7 +90,7 @@ def excess_symmetry_audit(n_values=(2, 3, 4), coarse_k=6, cluster_size=3):
                 np.linalg.norm(S.T @ S - np.eye(S.shape[0]))
             ),
             "mass_invariance_defect_relative": float(
-                np.linalg.norm((S.T @ M1c @ S - M1c).toarray())
+                np.linalg.norm((csr_matrix(S).T @ M1c @ csr_matrix(S) - M1c).toarray())
                 / max(np.linalg.norm(M1c.toarray()), 1e-30)
             ),
             "compressed_action_orthogonality_defect": float(
