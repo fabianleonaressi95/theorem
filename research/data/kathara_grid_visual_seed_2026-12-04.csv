@@ -11,3 +11,6 @@ node_id,x_px,y_px,sigma_px,source_image_width_px,source_image_height_px,source_k
 10,356,137,5,512,512,secondary_preview_visual_estimate
 11,255,96,5,512,512,secondary_preview_visual_estimate
 12,255,41,5,512,512,secondary_preview_visual_estimate
+Rajna,255,137,5,512,512,secondary_preview_visual_estimate_bridge_point
+AzurA,255,233,5,512,512,secondary_preview_visual_estimate_bridge_point
+Eumbi,255,329,5,512,512,secondary_preview_visual_estimate_bridge_point
