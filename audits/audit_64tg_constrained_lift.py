@@ -62,7 +62,7 @@ def _constraint_factory(X, interior, simplices, base_dets, eps):
     return values, jacobian
 
 
-def audit(ds=0.06, eps=1e-5, maxiter=250, max_frames=None):
+def audit(ds=0.06, eps=1e-5, maxiter=250, max_frames=None, collapse_tol=0.03):
     data = json.loads(DATA.read_text(encoding="utf-8"))
     X, anchors, interior, edge_ids, _extension, anchor_to_gray, simplices, base_dets = _build_extension(data)
     n = len(X)
@@ -79,8 +79,12 @@ def audit(ds=0.06, eps=1e-5, maxiter=250, max_frames=None):
     V0 = cuboctahedron()
     T = tetrahedral_group()
     A, Qs = orbit_data(V0, T)
-    path = jitterbug_path(V0, A, Qs, ds=ds)
+    path = jitterbug_path(V0, A, Qs, ds=ds, collapse_tol=collapse_tol)
     W = configs(path, A)
+    path_frames_generated = len(W)
+    terminal_distances = np.linalg.norm(W[-1, :, None, :] - W[-1, None, :, :], axis=2)
+    np.fill_diagonal(terminal_distances, np.inf)
+    terminal_min_anchor_separation = float(np.min(terminal_distances))
     if max_frames is not None:
         W = W[:max_frames]
 
@@ -172,6 +176,19 @@ def audit(ds=0.06, eps=1e-5, maxiter=250, max_frames=None):
             "Gray-prescribed 12 anchors; 51 interior vertices minimize graph "
             "Dirichlet energy subject to every audited signed-volume ratio >= eps"
         ),
+        "path_sampling": {
+            "ds": float(ds),
+            "collapse_tol": float(collapse_tol),
+            "generated_frames": path_frames_generated,
+            "audited_frames": len(W),
+            "terminal_min_anchor_separation": terminal_min_anchor_separation,
+            "termination_reason": (
+                "ANCHOR_COLLAPSE_TOLERANCE"
+                if terminal_min_anchor_separation < collapse_tol
+                else "MAX_STEPS_OR_OTHER_STOP"
+            ),
+            "entire_generated_segment_audited": len(W) == path_frames_generated,
+        },
         "counts": {
             "vertices": n,
             "anchors": len(anchors),
@@ -205,9 +222,10 @@ def main():
     p.add_argument("--eps", type=float, default=1e-5)
     p.add_argument("--maxiter", type=int, default=250)
     p.add_argument("--max-frames", type=int, default=None)
+    p.add_argument("--collapse-tol", type=float, default=0.03)
     p.add_argument("--output", type=Path, default=None)
     a = p.parse_args()
-    r = audit(a.ds, a.eps, a.maxiter, a.max_frames)
+    r = audit(a.ds, a.eps, a.maxiter, a.max_frames, a.collapse_tol)
     s = json.dumps(r, indent=2)
     print(s)
     if a.output:
