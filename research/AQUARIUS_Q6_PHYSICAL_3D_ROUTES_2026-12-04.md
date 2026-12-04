@@ -18,9 +18,9 @@ In a uniform magnetic phasor field \(\widehat B\), the flux per turn is \(\Phi=A
 
 The route is split into straight segments. Segment DC resistance uses \(R=\rho\ell/(\pi a^2)\), including the explicit return segments. Segment mutual inductances use the existing softened-filament Neumann double integral. A coil/segment incidence matrix aggregates the segment operators:
 \[
-R_c=\operatorname{diag}(A_R R_s),\qquad L_c=A_L L_s A_L^T,
+R_c=\operatorname{diag}(C R_s),\qquad L_c=C L_s C^T,
 \]
-where the implementation's segment-to-coil incidence is denoted by \(C\), giving more simply \(L_c=C L_s C^T\). The phasor system is
+where \(C\) is the segment-to-coil incidence matrix. The phasor system is
 \[
 (R_c+i\omega L_c)I=-i\omega\Phi.
 \]
