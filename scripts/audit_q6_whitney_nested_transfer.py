@@ -318,6 +318,84 @@ def common_refinement_2_to_3_report() -> dict:
     return result
 
 
+
+def exact_flux_intertwining_certificate(n_fine: int) -> dict:
+    """Exact rational certificate for A = T B (or an exact witness of failure).
+
+    The local Whitney mass M1 has entries in (1/6)Z and the nested edge
+    injection at level n has entries in (1/n)Z. Thus multiplying M1 by 6
+    and P1 by n gives integer matrices without changing the row spaces.
+    For the connected coarse Q6 graph, the first 63 rows of B have rank 63;
+    use them as a basis and solve for the unique coefficients on a selected
+    63-column invertible minor. SymPy performs all subsequent arithmetic over Q.
+    """
+    import sympy as sp
+
+    if n_fine not in (2, 3):
+        raise ValueError("exact certificate is currently specified for n_fine=2 or 3")
+    coarse, fine, _, P1, _ = build_nested_whitney_prolongations(1, n_fine)
+
+    def integer_scaled(matrix, factor):
+        out = (matrix * factor).tocsr()
+        rounded = np.rint(out.data)
+        if np.max(np.abs(out.data - rounded), initial=0.0) > 1e-12:
+            raise AssertionError("claimed rational scaling did not produce integers")
+        out.data = rounded.astype(np.int64)
+        out.eliminate_zeros()
+        return out
+
+    M1c6 = integer_scaled(coarse.mass1, 6)
+    M1f6 = integer_scaled(fine.mass1, 6)
+    P1n = integer_scaled(P1, n_fine)
+    B_np = (coarse.d0.T.astype(np.int64) @ M1c6).toarray().astype(np.int64)
+    A_np = (fine.d0.T.astype(np.int64) @ M1f6 @ P1n).toarray().astype(np.int64)
+    B = sp.Matrix(B_np.tolist())
+    A = sp.Matrix(A_np.tolist())
+    basis = B[:63, :]
+    basis_rank = int(basis.rank())
+    if basis_rank != 63:
+        raise AssertionError(f"expected 63 independent coarse flux rows, got {basis_rank}")
+    pivot_columns = list(basis.rref()[1])
+    if len(pivot_columns) != 63:
+        raise AssertionError("failed to find a full-rank 63-column coarse flux minor")
+    minor = basis[:, pivot_columns]
+    if minor.det() == 0:
+        raise AssertionError("selected coarse flux minor is singular")
+    coefficients = A[:, pivot_columns] * minor.inv()
+    residual = coefficients * basis - A
+    witness = None
+    nonzero_count = 0
+    for i in range(residual.rows):
+        for j in range(residual.cols):
+            value = residual[i, j]
+            if value != 0:
+                nonzero_count += 1
+                if witness is None:
+                    witness = {
+                        "fine_vertex_row": i,
+                        "coarse_edge_column": j,
+                        "exact_residual": str(value),
+                    }
+    return {
+        "refinement": f"1->{n_fine}",
+        "integer_scaling": {
+            "coarse_mass_factor": 6,
+            "fine_mass_factor": 6,
+            "whitney_edge_injection_factor": n_fine,
+        },
+        "coarse_flux_basis_rank_Q": basis_rank,
+        "coarse_flux_basis_rows": list(range(63)),
+        "pivot_columns": pivot_columns,
+        "exact_residual_nonzero_entries": nonzero_count,
+        "exact_rowspace_inclusion": nonzero_count == 0,
+        "failure_witness": witness,
+        "interpretation": (
+            "Exact rational identity A=T B; hence ker(delta_c) is annihilated."
+            if nonzero_count == 0 else
+            "Exact rational counterexample to row(A) subset row(B); hence some co-closed coarse field is not annihilated."
+        ),
+    }
+
 def build_report() -> dict:
     return {
         "title": "Q6 Whitney flux-intertwining structure and n=2 to n=3 common-refinement transfer",
@@ -331,6 +409,10 @@ def build_report() -> dict:
             flux_intertwining_report(3),
         ],
         "non_nested_2_to_3": common_refinement_2_to_3_report(),
+        "exact_flux_certificates": [
+            exact_flux_intertwining_certificate(2),
+            exact_flux_intertwining_certificate(3),
+        ],
         "interpretation": {
             "criterion": "ker(delta_c) subset ker(delta_f I1) iff row(d0_f^T M1_f I1) is contained in row(d0_c^T M1_c).",
             "structural_probe": "The local_star residual tests whether each face-interior fine-vertex flux row can be represented using only the four coarse divergence rows at its parent-face corners. A large n=2 residual falsifies this strictly cell-local explanation even though the global row-space relation holds; the mechanism must be more global or use a larger coarse star.",
