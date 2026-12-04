@@ -16,8 +16,9 @@ from itertools import combinations, product
 from typing import Dict, Tuple
 
 import numpy as np
-from scipy.sparse import coo_matrix, csr_matrix
-from scipy.sparse.linalg import eigsh
+from scipy.sparse import coo_matrix, csr_matrix, diags
+from scipy.sparse.linalg import eigsh, LinearOperator, splu
+from scipy.linalg import null_space
 
 Vertex = Tuple[int, int, int, int, int, int]
 Edge = Tuple[Vertex, Vertex]
@@ -34,6 +35,7 @@ class Q6WhitneyMesh:
     d1: csr_matrix
     mass0: csr_matrix
     mass1: csr_matrix
+    mass2: csr_matrix
 
     @property
     def cell_counts(self):
@@ -147,8 +149,9 @@ def build_q6_whitney_mesh(n: int = 1) -> Q6WhitneyMesh:
     mass0 = coo_matrix((mv0, (mr0, mc0)), shape=(nv, nv)).tocsr()
     mass1 = coo_matrix((mv1, (mr1, mc1)), shape=(ne, ne)).tocsr()
 
+    mass2 = diags(np.full(nf, float(n * n)), format="csr")
     return Q6WhitneyMesh(n, vertex_list, edge_list, face_list,
-                         d0, d1, mass0, mass1)
+                         d0, d1, mass0, mass1, mass2)
 
 
 def lowest_hodge0_spectrum(mesh: Q6WhitneyMesh, k: int = 8) -> np.ndarray:
@@ -217,7 +220,87 @@ def hodge1_exact_sector_audit(mesh: Q6WhitneyMesh, k: int = 8) -> dict:
         "full_hodge1_spectrum_computed": False,
     }
 
-def build_report(levels=(1, 2, 4, 8)) -> dict:
+def hodge1_coexact_sector_audit(mesh: Q6WhitneyMesh, harmonic_dimension: int = 111, positive_modes: int = 5) -> dict:
+    """Audit coexact 1-forms via Hodge-2, deflating H2 cycles explicitly.
+    The coarse Q6 harmonic basis is computed on the 240-face base complex
+    and prolonged constantly to every subface before the positive solve.
+    """
+    nf = len(mesh.faces)
+    if harmonic_dimension != 111 or positive_modes < 1 or harmonic_dimension + positive_modes >= nf:
+        raise ValueError("expected beta_2=111 and a valid positive mode count")
+    coarse = build_q6_whitney_mesh(1) if mesh.n != 1 else mesh
+    coarse_basis = null_space(coarse.d1.T.toarray().astype(float))
+    if coarse_basis.shape != (len(coarse.faces), harmonic_dimension):
+        raise AssertionError(f"unexpected coarse H2 harmonic dimension: {coarse_basis.shape}")
+    coarse_face_index = {face: i for i, face in enumerate(coarse.faces)}
+    prolongation_rows = []
+    for face in mesh.faces:
+        p00, p10, p11, p01 = face
+        i = next(axis for axis in range(6) if p10[axis] != p00[axis])
+        j = next(axis for axis in range(6) if p01[axis] != p00[axis])
+        base = list(p00); base[i] = 0; base[j] = 0
+        base = [int(value // mesh.n) for value in base]
+        c00 = tuple(base)
+        c10 = list(base); c10[i] = 1; c10 = tuple(c10)
+        c11 = list(c10); c11[j] = 1; c11 = tuple(c11)
+        c01 = list(base); c01[j] = 1; c01 = tuple(c01)
+        prolongation_rows.append(coarse_face_index[(c00, c10, c11, c01)])
+    harmonic_basis = coarse_basis[np.asarray(prolongation_rows, dtype=int), :]
+    harmonic_basis, _ = np.linalg.qr(harmonic_basis, mode="reduced")
+    harmonic_chain_residual = float(np.linalg.norm(mesh.d1.T @ harmonic_basis))
+    if harmonic_chain_residual > 1.0e-9:
+        raise AssertionError(f"prolonged H2 harmonic basis is not closed: {harmonic_chain_residual}")
+    m2_diag = np.asarray(mesh.mass2.diagonal(), dtype=float)
+    if np.any(m2_diag <= 0): raise AssertionError("M2 must be positive definite")
+    sqrt_m2 = np.sqrt(m2_diag)
+    inv_sqrt_m2 = 1.0 / sqrt_m2
+    m1_factor = splu(mesh.mass1.tocsc())
+    def apply_h2(y):
+        weighted_y = sqrt_m2 * np.asarray(y)
+        edge_rhs = np.asarray(mesh.d1.T @ weighted_y).ravel()
+        edge_solution = m1_factor.solve(edge_rhs)
+        return sqrt_m2 * np.asarray(mesh.d1 @ edge_solution).ravel()
+    def apply_deflated(y):
+        y = np.asarray(y)
+        harmonic_projection = harmonic_basis @ (harmonic_basis.T @ y)
+        return apply_h2(y) + 1.0e4 * harmonic_projection
+    operator = LinearOperator((nf, nf), matvec=apply_deflated, rmatvec=apply_deflated, dtype=float)
+    values, vectors = eigsh(operator, k=positive_modes, which="SM", tol=1.0e-8,
+                            maxiter=20000, ncv=min(nf, max(2 * positive_modes + 1, 40)),
+                            v0=np.linspace(1.0, 2.0, nf))
+    order = np.argsort(np.real(values)); values, vectors = np.real(values[order]), np.real(vectors[:, order])
+    if np.max(np.abs(harmonic_basis.T @ vectors)) > 1.0e-7:
+        raise AssertionError("deflated positive modes are not orthogonal to the H2 harmonic kernel")
+    records = []
+    for lam, y in zip(values, vectors.T):
+        if lam <= 1.0e-7: raise AssertionError(f"non-positive mode after H2 harmonic deflation: {lam}")
+        v = inv_sqrt_m2 * y
+        x = m1_factor.solve(np.asarray(mesh.d1.T @ (m2_diag * v)).ravel())
+        h2_res = apply_h2(y) - float(lam) * y
+        h2_rel = float(np.linalg.norm(h2_res)) / max(float(np.linalg.norm(y)), 1.0e-300)
+        h1_lhs = np.asarray(mesh.d1.T @ (mesh.mass2 @ (mesh.d1 @ x))).ravel()
+        h1_rhs = float(lam) * np.asarray(mesh.mass1 @ x).ravel()
+        h1_rel = float(np.linalg.norm(h1_lhs - h1_rhs)) / max(float(np.linalg.norm(h1_rhs)), 1.0e-300)
+        coclosed = np.asarray(mesh.d0.T @ (mesh.mass1 @ x)).ravel()
+        coclosed_rel = float(np.linalg.norm(coclosed)) / max(float(np.linalg.norm(mesh.mass1 @ x)), 1.0e-300)
+        records.append({"hodge2_eigenvalue": float(lam), "hodge2_relative_residual": h2_rel,
+                        "hodge1_coexact_relative_residual": h1_rel,
+                        "d0_adjoint_coclosed_relative_residual": coclosed_rel})
+    max_h2_residual = max(r["hodge2_relative_residual"] for r in records)
+    max_h1_residual = max(r["hodge1_coexact_relative_residual"] for r in records)
+    max_coclosed_residual = max(r["d0_adjoint_coclosed_relative_residual"] for r in records)
+    if max_h2_residual >= 1.0e-6 or max_h1_residual >= 1.0e-6 or max_coclosed_residual >= 1.0e-8:
+        raise AssertionError("coexact Hodge-1 lift residual threshold exceeded")
+    return {"branch": "coexact_1_forms = im(M1^{-1} D1^T M2)",
+            "hodge2_harmonic_dimension": int(harmonic_basis.shape[1]),
+            "hodge2_harmonic_chain_residual": harmonic_chain_residual,
+            "positive_modes_checked": len(records), "modes": records,
+            "max_hodge2_relative_residual": max_h2_residual,
+            "max_hodge1_coexact_relative_residual": max_h1_residual,
+            "max_d0_adjoint_coclosed_relative_residual": max_coclosed_residual,
+            "full_hodge1_spectrum_computed": False}
+
+def build_report(levels=(1, 2, 4, 8), include_coexact: bool = True) -> dict:
     rows = []
     for n in levels:
         mesh = build_q6_whitney_mesh(int(n))
@@ -228,9 +311,12 @@ def build_report(levels=(1, 2, 4, 8)) -> dict:
         cluster_tol = max(1.0e-8, 1.0e-7 * float(positive[0]))
         cluster = positive[positive <= positive[0] + cluster_tol]
         exact_audit = hodge1_exact_sector_audit(mesh, k=8)
+        coexact_audit = (hodge1_coexact_sector_audit(mesh, harmonic_dimension=111, positive_modes=5)
+                         if include_coexact else None)
         rows.append({
             "n": int(n),
             "hodge1_exact_sector": exact_audit,
+            "hodge1_coexact_sector": coexact_audit,
             "cell_counts": list(mesh.cell_counts),
             "expected_cell_counts": list(expected_counts(int(n))),
             "euler_characteristic": (
@@ -252,7 +338,7 @@ def build_report(levels=(1, 2, 4, 8)) -> dict:
         "spaces": "Q1 Lambda^0 -> Q^-_1 Lambda^1; globally conforming shared vertex/edge DOFs",
         "inner_products": "assembled local Euclidean tensor-product FEEC masses; M0 scales h^2, M1 is scale invariant",
         "operator": "Hodge-0 generalized eigenproblem plus exact Hodge-1 lifts x=D0u",
-        "hodge1_scope": "exact branch im(D0) only; coexact branch and full spectrum remain uncomputed",
+        "hodge1_scope": "exact branch and five low coexact modes audited at n=1,2,4,8; complete coexact spectrum and full Hodge-1 eigensystem remain open",
         "levels": rows,
         "first_positive_cluster_mean_increments": increments,
         "all_counts_and_chain_identities_pass": all(
@@ -267,13 +353,13 @@ def build_report(levels=(1, 2, 4, 8)) -> dict:
         "epistemic_status": (
             "NUMERICALLY_VERIFIED_FINITE_FEEC_HODGE0_REFINEMENT; "
             "MOSCO_AND_SPECTRAL_CONVERGENCE_THEOREM_OPEN; "
-            "HODGE1_EXACT_BRANCH_NUMERICALLY_VERIFIED; HODGE1_COEXACT_BRANCH_AND_MAXWELL_LIMIT_OPEN"
+            "HODGE1_EXACT_AND_FIVE_COEXACT_MODES_NUMERICALLY_VERIFIED_N1_TO_N8; FULL_HODGE1_SPECTRUM_AND_CONTINUUM_MAXWELL_LIMIT_OPEN"
         ),
         "interpretation": (
             "The first positive Hodge-0 spectral cluster stabilizes over the "
             "tested levels, while its measured multiplicity changes from six "
             "at n=1 to five at n=2,4,8. This is finite numerical evidence on "
-            "the singular Q6 2-skeleton, not a proof of a continuum limit. Exact Hodge-1 lifts are checked, but the coexact branch and full Maxwell spectrum remain open."
+            "the singular Q6 2-skeleton, not a proof of a continuum limit. Exact Hodge-1 modes and five low coexact modes are checked at n=1,2,4,8. Harmonic representatives as part of one explicit Hodge-1 basis, the complete coexact spectrum, a single assembled full Hodge-1 eigensystem, and a continuum Maxwell limit remain open."
         ),
     }
 
