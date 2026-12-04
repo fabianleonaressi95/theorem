@@ -76,8 +76,8 @@ def test_general_energy_identity_with_broken_hypotheses():
 
 
 def test_coclosed_fields_have_zero_codifferential_defect(data):
-    # ker(delta_c) subset ker(R): co-closed coarse fields prolong to
-    # exactly co-closed fine fields.
+    # n=1 -> n=2 instance only: ker(delta_c) subset ker(R). This FAILS
+    # at n=1 -> n=3 (see research note); do not read as a general law.
     R, delta_c = data["R"], data["delta_c"]
     Mc1, Mf0 = data["Mc"][1], data["Mf"][0]
     sv = np.linalg.svd(delta_c, compute_uv=False)
@@ -91,7 +91,7 @@ def test_coclosed_fields_have_zero_codifferential_defect(data):
 
 
 def test_R_factors_through_exact_component(data):
-    # R(c) = R(Pi_exact c): the defect lives entirely on im(d_{0,c}).
+    # n=1 -> n=2 instance: R(c) = R(Pi_exact c).
     R, dc0, Mc1 = data["R"], data["dc"][0], data["Mc"][1]
     rng = np.random.default_rng(1)
     for _ in range(4):
@@ -102,9 +102,8 @@ def test_R_factors_through_exact_component(data):
 
 
 def test_codifferential_intertwining_factorization(report):
-    # delta_f I_1 = J delta_c for an explicit degree-0 map J, hence
-    # R = (J - I_0) delta_c and ker(delta_c) subset ker(R). This is the
-    # algebraic reason co-closed fields prolong to co-closed fields.
+    # n=1 -> n=2 instance only: delta_f I_1 = J delta_c for an explicit
+    # degree-0 map J, hence R = (J - I_0) delta_c. Falsified at n=3.
     tw = report["codifferential_intertwining"]
     assert tw["delta_f_I1_equals_J_delta_c_residual"] < 1e-10
     assert tw["flux_intertwining_residual"] < 1e-10
