@@ -352,7 +352,7 @@ def second_order_test():
         "epistemic_limits": [
             "The binary DAP sector is reconstructed from the two intersecting axes and their fixed angle; no extra thickness or offset is included.",
             "The result is conditional on the ideal HEUREKA joint interpretation in Stachel's construction.",
-            "Directional finite differences are numerical; step refinement and precision sensitivity must be inspected.",
+            "The directional Hessian is analytic, but the internal tangent and left-null basis are computed by floating-point SVD; no interval enclosure for these subspaces is claimed.",
             "No finite continuation, collision clearance, load, or thickness validation is claimed.",
         ],
     }
