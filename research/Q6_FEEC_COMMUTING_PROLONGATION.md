@@ -42,3 +42,19 @@ Run: python scripts/audit_q6_feec_commuting_prolongation.py
 Run: python -m pytest -q tests/test_q6_feec_commuting_prolongation.py
 
 **Epistemic status:** exact finite-dimensional commuting identities (pending CI); continuum Maxwell limit OPEN.
+
+## Intrinsic mass matrices and a finite-level isometry test
+
+A follow-up audit assembles metric-dependent local Gram matrices on each square stratum with mesh size h=1/n:
+
+- Q1 vertex mass: h²/36 times the standard bilinear-square matrix;
+- lowest-order tensor-product Nedelec edge mass: the two 2×2 directional blocks with diagonal 1/3 and off-diagonal 1/6;
+- constant face-flux mass: 1/h² per fine face cochain.
+
+The local matrices are assembled globally using shared vertex and edge trace DOFs. For the actual prolongations I_k=P_k/n², the audit checks
+
+    I_k.T @ M_k(fine) @ I_k = M_k(coarse),  k=0,1,2.
+
+This is the FEEC-subspace norm-preservation identity expected when a coarse lowest-order field is represented on its subdivision. The implementation evaluates the sparse matrix defect in floating point with a 1e-10 tolerance; it is therefore a numerical mass-assembly check, not an exact-rational proof. It establishes isometry of the coarse image for the specified intrinsic square-stratum metric. It does not bound arbitrary fine-scale modes, prove uniform discrete compactness, or imply spectral/Mosco convergence.
+
+Reproduce with: python -m pytest -q tests/test_q6_feec_mass_isometry.py and python scripts/audit_q6_feec_mass_isometry.py.
