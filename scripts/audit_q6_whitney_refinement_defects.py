@@ -25,12 +25,17 @@ measures of the same matrix and must not be conflated):
 
 Structural findings encoded as checks (see ``kernel_analysis``):
 
-* R annihilates the co-closed subspace ker(delta_c): co-closed coarse
-  fields prolong to exactly co-closed fine fields (defect ~ roundoff).
-* R factors through the exact component: R(c) = R(Pi_exact c) where
-  Pi_exact is the M_{1,c}-orthogonal projection onto im(d_{0,c}).
-  rank(R) = 62 while dim im(d_{0,c}) = 63: one exact direction is also
-  in ker(R).
+* At n=1 -> n=2 only: R annihilates the co-closed subspace
+  ker(delta_c), equivalently there is a degree-0 map
+  J : C_c^0 -> C_f^0 (determined on im(delta_c)) such that
+  delta_f I_1 = J delta_c and R = (J - I_0) delta_c; equivalently
+  d_{0,f}^T M_{1,f} I_1 = T d_{0,c}^T M_{1,c} for some T.
+  WARNING: this factorization is an n=1 -> n=2 accident, NOT a general
+  property.  At n=1 -> n=3 the same quantities fail decisively
+  (intertwining relative residual ~0.24, worst co-closed relative
+  defect ~2.2; see research note).  Do not extrapolate.
+* At n=1 -> n=2 only: R factors through the exact component,
+  R(c) = R(Pi_exact c), rank(R) = 62 vs dim im(d_{0,c}) = 63.
 * The orthogonality defect I_0^T M_{0,f} R = 0 is an exact algebraic
   identity whenever commutation (degree 0) and mass isometry (degrees
   0 and 1) hold; the measured ~1e-14 is floating-point roundoff only.
@@ -201,6 +206,32 @@ def refinement_defect_report(n_fine: int = 2) -> dict:
     out["codifferential_defect"]["R_is_nonzero"] = bool(
         np.linalg.norm(R) > 1.0e-8)
 
+    # ---- codifferential intertwining: delta_f I_1 = J delta_c -------- #
+    # J is determined on im(delta_c) (codimension-1 source subspace);
+    # the minimum-norm least-squares solution is reported.
+    dfI1 = delta_f @ I[1]
+    J = sla.lstsq(delta_c.T, dfI1.T)[0].T
+    flux_lhs = df[0].T @ Mf[1] @ I[1]
+    flux_rhs = dc[0].T @ Mc[1]
+    T = sla.lstsq(flux_rhs.T, flux_lhs.T)[0].T
+    out["codifferential_intertwining"] = {
+        "delta_f_I1_equals_J_delta_c_residual": float(
+            np.linalg.norm(dfI1 - J @ delta_c)),
+        "flux_intertwining_residual": float(
+            np.linalg.norm(flux_lhs - T @ flux_rhs)),
+        "R_equals_J_minus_I0_times_delta_c_residual": float(
+            np.linalg.norm(R - (J - I[0]) @ delta_c)),
+        "note": (
+            "At n=1 -> n=2: delta_f I_1 = J delta_c for an explicit "
+            "degree-0 map J (determined on im(delta_c)); hence "
+            "R = (J - I_0) delta_c and ker(delta_c) subset ker(R). "
+            "This factorization FAILS at n=1 -> n=3 (relative residual "
+            "~0.24): it is a property of this smallest refinement, not "
+            "a general Whitney theorem. See codifferential_intertwining_"
+            "residual(n_fine=3)."
+        ),
+    }
+
     # ---- orthogonality defect I_0^T M_{0,f} R : C_c^1 -> C_c^0 --------- #
     P = I[0].T @ (Mf[0] @ R)
     entry = _plain_norms(P)
@@ -303,10 +334,39 @@ def refinement_defect_report(n_fine: int = 2) -> dict:
         "COMMUTATION_AND_MASS_ISOMETRY_EXACT_BY_CONSTRUCTION; "
         "ORTHOGONALITY_AND_ENERGY_IDENTITIES_EXACT_ALGEBRAIC_IDENTITIES "
         "UNDER_STATED_HYPOTHESES; "
-        "R_FACTORIZATION_THROUGH_EXACT_SUBSPACE_NUMERICALLY_VERIFIED; "
+        "N2_ONLY_CODEFFERENTIAL_FACTORIZATION_NUMERICALLY_VERIFIED_AND "
+        "FALSIFIED_AT_N3; "
         "MOSCO_AND_CONTINUUM_SPECTRAL_CONVERGENCE_OPEN"
     )
     return out
+
+
+def codifferential_intertwining_residual(n_fine: int = 3) -> dict:
+    """Relative residuals of delta_f I_1 = J delta_c and of
+    R = (J - I_0) delta_c for the 1 -> n_fine refinement.
+
+    Used to falsify the n=2-only factorization: at n_fine=3 both
+    residuals are O(0.1), so the intertwining is not generic.
+    Expensive for large n_fine (dense mass solves).
+    """
+    coarse, fine, P0, P1, _ = build_whitney_prolongations(n_fine)
+    d0c, d0f = _dense(coarse.d0), _dense(fine.d0)
+    M0c, M1c = _dense(coarse.mass0), _dense(coarse.mass1)
+    M0f, M1f = _dense(fine.mass0), _dense(fine.mass1)
+    I0, I1 = _dense(P0), _dense(P1)
+    delta_c = _codifferential_matrix(d0c, M0c, M1c)
+    delta_f = _codifferential_matrix(d0f, M0f, M1f)
+    dfI1 = delta_f @ I1
+    J = sla.lstsq(delta_c.T, dfI1.T)[0].T
+    R = dfI1 - I0 @ delta_c
+    return {
+        "n_fine": n_fine,
+        "intertwining_relative_residual": float(
+            np.linalg.norm(dfI1 - J @ delta_c) / np.linalg.norm(dfI1)),
+        "factorization_relative_residual": float(
+            np.linalg.norm(R - (J - I0) @ delta_c) / np.linalg.norm(R)),
+        "fine_cell_counts": list(fine.cell_counts),
+    }
 
 
 def general_energy_identity_residual(n_fine: int = 2,
