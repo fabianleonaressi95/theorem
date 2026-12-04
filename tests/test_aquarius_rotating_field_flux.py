@@ -68,7 +68,7 @@ class AquariusRotatingFieldFluxTests(unittest.TestCase):
 
     def test_rejects_nonplanar_and_degenerate_polygons(self):
         nonplanar = self.loop.copy()
-        nonplanar[2, 2] += 0.1
+        nonplanar[2, 0] += 0.1
         with self.assertRaises(ValueError):
             polygon_area_vector(nonplanar)
         with self.assertRaises(ValueError):
