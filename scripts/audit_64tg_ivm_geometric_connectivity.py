@@ -8,7 +8,14 @@ connected through shared tetrahedral vertices, edges, or triangular faces.
 from __future__ import annotations
 
 from collections import Counter, defaultdict, deque
-from itertools import combinations
+from itertools import combinations, product
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "scripts"
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
 
 from audit_64tg_fcc_coordinates import build_model
 from audit_64tg_40_plus_24_correspondence import signed_six_volume
@@ -40,8 +47,6 @@ def audit():
         tuple(oct["center_n"]) for oct in model["octahedra"]
         if sorted(abs(x) for x in oct["center_n"]) == [0, 0, 1]
     ]
-    from itertools import product
-
     def octahedron_faces(center):
         result = set()
         for signs in product((-1, 1), repeat=3):
