@@ -196,6 +196,8 @@ For a rotating-field experiment/simulation, additionally record the phase sequen
 
 ## 9. Evidence ledger and acceptance gates
 
+The circuit interpretation is extended in [AQUARIUS_OHM_KIRCHHOFF_Q6_2026-12-04.md](AQUARIUS_OHM_KIRCHHOFF_Q6_2026-12-04.md): Ohm is the edge constitutive law, KCL is the vertex balance, KVL is the face-circulation/Faraday law, and positive resistance gives a Joule-power identity. This is the finite circuit layer needed between a rotating magnetic flux and induced currents; it does not derive resistance or impedance from Kathara geometry.
+
 | Item | Status | What promotes it |
 |---|---|---|
 | Kathara \(T^TT=2I\), \(T^2=2R_{-90^\circ}\) | EXACT conditional on source geometry | Already algebraically reconstructed; full 12-centre scan audit still needed |
