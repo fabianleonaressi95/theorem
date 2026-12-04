@@ -1,0 +1,58 @@
+name: M3 harmonic PSU Anti-Twin effective action
+
+on:
+  pull_request:
+    paths:
+      - "audits/audit_m3_harmonic_psu_antitwin_effective_action.py"
+      - "audits/audit_m3_microscopic_harmonic_edge_action.py"
+      - "audits/audit_m3_maxwell_harmonic_constitutive_reduction.py"
+      - "audits/audit_m3_d4_harmonic_h1_representation.py"
+      - "audits/audit_m3_d4_orbit_edge_hodge.py"
+      - "models/q6_topological_synchronization.py"
+      - "tests/test_m3_harmonic_psu_antitwin_effective_action.py"
+      - "tests/test_m3_microscopic_harmonic_edge_action.py"
+      - "tests/test_m3_maxwell_harmonic_constitutive_reduction.py"
+      - ".github/workflows/m3-harmonic-psu-antitwin-effective-action.yml"
+  push:
+    branches:
+      - "research/m3-harmonic-psu-antitwin-effective-action-2026-12-04"
+      - "research/m3-harmonic-psu-antitwin-refresh-2026-12-04"
+    paths:
+      - "audits/audit_m3_harmonic_psu_antitwin_effective_action.py"
+      - "audits/audit_m3_microscopic_harmonic_edge_action.py"
+      - "audits/audit_m3_maxwell_harmonic_constitutive_reduction.py"
+      - "audits/audit_m3_d4_harmonic_h1_representation.py"
+      - "audits/audit_m3_d4_orbit_edge_hodge.py"
+      - "models/q6_topological_synchronization.py"
+      - "tests/test_m3_harmonic_psu_antitwin_effective_action.py"
+      - "tests/test_m3_microscopic_harmonic_edge_action.py"
+      - "tests/test_m3_maxwell_harmonic_constitutive_reduction.py"
+      - ".github/workflows/m3-harmonic-psu-antitwin-effective-action.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-three-mode-action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra and tests
+        run: python -m pip install numpy scipy sympy pytest
+      - name: Test exact Anti-Twin parity, microscopic variation and Maxwell reduction
+        run: python -m pytest -q tests/test_m3_harmonic_psu_antitwin_effective_action.py tests/test_m3_microscopic_harmonic_edge_action.py tests/test_m3_maxwell_harmonic_constitutive_reduction.py
+      - name: Emit exact effective-action report
+        run: python -m audits.audit_m3_harmonic_psu_antitwin_effective_action > m3-harmonic-psu-antitwin-effective-action.json
+      - name: Emit microscopic variational report
+        run: python -m audits.audit_m3_microscopic_harmonic_edge_action > m3-microscopic-harmonic-edge-action.json
+      - name: Emit Maxwell harmonic reduction report
+        run: python -m audits.audit_m3_maxwell_harmonic_constitutive_reduction > m3-maxwell-harmonic-constitutive-reduction.json
+      - name: Upload exact reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: m3-harmonic-microscopic-action
+          path: |
+            m3-harmonic-psu-antitwin-effective-action.json
+            m3-microscopic-harmonic-edge-action.json
+            m3-maxwell-harmonic-constitutive-reduction.json

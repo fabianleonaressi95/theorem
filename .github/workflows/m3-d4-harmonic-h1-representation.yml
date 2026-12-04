@@ -1,0 +1,42 @@
+name: M3 D4 harmonic H1 representation
+
+on:
+  pull_request:
+    paths:
+      - "audits/audit_m3_d4_harmonic_h1_representation.py"
+      - "audits/audit_m3_d4_orbit_edge_hodge.py"
+      - "models/q6_topological_synchronization.py"
+      - "tests/test_m3_d4_harmonic_h1_representation.py"
+      - ".github/workflows/m3-d4-harmonic-h1-representation.yml"
+  push:
+    branches:
+      - "research/m3-d4-harmonic-h1-representation-2026-12-04"
+    paths:
+      - "audits/audit_m3_d4_harmonic_h1_representation.py"
+      - "audits/audit_m3_d4_orbit_edge_hodge.py"
+      - "models/q6_topological_synchronization.py"
+      - "tests/test_m3_d4_harmonic_h1_representation.py"
+      - ".github/workflows/m3-d4-harmonic-h1-representation.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-harmonic-representation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact-algebra and test dependencies
+        run: python -m pip install numpy scipy sympy pytest
+      - name: Run exact D4 harmonic H1 audit
+        run: python -m pytest -q tests/test_m3_d4_harmonic_h1_representation.py
+      - name: Emit exact representation report
+        # Module invocation keeps the repository root on sys.path, so the
+        # audit's imports work identically in CI and from a local checkout.
+        run: python -m audits.audit_m3_d4_harmonic_h1_representation > m3-d4-harmonic-h1-report.json
+      - name: Upload exact representation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: m3-d4-harmonic-h1-representation
+          path: m3-d4-harmonic-h1-report.json

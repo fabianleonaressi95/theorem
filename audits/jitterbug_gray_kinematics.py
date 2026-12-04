@@ -1,5 +1,7 @@
 """Jitterbug kinematics: independent constraint-based verification of Gray's model.
 
+The verified 12-joint path is also the boundary driver for the candidate 64-TG lifts.
+
 Verifies, without assuming Gray's formulas, that the cuboctahedron->icosahedron->
 octahedron Jitterbug path is the unique T-symmetric motion of 12 joints joined by
 24 rigid struts of unit length, and that along it:
