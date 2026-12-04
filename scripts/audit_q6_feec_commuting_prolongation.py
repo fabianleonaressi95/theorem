@@ -99,7 +99,7 @@ def build_commuting_prolongations(n: int = 2):
         f0 = _edge_id(edge_index, fixed, axis)
         fixed1 = fixed.copy(); fixed1[j] = 1
         f1 = _edge_id(edge_index, fixed1, axis)
-        w0, w1 = n*(n-y), n*y
+        w0, w1 = n-y, y
         if w0:
             r1.append(row); c1.append(f0); v1.append(w0)
         if w1:
