@@ -15,8 +15,8 @@ class CoupledRLConvergenceTests(unittest.TestCase):
         ])
         report = temporal_refinement_report({
             "times_s": times,
-            "emf_panel_motion_V": motion,
-            "emf_source_time_variation_V": source,
+            "panel_emf_motion_V": motion,
+            "panel_emf_source_V": source,
         }, factors=(1, 2, 4, 8, 16, 32))
         levels = report["levels"]
         errors = [levels[k]["final_current_error_vs_finest_A"]
