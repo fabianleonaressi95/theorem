@@ -42,7 +42,20 @@ so the discrete emf splits into a panel-motion term and a rotating-field term wh
 
 The Gray path parameter is pseudo-arclength. The model converts it to physical time using explicit constant speed v, so t_k is built from a_J Δs_k / v. This is a declared kinematic clock, not a time law derived by the mechanism.
 
-## Epistemic status
+## 4. A kinematic result: panel normals remain fixed on the sampled Gray branch
+
+The first full workflow report (23 frames, eight panels, edge scale 0.1 m, 100 turns, 0.1 T phase peak, 50 Hz) gives:
+
+- maximum panel-edge length residual: 2.78e-17 m;
+- maximum change of any panel area-vector component from its initial value: 1.31e-18 m²;
+- maximum panel-motion emf: 2.92e-17 V;
+- maximum total emf: 1.031e-1 V, entirely accounted for by the rotating-field contribution to the displayed precision.
+
+This is a nontrivial geometric observation of the sampled Gray/Jitterbug branch: the triangular panels translate while their oriented area vectors/normals remain invariant to numerical precision. Consequently, in a **spatially uniform static field**, their flux linkages do not change and rigid-panel translation alone produces no net closed-loop Faraday emf. In the present rotating-field model, the nonzero emf comes from the time dependence of B, not mechanical panel rotation.
+
+Classification: NUMERICALLY VERIFIED on the sampled continuation path, not yet an all-parameter analytic theorem. It does not rule out emf from a spatially nonuniform field, flexible/non-rigid windings, changing conductor geometry, or a different mechanical branch. The current model must not be presented as extracting electrical work from the Jitterbug motion.
+
+## 5. Epistemic status
 
 | Claim | Status |
 |---|---|
