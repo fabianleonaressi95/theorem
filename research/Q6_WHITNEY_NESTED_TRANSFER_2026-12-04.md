@@ -137,7 +137,7 @@ results/json/q6_whitney_nested_transfer_2026-12-04.json.
 
 ## Epistemic status
 
-- **PROVED (linear algebra):** the kernel-inclusion/row-space equivalence above, and the common-refinement transfer criterion.
-- **NUMERICALLY VERIFIED if CI passes:** nested inclusions \(2\to6\), \(3\to6\); their commuting and mass-isometry identities; the measured row-space and local-star residuals.
-- **CANDIDATE MECHANISM:** midpoint/reflection symmetry as the source of the exceptional \(1\to2\) local flux relation. It is not promoted to a theorem unless the local-star certificate supports it and an exact local derivation is supplied.
-- **OPEN:** an exact symbolic local proof of the \(1\to2\) exceptional identity; the physical acceptability of the fine-scale codifferential defect; continuum Maxwell convergence.
+- **PROVED (exact finite-dimensional rational certificate):** the \(1\to2\) co-closed kernel inclusion for the specified Whitney masses; exact failure at \(1\to3\), with rank excess 129.
+- **PROVED (linear algebra):** the kernel-inclusion/row-space equivalence and the common-refinement transfer criterion.
+- **NUMERICALLY VERIFIED:** nested \(2\to6\) and \(3\to6\) commuting and mass-isometry identities; edge-star residuals by graph radius; the \(2\to3\) common-refinement L2-transfer defect (relative residual about 0.12310).
+- **OPEN:** a symbolic derivation of the near-global midpoint cancellation; whether the edge-star radius-3 pattern persists at larger dimensions/refinements; the physical acceptability of the fine-scale codifferential defect; continuum Maxwell convergence.
