@@ -518,14 +518,13 @@ def feec_spectrum(mesh, Mfeec, beta, k_eig=10, k_max=3):
 # Test-form suite
 # ====================================================================== #
 def default_test_forms(dim, seed=0):
-    """Deterministic suite of smooth forms, one per degree plus extras."""
+    """Deterministic smooth test suite with one correctly graded form per degree."""
     from .test_forms import ScalarField, Form
     forms = {}
     f0 = ScalarField.mixed(dim, seed=seed)
     fb = ScalarField.bump(dim)
     forms[0] = [("scalar_mixed", Form(dim, 0, [(f0, ())])),
                 ("scalar_bump", Form(dim, 0, [(fb, ())]))]
-    # generic (non-exact) 1-form: independent coefficients per direction
     f1 = [ScalarField.mixed(dim, seed=seed + 10 + i) for i in range(dim)]
     forms[1] = [
         ("generic_1form", Form(dim, 1, [(f1[i], (i,)) for i in range(dim)])),
@@ -535,17 +534,31 @@ def default_test_forms(dim, seed=0):
     if dim == 2:
         forms[2] = [("top_form", Form.from_scalar_top(dim, f0)),
                     ("compact_top", Form.from_scalar_top(dim, fb))]
-    else:
-        # generic 2-form + top form
-        g01 = ScalarField.mixed(dim, seed=seed + 30)
-        g12 = ScalarField.mixed(dim, seed=seed + 31)
-        forms[2] = [
-            ("generic_2form",
-             Form(dim, 2, [(g01, (0, 1)), (g12, (1, 2))])),
-            ("compact_2form", Form.single(dim, 2, fb, (0, 1))),
-        ]
+        return forms
+
+    g01 = ScalarField.mixed(dim, seed=seed + 30)
+    g12 = ScalarField.mixed(dim, seed=seed + 31)
+    forms[2] = [
+        ("generic_2form", Form(dim, 2, [(g01, (0, 1)), (g12, (1, 2))])),
+        ("compact_2form", Form.single(dim, 2, fb, (0, 1))),
+    ]
+    if dim == 3:
         forms[3] = [("top_form", Form.from_scalar_top(dim, f0)),
                     ("compact_top", Form.from_scalar_top(dim, fb))]
+        return forms
+
+    # In dimensions >=4, degree 3 is not the top degree.  Use genuine
+    # (d-1)-forms there, and reserve degree d for top forms.
+    I0 = tuple(range(dim - 1))
+    I1 = tuple(range(1, dim))
+    g0 = ScalarField.mixed(dim, seed=seed + 40)
+    g1 = ScalarField.mixed(dim, seed=seed + 41)
+    forms[dim - 1] = [
+        (f"generic_{dim-1}form", Form(dim, dim - 1, [(g0, I0), (g1, I1)])),
+        (f"compact_{dim-1}form", Form.single(dim, dim - 1, fb, I0)),
+    ]
+    forms[dim] = [("top_form", Form.from_scalar_top(dim, f0)),
+                  ("compact_top", Form.from_scalar_top(dim, fb))]
     return forms
 
 
