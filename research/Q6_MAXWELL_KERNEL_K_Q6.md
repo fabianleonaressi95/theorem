@@ -33,10 +33,9 @@ S[A] = ½ Fᵀ W F = ½ Aᵀ K A
   construction (`K = BᵀB` form with `B = √W D1`).
 - `K d0 = d1ᵀ W (d1 d0) = 0` **exactly over ℤ** — gauge directions
   are exact zero modes for *any* face weight W.
-- Face weights W: `I` chosen as the canonical convention; the
-  construction is W-independent for the gauge/kernel statements.
-  Alternative weight choices (e.g. Hodge-dual weights) are an OPEN
-  convention choice, documented not silently fixed.
+- Face weights W: `I` chosen as the canonical convention. The module
+  accepts only symmetric positive-semidefinite W; this ensures K is PSD.
+  Alternative Hodge-dual weights remain an OPEN physical convention.
 
 ## 3. Hodge sectors (β₁ = 0 — acyclic complex)
 
@@ -123,7 +122,7 @@ Numerical confirmation (seed 1): both minimizers project onto
 
 ## 5. Reproducible tests
 
-`tests/test_q6_maxwell_kernel.py` — 5 tests, deterministic seed
+`tests/test_q6_maxwell_kernel.py` — 7 tests, including exact SymPy ranks, deterministic seed
 20261204:
 
 - `d1_d0 = 0`, `K d0 = 0` over ℤ; K symmetric; PSD; nullity = 63.
@@ -172,7 +171,7 @@ A finite graph proves nothing about 4D continuum. Required, in order:
 ## Files
 
 - `src/q6_maxwell_kernel.py` — construction + audit
-- `tests/test_q6_maxwell_kernel.py` — 5 tests
+- `tests/test_q6_maxwell_kernel.py` — 7 tests
 - `audits/audit_q6_d5_schur_propagator.py::build_q6_plaquette_schur_complement`
   — exact plaquette Schur complement
 - Related: `docs/Q6_D5_D4_LIOUVILLE_BRIDGE.md`,
