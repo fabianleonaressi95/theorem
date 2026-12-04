@@ -6,6 +6,7 @@ on:
       - main
       - research/jitterbug-aquarius-q6-coupled-rl-2026-12-04
       - research/jitterbug-aquarius-q6-convergence-2026-12-04
+      - research/jitterbug-aquarius-q6-refinement-2026-12-04
     paths:
       - "audits/jitterbug_aquarius_q6_coupling.py"
       - "audits/jitterbug_aquarius_q6_convergence.py"
