@@ -1,0 +1,160 @@
+"""Test whether the localized Q6 FEEC exact-energy excess is symmetry-forced.
+
+The signed coordinate-permutation/reflection generators of the six-cube
+act on oriented edge cochains. We restrict this action to the six-dimensional
+coarse low eigenspace, test equivariance of the pulled-back excess Gramian,
+and compute the commutant dimension of the restricted representation.
+
+A two-dimensional commutant, together with the two invariant three-dimensional
+coarse eigenspaces, certifies that these are inequivalent irreducible real
+representations (up to the usual real-Schur qualification), forcing every
+equivariant symmetric excess operator to be scalar on each triplet.
+"""
+from __future__ import annotations
+
+import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.linalg import splu
+
+from scripts.audit_q6_feec_eigenspace_transport import _hodge1_eigensystem
+from scripts.audit_q6_feec_commuting_prolongation import build_commuting_prolongations
+from scripts.audit_q6_feec_mass_isometry import assemble_l2_masses
+from scripts.audit_q6_feec_pullback_hodge_energy import _hodge_parts
+
+
+def _cube_generators(complex_):
+    """Signed permutation matrices for adjacent swaps and coordinate flips."""
+    n = complex_.n
+    vertex_set = set(complex_.vertices)
+    edge_index = {e: i for i, e in enumerate(complex_.edges)}
+    generators = []
+
+    maps = []
+    for i in range(5):
+        def swap(v, i=i):
+            w = list(v)
+            w[i], w[i + 1] = w[i + 1], w[i]
+            return tuple(w)
+        maps.append((f"swap_{i}_{i+1}", swap))
+    for i in range(6):
+        def flip(v, i=i):
+            w = list(v)
+            w[i] = n - w[i]
+            return tuple(w)
+        maps.append((f"flip_{i}", flip))
+
+    for name, transform in maps:
+        rows, cols, data = [], [], []
+        for col, (a, b) in enumerate(complex_.edges):
+            aa, bb = transform(a), transform(b)
+            if aa not in vertex_set or bb not in vertex_set:
+                raise AssertionError("cube generator left the vertex set")
+            key = (aa, bb) if aa < bb else (bb, aa)
+            row = edge_index[key]
+            sign = 1.0 if (aa, bb) == key else -1.0
+            rows.append(row); cols.append(col); data.append(sign)
+        S = csr_matrix((data, (rows, cols)),
+                       shape=(len(complex_.edges), len(complex_.edges))).toarray()
+        generators.append((name, S))
+    return generators
+
+
+def _commutant_dimension(representations, tol=1e-8):
+    """Dimension of {C: C D_g = D_g C for every generator}."""
+    d = representations[0].shape[0]
+    eye = np.eye(d)
+    constraints = []
+    for D in representations:
+        constraints.append(np.kron(eye, D) - np.kron(D.T, eye))
+    stacked = np.vstack(constraints)
+    singular = np.linalg.svd(stacked, compute_uv=False)
+    threshold = tol * max(float(singular[0]), 1.0)
+    rank = int(np.count_nonzero(singular > threshold))
+    return d * d - rank, [float(x) for x in singular]
+
+
+def excess_symmetry_audit(n_values=(2, 3, 4), coarse_k=6, cluster_size=3):
+    coarse, M1c, coarse_values, X, _ = _hodge1_eigensystem(1, coarse_k)
+    Mc = assemble_l2_masses(coarse)
+    delta_c, _, _ = _hodge_parts(coarse, Mc)
+
+    generators = _cube_generators(coarse)
+    restricted = []
+    generator_rows = []
+    for name, S in generators:
+        D = np.asarray(X.T @ (M1c @ (S @ X)), dtype=float)
+        restricted.append(D)
+        generator_rows.append({
+            "generator": name,
+            "orthogonality_defect": float(np.linalg.norm(D.T @ D - np.eye(coarse_k))),
+            "cluster_leakage": float(
+                np.linalg.norm(D[:cluster_size, cluster_size:])
+                + np.linalg.norm(D[cluster_size:, :cluster_size])
+            ),
+        })
+    commutant_dim, commutant_singular = _commutant_dimension(restricted)
+
+    rows = []
+    for n in n_values:
+        coarse_n, fine, P0, P1, _ = build_commuting_prolongations(int(n))
+        if coarse_n.cell_counts != coarse.cell_counts:
+            raise RuntimeError("coarse complex mismatch")
+        M0f, M1f, M2f = assemble_l2_masses(fine)
+        I0 = P0.astype(float) / (n * n)
+        I1 = P1.astype(float) / (n * n)
+        delta_f, _, _ = _hodge_parts(fine, (M0f, M1f, M2f))
+        R = (delta_f @ I1 - I0 @ delta_c).tocsr()
+        G = (R.T @ M0f @ R).toarray()
+        B = np.asarray(X.T @ G @ X, dtype=float)
+        B = (B + B.T) * 0.5
+
+        equivariance = []
+        for D in restricted:
+            equivariance.append(float(
+                np.linalg.norm(D.T @ B @ D - B) / max(np.linalg.norm(B), 1e-30)
+            ))
+        blocks = []
+        for start in range(0, coarse_k, cluster_size):
+            stop = min(start + cluster_size, coarse_k)
+            block = B[start:stop, start:stop]
+            scalar = np.trace(block) / max(stop - start, 1)
+            blocks.append({
+                "cluster": [start, stop],
+                "excess_eigenvalues": [float(x) for x in np.linalg.eigvalsh(block)],
+                "scalar_block_defect_relative": float(
+                    np.linalg.norm(block - scalar * np.eye(stop-start))
+                    / max(np.linalg.norm(block), 1e-30)
+                ),
+                "mean_excess_eigenvalue": float(scalar),
+            })
+        cross = B[:cluster_size, cluster_size:]
+        rows.append({
+            "n": int(n),
+            "max_generator_equivariance_defect": max(equivariance, default=0.0),
+            "generator_equivariance_defects": equivariance,
+            "inter_cluster_coupling_relative": float(
+                np.linalg.norm(cross) / max(np.linalg.norm(B), 1e-30)
+            ),
+            "triplet_blocks": blocks,
+        })
+
+    return {
+        "group": "hyperoctahedral automorphism group B6=(Z2)^6 semidirect S6",
+        "generators": "five adjacent coordinate swaps and six coordinate reflections",
+        "restricted_representation_commutant_dimension": commutant_dim,
+        "commutant_singular_values": commutant_singular,
+        "coarse_eigenvalues": [float(x) for x in coarse_values],
+        "generator_checks": generator_rows,
+        "rows": rows,
+        "interpretation": (
+            "Symmetry-forced triplet scalarity is supported if the commutant "
+            "dimension is exactly two, each coarse triplet is invariant, and "
+            "the excess is equivariant under every generator."
+        ),
+        "status": "finite-dimensional symmetry audit; no continuum convergence claim",
+    }
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(excess_symmetry_audit(), indent=2))
