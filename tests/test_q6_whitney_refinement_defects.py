@@ -2,11 +2,16 @@ import numpy as np
 import pytest
 
 from scripts.audit_q6_whitney_hodge_transport import build_whitney_prolongations
+from scripts.audit_q6_whitney_nested_transfer import (
+    build_nested_whitney_prolongations,
+)
 from scripts.audit_q6_whitney_refinement_defects import (
     _build_data,
+    _dense,
     _exact_part,
     _mass_norm,
     general_energy_identity_residual,
+    nested_codifferential_intertwining_residual,
     refinement_defect_report,
 )
 
@@ -135,3 +140,53 @@ def test_prolongations_match_integer_scaled_whitney_maps():
     for P in (P0, P1, P2):
         scaled = np.asarray(P.toarray() if hasattr(P, "toarray") else P) * 4
         assert np.allclose(scaled, np.round(scaled))
+
+
+def test_nested_builder_reproduces_merged_at_1_2():
+    # The generalized nested builder must coincide exactly with the
+    # merged build_whitney_prolongations at n_coarse = 1.
+    _, _, Pa0, Pa1, Pa2 = build_whitney_prolongations(2)
+    _, _, Pb0, Pb1, Pb2 = build_nested_whitney_prolongations(1, 2)
+    for a, b in ((Pa0, Pb0), (Pa1, Pb1), (Pa2, Pb2)):
+        assert np.abs(_dense(a) - _dense(b)).max() == 0.0
+
+
+def test_nested_builder_rejects_non_nested_pairs():
+    # 2 -> 3 is not a nested refinement: the 2x2 and 3x3 subdivisions
+    # of a square do not share grid lines.
+    for nc, nf in ((2, 3), (3, 2), (2, 5)):
+        with pytest.raises(ValueError):
+            build_nested_whitney_prolongations(nc, nf)
+
+
+def test_nested_2_to_4_is_a_valid_feec_injection():
+    # Sparse check: the 2 -> 4 prolongations must still commute with
+    # the coboundary and be mass isometries, so the intertwining
+    # failure measured on them is a property of the refinement and
+    # not of a broken construction.
+    coarse, fine, P0, P1, P2 = build_nested_whitney_prolongations(2, 4)
+    I = [P0, P1, P2]
+    dc = (coarse.d0, coarse.d1)
+    df = (fine.d0, fine.d1)
+    Mc = [coarse.mass0, coarse.mass1, coarse.mass2]
+    Mf = [fine.mass0, fine.mass1, fine.mass2]
+    for k in (0, 1):
+        defect = (df[k] @ I[k] - I[k + 1] @ dc[k]).toarray()
+        assert np.abs(defect).max() == 0.0
+    for k in range(3):
+        pullback = (I[k].T @ (Mf[k] @ I[k])).toarray()
+        assert np.abs(pullback - Mc[k].toarray()).max() < 1e-12
+
+
+def test_codifferential_factorization_is_1to2_only():
+    # Regression for the falsification: the intertwining
+    # delta_f I_1 = J delta_c holds at (1 -> 2) and fails at (1 -> 3).
+    # The (2 -> 4) failure (same ratio r = 2) is documented in the
+    # research note; it is too expensive for CI.
+    ok = nested_codifferential_intertwining_residual(1, 2)
+    assert ok["intertwining_relative_residual"] < 1e-10
+    assert ok["factorization_relative_residual"] < 1e-10
+    assert ok["coclosed_relative_defect_max"] < 1e-10
+    bad = nested_codifferential_intertwining_residual(1, 3)
+    assert bad["intertwining_relative_residual"] > 1e-1
+    assert bad["coclosed_relative_defect_max"] > 1.0
