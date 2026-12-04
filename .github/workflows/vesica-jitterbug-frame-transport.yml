@@ -9,6 +9,7 @@ on:
       - "research/case3-local-frame-hessian-2026-12-03"
       - "research/mt-second-order-integrability-2026-12-04"
       - "research/64tg-gray-harmonic-lift-2026-12-04"
+      - "research/64tg-radial-cone-ci-2026-12-04"
     paths:
       - "scripts/audit_vesica_jitterbug_joint_transport.py"
       - "tests/test_vesica_jitterbug_joint_transport.py"
