@@ -39,6 +39,9 @@ def build_q6_maxwell_kernel(face_weights=None):
     face_weights: optional 240x240 symmetric PSD matrix; default identity
     (unit plaquette weights). Gauge invariance follows from D1 D0 = 0;
     positivity of K is guaranteed when W is PSD.
+    face_weights: optional 240x240 SPD matrix; default identity (unit
+    plaquette weights). The choice is a convention, documented in the
+    research note; gauge invariance and K d0 = 0 hold for any W.
     """
     c = build_q6_cochain_complex()
     D0 = np.asarray(c["D0"], dtype=np.int64)   # 192 x 64
@@ -199,6 +202,8 @@ def audit_q6_maxwell_kernel(seed=20261204, n_random=8):
             "open": [
                 "continuum quotient interpretation and physical normalization "
                 "of the exact finite Schur form remain open",
+                "Schur-complement quotient form vs S = 32(I+U) and S^-1 "
+                "(precision vs covariance) - separate exact computation",
                 "continuum 4D Maxwell limit: needs refinement/scaling "
                 "theorem; single finite graph proves nothing",
                 "face-weight W convention: W = I chosen; alternatives "

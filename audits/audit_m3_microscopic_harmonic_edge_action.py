@@ -79,6 +79,16 @@ def run_audit():
 
     eps, eta, kappa = sp.symbols("epsilon eta kappa", real=True)
     A = sp.eye(256) + eps * Wdiag + eta * Pi
+    # This is an oscillator ansatz restricted to H1, not a gauge-invariant
+    # quadratic action on the full edge-cochain space.  The Ward condition
+    # from the Maxwell protocol is A * B1.T == 0; it fails already at
+    # epsilon=eta=0, where the residual is B1.T of rank 63.
+    ward_residual = A * B1.T
+    if ward_residual == sp.zeros(256, 64):
+        raise ArithmeticError("unexpected full-edge Ward identity for the restricted oscillator ansatz")
+    ward_residual_at_zero = B1.T
+    if ward_residual_at_zero.rank() != B1.rank() or B1.rank() != 63:
+        raise ArithmeticError("unexpected rank of the full-edge gauge Ward residual")
     Kmic = H.T * A * H
     Keff = M + eps * Q + eta * M * P
     if sp.simplify(Kmic - Keff) != sp.zeros(3):
@@ -118,6 +128,12 @@ def run_audit():
             "selected_orbit_size": len(selected_orbit),
             "Q": _matrix_json(Q),
             "invariant_under_D4_and_AntiTwin": True,
+        },
+        "full_edge_gauge_status": {
+            "Ward_identity_A_B1T_zero": False,
+            "ward_residual_rank_at_epsilon_eta_zero": ward_residual_at_zero.rank(),
+            "scope": "The quadratic oscillator is defined only after restricting a=Hq to the harmonic subspace; it is not a gauge-invariant action on all edge cochains.",
+            "required_for_full_gauge_theory": "Replace the full-edge potential by a gauge-covariant construction satisfying Pi*B1.T=0, as required by the finite Maxwell Ward protocol."
         },
         "microscopic_action": {
             "field": "a(t) = H*q(t) in ker(B1) intersect ker(B2.T)",
