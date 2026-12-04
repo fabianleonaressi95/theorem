@@ -99,6 +99,7 @@ A. **Conforming/glued:** one shared trace on the spine (the canonical complex as
 B. **Decoupled pages:** duplicate spine DOFs, so each page has its own trace. This is a direct sum of five page operators, not the glued Q6 operator.
 
 C. **Penalty coupling:** duplicate traces with a penalty \eta\sum_{a<b}\|\operatorname{tr}_a-\operatorname{tr}_b\|^2. Track eigenvalues as \eta\to\infty. This is a convergence experiment toward A, not a substitute for defining A.
+C. **Penalty coupling:** duplicate traces with a penalty \(\eta\sum_{a<b}\|\operatorname{tr}_a-\operatorname{tr}_b\|^2\). Track eigenvalues as \(\eta\to\infty\). This is a convergence experiment toward A, not a substitute for defining A.
 
 For each model, check positivity, kernel dimension, exact chain identity, and eigenvalue behavior. Do not compare raw eigenvalues across models without accounting for their different mass matrices and domains.
 
@@ -168,8 +169,12 @@ In both cases (dim C^1=operatorname{rank}D_0+operatorname{rank}D_1), so the firs
 Let (P_0) and (P_1) duplicate the two shared spine vertices and the shared spine edge into the five page-local copies. They obey the exact chain-map identities
 
 [
-D_0^{m dec}P_0=P_1D_0^{m glue},qquad
-D_1^{m dec}P_1=D_1^{m glue}.
+D_0^{
+m dec}P_0=P_1D_0^{
+m glue},qquad
+D_1^{
+m dec}P_1=D_1^{
+m glue}.
 ]
 
 Thus both the 0-cochain and 1-cochain traces are identified compatibly with the differential. Starting from identity local masses on each page, the assembled masses are
@@ -201,8 +206,13 @@ The superscript denotes multiplicity. This is a finite-dimensional benchmark wit
 For five independent unit-mass square complexes, the direct-sum 1-form matrix is
 
 [
-K_1^{m dec}=D_0^{m dec}(D_0^{m dec})^T+
-(D_1^{m dec})^TD_1^{m dec}.
+K_1^{
+m dec}=D_0^{
+m dec}(D_0^{
+m dec})^T+
+(D_1^{
+m dec})^TD_1^{
+m dec}.
 ]
 
 Its spectrum is
@@ -218,7 +228,8 @@ The difference from the glued spectrum is expected: this is a different cochain 
 Let (B) compare the five copies of the spine **1-cochain** and set
 
 [
-K_eta=K_1^{m dec}+eta B^TB.
+K_eta=K_1^{
+m dec}+eta B^TB.
 ]
 
 As (eta	oinfty), four jump modes become stiff. The remaining 16 eigenvalues converge to the spectrum of the edge-equality constrained subspace:
@@ -238,3 +249,6 @@ This negative control is important. A penalty on tangential 1-form traces alone 
 - **OPEN:** a penalty family on the full compatible 0-/1-cochain trace system whose resolvents converge to the assembled glued operator; replacement of unit local masses by metric/Whitney mass matrices; uniform estimates as the number of pages and refinement level grow.
 
 No continuum or physical Maxwell claim follows from this local toy spectrum.
+Thus (5\le p(e)\le10\): a boundary-transverse edge has five pages, while an edge interior in all five transverse coordinates has ten. At a grid vertex (v\), let (m_i(v)\in\{1,2\}) be the number of available incident coordinate directions along axis (i). The link graph of the 2-skeleton has (\sum_i m_i(v)\) vertices and, for every pair (i\ne j), all (m_i(v)m_j(v)\) edges joining the two direction classes. At a fully interior grid vertex this is the complete 6-partite graph with two vertices in each part, with 12 vertices and 60 edges.
+
+This distinction is essential: the original Q6 boundary 2-skeleton has edge link five points and vertex link (K_6); the refined full-cube 2-skeleton has position-dependent edge and vertex links. Neither should be confused with the full six-dimensional cubical complex, whose higher-dimensional cells fill these local sectors. The singularity analysis must state which of these three objects is being refined.

@@ -10,11 +10,13 @@ on:
       - 'audits/audit_q6_d5_schur_propagator.py'
       - 'tests/test_q6_maxwell_kernel.py'
       - 'tests/test_q6_d5_schur_propagator.py'
-      - 'research/Q6_MAXWELL_KERNEL_K_Q6.md'
+      - 'tests/test_q6_d5_skellam_identity.py'
       - 'research/Q6_MAXWELL_KERNEL_K_Q6.md'
       - '.github/workflows/q6-maxwell-kernel.yml'
   push:
-    branches: [research/q6-maxwell-kernel-audit-refinement-2026-12-04]
+    branches:
+      - research/q6-maxwell-kernel-audit-refinement-2026-12-04
+      - research/q6-d5-discrete-fiber-poisson-dual-2026-12-04
     paths:
       - 'src/q6_maxwell_kernel.py'
       - 'src/rgs_q6_equivariant_cochains.py'
@@ -22,6 +24,7 @@ on:
       - 'audits/audit_q6_d5_schur_propagator.py'
       - 'tests/test_q6_maxwell_kernel.py'
       - 'tests/test_q6_d5_schur_propagator.py'
+      - 'tests/test_q6_d5_skellam_identity.py'
       - '.github/workflows/q6-maxwell-kernel.yml'
   workflow_dispatch:
 
@@ -49,3 +52,7 @@ jobs:
         env:
           PYTHONPATH: .
         run: python -m pytest tests/test_q6_d5_schur_propagator.py -q
+      - name: Test Skellam identity on exact toy fibers
+        env:
+          PYTHONPATH: .
+        run: python -m pytest tests/test_q6_d5_skellam_identity.py -q

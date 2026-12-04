@@ -76,3 +76,21 @@ and solves A1 x = lambda M1 x. This is the degree-1 Hodge Laplacian for the asse
 The maximum relative generalized eigen-residuals reported by CI are approximately 1.13e-15, 1.10e-11, and 6.19e-11 for n=1,2,3 respectively. The lowest eigenvalues move downward as the mesh is refined and the multiplicity pattern changes. This is evidence that the weighted spectrum is not simply the unweighted integer spectrum of the coarse combinatorial kernel. Three levels do not establish convergence or identify a limiting constant; the multiplicity changes also require eigenspace tracking rather than scalar eigenvalue matching.
 
 The spectral audit is explicitly diagnostic. It does not identify these eigenmodes as photons, does not imply a Lorentzian/4D limit, and does not establish Mosco, norm-resolvent, or spectral convergence.
+
+
+## Low-eigenspace transport by principal angles
+
+A further audit transports the six-dimensional coarse low eigenspace (the six lowest generalized eigenvectors at n=1) to each refined complex with the integrated lowest-order Nedelec map. It then compares this transported subspace with the six lowest fine generalized eigenvectors using the fine assembled M1 inner product.
+
+For M1-orthonormal bases U_coarse->fine and U_fine, the singular values of
+
+    U_fine.T @ M1_fine @ U_coarse->fine
+
+are the cosines of the six M1-principal angles. The audit records all angles, the transported rank, and generalized-eigenproblem residuals. This avoids treating individual eigenvectors as identifiable when eigenvalues are repeated: the object compared is the whole six-dimensional subspace.
+
+Reproduce with:
+
+    python -m pytest -q tests/test_q6_feec_eigenspace_transport.py
+    python scripts/audit_q6_feec_eigenspace_transport.py
+
+Interpretation is deliberately limited. A small principal angle would indicate that a coarse low mode is well captured by the fine low spectral subspace; a large angle would indicate mixing with higher fine modes or a change of the low subspace. Neither outcome alone proves convergence. The comparison uses one fixed coarse reference level, a fixed six-mode cutoff, and the specified stratified square-stratum metric. A convergence result still requires uniform stability/control of fine-scale complements, a consistent Hilbert-space identification, and refinement-independent spectral cluster separation. No photon, continuum, Lorentzian, or 4D interpretation is inferred.

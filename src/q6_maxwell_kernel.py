@@ -47,6 +47,7 @@ def build_q6_maxwell_kernel(face_weights=None):
     D0 = np.asarray(c["D0"], dtype=np.int64)   # 192 x 64
     D1 = np.asarray(c["D1"], dtype=np.int64)   # 240 x 192
     if face_weights is None:
+        W = np.eye(240)
         W = np.eye(240, dtype=np.int64)
     else:
         W = np.asarray(face_weights, dtype=float)

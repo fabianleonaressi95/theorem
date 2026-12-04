@@ -24,4 +24,6 @@ jobs:
       - name: Install pytest
         run: python -m pip install numpy pytest
       - name: Run exact Q6 singular-strata and five-page Maxwell tests
+        run: python -m pip install pytest
+      - name: Run exact Q6 singular-strata tests
         run: python -m pytest -q tests/test_q6_singular_strata.py

@@ -77,6 +77,10 @@ def grid_two_skeleton(n):
     edges = set()
     edge_to_faces = defaultdict(set)
     vertex_link_edges = defaultdict(set)
+    from itertools import combinations, product
+    vertices = list(product(range(n + 1), repeat=6))
+    edges = set()
+    edge_to_faces = defaultdict(set)
     for v in vertices:
         for axis in range(6):
             if v[axis] < n:
@@ -113,6 +117,11 @@ def grid_two_skeleton(n):
 
 def test_level_one_full_cube_grid_has_position_dependent_edge_pages():
     vertices, edges, edge_to_faces, _ = grid_two_skeleton(2)
+    return vertices, edges, edge_to_faces
+
+
+def test_level_one_full_cube_grid_has_position_dependent_singular_links():
+    vertices, edges, edge_to_faces = grid_two_skeleton(2)
     assert (len(vertices), len(edges), sum(map(len, edge_to_faces.values())) // 4) == (
         729, 2916, 4860
     )

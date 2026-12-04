@@ -1,0 +1,239 @@
+# Haramein 64-tetrahedron field: source audit and discrete Cartan specification
+
+**Status:** preliminary research specification; not a validated physical model.  
+**Date:** 2026-12-04  
+**Source file in this repository:** `the-origin-of-spin-consideration-of-torque-and-coriolis-16jr7v34ep.pdf`
+
+## 1. Scope and provenance
+
+This note separates three objects that must not be identified by cardinality alone:
+
+1. Haramein's claimed 64-tetrahedron spatial construction and its proposed recursive growth.
+2. The 8 stellated-tetrahedron description used to motivate that construction.
+3. The independent Q6 graph: 64 vertices, 192 edges and 240 square faces.
+
+The Q6 graph is not a tetrahedral mesh, and no bijection between Q6 vertices and Haramein tetrahedra is assumed here. A bridge requires an explicit map preserving the relevant incidence, orientation and geometric data.
+
+The repository contains the PDF named above. The equation and interpretation summarized below are transcribed from the accompanying research discussion and are **not yet page-by-page verified against the PDF** in this note. In particular, equation numbering, definitions and units must be checked against the source before this is promoted from preliminary to source-verified.
+
+## 2. Geometry claims to reconstruct
+
+The Haramein construction is described in two related but not yet reconciled ways:
+
+- a 40-tetrahedron arrangement followed by 24 additional tetrahedra filling remaining edge regions, giving 64;
+- eight stellated tetrahedra, each described as containing eight tetrahedra, giving 64.
+
+These descriptions may refer to different construction stages or different decompositions. They are not declared equivalent without coordinates and incidence tables.
+
+The associated Vector Equilibrium / IVM description is a separate geometric layer: eight edge-bounded tetrahedra are used to motivate a cuboctahedral arrangement with 12 radial directions and 24 edge directions. The 12 radial directions and 24 edge directions should be represented as distinct direction families; they are not themselves a proof of the 64-cell incidence structure.
+
+The recursive claim is commonly summarized as a level change 64 → 512 and a scale change by one half. This is a proposed refinement rule, not yet a specified substitution operator. A valid reconstruction must provide, at minimum:
+
+- coordinates for all vertices at level 0;
+- an ordered list of 64 tetrahedra, each with four vertex indices and orientation;
+- face-to-tetrahedron incidence and boundary-face identification;
+- the eight-child subdivision map for each parent tetrahedron;
+- a proof or numerical certificate that child tetrahedra tile the parent without gaps or overlaps;
+- the similarity ratio and orientation rule at every level.
+
+The factor 512/64 = 8 is consistent with eight children per parent. It does not uniquely determine the child geometry.
+
+## 3. Discrete field data model
+
+Let the candidate level-zero tetrahedral complex be
+\[
+\mathcal T_0=(V_0,E_0,F_0,T_0),\qquad |T_0|=64.
+\]
+Each tetrahedron \(\tau=[v_0,v_1,v_2,v_3]\) is an oriented 3-simplex. Store its signed orientation, volume, centroid and four outward-oriented triangular faces. Shared faces must occur with opposite induced orientations in their two incident tetrahedra.
+
+### 3.1 Direction families
+
+Let \(u_a\), \(a=1,\ldots,12\), denote normalized IVM radial directions, and let \(w_b\), \(b=1,\ldots,24\), denote normalized IVM edge directions. Their coordinates must be read from or reconstructed against a declared reference frame; no coordinate list is inferred from the counts alone.
+
+A cellwise vector field can be parameterized as
+\[
+V_\tau=\sum_{a=1}^{12}\alpha_{\tau a}u_a+
+        \sum_{b=1}^{24}\beta_{\tau b}w_b.
+\]
+The coefficients \(\alpha,\beta\) are model variables. This is a proposed ansatz, not an equation attributed to Haramein. It should be compared with a less constrained Cartesian vector representation to test whether the IVM basis adds explanatory power rather than merely restricting the fit.
+
+### 3.2 Flux representation
+
+For every oriented face \(f\), define an integrated flux
+\[
+\Phi_f=\int_f V\cdot n_f\,dA.
+\]
+For a closed tetrahedron, the discrete divergence is
+\[
+( D_2\Phi)_\tau=\sum_{f\subset\partial\tau}
+                 [\tau:f]\,\Phi_f.
+\]
+A source-free incompressible test field must satisfy \(D_2\Phi=0\) cellwise. Across an interior shared face, the two local outward fluxes must cancel exactly (up to the declared numerical tolerance). These are conservation tests for the proposed discrete field, not evidence for a physical Haramein field.
+
+### 3.3 Connection and Cartan variables
+
+If a tetrad/Cartan interpretation is intended, store a discrete coframe \(e^a\) and an independent connection \(\omega^a{}_b\) on the same oriented complex. The continuum target identities are
+\[
+T^a=de^a+\omega^a{}_b\wedge e^b,\qquad
+R^a{}_b=d\omega^a{}_b+\omega^a{}_c\wedge\omega^c{}_b.
+\]
+A discrete implementation must specify the degrees of freedom (edge or face cochains), parallel transport convention, wedge/cup product, and orientation signs. It must not infer torsion merely from a nonzero torque.
+
+Represent torque or angular-momentum exchange by a separately declared source/current cochain, say \(J_{\rm ang}\). A constitutive or field equation coupling \(J_{\rm ang}\) to \(T^a\) must be stated and independently justified. The kinematic identity \(\tau=dL/dt\) is not itself a Cartan field equation.
+
+## 4. Audit of the torque/Coriolis and Kerr–Newman claims
+
+The accompanying discussion gives the following candidate correction (reported there as Eq. 54):
+\[
+ds^2=ds^2_{\rm KN}+
+\frac{\pi l^2 W r^4\Theta\cos^2\theta}{2mR}\,dr^2,
+\]
+so that
+\[
+g_{rr}=\frac{\rho^2}{\Delta}+
+\frac{\pi l^2 W r^4\Theta\cos^2\theta}{2mR},
+\quad
+\rho^2=r^2+a^2\cos^2\theta,\quad
+\Delta=r^2-2mr+a^2+q^2.
+\]
+Here this is recorded as a **reported expression**, pending direct comparison with the PDF. The source definitions and dimensions of \(W,\Theta,R,l,m\) must be transcribed before the term can be accepted dimensionally.
+
+### 4.1 Dimensional gate
+
+In geometrized coordinates with \(r,t,m,a,q\) carrying length and \(\theta,\phi\) dimensionless, the coefficient added to \(g_{rr}\) must be dimensionless. The dimensions assigned to \(W\) and especially \(R\) are not sufficiently specified in the present transcription to decide whether the correction passes. Record each unit convention explicitly and calculate
+\[
+[ l^2 W r^4/(mR) ].
+\]
+Do not silently treat a curvature scalar, a curvature radius and a path-length parameter as interchangeable.
+
+### 4.2 Horizon and regularity gate
+
+In Boyer–Lindquist coordinates, the factor \(g_{rr}=\rho^2/\Delta\) is singular at a Kerr–Newman horizon where \(\Delta=0\); that coordinate behavior alone is not a curvature singularity. Adding a finite radial term does not by itself prove removal of a horizon, avoidance of collapse, or regularity. Required checks include:
+
+- metric determinant and signature throughout the proposed domain;
+- locations and causal character of candidate horizons;
+- curvature invariants and, if torsion is present, torsion invariants;
+- extension in coordinates regular at the candidate horizon;
+- geodesic completeness and causal structure;
+- field equations and stress-energy (or modified-gravity source) supporting the metric.
+
+### 4.3 Torque is not torsion
+
+The mechanical identity \(\tau=dL/dt\) describes angular-momentum change. Cartan torsion is the antisymmetric part of an independent affine connection, equivalently the torsion 2-form above. A nonzero torque or an asymmetric stress tensor does not alone establish nonzero connection torsion. The model must provide the independent connection and its field equation/source coupling.
+
+### 4.4 Coriolis and centrifugal terms
+
+Terms involving time-space connection coefficients can encode gravitoelectric or gravitomagnetic effects, and rotating coordinates also produce Coriolis/centrifugal terms. Their appearance in a coordinate expression is not by itself evidence for a new invariant interaction. The audit must identify the frame, calculate the relevant connection/curvature quantities, and state an observable that distinguishes the proposed model from standard GR in the same regime.
+
+### 4.5 Stationarity and jets
+
+Standard Kerr–Newman is a stationary, axisymmetric electrovacuum solution with constant parameters. If the proposed torque changes angular momentum in time, a stationary Kerr–Newman background plus an ad hoc radial correction is not automatically a solution. A time-dependent ansatz requires corresponding field equations, source terms, boundary conditions and conservation laws. Claims about preventing collapse or generating polar jets require a dynamical solution and comparison with standard GR/MHD; they do not follow from the displayed radial term alone.
+
+## 5. How the tetrahedral field could couple to the Cartan model
+
+A defensible bridge is a **discrete spatial discretization**, not an asserted derivation of the Kerr–Newman correction:
+
+1. Build and validate \(\mathcal T_0\) from explicit coordinates and incidence.
+2. Place coframe and connection degrees of freedom on its cells, with a stated transport rule.
+3. Define face fluxes and verify local conservation and shared-face antisymmetry.
+4. Define discrete torsion and curvature using the declared discrete exterior calculus.
+5. Introduce angular-momentum/torque sources independently, then test a specified coupling equation.
+6. Only after these steps, define a continuum-limit comparison to a 4D Lorentzian tetrad/connection model.
+
+The 12+24 IVM direction families may be used as a basis for a spatial vector ansatz. They do not determine the temporal coframe, Lorentzian signature, connection, torque source, or metric correction. Those are independent model inputs.
+
+## 6. Required falsification and regression tests
+
+| Test | Required result | Failure means |
+|---|---|---|
+| Tetrahedron count | exactly 64 oriented 3-cells | construction not reproduced |
+| Face incidence | every interior face has two incident cells with opposite orientation | invalid/non-manifold complex |
+| Boundary | boundary faces explicitly identified | incomplete topology |
+| Volume tiling | sum of signed child volumes equals parent volume | subdivision invalid |
+| Refinement | exactly 8 children per parent and 512 cells at level 1 | 64→512 rule not reproduced |
+| Scale | child geometry matches declared 1/2 similarity rule | octave claim not reproduced |
+| Flux | interior flux cancellation; source-free cell divergence zero | conservation failure |
+| Cartan | torsion and curvature computed from independent \(e,\omega\) | no discrete Cartan model |
+| Torque coupling | source equation stated and tested separately | torque/torsion conflation |
+| Metric | dimensions, signature, invariants and field equations pass | no consistent spacetime solution |
+
+## 7. Epistemic status
+
+- **Repository fact:** the cited PDF is present on the repository's `main` branch.
+- **Reported source claim, pending page verification:** the radial metric correction and the torque/Coriolis interpretation summarized above.
+- **Geometric reconstruction target:** the 64 tetrahedra, the 8 stellated tetrahedra and the 64→512 refinement.
+- **Proposed mathematical formalization:** the vector ansatz, flux cochain, discrete coframe/connection and test suite.
+- **Not established:** equivalence of the 40+24 and 8×8 descriptions; explicit tetrahedral coordinates/incidence; a unique fractal substitution; a torque-to-torsion field equation; a regular Kerr–Newman extension; a physical jet/collapse mechanism; or a map from Q6 to the tetrahedral complex.
+
+## 8. Next source-verification step
+
+Extract the PDF's exact pages containing the displayed metric equation, definitions of every symbol, torque/Coriolis derivation and any stated field equations. Record page and equation numbers verbatim, then revise Section 4. Until that is done, this note must remain marked preliminary and must not be cited as a verified reproduction of the paper.
+
+
+## 9. Candidate Q6 ↔ 64-tetrahedron correspondence (new research hypothesis)
+
+The shared cardinality suggests a candidate bijection, but the useful question is whether it can preserve **labelled local structure**. Let
+\[
+b=(b_1,\ldots,b_6)\in\{0,1\}^6,
+\qquad
+\tau_b\in T_0,
+\]
+where \(b\) is the six-line binary encoding of an hexagram and \(\tau_b\) is one tetrahedron. A bijection \(F:b\mapsto\tau_b\) is only the first layer; it has no mathematical content until its incidence constraints are tested.
+
+### 9.1 What matches, and what does not
+
+- Q6 has 64 vertices, 192 edges and degree 6. Its six incident edges at \(b\) are labelled by the six bit flips \(b\mapsto b\oplus e_i\).
+- The bipartition is canonical: \(\epsilon(b)=(-1)^{b_1+\cdots+b_6}\). It gives 32 even and 32 odd vertices. Under \(F\), this could encode two tetrahedron orientation classes, two star families, or two sheets. Which interpretation is correct must be decided by the actual coordinates and orientations.
+- A tetrahedron has six **edges**, four triangular faces and four face-neighbour slots. Therefore Q6's degree six cannot be identified with ordinary face-sharing adjacency of tetrahedra: a tetrahedron has at most four face-neighbours. A degree-six Q6 relation would need to encode a different local relation (for example six labelled edge/direction channels), or the proposed graph is not the face-dual graph. This is a useful falsification constraint, not a reason to discard the correspondence.
+- Q6's 240 square 2-faces are also not automatically the triangular faces of the tetrahedral mesh. Any map between them must specify what a square represents (a commuting pair of bit flips, a closed transport loop, or a cell in a separate cubical complex).
+
+### 9.2 A stronger, testable structure-preserving map
+
+Use the six Q6 generators as six **labelled transition channels**, not prematurely as six tetrahedron face-neighbours. For each \(b\) and bit index \(i\), define
+\[
+F(b\oplus e_i)=N_i(F(b)),
+\]
+where \(N_i\) is a geometrically defined transition on the tetrahedral data. The six transitions must be globally consistent and satisfy
+\[
+N_iN_j(\tau_b)=N_jN_i(\tau_b)
+\]
+whenever the corresponding Q6 square is present, with the appropriate orientation/holonomy convention. If transitions are not involutions, or if the square transport has nontrivial holonomy, record that explicitly rather than calling it a graph isomorphism.
+
+At minimum, test these invariants:
+
+1. **Bijection:** all 64 tetrahedra occur exactly once.
+2. **Six labelled transitions:** every tetrahedron has six well-defined transition incidences, one per bit coordinate.
+3. **Involution:** \(N_i^2=1\) if the bit flip is meant to reverse along the same undirected relation.
+4. **Commuting squares:** all 240 Q6 squares close as combinatorial paths; geometric transport around them has recorded holonomy.
+5. **Parity/orientation:** determine whether \(\epsilon(b)\) matches tetrahedron orientation, star membership, or another independently defined binary label.
+6. **Symmetry:** compare the subgroup of Q6 automorphisms preserving the tetrahedral coordinates/incidence with the actual geometric symmetry group; do not infer equality from vertex count.
+
+### 9.3 Six tetrahedral edges as a possible local carrier
+
+A tetrahedron has six edges, so a natural *candidate* is to associate the six Q6 bit labels \(i=1,\ldots,6\) with its six local edge slots. This is not yet a canonical global assignment: the edge slots must be ordered consistently across all 64 tetrahedra, and adjacent tetrahedra may share edges. The test is whether the Haramein construction supplies a global edge-colouring/parallelization that makes the six channels well-defined and compatible with the 64-cell incidence.
+
+If such a labelling exists, it gives a concrete bridge between the six binary coordinates and a local tetrahedral frame. It could also provide a discrete transport basis for the IVM vector field. If it does not exist, the failure identifies exactly where the analogy breaks.
+
+### 9.4 Relationship to the 12+24 IVM directions
+
+The IVM's 12 radial plus 24 edge directions form a 36-direction catalogue, whereas Q6 supplies six labelled generator directions at each vertex. These counts describe different levels: a global direction catalogue versus local transition labels. A possible model is to assign each of the six Q6 channels a pair of opposite spatial directions, yielding 12 oriented radial channels; the remaining 24 IVM edge directions would then need an independently specified mapping (for example, as secondary/face transport channels). This is only a candidate factorization, not a derived identity. It must be checked against the actual IVM coordinates and the tetrahedral edge vectors.
+
+### 9.5 Relation to the 8 stellated tetrahedra and the 64→512 step
+
+The Q6 decomposition into 32 even and 32 odd vertices is a two-colour split, not an eightfold split. To connect it to eight stellated tetrahedra, one must provide an additional partition map
+\[
+\pi:\{0,1\}^6\to\{1,\ldots,8\}
+\]
+with eight fibres of eight vertices each (or a different explicitly justified block structure). The natural candidate is to split the six bits into three pairs and use three binary block labels, but that is a combinatorial choice only; it has no geometric status until aligned with the eight star centres/axes in the tetrahedral construction.
+
+Likewise, the Q6 vertex set alone does not determine the 64→512 geometric refinement. A refinement correspondence would require a map from the eight children of each parent tetrahedron to a specified eight-state extension of its binary label, plus coordinate-level tiling and scale checks. The number 8 is compatible with both constructions, but is not proof of a shared substitution rule.
+
+### 9.6 Falsification outcomes
+
+The Q6 bridge should be classified into one of three outcomes:
+
+- **Strong correspondence:** a bijection preserves a declared six-channel transition system, parity/orientation, square closure and the required geometric symmetries.
+- **Partial correspondence:** a bijection and some invariants survive, but the six channels or square holonomies do not reproduce the tetrahedral incidence. This may still be useful as a state-space or indexing scheme, not as geometric equivalence.
+- **Rejected correspondence:** no assignment satisfies the declared incidence/transition constraints. The shared 64 then remains a cardinality coincidence.
+
+Until coordinates and tetrahedron incidence are available, the correct status is **testable hypothesis, not established correspondence**.
