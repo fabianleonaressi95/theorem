@@ -1,6 +1,7 @@
 import unittest
 import numpy as np
 from scipy.sparse import eye
+from scipy.sparse import eye
 
 from scripts.audit_rgs_q6_oh16_anisotropic_triplets import (
     _induced_vertex_permutation, _q6_adjacency, _cube_affine_map, _edge_action
