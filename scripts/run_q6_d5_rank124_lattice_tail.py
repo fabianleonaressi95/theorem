@@ -29,7 +29,7 @@ def main():
         for cutoff in cutoffs
     }
     ambient = q6_d5_certified_fiber_tail_bound(args.beta_time, args.edge_l1_cutoff)
-    full_fiber_sum_bound = q6_d5_rank124_full_fiber_sum_upper_bound(args.beta_time, 124)
+    full_fiber_sum_bound = q6_d5_rank124_full_fiber_sum_upper_bound(args.beta_time, 124, lattice)
     report = {
         "audit": "Q6_D5_RANK124_LATTICE_VOLUME_TAIL",
         "all_exact_lattice_checks_passed": all(lattice["checks"].values()),
