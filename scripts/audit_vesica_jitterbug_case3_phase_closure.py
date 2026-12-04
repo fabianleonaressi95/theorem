@@ -135,6 +135,18 @@ def reconstruct_centres(system, phases, parities):
     return {
         "centres": centres,
         "joints": joints,
+    edge_labels = [f"{left}--{right}" for left, right in system["edge_panels"]]
+    coincident_pairs = [
+        {"joint_a": edge_labels[i], "joint_b": edge_labels[j],
+         "distance": float(pair_distances[i, j])}
+        for i in range(12) for j in range(i + 1, 12)
+        if pair_distances[i, j] <= 1e-6
+    ]
+    return {
+        "centres": centres,
+        "joints": joints,
+        "joint_labels": edge_labels,
+        "coincident_pairs": coincident_pairs,
         "max_vector_closure_residual": float(np.max(np.linalg.norm(closure, axis=1))),
         "minimum_joint_separation": float(np.min(pair_distances)),
         "closure_matrix": closure,
@@ -186,6 +198,8 @@ def search_phase_compatibility(
                     **candidate,
                     "max_vector_closure_residual": geometry["max_vector_closure_residual"],
                     "minimum_joint_separation": geometry["minimum_joint_separation"],
+                    "coincident_pairs": geometry["coincident_pairs"],
+                    "joint_labels": geometry["joint_labels"],
                     "centres": geometry["centres"].tolist(),
                     "joints": geometry["joints"].tolist(),
                 })
@@ -245,6 +259,7 @@ def main():
     print(rendered)
     if args.output:
         args.output.write_text(rendered + "\\n", encoding="utf-8")
+        args.output.write_text(rendered + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

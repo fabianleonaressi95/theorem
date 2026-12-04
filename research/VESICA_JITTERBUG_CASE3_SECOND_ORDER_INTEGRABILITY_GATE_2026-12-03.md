@@ -4,6 +4,7 @@
 
 **Date:** 3 December 2026  
 **Baseline:** `main` at `0e466133b4edac8f7e97e029af8876e396b0ae8e` (merged PR #754)  
+**Status:** second-order compatibility criterion derived; numerical obstruction **not evaluated** because the current lift audit does not define a complete nonlinear 20-body constraint map.
 **Historical status at initial drafting:** second-order compatibility criterion derived; the nonlinear 20-body constraint map was then incomplete. See the superseding status note above for the result after PR #756.
 
 ## 1. Why the next calculation is not yet determined

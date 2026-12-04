@@ -83,3 +83,53 @@ and the three vesica pairs have centres \(c\pm a_k/3\), all with circle radius \
 Executable implementation: `scripts/case3_vesica_equilateral.py`. Regression tests: `tests/test_case3_vesica_equilateral.py`. The tests compare the vesica intersections against the direct circumcircle parameterization, verify unit side lengths, plane membership, circle radii, and the 2/3 centre separation.
 
 This establishes the panel-level vesica representation only. The eight-panel Case-3 problem still requires the twelve labelled shared-joint closure equations; the vesica identity by itself does not prove that the full assembly closes or is impossible.
+
+
+## 7. Eliminate panel centres: the five-cycle vesica phase system
+
+The shared-joint equations admit a further exact linear-algebra reduction. Regard the eight labelled panels as the vertices of the cube graph and the twelve physical DAP joints as its edges. Fix an orientation of every graph edge and let
+
+\[
+B\in\{-1,0,1\}^{12\times8}
+\]
+
+be the oriented vertex-edge incidence matrix (one +1 and one -1 in each row). The cube graph is connected, hence
+
+\[
+\operatorname{rank}B=8-1=7,
+\qquad \dim\ker B^T=12-7=5.
+\]
+
+For each panel \(P\), choose a right-handed tangent frame \((u_P,v_P,n_P)\). Its three vertices are
+
+\[
+x_{P,k}=c_P+R\bigl(\cos(\phi_P+s_P 2\pi k/3)u_P
++\sin(\phi_P+s_P 2\pi k/3)v_P\bigr),
+\qquad R=1/\sqrt3,
+\]
+
+where \(s_P\in\{-1,+1\}\) records the cyclic-order parity. The six permutations of three labelled joints reduce to these two parity choices: the three cyclic shifts are absorbed into \(\phi_P\). Thus all \(2^8=256\) orientation-parity assignments exhaust the local labelling possibilities, provided the incidence order is fixed once and used consistently.
+
+For an oriented physical edge \(e=(P,Q)\), let \(a_{P,e}(\phi_P,s_P)\) and \(a_{Q,e}(\phi_Q,s_Q)\) be the two local radius vectors. Closure is
+
+\[
+c_P-c_Q=a_{Q,e}-a_{P,e}.
+\]
+
+Collect the twelve right-hand sides into \(D(\phi,s)\in\mathbb R^{12\times3}\). The complete system for the eight panel centres is simply
+
+\[
+B C=D(\phi,s),\qquad C\in\mathbb R^{8\times3}.
+\]
+
+Let \(L\in\mathbb R^{12\times5}\) have orthonormal columns spanning \(\ker B^T\). The centre variables can be eliminated exactly:
+
+\[
+\boxed{\quad L^T D(\phi,s)=0\in\mathbb R^{5\times3}.\quad}
+\]
+
+This leaves **eight phase variables, 256 discrete parity cases, and fifteen scalar cycle-closure equations**. For any phase solution, the centres are recovered by solving \(BC=D\), with the translation gauge \(\sum_P c_P=0\). The residual used by the numerical implementation is the orthogonal projection of \(D\) onto \(\ker B^T\); its zero set is exactly the centre-solvability condition, not a heuristic penalty.
+
+Implementation: `scripts/audit_vesica_jitterbug_case3_phase_closure.py`. Tests: `tests/test_vesica_jitterbug_case3_phase_closure.py`. The dedicated workflow tests the reduction and searches all 256 parity assignments at both previously reported diagonal roots and one cross-parameter off-diagonal check.
+
+**Interpretation boundary:** exhausting the 256 discrete parity assignments is exhaustive only for the combinatorial orientation choices. The continuous eight-phase optimization is still a finite multistart numerical search. A small residual is a candidate requiring independent validation; failure to find one is not nonexistence. Even an exact static closure would not yet establish a 20-body/24-revolute mechanism or its full kinematic Jacobian.

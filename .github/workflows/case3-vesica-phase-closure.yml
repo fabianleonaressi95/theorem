@@ -46,6 +46,7 @@ jobs:
           --theta-c "${{ matrix.theta_c }}"
           --theta-d "${{ matrix.theta_d }}"
           --starts-per-parity 1
+          --starts-per-parity 4
           --max-nfev 500
           --output "case3-phase-${{ matrix.label }}.json"
       - name: Upload phase search report
