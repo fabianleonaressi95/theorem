@@ -24,12 +24,15 @@ on:
     paths:
       - "audits/jitterbug_aquarius_q6_coupling.py"
       - "audits/jitterbug_aquarius_q6_convergence.py"
+      - "audits/jitterbug_q6_flux_a_posteriori.py"
       - "audits/jitterbug_nonuniform_triangular_flux.py"
       - "audits/aquarius_q6_em_bridge.py"
       - "tests/test_jitterbug_aquarius_q6_coupling.py"
       - "tests/test_jitterbug_aquarius_q6_convergence.py"
+      - "tests/test_jitterbug_q6_flux_a_posteriori.py"
       - "research/JITTERBUG_AQUARIUS_Q6_COUPLED_RL_2026-12-04.md"
       - "research/JITTERBUG_AQUARIUS_Q6_CONVERGENCE_2026-12-04.md"
+      - "research/JITTERBUG_Q6_FLUX_A_POSTERIORI_2026-12-04.md"
       - ".github/workflows/jitterbug-aquarius-q6-coupling.yml"
   workflow_dispatch:
 
