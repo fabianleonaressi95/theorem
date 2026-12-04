@@ -105,3 +105,49 @@ def q6_face_chain_boundary(face_chain, operators=None):
     if not np.all(np.isfinite(chain)):
         raise ValueError("face_chain coefficients must be finite")
     return operators["D2"] @ chain
+
+
+def q6_three_cell_boundary_operator():
+    """Construct D3 (240x160), the oriented 3-cube to square boundary.
+
+    A 3-cell with axes i<j<k is oriented by +e_i wedge +e_j wedge +e_k.
+    Its boundary is the alternating sum of its six coordinate square faces.
+    Face ordering is exactly the same as q6_boundary_operators()['faces'].
+    """
+    faces = tuple(
+        (i, j, tuple(bits))
+        for i, j in combinations(range(6), 2)
+        for bits in product((0, 1), repeat=4)
+    )
+    face_index = {face: n for n, face in enumerate(faces)}
+    cells = tuple(
+        (i, j, k, tuple(bits))
+        for i, j, k in combinations(range(6), 3)
+        for bits in product((0, 1), repeat=3)
+    )
+    d3 = np.zeros((len(faces), len(cells)), dtype=np.int8)
+
+    for cell_number, (i, j, k, fixed) in enumerate(cells):
+        other_axes = tuple(axis for axis in range(6)
+                           if axis not in (i, j, k))
+        coordinates = {axis: bit for axis, bit in zip(other_axes, fixed)}
+
+        def add_face(a, b, fixed_axis, fixed_value, sign):
+            coords = dict(coordinates)
+            coords[fixed_axis] = fixed_value
+            bits = tuple(coords[axis] for axis in range(6)
+                         if axis not in (a, b))
+            d3[face_index[(a, b, bits)], cell_number] += sign
+
+        # ∂(e_i ∧ e_j ∧ e_k) =
+        # (face_jk at i=1 - face_jk at i=0)
+        # -(face_ik at j=1 - face_ik at j=0)
+        # +(face_ij at k=1 - face_ij at k=0).
+        add_face(j, k, i, 1, +1)
+        add_face(j, k, i, 0, -1)
+        add_face(i, k, j, 1, -1)
+        add_face(i, k, j, 0, +1)
+        add_face(i, j, k, 1, +1)
+        add_face(i, j, k, 0, -1)
+
+    return {"cells": cells, "D3": d3}
