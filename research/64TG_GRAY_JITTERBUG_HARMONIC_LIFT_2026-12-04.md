@@ -62,3 +62,13 @@ python -m unittest tests.test_64tg_gray_harmonic_lift -v
 \`\`\`
 
 **Epistemic ledger:** exact 12-anchor reference congruence; explicit graph-harmonic extension rule; numerical local-orientation audit; global self-intersection and physical elasticity remain open.
+
+## 7. Second extension candidate: radial cone
+
+A second explicit extension is audited in `audits/audit_64tg_radial_cone_lift.py`. Triangulate the cuboctahedron boundary into its eight triangular faces plus two triangles on each of its six square faces. For an interior point (x), let (p=s(x)x) be its radial projection to that boundary, interpolate the moving boundary point (f_t(p)) barycentrically on the containing boundary triangle, and set
+\[
+F_t^{\rm rad}(x)=s(x)^{-1}f_t(p).
+\]
+The eight cube-corner vertices outside the cuboctahedron are pinned. At the reference frame this map is exactly the identity. This is a cone extension, not a graph-harmonic displacement.
+
+The radial candidate is evaluated on the same 168 orientation-test tetrahedra and the same Gray path. Its independent report is uploaded as the `64tg-radial-cone-report` CI artifact. No conclusion about its success or failure is stated in this note until that run completes.
