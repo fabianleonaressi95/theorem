@@ -124,3 +124,18 @@ For each model, check positivity, kernel dimension, exact chain identity, and ei
 **OPEN:** precise closed form domain at edge and vertex strata; proof of self-adjointness for the chosen stratified realization; compactness/resolvent convergence under cubical refinement; Mosco convergence; convergence of Maxwell eigenspaces; relation between the 2-skeleton model and the full six-dimensional cubical-cell model.
 
 No continuum Maxwell convergence claim is made here.
+
+
+## 7. Refinement warning: the local page count is not uniformly five
+
+The five-page statement above applies to the **unrefined boundary Q6 2-skeleton**. Devin's (3^6)-vertex level-1 grid is a different object: the 2-skeleton of the full subdivided six-cube. Its local incidence varies with the position of an edge.
+
+For an edge parallel to axis (i), let (k_j\in\{0,1,2\}) be its fixed grid coordinate on each transverse axis (j\ne i). The number of unit squares containing that edge is exactly
+
+\[
+p(e)=\sum_{j\ne i}\left(\mathbf 1_{k_j>0}+\mathbf 1_{k_j<2}\right).
+\]
+
+Thus (5\le p(e)\le10\): a boundary-transverse edge has five pages, while an edge interior in all five transverse coordinates has ten. At a grid vertex (v\), let (m_i(v)\in\{1,2\}) be the number of available incident coordinate directions along axis (i). The link graph of the 2-skeleton has (\sum_i m_i(v)\) vertices and, for every pair (i\ne j), all (m_i(v)m_j(v)\) edges joining the two direction classes. At a fully interior grid vertex this is the complete 6-partite graph with two vertices in each part, with 12 vertices and 60 edges.
+
+This distinction is essential: the original Q6 boundary 2-skeleton has edge link five points and vertex link (K_6); the refined full-cube 2-skeleton has position-dependent edge and vertex links. Neither should be confused with the full six-dimensional cubical complex, whose higher-dimensional cells fill these local sectors. The singularity analysis must state which of these three objects is being refined.
