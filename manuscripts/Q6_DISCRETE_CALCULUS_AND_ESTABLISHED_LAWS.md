@@ -1,0 +1,436 @@
+# A finite discrete calculus on the six-cube: topology, FEEC transport, gauge geometry, and Wilson fibre marginals
+
+**Working research article — version 0.1, 4 December 2026**  
+**Repository:** fabianleonaressi95/theorem  
+**Status:** synthesis of finite-dimensional results and audited constructions; not a claim of a completed continuum or unified physical theory.
+
+## Abstract
+
+We assemble a mathematically controlled core of the RGS–PRISM–Q6 programme around the six-dimensional Boolean cube Q6. The article connects its finite combinatorial topology to discrete differential calculus, metric-dependent Hodge operators, cubical finite-element exterior calculus (FEEC), link-based gauge transport, discrete Cartan variables, and a five-dimensional Wilson fibre quotient. The purpose is not to identify these constructions with continuum physics by analogy, but to state the exact maps, identities, hypotheses, and evidence that currently connect them.
+
+The 1-skeleton of Q6 has 64 vertices and 192 edges; its 2-skeleton has 240 square faces. The graph cycle rank is 129, whereas filling the square faces changes the first homology: the truncated 2-complex has b1=0 and b2=111. On this finite complex, boundary-of-boundary identities, selected symmetry and gauge-covariance statements, and several algebraic Wilson marginal identities are exact. Cubical FEEC prolongations preserve the discrete de Rham sequence under the stated interpolation maps. Metric mass-isometry and generalized spectral computations provide finite-level numerical evidence, but do not establish uniform stability or a continuum limit. A link-based Cartan construction keeps coframe and connection independent and defines curvature from face holonomy and torsion from transported coframe closure; the complete variational and refinement programme remains only partially established. The Q6-D5 Wilson construction has an exact integer fibre and Fourier/annihilator-torus representations, while its high-dimensional numerical evaluation remains uncertified.
+
+We give an epistemic ledger that separates proofs, exact finite certificates, numerical audits, conditional results, candidate models, and open continuum questions. In particular, no result in this article establishes a Lorentzian 3+1-dimensional limit, a photon interpretation of computed modes, a complete Yang–Mills measure, a quantum-gravity model, or a physical PSU–Anti-Twin identification.
+
+**Keywords:** hypercube; cellular cochains; discrete Hodge theory; FEEC; Whitney forms; gauge covariance; Cartan geometry; Wilson action; integer lattices; Fourier–Haar marginal.
+
+---
+
+## 1. Scope and logical architecture
+
+The programme contains several families of results. They become a coherent mathematical object only when their interfaces are specified. The core dependency chain studied here is
+
+\[
+Q_6\text{ incidence data}
+\longrightarrow
+\text{cochains and coboundaries}
+\longrightarrow
+\text{inner products and Hodge operators}
+\longrightarrow
+\text{refinement maps}
+\longrightarrow
+\text{gauge/Cartan transport and finite actions}.
+\]
+
+A second, related branch begins with an integer cycle lattice and constructs a finite Wilson fibre quotient. These branches share the same finite combinatorial substrate, but they are not automatically the same physical theory.
+
+The article has four boundaries.
+
+1. **Finite exact mathematics.** Integer incidence identities, ranks, finite group actions, and algebraic probability/Fourier identities are stated as exact only where the underlying matrices and hypotheses support that status.
+2. **Numerical finite-level evidence.** Floating-point mass assembly, generalized eigenvalue calculations, solver diagnostics, and finite Monte Carlo estimates are labelled numerical.
+3. **Conditional constructions.** A variational identity for a specified action, or a gauge-covariance statement for a specified operator, is not promoted beyond its actual definitions.
+4. **Open physical interpretation.** Continuum limits, Lorentzian reconstruction, particle interpretation, PSU–Anti-Twin dynamics, and induced gravity require independent derivations.
+
+The repository contains a broader 27-chapter monograph and a theorem register. This article is a focused research synthesis of the discrete mathematical spine, not a replacement for the complete register. The register currently contains hundreds of records with mixed epistemic status; its machine-assisted labels are not author-certified and must be checked at card level before external citation.
+
+## 2. The canonical finite complex
+
+### 2.1 The six-cube graph
+
+Define
+\[
+Q_6=\operatorname{Cay}\!\left(\mathbb Z_2^6,\{e_1,\ldots,e_6\}\right).
+\]
+Its vertices are the 6-bit strings x in {0,1}^6, and two vertices are adjacent when they differ in exactly one coordinate. Thus
+\[
+|V|=2^6=64,\qquad |E|=\frac{6\cdot64}{2}=192,
+\]
+and every vertex has degree six.
+
+The graph is bipartite under the parity map
+\[
+\epsilon(x)=\sum_{j=1}^6x_j\pmod 2,
+\]
+with 32 vertices in each part. Its adjacency eigenvalues are 6-2m, and its combinatorial Laplacian eigenvalues are
+\[
+\lambda_m=2m,\qquad \operatorname{mult}(\lambda_m)=\binom 6m,
+\quad m=0,\ldots,6.
+\]
+These are exact hypercube identities. They are statements about the graph Laplacian, not an identification with a continuum Dirac, Maxwell, or Yang–Mills operator.
+
+Since the graph is connected, its cycle rank is
+\[
+|E|-|V|+1=192-64+1=129.
+\]
+This is the dimension of the graph cycle space over a field. It is not the first Betti number after square faces are attached.
+
+### 2.2 The square-filled 2-skeleton
+
+Attach one square 2-cell for every pair of coordinate directions and every choice of the remaining four bits. The number of faces is
+\[
+|F_2|=\binom62\,2^{4}=240.
+\]
+For consistently oriented cells, let
+\[
+B_1\in\mathbb Z^{64\times192},\qquad
+B_2\in\mathbb Z^{192\times240}
+\]
+be the vertex-edge and edge-face boundary matrices. The chain identity is
+\[
+B_1B_2=0.
+\]
+
+For the specified 2-skeleton, the rank of B1 is 63 and the rank of B2 is 129. Consequently
+\[
+b_1=192-63-129=0,\qquad
+b_2=240-129=111.
+\]
+The nonzero b2 is a feature of the **truncated** 2-complex: the 3-cells of the full six-cube have not been attached. The full cube is contractible. This distinction is essential whenever graph cycles, cellular homology, or harmonic cochains are compared.
+
+### 2.3 The cellular Anti-Twin involution
+
+Bitwise complementation
+\[
+c(x)=x\oplus(1,1,1,1,1,1)
+\]
+defines an involution on vertices and induces signed maps on oriented edges and square faces. With the repository's orientation convention, the induced maps Jk satisfy
+\[
+J_0B_1=B_1J_1,\qquad J_1B_2=B_2J_2,\qquad J_k^2=I.
+\]
+These are finite chain-map identities. They establish a cellular involution for this complex. They do not establish that the involution represents antimatter, a second physical sheet, a time-reversal operation, or a Lorentzian symmetry.
+
+**Reproducibility:** theorem record T068 and its model/tests; see the theorem register and linked source paths in the repository.
+
+## 3. Cochains, inner products, and discrete Hodge operators
+
+Let C^k(K;R) be the real k-cochains of the finite cell complex. The coboundaries are the transposes of the boundary matrices, with the selected orientation convention:
+\[
+d_0=B_1^{T},\qquad d_1=B_2^{T},\qquad d_1d_0=0.
+\]
+The identity d1 d0=0 is exact because it is the cochain form of boundary-of-boundary.
+
+Choose symmetric positive-definite mass matrices Mk on each cochain space. The adjoint of d(k-1) is
+\[
+\delta_k=M_{k-1}^{-1}d_{k-1}^{T}M_k.
+\]
+The degree-k Hodge Laplacian is
+\[
+\Delta_k=d_{k-1}\delta_k+\delta_{k+1}d_k,
+\]
+with terms omitted at the ends of the complex. In degree one, a common stiffness representation is
+\[
+A_1=d_1^TM_2d_1+\delta_1^TM_0\delta_1,
+\]
+or, equivalently under the declared mass convention, its symmetric generalized-eigenproblem form
+\[
+A_1u=\lambda M_1u.
+\]
+
+The mass matrices are part of the mathematical model. Replacing them by identity matrices changes the adjoints and generally changes the Hodge spectrum. One must therefore state whether a reported operator is combinatorial, mass-weighted, gauge-covariant, or induced by a particular geometric reconstruction.
+
+For the truncated Q6 2-skeleton, the 111-dimensional second cohomology is a consequence of the omitted 3-cells. It must not be interpreted as 111 independent physical fluxes without an additional model.
+
+## 4. Cubical FEEC prolongation
+
+### 4.1 Interpolation maps and exact commuting identities
+
+Subdivide every original square into an n-by-n square grid, identifying shared fine vertices and edges globally. The coarse complex remains the Q6 2-skeleton. The lowest-order tensor-product cubical FEEC interpolation maps are:
+
+- I0: bilinear Q1 nodal interpolation;
+- I1: integrated lowest-order tensor-product Nédélec interpolation of edge 1-forms;
+- I2: constant face-flux interpolation, distributing each parent-face integral equally over its n² fine squares.
+
+The implementation stores integer-scaled maps Pk=n²Ik when this common scaling is convenient. With the unscaled maps, the commuting identities are
+\[
+d_{0,f}I_0=I_1d_{0,c},\qquad
+d_{1,f}I_1=I_2d_{1,c}.
+\]
+The integer-scaled implementation tests the corresponding exact identities after cancelling the common scale. These are exact sparse integer equalities for the tested refinement factors in the commuting-prolongation audit.
+
+The first identity means that exact/gauge cochains are prolonged consistently:
+\[
+A_c\mapsto A_f=I_1A_c,\qquad
+A_c\mapsto A_c+d_{0,c}\lambda_c
+\]
+induces
+\[
+A_f\mapsto A_f+d_{0,f}(I_0\lambda_c).
+\]
+The second identity says that the discrete curvature/face-flux map commutes with the prolongation.
+
+### 4.2 Metric isometry on the coarse image
+
+For the specified square-stratum metric, assembled mass matrices Mk,c and Mk,f are tested against
+\[
+I_k^TM_{k,f}I_k=M_{k,c},\qquad k=0,1,2.
+\]
+The audit constructs local Gram matrices for Q1 vertices, tensor-product Nédélec edges, and constant face fluxes, then assembles them using globally shared trace degrees of freedom.
+
+This is a finite-level mass-isometry statement for the image of the coarse space under the selected prolongation. The published implementation checks it in floating point with a stated tolerance. It is not an exact-rational proof, does not bound arbitrary fine-scale modes, and does not by itself imply discrete compactness or spectral convergence.
+
+### 4.3 What the spectral refinements show
+
+The repository's generalized Hodge audits compute low eigenvalues of
+\[
+A_{1,n}u=\lambda M_{1,n}u
+\]
+on several refinement levels. The reported low coexact cluster changes with refinement; a block eigensolver identifies at least five orthonormal modes in the lowest positive coexact cluster for n=1,2,4,8. The computed residuals and co-closedness residuals satisfy the tolerances specified in the corresponding tests.
+
+These data are numerical observations for a particular stratified square-stratum metric. They do not identify the modes as photons, establish the full multiplicity of the spectrum, or prove convergence to a continuum operator. In particular, the Q6 2-skeleton is singular and non-manifold: each original edge belongs to five square faces. Smooth-manifold FEEC theorems cannot be invoked without a separate stratified-domain and transmission analysis.
+
+### 4.4 Codifferential transport: the correct question
+
+The cochain maps can commute with d while failing to commute pointwise with the metric adjoint delta. Define
+\[
+R=\delta_fI_1-I_0\delta_c.
+\]
+A nonzero R is therefore not a contradiction of the FEEC commuting diagram: d is topological, whereas delta depends on the mass matrices.
+
+For the earlier clean refinement audit, the measured identities include
+\[
+I_0^TM_{0,f}R\approx0
+\]
+and
+\[
+I_1^TA_{1,f}I_1-A_{1,c}\approx R^TM_{0,f}R,
+\]
+under the audited commuting and mass-isometry assumptions. The right-hand side is positive semidefinite. The numerical residuals are at assembly precision for the reported instance.
+
+A separate comparison report dated 4 December 2026 proposes a more general algebraic treatment when the prolongation is perturbed and the isometry/commutation hypotheses fail. It also reports a mass-induced operator norm, a rank-62 defect, and exact annihilation of the co-closed subspace. Those additional claims are **not included here as established article results** until their source branch, regression tests, and reproducible report are integrated and independently reviewed. The relevant working source is research/Q6_WHITNEY_HODGE_TRANSPORT_AUDIT_2026-12-04.md; the new comparison should be added only with its precise hypotheses and test provenance.
+
+### 4.5 The continuum limit remains open
+
+A finite commuting diagram and a finite mass-isometry do not imply convergence. A continuum theorem would require, at minimum:
+
+1. a common Hilbert-space identification across refinement levels;
+2. uniform stability and control of fine-scale complements;
+3. a discrete compactness or equivalent compactness result;
+4. liminf and recovery-sequence estimates for the relevant quadratic forms;
+5. control of singular-edge domains and transmission conditions;
+6. spectral-cluster tracking under refinement.
+
+Mosco convergence, norm-resolvent convergence, or convergence of correlation functions are different claims and require different hypotheses. The existing curved-refinement dossier records these proof obligations; none is silently assumed in this article.
+
+## 5. Gauge transport and discrete Cartan geometry
+
+### 5.1 Link variables
+
+For a group G, an oriented edge u to v carries a link Uuv in G, with Uvu=Uuv^{-1}. A vertex gauge transformation acts as
+\[
+U_{uv}\mapsto g_uU_{uv}g_v^{-1}.
+\]
+For a path, transport is the ordered product of links. For an oriented square f=(v0,v1,v2,v3), the based holonomy is
+\[
+H_f=U_{v_0v_1}U_{v_1v_2}U_{v_2v_3}U_{v_3v_0}.
+\]
+It transforms by conjugation at its base vertex:
+\[
+H_f\mapsto g_{v_0}H_fg_{v_0}^{-1}.
+\]
+This is the finite lattice-gauge covariance statement. It does not by itself define an action, a path-integral measure, or a continuum gauge theory.
+
+### 5.2 Independent coframe and connection
+
+The link-based Cartan programme uses independent edge variables
+\[
+U_{uv}\in\mathrm{Spin}(1,3)\simeq SL(2,\mathbb C),
+\qquad E_{uv}\in\mathbb R^{1,3}.
+\]
+The coframe is not constructed from the connection. This independence is necessary if torsion is to be varied rather than set to zero by a Levi-Civita assumption.
+
+Under a vertex transformation,
+\[
+U_{uv}\mapsto g_uU_{uv}g_v^{-1},\qquad
+E_{uv}\mapsto\operatorname{Ad}_{g_u}E_{uv}.
+\]
+For the reversed edge, the convention is
+\[
+E_{vu}=-\operatorname{Ad}_{U_{vu}}E_{uv}.
+\]
+
+For a face based at v0, curvature is represented (when a controlled logarithm branch is available) by
+\[
+\mathcal F_f=\frac{1}{A_f}\log H_f.
+\]
+The logarithm branch and face area must be tracked. The linear expression (Hf-I)/Af is only a small-curvature approximation.
+
+A transported coframe-closure defect defines a discrete torsion diagnostic:
+\[
+\begin{aligned}
+\mathcal T_f={}&E_{v_0v_1}
++\operatorname{Ad}_{U_{v_0v_1}}E_{v_1v_2}\\
+&+\operatorname{Ad}_{U_{v_0v_1}U_{v_1v_2}}E_{v_2v_3}\\
+&+\operatorname{Ad}_{U_{v_0v_1}U_{v_1v_2}U_{v_2v_3}}E_{v_3v_0}.
+\end{aligned}
+\]
+It transforms covariantly at the base vertex. It is a kinematic closure defect, not automatically the connection Euler–Lagrange equation.
+
+### 5.3 Variational status
+
+The repository implements a first link-based finite Palatini-type functional assembled from independent coframes and face holonomies. Analytic directional derivatives are propagated through the implemented finite matrix-log polynomial and compared with directional finite differences; gauge-covariance and a vertex Noether contraction are tested on specified representative cells.
+
+The derivative is exact for the implemented finite polynomial. It is not yet a proof of equality with an untruncated principal matrix logarithm on all configurations. The exhaustive gradient-array audit, exact branch/error control, equivalence of the connection equation with a transported-torsion equation, and refinement recovery remain open. The continuum Cartan equations are targets for comparison, not results inferred from a nonzero finite action variation.
+
+## 6. The Q6-D5 integer fibre and Wilson marginal
+
+### 6.1 Integer quotient
+
+The Q6-D5 construction selects a rational five-dimensional sector from the 129-dimensional cycle space. The integer kernel is saturated and has rank 124. Its Smith normal form has 124 unit invariant factors in the audited construction, so the corresponding quotient has no finite torsion subgroup.
+
+The resulting edge-flux fibre lattice Lambda contained in Z^192 has rank 124. The annihilator subgroup in the edge torus is connected and has dimension 68, giving a torus T^68 for the specified integer data.
+
+These are lattice statements tied to the exact input matrices and Smith certificates. They should not be transferred to a different graph or a different D5 projection without recomputing the integer kernel.
+
+### 6.2 Bessel fibre sum
+
+For beta>0, define the normalized Bessel weight on an integer edge-flux vector n by
+\[
+w_\beta(n)=\prod_{e=1}^{192}\frac{I_{|n_e|}(\beta)}{I_0(\beta)}.
+\]
+For a representative x in Z^192 of a quotient class, the full fibre marginal is
+\[
+W_\beta([x])=\sum_{\ell\in\Lambda}
+\prod_{e=1}^{192}\frac{I_{|x_e+\ell_e|}(\beta)}{I_0(\beta)}.
+\]
+The quotient weight is the sum over the complete integer fibre. A single representative's Bessel product is not the fibre marginal. The repository provides factorial majorants for controlling tails; a finite truncation must be accompanied by its corresponding bound.
+
+### 6.3 Exact Fourier–Haar representation
+
+For the specified annihilator torus H isomorphic to T^68, the Fourier identity takes the form
+\[
+W_\beta([c])=
+\int_H
+\prod_{e=1}^{192}
+\frac{e^{\beta\cos x_e}}{I_0(\beta)}
+\,e^{-i(cC)\cdot x}\,d\mu_H(x),
+\]
+with the integer maps and Haar normalization fixed by the repository's Smith parameterization. This is an exact identity, not a numerical approximation.
+
+A second exact representation uses independent Skellam variables. If
+\[
+X_e=N_e^+-N_e^-,
+\qquad N_e^\pm\sim\operatorname{Poisson}(\beta/2),
+\]
+then
+\[
+\Pr(X_e=n)=e^{-\beta}I_{|n|}(\beta),
+\]
+and therefore
+\[
+W_\beta(x)=
+\left(\frac{e^\beta}{I_0(\beta)}\right)^{192}
+\Pr\{X-x\in\Lambda\}.
+\]
+This is an exact probabilistic reformulation of the same fibre sum. It does not make the high-dimensional lattice-membership probability easy to estimate.
+
+### 6.4 Thermodynamic integration is not yet a certified evaluation
+
+For the torus integral with
+\[
+S(\theta)=\sum_{e=1}^{192}\cos((T\theta)_e)-192,
+\]
+the thermodynamic-integration identity
+\[
+\log I(\beta)=\int_0^\beta
+\mathbb E_t[S(\theta)]\,dt
+\]
+is exact for the specified family of normalized partition integrals. The adjacent-replica Metropolis swap ratio is also exact for its target distributions.
+
+However, finite HMC/replica-exchange runs, effective sample sizes, round trips, and trapezoidal integration are empirical diagnostics. A successful CI run proves that the code executed and passed its tests; it does not certify mixing, MCMC error, quadrature error, or the complete rank-124 Wilson fibre sum. The exact vacuum lower bound is a necessary rejection gate, not a convergence certificate.
+
+## 7. A compact law and evidence ledger
+
+The following table is deliberately conservative. The theorem register and the source cards remain authoritative for full hypotheses and proof details.
+
+| Mathematical statement | Current evidence class | Limitation |
+|---|---|---|
+| Q6 vertex/edge counts, bipartition, graph spectrum, cycle rank | Exact combinatorics | Graph cycle rank is not the Betti number of the square-filled complex |
+| B1 B2=0, ranks and Betti numbers of the Q6 2-skeleton | Exact finite algebra | Refers to the truncated 2-complex |
+| Cellular complement/Anti-Twin chain-map identities | Exact finite matrix identities | No physical antimatter or second-sheet interpretation follows |
+| Selected SU(3) singlet and link-operator gauge covariance | Exact algebra under declared transformations | Not a complete QCD action or path integral |
+| FEEC commuting prolongation | Exact sparse integer identities for specified refinements | No uniform stability or continuum convergence |
+| FEEC mass isometry | Numerical matrix audit | Finite levels and specified metric only |
+| Generalized Hodge eigenvalues and coexact clusters | Numerical spectral audit | No spectral convergence or particle identification |
+| Whitney codifferential transport and energy identities in the clean case | Finite algebraic identities with floating-point assembly checks | The more general perturbed-defect report awaits integration and review |
+| Link holonomy covariance and transported torsion covariance | Exact transformation laws for defined variables | Torsion closure is not automatically an Euler–Lagrange equation |
+| Finite Palatini-type analytic derivatives | Exact derivative of implemented finite polynomial, with tests | Not the full principal-log action or continuum Cartan system |
+| Saturated rank-124 Q6-D5 kernel and connected T^68 annihilator | Exact integer/SNF certificate for specified matrices | Does not evaluate the fibre sum |
+| Bessel/Fourier–Haar and Skellam identities | Exact mathematical identities | Numerical value of the full Q6 marginal remains open |
+| HMC/replica-exchange TI estimate | Empirical computation | No certified mixing, Monte Carlo error, or TI quadrature bound |
+| Lorentzian 3+1 limit, PSU–Anti-Twin dynamics, induced gravity | Open/conjectural bridge | Requires independent action, convergence, and physical validation |
+
+## 8. What would constitute a continuum theorem?
+
+The finite constructions above suggest a programme, not a shortcut. A continuum theorem must specify a sequence of complexes Kh, geometric reconstructions, Hilbert spaces, operators, and embeddings. It must then prove a convergence statement suited to the target:
+
+- **Operator convergence:** strong/resolvent or norm-resolvent convergence with identified domains.
+- **Variational convergence:** Mosco convergence of closed quadratic forms, including liminf and recovery sequence.
+- **Spectral convergence:** compactness, spectral-cluster separation, and convergence of eigenspaces, not merely a few decreasing eigenvalues.
+- **Gauge theory:** convergence of actions/measures and gauge-invariant observables, with the gauge constraints controlled.
+- **Cartan gravity:** independent coframe/connection variations, discrete Bianchi identities, branch control, and recovery of both continuum Cartan equations.
+- **Lorentzian reconstruction:** a specified cut-and-project map, signature mechanism, spin structure, causal structure, and a controlled limit.
+
+For the Q6 square 2-skeleton, singular edge incidence is a central analytic issue. It cannot be bypassed by applying a theorem whose domain is a smooth manifold or a uniformly shape-regular simplicial family without checking the hypotheses.
+
+## 9. Physical interpretations: explicit non-claims
+
+The programme explores connections to PSU/Anti-Twin two-sheet constructions, quaternionic and spinorial sectors, Lorentzian Cartan geometry, Sakharov induced gravity, supertraces and supersymmetry. These are research directions. The finite results in this article do not establish:
+
+1. that the two cellular sheets are physical spacetime sheets;
+2. that a Q6 eigenspace is a photon, fermion, or particle multiplet;
+3. that a finite SL(2,C) link model has a Lorentzian continuum limit;
+4. that a proposed supertrace cancels the required heat-kernel coefficients;
+5. that an induced Einstein–Hilbert term has the correct sign, normalization, or phenomenology;
+6. that a Wilson fibre marginal equals a Gaussian Schur approximation at finite coupling;
+7. that a numerical HMC/TI estimate is a certified partition function.
+
+Each such claim requires its own derivation and evidence. In particular, Sakharov induction requires a specified fluctuation operator, field content, regulator, heat-kernel expansion, and controlled treatment of the supertrace. Supersymmetry requires an actual graded algebra and transformations whose action closes under stated conditions; a boson/fermion count alone is insufficient.
+
+## 10. Reproducibility map
+
+The following repository files are the primary entry points for the results summarized here. Paths are relative to the repository root.
+
+| Topic | Primary source / audit | Regression or theorem source |
+|---|---|---|
+| Q6 topology and law catalogue | foundations/ESTABLISHED_AND_RGS_LAW_CATALOGUE.md | theorems/, scripts/verify_q6_laws.py |
+| Q6 FEEC commuting maps | research/Q6_FEEC_COMMUTING_PROLONGATION.md; scripts/audit_q6_feec_commuting_prolongation.py | tests/test_q6_feec_commuting_prolongation.py |
+| FEEC mass isometry | scripts/audit_q6_feec_mass_isometry.py | tests/test_q6_feec_mass_isometry.py |
+| FEEC spectral refinement | research/Q6_WHITNEY_FEEC_SPECTRAL_REFINEMENT_2026-12-04.md; scripts/audit_q6_feec_spectral_refinement.py | tests/test_q6_feec_spectral_refinement.py |
+| Whitney Hodge transport | research/Q6_WHITNEY_HODGE_TRANSPORT_AUDIT_2026-12-04.md; scripts/audit_q6_whitney_hodge_transport.py | tests/test_q6_whitney_hodge_transport.py |
+| Link-based Cartan/FEEC | docs/RGS_Q6_LINK_CARTAN_FEEC_PROGRAM.md; audits/rgs_q6_cartan_analytic_variation.py | tests/test_rgs_q6_cartan_analytic_variation.py and linked Cartan tests |
+| Q6-D5 integer quotient and Wilson marginal | docs/Q6_D5_INTEGER_FIBER_QUOTIENT.md; docs/Q6_D5_WILSON_FIVE_TORUS_MARGINAL.md | T005–T009; tests/test_q6_d5_wilson_fiber_torus.py |
+| Skellam identity | research/Q6_D5_DISCRETE_FIBER_POISSON_DUAL_2026-12-04.md | tests/test_q6_d5_skellam_identity.py |
+| HMC/replica exchange and TI | research/Q6_D5_REPLICA_EXCHANGE_TI_FOLLOWUP_2026-12-04.md | tests/test_q6_d5_replica_exchange.py; workflow artifacts |
+| Broader programme and epistemic map | monographs/RGS_PSU_PRISM_Q6_QLG_MONOGRAPH_27_CHAPTERS.md | docs/THEOREM_MASTER_REGISTER.md (heuristic labels; inspect each theorem card) |
+
+The code and tests are part of the reproducibility record, not substitutes for proofs. When a result is numerical, the exact data file, solver, tolerance, seed, refinement level, and artifact should be cited in the final submission.
+
+## 11. Conclusion
+
+The strongest current unification is mathematical and finite: Q6 supplies a common oriented cellular complex; its cochains support exact incidence identities; FEEC maps connect specified refinements; mass matrices define metric adjoints and Hodge operators; link variables define gauge-covariant transport; independent coframes and links support a discrete Cartan kinematics; and an integer cycle quotient supports exact Bessel, Fourier–Haar, and Skellam representations.
+
+The critical distinction is between **commuting topology** and **metric-dependent adjoints**. The former can be exact under refinement while the latter develop a nonzero transport defect. The same distinction appears more broadly throughout the programme: exact finite algebra is a firm foundation, but it does not automatically supply analytic stability, a continuum limit, or physical interpretation.
+
+The next publication step is therefore not to enlarge the physical claims. It is to complete the source-to-claim audit, integrate the pending general Whitney-defect derivation with independently reproducible tests, and prove the required stability and convergence results. The resulting article can then be expanded from a finite discrete-calculus paper into a defensible bridge toward the proposed RGS–PSU–PRISM–Q6 physical programme.
+
+---
+
+## References and provenance
+
+1. Arnold, D. N., Falk, R. S., and Winther, R. (2006). *Finite element exterior calculus, homological techniques, and applications*. Acta Numerica 15, 1–155.
+2. Arnold, D. N., Falk, R. S., and Winther, R. (2010). *Finite element exterior calculus: from Hodge theory to numerical stability*. Bulletin of the American Mathematical Society 47, 281–354.
+3. Wilson, K. G. (1974). *Confinement of quarks*. Physical Review D 10, 2445–2459.
+4. Regge, T. (1961). *General relativity without coordinates*. Il Nuovo Cimento 19, 558–571.
+5. Theorem and audit records cited in Section 10, repository fabianleonaressi95/theorem, working snapshot 4 December 2026.
+
+**Editorial note:** bibliographic metadata, theorem-card status, and every numerical table must be rechecked against the exact repository commit and archived workflow artifacts before journal submission.
