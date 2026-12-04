@@ -170,5 +170,55 @@ def main():
     print(rendered)
 
 
+def certified_flux_interpolation_bound(times_s, curvature_bound_Wb_turn_per_s2):
+    """Return conditional rigorous bounds from supplied curvature enclosures.
+
+    Contract: each entry M[k,j] must be an independently validated upper
+    bound for sup_{t in [t_k,t_{k+1}]} |d²Phi_j/dt²|. Under that premise, the
+    classical linear-interpolation remainder theorem gives
+        sup |Phi_j - I_k Phi_j| <= (t[k+1]-t[k])² M[k,j] / 8.
+    This function validates shape, finiteness, and nonnegativity; it does NOT
+    establish that the caller-provided curvature enclosures are valid.
+
+    Arithmetic is rounded outward by one representable float after each
+    positive operation. This protects the final multiplication chain against
+    ordinary round-to-nearest underestimation, conditional on the input times
+    and curvature bounds already being outward-valid floating-point enclosures.
+    """
+    t = np.asarray(times_s, dtype=float)
+    bound = np.asarray(curvature_bound_Wb_turn_per_s2, dtype=float)
+    if t.ndim != 1 or len(t) < 2 or not np.all(np.isfinite(t)):
+        raise ValueError("times_s must be finite, 1D, and contain at least 2 frames")
+    dt = np.diff(t)
+    if np.any(dt <= 0):
+        raise ValueError("times_s must be strictly increasing")
+    if bound.ndim != 2 or bound.shape[0] != len(dt) or bound.shape[1] == 0:
+        raise ValueError("curvature bounds must have shape (intervals, panels)")
+    if not np.all(np.isfinite(bound)) or np.any(bound < 0):
+        raise ValueError("curvature bounds must be finite and nonnegative")
+
+    # Enlarge each positive factor before multiplication, then round each
+    # positive intermediate toward +infinity with nextafter.
+    h_up = np.nextafter(dt, np.inf)
+    h2_up = np.nextafter(h_up * h_up, np.inf)
+    product = h2_up[:, None] * bound
+    product_up = np.where(product > 0, np.nextafter(product, np.inf), 0.0)
+    upper = product_up / 8.0
+    upper = np.where(upper > 0, np.nextafter(upper, np.inf), 0.0)
+    return {
+        "interval_width_s": dt,
+        "validated_curvature_upper_bound_Wb_turn_per_s2": bound,
+        "flux_interpolation_error_upper_bound_Wb_turn": upper,
+        "max_flux_interpolation_error_upper_bound_Wb_turn": float(np.max(upper)),
+        "certificate_status": "CONDITIONAL: RIGOROUS IF EACH INPUT CURVATURE ENCLOSURE IS VALID",
+        "scope": (
+            "Bounds only the linear-interpolation error of the supplied panel flux "
+            "histories on the stated intervals; does not bound field quadrature, "
+            "source polygonization, path geometry, or circuit-model error."
+        ),
+    }
+
+
+
 if __name__ == "__main__":
     main()
