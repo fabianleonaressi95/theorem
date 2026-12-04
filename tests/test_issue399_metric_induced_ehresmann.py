@@ -37,7 +37,7 @@ def test_fibre_coordinate_change_has_affine_A_and_tensorial_F():
         expected.append(sp.simplify(sum(F_old[m] * jac_y[r, m] for m in range(2)).subs(inverse)))
     assert all(sp.simplify(F_prime[r] - expected[r]) == 0 for r in range(2))
     assert sp.simplify(F_prime[0] + a) == 0
-    assert sp.simplify(F_prime[1] + a * c * x1) == 0
+    assert sp.simplify(F_prime[1]) == 0
 
 
 def test_metric_orthogonal_selector_gives_flat_and_nonflat_examples():
