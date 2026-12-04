@@ -32,7 +32,7 @@ S[A] = ½ Fᵀ W F = ½ Aᵀ K A
 - `K` is 192×192, **symmetric** and **positive semidefinite** by
   construction (`K = BᵀB` form with `B = √W D1`).
 - `K d0 = d1ᵀ W (d1 d0) = 0` **exactly over ℤ** — gauge directions
-  are exact zero modes for *any* face weight W.
+  are exact zero modes for any W; K is PSD when W is symmetric PSD.
 - Face weights W: `I` chosen as the canonical convention. The module
   accepts only symmetric positive-semidefinite W; this ensures K is PSD.
   Alternative Hodge-dual weights remain an OPEN physical convention.
@@ -162,7 +162,7 @@ A finite graph proves nothing about 4D continuum. Required, in order:
 | `S_K = S/12` plaquette vs edge covariance | EXACT_CERTIFICATE |
 | explicit block Schur precision equals `(PᵀM_K⁻¹P)⁻¹` | EXACT_CERTIFICATE |
 | fiber determinant and squared coordinate Jacobian | EXACT_CERTIFICATE |
-| `S_K = S/12` plaquette vs edge Schur | EXACT_CERTIFICATE (`is_exactly_S_over_12`, tr=80/3, det=2¹⁶/3⁴) |
+
 | fiber ground state lies in eigenvalue-12 eigenspace (both metrics) | PROOF SKETCH ABOVE + NUMERIC 1e-15 — linear-algebra argument complete, formal write-up pending |
 | `covol²(im_Z P) = 192²` = edge-count² | EXACT_CERTIFICATE; interpretation = covolume of cycle lattice projected onto D5 mode space; mechanism OPEN |
 | continuum 4D Maxwell limit | OPEN — needs refinement theorem |
