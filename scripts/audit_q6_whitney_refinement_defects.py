@@ -25,15 +25,23 @@ measures of the same matrix and must not be conflated):
 
 Structural findings encoded as checks (see ``kernel_analysis``):
 
-* At n=1 -> n=2 only: R annihilates the co-closed subspace
+* At n=1 -> n=2 ONLY: R annihilates the co-closed subspace
   ker(delta_c), equivalently there is a degree-0 map
   J : C_c^0 -> C_f^0 (determined on im(delta_c)) such that
   delta_f I_1 = J delta_c and R = (J - I_0) delta_c; equivalently
-  d_{0,f}^T M_{1,f} I_1 = T d_{0,c}^T M_{1,c} for some T.
-  WARNING: this factorization is an n=1 -> n=2 accident, NOT a general
-  property.  At n=1 -> n=3 the same quantities fail decisively
-  (intertwining relative residual ~0.24, worst co-closed relative
-  defect ~2.2; see research note).  Do not extrapolate.
+  d_{0,f}^T M_{1,f} I_1 = T d_{0,c}^T M_{1,c} for some T, and already
+  in the UNWEIGHTED form d_{0,f}^T I_1 = T' d_{0,c}^T.
+  WARNING: this factorization is an isolated accident of the single
+  pair (1 -> 2), NOT a general property of Whitney refinement.
+  Falsified at (1 -> 3), (1 -> 4), (2 -> 4) and (2 -> 6): the same
+  ratio r = 2 at level 2 -> 4 fails decisively
+  (intertwining relative residual ~0.47, worst co-closed relative
+  defect ~11.9), so midpoint-symmetric prolongation weights are
+  necessary-looking but NOT sufficient.  The obstruction is already
+  present in the unweighted coboundary (d_{0,f}^T I_1 fails to factor
+  through d_{0,c}^T at (1 -> 3) and (2 -> 4)): it is combinatorial,
+  not metric.  See nested_codifferential_intertwining_residual and
+  the research note.
 * At n=1 -> n=2 only: R factors through the exact component,
   R(c) = R(Pi_exact c), rank(R) = 62 vs dim im(d_{0,c}) = 63.
 * The orthogonality defect I_0^T M_{0,f} R = 0 is an exact algebraic
@@ -64,8 +72,12 @@ from pathlib import Path
 
 import numpy as np
 import scipy.linalg as sla
+import scipy.sparse.linalg as spla
 
 from scripts.audit_q6_whitney_hodge_transport import build_whitney_prolongations
+from scripts.audit_q6_whitney_nested_transfer import (
+    build_nested_whitney_prolongations,
+)
 
 
 def _dense(X):
@@ -122,6 +134,60 @@ def _exact_part(c, d0c, M1c):
     G = _dense(d0c).T @ (_dense(M1c) @ _dense(d0c))
     Ginv = sla.pinvh(0.5 * (G + G.T), atol=1e-12, rtol=1e-10)
     return _dense(d0c) @ (Ginv @ (_dense(d0c).T @ (_dense(M1c) @ c)))
+
+
+def _delta_apply_sparse(d_lower, M_lower, M_upper, C):
+    """delta @ C with delta = M_lower^{-1} d_lower^T M_upper, C dense.
+
+    Avoids forming the full codifferential; uses a sparse LU of
+    M_lower.  d_lower : C^lower -> C^upper, so delta : C^upper ->
+    C^lower.
+    """
+    B = M_upper @ C
+    V = np.asarray(d_lower.T @ B)
+    return spla.splu(M_lower.tocsc()).solve(V)
+
+
+def nested_codifferential_intertwining_residual(
+        n_coarse: int, n_fine: int) -> dict:
+    """Relative residuals of delta_f I_1 = J delta_c and
+    R = (J - I_0) delta_c for the nested n_coarse -> n_fine refinement.
+
+    Sparse-factorization version of codifferential_intertwining_residual;
+    feasible for n_fine = 4 (dense mass solves would not be).
+    """
+    coarse, fine, P0, P1, _ = build_nested_whitney_prolongations(
+        n_coarse, n_fine)
+    I0, I1 = _dense(P0), _dense(P1)
+    d0c, d0f = coarse.d0.astype(float), fine.d0.astype(float)
+    M0c, M1c, M0f, M1f = (coarse.mass0, coarse.mass1,
+                          fine.mass0, fine.mass1)
+    dfI1 = _delta_apply_sparse(d0f, M0f, M1f, I1)
+    delta_c = _delta_apply_sparse(d0c, M0c, M1c, np.eye(I1.shape[1]))
+    J = sla.lstsq(delta_c.T, dfI1.T)[0].T
+    R = dfI1 - I0 @ delta_c
+    _, _, vt = np.linalg.svd(delta_c)
+    sv = sla.svdvals(delta_c)
+    rk = int(np.sum(sv > sv[0] * 1e-10))
+    ns = vt[rk:]
+    rng = np.random.default_rng(0)
+    worst = 0.0
+    for _ in range(3):
+        c = ns.T @ rng.standard_normal(ns.shape[0])
+        worst = max(worst, np.linalg.norm(R @ c) / np.linalg.norm(c))
+    return {
+        "n_coarse": n_coarse,
+        "n_fine": n_fine,
+        "ratio": n_fine // n_coarse,
+        "intertwining_relative_residual": float(
+            np.linalg.norm(dfI1 - J @ delta_c) / np.linalg.norm(dfI1)),
+        "factorization_relative_residual": float(
+            np.linalg.norm(R - (J - I0) @ delta_c) / np.linalg.norm(R)),
+        "coclosed_relative_defect_max": float(worst),
+        "dim_ker_delta_c": int(ns.shape[0]),
+        "coarse_cell_counts": list(coarse.cell_counts),
+        "fine_cell_counts": list(fine.cell_counts),
+    }
 
 
 def _build_data(n_fine: int = 2):
@@ -225,10 +291,14 @@ def refinement_defect_report(n_fine: int = 2) -> dict:
             "At n=1 -> n=2: delta_f I_1 = J delta_c for an explicit "
             "degree-0 map J (determined on im(delta_c)); hence "
             "R = (J - I_0) delta_c and ker(delta_c) subset ker(R). "
-            "This factorization FAILS at n=1 -> n=3 (relative residual "
-            "~0.24): it is a property of this smallest refinement, not "
-            "a general Whitney theorem. See codifferential_intertwining_"
-            "residual(n_fine=3)."
+            "This factorization is an ISOLATED accident of the pair "
+            "(1 -> 2): it fails at (1 -> 3), (1 -> 4), (2 -> 4) and "
+            "(2 -> 6), including the same ratio r = 2 at level 2 -> 4, "
+            "and already fails for the unweighted coboundary "
+            "d_{0,f}^T I_1 = T' d_{0,c}^T.  The obstruction is "
+            "combinatorial, not metric.  See "
+            "nested_codifferential_intertwining_residual and the "
+            "research note."
         ),
     }
 
@@ -334,8 +404,8 @@ def refinement_defect_report(n_fine: int = 2) -> dict:
         "COMMUTATION_AND_MASS_ISOMETRY_EXACT_BY_CONSTRUCTION; "
         "ORTHOGONALITY_AND_ENERGY_IDENTITIES_EXACT_ALGEBRAIC_IDENTITIES "
         "UNDER_STATED_HYPOTHESES; "
-        "N2_ONLY_CODEFFERENTIAL_FACTORIZATION_NUMERICALLY_VERIFIED_AND "
-        "FALSIFIED_AT_N3; "
+        "N1_TO_N2_ONLY_CODEFFERENTIAL_FACTORIZATION_NUMERICALLY_VERIFIED_"
+        "AND_FALSIFIED_AT_N3_N4_AND_NESTED_2TO4_2TO6; "
         "MOSCO_AND_CONTINUUM_SPECTRAL_CONVERGENCE_OPEN"
     )
     return out

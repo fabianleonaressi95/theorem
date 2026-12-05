@@ -1,0 +1,132 @@
+{
+  "audit": "q6_whitney_nested_codifferential_intertwining",
+  "date": "2026-12-04",
+  "builder": "scripts.audit_q6_whitney_nested_transfer.build_nested_whitney_prolongations (requires n_coarse | n_fine)",
+  "verdict": "codifferential factorization delta_f I_1 = J delta_c holds ONLY for (1->2); falsified at (1->3),(1->4),(2->4),(2->6); obstruction is combinatorial (unweighted coboundary already fails), not metric",
+  "nested_feec_validity": {
+    "1_to_2_reproduces_merged_builder_maxdiff": 0.0,
+    "2_to_4_commutation_maxabs": 0.0,
+    "2_to_4_isometry_maxabs": 2.2e-16
+  },
+  "pairs": [
+    {
+      "n_coarse": 1,
+      "n_fine": 2,
+      "ratio": 2,
+      "intertwining_relative_residual": 3.594038451430844e-15,
+      "factorization_relative_residual": 4.14938316658287e-15,
+      "coclosed_relative_defect_max": 3.33338354297708e-15,
+      "dim_ker_delta_c": 129,
+      "coarse_cell_counts": [
+        64,
+        192,
+        240
+      ],
+      "fine_cell_counts": [
+        496,
+        1344,
+        960
+      ]
+    },
+    {
+      "n_coarse": 1,
+      "n_fine": 3,
+      "ratio": 3,
+      "intertwining_relative_residual": 0.237855546229672,
+      "factorization_relative_residual": 0.2324226812363631,
+      "coclosed_relative_defect_max": 2.2347464258970606,
+      "dim_ker_delta_c": 129,
+      "coarse_cell_counts": [
+        64,
+        192,
+        240
+      ],
+      "fine_cell_counts": [
+        1408,
+        3456,
+        2160
+      ]
+    },
+    {
+      "n_coarse": 1,
+      "n_fine": 4,
+      "ratio": 4,
+      "intertwining_relative_residual": 0.2396891850664359,
+      "factorization_relative_residual": 0.22591761641292302,
+      "coclosed_relative_defect_max": 3.36961130700832,
+      "dim_ker_delta_c": 129,
+      "coarse_cell_counts": [
+        64,
+        192,
+        240
+      ],
+      "fine_cell_counts": [
+        2800,
+        6528,
+        3840
+      ]
+    },
+    {
+      "n_coarse": 2,
+      "n_fine": 4,
+      "ratio": 2,
+      "intertwining_relative_residual": 0.472715625621442,
+      "factorization_relative_residual": 0.6242063289798419,
+      "coclosed_relative_defect_max": 11.884430311931562,
+      "dim_ker_delta_c": 849,
+      "coarse_cell_counts": [
+        496,
+        1344,
+        960
+      ],
+      "fine_cell_counts": [
+        2800,
+        6528,
+        3840
+      ]
+    },
+    {
+      "n_coarse": 2,
+      "n_fine": 6,
+      "ratio": 3,
+      "intertwining_relative_residual": 0.4872618548988784,
+      "factorization_relative_residual": 0.5417641501816602,
+      "coclosed_relative_defect_max": 24.999240568206574,
+      "dim_ker_delta_c": 849,
+      "coarse_cell_counts": [
+        496,
+        1344,
+        960
+      ],
+      "fine_cell_counts": [
+        7024,
+        15552,
+        8640
+      ]
+    }
+  ],
+  "unweighted_coboundary": [
+    {
+      "n_coarse": 1,
+      "n_fine": 2,
+      "unweighted_factor_residual": 2.596e-15,
+      "unweighted_ker_d0cT_worst": 4.38e-16,
+      "dim_ker": 129
+    },
+    {
+      "n_coarse": 1,
+      "n_fine": 3,
+      "unweighted_factor_residual": 0.1406,
+      "unweighted_ker_d0cT_worst": 0.1571,
+      "dim_ker": 129
+    },
+    {
+      "n_coarse": 2,
+      "n_fine": 4,
+      "unweighted_factor_residual": 0.3158,
+      "unweighted_ker_d0cT_worst": 0.3631,
+      "dim_ker": 849
+    }
+  ],
+  "epistemic_status": "FINITE_LEVEL_NUMERICAL_AUDIT; (1->2) FACTORIZATION VERIFIED; ALL OTHER PAIRS FALSIFIED; COMBINATORIAL ORIGIN OF THE (1->2) EXCEPTION OPEN"
+}

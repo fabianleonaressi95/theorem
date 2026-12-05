@@ -1,0 +1,183 @@
+{
+  "title": "Geometric source and intersection decomposition of archived RGS Q6 FEEC fine-scale codifferential residual",
+  "status": "FINITE_LEVEL_NUMERICALLY_REPLAYED; NO CONTINUUM CLAIM",
+  "definition": "R_perp=(Id-P_I0) delta_f I1 Y, where P_I0 is the M0-orthogonal projection onto im(I0)",
+  "metric": "Intrinsic assembled L2 mass M0",
+  "provenance": {
+    "188D_bundle_sha256": "a2660035925a63e04e63ba2ccf15496fb2ef76be75dd3ad9c814977324b76aa2",
+    "A13_bundle_sha256": "7ca0cdfeadbe1d693d4f776a5e22d957630b206b842f4b822f3afb578c488922",
+    "Y_A": "Q_tangent @ J_A, shape (192,3)",
+    "Y_B": "Q_tangent @ J_B, shape (192,3)"
+  },
+  "edge_source_classes": {
+    "coarse_1_skeleton": "Fine source edges with no transverse coordinate strictly inside (0,n); they lie on the original Q6 one-skeleton.",
+    "face_interior": "Fine source edges with exactly one transverse coordinate strictly inside (0,n); they lie in the relative interior of an original Q6 square."
+  },
+  "parent_face_intersection_classes": {
+    "shared_edge": "Two distinct original Q6 square faces share exactly two corners.",
+    "shared_vertex": "Two distinct original Q6 square faces share exactly one corner.",
+    "disjoint": "Two distinct original Q6 square faces share no corners."
+  },
+  "scope": "Archived six-dimensional RGS triplet space only; does not test the separate 12+24 cellwise IVM ansatz and does not establish continuum convergence.",
+  "rows": [
+    {
+      "n": 2,
+      "fine_cell_counts": [
+        496,
+        1344,
+        960
+      ],
+      "Rperp_M0_norm_squared": 9.021502206812503,
+      "edge_source_split": {
+        "coarse_1_skeleton_self_energy": 28.518764717793246,
+        "face_interior_self_energy": 15.521661194470699,
+        "twice_cross_term": -35.018923705451456,
+        "coarse_1_skeleton_fraction": 3.161199106758248,
+        "face_interior_fraction": 1.7205184722727953,
+        "cross_term_fraction": -3.881717579031044,
+        "canonical_correlations": [
+          0.8454542132828476,
+          0.8401361345383186,
+          0.8354735028303483,
+          0.8290294292910083,
+          0.8238276961864417,
+          0.8187360349226629
+        ],
+        "reconstruction_error": 1.1698293862590685e-14
+      },
+      "parent_face_intersections": {
+        "parent_face_count": 240,
+        "self_energy_sum": 12.6375846842076,
+        "vector_reconstruction_error": 1.0067776313279604e-14,
+        "categories": {
+          "shared_edge": {
+            "unordered_face_pairs": 1920,
+            "signed_trace_sum": -1.9956726526095054,
+            "absolute_pair_trace_sum": 6.484835435565539,
+            "rms_pair_trace": 0.004322176940734399
+          },
+          "shared_vertex": {
+            "unordered_face_pairs": 2880,
+            "signed_trace_sum": -0.07929839122382851,
+            "absolute_pair_trace_sum": 3.383888298187241,
+            "rms_pair_trace": 0.0015321314002416171
+          },
+          "disjoint": {
+            "unordered_face_pairs": 23880,
+            "signed_trace_sum": 0.2669298051357861,
+            "absolute_pair_trace_sum": 8.409141114192323,
+            "rms_pair_trace": 0.0005826081998816832
+          }
+        },
+        "ordered_off_diagonal_gram_trace_sum": -3.616082477395093,
+        "unordered_pair_trace_sum": -1.8080412386975464
+      }
+    },
+    {
+      "n": 3,
+      "fine_cell_counts": [
+        1408,
+        3456,
+        2160
+      ],
+      "Rperp_M0_norm_squared": 23.85338711785085,
+      "edge_source_split": {
+        "coarse_1_skeleton_self_energy": 39.25277545138401,
+        "face_interior_self_energy": 26.610306426432757,
+        "twice_cross_term": -42.0096947599659,
+        "coarse_1_skeleton_fraction": 1.6455849753098133,
+        "face_interior_fraction": 1.1155776869322993,
+        "cross_term_fraction": -1.761162662242112,
+        "canonical_correlations": [
+          0.6680650324276936,
+          0.6577945511115074,
+          0.6533301390109267,
+          0.6420800630758526,
+          0.6401981054309138,
+          0.6289592032663199
+        ],
+        "reconstruction_error": 2.466813299767377e-14
+      },
+      "parent_face_intersections": {
+        "parent_face_count": 240,
+        "self_energy_sum": 27.436413306930106,
+        "vector_reconstruction_error": 2.0830910078265713e-14,
+        "categories": {
+          "shared_edge": {
+            "unordered_face_pairs": 1920,
+            "signed_trace_sum": -1.9226751047804576,
+            "absolute_pair_trace_sum": 13.28701977137371,
+            "rms_pair_trace": 0.00887645351269444
+          },
+          "shared_vertex": {
+            "unordered_face_pairs": 2880,
+            "signed_trace_sum": -0.06990234398359042,
+            "absolute_pair_trace_sum": 2.6698801385138164,
+            "rms_pair_trace": 0.001211176011689872
+          },
+          "disjoint": {
+            "unordered_face_pairs": 23880,
+            "signed_trace_sum": 0.20106435422441415,
+            "absolute_pair_trace_sum": 6.441675316055683,
+            "rms_pair_trace": 0.00040784048774118693
+          }
+        },
+        "ordered_off_diagonal_gram_trace_sum": -3.5830261890792663,
+        "unordered_pair_trace_sum": -1.7915130945396331
+      }
+    },
+    {
+      "n": 4,
+      "fine_cell_counts": [
+        2800,
+        6528,
+        3840
+      ],
+      "Rperp_M0_norm_squared": 36.33644072994055,
+      "edge_source_split": {
+        "coarse_1_skeleton_self_energy": 43.33008674537727,
+        "face_interior_self_energy": 37.6773213724202,
+        "twice_cross_term": -44.67096738785701,
+        "coarse_1_skeleton_fraction": 1.1924692092826277,
+        "face_interior_fraction": 1.0369018157954804,
+        "cross_term_fraction": -1.2293710250781102,
+        "canonical_correlations": [
+          0.5702251377612472,
+          0.5597132017167981,
+          0.555860933407334,
+          0.5450747146877012,
+          0.5443665361006667,
+          0.5330590855164391
+        ],
+        "reconstruction_error": 3.730440729921887e-14
+      },
+      "parent_face_intersections": {
+        "parent_face_count": 240,
+        "self_energy_sum": 40.796359291833,
+        "vector_reconstruction_error": 3.2546497940280216e-14,
+        "categories": {
+          "shared_edge": {
+            "unordered_face_pairs": 1920,
+            "signed_trace_sum": -2.3822594271713955,
+            "absolute_pair_trace_sum": 19.47323003001101,
+            "rms_pair_trace": 0.013010978939535418
+          },
+          "shared_vertex": {
+            "unordered_face_pairs": 2880,
+            "signed_trace_sum": -0.07319132895535371,
+            "absolute_pair_trace_sum": 2.873961394487181,
+            "rms_pair_trace": 0.001303102729198302
+          },
+          "disjoint": {
+            "unordered_face_pairs": 23880,
+            "signed_trace_sum": 0.22549147518050497,
+            "absolute_pair_trace_sum": 7.233931532225911,
+            "rms_pair_trace": 0.000475014924697778
+          }
+        },
+        "ordered_off_diagonal_gram_trace_sum": -4.4599185618924935,
+        "unordered_pair_trace_sum": -2.2299592809462467
+      }
+    }
+  ]
+}
