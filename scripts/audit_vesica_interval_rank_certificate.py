@@ -183,10 +183,41 @@ def upper_matmul(X, Y):
     """Outward upper bound for a nonnegative matrix product."""
     n = X.shape[1]
     eps = np.finfo(float).eps
-    gamma = n*eps/(1.0-n*eps)
+    gamma = math.nextafter(n*eps/(1.0-n*eps), math.inf)
+    denominator_lower = math.nextafter(1.0-gamma, -math.inf)
     raw = X @ Y
-    upper = np.nextafter(raw/(1.0-gamma), math.inf)
+    upper = np.nextafter(raw/denominator_lower, math.inf)
     return upper, gamma
+
+
+def fraction_to_interval(value):
+    """Enclose an exact rational using directed interval division."""
+    value = Fraction(value)
+    return mp.iv.mpf(str(value.numerator))/mp.iv.mpf(str(value.denominator))
+
+
+def float_bounds_to_interval(lower, upper):
+    """Enclose the exact binary-float endpoints, not their rounded repr strings."""
+    return mp.iv.mpf([
+        str(Fraction.from_float(float(lower))),
+        str(Fraction.from_float(float(upper))),
+    ])
+
+
+def mpf_tuple_to_fraction(value):
+    sign, mantissa, exponent, _ = value
+    result = Fraction(mantissa, 1)
+    if exponent >= 0:
+        result *= 2**exponent
+    else:
+        result /= 2**(-exponent)
+    return -result if sign else result
+
+
+def interval_abs_upper_fraction(value):
+    lower, upper = value._mpi_
+    return max(abs(mpf_tuple_to_fraction(lower)),
+               abs(mpf_tuple_to_fraction(upper)))
 
 
 def taylor_coefficients_for_minor(poly_matrix, rows, cols, midpoint):
@@ -232,10 +263,12 @@ def interval_neumann_bound(poly_matrix, rows, cols, lo, hi):
         Ccoef.append(C)
         Cerror.append(total_error)
 
-    u = mp.iv.mpf([repr(lo-midpoint), repr(hi-midpoint)])
-    max_row_bound = 0.0
+    u_lower = Fraction.from_float(lo)-Fraction.from_float(midpoint)
+    u_upper = Fraction.from_float(hi)-Fraction.from_float(midpoint)
+    u = mp.iv.mpf([str(u_lower), str(u_upper)])
+    max_row_bound = Fraction(0, 1)
     for i in range(RANK_TARGET):
-        row_bound = mp.iv.mpf([0, 0])
+        row_bound = Fraction(0, 1)
         for j in range(RANK_TARGET):
             value = mp.iv.mpf([0, 0])
             for r in range(DEGREE+1):
@@ -243,13 +276,12 @@ def interval_neumann_bound(poly_matrix, rows, cols, lo, hi):
                 error = Cerror[r][i, j]
                 lower = math.nextafter(center-error, -math.inf)
                 upper = math.nextafter(center+error, math.inf)
-                coefficient = mp.iv.mpf([repr(lower), repr(upper)])
+                coefficient = float_bounds_to_interval(lower, upper)
                 value += coefficient*(u**r)
             residual = (mp.iv.mpf(1) if i == j else mp.iv.mpf(0))-value
-            a, b = float(residual.a), float(residual.b)
-            row_bound += mp.iv.mpf([0, repr(math.nextafter(max(abs(a), abs(b)), math.inf))])
-        max_row_bound = max(max_row_bound, math.nextafter(float(row_bound.b), math.inf))
-    return max_row_bound, float(np.linalg.norm(B, ord=np.inf)), float(np.linalg.svd(A_mid, compute_uv=False)[-1])
+            row_bound += interval_abs_upper_fraction(residual)
+        max_row_bound = max(max_row_bound, row_bound)
+    return str(max_row_bound), float(np.linalg.norm(B, ord=np.inf)), float(np.linalg.svd(A_mid, compute_uv=False)[-1])
 
 
 def certify(poly_matrix, max_depth=7):
@@ -260,10 +292,10 @@ def certify(poly_matrix, max_depth=7):
         midpoint = (lo+hi)/2.0
         rows, cols, smin, smax = choose_minor(poly_matrix, midpoint)
         bound, inverse_norm, local_smin = interval_neumann_bound(poly_matrix, rows, cols, lo, hi)
-        if bound < 1.0:
+        if Fraction(bound) < 1:
             accepted.append({
                 "lo": lo, "hi": hi,
-                "neumann_infinity_norm_upper_bound": bound,
+                "neumann_infinity_norm_upper_bound_exact": bound,
                 "midpoint_minor_sigma_min": local_smin,
                 "midpoint_inverse_infinity_norm": inverse_norm,
                 "rows": rows, "columns": cols,
@@ -274,7 +306,7 @@ def certify(poly_matrix, max_depth=7):
         else:
             failed.append({
                 "lo": lo, "hi": hi,
-                "neumann_infinity_norm_upper_bound": bound,
+                "neumann_infinity_norm_upper_bound_exact": bound,
                 "midpoint_minor_sigma_min": local_smin,
             })
     accepted.sort(key=lambda x: x["lo"])
