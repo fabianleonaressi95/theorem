@@ -51,6 +51,27 @@ The exact ranks are:
 
 For each n=2,...,8, the face-interior flux rows also vanish exactly in the integer-scaled fine matrix. The number of such rows is respectively 240, 960, 2160, 3840, 6000, 8640, and 11760.
 
+## Dual obstruction certificates (exact)
+
+For every tested non-midpoint orbit (that is, every case with rank excess one), the audit now emits an explicit primitive integer vector
+
+[
+z_{n,k}inmathbb Z^{192}subsetmathbb Q^{192}
+]
+
+satisfying
+
+[
+B_{S_3}z_{n,k}=0,
+qquad
+A_{n,k}z_{n,k}
+e0.
+]
+
+This is the dual certificate of non-inclusion: the row-space identity would force every vector in the right kernel of (B_{S_3}) to be annihilated by (A_{n,k}). The emitted sparse vector is normalized by clearing rational denominators and dividing by the gcd of its entries. Both equalities/inequalities are checked exactly with integer arithmetic; the floating-point QR procedure used elsewhere only selects candidate columns and is not involved in this separator certificate.
+
+For midpoint orbits, the separator field is null because the exact row-space inclusion holds. The test suite verifies, for each orbit through n=8, that every non-midpoint separator has length 192, is annihilated by all 62 local rows, and has nonzero pairing with the target fine row.
+
 ## General conjecture
 
 The finite-range result suggests the all-refinement statement
