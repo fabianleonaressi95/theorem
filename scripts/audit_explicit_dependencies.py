@@ -91,7 +91,7 @@ def _range_tokens(block: str) -> set[str]:
 
 
 def _expand_tokens(block: str) -> list[str]:
-    ranges = list(_range_tokens(block))
+    ranges = sorted(_range_tokens(block))
 
     def remove_range(match: re.Match[str]) -> str:
         return " "
