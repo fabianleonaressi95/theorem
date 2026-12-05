@@ -620,10 +620,17 @@ def exact_midpoint_row_coefficients() -> dict:
     local = DomainMatrix.from_list(local_rows, ZZ).convert_to(QQ)
     if local.rank() != 62:
         raise AssertionError("expected 62 independent coarse flux rows in radius-3 support")
-    _, pivots = local.rref()
+    # Select a square column basis numerically, then certify it exactly.
+    # This avoids a full symbolic RREF of the 62x192 matrix.
+    _, _, pivot_columns = sla.qr(
+        np.asarray(local_rows, dtype=float), mode="economic", pivoting=True
+    )
+    pivots = [int(j) for j in pivot_columns[:62]]
     square = DomainMatrix.from_list(
         [[row[j] for j in pivots] for row in local_rows], ZZ
     ).convert_to(QQ)
+    if square.rank() != 62:
+        raise AssertionError("QR-selected column basis failed exact rank certification")
     target_column = DomainMatrix.from_list(
         [[int(target[j])] for j in pivots], ZZ
     ).convert_to(QQ)
