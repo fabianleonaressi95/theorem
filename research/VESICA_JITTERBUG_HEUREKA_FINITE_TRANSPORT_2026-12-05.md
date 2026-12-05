@@ -46,6 +46,6 @@ This is a finite, path-ordered relative-frame transport **along the declared one
 
 Reproduction:
 \`\`\`bash
-python scripts/audit_vesica_jitterbug_finite_transport.py
-python -m unittest tests.test_vesica_jitterbug_finite_transport -v
+python scripts/audit_vesica_jitterbug_hinge_relative_frame_transport.py
+python -m unittest tests.test_vesica_jitterbug_hinge_relative_frame_transport -v
 \`\`\`
