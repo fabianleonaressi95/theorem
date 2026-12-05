@@ -95,7 +95,7 @@ class TestJitterbugNearDiagonalQuadrature(unittest.TestCase):
                     - 2.0 * (np.hypot(length, rho) - rho))
         value = ridge_regularized_segment_pair_integral(
             [0, 0, 0], [length, 0, 0],
-            [0, offset, 0], [length, offset, 0], core,
+            [0, offset, 0], [length, offset, 0], core, rtol=1e-12,
         )
         self.assertAlmostEqual(value, expected, delta=2e-11)
 
