@@ -58,6 +58,20 @@ class TestJitterbugNineLoopMutualInductance(unittest.TestCase):
         self.assertGreater(corrected, 0.0)
         self.assertNotAlmostEqual(corrected, baseline, places=10)
 
+
+    def test_geometric_near_mutual_quadrature_changes_only_mutual_block(self):
+        tri = np.array([[0., 0., 0.], [1., 0., 0.], [0., 1., 0.]])
+        a = triangle_winding(tri, 3)
+        b = triangle_winding(tri + np.array([0., 0., 0.02]), 3)
+        baseline = build_inductance_matrix([a, b], [1, 1], 0.001)
+        corrected = build_inductance_matrix(
+            [a, b], [1, 1], 0.001,
+            accurate_near_mutual_quadrature=True)
+        self.assertAlmostEqual(baseline[0, 0], corrected[0, 0], places=14)
+        self.assertAlmostEqual(baseline[1, 1], corrected[1, 1], places=14)
+        self.assertNotAlmostEqual(baseline[0, 1], corrected[0, 1], places=12)
+        self.assertAlmostEqual(corrected[0, 1], corrected[1, 0], places=14)
+
     def test_neumann_reciprocity_and_common_kernel_matrix(self):
         a = triangle_winding(np.array([[0., 0., 0.], [1., 0., 0.],
                                        [0., 1., 0.]]), 6)
