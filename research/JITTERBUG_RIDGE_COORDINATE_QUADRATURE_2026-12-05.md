@@ -53,10 +53,9 @@ The implementation uses this closed form instead of a numerical ridge integral i
 
 For inter-winding segment pairs selected by the existing geometric near-pair screen and with centreline distance \(d\leq4a\):
 - \(\sin\theta\leq0.05\): ridge-coordinate integration;
-- \(\sin\theta>0.05\): interior closest-point Duffy integration;
-- nonparallel boundary minima rejected by the Duffy chart: midpoint fallback remains explicit.
+- \(\sin\theta>0.05\): analytic-reduced integration (one segment parameter integrated in closed form, composite Gauss over the other), which covers interior, endpoint and residual near-parallel minima without a midpoint fallback.
 
-Pairs farther than \(4a\) continue to use the adaptive tensor-product Gauss kernel from the existing near-pair path.
+Pairs farther than \(4a\) continue to use the adaptive tensor-product Gauss kernel from the existing near-pair path. The earlier point-centred Duffy chart is no longer used on this path: the analytic-reduced kernel subsumes its interior-minimum regime and additionally covers the boundary minima that Duffy rejected.
 
 ## Regression evidence
 
