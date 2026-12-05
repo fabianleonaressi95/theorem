@@ -2,7 +2,7 @@
 
 **Status:** integration audit. It cross-checks the independently developed McKay/Molien, eventual-Hurwitz, and Gamma/sine calculations for all nine irreducible twists. It does not claim a new spectral theorem.
 
-**Depends on:** T021–T027. In particular, T024 already proves the dimension-three Kitaoka/Rumin–Seshadri operator and torsion-convention match under the common contact metric and unitary-flat hypotheses stated there. T028 does not reopen that result.
+**Depends on:** [T021 — Character-twisted Rumin analytic torsion](T021-rumin-analytic-torsion-2I.md), T022–T023, [T024 — Operator and torsion-convention matching](T024-rumin-kitaoka-operator-matching-3d.md), T025–T027. In particular, [T024 — Operator and torsion-convention matching](T024-rumin-kitaoka-operator-matching-3d.md) already proves the dimension-three Kitaoka/Rumin–Seshadri operator and torsion-convention match under the common contact metric and unitary-flat hypotheses stated there. T028 does not reopen that result.
 
 ## 1. Objective
 
