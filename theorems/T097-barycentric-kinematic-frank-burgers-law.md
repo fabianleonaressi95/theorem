@@ -4,7 +4,7 @@
 
 **Date:** 11 November 2026  
 **Status:** exact component identities under the hypotheses below; integrated reconstruction law is a conditional discrete/continuum bridge. Numerical calibration against the two-core Morandotti fields remains to be completed.  
-**Dependencies:** T068–T070 (barycentric moments and quadrature), T079 (structured-gradient split), T080 (discrete Stokes complex), T082 (Morandotti second-order variation and anisotropy), T091 (Frank–Burgers tensor composition and sensitivity), T092 (two-circle/SE(2) closure), T093–T095 (Cartan transport and two-core adapter).
+**Dependencies:** T068–T069, [T070 — Dirichlet barycentres, covariance and phase moments](T070-dirichlet-barycentric-phase-moments.md) (barycentric moments and quadrature), T079 (structured-gradient split), T080 (discrete Stokes complex), T082 (Morandotti second-order variation and anisotropy), T091 (Frank–Burgers tensor composition and sensitivity), T092 (two-circle/SE(2) closure), T093–T095 (Cartan transport and two-core adapter).
 
 ## 1. Statement and purpose
 
