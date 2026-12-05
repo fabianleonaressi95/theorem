@@ -10,6 +10,7 @@ on:
   pull_request:
     paths:
       - "scripts/audit_q6_whitney_nested_transfer.py"
+      - "scripts/report_q6_whitney_exact_midpoint_sweep.py"
       - "tests/test_q6_whitney_nested_transfer.py"
       - ".github/workflows/q6-whitney-exact-sweep.yml"
   workflow_dispatch:
