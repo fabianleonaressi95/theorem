@@ -1,8 +1,12 @@
 import unittest
+from fractions import Fraction
+
+import mpmath as mp
 import sympy as sp
 
 from scripts.audit_vesica_interval_rank_certificate import (
     T, S2, build_polynomial_jacobian, to_poly_matrix, choose_minor,
+    float_bounds_to_interval, interval_abs_upper_fraction,
 )
 
 
@@ -24,6 +28,17 @@ class IntervalRankCertificateTests(unittest.TestCase):
         self.assertEqual(len(cols), 113)
         self.assertGreater(smin, 1e-10)
         self.assertGreater(smax, smin)
+
+    def test_float_interval_conversion_encloses_exact_binary_endpoints(self):
+        mp.iv.dps = 50
+        lower = -0.3
+        upper = 0.1
+        interval = float_bounds_to_interval(lower, upper)
+        lo_exact = Fraction.from_float(lower)
+        hi_exact = Fraction.from_float(upper)
+        self.assertLessEqual(interval_abs_upper_fraction(interval), max(abs(lo_exact), abs(hi_exact)))
+        self.assertLessEqual(Fraction(-1, 1), lo_exact)
+        self.assertLessEqual(hi_exact, Fraction(1, 1))
 
 
 if __name__ == "__main__":
