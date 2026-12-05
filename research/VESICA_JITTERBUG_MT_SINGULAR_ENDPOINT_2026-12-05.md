@@ -1,0 +1,54 @@
+# HEUREKA M_T singular endpoint: labelled-limit Jacobian audit
+
+**Date:** 5 December 2026  
+**Status:** NUMERICALLY_VERIFIED for the labelled one-sided endpoint model; not a welded/identified physical endpoint.
+
+## Endpoint geometry and inherited incidence
+
+The interior reconstruction deliberately requires \(0<\lambda<1/2\). At \(\lambda=1/2\), the two complementary panels on each tetrahedron face coincide geometrically. The endpoint construction retains all eight panel labels (four distinct panel geometries) and inherits the two interior pairings across each tetrahedron edge:
+\[
+(A,0)\leftrightarrow(B,1),\qquad
+(A,1)\leftrightarrow(B,0).
+\]
+The twelve labelled revolute joints collapse onto six geometric points, with two labelled joints at each point. This is the labelled one-sided limit; it does not weld coincident panels or merge the coincident DAP bodies.
+
+## Jacobian and quotient
+
+The model has 20 labelled rigid bodies (8 panels and 12 DAP bodies), 24 revolute hinges, and 120 scalar constraints. For the assembled \(J_{\rm end}\in\mathbb R^{120\times120}\), let \(G\) be the six global \(SE(3)\) infinitesimal motions and let \(Z\in\mathbb R^{120\times114}\) be an orthonormal basis of \(G^\perp\). We compute
+\[
+J_{\rm red}=J_{\rm end}Z
+\]
+and determine rank using the scale-aware SVD tolerance
+\[
+\tau=100\,\max(m,n)\,\epsilon_{\rm mach}\,\sigma_{\max}(J_{\rm red}).
+\]
+
+## Verified result
+
+GitHub Actions run [47550782112](https://github.com/fabianleonaressi95/theorem/actions/runs/47550782112) passed the HEUREKA mechanical-generator workflow, including the endpoint audit and its unit test.
+
+| Quantity | Result |
+|---|---:|
+| Full Jacobian | \(120\times120\) |
+| Full Jacobian rank | 111 |
+| Full nullity | 9 |
+| Global \(SE(3)\) rank | 6 |
+| Quotient dimension | 114 |
+| Quotient Jacobian rank | 111 |
+| Internal nullity | **3** |
+| Three smallest quotient singular values | \(5.53\times10^{-16},\,4.85\times10^{-16},\,4.71\times10^{-17}\) |
+| Next singular value | \(0.316103\) |
+
+Thus the labelled endpoint has three internal infinitesimal directions. Compared with the regular interior samples, which have one internal direction, the endpoint gains **two additional infinitesimal directions** in this labelled constraint model. The gap collapse along the interior branch is consistent with this rank loss; the endpoint calculation itself resolves the limiting Jacobian rank.
+
+The three-dimensional kernel is a linearized infinitesimal-mobility statement. It does **not** prove that all three directions integrate to finite motions, nor that the mechanism admits a smooth three-dimensional configuration-space stratum. In particular, coincident panel pairs and coincident DAP bodies could instead be identified or welded in a physical realization; that changes the constraint system and requires a separate Jacobian.
+
+## Scope limits
+
+This is not CAD metrology, a physical prototype validation, a welded-endpoint rank, a finite-configuration continuation proof, or a curvature calculation. It is a numerical rank result for the explicitly declared labelled one-sided endpoint model.
+
+Reproduce:
+\`\`\`bash
+python scripts/audit_vesica_jitterbug_mt_endpoint_rank.py
+python -m unittest tests.test_vesica_jitterbug_mt_endpoint_rank -v
+\`\`\`
