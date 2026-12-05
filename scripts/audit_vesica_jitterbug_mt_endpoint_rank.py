@@ -11,8 +11,13 @@ quotient in which coincident panels are welded.
 from __future__ import annotations
 
 import json
-import itertools
+import sys
+from pathlib import Path
 import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from scripts.audit_vesica_jitterbug_stachel_mt_reconstruction import (
     tetrahedron, oriented_faces, _unit,
@@ -145,7 +150,12 @@ def audit():
         for j in joints
     ]
     return {
-        "status": "PASS" if len(panels) == 8 and len(joints) == 12 and J.shape == (120,120) else "FAIL",
+        "status": "PASS" if (
+            len(panels) == 8 and len(joints) == 12 and J.shape == (120,120)
+            and int(np.linalg.matrix_rank(G)) == 6
+            and rank + (Z.shape[1] - rank) == 114
+            and max(abs(x - float(np.arccos(1.0 / 3.0))) for x in angles) < 1e-10
+        ) else "FAIL",
         "endpoint": "M_T, lambda=1/2",
         "construction": "labelled one-sided limit; continuation pairing inherited from lambda<1/2",
         "panel_count_labelled": len(panels),
