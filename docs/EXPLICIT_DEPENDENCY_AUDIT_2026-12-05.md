@@ -1,6 +1,6 @@
 # Explicit theorem dependency audit — 5 December 2026
 
-**Source snapshot:** primary repository branch `audit/explicit-dependency-metadata-2026-12-05`, commit `8c12daf23b7b763c0d473a15668e5704f6292f52`.
+**Source snapshot:** primary repository branch `fix/register-explicit-dependency-paths-2026-12-05`, successfully audited at commit `a44ac2a1a279110df7d673bf42093ef0afa0a847`.
 
 **Scope:** dependency declarations in explicit card-header metadata only. Prose mentions, comparisons, bibliography entries and examples are not dependencies.
 
@@ -9,14 +9,14 @@
 | Measure | Count |
 |---|---:|
 | Theorem Markdown cards scanned | 311 |
-| Explicit dependency references | 188 |
+| Explicit dependency references | 185 |
 | Resolved to exact theorem paths | 185 |
 | Ambiguous references | 0 |
-| Unresolved references | 3 |
+| Unresolved references | 0 |
 
-The regenerated `docs/THEOREM_MASTER_REGISTER.csv` has one 19-column header, 311 rows and 311 unique theorem paths. Its `dependencies` field now contains exact `theorems/...` paths, plus explicit `unresolved:T095` markers where no target card exists. Incidental ID mentions are excluded.
+The regenerated `docs/THEOREM_MASTER_REGISTER.csv` has one 19-column header, 311 rows and 311 unique theorem paths. Its `dependencies` field contains exact `theorems/...` target paths only. No incidental body mentions or unresolved display-ID tokens remain.
 
-## Exact disambiguation changes
+## Exact disambiguation and T095 disposition
 
 The source-card metadata now uses Markdown links to exact theorem files for the previously colliding references. This includes:
 - T010: the Rumin spectral-reduction link is pinned to `T010-rumin-spectrum-poincare-sphere.md`.
@@ -24,22 +24,28 @@ The source-card metadata now uses Markdown links to exact theorem files for the 
 - T021/T024 and the Rumin/Molien chain: the torsion, Reynolds-projector and operator-convention records are linked to their distinct files.
 - T070, T099, T129, T137 and the Q6/IVM/Spin(6)/2I/600-cell chain: the relevant cards are linked by full path, not display ID alone.
 - Letter-suffixed identifiers such as T113-A, T113-D and T113-G are retained and resolved through their unique record-key paths.
-- An explicit numeric range includes all current cards with display IDs in that inclusive range. Thus S011's T091–T107 range expands to all three T099 records; this is range membership, not a claim that the three are logically necessary premises.
+- Explicit numeric ranges include every current card with a display ID in the inclusive range; S011's T091–T107 range includes all three T099 records.
 
-## Remaining unresolved reference: T095
+**T095 was not a theorem card.** The historical branch `feat/T095-morandotti-core-holonomy-coupling` led to merged PR [#167](https://github.com/fabianleonaressi95/theorem/pull/167) on 11 November 2026. That PR did not create `theorems/T095-*.md`; it implemented the prescribed two-core source adapter inside [T094](https://github.com/fabianleonaressi95/theorem/blob/main/theorems/T094-se2-holonomy-morandotti-audit.md) and added `data/morandotti_two_core_core_holonomies.json`.
 
-No current theorem card with display ID T095 exists in the 311-card tree. The unresolved references are:
-1. `theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md` — included by the broad T091–T107 range;
-2. `theorems/T096-airy-strain-holonomy-nonidentifiability.md` — explicitly described as the Morandotti two-core source adapter;
-3. `theorems/T097-barycentric-kinematic-frank-burgers-law.md` — included in the T093–T095 Cartan transport/two-core adapter range.
+The three stale T095 references were corrected:
+- S011's broad range now skips the nonexistent T095 identifier (`T091–T094, T096–T107`).
+- T096 now links directly to T094 and the prescribed two-core JSON fixture.
+- T097 now links directly to T094 and the same fixture; its body no longer attributes the adapter to a nonexistent T095 card.
 
-No nearby card has been substituted. The missing target must be recovered from repository history or formally documented as deleted/superseded before these three references can be closed.
+The evidence boundary in T094 remains unchanged: the fixture contains prescribed benchmark charges, not holonomies extracted from a solved finite-element defect mesh.
 
 ## Generator and checker
 
-- `scripts/audit_explicit_dependencies.py` parses only declared header metadata, resolves exact Markdown links, expands explicit numeric ranges, preserves letter suffixes and reports ambiguity/unresolved references.
-- `scripts/build_theorem_register.py` now uses that audit; it no longer treats every T### occurrence in the body as a dependency.
-- `scripts/check_theorem_register.py` validates exact dependency paths and reports unresolved/ambiguous declarations as warnings.
-- Workflow `explicit-dependency-audit` run [#47551141772](https://github.com/fabianleonaressi95/theorem/actions/runs/47551141772) succeeded: 8 tests passed, register regenerated, checker reported 0 errors and 73 warnings. Three warnings are the unresolved T095 references; remaining warnings are pre-existing source-reference / duplicate-ID diagnostics and are not dependency ambiguities.
+- `scripts/audit_explicit_dependencies.py` parses only declared header metadata, resolves exact Markdown links, expands explicit numeric ranges and preserves letter suffixes.
+- `scripts/build_theorem_register.py` uses that audit; it no longer treats every T### occurrence in the body as a dependency.
+- `scripts/check_theorem_register.py` validates exact dependency paths.
 
-**Epistemic boundary:** these are declared-reference provenance links. They do not establish logical entailment, theorem necessity, proof use, or a mathematical implication. No theorem status is promoted by this audit.
+## Validation
+
+- Workflow [#47552869691](https://github.com/fabianleonaressi95/theorem/actions/runs/47552869691): success.
+- 8 tests passed.
+- Audit output: 311 cards, 185 declarations, 185 exact-path resolutions, zero ambiguous and zero unresolved.
+- Register checker: 0 errors and 70 warnings. The remaining warnings are pre-existing source-reference / duplicate-display-ID diagnostics, not dependency-resolution warnings.
+
+**Epistemic boundary:** these are declared-reference provenance links. They do not establish logical entailment, theorem necessity, proof use, or a mathematical implication. No theorem status is promoted.
