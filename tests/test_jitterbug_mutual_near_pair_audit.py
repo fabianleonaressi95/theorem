@@ -28,7 +28,7 @@ class TestJitterbugMutualNearPairAudit(unittest.TestCase):
             accurate_near_mutual_quadrature=True)
         self.assertEqual(self_with_mutual_flag, self_midpoint)
 
-    def test_opt_in_uses_duffy_for_interior_near_crossing_pair(self):
+    def test_opt_in_uses_analytic_reduction_for_interior_near_crossing_pair(self):
         angle = np.deg2rad(30.0)
         points_a = np.array([[-0.5, 0.0, 0.0]])
         segments_a = np.array([[1.0, 0.0, 0.0]])
@@ -43,6 +43,19 @@ class TestJitterbugMutualNearPairAudit(unittest.TestCase):
         self.assertNotEqual(corrected, midpoint)
         self.assertTrue(np.isfinite(corrected))
 
+    def test_opt_in_corrects_parallel_near_ridge_pair(self):
+        points_a = np.array([[0.0, 0.0, 0.0]])
+        segments_a = np.array([[1.0, 0.0, 0.0]])
+        points_b = np.array([[0.0, 0.01, 0.0]])
+        segments_b = np.array([[1.0, 0.0, 0.0]])
+        loop_a, loop_b = (points_a, segments_a), (points_b, segments_b)
+        midpoint = _regularized_pair(loop_a, loop_b, 0.02)
+        corrected = _regularized_pair(
+            loop_a, loop_b, 0.02,
+            accurate_near_mutual_quadrature=True)
+        self.assertTrue(np.isfinite(corrected))
+        self.assertNotEqual(corrected, midpoint)
+
     def test_paired_audit_separates_mutual_and_self_changes(self):
         result = run_mutual_near_pair_audit(
             source_segments=32, subdivisions=2,
@@ -54,6 +67,23 @@ class TestJitterbugMutualNearPairAudit(unittest.TestCase):
         self.assertEqual(m["max_abs_self_diagonal_change_H"], 0.0)
         self.assertGreaterEqual(m["baseline_relative_energy_balance_residual"], 0.0)
         self.assertGreaterEqual(m["corrected_relative_energy_balance_residual"], 0.0)
+
+
+    def test_opt_in_routes_near_parallel_pair_through_ridge_kernel(self):
+        from audits.jitterbug_near_diagonal_quadrature import ridge_regularized_segment_pair_integral
+        from audits.jitterbug_nine_loop_mutual_inductance import MU0
+        angle, core = 0.01, 2.0e-4
+        p0 = np.array([[0.0, 0.0, 0.0]])
+        dp = np.array([[1.0, 0.0, 0.0]])
+        q0 = np.array([[0.0, 1.0e-4, 0.0]])
+        dq = np.array([[np.cos(angle), np.sin(angle), 0.0]])
+        actual = _regularized_pair(
+            (p0, dp), (q0, dq), core,
+            accurate_near_mutual_quadrature=True)
+        geometric = ridge_regularized_segment_pair_integral(
+            p0[0], p0[0] + dp[0], q0[0], q0[0] + dq[0], core)
+        expected = MU0 / (4.0 * np.pi) * geometric
+        self.assertAlmostEqual(actual, expected, delta=2e-14 * abs(expected))
 
 
 if __name__ == "__main__":

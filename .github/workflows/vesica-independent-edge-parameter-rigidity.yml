@@ -1,0 +1,23 @@
+name: Vesica independent edge-parameter rigidity
+on:
+  push:
+    paths:
+      - "scripts/audit_vesica_independent_edge_parameter_rigidity.py"
+      - "tests/test_vesica_independent_edge_parameter_rigidity.py"
+      - ".github/workflows/vesica-independent-edge-parameter-rigidity.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_vesica_independent_edge_parameter_rigidity.py"
+      - "tests/test_vesica_independent_edge_parameter_rigidity.py"
+      - ".github/workflows/vesica-independent-edge-parameter-rigidity.yml"
+jobs:
+  edge-parameter-rigidity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy pytest
+      - run: python scripts/audit_vesica_independent_edge_parameter_rigidity.py
+      - run: python -m pytest -q tests/test_vesica_independent_edge_parameter_rigidity.py

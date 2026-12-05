@@ -76,6 +76,13 @@ def test_unique_and_ambiguous_resolution_are_distinguished():
     resolved = _resolve_token("T113-G", ids, keys)
     assert resolved["target_record_key"] == "T113G-cut-project-symmetry-rank-two-isotropy"
     assert resolved["target_path"] == keys["T113G-cut-project-symmetry-rank-two-isotropy"]
+    keys = [
+        "T113A-metric-action-phonon-phason-mode-sensitivity",
+        "T113G-cut-project-symmetry-rank-two-isotropy",
+    ]
+    assert _resolve_token("T010", ids, keys)["status"] == "ambiguous"
+    assert _resolve_token("T063", ids, keys)["target_path"] == ids["T063"][0]
+    assert _resolve_token("T113-G", ids, keys)["target_record_key"] == keys[1]
 
 
 def test_repository_audit_uses_only_declared_dependency_metadata():

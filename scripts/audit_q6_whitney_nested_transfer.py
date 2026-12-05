@@ -333,8 +333,8 @@ def exact_flux_intertwining_certificate(n_fine: int) -> dict:
     from sympy.polys.matrices import DomainMatrix
     from sympy.polys.domains import QQ, ZZ
 
-    if n_fine not in (2, 3):
-        raise ValueError("exact certificate is currently specified for n_fine=2 or 3")
+    if n_fine not in (2, 3, 4, 5):
+        raise ValueError("exact certificate is currently specified for n_fine=2, 3, 4, or 5")
     coarse, fine, _, P1, _ = build_nested_whitney_prolongations(1, n_fine)
 
     def integer_scaled(matrix, factor):
@@ -460,6 +460,245 @@ def exact_representative_edge_star_certificate(n_fine: int, graph_radius: int = 
         ),
     }
 
+
+def exact_edge_star_orbit_certificates(n_fine: int, graph_radius: int = 3) -> dict:
+    """Exact edge-row tests for every reflection orbit of points on one Q6 edge.
+
+    Q6 hyperoctahedral symmetry moves this edge to every original edge.
+    Reflection along the edge identifies k/n with (n-k)/n, so testing
+    k=1,...,floor(n/2) covers all edge-interior points.
+    """
+    import sympy as sp
+    from sympy.polys.matrices import DomainMatrix
+    from sympy.polys.domains import QQ, ZZ
+
+    if n_fine not in (2, 3, 4, 5, 6, 7, 8):
+        raise ValueError("edge-star orbit audit currently supports n=2,...,8")
+    coarse, fine, _, P1, _ = build_nested_whitney_prolongations(1, n_fine)
+
+    def integer_scaled(matrix, factor):
+        out = (matrix * factor).tocsr()
+        rounded = np.rint(out.data)
+        if np.max(np.abs(out.data - rounded), initial=0.0) > 1e-12:
+            raise AssertionError("claimed rational scaling did not produce integers")
+        out.data = rounded.astype(np.int64)
+        out.eliminate_zeros()
+        return out
+
+    M1c6 = integer_scaled(coarse.mass1, 6)
+    M1f6 = integer_scaled(fine.mass1, 6)
+    P1n2 = integer_scaled(P1, n_fine * n_fine)
+    B = (coarse.d0.T.astype(np.int64) @ M1c6).toarray().astype(np.int64)
+    A = (fine.d0.T.astype(np.int64) @ M1f6 @ P1n2).tocsr()
+
+    coarse_vi = {v: i for i, v in enumerate(coarse.vertices)}
+    adjacency = [set() for _ in coarse.vertices]
+    for a, b in coarse.edges:
+        ia, ib = coarse_vi[a], coarse_vi[b]
+        adjacency[ia].add(ib)
+        adjacency[ib].add(ia)
+    representative_rows = []
+    for k in range(1, n_fine // 2 + 1):
+        point = tuple([k] + [0] * 5)
+        row = fine.vertices.index(point)
+        representative_rows.append((k, point, row))
+
+    # The five-page edge-star is the union of corners of the five incident
+    # original Q6 faces, expanded by the requested coarse graph radius.
+    point0 = representative_rows[0][1]
+    allowed = set()
+    for i, j in combinations(range(6), 2):
+        fixed = [q for q in range(6) if q not in (i, j)]
+        if not all(point0[q] in (0, n_fine) for q in fixed):
+            continue
+        base = [0] * 6
+        for q in fixed:
+            base[q] = point0[q] // n_fine
+        allowed.update(coarse_vi[q] for q in _face_vertices(base, i, j))
+    current = set(allowed)
+    for _ in range(graph_radius):
+        expanded = set(current)
+        for vertex in current:
+            expanded.update(adjacency[vertex])
+        current = expanded
+    ids = sorted(current)
+    local_rows = B[ids, :]
+    local_rank = int(DomainMatrix.from_list(local_rows.tolist(), ZZ).convert_to(QQ).rank())
+
+    # A row-space failure has a dual exact certificate: find z in ker(B_local)
+    # with A_row z != 0.  Compute the nullspace over QQ, then clear denominators
+    # and divide by the gcd to emit a primitive integer vector.
+    import sympy as sp
+    local_matrix = sp.Matrix(local_rows.tolist())
+    null_basis = local_matrix.nullspace()
+    results = []
+    for k, point, row in representative_rows:
+        target = [int(value) for value in A.getrow(row).toarray().ravel()]
+        augmented = np.vstack((local_rows, np.asarray(target, dtype=np.int64)))
+        augmented_rank = int(DomainMatrix.from_list(
+            augmented.tolist(), ZZ
+        ).convert_to(QQ).rank())
+        separator = None
+        if augmented_rank > local_rank:
+            for basis_vector in null_basis:
+                pairing = sum(sp.Rational(target[j]) * basis_vector[j]
+                              for j in range(len(target)))
+                if pairing != 0:
+                    denominator_lcm = int(sp.ilcm(*[
+                        int(sp.denom(value)) for value in basis_vector
+                    ]))
+                    integer_vector = [
+                        int(value * denominator_lcm) for value in basis_vector
+                    ]
+                    common_gcd = int(sp.igcd(*[
+                        abs(value) for value in integer_vector if value
+                    ]))
+                    integer_vector = [value // common_gcd for value in integer_vector]
+                    exact_pairing = sum(target[j] * integer_vector[j]
+                                        for j in range(len(target)))
+                    if exact_pairing == 0:
+                        raise AssertionError("separator pairing unexpectedly vanished")
+                    separator = {
+                        "field": "Q",
+                        "vector_dimension": len(integer_vector),
+                        "primitive_integer_vector_nonzero_entries": [
+                            [j, value] for j, value in enumerate(integer_vector) if value
+                        ],
+                        "B_local_z_exactly_zero": all(
+                            sum(int(local_rows[i, j]) * integer_vector[j]
+                                for j in range(local_rows.shape[1])) == 0
+                            for i in range(local_rows.shape[0])
+                        ),
+                        "A_row_dot_z": str(exact_pairing),
+                        "A_row_dot_z_nonzero": exact_pairing != 0,
+                    }
+                    break
+            if separator is None:
+                raise AssertionError("rank excess found but no exact rational separator")
+        results.append({
+            "edge_coordinate_numerator": k,
+            "edge_coordinate_denominator": n_fine,
+            "fine_vertex": list(point),
+            "local_support_size": len(ids),
+            "local_flux_rank_Q": local_rank,
+            "augmented_rank_Q": augmented_rank,
+            "rank_excess": augmented_rank - local_rank,
+            "exact_inclusion": augmented_rank == local_rank,
+            "separating_vector_certificate": separator,
+        })
+
+    # Every degree-one flux row strictly inside an original 2-cell should
+    # vanish. Verify this exactly in the integer-scaled matrix.
+    face_interior_rows = []
+    for row, point in enumerate(fine.vertices):
+        interior_axes = [q for q, x in enumerate(point) if 0 < x < n_fine]
+        if len(interior_axes) == 2:
+            face_interior_rows.append(row)
+    face_rows_zero_exactly = all(A.getrow(row).nnz == 0 for row in face_interior_rows)
+
+    return {
+        "refinement": f"1->{n_fine}",
+        "graph_radius": graph_radius,
+        "coarse_vertex_support_size": len(ids),
+        "face_interior_flux_rows": len(face_interior_rows),
+        "face_interior_flux_rows_zero_exactly": face_rows_zero_exactly,
+        "edge_reflection_orbits": results,
+        "all_edge_orbits_included": all(item["exact_inclusion"] for item in results),
+        "symmetry_extension": (
+            "Q6 hyperoctahedral symmetry covers all 192 original edges; "
+            "edge reflection identifies k/n and (n-k)/n."
+        ),
+    }
+
+
+def exact_midpoint_row_coefficients() -> dict:
+    """Return the exact Q-rational coefficients for the n=2 radius-3 identity.
+
+    Coefficients alpha_v solve sum_v alpha_v B_v = A_midpoint exactly,
+    where B_v are the 62 coarse weighted-divergence rows in the radius-3
+    edge-star support and A_midpoint is the representative fine midpoint row.
+    """
+    import sympy as sp
+    from sympy.polys.domains import QQ, ZZ
+    from sympy.polys.matrices import DomainMatrix
+
+    n_fine = 2
+    coarse, fine, _, P1, _ = build_nested_whitney_prolongations(1, n_fine)
+
+    def integer_scaled(matrix, factor):
+        out = (matrix * factor).tocsr()
+        rounded = np.rint(out.data)
+        if np.max(np.abs(out.data - rounded), initial=0.0) > 1e-12:
+            raise AssertionError("claimed rational scaling did not produce integers")
+        out.data = rounded.astype(np.int64)
+        out.eliminate_zeros()
+        return out
+
+    B = (coarse.d0.T.astype(np.int64) @ integer_scaled(coarse.mass1, 6)).toarray().astype(np.int64)
+    A = (fine.d0.T.astype(np.int64) @ integer_scaled(fine.mass1, 6)
+         @ integer_scaled(P1, 4)).toarray().astype(np.int64)
+    coarse_vi = {v: i for i, v in enumerate(coarse.vertices)}
+    point = (1, 0, 0, 0, 0, 0)
+    target = A[fine.vertices.index(point), :]
+    allowed = set()
+    for i, j in combinations(range(6), 2):
+        fixed = [q for q in range(6) if q not in (i, j)]
+        if not all(point[q] in (0, 2) for q in fixed):
+            continue
+        base = [0] * 6
+        for q in fixed:
+            base[q] = point[q] // 2
+        allowed.update(coarse_vi[q] for q in _face_vertices(base, i, j))
+    adjacency = [set() for _ in coarse.vertices]
+    for a, b in coarse.edges:
+        ia, ib = coarse_vi[a], coarse_vi[b]
+        adjacency[ia].add(ib)
+        adjacency[ib].add(ia)
+    current = set(allowed)
+    for _ in range(3):
+        expanded = set(current)
+        for vertex in current:
+            expanded.update(adjacency[vertex])
+        current = expanded
+    ids = sorted(current)
+    local_rows = B[ids, :].tolist()
+    local = DomainMatrix.from_list(local_rows, ZZ).convert_to(QQ)
+    if local.rank() != 62:
+        raise AssertionError("expected 62 independent coarse flux rows in radius-3 support")
+    _, pivots = local.rref()
+    square = DomainMatrix.from_list(
+        [[row[j] for j in pivots] for row in local_rows], ZZ
+    ).convert_to(QQ)
+    target_column = DomainMatrix.from_list(
+        [[int(target[j])] for j in pivots], ZZ
+    ).convert_to(QQ)
+    coefficients = square.transpose().inv().matmul(target_column)
+    coefficient_values = [QQ.to_sympy(row[0]) for row in coefficients.to_list()]
+    residual = coefficients.transpose().matmul(local).sub(
+        DomainMatrix.from_list([target.tolist()], ZZ).convert_to(QQ)
+    )
+    exact_residual_zero = all(
+        value == 0 for row in residual.to_list() for value in row
+    )
+    if not exact_residual_zero:
+        raise AssertionError("rational midpoint coefficients do not reproduce the target row")
+    return {
+        "refinement": "1->2",
+        "target_fine_vertex": list(point),
+        "support_size": len(ids),
+        "support_vertices": [list(coarse.vertices[i]) for i in ids],
+        "coefficients": [
+            {"coarse_vertex": list(coarse.vertices[i]), "coefficient": str(coefficient_values[j])}
+            for j, i in enumerate(ids) if coefficient_values[j] != 0
+        ],
+        "nonzero_coefficient_count": sum(value != 0 for value in coefficient_values),
+        "exact_identity": "A_midpoint = sum_v alpha_v B_v over Q",
+        "exact_residual_zero": exact_residual_zero,
+        "coefficient_denominators_lcm": int(sp.ilcm(*[
+            int(sp.denom(value)) for value in coefficient_values
+        ])),
+    }
+
 def build_report() -> dict:
     return {
         "title": "Q6 Whitney flux-intertwining structure and n=2 to n=3 common-refinement transfer",
@@ -481,6 +720,10 @@ def build_report() -> dict:
             exact_representative_edge_star_certificate(2, 3),
             exact_representative_edge_star_certificate(3, 3),
         ],
+        "exact_edge_star_refinement_sweep": [
+            exact_edge_star_orbit_certificates(n, 3) for n in (2, 3, 4, 5)
+        ],
+        "exact_midpoint_row_coefficients": exact_midpoint_row_coefficients(),
         "interpretation": {
             "criterion": "ker(delta_c) subset ker(delta_f I1) iff row(d0_f^T M1_f I1) is contained in row(d0_c^T M1_c).",
             "structural_probe": "Face-interior flux rows vanish at roundoff. Edge-interior rows are tested on expanding coarse Q6 graph stars: n=2 reaches roundoff by radius 3 (62 of 64 coarse vertices), while n=3 retains a 0.16394 residual. Exact rational rank certificates prove the global n=1->2 inclusion, the n=1->3 obstruction, and the representative radius-3 edge-star inclusion at n=2 versus its failure at n=3; hyperoctahedral symmetry extends the representative result to every original edge.",
