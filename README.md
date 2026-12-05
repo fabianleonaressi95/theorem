@@ -802,6 +802,10 @@ The MQ programme records exact quantum-tetrahedron results (MQ-002/003) and a fi
 
 The Cartan proposal now includes an exact affine Poincare boundary identity on a tetrahedral 3-cell, with its finite-complex audit in the companion implementation repository. The identity is not promoted to a continuum Bianchi theorem.
 
+
+- **Explicit theorem dependencies:** dependencies are taken only from declared card-header metadata, not incidental T### mentions in prose. Resolved references use exact `theorems/...md` paths; unresolved and ambiguous references remain explicit in the generated register.
+- **Dependency provenance audit:** [5 December 2026 report](docs/EXPLICIT_DEPENDENCY_AUDIT_2026-12-05.md); source-declared references are provenance links, not independently established logical implications.
+
 ## Ecosystem
 
 Part of the RGS–PSU–PRISM–Q6 research ecosystem:
