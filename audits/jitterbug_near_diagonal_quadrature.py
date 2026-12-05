@@ -275,3 +275,116 @@ def segment_segment_distance(p0, p1, q0, q1):
     sc = 0.0 if abs(sc_value) <= param_eps else sc_value
     tc = 0.0 if abs(tc_value) <= param_eps else tc_value
     return float(np.linalg.norm(w + sc * u - tc * v))
+
+
+def _ridge_longitudinal_integral(p0, p1, q0, q1, core, t_values):
+    """Integrate the first segment parameter analytically for fixed t."""
+    dp, dq = p1 - p0, q1 - q0
+    length = float(np.linalg.norm(dp))
+    axis = dp / length
+    offset = p0 - q0
+    offset_parallel = float(offset @ axis)
+    offset_perp = offset - offset_parallel * axis
+    velocity_parallel = float(dq @ axis)
+    velocity_perp = dq - velocity_parallel * axis
+    t = np.asarray(t_values, dtype=float)
+    transverse = offset_perp[None, :] - t[:, None] * velocity_perp[None, :]
+    rho = np.sqrt(core * core + np.einsum("ij,ij->i", transverse, transverse))
+    x_lo = offset_parallel - velocity_parallel * t
+    x_hi = x_lo + length
+    return (np.arcsinh(x_hi / rho) - np.arcsinh(x_lo / rho)) / length
+
+
+def ridge_regularized_segment_pair_integral(
+    p0, p1, q0, q1, core_radius_m, *,
+    rtol=1e-8, atol=1e-14, order=16, max_panels=256,
+):
+    """Integrate a near-parallel regularized Neumann pair in ridge coordinates.
+
+    With e=(p1-p0)/L and v_parallel=(q1-q0).e, set
+    x=L*s-v_parallel*t+(p0-q0).e. The longitudinal integral is then exact:
+        int dx/sqrt(x*x+rho(t)**2)
+          = asinh(x_hi/rho)-asinh(x_lo/rho).
+    Only the common/ridge coordinate t remains for numerical quadrature.
+    The returned value includes (p1-p0).(q1-q0), but not mu0/(4*pi).
+    """
+    p0, p1, q0, q1 = (np.asarray(z, dtype=float) for z in (p0, p1, q0, q1))
+    if any(z.shape != (3,) or not np.all(np.isfinite(z))
+           for z in (p0, p1, q0, q1)):
+        raise ValueError("segment endpoints must be finite 3-vectors")
+    core = float(core_radius_m)
+    if not np.isfinite(core) or core <= 0.0:
+        raise ValueError("core_radius_m must be finite and positive")
+    dp, dq = p1 - p0, q1 - q0
+    lp, lq = float(np.linalg.norm(dp)), float(np.linalg.norm(dq))
+    if lp <= 0.0 or lq <= 0.0:
+        raise ValueError("segments must have positive length")
+    if not (0.0 < rtol < 1.0) or atol < 0.0 or order < 2:
+        raise ValueError("invalid quadrature tolerances/order")
+    if max_panels < 2:
+        raise ValueError("max_panels must be at least 2")
+
+    axis = dp / lp
+    velocity_parallel = float(dq @ axis)
+    v_perp = dq - velocity_parallel * axis
+    speed = float(np.linalg.norm(v_perp))
+    offset = p0 - q0
+    offset_parallel = float(offset @ axis)
+    offset_perp = offset - offset_parallel * axis
+    if speed <= 64.0 * np.finfo(float).eps * lq:
+        # For exactly parallel segments rho is constant, so the remaining
+        # ridge-coordinate integral also has a closed form.
+        rho = float(np.sqrt(core * core + offset_perp @ offset_perp))
+
+        def primitive(x):
+            return x * np.arcsinh(x / rho) - np.hypot(x, rho)
+
+        lo0, hi0 = offset_parallel, offset_parallel + lp
+        lo1, hi1 = lo0 - velocity_parallel, hi0 - velocity_parallel
+        geometric = (
+            primitive(lo1) - primitive(hi1)
+            - primitive(lo0) + primitive(hi0)
+        ) / (lp * velocity_parallel)
+        return float((dp @ dq) * geometric)
+    if speed > 64.0 * np.finfo(float).eps * lq:
+        t_star = float(np.clip((offset_perp @ v_perp) / (speed * speed), 0.0, 1.0))
+        rho_star = float(np.sqrt(core * core +
+                                 np.linalg.norm(offset_perp - t_star * v_perp)**2))
+        width = rho_star / speed
+    else:
+        t_star, width = 0.5, 1.0
+
+    # Resolve the narrow transverse profile around its closest point before
+    # applying a composite Gauss rule. Clipping and set() remove duplicate cuts.
+    cuts = {0.0, 1.0, t_star}
+    for multiplier in (1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0):
+        cuts.add(float(np.clip(t_star - multiplier * width, 0.0, 1.0)))
+        cuts.add(float(np.clip(t_star + multiplier * width, 0.0, 1.0)))
+    cuts = sorted(cuts)
+    nodes, weights = np.polynomial.legendre.leggauss(int(order))
+
+    def integrate(panels):
+        value = 0.0
+        for lo, hi in zip(cuts[:-1], cuts[1:]):
+            if hi <= lo:
+                continue
+            edges = np.linspace(lo, hi, int(panels) + 1)
+            mids = 0.5 * (edges[:-1] + edges[1:])
+            halves = 0.5 * np.diff(edges)
+            t = (mids[:, None] + halves[:, None] * nodes[None, :]).ravel()
+            w = (halves[:, None] * weights[None, :]).ravel()
+            value += float(np.dot(w, _ridge_longitudinal_integral(
+                p0, p1, q0, q1, core, t)))
+        return float((dp @ dq) * value)
+
+    previous = None
+    panels = 1
+    while panels <= int(max_panels):
+        value = integrate(panels)
+        if previous is not None and abs(value - previous) <= atol + rtol * abs(value):
+            return value
+        previous, panels = value, panels * 2
+    raise RuntimeError(
+        "ridge-coordinate segment quadrature did not converge by "
+        f"{max_panels} panels (closest t={t_star:.8g}, width={width:.8g})"
+    )
