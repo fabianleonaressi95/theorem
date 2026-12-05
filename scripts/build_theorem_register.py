@@ -15,6 +15,8 @@ import re
 import sys
 from pathlib import Path
 
+from audit_explicit_dependencies import audit_repository
+
 ROOT = Path(__file__).resolve().parents[1]
 THEOREMS = ROOT / "theorems"
 OUT_CSV = ROOT / "docs" / "THEOREM_MASTER_REGISTER.csv"
@@ -129,9 +131,18 @@ def classify(text: str, fname: str) -> tuple[str, str]:
     return "OPEN", "no status evidence found — conservative default"
 
 
-def extract_deps(text: str, self_id: str) -> list[str]:
-    deps = sorted(set(DEP_RE.findall(text)) - {self_id})
-    return deps
+def explicit_dependency_index() -> dict[str, list[str]]:
+    """Return declared dependency paths, never incidental prose mentions."""
+    audit = audit_repository()
+    index: dict[str, set[str]] = {}
+    for item in audit["records"]:
+        source = str(item["source_path"])
+        if item["status"] == "resolved":
+            dependency = str(item["target_path"])
+        else:
+            dependency = f"{item['status']}:{item['token']}"
+        index.setdefault(source, set()).add(dependency)
+    return {source: sorted(values) for source, values in index.items()}
 
 
 def extract_refs(text: str) -> tuple[list[str], list[str]]:
@@ -169,14 +180,15 @@ def area_of(fid: str, title: str) -> str:
 def main() -> int:
     rows = []
     uncertain = []
+    dependency_index = explicit_dependency_index()
     for path in sorted(THEOREMS.rglob("*.md")):
         text = path.read_text(encoding="utf-8", errors="replace")
         fid = card_id(path)
         title = title_of(text, path)
         status, why = classify(text, path.name)
-        deps = extract_deps(text, fid)
-        scripts, tests = extract_refs(text)
         rel = path.relative_to(ROOT).as_posix()
+        deps = dependency_index.get(rel, [])
+        scripts, tests = extract_refs(text)
         rows.append({
             "id": fid, "record_key": path.stem, "title": title, "area": area_of(fid, title),
             "statement": "", "hypotheses": "", "status": status,
