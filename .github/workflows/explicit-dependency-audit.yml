@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - audit/explicit-dependency-metadata-2026-12-05
+      - fix/register-explicit-dependency-paths-2026-12-05
     paths:
       - "scripts/audit_explicit_dependencies.py"
       - "tests/test_explicit_dependency_audit.py"
