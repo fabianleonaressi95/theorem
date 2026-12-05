@@ -1,4 +1,42 @@
 %=====================================================================
+\part{Spectral and spinorial geometry}
+%=====================================================================
+
+\chapter{The group \(2I\): representations, McKay and multiplicities}
+\label{ch:2i}
+
+The binary icosahedral group \(2I\subset SU(2)\), of order 120, has
+nine conjugacy classes and nine irreducible representations. Records
+T026--T045 develop its spectral theory.
+
+\begin{theorem}[McKay--\(E_8\) multiplicities]\label{thm:mckay}
+The McKay multiplicities associated with the group \(2I\) admit an
+exact recurrence towards the \(E_8\) series; T026 certifies the
+recurrence for all nine multiplicities
+\texttt{[EXACT\_CERTIFICATE]}.
+\end{theorem}
+
+\begin{theorem}[McKay--ADE--Calabi--Yau correspondence]
+\label{thm:mckayade}
+The McKay correspondence links the finite subgroups of \(SU(2)\) to
+the simply-laced Lie algebras; for \(2I\) the associated algebra is
+\(E_8\). On the geometric side, orbifolds and crepant resolutions of
+Calabi--Yau manifolds connect the singularities to Dynkin diagrams
+\texttt{[P]} (T152).
+\end{theorem}
+
+\begin{proof}[Status]
+The exact certificates cover characters, Molien projectors and
+isotypic multiplicities (T026, T027, T032, T033, T036, T045). The
+McKay--McKay geometric correspondence is a standard theorem
+\EST{}; its use in the programme requires specifying the orbifold,
+resolution and operator on which it acts.
+\end{proof}
+
+\begin{theorem}[Spectrum of the Poincar\'e sphere \(S^3/2I\)]
+\label{thm:poincarespec}
+The scalar multiplicity of \(S^3/2I\) is given by an explicit Molien
+formula, certified exactly (dedicated spectral record
 \part{Geometria spettrale e spinoriale}
 %=====================================================================
 
@@ -39,6 +77,76 @@ esplicita, certificata esattamente (record spettrale dedicato
 \texttt{EXACT\_CERTIFICATE}).
 \end{theorem}
 
+\begin{theorem}[Central \(2I\)--Q6 intertwiner]\label{thm:T123}
+An explicit \(2I\)-equivariant twist of the Q6 exterior module with
+controlled central character exists; the central-character
+obstruction is certified exactly (T123,
+\texttt{EXACT\_CERTIFICATE}).
+\end{theorem}
+
+\footnote{The McKay correspondence between finite subgroups of
+\(SU(2)\) and simply-laced Lie algebras is classical; see J.~McKay,
+``Graphs, singularities and finite groups,'' \emph{Proc. Symp. Pure
+Math.} \textbf{37} (1980), 183--186, and P.~Slodowy,
+\emph{Simple Singularities and Simple Algebraic Groups}, LNM 815,
+Springer, 1980.}
+
+\chapter{The Rumin complex and analytic torsion}
+\label{ch:rumin}
+
+The T021--T046 series builds the chain for Rumin analysis on the
+icosahedral quotient \(S^3/2I\). The correct progression is:
+\begin{enumerate}
+\item define the differential complex and conventions;
+\item prove equivariance with respect to \(2I\);
+\item decompose into irreducible representations;
+\item determine kernels and harmonic blocks;
+\item construct the zeta and analytic continuation;
+\item compute the finite part and determinant;
+\item verify the full torsion and twists.
+\end{enumerate}
+
+\begin{theorem}[Spectral reduction]\label{thm:T010}
+The Rumin Laplacian on Poincar\'e homology space admits an explicit
+spectral reduction to finite-dimensional operators for every degree
+sector \texttt{[P]} (T010).
+\end{theorem}
+
+\begin{theorem}[Middle-degree blocks and polar factorization]
+The middle-degree blocks of the Rumin complex on standard \(S^3\) are
+certified exactly (T025, \texttt{EXACT\_CERTIFICATE}); the polar
+factorization and target gauge ambiguity are certified (T030,
+\texttt{EXACT\_CERTIFICATE}).
+\end{theorem}
+
+\begin{theorem}[Barnes identities and determinants]
+The exceptional boundary spectrum of the \(2I\) case admits a
+double-Barnes-zeta representation (T040); the Barnes derivative at
+zero and the weighted exceptional contribution are verified (T041);
+the eight twisted \(2I\) torsions are evaluated algebraically in
+exact form (T044); the Hadamard finite part and its scaling law are
+treated (T046).
+\end{theorem}
+
+\begin{remark}
+A multiplicity identity is not a torsion computation; a finite block
+is not the complete spectrum; a zeta determinant depends on the
+analytic prescription and conventions. The individual degree zetas
+have poles at zero (T045, \texttt{OPEN}) and the global phases/matrices
+remain to be closed.
+\end{remark}
+
+\footnote{Analytic torsion on spherical space forms and the Barnes
+zeta function are treated in, e.g., L.~Jeffrey, ``Chern--Simons
+Witten invariants of lens spaces and torus bundles,'' and the
+standard references on Selberg-type trace formulae; the programme's
+T021--T046 chain follows the conventions declared in the records.}
+
+\chapter{QLG intertwiner and spinorial lift}
+\label{ch:qlg}
+
+\begin{theorem}[Intertwiner space]\label{thm:intertwiner}
+For the declared \(SU(2)\) representation,
 \begin{theorem}[Intertwiner centrale \(2I\)--Q6]\label{thm:T123}
 Esiste un twist \(2I\)-equivariante esplicito del modulo esterno Q6 con
 carattere centrale controllato; l'ostruzione al carattere centrale
@@ -100,6 +208,17 @@ Per la rappresentazione \(SU(2)\) dichiarata,
 \operatorname{Hom}_{SU(2)}\!\left(\mathbb C^2,\,
 \mathbb C^2\oplus\mathbb C^2\right)\cong\mathbb C^2,
 \]
+with isometry when \(|\alpha|^2+|\beta|^2=1\) (T049C, classification
+and non-uniqueness, \COND{}).
+\end{theorem}
+
+\begin{proof}[Status]
+The Clebsch--Gordan decomposition
+\(\tfrac12\otimes\tfrac12=0\oplus1\) and Schur's lemma give the
+dimension; the non-uniqueness of the selection is part of the
+result. The passage to the Lorentzian boost requires an explicit
+extension: T049D selects the Weyl/Lorentz extension and corrects the
+boost-generator convention, with commutation relations
 con isometria quando \(|\alpha|^2+|\beta|^2=1\) (T049C, classificazione
 e non-unicit\`a, \COND{}).
 \end{theorem}
@@ -116,6 +235,33 @@ generatore di boost, con relazioni di commutazione
 [J_i,K_j]=i\epsilon_{ijk}K_j,\quad
 [K_i,K_j]=-i\epsilon_{ijk}J_j,
 \]
+verified at machine precision for the specified matrices; the boosts
+are not Hermitian in the finite basis and must not be described as
+unitary.
+\end{proof}
+
+\begin{theorem}[Curved Clifford relation from coframe]\label{thm:T115}
+A curved Clifford relation is obtained from an invertible RGS
+spatial coframe (T115, \PROV{}).
+\end{theorem}
+
+\begin{theorem}[Gauge-covariant Dirac--K\"ahler on Q6]\label{thm:T114}
+A gauge-covariant cubical Dirac--K\"ahler differential on Q6 exists
+(T114, \PROV{}).
+\end{theorem}
+
+\begin{theorem}[Spectrum of the exterior Clifford module]
+The icosahedral action \(A_5\) on Q6 and on its exterior Clifford
+module gives an explicit representation structure (T121); the
+quaternionic construction resolves the three-branch incidence (T164).
+\end{theorem}
+
+\begin{remark}[Physical boundary]
+For a physical bridge one needs a spinorial field on the complex,
+gauge-covariant transport, fermionic action, continuum limit and
+coupling to the geometric connection. The axial correlator does not
+become an observable until Noether normalization, contact and
+renormalization are fixed.
 verificate a precisione macchina per le matrici specificate; i boost
 non sono hermitiani nella base finita e non vanno descritti come
 unitari.
