@@ -7,6 +7,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from audit_explicit_dependencies import (  # noqa: E402
     _expand_tokens,
+    _range_tokens,
     _linked_targets,
     _resolve_token,
     audit_repository,
@@ -30,6 +31,12 @@ def test_dependency_ranges_expand_inclusive():
     assert _expand_tokens("T068–T070; T093-T095") == [
         "T068", "T069", "T070", "T093", "T094", "T095"
     ]
+
+
+def test_range_membership_is_explicit_and_inclusive():
+    assert _range_tokens("T091–T107") == {
+        f"T{n:03d}" for n in range(91, 108)
+    }
 
 
 def test_suffixed_dependency_tokens_are_preserved():
@@ -88,6 +95,16 @@ def test_repository_audit_uses_only_declared_dependency_metadata():
         and r["status"] == "unresolved"
         for r in records
     )
+
+    # A numeric range includes every card with a display ID inside that
+    # range. Duplicate T099 records are all members of S011's T091–T107 range.
+    s011_t099 = [
+        r for r in records
+        if r["source_path"] == "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md"
+        and r.get("token") == "T099"
+    ]
+    assert len(s011_t099) == 3
+    assert all(r["status"] == "resolved" and r.get("range_expansion") for r in s011_t099)
 
     # A card with incidental body mentions but no dependency header must not
     # contribute dependency edges.
