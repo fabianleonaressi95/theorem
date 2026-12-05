@@ -251,10 +251,27 @@ def ridge_regularized_segment_pair_integral(
         raise ValueError("max_panels must be at least 2")
 
     axis = dp / lp
-    v_perp = dq - float(dq @ axis) * axis
+    velocity_parallel = float(dq @ axis)
+    v_perp = dq - velocity_parallel * axis
     speed = float(np.linalg.norm(v_perp))
     offset = p0 - q0
-    offset_perp = offset - float(offset @ axis) * axis
+    offset_parallel = float(offset @ axis)
+    offset_perp = offset - offset_parallel * axis
+    if speed <= 64.0 * np.finfo(float).eps * lq:
+        # For exactly parallel segments rho is constant, so the remaining
+        # ridge-coordinate integral also has a closed form.
+        rho = float(np.sqrt(core * core + offset_perp @ offset_perp))
+
+        def primitive(x):
+            return x * np.arcsinh(x / rho) - np.hypot(x, rho)
+
+        lo0, hi0 = offset_parallel, offset_parallel + lp
+        lo1, hi1 = lo0 - velocity_parallel, hi0 - velocity_parallel
+        geometric = (
+            primitive(lo1) - primitive(hi1)
+            - primitive(lo0) + primitive(hi0)
+        ) / (lp * velocity_parallel)
+        return float((dp @ dq) * geometric)
     if speed > 64.0 * np.finfo(float).eps * lq:
         t_star = float(np.clip((offset_perp @ v_perp) / (speed * speed), 0.0, 1.0))
         rho_star = float(np.sqrt(core * core +
