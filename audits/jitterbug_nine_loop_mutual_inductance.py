@@ -102,7 +102,11 @@ def _regularized_pair(loop_i, loop_j, core_radius_m, *,
         pairs = {(i, i) for i in range(nseg)}
         adjacent = {tuple(sorted((i, (i + 1) % nseg)))
                     for i in range(nseg)}
-        pairs.update((i, (i + 1) % nseg) for i in range(nseg))
+        # Store each unordered adjacent pair once. The previous directed
+        # wrap-around insertion also stored (n-1, 0) beside (0, n-1),
+        # causing the closing edge pair to receive the factor-of-two
+        # reciprocity correction twice.
+        pairs.update(adjacent)
         for i in range(nseg):
             for j in range(i + 1, nseg):
                 if (i, j) in adjacent:
@@ -115,10 +119,20 @@ def _regularized_pair(loop_i, loop_j, core_radius_m, *,
                     pairs.add((i, j))
         for i, j in sorted(pairs):
             old = dot[i, j] / distance[i, j]
-            new = regularized_segment_pair_integral(
-                ri[i], ri[i] + dli[i], rj[j], rj[j] + dlj[j],
-                core_radius_m, rtol=1e-5, atol=1e-14,
-                order=12, initial_panels=1, max_panels=16)
+            if i == j:
+                # The coincident segment has a closed-form integral.
+                new = regularized_segment_pair_integral(
+                    ri[i], ri[i] + dli[i], rj[j], rj[j] + dlj[j],
+                    core_radius_m, rtol=1e-8, atol=1e-14,
+                    order=12, initial_panels=1, max_panels=16)
+            else:
+                # Adjacent self segments meet at a polygon vertex: their
+                # near field is an endpoint layer. Integrating one parameter
+                # analytically removes the 2-D endpoint peak and avoids the
+                # non-convergence of tensor-product composite Gauss.
+                new = analytic_reduced_segment_pair_integral(
+                    ri[i], ri[i] + dli[i], rj[j], rj[j] + dlj[j],
+                    core_radius_m, rtol=1e-7, atol=1e-14)
             total += new - old
             if i != j:
                 total += new - old
