@@ -27,6 +27,9 @@ from audits.jitterbug_actual_field_dn import circular_source_segments
 from audits.jitterbug_near_diagonal_quadrature import (
     regularized_segment_pair_integral, segment_segment_distance,
 )
+from audits.jitterbug_duffy_near_pair_quadrature import (
+    NearParallelPairError, duffy_regularized_segment_pair_integral,
+)
 
 MU0 = 4.0e-7 * np.pi
 
