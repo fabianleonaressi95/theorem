@@ -1,28 +1,40 @@
 import unittest
 
-from scripts.audit_vesica_jitterbug_mobility_obstruction import audit, audit_sample
+from scripts.audit_vesica_jitterbug_mobility_obstruction import (
+    audit,
+    audit_mt_sample,
+    audit_sample,
+)
 
 
 class HeurekaMobilityObstructionTests(unittest.TestCase):
-    def test_quotient_has_exactly_one_internal_null_direction_at_all_samples(self):
+    def test_quotient_has_exactly_one_internal_null_direction_on_both_branches(self):
         result = audit()
         self.assertEqual(result["status"], "PASS")
-        for sample in result["samples"]:
-            self.assertEqual(sample["full_nullity"], 7)
-            self.assertEqual(sample["global_SE3_rank"], 6)
-            self.assertEqual(sample["internal_nullity_after_SE3_quotient"], 1)
-            self.assertTrue(sample["one_internal_dof"])
+        for branch in ("M_O_samples", "M_T_samples"):
+            self.assertEqual(len(result[branch]), 5)
+            for sample in result[branch]:
+                self.assertEqual(sample["full_nullity"], 7)
+                self.assertEqual(sample["global_SE3_rank"], 6)
+                self.assertEqual(sample["internal_nullity_after_SE3_quotient"], 1)
+                self.assertTrue(sample["one_internal_dof"])
 
-    def test_branch_tangent_spans_the_quotient_kernel(self):
+    def test_MO_branch_tangent_spans_the_quotient_kernel(self):
         for t in (0.25, 0.5, 0.75):
             sample = audit_sample(t)
             self.assertGreater(sample["branch_tangent_alignment_with_unique_internal_kernel"], 1.0 - 1e-8)
             self.assertLess(sample["branch_tangent_constraint_residual"], 2e-7)
 
-    def test_second_independent_direction_is_not_admissible(self):
-        sample = audit_sample(0.5)
-        self.assertGreater(sample["nearest_nonzero_quotient_singular_value"], 1e-3)
-        self.assertGreater(sample["second_independent_direction_constraint_residual"], 1e-3)
+    def test_MT_branch_tangent_spans_the_quotient_kernel(self):
+        for lam in (0.1, 1.0 / 3.0, 0.49):
+            sample = audit_mt_sample(lam)
+            self.assertGreater(sample["branch_tangent_alignment_with_unique_internal_kernel"], 1.0 - 1e-8)
+            self.assertLess(sample["branch_tangent_constraint_residual"], 2e-7)
+
+    def test_second_independent_direction_is_not_admissible_on_either_branch(self):
+        for sample in (audit_sample(0.5), audit_mt_sample(1.0 / 3.0)):
+            self.assertGreater(sample["nearest_nonzero_quotient_singular_value"], 1e-3)
+            self.assertGreater(sample["second_independent_direction_constraint_residual"], 1e-3)
 
 
 if __name__ == "__main__":
