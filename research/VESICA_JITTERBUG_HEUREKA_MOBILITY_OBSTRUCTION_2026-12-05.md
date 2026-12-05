@@ -49,7 +49,17 @@ For the tetrahedral branch the quotient result is:
 | 0.400000 | 113 | 7 | 1 | 0.0707202723 | 1.000000000000000 |
 | 0.490000 | 113 | 7 | 1 | 0.0074192918 | 1.000000000000000 |
 
-Thus both separately audited branches have one internal infinitesimal DOF, not two. On \(M_T\), the gap narrows toward the excluded \(\\lambda=1/2\) endpoint, which the geometric reconstruction identifies as a singular double-covered-panel limit; the current samples do not establish the rank at that endpoint. The CI run **47549354579** passed the expanded M_O/M_T quotient audit and all regression tests.
+We also probed the approach to the excluded M_T endpoint from below:
+
+| \(\lambda\) | quotient internal nullity | nearest nonzero quotient singular value |
+|---:|---:|---:|
+| 0.49900 | 1 | \(7.4230370\times10^{-4}\) |
+| 0.49990 | 1 | \(7.4230745\times10^{-5}\) |
+| 0.49999 | 1 | \(7.4230749\times10^{-6}\) |
+
+The gap decreases by approximately a factor of ten whenever \(0.5-\lambda\) decreases by a factor of ten. This is strong numerical evidence for a singular loss of rank in the limit, but \(\lambda=1/2\) is excluded from the reconstruction and **the endpoint Jacobian rank has not been evaluated**. We therefore do not claim that a second tangent exists at the endpoint.
+
+Thus both separately audited branches have one internal infinitesimal DOF, not two. On \(M_T\), the gap narrows toward the excluded \(\\lambda=1/2\) endpoint, which the geometric reconstruction identifies as a singular double-covered-panel limit; the current samples do not establish the rank at that endpoint. The expanded M_O/M_T quotient audit, including the three near-endpoint M_T probes, and all regression tests passed in CI run **47549655066**.
 
 The script reports singular values, tangent alignment and constraint residuals in machine-readable form.
 
