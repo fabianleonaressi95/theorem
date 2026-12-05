@@ -82,6 +82,85 @@ Laplace--Beltrami--Yang--Mills passage.
 \end{description}
 
 \subsection{Original derived identities of the programme \PROV{}}
+\part{Sintesi: leggi, bibliografia e problemi aperti}
+%=====================================================================
+
+\chapter{Le leggi del programma}
+\label{ch:laws}
+
+Il catalogo delle leggi (\texttt{foundations/ESTABLISHED\_AND\_RGS\_
+LAW\_CATALOGUE.md}) distingue le leggi consolidate che \emph{vincolano}
+il modello dalle identit\`a originali effettivamente derivate. Riportiamo
+le dieci leggi di riferimento con il loro uso nel programma.
+
+\subsection{Leggi consolidate \EST{}}
+
+\begin{description}[style=nextline]
+\item[M1 --- Relazioni di Clifford.]
+\(\{\Gamma_\mu,\Gamma_\nu\}=2\delta_{\mu\nu}I\). Determinano la struttura
+algebrica locale di un simbolo di Dirac; non definiscono da sole una
+derivata, una struttura spin o un limite continuo su grafo finito. Uso:
+T015 fornisce una rappresentazione esplicita a sei generatori su
+\(\mathbb C^8\); la scelta dell'operatore differenza su grafo \`e una
+decisione di modello indipendente.
+
+\item[M2 --- Covarianza di gauge di Lie.]
+\(U_{vw}\mapsto g_vU_{vw}g_w^{-1}\), \(\psi(v)\mapsto g_v\psi(v)\).
+Fondamento algebrico della lattice gauge theory. Uso: T013 prova
+l'invarianza del singoletto epsilon; T014 prova la covarianza
+dell'operatore specificato; nessuno fornisce un'azione Yang--Mills o
+un path-integral QCD.
+
+\item[M3 --- Curvatura e azione Yang--Mills.]
+\(F=dA+A\wedge A\), \(S_{YM}=\frac{1}{2g^2}\int\mathrm{tr}(F\wedge *F)\),
+identit\`a di Bianchi \(D_AF=0\). Uso: 240 plaquette Q6 sono dati
+combinatori; servono link \(SU(3)\), olonomie orientate, azione/misura
+e variazione di gauge prima di ogni claim di teoria di gauge.
+
+\item[M4 --- Teorema di Noether e vincoli di gauge.]
+Simmetrie continue \(\Rightarrow\) correnti conservate; simmetria di
+gauge locale \(\Rightarrow\) vincoli (legge di Gauss in forma
+hamiltoniana). Uso: distinguere simmetria di sapore globale da
+ridondanza di gauge di colore locale.
+
+\item[M5 --- Teoria delle rappresentazioni di \(SU(3)\) e simmetria di
+permutazione.] \eqref{eq:su3flavor}. Uso: T012 registra la
+dezcomposizione; T013 fornisce template di interpolatori singoletto;
+serve la costruzione esplicita dei proiettori spin--sapore.
+
+\item[M6 --- Teoria di Hodge e coomologia discreta.]
+\(\partial_k\partial_{k+1}=0\); \(\Delta_k=\partial_{k+1}\partial_{k+1}^*
++\partial_k^*\partial_k\); il kernel rappresenta la coomologia finita.
+Uso: i numeri di Betti e gli spettri Hodge dichiarati vanno ricalcolati
+dalle matrici di bordo della stessa istanza.
+
+\item[M7 --- Teoria spettrale dei grafi.]
+Per Q6: autovalori di adiacenza \(6-2m\), di Laplaciano \(2m\), con
+molteplicit\`a \(\binom6m\). Uso: controlli esatti sul grafo a 64
+vertici/192 archi; non identificano il Laplaciano di grafo con un
+operatore di Dirac o Yang--Mills fisico senza costruzione aggiuntiva.
+
+\item[M8 --- No-go di Nielsen--Ninomiya.]
+Sotto le ipotesi del teorema, un operatore di Dirac chirale su reticolo
+non pu\`o essere uno specchio isolato: doubling o rilassamento di
+un'ipotesi. Uso: T015 non \`e un'evasione; ogni claim chirale deve
+dichiarare quale ipotesi \`e modificata.
+
+\item[M9 --- Formula di Cartan e teorema di Liouville.]
+\(\mathcal L_X\alpha=d(i_X\alpha)+i_X(d\alpha)\); il flusso
+hamiltoniano preserva la forma simplettica e il volume di Liouville
+\(\omega^n/n!\). Uso: T011 vale sotto le ipotesi para-K\"ahler
+dichiarate; se il settore PSU le soddisfa \`e aperto.
+
+\item[M10 --- Equivalenza di formulazioni richiede una mappa.]
+Un modello discreto e una teoria di campo continua non sono equivalenti
+per sola condivisione di simmetria o spettro: servono spazi/operatori/
+azioni specificati e un teorema di convergenza (risolvente, Mosco o
+correlazioni). \`E la regola che governa il passaggio PRISM
+\(\to\) Laplace--Beltrami--Yang--Mills.
+\end{description}
+
+\subsection{Identit\`a originali derivate nel programma \PROV{}}
 
 \begin{center}
 \begin{tabular}{p{0.06\linewidth}p{0.60\linewidth}p{0.24\linewidth}}
@@ -114,6 +193,34 @@ T014 & Link-coupled graph operator transforms covariantly
 T015 & Explicit \(\mathrm{Cl}(6)\) representation and forward-operator
   spectrum on Q6 & exact finite spectrum; not a continuum Dirac
   spectrum \\
+ID & Risultato & Cosa stabilisce / non stabilisce \\
+\midrule
+T002 & Formula di densit\`a Bergman tipo IV in D5, \(\det g=10^5/N^5\)
+  & identit\`a geometrico-complessa esatta; nessuna identit\`a con la
+  marginale Wilson \\
+T003 & Push-forward atomica finita \(\neq\) densit\`a a.c. non nulla
+  & no-go esatto; la convergenza debole resta possibile \\
+T004 & Somme di Riemann pesate di \(N^{-5}\) convergono alla misura di
+  Bergman troncata & convergenza di quadratura geometrica, non una
+  derivazione Wilson \\
+T005--T007 & Marginale Wilson Bessel/Fourier--Haar e media di gauge
+  & formula esatta; nessun cutoff duro a \(\beta\) finito \\
+T008 & Criterio di convergenza debole Wilson--Bergman & criterio
+  sufficiente; l'applicazione Q6 richiede stime \\
+T009 & Formula di rango del quozione effettivo & rango 5 se 129 e 124
+  certificati \\
+T011 & Flusso hamiltoniano para-K\"ahler preserva il volume di
+  Liouville & valido sotto ipotesi para-K\"ahler \\
+T012 & Decomposizione ottetto/decupietto di sapore \(SU(3)_F\)
+  & teoria delle rappresentazioni; non d\`a masse Q6 n\'e confinamento
+  \\
+T013 & Operatore interpolante barionico singoletto di colore
+  & gauge-invarianza, non dinamica barionica \\
+T014 & Operatore di grafo accoppiato ai link trasforma covariantemente
+  & covarianza di gauge, non azione fermionica completa \\
+T015 & Rappresentazione \(\mathrm{Cl}(6)\) esplicita e spettro
+  dell'operatore in avanti su Q6 & spettro finito esatto; non uno
+  spettro di Dirac continuo \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -235,6 +342,120 @@ venue, DOI/URL, intended use and verification status (VERIFIED /
 IDENTIFIED / TO DISAMBIGUATE / CONTEXT).
 
 \subsection{Consolidated primary sources \EST{}}
+\begin{remark}[Catena di dipendenza da provare]
+Il percorso architetturale impone sei strati separati: (1) substrato
+combinatorio (Q6, PRISM, celle, orientazioni, mappe di incidenza,
+gruppi di automorfismo); (2) struttura geometrica (metrica, coframe,
+connessione, torsione, curvatura); (3) struttura di gauge (link
+\(SU(3)\), olonomie di plaquette, azione, trasformazioni, vincoli di
+Gauss); (4) fermioni (operatore di Dirac con spin module dichiarato,
+propriet\`a di aggiunto, operatore di chiralit\`a, azione); (5) materia
+(singoletti di colore, proiezioni di sapore--spin); (6) dinamica
+(transfer matrix/path integral, correlatori gauge-invarianti);
+(7) limiti fisici (convergenza, universalit\`a, osservabili). Ogni
+freccia \`e un teorema o un test numerico controllato separato: nessuno
+strato successivo si deduce dal precedente per sola terminologia.
+\end{remark}
+
+\chapter{Il percorso unificante}
+\label{ch:unifying}
+
+La spina dorsale unitaria del programma, come fissata dalla
+monografia a 27 capitoli e dalle sintesi successive, \`e la catena
+\begin{equation}\label{eq:spine}
+\text{complesso cellulare}
+\longrightarrow\text{cochain e Hodge}
+\longrightarrow\text{connessioni/olonomie}
+\longrightarrow\text{difetti cinematici}
+\longrightarrow\text{energia elastica}
+\longrightarrow\text{misura/dinamica}
+\longrightarrow\text{risposta e rinormalizzazione}
+\longrightarrow\text{limite continuo}.
+\end{equation}
+Ogni freccia indica un'interfaccia matematica da costruire o un
+risultato disponibile nel proprio perimetro; non afferma che tutti i
+modelli fisici siano gi\`a derivati da un'unica azione.
+
+\subsection{I ponti da dimostrare}
+
+\begin{description}[style=nextline]
+\item[Ponte A --- Q6 \(\to\) D5/Wilson.] Il quoziente intero e il peso
+di fibra sono costruiti e certificati (T003--T009). Manca la misura
+canonica completa, il bound di coda utile e il collegamento col settore
+spaziale.
+\item[Ponte B --- Q6 \(\to\) Dirac/QLG.] Gli operatori finiti e gli
+intertwiner sono disponibili (T014--T020, T049C/D, T114--T115). Mancano
+convergenza gauge-covariante completa del settore interagente, controllo
+dei modi e identificazione 3+1D.
+\item[Ponte C --- PRISM \(\to\) geometria curva.] Il benchmark piatto
+\`e implementato (T048). Mancano Mosco curvo, compattezza e convergenza
+delle forme di Hodge.
+\item[Ponte D --- 188D \(\to\) Anti-Twin geometrico.] Dati e
+identit\`a di equivarianza recuperati; mancano audit fresco dei
+binari, compatibilit\`a delle basi e dimostrazione indipendente
+dell'intertwiner nel kernel richiesto.
+\item[Ponte E --- coframe/torsione \(\to\) gravit\`a.] Esistono
+identit\`a e modelli scalar--torsion (T047, T052); manca un'azione
+completa e una derivazione coerente delle equazioni per tetrad,
+connessione e materia.
+\item[Ponte F --- QAT \(\to\) elettromagnetismo.] Manca una derivazione
+da Maxwell e una previsione falsificabile distinta.
+\item[Ponte G --- Q6 \(\to\) isteresi industriale.] Esiste un benchmark
+di sincronizzazione e un framework di modelli costitutivi; manca la
+validazione su dati sperimentali indipendenti.
+\item[Ponte H --- Whitney FEEC \(\to\) limite fisico.] Il difetto di
+commutazione \`e analizzato esattamente (kernel exception, prolungamento
+scheletro, proiezione coesatta). Manca un prolungamento locale non
+degenere \(\delta_{0,f}P_1''=J\delta_{0,c}\), \(J\neq0\), e la
+convergenza del limite.
+\item[Ponte I --- Complessi Q6 \(\to\) complessi di campo.]
+L'orbit-edge M3 (\(\beta_1=3\)) e il cubico (\(\beta_1=0\)) vanno
+connessi da una mappa di catene esplicita prima di ogni confronto.
+\item[Ponte L --- KTHNY/SYM \(\to\) Q6/PRISM.] La mappa reticolo di
+carica/momento--avvolgimento va derivata preservando forma bilineare,
+OPE e partizioni; \(K_R\), \(\tau_{T^2}\) e \(\tau_{\rm YM}\) non si
+identificano senza derivazione.
+\end{description}
+
+\subsection{Ordine di lavoro prioritario}
+
+\begin{enumerate}
+\item congelare le definizioni canoniche: Q6, complesso cellulare,
+  PSU, PRISM, coframe, variabili di gauge, Anti-Twin;
+\item consolidare i teoremi esistenti in un registro
+  claim\(\to\)ipotesi\(\to\)prova\(\to\)script\(\to\)test\(\to\)CI;
+\item rendere esplicito il ponte RGS\(\to\)Q6\(\to\)coframe\(\to\)link
+  gauge;
+\item separare i modelli fisici (QAT/luce, teleparallel/EC, spin
+  glass/isteresi);
+\item chiudere prima il limite piatto poi quello curvo (FEEC/Mosco e
+  risolvente);
+\item validare le applicazioni industriali su dati indipendenti;
+\item solo dopo formulare un'azione unificata e verificarne
+  consistenza, simmetrie, variazioni e limite continuo.
+\end{enumerate}
+
+\begin{remark}[Integrit\`a del programma]
+Il lavoro non viene diviso in teorie parallele: la catena condivisa
+\`e complessi cellulari e cochain (T055--T067, T099, T103--T104);
+fasi, cariche individuali e moir\'e (T100--T101, T105); olonomie e
+difetti cinematici (T091--T097); elasticit\`a incompatibile/Airy/KKT e
+benchmark Morandotti; dinamica d'equilibrio, FDT e Green--Kubo
+(T100, T105--T107); rinormalizzazione e melting 2D secondo KTHNY
+(T106 e letteratura primaria). I record T001--T170+ sono una rete di
+dipendenze, non una lista di teoremi dello stesso rango: ogni record
+conserva la propria classificazione epistemica.
+\end{remark}
+
+\chapter{Bibliografia}
+\label{ch:biblio}
+
+La bibliografia del programma \`e organizzata in undici settori in
+\texttt{bibliography/}; ogni voce riporta titolo, autori, anno, sede,
+DOI/URL, uso previsto e stato di verifica (VERIFICATA / IDENTIFICATA /
+DA DISAMBIGUARE / CONTESTO).
+
+\subsection{Fonti primarie consolidate \EST{}}
 
 \begin{thebibliography}{99}
 \bibitem{yangmills}
@@ -328,6 +549,7 @@ DOI: \href{https://doi.org/10.1007/JHEP08(2025)127}{10.1007/JHEP08(2025)127}.
 \end{thebibliography}
 
 \subsection{Internal bibliographic sectors}
+\subsection{Settori bibliografici interni}
 
 \begin{itemize}
 \item \textbf{Spin glasses} (\texttt{spin-glasses/}): Edwards--Anderson
@@ -457,3 +679,118 @@ replace the original mathematical records and does not automatically
 certify the numerical results reported in unreproduced archives. Its
 purpose is to make possible a cumulative, verifiable and
 scientifically honest continuation of the programme.
+  (2003), Talagrand (2006), Panchenko (2013) --- audit delle formule
+  con test esatti di normalizzazione.
+\item \textbf{Wyler--Hua} (\texttt{wyler-hua/}): Wyler (1969, 1971),
+  Robertson (1971), Gilmore (1972), Adler (1972), L.~K.~Hua (1958/1963)
+  --- domini di Cartan, operatori di Hua, kernel di Poisson--Szeg\H{o}
+  /Bergman; formula di Wyler trascritta, fondamento fisico non
+  stabilito.
+\item \textbf{Gauge, Wilson, Yang--Mills, QCD}
+  (\texttt{gauge-wilson-qft/}): include il PDF arXiv 0205083.
+\item \textbf{Spinori, quaternioni, geometria speciale, monopoli}
+  (\texttt{spin-geometry-quaternionic/}): audit Kitaoka--Rumin
+  (Kitaoka 2019/2020/2022; Rumin--Seshadri 2012; Cheeger--M\"uller);
+  sfera di Poincar\'e, spazi di forma sferica (Ikeda 1995;
+  Lehoucq--Uzan--Weeks 2003; Aurich--Lustig--Steiner 2005;
+  Aurich--Lustig 2012; Allcock 2018; Martin--Merino--Poddar--Roby 2026).
+\item \textbf{Luce topologica e fondamenti quantistici}
+  (\texttt{quantum-light-foundations/}).
+\item \textbf{Gravit\`a e teleparallelismo} (\texttt{gravity-teleparallel/}).
+\item \textbf{Olografia ed emergenza dello spazio-tempo}
+  (\texttt{holography-emergent-spacetime/}): Ryu--Takayanagi (2006),
+  Faulkner--Lewkowycz--Maldacena (2013) da estrarre.
+\item \textbf{Geometria discreta, ipercubi e combinatoria}
+  (\texttt{discrete-geometry-combinatorics/}): Brouwer--Haemers (2012),
+  Biggs (1993), Di Pietro--Rip\`a (2024/2026).
+\item \textbf{Informazione e IIT} (\texttt{information-theory/}).
+\item \textbf{Funzioni speciali, Beta--zeta--Bernoulli--Veneziano}
+  (\texttt{special-functions-beta-zeta-bernoulli-veneziano/}): DLMF,
+  arXiv 2203.12769, Minka, MIT 18.785.
+\item \textbf{Fonti critiche e non standard}
+  (\texttt{critical-and-nonstandard/}): Kathara/Kristall, Legge del
+  Ritmo, fonti storiche del modello; conservate per provenienza, mai
+  assunte come fisica stabilita.
+\end{itemize}
+
+\subsection{Fonti Morandotti}
+
+I manoscritti di raccordo con la letteratura di Morandotti
+(\texttt{manuscripts/MORANDOTTI\_*}, benchmark KKT, Saint-Venant
+discreto, dipolo a dislocazione) e il lavoro Purcell-swimmer di
+Micalizio--Morandotti--Shum--Zoppello (2026), riprodotto
+indipendentemente con residuo verso il valore pubblicato
+\(5/81\simeq0.0617284\), fanno parte del corredo di fonti primarie del
+settore difetti.
+
+\chapter{Problemi aperti}
+\label{ch:open}
+
+Il registro dei problemi aperti (\texttt{open-problems/}) ordina le
+questioni non risolte per dipendenze matematiche, non per volume di
+script. Le voci principali:
+
+\begin{enumerate}
+\item Audit del dominio D5 e del calcolo determinante in T002.
+\item Derivazione del settore canonico coniugato al 5-toro Wilson.
+\item Limite di raffinamento della marginale Wilson e confronto con la
+  densit\`a Bergman --- non verificabile finch\'e non sono costruite
+  una famiglia di misure su D5, la mappa flussi\(\to\)D5 e i controlli
+  quantitativi di T008.
+\item Cutoff Hua emergente, senza fitting.
+\item Limite termodinamico e scaling finito del modello spin glass Q6.
+\item Collegamento dimostrato fra modelli Z2 di spin glass e settore
+  gauge \(SU(2)\)/PSU.
+\item Compattificazione Mosco-2 e limite geometrico PRISM--Krist-All.
+\item Modi di gravitone chirale negli isolanti di Chern frazionari
+  (audit e programma CG): il trasferimento a RGS/Q6 resta \texttt{[O]}
+  finch\'e non sono derivati Hamiltoniana, banda di Chern e operatori
+  many-body.
+\item Coefficienti di M\"obius e diagnostiche browniane: i risultati
+  finiti non provano RH/GRH n\'e un limite browniano funzionale.
+\end{enumerate}
+
+Voci aggiuntive registrate:
+
+\begin{itemize}
+\item \textbf{Q6--gauge-covariant Wilson operator}: il problema della
+  realizzazione gauge-covariante dell'operatore Wilson su Q6.
+\item \textbf{Compatibilit\`a T012--T017}: la matrice di compatibilit\`
+  fra i teoremi di sapore, gli operatori di Dirac e l'audit
+  Nielsen--Ninomiya.
+\item \textbf{Wilson--Bergman convergence audit}: vedi sopra.
+\item \textbf{Case-3 real feasibility (issue \#768)}: il gate
+  canonico per la fattibilit\`a reale non degenere del sistema a 24
+  equazioni.
+\item \textbf{M3--Q6 bridge}: costruire mappe di catene o un complesso
+  genitore comune con commutazione di bordo, rango, coomologia ed
+  equivarianza.
+\item \textbf{Factor-12 bridge}: identificare l'operatore e la misura
+  esatti, o documentare che i due fattori 12 hanno origini non
+  correlate.
+\item \textbf{Azioni \(S_4\) eccezionali}: per ogni rappresentazione,
+  dominio, generatori, stabilizzatori e relazione di incidenza
+  preservata; provare l'equivarianza invece di affidarsi all'isomorfismo
+  astratto di gruppi.
+\item \texttt{[O]} Whitney locale: prolungamento non degenere con
+  \(\delta_{0,f}P_1''=J\delta_{0,c}\), \(J\neq0\).
+\item \texttt{[O]} Congettura \(H=0\iff r=2\wedge\) edge-regolare:
+  coerente con tutte le coppie testate, non dimostrata.
+\item \texttt{[O]} Kathara/Kristall--Q6: serve una mappa
+  preservante incidenza o un embedding metrico con bound di errore
+  dichiarato; finch\'e non esiste, la corrispondenza \`e aperta.
+\item \texttt{[O]} 64-TG/Jitterbug immersione dinamica (issue \#401).
+\item \texttt{[O]} Validazione QAT contro Maxwell; validazione
+  industriale dell'isteresi su dati misurati.
+\end{itemize}
+
+\chapter{Dichiarazione finale}
+
+Questa monografia \`e la sintesi di orientamento, dipendenze e
+bibliografia del programma RGS--PSU--PRISM--Q6--QLG allo stato del 5
+dicembre 2026, estesa al materiale dei repository \texttt{theorem}
+(attivo) e \texttt{theroem} (archivio). Non sostituisce i record
+matematici originali e non certifica automaticamente i risultati
+numerici riportati in archivi non riprodotti. Il suo scopo \`e rendere
+possibile una prosecuzione cumulativa, verificabile e scientificamente
+onesta del programma.

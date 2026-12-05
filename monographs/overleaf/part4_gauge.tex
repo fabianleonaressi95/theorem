@@ -11,6 +11,18 @@ Let \(G\) be a compact gauge group and \(G=(V,E)\) a graph with
 oriented edges. A gauge configuration assigns to every oriented edge
 \(e=(vw)\) a link variable \(U_{vw}\in G\); a local gauge
 transformation is given by \(g:V\to G\) and acts as
+\part{Gauge, Wilson e operatori di Dirac}
+%=====================================================================
+
+\chapter{Link, olonomie e azione Wilson}
+\label{ch:gauge}
+
+\subsection{Variabili di gauge su grafo}
+
+Sia \(G\) un gruppo di gauge compatto e \(G=(V,E)\) un grafo con archi
+orientati. Una configurazione di gauge assegna a ogni arco orientato
+\(e=(vw)\) una variabile di link \(U_{vw}\in G\); una trasformazione di
+gauge locale \`e data da \(g:V\to G\) e agisce come
 \begin{equation}\label{eq:gaugetransf}
 U_{vw}\longmapsto g_v\,U_{vw}\,g_w^{-1},\qquad
 \psi(v)\longmapsto g_v\,\psi(v).
@@ -26,6 +38,18 @@ for three fields in the fundamental representation.
 \begin{theorem}[Covariance of the colour singlet]\label{thm:singlet}
 The epsilon tensor \(\varepsilon_{abc}\) produces colour states
 invariant under \(SU(3)\): for every \(g\in SU(3)\),
+Il trasporto lungo un cammino \`e il prodotto ordinato dei link; la
+olonomia di una faccia \`e il prodotto attorno al suo bordo. Per
+\(SU(3)\), la contrazione con \(\varepsilon_{abc}\) costruisce il
+singoletto di colore
+\[
+B_{abc}\varepsilon^{abc}
+\]
+per tre campi in rappresentazione fondamentale.
+
+\begin{theorem}[Covarianza del singoletto di colore]\label{thm:singlet}
+Il tensore di epsilon \(\varepsilon_{abc}\) produce stati di colore
+invarianti sotto \(SU(3)\): per ogni \(g\in SU(3)\),
 \(\varepsilon_{abc}\,g^a_{\ a'}g^b_{\ b'}g^c_{\ c'}
 =\det(g)\,\varepsilon_{a'b'c'}=\varepsilon_{a'b'c'}\).
 \end{theorem}
@@ -84,6 +108,55 @@ electric sector. Let \(C\) be the integer cycle matrix and
 
 \begin{theorem}[Integer quotient and saturated kernel]\label{thm:d5kernel}
 The rational map
+\(\varepsilon\) \`e un tensore di densit\`a: sotto \(GL(3)\) si
+trasforma con il determinante; per \(SU(3)\), \(\det g=1\). Il
+singoletto \`e quindi invariante. \hfill\(\square\)
+\end{proof}
+
+\begin{theorem}[Covarianza dell'operatore accoppiato ai link]
+L'operatore di grafo accoppiato alle variabili di link specificato nei
+record T013/T014 si trasforma covariantemente sotto
+\eqref{eq:gaugetransf}; per link \(SU(2)\) l'olonomia di faccia e la
+traccia di Wilson sono gauge-invarianti.
+\end{theorem}
+
+\begin{proof}[Stato]
+Dimostrazione algebrica completa nel perimetro dichiarato dai record
+T013 (singoletto) e T014 (operatore); verifiche numeriche di gauge
+random riproducibili. Non fornisce un'azione Yang--Mills n\'e un
+path-integral QCD. \hfill\(\square\)
+\end{proof}
+
+\subsection{Distinzione colore/flavour}
+
+\(SU(3)_C\) di colore agisce ai vertici; \(SU(3)_F\) di sapore agisce
+sulle etichette \((u,d,s)\): non sono intercambiabili. Per tre tripletti
+fondamentali di sapore,
+\begin{equation}\label{eq:su3flavor}
+3\otimes3\otimes3=10_S\oplus 8_M\oplus 8_M\oplus 1_A,
+\end{equation}
+il ottetto/dicupietto di barioni. Le due copie dell'ottetto hanno
+simmetria di permutazione mista; il decupietto \`e completamente
+simmetrico nel sapore. La funzione d'onda barionica completa deve
+soddisfare l'antisimmetria fermionica su colore, spin, sapore e parte
+spaziale insieme.
+
+\begin{theorem}[Decomposizione del sapore]\label{thm:flavor}
+La decomposizione \eqref{eq:su3flavor} vale come identit\`a di
+rappresentazioni di \(SU(3)_F\times S_3\); il conteggio delle
+dimensioni \(27=10+8+8+1\) non costruisce da solo lo spettro fisico dei
+barioni.
+\end{theorem}
+
+\chapter{Il quoziente Q6--D5 e la marginale Wilson}
+\label{ch:d5}
+
+Il settore D5 seleziona un sottospazio razionale di cinque modi del
+settore elettrico Q6. Sia \(C\) la matrice dei cicli interi e
+\(H=D_1^{T}D_1\) l'operatore di edge-Hodge.
+
+\begin{theorem}[Quoziente intero e kernel saturo]\label{thm:d5kernel}
+La mappa razionale
 \[
 \Pi_5:\mathbb Z^{129}\longrightarrow\mathbb Q^5,\qquad
 c\longmapsto cCV
@@ -199,6 +272,106 @@ T015 defines on the base graph the forward operator
 D_+=\sum_{i=1}^{6}\Gamma_i(T_i-I),
 \]
 which on characters gives
+ha rango 5. Il kernel intero saturo
+\[
+K_{\mathbb Z}=\mathbb Z^{129}\cap\ker_{\mathbb Q}\Pi_5
+\]
+ha rango 124; la decomposizione di Smith certifica che il quoziente \`e
+privo di torsione e che il kernel usato \`e il kernel intero completo,
+non un sottoreticolo di indice finito.
+\end{theorem}
+
+\begin{proof}[Stato]
+Identit\`a di Smith esatta, kernel saturo di rango 124, quoziente di
+rango 5, splitting unimodulare con determinante 1, inversa esatta e
+annullamento esatto --- certificati dal report
+\texttt{reports/q6\_d5\_exact\_integer\_fiber\_audit\_2026-11-09.json}
+e dal workflow 42644467074 (21 test focalizzati superati).
+\hfill\(\square\)
+\end{proof}
+
+\begin{theorem}[Peso di fibra e toro annihilator]\label{thm:weff}
+Il peso di Wilson puntuale
+\[
+w(c)=\prod_e\frac{I_{|n_e|}(\beta)}{I_0(\beta)},\qquad n=cC
+\]
+non \`e costante sulle fibre del quoziente; il peso corretto \`e la somma
+\[
+W_{\rm eff}([c])=\sum_{k\in K_{\mathbb Z}}w(c+k).
+\]
+La convergenza assoluta segue dal bound fattoriale dei coefficienti di
+Bessel e dalla crescita della norma del vettore di flusso. In
+coordinate di flusso, il reticolo di fibra ha rango 124 in
+\(\mathbb Z^{192}\); il suo sottogruppo annihilator ha dimensione 68 e,
+per la specifica matrice Q6, i fattori invarianti di Smith sono tutti
+1, quindi l'annihilator \`e il toro connesso \(\mathbb T^{68}\). La
+formula di Fourier su tale sottogruppo \`e esatta; la valutazione
+numerica QMC resta una stima, non un intervallo certificato.
+\end{theorem}
+
+\begin{theorem}[Marginale Wilson e assenza di cutoff]\label{thm:marginal}
+Per il setup finito specificato, la marginale Wilson ha supporto
+pienamente connesso a \(\beta\) finito: non esiste un cutoff duro (T005).
+La media di gauge Q6 si espande in serie esatta sui cicli con
+coefficienti della marginale (T006--T007).
+\end{theorem}
+
+\chapter{Wilson--Bergman--Hua: no-go e criteri}
+\label{ch:bergman}
+
+\begin{theorem}[No-go atomico]\label{thm:nogo}
+Una push-forward atomica finita non pu\`o coincidere con una densit\`a
+assolutamente continua non nulla. Conseguenza: l'uguaglianza esatta fra
+una marginale atomica Wilson finita e una misura di Bergman \`e
+impossibile; resta possibile la convergenza debole.
+\end{theorem}
+
+\begin{proof}
+Una misura a supporto finito ha parte singolare atomica; una densit\`a
+\(L^1\) non nulla produce una misura assente di atomi. Due misure con
+queste propriet\`a non possono coincidere. \hfill\(\square\)
+\end{proof}
+
+\begin{theorem}[Convergenza delle somme di Riemann]\label{thm:riemann}
+Le somme di Riemann pesate di \(N^{-5}\) sul dominio di tipo IV in
+dimensione 5 convergono alla misura di Bergman troncata, sotto le
+ipotesi di raffinamento dichiarate.
+\end{theorem}
+
+\begin{theorem}[Criterio Wilson--Bergman]\label{thm:wbc}
+Sotto le ipotesi dichiarate, la convergenza debole della marginale
+Wilson alla densit\`a Bergman richiede: una famiglia di misure
+\(\mu_k\) su D5, la mappa flussi\(\to\)D5, controlli quantitativi di
+mesh e di errore di massa interna ed esterna. Il teorema T009 d\`a
+\[
+\operatorname{rank}(CPC^{T})=\operatorname{rank}(C)-\operatorname{rank}(RC)
+\]
+per la proiezione ortogonale specificata: se i ranghi 129 e 124 sono
+certificati indipendentemente, il rango effettivo del quoziente \`e 5.
+\end{theorem}
+
+\begin{remark}[Stato del ponte]
+La derivazione Q6--D5 rafforza il settore elettrico ma non crea la
+misura di fase-spazio a dieci dimensioni n\'e determina il cutoff
+Hua. Il parametro di regolazione non pu\`o essere fissato per fitting
+se il programma richiede una derivazione geometrica.
+\texttt{[O]}
+\end{remark}
+
+\chapter{Clifford, Dirac discreto e Nielsen--Ninomiya}
+\label{ch:dirac}
+
+\subsection{L'algebra di Clifford e l'operatore libero}
+
+Le matrici Clifford soddisfano
+\[
+\{\Gamma_i,\Gamma_j\}=2\delta_{ij}I .
+\]
+T015 definisce sul grafo base l'operatore in avanti
+\[
+D_+=\sum_{i=1}^{6}\Gamma_i(T_i-I),
+\]
+che sui caratteri d\`a
 \[
 D_+(k)=-2\sum_{i:\,k_i=1}\Gamma_i,\qquad
 D_+(k)^2=4|k|\,I .
@@ -262,4 +435,56 @@ fields \texttt{[P]} (T020), with control of the declared hypotheses.
 These results do not imply convergence of the interacting action, of
 the complete fermionic sector or of the QCD limit: every further
 layer requires a separate derivation.
+\`E una costruzione finita esatta; poich\'e sul cubo booleano
+\(T_i=T_i^{-1}\), la differenza centrata \`e identicamente nulla e non va
+confrontata con l'operatore sulla famiglia raffinata.
+
+\begin{theorem}[No-go di Nielsen--Ninomiya]
+\EST{} Un operatore di Dirac su reticolo che soddisfa le ipotesi del
+teorema (localit\`a, invarianza per traslazione, regolarit\`a,
+simmetria chirale esatta) non pu\`o rappresentare un fermione chirale
+isolato: serve doubling delle specie o il rilassamento di un'ipotesi.
+\end{theorem}
+
+\begin{remark}
+Il modello Q6 finito non costituisce un'evasione: Q6 \`e un grafo
+\(\mathbb Z_2^6\), non una discretizzazione periodica di
+\(\mathbb R^6\) con toro di Brillouin e scaling continuo standard.
+Ogni claim chirale deve dichiarare esattamente quale ipotesi del
+no-go \`e assente o modificata. La famiglia ciclica di raffinamento
+\((C_{2n})^{\square 6}\) con simbolo centrato
+\(D_n(p)=ih_n^{-1}\sum_j\Gamma_j\sin p_j\) ha 64 zeri ai corner; il
+termine di Wilson solleva i 63 corner non centrali ed \`e dimostrato il
+limite del simbolo a momento fisso con errore dichiarato, ma non la
+convergenza completa di risolventi n\'e il limite interagente gauge.
+\end{remark}
+
+\begin{theorem}[Q6 come complesso e coomologia]
+Per il 2-scheletro cubicale, \(D_0\in\mathbb Z^{192\times64}\),
+\(D_1\in\mathbb Z^{240\times192}\) con \(D_1D_0=0\). Per
+\(K_{Q6}=D_1^{T}D_1\): \(K_{Q6}\) \`e simmetrico semidefinito positivo,
+\(K_{Q6}D_0=0\), il settore gauge ha dimensione 63, il settore
+coesatto 129 e il settore armonico 1 \`e nullo (\(\beta_1=0\)). Lo
+spettro coesatto \{4:15, 6:40, 8:45, 10:24, 12:5\} \`e
+\NUM{} (non un certificato polinomiale caratteristico esatto). L'identit\`a
+di azione \(S_K=S_{\rm edge}/12\) \`e esatta nel setup.
+\end{theorem}
+
+\chapter{Convergenza risolvente forte}
+
+\begin{theorem}[Limite risolvente libero]\label{thm:T019}
+La famiglia di operatori di Wilson su Q6 converge in senso forte di
+risolvente al Laplaciano libero nel limite di raffinamento
+\texttt{[P]}, nel perimetro e con le ipotesi del record T019.
+\end{theorem}
+
+\begin{theorem}[Limite risolvente gauge-covariante]\label{thm:T020}
+La stessa convergenza vale in forma gauge-covariante per campi di gauge
+smooth \texttt{[P]} (T020), con controllo delle ipotesi dichiarate.
+\end{theorem}
+
+\begin{remark}
+Questi risultati non implicano convergenza dell'azione interagente, del
+settore fermionico completo o del limite QCD: ogni ulteriore strato
+richiede una derivazione separata.
 \end{remark}

@@ -24,6 +24,30 @@ The characters
 form an exact Fourier basis on \(L^2(V)\cong\mathbb C^{64}\). The
 combinatorial Laplacian \(\Delta=\sum_{i=1}^6(I-T_i)\) has
 eigenvalues
+\part{Il nucleo discreto: Q6 e i suoi complessi}
+%=====================================================================
+
+\chapter{Il grafo Q6: definizione, spettri e Fourier}
+\label{ch:q6}
+
+\begin{definition}[Cubo booleano Q6]
+Il grafo canonico \`e
+\[
+Q_6=\operatorname{Cay}(\mathbb Z_2^6,\{e_1,\dots,e_6\}),
+\]
+il grafo di Cayley del gruppo elementare abeliano \(\mathbb Z_2^6\)
+rispetto ai sei generatori coordinate. Ha 64 vertici, 192 archi non
+orientati e grado 6; le traslazioni coordinate soddisfano
+\(T_i^2=I\), \(T_i^{-1}=T_i\).
+\end{definition}
+
+\begin{theorem}[Spettro del Laplaciano di Q6]\label{thm:q6spectrum}
+I caratteri
+\[
+\chi_k(x)=(-1)^{k\cdot x},\qquad k\in\mathbb Z_2^6,
+\]
+formano una base di Fourier esatta su \(L^2(V)\cong\mathbb C^{64}\).
+Il Laplaciano combinatorio \(\Delta=\sum_{i=1}^6(I-T_i)\) ha autovalori
 \[
 \lambda_m=2m,\qquad \operatorname{mult}(\lambda_m)=\binom{6}{m},
 \quad m=0,\dots,6,
@@ -44,6 +68,22 @@ For the adjacency, \(A\chi_k=(\sum_i(-1)^{k_i})\chi_k=(6-2|k|)\chi_k\).
 
 \begin{corollary}[Graph cycle rank]
 The rank of the boundary of the connected graph is \(|V|-1=63\), hence
+e la matrice di adiacenza ha autovalori \(6-2m\) con le stesse
+molteplicit\`a. Il grafo \`e bipartito con 32 vertici per parte.
+\end{theorem}
+
+\begin{proof}
+\(\chi_k\) sono i caratteri del gruppo \(\mathbb Z_2^6\); poich\'e il
+grafo di Cayley \`e regolare, i caratteri diagonalizzano ogni operatore
+invariante per traslazione, in particolare
+\(\Delta\chi_k=\bigl(\sum_i(1-(-1)^{k_i})\bigr)\chi_k
+=2|k|\chi_k\). Il numero di \(k\) di peso \(m\) \`e \(\binom6m\). Per
+l'adiacenza, \(A\chi_k=(\sum_i(-1)^{k_i})\chi_k=(6-2|k|)\chi_k\).
+\hfill\(\square\)
+\end{proof}
+
+\begin{corollary}[Numero ciclico del grafo]
+Il rango del bordo del grafo connesso \`e \(|V|-1=63\), quindi
 \[
 \beta_1^{\rm graph}=|E|-|V|+1=192-64+1=129 .
 \]
@@ -64,6 +104,21 @@ The 2-skeleton of the six-dimensional cube contains
 |V|=64,\qquad |E|=192,\qquad |F_2|=240
 \]
 square faces. The integer boundary matrices
+\begin{remark}[Distinzione essenziale]
+Il numero 129 appartiene al \emph{solo grafo}. Non \`e il primo numero di
+Betti del complesso dopo il riempimento delle facce quadrate; non va
+riusato dopo il passaggio al 2-scheletro o al cubo completo.
+\end{remark}
+
+\chapter{Il 2-scheletro cubicale e l'Anti-Twin cellulare}
+\label{ch:skeleton}
+
+\begin{definition}[2-scheletro cubicale]
+Il 2-scheletro del cubo a sei dimensioni contiene
+\[
+|V|=64,\qquad |E|=192,\qquad |F_2|=240
+\]
+facce quadrate. Le matrici intere di bordo
 \[
 B_1\in\mathbb Z^{64\times192},\qquad
 B_2\in\mathbb Z^{192\times240}
@@ -117,6 +172,55 @@ faces remain square faces, with orientation determined by the parity
 of the cell). The commutation relations with the boundaries are the
 equivariance of the cellular maps; involutivity follows from
 \(c(c(g))=g\). Exact verification in
+sono la realizzazione canonica dell'incidenza vertice--arco e
+arco--faccia.
+\end{definition}
+
+\begin{theorem}[Identit\`a di catena]\label{thm:b1b2}
+Per ogni orientamento coerente delle celle,
+\[
+B_1B_2=0\qquad\text{esattamente su }\mathbb Z .
+\]
+Nel 2-scheletro troncato, \(\operatorname{rank}B_2=129\); ne segue
+\[
+b_1=0,\qquad b_2=240-129=111 .
+\]
+Il valore 111 deriva dal fatto che non sono incluse le celle
+tridimensionali. Il cubo cubicale completo, con tutte le celle fino
+dalla dimensione 6, \`e contraibile e ha tutti i numeri di Betti
+positivi nulli.
+\end{theorem}
+
+\begin{proof}
+L'identit\`a \(B_1B_2=0\) \`e la condizione \(\partial_1\partial_2=0\)
+della teoria dei complessi cellulari: ogni faccia quadrata ha quattro
+archi il cui bordo somma a zero. Il rango di \(B_2\) si calcola per
+eliminazione esatta sulle matrici intere (verifica riproducibile in
+\texttt{scripts/verify\_q6\_laws.py}); i numeri di Betti seguono dalla
+formula di Euler--Poincar\'e sulle dimensioni dei nuclei e delle
+immagini. \hfill\(\square\)
+\end{proof}
+
+\begin{theorem}[Anti-Twin cellulare]\label{thm:antitwin}
+Il complemento bitwise
+\[
+c(g)=g\oplus63
+\]
+induce mappe cellulari segnate \(J_0,J_1,J_2\) che soddisfano
+\[
+J_0B_1=B_1J_1,\qquad J_1B_2=B_2J_2,\qquad J_k^2=I .
+\]
+Dunque l'Anti-Twin ha una definizione matematica precisa come
+involuzione cellulare in questa istanza.
+\end{theorem}
+
+\begin{proof}
+Il complemento bitwise \`e un automorfismo del grafo ipercubico che
+mappa ogni cella di dimensione \(k\) in una cella di dimensione \(k\)
+(le facce quadrate restano facce quadrate, con orientazione determinata
+dalla parit\`a della cella). Le relazioni di commutazione con i bordi
+sono l'equivarianza delle mappe cellulari; l'involutivit\`a segue da
+\(c(c(g))=g\). Verifica esatta in
 \texttt{models/q6\_topological\_synchronization.py}. \hfill\(\square\)
 \end{proof}
 
@@ -180,6 +284,64 @@ M3 model.
 \label{thm:m3}
 The orbit-edge complex has 64 vertices, 256 edges and 384 labelled
 square cells. The exact ranks are
+L'interpretazione fisica (doppio foglio, antimateria, recupero della
+simmetria Lorentz) non segue da queste identit\`a. La simmetria
+Lorentz richiede una rappresentazione del gruppo o dell'algebra di Lie,
+una metrica di firma dichiarata, una legge di trasformazione dei campi
+e un'azione o un operatore covariante: un'involuzione discreta non
+dimostra da sola l'invarianza Lorentz.
+\end{remark}
+
+\begin{theorem}[Correzione topologica]
+Per il solo grafo Q6, \(\beta_1=192-64+1=129\). Nel 2-scheletro
+cubicale, \(\operatorname{rank}B_2=129\), dunque \(b_1=0\) e
+\(b_2=240-129=111\). Il cubo cubicale completo (tutte le celle fino
+dalla dimensione 6) \`e contraibile. La locuzione ``complesso completo
+di facce'' non va usata per indicare il cubo completo.
+\end{theorem}
+
+\chapter{Trigrammi, esagrammi e codifiche}
+\label{ch:trigrams}
+
+La codifica a coppie di bit
+\[
+(2b_0+b_1,\;2b_2+b_3,\;2b_4+b_5)
+\]
+organizza i 64 stati in tre blocchi binari a due bit (valori in
+\(\{0,1,2,3\}\), interpretati come trigrammi trinitari in lettura
+tradizionale). Una seconda lettura raggruppa i sei bit in due triplette
+e le interpreta come trigrammi I Ching; le due codifiche sono diverse e
+deve essere dichiarata quella usata.
+
+I record T055--T062 trattano suddivisioni dyadiche, mappe di catena,
+omotopie di catena, similarit\`a di coniugio e audit di geometrie
+quadrate/Kathara. I risultati di catena sono riutilizzabili come
+struttura algebrica: mappe che commutano con il bordo, omotopie e
+compatibilit\`a Hodge. La corrispondenza fra classi, trigrammi,
+quadrati o livelli Kathara deve essere quella effettivamente definita
+dal generatore e dai record, non una reinterpretazione retroattiva.
+
+\begin{remark}[Regola di enumerazione]
+Ogni classe deve avere un'etichetta canonica, un rappresentante, una
+relazione di equivalenza e un algoritmo deterministico di enumerazione.
+Senza questi elementi non si pu\`o affermare un conteggio di classi.
+\end{remark}
+
+Il record TSMR-C-I fornisce un sollevamento aureo esatto
+\texttt{[EXACT\_CERTIFICATE]} della codifica trigrammatica/esagrammatica
+degli I Ching su Q6: i 64 esagrammi restano siti distinti, 192 archi e
+240 facce; la distinzione grafo/complesso riempito resta essenziale.
+
+\chapter{Il complesso orbit-edge M3 e la sua coomologia}
+\label{ch:m3}
+
+Accanto al 2-scheletro cubicale esiste un secondo complesso finito,
+distinto e da non confondere con esso: il complesso ad archi-orbita del
+modello M3.
+
+\begin{theorem}[Rank e coomologia del complesso orbit-edge]\label{thm:m3}
+Il complesso orbit-edge ha 64 vertici, 256 archi e 384 celle quadrate
+etichettate. I rank esatti sono
 \[
 \operatorname{rank}B_1=63,\qquad
 \operatorname{rank}B_2=190,\qquad
@@ -216,4 +378,36 @@ different cellular complexes. Their identification requires an
 explicit chain/cochain map with commuting boundary/coboundary
 diagrams and induced maps in cohomology; it is not authorized by the
 mere sharing of the number 64 of vertices.
+Lo spazio armonico tridimensionale \(H^1_{\rm orb}\) porta la
+rappresentazione del gruppo diadicale \(D_4\) come
+\[
+\rho(R)=-I_3,\qquad \rho(S)=I_3,\qquad H^1_{\rm orb}\cong 3B_1,
+\]
+e la divisione di parit\`a Anti-Twin \`e \(1+2\).
+\end{theorem}
+
+\begin{proof}[Stato]
+I rank sono calcolati esattamente sulle matrici di incidenza del
+complesso (verifica riproducibile). La struttura di rappresentazione
+segue dalla azione di \(D_4\) sullo spazio delle cochain; la divisione
+\(1+2\) di parit\`a \`e un certificato esatto. \hfill\(\square\)
+\end{proof}
+
+\begin{remark}[Confine gauge/fisica]
+Le tre coordinate armoniche sono modi di coomologia globali del
+complesso finito. Il problema hessiano full-edge fallisce l'identit\`a
+di Ward di Maxwell finita; la rigidit\`a magnetica pura di Maxwell sul
+sottospazio \(H^1\) \`e esattamente zero. Essi non sono polarizzazioni
+di fotone n\'e modi propaganti: servono un completamento
+gauge-covariante full-edge e un limite di raffinamento
+\texttt{[O]}.
+\end{remark}
+
+\begin{theorem}[Distinzione dei due complessi]
+Il 2-scheletro cubicale (192 archi, 240 facce, \(\beta_1=0\)) e il
+complesso orbit-edge M3 (256 archi, 384 facce, \(\beta_1=3\)) sono
+complessi cellulari diversi. La loro identificazione richiede una mappa
+di catene/cochain esplicita con diagrammi di bordo/cobordo commutativi
+e mappe indotte in coomologia; non \`e autorizzata dalla sola
+condivisione del numero 64 di vertici.
 \end{theorem}
