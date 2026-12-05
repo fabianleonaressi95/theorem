@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path: sys.path.insert(0, str(ROOT))
 from scripts.audit_vesica_jitterbug_mt_endpoint_rank import endpoint_data, _unit
 from scripts.audit_vesica_jitterbug_mt_revolute_jacobian import skew, joint_rows, configuration, rotation_vector
+from scripts.audit_vesica_jitterbug_stachel_mt_reconstruction import reconstruct
 
 def _exp_so3(w):
     w=np.asarray(w,dtype=float); theta=float(np.linalg.norm(w)); W=skew(w)
