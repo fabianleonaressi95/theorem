@@ -1,7 +1,7 @@
 # T146 — Q6–IVM–PSU: golden 64-state carrier, tetrahedral comparison and spinorial lift
 
 **Classification:** finite geometric construction and numerical audit; Q6-to-64-tetrahedron identification is open; PSU interpretation is a model hypothesis; spatial SU(2) edge lift is numerically audited.  
-**Dependencies:** Q6/Kirchhoff carrier; T063 (quaternionic SU(2) to SO(3) double cover); T129 (golden 6D cut-and-project frame); RGS–Q6 static coframe and Cartan link audits.
+**Dependencies:** Q6/Kirchhoff carrier; T063 (quaternionic SU(2) to SO(3) double cover); [T129 — Q6 cut-and-project shape map](T129-q6-cut-project-purcell-shape-map.md) (golden 6D cut-and-project frame); RGS–Q6 static coframe and Cartan link audits.
 
 ## 1. The 64-state carrier is fixed combinatorially
 

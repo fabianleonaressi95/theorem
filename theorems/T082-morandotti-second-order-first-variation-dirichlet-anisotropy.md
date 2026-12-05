@@ -2,7 +2,7 @@
 
 **Date:** 10 November 2026  
 **Status:** exact variational representation under the hypotheses of the cited second-order structured-deformation theorem; differentiability and the curved Q-ball transfer are conditional/open.  
-**Dependencies:** T068, T070, T077, T079, T081.
+**Dependencies:** T068, [T070 — Dirichlet barycentres, covariance and phase moments](T070-dirichlet-barycentric-phase-moments.md), T077, T079, T081.
 
 ## 1. Purpose and notation
 

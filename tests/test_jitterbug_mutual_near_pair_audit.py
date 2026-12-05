@@ -69,5 +69,22 @@ class TestJitterbugMutualNearPairAudit(unittest.TestCase):
         self.assertGreaterEqual(m["corrected_relative_energy_balance_residual"], 0.0)
 
 
+    def test_opt_in_routes_near_parallel_pair_through_ridge_kernel(self):
+        from audits.jitterbug_near_diagonal_quadrature import ridge_regularized_segment_pair_integral
+        from audits.jitterbug_nine_loop_mutual_inductance import MU0
+        angle, core = 0.01, 2.0e-4
+        p0 = np.array([[0.0, 0.0, 0.0]])
+        dp = np.array([[1.0, 0.0, 0.0]])
+        q0 = np.array([[0.0, 1.0e-4, 0.0]])
+        dq = np.array([[np.cos(angle), np.sin(angle), 0.0]])
+        actual = _regularized_pair(
+            (p0, dp), (q0, dq), core,
+            accurate_near_mutual_quadrature=True)
+        geometric = ridge_regularized_segment_pair_integral(
+            p0[0], p0[0] + dp[0], q0[0], q0[0] + dq[0], core)
+        expected = MU0 / (4.0 * np.pi) * geometric
+        self.assertAlmostEqual(actual, expected, delta=2e-14 * abs(expected))
+
+
 if __name__ == "__main__":
     unittest.main()

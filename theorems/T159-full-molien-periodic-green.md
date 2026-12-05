@@ -1,7 +1,7 @@
 # T159 — Full period-60 Molien quasipolynomials and the T157 Green-weighted profile
 
 **Classification:** exact rational-function identity, exact eventual quasipolynomial theorem, and exact finite spectral weighting.  
-**Dependencies:** T032 (`src/t032_2i_molien.py`, nine Molien covariant numerators); T034 (the 2I character data); T144 (trivial-isotypic cumulative count); T157 (exact 600-cell Laplacian spectrum and Green trace).  
+**Dependencies:** [T032 — Exact 2I Molien covariants](T032-2i-irrep-molien-projectors.md) (`src/t032_2i_molien.py`, nine Molien covariant numerators); [T034 — Exact 2I character table](T034-exact-2i-character-table.md) (the 2I character data); T144 (trivial-isotypic cumulative count); [T157 — Exact 2I-isotypic 600-cell spectrum](T157-2i-cayley-600cell-exact-spectrum.md) (exact 600-cell Laplacian spectrum and Green trace).  
 **Relation to T158:** T159 independently reconstructs the T157 Green trace from the leading Molien coefficients and extends the comparison to all residue classes. It does not require T158 to have been merged.
 
 ## 1. Exact input: all nine Molien covariant series

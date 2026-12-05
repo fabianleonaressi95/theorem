@@ -1,7 +1,7 @@
 # T158 — Exact Molien-to-Green spectral transform for the 600-cell
 
 **Classification:** exact finite-group asymptotic theorem plus exact finite-dimensional spectral identity.  
-**Dependencies:** T034 (character table of 2I); T144 (cumulative Molien counting); T157 (exact 600-cell Laplacian spectrum and Green trace).
+**Dependencies:** [T034 — Exact 2I character table](T034-exact-2i-character-table.md); T144 (cumulative Molien counting); [T157 — Exact 2I-isotypic 600-cell spectrum](T157-2i-cayley-600cell-exact-spectrum.md) (exact 600-cell Laplacian spectrum and Green trace).
 
 ## 1. Statement
 

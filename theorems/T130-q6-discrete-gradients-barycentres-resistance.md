@@ -1,7 +1,7 @@
 # T130 — Q6 discrete gradients, barycentres, traction moments and resistance assembly
 
 **Status:** [P] finite-dimensional identities; [N] unit tests; [O] hydrodynamic calibration and continuum convergence.  
-**Depends on:** T128–T129.
+**Depends on:** T128, [T129 — Q6 cut-and-project shape map](T129-q6-cut-project-purcell-shape-map.md).
 
 ## 1. Discrete shape gradients on Q6
 
