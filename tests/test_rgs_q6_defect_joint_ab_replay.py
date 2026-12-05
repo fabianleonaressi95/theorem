@@ -90,3 +90,30 @@ def test_cross_channel_matching_quotients_svd_sign_flips():
     assert transition["minimum_mean_channel_overlap"] > 0.999999
     assert [(m["from_channel"], m["to_channel"])
             for m in transition["channel_assignment"]] == [(1, 1), (2, 2), (3, 3)]
+
+
+
+def test_cross_channel_transport_handles_seven_refinement_levels():
+    from scipy.spatial.transform import Rotation
+
+    rows = []
+    singular = np.array([3.0, 1.7, 0.6])
+    for n in range(2, 9):
+        angle = 0.003 * (n - 2)
+        U = Rotation.from_rotvec([angle, -0.5 * angle, 0.25 * angle]).as_matrix()
+        V = Rotation.from_rotvec([-0.7 * angle, 0.4 * angle, angle]).as_matrix()
+        C = U @ np.diag(singular * n / 2.0) @ V.T
+        rows.append({"n": n, "cross_block_whitened": C.tolist()})
+
+    out = track_cross_block_singular_channels(rows)
+    assert len(out["adjacent_level_transport"]) == 6
+    assert out["excluded_adjacent_transitions"] == []
+    assert all(
+        [(m["from_channel"], m["to_channel"]) for m in step["channel_assignment"]]
+        == [(1, 1), (2, 2), (3, 3)]
+        for step in out["adjacent_level_transport"]
+    )
+    assert min(
+        step["minimum_mean_channel_overlap"]
+        for step in out["adjacent_level_transport"]
+    ) > 0.999
