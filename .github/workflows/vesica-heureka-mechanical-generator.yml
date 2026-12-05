@@ -1,3 +1,6 @@
+name: HEUREKA mechanical generator
+
+on:
   push:
     paths:
       - "scripts/audit_vesica_jitterbug_mechanical_generator.py"
@@ -23,11 +26,11 @@
       - "scripts/audit_vesica_jitterbug_hinge_relative_frame_transport.py"
       - "tests/test_vesica_jitterbug_hinge_relative_frame_transport.py"
       - "research/VESICA_JITTERBUG_HEUREKA_FINITE_TRANSPORT_2026-12-05.md"
-      - "research/VESICA_JITTERBUG_HEUREKA_MECHANICAL_GENERATOR_2026-12-05.md"
-      - ".github/workflows/vesica-heureka-mechanical-generator.yml"
       - "scripts/audit_vesica_jitterbug_mt_endpoint_rank.py"
       - "tests/test_vesica_jitterbug_mt_endpoint_rank.py"
       - "research/VESICA_JITTERBUG_MT_SINGULAR_ENDPOINT_2026-12-05.md"
+      - "research/VESICA_JITTERBUG_HEUREKA_MECHANICAL_GENERATOR_2026-12-05.md"
+      - ".github/workflows/vesica-heureka-mechanical-generator.yml"
   workflow_dispatch:
 
 jobs:
