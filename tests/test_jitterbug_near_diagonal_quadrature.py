@@ -63,7 +63,7 @@ class TestJitterbugNearDiagonalQuadrature(unittest.TestCase):
 
     def test_analytic_reduction_handles_endpoint_minimum_reciprocally(self):
         a0, a1 = np.array([0.,0,0]), np.array([1.,0,0])
-        b0, b1 = np.array([1.,0.01,0]), np.array([1.,1.01,0])
+        b0, b1 = np.array([1.,0.01,0]), np.array([1.5,1.01,0])
         value = analytic_reduced_segment_pair_integral(a0, a1, b0, b1, 0.002)
         reciprocal = analytic_reduced_segment_pair_integral(b0, b1, a0, a1, 0.002)
         reversed_orientation = analytic_reduced_segment_pair_integral(
