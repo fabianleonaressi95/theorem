@@ -129,3 +129,16 @@ def test_exact_edge_star_orbit_sweep_through_refinement_five(report):
             k = orbit["edge_coordinate_numerator"]
             n = orbit["edge_coordinate_denominator"]
             assert orbit["exact_inclusion"] == (2 * k == n)
+            separator = orbit["separating_vector_certificate"]
+            if orbit["exact_inclusion"]:
+                assert separator is None
+            else:
+                assert separator["field"] == "Q"
+                assert separator["vector_dimension"] == 192
+                assert separator["B_local_z_exactly_zero"] is True
+                assert separator["A_row_dot_z_nonzero"] is True
+                assert int(separator["A_row_dot_z"]) != 0
+                entries = separator["primitive_integer_vector_nonzero_entries"]
+                assert entries
+                assert all(isinstance(index, int) and isinstance(value, int)
+                           for index, value in entries)

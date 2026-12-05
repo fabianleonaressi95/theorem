@@ -525,12 +525,56 @@ def exact_edge_star_orbit_certificates(n_fine: int, graph_radius: int = 3) -> di
     local_rows = B[ids, :]
     local_rank = int(DomainMatrix.from_list(local_rows.tolist(), ZZ).convert_to(QQ).rank())
 
+    # A row-space failure has a dual exact certificate: find z in ker(B_local)
+    # with A_row z != 0.  Compute the nullspace over QQ, then clear denominators
+    # and divide by the gcd to emit a primitive integer vector.
+    import sympy as sp
+    local_matrix = sp.Matrix(local_rows.tolist())
+    null_basis = local_matrix.nullspace()
     results = []
     for k, point, row in representative_rows:
-        augmented = np.vstack((local_rows, A.getrow(row).toarray()))
+        target = [int(value) for value in A.getrow(row).toarray().ravel()]
+        augmented = np.vstack((local_rows, np.asarray(target, dtype=np.int64)))
         augmented_rank = int(DomainMatrix.from_list(
             augmented.tolist(), ZZ
         ).convert_to(QQ).rank())
+        separator = None
+        if augmented_rank > local_rank:
+            for basis_vector in null_basis:
+                pairing = sum(sp.Rational(target[j]) * basis_vector[j]
+                              for j in range(len(target)))
+                if pairing != 0:
+                    denominator_lcm = int(sp.ilcm(*[
+                        int(sp.denom(value)) for value in basis_vector
+                    ]))
+                    integer_vector = [
+                        int(value * denominator_lcm) for value in basis_vector
+                    ]
+                    common_gcd = int(sp.igcd(*[
+                        abs(value) for value in integer_vector if value
+                    ]))
+                    integer_vector = [value // common_gcd for value in integer_vector]
+                    exact_pairing = sum(target[j] * integer_vector[j]
+                                        for j in range(len(target)))
+                    if exact_pairing == 0:
+                        raise AssertionError("separator pairing unexpectedly vanished")
+                    separator = {
+                        "field": "Q",
+                        "vector_dimension": len(integer_vector),
+                        "primitive_integer_vector_nonzero_entries": [
+                            [j, value] for j, value in enumerate(integer_vector) if value
+                        ],
+                        "B_local_z_exactly_zero": all(
+                            sum(int(local_rows[i, j]) * integer_vector[j]
+                                for j in range(local_rows.shape[1])) == 0
+                            for i in range(local_rows.shape[0])
+                        ),
+                        "A_row_dot_z": str(exact_pairing),
+                        "A_row_dot_z_nonzero": exact_pairing != 0,
+                    }
+                    break
+            if separator is None:
+                raise AssertionError("rank excess found but no exact rational separator")
         results.append({
             "edge_coordinate_numerator": k,
             "edge_coordinate_denominator": n_fine,
@@ -540,6 +584,7 @@ def exact_edge_star_orbit_certificates(n_fine: int, graph_radius: int = 3) -> di
             "augmented_rank_Q": augmented_rank,
             "rank_excess": augmented_rank - local_rank,
             "exact_inclusion": augmented_rank == local_rank,
+            "separating_vector_certificate": separator,
         })
 
     # Every degree-one flux row strictly inside an original 2-cell should
