@@ -35,13 +35,14 @@ def test_resolve_ab_energy_reconstruction():
         "provenance": {},
         "rows": [{
             "n": 2,
-            "Rperp_M0_norm_squared": 12.0,
+            "Rperp_M0_norm_squared": 33.0,
             "edge_source_split": {
                 "gram_blocks": {
-                    "coarse_1_skeleton": {"coarse_1_skeleton": Gcc.tolist()},
+                    "coarse_1_skeleton": {
+                        "coarse_1_skeleton": Gcc.tolist(),
+                        "face_interior": Gcf.tolist(),
+                    },
                     "face_interior": {"face_interior": Gff.tolist()},
-                    "coarse_1_skeleton": {"coarse_1_skeleton": Gcc.tolist(),
-                                          "face_interior": Gcf.tolist()},
                 },
                 "reconstruction_error": 0.0,
             },
@@ -55,9 +56,7 @@ def test_resolve_ab_energy_reconstruction():
             },
         }],
     }
-    # The source split has A norm 3*(5+2-2)=15 and B norm
-    # 3*(7+3-4)=18; the total six-column norm must therefore be 33.
-    base["rows"][0]["Rperp_M0_norm_squared"] = 33.0
+    # A norm: 3*(5+2-2)=15; B norm: 3*(7+3-4)=18.
     out = resolve_ab_decomposition(base)
     assert out["rows"][0]["edge_source_split"]["A_residual_squared_norm"] == 15.0
     assert out["rows"][0]["edge_source_split"]["B_residual_squared_norm"] == 18.0
