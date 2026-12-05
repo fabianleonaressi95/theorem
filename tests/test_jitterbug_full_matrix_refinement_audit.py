@@ -3,7 +3,8 @@ from unittest.mock import patch
 
 import numpy as np
 
-from audits.jitterbug_full_matrix_refinement_audit import (\n    matrix_difference, run_full_matrix_refinement_audit,\n)
+from audits.jitterbug_full_matrix_refinement_audit import (
+    matrix_difference, run_full_matrix_refinement_audit,\n)
 
 
 class TestJitterbugFullMatrixRefinementAudit(unittest.TestCase):
