@@ -11,13 +11,21 @@ class HeurekaMobilityObstructionTests(unittest.TestCase):
     def test_quotient_has_exactly_one_internal_null_direction_on_both_branches(self):
         result = audit()
         self.assertEqual(result["status"], "PASS")
-        for branch in ("M_O_samples", "M_T_samples"):
+        for branch in ("M_O_samples", "M_T_samples", "M_T_endpoint_approach_samples"):
             self.assertEqual(len(result[branch]), 5)
             for sample in result[branch]:
                 self.assertEqual(sample["full_nullity"], 7)
                 self.assertEqual(sample["global_SE3_rank"], 6)
                 self.assertEqual(sample["internal_nullity_after_SE3_quotient"], 1)
                 self.assertTrue(sample["one_internal_dof"])
+
+    def test_MT_endpoint_gap_closes_toward_excluded_singular_limit(self):
+        samples = audit()["M_T_endpoint_approach_samples"]
+        gaps = [x["nearest_nonzero_quotient_singular_value"] for x in samples]
+        self.assertGreater(gaps[0], gaps[1])
+        self.assertGreater(gaps[1], gaps[2])
+        self.assertGreater(gaps[2], 1e-7)
+        self.assertTrue(all(x["one_internal_dof"] for x in samples))
 
     def test_MO_branch_tangent_spans_the_quotient_kernel(self):
         for t in (0.25, 0.5, 0.75):
