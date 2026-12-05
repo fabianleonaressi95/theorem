@@ -13,7 +13,9 @@ on:
     paths:
       - "audits/t121_q6_a5_three_plus_three_prime.py"
       - "audits/q6_a5_four_plus_two_stabilizer.py"
+      - "audits/q6_clifford_4plus2_exact.py"
       - "tests/test_q6_a5_four_plus_two_stabilizer.py"
+      - "tests/test_q6_clifford_4plus2_exact.py"
       - ".github/workflows/q6-a5-spinor-split-stabilizer.yml"
 
 jobs:
