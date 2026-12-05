@@ -1,0 +1,298 @@
+%=====================================================================
+\part{Dai primi principi alla geometria}
+%=====================================================================
+
+\chapter{Luce, cubo--sfera e unit\`a fondamentali}
+\label{ch:light}
+
+Questo capitolo ricostruisce il punto di partenza del programma: non
+un grafo, ma una domanda geometrica --- \emph{quale struttura minima
+organizza luce, causalit\`a e unit\`a fondamentali senza parametri
+arbitrari?}
+
+\subsection{Unit\`a dimensionali standard}
+
+Le definizioni di Planck sono \EST{} e restano il riferimento
+invariato:
+\begin{equation}\label{eq:planck}
+\ell_P=\sqrt{\frac{\hbar G}{c^3}},\qquad
+t_P=\sqrt{\frac{\hbar G}{c^5}},\qquad
+E_P=\sqrt{\frac{\hbar c^5}{G}}.
+\end{equation}
+Il progetto deve spiegare se e come la geometria proposta produce
+relazioni fra queste scale; non pu\`o ridefinirle per adattare uno
+spettro numerico.
+
+\begin{theorem}[Catena storica ZPE--vuoto--scala]\label{thm:zpe}
+Nella formulazione storica del modello (da sottoporre ad audit
+dimensionale e fisico, non promossa a identit\`a standard), la catena
+\[
+\mathrm{ZPE}\longrightarrow\rho_{\rm vac}\longrightarrow\ell
+\longrightarrow\rho_p\longrightarrow(\eta,R)\longrightarrow m,F,V
+\]
+\`e annotata dalle formule
+\[
+\rho_{\rm vac}=\frac{6\hbar c}{\pi\ell^4},\qquad
+\ell=\sqrt{\frac{\hbar G}{c^3}}=\ell_P,\qquad
+\rho_p=\frac{3\hbar c}{\pi r_p^4},\qquad r_p=4\lambda_p,\qquad
+m_p=\sqrt{\alpha_g}\,m_\ell .
+\]
+\end{theorem}
+
+\begin{proof}[Stato della prova]
+Queste espressioni sono \emph{formule storiche del modello da
+sottoporre a audit}: il recupero deve chiarire definizioni di
+\(\rho_p,r_p,\lambda_p,\eta,R,\alpha_g,m_\ell\), unit\`a,
+normalizzazioni e derivazione di ogni fattore numerico. Il documento
+non le promuove a identit\`a standard n\'e a risultati verificati
+\texttt{[O]}.
+\end{proof}
+
+\subsection{La geometria radiale cubo--sfera}
+
+Sia il cubo centrato
+\[
+C_a=[-a,a]^3 .
+\]
+
+\begin{theorem}[Raggio cubico in una direzione]\label{thm:cuberadius}
+Per una direzione unitaria \(n=(n_1,n_2,n_3)\in S^2\), il raggio dal
+centro alla superficie del cubo \`e
+\[
+r_C(n)=\frac{a}{\|n\|_\infty},\qquad \|n\|_\infty=\max_i|n_i|.
+\]
+La sfera inscritta di raggio \(a\) ha raggio radiale costante
+\(r_S(n)=a\), e la differenza radiale \`e
+\[
+\Delta r(n)=a\left(\frac{1}{\|n\|_\infty}-1\right).
+\]
+\end{theorem}
+
+\begin{proof}
+Il punto di intersezione del raggio \(tn\) con la superficie del cubo
+\`e il pi\`u piccolo \(t>0\) tale che \(t|n_i|=a\) per qualche \(i\),
+cio\`e \(t=a/\|n\|_\infty\). Per la sfera, \(\|tn\|=t=a\). La differenza
+segue per sottrazione. \hfill\(\square\)
+\end{proof}
+
+\begin{remark}
+\`E un'identit\`a geometrica esatta, non una legge fisica: quantifica
+l'anisotropia radiale del cubo rispetto alla sfera e fornisce una prima
+funzione geometrica senza pesi scelti a mano. Per una rotazione \(R\),
+\[
+r_{C,R}(n)=\frac{a}{\|R^{-1}n\|_\infty}.
+\]
+Il Jacobiano della mappa radiale tridimensionale associata non vale
+\(a^3q_R^3\) con \(q_R(n)=1/\|R^{-1}n\|_\infty\), perch\'e la mappa
+dipende angolarmente; quel fattore vale solo per un'omotetia a
+direzione fissata.
+\end{remark}
+
+\begin{corollary}[Anisotropia massima]
+\(\Delta r\) si annulla sulle sei direzioni degli assi e sui punti di
+diagonale dei cubi faccia/vertice; il massimo di \(1/\|n\|_\infty\) \`e
+\(\sqrt3\), assunto sulle diagonali dei vertici.
+\end{corollary}
+
+\subsection{Conseguenza e limite}
+
+Il cubo--sfera definisce un campo di anisotropia geometrica. Non dimostra
+che un fotone sia una sfera inscritta in un cubo, n\'e che l'anisotropia
+sia fisicamente osservabile: questo \`e il primo oggetto da portare da
+geometria a dinamica.
+
+\chapter{Dal \(\pi\) alla sezione aurea}
+
+\subsection{Origine pentagonale}
+
+Il rapporto aureo non viene introdotto per fitting: la sua origine
+geometrica elementare \`e la simmetria pentagonale.
+
+\begin{theorem}[Rapporto diagonale/lato del pentagono]\label{thm:pentagon}
+Per un pentagono regolare di lato \(\ell\), raggio circoscritto \(R\) e
+diagonale \(d\),
+\[
+\ell=2R\sin\frac{\pi}{5},\qquad
+d=2R\sin\frac{2\pi}{5},\qquad
+\frac{d}{\ell}=2\cos\frac{\pi}{5}=\varphi,
+\]
+dove \(\varphi=(1+\sqrt5)/2\) \`e l'unica radice positiva di
+\(\varphi^2-\varphi-1=0\).
+\end{theorem}
+
+\begin{proof}
+Il lato \`e la corda che sottende l'angolo al centro \(2\pi/5\): dalla
+formula della corda, \(\ell=2R\sin(\pi/5)\). La diagonale sottende
+\(4\pi/5\), da cui \(d=2R\sin(2\pi/5)\). Il rapporto d\`a
+\[
+\frac{d}{\ell}=\frac{\sin(2\pi/5)}{\sin(\pi/5)}
+=\frac{2\sin(\pi/5)\cos(\pi/5)}{\sin(\pi/5)}
+=2\cos\frac{\pi}{5}.
+\]
+Con \(\cos(\pi/5)=(1+\sqrt5)/4\) (calcolabile da
+\(2\cos(2\pi/5)=2\cos(\pi-3\pi/5)\cdots\), o dal polinomio di Chebyshev
+di \(\cos(\pi/5)\)), segue \(2\cos(\pi/5)=\varphi\). La propriet\`a
+\(\varphi^2=\varphi+1\) deriva da
+\(4\cos^2(\pi/5)=2+2\cos(2\pi/5)\) e \(\cos(2\pi/5)=(\sqrt5-1)/4\).
+\hfill\(\square\)
+\end{proof}
+
+La catena da documentare integralmente \`e
+\[
+\pi\;\longrightarrow\;\frac{\pi}{5}\;\longrightarrow\;
+2\cos\frac{\pi}{5}\;\longrightarrow\;\varphi\;\longrightarrow\;
+\mathbb Q(\sqrt5),
+\]
+e la stessa relazione si ottiene dalla somma delle radici quinte
+dell'unit\`a scegliendo la radice reale positiva pertinente. Il passaggio
+\`e una identit\`a matematica esatta \PROV{}; che sia \emph{il seme
+necessario} della geometria RGS--PSU \`e una scelta architetturale del
+programma; l'identificazione con una costante fisica richiede una
+derivazione ulteriore \IPOT{}.
+
+\begin{theorem}[Costante superaurea]\label{thm:psi}
+La radice reale positiva \(\psi\) di
+\[
+x^3-x^2-1=0
+\]
+soddisfa \(\psi^3=\psi^2+1\) e vale \(\psi\approx1.465571231876768\).
+\(\varphi\) e \(\psi\) non sono intercambiabili: \(\varphi\in\mathbb
+Q(\sqrt5)\) nasce dalla simmetria pentagonale; \(\psi\) nasce da una
+relazione cubica e compare nelle strutture di raffinamento
+Krist-All. Il ponte fra le due costanti deve essere una relazione
+algebrica o spettrale dimostrata, non una somiglianza numerica.
+\end{theorem}
+
+\begin{proof}
+Il polinomio \(p(x)=x^3-x^2-1\) ha un'unica radice reale
+(\(p'(x)=3x^2-2x\) ha radici \(0,2/3\) con \(p(0)=-1<0\),
+\(p(2/3)<0\), \(p(2)=3>0\), e \(p\to-\infty\) per \(x\to-\infty\) con
+massimo locale negativo). L'identit\`a \(\psi^3=\psi^2+1\) \`e la
+equazione stessa. \hfill\(\square\)
+\end{proof}
+
+\subsection{Dedekind, eta e zeta del campo aureo}
+
+La fattorizzazione della zeta di Dedekind del campo quadratico reale
+\[
+\zeta_{\mathbb Q(\sqrt5)}(s)=\zeta(s)\,L(s,\chi_5)
+\]
+\`e una identit\`a standard \EST{}. Essa \emph{non} dimostra da sola una
+formula per lo spettro RGS; ogni ponte con funzioni eta di Dedekind,
+zeta e zeta spettrali deve specificare campo, carattere, prodotto o
+identit\`a funzionale usata \COND{}.
+
+\chapter{Quaternioni, \(SU(2)\to SO(3)\) e il gruppo \(2I\)}
+\label{ch:quaternion}
+
+\subsection{Il doppio rivestimento}
+
+\begin{theorem}[Doppio rivestimento \(SU(2)\to SO(3)\)]\label{thm:su2so3}
+L'omomorfismo \(q\mapsto(v\mapsto qvq^{-1})\) realizza
+\(SU(2)\simeq S^3\to SO(3)\) con kernel \(\{\pm1\}\); in forma
+matriciale, le matrici di Pauli generano l'algebra di Clifford
+\(\mathrm{Cl}_3\). La convenzione algebrica e matriciale \`e fissata
+nel record T063.
+\end{theorem}
+
+\begin{proof}
+Per \(q\in\mathbb H\) unitario, la mappa \(v\mapsto qvq^{-1}\) su
+\(\mathbb R^3\simeq\operatorname{Im}\mathbb H\) preserva la norma
+(quaternioni unitari) ed \`e una rotazione; il kernel delle rotazioni
+identit\`a \`e \(\{\pm1\}\). La suriettivit\`a su \(SO(3)\) segue dalla
+connessit\`a di \(S^3\) e dal fatto che ogni rotazione ha una
+preimmagine. \hfill\(\square\)
+\end{proof}
+
+\subsection{L'icosaedro e \(2I\)}
+
+Le coordinate canoniche dei vertici dell'icosaedro regolare sono le
+perm utazioni cicliche di \((0,\pm1,\pm\varphi)\) con normalizzazione
+dichiarata. Il gruppo delle rotazioni icosaedrali \`e \(A_5\), di
+ordine 60; il suo doppio rivestimento in \(SU(2)\) \`e il gruppo
+binario icosaedrale
+\[
+2I\subset SU(2),\qquad |2I|=120,
+\]
+realizzato da quaternioni unitari e contenente le due preimmagini
+\(q,-q\) di ogni rotazione.
+
+\begin{theorem}[Variet\`a di Poincar\'e]\label{thm:poincare}
+Il quoziente \(S^3/2I\) \`e la variet\`a di Poincar\'e: una
+omologia-sfera omologica a \(S^3\), con gruppo fondamentale \(2I\)
+(\(=\mathrm{SL}(2,5)\)-estensione binaria del gruppo icosaedrale), di
+curvatura sezionale costante positiva.
+\end{theorem}
+
+\begin{proof}
+\(2I\) agisce liberamente su \(S^3\subset\mathbb H\) per
+moltiplicazione sinistra; il quoziente di uno spazio di curvatura
+costante per un'azione libera e isometrica \`e una variet\`a completa
+di curvatura costante, compatta perch\'e \(2I\) \`e finito. La
+classificazione delle omologie-sfere 3D (Poincar\'e) e la lista di
+spazi di forma sferica (Thurston) collocano \(S^3/2I\) fra le otto
+variet\`a con metricha di curvatura costante positiva. \hfill\(\square\)
+\end{proof}
+
+La serie di record T021--T046 sviluppa la parte rappresentazionale e
+spettrale su \(S^3/2I\): decomposizione in irriducibili di \(2I\),
+proiettori di Reynolds, blocchi del complesso di Rumin, funzioni zeta
+di Barnes, determinanti e torsioni twistate. I risultati algebrici e di
+carattere sono verificabili esattamente; l'estensione a un operatore
+Rumin completo richiede dominio, differenziale, condizioni al bordo,
+normalizzazione e determinanti zeta coerenti.
+
+\chapter{PSU--Anti-Twin, Q-ball e QAT}
+\label{ch:psu}
+
+\subsection{La struttura a due fogli}
+
+Il settore PSU--Anti-Twin \`e il nucleo geometrico del modello a due
+fogli. La formulazione rigorosa deve specificare:
+\begin{itemize}
+\item variet\`a o complesso sottostante;
+\item campi e variabili indipendenti;
+\item metrica e coframe;
+\item connessione (Levi-Civita o Weitzenb\"ock);
+\item torsione e curvatura;
+\item azione e condizioni al contorno;
+\item osservabili e regime di validit\`a.
+\end{itemize}
+
+L'involuzione Anti-Twin ha una definizione matematica precisa come
+involuzione cellulare del 2-scheletro cubicale di Q6 (complemento
+bitwise \(c(g)=g\oplus63\) con mappe cellulari segnate
+\(J_0B_1=B_1J_1\), \(J_1B_2=B_2J_2\), \(J_k^2=I\)); l'interpretazione
+come doppio foglio fisico, antimateria o recupero della simmetria
+Lorentz non segue da queste identit\`a \IPOT{}.
+
+\subsection{Q-ball}
+
+Nel lessico del progetto la Q-ball \`e la configurazione/sintesi
+geometrica che integra PSU e Anti-Twin. Non va ridotta a una palla
+materiale n\'e confusa con la Q-ball standard della teoria dei campi
+senza corrispondenza di campi, carica conservata, potenziale e
+soluzione localizzata. La costruzione da formalizzare richiede:
+geometria di base e coordinate; due fogli e involuzione; superficie o
+volume di raccordo con condizioni di regolarit\`a; campi o densit\`a;
+carica conservata e stabilit\`a; limite sferico e deformazione; e
+osservabili che distinguano la Q-ball proposta da una sfera ordinaria.
+
+\subsection{QAT e luce}
+
+QAT collega la geometria cubo--sfera, l'evento centrale, i coni nulli, i
+due fogli e la riconnessione/ovalizzazione. Per renderlo una teoria
+verificabile occorre fissare variabili di campo, metrica e
+convenzione di segnatura, coframe/vierbein, connessione (distinzione
+Levi-Civita/Weitzenb\"ock), equazioni o principio variazionale,
+condizioni al contorno e una previsione confrontabile con Maxwell. La
+lettura ``il tempo \`e la velocit\`a di riconnessione dei due coni'' \`e
+una proposta interpretativa da tradurre in variabile ed equazione
+misurabile, non una definizione fisica accettata.
+
+\begin{remark}
+Fonti non standard (Legge del Ritmo, etere verticale, tradizioni
+Kathara/Kristall) sono oggetti di ricostruzione critica conservati per
+provenienza in \texttt{bibliography/critical-and-nonstandard/}; non
+sono assunte come fisica stabilita.
+\end{remark}
