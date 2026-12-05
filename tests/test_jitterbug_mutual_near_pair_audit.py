@@ -7,6 +7,47 @@ from audits.jitterbug_nine_loop_mutual_inductance import _regularized_pair
 
 
 class TestJitterbugMutualNearPairAudit(unittest.TestCase):
+    def test_self_quadrature_corrects_each_adjacent_pair_once_with_endpoint_reduction(self):
+        from audits.jitterbug_near_diagonal_quadrature import (
+            analytic_reduced_segment_pair_integral,
+            regularized_segment_pair_integral,
+        )
+        from audits.jitterbug_nine_loop_mutual_inductance import MU0
+
+        points = np.array([
+            [0.0, 0.0, 0.0],
+            [1.0, 0.0, 0.0],
+            [0.5, np.sqrt(3.0) / 2.0, 0.0],
+        ])
+        segments = np.roll(points, -1, axis=0) - points
+        loop = (points, segments)
+        core = 0.02
+
+        midpoints = points + 0.5 * segments
+        delta = midpoints[:, None, :] - midpoints[None, :, :]
+        distances = np.sqrt(np.sum(delta * delta, axis=2) + core**2)
+        dots = segments @ segments.T
+        expected_geometric = float(np.sum(dots / distances))
+        for i in range(3):
+            old = dots[i, i] / distances[i, i]
+            exact = regularized_segment_pair_integral(
+                points[i], points[i] + segments[i],
+                points[i], points[i] + segments[i], core)
+            expected_geometric += exact - old
+        # Each of the three unordered adjacent pairs contributes twice,
+        # once for each orientation of the self Neumann double integral.
+        for i, j in ((0, 1), (1, 2), (0, 2)):
+            old = dots[i, j] / distances[i, j]
+            exact = analytic_reduced_segment_pair_integral(
+                points[i], points[i] + segments[i],
+                points[j], points[j] + segments[j], core)
+            expected_geometric += 2.0 * (exact - old)
+
+        actual = _regularized_pair(
+            loop, loop, core, accurate_self_quadrature=True)
+        self.assertAlmostEqual(actual, MU0 / (4.0 * np.pi) * expected_geometric,
+                               delta=2e-8 * abs(actual))
+
     def test_opt_in_changes_safe_off_diagonal_pair_but_not_identical_self_pair(self):
         points_a = np.array([[0.0, 0.0, 0.0]])
         segments_a = np.array([[1.0, 0.0, 0.0]])

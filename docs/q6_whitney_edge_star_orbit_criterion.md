@@ -80,7 +80,8 @@ Across the exact sweep, the same primitive vector separates every non-midpoint o
 z_*=-e_0+e_5-e_{10}+e_{112}inmathbb Z^{192}.
 ]
 
-The indices refer to the fixed global ordering of the 192 coarse edge degrees of freedom used by the Q6 mesh builder. For each tested (n=2,ldots,8) and each non-midpoint representative (1le klelfloor n/2floor) with (2k\ne n), the audit verifies exactly
+The indices refer to the fixed global ordering of the 192 coarse edge degrees of freedom used by the Q6 mesh builder. For each tested (n=2,ldots,8) and each non-midpoint representative (1le klelfloor n/2
+floor) with (2k\ne n), the audit verifies exactly
 
 [
 B_{S_3}z_*=0,qquad A_{n,k}z_*=6(n-2k).

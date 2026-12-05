@@ -22,6 +22,82 @@ if str(ROOT) not in sys.path:
 from audits.jitterbug_nine_loop_mutual_inductance import build_nine_loop_run
 
 
+def entrywise_matrix_diagnostics(reference, candidate, *, top_k=12):
+    """Locate the largest matrix-entry changes, separating self and mutual terms.
+
+    Symmetric pairs are reported once (i <= j). Relative changes use a
+    global scale floor so entries close to zero do not dominate by division
+    noise. Frame maxima retain the frame index of the largest absolute pair
+    change; indices are zero-based because physical loop labels are not
+    encoded in the assembled matrix.
+    """
+    a = np.asarray(reference, dtype=float)
+    b = np.asarray(candidate, dtype=float)
+    if a.shape != b.shape or a.ndim != 3 or a.shape[1] != a.shape[2]:
+        raise ValueError("matrix sequences must have matching (frame,n,n) shapes")
+    if not np.all(np.isfinite(a)) or not np.all(np.isfinite(b)):
+        raise ValueError("matrix sequences must be finite")
+    if not isinstance(top_k, int) or top_k < 1:
+        raise ValueError("top_k must be a positive integer")
+
+    delta = b - a
+    n = a.shape[1]
+    scale = max(float(np.max(np.abs(a))), float(np.max(np.abs(b))), np.finfo(float).tiny)
+    floor = scale * 1e-12
+    entries = []
+    for i in range(n):
+        for j in range(i, n):
+            abs_by_frame = np.abs(delta[:, i, j])
+            frame_idx = int(np.argmax(abs_by_frame))
+            max_abs = float(abs_by_frame[frame_idx])
+            denom = np.maximum(np.maximum(np.abs(a[:, i, j]), np.abs(b[:, i, j])), floor)
+            rel_by_frame = abs_by_frame / denom
+            entries.append({
+                "i": i, "j": j,
+                "kind": "self_diagonal" if i == j else "mutual_off_diagonal",
+                "maximum_absolute_change_H": max_abs,
+                "maximum_relative_change_with_global_floor": float(np.max(rel_by_frame)),
+                "frame_of_maximum_absolute_change": frame_idx,
+                "reference_value_at_maximum_H": float(a[frame_idx, i, j]),
+                "candidate_value_at_maximum_H": float(b[frame_idx, i, j]),
+            })
+    entries.sort(key=lambda item: item["maximum_absolute_change_H"], reverse=True)
+    diagonal = [item for item in entries if item["kind"] == "self_diagonal"]
+    mutual = [item for item in entries if item["kind"] == "mutual_off_diagonal"]
+
+    frame_maxima = []
+    for frame_idx in range(a.shape[0]):
+        frame_delta = np.abs(delta[frame_idx])
+        upper = np.triu(frame_delta)
+        flat_idx = int(np.argmax(upper))
+        i, j = np.unravel_index(flat_idx, upper.shape)
+        frame_maxima.append({
+            "frame": frame_idx, "i": int(i), "j": int(j),
+            "kind": "self_diagonal" if i == j else "mutual_off_diagonal",
+            "maximum_absolute_change_H": float(upper[i, j]),
+        })
+
+    def group_summary(items):
+        if not items:
+            return {"entry_count": 0, "maximum_absolute_change_H": 0.0,
+                    "maximum_relative_change_with_global_floor": 0.0}
+        return {
+            "entry_count": len(items),
+            "maximum_absolute_change_H": max(x["maximum_absolute_change_H"] for x in items),
+            "maximum_relative_change_with_global_floor": max(x["maximum_relative_change_with_global_floor"] for x in items),
+        }
+
+    return {
+        "symmetric_pairs_counted_once": True,
+        "index_convention": "zero-based matrix loop indices; physical loop labels not supplied by assembler",
+        "relative_change_denominator_floor_H": float(floor),
+        "diagonal_self_terms": group_summary(diagonal),
+        "off_diagonal_mutual_terms": group_summary(mutual),
+        "top_changed_entries": entries[:top_k],
+        "per_frame_maximum_changed_entry": frame_maxima,
+    }
+
+
 def matrix_difference(reference, candidate):
     """Return scale-aware full-matrix and spectral comparison metrics."""
     a = np.asarray(reference, dtype=float)
@@ -46,6 +122,7 @@ def matrix_difference(reference, candidate):
         "maximum_relative_eigenvalue_change": float(np.max(np.abs(eig_b-eig_a) / eig_scale)),
         "reference_positive_semidefinite_at_sampled_frames": bool(np.min(eig_a) >= -1e-12 * max(np.max(np.abs(eig_a)), 1e-30)),
         "candidate_positive_semidefinite_at_sampled_frames": bool(np.min(eig_b) >= -1e-12 * max(np.max(np.abs(eig_b)), 1e-30)),
+        "entrywise_diagnostics": entrywise_matrix_diagnostics(a, b),
     }
 
 

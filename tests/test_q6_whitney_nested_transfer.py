@@ -143,6 +143,7 @@ def test_exact_edge_star_orbit_sweep_through_refinement_five(report):
                 assert int(separator["A_row_dot_z"]) == 6 * (n - 2 * k)
                 entries = separator["primitive_integer_vector_nonzero_entries"]
                 assert entries == [[0, -1], [5, 1], [10, -1], [112, 1]]
+                entries = separator["primitive_integer_vector_nonzero_entries"]
                 assert entries
                 assert all(isinstance(index, int) and isinstance(value, int)
                            for index, value in entries)
