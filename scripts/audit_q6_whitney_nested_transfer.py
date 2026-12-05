@@ -472,8 +472,8 @@ def exact_edge_star_orbit_certificates(n_fine: int, graph_radius: int = 3) -> di
     from sympy.polys.matrices import DomainMatrix
     from sympy.polys.domains import QQ, ZZ
 
-    if n_fine not in (2, 3, 4, 5, 6):
-        raise ValueError("edge-star orbit audit currently supports n=2,3,4,5,6")
+    if n_fine not in (2, 3, 4, 5, 6, 7, 8):
+        raise ValueError("edge-star orbit audit currently supports n=2,...,8")
     coarse, fine, _, P1, _ = build_nested_whitney_prolongations(1, n_fine)
 
     def integer_scaled(matrix, factor):
@@ -489,7 +489,7 @@ def exact_edge_star_orbit_certificates(n_fine: int, graph_radius: int = 3) -> di
     M1f6 = integer_scaled(fine.mass1, 6)
     P1n2 = integer_scaled(P1, n_fine * n_fine)
     B = (coarse.d0.T.astype(np.int64) @ M1c6).toarray().astype(np.int64)
-    A = (fine.d0.T.astype(np.int64) @ M1f6 @ P1n2).toarray().astype(np.int64)
+    A = (fine.d0.T.astype(np.int64) @ M1f6 @ P1n2).tocsr()
 
     coarse_vi = {v: i for i, v in enumerate(coarse.vertices)}
     adjacency = [set() for _ in coarse.vertices]
@@ -527,7 +527,7 @@ def exact_edge_star_orbit_certificates(n_fine: int, graph_radius: int = 3) -> di
 
     results = []
     for k, point, row in representative_rows:
-        augmented = np.vstack((local_rows, A[row:row+1, :]))
+        augmented = np.vstack((local_rows, A.getrow(row).toarray()))
         augmented_rank = int(DomainMatrix.from_list(
             augmented.tolist(), ZZ
         ).convert_to(QQ).rank())
@@ -549,7 +549,7 @@ def exact_edge_star_orbit_certificates(n_fine: int, graph_radius: int = 3) -> di
         interior_axes = [q for q, x in enumerate(point) if 0 < x < n_fine]
         if len(interior_axes) == 2:
             face_interior_rows.append(row)
-    face_rows_zero_exactly = all(not np.any(A[row, :]) for row in face_interior_rows)
+    face_rows_zero_exactly = all(A.getrow(row).nnz == 0 for row in face_interior_rows)
 
     return {
         "refinement": f"1->{n_fine}",
