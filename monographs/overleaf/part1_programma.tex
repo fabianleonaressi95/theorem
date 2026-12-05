@@ -1,0 +1,196 @@
+%=====================================================================
+\part{Programma e architettura}
+%=====================================================================
+
+\chapter{Architettura del programma}
+
+Il programma RGS--PSU--PRISM--Q6--QLG \`e un'iniziativa di ricerca
+interdisciplinare che attraversa geometria discreta, teoria spettrale,
+teoria dei gauge su reticolo, fisica dei campi e meccanica dei
+materiali. La sua catena architetturale di riferimento \`e
+\begin{equation}\label{eq:chain}
+X_{O_h}\;\longrightarrow\;Q_6\;\longrightarrow\;
+\text{connessioni discrete / olonomie}\;\longrightarrow\;
+\text{operatori spettrali}\;\longrightarrow\;
+\text{raffinamento}\;\longrightarrow\;\text{limite continuo}.
+\end{equation}
+Coframe RGS, settore PSU/Anti-Twin, geometria spinoriale, QAT e le
+interpretazioni fisiche si collegano a questa catena soltanto attraverso
+mappe ed azioni esplicite: la somiglianza geometrica o una coincidenza
+numerica non costituisce un'identificazione.
+
+\begin{definition}[Regola di collegamento]
+Un collegamento fra due settori del programma \`e accettato soltanto
+se sono fornite: (i) una mappa fra gli spazi; (ii) la trasformazione
+delle variabili; (iii) un'identit\`a di intertwining o una derivazione
+variazionale; (iv) il controllo dei domini e delle ipotesi.
+\end{definition}
+
+\subsection{I settori}
+
+\begin{itemize}
+\item \textbf{RGS} (Ricostruzione Geometrica dello Spazio): coframe,
+vierbein, matrici Gram, ricostruzioni 188-dimensionali, bundle
+geometrici.
+\item \textbf{PSU / Anti-Twin}: involuzione cellulare, doppio foglio,
+campi chirali, interpretazione spazio-temporale.
+\item \textbf{PRISM}: grafi prodotto
+  \(C_{64}\square C_6^{\square 3}\square C_5\) (69\,120 vertici),
+  raffnamenti, classi, invarianti spettrali.
+\item \textbf{Q6}: il cubo booleano a sei bit --- laboratorio finito
+  esatto per incidenza, coomologia, simmetrie, operatori e gauge.
+\item \textbf{QLG}: interfaccia spinoriale (spinori, cliffordiani,
+  intertwiners, sollevamenti Lorentziani).
+\item \textbf{QAT}: interpretazione geometrica della luce (cubo--sfera,
+  centro evento, coni nulli, due fogli).
+\end{itemize}
+
+\subsection{Livelli di prova}
+
+Ogni claim del progetto viene separato in livelli che non si implicano
+a vicenda:
+\begin{enumerate}
+\item \emph{discreto}: definizioni di link, trasformazioni di gauge,
+  plaquette, azione Wilson, operatori;
+\item \emph{analitico}: identit\`a esatte, positivit\`a, kernel di
+  gauge, stime uniformi, convergenza operatori;
+\item \emph{continuo}: limite di forme/operatori, controllo della
+  misura, convergenza risolvente, compatibilit\`a con l'invarianza di
+  gauge;
+\item \emph{fisico}: spettro, massa, confinamento, osservabili ---
+  non discendono automaticamente dai livelli precedenti.
+\end{enumerate}
+
+\subsection{Criterio di pubblicabilit\`a}
+
+Ogni risultato pubblicabile deve avere: definizione, ipotesi,
+dimostrazione o protocollo numerico, codice, dati, test, limiti,
+riferimenti e confronto con la letteratura primaria. Le affermazioni
+fisiche devono produrre osservabili e predizioni; le affermazioni
+industriali devono essere valutate su dati e metriche concordate.
+
+\chapter{Convenzioni epistemiche}
+
+Il repository adotta una classificazione a sette etichette, ereditata
+dalla \emph{sintesi canonica} e dalla monografia a 27 capitoli:
+
+\begin{center}
+\begin{tabular}{clp{8.2cm}}
+\toprule
+Etichetta & Nome & Significato \\
+\midrule
+\EST & Established & legge o teorema standard, fonte primaria o review \\
+\PROV & Proved & dimostrazione matematica completa nel perimetro e
+  sotto le ipotesi dichiarate \\
+\NUM & Numerically verified & calcolo riproducibile con residui e
+  tolleranze; non \`e una prova generale \\
+\COND & Conditional & valido solo sotto ipotesi dichiarate \\
+\MOD & Model & definizione o fit di un modello, non evidenza di
+  verit\`a fisica \\
+\IPOT & Hypothesis & interpretazione o ponte non derivato \\
+\APER & Open & passaggio mancante identificato \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remark}[Regola fondamentale]
+Un test che passa non trasforma \NUM{} in \PROV{}. Un'identit\`a
+geometrica non dimostra una legge fisica. Un modello simulato non
+costituisce una validazione industriale. I risultati negativi e i
+no-go sono parte integrante della storia scientifica del programma e
+non vengono cancellati.
+\end{remark}
+
+Il \emph{registro maestro delle formule}
+(\texttt{bibliography/FORMULA\_EXTRACTION\_REGISTER.md}) estende la
+classificazione alle fonti esterne con stati dedicati:
+TRASCRITTA, ATTRIBUZIONE VERIFICATA, VERIFICATA ANALITICAMENTE,
+VERIFICATA SIMBOLICAMENTE/NUMERICAMENTE, CONDIZIONALE, DA VERIFICARE,
+CONTESTATA/ERRATA, APERTO. La procedura obbligatoria prevede: citazione
+primaria con collocazione, estrazione senza cambiare convenzioni,
+definizione di ogni simbolo, ricostruzione dei passaggi adiacenti,
+seconda fonte indipendente, controllo di dimensioni/segni/casi limite,
+verifica simbolica o numerica riproducibile, e solo alla fine la
+valutazione di un collegamento con un teorema del programma.
+
+\chapter{I due repository e la provenienza}
+
+\subsection{\texttt{theorem} --- repository attivo}
+
+Repository centrale (\texttt{github.com/fabianleonaressi95/theorem}).
+Struttura: \texttt{theorems/} (311 schede), \texttt{research/}
+(297 note), \texttt{docs/} (240 documenti), \texttt{monographs/},
+\texttt{manuscripts/} (26), \texttt{open-problems/} (15),
+\texttt{bibliography/} (11 settori), \texttt{models/},
+\texttt{scripts/}, \texttt{audits/}, \texttt{tests/},
+\texttt{results/json/}.
+
+La politica scientifica dichiarata nel README: una prova simbolica, una
+verifica numerica, una conclusione dipendente da modello e un'ipotesi
+di ricerca sono tipi diversi di evidenza, etichettati separatamente; il
+accordo computazionale non sostituisce la prova o la validazione
+fisica.
+
+\subsection{\texttt{theroem} --- repository archivio}
+
+Repository separato
+(\texttt{github.com/fabianleonaressi95/theroem}), snapshot del
+29 novembre 2026: 298 schede, 84 note di ricerca, stessa struttura ad
+dirami. Verifica incrociata dei contenuti: \emph{nessun file di
+contenuto \`e unico rispetto a \texttt{theorem}}; ogni documento esiste
+nel repository attivo in versione uguale o pi\`u recente. Il suo ruolo
+\`e di archivio di provenienza per il periodo precedente al 29 novembre
+2026.
+
+\subsection{\texttt{theorem-audit} --- clone di lavoro}
+
+Clone locale del repository \texttt{theorem} sul branch
+\texttt{fix/c60-sw-homology-evidence} (27 novembre 2026), con sette
+commit non mergiati dedicati alla normalizzazione della mappa di catena
+Stone--Wales indotta su C60 rispetto alla classe fondamentale di
+\(H_2\): chiarimento della normalizzazione non canonica di \(H_2\),
+test della mappa sulla classe fondamentale, fix di sintassi e import
+numpy. Questo lavoro costituisce un audit pendente di integrazione.
+
+\subsection{Registro maestro dei teoremi}
+
+Il file \texttt{docs/THEOREM\_MASTER\_REGISTER.md/.csv} (generato da
+\texttt{scripts/build\_theorem\_register.py}) inventaria ogni scheda
+con stato epistemico, tipo di prova, script e test di verifica,
+dipendenze e limiti. Distribuzione degli stati (snapshot del
+registro):
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Stato & Numero di schede \\
+\midrule
+PROVED & 46 \\
+EXACT\_CERTIFICATE & 16 \\
+NUMERICALLY\_VERIFIED & 104 \\
+CONDITIONAL & 89 \\
+CANDIDATE & 6 \\
+HYPOTHESIS & 3 \\
+OPEN & 47 \\
+SUPERSEDED / QUARANTINED & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remark}[Caveat epistemico del registro]
+Gli stati sono euristiche automatiche derivate dal testo delle schede,
+non classificazioni certificate dall'autore. Le righe con nota
+``no status'' o ``audit/benchmark card (heuristic)'' sono a bassa
+confidenza e non vanno citate esternamente come PROVED o
+NUMERICAMENTE\_VERIFIED senza revisione esplicita a livello di scheda.
+
+La numerazione legacy ha collisioni note: alcuni prefissi sono riusati
+da pi\`u file (T154, T155, T010, T021, T024, T030, T032--T034, T045,
+T049, T070, T071, T099, T113, T124, T129, T134, T143, T146--T150,
+T154--T160, T162). Il registro conserva gli ID storici e aggiunge una
+\texttt{record\_key} univoca (stem del filename); i grafi usano slug
+distinti. La rinumerazione dei titoli resta una decisione dell'autore.
+\end{remark}
+
+L'appendice~\ref{app:register} riporta l'inventario completo delle 311
+schede con titolo, area e stato.

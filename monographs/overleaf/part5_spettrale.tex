@@ -1,0 +1,146 @@
+%=====================================================================
+\part{Geometria spettrale e spinoriale}
+%=====================================================================
+
+\chapter{Il gruppo \(2I\): rappresentazioni, McKay e molteplicit\`a}
+\label{ch:2i}
+
+Il gruppo binario icosaedrale \(2I\subset SU(2)\), di ordine 120, ha
+nove classi di coniugio e nove rappresentazioni irriducibili. I
+record T026--T045 ne sviluppano la teoria spettrale.
+
+\begin{theorem}[Molteplicit\`a di McKay--\(E_8\)]\label{thm:mckay}
+Le molteplicit\`a di McKay associate al gruppo \(2I\) ammettono una
+ricorrenza esatta verso la serie di \(E_8\); T026 certifica la
+ricorrenza per tutte e nove le molteplicit\`a \texttt{[EXACT\_CERTIFICATE]}.
+\end{theorem}
+
+\begin{theorem}[Corrispondenza di McKay--ADE--Calabi--Yau]\label{thm:mckayade}
+La corrispondenza binaria di McKay collega i sottogruppi finiti di
+\(SU(2)\) alle algebre di Lie simply-laced; per \(2I\) l'algebra
+associata \`e \(E_8\). Sul lato geometrico, orbifold e risoluzioni
+crepanti di Calabi--Yau collegano le singolarit\`a ai grafi di Dynkin
+\texttt{[P]} (T152).
+\end{theorem}
+
+\begin{proof}[Stato]
+I certificati esatti coprono caratteri, proiettori di Molien e
+molteplicit\`a di isotypi (T026, T027, T032, T033, T036, T045). La
+corrispondenza geometrica McKay--McKay \`e un teorema standard
+\EST{}; il suo uso nel programma richiede di specificare orbifold,
+risoluzione e operatore su cui opera.
+\end{proof}
+
+\begin{theorem}[Spettro della variet\`a di Poincar\'e \(S^3/2I\)]
+\label{thm:poincarespec}
+La molteplicit\`a scalare \(S^3/2I\) \`e data da una formula di Molien
+esplicita, certificata esattamente (record spettrale dedicato
+\texttt{poincare\_s3\_2i\_multiplicities},
+\texttt{EXACT\_CERTIFICATE}).
+\end{theorem}
+
+\begin{theorem}[Intertwiner centrale \(2I\)--Q6]\label{thm:T123}
+Esiste un twist \(2I\)-equivariante esplicito del modulo esterno Q6 con
+carattere centrale controllato; l'ostruzione al carattere centrale
+\`e certificata esattamente (T123, \texttt{EXACT\_CERTIFICATE}).
+\end{theorem}
+
+\chapter{Il complesso di Rumin e la torsione analitica}
+\label{ch:rumin}
+
+La serie T021--T046 costruisce la catena per l'analisi Rumin sul
+quoziente icosaedrale \(S^3/2I\). La progressione corretta \`e:
+\begin{enumerate}
+\item definire il complesso differenziale e le convenzioni;
+\item dimostrare l'equivarianza rispetto a \(2I\);
+\item decomporre in rappresentazioni irriducibili;
+\item determinare kernel e blocchi armonici;
+\item costruire la zeta e la continuazione analitica;
+\item calcolare la parte finita e il determinante;
+\item verificare la torsione completa e i twist.
+\end{enumerate}
+
+\begin{theorem}[Riduzione spettrale]\label{thm:T010}
+Il Laplaciano di Rumin sullo spazio di omologia di Poincar\'e ammette
+una riduzione spettrale esplicita a operatori finito-dimensionali per
+ogni settore di grado \texttt{[P]} (T010).
+\end{theorem}
+
+\begin{theorem}[Blocchi di grado medio e fattorizzazione polare]
+I blocchi di grado medio del complesso di Rumin su \(S^3\) standard
+sono certificati esattamente (T025,
+\texttt{EXACT\_CERTIFICATE}); la fattorizzazione polare e l'ambiguit\`a
+di gauge del target sono certificate (T030,
+\texttt{EXACT\_CERTIFICATE}).
+\end{theorem}
+
+\begin{theorem}[Identit\`a di Barnes e determinanti]
+Lo spettro eccezionale di bordo del caso \(2I\) ammette una
+rappresentazione come doppia zeta di Barnes (T040); la derivata di
+Barnes in zero e il contributo pesato eccezionale sono verificati
+(T041); le otto torsioni twistate \(2I\) sono valutate algebricamente
+in forma esatta (T044); la parte finita di Hadamard e la sua legge di
+scala sono trattate (T046).
+\end{theorem}
+
+\begin{remark}
+Un'identit\`a di molteplicit\`a non \`e un calcolo di torsione; un
+blocco finito non \`e lo spettro completo; un determinante zeta dipende
+dalla prescrizione analitica e dalle convenzioni. Le zeta individuali
+di grado hanno poli in zero (T045, \texttt{OPEN}) e le fasi/matrici
+globali restano da chiudere.
+\end{remark}
+
+\chapter{Intertwiner QLG e sollevamento spinoriale}
+\label{ch:qlg}
+
+\begin{theorem}[Spazio degli intertwiners]\label{thm:intertwiner}
+Per la rappresentazione \(SU(2)\) dichiarata,
+\[
+\operatorname{Hom}_{SU(2)}\!\left(\mathbb C^2,\,
+\mathbb C^2\oplus\mathbb C^2\right)\cong\mathbb C^2,
+\]
+con isometria quando \(|\alpha|^2+|\beta|^2=1\) (T049C, classificazione
+e non-unicit\`a, \COND{}).
+\end{theorem}
+
+\begin{proof}[Stato]
+La decomposizione di Clebsch--Gordan
+\(\tfrac12\otimes\tfrac12=0\oplus1\) e il lemma di Schur danno la
+dimensione; la non-unicit\`a della selezione \`e parte del risultato.
+Il passaggio al boost Lorentziano richiede un'estensione esplicita:
+T049D seleziona l'estensione Weyl/Lorentz e corregge la convenzione del
+generatore di boost, con relazioni di commutazione
+\[
+[J_i,J_k]=i\epsilon_{ijk}J_j,\quad
+[J_i,K_j]=i\epsilon_{ijk}K_j,\quad
+[K_i,K_j]=-i\epsilon_{ijk}J_j,
+\]
+verificate a precisione macchina per le matrici specificate; i boost
+non sono hermitiani nella base finita e non vanno descritti come
+unitari.
+\end{proof}
+
+\begin{theorem}[Curva di Clifford da coframe]\label{thm:T115}
+Una relazione di Clifford curva si ottiene da un coframe spaziale RGS
+invertibile (T115, \PROV{}).
+\end{theorem}
+
+\begin{theorem}[Dirac--K\"ahler gauge-covariante su Q6]\label{thm:T114}
+Esiste un differenziale cubicale di Dirac--K\"ahler gauge-covariante su
+Q6 (T114, \PROV{}).
+\end{theorem}
+
+\begin{theorem}[Spettro del modulo cliffordiano esterno]
+L'azione icosaedrale \(A_5\) su Q6 e sul suo modulo cliffordiano
+esterno d\`a una struttura di rappresentazione esplicita (T121);
+l'ostruzione quaternionica risolve l'incidenza a tre rami (T164).
+\end{theorem}
+
+\begin{remark}[Confine fisico]
+Per un ponte fisico servono campo spinoriale sul complesso, trasporto
+gauge-covariante, azione fermionica, limite continuo e accoppiamento
+alla connessione geometrica. Il correlatore assiale non diventa un
+osservabile finch\'e non sono fissate normalizzazione di Noether,
+contatto e rinormalizzazione.
+\end{remark}
