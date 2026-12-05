@@ -137,25 +137,33 @@ Together with the uniform resolvent bound and density of smooth sections, this g
 
 The continuum operator proved in T019/T020 is a Euclidean operator on a six-dimensional torus. It is not a Lorentzian \(3+1\)-dimensional Dirac operator.
 
-There is an elementary algebraic factorization available **after choosing** four Clifford directions. For example, on \(\mathbb C^4\otimes\mathbb C^2\), one may represent Euclidean \(\mathrm{Cl}_6\) by
+An algebraic \(4+2\) factorization of the complex Clifford module is possible after choosing four generators. On \(\mathbb C^4\otimes\mathbb C^2\), one may write
 \[
 \Gamma_a=\gamma_a^{(4)}\otimes\sigma_3\quad(a=1,\ldots,4),\qquad
 \Gamma_5=I_4\otimes\sigma_1,\qquad
-\Gamma_6=I_4\otimes\sigma_2,
+\Gamma_6=I_4\otimes\sigma_2.
 \]
-where the \(\gamma_a^{(4)}\) generate Euclidean \(\mathrm{Cl}_4\) and \(\sigma_i\) are Pauli matrices. This exhibits an eight-component six-dimensional spinor as a four-dimensional spinor factor with a two-component internal factor, relative to the chosen splitting.
+This is a valid representation identity for Euclidean \(\mathrm{Cl}_6\), but it is only an algebraic tensor factorization. It does not show that the six geometric Q6 axes possess an invariant four-plane, nor does it define a physical internal doublet.
 
-This algebraic representation does **not** select the four directions geometrically, remove the two extra derivatives, identify the internal factor with a physical doublet, or produce Lorentzian signature. A Wick rotation or a Lorentzian Clifford module is an additional analytic/algebraic choice; a physical time leg requires a geometric and dynamical construction.
+The relevant geometric symmetry result is instead T121. Its exact signed-axis \(A_5\)-representation on \(\mathbb R^6\) decomposes as
+\[
+\mathbb R^6=V_3\oplus V_{3'},\qquad
+P_3=\tfrac12I_6+\tfrac{\sqrt5}{10}B,\quad
+P_{3'}=\tfrac12I_6-\tfrac{\sqrt5}{10}B,\quad B^2=5I_6,
+\]
+where \(V_3,V_{3'}\) are inequivalent irreducible three-dimensional modules and the projectors commute with all 60 signed-axis actions. T147 supplies the corresponding Euclidean \(\mathrm{Spin}(6)\) module and describes the restriction to the \(\mathrm{Spin}(3)\times\mathrm{Spin}(3)\) subgroup. Thus the symmetry-adapted geometric split already established is \(3+3\), not \(4+2\).
 
-The T161 geometric spine itself lists the derivation of the time leg, the Lorentzian coframe and the continuum spinor limit as open obligations. Accordingly, the correct next theorem is not “Q6 gives Dirac in 3+1 dimensions”, but a conditional reduction theorem with explicit data:
-1. a specified rank-four distribution or coordinate split on the six-dimensional refinement;
-2. a compatible decomposition of the Clifford module and its chirality operators;
-3. a projection/constraint on the two internal directions, with domain and adjoint specified;
+We added an exact orbit–stabilizer audit of the proposed coordinate \(4+2\) split. The \(A_5\)-action is transitive on the 15 choices of a two-axis subset; each setwise stabilizer has order 4 and element orders \((1,2,2,2)\), hence is a Klein four subgroup. No coordinate \(4+2\) split is invariant under the full \(A_5\). More generally, because the T121 representation is a sum of two inequivalent irreducible 3D modules, it has no \(A_5\)-invariant four-dimensional subspace. This is an exact finite representation-theoretic obstruction to treating the algebraic \(4+2\) factorization as the geometrically selected Q6 reduction.
+
+Neither the \(3+3\) Euclidean split nor the algebraic \(4+2\) factorization removes derivatives, selects physical time, or produces Lorentzian signature. The T161 geometric spine still lists the time leg, Lorentzian coframe and continuum spinor limit as open obligations. The next theorem is therefore a conditional reduction theorem with explicit data:
+1. a specified rank-four Lorentzian distribution or a justified alternative reduction compatible with the \(A_5\)-adapted \(3+3\) carrier;
+2. a compatible Clifford-module decomposition and chirality operators;
+3. a projection/constraint on the discarded directions, with domain and adjoint specified;
 4. proof that the reduced operator is local, gauge covariant and self-adjoint (or has the stated Lorentzian Hamiltonian adjoint);
 5. convergence of the reduced resolvents to the target \(3+1\)-dimensional operator;
-6. an independent symmetry argument explaining why the chosen split is preserved by the relevant Q6/RGS group action.
+6. a derived time orientation, causal structure and symmetry action on the reduced bundle.
 
-Until these conditions are supplied, the reduction is **[OPEN]**.
+Until these conditions are supplied, the Lorentzian reduction is **[OPEN]**.
 
 ## 7. Chiral symmetry, index and anomaly: the next regulator bridge
 
@@ -199,7 +207,7 @@ These formulas specify a possible interface, not a result for Q6. The actual wor
 
 1. Reproduce T015–T020 from a clean checkout and record exact commit/workflow provenance.
 2. Build the six-dimensional Clifford decomposition above as an exact matrix test; verify all anticommutators and the chosen chirality conventions.
-3. Compute the commutant/stabilizer of the proposed four-plus-two split under the actual Q6 cellular automorphism representation; do not assume the split is symmetry invariant.
+3. The exact T121-induced (A_5) orbit–stabilizer calculation is now implemented: all 15 coordinate two-axis subsets form one orbit, with stabilizer (V_4) of order 4. The proposed (4+2) split is therefore not (A_5)-invariant; T121's inequivalent (3+3) decomposition is the symmetry-adapted Euclidean split. The Lorentzian/time reduction remains open.
 4. Define the reduced operator before computing its spectrum; compare projected and unprojected resolvents on manufactured smooth sections.
 5. For overlap/Ginsparg–Wilson, first prove or numerically explore a kernel gap only on explicitly declared finite backgrounds; keep numerical evidence separate from a uniform theorem.
 6. Keep the 64-state base graph, the \(Q_{6,n}^{\rm cyc}\) refinement, and any future \(3+1\) reduced family under distinct names and distinct provenance records.
@@ -212,6 +220,9 @@ These formulas specify a possible interface, not a result for Q6. The actual wor
 - T017 — theorems/T017-q6-dirac-refinement.md
 - T019 — theorems/T019-q6-free-strong-resolvent.md
 - T020 — theorems/T020-gauge-covariant-q6-strong-resolvent.md
+- T121 — theorems/T121-icosahedral-a5-action-on-q6-clifford-module.md (exact golden (3+3') decomposition)
+- T147 — theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md (Euclidean Spin(6) module and (3+3) restriction)
+- Exact (A_5) (4+2) split stabilizer audit — audits/q6_a5_four_plus_two_stabilizer.py; tests/test_q6_a5_four_plus_two_stabilizer.py
 - Compatibility matrix — open-problems/Q6-T012-T017-COMPATIBILITY-MATRIX.md
 - Gauge-covariant Wilson construction — open-problems/Q6-GAUGE-COVARIANT-WILSON-OPERATOR.md
 - Programme-wide geometric spine — docs/T161_PROGRAMME_WIDE_INTEGRATION_MAP_2026-11-27.md
