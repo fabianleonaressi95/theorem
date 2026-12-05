@@ -60,10 +60,12 @@ def run_mutual_near_pair_audit(*, source_segments=64, subdivisions=3,
                                "the longer segment length, 2 times core radius)"),
             "candidate_filter": ("midpoint-distance upper bound followed by exact "
                                  "segment-to-segment distance"),
-            "adaptive_rule": "Gauss order 12; rtol 1e-5; atol 1e-14; max_panels 32",
+            "adaptive_rule": "Gauss order 12; rtol 1e-5; atol 1e-14; max_panels 32 for separated near pairs",
+            "very_near_rule": ("closest-point Duffy map for centreline distance <= 4 core radii; "
+                               "near-parallel pairs with sin(angle) < 0.05 remain midpoint"),
             "limitations": ("reduced 20/5-turn study; a-posteriori adaptive criterion; "
-                            "not a rigorous error bound; no finite conductor or "
-                            "experimental validation"),
+                            "not a rigorous error bound; near-parallel very-near pairs "
+                            "remain midpoint; no finite conductor or experimental validation"),
         },
         "measurements": {
             "baseline_wall_time_s": float(base["wall_time_s"]),
