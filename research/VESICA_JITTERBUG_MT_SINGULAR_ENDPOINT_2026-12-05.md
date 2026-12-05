@@ -1,7 +1,7 @@
 # HEUREKA M_T singular endpoint: labelled-limit Jacobian audit
 
 **Date:** 5 December 2026  
-**Status:** endpoint rank computed for the labelled one-sided limiting mechanism; not the rank of a mechanically welded endpoint.
+**Status:** endpoint construction and rank audit implemented; CI result pending. The target is the labelled one-sided limiting mechanism, not a mechanically welded endpoint.
 
 ## Why a separate endpoint model is required
 
