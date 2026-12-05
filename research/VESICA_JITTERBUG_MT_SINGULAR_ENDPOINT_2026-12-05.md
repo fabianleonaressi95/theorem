@@ -25,7 +25,7 @@ and determine rank using the scale-aware SVD tolerance
 
 ## Verified result
 
-GitHub Actions run [47550782112](https://github.com/fabianleonaressi95/theorem/actions/runs/47550782112) passed the HEUREKA mechanical-generator workflow, including the endpoint audit and its unit test.
+GitHub Actions run [47550961623](https://github.com/fabianleonaressi95/theorem/actions/runs/47550782112) passed the HEUREKA mechanical-generator workflow, including the endpoint audit and its unit test.
 
 | Quantity | Result |
 |---|---:|
