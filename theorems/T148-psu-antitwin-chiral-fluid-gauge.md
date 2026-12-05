@@ -1,7 +1,7 @@
 # T148 — PSU–Anti-Twin chiral fluid gauge: right/left locking on the two Q6 sheets
 
 **Classification:** exact finite representation and conjugate-link identities; proposed physical identification of chirality with sheet index; continuum fluid dynamics and mass generation remain conditional.  
-**Dependencies:** T016, T063, T129, T146, T147 and the prior PSU/Anti-Twin two-sheet audit.
+**Dependencies:** T016, T063, [T129 — Q6 cut-and-project shape map](T129-q6-cut-project-purcell-shape-map.md), [T146 — Q6–IVM–PSU spinorial lift](T146-q6-ivm-psu-spinorial-lift.md), [T147 — Spinorial RGS–Q6 Spin(6) lift](T147-spinorial-rgs-q6-spin6-dirac-antitwin.md) and the prior PSU/Anti-Twin two-sheet audit.
 
 ## 1. Preserve the existing two-sheet data
 
