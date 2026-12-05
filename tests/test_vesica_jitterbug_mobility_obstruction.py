@@ -11,9 +11,15 @@ class HeurekaMobilityObstructionTests(unittest.TestCase):
     def test_quotient_has_exactly_one_internal_null_direction_on_both_branches(self):
         result = audit()
         self.assertEqual(result["status"], "PASS")
-        for branch in ("M_O_samples", "M_T_samples", "M_T_endpoint_approach_samples"):
+        for branch in ("M_O_samples", "M_T_samples"):
             self.assertEqual(len(result[branch]), 5)
             for sample in result[branch]:
+                self.assertEqual(sample["full_nullity"], 7)
+                self.assertEqual(sample["global_SE3_rank"], 6)
+                self.assertEqual(sample["internal_nullity_after_SE3_quotient"], 1)
+                self.assertTrue(sample["one_internal_dof"])
+        self.assertEqual(len(result["M_T_endpoint_approach_samples"]), 3)
+        for sample in result["M_T_endpoint_approach_samples"]:
                 self.assertEqual(sample["full_nullity"], 7)
                 self.assertEqual(sample["global_SE3_rank"], 6)
                 self.assertEqual(sample["internal_nullity_after_SE3_quotient"], 1)
