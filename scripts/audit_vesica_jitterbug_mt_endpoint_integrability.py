@@ -148,6 +148,8 @@ def audit():
         for j in range(i+1,3):
             mixed[f"{i}-{j}"]=[{"h":h,**_compat(J,_Hmix(poses,records,bodies,dirs[i],dirs[j],h))} for h in steps]
     quadratic_search=_quadratic_kernel_search(J,poses,records,bodies,dirs)
+    candidate=sum(quadratic_search["best_candidate"]["unit_kernel_coordinates"][i]*dirs[i] for i in range(3))
+    candidate_compatibility=[{"h":h,**_compat(J,_H(poses,records,bodies,candidate,h))} for h in steps]
     eps=2e-7; eye=np.eye(J.shape[1]); cols=[]
     for k in range(J.shape[1]):
         cols.append((_residual(_move(poses,bodies,eye[:,k],eps),records)-_residual(_move(poses,bodies,eye[:,k],-eps),records))/(2*eps))
@@ -157,7 +159,7 @@ def audit():
       "internal_kernel_dimension":int(K.shape[1]),"rank_tolerance":float(tol),
       "base_constraint_residual":float(np.linalg.norm(f0)),"finite_difference_jacobian_relative_error":err,
       "finite_difference_steps":list(steps),"directional_second_order_compatibility":directional,
-      "mixed_second_order_compatibility":mixed,"all_direction_quadratic_search":quadratic_search,
+      "mixed_second_order_compatibility":mixed,"all_direction_quadratic_search":quadratic_search,"best_candidate_direction_compatibility":candidate_compatibility,
       "interpretation":"Solve J a=-D2F[v,v] and J a_ij=-D2F[v_i,v_j]. Nonzero least-squares residuals are second-order obstructions in this coordinate chart; small residuals are necessary but not sufficient for finite integrability.",
       "epistemic_status":"NUMERICAL_SECOND_ORDER_COMPATIBILITY_TEST; NOT_FINITE_MOTION_PROOF"}
 
