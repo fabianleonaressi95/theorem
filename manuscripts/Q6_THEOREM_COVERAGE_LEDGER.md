@@ -1,18 +1,18 @@
 # Live theorem inventory and article proof-coverage ledger
 
-**Snapshot:** 4 December 2026  
-**Branch:** `paper/q6-discrete-laws-synthesis-2026-12-04`  
+**Snapshot:** 5 December 2026 (register rebuild branch)  
+**Branch:** `fix/regenerate-theorem-register-2026-12-05`  
 **Purpose:** reconcile the live primary theorem tree with the generated register and track article coverage without treating heuristic labels as author-certified.
 
 ## 1. Inventory reconciliation
 
 - Live `theorems/` tree: **311 Markdown files** (root plus `number_theory/` and `spectral/`).
-- Generated `docs/THEOREM_MASTER_REGISTER.md`: **284 unique registered file paths**.
-- Live files absent from the register: **27**.
+- Generated register on the rebuild branch: **311 unique registered file paths**.
+- Live files absent from the rebuilt register: **0** (the 27 previously absent paths have been added).
 - Older 24-November crosswalk snapshot: 239 records.
 - 27-November dependency graph snapshot: 280 records.
 
-The 27 missing paths below are not silently discarded. The master register must be regenerated or otherwise reconciled, and the 27-chapter proof map must be refreshed against the live tree. The register's status column is heuristic; it is reproduced here only as an index hint, not as an epistemic certification.
+The 27 paths identified in the original main snapshot are retained below and now have rows in the regenerated register on this branch. Their status column remains heuristic and is reproduced only as an index hint, not as an epistemic certification. Main is not updated until the rebuild PR is merged.
 
 ## 2. Live file-by-file ledger
 
@@ -73,7 +73,7 @@ The 27 missing paths below are not silently discarded. The master register must 
 | `theorems/MQM1-q6-quantum-geometry-backreaction.md` | heuristic: PROVED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/MQM1-rgs-metric-reference.md` | heuristic: CANDIDATE | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/MQM2-dynamical-rgs-q6-symmetry.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/Q6-hexagram-cubical-betti-bridge.md` | UNREGISTERED — absent from current master register | A.1–A.3 — Q6 cubical counts and Betti bridge; implementation certificate still separate |
+| `theorems/Q6-hexagram-cubical-betti-bridge.md` | registered on rebuild branch (heuristic row) | A.1–A.3 — Q6 cubical counts and Betti bridge; implementation certificate still separate |
 | `theorems/Q6_FACE_COCHAINS_HODGE_GREEN_KUBO_2026-11-23.md` | heuristic: CONDITIONAL | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/Q6_GREEN_KUBO_KRYSTALLO_SCALE_BRIDGE_2026-11-23.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/RGS_HALF_SCALE_CARRIER_PROPOSITION_2026-11-24.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
@@ -114,7 +114,7 @@ The 27 missing paths below are not silently discarded. The master register must 
 | `theorems/T014-q6-graph-dirac-gauge-covariance.md` | heuristic: CONDITIONAL | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T015-q6-clifford-free-spectrum.md` | heuristic: OPEN | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T016-nielsen-ninomiya-q6-audit.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T016-nielsen-ninomiya.md` | UNREGISTERED — absent from current master register | H.6 — Nielsen–Ninomiya hypothesis boundary; finite Q6 is not a counterexample |
+| `theorems/T016-nielsen-ninomiya.md` | registered on rebuild branch (heuristic row) | H.6 — Nielsen–Ninomiya hypothesis boundary; finite Q6 is not a counterexample |
 | `theorems/T017-q6-dirac-refinement.md` | heuristic: CONDITIONAL | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T019-q6-free-strong-resolvent.md` | heuristic: PROVED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T020-gauge-covariant-q6-strong-resolvent.md` | heuristic: PROVED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
@@ -236,7 +236,7 @@ The 27 missing paths below are not silently discarded. The master register must 
 | `theorems/T113G-cut-project-symmetry-rank-two-isotropy.md` | heuristic: EXACT_CERTIFICATE | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T113H-metric-variation-control-suite.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T113I-ekn-solid-nonlinear-tail-and-mass.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T113J-icosahedral-phonon-phason-green-operator.md` | UNREGISTERED — absent from current master register | Pending thematic/dependency review; not included by analogy |
+| `theorems/T113J-icosahedral-phonon-phason-green-operator.md` | registered on rebuild branch (heuristic row) | Pending thematic/dependency review; not included by analogy |
 | `theorems/T114-q6-gauge-covariant-cubical-dirac-kaehler.md` | heuristic: PROVED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T115-rgs-curved-clifford-coframe-identity.md` | heuristic: PROVED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T116-nondegenerate-kathara-q6-integral-chain-map.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
@@ -277,12 +277,12 @@ The 27 missing paths below are not silently discarded. The master register must 
 | `theorems/T144-2i-molien-cumulative-hilbert-odd-degree-correspondence.md` | heuristic: CONDITIONAL | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T145-square-reflection-prism-biverse-rgs-carrier.md` | heuristic: CONDITIONAL | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T146-dodecahedral-dual-q6-barycentre-spectral-audit.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T146-q6-ivm-psu-spinorial-lift.md` | UNREGISTERED — absent from current master register | H.1A — exact golden signed-vector/cut-project column identity; IVM identification remains open |
+| `theorems/T146-q6-ivm-psu-spinorial-lift.md` | registered on rebuild branch (heuristic row) | H.1A — exact golden signed-vector/cut-project column identity; IVM identification remains open |
 | `theorems/T147-golden-tangential-spectrum-fibonacci-period-two.md` | heuristic: PROVED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md` | UNREGISTERED — absent from current master register | H.5 — finite Spin(6) Clifford and chiral representation identities |
+| `theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md` | registered on rebuild branch (heuristic row) | H.5 — finite Spin(6) Clifford and chiral representation identities |
 | `theorems/T148-elliptic-order-three-fibonacci-period-two-singularity.md` | heuristic: PROVED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T148-psu-antitwin-chiral-fluid-gauge.md` | UNREGISTERED — absent from current master register | H.5 — exact sheet/chirality lock projector; continuous gauge and dynamics conditional |
-| `theorems/T149-q6-clifford-graph-dirac-spectrum.md` | UNREGISTERED — absent from current master register | H.6 — exact bare graph-Dirac spectrum and no-low-energy-cone result |
+| `theorems/T148-psu-antitwin-chiral-fluid-gauge.md` | registered on rebuild branch (heuristic row) | H.5 — exact sheet/chirality lock projector; continuous gauge and dynamics conditional |
+| `theorems/T149-q6-clifford-graph-dirac-spectrum.md` | registered on rebuild branch (heuristic row) | H.6 — exact bare graph-Dirac spectrum and no-low-energy-cone result |
 | `theorems/T149-supergolden-dodecahedral-whitney-hodge.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T149-symmetric-fibonacci-fricke-period-three-period-six-orbits.md` | heuristic: OPEN | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T150-d6-fibonacci-hexagram-antipodal-two-sheet-correspondence.md` | heuristic: CONDITIONAL | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
@@ -293,40 +293,40 @@ The 27 missing paths below are not silently discarded. The master register must 
 | `theorems/T154-rgs-spatial-coframe-constraint-splitting.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T155-dodecahedral-gauss-map-levi-civita-hodge.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T155-rhombic-cuboctahedron-snub-cube-transition.md` | heuristic: OPEN | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T156-h4-600cell-molien-green-comparison.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review |
+| `theorems/T156-h4-600cell-molien-green-comparison.md` | registered on rebuild branch (heuristic row) | Pending card-level dependency review |
 | `theorems/T156-rhombicuboctahedron-snub-cube-incidence.md` | heuristic: OPEN | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T156-vesica-mobius-elastic-farey-half.md` | heuristic: CANDIDATE | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T157-2i-cayley-600cell-exact-spectrum.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review |
+| `theorems/T157-2i-cayley-600cell-exact-spectrum.md` | registered on rebuild branch (heuristic row) | Pending card-level dependency review |
 | `theorems/T157-full-covariant-whitney-curvature.md` | heuristic: NUMERICALLY_VERIFIED | F.3 — exact curvature-defect composition; finite link model |
 | `theorems/T157-vertex-fixed-metric-obstruction-jitterbug.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T158-c6-subgroups-and-restrictions.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review |
-| `theorems/T158-exact-molien-green-spectral-transform.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review |
+| `theorems/T158-c6-subgroups-and-restrictions.md` | registered on rebuild branch (heuristic row) | Pending card-level dependency review |
+| `theorems/T158-exact-molien-green-spectral-transform.md` | registered on rebuild branch (heuristic row) | Pending card-level dependency review |
 | `theorems/T158-interior-pullback-covariant-whitney.md` | heuristic: NUMERICALLY_VERIFIED | F.3 — numerical interior-transport mass audit only |
 | `theorems/T158-standard-snub-cube-twist-angle.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/T159-curved-feec-mesh-refinement.md` | heuristic: NUMERICALLY_VERIFIED | F.3 — numerical four-level spectral refinement only |
-| `theorems/T159-full-molien-periodic-green.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review |
+| `theorems/T159-full-molien-periodic-green.md` | registered on rebuild branch (heuristic row) | Pending card-level dependency review |
 | `theorems/T159-vertex-fixed-metric-obstruction-jitterbug.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T160-covariant-gradient-galerkin.md` | UNREGISTERED — absent from current master register | Pending numerical Galerkin review; not a convergence theorem |
-| `theorems/T160-covariant-whitney-commuting-defect.md` | UNREGISTERED — absent from current master register | F.3 — numerical finite-difference commutator only |
+| `theorems/T160-covariant-gradient-galerkin.md` | registered on rebuild branch (heuristic row) | Pending numerical Galerkin review; not a convergence theorem |
+| `theorems/T160-covariant-whitney-commuting-defect.md` | registered on rebuild branch (heuristic row) | F.3 — numerical finite-difference commutator only |
 | `theorems/T160-standard-snub-cube-twist-angle.md` | heuristic: NUMERICALLY_VERIFIED | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/T160-vesica-frame-naturality.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review |
-| `theorems/T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift.md` | UNREGISTERED — absent from current master register | H.1–H.2 — zonotope identity, Lorentzian carrier and IVM separation |
-| `theorems/T162-q6-barycentric-gradient-lorentzian-lift.md` | UNREGISTERED — absent from current master register | H.2A — exact affine gradient patch and 4-simplex barycentric covariance; general-field residual open |
-| `theorems/T162-refined-covariant-whitney-commuting-defect.md` | UNREGISTERED — absent from current master register | F.3 — numerical near-first-order scaling only |
-| `theorems/T163-q6-golden-cut-project-lorentzian-4complex.md` | UNREGISTERED — absent from current master register | H.2/H.3 — finite Lorentzian 4-complex and branching obstruction |
-| `theorems/T164-quaternionic-three-branch-spin-resolution.md` | UNREGISTERED — absent from current master register | H.3–H.4 — local junction context; global PL resolution remains open |
-| `theorems/T165-biquaternionic-lorentzian-spin-lift.md` | UNREGISTERED — absent from current master register | H.5 — exact SL(2,C) Lorentz spin representation |
-| `theorems/T166-q6-vertex-link-pl-obstruction.md` | UNREGISTERED — absent from current master register | H.3 — exact vertex-link homology obstruction |
-| `theorems/T167-q6-square-complex-4d-handlebody-thickening.md` | UNREGISTERED — absent from current master register | H.4 — square-spine 4D handlebody construction; higher-cell extension open |
-| `theorems/T168-q6-deterministic-square-attaching-words.md` | UNREGISTERED — absent from current master register | H.4 — deterministic attaching words; canonical framing open |
-| `theorems/T169-q6-lorentzian-sl2c-cartan-links.md` | UNREGISTERED — absent from current master register | H.7 — finite SL(2,C) Cartan link ansatz; action/continuum open |
-| `theorems/T170-q6-4skeleton-homological-manifold-obstruction.md` | UNREGISTERED — absent from current master register | H.3 — exact H4=Z^11 global manifold-preserving no-go |
+| `theorems/T160-vesica-frame-naturality.md` | registered on rebuild branch (heuristic row) | Pending card-level dependency review |
+| `theorems/T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift.md` | registered on rebuild branch (heuristic row) | H.1–H.2 — zonotope identity, Lorentzian carrier and IVM separation |
+| `theorems/T162-q6-barycentric-gradient-lorentzian-lift.md` | registered on rebuild branch (heuristic row) | H.2A — exact affine gradient patch and 4-simplex barycentric covariance; general-field residual open |
+| `theorems/T162-refined-covariant-whitney-commuting-defect.md` | registered on rebuild branch (heuristic row) | F.3 — numerical near-first-order scaling only |
+| `theorems/T163-q6-golden-cut-project-lorentzian-4complex.md` | registered on rebuild branch (heuristic row) | H.2/H.3 — finite Lorentzian 4-complex and branching obstruction |
+| `theorems/T164-quaternionic-three-branch-spin-resolution.md` | registered on rebuild branch (heuristic row) | H.3–H.4 — local junction context; global PL resolution remains open |
+| `theorems/T165-biquaternionic-lorentzian-spin-lift.md` | registered on rebuild branch (heuristic row) | H.5 — exact SL(2,C) Lorentz spin representation |
+| `theorems/T166-q6-vertex-link-pl-obstruction.md` | registered on rebuild branch (heuristic row) | H.3 — exact vertex-link homology obstruction |
+| `theorems/T167-q6-square-complex-4d-handlebody-thickening.md` | registered on rebuild branch (heuristic row) | H.4 — square-spine 4D handlebody construction; higher-cell extension open |
+| `theorems/T168-q6-deterministic-square-attaching-words.md` | registered on rebuild branch (heuristic row) | H.4 — deterministic attaching words; canonical framing open |
+| `theorems/T169-q6-lorentzian-sl2c-cartan-links.md` | registered on rebuild branch (heuristic row) | H.7 — finite SL(2,C) Cartan link ansatz; action/continuum open |
+| `theorems/T170-q6-4skeleton-homological-manifold-obstruction.md` | registered on rebuild branch (heuristic row) | H.3 — exact H4=Z^11 global manifold-preserving no-go |
 | `theorems/TSMR-C-I_iching_golden_q6_lift.md` | heuristic: EXACT_CERTIFICATE | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/TSMR-C_cumulative_morphodynamics.md` | heuristic: CONDITIONAL | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/TSMR-F_multifractal_morphological_equation.md` | heuristic: CANDIDATE | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/TSMR-H_half_balance_fractal_pentagon.md` | heuristic: CONDITIONAL | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/TSMR-I_singular_cumulative_pentagonal_lift.md` | heuristic: CONDITIONAL | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
-| `theorems/number_theory/gauss_phase_cyclotomic_intersection_q5_q7_q13.md` | UNREGISTERED — absent from current master register | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
+| `theorems/number_theory/gauss_phase_cyclotomic_intersection_q5_q7_q13.md` | registered on rebuild branch (heuristic row) | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/spectral/mckay_affine_e8_binary_icosahedral.md` | heuristic: OPEN | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 | `theorems/spectral/poincare_s3_2i_multiplicities.md` | heuristic: EXACT_CERTIFICATE | Pending card-level dependency review; not yet classified for inclusion or exclusion. |
 
@@ -364,7 +364,7 @@ The 27 missing paths below are not silently discarded. The master register must 
 
 A row marked with an appendix reference means proof text or a numerical/open-boundary discussion has been added; it does not mean the entire source card has been exhausted. Every remaining row is pending a card-level dependency decision. Before release:
 
-1. regenerate/reconcile the primary register so all 311 live files are represented;
+1. verify the regenerated primary register remains in exact one-to-one parity with all 311 live files;
 2. inspect the full source card and its proof/test/artifact references;
 3. assign each record a final disposition: core proof, standard law, exact certificate, numerical result, conditional/candidate/open, or independent/out of scope;
 4. for every included result, verify that the article reproduces all hypotheses and the complete derivation needed downstream;
@@ -376,4 +376,4 @@ No aggregate status count is used as evidence in this ledger.
 
 ## Generated master-register integrity
 
-The current primary master-register artifacts are concatenated snapshots: Markdown has 564 table rows / 284 unique theorem paths; CSV has two headers (18-column legacy and 19-column current) and 564 data rows / 284 unique paths. The current generator writes one 19-column schema in overwrite mode. Regenerate from the 311-file tree; do not hand-edit. Required postcondition: exactly one header, 311 unique paths, one row per path, and exact Markdown/CSV path parity.
+The original main-snapshot artifacts were concatenated (564 Markdown rows / 284 unique paths; two CSV headers and 564 data rows / 284 unique paths). On this branch they have been regenerated from the 311 live source paths using the current 19-column schema. Post-generation verification: one CSV header, 311 CSV data rows, 311 unique paths in each format, and exact CSV/Markdown path-set parity. No theorem status was promoted; the 27 new rows use the generator's existing heuristic classification.
