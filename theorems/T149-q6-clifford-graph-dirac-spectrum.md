@@ -1,7 +1,7 @@
 # T149 — Q6 Clifford graph operator: exact finite spectrum and no low-energy Dirac cone
 
 **Classification:** exact finite-matrix theorem, with numerical audit of gauge covariance and sheet conjugation. This operator is a diagnostic baseline, not the physical continuum Dirac operator.  
-**Dependencies:** Q6 six-cube incidence; T147 Cl(6)/Spin(6); T148 PSU–Anti-Twin chiral-fluid decomposition.
+**Dependencies:** Q6 six-cube incidence; [T147 — Spinorial RGS–Q6 Spin(6) lift](T147-spinorial-rgs-q6-spin6-dirac-antitwin.md) (Cl(6)/Spin(6)); [T148 — PSU–Anti-Twin chiral fluid gauge](T148-psu-antitwin-chiral-fluid-gauge.md) (two-sheet chiral-fluid decomposition).
 
 ## 1. Oriented Q6 partial shifts
 
