@@ -99,13 +99,21 @@ def test_repository_audit_uses_only_declared_dependency_metadata():
         for r in records
     )
 
-    # T097 explicitly declares T093–T095; T095 is genuinely unresolved.
-    assert any(
-        r["source_path"] == "theorems/T097-barycentric-kinematic-frank-burgers-law.md"
-        and r.get("token") == "T095"
-        and r["status"] == "unresolved"
-        for r in records
-    )
+    # The historical T095 adapter was implemented in T094 and its
+    # prescribed two-core fixture. All three former T095 declarations now
+    # resolve to the actual T094 source rather than an invented card.
+    assert audit["ambiguous_references"] == 0
+    assert audit["unresolved_references"] == 0
+    assert not any(r.get("token") == "T095" for r in records)
+    for source in (
+        "theorems/T096-airy-strain-holonomy-nonidentifiability.md",
+        "theorems/T097-barycentric-kinematic-frank-burgers-law.md",
+    ):
+        assert any(
+            r["source_path"] == source
+            and r.get("target_path") == "theorems/T094-se2-holonomy-morandotti-audit.md"
+            for r in records
+        )
 
     # A numeric range includes every card with a display ID inside that
     # range. Duplicate T099 records are all members of S011's T091–T107 range.
@@ -145,6 +153,12 @@ def test_generator_dependency_index_uses_exact_paths():
         for dependencies in index.values()
         for dependency in dependencies
     )
-    assert "unresolved:T095" in index[
-        "theorems/T097-barycentric-kinematic-frank-burgers-law.md"
-    ]
+    assert (
+        "theorems/T094-se2-holonomy-morandotti-audit.md"
+        in index["theorems/T097-barycentric-kinematic-frank-burgers-law.md"]
+    )
+    assert not any(
+        dependency.startswith("unresolved:")
+        for dependencies in index.values()
+        for dependency in dependencies
+    )
