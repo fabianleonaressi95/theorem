@@ -10,9 +10,8 @@ It brings together source literature, manuscript records, reproducible computati
 
 - **Purpose:** canonical home for theorem-level mathematics of the RGS–PSU–PRISM–Q6 programme — statements, proofs, audits, dependency graphs. Experimental software, datasets and application code live in companion repositories (see `docs/project/`).
 - **Theorem register:** every card under `theorems/` is inventoried in **[docs/THEOREM_MASTER_REGISTER.md](docs/THEOREM_MASTER_REGISTER.md)** / **[.csv](docs/THEOREM_MASTER_REGISTER.csv)** — one row per card, with epistemic status, proof type, verification scripts/tests, dependencies and limits. Regenerate with `python3 scripts/build_theorem_register.py`; validate with `python3 scripts/check_theorem_register.py`.
-- **Cards:** the current theorem tree contains **311 Markdown records** under `theorems/` (including `theorems/spectral/`); the generated CSV and Markdown registers each contain 311 unique paths. The current status distribution remains heuristic and must be read with its epistemic caveat.
-- **Known numbering issue:** legacy display IDs are still reused by multiple files. Explicit dependency metadata now resolves to exact theorem paths; bare display IDs must not be used as unique keys. The register preserves the display ID and a unique `record_key` (the full filename stem). Renumbering theorem titles remains an author decision.
-- **Explicit dependencies:** [the 5 December 2026 audit](docs/EXPLICIT_DEPENDENCY_AUDIT_2026-12-05.md) records 188 declared references: 185 resolved to exact paths, zero ambiguous and three unresolved `T095` references. Incidental ID mentions in prose are not dependencies.
+- **Cards:** the live 27-November-2026 `main` tree contains **284 Markdown records** under `theorems/` (including `theorems/spectral/`). The status distribution in the checked-in master register is an older snapshot and must be regenerated with `python3 scripts/build_theorem_register.py` before quoting current status totals. Preserve full filename stems because legacy display IDs are reused.
+- **Known numbering issue:** some legacy card prefixes are reused by multiple files, including T154 and T155. The register preserves display IDs but now adds a unique `record_key` (the full filename stem) alongside the file path; graph node IDs use the same slug-based distinction. Renumbering theorem titles remains an author decision.
 - **Reproduce checks:** `python3 -m pytest tests/` (unit tests), `python3 scripts/check_theorem_register.py` (register consistency), plus per-workflow audit scripts under `scripts/` and `audits/`.
 - **Declared limits:** no card is EXPERIMENTALLY VALIDATED; numerical audits are not proofs; quarantined/unverified material is preserved under `archive/` rather than deleted.
 
@@ -802,6 +801,10 @@ The MQ programme records exact quantum-tetrahedron results (MQ-002/003) and a fi
 - [Discrete Cartan construction proposal](research/DISCRETE_CARTAN_Q6_PSU_ANTITWIN_CONSTRUCTION_PROPOSAL_2026-11-27.md) — defines Lorentz links, edge coframes, face holonomy, transported coframe closure, gauge covariance, Bianchi obligations, spin-lift gates and the separation of Riemann–Cartan, teleparallel and torsion-free branches. Status: proposal/open, not a proved physical bridge.
 
 The Cartan proposal now includes an exact affine Poincare boundary identity on a tetrahedral 3-cell, with its finite-complex audit in the companion implementation repository. The identity is not promoted to a continuum Bianchi theorem.
+
+
+- **Explicit theorem dependencies:** dependencies are taken only from declared card-header metadata, not incidental T### mentions in prose. Resolved references use exact `theorems/...md` paths; unresolved and ambiguous references remain explicit in the generated register.
+- **Dependency provenance audit:** [5 December 2026 report](docs/EXPLICIT_DEPENDENCY_AUDIT_2026-12-05.md); source-declared references are provenance links, not independently established logical implications.
 
 ## Ecosystem
 
