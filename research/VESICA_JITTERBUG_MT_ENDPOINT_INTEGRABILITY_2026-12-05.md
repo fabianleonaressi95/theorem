@@ -30,13 +30,15 @@ A deterministic multistart optimization over the unit sphere in the three-dimens
 \[
 (x_1,x_2,x_3)\simeq(0.7620293,0.4922242,0.4207454),
 \]
-with projected cokernel obstruction norm \(1.62\times10^{-8}\) at \(h=10^{-4}\). Thus the quadratic obstruction map has at least one numerically near-zero direction, despite the basis vectors individually having nonzero obstruction. The candidate must be checked at all three step sizes; the search is not a certified global classification of the zero set.
+with projected cokernel obstruction norm \(1.62\times10^{-8}\) at \(h=10^{-4}\). Thus the quadratic obstruction map has at least one numerically near-zero direction, despite the basis vectors individually having nonzero obstruction. The candidate is independently compared with one-sided finite-difference tangents of the reconstructed interior M_T branch. The absolute alignment is (0.9999996700,0.9999999175,0.9999999794) for (delta=2cdot10^{-4},10^{-4},5cdot10^{-5}), respectively. This identifies the near-zero quadratic-obstruction direction with the limiting interior branch tangent to numerical precision. The candidate second-order relative obstruction is (4.75	imes10^{-8},5.59	imes10^{-8},7.31	imes10^{-7}) at the same steps. The multistart search is not a certified global classification of the zero set.
 
 ## Reproduction
 
 Run:
 - python scripts/audit_vesica_jitterbug_mt_endpoint_integrability.py
 - python -m unittest tests.test_vesica_jitterbug_mt_endpoint_integrability -v
+
+The expanded HEUREKA workflow, including the branch-tangent comparison and regression test, passed on the updated branch.
 
 ## Epistemic limits
 
