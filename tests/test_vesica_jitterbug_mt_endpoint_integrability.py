@@ -13,6 +13,9 @@ class MTEndpointIntegrabilityTests(unittest.TestCase):
         self.assertLess(r["finite_difference_jacobian_relative_error"],2e-6)
         self.assertEqual(set(r["directional_second_order_compatibility"]),{"0","1","2"})
         self.assertEqual(set(r["mixed_second_order_compatibility"]),{"0-1","0-2","1-2"})
+        candidate=r["all_direction_quadratic_search"]["best_candidate"]
+        self.assertLess(candidate["projected_obstruction_norm"],1e-5)
+        self.assertLess(max(x["relative_obstruction"] for x in r["best_candidate_direction_compatibility"]),1e-5)
         for rows in list(r["directional_second_order_compatibility"].values())+list(r["mixed_second_order_compatibility"].values()):
             self.assertEqual(len(rows),3)
             for row in rows:
