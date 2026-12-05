@@ -1,6 +1,6 @@
 # Explicit theorem dependency audit — 5 December 2026
 
-**Source snapshot:** primary repository branch `fix/register-explicit-dependency-paths-2026-12-05`, successfully audited at commit `a44ac2a1a279110df7d673bf42093ef0afa0a847`.
+**Source snapshot:** primary repository branch `fix/register-explicit-dependency-paths-2026-12-05`, successfully audited at commit `a44ac2a1a279110df7d673bf42093ef0afa0a847`. The regenerated CSV was committed as `a534d3c41ca325a6f4a88793b844fa11d1020fd3`.
 
 **Scope:** dependency declarations in explicit card-header metadata only. Prose mentions, comparisons, bibliography entries and examples are not dependencies.
 
