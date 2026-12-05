@@ -243,7 +243,7 @@ def interval_lu_minor(poly_matrix, rows, cols, lo, hi):
     return True, str(min_pivot_lower), n
 
 
-def certify(poly_matrix, rows, cols, max_depth=5):
+def certify(poly_matrix, rows, cols, max_depth=8):
     pending = [(float(LOWER), float(UPPER), 0)]
     accepted = []
     failed = []
