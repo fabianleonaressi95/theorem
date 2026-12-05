@@ -87,3 +87,25 @@ No physical time law, actuator model, load response, material constitutive law, 
 **NUMERICALLY RECONSTRUCTED:** branch tangent, 24 hinge rates, point-velocity and transverse-angular-velocity residuals, and finite-difference refinement.
 
 **CANDIDATE / OPEN:** identification of the finite centroid-ray transporter with a mechanical connection; construction of a principal-bundle or Cartan connection; holonomy and curvature; continuum limit and physical interpretation.
+
+
+## Hinge-derived relative panel spin: an exact elimination identity
+
+For one binary DAP sector, let the two incident panel hinge axes be the oriented unit vectors \\(u_0,u_1\\), and let the corresponding signed hinge rates along the Stachel branch parameter be \\(\\dot\\alpha_0,\\dot\\alpha_1\\). The revolute constraints give
+
+\\[
+\\omega_{p_0}-\\omega_D=\\dot\\alpha_0u_0,
+\\qquad
+\\omega_{p_1}-\\omega_D=\\dot\\alpha_1u_1.
+\\]
+
+Subtracting eliminates the unobserved/common DAP angular velocity:
+
+\\[
+\\boxed{\\omega_{p_1}-\\omega_{p_0}
+=\\dot\\alpha_1u_1-\\dot\\alpha_0u_0.}
+\\]
+
+This is the mechanically induced relative angular-velocity vector for that panel pair, not a guessed centroid-ray axis. The updated audit now exports both the direct body-twist difference and the hinge-rate reconstruction, the two world hinge axes, and the panel identifiers; the regression test checks their agreement at the reference configuration and the full five-point audit checks the residual gate.
+
+**Interpretation boundary:** this identity determines an instantaneous relative spin on the ideal HEUREKA M_O branch, with derivatives per unit branch parameter. It does not by itself define a finite transporter between configurations. A finite \\(SO(3)\\) link requires integrating a specified angular-velocity field along a parameterized path, with a declared left/right trivialization and endpoint convention. The Stachel branch parameter is not physical time, and the 12 binary DAP sectors have not yet been identified with the six selected Vesica C6 contacts. Therefore no C6 holonomy or P2 spectral quotient is claimed here.
