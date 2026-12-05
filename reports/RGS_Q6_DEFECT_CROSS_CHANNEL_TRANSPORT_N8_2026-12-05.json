@@ -1,0 +1,447 @@
+{
+  "title": "RGS-Q6 codifferential-defect cross-channel transport through n=8",
+  "date": "2026-12-05",
+  "status": "ARCHIVE_REPLAYED_FINITE_LEVELS_N1_TO_N8; NO_CONTINUUM_CLAIM",
+  "archive_sha256": {
+    "188D_FINAL_BUNDLE.zip": "a2660035925a63e04e63ba2ccf15496fb2ef76be75dd3ad9c814977324b76aa2",
+    "A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip": "7ca0cdfeadbe1d693d4f776a5e22d957630b206b842f4b822f3afb578c488922"
+  },
+  "definition": {
+    "defect": "R_n = delta_f I1 - I0 delta_c",
+    "restricted_quadratic_form": "H_n=(R_n Y6)^T M0f (R_n Y6)",
+    "fixed_sector_whitening": "WA=G_AA^(-1/2), WB=G_BB^(-1/2), G=Y6^T M1c Y6",
+    "cross_block": "C_n = WA (H_n)_AB WB",
+    "coordinate_comparison": "All C_n are represented in the same fixed sector-whitened A/B coordinates; no level-dependent principal-axis frame is inserted."
+  },
+  "matching_rule": "Hungarian assignment maximizing the mean of absolute left/right SVD vector overlaps; absolute values quotient arbitrary SVD signs. Rank-deficient or near-degenerate endpoints are excluded.",
+  "singular_value_gap_tolerance": 1e-7,
+  "levels": [
+    {
+      "n": 1,
+      "cell_counts": [
+        64,
+        192,
+        240
+      ],
+      "cross_rank": 0,
+      "cross_singular_values_descending": [
+        0,
+        0,
+        0
+      ],
+      "cross_frobenius": 0,
+      "relative_cross_coupling": null,
+      "singular_values_divided_by_n": [
+        0,
+        0,
+        0
+      ],
+      "minimum_relative_adjacent_singular_gap": 0
+    },
+    {
+      "n": 2,
+      "cell_counts": [
+        496,
+        1344,
+        960
+      ],
+      "cross_rank": 3,
+      "cross_singular_values_descending": [
+        0.3479665720584111,
+        0.1507202021163129,
+        0.053659771606730786
+      ],
+      "cross_frobenius": 0.38298392353328625,
+      "relative_cross_coupling": 0.1410804321834452,
+      "singular_values_divided_by_n": [
+        0.17398328602920554,
+        0.07536010105815645,
+        0.026829885803365393
+      ],
+      "minimum_relative_adjacent_singular_gap": 0.2789360769208864
+    },
+    {
+      "n": 3,
+      "cell_counts": [
+        1408,
+        3456,
+        2160
+      ],
+      "cross_rank": 3,
+      "cross_singular_values_descending": [
+        0.8048856714053739,
+        0.43350313059480233,
+        0.2067889575691931
+      ],
+      "cross_frobenius": 0.9372980215714354,
+      "relative_cross_coupling": 0.13038707882649714,
+      "singular_values_divided_by_n": [
+        0.2682952238017913,
+        0.1445010435316008,
+        0.06892965252306436
+      ],
+      "minimum_relative_adjacent_singular_gap": 0.28167251707904556
+    },
+    {
+      "n": 4,
+      "cell_counts": [
+        2800,
+        6528,
+        3840
+      ],
+      "cross_rank": 3,
+      "cross_singular_values_descending": [
+        1.2069915143559045,
+        0.6544445892153712,
+        0.31636097048009565
+      ],
+      "cross_frobenius": 1.4089749819367074,
+      "relative_cross_coupling": 0.12865580910611077,
+      "singular_values_divided_by_n": [
+        0.3017478785889761,
+        0.1636111473038428,
+        0.07909024262002391
+      ],
+      "minimum_relative_adjacent_singular_gap": 0.28010438740796745
+    },
+    {
+      "n": 5,
+      "cell_counts": [
+        4672,
+        10560,
+        6000
+      ],
+      "cross_rank": 3,
+      "cross_singular_values_descending": [
+        1.6262760707403723,
+        0.8989320036714522,
+        0.439853676201418
+      ],
+      "cross_frobenius": 1.909534985789844,
+      "relative_cross_coupling": 0.1278576151067013,
+      "singular_values_divided_by_n": [
+        0.32525521414807446,
+        0.17978640073429045,
+        0.0879707352402836
+      ],
+      "minimum_relative_adjacent_singular_gap": 0.28228806641730636
+    },
+    {
+      "n": 6,
+      "cell_counts": [
+        7024,
+        15552,
+        8640
+      ],
+      "cross_rank": 3,
+      "cross_singular_values_descending": [
+        2.039711827966382,
+        1.1354619867454734,
+        0.5584678783078456
+      ],
+      "cross_frobenius": 2.40033010971233,
+      "relative_cross_coupling": 0.12736497193433993,
+      "singular_values_divided_by_n": [
+        0.33995197132773036,
+        0.1892436644575789,
+        0.09307797971797427
+      ],
+      "minimum_relative_adjacent_singular_gap": 0.2828802091189999
+    },
+    {
+      "n": 7,
+      "cell_counts": [
+        9856,
+        21504,
+        11760
+      ],
+      "cross_rank": 3,
+      "cross_singular_values_descending": [
+        2.455009367864831,
+        1.3746878309051818,
+        0.6785411835989524
+      ],
+      "cross_frobenius": 2.894348936562891,
+      "relative_cross_coupling": 0.12705901393300936,
+      "singular_values_divided_by_n": [
+        0.35071562398069017,
+        0.1963839758435974,
+        0.09693445479985034
+      ],
+      "minimum_relative_adjacent_singular_gap": 0.2835617071032529
+    },
+    {
+      "n": 8,
+      "cell_counts": [
+        13168,
+        28416,
+        15360
+      ],
+      "cross_rank": 3,
+      "cross_singular_values_descending": [
+        2.8697426209713215,
+        1.6131164346687088,
+        0.7981085349907949
+      ],
+      "cross_frobenius": 3.387409714817916,
+      "relative_cross_coupling": 0.12683962111895836,
+      "singular_values_divided_by_n": [
+        0.3587178276214152,
+        0.2016395543335886,
+        0.09976356687384937
+      ],
+      "minimum_relative_adjacent_singular_gap": 0.2840003468332147
+    }
+  ],
+  "adjacent_level_transport": [
+    {
+      "from_n": 2,
+      "to_n": 3,
+      "channel_assignment": [
+        {
+          "from_channel": 1,
+          "to_channel": 1,
+          "left_absolute_overlap": 0.9997187218096649,
+          "right_absolute_overlap": 0.9972878582528458,
+          "left_angle_degrees": 1.3589886831468976,
+          "right_angle_degrees": 4.220773300338484,
+          "singular_value_scale_factor": 2.313112051666453
+        },
+        {
+          "from_channel": 2,
+          "to_channel": 2,
+          "left_absolute_overlap": 0.9858471762777531,
+          "right_absolute_overlap": 0.9768277647853606,
+          "left_angle_degrees": 9.651009007391528,
+          "right_angle_degrees": 12.358444488461696,
+          "singular_value_scale_factor": 2.8762111814331424
+        },
+        {
+          "from_channel": 3,
+          "to_channel": 3,
+          "left_absolute_overlap": 0.9860978029992438,
+          "right_absolute_overlap": 0.9748994462594068,
+          "left_angle_degrees": 9.564973563332954,
+          "right_angle_degrees": 12.864470349370826,
+          "singular_value_scale_factor": 3.853705511173936
+        }
+      ],
+      "minimum_mean_channel_overlap": 0.9804986246293252,
+      "mean_channel_overlap": 0.9867797950640457
+    },
+    {
+      "from_n": 3,
+      "to_n": 4,
+      "channel_assignment": [
+        {
+          "from_channel": 1,
+          "to_channel": 1,
+          "left_absolute_overlap": 0.9999998567986512,
+          "right_absolute_overlap": 0.9999863391732854,
+          "left_angle_degrees": 0.03066275618145855,
+          "right_angle_degrees": 0.29948606241606174,
+          "singular_value_scale_factor": 1.4995813160003606
+        },
+        {
+          "from_channel": 2,
+          "to_channel": 2,
+          "left_absolute_overlap": 0.9999308168412954,
+          "right_absolute_overlap": 0.99990105104537,
+          "left_angle_degrees": 0.6739696306396343,
+          "right_angle_degrees": 0.8060218528843482,
+          "singular_value_scale_factor": 1.5096651973825859
+        },
+        {
+          "from_channel": 3,
+          "to_channel": 3,
+          "left_absolute_overlap": 0.9999308997575965,
+          "right_absolute_overlap": 0.9999103322074604,
+          "left_angle_degrees": 0.6735656272089783,
+          "right_angle_degrees": 0.7672892518177429,
+          "singular_value_scale_factor": 1.529873617038951
+        }
+      ],
+      "minimum_mean_channel_overlap": 0.9999159339433327,
+      "mean_channel_overlap": 0.9999432159706099
+    },
+    {
+      "from_n": 4,
+      "to_n": 5,
+      "channel_assignment": [
+        {
+          "from_channel": 1,
+          "to_channel": 1,
+          "left_absolute_overlap": 0.9999988663144214,
+          "right_absolute_overlap": 0.9999700958726131,
+          "left_angle_degrees": 0.08627480419755894,
+          "right_angle_degrees": 0.44310258080913745,
+          "singular_value_scale_factor": 1.3473798708586726
+        },
+        {
+          "from_channel": 2,
+          "to_channel": 2,
+          "left_absolute_overlap": 0.999852501497461,
+          "right_absolute_overlap": 0.9997760380420468,
+          "left_angle_degrees": 0.9840944310090298,
+          "right_angle_degrees": 1.2126427198974414,
+          "singular_value_scale_factor": 1.3735800073604438
+        },
+        {
+          "from_channel": 3,
+          "to_channel": 3,
+          "left_absolute_overlap": 0.9998514283196379,
+          "right_absolute_overlap": 0.9997718563278157,
+          "left_angle_degrees": 0.9876680954635148,
+          "right_angle_degrees": 1.2239117415769403,
+          "singular_value_scale_factor": 1.3903537959626158
+        }
+      ],
+      "minimum_mean_channel_overlap": 0.9998116423237269,
+      "mean_channel_overlap": 0.9998701310623327
+    },
+    {
+      "from_n": 5,
+      "to_n": 6,
+      "channel_assignment": [
+        {
+          "from_channel": 1,
+          "to_channel": 1,
+          "left_absolute_overlap": 0.9999998790740969,
+          "right_absolute_overlap": 0.9999949314141643,
+          "left_angle_degrees": 0.02817716559471104,
+          "right_angle_degrees": 0.18242368170420398,
+          "singular_value_scale_factor": 1.25422237015256
+        },
+        {
+          "from_channel": 2,
+          "to_channel": 2,
+          "left_absolute_overlap": 0.9999751012405435,
+          "right_absolute_overlap": 0.9999627429168303,
+          "left_angle_degrees": 0.40432201238275045,
+          "right_angle_degrees": 0.4945878055348413,
+          "singular_value_scale_factor": 1.2631233309171066
+        },
+        {
+          "from_channel": 3,
+          "to_channel": 3,
+          "left_absolute_overlap": 0.9999749864647294,
+          "right_absolute_overlap": 0.9999632999027774,
+          "left_angle_degrees": 0.4052528463917448,
+          "right_angle_degrees": 0.49087686673796066,
+          "singular_value_scale_factor": 1.2696674110599264
+        }
+      ],
+      "minimum_mean_channel_overlap": 0.9999689220786869,
+      "mean_channel_overlap": 0.999978490168857
+    },
+    {
+      "from_n": 6,
+      "to_n": 7,
+      "channel_assignment": [
+        {
+          "from_channel": 1,
+          "to_channel": 1,
+          "left_absolute_overlap": 0.9999998893633181,
+          "right_absolute_overlap": 0.9999968056314491,
+          "left_angle_degrees": 0.02695176464246489,
+          "right_angle_degrees": 0.14482057137104934,
+          "singular_value_scale_factor": 1.2036059869851838
+        },
+        {
+          "from_channel": 2,
+          "to_channel": 2,
+          "left_absolute_overlap": 0.9999849347026935,
+          "right_absolute_overlap": 0.9999772820094337,
+          "left_angle_degrees": 0.3145046194974437,
+          "right_angle_degrees": 0.38620990684396606,
+          "singular_value_scale_factor": 1.2106859119479563
+        },
+        {
+          "from_channel": 3,
+          "to_channel": 3,
+          "left_absolute_overlap": 0.9999848284293654,
+          "right_absolute_overlap": 0.9999773815670213,
+          "left_angle_degrees": 0.31561195907904316,
+          "right_angle_degrees": 0.3853627260694191,
+          "singular_value_scale_factor": 1.215004855167191
+        }
+      ],
+      "minimum_mean_channel_overlap": 0.9999811049981934,
+      "mean_channel_overlap": 0.9999868536172135
+    },
+    {
+      "from_n": 7,
+      "to_n": 8,
+      "channel_assignment": [
+        {
+          "from_channel": 1,
+          "to_channel": 1,
+          "left_absolute_overlap": 0.9999999514526707,
+          "right_absolute_overlap": 0.9999985602898811,
+          "left_angle_degrees": 0.017853374027658662,
+          "right_angle_degrees": 0.09722438639130587,
+          "singular_value_scale_factor": 1.1689334706967704
+        },
+        {
+          "from_channel": 2,
+          "to_channel": 2,
+          "left_absolute_overlap": 0.9999932856553363,
+          "right_absolute_overlap": 0.9999898944674747,
+          "left_angle_degrees": 0.2099615105888123,
+          "right_angle_degrees": 0.25758323788215676,
+          "singular_value_scale_factor": 1.173441997814537
+        },
+        {
+          "from_channel": 3,
+          "to_channel": 3,
+          "left_absolute_overlap": 0.9999932417555776,
+          "right_absolute_overlap": 0.9999900098279678,
+          "left_angle_degrees": 0.2106467787299315,
+          "right_angle_degrees": 0.2561087846640503,
+          "singular_value_scale_factor": 1.176212371897108
+        }
+      ],
+      "minimum_mean_channel_overlap": 0.9999915900614055,
+      "mean_channel_overlap": 0.9999941572414848
+    }
+  ],
+  "excluded_adjacent_transitions": [
+    {
+      "from_n": 1,
+      "to_n": 2,
+      "reason": "The n=1 cross block has rank zero; its SVD directions are arbitrary."
+    }
+  ],
+  "n4_to_n8_directional_comparison": {
+    "assignment": "1->1, 2->2, 3->3",
+    "left_angles_degrees": [
+      0.1572719,
+      1.9126796,
+      1.91913401
+    ],
+    "right_angles_degrees": [
+      0.86663321,
+      2.35053602,
+      2.35606746
+    ]
+  },
+  "baseline_replay_check": {
+    "n2_n3_n4_reproduce_previous_report": true,
+    "max_abs_difference_singular_values_vs_previous_joint_replay": "below 5e-15",
+    "note": "Independent local replay used the committed Q6 refinement, prolongation and mass assembly definitions; n=2,3,4 reproduce the earlier archive replay to floating-point roundoff."
+  },
+  "observations": {
+    "rank": "The cross block has rank 3 at every level n=2,...,8.",
+    "channel_order": "The optimal assignment preserves 1->1, 2->2, 3->3 at every adjacent transition n=2->3,...,7->8.",
+    "direction": "Minimum mean left/right channel overlap is 0.980499 at 2->3 and rises to 0.999992 at 7->8.",
+    "relative_coupling": "The relative cross-coupling measure decreases from 0.141080 at n=2 to 0.126840 at n=8; it remains nonzero.",
+    "normalized_singular_values": "All three sigma_j/n increase monotonically over n=2,...,8; no plateau is established by the tested range."
+  },
+  "interpretation_limits": [
+    "Finite-level archive-backed numerical result only.",
+    "No continuum convergence, asymptotic scaling law, renormalized limit, or physical/conserved-channel interpretation is established.",
+    "The singular vectors are compared in the fixed coarse sector-whitened coordinates.",
+    "The n=1 zero block has no identifiable singular directions.",
+    "The relative coupling is a finite-dimensional normalization, not a probability."
+  ]
+}

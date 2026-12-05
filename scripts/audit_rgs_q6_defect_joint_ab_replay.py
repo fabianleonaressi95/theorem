@@ -236,7 +236,7 @@ def analyze_joint_sector_operator(G, H, zero_tolerance=1e-11):
     }
 
 
-def audit_archived_joint_ab_replay(rgs_bundle, a13_bundle, n_values=(1, 2, 3, 4),
+def audit_archived_joint_ab_replay(rgs_bundle, a13_bundle, n_values=(1, 2, 3, 4, 5, 6, 7, 8),
                                    source_report=None):
     from scripts.audit_rgs_q6_anisotropic_triplets import _load_archives
     from scripts.audit_q6_feec_commuting_prolongation import build_commuting_prolongations
@@ -280,6 +280,16 @@ def audit_archived_joint_ab_replay(rgs_bundle, a13_bundle, n_values=(1, 2, 3, 4)
                 float(src["AB_cross_frobenius"]) - row["cross_block_frobenius"])
         rows.append(row)
 
+    compared_rows = [
+        row for row in rows
+        if "source_report_singular_value_max_abs_difference" in row
+        and "source_report_cross_frobenius_abs_difference" in row
+    ]
+    source_comparison_ok = bool(compared_rows) and all(
+        max(row["source_report_singular_value_max_abs_difference"],
+            row["source_report_cross_frobenius_abs_difference"]) < 1e-7
+        for row in compared_rows
+    )
     return {
         "title": "RGS-Q6 full A/B codifferential-defect block and joint modes",
         "status": "ARCHIVE_REPLAYED_FULL_BLOCKS_AND_JOINT_MODES; FINITE_LEVEL_ONLY",
@@ -297,14 +307,17 @@ def audit_archived_joint_ab_replay(rgs_bundle, a13_bundle, n_values=(1, 2, 3, 4)
         },
         "levels": rows,
         "cross_channel_transport": track_cross_block_singular_channels(rows),
-        "all_source_reconciliations_within_1e_7": all(
-            max(row.get("source_report_singular_value_max_abs_difference", 0.0),
-                row.get("source_report_cross_frobenius_abs_difference", 0.0)) < 1e-7
-            for row in rows
-        ),
+        "source_reconciliation": {
+            "source_report_supplied": bool(source_report),
+            "source_report_covered_levels": sorted(source_levels),
+            "replayed_levels_compared": [int(row["n"]) for row in compared_rows],
+            "all_compared_levels_within_1e_7": source_comparison_ok,
+            "note": "Levels absent from the source report are not counted as reconciled.",
+        },
+        "all_source_reconciliations_within_1e_7": source_comparison_ok,
         "epistemic_limits": [
             "Only the six archived triplet directions are analyzed.",
-            "Only n=1,2,3,4 are computed; no continuum convergence or renormalization law is inferred.",
+            "Only the explicitly requested finite refinement levels are computed; no continuum convergence or renormalization law is inferred.",
             "At n=1 the defect vanishes, so its six-dimensional zero eigenspace has no identifiable joint modes.",
             "Sector contributions are a metric decomposition with an explicit interference term, not probabilities.",
         ],
@@ -316,7 +329,7 @@ def main():
     parser.add_argument("--rgs-bundle", required=True)
     parser.add_argument("--a13-bundle", required=True)
     parser.add_argument("--source-report")
-    parser.add_argument("--n", nargs="+", type=int, default=[1, 2, 3, 4])
+    parser.add_argument("--n", nargs="+", type=int, default=[1, 2, 3, 4, 5, 6, 7, 8])
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     report = audit_archived_joint_ab_replay(
