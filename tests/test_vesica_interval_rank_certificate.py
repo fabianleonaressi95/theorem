@@ -6,7 +6,7 @@ import sympy as sp
 
 from scripts.audit_vesica_interval_rank_certificate import (
     T, S2, build_polynomial_jacobian, to_poly_matrix, choose_minor,
-    float_bounds_to_interval, interval_abs_upper_fraction,
+    float_bounds_to_interval, interval_abs_upper_fraction, mpf_tuple_to_fraction,
 )
 
 
@@ -36,9 +36,11 @@ class IntervalRankCertificateTests(unittest.TestCase):
         interval = float_bounds_to_interval(lower, upper)
         lo_exact = Fraction.from_float(lower)
         hi_exact = Fraction.from_float(upper)
-        self.assertLessEqual(interval_abs_upper_fraction(interval), max(abs(lo_exact), abs(hi_exact)))
-        self.assertLessEqual(Fraction(-1, 1), lo_exact)
-        self.assertLessEqual(hi_exact, Fraction(1, 1))
+        lo_iv, hi_iv = interval._mpi_
+        self.assertLessEqual(mpf_tuple_to_fraction(lo_iv), lo_exact)
+        self.assertGreaterEqual(mpf_tuple_to_fraction(hi_iv), hi_exact)
+        self.assertGreaterEqual(interval_abs_upper_fraction(interval),
+                                max(abs(lo_exact), abs(hi_exact)))
 
 
 if __name__ == "__main__":
