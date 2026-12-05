@@ -26,6 +26,7 @@ from audits.jitterbug_gray_kinematics import (
 from audits.jitterbug_actual_field_dn import circular_source_segments
 from audits.jitterbug_near_diagonal_quadrature import (
     regularized_segment_pair_integral, segment_segment_distance,
+    duffy_regularized_segment_pair_integral,
 )
 from audits.jitterbug_duffy_near_pair_quadrature import (
     NearParallelPairError, duffy_regularized_segment_pair_integral,
@@ -149,6 +150,14 @@ def _regularized_pair(loop_i, loop_j, core_radius_m, *,
                         core_radius_m, rtol=1e-8, atol=1e-14,
                     )
                 except NearParallelPairError:
+                # Interior, non-parallel close approaches are treated by a
+                # Duffy map. Boundary minima and parallel ridges remain on the
+                # explicitly documented midpoint fallback.
+                try:
+                    new = duffy_regularized_segment_pair_integral(
+                        ri[i], ri[i] + dli[i], rj[j], rj[j] + dlj[j],
+                        core_radius_m, rtol=1e-5, atol=1e-14)
+                except ValueError:
                     continue
                 except RuntimeError as exc:
                     raise RuntimeError(

@@ -190,6 +190,48 @@ def assemble_transport(frame, labels, tris, panel_vertices, reverse=False):
         M[6*i:6*(i+1),6*i:6*(i+1)] = r*r*Mbase
     return K,M,{"min_centroid_ray_dot":min_ray_dot,"max_link_SO3_orthogonality":max_orth}
 
+
+def assemble_local_p2(frame, labels, tris):
+    """Assemble standard P2 element stiffness and mass block matrices."""
+    ndof=6*len(VESICA_CYCLE)
+    K=np.zeros((ndof,ndof)); M=np.zeros((ndof,ndof))
+    Kbase=np.asarray(K0,float)*math.sqrt(3)/18
+    Mbase=np.asarray(M0,float)*math.sqrt(3)/720
+    points=np.asarray(frame,float)
+    for i,label in enumerate(VESICA_CYCLE):
+        tri=points[list(tris[tuple(label)])]
+        r=np.linalg.norm(tri[1]-tri[0])
+        sl=slice(6*i,6*(i+1))
+        K[sl,sl]=Kbase
+        M[sl,sl]=r*r*Mbase
+    return K,M
+
+def point_joint_identification(frame, labels, tris, panel_vertices):
+    """Identify P2 vertex values at actual shared C6 point joints; edge mids stay local."""
+    cycle=list(VESICA_CYCLE)
+    vertex_ids=sorted({int(v) for label in cycle for v in tris[tuple(label)]})
+    vertex_col={v:i for i,v in enumerate(vertex_ids)}
+    nvertex=len(vertex_ids)
+    edge_keys=[]
+    for label in cycle:
+        ids=list(tris[tuple(label)])
+        for a,b in ((0,1),(1,2),(2,0)):
+            edge_keys.append((tuple(label),tuple(sorted((ids[a],ids[b])))))
+    edge_col={key:nvertex+i for i,key in enumerate(edge_keys)}
+    R=np.zeros((6*len(cycle),nvertex+len(edge_keys)))
+    for i,label in enumerate(cycle):
+        ids=list(tris[tuple(label)])
+        for local,v in enumerate(ids):
+            R[6*i+local,vertex_col[int(v)]]=1.
+        for k,(a,b) in enumerate(((0,1),(1,2),(2,0))):
+            key=(tuple(label),tuple(sorted((ids[a],ids[b]))))
+            R[6*i+3+k,edge_col[key]]=1.
+    incidence_count={v:sum(v in tris[tuple(label)] for label in cycle) for v in vertex_ids}
+    if sorted(incidence_count.values()).count(2)!=6 or sorted(incidence_count.values()).count(1)!=6:
+        raise AssertionError(f"Unexpected selected-cycle vertex incidence: {incidence_count}")
+    return R,{"global_vertex_dofs":nvertex,"local_edge_midpoint_dofs":len(edge_keys),
+              "identified_point_joint_pairs":6,"reduced_scalar_dofs":R.shape[1]}
+
 def spectrum(K,M):
     L=np.linalg.cholesky(M)
     Li=np.linalg.inv(L)
@@ -210,22 +252,38 @@ def transport_audit(ds_values=(0.02,0.01)):
         states=[]
         for ix in indices:
             frame=field["vertices"][ix]
-            K,M,geom=assemble_transport(frame,labels,tris,panel_vertices,False)
-            Kr,_,_=assemble_transport(frame,labels,tris,panel_vertices,True)
-            vals=spectrum(K,M)
+            Ktr,Mblock,geom=assemble_transport(frame,labels,tris,panel_vertices,False)
+            Ktr_rev,_,_=assemble_transport(frame,labels,tris,panel_vertices,True)
+            Kloc,Mlocal=assemble_local_p2(frame,labels,tris)
+            R,ident=point_joint_identification(frame,labels,tris,panel_vertices)
+            Mred=R.T@Mblock@R
+            Ktr_red=R.T@Ktr@R
+            Kloc_red=R.T@Kloc@R
+            Ktotal=Kloc_red+Ktr_red
+            vals_transport=spectrum(Ktr_red,Mred)
+            vals=spectrum(Ktotal,Mred)
             states.append({
               "frame_index":int(ix),"frame_count":int(len(field["vertices"])),
-              "min_eigenvalue":float(vals[0]),
-              "negative_eigenvalue_count_below_minus_1e-9":int(np.sum(vals < -1e-9)),
-              "near_zero_count_abs_below_1e-8":int(np.sum(np.abs(vals)<1e-8)),
-              "positive_spectrum":vals[vals>1e-8].tolist(),
-              "orientation_reversal_matrix_residual":float(np.linalg.norm(K-Kr)),
+              "transport_only":{
+                "min_eigenvalue":float(vals_transport[0]),
+                "near_zero_count_abs_below_1e-8":int(np.sum(np.abs(vals_transport)<1e-8)),
+                "positive_spectrum":vals_transport[vals_transport>1e-8].tolist()
+              },
+              "assembled_P2_plus_transport":{
+                "dimension":int(Ktotal.shape[0]),
+                "min_eigenvalue":float(vals[0]),
+                "negative_eigenvalue_count_below_minus_1e-9":int(np.sum(vals < -1e-9)),
+                "near_zero_count_abs_below_1e-8":int(np.sum(np.abs(vals)<1e-8)),
+                "positive_spectrum":vals[vals>1e-8].tolist()
+              },
+              "point_joint_identification":ident,
+              "orientation_reversal_matrix_residual":float(np.linalg.norm(Ktr-Ktr_rev)),
               **geom
             })
         reports.append({"continuation_ds":ds,"states":states})
     # Compare endpoint spectra across continuation refinement.
-    coarse=reports[0]["states"][-1]["positive_spectrum"]
-    fine=reports[-1]["states"][-1]["positive_spectrum"]
+    coarse=reports[0]["states"][-1]["assembled_P2_plus_transport"]["positive_spectrum"]
+    fine=reports[-1]["states"][-1]["assembled_P2_plus_transport"]["positive_spectrum"]
     if len(coarse)==len(fine):
         endpoint_spectral_difference=float(np.linalg.norm(np.asarray(coarse)-np.asarray(fine)))
     else:
@@ -233,6 +291,8 @@ def transport_audit(ds_values=(0.02,0.01)):
     return {
       "definition":"sum over the six C6 point contacts of the bidirectional projected mismatch of P2 centroid gradients, using shortest-arc centroid-ray U_ab and tangent projectors",
       "form":"K_tr = (1/2) sum_edges ell^2 (D_ab^T D_ab + D_ba^T D_ba)",
+      "full_candidate_form":"K_total = K_P2,assembled + K_tr,assembled, with P2 vertex values identified at the six shared point joints",
+      "continuity_quotient":"30 global P2 degrees of freedom: 12 vertex values (six shared C6 joints plus six unshared panel vertices) and 18 panel-local edge-midpoint values",
       "transport_scope":"declared geometric convention; not the mechanical hinge connection",
       "reports":reports,
       "endpoint_positive_spectrum_l2_difference_ds_0p02_vs_0p01":endpoint_spectral_difference
@@ -246,7 +306,12 @@ def audit():
       "P1_complement_not_K_invariant":not exact["P1_subspace_K_invariant"],
       "D3_invariance":exact["D3_mass_and_stiffness_invariance_all_six_permutations"],
       "transport_all_states_PSD_within_tolerance":all(
-        s["negative_eigenvalue_count_below_minus_1e-9"]==0
+        s["transport_only"]["min_eigenvalue"]>-1e-9
+        and s["assembled_P2_plus_transport"]["negative_eigenvalue_count_below_minus_1e-9"]==0
+        for r in transport["reports"] for s in r["states"]),
+      "assembled_form_has_only_global_constant_null":all(
+        s["assembled_P2_plus_transport"]["near_zero_count_abs_below_1e-8"]==1
+        and s["assembled_P2_plus_transport"]["negative_eigenvalue_count_below_minus_1e-9"]==0
         for r in transport["reports"] for s in r["states"]),
       "transport_orientation_independent":all(
         s["orientation_reversal_matrix_residual"]<1e-9

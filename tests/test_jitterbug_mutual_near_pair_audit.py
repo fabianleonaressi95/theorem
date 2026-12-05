@@ -28,6 +28,21 @@ class TestJitterbugMutualNearPairAudit(unittest.TestCase):
             accurate_near_mutual_quadrature=True)
         self.assertEqual(self_with_mutual_flag, self_midpoint)
 
+    def test_opt_in_uses_duffy_for_interior_near_crossing_pair(self):
+        angle = np.deg2rad(30.0)
+        points_a = np.array([[-0.5, 0.0, 0.0]])
+        segments_a = np.array([[1.0, 0.0, 0.0]])
+        direction = np.array([np.cos(angle), np.sin(angle), 0.0])
+        points_b = np.array([-0.5 * direction])
+        segments_b = np.array([direction])
+        loop_a, loop_b = (points_a, segments_a), (points_b, segments_b)
+        midpoint = _regularized_pair(loop_a, loop_b, 0.02)
+        corrected = _regularized_pair(
+            loop_a, loop_b, 0.02,
+            accurate_near_mutual_quadrature=True)
+        self.assertNotEqual(corrected, midpoint)
+        self.assertTrue(np.isfinite(corrected))
+
     def test_paired_audit_separates_mutual_and_self_changes(self):
         result = run_mutual_near_pair_audit(
             source_segments=32, subdivisions=2,

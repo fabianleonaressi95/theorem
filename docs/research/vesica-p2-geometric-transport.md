@@ -60,7 +60,7 @@ E_{ab}(u_a,u_b)=\frac{\ell_{ab}^2}{2}\left(
 \]
 Summing over the six undirected C6 contacts defines a symmetric positive-semidefinite matrix \(K_{\rm tr}\). The consistent P2 element mass matrices, one per panel, define the block mass \(M_{\rm tr}\). This is a well-defined finite-dimensional candidate bilinear form with a declared metric and normalization; it is not inferred from a desired spectrum.
 
-The audit evaluates the full generalized spectrum at the initial, middle and terminal sampled poses of the actual Gray continuation, at two continuation steps \(ds=0.02,0.01\). It checks nonnegativity, reversal of every contact orientation, and endpoint spectral stability. No eigenvalue is prescribed or fitted.
+The six panelwise P2 spaces are glued by exact C0 identification of the six shared point-joint vertex values. The resulting space has 30 degrees of freedom: 12 global vertex values and 18 panel-local edge-midpoint values. The candidate full form is the assembled exact P2 stiffness plus the transported-gradient mismatch form; its mass is the assembled consistent P2 mass. This adds the local Dirichlet energy, so the only expected null mode is the global constant. The audit evaluates the generalized spectrum at initial, middle and terminal sampled poses of the actual Gray continuation, at two continuation steps \(ds=0.02,0.01\). It checks nonnegativity, the one-dimensional constant kernel, reversal of every contact orientation, and endpoint spectral stability. No eigenvalue is prescribed or fitted.
 
 ## 3. Interpretation limits and decision rule
 
