@@ -3,6 +3,7 @@ import numpy as np
 from audits.jitterbug_near_diagonal_quadrature import (
     regularized_segment_pair_integral, segment_segment_distance,
     duffy_regularized_segment_pair_integral,
+    analytic_reduced_segment_pair_integral,
 )
 
 
@@ -47,6 +48,40 @@ class TestJitterbugNearDiagonalQuadrature(unittest.TestCase):
         self.assertAlmostEqual(value, reciprocal, delta=2e-6 * abs(value))
         self.assertAlmostEqual(value, -reversed_orientation,
                                delta=2e-6 * abs(value))
+
+    def test_analytic_reduction_resolves_parallel_ridge_against_closed_form(self):
+        length, offset, core = 1.0, 0.01, 0.001
+        effective_core = np.hypot(offset, core)
+        expected = 2 * (
+            length * np.arcsinh(length / effective_core)
+            - (np.hypot(length, effective_core) - effective_core)
+        )
+        value = analytic_reduced_segment_pair_integral(
+            [0,0,0], [length,0,0],
+            [0,offset,0], [length,offset,0], core)
+        self.assertAlmostEqual(value, expected, delta=2e-8 * abs(expected))
+
+    def test_analytic_reduction_handles_endpoint_minimum_reciprocally(self):
+        a0, a1 = np.array([0.,0,0]), np.array([1.,0,0])
+        b0, b1 = np.array([1.,0.01,0]), np.array([1.5,1.01,0])
+        value = analytic_reduced_segment_pair_integral(a0, a1, b0, b1, 0.002)
+        reciprocal = analytic_reduced_segment_pair_integral(b0, b1, a0, a1, 0.002)
+        reversed_orientation = analytic_reduced_segment_pair_integral(
+            a0, a1, b1, b0, 0.002)
+        self.assertTrue(np.isfinite(value))
+        self.assertNotEqual(value, 0.0)
+        self.assertAlmostEqual(value, reciprocal, delta=2e-7 * abs(value))
+        self.assertAlmostEqual(value, -reversed_orientation,
+                               delta=2e-7 * abs(value))
+
+    def test_analytic_reduction_agrees_with_duffy_for_interior_crossing(self):
+        angle = np.deg2rad(30.0)
+        p0, p1 = np.array([-0.5, 0., 0.]), np.array([0.5, 0., 0.])
+        direction = np.array([np.cos(angle), np.sin(angle), 0.])
+        q0, q1 = -0.5 * direction, 0.5 * direction
+        duffy = duffy_regularized_segment_pair_integral(p0, p1, q0, q1, 0.02)
+        reduced = analytic_reduced_segment_pair_integral(p0, p1, q0, q1, 0.02)
+        self.assertAlmostEqual(reduced, duffy, delta=2e-7 * abs(reduced))
 
     def test_duffy_rejects_parallel_and_boundary_minima(self):
         with self.assertRaises(ValueError):

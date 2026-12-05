@@ -28,6 +28,7 @@ from audits.jitterbug_near_diagonal_quadrature import (
     regularized_segment_pair_integral, segment_segment_distance,
     duffy_regularized_segment_pair_integral,
     ridge_regularized_segment_pair_integral,
+    analytic_reduced_segment_pair_integral,
 )
 
 MU0 = 4.0e-7 * np.pi
@@ -172,6 +173,19 @@ def _regularized_pair(loop_i, loop_j, core_radius_m, *,
                             "Duffy mutual near-pair failed for segment pair "
                             f"({i}, {j}) at centreline distance {distance_ij:.6g} m: {exc}"
                         ) from exc
+                # Integrate one segment parameter analytically. This covers
+                # interior, endpoint and parallel-ridge minima without a
+                # midpoint fallback for eligible close pairs.
+                try:
+                    new = analytic_reduced_segment_pair_integral(
+                        ri[i], ri[i] + dli[i], rj[j], rj[j] + dlj[j],
+                        core_radius_m, rtol=1e-7, atol=1e-14)
+                except RuntimeError as exc:
+                    raise RuntimeError(
+                        "analytic-reduced mutual near-pair failed for segment "
+                        f"pair ({i}, {j}) at centreline distance "
+                        f"{distance_ij:.6g} m: {exc}"
+                    ) from exc
             else:
                 try:
                     new = regularized_segment_pair_integral(

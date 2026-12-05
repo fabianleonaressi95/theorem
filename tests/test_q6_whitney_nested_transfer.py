@@ -93,3 +93,28 @@ def test_exact_representative_edge_star_certificate_by_q6_symmetry(report):
     assert n3["coarse_vertex_support_size"] == 62
     assert n3["exact_local_edge_row_inclusion"] is False
     assert n3["rank_excess"] > 0
+
+
+def test_exact_midpoint_coefficients_are_a_rational_identity(report):
+    item = report["exact_midpoint_row_coefficients"]
+    assert item["exact_residual_zero"] is True
+    assert item["support_size"] == 62
+    assert item["nonzero_coefficient_count"] > 0
+    assert item["coefficient_denominators_lcm"] > 0
+    assert len(item["coefficients"]) == item["nonzero_coefficient_count"]
+
+
+def test_exact_edge_star_orbit_sweep_through_refinement_five(report):
+    sweep = {item["refinement"]: item
+             for item in report["exact_edge_star_refinement_sweep"]}
+    assert set(sweep) == {"1->2", "1->3", "1->4", "1->5"}
+    expected_orbits = {"1->2": 1, "1->3": 1, "1->4": 2, "1->5": 2}
+    for key, item in sweep.items():
+        assert len(item["edge_reflection_orbits"]) == expected_orbits[key]
+        assert item["face_interior_flux_rows_zero_exactly"] is True
+        assert item["coarse_vertex_support_size"] == 62
+        for orbit in item["edge_reflection_orbits"]:
+            assert orbit["local_flux_rank_Q"] == 62
+            assert orbit["augmented_rank_Q"] in (62, 63)
+            assert orbit["rank_excess"] in (0, 1)
+            assert orbit["exact_inclusion"] == (orbit["rank_excess"] == 0)
