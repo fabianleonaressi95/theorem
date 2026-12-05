@@ -27,7 +27,7 @@ class Q6CliffordFourPlusTwoExactTests(unittest.TestCase):
                             or "chirality" in k or "rank_four" in k))
 
     def test_full_exact_audit(self):
-        self.assertEqual(self.result["check_count"], 42)
+        self.assertEqual(self.result["check_count"], 64)
         self.assertTrue(self.result["pass"], self.result["checks"])
 
 
