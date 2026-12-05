@@ -278,24 +278,12 @@ def transport_audit(ds_values=(0.02,0.01)):
               },
               "point_joint_identification":ident,
               "orientation_reversal_matrix_residual":float(np.linalg.norm(Ktr-Ktr_rev)),
-            K,M,geom=assemble_transport(frame,labels,tris,panel_vertices,False)
-            Kr,_,_=assemble_transport(frame,labels,tris,panel_vertices,True)
-            vals=spectrum(K,M)
-            states.append({
-              "frame_index":int(ix),"frame_count":int(len(field["vertices"])),
-              "min_eigenvalue":float(vals[0]),
-              "negative_eigenvalue_count_below_minus_1e-9":int(np.sum(vals < -1e-9)),
-              "near_zero_count_abs_below_1e-8":int(np.sum(np.abs(vals)<1e-8)),
-              "positive_spectrum":vals[vals>1e-8].tolist(),
-              "orientation_reversal_matrix_residual":float(np.linalg.norm(K-Kr)),
               **geom
             })
         reports.append({"continuation_ds":ds,"states":states})
     # Compare endpoint spectra across continuation refinement.
     coarse=reports[0]["states"][-1]["assembled_P2_plus_transport"]["positive_spectrum"]
     fine=reports[-1]["states"][-1]["assembled_P2_plus_transport"]["positive_spectrum"]
-    coarse=reports[0]["states"][-1]["positive_spectrum"]
-    fine=reports[-1]["states"][-1]["positive_spectrum"]
     if len(coarse)==len(fine):
         endpoint_spectral_difference=float(np.linalg.norm(np.asarray(coarse)-np.asarray(fine)))
     else:
@@ -323,7 +311,7 @@ def audit():
         for r in transport["reports"] for s in r["states"]),
       "assembled_form_has_only_global_constant_null":all(
         s["assembled_P2_plus_transport"]["near_zero_count_abs_below_1e-8"]==1
-        s["negative_eigenvalue_count_below_minus_1e-9"]==0
+        and s["assembled_P2_plus_transport"]["negative_eigenvalue_count_below_minus_1e-9"]==0
         for r in transport["reports"] for s in r["states"]),
       "transport_orientation_independent":all(
         s["orientation_reversal_matrix_residual"]<1e-9
