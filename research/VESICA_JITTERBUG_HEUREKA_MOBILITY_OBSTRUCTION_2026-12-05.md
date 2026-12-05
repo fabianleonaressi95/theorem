@@ -27,7 +27,19 @@ The audit samples \(t=0.25,\,(3-\sqrt5)/2,\,0.5,\,(\sqrt5-1)/2,\,0.75\). At each
 - alignment of that direction with the \(M_O\) tangent;
 - a nonzero singular gap to the nearest independent direction.
 
-The script reports the actual singular values, tangent alignment and constraint residuals in machine-readable form.
+The computed results are identical at all five samples:
+
+| (t) | full rank | full nullity | quotient internal nullity | nearest nonzero quotient singular value | tangent alignment |
+|---:|---:|---:|---:|---:|---:|
+| 0.250000 | 113 | 7 | 1 | 0.2364906241338105 | 1.000000000000000 |
+| 0.381966 | 113 | 7 | 1 | 0.2364906241338102 | 1.000000000000000 |
+| 0.500000 | 113 | 7 | 1 | 0.2364906241338106 | 1.000000000000000 |
+| 0.618034 | 113 | 7 | 1 | 0.2364906241338104 | 1.000000000000000 |
+| 0.750000 | 113 | 7 | 1 | 0.2364906241338104 | 1.000000000000000 |
+
+The unique quotient-kernel direction is the branch tangent to floating-point precision. The second independent candidate has linearized constraint residual (0.2364906241) at every sample. The CI run **47549131407** passed the audit and all regression tests.
+
+The script reports the full singular values, tangent alignment and constraint residuals in machine-readable form.
 
 ## Mathematical consequence
 
