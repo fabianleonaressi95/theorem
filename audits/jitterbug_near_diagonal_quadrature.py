@@ -62,3 +62,48 @@ def regularized_segment_pair_integral(
     raise RuntimeError(
         f"near-diagonal segment quadrature did not converge by {max_panels} panels"
     )
+
+
+def segment_segment_distance(p0, p1, q0, q1):
+    """Minimum Euclidean distance between two closed 3-D line segments."""
+    p0, p1, q0, q1 = (np.asarray(x, dtype=float) for x in (p0, p1, q0, q1))
+    if any(x.shape != (3,) or not np.all(np.isfinite(x))
+           for x in (p0, p1, q0, q1)):
+        raise ValueError("segment endpoints must be finite 3-vectors")
+    u, v, w = p1 - p0, q1 - q0, p0 - q0
+    a, b, c = float(u @ u), float(u @ v), float(v @ v)
+    d, e = float(u @ w), float(v @ w)
+    eps = np.finfo(float).eps * max(a, c, 1.0)
+    if a <= eps or c <= eps:
+        raise ValueError("segments must have positive length")
+    denom = a * c - b * b
+    s_num, s_den = (0.0, denom)
+    t_num, t_den = (0.0, denom)
+    if denom <= eps:
+        s_num, s_den = 0.0, 1.0
+        t_num, t_den = e, c
+    else:
+        s_num, t_num = b * e - c * d, a * e - b * d
+        if s_num < 0.0:
+            s_num, t_num, t_den = 0.0, e, c
+        elif s_num > s_den:
+            s_num, t_num, t_den = s_den, e + b, c
+    if t_num < 0.0:
+        t_num = 0.0
+        if -d < 0.0:
+            s_num = 0.0
+        elif -d > a:
+            s_num = 1.0
+        else:
+            s_num = -d / a
+    elif t_num > t_den:
+        t_num = t_den
+        if (-d + b) < 0.0:
+            s_num = 0.0
+        elif (-d + b) > a:
+            s_num = 1.0
+        else:
+            s_num = (-d + b) / a
+    sc = 0.0 if abs(s_num) <= eps else s_num / s_den
+    tc = 0.0 if abs(t_num) <= eps else t_num / t_den
+    return float(np.linalg.norm(w + sc * u - tc * v))

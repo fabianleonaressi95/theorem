@@ -24,6 +24,9 @@ from audits.jitterbug_gray_kinematics import (
     jitterbug_path_collapse_safe, configs, rigid_triangles,
 )
 from audits.jitterbug_actual_field_dn import circular_source_segments
+from audits.jitterbug_near_diagonal_quadrature import (
+    regularized_segment_pair_integral, segment_segment_distance,
+)
 
 MU0 = 4.0e-7 * np.pi
 
@@ -79,8 +82,9 @@ def stacked_loop_pack(loop, turns, pitch_m, normal):
     return packed_points, packed_segments
 
 
-def _regularized_pair(loop_i, loop_j, core_radius_m):
-    """One filament-pair midpoint Neumann integral."""
+def _regularized_pair(loop_i, loop_j, core_radius_m, *,
+                      accurate_self_quadrature=False,
+                      accurate_near_mutual_quadrature=False):
     ri, dli = loop_i
     rj, dlj = loop_j
     mi = ri + 0.5 * dli
@@ -88,10 +92,70 @@ def _regularized_pair(loop_i, loop_j, core_radius_m):
     delta = mi[:, None, :] - mj[None, :, :]
     distance = np.sqrt(np.sum(delta * delta, axis=2) + core_radius_m**2)
     dot = dli @ dlj.T
-    return float(MU0 / (4 * np.pi) * np.sum(dot / distance))
+    total = float(np.sum(dot / distance))
+    identical_loop = (ri.shape == rj.shape and dli.shape == dlj.shape
+                      and np.array_equal(ri, rj) and np.array_equal(dli, dlj))
+    if identical_loop and accurate_self_quadrature:
+        nseg = len(dli)
+        pairs = {(i, i) for i in range(nseg)}
+        adjacent = {tuple(sorted((i, (i + 1) % nseg)))
+                    for i in range(nseg)}
+        pairs.update((i, (i + 1) % nseg) for i in range(nseg))
+        for i in range(nseg):
+            for j in range(i + 1, nseg):
+                if (i, j) in adjacent:
+                    continue
+                threshold = max(
+                    1.5 * max(np.linalg.norm(dli[i]), np.linalg.norm(dli[j])),
+                    2.0 * core_radius_m)
+                if segment_segment_distance(
+                        ri[i], ri[i] + dli[i], ri[j], ri[j] + dlj[j]) <= threshold:
+                    pairs.add((i, j))
+        for i, j in sorted(pairs):
+            old = dot[i, j] / distance[i, j]
+            new = regularized_segment_pair_integral(
+                ri[i], ri[i] + dli[i], rj[j], rj[j] + dlj[j],
+                core_radius_m, rtol=1e-5, atol=1e-14,
+                order=12, initial_panels=1, max_panels=16)
+            total += new - old
+            if i != j:
+                total += new - old
+    elif accurate_near_mutual_quadrature and not identical_loop:
+        lengths_i = np.linalg.norm(dli, axis=1)
+        lengths_j = np.linalg.norm(dlj, axis=1)
+        threshold = max(1.5 * max(float(lengths_i.max()),
+                                  float(lengths_j.max())),
+                        2.0 * core_radius_m)
+        # A midpoint-distance bound cheaply rejects pairs that cannot be near:
+        # any point on either segment lies within half its length of midpoint.
+        cutoff = threshold + 0.5 * (lengths_i[:, None] + lengths_j[None, :])
+        candidate = np.sum(delta * delta, axis=2) <= cutoff * cutoff
+        for i, j in zip(*np.nonzero(candidate)):
+            distance_ij = segment_segment_distance(
+                ri[i], ri[i] + dli[i], rj[j], rj[j] + dlj[j])
+            # Very-near intersections are a separate singular-quadrature
+            # problem. Keep them on midpoint until a Duffy/local-coordinate
+            # kernel is available; do not pretend uniform panels converged.
+            if distance_ij <= 4.0 * core_radius_m or distance_ij > threshold:
+                continue
+            old = dot[i, j] / distance[i, j]
+            try:
+                new = regularized_segment_pair_integral(
+                    ri[i], ri[i] + dli[i], rj[j], rj[j] + dlj[j],
+                    core_radius_m, rtol=1e-5, atol=1e-14,
+                    order=12, initial_panels=1, max_panels=32)
+            except RuntimeError as exc:
+                distance_ij = segment_segment_distance(
+                    ri[i], ri[i] + dli[i], rj[j], rj[j] + dlj[j])
+                raise RuntimeError(
+                    "adaptive mutual near-pair failed for segment pair "
+                    f"({i}, {j}) at centreline distance {distance_ij:.6g} m: {exc}"
+                ) from exc
+            total += new - old
+    return float(MU0 / (4 * np.pi) * total)
 
-
-def regularized_neumann(loop_i, loop_j, turns_i, turns_j, core_radius_m):
+def regularized_neumann(loop_i, loop_j, turns_i, turns_j, core_radius_m, *,
+                        accurate_near_mutual_quadrature=False):
     """Sum regularized midpoint Neumann integrals over all filament pairs."""
     if (not np.isfinite(core_radius_m) or core_radius_m <= 0
             or int(turns_i) < 1 or int(turns_j) < 1):
@@ -100,7 +164,8 @@ def regularized_neumann(loop_i, loop_j, turns_i, turns_j, core_radius_m):
     pj, dj = (np.asarray(loop_j[0]), np.asarray(loop_j[1]))
     if pi.ndim == 2 and pj.ndim == 2:
         return float(int(turns_i) * int(turns_j)
-                     * _regularized_pair((pi, di), (pj, dj), core_radius_m))
+                     * _regularized_pair((pi, di), (pj, dj), core_radius_m,
+                                           accurate_near_mutual_quadrature=accurate_near_mutual_quadrature))
     if pi.ndim == 2:
         pi, di = pi[None, ...], di[None, ...]
     if pj.ndim == 2:
@@ -110,31 +175,34 @@ def regularized_neumann(loop_i, loop_j, turns_i, turns_j, core_radius_m):
     total = 0.0
     for a in range(pi.shape[0]):
         for b in range(pj.shape[0]):
-            total += _regularized_pair((pi[a], di[a]), (pj[b], dj[b]),
-                                       core_radius_m)
+            total += _regularized_pair(
+                (pi[a], di[a]), (pj[b], dj[b]), core_radius_m,
+                accurate_near_mutual_quadrature=accurate_near_mutual_quadrature,
+            )
     return float(total)
 
 
-def _stack_self_integral(pack, core_radius_m):
-    """Exploit uniform translation symmetry for a packed-loop diagonal term."""
+def _stack_self_integral(pack, core_radius_m, *, accurate_self_quadrature=False):
+    """Sum a uniformly translated stack self-term once per distinct offset."""
     points, segments = pack
     nturns = points.shape[0]
     if nturns == 1:
-        return _regularized_pair((points[0], segments[0]),
-                                 (points[0], segments[0]), core_radius_m)
+        return _regularized_pair((points[0], segments[0]), (points[0], segments[0]), core_radius_m, accurate_self_quadrature=accurate_self_quadrature)
     shift = points[1, 0] - points[0, 0]
     base = (points[0], segments[0])
     total = 0.0
     for offset in range(-(nturns - 1), nturns):
         translated = (points[0] + offset * shift, segments[0])
         total += (nturns - abs(offset)) * _regularized_pair(
-            base, translated, core_radius_m
-        )
-    return float(total)
+            base, translated, core_radius_m,
+            accurate_self_quadrature=(accurate_self_quadrature and offset == 0))
+    return total
 
 
-def build_inductance_matrix(loops, turns, core_radius_m):
-    """Build the symmetric inductance matrix, including packed self terms."""
+def build_inductance_matrix(loops, turns, core_radius_m, *,
+                            accurate_self_quadrature=False,
+                            accurate_near_mutual_quadrature=False):
+    """Build the full symmetric matrix, including all diagonal self terms."""
     n = len(loops)
     if len(turns) != n:
         raise ValueError("one turn count is required per loop")
@@ -142,15 +210,15 @@ def build_inductance_matrix(loops, turns, core_radius_m):
     for i in range(n):
         for j in range(i + 1):
             if i == j and np.asarray(loops[i][0]).ndim == 3:
-                value = _stack_self_integral(loops[i], core_radius_m)
+                value = _stack_self_integral(loops[i], core_radius_m, accurate_self_quadrature=accurate_self_quadrature)
             else:
                 value = regularized_neumann(
                     loops[i], loops[j], int(turns[i]), int(turns[j]),
-                    core_radius_m
+                    core_radius_m,
+                    accurate_near_mutual_quadrature=accurate_near_mutual_quadrature,
                 )
             L[i, j] = L[j, i] = value
     return L
-
 
 def solve_voltage_driven_coupled_rl(Lseq, voltage_mid, times, resistance,
                                     initial_current=None):
@@ -208,7 +276,8 @@ def build_nine_loop_run(
     source_resistance_ohm=2.0, receiver_resistance_ohm=8.0,
     source_voltage_peak_V=12.0, source_frequency_hz=5.0,
     source_turn_pitch_m=1e-4, receiver_turn_pitch_m=1e-4,
-    include_inductance_matrices=False,
+    include_inductance_matrices=False, accurate_self_quadrature=False,
+    accurate_near_mutual_quadrature=False,
 ):
     """Solve one driven primary coupled to eight moving receiver winding packs."""
     scalars = [
@@ -257,8 +326,11 @@ def build_nine_loop_run(
             loops.append(stacked_loop_pack(
                 base_loop, receiver_turns, receiver_turn_pitch_m, normal
             ))
-        L = build_inductance_matrix(loops, [1] * (nreceiver + 1),
-                                    core_radius_m)
+        L = build_inductance_matrix(
+            loops, [1] * (nreceiver + 1), core_radius_m,
+            accurate_self_quadrature=accurate_self_quadrature,
+            accurate_near_mutual_quadrature=accurate_near_mutual_quadrature,
+        )
         Lseq[k] = L
         reciprocity_residual = max(
             reciprocity_residual, float(np.max(np.abs(L - L.T))
@@ -360,7 +432,7 @@ def build_nine_loop_run(
         },
         "classification": {
             "triangle geometry": "EXACT at each supplied Jitterbug configuration",
-            "loop mutual inductance": "NUMERICAL regularized polygonal Neumann quadrature",
+            "loop mutual inductance": ("NUMERICAL regularized polygonal Neumann quadrature; adaptive self and/or geometrically near mutual pairs enabled" if (accurate_self_quadrature or accurate_near_mutual_quadrature) else "NUMERICAL regularized polygonal Neumann midpoint quadrature"),
             "matrix reciprocity": "EXACT by symmetric assembly",
             "matrix passivity": "NUMERICALLY CHECKED by minimum eigenvalue; not presumed",
             "circuit evolution": "NUMERICAL implicit-midpoint solution",

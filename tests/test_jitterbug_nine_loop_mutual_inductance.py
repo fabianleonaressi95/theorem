@@ -4,9 +4,7 @@ import numpy as np
 
 from audits.jitterbug_nine_loop_mutual_inductance import (
     subdivided_polygon, triangle_winding, regularized_neumann,
-    build_inductance_matrix, build_nine_loop_run,
-    subdivided_polygon, triangle_winding, regularized_neumann, stacked_loop_pack,
-    _stack_self_integral,
+    stacked_loop_pack, _stack_self_integral,
     build_inductance_matrix, build_nine_loop_run, receiver_triangles_at_frames,
 )
 
@@ -47,6 +45,32 @@ class TestJitterbugNineLoopMutualInductance(unittest.TestCase):
         coincident_sum = regularized_neumann(coincident, coincident, 1, 1, 0.01)
         single = regularized_neumann(loop, loop, 1, 1, 0.01)
         self.assertAlmostEqual(coincident_sum, 16.0 * single, places=12)
+
+    def test_adaptive_self_quadrature_replaces_diagonal_and_cyclic_neighbours(self):
+        tri = np.array([[0., 0., 0.], [1., 0., 0.], [0., 1., 0.]])
+        loop = triangle_winding(tri, 3)
+        baseline = _stack_self_integral(
+            stacked_loop_pack(loop, 1, 0.0, np.array([0., 0., 1.])), 0.01)
+        corrected = _stack_self_integral(
+            stacked_loop_pack(loop, 1, 0.0, np.array([0., 0., 1.])), 0.01,
+            accurate_self_quadrature=True)
+        self.assertTrue(np.isfinite(corrected))
+        self.assertGreater(corrected, 0.0)
+        self.assertNotAlmostEqual(corrected, baseline, places=10)
+
+
+    def test_geometric_near_mutual_quadrature_changes_only_mutual_block(self):
+        tri = np.array([[0., 0., 0.], [1., 0., 0.], [0., 1., 0.]])
+        a = triangle_winding(tri, 3)
+        b = triangle_winding(tri + np.array([0., 0., 0.02]), 3)
+        baseline = build_inductance_matrix([a, b], [1, 1], 0.001)
+        corrected = build_inductance_matrix(
+            [a, b], [1, 1], 0.001,
+            accurate_near_mutual_quadrature=True)
+        self.assertAlmostEqual(baseline[0, 0], corrected[0, 0], places=14)
+        self.assertAlmostEqual(baseline[1, 1], corrected[1, 1], places=14)
+        self.assertNotAlmostEqual(baseline[0, 1], corrected[0, 1], places=12)
+        self.assertAlmostEqual(corrected[0, 1], corrected[1, 0], places=14)
 
     def test_neumann_reciprocity_and_common_kernel_matrix(self):
         a = triangle_winding(np.array([[0., 0., 0.], [1., 0., 0.],
