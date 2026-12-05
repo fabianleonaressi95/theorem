@@ -36,6 +36,10 @@
           "own_face_only": true
         }
       ],
+      "edge_face_degrees": {
+        "1": 4
+      },
+      "edge_regular": true,
       "strata": {
         "k0_corner": {
           "vertices": 4,
@@ -124,6 +128,10 @@
           "own_face_only": true
         }
       ],
+      "edge_face_degrees": {
+        "1": 4
+      },
+      "edge_regular": true,
       "strata": {
         "k0_corner": {
           "vertices": 4,
@@ -212,6 +220,10 @@
           "own_face_only": true
         }
       ],
+      "edge_face_degrees": {
+        "1": 4
+      },
+      "edge_regular": true,
       "strata": {
         "k0_corner": {
           "vertices": 4,
@@ -322,6 +334,10 @@
           "own_face_only": true
         }
       ],
+      "edge_face_degrees": {
+        "1": 4
+      },
+      "edge_regular": true,
       "strata": {
         "k0_corner": {
           "vertices": 4,
@@ -472,6 +488,11 @@
           "own_face_only": false
         }
       ],
+      "edge_face_degrees": {
+        "1": 8,
+        "2": 4
+      },
+      "edge_regular": false,
       "strata": {
         "k0_corner": {
           "vertices": 9,
@@ -547,6 +568,11 @@
           "own_face_only": false
         }
       ],
+      "edge_face_degrees": {
+        "1": 8,
+        "2": 4
+      },
+      "edge_regular": false,
       "strata": {
         "k0_corner": {
           "vertices": 9,
@@ -656,6 +682,11 @@
           "own_face_only": false
         }
       ],
+      "edge_face_degrees": {
+        "1": 12,
+        "2": 12
+      },
+      "edge_regular": false,
       "strata": {
         "k0_corner": {
           "vertices": 16,
@@ -687,5 +718,30 @@
     ],
     "eigenvalue": "1/6",
     "exact": true
+  },
+  "q6_reference": {
+    "q6_n1": {
+      "edge_face_degrees": {
+        "5": 192
+      },
+      "edge_regular": true,
+      "counts": [
+        64,
+        192,
+        240
+      ]
+    },
+    "q6_n2": {
+      "edge_face_degrees": {
+        "2": 960,
+        "5": 384
+      },
+      "edge_regular": false,
+      "counts": [
+        496,
+        1344,
+        960
+      ]
+    }
   }
 }

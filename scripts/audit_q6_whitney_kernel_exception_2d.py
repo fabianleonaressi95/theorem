@@ -32,6 +32,11 @@ All matrices are built and reduced with exact rational arithmetic
   and the resulting coexact column c_f = M1c^{-1} d1c^T M2c e_f;
 * the support of every c_f column: confined to the boundary of its own
   face iff nc = 1 (no shared-edge mass coupling);
+* the edge face-degree distribution of each coarse complex: the refined
+  conjecture is that H = 0 requires r = 2 AND an edge-regular complex
+  (every edge incident to the same number of faces).  In 2D only nc = 1
+  is edge-regular; the Q6 n = 1 skeleton is edge-regular with degree 5
+  while n >= 2 splits into degrees {2, 5};
 * for (1,2): edge-by-edge midpoint cancellation -- every fine edge in the
   interior of the coarse cell gets exactly zero prolongated value, the
   boundary frame carries a closed circulation, hence zero divergence;
@@ -267,6 +272,9 @@ def case_matrices(nc, nf):
     out["PG"] = mm(c["d1"], out["K"])                        # F_c x V_f
     out["del1c"] = mm(out["c_m1i"], out["c_d1t"], c["m2"])  # E_c x F_c
     out["del0c"] = mm(inv(c["m0"]), out["c_d0t"], c["m1"])  # V_c x E_c
+    degs = edge_face_degrees(c)
+    out["edge_face_degrees"] = degs
+    out["edge_regular"] = len(degs) == 1
     return out
 
 
@@ -402,6 +410,15 @@ def circulation_prolongation(nc, nf):
     }
 
 
+def edge_face_degrees(mesh):
+    """Distribution of the number of incident faces per edge."""
+    from collections import Counter
+    deg = Counter()
+    for _, le in mesh["faces"]:
+        deg.update(le)
+    return {str(k): v for k, v in sorted(Counter(deg.values()).items())}
+
+
 def stratum_certificate(d):
     """Group nonzero rows of H_u by vertex stratum and transverse offset."""
     nc, nf = d["nc"], d["nf"]
@@ -451,6 +468,8 @@ def build_report():
             "H_w_witness": first_nonzero(d["H_w"]),
             "H_u_witness": first_nonzero(d["H_u"]),
             "coexact_support": coexact_support(d),
+            "edge_face_degrees": d["edge_face_degrees"],
+            "edge_regular": d["edge_regular"],
             "strata": stratum_certificate(d),
         }
         if (nc, nf) == (1, 2):
@@ -459,7 +478,38 @@ def build_report():
             entry["circulation_prolongation"] = circulation_prolongation(nc, nf)
         report["cases"][f"{nc}->{nf}"] = entry
     report["nedelec_eigen"] = eigen_certificate()
+    report["q6_reference"] = q6_edge_degree_reference()
     return report
+
+
+def q6_edge_degree_reference():
+    """Edge face-degree distribution of the Q6 Whitney skeletons n = 1, 2.
+
+    Reference data for the edge-regularity conjecture: the Q6 n = 1
+    complex is edge-regular (every edge in exactly 5 faces) while every
+    refinement n >= 2 is not (degrees split into {2, 5}).
+    """
+    import sys
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from scripts.audit_q6_whitney_spectral_refinement import (
+        build_q6_whitney_mesh, _edge)
+    out = {}
+    for n in (1, 2):
+        mesh = build_q6_whitney_mesh(n)
+        ei = {e: i for i, e in enumerate(mesh.edges)}
+        deg = {}
+        for face in mesh.faces:
+            p00, p10, p11, p01 = face
+            for e in (_edge(p00, p10), _edge(p10, p11),
+                      _edge(p01, p11), _edge(p00, p01)):
+                deg[ei[e]] = deg.get(ei[e], 0) + 1
+        from collections import Counter
+        dist = {str(k): v for k, v in sorted(Counter(deg.values()).items())}
+        out[f"q6_n{n}"] = {"edge_face_degrees": dist,
+                          "edge_regular": len(dist) == 1,
+                          "counts": list(mesh.cell_counts)}
+    return out
 
 
 def _scale(m, s):

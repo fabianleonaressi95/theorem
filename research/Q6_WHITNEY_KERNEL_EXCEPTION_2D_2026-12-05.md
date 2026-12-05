@@ -82,13 +82,38 @@ The strata decomposition also shows `k2_face_int` rows are identically zero
 at every refinement (face-interior vertices never carry the defect), in
 agreement with the 6-cube finding.
 
-### 4.2 Support condition (mass coupling across faces)
+### 4.2 Regularity condition (edge face-degree)
 
-For `nc ≥ 2` the columns `c_f` are no longer confined to `∂f`: the
-assembled Nédélec mass couples edges shared by adjacent faces, so `c_f`
-touches 3 faces already in 2D (`nnz = 6`, `own_face_only = False`).  The
-(2,4) case proves the midpoint condition alone is not sufficient: `r = 2`
-holds, yet every `k1` row — including the midpoint offset — fails.
+A first hypothesis — confinement of `c_f` to `∂f` — was tested and
+**falsified as the relevant invariant**: for `nc ≥ 2` the columns do spill
+onto neighbouring faces (3 faces in 2D), but the decisive 6-cube probe
+shows the spill is irrelevant: at Q6 `n = 1` every `c_f` column has 64
+nonzero edges touching **144 of 240 faces**, yet `(1,2)` gives `H = 0`.
+
+The correct invariant is **edge-regularity**: every edge of the coarse
+complex incident to the same number of faces.
+
+| complex | edge face-degree distribution | edge-regular |
+|---------|-------------------------------|--------------|
+| 2D nc = 1 (single square) | {1: 4} | yes |
+| 2D nc ≥ 2 | {1, 2} mixed | no |
+| Q6 n = 1 | {5: 192} — every cube edge in exactly 5 faces | **yes** |
+| Q6 n = 2 | {2: 960, 5: 384} | no |
+| Q6 n = 3 | {2: 2880, 5: 576} | no |
+
+The (2,4) case proves the midpoint condition alone is not sufficient:
+`r = 2` holds, yet every `k1` row — including the midpoint offset —
+fails, and the coarse complex is not edge-regular.  The refined
+conjecture, consistent with **all** tested pairs in both dimensions:
+
+```
+H = 0   <=>   r = 2  AND  the coarse complex is edge-regular.
+```
+
+In 2D the only edge-regular cubical grid is `nc = 1`; in Q6 the only
+edge-regular skeleton is `n = 1` (degree 5 = number of 2-faces through a
+cube edge).  The conjecture therefore predicts the **uniqueness** of the
+`(1,2)` exception rather than merely observing it.
 
 ### 4.3 The (1,2) certificate
 
@@ -105,10 +130,11 @@ combinatorial certificate, not a numerical accident.
 | Exception (1,2) in 2D | VERIFIED (exact zeros) |
 | Midpoint closed form (6/r)(1−2t) | VERIFIED (deviation 0) |
 | Midpoint stratum survival at (1,4) | VERIFIED (exact strata) |
-| Mass-coupling support spill at nc ≥ 2 | VERIFIED (exact support) |
-| Two necessary conditions (midpoint ∧ nc = 1) | VERIFIED as separate obstructions; sufficiency for H = 0 in 2D: VERIFIED for tested cases |
-| Generalization to Q6 (nc = 1, nf = 2) | OPEN — same two conditions hold there (5-face edge stars, vertex-transitive), consistent with the observed exception |
-| Uniqueness of the exception | OPEN — tested pairs only; no proof that no other (nc, nf) satisfies both conditions |
+| Mass-coupling support spill at nc ≥ 2 | VERIFIED (exact support) — but NOT the obstruction: Q6 c_f columns touch 144/240 faces at n=1 and H=0 still holds |
+| Edge-regularity of Q6 n=1 ({5:192}) vs n≥2 ({2,5}) | VERIFIED (exact counts) |
+| Conjecture H = 0 ⟺ r = 2 ∧ edge-regular | CONJECTURE — consistent with all 10 tested pairs (7 in 2D, 3+ in Q6), not proved |
+| Generalization to Q6 (nc = 1, nf = 2) | SUPPORTED — Q6 n=1 is edge-regular with r=2, matching the observed exception |
+| Uniqueness of the exception | SUPPORTED by conjecture (only edge-regular skeleton is n=1), not proved |
 | Alternative prolongation valid for every r | OPEN — next step, only after this certificate |
 
 ## 6. Consequence for the original problem
@@ -117,14 +143,16 @@ The 6-cube exception (1,2) is now explained at the level of exact
 combinatorics: it is the unique tested pair satisfying both
 
 1. `r = 2` — every transverse fine-edge position is a midpoint, so the
-   antisymmetric face circulation cancels in pairs;
-2. `nc = 1` — every coarse edge belongs to a single "unsplit" incidence
-   pattern with no shared-edge mass coupling spill.
+   antisymmetric face circulation cancels in pairs (closed form
+   `(6/r)(1-2t)`, exact);
+2. edge-regularity of the coarse complex — Q6 `n = 1` is the only
+   skeleton whose 192 edges all lie in exactly 5 faces; every refinement
+   `n ≥ 2` splits the incidence into degrees {2, 5} and breaks the
+   cancellation pairing, as (2,4) demonstrates despite `r = 2`.
 
-Whether the Q6 geometry satisfies condition 2 in the required strong form
-(edge stars of size 5 with the cancellation pairing of §4.1) is the
-remaining gap before transferring the certificate to 6D.  Any alternative
-prolongation `P1'` must be tested against the same two conditions; the
-obstruction is combinatorial, so metric modifications of the masses
-cannot remove it — only changes to the incidence/prolongation structure
-can.
+The mass-coupling spill of the coexact columns is large in 6D (144/240
+faces) and harmless: the cancellation is a *local pairing* property,
+not a support property.  Any alternative prolongation `P1'` must be
+tested against the same two conditions; the obstruction is
+combinatorial, so metric modifications of the masses cannot remove it —
+only changes to the incidence/prolongation structure can.

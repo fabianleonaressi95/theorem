@@ -114,6 +114,28 @@ def test_coexact_support_single_face_vs_spill(cases):
     assert not any(s["own_face_only"] for s in sup24)
 
 
+def test_edge_regularity_conjecture(cases):
+    # every nc = 1 complex is edge-regular (single cell, uniform degree);
+    # every nc >= 2 complex is not -- matching the H = 0 pattern only
+    # jointly with r = 2
+    for key, d in cases.items():
+        nc = d["nc"]
+        assert d["edge_regular"] == (nc == 1), key
+    # refined conjecture: H = 0 requires r = 2 AND edge-regularity;
+    # (2,4) has r = 2 but is not edge-regular and fails
+    d24 = cases["2->4"]
+    assert d24["nf"] // d24["nc"] == 2
+    assert d24["edge_regular"] is False
+
+
+def test_q6_edge_degree_reference():
+    ref = ex.q6_edge_degree_reference()
+    assert ref["q6_n1"]["edge_regular"] is True
+    assert ref["q6_n1"]["edge_face_degrees"] == {"5": 192}
+    assert ref["q6_n2"]["edge_regular"] is False
+    assert ref["q6_n2"]["edge_face_degrees"] == {"2": 960, "5": 384}
+
+
 def test_exact_witness_values(cases):
     # exact rational witnesses, not floating point
     assert ex.first_nonzero(cases["1->3"]["H_u"])["value"] == "1/9"
