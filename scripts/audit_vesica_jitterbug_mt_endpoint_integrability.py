@@ -74,6 +74,71 @@ def _compat(J,H):
       "relative_obstruction":float(np.linalg.norm(r)/max(np.linalg.norm(H),1e-30)),
       "correction_norm":float(np.linalg.norm(a))}
 
+
+def _quadratic_kernel_search(J, poses, records, bodies, dirs, stepsize=1e-4):
+    # The left nullspace projects Hessians onto the cokernel of J.
+    U, singular, _ = np.linalg.svd(J, full_matrices=True)
+    rank = int(np.sum(singular > 100*max(J.shape)*np.finfo(float).eps*singular[0]))
+    L = U[:, rank:]
+    diag = [L.T @ _H(poses, records, bodies, v, stepsize) for v in dirs]
+    cross = {}
+    for i in range(3):
+        for j in range(i+1, 3):
+            cross[(i,j)] = L.T @ _Hmix(poses, records, bodies, dirs[i], dirs[j], stepsize)
+
+    def value(x):
+        q = sum((x[i]*x[i])*diag[i] for i in range(3))
+        for (i,j), block in cross.items():
+            q = q + 2*x[i]*x[j]*block
+        return q
+
+    def gradient(x, q):
+        g = np.zeros(3)
+        for i in range(3):
+            g[i] = 2*x[i]*float(diag[i] @ q)
+        for (i,j), block in cross.items():
+            z = 2*float(block @ q)
+            g[i] += x[j]*z
+            g[j] += x[i]*z
+        return g
+
+    rng = np.random.default_rng(20261205)
+    starts = [np.eye(3)[i] for i in range(3)]
+    starts += [-np.eye(3)[i] for i in range(3)]
+    starts += [rng.normal(size=3) for _ in range(96)]
+    best = None
+    for start in starts:
+        x = start / np.linalg.norm(start)
+        q = value(x)
+        score = float(np.linalg.norm(q))
+        for _ in range(1500):
+            g = gradient(x, q)
+            tangent = g - x*float(x@g)
+            gn = float(np.linalg.norm(tangent))
+            if gn < 1e-11:
+                break
+            direction = -tangent/gn
+            alpha = 1.0
+            accepted = False
+            for _ in range(30):
+                trial = x + alpha*direction
+                trial /= np.linalg.norm(trial)
+                qt = value(trial)
+                st = float(np.linalg.norm(qt))
+                if st < score - 1e-14:
+                    x, q, score = trial, qt, st
+                    accepted = True
+                    break
+                alpha *= 0.5
+            if not accepted:
+                break
+        if best is None or score < best["projected_obstruction_norm"]:
+            best = {"projected_obstruction_norm":score,"unit_kernel_coordinates":x.tolist(),
+                    "stationarity_tangent_gradient_norm":float(np.linalg.norm(gradient(x,q)-x*float(x@gradient(x,q))))}
+    return {"cokernel_dimension":int(L.shape[1]),"search_starts":len(starts),
+            "best_candidate":best,
+            "scope":"deterministic multistart optimization on the unit 2-sphere; not a certified global lower bound"}
+
 def audit():
     poses,records,bodies,J,K,rank,tol=_build(); f0=_residual(poses,records)
     steps=(2e-4,1e-4,5e-5); dirs=[K[:,i] for i in range(K.shape[1])]
@@ -82,6 +147,7 @@ def audit():
     for i in range(3):
         for j in range(i+1,3):
             mixed[f"{i}-{j}"]=[{"h":h,**_compat(J,_Hmix(poses,records,bodies,dirs[i],dirs[j],h))} for h in steps]
+    quadratic_search=_quadratic_kernel_search(J,poses,records,bodies,dirs)
     eps=2e-7; eye=np.eye(J.shape[1]); cols=[]
     for k in range(J.shape[1]):
         cols.append((_residual(_move(poses,bodies,eye[:,k],eps),records)-_residual(_move(poses,bodies,eye[:,k],-eps),records))/(2*eps))
@@ -91,7 +157,7 @@ def audit():
       "internal_kernel_dimension":int(K.shape[1]),"rank_tolerance":float(tol),
       "base_constraint_residual":float(np.linalg.norm(f0)),"finite_difference_jacobian_relative_error":err,
       "finite_difference_steps":list(steps),"directional_second_order_compatibility":directional,
-      "mixed_second_order_compatibility":mixed,
+      "mixed_second_order_compatibility":mixed,"all_direction_quadratic_search":quadratic_search,
       "interpretation":"Solve J a=-D2F[v,v] and J a_ij=-D2F[v_i,v_j]. Nonzero least-squares residuals are second-order obstructions in this coordinate chart; small residuals are necessary but not sufficient for finite integrability.",
       "epistemic_status":"NUMERICAL_SECOND_ORDER_COMPATIBILITY_TEST; NOT_FINITE_MOTION_PROOF"}
 
