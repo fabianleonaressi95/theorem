@@ -1,3 +1,5 @@
+import numpy as np
+
 import unittest
 
 from audits.jitterbug_mutual_near_pair_audit import run_mutual_near_pair_audit
