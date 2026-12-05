@@ -464,6 +464,8 @@ def exact_representative_edge_star_certificate(n_fine: int, graph_radius: int = 
 def exact_edge_star_orbit_certificates(n_fine: int, graph_radius: int = 3) -> dict:
     """Exact edge-row tests for every reflection orbit of points on one Q6 edge.
 
+    This branch includes the syntax correction for the duplicate separator loop.
+
     Q6 hyperoctahedral symmetry moves this edge to every original edge.
     Reflection along the edge identifies k/n with (n-k)/n, so testing
     k=1,...,floor(n/2) covers all edge-interior points.
