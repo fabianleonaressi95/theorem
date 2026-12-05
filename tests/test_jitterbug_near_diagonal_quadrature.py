@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from audits.jitterbug_near_diagonal_quadrature import regularized_segment_pair_integral, segment_segment_distance
+from audits.jitterbug_near_diagonal_quadrature import (\n    regularized_segment_pair_integral, segment_segment_distance,\n    duffy_regularized_segment_pair_integral,\n)
 
 
 class TestJitterbugNearDiagonalQuadrature(unittest.TestCase):
@@ -26,6 +26,32 @@ class TestJitterbugNearDiagonalQuadrature(unittest.TestCase):
             a,b,b,d,0.0002,rtol=2e-9,max_panels=128)
         self.assertAlmostEqual(coarse,fine,delta=2e-8*abs(fine))
 
+
+    def test_duffy_near_crossing_is_reciprocal_and_orientation_aware(self):
+        angle = np.deg2rad(30.0)
+        p0, p1 = np.array([-0.5, 0.0, 0.0]), np.array([0.5, 0.0, 0.0])
+        direction = np.array([np.cos(angle), np.sin(angle), 0.0])
+        q0, q1 = -0.5 * direction, 0.5 * direction
+        core = 0.02
+        value = duffy_regularized_segment_pair_integral(
+            p0, p1, q0, q1, core)
+        reciprocal = duffy_regularized_segment_pair_integral(
+            q0, q1, p0, p1, core)
+        reversed_orientation = duffy_regularized_segment_pair_integral(
+            p0, p1, q1, q0, core)
+        self.assertTrue(np.isfinite(value))
+        self.assertNotEqual(value, 0.0)
+        self.assertAlmostEqual(value, reciprocal, delta=2e-6 * abs(value))
+        self.assertAlmostEqual(value, -reversed_orientation,
+                               delta=2e-6 * abs(value))
+
+    def test_duffy_rejects_parallel_and_boundary_minima(self):
+        with self.assertRaises(ValueError):
+            duffy_regularized_segment_pair_integral(
+                [0,0,0], [1,0,0], [0,0.01,0], [1,0.01,0], 0.001)
+        with self.assertRaises(ValueError):
+            duffy_regularized_segment_pair_integral(
+                [0,0,0], [1,0,0], [1,0.01,0], [1,1,0], 0.001)
 
     def test_segment_distance_detects_crossing_parallel_and_skew_cases(self):
         self.assertAlmostEqual(segment_segment_distance(
