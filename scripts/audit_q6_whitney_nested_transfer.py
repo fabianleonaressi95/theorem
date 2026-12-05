@@ -540,6 +540,36 @@ def exact_edge_star_orbit_certificates(n_fine: int, graph_radius: int = 3) -> di
         ).convert_to(QQ).rank())
         separator = None
         if augmented_rank > local_rank:
+            # A single sparse integer vector appears to separate every
+            # non-midpoint orbit. Keep it as an explicit candidate and verify
+            # both identities exactly at each tested refinement.
+            universal_candidate = [0] * 192
+            for index, value in ((0, -1), (5, 1), (10, -1), (112, 1)):
+                universal_candidate[index] = value
+            candidate_kernel = all(
+                sum(int(local_rows[i, j]) * universal_candidate[j]
+                    for j in range(local_rows.shape[1])) == 0
+                for i in range(local_rows.shape[0])
+            )
+            candidate_pairing = sum(
+                target[j] * universal_candidate[j] for j in range(len(target))
+            )
+            if candidate_kernel and candidate_pairing == 6 * (n_fine - 2 * k):
+                integer_vector = universal_candidate
+                exact_pairing = candidate_pairing
+                separator = {
+                    "field": "Q",
+                    "vector_dimension": 192,
+                    "primitive_integer_vector_nonzero_entries": [
+                        [j, value] for j, value in enumerate(integer_vector) if value
+                    ],
+                    "B_local_z_exactly_zero": True,
+                    "A_row_dot_z": str(exact_pairing),
+                    "A_row_dot_z_nonzero": True,
+                    "universal_candidate": True,
+                    "pairing_formula_verified": "6*(n-2*k)",
+                }
+            for basis_vector in (() if separator is not None else null_basis):
             for basis_vector in null_basis:
                 pairing = sum(sp.Rational(target[j]) * basis_vector[j]
                               for j in range(len(target)))
