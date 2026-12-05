@@ -16,7 +16,8 @@ class MTEndpointRankTests(unittest.TestCase):
         self.assertEqual(report["jacobian_shape"], [120, 120])
         self.assertEqual(report["global_SE3_rank"], 6)
         self.assertEqual(report["quotient_dimension"], 114)
-        self.assertGreaterEqual(report["internal_nullity_labelled_limit"], 1)
+        self.assertEqual(report["quotient_jacobian_rank"] + report["internal_nullity_labelled_limit"], 114)
+        self.assertEqual(report["full_jacobian_rank"] + report["full_nullity"], 120)
 
 
 if __name__ == "__main__":
