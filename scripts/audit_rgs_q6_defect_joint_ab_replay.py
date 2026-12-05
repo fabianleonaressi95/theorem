@@ -317,7 +317,7 @@ def audit_archived_joint_ab_replay(rgs_bundle, a13_bundle, n_values=(1, 2, 3, 4,
         "all_source_reconciliations_within_1e_7": source_comparison_ok,
         "epistemic_limits": [
             "Only the six archived triplet directions are analyzed.",
-            "Only n=1,2,3,4 are computed; no continuum convergence or renormalization law is inferred.",
+            "Only the explicitly requested finite refinement levels are computed; no continuum convergence or renormalization law is inferred.",
             "At n=1 the defect vanishes, so its six-dimensional zero eigenspace has no identifiable joint modes.",
             "Sector contributions are a metric decomposition with an explicit interference term, not probabilities.",
         ],
