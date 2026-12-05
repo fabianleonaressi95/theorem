@@ -148,8 +148,45 @@ that `M1f P1' c` stays in the fine cycle space for every coexact `c` —
 equivalently `δ_{0,f} P1' = J δ_{0,c}` for some source prolongation
 `J` (the factorization already isolated for the Whitney case).
 
-### 4.4 The (1,2) certificate
-### 4.2 Support condition (mass coupling across faces)
+### 4.4 Coexact projection — the exception becomes universal
+
+The decisive construction: let `L0 = d0f^T M1f d0f` be the fine vertex
+Hodge Laplacian and `L0^+` any inner inverse.  Define
+
+```
+P1' = (I - d0f L0^+ d0f^T M1f) P1
+```
+
+the `M1f`-orthogonal projection of the Whitney prolongation onto
+`ker(delta_{0,f})` (the fine coexact plus harmonic fields).  Then:
+
+**Theorem (exact algebra).** `delta_{0,f} P1' = 0` identically.
+Indeed `delta_{0,f} = M0f^{-1} d0f^T M1f`, and `d0f 1 = 0` implies every
+column of `d0f^T M1f` is orthogonal to the constants `= ker L0`; hence
+`[I - L0 L0^+] d0f^T M1f = 0` for *any* inner inverse `L0^+`, so
+`delta_{0,f} P1' = M0f^{-1}[I - L0 L0^+] d0f^T M1f P1 = 0`.
+
+**Corollary.** `A_w' = d0f^T M1f P1' = M0f delta_{0,f} P1' = 0`, so
+`row(A_w') = {0} subset row(B_w)` and therefore
+`ker(delta_c) subset ker(R')` for **every** nested pair `(n_c, n_f)`,
+in every dimension — the kernel exception is universal for this
+prolongation.
+
+Numerical certificate (floating point, `pinv`): `||delta_{0,f} P1'||`
+and `||H_w'||` are `< 1e-9` for all seven tested pairs; a direct check
+on random co-closed fields gives `|R'c|/|c| ~ 1e-14` at (1,3), (2,4),
+(3,6).
+
+**Honest limitation.** `P1'` annihilates the exact (sourced) component
+of every prolongated field: `delta_{0,f} P1' c = 0` for all `c`, so it
+is a prolongation adapted to the *co-closed sector* (the Maxwell
+relevant one), not a general FEEC-commuting interpolant.  It does not
+satisfy `d_{1,f} P1' = P2 d_{1,c}` and is nonlocal through `L0^+`.
+The refined open problem is whether a *local* prolongation can achieve
+`delta_{0,f} P1'' = J delta_{0,c}` with `J != 0` — preserving sources
+while still factoring the defect.
+
+### 4.5 Support condition (mass coupling across faces)
 
 For `nc ≥ 2` the columns `c_f` are no longer confined to `∂f`: the
 assembled Nédélec mass couples edges shared by adjacent faces, so `c_f`
@@ -157,7 +194,7 @@ touches 3 faces already in 2D (`nnz = 6`, `own_face_only = False`).  The
 (2,4) case proves the midpoint condition alone is not sufficient: `r = 2`
 holds, yet every `k1` row — including the midpoint offset — fails.
 
-### 4.3 The (1,2) certificate
+### 4.6 The (1,2) certificate
 
 For (1,2): all 4 cell-interior fine edges get exactly `0`; the 8 boundary
 frame edges carry the closed circulation; every fine vertex has zero
@@ -177,7 +214,8 @@ combinatorial certificate, not a numerical accident.
 | Conjecture H = 0 ⟺ r = 2 ∧ edge-regular | CONJECTURE — consistent with all 10 tested pairs (7 in 2D, 3+ in Q6), not proved |
 | Generalization to Q6 (nc = 1, nf = 2) | SUPPORTED — Q6 n=1 is edge-regular with r=2, matching the observed exception |
 | Uniqueness of the exception | SUPPORTED by conjecture (only edge-regular skeleton is n=1), not proved |
-| Alternative prolongation valid for every r | PARTIAL — skeleton prolongation kills H_u identically (all cases); weighted defect remains except (1,2). Open: choose P1' with δ_{0,f}P1' = Jδ_{0,c} |
+| Alternative prolongation valid for every r | PARTIAL — skeleton prolongation kills H_u identically (all cases); coexact projection kills the WHOLE weighted defect for every pair but annihilates the sourced sector (nonlocal, degenerate). Open: a LOCAL prolongation with δ_{0,f}P1'' = Jδ_{0,c}, J ≠ 0 |
+| Kernel exception universal under coexact projection | VERIFIED (numerical certificate; δ_{0,f}P1' = 0 is exact algebra) — but the prolongation is sector-degenerate |
 | Mass-coupling support spill at nc ≥ 2 | VERIFIED (exact support) |
 | Two necessary conditions (midpoint ∧ nc = 1) | VERIFIED as separate obstructions; sufficiency for H = 0 in 2D: VERIFIED for tested cases |
 | Generalization to Q6 (nc = 1, nf = 2) | OPEN — same two conditions hold there (5-face edge stars, vertex-transitive), consistent with the observed exception |

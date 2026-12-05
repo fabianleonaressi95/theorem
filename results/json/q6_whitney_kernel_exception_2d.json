@@ -60,6 +60,12 @@
         "H_w_fro_sq": "0",
         "H_u_fro_sq": "0"
       },
+      "coexact_projection": {
+        "delta0f_P1p_norm": 2.6262299402053013e-14,
+        "H_w_prime_fro_norm": 3.3116411833213554e-16,
+        "P1p_fro_norm": 0.7071067811865476,
+        "note": "numerical certificate; delta_0f P1' = 0 is exact algebra"
+      },
       "midpoint_cancellation": {
         "prolongated_values": {
           "interior_edges_zero": 4,
@@ -162,6 +168,12 @@
         "H_w_fro_sq": "8/9",
         "H_u_fro_sq": "0"
       },
+      "coexact_projection": {
+        "delta0f_P1p_norm": 8.555702675601564e-14,
+        "H_w_prime_fro_norm": 1.388717959406133e-14,
+        "P1p_fro_norm": 0.6105891418063601,
+        "note": "numerical certificate; delta_0f P1' = 0 is exact algebra"
+      },
       "circulation_prolongation": {
         "offset_values": {
           "axis0_off1": [
@@ -263,6 +275,12 @@
         "H_u_zero": true,
         "H_w_fro_sq": "1/2",
         "H_u_fro_sq": "0"
+      },
+      "coexact_projection": {
+        "delta0f_P1p_norm": 2.8261228277944817e-13,
+        "H_w_prime_fro_norm": 2.5694398037230147e-15,
+        "P1p_fro_norm": 0.5556527692723217,
+        "note": "numerical certificate; delta_0f P1' = 0 is exact algebra"
       },
       "circulation_prolongation": {
         "offset_values": {
@@ -387,6 +405,12 @@
         "H_u_zero": true,
         "H_w_fro_sq": "8/25",
         "H_u_fro_sq": "0"
+      },
+      "coexact_projection": {
+        "delta0f_P1p_norm": 6.136054862845586e-13,
+        "H_w_prime_fro_norm": 3.4821207730140783e-15,
+        "P1p_fro_norm": 0.5211361921127111,
+        "note": "numerical certificate; delta_0f P1' = 0 is exact algebra"
       },
       "circulation_prolongation": {
         "offset_values": {
@@ -536,6 +560,12 @@
         "H_u_zero": true,
         "H_w_fro_sq": "1/8",
         "H_u_fro_sq": "0"
+      },
+      "coexact_projection": {
+        "delta0f_P1p_norm": 5.140976903153133e-13,
+        "H_w_prime_fro_norm": 7.09848427231105e-16,
+        "P1p_fro_norm": 1.5272345495721564,
+        "note": "numerical certificate; delta_0f P1' = 0 is exact algebra"
       }
     },
     "2->6": {
@@ -626,6 +656,12 @@
         "H_u_zero": true,
         "H_w_fro_sq": "1/6",
         "H_u_fro_sq": "0"
+      },
+      "coexact_projection": {
+        "delta0f_P1p_norm": 1.7266540601482387e-12,
+        "H_w_prime_fro_norm": 2.3538043109776733e-15,
+        "P1p_fro_norm": 1.340489196404138,
+        "note": "numerical certificate; delta_0f P1' = 0 is exact algebra"
       }
     },
     "3->6": {
@@ -742,6 +778,12 @@
         "H_u_zero": true,
         "H_w_fro_sq": "1042/18225",
         "H_u_fro_sq": "0"
+      },
+      "coexact_projection": {
+        "delta0f_P1p_norm": 2.0478718297743497e-12,
+        "H_w_prime_fro_norm": 7.655395263628247e-16,
+        "P1p_fro_norm": 2.3414313178281883,
+        "note": "numerical certificate; delta_0f P1' = 0 is exact algebra"
       }
     }
   },

@@ -45,8 +45,10 @@ All matrices are built and reduced with exact rational arithmetic
   transverse offset inside the coarse cell (isolates the midpoint stratum);
 * the skeleton (trace) prolongation probe: H_u vanishes identically for
   every case while H_w survives except at (1,2) -- the obstruction is
-  metric, not combinatorial, once the prolongation is chosen correctly.
-  transverse offset inside the coarse cell (isolates the midpoint stratum).
+  metric, not combinatorial, once the prolongation is chosen correctly;
+* the coexact (Hodge) projection probe: P1' = (I - d0f L0^+ d0f^T M1f) P1
+  satisfies delta_{0,f} P1' = 0 exactly (algebra), hence the kernel
+  exception holds for EVERY pair -- degenerate on the sourced sector.
 
 Run:  python3 scripts/audit_q6_whitney_kernel_exception_2d.py
 Writes results/json/q6_whitney_kernel_exception_2d.json.
@@ -311,6 +313,47 @@ def skeleton_probe(d):
             "H_u_fro_sq": str(fro_norm2(Hu))}
 
 
+def coexact_projection_probe(d):
+    """Numerical probe: coexact (Hodge) projection of the Whitney P1.
+
+    P1' = (I - d0f L0^+ d0f^T M1f) P1 with L0 = d0f^T M1f d0f the fine
+    vertex Laplacian.  Algebraically exact: d0f 1 = 0 implies every
+    column of d0f^T M1f is orthogonal to the constants = ker L0, so
+    [I - L0 L0^+] d0f^T M1f = 0 for ANY inner inverse L0^+; hence
+    delta_0f P1' = 0 identically and A_w' = 0, giving the kernel
+    exception for EVERY pair -- at the price of annihilating the exact
+    (sourced) component of prolongated fields.
+
+    Computed in floating point (pseudoinverse); reported as a numerical
+    certificate of the exact algebraic identity.
+    """
+    import numpy as np
+
+    def todense(m):
+        return np.array([[float(rat(m[i, j]))
+                          for j in range(m.shape[1])]
+                         for i in range(m.shape[0])])
+
+    f_d0 = todense(d["f_d0"])
+    f_m1 = todense(d["f_m1"])
+    f_m0 = todense(d["fine"]["m0"])
+    P1 = todense(d["P1"])
+    c_m1i_d1t_m2 = todense(mm(d["c_m1i"], d["c_d1t"], d["coarse"]["m2"]))
+    L0 = f_d0.T @ f_m1 @ f_d0
+    L0pinv = np.linalg.pinv(L0, rcond=1e-10)
+    Pi = np.eye(P1.shape[0]) - f_d0 @ L0pinv @ (f_d0.T @ f_m1)
+    P1p = Pi @ P1
+    delta0f_res = np.linalg.norm(
+        np.linalg.solve(f_m0, f_d0.T @ f_m1) @ P1p)
+    Hw = f_d0.T @ f_m1 @ P1p @ c_m1i_d1t_m2
+    return {
+        "delta0f_P1p_norm": float(delta0f_res),
+        "H_w_prime_fro_norm": float(np.linalg.norm(Hw)),
+        "P1p_fro_norm": float(np.linalg.norm(P1p)),
+        "note": "numerical certificate; delta_0f P1' = 0 is exact algebra",
+    }
+
+
 def case_matrices(nc, nf):
     coarse = build_square_mesh(nc)
     fine = build_square_mesh(nf)
@@ -530,7 +573,7 @@ def build_report():
             "edge_regular": d["edge_regular"],
             "strata": stratum_certificate(d),
             "skeleton_prolongation": skeleton_probe(d),
-            "strata": stratum_certificate(d),
+            "coexact_projection": coexact_projection_probe(d),
         }
         if (nc, nf) == (1, 2):
             entry["midpoint_cancellation"] = midpoint_cancellation(nc, nf)
