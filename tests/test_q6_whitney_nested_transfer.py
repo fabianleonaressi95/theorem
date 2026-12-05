@@ -124,3 +124,8 @@ def test_exact_edge_star_orbit_sweep_through_refinement_five(report):
             assert orbit["augmented_rank_Q"] in (62, 63)
             assert orbit["rank_excess"] in (0, 1)
             assert orbit["exact_inclusion"] == (orbit["rank_excess"] == 0)
+            # Exact finite-range arithmetic characterization: only k/n=1/2
+            # belongs to the coarse local row space for n=2,...,8.
+            k = orbit["edge_coordinate_numerator"]
+            n = orbit["edge_coordinate_denominator"]
+            assert orbit["exact_inclusion"] == (2 * k == n)
