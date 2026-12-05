@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Audit explicitly declared theorem dependencies without mining prose.
+"""Audit explicit theorem dependency metadata without mining prose.
 
-Only metadata declarations in the card header are interpreted as dependencies.
-Markdown links to theorem cards are resolved by exact path. Bare card IDs are
-resolved only when unique; suffixed IDs such as T113-G are matched against
-record-key prefixes (T113G-*). Numeric ranges are expanded explicitly.
+Only declarations in the first 50 lines of a card are parsed. Markdown links
+resolve to exact paths; bare IDs resolve only when unique; suffixed IDs such
+as T113-G resolve through the unique T113G-* record key. Numeric ranges are
+expanded inclusively and duplicate-ID members are retained as separate paths.
 """
 from __future__ import annotations
 
@@ -22,17 +22,14 @@ CARD_ID_RE = re.compile(
 )
 DECLARATION_RE = re.compile(
     r"^\s*\*\*(?:dependencies|depends on|depends|base|prerequisites|parent)"
-    r"\s*:\*\*\s*(.*)$",
-    re.IGNORECASE,
+    r"\s*:\*\*\s*(.*)$", re.IGNORECASE
 )
 PLAIN_DECLARATION_RE = re.compile(
     r"^\s*(?:dependencies|depends on|depends|prerequisites)\s*:\s*(.*)$",
-    re.IGNORECASE,
+    re.IGNORECASE
 )
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+\.md)(?:#[^)]*)?\)")
-RANGE_RE = re.compile(
-    r"\b((?:MQ-)?T\d{3})\s*[–—-]\s*((?:MQ-)?T\d{3})\b"
-)
+RANGE_RE = re.compile(r"\b((?:MQ-)?T\d{3})\s*[–—-]\s*((?:MQ-)?T\d{3})\b")
 TOKEN_RE = re.compile(r"\b(?:MQ-T\d{3}|T\d{3}(?:-?[A-Z])?)\b")
 
 
@@ -42,13 +39,11 @@ def card_id(path: Path) -> str:
 
 
 def declared_blocks(text: str) -> list[str]:
-    """Return only explicit dependency metadata blocks in the card header."""
     lines = text.splitlines()[:50]
     blocks: list[str] = []
     i = 0
     while i < len(lines):
-        line = lines[i]
-        match = DECLARATION_RE.match(line) or PLAIN_DECLARATION_RE.match(line)
+        match = DECLARATION_RE.match(lines[i]) or PLAIN_DECLARATION_RE.match(lines[i])
         if not match:
             i += 1
             continue
@@ -60,8 +55,6 @@ def declared_blocks(text: str) -> list[str]:
                 break
             if DECLARATION_RE.match(nxt) or PLAIN_DECLARATION_RE.match(nxt):
                 break
-            # Metadata continuations are indented or bullet-like; do not
-            # consume the first prose paragraph.
             if nxt.startswith((" ", "\t", "- ", "* ")):
                 parts.append(nxt.strip())
                 i += 1
@@ -72,16 +65,18 @@ def declared_blocks(text: str) -> list[str]:
 
 
 def _range_tokens(block: str) -> set[str]:
-    """Return all display IDs explicitly covered by numeric ranges."""
     expanded: set[str] = set()
 
     def replace_range(match: re.Match[str]) -> str:
         left, right = match.group(1), match.group(2)
-        left_prefix, left_num = re.match(r"([A-Z-]+)(\d{3})", left).groups()
-        right_prefix, right_num = re.match(r"([A-Z-]+)(\d{3})", right).groups()
-        a, b = int(left_num), int(right_num)
-        if left_prefix == right_prefix and a <= b and b - a <= 50:
-            expanded.update(f"{left_prefix}{n:03d}" for n in range(a, b + 1))
+        lm = re.match(r"([A-Z-]+)(\d{3})", left)
+        rm = re.match(r"([A-Z-]+)(\d{3})", right)
+        assert lm and rm
+        lp, ln = lm.groups()
+        rp, rn = rm.groups()
+        a, b = int(ln), int(rn)
+        if lp == rp and a <= b and b - a <= 50:
+            expanded.update(f"{lp}{n:03d}" for n in range(a, b + 1))
         else:
             expanded.update((left, right))
         return " "
@@ -91,17 +86,13 @@ def _range_tokens(block: str) -> set[str]:
 
 
 def _expand_tokens(block: str) -> list[str]:
-    ranges = sorted(_range_tokens(block))
-
-    def remove_range(match: re.Match[str]) -> str:
-        return " "
-
-    without_ranges = RANGE_RE.sub(remove_range, block)
-    tokens = TOKEN_RE.findall(without_ranges)
-    for token in tokens:
-        if token not in ranges:
-            ranges.append(token)
-    return list(dict.fromkeys(ranges))
+    range_ids = _range_tokens(block)
+    without_ranges = RANGE_RE.sub(" ", block)
+    result = sorted(range_ids)
+    for token in TOKEN_RE.findall(without_ranges):
+        if token not in result:
+            result.append(token)
+    return result
 
 
 def _linked_targets(block: str, source: Path) -> tuple[list[str], str]:
@@ -122,75 +113,66 @@ def _linked_targets(block: str, source: Path) -> tuple[list[str], str]:
     return list(dict.fromkeys(targets)), remainder
 
 
-def _resolve_token(token: str, ids: dict[str, list[str]],
-                   record_keys: list[str]) -> dict[str, object]:
-    # Explicit letter suffixes in labels (e.g. T113-G) identify the
-    # corresponding record-key prefix (T113G-*), not the broad T113 family.
-    suffix_match = re.fullmatch(r"(T\d{3})-([A-Z])", token)
-    if suffix_match:
-        prefix = suffix_match.group(1) + suffix_match.group(2)
-        candidates = sorted(k for k in record_keys if k.startswith(prefix + "-"))
-    elif re.fullmatch(r"T\d{3}[A-Z]", token):
-        candidates = sorted(k for k in record_keys if k.startswith(token + "-"))
+def _resolve_token(
+    token: str,
+    ids: dict[str, list[str]],
+    record_key_paths: dict[str, str],
+) -> dict[str, object]:
+    suffix = re.fullmatch(r"(T\d{3})-([A-Z])", token)
+    compact_suffix = re.fullmatch(r"T\d{3}[A-Z]", token)
+    if suffix:
+        prefix = suffix.group(1) + suffix.group(2)
+        candidates = sorted(path for key, path in record_key_paths.items()
+                            if key.startswith(prefix + "-"))
+    elif compact_suffix:
+        candidates = sorted(path for key, path in record_key_paths.items()
+                            if key.startswith(token + "-"))
     else:
-        candidates = sorted(ids.get(token, []))
+        candidates = sorted(set(ids.get(token, [])))
 
     if len(candidates) == 1:
-        target = candidates[0]
-        if target.startswith("theorems/"):
-            return {"token": token, "status": "resolved", "target_path": target}
-        # Candidate values for suffix matches are record keys.
-        matches = [p for p in record_keys if p == target]
-        return {"token": token, "status": "resolved", "target_record_key": target}
+        return {"token": token, "status": "resolved", "target_path": candidates[0]}
     if len(candidates) > 1:
-        if candidates and candidates[0].startswith("theorems/"):
-            return {"token": token, "status": "ambiguous", "candidate_paths": candidates}
-        return {"token": token, "status": "ambiguous", "candidate_record_keys": candidates}
+        return {"token": token, "status": "ambiguous", "candidate_paths": candidates}
     return {"token": token, "status": "unresolved", "candidate_paths": []}
 
 
 def audit_repository() -> dict[str, object]:
     cards = sorted(THEOREMS.rglob("*.md"))
     ids: dict[str, list[str]] = {}
-    record_keys: list[str] = []
+    record_key_paths: dict[str, str] = {}
     for path in cards:
         rel = path.relative_to(ROOT).as_posix()
         ids.setdefault(card_id(path), []).append(rel)
-        record_keys.append(path.stem)
+        record_key_paths[path.stem] = rel
 
     records: list[dict[str, object]] = []
     for source in cards:
         rel = source.relative_to(ROOT).as_posix()
-        text = source.read_text(encoding="utf-8", errors="replace")
-        for block in declared_blocks(text):
+        source_text = source.read_text(encoding="utf-8", errors="replace")
+        for block in declared_blocks(source_text):
             linked, remainder = _linked_targets(block, source)
             for target in linked:
                 records.append({
-                    "source_path": rel, "declaration": block,
-                    "token": target, "status": "resolved",
-                    "target_path": target,
+                    "source_path": rel, "declaration": block, "token": target,
+                    "status": "resolved", "target_path": target,
                 })
-            range_tokens = _range_tokens(remainder)
+            range_ids = _range_tokens(remainder)
             for token in _expand_tokens(remainder):
-                # An explicit inclusive numeric range includes every live
-                # card carrying that ID, including duplicate-ID siblings.
-                # A standalone bare ID remains ambiguous when it has >1 path.
-                candidates = sorted(ids.get(token, []))
-                if token in range_tokens and len(candidates) > 1:
+                candidates = sorted(set(ids.get(token, [])))
+                if token in range_ids and len(candidates) > 1:
                     for target in candidates:
                         records.append({
-                            "source_path": rel, "declaration": block,
-                            "token": token, "status": "resolved",
-                            "target_path": target, "range_expansion": True,
+                            "source_path": rel, "declaration": block, "token": token,
+                            "status": "resolved", "target_path": target,
+                            "range_expansion": True,
                         })
                 else:
                     records.append({
                         "source_path": rel, "declaration": block,
-                        **_resolve_token(token, ids, record_keys),
+                        **_resolve_token(token, ids, record_key_paths),
                     })
 
-    # Deduplicate identical source-to-target declarations, preserving source
-    # context for each declaration.
     resolved = [r for r in records if r["status"] == "resolved"]
     ambiguous = [r for r in records if r["status"] == "ambiguous"]
     unresolved = [r for r in records if r["status"] == "unresolved"]
