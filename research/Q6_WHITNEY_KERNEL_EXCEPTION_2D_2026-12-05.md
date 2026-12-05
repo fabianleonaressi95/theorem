@@ -149,6 +149,15 @@ equivalently `δ_{0,f} P1' = J δ_{0,c}` for some source prolongation
 `J` (the factorization already isolated for the Whitney case).
 
 ### 4.4 The (1,2) certificate
+### 4.2 Support condition (mass coupling across faces)
+
+For `nc ≥ 2` the columns `c_f` are no longer confined to `∂f`: the
+assembled Nédélec mass couples edges shared by adjacent faces, so `c_f`
+touches 3 faces already in 2D (`nnz = 6`, `own_face_only = False`).  The
+(2,4) case proves the midpoint condition alone is not sufficient: `r = 2`
+holds, yet every `k1` row — including the midpoint offset — fails.
+
+### 4.3 The (1,2) certificate
 
 For (1,2): all 4 cell-interior fine edges get exactly `0`; the 8 boundary
 frame edges carry the closed circulation; every fine vertex has zero
@@ -169,6 +178,11 @@ combinatorial certificate, not a numerical accident.
 | Generalization to Q6 (nc = 1, nf = 2) | SUPPORTED — Q6 n=1 is edge-regular with r=2, matching the observed exception |
 | Uniqueness of the exception | SUPPORTED by conjecture (only edge-regular skeleton is n=1), not proved |
 | Alternative prolongation valid for every r | PARTIAL — skeleton prolongation kills H_u identically (all cases); weighted defect remains except (1,2). Open: choose P1' with δ_{0,f}P1' = Jδ_{0,c} |
+| Mass-coupling support spill at nc ≥ 2 | VERIFIED (exact support) |
+| Two necessary conditions (midpoint ∧ nc = 1) | VERIFIED as separate obstructions; sufficiency for H = 0 in 2D: VERIFIED for tested cases |
+| Generalization to Q6 (nc = 1, nf = 2) | OPEN — same two conditions hold there (5-face edge stars, vertex-transitive), consistent with the observed exception |
+| Uniqueness of the exception | OPEN — tested pairs only; no proof that no other (nc, nf) satisfies both conditions |
+| Alternative prolongation valid for every r | OPEN — next step, only after this certificate |
 
 ## 6. Consequence for the original problem
 
@@ -194,3 +208,14 @@ is a metric design problem — find `P1'` with
 identity.  Whether such a `J` exists for every `r` (and whether it can
 be chosen geometrically natural, e.g. a vertex-source prolongation)
 is the open question handed to the next stage.
+   antisymmetric face circulation cancels in pairs;
+2. `nc = 1` — every coarse edge belongs to a single "unsplit" incidence
+   pattern with no shared-edge mass coupling spill.
+
+Whether the Q6 geometry satisfies condition 2 in the required strong form
+(edge stars of size 5 with the cancellation pairing of §4.1) is the
+remaining gap before transferring the certificate to 6D.  Any alternative
+prolongation `P1'` must be tested against the same two conditions; the
+obstruction is combinatorial, so metric modifications of the masses
+cannot remove it — only changes to the incidence/prolongation structure
+can.

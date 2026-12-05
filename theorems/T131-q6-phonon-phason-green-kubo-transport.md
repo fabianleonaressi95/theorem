@@ -2,7 +2,7 @@
 
 **Classification:** [P] finite-dimensional generalized-eigenproblem and Green–Kubo identities under stated hypotheses; [N] numerical implementation tests; [O] Q6 material calibration, phason kinetics, thermodynamic-limit transport and acoustic-geometric application.
 
-**Dependencies:** T113, T113-A, T113-D, T113-G, T128–T130. This record extends the existing Q6 phonon/internal-mode framework; it does not replace it or identify the RGS internal sector with physical phasons.
+**Dependencies:** T113, T113-A, T113-D, T113-G, T128, [T129 — Q6 cut-and-project shape map](T129-q6-cut-project-purcell-shape-map.md), T130. This record extends the existing Q6 phonon/internal-mode framework; it does not replace it or identify the RGS internal sector with physical phasons.
 
 ## 1. Scope and separation of physical inputs
 

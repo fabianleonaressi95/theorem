@@ -1,7 +1,7 @@
 # T147 — Spinorial RGS–Q6: Spin(6), the golden 3+3 split, Lorentz spinors and Anti-Twin
 
 **Classification:** exact finite Clifford/Spin representation identities; golden-frame Spin(6) lift structure established algebraically and audited at generator level; Q6 Dirac operator and physical spinor dynamics remain open.  
-**Dependencies:** T063 (Spin(3) double cover); T115 (coframe Clifford anticommutator); T129 (golden 6D cut-and-project frame); T146 (Q6 edgewise SU(2) lift); T016 (fermion-doubling constraint); Cartan/teleparallel synthesis.
+**Dependencies:** T063 (Spin(3) double cover); T115 (coframe Clifford anticommutator); [T129 — Q6 cut-and-project shape map](T129-q6-cut-project-purcell-shape-map.md) (golden 6D cut-and-project frame); [T146 — Q6–IVM–PSU spinorial lift](T146-q6-ivm-psu-spinorial-lift.md) (Q6 edgewise SU(2) lift); [T016 — Nielsen–Ninomiya theorem: exact hypotheses](T016-nielsen-ninomiya.md) and [T016 — Q6 finite-graph audit](T016-nielsen-ninomiya-q6-audit.md) (fermion-doubling constraint); Cartan/teleparallel synthesis.
 
 ## 1. Three distinct spinorial layers
 

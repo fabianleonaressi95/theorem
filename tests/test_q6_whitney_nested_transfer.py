@@ -3,13 +3,19 @@ import pytest
 
 from scripts.audit_q6_whitney_nested_transfer import (
     build_nested_whitney_prolongations,
-    build_report,
+    exact_edge_star_orbit_certificates,
+    exact_midpoint_row_coefficients,
 )
 
 
 @pytest.fixture(scope="module")
 def report():
-    return build_report()
+    return {
+        "exact_midpoint_row_coefficients": exact_midpoint_row_coefficients(),
+        "exact_edge_star_refinement_sweep": [
+            exact_edge_star_orbit_certificates(n, 3) for n in (2, 3, 4, 5, 6, 7, 8)
+        ],
+    }
 
 
 def test_nested_inclusions_2_to_6_and_3_to_6_are_commuting_and_isometric():
@@ -93,3 +99,46 @@ def test_exact_representative_edge_star_certificate_by_q6_symmetry(report):
     assert n3["coarse_vertex_support_size"] == 62
     assert n3["exact_local_edge_row_inclusion"] is False
     assert n3["rank_excess"] > 0
+
+
+def test_exact_midpoint_coefficients_are_a_rational_identity(report):
+    item = report["exact_midpoint_row_coefficients"]
+    assert item["exact_residual_zero"] is True
+    assert item["support_size"] == 62
+    assert item["nonzero_coefficient_count"] > 0
+    assert item["coefficient_denominators_lcm"] > 0
+    assert len(item["coefficients"]) == item["nonzero_coefficient_count"]
+
+
+def test_exact_edge_star_orbit_sweep_through_refinement_five(report):
+    sweep = {item["refinement"]: item
+             for item in report["exact_edge_star_refinement_sweep"]}
+    assert set(sweep) == {"1->2", "1->3", "1->4", "1->5", "1->6", "1->7", "1->8"}
+    expected_orbits = {"1->2": 1, "1->3": 1, "1->4": 2, "1->5": 2, "1->6": 3, "1->7": 3, "1->8": 4}
+    for key, item in sweep.items():
+        assert len(item["edge_reflection_orbits"]) == expected_orbits[key]
+        assert item["face_interior_flux_rows_zero_exactly"] is True
+        assert item["coarse_vertex_support_size"] == 62
+        for orbit in item["edge_reflection_orbits"]:
+            assert orbit["local_flux_rank_Q"] == 62
+            assert orbit["augmented_rank_Q"] in (62, 63)
+            assert orbit["rank_excess"] in (0, 1)
+            assert orbit["exact_inclusion"] == (orbit["rank_excess"] == 0)
+            # Exact finite-range arithmetic characterization: only k/n=1/2
+            # belongs to the coarse local row space for n=2,...,8.
+            k = orbit["edge_coordinate_numerator"]
+            n = orbit["edge_coordinate_denominator"]
+            assert orbit["exact_inclusion"] == (2 * k == n)
+            separator = orbit["separating_vector_certificate"]
+            if orbit["exact_inclusion"]:
+                assert separator is None
+            else:
+                assert separator["field"] == "Q"
+                assert separator["vector_dimension"] == 192
+                assert separator["B_local_z_exactly_zero"] is True
+                assert separator["A_row_dot_z_nonzero"] is True
+                assert int(separator["A_row_dot_z"]) != 0
+                entries = separator["primitive_integer_vector_nonzero_entries"]
+                assert entries
+                assert all(isinstance(index, int) and isinstance(value, int)
+                           for index, value in entries)

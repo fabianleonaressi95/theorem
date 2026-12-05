@@ -26,7 +26,8 @@ from audits.jitterbug_gray_kinematics import (
 from audits.jitterbug_actual_field_dn import circular_source_segments
 from audits.jitterbug_near_diagonal_quadrature import (
     regularized_segment_pair_integral, segment_segment_distance,
-    duffy_regularized_segment_pair_integral,
+    ridge_regularized_segment_pair_integral,
+    analytic_reduced_segment_pair_integral,
 )
 
 MU0 = 4.0e-7 * np.pi
@@ -101,7 +102,11 @@ def _regularized_pair(loop_i, loop_j, core_radius_m, *,
         pairs = {(i, i) for i in range(nseg)}
         adjacent = {tuple(sorted((i, (i + 1) % nseg)))
                     for i in range(nseg)}
-        pairs.update((i, (i + 1) % nseg) for i in range(nseg))
+        # Store each unordered adjacent pair once. The previous directed
+        # wrap-around insertion also stored (n-1, 0) beside (0, n-1),
+        # causing the closing edge pair to receive the factor-of-two
+        # reciprocity correction twice.
+        pairs.update(adjacent)
         for i in range(nseg):
             for j in range(i + 1, nseg):
                 if (i, j) in adjacent:
@@ -114,10 +119,20 @@ def _regularized_pair(loop_i, loop_j, core_radius_m, *,
                     pairs.add((i, j))
         for i, j in sorted(pairs):
             old = dot[i, j] / distance[i, j]
-            new = regularized_segment_pair_integral(
-                ri[i], ri[i] + dli[i], rj[j], rj[j] + dlj[j],
-                core_radius_m, rtol=1e-5, atol=1e-14,
-                order=12, initial_panels=1, max_panels=16)
+            if i == j:
+                # The coincident segment has a closed-form integral.
+                new = regularized_segment_pair_integral(
+                    ri[i], ri[i] + dli[i], rj[j], rj[j] + dlj[j],
+                    core_radius_m, rtol=1e-8, atol=1e-14,
+                    order=12, initial_panels=1, max_panels=16)
+            else:
+                # Adjacent self segments meet at a polygon vertex: their
+                # near field is an endpoint layer. Integrating one parameter
+                # analytically removes the 2-D endpoint peak and avoids the
+                # non-convergence of tensor-product composite Gauss.
+                new = analytic_reduced_segment_pair_integral(
+                    ri[i], ri[i] + dli[i], rj[j], rj[j] + dlj[j],
+                    core_radius_m, rtol=1e-7, atol=1e-14)
             total += new - old
             if i != j:
                 total += new - old
@@ -138,20 +153,38 @@ def _regularized_pair(loop_i, loop_j, core_radius_m, *,
                 continue
             old = dot[i, j] / distance[i, j]
             if distance_ij <= 4.0 * core_radius_m:
-                # Interior, non-parallel close approaches are treated by a
-                # Duffy map. Boundary minima and parallel ridges remain on the
-                # explicitly documented midpoint fallback.
-                try:
-                    new = duffy_regularized_segment_pair_integral(
-                        ri[i], ri[i] + dli[i], rj[j], rj[j] + dlj[j],
-                        core_radius_m, rtol=1e-5, atol=1e-14)
-                except ValueError:
-                    continue
-                except RuntimeError as exc:
-                    raise RuntimeError(
-                        "Duffy mutual near-pair failed for segment pair "
-                        f"({i}, {j}) at centreline distance {distance_ij:.6g} m: {exc}"
-                    ) from exc
+                segment_i = dli[i]
+                segment_j = dlj[j]
+                sine = float(np.linalg.norm(np.cross(segment_i, segment_j)) /
+                             (np.linalg.norm(segment_i) * np.linalg.norm(segment_j)))
+                if sine <= 0.05:
+                    # Near-parallel pairs have a ridge-shaped near field.
+                    # Integrate the longitudinal coordinate analytically and
+                    # resolve only the common transverse/ridge coordinate.
+                    try:
+                        new = ridge_regularized_segment_pair_integral(
+                            ri[i], ri[i] + segment_i, rj[j], rj[j] + segment_j,
+                            core_radius_m, rtol=1e-8, atol=1e-14)
+                    except RuntimeError as exc:
+                        raise RuntimeError(
+                            "ridge-coordinate mutual near-pair failed for "
+                            f"segment pair ({i}, {j}) at distance "
+                            f"{distance_ij:.6g} m: {exc}"
+                        ) from exc
+                else:
+                    # Integrate one segment parameter analytically. This covers
+                    # interior, endpoint and residual near-parallel minima
+                    # without a midpoint fallback for eligible close pairs.
+                    try:
+                        new = analytic_reduced_segment_pair_integral(
+                            ri[i], ri[i] + dli[i], rj[j], rj[j] + dlj[j],
+                            core_radius_m, rtol=1e-7, atol=1e-14)
+                    except RuntimeError as exc:
+                        raise RuntimeError(
+                            "analytic-reduced mutual near-pair failed for segment "
+                            f"pair ({i}, {j}) at centreline distance "
+                            f"{distance_ij:.6g} m: {exc}"
+                        ) from exc
             else:
                 try:
                     new = regularized_segment_pair_integral(

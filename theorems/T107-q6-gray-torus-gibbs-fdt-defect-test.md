@@ -2,7 +2,7 @@
 
 **Classification:** (A) exact finite graph/chain geometry, reusing the verified Q6–PRISM kinematic map; (B) exact reversible Gibbs model on the complex unit sphere; (C) exact first-order edge-coherence susceptibility at zero coupling; (D) conditional Markovian fluctuation–dissipation identity; (E) open physical interpretation of translational/rotational defects and their cross-response.
 
-**Dependencies:** T099 (Q6 Kirchhoff network), T100 (Green–Kubo and defect benchmark), T104 (cycle–cocycle–holonomy), T105 (64-site charge and two-field measurements), T106 (Born/Haar measure and the distinction between Haar and Gibbs ensembles), and the existing script scripts/q6_prism_kinematic_map.py.
+**Dependencies:** [T099 — Shao–Yong Q6 Kirchhoff network](T099-shao-yong-q6-kirchhoff-network.md), T100 (Green–Kubo and defect benchmark), T104 (cycle–cocycle–holonomy), T105 (64-site charge and two-field measurements), T106 (Born/Haar measure and the distinction between Haar and Gibbs ensembles), and the existing script scripts/q6_prism_kinematic_map.py.
 
 ## 1. Geometry: the graph-preserving map is Gray, not ordinary binary coding
 

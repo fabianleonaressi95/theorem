@@ -1,0 +1,72 @@
+{
+  "title": "RGS-Q6 finite-level defect-channel scaling diagnostics",
+  "date": "2026-12-05",
+  "source_report": "reports/RGS_Q6_DEFECT_CROSS_CHANNEL_TRANSPORT_N8_2026-12-05.json",
+  "levels_used": [2, 3, 4, 5, 6, 7, 8],
+  "status": "DESCRIPTIVE_FINITE_LEVEL_REGRESSION; NO_ASYMPTOTIC_OR_CONTINUUM_CLAIM",
+  "channel_results": [
+    {
+      "channel": 1,
+      "linear_slope": 0.4177962804738616,
+      "linear_intercept": -0.46746945303179444,
+      "linear_r_squared": 0.9998300867147207,
+      "global_power_exponent": 1.4837581281772048,
+      "global_power_prefactor": 0.14191306288626493,
+      "global_power_log_r_squared": 0.9859704090996755,
+      "window_exponents_nmin_2_3_4_5": [1.4837581281772048, 1.2947116145485762, 1.24796180321891, 1.2088961538833125],
+      "sigma_over_n_n2": 0.17398328602920554,
+      "sigma_over_n_n8": 0.3587178276214152
+    },
+    {
+      "channel": 2,
+      "linear_slope": 0.24109198199314458,
+      "linear_intercept": -0.3110504559775368,
+      "linear_r_squared": 0.9994376940973034,
+      "global_power_exponent": 1.6422828962220433,
+      "global_power_prefactor": 0.0595121258638086,
+      "global_power_log_r_squared": 0.9720373469517393,
+      "window_exponents_nmin_2_3_4_5": [1.6422828962220433, 1.3418414260972442, 1.2984573435115296, 1.2449836304166242],
+      "sigma_over_n_n2": 0.07536010105815645,
+      "sigma_over_n_n8": 0.2016395543335886
+    },
+    {
+      "channel": 3,
+      "linear_slope": 0.12210563035855218,
+      "linear_intercept": -0.1745594413991851,
+      "linear_r_squared": 0.9987480478302774,
+      "global_power_exponent": 1.8380867778301841,
+      "global_power_prefactor": 0.0206467186322013,
+      "global_power_log_r_squared": 0.9495905855148962,
+      "window_exponents_nmin_2_3_4_5": [1.8380867778301841, 1.3797957557649128, 1.3312386733949524, 1.2686894323856583],
+      "sigma_over_n_n2": 0.026829885803365393,
+      "sigma_over_n_n8": 0.09976356687384937
+    }
+  ],
+  "relative_coupling": {
+    "n2": 0.1410804321834452,
+    "n8": 0.12683962111895836,
+    "change": -0.014240811064486842,
+    "relative_decrease_percent": 10.093
+  },
+  "channel_transport_minimum_mean_overlap": {
+    "n2_to_n3": 0.9804986246293252,
+    "n3_to_n4": 0.9999159339433327,
+    "n4_to_n5": 0.9998116423237269,
+    "n5_to_n6": 0.9999689220786869,
+    "n6_to_n7": 0.9999811049981934,
+    "n7_to_n8": 0.9999915900614055
+  },
+  "interpretation": [
+    "Affine fits in sigma versus n are descriptively very close on n=2..8, but seven levels do not establish an affine asymptotic law.",
+    "Power exponents depend strongly on the fit window: n=2..8 gives 1.48, 1.64, 1.84; n=5..8 gives 1.21, 1.24, 1.27.",
+    "All sigma_j/n values increase across the observed levels; no plateau is observed.",
+    "Relative A/B cross-coupling decreases by about 10.1 percent from n=2 to n=8.",
+    "Adjacent-level singular directions remain strongly matched, but this is finite-level transport evidence only."
+  ],
+  "limitations": [
+    "Seven positive-rank levels only.",
+    "No independent replicate ensemble or uncertainty estimate.",
+    "No continuum limit, asymptotic exponent, physical interpretation, or conserved quantity is established.",
+    "R-squared values in linear and log coordinates are not directly comparable as a formal model-selection criterion."
+  ]
+}

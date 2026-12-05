@@ -2,7 +2,7 @@
 
 **Classification:** exact lattice identities for plaquette winding and 3D dual-flux closure; specified classical XY Monte Carlo protocol; finite-size numerical tests pending; KTHNY material identification open.
 
-**Dependencies:** T099 (Gray-torus/Q6 geometry), T100 (charge correlations and Green–Kubo distinctions), T104 (cycle–cocycle–holonomy), T105 (hexagram-resolved measurements), T107 (the 2D Gray quotient and 3D (C_4^3) realization).
+**Dependencies:** [T099 — Shao–Yong Q6 Kirchhoff network](T099-shao-yong-q6-kirchhoff-network.md) (Gray-torus/Q6 geometry), T100 (charge correlations and Green–Kubo distinctions), T104 (cycle–cocycle–holonomy), T105 (hexagram-resolved measurements), T107 (the 2D Gray quotient and 3D (C_4^3) realization).
 
 ## 1. Scope and geometric realizations
 

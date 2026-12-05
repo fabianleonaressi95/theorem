@@ -2,7 +2,7 @@
 
 **Classification:** explicit finite Lorentzian coframe and global \(SL(2,\mathbb C)\) edge connection; face curvature/torsion and cubical Bianchi identities numerically audited. The carrier remains the T163 branched 4-complex, not a PL 4-manifold. A variational action and continuum limit remain open.
 
-**Dependencies:** T129 (golden \(3+3\) projection); T146 (Q6 spatial \(SU(2)\) edge lift); T161/T163 (golden Lorentzian 4D cut-project frame); T164 (quaternionic three-branch junction); T165 (\(SL(2,\mathbb C)\simeq\operatorname{Spin}^+(1,3)\)); T166 (raw vertex-link obstruction).
+**Dependencies:** [T129 — Q6 cut-and-project shape map](T129-q6-cut-project-purcell-shape-map.md) (golden \(3+3\) projection); [T146 — Q6–IVM–PSU spinorial lift](T146-q6-ivm-psu-spinorial-lift.md) (Q6 spatial \(SU(2)\) edge lift); T161/T163 (golden Lorentzian 4D cut-project frame); T164 (quaternionic three-branch junction); T165 (\(SL(2,\mathbb C)\simeq\operatorname{Spin}^+(1,3)\)); T166 (raw vertex-link obstruction).
 
 ## 1. Lorentzian coframe inherited from T163
 

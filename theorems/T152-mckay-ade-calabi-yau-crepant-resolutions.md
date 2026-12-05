@@ -3,7 +3,7 @@
 **Date:** 26 November 2026  
 **Classification:** established algebraic geometry and representation theory, specialized to the binary icosahedral group; dimension-dependent existence statements are separated explicitly.  
 **Source prompt:** Mee Seong Im, UIUC presentation, 21 July 2008 (lecture outline supplied for this repository integration).  
-**Dependencies:** T119 (binary icosahedral group and selected representations), T121 (icosahedral \(A_5\) action), T144 (invariant-count coefficients), T146 (dodecahedral dual and Q6 lift), A1 (scalar spectrum on \(S^3/2I\)).  
+**Dependencies:** T119 (binary icosahedral group and selected representations), T121 (icosahedral \(A_5\) action), T144 (invariant-count coefficients), [T146 — Dodecahedral dual Q6 barycentre spectral audit](T146-dodecahedral-dual-q6-barycentre-spectral-audit.md) (dodecahedral dual), [T146 — Q6–IVM–PSU spinorial lift](T146-q6-ivm-psu-spinorial-lift.md) (Q6 lift), A1 (scalar spectrum on \(S^3/2I\)).  
 **Status boundary:** this record formalizes classical theorems and their application to \(2I\). It does not claim a new proof of McKay, BKR, or existence of a crepant resolution in dimensions where no general theorem applies.
 
 ## 1. Calabi–Yau conventions

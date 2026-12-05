@@ -2,7 +2,7 @@
 
 **Date:** 11 November 2026  
 **Status:** exact lens geometry and affine reconstruction are proved by formula; the manufactured convergence and loop-closure checks are numerical verification. General recovery from finite annular samples is conditional on sampling geometry, regularity and identifiability. No physical constitutive law is claimed.  
-**Dependencies:** T092 (local two-circle/Frank–Burgers bridge), T097 (barycentric–kinematic reconstruction), T098 (two-circle gradient/barycentre duality), T068–T070 (centroid and covariance identities).
+**Dependencies:** T092 (local two-circle/Frank–Burgers bridge), T097 (barycentric–kinematic reconstruction), T098 (two-circle gradient/barycentre duality), T068–T069, [T070 — Dirichlet barycentres and covariance](T070-dirichlet-barycentric-phase-moments.md) (centroid and covariance identities).
 
 ## 1. Purpose and relation to the existing two-circle results
 

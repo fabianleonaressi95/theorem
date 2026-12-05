@@ -46,6 +46,7 @@ All matrices are built and reduced with exact rational arithmetic
 * the skeleton (trace) prolongation probe: H_u vanishes identically for
   every case while H_w survives except at (1,2) -- the obstruction is
   metric, not combinatorial, once the prolongation is chosen correctly.
+  transverse offset inside the coarse cell (isolates the midpoint stratum).
 
 Run:  python3 scripts/audit_q6_whitney_kernel_exception_2d.py
 Writes results/json/q6_whitney_kernel_exception_2d.json.
@@ -529,6 +530,7 @@ def build_report():
             "edge_regular": d["edge_regular"],
             "strata": stratum_certificate(d),
             "skeleton_prolongation": skeleton_probe(d),
+            "strata": stratum_certificate(d),
         }
         if (nc, nf) == (1, 2):
             entry["midpoint_cancellation"] = midpoint_cancellation(nc, nf)
@@ -568,6 +570,9 @@ def q6_edge_degree_reference():
                           "edge_regular": len(dist) == 1,
                           "counts": list(mesh.cell_counts)}
     return out
+
+
+    return report
 
 
 def _scale(m, s):

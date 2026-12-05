@@ -2,7 +2,7 @@
 
 **Status:** exact finite-dimensional reduction of the middle-degree operator (D^dagger D) on the generic (S^3) harmonic sectors, derived from Kitaoka's normalized highest-weight vectors. The calculation is independently checked by an exact-arithmetic audit script. This is not yet a realization of all (2I) representation matrices or a full twisted spectrum computation.
 
-**Base:** T024, branch `t024-rumin-reynolds-intertwiners`.  
+**Base:** [T024 — Reynolds projectors and equivariance](T024-reynolds-intertwiners-rumin-2I.md), branch `t024-rumin-reynolds-intertwiners`.  
 **Geometry:** standard CR/contact (S^3subsetmathbb C^2), with Kitaoka's contact form and metric conventions.  
 **Group:** (2Isubset SU(2)), order (120).
 
