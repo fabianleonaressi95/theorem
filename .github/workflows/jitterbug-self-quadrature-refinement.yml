@@ -42,6 +42,7 @@ jobs:
       - run: python -m unittest tests.test_jitterbug_receiver_refinement -v
       - run: python -m unittest tests.test_jitterbug_mutual_near_pair_audit -v
       - run: python -m unittest tests.test_jitterbug_near_diagonal_quadrature -v
+      - run: python -m unittest tests.test_jitterbug_duffy_near_pair_quadrature -v
       - run: python audits/jitterbug_self_quadrature_refinement.py --output jitterbug_self_quadrature_refinement.json
       - run: python audits/jitterbug_receiver_refinement.py --output jitterbug_receiver_refinement.json
       - run: python audits/jitterbug_mutual_near_pair_audit.py --output jitterbug_mutual_near_pair_audit.json
