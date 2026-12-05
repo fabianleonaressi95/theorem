@@ -123,15 +123,15 @@ def _linked_targets(block: str, source: Path) -> tuple[list[str], str]:
 
 
 def _resolve_token(token: str, ids: dict[str, list[str]],
-                   record_keys: list[str]) -> dict[str, object]:
+                   record_key_paths: dict[str, str]) -> dict[str, object]:
     # Explicit letter suffixes in labels (e.g. T113-G) identify the
     # corresponding record-key prefix (T113G-*), not the broad T113 family.
     suffix_match = re.fullmatch(r"(T\d{3})-([A-Z])", token)
     if suffix_match:
         prefix = suffix_match.group(1) + suffix_match.group(2)
-        candidates = sorted(k for k in record_keys if k.startswith(prefix + "-"))
+        candidates = sorted(k for k in record_key_paths if k.startswith(prefix + "-"))
     elif re.fullmatch(r"T\d{3}[A-Z]", token):
-        candidates = sorted(k for k in record_keys if k.startswith(token + "-"))
+        candidates = sorted(k for k in record_key_paths if k.startswith(token + "-"))
     else:
         candidates = sorted(ids.get(token, []))
 
@@ -139,9 +139,13 @@ def _resolve_token(token: str, ids: dict[str, list[str]],
         target = candidates[0]
         if target.startswith("theorems/"):
             return {"token": token, "status": "resolved", "target_path": target}
-        # Candidate values for suffix matches are record keys.
-        matches = [p for p in record_keys if p == target]
-        return {"token": token, "status": "resolved", "target_record_key": target}
+        # Suffix-aware references resolve through the unique record key to
+        # the exact current theorem path.
+        return {
+            "token": token, "status": "resolved",
+            "target_record_key": target,
+            "target_path": record_key_paths[target],
+        }
     if len(candidates) > 1:
         if candidates and candidates[0].startswith("theorems/"):
             return {"token": token, "status": "ambiguous", "candidate_paths": candidates}
@@ -152,11 +156,11 @@ def _resolve_token(token: str, ids: dict[str, list[str]],
 def audit_repository() -> dict[str, object]:
     cards = sorted(THEOREMS.rglob("*.md"))
     ids: dict[str, list[str]] = {}
-    record_keys: list[str] = []
+    record_key_paths: dict[str, str] = {}
     for path in cards:
         rel = path.relative_to(ROOT).as_posix()
         ids.setdefault(card_id(path), []).append(rel)
-        record_keys.append(path.stem)
+        record_key_paths[path.stem] = rel
 
     records: list[dict[str, object]] = []
     for source in cards:
@@ -186,7 +190,7 @@ def audit_repository() -> dict[str, object]:
                 else:
                     records.append({
                         "source_path": rel, "declaration": block,
-                        **_resolve_token(token, ids, record_keys),
+                        **_resolve_token(token, ids, record_key_paths),
                     })
 
     # Deduplicate identical source-to-target declarations, preserving source
