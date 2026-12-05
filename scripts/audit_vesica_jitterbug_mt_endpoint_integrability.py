@@ -152,8 +152,8 @@ def _branch_tangent_alignment(endpoint_bodies, candidate, deltas):
         poses_far, _ = configuration(0.5-2.0*delta)
         source_near = reconstruct(0.5-delta)
         source_far = reconstruct(0.5-2.0*delta)
-        near_pair_to_body = {frozenset(j["incident_panels"]): ("dap", i) for i, j in enumerate(source_near["joints"])}
-        far_pair_to_body = {frozenset(j["incident_panels"]): ("dap", i) for i, j in enumerate(source_far["joints"])}
+        near_pair_to_body = {frozenset(("panel", pid) for pid in j["incident_panels"]): ("dap", i) for i, j in enumerate(source_near["joints"])}
+        far_pair_to_body = {frozenset(("panel", pid) for pid in j["incident_panels"]): ("dap", i) for i, j in enumerate(source_far["joints"])}
         tangent = np.zeros(6*len(endpoint_bodies))
         for i, body in enumerate(endpoint_bodies):
             if body[0] == "panel":
