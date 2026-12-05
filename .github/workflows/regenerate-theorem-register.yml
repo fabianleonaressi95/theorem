@@ -1,0 +1,71 @@
+name: Regenerate theorem master register
+
+on:
+  push:
+    branches:
+      - paper/q6-discrete-laws-synthesis-2026-12-04
+    paths:
+      - "theorems/**"
+      - "scripts/build_theorem_register.py"
+      - ".github/workflows/regenerate-theorem-register.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: paper/q6-discrete-laws-synthesis-2026-12-04
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Regenerate generated registers
+        run: python scripts/build_theorem_register.py
+      - name: Validate source and generated path coverage
+        run: |
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+
+          source = sorted(p.relative_to(Path.cwd()).as_posix()
+                          for p in Path("theorems").rglob("*.md"))
+          csv_path = Path("docs/THEOREM_MASTER_REGISTER.csv")
+          md_path = Path("docs/THEOREM_MASTER_REGISTER.md")
+          raw = csv_path.read_text(encoding="utf-8").splitlines()
+          assert sum(line.startswith("id,") for line in raw) == 1, "CSV must have one header"
+          with csv_path.open(encoding="utf-8", newline="") as fh:
+              rows = list(csv.DictReader(fh))
+          csv_files = [row["file"] for row in rows]
+          assert len(source) == 311, f"expected 311 theorem cards, got {len(source)}"
+          assert len(rows) == 311, f"expected 311 CSV rows, got {len(rows)}"
+          assert len(set(csv_files)) == 311, "CSV file paths are not unique"
+          assert set(csv_files) == set(source), "CSV/source path coverage mismatch"
+          md_lines = md_path.read_text(encoding="utf-8").splitlines()
+          md_rows = [line for line in md_lines if line.startswith("| ") and not line.startswith("|---")]
+          assert len(md_rows) == 312, f"expected header + 311 Markdown rows, got {len(md_rows)}"
+          md_files = []
+          import re
+          for line in md_rows[1:]:
+              match = re.search(r"`(theorems/[^\`]+)`", line)
+              assert match, f"missing theorem path in Markdown row: {line}"
+              md_files.append(match.group(1))
+          assert len(set(md_files)) == 311, "Markdown file paths are not unique"
+          assert set(md_files) == set(source), "Markdown/source path coverage mismatch"
+          print("PASS: 311 source cards; one CSV header; 311 unique CSV paths; 311 unique Markdown paths; exact path parity.")
+          PY
+      - name: Check generated diff
+        run: git diff --check
+      - name: Commit regenerated registers
+        run: |
+          if git diff --quiet -- docs/THEOREM_MASTER_REGISTER.csv docs/THEOREM_MASTER_REGISTER.md; then
+            echo "Generated registers already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/THEOREM_MASTER_REGISTER.csv docs/THEOREM_MASTER_REGISTER.md
+          git commit -m "Regenerate theorem master register from live cards"
+          git push
