@@ -48,3 +48,19 @@ Inputs:
 - A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip, SHA-256 7ca0cdfeadbe1d693d4f776a5e22d957630b206b842f4b822f3afb578c488922
 
 The archived Q_tangent has shape 192×188 and orthogonality defect 1.31×10⁻¹⁴. This is a finite-level replay for the archived six-dimensional RGS triplet space. It proves no universal sign, adjacency-only law, continuum limit, or result for the separate 12+24 cellwise IVM ansatz.
+
+
+## Structural coarse-load identity (follow-up)
+
+The level-invariant coarse subtraction is not merely an empirical coincidence under the implemented local FEEC hypotheses. The local commutation identity and local 1-form mass isometry imply, parent square by parent square,
+\[
+(I_{0,\sigma}^{(n)})^TB_\sigma^{(n)}
+=(D_\sigma^{(1)})^T
+(I_{1,\sigma}^{(n)})^TM_{1,\sigma}^{(n)}
+I_{1,\sigma}^{(n)}Y_\sigma
+=(D_\sigma^{(1)})^TM_{1,\sigma}^{(1)}Y_\sigma
+=B_\sigma^{(1)}.
+\]
+The hypotheses, proof, and scope are documented in
+[`research/Q6_FACE_PAIR_COARSE_LOAD_INVARIANCE.md`](Q6_FACE_PAIR_COARSE_LOAD_INVARIANCE.md).
+The archive audit now compares every refined parent-face coarse load directly against the n=1 source and raises on a defect above 1e-10. This establishes exact invariance conditionally on the certified finite-dimensional commuting and mass-isometry identities; it does not establish a continuum limit or invariance of the fine Green term.
