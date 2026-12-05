@@ -9,6 +9,7 @@ on:
       - "scripts/audit_rgs_q6_triplet_residual_decomposition.py"
       - "scripts/audit_rgs_q6_triplet_residual_geometry.py"
       - "scripts/audit_rgs_q6_triplet_ab_interference.py"
+      - "scripts/q6_projected_green_identity.py"
       - "scripts/audit_q6_feec_commuting_prolongation.py"
       - "scripts/audit_q6_feec_mass_isometry.py"
       - "scripts/audit_q6_singular_feec_refinement.py"
@@ -19,12 +20,14 @@ on:
       - "tests/test_rgs_q6_triplet_residual_decomposition.py"
       - "tests/test_rgs_q6_triplet_residual_geometry.py"
       - "tests/test_rgs_q6_triplet_ab_interference.py"
+      - "tests/test_q6_projected_green_identity.py"
       - "reports/RGS_Q6_TRIPLET_CODIFFERENTIAL_2026-12-04.json"
       - "reports/RGS_Q6_TRIPLET_RESIDUAL_DECOMPOSITION_2026-12-04.json"
       - "reports/RGS_Q6_TRIPLET_RESIDUAL_GEOMETRY_2026-12-04.json"
       - "reports/RGS_Q6_TRIPLET_AB_INTERFERENCE_2026-12-05.json"
       - "research/RGS_Q6_ANISOTROPIC_TRIPLETS.md"
       - "research/RGS_Q6_TRIPLET_AB_INTERFERENCE_2026-12-05.md"
+      - "research/Q6_PROJECTED_GREEN_SOURCE_INTERFERENCE_IDENTITY.md"
       - ".github/workflows/rgs-q6-anisotropic-triplets.yml"
   pull_request:
     paths:
@@ -34,6 +37,7 @@ on:
       - "scripts/audit_rgs_q6_triplet_residual_decomposition.py"
       - "scripts/audit_rgs_q6_triplet_residual_geometry.py"
       - "scripts/audit_rgs_q6_triplet_ab_interference.py"
+      - "scripts/q6_projected_green_identity.py"
       - "scripts/audit_q6_feec_commuting_prolongation.py"
       - "scripts/audit_q6_feec_mass_isometry.py"
       - "scripts/audit_q6_singular_feec_refinement.py"
@@ -44,6 +48,7 @@ on:
       - "tests/test_rgs_q6_triplet_residual_decomposition.py"
       - "tests/test_rgs_q6_triplet_residual_geometry.py"
       - "tests/test_rgs_q6_triplet_ab_interference.py"
+      - "tests/test_q6_projected_green_identity.py"
       - "reports/RGS_Q6_TRIPLET_CODIFFERENTIAL_2026-12-04.json"
       - "reports/RGS_Q6_TRIPLET_RESIDUAL_DECOMPOSITION_2026-12-04.json"
       - "reports/RGS_Q6_TRIPLET_RESIDUAL_GEOMETRY_2026-12-04.json"
@@ -51,6 +56,7 @@ on:
       - "research/THEOREM_RGS_ANISOTROPIC_FEEC_TRANSPORT.md"
       - "research/RGS_Q6_ANISOTROPIC_TRIPLETS.md"
       - "research/RGS_Q6_TRIPLET_AB_INTERFERENCE_2026-12-05.md"
+      - "research/Q6_PROJECTED_GREEN_SOURCE_INTERFERENCE_IDENTITY.md"
       - ".github/workflows/rgs-q6-anisotropic-triplets.yml"
   workflow_dispatch:
 
@@ -65,6 +71,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install --upgrade pip numpy scipy pytest
-      - run: python -m compileall -q scripts/audit_rgs_q6_anisotropic_triplets.py scripts/audit_rgs_q6_oh16_anisotropic_triplets.py scripts/audit_rgs_q6_triplet_codifferential.py scripts/audit_rgs_q6_triplet_residual_decomposition.py scripts/audit_rgs_q6_triplet_residual_geometry.py scripts/audit_rgs_q6_triplet_ab_interference.py
-      - run: python -m pytest -q tests/test_rgs_q6_anisotropic_triplets.py tests/test_rgs_q6_oh16_anisotropic_triplets.py tests/test_rgs_anisotropic_feec_theorem.py tests/test_rgs_q6_triplet_codifferential.py tests/test_rgs_q6_triplet_residual_decomposition.py tests/test_rgs_q6_triplet_residual_geometry.py tests/test_rgs_q6_triplet_ab_interference.py
+      - run: python -m compileall -q scripts/audit_rgs_q6_anisotropic_triplets.py scripts/audit_rgs_q6_oh16_anisotropic_triplets.py scripts/audit_rgs_q6_triplet_codifferential.py scripts/audit_rgs_q6_triplet_residual_decomposition.py scripts/audit_rgs_q6_triplet_residual_geometry.py scripts/audit_rgs_q6_triplet_ab_interference.py scripts/q6_projected_green_identity.py
+      - run: python -m pytest -q tests/test_rgs_q6_anisotropic_triplets.py tests/test_rgs_q6_oh16_anisotropic_triplets.py tests/test_rgs_anisotropic_feec_theorem.py tests/test_rgs_q6_triplet_codifferential.py tests/test_rgs_q6_triplet_residual_decomposition.py tests/test_rgs_q6_triplet_residual_geometry.py tests/test_rgs_q6_triplet_ab_interference.py tests/test_q6_projected_green_identity.py
       - run: python -m pytest -q tests/test_rgs_q6_anisotropic_triplets.py
