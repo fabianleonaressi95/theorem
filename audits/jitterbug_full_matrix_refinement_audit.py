@@ -147,11 +147,13 @@ def main():
     parser.add_argument("--source-segments", type=int, nargs=2, default=(64, 128))
     parser.add_argument("--receiver-subdivisions", type=int, nargs=2, default=(2, 4))
     parser.add_argument("--core-radius-m", type=float, default=2e-4)
+    parser.add_argument("--disable-accurate-self-quadrature", action="store_true", help="Keep self terms on the baseline quadrature while auditing mutual-pair refinement")
     args = parser.parse_args()
     result = run_full_matrix_refinement_audit(
         ds=args.ds, source_segments=tuple(args.source_segments),
         receiver_subdivisions=tuple(args.receiver_subdivisions),
         core_radius_m=args.core_radius_m,
+        accurate_self_quadrature=not args.disable_accurate_self_quadrature,
     )
     rendered = json.dumps(result, indent=2)
     if args.output:
