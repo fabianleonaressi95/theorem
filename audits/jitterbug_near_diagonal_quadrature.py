@@ -155,6 +155,80 @@ def duffy_regularized_segment_pair_integral(
         f"closest={closest}, sin_angle={sine:.6g})"
     )
 
+
+def analytic_reduced_segment_pair_integral(
+    p0, p1, q0, q1, core_radius_m, *, rtol=1e-8, atol=1e-14,
+    orders=(8, 12, 16, 24, 32, 48, 64, 96, 128, 192),
+):
+    """Integrate one segment parameter analytically and adapt over the other.
+
+    For fixed s on the first segment, the t-integral of the regularized
+    Neumann kernel is an elementary asinh difference. This removes the
+    narrow transverse peak and also handles parallel ridges and endpoint
+    closest points, which the point-centred Duffy map intentionally rejects.
+    Returns the geometric double integral, including dl_i dot dl_j.
+    """
+    p0, p1, q0, q1 = (np.asarray(z, dtype=float) for z in (p0, p1, q0, q1))
+    if any(z.shape != (3,) or not np.all(np.isfinite(z))
+           for z in (p0, p1, q0, q1)):
+        raise ValueError("segment endpoints must be finite 3-vectors")
+    core = float(core_radius_m)
+    if not np.isfinite(core) or core <= 0:
+        raise ValueError("core_radius_m must be finite and positive")
+    if not (0 < rtol < 1) or atol < 0:
+        raise ValueError("invalid quadrature tolerances")
+    u, v = p1 - p0, q1 - q0
+    lu, lv = float(np.linalg.norm(u)), float(np.linalg.norm(v))
+    if lu == 0.0 or lv == 0.0:
+        raise ValueError("segments must have positive length")
+    c = float(v @ v)
+    sqrt_c = np.sqrt(c)
+    w0 = p0 - q0
+    projection0 = float(w0 @ v) / c
+    projection_slope = float(u @ v) / c
+
+    # Split where the projection of the first segment onto the second
+    # crosses either endpoint. The reduced integrand is smooth on each part.
+    breaks = [0.0, 1.0]
+    if abs(projection_slope) > 32.0 * np.finfo(float).eps:
+        for target in (0.0, 1.0):
+            s_cross = (target - projection0) / projection_slope
+            if 0.0 < s_cross < 1.0:
+                breaks.append(float(s_cross))
+    breaks = sorted(set(breaks))
+
+    def reduced(s):
+        w = w0[None, :] + np.asarray(s)[:, None] * u[None, :]
+        projection = (w @ v) / c
+        cross = np.cross(w, v[None, :])
+        rho = np.sqrt(core * core + np.einsum("ij,ij->i", cross, cross) / c)
+        return (
+            np.arcsinh(sqrt_c * (1.0 - projection) / rho)
+            - np.arcsinh(-sqrt_c * projection / rho)
+        ) / sqrt_c
+
+    previous = None
+    last_relative_change = float("inf")
+    for order in orders:
+        nodes, weights = np.polynomial.legendre.leggauss(int(order))
+        total = 0.0
+        for left, right in zip(breaks[:-1], breaks[1:]):
+            half = 0.5 * (right - left)
+            mid = 0.5 * (right + left)
+            s = mid + half * nodes
+            total += half * float(weights @ reduced(s))
+        value = float((u @ v) * total)
+        if previous is not None:
+            last_relative_change = abs(value - previous) / max(abs(value), 1e-300)
+            if abs(value - previous) <= atol + rtol * abs(value):
+                return value
+        previous = value
+    raise RuntimeError(
+        "analytic-reduced segment quadrature did not converge through order "
+        f"{orders[-1]} (relative change={last_relative_change:.3g}, "
+        f"projection_breaks={breaks})"
+    )
+
 def segment_segment_distance(p0, p1, q0, q1):
     """Minimum Euclidean distance between two closed 3-D line segments."""
     p0, p1, q0, q1 = (np.asarray(x, dtype=float) for x in (p0, p1, q0, q1))
