@@ -47,5 +47,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: jitterbug-full-matrix-refinement-level2
-          path: jitterbug_full_matrix_refinement_pilot.json
+          path: jitterbug_full_matrix_refinement_level2.json
           if-no-files-found: error
