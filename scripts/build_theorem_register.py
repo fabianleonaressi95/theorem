@@ -28,7 +28,6 @@ TAXONOMY = [
 ]
 
 ID_RE = re.compile(r"^(T\d{3}|S\d{3}|B\d+-B\d+|C60[A-Z0-9_]*|EQC[-A-Z0-9]*|TSMR-[A-Z0-9]+|MQ-T\d{3}|MQM?-?\d*|Q\d|FACTOR[A-Z_]*)")
-DEP_RE = re.compile(r"\bMQ-T\d{3}\b|\bT\d{3}\b")
 SCRIPT_RE = re.compile(r"(?:scripts|tests)/[\w./() -]+\.(?:py|json|npz|npy)")
 
 
@@ -133,6 +132,11 @@ def classify(text: str, fname: str) -> tuple[str, str]:
 
 def explicit_dependency_index() -> dict[str, list[str]]:
     """Return declared dependency paths, never incidental prose mentions."""
+    """Map each source card to exact target paths or explicit unresolved tokens.
+
+    Dependency metadata is parsed only from declared header fields by the
+    dedicated audit module. Incidental theorem mentions in prose are excluded.
+    """
     audit = audit_repository()
     index: dict[str, set[str]] = {}
     for item in audit["records"]:
@@ -143,6 +147,7 @@ def explicit_dependency_index() -> dict[str, list[str]]:
             dependency = f"{item['status']}:{item['token']}"
         index.setdefault(source, set()).add(dependency)
     return {source: sorted(values) for source, values in index.items()}
+    return {source: sorted(dependencies) for source, dependencies in index.items()}
 
 
 def extract_refs(text: str) -> tuple[list[str], list[str]]:
@@ -189,6 +194,9 @@ def main() -> int:
         rel = path.relative_to(ROOT).as_posix()
         deps = dependency_index.get(rel, [])
         scripts, tests = extract_refs(text)
+        scripts, tests = extract_refs(text)
+        rel = path.relative_to(ROOT).as_posix()
+        deps = dependency_index.get(rel, [])
         rows.append({
             "id": fid, "record_key": path.stem, "title": title, "area": area_of(fid, title),
             "statement": "", "hypotheses": "", "status": status,
