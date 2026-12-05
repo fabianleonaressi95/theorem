@@ -15,7 +15,9 @@ from __future__ import annotations
 
 import csv
 import re
+import subprocess
 import sys
+from io import StringIO
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,6 +42,33 @@ def main() -> int:
         return 1
     with CSV.open(newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
+
+    # If running in a Git checkout, identify the exact stale rows after the
+    # generator has rewritten the working-tree CSV. This keeps the check
+    # non-failing while making any committed/generated delta actionable.
+    try:
+        committed_text = subprocess.run(
+            ["git", "show", "HEAD:docs/THEOREM_MASTER_REGISTER.csv"],
+            cwd=ROOT, check=True, capture_output=True, text=True,
+        ).stdout
+        committed_rows = {
+            r["file"]: r for r in csv.DictReader(StringIO(committed_text))
+        }
+        generated_rows = {r["file"]: r for r in rows}
+        for path in sorted(set(committed_rows) | set(generated_rows)):
+            old = committed_rows.get(path)
+            new = generated_rows.get(path)
+            if old != new:
+                changed_fields = sorted(
+                    k for k in set(old or {}) | set(new or {})
+                    if (old or {}).get(k) != (new or {}).get(k)
+                )
+                warnings.append(
+                    f"committed register row differs from generator: {path} "
+                    f"(fields: {', '.join(changed_fields)})"
+                )
+    except (OSError, subprocess.CalledProcessError) as exc:
+        warnings.append(f"could not compare committed/generated CSV rows: {exc}")
 
     reg_paths = {r["file"] for r in rows}
     missing = card_paths - reg_paths

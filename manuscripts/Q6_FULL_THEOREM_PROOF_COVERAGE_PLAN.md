@@ -214,7 +214,7 @@ The manuscript will be longer than a conventional short article if the complete 
 At the present PR snapshot:
 
 - The 1,469-line Q6 article (version 0.7, Appendices A–I) is a proof-bearing partial synthesis; it does **not** yet contain the complete dependency closure or complete proofs for all required records.
-- The live primary theorem tree has 311 Markdown records, while the generated register indexes 284 and the older crosswalk/graph snapshots index 239/280; reconcile these exact 27 missing records before freezing the 27-chapter proof map.
+- The live primary theorem tree has 311 Markdown records. The register rebuild branch now indexes all 311 with one CSV schema/header and exact Markdown/CSV path parity; the original main register had 284 unique paths. The older crosswalk/graph snapshots index 239/280 and remain historical.
 - The companion formal suite has 51 records and the stable companion catalogue has 14 entries.
 - The primary and companion repositories already contain distinct exact proofs, conditional derivations, numerical audits and open gates. They must be preserved and cross-linked without collapsing their epistemic categories.
 - The general Whitney-defect comparison reported on 4 December 2026 (mass-induced norm, rank and perturbed energy identity) is pending independent integration and must not be asserted as a theorem until its source branch, tests and reproducible artifacts are reviewed.
@@ -315,7 +315,7 @@ Appendix H incorporates the newly discovered live theorem records that were abse
 - **H.6 (T149, T016):** exact bare Q6 graph-Dirac spectrum with no low-energy cone, and the correct Nielsen–Ninomiya boundary for finite graphs.
 - **H.7 (T169):** explicit finite (SL(2,\mathbb C)) Cartan-link ansatz and gauge-covariant face curvature/torsion observables; Bianchi residuals are numerical checks, not a variational equation.
 
-A live coverage ledger has been added. Direct tree reconciliation found **311 Markdown files**, while the generated master register contains **284 unique paths**: 27 files are missing from the register. The older 239-path crosswalk and 280-node dependency-graph snapshots are not current inventories. This discrepancy is now explicit and blocks publication readiness until the register and 27-chapter map are reconciled.
+A live coverage ledger has been added. Direct tree reconciliation found **311 Markdown files**. The original generated master register contained 284 unique paths; the rebuild branch now contains all 311 paths. The older 239-path crosswalk and 280-node dependency-graph snapshots remain historical. The register gap is closed on the rebuild branch; the 27-chapter mathematical dependency map still requires card-level reconciliation.
 
 
 ## 18. Additional Lorentzian geometry and 4D gradient identities
@@ -339,12 +339,12 @@ The coverage is not limited to `fabianleonaressi95/theorem`. The companion `fabi
 
 The companion suite's exact status boundaries are preserved: S18 curved Mosco is open; S37 general-modulus gap is open; S39's A5 bridge is candidate/open; S48 operator domain is conditional; S50 physical maps remain open; S51 triplet degeneracy is conditional. Tests are evidence of implementation properties only.
 
-The primary generated register currently has 284 unique file paths against 311 live theorem files; 27 exact paths are listed in the primary ledger. The companion dependency graph, primary register and 27-chapter map must be regenerated/reconciled before final release. The full article dependency closure must be decided by mathematical inspection, not by filename, topic hub or graph arrow.
+The original primary register had 284 unique paths against 311 live theorem files. The rebuild branch now includes the 27 previously absent paths. The companion dependency graph and 27-chapter map still require reconciliation before final release. The full article dependency closure must be decided by mathematical inspection, not by filename, topic hub or graph arrow.
 
 
 ## 20. Generated register integrity defect
 
-A line/schema audit found the generated primary register files themselves are concatenated snapshots, not clean single-generation outputs: the Markdown contains 564 rows / 284 unique paths; the CSV contains two headers (18-column legacy plus 19-column current) and 564 data rows / 284 unique paths. The current generator script writes a single 19-column output using overwrite mode, so both files should be regenerated from the current 311-card tree rather than manually edited. The release gate is strengthened to require one header, one row per file, 311 unique paths, and exact parity between CSV and Markdown path sets.
+A line/schema audit found the original primary register files were concatenated snapshots: Markdown 564 rows / 284 unique paths; CSV two headers (18-column legacy plus 19-column current) and 564 data rows / 284 unique paths. The rebuild branch replaces both generated outputs with a single 19-column CSV header and 311 rows. Post-generation checks verified 311 unique paths in both CSV and Markdown and exact path-set parity. The 27 added rows use the existing heuristic classifier; no epistemic status was upgraded. The mathematical dependency-closure audit remains a separate release gate.
 
 
 ## 21. Companion suite proof tranche — S14, S17 and S46
@@ -356,3 +356,10 @@ Appendix I now transcribes three results from the companion QLG/RGS formal suite
 - **S46 / I.3:** basis-independent spectral-projector formula for the finite OU relaxation correlation and exact zero-mode convergence criterion. The source's PSD assumptions alone do not prove stationarity; the manuscript now separately requires the OU Lyapunov equation (A\Sigma+\Sigma A=BB^T) before a stationary-process interpretation, and leaves physical viscosity open.
 
 S47's (S^3/2I) scalar spectrum, S48 operator-domain result and S49–S51 D6 symmetry results are deliberately not promoted by the group-order or sheet-projector appendices; their complete derivations and hypotheses remain separate.
+
+
+## 22. Register regeneration completed on branch
+
+The primary register rebuild branch `fix/regenerate-theorem-register-2026-12-05` was constructed from main commit `ce9d49c101b80774f4dd7f75b00761f83a56c5da`. It adds the 27 live theorem cards absent from the prior register and regenerates both generated outputs. Verified branch postconditions: one CSV header, 311 CSV rows, 311 unique CSV paths, 311 unique Markdown paths, and exact path-set parity. The generated heuristic statuses are not author-certified and do not alter proof classifications. Main remains unchanged until review and merge of the dedicated PR.
+
+Official workflow run #107 for this branch completed successfully. The Python generator reported `rows=311`; `check_theorem_register.py` reported `cards=311 rows=311`, `errors=0`, `warnings=73`; and the workflow confirmed `The committed theorem register is up to date.` Both generated files are now byte-current with the official generator. The 73 remaining warnings are source-reference and duplicate-display-ID diagnostics, not register path/schema errors. No theorem status was promoted.
