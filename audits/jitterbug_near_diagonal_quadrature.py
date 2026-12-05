@@ -115,7 +115,7 @@ def _duffy_segment_pair_order(p0, p1, q0, q1, core, order, closest):
 
 def duffy_regularized_segment_pair_integral(
     p0, p1, q0, q1, core_radius_m, *, rtol=1e-6, atol=1e-14,
-    orders=(8, 12, 16, 24, 32, 48),
+    orders=(8, 12, 16, 24, 32, 48, 64, 96, 128),
 ):
     """Adaptive Duffy quadrature for an interior, non-parallel near pair.
 
@@ -141,13 +141,18 @@ def duffy_regularized_segment_pair_integral(
     if closest is None or min(closest) <= 1e-8 or max(closest) >= 1.0 - 1e-8:
         raise ValueError("Duffy point map requires an interior closest-point pair")
     previous = None
+    last_relative_change = float("inf")
     for order in orders:
         value = _duffy_segment_pair_order(p0, p1, q0, q1, core, order, closest)
-        if previous is not None and abs(value - previous) <= atol + rtol * abs(value):
-            return value
+        if previous is not None:
+            last_relative_change = abs(value - previous) / max(abs(value), 1e-300)
+            if abs(value - previous) <= atol + rtol * abs(value):
+                return value
         previous = value
     raise RuntimeError(
-        f"Duffy segment quadrature did not converge through order {orders[-1]}"
+        "Duffy segment quadrature did not converge through order "
+        f"{orders[-1]} (relative change={last_relative_change:.3g}, "
+        f"closest={closest}, sin_angle={sine:.6g})"
     )
 
 def segment_segment_distance(p0, p1, q0, q1):
