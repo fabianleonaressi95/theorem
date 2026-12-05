@@ -1,5 +1,5 @@
 import numpy as np
-from scripts.audit_rgs_q6_defect_joint_ab_replay import analyze_joint_sector_operator
+from scripts.audit_rgs_q6_defect_joint_ab_replay import (\n    analyze_joint_sector_operator, track_cross_block_singular_channels,\n)
 
 
 def test_joint_generalized_spectrum_and_mode_contributions():
@@ -39,3 +39,37 @@ def test_zero_defect_has_no_mode_mixing_interpretation():
                for row in out["joint_mode_sector_contributions_ascending"])
     assert all(row["A_diagonal_metric_contribution"] is None
                for row in out["joint_mode_sector_contributions_ascending"])
+
+
+
+def test_cross_channel_transport_uses_common_sector_whitened_coordinates():
+    from scipy.spatial.transform import Rotation
+
+    U0 = np.eye(3)
+    V0 = np.eye(3)
+    U1 = Rotation.from_rotvec([0.02, -0.01, 0.015]).as_matrix()
+    V1 = Rotation.from_rotvec([-0.015, 0.012, 0.01]).as_matrix()
+    s0 = np.array([3.0, 1.8, 0.7])
+    s1 = np.array([4.0, 2.4, 0.9])
+    C0 = U0 @ np.diag(s0) @ V0.T
+    C1 = U1 @ np.diag(s1) @ V1.T
+    out = track_cross_block_singular_channels([
+        {"n": 2, "cross_block_whitened": C0.tolist()},
+        {"n": 3, "cross_block_whitened": C1.tolist()},
+    ])
+    transition = out["adjacent_level_transport"][0]
+    assert [(m["from_channel"], m["to_channel"])
+            for m in transition["channel_assignment"]] == [(1, 1), (2, 2), (3, 3)]
+    assert transition["minimum_mean_channel_overlap"] > 0.999
+    assert transition["all_channels_identifiable_at_gap_tolerance"]
+
+
+def test_cross_channel_transport_is_sign_invariant_and_flags_zero_rank():
+    C = np.diag([2.0, 1.0, 0.25])
+    out = track_cross_block_singular_channels([
+        {"n": 1, "cross_block_whitened": np.zeros((3, 3)).tolist()},
+        {"n": 2, "cross_block_whitened": C.tolist()},
+    ])
+    transition = out["adjacent_level_transport"][0]
+    assert transition["channel_assignment"][0]["to_channel"] == 1
+    assert not transition["all_channels_identifiable_at_gap_tolerance"]
