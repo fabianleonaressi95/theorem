@@ -42,10 +42,10 @@ jobs:
       - name: Install numerical dependencies
         run: python -m pip install numpy scipy
       - name: Run 2x2 whole-matrix refinement pilot
-        run: python audits/jitterbug_full_matrix_refinement_audit.py --ds 0.48 --source-segments 32 64 --receiver-subdivisions 1 2 --core-radius-m 0.0002 --disable-accurate-self-quadrature --output jitterbug_full_matrix_refinement_pilot.json
+        run: python audits/jitterbug_full_matrix_refinement_audit.py --ds 0.48 --source-segments 64 128 --receiver-subdivisions 2 4 --core-radius-m 0.0002 --disable-accurate-self-quadrature --output jitterbug_full_matrix_refinement_level2.json
       - name: Upload numerical report
         uses: actions/upload-artifact@v4
         with:
-          name: jitterbug-full-matrix-refinement-pilot
-          path: jitterbug_full_matrix_refinement_pilot.json
+          name: jitterbug-full-matrix-refinement-level2
+          path: jitterbug_full_matrix_refinement_level2.json
           if-no-files-found: error
