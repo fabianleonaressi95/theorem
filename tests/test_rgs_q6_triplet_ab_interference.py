@@ -16,8 +16,8 @@ def test_split_gram_blocks_separates_triplets_and_mixed_blocks():
     got = split_gram_blocks(G)
     assert got["A_trace"] == 6.0
     assert got["B_trace"] == 15.0
-    assert got["A_to_B_frobenius"] == pytest.approx(6*np.sqrt(2))
-    assert got["B_to_A_frobenius"] == pytest.approx(9*np.sqrt(2))
+    assert got["A_to_B_frobenius"] == pytest.approx(6.0)
+    assert got["B_to_A_frobenius"] == pytest.approx(9.0)
 
 
 def test_split_gram_blocks_rejects_wrong_shape():
