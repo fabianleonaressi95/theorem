@@ -40,12 +40,16 @@ Q_{j+1}=Q_j\exp\!\big(h\,\Xi_{ab}(t_{j+1/2})\big).
 \]
 The endpoint is compared with the independently reconstructed pose map \(R_b(t_1)^TR_a(t_1)\). Two step sizes, \(h=0.02\) and \(h=0.01\), test convergence. The exponential is evaluated by Rodrigues' formula, so each update is in \(SO(3)\) up to floating-point error.
 
-## 3. Interpretation boundary
+## 3. Numerical results
+
+On the interval \([0.25,0.75]\), the maximum endpoint frame error decreases from \(7.1067\times10^{-4}\) at \(h=0.02\) (25 steps) to \(1.7766\times10^{-4}\) at \(h=0.01\) (50 steps), a factor of approximately 4.00 consistent with second-order midpoint convergence. The fine-step orthogonality residual is \(1.48\times10^{-15}\), and the determinant residual is \(6.66\times10^{-16}\). All three regression tests and the integration audit passed in CI run 47542594551.
+
+## 4. Interpretation boundary
 
 This is a finite, path-ordered relative-frame transport **along the declared one-dimensional M_O branch**. It is stronger than the instantaneous generator alone, but it does not define transport for arbitrary paths in the full configuration space. Consequently it does not yet define a principal/Cartan connection on the full mechanism, a \(Q_6\) connection, or a curvature two-form. A nontrivial loop/holonomy claim would require a multi-dimensional base and independent path comparisons, not merely the one-dimensional branch.
 
 Reproduction:
 \`\`\`bash
-python scripts/audit_vesica_jitterbug_finite_transport.py
-python -m unittest tests.test_vesica_jitterbug_finite_transport -v
+python scripts/audit_vesica_jitterbug_hinge_relative_frame_transport.py
+python -m unittest tests.test_vesica_jitterbug_hinge_relative_frame_transport -v
 \`\`\`
