@@ -43,6 +43,8 @@ Thus the labelled endpoint has three internal infinitesimal directions. Compared
 
 The three-dimensional kernel is a linearized infinitesimal-mobility statement. It does **not** prove that all three directions integrate to finite motions, nor that the mechanism admits a smooth three-dimensional configuration-space stratum. In particular, coincident panel pairs and coincident DAP bodies could instead be identified or welded in a physical realization; that changes the constraint system and requires a separate Jacobian.
 
+The HEUREKA workflow now watches the endpoint audit script, its regression test, and this note on both push and pull-request events.
+
 ## Scope limits
 
 This is not CAD metrology, a physical prototype validation, a welded-endpoint rank, a finite-configuration continuation proof, or a curvature calculation. It is a numerical rank result for the explicitly declared labelled one-sided endpoint model.
