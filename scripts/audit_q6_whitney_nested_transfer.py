@@ -616,15 +616,26 @@ def exact_midpoint_row_coefficients() -> dict:
             expanded.update(adjacency[vertex])
         current = expanded
     ids = sorted(current)
-    local = sp.Matrix(B[ids, :].tolist())
-    target_sp = sp.Matrix(target.tolist())
+    local_rows = B[ids, :].tolist()
+    local = DomainMatrix.from_list(local_rows, ZZ).convert_to(QQ)
     if local.rank() != 62:
         raise AssertionError("expected 62 independent coarse flux rows in radius-3 support")
-    pivots = local.rref()[1]
-    square = local[:, list(pivots)]
-    coefficients = square.T.inv() * target_sp[list(pivots), :]
-    exact_residual = coefficients.T * local - target_sp.T
-    if exact_residual != sp.zeros(1, local.cols):
+    _, pivots = local.rref()
+    square = DomainMatrix.from_list(
+        [[row[j] for j in pivots] for row in local_rows], ZZ
+    ).convert_to(QQ)
+    target_column = DomainMatrix.from_list(
+        [[int(target[j])] for j in pivots], ZZ
+    ).convert_to(QQ)
+    coefficients = square.transpose().inv().matmul(target_column)
+    coefficient_values = [QQ.to_sympy(row[0]) for row in coefficients.to_list()]
+    residual = coefficients.transpose().matmul(local).sub(
+        DomainMatrix.from_list([target.tolist()], ZZ).convert_to(QQ)
+    )
+    exact_residual_zero = all(
+        value == 0 for row in residual.to_list() for value in row
+    )
+    if not exact_residual_zero:
         raise AssertionError("rational midpoint coefficients do not reproduce the target row")
     return {
         "refinement": "1->2",
@@ -632,14 +643,14 @@ def exact_midpoint_row_coefficients() -> dict:
         "support_size": len(ids),
         "support_vertices": [list(coarse.vertices[i]) for i in ids],
         "coefficients": [
-            {"coarse_vertex": list(coarse.vertices[i]), "coefficient": str(coefficients[j])}
-            for j, i in enumerate(ids) if coefficients[j] != 0
+            {"coarse_vertex": list(coarse.vertices[i]), "coefficient": str(coefficient_values[j])}
+            for j, i in enumerate(ids) if coefficient_values[j] != 0
         ],
-        "nonzero_coefficient_count": sum(value != 0 for value in coefficients),
+        "nonzero_coefficient_count": sum(value != 0 for value in coefficient_values),
         "exact_identity": "A_midpoint = sum_v alpha_v B_v over Q",
-        "exact_residual_zero": exact_residual == sp.zeros(1, local.cols),
+        "exact_residual_zero": exact_residual_zero,
         "coefficient_denominators_lcm": int(sp.ilcm(*[
-            int(sp.denom(value)) for value in coefficients
+            int(sp.denom(value)) for value in coefficient_values
         ])),
     }
 
