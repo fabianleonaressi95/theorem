@@ -206,7 +206,7 @@ These formulas specify a possible interface, not a result for Q6. The actual wor
 ## 9. Required next computational/theorem gates
 
 1. Reproduce T015–T020 from a clean checkout and record exact commit/workflow provenance.
-2. Build the six-dimensional Clifford decomposition above as an exact matrix test; verify all anticommutators and the chosen chirality conventions.
+2. The algebraic (4+2) Clifford-module factorization now has a dedicated exact SymPy audit over (mathbb Q(i)): 64 exact checks cover the (mathrm{Cl}_4) and (mathrm{Cl}_6) anticommutators, Hermiticity, chirality, and the two rank-four chiral projectors. Reproduce with `python audits/q6_clifford_4plus2_exact.py`; regression tests are in `tests/test_q6_clifford_4plus2_exact.py`. This verifies the algebraic representation only, not geometric (A_5)-invariance.
 3. The exact T121-induced (A_5) orbit–stabilizer calculation is now implemented: all 15 coordinate two-axis subsets form one orbit, with stabilizer (V_4) of order 4. The proposed (4+2) split is therefore not (A_5)-invariant; T121's inequivalent (3+3) decomposition is the symmetry-adapted Euclidean split. The Lorentzian/time reduction remains open.
 4. Define the reduced operator before computing its spectrum; compare projected and unprojected resolvents on manufactured smooth sections.
 5. For overlap/Ginsparg–Wilson, first prove or numerically explore a kernel gap only on explicitly declared finite backgrounds; keep numerical evidence separate from a uniform theorem.
@@ -222,6 +222,7 @@ These formulas specify a possible interface, not a result for Q6. The actual wor
 - T020 — theorems/T020-gauge-covariant-q6-strong-resolvent.md
 - T121 — theorems/T121-icosahedral-a5-action-on-q6-clifford-module.md (exact golden (3+3') decomposition)
 - T147 — theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md (Euclidean Spin(6) module and (3+3) restriction)
+- Exact algebraic Clifford (4+2) audit — audits/q6_clifford_4plus2_exact.py; tests/test_q6_clifford_4plus2_exact.py
 - Exact (A_5) (4+2) split stabilizer audit — audits/q6_a5_four_plus_two_stabilizer.py; tests/test_q6_a5_four_plus_two_stabilizer.py
 - Compatibility matrix — open-problems/Q6-T012-T017-COMPATIBILITY-MATRIX.md
 - Gauge-covariant Wilson construction — open-problems/Q6-GAUGE-COVARIANT-WILSON-OPERATOR.md
