@@ -1,21 +1,22 @@
 # Cross-repository theorem and law coverage ledger
 
-**Audit date:** 4 December 2026  
-**Primary repository:** `fabianleonaressi95/theorem`, main snapshot `e2c894ed4d45774b0e5d549857a008bf7bbc45cc`  
+**Audit date:** 5 December 2026 (register rebuild follow-up)  
+**Primary repository:** `fabianleonaressi95/theorem`, source main snapshot `ce9d49c101b80774f4dd7f75b00761f83a56c5da`  
 **Companion repository:** `fabianleonaressi95/rgs-qlg-quaternion-bridge`, main snapshot `7842c60ff2cf6ce5554fe6d6c528355545293489`  
-**Article branch:** `paper/q6-discrete-laws-synthesis-2026-12-04`
+**Article branch:** `paper/q6-discrete-laws-synthesis-2026-12-04`  
+**Register rebuild branch:** `fix/regenerate-theorem-register-2026-12-05` (PR pending)
 
 ## 1. Canonical corpus layers — do not conflate their counts
 
 | Layer | Snapshot count | Meaning |
 |---|---:|---|
 | Primary theorem files | 311 | Live Markdown cards under `theorems/` in primary main |
-| Primary generated master register | 284 unique paths | Current human-readable register; 27 live paths missing |
+| Primary generated master register | 311 unique paths on rebuild branch | 27 previously missing paths added; main awaits merge |
 | Companion formal suite | 51 | S01–S51 formal records in one canonical document plus a separate evidence matrix |
 | Companion master catalogue | 14 | Curated summary entries; overlaps the suite and primary theorem corpus |
 | Companion dependency graph v5 | 420 nodes / 804 edges | Historical 27-November graph snapshot; its primary count is stale and its provisional edges are not proofs |
 
-The 311 + 51 + 14 figures are **not** 376 independent theorems. The 14 catalogue entries are an overlapping summary layer. The S01–S51 suite has its own IDs and evidence paths. The 27 primary cards missing from the generated register remain first-class records.
+The 311 + 51 + 14 figures are **not** 376 independent theorems. The 14 catalogue entries are an overlapping summary layer. The S01–S51 suite has its own IDs and evidence paths. The 27 primary cards formerly absent from the register remain first-class records and are now included on the rebuild branch.
 
 The companion graph v5 records 284 primary records, 51 suite records, 14 catalogue entries, 306 unique dependency declarations, 101 ambiguous dependency tokens and 3 unresolved tokens. Those 306 arrows were explicitly imported as unreviewed/provisional, not as proof implications. The graph's own 27-November audit therefore must be refreshed against the current 4-December primary tree; do not use its old 280/284 counts as current totals.
 
@@ -119,9 +120,9 @@ These 14 entries are a curated summary catalogue, not 14 additional independent 
 | THERM-MOB-013 | Finite Mobius spectral thermodynamics | NUMERIC, MODEL | specified finite 24-level-per-sector spectrum | docs/MOBIUS_HAWKING_THERMODYNAMICS.md; src/thermodynamics.py |
 | WEILER-EQV-014 | Geometric equivariance constraints | PROVEN, OPEN | standard equivariant-map theorems plus partial Q6 implementation | docs/WEILER_PHASE6_THEOREM_MAP.md |
 
-## 5. Primary register gap: 27 live records absent from generated master register
+## 5. Original primary register gap: 27 live records (now added on rebuild branch)
 
-The current primary main tree has 311 Markdown theorem files. The current generated `THEOREM_MASTER_REGISTER.md` has 284 unique file paths, so the exact live gap is 27. The 27 paths are:
+The original main snapshot had 311 Markdown theorem files and only 284 unique paths in the generated register. The exact 27-path gap is listed below for audit provenance. All 27 now have generated rows on `fix/regenerate-theorem-register-2026-12-05`; main will reflect this only after the rebuild PR is merged.
 
 - `theorems/Q6-hexagram-cubical-betti-bridge.md`
 - `theorems/T016-nielsen-ninomiya.md`
@@ -153,7 +154,7 @@ The current primary main tree has 311 Markdown theorem files. The current genera
 
 ## 6. Required synchronization actions
 
-1. Regenerate the primary `THEOREM_MASTER_REGISTER.md/.csv` from the 4-December live tree; do not hand-edit generated files. Verify exactly 311 unique paths, no duplicates, and complete path coverage.
+1. **Completed on rebuild branch:** regenerate the primary `THEOREM_MASTER_REGISTER.md/.csv` from all 311 live source paths. Verified one CSV header, 311 unique paths in each output, and exact path parity. The main branch awaits PR merge.
 2. Regenerate the companion `UNIFIED_THEOREM_EDGES.json` and graph documentation from the same primary tree; update the 284→311 primary count and remove stale statements that T146–T149/T161 are only branch proposals where they now exist on main.
 3. Re-resolve the 306 dependency declarations against full path-stable IDs. The 101 ambiguous display-ID references and 3 unresolved references must remain unresolved until card-level review; never turn filename/topic arrows into proof edges.
 4. Review all 51 suite records against their evidence matrix and decide, one by one, whether each belongs to the article's dependency closure, is a separate application, or remains conditional/open.
@@ -184,14 +185,14 @@ No formal proof-assistant verification or full CI run is claimed by this ledger.
 
 ### Register artifact integrity finding
 
-A structural inspection of both generated outputs found that the 284-record register is not a clean single-generation artifact:
+A structural inspection of the original main outputs found that the 284-path register was not a clean single-generation artifact:
 
 - `THEOREM_MASTER_REGISTER.md` contains **564 table rows but only 284 unique file paths**: the 284-card table has been concatenated twice.
 - `THEOREM_MASTER_REGISTER.csv` contains **two concatenated schema blocks**: the first header has 18 columns and 280 rows; the second header has 19 columns and 284 rows. Across both blocks there are 564 data rows, 284 unique theorem paths, and 280 duplicated paths.
 - The four primary cards present in the Markdown table but absent from the CSV's first schema block are T157/T158/T159/T160 vertex-fixed / snub-cube records; the second schema block contains them.
-- The generator script on primary main currently writes one 19-column schema and uses `open(..., "w")`; its intended output should be regenerated from the current 311-file tree. Do not repair either generated file by hand.
+- The generator script writes one 19-column schema using overwrite mode. The rebuild branch has now regenerated both files from the complete 311-file source tree; no generated file was hand-edited.
 
-Therefore “284 registered paths” means the unique path set in the human-readable Markdown and the union of the two CSV schema blocks, **not** a valid current generated register. Regeneration must replace both files cleanly and verify one header, one row per path, and exactly 311 unique paths.
+Therefore “284 registered paths” describes the original main snapshot only, not the rebuild branch. The rebuild branch replaces both files cleanly and has verified one CSV header, 311 rows, 311 unique paths, and exact Markdown/CSV parity.
 
 
 **Companion documentation PR:** [rgs-qlg-quaternion-bridge #248](https://github.com/fabianleonaressi95/rgs-qlg-quaternion-bridge/pull/248) marks graph v5 historical and adds the current inventory to its machine-readable registry without changing the historical v5 node/edge totals.
