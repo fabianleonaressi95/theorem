@@ -41,7 +41,7 @@ The unique quotient-kernel direction is the branch tangent to floating-point pre
 
 For the tetrahedral branch the quotient result is:
 
-| \\(\\lambda\\) | full rank | full nullity | quotient internal nullity | nearest nonzero quotient singular value | tangent alignment |
+| \(\\lambda\) | full rank | full nullity | quotient internal nullity | nearest nonzero quotient singular value | tangent alignment |
 |---:|---:|---:|---:|---:|---:|
 | 0.100000 | 113 | 7 | 1 | 0.1841238636 | 1.000000000000000 |
 | 0.200000 | 113 | 7 | 1 | 0.1613561697 | 1.000000000000000 |
@@ -49,7 +49,7 @@ For the tetrahedral branch the quotient result is:
 | 0.400000 | 113 | 7 | 1 | 0.0707202723 | 1.000000000000000 |
 | 0.490000 | 113 | 7 | 1 | 0.0074192918 | 1.000000000000000 |
 
-Thus both separately audited branches have one internal infinitesimal DOF, not two. On \\(M_T\\), the gap narrows toward the excluded \\(\\lambda=1/2\\) endpoint, which the geometric reconstruction identifies as a singular double-covered-panel limit; the current samples do not establish the rank at that endpoint. The CI run **47549354579** passed the expanded M_O/M_T quotient audit and all regression tests.
+Thus both separately audited branches have one internal infinitesimal DOF, not two. On \(M_T\), the gap narrows toward the excluded \(\\lambda=1/2\) endpoint, which the geometric reconstruction identifies as a singular double-covered-panel limit; the current samples do not establish the rank at that endpoint. The CI run **47549354579** passed the expanded M_O/M_T quotient audit and all regression tests.
 
 The script reports singular values, tangent alignment and constraint residuals in machine-readable form.
 
@@ -61,7 +61,7 @@ To study nonzero curvature, one must first define a different, genuinely two-dim
 
 ## Epistemic boundary
 
-This audit is local and numerical at five configurations on each branch. It does not prove the global configuration space consists only of these two curves, does not establish whether the two branches meet in the full finite configuration space, does not determine the singular endpoint rank at \\(\\lambda=1/2\\), and does not establish a physical Cartan connection or curvature. The singular gap is a Jacobian-coordinate diagnostic, not a stiffness or energy.
+This audit is local and numerical at five configurations on each branch. It does not prove the global configuration space consists only of these two curves, does not establish whether the two branches meet in the full finite configuration space, does not determine the singular endpoint rank at \(\\lambda=1/2\), and does not establish a physical Cartan connection or curvature. The singular gap is a Jacobian-coordinate diagnostic, not a stiffness or energy.
 
 Reproduction:
 \`\`\`bash
