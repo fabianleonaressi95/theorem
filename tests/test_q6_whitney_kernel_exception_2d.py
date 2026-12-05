@@ -136,6 +136,22 @@ def test_q6_edge_degree_reference():
     assert ref["q6_n2"]["edge_face_degrees"] == {"2": 960, "5": 384}
 
 
+def test_skeleton_prolongation_kills_unweighted_defect(cases):
+    # the skeleton (trace) prolongation makes the UNWEIGHTED defect
+    # vanish identically for every tested pair -- the combinatorial
+    # obstruction is removed; only the mass-weighted defect remains
+    # (and it survives only at (1,2) among Whitney cases)
+    # skeleton_probe is computed in build_report; recompute per case here
+    for key, d in cases.items():
+        probe = ex.skeleton_probe(d)
+        assert probe["H_u_zero"] is True, key
+        assert probe["H_u_fro_sq"] == "0", key
+    # weighted defect of skeleton prolongation: zero at (1,2) only
+    assert ex.skeleton_probe(cases["1->2"])["H_w_zero"] is True
+    assert ex.skeleton_probe(cases["1->3"])["H_w_zero"] is False
+    assert ex.skeleton_probe(cases["2->4"])["H_w_zero"] is False
+
+
 def test_exact_witness_values(cases):
     # exact rational witnesses, not floating point
     assert ex.first_nonzero(cases["1->3"]["H_u"])["value"] == "1/9"

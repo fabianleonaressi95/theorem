@@ -54,6 +54,12 @@
           "nonzero_rows": 0
         }
       },
+      "skeleton_prolongation": {
+        "H_w_zero": true,
+        "H_u_zero": true,
+        "H_w_fro_sq": "0",
+        "H_u_fro_sq": "0"
+      },
       "midpoint_cancellation": {
         "prolongated_values": {
           "interior_edges_zero": 4,
@@ -150,6 +156,12 @@
           "nonzero_rows": 0
         }
       },
+      "skeleton_prolongation": {
+        "H_w_zero": false,
+        "H_u_zero": true,
+        "H_w_fro_sq": "8/9",
+        "H_u_fro_sq": "0"
+      },
       "circulation_prolongation": {
         "offset_values": {
           "axis0_off1": [
@@ -245,6 +257,12 @@
           "vertices": 9,
           "nonzero_rows": 0
         }
+      },
+      "skeleton_prolongation": {
+        "H_w_zero": false,
+        "H_u_zero": true,
+        "H_w_fro_sq": "1/2",
+        "H_u_fro_sq": "0"
       },
       "circulation_prolongation": {
         "offset_values": {
@@ -363,6 +381,12 @@
           "vertices": 16,
           "nonzero_rows": 0
         }
+      },
+      "skeleton_prolongation": {
+        "H_w_zero": false,
+        "H_u_zero": true,
+        "H_w_fro_sq": "8/25",
+        "H_u_fro_sq": "0"
       },
       "circulation_prolongation": {
         "offset_values": {
@@ -506,6 +530,12 @@
           "vertices": 4,
           "nonzero_rows": 0
         }
+      },
+      "skeleton_prolongation": {
+        "H_w_zero": false,
+        "H_u_zero": true,
+        "H_w_fro_sq": "1/8",
+        "H_u_fro_sq": "0"
       }
     },
     "2->6": {
@@ -590,6 +620,12 @@
           "vertices": 16,
           "nonzero_rows": 0
         }
+      },
+      "skeleton_prolongation": {
+        "H_w_zero": false,
+        "H_u_zero": true,
+        "H_w_fro_sq": "1/6",
+        "H_u_fro_sq": "0"
       }
     },
     "3->6": {
@@ -700,6 +736,12 @@
           "vertices": 9,
           "nonzero_rows": 0
         }
+      },
+      "skeleton_prolongation": {
+        "H_w_zero": false,
+        "H_u_zero": true,
+        "H_w_fro_sq": "1042/18225",
+        "H_u_fro_sq": "0"
       }
     }
   },

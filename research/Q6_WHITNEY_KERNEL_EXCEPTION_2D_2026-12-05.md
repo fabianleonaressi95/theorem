@@ -115,7 +115,40 @@ edge-regular skeleton is `n = 1` (degree 5 = number of 2-faces through a
 cube edge).  The conjecture therefore predicts the **uniqueness** of the
 `(1,2)` exception rather than merely observing it.
 
-### 4.3 The (1,2) certificate
+### 4.3 Alternative prolongation probe — obstruction splits
+
+A geometrically natural alternative prolongation was tested exactly:
+the **skeleton (trace) prolongation** `P_s`, which maps a coarse edge
+cochain to the same circulation sampled on the coarse 1-skeleton
+(fine edges on coarse grid lines get weight `1/r`, all interior fine
+edges get `0`).  It is not the Whitney interpolant — it fails
+commutation and isometry — but it is the discrete analogue of
+extension-by-zero.
+
+Exact results for `P_s`:
+
+| case | H_w(P_s) | H_u(P_s) |
+|------|----------|----------|
+| 1→2  | 0        | 0        |
+| 1→3  | ≠0       | **0**    |
+| 1→4  | ≠0       | **0**    |
+| 1→5  | ≠0       | **0**    |
+| 2→4  | ≠0       | **0**    |
+| 2→6  | ≠0       | **0**    |
+| 3→6  | ≠0       | **0**    |
+
+`H_u(P_s) = 0` identically: the prolongated image of a coarse
+circulation is a fine circulation around the same boundary, hence
+combinatorially divergence-free — the obstruction is **not**
+combinatorial once the prolongation is chosen correctly.  What
+survives is purely metric: `M1f` couples frame edges to interior
+edges, so the *weighted* divergence `d0f^T M1f P_s c_f` no longer
+vanishes.  The remaining design problem is therefore: find `P1'` such
+that `M1f P1' c` stays in the fine cycle space for every coexact `c` —
+equivalently `δ_{0,f} P1' = J δ_{0,c}` for some source prolongation
+`J` (the factorization already isolated for the Whitney case).
+
+### 4.4 The (1,2) certificate
 
 For (1,2): all 4 cell-interior fine edges get exactly `0`; the 8 boundary
 frame edges carry the closed circulation; every fine vertex has zero
@@ -135,7 +168,7 @@ combinatorial certificate, not a numerical accident.
 | Conjecture H = 0 ⟺ r = 2 ∧ edge-regular | CONJECTURE — consistent with all 10 tested pairs (7 in 2D, 3+ in Q6), not proved |
 | Generalization to Q6 (nc = 1, nf = 2) | SUPPORTED — Q6 n=1 is edge-regular with r=2, matching the observed exception |
 | Uniqueness of the exception | SUPPORTED by conjecture (only edge-regular skeleton is n=1), not proved |
-| Alternative prolongation valid for every r | OPEN — next step, only after this certificate |
+| Alternative prolongation valid for every r | PARTIAL — skeleton prolongation kills H_u identically (all cases); weighted defect remains except (1,2). Open: choose P1' with δ_{0,f}P1' = Jδ_{0,c} |
 
 ## 6. Consequence for the original problem
 
@@ -152,7 +185,12 @@ combinatorics: it is the unique tested pair satisfying both
 
 The mass-coupling spill of the coexact columns is large in 6D (144/240
 faces) and harmless: the cancellation is a *local pairing* property,
-not a support property.  Any alternative prolongation `P1'` must be
-tested against the same two conditions; the obstruction is
-combinatorial, so metric modifications of the masses cannot remove it —
-only changes to the incidence/prolongation structure can.
+not a support property.  The skeleton-prolongation probe (§4.3) then
+shows the obstruction is not intrinsically combinatorial: with the
+trace prolongation the unweighted defect vanishes for every refinement,
+and only the mass-weighted residual survives.  The remaining program
+is a metric design problem — find `P1'` with
+`δ_{0,f} P1' = J δ_{0,c}` — not a search for another combinatorial
+identity.  Whether such a `J` exists for every `r` (and whether it can
+be chosen geometrically natural, e.g. a vertex-source prolongation)
+is the open question handed to the next stage.

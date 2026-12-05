@@ -42,7 +42,10 @@ All matrices are built and reduced with exact rational arithmetic
   boundary frame carries a closed circulation, hence zero divergence;
 * for failing cases: exact rational witnesses of H != 0 plus the stratum
   decomposition of nonzero rows by number of interior coordinates and by
-  transverse offset inside the coarse cell (isolates the midpoint stratum).
+  transverse offset inside the coarse cell (isolates the midpoint stratum);
+* the skeleton (trace) prolongation probe: H_u vanishes identically for
+  every case while H_w survives except at (1,2) -- the obstruction is
+  metric, not combinatorial, once the prolongation is chosen correctly.
 
 Run:  python3 scripts/audit_q6_whitney_kernel_exception_2d.py
 Writes results/json/q6_whitney_kernel_exception_2d.json.
@@ -251,6 +254,60 @@ def prolong_square(nc, nf):
     for (f, c), w in entries.items():
         P1[f, c] = q(w)
     return P1
+
+
+def skeleton_prolongation(nc, nf):
+    """Alternative prolongation: fine edge -> coarse edge only when the
+    fine edge lies on a coarse grid line (all transverse coordinates are
+    multiples of r); weight 1/r; zero elsewhere.
+
+    This is the discrete trace/extension-by-zero prolongation.  It is not
+    the Whitney interpolant (it fails commutation and isometry), but it is
+    geometrically natural: the prolongated field of a coarse circulation
+    is the same circulation sampled on the fine grid.
+    """
+    assert nf % nc == 0
+    r = nf // nc
+    nx_f = (nf + 1) * nf
+    nx_c = (nc + 1) * nc
+    nef = (nf + 1) * nf + nf * (nf + 1)
+    nec = (nc + 1) * nc + nc * (nc + 1)
+    entries = {}
+
+    def add(f, c, w):
+        entries[(f, c)] = entries.get((f, c), Fraction(0)) + w
+
+    for j in range(nf + 1):
+        if j % r:
+            continue
+        cy = j // r
+        for i in range(nf):
+            ci = min(i // r, nc - 1)
+            add(j * nf + i, ci + cy * nc, Fraction(1, r))
+    for j in range(nf):
+        cj = min(j // r, nc - 1)
+        for i in range(nf + 1):
+            if i % r:
+                continue
+            cx = i // r
+            add(nx_f + j * (nf + 1) + i, nx_c + cj * (nc + 1) + cx,
+                Fraction(1, r))
+    P = zeros(nef, nec)
+    for (f, c), w in entries.items():
+        P[f, c] = q(w)
+    return P
+
+
+def skeleton_probe(d):
+    """H_w and H_u for the skeleton prolongation (exact)."""
+    nc, nf = d["nc"], d["nf"]
+    Ps = skeleton_prolongation(nc, nf)
+    Hw = mm(d["f_d0t"], d["f_m1"], Ps, d["c_m1i"], d["c_d1t"],
+            d["coarse"]["m2"])
+    Hu = mm(d["f_d0t"], Ps, d["c_d1t"], d["coarse"]["m2"])
+    return {"H_w_zero": is_zero(Hw), "H_u_zero": is_zero(Hu),
+            "H_w_fro_sq": str(fro_norm2(Hw)),
+            "H_u_fro_sq": str(fro_norm2(Hu))}
 
 
 def case_matrices(nc, nf):
@@ -471,6 +528,7 @@ def build_report():
             "edge_face_degrees": d["edge_face_degrees"],
             "edge_regular": d["edge_regular"],
             "strata": stratum_certificate(d),
+            "skeleton_prolongation": skeleton_probe(d),
         }
         if (nc, nf) == (1, 2):
             entry["midpoint_cancellation"] = midpoint_cancellation(nc, nf)
