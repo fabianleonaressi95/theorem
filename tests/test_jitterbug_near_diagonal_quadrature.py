@@ -61,6 +61,17 @@ class TestJitterbugNearDiagonalQuadrature(unittest.TestCase):
         self.assertAlmostEqual(segment_segment_distance(
             [0,0,0], [1,0,0], [0,0,2], [1,0,2]), 2.0, places=14)
 
+    def test_segment_distance_is_scale_invariant(self):
+        base = segment_segment_distance(
+            [0,0,0], [1,0,0], [0.5,-1,0.25], [0.5,1,0.25])
+        for scale in (1e-8, 1e-4, 1.0, 1e2):
+            scaled = segment_segment_distance(
+                np.array([0,0,0]) * scale,
+                np.array([1,0,0]) * scale,
+                np.array([0.5,-1,0.25]) * scale,
+                np.array([0.5,1,0.25]) * scale)
+            self.assertAlmostEqual(scaled / scale, base, places=12)
+
     def test_segment_distance_rejects_degenerate_segments(self):
         with self.assertRaises(ValueError):
             segment_segment_distance([0,0,0], [0,0,0],
