@@ -91,6 +91,13 @@ def audit_sample(t: float, eps: float = 2e-6) -> dict:
         ray_axis_raw = np.cross(ra, rb)
         ray_axis_norm = float(np.linalg.norm(ray_axis_raw))
         rel_panel_omega = panel_omegas[1] - panel_omegas[0]
+        # Revolute constraints imply omega_panel - omega_DAP = alpha_dot * u.
+        # Subtracting the two hinge relations eliminates the shared DAP spin:
+        # omega_panel_1 - omega_panel_0 = alpha_dot_1*u_1 - alpha_dot_0*u_0.
+        mechanical_rel_panel_omega = local_rates[1] * dap_axis_1 - local_rates[0] * dap_axis_0
+        hinge_reconstruction_residual = float(np.linalg.norm(
+            rel_panel_omega - mechanical_rel_panel_omega
+        ))
         rel_norm = float(np.linalg.norm(rel_panel_omega))
         if ray_axis_norm > 1e-12 and rel_norm > 1e-12:
             ray_axis = ray_axis_raw / ray_axis_norm
@@ -103,6 +110,11 @@ def audit_sample(t: float, eps: float = 2e-6) -> dict:
             "joint_index": joint_index // 2,
             "hinge_rates_signed_per_pseudo_arclength": local_rates,
             "relative_panel_angular_speed_per_pseudo_arclength": rel_norm,
+            "relative_panel_angular_velocity_vector_per_pseudo_arclength": rel_panel_omega.tolist(),
+            "hinge_rate_reconstruction_vector": mechanical_rel_panel_omega.tolist(),
+            "hinge_rate_reconstruction_residual": hinge_reconstruction_residual,
+            "dap_axes_world": [dap_axis_0.tolist(), dap_axis_1.tolist()],
+            "panel_ids": [list(pair[0]["panel_id"]), list(pair[1]["panel_id"])],
             "centroid_ray_vs_mechanical_spin_axis_abs_cosine": alignment,
         })
 
@@ -123,6 +135,9 @@ def audit_sample(t: float, eps: float = 2e-6) -> dict:
         "max_transverse_relative_angular_velocity": max(transverse_residuals),
         "max_abs_centroid_ray_mechanical_axis_cosine": (
             max(ray_axis_alignments) if ray_axis_alignments else None
+        ),
+        "max_hinge_rate_reconstruction_residual": max(
+            item["hinge_rate_reconstruction_residual"] for item in joint_details
         ),
         "min_abs_centroid_ray_mechanical_axis_cosine": (
             min(ray_axis_alignments) if ray_axis_alignments else None
@@ -146,7 +161,8 @@ def audit() -> dict:
         and max(x["max_joint_point_velocity_mismatch"] for x in reports) < 2e-5
         and max(x["max_transverse_relative_angular_velocity"] for x in reports) < 2e-5
         and max(rate_diffs) < 2e-5
-      and max(x["max_abs_dap_axis_cosine_minus_one_third"] for x in reports) < 2e-8
+        and max(x["max_hinge_rate_reconstruction_residual"] for x in reports) < 2e-5
+        and max(x["max_abs_dap_axis_cosine_minus_one_third"] for x in reports) < 2e-8
     )
     return {
         "status": "PASS" if accepted else "FAIL",
@@ -177,6 +193,13 @@ def audit() -> dict:
         },
         "max_joint_point_velocity_mismatch": max(x["max_joint_point_velocity_mismatch"] for x in reports),
         "max_transverse_relative_angular_velocity": max(x["max_transverse_relative_angular_velocity"] for x in reports),
+        "max_hinge_rate_reconstruction_residual": max(
+            x["max_hinge_rate_reconstruction_residual"] for x in reports
+        ),
+        "relative_spin_identity": (
+            "omega_panel_1 - omega_panel_0 = alpha_dot_1*u_1 - alpha_dot_0*u_0; "
+            "the common DAP angular velocity cancels exactly"
+        ),
         "residuals": {
             "max_joint_point_velocity_mismatch": max(
                 x["max_joint_point_velocity_mismatch"] for x in reports),
