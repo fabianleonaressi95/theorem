@@ -28,6 +28,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Regenerate primary theorem register
+        run: python scripts/build_theorem_register.py
+      - name: Check generated register integrity
+        run: python scripts/check_theorem_register.py
       - name: Run explicit dependency parser tests
         run: |
           python -m pip install pytest
@@ -39,4 +43,12 @@ jobs:
         with:
           name: explicit-dependency-audit
           path: explicit-dependency-audit.json
+          if-no-files-found: error
+      - name: Upload regenerated primary register
+        uses: actions/upload-artifact@v4
+        with:
+          name: regenerated-theorem-register
+          path: |
+            docs/THEOREM_MASTER_REGISTER.csv
+            docs/THEOREM_MASTER_REGISTER.md
           if-no-files-found: error
