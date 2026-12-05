@@ -13,7 +13,7 @@
     "sector_metric": "Gs=[[I,S],[S^T,I]], S=WA G_AB WB, WA=G_AA^(-1/2), WB=G_BB^(-1/2)",
     "joint_problem": "Hs z=lambda Gs z; z^T Gs z=1",
     "sector_contributions": "A=||z_A||^2; B=||z_B||^2; interference=2 z_A^T S z_B; A+B+interference=1",
-    "cross_block": "C=WA H_AB WB; singular values and SVD vectors are reported in sector principal-axis coordinates"
+    "cross_block": "C=WA H_AB WB; its three singular values and left/right singular vectors are recorded"
   },
   "source_reconciliation": {
     "prior_report": "#956",
@@ -33,7 +33,14 @@
         0,
         0
       ],
-      "C": [
+      "cross_sigma": [
+        0,
+        0,
+        0
+      ],
+      "mixing": null,
+      "metric_cross_norm": 0.03386615093775098,
+      "cross_block_sector_whitened": [
         [
           0,
           0,
@@ -49,14 +56,7 @@
           0,
           0
         ]
-      ],
-      "cross_sigma": [
-        0,
-        0,
-        0
-      ],
-      "mixing": null,
-      "metric_cross_norm": 0.03386615093775098
+      ]
     },
     {
       "n": 2,
@@ -69,7 +69,15 @@
         1.1395186888262154,
         1.4302675281559083
       ],
-      "C": [
+      "cross_sigma": [
+        0.3479665720584109,
+        0.15072020211631298,
+        0.05365977160673077
+      ],
+      "norm": 0.38298392353328614,
+      "relative": 0.14108043218344515,
+      "metric_cross_norm": 0.03386615093775098,
+      "cross_block_sector_whitened": [
         [
           -0.04704339672012163,
           0.09763337253030346,
@@ -86,12 +94,7 @@
           -0.12252802061803568
         ]
       ],
-      "cross_sigma": [
-        0.3479665720584109,
-        0.15072020211631298,
-        0.05365977160673077
-      ],
-      "U": [
+      "cross_svd_left_vectors_in_sector_principal_bases": [
         [
           -0.8032255396431435,
           0.025724365758621803,
@@ -108,7 +111,7 @@
           0.2865584752707139
         ]
       ],
-      "V": [
+      "cross_svd_right_vectors_in_sector_principal_bases": [
         [
           0.20709348980552286,
           -0.8711697841923487,
@@ -125,7 +128,7 @@
           -0.12952986295697294
         ]
       ],
-      "joint_vectors": [
+      "joint_generalized_eigenvectors_columns": [
         [
           0.5220120712335211,
           -0.38228074679979207,
@@ -175,7 +178,7 @@
           -0.7722042309349534
         ]
       ],
-      "mixing": [
+      "joint_mode_metric_contributions_A_B_interference": [
         [
           0.5248129987519724,
           0.46611572598531603,
@@ -206,10 +209,7 @@
           0.6390280001365025,
           0.006914717829858174
         ]
-      ],
-      "norm": 0.38298392353328614,
-      "relative": 0.14108043218344515,
-      "metric_cross_norm": 0.03386615093775098
+      ]
     },
     {
       "n": 3,
@@ -222,7 +222,15 @@
         2.8809701689187763,
         3.6542300628470765
       ],
-      "C": [
+      "cross_sigma": [
+        0.8048856714053738,
+        0.4335031305948025,
+        0.2067889575691931
+      ],
+      "norm": 0.9372980215714355,
+      "relative": 0.13038707882649717,
+      "metric_cross_norm": 0.03386615093775098,
+      "cross_block_sector_whitened": [
         [
           -0.1132821141373063,
           0.23514863472957354,
@@ -239,12 +247,7 @@
           -0.32192701716012706
         ]
       ],
-      "cross_sigma": [
-        0.8048856714053738,
-        0.4335031305948025,
-        0.2067889575691931
-      ],
-      "U": [
+      "cross_svd_left_vectors_in_sector_principal_bases": [
         [
           -0.8002571409355997,
           -0.05541656947819318,
@@ -261,7 +264,7 @@
           0.4346550536712703
         ]
       ],
-      "V": [
+      "cross_svd_right_vectors_in_sector_principal_bases": [
         [
           0.255893908216326,
           -0.937705371535042,
@@ -278,7 +281,7 @@
           -0.12705951911489355
         ]
       ],
-      "joint_vectors": [
+      "joint_generalized_eigenvectors_columns": [
         [
           0.43990028213923194,
           -0.4445620910266663,
@@ -328,7 +331,7 @@
           -0.79549027279419
         ]
       ],
-      "mixing": [
+      "joint_mode_metric_contributions_A_B_interference": [
         [
           0.49080994843278736,
           0.4968259757994156,
@@ -359,10 +362,7 @@
           0.6768802375689017,
           0.006616997650807865
         ]
-      ],
-      "norm": 0.9372980215714355,
-      "relative": 0.13038707882649717,
-      "metric_cross_norm": 0.03386615093775098
+      ]
     },
     {
       "n": 4,
@@ -375,7 +375,15 @@
         4.37716504615621,
         5.540899745420764
       ],
-      "C": [
+      "cross_sigma": [
+        1.2069915143559051,
+        0.6544445892153707,
+        0.31636097048009576
+      ],
+      "norm": 1.4089749819367074,
+      "relative": 0.12865580910611077,
+      "metric_cross_norm": 0.03386615093775098,
+      "cross_block_sector_whitened": [
         [
           -0.17151085063796329,
           0.35500797317210636,
@@ -392,12 +400,7 @@
           -0.4845517434512862
         ]
       ],
-      "cross_sigma": [
-        1.2069915143559051,
-        0.6544445892153707,
-        0.31636097048009576
-      ],
-      "U": [
+      "cross_svd_left_vectors_in_sector_principal_bases": [
         [
           -0.8003755279630163,
           -0.06280981634951088,
@@ -414,7 +417,7 @@
           0.4448080033083948
         ]
       ],
-      "V": [
+      "cross_svd_right_vectors_in_sector_principal_bases": [
         [
           0.2608679628869323,
           -0.9394905649375382,
@@ -431,7 +434,7 @@
           -0.1289392621197423
         ]
       ],
-      "joint_vectors": [
+      "joint_generalized_eigenvectors_columns": [
         [
           -0.4329793452286494,
           -0.4542417819535074,
@@ -481,7 +484,7 @@
           -0.7968916992731069
         ]
       ],
-      "mixing": [
+      "joint_mode_metric_contributions_A_B_interference": [
         [
           0.48620499796899813,
           0.5011317101963652,
@@ -512,10 +515,7 @@
           0.6786396487248716,
           0.0065816527153464985
         ]
-      ],
-      "norm": 1.4089749819367074,
-      "relative": 0.12865580910611077,
-      "metric_cross_norm": 0.03386615093775098
+      ]
     }
   ]
 }
