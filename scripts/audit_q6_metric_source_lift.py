@@ -61,10 +61,12 @@ def _p0_rows(P0):
 def _connected_tree(mesh):
     """Return a rooted spanning tree as (parent, edge_index) per vertex."""
     n = len(mesh.vertices)
+    vi = {vertex: i for i, vertex in enumerate(mesh.vertices)}
     adjacency = [[] for _ in range(n)]
     for e, (a, b) in enumerate(mesh.edges):
-        adjacency[a].append((b, e))
-        adjacency[b].append((a, e))
+        ia, ib = vi[a], vi[b]
+        adjacency[ia].append((ib, e))
+        adjacency[ib].append((ia, e))
     parent = [-1] * n
     parent_edge = [-1] * n
     order = [0]
@@ -102,22 +104,23 @@ def _tree_right_inverse(mesh, rhs):
     if any(value != 0 for value in totals):
         raise AssertionError(f"source is not mean-zero: {totals[:4]}")
     X = sp.MutableSparseMatrix(ne, ncols, {})
-    edge_index = {edge: i for i, edge in enumerate(mesh.edges)}
     for v in order[1:]:
         p, e = parent[v], parent_edge[v]
         a, b = mesh.edges[e]
         # d0 has -1 at a and +1 at b; sum over child subtree is +1
         # when b is inside, otherwise -1.
-        sign = 1 if b == v else -1
+        vi = {vertex: i for i, vertex in enumerate(mesh.vertices)}
+        sign = 1 if vi[b] == v else -1
         for j in range(ncols):
             value = subtree[v][j] / sign
             if value:
                 X[e, j] = value
     # Verify the full exact incidence equation, not just the tree recurrence.
+    vi = {vertex: i for i, vertex in enumerate(mesh.vertices)}
     d0t = sp.SparseMatrix(
         ne, nv,
-        {(e, mesh.vertices.index(a)): -1 for e, (a, b) in enumerate(mesh.edges)}
-        | {(e, mesh.vertices.index(b)): 1 for e, (a, b) in enumerate(mesh.edges)}
+        {(e, vi[a]): -1 for e, (a, b) in enumerate(mesh.edges)}
+        | {(e, vi[b]): 1 for e, (a, b) in enumerate(mesh.edges)}
     ).T
     residual = d0t * X - rhs
     if residual.nnz() != 0:
@@ -165,15 +168,17 @@ def audit_level(n: int) -> dict:
     Mf = sympy_sparse(fine.mass0)
     P0q = sympy_sparse(P0)
     M1c = sympy_sparse(coarse.mass1)
+    vci = {vertex: i for i, vertex in enumerate(coarse.vertices)}
+    vfi = {vertex: i for i, vertex in enumerate(fine.vertices)}
     D0c = sp.SparseMatrix(
         len(coarse.edges), len(coarse.vertices),
-        {(e, a): -1 for e, (a, b) in enumerate(coarse.edges)}
-        | {(e, b): 1 for e, (a, b) in enumerate(coarse.edges)}
+        {(e, vci[a]): -1 for e, (a, b) in enumerate(coarse.edges)}
+        | {(e, vci[b]): 1 for e, (a, b) in enumerate(coarse.edges)}
     )
     D0f = sp.SparseMatrix(
         len(fine.edges), len(fine.vertices),
-        {(e, a): -1 for e, (a, b) in enumerate(fine.edges)}
-        | {(e, b): 1 for e, (a, b) in enumerate(fine.edges)}
+        {(e, vfi[a]): -1 for e, (a, b) in enumerate(fine.edges)}
+        | {(e, vfi[b]): 1 for e, (a, b) in enumerate(fine.edges)}
     )
     # delta_0c = M0c^{-1} D0c^T M1c.
     delta_c = Mc.inv() * D0c.T * M1c
