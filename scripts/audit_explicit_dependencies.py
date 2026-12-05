@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 THEOREMS = ROOT / "theorems"
 
 CARD_ID_RE = re.compile(
-    r"^(T\d{3}|S\d{3}|B\d+-B\d+|C60[A-Z0-9_]*|EQC[-A-Z0-9]*|"
+    r"^(T\d{3}[A-Z]?|S\d{3}|B\d+-B\d+|C60[A-Z0-9_]*|EQC[-A-Z0-9]*|"
     r"TSMR-[A-Z0-9]+|MQ-T\d{3}|MQM?-?\d*|Q\d|FACTOR[A-Z_]*)"
 )
 DECLARATION_RE = re.compile(
