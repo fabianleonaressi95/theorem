@@ -472,8 +472,8 @@ def exact_edge_star_orbit_certificates(n_fine: int, graph_radius: int = 3) -> di
     from sympy.polys.matrices import DomainMatrix
     from sympy.polys.domains import QQ, ZZ
 
-    if n_fine not in (2, 3, 4, 5):
-        raise ValueError("edge-star orbit audit currently supports n=2,3,4,5")
+    if n_fine not in (2, 3, 4, 5, 6):
+        raise ValueError("edge-star orbit audit currently supports n=2,3,4,5,6")
     coarse, fine, _, P1, _ = build_nested_whitney_prolongations(1, n_fine)
 
     def integer_scaled(matrix, factor):
