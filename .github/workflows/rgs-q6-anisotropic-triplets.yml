@@ -14,6 +14,7 @@ on:
       - "tests/test_q6_face_pair_green_split.py"
       - "reports/Q6_FACE_PAIR_GREEN_ARCHIVE_RESULTS_2026-12-05.json"
       - "research/Q6_FACE_PAIR_GREEN_ARCHIVE_RESULTS_2026-12-05.md"
+      - "research/Q6_FACE_PAIR_COARSE_LOAD_INVARIANCE.md"
       - "scripts/audit_q6_feec_commuting_prolongation.py"
       - "scripts/audit_q6_feec_mass_isometry.py"
       - "scripts/audit_q6_singular_feec_refinement.py"
@@ -35,6 +36,7 @@ on:
       - "research/RGS_Q6_TRIPLET_AB_INTERFERENCE_2026-12-05.md"
       - "research/Q6_PROJECTED_GREEN_SOURCE_INTERFERENCE_IDENTITY.md"
       - "research/Q6_FACE_PAIR_GREEN_ARCHIVE_RESULTS_2026-12-05.md"
+      - "research/Q6_FACE_PAIR_COARSE_LOAD_INVARIANCE.md"
       - ".github/workflows/rgs-q6-anisotropic-triplets.yml"
   pull_request:
     paths:
@@ -49,6 +51,7 @@ on:
       - "tests/test_q6_face_pair_green_split.py"
       - "reports/Q6_FACE_PAIR_GREEN_ARCHIVE_RESULTS_2026-12-05.json"
       - "research/Q6_FACE_PAIR_GREEN_ARCHIVE_RESULTS_2026-12-05.md"
+      - "research/Q6_FACE_PAIR_COARSE_LOAD_INVARIANCE.md"
       - "scripts/audit_q6_feec_commuting_prolongation.py"
       - "scripts/audit_q6_feec_mass_isometry.py"
       - "scripts/audit_q6_singular_feec_refinement.py"
