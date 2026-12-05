@@ -1,8 +1,11 @@
+name: GSH Q6 geometric substrate
 name: GSH Q6 substrate and time-dependent dynamics
 on:
   pull_request:
     paths:
       - "src/q6_geometric_substrate.py"
+      - "src/rgs_q6_equivariant_cochains.py"
+      - "tests/test_q6_geometric_substrate.py"
       - "src/q6_gsh_dynamics.py"
       - "src/rgs_q6_equivariant_cochains.py"
       - "tests/test_q6_geometric_substrate.py"
@@ -19,5 +22,7 @@ jobs:
           python-version: "3.11"
       - name: Install focused test dependencies
         run: python -m pip install --upgrade pip numpy pytest
+      - name: Run GSH Q6 substrate tests
+        run: python -m pytest -q tests/test_q6_geometric_substrate.py
       - name: Run GSH Q6 substrate and dynamics tests
         run: python -m pytest -q tests/test_q6_geometric_substrate.py tests/test_q6_gsh_dynamics.py
