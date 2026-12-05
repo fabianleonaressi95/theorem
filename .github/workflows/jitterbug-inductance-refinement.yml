@@ -48,6 +48,7 @@ jobs:
             --source-segments 32 64 \
             --receiver-subdivisions 1 2 \
             --core-radius-m 0.0002 \
+            --disable-accurate-self-quadrature \\
             --output jitterbug_full_matrix_refinement_pilot.json
       - name: Upload numerical report
         uses: actions/upload-artifact@v4
