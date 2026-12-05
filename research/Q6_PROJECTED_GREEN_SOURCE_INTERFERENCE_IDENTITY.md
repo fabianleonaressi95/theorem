@@ -41,7 +41,7 @@ The last term is signed. It is negative precisely when the two projected source 
 Since (M\) is SPD, (A^TMA\) is SPD and invertible. Direct multiplication gives
 
 \[
-H_A=M^{-1}(I-P_A)=(I-P_A)^TM^{-1}.
+H_A=(I-P_A)M^{-1}=M^{-1}(I-P_A)^T.
 \]
 
 Therefore (H_A\) is symmetric. For any (z\),
