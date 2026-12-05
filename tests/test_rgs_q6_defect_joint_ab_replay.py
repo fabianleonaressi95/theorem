@@ -70,6 +70,8 @@ def test_cross_channel_transport_is_sign_invariant_and_flags_zero_rank():
         {"n": 1, "cross_block_whitened": np.zeros((3, 3)).tolist()},
         {"n": 2, "cross_block_whitened": C.tolist()},
     ])
-    transition = out["adjacent_level_transport"][0]
-    assert transition["channel_assignment"][0]["to_channel"] == 1
-    assert not transition["all_channels_identifiable_at_gap_tolerance"]
+    assert out["adjacent_level_transport"] == []
+    assert out["excluded_adjacent_transitions"] == [{
+        "from_n": 1, "to_n": 2,
+        "reason": "rank-deficient or singular-value-degenerate endpoint",
+    }]
