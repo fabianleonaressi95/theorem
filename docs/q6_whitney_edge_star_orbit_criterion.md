@@ -72,6 +72,24 @@ This is the dual certificate of non-inclusion: the row-space identity would forc
 
 For midpoint orbits, the separator field is null because the exact row-space inclusion holds. The test suite verifies, for each orbit through n=8, that every non-midpoint separator has length 192, is annihilated by all 62 local rows, and has nonzero pairing with the target fine row.
 
+## A universal sparse separator candidate
+
+Across the exact sweep, the same primitive vector separates every non-midpoint orbit:
+
+[
+z_*=-e_0+e_5-e_{10}+e_{112}inmathbb Z^{192}.
+]
+
+The indices refer to the fixed global ordering of the 192 coarse edge degrees of freedom used by the Q6 mesh builder. For each tested (n=2,ldots,8) and each non-midpoint representative (1le klelfloor n/2floor) with (2k\ne n), the audit verifies exactly
+
+[
+B_{S_3}z_*=0,qquad A_{n,k}z_*=6(n-2k).
+]
+
+Thus the same four-entry vector gives all 12 non-midpoint obstructions in the tested range, with a pairing that is linear in the signed distance from the midpoint. The test suite now asserts the four exact entries and the formula (6(n-2k)), not merely existence of some nullspace vector.
+
+**Epistemic boundary.** The identity above is an exact finite-range observation for (2\le n\le8). Its extension to every integer (n\ge2) is a conjectural uniform-separator lemma until the local row formula is derived symbolically for arbitrary (n,k). In particular, the sweep does not by itself establish continuum convergence.
+
 ## General conjecture
 
 The finite-range result suggests the all-refinement statement
