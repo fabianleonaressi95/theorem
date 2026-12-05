@@ -1,5 +1,7 @@
 import numpy as np
-from scripts.audit_rgs_q6_defect_joint_ab_replay import (\n    analyze_joint_sector_operator, track_cross_block_singular_channels,\n)
+from scripts.audit_rgs_q6_defect_joint_ab_replay import (
+    analyze_joint_sector_operator, track_cross_block_singular_channels,
+)
 
 
 def test_joint_generalized_spectrum_and_mode_contributions():
