@@ -1,17 +1,18 @@
 """Interval rank certificate for the ideal Stachel M_O hinge Jacobian.
 
-The normalized floating-point Jacobian is replaced by a polynomially
-row/column-equivalent matrix. A finite cover of [1/4,3/4] is then certified
-using local 113x113 minors and an interval Neumann criterion:
+The normalized floating-point hinge Jacobian is replaced by a polynomially
+row/column-equivalent matrix. A finite cover of [1/4,3/4] is certified using
+local 113x113 minors and an outward-rounded interval Neumann criterion:
 ||I - B A(t)||_infinity < 1 implies A(t) is nonsingular.
 
-This uses outward-rounded mpmath interval arithmetic. Each interval has its
-own midpoint-selected minor; this is a finite minor atlas, not one globally
-fixed minor. A PASS certifies rank >=113 on the whole closed interval.
-An exact geometric argument in the report gives rank <=113 there.
+For each local minor, the preconditioned polynomial B A(t) is expanded about
+the interval midpoint. Its Taylor coefficient matrix products are enclosed
+with explicit floating-point dot-product error bounds; the polynomial is then
+evaluated with outward-rounded mpmath intervals.
 """
 from __future__ import annotations
 
+from fractions import Fraction
 import itertools
 import json
 import math
@@ -33,6 +34,7 @@ N = 120
 RANK_TARGET = 113
 LOWER, UPPER = sp.Rational(1, 4), sp.Rational(3, 4)
 S2 = 3*T**2 - 3*T + 1
+DEGREE = 4
 
 
 def cross(a, b):
@@ -164,20 +166,6 @@ def eval_interval(poly, x):
     return value
 
 
-def derivative_poly(poly):
-    return tuple((k-1, c*k) for k, c in poly if k > 0)
-
-
-def endpoints(x):
-    return float(x.a), float(x.b)
-
-
-def abs_upper_interval(x):
-    lo, hi = endpoints(x)
-    upper = math.nextafter(max(abs(lo), abs(hi)), math.inf)
-    return mp.iv.mpf([0, repr(upper)])
-
-
 def choose_minor(poly_matrix, midpoint):
     A = np.array([[eval_float(poly_matrix[i][j], midpoint) for j in range(N)] for i in range(N)])
     _, _, col_piv = qr(A, pivoting=True, mode="economic")
@@ -191,47 +179,77 @@ def choose_minor(poly_matrix, midpoint):
     return rows, cols, float(singular[-1]), float(singular[0])
 
 
-def neumann_minor_bound(poly_matrix, rows, cols, lo, hi):
-    """Bound ||I-B A(t)||_inf with B = A(mid)^(-1), using interval arithmetic."""
-    mid = (lo + hi) / 2.0
-    n = len(rows)
-    A_mid_float = np.array([
-        [eval_float(poly_matrix[rows[i]][cols[j]], mid) for j in range(n)]
-        for i in range(n)
+def upper_matmul(X, Y):
+    """Outward upper bound for a nonnegative matrix product."""
+    n = X.shape[1]
+    eps = np.finfo(float).eps
+    gamma = n*eps/(1.0-n*eps)
+    raw = X @ Y
+    upper = np.nextafter(raw/(1.0-gamma), math.inf)
+    return upper, gamma
+
+
+def taylor_coefficients_for_minor(poly_matrix, rows, cols, midpoint):
+    """Exact rational Taylor coefficients, then outward float conversion bounds."""
+    mid_q = Fraction.from_float(midpoint)
+    coeffs = np.zeros((DEGREE+1, RANK_TARGET, RANK_TARGET), dtype=float)
+    errors = np.zeros_like(coeffs)
+    for i in range(RANK_TARGET):
+        for j in range(RANK_TARGET):
+            poly = poly_matrix[rows[i]][cols[j]]
+            for r in range(DEGREE+1):
+                exact = sum(
+                    (Fraction(c)*math.comb(k, r)*(mid_q**(k-r))
+                     for k, c in poly if k >= r),
+                    Fraction(0, 1),
+                )
+                rounded = float(exact)
+                coeffs[r, i, j] = rounded
+                error = abs(exact-Fraction.from_float(rounded))
+                if error:
+                    errors[r, i, j] = math.nextafter(float(error), math.inf)
+    return coeffs, errors
+
+
+def interval_neumann_bound(poly_matrix, rows, cols, lo, hi):
+    """Certify ||I-B A(t)||_inf < 1 on [lo,hi] by Taylor interval enclosure."""
+    midpoint = (lo+hi)/2.0
+    A_mid = np.array([
+        [eval_float(poly_matrix[rows[i]][cols[j]], midpoint) for j in range(RANK_TARGET)]
+        for i in range(RANK_TARGET)
     ])
-    B_float = np.linalg.inv(A_mid_float)
-    B_iv = [[mp.iv.mpf(repr(float(B_float[i, k]))) for k in range(n)] for i in range(n)]
-    point = mp.iv.mpf(repr(mid))
-    A_mid_iv = [[eval_interval(poly_matrix[rows[i]][cols[j]], point) for j in range(n)]
-                for i in range(n)]
+    B = np.linalg.inv(A_mid)
+    Acoef, Aerror = taylor_coefficients_for_minor(poly_matrix, rows, cols, midpoint)
 
-    # Residual row sums at the midpoint, enclosed outward.
-    residual_rows = [mp.iv.mpf([0, 0]) for _ in range(n)]
-    for i in range(n):
-        for j in range(n):
-            product = mp.iv.mpf([0, 0])
-            for k in range(n):
-                product += B_iv[i][k] * A_mid_iv[k][j]
-            residual = (mp.iv.mpf(1) if i == j else mp.iv.mpf(0)) - product
-            residual_rows[i] += abs_upper_interval(residual)
+    Ccoef, Cerror = [], []
+    abs_B = np.abs(B)
+    for r in range(DEGREE+1):
+        C = B @ Acoef[r]
+        sum_upper, gamma = upper_matmul(abs_B, np.abs(Acoef[r]))
+        input_upper, _ = upper_matmul(abs_B, Aerror[r])
+        round_error = np.nextafter(gamma*sum_upper, math.inf)
+        total_error = np.nextafter(round_error+input_upper, math.inf)
+        Ccoef.append(C)
+        Cerror.append(total_error)
 
-    # Mean-value enclosure: |A_kj(t)-A_kj(mid)| <= radius sup_I |A'_kj|.
-    radius = mp.iv.mpf(repr((hi-lo)/2.0))
-    delta_rows = [mp.iv.mpf([0, 0]) for _ in range(n)]
-    interval = mp.iv.mpf([repr(lo), repr(hi)])
-    for k in range(n):
-        for j in range(n):
-            poly = poly_matrix[rows[k]][cols[j]]
-            derivative = eval_interval(derivative_poly(poly), interval)
-            delta_rows[k] += abs_upper_interval(derivative) * radius
-
-    row_bounds = []
-    for i in range(n):
-        bound = residual_rows[i]
-        for k in range(n):
-            bound += abs_upper_interval(B_iv[i][k]) * delta_rows[k]
-        row_bounds.append(math.nextafter(float(bound.b), math.inf))
-    return max(row_bounds), float(np.linalg.norm(B_float, ord=np.inf)), float(np.linalg.svd(A_mid_float, compute_uv=False)[-1])
+    u = mp.iv.mpf([repr(lo-midpoint), repr(hi-midpoint)])
+    max_row_bound = 0.0
+    for i in range(RANK_TARGET):
+        row_bound = mp.iv.mpf([0, 0])
+        for j in range(RANK_TARGET):
+            value = mp.iv.mpf([0, 0])
+            for r in range(DEGREE+1):
+                center = Ccoef[r][i, j]
+                error = Cerror[r][i, j]
+                lower = math.nextafter(center-error, -math.inf)
+                upper = math.nextafter(center+error, math.inf)
+                coefficient = mp.iv.mpf([repr(lower), repr(upper)])
+                value += coefficient*(u**r)
+            residual = (mp.iv.mpf(1) if i == j else mp.iv.mpf(0))-value
+            a, b = float(residual.a), float(residual.b)
+            row_bound += mp.iv.mpf([0, repr(math.nextafter(max(abs(a), abs(b)), math.inf))])
+        max_row_bound = max(max_row_bound, math.nextafter(float(row_bound.b), math.inf))
+    return max_row_bound, float(np.linalg.norm(B, ord=np.inf)), float(np.linalg.svd(A_mid, compute_uv=False)[-1])
 
 
 def certify(poly_matrix, max_depth=7):
@@ -239,9 +257,9 @@ def certify(poly_matrix, max_depth=7):
     accepted, failed = [], []
     while pending:
         lo, hi, depth = pending.pop()
-        mid = (lo+hi)/2.0
-        rows, cols, smin, smax = choose_minor(poly_matrix, mid)
-        bound, inverse_norm, local_smin = neumann_minor_bound(poly_matrix, rows, cols, lo, hi)
+        midpoint = (lo+hi)/2.0
+        rows, cols, smin, smax = choose_minor(poly_matrix, midpoint)
+        bound, inverse_norm, local_smin = interval_neumann_bound(poly_matrix, rows, cols, lo, hi)
         if bound < 1.0:
             accepted.append({
                 "lo": lo, "hi": hi,
@@ -251,8 +269,8 @@ def certify(poly_matrix, max_depth=7):
                 "rows": rows, "columns": cols,
             })
         elif depth < max_depth:
-            pending.append((mid, hi, depth+1))
-            pending.append((lo, mid, depth+1))
+            pending.append((midpoint, hi, depth+1))
+            pending.append((lo, midpoint, depth+1))
         else:
             failed.append({
                 "lo": lo, "hi": hi,
@@ -282,7 +300,7 @@ def main():
         "unresolved_intervals": failed,
         "normal_and_panel_turning_identities": geometry_checks,
         "transverse_reference_count": len(refs),
-        "interval_method": "outward-rounded interval Neumann criterion ||I-B A(t)||_infinity < 1",
+        "interval_method": "outward-rounded Taylor-polynomial enclosure of ||I-B A(t)||_infinity < 1",
         "scope": (
             "The interval cover certifies rank >=113 everywhere on the closed interval. "
             "The exact Stachel branch supplies a non-rigid tangent in addition to the "
