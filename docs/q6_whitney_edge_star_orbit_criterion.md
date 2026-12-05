@@ -1,0 +1,70 @@
+# Q6 Whitney edge-star orbit criterion
+
+## Definitions
+
+Fix one oriented original edge of the unit six-cube Q6 and refine each coordinate interval into n equal pieces. Reflection along the edge identifies the edge-interior parameters k/n and (n-k)/n. It is therefore enough to test
+
+\[
+1\le k\le \lfloor n/2\rfloor.
+\]
+
+Let B be the integer-scaled coarse weighted-divergence matrix, and let A_{n,k} be the integer-scaled fine weighted-divergence row associated with the fine vertex at edge coordinate k/n. Let S_3 be the radius-three coarse graph star used by the audit, with |S_3|=62. Write B_{S_3} for the restriction to those 62 coarse rows.
+
+The local inclusion criterion is the exact rational rank identity
+
+\[
+A_{n,k}\in\operatorname{row}_{\mathbb Q}(B_{S_3})
+\quad\Longleftrightarrow\quad
+\operatorname{rank}_{\mathbb Q}(B_{S_3})
+=
+\operatorname{rank}_{\mathbb Q}
+\begin{pmatrix}B_{S_3}\\ A_{n,k}\end{pmatrix}.
+\]
+
+The implementation uses integer-scaled matrices and exact rational rank, not floating-point tolerances. Q6 hyperoctahedral symmetry transports the representative-edge result to every original edge.
+
+## Finite-range theorem (certified)
+
+For every integer n with 2 ≤ n ≤ 8 and every representative reflection orbit 1 ≤ k ≤ floor(n/2),
+
+\[
+\boxed{
+A_{n,k}\in\operatorname{row}_{\mathbb Q}(B_{S_3})
+\quad\Longleftrightarrow\quad
+2k=n.
+}
+\]
+
+Equivalently, among the tested edge-interior strata, exact local inclusion occurs only at the geometric midpoint, which exists only for even n.
+
+The exact ranks are:
+
+| n | k values tested | rank(B_S3) | rank([B_S3; A_n,k]) |
+|---:|---|---:|---|
+| 2 | 1 | 62 | 62 |
+| 3 | 1 | 62 | 63 |
+| 4 | 1, 2 | 62 | 63, 62 |
+| 5 | 1, 2 | 62 | 63, 63 |
+| 6 | 1, 2, 3 | 62 | 63, 63, 62 |
+| 7 | 1, 2, 3 | 62 | 63, 63, 63 |
+| 8 | 1, 2, 3, 4 | 62 | 63, 63, 63, 62 |
+
+For each n=2,...,8, the face-interior flux rows also vanish exactly in the integer-scaled fine matrix. The number of such rows is respectively 240, 960, 2160, 3840, 6000, 8640, and 11760.
+
+## General conjecture
+
+The finite-range result suggests the all-refinement statement
+
+\[
+\forall n\ge2,\quad
+A_{n,k}\in\operatorname{row}_{\mathbb Q}(B_{S_3})
+\quad\Longleftrightarrow\quad
+2k=n,
+\qquad 1\le k\le\lfloor n/2\rfloor.
+\]
+
+This is **CONJECTURE**, not yet a theorem for arbitrary n. The current exact computation certifies n≤8 only. A proof for all n would require an n-uniform symbolic description of the edge-star row space or a closed formula for a separating rational functional for every non-midpoint k/n.
+
+## Scope
+
+This is a finite-dimensional, local row-space statement for the specified cubical Whitney mass matrices and radius-three support. It does not establish continuum Maxwell convergence, convergence of Hodge spectra, or a refinement theorem for arbitrary meshes.
