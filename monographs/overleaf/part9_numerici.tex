@@ -17,7 +17,7 @@ The master register contains 311 records
 
 \begin{table}[htbp]
 \centering
-\begin{tabular}{lrr}
+\begin{tabular}{p{0.36\linewidth}p{0.34\linewidth}p{0.25\linewidth}}
 \toprule
 Epistemic status & Records & Meaning \\
 \midrule
@@ -47,7 +47,7 @@ monograph promotes no number: the distinction between
 
 \begin{table}[htbp]
 \centering
-\begin{tabular}{llll}
+\begin{tabular}{p{0.28\linewidth}p{0.24\linewidth}p{0.22\linewidth}p{0.21\linewidth}}
 \toprule
 Object & Quantity & Exact value & Note \\
 \midrule
@@ -128,15 +128,15 @@ metric nor a Dirac operator \texttt{[C]}.
 \chapter{Whitney--FEEC numerical audits on Q6}
 \label{ch:num-whitney}
 
-All values come from \texttt{results/json/q6\_whitney\_*.json};
-scripts in \texttt{scripts/audit\_q6\_whitney\_*.py}; tests in
-\texttt{tests/test\_q6\_whitney\_*.py}.
+All values come from \path{results/json/q6_whitney_*.json};
+scripts in \path{scripts/audit_q6_whitney_*.py}; tests in
+\path{tests/test_q6_whitney_*.py}.
 
 \subsection{Commutation and isometry (1\(\to\)2)}
 
 \begin{table}[htbp]
 \centering
-\begin{tabular}{lrrr}
+\begin{tabular}{p{0.28\linewidth}p{0.24\linewidth}p{0.22\linewidth}p{0.21\linewidth}}
 \toprule
 Map & spectral error & Frobenius error & max\,abs \\
 \midrule
@@ -163,7 +163,7 @@ isometries are at machine precision. Dimensions: \(C_c=(64,192,240)\),
 
 \begin{table}[htbp]
 \centering
-\begin{tabular}{lr}
+\begin{tabular}{p{0.55\linewidth}p{0.40\linewidth}}
 \toprule
 Quantity & Value \\
 \midrule
@@ -196,7 +196,7 @@ the defect is not small even on the simplest probes.
 
 \begin{table}[htbp]
 \centering
-\begin{tabular}{llrrrl}
+\begin{tabular}{p{0.16\linewidth}p{0.14\linewidth}p{0.13\linewidth}p{0.13\linewidth}p{0.13\linewidth}p{0.14\linewidth}}
 \toprule
 \((n_c,n_f)\) & \(r\) & intertwining residual & factorization residual
   & co-closed defect max & outcome \\
@@ -219,7 +219,7 @@ for \(n_c=2\). The pair \((2,4)\) has the same ratio \(r=2\) as
 Unweighted coboundary \(d_0f^{T}I_1=T'd_{0,c}^{T}\):
 \begin{table}[htbp]
 \centering
-\begin{tabular}{lrr}
+\begin{tabular}{p{0.36\linewidth}p{0.34\linewidth}p{0.25\linewidth}}
 \toprule
 Pair & factor residual & worst defect on \(\ker d_{0,c}^{T}\) \\
 \midrule
@@ -247,7 +247,7 @@ Coexact projection \(P_1'=(I-d_{0f}L_0^{+}d_{0f}^{T}M_{1f})P_1\):
 
 \begin{table}[htbp]
 \centering
-\begin{tabular}{llrrr}
+\begin{tabular}{p{0.19\linewidth}p{0.18\linewidth}p{0.17\linewidth}p{0.17\linewidth}p{0.17\linewidth}}
 \toprule
 Refinement & \(L^2\) flow residual & source rank & source form &
   target form \\
@@ -271,8 +271,8 @@ rows are exactly zero.
 \chapter{The minimal 2D model: exact results}
 \label{ch:num-2d}
 
-Report: \texttt{results/json/q6\_whitney\_kernel\_exception\_2d.json};
-script: \texttt{audit\_q6\_whitney\_kernel\_exception\_2d.py};
+Report: \path{results/json/q6_whitney_kernel_exception_2d.json};
+script: \path{audit_q6_whitney_kernel_exception_2d.py};
 everything in exact rational arithmetic (\texttt{DomainMatrix} over
 \(\mathbb Q\)).
 
@@ -333,7 +333,7 @@ Conjecture: \(H=0\iff r=2\wedge\) edge-regular \COND{}.
 
 \begin{table}[htbp]
 \centering
-\begin{tabular}{lll}
+\begin{tabular}{p{0.36\linewidth}p{0.34\linewidth}p{0.25\linewidth}}
 \toprule
 Quantity & Value & Status \\
 \midrule
@@ -373,7 +373,7 @@ generator \texttt{[O]}.
 
 \begin{table}[htbp]
 \centering
-\begin{tabular}{lll}
+\begin{tabular}{p{0.36\linewidth}p{0.34\linewidth}p{0.25\linewidth}}
 \toprule
 Quantity & Value & Status \\
 \midrule
@@ -430,50 +430,52 @@ repository at the state of 5 December 2026.
 
 \begin{table}[htbp]
 \centering
-\begin{tabular}{p{0.30\linewidth}p{0.30\linewidth}p{0.30\linewidth}}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.26\linewidth}p{0.37\linewidth}p{0.31\linewidth}}
 \toprule
 Result & Script / test & JSON report / workflow \\
 \midrule
 Whitney commutation, isometry, defect \(R\) (1\(\to\)2)
-  & \texttt{audit\_q6\_whitney\_refinement\_defects.py},
-    \texttt{test\_q6\_whitney\_refinement\_defects.py}
-  & \texttt{results/json/q6\_whitney\_refinement\_defects.json},
-    workflow \texttt{q6-whitney-refinement-defects.yml} \\
+  & \path{scripts/audit_q6_whitney_refinement_defects.py},
+    \path{tests/test_q6_whitney_refinement_defects.py}
+  & \path{results/json/q6_whitney_refinement_defects.json},
+    workflow \path{.github/workflows/q6-whitney-refinement-defects.yml} \\
 Kernel exception, 2D exact model (7 pairs)
-  & \texttt{audit\_q6\_whitney\_kernel\_exception\_2d.py},
-    \texttt{test\_q6\_whitney\_kernel\_exception\_2d.py}
-  & \texttt{results/json/q6\_whitney\_kernel\_exception\_2d.json},
+  & \path{scripts/audit_q6_whitney_kernel_exception_2d.py},
+    \path{tests/test_q6_whitney_kernel_exception_2d.py}
+  & \path{results/json/q6_whitney_kernel_exception_2d.json},
     exact rational arithmetic (proof-grade) \\
 Nested transfer / intertwining (\(n_c\mid n_f\))
-  & \texttt{audit\_q6\_whitney\_nested\_transfer.py},
-    \texttt{test\_q6\_whitney\_nested\_transfer.py}
-  & \texttt{results/json/q6\_whitney\_nested\_intertwining.json} \\
+  & \path{scripts/audit_q6_whitney_nested_transfer.py},
+    \path{tests/test_q6_whitney_nested_transfer.py}
+  & \path{results/json/q6_whitney_nested_intertwining.json} \\
 PRISM 69\,120 audit
-  & \texttt{audit\_prism\_69120.py}
-  & \texttt{reports/} PRISM audit JSONs \\
+  & \path{scripts/audit_prism_69120.py}
+  & \path{reports/} PRISM audit JSONs \\
 RGS-188D reconstruction
-  & \texttt{audit\_188d\_antitwin.py}
-  & \texttt{reports/188d\_antitwin\_audit.json} \\
+  & \path{scripts/audit_188d_antitwin.py}
+  & \path{reports/188d_antitwin_audit.json} \\
 Duffy--Jacobi near-diagonal quadrature
-  & \texttt{near\_diagonal\_quadrature.py},
-    \texttt{jitterbug\_duffy\_near\_pair\_quadrature.py},
-    regression tests in \texttt{tests/}
-  & CI workflows \texttt{jitterbug-self-quadrature-refinement.yml},
+  & \path{scripts/near_diagonal_quadrature.py},
+    \path{scripts/jitterbug_duffy_near_pair_quadrature.py},
+    regression tests in \path{tests/}
+  & CI workflows \path{jitterbug-self-quadrature-refinement.yml},
     mutual-near-pair audits \\
 Case-3 symbolic kernel
-  & \texttt{audit\_vesica\_jitterbug\_case3\_kernel\_interpolation.py},
-    \texttt{test\_vesica\_jitterbug\_case3\_symbolic\_kernel.py}
-  & \texttt{/tmp/full\_run\_summary.json} (local run), report JSON
-    in \texttt{audits/} \\
+  & \path{scripts/audit_vesica_jitterbug_case3_kernel_interpolation.py},
+    \path{tests/test_vesica_jitterbug_case3_symbolic_kernel.py}
+  & \path{/tmp/full_run_summary.json} (local run), report JSON
+    in \path{audits/} \\
 Purcell swimmer reproduction
-  & \texttt{audits/purcell\_swimmer\_wall/} scripts
+  & \path{audits/purcell_swimmer_wall/} scripts
   & result JSON in the audit directory; paper DOI
     10.1007/s11012-026-02136-0 \\
 Flat-torus Mosco proof (bridge repo)
-  & \texttt{src/flat\_torus\_refinement.py},
-    \texttt{src/mosco\_torus.py},
-    \texttt{tests/test\_flat\_torus\_mosco\_p1.py}
-  & \texttt{docs/FLAT\_TORUS\_G6\_P1\_MOSCO\_PROOF.md} (proof
+  & \path{src/flat_torus_refinement.py},
+    \path{src/mosco_torus.py},
+    \path{tests/test_flat_torus_mosco_p1.py}
+  & \path{docs/FLAT_TORUS_G6_P1_MOSCO_PROOF.md} (proof
     certificate, gates G0--G6) \\
 \bottomrule
 \end{tabular}
@@ -498,7 +500,7 @@ beyond its label.
 
 \begin{table}[htbp]
 \centering
-\begin{tabular}{lll}
+\begin{tabular}{p{0.33\linewidth}p{0.31\linewidth}p{0.31\linewidth}}
 \toprule
 Sector & Key quantity & Value/Status \\
 \midrule

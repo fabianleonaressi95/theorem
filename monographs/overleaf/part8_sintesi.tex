@@ -6,7 +6,7 @@
 \label{ch:laws}
 
 The law catalogue
-(\texttt{foundations/ESTABLISHED\_AND\_RGS\_LAW\_CATALOGUE.md})
+(\path{foundations/ESTABLISHED_AND_RGS_LAW_CATALOGUE.md})
 distinguishes the consolidated laws that \emph{constrain} the model
 from the original identities actually derived. We report the ten
 reference laws with their use in the programme.
@@ -141,14 +141,16 @@ deduced from the previous one by terminology alone.
 The unitary backbone of the programme, as fixed by the 27-chapter
 monograph and subsequent syntheses, is the chain
 \begin{equation}\label{eq:spine}
-\text{cellular complex}
+\begin{aligned}
+&\text{cellular complex}
 \longrightarrow\text{cochains and Hodge}
 \longrightarrow\text{connections/holonomies}
-\longrightarrow\text{kinematic defects}
-\longrightarrow\text{elastic energy}
+\longrightarrow\text{kinematic defects}\\
+&\longrightarrow\text{elastic energy}
 \longrightarrow\text{measure/dynamics}
 \longrightarrow\text{response and renormalization}
 \longrightarrow\text{continuum limit}.
+\end{aligned}
 \end{equation}
 Each arrow indicates a mathematical interface to be built or an
 available result within its own perimeter; it does not assert that
@@ -239,6 +241,8 @@ IDENTIFIED / TO DISAMBIGUATE / CONTEXT).
 \subsection{Consolidated primary sources \EST{}}
 
 \begin{thebibliography}{99}
+
+% --- Gauge, lattice QFT, Wilson loops ---------------------------------
 \bibitem{yangmills}
 C.~N. Yang and R.~L. Mills,
 ``Conservation of Isotopic Spin and Isotopic Gauge Invariance,''
@@ -269,16 +273,34 @@ K.~Osterwalder and E.~Seiler,
 \emph{Ann. Phys.} \textbf{110} (1978), 440.
 DOI: \href{https://doi.org/10.1016/0003-4916(78)90039-8}{10.1016/0003-4916(78)90039-8}.
 
+\bibitem{gattringerlang}
+C.~Gattringer and C.~B. Lang,
+\emph{Quantum Chromodynamics on the Lattice}, Springer (2010).
+
+\bibitem{hateganmarandiuc}
+M.~Hategan-Marandiuc,
+``Entanglement entropy in lattices with non-Abelian gauge groups,''
+\emph{Phys. Rev. D} \textbf{109} (2024), 094501.
+DOI: \href{https://doi.org/10.1103/PhysRevD.109.094501}{10.1103/PhysRevD.109.094501}.
+
+\bibitem{rudin}
+W.~Rudin,
+\emph{Fourier Analysis on Groups}, Wiley (1962).
+
+\bibitem{dlmf}
+NIST Digital Library of Mathematical Functions,
+Chapters 10 (Bessel functions), 23 (Weierstrass elliptic and modular
+functions), 25 (Riemann zeta function).
+\url{https://dlmf.nist.gov/}.
+
+% --- Nielsen--Ninomiya and chiral fermions ----------------------------
 \bibitem{nielsenninomiya}
 H.~B. Nielsen and M.~Ninomiya,
 ``A no-go theorem for regularizing chiral fermions,''
 \emph{Phys. Lett. B} \textbf{105} (1981), 219.
 DOI: \href{https://doi.org/10.1016/0370-2693(81)91026-1}{10.1016/0370-2693(81)91026-1}.
 
-\bibitem{gattringerlang}
-C.~Gattringer and C.~B. Lang,
-\emph{Quantum Chromodynamics on the Lattice}, Springer (2010).
-
+% --- Two-dimensional melting, BKT, defects ----------------------------
 \bibitem{nelsonhalperin}
 D.~R.~Nelson and B.~I.~Halperin,
 ``Dislocation-mediated melting in two dimensions,''
@@ -297,6 +319,108 @@ J.~M.~Kosterlitz,
 \emph{Rep. Prog. Phys.} \textbf{79} (2016), 026001.
 DOI: \href{https://doi.org/10.1088/0034-4885/79/2/026001}{10.1088/0034-4885/79/2/026001}.
 
+% --- Spin glasses ------------------------------------------------------
+\bibitem{edwardsanderson}
+S.~F. Edwards and P.~W. Anderson,
+``Theory of spin glasses,''
+\emph{J. Phys. F: Metal Phys.} \textbf{5} (1975), 965--974.
+DOI: \href{https://doi.org/10.1088/0305-4608/5/5/017}{10.1088/0305-4608/5/5/017}.
+
+\bibitem{sherringtonkirkpatrick}
+D. Sherrington and S. Kirkpatrick,
+``Solvable model of a spin-glass,''
+\emph{Phys. Rev. Lett.} \textbf{35} (1975), 1792--1796.
+DOI: \href{https://doi.org/10.1103/PhysRevLett.35.1792}{10.1103/PhysRevLett.35.1792}.
+
+\bibitem{kirkpatricksherrington}
+S. Kirkpatrick and D. Sherrington,
+``Infinite-ranged models of spin-glasses,''
+\emph{Phys. Rev. B} \textbf{17} (1978), 4384--4403.
+DOI: \href{https://doi.org/10.1103/PhysRevB.17.4384}{10.1103/PhysRevB.17.4384}.
+
+\bibitem{thoulessandersonpalmer}
+D.~J. Thouless, P.~W. Anderson and R.~G. Palmer,
+``Solution of ``Solvable model of a spin glass''\,''
+\emph{Phil. Mag.} \textbf{35} (1977), 593--601.
+DOI: \href{https://doi.org/10.1080/14786437708235992}{10.1080/14786437708235992}.
+
+\bibitem{almeidathouless}
+J.~R.~L. de Almeida and D.~J. Thouless,
+``Stability of the Sherrington--Kirkpatrick solution of a spin glass
+model,'' \emph{J. Phys. A} \textbf{11} (1978), 983--990.
+DOI: \href{https://doi.org/10.1088/0305-4470/11/5/028}{10.1088/0305-4470/11/5/028}.
+
+\bibitem{parisi1979}
+G. Parisi,
+``Infinite number of order parameters for spin-glasses,''
+\emph{Phys. Rev. Lett.} \textbf{43} (1979), 1754--1757.
+DOI: \href{https://doi.org/10.1103/PhysRevLett.43.1754}{10.1103/PhysRevLett.43.1754}.
+
+\bibitem{parisi1980}
+G. Parisi,
+``The order parameter for spin glasses: a function on the interval
+\(0\)--1,'' \emph{J. Phys. A} \textbf{13} (1980), 1101--1112.
+DOI: \href{https://doi.org/10.1088/0305-4470/13/3/042}{10.1088/0305-4470/13/3/042}.
+
+\bibitem{mezardetal}
+M. M\'ezard, G. Parisi, N. Sourlas, G. Toulouse and M. Virasoro,
+``Replica symmetry breaking and the nature of the spin glass phase,''
+\emph{J. Phys. France} \textbf{45} (1984), 843--854.
+
+\bibitem{guerra}
+F. Guerra,
+``Broken replica symmetry bounds in the mean field spin glass model,''
+\emph{Comm. Math. Phys.} \textbf{233} (2003), 1--12.
+DOI: \href{https://doi.org/10.1007/s00220-002-0773-5}{10.1007/s00220-002-0773-5}.
+
+\bibitem{talagrand}
+M. Talagrand,
+``The Parisi formula,''
+\emph{Ann. of Math.} \textbf{163} (2006), 221--263.
+DOI: \href{https://doi.org/10.4007/annals.2006.163.221}{10.4007/annals.2006.163.221}.
+
+\bibitem{panchenko}
+D. Panchenko,
+``The Parisi ultrametricity conjecture,''
+\emph{Ann. of Math.} \textbf{177} (2013), 383--393.
+DOI: \href{https://doi.org/10.4007/annals.2013.177.1.8}{10.4007/annals.2013.177.1.8}.
+
+\bibitem{binderyoung}
+K. Binder and A.~P. Young,
+``Spin glasses: Experimental facts, theoretical concepts, and open
+questions,'' \emph{Rev. Mod. Phys.} \textbf{58} (1986), 801--976.
+DOI: \href{https://doi.org/10.1103/RevModPhys.58.801}{10.1103/RevModPhys.58.801}.
+
+\bibitem{mezard2024}
+M. M\'ezard,
+``Spin glass theory and its new challenge: structured disorder,''
+\emph{Indian J. Phys.} (2024).
+DOI: \href{https://doi.org/10.1007/s12648-023-03029-8}{10.1007/s12648-023-03029-8}.
+
+\bibitem{bovierkurkova}
+A. Bovier and I. Kurkova,
+``Rigorous results on some simple spin glass models,''
+\emph{Markov Process. Relat. Fields} \textbf{9} (2003), 209--242.
+DOI: \href{https://doi.org/10.20347/WIAS.PREPRINT.749}{10.20347/WIAS.PREPRINT.749}.
+
+\bibitem{read}
+N. Read,
+``Short-range Ising spin glasses: The metastate interpretation of
+replica symmetry breaking,'' \emph{Phys. Rev. E} \textbf{90} (2014),
+032142.
+DOI: \href{https://doi.org/10.1103/PhysRevE.90.032142}{10.1103/PhysRevE.90.032142}.
+
+\bibitem{sherringtonkirkpatrick2025}
+D. Sherrington and S. Kirkpatrick,
+``50 years of spin glass theory,''
+\emph{Nature Rev. Phys.} \textbf{7} (2025), 528--529.
+DOI: \href{https://doi.org/10.1038/s42254-025-00871-z}{10.1038/s42254-025-00871-z}.
+
+\bibitem{charbonneau}
+P. Charbonneau et al. (eds.),
+\emph{Spin Glass Theory and Far Beyond}, World Scientific (2023).
+
+% --- S-duality, SYM, Wilson--'t Hooft ---------------------------------
 \bibitem{harveymoorestrominger}
 J.~A.~Harvey, G.~Moore, A.~Strominger,
 ``Reducing S duality to T duality,''
@@ -327,6 +451,379 @@ Y.~Hatsuda and T.~Okazaki,
 ``S-duality of boundary lines in \(\mathcal N=4\) SYM theories and
 supersymmetric indices,'' \emph{JHEP} \textbf{08} (2025), 127.
 DOI: \href{https://doi.org/10.1007/JHEP08(2025)127}{10.1007/JHEP08(2025)127}.
+
+% --- FEEC and exterior calculus ----------------------------------------
+\bibitem{arnoldfalkwinther2006}
+D.~N. Arnold, R.~S. Falk and R. Winther,
+``Finite element exterior calculus, homological techniques, and
+applications,'' \emph{Acta Numerica} \textbf{15} (2006), 1--155.
+DOI: \href{https://doi.org/10.1017/S0962492906210018}{10.1017/S0962492906210018}.
+
+\bibitem{arnoldfalkwinther2010}
+D.~N. Arnold, R.~S. Falk and R. Winther,
+``Finite element exterior calculus: From Hodge theory to numerical
+stability,'' \emph{Bull. Amer. Math. Soc.} \textbf{47} (2010),
+281--354.
+DOI: \href{https://doi.org/10.1090/S0273-0979-10-01278-4}{10.1090/S0273-0979-10-01278-4}.
+
+\bibitem{dabeticiptmair}
+R. Dabeti\'c and R. Hiptmair,
+``Convergence of discrete exterior calculus for the Hodge--Dirac
+operator,'' \emph{Calcolo} \textbf{63} (2026), article 21.
+DOI: \href{https://doi.org/10.1007/s10092-026-00694-z}{10.1007/s10092-026-00694-z}.
+
+\bibitem{hirani}
+A.~N. Hirani,
+``Discrete exterior calculus,'' Ph.D. thesis, Caltech (2003).
+
+% --- McKay, icosahedral groups, spherical space forms ------------------
+\bibitem{mckay}
+J. McKay,
+``Graphs, singularities, and finite groups,''
+\emph{Proc. Sympos. Pure Math.} \textbf{37} (1980), 183--186.
+
+\bibitem{slodowy}
+P. Slodowy,
+\emph{Simple Singularities and Simple Algebraic Groups},
+Lecture Notes in Mathematics \textbf{815}, Springer (1980).
+
+\bibitem{ikeda}
+A. Ikeda,
+``On the spectrum of homogeneous spherical space forms,''
+\emph{Kodai Math. J.} \textbf{18} (1995), 57--67.
+
+\bibitem{lehoucquzanweeks}
+S. Lehoucq, J.-P. Uzan and J. Weeks,
+``Eigenmodes of the spherical 3-manifolds,''
+\emph{Classical Quantum Gravity} \textbf{20} (2003), 1433--1456.
+
+\bibitem{aurichlustigsteiner}
+R. Aurich, M. Lustig and F. Steiner,
+``CMB anisotropy of spherical space forms,''
+\emph{Classical Quantum Gravity} \textbf{22} (2005), 2061--2084.
+
+\bibitem{aurichlustig}
+R. Aurich and M. Lustig,
+``Cosmic microwave background anisotropy of spherical space forms
+revisited,'' \emph{Classical Quantum Gravity} \textbf{29} (2012),
+095016.
+
+\bibitem{allcock}
+D. Allcock,
+``The Leech lattice and complex hyperbolic geometry,''
+\emph{Invent. Math.} \textbf{140} (2000), 283--296.
+
+\bibitem{martinmerinopoddarroby}
+M.~Martin, G. Merino, P. Poddar and N. Roby,
+work on spherical space forms and binary polyhedral group
+representations, preprint (2026); recorded in theorem record S013.
+
+% --- Spin geometry, Clifford, Dirac ------------------------------------
+\bibitem{bar1996}
+C. B\"ar,
+``The Dirac operator on space forms of positive curvature,''
+\emph{J. Math. Soc. Japan} \textbf{48} (1996), 69--83.
+DOI: \href{https://doi.org/10.2969/jmsj/04810069}{10.2969/jmsj/04810069}.
+
+\bibitem{bar2005}
+C. B\"ar,
+``The spectrum of the Dirac operator,''
+in \emph{Global Differential Geometry}, Springer (2005), 145--162.
+
+\bibitem{chernickapustin}
+S.~A. Cherkis and A. Kapustin,
+``Hyper-K\"ahler metrics from periodic monopoles,''
+\emph{Phys. Rev. D} \textbf{65} (2002), 084015.
+DOI: \href{https://doi.org/10.1103/PhysRevD.65.084015}{10.1103/PhysRevD.65.084015}.
+
+\bibitem{moroianu}
+A. Moroianu, S. Moroianu and U.~Semmelmann (eds.),
+\emph{A Spinorial Approach to Riemannian and Conformal Geometry},
+EMS Tracts in Mathematics \textbf{21}, EMS (2015).
+
+\bibitem{witt2008}
+F. Witt,
+``Special metrics and triality,''
+\emph{Adv. Math.} \textbf{219} (2008), 1972--2005.
+DOI: \href{https://doi.org/10.1016/j.aim.2008.07.017}{10.1016/j.aim.2008.07.017}.
+
+\bibitem{hermann}
+R. Hermann,
+\emph{Gauge Fields and Cartan--Ehresmann Connections},
+MathSci Press (1975).
+
+\bibitem{dyson1962}
+F.~J. Dyson,
+``The threefold way: Algebraic structure of symmetry groups and
+ensembles in quantum mechanics,''
+\emph{J. Math. Phys.} \textbf{3} (1962), 1199--1215.
+DOI: \href{https://doi.org/10.1063/1.1703863}{10.1063/1.1703863}.
+
+\bibitem{biquardboalch}
+O. Biquard and P. Boalch,
+``Wild non-abelian Hodge theory on curves,''
+\emph{Compositio Math.} \textbf{140} (2004), 179--204.
+DOI: \href{https://doi.org/10.1112/S0010437X03000010}{10.1112/S0010437X03000010}.
+
+\bibitem{biquardguenancia}
+O. Biquard and H. Guenancia,
+``Degenerating K\"ahler--Einstein cones,''
+\emph{Invent. Math.} \textbf{230} (2022), 549--592.
+DOI: \href{https://doi.org/10.1007/s00222-022-01138-5}{10.1007/s00222-022-01138-5}.
+
+\bibitem{viaclovskytian}
+G. Tian and J. Viaclovsky,
+``Volume growth, curvature decay, and critical metrics,''
+\emph{Comment. Math. Helv.} \textbf{83} (2008), 963--999.
+DOI: \href{https://doi.org/10.4171/cmh/147}{10.4171/cmh/147}.
+
+\bibitem{mortezaviaclovsky}
+M. Morteza and J. Viaclovsky,
+``The Calabi metric and desingularization of Einstein orbifolds,''
+\emph{J. Eur. Math. Soc.} \textbf{22} (2020), 2165--2213.
+DOI: \href{https://doi.org/10.4171/JEMS/943}{10.4171/JEMS/943}.
+
+\bibitem{chenviaclovsky}
+X. Chen and J. Viaclovsky,
+``Gravitational instantons with quadratic volume growth,''
+\emph{J. Lond. Math. Soc.} \textbf{109} (2024), e12900.
+DOI: \href{https://doi.org/10.1112/jlms.12900}{10.1112/jlms.12900}.
+
+% --- Weyl, fine structure constant, symmetric domains -----------------
+\bibitem{wyler1969}
+A. Wyler,
+``L'espace sym\'etrique du groupe des \'equations de Maxwell,''
+\emph{C. R. Acad. Sci. Paris} \textbf{269} (1969), 743--745.
+
+\bibitem{wyler1971}
+A. Wyler,
+``Les groupes des potentiels de Coulomb et de Yukawa,''
+\emph{C. R. Acad. Sci. Paris, S\'er. A} \textbf{271} (1971), 186--188.
+
+\bibitem{robertson1971}
+B. Robertson,
+``Wyler's expression for the fine-structure constant \(\alpha\),''
+\emph{Phys. Rev. Lett.} \textbf{27} (1971), 1545--1547.
+DOI: \href{https://doi.org/10.1103/PhysRevLett.27.1545}{10.1103/PhysRevLett.27.1545}.
+
+\bibitem{gilmore1972}
+R. Gilmore,
+``Scaling of Wyler's expression for \(\alpha\),''
+\emph{Phys. Rev. Lett.} \textbf{28} (1972), 462--464.
+DOI: \href{https://doi.org/10.1103/PhysRevLett.28.462}{10.1103/PhysRevLett.28.462}.
+
+\bibitem{adler1972}
+S.~L. Adler,
+\emph{Theories of the Fine Structure Constant \(\alpha\)},
+FERMILAB-PUB-72/059-T (1972).
+
+\bibitem{hua}
+L.~K. Hua,
+\emph{Harmonic Analysis of Functions of Several Complex Variables in
+the Classical Domains}, Translations of Mathematical Monographs
+\textbf{6}, AMS (1963).
+
+\bibitem{helgason}
+S. Helgason,
+\emph{Differential Geometry, Lie Groups, and Symmetric Spaces},
+Academic Press (1978).
+
+\bibitem{farautkoranyi}
+J. Faraut and A. Kor\'anyi,
+\emph{Analysis on Symmetric Cones}, Oxford University Press (1994).
+
+\bibitem{dongliture}
+R.~X. Dong, S.-Y. Li and J.~N. Treuer,
+``Sharp pointwise and uniform estimates for \(\bar\partial\),''
+\emph{Anal. PDE} \textbf{16} (2023), 407--431.
+
+% --- Gravity, teleparallel, wormholes -----------------------------------
+\bibitem{golovnev}
+A. Golovnev,
+``The geometrical meaning of the Weitzenb\"ock connection,''
+arXiv: \href{https://arxiv.org/abs/2302.13599}{2302.13599} (2023).
+
+\bibitem{maluf}
+J.~W. Maluf,
+``The teleparallel equivalent of general relativity,''
+\emph{Ann. Phys.} \textbf{219} (1992), 341--355.
+DOI: \href{https://doi.org/10.1016/0003-4916(92)90155-7}{10.1016/0003-4916(92)90155-7}.
+
+\bibitem{harveymoorestromingerwormhole}
+J.~A. Harvey, G.~W. Moore and A. Strominger,
+``NUT charges, electromagnetic duality, and gravitational instantons,''
+arXiv: \href{https://arxiv.org/abs/hep-th/9205066}{hep-th/9205066} (1992).
+
+% --- Holography and emergent spacetime ----------------------------------
+\bibitem{vanraamsdonk}
+M. Van Raamsdonk,
+``Building up spacetime with quantum entanglement,''
+arXiv: \href{https://arxiv.org/abs/1005.3035}{1005.3035} (2010);
+\emph{Int. J. Mod. Phys. D}.
+DOI: \href{https://doi.org/10.1142/S0218271810018529}{10.1142/S0218271810018529}.
+
+\bibitem{ryutakayanagi2006}
+S. Ryu and T. Takayanagi,
+``Holographic derivation of entanglement entropy from AdS/CFT,''
+\emph{Phys. Rev. Lett.} \textbf{96} (2006), 181602.
+DOI: \href{https://doi.org/10.1103/PhysRevLett.96.181602}{10.1103/PhysRevLett.96.181602}.
+
+\bibitem{ryutakayanagi2006b}
+S. Ryu and T. Takayanagi,
+``Aspects of holographic entanglement entropy,''
+arXiv: \href{https://arxiv.org/abs/hep-th/0605073}{hep-th/0605073} (2006).
+
+\bibitem{swingle}
+B. Swingle,
+``Entanglement renormalization and holography,''
+\emph{Phys. Rev. D} \textbf{86} (2012), 065007.
+DOI: \href{https://doi.org/10.1103/PhysRevD.86.065007}{10.1103/PhysRevD.86.065007}.
+
+\bibitem{faulknerlewko}
+T. Faulkner, A. Lewkowycz and J. Maldacena,
+``Quantum corrections to holographic entanglement entropy,''
+arXiv: \href{https://arxiv.org/abs/1307.2892}{1307.2892} (2013).
+
+\bibitem{maldacenasusskind}
+J. Maldacena and L. Susskind,
+``Cool horizons for entangled black holes,''
+\emph{Fortschr. Phys.} \textbf{61} (2013), 781--811.
+DOI: \href{https://doi.org/10.1002/prop.201300020}{10.1002/prop.201300020}.
+
+% --- Information theory ---------------------------------------------------
+\bibitem{tononi}
+G. Tononi, ``Integrated information theory,''
+\emph{BMC Neurosci.} \textbf{5} (2004), 42;
+see also IIT 3.0/4.0 formulations (program under development).
+
+% --- Morphodynamics: hybrid quantum-classical, quantum graphs, DEC -----
+\bibitem{gaybalmaztronci2022}
+F. Gay-Balmaz and C. Tronci,
+``Evolution of hybrid quantum--classical wavefunctions,''
+\emph{Physica D} \textbf{440} (2022), 133450.
+DOI: \href{https://doi.org/10.1016/j.physd.2022.133450}{10.1016/j.physd.2022.133450}.
+
+\bibitem{gaybalmaztronci2019}
+F. Gay-Balmaz and C. Tronci,
+``Koopman wavefunctions and classical states in hybrid
+quantum--classical dynamics,'' \emph{J. Geom. Mech.} \textbf{14} (2022),
+559--596.
+DOI: \href{https://doi.org/10.3934/jgm.2022019}{10.3934/jgm.2022019}.
+
+\bibitem{smilanskysofer}
+U. Smilansky and G. Sofer,
+``Time evolution and the Schr\"odinger equation on time dependent
+quantum graphs,'' \emph{J. Phys. A} \textbf{57} (2024), 065204.
+DOI: \href{https://doi.org/10.1088/1751-8121/ad1fb6}{10.1088/1751-8121/ad1fb6}.
+
+\bibitem{vandisselzahariade}
+F. van Dissel and G. Zahariade,
+``Semiclassical backreaction: A qualitative assessment,''
+\emph{Phys. Rev. D} \textbf{111} (2025), 065008.
+DOI: \href{https://doi.org/10.1103/PhysRevD.111.065008}{10.1103/PhysRevD.111.065008}.
+
+% --- Discrete geometry, hypercubes, combinatorics -----------------------
+\bibitem{dipietroripa}
+G. Di Pietro and M. Rip\`a,
+``On the existence of Hamiltonian cycles in hypercubes,''
+arXiv: \href{https://arxiv.org/abs/2409.03073}{2409.03073};
+\emph{Notes Number Theory Discrete Math.} \textbf{32} (2026), 198--206.
+DOI: \href{https://doi.org/10.7546/nntdm.2026.32.1.198-206}{10.7546/nntdm.2026.32.1.198-206}.
+
+\bibitem{ripa2022}
+M. Rip\`a,
+``Minimum-link covering trails for any hypercubic lattice,''
+arXiv: \href{https://arxiv.org/abs/2208.01699}{2208.01699} (2022).
+
+\bibitem{ripa2020}
+M. Rip\`a and L. Onnis,
+``Number of stable digits of any integer tetration,''
+\emph{Notes Number Theory Discrete Math.} \textbf{28} (2022), 441--457.
+DOI: \href{https://doi.org/10.7546/nntdm.2022.28.3.441-457}{10.7546/nntdm.2022.28.3.441-457}.
+
+\bibitem{ripatetration2020}
+M. Rip\`a,
+``On the constant congruence speed of tetration,''
+\emph{Notes Number Theory Discrete Math.} \textbf{26} (2020), 245--260.
+DOI: \href{https://doi.org/10.7546/nntdm.2020.26.3.245-260}{10.7546/nntdm.2020.26.3.245-260}.
+
+\bibitem{ripagraham}
+M. Rip\`a,
+``Graham's number stable digits: An exact solution,''
+\emph{Notes Number Theory Discrete Math.} \textbf{31} (2025), 607--616.
+arXiv: \href{https://arxiv.org/abs/2411.00015}{2411.00015}.
+
+% --- Quantum light and foundations --------------------------------------
+\bibitem{mazzeo}
+M. Mazzeo,
+``Il lato oscuro della luce,''
+\emph{Ithaca: Viaggio nella Scienza} VII (2016), 54 pp.
+
+\bibitem{giacosa}
+F. Giacosa,
+``From breakfast, lunch, and dinner to the Bell-inequality
+tetrahedron,'' arXiv: \href{https://arxiv.org/abs/2609.14436}{2609.14436} (2026).
+
+\bibitem{demellokoch}
+R. de Mello Koch et al.,
+work on the topological/OAM structure of light,
+\emph{Nature Commun.} \textbf{16} (2025), 11095.
+DOI: \href{https://doi.org/10://doi.org/10.1038/s41467-025-66066-3}{10.1038/s41467-025-66066-3}.
+
+\bibitem{mckoy}
+C. McKoy,
+``The 48-dimensional topological structure of entangled light as
+\(SO(6)\) representation content,'' Zenodo (2026).
+DOI: \href{https://doi.org/10.5281/zenodo.19526947}{10.5281/zenodo.19526947}.
+
+% --- Critical and non-standard sources ----------------------------------
+\bibitem{againstthetide}
+M. L\'opez-Corredoira and C. Castro Perelman (eds.),
+\emph{Against the Tide: A Critical Review by Scientists of How Physics
+and Astronomy Get Done}, 2008.
+
+\bibitem{deaquino}
+F. De Aquino,
+\emph{Gravitational Energy Control}, February 2026 (author's
+collection; non-standard source).
+
+\bibitem{barhamvablokland}
+G. Barham and C. van Blokland,
+``Quantum geometry conserves baryon symmetry --- the
+matter--antimatter universe,'' \emph{Curr. Res. Stat. Math.}
+\textbf{3} (2024), 1--25.
+
+\bibitem{nielsenhopf}
+J.~L. Nielsen,
+``The topological unified field theory on the complex Hopf
+fibration,'' manuscript (13 Aug 2025), 231 pp. (unpublished
+manuscript; non-standard source).
+
+\bibitem{lingeswaran}
+R. Lingeswaran,
+``The vibrational fabric of the universe: A definitive Lagrangian for
+unifying quantum field dynamics and gravitational interactions,''
+Preprints.org, 14 Mar 2025.
+DOI: \href{https://doi.org/10.20944/preprints202503.1040.v1}{10.20944/preprints202503.1040.v1}.
+
+\bibitem{castro2006}
+C. Castro,
+``On the coupling constants, geometric probability and complex
+domains,'' \emph{Prog. Phys.} \textbf{2} (2006), 46--53.
+
+\bibitem{smilga2013}
+W. Smilga,
+``Reverse engineering approach to quantum electrodynamics,''
+\emph{J. Mod. Phys.} \textbf{4} (2013), 561--571.
+DOI: \href{https://doi.org/10.4236/jmp.2013.45079}{10.4236/jmp.2013.45079}.
+
+\bibitem{smilga2019}
+W. Smilga,
+``Structural properties of irreducible two-particle representations
+of the Poincar\'e group,'' \emph{Found. Phys.} \textbf{49} (2019),
+728--740.
+DOI: \href{https://doi.org/10.1007/s10701-019-00277-9}{10.1007/s10701-019-00277-9}.
+
 \end{thebibliography}
 
 \subsection{Internal bibliographic sectors}
@@ -358,15 +855,15 @@ DOI: \href{https://doi.org/10.1007/JHEP08(2025)127}{10.1007/JHEP08(2025)127}.
   (\texttt{holography-emergent-spacetime/}): Ryu--Takayanagi (2006),
   Faulkner--Lewkowycz--Maldacena (2013) to be extracted.
 \item \textbf{Discrete geometry, hypercubes and combinatorics}
-  (\texttt{discrete-geometry-combinatorics/}): Brouwer--Haemers (2012),
+  (\path{discrete-geometry-combinatorics/}): Brouwer--Haemers (2012),
   Biggs (1993), Di Pietro--Rip\`a (2024/2026).
 \item \textbf{Information and IIT}
-  (\texttt{information-theory/}).
+  (\path{information-theory/}).
 \item \textbf{Special functions, Beta--zeta--Bernoulli--Veneziano}
-  (\texttt{special-functions-beta-zeta-bernoulli-veneziano/}): DLMF,
+  (\path{special-functions-beta-zeta-bernoulli-veneziano/}): DLMF,
   arXiv 2203.12769, Minka, MIT 18.785.
 \item \textbf{Critical and non-standard sources}
-  (\texttt{critical-and-nonstandard/}): Kathara/Kristall, Rhythm
+  (\path{critical-and-nonstandard/}): Kathara/Kristall, Rhythm
   Law, historical sources of the model; preserved for provenance,
   never assumed as established physics.
 \end{itemize}
