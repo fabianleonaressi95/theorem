@@ -6,21 +6,14 @@
 %      * theroem                   (archive repository, snapshot 29 Nov 2026)
 %      * theorem-audit             (audit clone of fix/c60-sw-homology-evidence)
 %      * rgs-qlg-quaternion-bridge (implementation repository, 51-step suite)
-%  MONOGRAFIA UNIFICATA DEL PROGRAMMA RGS--PSU--PRISM--Q6--QLG
-%  THEOREM -- raccolta delle leggi, dei teoremi, della bibliografia
-%  e dei problemi aperti dei due repository:
-%      * theorem      (repository attivo, stato al 5 dicembre 2026)
-%      * theroem      (repository archivio, snapshot del 29 novembre 2026)
-%      * theorem-audit(clone di audit del branch fix/c60-sw-homology-evidence)
 %
 %  Compilazione: pdfLaTeX o LuaLaTeX, due passaggi per l'indice.
 % =====================================================================
-\documentclass[11pt,a4paper]{book}
+\documentclass[11pt,a4paper,openany]{book}
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
-\usepackage[italian]{babel}
 \usepackage{lmodern}
 \usepackage{microtype}
 
@@ -55,14 +48,6 @@
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
-\newtheorem{theorem}{Teorema}[chapter]
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposizione}
-\newtheorem{corollary}[theorem]{Corollario}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definizione}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Osservazione}
 
 % --- caratteri unicode presenti nel registro generato -------------------
 \DeclareUnicodeCharacter{2208}{$\in$}
@@ -94,8 +79,6 @@
 {\Huge\bfseries Programma RGS--PSU--PRISM--Q6--QLG}\\[0.8cm]
 {\Large\itshape Unified monograph: laws, theorems, bibliography\\
 and open problems}\\[1.2cm]
-{\Large\itshape Monografia integrata: leggi, teoremi, bibliografia\\
-e problemi aperti}\\[1.2cm]
 {\large\textbf{Fabian Leo Naressi}\\
 \small Physicist researcher; founding member, Department of Physics,\\
 Resonance Institute for Open Research\\
@@ -106,10 +89,6 @@ Resonance Institute for Open Research\\
 \texttt{rgs-qlg-quaternion-bridge} (implementation)}\\[2cm]
 {\large Document status: canonical working synthesis --- edition 1.0}\\[0.5cm]
 {\normalsize Compiled for Overleaf; sources: \texttt{docs/THEOREM\_MASTER\_REGISTER},\\
-{\large Raccolta unificata del materiale dei due repository\\
-\texttt{theorem} (attivo, 5 dicembre 2026) e \texttt{theroem} (archivio, 29 novembre 2026)}\\[2cm]
-{\large Stato del documento: sintesi canonica di lavoro --- edizione 1.0}\\[0.5cm]
-{\normalsize Compilata per Overleaf; fonti: \texttt{docs/THEOREM\_MASTER\_REGISTER},\\
 \texttt{monographs/}, \texttt{manuscripts/}, \texttt{research/}, \texttt{open-problems/}, \texttt{bibliography/}}
 \vfill
 \end{titlepage}
@@ -145,38 +124,13 @@ hypotheses; \MOD{} model or phenomenology; \IPOT{} underived
 hypothesis; \APER{} open problem. A passing test does not turn
 \NUM{} into \PROV{}; a geometric identity does not prove a physical
 law.
-Questa monografia raccoglie in un'unica opera l'intero materiale matematico
-e fisico-matematico prodotto dal programma di ricerca
-RGS--PSU--PRISM--Q6--QLG, distribuito su due repository git
-(\texttt{theorem}, attivo, e \texttt{theroem}, archivio; il clone
-\texttt{theorem-audit} è una copia di lavoro dello stesso repository).
-Il testo organizza circa 311 schede-teorema, 265 note di ricerca,
-240 documenti tecnici, 26 manoscritti, 15 registri di problemi aperti
-e undici settori bibliografici in un'unica struttura logica.
-
-La tesi organizzativa \`e esplicita: il programma \emph{non} \`e una
-enunciata teoria fisica unificata e dimostrata, ma un programma di
-ricerca coordinato che contiene risultati matematici finiti, costruzioni
-geometriche, modelli di campo, benchmark numerici e ipotesi
-interpretative. L'unit\`a attuale \`e architetturale e metodologica:
-combinatoria cellulare, operatori, simmetrie, forme quadratiche,
-raffinamento e possibili limiti continui. L'unit\`a fisica complessiva
-\`e un obiettivo, non un risultato acquisito.
-
-Ogni affermazione mantiene la sua etichetta epistemica:
-\EST{} legge o teorema standard; \PROV{} dimostrazione completa nel
-perimetro dichiarato; \NUM{} verifica numerica su una specifica istanza;
-\COND{} risultato condizionale a ipotesi esplicite; \MOD{} modello o
-fenomenologia; \IPOT{} ipotesi non derivata; \APER{} problema aperto.
-Un test che passa non trasforma \NUM{} in \PROV{}; un'identit\`a
-geometrica non dimostra una legge fisica.
 
 \tableofcontents
-\listoffigures
 \listoftables
 
 %=====================================================================
 \mainmatter
+\input{prologo}
 \input{part1_programma}
 \input{part2_geometria}
 \input{part3_discreto}
@@ -197,7 +151,7 @@ The material is distributed over four local checkouts:
 
 \begin{itemize}
 \item \texttt{theorem/} --- active repository
-  (\texttt{github.com/fabianleonaressi95/theorem}), 310 records in
+  (\texttt{github.com/fabianleonaressi95/theorem}), 311 records in
   \texttt{theorems/}, 297 notes in \texttt{research/}, 240 documents
   in \texttt{docs/}; includes the most recent work (December 2026):
   Whitney kernel exception, skeleton prolongation and coexact
@@ -227,39 +181,5 @@ Accordingly, the monograph cites the active repository as the
 canonical source and treats \texttt{theroem} as a historical archive;
 where a result exists only as an unmerged audit (for example the
 Stone--Wales normalization), it is marked explicitly.
-\input{appendice_register}
-
-\backmatter
-\chapter*{Nota sui repository}
-\addcontentsline{toc}{chapter}{Nota sui repository}
-
-Il materiale \`e ripartito su tre checkout locali:
-
-\begin{itemize}
-\item \texttt{theorem/} --- repository attivo
-  (\texttt{github.com/fabianleonaressi95/theorem}), 310 schede in
-  \texttt{theorems/}, 297 note in \texttt{research/}, 240 documenti in
-  \texttt{docs/}; include il lavoro pi\`u recente (dicembre 2026):
-  eccezione kernel Whitney, prolungamento scheletro e proiezione
-  coesatta, audit Duffy--Jacobi, kernel simbolico case-3.
-\item \texttt{theroem/} --- repository separato
-  (\texttt{github.com/fabianleonaressi95/theroem}), snapshot del
-  29 novembre 2026 sul branch \texttt{main}; contiene un sottoinsieme
-  del programma (298 schede, 84 note di ricerca). Nessun file di
-  contenuto \`e unico rispetto a \texttt{theorem}: ogni documento del
-  secondo repository esiste nel primo in versione uguale o pi\`u
-  recente. Il suo ruolo \`e quello di archivio di provenienza.
-\item \texttt{theorem-audit/} --- clone di lavoro dello stesso
-  repository \texttt{theorem} sul branch
-  \texttt{fix/c60-sw-homology-evidence} (27 novembre 2026), con 7
-  commit dedicati alla catena indotta Stone--Wales su C60
-  (normalizzazione sulla classe fondamentale di \(H_2\)); quel lavoro
-  non \`e ancora rientrato in \texttt{main}.
-\end{itemize}
-
-Di conseguenza la monografia cita il repository attivo come fonte
-canonica e tratta \texttt{theroem} come archivio storico; dove un
-risultato esiste solo come audit non mergiato (ad esempio la
-normalizzazione Stone--Wales), viene marcato esplicitamente.
 
 \end{document}
