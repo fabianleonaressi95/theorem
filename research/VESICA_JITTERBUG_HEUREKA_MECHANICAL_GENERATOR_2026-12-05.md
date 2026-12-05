@@ -53,7 +53,20 @@ python scripts/audit_vesica_jitterbug_mechanical_generator.py
 python -m unittest tests.test_vesica_jitterbug_mechanical_generator -v
 \`\`\`
 
-## 4. Decision and epistemic limits
+## 4. Numerical results
+
+The dedicated CI run (47542258948) completed successfully. Across the five sampled configurations, the maximum residuals were:
+
+| Check | Maximum residual |
+|---|---:|
+| Hinge-derived generator identity | \(1.25\times10^{-10}\) |
+| Panel-frame orthogonality | \(1.16\times10^{-15}\) |
+| Panel-frame normal mapping | \(3.34\times10^{-16}\) |
+| Hinge-rate change under \(2\times10^{-6}\to10^{-6}\) refinement | \(2.13\times10^{-10}\) |
+
+All 12 DAP sectors were represented by 24 signed hinge rates. The CI regression suite passed all three tests.
+
+## 5. Decision and epistemic limits
 
 A successful run establishes the instantaneous mechanical generator on the ideal \(M_O\) branch, subject to numerical differentiation. It does **not** yet integrate \(A_{ab}(t)\) into a unique finite transporter: doing so requires a precise choice of frame trivialization and an ordered evolution equation. It also does not establish a connection over the full configuration space, a \(Q_6\) connection, nonzero holonomy/curvature, dynamics, physical time, or experimental realization.
 
