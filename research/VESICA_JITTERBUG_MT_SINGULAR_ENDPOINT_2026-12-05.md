@@ -45,6 +45,15 @@ The three-dimensional kernel is a linearized infinitesimal-mobility statement. I
 
 The HEUREKA workflow now watches the endpoint audit script, its regression test, and this note on both push and pull-request events.
 
+## Alternative endpoint identifications
+
+A second audit now assembles two different body-identification hypotheses rather than assuming that coincident labels remain distinct:
+
+1. **Panel-pair welding:** identify each coincident pair of complementary panels as one rigid body, retaining twelve distinct DAP bodies.
+2. **Panel- and DAP-pair welding:** additionally identify the two coincident DAP bodies at each tetrahedron edge, retaining all hinge incidences, including duplicate coincident revolute constraints.
+
+The two variants have different configuration dimensions and constraint Jacobians. Their numerical ranks are reported by \`audit_vesica_jitterbug_mt_endpoint_identifications.py\`; they are conditional model comparisons, not a choice of physical endpoint.
+
 ## Scope limits
 
 This is not CAD metrology, a physical prototype validation, a welded-endpoint rank, a finite-configuration continuation proof, or a curvature calculation. It is a numerical rank result for the explicitly declared labelled one-sided endpoint model.
