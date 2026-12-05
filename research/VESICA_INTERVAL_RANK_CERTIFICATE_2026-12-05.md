@@ -26,7 +26,7 @@ e_f(t)\times e_f'(t)=(s_y s_z,s_x s_z,s_x s_y)\ne0.
 
 A single midpoint-selected minor could not be interval-certified with direct interval LU because dependency growth caused pivot intervals to contain zero. That failure belongs to the enclosure method, not to the underlying determinant.
 
-The revised certificate uses a finite atlas of local \(113\times113\) minors. For each subinterval \(I\), rank-revealing QR at its midpoint selects a minor \(A_I(t)\). Set \(B=A_I(m)^{-1}\), with \(m\) the midpoint. The polynomial \(B A_I(t)\) is expanded about \(m\). Its coefficient matrices are computed with explicit floating-point dot-product error bounds; the resulting Taylor polynomial is evaluated with outward-rounded interval arithmetic. If
+The revised certificate uses a finite atlas of local \(113\times113\) minors. For each subinterval \(I\), rank-revealing QR at its midpoint selects a minor \(A_I(t)\). Set \(B=A_I(m)^{-1}\), with \(m\) the midpoint. The polynomial \(B A_I(t)\) is expanded about \(m\). Its coefficient matrices are computed with explicit floating-point dot-product error bounds. Binary-float endpoints and coefficient enclosures are converted through their exact rational representations before outward-rounded interval evaluation; the row-sum decision is accumulated and compared to one as an exact rational bound. If
 \[
 \sup_{t\in I}\|I-BA_I(t)\|_\infty<1,
 \]
