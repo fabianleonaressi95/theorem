@@ -25,6 +25,7 @@ on:
       - "tests/test_jitterbug_self_quadrature_refinement.py"
       - "tests/test_jitterbug_receiver_refinement.py"
       - "tests/test_jitterbug_near_diagonal_quadrature.py"
+      - "tests/test_jitterbug_ridge_coordinate_quadrature.py"
       - "tests/test_jitterbug_nine_loop_mutual_inductance.py"
       - ".github/workflows/jitterbug-self-quadrature-refinement.yml"
 
