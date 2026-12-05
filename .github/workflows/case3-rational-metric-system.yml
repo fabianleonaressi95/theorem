@@ -24,6 +24,8 @@ jobs:
         run: python scripts/derive_vesica_jitterbug_case3_rational_metric_system.py --output /tmp/case3-rational-metric-system.json
       - name: Exact algebraic kernel screen at rational sample
         run: python scripts/audit_vesica_jitterbug_case3_exact_kernel_sample.py --s-c 1/2 --s-d 1/3 --output /tmp/case3-exact-kernel-sample.json
+      - name: Derive exact symbolic kernel block-norm equations
+        run: python scripts/audit_vesica_jitterbug_case3_symbolic_kernel.py --chirality=-+-+-+-+ --output /tmp/case3-symbolic-kernel.json
       - name: Run Case-3 rational and line-chart regression tests
         run: >-
           python -m pytest -q
@@ -33,3 +35,4 @@ jobs:
           tests/test_vesica_jitterbug_case3_phase_cycle_reduction.py
           tests/test_vesica_jitterbug_case3_kernel_block_norms.py
           tests/test_vesica_jitterbug_case3_exact_kernel_sample.py
+          tests/test_vesica_jitterbug_case3_symbolic_kernel.py
