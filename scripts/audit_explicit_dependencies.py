@@ -71,8 +71,9 @@ def declared_blocks(text: str) -> list[str]:
     return blocks
 
 
-def _expand_tokens(block: str) -> list[str]:
-    ranges: list[str] = []
+def _range_tokens(block: str) -> set[str]:
+    """Return all display IDs explicitly covered by numeric ranges."""
+    expanded: set[str] = set()
 
     def replace_range(match: re.Match[str]) -> str:
         left, right = match.group(1), match.group(2)
@@ -80,12 +81,22 @@ def _expand_tokens(block: str) -> list[str]:
         right_prefix, right_num = re.match(r"([A-Z-]+)(\d{3})", right).groups()
         a, b = int(left_num), int(right_num)
         if left_prefix == right_prefix and a <= b and b - a <= 50:
-            ranges.extend(f"{left_prefix}{n:03d}" for n in range(a, b + 1))
+            expanded.update(f"{left_prefix}{n:03d}" for n in range(a, b + 1))
         else:
-            ranges.extend((left, right))
+            expanded.update((left, right))
         return " "
 
-    without_ranges = RANGE_RE.sub(replace_range, block)
+    RANGE_RE.sub(replace_range, block)
+    return expanded
+
+
+def _expand_tokens(block: str) -> list[str]:
+    ranges = list(_range_tokens(block))
+
+    def remove_range(match: re.Match[str]) -> str:
+        return " "
+
+    without_ranges = RANGE_RE.sub(remove_range, block)
     tokens = TOKEN_RE.findall(without_ranges)
     for token in tokens:
         if token not in ranges:
@@ -159,11 +170,24 @@ def audit_repository() -> dict[str, object]:
                     "token": target, "status": "resolved",
                     "target_path": target,
                 })
+            range_tokens = _range_tokens(remainder)
             for token in _expand_tokens(remainder):
-                records.append({
-                    "source_path": rel, "declaration": block,
-                    **_resolve_token(token, ids, record_keys),
-                })
+                # An explicit inclusive numeric range includes every live
+                # card carrying that ID, including duplicate-ID siblings.
+                # A standalone bare ID remains ambiguous when it has >1 path.
+                candidates = sorted(ids.get(token, []))
+                if token in range_tokens and len(candidates) > 1:
+                    for target in candidates:
+                        records.append({
+                            "source_path": rel, "declaration": block,
+                            "token": token, "status": "resolved",
+                            "target_path": target, "range_expansion": True,
+                        })
+                else:
+                    records.append({
+                        "source_path": rel, "declaration": block,
+                        **_resolve_token(token, ids, record_keys),
+                    })
 
     # Deduplicate identical source-to-target declarations, preserving source
     # context for each declaration.
