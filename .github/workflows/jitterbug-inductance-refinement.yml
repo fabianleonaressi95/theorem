@@ -29,3 +29,29 @@ jobs:
         run: python -m pip install numpy scipy pytest
       - name: Test full-matrix refinement metrics and orchestration
         run: python -m pytest -q tests/test_jitterbug_full_matrix_refinement_audit.py
+
+  matrix-refinement-pilot:
+    if: github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numerical dependencies
+        run: python -m pip install numpy scipy
+      - name: Run 2x2 whole-matrix refinement pilot
+        run: |
+          python audits/jitterbug_full_matrix_refinement_audit.py \
+            --ds 0.48 \
+            --source-segments 32 64 \
+            --receiver-subdivisions 1 2 \
+            --core-radius-m 0.0002 \
+            --output jitterbug_full_matrix_refinement_pilot.json
+      - name: Upload numerical report
+        uses: actions/upload-artifact@v4
+        with:
+          name: jitterbug-full-matrix-refinement-pilot
+          path: jitterbug_full_matrix_refinement_pilot.json
+          if-no-files-found: error
