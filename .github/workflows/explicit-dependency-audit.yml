@@ -1,0 +1,42 @@
+name: explicit-dependency-audit
+
+on:
+  push:
+    branches:
+      - audit/explicit-dependency-metadata-2026-12-05
+    paths:
+      - "scripts/audit_explicit_dependencies.py"
+      - "tests/test_explicit_dependency_audit.py"
+      - ".github/workflows/explicit-dependency-audit.yml"
+      - "theorems/**"
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/audit_explicit_dependencies.py"
+      - "tests/test_explicit_dependency_audit.py"
+      - ".github/workflows/explicit-dependency-audit.yml"
+      - "theorems/**"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run explicit dependency parser tests
+        run: |
+          python -m pip install pytest
+          python -m pytest -q tests/test_explicit_dependency_audit.py
+      - name: Audit declared dependency metadata
+        run: python scripts/audit_explicit_dependencies.py --summary --output explicit-dependency-audit.json
+      - name: Upload full audit matrix
+        uses: actions/upload-artifact@v4
+        with:
+          name: explicit-dependency-audit
+          path: explicit-dependency-audit.json
+          if-no-files-found: error

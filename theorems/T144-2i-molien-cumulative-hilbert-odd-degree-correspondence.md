@@ -2,7 +2,7 @@
 
 **Classification:** proved exact theorem for the trivial isotypic component and proved general quadratic/linear asymptotics for all nine irreducible covariants by the Molien pole argument in §5; the additive constant of the compared polynomial is explicitly left unexplained.
 
-**Dependencies:** T021/T032 (Molien covariant numerators for the nine irreps of \(2I\)); T034 (exact reconstruction of the nine-character table of \(2I\)); Klein's classical presentation of the invariant ring of the binary polyhedral groups.
+**Dependencies:** [T021 — Rumin Molien covariants](T021-rumin-analytic-torsion-2I.md) / [T032 — Exact 2I Molien covariants](T032-2i-irrep-molien-projectors.md) (nine irreducible covariant numerators); [T034 — Exact 2I character table](T034-exact-2i-character-table.md); Klein's classical presentation of the invariant ring of the binary polyhedral groups.
 
 **Non-claims:** no fractal structure, no Mandelbrot-set statement, no Q6–RGS dynamics, and no physical interpretation is asserted. The polynomial \(f(x)=\frac{x^{2}}{240}+\frac{x}{120}+\frac12\) enters only as a comparison object.
 

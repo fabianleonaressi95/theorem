@@ -2,7 +2,7 @@
 
 **Classification:** exact finite combinatorial-topological theorem.  
 **Status:** proved by the standard cubical chain complex and exact rank identities; implementation/regression certificate on the repository's Q6 incidence builders remains to be added.  
-**Dependencies:** T137 (real weighted Hodge decomposition on the full Q6 cubical complex); QC-Chain filled-square fixture in `models/qc_chain_hodge.py`.  
+**Dependencies:** [T137 — Real weighted Hodge decomposition on the full Q6 cubical complex](T137-q6-real-weighted-hodge-green-resolvent.md); QC-Chain filled-square fixture in `models/qc_chain_hodge.py`.  
 **Scope:** the canonical six-bit state space and its cubical cell structures. No physical law or ledger-security property is asserted.
 
 ## 1. Six-bit states as hexagram labels

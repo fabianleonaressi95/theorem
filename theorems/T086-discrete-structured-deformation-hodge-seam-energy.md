@@ -3,7 +3,7 @@
 **Date:** 11 November 2026  
 **Status:** finite-complex theorem, proved below. The construction is a discrete first-order structured-deformation model. It is not a discretization theorem for the full Morandotti relaxed density, and it does not establish a continuum limit.
 
-**Dependencies:** T079, T080, T068–T070.
+**Dependencies:** T079, T080, T068–T069, [T070 — Dirichlet barycentres and covariance](T070-dirichlet-barycentric-phase-moments.md).
 
 ## 1. Purpose: close the missing finite-dimensional variational link
 

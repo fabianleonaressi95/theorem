@@ -1,7 +1,7 @@
 # T161 — Q6–IVM–rhombic triacontahedron: Lorentzian spin lift
 
 **Classification:** exact set identity for the projected cube and its Minkowski-sum representation; finite numerical general-position audit; conditional Lorentzian algebra; IVM/FCC map and continuum spinorial limit open.  
-**Dependencies:** T129 (golden cut-and-project frame); T146 (Q6–IVM–PSU carrier and tetrahedral comparison); T147 (Spin(6) golden-frame lift); T148 (PSU–Anti-Twin chiral sheet lock); T149 (negative Q6 Clifford-operator result). T150 is a separate D6/Fibonacci two-sheet suborbit and is comparison-only.
+**Dependencies:** [T129 — Q6 cut-and-project shape map](T129-q6-cut-project-purcell-shape-map.md) (golden cut-and-project frame); [T146 — Q6–IVM–PSU spinorial lift](T146-q6-ivm-psu-spinorial-lift.md) (Q6–IVM–PSU carrier); [T147 — Spinorial RGS–Q6 Spin(6) lift](T147-spinorial-rgs-q6-spin6-dirac-antitwin.md) (Spin(6) golden-frame lift); [T148 — PSU–Anti-Twin chiral fluid gauge](T148-psu-antitwin-chiral-fluid-gauge.md) (chiral sheet lock); [T149 — Q6 Clifford graph operator](T149-q6-clifford-graph-dirac-spectrum.md) (negative Q6 Clifford-operator result). T150 is a separate D6/Fibonacci two-sheet suborbit and is comparison-only.
 
 ## 1. Scope and terminology
 

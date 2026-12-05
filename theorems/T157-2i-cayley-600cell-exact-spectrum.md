@@ -1,7 +1,7 @@
 # T157 — Exact (2I)-isotypic spectrum of the 600-cell vertex graph
 
 **Status:** exact finite-group spectral theorem, certified by the companion standard-library audit.  
-**Dependencies:** T034 (explicit (2I) representations and character table), T035 (exact 600-cell/(2I) vertex model), T144 (Molien cumulative quasipolynomial), T156 (Molien–Green graph-distance test).
+**Dependencies:** [T034 — Exact 2I character table](T034-exact-2i-character-table.md) and [T034 — Explicit 2I representations](T034-explicit-2i-representations.md), T035 (exact 600-cell/(2I) vertex model), T144 (Molien cumulative quasipolynomial), [T156 — 600-cell Molien–Green comparison](T156-h4-600cell-molien-green-comparison.md) (Molien–Green graph-distance test).
 
 ## 1. Main result
 
