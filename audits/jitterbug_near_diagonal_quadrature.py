@@ -159,13 +159,13 @@ def segment_segment_distance(p0, p1, q0, q1):
     u, v, w = p1 - p0, q1 - q0, p0 - q0
     a, b, c = float(u @ u), float(u @ v), float(v @ v)
     d, e = float(u @ w), float(v @ w)
-    eps = np.finfo(float).eps * max(a, c, 1.0)
-    if a <= eps or c <= eps:
+    machine_eps = np.finfo(float).eps
+    if a <= np.finfo(float).tiny or c <= np.finfo(float).tiny:
         raise ValueError("segments must have positive length")
     denom = a * c - b * b
     s_num, s_den = (0.0, denom)
     t_num, t_den = (0.0, denom)
-    if denom <= eps:
+    if denom <= 64.0 * machine_eps * a * c:
         s_num, s_den = 0.0, 1.0
         t_num, t_den = e, c
     else:
@@ -190,6 +190,9 @@ def segment_segment_distance(p0, p1, q0, q1):
             s_num = 1.0
         else:
             s_num = (-d + b) / a
-    sc = 0.0 if abs(s_num) <= eps else s_num / s_den
-    tc = 0.0 if abs(t_num) <= eps else t_num / t_den
+    sc_value = s_num / s_den
+    tc_value = t_num / t_den
+    param_eps = 64.0 * machine_eps
+    sc = 0.0 if abs(sc_value) <= param_eps else sc_value
+    tc = 0.0 if abs(tc_value) <= param_eps else tc_value
     return float(np.linalg.norm(w + sc * u - tc * v))
