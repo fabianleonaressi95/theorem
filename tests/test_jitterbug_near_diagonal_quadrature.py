@@ -1,6 +1,9 @@
 import unittest
 import numpy as np
-from audits.jitterbug_near_diagonal_quadrature import (\n    regularized_segment_pair_integral, segment_segment_distance,\n    duffy_regularized_segment_pair_integral,\n)
+from audits.jitterbug_near_diagonal_quadrature import (
+    regularized_segment_pair_integral, segment_segment_distance,
+    duffy_regularized_segment_pair_integral,
+)
 
 
 class TestJitterbugNearDiagonalQuadrature(unittest.TestCase):
