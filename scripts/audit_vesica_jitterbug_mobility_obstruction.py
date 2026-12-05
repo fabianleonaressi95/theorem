@@ -174,11 +174,22 @@ def audit() -> dict:
     samples = [audit_sample(t) for t in SAMPLES]
     mt_lambdas = [0.1, 0.2, 1.0 / 3.0, 0.4, 0.49]
     mt_samples = [audit_mt_sample(x) for x in mt_lambdas]
+    mt_endpoint_lambdas = [0.499, 0.4999, 0.49999]
+    mt_endpoint_samples = [audit_mt_sample(x) for x in mt_endpoint_lambdas]
     accepted = all(
         x["one_internal_dof"]
         and x["nearest_nonzero_quotient_singular_value"] is not None
         and x["nearest_nonzero_quotient_singular_value"] > 1e-3
         for x in samples + mt_samples
+    ) and all(
+        x["one_internal_dof"]
+        and x["nearest_nonzero_quotient_singular_value"] is not None
+        and x["nearest_nonzero_quotient_singular_value"] > 1e-7
+        for x in mt_endpoint_samples
+    ) and all(
+        mt_endpoint_samples[i+1]["nearest_nonzero_quotient_singular_value"]
+        < mt_endpoint_samples[i]["nearest_nonzero_quotient_singular_value"]
+        for i in range(len(mt_endpoint_samples)-1)
     )
     return {
         "status": "PASS" if accepted else "FAIL",
@@ -205,6 +216,7 @@ def audit() -> dict:
         ),
         "M_O_samples": samples,
         "M_T_samples": mt_samples,
+        "M_T_endpoint_approach_samples": mt_endpoint_samples,
         "branch_comparison": "Both separately audited branches have one internal infinitesimal DOF at their sampled configurations; they are two one-dimensional branches, not a two-dimensional smooth admissible family.",
     }
 
