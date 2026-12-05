@@ -54,6 +54,22 @@ A second audit now assembles two different body-identification hypotheses rather
 
 The two variants have different configuration dimensions and constraint Jacobians. Their numerical ranks are reported by \`audit_vesica_jitterbug_mt_endpoint_identifications.py\`; they are conditional model comparisons, not a choice of physical endpoint.
 
+## Results of the identification comparison
+
+The expanded audit and regression test passed in [HEUREKA pull-request run 47551416243](https://github.com/fabianleonaressi95/theorem/actions/runs/47551416243).
+
+| Endpoint model | Rigid bodies | Jacobian | Quotient dimension | Quotient rank | Internal nullity |
+|---|---:|---:|---:|---:|---:|
+| Labels kept distinct | 20 | \(120\times120\) | 114 | 111 | **3** |
+| Coincident panel pairs welded | 16 | \(120\times96\) | 90 | 90 | **0** |
+| Panel pairs and DAP pairs welded | 10 | \(120\times60\) | 54 | 54 | **0** |
+
+For the panel-welded model the full Jacobian has rank 90 and nullity 6; for the panel-and-DAP-welded model it has rank 54 and nullity 6. In both cases the only null directions are the six global rigid motions. The smallest quotient singular values are bounded away from zero in the reported spectra (about 0.4239 and 0.5079, respectively).
+
+This comparison resolves the modelling ambiguity at the linearized level: **the three internal directions belong to the labelled coincident-body limit and disappear when the coincident panel pairs are identified as one rigid panel per tetrahedron face**. Merging the coincident DAP pairs on top of that does not restore an internal mode. It changes the number of bodies and constraints' redundancy, but the quotient remains rigid.
+
+The DAP-welded variant retains duplicate coincident hinge incidences by construction. It is an explicit algebraic identification model, not proof that such a single DAP body is mechanically realizable. Therefore the physically relevant endpoint mobility cannot be selected among these variants without specifying how coincident panels and DAP sectors are actually connected.
+
 ## Scope limits
 
 This is not CAD metrology, a physical prototype validation, a welded-endpoint rank, a finite-configuration continuation proof, or a curvature calculation. It is a numerical rank result for the explicitly declared labelled one-sided endpoint model.
