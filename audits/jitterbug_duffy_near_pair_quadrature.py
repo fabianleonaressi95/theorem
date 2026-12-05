@@ -73,7 +73,7 @@ def _duffy_order(p0, u, q0, v, core, s0, t0, order):
 
 def duffy_regularized_segment_pair_integral(
     p0, p1, q0, q1, core_radius_m, *,
-    rtol=1e-8, atol=1e-14, min_order=8, max_order=32,
+    rtol=1e-8, atol=1e-14, min_order=8, max_order=192,
     min_sin_angle=0.05,
 ):
     """Integrate a regularized Neumann segment pair using a closest-point Duffy map.
@@ -106,7 +106,7 @@ def duffy_regularized_segment_pair_integral(
         raise ValueError("max_order must exceed min_order >= 2")
     s0, t0 = _closest_parameters(p0, p1, q0, q1)
     previous = None
-    for order in (8, 12, 16, 24, 32):
+    for order in (8, 12, 16, 24, 32, 48, 64, 96, 128, 160, 192):
         if order < min_order or order > max_order:
             continue
         value = _duffy_order(p0, u, q0, v, core, s0, t0, order)

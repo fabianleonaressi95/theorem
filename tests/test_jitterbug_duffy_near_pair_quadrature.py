@@ -25,6 +25,32 @@ class TestJitterbugDuffyNearPairQuadrature(unittest.TestCase):
         self.assertAlmostEqual(pq, qp, delta=2e-8*abs(pq))
         self.assertAlmostEqual(pq, -reverse, delta=2e-8*abs(pq))
 
+    def test_boundary_closest_point_converges_within_extended_ladder(self):
+        # Regression for the CI failure on the nine-loop mutual audit: the
+        # closest parameters sit on a segment endpoint, which slows the
+        # Duffy convergence enough to need orders above 32.
+        value = duffy_regularized_segment_pair_integral(
+            [0.07059521, 0.07059521, 0.00011547],
+            [0.07059521, 0.04702498, -0.02345476],
+            [0.07082615, 0.07082615, 0.00011547],
+            [0.04725592, 0.07082615, 0.0236857],
+            2e-4,
+        )
+        self.assertAlmostEqual(value, -0.025372849816346, delta=1e-9)
+
+    def test_sub_core_distance_pair_needs_order_above_96(self):
+        # Second CI failure: centreline distance 1e-4 m is below the 2e-4 m
+        # core radius, so the near field is flatter and wider; convergence
+        # only appears beyond order 96.
+        value = duffy_regularized_segment_pair_integral(
+            [0.07059521, 0.07059521, 0.00011547],
+            [0.07059521, 0.04702498, -0.02345476],
+            [0.0706529431, 0.0706529431, -0.0000577350269],
+            [0.04708272, 0.07065294, 0.02351249],
+            2e-4,
+        )
+        self.assertAlmostEqual(value, -0.025864527690439, delta=1e-9)
+
     def test_near_parallel_pair_is_rejected_explicitly(self):
         with self.assertRaises(NearParallelPairError):
             duffy_regularized_segment_pair_integral(
