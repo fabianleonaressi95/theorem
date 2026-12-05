@@ -88,6 +88,12 @@ def decompose_face_pair_gram(mass,A,B,corners):
 
 def audit_face_pair_green(rgs_bundle,a13_bundle,n_values=(2,3,4)):
     Y,provenance=load_archived_triplets(rgs_bundle,a13_bundle); rows=[]; coarse_ref=None; drift=0.0
+    # The n=1 parent-face source is the exact coarse reference for the
+    # face-local load identity proved in research/Q6_FACE_PAIR_COARSE_LOAD_INVARIANCE.md.
+    coarse,_,_,I1c, _ = build_commuting_prolongations(1)
+    coarse_blocks,_ = build_parent_face_sources(coarse,Y)
+    coarse_keys=sorted(coarse_blocks)
+    coarse_reference=np.stack([coarse_blocks[k] for k in coarse_keys],axis=1)
     for n in n_values:
         coarse,fine,P0,P1,_=build_commuting_prolongations(int(n))
         I0=P0.astype(float)/(n*n); I1=P1.astype(float)/(n*n)
@@ -99,6 +105,9 @@ def audit_face_pair_green(rgs_bundle,a13_bundle,n_values=(2,3,4)):
         if len(keys)!=240: raise AssertionError(f"expected 240 parent faces, got {len(keys)}")
         B=np.stack([blocks[k] for k in keys],axis=1); corners=[parent_face_corners(k) for k in keys]
         coarse_load=np.asarray(I0.T@B.reshape(B.shape[0],-1)).reshape(I0.shape[1],240,6)
+        face_load_defect=float(np.max(np.abs(coarse_load-coarse_reference)))
+        if face_load_defect > 1e-10:
+            raise AssertionError(f"parent-face coarse-load identity failed at n={n}: {face_load_defect}")
         if coarse_ref is None: coarse_ref=coarse_load.copy()
         else: drift=max(drift,float(np.max(np.abs(coarse_load-coarse_ref))))
         decomp=decompose_face_pair_gram(M0,I0,B,corners)
@@ -110,7 +119,8 @@ def audit_face_pair_green(rgs_bundle,a13_bundle,n_values=(2,3,4)):
         pair_net=sum(v["net_trace_sum"] for v in decomp["categories"].values())
         reconstructed=self_net+2*pair_net
         rows.append({"n":int(n),"fine_cell_counts":list(fine.cell_counts),"parent_face_count":240,
-          "source_rhs_reconstruction_error":rhs_err,"coarse_load_max_abs_drift_vs_first_level":drift,
+          "source_rhs_reconstruction_error":rhs_err,"parent_face_coarse_load_max_abs_defect_vs_n1":face_load_defect,
+          "coarse_load_max_abs_drift_vs_first_level":drift,
           "face_pair_decomposition":decomp,"residual_norm_squared":norm2,
           "face_pair_energy_reconstruction":reconstructed,
           "energy_reconstruction_abs_error":abs(reconstructed-norm2)})
