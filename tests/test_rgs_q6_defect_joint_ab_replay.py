@@ -64,7 +64,7 @@ def test_cross_channel_transport_uses_common_sector_whitened_coordinates():
     assert transition["all_channels_identifiable_at_gap_tolerance"]
 
 
-def test_cross_channel_transport_is_sign_invariant_and_flags_zero_rank():
+def test_cross_channel_transport_excludes_zero_rank_endpoint():
     C = np.diag([2.0, 1.0, 0.25])
     out = track_cross_block_singular_channels([
         {"n": 1, "cross_block_whitened": np.zeros((3, 3)).tolist()},
@@ -75,3 +75,16 @@ def test_cross_channel_transport_is_sign_invariant_and_flags_zero_rank():
         "from_n": 1, "to_n": 2,
         "reason": "rank-deficient or singular-value-degenerate endpoint",
     }]
+
+
+
+def test_cross_channel_matching_quotients_svd_sign_flips():
+    C = np.diag([2.0, 1.0, 0.25])
+    out = track_cross_block_singular_channels([
+        {"n": 2, "cross_block_whitened": C.tolist()},
+        {"n": 3, "cross_block_whitened": (-C).tolist()},
+    ])
+    transition = out["adjacent_level_transport"][0]
+    assert transition["minimum_mean_channel_overlap"] > 0.999999
+    assert [(m["from_channel"], m["to_channel"])
+            for m in transition["channel_assignment"]] == [(1, 1), (2, 2), (3, 3)]
