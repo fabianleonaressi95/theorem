@@ -64,6 +64,97 @@ def regularized_segment_pair_integral(
     )
 
 
+
+def _closest_segment_parameters(p0, p1, q0, q1):
+    """Return clamped closest-point parameters for two nondegenerate segments."""
+    u, v, w = p1 - p0, q1 - q0, p0 - q0
+    a, b, c = float(u @ u), float(u @ v), float(v @ v)
+    d, e = float(u @ w), float(v @ w)
+    denom = a * c - b * b
+    if denom <= 64.0 * np.finfo(float).eps * a * c:
+        return None
+    s = float(np.clip((b * e - c * d) / denom, 0.0, 1.0))
+    t = float(np.clip((b * s + e) / c, 0.0, 1.0))
+    s = float(np.clip((b * t - d) / a, 0.0, 1.0))
+    t = float(np.clip((b * s + e) / c, 0.0, 1.0))
+    return s, t
+
+
+def _duffy_segment_pair_order(p0, p1, q0, q1, core, order, closest):
+    """Duffy-map four rectangles around the closest parameter pair."""
+    nodes, weights = np.polynomial.legendre.leggauss(int(order))
+    x = 0.5 * (nodes + 1.0)
+    w = 0.5 * weights
+    s0, t0 = closest
+    dp, dq = p1 - p0, q1 - q0
+    intervals_s = ((-1.0, s0), (1.0, 1.0 - s0))
+    intervals_t = ((-1.0, t0), (1.0, 1.0 - t0))
+    total = 0.0
+    for sign_s, width_s in intervals_s:
+        if width_s <= 0.0:
+            continue
+        for sign_t, width_t in intervals_t:
+            if width_t <= 0.0:
+                continue
+            # Each parameter rectangle is split into two triangles. In both
+            # maps the Jacobian is width_s*width_t*u, resolving the local peak.
+            for swap in (False, True):
+                for iu, u in enumerate(x):
+                    for iv, v in enumerate(x):
+                        if swap:
+                            ds, dt = sign_s * width_s * u * v, sign_t * width_t * u
+                        else:
+                            ds, dt = sign_s * width_s * u, sign_t * width_t * u * v
+                        rp = p0 + (s0 + ds) * dp
+                        rq = q0 + (t0 + dt) * dq
+                        r2 = float((rp - rq) @ (rp - rq)) + core * core
+                        jac = width_s * width_t * u
+                        total += (w[iu] * w[iv] * jac) / np.sqrt(r2)
+    return float((dp @ dq) * total)
+
+
+def duffy_regularized_segment_pair_integral(
+    p0, p1, q0, q1, core_radius_m, *, rtol=1e-6, atol=1e-14,
+    orders=(8, 12, 16, 24, 32, 48, 64, 96, 128),
+):
+    """Adaptive Duffy quadrature for an interior, non-parallel near pair.
+
+    The Duffy map resolves an isolated closest-point peak. Parallel pairs and
+    closest points on segment boundaries are deliberately rejected because
+    their near-field set is a ridge or a boundary layer, not an interior point.
+    """
+    p0, p1, q0, q1 = (np.asarray(z, dtype=float) for z in (p0, p1, q0, q1))
+    if any(z.shape != (3,) or not np.all(np.isfinite(z))
+           for z in (p0, p1, q0, q1)):
+        raise ValueError("segment endpoints must be finite 3-vectors")
+    core = float(core_radius_m)
+    if not np.isfinite(core) or core <= 0:
+        raise ValueError("core_radius_m must be finite and positive")
+    dp, dq = p1 - p0, q1 - q0
+    lp, lq = float(np.linalg.norm(dp)), float(np.linalg.norm(dq))
+    if lp == 0.0 or lq == 0.0:
+        raise ValueError("segments must have positive length")
+    sine = float(np.linalg.norm(np.cross(dp, dq)) / (lp * lq))
+    if sine <= 1e-6:
+        raise ValueError("Duffy point map requires non-parallel segments")
+    closest = _closest_segment_parameters(p0, p1, q0, q1)
+    if closest is None or min(closest) <= 1e-8 or max(closest) >= 1.0 - 1e-8:
+        raise ValueError("Duffy point map requires an interior closest-point pair")
+    previous = None
+    last_relative_change = float("inf")
+    for order in orders:
+        value = _duffy_segment_pair_order(p0, p1, q0, q1, core, order, closest)
+        if previous is not None:
+            last_relative_change = abs(value - previous) / max(abs(value), 1e-300)
+            if abs(value - previous) <= atol + rtol * abs(value):
+                return value
+        previous = value
+    raise RuntimeError(
+        "Duffy segment quadrature did not converge through order "
+        f"{orders[-1]} (relative change={last_relative_change:.3g}, "
+        f"closest={closest}, sin_angle={sine:.6g})"
+    )
+
 def segment_segment_distance(p0, p1, q0, q1):
     """Minimum Euclidean distance between two closed 3-D line segments."""
     p0, p1, q0, q1 = (np.asarray(x, dtype=float) for x in (p0, p1, q0, q1))
@@ -73,13 +164,13 @@ def segment_segment_distance(p0, p1, q0, q1):
     u, v, w = p1 - p0, q1 - q0, p0 - q0
     a, b, c = float(u @ u), float(u @ v), float(v @ v)
     d, e = float(u @ w), float(v @ w)
-    eps = np.finfo(float).eps * max(a, c, 1.0)
-    if a <= eps or c <= eps:
+    machine_eps = np.finfo(float).eps
+    if a <= np.finfo(float).tiny or c <= np.finfo(float).tiny:
         raise ValueError("segments must have positive length")
     denom = a * c - b * b
     s_num, s_den = (0.0, denom)
     t_num, t_den = (0.0, denom)
-    if denom <= eps:
+    if denom <= 64.0 * machine_eps * a * c:
         s_num, s_den = 0.0, 1.0
         t_num, t_den = e, c
     else:
@@ -104,6 +195,9 @@ def segment_segment_distance(p0, p1, q0, q1):
             s_num = 1.0
         else:
             s_num = (-d + b) / a
-    sc = 0.0 if abs(s_num) <= eps else s_num / s_den
-    tc = 0.0 if abs(t_num) <= eps else t_num / t_den
+    sc_value = s_num / s_den
+    tc_value = t_num / t_den
+    param_eps = 64.0 * machine_eps
+    sc = 0.0 if abs(sc_value) <= param_eps else sc_value
+    tc = 0.0 if abs(tc_value) <= param_eps else tc_value
     return float(np.linalg.norm(w + sc * u - tc * v))

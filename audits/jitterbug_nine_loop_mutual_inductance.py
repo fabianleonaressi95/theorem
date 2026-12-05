@@ -26,6 +26,7 @@ from audits.jitterbug_gray_kinematics import (
 from audits.jitterbug_actual_field_dn import circular_source_segments
 from audits.jitterbug_near_diagonal_quadrature import (
     regularized_segment_pair_integral, segment_segment_distance,
+    duffy_regularized_segment_pair_integral,
 )
 
 MU0 = 4.0e-7 * np.pi
@@ -133,24 +134,35 @@ def _regularized_pair(loop_i, loop_j, core_radius_m, *,
         for i, j in zip(*np.nonzero(candidate)):
             distance_ij = segment_segment_distance(
                 ri[i], ri[i] + dli[i], rj[j], rj[j] + dlj[j])
-            # Very-near intersections are a separate singular-quadrature
-            # problem. Keep them on midpoint until a Duffy/local-coordinate
-            # kernel is available; do not pretend uniform panels converged.
-            if distance_ij <= 4.0 * core_radius_m or distance_ij > threshold:
+            if distance_ij > threshold:
                 continue
             old = dot[i, j] / distance[i, j]
-            try:
-                new = regularized_segment_pair_integral(
-                    ri[i], ri[i] + dli[i], rj[j], rj[j] + dlj[j],
-                    core_radius_m, rtol=1e-5, atol=1e-14,
-                    order=12, initial_panels=1, max_panels=32)
-            except RuntimeError as exc:
-                distance_ij = segment_segment_distance(
-                    ri[i], ri[i] + dli[i], rj[j], rj[j] + dlj[j])
-                raise RuntimeError(
-                    "adaptive mutual near-pair failed for segment pair "
-                    f"({i}, {j}) at centreline distance {distance_ij:.6g} m: {exc}"
-                ) from exc
+            if distance_ij <= 4.0 * core_radius_m:
+                # Interior, non-parallel close approaches are treated by a
+                # Duffy map. Boundary minima and parallel ridges remain on the
+                # explicitly documented midpoint fallback.
+                try:
+                    new = duffy_regularized_segment_pair_integral(
+                        ri[i], ri[i] + dli[i], rj[j], rj[j] + dlj[j],
+                        core_radius_m, rtol=1e-5, atol=1e-14)
+                except ValueError:
+                    continue
+                except RuntimeError as exc:
+                    raise RuntimeError(
+                        "Duffy mutual near-pair failed for segment pair "
+                        f"({i}, {j}) at centreline distance {distance_ij:.6g} m: {exc}"
+                    ) from exc
+            else:
+                try:
+                    new = regularized_segment_pair_integral(
+                        ri[i], ri[i] + dli[i], rj[j], rj[j] + dlj[j],
+                        core_radius_m, rtol=1e-5, atol=1e-14,
+                        order=12, initial_panels=1, max_panels=32)
+                except RuntimeError as exc:
+                    raise RuntimeError(
+                        "adaptive mutual near-pair failed for segment pair "
+                        f"({i}, {j}) at centreline distance {distance_ij:.6g} m: {exc}"
+                    ) from exc
             total += new - old
     return float(MU0 / (4 * np.pi) * total)
 
