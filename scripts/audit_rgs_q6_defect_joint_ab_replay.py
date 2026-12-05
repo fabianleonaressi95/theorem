@@ -60,7 +60,19 @@ def track_cross_block_singular_channels(levels, degeneracy_tolerance=1e-7):
         })
 
     transitions = []
+    excluded_transitions = []
     for left, right in zip(decompositions[:-1], decompositions[1:]):
+        identifiable = (
+            left["rank"] == 3 and right["rank"] == 3
+            and left["minimum_relative_adjacent_gap"] > degeneracy_tolerance
+            and right["minimum_relative_adjacent_gap"] > degeneracy_tolerance
+        )
+        if not identifiable:
+            excluded_transitions.append({
+                "from_n": left["n"], "to_n": right["n"],
+                "reason": "rank-deficient or singular-value-degenerate endpoint",
+            })
+            continue
         UL, UR = left["left_vectors_columns"], right["left_vectors_columns"]
         VL, VR = left["right_vectors_columns"], right["right_vectors_columns"]
         overlap_left = np.abs(UL.T @ UR)
@@ -85,11 +97,7 @@ def track_cross_block_singular_channels(levels, degeneracy_tolerance=1e-7):
             "from_n": left["n"],
             "to_n": right["n"],
             "channel_assignment": matches,
-            "all_channels_identifiable_at_gap_tolerance": bool(
-                left["minimum_relative_adjacent_gap"] > degeneracy_tolerance
-                and right["minimum_relative_adjacent_gap"] > degeneracy_tolerance
-                and left["rank"] == 3 and right["rank"] == 3
-            ),
+            "all_channels_identifiable_at_gap_tolerance": True,
             "minimum_mean_channel_overlap": float(min(
                 item["mean_absolute_overlap"] for item in matches
             )),
@@ -116,6 +124,7 @@ def track_cross_block_singular_channels(levels, degeneracy_tolerance=1e-7):
             "minimum_relative_adjacent_gap": item["minimum_relative_adjacent_gap"],
         } for item in decompositions],
         "adjacent_level_transport": transitions,
+        "excluded_adjacent_transitions": excluded_transitions,
         "interpretation_limit": (
             "Finite-level directional stability only; this does not establish "
             "a continuum limit, a physical channel, or asymptotic convergence."
