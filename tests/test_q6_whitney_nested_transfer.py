@@ -3,13 +3,19 @@ import pytest
 
 from scripts.audit_q6_whitney_nested_transfer import (
     build_nested_whitney_prolongations,
-    build_report,
+    exact_edge_star_orbit_certificates,
+    exact_midpoint_row_coefficients,
 )
 
 
 @pytest.fixture(scope="module")
 def report():
-    return build_report()
+    return {
+        "exact_midpoint_row_coefficients": exact_midpoint_row_coefficients(),
+        "exact_edge_star_refinement_sweep": [
+            exact_edge_star_orbit_certificates(n, 3) for n in (2, 3, 4, 5)
+        ],
+    }
 
 
 def test_nested_inclusions_2_to_6_and_3_to_6_are_commuting_and_isometric():
