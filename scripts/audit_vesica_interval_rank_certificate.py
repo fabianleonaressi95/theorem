@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import itertools
 import json
+from fractions import Fraction
 from pathlib import Path
 import sys
 import time
@@ -176,23 +177,21 @@ def excludes_zero(x):
 
 
 def exact_positive_lower_bound(x):
+    """Exact rational distance of a zero-excluding interval from zero."""
     lo, hi = endpoints_exact(x)
     if lo > 0:
         bound = lo
     elif hi < 0:
         bound = -hi
     else:
-        return "0"
+        return Fraction(0, 1)
     sign, man, exponent, _ = bound._mpf_
-    from fractions import Fraction
     value = Fraction(man, 1)
     if exponent >= 0:
         value *= 2 ** exponent
     else:
         value /= 2 ** (-exponent)
-    if sign:
-        value = -value
-    return str(value)
+    return -value if sign else value
 
 
 def choose_minor(poly_matrix):
@@ -215,7 +214,7 @@ def interval_lu_minor(poly_matrix, rows, cols, lo, hi):
     Amid = [[eval_float(poly_matrix[rows[i]][cols[j]], mid) for j in range(n)]
             for i in range(n)]
     sign = 1
-    min_pivot_lower = float("inf")
+    min_pivot_lower = None
     for k in range(n):
         pivot_row = max(range(k, n), key=lambda i: abs(Amid[i][k]))
         if abs(Amid[pivot_row][k]) < 1e-18:
@@ -228,7 +227,10 @@ def interval_lu_minor(poly_matrix, rows, cols, lo, hi):
         if not excludes_zero(pivot_iv):
             return False, 0.0, k
         pivot_lower_exact = exact_positive_lower_bound(pivot_iv)
-        min_pivot_lower = min(min_pivot_lower, float(mp.mpf(pivot_lower_exact)))
+        min_pivot_lower = (
+            pivot_lower_exact if min_pivot_lower is None
+            else min(min_pivot_lower, pivot_lower_exact)
+        )
         pivot_mid = Amid[k][k]
         for i in range(k+1, n):
             factor_iv = Aiv[i][k] / pivot_iv
@@ -238,7 +240,7 @@ def interval_lu_minor(poly_matrix, rows, cols, lo, hi):
             for j in range(k+1, n):
                 Aiv[i][j] = Aiv[i][j] - factor_iv*Aiv[k][j]
                 Amid[i][j] = Amid[i][j] - factor_mid*Amid[k][j]
-    return True, min_pivot_lower, n
+    return True, str(min_pivot_lower), n
 
 
 def certify(poly_matrix, rows, cols, max_depth=5):
@@ -251,7 +253,7 @@ def certify(poly_matrix, rows, cols, max_depth=5):
         if ok:
             accepted.append({
                 "lo": lo, "hi": hi,
-                "minimum_pivot_abs_lower_bound": format(pivot_lower, ".17g"),
+                "minimum_pivot_abs_lower_bound_exact": pivot_lower,
             })
         elif depth < max_depth:
             mid = (lo + hi) / 2.0
