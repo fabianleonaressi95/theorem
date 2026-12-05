@@ -27,6 +27,10 @@ from scripts.audit_vesica_jitterbug_revolute_jacobian import (
     jacobian_at,
     skew,
 )
+from scripts.audit_vesica_jitterbug_mt_revolute_jacobian import (
+    branch_tangent as mt_branch_tangent,
+    jacobian_at as mt_jacobian_at,
+)
 
 
 SAMPLES = [
@@ -111,17 +115,74 @@ def audit_sample(t: float) -> dict:
     }
 
 
+
+def audit_mt_sample(lam: float) -> dict:
+    """Apply the same SE(3)-quotient test to the separate tetrahedral M_T branch."""
+    J, poses, body_ids = mt_jacobian_at(float(lam))
+    G = rigid_motion_matrix(poses, body_ids)
+    q, _ = np.linalg.qr(G, mode="complete")
+    Z = q[:, 6:]
+    Jq = J @ Z
+    _, singular_values, vh = np.linalg.svd(Jq, full_matrices=True)
+    tolerance = max(Jq.shape) * np.finfo(float).eps * singular_values[0] * 100.0
+    rank = int(np.sum(singular_values > tolerance))
+    reduced_nullity = int(Z.shape[1] - rank)
+    total_rank = int(np.linalg.matrix_rank(J, tol=tolerance))
+    total_nullity = int(J.shape[1] - total_rank)
+
+    branch, tangent_ids = mt_branch_tangent(float(lam))
+    if tangent_ids != body_ids:
+        raise AssertionError("M_T body ordering changed")
+    branch_reduced = Z @ (Z.T @ branch)
+    branch_norm = float(np.linalg.norm(branch_reduced))
+    branch_unit = branch_reduced / max(branch_norm, 1e-30)
+    internal = Z @ vh[-1]
+    internal /= max(float(np.linalg.norm(internal)), 1e-30)
+    alignment = abs(float(branch_unit @ internal))
+    branch_residual = float(np.linalg.norm(J @ branch_reduced) / max(branch_norm, 1e-30))
+
+    if reduced_nullity == 1 and len(singular_values) >= 2:
+        second_direction = Z @ vh[-2]
+        second_direction /= np.linalg.norm(second_direction)
+        second_residual = float(np.linalg.norm(J @ second_direction))
+        gap = float(singular_values[-2])
+    else:
+        second_residual = None
+        gap = None
+
+    return {
+        "lambda": float(lam),
+        "full_rank": total_rank,
+        "full_nullity": total_nullity,
+        "global_SE3_rank": int(np.linalg.matrix_rank(G)),
+        "quotient_coordinate_dimension": int(Z.shape[1]),
+        "quotient_jacobian_rank": rank,
+        "internal_nullity_after_SE3_quotient": reduced_nullity,
+        "nearest_nonzero_quotient_singular_value": gap,
+        "second_independent_direction_constraint_residual": second_residual,
+        "branch_tangent_constraint_residual": branch_residual,
+        "branch_tangent_alignment_with_unique_internal_kernel": alignment,
+        "one_internal_dof": bool(
+            total_nullity == 7 and np.linalg.matrix_rank(G) == 6
+            and reduced_nullity == 1 and branch_norm > 1e-8
+            and alignment > 1.0 - 1e-8 and branch_residual < 2e-7
+        ),
+    }
+
+
 def audit() -> dict:
     samples = [audit_sample(t) for t in SAMPLES]
+    mt_lambdas = [0.1, 0.2, 1.0 / 3.0, 0.4, 0.49]
+    mt_samples = [audit_mt_sample(x) for x in mt_lambdas]
     accepted = all(
         x["one_internal_dof"]
         and x["nearest_nonzero_quotient_singular_value"] is not None
         and x["nearest_nonzero_quotient_singular_value"] > 1e-3
-        for x in samples
+        for x in samples + mt_samples
     )
     return {
         "status": "PASS" if accepted else "FAIL",
-        "model": "ideal Stachel HEUREKA M_O: 8 triangular links, 12 binary DAP links, 24 revolute joints",
+        "model": "ideal Stachel HEUREKA: separate octahedral M_O and tetrahedral M_T branches, each with 8 panels, 12 binary DAP links, 24 revolute joints",
         "method": (
             "QR quotient by the six global SE(3) twist modes; SVD of J restricted "
             "to the orthogonal complement; compare its unique null vector with "
@@ -142,7 +203,9 @@ def audit() -> dict:
             "NUMERICAL_INFINITESIMAL_MOBILITY_AUDIT_AT_FIVE_M_O_CONFIGURATIONS; "
             "NOT_A_GLOBAL_FINITE_MOBILITY_PROOF; NO_NONZERO_CURVATURE_CLAIM"
         ),
-        "samples": samples,
+        "M_O_samples": samples,
+        "M_T_samples": mt_samples,
+        "branch_comparison": "Both separately audited branches have one internal infinitesimal DOF at their sampled configurations; they are two one-dimensional branches, not a two-dimensional smooth admissible family.",
     }
 
 
@@ -151,8 +214,8 @@ def main():
     parser.add_argument("--t", type=float, default=None)
     parser.add_argument("--output", type=Path, default=None)
     args = parser.parse_args()
-    report = audit() if args.t is None else {"status": "PASS", "samples": [audit_sample(args.t)]}
-    if args.t is not None and not report["samples"][0]["one_internal_dof"]:
+    report = audit() if args.t is None else {"status": "PASS", "M_O_samples": [audit_sample(args.t)]}
+    if args.t is not None and not report["M_O_samples"][0]["one_internal_dof"]:
         report["status"] = "FAIL"
     rendered = json.dumps(report, indent=2)
     if args.output:
