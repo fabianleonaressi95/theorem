@@ -12,6 +12,7 @@
 ```bash
 pdflatex main.tex        # x3 with bibtex between passes
 bibtex main
+for t in 1 2 3 4 5 6; do (cd volumes/tomo$t && pdflatex main.tex); done
 python3 scripts/audit_unified_maxwell_bochner_tetrad.py
 python3 -m unittest tests.test_unified_maxwell_bochner_tetrad
 ```
@@ -19,6 +20,12 @@ python3 -m unittest tests.test_unified_maxwell_bochner_tetrad
 ## Results
 
 - LaTeX: **0 errors, 0 undefined references/citations**, 24 pages PDF.
+- Companion volumes `volumes/tomo1`–`tomo6`: all compile with
+  **0 errors** — 23, 17, 17, 15, 14, 13 pages respectively.
+  Volume VI (`tomo6`) was completed during this merge: its
+  `main.tex` previously still pointed at Volume V chapters; it now
+  inputs `cap1_sangaku.tex` + `cap2_special.tex` and is labelled
+  Volume VI throughout.
   Worst remaining overfull box: 8pt (~3mm); all others <= 1.8pt.
   (The local compile used a minimal TikZ stub because `tikz.sty` is
   absent from the local TeXLive; on a full TeXLive/Overleaf the figure

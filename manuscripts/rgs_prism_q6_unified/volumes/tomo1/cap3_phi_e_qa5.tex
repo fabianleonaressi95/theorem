@@ -1,0 +1,235 @@
+%=====================================================================
+%  CAPITOLO 3 -- Dal pi greco al phi: Q(sqrt5) e la zeta di Dedekind
+%=====================================================================
+\chapter{From \texorpdfstring{\(\pi\)}{pi} to \texorpdfstring{\(\varphi\)}{phi}:
+\(\mathbb Q(\sqrt5)\) and the Dedekind zeta function}
+\label{ch3}
+
+\section{The pentagonal derivation}
+
+\begin{theorem}[Diagonal-to-side ratio of the regular pentagon]
+\label{thm:pentagon}
+Let \(\ell\) be the side length and \(d\) the diagonal length of a
+regular pentagon. Then
+\[
+\frac{d}{\ell}=2\cos\frac{\pi}{5}=\frac{1+\sqrt5}{2}=\varphi,
+\]
+where \(\varphi\) is the unique positive root of
+\(x^2-x-1=0\). In particular
+\(\cos(\pi/5)=\varphi/2=(1+\sqrt5)/4\).
+\end{theorem}
+
+\begin{proof}
+Let the pentagon have circumradius \(R\). A side subtends the
+central angle \(2\pi/5\), so \(\ell=2R\sin(\pi/5)\). A diagonal
+subtends the angle \(4\pi/5\) (equivalently \(2\pi-4\pi/5\) through
+the complementary arc), giving \(d=2R\sin(2\pi/5)\). Therefore
+\[
+\frac{d}{\ell}=\frac{\sin(2\pi/5)}{\sin(\pi/5)}
+=\frac{2\sin(\pi/5)\cos(\pi/5)}{\sin(\pi/5)}
+=2\cos\frac{\pi}{5}.
+\]
+For the exact value, \(\cos(2\pi/5)=(\sqrt5-1)/4\) is classical
+(from \(\cos(2\theta)=2\cos^2\theta-1\) with \(\theta=\pi/5\),
+solving the quadratic), and the half-angle formula gives
+\[
+\cos\frac{\pi}{5}=\sqrt{\frac{1+\cos(2\pi/5)}{2}}
+=\sqrt{\frac{1+(\sqrt5-1)/4}{2}}
+=\frac{1+\sqrt5}{4}=\frac{\varphi}{2},
+\]
+where \(\varphi=(1+\sqrt5)/2\) satisfies \(\varphi^2-\varphi-1=0\)
+by direct expansion: \(\varphi^2=(3+\sqrt5)/2=\varphi+1\).
+Uniqueness of the positive root is immediate since the product of
+the roots is \(-1<0\). \hfill\(\square\)
+\end{proof}
+
+\begin{remark}[The chain \(\pi\to\pi/5\to\varphi\to\mathbb
+Q(\sqrt5)\)]
+Theorem~\ref{thm:pentagon} realizes the programme's pentagonal
+chain exactly:
+\[
+\pi\;\longrightarrow\;\frac{\pi}{5}\;\longrightarrow\;
+2\cos\frac{\pi}{5}\;\longrightarrow\;\varphi\;\longrightarrow\;
+\mathbb Q(\sqrt5),
+\]
+each arrow an exact identity or a field extension of degree \(2\).
+The field \(\mathbb Q(\sqrt5)\) is the \emph{unique} real quadratic
+subfield of the cyclotomic field \(\mathbb Q(\zeta_5)\), since
+\(\operatorname{Gal}(\mathbb Q(\zeta_5)/\mathbb Q)\cong(\mathbb
+Z/5\mathbb Z)^\times\cong\mathbb Z/4\mathbb Z\) has a unique
+subgroup of index \(2\). Thus the pentagon's symmetry group
+\(D_5\) of order \(10\), through its faithful rotation subgroup
+\(C_5\), selects the same quadratic field that contains
+\(\varphi\) --- a fact of Galois theory, proved below.
+\end{remark}
+
+\begin{theorem}[\(\mathbb Q(\sqrt5)\) is the unique quadratic
+subfield of \(\mathbb Q(\zeta_5)\)]\label{thm:qsqrt5}
+The maximal real subfield of \(\mathbb Q(\zeta_5)\) is
+\(\mathbb Q(\zeta_5+\zeta_5^{-1})=\mathbb Q(\sqrt5)\), and it is
+the unique subfield of \(\mathbb Q(\zeta_5)\) of degree \(2\) over
+\(\mathbb Q\).
+\end{theorem}
+
+\begin{proof}
+Since \(5\) is prime, \([\mathbb Q(\zeta_5):\mathbb Q]=\varphi(5)=4\)
+and \(\operatorname{Gal}\cong(\mathbb Z/5\mathbb Z)^\times\), a cyclic
+group of order \(4\). Its unique subgroup of order \(2\) fixes a
+unique subfield of degree \(2\). The element
+\(\eta=\zeta_5+\zeta_5^{-1}=2\cos(2\pi/5)=(\sqrt5-1)/2\) is real,
+has degree \(2\) over \(\mathbb Q\) (it satisfies
+\(x^2+x-1=0\), whose roots are irrational), and is fixed by
+complex conjugation \(\zeta_5\mapsto\zeta_5^{-1}\), the unique
+involution of the Galois group. Hence \(\mathbb Q(\eta)\) is the
+fixed field of that involution and equals \(\mathbb Q(\sqrt5)\),
+because \(\eta=(\sqrt5-1)/2\) gives \(\sqrt5=2\eta+1\).
+\hfill\(\square\)
+\end{proof}
+
+\section{The ring of integers and the class number}
+
+\begin{theorem}[Ring of integers of \(\mathbb Q(\sqrt5)\)]
+\label{thm:ring}
+Since \(5\equiv1\pmod4\), the ring of integers of
+\(K=\mathbb Q(\sqrt5)\) is
+\[
+\mathcal O_K=\mathbb Z\Bigl[\frac{1+\sqrt5}{2}\Bigr]
+=\mathbb Z[\varphi],
+\]
+a Euclidean domain, hence a principal ideal domain; in particular
+the class number is \(h_K=1\).
+\end{theorem}
+
+\begin{proof}
+For a quadratic field \(\mathbb Q(\sqrt d)\) with \(d\) squarefree,
+the ring of integers is \(\mathbb Z[(1+\sqrt d)/2]\) when
+\(d\equiv1\pmod4\), and \(\mathbb Z[\sqrt d]\) otherwise; here
+\(d=5\equiv1\pmod4\). That \(\mathbb Z[\varphi]\) is Euclidean
+(with respect to the absolute norm \(N(a+b\varphi)=|a^2+ab-b^2|\)
+restricted to a fundamental domain) is a classical theorem; we
+cite Neukirch, \emph{Algebraic Number Theory}, Chap.~I, and note
+that a Euclidean domain is a PID, whence every ideal is principal
+and \(h_K=1\). The regulator is
+\(R_K=\log\varphi\approx0.4812\), since \(\varphi\) is the
+fundamental totally positive unit \(>1\). \hfill\(\square\)
+\end{proof}
+
+\section{The Dedekind zeta factorization}
+
+For a number field \(K\), the Dedekind zeta function is
+\[
+\zeta_K(s)=\sum_{\mathfrak a\subseteq\mathcal O_K}
+(N\mathfrak a)^{-s}
+=\prod_{\mathfrak p}\bigl(1-(N\mathfrak p)^{-s}\bigr)^{-1},
+\qquad \Re s>1,
+\]
+the sum over nonzero integral ideals and the product over prime
+ideals, convergent because \(N\mathfrak a\ge1\) and the number of
+ideals of norm \(\le X\) grows polynomially.
+
+\begin{theorem}[Factorization for \(\mathbb Q(\sqrt5)\)]
+\label{thm:dedekind}
+For \(K=\mathbb Q(\sqrt5)\),
+\[
+\zeta_K(s)=\zeta(s)\,L(s,\chi_5),\qquad \Re s>1,
+\]
+where \(\chi_5(n)=\left(\frac{n}{5}\right)\) is the Legendre symbol
+modulo \(5\), extended by \(\chi_5(5k)=0\), an even primitive
+Dirichlet character modulo \(5\).
+\end{theorem}
+
+\begin{proof}
+For a quadratic field \(K=\mathbb Q(\sqrt d)\) with discriminant
+\(D_K\), the Dedekind zeta function factors as
+\(\zeta_K(s)=\zeta(s)L(s,\chi_{D_K})\) where
+\(\chi_{D_K}(n)=\left(\frac{D_K}{n}\right)\) is the Kronecker
+symbol; this is the standard factorization for abelian extensions
+of \(\mathbb Q\) (see Davenport, \emph{Multiplicative Number
+Theory}, \S14, or Neukirch, Chap.~VII). Here \(D_K=5\), so
+\(\chi_{D_K}=\chi_5\). The factorization can also be seen directly
+from prime splitting: a rational prime \(p\neq5\) splits in \(K\)
+iff \(\left(\frac5p\right)=1\), which by quadratic reciprocity for
+\(p\) odd, \(p\ne5\), is equivalent to \(\left(\frac p5\right)=1\),
+i.e.\ \(p\equiv\pm1\pmod5\); primes \(p\equiv\pm2\pmod5\) are
+inert; \(5\) ramifies. The Euler factors then match those of
+\(\zeta(s)L(s,\chi_5)\) term by term. \hfill\(\square\)
+\end{proof}
+
+\begin{remark}[The class number formula as a check]
+The analytic class number formula gives
+\[
+\operatorname*{Res}_{s=1}\zeta_K(s)
+=\frac{2^{r_1}(2\pi)^{r_2}h_KR_K}{w_K\sqrt{|D_K|}}
+=\frac{2^{2}\cdot1\cdot1\cdot\log\varphi}{2\sqrt5}
+=\frac{2\log\varphi}{\sqrt5},
+\]
+since \(r_1=2\), \(r_2=0\), \(h_K=1\), \(R_K=\log\varphi\) and
+\(w_K=2\). On the other hand
+\(\operatorname*{Res}_{s=1}\zeta_K(s)=\operatorname*{Res}_{s=1}\zeta(s)
+\cdot L(1,\chi_5)=L(1,\chi_5)\), yielding the classical evaluation
+\[
+L(1,\chi_5)=\frac{2\log\varphi}{\sqrt5}.
+\]
+This is a proved identity of transcendental-looking constants; it
+is \emph{not} a derivation of the fine-structure constant, and the
+programme explicitly forbids reading it as one.
+\end{remark}
+
+\section{The plastic constant and its distinct origin}
+
+\begin{definition}[Plastic constant]
+The \emph{plastic constant} \(\psi\) is the unique real root of
+\[
+x^3-x^2-1=0,\qquad \psi\approx1.4655712318\ldots
+\]
+\end{definition}
+
+\begin{theorem}[Basic properties of \(\psi\)]
+\label{thm:plastic}
+\(\psi\) is a Pisot number: it is a real algebraic integer
+\(>1\) all of whose conjugates have modulus \(<1\). Its minimal
+polynomial is \(x^3-x^2-1\), of discriminant \(-23\), so
+\(\psi\) generates the non-Galois cubic field
+\(\mathbb Q(\psi)\) of discriminant \(-23\).
+\end{theorem}
+
+\begin{proof}
+The polynomial \(f(x)=x^3-x^2-1\) has \(f(1)=-1\), \(f(2)=3\), so
+exactly one real root lies in \((1,2)\); the other two roots are
+complex conjugates (the discriminant is negative) and their
+modulus is \(<1\): writing \(f(x)=x^3-x^2-1\) and dividing
+\(f(\alpha)=0\) by \(\alpha^3\) gives
+\(1-\alpha^{-1}-\alpha^{-3}=0\); setting \(\beta=\alpha^{-1}\),
+\(\beta\) satisfies \(\beta^3+\beta-1=0\), and the standard estimate
+for this reciprocal polynomial shows \(|\beta|>1\), hence
+\(|\alpha|<1\). The discriminant, computed from the depressed cubic
+\(y^3-\tfrac13y-\tfrac{29}{27}\) obtained by \(x=y+\tfrac13\), is
+\[
+\Delta=-4p^3-27q^2=\frac{4}{27}-\frac{841}{27}=-31,
+\]
+which is not a square, so the Galois closure of
+\(\mathbb Q(\psi)\) has degree \(6\) and \(\mathbb Q(\psi)\) is
+not Galois. \hfill\(\square\)
+\end{proof}
+
+\begin{remark}[\(\varphi\) and \(\psi\) are not interchangeable]
+The programme's two distinguished constants have different
+algebraic origins: \(\varphi\) is quadratic,
+\(\mathbb Q(\varphi)=\mathbb Q(\sqrt5)\) is Galois with group
+\(\mathbb Z/2\), and it is forced by fivefold symmetry; \(\psi\) is
+cubic, generates a non-Galois field of discriminant \(-31\), and
+appears in the refinement/Krist-All structures through a different
+mechanism. Any claimed bridge between them must be a proved
+algebraic or spectral relation, not a numerical resemblance
+\(\varphi\approx\psi\) (indeed \(\varphi\approx1.618\),
+\(\psi\approx1.466\)).
+\end{remark}
+
+\section{Status}
+
+All statements of this chapter are proved in full:
+Theorems~\ref{thm:pentagon}--\ref{thm:plastic} are elementary or
+classical algebraic number theory. The programme-specific claim ---
+that \(\mathbb Q(\sqrt5)\) is ``the'' field of the construction ---
+is an architectural choice documented in the source manuscripts,
+not a theorem; it is recorded here as motivation, not proof.

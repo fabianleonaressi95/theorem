@@ -22,6 +22,22 @@ pdflatex main.tex
 The document compiles standalone; all sections, appendices, the TikZ
 figure and the bibliography are included from `main.tex`.
 
+## Companion volumes
+
+Each `volumes/tomoN/` is an independent `book` document:
+
+```bash
+cd volumes/tomoN
+pdflatex main.tex   # repeat until stable (2 passes suffice)
+```
+
+Volumes I–VI map onto the article as follows: the article is the
+focused research statement (Vesica → Q6 → three-phase EM → response
+function); the volumes hold the extended foundations, combinatorial
+spectra, gauge/FEEC development, phenomenology, registry of the 311
+result cards, the solved/partially-solved open problems, and the
+Sangaku/rare-source material.
+
 ## Audits / tests
 
 ```bash
