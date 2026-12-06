@@ -647,45 +647,90 @@ Per $R\gg\ell$ il termine dominante è lineare, ma la
 compattezza tende ancora a $8\sqrt2\pi$; il core finito
 non elimina quindi il problema globale.
 
-\subsection{Coordinata normalizzata di avanzamento della ODE}
-\label{subsec:xi-path-coordinate}
+\subsection{Teorema di riparametrizzazione normalizzata del cammino}
+\label{subsec:theorem-normalized-path-ode}
 
-In questa costruzione il simbolo $\xi$ indica la coordinata
-di avanzamento normalizzata, adimensionale, lungo il cammino
-di integrazione della ODE. Non è un autovalore di Q6, una
-coordinata spaziale, né il parametro $\xi$ attribuito ad altri
-modelli fisici. Se $s$ è una coordinata monotona lungo il
-cammino e $L=s_1-s_0$ la sua scala di normalizzazione,
-poniamo
+\textbf{Teorema (equivalenza per riparametrizzazione affine).}
+Siano $L>0$, $s_0\in\mathbb R$ e
+$s(\xi)=s_0+L\xi$ per $\xi\in[0,1]$. Sia
+$G:\mathcal U\times[s_0,s_0+L]\to\mathbb R^m$ continua e
+localmente lipschitziana nella prima variabile. Allora il
+problema iniziale
 \[
-  \boxed{\xi=\frac{s-s_0}{L}},\qquad 0\leq\xi\leq1.
+  \frac{dY}{ds}=G(Y,s),\qquad Y(s_0)=Y_0,
 \]
-La definizione presuppone che $s$ e $L$ siano espressi nella
-stessa unità; il loro rapporto è adimensionale. Per una
-parametrizzazione non uniforme o per un cammino non rettilineo,
-$s$ va intesa come coordinata intrinseca scelta per descrivere
-l'avanzamento, ad esempio la lunghezza d'arco.
+è equivalente, tramite la biiezione
+$s=s_0+L\xi$, al problema
+\[
+  \frac{dZ}{d\xi}
+   =L\,G\bigl(Z,s_0+L\xi\bigr),\qquad Z(0)=Y_0.
+\]
+Più precisamente, se $Y$ è soluzione del primo problema,
+$Z(\xi):=Y(s_0+L\xi)$ è soluzione del secondo; viceversa,
+ogni soluzione $Z$ del secondo definisce
+$Y(s):=Z((s-s_0)/L)$ soluzione del primo. Le due soluzioni
+hanno lo stesso percorso nello spazio degli stati e differiscono
+soltanto per la parametrizzazione.
 
-Una variabile dinamica $Y$ evolve secondo
+\textit{Dimostrazione.}
+Per la regola della catena,
 \[
-  \boxed{\frac{dY}{d\xi}=F(Y,\xi)},\qquad
-  Y(0)=Y_0.
+ \frac{dZ}{d\xi}
+ =\frac{dY}{ds}\frac{ds}{d\xi}
+ =G(Y,s)L
+ =L\,G\bigl(Z,s_0+L\xi\bigr).
 \]
-Il punto $\xi=0$ è l'inizio dell'integrazione e $\xi=1$ il
-termine del tratto normalizzato. Se si parte da un sistema
-parametrizzato da $s$,
+Inoltre $Z(0)=Y(s_0)=Y_0$. Viceversa, ponendo
+$\xi=(s-s_0)/L$ e applicando nuovamente la regola della
+catena,
 \[
-  \frac{dY}{ds}=G(Y,s),
+ \frac{dY}{ds}
+ =\frac{dZ}{d\xi}\frac{d\xi}{ds}
+ =L\,G(Z,s)\frac1L
+ =G(Y,s).
 \]
-la regola della catena dà
+L'unicità locale, garantita dalle ipotesi di Lipschitz, assicura
+che la corrispondenza tra le soluzioni è univoca sul comune
+intervallo di esistenza. \hfill$\square$
+
+\textbf{Corollario (campionamento di un cammino su Q6).}
+Sia $Q_6=T\times T$, con $T=\{0,1\}^3$, e sia
 \[
-  \frac{dY}{d\xi}
-  =L\,G\bigl(Y,s_0+L\xi\bigr).
+ h_0,h_1,\ldots,h_N,\qquad h_j\in Q_6,
 \]
-Questa riscalatura deve essere applicata anche ai termini
-della ODE e alle condizioni al contorno: non è una semplice
-rinomina del parametro se si mantiene invariata la funzione
-a destra.
+un cammino discreto di $N$ transizioni nel grafo Q6. La
+parametrizzazione uniforme
+\[
+ \xi_j=\frac jN,\qquad j=0,\ldots,N,
+\]
+è adimensionale e ordina i campioni nell'intervallo $[0,1]$.
+Per ogni mappa di osservazione assegnata
+$\mathcal O:Q_6\to\mathcal Y$, i dati
+$Y_j=\mathcal O(h_j)$ sono campioni indicizzati da $\xi_j$.
+Questa costruzione non determina da sola un'interpolazione
+continua tra i campioni, né una ODE: tali oggetti richiedono
+una regola d'interpolazione e una legge dinamica aggiuntive.
+
+\textit{Dimostrazione.}
+Poiché $N\geq1$, si ha $0\leq j/N\leq1$ e
+$\xi_{j+1}-\xi_j=1/N>0$. La successione dei parametri è
+quindi strettamente crescente e copre gli estremi $0$ e $1$.
+La composizione con $\mathcal O$ assegna a ogni stato un dato
+osservabile. Nessuna delle definizioni impone valori tra due
+indici consecutivi: esistono in generale molte interpolazioni
+compatibili con gli stessi campioni, e quindi non è selezionata
+una dinamica continua unica. \hfill$\square$
+
+\textbf{Osservazione sul parametro non affine.}
+Se $s=s(\xi)$ è assolutamente continua e strettamente
+crescente, con derivata positiva quasi ovunque, la stessa
+dimostrazione dà
+\[
+ \frac{dZ}{d\xi}
+ =s'(\xi)G\bigl(Z,s(\xi)\bigr)
+ \quad\text{quasi ovunque}.
+\]
+La forma affine è il caso in cui $s'(\xi)=L$ è costante.
 
 \subsection{Cammino discreto sugli esagrammi e parametro continuo}
 Lo spazio degli stati Q6 è l'insieme dei 64 esagrammi,
