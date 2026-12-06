@@ -5,6 +5,8 @@ from audits.nardelli_nume_checks import (
     compact_mother_identity_literal,
     page46_dn_reconstruction,
     de_aquino_dimensionless_factor,
+    de_aquino_mass_ratio,
+    de_aquino_critical_xi,
 )
 
 
@@ -45,6 +47,13 @@ class NardelliNumeChecks(unittest.TestCase):
         value = de_aquino_dimensionless_factor(2.0, 1.0, 1.5, 1.0e-21)
         self.assertTrue(math.isfinite(value))
         self.assertGreater(value, 0.0)
+
+    def test_de_aquino_mass_response_and_critical_threshold(self):
+        xi_critical = de_aquino_critical_xi()
+        self.assertAlmostEqual(xi_critical, math.sqrt(5.0) / 2.0, places=14)
+        self.assertAlmostEqual(de_aquino_mass_ratio(0.0), 1.0, places=14)
+        self.assertAlmostEqual(de_aquino_mass_ratio(xi_critical), 0.0, places=14)
+        self.assertLess(de_aquino_mass_ratio(1.2), 0.0)
 
     def test_derivative_arithmetic_discrepancy(self):
         value = 1.0 / (7.0 * 17.944 * 5.412)
