@@ -1,0 +1,46 @@
+# Temporal-interface covariance and jump identities
+
+**Record key:** TEMPORAL_INTERFACE_COVARIANCE_JUMP_2026-12-06  
+**Area:** Maxwell / Lorentzian geometry / Q6  
+**Status:** PROVED (standard conditional identities); OPEN (Q6 extension)  
+**Related research note:** `research/TEMPORAL_INTERFACES_TETRAD_SPINOR_Q6_2026-12-06.md`
+
+## Scope
+
+This record collects three standard results relevant to temporal interfaces. It does not claim a new physical law, a new spacetime metric, or a completed Q6 discretization.
+
+## 1. Coframe norm invariance
+
+Let \(e^a{}_{\mu}\) be an invertible Lorentzian coframe, \(k_\mu\) a covector, and \(k_a=e_a{}^{\mu}k_\mu\). Under a local Lorentz change of frame, the components transform in the covector representation. Since \(\Lambda^T\eta\Lambda=\eta\),
+\[
+\eta^{ab}k'_ak'_b=\eta^{ab}k_ak_b.
+\]
+
+**Proof.** This is the defining quadratic-form invariance of the Lorentz group after applying the inverse representation to the covector components. **Classification: PROVED; standard identity.**
+
+## 2. Temporal jump conditions
+
+Assume a homogeneous source-free medium with instantaneous constitutive laws \(\mathbf D=\epsilon(t)\mathbf E\), \(\mathbf B=\mu(t)\mathbf H\), and finite step discontinuities in \(\epsilon,\mu\) at \(t_0\). Assume bounded fields and no delta-supported impulsive sources. Integrating
+\[
+\nabla\times\mathbf E=-\partial_t\mathbf B,\qquad
+\nabla\times\mathbf H=\partial_t\mathbf D
+\]
+across a vanishing interval about \(t_0\) yields
+\[
+\mathbf B(t_0^+)=\mathbf B(t_0^-),\qquad
+\mathbf D(t_0^+)=\mathbf D(t_0^-).
+\]
+
+**Proof.** The time integrals of the bounded spatial curls vanish as the interval shrinks; the remaining terms are the jumps of \(\mathbf B\) and \(\mathbf D\). Delta-supported source terms would contribute finite impulses and are excluded by assumption. **Classification: PROVED under stated hypotheses.**
+
+## 3. Spatial Fourier-label conservation
+
+If the constitutive coefficients depend on time only, the Maxwell operator remains spatially translation invariant. Fourier transformation in space diagonalizes the spatial translations, so each spatial Fourier label evolves independently through the temporal quench.
+
+**Proof.** Spatial derivatives become multiplication by \(i\mathbf k\), and no coefficient mixes different spatial Fourier labels. **Classification: PROVED under spatial homogeneity.**
+
+## 4. Open Q6 extension
+
+A Q6 model with 64 vertices, 192 edges and 240 square faces does not automatically carry a Lorentzian coframe or a four-dimensional wave covector. An explicit vertex coframe, independent edge connection, gauge-covariant discrete phase derivative, constitutive operator and temporal update must be specified. A face holonomy is curvature data, not a temporal-reflection amplitude.
+
+**Classification: OPEN.** No discrete jump theorem, continuum limit, or physical validation is claimed.
