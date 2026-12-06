@@ -609,3 +609,194 @@ No common physical mechanism has been established by the group construction alon
 13. “Electric-Magnetic Duality”, Springer chapter, *The Geometry of Quantum Fields* (2025/26), source-free Maxwell equations and the duality rotation. DOI: https://doi.org/10.1007/978-3-032-09219-9_20.
 14. EPFL thesis, “Manifolds, Signals and Wavelets”, section 1.7.1, definition and representation of the planar similitude group SIM(2): https://infoscience.epfl.ch/record/56050/files/EPFL_TH3409.pdf.
 15. Eindhoven University of Technology thesis, “Geometry of the SIM(2) group”, group law and semidirect-product structure: https://pure.tue.nl/ws/files/47046081/739251-1.pdf.
+
+
+## 13. Minimal dynamical completion: Einstein–Maxwell–axion–dilaton EFT
+
+This section proposes a conventional, covariant effective field theory (EFT) in which a logarithmic scale field, electromagnetism, gravity and spinors coexist. The action is a candidate model to test, not a derivation of the Krystal/Kathara rule from established physics.
+
+### 13.1 Fields, conventions and action
+
+Work in four-dimensional Lorentzian spacetime, signature (-,+,+,+), and natural units c=ℏ=1. Let:
+- g_{μν} be the spacetime metric, with reduced Planck mass M_P;
+- A_μ be a U(1) gauge potential and F=dA;
+- σ be a dimensionless, noncompact logarithmic scale/dilaton field;
+- a be a dimensionless axion field;
+- ψ be a Dirac spinor, with vierbein e^a_μ and spin covariant derivative D_μ.
+
+A minimal action is
+\[
+S=\int d^4x\sqrt{-g}\,\bigg[
+\frac{M_P^2}{2}R
+-\frac{M_P^2}{2}(\nabla\sigma)^2
+-\frac{M_P^2}{2}e^{2\sigma}(\nabla a)^2
+-V(\sigma,a)
+-\frac14 e^{-\sigma}F_{\mu\nu}F^{\mu\nu}
+-\frac14 a F_{\mu\nu}\widetilde F^{\mu\nu}
++\mathcal L_D
+\bigg],
+\]
+where
+\[
+\widetilde F^{\mu\nu}=\frac{1}{2\sqrt{-g}}\epsilon^{\mu\nu\rho\lambda}F_{\rho\lambda},
+\]
+and
+\[
+\mathcal L_D=
+\frac{i}{2}\left[
+\bar\psi\gamma^\mu D_\mu\psi
+-(D_\mu\bar\psi)\gamma^\mu\psi
+\right]-m\bar\psi\psi.
+\]
+The scalar kinetic sector is the standard axion–dilaton sigma-model form. The gauge couplings are the standard dilaton-dependent Maxwell term and axion topological term. This family of couplings and its relation to electromagnetic duality are established in the axion–dilaton literature; see Gibbons–Rasheed and subsequent Einstein–Maxwell–scalar models. The new proposal here is to interpret σ also as the candidate logarithmic geometric scale variable.
+
+For the first audit, take V=0 or a specified nonnegative potential with a stable vacuum. Do not tune V after looking at desired data. A nonzero potential is an additional physical assumption and changes the scalar dynamics.
+
+### 13.2 Field equations
+
+Define the electric current by the matter variation convention
+\[
+\delta S_D=\int d^4x\sqrt{-g}\,J^\nu\delta A_\nu.
+\]
+The gauge equation is
+\[
+\nabla_\mu\left(e^{-\sigma}F^{\mu\nu}
++a\widetilde F^{\mu\nu}\right)=-J^\nu,
+\qquad
+\nabla_\mu\widetilde F^{\mu\nu}=0.
+\]
+The overall sign of J depends on the convention for the interaction term in \mathcal L_D; the source-free equation is unambiguous. The second equation is the Bianchi identity.
+
+The dilaton/scale equation is
+\[
+M_P^2\Box\sigma
+-M_P^2e^{2\sigma}(\nabla a)^2
+-\frac{\partial V}{\partial\sigma}
++\frac14e^{-\sigma}F_{\mu\nu}F^{\mu\nu}=0.
+\]
+The axion equation is
+\[
+M_P^2\nabla_\mu\left(e^{2\sigma}\nabla^\mu a\right)
+-\frac{\partial V}{\partial a}
+-\frac14F_{\mu\nu}\widetilde F^{\mu\nu}=0.
+\]
+These equations show exactly how electromagnetic invariants source the scalar sector. In particular, F_{\mu\nu}F^{\mu\nu} sources σ, while F_{\mu\nu}\widetilde F^{\mu\nu} sources a.
+
+The metric equation is
+\[
+M_P^2G_{\mu\nu}
+=T^{(\sigma,a)}_{\mu\nu}
++T^{(EM)}_{\mu\nu}
++T^{(D)}_{\mu\nu},
+\]
+with
+\[
+T^{(\sigma,a)}_{\mu\nu}
+=M_P^2\left[
+\nabla_\mu\sigma\nabla_\nu\sigma
++e^{2\sigma}\nabla_\mu a\nabla_\nu a
+-\frac12g_{\mu\nu}\big((\nabla\sigma)^2+e^{2\sigma}(\nabla a)^2\big)
+\right]-g_{\mu\nu}V,
+\]
+\[
+T^{(EM)}_{\mu\nu}
+=e^{-\sigma}\left(F_{\mu\rho}F_\nu{}^\rho
+-\frac14g_{\mu\nu}F_{\rho\lambda}F^{\rho\lambda}\right).
+\]
+The axion topological term a F_{\mu\nu}\widetilde F^{\mu\nu} does not contribute directly to the metric stress tensor in four dimensions when a is treated as an independent scalar, because \sqrt{-g}F\widetilde F is metric-independent. T^{(D)} is the standard symmetric Dirac stress tensor obtained by vierbein variation.
+
+### 13.3 Where the Krystal logarithmic spiral enters
+
+The source-reported geometric rule is
+\[
+r(\theta+\pi/4)=\sqrt2\,r(\theta).
+\]
+If σ is defined as the logarithmic scale, σ=\ln(r/r_0), this implies
+\[
+\sigma(\theta+\pi/4)-\sigma(\theta)=\frac12\ln2,
+\qquad
+\frac{d\sigma}{d\theta}=\frac{2\ln2}{\pi}
+\]
+for the continuous constant-rate interpolation. Consequently,
+\[
+r(\theta)=r_0e^{\sigma(\theta)}
+=r_0\,2^{2\theta/\pi}.
+\]
+This relation is a **candidate background/trajectory condition** for the scalar σ. It is not automatically an Euler–Lagrange equation of the EFT above. To claim it dynamically, one must exhibit a solution (σ(x),a(x),A_μ(x),g_{μν}(x),ψ(x)) satisfying all field equations and boundary/initial conditions, with an identifiable angular parameter θ along the relevant trajectory.
+
+Crucially, θ here is a geometric orbit parameter, not the periodic electromagnetic duality angle and not automatically the axion a. Identifying it with a compact axion would be inconsistent with the nonzero scale monodromy: after θ→θ+2π, σ shifts by 4 ln 2 and r scales by 16, whereas a compact U(1) angle returns to the same point. A consistent identification would require additional monodromy structure and its physical consequences; none is assumed in this minimal model.
+
+### 13.4 Linearized weak-field audit
+
+Around a constant vacuum σ=σ_0, a=a_0, g=η, with V and its first derivatives zero at the vacuum, write σ=σ_0+δσ and a=a_0+δa. The Maxwell kinetic coefficient is
+\[
+Z_0=e^{-\sigma_0}.
+\]
+The linearized scalar equations contain the source terms
+\[
+M_P^2\Box\,\delta\sigma
+\simeq -\frac14 e^{-\sigma_0}F_{\mu\nu}F^{\mu\nu},
+\qquad
+M_P^2e^{2\sigma_0}\Box\,\delta a
+\simeq \frac14F_{\mu\nu}\widetilde F^{\mu\nu},
+\]
+up to the chosen potential mass matrix and higher-order scalar terms. These equations make the first possible deviations from ordinary Maxwell theory explicit: scalar-mediated response to the two independent electromagnetic invariants.
+
+For a single ideal plane wave in vacuum,
+\[
+F_{\mu\nu}F^{\mu\nu}=0,\qquad
+F_{\mu\nu}\widetilde F^{\mu\nu}=0.
+\]
+Therefore a single null plane wave does not source σ or a at this leading local level. Non-null fields, superpositions, static electric/magnetic configurations, or nontrivial backgrounds must be considered to obtain nonzero scalar sources. This is an important null test, not a defect to be hidden.
+
+### 13.5 Gauge invariance, duality and conservation checks
+
+1. **U(1) gauge invariance:** the action depends on A through F, apart from the standard gauge-invariant matter coupling. The Dirac current is conserved on the matter equations.
+2. **Bianchi identity:** dF=0 follows from F=dA.
+3. **Stress-energy conservation:** diffeomorphism invariance implies covariant conservation of the total stress tensor when all field equations hold.
+4. **Duality:** for constant σ and a, the Maxwell equations can be written in terms of the constitutive two-form G=e^{-σ}{}^\star F-aF (up to convention). Electric-magnetic duality acts on the pair (F,G). With dynamical axion/dilaton fields, the natural structure is the axion–dilaton duality framework, generally organized by SL(2,R) classically and by a discrete subgroup in quantum settings with charge quantization. It is not correct to assume that the bare Maxwell U(1)_D rotation remains an independent symmetry for arbitrary fixed, spacetime-varying σ and a.
+5. **Spin and gravity:** ψ couples through the vierbein and spin connection. The action as written uses the torsion-free Levi-Civita spin connection. An independent connection or Einstein–Cartan torsion is a separate extension and must not be silently identified with this model.
+
+### 13.6 Necessary stability and phenomenology tests
+
+Before interpreting the model physically, the following must be checked:
+
+- Positive kinetic energies: the displayed scalar and Maxwell kinetic terms have the standard healthy signs for the stated signature and e^{-σ}>0.
+- Vacuum stability: specify V and verify that its Hessian at the vacuum has no tachyonic instability unless such an instability is intentionally part of the model.
+- Fifth-force/equivalence-principle constraints: if σ couples to massive matter, its range and coupling must be bounded. In the action above the Dirac mass is constant in the Einstein frame; additional σ-dependent matter masses would be a further assumption.
+- Variation of electromagnetic coupling: since the effective Maxwell coefficient is e^{-σ}, a spacetime-varying σ changes the effective gauge coupling. This is tightly constrained observationally.
+- Cosmic birefringence/axion constraints: spacetime variation of a can rotate the polarization of propagating electromagnetic radiation.
+- Gravitational tests: compare the weak-field metric and post-Newtonian limit with general relativity.
+- Quantum consistency: specify charge quantization, the periodicity of a, radiative corrections to V, and whether the classical duality group survives quantum effects.
+
+No numerical bounds are asserted here; a parameter-level phenomenological analysis is required before the model can be considered viable.
+
+### 13.7 Minimal falsifiable programme
+
+The model becomes scientifically testable only after choosing a vacuum, potential, scalar masses, and couplings. The minimum programme is:
+
+A. Set a constant background (σ_0,a_0), canonically normalize the photon and scalar fluctuations, and derive all interaction vertices.
+
+B. Derive the static field of a point charge and a magnetic dipole, including the scalar profile and the correction to the Coulomb potential.
+
+C. Derive propagation through a controlled electromagnetic background and calculate polarization rotation, dispersion and any induced birefringence.
+
+D. Derive the weak-field metric around a localized electromagnetic source and calculate the leading post-Newtonian correction.
+
+E. Compare all deviations with laboratory, astrophysical and equivalence-principle limits, reporting parameter intervals and null results.
+
+F. Only then test whether any allowed solution admits the trajectory condition dσ/dθ=2 ln 2/π. If it does not, the Krystal scaling is not dynamically realized by this EFT.
+
+### 13.8 Epistemic status
+
+- **STANDARD FORM:** Einstein gravity plus axion–dilaton–Maxwell and Dirac sectors with the displayed conventional couplings.
+- **DERIVED FROM THE ACTION:** the Euler–Lagrange equations, scalar source invariants, and null-plane-wave no-source result.
+- **PROPOSED INTERPRETATION:** σ as the logarithmic scale variable associated with the source-reported Krystal growth rule.
+- **OPEN:** whether any stable solution realizes the constant logarithmic spiral rate; whether it is compatible with precision constraints; whether a quantum completion exists.
+- **NOT CLAIMED:** a derivation of the fine-structure constant, a solution of Bell nonlocality, a new Maxwell law, or a confirmed physical aether.
+
+### 13.9 Literature
+
+16. G. W. Gibbons and D. A. Rasheed, “SL(2,R) invariance of non-linear electrodynamics coupled to an axion and a dilaton”, *Physics Letters B* 365 (1996), 46–50, arXiv:hep-th/9509141, DOI: https://doi.org/10.1016/0370-2693(95)01272-9.
+17. C. A. R. Herdeiro and J. M. S. Oliveira, “Electromagnetic dual Einstein-Maxwell-scalar models”, *Journal of High Energy Physics* (2020) 130, DOI: https://doi.org/10.1007/JHEP07(2020)130.
+18. B. Heidenreich, J. McNamara and M. Reece, “Non-standard axion electrodynamics and the dual Witten effect”, *JHEP* (2024), DOI: https://doi.org/10.1007/JHEP01(2024)120. Relevant to the distinction between continuous classical duality and quantum charge/monodromy constraints.
