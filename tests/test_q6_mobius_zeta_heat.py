@@ -28,6 +28,9 @@ def test_zeta_heat_chain_map_and_tail_certificate():
     assert residuals["D1_G1_minus_G2_D1"] < 1e-9
     assert result["d1_d0_max_abs_exact_integer"] == 0
     assert result["harmonic_kernel_dimensions"] == [1, 0, 111]
+    assert sorted(result["zeta_multipliers_1_over_zeta_1_plus_lambda"]) == [
+        "10", "12", "2", "4", "6", "8"
+    ]
     heat = result["mobius_heat_series"]
     assert heat["all_errors_below_bound_plus_1e-10"]
     assert max(heat["max_abs_error_by_degree"]) < 1e-5
