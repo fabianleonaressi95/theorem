@@ -1,0 +1,39 @@
+name: Q6 incidence validation
+
+on:
+  push:
+    branches:
+      - main
+      - data/q6-incidence-csv-artifacts
+    paths:
+      - "scripts/generate_matrices.py"
+      - "tests/test_incidence.py"
+      - "data/q6/**"
+      - ".github/workflows/q6-incidence.yml"
+  pull_request:
+    paths:
+      - "scripts/generate_matrices.py"
+      - "tests/test_incidence.py"
+      - "data/q6/**"
+      - ".github/workflows/q6-incidence.yml"
+
+jobs:
+  exact-incidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate exact incidence matrices
+        run: python scripts/generate_matrices.py
+      - name: Run exact tests
+        run: python -m unittest discover -s tests -v
+      - name: Check generated artifacts
+        run: |
+          test -s data/q6/D0.csv
+          test -s data/q6/D1.csv
+          test -s data/q6/vertices.csv
+          test -s data/q6/edges.csv
+          test -s data/q6/faces.csv
+          test -s data/q6/manifest.json
