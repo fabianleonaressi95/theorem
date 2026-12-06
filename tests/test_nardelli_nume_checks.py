@@ -1,7 +1,11 @@
 import math
 import unittest
 
-from audits.nardelli_nume_checks import (\n    compact_mother_identity_literal,\n    page46_dn_reconstruction,\n    de_aquino_dimensionless_factor,\n)
+from audits.nardelli_nume_checks import (
+    compact_mother_identity_literal,
+    page46_dn_reconstruction,
+    de_aquino_dimensionless_factor,
+)
 
 
 class NardelliNumeChecks(unittest.TestCase):
