@@ -192,6 +192,180 @@ né validati. \APER{} Restano da derivare dinamica covariante PSU,
 accoppiamento ai campi, limite continuo e predizioni quantitative.
 
 
+
+\section{Accoppiamento PSU: un modello radiale condizionale}
+\label{sec:psu-radial-coupling}
+
+Questa sezione costruisce una possibile chiusura quantitativa
+per la legge $\mu(R)=4\sqrt2\pi R$. Il risultato è una
+\emph{derivazione condizionale}: i passaggi geometrici e
+dimensionali sono esatti, mentre la scelta del profilo radiale
+e l'identificazione della frazione di impacchettamento con
+la frazione energeticamente attiva sono ipotesi fisiche da
+sottoporre a test. Non è una conseguenza già stabilita della
+relatività generale né va attribuita automaticamente al
+modello PSU pubblicato.
+
+\subsection{Unità PSU e densità di Planck}
+Sia $\ell_{\rm P}=\sqrt{\hbar G/c^3}$ la lunghezza di Planck,
+$r_{\rm P}=\ell_{\rm P}/2$ il raggio PSU e
+\[
+ V_{\rm PSU}=\frac{4\pi}{3}r_{\rm P}^3
+             =\frac{\pi}{6}\ell_{\rm P}^3,\qquad
+ m_{\rm P}=\sqrt{\frac{\hbar c}{G}}
+           =\frac{c^2\ell_{\rm P}}{G}.
+\]
+L'energia per PSU e la densità energetica locale di riferimento
+sono definite da
+\[
+ E_{\rm PSU}=m_{\rm P}c^2,\qquad
+ u_{\rm PSU}=\frac{E_{\rm PSU}}{V_{\rm PSU}}
+ =\frac{6}{\pi}\frac{c^4}{G\ell_{\rm P}^2}.
+\]
+Le unità sono $[u_{\rm PSU}]={\rm J\,m^{-3}}$.
+
+\subsection{Ipotesi di impacchettamento}
+Assumiamo, come ipotesi strutturale da verificare per la
+microgeometria PSU, un impacchettamento tridimensionale
+close-packed di sfere congruenti. La frazione massima di
+volume occupato è
+\[
+ \varphi_{\rm K}=\frac{\pi}{3\sqrt2}.
+\]
+Il valore è il risultato geometrico del problema di Keplero
+per sfere congruenti; non dimostra che i PSU fisici realizzino
+tale packing. La densità energetica coarse-grained di
+riferimento diventa
+\[
+ u_0=\varphi_{\rm K}u_{\rm PSU}
+ =\frac{\pi}{3\sqrt2}\frac{6}{\pi}
+   \frac{c^4}{G\ell_{\rm P}^2}
+ =\sqrt2\,\frac{c^4}{G\ell_{\rm P}^2}.
+\]
+Qui emerge $\sqrt2$ senza inserirlo nella legge massa--raggio:
+è il reciproco del fattore $\sqrt2$ nella densità di packing,
+dopo la cancellazione del $\pi$ presente nel volume sferico PSU.
+
+\subsection{Ipotesi di equipartizione radiale}
+Introduciamo ora la chiusura dinamica, che è il passaggio
+nuovo e non segue dal solo conteggio dei PSU:
+\[
+ \boxed{\quad u(r)=u_0\left(\frac{\ell_{\rm P}}{r}\right)^2
+ \quad (r>0).\quad}
+\]
+Essa equivale a imporre energia coarse-grained costante per
+unità di spessore radiale:
+\[
+ \frac{dE}{dr}=4\pi r^2u(r)=4\pi u_0\ell_{\rm P}^2
+ =4\pi\sqrt2\,\frac{c^4}{G}.
+\]
+È una condizione di autosimilarità sferica ($u\propto r^{-2}$),
+non una soluzione già dimostrata delle equazioni di Einstein.
+La massa-energia integrata entro la scala $R$ è
+\[
+ E(R)=\int_0^R4\pi r^2u(r)\,dr
+ =4\pi\sqrt2\,\frac{c^4}{G}R,
+\]
+e quindi, usando $E=Mc^2$,
+\[
+ \boxed{M(R)=4\sqrt2\,\pi\,\frac{c^2}{G}R},
+ \qquad
+ \boxed{\mu(R):=\frac{GM(R)}{c^2}=4\sqrt2\,\pi R}.
+\]
+In questa costruzione il fattore $4\pi$ proviene dall'integrale
+sull'angolo solido, mentre $\sqrt2$ proviene dal packing
+close-packed applicato alla densità PSU. La dipendenza lineare
+da $R$ proviene invece dall'ipotesi $u(r)\propto r^{-2}$.
+I tre ingredienti hanno quindi origini logiche distinte.
+
+\subsection{Rapporto con il conteggio olografico PSU}
+Nel conteggio geometrico PSU usuale, con la stessa convenzione
+$r_{\rm P}=\ell_{\rm P}/2$, il numero di unità superficiali
+e volumetriche è
+\[
+ N_{\rm surf}=\frac{4\pi R^2}{\pi r_{\rm P}^2}
+ =16\left(\frac{R}{\ell_{\rm P}}\right)^2,\qquad
+ N_{\rm vol}=\frac{(4\pi/3)R^3}{(4\pi/3)r_{\rm P}^3}
+ =8\left(\frac{R}{\ell_{\rm P}}\right)^3.
+\]
+Pertanto
+\[
+ \frac{N_{\rm vol}}{N_{\rm surf}}=\frac{R}{2\ell_{\rm P}},
+ \qquad
+ M_{\rm hol}=\frac{N_{\rm vol}}{N_{\rm surf}}m_{\rm P}
+ \ \Longrightarrow\ 
+ \frac{GM_{\rm hol}}{c^2}=\frac{R}{2}.
+\]
+Questa è la conseguenza algebrica del rapporto volume/superficie
+nella convenzione qui esplicitata. Non coincide con
+$\mu=4\sqrt2\pi R$. Il nuovo accoppiamento radiale sopra
+derivato è dunque un'estensione distinta del conteggio
+olografico, non una riscrittura di esso. Per identificare i
+due modelli occorre spiegare fisicamente il fattore relativo
+$8\sqrt2\pi$ e dimostrare che non è un fattore aggiunto ad hoc.
+
+\subsection{Rotazione di fase e due modi ortogonali}
+Una coppia di modi trasversi in quadratura può essere descritta
+da un vettore complesso di Jones. La fase relativa $\pi/2$
+corrisponde a moltiplicare una componente per $i$ e, ad
+ampiezze uguali, produce uno stato circolare. Ma la fase $i$
+non fissa da sola la densità energetica radiale: per campi
+lineari l'energia è quadratica nelle ampiezze e le energie
+dei modi ortogonali si sommano. Non si può quindi identificare
+automaticamente il fattore $\sqrt2$ della norma di un vettore
+con un fattore $\sqrt2$ nella massa. In questa proposta
+$\sqrt2$ è già contabilizzato tramite $\varphi_{\rm K}$;
+un ulteriore contributo dei modi di polarizzazione richiederebbe
+un Hamiltoniano PSU con normalizzazione e accoppiamenti espliciti,
+per evitare doppio conteggio.
+
+\subsection{Controlli relativistici e limiti}
+La legge implica
+\[
+ r_s(R)=\frac{2GM(R)}{c^2}=8\sqrt2\pi R.
+\]
+Se $R$ è il raggio esterno di un corpo statico ordinario, la
+superficie si troverebbe dentro il raggio di Schwarzschild:
+il modello non descrive una stella statica nel regime
+newtoniano. L'interpretazione possibile sarebbe quella di
+una regione interna/trappata o di una scala di integrazione
+non coincidente con il raggio materiale. In entrambi i casi
+occorre costruire il tensore energia-impulso completo
+$(\rho,p_r,p_t)$ e risolvere le equazioni di Einstein, verificando
+regolarità, condizioni di energia, stabilità e matching
+all'esterno. Il profilo $r^{-2}$ ha densità centrale singolare,
+anche se l'integrale della massa è finito; un cutoff PSU o un
+core regolarizzato modifica la legge esatta per $R$ dell'ordine
+di $\ell_{\rm P}$.
+
+Il limite $R\to0$ della massa integrata è nullo, ma non basta
+da solo a dimostrare il recupero dinamico di Minkowski: va
+mostrato che anche stress, campi e condizioni al contorno
+scompaiono. Una predizione distintiva del modello è
+\[
+ \frac{dM}{dR}=4\sqrt2\pi\frac{c^2}{G},
+ \qquad
+ u(r)\,r^2=\sqrt2\frac{c^4}{G},
+\]
+da confrontare con una ricostruzione indipendente della
+densità/energia radiale. Se questa seconda relazione non è
+sostenuta da un'equazione di stato o da dati, il coefficiente
+resta condizionale.
+
+\subsection{Stato epistemico}
+\textbf{STANDARD:} definizioni di $\ell_{\rm P}$ e $m_{\rm P}$,
+volume sferico PSU e densità massima di packing di sfere
+congruenti. \textbf{DERIVATO CONDIZIONALMENTE:} la legge
+$\mu=4\sqrt2\pi R$ segue esattamente dalle ipotesi di
+close-packing energetico e profilo $u\propto r^{-2}$ esposte.
+\textbf{IPOTESI PSU:} che i PSU fisici siano sfere non
+sovrapposte con packing close-packed e che la loro densità
+energetica coarse-grained segua quel profilo radiale.
+\textbf{APERTO:} derivazione del profilo da un'azione/Hamiltoniana
+PSU covariante, soluzione Einstein con pressioni e stabilità,
+regolarizzazione del core e verifica osservativa. Il risultato
+non è una conferma sperimentale della PSU.
+
 \section{Newton, Einstein e la relazione massa--scala}
 \label{sec:newton-einstein-mass-scale}
 
@@ -394,6 +568,7 @@ University of Chicago Press, 1984.
 \bibitem{EHT2022} Event Horizon Telescope Collaboration,
 \textquotedblleft First Sagittarius A* Event Horizon Telescope Results. VI. Testing the Black Hole Metric\textquotedblright,
 Astrophysical Journal Letters 930 (2022), L17.
+\bibitem{Hales2005} T. C. Hales, \textquotedblleft A proof of the Kepler conjecture\textquotedblright, Annals of Mathematics 162 (2005), 1065--1185, doi:10.4007/annals.2005.162.1065.
 \bibitem{HarameinPSU} N. Haramein, Planck Spherical Units proposal.
 A precise source version must be fixed for quantitative attribution;
 the proposal is cited as a research hypothesis, not as validated
