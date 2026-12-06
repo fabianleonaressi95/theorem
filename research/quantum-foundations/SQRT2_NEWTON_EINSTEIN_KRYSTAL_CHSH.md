@@ -800,3 +800,155 @@ F. Only then test whether any allowed solution admits the trajectory condition d
 16. G. W. Gibbons and D. A. Rasheed, “SL(2,R) invariance of non-linear electrodynamics coupled to an axion and a dilaton”, *Physics Letters B* 365 (1996), 46–50, arXiv:hep-th/9509141, DOI: https://doi.org/10.1016/0370-2693(95)01272-9.
 17. C. A. R. Herdeiro and J. M. S. Oliveira, “Electromagnetic dual Einstein-Maxwell-scalar models”, *Journal of High Energy Physics* (2020) 130, DOI: https://doi.org/10.1007/JHEP07(2020)130.
 18. B. Heidenreich, J. McNamara and M. Reece, “Non-standard axion electrodynamics and the dual Witten effect”, *JHEP* (2024), DOI: https://doi.org/10.1007/JHEP01(2024)120. Relevant to the distinction between continuous classical duality and quantum charge/monodromy constraints.
+
+
+## 14. Explicit radial solution: a static point charge sources the scale field
+
+We now solve a concrete sector of the EFT rather than merely listing a test programme. This is a controlled probe-field calculation: Minkowski spacetime, a static point electric charge, vanishing axion, no magnetic charge, and negligible gravitational backreaction. The point-source solution is valid only outside the unresolved charge core and wherever the scalar remains finite.
+
+### 14.1 Reduced field equations
+
+Set
+\[
+g_{\mu\nu}=\eta_{\mu\nu},\qquad a=0,\qquad \psi=0,\qquad V=0,
+\]
+and take a static spherically symmetric electric field
+\[
+\mathbf E(r)=E(r)\,\hat{\mathbf r},\qquad \sigma=\sigma(r).
+\]
+With signature (-,+,+,+), \(F_{\mu\nu}F^{\mu\nu}=-2E^2\). The source-free radial Maxwell equation outside the charge is
+\[
+r^2e^{-\sigma(r)}E(r)=q,\qquad q\equiv\frac{Q}{4\pi},
+\]
+so
+\[
+E(r)=\frac{q\,e^{\sigma(r)}}{r^2}.
+\]
+The dilaton equation reduces to
+\[
+M_P^2\left(\sigma''+\frac2r\sigma'\right)
+=\frac12e^{-\sigma}E^2
+=\frac{q^2}{2r^4}e^\sigma.
+\]
+Thus
+\[
+\boxed{\sigma''+\frac2r\sigma'
+=\frac{q^2}{2M_P^2r^4}e^\sigma.}
+\]
+
+### 14.2 Exact reduction and solution in the probe approximation
+
+Introduce \(u=1/r\). Since
+\[
+\sigma''(r)+\frac2r\sigma'(r)=u^4\frac{d^2\sigma}{du^2},
+\]
+the radial equation becomes the Liouville-type ordinary differential equation
+\[
+\frac{d^2\sigma}{du^2}
+=\frac{q^2}{2M_P^2}e^\sigma.
+\]
+Impose asymptotic boundary conditions
+\[
+\sigma(0)=\sigma_\infty,\qquad
+\left.\frac{d\sigma}{du}\right|_{u=0}=0.
+\]
+The second condition sets the independent homogeneous \(1/r\) scalar-charge mode to zero. The resulting solution is
+\[
+\boxed{
+\sigma(r)=\sigma_\infty
+-2\ln\!\cos\!\left(
+\frac{|q|e^{\sigma_\infty/2}}{2M_P r}
+\right)
+}
+\]
+on the exterior branch where the cosine is positive. Define
+\[
+r_*=\frac{|q|e^{\sigma_\infty/2}}{2M_P}.
+\]
+Then
+\[
+e^{\sigma(r)}=e^{\sigma_\infty}\sec^2(r_*/r),
+\qquad
+\boxed{E(r)=\frac{q e^{\sigma_\infty}}{r^2}\sec^2(r_*/r).}
+\]
+This is an exact solution of the reduced flat-background radial equations for \(r>2r_*/\pi\), not an exact solution of the full Einstein–Maxwell–dilaton system.
+
+### 14.3 Weak-field expansion and correction to Coulomb's law
+
+For \(r\gg r_*\),
+\[
+\sigma(r)=\sigma_\infty+\frac{r_*^2}{r^2}
++O(r^{-4}),
+\]
+and
+\[
+E(r)=\frac{q e^{\sigma_\infty}}{r^2}
+\left[1+\frac{r_*^2}{r^2}+O(r^{-4})\right].
+\]
+Since \(r_*^2=q^2e^{\sigma_\infty}/(4M_P^2)\),
+\[
+\boxed{
+E(r)=\frac{q e^{\sigma_\infty}}{r^2}
++\frac{q^3e^{2\sigma_\infty}}{4M_P^2r^4}
++O(r^{-6}).
+}
+\]
+The electrostatic potential with \(A_0(\infty)=0\), \(E=-dA_0/dr\), is therefore
+\[
+\boxed{
+A_0(r)=\frac{q e^{\sigma_\infty}}{r}
++\frac{q^3e^{2\sigma_\infty}}{20M_P^2r^3}
++O(r^{-5}).
+}
+\]
+For a test charge Q_test, the corresponding potential energy is Q_test A_0(r), with the sign determined by the charge product. The leading deviation in this specified model is proportional to \(r^{-3}\) in the potential and \(r^{-4}\) in the electric field.
+
+The expansion parameter is \(r_*^2/r^2\). The correction is meaningful only where this parameter is small and the point-source approximation is valid.
+
+### 14.4 What the solution does and does not say about the Krystal spiral
+
+The radial solution is a function of r only. It does **not** contain an angular variable θ and therefore does not derive
+\[
+\frac{d\sigma}{d\theta}=\frac{2\ln2}{\pi}.
+\]
+It instead gives
+\[
+\sigma(r)-\sigma_\infty=-2\ln\cos(r_*/r),
+\]
+which is not a logarithmic spiral law. The scalar field is sourced by the electric invariant \(F^2\), but this source alone does not generate the Kathara angular growth rule.
+
+The exact radial branch becomes singular when
+\[
+r_*/r=\pi/2,\qquad r=2r_*/\pi.
+\]
+This marks breakdown of the point-source/probe-field solution; it is not evidence for a physical core, black hole, or new object. Gravitational backreaction, finite source size and ultraviolet completion must be included before interpreting this region.
+
+### 14.5 Null comparison: a single plane wave
+
+For a single vacuum plane wave both invariants vanish:
+\[
+F_{\mu\nu}F^{\mu\nu}=0,\qquad
+F_{\mu\nu}\widetilde F^{\mu\nu}=0.
+\]
+With constant asymptotic scalar data, the scalar equations admit constant \(\sigma\) and \(a\) in this sector. Thus the same EFT predicts:
+- a nonzero radial dilaton profile around a static electric charge;
+- no local dilaton/axion sourcing by one ideal null plane wave.
+
+This difference follows from the Lorentz invariants, not from an assumed 90-degree phase rule.
+
+### 14.6 Next exact step: include gravity
+
+The probe approximation omits the scalar and electromagnetic stress tensors from the metric equations. The full static spherical problem requires a metric ansatz, for example
+\[
+ds^2=-N(r)e^{-2\delta(r)}dt^2
++N(r)^{-1}dr^2+r^2d\Omega^2,
+\]
+and simultaneous integration of the independent Einstein, Maxwell and dilaton radial equations with regular-horizon or regular-core boundary conditions. The flat-background expression above is the asymptotic starting point for that calculation, not its substitute.
+
+### 14.7 Status
+
+- **DERIVED EXACTLY:** the reduced radial ODE and its cosine solution under the stated boundary conditions.
+- **DERIVED ASYMPTOTICALLY:** the leading corrections to the electric field and Coulomb potential.
+- **STANDARD LIMIT:** constant \(\sigma=\sigma_\infty\) recovers Maxwell theory with a rescaled constant gauge coupling.
+- **NOT DERIVED:** a Kathara logarithmic spiral, a 45-degree growth law, a new value of the fine-structure constant, or a full gravitating charged solution.
+- **OPEN:** finite-size source matching, full Einstein backreaction, stability, and experimental bounds on the effective scalar-mediated correction.
