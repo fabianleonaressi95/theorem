@@ -717,3 +717,112 @@ do not validate the astrophysical emission or plasma model.
   force-free/GRMHD magnetosphere and integrate the full polarized transfer
   equation; then fit multi-frequency Stokes data. No \(\sqrt2\) prediction
   is obtained by this benchmark.
+
+
+## 11. Maxwell-derived current: controlled far-zone Kerr monopole benchmark
+
+The next step must not label a prescribed toroidal magnetic field as a
+self-consistent magnetosphere. A useful intermediate check is the
+far-zone Michel monopole: Maxwell's equations determine its charge and
+current from the field itself. We tie its field-line angular velocity to
+the leading-order, impedance-matched Kerr value
+[
+r_+=M(1+sqrt{1-a_*^2}),qquad
+Omega_H=rac{a_*}{2r_+},qquad
+Omega_F=rac{Omega_H}{2},
+]
+where (a_*=a_K/M). The choice (Omega_FsimeqOmega_H/2) is the
+standard leading-order split-monopole benchmark; it is not imposed as an
+exact result at arbitrary spin.
+
+In the asymptotically flat orthonormal spherical frame, on one hemisphere,
+take
+[
+B_{hat r}=rac{B_0}{r^2},qquad
+E_{hat	heta}=-rac{Omega_F B_0sin	heta}{r},qquad
+B_{hatphi}=-rac{Omega_F B_0sin	heta}{r},
+]
+with other components zero. In Gaussian units, for a stationary field,
+[
+4piho=
+ablacdotmathbf E,qquad
+4pimathbf J=
+abla	imesmathbf B.
+]
+Direct differentiation gives
+[
+ho=J_{hat r}
+=-rac{Omega_F B_0cos	heta}{2pi r^2},
+qquad J_{hat	heta}=J_{hatphi}=0.
+]
+Thus the charge and radial current are Maxwell-derived, not freely
+specified. Moreover,
+[
+mathbf Ecdotmathbf B=0,qquad
+B^2-E^2=rac{B_0^2}{r^4}>0,
+]
+and the force-free Lorentz force vanishes:
+[
+homathbf E+mathbf J	imesmathbf B=0.
+]
+This is an exact algebraic check for this asymptotic monopole field in flat
+spherical geometry.
+
+### Reproducible calculation
+
+New script:
+`research/quantum-foundations/kerr_bz_far_zone_current.py`
+
+Run:
+```bash
+python research/quantum-foundations/kerr_bz_far_zone_current.py \
+  --spin 0.7 --nr 12 --ntheta 9 --output bz_far_zone_current.csv
+```
+
+The program samples the far zone, writes the fields and Maxwell-derived
+sources to CSV, and checks the force-free residual, (Ecdot B), and
+magnetic dominance. It is intentionally transparent and uses no fitted
+current profile.
+
+### What this calculation establishes—and what it does not
+
+- **DERIVED / NUMERICALLY_CHECKED:** for the stated asymptotic monopole ansatz,
+  Maxwell's equations give the displayed (ho) and (mathbf J), and the
+  force-free algebraic residual vanishes to floating-point precision.
+- **MODEL-DEPENDENT:** the monopolar flux geometry and the leading-order
+  (Omega_F=Omega_H/2) prescription.
+- **NOT A KERR SOLUTION:** the fields above are the asymptotically flat
+  Michel monopole, with Kerr spin entering only through (Omega_F). They
+  do not solve the curved-space Kerr Grad–Shafranov equation, do not enforce
+  horizon regularity, and do not cross both Kerr light surfaces.
+- **CURRENT SHEET:** a physical split monopole reverses polarity across the
+  equator and requires an equatorial current sheet. The script works on one
+  hemisphere and excludes the distributional sheet current. A true global
+  solution must resolve or model that sheet.
+- **OPEN:** solve the stationary axisymmetric Kerr force-free Grad–Shafranov
+  problem for the flux function (Psi(r,	heta)), field-line angular
+  velocity (Omega_F(Psi)), and poloidal current (I(Psi)), with
+  regularity at the horizon and both light surfaces and specified outer
+  boundary data. Only after this step should the current be inserted into
+  polarized radiative transfer and the axion–dilaton equations.
+
+The distinction is essential. The earlier Stokes benchmark remains a
+NUMERICALLY_VERIFIED ray-transport prototype with prescribed emission and
+Faraday screen. This section adds a Maxwell-consistent asymptotic current
+benchmark, not yet a self-consistent Kerr magnetosphere. No (sqrt2)
+dilaton law or new polarimetric prediction follows from this approximation.
+
+### References for the force-free benchmark
+
+13. R. D. Blandford and R. L. Znajek, “Electromagnetic extraction of energy
+from Kerr black holes,” *MNRAS* 179 (1977) 433–456,
+https://doi.org/10.1093/mnras/179.3.433.
+14. I. Contopoulos, D. Kazanas and D. B. Papadopoulos, “The force-free
+magnetosphere of a rotating black hole,” *ApJ* 765 (2013) 113,
+https://doi.org/10.1088/0004-637X/765/2/113. The stationary force-free
+solution determines the field-line angular velocity and poloidal current
+through global regularity conditions at the two light surfaces.
+15. Z. Pan and C. Yu, “Analytic properties of force-free jets in the Kerr
+spacetime—I,” *ApJ* 812 (2015) 57,
+https://doi.org/10.1088/0004-637X/812/1/57. Perturbative split-monopole
+solutions and current constraints in Kerr.
