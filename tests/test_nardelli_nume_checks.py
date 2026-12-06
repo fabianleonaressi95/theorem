@@ -1,0 +1,38 @@
+import math
+import unittest
+
+from audits.nardelli_nume_checks import compact_mother_identity_literal
+
+
+class NardelliNumeChecks(unittest.TestCase):
+    def test_dn_normalization(self):
+        dn = 2.0 * math.sqrt(2.0) / math.pi
+        self.assertAlmostEqual(math.pi**2 * dn**2, 8.0, places=13)
+        self.assertAlmostEqual((math.pi**2 * dn**2) ** 4, 4096.0, places=10)
+
+    def test_root_seven_fixed_points_are_zero_and_one(self):
+        # x^(1/7) = x for x >= 0 iff x is 0 or 1.
+        for x in (0.0, 1.0):
+            self.assertAlmostEqual(x ** (1.0 / 7.0), x)
+        for x in (0.5, 1.618665, 2.0):
+            self.assertNotAlmostEqual(x ** (1.0 / 7.0), x, places=8)
+
+    def test_arithmetic_closure_is_not_golden_ratio(self):
+        value = 5825.0 ** (1.0 / 18.0)
+        phi = (1.0 + math.sqrt(5.0)) / 2.0
+        self.assertAlmostEqual(value, 1.6187623962596995, places=13)
+        self.assertGreater(abs(value - phi), 7.0e-4)
+
+    def test_cmmi_literal_does_not_match_declared_value(self):
+        value = compact_mother_identity_literal()
+        self.assertAlmostEqual(value, 0.008686996700095402, places=14)
+        self.assertGreater(abs(value - 1.6181840272), 1.0)
+
+    def test_derivative_arithmetic_discrepancy(self):
+        value = 1.0 / (7.0 * 17.944 * 5.412)
+        self.assertAlmostEqual(value, 0.001472, places=5)
+        self.assertGreater(abs(value - 0.0423), 0.04)
+
+
+if __name__ == "__main__":
+    unittest.main()
