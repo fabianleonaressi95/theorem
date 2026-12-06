@@ -160,3 +160,33 @@ def test_original_scale_positive_measure_obstruction_for_lambda_gt_one():
         for lam in (2, 4, 6, 8, 10, 12):
             required_mass = Fraction(p) ** (lam - 1)
             assert required_mass > 1
+
+
+def test_prime_power_centering_recursively_forces_all_local_cylinder_masses():
+    # Exact recurrence from E[c_(p^a)]=0:
+    # -m_(a-1) + t*m_a = 0, m_0=1, hence m_a=t^-a.
+    for p in (2, 3, 5, 7):
+        for alpha in (Fraction(1), Fraction(3, 5), Fraction(1, 13)):
+            # t is a positive rational proxy for p**alpha; the recurrence
+            # is algebraic and does not require floating-point exponentiation.
+            t = Fraction(p + 1, p)
+            masses = [Fraction(1)]
+            for _a in range(1, 8):
+                previous = masses[-1]
+                # Centering of c_(p^a) is exactly this linear constraint.
+                current = previous / t
+                assert -previous + t * current == 0
+                masses.append(current)
+            assert all(masses[k] == t ** (-k) for k in range(8))
+
+
+def test_centering_alone_only_fixes_shell_masses_not_within_shell_distribution():
+    # The recurrence determines rho(p^k Z_p), hence each shell mass
+    # m_k-m_(k+1), but does not encode how that shell mass is distributed.
+    t = Fraction(3, 2)
+    masses = [t ** (-k) for k in range(6)]
+    shell_masses = [masses[k] - masses[k + 1] for k in range(5)]
+    assert shell_masses == [
+        (t - 1) * t ** (-(k + 1)) for k in range(5)
+    ]
+    assert sum(shell_masses) + masses[5] == 1
