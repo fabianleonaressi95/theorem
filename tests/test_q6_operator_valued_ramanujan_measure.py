@@ -7,7 +7,7 @@ from fractions import Fraction
 from math import gcd
 
 
-PRIMES = (2, 3, 5, 7, 11, 13)
+PRIMES = (2, 3, 5, 7, 11, 13, 17, 19)
 
 
 def mobius(n: int) -> int:
