@@ -247,8 +247,10 @@ i diedri a arccos(1/3). Il diedro costante NON implica omotetia.
 2. ~~Chiusura Φ(q)=0 e rank DΦ=293~~ **FATTO** (§8): rank 293
    certificato indipendentemente, s_293=0.009951.
 3. ~~Ramo 1-DOF~~ **FATTO** (§8): arco 2.02, residui 1e-13, d_min
-   monotono, nessuna collisione proxy. Manca solo la certificazione
-   volumetrica (aste VC e lati esagono come segmenti, non landmark).
+   monotono. **Collisioni volumetriche: FATTO** (§10.1): zero
+   intersezioni su ~85 configurazioni (43 di ramo + midpoint),
+   distanza minima globale 21.13 mm. Resta solo la certificazione
+   interval-arithmetic e l'ingombro reale di DAP/VTX (oggi punti).
 4. Mappa esagono→qubit e raccordo Q6: la corrispondenza celle Q6 ↔
    celle Jitterbug resta **OPEN** (§10, M4). La deformazione metrica
    g_{μν}(q) è non conforme (strain ~1%) con scheletro vertici
@@ -259,6 +261,29 @@ i diedri a arccos(1/3). Il diedro costante NON implica omotetia.
    trasporto.
 
 ## 10. Analisi delle leggi di risposta sul ramo (T171 + moduli M1–M4)
+
+### 10.1 Certificazione volumetrica delle collisioni
+
+Script `scripts/audit_jitterbug_volumetric_collisions.py`. Primitive
+per corpo: esagoni come piastre convesse zero-spessore (6 vertici in
+ordine ciclico azimutale), bracci VC come segmenti C→V, DAP e VTX come
+punti (ingombro non specificato nella rev. 0.3 — limite dichiarato).
+Distanze esatte segmento-segmento (Ericson), segmento-piatto con
+test di foratura, distanza poligono-polinomio con controlli in entrambe
+le direzioni. Le coppie connesse da giunti (stesso anchor fisico:
+M_e, C_{f,a}, V_v) sono escluse; una foratura conta solo se il punto di
+attraversamento è lontano >1e-6 mm dagli anchor condivisi.
+
+Campioni: 43 configurazioni di ramo + midpoint lineari in q
+(residuo di chiusura <1e-7) = ~85 configurazioni, arco 0→2.02.
+
+**Risultato**: zero forature, distanza minima globale **21.13 mm**
+(in declino monotono da 21.32, coerente col proxy landmark);
+minimi per classe: seg-seg 21.13, seg-hex 21.13, hex-hex 21.31,
+pt-prim 28.87 (= lunghezza braccio VC). **Il meccanismo è libero da
+intersezioni sull'intero ramo certificato** nel modello a piastre
+zero-spessore. Limiti: campionamento denso (non aritmetica a
+intervalli), spessore dei corpi nullo, DAP/VTX puntiformi.
 
 Script `scripts/audit_jitterbug_branch_response_laws.py` applica il
 ramo certificato (qs salvati, 43 configurazioni) ai quattro moduli:
