@@ -191,14 +191,23 @@ J=sum_{r,s}J_{rs}
 ]
 is an isometry and intertwines both cyclic generators.
 
-The implementation fixes the basis convention so that
-[
-J|000;000angle
-=rac1{sqrt{180}}sum_{v=1}^{60}sum_{a=1}^{3}|v,aangle.
-]
-Thus the K'un reference basis vector is mapped to the uniform global
-reference vector. This is a chosen normalization of the intertwiner,
-not a unique consequence of the abstract representation theorem.
+The implementation distinguishes the normalized constant vector
+\[
+q_0=\frac1{8}\sum_{x\in T\times T}|x\rangle
+\]
+from the K'un basis state \(|000;000\rangle\). The former is the
+zero mode of the connected Q6 graph Laplacian; the latter is a
+distinguished invariant reference state, but is not spatially uniform.
+The intertwiner is normalized by
+\[
+Jq_0=\Omega_{180}
+=\frac1{\sqrt{180}}\sum_{v=1}^{60}\sum_{a=0}^{2}|v,a\rangle.
+\]
+Consequently
+\[
+|\langle\Omega_{180},J|000;000\rangle|=1/8,
+\]
+so K'un and the graph-Laplacian constant mode remain distinct.
 
 ## 5. Laplacians and invariant sectors
 
@@ -231,13 +240,75 @@ L_{Q6}=6I_{64}-sum_{j=1}^{6}X_j
 ]
 commutes with (U_L) and (U_U), so its nine Q6 sectors are invariant.
 
-**Important limitation:** the constructed (J) intertwines the two group representations, not the graph Laplacians:
-[
-L_{mathrm{mix}}J=JL_{Q6}
-]
-is not asserted or tested. A spectral or chain-level transfer requires an additional construction.
+## 6. Equivariant chain-level lift
 
-## 6. Dodecahedron capacity obstruction
+Let \(Q^{(2)}\) be the cubical 2-skeleton of the six-cube. Its
+oriented chain dimensions are
+\[
+(\dim C_0^Q,\dim C_1^Q,\dim C_2^Q)=(64,192,240).
+\]
+Let \(X^{(2)}\) be the 2-skeleton of the product of the truncated
+icosahedral sphere with the internal three-cycle. Its cells are:
+- vertices: \(60\cdot3=180\);
+- edges: \(90\cdot3+60\cdot3=450\);
+- faces: \(32\cdot3+90\cdot3=366\).
+
+Thus
+\[
+(\dim C_0^X,\dim C_1^X,\dim C_2^X)=(180,450,366).
+\]
+For a spatial edge \(e\) and internal edge \(f\), the product
+boundary uses the Koszul sign:
+\[
+\partial(e\times f)=\partial e\times f-e\times\partial f.
+\]
+The audit constructs all 366 target 2-cells and checks
+\(\partial_1^X\partial_2^X=0\).
+
+Write \(B_1^Q:C_1^Q\to C_0^Q\) and
+\(B_1^X:C_1^X\to C_0^X\) for the oriented graph-boundary matrices.
+The six-cube and product graph are connected. Since \(J\) maps
+normalized constants to normalized constants, every column of
+\(JB_1^Q\) has zero sum and lies in \(\operatorname{im}B_1^X\).
+
+Define
+\[
+F_0=J,\qquad
+F_1=(B_1^X)^+JB_1^Q,\qquad
+F_2=0,
+\]
+where \((B_1^X)^+\) is the Moore--Penrose pseudoinverse. Then
+\[
+B_1^XF_1=F_0B_1^Q.
+\]
+Furthermore, because \(B_1^QB_2^Q=0\),
+\[
+F_1B_2^Q=(B_1^X)^+JB_1^QB_2^Q=0
+=B_2^XF_2.
+\]
+Therefore \((F_0,F_1,F_2)\) is a chain map. The pseudoinverse is
+equivariant under the orthogonal signed-permutation actions, so the
+chain map intertwines both cyclic generators in degrees zero and one;
+the degree-two zero map is equivariant trivially.
+
+**Crucial limitation:** this is the canonical minimum-norm boundary
+lift. It annihilates every source 1-cycle:
+\[
+F_1\ker B_1^Q=0.
+\]
+In particular, it transfers none of the 129-dimensional Q6 cycle
+space, nor the 111-dimensional second homology of the Q6 2-skeleton.
+It is a valid equivariant chain map, but it is not a Hodge-harmonic
+transfer and does not establish equivalence of the two Laplacians.
+A nontrivial map on cycle and face sectors requires a further
+equivariant embedding of \(\operatorname{im}B_2^Q\) into the target
+2-boundary space, with separate control of harmonic 2-cycles.
+
+The target is a 2-skeleton of \(S^2\times S^1\), while the source is
+the 2-skeleton of the six-cube. Their homology is not the same; the
+construction deliberately does not conceal that difference.
+
+## 7. Dodecahedron capacity obstruction
 
 If one uses only the 20 dodecahedral vertices and the same three-state
 internal factor, the mixed sector dimensions are (8,6,6) in each
@@ -251,7 +322,7 @@ The truncated icosahedron resolves this representation-capacity
 obstruction: its spatial character multiplicities are (20,20,20),
 large enough for every Q6 sector.
 
-## 7. Interpretation and epistemic boundaries
+## 8. Interpretation and epistemic boundaries
 
 - The dodecahedron and icosahedron are dual polyhedra.
 - The truncated icosahedron is the soccer-ball geometry obtained by
