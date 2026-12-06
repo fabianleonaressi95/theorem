@@ -249,6 +249,58 @@ i diedri a arccos(1/3). Il diedro costante NON implica omotetia.
 3. ~~Ramo 1-DOF~~ **FATTO** (§8): arco 2.02, residui 1e-13, d_min
    monotono, nessuna collisione proxy. Manca solo la certificazione
    volumetrica (aste VC e lati esagono come segmenti, non landmark).
-4. Mappa esagono→qubit e deformazione metrica g_{μν}(q): il test di
-   similitudine mostra deformazione non conforme (~1% sulle distanze
-   M/C) con scheletro vertici rigido — g_{μν}(q) è non banale.
+4. Mappa esagono→qubit e raccordo Q6: la corrispondenza celle Q6 ↔
+   celle Jitterbug resta **OPEN** (§10, M4). La deformazione metrica
+   g_{μν}(q) è non conforme (strain ~1%) con scheletro vertici
+   rigidamente simile — g_{μν}(q) non banale.
+5. Dinamica: Green–Kubo e Liouville sono solo proxy arco-tempo;
+   serve un modello dinamico (tempo fisico, misura stazionaria,
+   struttura simplettica) prima di qualsiasi coefficiente di
+   trasporto.
+
+## 10. Analisi delle leggi di risposta sul ramo (T171 + moduli M1–M4)
+
+Script `scripts/audit_jitterbug_branch_response_laws.py` applica il
+ramo certificato (qs salvati, 43 configurazioni) ai quattro moduli:
+
+**M1 — gradienti–baricentri e metrica.** Covarianza Σ(s) dei 42
+landmark di supporto, velocità baricentrica dc/ds, gradiente effettivo
+g*(s)=Σ⁻¹ċ. Deformazione non conforme misurata come strain
+eps_ij = d_ij/(λ_V d_ij⁰)−1: rms 2.7e-3, max 1.2e-2 a arco 2.02.
+Frazione normale della velocità dei baricentri di faccia: media 0.12 —
+la risposta baricentrica non è puramente tangenziale.
+
+**M2 — Green–Kubo (proxy arco-tempo).** Osservabile stress = campo di
+strain non conforme (861 componenti). C(0)=5.7e-4, integrale
+eta_gk_proxy = −7.7e-4 (unità strain²·arco): **NON** una viscosità —
+il parametro è pseudo-arclength, non tempo fisico, e nessuna misura
+di fluttuazione-dissipazione è stata identificata. 43 campioni:
+indicativo, non statistico.
+
+**M3 — Liouville.** L = d/ds lungo il ramo: (e^{sL}f)(q₀)=f(q(s)).
+Quantità conservate: i 12 diedri (L δ_e = 0, drift ~4e-14°) — il moto
+è tangente all'intersezione di 12 ipersuperfici di livello
+(superintegrabilità geometrica). Nessuna struttura simplettica/energy
+identificata: generatore cinematico, non Hamiltoniano.
+
+**M4 — Q6/ipercubica.** Olonomia frame-field: invariata lungo il ramo
+(diedri costanti ⇒ angoli di sviluppo costanti: 120°/vertice,
+720° totale). Corrispondenza celle Q6 (240 quadrati) ↔ celle Jitterbug:
+**OPEN** — nessuna mappa estabele; Q6 skeleton non è una varietà
+cubica chiusa.
+
+**T171 — legge di risposta baricentrica mediata dalla covarianza**
+(teorema autonomo, PROVED come identità; verificato numericamente):
+
+- dc/dτ = Cov_p(v,φ): errore FD 1.1e-5 (potenziale non affine);
+- caso affine dc/dτ = Σg: errore 7.0e-8;
+- ∇log Z = c: errore 6.9e-10; ∇²log Z = Σ: Hessiano PSD,
+  eig_min = +810 (convessità verificata);
+- bound ||Σ||_op ≤ D²/4: verificato (952 ≤ 5000);
+- spettri per faccia: i 6 landmark esagonali hanno covarianza
+  **isotropica nel piano** (λ₁/λ₂ = 1.000, autovettore minimo
+  allineato alla normale con |cos| = 1.0000) — il esagono rigido
+  mantiene la simmetria esagonale lungo tutto il ramo;
+- la deformazione M/C non conforme NON si riflette nella covarianza
+  per-faccia (che resta isotropa): agisce sulle relazioni fra facce,
+  non sulla forma interna dell'esagono.
