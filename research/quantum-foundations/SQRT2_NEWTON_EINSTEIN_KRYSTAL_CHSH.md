@@ -952,3 +952,159 @@ and simultaneous integration of the independent Einstein, Maxwell and dilaton ra
 - **STANDARD LIMIT:** constant \(\sigma=\sigma_\infty\) recovers Maxwell theory with a rescaled constant gauge coupling.
 - **NOT DERIVED:** a Kathara logarithmic spiral, a 45-degree growth law, a new value of the fine-structure constant, or a full gravitating charged solution.
 - **OPEN:** finite-size source matching, full Einstein backreaction, stability, and experimental bounds on the effective scalar-mediated correction.
+
+
+## 15. Full gravitating solution: static electric Einstein–Maxwell–dilaton black hole
+
+The probe-field calculation in §14 is now replaced, for the black-hole sector, by an exact solution of the coupled Einstein, Maxwell and dilaton equations. This is the single-electric-charge Gibbons–Maeda family in the normalization of the action used here.
+
+### 15.1 Match the coupling before importing the solution
+
+Set the axion, fermions and scalar potential to zero. The relevant action is
+\[
+S=\int d^4x\sqrt{-g}\left[
+\frac{M_P^2}{2}R-\frac{M_P^2}{2}(\nabla\sigma)^2
+-\frac14e^{-\sigma}F_{\mu\nu}F^{\mu\nu}
+\right].
+\]
+Compare with the standard EMD convention
+\[
+S_{\rm EMD}=\int d^4x\sqrt{-g}\left[
+\frac{M_P^2}{2}R-\frac{M_P^2}{2}(\nabla\phi)^2
+-\frac14e^{-2\lambda\phi}F^2
+\right].
+\]
+Thus \(\phi=\sigma\), \(2\lambda=1\), and \(\lambda=1/2\). In the parameterization used by Loges, Noumi and Shiu,
+\[
+h=\frac{2}{1+2\lambda^2}=\frac43.
+\]
+This coupling identification is essential: the string value \(\lambda^2=1/2\) is not our value \(\lambda^2=1/4\).
+
+For compact formulas set \(\sigma_\infty=0\). A nonzero constant asymptotic value is restored by shifting the scalar and rescaling the gauge field/charge normalization.
+
+### 15.2 Exact solution
+
+Use the static, spherical ansatz
+\[
+ds^2=-f(r)dt^2+\frac{dr^2}{f(r)}
++\mathcal R(r)^2d\Omega_2^2,
+\]
+and define
+\[
+H(r)=1+\frac{P}{r},\qquad P\geq0,\qquad \xi>0.
+\]
+The complete fields are
+\[
+\boxed{f(r)=\left(1-\frac{2\xi}{r}\right)H(r)^{-4/3},}
+\]
+\[
+\boxed{\mathcal R(r)^2=r^2H(r)^{4/3},}
+\]
+\[
+\boxed{\sigma(r)=-\frac23\ln H(r),}
+\]
+\[
+\boxed{F_{(2)}=
+\frac{q_e}{r^2H(r)^2}\,dt\wedge dr
+=\frac{q_e}{(r+P)^2}\,dt\wedge dr.}
+\]
+A gauge potential with \(A_t(\infty)=0\), using \(F=dA\), is
+\[
+A=\frac{q_e}{r+P}\,dt.
+\]
+The integration constants are constrained by
+\[
+\boxed{q_e^2=\frac43P(P+2\xi).}
+\]
+Here \(q_e\) is the geometrized electric parameter in the convention \(M_P=1\) used in the cited EMD solution. With the original normalization and \(\sigma_\infty=0\), define the conserved flux \(Q=\int_{S^2_\infty}e^{-\sigma}\star F\); then
+\[
+q_e=\frac{Q}{4\pi\sqrt2\,M_P}.
+\]
+This follows by normalizing the gauge two-form as \(\mathcal F=F/(\sqrt2M_P)\) in the action divided by \(M_P^2/2\).
+
+### 15.3 Direct check of the radial integration function
+
+For a purely electric solution the general EMD radial equation reduces to
+\[
+r^2\frac{d}{dr}\left[
+r^2\left(1-\frac{2\xi}{r}\right)\frac{H'}H
+\right]
+=-h^{-1}q_e^2H^{-2}.
+\]
+For \(H=1+P/r\),
+\[
+r^2\left(1-\frac{2\xi}{r}\right)\frac{H'}H
+=-P\frac{r-2\xi}{r+P},
+\]
+and hence
+\[
+r^2\frac{d}{dr}\left[
+r^2\left(1-\frac{2\xi}{r}\right)\frac{H'}H
+\right]
+=-P(P+2\xi)\frac{r^2}{(r+P)^2}.
+\]
+The right-hand side is
+\[
+-h^{-1}q_e^2H^{-2}
+=-h^{-1}q_e^2\frac{r^2}{(r+P)^2}.
+\]
+The equation is therefore satisfied precisely when \(q_e^2=hP(P+2\xi)\), as stated. The metric, scalar and Maxwell fields above are the corresponding exact EMD solution, not a flat-space approximation.
+
+### 15.4 Mass, horizon, temperature and area
+
+At infinity,
+\[
+f(r)=1-\frac{2\xi+\frac43P}{r}+O(r^{-2}).
+\]
+Thus the ADM mass is
+\[
+\boxed{M_{\rm ADM}=4\pi M_P^2\left(2\xi+\frac43P\right)}
+\]
+using \(M_P^2=(8\pi G)^{-1}\). The outer horizon is at
+\[
+r_h=2\xi.
+\]
+Its areal radius and area are
+\[
+\mathcal R_h=2\xi\left(1+\frac{P}{2\xi}\right)^{2/3},
+\qquad
+\boxed{A_h=16\pi\xi^2
+\left(1+\frac{P}{2\xi}\right)^{4/3}.}
+\]
+The Hawking temperature is
+\[
+\boxed{T_H=\frac{1}{8\pi\xi}
+\left(1+\frac{P}{2\xi}\right)^{-4/3},}
+\]
+and the Bekenstein–Hawking entropy is
+\[
+S_{\rm BH}=\frac{A_h}{4G}=2\pi M_P^2 A_h.
+\]
+For \(\xi>0\), the horizon has finite nonzero area. The curvature singularity at \(r=0\) is inside the outer horizon.
+
+The extremal limit is \(\xi\to0^+\), with \(q_e^2=(4/3)P^2\). In this limit the horizon area tends to zero for this purely electric branch. It is not a regular finite-area extremal horizon.
+
+### 15.5 Asymptotic scalar and electric field
+
+At large r,
+\[
+\sigma(r)=-\frac{2P}{3r}+\frac{P^2}{3r^2}+O(r^{-3}),
+\]
+so the full gravitating black-hole solution has a scalar \(1/r\) tail. Also,
+\[
+F_{tr}=\frac{q_e}{r^2}
+\left(1-\frac{2P}{r}+\frac{3P^2}{r^2}+O(r^{-3})\right).
+\]
+These expressions differ from §14's flat-background point-source solution. There is no contradiction: §14 imposed a vanishing homogeneous \(1/r\) scalar mode in a fixed Minkowski background, whereas the regular-horizon black-hole boundary-value problem fixes a nonzero scalar charge through its coupled geometry and horizon condition. The two boundary-value problems are not interchangeable.
+
+### 15.6 Scope and interpretation
+
+- **EXACT CLASSICAL SOLUTION:** the coupled static, asymptotically flat, purely electric EMD black-hole branch for \(V=0\), \(a=0\), \(\psi=0\), and \(\lambda=1/2\).
+- **NOT A GENERAL POINT-CHARGE SOLUTION:** this is a black-hole exterior with a horizon, not the field of an arbitrary material charge distribution or a regular charged particle.
+- **NOT THE KATHARA LAW:** the scalar is logarithmic in \(1+P/r\), but there is no angular variable and no derivation of \(d\sigma/d\theta=2\ln2/\pi\).
+- **NOT A NEW GRAVITY THEORY:** this is a known Einstein–Maxwell–dilaton solution with the coupling fixed by the action already proposed.
+- **OPEN EXTENSIONS:** nonzero axion, dyonic charge, scalar potential, rotation, finite-size sources, and phenomenological constraints.
+
+### References for §15
+
+G.J. Loges, T. Noumi and G. Shiu, “Thermodynamics of 4D Dilatonic Black Holes and the Weak Gravity Conjecture,” JHEP 2020; arXiv:1909.01352, especially §2 and equations (2.1)–(2.15), DOI: 10.1007/JHEP11(2020) 適. The solution family is the Gibbons–Maeda Einstein–Maxwell–dilaton family; conventions and charge normalizations are stated explicitly above.
