@@ -1,0 +1,32 @@
+# Dynamo to Light manuscript package
+
+This directory contains a theorem-led working manuscript connecting:
+
+- electromagnetic induction and dynamos;
+- Poynting energy balance and Joule heating;
+- blackbody radiation and the ultraviolet catastrophe;
+- spectral colourimetry;
+- the gold-leaf electroscope and photoelectric effect;
+- soap-bubble thin-film interference and Young–Laplace pressure;
+- a carefully delimited DEC/FEEC/Q6 research programme.
+
+## Main text
+
+- [MAIN.md](MAIN.md)
+
+## Scientific status
+
+This is a research draft, not a peer-reviewed paper. Established physical laws are separated from model assumptions and proposed research tasks. The manuscript does not claim that Q6 has already produced new experimental predictions.
+
+## Important distinctions preserved
+
+1. Planck's blackbody derivation and Einstein's light-quantum hypothesis are related but historically distinct.
+2. The ultraviolet catastrophe concerns the classical thermal-radiation spectrum; the photoelectric effect concerns light–matter energy transfer.
+3. An electroscope detects net charge change; a vacuum photocell measures photocurrent and stopping potential.
+4. Incandescent, LED, and soap-film colours arise from different physical mechanisms.
+5. The soap-bubble pressure jump contains a factor of two relative to a single liquid interface because the bubble has two interfaces.
+6. Q6 cochain nilpotency is a topological identity, not by itself a complete electromagnetic discretization or a physical prediction.
+
+## Next validation steps
+
+See the editorial checklist at the end of [MAIN.md](MAIN.md). In particular, verify primary-source bibliographic details, add reproducible numerical plots, and validate any proposed DEC/FEEC implementation before making claims about convergence or predictive performance.
