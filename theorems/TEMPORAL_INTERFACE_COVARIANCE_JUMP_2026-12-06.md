@@ -51,3 +51,10 @@ A Q6 model with 64 vertices, 192 edges and 240 square faces does not automatical
 A single-mode analytic temporal-scattering reference solver has been added at `src/temporal_maxwell_interface.py`. It solves the ideal 1D homogeneous constitutive-step matching problem and returns the two temporal branches and \(\mathbf D\)/\(\mathbf B\) jump residuals. Tests are in `tests/test_temporal_maxwell_interface.py`; CI is configured in `.github/workflows/temporal-maxwell-interface.yml`.
 
 This implementation is not FDTD, does not include material dispersion/nonlocality or a microscopic pump model, and does not establish a Q6 continuum limit. Its output is a reference for the explicitly stated idealized model only. CI status remains pending until a workflow run completes successfully.
+
+
+## 6. Finite Q6 cochain-level jump map
+
+A finite-dimensional Q6 analogue is implemented in `src/q6_temporal_maxwell_interface.py`. With \(M_{\epsilon,\pm}\) SPD on \(C^1\) and \(M_{\mu,\pm}\) SPD on \(C^2\), it defines \(D_-=M_{\epsilon,-}E_-\), \(B_-=M_{\mu,-}H_-\), and sets \(E_+=M_{\epsilon,+}^{-1}D_-\), \(H_+=M_{\mu,+}^{-1}B_-\). The module uses the existing Q6 dimensions \((64,192,240)\) and checks \(D_1D_0=0\).
+
+**Classification:** finite cochain constitutive matching is implemented and tested by a dedicated CI workflow; it is not a full discrete Maxwell evolution or gauge-covariant Lorentzian coframe/connection model. The latter remains OPEN.
