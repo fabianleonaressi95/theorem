@@ -349,3 +349,6 @@ Thus full operator-valued orthogonality fixes every diagonal spectral compressio
 For each spectral sector, the induced scalar state measures have the divisibility-cylinder law \(d^{-(1-\theta\lambda)}\); hence the valuation coordinates are mutually independent in that sector. No independence assertion across different spectral sectors, and no uniqueness assertion for the full POVM or its unit-part correlations, is implied.
 
 **Epistemic status:** **PROVED** for the canonical spectral POVM identity and for the diagonal-compression converse under the stated full Gram hypothesis; **NOT CLAIMED** for vanishing of off-diagonal spectral blocks of an arbitrary POVM.
+
+
+The companion regression tests check the spectral functional-calculus expression at the Q6 eigenvalues and document why diagonal compression data alone cannot eliminate off-diagonal positive blocks.
