@@ -629,3 +629,91 @@ The \(\sqrt2\) proposal can enter only after a separate derivation supplies a di
 10. “Polarized image of equatorial emission in the Kerr geometry,” *Phys. Rev. D* 104, 044060 (2021), https://doi.org/10.1103/PhysRevD.104.044060. Models polarized emission and Kerr parallel transport.
 11. A. Dexter, “A public code for general relativistic, polarised radiative transfer around spinning black holes,” *MNRAS* (2016), https://doi.org/10.1093/mnras/stw1526. Provides a computational framework for polarized radiative transfer in black-hole spacetimes.
 12. R. D. Blandford and R. L. Znajek, “Electromagnetic extraction of energy from Kerr black holes,” *MNRAS* 179 (1977) 433–456, https://doi.org/10.1093/mnras/179.3.433. Foundational black-hole magnetosphere energy-extraction mechanism.
+
+
+## 10. Numerical Kerr–axion Stokes benchmark
+
+A first numerical benchmark is implemented in
+`research/quantum-foundations/kerr_axion_stokes_benchmark.py`. It integrates
+null geodesics and two orthonormal polarization screen vectors in a Kerr
+background, from an observer at infinity (finite numerical radius) to an
+equatorial emitting annulus. The screen vectors obey parallel transport,
+\[
+\frac{dx^\mu}{d\lambda}=k^\mu,\quad
+\frac{dk^\mu}{d\lambda}=-\Gamma^\mu_{\nu\rho}k^\nu k^\rho,\quad
+\frac{df_A^\mu}{d\lambda}=-\Gamma^\mu_{\nu\rho}k^\nu f_A^\rho.
+\]
+The initial photon constants are constructed from the observer-screen impact
+coordinates and the separated Kerr radial/polar potentials. Christoffel
+symbols are evaluated by centered finite differences of the Boyer–Lindquist
+metric; this is a transparent prototype, not an optimized production ray tracer.
+
+At the emission crossing, the benchmark assumes a toroidal magnetic field in
+the local ZAMO frame and takes the optically thin synchrotron EVPA perpendicular
+to its projection on the photon screen. It then constructs three maps:
+(i) Kerr-transported emission only; (ii) the same plus endpoint axion rotation
+for \(a=q\varphi/(2\pi)\); and (iii) the same plus a prescribed external
+Faraday screen \(\mathrm{RM}(b)=\mathrm{RM}_0e^{-(b/8M)^2}\).
+The Stokes convention is
+\[
+Q=I\cos(2\chi),\qquad U=I\sin(2\chi),\qquad V=0.
+\]
+The intensity is a smooth annular envelope, not a physical accretion-flow
+emissivity model.
+
+### Reproducible pilot
+
+Run:
+```bash
+python research/quantum-foundations/kerr_axion_stokes_benchmark.py --nalpha 9 --nbeta 8 --output kerr_axion_stokes.csv
+```
+
+For the pilot grid (spin \(a_K=0.7M\), inclination \(60^\circ\), observer
+radius \(80M\), emission annulus \(6M\le r\le20M\), 9 by 8 screen samples),
+59 rays intersect the emitting annulus. With the illustrative parameters
+\(q=1\), \(g_{a\gamma}=0.1\), \(\mathrm{RM}_0=0.015\), and
+\(\lambda^2=1\) in code units, the sampled angle ranges are:
+
+- transported EVPA: \([-1.25087,1.14909]\) rad;
+- axion increment: \([-1.18365\times10^{-2},1.15479\times10^{-2}]\) rad;
+- external Faraday increment: \([5.88281\times10^{-4},1.19905\times10^{-2}]\) rad.
+
+The axion and Faraday contributions are therefore of comparable size for
+these deliberately illustrative parameters. This pilot does not separate
+them observationally; it demonstrates why multi-frequency information and
+independent constraints on the plasma are essential.
+
+For a representative pixel \((\alpha,\beta)=(-4M,5M)\), the transported
+EVPA is \(-0.19533016\) rad for Schwarzschild (spin zero) and
+\(-0.20074511\) rad for \(a_K=0.7M\), with the same emission prescription.
+This difference is a spin-dependent change in the complete source-to-observer
+mapping, not a universal Kerr rotation angle.
+
+### Numerical consistency checks
+
+Across the 59 accepted rays, the maximum absolute null residual
+\(|k_\mu k^\mu|\) is \(1.38\times10^{-8}\); the maximum
+\(|k\cdot f_A|\) is \(1.73\times10^{-8}\); and the maximum deviation of
+the transported screen basis from unit orthonormality is
+\(2.72\times10^{-8}\). For the representative pixel above, tightening the
+ODE relative tolerance from \(2\times10^{-7}\) to \(10^{-8}\) changes the
+transported EVPA by less than \(9\times10^{-10}\) rad. These checks validate
+the numerical integration of this prototype at the stated tolerances; they
+do not validate the astrophysical emission or plasma model.
+
+### Scope and epistemic status
+
+- **NUMERICALLY_VERIFIED (prototype):** Kerr null-geodesic integration,
+  parallel transport of two screen vectors, preservation of nullness and
+  polarization constraints at the reported numerical tolerances, and
+  construction of the three Stokes maps.
+- **MODEL-DEPENDENT:** toroidal magnetic field, thin equatorial emission
+  surface, annular emissivity, axion winding profile, chosen coupling, and
+  external RM screen.
+- **NOT INCLUDED:** plasma four-current closure, force-free or GRMHD solution,
+  synchrotron emission/absorption coefficients, internal Faraday rotation and
+  conversion, disk thickness, time dependence, and metric backreaction.
+- **OPEN:** replace the prescribed plasma screen with a current-carrying
+  force-free/GRMHD magnetosphere and integrate the full polarized transfer
+  equation; then fit multi-frequency Stokes data. No \(\sqrt2\) prediction
+  is obtained by this benchmark.
