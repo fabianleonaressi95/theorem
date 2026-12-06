@@ -647,92 +647,156 @@ Per $R\gg\ell$ il termine dominante è lineare, ma la
 compattezza tende ancora a $8\sqrt2\pi$; il core finito
 non elimina quindi il problema globale.
 
-\subsection{Reintroduzione del parametro $\xi_{\rm DA}$}
-Nella relazione proposta da Fran De Aquino la variabile
-adimensionale è definita da
-\[
- \xi_{\rm DA}=\frac{\Delta p}{m_{i0}c}
- =\frac{n_rU}{m_{i0}c^2},
-\]
-e il rapporto tra massa gravitazionale e massa inerziale
-a riposo è postulato come
-\[
- \chi_{\rm DA}:=\frac{m_g}{m_{i0}}
- =3-2\sqrt{1+\xi_{\rm DA}^2}.
-\]
-Queste sono formule attribuite al modello di De Aquino,
-non leggi riconosciute della relatività generale. La soglia
-algebrica $\chi_{\rm DA}=0$ è
-\[
- |\xi_{\rm DA}|=\frac{\sqrt5}{2};
-\]
-per valori maggiori il modello assegna $\chi_{\rm DA}<0$.
-La fonte primaria esplicita $\Delta p$ come variazione del
-momento cinetico e $U$ come energia elettromagnetica
-assorbita/emessa; il fattore $n_r$ è l'indice di rifrazione.
+\subsection{Coordinata normalizzata di avanzamento della ODE}
+\label{subsec:xi-path-coordinate}
 
-È essenziale non identificare $\xi_{\rm DA}$ con la coordinata
-di integrazione $\xi\in[0,1]$ degli script numerici. In questa
-monografia la coordinata di cammino sarà indicata con $x$,
-mentre $\xi_{\rm DA}$ sarà riservata alla variabile di
-De Aquino.
+In questa costruzione il simbolo $\xi$ indica la coordinata
+di avanzamento normalizzata, adimensionale, lungo il cammino
+di integrazione della ODE. Non è un autovalore di Q6, una
+coordinata spaziale, né il parametro $\xi$ attribuito ad altri
+modelli fisici. Se $s$ è una coordinata monotona lungo il
+cammino e $L=s_1-s_0$ la sua scala di normalizzazione,
+poniamo
+\[
+  \boxed{\xi=\frac{s-s_0}{L}},\qquad 0\leq\xi\leq1.
+\]
+La definizione presuppone che $s$ e $L$ siano espressi nella
+stessa unità; il loro rapporto è adimensionale. Per una
+parametrizzazione non uniforme o per un cammino non rettilineo,
+$s$ va intesa come coordinata intrinseca scelta per descrivere
+l'avanzamento, ad esempio la lunghezza d'arco.
 
-\subsection{Un possibile ponte dal tensore PSU a $\xi_{\rm DA}$}
-Il tensore $T^\mu{}_\nu$ non determina da solo una variazione
-di quantità di moto per particella: occorre specificare una
-superficie di interazione, una durata e il modo materiale
-che assorbe l'impulso. Un ponte dimensionale possibile,
-da testare e non da assumere come identità, è l'impulso
-radiale trasferito attraverso una sfera durante un intervallo
-proprio $\tau$:
+Una variabile dinamica $Y$ evolve secondo
 \[
- \Delta p_{\rm shell}(r;\tau)
- :=4\pi r^2p_r(r)\,\tau,\qquad
- \xi_{\rm DA}^{\rm shell}(r)
- :=\frac{n_r\Delta p_{\rm shell}(r;\tau)}
- {m_{i0}c}.
+  \boxed{\frac{dY}{d\xi}=F(Y,\xi)},\qquad
+  Y(0)=Y_0.
 \]
-Per $p_r=w_rA/r^2$ si ottiene
+Il punto $\xi=0$ è l'inizio dell'integrazione e $\xi=1$ il
+termine del tratto normalizzato. Se si parte da un sistema
+parametrizzato da $s$,
 \[
- \xi_{\rm DA}^{\rm shell}
- =\frac{4\pi n_rw_rA\tau}{m_{i0}c},
+  \frac{dY}{ds}=G(Y,s),
 \]
-indipendente da $r$ nel regime di scala ideale. È un risultato
-interessante: il profilo $r^{-2}$ rende costante il flusso
-di impulso integrato sulla superficie sferica. Ma la scelta
-di $\tau$, di $m_{i0}$, di $n_r$ e dell'identificazione
-dell'impulso del guscio con quello della particella deve
-venire da un modello microscopico PSU. Senza tale modello
-non si può sostituire $\Delta p_{\rm shell}$ nella formula
-di De Aquino come se fosse già giustificato.
+la regola della catena dà
+\[
+  \frac{dY}{d\xi}
+  =L\,G\bigl(Y,s_0+L\xi\bigr).
+\]
+Questa riscalatura deve essere applicata anche ai termini
+della ODE e alle condizioni al contorno: non è una semplice
+rinomina del parametro se si mantiene invariata la funzione
+a destra.
 
-La soglia di De Aquino imporrebbe, in questa parametrizzazione,
+\subsection{Cammino discreto sugli esagrammi e parametro continuo}
+Lo spazio degli stati Q6 è l'insieme dei 64 esagrammi,
+rappresentabile come $T\times T$ con $T=\{0,1\}^3$.
+Un cammino discreto è una successione
 \[
- \left|\frac{4\pi n_rw_rA\tau}{m_{i0}c}\right|
- =\frac{\sqrt5}{2}.
+  h_0,h_1,\ldots,h_N,\qquad h_j\in Q_6,
 \]
-Questa equazione può essere usata come condizione di soglia
-del modello accoppiato; non determina da sola $w_r$ o $\tau$.
-In particolare, se $w_r=0$, allora $\xi_{\rm DA}^{\rm shell}=0$
-e $\chi_{\rm DA}=1$: il profilo energetico da solo non attiva
-la correzione di De Aquino.
+con transizioni ammissibili secondo il grafo scelto. La
+coordinata normalizzata associata ai campioni può essere
+\[
+  \xi_j=\frac{j}{N},\qquad j=0,\ldots,N.
+\]
+Dunque $h_j$ identifica lo stato discreto visitato, mentre
+$\xi_j$ registra la posizione normalizzata del campione
+lungo il cammino. Non sono la stessa variabile: stati distinti
+possono essere visitati a passi diversi e una traiettoria
+continua $Y(\xi)$ può essere associata al cammino mediante
+una mappa di osservazione esplicita
+\[
+  \mathcal O:Q_6\longrightarrow\mathcal Y,
+  \qquad Y_j=\mathcal O(h_j),
+\]
+oppure mediante una mappa più ricca che includa variabili
+dinamiche e memoria. L'interpolazione tra i campioni e la
+scelta di $\mathcal O$ sono dati del modello, non conseguenze
+automatiche della codifica binaria degli esagrammi.
+
+\subsection{Funzioni di $\xi$ e controllo del dominio}
+Se nell'ODE o in una condizione ausiliaria compare, per esempio,
+\[
+  f(\xi)=3-2\sqrt{1+\xi^2},
+\]
+il suo zero algebrico positivo è
+\[
+  \xi_*=\frac{\sqrt5}{2}.
+\]
+Ma $\xi_*>1$. Pertanto, con la normalizzazione
+$\xi\in[0,1]$, tale zero è esterno al tratto di integrazione:
+\[
+  f(\xi)>0\quad\text{per ogni }\xi\in[0,1],
+  \qquad
+  f(1)=3-2\sqrt2>0.
+\]
+Lo zero può essere raggiunto solo estendendo il dominio,
+cambiando la normalizzazione o introducendo un diverso
+parametro; ciascuna scelta deve essere dichiarata. Il valore
+$\sqrt5/2$ è qui soltanto uno zero della funzione scalare
+considerata, non una soglia fisica, un autovalore Q6 o un
+parametro di De Aquino.
+
+\subsection{Accoppiamento del tensore PSU lungo il cammino}
+Per collegare la dinamica radiale al cammino ODE, si può
+scegliere come variabile di stato, ad esempio,
+\[
+  Y(\xi)=\bigl(u(\xi),p_r(\xi),p_t(\xi),m(\xi),\Phi(\xi)\bigr).
+\]
+La conversione tra coordinata radiale e parametro normalizzato
+deve essere esplicita. Se $r(\xi)=r_0+L_r\xi$, allora
+\[
+  \frac{dm}{d\xi}
+  =L_r\frac{4\pi r(\xi)^2}{c^2}u(\xi),
+\]
+e la conservazione anisotropa diventa
+\[
+  \frac{dp_r}{d\xi}
+  =L_r\left[-(u+p_r)\frac{d\Phi}{dr}
+       +\frac{2}{r}(p_t-p_r)\right].
+\]
+Queste equazioni sono la riscrittura parametrica delle
+equazioni radiali già esposte; non forniscono da sole una
+chiusura per $u,p_r,p_t$ né una dinamica PSU completa.
+Se il cammino non è radiale, $r(\xi)$ e le altre coordinate
+devono essere specificate e il sistema va riscritto nella
+parametrizzazione effettiva.
+
+Una quantità integrata, come l'impulso trasmesso attraverso
+una superficie, può essere definita come osservabile lungo
+il cammino:
+\[
+  \Delta p_{\rm shell}(\xi)
+  :=4\pi r(\xi)^2p_r(\xi)\,\tau(\xi).
+\]
+Qui $\tau(\xi)$ è un tempo di interazione fisicamente definito.
+La formula ha dimensioni di impulso se $p_r$ è una pressione
+e $\tau$ un tempo; resta però necessario specificare quale
+sistema materiale riceva tale impulso e come si misuri.
+Non viene identificata con una variabile $\xi$ di De Aquino
+né inserita in una legge di massa inerziale/gravitazionale.
+Un eventuale rapporto adimensionale costruito da
+$\Delta p_{\rm shell}$ richiede una definizione indipendente
+della massa di riferimento e una teoria dell'accoppiamento.
 
 \subsection{Stato epistemico e verifiche richieste}
-\textbf{STANDARD:} forma diagonale del tensore anisotropo,
-equazione di conservazione covariante e TOV anisotropa.
-\textbf{DERIVATO:} $p_t=0$ per $u\propto r^{-2}$ e
-$p_r=w_ru$ nel limite piatto; espressione di $p_t$ per il
-profilo regolarizzato; compattezza ideale $8\sqrt2\pi$.
-\textbf{MODELLO DI DE AQUINO:} relazione $\chi_{\rm DA}$
-e definizione di $\xi_{\rm DA}$, da trattare come ipotesi
-esterna e controversa, non come risultato standard.
-\textbf{CANDIDATO:} impulso integrato di guscio come ponte
-tra $T^\mu{}_\nu$ e $\Delta p$.
-\textbf{APERTO:} derivare $\tau$, $w_r$, $n_r$ e $m_{i0}$
-dalla dinamica PSU; risolvere Einstein con pressioni e
-condizioni al contorno; verificare regolarità, condizioni
-NEC/WEC/SEC/DEC e stabilità. La coordinata numerica di
-cammino va mantenuta distinta da $\xi_{\rm DA}$.
+\textbf{STANDARD:} riscalatura della variabile indipendente
+di una ODE e regola della catena.
+\textbf{DEFINIZIONE DEL MODELLO:} $\xi=(s-s_0)/L$ è il
+parametro adimensionale di avanzamento sul tratto normalizzato.
+\textbf{STRUTTURA DISCRETA:} gli esagrammi sono stati di Q6;
+la successione $h_j$ e i campioni $\xi_j$ sono oggetti distinti.
+\textbf{DERIVATO:} la trasformazione della ODE e delle equazioni
+radiali segue dalla regola della catena, una volta fissato
+$s(\xi)$.
+\textbf{CANDIDATO:} l'impulso di guscio è un'osservabile
+parametrica, subordinata a una definizione microscopica di
+$\tau$ e del sistema ricevente.
+\textbf{APERTO:} scegliere e giustificare la mappa
+$\mathcal O$, l'interpolazione tra stati Q6, la chiusura
+costitutiva PSU, la dinamica covariante e il confronto con
+osservabili. Nessuna identificazione con il parametro di
+De Aquino è assunta in questa sezione.
 
 \begin{thebibliography}{99}
 \bibitem{Minkowski1908} H. Minkowski, \textquotedblleft Raum und Zeit\textquotedblright,
