@@ -151,7 +151,7 @@ def audit():
 
     # Quantum examples: a valid Gram point outside the local tetrahedron,
     # and a no-signalling-cube point outside the elliptope.
-    q_inside = gram_determinant(0.0, 0.0, 1.0)
+    q_inside = gram_determinant(-0.5, -0.5, -0.5)
     ns_outside = gram_determinant(1.0, 1.0, -1.0)
     assert q_inside == 0.0
     assert ns_outside < 0.0
@@ -184,7 +184,7 @@ def audit():
         },
         "quantum_elliptope": {
             "determinant_formula": "1+2XYZ-X^2-Y^2-Z^2",
-            "quantum_point_outside_local_tetrahedron": [0.0, 0.0, 1.0],
+            "quantum_point_outside_local_tetrahedron": [-0.5, -0.5, -0.5],
             "quantum_point_gram_determinant": q_inside,
             "cube_point_outside_elliptope": [1.0, 1.0, -1.0],
             "cube_point_gram_determinant": ns_outside,
