@@ -11,10 +11,12 @@ on:
       - 'audits/q6_divisor_incidence.py'
       - 'audits/q6_cubical_refinement_poset.py'
       - 'tests/test_q6_mobius_zeta_heat.py'
+      - 'tests/test_q6_operator_valued_ramanujan_measure.py'
       - 'tests/test_q6_divisor_incidence.py'
       - 'tests/test_q6_cubical_refinement_poset.py'
       - 'research/Q6_MOBIUS_ZETA_HEAT_OPERATOR_AUDIT_2026-12-06.md'
       - 'research/Q6_LIOUVILLIAN_RAMANUJAN_GRAM_AUDIT_2026-12-06.md'
+      - 'research/Q6_OPERATOR_VALUED_RAMANUJAN_MEASURE_2026-12-06.md'
       - 'research/Q6_DIVISOR_INCIDENCE_MOBIUS_AUDIT_2026-12-06.md'
       - 'research/Q6_CUBICAL_REFINEMENT_MOBIUS_AUDIT_2026-12-06.md'
       - '.github/workflows/q6-mobius-zeta-heat.yml'
@@ -54,7 +56,7 @@ jobs:
       - name: Run Q6 Mobius-zeta heat audit tests
         env:
           PYTHONPATH: .
-        run: python -m pytest tests/test_q6_mobius_zeta_heat.py tests/test_q6_divisor_incidence.py tests/test_q6_cubical_refinement_poset.py -q
+        run: python -m pytest tests/test_q6_mobius_zeta_heat.py tests/test_q6_operator_valued_ramanujan_measure.py tests/test_q6_divisor_incidence.py tests/test_q6_cubical_refinement_poset.py -q
       - name: Emit reproducible audit report
         env:
           PYTHONPATH: .
