@@ -108,6 +108,76 @@ def quotient_edge_pairs():
     return multiplicity
 
 
+def mat_identity():
+    return tuple(tuple(Fraction(int(i == j)) for j in range(3)) for i in range(3))
+
+
+def mat_add(a, b):
+    return tuple(tuple(a[i][j] + b[i][j] for j in range(3)) for i in range(3))
+
+
+def mat_scale(q, a):
+    return tuple(tuple(q * a[i][j] for j in range(3)) for i in range(3))
+
+
+def mat_mul(a, b):
+    return tuple(tuple(sum((a[i][k] * b[k][j] for k in range(3)), Fraction(0))
+                       for j in range(3)) for i in range(3))
+
+
+def mat_transpose(a):
+    return tuple(tuple(a[j][i] for j in range(3)) for i in range(3))
+
+
+def mat_det(a):
+    return (a[0][0]*(a[1][1]*a[2][2]-a[1][2]*a[2][1])
+            - a[0][1]*(a[1][0]*a[2][2]-a[1][2]*a[2][0])
+            + a[0][2]*(a[1][0]*a[2][1]-a[1][1]*a[2][0]))
+
+
+def cross_int(a, b):
+    return (a[1]*b[2]-a[2]*b[1],
+            a[2]*b[0]-a[0]*b[2],
+            a[0]*b[1]-a[1]*b[0])
+
+
+def skew(v):
+    x, y, z = v
+    return ((Fraction(0), -z, y),
+            (z, Fraction(0), -x),
+            (-y, x, Fraction(0)))
+
+
+def quotient_edge_transport(s, t):
+    """Exact SO(3) transport U(s,-t), for distinct product-positive reps."""
+    minus_t = tuple(-x for x in t)
+    dot = sum(x*y for x, y in zip(s, minus_t))
+    if dot != 1:
+        raise ValueError("Distinct representatives in S+ must give adjacent lift dot=1")
+    cross = cross_int(s, minus_t)
+    k = skew(tuple(Fraction(x, 3) for x in cross))
+    return mat_add(mat_add(mat_identity(), k), mat_scale(Fraction(3, 4), mat_mul(k, k)))
+
+
+def quotient_triangle_holonomies():
+    reps = [s for s in profiles() if s[0]*s[1]*s[2] == 1]
+    rows = []
+    for s, t, u in combinations(reps, 3):
+        h = mat_mul(quotient_edge_transport(u, s),
+                    mat_mul(quotient_edge_transport(t, u),
+                            quotient_edge_transport(s, t)))
+        h2 = mat_mul(h, h)
+        rows.append({
+            "triangle": [s, t, u],
+            "matrix": [[str(x) for x in row] for row in h],
+            "trace": str(sum(h[i][i] for i in range(3))),
+            "determinant": str(mat_det(h)),
+            "squared_is_identity": h2 == mat_identity(),
+            "is_orthogonal": mat_mul(mat_transpose(h), h) == mat_identity(),
+        })
+    return rows
+
+
 def gram_determinant(x, y, z):
     return 1 + 2*x*y*z - x*x - y*y - z*z
 
@@ -149,6 +219,13 @@ def audit():
     assert len(qclasses) == 4
     assert len(quotient) == 6 and set(quotient.values()) == {2}
 
+    # Exact SO(3) connection on the antipodal quotient K4 and its four faces.
+    quotient_holonomies = quotient_triangle_holonomies()
+    assert len(quotient_holonomies) == 4
+    assert all(row["trace"] == "-1" and row["determinant"] == "1"
+               and row["squared_is_identity"] and row["is_orthogonal"]
+               for row in quotient_holonomies)
+
     # Quantum examples: a valid Gram point outside the local tetrahedron,
     # and a no-signalling-cube point outside the elliptope.
     q_inside = gram_determinant(-0.5, -0.5, -0.5)
@@ -181,6 +258,14 @@ def audit():
             "antipodal_classes": len(qclasses),
             "quotient_simple_edges": len(quotient),
             "q3_edge_multiplicity_per_tetrahedron_edge": sorted(set(quotient.values())),
+        },
+        "quotient_connection": {
+            "graph": "K4",
+            "edge_transport": "Ubar_[s][t] = U(s,-t)",
+            "triangle_count": len(quotient_holonomies),
+            "all_holonomies_exact_pi_rotations": True,
+            "triangles": quotient_holonomies,
+            "arithmetic": "EXACT_FRACTIONS",
         },
         "quantum_elliptope": {
             "determinant_formula": "1+2XYZ-X^2-Y^2-Z^2",
