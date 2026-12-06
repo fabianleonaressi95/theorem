@@ -165,19 +165,104 @@ But this factor depends on \(\tau\) in general. It is not a constant additive sh
 
 There is also a discrete-versus-continuous distinction: a modular monodromy is attached to a complete loop around the defect. It does not by itself define eight physically distinct 45-degree stages. A 45-degree increment would require a specified eighth-root transition/covering structure, compatible with the charge lattice and all fields; no such structure has been derived here.
 
-## 5. Maxwell sector and the limits of this solution
+## 5. Maxwell sector: why the scalar solution is a truncation
 
 The solution above has \(F=0\), so it solves the Maxwell equations trivially. This is intentional: it isolates and solves the gravitational axion–dilaton defect sector without pretending that the Maxwell field is already patched consistently.
 
 For nonzero Maxwell flux, the duality transformation must act on the electromagnetic field-strength/dual-displacement doublet, not on \(\tau\) alone. The normalization of the topological term, electric/magnetic charge lattice, and defect couplings must be fixed before asserting an \(SL(2,\mathbb Z)\)-invariant quantum theory. That coupled charged-defect problem remains OPEN.
 
-## 6. Epistemic status and next equations
+## 6. Electromagnetic duality: the charged-sector extension
+
+Restore the Maxwell terms with the conventions of the parent EFT,
+
+\[
+\mathcal L_{\rm EM}
+=-\frac14\tau_2 F_{\mu\nu}F^{\mu\nu}
+-\frac14a F_{\mu\nu}\widetilde F^{\mu\nu},
+\qquad \tau_2=e^{-\sigma}.
+\]
+
+In differential-form notation this is
+
+\[
+S_{\rm EM}=-\frac12\int\left(\tau_2 F\wedge *F+aF\wedge F\right).
+\]
+
+Define the dual field strength (often called the electromagnetic displacement)
+
+\[
+\boxed{\mathcal G:=\tau_2 *F+aF.}
+\]
+
+With this convention the source-free Maxwell equations are
+
+\[
+dF=0,\qquad d\mathcal G=0.
+\]
+
+With electric and magnetic sources, write instead
+
+\[
+dF=J_m,\qquad d\mathcal G=J_e,
+\]
+
+where \(J_m,J_e\) are the corresponding distributional three-form currents. The precise normalization of their integrals is fixed by the electric/magnetic charge lattice and has not been chosen here.
+
+The pair \((\mathcal G,F)^T\) is the natural electromagnetic duality doublet for this convention. Under the axion shift \(T:\tau\mapsto\tau+1\),
+
+\[
+a\mapsto a+1,\qquad \tau_2\mapsto\tau_2,
+\]
+
+and therefore
+
+\[
+\boxed{
+\begin{pmatrix}\mathcal G\\F\end{pmatrix}
+\mapsto
+\begin{pmatrix}1&1\\0&1\end{pmatrix}
+\begin{pmatrix}\mathcal G\\F\end{pmatrix}.
+}
+\]
+
+This is the electromagnetic counterpart of the parabolic monodromy found in §3. It is not correct to transform \(\tau\) while leaving the electromagnetic duality doublet untouched. In a quantum theory, the corresponding integral transformation acts on the quantized electric/magnetic charge lattice. In particular, transporting a magnetically charged state around a unit axion string shifts its electric charge by one magnetic-charge unit (the Witten-effect monodromy), with the sign depending on the charge and orientation conventions. This is a transformation of particle charge labels; it is not a flux integral over the string's linking circle.
+
+For a general matrix \(M=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)\in SL(2,\mathbb Z)\), the compatible convention is
+
+\[
+\tau\mapsto\frac{A\tau+B}{C\tau+D},\qquad
+\begin{pmatrix}\mathcal G\\F\end{pmatrix}
+\mapsto M\begin{pmatrix}\mathcal G\\F\end{pmatrix}.
+\]
+
+This is a covariance statement for the source-free equations and the charge lattice, provided the full spectrum and source couplings transform consistently. It is not by itself proof that the particular EFT, with arbitrary matter content and arbitrary defect couplings, has an exact quantum \(SL(2,\mathbb Z)\) symmetry. Charge quantization and the normalization/period of \(a\) must be specified.
+
+### What this does and does not solve
+
+- **DERIVED:** the Maxwell equations can be written as \(dF=0\), \(d\mathcal G=0\) with \(\mathcal G=\tau_2*F+aF\), for the action normalization above.
+- **DERIVED:** the unit axion shift acts as the \(T\) matrix on \((\mathcal G,F)\); it produces the familiar electric/magnetic charge-lattice shear.
+- **NOT YET SOLVED:** a nonzero-\(F\) configuration satisfying the coupled Maxwell, axion, dilaton and Einstein equations in the codimension-two geometry. The stress tensor of \(F\) gravitates, and \(F^2,F\widetilde F\) generally source the scalar equations. One cannot simply superpose an arbitrary Maxwell field on the \(F=0\) metric.
+- **OPEN:** a globally regular charged string core, its quantized source action, and a complete solution with nonzero electromagnetic flux.
+
+A null Maxwell field obeying \(F^2=F\widetilde F=0\) removes the two algebraic scalar source invariants, but its stress tensor is generally nonzero. It therefore does not automatically preserve the product metric of §3; a back-reacted geometry or a controlled probe/linearized approximation would still have to be constructed.
+
+### Consequence for the proposed \(\sqrt2\) step
+
+The \(T\) monodromy acts nontrivially on the electromagnetic charge lattice while leaving \(\tau_2\), and hence \(\sigma\), unchanged. It therefore cannot generate
+
+\[
+\Delta\sigma=\ln\sqrt2
+\]
+
+by itself. A different modular element can change \(\tau_2\) by the state-dependent factor \(|C\tau+D|^{-2}\), but a constant 45-degree scale increment would require additional structure and a demonstrated solution of the coupled field equations. The electromagnetic charge shear is not that missing derivation.
+
+## 7. Epistemic status and next equations
 
 - **DERIVED:** the scalar sector of the existing action is the upper-half-plane sigma model for \(\tau=a+i e^{-\sigma}\).
 - **DERIVED:** the local holomorphic codimension-two solution above solves the source-free field equations away from its puncture, with the conformal factor appropriate to the action's actual kinetic normalization.
 - **DERIVED:** its unit parabolic monodromy is \(\tau\mapsto\tau+1\), which winds the axion and leaves \(\sigma\) unchanged.
 - **DERIVED:** this standard defect does not realize the Krystal \(\sqrt2\) dilaton step.
-- **OPEN:** a globally complete core, the nonzero-Maxwell charged defect, and any alternative duality/covering construction that could realize the proposed scale law.
+- **OPEN:** a globally complete core, a nonzero-Maxwell back-reacted charged defect, and any alternative duality/covering construction that could realize the proposed scale law.
 - **NOT CLAIMED:** a complete cosmic-string solution with core, a solution of the original charged Einstein–Maxwell system, or a derivation of the Kathara rule from \(SL(2,\mathbb Z)\).
 
 ## References
