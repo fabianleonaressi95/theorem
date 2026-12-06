@@ -159,7 +159,7 @@ def audit_q6_mobius_zeta_heat(cutoff: int = 1000) -> dict:
         "zeta_multipliers_1_over_zeta_1_plus_lambda": multiplier_table,
         "scale_translation_bridge": {
             "definition": "V_m f(x)=f(x/m); V_m x^lambda=m^(-lambda)x^lambda",
-            "mobi us_multiplier_formula": "sum_{m>=1} mu(m)/m^(1+lambda)=1/zeta(1+lambda), lambda>0",
+            "mobius_multiplier_formula": "sum_{m>=1} mu(m)/m^(1+lambda)=1/zeta(1+lambda), lambda>0",
             "cutoff_10000_max_abs_error_on_q6_positive_spectrum": max(
                 abs(scale_translation_mobius_multiplier(float(lam), 10000)
                     - 1.0 / riemann_zeta(1.0 + float(lam), 1.0))
