@@ -249,7 +249,7 @@ then each \(\rho_\lambda\) is forced to be \(\nu_{\alpha_\lambda}\), and hence
 \[
 \boxed{\mathsf M=\mathsf N_\theta.}
 \]
-Thus \(\mathsf N_\theta\) is unique **within this explicitly specified class** of spectral-diagonal, locally unit-invariant, prime-coordinate-independent POVMs satisfying prime-power centering. This is not a uniqueness theorem among arbitrary POVMs; dropping unit invariance leaves angular freedom on valuation shells, and dropping prime independence leaves freedom in correlations between distinct primes.
+Thus \(\mathsf N_\theta\) is unique **within this explicitly specified class** of spectral-diagonal, locally unit-invariant, prime-coordinate-independent POVMs satisfying prime-power centering. This is not a uniqueness theorem among arbitrary POVMs; dropping unit invariance leaves freedom in the conditional distribution within valuation shells, while dropping independence of the full p-adic coordinates leaves freedom in correlations among unit parts. Section 9 shows that dependence among valuation coordinates themselves is already excluded by complete Ramanujan orthogonality.
 
 The characterization also makes the no-go result in Section 5 structurally transparent: for \(\theta=1\) and any eigenvalue \(\lambda>1\), the required local mass would be \(p^{\lambda-1}>1\), so no probability measure in this class (indeed, no positive probability measure at all) can satisfy even the first centering condition.
 
