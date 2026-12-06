@@ -44,3 +44,10 @@ If the constitutive coefficients depend on time only, the Maxwell operator remai
 A Q6 model with 64 vertices, 192 edges and 240 square faces does not automatically carry a Lorentzian coframe or a four-dimensional wave covector. An explicit vertex coframe, independent edge connection, gauge-covariant discrete phase derivative, constitutive operator and temporal update must be specified. A face holonomy is curvature data, not a temporal-reflection amplitude.
 
 **Classification: OPEN.** No discrete jump theorem, continuum limit, or physical validation is claimed.
+
+
+## 5. Reference implementation
+
+A single-mode analytic temporal-scattering reference solver has been added at `src/temporal_maxwell_interface.py`. It solves the ideal 1D homogeneous constitutive-step matching problem and returns the two temporal branches and \(\mathbf D\)/\(\mathbf B\) jump residuals. Tests are in `tests/test_temporal_maxwell_interface.py`; CI is configured in `.github/workflows/temporal-maxwell-interface.yml`.
+
+This implementation is not FDTD, does not include material dispersion/nonlocality or a microscopic pump model, and does not establish a Q6 continuum limit. Its output is a reference for the explicitly stated idealized model only. CI status remains pending until a workflow run completes successfully.
