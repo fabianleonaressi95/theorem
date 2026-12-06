@@ -191,3 +191,66 @@ The normalized Haar measure on \(\mathbb Z_p\), its cylinder masses, and the pro
 - [Haar measure on \(p\)-adic fields](https://www.math.uni-bonn.de/people/huybrech/Magni.pdf), Proposition 1.94.
 
 The weighted density above is derived here from the required cylinder law; the references are background for Haar measure, not sources for the orthogonality theorem proved in this note.
+
+
+## 8. Characterization and uniqueness under explicit symmetry axioms
+
+The construction above admits a useful uniqueness characterization, but the hypotheses matter. Fix a prime \(p\) and \(0<\alpha\leq1\), and write \(t=p^\alpha\). Let \(\rho\) be a Borel probability measure on \(\mathbb Z_p\), and set
+\[
+m_k=\rho(p^k\mathbb Z_p),\qquad m_0=1.
+\]
+Suppose every prime-power deformation is centered:
+\[
+\int_{\mathbb Z_p}c_{p^a}^{(1-\alpha)}(x)\,d\rho(x)=0
+\qquad(a\geq1).
+\]
+Using the exact prime-power identity gives
+\[
+0=t^{a-1}(-m_{a-1}+t m_a),
+\qquad m_a=t^{-1}m_{a-1}.
+\]
+Induction therefore forces
+\[
+\boxed{\rho(p^k\mathbb Z_p)=p^{-\alpha k}\quad(k\geq0).}
+\]
+This is a genuine uniqueness statement for all centered cylinder masses; it does not, by itself, determine how mass is distributed within each valuation shell.
+
+To obtain uniqueness of the full Borel probability measure, add **unit invariance**:
+\[
+\rho(uA)=\rho(A)\qquad(u\in\mathbb Z_p^\times,
+\ A\subseteq\mathbb Z_p\text{ Borel}).
+\]
+The unit group acts transitively on each shell \(p^k\mathbb Z_p^\times\). Unit invariance makes the conditional distribution on each shell the normalized invariant (Haar) distribution there. Since the shell masses are
+\[
+\rho(p^k\mathbb Z_p^\times)
+=m_k-m_{k+1}=(1-p^{-\alpha})p^{-\alpha k},
+\]
+these conditions uniquely determine \(\rho\), and the resulting measure is precisely
+\[
+\frac{1-p^{-\alpha}}{1-p^{-1}}|x|_p^{\alpha-1}\,dx_p.
+\]
+The point \(0\) has mass zero because \(m_k\to0\).
+
+For the profinite product \(\widehat{\mathbb Z}=\prod_p\mathbb Z_p\), impose in addition **independence of the prime coordinates**. The local uniqueness theorem then determines every factor, and the product probability measure \(\nu_\alpha=\bigotimes_p\nu_{p,\alpha}\) is the unique measure in this class. Equivalently, its finite-coordinate cylinder probabilities factor as products of the local probabilities.
+
+### Operator-valued characterization
+
+Let \(\Delta=\sum_\lambda\lambda P_\lambda\) be as in Section 1 and assume \(0<\theta\lambda_{\max}<1\) (with the zero-only case understood separately). Consider POVMs constrained to the form
+\[
+\mathsf M(A)=\sum_\lambda \rho_\lambda(A)P_\lambda,
+\]
+where each \(\rho_\lambda\) is a scalar Borel probability measure. If, for every eigenvalue \(\lambda\):
+
+1. the local measures are invariant under multiplication by \(\mathbb Z_p^\times\);
+2. all prime-power coefficients with exponent \(\alpha_\lambda=1-\theta\lambda\) are centered;
+3. the prime coordinates are independent;
+
+then each \(\rho_\lambda\) is forced to be \(\nu_{\alpha_\lambda}\), and hence
+\[
+\boxed{\mathsf M=\mathsf N_\theta.}
+\]
+Thus \(\mathsf N_\theta\) is unique **within this explicitly specified class** of spectral-diagonal, locally unit-invariant, prime-coordinate-independent POVMs satisfying prime-power centering. This is not a uniqueness theorem among arbitrary POVMs; dropping unit invariance leaves angular freedom on valuation shells, and dropping prime independence leaves freedom in correlations between distinct primes.
+
+The characterization also makes the no-go result in Section 5 structurally transparent: for \(\theta=1\) and any eigenvalue \(\lambda>1\), the required local mass would be \(p^{\lambda-1}>1\), so no probability measure in this class (indeed, no positive probability measure at all) can satisfy even the first centering condition.
+
+**Epistemic status:** the local cylinder-mass recurrence and the stated conditional uniqueness theorem are exact proofs. Unit invariance and independence are explicit characterization axioms, not consequences silently inferred from orthogonality alone.
