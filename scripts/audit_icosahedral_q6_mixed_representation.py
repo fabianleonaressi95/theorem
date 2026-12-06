@@ -372,6 +372,9 @@ def run_audit():
         assert np.linalg.norm(Q @ Q - Q) < TOL
         assert np.linalg.norm(Q.conj().T - Q) < TOL
         assert np.linalg.norm(Q @ L_tot - L_tot @ Q) < TOL
+        for (t, u), Q2 in P.items():
+            if (r, s) != (t, u):
+                assert np.linalg.norm(Q @ Q2) < TOL
     assert np.linalg.norm(sum(P.values()) - np.eye(180)) < TOL
 
     # Q6 sectors and exact dimensions.
@@ -384,6 +387,10 @@ def run_audit():
         assert np.linalg.norm(Q @ Q - Q) < TOL
         assert np.linalg.norm(Q @ L_q6 - L_q6 @ Q) < TOL
         assert abs(np.trace(Q).real - expected[key]) < TOL
+        for key2, Q2 in Pi_q6.items():
+            if key != key2:
+                assert np.linalg.norm(Q @ Q2) < TOL
+    assert np.linalg.norm(sum(Pi_q6.values()) - np.eye(64)) < TOL
 
     # Isometric equivariant embedding; every Q6 sector fits in its
     # 20-dimensional target sector.
