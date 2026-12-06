@@ -3,6 +3,7 @@ from fractions import Fraction as F
 
 from scripts.audit_triphase_spin_geometry import (
     HALF, SQRT3_HALF, ZERO, ONE, qmul, qpow, mm, tr, lorentz_boost_x,
+    local_dirac_covariance_check,
 )
 
 
@@ -31,6 +32,9 @@ class TestTriphaseSpinGeometry(unittest.TestCase):
             (F(0), F(0), F(0), F(1)),
         )
         self.assertEqual(mm(mm(tr(lam), eta), lam), eta)
+
+    def test_local_dirac_covariance_identity(self):
+        self.assertTrue(local_dirac_covariance_check())
 
 
 if __name__ == "__main__":
