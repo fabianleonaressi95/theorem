@@ -16,11 +16,13 @@ where \(r\) is a fixed coordinate reference not parallel to \(n_f(t)\) on the in
 
 The resulting \(120\times120\) matrix has polynomial entries in \(t\). Thus the rank question can be addressed without interval normalization of square roots or trigonometric functions.
 
-## Fixed-minor strategy
+## Adaptive interval-minor cover
 
-At the midpoint, rank-revealing QR selects fixed row and column sets defining a \(113\times113\) minor. On each interval sub-box, interval Gaussian elimination uses outward-rounded interval arithmetic and a midpoint pivot ordering. If every interval pivot excludes zero, the minor determinant is nonzero throughout that subinterval. A covering of \([1/4,3/4]\) by accepted subintervals therefore proves rank at least 113 everywhere on the target interval.
+A single fixed \\(113\\times113\\) minor can vanish at an isolated parameter value even when the full matrix retains rank 113, because a different maximal minor may be needed in another parameter region. The audit therefore selects row and column sets by rank-revealing QR at the midpoint of each candidate subinterval.
 
-The implementation reports unresolved subintervals rather than silently treating a numerical pivot as a proof.
+For each selected local minor, interval Gaussian elimination uses outward-rounded interval arithmetic and a midpoint pivot ordering. Every pivot must exclude zero on the *entire closed subinterval*. If this succeeds, that local minor certifies rank at least 113 there. If it fails, the interval is bisected and both closed halves are tested independently, with their own midpoint-selected minors.
+
+A complete finite cover by accepted closed subintervals proves rank at least 113 on \\([1/4,3/4]\\). Unresolved subintervals are reported explicitly; a failed pivot is never reinterpreted as evidence of rank loss or silently treated as a proof. A regression test also checks the adaptive-cover mechanism on an exact constant-rank 120-by-120 model.
 
 ## Logical scope
 
