@@ -729,9 +729,17 @@ def audit_equivariant_chain_map():
     residual_cycle = np.linalg.norm(F1 @ B2q)
     residual_sp = np.linalg.norm(S1sp @ F1 - F1 @ U1L)
     residual_int = np.linalg.norm(S1int @ F1 - F1 @ U1U)
+    rank_B1q = int(np.linalg.matrix_rank(B1q))
+    rank_B2q = int(np.linalg.matrix_rank(B2q))
+    source_cycle_dim = B1q.shape[1] - rank_B1q
+    source_H1_dim = source_cycle_dim - rank_B2q
+    source_H2_dim = B2q.shape[1] - rank_B2q
 
     # The canonical lift factors through the vertex boundary, and
     # therefore annihilates all source 1-cycles (including face boundaries).
+    assert rank_B1q == 63 and rank_B2q == 129
+    assert source_cycle_dim == 129 and source_H1_dim == 0
+    assert source_H2_dim == 111
     assert residual_chain < 1e-8
     assert residual_cycle < 1e-8
     assert residual_sp < 1e-8
@@ -747,7 +755,10 @@ def audit_equivariant_chain_map():
         "spatial_equivariance_residual": float(residual_sp),
         "internal_equivariance_residual": float(residual_int),
         "degree_2_map": "zero map (not a Hodge transfer)",
-        "source_cycle_space_dimension": 129,
+        "source_boundary_ranks": [rank_B1q, rank_B2q],
+        "source_cycle_space_dimension": source_cycle_dim,
+        "source_betti_1": source_H1_dim,
+        "source_betti_2": source_H2_dim,
         "transferred_source_cycle_rank": 0,
     }
 
