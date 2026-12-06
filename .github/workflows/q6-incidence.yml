@@ -37,7 +37,7 @@ jobs:
       # The repository-wide unittest suite has unrelated optional dependencies
       # and legacy failures; it is validated by its own workflows.
       - name: Run Q6 incidence tests
-        run: python -m unittest -v tests.test_incidence
+        run: python -m unittest discover -s tests -p 'test_incidence.py' -v
 
       - name: Validate generated package and manifest hashes
         run: |
