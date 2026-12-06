@@ -23,12 +23,52 @@ def compact_mother_identity_literal() -> float:
     return first * second
 
 
+def page46_dn_reconstruction() -> dict[str, float]:
+    """Recompute the page-46 chain from the rounded numbers in the transcription."""
+    numerator = 2.94036515
+    denominator = 2.09285402
+    modular_invariant = 1.16599502
+    seventh_root = (numerator / denominator) ** (1.0 / 7.0)
+    reconstructed_dn = seventh_root / modular_invariant
+    return {
+        "ratio": numerator / denominator,
+        "seventh_root": seventh_root,
+        "reconstructed_dn": reconstructed_dn,
+        "exact_dn": 2.0 * math.sqrt(2.0) / math.pi,
+        "absolute_error": reconstructed_dn - 2.0 * math.sqrt(2.0) / math.pi,
+        "relative_error": (
+            reconstructed_dn / (2.0 * math.sqrt(2.0) / math.pi) - 1.0
+        ),
+    }
+
+
+def de_aquino_dimensionless_factor(
+    mass_ratio: float, eta: float, refractive_index: float, temperature_energy: float
+) -> float:
+    """Evaluate the dimensionless De Aquino transcription for kT supplied as energy.
+
+    The caller must supply kT in energy units and use consistent SI values for
+    G, c, and hbar. This evaluates the transcription only; it does not validate
+    its claimed physical identification with alpha.
+    """
+    gravitational_constant = 6.67430e-11
+    speed_of_light = 299792458.0
+    hbar = 1.054571817e-34
+    return (
+        mass_ratio**2
+        * gravitational_constant
+        / (speed_of_light**5 * hbar)
+        * (eta * refractive_index * temperature_energy) ** 2
+    )
+
+
 def main() -> None:
     dn = 2.0 * math.sqrt(2.0) / math.pi
     arithmetic_closure = 5825.0 ** (1.0 / 18.0)
     golden_ratio = (1.0 + math.sqrt(5.0)) / 2.0
     cmmi = compact_mother_identity_literal()
     derivative_claim = 1.0 / (7.0 * 17.944 * 5.412)
+    page46 = page46_dn_reconstruction()
 
     report = {
         "dn": dn,
@@ -42,6 +82,7 @@ def main() -> None:
         "cmmi_difference_from_declared": cmmi - 1.6181840272,
         "claimed_derivative_expression": derivative_claim,
         "claimed_derivative_decimal": 0.0423,
+        "page46_rounded_reconstruction": page46,
     }
     print(json.dumps(report, indent=2, sort_keys=True))
 
