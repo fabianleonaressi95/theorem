@@ -43,6 +43,28 @@ def mobius_sieve(n: int) -> np.ndarray:
     return mu
 
 
+
+def scale_translation_mobius_multiplier(exponent: float, cutoff: int = 10000) -> float:
+    """Truncated multiplier of sum mu(m)/m V_m on x**exponent.
+
+    V_m f(x)=f(x/m), so V_m(x**z)=m**(-z) x**z.
+    This is deliberately distinct from root dilation f(x**(1/m)).
+    """
+    if exponent <= 0 or cutoff < 1:
+        raise ValueError("exponent must be positive and cutoff >= 1")
+    mu = mobius_sieve(cutoff)[1:].astype(np.float64)
+    n = np.arange(1, cutoff + 1, dtype=np.float64)
+    return float(np.sum(mu / n ** (1.0 + exponent)))
+
+
+def root_dilation_character_ratio(x: float, exponent: float, m: int = 2) -> float:
+    """Ratio f(x**(1/m))/f(x) for f(x)=x**exponent; x-dependent."""
+    if x <= 0 or exponent == 0 or m < 2:
+        raise ValueError("x must be positive, exponent nonzero, and m >= 2")
+    return float(x ** (exponent / m - exponent))
+
+
+
 def q6_laplacians():
     """Return the three standard-inner-product Hodge Laplacians."""
     q6 = build_q6_cochain_complex()
@@ -135,6 +157,16 @@ def audit_q6_mobius_zeta_heat(cutoff: int = 1000) -> dict:
             int(spectrum.get(0, 0)) for spectrum in spectra
         ],
         "zeta_multipliers_1_over_zeta_1_plus_lambda": multiplier_table,
+        "scale_translation_bridge": {
+            "definition": "V_m f(x)=f(x/m); V_m x^lambda=m^(-lambda)x^lambda",
+            "mobi us_multiplier_formula": "sum_{m>=1} mu(m)/m^(1+lambda)=1/zeta(1+lambda), lambda>0",
+            "cutoff_10000_max_abs_error_on_q6_positive_spectrum": max(
+                abs(scale_translation_mobius_multiplier(float(lam), 10000)
+                    - 1.0 / riemann_zeta(1.0 + float(lam), 1.0))
+                for lam in (2, 4, 6, 8, 10, 12)
+            ),
+            "root_dilation_is_distinct": True,
+        },
         "chain_map_operator_norm_residuals": {
             "D0_G0_minus_G1_D0": chain0,
             "D1_G1_minus_G2_D1": chain1,
