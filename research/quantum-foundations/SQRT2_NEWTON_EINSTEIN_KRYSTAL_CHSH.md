@@ -313,3 +313,90 @@ A local classical geometric model cannot reproduce all singlet correlations whil
 There is an immediate and exact mathematical bridge: the square diagonal gives sqrt(2); the Krystal source uses sqrt(2) as its 45-degree scale step; Newtonian Euclidean geometry and Einsteinian local orthonormal frames retain the same Pythagorean identity; and the CHSH-optimal measurement directions use the same 1/sqrt(2) normalization, producing 2sqrt(2).
 
 What remains open is the physically stronger claim: that one dynamical structure generates all these appearances. Establishing that requires a defined action, representation, connection, quantum state, measurement rule and falsifiable prediction. This note makes the shared geometry explicit without promoting the analogy to an unsupported physical law.
+
+
+## 11. Maxwell electromagnetism: three distinct 90-degree structures
+
+The electromagnetic part is not optional in this comparison. Maxwell theory contains several precise and physically different appearances of orthogonality and quarter-turn transformations.
+
+### 11.1 Spatial orthogonality in a vacuum plane wave
+
+For a source-free plane wave in vacuum with propagation unit vector n-hat,
+\[
+\mathbf B=\frac{1}{c}\,\hat{\mathbf n}\times\mathbf E,
+\qquad \hat{\mathbf n}\cdot\mathbf E=0.
+\]
+Consequently,
+\[
+\mathbf E\cdot\mathbf B=0,\qquad
+\mathbf E\cdot\hat{\mathbf n}=0,\qquad
+\mathbf B\cdot\hat{\mathbf n}=0.
+\]
+The three directions are mutually orthogonal. The Poynting vector is
+\[
+\mathbf S=\frac{1}{\mu_0}\mathbf E\times\mathbf B,
+\]
+and points along the direction of energy transport and propagation. In vacuum, E and B have the same phase and satisfy E=cB in magnitude.
+
+**STANDARD.** This is a direct consequence of Maxwell's equations for a plane wave. It is spatial orthogonality, not a 90-degree temporal phase lag.
+
+### 11.2 Electromagnetic duality: a 90-degree rotation in field space
+
+In vacuum with no electric or magnetic sources, Maxwell's equations admit continuous electric-magnetic duality rotations. To keep SI dimensions consistent, define the field pair (E,cB). Then
+\[
+\begin{pmatrix}
+\mathbf E'\\ c\mathbf B'
+\end{pmatrix}
+=
+\begin{pmatrix}
+\cos\alpha&\sin\alpha\\
+-\sin\alpha&\cos\alpha
+\end{pmatrix}
+\begin{pmatrix}
+\mathbf E\\ c\mathbf B
+\end{pmatrix}.
+\]
+At alpha=pi/2,
+\[
+\boxed{\mathbf E'=c\mathbf B,\qquad
+c\mathbf B'=-\mathbf E.}
+\]
+Equivalently, in rationalized natural units c=1 this is E'=B and B'=-E.
+
+This is a quarter-turn in the two-dimensional internal space of electric/magnetic field pairs. It is **not** a spatial rotation of the laboratory apparatus and does not mean that E and B are always related by this transformation in a given wave. The symmetry statement applies to the source-free vacuum equations; ordinary electric charges/currents break the unrestricted duality unless magnetic sources are included symmetrically.
+
+**STANDARD.** The duality symmetry and its 90-degree special case are established properties of source-free Maxwell theory.
+
+### 11.3 Magnetic Lorentz force: another orthogonality
+
+The magnetic part of the Lorentz force is
+\[
+\mathbf F_B=q\,\mathbf v\times\mathbf B.
+\]
+It is perpendicular to both v and B. Hence
+\[
+\mathbf F_B\cdot\mathbf v=0,
+\]
+so the magnetic force alone does no instantaneous work on a point charge; it changes the direction of velocity, not its speed. This is a further 90-degree relation, distinct from plane-wave transversality and field-space duality.
+
+### 11.4 Do not confuse spatial angle with temporal phase
+
+For a monochromatic vacuum plane wave, E and B oscillate in phase even though their vectors are perpendicular in space. A 90-degree phase difference can occur between orthogonal components of a polarized field (for example, in circular or elliptical polarization), or in particular reactive near-field configurations, but it is not the generic E-versus-B phase relation of a propagating plane wave in vacuum.
+
+### 11.5 The exact comparison with Krystal/Kathara
+
+The source-reported Krystal rule assigns a factor 2 to a 90-degree stage. Maxwell theory supplies:
+- a spatial quarter-turn relation among E, B and propagation;
+- an internal electric-magnetic duality rotation by 90 degrees in the source-free vacuum theory;
+- a magnetic Lorentz-force direction perpendicular to velocity and magnetic field.
+
+These are not the same operation as multiplying a geometric radius by 2. A spatial rotation, an internal duality rotation and a dilation belong to different transformation groups. A proposed common framework must represent them as distinct actions, for example on a direct-product or semidirect-product state space, and derive any coupling rather than identify them by analogy.
+
+The useful research question is whether the Krystal similarity step at 90 degrees can be represented alongside Maxwell duality and spatial frame rotation in a single well-defined geometric structure. No such unification is claimed here.
+
+### 11.6 Maxwell references
+
+8. OpenStax, *University Physics, Volume 2*, Sections 16.2–16.3, plane electromagnetic waves and energy flux/Poynting vector: https://openstax.org/books/university-physics-volume-2/pages/16-2-plane-electromagnetic-waves and https://openstax.org/books/university-physics-volume-2/pages/16-3-energy-carried-by-electromagnetic-waves.
+9. Michael Fowler, University of Virginia, “Plane EM Waves”: https://galileoandeinstein.phys.virginia.edu/Elec_Mag/2022_Lectures/EM_46_Plane_Electromagnetic_Waves.html.
+10. A. V. Gopala Rao, “Some properties of duality-rotated Maxwell fields”, *Physical Review D* **19** (1979), 3604. DOI: https://doi.org/10.1103/PhysRevD.19.3604.
+11. “Maxwellian theory of gravitational waves and their mechanical properties”, *New Journal of Physics* **16** (2014), 023027, discussion of free electromagnetic-field duality. DOI: https://doi.org/10.1088/1367-2630/16/2/023027.
