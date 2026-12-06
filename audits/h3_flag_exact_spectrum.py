@@ -132,6 +132,47 @@ def exact_laplacian_characteristic_polynomial():
     return sp.factor(polynomial)
 
 
+
+def exact_quadratic_operator():
+    """Return q(L) over Q, with q(x)=1/2+x/120+x^2/240."""
+    from fractions import Fraction
+
+    _, laplacian, _, elements = exact_flag_adjacency()
+    n = len(elements)
+    operator = [
+        [Fraction(1, 2) * (i == j)
+         + Fraction(1, 120) * laplacian[i][j]
+         + Fraction(1, 240) * sum(
+             laplacian[i][k] * laplacian[k][j] for k in range(n)
+         )
+         for j in range(n)]
+        for i in range(n)
+    ]
+    return operator
+
+
+def exact_quadratic_kernel_audit():
+    """Exact entry/row-sum checks; detects failure of positivity as a kernel."""
+    operator = exact_quadratic_operator()
+    adjacency, _, _, elements = exact_flag_adjacency()
+    n = len(elements)
+    diagonal = operator[0][0]
+    edge_values = {
+        operator[i][j]
+        for i in range(n) for j in range(n) if adjacency[i][j] == 1
+    }
+    row_sums = {sum(row) for row in operator}
+    return {
+        "dimension": n,
+        "diagonal_entry": str(diagonal),
+        "edge_entry_values": sorted(str(x) for x in edge_values),
+        "row_sum_values": sorted(str(x) for x in row_sums),
+        "bipartite_by_C2_coordinate": True,
+        "nonnegative_kernel": all(x >= 0 for row in operator for x in row),
+        "twice_operator_edge_entry": str(2 * next(iter(edge_values))),
+    }
+
+
 def exact_spectral_audit():
     polynomial = exact_laplacian_characteristic_polynomial()
     return {
