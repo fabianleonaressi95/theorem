@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from audits.nardelli_nume_checks import compact_mother_identity_literal
+from audits.nardelli_nume_checks import (\n    compact_mother_identity_literal,\n    page46_dn_reconstruction,\n    de_aquino_dimensionless_factor,\n)
 
 
 class NardelliNumeChecks(unittest.TestCase):
@@ -27,6 +27,20 @@ class NardelliNumeChecks(unittest.TestCase):
         value = compact_mother_identity_literal()
         self.assertAlmostEqual(value, 0.008686996700095402, places=14)
         self.assertGreater(abs(value - 1.6181840272), 1.0)
+
+    def test_page46_rounded_values_do_not_reconstruct_exact_dn(self):
+        result = page46_dn_reconstruction()
+        self.assertAlmostEqual(result["seventh_root"], 1.0497711145819613, places=13)
+        self.assertAlmostEqual(result["reconstructed_dn"], 0.9003221253740529, places=13)
+        self.assertGreater(abs(result["absolute_error"]), 5.0e-6)
+        self.assertGreater(abs(result["relative_error"]), 5.0e-6)
+
+    def test_de_aquino_transcription_is_dimensionless_with_energy_input(self):
+        # Dimensional consistency is established analytically in the audit;
+        # this only checks that the numerical evaluator is finite and positive.
+        value = de_aquino_dimensionless_factor(2.0, 1.0, 1.5, 1.0e-21)
+        self.assertTrue(math.isfinite(value))
+        self.assertGreater(value, 0.0)
 
     def test_derivative_arithmetic_discrepancy(self):
         value = 1.0 / (7.0 * 17.944 * 5.412)
