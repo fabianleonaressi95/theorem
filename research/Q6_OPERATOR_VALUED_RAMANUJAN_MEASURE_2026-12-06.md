@@ -352,3 +352,46 @@ For each spectral sector, the induced scalar state measures have the divisibilit
 
 
 The companion regression tests check the spectral functional-calculus expression at the Q6 eigenvalues and document why diagonal compression data alone cannot eliminate off-diagonal positive blocks.
+
+
+## 11. Uniqueness after imposing full unit-group invariance
+
+The remaining freedom in Section 9 can be removed in the scalar problem by imposing invariance under the full profinite unit group
+\[
+G=\widehat{\mathbb Z}^{\times}=\prod_p\mathbb Z_p^{\times},
+\qquad x\longmapsto ux.
+\]
+Assume \(0<\alpha\leq1\), and let \(\rho\) be a Borel probability on \(\widehat{\mathbb Z}\) satisfying both:
+
+1. the divisibility-cylinder law \(\rho(d\widehat{\mathbb Z})=d^{-\alpha}\) for every \(d\geq1\);
+2. unit invariance \(u_\ast\rho=\rho\) for every \(u\in G\).
+
+For each prime, \(\rho(v_p\geq k)=p^{-\alpha k}\to0\), so \(v_p<\infty\) almost surely. Since the primes are countable, almost every point has finite valuation at every prime and can be written uniquely coordinatewise as
+\[
+x_p=p^{k_p}u_p,\qquad k_p\in\mathbb N_0,\quad u_p\in\mathbb Z_p^\times.
+\]
+The group \(G\) acts transitively on each fiber with fixed valuation vector \(k=(k_p)_p\). Its stabilizer is trivial on that fiber. The unique \(G\)-invariant probability on the fiber is therefore the translate of normalized Haar probability on \(G\). Disintegration over the valuation map gives
+\[
+\boxed{
+\rho=\Big(\bigotimes_p\operatorname{Geom}_0(p^{-\alpha})\Big)
+\otimes
+\Big(\bigotimes_p h_p\Big)
+}
+\]
+under the measurable identification \(x_p=p^{k_p}u_p\), where
+\[
+\Pr(k_p=k)=(1-p^{-\alpha})p^{-\alpha k}
+\]
+and \(h_p\) is normalized Haar measure on \(\mathbb Z_p^\times\). In particular, conditional on the entire valuation vector, the unit parts are independent Haar variables and their conditional law does not depend on that vector. The valuation law itself is the independent product law already forced by the complete Ramanujan orthogonality in Section 9.
+
+**Scalar uniqueness theorem.** The divisibility-cylinder law plus invariance under all of \(\widehat{\mathbb Z}^{\times}\) uniquely determines the full Borel probability measure. It is precisely the canonical product of the local unit-invariant p-adic densities from Section 2.
+
+**Operator-valued scope.** If a POVM is assumed spectral-diagonal,
+\[
+\mathsf M(A)=\sum_\lambda \rho_\lambda(A)P_\lambda,
+\]
+and each scalar state measure is invariant under the full unit group, the preceding theorem applies to each \(\rho_\lambda\). The full spectral-diagonal POVM is then uniquely determined and equals the canonical construction. For a general POVM without spectral diagonality, scalarization determines its diagonal spectral compressions but not its off-diagonal operator-valued measures; unit invariance of the base measure alone does not establish their vanishing. Thus **unit invariance removes the scalar lift ambiguity; spectral diagonality is still needed for full operator-valued uniqueness**.
+
+The invariance assumption is genuinely additional: Ramanujan coefficients are blind to unit parts, so their Gram identities cannot imply this symmetry. It is a natural maximal-symmetry selection principle, not a consequence of orthogonality.
+
+**Epistemic status:** **PROVED** for scalar uniqueness under full \(\widehat{\mathbb Z}^{\times}\)-invariance and for uniqueness within the spectral-diagonal POVM class; **OPEN / NOT CLAIMED** for uniqueness among arbitrary non-spectral-diagonal POVMs.
