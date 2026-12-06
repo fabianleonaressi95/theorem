@@ -80,10 +80,10 @@ Their difference defines a long-wavelength beat vector
 \mathbf g_M=\mathbf G_1-\mathbf G_2.
 \]
 
-For a chosen pair of corresponding first-shell vectors, the beat wavelength is
+For a chosen pair of corresponding first-shell vectors, the scalar fringe spacing of that single Fourier harmonic is
 
 \[
-L_M=\frac{2\pi}{|\mathbf g_M|}.
+\ell_g=\frac{2\pi}{|\mathbf g_M|}.
 \]
 
 For a triangular/hexagonal lattice with nearest-neighbour lattice constant \(a\), the **direct-lattice moiré primitive period** is
@@ -387,9 +387,9 @@ For two equal-length reciprocal vectors of magnitude \(G\) separated by angle \(
 =G^2+G^2-2G^2\cos\theta
 =4G^2\sin^2(\theta/2).
 \]
-Taking the nonnegative square root gives the result. The corresponding beat wavelength is \(2\pi/|\mathbf G_1-\mathbf G_2|\). \(\square\)
+Taking the nonnegative square root gives the result. The scalar fringe spacing of this one Fourier harmonic is \(\ell_g=2\pi/|\mathbf G_1-\mathbf G_2|\). \(\square\)
 
-This proposition is purely geometric. The conversion to \(L_M=a/[2\sin(|\theta|/2)]\) uses the appropriate first-shell reciprocal magnitude for the chosen hexagonal-lattice convention.
+This proposition is purely geometric. It does not by itself give the direct-lattice moiré primitive period. To obtain \(L_M\), one must construct two independent moiré reciprocal basis vectors and take their reciprocal dual; for the equal hexagonal lattices specified in Section 2.2 this gives \(L_M=a/[2\sin(|\theta|/2)]\).
 
 ### Proposition 2 — A geometric moiré length does not determine an electronic spectrum
 
