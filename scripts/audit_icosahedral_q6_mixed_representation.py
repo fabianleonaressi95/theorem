@@ -290,8 +290,8 @@ def build_model():
         for r in range(3) for s in range(3)
     }
 
-    # Target eigenbases.  In the trivial spatial sector, choose the
-    # uniform vector first so K'un maps to the global Earth reference.
+    # Target eigenbases.  The uniform spatial vector is first in the
+    # trivial character sector; it will be paired with the Q6 constant mode.
     cycles = _cycles_of_permutation(induced)
     uniform60 = np.ones(60, dtype=complex) / np.sqrt(60)
     target_sp_bases = {
@@ -304,7 +304,7 @@ def build_model():
         for s in range(3)
     }
 
-    # Source Q6 sector bases; the first (0,0) vector is |000;000>.
+    # Source Q6 character-sector bases before choosing the constant mode.
     source_bases = {}
     for r in range(3):
         for s in range(3):
@@ -365,6 +365,9 @@ def build_model():
         "L_q6": L_q6, "Pi_q6": Pi_q6, "J": J,
         "sector_dims": sector_dims,
         "target_sp_bases": target_sp_bases,
+        "dodeca_faces": dodeca_faces,
+        "soccer_faces": soccer_faces,
+        "spatial_C3_orbits": len(soccer_cycles),
     }
 
 
@@ -435,12 +438,12 @@ def run_audit():
     return {
         "dodeca_vertices": 20,
         "dodeca_edges": 30,
-        "dodeca_faces": dodeca_faces,
+        "dodeca_faces": m["dodeca_faces"],
         "dodeca_C3_sector_dimensions": [8, 6, 6],
         "soccer_vertices": 60,
         "soccer_edges": 90,
-        "soccer_faces": soccer_faces,
-        "spatial_C3_orbits": len(soccer_cycles),
+        "soccer_faces": m["soccer_faces"],
+        "spatial_C3_orbits": m["spatial_C3_orbits"],
         "mixed_dimension": 180,
         "mixed_sector_dimensions": {
             str(k): 20 for k in P
