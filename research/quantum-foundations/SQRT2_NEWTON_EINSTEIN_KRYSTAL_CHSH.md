@@ -1004,14 +1004,16 @@ The complete fields are
 \boxed{\sigma(r)=-\frac23\ln H(r),}
 \]
 \[
-\boxed{F_{(2)}=
+\boxed{\mathcal F_{(2)}=
 \frac{q_e}{r^2H(r)^2}\,dt\wedge dr
-=\frac{q_e}{(r+P)^2}\,dt\wedge dr.}
+=\frac{q_e}{(r+P)^2}\,dt\wedge dr,\qquad
+\mathcal F\equiv\frac{F}{\sqrt2M_P}.}
 \]
-A gauge potential with \(A_t(\infty)=0\), using \(F=dA\), is
+A gauge potential for the normalized field, with \(\mathcal A_t(\infty)=0\) and \(\mathcal F=d\mathcal A\), is
 \[
-A=\frac{q_e}{r+P}\,dt.
+\mathcal A=\frac{q_e}{r+P}\,dt.
 \]
+The original field is \(F=\sqrt2M_P\mathcal F\), and likewise \(A=\sqrt2M_P\mathcal A\).
 The integration constants are constrained by
 \[
 \boxed{q_e^2=\frac43P(P+2\xi).}
@@ -1092,7 +1094,7 @@ At large r,
 \]
 so the full gravitating black-hole solution has a scalar \(1/r\) tail. Also,
 \[
-F_{tr}=\frac{q_e}{r^2}
+\mathcal F_{tr}=\frac{q_e}{r^2}
 \left(1-\frac{2P}{r}+\frac{3P^2}{r^2}+O(r^{-3})\right).
 \]
 These expressions differ from §14's flat-background point-source solution. There is no contradiction: §14 imposed a vanishing homogeneous \(1/r\) scalar mode in a fixed Minkowski background, whereas the regular-horizon black-hole boundary-value problem fixes a nonzero scalar charge through its coupled geometry and horizon condition. The two boundary-value problems are not interchangeable.
@@ -1107,4 +1109,4 @@ These expressions differ from §14's flat-background point-source solution. Ther
 
 ### References for §15
 
-G.J. Loges, T. Noumi and G. Shiu, “Thermodynamics of 4D Dilatonic Black Holes and the Weak Gravity Conjecture,” JHEP 2020; arXiv:1909.01352, especially §2 and equations (2.1)–(2.15), DOI: 10.1007/JHEP11(2020) 適. The solution family is the Gibbons–Maeda Einstein–Maxwell–dilaton family; conventions and charge normalizations are stated explicitly above.
+G.J. Loges, T. Noumi and G. Shiu, “Thermodynamics of 4D Dilatonic Black Holes and the Weak Gravity Conjecture,” JHEP 2020; arXiv:1909.01352, especially §2 and equations (2.1)–(2.15), DOI: 10.1103/PhysRevD.102.046010. The solution family is the Gibbons–Maeda Einstein–Maxwell–dilaton family; conventions and charge normalizations are stated explicitly above.
