@@ -130,3 +130,79 @@ The next operator-level work should be limited to the following falsifiable task
 | Derivation of the original quadratic response law from flag incidence | OPEN |
 
 **Conclusion.** The polynomial can be applied to the canonical H3 flag Laplacian, and this yields a well-defined positive finite-range operator with exact bounds and trace. That construction does not explain why this polynomial, rather than any other polynomial, should be chosen. The coefficient-origin question remains open and must be solved by an independent geometric or dynamical principle.
+
+
+## 7. Exact rational permutation certificate and full spectrum
+
+The floating-point reflection enumeration is no longer needed to compute the abstract H3 flag-graph spectrum. We use the standard group isomorphism
+\[
+H_3\cong A_5\times C_2.
+\]
+Write permutations in \(S_5\) by their image tuples on \(\{0,1,2,3,4\}\). The following three even permutations are double transpositions:
+\[
+a_0=(0,2,1,4,3),\quad
+a_1=(1,0,3,2,4),\quad
+a_2=(0,4,3,2,1).
+\]
+Set
+\[
+r_i=(a_i,1)\in A_5\times C_2.
+\]
+Each \(r_i\) is an involution, and direct exact permutation composition gives
+\[
+\operatorname{ord}(r_0r_1)=5,\quad
+\operatorname{ord}(r_1r_2)=3,\quad
+\operatorname{ord}(r_0r_2)=2.
+\]
+The three elements generate all 120 elements of \(A_5\times C_2\). Since the Coxeter group \([5,3]\) has order 120, this gives an isomorphism from the H3 Coxeter presentation to this rational permutation model. Right multiplication by \(r_0,r_1,r_2\) constructs the 120-vertex, 3-regular flag Cayley graph exactly.
+
+The implementation is audits/h3_flag_exact_spectrum.py; regression tests are in tests/test_h3_flag_exact_spectrum.py. The construction uses only finite permutation composition and integer matrices. SymPy is used only for the exact characteristic-polynomial computation (install the symbolic extra with pip install -e '.[symbolic]').
+
+The exact Laplacian characteristic polynomial is
+\[
+\begin{aligned}
+\chi_L(t)={}&t(t-6)(t-4)^6(t-2)^6\\
+&\cdot(t^4-16t^3+91t^2-216t+181)^3\\
+&\cdot(t^4-12t^3+48t^2-74t+35)^4\\
+&\cdot(t^4-12t^3+48t^2-70t+23)^4\\
+&\cdot(t^4-8t^3+19t^2-12t+1)^3\\
+&\cdot(t^5-18t^4+123t^3-394t^2+581t-306)^5\\
+&\cdot(t^5-12t^4+51t^3-92t^2+65t-12)^5.
+\end{aligned}
+\]
+The factor degrees with multiplicities sum to
+\[
+1+1+6+6+4(3+4+4+3)+5(5+5)=120.
+\]
+All factors are irreducible over \(\mathbb Q\) as returned by exact factorization. The displayed exponents are algebraic multiplicities of each irreducible factor, not multiplicities of each individual root.
+
+For orientation, the 30 distinct real eigenvalues (rounded to six decimal places) and their individual multiplicities are:
+\[
+\begin{array}{r|r@{\qquad}r|r}
+\lambda& m&\lambda&m\\\hline
+0.000000&1&0.097887&3\\
+0.278585&5&0.454991&4\\
+0.824429&3&0.845793&4\\
+1.111617&5&1.171994&5\\
+2.000000&6&2.097887&3\\
+2.169791&4&2.315355&5\\
+2.533563&5&2.560594&4\\
+2.824429&3&3.175571&3\\
+3.439406&4&3.466437&5\\
+3.684645&5&3.830209&4\\
+3.902113&3&4.000000&6\\
+4.828006&5&4.888383&5\\
+5.154207&4&5.175571&3\\
+5.545009&4&5.721415&5\\
+5.902113&3&6.000000&1
+\end{array}
+\]
+The multiplicities sum to 120. The spectrum is symmetric under \(\lambda\mapsto6-\lambda\), as required by bipartiteness of the 3-regular flag graph.
+
+**Consequence for the proposed polynomial.** Since \(q'(\lambda)=(1+\lambda)/120>0\) on \([0,6]\), the 30 distinct Laplacian eigenvalues remain distinct under \(q\). Thus \(q(L_{\rm flag})\) has 30 distinct eigenvalues, with the same multiplicities as the corresponding Laplacian eigenvalues, obtained exactly by applying
+\[
+q(\lambda)=\frac12+\frac{\lambda}{120}+\frac{\lambda^2}{240}
+\]
+to the roots of the displayed algebraic factors. The exact characteristic polynomial of \(L_{\rm flag}\) is now established for the abstract H3 flag graph; the independent geometric/dynamical selection of \(q\) is still OPEN.
+
+**Validation boundary.** The finite group presentation, group order, adjacency matrix, integer Laplacian, and characteristic polynomial are exact. The six-decimal eigenvalue table is numerical display data derived from the exact factors. This proves the spectrum of the abstract Coxeter flag graph; the separate coordinate-level matching to a particular embedded regular dodecahedron remains an identification step, not a spectral uncertainty.
