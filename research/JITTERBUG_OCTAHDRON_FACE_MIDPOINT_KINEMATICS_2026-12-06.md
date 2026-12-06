@@ -68,16 +68,24 @@ dall'ottadronte.
 
 ### Confronto con la vesica piscis
 
-L'area del triangolo M (equivalente a C) è A_△ = 1082.5318 mm²; l'area
-dell'**overlap centrale** (esagono interno dell'esagramma) è
-A_ov = 481.1252 mm² = **4/9 di A_△** esatto; l'area della stella è
-A_★ = 1202.8131 mm². Il rapporto 4/9 è la costante dell'esagramma
-regolare; la vesica piscis canonica (due cerchi di raggio R, centri a
-distanza R) ha rapporto lente/cerchio = (2π/3 − √3/2)/π ≈ 0.391 —
-diverso da 4/9 ≈ 0.444: la struttura Jitterbug è un **esagramma
-rettilineo**, non una sovrapposizione di vesiche circolari. La
-corrispondenza con i moduli vesica del repository è quindi analogica
-(stella a sei punte, simmetria D6) e non identità geometrica.
+**Correzione (rev audit 2)**: la prima versione di `seg_int` non
+verificava l'appartenenza delle intersezioni ai segmenti e non ordinava
+il poligono — il rapporto 4/9 riportato era errato. Con intersezioni
+clampate ai segmenti e ordinate per azimuth, si ottiene il valore
+esatto della geometria: due triangoli equilateri di lato s = 50 mm,
+stesso centro, ruotati di 60°, si intersecano in un **esagono regolare
+di lato s/3**, da cui
+
+  A_△ = (√3/4)s² = 1082.5318 mm²,
+  A_overlap = (3√3/2)(s/3)² = (√3/6)s² = 721.6878 mm²,
+  A_overlap/A_△ = **2/3** (esatto),
+  A_unione = 2A_△ − A_ov = 1443.3757 mm².
+
+La stella ha area A_★ = A_M + A_C − 2A_ov = 721.6878 mm² (coincide
+numericamente con A_ov poiché A_ov = (2/3)A_△). La vesica piscis
+canonica ha rapporto lente/cerchio ≈ 0.391 — diverso da 2/3: la
+struttura Jitterbug è un **esagramma rettilineo**, non una sovrapposizione
+di vesiche circolari.
 
 ## 5. Inventario del meccanismo esteso (PROVED come conteggio)
 
@@ -108,34 +116,62 @@ Risultato misurato sui 6 circuiti di vertice (4 facce ciascuno):
 | folding (stesso lato)  | 77.8849°        | 0.0000       | = 4·109.471° − 360°         |
 | development (opposto)  | 134.2292°       | 0.9045       |                             |
 
-**Risultato onesto negativo**: nessuna delle due connessioni ambientali
-riproduce il difetto angolare atteso di 120° per vertice (totale 720°,
-Gauss–Bonnet). Il trasporto naïf sull'asse dello spigolo in coordinate
-ambientali **non è** la connessione di Levi-Civita del politopo: lo
-sviluppo planare richiede trasporti espressi nel sistema di riferimento
-della faccia già sviluppata (composizione frame-relative). Il
-frame-landing residuo massimo è 22.0 — le basi locali (ex,ey,n) non
-sono ruotate dall'olonomia di bordo. Questo è il prossimo problema
-matematico aperto, insieme alla chiusura Φ(q)=0.
+**Risultato onesto negativo (conservato)**: le connessioni ambientali
+sull'asse dello spigolo non riproducono il difetto — non vanno
+corrette artificialmente. La connessione appropriata è quella
+frame-relative, e ora è certificata (sotto).
+
+### Sviluppo planare frame-relative — PROVED
+
+Ricorsione: φ_0 = I; per ogni faccia successiva f_k che condivide
+l'arco e_k con f_{k-1}, S_k = rotazione attorno alla retta effettiva di
+e_k che dispiega f_k nel piano di f_{k-1} dal lato opposto; la posa
+developed è φ_k = φ_{k-1} ∘ S_k; chiudendo il circuito,
+H = S_1 S_2 S_3 S_4.
+
+Misurato sui 6 vertici (ordine ciclico delle 4 facce nel piano
+ortogonale al raggio):
+
+| Quantità                        | Valore misurato      |
+|---------------------------------|----------------------|
+| angolo di olonomia per vertice  | **120.0000°** esatto |
+| totale                          | **720.0000° = 4π**   |
+| asse della rotazione            | **normale n_{f0}** del piano di sviluppo (allineamento 1.000000) |
+| vertice fisso                   | residuo < 3.2e-14    |
+
+Questo è il teorema di Descartes–Gauss–Bonnet per l'ottaedro: δ_v =
+2π − 4·(π/3) = 2π/3 per ogni vertice, Σ_v δ_v = 4π. La connessione di
+Levi-Civita discreta del politopo è ora esplicitamente implementata:
+transport = unfolding frame-relative, olonomia = difetto angolare.
+Nota geometrica: l'asse di olonomia è la normale del **piano di
+sviluppo** (faccia base f0), non il raggio del vertice — il raggio ha
+componente 1/√3 con essa.
 
 ## 7. Ponte Q6
 
-Le 8 facce del Jitterbug ↔ i suffix t ∈ {0,1}³ = Q3 nella costruzione
-esistente delle 64 tetraaedri Q6 (`audit_q6_octahedral_star_64_tetrahedra`,
-`audit_q6_connected_octahedral_chain_64_tetrahedra`): ogni prefix
-s ∈ {0,1}³ cona un ottaedro le cui 8 facce sono indicizzate dal suffix.
+**Mappa esplicita verificata**: faccia F_{s_x s_y s_z} ↦ etichetta
+Q3 = (s_x>0, s_y>0, s_z>0) ∈ {0,1}³. Le 8 etichette sono esattamente i
+vertici del cubo Q3; due facce condividono uno spigolo dell'ottaedro
+**se e solo se** le loro etichette Q3 sono a distanza di Hamming 1 —
+le 12 adiacenze di faccia corrispondono ai 12 archi del grafo del cubo.
+Nella costruzione esistente delle 64 tetraedri Q6
+(`audit_q6_octahedral_star_64_tetrahedra`,
+`audit_q6_connected_octahedral_chain_64_tetrahedra`), ogni prefix
+s ∈ {0,1}³ cona un ottaedro le cui 8 facce sono indicizzate dal suffix
+— la mappa faccia↔Q3 qui certificata è quindi compatibile con la
+fattorizzazione Q6 = Q3 × Q3 a livello di grafo di adiacenza.
 La valenza 4 dei vertici (circuito 8R) e la simmetria Oh ≅ S4×Z2 sono
 già certificate dagli audit `audit_jitterbug_octahedral_trigram_symmetry`
 e `audit_t156_jitterbug_incidence`. La nuova identità geometrica
- verificata qui — esagono = stella M∪C — fornisce il candidato naturale
+verificata — esagono = stella M∪C — fornisce il candidato naturale
 per mappare i collegamenti estesi su etichette Q6: i 6 vertici
 dell'esagono (3 M + 3 C) vs i 6 qubit di Q6 resta **ipotesi di lavoro,
 non dimostrata**.
 
 ## 8. Cosa resta aperto
 
-1. Sviluppo planare frame-relative → olonomia = difetto angolare 120°
-   (verifica della connessione di Levi-Civita discreta).
+1. ~~Sviluppo planare frame-relative → olonomia = difetto angolare~~
+   **FATTO** (§6): 120°/vertice, asse = normale del piano di sviluppo.
 2. Chiusura simultanea Φ(T_1,…,T_50)=0 e rank DΦ = 293.
 3. Ramo 1-DOF con pseudo-arclength e residui controllati.
 4. Collisioni/ingombri (Kiper avverte: i bracci limitano il moto).
