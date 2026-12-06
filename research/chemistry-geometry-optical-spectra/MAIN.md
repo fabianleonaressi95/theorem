@@ -314,3 +314,10 @@ The programme now has a second foundational companion:
 - [`ROTATIONS_TETRADS_EPR_BELL.md`](../quantum-foundations/ROTATIONS_TETRADS_EPR_BELL.md) — EPR's original completeness argument, Bohr's reply and complementarity, the Copenhagen family of interpretations, quaternionic rotations and spin representations, singlet correlations, Bell/CHSH constraints, four-vectors, tetrads/vierbeins, spin connections, the three-phase operator, Q6 discrete holonomies, spectral probabilities and the requirements for a genuine collapse dynamics.
 
 The note distinguishes established formalism from proposed couplings and open physical claims. In particular, it does not claim that quaternionic geometry, the three-phase \\sqrt{3} identity or Q6 already explains EPR correlations or quantum collapse. Any candidate model is required to reproduce the singlet Born probabilities, Bell/CHSH benchmarks and no-signalling before it can be considered a physical explanation.
+
+
+## 14. Foundational companion note: the sqrt(2) bridge across Krystal, Newton, Einstein and CHSH
+
+- [\u0060SQRT2_NEWTON_EINSTEIN_KRYSTAL_CHSH.md\u0060](../quantum-foundations/SQRT2_NEWTON_EINSTEIN_KRYSTAL_CHSH.md) — exact unit-square diagonal identity; source-reported Krystal/Kathara sqrt(2)-per-45-degree scaling; Newtonian Euclidean geometry; Einsteinian Lorentzian metric and local tetrads; exact CHSH singlet configuration attaining 2sqrt(2); quaternionic rotation versus dilation; epistemic labels and open tests.
+
+The note identifies the exact shared Euclidean geometry while explicitly distinguishing a similarity dilation from a unitary rotation and from spacetime curvature. It does not claim that the Krystal construction is already a physical law or a derivation of gravity or EPR correlations.
