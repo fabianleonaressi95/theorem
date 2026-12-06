@@ -1,0 +1,1196 @@
+% Minkowski and three Kerr regimes
+\chapter{Minkowski, i tre regimi Kerr e l'ipotesi PSU}
+\label{ch:minkowski-three-kerr-psu}
+\section{Scopo}
+Si confrontano tre fenomeni distinti: effetto Kerr ottico, MOKE
+e metrica di Kerr. I primi due prendono il nome da John Kerr;
+la soluzione gravitazionale da Roy P. Kerr. Il cognome comune
+non dimostra un'origine fisica comune.
+\section{Minkowski}
+Con segnatura $(-,+,+,+)$:
+\[
+ds^2=\eta_{\mu\nu}dx^\mu dx^\nu=-c^2dt^2+dx^2+dy^2+dz^2,
+\quad\eta=\operatorname{diag}(-1,1,1,1).
+\]
+Le trasformazioni di Lorentz soddisfano $\Lambda^T\eta\Lambda=\eta$.
+\[
+M=\sqrt2R(\pi/4)=\begin{pmatrix}1&-1\\1&1\end{pmatrix},
+\quad M^TM=2I.
+\]
+$M$ è una similitudine euclidea, non una trasformazione di Lorentz.
+
+L'estensione $D=\operatorname{diag}(1,\sqrt2,\sqrt2,1)$ non
+preserva $\eta$: $D^T\eta D=\operatorname{diag}(-1,2,2,1)$.
+Il generatore
+\[
+A_K=\frac{\ln2}{2}I+\frac{\pi}{4}J,\quad
+J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\quad e^{A_K}=M
+\]
+separa dilatazione e rotazione. La dilatazione non è una simmetria
+di Lorentz; $\sqrt2$ non è un fattore Lorentziano.
+
+\section{Maxwell e polarizzazione in Minkowski}
+\[
+\partial_\mu F^{\mu\nu}=\mu_0J^\nu,\qquad
+\partial_\mu{}^\star F^{\mu\nu}=0.
+\]
+Con la convenzione di duale adottata:
+\[
+F_{\mu\nu}F^{\mu\nu}=2(B^2-E^2/c^2),\quad
+F_{\mu\nu}{}^\star F^{\mu\nu}=-4\mathbf E\cdot\mathbf B/c.
+\]
+Nel vuoto piatto senza campi esterni il fotone segue una geodetica
+nulla rettilinea e la polarizzazione è costante in coordinate
+inerziali. Non c'è frame-dragging. Kerr ottico e MOKE possono
+esistere su sfondo Minkowski perché dipendono dal mezzo, non
+dalla curvatura.
+
+\section{Effetto Kerr ottico}
+\[
+P_i=\varepsilon_0[\chi^{(1)}_{ij}E_j+
+\chi^{(2)}_{ijk}E_jE_k+\chi^{(3)}_{ijkl}E_jE_kE_l+\cdots].
+\]
+Nel regime isotropo perturbativo AC:
+\[
+n(I)=n_0+n_2I,\qquad \Delta\phi=k_0Ln_2I,\quad k_0=2\pi/\lambda_0.
+\]
+$n_2$ dipende da materiale, frequenza e regime; $\chi^{(3)}$
+è la suscettibilità di terzo ordine. Nella variante elettro-ottica
+DC una convenzione comune è
+\[
+\Delta n=\lambda K E^2,
+\]
+con definizione e unità di $K$ dipendenti dalla convenzione.
+AC e DC non vanno confusi. L'anisotropia induce uno sfasamento
+fra componenti e può convertire polarizzazione lineare in ellittica.
+Z-scan, interferometria, ellissometria e optical Kerr gate sono
+tecniche sperimentali consolidate.
+
+\section{MOKE}
+Al primo ordine nella magnetizzazione:
+\[
+\varepsilon_{ij}=\varepsilon_d\delta_{ij}+iQ\epsilon_{ijk}M_k+\cdots.
+\]
+In base $p/s$:
+\[
+\binom{E_p^{(r)}}{E_s^{(r)}}=
+\begin{pmatrix}r_{pp}&r_{ps}\\r_{sp}&r_{ss}\end{pmatrix}
+\binom{E_p^{(i)}}{E_s^{(i)}}.
+\]
+L'angolo complesso $\Phi_K=\theta_K+i\epsilon_K$ descrive
+rotazione ed ellitticità. Le geometrie sono polare, longitudinale
+e trasversale. Sotto cambio ortogonale di base:
+\[
+J'_{\rm refl}=R(-\alpha)J_{\rm refl}R(\alpha).
+\]
+Per $\alpha=\pi/4$ il confronto usa $R(\pi/4)$, non
+$M=\sqrt2R(\pi/4)$: una base ortonormale non si dilata.
+
+\section{Metrica di Kerr e trasporto della polarizzazione}
+In unità geometriche $G=c=1$:
+\[
+a=J/M,\quad\Sigma=r^2+a^2\cos^2\theta,\quad
+\Delta=r^2-2Mr+a^2.
+\]
+La metrica di Boyer--Lindquist:
+\[
+\begin{aligned}
+ds^2={}&-\left(1-\frac{2Mr}{\Sigma}\right)dt^2
+-\frac{4Mar\sin^2\theta}{\Sigma}dt\,d\phi
++\frac{\Sigma}{\Delta}dr^2+\Sigma d\theta^2\\
+&+\left(r^2+a^2+\frac{2Ma^2r\sin^2\theta}{\Sigma}\right)
+\sin^2\theta\,d\phi^2.
+\end{aligned}
+\]
+$g_{t\phi}=-2Mar\sin^2\theta/\Sigma$ codifica il frame-dragging.
+Gli orizzonti sono $r_\pm=M\pm\sqrt{M^2-a^2}$; in SI
+$a_*=cJ/(GM^2)$. Per $M=0$ si ha Minkowski; per $a=0$,
+$M\ne0$, Schwarzschild. $a$ non è l'angolo $\pi/4$ Krystal.
+Per un fotone:
+\[
+k^\nu\nabla_\nu f^\mu=0,\qquad k_\mu f^\mu=0,
+\]
+a meno della libertà $f^\mu\mapsto f^\mu+\beta k^\mu$.
+La polarizzazione è trasportata parallelamente; in Kerr può
+ruotare rispetto a basi locali. La costante di Penrose--Walker
+è utile lungo geodetiche nulle. Plasma, emissione e assorbimento
+vanno modellati: EVPA osservata non misura la sola metrica.
+EHT e ringdown testano modelli relativistici, non costituiscono
+rilevazioni PSU.
+
+\section{Tetradi}
+Una tetrade ortonormale soddisfa
+\[
+g_{\mu\nu}=\eta_{ab}e^a{}_\mu e^b{}_\nu.
+\]
+Le trasformazioni di Lorentz locali agiscono sugli indici di tetrade
+preservando $\eta_{ab}$. Una tetrade non è la matrice $M$:
+la prima costruisce una base locale compatibile con la metrica,
+la seconda è una similitudine euclidea.
+
+\section{Stokes e ipotesi PSU}
+Per polarizzazione pura e propagazione lossless:
+\[
+\frac{d\hat{\mathbf s}}{d\ell}
+=\boldsymbol{\Omega}\times\hat{\mathbf s},\qquad
+|\hat{\mathbf s}|=1.
+\]
+Qui $\ell$ è lunghezza e $\boldsymbol{\Omega}$ ha dimensioni
+di inverso di lunghezza. Segue
+\[
+\frac{d}{d\ell}|\hat{\mathbf s}|^2
+=2\hat{\mathbf s}\cdot(\boldsymbol{\Omega}\times\hat{\mathbf s})=0.
+\]
+È un'identità cinematica, non una prova PSU. Assorbimento e
+depolarizzazione richiedono equazioni più generali.
+
+\IPOT{} Un ansatz fenomenologico per una correzione rotazionale è
+\[
+\delta\boldsymbol{\Omega}_{\rm P}
+=\frac{\kappa_{\rm P}}{L_0}a_*\cos\vartheta
+\left(\frac{\ell_{\rm P}}{L_{\rm eff}}\right)^\alpha
+\hat{\mathbf n}_{\rm P},\quad \alpha>0,\quad
+\ell_{\rm P}=\sqrt{\hbar G/c^3}.
+\]
+$\kappa_{\rm P}$ è adimensionale, $L_0$ è la scala d'evoluzione,
+$L_{\rm eff}$ una scala fisica dichiarata e $\hat{\mathbf n}_{\rm P}$
+una direzione sulla sfera di Poincaré. La dipendenza da $a_*$ è
+un ansatz assiale, non una derivazione delle Planck Spherical Units
+di Haramein. Si annulla a spin zero e quindi non modifica Minkowski.
+
+Un termine PSU intrinseco del vuoto piatto dovrebbe essere separato:
+\[
+\delta\boldsymbol{\Omega}_{\rm Mink}
+=\frac{\kappa_0}{L_0}
+\left(\frac{\ell_{\rm P}}{L_{\rm corr}}\right)^\alpha
+\hat{\mathbf n}_0.
+\]
+Una direzione fissa seleziona un riferimento privilegiato e può
+violare Lorentz; deve derivare da un campo covariante o da una
+struttura di fondo dichiarata e testata. Per $L_{\rm eff}\sim r_g$
+e $\alpha\ge1$ il rapporto Planck/macroscopico sopprime fortemente
+il termine. Un'amplificazione deve essere derivata, non aggiunta
+per ottenere un segnale.
+
+Il modello deve recuperare Maxwell, Kerr ottico, Fresnel--MOKE
+e trasporto parallelo nel limite classico; rispettare covarianza,
+causalità e stabilità; conservare la norma nel caso lossless;
+essere indipendente da discretizzazioni arbitrarie; produrre
+previsioni nuove e falsificabili. I test variano separatamente
+intensità, magnetizzazione, geometria, lunghezza d'onda e parametri
+gravitazionali. Un residuo in Minkowski richiede una sorgente
+indipendente da spin e curvatura.
+
+\section{Stato epistemico}
+\EST{} Minkowski, Lorentz, Maxwell, risposta non lineare,
+matrice di Jones, MOKE e metrica di Kerr sono fisica standard.
+\PROV{} Le identità matriciali e la conservazione della norma
+di Stokes nel caso lossless seguono dai calcoli esposti.
+\MOD{} La correzione $\delta\boldsymbol{\Omega}$ è fenomenologica.
+\IPOT{} Il collegamento PSU e una correzione PSU non sono derivati
+né validati. \APER{} Restano da derivare dinamica covariante PSU,
+accoppiamento ai campi, limite continuo e predizioni quantitative.
+
+
+
+\section{Accoppiamento PSU: un modello radiale condizionale}
+\label{sec:psu-radial-coupling}
+
+Questa sezione costruisce una possibile chiusura quantitativa
+per la legge $\mu(R)=4\sqrt2\pi R$. Il risultato è una
+\emph{derivazione condizionale}: i passaggi geometrici e
+dimensionali sono esatti, mentre la scelta del profilo radiale
+e l'identificazione della frazione di impacchettamento con
+la frazione energeticamente attiva sono ipotesi fisiche da
+sottoporre a test. Non è una conseguenza già stabilita della
+relatività generale né va attribuita automaticamente al
+modello PSU pubblicato.
+
+\subsection{Unità PSU e densità di Planck}
+Sia $\ell_{\rm P}=\sqrt{\hbar G/c^3}$ la lunghezza di Planck,
+$r_{\rm P}=\ell_{\rm P}/2$ il raggio PSU e
+\[
+ V_{\rm PSU}=\frac{4\pi}{3}r_{\rm P}^3
+             =\frac{\pi}{6}\ell_{\rm P}^3,\qquad
+ m_{\rm P}=\sqrt{\frac{\hbar c}{G}}
+           =\frac{c^2\ell_{\rm P}}{G}.
+\]
+L'energia per PSU e la densità energetica locale di riferimento
+sono definite da
+\[
+ E_{\rm PSU}=m_{\rm P}c^2,\qquad
+ u_{\rm PSU}=\frac{E_{\rm PSU}}{V_{\rm PSU}}
+ =\frac{6}{\pi}\frac{c^4}{G\ell_{\rm P}^2}.
+\]
+Le unità sono $[u_{\rm PSU}]={\rm J\,m^{-3}}$.
+
+\subsection{Ipotesi di impacchettamento}
+Assumiamo, come ipotesi strutturale da verificare per la
+microgeometria PSU, un impacchettamento tridimensionale
+close-packed di sfere congruenti. La frazione massima di
+volume occupato è
+\[
+ \varphi_{\rm K}=\frac{\pi}{3\sqrt2}.
+\]
+Il valore è il risultato geometrico del problema di Keplero
+per sfere congruenti; non dimostra che i PSU fisici realizzino
+tale packing. La densità energetica coarse-grained di
+riferimento diventa
+\[
+ u_0=\varphi_{\rm K}u_{\rm PSU}
+ =\frac{\pi}{3\sqrt2}\frac{6}{\pi}
+   \frac{c^4}{G\ell_{\rm P}^2}
+ =\sqrt2\,\frac{c^4}{G\ell_{\rm P}^2}.
+\]
+Qui emerge $\sqrt2$ senza inserirlo nella legge massa--raggio:
+è il reciproco del fattore $\sqrt2$ nella densità di packing,
+dopo la cancellazione del $\pi$ presente nel volume sferico PSU.
+
+\subsection{Ipotesi di equipartizione radiale}
+Introduciamo ora la chiusura dinamica, che è il passaggio
+nuovo e non segue dal solo conteggio dei PSU:
+\[
+ \boxed{\quad u(r)=u_0\left(\frac{\ell_{\rm P}}{r}\right)^2
+ \quad (r>0).\quad}
+\]
+Essa equivale a imporre energia coarse-grained costante per
+unità di spessore radiale:
+\[
+ \frac{dE}{dr}=4\pi r^2u(r)=4\pi u_0\ell_{\rm P}^2
+ =4\pi\sqrt2\,\frac{c^4}{G}.
+\]
+È una condizione di autosimilarità sferica ($u\propto r^{-2}$),
+non una soluzione già dimostrata delle equazioni di Einstein.
+La massa-energia integrata entro la scala $R$ è
+\[
+ E(R)=\int_0^R4\pi r^2u(r)\,dr
+ =4\pi\sqrt2\,\frac{c^4}{G}R,
+\]
+e quindi, usando $E=Mc^2$,
+\[
+ \boxed{M(R)=4\sqrt2\,\pi\,\frac{c^2}{G}R},
+ \qquad
+ \boxed{\mu(R):=\frac{GM(R)}{c^2}=4\sqrt2\,\pi R}.
+\]
+In questa costruzione il fattore $4\pi$ proviene dall'integrale
+sull'angolo solido, mentre $\sqrt2$ proviene dal packing
+close-packed applicato alla densità PSU. La dipendenza lineare
+da $R$ proviene invece dall'ipotesi $u(r)\propto r^{-2}$.
+I tre ingredienti hanno quindi origini logiche distinte.
+
+\subsection{Rapporto con il conteggio olografico PSU}
+Nel conteggio geometrico PSU usuale, con la stessa convenzione
+$r_{\rm P}=\ell_{\rm P}/2$, il numero di unità superficiali
+e volumetriche è
+\[
+ N_{\rm surf}=\frac{4\pi R^2}{\pi r_{\rm P}^2}
+ =16\left(\frac{R}{\ell_{\rm P}}\right)^2,\qquad
+ N_{\rm vol}=\frac{(4\pi/3)R^3}{(4\pi/3)r_{\rm P}^3}
+ =8\left(\frac{R}{\ell_{\rm P}}\right)^3.
+\]
+Pertanto
+\[
+ \frac{N_{\rm vol}}{N_{\rm surf}}=\frac{R}{2\ell_{\rm P}},
+ \qquad
+ M_{\rm hol}=\frac{N_{\rm vol}}{N_{\rm surf}}m_{\rm P}
+ \ \Longrightarrow\ 
+ \frac{GM_{\rm hol}}{c^2}=\frac{R}{2}.
+\]
+Questa è la conseguenza algebrica del rapporto volume/superficie
+nella convenzione qui esplicitata. Non coincide con
+$\mu=4\sqrt2\pi R$. Il nuovo accoppiamento radiale sopra
+derivato è dunque un'estensione distinta del conteggio
+olografico, non una riscrittura di esso. Per identificare i
+due modelli occorre spiegare fisicamente il fattore relativo
+$8\sqrt2\pi$ e dimostrare che non è un fattore aggiunto ad hoc.
+
+\subsection{Rotazione di fase e due modi ortogonali}
+Una coppia di modi trasversi in quadratura può essere descritta
+da un vettore complesso di Jones. La fase relativa $\pi/2$
+corrisponde a moltiplicare una componente per $i$ e, ad
+ampiezze uguali, produce uno stato circolare. Ma la fase $i$
+non fissa da sola la densità energetica radiale: per campi
+lineari l'energia è quadratica nelle ampiezze e le energie
+dei modi ortogonali si sommano. Non si può quindi identificare
+automaticamente il fattore $\sqrt2$ della norma di un vettore
+con un fattore $\sqrt2$ nella massa. In questa proposta
+$\sqrt2$ è già contabilizzato tramite $\varphi_{\rm K}$;
+un ulteriore contributo dei modi di polarizzazione richiederebbe
+un Hamiltoniano PSU con normalizzazione e accoppiamenti espliciti,
+per evitare doppio conteggio.
+
+\subsection{Controlli relativistici e limiti}
+La legge implica
+\[
+ r_s(R)=\frac{2GM(R)}{c^2}=8\sqrt2\pi R.
+\]
+Se $R$ è il raggio esterno di un corpo statico ordinario, la
+superficie si troverebbe dentro il raggio di Schwarzschild:
+il modello non descrive una stella statica nel regime
+newtoniano. L'interpretazione possibile sarebbe quella di
+una regione interna/trappata o di una scala di integrazione
+non coincidente con il raggio materiale. In entrambi i casi
+occorre costruire il tensore energia-impulso completo
+$(\rho,p_r,p_t)$ e risolvere le equazioni di Einstein, verificando
+regolarità, condizioni di energia, stabilità e matching
+all'esterno. Il profilo $r^{-2}$ ha densità centrale singolare,
+anche se l'integrale della massa è finito; un cutoff PSU o un
+core regolarizzato modifica la legge esatta per $R$ dell'ordine
+di $\ell_{\rm P}$.
+
+Il limite $R\to0$ della massa integrata è nullo, ma non basta
+da solo a dimostrare il recupero dinamico di Minkowski: va
+mostrato che anche stress, campi e condizioni al contorno
+scompaiono. Una predizione distintiva del modello è
+\[
+ \frac{dM}{dR}=4\sqrt2\pi\frac{c^2}{G},
+ \qquad
+ u(r)\,r^2=\sqrt2\frac{c^4}{G},
+\]
+da confrontare con una ricostruzione indipendente della
+densità/energia radiale. Se questa seconda relazione non è
+sostenuta da un'equazione di stato o da dati, il coefficiente
+resta condizionale.
+
+\subsection{Stato epistemico}
+\textbf{STANDARD:} definizioni di $\ell_{\rm P}$ e $m_{\rm P}$,
+volume sferico PSU e densità massima di packing di sfere
+congruenti. \textbf{DERIVATO CONDIZIONALMENTE:} la legge
+$\mu=4\sqrt2\pi R$ segue esattamente dalle ipotesi di
+close-packing energetico e profilo $u\propto r^{-2}$ esposte.
+\textbf{IPOTESI PSU:} che i PSU fisici siano sfere non
+sovrapposte con packing close-packed e che la loro densità
+energetica coarse-grained segua quel profilo radiale.
+\textbf{APERTO:} derivazione del profilo da un'azione/Hamiltoniana
+PSU covariante, soluzione Einstein con pressioni e stabilità,
+regolarizzazione del core e verifica osservativa. Il risultato
+non è una conferma sperimentale della PSU.
+
+\section{Newton, Einstein e la relazione massa--scala}
+\label{sec:newton-einstein-mass-scale}
+
+Occorre distinguere la massa fisica SI dalla lunghezza di massa
+usata nelle unità geometriche. Definiamo
+\[
+  \mu:=\frac{GM}{c^2},\qquad r_s=2\mu=\frac{2GM}{c^2}.
+\]
+In unità $G=c=1$, $\mu$ è spesso indicata semplicemente con $M$
+(o $m$); in SI, invece, $M$ ha dimensione di massa e $\mu$ ha
+dimensione di lunghezza.
+
+La relazione proposta va quindi scritta senza ambiguità come
+\[
+  \boxed{\mu(R)=4\sqrt{2}\,\pi R}
+  \qquad\Longleftrightarrow\qquad
+  \boxed{M(R)=\frac{c^2}{G}\,4\sqrt{2}\,\pi R}.
+\]
+Ne segue
+\[
+  r_s(R)=8\sqrt{2}\,\pi R.
+\]
+Questa è una legge di scala postulata finché non si specificano
+la sorgente, il significato fisico di $R$ e le equazioni che ne
+determinano la normalizzazione.
+
+\subsection{Che cosa fornisce davvero il fattore $4\pi$}
+L'equazione di Poisson newtoniana è
+\[
+  \nabla^2\Phi=4\pi G\rho.
+\]
+Integrando su un volume $V$ e applicando il teorema della divergenza:
+\[
+  \oint_{\partial V}\nabla\Phi\cdot d\mathbf A
+  =4\pi G\int_V\rho\,dV
+  =4\pi GM_{\rm enc}.
+\]
+Il fattore $4\pi$ è dunque quello della normalizzazione del flusso
+sferico in tre dimensioni. Ma questa legge determina il flusso
+del campo gravitazionale, non una legge universale $M\propto R$.
+
+Per esempio, una densità uniforme dà
+\[
+  M(R)=\frac{4\pi}{3}\rho_0R^3,
+\]
+mentre un profilo $\rho(r)=A/r^2$ dà formalmente
+\[
+  M(R)=4\pi A R.
+\]
+Per ottenere proprio la normalizzazione proposta occorrerebbe
+porre $A=\sqrt{2}\,c^2/G$. Il fattore $\sqrt{2}$ sarebbe quindi
+contenuto nella normalizzazione del profilo scelto: non discende
+dalla sola legge di Gauss né dalla sola ortogonalità euclidea.
+Il profilo $r^{-2}$ è inoltre singolare al centro e questa
+costruzione newtoniana non costituisce, da sola, una soluzione
+relativistica statica fisicamente ammissibile.
+
+\subsection{Controllo di compattezza}
+Se $R$ è interpretato come raggio fisico della sorgente, la
+relazione implica
+\[
+  \frac{2GM}{Rc^2}=\frac{r_s}{R}=8\sqrt{2}\,\pi
+  \simeq 35.54.
+\]
+Quindi $R<r_s$: la superficie sarebbe interna al raggio di
+Schwarzschild associato alla massa. Non si tratta del regime
+newtoniano di campo debole, e non descrive una normale sfera
+statica esterna al proprio orizzonte. Se invece $R$ è una scala
+geometrica astratta e non il raggio materiale della sorgente,
+il controllo di compattezza non si applica direttamente, ma
+occorre specificare come $R$ entra nella metrica e nelle
+condizioni al contorno.
+
+In particolare, il limite $R\to0$ implica $M\to0$ soltanto
+all'interno della legge postulata. Il recupero di Minkowski
+richiede anche che si annullino le altre sorgenti, i campi
+esterni e le eventuali strutture di fondo. Non basta porre
+formalmente $R=0$ in una formula isolata.
+
+\subsection{La rotazione di $90^\circ$ e l'unità immaginaria}
+Nel piano reale poniamo
+\[
+  J_2=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+  \qquad J_2^2=-I_2.
+\]
+Allora
+\[
+  R(\psi)=e^{\psi J_2}
+  =\cos\psi\,I_2+\sin\psi\,J_2,\qquad
+  R(\pi/2)=J_2.
+\]
+Sotto l'identificazione $(x,y)\leftrightarrow z=x+iy$,
+$J_2$ agisce come moltiplicazione per $i$. Questa è
+un'identità algebrica esatta. La matrice
+\[
+  M=\sqrt{2}\,R(\pi/4)
+\]
+è invece una rotazione di $45^\circ$ seguita da una dilatazione
+di fattore $\sqrt{2}$; non è una rotazione pura e non è una
+trasformazione di Lorentz.
+
+\subsection{Jones: fase globale, fase relativa e rotazione degli assi}
+Sia $\mathbf E_J=(E_x,E_y)^{\mathsf T}\in\mathbb C^2$ il vettore
+di Jones. Una fase globale
+\[
+  \mathbf E_J\longmapsto e^{i\gamma}\mathbf E_J
+\]
+non cambia lo stato di polarizzazione. In particolare,
+$\mathbf E_J\mapsto i\mathbf E_J$ aggiunge una fase globale
+$\pi/2$, ma non converte da sola una polarizzazione lineare
+in circolare.
+
+È invece una fase relativa di $\pi/2$ fra componenti ortogonali
+di uguale ampiezza a produrre polarizzazione circolare:
+\[
+  \mathbf E_J=\frac{1}{\sqrt2}
+  \begin{pmatrix}1\\ i\end{pmatrix}.
+\]
+Con ampiezze diverse si ottiene in generale polarizzazione
+ellittica. Una lamina a quarto d'onda realizza una differenza
+di fase relativa $\pi/2$ nel proprio regime operativo.
+
+Una rotazione attiva degli assi trasversi di angolo $\psi$
+agisce invece tramite una matrice reale $R(\psi)$ sul piano
+trasverso (il segno cambia secondo la convenzione attiva o
+passiva). Non va confusa né con la fase globale né con la
+fase relativa.
+
+\subsection{Stokes: il doppio angolo}
+Adottiamo la convenzione
+\[
+  S_0=|E_x|^2+|E_y|^2,\quad
+  S_1=|E_x|^2-|E_y|^2,\quad
+  S_2=2\operatorname{Re}(E_x^*E_y),\quad
+  S_3=2\operatorname{Im}(E_x^*E_y).
+\]
+Per uno stato completamente polarizzato definiamo
+$\hat{\mathbf s}=(S_1,S_2,S_3)/S_0$. Una fase globale
+$e^{i\gamma}$ lascia invariati tutti i parametri di Stokes.
+Per lo stato $(1,i)^{\mathsf T}/\sqrt2$ si ha
+$\hat{\mathbf s}=(0,0,1)$ nella convenzione qui fissata.
+
+La rotazione fisica dell'orientazione lineare di un angolo
+$\psi$ induce una rotazione di angolo $2\psi$ attorno all'asse
+$S_3$ sulla sfera di Poincaré. Pertanto $\psi=\pi/2$ manda
+\[
+  (S_1,S_2,S_3)\longmapsto(-S_1,-S_2,S_3).
+\]
+Il fattore due è dovuto al fatto che l'orientazione di una
+polarizzazione lineare è definita modulo $\pi$, non modulo
+$2\pi$. Una fase relativa, al contrario, muove lo stato sulla
+sfera di Poincaré e può portarlo dal piano equatoriale ai poli.
+
+\subsection{Che cosa è dimostrato e che cosa resta da derivare}
+Le identità $J_2^2=-I_2$, $R(\pi/2)=J_2$, l'invarianza degli
+Stokes sotto fase globale e la legge del doppio angolo sono
+risultati matematici standard. Il fattore $4\pi$ nella legge
+di Gauss è standard. La relazione
+$\mu=4\sqrt2\pi R$, invece, è al momento un'ipotesi di
+normalizzazione massa--scala: il fattore $\sqrt2$ non è
+dedotto dalle equazioni di Newton o Einstein e il prodotto
+dei due fattori geometrici non costituisce ancora una
+derivazione dinamica.
+
+Per trasformarla in una legge fisica occorre fornire:
+\begin{enumerate}
+  \item una definizione operativa e indipendente di $R$;
+  \item una sorgente o un profilo geometrico/dinamico che fissi
+        la normalizzazione, senza inserirla per definizione;
+  \item una soluzione compatibile con le equazioni di campo e,
+        se $R$ è un raggio fisico, con le condizioni di
+        regolarità e di assenza di una superficie statica
+        dentro l'orizzonte;
+  \item una previsione osservabile che distingua la relazione
+        da una semplice scelta di unità o parametrizzazione.
+\end{enumerate}
+Fino a quel momento la relazione va etichettata come
+\textbf{ipotesi di scala} e non come teorema newtoniano o
+einsteiniano.
+
+\section{Bibliografia essenziale}
+
+\section{Tensore anisotropo PSU e coordinata normalizzata della ODE}
+\label{sec:psu-stress-deaquino}
+
+\subsection{Tensore energia--impulso}
+Adottiamo coordinate $x^0=ct$ e la convenzione di segnatura
+$(-,+,+,+)$. Per un fluido statico, sfericamente simmetrico e
+anisotropo, nel suo riferimento comovente,
+\[
+ T^\mu{}_\nu=
+ \operatorname{diag}\bigl(-u(r),p_r(r),p_t(r),p_t(r)\bigr).
+\]
+Qui $u$ è densità di energia e $p_r,p_t$ sono pressioni
+(radiale e tangenziale), tutte con dimensione di energia per
+unità di volume. In uno spazio-tempo statico sferico
+\[
+ ds^2=-e^{2\Phi(r)}c^2dt^2+
+ \left(1-\frac{2Gm(r)}{c^2r}\right)^{-1}dr^2+r^2d\Omega^2,
+\]
+le equazioni di Einstein definiscono
+\[
+ m'(r)=\frac{4\pi r^2}{c^2}u(r)
+\]
+e la conservazione radiale $\nabla_\mu T^\mu{}_r=0$ dà
+\[
+ \boxed{\;
+ p_r'=-(u+p_r)\Phi'
+       +\frac{2}{r}(p_t-p_r).\;}
+\]
+La forma equivalente TOV anisotropa è
+\[
+ p_r'=
+ -\frac{G(u+p_r)\left[m+4\pi r^3p_r/c^2\right]}
+ {c^2r^2\left(1-2Gm/(c^2r)\right)}
+ +\frac{2(p_t-p_r)}r,
+\]
+dove $\Phi'$ è determinata dalla stessa equazione di Einstein.
+Questa è la condizione da imporre a un tensore PSU in una
+metrica dinamicamente coerente; la conservazione in spazio
+piatto da sola non sostituisce le equazioni di Einstein.
+
+\subsection{Chiusura di pressione nel limite piatto}
+Nel limite di riferimento $\Phi'=0$, la conservazione radiale
+si riduce a
+\[
+ p_t=p_r+\frac r2p_r'.
+\]
+Per $u(r)=A/r^2$ e una chiusura $p_r=w_ru$ con $w_r$ costante,
+\[
+ p_t=0,\qquad p_r=w_r\frac{A}{r^2}.
+\]
+Quindi l'anisotropia non è opzionale in questa chiusura piatta:
+la pressione radiale è bilanciata dalla geometria sferica
+senza pressione tangenziale. Il caso $w_r=0$ dà invece
+$p_r=p_t=0$ e non fornisce alcun supporto meccanico.
+
+Per il profilo regolarizzato
+\[
+ u_{\rm reg}(r)=\frac{A}{r^2+\ell^2},\qquad
+ p_r=w_ru_{\rm reg},
+\]
+la stessa conservazione piatta richiede
+\[
+ p_t(r)=w_r A\frac{\ell^2}{(r^2+\ell^2)^2}
+       =p_r(r)\frac{\ell^2}{r^2+\ell^2}.
+\]
+Il centro è così finito: $u_{\rm reg}(0)=A/\ell^2$ e
+$p_r(0)=p_t(0)=w_rA/\ell^2$. Questa chiusura è un benchmark
+di conservazione nel fondo piatto, non una soluzione
+autogravitante: quando si attiva la metrica, va ricalcolata
+$p_t$ con il termine $(u+p_r)\Phi'$.
+
+\subsection{Massa integrata e ostruzione di compattezza}
+Per $A=\sqrt2\,c^4/G$, il profilo non regolarizzato produce
+\[
+ m(r)=\frac{4\pi A}{c^2}r
+ =4\sqrt2\pi\frac{c^2}{G}r,\qquad
+ \frac{2Gm(r)}{c^2r}=8\sqrt2\pi>1.
+\]
+Pertanto la funzione $1-2Gm/(c^2r)$ è negativa in ogni
+regione in cui il profilo ideale è applicato. Non esiste lì
+una regione statica descritta dalla metrica in coordinate
+di Schwarzschild areali con $r$ spaziale. Non è lecito
+interpretare questo risultato come una normale stella statica
+di raggio $R$. Occorre cambiare interpretazione della scala,
+regolarizzare e risolvere nuovamente il problema di Einstein,
+oppure abbandonare l'ipotesi statica. La sola regolarizzazione
+del centro non risolve automaticamente l'ostruzione se la
+compattezza esterna resta maggiore di uno.
+
+Per il profilo regolarizzato $u_{\rm reg}=A/(r^2+\ell^2)$,
+l'integrazione esatta dà
+\[
+ m_{\rm reg}(R)=\frac{4\pi A}{c^2}
+ \left[R-\ell\arctan\left(\frac R\ell\right)\right].
+\]
+Per $R\gg\ell$ il termine dominante è lineare, ma la
+compattezza tende ancora a $8\sqrt2\pi$; il core finito
+non elimina quindi il problema globale.
+
+\subsection{Teorema di riparametrizzazione normalizzata del cammino}
+\label{subsec:theorem-normalized-path-ode}
+
+\textbf{Teorema (equivalenza per riparametrizzazione affine).}
+La coordinata normalizzata è
+\[
+  \boxed{\xi=\frac{s-s_0}{L}},\qquad 0\leq\xi\leq1,
+\]
+dove $s\in[s_0,s_0+L]$ è la coordinata di avanzamento e
+$L>0$ la sua scala di normalizzazione. Equivalentemente,
+$s(\xi)=s_0+L\xi$.
+
+Siano $L>0$, $s_0\in\mathbb R$ e
+$s(\xi)=s_0+L\xi$ per $\xi\in[0,1]$. Sia
+$G:\mathcal U\times[s_0,s_0+L]\to\mathbb R^m$ continua e
+localmente lipschitziana nella prima variabile. Allora il
+problema iniziale
+\[
+  \frac{dY}{ds}=G(Y,s),\qquad Y(s_0)=Y_0,
+\]
+è equivalente, tramite la biiezione
+$s=s_0+L\xi$, al problema
+\[
+  \frac{dZ}{d\xi}
+   =L\,G\bigl(Z,s_0+L\xi\bigr),\qquad Z(0)=Y_0.
+\]
+Più precisamente, se $Y$ è soluzione del primo problema,
+$Z(\xi):=Y(s_0+L\xi)$ è soluzione del secondo; viceversa,
+ogni soluzione $Z$ del secondo definisce
+$Y(s):=Z((s-s_0)/L)$ soluzione del primo. Le due soluzioni
+hanno lo stesso percorso nello spazio degli stati e differiscono
+soltanto per la parametrizzazione.
+
+\textit{Dimostrazione.}
+Per la regola della catena,
+\[
+ \frac{dZ}{d\xi}
+ =\frac{dY}{ds}\frac{ds}{d\xi}
+ =G(Y,s)L
+ =L\,G\bigl(Z,s_0+L\xi\bigr).
+\]
+Inoltre $Z(0)=Y(s_0)=Y_0$. Viceversa, ponendo
+$\xi=(s-s_0)/L$ e applicando nuovamente la regola della
+catena,
+\[
+ \frac{dY}{ds}
+ =\frac{dZ}{d\xi}\frac{d\xi}{ds}
+ =L\,G(Z,s)\frac1L
+ =G(Y,s).
+\]
+L'unicità locale, garantita dalle ipotesi di Lipschitz, assicura
+che la corrispondenza tra le soluzioni è univoca sul comune
+intervallo di esistenza. \hfill$\square$
+
+\textbf{Corollario (campionamento di un cammino su Q6).}
+Sia $Q_6=T\times T$, con $T=\{0,1\}^3$, e sia
+\[
+ h_0,h_1,\ldots,h_N,\qquad h_j\in Q_6,
+\]
+un cammino discreto di $N$ transizioni nel grafo Q6. La
+parametrizzazione uniforme
+\[
+ \xi_j=\frac jN,\qquad j=0,\ldots,N,
+\]
+è adimensionale e ordina i campioni nell'intervallo $[0,1]$.
+Per ogni mappa di osservazione assegnata
+$\mathcal O:Q_6\to\mathcal Y$, i dati
+$Y_j=\mathcal O(h_j)$ sono campioni indicizzati da $\xi_j$.
+Questa costruzione non determina da sola un'interpolazione
+continua tra i campioni, né una ODE: tali oggetti richiedono
+una regola d'interpolazione e una legge dinamica aggiuntive.
+
+\textit{Dimostrazione.}
+Poiché $N\geq1$, si ha $0\leq j/N\leq1$ e
+$\xi_{j+1}-\xi_j=1/N>0$. La successione dei parametri è
+quindi strettamente crescente e copre gli estremi $0$ e $1$.
+La composizione con $\mathcal O$ assegna a ogni stato un dato
+osservabile. Nessuna delle definizioni impone valori tra due
+indici consecutivi: esistono in generale molte interpolazioni
+compatibili con gli stessi campioni, e quindi non è selezionata
+una dinamica continua unica. \hfill$\square$
+
+\subsection{Limite continuo di cammini discreti: teorema di convergenza}
+\label{subsec:q6-continuum-limit}
+
+Il grafo $Q_6$ ha 64 vertici ed è quindi finito: un singolo
+cammino su $Q_6$, da solo, non possiede un limite continuo.
+Per formulare un limite occorre una famiglia di discretizzazioni
+con passo tendente a zero, oppure una famiglia di cammini
+sempre più finemente campionati. Il teorema seguente esplicita
+le ipotesi sufficienti e separa ciò che discende dall'analisi
+numerica da ciò che deve essere costruito nel modello Q6.
+
+\textbf{Teorema (convergenza di cammini Q6 consistenti verso una ODE).}
+Sia $F:\mathbb R^m\times[0,1]\to\mathbb R^m$ continua e
+globalmente lipschitziana nella prima variabile, con costante
+$K$, e limitata sul dominio considerato. Sia $Y$ la soluzione
+di
+\[
+  Y'(\xi)=F(Y(\xi),\xi),\qquad Y(0)=Y_0.
+\]
+Per ogni $n$, si consideri una successione di stati discreti
+$h^{(n)}_0,\ldots,h^{(n)}_{N_n}$ in $Q_6$, una mappa di
+ricostruzione
+\[
+  \mathcal O_n:Q_6\longrightarrow\mathbb R^m,
+\]
+e una griglia $0=\xi^{(n)}_0<\cdots<
+\xi^{(n)}_{N_n}=1$, con passo massimo
+$\delta_n=\max_j(\xi^{(n)}_{j+1}-\xi^{(n)}_j)\to0$.
+Pongasi $Y^{(n)}_j=\mathcal O_n(h^{(n)}_j)$ e
+$\Delta\xi^{(n)}_j=\xi^{(n)}_{j+1}-\xi^{(n)}_j$.
+Supponiamo che l'inizializzazione soddisfi
+$Y^{(n)}_0\to Y_0$ e che gli incrementi siano consistenti:
+\[
+Y^{(n)}_{j+1}=Y^{(n)}_j+
+\Delta\xi^{(n)}_j
+F(Y^{(n)}_j,\xi^{(n)}_j)+
+\Delta\xi^{(n)}_j\,\varepsilon^{(n)}_j,
+\qquad
+\max_j\|\varepsilon^{(n)}_j\|\longrightarrow0.
+\]
+Sia $\widetilde Y_n$ l'interpolante lineare dei valori
+$Y^{(n)}_j$. Allora
+\[
+  \boxed{\ 
+  \sup_{\xi\in[0,1]}
+  \|\widetilde Y_n(\xi)-Y(\xi)\|
+  \longrightarrow0\ }.
+\]
+In particolare, ogni osservabile continua
+$\mathcal A:\mathbb R^m\to\mathbb R^q$ converge
+uniformemente:
+\[
+  \mathcal A(\widetilde Y_n(\xi))
+  \longrightarrow \mathcal A(Y(\xi)).
+\]
+Se due diverse famiglie di discretizzazione soddisfano le
+medesime ipotesi e convergono alla stessa ODE con lo stesso
+dato iniziale, esse producono lo stesso limite continuo per
+le osservabili continue.
+
+\textit{Dimostrazione.}
+Sia $e^{(n)}_j=Y^{(n)}_j-Y(\xi^{(n)}_j)$.
+Dalla regolarità di $F$ e dalla limitatezza della soluzione,
+la soluzione esatta soddisfa, su ogni intervallo della griglia,
+\[
+Y(\xi_{j+1})=Y(\xi_j)+\Delta\xi_j
+F(Y(\xi_j),\xi_j)+\Delta\xi_j\rho^{(n)}_j,
+\]
+dove $\max_j\|\rho^{(n)}_j\|\to0$ per la continuità uniforme
+di $F$ e di $Y$ sul compatto $[0,1]$. Sottraendo le due
+relazioni e usando la condizione di Lipschitz,
+\[
+\|e^{(n)}_{j+1}\|
+\leq(1+K\Delta\xi_j)\|e^{(n)}_j\|
++\Delta\xi_j\bigl(
+\|\varepsilon^{(n)}_j\|+\|\rho^{(n)}_j\|\bigr).
+\]
+La disuguaglianza discreta di Grönwall, insieme a
+$\sum_j\Delta\xi_j=1$, implica
+\[
+\max_j\|e^{(n)}_j\|
+\leq e^K\left(
+\|Y^{(n)}_0-Y_0\|
++\max_j\|\varepsilon^{(n)}_j\|
++\max_j\|\rho^{(n)}_j\|
+\right)\longrightarrow0.
+\]
+L'interpolazione lineare aggiunge un errore che tende
+uniformemente a zero perché il passo massimo tende a zero
+e $Y$ è uniformemente continua. La convergenza uniforme
+delle osservabili segue dalla continuità uniforme di
+$\mathcal A$ sul compatto contenente le traiettorie.
+L'unicità della soluzione dell'ODE garantisce che ogni
+discretizzazione consistente con lo stesso campo $F$ e lo
+stesso dato iniziale abbia il medesimo limite. \hfill$\square$
+
+\textbf{Applicazione e limite della conclusione per Q6.}
+Nel teorema, l'appartenenza $h^{(n)}_j\in Q_6$ identifica
+l'alfabeto discreto degli stati, mentre $\mathcal O_n$ assegna
+loro coordinate osservabili. Poiché $Q_6$ è finito, una
+singola mappa $\mathcal O:Q_6\to\mathbb R^m$ ha immagine
+finita: non può, da sola, approssimare una curva continua
+non costante con errore arbitrariamente piccolo. Per ottenere
+$\delta_n\to0$ e la consistenza richiesta occorre specificare
+come vengono raffinati i cammini, come varia la ricostruzione
+$\mathcal O_n$ (o quali variabili aggiuntive sono trasportate)
+e come gli archi codificano gli incrementi del campo $F$.
+La topologia del grafo Q6 non determina automaticamente
+questi dati né seleziona il campo dinamico.
+
+\textbf{Indipendenza dalla discretizzazione: significato preciso.}
+La conclusione non afferma che ogni cammino sul grafo Q6
+converga alla stessa traiettoria. Afferma che due schemi
+distinti, se entrambi consistenti e stabili rispetto alla
+medesima ODE e al medesimo dato iniziale, convergono alla
+stessa soluzione. Se il campo efficace $F$, la mappa
+osservativa o le condizioni iniziali cambiano, non è garantita
+la stessa dinamica limite. Per un modello PSU, la derivazione
+di $F$ e delle osservabili dalle strutture geometriche e
+fisiche resta un problema separato da dimostrare.
+
+\textbf{Stato epistemico.}
+\textbf{STANDARD:} convergenza degli schemi di Eulero consistenti
+per ODE lipschitziane, qui dimostrata nella forma con difetto
+uniformemente tendente a zero.
+\textbf{CONDIZIONALE:} convergenza dei cammini codificati su
+Q6, subordinata alle ipotesi esplicite su griglia, ricostruzione
+e incrementi.
+\textbf{APERTO:} costruire una famiglia concreta di raffinamenti
+Q6 e derivare da essa il campo $F$, la mappa $\mathcal O_n$
+e le osservabili PSU senza inserirli come ipotesi ad hoc.
+
+\textbf{Osservazione sul parametro non affine.}
+Se $s=s(\xi)$ è assolutamente continua e strettamente
+crescente, con derivata positiva quasi ovunque, la stessa
+dimostrazione dà
+\[
+ \frac{dZ}{d\xi}
+ =s'(\xi)G\bigl(Z,s(\xi)\bigr)
+ \quad\text{quasi ovunque}.
+\]
+La forma affine è il caso in cui $s'(\xi)=L$ è costante.
+
+\subsection{Cammino discreto sugli esagrammi e parametro continuo}
+Lo spazio degli stati Q6 è l'insieme dei 64 esagrammi,
+rappresentabile come $T\times T$ con $T=\{0,1\}^3$.
+Un cammino discreto è una successione
+\[
+  h_0,h_1,\ldots,h_N,\qquad h_j\in Q_6,
+\]
+con transizioni ammissibili secondo il grafo scelto. La
+coordinata normalizzata associata ai campioni può essere
+\[
+  \xi_j=\frac{j}{N},\qquad j=0,\ldots,N.
+\]
+Dunque $h_j$ identifica lo stato discreto visitato, mentre
+$\xi_j$ registra la posizione normalizzata del campione
+lungo il cammino. Non sono la stessa variabile: stati distinti
+possono essere visitati a passi diversi e una traiettoria
+continua $Y(\xi)$ può essere associata al cammino mediante
+una mappa di osservazione esplicita
+\[
+  \mathcal O:Q_6\longrightarrow\mathcal Y,
+  \qquad Y_j=\mathcal O(h_j),
+\]
+oppure mediante una mappa più ricca che includa variabili
+dinamiche e memoria. L'interpolazione tra i campioni e la
+scelta di $\mathcal O$ sono dati del modello, non conseguenze
+automatiche della codifica binaria degli esagrammi.
+
+\subsection{Funzioni di $\xi$ e controllo del dominio}
+Se nell'ODE o in una condizione ausiliaria compare, per esempio,
+\[
+  f(\xi)=3-2\sqrt{1+\xi^2},
+\]
+il suo zero algebrico positivo è
+\[
+  \xi_*=\frac{\sqrt5}{2}.
+\]
+Ma $\xi_*>1$. Pertanto, con la normalizzazione
+$\xi\in[0,1]$, tale zero è esterno al tratto di integrazione:
+\[
+  f(\xi)>0\quad\text{per ogni }\xi\in[0,1],
+  \qquad
+  f(1)=3-2\sqrt2>0.
+\]
+Lo zero può essere raggiunto solo estendendo il dominio,
+cambiando la normalizzazione o introducendo un diverso
+parametro; ciascuna scelta deve essere dichiarata. Il valore
+$\sqrt5/2$ è qui soltanto uno zero della funzione scalare
+considerata, non una soglia fisica, un autovalore Q6 o un
+parametro di De Aquino.
+
+\subsection{Accoppiamento del tensore PSU lungo il cammino}
+Per collegare la dinamica radiale al cammino ODE, si può
+scegliere come variabile di stato, ad esempio,
+\[
+  Y(\xi)=\bigl(u(\xi),p_r(\xi),p_t(\xi),m(\xi),\Phi(\xi)\bigr).
+\]
+La conversione tra coordinata radiale e parametro normalizzato
+deve essere esplicita. Se $r(\xi)=r_0+L_r\xi$, allora
+\[
+  \frac{dm}{d\xi}
+  =L_r\frac{4\pi r(\xi)^2}{c^2}u(\xi),
+\]
+e la conservazione anisotropa diventa
+\[
+  \frac{dp_r}{d\xi}
+  =L_r\left[-(u+p_r)\frac{d\Phi}{dr}
+       +\frac{2}{r}(p_t-p_r)\right].
+\]
+Queste equazioni sono la riscrittura parametrica delle
+equazioni radiali già esposte; non forniscono da sole una
+chiusura per $u,p_r,p_t$ né una dinamica PSU completa.
+Se il cammino non è radiale, $r(\xi)$ e le altre coordinate
+devono essere specificate e il sistema va riscritto nella
+parametrizzazione effettiva.
+
+Una quantità integrata, come l'impulso trasmesso attraverso
+una superficie, può essere definita come osservabile lungo
+il cammino:
+\[
+  \Delta p_{\rm shell}(\xi)
+  :=4\pi r(\xi)^2p_r(\xi)\,\tau(\xi).
+\]
+Qui $\tau(\xi)$ è un tempo di interazione fisicamente definito.
+La formula ha dimensioni di impulso se $p_r$ è una pressione
+e $\tau$ un tempo; resta però necessario specificare quale
+sistema materiale riceva tale impulso e come si misuri.
+Non viene identificata con una variabile $\xi$ di De Aquino
+né inserita in una legge di massa inerziale/gravitazionale.
+Un eventuale rapporto adimensionale costruito da
+$\Delta p_{\rm shell}$ richiede una definizione indipendente
+della massa di riferimento e una teoria dell'accoppiamento.
+
+\subsection{Stato epistemico e verifiche richieste}
+\textbf{STANDARD:} riscalatura della variabile indipendente
+di una ODE e regola della catena.
+\textbf{DEFINIZIONE DEL MODELLO:} $\xi=(s-s_0)/L$ è il
+parametro adimensionale di avanzamento sul tratto normalizzato.
+\textbf{STRUTTURA DISCRETA:} gli esagrammi sono stati di Q6;
+la successione $h_j$ e i campioni $\xi_j$ sono oggetti distinti.
+\textbf{DERIVATO:} la trasformazione della ODE e delle equazioni
+radiali segue dalla regola della catena, una volta fissato
+$s(\xi)$.
+\textbf{CANDIDATO:} l'impulso di guscio è un'osservabile
+parametrica, subordinata a una definizione microscopica di
+$\tau$ e del sistema ricevente.
+\textbf{APERTO:} scegliere e giustificare la mappa
+$\mathcal O$, l'interpolazione tra stati Q6, la chiusura
+costitutiva PSU, la dinamica covariante e il confronto con
+osservabili. Nessuna identificazione con il parametro di
+De Aquino è assunta in questa sezione.
+
+\subsection{Confronto numerico Jones--Stokes e struttura a due fogli}
+\label{subsec:jones-stokes-two-sheet}
+
+Si considera lo stato di Jones normalizzato
+\[
+ J(\delta,\psi)=R(\psi)\frac{1}{\sqrt2}
+ \begin{pmatrix}1\\e^{i\delta}\end{pmatrix},
+ \qquad
+ R(\psi)=
+ \begin{pmatrix}\cos\psi&-\sin\psi\\
+                 \sin\psi&\cos\psi\end{pmatrix},
+\]
+e la convenzione di Stokes
+\[
+ \mathbf s(J)=
+ \begin{pmatrix}
+ |E_x|^2-|E_y|^2\\
+ 2\operatorname{Re}(E_xE_y^*)\\
+ 2\operatorname{Im}(E_xE_y^*)
+ \end{pmatrix},
+ \qquad \|J\|^2=1.
+\]
+Con questa convenzione
+\[
+ \mathbf s(\delta,0)=(0,\cos\delta,-\sin\delta),
+ \qquad \|\mathbf s\|_2=1.
+\]
+Pertanto $\delta=0$ è polarizzazione lineare diagonale,
+mentre $\delta=\pi/4$ è già uno stato ellittico: non va
+descritto come diagonale lineare. La polarizzazione circolare
+si ha per $\delta=\pm\pi/2$.
+
+La rotazione reale $R(\psi)$ agisce sul vettore di Stokes come
+\[
+ \begin{pmatrix}s_1'\\s_2'\end{pmatrix}
+ =
+ \begin{pmatrix}
+ \cos2\psi&-\sin2\psi\\
+ \sin2\psi& \cos2\psi
+ \end{pmatrix}
+ \begin{pmatrix}s_1\\s_2\end{pmatrix},
+ \qquad s_3'=s_3.
+\]
+In particolare una rotazione fisica di $\pi/2$ manda
+$(s_1,s_2,s_3)$ in $(-s_1,-s_2,s_3)$: è una rotazione di
+$\pi$ attorno all'asse $s_3$, non l'antipodale
+$-\mathbf s$ per uno stato generico.
+
+\textbf{Protocollo numerico.}
+Si sono integrati il sistema e la mappa Jones--Stokes definiti
+nel codice riproducibile
+\texttt{scripts/poincare\_stokes\_q6\_two\_sheet\_experiment.py}.
+Sono mantenuti i parametri
+\[
+ R_{\rm scaled}=1,\quad a_*=0.8,\quad
+ c_{\rm corr}=0.30,\quad \xi\in[0,1],
+\]
+con tolleranze \texttt{rtol=1e-11},
+\texttt{atol=1e-13} e 1001 campioni uniformi.
+Sono confrontati il modello nominale e quello corretto per
+$\delta_0=0$ (diagonale lineare) e
+$\delta_0=\pi/4$ (ellittico), ripetendo il calcolo con entrambi
+i segni del termine correttivo.
+
+\begin{center}
+\begin{tabular}{c r r r r r}
+$\delta_0/\pi$ & segno & $\Delta\delta$ & $\Delta\psi$
+& $d_{\rm corda}(1)$ & $\gamma(1)$\\
+\hline
+$0$ & $+$ & $+0.0027451577$ & $+0.0013659242$
+& $0.0038711382$ & $0.0038711406$\\
+$0$ & $-$ & $-0.0025426814$ & $-0.0012650300$
+& $0.0035855974$ & $0.0035855990$\\
+$1/4$ & $+$ & $+0.0725172308$ & $+0.0358224156$
+& $0.0857345625$ & $0.0857608419$\\
+$1/4$ & $-$ & $-0.0680319674$ & $-0.0335992789$
+& $0.0823679249$ & $0.0823912270$
+\end{tabular}
+\end{center}
+Qui $\Delta\delta$ e $\Delta\psi$ sono le differenze finali
+tra soluzione corretta e nominale; $d_{\rm corda}$ è la
+distanza euclidea tra i vettori di Stokes finali e
+$\gamma=2\arcsin(d_{\rm corda}/2)$ è la distanza geodetica
+sulla sfera unitaria. I massimi sui 1001 campioni si trovano
+all'estremo finale o al campione immediatamente precedente
+($\xi=0.999$); non si osserva in questi quattro casi un
+picco interno pronunciato seguito da una diminuzione.
+L'errore massimo numerico nel vincolo $\|\mathbf s\|=1$
+è controllato dal test automatico incluso nello script.
+
+Per il caso originale $\delta_0=\pi/4$ e segno positivo,
+la differenza finale di Stokes è
+\[
+ \Delta\mathbf s(1)\simeq
+ (-0.03427965,-0.06342838,-0.04639140).
+\]
+Il caso lineare iniziale $\delta_0=0$ mostra invece una
+separazione più piccola, $3.8711\,10^{-3}$: la sensibilità
+alla correzione dipende dunque dallo stato iniziale.
+
+\textbf{Vincolo geometrico.}
+Per due stati puri normalizzati,
+\[
+ 0\leq d_{\rm corda}
+ =\|\mathbf s_{\rm corr}-\mathbf s_{\rm nom}\|_2
+ \leq2,\qquad
+ d_{\rm corda}=2\sin\frac{\gamma}{2}.
+\]
+Il limite deriva dalla geometria della sfera unitaria e non
+dalla saturazione della fase: le differenze di fase possono
+continuare ad accumularsi mentre la distanza cordale resta
+limitata.
+
+\textbf{Test antipodale e natura dell'involuzione.}
+Dato uno spinore Jones normalizzato $J=(E_x,E_y)^T$, lo
+stato ortogonale può essere scelto come
+\[
+ J_\perp=
+ \begin{pmatrix}-E_y^*\\E_x^*\end{pmatrix},
+ \qquad J^\dagger J_\perp=0,
+ \qquad \mathbf s(J_\perp)=-\mathbf s(J).
+\]
+La trasformazione è anti-lineare: $\Theta J=J_\perp$,
+$\Theta=i\sigma_2 K$ a convenzione di fase vicino, con
+$K$ coniugazione complessa e $\Theta^2=-I$ sugli spinori.
+Sulle rette proiettive, quindi sugli stati fisici di
+polarizzazione, essa induce l'antipodale e il suo quadrato
+è l'identità. Il test numerico dello script verifica sia
+l'ortogonalità sia l'errore antipodale a precisione macchina.
+
+Questa precisazione è decisiva per il confronto con i due
+fogli Q6. L'involuzione già definita nel modello discreto,
+$\tau^2=I$, è lineare e autoaggiunta. Non può essere
+identificata automaticamente con l'antipodale globale della
+sfera di Poincaré, che è indotta da una trasformazione
+antiunitaria. Una corrispondenza può essere costruita solo
+specificando una struttura antiunitaria aggiuntiva, oppure
+restringendo il confronto a un sottospazio/orbita dove sia
+dimostrato un intertwining appropriato. Inoltre la rotazione
+fisica di $90^\circ$ non è lo scambio antipodale: lascia
+invariato $s_3$.
+
+\textbf{Audit del fattore $\sqrt2$.}
+Nel codice il coefficiente geometrico e quello dinamico sono
+\[
+ m_{\rm geom}(R)=4\sqrt2\pi R,\qquad
+ k_{\rm base}=\frac{a_*}{\sqrt2}
+ \frac{m_{\rm geom}(R)}{r_{\rm eff}^2}.
+\]
+La sostituzione dà identicamente
+\[
+ \boxed{k_{\rm base}=
+ \frac{4\pi a_*R}{r_{\rm eff}^2}.}
+\]
+Il fattore $\sqrt2$ si cancella esattamente nella dinamica
+nominale: questo esperimento non misura un effetto autonomo
+di $\sqrt2$. Per testarlo occorre una seconda formulazione
+in cui il fattore entri in un osservabile adimensionale
+non cancellato, con derivazione indipendente.
+
+\textbf{Distinzione dei gruppi.}
+La sfera di Poincaré è lo spazio proiettivo degli stati di
+polarizzazione pura (equivalente a $S^2$); il gruppo di
+Poincaré è invece il gruppo di simmetria dello spazio-tempo
+di Minkowski, prodotto semidiretto delle traslazioni con il
+gruppo di Lorentz. Il presente esperimento riguarda
+esclusivamente la prima struttura. Non costituisce una
+derivazione di una dinamica relativistica in metrica di Kerr.
+
+\textbf{Stato epistemico.}
+\textbf{STANDARD:} mappa Jones--Stokes, sfera unitaria,
+doppio angolo della rotazione trasversa e relazione corda--geodetica.
+\textbf{NUMERICAMENTE VERIFICATO:} i quattro confronti
+corretto/nominale e i due segni della correzione, con i
+parametri e la griglia dichiarati.
+\textbf{IDENTITÀ ALGEBRICA:} cancellazione di $\sqrt2$ nel
+coefficiente nominale.
+\textbf{NON DIMOSTRATO:} identificazione dell'involuzione
+lineare $\tau$ dei due fogli Q6 con l'antipodale di Poincaré;
+serve una struttura antiunitaria o un intertwiner ristretto.
+\textbf{MODELLO FENOMENOLOGICO:} il termine correttivo è
+prescritto dall'ODE fornita e non è derivato qui dalle
+equazioni di Maxwell in uno spazio-tempo di Kerr.
+
+\begin{thebibliography}{99}
+\bibitem{Minkowski1908} H. Minkowski, \textquotedblleft Raum und Zeit\textquotedblright,
+Jahresbericht der Deutschen Mathematiker-Vereinigung 18 (1909),
+75--88.
+\bibitem{Jackson1998} J. D. Jackson, \emph{Classical Electrodynamics},
+3rd ed., Wiley, 1998.
+\bibitem{Boyd2020} R. W. Boyd, \emph{Nonlinear Optics},
+4th ed., Academic Press, 2020.
+\bibitem{QiuBader2000} Z. Q. Qiu and S. D. Bader,
+\textquotedblleft Surface magneto-optic Kerr effect\textquotedblright,
+Reviews of Scientific Instruments 71 (2000), 1243--1255.
+\bibitem{SuzukiBeach2024} D. H. Suzuki and G. S. D. Beach,
+\textquotedblleft Measurement of Kerr rotation and ellipticity in magnetic thin films by MOKE magnetometry\textquotedblright,
+Journal of Applied Physics 135 (2024), 063901, doi:10.1063/5.0185341.
+\bibitem{Kerr1963} R. P. Kerr, \textquotedblleft Gravitational field of a spinning mass as an example of algebraically special metrics\textquotedblright,
+Physical Review Letters 11 (1963), 237--238.
+\bibitem{Wald1984} R. M. Wald, \emph{General Relativity},
+University of Chicago Press, 1984.
+\bibitem{EHT2022} Event Horizon Telescope Collaboration,
+\textquotedblleft First Sagittarius A* Event Horizon Telescope Results. VI. Testing the Black Hole Metric\textquotedblright,
+Astrophysical Journal Letters 930 (2022), L17.
+\bibitem{Hales2005} T. C. Hales, \textquotedblleft A proof of the Kepler conjecture\textquotedblright, Annals of Mathematics 162 (2005), 1065--1185, doi:10.4007/annals.2005.162.1065.
+\bibitem{HarameinPSU} N. Haramein, Planck Spherical Units proposal.
+A precise source version must be fixed for quantitative attribution;
+the proposal is cited as a research hypothesis, not as validated
+standard physics.
+\end{thebibliography}
