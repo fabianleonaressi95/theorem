@@ -13,6 +13,7 @@ This directory contains a theorem-led working manuscript connecting:
 ## Main text
 
 - [MAIN.md](MAIN.md)
+- [FIGURES.md](FIGURES.md) — four original SVG schematics with captions.
 
 ## Scientific status
 
