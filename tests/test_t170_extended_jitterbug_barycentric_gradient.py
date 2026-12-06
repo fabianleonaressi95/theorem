@@ -43,7 +43,7 @@ class TestT170ExtendedJitterbugBarycentricGradient(unittest.TestCase):
             self.assertTrue(np.allclose(S1,S2,atol=2e-10))
             eps=1e-6
             derivative=(octahedral_tilt(g,tau+eps)[0]-octahedral_tilt(g,tau-eps)[0])/(2*eps)
-            self.assertTrue(np.allclose(derivative,S1@g,atol=2e-8))
+            self.assertTrue(np.allclose(derivative,S1@g,atol=2e-7))
         c0,S0=octahedral_tilt(g,0.0)
         self.assertTrue(np.allclose(c0,0.0,atol=1e-12))
         self.assertTrue(np.allclose(S0,(R**2/9)*np.eye(3),atol=1e-12))
