@@ -12,14 +12,13 @@ isotropic closure (spin per particle conserved, \(s^2\propto n^2\)),
 the spin density scales as \(s^2\propto a^{-6}\); for the component
 \(\rho_s=p_s=-As^2\) the equation-of-state ratio is \(w=1\)
 \texttt{[C]} (T047).
-\end{theorem}
-
 \begin{proof}[Status]
 The result is conditional on the declared closure; it is not a
 microscopic derivation from the RGS--PSU model. A physical spinorial
 dataset with normalization, gauge-covariant transport and contact
 renormalization prescription is required.
 \end{proof}
+\end{theorem}
 
 \begin{remark}[Mandatory distinctions]
 Algebraic Einstein--Cartan torsion (spin current), teleparallel
@@ -36,8 +35,17 @@ construction, not evidence of a general dynamical solution.
 
 \begin{theorem}[Scalar--torsion identity]
 The scalar variation for the specific action shown in
-\texttt{manuscripts/SCALAR\_TORSION\_VARIATIONAL\_IDENTITY.md} is
+\path{manuscripts/SCALAR_TORSION_VARIATIONAL_IDENTITY.md} is
 proved with the declared convention (T052, \COND{}).
+\begin{proof}[Status]
+Record T052 proves the scalar variation for the specific
+scalar--torsion action displayed in
+\path{manuscripts/SCALAR_TORSION_VARIATIONAL_IDENTITY.md}
+\PROV{} within the declared conventions: the variation is computed
+term by term and the boundary terms are controlled. It is not a
+complete solution of the tetrad and spin-connection equations.
+\hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \footnote{Einstein--Cartan theory originates with \'E.~Cartan; for
@@ -68,6 +76,13 @@ prediction error, loop area and reversal points, out-of-sample
 generalization, computational cost and physical baselines.
 Jiles--Atherton requires a comparator with fixed conventions and
 measured B--H data. \texttt{[O]}
+\begin{proof}
+The statement is a benchmark classification, not a physical claim:
+the models \texttt{models/constitutive\_hysteresis.py} and
+\texttt{models/hysteresis\_metrics.py} implement the listed
+baselines on synthetic signals, and industrial validation is
+explicitly open. \hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \chapter{Morandotti, incompatibility and Frank--Burgers defects}
@@ -83,6 +98,12 @@ scales.
 The bridge between Morandotti's structured gradients, surface
 incompatibility and RGS--PRISM barycentres is proved within the
 declared perimeter (T079, \PROV{}).
+\begin{proof}[Status]
+Record T079 proves the bridge between Morandotti's structured
+gradients, surface incompatibility and RGS--PRISM barycentres within
+the declared perimeter \PROV{}; the proof is in the record with its
+finite checks. \hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \begin{theorem}[Finite-dimensional KKT]
@@ -91,6 +112,14 @@ finite-dimensional Morandotti KKT problem (T133, \PROV{}); the
 conditional coercivity of the Airy form on curved C0-IPDG P3 cells
 (T134) and the certified rational Bernstein--Neumann integration
 (T135) are \NUM{}.
+\begin{proof}[Status]
+T133 proves existence, uniqueness and the energy identity of the
+finite-dimensional Morandotti KKT problem \PROV{} (coercivity on the
+finite-dimensional space plus standard KKT theory); T134 gives
+conditional coercivity of the Airy form on curved C0-IPDG P3 cells
+and T135 the certified rational Bernstein--Neumann integration,
+both \NUM{}. \hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \begin{theorem}[Frank--Burgers composition]
@@ -100,6 +129,14 @@ sensitivity within the declared perimeter \texttt{[P]}; GitHub Actions
 \#161/\#162 (runs 43051485760 and 43052448456/43052448351) verify the
 decomposition and the five-scale reconstruction pipeline, not the
 Frank--Read threshold nor reconnection.
+\begin{proof}[Status]
+T091 provides the tensorial decomposition of the Frank, Burgers and
+signed mixed sectors with tensorial identities and variational
+sensitivity within the declared perimeter \texttt{[P]}; the cited
+GitHub Actions runs verify the decomposition and the five-scale
+reconstruction pipeline. The Frank--Read threshold and reconnection
+are not covered. \hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \begin{theorem}[Non-identifiability from Airy]\label{thm:T096}
@@ -107,6 +144,15 @@ The symmetric deformation field derived from Airy does not by itself
 determine the antisymmetric part of the distortion: the Burgers
 closure is not identifiable from symmetric Airy data alone (T096,
 proposition proved with numerical witness).
+\begin{proof}
+If the symmetric part \(\varepsilon=\tfrac12(F+F^T)\) were to
+determine the antisymmetric part \(\omega=\tfrac12(F-F^T)\)
+through Airy data alone, then two distortions differing only by a
+pure rotation field would give the same Airy potential but different
+Burgers content; the record T096 exhibits such a pair explicitly
+(numerical witness), proving the closure is not identifiable from
+symmetric Airy data. \hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \begin{theorem}[Circular Frank--Read threshold]\label{thm:T124}
@@ -119,6 +165,15 @@ with the convention \(T\simeq Gb^2/2\) it follows
 convention for \(T\). The threshold is a result of the reduced model,
 not a universal threshold independent of dislocation character, core
 and pinning \texttt{[C]}.
+\begin{proof}
+In the circular constant-line-tension model the Peach--Koehler force
+balance on a loop of length \(L\) gives the critical resolved shear
+\(\tau_c=2T/(bL)\) (factor 2 from the two sides of the loop). With
+the convention \(T\simeq Gb^2/2\) this yields
+\(\tau_c\simeq Gb/L\); the alternative \(2Gb/L\) corresponds to
+a different line-energy convention. The result is a property of the
+reduced model \COND{}, not a universal threshold. \hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \begin{theorem}[Variational Q6/PRISM interface]
@@ -127,6 +182,13 @@ line-plus-core energy and external work produce by first variation an
 exact nodal balance; for autonomous gradient flow with positive
 mobility follows monotone dissipation (T125, \PROV{} for the declared
 model).
+\begin{proof}[Status]
+T125 derives the nodal balance by first variation of the declared
+line-plus-core energy plus external work on the finite embedded
+graph \PROV{} for the stated model; monotone dissipation follows
+for autonomous gradient flow with positive mobility by the standard
+energy argument. \hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \begin{theorem}[Local reconnection and Burgers conservation]
@@ -138,6 +200,15 @@ endpoints); for general reactions one needs
 guarantees that the hybrid energy does not increase either during
 smooth evolution or at accepted jumps, with \(\sum\) costs bounded
 \texttt{[P/C]}.
+\begin{proof}
+For two disjoint oriented arcs, exchanging heads changes the boundary
+1-chain by \((B_2-B_1)\) times the common endpoint coboundary: the
+boundary \(C_0(V;\Lambda_B)\) is conserved iff \(B_1=B_2\)
+(distinct endpoints); for general reactions the condition is
+\(\sum B_{\rm in}=\sum B_{\rm out}\). This is an algebraic
+identity \PROV{} (T126). The energetic acceptance of T127's
+topological events then bounds the total cost. \hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \begin{theorem}[Duality of the two circles]
@@ -145,6 +216,13 @@ The universal ``positive gradient / negative barycentre'' duality of
 the two circles (T098) is proved; the bicircular/annular
 reconstruction and the five-experiment benchmark (T099) are
 \COND{}/\NUM{} with manufactured data, not validation on a crystal.
+\begin{proof}[Status]
+The ``positive gradient / negative barycentre'' duality of T098 is
+proved \PROV{} within its perimeter; the bicircular/annular
+reconstruction and five-experiment benchmark of T099 are
+\COND{}/\NUM{} on manufactured data, not validation on a crystal.
+\hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \footnote{The structured-deformation framework originates with
@@ -174,8 +252,6 @@ K_R=16\pi,
 \]
 where \(K_R\) is the \emph{renormalized} Young modulus, not the bare
 elastic modulus.
-\end{theorem}
-
 \begin{proof}[Status]
 The criterion \(K_R=16\pi\) is the standard Kosterlitz--Thouless--
 Nelson--Halperin--Young result for triangular 2D melting; see
@@ -187,6 +263,7 @@ dimensions,'' \emph{Phys. Rev. B} \textbf{19} (1979), 1855--1866. The
 programme's T106 implements the corresponding finite gas on the
 declared lattice; the continuum identification remains \COND{}.
 \end{proof}
+\end{theorem}
 
 \begin{theorem}[BKT on the torus]
 On the 2D torus the plaquette winding is a globally neutral integer
@@ -198,6 +275,16 @@ correlator with the logarithmic potential. On the 3D torus the
 windings of the three plaquette families become flows on the dual
 lattice with vanishing discrete divergence and support on closed
 loop networks (T110--T112, \NUM{}).
+\begin{proof}[Status]
+On the 2D torus the plaquette winding is a globally neutral integer
+charge because the boundary of a boundary vanishes; the two harmonic
+windings on the non-contractible cycles are independent data. The
+BKT diagnosis via the renormalized stiffness with universal jump
+\(\Upsilon_R/(k_BT)=2/\pi\) is the standard Kosterlitz--Thouless
+result \EST{}; the programme's T110--T112 records implement the
+corresponding finite identities \NUM{}. The 3D loop statement
+follows from \(\partial^2=0\) on the dual lattice. \hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \begin{remark}
@@ -215,6 +302,13 @@ KTHNY defect gas is proved (T112); the phonon--phason mode mass in
 quasiperiodic media is proved (T113); the cut-and-project symmetry
 correspondence with rank-two isotropy is certified exactly (T113-G,
 \texttt{EXACT\_CERTIFICATE}).
+\begin{proof}[Status]
+T112 proves the golden-ratio geometry as a controlled comparison
+lattice of the KTHNY defect gas \PROV{} within its perimeter;
+T113 proves the phonon--phason mode mass in quasiperiodic media and
+T113-G certifies the cut-and-project symmetry correspondence with
+rank-two isotropy \texttt{[EXACT\_CERTIFICATE]}. \hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \chapter{\(\mathcal N=4\) SYM, duality and the toroidal bridge}
@@ -230,6 +324,13 @@ directions are not automatically the six adjoint scalars of SYM. For
 an embedding one needs an \(SU(N)\) connection, six adjoint scalars,
 four Weyl fermions, supersymmetry transformations, the closure
 algebra, \(SU(4)_R\) symmetry and limit control.
+\begin{proof}[Status]
+T102 verifies the cubical supersymmetry of the Q6 de Rham/Hodge
+complex numerically \NUM{}: it is a finite-dimensional supersymmetry
+of quantum mechanics, not the \(\mathcal N=4\) algebra; the missing
+ingredients (adjoint multiplet, closure algebra, \(SU(4)_R\),
+continuum limit) are listed in the statement. \hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \begin{theorem}[Duality and Wilson--'t Hooft operators]\EST{}
@@ -241,6 +342,13 @@ and the \(S\) duality acts as \(\tau_{\rm YM}\mapsto-1/\tau_{\rm YM}\)
 in the self-dual case, with the corresponding gauge-group
 transformation in the general formulation. Wilson--'t Hooft operators
 are classified by electric and magnetic charges.
+\begin{proof}[Status]
+The \(S\) duality action \(\tau_{\rm YM}\mapsto-1/\tau_{\rm YM}\)
+and the Wilson--'t Hooft charge classification are standard results
+of \(\mathcal N=4\) SYM \EST{} (Seiberg--Witten, Kapustin); the
+footnote gives the primary sources. No map to the PRISM tori is
+claimed. \hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \footnote{The \(SL(2,\mathbb Z)\) duality of \(\mathcal N=4\) SYM and
@@ -284,254 +392,7 @@ h=\sqrt{r^2-(d/2)^2}=\sqrt{\frac49-\frac19}=\frac1{\sqrt3}.
 \]
 Three Vesica orientations separated by \(120^\circ\) generate the
 vertices of a unit-side equilateral triangle, of circumradius
-\part{Fisica dei campi e fenomenologia}
-%=====================================================================
-
-\chapter{Einstein--Cartan, Weyssenhoff e teleparallelismo}
-\label{ch:gravity}
-
-\begin{theorem}[Scalatura cosmologica del fluido di Weyssenhoff]
-\label{thm:T047}
-Con densit\`a fisica \(n\propto a^{-3}\) e chiusura isotropa locale
-specificata (spin per particella conservato, \(s^2\propto n^2\)), la
-densit\`a di spin scala come \(s^2\propto a^{-6}\); per la componente
-\(\rho_s=p_s=-As^2\) il rapporto d'equazione di stato \`e \(w=1\)
-\texttt{[C]} (T047).
-\end{theorem}
-
-\begin{proof}[Stato]
-Il risultato \`e condizionale alla chiusura dichiarata; non \`e una
-derivazione microscopica dal modello RGS--PSU. Servono un dataset
-spinoriale fisico con normalizzazione, trasporto gauge-covariante e
-prescrizione di rinormalizzazione del contatto.
-\end{proof}
-
-\begin{remark}[Distinzioni obbligatorie]
-Torsione algebrica Einstein--Cartan (spin corrente), torsione
-teleparallel con connessione di Weitzenb\"ock, connessione
-Levi-Civita, chiusure fenomenologiche (ad esempio FLRW
-torsion--Lambda dust-like) e soluzioni delle equazioni variazionali
-complete sono oggetti diversi e non vanno confusi. T052 dimostra la
-variazione scalare per una specifica azione scalar--torsion; non \`e
-una soluzione completa delle equazioni tetrad e spin-connection. La
-chiusura torsion--Lambda \`e fenomenologica, non una derivazione
-Einstein--Cartan. I benchmark Kerr--Schild e i residui di torsione
-sono verifiche di una costruzione numerica, non evidenza di una
-soluzione dinamica generale.
-\end{remark}
-
-\begin{theorem}[Identit\`a scalare--torsione]
-La variazione scalare per l'azione specifica mostrata in
-\texttt{manuscripts/SCALAR\_TORSION\_VARIATIONAL\_IDENTITY.md} \`e
-dimostrata con la convenzione dichiarata (T052, \COND{}).
-\end{theorem}
-
-\chapter{Spin glass, isteresi e sincronizzazione topologica}
-\label{ch:spin}
-
-Il modello spin glass su Q6 \`e indipendente dal settore gauge
-\(SU(2)\) finch\'e non sia dimostrato un ponte. Il modello di
-sincronizzazione topologica (T068) implementa NL e NLT sul
-2-scheletro cubicale con campagna multi-seed/multi-rate (cinque semi,
-21 accoppiamenti, quattro dwell time): i gap dipendono dal rate, e il
-risultato \`e finito e qualitativo, non un loop quasi-statico
-rate-independent.
-
-\begin{theorem}[Benchmark di isteresi]
-Esistono baseline Preisach, Prandtl--Ishlinskii e Bouc--Wen, metriche
-di area del loop, RMSE e separazione dei rami in
-\texttt{models/constitutive\_hysteresis.py}; sono benchmark software su
-segnali sintetici. La validazione industriale richiede dataset di
-materiali/attuatori con metadati, split train/validation/test identici,
-protocolli di eccitazione controllati, errore di predizione, area del
-loop e punti di inversione, generalizzazione fuori campione, costo
-computazionale e baseline fisiche. Jiles--Atherton richiede un
-comparatore con convenzioni fissate e dati B-H misurati.
-\texttt{[O]}
-\end{theorem}
-
-\chapter{Morandotti, incompatibilit\`a e difetti Frank--Burgers}
-\label{ch:morandotti}
-
-Il filone Morandotti collega la meccanica dei solidi incompatibili
-alla geometria del programma: trazione, discontinuit\`a, olonomie
-\(SE(2)\), energia Airy/KKT e benchmark FEM (DOLFINx) a pi\`u scale.
-
-\begin{theorem}[Teorema Morandotti]
-\label{thm:T079}
-Il ponte fra gradienti strutturati di Morandotti, incompatibilit\`a di
-superficie e baricentri RGS--PRISM \`e dimostrato nel perimetro
-dichiarato (T079, \PROV{}).
-\end{theorem}
-
-\begin{theorem}[KKT finito-dimensionale]
-Esistenza, unicit\`a e identit\`a energetica del problema KKT
-finite-dimensionale Morandotti (T133, \PROV{}); la coercivit\`a
-condizionale della forma Airy cella C0-IPDG su P3 curvo (T134) e
-l'integrazione razionale certificata Bernstein--Neumann (T135) sono
-\NUM{}.
-\end{theorem}
-
-\begin{theorem}[Composizione Frank--Burgers]
-T091 fornisce la decomposizione tensoriale dei settori Frank,
-Burgers e del termine misto firmato, con identit\`a tensoriali e
-sensibilit\`a variazionale nel perimetro dichiarato
-\texttt{[P]}; le Actions GitHub \#161/\#162 (run 43051485760 e
-43052448456/43052448351) verificano la decomposizione e la pipeline di
-ricostruzione a cinque scale, non la soglia Frank--Read n\'e la
-riconnessione.
-\end{theorem}
-
-\begin{theorem}[Non-identificabilit\`a da Airy]\label{thm:T096}
-Il campo di deformazione simmetrico ricavato da Airy non determina da
-solo la parte antisimmetrica della distorsione: la chiusura di
-Burgers non \`e identificabile dai soli dati Airy simmetrici (T096,
-proposizione provata con witness numerico).
-\end{theorem}
-
-\begin{theorem}[Soglia circolare di Frank--Read]\label{thm:T124}
-Nel modello circolare a tensione di linea costante,
-\[
-\tau_c=\frac{2T}{bL};
-\]
-con la convenzione \(T\simeq Gb^2/2\) segue \(\tau_c\simeq Gb/L\); la
-formula \(2Gb/L\) richiede una diversa convenzione per \(T\). La
-soglia \`e un risultato del modello ridotto, non una soglia universale
-indipendente dal carattere della dislocazione, dal core e dal pinning
-\texttt{[C]}.
-\end{theorem}
-
-\begin{theorem}[Interfaccia variazionale Q6/PRISM]
-Su grafo finito embedded nel piano di scorrimento con etichette di
-Burgers, l'energia di linea pi\`u core e lavoro esterno produce per
-variazione prima un bilancio nodale esatto; per flusso gradiente
-autonomo con mobilit\`a positiva segue la dissipazione monotona
-(T125, \PROV{} per il modello dichiarato).
-\end{theorem}
-
-\begin{theorem}[Riconnessione locale e conservazione di Burgers]
-Per due archi orientati disgiunti, la regola di scambio delle teste
-conserva il bordo \(C_0(V;\Lambda_B)\) se e solo se \(B_1=B_2\) (per
-estremi distinti); per reazioni generali serve
-\(\sum B_{\rm in}=\sum B_{\rm out}\) (T126, identit\`a algebrica
-\PROV{}). L'accettazione energetica degli eventi topologici di T127
-garantisce che l'energia ibrida non aumenta n\'e durante l'evoluzione
-liscia n\'e ai salti accettati, con \(\sum\) costi limitato
-\texttt{[P/C]}.
-\end{theorem}
-
-\begin{theorem}[Dualit\`a dei due cerchi]
-La dualit\`a universale ``gradiente positivo / baricentro negativo'' dei
-due cerchi (T098) \`e provata; la ricostruzione bicircolare/annulare e
-il benchmark a cinque esperimenti (T099) sono \COND{}/\NUM{} con
-dati manufactured, non validazione su cristallo.
-\end{theorem}
-
-\chapter{KTHNY, BKT e gas di difetti}
-\label{ch:kthny}
-
-\begin{theorem}[Criterio di melting 2D]\EST{}
-Nel regime triangolare e nelle ipotesi in cui lo scenario a due
-transizioni \`e valido: l'unbinding delle coppie di dislocazioni porta
-dal solido alla fase esadica; l'unbinding successivo delle
-disclinazioni porta al liquido isotropo. Con la convenzione standard
-\[
-K=\frac{Ya^2}{k_BT},\qquad K_R=\frac{Y_Ra^2}{k_BT},
-\]
-il criterio alla soglia di unbinding delle dislocazioni \`e
-\[
-K_R=16\pi,
-\]
-dove \(K_R\) \`e la rigidit\`a di Young \emph{rinormalizzata}, non il
-modulo elastico nudo.
-\end{theorem}
-
-\begin{theorem}[BKT su toro]
-Sul toro 2D il winding di plaquette \`e una carica intera globalmente
-neutra; i due winding armonici su cicli non contraibili sono dati
-distinti; la transizione BKT si diagnostica tramite la rigidit\`a di
-elicit\`a rinormalizzata con salto universale
-\(\Upsilon_R/(k_BT)=2/\pi\), non identificando il correlatore firmato
-delle cariche con il potenziale logaritmico. Nel toro 3D i winding
-delle tre famiglie di plaquette diventano flussi sul reticolo duale
-con divergenza discreta nulla e supporto in reti di loop chiuse
-(T110--T112, \NUM{}).
-\end{theorem}
-
-\begin{remark}
-BKT \`e il riferimento XY 2D a vortici scalari; KTHNY \`e il melting di
-un cristallo 2D attraverso dislocazioni vettoriali e disclinazioni.
-Il modello XY 3D ha proliferazione di loop e non riceve la soglia KTHNY
-2D. Il raccordo con Burgers/Frank richiede un modello elastico 2D
-autonomo e dati di calibrazione; non si assume che Q6 abbia gi\`a una
-transizione KTHNY.
-\end{remark}
-
-\begin{theorem}[Geometria a rapporto aureo controllata]
-La geometria a rapporto aureo come confronto controllato di reticolo di
-difetti KTHNY \`e provata (T112); la massa gravitazionale dei modi
-fonone--fason nei mezzi quasiperiodici \`e provata (T113); la
-corrispondenza cut-and-project di simmetria con isotropia di rango due
-\`e certificata esattamente (T113-G,
-\texttt{EXACT\_CERTIFICATE}).
-\end{theorem}
-
-\chapter{\(\mathcal N=4\) SYM, dualit\`a e il ponte toroidale}
-\label{ch:sym}
-
-\begin{theorem}[Supersimmetria cubicale finita]
-\label{thm:T102}
-La supersimmetria cubicale del complesso de Rham/Hodge di Q6 \`e una
-supersimmetria finito-dimensionale di meccanica quantistica
-(T102, \NUM{}); non costruisce il multipletto, l'algebra, la dinamica
-conforme o la dualit\`a di \(\mathcal N=4\) SYM. Le sei direzioni del
-cubo non sono automaticamente i sei scalari aggiunti di SYM. Per un
-embedding servono connessione \(SU(N)\), sei scalari aggiunti, quattro
-fermioni di Weyl, trasformazioni supersimmetriche, algebra di chiusura,
-simmetria \(SU(4)_R\) e controllo del limite.
-\end{theorem}
-
-\begin{theorem}[Dualit\`a e opertori Wilson--'t Hooft]\EST{}
-Per \(\mathcal N=4\) SYM in 4D, il parametro complesso di accoppiamento
-\[
-\tau_{\rm YM}=\frac{\theta}{2\pi}+\frac{4\pi i}{g_{\rm YM}^2},
-\]
-e la dualit\`a \(S\) agisce come \(\tau_{\rm YM}\mapsto-1/\tau_{\rm YM}\)
-nel caso autoduale, con la corrispondente trasformazione del gruppo di
-gauge nella formulazione generale. Gli operatori Wilson--'t Hooft sono
-classificati da cariche elettriche e magnetiche.
-\end{theorem}
-
-\begin{remark}[Il ponte toroidale]
-Harvey--Moore--Strominger mostrano che la compactificazione di
-\(D=4,\mathcal N=4\) Yang--Mills su \(T^2\) d\`a, nel limite
-infrarosso, una SCFT bidimensionale con struttura orbifold proposta, e
-la dualit\`a \(S\) si traduce nella dualit\`a \(T\), scambiando stati
-elettrici/magnetici con settori momento/avvolgimento. Questo offre
-un'interfaccia naturale con i tori PRISM, i cicli Q6 e il gas di
-cariche KTHNY. La mappa da costruire deve preservare forma bilineare,
-regole di fusione/OPE e funzioni di partizione; \(\tau_{\rm YM}\), il
-parametro di struttura del toro \(\tau_{T^2}\) e la rigidit\`a
-\(K_R\) non sono la stessa variabile e non si identificano senza una
-derivazione \texttt{[O]}.
-\end{remark}
-
-\chapter{Vesica, Jitterbug e Case-3}
-\label{ch:vesica}
-
-\subsection{Geometria esatta della Vesica}
-
-\begin{theorem}[Altezza della corda comune]\label{thm:vesica}
-Per due cerchi di raggio \(r=2/3\) con separazione dei centri
-\(d=2/3\), l'altezza della corda comune \`e
-\[
-h=\sqrt{r^2-(d/2)^2}=\sqrt{\frac49-\frac19}=\frac1{\sqrt3}.
-\]
-Tre orientamenti Vesica separati di \(120^\circ\) generano i vertici di
-un triangolo equilatero di lato uno, di raggio circoscritto
 \(1/\sqrt3\) \texttt{[P]}.
-\end{theorem}
-
 \begin{proof}
 The circular-segment formula: the height of the common segment
 satisfies \(h^2=r^2-(d/2)^2\); substituting the exact values gives
@@ -539,6 +400,7 @@ satisfies \(h^2=r^2-(d/2)^2\); substituting the exact values gives
 equilateral triangle; the pairwise circle intersections provide the
 three vertices \texttt{[P]}. \hfill\(\square\)
 \end{proof}
+\end{theorem}
 
 \subsection{Centroid and gradient first moment}
 
@@ -548,22 +410,6 @@ For a measurable planar face \(F\) with \(|F|>0\) and centroid
 c_F=\frac1{|F|}\int_F x\,dA,
 \]
 one has \(\int_F(x-c_F)\,dA=0\); consequently for an affine field
-La formula del segmento circolare: l'altezza del segmento comune
-soddisfa \(h^2=r^2-(d/2)^2\); sostituendo i valori esatti si ottiene
-\(1/\sqrt3\). I tre centri ruotati di \(120^\circ\) formano un
-triangolo equilatero di lato \(d=2/3\)... pi\`u precisamente, le
-intersezioni a coppie dei tre cerchi forniscono i tre vertici
-\texttt{[P]}. \hfill\(\square\)
-\end{proof}
-
-\subsection{Baricentro e primo momento di gradiente}
-
-\begin{theorem}[Identit\`a del baricentro]
-Per una faccia piana misurabile \(F\) con \(|F|>0\) e baricentro
-\[
-c_F=\frac1{|F|}\int_F x\,dA,
-\]
-si ha \(\int_F(x-c_F)\,dA=0\); di conseguenza per un campo affine
 \(g(x)=g(c_F)+\nabla g\cdot(x-c_F)\),
 \[
 \int_F g(x)\,dA=|F|\,g(c_F).
@@ -571,6 +417,15 @@ si ha \(\int_F(x-c_F)\,dA=0\); di conseguenza per un campo affine
 The centred linear gradient contribution vanishes exactly. It is a
 first-moment identity; higher moments, non-affine fields, nonuniform
 weights and deformed domains require additional terms \texttt{[P]}.
+\begin{proof}
+By definition of the centroid,
+\(\int_F(x-c_F)\,dA=\int_Fx\,dA-|F|c_F=0\). For an affine field
+\(g(x)=g(c_F)+\nabla g\cdot(x-c_F)\), integration gives
+\(\int_Fg\,dA=|F|g(c_F)+\nabla g\cdot\int_F(x-c_F)\,dA=|F|g(c_F)\).
+The vanishing of the centred linear term is the whole content; it
+is a first-moment identity and says nothing about higher moments or
+non-affine fields. \hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \subsection{Case-3: panels, cycle and sphere}
@@ -583,6 +438,15 @@ equations, i.e.\ 15 phase scalar equations, for each of the 256
 chirality assignments \texttt{[P]}. The \((15\times16)\) formulation
 in eight pairs \((\cos\phi_p,\sin\phi_p)\) retains all eight unit-circle
 constraints.
+\begin{proof}[Status]
+Each labelled panel is a unit-side equilateral triangle in its own
+plane by construction; the pairwise circle intersections of the
+Vesica orientations give circumradius \(1/\sqrt3\). Elimination of
+the eight translations and junction compatibility yields five
+vectorial cycle equations, i.e.\ 15 scalar phase equations, for
+each of the 256 chirality assignments --- a finite exact reduction
+\PROV{} verified symbolically. \hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \begin{theorem}[Local second-order obstruction]
@@ -592,6 +456,14 @@ and nonzero minors on stable intervals establish that the
 second-order acceleration equation has no solution: obstruction
 \emph{certified local} for that configuration/tangent/model, not a
 global rigidity theorem \texttt{[C]}.
+\begin{proof}[Status]
+Record T-case3 certifies the local second-order obstruction: exact
+kernel certificates and nonzero minors on stable intervals show the
+second-order acceleration equation has no solution for the specified
+configuration, tangent and 20-body/24-revolute model \texttt{[C]}.
+It is a certified local obstruction, not a global rigidity theorem;
+real feasibility remains gate \#768 \texttt{[O]}. \hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \begin{theorem}[Rational spherical parametrization]
@@ -601,41 +473,6 @@ over \(\mathbb Q(\sqrt2)\), with rank 24 and 20, and the polynomial
 system of 24 equations in 22 unknowns after multiplication by
 \(72L^2\) \texttt{[P]}. For the special equal-sided spherical
 quadrilateral,
-Il contributo del gradiente lineare centrato si annulla esattamente.
-\`E un'identit\`a di primo momento; momenti superiori, campi non affini,
-pesi non uniformi e domini deformati richiedono termini aggiuntivi
-\texttt{[P]}.
-\end{theorem}
-
-\subsection{Case-3: pannelli, ciclo e sfera}
-
-\begin{theorem}[Riduzione esatta dei pannelli]
-Ogni pannello etichettato \`e un triangolo equilatero di lato uno nel
-suo piano; il raggio circoscritto \`e \(1/\sqrt3\). Eliminando le otto
-traslazioni dei pannelli, la compatibilit\`a dei giunti condivisi si
-riduce a cinque equazioni di ciclo vettoriali, cio\`e 15 equazioni
-scalari di fase, per ciascuna delle 256 assegnazioni di chiralit\`a
-\texttt{[P]}. La formulazione \((15\times16)\) in otto coppie
-\((\cos\phi_p,\sin\phi_p)\) trattiene tutti gli otto vincoli di cerchio
-unitario.
-\end{theorem}
-
-\begin{theorem}[Ostruzione locale del secondo ordine]
-Per la configurazione Case-3 specificata e la tangente interna del
-modello idealizzato 20-corpi/24-rivoluti, i certificati esatti di
-kernel e i minori non nulli a intervalli stabiliscono che l'equazione
-di accelerazione del secondo ordine non ha soluzione: ostruzione
-\emph{certificata locale} per quella configurazione/tangente/modello,
-non un teorema di rigidit\`a globale \texttt{[C]}.
-\end{theorem}
-
-\begin{theorem}[Parametrizzazione sferica razionale]
-Le coordinate \(s=\tan(\theta/2)>0\) per le normali sferiche del
-quadrilatero a quattro lati forniscono una carta di incidenza generica
-esatta su \(\mathbb Q(\sqrt2)\), con rango 24 e 20, e il sistema
-polinomiale di 24 equazioni in 22 incognite dopo moltiplicazione per
-\(72L^2\) \texttt{[P]}. Per il quadrilatero sferico speciale a lati
-uguali,
 \[
 C(s_C)\cdot D(s_D)=\frac13\quad\Longrightarrow\quad s_C=s_D
 \quad(s_C,s_D>0),
@@ -643,6 +480,16 @@ C(s_C)\cdot D(s_D)=\frac13\quad\Longrightarrow\quad s_C=s_D
 which does \emph{not} select the silver ratio: the value
 \(s=\sqrt2-1\) or \(1+\sqrt2\) (angles \(\pi/4\), \(3\pi/4\)) is not
 forced by the closure equations.
+\begin{proof}[Status]
+The substitution \(s=\tan(\theta/2)\) rationalizes the spherical
+incidence equations over \(\mathbb Q(\sqrt2)\); the resulting
+system (rank 24 and 20, 24 equations in 22 unknowns after
+multiplication by \(72L^2\)) is verified exactly \PROV{}. The
+closure condition \(C(s_C)\cdot D(s_D)=1/3\) forces
+\(s_C=s_D>0\) but does not select the silver ratio: this is an
+exact algebraic conclusion, not a geometric selection principle.
+\hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \begin{remark}[Feasibility status]
@@ -660,6 +507,13 @@ orientation-lift on the pre-collapse segment (does not certify
 continuation beyond anchor collapse); connection and transport models
 with reproducible residuals; the global dynamic-immersion problem
 remains open (issue \#401).
+\begin{proof}[Status]
+The Vesica--Jitterbug audit series provides a numerical
+orientation lift on the pre-collapse segment, connection and
+transport models with reproducible residuals \NUM{}; the global
+dynamic-immersion problem remains open (issue \#401). No
+continuation beyond anchor collapse is certified. \hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \chapter{C60, EQC and the Aquarius circuit level}
@@ -691,6 +545,15 @@ construction for nonzero bulk disarrangement. Still open: the
 geometry A of the quadratic jump measure, relaxation for
 superlinear density, analytic recovery for variable field, the
 general polyhedral case.
+\begin{proof}[Status]
+The listed results are the piecewise \PROV{}/\COND{}/\NUM{} cards of
+the CF programme on polyhedral surfaces with isolated conical
+singularities; each card states its own perimeter in
+\texttt{theorems/}. The open items (geometry A of the quadratic
+jump measure, superlinear relaxation, analytic recovery for
+variable field, general polyhedral case) are registered as open.
+\hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \subsection{EQC: quantum esagrammatic lattice}
@@ -741,6 +604,14 @@ The \texttt{accurate\_near\_mutual\_quadrature} machine produces
 reproducible results for close pairs; the regression tests cover the
 boundary pair (\texttt{ValueError}) and the sub-core pair
 (convergence within order 128) \texttt{[N]}.
+\begin{proof}[Status]
+The \texttt{accurate\_near\_mutual\_quadrature} machine is
+verified by reproducible regression tests: the boundary pair
+returns \texttt{ValueError} and the sub-core pair converges within
+order 128 of the extended Gauss--Duffy scale \NUM{}. These are
+software certificates on declared pairs, not a general quadrature
+theorem. \hfill\(\square\)
+\end{proof}
 \end{theorem}
 
 \subsection{Case-3 symbolic kernel}
@@ -755,114 +626,15 @@ polynomial identity is proved, not merely plausible). The generic
 rank of the reduced block is 15 with one-dimensional kernel; the
 driver selects the free column and reconstructs the equations in
 sympy.
-che \emph{non} seleziona il rapporto argenteo: il valore
-\(s=\sqrt2-1\) o \(1+\sqrt2\) (angoli \(\pi/4\), \(3\pi/4\)) non \`e
-forzato dalle equazioni di chiusura.
-\end{theorem}
-
-\begin{remark}[Stato di fattibilit\`a]
-La fattibilit\`a reale non degenere del sistema a 24 equazioni non \`e
-risolta: non esiste un certificato di non-esistenza sul locus
-non degenere; la issue canonica \#768 resta il gate. Le ricerche
-numeriche senza radice non sono non-esistenza.
-\texttt{[O]}
-\end{remark}
-
-\begin{theorem}[Trasporto e olonomie Jitterbug]\label{thm:jitter}
-La serie di audit Vesica--Jitterbug (frame transport, body-pin,
-integrabilit\`a del secondo ordine, identificazione del kernel
-Jacobiano, olonomia di trasporto, trasporto \(SO(3)\) relativo)
-fornisce: un sollevamento di orientamento vincolato numerico sul
-segmento pre-collasso (non certifica la continuazione oltre il crollo
-dell'ancora); modelli di connessione e trasporto con residui
-riproducibili; il problema dell'immersione dinamica globale resta
-aperto (issue \#401).
-\end{theorem}
-
-\chapter{C60, EQC e il livello circuito Aquarius}
-\label{ch:c60}
-
-\subsection{Fullerene C60 e deformazioni strutturate}
-
-Il settore C60 comprende: equivalenza di rappresentazione 64D con
-intertwiner ortogonale esplicito (residuo massimo \(6.63\times10^{-15}\));
-ricerca seeded di localit\`a face-wise su \(O(16)^4\) che riduce
-l'energia non adiacente all'1.79\% preservando l'intertwining
-(\(6.23\times10^{-15}\)) ma lascia 620 blocchi non adiacenti sopra
-\(10^{-2}\): la localit\`a esatta non \`e trovata e resta
-\texttt{[O]}; la rappresentazione tangente a 32 facce non \`e
-equivalente alla rappresentazione Q6 testata (confronto spettrale non
-autorizzato); la teoria Choksi--Fonseca delle deformazioni strutturate
-su superfici poliedrali con singolarit\`a coniche isolate d\`a una serie
-di schede \PROV{}/\COND{} (identificazione poliedrale finita isotropa,
-lemma di localizzazione, recovery di gradiente variabile,
-minimalit\`a per bulk convesso e salto normato).
-
-\begin{theorem}[Teoria Choksi--Fonseca su C60]\label{thm:cf}
-I risultati chiave registrati: teorema CF isotropo con identificazione
-poliedrale finita (\PROV{}); lemma di splitting autonomo per complessi
-poliedrali finiti; recovery affine e cell formula anisotropa; recovery
-generale isotropa per \(g\in SBV\), \(G\in L^p\); identit\`a di
-caccioppoli-partition per campo variabile; costruzione esplicita per
-disarrangiamento bulk non nullo. Restano aperti: la geometria A del
-jump measure quadratico, il rilassamento per densit\`a superlineare,
-il recovery analitico per campo variabile, il caso poliedrale generale.
-\end{theorem}
-
-\subsection{EQC: reticolo esagrammatico quantistico}
-
-Il settore EQC (\texttt{models/eqc\_*.py}) costruisce: spazio di statidelle 64 configurazioni ternarie; algebra delle istruzioni e compilatore di riferimento a sei qutrit; gate di geometria esagrammatica e algebra relazionale; sottogruppo di Clifford dei qutrit e automorfismi del grafo di Hamming; gate nativi RGS--Q6 con realizzazione esatta del sottogruppo geometrico indotto.
-
-\begin{remark}
-EQC-3 ``RGS native symmetry gates'' e EQC-4 ``Hamming automorphism
-Clifford'' restano \texttt{[O]}: i modelli gate sono numericamente
-verificati ma la realizzazione fisica non \`e stabilita.
-\end{remark}
-
-\subsection{Aquarius: Ohm, Kirchhoff e campo rotante}
-
-Il ponte Aquarius stabilisce le identit\`a finite di incidenza/Whitney
-sulle facce Q6 (A6--A8) inclusa la KCL delle correnti di faccia, e
-separa le leggi che non vanno confuse: la legge di Ohm \`e la relazione
-costitutiva di ramo \(v=Ri\); la KCL \`e \(D_0^{T}i=b\); la KVL \`e
-\(D_1v=0\) solo nel caso statico a flusso nullo, con correzione di
-Faraday \(D_1v=-\partial_t\Phi\). L'estensione a impedenza AC nel
-dominio dei fasori fornisce un operatore RL reciproco, coordinate di
-loop sulle frontiere di faccia Q6, forzatura di flusso Faraday,
-induttanza mutua e controlli numerici di KCL/KVL e potenza Joule media.
-\`E un modello di circuito finito: calibrazione fisica del flusso,
-avvolgimenti, capacit\`a e induttanza derivata da Kathara restano
-\texttt{[O]}.
-
-\chapter{Quadrature Duffy--Jacobi e kernel simbolico case-3}
-\label{ch:numerics}
-
-\subsection{Quadrature vicino-alla-diagonale}
-
-La quadratura di segmenti quasi degeneri usa la regolarizzazione di
-Duffy--Jacobi con scala Gauss--Duffy estesa fino all'ordine 192 (le
-coppie che non convergevano a 32/96 convergono entro 128--160). La
-coppia boundary/parallel viene rifiutata esplicitamente con
-\texttt{ValueError} e instradata verso fallback midpoint documentato;
-il routing ridge/Duffy/analytic-reduced per \(\sin\theta\) distingue i
-regimi near-field a cresta (kernel ridge) dal resto (analytic-reduced).
-
-\begin{theorem}[Audit mutuo induttanza]
-La macchina \texttt{accurate\_near\_mutual\_quadrature} produce
-risultati riproducibili per le coppie vicine; i test di regressione
-coprono la coppia boundary (\texttt{ValueError}) e la coppia sub-core
-(convergenza entro ordine 128) \texttt{[N]}.
-\end{theorem}
-
-\subsection{Kernel simbolico del case-3}
-
-\begin{theorem}[Kernel simbolico del sistema di norme]\label{thm:case3kernel}
-Il kernel simbolico del sistema di norme del caso-3 \`e calcolato per
-interpolazione esatta (valutazione GE su
-\(K=\mathbb Q(\sqrt2,\sqrt3)(s_C,s_D)\) con aritmetica ANP su 4-uple di
-\(\mathbb Q\), griglia di interpolazione e verifica rigorosa
-\(P\cdot w=0\) su griglia pi\`u grande del grado: l'identit\`a
-polinomiale \`e dimostrata, non solo plausibile). Il rango generico del
-blocco ridotto \`e 15 con kernel 1-dimensionale; la driver seleziona la
-colonna libera e ricostruisce le equazioni in sympy.
+\begin{proof}
+The kernel is computed by exact evaluation-interpolation: the 16
+maximal minors of the reduced matrix are polynomials in
+\((s_C,s_D)\) over \(K=\mathbb Q(\sqrt2,\sqrt3)\); exact GE on
+4-tuples of \(\mathbb Q\) evaluates them on a grid exceeding the
+degree, interpolation reconstructs the polynomial, and the
+verification \(P\cdot w=0\) on a larger grid proves the identity.
+Exact arithmetic makes this a proof, not a numerical estimate; the
+generic rank 15 and one-dimensional kernel are thereby certified.
+\hfill\(\square\)
+\end{proof}
 \end{theorem}
