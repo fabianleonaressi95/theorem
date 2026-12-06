@@ -1,0 +1,43 @@
+from __future__ import annotations
+
+import importlib.util
+from pathlib import Path
+
+
+MODULE_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "scripts"
+    / "audit_icosahedral_q6_mixed_representation.py"
+)
+SPEC = importlib.util.spec_from_file_location(
+    "audit_icosahedral_q6_mixed_representation", MODULE_PATH
+)
+MODULE = importlib.util.module_from_spec(SPEC)
+assert SPEC is not None and SPEC.loader is not None
+SPEC.loader.exec_module(MODULE)
+
+
+def test_truncated_icosahedron_and_c3_action():
+    result = MODULE.run_audit()
+    assert result["soccer_vertices"] == 60
+    assert result["soccer_edges"] == 90
+    assert result["soccer_faces"] == 32
+    assert result["spatial_C3_orbits"] == 20
+
+
+def test_nine_mixed_sectors_and_q6_sector_dimensions():
+    result = MODULE.run_audit()
+    assert len(result["mixed_sector_dimensions"]) == 9
+    assert set(result["mixed_sector_dimensions"].values()) == {20}
+    assert sorted(result["q6_sector_dimensions"].values()) == (
+        [4, 4, 4, 4, 8, 8, 8, 8, 16]
+    )
+
+
+def test_q6_embeds_equivariantly_and_maps_kun_to_global_reference():
+    result = MODULE.run_audit()
+    assert result["embedding_isometry_residual"] < 1e-10
+    assert result["spatial_intertwining_residual"] < 1e-10
+    assert result["internal_intertwining_residual"] < 1e-10
+    assert result["earth_reference_residual"] < 1e-10
+    assert result["laplacian_intertwining_claimed"] is False
