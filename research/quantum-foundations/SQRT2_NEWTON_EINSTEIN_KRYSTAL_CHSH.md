@@ -897,7 +897,7 @@ The electrostatic potential with \(A_0(\infty)=0\), \(E=-dA_0/dr\), is therefore
 \[
 \boxed{
 A_0(r)=\frac{q e^{\sigma_\infty}}{r}
-+\frac{q^3e^{2\sigma_\infty}}{20M_P^2r^3}
++\frac{q^3e^{2\sigma_\infty}}{12M_P^2r^3}
 +O(r^{-5}).
 }
 \]
