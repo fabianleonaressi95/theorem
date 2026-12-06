@@ -153,7 +153,7 @@ class KerrPolarization:
             return None
         femloc/=np.linalg.norm(femloc)
         fem=E[:,1:]@femloc
-        chi_kerr=np.arctan2(fem@g@f2,fem@g@f1)
+        chi_transport=np.arctan2(fem@g@f2,fem@g@f1)
 
         # Axion string profile a=q*phi/(2*pi); phi is unwrapped along the ray.
         dphi=-x[3]  # phi_observer - phi_emitter; observer phi=0
@@ -167,8 +167,8 @@ class KerrPolarization:
 
         # Smooth annular emissivity envelope; not a GRMHD emissivity model.
         intensity=float(np.exp(-.5*((x[1]-10.)/5.)**2))
-        chis=(chi_kerr,chi_kerr+chi_axion,
-              chi_kerr+chi_axion+chi_faraday)
+        chis=(chi_transport,chi_transport+chi_axion,
+              chi_transport+chi_axion+chi_faraday)
         stokes=[]
         for chi in chis:
             stokes.append((intensity,intensity*np.cos(2*chi),
@@ -179,9 +179,9 @@ class KerrPolarization:
         normerr=max(abs(float(f1@g@f1)-1),abs(float(f2@g@f2)-1),
                     abs(float(f1@g@f2)))
         return dict(alpha=alpha,beta=beta,r_emit=float(x[1]),
-            phi_emit=float(x[3]),chi_kerr=chi_kerr,chi_axion=chi_axion,
+            phi_emit=float(x[3]),chi_transport=chi_transport,chi_axion=chi_axion,
             chi_faraday=chi_faraday,I=intensity,
-            Q_kerr=stokes[0][1],U_kerr=stokes[0][2],
+            Q_transport=stokes[0][1],U_transport=stokes[0][2],
             Q_axion=stokes[1][1],U_axion=stokes[1][2],
             Q_total=stokes[2][1],U_total=stokes[2][2],
             null_residual=null,polarization_orthogonality_error=orth,
@@ -213,7 +213,7 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     print("valid rays:",len(rows))
-    for key in ("chi_kerr","chi_axion","chi_faraday","null_residual",
+    for key in ("chi_transport","chi_axion","chi_faraday","null_residual",
                 "polarization_orthogonality_error","screen_orthonormality_error"):
         values=np.array([row[key] for row in rows])
         print(f"{key}: min={values.min():.8g} max={values.max():.8g} "
