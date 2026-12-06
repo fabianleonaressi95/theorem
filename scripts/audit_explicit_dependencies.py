@@ -116,22 +116,37 @@ def _linked_targets(block: str, source: Path) -> tuple[list[str], str]:
 def _resolve_token(
     token: str,
     ids: dict[str, list[str]],
-    record_key_paths: dict[str, str],
+    record_key_paths: dict[str, str] | list[str],
 ) -> dict[str, object]:
-    suffix = re.fullmatch(r"(T\d{3})-([A-Z])", token)
-    compact_suffix = re.fullmatch(r"T\d{3}[A-Z]", token)
-    if suffix:
-        prefix = suffix.group(1) + suffix.group(2)
-        candidates = sorted(path for key, path in record_key_paths.items()
-                            if key.startswith(prefix + "-"))
-    elif compact_suffix:
-        candidates = sorted(path for key, path in record_key_paths.items()
-                            if key.startswith(token + "-"))
+    """Resolve a declared dependency to an exact theorem path when possible.
+
+    A mapping supplies record-key -> path metadata. A list is retained as a
+    lightweight compatibility form for focused tests; in that case a matched
+    suffixed record key is returned as target_path because no path map exists.
+    """
+    key_paths = record_key_paths if isinstance(record_key_paths, dict) else {}
+    record_keys = list(record_key_paths)
+
+    suffix_match = re.fullmatch(r"(T\\d{3})-([A-Z])", token)
+    compact_match = re.fullmatch(r"T\\d{3}[A-Z]", token)
+    if suffix_match:
+        prefix = suffix_match.group(1) + suffix_match.group(2)
+        candidates = sorted(k for k in record_keys if k.startswith(prefix + "-"))
+    elif compact_match:
+        candidates = sorted(k for k in record_keys if k.startswith(token + "-"))
     else:
         candidates = sorted(set(ids.get(token, [])))
 
     if len(candidates) == 1:
-        return {"token": token, "status": "resolved", "target_path": candidates[0]}
+        target = candidates[0]
+        if target in key_paths:
+            return {
+                "token": token,
+                "status": "resolved",
+                "target_record_key": target,
+                "target_path": key_paths[target],
+            }
+        return {"token": token, "status": "resolved", "target_path": target}
     if len(candidates) > 1:
         return {"token": token, "status": "ambiguous", "candidate_paths": candidates}
     return {"token": token, "status": "unresolved", "candidate_paths": []}
@@ -145,6 +160,7 @@ def audit_repository() -> dict[str, object]:
         rel = path.relative_to(ROOT).as_posix()
         ids.setdefault(card_id(path), []).append(rel)
         record_key_paths[path.stem] = rel
+    record_keys = [path.stem for path in cards]
 
     records: list[dict[str, object]] = []
     for source in cards:
