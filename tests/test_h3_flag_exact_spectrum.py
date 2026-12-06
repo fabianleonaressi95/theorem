@@ -4,6 +4,8 @@ from audits.h3_flag_exact_spectrum import (
     coxeter_relation_audit,
     exact_flag_adjacency,
     exact_laplacian_characteristic_polynomial,
+    exact_quadratic_kernel_audit,
+    exact_quadratic_operator,
 )
 
 
@@ -18,6 +20,26 @@ class TestExactH3FlagSpectrum(unittest.TestCase):
         self.assertEqual(len(adjacency), 120)
         self.assertTrue(all(sum(row) == 3 for row in adjacency))
         self.assertTrue(all(sum(row) == 0 for row in laplacian))
+
+    def test_exact_quadratic_operator_is_not_a_markov_kernel(self):
+        from fractions import Fraction
+
+        operator = exact_quadratic_operator()
+        adjacency, _, _, _ = exact_flag_adjacency()
+        self.assertEqual(len(operator), 120)
+        self.assertTrue(all(x == Fraction(23, 40) for x in
+                            (operator[i][i] for i in range(120))))
+        edge_entries = {
+            operator[i][j]
+            for i in range(120) for j in range(120)
+            if adjacency[i][j] == 1
+        }
+        self.assertEqual(edge_entries, {Fraction(-1, 30)})
+        self.assertTrue(all(sum(row) == Fraction(1, 2) for row in operator))
+        self.assertEqual(2 * next(iter(edge_entries)), Fraction(-1, 15))
+        audit = exact_quadratic_kernel_audit()
+        self.assertFalse(audit["nonnegative_kernel"])
+        self.assertEqual(audit["row_sum_values"], ["1/2"])
 
     def test_exact_characteristic_polynomial(self):
         try:
