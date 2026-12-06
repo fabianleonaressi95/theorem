@@ -1,19 +1,19 @@
 # Q6 Fabric benchmark: AIC/BIC and Monte Carlo audit
 
 **Date:** 2026-12-06  
-**Input:** `q6-fabric-benchmark-results.zip` on `main`  
-**Payload:** `q6_fabric_results.csv` (25 topology/workload cells; 512 flows per cell)
+**Input:** \`q6-fabric-benchmark-results.zip\` on \`main\`  
+**Payload:** \`q6_fabric_results.csv\` (25 topology/workload cells; 512 flows per cell)
 
 ## Scope and evidence status
 
 This is an analysis of the benchmark's **reported aggregate cell summaries**. It is not a re-simulation of the network and does not have the 512 individual flow latencies. Therefore:
 - AIC/BIC compare descriptive regression models over 25 aggregate observations; they do not establish causal effects or flow-level statistical significance.
 - Monte Carlo varies the unknown mixture of the five workload classes. It quantifies sensitivity to workload composition, **not** sampling error in the underlying flow latencies.
-- The workload named `gather-broadcast-proxy` is retained under that name; it must not be silently relabelled as a full all-reduce/gather-broadcast implementation.
+- The workload named \`gather-broadcast-proxy\` is retained under that name; it must not be silently relabelled as a full all-reduce/gather-broadcast implementation.
 
 ## 1. AIC/BIC model comparison
 
-Primary response: (y=\log(\text{mean latency in cycles})). Gaussian OLS models:
+Primary response: \(y=\log(\text{mean latency in cycles})\). Gaussian OLS models:
 
 | Model | Formula | Parameters incl. variance |
 |---|---|---:|
@@ -26,25 +26,25 @@ The saturated topology-by-pattern interaction has 25 fitted mean parameters for 
 
 ### Mean latency
 
-| Model | AIC | BIC | (R^2) |
+| Model | AIC | BIC | \(R^2\) |
 |---|---:|---:|---:|
-| Null | 102.442 | 103.661 | 0.0000 |
-| Topology only | 102.988 | 109.082 | 0.2578 |
-| Workload only | 89.369 | 95.463 | 0.5695 |
-| **Additive** | **74.527** | **85.497** | **0.8274** |
+| Null | 104.442 | 106.880 | 0.0000 |
+| Topology only | 104.988 | 112.301 | 0.2578 |
+| Workload only | 91.369 | 98.682 | 0.5695 |
+| **Additive** | **76.527** | **88.716** | **0.8274** |
 
 Akaike weights among these four candidate models: null <0.0001, topology <0.0001, workload 0.0006, additive 0.9994. BIC weights: null 0.0001, topology <0.0001, workload 0.0068, additive 0.9931.
 
 ### Throughput cross-check
 
-Using (\log(\text{throughput})) as response:
+Using \(y=\log(\text{throughput})\) as response:
 
-| Model | AIC | BIC | (R^2) |
+| Model | AIC | BIC | \(R^2\) |
 |---|---:|---:|---:|
-| Null | 106.739 | 107.958 | 0.0000 |
-| Topology only | 108.445 | 114.540 | 0.2226 |
-| Workload only | 91.228 | 97.323 | 0.6095 |
-| **Additive** | **78.127** | **89.097** | **0.8321** |
+| Null | 108.739 | 111.177 | 0.0000 |
+| Topology only | 110.445 | 117.758 | 0.2226 |
+| Workload only | 93.228 | 100.542 | 0.6095 |
+| **Additive** | **80.127** | **92.316** | **0.8321** |
 
 **Interpretation:** workload class explains more of the observed variation than topology alone. The additive model is strongly preferred among the non-saturated candidates. This is descriptive model selection on a small, balanced table, not a population-level inferential result.
 
@@ -62,8 +62,11 @@ Q6-K64-direct is not the best in every workload. Relative to the best competitor
 
 ## 3. Monte Carlo workload-mixture sensitivity
 
-For each topology (t), define its mixture-weighted score
-(L_t(w)=\sum_{j=1}^{5}w_j\,\bar L_{tj}), where (\bar L_{tj}) is the reported mean latency for workload (j). Draw 200,000 independent weight vectors from symmetric Dirichlet distributions with concentration (\alpha\), using seed **20261206**. The winner is the topology with the lowest (L_t(w)).
+For each topology \(t\), define its mixture-weighted score
+\[
+L_t(w)=\sum_{j=1}^{5}w_j\,\bar L_{tj},
+\]
+where \(\bar L_{tj}\) is the reported mean latency for workload \(j\). Draw 200,000 independent weight vectors from symmetric Dirichlet distributions with concentration \(\alpha\), using seed **20261206**. The winner is the topology with the lowest \(L_t(w)\).
 
 | Dirichlet concentration | Q6-K64-direct wins | Q6-C8-direct | Torus | FatTree | Q6-C8-Valiant |
 |---:|---:|---:|---:|---:|---:|
@@ -71,7 +74,7 @@ For each topology (t), define its mixture-weighted score
 | 1 (uniform prior over simplex) | **99.94%** | 0.00% | 0.00% | 0.06% | 0.00% |
 | 4 (mixtures near balanced) | **100.00%** | 0.00% | 0.00% | 0.00% | 0.00% |
 
-For (\alpha=1), the 5th/50th/95th percentiles of the ratio (L_{Q6-K64}/L_{competitor}) were:
+For \(\alpha=1\), the 5th/50th/95th percentiles of the ratio \(L_{Q6-K64}/L_{\mathrm{competitor}}\) were:
 - Q6-C8-direct: 0.161 / 0.292 / 0.565
 - Q6-C8-Valiant: 0.025 / 0.050 / 0.091
 - Torus: 0.585 / 0.629 / 0.696
@@ -90,10 +93,9 @@ These probabilities are **conditional on the selected Dirichlet prior and the fi
 
 ## 5. Reproduction recipe
 
-Input columns: `topology, pattern, flows, mean_hops, mean_latency_cycles, p95_latency_cycles, p99_latency_cycles, max_latency_cycles, throughput_flows_per_cycle`.
+Input columns: \`topology, pattern, flows, mean_hops, mean_latency_cycles, p95_latency_cycles, p99_latency_cycles, max_latency_cycles, throughput_flows_per_cycle\`.
 
 - Fit Gaussian OLS to log mean latency and log throughput.
-- Use (\mathrm{AIC}=2k-2\ell_{\max}) and (\mathrm{BIC}=k\log n-2\ell_{\max}), with (n=25) and (k) including the residual-variance parameter.
+- Use \(\mathrm{AIC}=2k-2\ell_{\max}\) and \(\mathrm{BIC}=k\log n-2\ell_{\max}\), with \(n=25\) and \(k\) including the residual-variance parameter.
 - Exclude the saturated interaction model from AIC/BIC interpretation.
-- Monte Carlo: 200,000 Dirichlet draws per (\alpha\in\{0.25,1,4\}), NumPy-compatible PCG64 seed 20261206, score by the arithmetic workload-weighted mean latency.
-
+- Monte Carlo: 200,000 Dirichlet draws per \(\alpha\in\{0.25,1,4\}\), NumPy-compatible PCG64 seed 20261206, score by the arithmetic workload-weighted mean latency.
