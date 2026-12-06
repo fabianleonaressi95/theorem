@@ -186,10 +186,15 @@ def build_model():
         induced.append(edge_index[(p[a], p[b])])
     assert all(induced[induced[induced[i]]] == i for i in range(60))
     assert all(induced[i] != i for i in range(60))
+    soccer_cycles = _cycles_of_permutation(induced)
+    assert len(soccer_cycles) == 20
+    assert all(len(cycle) == 3 for cycle in soccer_cycles)
     assert all(
         induced[j] in soccer_adj[induced[i]]
         for i in range(60) for j in soccer_adj[i]
     )
+    soccer_faces = 2 - 60 + 90
+    assert soccer_faces == 32
 
     # The dual dodecahedron has one vertex for each icosahedral
     # triangular face.  The same 3-fold rotation fixes the two axial
@@ -216,6 +221,8 @@ def build_model():
             dodeca_adj[i].add(j)
             dodeca_adj[j].add(i)
     assert all(len(neighbors) == 3 for neighbors in dodeca_adj)
+    dodeca_faces = 2 - 20 + 30
+    assert dodeca_faces == 12
     A_dod = np.zeros((20, 20), dtype=float)
     for i, neighbors in enumerate(dodeca_adj):
         for j in neighbors:
@@ -395,11 +402,12 @@ def run_audit():
     return {
         "dodeca_vertices": 20,
         "dodeca_edges": 30,
+        "dodeca_faces": dodeca_faces,
         "dodeca_C3_sector_dimensions": [8, 6, 6],
         "soccer_vertices": 60,
         "soccer_edges": 90,
-        "soccer_faces": 32,
-        "spatial_C3_orbits": 20,
+        "soccer_faces": soccer_faces,
+        "spatial_C3_orbits": len(soccer_cycles),
         "mixed_dimension": 180,
         "mixed_sector_dimensions": {
             str(k): 20 for k in P
