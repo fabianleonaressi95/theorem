@@ -18,8 +18,11 @@ on:
     paths:
       - 'src/rgs_q6_equivariant_cochains.py'
       - 'audits/q6_mobius_zeta_heat.py'
+      - 'audits/q6_divisor_incidence.py'
       - 'tests/test_q6_mobius_zeta_heat.py'
+      - 'tests/test_q6_divisor_incidence.py'
       - 'research/Q6_MOBIUS_ZETA_HEAT_OPERATOR_AUDIT_2026-12-06.md'
+      - 'research/Q6_DIVISOR_INCIDENCE_MOBIUS_AUDIT_2026-12-06.md'
       - '.github/workflows/q6-mobius-zeta-heat.yml'
   workflow_dispatch:
 
