@@ -135,3 +135,13 @@ No numerical proximity among 1729, 4096, phi, zeta(2), or prime counts establish
 | Golden-ratio/string-theory connections | Exploratory observations, not theorems |
 
 **Disposition:** retain the exact prime-power identity and Mobius inversion as theorem-level results; retain the Gram series as a standard analytic representation of R(x) with an independent citation/proof; mark the first integral, the PDF's Gram derivation, the truncation-error claim, and the proposed physical/arithmetic connections as unresolved or exploratory.
+
+
+## 11. Primary-source and archival references
+
+The historical document underlying the letter discussed here is catalogued as:
+
+- Srinivasa Ramanujan, *Letters to G. H. Hardy*, 1913–1914 (with a covering letter by G. H. Hardy to A. F. Scholfield, 1940), Cambridge University Library, **MS Add. 7011**, five items/five letters. Digital surrogate: [Cambridge University Digital Library, MS-ADD-07011](https://cudl.lib.cam.ac.uk/view/MS-ADD-07011); direct first-page viewer: [MS-ADD-07011/1](https://cudl.lib.cam.ac.uk/view/MS-ADD-07011/1).
+- The letter of 27 February 1913 is reproduced in *Notices of the American Mathematical Society*, vol. 53, no. 6 (June/July 2006), p. 651; the editorial caption identifies the reproduced page as folio 5r of MS Add. 7011 and credits the Syndics of Cambridge University Library.
+
+**Source-use qualification.** The Cambridge catalogue establishes the archival identity and provenance of MS Add. 7011. The AMS reproduction independently identifies folio 5r as the 27 February 1913 letter. The CUDL viewer is the primary digital surrogate, but its page image could not be inspected in this automated audit. Consequently this bibliographic entry authenticates the document, not the exact reading of every formula in the supplied 52-page reconstruction. Formula-level transcription claims remain subject to direct collation against the manuscript image.
