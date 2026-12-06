@@ -85,3 +85,61 @@ J'_{\rm refl}=R(-\alpha)J_{\rm refl}R(\alpha).
 \]
 Per $\alpha=\pi/4$ il confronto usa $R(\pi/4)$, non
 $M=\sqrt2R(\pi/4)$: una base ortonormale non si dilata.
+
+\section{Metrica di Kerr e trasporto della polarizzazione}
+In unità geometriche $G=c=1$:
+\[
+a=J/M,\quad\Sigma=r^2+a^2\cos^2\theta,\quad
+\Delta=r^2-2Mr+a^2.
+\]
+La metrica di Boyer--Lindquist:
+\[
+\begin{aligned}
+ds^2={}&-\left(1-\frac{2Mr}{\Sigma}\right)dt^2
+-\frac{4Mar\sin^2\theta}{\Sigma}dt\,d\phi
++\frac{\Sigma}{\Delta}dr^2+\Sigma d\theta^2\\
+&+\left(r^2+a^2+\frac{2Ma^2r\sin^2\theta}{\Sigma}\right)
+\sin^2\theta\,d\phi^2.
+\end{aligned}
+\]
+$g_{t\phi}=-2Mar\sin^2\theta/\Sigma$ codifica il frame-dragging.
+Gli orizzonti sono $r_\pm=M\pm\sqrt{M^2-a^2}$; in SI
+$a_*=cJ/(GM^2)$. Per $M=0$ si ha Minkowski; per $a=0$,
+$M\ne0$, Schwarzschild. $a$ non è l'angolo $\pi/4$ Krystal.
+Per un fotone:
+\[
+k^\nu\nabla_\nu f^\mu=0,\qquad k_\mu f^\mu=0,
+\]
+a meno della libertà $f^\mu\mapsto f^\mu+\beta k^\mu$.
+La polarizzazione è trasportata parallelamente; in Kerr può
+ruotare rispetto a basi locali. La costante di Penrose--Walker
+è utile lungo geodetiche nulle. Plasma, emissione e assorbimento
+vanno modellati: EVPA osservata non misura la sola metrica.
+EHT e ringdown testano modelli relativistici, non costituiscono
+rilevazioni PSU.
+
+\section{Tetradi}
+Una tetrade ortonormale soddisfa
+\[
+g_{\mu\nu}=\eta_{ab}e^a{}_\mu e^b{}_\nu.
+\]
+Le trasformazioni di Lorentz locali agiscono sugli indici di tetrade
+preservando $\eta_{ab}$. Una tetrade non è la matrice $M$:
+la prima costruisce una base locale compatibile con la metrica,
+la seconda è una similitudine euclidea.
+
+\section{Stokes e ipotesi PSU}
+Per polarizzazione pura e propagazione lossless:
+\[
+\frac{d\hat{\mathbf s}}{d\ell}
+=\boldsymbol{\Omega}\times\hat{\mathbf s},\qquad
+|\hat{\mathbf s}|=1.
+\]
+Qui $\ell$ è lunghezza e $\boldsymbol{\Omega}$ ha dimensioni
+di inverso di lunghezza. Segue
+\[
+\frac{d}{d\ell}|\hat{\mathbf s}|^2
+=2\hat{\mathbf s}\cdot(\boldsymbol{\Omega}\times\hat{\mathbf s})=0.
+\]
+È un'identità cinematica, non una prova PSU. Assorbimento e
+depolarizzazione richiedono equazioni più generali.
