@@ -1,6 +1,13 @@
 name: Q6 64-router fabric inferential benchmark
 
 on:
+  push:
+    branches:
+      - "analysis/q6-fabric-explicit-mapping-inference"
+    paths:
+      - "experiments/networking/q6_64_fabric_inferential.py"
+      - "tests/test_q6_64_fabric_inferential.py"
+      - ".github/workflows/q6-fabric-inferential.yml"
   pull_request:
     paths:
       - "experiments/networking/q6_64_fabric_inferential.py"

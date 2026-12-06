@@ -220,6 +220,67 @@ def design_row(topology, pattern, model):
 
 
 def fit_aic_bic(run_rows, model):
+    """Gaussian random-intercept ML for repeated conditions within each seed.
+
+    The 12 topology/workload runs sharing one seed form a block. A common
+    random intercept accounts for paired seed-level variation. The profile
+    covariance is sigma^2 * (I + lambda * 11^T), with lambda=tau^2/sigma^2.
+    """
+    ys = [math.log(r["mean_latency_cycles"]) for r in run_rows]
+    xs = [design_row(r["topology"], r["pattern"], model) for r in run_rows]
+    p, n = len(xs[0]), len(xs)
+    grouped = {}
+    for idx, row in enumerate(run_rows):
+        grouped.setdefault(row["seed"], []).append(idx)
+    groups = list(grouped.values())
+    m = len(groups[0])
+    if not all(len(g) == m for g in groups):
+        raise ValueError("unbalanced seed blocks in mixed-model AIC/BIC")
+    g_count = len(groups)
+
+    def evaluate(lam):
+        c = lam / (1.0 + m * lam)
+        xtx = [[0.0 for _ in range(p)] for _ in range(p)]
+        xty = [0.0 for _ in range(p)]
+        for group in groups:
+            sum_x = [sum(xs[idx][j] for idx in group) for j in range(p)]
+            sum_y = sum(ys[idx] for idx in group)
+            for idx in group:
+                vx = [xs[idx][j] - c * sum_x[j] for j in range(p)]
+                vy = ys[idx] - c * sum_y
+                for i in range(p):
+                    xty[i] += xs[idx][i] * vy
+                    for j in range(p):
+                        xtx[i][j] += xs[idx][i] * vx[j]
+        beta = solve_linear(xtx, xty)
+        residual = [y - sum(a * b for a, b in zip(x, beta))
+                    for x, y in zip(xs, ys)]
+        q = 0.0
+        for group in groups:
+            sr = sum(residual[idx] for idx in group)
+            q += sum(residual[idx] * (residual[idx] - c * sr) for idx in group)
+        if q <= 0:
+            return float("-inf"), None
+        sigma2 = q / n
+        logdet = n * math.log(sigma2) + g_count * math.log1p(m * lam)
+        ll = -0.5 * (n * math.log(2 * math.pi) + logdet + q / sigma2)
+        return ll, (beta, sigma2, lam, residual)
+
+    candidates = [0.0] + [10.0 ** (k / 10.0) for k in range(-40, 81)]
+    best_ll, best_fit = max((evaluate(lam)[0], (lam, evaluate(lam)[1]))
+                            for lam in candidates)
+    lam, fit = best_fit
+    if fit is None:
+        raise ArithmeticError("mixed-model likelihood could not be evaluated")
+    beta, sigma2, lam, residual = fit
+    sse = sum(x * x for x in residual)
+    total = sum((y - sum(ys) / n) ** 2 for y in ys)
+    k_params = p + 2  # fixed effects, residual variance, random-intercept variance
+    return {"model": model, "n_runs": n, "n_seed_blocks": g_count,
+            "parameters": k_params, "AIC": 2 * k_params - 2 * best_ll,
+            "BIC": k_params * math.log(n) - 2 * best_ll,
+            "R2_marginal_descriptive": 1 - sse / total,
+            "seed_random_intercept_variance_ratio": lam}
     ys = [math.log(r["mean_latency_cycles"]) for r in run_rows]
     xs = [design_row(r["topology"], r["pattern"], model) for r in run_rows]
     p, n = len(xs[0]), len(xs)

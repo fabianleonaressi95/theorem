@@ -101,6 +101,7 @@ D_k=\bar L_{\mathrm{Q6},k}-\bar L_{\mathrm{comparator},k}.
 \]
 It reports the mean paired difference, a percentile paired-bootstrap 95% interval (20,000 resamples), and a two-sided paired sign-flip Monte Carlo p-value (20,000 draws). Holm correction is applied across the eight workload/comparator tests.
 
+AIC/BIC are recalculated on the 360 run-level log mean latencies using Gaussian maximum likelihood with a seed-block random intercept: each seed contributes a 12-run block (3 topologies × 4 workloads). This avoids treating the 23,040 correlated flow records as independent observations. The estimated random-intercept variance ratio is at the zero boundary in this run; paired contrasts are nevertheless computed within seed.
 AIC/BIC are also recalculated on the 360 run-level log mean latencies, comparing null, topology-only, workload-only and additive topology-plus-workload Gaussian models. This avoids treating the 23,040 correlated flow records as independent observations for model selection.
 
 ## 6. Reproducibility and interpretation
@@ -111,6 +112,72 @@ python experiments/networking/q6_64_fabric_inferential.py --self-test
 python experiments/networking/q6_64_fabric_inferential.py --seeds 30 --draws 20000
 \`\`\`
 
+The self-test checks the exact 64/192/240 counts, all 192 edge-to-face incidences, and all 4096 ordered source/destination Q6 routes. The workflow uploads the raw per-flow CSV, run summaries and JSON inference report. In the replicated traffic artifact, all 240 face IDs are actually exercised: 7,680 Q6 flow records contain 9,231 face-routing decisions spanning the complete face set.
+
+**Interpretive limit:** independent seeds quantify stochastic variability of this specified simulator. They do not measure hardware manufacturing variability, real network traffic variability, or the effect of omitted switch arbitration, finite buffers, packet sizes, link bandwidths, flow control and physical topology. Hardware claims require calibration and repeated measurements on a real implementation.
+
+
+## 7. First replicated run: observed simulator results
+
+GitHub Actions run **47683363118** completed successfully on 2026-12-06. The exact incidence/routing tests passed (5 tests) and the benchmark artifact was uploaded. This run uses the seed-block random-intercept likelihood for AIC/BIC. Design realised:
+- 30 seeds per cell;
+- 360 run-level observations;
+- 23,040 raw flow-level latency records;
+- 20,000 bootstrap and 20,000 sign-flip draws for each paired contrast.
+
+### Mean run latency across 30 seeds
+
+| Workload | Q6-face-aware | Torus-4x4x4 | FatTree-64 |
+|---|---:|---:|---:|
+| uniform | 3.384 | 3.893 | 7.363 |
+| hotspot | 9.430 | 13.855 | 36.479 |
+| all-to-all-permutation | 3.197 | 3.599 | 6.633 |
+| gather-broadcast-proxy | 5.333 | 7.767 | 21.385 |
+
+All values are cycles per flow, averaged first within each 64-flow run and then across 30 seed replicates.
+
+### Paired Q6-minus-comparator differences
+
+| Workload | Comparator | Mean difference | Paired bootstrap 95% interval | Holm-adjusted p |
+|---|---|---:|---:|---:|
+| uniform | Torus | -0.509 | [-0.656, -0.357] | 0.00040 |
+| uniform | FatTree | -3.979 | [-4.103, -3.843] | 0.00040 |
+| hotspot | Torus | -4.425 | [-5.079, -3.759] | 0.00040 |
+| hotspot | FatTree | -27.049 | [-27.342, -26.749] | 0.00040 |
+| all-to-all-permutation | Torus | -0.403 | [-0.500, -0.297] | 0.00040 |
+| all-to-all-permutation | FatTree | -3.436 | [-3.527, -3.342] | 0.00040 |
+| gather-broadcast-proxy | Torus | -2.434 | [-2.545, -2.329] | 0.00040 |
+| gather-broadcast-proxy | FatTree | -16.052 | [-16.302, -15.833] | 0.00040 |
+
+All eight intervals lie below zero. The sign-flip Monte Carlo estimate reached its finite-draw floor (raw \(p=1/20001\), approximately \(5.0\times10^{-5}\)); Holm adjustment across eight tests gives approximately \(4.0\times10^{-4}\). These are simulator-conditional paired results, not empirical hardware p-values.
+
+### AIC/BIC on 360 run-level summaries in 30 paired seed blocks
+
+Response: log run mean latency. Gaussian models:
+
+| Model | Parameters incl. variances | AIC | BIC | Descriptive marginal R² |
+|---|---:|---:|---:|---:|
+| Null | 3 | 809.191 | 820.849 | 0.000 |
+| Topology only | 5 | 642.645 | 662.076 | 0.377 |
+| Workload only | 6 | 497.692 | 521.008 | 0.586 |
+| **Additive topology + workload** | **8** | **-371.105** | **-340.017** | **0.963** |
+
+The additive model is preferred among these four candidates. The fitted seed random-intercept variance ratio is zero (boundary estimate) for all four candidates. The R² is descriptive and conditional on this simplified queueing model and the selected workloads.
+
+### Interpretation
+
+In this 64-router graph model, Q6-face-aware has lower mean simulated latency than both degree-matched Torus-4x4x4 and the declared FatTree-64 reference in all four tested traffic patterns. The improvement against the torus ranges from approximately 11.2% (all-to-all permutation) to 31.9% (hotspot); against FatTree-64 it ranges from approximately 51.8% to 75.1%.
+
+This is a result of the **specified model**, not a hardware performance claim. The simulator still assumes one packet per directed link per cycle, time-zero injection, store-and-forward serialization and omits finite buffers, arbitration, packet sizes, link-rate asymmetry and physical switch implementation. The next validation step is an implementation-level model with those effects and independent hardware or cycle-accurate simulator measurements.
+
+### Artifact
+
+The CI artifact contains:
+- \`q6_fabric_flow_latencies.csv\` — all 23,040 per-flow records;
+- \`q6_fabric_run_summaries.csv\` — all 360 seed-level run summaries;
+- \`q6_fabric_inferential_summary.json\` — exact mapping checks, AIC/BIC and paired inference.
+
+Artifact run: https://github.com/fabianleonaressi95/theorem/actions/runs/47683363118
 The self-test checks the exact 64/192/240 counts, all 192 edge-to-face incidences, and all 4096 ordered source/destination Q6 routes. The workflow uploads the raw per-flow CSV, run summaries and JSON inference report.
 
 **Interpretive limit:** independent seeds quantify stochastic variability of this specified simulator. They do not measure hardware manufacturing variability, real network traffic variability, or the effect of omitted switch arbitration, finite buffers, packet sizes, link bandwidths, flow control and physical topology. Hardware claims require calibration and repeated measurements on a real implementation.

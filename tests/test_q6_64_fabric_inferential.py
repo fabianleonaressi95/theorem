@@ -49,5 +49,27 @@ class Q6FabricIncidenceTests(unittest.TestCase):
                 self.assertTrue(all(r["pattern"] == pattern for r in rows))
 
 
+    def test_seed_block_mixed_model_aic_bic(self):
+        run_rows = []
+        for seed in (101, 202, 303):
+            for pattern in q6.PATTERNS:
+                for topology in q6.TOPOLOGIES:
+                    rows = q6.simulate(topology, pattern, seed)
+                    lat = [r["latency_cycles"] for r in rows]
+                    run_rows.append({
+                        "topology": topology, "pattern": pattern, "seed": seed,
+                        "mean_latency_cycles": sum(lat) / len(lat),
+                    })
+        for model, expected_parameters in (
+            ("null", 3), ("topology", 5), ("workload", 6), ("additive", 8)
+        ):
+            result = q6.fit_aic_bic(run_rows, model)
+            self.assertEqual(result["n_runs"], 36)
+            self.assertEqual(result["n_seed_blocks"], 3)
+            self.assertEqual(result["parameters"], expected_parameters)
+            self.assertTrue(result["AIC"] < float("inf"))
+            self.assertTrue(result["BIC"] < float("inf"))
+
+
 if __name__ == "__main__":
     unittest.main()
