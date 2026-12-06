@@ -3,6 +3,8 @@ from audits.q6_mobius_zeta_heat import (
     audit_q6_mobius_zeta_heat,
     mobius_sieve,
     q6_laplacians,
+    root_dilation_character_ratio,
+    scale_translation_mobius_multiplier,
 )
 
 
@@ -34,3 +36,18 @@ def test_zeta_heat_chain_map_and_tail_certificate():
     heat = result["mobius_heat_series"]
     assert heat["all_errors_below_bound_plus_1e-10"]
     assert max(heat["max_abs_error_by_degree"]) < 1e-5
+
+
+def test_scale_translation_is_the_zeta_eigenaction_not_root_dilation():
+    # The scale translation V_m f(x)=f(x/m) acts diagonally on x**lambda.
+    for exponent in (2, 4, 6, 8, 10, 12):
+        partial = scale_translation_mobius_multiplier(exponent, cutoff=10000)
+        import scipy.special
+        exact = 1.0 / scipy.special.zeta(1.0 + exponent, 1.0)
+        assert abs(partial - exact) < 1e-10
+
+    # Root dilation x -> x**(1/2) has an x-dependent ratio and is not
+    # diagonal on x**2; this guards against conflating the two actions.
+    ratio_at_4 = root_dilation_character_ratio(4.0, 2.0, 2)
+    ratio_at_9 = root_dilation_character_ratio(9.0, 2.0, 2)
+    assert ratio_at_4 != ratio_at_9
