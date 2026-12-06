@@ -394,20 +394,20 @@ No novel physical prediction is claimed in this draft. The discrete theorems abo
 
 ### Historical and foundational sources
 
-- H. Hertz, “Ueber einen Einfluss des ultravioletten Lichtes auf die elektrische Entladung,” *Annalen der Physik* (1887).
-- W. Hallwachs, “Ueber den Einfluss des Lichtes auf elektrostatisch geladene Körper,” *Annalen der Physik* (1888).
-- P. Lenard, “Ueber die lichtelektrische Wirkung,” *Annalen der Physik* (1902).
-- M. Planck, “Ueber eine Verbesserung der Wienschen Spectralgleichung,” *Verhandlungen der Deutschen Physikalischen Gesellschaft* (1900).
-- A. Einstein, “Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt,” *Annalen der Physik* 17 (1905), 132–148.
-- R. A. Millikan, “A Direct Photoelectric Determination of Planck's h,” *Physical Review* 7 (1916), 355–388.
-- J. W. Strutt (Lord Rayleigh), “Remarks upon the Law of Complete Radiation,” *Philosophical Magazine* 49 (1900), 539–540.
+- H. Hertz, “Ueber einen Einfluss des ultravioletten Lichtes auf die electrische Entladung,” *Annalen der Physik* 267 (1887), 983–1000. DOI: [10.1002/andp.18872670827](https://doi.org/10.1002/andp.18872670827).
+- W. Hallwachs, “Ueber den Einfluss des Lichtes auf electrostatisch geladene Körper,” *Annalen der Physik* 269 (1888), 301–312. DOI: [10.1002/andp.18882690206](https://doi.org/10.1002/andp.18882690206).
+- P. Lenard, “Ueber die lichtelektrische Wirkung,” *Annalen der Physik* 313 (1902), 149–198. DOI: [10.1002/andp.19023130510](https://doi.org/10.1002/andp.19023130510).
+- M. Planck, “Ueber eine Verbesserung der Wienschen Spectralgleichung,” *Verhandlungen der Deutschen Physikalischen Gesellschaft* 2 (1900), 202–204. This is the 1900 communication; the expanded 1901 treatment is “Ueber das Gesetz der Energieverteilung im Normalspectrum,” *Annalen der Physik* 4 (1901), 553–563, DOI: [10.1002/andp.19013090310](https://doi.org/10.1002/andp.19013090310).
+- A. Einstein, “Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt,” *Annalen der Physik* 322 (1905), 132–148. DOI: [10.1002/andp.19053220607](https://doi.org/10.1002/andp.19053220607).
+- R. A. Millikan, “A Direct Photoelectric Determination of Planck's h,” *Physical Review* 7 (1916), 355–388. DOI: [10.1103/PhysRev.7.355](https://doi.org/10.1103/PhysRev.7.355).
+- J. W. Strutt (Lord Rayleigh), “Remarks upon the Law of Complete Radiation,” *Philosophical Magazine* 49 (1900), 539–540. DOI: [10.1080/14786440009463878](https://doi.org/10.1080/14786440009463878).
 - J. H. Jeans, “On the Laws of Radiation,” *Proceedings of the Royal Society A* 76 (1905), 545–552.
 - I. Newton, *Opticks* (1704).
 - J. C. Maxwell, “Experiments on Colour, as Perceived by the Eye, with Remarks on Colour-Blindness,” *Transactions of the Royal Society of Edinburgh* (1855).
 
 ### Modern theory and standards
 
-- CIE 15:2018, *Colorimetry*, 4th edition, International Commission on Illumination.
+- CIE, *Colorimetry*, 4th edition, CIE 015:2018. DOI: [10.25039/TR.015.2018](https://doi.org/10.25039/TR.015.2018). Official record: https://www.cie.co.at/publications/colorimetry-4th-edition.
 - M. Born and E. Wolf, *Principles of Optics*, Cambridge University Press.
 - J. D. Jackson, *Classical Electrodynamics*, 3rd edition, Wiley.
 - L. D. Landau and E. M. Lifshitz, *Electrodynamics of Continuous Media*, 2nd edition, Pergamon.
@@ -418,7 +418,8 @@ No novel physical prediction is claimed in this draft. The discrete theorems abo
 
 ## 13. Editorial and verification checklist
 
-- [ ] Verify complete bibliographic metadata, page ranges and DOI/URLs for all historical references.
+- [x] Verify publisher/official bibliographic metadata and DOI for Hertz, Hallwachs, Lenard, Einstein, Millikan, Rayleigh and CIE 015:2018.
+- [ ] Verify the remaining book and historical references and add archival links where available.
 - [ ] Add primary-source scans or stable archival links for Hertz, Hallwachs, Lenard, Einstein and Millikan.
 - [ ] Add a diagram of the electroscope and a separate diagram of the vacuum photocell.
 - [ ] Numerically reproduce Planck and Rayleigh–Jeans spectra over a documented temperature range.
