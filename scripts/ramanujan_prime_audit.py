@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Numerical audit: exact pi(n), finite Mobius-li truncation, Gram R(n).
+"""Numerical audit: exact pi(n), Ramanujan finite Mobius-li truncation, Gram R(n).
 Requires mpmath. Approximations are never asserted to equal pi(n).
+The source's practical cutoff includes the first square-free-index term
+whose unweighted offset-li integral is below 1, then stops.
 """
 import argparse
 import math
@@ -42,13 +44,17 @@ def soldner_constant():
 
 
 def finite_mobius_li(n, mu_s):
+    """Include the first nonzero-Mobius term with offset-li integral < 1."""
     terms, k = [], 1
     while mp.power(n, mp.mpf(1) / k) >= mu_s:
         mu = mobius(k)
         if mu:
             endpoint = mp.power(n, mp.mpf(1) / k)
-            value = mp.mpf(mu) / k * mp.ei(mp.log(endpoint))
-            terms.append((k, mu, endpoint, value))
+            integral = mp.ei(mp.log(endpoint))
+            value = mp.mpf(mu) / k * integral
+            terms.append((k, mu, endpoint, integral, value))
+            if integral < 1:
+                break
         k += 1
     return terms
 
@@ -73,13 +79,13 @@ def gram_R(x, dps=60):
 def audit_one(n, mu_s, dps):
     exact = prime_pi_sieve(n)
     terms = finite_mobius_li(n, mu_s)
-    trunc = mp.fsum(t[3] for t in terms)
+    trunc = mp.fsum(t[4] for t in terms)
     R = gram_R(mp.mpf(n), dps)
     print(f"\nn={n}; exact pi(n)={exact}")
-    print(" k   mu(k)       n^(1/k)                  weighted term")
-    for k, mu, endpoint, value in terms:
-        print(f"{k:3d} {mu:7d} {mp.nstr(endpoint, 14):>18} "
-              f"{mp.nstr(value, 18):>24}")
+    print(" k   mu(k)       n^(1/k)        integral          weighted term")
+    for k, mu, endpoint, integral, value in terms:
+        print(f"{k:3d} {mu:7d} {mp.nstr(endpoint, 12):>14} "
+              f"{mp.nstr(integral, 12):>14} {mp.nstr(value, 18):>24}")
     print("finite Mobius-li truncation =", mp.nstr(trunc, 20))
     print("truncation minus pi(n)      =", mp.nstr(trunc-exact, 20))
     print("Gram R(n)                   =", mp.nstr(R, 20))
