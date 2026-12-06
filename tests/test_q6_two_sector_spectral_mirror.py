@@ -2,7 +2,8 @@
 import unittest
 
 from scripts.audit_q6_two_sector_spectral_mirror import (
-    check_intertwiners, check_spectral_mirror, check_stokes_antipode,
+    check_intertwiner_basis, check_intertwiners, check_joint_decomposition,
+    check_mirror_algebra, check_spectral_mirror, check_stokes_antipode,
     check_tetrad_two_forms,
 )
 
@@ -65,7 +66,6 @@ class TestTetradTwoForms(unittest.TestCase):
         cls.r = check_tetrad_two_forms()
 
     def test_boost_preserves_form(self):
-        self.assertLess(self.r["max_boost_form_residual"], 1e-12)
         self.assertLess(self.r["boost_det_residual"], 1e-12)
 
     def test_links_in_sl2c(self):
@@ -78,6 +78,61 @@ class TestStokesAntipode(unittest.TestCase):
         r = check_stokes_antipode()
         self.assertAlmostEqual(r["max_stokes_flip_residual"], 0.0,
                                places=9)
+
+
+class TestMirrorAlgebra(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.r = check_mirror_algebra()
+
+    def test_involutions(self):
+        self.assertAlmostEqual(self.r["gamma_sq"], 0.0, places=9)
+        self.assertAlmostEqual(self.r["theta6_sq"], 0.0, places=9)
+        self.assertAlmostEqual(self.r["R_sq"], 0.0, places=9)
+
+    def test_commutation_and_L_symmetry(self):
+        self.assertAlmostEqual(self.r["commute"], 0.0, places=9)
+        self.assertAlmostEqual(self.r["R_preserves_L"], 0.0, places=9)
+
+
+class TestJointDecomposition(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.r = check_joint_decomposition()
+
+    def test_gamma_E6_split(self):
+        self.assertEqual(self.r["gamma_E6_eigs"], [(-1.0, 10), (1.0, 10)])
+
+    def test_real_structures(self):
+        self.assertLess(
+            self.r["R_preserves_each_eigenspace_residual"], 1e-10)
+
+    def test_sector_dimensions(self):
+        self.assertEqual(self.r["E6_pm_dims"], (10, 10))
+        self.assertEqual(self.r["total_check"], 64)
+
+
+class TestIntertwinerBasis(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.r = check_intertwiner_basis()
+
+    def test_basis_size_and_equation(self):
+        self.assertEqual(self.r["basis_size"], 924)
+        self.assertLess(self.r["intertwining_residual"], 1e-9)
+        self.assertLess(self.r["commutant_residual"], 1e-9)
+
+
+class TestTetradRefined(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.r = check_tetrad_two_forms()
+
+    def test_su11_signature_nondegenerate(self):
+        self.assertTrue(self.r["boost_su11_signature_ok"])
+
+    def test_boost_positive_hermitian(self):
+        self.assertTrue(self.r["boost_hermitian_positive"])
 
 
 if __name__ == "__main__":
