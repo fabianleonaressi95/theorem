@@ -191,6 +191,38 @@ def build_model():
         for i in range(60) for j in soccer_adj[i]
     )
 
+    # The dual dodecahedron has one vertex for each icosahedral
+    # triangular face.  The same 3-fold rotation fixes the two axial
+    # faces and cycles the remaining 18 faces in six triples.
+    triangles = tuple(
+        tri for tri in combinations(range(12), 3)
+        if all(y in adj[x] for x, y in combinations(tri, 2))
+    )
+    triangle_index = {tri: i for i, tri in enumerate(triangles)}
+    dodeca_perm = [
+        triangle_index[tuple(sorted(p[v] for v in tri))]
+        for tri in triangles
+    ]
+    dodeca_cycles = _cycles_of_permutation(dodeca_perm)
+    assert sum(len(cycle) == 1 for cycle in dodeca_cycles) == 2
+    assert sum(len(cycle) == 3 for cycle in dodeca_cycles) == 6
+    R_dod = _permutation_matrix(dodeca_perm)
+
+    # Dual dodecahedral graph: triangular icosahedron faces are adjacent
+    # exactly when they share an icosahedron edge.
+    dodeca_adj = [set() for _ in triangles]
+    for i, j in combinations(range(20), 2):
+        if len(set(triangles[i]) & set(triangles[j])) == 2:
+            dodeca_adj[i].add(j)
+            dodeca_adj[j].add(i)
+    assert all(len(neighbors) == 3 for neighbors in dodeca_adj)
+    A_dod = np.zeros((20, 20), dtype=float)
+    for i, neighbors in enumerate(dodeca_adj):
+        for j in neighbors:
+            A_dod[i, j] = 1
+    L_dod = 3*np.eye(20) - A_dod
+    assert np.linalg.norm(R_dod @ L_dod - L_dod @ R_dod) < TOL
+
     R = _permutation_matrix(induced)
     C = np.array([[0, 0, 1], [1, 0, 0], [0, 1, 0]], dtype=complex)
     I60, I3 = np.eye(60), np.eye(3)
@@ -208,6 +240,11 @@ def build_model():
     P = {
         (r, s): np.kron(P_sp[r], P_int[s])
         for r in range(3) for s in range(3)
+    }
+    P_dod = {
+        r: (np.eye(20) + OMEGA**(-r)*R_dod +
+            OMEGA**(-2*r)*(R_dod @ R_dod)) / 3
+        for r in range(3)
     }
 
     # Soccer-ball graph Laplacian: every vertex has degree 3.
@@ -293,8 +330,9 @@ def build_model():
     assert col == 64
 
     return {
-        "R": R, "C": C, "S_sp": S_sp, "S_int": S_int,
-        "P": P, "L_soc": L_soc, "L_int": L_int,
+        "R": R, "R_dod": R_dod, "P_dod": P_dod,
+        "C": C, "S_sp": S_sp, "S_int": S_int,
+        "P": P, "L_dod": L_dod, "L_soc": L_soc, "L_int": L_int,
         "L_tot": L_tot, "U8": U8, "UL": UL, "UU": UU,
         "L_q6": L_q6, "Pi_q6": Pi_q6, "J": J,
         "sector_dims": sector_dims,
@@ -305,6 +343,7 @@ def build_model():
 def run_audit():
     m = build_model()
     R, C = m["R"], m["C"]
+    R_dod, P_dod = m["R_dod"], m["P_dod"]
     S_sp, S_int = m["S_sp"], m["S_int"]
     P, L_tot = m["P"], m["L_tot"]
     UL, UU, L_q6 = m["UL"], m["UU"], m["L_q6"]
@@ -314,6 +353,13 @@ def run_audit():
     assert np.linalg.norm(R @ R @ R - np.eye(60)) < TOL
     assert np.linalg.norm(C @ C @ C - np.eye(3)) < TOL
     assert np.linalg.norm(S_sp @ S_int - S_int @ S_sp) < TOL
+
+    # Dodecahedral C3 character multiplicities: 8, 6, 6.
+    expected_dodeca = (8, 6, 6)
+    for r in range(3):
+        assert np.linalg.norm(P_dod[r] @ P_dod[r] - P_dod[r]) < TOL
+        assert abs(np.trace(P_dod[r]).real - expected_dodeca[r]) < TOL
+    assert np.linalg.norm(sum(P_dod.values()) - np.eye(20)) < TOL
 
     for (r, s), Q in P.items():
         assert np.linalg.norm(Q @ Q - Q) < TOL
@@ -347,6 +393,9 @@ def run_audit():
     # Do not claim Laplacian intertwining: only group representations
     # and the nine character sectors are identified by J.
     return {
+        "dodeca_vertices": 20,
+        "dodeca_edges": 30,
+        "dodeca_C3_sector_dimensions": [8, 6, 6],
         "soccer_vertices": 60,
         "soccer_edges": 90,
         "soccer_faces": 32,
