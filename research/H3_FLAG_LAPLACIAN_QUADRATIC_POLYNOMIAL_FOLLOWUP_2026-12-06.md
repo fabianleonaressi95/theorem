@@ -206,3 +206,37 @@ q(\lambda)=\frac12+\frac{\lambda}{120}+\frac{\lambda^2}{240}
 to the roots of the displayed algebraic factors. The exact characteristic polynomial of \(L_{\rm flag}\) is now established for the abstract H3 flag graph; the independent geometric/dynamical selection of \(q\) is still OPEN.
 
 **Validation boundary.** The finite group presentation, group order, adjacency matrix, integer Laplacian, and characteristic polynomial are exact. The six-decimal eigenvalue table is numerical display data derived from the exact factors. This proves the spectrum of the abstract Coxeter flag graph; the separate coordinate-level matching to a particular embedded regular dodecahedron remains an identification step, not a spectral uncertainty.
+
+
+## 8. Exact sign obstruction: not a Markov or positive averaging kernel
+
+The (C_2) coordinate in (A_5\times C_2) changes under each of the three generators. It therefore gives an exact bipartition of the Cayley graph. In particular, the graph has no triangles, so
+[
+(A_{\rm flag}^2)_{ij}=0
+\quad\text{whenever }i\sim j.
+]
+Using
+[
+Q_{\rm flag}=\frac9{16}I-\frac1{30}A_{\rm flag}
++\frac1{240}A_{\rm flag}^2,
+]
+we obtain the following exact entries:
+
+- On the diagonal, ((A^2)_{ii}=3), hence
+  [
+  (Q_{\rm flag})_{ii}=\frac9{16}+\frac3{240}=\frac{23}{40}.
+  ]
+- For every flag-graph edge (i\sim j), triangle-freeness gives
+  [
+  (Q_{\rm flag})_{ij}=-\frac1{30}.
+  ]
+- Since (L_{\rm flag}\mathbf1=0), every row sum is
+  [
+  Q_{\rm flag}\mathbf1=q(0)\mathbf1=\frac12\mathbf1.
+  ]
+
+Consequently (Q_{\rm flag}) is **not entrywise nonnegative**. It is not a Markov transition matrix, nor a positive averaging kernel. Multiplying it by two fixes the row sum to one but leaves the edge entries equal to (-1/15), so normalization does not repair positivity. This rules out the direct interpretation of this particular (Q_{\rm flag}) as a one-step probability transition or positive averaging operator.
+
+This is a structural obstruction, not a numerical observation. It does **not** rule out interpretations as a positive-definite quadratic form, a signed/nonlocal response operator, or a component of a larger coupled system. Those require their own definitions and tests.
+
+The exact rational implementation is in `exact_quadratic_operator()` and `exact_quadratic_kernel_audit()`; regression coverage checks the diagonal, every edge entry, and all row sums. The coefficient-selection principle remains OPEN.
