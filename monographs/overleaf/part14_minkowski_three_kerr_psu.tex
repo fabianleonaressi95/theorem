@@ -191,6 +191,187 @@ di Stokes nel caso lossless seguono dai calcoli esposti.
 né validati. \APER{} Restano da derivare dinamica covariante PSU,
 accoppiamento ai campi, limite continuo e predizioni quantitative.
 
+
+\section{Newton, Einstein e la relazione massa--scala}
+\label{sec:newton-einstein-mass-scale}
+
+Occorre distinguere la massa fisica SI dalla lunghezza di massa
+usata nelle unità geometriche. Definiamo
+\[
+  \mu:=\frac{GM}{c^2},\qquad r_s=2\mu=\frac{2GM}{c^2}.
+\]
+In unità $G=c=1$, $\mu$ è spesso indicata semplicemente con $M$
+(o $m$); in SI, invece, $M$ ha dimensione di massa e $\mu$ ha
+dimensione di lunghezza.
+
+La relazione proposta va quindi scritta senza ambiguità come
+\[
+  \boxed{\mu(R)=4\sqrt{2}\,\pi R}
+  \qquad\Longleftrightarrow\qquad
+  \boxed{M(R)=\frac{c^2}{G}\,4\sqrt{2}\,\pi R}.
+\]
+Ne segue
+\[
+  r_s(R)=8\sqrt{2}\,\pi R.
+\]
+Questa è una legge di scala postulata finché non si specificano
+la sorgente, il significato fisico di $R$ e le equazioni che ne
+determinano la normalizzazione.
+
+\subsection{Che cosa fornisce davvero il fattore $4\pi$}
+L'equazione di Poisson newtoniana è
+\[
+  \nabla^2\Phi=4\pi G\rho.
+\]
+Integrando su un volume $V$ e applicando il teorema della divergenza:
+\[
+  \oint_{\partial V}\nabla\Phi\cdot d\mathbf A
+  =4\pi G\int_V\rho\,dV
+  =4\pi GM_{\rm enc}.
+\]
+Il fattore $4\pi$ è dunque quello della normalizzazione del flusso
+sferico in tre dimensioni. Ma questa legge determina il flusso
+del campo gravitazionale, non una legge universale $M\propto R$.
+
+Per esempio, una densità uniforme dà
+\[
+  M(R)=\frac{4\pi}{3}\rho_0R^3,
+\]
+mentre un profilo $\rho(r)=A/r^2$ dà formalmente
+\[
+  M(R)=4\pi A R.
+\]
+Per ottenere proprio la normalizzazione proposta occorrerebbe
+porre $A=\sqrt{2}\,c^2/G$. Il fattore $\sqrt{2}$ sarebbe quindi
+contenuto nella normalizzazione del profilo scelto: non discende
+dalla sola legge di Gauss né dalla sola ortogonalità euclidea.
+Il profilo $r^{-2}$ è inoltre singolare al centro e questa
+costruzione newtoniana non costituisce, da sola, una soluzione
+relativistica statica fisicamente ammissibile.
+
+\subsection{Controllo di compattezza}
+Se $R$ è interpretato come raggio fisico della sorgente, la
+relazione implica
+\[
+  \frac{2GM}{Rc^2}=\frac{r_s}{R}=8\sqrt{2}\,\pi
+  \simeq 35.54.
+\]
+Quindi $R<r_s$: la superficie sarebbe interna al raggio di
+Schwarzschild associato alla massa. Non si tratta del regime
+newtoniano di campo debole, e non descrive una normale sfera
+statica esterna al proprio orizzonte. Se invece $R$ è una scala
+geometrica astratta e non il raggio materiale della sorgente,
+il controllo di compattezza non si applica direttamente, ma
+occorre specificare come $R$ entra nella metrica e nelle
+condizioni al contorno.
+
+In particolare, il limite $R\to0$ implica $M\to0$ soltanto
+all'interno della legge postulata. Il recupero di Minkowski
+richiede anche che si annullino le altre sorgenti, i campi
+esterni e le eventuali strutture di fondo. Non basta porre
+formalmente $R=0$ in una formula isolata.
+
+\subsection{La rotazione di $90^\circ$ e l'unità immaginaria}
+Nel piano reale poniamo
+\[
+  J_2=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+  \qquad J_2^2=-I_2.
+\]
+Allora
+\[
+  R(\psi)=e^{\psi J_2}
+  =\cos\psi\,I_2+\sin\psi\,J_2,\qquad
+  R(\pi/2)=J_2.
+\]
+Sotto l'identificazione $(x,y)\leftrightarrow z=x+iy$,
+$J_2$ agisce come moltiplicazione per $i$. Questa è
+un'identità algebrica esatta. La matrice
+\[
+  M=\sqrt{2}\,R(\pi/4)
+\]
+è invece una rotazione di $45^\circ$ seguita da una dilatazione
+di fattore $\sqrt{2}$; non è una rotazione pura e non è una
+trasformazione di Lorentz.
+
+\subsection{Jones: fase globale, fase relativa e rotazione degli assi}
+Sia $\mathbf E_J=(E_x,E_y)^{\mathsf T}\in\mathbb C^2$ il vettore
+di Jones. Una fase globale
+\[
+  \mathbf E_J\longmapsto e^{i\gamma}\mathbf E_J
+\]
+non cambia lo stato di polarizzazione. In particolare,
+$\mathbf E_J\mapsto i\mathbf E_J$ aggiunge una fase globale
+$\pi/2$, ma non converte da sola una polarizzazione lineare
+in circolare.
+
+È invece una fase relativa di $\pi/2$ fra componenti ortogonali
+di uguale ampiezza a produrre polarizzazione circolare:
+\[
+  \mathbf E_J=\frac{1}{\sqrt2}
+  \begin{pmatrix}1\\ i\end{pmatrix}.
+\]
+Con ampiezze diverse si ottiene in generale polarizzazione
+ellittica. Una lamina a quarto d'onda realizza una differenza
+di fase relativa $\pi/2$ nel proprio regime operativo.
+
+Una rotazione attiva degli assi trasversi di angolo $\psi$
+agisce invece tramite una matrice reale $R(\psi)$ sul piano
+trasverso (il segno cambia secondo la convenzione attiva o
+passiva). Non va confusa né con la fase globale né con la
+fase relativa.
+
+\subsection{Stokes: il doppio angolo}
+Adottiamo la convenzione
+\[
+  S_0=|E_x|^2+|E_y|^2,\quad
+  S_1=|E_x|^2-|E_y|^2,\quad
+  S_2=2\operatorname{Re}(E_x^*E_y),\quad
+  S_3=2\operatorname{Im}(E_x^*E_y).
+\]
+Per uno stato completamente polarizzato definiamo
+$\hat{\mathbf s}=(S_1,S_2,S_3)/S_0$. Una fase globale
+$e^{i\gamma}$ lascia invariati tutti i parametri di Stokes.
+Per lo stato $(1,i)^{\mathsf T}/\sqrt2$ si ha
+$\hat{\mathbf s}=(0,0,1)$ nella convenzione qui fissata.
+
+La rotazione fisica dell'orientazione lineare di un angolo
+$\psi$ induce una rotazione di angolo $2\psi$ attorno all'asse
+$S_3$ sulla sfera di Poincaré. Pertanto $\psi=\pi/2$ manda
+\[
+  (S_1,S_2,S_3)\longmapsto(-S_1,-S_2,S_3).
+\]
+Il fattore due è dovuto al fatto che l'orientazione di una
+polarizzazione lineare è definita modulo $\pi$, non modulo
+$2\pi$. Una fase relativa, al contrario, muove lo stato sulla
+sfera di Poincaré e può portarlo dal piano equatoriale ai poli.
+
+\subsection{Che cosa è dimostrato e che cosa resta da derivare}
+Le identità $J_2^2=-I_2$, $R(\pi/2)=J_2$, l'invarianza degli
+Stokes sotto fase globale e la legge del doppio angolo sono
+risultati matematici standard. Il fattore $4\pi$ nella legge
+di Gauss è standard. La relazione
+$\mu=4\sqrt2\pi R$, invece, è al momento un'ipotesi di
+normalizzazione massa--scala: il fattore $\sqrt2$ non è
+dedotto dalle equazioni di Newton o Einstein e il prodotto
+dei due fattori geometrici non costituisce ancora una
+derivazione dinamica.
+
+Per trasformarla in una legge fisica occorre fornire:
+\begin{enumerate}
+  \item una definizione operativa e indipendente di $R$;
+  \item una sorgente o un profilo geometrico/dinamico che fissi
+        la normalizzazione, senza inserirla per definizione;
+  \item una soluzione compatibile con le equazioni di campo e,
+        se $R$ è un raggio fisico, con le condizioni di
+        regolarità e di assenza di una superficie statica
+        dentro l'orizzonte;
+  \item una previsione osservabile che distingua la relazione
+        da una semplice scelta di unità o parametrizzazione.
+\end{enumerate}
+Fino a quel momento la relazione va etichettata come
+\textbf{ipotesi di scala} e non come teorema newtoniano o
+einsteiniano.
+
 \section{Bibliografia essenziale}
 \begin{thebibliography}{99}
 \bibitem{Minkowski1908} H. Minkowski, \textquotedblleft Raum und Zeit\textquotedblright,
