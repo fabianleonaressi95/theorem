@@ -12,7 +12,7 @@ Primary sources:
 
 This module formalizes only the scalar algebra explicitly stated in the papers.
 It does NOT formalize the differential-geometric field equations, prove
-physical validity, or establish the claims about dark matter, singularities,
+physical validity, or establish claims about dark matter, singularities,
 particles, or gauge interactions.
 
 The two papers give different coefficient pairs:
@@ -20,6 +20,12 @@ The two papers give different coefficient pairs:
   (1/2, 1) in the 2026 JMP abstract/equation (1).
 They are kept as distinct model versions rather than silently identified.
 -/
+
+/-- Domain condition for interpreting both square roots as real curvature
+magnitudes. The Lorentzian-signature justification remains a geometric
+obligation, not something inferred from the notation. -/
+def takacsSqrtAdmissible (K WeylSq : ℝ) : Prop :=
+  0 ≤ K ∧ 0 ≤ WeylSq
 
 /-- The invariant-based scalar coupling in the IJAA model. -/
 def takacsLambda (gamma delta K WeylSq : ℝ) : ℝ :=
@@ -38,7 +44,7 @@ theorem takacsLambda_eq_sum_of_invariants_eq
     takacsLambda gamma delta K WeylSq =
       (gamma + delta) * Real.sqrt WeylSq := by
   simp [takacsLambda, h]
-  
+
 /-- Under the same invariant identity, the later fixed-coefficient expression
 reduces to (3/2) times the common square root. -/
 theorem takacsSubatomicLambda_eq_three_halves
