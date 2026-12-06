@@ -552,7 +552,172 @@ two real forms $SU(2)/SU(1,1)$ as *group actions* is OPEN.
 
 ---
 
-## 14. Epistemic ledger
+## 14. Spectral decomposition of the mirror — PROVED
+
+Write $L=6I+H$ with $H=-A$, $A=\sum_i\sigma_x^{(i)}$.  Since $L$ is
+the hypercube Laplacian, $A$ has eigenvalues $6-2k$ on the
+weight-$k$ subspace, so
+\[
+\operatorname{Spec}(L)=\{0,2,4,6,8,10,12\},\qquad
+m_\lambda=\binom{6}{(\lambda)/2}\cdot[\lambda\ \mathrm{even}],
+\]
+i.e. multiplicities $1,6,15,20,15,6,1$ — symmetric about $6$.
+Both mirror involutions act as $H\mapsto-H$:
+
+**Theorem 7 (two independent mirrors).**  On $(\mathbb C^2)^{\otimes6}$:
+
+(i) $\Gamma=\sigma_z^{\otimes6}$ is unitary, $\Gamma^2=I$, spectrum
+$\{\pm1\}$, and $\Gamma L\Gamma^{-1}=12I-L$.
+
+(ii) $\Theta_6=(i\sigma_2K)^{\otimes6}=M_6K$ is antiunitary,
+$\Theta_6^2=+I$, and $\Theta_6L\Theta_6^{-1}=12I-L$.
+
+(iii) $[\Gamma,\Theta_6]=0$ and $[\Gamma,M_6]=0$: the two mirrors
+commute.
+
+*Proof.*  $\sigma_z\sigma_x\sigma_z=-\sigma_x$ gives
+$\Gamma A\Gamma^{-1}=-A$, hence $\Gamma L\Gamma^{-1}=6I+A=12I-L$;
+$\Gamma^2=I$ is immediate.  For $\Theta_6$: each factor squares to
+$-I$, so $\Theta_6^2=(-1)^6I=+I$; since $L$ is real,
+$\Theta_6L\Theta_6^{-1}=M_6LM_6^{-1}$, and
+$\varepsilon\sigma_x\varepsilon^{-1}=-\sigma_x$ on every tensor
+factor gives $M_6AM_6^{-1}=-A$.  Commutation: $\Gamma$ and $M_6$ are
+both real orthogonal matrices built from $\sigma_z,\varepsilon$ which
+commute factorwise up to sign — direct computation gives
+$M_6\Gamma=\Gamma M_6$ (certified, residual $0$). $\square$
+
+**Theorem 8 (eigenspace pairing).**  $\Theta_6$ maps each eigenspace
+$E_\lambda$ isometrically onto $E_{12-\lambda}$; in particular the
+multiplicities satisfy $m_\lambda=m_{12-\lambda}$, which is exactly
+the binomial symmetry $\binom6k=\binom6{6-k}$.  The middle
+eigenspace $E_6$ ($\lambda=6$, $\dim=20$) is invariant, and the
+restriction of $\Theta_6$ to $E_6$ is an antiunitary involution —
+a **real structure** on $\mathbb C^{20}$, so the algebra of operators
+on $E_6$ commuting with it is a real form of
+$\mathfrak{gl}_{20}(\mathbb C)$ of real dimension $400$.
+
+*Certificates:* `check_spectral_mirror()` — pairing residuals
+$\le1.5\times10^{-14}$ on all seven eigenspaces; middle involution
+residual $5.6\times10^{-15}$.
+
+**Corollary.**  The spectral mirror $\lambda\mapsto12-\lambda$ has
+*two* geometric origins on Q6: the unitary $\mathbb Z_2$-grading
+$\Gamma$ (Hamming parity) and the antiunitary real structure
+$\Theta_6$ — they coincide on the spectrum but are independent
+operators.  This is the precise sense in which Q6 carries a
+"two-sector" structure: not two subspaces, but a pairing of
+eigenspaces mediated by commuting mirrors of different type.
+
+---
+
+## 15. Intertwiner classification — PROVED (dimensions), OPEN (basis)
+
+**Proposition 7.**  Let $\mathcal C(L)=\{X:XL=LX\}$ and
+$\mathcal M=\{X:XL=(12I-L)X\}$.
+
+(i) $\dim_{\mathbb C}\mathcal C(L)=\sum_k m_k^2=924$ — block-diagonal
+operators in the eigenbasis.
+
+(ii) $\dim_{\mathbb C}\mathcal M=\sum_k m_km_{12-k}=924$ — the same
+number because the multiplicity sequence is mirror-symmetric;
+$\Theta_6$ and $\Gamma$ are two distinguished elements of different
+linearity type (antiunitary vs unitary).
+
+(iii) The subalgebra $\mathcal C(L)\cap\mathrm{Comm}(\Theta_6)$ has
+real dimension $924$: on each mirror pair $(E_k,E_{12-k})$ the
+$\Theta_6$-equivariance identifies the two blocks by conjugate
+linearity, and on $E_6$ it cuts $M_{20}(\mathbb C)$ to its real form
+(dimension $400$ real).
+
+*Certificate:* `check_intertwiners()` — dims $924/924/400$.
+
+**Remark.**  Any operator genuinely *linking* the two sectors must
+lie in $\mathcal M$, i.e. anticommute with $H$; no $L$-preserving
+operator can connect $E_k$ to $E_{12-k}$ since the eigenvalues are
+distinct.  The canonical intertwiners are $\Gamma$ (unitary,
+$\mathbb Z_2$-grading) and $\Theta_6$ (antiunitary, real structure);
+a full classification of $\mathcal M$ beyond these two is **OPEN**
+(the space is 924-dimensional).
+
+---
+
+## 16. Tetrad realization of the SU(1,1) sector — PROVED (on Q6 links)
+
+The Lorentzian Q6 link construction
+(`scripts/audit_q6_lorentzian_sl2c_cartan.py`) assigns to each
+oriented edge $(g,h)$ a matrix
+\[
+A_{gh}=B_{gh}\,U_{gh}\in SL(2,\mathbb C),\qquad \det A_{gh}=1,
+\]
+where $U_{gh}=\mathrm{spinor\_matrix}(q)$ for a unit quaternion
+$q\in SU(2)$ (verified: $U^\dagger U=I$, $\det U=1$) and
+$B_{gh}=\cosh(\eta/2)I+\sinh(\eta/2)\,\mathbf n\cdot\boldsymbol\sigma$
+is a boost of rapidity $\eta$ along the spatial projection of the
+edge.
+
+**Proposition 8.**  Each $B_{gh}$ preserves a nondegenerate Hermitian
+form on $\mathbb C^2$ (certificate: smallest singular value of
+$B^\dagger XB-X$ over Hermitian $X$ is $<6\times10^{-16}$ for boosts
+along $x,y,z$ and the body diagonal), hence lies in a conjugate of
+$SU(1,1)\subset SL(2,\mathbb C)$; $\det B=1$.
+
+**Theorem 9 (two real forms on Q6 edges).**  Every Q6 Lorentzian spin
+link factors as $A=B\cdot U$ with $B$ in an $SU(1,1)$-type subgroup
+and $U\in SU(2)$ — the Cartan (KAN) decomposition of $SL(2,\mathbb C)$
+is realized *edge-wise* on the Q6 complex.  This is the first
+concrete realization, on repository data, of the two real forms
+identified abstractly in Theorem 5: the $SU(2)$ factor is the
+spatial rotation (Jones/Stokes sector) and the $SU(1,1)$ factor is
+the boost (tetrad/Lorentz sector).
+
+**Status.**  The factorization is PROVED for the constructed links
+(all sampled edges have $\det A=1$ to $10^{-16}$).  Whether the
+resulting $SO(3,1)$ lattice connection reproduces a continuum
+Lorentzian tetrad remains OPEN (declared in
+`scripts/audit_q6_lorentzian_sl2c_cartan.py`: "an explicit finite
+lattice ansatz, not a smooth Lorentzian manifold").
+
+---
+
+## 17. Jones–Stokes–Q6 commutative diagram — classification
+
+The three antiunitary/involution structures live at different
+categorical levels and must not be conflated:
+
+```
+   Jones sector (C^2)                Stokes sphere (S^2)
+   ----------------                -------------------
+   |psi>  --Theta=i sigma2 K-->  Theta|psi>
+                                     |
+                                     v  s(.) = Stokes vector
+                                s(Theta psi) = -s(psi)   [PROVED]
+
+   Q6 sector ((C^2)^⊗6)
+   ---------------------
+   psi  --Theta6-->  Theta6 psi      Theta6^2 = +I  [PROVED]
+   L psi = lam psi  =>  L(Theta6 psi) = (12-lam) Theta6 psi
+   psi  --Gamma-->  Gamma psi        Gamma^2 = +I, unitary [PROVED]
+   [Gamma, Theta6] = 0                                [PROVED]
+```
+
+- **Spin-flip** $\Theta$: antiunitary on $\mathbb C^2$, $\Theta^2=-I$
+  (quaternionic, fermionic sign).
+- **Stokes antipode**: the *projective* shadow of $\Theta$ on
+  $\mathbb{CP}^1\cong S^2$; proved $s(\Theta\psi)=-s(\psi)$.
+- **Spectral mirror**: $\Theta_6$ (and independently $\Gamma$) on the
+  64-dimensional Q6 space; squares to $+I$ (real type) and reflects
+  the Laplacian spectrum about $6$.
+
+There is **no** commutative square identifying the first level with
+the third: $\Theta$ acts on one qubit while $\Theta_6$ acts on all
+six and does not preserve $L$ (residual $16$ for a single-qubit
+flip).  The honest statement is a *tower* of real-form structures:
+quaternionic at the qubit level, real at the collective level, with
+the Stokes antipode factoring through the projectivization.
+
+---
+
+## 18. Epistemic ledger
 
 | Claim | Status |
 |---|---|
@@ -575,12 +740,21 @@ two real forms $SU(2)/SU(1,1)$ as *group actions* is OPEN.
 | Stokes antipode $s(\Theta\psi)=-s(\psi)$ | PROVED + certified |
 | Jones↔$SU(2)$, spin-parity rule | PROVED |
 | $SU(1,1)$↔two-sheet operator link | OPEN (not a polarization statement) |
+| Spectrum $\{0,2,\dots,12\}$, mults $1,6,15,20,15,6,1$ | PROVED + certified |
+| Two mirrors: $\Gamma$ unitary, $\Theta_6$ antiunitary, $[\Gamma,\Theta_6]=0$ | PROVED (Thm 7) + certified |
+| Eigenspace pairing $E_\lambda\to E_{12-\lambda}$; $E_6$ real structure | PROVED (Thm 8) + certified |
+| $\dim\mathcal C(L)=\dim\mathcal M=924$; middle commutant $\mathbb R$-dim 400 | PROVED + certified |
+| Full basis of $\mathcal M$ beyond $\Gamma,\Theta_6$ | OPEN |
+| Q6 links $A=B\cdot U$, $B\in SU(1,1)$-type, $U\in SU(2)$, $\det A=1$ | PROVED on constructed links + certified |
+| Continuum Lorentzian tetrad from Q6 connection | OPEN (finite lattice ansatz) |
 
-## 15. Reproducibility
+## 19. Reproducibility
 
 ```bash
 python3 scripts/audit_jones_stokes_q6_intertwiner.py
-python3 -m unittest tests.test_jones_stokes_q6_intertwiner
+python3 scripts/audit_q6_two_sector_spectral_mirror.py
+python3 -m unittest tests.test_jones_stokes_q6_intertwiner \
+                tests.test_q6_two_sector_spectral_mirror
 ```
 
 The exact commutant certificate (sympy, rational nullspace over the
