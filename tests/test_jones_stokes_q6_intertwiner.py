@@ -6,8 +6,8 @@ import numpy as np
 from scripts.audit_jones_stokes_q6_intertwiner import (
     EPS, I3, I6, SX, TAU, check_actions, check_candidate_map,
     check_d6, check_explicit_d6_antiunitary, check_modified_involution,
-    check_no_intertwiner, check_projective, check_su2, d6_generators,
-    sigma0, su2, theta,
+    check_no_intertwiner, check_projective, check_real_forms,
+    check_su2, d6_generators, sigma0, su2, theta,
 )
 
 
@@ -104,6 +104,15 @@ class TestModifiedInvolution(unittest.TestCase):
         self.assertGreater(r["sigma0_comm_tau"], 1.0)
         # but it DOES commute with the reflection s
         self.assertAlmostEqual(r["sigma0_comm_s"], 0.0, places=9)
+
+
+class TestRealForms(unittest.TestCase):
+    def test_real_form_residuals(self):
+        r = check_real_forms()
+        self.assertAlmostEqual(r["su2_theta_residual"], 0.0, places=9)
+        self.assertAlmostEqual(r["sl2r_K_residual"], 0.0, places=9)
+        self.assertAlmostEqual(r["su11_isigmaxK_residual"], 0.0, places=9)
+        self.assertTrue(r["M_su11_equals_isigmax"])
 
 
 if __name__ == "__main__":

@@ -316,18 +316,57 @@ exactly what Theorem 3 quantifies.
 
 ---
 
-## 10. SL(2,$\mathbb C$) extension — OPEN/CONDITIONAL
+## 10. Real forms of $SL(2,\mathbb C)$ — RESOLVED
 
-$\Theta=i\sigma_2K$ is anti-holomorphic: it does not extend to a
-$\mathbb C$-linear representation of $SL(2,\mathbb C)$.  Finite-dimensional
-representations of $SL(2,\mathbb C)$ are polynomial
-$\mathrm{Sym}^k(\mathbb C^2)$; the antiunitary $\Theta$ defines a
-real structure compatible with the maximal compact $SU(2)$ only.
-Promoting the intertwiner to $SL(2,\mathbb C)$ would require either a
-real form of $SL(2,\mathbb C)$ (e.g. $SU(1,1)$, changing the sign of
-the invariant form) or an infinite-dimensional unitary
-representation — neither is determined by the data here.  Status:
-**OPEN**; no arbitrary degrees of freedom were introduced.
+The question left open in §10 is now settled.  Antiunitary operators
+on $\mathbb C^2$ are in bijection with anti-holomorphic involutions
+$\theta_U(g)=U\bar gU^{-1}$ of $SL(2,\mathbb C)$, whose fixed-point
+sets are the real forms.  The square of the antiunitary,
+$T^2=U\bar U$, is the complete invariant distinguishing the two
+real-form types:
+
+**Theorem 4 (real-form dichotomy).**
+
+(i) If $T=MK$ is antiunitary with $T^2=-I$ and $T$ commutes with a
+real form $G_{\mathbb R}\subset SL(2,\mathbb C)$, then
+$G_{\mathbb R}=SU(2)$ up to conjugacy — the unique compact
+quaternionic real form.  Indeed $T^2=-I$ forces $M\bar M=-I$, i.e.
+$M$ is a quaternionic (symplectic) unitary matrix, and the centralizer
+of such a complex structure inside $U(2)$ is $Sp(1)\cong SU(2)$.
+
+(ii) If $T^2=+I$ ($M\bar M=+I$, real type), the compatible real forms
+are the split ones, conjugate to $SL(2,\mathbb R)\cong SU(1,1)$.
+Explicitly: plain $K$ commutes with $SL(2,\mathbb R)$ (real matrices);
+in the standard $SU(1,1)$ basis the commuting antiunitary is
+$i\sigma_xK$, since the Cayley matrix
+$C=\frac1{\sqrt2}\begin{pmatrix}1&i\\ i&1\end{pmatrix}$ satisfies
+$CKC^{-1}=i\sigma_xK$ and $C\,SU(1,1)\,C^{-1}\subset SL(2,\mathbb R)$.
+
+*Certificates:* `check_real_forms()` — residuals exactly $0$ for
+$\varepsilon K$ on $SU(2)$, for $K$ on $SL(2,\mathbb R)$, and for
+$i\sigma_xK$ on $SU(1,1)$; $M_{SU(1,1)}=i\sigma_x$ verified
+numerically; $M\bar M=+I$.
+
+**Physical reading.**  Since $SL(2,\mathbb C)$ is the double cover of
+the proper orthochronous Lorentz group $SO^+(3,1)$, the two real
+forms are precisely the rotation ($SU(2)\to SO(3)$) and boost
+($SU(1,1)\to SO(1,1)$) sectors.  The dichotomy of §3 is thereby
+explained: the Jones/Stokes spin-flip $\Theta$ with $\Theta^2=-I$
+lives on the **compact** real form $SU(2)$, while the two-sheet
+exchange $\tau$ with $\tau^2=+I$ is of **real type** and can only be
+compatible with the **split** real form $SU(1,1)$.  No intertwiner
+exists because the two actions belong to different real forms of the
+same complex group — they become comparable only inside
+$SL(2,\mathbb C)$ itself, where neither antiunitary descends to a
+holomorphic representation.
+
+This also identifies the minimal honest extension: to accommodate
+both the fermionic spin-flip and Lorentzian boosts one must work in
+the complexified group $SL(2,\mathbb C)$ with *two* antiunitary
+structures — $\Theta=i\sigma_2K$ on the $SU(2)$ sheet and
+$i\sigma_xK$ on the $SU(1,1)$ sheet — matching the PSU two-sheet
+architecture of the programme.  Whether the Q6/two-sheet data select
+this pair of real forms uniquely remains **OPEN**.
 
 ---
 
@@ -347,7 +386,7 @@ representation — neither is determined by the data here.  Status:
 | $\Sigma_0$ commutes with $s$, not with $r,\tau$ | certified |
 | No $D_6$-equivariant antiunitary with $\Sigma^2=-I$ | PROVED (Thm 3) + EXACT certificate (dim 4, commutative) |
 | Orbit-level correspondence Jones↔Stokes | analogical, not an intertwiner |
-| $SL(2,\mathbb C)$ extension | OPEN |
+| $SL(2,\mathbb C)$ extension | RESOLVED: real-form dichotomy (Thm 4); unique pair $\{SU(2),SU(1,1)\}$ identified, selection by Q6 data OPEN |
 
 ## 12. Reproducibility
 
@@ -357,4 +396,5 @@ python3 -m unittest tests.test_jones_stokes_q6_intertwiner
 ```
 
 The exact commutant certificate (sympy, rational nullspace over the
-integer matrices of Pellis C) is reproduced in the test file.
+integer matrices of Pellis C) and the real-form residuals are
+reproduced in the test file.

@@ -331,6 +331,64 @@ def check_modified_involution() -> dict[str, object]:
 
 
 # ---------------------------------------------------------------------
+# 9. Real forms of SL(2,C) compatible with antiunitaries on C^2
+# ---------------------------------------------------------------------
+def su2_elem(rng) -> np.ndarray:
+    z = rng.normal(size=2) + 1j * rng.normal(size=2)
+    z /= np.linalg.norm(z)
+    a, b = z
+    return np.array([[a, b], [-np.conjugate(b), np.conjugate(a)]],
+                    dtype=complex)
+
+
+def sl2r_elem(rng) -> np.ndarray:
+    a, b, c = rng.normal(size=3)
+    if abs(a) < 0.3:
+        a = 1.0
+    return np.array([[a, b], [c, (1 + b * c) / a]], dtype=complex)
+
+
+def su11_elem(rng) -> np.ndarray:
+    al = np.cosh(rng.uniform(0, 1)) * np.exp(1j * rng.uniform(0, 2 * np.pi))
+    r = np.sqrt(abs(al) ** 2 - 1)
+    be = r * np.exp(1j * rng.uniform(0, 2 * np.pi))
+    return np.array([[al, be], [np.conjugate(be), np.conjugate(al)]],
+                    dtype=complex)
+
+
+def antiunitary_residual(M: np.ndarray, g: np.ndarray) -> float:
+    """|| M conj(g) M^{-1} - g || for T = M K."""
+    return float(np.linalg.norm(
+        M @ np.conjugate(g) @ np.linalg.inv(M) - g))
+
+
+def check_real_forms() -> dict[str, object]:
+    rng = np.random.default_rng(5)
+    cayley = np.array([[1, 1j], [1j, 1]], dtype=complex) / np.sqrt(2)
+    M_su11 = cayley @ np.conjugate(np.linalg.inv(cayley))  # = i sigma_x
+    sigx_i = np.array([[0, 1j], [1j, 0]], dtype=complex)
+    out = {}
+    # SU(2): Theta = eps K commutes; T^2 = -I (quaternionic)
+    gs = [su2_elem(rng) for _ in range(10)]
+    out["su2_theta_residual"] = max(
+        antiunitary_residual(EPS, g) for g in gs)
+    out["theta_sq"] = "-I (quaternionic/pseudoreal)"
+    # SL(2,R): plain K commutes (real matrices); T^2 = +I
+    gs = [sl2r_elem(rng) for _ in range(10)]
+    out["sl2r_K_residual"] = max(
+        antiunitary_residual(I2, g) for g in gs)
+    out["K_sq"] = "+I (real type)"
+    # SU(1,1): antiunitary i sigma_x K commutes (via Cayley real form)
+    gs = [su11_elem(rng) for _ in range(10)]
+    out["su11_isigmaxK_residual"] = max(
+        antiunitary_residual(M_su11, g) for g in gs)
+    out["M_su11_equals_isigmax"] = bool(
+        np.allclose(M_su11, sigx_i))
+    out["isigmaxK_sq"] = "M conj(M) = +I (real type)"
+    return out
+
+
+# ---------------------------------------------------------------------
 def main() -> None:
     print("== 1. Properties of Theta and tau ==")
     for k, v in check_actions().items():
@@ -352,6 +410,9 @@ def main() -> None:
         print(f"  {k}: {v}")
     print("== 8. Modified involution Sigma = (i s2 (x) I3) K ==")
     for k, v in check_modified_involution().items():
+        print(f"  {k}: {v if isinstance(v, str) else f'{v:.3e}'}")
+    print("== 9. Real forms of SL(2,C) ==")
+    for k, v in check_real_forms().items():
         print(f"  {k}: {v if isinstance(v, str) else f'{v:.3e}'}")
 
 
