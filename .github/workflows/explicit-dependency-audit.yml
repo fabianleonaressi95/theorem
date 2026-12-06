@@ -5,17 +5,26 @@ on:
     branches:
       - audit/explicit-dependency-metadata-2026-12-05
       - fix/register-explicit-dependency-paths-2026-12-05
+      - fix/explicit-dependency-parser-register-2026-12-05
     paths:
       - "scripts/audit_explicit_dependencies.py"
+      - "scripts/build_theorem_register.py"
+      - "scripts/check_theorem_register.py"
       - "tests/test_explicit_dependency_audit.py"
       - ".github/workflows/explicit-dependency-audit.yml"
+      - "docs/THEOREM_MASTER_REGISTER.csv"
+      - "docs/THEOREM_MASTER_REGISTER.md"
       - "theorems/**"
   pull_request:
     branches: [main]
     paths:
       - "scripts/audit_explicit_dependencies.py"
+      - "scripts/build_theorem_register.py"
+      - "scripts/check_theorem_register.py"
       - "tests/test_explicit_dependency_audit.py"
       - ".github/workflows/explicit-dependency-audit.yml"
+      - "docs/THEOREM_MASTER_REGISTER.csv"
+      - "docs/THEOREM_MASTER_REGISTER.md"
       - "theorems/**"
 
 permissions:
@@ -48,6 +57,7 @@ jobs:
             git push
           fi
       - name: Check generated register integrity after commit
+      - name: Check generated register integrity
         run: python scripts/check_theorem_register.py
       - name: Upload full audit matrix
         uses: actions/upload-artifact@v4

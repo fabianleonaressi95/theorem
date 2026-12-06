@@ -1,0 +1,590 @@
+%=====================================================================
+\part{RGS, PRISM and FEEC: from discrete to continuum}
+%=====================================================================
+
+\chapter{The 188D RGS reconstruction}
+\label{ch:rgs188}
+
+The 188D strand reconstructs discrete geometries from configurations
+and tangent spaces: 64 sites, a 188-dimensional tangent space with 4
+normal directions, coframe/vierbein, Gram matrices, projectors and
+operators.
+
+\begin{theorem}[Audit of the 188D reconstruction]\label{thm:rgs188}
+On the declared data: rank of the constraint Jacobian = 4, tangent
+kernel of dimension 188; \(Q^TQ\) residual about
+\(1.31\times10^{-14}\); commutator with \(O_h\) about
+\(5\times10^{-16}\); 3D coframe reconstruction with determinant about
+\(0.794\)--\(1.011\) and conditioning about 3.006; 4D coframe of
+signature \((-+++ )\). The original \(X_{O_h}\) matrix and the matrix
+bundle were recovered; the original script run with \(K_0\) and
+\(P_G\) reports antipodal equivariance of the map with residual
+\(1.65\times10^{-14}\), but raw-map distance from the kernel
+\(\|P_GA-A\|_F=6.53706\) and minimum principal cosine
+\(0.00265018\).
+\end{theorem}
+
+\begin{proof}[Status]
+The raw geometric map is antipodally equivariant but does not fall in
+the kernel of \(P_G\): the canonical identification is
+\emph{negative}. The polar extension projected into the kernel has
+commutator \(1.42\times10^{-14}\) only by construction and proves
+nothing independent. The report is not yet a clean-checkout CI
+certificate: it remains a local verification to be made reproducible
+\part{RGS, PRISM e FEEC: dal discreto al continuo}
+%=====================================================================
+
+\chapter{La ricostruzione RGS 188D}
+\label{ch:rgs188}
+
+Il filone 188D ricostruisce geometrie discrete da configurazioni e
+spazi tangenti: 64 siti, spazio tangente di dimensione 188 con 4
+direzioni normali, coframe/vierbein, matrici Gram, proiettori e
+operatori.
+
+\begin{theorem}[Audit della ricostruzione 188D]\label{thm:rgs188}
+Sui dati dichiarati: rango del Jacobiano dei vincoli = 4, kernel
+tangente di dimensione 188; \(Q^TQ\) residuo circa
+\(1.31\times10^{-14}\); commutatore con \(O_h\) circa
+\(5\times10^{-16}\); ricostruzione coframe 3D con determinante circa
+\(0.794\)--\(1.011\) e condizionamento circa 3.006; coframe 4D di
+firma \((-+++ )\). La matrice originale \(X_{O_h}\) e il bundle
+matriciale sono stati recuperati; lo script originale eseguito con
+\(K_0\) e \(P_G\) riporta equivarianza antipodale della mappa con
+residuo \(1.65\times10^{-14}\), ma distanza della mappa grezza dal
+kernel \(\|P_GA-A\|_F=6.53706\) e coseno principale minimo
+\(0.00265018\).
+\end{theorem}
+
+\begin{proof}[Stato]
+La mappa geometrica grezza \`e antipodalmente equivariante ma non cade
+nel kernel di \(P_G\): l'identificazione canonica \`e \emph{negativa}.
+L'estensione polare proiettata nel kernel ha commutatore
+\(1.42\times10^{-14}\) solo per costruzione e non prova nulla di
+indipendente. Il report non \`e ancora un certificato CI da clean
+checkout: resta una verifica locale da rendere riproducibile
+\texttt{[N]}.
+\end{proof}
+
+\begin{remark}
+Full certification requires the original binaries, hashes, basis
+alignment, rerun and independent tests. Not all original matrices
+\(K_0,P_G,T_{\rm transport}\) are committed; only
+\(R_{\rm geo\_tangent}\) is \(V_4\)-covariant on the archived 188D
+space (64D equivalence audit with explicit orthogonal intertwiner,
+maximum residual \(6.63\times10^{-15}\)).
+\end{remark}
+
+\chapter{PRISM: the product graph and the 69.120 scale}
+\label{ch:prism}
+
+\begin{definition}[PRISM graph]
+The reference product graph is
+\[
+G_1=C_{64}\,\square\,C_6\,\square\,C_6\,\square\,C_6\,\square\,C_5,
+\]
+with \(|V_1|=64\cdot6^3\cdot5=69\,120\), degree 10 and
+\(|E_1|=345\,600\). The implemented flat refinement family is
+La certificazione completa richiede i binari originali, hash,
+allineamento delle basi, rerun e test indipendenti. Le matrici
+originali \(K_0,P_G,T_{\rm transport}\) non sono tutte committate;
+solo \(R_{\rm geo\_tangent}\) risulta \(V_4\)-covariante sullo spazio
+archiviato 188D (audit di equivalenza 64D con intertwiner ortogonale
+esplicito, residuo massimo \(6.63\times10^{-15}\)).
+\end{remark}
+
+\chapter{PRISM: il grafo prodotto e la scala 69.120}
+\label{ch:prism}
+
+\begin{definition}[Grafo PRISM]
+Il grafo prodotto di riferimento \`e
+\[
+G_1=C_{64}\,\square\,C_6\,\square\,C_6\,\square\,C_6\,\square\,C_5,
+\]
+con \(|V_1|=64\cdot6^3\cdot5=69\,120\), grado 10 e
+\(|E_1|=345\,600\). La famiglia piatta di raffinamento implementata \`e
+\[
+G_r=C_{64r}\square C_{6r}^{\square3}\square C_{5r},
+\qquad |V_r|=69\,120\,r^5,\quad \deg G_r=10,\quad |E_r|=345\,600\,r^5.
+\]
+The recorded canonical indexing is
+L'indicizzazione canonica registrata \`e
+\[
+((((G\cdot6+L)\cdot6+C)\cdot6+T)\cdot5+B).
+\]
+\end{definition}
+
+\begin{theorem}[PRISM spectral audit]\label{thm:prism}
+Recorded audits: 1920 active states; 5760 corrections; 108 cycles of
+length 640; reported Hodge Betti numbers \(b_1=5,b_2=10\); spectral
+gap \(0.009630546656\); \(\omega=0.098135\); Krist-All residual
+\begin{theorem}[Audit spettrale PRISM]\label{thm:prism}
+Audit registrati: 1920 stati attivi; 5760 correzioni; 108 cicli di
+lunghezza 640; numeri di Betti Hodge riportati \(b_1=5,b_2=10\); gap
+spettrale \(0.009630546656\); \(\omega=0.098135\); residuo Krist-All
+\(W_0=5.22\times10^{-16}\) \texttt{[N]}.
+\end{theorem}
+
+\begin{remark}
+The product graph is a flat five-dimensional discretization, not a
+physical curved 3+1D manifold. The historical numbers of cycles, gap
+and Betti must always be associated with the incidence matrix and the
+complex that produced them. The consistency test of the Fourier
+symbol for fixed modes gives expected error \(O(r^{-2})\) with
+respect to the flat torus.
+\end{remark}
+
+\begin{theorem}[Krist-All: recovery status]\label{thm:kristall}
+The recovered Krist-All material contains manuscripts,
+Merkle/Q-PROOF schemes, figures and a separate 14-site cube--octahedron
+model (48 edges). It does not contain the deterministic generator and
+the canonical table of 11\,725 classes, nor the complete definition of
+the equivalence relation and of the matrices that would produce
+\(K^3=K^2+I\) and the residual \(W_0\): these quantities remain
+\emph{uncertified} by the recovered package \texttt{[O]}.
+\end{theorem}
+
+\chapter{FEEC and the cubical de Rham complex}
+\label{ch:feec}
+
+\begin{definition}[Tensorial cubical complex]
+The de Rham/FEEC benchmark implements the tensorial cubical complex
+of lowest order \(Q^-_1\Lambda^k\), with covariant pullback and
+integral degrees of freedom on oriented faces.
+\end{definition}
+
+\begin{theorem}[FEEC/de Rham audit]\label{thm:feec}
+The independent audit confirms: the cubical boundary coefficient
+\((-1)^p(2s-1)\); the declared tensorial basis with ordered
+orientation; the mass matrix consistent with the pullback of the
+\(k\)-forms; global assembly via face identifiers; the discrete
+codifferential formula
+\[
+\delta_h^k=M_{h,k-1}^{-1}D_{k-1}^{T}M_{h,k}.
+\]
+Commuting projections, their uniform boundedness and the approximation
+theorem are not proved in that perimeter; nor are Mosco, compactness,
+norm-resolvent convergence or harmonic-kernel stability.
+\end{theorem}
+
+\begin{theorem}[Exact chain maps]\label{thm:chainmaps}
+T055 (chain map for dyadic subdivision of the Q6 2-skeleton), T065
+(cubical subdivision map and naturality with respect to signed
+permutations) and T067 (Stokes commutation for integral interpolation
+on cubical faces) are \PROV{} proofs within the declared perimeter.
+\end{theorem}
+
+\begin{theorem}[Cubical interpolation]
+Cubical interpolation commutes with boundary maps (Stokes) and its
+naturality with respect to the group of signed cell permutations is
+exact (T065--T067).
+\end{theorem}
+
+\footnote{Finite element exterior calculus and commuting projections
+were developed by D.~N.~Arnold, R.~S.~Falk and R.~Winther; see
+D.~N.~Arnold, R.~S.~Falk and R.~Winther, ``Finite element exterior
+calculus: from Hodge theory to numerical stability,'' \emph{Bull.
+Amer. Math. Soc.} \textbf{47} (2010), 281--354,
+\href{https://doi.org/10.1090/S0273-0979-10-01278-4}{doi:10.1090/S0273-0979-10-01278-4}.}
+
+\chapter{Whitney forms, prolongations and the kernel exception}
+\label{ch:whitney}
+
+This chapter collects the most recent strand of the programme
+(December 2026): the Whitney--FEEC construction on Q6 and the problem
+of the commutation defect under refinement.
+
+\subsection{Setup}
+
+For a pair of nested meshes \(n_c\mid n_f\), the Whitney prolongations
+\((P_0,P_1,P_2)\) connect the integral degrees of freedom (cochains)
+of the coarse cells to the fine cells, with weights
+\((1-t)/r\), \(t/r\) and \(1/r\) on the coarse-grid lines. The
+commutation defect
+\[
+R=\delta_f I_1-I_0\delta_c
+\]
+measures the failure of the Whitney chain to interpolate the
+codifferential.
+
+\begin{theorem}[Factorization of the kernel exception]\label{thm:kernelfactor}
+\(\ker\delta_c\subseteq\ker R\) if and only if there exists an
+operator \(J:C_c^0\to C_f^0\) with \(\delta_f I_1=J\delta_c\); then
+Il grafo prodotto \`e una discretizzazione piatta a cinque dimensioni,
+non una variet\`a curva fisica 3+1D. I numeri storici di cicli, gap e
+Betti vanno sempre associati alla matrice di incidenza e al complesso
+preciso che li ha prodotti. Il test di consistenza del simbolo di
+Fourier per modi fissati d\`a errore atteso \(O(r^{-2})\) rispetto al
+toro piatto.
+\end{remark}
+
+\begin{theorem}[Krist-All: stato di recupero]\label{thm:kristall}
+Il materiale recuperato Krist-All contiene manoscritti, schemi
+Merkle/Q-PROOF, figure e un modello separato a 14 siti cubo--ottaedro
+(48 archi). Non contiene il generatore deterministico e la tabella
+canonica delle 11\,725 classi, n\'e la definizione completa della
+relazione di equivalenza e delle matrici che produrrebbero
+\(K^3=K^2+I\) e il residuo \(W_0\): tali quantit\`a restano
+\emph{non certificate} dal pacchetto recuperato \texttt{[O]}.
+\end{theorem}
+
+\chapter{FEEC e il de Rham cubicale}
+\label{ch:feec}
+
+\begin{definition}[Compless cubicale tensoriale]
+Il benchmark de Rham/FEEC implementa il complesso tensoriale cubicale
+di ordine minimo \(Q^-_1\Lambda^k\), con pullback covariante e gradi di
+libert\`a integrali sulle facce orientate.
+\end{definition}
+
+\begin{theorem}[Audit FEEC/de Rham]\label{thm:feec}
+L'audit indipendente conferma: il coefficiente di bordo cubicale
+\((-1)^p(2s-1)\); la base tensoriale dichiarata con orientamento
+ordinato; la matrice di massa coerente con il pullback delle \(k\)-forme;
+l'assemblaggio globale tramite identificatori di facce; la formula del
+codifferenziale discreto
+\[
+\delta_h^k=M_{h,k-1}^{-1}D_{k-1}^{T}M_{h,k}.
+\]
+Le proiezioni commutanti, la loro limitatezza uniforme e il teorema di
+approssimazione non sono dimostrati in quel perimetro; n\'e Mosco,
+compattezza, convergenza norm-resolvent o stabilit\`a dei kernel
+armonici.
+\end{theorem}
+
+\begin{theorem}[Mape di catena esatte]\label{thm:chainmaps}
+T055 (mappa di catena per suddivisione dyadica del 2-scheletro Q6),
+T065 (mappa di suddivisione cubicale e naturalit\`a rispetto alle
+perm utazioni segnate) e T067 (commutazione di Stokes per
+l'interpolazione integrale sulle facce cubiche) sono dimostrazioni
+\PROV{} nel perimetro dichiarato.
+\end{theorem}
+
+\begin{theorem}[Interpolazione cubicale]
+L'interpolazione cubicale commuta con le mappe di bordo (Stokes) e la
+sua naturalit\`a rispetto al gruppo delle perm utazioni con segno
+delle celle \`e esatta (T065--T067).
+\end{theorem}
+
+\chapter{Forme di Whitney, prolungamenti e l'eccezione kernel}
+\label{ch:whitney}
+
+Questo capitolo raccoglie il filone pi\`u recente del programma
+(dicembre 2026): la costruzione Whitney--FEEC su Q6 e il problema del
+difetto di commutazione sotto raffinamento.
+
+\subsection{Setup}
+
+Per una coppia di maglie annidate \(n_c\mid n_f\), i prolungamenti di
+Whitney \((P_0,P_1,P_2)\) connettono i gradi di libert\`a integrali
+(cochain) delle celle coarse alle celle fine, con pesi
+\((1-t)/r\), \(t/r\) e \(1/r\) sulle linee della griglia grossolana.
+Il difetto di commutazione
+\[
+R=\delta_f I_1-I_0\delta_c
+\]
+misura il fallimento della catena di Whitney di interporre il
+codifferenziale.
+
+\begin{theorem}[Fattorizzazione dell'eccezione kernel]\label{thm:kernelfactor}
+\(\ker\delta_c\subseteq\ker R\) se e solo se esiste un operatore
+\(J:C_c^0\to C_f^0\) con \(\delta_f I_1=J\delta_c\); allora
+\(R=(J-I_0)\delta_c\).
+\end{theorem}
+
+\begin{proof}
+If \(c\in\ker\delta_c\), then \(Rc=\delta_fI_1c-I_0\delta_cc
+=J\delta_cc-0=0\). The converse follows from the definition of \(J\)
+on \(\operatorname{im}\delta_c\). \hfill\(\square\)
+\end{proof}
+
+\begin{theorem}[Exact reduction chain (2D model)]
+In the minimal model (unit square \(\to\) \(n\times n\) grid), the
+condition \(\ker\delta_c\subseteq\ker R\) reduces to the
+factorization
+\[
+H_w=d_0f^{T}M_{1f}P_1\,M_{1c}^{-1}d_{1c}^{T}M_{2c}=0,
+\]
+equivalently to the projection
+\(P_1^{+M}d_0f\subseteq\ker d_{1c}\) (``projected gradients are
+coarsely exact''), with the exact identity
+\(\mathrm{PG}=n_c^2H_w^{T}\) on all tested cases. The unweighted
+version \(H_u=d_0f^{T}P_1d_{1c}^{T}M_{2c}\) and the weighted \(H_w\)
+both vanish only for the pair \((1,2)\) among the seven tested pairs.
+\end{theorem}
+
+\begin{theorem}[Two independent necessary conditions]\label{thm:two-cond}
+The \((1,2)\) exception requires \emph{both}:
+\begin{enumerate}
+\item \textbf{midpoint condition}: for \(n_c=1\) the coexact column
+  \(c_f=M_{1c}^{-1}d_{1c}^{T}M_{2c}e_f\) is the pure circulation
+  \(6s\) (eigenvalue \(M_{1\ell}s=s/6\), exact), and every internal
+  fine edge equals \((6/r)(1-2t)\) with \(t=o/r\): it vanishes only at
+  \(t=1/2\); for odd \(r\) no midpoint offset exists and the case
+  always fails; for even \(r\ge4\) only the midpoint stratum
+  survives;
+\item \textbf{regularity condition}: the coarse graph must be
+  edge-regular (every edge in the same number of faces). In 2D only
+  \(n_c=1\) (degree 1); in the 6-cube only \(n=1\) (degree 5); for
+  \(n_c\ge2\) the columns \(c_f\) ``spill'' out of their own face by
+  mass coupling.
+\end{enumerate}
+The unifying conjecture, consistent with all pairs tested in 2D and
+6D, is
+\[
+H=0\quad\Longleftrightarrow\quad r=2\ \wedge\ \text{edge-regular
+complex}.
+\]
+\end{theorem}
+
+\begin{proof}[Status]
+Every ingredient is certified exactly in rational arithmetic
+(\texttt{DomainMatrix} over \(\mathbb Q\)) by the report
+\texttt{results/json/q6\_whitney\_kernel\_exception\_2d.json}; the
+biconditional remains a consistent conjecture \COND{}, not a theorem.
+\hfill\(\square\)
+\end{proof}
+
+\begin{theorem}[Skeleton prolongation]
+The ``skeleton'' (trace) prolongation \(P_s\), which maps a coarse
+cochain onto the circulation sampled on the skeleton (\(1/r\) on the
+grid lines, \(0\) elsewhere), gives \(H_u(P_s)=0\) \emph{identically
+for every tested pair}: the combinatorial part is not the obstruction.
+\(H_w\neq0\) remains except for \((1,2)\): the residual is purely
+metric, due to the coupling of \(M_{1f}\) between boundary edges and
+interior edges.
+\end{theorem}
+
+\begin{theorem}[Coexact projection: universal exception]\label{thm:coexact}
+Let \(L_0=d_{0f}^{T}M_{1f}d_{0f}\) be the fine vertex Laplacian and
+\(L_0^{+}\) any inner inverse. Defining
+\[
+P_1'=(I-d_{0f}L_0^{+}d_{0f}^{T}M_{1f})P_1 ,
+\]
+the \(M_{1f}\)-orthogonal projection of the Whitney prolongation onto
+\(\ker\delta_{0,f}\), one has \emph{exactly} (algebraic, for every
+inner inverse and in every dimension)
+\[
+\delta_{0,f}P_1'=0,\qquad\text{hence}\qquad
+A_w'=d_{0f}^{T}M_{1f}P_1'=0
+\]
+and therefore \(\ker\delta_c\subseteq\ker R'\) for \emph{every}
+nested pair.
+\end{theorem}
+
+\begin{proof}
+\(\delta_{0,f}=M_{0f}^{-1}d_{0f}^{T}M_{1f}\). Since
+\(d_{0f}\mathbf1=0\), every column of \(d_{0f}^{T}M_{1f}\) is
+orthogonal to the constants \(=\ker L_0\); hence
+\((I-L_0L_0^{+})d_{0f}^{T}M_{1f}=0\) for \emph{any} inner inverse
+\(L_0^+\). Then
+Se \(c\in\ker\delta_c\), allora \(Rc=\delta_fI_1c-I_0\delta_cc
+=J\delta_cc-0=0\). Il viceversa segue dalla definizione di \(J\) su
+\(\operatorname{im}\delta_c\). \hfill\(\square\)
+\end{proof}
+
+\begin{theorem}[Catena di riduzione esatta (modello 2D)]
+Nel modello minimale (quadrato unitario \(\to\) griglia \(n\times n\)),
+la condizione \(\ker\delta_c\subseteq\ker R\) si riduce alla
+fattorizzazione
+\[
+H_w=d_0f^{T}M_{1f}P_1\,M_{1c}^{-1}d_{1c}^{T}M_{2c}=0,
+\]
+equivalentemente alla proiezione
+\(P_1^{+M}d_0f\subseteq\ker d_{1c}\) (``i gradienti proiettati sono
+grossolani-esatti''), con identit\`a esatta
+\(\mathrm{PG}=n_c^2H_w^{T}\) su tutti i casi testati. La versione non
+pesata \(H_u=d_0f^{T}P_1d_{1c}^{T}M_{2c}\) e la pesata \(H_w\) si
+annullano entrambe solo per la coppia \((1,2)\) fra le sette coppie
+testate.
+\end{theorem}
+
+\begin{theorem}[Due condizioni necessarie indipendenti]\label{thm:two-cond}
+L'eccezione \((1,2)\) richiede \emph{entrambe}:
+\begin{enumerate}
+\item \textbf{condizione midpoint}: per \(n_c=1\) la colonna
+  coesatta \(c_f=M_{1c}^{-1}d_{1c}^{T}M_{2c}e_f\) \`e la circolazione
+  pura \(6s\) (autovalore \(M_{1\ell}s=s/6\), esatto), e ogni edge
+  fine interno vale \((6/r)(1-2t)\) con \(t=o/r\): si annulla solo a
+  \(t=1/2\); per \(r\) dispari non esiste offset midpoint e il caso
+  fallisce sempre; per \(r\) pari \(\ge4\) sopravvive solo lo strato
+  midpoint;
+\item \textbf{condizione di regolarit\`a}: il grafo grossolano deve
+  essere edge-regolare (ogni edge in numero uguale di facce). Nel 2D
+  solo \(n_c=1\) (degree 1); nel 6-cubo solo \(n=1\) (degree 5); per
+  \(n_c\ge2\) le colonne \(c_f\) ``traballano'' fuori dalla propria
+  faccia per accoppiamento di massa.
+\end{enumerate}
+La congettura unificante, coerente con tutte le coppie testate in 2D e
+in 6D, \`e
+\[
+H=0\quad\Longleftrightarrow\quad r=2\ \wedge\ \text{complesso
+edge-regolare}.
+\]
+\end{theorem}
+
+\begin{proof}[Stato]
+Ogni ingrediente \`e certificato esattamente in aritmetica razionale
+(\texttt{DomainMatrix} su \(\mathbb Q\)) dal report
+\texttt{results/json/q6\_whitney\_kernel\_exception\_2d.json}; la
+bicondizionale resta una congettura \COND{} coerente, non un teorema.
+\hfill\(\square\)
+\end{proof}
+
+\begin{theorem}[Prolungamento scheletro]
+Il prolungamento ``scheletro'' (trace) \(P_s\), che mappa una cochain
+grossolana sulla circolazione campionata sullo scheletro
+(\(1/r\) sulle linee della griglia, \(0\) altrove), d\`a
+\(H_u(P_s)=0\) \emph{identicamente per ogni coppia} testata: la parte
+combinatoria non \`e l'ostruzione. Resta \(H_w\neq0\) eccetto per
+\((1,2)\): il residuo \`e puramente metrico, per il accoppiamento di
+\(M_{1f}\) fra edge di bordo e edge interni.
+\end{theorem}
+
+\begin{theorem}[Proiezione coesatta: eccezione universale]\label{thm:coexact}
+Sia \(L_0=d_{0f}^{T}M_{1f}d_{0f}\) il Laplaciano di vertice fine e
+\(L_0^{+}\) una qualsiasi inversa interna. Definito
+\[
+P_1'=(I-d_{0f}L_0^{+}d_{0f}^{T}M_{1f})P_1 ,
+\]
+la proiezione \(M_{1f}\)-ortogonale del prolungamento Whitney sul
+\(\ker\delta_{0,f}\), si ha \emph{esattamente} (algebrica, per ogni
+inversa interna e in ogni dimensione)
+\[
+\delta_{0,f}P_1'=0,\qquad\text{dunque}\qquad
+A_w'=d_{0f}^{T}M_{1f}P_1'=0
+\]
+e quindi \(\ker\delta_c\subseteq\ker R'\) per \emph{ogni} coppia
+annidata.
+\end{theorem}
+
+\begin{proof}
+\(\delta_{0,f}=M_{0f}^{-1}d_{0f}^{T}M_{1f}\). Poich\'e \(d_{0f}\mathbf1=0\),
+ogni colonna di \(d_{0f}^{T}M_{1f}\) \`e ortogonale alle costanti
+\(=\ker L_0\); pertanto \((I-L_0L_0^{+})d_{0f}^{T}M_{1f}=0\) per
+\emph{qualsiasi} inversa interna \(L_0^+\). Allora
+\[
+\delta_{0,f}P_1'
+=M_{0f}^{-1}(I-L_0L_0^{+})\,d_{0f}^{T}M_{1f}P_1=0,
+\]
+and \(A_w'=M_{0f}\,\delta_{0,f}P_1'=0\). The row criterion
+\(\operatorname{row}(A_w')\subseteq\operatorname{row}(B_w)\) is then
+trivial. The numerical certificate (pseudoinverse, floating point)
+gives \(\|\delta_{0,f}P_1'\|,\|H_w'\|<10^{-9}\) on all seven pairs and
+\(|R'c|/|c|\sim10^{-14}\) on random co-closed fields.
+\hfill\(\square\)
+\end{proof}
+
+\begin{remark}[Honest limitation]
+\(P_1'\) annihilates the exact (source) component of every prolonged
+field: \(\delta_{0,f}P_1'c=0\) for every \(c\). It is a prolongation
+adapted to the co-closed sector (relevant for Maxwell), not a general
+FEEC interpolant: it does not satisfy
+\(d_{1,f}P_1'=P_2d_{1,c}\) and is nonlocal through \(L_0^+\). The
+refined open problem is whether a \emph{local} prolongation with
+\(\delta_{0,f}P_1''=J\,\delta_{0,c}\) and \(J\neq0\) exists, which
+would preserve sources \texttt{[O]}.
+\end{remark}
+
+\begin{theorem}[Table of tested pairs]
+The tested pairs \((n_c,n_f)\) with \(n_c\mid n_f\): \((1,2),(1,3),(1,4),
+(1,5),(2,4),(2,6),(3,6)\). \(H_w=H_u=0\) only for \((1,2)\); for all
+others both versions are nonzero with exact witnesses
+(\(H_u(1{\to}3)=1/9\), \(H_u(1{\to}4)=1/8\), \(H_u(2{\to}4)=1/16\)).
+The ratio \(r=2\) alone is not enough: \((2,4)\) fails despite \(r=2\)
+because the complex is not edge-regular.
+\end{theorem}
+
+\chapter{Mosco and the continuum limit}
+\label{ch:mosco}
+
+For variable Hilbert spaces \((H_h,\mathcal E_h)\), Mosco
+convergence requires: a precise notion of discrete--continuum
+identification; weak-liminf for every convergent sequence; a recovery
+sequence for every element of the limit domain; uniform compactness
+for spectral consequences; control of the Hodge forms and harmonic
+modes, not only of the scalar Laplacian.
+
+\begin{theorem}[Status of the limit]
+The flat cyclic benchmark demonstrates a calibration for fixed
+Fourier modes with error \(O(r^{-2})\); it does not prove the curved
+RGS--PRISM case. Theorems T048 (Mosco framework on variable spaces)
+and the note \texttt{MOSCO\_CURVED\_CUBICAL\_REFINEMENT\_OPEN\_PROBLEM}
+keep open: the curved sequence with comparison maps, compactness
+estimates, M1/M2 proofs, norm-resolvent convergence and harmonic-mode
+stability. Even strong convergence of resolvents does not imply
+convergence of eigenvalues without collective compactness and
+multiplicity control.
+\end{theorem}
+
+\begin{remark}[Hodge-1 energy identity]
+In the refinement-defect audit the energy identity
+\[
+I_1^{T}A_fI_1-A_c=R^{T}M_{0,f}R
+\]
+is verified under exact hypotheses, and its algebraic validity even
+with broken hypotheses: it is pure algebra, not numerology. The four
+defect norms of \(R\) (45.018 / 6.734 / 17.256 / 1.769 with explicit
+definitions) and the factorization \(R=R\circ\Pi_{\rm exact}\) with a
+clean spectral gap are certified on the \(1{\to}2\) case.
+e \(A_w'=M_{0f}\,\delta_{0,f}P_1'=0\). Il criterio di riga
+\(\operatorname{row}(A_w')\subseteq\operatorname{row}(B_w)\) \`e allora
+banale. Il certificato numerico (pseudoinversa, floating point) d\`a
+\(\|\delta_{0,f}P_1'\|,\|H_w'\|<10^{-9}\) su tutte e sette le coppie e
+\(|R'c|/|c|\sim10^{-14}\) su campi co-chiusi casuali. \hfill\(\square\)
+\end{proof}
+
+\begin{remark}[Limitazione onesta]
+\(P_1'\) annichilisce la componente esatta (sorgente) di ogni campo
+prolungato: \(\delta_{0,f}P_1'c=0\) per ogni \(c\). \`E un prolungamento
+adattato al settore co-chiuso (rilevante per Maxwell), non un
+interpolante FEEC generale: non soddisfa
+\(d_{1,f}P_1'=P_2d_{1,c}\) ed \`e nonlocale tramite \(L_0^+\). Il
+problema aperto raffinato \`e se esiste un prolungamento \emph{locale}
+con \(\delta_{0,f}P_1''=J\,\delta_{0,c}\) e \(J\neq0\), che preservi le
+sorgenti \texttt{[O]}.
+\end{remark}
+
+\begin{theorem}[Tabella delle coppie testate]
+Le coppie \((n_c,n_f)\) con \(n_c\mid n_f\) testate: \((1,2),(1,3),(1,4),
+(1,5),(2,4),(2,6),(3,6)\). \(H_w=H_u=0\) solo per \((1,2)\); per tutte le
+altre entrambe le versioni sono non nulle con testimoni esatti
+(\(H_u(1{\to}3)=1/9\), \(H_u(1{\to}4)=1/8\), \(H_u(2{\to}4)=1/16\)). Il
+rapporto \(r=2\) da solo non basta: \((2,4)\) fallisce nonostante \(r=2\)
+perch\'e il complesso non \`e edge-regolare.
+\end{theorem}
+
+\chapter{Mosco e il limite continuo}
+\label{ch:mosco}
+
+Per spazi di Hilbert variabili \((H_h,\mathcal E_h)\), la convergenza di
+Mosco richiede: una nozione precisa di identificazione
+discreto-continuo; weak-liminf per ogni successione convergente; una
+recovery sequence per ogni elemento del dominio limite; compattezza
+uniforme per conseguenze spettrali; controllo delle forme di Hodge e
+dei modi armonici, non solo del Laplaciano scalare.
+
+\begin{theorem}[Stato del limite]
+Il benchmark piatto ciclico dimostra una calibrazione per modi di
+Fourier fissati con errore \(O(r^{-2})\); non dimostra il caso curvo
+RGS--PRISM. I teoremi T048 (framework Mosco a spazi variabili) e la
+nota \texttt{MOSCO\_CURVED\_CUBICAL\_REFINEMENT\_OPEN\_PROBLEM}
+mantengono aperti: la successione curva con mappe di confronto, le
+stime di compattezza, le prove M1/M2, la convergenza norm-resolvent e
+la stabilit\`a dei modi armonici. Anche una convergenza forte dei
+risolventi non implica convergenza degli autovalori senza compattezza
+collettiva e controllo di molteplicit\`a.
+\end{theorem}
+
+\begin{remark}[Identit\`a energetica Hodge-1]
+Nell'audit dei difetti di raffinamento \`e verificata l'identit\`a
+energetica
+\[
+I_1^{T}A_fI_1-A_c=R^{T}M_{0,f}R
+\]
+sotto ipotesi esatte, e la sua validit\`a algebraica anche con
+ipotesi rotte: \`e algebra pura, non numerologia. Le quattro norme del
+difetto \(R\) (45.018 / 6.734 / 17.256 / 1.769 con definizioni esplicite)
+e la fattorizzazione \(R=R\circ\Pi_{\rm exact}\) con gap spettrale pulito
+sono certificate sul caso \(1{\to}2\).
+\end{remark}

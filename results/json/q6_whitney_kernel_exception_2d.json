@@ -1,0 +1,831 @@
+{
+  "model": "2D unit square, n x n cubical Whitney complex",
+  "prolongation": "Nedelec weights (1-v)/r, v/r; grid-line 1/r",
+  "cases": {
+    "1->2": {
+      "dims": {
+        "V_c": 4,
+        "E_c": 4,
+        "F_c": 1,
+        "V_f": 9,
+        "E_f": 12,
+        "F_f": 4
+      },
+      "complex": {
+        "rank_d0": 3,
+        "rank_d1": 1,
+        "dim_ker_delta0": 1,
+        "dim_im_delta1": 1,
+        "delta0_delta1_zero": true,
+        "h1_vanishing": true,
+        "euler_check": true
+      },
+      "H_weighted_zero": true,
+      "H_unweighted_zero": true,
+      "H_w_fro_sq": "0",
+      "H_u_fro_sq": "0",
+      "PG_zero": true,
+      "PG_eq_nc2_HwT": true,
+      "H_w_witness": null,
+      "H_u_witness": null,
+      "coexact_support": [
+        {
+          "col": 0,
+          "nnz_edges": 4,
+          "n_faces_touched": 1,
+          "own_face_only": true
+        }
+      ],
+      "edge_face_degrees": {
+        "1": 4
+      },
+      "edge_regular": true,
+      "strata": {
+        "k0_corner": {
+          "vertices": 4,
+          "nonzero_rows": 0
+        },
+        "k1_edge_int_off1": {
+          "vertices": 4,
+          "nonzero_rows": 0
+        },
+        "k2_face_int": {
+          "vertices": 1,
+          "nonzero_rows": 0
+        }
+      },
+      "skeleton_prolongation": {
+        "H_w_zero": true,
+        "H_u_zero": true,
+        "H_w_fro_sq": "0",
+        "H_u_fro_sq": "0"
+      },
+      "coexact_projection": {
+        "delta0f_P1p_norm": 2.6262299402053013e-14,
+        "H_w_prime_fro_norm": 3.3116411833213554e-16,
+        "P1p_fro_norm": 0.7071067811865476,
+        "note": "numerical certificate; delta_0f P1' = 0 is exact algebra"
+      },
+      "midpoint_cancellation": {
+        "prolongated_values": {
+          "interior_edges_zero": 4,
+          "boundary_edges_nonzero": 8,
+          "interior_edges_nonzero": []
+        },
+        "vertex_divergence_all_zero": true,
+        "coarse_circulation": [
+          "6",
+          "-6",
+          "-6",
+          "6"
+        ]
+      },
+      "circulation_prolongation": {
+        "offset_values": {
+          "axis0_off1": [
+            "0",
+            "0"
+          ],
+          "axis1_off1": [
+            "0",
+            "0"
+          ]
+        },
+        "max_abs_deviation_from_formula": "0",
+        "midpoint_offsets": [
+          1
+        ],
+        "midpoint_values_all_zero": true
+      }
+    },
+    "1->3": {
+      "dims": {
+        "V_c": 4,
+        "E_c": 4,
+        "F_c": 1,
+        "V_f": 16,
+        "E_f": 24,
+        "F_f": 9
+      },
+      "complex": {
+        "rank_d0": 3,
+        "rank_d1": 1,
+        "dim_ker_delta0": 1,
+        "dim_im_delta1": 1,
+        "delta0_delta1_zero": true,
+        "h1_vanishing": true,
+        "euler_check": true
+      },
+      "H_weighted_zero": false,
+      "H_unweighted_zero": false,
+      "H_w_fro_sq": "32/9",
+      "H_u_fro_sq": "8/81",
+      "PG_zero": false,
+      "PG_eq_nc2_HwT": true,
+      "H_w_witness": {
+        "row": 1,
+        "col": 0,
+        "value": "2/3"
+      },
+      "H_u_witness": {
+        "row": 1,
+        "col": 0,
+        "value": "1/9"
+      },
+      "coexact_support": [
+        {
+          "col": 0,
+          "nnz_edges": 4,
+          "n_faces_touched": 1,
+          "own_face_only": true
+        }
+      ],
+      "edge_face_degrees": {
+        "1": 4
+      },
+      "edge_regular": true,
+      "strata": {
+        "k0_corner": {
+          "vertices": 4,
+          "nonzero_rows": 0
+        },
+        "k1_edge_int_off1": {
+          "vertices": 4,
+          "nonzero_rows": 4
+        },
+        "k1_edge_int_off2": {
+          "vertices": 4,
+          "nonzero_rows": 4
+        },
+        "k2_face_int": {
+          "vertices": 4,
+          "nonzero_rows": 0
+        }
+      },
+      "skeleton_prolongation": {
+        "H_w_zero": false,
+        "H_u_zero": true,
+        "H_w_fro_sq": "8/9",
+        "H_u_fro_sq": "0"
+      },
+      "coexact_projection": {
+        "delta0f_P1p_norm": 8.555702675601564e-14,
+        "H_w_prime_fro_norm": 1.388717959406133e-14,
+        "P1p_fro_norm": 0.6105891418063601,
+        "note": "numerical certificate; delta_0f P1' = 0 is exact algebra"
+      },
+      "circulation_prolongation": {
+        "offset_values": {
+          "axis0_off1": [
+            "2/3",
+            "2/3",
+            "2/3"
+          ],
+          "axis0_off2": [
+            "-2/3",
+            "-2/3",
+            "-2/3"
+          ],
+          "axis1_off1": [
+            "-2/3",
+            "-2/3",
+            "-2/3"
+          ],
+          "axis1_off2": [
+            "2/3",
+            "2/3",
+            "2/3"
+          ]
+        },
+        "max_abs_deviation_from_formula": "0",
+        "midpoint_offsets": [],
+        "midpoint_values_all_zero": true
+      }
+    },
+    "1->4": {
+      "dims": {
+        "V_c": 4,
+        "E_c": 4,
+        "F_c": 1,
+        "V_f": 25,
+        "E_f": 40,
+        "F_f": 16
+      },
+      "complex": {
+        "rank_d0": 3,
+        "rank_d1": 1,
+        "dim_ker_delta0": 1,
+        "dim_im_delta1": 1,
+        "delta0_delta1_zero": true,
+        "h1_vanishing": true,
+        "euler_check": true
+      },
+      "H_weighted_zero": false,
+      "H_unweighted_zero": false,
+      "H_w_fro_sq": "9/2",
+      "H_u_fro_sq": "1/8",
+      "PG_zero": false,
+      "PG_eq_nc2_HwT": true,
+      "H_w_witness": {
+        "row": 1,
+        "col": 0,
+        "value": "3/4"
+      },
+      "H_u_witness": {
+        "row": 1,
+        "col": 0,
+        "value": "1/8"
+      },
+      "coexact_support": [
+        {
+          "col": 0,
+          "nnz_edges": 4,
+          "n_faces_touched": 1,
+          "own_face_only": true
+        }
+      ],
+      "edge_face_degrees": {
+        "1": 4
+      },
+      "edge_regular": true,
+      "strata": {
+        "k0_corner": {
+          "vertices": 4,
+          "nonzero_rows": 0
+        },
+        "k1_edge_int_off1": {
+          "vertices": 4,
+          "nonzero_rows": 4
+        },
+        "k1_edge_int_off2": {
+          "vertices": 4,
+          "nonzero_rows": 0
+        },
+        "k1_edge_int_off3": {
+          "vertices": 4,
+          "nonzero_rows": 4
+        },
+        "k2_face_int": {
+          "vertices": 9,
+          "nonzero_rows": 0
+        }
+      },
+      "skeleton_prolongation": {
+        "H_w_zero": false,
+        "H_u_zero": true,
+        "H_w_fro_sq": "1/2",
+        "H_u_fro_sq": "0"
+      },
+      "coexact_projection": {
+        "delta0f_P1p_norm": 2.8261228277944817e-13,
+        "H_w_prime_fro_norm": 2.5694398037230147e-15,
+        "P1p_fro_norm": 0.5556527692723217,
+        "note": "numerical certificate; delta_0f P1' = 0 is exact algebra"
+      },
+      "circulation_prolongation": {
+        "offset_values": {
+          "axis0_off1": [
+            "3/4",
+            "3/4",
+            "3/4",
+            "3/4"
+          ],
+          "axis0_off2": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "axis0_off3": [
+            "-3/4",
+            "-3/4",
+            "-3/4",
+            "-3/4"
+          ],
+          "axis1_off1": [
+            "-3/4",
+            "-3/4",
+            "-3/4",
+            "-3/4"
+          ],
+          "axis1_off2": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "axis1_off3": [
+            "3/4",
+            "3/4",
+            "3/4",
+            "3/4"
+          ]
+        },
+        "max_abs_deviation_from_formula": "0",
+        "midpoint_offsets": [
+          2
+        ],
+        "midpoint_values_all_zero": true
+      }
+    },
+    "1->5": {
+      "dims": {
+        "V_c": 4,
+        "E_c": 4,
+        "F_c": 1,
+        "V_f": 36,
+        "E_f": 60,
+        "F_f": 25
+      },
+      "complex": {
+        "rank_d0": 3,
+        "rank_d1": 1,
+        "dim_ker_delta0": 1,
+        "dim_im_delta1": 1,
+        "delta0_delta1_zero": true,
+        "h1_vanishing": true,
+        "euler_check": true
+      },
+      "H_weighted_zero": false,
+      "H_unweighted_zero": false,
+      "H_w_fro_sq": "576/125",
+      "H_u_fro_sq": "16/125",
+      "PG_zero": false,
+      "PG_eq_nc2_HwT": true,
+      "H_w_witness": {
+        "row": 1,
+        "col": 0,
+        "value": "18/25"
+      },
+      "H_u_witness": {
+        "row": 1,
+        "col": 0,
+        "value": "3/25"
+      },
+      "coexact_support": [
+        {
+          "col": 0,
+          "nnz_edges": 4,
+          "n_faces_touched": 1,
+          "own_face_only": true
+        }
+      ],
+      "edge_face_degrees": {
+        "1": 4
+      },
+      "edge_regular": true,
+      "strata": {
+        "k0_corner": {
+          "vertices": 4,
+          "nonzero_rows": 0
+        },
+        "k1_edge_int_off1": {
+          "vertices": 4,
+          "nonzero_rows": 4
+        },
+        "k1_edge_int_off2": {
+          "vertices": 4,
+          "nonzero_rows": 4
+        },
+        "k1_edge_int_off3": {
+          "vertices": 4,
+          "nonzero_rows": 4
+        },
+        "k1_edge_int_off4": {
+          "vertices": 4,
+          "nonzero_rows": 4
+        },
+        "k2_face_int": {
+          "vertices": 16,
+          "nonzero_rows": 0
+        }
+      },
+      "skeleton_prolongation": {
+        "H_w_zero": false,
+        "H_u_zero": true,
+        "H_w_fro_sq": "8/25",
+        "H_u_fro_sq": "0"
+      },
+      "coexact_projection": {
+        "delta0f_P1p_norm": 6.136054862845586e-13,
+        "H_w_prime_fro_norm": 3.4821207730140783e-15,
+        "P1p_fro_norm": 0.5211361921127111,
+        "note": "numerical certificate; delta_0f P1' = 0 is exact algebra"
+      },
+      "circulation_prolongation": {
+        "offset_values": {
+          "axis0_off1": [
+            "18/25",
+            "18/25",
+            "18/25",
+            "18/25",
+            "18/25"
+          ],
+          "axis0_off2": [
+            "6/25",
+            "6/25",
+            "6/25",
+            "6/25",
+            "6/25"
+          ],
+          "axis0_off3": [
+            "-6/25",
+            "-6/25",
+            "-6/25",
+            "-6/25",
+            "-6/25"
+          ],
+          "axis0_off4": [
+            "-18/25",
+            "-18/25",
+            "-18/25",
+            "-18/25",
+            "-18/25"
+          ],
+          "axis1_off1": [
+            "-18/25",
+            "-18/25",
+            "-18/25",
+            "-18/25",
+            "-18/25"
+          ],
+          "axis1_off2": [
+            "-6/25",
+            "-6/25",
+            "-6/25",
+            "-6/25",
+            "-6/25"
+          ],
+          "axis1_off3": [
+            "6/25",
+            "6/25",
+            "6/25",
+            "6/25",
+            "6/25"
+          ],
+          "axis1_off4": [
+            "18/25",
+            "18/25",
+            "18/25",
+            "18/25",
+            "18/25"
+          ]
+        },
+        "max_abs_deviation_from_formula": "0",
+        "midpoint_offsets": [],
+        "midpoint_values_all_zero": true
+      }
+    },
+    "2->4": {
+      "dims": {
+        "V_c": 9,
+        "E_c": 12,
+        "F_c": 4,
+        "V_f": 25,
+        "E_f": 40,
+        "F_f": 16
+      },
+      "complex": {
+        "rank_d0": 8,
+        "rank_d1": 4,
+        "dim_ker_delta0": 4,
+        "dim_im_delta1": 4,
+        "delta0_delta1_zero": true,
+        "h1_vanishing": true,
+        "euler_check": true
+      },
+      "H_weighted_zero": false,
+      "H_unweighted_zero": false,
+      "H_w_fro_sq": "171/512",
+      "H_u_fro_sq": "1/16",
+      "PG_zero": false,
+      "PG_eq_nc2_HwT": true,
+      "H_w_witness": {
+        "row": 0,
+        "col": 1,
+        "value": "-3/64"
+      },
+      "H_u_witness": {
+        "row": 1,
+        "col": 1,
+        "value": "1/16"
+      },
+      "coexact_support": [
+        {
+          "col": 0,
+          "nnz_edges": 6,
+          "n_faces_touched": 3,
+          "own_face_only": false
+        },
+        {
+          "col": 1,
+          "nnz_edges": 6,
+          "n_faces_touched": 3,
+          "own_face_only": false
+        },
+        {
+          "col": 2,
+          "nnz_edges": 6,
+          "n_faces_touched": 3,
+          "own_face_only": false
+        },
+        {
+          "col": 3,
+          "nnz_edges": 6,
+          "n_faces_touched": 3,
+          "own_face_only": false
+        }
+      ],
+      "edge_face_degrees": {
+        "1": 8,
+        "2": 4
+      },
+      "edge_regular": false,
+      "strata": {
+        "k0_corner": {
+          "vertices": 9,
+          "nonzero_rows": 0
+        },
+        "k1_edge_int_off1": {
+          "vertices": 12,
+          "nonzero_rows": 12
+        },
+        "k2_face_int": {
+          "vertices": 4,
+          "nonzero_rows": 0
+        }
+      },
+      "skeleton_prolongation": {
+        "H_w_zero": false,
+        "H_u_zero": true,
+        "H_w_fro_sq": "1/8",
+        "H_u_fro_sq": "0"
+      },
+      "coexact_projection": {
+        "delta0f_P1p_norm": 5.140976903153133e-13,
+        "H_w_prime_fro_norm": 7.09848427231105e-16,
+        "P1p_fro_norm": 1.5272345495721564,
+        "note": "numerical certificate; delta_0f P1' = 0 is exact algebra"
+      }
+    },
+    "2->6": {
+      "dims": {
+        "V_c": 9,
+        "E_c": 12,
+        "F_c": 4,
+        "V_f": 49,
+        "E_f": 84,
+        "F_f": 36
+      },
+      "complex": {
+        "rank_d0": 8,
+        "rank_d1": 4,
+        "dim_ker_delta0": 4,
+        "dim_im_delta1": 4,
+        "delta0_delta1_zero": true,
+        "h1_vanishing": true,
+        "euler_check": true
+      },
+      "H_weighted_zero": false,
+      "H_unweighted_zero": false,
+      "H_w_fro_sq": "55/72",
+      "H_u_fro_sq": "7/81",
+      "PG_zero": false,
+      "PG_eq_nc2_HwT": true,
+      "H_w_witness": {
+        "row": 0,
+        "col": 1,
+        "value": "-1/24"
+      },
+      "H_u_witness": {
+        "row": 1,
+        "col": 0,
+        "value": "1/36"
+      },
+      "coexact_support": [
+        {
+          "col": 0,
+          "nnz_edges": 6,
+          "n_faces_touched": 3,
+          "own_face_only": false
+        },
+        {
+          "col": 1,
+          "nnz_edges": 6,
+          "n_faces_touched": 3,
+          "own_face_only": false
+        },
+        {
+          "col": 2,
+          "nnz_edges": 6,
+          "n_faces_touched": 3,
+          "own_face_only": false
+        },
+        {
+          "col": 3,
+          "nnz_edges": 6,
+          "n_faces_touched": 3,
+          "own_face_only": false
+        }
+      ],
+      "edge_face_degrees": {
+        "1": 8,
+        "2": 4
+      },
+      "edge_regular": false,
+      "strata": {
+        "k0_corner": {
+          "vertices": 9,
+          "nonzero_rows": 0
+        },
+        "k1_edge_int_off1": {
+          "vertices": 12,
+          "nonzero_rows": 12
+        },
+        "k1_edge_int_off2": {
+          "vertices": 12,
+          "nonzero_rows": 12
+        },
+        "k2_face_int": {
+          "vertices": 16,
+          "nonzero_rows": 0
+        }
+      },
+      "skeleton_prolongation": {
+        "H_w_zero": false,
+        "H_u_zero": true,
+        "H_w_fro_sq": "1/6",
+        "H_u_fro_sq": "0"
+      },
+      "coexact_projection": {
+        "delta0f_P1p_norm": 1.7266540601482387e-12,
+        "H_w_prime_fro_norm": 2.3538043109776733e-15,
+        "P1p_fro_norm": 1.340489196404138,
+        "note": "numerical certificate; delta_0f P1' = 0 is exact algebra"
+      }
+    },
+    "3->6": {
+      "dims": {
+        "V_c": 16,
+        "E_c": 24,
+        "F_c": 9,
+        "V_f": 49,
+        "E_f": 84,
+        "F_f": 36
+      },
+      "complex": {
+        "rank_d0": 15,
+        "rank_d1": 9,
+        "dim_ker_delta0": 9,
+        "dim_im_delta1": 9,
+        "delta0_delta1_zero": true,
+        "h1_vanishing": true,
+        "euler_check": true
+      },
+      "H_weighted_zero": false,
+      "H_unweighted_zero": false,
+      "H_w_fro_sq": "352/2025",
+      "H_u_fro_sq": "1/27",
+      "PG_zero": false,
+      "PG_eq_nc2_HwT": true,
+      "H_w_witness": {
+        "row": 0,
+        "col": 1,
+        "value": "-1/60"
+      },
+      "H_u_witness": {
+        "row": 1,
+        "col": 1,
+        "value": "1/36"
+      },
+      "coexact_support": [
+        {
+          "col": 0,
+          "nnz_edges": 8,
+          "n_faces_touched": 5,
+          "own_face_only": false
+        },
+        {
+          "col": 1,
+          "nnz_edges": 8,
+          "n_faces_touched": 5,
+          "own_face_only": false
+        },
+        {
+          "col": 2,
+          "nnz_edges": 8,
+          "n_faces_touched": 5,
+          "own_face_only": false
+        },
+        {
+          "col": 3,
+          "nnz_edges": 8,
+          "n_faces_touched": 5,
+          "own_face_only": false
+        },
+        {
+          "col": 4,
+          "nnz_edges": 8,
+          "n_faces_touched": 5,
+          "own_face_only": false
+        },
+        {
+          "col": 5,
+          "nnz_edges": 8,
+          "n_faces_touched": 5,
+          "own_face_only": false
+        },
+        {
+          "col": 6,
+          "nnz_edges": 8,
+          "n_faces_touched": 5,
+          "own_face_only": false
+        },
+        {
+          "col": 7,
+          "nnz_edges": 8,
+          "n_faces_touched": 5,
+          "own_face_only": false
+        },
+        {
+          "col": 8,
+          "nnz_edges": 8,
+          "n_faces_touched": 5,
+          "own_face_only": false
+        }
+      ],
+      "edge_face_degrees": {
+        "1": 12,
+        "2": 12
+      },
+      "edge_regular": false,
+      "strata": {
+        "k0_corner": {
+          "vertices": 16,
+          "nonzero_rows": 0
+        },
+        "k1_edge_int_off1": {
+          "vertices": 24,
+          "nonzero_rows": 24
+        },
+        "k2_face_int": {
+          "vertices": 9,
+          "nonzero_rows": 0
+        }
+      },
+      "skeleton_prolongation": {
+        "H_w_zero": false,
+        "H_u_zero": true,
+        "H_w_fro_sq": "1042/18225",
+        "H_u_fro_sq": "0"
+      },
+      "coexact_projection": {
+        "delta0f_P1p_norm": 2.0478718297743497e-12,
+        "H_w_prime_fro_norm": 7.655395263628247e-16,
+        "P1p_fro_norm": 2.3414313178281883,
+        "note": "numerical certificate; delta_0f P1' = 0 is exact algebra"
+      }
+    }
+  },
+  "nedelec_eigen": {
+    "circulation": [
+      "1",
+      "1",
+      "-1",
+      "-1"
+    ],
+    "M1l_times_s": [
+      "1/6",
+      "1/6",
+      "-1/6",
+      "-1/6"
+    ],
+    "eigenvalue": "1/6",
+    "exact": true
+  },
+  "q6_reference": {
+    "q6_n1": {
+      "edge_face_degrees": {
+        "5": 192
+      },
+      "edge_regular": true,
+      "counts": [
+        64,
+        192,
+        240
+      ]
+    },
+    "q6_n2": {
+      "edge_face_degrees": {
+        "2": 960,
+        "5": 384
+      },
+      "edge_regular": false,
+      "counts": [
+        496,
+        1344,
+        960
+      ]
+    }
+  }
+}

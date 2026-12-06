@@ -250,6 +250,24 @@ Nielsen–Ninomiya resta un vincolo per gli operatori che soddisfano le sue ipot
 
 ---
 
+
+### Addendum — Q6, Wilson–Dirac e limite continuo (5 dicembre 2026)
+
+Il capitolo 9 va letto insieme ai record T014–T020, che ora forniscono una catena più precisa di interfacce. T015/T016 riguardano il solo grafo base \(Q_6=(C_2)^{\square6}\): il differenziale centrato è nullo perché \(T_i=T_i^{-1}\), mentre l'operatore Clifford in avanti ha uno spettro finito esatto. Questi fatti non definiscono una zona di Brillouin continua e non contano specie di Weyl.
+
+T017 introduce una famiglia diversa, \(Q_{6,n}^{\rm cyc}=(C_{2n})^{\square6}\), di dimensione sei. Il simbolo ingenuo ha 64 corner zeros; il termine di Wilson solleva i 63 corner non centrali rompendo l'anticonmutazione chirale ingenua a passo finito. Il risultato è il meccanismo Wilson standard, non un'evasione di Nielsen–Ninomiya.
+
+Il ponte analitico libero è più forte del solo limite simbolico: T019 dimostra la convergenza generalizzata forte delle risolventi, tramite le mappe di embedding a funzioni costanti a tratti e medie di cella, verso l'operatore di Dirac euclideo su \(\mathbb T^6_2\). T020 estende il risultato a ogni connessione liscia e periodica fissata in \(\mathfrak{su}(3)\), con link definiti da trasporto parallelo e una stima di consistenza di ordine \(O(h_n)\). Si tratta di risultati **sei-dimensionali euclidei**: non sono ancora una teoria Lorentziana \(3+1\), né un limite di gauge interagente.
+
+La fattorizzazione algebrica \(\mathbb C^8\simeq\mathbb C^4\otimes\mathbb C^2\) di \(\mathrm{Cl}_6\), ottenuta scegliendo quattro generatori e due generatori interni, è ora verificata anche da un audit simbolico esatto su \(\mathbb Q(i)\): 64 identità controllano le relazioni di Clifford, l'hermiticità, la chiralità e i ranghi dei proiettori. Questo certifica soltanto la rappresentazione algebrica e non equivale a una decomposizione geometrica \(4+2\) del portatore Q6. Il record T121 dimostra invece che l'azione firmata \(A_5\) sui sei assi ammette la decomposizione esatta e invariante \(3\oplus3'\), con proiettori centrali espliciti; T147 ne sviluppa il modulo euclideo \(\mathrm{Spin}(6)\) e la restrizione a \(\mathrm{Spin}(3)\times\mathrm{Spin}(3)\).
+
+L'audit esatto aggiunto in PR #1034 mostra che le 15 scelte di una coppia di assi formano un'unica orbita \(A_5\); lo stabilizzatore insiemistico di ciascuna coppia ha ordine 4 ed è isomorfo a \(V_4\). Nessuna scelta coordinata \(4+2\) è quindi invariante sotto l'intero \(A_5\); inoltre la rappresentazione \(3\oplus3'\), somma di irriducibili inequivalenti, non possiede sottospazi invarianti di dimensione 4. La fattorizzazione \(4+2\) resta un'identità algebrica non adattata alla simmetria geometrica. Anche il \(3+3\) euclideo non seleziona da solo una direzione temporale, non elimina le derivate interne e non produce una firma Lorentziana. La riduzione Lorentziana \(3+1\), la coframe e la convergenza del relativo operatore restano **[O]** e richiedono proiezione, domini, simmetrie e convergenza delle risolventi esplicitati.
+
+Resta inoltre aperto il ponte chirale: un eventuale overlap/Ginsparg–Wilson richiede un kernel di Wilson hermitiano con gap, una stima di località uniforme, ipotesi di ammissibilità dei link e un indice discreto il cui limite sia confrontato con l'anomalia continua. Nessuna di queste conclusioni è attribuita ai risultati T014–T020.
+
+**Nota tecnica e registro delle interfacce:** [Q6–Dirac–Wilson–spinor bridge](../research/Q6_DIRAC_SPINOR_CONTINUUM_BRIDGE_2026-12-05.md). Il documento separa i risultati [P] già dimostrati dai passaggi [O] ancora da costruire e definisce i test successivi senza promuovere risultati numerici a teoremi.
+
+
 # PARTE II — GEOMETRIA SPINORIALE E SPETTRALE
 
 ## Capitolo 10 — Gruppo binario icosaedrale 2I e quoziente di Poincaré

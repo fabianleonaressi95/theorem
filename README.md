@@ -13,6 +13,7 @@ It brings together source literature, manuscript records, reproducible computati
 - **Cards:** the current theorem tree contains **311 Markdown records** under `theorems/` (including `theorems/spectral/`); the generated CSV and Markdown registers each contain 311 unique paths. The current status distribution remains heuristic and must be read with its epistemic caveat.
 - **Known numbering issue:** legacy display IDs are still reused by multiple files. Explicit dependency metadata now resolves to exact theorem paths; bare display IDs must not be used as unique keys. The register preserves the display ID and a unique `record_key` (the full filename stem). Renumbering theorem titles remains an author decision.
 - **Explicit dependencies:** [the 5 December 2026 audit](docs/EXPLICIT_DEPENDENCY_AUDIT_2026-12-05.md) records 185 declared references: all 185 resolve to exact paths, with zero ambiguous or unresolved references. The historical T095 adapter is implemented in T094 and its two-core fixture.
+- **Explicit dependencies:** [the 5 December 2026 audit](docs/EXPLICIT_DEPENDENCY_AUDIT_2026-12-05.md) records 188 declared references: 185 resolved to exact paths, zero ambiguous and three unresolved `T095` references. Incidental ID mentions in prose are not dependencies.
 - **Reproduce checks:** `python3 -m pytest tests/` (unit tests), `python3 scripts/check_theorem_register.py` (register consistency), plus per-workflow audit scripts under `scripts/` and `audits/`.
 - **Declared limits:** no card is EXPERIMENTALLY VALIDATED; numerical audits are not proofs; quarantined/unverified material is preserved under `archive/` rather than deleted.
 
@@ -802,6 +803,9 @@ The MQ programme records exact quantum-tetrahedron results (MQ-002/003) and a fi
 - [Discrete Cartan construction proposal](research/DISCRETE_CARTAN_Q6_PSU_ANTITWIN_CONSTRUCTION_PROPOSAL_2026-11-27.md) — defines Lorentz links, edge coframes, face holonomy, transported coframe closure, gauge covariance, Bianchi obligations, spin-lift gates and the separation of Riemann–Cartan, teleparallel and torsion-free branches. Status: proposal/open, not a proved physical bridge.
 
 The Cartan proposal now includes an exact affine Poincare boundary identity on a tetrahedral 3-cell, with its finite-complex audit in the companion implementation repository. The identity is not promoted to a continuum Bianchi theorem.
+
+- **Explicit theorem dependencies:** dependencies are taken only from declared card-header metadata, not incidental T### mentions in prose. Resolved references use exact `theorems/...md` paths; unresolved and ambiguous references remain explicit in the generated register.
+- **Dependency provenance audit:** [5 December 2026 report](docs/EXPLICIT_DEPENDENCY_AUDIT_2026-12-05.md); source-declared references are provenance links, not independently established logical implications.
 
 ## Ecosystem
 

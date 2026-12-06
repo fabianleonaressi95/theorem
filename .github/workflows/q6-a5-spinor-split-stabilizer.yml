@@ -1,0 +1,38 @@
+name: Q6 A5 spinor-split stabilizer
+
+on:
+  push:
+    paths:
+      - "audits/t121_q6_a5_three_plus_three_prime.py"
+      - "audits/q6_a5_four_plus_two_stabilizer.py"
+      - "audits/q6_clifford_4plus2_exact.py"
+      - "tests/test_q6_a5_four_plus_two_stabilizer.py"
+      - "tests/test_q6_clifford_4plus2_exact.py"
+      - ".github/workflows/q6-a5-spinor-split-stabilizer.yml"
+  pull_request:
+    paths:
+      - "audits/t121_q6_a5_three_plus_three_prime.py"
+      - "audits/q6_a5_four_plus_two_stabilizer.py"
+      - "audits/q6_clifford_4plus2_exact.py"
+      - "tests/test_q6_a5_four_plus_two_stabilizer.py"
+      - "tests/test_q6_clifford_4plus2_exact.py"
+      - ".github/workflows/q6-a5-spinor-split-stabilizer.yml"
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Run exact Clifford module audit
+        run: python audits/q6_clifford_4plus2_exact.py
+      - name: Run exact A5 orbit-stabilizer audit
+        run: python audits/q6_a5_four_plus_two_stabilizer.py
+      - name: Run focused regression tests
+        run: |
+          python -m pip install pytest
+          python -m pytest -q tests/test_q6_a5_four_plus_two_stabilizer.py tests/test_q6_clifford_4plus2_exact.py
