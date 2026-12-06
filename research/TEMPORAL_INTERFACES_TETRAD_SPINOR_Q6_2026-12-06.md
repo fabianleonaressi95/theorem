@@ -240,3 +240,17 @@ B=\frac{E_0}{2}\left(\frac{\epsilon_1}{\epsilon_2}-\sqrt{\frac{\epsilon_1\mu_1}{
 Here \(A\) and \(B\) are the positive- and negative-frequency temporal branches in the stated Fourier convention. The code is an analytic matching/reference solver, not a finite-difference time-domain integrator and not a model of the detailed femtosecond material response in the Technion experiment.
 
 The tests cover no-quench recovery, \(\mathbf D\)/\(\mathbf B\) continuity for permittivity and permeability quenches, interface reconstruction, propagation-direction sign, and invalid inputs. A GitHub Actions workflow was added. **Execution status:** workflow has been configured; passing CI is not claimed until GitHub reports a completed successful run.
+
+
+## 12. Finite Q6 constitutive jump map
+
+A first finite-cochain analogue is now implemented in `src/q6_temporal_maxwell_interface.py`, with tests in `tests/test_q6_temporal_maxwell_interface.py` and workflow `.github/workflows/q6-temporal-maxwell-interface.yml`. It uses the repository's existing cubical Q6 complex \(C^0\cong\mathbb R^{64}\), \(C^1\cong\mathbb R^{192}\), \(C^2\cong\mathbb R^{240}\), with \(D_0:C^0\to C^1\) and \(D_1:C^1\to C^2\), and checks \(D_1D_0=0\).
+
+The cochain-level constitutive data are positive-definite operators \(M_\epsilon:C^1\to C^1\) and \(M_\mu:C^2\to C^2\). For pre-interface cochains \(E_-,H_-\), define \(D_-=M_{\epsilon,-}E_-\) and \(B_-=M_{\mu,-}H_-\). The ideal temporal update holds \(D,B\) fixed and solves
+\[
+E_+=M_{\epsilon,+}^{-1}D_-,\qquad
+H_+=M_{\mu,+}^{-1}B_-.
+\]
+The tests cover scalar and anisotropic SPD constitutive operators, no-quench recovery, input validation, and numerical preservation of the matched cochains.
+
+**Important limitation:** this is a finite-dimensional constitutive jump map, not a complete Q6 Maxwell time evolution, not a temporal-scattering solver on Q6, and not yet a gauge-covariant Lorentzian/spinorial discretization. In particular, it does not define vertex tetrads or \(Spin^+(3,1)\) edge transports. Those remain open. No continuum limit is claimed.
