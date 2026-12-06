@@ -101,7 +101,7 @@ D_k=\bar L_{\mathrm{Q6},k}-\bar L_{\mathrm{comparator},k}.
 \]
 It reports the mean paired difference, a percentile paired-bootstrap 95% interval (20,000 resamples), and a two-sided paired sign-flip Monte Carlo p-value (20,000 draws). Holm correction is applied across the eight workload/comparator tests.
 
-AIC/BIC are also recalculated on the 360 run-level log mean latencies, comparing null, topology-only, workload-only and additive topology-plus-workload Gaussian models. This avoids treating the 23,040 correlated flow records as independent observations for model selection.
+AIC/BIC are recalculated on the 360 run-level log mean latencies using Gaussian maximum likelihood with a seed-block random intercept: each seed contributes a 12-run block (3 topologies × 4 workloads). This avoids treating the 23,040 correlated flow records as independent observations. The estimated random-intercept variance ratio is at the zero boundary in this run; paired contrasts are nevertheless computed within seed.
 
 ## 6. Reproducibility and interpretation
 
@@ -118,7 +118,7 @@ The self-test checks the exact 64/192/240 counts, all 192 edge-to-face incidence
 
 ## 7. First replicated run: observed simulator results
 
-GitHub Actions run **47682784796** completed successfully on 2026-12-06. The exact incidence/routing tests passed and the benchmark artifact was uploaded. Design realised:
+GitHub Actions run **47683363118** completed successfully on 2026-12-06. The exact incidence/routing tests passed (5 tests) and the benchmark artifact was uploaded. This run uses the seed-block random-intercept likelihood for AIC/BIC. Design realised:
 - 30 seeds per cell;
 - 360 run-level observations;
 - 23,040 raw flow-level latency records;
@@ -150,18 +150,18 @@ All values are cycles per flow, averaged first within each 64-flow run and then 
 
 All eight intervals lie below zero. The sign-flip Monte Carlo estimate reached its finite-draw floor (raw \(p=1/20001\), approximately \(5.0\times10^{-5}\)); Holm adjustment across eight tests gives approximately \(4.0\times10^{-4}\). These are simulator-conditional paired results, not empirical hardware p-values.
 
-### AIC/BIC on the 360 independent run-level summaries
+### AIC/BIC on 360 run-level summaries in 30 paired seed blocks
 
 Response: log run mean latency. Gaussian models:
 
-| Model | Parameters incl. variance | AIC | BIC | \(R^2\) |
+| Model | Parameters incl. variances | AIC | BIC | Descriptive marginal R² |
 |---|---:|---:|---:|---:|
-| Null | 2 | 807.191 | 814.963 | 0.000 |
-| Topology only | 4 | 640.645 | 656.190 | 0.377 |
-| Workload only | 5 | 495.692 | 515.122 | 0.586 |
-| **Additive topology + workload** | **7** | **-373.105** | **-345.903** | **0.963** |
+| Null | 3 | 809.191 | 820.849 | 0.000 |
+| Topology only | 5 | 642.645 | 662.076 | 0.377 |
+| Workload only | 6 | 497.692 | 521.008 | 0.586 |
+| **Additive topology + workload** | **8** | **-371.105** | **-340.017** | **0.963** |
 
-The additive model is preferred among these four candidates. The strong \(R^2\) is conditional on this simplified queueing model and the selected workloads.
+The additive model is preferred among these four candidates. The fitted seed random-intercept variance ratio is zero (boundary estimate) for all four candidates. The R² is descriptive and conditional on this simplified queueing model and the selected workloads.
 
 ### Interpretation
 
@@ -176,4 +176,4 @@ The CI artifact contains:
 - \`q6_fabric_run_summaries.csv\` — all 360 seed-level run summaries;
 - \`q6_fabric_inferential_summary.json\` — exact mapping checks, AIC/BIC and paired inference.
 
-Artifact run: https://github.com/fabianleonaressi95/theorem/actions/runs/47682784796
+Artifact run: https://github.com/fabianleonaressi95/theorem/actions/runs/47683363118
