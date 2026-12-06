@@ -1,0 +1,360 @@
+# Jones–Stokes–Q6 intertwiner: formal audit
+
+**Date:** 6 December 2026
+**Status:** complete mathematical audit; every claim below is either
+proved, certified by exact/arbitrary-precision linear algebra in
+`scripts/audit_jones_stokes_q6_intertwiner.py`, or explicitly marked
+OPEN/CONDITIONAL.
+**Related sources:** `rgs-qlg-quaternion-bridge/docs/PELLIS_B_TWO_SHEET_SELF_ADJOINT_OPERATORS.md`,
+`PELLIS_C_D6_CHANNEL_INTERTWINER.md`,
+`PELLIS_D_RGS_PSU_PRISM_INTEGRATION.md`,
+`src/pellis_su2_fibre.py`, `src/fibonacci_d6_channel_intertwiner.py`,
+`src/pellis_d6_commutant.py`, `src/pellis_d6_operator_gate.py`.
+
+---
+
+## 1. Definitions
+
+**Jones space.**  $V_J=\mathbb C^2$ with orthonormal basis
+$\{|0\rangle,|1\rangle\}$.  The spin-flip antiunitary is
+\[
+\Theta=i\sigma_2K,\qquad
+\sigma_2=\begin{pmatrix}0&-i\\ i&0\end{pmatrix},\qquad
+Kz=\bar z\ \text{componentwise}.
+\]
+Since $i\sigma_2=\begin{pmatrix}0&1\\-1&0\end{pmatrix}=:\varepsilon$
+is **real**, we may write $\Theta=\varepsilon K$ with $\varepsilon$
+real orthogonal, $\varepsilon^2=-I_2$.
+
+**Q6 two-sheet mode space.**  $V_Q=\mathbb C^2_{\rm sheet}\otimes
+\mathbb C^3_{\rm mode}\cong\mathbb C^6$ with basis
+$f_{\epsilon,j}=|\epsilon\rangle\otimes|j\rangle$,
+$\epsilon\in\{0,1\}$, $j\in\mathbb Z_3$.  This is exactly the channel
+space $\mathcal K_{\rm ch}$ of Pellis C.  The sheet-exchange
+involution is
+\[
+\tau=\sigma_x\otimes I_3,\qquad \sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+
+**Candidate embedding.**  $\Phi(J)=J\otimes m_2$ for a fixed unit
+vector $m_2\in\mathbb C^3$; it is a linear isometry onto the complex
+subspace $W_{m_2}=\mathbb C^2\otimes\mathbb C m_2$.
+
+**Stokes antipode.**  $s:\mathbb{CP}^1\to\mathbb{CP}^1$,
+$s(\Theta J)=-s(J)$, where $s$ is the Bloch-sphere representative.
+On the Bloch sphere the antipodal map $\mathbf n\mapsto-\mathbf n$ is
+implemented by $\Theta$ up to phase; this is the standard
+$pseudoreal$ antipode of the defining $SU(2)$ representation.
+
+---
+
+## 2. Lemma (properties of $\Theta$ and $\tau$) — PROVED, certified
+
+(i) $\Theta$ is antiunitary: $\Theta(\lambda\psi)=\bar\lambda\Theta\psi$
+and $\langle\Theta u,\Theta v\rangle=\overline{\langle u,v\rangle}$.
+Indeed $\Theta=\varepsilon K$ with $\varepsilon$ real orthogonal, so
+$\langle\varepsilon Ku,\varepsilon Kv\rangle=\langle Ku,Kv\rangle
+=\overline{\langle u,v\rangle}$.
+
+(ii) $\Theta^2=\varepsilon K\varepsilon K=\varepsilon\bar\varepsilon
+K^2=\varepsilon^2=-I_2$, because $\varepsilon$ is real.  Hence
+$\Theta^4=I$ and $\Theta$ generates a copy of $\mathbb Z_4$ acting
+antiunitarily; $-I$ is the fermionic sign.
+
+(iii) $\Theta i=-i\Theta$ (antilinearity).
+
+(iv) $\tau^2=(\sigma_x^2)\otimes I_3=I_6$; $\tau^*=\tau$; $\tau$ is a
+unitary self-adjoint involution with eigenvalues $+1$ (eigenspace
+$\mathcal K_+$, $\dim3$) and $-1$ ($\mathcal K_-$, $\dim3$), the
+symmetric/antisymmetric sheet combinations of Pellis C §1.
+
+(v) In the D6 channel representation of Pellis C,
+$\rho(r^3)=\sigma_x\otimes I_3=\tau$: the sheet exchange **is** the
+half-turn of the six-orbit, i.e. the antipodal complement on the
+selected orbit (Pellis C §3, PROVED there in T150).
+
+*Certificate:* `check_actions()` — all residuals exactly $0$
+(antiunitarity, $\Theta^2=-I$, $\tau^2=I$, spectrum $\{\pm1\}$ with
+multiplicity $3$).
+
+---
+
+## 3. Theorem (parity obstruction) — PROVED
+
+**Theorem 1.**  Let $\Phi:V_J\to V_Q$ be any $\mathbb R$-linear map
+which is either complex-linear or conjugate-linear.  Then
+\[
+\Phi\Theta=\tau\Phi\quad\text{or}\quad \tau\Phi=\Phi\Theta
+\ \Longrightarrow\ \Phi=0.
+\]
+
+*Proof.*  Write $\epsilon_T=+1$ if $\Phi$ is linear, $-1$ if
+antilinear, so $\Phi(\lambda v)=\lambda^{\epsilon_T}\Phi(v)$.
+The map $\Phi\Theta$ has parity $\epsilon_T\cdot(-1)=-\epsilon_T$
+(composition with the antilinear $\Theta$ flips linearity), while
+$\tau\Phi$ has parity $+1\cdot\epsilon_T=\epsilon_T$ ($\tau$ is
+linear).  If $\Phi\Theta=\tau\Phi$ as functions, the common map would
+have to satisfy $f(\lambda v)=\lambda^{\epsilon_T}f(v)$ and
+$f(\lambda v)=\lambda^{-\epsilon_T}f(v)$ for all
+$\lambda\in\mathbb C$; taking $\lambda=i$ gives
+$i^{\epsilon_T}f(v)=-i^{\epsilon_T}f(v)$, hence $f(v)=0$ for all $v$,
+hence $\Phi=0$ since $\tau$ is invertible.  The reversed equation is
+identical. $\square$
+
+**Corollary 1.1 (projective version).**  No intertwiner exists even up
+to a phase: if $\Phi\Theta=e^{i\theta(J)}\tau\Phi$ held with a
+$J$-dependent phase, the same parity argument applied to
+$\tilde\tau=e^{i\theta}\tau$ — which is still linear — forces
+$\Phi=0$ wherever the phase is locally constant; and a ray map
+$\mathbb{CP}^1\to\mathbb{CP}^5$ intertwining the induced actions would
+lift locally to such a $\Phi$, so it too is excluded.  The two
+actions are of different *type* (antiunitary vs unitary) and no phase
+can change that.
+
+**Corollary 1.2 (the squaring invariant).**  Independently of parity,
+any antiunitary $\Phi$ with $\Phi\Theta\Phi^{-1}=\tau$ would force
+$\tau^2=\Phi\Theta^2\Phi^{-1}=-I$, contradicting $\tau^2=+I$.  For
+antiunitary maps the square is phase-invariant
+($(e^{i\theta}A)^2=A^2$ because $A e^{i\theta}A^{-1}=e^{-i\theta}$),
+so even the projective version of *this* obstruction survives: the
+group $\langle\Theta\rangle\cong\mathbb Z_4$ and
+$\langle\tau\rangle\cong\mathbb Z_2$ are not isomorphic even
+projectively.
+
+*Certificate:* `check_no_intertwiner()` builds the realified
+$48\times24$ system for $L=A+iB$ and finds rank $24$, nullity $0$;
+`check_projective()` records the phase argument.
+
+---
+
+## 4. The candidate map fails — explicit counterexample
+
+Take $m_2=e_3=(0,0,1)^{\mathsf T}$ and $J=|0\rangle$.  Then
+\[
+\Phi(\Theta J)=\Theta J\otimes e_3=-|1\rangle\otimes e_3,\qquad
+\tau\Phi(J)=\sigma_x|0\rangle\otimes e_3=+|1\rangle\otimes e_3,
+\]
+so $\|\Phi(\Theta J)-\tau\Phi(J)\|=2$, the maximal possible residual.
+This is not an accident of the chosen $m_2$: by Theorem 1 **no**
+choice of $m_2$ and **no** $(\text{anti})$linear $\Phi$ works.
+
+*Certificate:* `check_candidate_map()`.
+
+---
+
+## 5. SU(2)-equivariance
+
+Give $V_J$ the defining representation $\rho$ of $SU(2)$ and $V_Q$
+the tensor action $\rho\otimes I_3$ (the mode factor inert) — the
+same convention as the fibre analysis of Pellis B.
+
+**Proposition 2.**  $\Phi(J)=J\otimes m$ is $SU(2)$-equivariant:
+$\Phi(\rho(g)J)=(\rho(g)\otimes I_3)\Phi(J)$ for every $g\in SU(2)$
+and every $m\in\mathbb C^3$.  *Proof:* immediate from
+$\rho(g)J\otimes m=(\rho(g)\otimes I_3)(J\otimes m)$.  $\square$
+
+So dimensional similarity plus equivariance hold simultaneously —
+and the intertwining still fails.  This is the precise sense in
+which "the same dimension does not imply representation equivalence".
+
+**Antiunitary maps.**  An antiunitary $T:V_J\to V_Q$ has the form
+$T(v)=Lv$ with $L:\mathbb C^2\to V_Q$ complex-linear and
+$\bar{\cdot}$ conjugation on the source.  $SU(2)$-equivariance
+$T\rho(g)=\rho_Q(g)T$ is equivalent to $L$ intertwining $\rho$ with
+$\rho_Q$; for $\rho_Q=\rho\otimes I_3$ the solutions are exactly
+$L(J)=J\otimes w$, $w\in\mathbb C^3$ (Schur: the multiplicity space
+is $\mathbb C^3$).  Such $T$ satisfies $T^2=+I$ on
+$\mathbb C^2\otimes\mathbb Rw$ — it **cannot** reproduce
+$\Theta^2=-I$ while remaining $SU(2)$-equivariant under
+$\rho\otimes I_3$.  If instead the sheet carries the conjugate
+representation $\bar\rho$, the map $T(J)=\overline{J}\otimes w$ is
+equivariant (verified: residual $0$), again with $T^2=+I$ on real
+$w$.
+
+*Certificates:* `check_su2()` — equivariance residuals exactly $0$
+for $\Phi$ under $\rho\otimes I_3$ and for $T$ under $\bar\rho\otimes
+I_3$; residual $1.55$ for $T$ under $\rho\otimes I_3$.
+
+---
+
+## 6. Theorem (existence after minimal modification) — PROVED, certified
+
+The obstruction is removed by changing **one** hypothesis: replace
+the unitary involution $\tau$ by the antiunitary
+\[
+\Sigma_0=(\varepsilon\otimes I_3)K_{V_Q},\qquad
+\Sigma_0^2=-I_6,
+\]
+and restrict to the complex subspace
+$W=\mathbb C^2\otimes\mathbb Cw$ with $w\in\mathbb R^3$ a unit vector.
+
+**Theorem 2.**  For real unit $w$:
+
+(i) $\Sigma_0$ preserves $W$;
+
+(ii) $\Phi_w(J)=J\otimes w$ satisfies
+$\Phi_w\Theta=\Sigma_0\Phi_w$ **exactly**;
+
+(iii) $\Phi_w$ is $SU(2)$-equivariant for the sheet action
+$\rho\otimes I_3$ — and also for $\bar\rho\otimes I_3$, because
+$\varepsilon g\varepsilon^{-1}=\bar g$ for $g\in SU(2)$ makes the two
+actions coincide through $\varepsilon$;
+
+(iv) $\Sigma_0|_W$ is antiunitary with $(\Sigma_0|_W)^2=-I_W$.
+
+*Proof.*  (i) For $J\otimes w\in W$,
+$\Sigma_0(J\otimes w)=\varepsilon KJ\otimes Kw=\Theta J\otimes w\in W$
+because $Kw=w$.  (ii)
+$\Sigma_0\Phi_w(J)=\varepsilon KJ\otimes w=\Theta J\otimes w
+=\Phi_w(\Theta J)$.  (iii) reduces to the identity
+$\varepsilon\bar g=g\varepsilon$ for $g\in SU(2)$, i.e.
+$\varepsilon g\varepsilon^{-1}=\bar g$, proved in Pellis B §3.1 by
+direct multiplication.  (iv) $(\Sigma_0)^2=(\varepsilon\otimes I_3)
+(\varepsilon\otimes I_3)=-I_6$ since $\varepsilon$ is real.
+$\square$
+
+*Certificates:* `check_modified_involution()` — $\Sigma_0^2=-I_6$,
+$W$-intertwiner residual $0$, $SU(2)$ residuals $0$ under both
+$\rho$ and $\bar\rho$.
+
+**Remark (what is lost).**  $\Sigma_0$ does **not** commute with the
+D6 rotation $r$ nor with $\tau=r^3$
+(`sigma0_comm_r = sigma0_comm_tau = 6.55\neq0$), but it **does**
+commute with the reflection $s=I_2\otimes F_3$
+(`sigma0_comm_s=0`), because $s$ acts only through the real
+permutation $F_3$ on the mode factor.  The surviving symmetry is the
+$\mathbb Z_2$ reflection, not the $C_6$ rotation: the spin-flip
+antiunitary and the $C_3$ mode cycling are mutually exclusive on
+this space.
+
+---
+
+## 7. Theorem (D6 obstruction) — PROVED, EXACT_CERTIFICATE
+
+**Theorem 3.**  On $V_Q=\mathbb C^2\otimes\mathbb C^3$ with the D6
+channel action of Pellis C ($r^2=I_2\otimes C_3$,
+$r^3=\sigma_x\otimes I_3=\tau$, $s=I_2\otimes F_3$), there is **no**
+antiunitary $\Sigma=AK$ ($A$ complex-linear) such that
+$[\Sigma,\rho_{D_6}(g)]=0$ for all $g$ and $\Sigma^2=-I_6$.
+
+*Proof.*  The representation is real (all matrices have integer
+entries), so $K$ commutes with every $\rho(g)$ and
+$[\Sigma,\rho(g)]=[A,\rho(g)]K$; thus $A$ must lie in the commutant
+$\mathcal C=\{X:[X,\rho(r)]=[X,\rho(s)]=0\}$.  An exact symbolic
+computation (sympy, integer matrices, rational nullspace) gives
+\[
+\dim_{\mathbb C}\mathcal C=4,\qquad \mathcal C\text{ commutative}.
+\]
+A commutative commutant means every isotypic component of the
+representation has multiplicity one, so $A$ acts as a scalar
+$\lambda_\alpha$ on each of the four irreducible subspaces
+$V_\alpha$ (dimensions $1,1,2,2$).  All irreps of $D_6$ are real, so
+each $V_\alpha$ is stable under $K$ and $\bar A$ acts there as
+$\bar\lambda_\alpha I$.  Hence
+\[
+A\bar A\big|_{V_\alpha}=|\lambda_\alpha|^2 I_{V_\alpha}\ge0,
+\]
+which can never equal $-I$.  Therefore $\Sigma^2=A\bar A=-I_6$ is
+impossible inside the D6 commutant.  $\square$
+
+*Certificates:* exact sympy nullspace (dimension $4$, commutativity
+verified on all pairs of basis elements, traces
+$\chi(r)=\chi(r^2)=\chi(r^3)=0$, $\chi(s)=2$); numerical check that
+the spectrum of $A\bar A$ stays non-negative on $200$ random
+commutant elements (minimum eigenvalue $+0.006$).
+
+**Corollary 3.1.**  The Jones spin-flip $\Theta$ and the Stokes sheet
+exchange $\tau$ belong to incompatible symmetry classes on $V_Q$:
+imposing full $D_6$ covariance forbids any antiunitary squaring to
+$-I$, while $\Theta$ requires exactly that.  Any bridge must either
+(i) break the $C_6$ rotation symmetry (keep only the reflection $s$,
+as in Theorem 2), (ii) enlarge the space so that a multiplicity
+$\ge2$ isotypic component appears (e.g. $V_Q\otimes\mathbb C^2$,
+where the commutant acquires $M_2(\mathbb C)$ blocks that do contain
+complex structures), or (iii) abandon the requirement that the
+antiunitary commute with the symmetry group.
+
+---
+
+## 8. Classification of the correspondence
+
+| Setting | Intertwiner $\Phi\Theta=\tau'\Phi$ | Status |
+|---|---|---|
+| All of $V_J\to V_Q$, $\tau'=\tau$ | none, any linearity, even projective | **PROVED impossible** (Thm 1) |
+| Subspace $W=\mathbb C^2\otimes\mathbb Cw$, $w$ real, $\tau'=\Sigma_0|_W$ | $\Phi_w(J)=J\otimes w$, $SU(2)$-equivariant | **PROVED** (Thm 2) |
+| Any map commuting with full $D_6$ and $\Sigma^2=-I$ | none | **PROVED impossible** (Thm 3) |
+| Six-state orbit level (Pellis C) | $\tau=r^3$ is the sheet exchange/antipodal complement; $\Theta$ has no $D_6$-equivariant avatar | **analogical only** |
+
+The orbit-level statement deserves precision: on the six selected
+hexagram states, the antipodal complement *is* the permutation
+$r^3=\sigma_x\otimes I_3$ (Pellis C §3, proved in T150).  That is a
+**unitary permutation** of order two — the bosonic sheet exchange —
+not the fermionic spin-flip $\Theta$ of order four.  The two notions
+of "antipode" coincide on the orbit only because the orbit
+representation is real and contains no complex structure; this is
+exactly what Theorem 3 quantifies.
+
+---
+
+## 9. Minimal hypothesis modifications, ranked
+
+1. **Change the involution, keep everything else** (Theorem 2):
+   $\tau\to\Sigma_0$ on a real-mode subspace $W$.  Cost: lose $C_6$/D6
+   rotation covariance; keep reflection $s$ and $SU(2)$.
+2. **Enlarge the multiplicity space**: $V_Q\otimes\mathbb C^m$ with
+   $m\ge2$ gives commutant blocks $M_m(\mathbb C)$ containing
+   complex structures $J^2=-I$; then a $D_6$-equivariant antiunitary
+   with square $-I$ exists (conditional on choosing one — not unique).
+3. **Restrict to the orbit/subspace where the symmetry is only
+   $\mathbb Z_2$**: then $\tau$ itself is the correct object and no
+   antiunitary is needed — but the Jones/Stokes fermionic content is
+   abandoned.
+4. **Give up equivariance**: an antiunitary intertwiner exists
+   trivially once no symmetry is imposed (any two antiunitary
+   structures of the same square are conjugate), but it carries no
+   predictive content.
+
+---
+
+## 10. SL(2,$\mathbb C$) extension — OPEN/CONDITIONAL
+
+$\Theta=i\sigma_2K$ is anti-holomorphic: it does not extend to a
+$\mathbb C$-linear representation of $SL(2,\mathbb C)$.  Finite-dimensional
+representations of $SL(2,\mathbb C)$ are polynomial
+$\mathrm{Sym}^k(\mathbb C^2)$; the antiunitary $\Theta$ defines a
+real structure compatible with the maximal compact $SU(2)$ only.
+Promoting the intertwiner to $SL(2,\mathbb C)$ would require either a
+real form of $SL(2,\mathbb C)$ (e.g. $SU(1,1)$, changing the sign of
+the invariant form) or an infinite-dimensional unitary
+representation — neither is determined by the data here.  Status:
+**OPEN**; no arbitrary degrees of freedom were introduced.
+
+---
+
+## 11. Epistemic ledger
+
+| Claim | Status |
+|---|---|
+| $\Theta^2=-I$, $\Theta$ antiunitary, $\Theta^4=I$ | PROVED + certified |
+| $\tau^2=I$, $\tau=\tau^*$, spectrum $\{\pm1\}^{(3)}$ | PROVED + certified |
+| $\rho(r^3)=\tau$ on the D6 channel space | PROVED (Pellis C, T150) |
+| No $(\text{anti})$linear intertwiner $\Phi\Theta=\tau\Phi$ | PROVED (Thm 1) + certified nullity 0 |
+| No projective/ray intertwiner | PROVED (Cor 1.1–1.2) |
+| $\Phi(J)=J\otimes m_2$ counterexample, residual 2 | certified |
+| $\Phi$ $SU(2)$-equivariant under $\rho\otimes I_3$ | PROVED + certified |
+| Modified $\Sigma_0$, subspace $W$, exact intertwiner | PROVED (Thm 2) + certified |
+| $\Sigma_0$ $SU(2)$-equivariant on $W$ | PROVED + certified |
+| $\Sigma_0$ commutes with $s$, not with $r,\tau$ | certified |
+| No $D_6$-equivariant antiunitary with $\Sigma^2=-I$ | PROVED (Thm 3) + EXACT certificate (dim 4, commutative) |
+| Orbit-level correspondence Jones↔Stokes | analogical, not an intertwiner |
+| $SL(2,\mathbb C)$ extension | OPEN |
+
+## 12. Reproducibility
+
+```bash
+python3 scripts/audit_jones_stokes_q6_intertwiner.py
+python3 -m unittest tests.test_jones_stokes_q6_intertwiner
+```
+
+The exact commutant certificate (sympy, rational nullspace over the
+integer matrices of Pellis C) is reproduced in the test file.
