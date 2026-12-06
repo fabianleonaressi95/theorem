@@ -1,0 +1,83 @@
+%=====================================================================
+%  CAPITOLO 1 -- Il registro dei teoremi
+%=====================================================================
+\chapter{The theorem registry}
+\label{ch:registry}
+
+The programme maintains a master registry of all certified
+records. This chapter summarizes its structure and distribution;
+the full 311-record table is generated automatically from the
+CSV and reproduced in the programme's appendix. Here we give the
+thematic organization and the status distribution.
+
+\section{Registry structure}
+
+\begin{definition}[Record]
+A \emph{record} is a single certified result in the programme's
+master register \texttt{THEOREM\_MASTER\_REGISTER.csv}: it has a
+unique ID (e.g.\ \texttt{T001}, \texttt{T131}), a statement, a
+proof or certificate, a status label, and dependencies on other
+records. The register contains \textbf{311 records}.
+\end{definition}
+
+\begin{theorem}[Registry statistics]
+\label{thm:regstats}
+The 311 records distribute over the numbered series
+\texttt{T001}--\texttt{T170} (168 distinct numbers, with
+historical duplicate IDs for some subjects) plus non-numbered
+records (\texttt{C60\_*}, \texttt{TSMR-*}, \texttt{M*},
+\texttt{EQC-*}, \texttt{MQM*}, and related prefixes). The status
+distribution is dominated by \EXACT{} and \NUM{} certificates,
+with a minority of \COND{}, \MOD{}, and \OPEN{} records.
+\end{theorem}
+
+\begin{proof}[Proof status]
+These are counts of the register file, not mathematical
+theorems; we state them as \STATUS{data}. The authoritative
+source is the CSV itself; the counts here are a snapshot and may
+drift as records are added.
+\hfill\(\square\)
+\end{proof}
+
+\section{Thematic distribution}
+
+The records cluster into the following areas, matching the
+volume structure of this monograph:
+
+\begin{center}
+\begin{tabular}{p{5.5cm}p{3cm}p{5cm}}
+\toprule
+Area & Volume & Representative records\\
+\midrule
+Geometric foundations, \(\varphi\), \(2I\), space forms &
+Vol.~I & T001--T020 (foundational), McKay/ADE records\\
+Two-sheet / PSU--Anti-Twin structure & Vol.~I & PSU, Q-ball,
+QAT records\\
+Hypercube combinatorics, homology, spectra & Vol.~II & Q6
+spectrum, chain ranks, Hodge records\\
+Spin glasses, lattice gauge, Nielsen--Ninomiya & Vols.~II--III &
+EA, SK, TAP, Parisi, Wilson, Nielsen--Ninomiya records\\
+FEEC, Whitney, refinement, kernel exception & Vol.~III &
+Prolongation audits, coexact projection records\\
+RGS-188D, PRISM, quaternion bridge & Vols.~IV--V & S01--S51
+suite, Pellis dossiers, Mosco records\\
+Spin geometry, \(\eta\)-invariants, torsion & Vol.~IV &
+T040--T046, Dirac-on-space-forms records\\
+Transport, Green--Kubo, response & Vol.~IV & T131--T138\\
+Polyhedral models, quadrature, swimmers & Vol.~IV & T128--T130,
+jitterbug/Duffy audits\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remark}[Reading the registry]
+The registry is not a list of proved theorems in the classical
+sense: it is a list of \emph{certified statements}, each with an
+explicit epistemic status. A record marked \EXACT{} has a
+complete proof or an exact-arithmetic certificate; \NUM{} has a
+reproducible numerical certificate; \COND{} depends on stated
+hypotheses; \MOD{} is a model construction; \OPEN{} is a
+conjecture or unresolved problem. The volumes of this monograph
+reorganize these records by mathematical area rather than by
+chronology.
+\end{remark}
