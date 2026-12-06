@@ -114,3 +114,66 @@ python experiments/networking/q6_64_fabric_inferential.py --seeds 30 --draws 200
 The self-test checks the exact 64/192/240 counts, all 192 edge-to-face incidences, and all 4096 ordered source/destination Q6 routes. The workflow uploads the raw per-flow CSV, run summaries and JSON inference report.
 
 **Interpretive limit:** independent seeds quantify stochastic variability of this specified simulator. They do not measure hardware manufacturing variability, real network traffic variability, or the effect of omitted switch arbitration, finite buffers, packet sizes, link bandwidths, flow control and physical topology. Hardware claims require calibration and repeated measurements on a real implementation.
+
+
+## 7. First replicated run: observed simulator results
+
+GitHub Actions run **47682784796** completed successfully on 2026-12-06. The exact incidence/routing tests passed and the benchmark artifact was uploaded. Design realised:
+- 30 seeds per cell;
+- 360 run-level observations;
+- 23,040 raw flow-level latency records;
+- 20,000 bootstrap and 20,000 sign-flip draws for each paired contrast.
+
+### Mean run latency across 30 seeds
+
+| Workload | Q6-face-aware | Torus-4x4x4 | FatTree-64 |
+|---|---:|---:|---:|
+| uniform | 3.384 | 3.893 | 7.363 |
+| hotspot | 9.430 | 13.855 | 36.479 |
+| all-to-all-permutation | 3.197 | 3.599 | 6.633 |
+| gather-broadcast-proxy | 5.333 | 7.767 | 21.385 |
+
+All values are cycles per flow, averaged first within each 64-flow run and then across 30 seed replicates.
+
+### Paired Q6-minus-comparator differences
+
+| Workload | Comparator | Mean difference | Paired bootstrap 95% interval | Holm-adjusted p |
+|---|---|---:|---:|---:|
+| uniform | Torus | -0.509 | [-0.656, -0.357] | 0.00040 |
+| uniform | FatTree | -3.979 | [-4.103, -3.843] | 0.00040 |
+| hotspot | Torus | -4.425 | [-5.079, -3.759] | 0.00040 |
+| hotspot | FatTree | -27.049 | [-27.342, -26.749] | 0.00040 |
+| all-to-all-permutation | Torus | -0.403 | [-0.500, -0.297] | 0.00040 |
+| all-to-all-permutation | FatTree | -3.436 | [-3.527, -3.342] | 0.00040 |
+| gather-broadcast-proxy | Torus | -2.434 | [-2.545, -2.329] | 0.00040 |
+| gather-broadcast-proxy | FatTree | -16.052 | [-16.302, -15.833] | 0.00040 |
+
+All eight intervals lie below zero. The sign-flip Monte Carlo estimate reached its finite-draw floor (raw \(p=1/20001\), approximately \(5.0\times10^{-5}\)); Holm adjustment across eight tests gives approximately \(4.0\times10^{-4}\). These are simulator-conditional paired results, not empirical hardware p-values.
+
+### AIC/BIC on the 360 independent run-level summaries
+
+Response: log run mean latency. Gaussian models:
+
+| Model | Parameters incl. variance | AIC | BIC | \(R^2\) |
+|---|---:|---:|---:|---:|
+| Null | 2 | 807.191 | 814.963 | 0.000 |
+| Topology only | 4 | 640.645 | 656.190 | 0.377 |
+| Workload only | 5 | 495.692 | 515.122 | 0.586 |
+| **Additive topology + workload** | **7** | **-373.105** | **-345.903** | **0.963** |
+
+The additive model is preferred among these four candidates. The strong \(R^2\) is conditional on this simplified queueing model and the selected workloads.
+
+### Interpretation
+
+In this 64-router graph model, Q6-face-aware has lower mean simulated latency than both degree-matched Torus-4x4x4 and the declared FatTree-64 reference in all four tested traffic patterns. The improvement against the torus ranges from approximately 11.2% (all-to-all permutation) to 31.9% (hotspot); against FatTree-64 it ranges from approximately 51.8% to 75.1%.
+
+This is a result of the **specified model**, not a hardware performance claim. The simulator still assumes one packet per directed link per cycle, time-zero injection, store-and-forward serialization and omits finite buffers, arbitration, packet sizes, link-rate asymmetry and physical switch implementation. The next validation step is an implementation-level model with those effects and independent hardware or cycle-accurate simulator measurements.
+
+### Artifact
+
+The CI artifact contains:
+- \`q6_fabric_flow_latencies.csv\` — all 23,040 per-flow records;
+- \`q6_fabric_run_summaries.csv\` — all 360 seed-level run summaries;
+- \`q6_fabric_inferential_summary.json\` — exact mapping checks, AIC/BIC and paired inference.
+
+Artifact run: https://github.com/fabianleonaressi95/theorem/actions/runs/47682784796
