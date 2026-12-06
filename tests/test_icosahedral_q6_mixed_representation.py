@@ -62,4 +62,8 @@ def test_equivariant_chain_map_on_vertices_and_edges():
     assert result["face_boundary_annihilation_residual"] < 1e-8
     assert result["spatial_equivariance_residual"] < 1e-8
     assert result["internal_equivariance_residual"] < 1e-8
+    assert result["source_boundary_ranks"] == [63, 129]
+    assert result["source_cycle_space_dimension"] == 129
+    assert result["source_betti_1"] == 0
+    assert result["source_betti_2"] == 111
     assert result["transferred_source_cycle_rank"] == 0
