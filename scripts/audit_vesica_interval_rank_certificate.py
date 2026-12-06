@@ -194,8 +194,7 @@ def exact_positive_lower_bound(x):
     return -value if sign else value
 
 
-def choose_minor(poly_matrix):
-    mid = 0.5
+def choose_minor(poly_matrix, mid=0.5):
     A = np.array([[eval_float(poly_matrix[i][j], mid) for j in range(N)] for i in range(N)])
     _, _, col_piv = qr(A, pivoting=True, mode="economic")
     cols = list(map(int, col_piv[:RANK_TARGET]))
@@ -243,24 +242,48 @@ def interval_lu_minor(poly_matrix, rows, cols, lo, hi):
     return True, str(min_pivot_lower), n
 
 
-def certify(poly_matrix, rows, cols, max_depth=8):
+def certify(poly_matrix, max_depth=8):
+    """Cover the closed interval with locally selected, interval-certified minors.
+
+    A single fixed minor can vanish even when the matrix retains full target
+    rank, simply because another maximal minor is needed in that parameter
+    region.  Re-select rows and columns at each subinterval midpoint, then use
+    outward-rounded interval LU to certify that local minor is nonzero on the
+    entire closed subinterval.  The accepted closed intervals form a cover.
+    """
     pending = [(float(LOWER), float(UPPER), 0)]
     accepted = []
     failed = []
     while pending:
         lo, hi, depth = pending.pop()
+        mid = (lo + hi) / 2.0
+        rows, cols, smin, smax = choose_minor(poly_matrix, mid)
         ok, pivot_lower, stage = interval_lu_minor(poly_matrix, rows, cols, lo, hi)
         if ok:
             accepted.append({
-                "lo": lo, "hi": hi,
+                "lo": lo,
+                "hi": hi,
+                "minor_rows": rows,
+                "minor_columns": cols,
+                "midpoint_minor_singular_values": {
+                    "smallest": smin,
+                    "largest": smax,
+                },
                 "minimum_pivot_abs_lower_bound_exact": pivot_lower,
             })
         elif depth < max_depth:
-            mid = (lo + hi) / 2.0
             pending.append((mid, hi, depth+1))
             pending.append((lo, mid, depth+1))
         else:
-            failed.append({"lo": lo, "hi": hi, "failed_pivot_index": stage})
+            failed.append({
+                "lo": lo,
+                "hi": hi,
+                "failed_pivot_index": stage,
+                "minor_rows": rows,
+                "minor_columns": cols,
+            })
+    accepted.sort(key=lambda item: item["lo"])
+    failed.sort(key=lambda item: item["lo"])
     return accepted, failed
 
 
@@ -268,16 +291,17 @@ def main():
     start = time.time()
     J, refs = build_polynomial_jacobian()
     polys = to_poly_matrix(J)
-    rows, cols, smin, smax = choose_minor(polys)
-    accepted, failed = certify(polys, rows, cols)
+    rows, cols, smin, smax = choose_minor(polys, 0.5)
+    accepted, failed = certify(polys)
     report = {
         "status": "CERTIFIED_RANK_AT_LEAST_113" if not failed else "NOT_CERTIFIED",
         "interval": [float(LOWER), float(UPPER)],
         "matrix": "120x120 polynomially equivalent hinge Jacobian",
         "minor_shape": [RANK_TARGET, RANK_TARGET],
-        "fixed_minor_rows": rows,
-        "fixed_minor_columns": cols,
-        "midpoint_minor_singular_values": {"smallest": smin, "largest": smax},
+        "initial_midpoint_minor_rows": rows,
+        "initial_midpoint_minor_columns": cols,
+        "initial_midpoint_minor_singular_values": {"smallest": smin, "largest": smax},
+        "minor_selection": "locally pivoted 113x113 minors, each independently certified on its closed subinterval",
         "accepted_interval_count": len(accepted),
         "failed_interval_count": len(failed),
         "accepted_intervals": accepted,
@@ -297,12 +321,13 @@ def main():
         ),
         "reference_basis_count": len(refs),
         "scope": (
-            "A successful interval LU certificate proves the selected 113x113 minor "
-            "does not vanish over the closed interval. This establishes rank >=113 "
-            "there. A separate exact proof of rank <=113 over the whole interval is "
+            "Each accepted closed subinterval has a locally selected 113x113 minor "
+            "whose nonvanishing is proved by outward-rounded interval LU. The accepted "
+            "subintervals cover [1/4,3/4], establishing rank >=113 throughout that "
+            "interval. A separate exact proof of rank <=113 over the whole interval is "
             "still required before claiming constant rank 113."
         ),
-        "epistemic_status": "OUTWARD_ROUNDED_INTERVAL_MINOR_CERTIFICATE" if not failed else "ALGEBRAIC_REFORMULATION_WITH_INCOMPLETE_INTERVAL_CERTIFICATE",
+        "epistemic_status": "OUTWARD_ROUNDED_INTERVAL_MINOR_COVER_CERTIFICATE" if not failed else "ALGEBRAIC_REFORMULATION_WITH_INCOMPLETE_INTERVAL_CERTIFICATE",
         "elapsed_seconds": time.time()-start,
     }
     print(json.dumps(report, indent=2))
