@@ -1,6 +1,7 @@
 from audits.q6_mobius_zeta_heat import (
     EXPECTED,
     audit_q6_mobius_zeta_heat,
+    continuous_scale_heat_operator,
     mobius_sieve,
     q6_laplacians,
     root_dilation_character_ratio,
@@ -51,3 +52,20 @@ def test_scale_translation_is_the_zeta_eigenaction_not_root_dilation():
     ratio_at_4 = root_dilation_character_ratio(4.0, 2.0, 2)
     ratio_at_9 = root_dilation_character_ratio(9.0, 2.0, 2)
     assert ratio_at_4 != ratio_at_9
+
+
+def test_continuous_scale_semigroup_and_generator():
+    _, _, _, laplacians = q6_laplacians()
+    for laplacian in laplacians:
+        h2 = continuous_scale_heat_operator(laplacian, 2.0)
+        h3 = continuous_scale_heat_operator(laplacian, 3.0)
+        h6 = continuous_scale_heat_operator(laplacian, 6.0)
+        assert max(abs((h2 @ h3 - h6)).ravel()) < 2e-10
+
+        # Central difference with respect to u=log(r) at u=0:
+        # d/du exp(-u Delta)|_{u=0} = -Delta.
+        eps = 1e-6
+        hp = continuous_scale_heat_operator(laplacian, float(__import__("math").exp(eps)))
+        hm = continuous_scale_heat_operator(laplacian, float(__import__("math").exp(-eps)))
+        derivative = (hp - hm) / (2 * eps)
+        assert max(abs((derivative + laplacian)).ravel()) < 2e-7
