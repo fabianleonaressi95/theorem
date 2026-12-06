@@ -168,11 +168,53 @@ per mappare i collegamenti estesi su etichette Q6: i 6 vertici
 dell'esagono (3 M + 3 C) vs i 6 qubit di Q6 resta **ipotesi di lavoro,
 non dimostrata**.
 
-## 8. Cosa resta aperto
+## 8. Chiusura cinematica del meccanismo esteso — verificata
+
+Script: `scripts/audit_jitterbug_extended_kinematic_closure.py`.
+Test: `tests/test_jitterbug_extended_kinematic_closure.py` (6/6 verdi).
+
+### Modello
+
+50 corpi rigidi (8 HEX, 12 DAP, 24 VC, 6 VTX), 72 cerniere rotoidali,
+294 variabili di posa (corpo 0 fisso). Ogni giunto trasporta un'asse
+`(p,u)` espresso nel riferimento; la posa T_i=(R_i,t_i) lo muove in
+`p→R_i p+t_i`, `u→R_i u`. Residuo per giunto: 3 eq. di parallelismo
+(u_a−u_b) + 3 eq. di coincidenza punto (p_a−p_b) = 6 eq. scalari
+(5 indipendenti: 2 direzione + 3 posizione) → Φ ∈ R^{432}.
+
+**Correzione durante l'audit**: la prima versione usava la proiezione
+⊥u della differenza dei punti (consentiva scorrimento assiale =
+giunto revoluto+prismatico) e dava rank 259. Con p_a=p_b pieno:
+
+- residuo al riferimento: **0.0 esatto**
+- **rank J = 293, nullità 1** — riproduce il dossier
+- s_min ≈ 1.03e-14, s_293 = **0.009951** — stesso gap spettrale del dossier
+- d_min landmark = **23.570226 mm = r/3** esatto ( coincidence dei
+  landmark di giunzione escluse una volta sola)
+- diedro di riferimento = 70.5288° = arccos(1/3) uniforme
+
+### Audit della tabella DAP (controllo richiesto)
+
+`check_dap_joints()` verifica per ciascuno dei 12 DAP: esattamente 2
+giunti, stesso punto M_e (scarto 0), direzioni = le due normali di
+faccia, n_f·p = r/√3 (punto sul piano di entrambe le facce), 12 punti
+distinti. **Il generatore produce la tabella corretta della Parte A**:
+l'errore del dossier rev. 0.3 era di trascrizione, non di modello.
+
+### Continuazione del ramo
+
+Pseudo-arclength con correttore Newton quasi-Newton (Jacobiano FD
+una volta per step, h=1e-6). In corso: arco fino a 2.0 (vs 0.40 del
+dossier). I risultati di convergenza/collisioni sono riportati nel log
+di run; lo stato è aggiornato man mano che il ramo viene certificato.
+
+## 9. Cosa resta aperto
 
 1. ~~Sviluppo planare frame-relative → olonomia = difetto angolare~~
    **FATTO** (§6): 120°/vertice, asse = normale del piano di sviluppo.
-2. Chiusura simultanea Φ(T_1,…,T_50)=0 e rank DΦ = 293.
-3. Ramo 1-DOF con pseudo-arclength e residui controllati.
-4. Collisioni/ingombri (Kiper avverte: i bracci limitano il moto).
-5. Mappa esagono→qubit e mobilità→deformazione metrica g_{μν}(q).
+2. ~~Chiusura Φ(q)=0 e rank DΦ=293~~ **FATTO** (§8): rank 293
+   certificato indipendentemente, s_293=0.009951.
+3. Ramo 1-DOF: continuazione oltre arco 0.40 in corso; manca
+   certificazione di corsa finita e collisioni volumetriche complete
+   (aste VC e lati esagono come segmenti, non solo landmark).
+4. Mappa esagono→qubit e mobilità→deformazione metrica g_{μν}(q).
