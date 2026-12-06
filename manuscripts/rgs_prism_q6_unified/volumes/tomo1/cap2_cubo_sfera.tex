@@ -1,0 +1,187 @@
+%=====================================================================
+%  CAPITOLO 2 -- Il cubo e la sfera: campo di anisotropia radiale
+%=====================================================================
+\chapter{The cube and the sphere: the radial anisotropy field}
+\label{ch2}
+
+\section{Two inscribed geometries}
+
+The programme begins its geometric construction from the simplest
+pair of inscribed convex bodies: the cube and the sphere. Let
+\(Q=[-1,1]^3\subset\mathbb R^3\) be the cube of side \(2\) centred
+at the origin, and let \(S^2\) be the unit sphere. For a direction
+\(n\in\mathbb R^3\setminus\{0\}\), write \(\|n\|_\infty=\max_i|n_i|\)
+for the supremum norm and \(\|n\|_2\) for the Euclidean norm.
+
+\begin{definition}[Radial functions]
+The \emph{radial function} of a star-shaped body \(K\ni0\) in
+direction \(n\) is
+\[
+r_K(n)=\sup\{t>0:\ tn\in K\}.
+\]
+For the cube \(Q\) and the unit ball \(B\) one has
+\[
+r_Q(n)=\frac{1}{\|n\|_\infty},\qquad r_B(n)=\frac{1}{\|n\|_2}.
+\]
+\end{definition}
+
+\begin{proof}
+The ray \(\{tn:t>0\}\) meets the face \(x_i=\pm1\) of the cube at
+\(t=1/|n_i|\); it remains inside the cube until the first such
+meeting, i.e.\ at \(t=1/\max_i|n_i|=1/\|n\|_\infty\). For the ball,
+\(\|tn\|_2=t\|n\|_2\le1\) iff \(t\le1/\|n\|_2\). \hfill\(\square\)
+\end{proof}
+
+\begin{definition}[Radial anisotropy field]
+The \emph{cube--sphere radial defect} is
+\[
+\Delta r(n)=r_Q(n)-r_B(n)=\frac{1}{\|n\|_\infty}-\frac{1}{\|n\|_2},
+\qquad n\neq0 .
+\]
+\end{definition}
+
+\begin{theorem}[Exact anisotropy identity]\label{thm:anisotropy}
+For every \(n\in\mathbb R^3\setminus\{0\}\),
+\[
+\Delta r(n)=\frac{\|n\|_2-\|n\|_\infty}{\|n\|_\infty\,\|n\|_2}\ge0,
+\]
+with equality if and only if \(n\) is proportional to a coordinate
+vector \(e_i\). Moreover \(\Delta r\) is homogeneous of degree
+\(-1\): \(\Delta r(\lambda n)=\lambda^{-1}\Delta r(n)\) for
+\(\lambda>0\).
+\end{theorem}
+
+\begin{proof}
+The displayed identity is immediate from the common denominator.
+Since \(\|n\|_\infty\le\|n\|_2\) with equality iff at most one
+coordinate is nonzero, the numerator is nonnegative and vanishes
+exactly on the union of the coordinate axes. Homogeneity of degree
+\(-1\) follows because both norms are homogeneous of degree \(1\).
+\hfill\(\square\)
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:anisotropy} is an exact statement about a pair of
+norms. It contains no physics: it says that the cube, viewed from
+its centre, is ``thinner'' than the sphere in every non-coordinate
+direction, with maximal defect along the body diagonals
+\(n=(1,1,1)\), where \(\|n\|_\infty=1\) and \(\|n\|_2=\sqrt3\), so
+\(\Delta r=1-1/\sqrt3\approx0.4226\).
+\end{remark}
+
+\section{The discrete version: lattice directions}
+
+For the programme the relevant directions are rational, hence
+integral after clearing denominators.
+
+\begin{definition}[Lattice direction]
+A \emph{lattice direction} is a point \(n\in\mathbb Z^d\setminus\{0\}\)
+taken up to sign, i.e.\ a point of the projective lattice
+\(\mathbb{RP}^{d-1}(\mathbb Q)\). The \emph{height} of \(n\) is
+\(\gcd(n_1,\dots,n_d)\); primitive directions have height \(1\).
+\end{definition}
+
+\begin{theorem}[Exact lattice anisotropy]\label{thm:lattice-aniso}
+Let \(a>0\) be the inradius of the cube (half side length). For a
+primitive lattice direction \(n\in\mathbb Z^d\), the radial distance
+from the centre of the cube \(aQ=[-a,a]^d\) to its boundary along
+\(n\) is
+\[
+r_{aQ}(n)=\frac{a}{\|n\|_\infty},
+\]
+and the defect relative to the circumscribed sphere of radius
+\(a\sqrt d\) is
+\[
+\Delta r(n)=a\Bigl(\frac{1}{\|n\|_\infty}-1\Bigr)\le0,
+\]
+with equality exactly on the coordinate directions.
+\end{theorem}
+
+\begin{proof}
+The first formula is Theorem~\ref{thm:anisotropy} scaled by \(a\).
+For the sphere of radius \(a\sqrt d\) inscribed comparison one may
+take the sphere of radius \(a\) tangent to the faces; then
+\(r_S(n)=a\) for every direction, and
+\(\Delta r=r_{aQ}-r_S=a(1/\|n\|_\infty-1)\). Since
+\(\|n\|_\infty\ge1\) for nonzero integer \(n\), the defect is
+nonpositive and vanishes iff \(\|n\|_\infty=1\), i.e.\ iff \(n\) is
+a coordinate direction (primitive). \hfill\(\square\)
+\end{proof}
+
+\begin{remark}[The field \(\Delta r\) as geometric data]
+\label{rem:deltar}
+Theorem~\ref{thm:lattice-aniso} defines a function on the set of
+lattice directions taking values in \(a\cdot(\{1/k:k\ge1\}-1)\).
+Its level sets are the shells
+\[
+\{n:\|n\|_\infty=m\},
+\]
+which are exactly the boundaries of the discrete cubes
+\([-m,m]^d\cap\mathbb Z^d\). The sequence of defects along a fixed
+rational direction is therefore a discrete, exactly computable
+``anisotropy spectrum'' of the lattice --- the object the programme
+denotes \(\Delta r\). It is a theorem of elementary arithmetic,
+not a physical field; its physical reading is deferred to
+Volume~IV.
+\end{remark}
+
+\section{The cube's face numbers}
+
+For later use we record the exact combinatorics of the \(d\)-cube.
+
+\begin{theorem}[Face numbers of the hypercube]\label{thm:faces}
+The \(d\)-dimensional hypercube has \(f_k=2^{\,d-k}\binom{d}{k}\)
+faces of dimension \(k\), \(k=0,\dots,d\). In particular, for
+\(d=6\): \(f_0=64\), \(f_1=192\), \(f_2=240\), \(f_3=160\),
+\(f_4=60\), \(f_5=12\), \(f_6=1\).
+\end{theorem}
+
+\begin{proof}
+A \(k\)-face is determined by choosing which \(k\) of the \(d\)
+coordinates vary freely --- \(\binom{d}{k}\) choices --- and fixing
+each of the remaining \(d-k\) coordinates to \(\pm1\) ---
+\(2^{d-k}\) choices. For \(d=6\) the values follow by direct
+evaluation. \hfill\(\square\)
+\end{proof}
+
+\begin{remark}
+The number \(\binom{6}{4}=15\) counts the \emph{coordinate
+directions} of the 4-faces of \(Q_6\), not the 4-faces
+themselves; the correct count is \(f_4=2^2\binom64=60\). This
+distinction --- direction families versus actual cells --- is used
+repeatedly in Volumes II--III and is a standard source of error in
+combinatorial statements about hypercubes.
+\end{remark}
+
+\section{Symmetry group of the cube}
+
+\begin{theorem}[Automorphism group of \(Q_d\)]\label{thm:hyperoctahedral}
+The symmetry group of the \(d\)-cube is the hyperoctahedral group
+\[
+B_d\cong(\mathbb Z/2\mathbb Z)\wr S_d
+=\{(\varepsilon,\sigma):\varepsilon\in\{\pm1\}^d,\ \sigma\in S_d\},
+\]
+of order \(2^d d!\), acting on vertices by
+\((\varepsilon,\sigma)\cdot x=(\varepsilon_i x_{\sigma(i)})_i\).
+For \(d=3\) this is the full octahedral group \(O_h\) of order
+\(48\); its rotation subgroup is \(O\cong S_4\) of order \(24\).
+\end{theorem}
+
+\begin{proof}
+Any isometry of \(\mathbb R^d\) preserving the cube must permute
+the \(2d\) facets; the facets correspond to the signed coordinate
+axes, so the isometry group injects into the group of signed
+permutation matrices, which is exactly \(B_d\). Every signed
+permutation visibly preserves \([-1,1]^d\), so the map is
+surjective. The order is \(2^d\cdot d!\). For \(d=3\), \(B_3\)
+has order \(48\); the orientation-preserving subgroup has index
+two and is isomorphic to \(S_4\) (the rotational symmetry group of
+the cube, permuting the four body diagonals). \hfill\(\square\)
+\end{proof}
+
+\begin{remark}
+The rotation group \(S_4\) of the cube is the Weyl group of type
+\(A_3\); its order \(24\) and its action on the cube's vertices,
+edges and faces are the combinatorial input of the M3 orbit-edge
+complex studied in Volume~II.
+\end{remark}

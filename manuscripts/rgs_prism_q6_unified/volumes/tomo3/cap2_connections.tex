@@ -1,0 +1,141 @@
+%=====================================================================
+%  CAPITOLO 2 -- Connessioni discrete, olonomia e curvatura
+%=====================================================================
+\chapter{Discrete connections, holonomy and curvature}
+\label{ch:conn}
+
+This chapter develops the geometry of lattice connections beyond
+the action formalism: parallel transport, holonomy, curvature,
+flatness, and the relation to the cochain complex of Volume~II.
+
+\section{Parallel transport}
+
+\begin{definition}[Parallel transport]
+Let \(U:E\to G\) be a lattice connection and let
+\(\gamma=(e_1,\dots,e_n)\) be an oriented edge path from \(x\) to
+\(y\). The \emph{parallel transport} along \(\gamma\) is
+\[
+U_\gamma:=U_{e_1}U_{e_2}\cdots U_{e_n}\in G .
+\]
+For the reversed path,
+\(U_{\bar\gamma}=U_{e_n}^{-1}\cdots U_{e_1}^{-1}=U_\gamma^{-1}\).
+\end{definition}
+
+\begin{lemma}[Path independence iff flatness]
+\label{lem:flat}
+Parallel transport is independent of the path between two
+vertices iff the connection is \emph{flat}: \(U_p=1\) (or
+\(\Theta_p=0\) in the abelian case) on every plaquette.
+\end{lemma}
+
+\begin{proof}
+If every plaquette holonomy is trivial, any two paths between the
+same endpoints differ by a sequence of plaquette insertions, each
+of which multiplies the transport by \(U_p^{\pm1}=1\); hence the
+transport is path-independent. Conversely, if some plaquette has
+\(U_p\neq1\), the two boundary arcs of that plaquette give two
+paths between the same vertices with different transports
+(they differ by \(U_p\)). This is the discrete Bianchi/flatness
+criterion.
+\hfill\(\square\)
+\end{proof}
+
+\begin{theorem}[Flat connections and representations of \(\pi_1\)]
+\label{thm:flatpi1}
+On a connected finite graph \(\Lambda\), flat \(G\)-connections
+modulo gauge transformations are in bijection with conjugacy
+classes of homomorphisms
+\(\pi_1(\Lambda)\to G\), where \(\pi_1(\Lambda)\) is the free
+group on \(\beta_1^{\mathrm{graph}}=|E|-|V|+1\) generators.
+\end{theorem}
+
+\begin{proof}
+Choose a spanning tree \(T\). Gauge-transform so that all tree
+edges carry \(U=1\) (possible because the tree is simply
+connected: gauge-fix leaf by leaf). The remaining
+\(|E|-|V|+1\) cotree edges carry arbitrary group elements; flatness
+imposes no further constraint because every plaquette contains an
+even number of cotree edges and the plaquette conditions are
+automatically satisfied once tree edges are trivial --- more
+precisely, flatness determines the transport around every loop
+from the cotree values, and distinct assignments give distinct
+holonomy representations. Two assignments differing by a gauge
+transformation at a vertex correspond to conjugating the
+homomorphism by the gauge element at that vertex. Hence the
+moduli space is \(\operatorname{Hom}(F_r,G)/G\) with
+\(r=\beta_1^{\mathrm{graph}}\), \(F_r\) the free group on \(r\)
+generators --- exactly conjugacy classes of representations of
+\(\pi_1\).
+\hfill\(\square\)
+\end{proof}
+
+\begin{remark}[On \(Q_6\)]
+For the bare graph \(Q_6\), \(r=129\): the moduli space of flat
+connections is enormous. On the \emph{filled} complex the relevant
+fundamental group is trivial (contractibility,
+the contractibility theorem of Volume~II), so flatness on the
+2-skeleton forces all plaquette holonomies to be trivial and the
+only flat connection modulo gauge is the trivial one. This is the
+first place where passing from graph to complex changes the
+answer qualitatively.
+\end{remark}
+
+\section{Curvature}
+
+\begin{definition}[Curvature]
+The \emph{curvature} (or field strength) of a connection \(U\) is
+the plaquette-valued function
+\[
+F_p:=U_p-\mathbf 1\in\mathfrak g\ \text{(Lie-algebra form)}
+\quad\text{or}\quad U_p\in G\ \text{(group form)} .
+\]
+For \(U(1)\), \(F_p=e^{i\Theta_p}-1\approx i\Theta_p\) for small
+angles; \(\Theta_p\) is the lattice curl of the connection
+1-cochain.
+\end{definition}
+
+\begin{theorem}[Bianchi identity]
+\label{thm:bianchi}
+The curvature satisfies the lattice Bianchi identity: the ordered
+product of plaquette holonomies around the boundary of any
+3-cell (cube) equals \(1\). For abelian \(G\), equivalently, the
+curvature 2-cochain is \emph{closed} in the cochain complex:
+\(d_2F=0\); for non-Abelian \(G\) the identity is the covariant
+one, \(D_AF=0\).
+\end{theorem}
+
+\begin{proof}
+For a 3-cell (cube) \(c\) with boundary squares \(p_1,\dots,p_6\),
+the product \(\prod U_{p_i}^{\pm1}\) telescopes: each interior edge
+of the cube appears twice with opposite orientations, so the link
+variables cancel pairwise, leaving only contributions that
+multiply to \(1\). This is the lattice version of the Bianchi
+identity \(dF=0\) in the abelian case and \(D_AF=0\) covariantly
+in general. In cochain language, for abelian \(G\) the curvature
+is a cocycle, \(d_2F=0\).
+\end{proof}
+
+\section{The cochain picture}
+
+For \(G=U(1)\) or for the Lie-algebra linearization, a connection
+is a \(\mathfrak g\)-valued 1-cochain \(A\in C^1(\Lambda;\mathfrak
+g)\) and the curvature is
+\[
+F=d_1A+\tfrac12[A\wedge A]\in C^2(\Lambda;\mathfrak g),
+\]
+where \(d_1\) is the weighted coboundary of the Hodge chapter of
+Volume~II. The Bianchi identity \(d_2F=0\) is then a
+consequence of \(d_2d_1=0\) (the complex property of Volume~II)
+together
+with the Jacobi identity for the bracket term. Gauge
+transformations act as \(A\mapsto A+d_0\lambda+[A,\lambda]\); for
+abelian \(G\) this reduces to \(A\mapsto A+d_0\lambda\), the
+familiar \(A\mapsto A+d\lambda\).
+
+\begin{remark}[Non-Abelian subtlety]
+For non-Abelian \(G\), the curvature is not simply \(dA\) but
+includes the quadratic \(A\wedge A\) term, and the Bianchi
+identity is covariant rather than ordinary. The programme's
+\(SU(2)\)/\(2I\) records handle this non-Abelian structure; the
+abelian skeleton proved here is the exactly solvable backbone.
+\end{remark}

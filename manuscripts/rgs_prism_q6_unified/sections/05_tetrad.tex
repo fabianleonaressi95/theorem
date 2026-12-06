@@ -1,0 +1,124 @@
+%=====================================================================
+\section{Quadrivectors, tetrads and the Lorentzian sector}
+\label{sec:tetrad}
+
+\subsection{From three dimensions to spacetime}
+
+\begin{definition}[Quadrivector and tetrad]
+A spacetime point is \(X^\mu=(ct,x,y,z)\), \(\mu=0,1,2,3\), with
+Minkowski metric $\eta_{\mu\nu}=\diag(-1,1,1,1)$ (we use the
+mostly-plus convention; the mostly-minus convention
+$\diag(1,-1,-1,-1)$ is related by an overall sign and used in the
+Dirac-matrix audit).  A \emph{coframe} (tetrad) is an invertible
+matrix \(e^a{}_\mu\) relating the coordinate frame to an
+orthonormal Lorentz frame \(a=0,1,2,3\), with the tetrad
+postulate
+\[
+g_{\mu\nu}=\eta_{ab}\,e^a{}_\mu e^b{}_\nu .
+\]
+\end{definition}
+
+\subsection{Spin connection and Lorentz covariance}
+
+\begin{theorem}[Local Lorentz covariance of the tetrad Dirac
+operator]
+\label{thm:diraccov}
+Let \(\{\gamma^a\}\) satisfy the Clifford algebra
+\(\{\gamma^a,\gamma^b\}=2\eta^{ab}I\), set
+\(\gamma^\mu=e_a{}^\mu\gamma^a\), and let
+\(D_\mu=\partial_\mu+\Omega_\mu\),
+\(\Omega_\mu=\tfrac14\omega_{\mu ab}\gamma^{ab}\),
+\(\gamma^{ab}=\tfrac12[\gamma^a,\gamma^b]\).  Under a local
+Lorentz transformation \(\Lambda(x)\) with spin lift
+\(S(x)\in\Spin^+(1,3)\simeq SL(2,\C)\),
+\[
+\Omega'_\mu=S\Omega_\mu S^{-1}-(\partial_\mu S)S^{-1},
+\qquad
+D'_\mu\psi'=S D_\mu\psi,\qquad
+\mathcal D'\psi'=S\mathcal D\psi ,
+\]
+where \(\mathcal D=i\gamma^\mu D_\mu\) and
+\(\psi'=S\psi\).
+\end{theorem}
+
+\begin{proof}
+\[
+\begin{aligned}
+D'_\mu\psi'
+&=\partial_\mu(S\psi)+\Omega'_\mu S\psi
+=(\partial_\mu S)\psi+S\partial_\mu\psi
++S\Omega_\mu\psi-(\partial_\mu S)\psi
+=S D_\mu\psi ,
+\end{aligned}
+\]
+and \(\gamma'^\mu=S\gamma^\mu S^{-1}\) gives
+\(\mathcal D'\psi'=iS\gamma^\mu S^{-1}SD_\mu\psi
+=S\mathcal D\psi\).  The metric is unchanged because
+\(\Lambda^T\eta\Lambda=\eta\).
+\end{proof}
+
+This is the standard local gauge covariance of the Dirac
+operator; the repository audit
+\path{audit\_triphase\_spin\_geometry.py} verifies the
+algebraic identity with exact rational matrices.
+
+\subsection{The flat Lorentzian sector: an exact solution}
+
+\begin{theorem}[Flat tetrad on the cubic lattice]
+\label{thm:flattetrad}
+On the cubic lattice (or any region where a constant Cartesian
+frame exists), the constant tetrad \(e^a{}_\mu=\delta^a{}_\mu\)
+with vanishing spin connection \(\omega_{\mu ab}=0\) defines a
+consistent Lorentzian sector:
+\begin{enumerate}
+\item the tetrad postulate holds: \(g_{\mu\nu}=\eta_{\mu\nu}\);
+\item the torsion \(T^a=de^a+\omega^a{}_b\wedge e^b=0\) and the
+curvature \(R^a{}_b=d\omega^a{}_b+\omega^a{}_c\wedge\omega^c{}_b=0\);
+\item the Dirac \(\gamma\)-matrices satisfy
+\(\{\gamma^a,\gamma^b\}=2\eta^{ab}I\);
+\item for a \emph{constant} spin lift \(S\), the covariance
+identity \(D'_\mu\psi'=SD_\mu\psi\) reduces to algebraic
+conjugation and holds exactly.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) \(g=e^T\eta e=\eta\) since \(e=I\).  (2) \(de^a=0\) for
+constant \(e^a\) and \(\omega=0\), so both vanish.  (3) The
+standard Dirac representation (verified symbolically in
+\path{scripts/audit\_unified\_maxwell\_bochner\_tetrad.py})
+satisfies the Clifford relations.  (4) For constant \(S\),
+\(\partial_\mu S=0\), so \(\Omega'=S\Omega S^{-1}\) and the
+computation of Theorem~\ref{thm:diraccov} reduces to
+conjugation; verified with exact rational matrices.
+\end{proof}
+
+\begin{remark}[What remains open]
+The flat sector is solved exactly.  The \emph{curved}
+reconstruction --- site-dependent RGS coframes on the 64
+vertices of \(Q_6\), their spin lifts, and discrete torsion ---
+is a genuinely open problem: the repository distinguishes the
+recovered analytic Ellis coframe jet from the still-missing
+derivatives of the 64 site-dependent covariance coframes.  We do
+not claim a solution there.
+\end{remark}
+
+\subsection{Connections: Levi-Civita versus independent}
+
+\begin{remark}
+The programme keeps three structures distinct, as required:
+\begin{itemize}
+\item the \emph{complex structure} (incidence/coboundary
+operators \(d_k\));
+\item the \emph{metric structure} (mass matrices \(M_k\), Hodge
+star);
+\item the \emph{connection structure} (spin connection
+\(\omega_{\mu ab}\), lattice parallel transport, torsion).
+\end{itemize}
+A discrete connection is \emph{not} automatically the
+Levi-Civita connection; teleparallel formulations use an
+independent connection with torsion as the dynamical variable
+\cite{maluf2013}.  The Q6 discrete Cartan audit
+(\path{scripts/audit\_q6\_discrete\_cartan.py}) treats this
+separation explicitly.
+\end{remark}

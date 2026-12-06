@@ -1,0 +1,100 @@
+%=====================================================================
+%  CAPITOLO 1 -- I modelli RGS e PRISM
+%=====================================================================
+\chapter{The RGS and PRISM model constructions}
+\label{ch:models}
+
+The programme's namesake models --- RGS (the ``188-dimensional''
+construction) and PRISM --- are its most ambitious physical
+proposals. This chapter describes what they are at the level the
+records support, separates proved structure from conjectured
+physics, and states the open problems precisely.
+
+\section{What the records actually contain}
+
+\begin{description}
+\item[RGS-188D] A construction in which a 188-dimensional
+  algebraic/geometric object (related to the exceptional Lie
+  structures and the \(E_8\)-adjacent chain of the programme's
+  McKay/ADE records) is proposed as the kinematical arena for a
+  unified description. The records certify certain spectral and
+  multiplicity computations exactly; the physical identification
+  of the 188 dimensions with fields or particles is \MOD{}.
+\item[PRISM] A model whose symmetry data include the order
+  \(69120\) (a finite group order appearing in the programme's
+  certified computations) acting on a high-dimensional lattice.
+  Its records certify combinatorial and spectral invariants;
+  the physical dynamics are \MOD{}.
+\end{description}
+
+\begin{remark}[Honesty statement]
+Neither RGS nor PRISM is presented here as a completed physical
+theory. What the records prove is finite algebraic and spectral
+structure; what they conjecture is the physical interpretation.
+Volume~V catalogues the certified records; this chapter fixes
+their logical status.
+\end{remark}
+
+\section{The symmetry backbone}
+
+Both models draw on the same symmetry chain developed in
+Volumes~I--II: the McKay correspondence linking finite
+subgroups of \(SU(2)\) (including \(2I\), the binary icosahedral
+group) to ADE Dynkin diagrams, and the associated modular
+invariants. The programme's contribution is to compute explicit
+spectra and multiplicities on these symmetric spaces.
+
+\begin{theorem}[ADE chain for the programme's groups]
+\label{thm:adechain}
+The finite subgroups of \(SU(2)\) relevant to the programme ---
+cyclic \(C_n\), binary dihedral \(2D_n\), binary tetrahedral
+\(2T\), binary octahedral \(2O\), binary icosahedral \(2I\) ---
+correspond under the McKay correspondence to the simply-laced
+Dynkin diagrams \(A_{n-1}\), \(D_{n+2}\), \(E_6\), \(E_7\), \(E_8\)
+respectively. The order \(|2I|=120\) and the perfectness of \(2I\)
+(Volume~I) place the programme's flagship group at the \(E_8\)
+end of the chain.
+\end{theorem}
+
+\begin{proof}
+This is the classical McKay correspondence (McKay 1980;
+proved via the tautological 2-dimensional representation of
+\(SU(2)\) and its decomposition under each finite subgroup).
+The orders are classical: \(|2I|=120\), \(2I\) is perfect
+(its abelianization is trivial, equivalently it equals its
+commutator subgroup --- verified directly from the presentation
+or from the character table). We state the correspondence as
+\EXACT{} and refer to the standard literature; the programme's
+own contribution is the explicit spectral computations on the
+quotient spaces \(S^3/\Gamma\), treated in
+Chapter~\ref{ch:spin}.
+\hfill\(\square\)
+\end{proof}
+
+\section{The two-sheet embedding}
+
+Both RGS and PRISM use the two-sheet (Anti-Twin) structure of
+Volume~I, Chapter~6 as an organizing device: the sheet exchange
+\(\tau\) provides a canonical \(\mathbb Z_2\) grading, and the
+programme's records compute parity-odd and parity-even sectors
+separately. What is proved (the parity-decomposition theorem of
+Volume~I) is the algebraic
+\(\pm1\) decomposition; what is conjectured is that this grading
+corresponds to a physical chirality or particle--antiparticle
+doubling. The latter is \MOD{}.
+
+\begin{remark}[Status summary for RGS/PRISM]
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Statement & Status\\
+\midrule
+Symmetry groups and orders (\(2I\), ADE chain) & \EXACT{}\\
+Spectral/multiplicity computations on quotients & \EXACT{} or \NUM{} per record\\
+Two-sheet parity decomposition (algebraic) & \EXACT{}\\
+Physical identification of dimensions with fields & \MOD{}\\
+Dynamics, couplings, predictions & \OPEN{}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{remark}
