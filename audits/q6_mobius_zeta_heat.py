@@ -111,8 +111,9 @@ def audit_q6_mobius_zeta_heat(cutoff: int = 1000) -> dict:
     for degree, (w, _) in enumerate(eigensystems):
         positive = w > 0.5
         lam = w[positive]
+        # mu[1:] and n[:] both correspond to n = 1,...,cutoff.
         partial = (mu[1:, None].astype(np.float64)
-                   / n[1:, None] ** (1.0 + lam[None, :])).sum(axis=0)
+                   / n[:, None] ** (1.0 + lam[None, :])).sum(axis=0)
         exact = multipliers[degree][positive]
         errors = np.abs(partial - exact)
         bounds = cutoff ** (-lam) / lam
