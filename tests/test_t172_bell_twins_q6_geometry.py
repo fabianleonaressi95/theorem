@@ -34,7 +34,7 @@ class TestT172BellTwinsQ6Geometry(unittest.TestCase):
         classes = antipodal_classes()
         self.assertEqual(len(classes), 4)
         self.assertTrue(all(len(c) == 2 for c in classes))
-        self.assertEqual(set.union(*classes), set(profiles()))
+        self.assertEqual(set().union(*classes), set(profiles()))
 
     def test_q6_f_vector(self):
         vertices = q6_vertices()
