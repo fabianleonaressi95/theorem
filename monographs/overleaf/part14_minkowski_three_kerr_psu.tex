@@ -983,6 +983,190 @@ costitutiva PSU, la dinamica covariante e il confronto con
 osservabili. Nessuna identificazione con il parametro di
 De Aquino è assunta in questa sezione.
 
+\subsection{Confronto numerico Jones--Stokes e struttura a due fogli}
+\label{subsec:jones-stokes-two-sheet}
+
+Si considera lo stato di Jones normalizzato
+\[
+ J(\delta,\psi)=R(\psi)\frac{1}{\sqrt2}
+ \begin{pmatrix}1\\e^{i\delta}\end{pmatrix},
+ \qquad
+ R(\psi)=
+ \begin{pmatrix}\cos\psi&-\sin\psi\\
+                 \sin\psi&\cos\psi\end{pmatrix},
+\]
+e la convenzione di Stokes
+\[
+ \mathbf s(J)=
+ \begin{pmatrix}
+ |E_x|^2-|E_y|^2\\
+ 2\operatorname{Re}(E_xE_y^*)\\
+ 2\operatorname{Im}(E_xE_y^*)
+ \end{pmatrix},
+ \qquad \|J\|^2=1.
+\]
+Con questa convenzione
+\[
+ \mathbf s(\delta,0)=(0,\cos\delta,-\sin\delta),
+ \qquad \|\mathbf s\|_2=1.
+\]
+Pertanto $\delta=0$ è polarizzazione lineare diagonale,
+mentre $\delta=\pi/4$ è già uno stato ellittico: non va
+descritto come diagonale lineare. La polarizzazione circolare
+si ha per $\delta=\pm\pi/2$.
+
+La rotazione reale $R(\psi)$ agisce sul vettore di Stokes come
+\[
+ \begin{pmatrix}s_1'\\s_2'\end{pmatrix}
+ =
+ \begin{pmatrix}
+ \cos2\psi&-\sin2\psi\\
+ \sin2\psi& \cos2\psi
+ \end{pmatrix}
+ \begin{pmatrix}s_1\\s_2\end{pmatrix},
+ \qquad s_3'=s_3.
+\]
+In particolare una rotazione fisica di $\pi/2$ manda
+$(s_1,s_2,s_3)$ in $(-s_1,-s_2,s_3)$: è una rotazione di
+$\pi$ attorno all'asse $s_3$, non l'antipodale
+$-\mathbf s$ per uno stato generico.
+
+\textbf{Protocollo numerico.}
+Si sono integrati il sistema e la mappa Jones--Stokes definiti
+nel codice riproducibile
+\texttt{scripts/poincare\_stokes\_q6\_two\_sheet\_experiment.py}.
+Sono mantenuti i parametri
+\[
+ R_{\rm scaled}=1,\quad a_*=0.8,\quad
+ c_{\rm corr}=0.30,\quad \xi\in[0,1],
+\]
+con tolleranze \texttt{rtol=1e-11},
+\texttt{atol=1e-13} e 1001 campioni uniformi.
+Sono confrontati il modello nominale e quello corretto per
+$\delta_0=0$ (diagonale lineare) e
+$\delta_0=\pi/4$ (ellittico), ripetendo il calcolo con entrambi
+i segni del termine correttivo.
+
+\begin{center}
+\begin{tabular}{c r r r r r}
+$\delta_0/\pi$ & segno & $\Delta\delta$ & $\Delta\psi$
+& $d_{\rm corda}(1)$ & $\gamma(1)$\\
+\hline
+$0$ & $+$ & $+0.0027451577$ & $+0.0013659242$
+& $0.0038711382$ & $0.0038711406$\\
+$0$ & $-$ & $-0.0025426814$ & $-0.0012650300$
+& $0.0035855974$ & $0.0035855990$\\
+$1/4$ & $+$ & $+0.0725172308$ & $+0.0358224156$
+& $0.0857345625$ & $0.0857608419$\\
+$1/4$ & $-$ & $-0.0680319674$ & $-0.0335992789$
+& $0.0823679249$ & $0.0823912270$
+\end{tabular}
+\end{center}
+Qui $\Delta\delta$ e $\Delta\psi$ sono le differenze finali
+tra soluzione corretta e nominale; $d_{\rm corda}$ è la
+distanza euclidea tra i vettori di Stokes finali e
+$\gamma=2\arcsin(d_{\rm corda}/2)$ è la distanza geodetica
+sulla sfera unitaria. I massimi sui 1001 campioni si trovano
+all'estremo finale o al campione immediatamente precedente
+($\xi=0.999$); non si osserva in questi quattro casi un
+picco interno pronunciato seguito da una diminuzione.
+L'errore massimo numerico nel vincolo $\|\mathbf s\|=1$
+è controllato dal test automatico incluso nello script.
+
+Per il caso originale $\delta_0=\pi/4$ e segno positivo,
+la differenza finale di Stokes è
+\[
+ \Delta\mathbf s(1)\simeq
+ (-0.03427965,-0.06342838,-0.04639140).
+\]
+Il caso lineare iniziale $\delta_0=0$ mostra invece una
+separazione più piccola, $3.8711\,10^{-3}$: la sensibilità
+alla correzione dipende dunque dallo stato iniziale.
+
+\textbf{Vincolo geometrico.}
+Per due stati puri normalizzati,
+\[
+ 0\leq d_{\rm corda}
+ =\|\mathbf s_{\rm corr}-\mathbf s_{\rm nom}\|_2
+ \leq2,\qquad
+ d_{\rm corda}=2\sin\frac{\gamma}{2}.
+\]
+Il limite deriva dalla geometria della sfera unitaria e non
+dalla saturazione della fase: le differenze di fase possono
+continuare ad accumularsi mentre la distanza cordale resta
+limitata.
+
+\textbf{Test antipodale e natura dell'involuzione.}
+Dato uno spinore Jones normalizzato $J=(E_x,E_y)^T$, lo
+stato ortogonale può essere scelto come
+\[
+ J_\perp=
+ \begin{pmatrix}-E_y^*\\E_x^*\end{pmatrix},
+ \qquad J^\dagger J_\perp=0,
+ \qquad \mathbf s(J_\perp)=-\mathbf s(J).
+\]
+La trasformazione è anti-lineare: $\Theta J=J_\perp$,
+$\Theta=i\sigma_2 K$ a convenzione di fase vicino, con
+$K$ coniugazione complessa e $\Theta^2=-I$ sugli spinori.
+Sulle rette proiettive, quindi sugli stati fisici di
+polarizzazione, essa induce l'antipodale e il suo quadrato
+è l'identità. Il test numerico dello script verifica sia
+l'ortogonalità sia l'errore antipodale a precisione macchina.
+
+Questa precisazione è decisiva per il confronto con i due
+fogli Q6. L'involuzione già definita nel modello discreto,
+$\tau^2=I$, è lineare e autoaggiunta. Non può essere
+identificata automaticamente con l'antipodale globale della
+sfera di Poincaré, che è indotta da una trasformazione
+antiunitaria. Una corrispondenza può essere costruita solo
+specificando una struttura antiunitaria aggiuntiva, oppure
+restringendo il confronto a un sottospazio/orbita dove sia
+dimostrato un intertwining appropriato. Inoltre la rotazione
+fisica di $90^\circ$ non è lo scambio antipodale: lascia
+invariato $s_3$.
+
+\textbf{Audit del fattore $\sqrt2$.}
+Nel codice il coefficiente geometrico e quello dinamico sono
+\[
+ m_{\rm geom}(R)=4\sqrt2\pi R,\qquad
+ k_{\rm base}=\frac{a_*}{\sqrt2}
+ \frac{m_{\rm geom}(R)}{r_{\rm eff}^2}.
+\]
+La sostituzione dà identicamente
+\[
+ \boxed{k_{\rm base}=
+ \frac{4\pi a_*R}{r_{\rm eff}^2}.}
+\]
+Il fattore $\sqrt2$ si cancella esattamente nella dinamica
+nominale: questo esperimento non misura un effetto autonomo
+di $\sqrt2$. Per testarlo occorre una seconda formulazione
+in cui il fattore entri in un osservabile adimensionale
+non cancellato, con derivazione indipendente.
+
+\textbf{Distinzione dei gruppi.}
+La sfera di Poincaré è lo spazio proiettivo degli stati di
+polarizzazione pura (equivalente a $S^2$); il gruppo di
+Poincaré è invece il gruppo di simmetria dello spazio-tempo
+di Minkowski, prodotto semidiretto delle traslazioni con il
+gruppo di Lorentz. Il presente esperimento riguarda
+esclusivamente la prima struttura. Non costituisce una
+derivazione di una dinamica relativistica in metrica di Kerr.
+
+\textbf{Stato epistemico.}
+\textbf{STANDARD:} mappa Jones--Stokes, sfera unitaria,
+doppio angolo della rotazione trasversa e relazione corda--geodetica.
+\textbf{NUMERICAMENTE VERIFICATO:} i quattro confronti
+corretto/nominale e i due segni della correzione, con i
+parametri e la griglia dichiarati.
+\textbf{IDENTITÀ ALGEBRICA:} cancellazione di $\sqrt2$ nel
+coefficiente nominale.
+\textbf{NON DIMOSTRATO:} identificazione dell'involuzione
+lineare $\tau$ dei due fogli Q6 con l'antipodale di Poincaré;
+serve una struttura antiunitaria o un intertwiner ristretto.
+\textbf{MODELLO FENOMENOLOGICO:} il termine correttivo è
+prescritto dall'ODE fornita e non è derivato qui dalle
+equazioni di Maxwell in uno spazio-tempo di Kerr.
+
 \begin{thebibliography}{99}
 \bibitem{Minkowski1908} H. Minkowski, \textquotedblleft Raum und Zeit\textquotedblright,
 Jahresbericht der Deutschen Mathematiker-Vereinigung 18 (1909),
