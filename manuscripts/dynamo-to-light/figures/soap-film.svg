@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="900" height="520" fill="#ffffff"/>
+<rect x="300" y="145" width="250" height="230" fill="#dbeafe" opacity="0.85" stroke="#2563eb" stroke-width="4"/>
+<g stroke="#d97706" stroke-width="6" fill="none" stroke-linecap="round">
+<path d="M65 70 L300 145 L500 15"/>
+</g>
+<g stroke="#16a34a" stroke-width="6" fill="none" stroke-linecap="round">
+<path d="M300 145 L65 70"/>
+<path d="M550 145 L790 70"/>
+</g>
+<g stroke="#7c3aed" stroke-width="6" fill="none" stroke-linecap="round">
+<path d="M550 375 L790 450"/>
+</g>
+<g stroke="#111827" stroke-width="3" fill="none">
+<path d="M270 145 V375 M260 145 H280 M260 375 H280"/>
+</g>
+<g fill="#111827" font-family="Arial,sans-serif" font-size="25">
+<text x="70" y="45">Onda incidente</text>
+<text x="40" y="110">Riflessa 1</text>
+<text x="640" y="45">Riflessa 2</text>
+<text x="570" y="415">Trasmissione</text>
+<text x="175" y="270">d</text>
+<text x="340" y="265">Film liquido</text>
+<text x="330" y="305">indice n</text>
+<text x="300" y="425">Spessore d</text>
+</g>
+</svg>

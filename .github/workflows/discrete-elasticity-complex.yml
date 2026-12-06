@@ -1,0 +1,26 @@
+name: Discrete elasticity complex
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "models/discrete_elasticity_complex.py"
+      - "tests/test_discrete_elasticity_complex.py"
+      - ".github/workflows/discrete-elasticity-complex.yml"
+  pull_request:
+    paths:
+      - "models/discrete_elasticity_complex.py"
+      - "tests/test_discrete_elasticity_complex.py"
+      - ".github/workflows/discrete-elasticity-complex.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install numpy pytest
+      - run: pytest -q tests/test_discrete_elasticity_complex.py

@@ -1,0 +1,49 @@
+{
+  "audit": "Q6_MOBIUS_ZETA_HEAT_2_SKELETON",
+  "date": "2026-12-06",
+  "workflow_run_id": 47639634915,
+  "workflow_conclusion": "success",
+  "test_summary": "3 passed",
+  "dimensions": [64, 192, 240],
+  "d1_d0_max_abs_exact_integer": 0,
+  "spectrum_by_degree": [
+    {"0": 1, "2": 6, "4": 15, "6": 20, "8": 15, "10": 6, "12": 1},
+    {"2": 6, "4": 30, "6": 60, "8": 60, "10": 30, "12": 6},
+    {"0": 111, "4": 15, "6": 40, "8": 45, "10": 24, "12": 5}
+  ],
+  "harmonic_kernel_dimensions": [1, 0, 111],
+  "zeta_multipliers_1_over_zeta_1_plus_lambda": {
+    "2": 0.8319073725807077,
+    "4": 0.964387340429262,
+    "6": 0.9917198558384442,
+    "8": 0.9979956327307619,
+    "10": 0.9995060554976247,
+    "12": 0.9998773017091395
+  },
+  "chain_map_operator_norm_residuals": {
+    "D0_G0_minus_G1_D0": 9.7547544558546e-15,
+    "D1_G1_minus_G2_D1": 1.0008262923904057e-14
+  },
+  "mobius_heat_series": {
+    "cutoff": 1000,
+    "max_abs_error_by_degree": [
+      5.183359519378428e-09,
+      5.183359519378428e-09,
+      6.8833827526759706e-15
+    ],
+    "max_integral_tail_bound_by_degree": [
+      5.000000000000065e-07,
+      5.000000000000172e-07,
+      2.500000000000079e-13
+    ],
+    "all_errors_below_bound_plus_1e-10": true
+  },
+  "scope": "Stored Q6 square 2-skeleton C0 -> C1 -> C2 with standard Euclidean cochain inner products; no D2 is included. The 111 degree-2 harmonic modes are a feature of this truncated 2-skeleton, not of the fully filled six-cube.",
+  "status": {
+    "integer_incidence_identity": "EXACT",
+    "spectral_multiplicities": "NUMERICALLY_CHECKED_AGAINST_INTEGER_INCIDENCE_MATRICES",
+    "chain_map": "THEOREM_FROM_FINITE_DIMENSIONAL_FUNCTIONAL_CALCULUS; RESIDUALS_NUMERICALLY_CHECKED",
+    "mobius_heat_partial_sums": "NUMERICALLY_CHECKED_WITH_EXPLICIT_INTEGRAL_TEST_TAIL_BOUND",
+    "scale_dilation_to_q6_identification": "OPEN"
+  }
+}

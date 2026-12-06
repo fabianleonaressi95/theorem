@@ -8,6 +8,7 @@ if str(ROOT) not in sys.path: sys.path.insert(0, str(ROOT))
 from scripts.audit_vesica_jitterbug_mt_endpoint_rank import endpoint_data, _unit
 from scripts.audit_vesica_jitterbug_mt_revolute_jacobian import skew, joint_rows, configuration, rotation_vector
 from scripts.audit_vesica_jitterbug_stachel_mt_reconstruction import reconstruct
+from scripts.audit_vesica_jitterbug_mt_revolute_jacobian import skew, joint_rows
 
 def _exp_so3(w):
     w=np.asarray(w,dtype=float); theta=float(np.linalg.norm(w)); W=skew(w)
@@ -193,6 +194,7 @@ def audit():
       "base_constraint_residual":float(np.linalg.norm(f0)),"finite_difference_jacobian_relative_error":err,
       "finite_difference_steps":list(steps),"directional_second_order_compatibility":directional,
       "mixed_second_order_compatibility":mixed,"all_direction_quadratic_search":quadratic_search,"best_candidate_direction_compatibility":candidate_compatibility,"interior_branch_tangent_alignment":branch_alignment,
+      "mixed_second_order_compatibility":mixed,"all_direction_quadratic_search":quadratic_search,"best_candidate_direction_compatibility":candidate_compatibility,
       "interpretation":"Solve J a=-D2F[v,v] and J a_ij=-D2F[v_i,v_j]. Nonzero least-squares residuals are second-order obstructions in this coordinate chart; small residuals are necessary but not sufficient for finite integrability.",
       "epistemic_status":"NUMERICAL_SECOND_ORDER_COMPATIBILITY_TEST; NOT_FINITE_MOTION_PROOF"}
 
