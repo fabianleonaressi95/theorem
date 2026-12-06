@@ -162,23 +162,47 @@ The corresponding mixed moments acquire an overall minus sign:
 \]
 so the four vertices satisfy \(XYZ=-1\). This is the centrally reflected tetrahedron. The twin and anti-twin sectors are distinct eight-vertex subsets of the 64-vertex Q6 assignment space.
 
-## 7. Geometric connection: what is and is not identified
+## 7. The induced SO(3) connection on the Bell tetrahedron
 
-For adjacent octahedral faces \(s,t\), \(n_s\cdot n_t=1/3\). The minimal rotation carrying \(n_s\) to \(n_t\) is
+Let \(S_+=\{s\in\{\pm1\}^3:s_1s_2s_3=1\}\), one chosen representative from each antipodal class. For distinct \(s,t\in S_+\), one has \(s\cdot t=-1\), hence
 \[
-U_{st}=I+[v]_\times+\frac{[v]_\times^2}{1+n_s\cdot n_t},
-\qquad v=n_s\times n_t.
+n_s\cdot n_{-t}=\frac13.
 \]
-This defines a canonical normal-transport connection on the face-adjacency graph \(Q_3\). Its loop holonomy is a property of that chosen connection.
+The octahedral faces indexed by \(s\) and \(-t\) are adjacent. Let \(U(p,q)\in SO(3)\) denote the minimal Rodrigues rotation taking \(n_p\) to \(n_q\). Define the quotient-edge transport
+\[
+\boxed{\overline U_{[s][t]}:=U(s,-t),\qquad s,t\in S_+,\ s\ne t.}
+\]
+The two lifts of this quotient edge are \((s,-t)\) and \((-s,t)\). Since simultaneous antipodal reversal leaves the Rodrigues matrix unchanged, \(U(-s,t)=U(s,-t)\). Thus the edge transport is independent of which of the two lifted adjacent-face edges is used. Reversing the quotient edge gives the inverse transport. This is an \(SO(3)\) connection on the complete graph \(K_4\), the one-skeleton of the Bell tetrahedron. It is a connection on the ambient three-dimensional vector fibres; it is not the same as requiring the chosen normal vector \(n_s\) to map to \(n_t\), because the lift terminates at \(-t\).
 
-The Bell map \(\pi(s)\) is a quotient map on sign labels and correlators. It is not, by itself, a connection-preserving map: a connection on the quotient would require a rule for transporting fibres and proving compatibility with the antipodal identification. Likewise, the normal-transport \(U_{st}\) is not automatically the relative rigid-body rotation of the extended Jitterbug mechanism. The normal of a triangular face does not determine the full in-plane orientation of its body.
+For a triangular face with vertices \([s],[t],[u]\), its holonomy is
+\[
+\overline H_{stu}
+=U(u,-s)\,U(t,-u)\,U(s,-t).
+\]
+Using \(n_s=s/\sqrt3\), the Rodrigues formula reduces exactly to rational matrices because
+\[
+n_s\cdot n_{-t}=\frac13,\qquad
+n_s\times n_{-t}=\frac{s\times(-t)}3,
+\qquad
+U(s,-t)=I+K+\frac34K^2,
+\]
+where \(K=[s\times(-t)/3]_\times\). Exact rational multiplication over the four triangular faces gives
+\[
+\boxed{\operatorname{tr}(\overline H_{stu})=-1,\quad
+\det(\overline H_{stu})=1,\quad
+\overline H_{stu}^2=I.}
+\]
+Consequently each of the four quotient-triangle holonomies is a rotation by exactly \(\pi\) (180 degrees). The companion audit checks all four matrices using rational arithmetic, not floating-point angle fitting.
 
-Accordingly, the following are **OPEN**:
-1. construct a well-defined connection on the Bell tetrahedron/quotient and prove its relation to the octahedral normal connection;
-2. extract the actual relative body rotations from the audited Jitterbug kinematic branch and compare their holonomies with \(U_{st}\);
-3. define a map from physical Jitterbug configurations to the 64 six-sign assignments that preserves the relevant transitions;
-4. identify any of the 240 Q6 square cells with physical mechanical loops or Bell-context loops;
-5. derive, rather than postulate, any relation between Bell correlators, Q6 plaquette holonomy, and the previously studied \(Q_6\) gauge functional.
+This quotient-triangle holonomy must not be conflated with the 120-degree holonomy of a square loop in the original face-adjacency cube under the original adjacent-face normal connection. They are loops in different cell structures and use different edge lifts.
+
+The normal connection is now mathematically descended to the Bell tetrahedron. It is still not automatically the physical relative-body connection of the extended Jitterbug: a face normal does not determine the in-plane orientation of its rigid body.
+
+The following remain **OPEN**:
+1. extract the actual relative body rotations from the audited Jitterbug kinematic branch and compare their holonomies with both the original octahedral connection and the descended tetrahedral connection;
+2. define a map from physical Jitterbug configurations to the 64 six-sign assignments that preserves the relevant transitions;
+3. identify any of the 240 Q6 square cells with physical mechanical loops or Bell-context loops;
+4. derive, rather than postulate, any relation between Bell correlators, Q6 plaquette holonomy, and the previously studied \(Q_6\) gauge functional.
 
 No Bell-inequality violation, quantum dynamics, physical curvature, or Jitterbug mechanism theorem follows from the combinatorial correspondence alone.
 
