@@ -62,6 +62,16 @@ def de_aquino_dimensionless_factor(
     )
 
 
+def de_aquino_mass_ratio(xi: float) -> float:
+    """Return m_g/m_i0 from De Aquino Eq. (41), as transcribed in the source."""
+    return 3.0 - 2.0 * math.sqrt(1.0 + xi * xi)
+
+
+def de_aquino_critical_xi() -> float:
+    """Positive threshold |xi| = sqrt(5)/2 where Eq. (41) gives m_g = 0."""
+    return math.sqrt(5.0) / 2.0
+
+
 def main() -> None:
     dn = 2.0 * math.sqrt(2.0) / math.pi
     arithmetic_closure = 5825.0 ** (1.0 / 18.0)
@@ -82,7 +92,7 @@ def main() -> None:
         "cmmi_difference_from_declared": cmmi - 1.6181840272,
         "claimed_derivative_expression": derivative_claim,
         "claimed_derivative_decimal": 0.0423,
-        "page46_rounded_reconstruction": page46,
+        "page46_rounded_reconstruction": page46,\n        "de_aquino_critical_abs_xi": de_aquino_critical_xi(),\n        "de_aquino_mass_ratio_at_threshold": de_aquino_mass_ratio(de_aquino_critical_xi()),\n        "de_aquino_mass_ratio_at_zero_momentum": de_aquino_mass_ratio(0.0),
     }
     print(json.dumps(report, indent=2, sort_keys=True))
 
