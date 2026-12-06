@@ -286,7 +286,9 @@ def build_model():
             d = Bsrc.shape[1]
             sector_dims[(r, s)] = d
             assert Bdst.shape[1] == 20
-            J[:, col:col+d] = Bdst[:, :d]
+            # Map the actual source eigenbasis vectors, not their ordinal
+            # column positions in the canonical Q6 basis.
+            J += Bdst[:, :d] @ Bsrc.conj().T
             col += d
     assert col == 64
 
