@@ -7,8 +7,11 @@ on:
     paths:
       - 'src/rgs_q6_equivariant_cochains.py'
       - 'audits/q6_mobius_zeta_heat.py'
+      - 'audits/q6_divisor_incidence.py'
       - 'tests/test_q6_mobius_zeta_heat.py'
+      - 'tests/test_q6_divisor_incidence.py'
       - 'research/Q6_MOBIUS_ZETA_HEAT_OPERATOR_AUDIT_2026-12-06.md'
+      - 'research/Q6_DIVISOR_INCIDENCE_MOBIUS_AUDIT_2026-12-06.md'
       - '.github/workflows/q6-mobius-zeta-heat.yml'
   pull_request:
     branches: [main]
@@ -39,8 +42,10 @@ jobs:
       - name: Run Q6 Mobius-zeta heat audit tests
         env:
           PYTHONPATH: .
-        run: python -m pytest tests/test_q6_mobius_zeta_heat.py -q
+        run: python -m pytest tests/test_q6_mobius_zeta_heat.py tests/test_q6_divisor_incidence.py -q
       - name: Emit reproducible audit report
         env:
           PYTHONPATH: .
         run: python audits/q6_mobius_zeta_heat.py
+      - name: Emit exact divisor-incidence audit
+        run: python audits/q6_divisor_incidence.py
