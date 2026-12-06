@@ -90,6 +90,7 @@ def q6_face_aware_path(src, dst, next_free):
     if remaining:
         bit = remaining[0]
         links.append((x, x ^ (1 << bit)))
+        x ^= (1 << bit)
     assert x == dst
     return links, face_ids
 
