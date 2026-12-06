@@ -305,3 +305,47 @@ Thus the sharper conclusion is:
 - **SUFFICIENT but not necessary for the Gram identity:** choosing the canonical product of unit-invariant local densities.
 
 The operator-valued statement applies eigenvalue by eigenvalue. For each spectral component \(\lambda\), full operator-valued orthogonality forces the scalar measure's divisibility-cylinder masses to be \(d^{-(1-\theta\lambda)}\), and hence forces the independent valuation law. It does not fix a unique POVM on the full profinite Borel space unless additional conditions on unit parts are imposed. This is a characterization of the observable arithmetic content, not an unrestricted uniqueness theorem for POVMs.
+
+
+## 10. Operator-valued divisibility-cylinder characterization
+
+The scalar conclusion of Section 9 has a direct operator formulation. For the spectral POVM constructed in Section 3, functional calculus gives, for every integer \(d\geq1\),
+\[
+\begin{aligned}
+\mathsf N_\theta(d\widehat{\mathbb Z})
+&=\sum_{\lambda}
+  \nu_{1-\theta\lambda}(d\widehat{\mathbb Z})P_\lambda\\
+&=\sum_{\lambda}d^{-(1-\theta\lambda)}P_\lambda\\
+&=\boxed{d^{-(I-\theta\Delta)}}.
+\end{aligned}
+\]
+Here \(d^{-B}:=\exp[-(\log d)B]\), defined by the finite-dimensional functional calculus. This is an exact identity, not an asymptotic approximation. In particular, for Q6 at \(\theta=1/13\),
+\[
+\mathsf N_{1/13}(d\widehat{\mathbb Z})
+=d^{-(I-\Delta/13)}.
+\]
+
+The converse has a useful formulation that does not require assuming the POVM is spectral-diagonal. Let \(\mathsf M\) be any normalized positive operator-valued measure on \(\widehat{\mathbb Z}\), and suppose its operator-valued Ramanujan Gram relation holds for all indices. For an eigenvalue \(\lambda\), a unit vector \(u\in P_\lambda\mathcal H\) defines the scalar probability measure
+\[
+\rho_u(A)=\langle u,\mathsf M(A)u\rangle.
+\]
+Because \(C_q^{(\theta)}(x;\Delta)u
+=c_q^{(1-\theta\lambda)}(x)u\), the scalar Gram relation for this vector state is precisely the scalar complete orthogonality relation of Section 9. Therefore
+\[
+\langle u,\mathsf M(d\widehat{\mathbb Z})u\rangle
+=d^{-(1-\theta\lambda)}
+\]
+for every unit vector \(u\in P_\lambda\mathcal H\). By homogeneity and polarization,
+\[
+\boxed{
+P_\lambda\mathsf M(d\widehat{\mathbb Z})P_\lambda
+=d^{-(1-\theta\lambda)}P_\lambda.
+}
+\]
+Thus full operator-valued orthogonality fixes every diagonal spectral compression of every divisibility cylinder, even for a POVM not assumed to commute with \(\Delta\).
+
+**Important boundary:** these compression identities do not by themselves force the off-diagonal blocks \(P_\lambda\mathsf M(A)P_\mu\), \(\lambda\ne\mu\), to vanish. Consequently they do not prove that an arbitrary POVM must equal \(d^{-(I-\theta\Delta)}\) on cylinders as a full operator identity. That stronger identity follows for spectral-diagonal POVMs, including the canonical construction of Section 3. This separates what orthogonality forces without extra commutation assumptions from what follows only after imposing spectral diagonality.
+
+For each spectral sector, the induced scalar state measures have the divisibility-cylinder law \(d^{-(1-\theta\lambda)}\); hence the valuation coordinates are mutually independent in that sector. No independence assertion across different spectral sectors, and no uniqueness assertion for the full POVM or its unit-part correlations, is implied.
+
+**Epistemic status:** **PROVED** for the canonical spectral POVM identity and for the diagonal-compression converse under the stated full Gram hypothesis; **NOT CLAIMED** for vanishing of off-diagonal spectral blocks of an arbitrary POVM.
