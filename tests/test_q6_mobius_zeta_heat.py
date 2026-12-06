@@ -69,3 +69,35 @@ def test_continuous_scale_semigroup_and_generator():
         hm = continuous_scale_heat_operator(laplacian, float(__import__("math").exp(-eps)))
         derivative = (hp - hm) / (2 * eps)
         assert max(abs((derivative + laplacian)).ravel()) < 2e-7
+
+
+
+def test_liouvillian_ramanujan_gram_is_exact_and_classical_at_zero():
+    from fractions import Fraction
+    from audits.q6_ramanujan_liouvillian_gram import (
+        audit_liouvillian_ramanujan_gram,
+        centered_gram,
+        liouvillian_ramanujan_gram,
+    )
+
+    report = audit_liouvillian_ramanujan_gram(12)
+    assert report["results_by_eigenvalue"]["0"]["classical_ramanujan_orthogonality_exact"]
+    for lam in (2, 4, 6, 8, 10, 12):
+        assert centered_gram(2, 4, lam) != 0
+        t = Fraction(2, 1) ** (1 - lam)
+        assert centered_gram(2, 4, lam) == t * t * (t - 2) / 8
+    assert liouvillian_ramanujan_gram(2, 4, 0) == 0
+
+
+def test_centering_does_not_restore_deformed_ramanujan_orthogonality():
+    from fractions import Fraction
+    from audits.q6_ramanujan_liouvillian_gram import (
+        centered_gram,
+        liouvillian_ramanujan_mean,
+        liouvillian_ramanujan_gram,
+    )
+
+    assert liouvillian_ramanujan_mean(2, 2) == Fraction(-3, 4)
+    assert liouvillian_ramanujan_mean(4, 2) == Fraction(-3, 16)
+    assert liouvillian_ramanujan_gram(2, 4, 2) == Fraction(3, 32)
+    assert centered_gram(2, 4, 2) == Fraction(-3, 64)
