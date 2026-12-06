@@ -729,6 +729,138 @@ indici consecutivi: esistono in generale molte interpolazioni
 compatibili con gli stessi campioni, e quindi non è selezionata
 una dinamica continua unica. \hfill$\square$
 
+\subsection{Limite continuo di cammini discreti: teorema di convergenza}
+\label{subsec:q6-continuum-limit}
+
+Il grafo $Q_6$ ha 64 vertici ed è quindi finito: un singolo
+cammino su $Q_6$, da solo, non possiede un limite continuo.
+Per formulare un limite occorre una famiglia di discretizzazioni
+con passo tendente a zero, oppure una famiglia di cammini
+sempre più finemente campionati. Il teorema seguente esplicita
+le ipotesi sufficienti e separa ciò che discende dall'analisi
+numerica da ciò che deve essere costruito nel modello Q6.
+
+\textbf{Teorema (convergenza di cammini Q6 consistenti verso una ODE).}
+Sia $F:\mathbb R^m\times[0,1]\to\mathbb R^m$ continua e
+globalmente lipschitziana nella prima variabile, con costante
+$K$, e limitata sul dominio considerato. Sia $Y$ la soluzione
+di
+\[
+  Y'(\xi)=F(Y(\xi),\xi),\qquad Y(0)=Y_0.
+\]
+Per ogni $n$, si consideri una successione di stati discreti
+$h^{(n)}_0,\ldots,h^{(n)}_{N_n}$ in $Q_6$, una mappa di
+ricostruzione
+\[
+  \mathcal O_n:Q_6\longrightarrow\mathbb R^m,
+\]
+e una griglia $0=\xi^{(n)}_0<\cdots<
+\xi^{(n)}_{N_n}=1$, con passo massimo
+$\delta_n=\max_j(\xi^{(n)}_{j+1}-\xi^{(n)}_j)\to0$.
+Pongasi $Y^{(n)}_j=\mathcal O_n(h^{(n)}_j)$ e
+$\Delta\xi^{(n)}_j=\xi^{(n)}_{j+1}-\xi^{(n)}_j$.
+Supponiamo che l'inizializzazione soddisfi
+$Y^{(n)}_0\to Y_0$ e che gli incrementi siano consistenti:
+\[
+Y^{(n)}_{j+1}=Y^{(n)}_j+
+\Delta\xi^{(n)}_j
+F(Y^{(n)}_j,\xi^{(n)}_j)+
+\Delta\xi^{(n)}_j\,\varepsilon^{(n)}_j,
+\qquad
+\max_j\|\varepsilon^{(n)}_j\|\longrightarrow0.
+\]
+Sia $\widetilde Y_n$ l'interpolante lineare dei valori
+$Y^{(n)}_j$. Allora
+\[
+  \boxed{\ 
+  \sup_{\xi\in[0,1]}
+  \|\widetilde Y_n(\xi)-Y(\xi)\|
+  \longrightarrow0\ }.
+\]
+In particolare, ogni osservabile continua
+$\mathcal A:\mathbb R^m\to\mathbb R^q$ converge
+uniformemente:
+\[
+  \mathcal A(\widetilde Y_n(\xi))
+  \longrightarrow \mathcal A(Y(\xi)).
+\]
+Se due diverse famiglie di discretizzazione soddisfano le
+medesime ipotesi e convergono alla stessa ODE con lo stesso
+dato iniziale, esse producono lo stesso limite continuo per
+le osservabili continue.
+
+\textit{Dimostrazione.}
+Sia $e^{(n)}_j=Y^{(n)}_j-Y(\xi^{(n)}_j)$.
+Dalla regolarità di $F$ e dalla limitatezza della soluzione,
+la soluzione esatta soddisfa, su ogni intervallo della griglia,
+\[
+Y(\xi_{j+1})=Y(\xi_j)+\Delta\xi_j
+F(Y(\xi_j),\xi_j)+\Delta\xi_j\rho^{(n)}_j,
+\]
+dove $\max_j\|\rho^{(n)}_j\|\to0$ per la continuità uniforme
+di $F$ e di $Y$ sul compatto $[0,1]$. Sottraendo le due
+relazioni e usando la condizione di Lipschitz,
+\[
+\|e^{(n)}_{j+1}\|
+\leq(1+K\Delta\xi_j)\|e^{(n)}_j\|
++\Delta\xi_j\bigl(
+\|\varepsilon^{(n)}_j\|+\|\rho^{(n)}_j\|\bigr).
+\]
+La disuguaglianza discreta di Grönwall, insieme a
+$\sum_j\Delta\xi_j=1$, implica
+\[
+\max_j\|e^{(n)}_j\|
+\leq e^K\left(
+\|Y^{(n)}_0-Y_0\|
++\max_j\|\varepsilon^{(n)}_j\|
++\max_j\|\rho^{(n)}_j\|
+\right)\longrightarrow0.
+\]
+L'interpolazione lineare aggiunge un errore che tende
+uniformemente a zero perché il passo massimo tende a zero
+e $Y$ è uniformemente continua. La convergenza uniforme
+delle osservabili segue dalla continuità uniforme di
+$\mathcal A$ sul compatto contenente le traiettorie.
+L'unicità della soluzione dell'ODE garantisce che ogni
+discretizzazione consistente con lo stesso campo $F$ e lo
+stesso dato iniziale abbia il medesimo limite. \hfill$\square$
+
+\textbf{Applicazione e limite della conclusione per Q6.}
+Nel teorema, l'appartenenza $h^{(n)}_j\in Q_6$ identifica
+l'alfabeto discreto degli stati, mentre $\mathcal O_n$ assegna
+loro coordinate osservabili. Poiché $Q_6$ è finito, una
+singola mappa $\mathcal O:Q_6\to\mathbb R^m$ ha immagine
+finita: non può, da sola, approssimare una curva continua
+non costante con errore arbitrariamente piccolo. Per ottenere
+$\delta_n\to0$ e la consistenza richiesta occorre specificare
+come vengono raffinati i cammini, come varia la ricostruzione
+$\mathcal O_n$ (o quali variabili aggiuntive sono trasportate)
+e come gli archi codificano gli incrementi del campo $F$.
+La topologia del grafo Q6 non determina automaticamente
+questi dati né seleziona il campo dinamico.
+
+\textbf{Indipendenza dalla discretizzazione: significato preciso.}
+La conclusione non afferma che ogni cammino sul grafo Q6
+converga alla stessa traiettoria. Afferma che due schemi
+distinti, se entrambi consistenti e stabili rispetto alla
+medesima ODE e al medesimo dato iniziale, convergono alla
+stessa soluzione. Se il campo efficace $F$, la mappa
+osservativa o le condizioni iniziali cambiano, non è garantita
+la stessa dinamica limite. Per un modello PSU, la derivazione
+di $F$ e delle osservabili dalle strutture geometriche e
+fisiche resta un problema separato da dimostrare.
+
+\textbf{Stato epistemico.}
+\textbf{STANDARD:} convergenza degli schemi di Eulero consistenti
+per ODE lipschitziane, qui dimostrata nella forma con difetto
+uniformemente tendente a zero.
+\textbf{CONDIZIONALE:} convergenza dei cammini codificati su
+Q6, subordinata alle ipotesi esplicite su griglia, ricostruzione
+e incrementi.
+\textbf{APERTO:} costruire una famiglia concreta di raffinamenti
+Q6 e derivare da essa il campo $F$, la mappa $\mathcal O_n$
+e le osservabili PSU senza inserirli come ipotesi ad hoc.
+
 \textbf{Osservazione sul parametro non affine.}
 Se $s=s(\xi)$ è assolutamente continua e strettamente
 crescente, con derivata positiva quasi ovunque, la stessa
