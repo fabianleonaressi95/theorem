@@ -6,8 +6,9 @@ import numpy as np
 from scripts.audit_jones_stokes_q6_intertwiner import (
     EPS, I3, I6, SX, TAU, check_actions, check_candidate_map,
     check_d6, check_explicit_d6_antiunitary, check_modified_involution,
-    check_no_intertwiner, check_projective, check_real_forms,
-    check_su2, d6_generators, sigma0, su2, theta,
+    check_no_intertwiner, check_projective, check_q6_real_forms,
+    check_real_forms, check_stokes_antipode, check_su2,
+    d6_generators, sigma0, su2, theta,
 )
 
 
@@ -113,6 +114,27 @@ class TestRealForms(unittest.TestCase):
         self.assertAlmostEqual(r["sl2r_K_residual"], 0.0, places=9)
         self.assertAlmostEqual(r["su11_isigmaxK_residual"], 0.0, places=9)
         self.assertTrue(r["M_su11_equals_isigmax"])
+
+
+class TestQ6RealForms(unittest.TestCase):
+    def test_q6_dichotomy(self):
+        r = check_q6_real_forms()
+        self.assertAlmostEqual(r["theta_i_sq"], 0.0, places=9)
+        self.assertGreater(r["theta_i_L_residual"], 1.0)   # not a symmetry
+        self.assertAlmostEqual(r["theta6_sq"], 0.0, places=9)
+        self.assertAlmostEqual(r["theta6_mirror_residual"], 0.0, places=9)
+        self.assertTrue(r["M6_unitary_mirror"])
+        self.assertAlmostEqual(r["sigma_quat_sq"], 0.0, places=9)
+        self.assertAlmostEqual(r["sigma_quat_comm_tau"], 0.0, places=9)
+        self.assertAlmostEqual(r["sigma_real_sq"], 0.0, places=9)
+        self.assertAlmostEqual(r["sigma_real_comm_tau"], 0.0, places=9)
+        self.assertAlmostEqual(r["sigma_real_mirror_residual"], 0.0,
+                               places=9)
+
+    def test_stokes_antipode(self):
+        r = check_stokes_antipode()
+        self.assertAlmostEqual(r["max_stokes_flip_residual"], 0.0,
+                               places=9)
 
 
 if __name__ == "__main__":

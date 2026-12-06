@@ -370,7 +370,189 @@ this pair of real forms uniquely remains **OPEN**.
 
 ---
 
-## 11. Epistemic ledger
+## 11. Rigorous classification: antiunitaries vs real forms — PROVED
+
+We now prove the correspondence claimed in §10, including the
+conjugacy distinction.
+
+**Setup.**  Every antiunitary on $V=\mathbb C^2$ has the form
+$T=MK$ with $M\in U(2)$ and $K$ componentwise conjugation; $T$ is
+antiunitary iff $M$ is unitary.  Its square is the complex-linear
+operator
+\[
+T^2=MKMK=M\bar M .
+\]
+
+**Lemma 5.1.**  If $T^2=\pm I$ then $\theta_T(g):=TgT^{-1}=M\bar
+gM^{-1}$ defines an anti-holomorphic involution of $SL(2,\mathbb C)$,
+and $G_T=\{g\in SL(2,\mathbb C):\theta_T(g)=g\}$ is a real form.
+
+*Proof.*  $\theta_T$ is anti-holomorphic because $K$ is.  Its square
+is
+\[
+\theta_T^2(g)=M\,\overline{M\bar gM^{-1}}\,M^{-1}
+=M\bar M\,g\,(M\bar M)^{-1}=T^2\,g\,T^{-2}=g,
+\]
+since $T^2=\pm I$ is central.  The fixed-point set of an
+anti-holomorphic involution of a complex reductive group is a real
+form (standard Cartan theory; for $SL(2,\mathbb C)$ the fixed set is
+a three-dimensional real Lie subgroup whose complexification is
+$SL(2,\mathbb C)$). $\square$
+
+**Lemma 5.2 (the sign is a conjugacy invariant).**  Under a change of
+orthonormal basis $v'=Uv$, $U\in U(2)$, the matrix part transforms as
+$M'=UM\bar U^{T}$-conjugate; in particular
+$(T')^2=UT^2U^{-1}$.  Hence $\operatorname{sgn}\det(-T^2)$ — i.e.
+whether $T^2=+I$ or $-I$ — is invariant under unitary conjugation and
+under conjugation by $GL(2,\mathbb C)$.  Two antiunitaries with
+different squares can never define conjugate real forms.
+
+**Theorem 5 (dichotomy, proved).**
+
+(i) $T^2=-I$ $\iff$ $M\bar M=-I$ $\iff$ $M$ is antisymmetric
+($M^T=-M$).  The fixed group is $SU(2)$ up to conjugacy: writing
+$M=\varepsilon=i\sigma_2$ (all antisymmetric unitaries are equivalent
+to $\varepsilon$ under $U(2)$), the fixed-point equation
+$g=\varepsilon\bar g\varepsilon^{-1}$ gives, entry by entry,
+\[
+g=\begin{pmatrix}a&-\bar\gamma\\ \gamma&\bar a\end{pmatrix},
+\qquad |a|^2+|\gamma|^2=1,
+\]
+which is exactly $SU(2)$.
+
+(ii) $T^2=+I$ $\iff$ $M\bar M=+I$ $\iff$ $M$ is symmetric
+($M^T=M$).  The fixed group is a split real form, conjugate to
+$SL(2,\mathbb R)\cong SU(1,1)$: for $M=I$ the fixed set is
+$\{g\in SL(2,\mathbb C):\bar g=g\}=SL(2,\mathbb R)$, and all
+symmetric unitary $M$ are equivalent to $I$ under the allowed basis
+changes (Takagi factorization), so all such fixed groups are
+conjugate.  The two conjugacy classes of real forms of
+$SL(2,\mathbb C)$ are exhausted by (i) and (ii).
+
+*Certificates:* `check_real_forms()` — residuals exactly $0$ for
+$\varepsilon K$ on $SU(2)$, for $K$ on $SL(2,\mathbb R)$, and for
+$i\sigma_xK$ on $SU(1,1)$.
+
+**Conjugacy vs representation distinction.**  The sign of $T^2$
+classifies the *conjugacy class* of the real form.  Within a class,
+all antiunitaries give conjugate (hence isomorphic) real forms, but
+the *representations* differ: the antiunitary acts on $\mathbb C^2$
+(it is the defining representation), and its induced action on
+$\mathrm{Sym}^k(\mathbb C^2)$ squares to $(-1)^k$ — so the
+spin-$j=k/2$ representation carries the quaternionic type iff $k$ is
+odd.  This is the representation-theoretic content of the
+Frobenius–Schur indicator $\nu=\pm1$ for $SU(2)$.
+
+---
+
+## 12. Q6 and D6: emergence or compatibility? — ANSWERED
+
+We now test whether the two-sheet $SU(2)/SU(1,1)$ pair is *forced*
+by the Q6 symmetries or merely *compatible* with them.
+
+Write $Q_6=(\mathbb C^2)^{\otimes6}$, $|Q_6|=64$, with graph
+Laplacian $L=6I-A$, $A=\sum_{i=1}^6\sigma_x^{(i)}$.
+
+**Proposition 6 (emergent dichotomy).**  On $Q_6$:
+
+(i) Each single-qubit flip $\Theta_i=\varepsilon_iK$ is antiunitary
+with $\Theta_i^2=-I_{64}$ — quaternionic type — but is **not** a
+symmetry of $L$ ($\|\Theta_iL\Theta_i^{-1}-L\|_F=16$).
+
+(ii) The total flip $\Theta_6=(\varepsilon K)^{\otimes6}$ satisfies
+\[
+\Theta_6^2=(-1)^6I=+I_{64},
+\]
+i.e. **real type**, and implements the exact spectral-mirror
+symmetry
+\[
+\Theta_6\,L\,\Theta_6^{-1}=12I-L,
+\]
+so $L\psi=\lambda\psi\Rightarrow L(\Theta_6\psi)=(12-\lambda)
+\Theta_6\psi$.  The same identity holds for the *unitary* part
+$M_6=\varepsilon^{\otimes6}$ alone, since $L$ is real.
+
+(iii) On the two-sheet space $\mathcal H=Q_6\otimes\mathbb C^2$ with
+sheet exchange $\tau=I_{64}\otimes\sigma_x$: the quaternionic
+candidate $\Sigma_q=\Theta_1\otimes I_2$ has $\Sigma_q^2=-I_{128}$
+and commutes with $\tau$, but does **not** commute with
+$L\otimes I_2$ (residual $22.6$); the real candidate
+$\Sigma_r=\Theta_6\otimes I_2$ has $\Sigma_r^2=+I_{128}$, commutes
+with $\tau$, and implements the mirror $\Sigma_r(L\otimes I)
+\Sigma_r^{-1}=12I-(L\otimes I)$ exactly.
+
+*Certificates:* `check_q6_real_forms()` — all residuals $0$ or the
+stated nonzero values; `M6_unitary_mirror=True`.
+
+**Verdict.**  The *dichotomy* emerges canonically: the parity
+$(-1)^6=+1$ forces the total Q6 flip to be real-type while every
+single-qubit flip is quaternionic — this is not a choice but a
+consequence of the tensor rank.  However, the *groups* $SU(2)$ and
+$SU(1,1)$ do **not** act on $Q_6$: they are real forms of $SL(2,\mathbb C)$
+acting on each qubit's $\mathbb C^2$, and $Q_6=(\mathbb C^2)^{\otimes6}$
+carries $(SU(2))^{\otimes6}\rtimes S_6$, not a single $SU(2)$ or
+$SU(1,1)$.  On the D6 channel space $\mathbb C^2\otimes\mathbb C^3$,
+Theorem 3 already proved that **no** quaternionic antiunitary
+commutes with $D_6$ — so neither real form is a symmetry there.
+Conclusion: the two-sheet $SU(2)/SU(1,1)$ structure is **canonically
+typed by Q6** (the sign of $T^2$ is forced) but **not realized as a
+group action** on the full space — it is an emergent
+classification, not an emergent symmetry.  Status: **PROVED
+(partial emergence) / OPEN (full group action)**.
+
+---
+
+## 13. Physical consequences: spin, Stokes, Jones — PARTIALLY PROVED
+
+**(a) Stokes antipode — PROVED.**  For a Jones/polarization spinor
+$|\psi\rangle\in\mathbb C^2$ with Stokes vector
+$s_i=\langle\psi|\sigma_i|\psi\rangle$, the antiunitary
+$\Theta=i\sigma_2K$ satisfies
+\[
+s_i(\Theta\psi)=\langle\Theta\psi|\sigma_i|\Theta\psi\rangle
+=\langle\psi|\varepsilon^{-1}\bar\sigma_i\varepsilon|\psi\rangle=-s_i(\psi),
+\]
+because $\varepsilon^{-1}\sigma_x\varepsilon=\varepsilon^{-1}
+\sigma_z\varepsilon=-1$ and $\varepsilon^{-1}\bar\sigma_y\varepsilon
+=-1$ (using $\varepsilon\sigma_i\varepsilon^{-1}=-\sigma_i$ for
+$i=x,z$ and $+\sigma_y$, combined with $\bar\sigma_y=-\sigma_y$).
+Hence $s(\Theta\psi)=-s(\psi)$: $\Theta$ is exactly the antipodal
+map on the Poincaré/Bloch sphere.  *Certificate:*
+`check_stokes_antipode()` — residual $0$ on $50$ random states.
+
+**(b) Jones structure ↔ $SU(2)$ — PROVED.**  Jones vectors are
+spin-$1/2$ spinors: the relevant symmetry is $SU(2)$, the unique
+compact real form selected by $\Theta^2=-I$ (Theorem 5(i)).  The
+phase ambiguity of Jones calculus is precisely the $U(1)$ kernel of
+$SU(2)\to SO(3)$, and the double-cover sign $q\sim-q$ is
+$\Theta^2=-I$.  This is a rigorous statement about the *mathematical*
+Jones formalism.
+
+**(c) Spin — PROVED at the representation level.**  Spin-$j$
+representations $\mathrm{Sym}^{2j}(\mathbb C^2)$ inherit the
+antiunitary $T_j$ with $T_j^2=(-1)^{2j}$; half-integer spin carries
+the quaternionic type, integer spin the real type — the standard
+Frobenius–Schur alternative.  The Q6 total flip
+$\Theta_6=\Theta^{\otimes6}$ is the $n=6$ case of this rule.
+
+**(d) $SU(1,1)$/boosts — CONDITIONAL.**  $SU(1,1)$ is the split real
+form; inside $SL(2,\mathbb C)$ it covers the boost subgroup
+$SO(1,1)\subset SO(3,1)$.  It does **not** act on single-photon
+polarization (that is $SU(2)$); it appears in two-mode squeezing /
+amplifier optics and in the Lorentzian tetrad sector of the
+programme.  The link between the Q6 two-sheet structure and
+$SU(1,1)$ is therefore **not** a polarization statement — it can
+only be an operator-level statement on the two-sheet Hilbert space,
+which remains OPEN.
+
+**Summary of what is proved vs open:** the Stokes antipode, the
+$SU(2)$/spinor link, the spin-parity rule, and the Q6 spectral
+mirror are PROVED; the identification of the two Q6 sheets with the
+two real forms $SU(2)/SU(1,1)$ as *group actions* is OPEN.
+
+---
+
+## 14. Epistemic ledger
 
 | Claim | Status |
 |---|---|
@@ -386,9 +568,15 @@ this pair of real forms uniquely remains **OPEN**.
 | $\Sigma_0$ commutes with $s$, not with $r,\tau$ | certified |
 | No $D_6$-equivariant antiunitary with $\Sigma^2=-I$ | PROVED (Thm 3) + EXACT certificate (dim 4, commutative) |
 | Orbit-level correspondence Jones↔Stokes | analogical, not an intertwiner |
-| $SL(2,\mathbb C)$ extension | RESOLVED: real-form dichotomy (Thm 4); unique pair $\{SU(2),SU(1,1)\}$ identified, selection by Q6 data OPEN |
+| $SL(2,\mathbb C)$ extension | RESOLVED: real-form dichotomy (Thm 4/5); unique pair $\{SU(2),SU(1,1)\}$ identified |
+| Antiunitary↔real-form correspondence, conjugacy classes | PROVED (Lemmas 5.1–5.2, Thm 5) + certified |
+| Q6 dichotomy emergence ($\Theta_6^2=+I$, mirror $12I-L$) | PROVED + certified |
+| $SU(2)/SU(1,1)$ as group actions on $Q_6$ | OPEN — only the type dichotomy emerges |
+| Stokes antipode $s(\Theta\psi)=-s(\psi)$ | PROVED + certified |
+| Jones↔$SU(2)$, spin-parity rule | PROVED |
+| $SU(1,1)$↔two-sheet operator link | OPEN (not a polarization statement) |
 
-## 12. Reproducibility
+## 15. Reproducibility
 
 ```bash
 python3 scripts/audit_jones_stokes_q6_intertwiner.py

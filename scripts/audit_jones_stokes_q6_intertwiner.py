@@ -389,6 +389,103 @@ def check_real_forms() -> dict[str, object]:
 
 
 # ---------------------------------------------------------------------
+# 10. Q6 real-form selection: does the dichotomy EMERGE?
+# ---------------------------------------------------------------------
+def q6_operators() -> dict[str, np.ndarray]:
+    """Q6 = (C^2)^{(x)6}: single-qubit Theta_i, total Theta6, Laplacian,
+    two-sheet tau."""
+    n, N = 6, 64
+    I2l = np.eye(2)
+
+    def kron_all(ops):
+        out = ops[0]
+        for o in ops[1:]:
+            out = np.kron(out, o)
+        return out
+
+    sx = np.array([[0, 1], [1, 0]], dtype=float)
+    flips = []
+    for i in range(n):
+        ops = [I2l] * n
+        ops[i] = sx
+        flips.append(kron_all(ops))
+    A64 = sum(flips)
+    L64 = 6 * np.eye(N) - A64
+    eps_ops = []
+    for i in range(n):
+        ops = [I2l] * n
+        ops[i] = EPS
+        eps_ops.append(kron_all(ops))
+    M6 = kron_all([EPS] * n)
+    tau = np.kron(np.eye(N), SX)
+    return {"A64": A64, "L64": L64, "eps_ops": eps_ops, "M6": M6,
+            "tau": tau, "N": N}
+
+
+def check_q6_real_forms() -> dict[str, object]:
+    d = q6_operators()
+    N = d["N"]
+    out = {}
+    # single-qubit Theta_i: quaternionic type, NOT a symmetry of L
+    Mi = d["eps_ops"][0]
+    out["theta_i_sq"] = float(np.max(np.abs(
+        np.diag(Mi @ np.conjugate(Mi)) + 1)))
+    Ri = Mi @ d["L64"] @ np.linalg.inv(Mi)
+    out["theta_i_L_residual"] = float(np.linalg.norm(Ri - d["L64"]))
+    # total Theta6 = eps^{(x)6} K: real type (square +I), spectral mirror
+    M6 = d["M6"]
+    out["theta6_sq"] = float(np.max(np.abs(
+        np.diag(M6 @ np.conjugate(M6)) - 1)))
+    R6 = M6 @ d["L64"] @ np.linalg.inv(M6)
+    out["theta6_mirror_residual"] = float(
+        np.linalg.norm(R6 - (12 * np.eye(N) - d["L64"])))
+    # M6 itself (unitary, real) already implements the mirror
+    RM = M6 @ d["L64"] @ np.linalg.inv(M6)
+    out["M6_unitary_mirror"] = bool(np.allclose(
+        RM, 12 * np.eye(N) - d["L64"]))
+    # two-sheet: Sigma_quat = Theta^(1) (x) I_sheet, square -I, commutes tau
+    Mq = np.kron(d["eps_ops"][0], np.eye(2))
+    Lt = np.kron(d["L64"], np.eye(2))
+    tau = d["tau"]
+    out["sigma_quat_sq"] = float(np.max(np.abs(
+        np.diag(Mq @ np.conjugate(Mq)) + 1)))
+    out["sigma_quat_comm_tau"] = float(np.linalg.norm(
+        Mq @ tau @ np.linalg.inv(Mq) - tau))
+    out["sigma_quat_L_residual"] = float(np.linalg.norm(
+        Mq @ Lt @ np.linalg.inv(Mq) - Lt))
+    # Sigma_real = Theta6 (x) I_sheet: square +I, mirror on two-sheet L
+    Mr = np.kron(M6, np.eye(2))
+    out["sigma_real_sq"] = float(np.max(np.abs(
+        np.diag(Mr @ np.conjugate(Mr)) - 1)))
+    out["sigma_real_comm_tau"] = float(np.linalg.norm(
+        Mr @ tau @ np.linalg.inv(Mr) - tau))
+    out["sigma_real_mirror_residual"] = float(np.linalg.norm(
+        Mr @ Lt @ np.linalg.inv(Mr) - (12 * np.eye(128) - Lt)))
+    return out
+
+
+# ---------------------------------------------------------------------
+# 11. Stokes/Bloch antipode: s(Theta psi) = -s(psi)
+# ---------------------------------------------------------------------
+def check_stokes_antipode() -> dict[str, float]:
+    sx_ = np.array([[0, 1], [1, 0]], dtype=complex)
+    sy_ = np.array([[0, -1j], [1j, 0]], dtype=complex)
+    sz_ = np.array([[1, 0], [0, -1]], dtype=complex)
+
+    def stokes(p):
+        return np.array([np.vdot(p, s @ p).real for s in (sx_, sy_, sz_)])
+
+    rng = np.random.default_rng(9)
+    worst = 0.0
+    for _ in range(50):
+        p = rng.normal(size=2) + 1j * rng.normal(size=2)
+        p /= np.linalg.norm(p)
+        tp = theta(p)
+        worst = max(worst, float(np.linalg.norm(stokes(tp) + stokes(p))))
+    return {"max_stokes_flip_residual": worst}
+
+
+# ---------------------------------------------------------------------
 def main() -> None:
     print("== 1. Properties of Theta and tau ==")
     for k, v in check_actions().items():
@@ -414,6 +511,12 @@ def main() -> None:
     print("== 9. Real forms of SL(2,C) ==")
     for k, v in check_real_forms().items():
         print(f"  {k}: {v if isinstance(v, str) else f'{v:.3e}'}")
+    print("== 10. Q6 real-form selection ==")
+    for k, v in check_q6_real_forms().items():
+        print(f"  {k}: {v if isinstance(v, str) else f'{v:.3e}'}")
+    print("== 11. Stokes antipode ==")
+    for k, v in check_stokes_antipode().items():
+        print(f"  {k}: {v:.3e}")
 
 
 if __name__ == "__main__":
