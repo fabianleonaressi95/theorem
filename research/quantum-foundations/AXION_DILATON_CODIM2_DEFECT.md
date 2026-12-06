@@ -781,3 +781,90 @@ The distinction is essential. The earlier Stokes benchmark remains a NUMERICALLY
 13. R. D. Blandford and R. L. Znajek, “Electromagnetic extraction of energy from Kerr black holes,” *MNRAS* 179 (1977) 433–456, https://doi.org/10.1093/mnras/179.3.433.
 14. I. Contopoulos, D. Kazanas and D. B. Papadopoulos, “The force-free magnetosphere of a rotating black hole,” *ApJ* 765 (2013) 113, https://doi.org/10.1088/0004-637X/765/2/113. The stationary force-free solution determines the field-line angular velocity and poloidal current through global regularity conditions at the two light surfaces.
 15. Z. Pan and C. Yu, “Analytic properties of force-free jets in the Kerr spacetime—I,” *ApJ* 812 (2015) 57, https://doi.org/10.1088/0004-637X/812/1/57. Perturbative split-monopole solutions and current constraints in Kerr.
+
+
+## 12. Magnetic monopoles: topology, dyons, and the Kerr split-monopole distinction
+
+The word “monopole” refers to several mathematically different objects. They must not be identified merely because their far-field magnetic flux is radial.
+
+### 12.1 Dirac monopole: a nontrivial \(U(1)\) bundle
+
+On a sphere surrounding a magnetic source, a monopole of magnetic charge \(g_m\) has
+\[
+F=g_m\sin\theta\,d\theta\wedge d\phi,\qquad
+\frac{1}{4\pi}\int_{S^2}F=g_m.
+\]
+There is no globally regular single gauge potential \(A\) with \(F=dA\) on the whole sphere when the flux is nonzero. Use north and south patches:
+\[
+A_N=g_m(1-\cos\theta)d\phi,\qquad
+A_S=-g_m(1+\cos\theta)d\phi,
+\]
+\[
+A_N-A_S=2g_m\,d\phi.
+\]
+The transition function on the overlap must be single-valued for a charged wavefunction. With the convention \(D=d-iq_e A\), this gives
+\[
+2q_e g_m\in\mathbb Z
+\]
+(in units \(\hbar=c=1\)). Equivalently, the first Chern number of the bundle is an integer after fixing the charge normalization. The invariant datum is the flux class, not a physical string singularity.
+
+### 12.2 't Hooft–Polyakov monopole: a smooth non-Abelian soliton
+
+For an \(SU(2)\) gauge theory with an adjoint Higgs field whose vacuum expectation value breaks \(SU(2)\to U(1)\), finite-energy boundary conditions define a map
+\[
+S^2_\infty\longrightarrow SU(2)/U(1)\simeq S^2.
+\]
+Its homotopy class belongs to
+\[
+\pi_2(S^2)=\mathbb Z.
+\]
+The integer labels the topological magnetic charge. Unlike the Dirac description, the non-Abelian core is smooth; the Abelian monopole field emerges asymptotically. This construction is not the same as a radial field prescribed outside a Kerr horizon.
+
+### 12.3 Dyonic Maxwell–axion–dilaton system
+
+For the normalization used in this note, define the electromagnetic displacement two-form
+\[
+G=e^{-\sigma}*F+aF.
+\]
+In the presence of electric and magnetic currents, a consistent differential-form convention is
+\[
+dF=4\pi\,{}^\star j_m,\qquad dG=4\pi\,{}^\star j_e,
+\]
+where \(j_e,j_m\) are the electric and magnetic four-current one-forms and \({}^\star\) denotes the spacetime Hodge dual. The charges measured on a closed two-surface \(S\) are
+\[
+Q_m(S)=\frac{1}{4\pi}\int_S F,\qquad
+Q_e(S)=\frac{1}{4\pi}\int_S G.
+\]
+In a source-free annulus these fluxes are surface-independent. The axion term shifts the electric displacement by \(aF\); consequently the electric flux depends on the axion zero mode in a magnetically charged sector. A quantitative Witten-effect statement requires a compact \(U(1)\), a fixed normalization of the topological term and a specified electric charge lattice. Those choices must be made before comparing integer charge labels.
+
+For dyons, the charge lattice must also satisfy the Dirac–Schwinger–Zwanziger pairing condition. Its exact integer normalization depends on the chosen normalization of \(F\) and of the minimal electric charge; it is not inserted here as a numerical prediction.
+
+### 12.4 Three different monopole-like configurations
+
+| Object | What carries the flux? | Status |
+|---|---|---|
+| Dirac monopole | Nontrivial \(U(1)\) bundle / Chern class | Topological gauge configuration |
+| 't Hooft–Polyakov monopole | Non-Abelian Higgs winding | Smooth finite-energy soliton |
+| BZ split monopole | Opposite radial flux in two hemispheres, joined by an equatorial current sheet | Force-free magnetospheric approximation; zero net magnetic charge |
+
+The split monopole has zero total flux through a sphere enclosing both hemispheres. It is not evidence for a fundamental magnetic charge. Its equatorial sheet is dynamically important and may reconnect; it cannot be discarded when discussing global current closure.
+
+A fourth object is a magnetically charged Kerr–Newman (or dyonic) black hole: here magnetic charge is a global charge parameter of the black-hole solution, not the BZ split-monopole flux geometry. A rotating charged black hole and a force-free plasma magnetosphere are different sectors and can in principle coexist, but require distinct boundary data and stress-energy accounting.
+
+### 12.5 Correct mathematical bridge for the present programme
+
+The useful bridge is through flux classes and constitutive duality, not by identifying all monopoles:
+
+1. **Topology:** compute the first Chern number \(c_1=(1/2\pi)\int F_{\rm normalized}\) on closed two-surfaces, with the normalization fixed by the minimal electric charge.
+2. **Constitutive law:** use \(G=e^{-\sigma}*F+aF\) to distinguish magnetic flux from electric displacement flux.
+3. **Dyonic sector:** specify the electric/magnetic charge lattice and its Dirac–Schwinger–Zwanziger pairing.
+4. **Kerr sector:** choose separately between a magnetically charged Kerr–Newman background and a neutral Kerr background threaded by a BZ force-free magnetosphere.
+5. **Polarization:** propagate Stokes data through the resulting field and plasma. The BZ current is a plasma current; it is not a magnetic monopole current.
+
+For a discrete-complex implementation, the direct analogue of step 1 is an integral cohomology / flux-quantization problem, not merely the real-valued identity \(D_1D_0=0\). The existing Q6 real cochain complex can certify closedness and exactness over \(\mathbb R\), but it does not by itself establish an integral charge lattice or a nonzero first Chern class. That is a separate OPEN construction requiring integer cochains, transition data, and a specified normalization.
+
+### 12.6 Research boundary
+
+The monopole literature relevant to the Kerr calculation includes the perturbative split-monopole construction of Blandford–Znajek, the spacetime/differential-form treatment of force-free fields, and numerical GR force-free implementations. In particular, the GRFFE code comparison literature explicitly treats black-hole monopole tests and distinguishes the monopole branch from the split configuration and its equatorial sheet. These are the appropriate references for the magnetospheric part; the Dirac and 't Hooft–Polyakov constructions supply the separate topological gauge-theory part.
+
+**Epistemic status:** the bundle flux and homotopy statements above are STANDARD mathematical physics. The charge-lattice and axion-shift discussion is CONDITIONAL on the stated compact-gauge and normalization choices. The identification of any Q6 integral cohomology class with a physical monopole sector is OPEN. No monopole detection, Kerr magnetic charge, or \(\sqrt2\) law is inferred.
