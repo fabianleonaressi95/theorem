@@ -538,14 +538,57 @@ def _signed_edge_action(edges, edge_index, vertex_permutation):
     return p
 
 
+def _soccer_spatial_faces():
+    """Oriented pentagon/hexagon face cycles of the truncated icosahedron."""
+    adj = _icosahedron()
+    directed, _ = _truncated_icosahedron_graph()
+    vertex_index = {e: i for i, e in enumerate(directed)}
+    faces = []
+
+    # Twelve pentagons: the five neighbours of each original icosahedron
+    # vertex form a 5-cycle in its vertex link.
+    for u in range(12):
+        neighbors = set(adj[u])
+        start = min(neighbors)
+        nxt = min(adj[start] & neighbors)
+        cycle = [start, nxt]
+        prev, cur = start, nxt
+        while True:
+            choices = (adj[cur] & neighbors) - {prev}
+            following = next(iter(choices))
+            if following == start:
+                break
+            cycle.append(following)
+            prev, cur = cur, following
+        assert len(cycle) == 5
+        faces.append([vertex_index[(u, v)] for v in cycle])
+
+    # Twenty hexagons, one for each triangular face (a,b,c) of the
+    # original icosahedron.
+    triangles = [
+        tri for tri in combinations(range(12), 3)
+        if all(y in adj[x] for x, y in combinations(tri, 2))
+    ]
+    for a, b, c in triangles:
+        cycle = [
+            (a, b), (a, c), (c, a),
+            (c, b), (b, c), (b, a),
+        ]
+        faces.append([vertex_index[e] for e in cycle])
+
+    assert len(faces) == 32
+    return faces
+
+
 def _soccer_product_graph_and_actions(induced):
-    """1-skeleton of (truncated-icosahedron) x (three-cycle)."""
+    """2-skeleton of truncated-icosahedron x three-cycle."""
     _, graph = _truncated_icosahedron_graph()
     spatial_edges = sorted(
         (i, j) for i, neighbors in enumerate(graph)
         for j in neighbors if i < j
     )
-    assert len(spatial_edges) == 90
+    spatial_faces = _soccer_spatial_faces()
+    assert len(spatial_edges) == 90 and len(spatial_faces) == 32
 
     # Vertex ordering agrees with np.kron(spatial, internal): (v,a).
     vertex_index = lambda v, a: 3*v + a
@@ -605,10 +648,41 @@ def _soccer_product_graph_and_actions(induced):
             _, v, a = cell
             S1int[edge_index[("int", v, (a+1) % 3)], k] = 1
 
+    # Product 2-cells: (spatial face x internal vertex) and
+    # (spatial edge x internal edge).  The latter uses the Koszul sign
+    # d(e_sp x e_int) = d(e_sp) x e_int - e_sp x d(e_int).
+    face_cells = []
+    for a in range(3):
+        for face in spatial_faces:
+            face_cells.append(("face", tuple(face), a))
+    for i, j in spatial_edges:
+        for a in range(3):
+            face_cells.append(("mixed", i, j, a))
+    assert len(face_cells) == 366
+
+    B2 = np.zeros((450, 366), dtype=float)
+    for k, cell in enumerate(face_cells):
+        if cell[0] == "face":
+            _, face, a = cell
+            for x, y in zip(face, face[1:] + face[:1]):
+                lo, hi = min(x, y), max(x, y)
+                B2[edge_index[("sp", lo, hi, a)], k] += (
+                    1 if x < y else -1
+                )
+        else:
+            _, i, j, a = cell
+            # + e_sp at internal vertex a; - e_sp at a+1.
+            B2[edge_index[("sp", i, j, a)], k] += 1
+            B2[edge_index[("sp", i, j, (a+1) % 3)], k] -= 1
+            # + internal edge at spatial vertex j; - at i.
+            B2[edge_index[("int", j, a)], k] += 1
+            B2[edge_index[("int", i, a)], k] -= 1
+
+    assert np.linalg.norm(B1 @ B2) < TOL
     assert np.linalg.norm(B1 @ S1sp - S0sp @ B1) < TOL
     assert np.linalg.norm(B1 @ S1int - S0int @ B1) < TOL
     assert np.linalg.norm(S0sp @ S0int - S0int @ S0sp) < TOL
-    return B1, S0sp, S0int, S1sp, S1int
+    return B1, B2, S0sp, S0int, S1sp, S1int
 
 
 def audit_equivariant_chain_map():
@@ -626,7 +700,7 @@ def audit_equivariant_chain_map():
     source_edges, source_faces, source_edge_index, B1q, B2q = (
         _source_q6_edges_and_faces()
     )
-    B1m, S0sp, S0int, S1sp, S1int = (
+    B1m, B2m, S0sp, S0int, S1sp, S1int = (
         _soccer_product_graph_and_actions(induced)
     )
 
@@ -667,6 +741,7 @@ def audit_equivariant_chain_map():
         "source_chain_dimensions": [64, 192, 240],
         "target_product_chain_dimensions": [180, 450, 366],
         "source_boundary_squared_residual": float(np.linalg.norm(B1q @ B2q)),
+        "target_boundary_squared_residual": float(np.linalg.norm(B1m @ B2m)),
         "degree_1_chain_map_residual": float(residual_chain),
         "face_boundary_annihilation_residual": float(residual_cycle),
         "spatial_equivariance_residual": float(residual_sp),
