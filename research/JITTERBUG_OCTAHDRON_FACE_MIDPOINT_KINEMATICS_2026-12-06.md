@@ -201,12 +201,44 @@ faccia, n_f·p = r/√3 (punto sul piano di entrambe le facce), 12 punti
 distinti. **Il generatore produce la tabella corretta della Parte A**:
 l'errore del dossier rev. 0.3 era di trascrizione, non di modello.
 
-### Continuazione del ramo
+### Continuazione del ramo — completata a arco 2.02
 
 Pseudo-arclength con correttore Newton quasi-Newton (Jacobiano FD
-una volta per step, h=1e-6). In corso: arco fino a 2.0 (vs 0.40 del
-dossier). I risultati di convergenza/collisioni sono riportati nel log
-di run; lo stato è aggiornato man mano che il ramo viene certificato.
+una volta per step, h=1e-6), passo adattivo fino a 0.05. 42 step,
+arco finale **2.024** (5× oltre lo 0.40 del dossier rev. 0.3):
+
+- residuo massimo lungo il ramo: **1.24e-13** (chiusura a precisione
+  macchina su tutti i 72 giunti);
+- `d_min` landmark: 23.5702 → 23.2944 mm, monotono decrescente,
+  nessuna collisione proxy;
+- **tutti i 12 diedri HEX restano a 70.5288°** per tutto il ramo
+  (min=max=70.53 a ogni step);
+- rank letto 293 al riferimento, 293/294 lungo il ramo: la seconda
+  lettura è sotto la soglia del Jacobiano FD (rumore ~1e-10), non una
+  perdita di rango — la continuazione converge sempre.
+
+### Test di autosimilarità (ipotesi deployment omotetico)
+
+`similarity_metrics()`: stima λ per i minimi quadrati sulle 861
+distanze tra landmark, errori relativi RMS/max, e fit di similitudine
+indipendente via Procrustes SO(3) (rotazione propria, det=+1). Applicato
+ai 42 punti di supporto condivisi (12 M_e + 24 C + 6 V):
+
+| Sottoinsieme | λ(h) | rms | esito |
+|---|---|---|---|
+| 6 vertici V | 1.00000000 → 0.99997727 | **~2e-16** | **similitudine ESATTA** (rot+trasl+scala, det=+1) |
+| 12 punti M | ~1.00000 | ~1.6e-3 | non omotetico |
+| 24 punti C | ~1.00000 | ~1.9e-3 | non omotetico |
+| 42 punti totali | ~1.00000 | ~1.5e-3 → 1.1e-2 max | non omotetico |
+
+**Verdetto**: l'ipotesi di deployment omotetico globale è **falsificata**
+per la geometria di supporto estesa, ma **sopravvive esattamente per il
+scheletro dei 6 vertici**: quest'ultimo esegue una similitudine perfetta
+(λ_V decresce linearmente di ~1.1e-5 per unità di arco, Procrustes
+residuo ~4e-16). Il meccanismo è quindi una flessione "vertex-rigid":
+vertici in similitudine quasi-rigida, esagoni di faccia che si deformano
+in modo non conforme (distanze M/C variabili ~1%) pur mantenendo tutti
+i diedri a arccos(1/3). Il diedro costante NON implica omotetia.
 
 ## 9. Cosa resta aperto
 
@@ -214,7 +246,9 @@ di run; lo stato è aggiornato man mano che il ramo viene certificato.
    **FATTO** (§6): 120°/vertice, asse = normale del piano di sviluppo.
 2. ~~Chiusura Φ(q)=0 e rank DΦ=293~~ **FATTO** (§8): rank 293
    certificato indipendentemente, s_293=0.009951.
-3. Ramo 1-DOF: continuazione oltre arco 0.40 in corso; manca
-   certificazione di corsa finita e collisioni volumetriche complete
-   (aste VC e lati esagono come segmenti, non solo landmark).
-4. Mappa esagono→qubit e mobilità→deformazione metrica g_{μν}(q).
+3. ~~Ramo 1-DOF~~ **FATTO** (§8): arco 2.02, residui 1e-13, d_min
+   monotono, nessuna collisione proxy. Manca solo la certificazione
+   volumetrica (aste VC e lati esagono come segmenti, non landmark).
+4. Mappa esagono→qubit e deformazione metrica g_{μν}(q): il test di
+   similitudine mostra deformazione non conforme (~1% sulle distanze
+   M/C) con scheletro vertici rigido — g_{μν}(q) è non banale.

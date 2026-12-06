@@ -5,9 +5,11 @@ import unittest
 import numpy as np
 
 from scripts.audit_jitterbug_extended_kinematic_closure import (
-    BODY_JOINTS, DAP, HEX, JOINTS, N_BODIES, N_JOINTS, N_VAR, VTX, VC,
+    BODY_JOINTS, DAP, HEX, JOINTS, N_BODIES, N_JOINTS, N_VAR, REF_SUPPORT,
+    SUPPORT_KEYS, VTX, VC,
     check_dap_joints, dihedral_stats, min_landmark_distance, phi,
-    phi_fd_jacobian, rank_svd, unpack,
+    phi_fd_jacobian, rank_svd, similarity_metrics, support_landmarks,
+    unpack,
 )
 
 
@@ -66,6 +68,54 @@ class TestObservables(unittest.TestCase):
         dmin_dih, dmax_dih, dmean = dihedral_stats(poses)
         # reference: adjacent face normals angle arccos(1/3)=70.53 deg
         self.assertAlmostEqual(dmean, 70.5288, delta=0.01)
+
+
+class TestSupportLandmarks(unittest.TestCase):
+    def test_counts_and_reference(self):
+        self.assertEqual(len(SUPPORT_KEYS), 42)  # 12 M + 24 C + 6 V
+        poses = unpack(np.zeros(N_VAR))
+        X = support_landmarks(poses)
+        self.assertEqual(X.shape, (42, 3))
+        np.testing.assert_allclose(X, REF_SUPPORT, atol=1e-12)
+        # vertices recover octahedron radius r = 100/sqrt(2)
+        r = 100.0 / np.sqrt(2.0)
+        for i in range(6):
+            np.testing.assert_allclose(
+                np.linalg.norm(X[36 + i]), r, atol=1e-9)
+
+
+class TestSimilarityMetrics(unittest.TestCase):
+    def test_identity_is_exact(self):
+        m = similarity_metrics(REF_SUPPORT, REF_SUPPORT)
+        self.assertAlmostEqual(m["lambda"], 1.0, places=12)
+        self.assertAlmostEqual(m["rms"], 0.0, places=12)
+        self.assertAlmostEqual(m["max"], 0.0, places=12)
+        self.assertAlmostEqual(m["proc_res"], 0.0, places=12)
+        self.assertGreater(m["proc_det"], 0.0)
+
+    def test_exact_homothety(self):
+        # scale 1.1 + rotation + translation must give lambda=1.1, rms=0
+        th = 0.7
+        k = np.array([1.0, 2.0, 3.0])
+        k /= np.linalg.norm(k)
+        K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]],
+                      [-k[1], k[0], 0]])
+        R = np.eye(3) + np.sin(th) * K + (1 - np.cos(th)) * (K @ K)
+        X1 = 5.0 + 1.1 * (REF_SUPPORT @ R)
+        m = similarity_metrics(REF_SUPPORT, X1)
+        self.assertAlmostEqual(m["lambda"], 1.1, places=10)
+        self.assertAlmostEqual(m["rms"], 0.0, places=10)
+        self.assertAlmostEqual(m["proc_scale"], 1.1, places=8)
+        self.assertAlmostEqual(m["proc_res"], 0.0, places=8)
+        self.assertAlmostEqual(m["proc_det"], 1.0, places=8)
+
+    def test_nonuniform_deformation_detected(self):
+        rng = np.random.default_rng(0)
+        th = 0.3
+        X1 = 1.05 * REF_SUPPORT + rng.normal(0, 0.05, REF_SUPPORT.shape)
+        m = similarity_metrics(REF_SUPPORT, X1)
+        self.assertGreater(m["rms"], 1e-4)
+        self.assertGreater(m["max"], 1e-3)
 
 
 if __name__ == "__main__":

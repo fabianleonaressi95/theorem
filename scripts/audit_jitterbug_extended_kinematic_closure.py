@@ -311,6 +311,80 @@ def tangent_vector(q):
     return Vt[-1]
 
 
+# ---- support-geometry landmarks for the homothety test ----
+# The 42 physically-shared support points: 12 edge midpoints M_e (read
+# from the DAP body that carries them), 24 Cardan points C_{f,ax} (VC
+# bodies) and 6 octahedron vertices V_vi (VTX bodies).  These are the
+# points constrained to coincide across bodies by the joints; the extra
+# landmarks stored on HEX/DAP/VC bodies (e.g. a hexagon's copy of an
+# octahedron vertex) are rigid-body-fixed and NOT part of this set.
+SUPPORT_KEYS = ([("M", e) for e in EDGES]
+                + [("C", fi, vi) for fi in range(8) for vi in FACES[fi]]
+                + [("V", vi) for vi in range(6)])
+
+
+def support_landmarks(poses):
+    """World coords of the 42 shared support points, in SUPPORT_KEYS order."""
+    pts = []
+    for key in SUPPORT_KEYS:
+        if key[0] == "M":
+            e = key[1]
+            R, t = poses[DAP[e]]
+            p = EDGE_MID[e]
+        elif key[0] == "C":
+            _, fi, vi = key
+            ax = AXES[FACES[fi].index(vi)]
+            R, t = poses[VC[(fi, ax)]]
+            p = _C_of[(fi, vi)]
+        else:
+            vi = key[1]
+            R, t = poses[VTX[vi]]
+            p = VERTS[vi]
+        pts.append(R @ np.asarray(p, float) + t)
+    return np.asarray(pts)
+
+
+REF_SUPPORT = support_landmarks(_REF_POSES)
+
+
+def similarity_metrics(X0, X1, dist_tol=1e-9):
+    """Homothety test: is X1 = b + lambda * R X0 for some R in SO(3)?
+
+    Returns dict with the least-squares scale lambda on pairwise
+    distances, relative RMS/max distance residuals (pairs with
+    d0 < dist_tol excluded), and an independent similarity-Procrustes
+    fit (proper rotation enforced via determinant correction).
+    """
+    n = len(X0)
+    iu = np.triu_indices(n, 1)
+    D0 = np.linalg.norm(X0[:, None, :] - X0[None, :, :], axis=-1)[iu]
+    D1 = np.linalg.norm(X1[:, None, :] - X1[None, :, :], axis=-1)[iu]
+    m = D0 > dist_tol
+    d0, d1 = D0[m], D1[m]
+    lam = float(np.sum(d0 * d1) / np.sum(d0 * d0))
+    e = d1 - lam * d0
+    denom = lam * np.sqrt(np.mean(d0 ** 2))
+    rms = float(np.sqrt(np.mean(e ** 2)) / denom)
+    emax = float(np.max(np.abs(e) / (lam * d0)))
+    # similarity Procrustes: X1 ~= s * (X0 @ R) + t, R in SO(3)
+    c0 = X0.mean(axis=0)
+    c1 = X1.mean(axis=0)
+    A = X0 - c0
+    B = X1 - c1
+    U, _, Vt = np.linalg.svd(A.T @ B)
+    corr = np.eye(3)
+    corr[2, 2] = np.linalg.det(U @ Vt)
+    R = U @ corr @ Vt
+    s = float(np.sum((A @ R) * B) / np.sum(A * A))
+    t = c1 - s * (c0 @ R)
+    fitted = s * (X0 @ R) + t
+    pres = float(np.linalg.norm(X1 - fitted)
+                 / max(np.linalg.norm(X1 - c1), dist_tol))
+    return {"lambda": lam, "rms": rms, "max": emax,
+            "proc_scale": s, "proc_res": pres,
+            "proc_det": float(np.linalg.det(R))}
+
+
 def run_branch(max_arc=1.0, h0=0.02, tol=1e-10):
     q = np.zeros(N_VAR)
     res0 = np.linalg.norm(phi(q))
@@ -320,10 +394,12 @@ def run_branch(max_arc=1.0, h0=0.02, tol=1e-10):
     t = tangent_vector(q)
     arc = 0.0
     h = h0
+    sim0 = similarity_metrics(REF_SUPPORT, REF_SUPPORT)
     hist = [{"arc": 0.0, "resid": float(res0), "rank": r0,
              "s_min": float(s0[-1]), "s_293": float(s0[-2]) if len(s0) > 1 else 0.0,
              "dmin": float(min_landmark_distance(unpack(q))),
-             "dih": dihedral_stats(unpack(q))}]
+             "dih": dihedral_stats(unpack(q)), "sim": sim0,
+             "q": q.copy()}]
     fails = 0
     while arc < max_arc and len(hist) < 400:
         qn, ok = newton_corrector(q, t, h, tol=tol)
@@ -346,16 +422,39 @@ def run_branch(max_arc=1.0, h0=0.02, tol=1e-10):
         else:
             r = hist[-1]["rank"]
             s = np.array([np.nan, np.nan])
+        poses = unpack(q)
         hist.append({"arc": arc, "resid": res, "rank": r,
                      "s_min": float(s[-1]),
                      "s_293": float(s[-2]) if len(s) > 1 else 0.0,
-                     "dmin": float(min_landmark_distance(unpack(q))),
-                     "dih": dihedral_stats(unpack(q))})
+                     "dmin": float(min_landmark_distance(poses)),
+                     "dih": dihedral_stats(poses),
+                     "sim": similarity_metrics(REF_SUPPORT,
+                                               support_landmarks(poses)),
+                     "q": q.copy()})
         fails = 0
         # mild adaptation
         if res < 1e-9 and r == r0:
             h = min(h * 1.3, 0.05)
     return hist, res0, r0, s0
+
+
+def save_branch(hist, path="/tmp/jitterbug_branch_hist.npz"):
+    arcs = np.array([d["arc"] for d in hist])
+    resid = np.array([d["resid"] for d in hist])
+    rank = np.array([d["rank"] for d in hist])
+    dmin = np.array([d["dmin"] for d in hist])
+    dih_lo = np.array([d["dih"][0] for d in hist])
+    dih_hi = np.array([d["dih"][1] for d in hist])
+    lam = np.array([d["sim"]["lambda"] for d in hist])
+    sim_rms = np.array([d["sim"]["rms"] for d in hist])
+    sim_max = np.array([d["sim"]["max"] for d in hist])
+    proc_res = np.array([d["sim"]["proc_res"] for d in hist])
+    proc_det = np.array([d["sim"]["proc_det"] for d in hist])
+    qs = np.array([d["q"] for d in hist])
+    np.savez(path, arc=arcs, resid=resid, rank=rank, dmin=dmin,
+             dih_lo=dih_lo, dih_hi=dih_hi, lam=lam, sim_rms=sim_rms,
+             sim_max=sim_max, proc_res=proc_res, proc_det=proc_det,
+             qs=qs)
 
 
 def main():
@@ -389,7 +488,11 @@ def main():
     for d in hist[::max(1, len(hist)//10)]:
         print(f"  arc {d['arc']:6.3f} resid {d['resid']:.2e} "
               f"rank {d['rank']} dmin {d['dmin']:.3f} "
-              f"dih[{d['dih'][0]:.1f},{d['dih'][1]:.1f}]")
+              f"dih[{d['dih'][0]:.1f},{d['dih'][1]:.1f}] "
+              f"lam {d['sim']['lambda']:.5f} "
+              f"rms {d['sim']['rms']:.2e} max {d['sim']['max']:.2e} "
+              f"proc {d['sim']['proc_res']:.2e}")
+    save_branch(hist)
 
 
 if __name__ == "__main__":
