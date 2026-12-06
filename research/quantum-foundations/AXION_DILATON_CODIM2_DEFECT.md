@@ -438,3 +438,194 @@ The angular dependence remains the axion winding \(a=n\theta/(2\pi)\). A radial 
 4. Stephen C. Davis, Pierre Binétruy and Anne-Christine Davis, “Local axion cosmic strings from superstrings,” *Physics Letters B* 611 (2005) 39–52, DOI: https://doi.org/10.1016/j.physletb.2005.02.038. This studies a different model with a gauge field and spatially varying dilaton that can render local defects finite-energy; it is not the solution derived above.
 5. John R. Morris, “Generalized dilaton-Maxwell cosmic string and wall solutions,” *Physics Letters B* 641 (2006) 1–5, arXiv:hep-th/0608101, DOI: https://doi.org/10.1016/j.physletb.2006.08.028. Its flat-background flux-trapping solutions and (SL(2,\mathbb R)) solution-generating method are related precedents, but use different assumptions and are not identified with the gravitating solution proposed here.
 6. Caroline dos Santos da Silva, *Cosmic strings and scalar tensor gravity*, PhD thesis, Durham University (1999), especially Chapter 3 on axionic-dilatonic strings and dyonic universes: https://etheses.dur.ac.uk/id/eprint/4577/. This is a separate model and is cited as background, not as a derivation for the present action.
+
+
+## 9. Kerr magnetosphere and photon-polarization transport
+
+This section replaces the overly restrictive cylindrical ansatz of §7 for the astrophysical question. The background is a rotating Kerr black hole, surrounded by a magnetized plasma. The black hole is not assumed to be a material conductor: the electromagnetic field and currents are supported by the exterior plasma and its boundary conditions. A rotating horizon can exchange rotational energy and angular momentum with that magnetosphere.
+
+### 9.1 Kerr background and controlled approximation
+
+Use Boyer–Lindquist coordinates \((t,r,\vartheta,\varphi)\), with mass \(M\), angular momentum \(J\), and Kerr parameter \(a_K=J/M\) (this symbol is distinct from the axion field \(a(x)\)). Define
+
+\[
+\Sigma=r^2+a_K^2\cos^2\vartheta,\qquad
+\Delta=r^2-2Mr+a_K^2.
+\]
+
+The metric is
+
+\[
+\begin{aligned}
+ds^2={}&-\left(1-\frac{2Mr}{\Sigma}\right)dt^2
+-\frac{4M a_K r\sin^2\vartheta}{\Sigma}\,dt\,d\varphi
++\frac{\Sigma}{\Delta}dr^2+\Sigma d\vartheta^2\\
+&+\left(r^2+a_K^2+
+\frac{2M a_K^2r\sin^2\vartheta}{\Sigma}\right)
+\sin^2\vartheta\,d\varphi^2.
+\end{aligned}
+\]
+
+The outer horizon is at \(r_+=M+\sqrt{M^2-a_K^2}\). We first solve the matter equations on this fixed geometry (test-field / prescribed-plasma approximation). This requires the electromagnetic and scalar stress tensors to be small compared with the curvature scale of the Kerr background in the region being modeled. If that condition fails, the Einstein equation must be solved with the full matter stress tensor; Kerr is then only the zeroth-order seed, not the exact metric.
+
+### 9.2 Maxwell equations with a plasma current
+
+With the action normalization of §§5–7, introduce the excitation two-form
+
+\[
+\mathcal G=e^{-\sigma}*F+aF.
+\]
+
+In the presence of an electric four-current \(j^\mu\), the Maxwell system is
+
+\[
+dF=0,\qquad d\mathcal G=*j^\flat
+\]
+
+(up to the orientation/sign convention used to define the Hodge dual and current three-form). In tensor notation we choose
+
+\[
+\boxed{
+\nabla_\mu\left(e^{-\sigma}F^{\mu\nu}
++a\widetilde F^{\mu\nu}\right)=j^\nu.
+}
+\]
+
+The plasma current is not an optional decorative addition: it must be determined by a plasma model or by a controlled force-free limit. In the magnetically dominated, highly conducting force-free approximation one imposes
+
+\[
+F_{\mu\nu}j^\nu=0,\qquad
+F_{\mu\nu}\widetilde F^{\mu\nu}=0,\qquad
+F_{\mu\nu}F^{\mu\nu}>0,
+\]
+
+with the last two inequalities/equalities understood in the usual convention where \(F^2>0\) denotes magnetic dominance. These conditions are an approximation to a plasma with abundant charges and negligible inertia; they are not consequences of the vacuum Einstein–Maxwell equations. A resistive or kinetic plasma model is needed where force-free conditions fail, notably in current sheets and gaps.
+
+The axion and dilaton equations retain electromagnetic sources:
+
+\[
+\boxed{
+M_P^2\left[\Box\sigma-e^{2\sigma}(\nabla a)^2\right]
++\frac14e^{-\sigma}F_{\mu\nu}F^{\mu\nu}=0,
+}
+\]
+
+\[
+\boxed{
+M_P^2\nabla_\mu(e^{2\sigma}\nabla^\mu a)
+-\frac14F_{\mu\nu}\widetilde F^{\mu\nu}=0.
+}
+\]
+
+Thus a magnetically dominated field can source the dilaton through \(F^2\), while a nonzero electromagnetic pseudoscalar invariant \(F\widetilde F\) sources the axion. In an ideal force-free region \(F\widetilde F=0\), but this need not hold in current sheets, reconnection layers, or non-ideal gaps. These are precisely regions where a simple force-free closure must be treated cautiously.
+
+### 9.3 Current generation and the rotating black hole
+
+A rotating Kerr horizon plus an externally supported magnetic flux can drive a stationary electromagnetic configuration. In a force-free magnetosphere, the current is part of the global solution: it is constrained by Maxwell's equations, force-free balance, regularity at the horizon, and an outer boundary condition. The Blandford–Znajek mechanism is the standard example of electromagnetic extraction of rotational energy from a spinning black hole through such a magnetosphere.
+
+This does **not** mean that the horizon itself is a wire carrying an ordinary material current, nor that every polarized photon proves the existence of a black hole. The radiating charges are in the plasma. Synchrotron emission by accelerated charges is commonly polarized; the subsequent polarization is transported to the observer and modified by gravity, plasma propagation, and possibly the axion background. A polarized photon can also propagate through vacuum without a local current along its trajectory.
+
+### 9.4 Geometric-optics polarization equation
+
+Write a high-frequency electromagnetic wave locally as
+
+\[
+A_\mu=\Re\left\{(\mathcal A_\mu+O(\epsilon))
+e^{i\Psi/\epsilon}\right\},\qquad
+k_\mu=\nabla_\mu\Psi,
+\]
+
+where the wavelength is short compared with the background variation scales. At leading order, in the vacuum geometric-optics regime,
+
+\[
+k_\mu k^\mu=0,\qquad
+k^\nu\nabla_\nu k^\mu=0,\qquad
+k_\mu f^\mu=0.
+\]
+
+The polarization screen vector \(f^\mu\) is parallel transported in ordinary Maxwell theory:
+
+\[
+k^\nu\nabla_\nu f^\mu=0
+\]
+
+modulo the gauge freedom \(f^\mu\mapsto f^\mu+c k^\mu\). In Kerr, frame dragging therefore rotates the observed electric-vector position angle (EVPA) relative to a chosen screen basis. This is a genuine gravitational effect, often called gravitational Faraday rotation; it is achromatic in the geometric-optics limit.
+
+For the axion coupling in the present action, the leading geometric-optics result in the convention \(\mathcal L\supset-\tfrac14 aF\widetilde F\) is an additional endpoint rotation
+
+\[
+\boxed{
+\Delta\chi_{a}=\frac12\,[a(x_{\rm obs})-a(x_{\rm em})].
+}
+\]
+
+More generally, if the topological coupling is written \(-\tfrac14 g_{a\gamma}aF\widetilde F\), then \(\Delta\chi_a=\tfrac12g_{a\gamma}\Delta a\). The numerical coefficient must be translated if a different normalization of \(F\widetilde F\), the dual tensor, or the axion field is adopted. This is a geometric-optics endpoint result; it is not a prediction of a particular value until the axion profile and coupling are fixed.
+
+The observed EVPA can therefore be organized as
+
+\[
+\boxed{
+\chi_{\rm obs}(\nu)=
+\chi_{\rm em}
++\Delta\chi_{\rm Kerr}
++\Delta\chi_{\rm plasma}(\nu)
++\frac12g_{a\gamma}\,[a_{\rm obs}-a_{\rm em}]
+\quad (\bmod\ \pi),
+}
+\]
+
+where \(\Delta\chi_{\rm Kerr}\) is obtained by parallel transport along the Kerr null geodesic, and \(\Delta\chi_{\rm plasma}\) is computed from polarized radiative transfer. In a simple external Faraday screen,
+
+\[
+\Delta\chi_{\rm plasma}(\nu)=\mathrm{RM}\,\lambda^2,
+\]
+
+but near a black hole the plasma contribution can be internal, relativistic, inhomogeneous, and depolarizing; a single rotation measure may then be inadequate. The displayed sum is a useful separation of mechanisms, not a claim that realistic radiative transfer always factorizes into four independent scalar terms.
+
+### 9.5 Observable discriminants
+
+The model suggests a falsifiable decomposition rather than identifying every EVPA rotation with the axion:
+
+1. **Kerr propagation:** achromatic at leading geometric-optics order and dependent on spin, viewing inclination, emission location, and photon trajectory. It can be computed by ray tracing and parallel transport (or the Walker–Penrose constant in the separable Kerr problem).
+2. **External Faraday rotation:** approximately proportional to \(\lambda^2\); it changes with frequency and probes the magnetized electron column.
+3. **Axion birefringence:** in the slowly varying, geometric-optics limit it is proportional to the endpoint difference \(g_{a\gamma}\Delta a\), and is achromatic at leading order. A time-dependent axion field can produce correlated temporal modulation.
+4. **Emission physics:** the intrinsic EVPA and degree of polarization depend on the local magnetic field, electron distribution, optical depth, and radiative-transfer coefficients. These must be modeled rather than absorbed into a propagation angle.
+
+A candidate axion signal must therefore survive a joint fit to multi-frequency Stokes \((I,Q,U,V)\) data, a Kerr ray-tracing model, and a plasma/radiative-transfer model. A chromatic \(\lambda^2\) trend alone is not evidence for an axion; an achromatic residual alone is not enough either, because Kerr parallel transport is also achromatic.
+
+### 9.6 Relation to the codimension-two defect and the proposed \(\sqrt2\) scale
+
+The local defect in §§3–4 has \(a(\theta)=a_0+n\theta/(2\pi)\). If a photon path samples an axion endpoint difference \(\Delta a\), the axion contribution in the above convention is
+
+\[
+\Delta\chi_a=\frac{g_{a\gamma}}{2}\Delta a.
+\]
+
+For a path whose endpoints differ by an angular increment \(\Delta\theta\) in that local profile,
+
+\[
+\Delta a=\frac{n}{2\pi}\Delta\theta,
+\qquad
+\Delta\chi_a=\frac{g_{a\gamma}n}{4\pi}\Delta\theta.
+\]
+
+This is a conditional local prediction, valid only if the photon actually traverses the region described by the defect profile and if the EFT/geometric-optics approximations apply. It predicts a polarization rotation proportional to angular axion winding; it does not predict a dilaton increment \(\Delta\sigma=\ln\sqrt2\). The standard unit monodromy still leaves \(\sigma\) invariant.
+
+The \(\sqrt2\) proposal can enter only after a separate derivation supplies a dilaton/duality-twisted profile and demonstrates its compatibility with the field equations, charge lattice, and boundary conditions. No \(\sqrt2\) polarimetric signature is claimed at this stage.
+
+### 9.7 Status
+
+- **STANDARD:** Kerr frame dragging produces gravitational rotation of photon polarization by parallel transport.
+- **STANDARD:** magnetized plasma currents support black-hole magnetospheres; in appropriate regimes the force-free approximation is useful.
+- **DERIVED from the stated EFT in geometric optics:** the axion term contributes an endpoint polarization rotation proportional to \(g_{a\gamma}\Delta a/2\), subject to the explicitly stated normalization.
+- **MODEL-DEPENDENT:** the actual current distribution, magnetic flux, emission region, plasma transfer coefficients, and scalar profiles around a particular black hole.
+- **OPEN:** a self-consistent solution of the coupled Kerr–plasma–axion–dilaton equations with specified boundary data; its back-reacted metric; a fit to a real polarimetric data set; and any derivation of the proposed \(\sqrt2\) law from this system.
+
+### References for the Kerr/polarization extension
+
+7. H. Ishihara, M. Takahashi and A. Tomimatsu, “Gravitational Faraday rotation induced by a Kerr black hole,” *Phys. Rev. D* 38, 472 (1988), https://doi.org/10.1103/PhysRevD.38.472. Establishes polarization rotation from propagation in a Kerr spacetime.
+8. “Geometric optics in the presence of axionlike particles in curved spacetime,” *Phys. Rev. D* 103, L081306 (2021), https://doi.org/10.1103/PhysRevD.103.L081306. Derives the axion-induced polarization rotation in geometric optics.
+9. “Probing Axions with Event Horizon Telescope Polarimetric Measurements,” *Phys. Rev. Lett.* 124, 061102 (2020), https://doi.org/10.1103/PhysRevLett.124.061102. Discusses axion-induced EVPA modulation and polarimetric constraints for black-hole imaging.
+10. “Polarized image of equatorial emission in the Kerr geometry,” *Phys. Rev. D* 104, 044060 (2021), https://doi.org/10.1103/PhysRevD.104.044060. Models polarized emission and Kerr parallel transport.
+11. A. Dexter, “A public code for general relativistic, polarised radiative transfer around spinning black holes,” *MNRAS* (2016), https://doi.org/10.1093/mnras/stw1526. Provides a computational framework for polarized radiative transfer in black-hole spacetimes.
+12. R. D. Blandford and R. L. Znajek, “Electromagnetic extraction of energy from Kerr black holes,” *MNRAS* 179 (1977) 433–456, https://doi.org/10.1093/mnras/179.3.433. Foundational black-hole magnetosphere energy-extraction mechanism.
