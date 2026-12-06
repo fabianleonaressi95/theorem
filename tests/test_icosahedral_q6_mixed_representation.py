@@ -57,6 +57,7 @@ def test_equivariant_chain_map_on_vertices_and_edges():
     assert result["source_chain_dimensions"] == [64, 192, 240]
     assert result["target_product_chain_dimensions"] == [180, 450, 366]
     assert result["source_boundary_squared_residual"] < 1e-10
+    assert result["target_boundary_squared_residual"] < 1e-10
     assert result["degree_1_chain_map_residual"] < 1e-8
     assert result["face_boundary_annihilation_residual"] < 1e-8
     assert result["spatial_equivariance_residual"] < 1e-8
