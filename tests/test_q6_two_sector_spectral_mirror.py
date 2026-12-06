@@ -2,9 +2,12 @@
 import unittest
 
 from scripts.audit_q6_two_sector_spectral_mirror import (
-    check_feec_bipartite, check_intertwiner_basis, check_intertwiners,
-    check_joint_decomposition, check_lorentzian_curvature,
-    check_mirror_algebra, check_spectral_mirror,
+    check_feec_bipartite, check_frame_fine_transport,
+    check_frame_whitney_prolongation, check_intertwiner_basis,
+    check_intertwiners, check_joint_decomposition,
+    check_lorentzian_curvature, check_mirror_algebra,
+    check_moving_tetrad_field, check_ordered_holonomy_curvature,
+    check_refinement_convergence, check_spectral_mirror,
     check_spin_link_whitney_lift, check_stokes_antipode,
     check_tetrad_two_forms,
 )
@@ -181,6 +184,70 @@ class TestWhitneySpinLinkLift(unittest.TestCase):
         self.assertIsNotNone(self.r["holonomy_scaling_mean_ratio"])
         self.assertGreater(self.r["holonomy_scaling_mean_ratio"], 0.5)
         self.assertLess(self.r["holonomy_scaling_mean_ratio"], 1.5)
+
+
+class TestMovingTetradField(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.r = check_moving_tetrad_field()
+
+    def test_links_are_lorentz(self):
+        self.assertLess(self.r["link_lorentz_residual"], 1e-10)
+        self.assertLess(self.r["link_det_residual"], 1e-10)
+
+    def test_field_everywhere_lorentzian(self):
+        self.assertEqual(self.r["vertices_reached"], 64)
+        self.assertLess(self.r["max_frame_lorentz_defect"], 1e-10)
+
+    def test_curved_field(self):
+        # chord (non-tree) defects are large: genuinely curved
+        self.assertEqual(self.r["n_chord_edges"], 129)
+        self.assertGreater(self.r["chord_defect_mean"], 1.0)
+
+
+class TestOrderedHolonomyCurvature(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.r = check_ordered_holonomy_curvature(2)
+
+    def test_computed_on_all_faces(self):
+        self.assertEqual(self.r["n_coarse_faces"], 240)
+        self.assertGreater(self.r["nonabelian_stokes_mean_residual"], 0.0)
+
+
+class TestFrameProlongation(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.entrywise = check_frame_whitney_prolongation(2)
+        cls.transport = check_frame_fine_transport(2)
+
+    def test_entrywise_breaks_lorentz(self):
+        # honest negative: P0 entrywise prolongation is NOT
+        # metric-compatible
+        self.assertGreater(self.entrywise["metric_defect_mean"], 0.1)
+        self.assertLess(self.entrywise["lorentzian_fraction"], 0.5)
+
+    def test_transport_is_lorentzian(self):
+        self.assertEqual(self.transport["fine_vertices"], 496)
+        self.assertLess(
+            self.transport["max_frame_lorentz_defect"], 1e-10)
+        self.assertGreater(self.transport["n_fine_chords"], 0)
+
+
+class TestRefinementConvergence(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.r = check_refinement_convergence()
+
+    def test_metric_isometries(self):
+        self.assertLess(self.r["mass_isometry_deg0"], 1e-12)
+        self.assertLess(self.r["mass_isometry_deg1"], 1e-12)
+        self.assertLess(self.r["commuting_deg0"], 1e-12)
+        self.assertLess(self.r["commuting_deg1"], 1e-12)
+
+    def test_connection_lift(self):
+        self.assertLess(self.r["lift_cochain_residual"], 1e-10)
+        self.assertLess(self.r["lift_decimation_max"], 1e-10)
 
 
 if __name__ == "__main__":

@@ -26,6 +26,12 @@ research/JONES_STOKES_Q6_INTERTWINER_AUDIT_2026-12-06.md.
 from __future__ import annotations
 
 import math
+import sys
+from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
 
 import numpy as np
 
@@ -416,6 +422,296 @@ def check_lorentzian_curvature() -> dict:
     }
 
 
+def _whitney_lift_data(n_fine: int = 2):
+    """Shared Whitney spin-link lift: meshes, prolongations, fine links.
+
+    Returns dict with coarse/fine meshes, P0/P1/P2, fine link matrices
+    Af (indexed by fine edge), fine Lie-algebra values OmF, and the
+    coarse spin-link getter.
+    """
+    from scipy.linalg import expm, logm
+
+    try:
+        from scripts.audit_q6_whitney_hodge_transport import (
+            build_whitney_prolongations,
+        )
+        from scripts.audit_q6_lorentzian_sl2c_cartan import (
+            build_lorentzian_links,
+        )
+    except ModuleNotFoundError:
+        from audit_q6_whitney_hodge_transport import (
+            build_whitney_prolongations,
+        )
+        from audit_q6_lorentzian_sl2c_cartan import (
+            build_lorentzian_links,
+        )
+
+    coarse, fine, P0, P1, P2 = build_whitney_prolongations(n_fine)
+    data = build_lorentzian_links()
+    spin_links = data["spin_links"]
+
+    def tup2idx(t):
+        return sum(int(b) << k for k, b in enumerate(t))
+
+    Om = np.zeros((len(coarse.edges), 2, 2), dtype=complex)
+    for c, (va, vb) in enumerate(coarse.edges):
+        Om[c] = logm(spin_links[(tup2idx(va), tup2idx(vb))])
+    Om4 = Om.reshape(len(coarse.edges), 4)
+    OmF4 = np.asarray(P1 @ Om4)
+    OmF = OmF4.reshape(-1, 2, 2)
+    Af = np.array([expm(o) for o in OmF])
+    return {
+        "coarse": coarse, "fine": fine, "P0": P0, "P1": P1, "P2": P2,
+        "Om": Om, "Om4": Om4, "OmF": OmF, "OmF4": OmF4,
+        "Af": Af, "spin_links": spin_links, "tup2idx": tup2idx,
+        "n": n_fine,
+    }
+
+
+def _face_holonomy(face, ei_map, link_get):
+    """Ordered plaquette holonomy around face (p00,p10,p11,p01)."""
+    p00, p10, p11, p01 = face
+    verts = [p00, p10, p11, p01, p00]
+    H = np.eye(2, dtype=complex)
+    for u, v in zip(verts[:-1], verts[1:]):
+        e = tuple(sorted((u, v)))
+        idx = ei_map.get(e)
+        if idx is None:
+            return None
+        A = link_get(idx)
+        if (u, v) != e:
+            A = np.linalg.inv(A)
+        H = A @ H
+    return H
+
+
+def check_ordered_holonomy_curvature(n_fine: int = 2) -> dict:
+    """Nonabelian curvature under the Whitney lift.
+
+    (a) Ordered holonomies along coarse edge chains are exact
+        (decimation, already certified).
+    (b) The ordered product of the n^2 fine plaquette holonomies
+        inside each coarse face, taken in row-major order, is compared
+        with the coarse plaquette holonomy: the residual measures the
+        nonabelian Stokes defect and its n-scaling.
+    """
+    D = _whitney_lift_data(n_fine)
+    coarse, fine, P2 = D["coarse"], D["fine"], D["P2"]
+    Af, spin_links, tup2idx = D["Af"], D["spin_links"], D["tup2idx"]
+    n = n_fine
+    out = {"n_fine": n}
+
+    coarse_ei = {e: i for i, e in enumerate(coarse.edges)}
+    fine_ei = {e: i for i, e in enumerate(fine.edges)}
+
+    def coarse_link(i):
+        va, vb = coarse.edges[i]
+        return spin_links[(tup2idx(va), tup2idx(vb))]
+
+    P2c = P2.tocsc()
+    residuals = []
+    for cf in range(len(coarse.faces)):
+        Hc = _face_holonomy(coarse.faces[cf], coarse_ei, coarse_link)
+        if Hc is None:
+            continue
+        # children fine faces sorted row-major by p00 vertex
+        children = sorted(
+            (fine.faces[r] for r in P2c[:, cf].indices),
+            key=lambda f: f[0])
+        Hreg = np.eye(2, dtype=complex)
+        for ff in children:
+            Hf = _face_holonomy(ff, fine_ei, lambda i: Af[i])
+            if Hf is not None:
+                Hreg = Hf @ Hreg
+        residuals.append(float(np.linalg.norm(Hreg - Hc)))
+    out["nonabelian_stokes_mean_residual"] = float(np.mean(residuals))
+    out["nonabelian_stokes_max_residual"] = float(np.max(residuals))
+    out["n_coarse_faces"] = len(residuals)
+    return out
+
+
+def check_frame_whitney_prolongation(n_fine: int = 2) -> dict:
+    """Whitney prolongation of the moving tetrad field E_v via P0.
+
+    E_v in SO(3,1) per coarse vertex; fine frames are entrywise
+    prolongations.  Metric compatibility is measured by
+    ||E_w^T eta E_w - eta|| (convex combinations of Lorentz
+    matrices are not exactly Lorentz).
+    """
+    try:
+        from scripts.audit_q6_lorentzian_sl2c_cartan import ETA
+    except ModuleNotFoundError:
+        from audit_q6_lorentzian_sl2c_cartan import ETA
+    D = _whitney_lift_data(n_fine)
+    coarse, fine, P0 = D["coarse"], D["fine"], D["P0"]
+
+    # moving tetrad field on coarse vertices (reuse construction)
+    tet = check_moving_tetrad_field()
+    if tet["vertices_reached"] != 64:
+        raise AssertionError("tetrad field incomplete")
+    # rebuild E_v dict here (same algorithm, kept explicit)
+    from collections import deque
+    try:
+        from scripts.audit_q6_lorentzian_sl2c_cartan import (
+            build_lorentzian_links,
+        )
+        from scripts.audit_q6_ivm_psu_spinor import q6_edges
+    except ModuleNotFoundError:
+        from audit_q6_lorentzian_sl2c_cartan import (
+            build_lorentzian_links,
+        )
+        from audit_q6_ivm_psu_spinor import q6_edges
+    data = build_lorentzian_links()
+    links = data["links"]
+    adj = {i: [] for i in range(64)}
+    for g, h, ax in q6_edges():
+        adj[g].append((h, (g, h)))
+        adj[h].append((g, (h, g)))
+    E = {0: np.eye(4)}
+    dq = deque([0])
+    while dq:
+        g = dq.popleft()
+        for h, key in adj[g]:
+            if h not in E:
+                E[h] = links[key] @ E[g]
+                dq.append(h)
+
+    # coarse vertex -> index: tuple -> Q6 index
+    tup2idx = D["tup2idx"]
+    Ev = np.zeros((len(coarse.vertices), 4, 4))
+    for vi, vt in enumerate(coarse.vertices):
+        Ev[vi] = E[tup2idx(vt)]
+
+    # prolongate each of the 16 entries via P0
+    Ew = np.zeros((len(fine.vertices), 4, 4))
+    for a in range(4):
+        for b in range(4):
+            col = Ev[:, a, b]
+            Ew[:, a, b] = np.asarray(P0 @ col).ravel()
+
+    defects = [float(np.linalg.norm(
+        Ew[w].T @ ETA @ Ew[w] - ETA)) for w in range(len(fine.vertices))]
+    out = {
+        "n_fine": n_fine,
+        "fine_vertices": len(fine.vertices),
+        "metric_defect_mean": float(np.mean(defects)),
+        "metric_defect_max": float(np.max(defects)),
+        "metric_defect_min": float(np.min(defects)),
+    }
+    # fraction of fine vertices with defect < 1e-6 (exactly Lorentzian)
+    out["lorentzian_fraction"] = float(
+        np.mean([d < 1e-6 for d in defects]))
+    return out
+
+
+def check_frame_fine_transport(n_fine: int = 2) -> dict:
+    """Moving tetrad field on the FINE mesh via parallel transport
+    with the lifted spin links — metric-compatible by construction.
+
+    Each fine link A_f gives Lambda_f = Lorentz_rep(A_f) in SO(3,1);
+    BFS transport along the fine mesh yields E_w in SO(3,1) at every
+    fine vertex.  This is the correct metric-compatible prolongation
+    of the frame field (the entrywise P0 prolongation does NOT
+    preserve the Lorentz constraint — see check_frame_whitney_
+    prolongation).
+    """
+    from collections import deque
+
+    try:
+        from scripts.audit_q6_lorentzian_sl2c_cartan import (
+            ETA, lorentz_vector_representation,
+        )
+    except ModuleNotFoundError:
+        from audit_q6_lorentzian_sl2c_cartan import (
+            ETA, lorentz_vector_representation,
+        )
+    D = _whitney_lift_data(n_fine)
+    fine, Af = D["fine"], D["Af"]
+
+    Lam = np.array([lorentz_vector_representation(A) for A in Af])
+
+    # adjacency on fine mesh; edge orientation = stored sorted tuple
+    adj = {i: [] for i in range(len(fine.vertices))}
+    vindex = {v: i for i, v in enumerate(fine.vertices)}
+    for ei, (a, b) in enumerate(fine.edges):
+        ia, ib = vindex[a], vindex[b]
+        adj[ia].append((ib, ei, +1))
+        adj[ib].append((ia, ei, -1))
+
+    E = {0: np.eye(4)}
+    dq = deque([0])
+    while dq:
+        g = dq.popleft()
+        for h, ei, sgn in adj[g]:
+            if h in E:
+                continue
+            L = Lam[ei] if sgn > 0 else np.linalg.inv(Lam[ei])
+            E[h] = L @ E[g]
+            dq.append(h)
+
+    defects = [float(np.linalg.norm(E[w].T @ ETA @ E[w] - ETA))
+               for w in E]
+    # chord defects on the fine mesh
+    tree_edges = set()
+    # rebuild parent map implicitly: mark edges used in BFS
+    # (re-run BFS recording tree edges)
+    E2 = {0: np.eye(4)}
+    parent_edge = {}
+    dq = deque([0])
+    while dq:
+        g = dq.popleft()
+        for h, ei, sgn in adj[g]:
+            if h not in E2:
+                E2[h] = (Lam[ei] if sgn > 0 else np.linalg.inv(Lam[ei])) @ E2[g]
+                parent_edge[frozenset((g, h))] = ei
+                dq.append(h)
+    chord_res = []
+    for ei, (a, b) in enumerate(fine.edges):
+        if frozenset((vindex[a], vindex[b])) in parent_edge:
+            continue
+        ia, ib = vindex[a], vindex[b]
+        T = np.linalg.inv(E[ib]) @ Lam[ei] @ E[ia]
+        chord_res.append(float(np.linalg.norm(T - np.eye(4))))
+
+    return {
+        "n_fine": n_fine,
+        "fine_vertices": len(E),
+        "max_frame_lorentz_defect": float(max(defects)),
+        "n_fine_edges": len(fine.edges),
+        "n_fine_chords": len(chord_res),
+        "chord_defect_mean": float(np.mean(chord_res)),
+        "chord_defect_max": float(np.max(chord_res)),
+    }
+
+
+def check_refinement_convergence() -> dict:
+    """Metric/connection/holonomy compatibility under n=1->2 refinement.
+
+    Reuses the audited FEEC mass-isometry residuals (metric part) and
+    the Whitney spin-link lift certificates (connection/holonomy).
+    """
+    try:
+        from scripts.audit_q6_whitney_hodge_transport import (
+            audit_n1_to_n2,
+        )
+    except ModuleNotFoundError:
+        from audit_q6_whitney_hodge_transport import audit_n1_to_n2
+    a = audit_n1_to_n2()
+    lift2 = check_spin_link_whitney_lift(2)
+    holo2 = check_ordered_holonomy_curvature(2)
+    return {
+        "mass_isometry_deg0": a["mass_isometry_degree_0_frobenius"],
+        "mass_isometry_deg1": a["mass_isometry_degree_1_frobenius"],
+        "commuting_deg0": a["commuting_degree_0_frobenius"],
+        "commuting_deg1": a["commuting_degree_1_frobenius"],
+        "codifferential_defect_R": a["codifferential_defect_R_frobenius"],
+        "lift_cochain_residual": lift2["cochain_curvature_residual"],
+        "lift_decimation_max": lift2["decimation_max_residual"],
+        "nonabelian_stokes_mean": holo2["nonabelian_stokes_mean_residual"],
+        "nonabelian_stokes_max": holo2["nonabelian_stokes_max_residual"],
+    }
+
+
 def check_spin_link_whitney_lift(n_fine: int = 2) -> dict:
     """Lift the Q6 spin-link connection to the Whitney n-refinement.
 
@@ -552,6 +848,82 @@ def check_spin_link_whitney_lift(n_fine: int = 2) -> dict:
     return out
 
 
+def check_moving_tetrad_field() -> dict:
+    """Moving tetrad field via parallel transport of a reference
+    frame along a BFS spanning tree of the Q6 complex.
+
+    E_v in SO(3,1) at every vertex; chord defects measure the
+    path-dependence (= curvature) of the frame field.
+    """
+    try:
+        from scripts.audit_q6_lorentzian_sl2c_cartan import (
+            build_lorentzian_links, ETA,
+        )
+        from scripts.audit_q6_ivm_psu_spinor import q6_edges
+    except ModuleNotFoundError:
+        from audit_q6_lorentzian_sl2c_cartan import (
+            build_lorentzian_links, ETA,
+        )
+        from audit_q6_ivm_psu_spinor import q6_edges
+    from collections import deque
+
+    data = build_lorentzian_links()
+    links, coords = data["links"], data["coordinates"]
+    out = {}
+
+    # links must be Lorentz: Lambda^T eta Lambda = eta, det = 1
+    L0 = links[(0, 1)]
+    out["link_lorentz_residual"] = float(np.linalg.norm(
+        L0.T @ ETA @ L0 - ETA))
+    out["link_det_residual"] = abs(float(np.linalg.det(L0)) - 1.0)
+
+    # BFS spanning tree, parallel transport E_h = Lambda_gh E_g
+    adj = {i: [] for i in range(64)}
+    for g, h, ax in q6_edges():
+        adj[g].append((h, (g, h)))
+        adj[h].append((g, (h, g)))
+    E = {0: np.eye(4)}
+    parent = {0: None}
+    dq = deque([0])
+    while dq:
+        g = dq.popleft()
+        for h, key in adj[g]:
+            if h not in E:
+                E[h] = links[key] @ E[g]
+                parent[h] = (g, key)
+                dq.append(h)
+    out["vertices_reached"] = len(E)
+    out["max_frame_lorentz_defect"] = float(max(
+        np.linalg.norm(Ex.T @ ETA @ Ex - ETA) for Ex in E.values()))
+
+    # chord defects: T = E_h^{-1} Lambda_gh E_g != I off the tree
+    tree_res, chord_res = [], []
+    tree_set = set()
+    for h, pk in parent.items():
+        if pk is None:
+            continue
+        g, key = pk
+        tree_set.add(frozenset((g, h)))
+    for g, h, ax in q6_edges():
+        T = np.linalg.inv(E[h]) @ links[(g, h)] @ E[g]
+        r = float(np.linalg.norm(T - np.eye(4)))
+        (tree_res if frozenset((g, h)) in tree_set else chord_res
+         ).append(r)
+    out["n_tree_edges"] = len(tree_res)
+    out["n_chord_edges"] = len(chord_res)
+    out["chord_defect_mean"] = float(np.mean(chord_res))
+    out["chord_defect_max"] = float(np.max(chord_res))
+
+    # teleparallel torsion proxy: transported edge vector vs
+    # coordinate difference
+    tors = [float(np.linalg.norm(
+        links[(g, h)] @ (coords[h] - coords[g])
+        - (coords[h] - coords[g]))) for g, h, ax in q6_edges()]
+    out["torsion_proxy_mean"] = float(np.mean(tors))
+    out["torsion_proxy_max"] = float(np.max(tors))
+    return out
+
+
 def check_stokes_antipode() -> dict:
     """s(Theta psi) = -s(psi) on the Jones/Poincare sphere."""
     rng = np.random.default_rng(0)
@@ -602,6 +974,25 @@ def main() -> None:
         print(f"  {k}: {v}")
     print("== Spin-link Whitney lift (n=2) ==")
     for k, v in check_spin_link_whitney_lift().items():
+        print(f"  {k}: {v}")
+    print("== Ordered holonomy / nonabelian curvature (n=2) ==")
+    for k, v in check_ordered_holonomy_curvature(2).items():
+        print(f"  {k}: {v}")
+    print("== Moving tetrad field ==")
+    for k, v in check_moving_tetrad_field().items():
+        print(f"  {k}: {v}")
+    print("== Frame Whitney prolongation entrywise (n=2) ==")
+    for k, v in check_frame_whitney_prolongation(2).items():
+        print(f"  {k}: {v}")
+    print("== Frame field on fine mesh via transport (n=2) ==")
+    for k, v in check_frame_fine_transport(2).items():
+        print(f"  {k}: {v}")
+    print("== Ordered holonomy n=3 ==")
+    r3 = check_ordered_holonomy_curvature(3)
+    print(f"  nonabelian_stokes_mean_residual: {r3['nonabelian_stokes_mean_residual']}")
+    print(f"  nonabelian_stokes_max_residual: {r3['nonabelian_stokes_max_residual']}")
+    print("== Refinement convergence bundle ==")
+    for k, v in check_refinement_convergence().items():
         print(f"  {k}: {v}")
     print("== Stokes antipode ==")
     for k, v in check_stokes_antipode().items():

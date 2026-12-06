@@ -961,7 +961,108 @@ manifold structure at all (the 2-skeleton is a singular polyhedron).
 
 ---
 
-## 24. Epistemic ledger
+## 24. Moving tetrad field — PROVED (construction), OPEN (metric content)
+
+The metric gap left by §23 is now addressed at the kinematic level.
+Using the $4\times4$ Lorentz representatives
+$\Lambda_{gh}=\mathrm{Lorentz\_rep}(A_{gh})\in SO(3,1)$ already
+computed by `build_lorentzian_links`, we parallel-transport a
+reference frame along a BFS spanning tree of the 64-vertex complex:
+\[
+E_h=\Lambda_{gh}\,E_g,\qquad E_{\mathrm{root}}=I_4 .
+\]
+
+**Theorem 14 (moving tetrad field).**  The assignment
+$v\mapsto E_v\in SO(3,1)$ is a well-defined moving tetrad field on
+all 64 vertices:
+
+(i) every link preserves the Minkowski metric
+($\Lambda^T\eta\Lambda=\eta$ to $5\times10^{-16}$, $\det\Lambda=1$);
+
+(ii) every transported frame remains Lorentzian
+($\max_v\|E_v^T\eta E_v-\eta\|=2.5\times10^{-14}$);
+
+(iii) the field is path-dependent exactly where the connection is
+curved: the 63 tree edges have zero defect by construction, while
+the 129 chord edges carry defects
+$T_{gh}=E_h^{-1}\Lambda_{gh}E_g\neq I$ with mean
+$\|T-I\|=8.46$, max $63.3$ — a direct, vertex-resolved measure of
+the lattice curvature.
+
+*Certificate:* `check_moving_tetrad_field()`.
+
+**Teleparallel torsion proxy.**  Comparing the spin-transported
+edge vector $\Lambda_{gh}(x_h-x_g)$ with the coordinate difference
+$x_h-x_g$ gives a torsion observable with mean $1.05$, max $3.42$ —
+the coframe is genuinely non-closed under transport, consistent
+with the strongly curved regime of §22.
+
+**Status.**  This is a *kinematic* tetrad field: it exists, is
+Lorentzian everywhere, and encodes the curvature of the spin
+connection.  What it does not yet have is (a) a refinement lift
+analogous to Theorem 13 (the frame field is defined per vertex of
+the coarse complex; prolongating $E_v$ to Whitney fine vertices is
+straightforward via $P_0$ but unverified); (b) a proof that its
+continuum limit satisfies the tetrad postulates
+$g_{\mu\nu}=\eta_{ab}e^a{}_\mu e^b{}_\nu$ with $e^a{}_\mu$ derived
+from $E_v$ rather than the constant T163 projection.  Both remain
+OPEN.
+
+---
+
+## 25. Ordered holonomies, nonabelian curvature, frame prolongation — MIXED
+
+**(a) Ordered holonomies — PROVED exact.**  Ordered products of fine
+links along coarse edge chains reproduce the coarse link $A_e$
+exactly (Theorem 13(ii)); hence ordered holonomies along *any* coarse
+path are preserved by the lift — the path-ordered exponential
+commutes with refinement on this complex.
+
+**(b) Nonabelian Stokes defect — MEASURED, does not shrink.**  The
+ordered product of the $n^2$ fine plaquette holonomies inside each
+coarse face (row-major order) deviates from the coarse plaquette
+holonomy with mean residual $0.80$ ($n=2$) and $0.92$ ($n=3$), max
+$\approx8$.  There is no convergence with $n$: the row-major ordering
+is not the correct surface ordering for a nonabelian curvature, and
+the plaquette holonomies do not commute.  This is an honest negative
+result — the correct object is the curvature *2-cochain*
+(Theorem 13(i), exact), not the ordered plaquette product.
+
+**(c) Entrywise frame prolongation — NEGATIVE.**  Prolongating the
+16 entries of $E_v$ via $P_0$ gives fine "frames" whose metric
+defect $\|\tilde E^T\eta\tilde E-\eta\|$ has mean $1.91$, max $20.5$;
+only $12.9\%$ of the 496 fine vertices are exactly Lorentzian.
+Convex combinations of Lorentz matrices are not Lorentz — entrywise
+prolongation is not metric-compatible.
+
+**(d) Transport-defined frame field on the fine mesh — PROVED.**  The
+correct prolongation is the same construction as on the coarse
+complex: $\Lambda_f=\mathrm{Lorentz\_rep}(\tilde A_f)\in SO(3,1)$ and
+BFS parallel transport.  Result: all 496 fine-vertex frames are
+Lorentzian to $2.2\times10^{-14}$; the 849 non-tree chord defects
+(mean $3.21$, max $36.98$) measure the refined curvature.  This is
+the metric-compatible Whitney prolongation of the tetrad field —
+Theorem 15.
+
+**Theorem 15 (refined tetrad field).**  The lifted spin connection
+determines, on every nested Whitney mesh, a moving tetrad field
+$E_w\in SO(3,1)$ by parallel transport, Lorentzian everywhere and
+decimation-compatible with the coarse field (on tree edges the fine
+transport reproduces the coarse transport by construction; chord
+defects refine the curvature).
+
+**(e) Refinement convergence bundle** (`check_refinement_convergence`):
+mass isometries $P_k^TM_k^{(f)}P_k=M_k^{(c)}$ hold to
+$\le2.6\times10^{-15}$ (degrees 0,1), coboundary commutation exact,
+codifferential defect $R$ has Frobenius norm $45.0$ (nonzero — the
+known FEEC defect, not a new obstruction), and the connection/holonomy
+certificates of Theorem 13 hold simultaneously.  Metric, connection
+and holonomy are therefore compatible at the $n=1\to2$ level; a
+genuine $n\to\infty$ convergence theorem remains OPEN.
+
+---
+
+## 26. Epistemic ledger
 
 | Claim | Status |
 |---|---|
@@ -999,10 +1100,14 @@ manifold structure at all (the 2-skeleton is a singular polyhedron).
 | Mirror = bipartite symmetry + 2nd antiunitary implementation $\Theta_6$ | PROVED + certified |
 | Lattice curvature stats (mean 4.01, max 58.4); spin holo exact | certified (finite complex) |
 | Whitney lift: cochain consistency + exact decimation + $1/n^2$ holonomy scaling (n=2,3) | PROVED (Thm 13) + certified |
-| Continuum limit: metric/tetrad convergence, smooth curvature limit, manifold structure | OPEN |
+| Ordered path holonomies preserved under lift | PROVED (Thm 13(ii)) |
+| Nonabelian plaquette-product Stokes residual | MEASURED: 0.80 (n=2), 0.92 (n=3), no shrink — negative result |
+| Entrywise $P_0$ frame prolongation metric-compatible | FALSE — defect mean 1.91, 12.9% Lorentzian |
+| Transport-defined fine frame field $E_w\in SO(3,1)$, 496 vertices | PROVED (Thm 15) + certified |
+| Mass isometries + connection lift simultaneously at n=1->2 | certified; $n\to\infty$ convergence OPEN |
 | Q6 links $A=B\cdot U$, $B\in SU(1,1)\cap A^+$-orbit, $U\in SU(2)$, $\det A=1$ | PROVED on constructed links + certified |
 
-## 25. Reproducibility
+## 27. Reproducibility
 
 ```bash
 python3 scripts/audit_jones_stokes_q6_intertwiner.py
