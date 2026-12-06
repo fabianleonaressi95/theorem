@@ -22,37 +22,42 @@ Consequently,
 
 This is the discrete Gauss--Bonnet identity for the spherical polyhedral surface. The Euler data are V=60, E=90, F=32 and V-E+F=2.
 
-## The 120 and 240 normalizations
+## From the 12-degree wedge to 120 and 240
 
-Let N=60 be the number of vertices. Then
-
-\[
-120=2N,\qquad 240=4N.
-\]
-
-Thus the proposed response polynomial can be written exactly as
+The 12-degree defect partitions a full turn into
 
 \[
-f_N(x)=\frac12+\frac{x}{2N}+\frac{x^2}{4N},
-\qquad N=60,
+m=\frac{360^\circ}{12^\circ}=30
 \]
 
-or
+defect-sized angular units. The truncated icosahedron has two vertices per such unit in this count, so
+
+\[
+V=2m=60.
+\]
+
+It follows exactly that
+
+\[
+120=4m=2V,\qquad 240=8m=4V.
+\]
+
+Thus the proposed response polynomial is the vertex-normalized linear/quadratic expression
+
+\[
+f_V(x)=\frac12+\frac{x}{2V}+\frac{x^2}{4V},
+\qquad V=60,
+\]
+
+namely
 
 \[
 \boxed{f(x)=\frac12+\frac{x}{120}+\frac{x^2}{240}.}
 \]
 
-The denominators are therefore compatible with a vertex-normalized linear/quadratic expansion on the 60-vertex truncated icosahedron. The local curvature datum underlying this normalization is the uniform 12-degree defect.
+This is the precise combinatorial-geometric bridge: the local 12-degree curvature wedge fixes m=30; the soccer-ball vertex count is V=60; the two denominators are 2V and 4V (equivalently 4m and 8m). This establishes an exact normalization compatible with the polyhedral geometry.
 
-Equivalently, since each vertex carries defect \(\delta=12^\circ\),
-
-\[
-\frac1{120}=\frac1{2\cdot60},\qquad
-\frac1{240}=\frac1{4\cdot60}.
-\]
-
-This identifies an exact geometric normalization. It does **not**, by itself, prove that the coefficients 1/120 and 1/240 are forced by Maxwell's equations, nor does it determine the physical meaning or normalization of x. The variable x must be specified by the electromagnetic/rotation operator before the polynomial can be called a derived response law.
+It does **not**, by itself, prove that Maxwell's equations force these coefficients, nor does it determine the physical meaning or normalization of x. The variable x must be specified by the electromagnetic/rotation operator before the polynomial can be called a derived response law. The relative factors 2 and 4 in the denominators are part of the stated response ansatz until derived from that operator.
 
 ## Spin lift and the angular wedge
 
@@ -74,7 +79,8 @@ The 12-degree defect and the 120-degree rotation are distinct angles: 120 degree
 - one pentagon plus two hexagons at each vertex;
 - 12-degree defect at every vertex;
 - total defect 720 degrees = 4 pi;
-- 120=2V and 240=4V;
+- m=360/12=30 and V=2m=60;
+- 120=4m=2V and 240=8m=4V;
 - exact rewriting of f as a vertex-normalized polynomial.
 
 **Still open:**
