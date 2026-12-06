@@ -110,7 +110,34 @@ pytest -q tests/test_q6_mobius_zeta_heat.py
 ```
 The script reconstructs the integer incidence matrices, builds the three Hodge Laplacians, checks the expected integer spectra, constructs G_k, measures both chain-map residuals, and compares the finite Möbius heat sums with the reciprocal-zeta multipliers. The output includes the cutoff and the explicit integral-test tail bound.
 
-## 7. Epistemic status
+## 7. CI results (2026-12-06)
+
+GitHub Actions run 47639634915 completed successfully: **3 tests passed**. The report is stored at reports/Q6_MOBIUS_ZETA_HEAT_2026-12-06.json.
+
+| quantity | result |
+|---|---:|
+| exact integer max norm of D1 D0 | 0 |
+| operator 2-norm residual of D0 G0 - G1 D0 | 9.75e-15 |
+| operator 2-norm residual of D1 G1 - G2 D1 | 1.00e-14 |
+| maximum heat-series error, degrees 0 and 1, cutoff 1000 | 5.19e-9 |
+| maximum heat-series error, degree 2, cutoff 1000 | 6.89e-15 |
+| uniform integral-test bound in degrees 0 and 1 | 5.00e-7 |
+| integral-test bound in degree 2 | 2.50e-13 |
+
+The reciprocal-zeta multipliers used on the positive spectrum are:
+
+| lambda | 1/zeta(1+lambda) |
+|---:|---:|
+| 2 | 0.8319073725807077 |
+| 4 | 0.9643873404292620 |
+| 6 | 0.9917198558384442 |
+| 8 | 0.9979956327307619 |
+| 10 | 0.9995060554976247 |
+| 12 | 0.9998773017091395 |
+
+The numerical errors lie below the stated absolute tail bounds. The chain-map residuals are at the expected double-precision roundoff scale. These computations validate the finite Q6 construction and its Möbius heat expansion on positive modes; they do not establish an identification with real-variable scale dilation.
+
+## 8. Epistemic status
 
 **Exact input:** the Q6 incidence matrices and D1 D0=0 over the integers; the spectral multiplicities listed above are independently checked against the incidence matrices by the script.
 
