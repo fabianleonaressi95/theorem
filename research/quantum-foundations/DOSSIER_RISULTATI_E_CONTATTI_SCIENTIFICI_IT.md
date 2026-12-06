@@ -40,7 +40,7 @@ D_1D_0=0.
 
 Questa identità non è un controllo approssimato: discende dalla struttura di incidenza e formalizza il fatto che il cobordo applicato due volte è nullo. Essa costituisce la base algebrica per sviluppare un modello di campi discreti, curvature e vincoli di gauge.
 
-Per il 2-scheletro sono stati inoltre studiati i ranghi e i numeri di Betti. È essenziale distinguere il 2-scheletro dal cubo completo: il completamento con tutte le celle di dimensione superiore cambia la topologia e rende il cubo completo contrattile. Per la ricerca sui monopoli sarà quindi necessario specificare esplicitamente il complesso, il sottocomplesso rimosso o relativo, oppure la superficie discreta chiusa sulla quale si valuta la classe di flusso.
+Per il 2-scheletro sono stati inoltre determinati i ranghi e i numeri di Betti: \(\operatorname{rank}D_0=63\), \(\operatorname{rank}D_1=129\), rango ciclico \(129\), e numeri di Betti \((b_0,b_1,b_2)=(1,0,111)\). In particolare, il secondo gruppo di omologia reale ha rango 111 per il 2-scheletro considerato. È essenziale distinguere il 2-scheletro dal cubo completo: il completamento con tutte le celle di dimensione superiore cambia la topologia e rende il cubo completo contrattile. Per la ricerca sui monopoli sarà quindi necessario specificare esplicitamente il complesso, il sottocomplesso rimosso o relativo, oppure la superficie discreta chiusa sulla quale si valuta la classe di flusso.
 
 **Stato:** identità algebrica esatta; struttura combinatoria verificata; interpretazione come modello fisico di gauge ancora da costruire.
 
