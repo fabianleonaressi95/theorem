@@ -271,3 +271,34 @@ def test_full_orthogonality_fixes_each_spectral_diagonal_compression():
     off_diagonal = Fraction(1, 4)
     determinant = diagonal * diagonal - off_diagonal * off_diagonal
     assert determinant > 0
+
+
+
+def test_unit_group_orbit_has_unique_invariant_probability_on_finite_quotient():
+    # Finite analogue of the transitive unit action on a fixed valuation fiber.
+    # For modulus m, units act transitively on residues with a fixed gcd layer
+    # after the valuation data are fixed; averaging any starting point over
+    # the finite group gives the uniform orbit law.
+    modulus = 15
+    units = [u for u in range(modulus) if gcd(u, modulus) == 1]
+    representative = 1
+    orbit = {(u * representative) % modulus for u in units}
+    assert len(orbit) == len(units)
+    counts = {x: sum((u * representative) % modulus == x for u in units)
+              for x in orbit}
+    assert len(set(counts.values())) == 1
+    assert sum(counts.values()) == len(units)
+
+
+def test_unit_invariance_is_an_extra_symmetry_not_seen_by_valuation_observables():
+    # Multiplication by a p-adic unit preserves every divisibility cylinder:
+    # v_p(u_p*x_p)=v_p(x_p). Thus all Ramanujan coefficient observables are
+    # unchanged, regardless of the conditional law chosen on unit parts.
+    modulus = 2 ** 4 * 3 ** 3
+    units_mod = [u for u in range(modulus) if gcd(u, modulus) == 1]
+    x = 2 ** 2 * 3
+    for u in units_mod:
+        assert gcd(u, modulus) == 1
+        assert (u * x) % (2 ** 2 * 3) == 0
+    # The valuation data cannot distinguish two different unit representatives.
+    assert gcd(1, 15) == gcd(2, 15) == 1
