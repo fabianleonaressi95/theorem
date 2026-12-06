@@ -6,6 +6,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path: sys.path.insert(0, str(ROOT))
 from scripts.audit_vesica_jitterbug_mt_endpoint_rank import endpoint_data, _unit
+from scripts.audit_vesica_jitterbug_mt_revolute_jacobian import skew, joint_rows, configuration, rotation_vector
+from scripts.audit_vesica_jitterbug_stachel_mt_reconstruction import reconstruct
 from scripts.audit_vesica_jitterbug_mt_revolute_jacobian import skew, joint_rows
 
 def _exp_so3(w):
@@ -139,6 +141,37 @@ def _quadratic_kernel_search(J, poses, records, bodies, dirs, stepsize=1e-4):
             "best_candidate":best,
             "scope":"deterministic multistart optimization on the unit 2-sphere; not a certified global lower bound"}
 
+
+def _branch_tangent_alignment(endpoint_bodies, candidate, deltas):
+    _, endpoint_joints = endpoint_data()
+    endpoint_pair_to_body = {frozenset(j["panels"]): ("dap", i) for i, j in enumerate(endpoint_joints)}
+    body_to_pair = {("dap", i): frozenset(j["panels"]) for i, j in enumerate(endpoint_joints)}
+    results = []
+    candidate = candidate / np.linalg.norm(candidate)
+    for delta in deltas:
+        poses_near, _ = configuration(0.5-delta)
+        poses_far, _ = configuration(0.5-2.0*delta)
+        source_near = reconstruct(0.5-delta)
+        source_far = reconstruct(0.5-2.0*delta)
+        near_pair_to_body = {frozenset(("panel", pid) for pid in j["incident_panels"]): ("dap", i) for i, j in enumerate(source_near["joints"])}
+        far_pair_to_body = {frozenset(("panel", pid) for pid in j["incident_panels"]): ("dap", i) for i, j in enumerate(source_far["joints"])}
+        tangent = np.zeros(6*len(endpoint_bodies))
+        for i, body in enumerate(endpoint_bodies):
+            if body[0] == "panel":
+                near_body = far_body = body
+            else:
+                pair = body_to_pair[body]
+                near_body = near_pair_to_body[pair]
+                far_body = far_pair_to_body[pair]
+            on, Rn = poses_near[near_body]
+            of, Rf = poses_far[far_body]
+            tangent[6*i:6*i+3] = (of-on)/delta
+            tangent[6*i+3:6*i+6] = rotation_vector(Rf @ Rn.T)/delta
+        norm = float(np.linalg.norm(tangent))
+        alignment = float(abs(candidate @ tangent)/max(norm,1e-30))
+        results.append({"delta":float(delta),"tangent_norm":norm,"absolute_alignment_with_candidate":alignment})
+    return results
+
 def audit():
     poses,records,bodies,J,K,rank,tol=_build(); f0=_residual(poses,records)
     steps=(2e-4,1e-4,5e-5); dirs=[K[:,i] for i in range(K.shape[1])]
@@ -150,6 +183,7 @@ def audit():
     quadratic_search=_quadratic_kernel_search(J,poses,records,bodies,dirs)
     candidate=sum(quadratic_search["best_candidate"]["unit_kernel_coordinates"][i]*dirs[i] for i in range(3))
     candidate_compatibility=[{"h":h,**_compat(J,_H(poses,records,bodies,candidate,h))} for h in steps]
+    branch_alignment=_branch_tangent_alignment(bodies,candidate,(2e-4,1e-4,5e-5))
     eps=2e-7; eye=np.eye(J.shape[1]); cols=[]
     for k in range(J.shape[1]):
         cols.append((_residual(_move(poses,bodies,eye[:,k],eps),records)-_residual(_move(poses,bodies,eye[:,k],-eps),records))/(2*eps))
@@ -159,6 +193,7 @@ def audit():
       "internal_kernel_dimension":int(K.shape[1]),"rank_tolerance":float(tol),
       "base_constraint_residual":float(np.linalg.norm(f0)),"finite_difference_jacobian_relative_error":err,
       "finite_difference_steps":list(steps),"directional_second_order_compatibility":directional,
+      "mixed_second_order_compatibility":mixed,"all_direction_quadratic_search":quadratic_search,"best_candidate_direction_compatibility":candidate_compatibility,"interior_branch_tangent_alignment":branch_alignment,
       "mixed_second_order_compatibility":mixed,"all_direction_quadratic_search":quadratic_search,"best_candidate_direction_compatibility":candidate_compatibility,
       "interpretation":"Solve J a=-D2F[v,v] and J a_ij=-D2F[v_i,v_j]. Nonzero least-squares residuals are second-order obstructions in this coordinate chart; small residuals are necessary but not sufficient for finite integrability.",
       "epistemic_status":"NUMERICAL_SECOND_ORDER_COMPATIBILITY_TEST; NOT_FINITE_MOTION_PROOF"}

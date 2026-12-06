@@ -16,6 +16,9 @@ class MTEndpointIntegrabilityTests(unittest.TestCase):
         candidate=r["all_direction_quadratic_search"]["best_candidate"]
         self.assertLess(candidate["projected_obstruction_norm"],1e-5)
         self.assertLess(max(x["relative_obstruction"] for x in r["best_candidate_direction_compatibility"]),1e-5)
+        alignments=[x["absolute_alignment_with_candidate"] for x in r["interior_branch_tangent_alignment"]]
+        self.assertEqual(len(alignments),3)
+        self.assertGreater(min(alignments),0.9999)
         for rows in list(r["directional_second_order_compatibility"].values())+list(r["mixed_second_order_compatibility"].values()):
             self.assertEqual(len(rows),3)
             for row in rows:

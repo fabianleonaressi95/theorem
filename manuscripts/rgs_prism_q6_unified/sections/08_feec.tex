@@ -1,0 +1,126 @@
+%=====================================================================
+\section{FEEC, Hodge theory and discrete complexes}
+\label{sec:feec}
+
+\subsection{Structure, metric and connection: the three layers}
+
+Following Arnold--Falk--Winther \cite{arnoldfeec2006,
+arnoldfeec2010}, a discrete Hodge theory on a CW complex has
+three logically independent ingredients, which this programme
+keeps separate:
+\begin{itemize}
+\item \textbf{complex structure}: the cellular chain/cochain
+complex with boundary \(\partial_k\) and coboundary
+\(d_k=M_{k+1}^{-1}\partial_{k+1}^TM_k\);
+\item \textbf{metric structure}: the mass matrices \(M_k\)
+(positive definite), the Hodge star, the codifferential
+\(\delta_k\);
+\item \textbf{connection structure}: a lattice/spin connection
+\(\omega\), parallel transport on cells, torsion and holonomy.
+\end{itemize}
+The FEEC commuting-prolongation results (Volume~III of the
+programme) concern the first two layers; the Cartan/teleparallel
+audits concern the third.  None is derived from the others.
+
+\subsection{The Hodge Laplacian}
+
+\begin{definition}[Weighted discrete Hodge theory]
+On a finite CW complex with boundary maps \(\partial_k\) and
+positive mass matrices \(M_k\), define the coboundary
+\(d_k=M_{k+1}^{-1}\partial_{k+1}^TM_k\) and the Hodge
+Laplacian
+\[
+\Delta_k=d_{k-1}\delta_{k-1}+\delta_{k+1}d_k,\qquad
+\delta_k=d_{k-1}^* .
+\]
+Then \(d_{k+1}d_k=0\), the complex is orthogonal for the
+\(M_k\)-inner product, and
+\(\ker\Delta_k\simeq H^k_{\rm dR}\) (discrete Hodge theorem).
+\end{definition}
+
+\begin{theorem}[Discrete Hodge decomposition]
+\[
+C^k=\im d_{k-1}\oplus\ker\Delta_k\oplus\im\delta_{k+1},
+\]
+the three summands mutually \(M_k\)-orthogonal, with
+\(\dim\ker\Delta_k=\beta_k\).
+\end{theorem}
+
+\begin{proof}
+Standard FEEC argument: \(d_{k+1}d_k=0\) gives
+\(\im d_{k-1}\subseteq\ker d_k\); the codifferential adjointness
+gives orthogonality of exact/coexact/harmonic parts; the
+Laplacian kernel is exactly the harmonic space and computes
+cohomology by the discrete Hodge theorem
+\cite{hirani2003,arnoldfeec2006}.
+\end{proof}
+
+\subsection{Bochner--Weitzenb\"ock on the flat cubical complex}
+
+\begin{theorem}[Flat Weitzenb\"ock identity]
+\label{thm:bochner}
+Let \(X\) be a finite \emph{regular} cubical CW complex equipped
+with constant metric coefficients (Cartesian frame), the trivial
+flat lattice connection, and constant positive mass matrices.
+Then every plaquette holonomy of the flat connection is the
+identity, the curvature \(2\)-form vanishes, the Weitzenb\"ock
+curvature term \(R_k\) is zero, and the Hodge Laplacian equals
+the connection (rough) Laplacian:
+\[
+\Delta_k=\nabla^*\nabla .
+\]
+\end{theorem}
+
+\begin{proof}[Proof status and hypotheses]
+The Weitzenb\"ock formula
+\(\Delta_k=\nabla^*\nabla+\mathcal R_k\) holds on a Riemannian
+manifold with the curvature term \(\mathcal R_k\) built from the
+Riemann tensor.  On the flat cubical complex with the stated
+hypotheses, parallel transport around every square face is
+trivial (the signed incidence \(\partial_2\) composed with
+\(\partial_1\) is zero --- the complex property), so the
+lattice curvature vanishes identically and \(\mathcal R_k=0\).
+The remaining identity \(\Delta_k=\nabla^*\nabla\) is then the
+definition of the rough Laplacian on the flat bundle.  The
+certificate \path{scripts/audit\_unified\_maxwell\_bochner\_
+tetrad.py} verifies: \(\partial_k\partial_{k+1}=0\) exactly;
+\(\Delta_1=d^0(d^0)^*+(d^1)^*d^1\) is symmetric with kernel
+equal to the harmonic \(1\)-cochains; and the Euler--Lagrange
+reduction is exact.
+\end{proof}
+
+\begin{remark}[Regularity hypotheses]
+The statement requires: (i) a \emph{regular} cell structure
+(each attaching map a homeomorphism onto its image ---
+satisfied by cubical and simplicial complexes, \emph{not}
+automatic for general CW complexes); (ii) constant/flat metric
+coefficients; (iii) trivial flat connection; (iv) constant
+positive mass matrices.  Outside these hypotheses the curvature
+term need not vanish.
+\end{remark}
+
+\begin{remark}[Analytic torsion is not topological]
+The Ray--Singer analytic torsion built from \(\Delta_k\) is a
+\emph{metric-dependent spectral invariant}.  It is not itself a
+topological invariant: topological invariance holds only after
+the Cheeger--M\"uller theorem, which identifies the analytic
+torsion (times explicit volume factors) with the
+Reidemeister torsion \cite{cheegermuller1984}.  We do not
+present analytic torsion as a topological invariant.
+\end{remark}
+
+\subsection{Whitney forms and the kernel exception}
+
+The programme's central FEEC result is the \emph{kernel
+exception}: the Whitney prolongation \(P_1:C^1_c\to C^1_f\)
+does not commute with the discrete exterior derivative on the
+exceptional refinement, producing a nonzero weighted defect
+\(H_w\).  Volume~III proves: (i) the exact 2D midpoint theorem;
+(ii) the skeleton prolongation kills the combinatorial defect
+\(H_u=0\) for every refinement ratio; (iii) the coexact
+projection \(P_1'=\Pi_{\rm coex}P_1\) satisfies
+\(d_{0,f}P_1'=0\) identically (algebraic proof); (iv) the
+divergence-compatible formulation
+\(\delta_{0,f}P_1=J\delta_{0,c}\) implies \(H_w=0\) identically,
+with an exact existence table over \((n_c,r)\).  The general
+existence boundary and the 6D lift remain \OPEN{}.

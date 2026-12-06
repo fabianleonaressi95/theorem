@@ -1,0 +1,91 @@
+%=====================================================================
+\section{De Aquino's coupling and the Davenport--Heilbronn phase}
+\label{sec:deaquino}
+
+\subsection{The De Aquino relation}
+
+De~Aquino's \emph{Mathematical Foundations of the Relativistic
+Theory of Quantum Gravity} \cite{deaquino2002}, equations
+(121)--(123), proposes
+\[
+\left(\frac{M_{i(sp)}}{m_{i(sp)}}\right)^2
+\frac{G}{c^5\hbar}(\eta n_r k_BT)^2=\psi,
+\qquad
+\psi=\frac{e^2}{4\pi\varepsilon_0\hbar c}=\alpha .
+\]
+Under the standard convention this is \(\alpha\), not
+\(\alpha^{-1}\); the manuscript's reciprocal terminology needs
+this correction.  The combination is dimensionless
+\(\bigl(GE^2/(c^5\hbar)\bigr)\), so dimensional consistency is
+necessary but does not validate the superparticle model.  The
+subsequent numerical estimate is approximately \(1/100\), not
+a precision derivation of CODATA \(\alpha\).
+
+\subsection{The threshold \(|\xi_*|=\sqrt5/2\)}
+
+De~Aquino's molecular-response relation (audit
+\path{audits/davenport\_heilbronn\_de\_aquino\_bridge.py}
+and \path{research/DE\_AQUINO\_MOLECULAR\_RESPONSE\_H2.md})
+reads
+\[
+\frac{m_g}{m_{i0}}=3-2\sqrt{1+\xi^2}.
+\]
+
+\begin{theorem}[Exact threshold]
+\label{thm:deaquino}
+The ratio \(m_g/m_{i0}\) vanishes exactly at
+\[
+|\xi_*|=\frac{\sqrt5}{2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Set \(3-2\sqrt{1+\xi^2}=0\).  Then \(\sqrt{1+\xi^2}=3/2\), so
+\(1+\xi^2=9/4\) and \(\xi^2=5/4\), giving
+\(\xi=\pm\sqrt5/2\).  Verified symbolically in the audit.
+\end{proof}
+
+\begin{remark}
+This is an exact algebraic fact about the displayed formula.
+It does not connect to \(\alpha\): De~Aquino's text gives at
+most an order-of-magnitude estimate, and we do not attribute an
+exact derivation of \(\alpha\) to it.
+\end{remark}
+
+\subsection{The Davenport--Heilbronn phase}
+
+For the primitive odd quartic character \(\chi\bmod 5\),
+\(\chi(1)=1,\chi(2)=i,\chi(3)=-i,\chi(4)=-1\), the Gauss sum is
+\[
+\tau(\chi)=-\frac{\sqrt{10-2\sqrt5}}{2}
++i\,\frac{\sqrt{10+2\sqrt5}}{2},
+\]
+and the normalized root number
+\(W=\tau(\chi)/(i\sqrt5)\), \(|W|=1\), can be written
+\[
+W=\frac{1+i\kappa}{1-i\kappa},\qquad
+\kappa=\frac{\sqrt{10-2\sqrt5}-2}{\sqrt5-1}
+=\sqrt{1+\varphi^2}-\varphi ,
+\]
+with \(\kappa\) satisfying \(x^4+2x^3-6x^2-2x+1=0\).  All
+identities are certified exactly by the audit script.  The
+Davenport--Heilbronn function is a linear combination of
+\(L\)-functions with coefficients from the functional
+equation; this analytic construction does not identify
+\(\kappa\) with the electromagnetic coupling.
+
+\begin{remark}[The missing bridge --- stated as a problem, not
+asserted absent without work]
+A legitimate bridge requires an explicitly defined intertwining
+diagram
+\[
+\mathcal H_{\rm DH}\xrightarrow{\mathcal I}
+\mathcal H_{\rm geom}\xrightarrow{\mathcal J}
+\mathcal H_{Q_6}\xrightarrow{\mathcal K}\R_{\rm coupling},
+\]
+with domains, codomains, inner products, symmetries, and a
+derivation of the angular measure, the equivariant intertwiner,
+and De~Aquino's dimensionless factor from the same operator ---
+without inserting \(\alpha\) as a target.  This specifies the
+missing proof; it does not claim the maps exist.
+\end{remark}

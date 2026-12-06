@@ -4,7 +4,7 @@
 
 **FDT here means Fundamental Density Theory (Manuel Alfaro).** To avoid acronym collision, fluctuation–dissipation relations are called FDR in this record.
 
-**Dependencies:** S009 (rotating fields/coframe/Cartan bridge); S010 (Kathara quaternionic lift and RGS triplet response; related PR #209); T091–T107 (Frank–Burgers, Q6, Born measure and FDR/defect tests); `research/FDT_RATTI_BIBLIOGRAPHY_AND_CRITICAL_INTEGRATION.md`.
+**Dependencies:** S009 (rotating fields/coframe/Cartan bridge); S010 (Kathara quaternionic lift and RGS triplet response; related PR #209); T091–T094, T096–T107 (Frank–Burgers, Q6, Born measure and FDR/defect tests; the prescribed two-core source adapter is in T094); `research/FDT_RATTI_BIBLIOGRAPHY_AND_CRITICAL_INTEGRATION.md`.
 
 ---
 

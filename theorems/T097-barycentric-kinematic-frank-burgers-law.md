@@ -4,7 +4,7 @@
 
 **Date:** 11 November 2026  
 **Status:** exact component identities under the hypotheses below; integrated reconstruction law is a conditional discrete/continuum bridge. Numerical calibration against the two-core Morandotti fields remains to be completed.  
-**Dependencies:** T068–T069, [T070 — Dirichlet barycentres, covariance and phase moments](T070-dirichlet-barycentric-phase-moments.md) (barycentric moments and quadrature), T079 (structured-gradient split), T080 (discrete Stokes complex), T082 (Morandotti second-order variation and anisotropy), T091 (Frank–Burgers tensor composition and sensitivity), T092 (two-circle/SE(2) closure), T093–T095 (Cartan transport and two-core adapter).
+**Dependencies:** T068–T069, [T070 — Dirichlet barycentres, covariance and phase moments](T070-dirichlet-barycentric-phase-moments.md) (barycentric moments and quadrature), T079 (structured-gradient split), T080 (discrete Stokes complex), T082 (Morandotti second-order variation and anisotropy), T091 (Frank–Burgers tensor composition and sensitivity), T092 (two-circle/SE(2) closure), T093, [T094 — Numerical SE(2) holonomy audit and Morandotti source adapter](T094-se2-holonomy-morandotti-audit.md), [prescribed two-core Morandotti fixture](../data/morandotti_two_core_core_holonomies.json).
 
 ## 1. Statement and purpose
 
@@ -149,13 +149,13 @@ Accordingly, T096 is a restricted Airy-data statement; T097 is the combined kine
 
 **Numerically verified elsewhere in the repository**
 - T091 five-level Frank/Burgers tensor additivity and nonzero mixed contribution for the reported source configuration;
-- T093–T095 manufactured Cartan/SE(2) audit and prescribed two-core source adapter.
+- T093–T094 manufactured Cartan/SE(2) audit and prescribed two-core source adapter.
 
 **Still to verify on the same computed Morandotti fields**
 1. Export the kinematic gradient (G_h) used by the verified gradient law, with element/cell and chart identifiers.
 2. Export (\mathsf D_h=\nabla g_h-G_h), or the equivalent edge cochain and seam/cut traces.
 3. Compute polar-frame increments and loop winding around each core; report branch and base-frame conventions.
-4. Compute Burgers closures from the edge mismatch cochain, compare with the prescribed source charges in T095, and repeat over the five mesh levels.
+4. Compute Burgers closures from the edge mismatch cochain, compare with the prescribed source charges in the T094 two-core fixture, and repeat over the five mesh levels.
 5. Reconstruct barycentres/covariances from the actual mesh coordinates and compare centroid-only, covariance-corrected and directly integrated cell contributions.
 6. Recompute the T091 mixed tensor and residual sensitivity using measured rather than prescribed Frank/Burgers data.
 

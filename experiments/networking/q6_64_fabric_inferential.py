@@ -281,6 +281,19 @@ def fit_aic_bic(run_rows, model):
             "BIC": k_params * math.log(n) - 2 * best_ll,
             "R2_marginal_descriptive": 1 - sse / total,
             "seed_random_intercept_variance_ratio": lam}
+    ys = [math.log(r["mean_latency_cycles"]) for r in run_rows]
+    xs = [design_row(r["topology"], r["pattern"], model) for r in run_rows]
+    p, n = len(xs[0]), len(xs)
+    xtx = [[sum(x[i] * x[j] for x in xs) for j in range(p)] for i in range(p)]
+    xty = [sum(x[i] * y for x, y in zip(xs, ys)) for i in range(p)]
+    beta = solve_linear(xtx, xty)
+    sse = sum((y - sum(a * b for a, b in zip(x, beta))) ** 2 for x, y in zip(xs, ys))
+    k = p + 1  # regression coefficients plus residual variance
+    ll = -n / 2 * (math.log(2 * math.pi) + 1 + math.log(sse / n))
+    return {"model": model, "n_runs": n, "parameters": k,
+            "AIC": 2 * k - 2 * ll, "BIC": k * math.log(n) - 2 * ll,
+            "R2": 1 - sse / sum((y - sum(ys) / n) ** 2 for y in ys)}
+
 
 def percentile(values, p):
     s = sorted(values)

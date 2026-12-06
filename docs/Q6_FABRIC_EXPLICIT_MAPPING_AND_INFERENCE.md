@@ -102,6 +102,7 @@ D_k=\bar L_{\mathrm{Q6},k}-\bar L_{\mathrm{comparator},k}.
 It reports the mean paired difference, a percentile paired-bootstrap 95% interval (20,000 resamples), and a two-sided paired sign-flip Monte Carlo p-value (20,000 draws). Holm correction is applied across the eight workload/comparator tests.
 
 AIC/BIC are recalculated on the 360 run-level log mean latencies using Gaussian maximum likelihood with a seed-block random intercept: each seed contributes a 12-run block (3 topologies × 4 workloads). This avoids treating the 23,040 correlated flow records as independent observations. The estimated random-intercept variance ratio is at the zero boundary in this run; paired contrasts are nevertheless computed within seed.
+AIC/BIC are also recalculated on the 360 run-level log mean latencies, comparing null, topology-only, workload-only and additive topology-plus-workload Gaussian models. This avoids treating the 23,040 correlated flow records as independent observations for model selection.
 
 ## 6. Reproducibility and interpretation
 
@@ -177,3 +178,6 @@ The CI artifact contains:
 - \`q6_fabric_inferential_summary.json\` — exact mapping checks, AIC/BIC and paired inference.
 
 Artifact run: https://github.com/fabianleonaressi95/theorem/actions/runs/47683363118
+The self-test checks the exact 64/192/240 counts, all 192 edge-to-face incidences, and all 4096 ordered source/destination Q6 routes. The workflow uploads the raw per-flow CSV, run summaries and JSON inference report.
+
+**Interpretive limit:** independent seeds quantify stochastic variability of this specified simulator. They do not measure hardware manufacturing variability, real network traffic variability, or the effect of omitted switch arbitration, finite buffers, packet sizes, link bandwidths, flow control and physical topology. Hardware claims require calibration and repeated measurements on a real implementation.

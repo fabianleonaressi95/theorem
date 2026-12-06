@@ -1,0 +1,38 @@
+name: Q6 temporal constitutive jump map
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/q6_temporal_maxwell_interface.py'
+      - 'src/rgs_q6_equivariant_cochains.py'
+      - 'tests/test_q6_temporal_maxwell_interface.py'
+      - '.github/workflows/q6-temporal-maxwell-interface.yml'
+  push:
+    branches:
+      - research/temporal-interface-tetrad-q6-2026-12-06
+    paths:
+      - 'src/q6_temporal_maxwell_interface.py'
+      - 'src/rgs_q6_equivariant_cochains.py'
+      - 'tests/test_q6_temporal_maxwell_interface.py'
+      - '.github/workflows/q6-temporal-maxwell-interface.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  q6-temporal-jump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numerical test dependencies
+        run: python -m pip install --upgrade pip numpy pytest
+      - name: Run Q6 temporal-jump tests
+        env:
+          PYTHONPATH: .
+        run: python -m pytest tests/test_q6_temporal_maxwell_interface.py -q
