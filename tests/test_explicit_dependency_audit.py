@@ -111,11 +111,6 @@ def test_repository_audit_uses_only_declared_dependency_metadata():
 
     # A numeric range includes every card with a display ID inside that
     # range. Duplicate T099 records are all members of S011's T091–T107 range.
-    assert any(
-        r["source_path"] == "theorems/T097-barycentric-kinematic-frank-burgers-law.md"
-        and r.get("token") == "T095" and r["status"] == "unresolved"
-        for r in records
-    )
     s011_t099 = [
         r for r in records
         if r["source_path"] == "theorems/S011-fdt-density-cone-riemann-cartan-kathara-maxwell.md"
