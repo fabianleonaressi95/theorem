@@ -246,91 +246,97 @@ No claim is made that Q6 predicts the golden ratio, reproduces the NUME, or esta
 Inspect the cited PDF page images for documents C, D, F, and H, especially the CMMI and the Banach derivative calculation. Record the exact formula, page, equation number, and any definitions. Until then, the audit preserves the supplied transcription and reports only conclusions that follow from it.
 
 
-## 12. De Aquino–NUME coupling: dimensional and geometric audit
+## 12. De Aquino–NUME coupling: source-collated dimensional and geometric audit
 
-### 12.1 Status and provenance
+### 12.1 Primary De Aquino source and two distinct quantities
 
-The following De Aquino relation is recorded here as a **user-supplied transcription requiring primary-source collation**:
+The primary-source collation now uses Fran De Aquino, *Mathematical Foundations of the Relativistic Theory of Quantum Gravity*, arXiv:physics/0212033, author-hosted PDF (2008–2011 version): https://frandeaquino.pro.br/Kinetic.pdf. The paper's Eq. (41) defines the gravitational/inertial mass relation in terms of the dimensionless momentum increment
+\\[
+\\xi_D:=\\frac{\\Delta p}{m_{i0}c},
+\\qquad
+\\frac{m_g}{m_{i0}}
+=1-2\\left(\\sqrt{1+\\xi_D^2}-1\\right)
+=3-2\\sqrt{1+\\xi_D^2}.
+\\]
+The source states that the sign change occurs for \\(\\Delta p>m_{i0}c\\sqrt5/2\\), equivalently \\( |\\xi_D|>\\sqrt5/2\\). This is the direct De Aquino meaning of the scalar symbol \\(\\xi_D\\) in Eq. (41). It is not the same object, without an additional construction, as an indexed field \\(\\xi^i\\).
 
-\[
-\psi_D =
-\left(\frac{M_{i(sp)}}{m_{i(sp)}}\right)^2
-\frac{G}{c^5\hbar}(\eta n_r kT)^2,
-\qquad
-\psi_D\stackrel{\rm claimed}{=}\alpha
-=\frac{e^2}{4\pi\varepsilon_0\hbar c}.
-\]
+A separate De Aquino derivation appears in Eqs. (119)–(124), pp. 53–54 of the same PDF. Eqs. (121)–(123) introduce \\(\\psi\\) by assuming the gravitational/electromagnetic force identification and obtain
+\\[
+\\psi=
+\\left(\\frac{M_{i(sp)}}{m_{i(sp)}}\\right)^2
+\\frac{G}{c^5\\hbar}(\\eta n_r kT)^2
+=\\frac{e^2}{4\\pi\\varepsilon_0\\hbar c}.
+\\]
+The source labels this the reciprocal fine-structure constant and writes approximately \\(1/137\\). Crucially, Eq. (124) then evaluates the expression for \\(T=10^{32}\\,K\\) as approximately \\(1/100\\), describing it as the same order of magnitude as \\(1/137\\), not as an exact numerical recovery. Thus the paper contains (i) a momentum variable \\(\\xi_D\\) in Eq. (41), and (ii) a distinct scalar \\(\\psi\\) in Eqs. (122)–(124). They must not be conflated.
 
-No primary De Aquino document/page was supplied in the current audit materials. Accordingly, neither the exact notation nor the physical interpretation nor the asserted equality is certified here. In particular, \(\psi_D\) (psi) must not be conflated with \(\xi^i\) (xi) in the Nardelli expression.
+The factor is dimensionless when \\(M_{i(sp)}/m_{i(sp)}\\), \\(\\eta\\), and \\(n_r\\) are dimensionless and \\(kT\\) is an energy:
+\\[
+\\left[\\frac{G}{c^5\\hbar}(kT)^2\\right]=1.
+\\]
+This checks dimensions only. The force-identification step and the physical model remain claims made by the source, not independently established results of this audit.
 
-If the mass ratio, \(\eta\), and \(n_r\) are dimensionless and \(kT\) has units of energy, then
-\[
-\left[\frac{G}{c^5\hbar}(kT)^2\right]=1,
-\]
-so the displayed right-hand side is dimensionless. This is a dimensional consistency check, not evidence that it equals the fine-structure constant.
+### 12.2 What the Nardelli source actually supplies
 
-### 12.2 Nardelli term and the missing definitions
+The supplied copy of Michele Nardelli's *Technical Monograph: Step-by-Step Analytical Unification of Eugenio Elia Levi Integrals in the Nardelli TOE Equation* places the contraction
+\\[
+\\int W_i\\xi^i\\,d\\tau
+\\]
+inside the master functional (p. 2 of the supplied text). In the supplied copy, however, no operational definition, tensor type, domain, or unit assignment for \\(W_i\\), \\(\\xi^i\\), or \\(\\tau\\) accompanies this term. The expression is therefore source-present but not yet physically interpretable from the supplied pages alone.
 
-The transcribed master equation contains
-\[
-A=\int W_i\xi^i\,d\tau
-+\alpha\mathfrak M_2^{\rm simp}.
-\]
-The contraction \(W_i\xi^i\) is a scalar under the relevant dual pairing, but its physical dimensions depend on the definitions of \(W_i\), \(\xi^i\), and \(\tau\). If \(\tau\) is a dimensional time parameter and the integral is to be dimensionless, then \(W_i\xi^i\) must have units of inverse time. If \(\tau\) is dimensionless, the integrand must itself be dimensionless.
+### 12.3 A precise candidate map for the indexed Nardelli field
 
-The symbol \(\xi^i\) alone does not identify a physical field. It could denote a displacement, vector field, coordinate, or another object depending on the source's definitions. No identification with a De Aquino variable follows from notation.
+A mathematically natural *candidate*, not an identity asserted by either source, is to interpret the components of the Nardelli field as a normalized momentum-transfer vector:
+\\[
+\\xi^i_{\\rm cand}:=\\frac{\\Delta p^i}{m_{i0}c},
+\\qquad
+\\xi_D^2:=h_{ij}\\xi^i_{\\rm cand}\\xi^j_{\\rm cand},
+\\]
+where \\(h_{ij}\\) is a specified positive-definite spatial metric on the relevant slice. Then De Aquino's scalar \\(\\xi_D\\) is the norm of the vector candidate and the mass factor becomes
+\\[
+\\frac{m_g}{m_{i0}}
+=3-2\\sqrt{1+h_{ij}\\xi^i_{\\rm cand}\\xi^j_{\\rm cand}}.
+\\]
+This is a valid vectorization of the scalar argument in Eq. (41), provided the spatial metric and the momentum-transfer field are independently defined. It does **not** determine \\(W_i\\), nor does it prove that Nardelli intended this interpretation.
 
-### 12.3 Conditional bridge, not an established identity
+Under this candidate, \\(W_i\\xi^i_{\\rm cand}\\) is a covector-vector pairing. For its integral over \\(\\tau\\) to be dimensionless, if \\(\\tau\\) is dimensional time then \\(W_i\\) must carry units of inverse time (since \\(\\xi^i_{\\rm cand}\\) is dimensionless); if \\(\\tau\\) is dimensionless, \\(W_i\\) must be dimensionless. Any different units require a compensating scale in the definition of the action term.
 
-A possible research ansatz is
-\[
-\int W_i\xi^i\,d\tau
-=\lambda\psi_D,
-\]
-where \(\lambda\) is a dimensionless coupling only after the left-hand side has been nondimensionalized. This is a **modeling hypothesis**, not a consequence of either displayed formula.
+### 12.4 Existing Q6/Wilson-angle candidate test
 
-If, in addition, the De Aquino equality \(\psi_D=\alpha\) is independently established, then
-\[
-A=\alpha\left(\lambda+\mathfrak M_2^{\rm simp}\right).
-\]
-Substitution into the transcribed Nardelli master equation gives the conditional expression
-\[
-\phi^7=
-\frac{
-\left[
-\alpha(\lambda+\mathfrak M_2^{\rm simp})
-+\dfrac{\phi^7}{\sin DN}
-\right]^{7/2}
-\displaystyle\int_L\phi^7\,dV
-}{
-256\pi^8c_t C^{7/3}B^7
-}.
-\]
-This substitution is algebraically formal. It does not derive \(\alpha\) from \(DN\), nor does it show that the Nardelli integral equals the De Aquino expression.
+The archived RGS–PSU audit uses the exploratory map \\(\\xi_{\\rm cand}=\\theta_W/2\\) and De Aquino's mass factor
+\\[
+f_D(\\xi)=3-2\\sqrt{1+\\xi^2}.
+\\]
+Its report covers 240 plaquette angles, finds no angle within \\(10^{-2}\\) radians of the zero of the mass factor (the zero occurs at \\(\\theta_W=\\sqrt5\\) under this map), and reports a minimum distance of approximately \\(0.4056433\\) radians. This is a computed negative result for that specific candidate map and archived connection. It does not rule out other mappings, and it does not identify the global fibre-Laplacian spectrum with \\(\\xi_D\\). The archived report explicitly leaves that physical identification unproven.
 
-### 12.4 Required conditions for a genuine identification
+### 12.5 The two possible bridges must remain separate
 
-Before testing the ansatz, a source-critical and mathematical audit must obtain:
+There are now two distinct routes to investigate:
 
-1. The original definitions, tensor types, domains, and units of \(W_i\), \(\xi^i\), and the integration parameter \(\tau\).
-2. The exact De Aquino source, equation number, definitions of \(M_{i(sp)}\), \(m_{i(sp)}\), \(\eta\), and \(n_r\), and the stated regime of validity.
-3. A derivation of any proposed map between the De Aquino variables and the Nardelli fields; a fitted normalization is not a derivation.
-4. A dimensionless normalization fixed independently of the target value \(\alpha\).
-5. Independent numerical evaluation with unrounded source inputs and uncertainty propagation.
+1. **Momentum/geometric route:** \\(\\xi_D=\\Delta p/(m_{i0}c)\\) from De Aquino Eq. (41), possibly lifted to a vector field \\(\\xi^i_{\\rm cand}\\) on a spatial slice and tested against the Nardelli contraction \\(W_i\\xi^i\\).
+2. **Electromagnetic-coupling route:** \\(\\psi\\) from De Aquino Eqs. (121)–(124), which the source identifies with \\(\\alpha=e^2/(4\\pi\\varepsilon_0\\hbar c)\\) at the algebraic level of Eq. (123), while its numerical estimate in Eq. (124) is only approximately \\(1/100\\).
 
-### 12.5 Separate geometric branch for DN
+If one independently establishes a normalized Nardelli integral \\(I_W:=\\int W_i\\xi^i d\\tau\\) and a coupling coefficient \\(\\lambda\\), one may test the ansatz \\(I_W=\\lambda\\psi\\). This is a new modeling hypothesis. It is not implied by De Aquino's equations, and it must not be used to fit \\(\\alpha\\) or \\(DN\\). The separate Nardelli term \\(\\alpha\\mathfrak M_2^{\\rm simp}\\) may be compared with De Aquino's \\(\\psi\\) only after the definition and normalization of \\(\\mathfrak M_2^{\\rm simp}\\) are independently established.
 
-The transcribed value \(DN=2\sqrt2/\pi\) and its use through \(\sin(DN)\) form a separate geometric branch. Even if the De Aquino relation to \(\alpha\) were verified, a further theorem would be needed to connect that branch to \(DN\) or to a Wyler-type expression. Shared occurrences of \(\pi\), or numerical proximity, do not establish such a derivation.
+### 12.6 Required next checks
 
-### 12.6 Audit verdict
+1. Obtain the complete Nardelli source pages and any preceding glossary defining \\(W_i\\), \\(\\xi^i\\), and \\(\\tau\\); the current supplied monograph excerpt does not define them.
+2. Determine whether \\(W_i\\) is a covector, a momentum conjugate, a gauge potential, or a separately defined weight.
+3. If testing \\(\\xi^i=\\Delta p^i/(m_{i0}c)\\), specify the spatial metric, mass convention, momentum-transfer law, and transformation properties.
+4. Derive the units and normalization of \\(I_W\\) without using \\(\\alpha\\) as a fitting target.
+5. Re-evaluate the De Aquino Eq. (124) numerical estimate from its unrounded source inputs and quantify its difference from \\(1/137\\).
+6. Keep the DN/Wyler branch separate until an independent derivation links it to either \\(\\xi_D\\) or \\(\\psi\\).
 
-| Proposed statement | Status |
+### 12.7 Audit verdict
+
+| Statement | Status |
 |---|---|
-| De Aquino transcription is dimensionless under the stated assumptions | **DIMENSIONALLY VERIFIED, CONDITIONAL** |
-| The transcription equals \(\alpha\) in its source | **NOT SOURCE-VERIFIED** |
-| Nardelli's \(\xi^i\) is De Aquino's \(\psi_D\) | **NOT ESTABLISHED; distinct symbols and roles** |
-| \(\int W_i\xi^i d\tau=\lambda\psi_D\) | **OPEN MODELING ANSATZ** |
-| Conditional substitution of \(\psi_D=\alpha\) into \(A\) | **ALGEBRAICALLY VALID IF THE IDENTIFICATIONS HOLD** |
-| De Aquino derives \(DN\), Wyler's formula, or \(\alpha\) from NUME | **NOT ESTABLISHED** |
+| De Aquino Eq. (41) defines a dimensionless momentum increment \\(\\xi_D=\\Delta p/(m_{i0}c)\\) | **SOURCE-COLLATED** |
+| De Aquino Eq. (41) gives \\(m_g/m_{i0}=3-2\\sqrt{1+\\xi_D^2}\\) | **ALGEBRAIC CONSEQUENCE OF THE SOURCE EQUATION** |
+| De Aquino Eqs. (122)–(123) identify \\(\\psi\\) with \\(\\alpha\\) under the stated unification assumption | **SOURCE-COLLATED; ASSUMPTION-DEPENDENT** |
+| De Aquino Eq. (124) numerically recovers exactly \\(1/137\\) | **NO: source reports approximately \\(1/100\\)** |
+| Nardelli's \\(\\xi^i\\) is the vectorization of De Aquino's \\(\\xi_D\\) | **OPEN CANDIDATE IDENTIFICATION** |
+| Nardelli defines \\(W_i\\) and \\(\\tau\\) in the supplied monograph excerpt | **NOT FOUND IN THE SUPPLIED PAGES** |
+| \\(\\int W_i\\xi^i d\\tau=\\lambda\\psi\\) | **OPEN MODELING ANSATZ** |
+| De Aquino derives \\(DN\\), Wyler's formula, or \\(\\alpha\\) from NUME | **NOT ESTABLISHED** |
 
-The next decisive input is the primary De Aquino paper and the source pages defining \(W_i\) and \(\xi^i\) in Nardelli. Until those are collated, this bridge remains explicitly conditional.
+The source-collated result is therefore stronger and more specific than the previous audit: De Aquino's \\(\\xi_D\\) is a normalized momentum increment, and its mass-response function is explicit. The bridge to Nardelli is now a testable vector-field hypothesis, but it remains unproved until Nardelli's \\(W_i\\), \\(\\xi^i\\), and \\(\\tau\\) are defined.
