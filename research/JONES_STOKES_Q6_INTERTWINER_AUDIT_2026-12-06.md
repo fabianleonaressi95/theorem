@@ -914,7 +914,54 @@ $A_{gh}$ is the missing step for §21.
 
 ---
 
-## 23. Epistemic ledger
+## 23. Whitney lift of the spin connection — PROVED (n=2,3)
+
+The missing step of §21 is now executed.  The lift proceeds through
+the Lie algebra: $\Omega_e=\log A_e\in\mathfrak{sl}(2,\mathbb C)$ on
+each coarse edge (all link eigenvalues have positive real part, so
+the principal logarithm is single-valued), prolongated as a Whitney
+$1$-cochain $\Omega^{(n)}=P_1\Omega$ via the exact FEEC injection of
+`build_whitney_prolongations`, and re-exponentiated
+$\tilde A_f=e^{\Omega_f}$ on every fine edge.
+
+**Theorem 13 (refinement-compatible spin connection).**  For
+$n=2$ and $n=3$:
+
+(i) **Exact cochain consistency.**  The lifted curvature
+$2$-cochain satisfies $d_1^{(f)}\Omega^{(f)}=P_2\,d_1^{(c)}\Omega^{(c)}$
+entrywise in $\mathfrak{sl}(2,\mathbb C)$ — residuals
+$1.8\times10^{-15}$ ($n=2$), $2.4\times10^{-15}$ ($n=3$).  This is
+the nonabelian Stokes theorem at the cochain level: curvature
+refines by the same prolongation as the connection.
+
+(ii) **Exact decimation.**  The ordered product of fine links along
+each coarse edge chain reproduces $A_e$ to
+$<2.3\times10^{-15}$, and the additive circulations sum to
+$\Omega_e$ exactly — the connection is *decimation-compatible*.
+
+(iii) **Curvature scaling.**  Fine plaquette holonomies satisfy
+$\|H_f-I\|\approx\|H_c-I\|/n^2$ on average
+(ratio $0.96\pm0.27$ at $n=2$, $0.96\pm0.30$ at $n=3$): curvature
+density is preserved statistically under refinement, as required
+for a continuum curvature $2$-form.
+
+*Certificates:* `check_spin_link_whitney_lift()` — reproducible for
+any $n$; verified $n=2,3$.
+
+**What this does and does not prove.**  The spin-link field now has a
+canonical refinement: it is a compatible family of lattice
+connections on the nested Whitney meshes, with exact decimation and
+cochain-consistent curvature.  What remains OPEN for a true
+continuum limit: (a) convergence of the *metric* data (the T163
+frame is still a single constant projection, not a refined tetrad
+field); (b) the $n\to\infty$ limit of the holonomy observables as a
+smooth curvature $2$-form — the $1/n^2$ scaling is statistical, not
+yet a convergence theorem; (c) whether the limit complex carries a
+manifold structure at all (the 2-skeleton is a singular polyhedron).
+
+---
+
+## 24. Epistemic ledger
 
 | Claim | Status |
 |---|---|
@@ -951,13 +998,15 @@ $A_{gh}$ is the missing step for §21.
 | $L=B_1^TB_1$ = Hodge $L_0$; bipartite; $\Gamma$=parity op; mirror=$2n-\lambda$ | PROVED (Thm 12) + certified |
 | Mirror = bipartite symmetry + 2nd antiunitary implementation $\Theta_6$ | PROVED + certified |
 | Lattice curvature stats (mean 4.01, max 58.4); spin holo exact | certified (finite complex) |
+| Whitney lift: cochain consistency + exact decimation + $1/n^2$ holonomy scaling (n=2,3) | PROVED (Thm 13) + certified |
+| Continuum limit: metric/tetrad convergence, smooth curvature limit, manifold structure | OPEN |
 | Q6 links $A=B\cdot U$, $B\in SU(1,1)\cap A^+$-orbit, $U\in SU(2)$, $\det A=1$ | PROVED on constructed links + certified |
 
-## 24. Reproducibility
+## 25. Reproducibility
 
 ```bash
 python3 scripts/audit_jones_stokes_q6_intertwiner.py
-python3 scripts/audit_q6_two_sector_spectral_mirror.py
+python3 scripts/audit_q6_two_sector_spectral_mirror.py   # includes Whitney lift n=2
 python3 -m unittest tests.test_jones_stokes_q6_intertwiner \
                 tests.test_q6_two_sector_spectral_mirror
 ```

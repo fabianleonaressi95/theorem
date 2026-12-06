@@ -416,6 +416,142 @@ def check_lorentzian_curvature() -> dict:
     }
 
 
+def check_spin_link_whitney_lift(n_fine: int = 2) -> dict:
+    """Lift the Q6 spin-link connection to the Whitney n-refinement.
+
+    Omega_e = log A_e on coarse edges -> Omega_fine = P1 Omega ->
+    A_fine = exp(Omega_fine).  Certificates:
+      (a) exact cochain consistency d1f P1 = P2 d1c on the lifted
+          sl(2,C)-valued curvature 2-cochain;
+      (b) decimation residual ||prod fine links - A_e|| along each
+          coarse edge chain;
+      (c) plaquette-holonomy scaling ||H_fine - I|| vs ||H_coarse-I||/n^2.
+    """
+    from scipy.linalg import expm, logm
+
+    try:
+        from scripts.audit_q6_whitney_hodge_transport import (
+            build_whitney_prolongations,
+        )
+        from scripts.audit_q6_lorentzian_sl2c_cartan import (
+            build_lorentzian_links,
+        )
+    except ModuleNotFoundError:
+        from audit_q6_whitney_hodge_transport import (
+            build_whitney_prolongations,
+        )
+        from audit_q6_lorentzian_sl2c_cartan import (
+            build_lorentzian_links,
+        )
+
+    coarse, fine, _P0, P1, P2 = build_whitney_prolongations(n_fine)
+    data = build_lorentzian_links()
+    spin_links = data["spin_links"]
+
+    def tup2idx(t):
+        return sum(int(b) << k for k, b in enumerate(t))
+
+    # --- coarse Lie-algebra edge values -------------------------------
+    Om = np.zeros((len(coarse.edges), 2, 2), dtype=complex)
+    for c, (va, vb) in enumerate(coarse.edges):
+        A = spin_links[(tup2idx(va), tup2idx(vb))]
+        Om[c] = logm(A)
+
+    # --- Whitney prolongation of the sl(2,C) 1-cochain ---------------
+    Om4 = Om.reshape(len(coarse.edges), 4)
+    OmF4 = np.asarray(P1 @ Om4)          # (n_fine_edges, 4)
+    OmF = OmF4.reshape(-1, 2, 2)
+    Af = np.array([expm(o) for o in OmF])
+
+    out = {"n_fine": n_fine,
+           "fine_counts": fine.cell_counts}
+
+    # --- (a) exact cochain consistency of the curvature 2-cochain ----
+    d0c, d1c = coarse.d0.astype(float), coarse.d1.astype(float)
+    d0f, d1f = fine.d0.astype(float), fine.d1.astype(float)
+    Cf = np.stack([d1f @ OmF4[:, j] for j in range(4)], axis=1)
+    Cc = np.stack([d1c @ Om4[:, j] for j in range(4)], axis=1)
+    CfP = np.asarray(P2 @ Cc)
+    out["cochain_curvature_residual"] = float(
+        np.linalg.norm(Cf - CfP))
+
+    # --- (b) decimation along coarse edge chains ----------------------
+    fine_ei = {e: i for i, e in enumerate(fine.edges)}
+    n = n_fine
+    dec_res, add_res = [], []
+    for c, (va, vb) in enumerate(coarse.edges):
+        axis = next(k for k in range(6) if va[k] != vb[k])
+        # fine vertices on this coarse segment: non-axis coords are
+        # va[k]*n (0 or n), axis coordinate runs 0..n
+        base = [va[k] * n for k in range(6)]
+        chain = []
+        for t in range(n):
+            pa = list(base); pb = list(base)
+            pa[axis], pb[axis] = t, t + 1
+            e = tuple(sorted((tuple(pa), tuple(pb))))
+            if e in fine_ei:
+                chain.append(fine_ei[e])
+        if len(chain) != n:
+            continue
+        prod = np.eye(2, dtype=complex)
+        ssum = np.zeros((2, 2), dtype=complex)
+        for fi in chain:
+            prod = Af[fi] @ prod
+            ssum = OmF[fi] + ssum
+        A_coarse = spin_links[(tup2idx(va), tup2idx(vb))]
+        dec_res.append(float(np.linalg.norm(prod - A_coarse)))
+        add_res.append(float(np.linalg.norm(ssum - Om[c])))
+    out["decimation_max_residual"] = float(max(dec_res)) if dec_res else None
+    out["decimation_mean_residual"] = float(np.mean(dec_res)) if dec_res else None
+    out["additive_max_residual"] = float(max(add_res)) if add_res else None
+
+    # --- (c) plaquette holonomy scaling -------------------------------
+    # fine faces grouped by parent coarse face via P2 columns
+    P2c = P2.tocsc()
+    ratios = []
+    # coarse face holonomy from coarse links
+    def face_holo(face, ei_map, link_get):
+        p00, p10, p11, p01 = face
+        verts = [p00, p10, p11, p01, p00]
+        H = np.eye(2, dtype=complex)
+        for u, v in zip(verts[:-1], verts[1:]):
+            e = tuple(sorted((u, v)))
+            idx = ei_map.get(e)
+            if idx is None:
+                return None
+            A = link_get(idx)
+            # orient: stored edge order vs traversal u->v
+            if (u, v) != e:
+                A = np.linalg.inv(A)
+            H = A @ H
+        return H
+
+    coarse_ei = {e: i for i, e in enumerate(coarse.edges)}
+    for cf in range(len(coarse.faces)):
+        Hc = face_holo(coarse.faces[cf], coarse_ei,
+                       lambda i: spin_links[(
+                           tup2idx(coarse.edges[i][0]),
+                           tup2idx(coarse.edges[i][1]))])
+        if Hc is None:
+            continue
+        nc = float(np.linalg.norm(Hc - np.eye(2)))
+        # children fine faces: rows of P2 with nonzero in column cf
+        col = P2c[:, cf]
+        for fr in col.indices:
+            Hf = face_holo(fine.faces[fr], fine_ei,
+                           lambda i: Af[i])
+            if Hf is None:
+                continue
+            nf = float(np.linalg.norm(Hf - np.eye(2)))
+            if nc > 1e-12:
+                ratios.append(nf / (nc / (n * n)))
+    out["holonomy_scaling_mean_ratio"] = (
+        float(np.mean(ratios)) if ratios else None)
+    out["holonomy_scaling_std"] = (
+        float(np.std(ratios)) if ratios else None)
+    return out
+
+
 def check_stokes_antipode() -> dict:
     """s(Theta psi) = -s(psi) on the Jones/Poincare sphere."""
     rng = np.random.default_rng(0)
@@ -463,6 +599,9 @@ def main() -> None:
         print(f"  {k}: {v}")
     print("== Lorentzian face observables ==")
     for k, v in check_lorentzian_curvature().items():
+        print(f"  {k}: {v}")
+    print("== Spin-link Whitney lift (n=2) ==")
+    for k, v in check_spin_link_whitney_lift().items():
         print(f"  {k}: {v}")
     print("== Stokes antipode ==")
     for k, v in check_stokes_antipode().items():

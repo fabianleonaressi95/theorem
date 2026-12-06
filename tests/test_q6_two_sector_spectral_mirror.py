@@ -4,7 +4,8 @@ import unittest
 from scripts.audit_q6_two_sector_spectral_mirror import (
     check_feec_bipartite, check_intertwiner_basis, check_intertwiners,
     check_joint_decomposition, check_lorentzian_curvature,
-    check_mirror_algebra, check_spectral_mirror, check_stokes_antipode,
+    check_mirror_algebra, check_spectral_mirror,
+    check_spin_link_whitney_lift, check_stokes_antipode,
     check_tetrad_two_forms,
 )
 
@@ -161,6 +162,25 @@ class TestLorentzianCurvature(unittest.TestCase):
         self.assertGreater(self.r["curvature_mean"], 1.0)
         self.assertGreater(self.r["curvature_max"], 10.0)
         self.assertLess(self.r["spin_holonomy_max_residual"], 1e-10)
+
+
+class TestWhitneySpinLinkLift(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.r = check_spin_link_whitney_lift(2)
+
+    def test_cochain_consistency(self):
+        self.assertLess(self.r["cochain_curvature_residual"], 1e-10)
+
+    def test_decimation_exact(self):
+        self.assertLess(self.r["decimation_max_residual"], 1e-10)
+        self.assertLess(self.r["additive_max_residual"], 1e-10)
+
+    def test_holonomy_scaling(self):
+        # fine plaquette curvature ~ coarse/n^2 on average
+        self.assertIsNotNone(self.r["holonomy_scaling_mean_ratio"])
+        self.assertGreater(self.r["holonomy_scaling_mean_ratio"], 0.5)
+        self.assertLess(self.r["holonomy_scaling_mean_ratio"], 1.5)
 
 
 if __name__ == "__main__":
