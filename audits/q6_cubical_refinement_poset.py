@@ -101,7 +101,7 @@ def incidence_mobius_table(max_scale: int = 32) -> dict[tuple[int, int], int]:
             raise ValueError("not a refinement interval")
         if n == m:
             return 1
-        return -sum(mu(n, r) for r in range(n + 1, m)
+        return -sum(mu(n, r) for r in range(n, m)
                     if grid_refines(n, r) and grid_refines(r, m))
     return {(n, m): mu(n, m)
             for n in range(1, max_scale + 1)
