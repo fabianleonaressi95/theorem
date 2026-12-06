@@ -570,7 +570,6 @@ def exact_edge_star_orbit_certificates(n_fine: int, graph_radius: int = 3) -> di
                     "pairing_formula_verified": "6*(n-2*k)",
                 }
             for basis_vector in (() if separator is not None else null_basis):
-            for basis_vector in null_basis:
                 pairing = sum(sp.Rational(target[j]) * basis_vector[j]
                               for j in range(len(target)))
                 if pairing != 0:
