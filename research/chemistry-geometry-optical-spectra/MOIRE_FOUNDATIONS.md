@@ -86,13 +86,13 @@ For a chosen pair of corresponding first-shell vectors, the beat wavelength is
 L_M=\frac{2\pi}{|\mathbf g_M|}.
 \]
 
-For a triangular/hexagonal lattice with nearest-neighbour lattice constant \(a\), this gives
+For a triangular/hexagonal lattice with nearest-neighbour lattice constant \(a\), the **direct-lattice moiré primitive period** is
 
 \[
 \boxed{L_M=\frac{a}{2\sin(|\theta|/2)}}.
 \]
 
-This formula assumes equal lattice constants, rigid layers and a pure relative rotation. It is not the general formula for lattice mismatch, strain, heterostructures or relaxed structures.
+Do not confuse this direct-lattice primitive length with the scalar fringe spacing \(2\pi/|\mathbf g_M|\) of one chosen Fourier harmonic: for a hexagonal reciprocal basis the two differ by a geometric factor. The formula above follows by constructing the reciprocal moiré basis from the difference vectors and taking its dual direct lattice. It assumes equal lattice constants, rigid layers and a pure relative rotation. It is not the general formula for lattice mismatch, strain, heterostructures or relaxed structures.
 
 For a small relative lattice mismatch \(\delta\) and small twist angle \(\theta\), a common leading-order estimate is
 
