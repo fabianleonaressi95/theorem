@@ -284,7 +284,7 @@ The existence of a relationship between crystal symmetry and optical tensor form
 4. S. J. Poon, “Electronic properties of quasicrystals: an experimental review”, *Advances in Physics* **41** (1992), 303–363. DOI: [10.1080/00018739200101513](https://doi.org/10.1080/00018739200101513).
 5. A. M. Glazer and K. G. Cox, “Classical linear crystal optics”, *International Tables for Crystallography*, Chapter 1.6. (Reference chapter on optical tensors, indicatrices, birefringence and optical activity.)
 6. R. L. Lee, “Mie theory, Airy theory, and the natural rainbow”, *Applied Optics* **37** (1998), 1506–1519. DOI: [10.1364/AO.37.001506](https://doi.org/10.1364/AO.37.001506).
-7. R. T. Wang and H. C. van de Hulst, “Rainbows: Mie computations and the Airy approximation”, *Applied Optics* **30** (1991), 106–117. DOI: [10.1364/AO.30.000106.
+7. R. T. Wang and H. C. van de Hulst, “Rainbows: Mie computations and the Airy approximation”, *Applied Optics* **30** (1991), 106–117. DOI: [10.1364/AO.30.000106](https://doi.org/10.1364/AO.30.000106).
 8. “The mathematical physics of rainbows and glories”, *Physics Reports* **356** (2002), 229–365. DOI: [10.1016/S0370-1573(01)00076-X](https://doi.org/10.1016/S0370-1573(01)00076-X).
 
 ## 11. Immediate execution plan
