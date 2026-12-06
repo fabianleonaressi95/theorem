@@ -547,6 +547,193 @@ Fino a quel momento la relazione va etichettata come
 einsteiniano.
 
 \section{Bibliografia essenziale}
+
+\section{Tensore anisotropo PSU e parametro $\xi$ di De Aquino}
+\label{sec:psu-stress-deaquino}
+
+\subsection{Tensore energia--impulso}
+Adottiamo coordinate $x^0=ct$ e la convenzione di segnatura
+$(-,+,+,+)$. Per un fluido statico, sfericamente simmetrico e
+anisotropo, nel suo riferimento comovente,
+\[
+ T^\mu{}_\nu=
+ \operatorname{diag}\bigl(-u(r),p_r(r),p_t(r),p_t(r)\bigr).
+\]
+Qui $u$ è densità di energia e $p_r,p_t$ sono pressioni
+(radiale e tangenziale), tutte con dimensione di energia per
+unità di volume. In uno spazio-tempo statico sferico
+\[
+ ds^2=-e^{2\Phi(r)}c^2dt^2+
+ \left(1-\frac{2Gm(r)}{c^2r}\right)^{-1}dr^2+r^2d\Omega^2,
+\]
+le equazioni di Einstein definiscono
+\[
+ m'(r)=\frac{4\pi r^2}{c^2}u(r)
+\]
+e la conservazione radiale $\nabla_\mu T^\mu{}_r=0$ dà
+\[
+ \boxed{\;
+ p_r'=-(u+p_r)\Phi'
+       +\frac{2}{r}(p_t-p_r).\;}
+\]
+La forma equivalente TOV anisotropa è
+\[
+ p_r'=
+ -\frac{G(u+p_r)\left[m+4\pi r^3p_r/c^2\right]}
+ {c^2r^2\left(1-2Gm/(c^2r)\right)}
+ +\frac{2(p_t-p_r)}r,
+\]
+dove $\Phi'$ è determinata dalla stessa equazione di Einstein.
+Questa è la condizione da imporre a un tensore PSU in una
+metrica dinamicamente coerente; la conservazione in spazio
+piatto da sola non sostituisce le equazioni di Einstein.
+
+\subsection{Chiusura di pressione nel limite piatto}
+Nel limite di riferimento $\Phi'=0$, la conservazione radiale
+si riduce a
+\[
+ p_t=p_r+\frac r2p_r'.
+\]
+Per $u(r)=A/r^2$ e una chiusura $p_r=w_ru$ con $w_r$ costante,
+\[
+ p_t=0,\qquad p_r=w_r\frac{A}{r^2}.
+\]
+Quindi l'anisotropia non è opzionale in questa chiusura piatta:
+la pressione radiale è bilanciata dalla geometria sferica
+senza pressione tangenziale. Il caso $w_r=0$ dà invece
+$p_r=p_t=0$ e non fornisce alcun supporto meccanico.
+
+Per il profilo regolarizzato
+\[
+ u_{\rm reg}(r)=\frac{A}{r^2+\ell^2},\qquad
+ p_r=w_ru_{\rm reg},
+\]
+la stessa conservazione piatta richiede
+\[
+ p_t(r)=w_r A\frac{\ell^2}{(r^2+\ell^2)^2}
+       =p_r(r)\frac{\ell^2}{r^2+\ell^2}.
+\]
+Il centro è così finito: $u_{\rm reg}(0)=A/\ell^2$ e
+$p_r(0)=p_t(0)=w_rA/\ell^2$. Questa chiusura è un benchmark
+di conservazione nel fondo piatto, non una soluzione
+autogravitante: quando si attiva la metrica, va ricalcolata
+$p_t$ con il termine $(u+p_r)\Phi'$.
+
+\subsection{Massa integrata e ostruzione di compattezza}
+Per $A=\sqrt2\,c^4/G$, il profilo non regolarizzato produce
+\[
+ m(r)=\frac{4\pi A}{c^2}r
+ =4\sqrt2\pi\frac{c^2}{G}r,\qquad
+ \frac{2Gm(r)}{c^2r}=8\sqrt2\pi>1.
+\]
+Pertanto la funzione $1-2Gm/(c^2r)$ è negativa in ogni
+regione in cui il profilo ideale è applicato. Non esiste lì
+una regione statica descritta dalla metrica in coordinate
+di Schwarzschild areali con $r$ spaziale. Non è lecito
+interpretare questo risultato come una normale stella statica
+di raggio $R$. Occorre cambiare interpretazione della scala,
+regolarizzare e risolvere nuovamente il problema di Einstein,
+oppure abbandonare l'ipotesi statica. La sola regolarizzazione
+del centro non risolve automaticamente l'ostruzione se la
+compattezza esterna resta maggiore di uno.
+
+Per il profilo regolarizzato $u_{\rm reg}=A/(r^2+\ell^2)$,
+l'integrazione esatta dà
+\[
+ m_{\rm reg}(R)=\frac{4\pi A}{c^2}
+ \left[R-\ell\arctan\left(\frac R\ell\right)\right].
+\]
+Per $R\gg\ell$ il termine dominante è lineare, ma la
+compattezza tende ancora a $8\sqrt2\pi$; il core finito
+non elimina quindi il problema globale.
+
+\subsection{Reintroduzione del parametro $\xi_{\rm DA}$}
+Nella relazione proposta da Fran De Aquino la variabile
+adimensionale è definita da
+\[
+ \xi_{\rm DA}=\frac{\Delta p}{m_{i0}c}
+ =\frac{n_rU}{m_{i0}c^2},
+\]
+e il rapporto tra massa gravitazionale e massa inerziale
+a riposo è postulato come
+\[
+ \chi_{\rm DA}:=\frac{m_g}{m_{i0}}
+ =3-2\sqrt{1+\xi_{\rm DA}^2}.
+\]
+Queste sono formule attribuite al modello di De Aquino,
+non leggi riconosciute della relatività generale. La soglia
+algebrica $\chi_{\rm DA}=0$ è
+\[
+ |\xi_{\rm DA}|=\frac{\sqrt5}{2};
+\]
+per valori maggiori il modello assegna $\chi_{\rm DA}<0$.
+La fonte primaria esplicita $\Delta p$ come variazione del
+momento cinetico e $U$ come energia elettromagnetica
+assorbita/emessa; il fattore $n_r$ è l'indice di rifrazione.
+
+È essenziale non identificare $\xi_{\rm DA}$ con la coordinata
+di integrazione $\xi\in[0,1]$ degli script numerici. In questa
+monografia la coordinata di cammino sarà indicata con $x$,
+mentre $\xi_{\rm DA}$ sarà riservata alla variabile di
+De Aquino.
+
+\subsection{Un possibile ponte dal tensore PSU a $\xi_{\rm DA}$}
+Il tensore $T^\mu{}_\nu$ non determina da solo una variazione
+di quantità di moto per particella: occorre specificare una
+superficie di interazione, una durata e il modo materiale
+che assorbe l'impulso. Un ponte dimensionale possibile,
+da testare e non da assumere come identità, è l'impulso
+radiale trasferito attraverso una sfera durante un intervallo
+proprio $\tau$:
+\[
+ \Delta p_{\rm shell}(r;\tau)
+ :=4\pi r^2p_r(r)\,\tau,\qquad
+ \xi_{\rm DA}^{\rm shell}(r)
+ :=\frac{n_r\Delta p_{\rm shell}(r;\tau)}
+ {m_{i0}c}.
+\]
+Per $p_r=w_rA/r^2$ si ottiene
+\[
+ \xi_{\rm DA}^{\rm shell}
+ =\frac{4\pi n_rw_rA\tau}{m_{i0}c},
+\]
+indipendente da $r$ nel regime di scala ideale. È un risultato
+interessante: il profilo $r^{-2}$ rende costante il flusso
+di impulso integrato sulla superficie sferica. Ma la scelta
+di $\tau$, di $m_{i0}$, di $n_r$ e dell'identificazione
+dell'impulso del guscio con quello della particella deve
+venire da un modello microscopico PSU. Senza tale modello
+non si può sostituire $\Delta p_{\rm shell}$ nella formula
+di De Aquino come se fosse già giustificato.
+
+La soglia di De Aquino imporrebbe, in questa parametrizzazione,
+\[
+ \left|\frac{4\pi n_rw_rA\tau}{m_{i0}c}\right|
+ =\frac{\sqrt5}{2}.
+\]
+Questa equazione può essere usata come condizione di soglia
+del modello accoppiato; non determina da sola $w_r$ o $\tau$.
+In particolare, se $w_r=0$, allora $\xi_{\rm DA}^{\rm shell}=0$
+e $\chi_{\rm DA}=1$: il profilo energetico da solo non attiva
+la correzione di De Aquino.
+
+\subsection{Stato epistemico e verifiche richieste}
+\textbf{STANDARD:} forma diagonale del tensore anisotropo,
+equazione di conservazione covariante e TOV anisotropa.
+\textbf{DERIVATO:} $p_t=0$ per $u\propto r^{-2}$ e
+$p_r=w_ru$ nel limite piatto; espressione di $p_t$ per il
+profilo regolarizzato; compattezza ideale $8\sqrt2\pi$.
+\textbf{MODELLO DI DE AQUINO:} relazione $\chi_{\rm DA}$
+e definizione di $\xi_{\rm DA}$, da trattare come ipotesi
+esterna e controversa, non come risultato standard.
+\textbf{CANDIDATO:} impulso integrato di guscio come ponte
+tra $T^\mu{}_\nu$ e $\Delta p$.
+\textbf{APERTO:} derivare $\tau$, $w_r$, $n_r$ e $m_{i0}$
+dalla dinamica PSU; risolvere Einstein con pressioni e
+condizioni al contorno; verificare regolarità, condizioni
+NEC/WEC/SEC/DEC e stabilità. La coordinata numerica di
+cammino va mantenuta distinta da $\xi_{\rm DA}$.
+
 \begin{thebibliography}{99}
 \bibitem{Minkowski1908} H. Minkowski, \textquotedblleft Raum und Zeit\textquotedblright,
 Jahresbericht der Deutschen Mathematiker-Vereinigung 18 (1909),
