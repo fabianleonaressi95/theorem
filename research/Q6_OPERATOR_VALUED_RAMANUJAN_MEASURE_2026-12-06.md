@@ -1,0 +1,193 @@
+# Operator-valued p-adic measure for the Q6 Liouvillian–Ramanujan deformation
+
+**Date:** 2026-12-06  
+**Status:** exact theorem under the stated finite-dimensional spectral hypotheses; application to the stored Q6 spectrum is conditional only on the stated self-adjoint nonnegative Hodge operator.
+
+## 1. Setup
+
+Let \(\mathcal H\) be a finite-dimensional real or complex Hilbert space and let
+\[
+\Delta=\sum_{\lambda\in\Lambda}\lambda P_\lambda,\qquad
+0=\lambda_0\leq\lambda\leq\lambda_{\max},
+\]
+be self-adjoint and nonnegative, with mutually orthogonal spectral projections \(P_\lambda\) summing to the identity.
+
+For \(\theta>0\), define
+\[
+H_d^{(\theta)}=d^{-\theta\Delta}
+=\sum_{\lambda\in\Lambda}d^{-\theta\lambda}P_\lambda
+\]
+and
+\[
+C_q^{(\theta)}(n;\Delta)
+=\sum_{d\mid(q,n)}\mu(q/d)\,dH_d^{(\theta)}.
+\]
+On the \(\lambda\)-eigenspace this is multiplication by
+\[
+c_q^{(\theta\lambda)}(n)
+=\sum_{d\mid(q,n)}\mu(q/d)d^{1-\theta\lambda}.
+\]
+
+The parameter \(\theta\) is a genuine rescaling of the original heat/dilation law. The original deformation is recovered at \(\theta=1\).
+
+## 2. Scalar local measure
+
+For \(0<\alpha\leq1\), let \(dx_p\) be normalized additive Haar measure on \(\mathbb Z_p\), and define
+\[
+d\nu_{p,\alpha}(x)
+=\frac{1-p^{-\alpha}}{1-p^{-1}}
+|x|_p^{\alpha-1}\,dx_p.
+\]
+At \(x=0\), the density may be assigned any value; the singleton has Haar measure zero. Decomposing \(\mathbb Z_p\setminus\{0\}\) into valuation shells gives
+\[
+\nu_{p,\alpha}(p^k\mathbb Z_p)=p^{-\alpha k},\qquad k\geq0,
+\]
+and \(\nu_{p,\alpha}(\mathbb Z_p)=1\). In particular \(\alpha=1\) gives ordinary Haar measure.
+
+Let
+\[
+\widehat{\mathbb Z}\simeq\prod_p\mathbb Z_p,\qquad
+\nu_\alpha=\bigotimes_p\nu_{p,\alpha}.
+\]
+For every positive integer \(d\), the cylinder set \(d\widehat{\mathbb Z}\) has measure
+\[
+\nu_\alpha(d\widehat{\mathbb Z})=d^{-\alpha}.
+\]
+
+For \(a\geq1\), put \(X_k(x)=\mathbf1_{p^k\mid x}\) and \(t=p^\alpha\). Then
+\[
+c_{p^a}^{(1-\alpha)}(x)
+=t^{a-1}(-X_{a-1}(x)+tX_a(x)).
+\]
+Since \(X_jX_k=X_{\max(j,k)}\) and
+\(\mathbb E_{\nu_{p,\alpha}}X_k=t^{-k}\), direct calculation gives
+\[
+\mathbb E_{\nu_{p,\alpha}}c_{p^a}^{(1-\alpha)}=0,
+\]
+\[
+\mathbb E_{\nu_{p,\alpha}}
+\left[c_{p^a}^{(1-\alpha)}c_{p^b}^{(1-\alpha)}\right]=0
+\quad(a\ne b),
+\]
+and
+\[
+\mathbb E_{\nu_{p,\alpha}}
+\left[\left(c_{p^a}^{(1-\alpha)}\right)^2\right]
+=t^{a-1}(t-1)
+=p^{\alpha(a-1)}(p^\alpha-1).
+\]
+The product measure and multiplicativity in the modulus therefore imply, for all positive integers \(r,s\),
+\[
+\int_{\widehat{\mathbb Z}}
+c_r^{(1-\alpha)}(x)c_s^{(1-\alpha)}(x)\,d\nu_\alpha(x)
+=\delta_{rs}\,\mathcal N_\alpha(r),
+\]
+where
+\[
+\mathcal N_\alpha(1)=1,\qquad
+\mathcal N_\alpha(q)=
+\prod_{p^a\parallel q}p^{\alpha(a-1)}(p^\alpha-1).
+\]
+For \(\alpha=1\), \(\mathcal N_1(q)=\varphi(q)\), recovering classical Ramanujan orthogonality.
+
+## 3. Operator-valued probability measure
+
+Assume
+\[
+0<\theta<\frac1{\lambda_{\max}}
+\]
+when \(\lambda_{\max}>0\). For each eigenvalue put
+\[
+\alpha_\lambda=1-\theta\lambda\in(0,1].
+\]
+Define, for Borel \(A\subseteq\widehat{\mathbb Z}\),
+\[
+\boxed{\quad
+\mathsf N_\theta(A)
+=\sum_{\lambda\in\Lambda}\nu_{\alpha_\lambda}(A)P_\lambda.
+\quad}
+\]
+This is a positive operator-valued probability measure:
+\[
+\mathsf N_\theta(A)\succeq0,\qquad
+\mathsf N_\theta(\widehat{\mathbb Z})=I.
+\]
+It is spectral-diagonal with respect to \(\Delta\). Define the corresponding operator-valued arithmetic Gram integral by
+\[
+\mathfrak G_{r,s}^{(\theta)}
+=\int_{\widehat{\mathbb Z}}
+C_r^{(\theta)}(x;\Delta)^*
+\,d\mathsf N_\theta(x)\,
+C_s^{(\theta)}(x;\Delta).
+\]
+All three factors are diagonal in the same spectral resolution, so the scalar local theorem applies on each eigenspace and yields
+\[
+\boxed{\quad
+\mathfrak G_{r,s}^{(\theta)}=0\quad(r\ne s),
+\quad}
+\]
+and
+\[
+\boxed{\quad
+\mathfrak G_{q,q}^{(\theta)}
+=\sum_{\lambda\in\Lambda}
+\mathcal N_{1-\theta\lambda}(q)P_\lambda.
+\quad}
+\]
+Thus the renormalized Q6 deformation has exact operator-valued Ramanujan orthogonality.
+
+## 4. Q6 parameter choice
+
+For the stored positive Q6 spectral values
+\[
+\lambda\in\{2,4,6,8,10,12\},
+\]
+with the zero eigenspace included separately, choose
+\[
+\theta=\frac1{13}.
+\]
+Then
+\[
+\alpha_\lambda=1-\frac{\lambda}{13}
+\in\left\{\frac{11}{13},\frac9{13},\frac7{13},
+\frac5{13},\frac3{13},\frac1{13}\right\},
+\]
+and \(\alpha_0=1\). All local measures are positive probability measures. The resulting \(\mathsf N_{1/13}\) is therefore well-defined and the operator-valued Gram identity above holds exactly.
+
+This statement concerns the spectral deformation \(H_d^{(1/13)}=d^{-\Delta/13}\), not the original unscaled \(H_d=d^{-\Delta}\).
+
+## 5. No-go theorem for the original scale
+
+For a scalar eigenvalue \(\lambda>1\), the original deformation has
+\[
+c_p^{(\lambda)}(x)=-1+p^{1-\lambda}\mathbf1_{p\mid x}.
+\]
+If a positive probability measure \(\nu\) made this function orthogonal to the constant, it would have to satisfy
+\[
+0=\int c_p^{(\lambda)}\,d\nu
+=-1+p^{1-\lambda}\nu(p\widehat{\mathbb Z}),
+\]
+hence
+\[
+\nu(p\widehat{\mathbb Z})=p^{\lambda-1}>1,
+\]
+a contradiction. Consequently no positive normalized scalar measure can provide even the constant-orthogonality condition for that eigencomponent. The same obstruction applies to any positive operator-valued probability measure that is spectral-diagonal with respect to \(\Delta\), by compression to the \(\lambda\)-eigenspace.
+
+For Q6 all listed positive eigenvalues exceed one. Hence the original \(\theta=1\) deformation cannot be repaired by a positive normalized spectral-diagonal measure. The rescaling \(\theta=1/13\) is not a proof to the contrary; it changes the scale generator.
+
+## 6. Epistemic status and limitations
+
+- **PROVED:** local \(p\)-adic cylinder probabilities and local prime-power orthogonality for \(0<\alpha\leq1\).
+- **PROVED:** global scalar Ramanujan orthogonality under the product measure.
+- **PROVED:** operator-valued orthogonality for a finite-dimensional nonnegative self-adjoint \(\Delta\), whenever \(\theta\lambda_{\max}<1\).
+- **PROVED:** positive-measure obstruction for the original scale on every eigenspace with \(\lambda>1\).
+- **APPLICATION:** for the stated Q6 positive spectrum, \(\theta=1/13\) is an admissible exact parameter.
+- **NOT CLAIMED:** orthogonality for the original unscaled Q6 deformation; a canonical physical interpretation of the operator-valued measure; or a derivation of the Möbius function from Q6.
+
+## 7. References for the measure-theoretic background
+
+The normalized Haar measure on \(\mathbb Z_p\), its cylinder masses, and the product/local-field framework are standard; see:
+- [Introductory notes on \(p\)-adic numbers and Haar measure](https://math.huji.ac.il/~parzan/padic2023.pdf), especially the normalized Haar measure and \(\mu_p(p\mathbb Z_p)=p^{-1}\).
+- [Haar measure on \(p\)-adic fields](https://www.math.uni-bonn.de/people/huybrech/Magni.pdf), Proposition 1.94.
+
+The weighted density above is derived here from the required cylinder law; the references are background for Haar measure, not sources for the orthogonality theorem proved in this note.
