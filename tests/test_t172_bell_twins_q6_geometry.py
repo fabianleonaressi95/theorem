@@ -6,7 +6,7 @@ from scripts.audit_t172_bell_twins_q6_geometry import (
     SIGNS, profiles, mixed_moments, twin_vertices, local_facet_values,
     stochastic_facet_values, q6_vertices, q6_edges, q6_squares,
     diagonal_profiles, paired_move_edges, antipodal_classes,
-    quotient_edge_pairs, gram_determinant, audit,
+    quotient_edge_pairs, quotient_triangle_holonomies, gram_determinant, audit,
 )
 
 
@@ -64,6 +64,15 @@ class TestT172BellTwinsQ6Geometry(unittest.TestCase):
         self.assertEqual(len(quotient), 6)
         self.assertEqual(set(quotient.values()), {2})
 
+    def test_descended_so3_connection_has_four_pi_triangle_holonomies(self):
+        rows = quotient_triangle_holonomies()
+        self.assertEqual(len(rows), 4)
+        for row in rows:
+            self.assertEqual(row["trace"], "-1")
+            self.assertEqual(row["determinant"], "1")
+            self.assertTrue(row["squared_is_identity"])
+            self.assertTrue(row["is_orthogonal"])
+
     def test_elliptope_and_strict_inclusions_witnesses(self):
         self.assertAlmostEqual(gram_determinant(-0.5, -0.5, -0.5), 0.0)
         self.assertLess(gram_determinant(1.0, 1.0, -1.0), 0.0)
@@ -75,6 +84,7 @@ class TestT172BellTwinsQ6Geometry(unittest.TestCase):
         self.assertEqual(result["q6"]["vertices"], 64)
         self.assertEqual(result["q6"]["edges"], 192)
         self.assertEqual(result["q6"]["square_2_faces"], 240)
+        self.assertTrue(result["quotient_connection"]["all_holonomies_exact_pi_rotations"])
         self.assertEqual(result["stochastic_locality"]["exact_rational_grid_points"], 125)
 
 
