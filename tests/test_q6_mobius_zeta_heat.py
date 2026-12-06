@@ -1,0 +1,33 @@
+from audits.q6_mobius_zeta_heat import (
+    EXPECTED,
+    audit_q6_mobius_zeta_heat,
+    mobius_sieve,
+    q6_laplacians,
+)
+
+
+def test_mobius_sieve_initial_values():
+    assert mobius_sieve(15).tolist() == [
+        0, 1, -1, -1, 0, -1, 1, -1, 0, 0, 1, -1, 0, -1, 1, 1
+    ]
+
+
+def test_q6_incidence_and_expected_two_skeleton_spectra():
+    q6, _, _, laplacians = q6_laplacians()
+    assert q6["D0"].shape == (192, 64)
+    assert q6["D1"].shape == (240, 192)
+    assert (q6["D1"].astype("int64") @ q6["D0"].astype("int64")).max() == 0
+    assert [sum(EXPECTED[k].values()) for k in range(3)] == [64, 192, 240]
+    assert [L.shape[0] for L in laplacians] == [64, 192, 240]
+
+
+def test_zeta_heat_chain_map_and_tail_certificate():
+    result = audit_q6_mobius_zeta_heat(cutoff=1000)
+    residuals = result["chain_map_operator_norm_residuals"]
+    assert residuals["D0_G0_minus_G1_D0"] < 1e-9
+    assert residuals["D1_G1_minus_G2_D1"] < 1e-9
+    assert result["d1_d0_max_abs_exact_integer"] == 0
+    assert result["harmonic_kernel_dimensions"] == [1, 0, 111]
+    heat = result["mobius_heat_series"]
+    assert heat["all_errors_below_bound_plus_1e-10"]
+    assert max(heat["max_abs_error_by_degree"]) < 1e-5
