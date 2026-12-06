@@ -305,3 +305,12 @@ The moiré programme is extended by a dedicated foundations note:
 - [`MOIRE_FOUNDATIONS.md`](./MOIRE_FOUNDATIONS.md) — reciprocal-lattice derivation of the moiré scale; twist/mismatch and commensurability; rigid versus relaxed structures; distinction between image/optical, atomic and electronic moiré; atomistic and continuum Hamiltonians; precise meanings of electronic wave, density, flat band, localization and electronic crystal; map from theoretical objects to measurements; terminology audit; elementary propositions and falsifiable research questions.
 
 The companion note explicitly separates geometry, Hamiltonian, quantum state, density and measurement. It does not claim that moiré lacks an existing formalism or that the present programme replaces established condensed-matter theory. Its contribution is a traceable interpretive framework and a set of testable questions about the transitions between modelling levels.
+
+
+## 13. Foundational companion note: rotations, quantum measurement and EPR–Bell
+
+The programme now has a second foundational companion:
+
+- [`ROTATIONS_TETRADS_EPR_BELL.md`](../quantum-foundations/ROTATIONS_TETRADS_EPR_BELL.md) — EPR's original completeness argument, Bohr's reply and complementarity, the Copenhagen family of interpretations, quaternionic rotations and spin representations, singlet correlations, Bell/CHSH constraints, four-vectors, tetrads/vierbeins, spin connections, the three-phase operator, Q6 discrete holonomies, spectral probabilities and the requirements for a genuine collapse dynamics.
+
+The note distinguishes established formalism from proposed couplings and open physical claims. In particular, it does not claim that quaternionic geometry, the three-phase \\sqrt{3} identity or Q6 already explains EPR correlations or quantum collapse. Any candidate model is required to reproduce the singlet Born probabilities, Bell/CHSH benchmarks and no-signalling before it can be considered a physical explanation.
