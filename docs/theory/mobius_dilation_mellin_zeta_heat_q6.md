@@ -219,3 +219,41 @@ The historical document discussed in the companion prime-counting audit is Srini
 **Numerically checked:** finite Q6 spectra, chain-map residuals, and truncated Möbius heat sums as recorded in the companion audit.
 
 **Open:** whether an independently motivated geometric or combinatorial construction can recover the integer-scale sampling and Möbius weights from additional Q6 structure, rather than importing them as arithmetic data. No prime-counting identity or physical law is claimed.
+
+
+## 11. Divisor-poset lift: an exact operator-valued Möbius inverse
+
+The open question in Section 10 can be split into two separate questions: (i) can the already-defined Q6 scale semigroup carry divisor-poset inversion exactly? (ii) can Q6 itself generate the integer divisibility poset and its Möbius function? The first has a positive theorem; the second remains open.
+
+Let
+\[
+(a*b)(n)=\sum_{d\mid n}a(d)b(n/d)
+\]
+be Dirichlet convolution, and set
+\[
+a(n)=n^{-1},\qquad b(n)=\mu(n)n^{-1}.
+\]
+The classical divisor identity gives
+\[
+(a*b)(n)=n^{-1}\sum_{q\mid n}\mu(q)=\delta_{n,1}.
+\]
+Now suppose \(H_n\) is the Q6 scale representation, so \(H_1=I\) and \(H_dH_e=H_{de}\). For the Hodge semigroup, \(H_n=n^{-\Delta}\). Define operator-valued coefficient kernels
+\[
+A_n=n^{-1}H_n,\qquad B_n=\mu(n)n^{-1}H_n.
+\]
+Then
+\[
+\begin{aligned}
+\sum_{d\mid n}A_dB_{n/d}
+&=n^{-1}\sum_{d\mid n}\mu(n/d)H_dH_{n/d}\\
+&=n^{-1}H_n\sum_{q\mid n}\mu(q)
+=\delta_{n,1}I.
+\end{aligned}
+\]
+The reverse convolution is the same. Therefore these kernels are exact two-sided inverses in the algebra of operator-valued arithmetic functions, whenever the scale operators form a multiplicative representation. This is an algebraic identity, not a numerical inference.
+
+**Interpretation:** Q6 supplies a canonical family \(H_n=n^{-\Delta}\) satisfying the required composition law. The divisor-poset incidence algebra supplies the zeta/Möbius inverse. This is a rigorous coupling of the geometric scale semigroup to arithmetic inversion.
+
+**Crucial limitation:** the integer labels, divisibility relation, and classical \(\mu(n)\) are still external arithmetic input. This result does **not** show that Q6 incidence, its automorphism group, or its refinement maps discover the primes or derive the Möbius function. That stronger intrinsic-generation problem remains open.
+
+The exact rational coefficient audit is implemented in `audits/q6_divisor_incidence.py`, with tests in `tests/test_q6_divisor_incidence.py` and a reproducibility note in `research/Q6_DIVISOR_INCIDENCE_MOBIUS_AUDIT_2026-12-06.md`.
