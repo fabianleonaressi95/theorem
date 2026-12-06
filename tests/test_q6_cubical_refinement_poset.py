@@ -25,6 +25,7 @@ def test_subdivision_composition():
     assert subdivision_composition_is_exact(2, 2, 3)
 
 def test_incidence_mobius_recovered_without_factorization():
+    # The inverse recurrence includes the diagonal interval endpoint n.
     table = incidence_mobius_table(32)
     assert table[(1, 1)] == 1
     assert table[(1, 2)] == -1
