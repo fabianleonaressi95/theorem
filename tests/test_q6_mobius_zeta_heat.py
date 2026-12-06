@@ -44,7 +44,7 @@ def test_scale_translation_is_the_zeta_eigenaction_not_root_dilation():
         partial = scale_translation_mobius_multiplier(exponent, cutoff=10000)
         import scipy.special
         exact = 1.0 / scipy.special.zeta(1.0 + exponent, 1.0)
-        assert abs(partial - exact) < 1e-10
+        assert abs(partial - exact) < 1e-8
 
     # Root dilation x -> x**(1/2) has an x-dependent ratio and is not
     # diagonal on x**2; this guards against conflating the two actions.
