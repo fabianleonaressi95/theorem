@@ -152,6 +152,15 @@ def test_skeleton_prolongation_kills_unweighted_defect(cases):
     assert ex.skeleton_probe(cases["2->4"])["H_w_zero"] is False
 
 
+def test_coexact_projection_solves_kernel_exception(cases):
+    # P1' = coexact projection of Whitney P1: delta_0f P1' = 0 exactly
+    # (algebra), hence H_w' = 0 for EVERY pair -- numerical certificate
+    for key, d in cases.items():
+        probe = ex.coexact_projection_probe(d)
+        assert probe["delta0f_P1p_norm"] < 1e-9, key
+        assert probe["H_w_prime_fro_norm"] < 1e-9, key
+
+
 def test_exact_witness_values(cases):
     # exact rational witnesses, not floating point
     assert ex.first_nonzero(cases["1->3"]["H_u"])["value"] == "1/9"
