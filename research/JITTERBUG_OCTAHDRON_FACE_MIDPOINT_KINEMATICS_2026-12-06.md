@@ -280,9 +280,13 @@ Campioni: 43 configurazioni di ramo + midpoint lineari in q
 **Risultato**: zero forature, distanza minima globale **21.13 mm**
 (in declino monotono da 21.32, coerente col proxy landmark);
 minimi per classe: seg-seg 21.13, seg-hex 21.13, hex-hex 21.31,
-pt-prim 28.87 (= lunghezza braccio VC). **Il meccanismo è libero da
-intersezioni sull'intero ramo certificato** nel modello a piastre
-zero-spessore. Limiti: campionamento denso (non aritmetica a
+pt-prim 28.87 (= lunghezza braccio VC). **Certificazione numerica
+campionata di non-intersezione delle primitive del modello** — non
+una prova continua tra campioni né una certificazione di tolleranze
+costruttive. Livelli distinti: (1) chiusura cinematica rank 293;
+(2) compatibilità geometrica sui campioni; (3) realizzabilità
+fisica solo per piastre ideali zero-spessore e DAP/VTX puntiformi.
+Limiti: campionamento denso (non aritmetica a
 intervalli), spessore dei corpi nullo, DAP/VTX puntiformi.
 
 Script `scripts/audit_jitterbug_branch_response_laws.py` applica il
