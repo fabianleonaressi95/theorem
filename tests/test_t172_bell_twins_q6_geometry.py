@@ -55,7 +55,9 @@ class TestT172BellTwinsQ6Geometry(unittest.TestCase):
         self.assertEqual(len(moves), 12)
         for (c, _), (d, _) in moves:
             self.assertEqual(sum(x != y for x, y in zip(c, d)), 1)
-            self.assertEqual(sum(x != y for x, y in zip(c, d)), 1)
+            q6_c = c + c
+            q6_d = d + d
+            self.assertEqual(sum(x != y for x, y in zip(q6_c, q6_d)), 2)
 
     def test_quotient_move_graph_is_k4_with_double_edge_cover(self):
         quotient = quotient_edge_pairs()
@@ -63,7 +65,7 @@ class TestT172BellTwinsQ6Geometry(unittest.TestCase):
         self.assertEqual(set(quotient.values()), {2})
 
     def test_elliptope_and_strict_inclusions_witnesses(self):
-        self.assertAlmostEqual(gram_determinant(0.0, 0.0, 1.0), 0.0)
+        self.assertAlmostEqual(gram_determinant(-0.5, -0.5, -0.5), 0.0)
         self.assertLess(gram_determinant(1.0, 1.0, -1.0), 0.0)
         for v in twin_vertices():
             self.assertGreaterEqual(gram_determinant(*v), -1e-12)
