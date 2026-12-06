@@ -13,6 +13,7 @@ import math
 
 import numpy as np
 from scipy.special import zeta as riemann_zeta
+from scipy.linalg import expm
 
 from src.rgs_q6_equivariant_cochains import build_q6_cochain_complex
 
@@ -62,6 +63,15 @@ def root_dilation_character_ratio(x: float, exponent: float, m: int = 2) -> floa
     if x <= 0 or exponent == 0 or m < 2:
         raise ValueError("x must be positive, exponent nonzero, and m >= 2")
     return float(x ** (exponent / m - exponent))
+
+
+
+
+def continuous_scale_heat_operator(laplacian: np.ndarray, scale: float) -> np.ndarray:
+    """Canonical R_+ scale representation H_r = exp(-(log r) Delta)."""
+    if scale <= 0:
+        raise ValueError("scale must be positive")
+    return expm(-math.log(scale) * laplacian)
 
 
 
@@ -159,6 +169,7 @@ def audit_q6_mobius_zeta_heat(cutoff: int = 1000) -> dict:
         "zeta_multipliers_1_over_zeta_1_plus_lambda": multiplier_table,
         "scale_translation_bridge": {
             "definition": "V_m f(x)=f(x/m); V_m x^lambda=m^(-lambda)x^lambda",
+            "continuous_scale_semigroup": "H_r=exp(-(log r) Delta), H_r H_s=H_(rs)",
             "mobius_multiplier_formula": "sum_{m>=1} mu(m)/m^(1+lambda)=1/zeta(1+lambda), lambda>0",
             "cutoff_10000_max_abs_error_on_q6_positive_spectrum": max(
                 abs(scale_translation_mobius_multiplier(float(lam), 10000)
