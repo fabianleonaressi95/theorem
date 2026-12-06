@@ -119,7 +119,7 @@ def audit_q6_mobius_zeta_heat(cutoff: int = 1000) -> dict:
         bounds = cutoff ** (-lam) / lam
         heat_errors.append(float(np.max(errors)) if errors.size else 0.0)
         tail_bounds.append(float(np.max(bounds)) if bounds.size else 0.0)
-        for value in sorted(set(lam.astype(int).tolist())):
+        for value in sorted(set(np.rint(lam).astype(int).tolist())):
             multiplier_table[str(value)] = float(
                 1.0 / riemann_zeta(1.0 + value, 1.0)
             )
