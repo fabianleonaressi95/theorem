@@ -314,7 +314,28 @@ def build_model():
                 for j in range(trigram_bases[s].shape[1])
             ])
 
+    # In the trivial character sector, put the normalized constant
+    # vector first and K'un second.  They are distinct states:
+    # <uniform|K'un> = 1/8, not 1.
+    B00 = source_bases[(0, 0)]
+    q_uniform = np.ones(64, dtype=complex) / 8
+    k_un = np.zeros(64, dtype=complex)
+    k_un[0] = 1
+    k_perp = k_un - np.vdot(q_uniform, k_un) * q_uniform
+    cols00 = [q_uniform, k_perp / np.linalg.norm(k_perp)]
+    for v in B00.T:
+        w = v.copy()
+        for u in cols00:
+            w -= u * np.vdot(u, w)
+        norm = np.linalg.norm(w)
+        if norm > TOL:
+            cols00.append(w / norm)
+    assert len(cols00) == B00.shape[1]
+    source_bases[(0, 0)] = np.column_stack(cols00)
+
     # Explicit isometric intertwiner J: C^64 -> C^60 tensor C^3.
+    # It sends the constant mode to the constant mode; K'un is kept as
+    # a distinct invariant reference state in the same (0,0) sector.
     J = np.zeros((180, 64), dtype=complex)
     col = 0
     sector_dims = {}
@@ -398,11 +419,16 @@ def run_audit():
     assert np.linalg.norm(S_sp @ J - J @ UL) < TOL
     assert np.linalg.norm(S_int @ J - J @ UU) < TOL
 
-    # The K'un basis vector maps to the uniform global Earth mode.
+    # The normalized constant vector maps to the normalized constant
+    # target vector.  K'un is a separate invariant state, not the
+    # graph-Laplacian zero mode.
+    q_uniform = np.ones(64, dtype=complex) / 8
     K = np.zeros(64, dtype=complex)
     K[0] = 1
     Omega = np.ones(180, dtype=complex) / np.sqrt(180)
-    assert np.linalg.norm(J @ K - Omega) < TOL
+    assert np.linalg.norm(J @ q_uniform - Omega) < TOL
+    assert abs(np.vdot(Omega, J @ K) - 1/8) < TOL
+    assert np.linalg.norm(J @ K - Omega) > 0.9
 
     # Do not claim Laplacian intertwining: only group representations
     # and the nine character sectors are identified by J.
@@ -428,8 +454,10 @@ def run_audit():
             float(np.linalg.norm(S_sp @ J - J @ UL)),
         "internal_intertwining_residual":
             float(np.linalg.norm(S_int @ J - J @ UU)),
-        "earth_reference_residual":
-            float(np.linalg.norm(J @ K - Omega)),
+        "constant_mode_intertwining_residual":
+            float(np.linalg.norm(J @ q_uniform - Omega)),
+        "kun_uniform_overlap": float(abs(np.vdot(Omega, J @ K))),
+        "kun_is_distinct_from_constant_mode": True,
         "laplacian_intertwining_claimed": False,
     }
 
