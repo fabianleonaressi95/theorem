@@ -221,3 +221,22 @@ This note must be read alongside:
 - the Q6 cubical Hodge and Maxwell records, which define the finite cochain complex but do not by themselves define a Lorentzian spacetime or a temporal-scattering update.
 
 The next implementation step is a small, convention-fixed continuum Maxwell temporal-quench reference solver, followed by a separately specified Q6 gauge-covariant analogue. Do not merge the two models until a commuting comparison diagram is proved or numerically tested.
+
+
+## 11. Implemented continuum reference solver (2026-12-06)
+
+The branch now contains `src/temporal_maxwell_interface.py`, with tests in `tests/test_temporal_maxwell_interface.py` and workflow `.github/workflows/temporal-maxwell-interface.yml`. The module implements the analytic single-mode temporal scattering map for a 1D polarization-reduced wave in a homogeneous isotropic medium with positive finite \(\epsilon_i,\mu_i\). It evaluates the two post-quench branches and reports residuals in the matched \(\mathbf D\) and \(\mathbf B\) fields.
+
+For incident electric amplitude \(E_0\) at the interface, the implementation uses
+\[
+A+B=\frac{\epsilon_1}{\epsilon_2}E_0,\qquad
+A-B=\sqrt{\frac{\epsilon_1\mu_1}{\epsilon_2\mu_2}}E_0,
+\]
+so
+\[
+A=\frac{E_0}{2}\left(\frac{\epsilon_1}{\epsilon_2}+\sqrt{\frac{\epsilon_1\mu_1}{\epsilon_2\mu_2}}\right),\quad
+B=\frac{E_0}{2}\left(\frac{\epsilon_1}{\epsilon_2}-\sqrt{\frac{\epsilon_1\mu_1}{\epsilon_2\mu_2}}\right).
+\]
+Here \(A\) and \(B\) are the positive- and negative-frequency temporal branches in the stated Fourier convention. The code is an analytic matching/reference solver, not a finite-difference time-domain integrator and not a model of the detailed femtosecond material response in the Technion experiment.
+
+The tests cover no-quench recovery, \(\mathbf D\)/\(\mathbf B\) continuity for permittivity and permeability quenches, interface reconstruction, propagation-direction sign, and invalid inputs. A GitHub Actions workflow was added. **Execution status:** workflow has been configured; passing CI is not claimed until GitHub reports a completed successful run.
