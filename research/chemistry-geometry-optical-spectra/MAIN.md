@@ -296,3 +296,12 @@ The existence of a relationship between crystal symmetry and optical tensor form
 5. Only after these baselines are reproducible, add the chemical-emission case study and radical reaction network.
 
 **Current status:** literature-grounded research design. No new experiment, dataset, microscopic derivation or predictive validation is claimed by this document.
+
+
+## 12. Foundational companion note: geometry and ontology of moiré
+
+The moiré programme is extended by a dedicated foundations note:
+
+- [`MOIRE_FOUNDATIONS.md`](./MOIRE_FOUNDATIONS.md) — reciprocal-lattice derivation of the moiré scale; twist/mismatch and commensurability; rigid versus relaxed structures; distinction between image/optical, atomic and electronic moiré; atomistic and continuum Hamiltonians; precise meanings of electronic wave, density, flat band, localization and electronic crystal; map from theoretical objects to measurements; terminology audit; elementary propositions and falsifiable research questions.
+
+The companion note explicitly separates geometry, Hamiltonian, quantum state, density and measurement. It does not claim that moiré lacks an existing formalism or that the present programme replaces established condensed-matter theory. Its contribution is a traceable interpretive framework and a set of testable questions about the transitions between modelling levels.
