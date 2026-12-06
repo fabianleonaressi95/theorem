@@ -118,47 +118,35 @@ def _resolve_token(
     ids: dict[str, list[str]],
     record_key_paths: dict[str, str] | list[str],
 ) -> dict[str, object]:
-    # Explicit letter suffixes in labels (e.g. T113-G) identify the
-    # corresponding record-key prefix (T113G-*), not the broad T113 family.
-    # Accept a path map in production and a key list in the focused unit tests.
-    if isinstance(record_key_paths, dict):
-        key_paths = record_key_paths
-        record_keys = list(record_key_paths)
-    else:
-        key_paths = {}
-        record_keys = list(record_key_paths)
+    """Resolve a declared dependency to an exact theorem path when possible.
 
-    suffix_match = re.fullmatch(r"(T\d{3})-([A-Z])", token)
+    A mapping supplies record-key -> path metadata. A list is retained as a
+    lightweight compatibility form for focused tests; in that case a matched
+    suffixed record key is returned as target_path because no path map exists.
+    """
+    key_paths = record_key_paths if isinstance(record_key_paths, dict) else {}
+    record_keys = list(record_key_paths)
+
+    suffix_match = re.fullmatch(r"(T\\d{3})-([A-Z])", token)
+    compact_match = re.fullmatch(r"T\\d{3}[A-Z]", token)
     if suffix_match:
         prefix = suffix_match.group(1) + suffix_match.group(2)
         candidates = sorted(k for k in record_keys if k.startswith(prefix + "-"))
-    elif re.fullmatch(r"T\d{3}[A-Z]", token):
+    elif compact_match:
         candidates = sorted(k for k in record_keys if k.startswith(token + "-"))
-    record_key_paths: dict[str, str],
-) -> dict[str, object]:
-    suffix = re.fullmatch(r"(T\d{3})-([A-Z])", token)
-    compact_suffix = re.fullmatch(r"T\d{3}[A-Z]", token)
-    if suffix:
-        prefix = suffix.group(1) + suffix.group(2)
-        candidates = sorted(path for key, path in record_key_paths.items()
-                            if key.startswith(prefix + "-"))
-    elif compact_suffix:
-        candidates = sorted(path for key, path in record_key_paths.items()
-                            if key.startswith(token + "-"))
     else:
         candidates = sorted(set(ids.get(token, [])))
 
     if len(candidates) == 1:
         target = candidates[0]
-        if target.startswith("theorems/"):
-            return {"token": token, "status": "resolved", "target_path": target}
-        result: dict[str, object] = {
-            "token": token, "status": "resolved", "target_record_key": target,
-        }
         if target in key_paths:
-            result["target_path"] = key_paths[target]
-        return result
-        return {"token": token, "status": "resolved", "target_path": candidates[0]}
+            return {
+                "token": token,
+                "status": "resolved",
+                "target_record_key": target,
+                "target_path": key_paths[target],
+            }
+        return {"token": token, "status": "resolved", "target_path": target}
     if len(candidates) > 1:
         return {"token": token, "status": "ambiguous", "candidate_paths": candidates}
     return {"token": token, "status": "unresolved", "candidate_paths": []}
