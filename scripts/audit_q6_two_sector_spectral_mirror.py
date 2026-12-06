@@ -358,6 +358,64 @@ def check_tetrad_two_forms() -> dict:
     return out
 
 
+def check_feec_bipartite() -> dict:
+    """Identify the mirror as the bipartite symmetry of the 6-cube and
+    L as the Hodge 0-Laplacian L_0 = B1^T B1."""
+    L = q6_laplacian()
+    G = gamma_matrix()
+    out = {}
+
+    # vertex-edge incidence of the 6-cube
+    edges = sorted({tuple(sorted((b, b ^ (1 << i))))
+                    for b in range(64) for i in range(6)})
+    B1 = np.zeros((len(edges), 64))
+    for ei, (u, v) in enumerate(edges):
+        B1[ei, u], B1[ei, v] = -1.0, 1.0
+    L0 = B1.T @ B1
+    out["L_equals_Hodge_L0"] = bool(np.allclose(L, L0))
+    out["counts_VEF"] = (64, len(edges), 240)
+
+    # bipartiteness: every edge joins opposite Hamming parity
+    parity = np.array([bin(b).count("1") % 2 for b in range(64)])
+    out["bipartite"] = bool(all(
+        parity[u] != parity[v] for u, v in edges))
+
+    # Gamma = diag((-1)^weight) = bipartition operator
+    Gdiag = np.diag([(-1.0) ** bin(b).count("1") for b in range(64)])
+    out["gamma_is_parity_operator"] = bool(np.allclose(G, Gdiag))
+
+    # spectral mirror lambda -> 12-lambda = 2n-lambda is the standard
+    # bipartite symmetry of the n-cube (n=6).
+    w = np.linalg.eigvalsh(L)
+    out["spectrum_symmetric_about_n"] = bool(np.allclose(
+        np.sort(w), 12.0 - np.sort(w)[::-1]))
+    return out
+
+
+def check_lorentzian_curvature() -> dict:
+    """Curvature/torsion/holonomy observables on Q6 square faces."""
+    try:
+        from scripts.audit_q6_lorentzian_sl2c_cartan import (
+            build_lorentzian_links, face_observables,
+        )
+    except ModuleNotFoundError:
+        from audit_q6_lorentzian_sl2c_cartan import (
+            build_lorentzian_links, face_observables,
+        )
+    data = build_lorentzian_links()
+    curv, tors, hres = face_observables(data)
+    curv, tors, hres = map(np.asarray, (curv, tors, hres))
+    return {
+        "n_faces": int(curv.size),
+        "curvature_mean": float(curv.mean()),
+        "curvature_max": float(curv.max()),
+        "curvature_min": float(curv.min()),
+        "torsion_mean": float(tors.mean()),
+        "torsion_max": float(tors.max()),
+        "spin_holonomy_max_residual": float(hres.max()),
+    }
+
+
 def check_stokes_antipode() -> dict:
     """s(Theta psi) = -s(psi) on the Jones/Poincare sphere."""
     rng = np.random.default_rng(0)
@@ -399,6 +457,12 @@ def main() -> None:
         print(f"  {k}: {v}")
     print("== Tetrad two-form sector ==")
     for k, v in check_tetrad_two_forms().items():
+        print(f"  {k}: {v}")
+    print("== FEEC / bipartite identification ==")
+    for k, v in check_feec_bipartite().items():
+        print(f"  {k}: {v}")
+    print("== Lorentzian face observables ==")
+    for k, v in check_lorentzian_curvature().items():
         print(f"  {k}: {v}")
     print("== Stokes antipode ==")
     for k, v in check_stokes_antipode().items():

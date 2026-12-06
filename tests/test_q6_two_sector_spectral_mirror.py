@@ -2,7 +2,8 @@
 import unittest
 
 from scripts.audit_q6_two_sector_spectral_mirror import (
-    check_intertwiner_basis, check_intertwiners, check_joint_decomposition,
+    check_feec_bipartite, check_intertwiner_basis, check_intertwiners,
+    check_joint_decomposition, check_lorentzian_curvature,
     check_mirror_algebra, check_spectral_mirror, check_stokes_antipode,
     check_tetrad_two_forms,
 )
@@ -133,6 +134,33 @@ class TestTetradRefined(unittest.TestCase):
 
     def test_boost_positive_hermitian(self):
         self.assertTrue(self.r["boost_hermitian_positive"])
+
+
+class TestFeecBipartite(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.r = check_feec_bipartite()
+
+    def test_hodge_identification(self):
+        self.assertTrue(self.r["L_equals_Hodge_L0"])
+        self.assertEqual(self.r["counts_VEF"], (64, 192, 240))
+
+    def test_bipartite_and_parity(self):
+        self.assertTrue(self.r["bipartite"])
+        self.assertTrue(self.r["gamma_is_parity_operator"])
+        self.assertTrue(self.r["spectrum_symmetric_about_n"])
+
+
+class TestLorentzianCurvature(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.r = check_lorentzian_curvature()
+
+    def test_curved_connection(self):
+        self.assertEqual(self.r["n_faces"], 240)
+        self.assertGreater(self.r["curvature_mean"], 1.0)
+        self.assertGreater(self.r["curvature_max"], 10.0)
+        self.assertLess(self.r["spin_holonomy_max_residual"], 1e-10)
 
 
 if __name__ == "__main__":

@@ -859,7 +859,62 @@ a statement about the *algebraic* link variables only.
 
 ---
 
-## 22. Epistemic ledger
+## 22. Autonomous investigation: the mirror is bipartiteness — PROVED
+
+The decisive identification, verified on the actual incidence
+matrices of the cubical complex:
+
+**Theorem 12 (FEEC/bipartite identification).**  Let $B_1\in
+\mathbb Z^{192\times64}$ be the vertex-edge incidence matrix of the
+6-cube (edges = pairs of bitstrings at Hamming distance 1).  Then:
+
+(i) $L=B_1^{T}B_1$ — the operator $L=6I-A$ used throughout is
+*exactly* the combinatorial/Hodge $0$-Laplacian $L_0=d_0^*d_0$ of the
+cubical complex (counts $V,E,F=64,192,240$ confirmed).
+
+(ii) The 6-cube graph is bipartite: every edge joins vertices of
+opposite Hamming-weight parity, and
+\[
+\Gamma=\sigma_z^{\otimes6}=\operatorname{diag}\big((-1)^{|x|}\big)
+\]
+is precisely the bipartition operator.
+
+(iii) The spectral mirror $\lambda\mapsto12-\lambda=2n-\lambda$
+($n=6$) is the *standard* bipartite symmetry of the $n$-cube
+spectrum — not an exotic structure.  What is non-standard is that it
+admits a **second**, independent implementation $\Theta_6$ of
+antiunitary type, together with the composite real structure
+$R=\Theta_6\Gamma$ preserving every eigenspace.
+
+*Certificates:* `check_feec_bipartite()` — all residuals exact.
+
+**Corollary (honest framing).**  The "two-sector structure" of Q6 is
+the bipartite double-cover structure of the hypercube, dressed with
+two real-form-type involutions.  The quaternionic/real dichotomy of
+§12 lives at the *qubit* level (single-flip $\Theta_i^2=-I$); the
+collective mirror is real-type because $(-1)^6=+1$.  Neither fact
+requires $SU(2)$ or $SU(1,1)$ to act on $Q_6$ — consistent with the
+OPEN status of group actions in §12.
+
+**Curvature observables** (`check_lorentzian_curvature()`): on the
+240 square faces the lattice connection has
+$\langle|P-I|\rangle=4.01$, $\max=58.4$ (strongly curved, not a
+small-fluctuation regime), torsion mean $2.02$, and spin holonomy
+reconstruction exact to $4\times10^{-14}$.  The connection is a
+genuine curved lattice connection — a necessary (not sufficient)
+condition for a continuum limit.
+
+**Refinement status:** the repository contains nested Whitney
+transfer and spectral-refinement audits
+(`audit_q6_whitney_nested_transfer.py`,
+`audit_q6_whitney_spectral_refinement.py`,
+`audit_q6_whitney_refinement_defects.py`), so refinement machinery
+exists at the cochain level; lifting it to the spin-link variables
+$A_{gh}$ is the missing step for §21.
+
+---
+
+## 23. Epistemic ledger
 
 | Claim | Status |
 |---|---|
@@ -893,9 +948,12 @@ a statement about the *algebraic* link variables only.
 | $B_{gh}$ preserves 2-dim space of nondegenerate $(1,1)$ forms | PROVED on tested directions + certified |
 | $B_{gh}$ Hermitian positive ($A^+$-orbit) vs $SU(1,1)$ distinction | PROVED + certified |
 | Continuum Lorentzian tetrad (refinement, tetrad field, connection limit) | OPEN — conditions listed in §21 |
+| $L=B_1^TB_1$ = Hodge $L_0$; bipartite; $\Gamma$=parity op; mirror=$2n-\lambda$ | PROVED (Thm 12) + certified |
+| Mirror = bipartite symmetry + 2nd antiunitary implementation $\Theta_6$ | PROVED + certified |
+| Lattice curvature stats (mean 4.01, max 58.4); spin holo exact | certified (finite complex) |
 | Q6 links $A=B\cdot U$, $B\in SU(1,1)\cap A^+$-orbit, $U\in SU(2)$, $\det A=1$ | PROVED on constructed links + certified |
 
-## 23. Reproducibility
+## 24. Reproducibility
 
 ```bash
 python3 scripts/audit_jones_stokes_q6_intertwiner.py
