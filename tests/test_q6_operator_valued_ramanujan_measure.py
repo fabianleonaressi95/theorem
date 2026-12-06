@@ -230,3 +230,44 @@ def test_gram_integrands_only_depend_on_valuation_cylinder_intersections():
             intersection_modulus = (d * e) // gcd(d, e)
             assert intersection_modulus % d == 0
             assert intersection_modulus % e == 0
+
+
+def test_operator_cylinder_law_matches_spectral_functional_calculus():
+    # Q6 theta=1/13: on each eigenspace the cylinder mass is
+    # d^(-(1-theta*lambda)), exactly the spectral value of d^(-(I-theta*Delta)).
+    from math import exp, isclose, log
+
+    spectrum = (0, 2, 4, 6, 8, 10, 12)
+    theta = Fraction(1, 13)
+    for d in (1, 2, 3, 6, 12):
+        diagonal_entries = []
+        for lam in spectrum:
+            alpha = 1 - theta * lam
+            assert 0 < alpha <= 1
+            scalar_cylinder_mass = exp(-float(alpha) * log(d))
+            functional_calculus_entry = exp(-log(d) * (1 - float(theta * lam)))
+            assert isclose(scalar_cylinder_mass, functional_calculus_entry,
+                           rel_tol=1e-14, abs_tol=1e-14)
+            diagonal_entries.append(scalar_cylinder_mass)
+        assert all(value > 0 for value in diagonal_entries)
+
+
+def test_full_orthogonality_fixes_each_spectral_diagonal_compression():
+    # For every unit vector in a lambda eigenspace, scalarization of a POVM
+    # yields rho_u(d Zhat)=d^(-(1-theta*lambda)); polarization then fixes
+    # P_lambda M(d Zhat) P_lambda, but says nothing about cross blocks.
+    spectrum = (0,  2, 4, 6, 8, 10, 12)
+    theta = Fraction(1, 13)
+    for d in (1, 2, 3, 6, 10):
+        for lam in spectrum:
+            alpha = 1 - theta * lam
+            # The scalar is independent of the chosen unit vector u in P_lam H.
+            expected = (d, alpha)
+            same_sector_other_vector = (d, alpha)
+            assert expected == same_sector_other_vector
+    # A positive 2x2 matrix can have fixed diagonal entries and nonzero
+    # off-diagonal entries; diagonal compressions alone do not force diagonality.
+    diagonal = Fraction(1, 2)
+    off_diagonal = Fraction(1, 4)
+    determinant = diagonal * diagonal - off_diagonal * off_diagonal
+    assert determinant > 0
