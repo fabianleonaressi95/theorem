@@ -17,6 +17,13 @@ assert SPEC is not None and SPEC.loader is not None
 SPEC.loader.exec_module(MODULE)
 
 
+def test_dodecahedron_dual_and_c3_character_multiplicities():
+    result = MODULE.run_audit()
+    assert result["dodeca_vertices"] == 20
+    assert result["dodeca_edges"] == 30
+    assert result["dodeca_C3_sector_dimensions"] == [8, 6, 6]
+
+
 def test_truncated_icosahedron_and_c3_action():
     result = MODULE.run_audit()
     assert result["soccer_vertices"] == 60
