@@ -254,3 +254,54 @@ Thus \(\mathsf N_\theta\) is unique **within this explicitly specified class** o
 The characterization also makes the no-go result in Section 5 structurally transparent: for \(\theta=1\) and any eigenvalue \(\lambda>1\), the required local mass would be \(p^{\lambda-1}>1\), so no probability measure in this class (indeed, no positive probability measure at all) can satisfy even the first centering condition.
 
 **Epistemic status:** the local cylinder-mass recurrence and the stated conditional uniqueness theorem are exact proofs. Unit invariance and independence are explicit characterization axioms, not consequences silently inferred from orthogonality alone.
+
+
+## 9. What full Ramanujan orthogonality itself forces
+
+The independence hypothesis in Section 8 can be weakened substantially if the **full** family is required to be orthogonal, rather than only the prime-power subfamilies. More precisely, fix \(0<\alpha\leq1\) and let \(\rho\) be any Borel probability measure on \(\widehat{\mathbb Z}\). Write
+\[
+M(d)=\rho(d\widehat{\mathbb Z}),\qquad F(d)=d^\alpha M(d).
+\]
+For every positive integer \(q\), the deformed coefficient is
+\[
+c_q^{(1-\alpha)}(x)=\sum_{d\mid q}\mu(q/d)d^\alpha\mathbf1_{d\widehat{\mathbb Z}}(x),
+\]
+so its mean is
+\[
+\int c_q^{(1-\alpha)}\,d\rho
+=\sum_{d\mid q}\mu(q/d)F(d)=(\mu*F)(q).
+\]
+If the complete orthogonality relation holds, taking one index equal to 1 gives \(\int c_q\,d\rho=0\) for every \(q>1\), while \(F(1)=M(1)=1\). Thus \(\mu*F=\varepsilon\), and Möbius inversion forces \(F=\mathbf1\). Consequently
+\[
+\boxed{\rho(d\widehat{\mathbb Z})=d^{-\alpha}\quad\text{for every }d\geq1.}
+\]
+This is stronger than merely knowing the one-prime cylinder masses. For pairwise coprime prime powers \(p_i^{k_i}\),
+\[
+\rho\!\left(\bigcap_i p_i^{k_i}\widehat{\mathbb Z}\right)
+=\prod_i p_i^{-\alpha k_i}.
+\]
+The random valuation coordinates \(v_p(x_p)\) are therefore mutually independent, each with tail law \(\Pr[v_p\geq k]=p^{-\alpha k}\) and shell law \((1-p^{-\alpha})p^{-\alpha k}\). The divisibility cylinders generate the sigma-algebra of the valuation map, so this is independence of the **valuation coordinates**, not merely pairwise independence.
+
+Conversely, the cylinder law \(M(d)=d^{-\alpha}\) gives the complete Gram identity: since
+\[
+\mathbf1_{d\widehat{\mathbb Z}}\mathbf1_{e\widehat{\mathbb Z}}
+=\mathbf1_{\operatorname{lcm}(d,e)\widehat{\mathbb Z}},
+\]
+all entries of the Gram matrix are fixed by these cylinder masses, and the same finite divisor calculation as in Section 2 yields \(\delta_{rs}\mathcal N_\alpha(r)\). Therefore, for arbitrary Borel probability measures, complete Ramanujan orthogonality is equivalent to the divisibility-cylinder law above.
+
+### Exact boundary of uniqueness
+
+The functions \(c_q\) are measurable with respect to the valuation sigma-algebra and are blind to the unit parts of the p-adic coordinates. Hence the complete Gram identities determine the pushforward of \(\rho\) under
+\[
+\widehat{\mathbb Z}\longrightarrow\prod_p\mathbb N_0,\qquad
+x\longmapsto(v_p(x_p))_p,
+\]
+but do **not** determine the full Borel measure on \(\widehat{\mathbb Z}\). Correlations or alternative conditional laws of the unit parts that preserve the valuation pushforward are invisible to every \(c_q\). The product density in Section 2 is a canonical unit-invariant product lift, not the uniquely forced full measure.
+
+Thus the sharper conclusion is:
+
+- **DERIVED from full orthogonality:** all divisibility-cylinder masses and mutual independence of the valuation coordinates.
+- **NOT DERIVED:** unit invariance, independence of the complete p-adic coordinates, or a unique full Borel lift.
+- **SUFFICIENT but not necessary for the Gram identity:** choosing the canonical product of unit-invariant local densities.
+
+The operator-valued statement applies eigenvalue by eigenvalue. For each spectral component \(\lambda\), full operator-valued orthogonality forces the scalar measure's divisibility-cylinder masses to be \(d^{-(1-\theta\lambda)}\), and hence forces the independent valuation law. It does not fix a unique POVM on the full profinite Borel space unless additional conditions on unit parts are imposed. This is a characterization of the observable arithmetic content, not an unrestricted uniqueness theorem for POVMs.
