@@ -191,19 +191,25 @@ def test_centering_alone_only_fixes_shell_masses_not_within_shell_distribution()
 
 
 def test_full_centering_mobius_inverts_to_all_divisibility_cylinder_masses():
-    # Let g(q)=E[c_q]. Complete orthogonality with c_1=1 says
-    # g(1)=1 and g(q)=0 for q>1. Since g=mu*F, F=1*g=1.
+    # Full orthogonality with c_1=1 gives g(q)=E[c_q]=delta_(q,1).
+    # Since g=mu*F, Dirichlet inversion gives F=1*g=1, F(q)=q*M(q)
+    # in the Haar case alpha=1. Verify both convolution directions exactly.
     for q in range(1, 41):
-        g = Fraction(1) if q == 1 else Fraction(0)
+        g_q = Fraction(1) if q == 1 else Fraction(0)
         recovered_F = sum(
             (Fraction(1) if d == 1 else Fraction(0)
              for d in divisors(q)),
             Fraction(0),
         )
         assert recovered_F == 1
-        # Therefore M(q)=q^-alpha; the alpha-weighted cylinder mass is 1.
-        assert q ** 1 * Fraction(1, q) == 1
-
+        M_q = Fraction(1, q)
+        recomputed_g = sum(
+            (Fraction(mobius(q // d)) * d * Fraction(1, d)
+             for d in divisors(q)),
+            Fraction(0),
+        )
+        assert recomputed_g == g_q
+        assert q * M_q == recovered_F
 
 def test_divisibility_cylinder_law_factors_joint_valuation_tails():
     # Exact finite-dimensional check of mutual independence of valuation tails:
