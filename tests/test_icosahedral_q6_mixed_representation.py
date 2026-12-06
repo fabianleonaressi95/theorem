@@ -41,10 +41,24 @@ def test_nine_mixed_sectors_and_q6_sector_dimensions():
     )
 
 
-def test_q6_embeds_equivariantly_and_maps_kun_to_global_reference():
+def test_q6_embeds_equivariantly_and_distinguishes_kun_from_constant():
     result = MODULE.run_audit()
     assert result["embedding_isometry_residual"] < 1e-10
     assert result["spatial_intertwining_residual"] < 1e-10
     assert result["internal_intertwining_residual"] < 1e-10
-    assert result["earth_reference_residual"] < 1e-10
+    assert result["constant_mode_intertwining_residual"] < 1e-10
+    assert abs(result["kun_uniform_overlap"] - 1/8) < 1e-10
+    assert result["kun_is_distinct_from_constant_mode"] is True
     assert result["laplacian_intertwining_claimed"] is False
+
+
+def test_equivariant_chain_map_on_vertices_and_edges():
+    result = MODULE.audit_equivariant_chain_map()
+    assert result["source_chain_dimensions"] == [64, 192, 240]
+    assert result["target_product_chain_dimensions"] == [180, 450, 366]
+    assert result["source_boundary_squared_residual"] < 1e-10
+    assert result["degree_1_chain_map_residual"] < 1e-8
+    assert result["face_boundary_annihilation_residual"] < 1e-8
+    assert result["spatial_equivariance_residual"] < 1e-8
+    assert result["internal_equivariance_residual"] < 1e-8
+    assert result["transferred_source_cycle_rank"] == 0
