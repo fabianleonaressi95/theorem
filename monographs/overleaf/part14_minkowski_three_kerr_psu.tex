@@ -18,3 +18,70 @@ M=\sqrt2R(\pi/4)=\begin{pmatrix}1&-1\\1&1\end{pmatrix},
 \quad M^TM=2I.
 \]
 $M$ è una similitudine euclidea, non una trasformazione di Lorentz.
+
+L'estensione $D=\operatorname{diag}(1,\sqrt2,\sqrt2,1)$ non
+preserva $\eta$: $D^T\eta D=\operatorname{diag}(-1,2,2,1)$.
+Il generatore
+\[
+A_K=\frac{\ln2}{2}I+\frac{\pi}{4}J,\quad
+J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\quad e^{A_K}=M
+\]
+separa dilatazione e rotazione. La dilatazione non è una simmetria
+di Lorentz; $\sqrt2$ non è un fattore Lorentziano.
+
+\section{Maxwell e polarizzazione in Minkowski}
+\[
+\partial_\mu F^{\mu\nu}=\mu_0J^\nu,\qquad
+\partial_\mu{}^\star F^{\mu\nu}=0.
+\]
+Con la convenzione di duale adottata:
+\[
+F_{\mu\nu}F^{\mu\nu}=2(B^2-E^2/c^2),\quad
+F_{\mu\nu}{}^\star F^{\mu\nu}=-4\mathbf E\cdot\mathbf B/c.
+\]
+Nel vuoto piatto senza campi esterni il fotone segue una geodetica
+nulla rettilinea e la polarizzazione è costante in coordinate
+inerziali. Non c'è frame-dragging. Kerr ottico e MOKE possono
+esistere su sfondo Minkowski perché dipendono dal mezzo, non
+dalla curvatura.
+
+\section{Effetto Kerr ottico}
+\[
+P_i=\varepsilon_0[\chi^{(1)}_{ij}E_j+
+\chi^{(2)}_{ijk}E_jE_k+\chi^{(3)}_{ijkl}E_jE_kE_l+\cdots].
+\]
+Nel regime isotropo perturbativo AC:
+\[
+n(I)=n_0+n_2I,\qquad \Delta\phi=k_0Ln_2I,\quad k_0=2\pi/\lambda_0.
+\]
+$n_2$ dipende da materiale, frequenza e regime; $\chi^{(3)}$
+è la suscettibilità di terzo ordine. Nella variante elettro-ottica
+DC una convenzione comune è
+\[
+\Delta n=\lambda K E^2,
+\]
+con definizione e unità di $K$ dipendenti dalla convenzione.
+AC e DC non vanno confusi. L'anisotropia induce uno sfasamento
+fra componenti e può convertire polarizzazione lineare in ellittica.
+Z-scan, interferometria, ellissometria e optical Kerr gate sono
+tecniche sperimentali consolidate.
+
+\section{MOKE}
+Al primo ordine nella magnetizzazione:
+\[
+\varepsilon_{ij}=\varepsilon_d\delta_{ij}+iQ\epsilon_{ijk}M_k+\cdots.
+\]
+In base $p/s$:
+\[
+\binom{E_p^{(r)}}{E_s^{(r)}}=
+\begin{pmatrix}r_{pp}&r_{ps}\\r_{sp}&r_{ss}\end{pmatrix}
+\binom{E_p^{(i)}}{E_s^{(i)}}.
+\]
+L'angolo complesso $\Phi_K=\theta_K+i\epsilon_K$ descrive
+rotazione ed ellitticità. Le geometrie sono polare, longitudinale
+e trasversale. Sotto cambio ortogonale di base:
+\[
+J'_{\rm refl}=R(-\alpha)J_{\rm refl}R(\alpha).
+\]
+Per $\alpha=\pi/4$ il confronto usa $R(\pi/4)$, non
+$M=\sqrt2R(\pi/4)$: una base ortonormale non si dilata.
