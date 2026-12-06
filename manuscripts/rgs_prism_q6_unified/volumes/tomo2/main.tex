@@ -1,0 +1,173 @@
+%=====================================================================
+%  VOLUME II --- COMBINATORICS AND SPECTRA
+%  The RGS--PSU--PRISM--Q6--QLG Programme
+%=====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{hyperref}
+\providecommand{\texorpdfstring}[2]{#1}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{url}
+\def\UrlBreaks{\do\-\do\/\do\_\do\.}
+\usepackage{xcolor}
+
+\geometry{margin=2.4cm}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,
+  citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\leftmark}
+\fancyhead[RO]{\rightmark}
+\fancyhead[LO]{\rightmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Qn}{Q_n}
+\newcommand{\Qd}{Q_d}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\EXACT}{\textsc{exact}}
+\newcommand{\NUM}{\textsc{numerical}}
+\newcommand{\COND}{\textsc{conditional}}
+\newcommand{\OPEN}{\textsc{open}}
+\newcommand{\MOD}{\textsc{model}}
+\newcommand{\STATUS}[1]{\textsc{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+
+\title{\textbf{The RGS--PSU--PRISM--Q6--QLG Programme}\\[4pt]
+\Large \textit{Volume II --- Combinatorics and Spectra}}
+\author{Fabian Leo Naressi\\
+\small Physicist researcher, founding member, Department of Physics,\\
+\small Resonance Institute for Open Research\\
+\small \texttt{fabianleoatlas@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+\frontmatter
+
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries The RGS--PSU--PRISM--Q6--QLG Programme}\\[8pt]
+{\LARGE\itshape Volume II --- Combinatorics and Spectra}\\[30pt]
+{\large A monograph in five volumes}\\[20pt]
+{\large Fabian Leo Naressi}\\[6pt]
+{\normalsize Physicist researcher, founding member, Department of
+Physics,\\ Resonance Institute for Open Research}\\[6pt]
+{\normalsize \texttt{fabianleoatlas@gmail.com}}\\[40pt]
+{\normalsize December 2026}
+\end{titlepage}
+
+\chapter*{Preface to Volume II}
+\addcontentsline{toc}{chapter}{Preface to Volume II}
+
+Volume~I fixed the geometric anchors: the constant \(\varphi\), the
+binary icosahedral group \(2I\), and the two-sheet skeleton. This
+volume turns to the discrete heart of the programme: the
+\emph{hypercube complex} \(Q_d\) (in particular \(Q_6\), the
+six-dimensional cube on \(2^6=64\) vertices and \(192\) edges), its
+homology, its Hodge theory, and its exact spectra.
+
+The guiding question is deliberately elementary: \emph{what are
+all the spectra and homologies of the cube complex, and which of
+them are forced by symmetry alone?} The answer turns out to be
+remarkably complete --- the eigenvalues of every natural operator
+on \(Q_d\) are determined by the Walsh--Hadamard characters of
+\(\mathbb F_2^d\), and the whole complex is contractible. The
+volume then confronts the programme's central tension: the exact
+spectra are beautiful but \emph{degenerate-free}, while the
+physical claims require structure (gauge fields, defects,
+spinors) that must be \emph{added} to the bare complex. That
+addition --- and the obstructions it meets --- occupies Volumes
+III--V.
+
+Conventions: homology with rational coefficients unless stated;
+all chain groups are finite-dimensional and all operators are
+represented by explicit matrices when needed.
+
+\mainmatter
+
+\input{cap1_hypercube}
+\input{cap2_homology}
+\input{cap3_hodge}
+\input{cap4_spectra}
+\input{cap5_spin_glass}
+
+\backmatter
+
+\chapter*{Bibliography of Volume II}
+\addcontentsline{toc}{chapter}{Bibliography of Volume II}
+
+\begin{thebibliography}{99}
+\bibitem{brouwer1959} A.~E.~Brouwer and W.~H.~Haemers,
+\emph{Spectra of Graphs}, Springer, 2012 (originally 1979/2011
+edition); standard reference for the spectra of hypercubes and
+Hamming graphs.
+\bibitem{biggs1993} N.~Biggs, \emph{Algebraic Graph Theory},
+Cambridge University Press, 1993; Cayley graphs, spectra of
+regular graphs.
+\bibitem{godsil2001} C.~Godsil and G.~Royle, \emph{Algebraic
+Graph Theory}, Springer GTM 207, 2001.
+\bibitem{hamming1950} R.~W.~Hamming, ``Error detecting and error
+correcting codes,'' \emph{Bell System Technical Journal}
+\textbf{29} (1950), 147--160. The Hamming cube and its distance.
+\bibitem{macwilliams1977} F.~J.~MacWilliams and N.~J.~A.~Sloane,
+\emph{The Theory of Error-Correcting Codes}, North-Holland, 1977;
+Krawtchouk polynomials and Hamming association schemes.
+\bibitem{dodziuk1982} J.~Dodziuk, ``Finite-difference approach to
+the Hodge theory of harmonic forms,'' \emph{American Journal of
+Mathematics} \textbf{104} (1982), 79--104; discrete Hodge theory
+on cell complexes.
+\bibitem{hirani2003} A.~N.~Hirani, \emph{Discrete Exterior
+Calculus}, Ph.D. thesis, California Institute of Technology,
+2003; the DEC/Hodge framework used throughout the programme.
+\bibitem{desbrun2005} M.~Desbrun, A.~N.~Hirani and M.~Leok,
+``Discrete exterior calculus,'' \emph{arXiv:math/0508341}; the
+reference DEC paper.
+\bibitem{edwardsanderson1975} S.~F.~Edwards and P.~W.~Anderson,
+``Theory of spin glasses,'' \emph{Journal of Physics F}
+\textbf{5} (1975), 965--974.
+\bibitem{sk1975} D.~Sherrington and S.~Kirkpatrick,
+``Solvable model of a spin-glass,'' \emph{Physical Review Letters}
+\textbf{35} (1975), 1792--1796.
+\bibitem{mezard1987} M.~M\'ezard, G.~Parisi and M.~A.~Virasoro,
+\emph{Spin Glass Theory and Beyond}, World Scientific, 1987.
+\bibitem{binderyoung1986} K.~Binder and A.~P.~Young,
+``Spin glasses: experimental facts, theoretical concepts and open
+questions,'' \emph{Reviews of Modern Physics} \textbf{58} (1986),
+801--976.
+\bibitem{parisi1980} G.~Parisi, ``The order parameter for spin
+glasses: a function of many variables,'' \emph{Journal of Physics
+A} \textbf{13} (1980), 1101--1112.
+\end{thebibliography}
+
+\end{document}

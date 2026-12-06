@@ -6,7 +6,7 @@ Verifies:
 - no missing/extra rows;
 - every status belongs to the allowed taxonomy;
 - referenced scripts/tests paths exist;
-- T### dependencies resolve to at least one card id;
+- declared dependency paths resolve to exact theorem cards; unresolved/ambiguous declarations are reported;
 - duplicate card ids are reported (known issue — see audit report).
 
 Exit code 0 on success; warnings do not fail the check.
@@ -90,8 +90,24 @@ def main() -> int:
                     warnings.append(f"{r['id']}: referenced {col} path missing: {ref}")
         for dep in filter(None, r["dependencies"].split(";")):
             dep = dep.strip()
-            if dep and not any(x["id"] == dep for x in rows):
-                warnings.append(f"{r['id']}: unresolved dependency {dep}")
+            if not dep:
+                continue
+            if dep.startswith("theorems/"):
+                if dep not in card_paths:
+                    warnings.append(f"{r['id']}: dependency target path missing: {dep}")
+            elif dep.startswith("unresolved:"):
+                warnings.append(f"{r['id']}: unresolved declared dependency {dep}")
+            elif dep.startswith("ambiguous:"):
+                warnings.append(f"{r['id']}: ambiguous declared dependency {dep}")
+            else:
+                matches = [x for x in rows if x["id"] == dep]
+                if not matches:
+                    warnings.append(f"{r['id']}: unresolved legacy dependency {dep}")
+                elif len(matches) > 1:
+                    warnings.append(
+                        f"{r['id']}: ambiguous legacy dependency {dep} "
+                        f"({len(matches)} candidate cards)"
+                    )
 
     ids = {}
     record_keys = {}

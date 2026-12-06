@@ -2,11 +2,11 @@
 
 **Date:** 11 November 2026  
 **Status:** mathematical non-identifiability statement proved; polygonal witness numerically verified by regression test. This is a data-identifiability result, not a defect-field extraction theorem.  
-**Dependencies:** T093 (Cartan holonomy conventions), T094 (SE(2) face audit), T095 (Morandotti two-core source adapter).
+**Dependencies:** T093 (Cartan holonomy conventions), [T094 — Numerical SE(2) holonomy audit and Morandotti source adapter](T094-se2-holonomy-morandotti-audit.md), [prescribed two-core Morandotti fixture](../data/morandotti_two_core_core_holonomies.json).
 
 ## 1. Question and scope
 
-T095 connects prescribed Frank/Burgers core data to the Morandotti six-component source vector. The next intended step is to replace prescribed data by loop quantities extracted from finite-element fields. Before doing so, one must establish whether the available C0-IPDG Airy output contains enough information to determine those loop quantities.
+T094's core-source adapter connects prescribed Frank/Burgers core data to the Morandotti six-component source vector; its prescribed two-core input is recorded in `data/morandotti_two_core_core_holonomies.json`. The next intended step is to replace prescribed data by loop quantities extracted from finite-element fields. Before doing so, one must establish whether the available C0-IPDG Airy output contains enough information to determine those loop quantities.
 
 The Airy potential determines the in-plane stress
 \[
@@ -70,7 +70,7 @@ A physically interpretable extraction must add and audit at least one of the fol
 2. an independently modelled microrotation field and its constitutive/coupling law (Cosserat or micropolar extension);
 3. a specified gauge/recovery problem for the skew part, with its boundary conditions and regularization reported, and with the resulting gauge dependence quantified.
 
-Only after that addition should loop transports be assembled, based at a common frame, and compared with the prescribed Frank/Burgers data in T095. A loop integral of symmetric strain alone must not be labelled a Burgers vector or an SE(2) holonomy.
+Only after that addition should loop transports be assembled, based at a common frame, and compared with the prescribed Frank/Burgers data in the T094 two-core fixture. A loop integral of symmetric strain alone must not be labelled a Burgers vector or an SE(2) holonomy.
 
 ## 6. Classification
 

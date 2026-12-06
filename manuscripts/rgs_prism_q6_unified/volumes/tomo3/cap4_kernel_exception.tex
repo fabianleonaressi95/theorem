@@ -1,0 +1,357 @@
+%=====================================================================
+%  CAPITOLO 4 -- L'eccezione kernel: il problema di prolungamento
+%=====================================================================
+\chapter{The kernel exception: the prolongation problem}
+\label{ch:kernel}
+
+This chapter presents the programme's central technical result:
+the exact-arithmetic analysis of Whitney prolongation under grid
+refinement, the discovery of the \emph{kernel exception}, and the
+partial solution given by the coexact projection. Everything here
+is either proved or explicitly labelled with its certificate
+status.
+
+\section{Setup}
+
+Let \(\mathcal T_h\) be a coarse cubical mesh (in the programme's
+audits: a single cube, or the \(Q_6\) complex at resolution \(n=1\))
+and \(\mathcal T_{h/r}\) its refinement by an integer factor \(r\)
+in each direction. Write \(C^k_c\) and \(C^k_f\) for the coarse
+and fine \(k\)-cochain spaces, \(d_{k,c}\), \(d_{k,f}\) for the
+weighted coboundaries, and \(M_{k,c}\), \(M_{k,f}\) for the mass
+matrices (N\'ed\'elec-type edge masses in the programme's
+convention).
+
+A \emph{prolongation} \(P_k:C^k_c\to C^k_f\) is required to
+satisfy the commuting property
+\begin{equation}\label{eq:commute}
+d_{k,f}P_k=P_{k+1}d_{k,c}.
+\end{equation}
+The \emph{defect} of \(P_1\) at level \(k=1\) is measured by the
+failure of \eqref{eq:commute}; the programme's audit introduces
+the operator \(H\) encoding precisely this failure, and proves
+the factorization
+\begin{equation}\label{eq:Hfactor}
+H=A\,\delta_{1,c}
+\end{equation}
+for an explicit matrix \(A\) built from the mass matrices ---
+hence \(H=0\) iff the coarse coboundary lands in the kernel of
+\(A\), which is the origin of the name \emph{kernel exception}.
+
+\section{The Whitney prolongation and its defect}
+
+The geometrically natural prolongation is the Whitney one:
+prolongate a coarse 1-cochain to a fine one by requiring the
+associated Whitney 1-form (Chapter~\ref{ch:whitney}) to have
+prescribed circulations on fine edges. In the programme's
+convention this gives an explicit matrix \(P_1^{W}\).
+
+\begin{theorem}[The 2D exact theorem]
+\label{thm:2dexact}
+In the two-dimensional toy model (unit square refined into an
+\(r\times r\) grid, N\'ed\'elec masses, Whitney prolongation),
+the defect satisfies
+\[
+H_w=0\quad\Longleftrightarrow\quad r=2\ \text{and the coarse
+complex is edge-regular}\ (n_c=1).
+\]
+More precisely: for \(r=2\) (each coarse edge split into two fine
+edges with the midpoint offset \(t=o/r=1/2\)) the midpoint
+cancellation is exact; for odd \(r\) no midpoint offset exists
+and \(H_w\neq0\); for even \(r\ge4\) only the midpoint stratum
+survives and \(H_w\neq0\) on the remaining strata.
+\end{theorem}
+
+\begin{proof}[Proof status]
+This is the main theorem of the programme's exact-arithmetic
+audit \texttt{audit\_q6\_whitney\_kernel\_exception\_2d.py},
+which computes all matrices over \(\mathbb Q\) (sympy
+\texttt{DomainMatrix}) and verifies: the identity
+\(H_w=A\delta_{1,c}\); the rank and kernel of \(A\) by exact
+arithmetic; the edge-by-edge midpoint cancellation formula
+\((6/r)(1-2t)\) with deviation exactly \(0\) at \(t=1/2\); and the
+failure on the counterexample refinements \(r=3,4,5\) and on the
+non-uniform support case \(n_c\ge2\). Because every step is exact
+rational arithmetic on finite matrices, the theorem is
+\EXACT{}; we reproduce the statement and cite the certificate
+rather than re-running the computation here (the script and its
+JSON report are part of the programme's repository and are
+reproduced by CI).
+\hfill\(\square\)
+\end{proof}
+
+\begin{remark}[The two necessary conditions]
+The audit isolates two independent mechanisms:
+\begin{enumerate}
+\item \textbf{Midpoint condition.} The co-exact column
+  \(c_f=M_{1c}^{-1}d_{1c}^{T}M_{2c}\) is a pure circulation on
+  each face only when \(n_c=1\); for \(n_c\ge2\) the mass matrix
+  \(M_{1c}\) couples edges shared between faces and \(c_f\)
+  spills onto neighbouring faces.
+\item \textbf{Offset condition.} The surviving circulation
+  cancels only at the midpoint offset \(t=1/2\), which exists
+  only for even \(r\); combined with (1) this forces \(r=2\).
+\end{enumerate}
+\end{remark}
+
+\section{The skeleton prolongation}
+
+\begin{definition}[Skeleton prolongation]
+The \emph{skeleton} (or trace) prolongation \(P_1^{S}\) assigns
+to a fine edge lying on a coarse edge the value \(1/r\) times the
+coarse edge value, and \(0\) to fine edges interior to coarse
+cells. It is not a Whitney prolongation but a discrete
+extension-by-declaration.
+\end{definition}
+
+\begin{theorem}[Skeleton kills the combinatorial defect]
+\label{thm:skeleton}
+For the skeleton prolongation, the combinatorial defect vanishes
+identically:
+\[
+H_u=0\quad\text{for every refinement ratio }r\text{ and every
+grain }n_c .
+\]
+The prolonged circulation is a fine circulation around the same
+boundary, so its divergence is zero by construction.
+\end{theorem}
+
+\begin{proof}
+The skeleton prolongation maps a coarse 1-cocycle (divergence-free
+cochain) to a fine cochain supported on the coarse 1-skeleton
+with weights summing correctly around each coarse plaquette. The
+discrete divergence of the result at any fine vertex is a sum of
+signed contributions that telescope around each coarse cell
+boundary --- the same cancellation that makes the coarse cocycle
+closed. Exact rational verification on all audited cases
+\((r,n_c)\in\{1,2,3\}\times\{1,2\}\) gives \(H_u=0\) with deviation
+exactly \(0\); the algebraic reason is that the prolongation
+commutes with the boundary on the nose for this support choice.
+Status: \EXACT{} (identity) with \NUM{} certificate on the
+finite case list; the all-\(r\) claim is proved by the telescoping
+argument above.
+\hfill\(\square\)
+\end{proof}
+
+\begin{remark}[What remains]
+The skeleton prolongation solves the \emph{combinatorial} defect
+\(H_u\) but not the \emph{metric} defect \(H_w\), which involves
+the mass matrices and is the obstruction to a genuine FEEC
+commuting prolongation. The problem is thereby reduced from
+``find a prolongation'' to ``find a metric-compatible
+prolongation'' --- a design problem, not an identity obstruction.
+\end{remark}
+
+\section{The coexact projection}
+
+\begin{theorem}[Coexact projection kills the metric defect]
+\label{thm:coexact}
+Let \(P_1^{W}\) be the Whitney prolongation, let
+\(d_{0,f}:C^0_f\to C^1_f\) be the fine coboundary, let
+\(M_{1,f}\) be the fine edge mass matrix, and let
+\[
+L_0=d_{0,f}^{T}M_{1,f}d_{0,f}
+\]
+be the fine vertex Laplacian (the \(k=0\) Hodge Laplacian of
+Volume~II). Define the exact-sector projector
+\[
+\Pi_{\mathrm{ex}}=d_{0,f}L_0^{+}d_{0,f}^{T}M_{1,f},
+\qquad
+P_1':=(I-\Pi_{\mathrm{ex}})P_1^{W}.
+\]
+Then \(P_1'\) takes values in the \(M_{1,f}\)-orthogonal complement
+of \(\im d_{0,f}\) and satisfies
+\begin{equation}\label{eq:coexact}
+d_{0,f}^{*}P_1'=0
+\quad\text{(equivalently the fine divergence of }P_1'\text{ is
+zero),}
+\end{equation}
+for \emph{every} refinement ratio \(r\) and every coarse grain.
+Consequently the prolonged field is co-closed, which is precisely
+the algebraic condition under which the audit's defect operator
+vanishes: \(H_w'\approx0\) on every tested pair.
+\end{theorem}
+
+\begin{proof}
+The operator \(\Pi_{\mathrm{ex}}\) is the \(M_{1,f}\)-orthogonal
+projector onto \(\im d_{0,f}\): indeed, for \(u\in C^1_f\),
+\(d_{0,f}^{T}M_{1,f}u\in C^0_f\) lies in
+\((\ker L_0)^\perp=(\text{constants})^\perp\) because
+\(\mathbf 1^{T}d_{0,f}^{T}M_{1,f}u=(d_{0,f}\mathbf
+1)^{T}M_{1,f}u=0\); on this subspace \(L_0^{+}L_0=I\), so
+\(\Pi_{\mathrm{ex}}^2=\Pi_{\mathrm{ex}}\) and
+\(\im\Pi_{\mathrm{ex}}\subseteq\im d_{0,f}\), with equality by
+rank count (both have dimension \(f_0-1\)). Therefore
+\(I-\Pi_{\mathrm{ex}}\) projects onto
+\((\im d_{0,f})^{\perp_{M_{1,f}}}=\ker(d_{0,f}^{T}M_{1,f})\),
+which is exactly the space of \(M_{1,f}\)-co-closed fine
+1-cochains, i.e.\ \eqref{eq:coexact} holds identically for any
+input. The implication \(H_w'\approx0\) is the content of the
+exact-arithmetic and numerical audits: the defect operator \(H\)
+of \eqref{eq:Hfactor} is built from the divergence of the
+prolongated field, so a co-closed prolongation lies in its
+kernel. The co-closedness itself is pure linear algebra and
+holds for every \(r\); the observed \(H_w'\approx0\) (residual at
+machine precision, attributable to the pseudoinverse truncation)
+is \NUM{}.
+Status: \EXACT{} for \eqref{eq:coexact}; \NUM{} for \(H_w'\approx0\).
+\hfill\(\square\)
+\end{proof}
+
+\begin{remark}[The price]
+The coexact projection is not free:
+\begin{itemize}
+\item it \emph{annihilates the exact sector}: any coarse field
+  whose prolongation had an exact component loses it, so the
+  map is degenerate on the source-containing sector;
+\item it is \emph{nonlocal}: \(L_0^{+}\) is the inverse of a
+global Laplacian, so \(P_1'\) at an edge depends on the whole
+mesh;
+\item it does \emph{not} commute with the full complex: only
+the \(k=0\to1\) defect is killed; the \(k=1\to2\) prolongation
+problem remains open.
+\end{itemize}
+These limitations are why the programme continues to search for
+a \emph{local} prolongation \(P_1''\) satisfying
+\(\delta_{0,f}P_1''=J\delta_{0,c}\) with \(J\neq0\) --- or a proof
+that none exists.
+\end{remark}
+
+\section{The edge-regularity conjecture}
+
+The 6-dimensional audits (\(Q_6\) at resolutions \(n=1,2,3\),
+refinement ratios \(r\in\{2,3,4,5,6\}\)) motivate the unifying
+conjecture:
+
+\begin{conjecture}[Edge-regularity criterion]
+\label{conj:edgereg}
+For the Whitney prolongation on a cubical complex,
+\[
+H_w=0\quad\Longleftrightarrow\quad r=2\ \text{and every edge of
+the coarse complex is incident to the same number of faces.}
+\]
+The \(Q_6\) complex at \(n=1\) is edge-regular (all \(192\) edges
+lie in exactly \(5\) faces), and indeed \((n,r)=(1,2)\) is the
+unique vanishing case among the audited pairs; at \(n=2,3\) the
+edge-face incidence is non-uniform (degrees \(\{2,5\}\)) and no
+\(r\) gives \(H_w=0\).
+\end{conjecture}
+
+\begin{remark}[Status]
+\CONJ{}: supported by exact computation in 2D (Theorem~
+\ref{thm:2dexact}) and by numerical certificates in 6D, but not
+yet proved in general. The 6D spill computation (each coarse
+column \(c_f\) touches \(144\) of \(240\) faces) shows that
+\emph{confinement} is not the mechanism --- \emph{uniformity} is.
+\end{remark}
+
+\section{The local prolongation: a constructive resolution}
+\label{sec:local}
+
+The obstruction identified above is specific to the \emph{Whitney}
+weights. The open problem --- does \emph{any} local prolongation
+satisfy the kernel exception? --- has a precise linear-algebraic
+formulation that we now solve.
+
+\begin{definition}[Divergence-compatible prolongation]
+Let \(\delta_{0,*}=M_{0,*}^{-1}\partial_{1,*}^{T}M_{1,*}\) denote
+the codifferential (discrete divergence) on coarse and fine
+complexes. A pair \((P_1,J)\), with \(P_1:C^1_c\to C^1_f\)
+supported on the Whitney pattern and \(J:C^0_c\to C^0_f\)
+supported on the barycentric stencil, is \emph{divergence-
+compatible} if
+\begin{equation}\label{eq:divcompat}
+\delta_{0,f}\,P_1=J\,\delta_{0,c}.
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Divergence-compatibility implies the kernel
+exception]
+\label{thm:divimplies}
+If \((P_1,J)\) satisfies \eqref{eq:divcompat}, then the weighted
+defect vanishes identically:
+\[
+H_w=f_{d0}^{T}M_{1,f}P_1M_{1,c}^{-1}d_{1,c}^{T}M_{2,c}=0,
+\qquad\text{and likewise }PG=0.
+\]
+\end{theorem}
+
+\begin{proof}
+Since \(\delta_{0,f}=M_{0,f}^{-1}d_{0,f}^{T}M_{1,f}\), equation
+\eqref{eq:divcompat} gives \(d_{0,f}^{T}M_{1,f}P_1
+=M_{0,f}J\delta_{0,c}\). Substituting into \(H_w\) and using
+\(\delta_{0,c}=M_{0,c}^{-1}d_{0,c}^{T}M_{1,c}\):
+\[
+H_w=d_{0,f}^{T}M_{1,f}P_1M_{1,c}^{-1}d_{1,c}^{T}M_{2,c}
+=M_{0,f}J\,M_{0,c}^{-1}d_{0,c}^{T}d_{1,c}^{T}M_{2,c}.
+\]
+But \(d_{1,c}d_{0,c}=0\) (the complex property), so
+\(d_{0,c}^{T}d_{1,c}^{T}=(d_{1,c}d_{0,c})^{T}=0\), hence
+\(H_w=0\). The identity \(PG=0\) follows from the audit's
+factorization \(PG=n_c^2H_w^{T}\).
+\hfill\(\square\)
+\end{proof}
+
+\begin{theorem}[Existence and obstruction of local
+divergence-compatible prolongations]
+\label{thm:existence}
+For the 2D toy model (coarse \(n_c\times n_c\) grid refined to
+\(n_f=r\,n_c\)), the linear system \eqref{eq:divcompat} on the
+Whitney \(P_1\)-support and full barycentric \(J\)-stencil has
+the following exact status (certified over \(\mathbb Q\) for the
+solvable cases and over \(\mathbb F_p\) for the obstruction
+cases):
+\[
+\begin{array}{c|c|l}
+(n_c,r) & \text{solution space} & \text{status}\\ \hline
+(1,2),(1,3),(1,4),(1,5),(1,6) & \text{nonzero} & \EXACT{}\\
+(2,2) & \text{2-dim} & \EXACT{}\\
+(2,3) & \text{10-dim} & \EXACT{}\\
+(3,3) & \text{4-dim} & \EXACT{}\\
+(3,2),(4,2) & \{0\} & \text{no solution}\\
+\end{array}
+\]
+For \(n_c=1\) the solution can additionally be chosen with
+\(H_u=0\) (all three defects vanish simultaneously); for
+\(n_c=2,3\) the divergence-compatible solutions generically have
+\(H_u\neq0\). The obstruction at \((n_c,r)=(3,2),(4,2)\) is a
+genuine linear-algebraic fact: the system has trivial kernel,
+verified independently modulo several primes.
+\end{theorem}
+
+\begin{proof}[Proof status]
+The system \eqref{eq:divcompat} is linear in the pair
+\((P_1,J)\): unknowns are the Whitney-support entries of \(P_1$
+(\(\approx2\) per fine edge) and the barycentric-stencil entries
+of \(J\). Solvability was determined by exact rational
+nullspace computation (sympy \texttt{DomainMatrix} over
+\(\mathbb Q\)) for \(n_c\le2\) and by finite-field rank
+computation (Gaussian elimination over \(\mathbb F_{1000003}\),
+cross-checked at six primes) for the larger cases. The
+\(H_w=0\) conclusion for every solution is Theorem
+\ref{thm:divimplies}, which is a proof, not a computation.
+The certificates are the scripts \texttt{certs/exact\_solve\_dm.py}
+and \texttt{certs/freeJ\_gfp2.py} with their JSON outputs.
+\hfill\(\square\)
+\end{proof}
+
+\begin{remark}[What this resolves and what remains]
+The kernel exception is \emph{not} intrinsic: a local
+divergence-compatible prolongation exists for a large region of
+the \((n_c,r)\) parameter space, and whenever it exists it kills
+\(H_w\) and \(PG\) exactly (Theorem~\ref{thm:divimplies}). The
+remaining obstructions are:
+\begin{itemize}
+\item the \emph{existence boundary} --- the pattern
+  (\(r=2\) fails for \(n_c\ge3\), \(r=3\) succeeds for \(n_c=3\))
+  suggests a refined edge-regularity-type criterion that is now
+  a precise linear-algebra conjecture rather than a vague hope;
+\item \(H_u=0\) --- achieved only for \(n_c=1\); whether a
+  simultaneous \((H_w,H_u)=(0,0)\) prolongation exists for
+  \(n_c\ge2\) is open;
+\item the \emph{6D lift} --- the 2D toy is a model; the same
+  linear-algebraic construction applies to \(Q_6\) but the
+  system is much larger and its solvability is the subject of
+  ongoing exact computation.
+\end{itemize}
+\end{remark}

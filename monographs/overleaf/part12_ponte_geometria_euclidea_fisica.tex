@@ -1,0 +1,287 @@
+% Geometry bridge for the RGS--PRISM--Q6 monograph
+\part{Geometric constructions and modern mathematical interfaces}
+\label{part:geometric-bridge}
+\chapter{From Euclidean constructions to modern mathematics and physics}
+\label{ch:sacred-euclidean-modern-bridge}
+
+\section{Method and epistemic status}
+The phrase \emph{sacred geometry} does not designate a unique
+mathematical theory. Each named construction must be replaced by
+explicit points, curves, incidences, lengths, angles, transformations
+and, where appropriate, a group action. The objective is not to infer
+physical laws from symbolic resemblance, but to specify interfaces
+with Euclidean geometry, algebra, topology, differential geometry
+and mathematical physics. Repository labels remain in force:
+\EST{} established result; \PROV{} proof; \NUM{} finite numerical
+audit; \COND{} conditional result; \IPOT{} hypothesis; \APER{} open
+problem. A geometric identity is not a physical law.
+
+\section{Vesica Piscis and the triangular lattice}
+Let two circles of radius \(r>0\) have centres \(A=(0,0)\) and
+\(B=(r,0)\). Their equations are
+\[
+x^2+y^2=r^2,\qquad (x-r)^2+y^2=r^2.
+\]
+Subtracting gives \(x=r/2\), hence the intersections are
+\[
+P_\pm=(r/2,\pm\sqrt3r/2).
+\]
+\begin{theorem}[Vesica common chord]
+\label{thm:vesica-common-chord}
+The common chord has length \(\sqrt3r\).
+\end{theorem}
+\begin{proof}
+The intersection ordinates differ by \(\sqrt3r\).
+\end{proof}
+This is an exact Euclidean identity [P], not a physical interpretation
+of \(\sqrt3\).
+
+Set \(a_1=(r,0)\), \(a_2=(r/2,\sqrt3r/2)\) and
+\(\Lambda=\{ma_1+na_2:m,n\in\mathbb Z\}\). Then
+\[
+G=r^2\begin{pmatrix}1&1/2\\1/2&1\end{pmatrix},\quad
+\det G=3r^4/4,\quad A_\Lambda=\sqrt3r^2/2,
+\]
+and
+\[
+\|ma_1+na_2\|^2=r^2(m^2+mn+n^2).
+\]
+This is the triangular lattice and its standard sixfold point
+symmetry [E]. The bridge is construction, Gram matrix, lattice,
+translation group and point group.
+
+\section{Flower of Life as a finite incidence object}
+For finite \(I\subset\mathbb Z^2\), define
+\[
+\mathcal F_I=\bigcup_{(m,n)\in I}
+\{x:\|x-ma_1-na_2\|=r\}.
+\]
+The finite set \(I\) and identification convention are part of the
+definition. Distinguish the centre-adjacency graph from the incidence
+structure of circles and their intersection points: they have
+different vertex sets and may have different invariants. The
+traditional name alone specifies neither a unique graph nor a unique
+cell complex.
+
+\section{Polyhedral frameworks and Jitterbug}
+A bar framework has placement \(p:V\to\mathbb R^3\), edge set \(E\)
+and constraints
+\[
+f_{ij}(p)=\|p_i-p_j\|^2-\ell_{ij}^2=0.
+\]
+If \(R(p)\) is the Jacobian of these constraints, an infinitesimal
+motion satisfies
+\[
+R(p)u=0,\qquad (p_i-p_j)\cdot(u_i-u_j)=0.
+\]
+\begin{theorem}[First variation of bar lengths]
+If \(p(t)\) preserves every bar length, then \(u=p'(0)\) lies in
+\(\ker R(p(0))\).
+\end{theorem}
+\begin{proof}
+Differentiate each squared-length constraint at \(t=0\).
+\end{proof}
+A Maxwell count is only a necessary diagnostic; rank and dependencies
+matter. A Jitterbug-type transformation requires a finite path \(p(t)\)
+satisfying all constraints on an interval. A vector in the rigidity
+kernel is only a first-order candidate and need not integrate.
+A complete certificate needs incidence and length lists, a finite
+parametrization or an integrability proof, verification on the whole
+interval, endpoint analysis and separation of rigid motions from
+internal mechanisms. No new global Jitterbug parametrization is
+claimed here [O].
+
+\section{Kristall: provenance before classification}
+Kristall and related Kathara terminology occur in non-standard
+geometric source traditions; the name does not identify a universally
+agreed mathematical object. A reproducible reconstruction requires
+the exact source and edition, transcription of construction rules,
+coordinates or deterministic coordinate algorithm, vertex-edge-face
+sets, orientation conventions, actual symmetry group and exact or
+interval-certified checks. Until these are pinned, claims of a unique
+coordinate system, site count, edge count or crystallographic
+classification remain [O]. An unrelated atomic cluster must not be
+substituted because its illustration looks similar.
+
+A preliminary source lead has been identified in the MCEO Freedom
+Teachings / Kathara materials attributed to A'shayana Deane and
+A'hzayana Deane. Searchable copies describe a 12-Tree Kathara grid and
+separate crystal-seal/Kristall layers. The located copies are hosted on
+Scribd rather than an authenticated publisher archive; they establish
+provenance leads only, not mathematical validity or physical claims.
+The exact edition, original-language source, figure number and
+construction instructions must be checked against an authenticated
+copy before a coordinate model is claimed.
+
+\section{Q6: trigram pairs and the square complex}
+Let \(T\) be the eight trigram labels encoded by three-bit words and
+\(\mathcal Q_6=T\times T\), so \(|\mathcal Q_6|=64\). Retain K'un as
+the distinguished reference labelling. Define adjacency separately:
+one of the six line coordinates changes. Under this convention the
+graph is isomorphic to the six-dimensional hypercube graph.
+\begin{proposition}[Q6 counts]
+There are 64 vertices, degree 6, 192 undirected edges and 240
+elementary squares.
+\end{proposition}
+\begin{proof}
+The handshake lemma gives \(64\cdot6/2=192\). A square is determined
+by two varying directions and four fixed coordinates, giving
+\(\binom62 2^4=240\).
+\end{proof}
+For boundary maps \(\partial_1:C_1\to C_0\) and
+\(\partial_2:C_2\to C_1\), their dimensions are \(64\times192\)
+and \(192\times240\). In the transposed convention, \(D_0\) is
+\(192\times64\) and \(D_1\) is \(240\times192\).
+\begin{theorem}[Boundary squared]
+\(\partial_1\partial_2=0\), equivalently \(D_1D_0=0\).
+\end{theorem}
+\begin{proof}
+Every vertex in the iterated boundary of an oriented square occurs
+twice with opposite signs.
+\end{proof}
+The graph cycle rank is \(192-64+1=129\), not the first Betti
+number of the filled square complex. Elementary squares generate
+the cycle space: adjacent distinct coordinate flips can be swapped
+using a square boundary, and equal adjacent flips cancel. Thus
+\[
+\operatorname{rank}\partial_1=63,\quad
+\operatorname{rank}\partial_2=129,\quad
+(\beta_0,\beta_1,\beta_2)=(1,0,111).
+\]
+These Betti numbers refer to the cubical 2-skeleton, without 3-cells.
+The 3-cells of the full six-cube fill these 2-cycles.
+
+\section{Hodge theory: topology and metric}
+Choose SPD inner products \(M_k\). For \(D_k:C^k\to C^{k+1}\),
+\[
+D_k^*=M_k^{-1}D_k^TM_{k+1},\qquad
+\Delta_k=D_{k-1}D_{k-1}^*+D_k^*D_k.
+\]
+Incidence and \(D_{k+1}D_k=0\) are topological; adjoints and
+Laplacians depend on the inner products. In finite dimensions,
+\[
+C^k=\operatorname{im}D_{k-1}\oplus\ker\Delta_k
+\oplus\operatorname{im}D_k^*,
+\]
+and the harmonic dimension equals the Betti number. Eigenvalues
+depend on the metric. Thus incidence plus metric/constitutive data
+produce the Hodge operator; a diagram supplies neither until its
+cells and coordinates are fixed.
+
+\section{Whitney forms and FEEC}
+A single finite complex has no continuum limit by itself. One needs
+geometric meshes \(\mathcal K_h\) approximating a fixed domain as
+\(h\to0\), with uniform assumptions. For a simplicial mesh, let
+\(R_h\) integrate over oriented simplices and \(W_h\) be Whitney
+reconstruction. The cochain-map identities are
+\[
+R_hd=d_hR_h,\qquad dW_h=W_hd_h.
+\]
+They preserve differential structure but do not alone prove
+convergence of solutions or spectra. A mesh family, shape regularity,
+bounded commuting projections and approximation estimates are also
+needed. For Q6 the open task is a geometrically realized refinement
+family; a metric-source lift is not automatically a local
+Whitney-commuting FEEC transfer.
+
+\section{Maxwell theory and Lorentzian geometry}
+On an oriented four-dimensional Lorentzian manifold, the field
+\(F\) is a 2-form and, when the current \(J\) is a 3-form,
+\[
+dF=0,\qquad d\star F=J.
+\]
+Applying \(d\) yields \(dJ=0\). The first equation is metric
+independent; the Hodge star in the second depends on metric and
+orientation. A discrete model also needs spacetime discretization,
+field degrees, constitutive law, sources, boundary conditions and
+time evolution. A finite Q6 constitutive jump map is not a complete
+Maxwell solver.
+
+A tetrad \(e^a=e^a{}_\mu dx^\mu\) satisfies
+\[
+g_{\mu\nu}=\eta_{ab}e^a{}_\mu e^b{}_\nu,\quad
+\eta=\operatorname{diag}(-1,1,1,1).
+\]
+An independent Lorentz connection defines
+\[
+T^a=de^a+\omega^a{}_b\wedge e^b,\quad
+R^a{}_b=d\omega^a{}_b+\omega^a{}_c\wedge\omega^c{}_b.
+\]
+It is not automatically the Levi-Civita connection. No Euclidean
+polyhedron or Q6 labelling determines Lorentzian signature. One must
+specify the coframe, verify signature, define connection and gauge
+law, and derive dynamics from an explicit principle.
+
+\section{Geometry to observables}
+The admissible chain is
+\[
+\text{construction}\to\text{Euclidean realization}
+\to\text{invariant}\to\text{metric and dynamics}
+\to\text{observable}\to\text{independent test}.
+\]
+A ratio such as \(\sqrt3\) is not automatically a physical constant;
+symmetry does not select an interaction without dynamics; a discrete
+spectrum needs a calibrated operator. A physical constant must be
+derived without arbitrary fitting parameters and compared with
+independent data, uncertainty and sensitivity analysis.
+
+\section{Open tasks}
+\begin{description}[style=nextline]
+\item[GB-1: Kristall provenance \APER] Pin source and edition; transcribe
+rules; produce coordinates, incidence and symmetry/rank audits.
+\item[GB-2: finite Jitterbug motion \APER] Prove integrability or give
+a finite parametrization, including endpoint analysis.
+\item[GB-3: Q6 certificate \PROV] Retain exact integer matrices and
+verify ranks/Betti numbers for the declared 2-skeleton.
+\item[GB-4: refinement \APER] Construct shape-regular realizations
+and commuting projections; prove stability and convergence.
+\item[GB-5: Maxwell \APER] Specify constitutive operators, sources,
+boundary conditions and stable time evolution.
+\item[GB-6: Lorentzian reconstruction \APER] Justify coframe,
+signature, connection, gauge covariance and dynamics.
+\item[GB-7: physical test \APER] Derive a dimensionless observable
+and falsifiable prediction with uncertainty propagation.
+\end{description}
+
+\section{Selected references}
+\begin{thebibliography}{99}
+\bibitem{EuclidElements} Euclid, \emph{Elements}, Book I.
+\bibitem{Whitney1957} H. Whitney, \emph{Geometric Integration Theory},
+Princeton University Press, 1957.
+\bibitem{ArnoldFalkWinther2006}
+D. N. Arnold, R. S. Falk and R. Winther, Finite element exterior
+calculus, homological techniques, and applications,
+\emph{Acta Numerica} 15 (2006), 1--155,
+doi:10.1017/S0962492906210018.
+\bibitem{ArnoldFalkWinther2010}
+D. N. Arnold, R. S. Falk and R. Winther, Finite element exterior
+calculus: from Hodge theory to numerical stability,
+\emph{Bull. Amer. Math. Soc.} 47 (2010), 281--354,
+doi:10.1090/S0273-0979-10-01278-4.
+\bibitem{Whiteley1996}
+W. Whiteley, Some matroids from discrete applied geometry, in
+\emph{Matroid Theory}, Contemporary Mathematics 197, AMS, 1996,
+171--311.
+\bibitem{MCEO-Kathara-Level1-copy}
+A'shayana Deane and A'hzayana Deane, \emph{Kathara Level 1: Colourized Guide},
+MCEO Freedom Teachings, 2004 (copy/catalogue record located at
+\url{https://de.scribd.com/document/924331288/1999-12-Kathara-Level-1-Colourized-Guide-De}).
+This is a provenance lead, not an authenticated publisher edition.
+\bibitem{MCEO-Kathara-Level2-3-copy}
+A'shayana Deane and A'hzayana Deane, \emph{Kathara Levels 2--3}
+(2008 rework; copy/catalogue record located at
+\url{https://de.scribd.com/document/924336596/2004-04-Kathara-Levels-2-3-2008-Rework-Sections-1-10-2-De}).
+This is a provenance lead, not an authenticated publisher edition.
+\end{thebibliography}
+
+\section*{Sintesi italiana}
+Il ponte non identifica simboli antichi con oggetti fisici moderni.
+Trasforma ogni figura in dati euclidei espliciti, ricava invarianti e
+strutture combinatorie, introduce metriche e operatori con ipotesi
+dichiarate e soltanto dopo costruisce modelli dinamici e osservabili.
+La Vesica Piscis fornisce un risultato euclideo esatto; il reticolo
+triangolare un'interfaccia con la cristallografia; i framework
+formalizzano le trasformazioni poliedriche; Q6 fornisce un complesso
+cellulare finito; Whitney/FEEC il linguaggio per un eventuale limite
+continuo; Maxwell e le tetradi richiedono ulteriori dati metrici e
+dinamici. Kristall resta vincolato a provenienza e verifiche.

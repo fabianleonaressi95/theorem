@@ -1,0 +1,35 @@
+name: Q6 metric source-lift existence audit
+
+on:
+  push:
+    paths:
+      - "scripts/audit_q6_metric_source_lift.py"
+      - "tests/test_q6_metric_source_lift.py"
+      - "research/Q6_METRIC_SOURCE_LIFT_EXISTENCE_2026-12-05.md"
+      - ".github/workflows/q6-metric-source-lift.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_q6_metric_source_lift.py"
+      - "tests/test_q6_metric_source_lift.py"
+      - "research/Q6_METRIC_SOURCE_LIFT_EXISTENCE_2026-12-05.md"
+      - ".github/workflows/q6-metric-source-lift.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-source-lift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy scipy sympy pytest
+      - name: Verify exact metric source lift
+        run: python -m pytest -q tests/test_q6_metric_source_lift.py
+      - name: Emit exact Q6 report
+        run: python -m scripts.audit_q6_metric_source_lift
+      - name: Upload exact report
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-metric-source-lift-2026-12-05
+          path: results/json/q6_metric_source_lift_2026-12-05.json

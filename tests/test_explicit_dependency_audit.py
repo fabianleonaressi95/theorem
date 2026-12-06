@@ -6,12 +6,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from audit_explicit_dependencies import (  # noqa: E402
-    _expand_tokens,
-    _range_tokens,
-    _linked_targets,
-    _resolve_token,
-    audit_repository,
-    declared_blocks,
+    _expand_tokens, _range_tokens, _linked_targets, _resolve_token,
+    audit_repository, declared_blocks,
 )
 
 
@@ -51,9 +47,7 @@ def test_markdown_theorem_link_resolves_to_exact_path():
         "[T010 — Rumin spectral reduction](T010-rumin-spectrum-poincare-sphere.md)",
         source,
     )
-    assert targets == [
-        "theorems/T010-rumin-spectrum-poincare-sphere.md"
-    ]
+    assert targets == ["theorems/T010-rumin-spectrum-poincare-sphere.md"]
     assert "T010" not in remainder
 
 
@@ -65,36 +59,55 @@ def test_unique_and_ambiguous_resolution_are_distinguished():
         ],
         "T063": ["theorems/T063-spin3-double-cover.md"],
     }
+    keys = {
+        "T113A-metric-action-phonon-phason-mode-sensitivity":
+            "theorems/T113A-metric-action-phonon-phason-mode-sensitivity.md",
+        "T113G-cut-project-symmetry-rank-two-isotropy":
+            "theorems/T113G-cut-project-symmetry-rank-two-isotropy.md",
+    }
+    assert _resolve_token("T010", ids, keys)["status"] == "ambiguous"
+    assert _resolve_token("T063", ids, keys)["target_path"] == ids["T063"][0]
+    resolved = _resolve_token("T113-G", ids, keys)
+    assert resolved["target_record_key"] == "T113G-cut-project-symmetry-rank-two-isotropy"
+    assert resolved["target_path"] == keys["T113G-cut-project-symmetry-rank-two-isotropy"]
     keys = [
         "T113A-metric-action-phonon-phason-mode-sensitivity",
         "T113G-cut-project-symmetry-rank-two-isotropy",
     ]
     assert _resolve_token("T010", ids, keys)["status"] == "ambiguous"
     assert _resolve_token("T063", ids, keys)["target_path"] == ids["T063"][0]
-    assert _resolve_token("T113-G", ids, keys)["target_record_key"] == keys[1]
+    resolved = _resolve_token("T113-G", ids, keys)
+    assert resolved["target_path"] == keys["T113G-cut-project-symmetry-rank-two-isotropy"]
+    assert _resolve_token("T113G", ids, keys)["target_path"] == keys[
+        "T113G-cut-project-symmetry-rank-two-isotropy"
+    ]
 
 
 def test_repository_audit_uses_only_declared_dependency_metadata():
     audit = audit_repository()
     assert audit["cards_scanned"] == len(list((ROOT / "theorems").rglob("*.md")))
     records = audit["records"]
-
-    # T021 explicitly links to the Rumin T010 card; the bare T010 ID is not
-    # allowed to become ambiguous just because another T010 card exists.
     assert any(
         r["source_path"] == "theorems/T021-rumin-analytic-torsion-2I.md"
-        and r.get("target_path")
-        == "theorems/T010-rumin-spectrum-poincare-sphere.md"
+        and r.get("target_path") == "theorems/T010-rumin-spectrum-poincare-sphere.md"
         for r in records
     )
 
-    # T097 explicitly declares T093–T095; T095 is genuinely unresolved.
-    assert any(
-        r["source_path"] == "theorems/T097-barycentric-kinematic-frank-burgers-law.md"
-        and r.get("token") == "T095"
-        and r["status"] == "unresolved"
-        for r in records
-    )
+    # The historical T095 adapter was implemented in T094 and its
+    # prescribed two-core fixture. All three former T095 declarations now
+    # resolve to the actual T094 source rather than an invented card.
+    assert audit["ambiguous_references"] == 0
+    assert audit["unresolved_references"] == 0
+    assert not any(r.get("token") == "T095" for r in records)
+    for source in (
+        "theorems/T096-airy-strain-holonomy-nonidentifiability.md",
+        "theorems/T097-barycentric-kinematic-frank-burgers-law.md",
+    ):
+        assert any(
+            r["source_path"] == source
+            and r.get("target_path") == "theorems/T094-se2-holonomy-morandotti-audit.md"
+            for r in records
+        )
 
     # A numeric range includes every card with a display ID inside that
     # range. Duplicate T099 records are all members of S011's T091–T107 range.
@@ -105,10 +118,58 @@ def test_repository_audit_uses_only_declared_dependency_metadata():
     ]
     assert len(s011_t099) == 3
     assert all(r["status"] == "resolved" and r.get("range_expansion") for r in s011_t099)
-
-    # A card with incidental body mentions but no dependency header must not
-    # contribute dependency edges.
     assert not any(
         r["source_path"] == "theorems/FACTOR_HALF_ORIGINS_LIOUVILLE_LITERATURE_2026-11-24.md"
         for r in records
     )
+
+def test_generator_dependency_index_uses_exact_paths():
+    from build_theorem_register import explicit_dependency_index
+
+    index = explicit_dependency_index()
+    assert (
+        "theorems/T010-rumin-spectrum-poincare-sphere.md"
+        in index["theorems/T021-rumin-analytic-torsion-2I.md"]
+    )
+    assert (
+        "theorems/T016-nielsen-ninomiya.md"
+        in index["theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md"]
+    )
+    assert (
+        "theorems/T016-nielsen-ninomiya-q6-audit.md"
+        in index["theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md"]
+    )
+    assert not any(
+        dependency.startswith("T")
+        for dependencies in index.values()
+        for dependency in dependencies
+    )
+    assert (
+        "theorems/T094-se2-holonomy-morandotti-audit.md"
+        in index["theorems/T097-barycentric-kinematic-frank-burgers-law.md"]
+    )
+    assert not any(
+        dependency.startswith("unresolved:")
+        for dependencies in index.values()
+        for dependency in dependencies
+    )
+
+def test_generator_dependency_index_uses_exact_paths():
+    from build_theorem_register import explicit_dependency_index
+    index = explicit_dependency_index()
+    assert "theorems/T010-rumin-spectrum-poincare-sphere.md" in index[
+        "theorems/T021-rumin-analytic-torsion-2I.md"
+    ]
+    assert "theorems/T016-nielsen-ninomiya.md" in index[
+        "theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md"
+    ]
+    assert "theorems/T016-nielsen-ninomiya-q6-audit.md" in index[
+        "theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md"
+    ]
+    assert not any(
+        dependency.startswith("T")
+        for dependencies in index.values() for dependency in dependencies
+    )
+    assert "unresolved:T095" in index[
+        "theorems/T097-barycentric-kinematic-frank-burgers-law.md"
+    ]

@@ -32,12 +32,23 @@ All matrices are built and reduced with exact rational arithmetic
   and the resulting coexact column c_f = M1c^{-1} d1c^T M2c e_f;
 * the support of every c_f column: confined to the boundary of its own
   face iff nc = 1 (no shared-edge mass coupling);
+* the edge face-degree distribution of each coarse complex: the refined
+  conjecture is that H = 0 requires r = 2 AND an edge-regular complex
+  (every edge incident to the same number of faces).  In 2D only nc = 1
+  is edge-regular; the Q6 n = 1 skeleton is edge-regular with degree 5
+  while n >= 2 splits into degrees {2, 5};
 * for (1,2): edge-by-edge midpoint cancellation -- every fine edge in the
   interior of the coarse cell gets exactly zero prolongated value, the
   boundary frame carries a closed circulation, hence zero divergence;
 * for failing cases: exact rational witnesses of H != 0 plus the stratum
   decomposition of nonzero rows by number of interior coordinates and by
-  transverse offset inside the coarse cell (isolates the midpoint stratum).
+  transverse offset inside the coarse cell (isolates the midpoint stratum);
+* the skeleton (trace) prolongation probe: H_u vanishes identically for
+  every case while H_w survives except at (1,2) -- the obstruction is
+  metric, not combinatorial, once the prolongation is chosen correctly;
+* the coexact (Hodge) projection probe: P1' = (I - d0f L0^+ d0f^T M1f) P1
+  satisfies delta_{0,f} P1' = 0 exactly (algebra), hence the kernel
+  exception holds for EVERY pair -- degenerate on the sourced sector.
 
 Run:  python3 scripts/audit_q6_whitney_kernel_exception_2d.py
 Writes results/json/q6_whitney_kernel_exception_2d.json.
@@ -248,6 +259,101 @@ def prolong_square(nc, nf):
     return P1
 
 
+def skeleton_prolongation(nc, nf):
+    """Alternative prolongation: fine edge -> coarse edge only when the
+    fine edge lies on a coarse grid line (all transverse coordinates are
+    multiples of r); weight 1/r; zero elsewhere.
+
+    This is the discrete trace/extension-by-zero prolongation.  It is not
+    the Whitney interpolant (it fails commutation and isometry), but it is
+    geometrically natural: the prolongated field of a coarse circulation
+    is the same circulation sampled on the fine grid.
+    """
+    assert nf % nc == 0
+    r = nf // nc
+    nx_f = (nf + 1) * nf
+    nx_c = (nc + 1) * nc
+    nef = (nf + 1) * nf + nf * (nf + 1)
+    nec = (nc + 1) * nc + nc * (nc + 1)
+    entries = {}
+
+    def add(f, c, w):
+        entries[(f, c)] = entries.get((f, c), Fraction(0)) + w
+
+    for j in range(nf + 1):
+        if j % r:
+            continue
+        cy = j // r
+        for i in range(nf):
+            ci = min(i // r, nc - 1)
+            add(j * nf + i, ci + cy * nc, Fraction(1, r))
+    for j in range(nf):
+        cj = min(j // r, nc - 1)
+        for i in range(nf + 1):
+            if i % r:
+                continue
+            cx = i // r
+            add(nx_f + j * (nf + 1) + i, nx_c + cj * (nc + 1) + cx,
+                Fraction(1, r))
+    P = zeros(nef, nec)
+    for (f, c), w in entries.items():
+        P[f, c] = q(w)
+    return P
+
+
+def skeleton_probe(d):
+    """H_w and H_u for the skeleton prolongation (exact)."""
+    nc, nf = d["nc"], d["nf"]
+    Ps = skeleton_prolongation(nc, nf)
+    Hw = mm(d["f_d0t"], d["f_m1"], Ps, d["c_m1i"], d["c_d1t"],
+            d["coarse"]["m2"])
+    Hu = mm(d["f_d0t"], Ps, d["c_d1t"], d["coarse"]["m2"])
+    return {"H_w_zero": is_zero(Hw), "H_u_zero": is_zero(Hu),
+            "H_w_fro_sq": str(fro_norm2(Hw)),
+            "H_u_fro_sq": str(fro_norm2(Hu))}
+
+
+def coexact_projection_probe(d):
+    """Numerical probe: coexact (Hodge) projection of the Whitney P1.
+
+    P1' = (I - d0f L0^+ d0f^T M1f) P1 with L0 = d0f^T M1f d0f the fine
+    vertex Laplacian.  Algebraically exact: d0f 1 = 0 implies every
+    column of d0f^T M1f is orthogonal to the constants = ker L0, so
+    [I - L0 L0^+] d0f^T M1f = 0 for ANY inner inverse L0^+; hence
+    delta_0f P1' = 0 identically and A_w' = 0, giving the kernel
+    exception for EVERY pair -- at the price of annihilating the exact
+    (sourced) component of prolongated fields.
+
+    Computed in floating point (pseudoinverse); reported as a numerical
+    certificate of the exact algebraic identity.
+    """
+    import numpy as np
+
+    def todense(m):
+        return np.array([[float(rat(m[i, j]))
+                          for j in range(m.shape[1])]
+                         for i in range(m.shape[0])])
+
+    f_d0 = todense(d["f_d0"])
+    f_m1 = todense(d["f_m1"])
+    f_m0 = todense(d["fine"]["m0"])
+    P1 = todense(d["P1"])
+    c_m1i_d1t_m2 = todense(mm(d["c_m1i"], d["c_d1t"], d["coarse"]["m2"]))
+    L0 = f_d0.T @ f_m1 @ f_d0
+    L0pinv = np.linalg.pinv(L0, rcond=1e-10)
+    Pi = np.eye(P1.shape[0]) - f_d0 @ L0pinv @ (f_d0.T @ f_m1)
+    P1p = Pi @ P1
+    delta0f_res = np.linalg.norm(
+        np.linalg.solve(f_m0, f_d0.T @ f_m1) @ P1p)
+    Hw = f_d0.T @ f_m1 @ P1p @ c_m1i_d1t_m2
+    return {
+        "delta0f_P1p_norm": float(delta0f_res),
+        "H_w_prime_fro_norm": float(np.linalg.norm(Hw)),
+        "P1p_fro_norm": float(np.linalg.norm(P1p)),
+        "note": "numerical certificate; delta_0f P1' = 0 is exact algebra",
+    }
+
+
 def case_matrices(nc, nf):
     coarse = build_square_mesh(nc)
     fine = build_square_mesh(nf)
@@ -267,6 +373,9 @@ def case_matrices(nc, nf):
     out["PG"] = mm(c["d1"], out["K"])                        # F_c x V_f
     out["del1c"] = mm(out["c_m1i"], out["c_d1t"], c["m2"])  # E_c x F_c
     out["del0c"] = mm(inv(c["m0"]), out["c_d0t"], c["m1"])  # V_c x E_c
+    degs = edge_face_degrees(c)
+    out["edge_face_degrees"] = degs
+    out["edge_regular"] = len(degs) == 1
     return out
 
 
@@ -402,6 +511,15 @@ def circulation_prolongation(nc, nf):
     }
 
 
+def edge_face_degrees(mesh):
+    """Distribution of the number of incident faces per edge."""
+    from collections import Counter
+    deg = Counter()
+    for _, le in mesh["faces"]:
+        deg.update(le)
+    return {str(k): v for k, v in sorted(Counter(deg.values()).items())}
+
+
 def stratum_certificate(d):
     """Group nonzero rows of H_u by vertex stratum and transverse offset."""
     nc, nf = d["nc"], d["nf"]
@@ -451,7 +569,11 @@ def build_report():
             "H_w_witness": first_nonzero(d["H_w"]),
             "H_u_witness": first_nonzero(d["H_u"]),
             "coexact_support": coexact_support(d),
+            "edge_face_degrees": d["edge_face_degrees"],
+            "edge_regular": d["edge_regular"],
             "strata": stratum_certificate(d),
+            "skeleton_prolongation": skeleton_probe(d),
+            "coexact_projection": coexact_projection_probe(d),
         }
         if (nc, nf) == (1, 2):
             entry["midpoint_cancellation"] = midpoint_cancellation(nc, nf)
@@ -459,6 +581,40 @@ def build_report():
             entry["circulation_prolongation"] = circulation_prolongation(nc, nf)
         report["cases"][f"{nc}->{nf}"] = entry
     report["nedelec_eigen"] = eigen_certificate()
+    report["q6_reference"] = q6_edge_degree_reference()
+    return report
+
+
+def q6_edge_degree_reference():
+    """Edge face-degree distribution of the Q6 Whitney skeletons n = 1, 2.
+
+    Reference data for the edge-regularity conjecture: the Q6 n = 1
+    complex is edge-regular (every edge in exactly 5 faces) while every
+    refinement n >= 2 is not (degrees split into {2, 5}).
+    """
+    import sys
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from scripts.audit_q6_whitney_spectral_refinement import (
+        build_q6_whitney_mesh, _edge)
+    out = {}
+    for n in (1, 2):
+        mesh = build_q6_whitney_mesh(n)
+        ei = {e: i for i, e in enumerate(mesh.edges)}
+        deg = {}
+        for face in mesh.faces:
+            p00, p10, p11, p01 = face
+            for e in (_edge(p00, p10), _edge(p10, p11),
+                      _edge(p01, p11), _edge(p00, p01)):
+                deg[ei[e]] = deg.get(ei[e], 0) + 1
+        from collections import Counter
+        dist = {str(k): v for k, v in sorted(Counter(deg.values()).items())}
+        out[f"q6_n{n}"] = {"edge_face_degrees": dist,
+                          "edge_regular": len(dist) == 1,
+                          "counts": list(mesh.cell_counts)}
+    return out
+
+
     return report
 
 

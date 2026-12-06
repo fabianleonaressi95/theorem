@@ -1,0 +1,135 @@
+%=====================================================================
+%  UNIFIED MONOGRAPH: RGS--PRISM--Q6 mathematical physics article
+%=====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{longtable}
+\usepackage{tikz}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+\def\UrlBreaks{\do\-\do\/\do\_\do\.}
+\usepackage{xcolor}
+\emergencystretch=2em
+
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,
+  citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Hc}{\mathbb{H}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\EXACT}{\textsc{exact}}
+\newcommand{\NUM}{\textsc{numerical}}
+\newcommand{\COND}{\textsc{conditional}}
+\newcommand{\OPEN}{\textsc{open}}
+\newcommand{\MOD}{\textsc{model}}
+\newcommand{\CONJ}{\textsc{conjecture}}
+\newcommand{\EXACTCERT}{\textsc{exact certificate}}
+\newcommand{\STATUS}[1]{\textsc{#1}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\PSU}{\mathrm{PSU}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dvol}{\mathrm{d}V}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+
+\title{\textbf{From Sacred Geometry to Modern Mathematical Physics:\\
+Vesica Piscis, Quaternionic Rotations, Tetrad Geometry,\\
+Q6 Discrete Hodge Theory and Three-Phase Electromagnetism}}
+
+\author{Fabian Leo Naressi\\
+\small Physicist researcher, founding member, Department of Physics,\\
+\small Resonance Institute for Open Research\\
+\small \texttt{fabianleoatlas@gmail.com}}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+We construct a unified mathematical article for the
+RGS--PRISM--Q6--QLG research programme.  Starting from the Vesica
+Piscis chord $\sqrt3\,R$ and the balanced three-phase line
+geometry, we prove the exact identities that connect polyhedral
+geometry (icosahedron, dodecahedron, truncated icosahedron),
+the binary icosahedral spin group $2I$, the $64$-state Q6
+hexagram complex, discrete Hodge/FEEC theory, and the spectral
+response polynomial $f(x)=\tfrac12+x/120+x^2/240$.  Every theorem
+is either proved in full or certified by exact-arithmetic audit
+scripts contained in the repository.  We prove the
+Euler--Lagrange wave equation of temporal-gauge Maxwell theory
+on the cubical cochain complex, the flat Bochner--Weitzenb\"ock
+identity with explicit regularity hypotheses, the exact
+flat-Lorentzian tetrad sector, and the C3 no-go theorem for
+three-phase constitutive operators.  We do not derive the fine
+structure constant: the Pellis Golden Spheres Resonance
+expression and the De~Aquino coupling are audited as numerical
+coincidences and order-of-magnitude estimates respectively, and
+the open reconstruction problems are stated precisely.
+\end{abstract}
+
+\input{abstract_it}
+
+\noindent\textbf{Keywords:} discrete exterior calculus, FEEC,
+Hodge theory, cubical complex, Vesica Piscis, golden ratio,
+spin geometry, $SU(2)$, $2I$, tetrad, three-phase systems,
+icosahedral symmetry, response polynomial, fine-structure
+constant.
+
+\tableofcontents
+
+\input{sections/01_introduction}
+\input{sections/02_vesica}
+\input{sections/03_kristall}
+\input{sections/04_complex_spin}
+\input{sections/05_tetrad}
+\input{sections/06_polyhedra}
+\input{sections/07_q6}
+\input{sections/08_feec}
+\input{sections/09_maxwell}
+\input{sections/10_triphase}
+\input{sections/11_sixdim}
+\input{sections/12_response}
+\input{sections/13_gsr}
+\input{sections/14_deaquino}
+\input{sections/15_synthesis}
+\input{sections/16_open}
+\input{appendices/traceability}
+\input{appendices/theorem_table}
+
+\bibliographystyle{plain}
+\bibliography{bibliography/references}
+
+\end{document}

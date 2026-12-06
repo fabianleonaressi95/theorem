@@ -114,6 +114,53 @@ def test_coexact_support_single_face_vs_spill(cases):
     assert not any(s["own_face_only"] for s in sup24)
 
 
+def test_edge_regularity_conjecture(cases):
+    # every nc = 1 complex is edge-regular (single cell, uniform degree);
+    # every nc >= 2 complex is not -- matching the H = 0 pattern only
+    # jointly with r = 2
+    for key, d in cases.items():
+        nc = d["nc"]
+        assert d["edge_regular"] == (nc == 1), key
+    # refined conjecture: H = 0 requires r = 2 AND edge-regularity;
+    # (2,4) has r = 2 but is not edge-regular and fails
+    d24 = cases["2->4"]
+    assert d24["nf"] // d24["nc"] == 2
+    assert d24["edge_regular"] is False
+
+
+def test_q6_edge_degree_reference():
+    ref = ex.q6_edge_degree_reference()
+    assert ref["q6_n1"]["edge_regular"] is True
+    assert ref["q6_n1"]["edge_face_degrees"] == {"5": 192}
+    assert ref["q6_n2"]["edge_regular"] is False
+    assert ref["q6_n2"]["edge_face_degrees"] == {"2": 960, "5": 384}
+
+
+def test_skeleton_prolongation_kills_unweighted_defect(cases):
+    # the skeleton (trace) prolongation makes the UNWEIGHTED defect
+    # vanish identically for every tested pair -- the combinatorial
+    # obstruction is removed; only the mass-weighted defect remains
+    # (and it survives only at (1,2) among Whitney cases)
+    # skeleton_probe is computed in build_report; recompute per case here
+    for key, d in cases.items():
+        probe = ex.skeleton_probe(d)
+        assert probe["H_u_zero"] is True, key
+        assert probe["H_u_fro_sq"] == "0", key
+    # weighted defect of skeleton prolongation: zero at (1,2) only
+    assert ex.skeleton_probe(cases["1->2"])["H_w_zero"] is True
+    assert ex.skeleton_probe(cases["1->3"])["H_w_zero"] is False
+    assert ex.skeleton_probe(cases["2->4"])["H_w_zero"] is False
+
+
+def test_coexact_projection_solves_kernel_exception(cases):
+    # P1' = coexact projection of Whitney P1: delta_0f P1' = 0 exactly
+    # (algebra), hence H_w' = 0 for EVERY pair -- numerical certificate
+    for key, d in cases.items():
+        probe = ex.coexact_projection_probe(d)
+        assert probe["delta0f_P1p_norm"] < 1e-9, key
+        assert probe["H_w_prime_fro_norm"] < 1e-9, key
+
+
 def test_exact_witness_values(cases):
     # exact rational witnesses, not floating point
     assert ex.first_nonzero(cases["1->3"]["H_u"])["value"] == "1/9"

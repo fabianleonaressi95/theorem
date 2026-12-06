@@ -15,6 +15,8 @@ import re
 import sys
 from pathlib import Path
 
+from audit_explicit_dependencies import audit_repository
+
 ROOT = Path(__file__).resolve().parents[1]
 THEOREMS = ROOT / "theorems"
 OUT_CSV = ROOT / "docs" / "THEOREM_MASTER_REGISTER.csv"
@@ -26,7 +28,6 @@ TAXONOMY = [
 ]
 
 ID_RE = re.compile(r"^(T\d{3}|S\d{3}|B\d+-B\d+|C60[A-Z0-9_]*|EQC[-A-Z0-9]*|TSMR-[A-Z0-9]+|MQ-T\d{3}|MQM?-?\d*|Q\d|FACTOR[A-Z_]*)")
-DEP_RE = re.compile(r"\bMQ-T\d{3}\b|\bT\d{3}\b")
 SCRIPT_RE = re.compile(r"(?:scripts|tests)/[\w./() -]+\.(?:py|json|npz|npy)")
 
 
@@ -129,9 +130,24 @@ def classify(text: str, fname: str) -> tuple[str, str]:
     return "OPEN", "no status evidence found — conservative default"
 
 
-def extract_deps(text: str, self_id: str) -> list[str]:
-    deps = sorted(set(DEP_RE.findall(text)) - {self_id})
-    return deps
+def explicit_dependency_index() -> dict[str, list[str]]:
+    """Map each source card to exact target paths or explicit unresolved tokens.
+
+    Dependency metadata is parsed only from declared header fields by the
+    dedicated audit module. Incidental theorem mentions in prose are excluded.
+    """
+    """Return declared dependency paths, never incidental prose mentions."""
+    audit = audit_repository()
+    index: dict[str, set[str]] = {}
+    for item in audit["records"]:
+        source = str(item["source_path"])
+        if item["status"] == "resolved":
+            dependency = str(item["target_path"])
+        else:
+            dependency = f"{item['status']}:{item['token']}"
+        index.setdefault(source, set()).add(dependency)
+    return {source: sorted(dependencies) for source, dependencies in index.items()}
+    return {source: sorted(values) for source, values in index.items()}
 
 
 def extract_refs(text: str) -> tuple[list[str], list[str]]:
@@ -169,14 +185,18 @@ def area_of(fid: str, title: str) -> str:
 def main() -> int:
     rows = []
     uncertain = []
+    dependency_index = explicit_dependency_index()
     for path in sorted(THEOREMS.rglob("*.md")):
         text = path.read_text(encoding="utf-8", errors="replace")
         fid = card_id(path)
         title = title_of(text, path)
         status, why = classify(text, path.name)
-        deps = extract_deps(text, fid)
         scripts, tests = extract_refs(text)
         rel = path.relative_to(ROOT).as_posix()
+        deps = dependency_index.get(rel, [])
+        rel = path.relative_to(ROOT).as_posix()
+        deps = dependency_index.get(rel, [])
+        scripts, tests = extract_refs(text)
         rows.append({
             "id": fid, "record_key": path.stem, "title": title, "area": area_of(fid, title),
             "statement": "", "hypotheses": "", "status": status,

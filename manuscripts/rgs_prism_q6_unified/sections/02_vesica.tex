@@ -1,0 +1,96 @@
+%=====================================================================
+\section{The Vesica Piscis and the $\sqrt3$ structure}
+\label{sec:vesica}
+
+\subsection{The common chord}
+
+\begin{theorem}[Vesica chord]
+\label{thm:vesica}
+Let two circles of radius $R$ have centres separated by $R$.
+Their common chord has length $\sqrt3\,R$.
+\end{theorem}
+
+\begin{proof}
+Place the centres at $(0,0)$ and $(R,0)$.  A common point
+$(x,y)$ satisfies $x^2+y^2=R^2$ and $(x-R)^2+y^2=R^2$.
+Subtracting, $x=R/2$; substituting, $y^2=R^2-R^2/4=3R^2/4$.
+The half-chord is $h=\sqrt3\,R/2$ and the full chord
+$2h=\sqrt3\,R$.  Equivalently the chord subtends a central
+angle of $120^\circ$: the two radii to a common point and the
+chord form an equilateral triangle.
+\end{proof}
+
+\begin{corollary}[$\sqrt3$ as a derived, not decorative,
+quantity]
+For three unit vectors in the plane separated by $120^\circ$,
+\[
+|e_i-e_j|^2=2-2\cos120^\circ=3,
+\qquad |e_i-e_j|=\sqrt3 .
+\]
+Thus the Vesica chord and the balanced three-phase separation
+are the \emph{same} Euclidean quantity.
+\end{corollary}
+
+\begin{proof}
+Direct computation: $|e_i-e_j|^2=|e_i|^2+|e_j|^2-2e_i\cdot
+e_j=2-2\cos(2\pi/3)=3$.
+\end{proof}
+
+\begin{remark}
+This is an exact metric identity.  It does not, by itself,
+identify a physical winding geometry, derive an inductance
+matrix, or imply a constitutive law
+(repository audit \path{THREE\_PHASE\_VESICA\_SPIN\_GEOMETRY\_BRIDGE}).
+\end{remark}
+
+\subsection{Three phases as an equilateral orbit}
+
+\begin{theorem}[Balanced three-phase phasors]
+\label{thm:phasor}
+Let $z_k=R\exp(2\pi i k/3)$, $k=0,1,2$.  Then
+\[
+z_0+z_1+z_2=0,\qquad |z_j-z_k|=\sqrt3\,R\ (j\ne k).
+\]
+The phasor triangle is equilateral and its side equals the
+Vesica chord.
+\end{theorem}
+
+\begin{proof}
+$\sum_k z_k=R\sum_k\omega^k=0$ for $\omega=e^{2\pi i/3}$, a
+cube root of unity $\ne1$.  For $j\ne k$,
+$|z_j-z_k|^2=R^2(2-2\cos(2\pi/3))=3R^2$.
+\end{proof}
+
+\section{The golden ratio and the pentagon}
+
+\begin{theorem}[Pentagon fields]
+\label{thm:pentagon}
+For a regular pentagon with side $l$, diagonal $d$, circumradius
+$R$:
+\[
+\frac dl=\varphi=\frac{1+\sqrt5}{2},\qquad \varphi^2=\varphi+1,
+\qquad
+l^2=\frac{(5-\sqrt5)R^2}{2},\qquad
+d^2=\frac{(5+\sqrt5)R^2}{2}.
+\]
+With $R=1$, squared distances generate $\Q(\sqrt5)$; the complex
+coordinate field is $\Q(\zeta_5)$ (degree $4$, cyclic Galois
+group), while real Cartesian coordinates generate a degree-$4$
+real field $\Q(\sqrt5,\sqrt{10+2\sqrt5})$.
+\end{theorem}
+
+\begin{proof}
+$l=2R\sin(\pi/5)$, $d=2R\sin(2\pi/5)$; squaring and using
+$\sin^2(\pi/5)=(5-\sqrt5)/8$, $\sin^2(2\pi/5)=(5+\sqrt5)/8$
+gives the formulas.  $d/l=\sin(2\pi/5)/\sin(\pi/5)=2\cos(\pi/5)
+=(1+\sqrt5)/2=\varphi$, and $\varphi^2=\varphi+1$ follows from
+$\varphi=(1+\sqrt5)/2$.  The vertices $z_k=\zeta_5^k$ have
+minimal polynomial $x^4+x^3+x^2+x+1$, so
+$[\Q(\zeta_5):\Q]=4$ with cyclic Galois group $\Z_4$.
+\end{proof}
+
+\begin{remark}
+The Euclidean symmetry group of the pentagon is $D_5$ (order
+$10$); the field Galois group is cyclic of order $4$.  Equal
+order is absent, and the two groups must not be identified.
+\end{remark}

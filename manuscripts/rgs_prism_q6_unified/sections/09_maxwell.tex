@@ -1,0 +1,111 @@
+%=====================================================================
+\section{Discrete Maxwell theory: dynamical equations, not just
+operators}
+\label{sec:maxwell}
+
+This section gives the actual time-dependent equations of
+Maxwell theory on the cubical cochain complex, derived from an
+action principle, and certified by
+\path{scripts/audit\_unified\_maxwell\_bochner\_tetrad.py}.
+
+\subsection{Temporal gauge and the action}
+
+Let \(X\) be the solid \(3\)-cube (or any finite cubical
+complex) with cochain spaces \(C^k\) of dimensions
+\((8,12,6,1)\) for \(Q_3\).  In temporal gauge the vector
+potential is a time-dependent \(1\)-cochain
+\(A(t)\in C^1\), and the magnetic \(2\)-cochain is
+\[
+B(t)=d^1A(t)\in C^2 .
+\]
+
+\begin{definition}[Discrete Maxwell action]
+With identity constitutive matrices \(C_E=C_M=I\) (general
+positive \(M_k\)-weighted versions follow by replacing the
+inner products),
+\[
+S=\int\!dt\;\Bigl[\tfrac12\langle\dot A,\dot A\rangle
+-\tfrac12\langle d^1A,d^1A\rangle\Bigr].
+\]
+The first term is the electric energy
+\(\tfrac12|E|^2\) with \(E=-\dot A\) (temporal gauge); the
+second is the magnetic energy \(\tfrac12|B|^2\).
+\end{definition}
+
+\begin{theorem}[Maxwell wave equation on the complex]
+\label{thm:maxwellwave}
+The Euler--Lagrange equation of \(S\) is
+\[
+\boxed{\;\ddot A+(d^1)^*d^1A=0\;}
+\qquad\text{on }C^1,
+\]
+where \((d^1)^*d^1=K\) is a positive-semidefinite
+edges\(\times\)edges matrix.  The Hodge decomposition
+\(C^1=\im d^0\oplus\ker\Delta_1\oplus\im(d^1)^*\) splits the
+dynamics:
+\begin{itemize}
+\item on \(\im(d^1)^*\) (coexact sector): genuine wave
+modes with squared frequencies given by the positive
+eigenvalues of \(K=(d^1)^*d^1\);
+\item on \(\ker d^1\) (closed \(1\)-cochains): \(B=d^1A=0\),
+so \(K A=0\) and \(\ddot A=0\): non-propagating, at most
+linearly growing modes;
+\item on \(\ker\Delta_1\) (harmonic): static zero modes.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+The Lagrangian is \(L=\tfrac12\dot A^{T}\dot A-\tfrac12
+(d^1A)^T(d^1A)\).  Then \(\partial L/\partial\dot A=\dot A\) and
+\(\partial L/\partial A=-(d^1)^*d^1A\); the Euler--Lagrange
+equation \(\frac{d}{dt}\frac{\partial L}{\partial\dot A}
+-\frac{\partial L}{\partial A}=0\) gives
+\(\ddot A+(d^1)^*d^1A=0\).  The spectral split follows because
+\(\ker K=\ker d^1\): if \(d^1A=0\) then \(KA=0\) and
+\(\ddot A=0\); on the orthogonal complement
+\(\im(d^1)^*\), \(K\) is positive definite, giving oscillatory
+modes.  All steps verified symbolically in the audit.
+\end{proof}
+
+\begin{theorem}[Exact mode counts on \(Q_3\)]
+\label{thm:maxwellcounts}
+For the solid \(3\)-cube, \(\dim C^1=12\), \(\operatorname{rank} d^1=5\),
+\(\dim\ker d^1=7\), so Maxwell theory has \(5\) propagating
+edge modes and \(7\) closed (non-propagating) modes.  The
+boundary ranks are \(\operatorname{rank}\partial_1=7\),
+\(\operatorname{rank}\partial_2=5\),
+\(\operatorname{rank}\partial_3=1\).
+\end{theorem}
+
+\begin{proof}[Proof status]
+Certified exactly by
+\path{scripts/audit\_unified\_maxwell\_bochner\_tetrad.py}
+(boundary ranks and kernel dimension over \(\Q\)); the mode
+interpretation follows from Theorem~\ref{thm:maxwellwave}.
+\end{proof}
+
+\begin{remark}[Harmonic modes are not photons]
+The M3-orbit audit
+\path{audit\_m3\_maxwell\_harmonic\_constitutive\_reduction.py}
+shows that on its \(256\)-edge complex the three harmonic
+\(H^1\) modes satisfy \(D_1H=0\) exactly: they have zero
+magnetic energy and obey \(M_\alpha\ddot q=0\), i.e.\ they are
+flat cohomological zero modes, not finite-frequency propagating
+photon modes.  This is correct Maxwell behaviour, not a defect.
+\end{remark}
+
+\subsection{Constitutive matrices}
+
+The generalization to nontrivial media replaces \(I\) by
+positive-definite constitutive matrices \(C_E\) (edge Hodge)
+and \(C_M\) (face Hodge):
+\[
+S=\int\!dt\;\Bigl[\tfrac12\langle\dot A,C_E\dot A\rangle
+-\tfrac12\langle d^1A,C_Md^1A\rangle\Bigr],
+\qquad
+C_E\ddot A+(d^1)^*C_Md^1A=0 .
+\]
+Positivity \(C_E,C_M\succ0\) gives a well-posed hyperbolic
+system with conserved energy
+\(E=\tfrac12\langle\dot A,C_E\dot A\rangle+\tfrac12
+\langle d^1A,C_Md^1A\rangle\).
