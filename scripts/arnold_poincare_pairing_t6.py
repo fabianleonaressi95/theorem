@@ -124,6 +124,13 @@ def main():
         r = np.linalg.matrix_rank(P, tol=1e-8)
         print(f"   pairing {p}x{q}: shape {P.shape}, rank {r} "
               f"({time.time()-t1:.1f}s)  NONDEGENERATE={r == bp}")
+        # star^2 on H^p: star_p matrix = P.T (H^p->H^q),
+        # star_q matrix = (-1)^{pq} P ; composition gives
+        # star^2|H^p = (-1)^{pq} P P^T, expected (-1)^{p(n-p)} I
+        S2 = ((-1) ** (p * q)) * (P @ P.T)
+        expect = (-1) ** (p * (n - p))
+        err = float(np.abs(S2 - expect * np.eye(P.shape[0])).max())
+        print(f"   star^2|H^{p}: err vs ({expect:+d})I = {err:.2e}")
 
 
 if __name__ == "__main__":
