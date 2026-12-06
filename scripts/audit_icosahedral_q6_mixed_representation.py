@@ -750,3 +750,9 @@ def audit_equivariant_chain_map():
         "source_cycle_space_dimension": 129,
         "transferred_source_cycle_rank": 0,
     }
+
+
+if __name__ == "__main__":
+    print("equivariant_chain_map:")
+    for key, value in audit_equivariant_chain_map().items():
+        print(f"{key}: {value}")
