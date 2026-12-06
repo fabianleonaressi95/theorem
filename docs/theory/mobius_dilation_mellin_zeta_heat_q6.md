@@ -257,3 +257,40 @@ The reverse convolution is the same. Therefore these kernels are exact two-sided
 **Crucial limitation:** the integer labels, divisibility relation, and classical \(\mu(n)\) are still external arithmetic input. This result does **not** show that Q6 incidence, its automorphism group, or its refinement maps discover the primes or derive the Möbius function. That stronger intrinsic-generation problem remains open.
 
 The exact rational coefficient audit is implemented in `audits/q6_divisor_incidence.py`, with tests in `tests/test_q6_divisor_incidence.py` and a reproducibility note in `research/Q6_DIVISOR_INCIDENCE_MOBIUS_AUDIT_2026-12-06.md`.
+
+## 12. Rational cubical refinement tower and the geometric divisibility poset
+
+The previous sections coupled the Q6 heat scale semigroup to the classical divisibility-poset Möbius inverse. We can now realize that poset geometrically by rational cubical subdivisions of the same six-cube.
+
+Let Q=[0,1]^6, and let K_n be its product grid with n equal intervals in each coordinate. Its number of k-cells is
+\[
+\#K_n^{(k)}={6\choose k}n^k(n+1)^{6-k}.
+\]
+For n=1, the dimensions in degrees 0, 1, 2 are exactly 64, 192, 240, the Q6 square 2-skeleton. The level-n grids are refinements of the same cube.
+
+The one-dimensional vertex set is V_n={j/n: 0<=j<=n}. Exact rational containment gives
+\[
+V_n\subseteq V_m\Longleftrightarrow n\mid m.
+\]
+Therefore K_n refines K_m precisely when n divides m. This realizes the divisibility order as a geometric grid-refinement order.
+
+For one coordinate, subdivision by a sends vertex j to aj and an oriented edge to
+\[
+S_a([j,j+1])=\sum_{r=0}^{a-1}[aj+r,aj+r+1].
+\]
+Taking the sixfold tensor product and restricting to degrees 0,1,2 gives exact integer chain maps satisfying
+\[
+\partial S_a=S_a\partial,\qquad S_b^{(an)}S_a^{(n)}=S_{ab}^{(n)}.
+\]
+The audit checks these identities cell-by-cell for factors 2 and 3, including 1->2->6, 1->3->6 and 2->4->12.
+
+The incidence Möbius function is computed from the geometric order alone:
+\[
+\mu_{ref}(n,n)=1,\qquad
+\mu_{ref}(n,m)=-\sum_{n\preceq r\prec m}\mu_{ref}(n,r).
+\]
+The recursion does not use a prime sieve or factor m/n. On tested intervals it agrees with arithmetic mu(m/n); e.g. mu_ref(1,4)=0 and mu_ref(1,6)=1.
+
+**Strengthened conclusion:** after choosing the uniform rational refinement tower, the Möbius coefficients are recovered as the incidence inverse of the geometric scale poset; they need not be supplied as a precomputed arithmetic sequence. **Remaining limitation:** the unscaled Q6 complex does not itself select the family of integer uniform subdivisions, so the scale labels remain input. This is not a prime-prediction theorem.
+
+Implementation: audits/q6_cubical_refinement_poset.py. Tests: tests/test_q6_cubical_refinement_poset.py. Independent report: research/Q6_CUBICAL_REFINEMENT_MOBIUS_AUDIT_2026-12-06.md. The refinement maps are chain maps; their compatibility with the existing standard-inner-product Hodge Laplacians remains open and requires a separate mass-transfer theorem.
