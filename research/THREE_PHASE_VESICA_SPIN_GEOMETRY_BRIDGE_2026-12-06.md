@@ -229,3 +229,8 @@ The audit uses exact rational arithmetic in \(\mathbb Q(\sqrt3)\) for the quater
 5. **GSR / fine-structure constant:** no coefficient \(360,-2,1\), no \(\varphi\)-weight, and no exponent \(5\) is derived by the three theorems in this note. PEL-01–PEL-03 and PEL-07–PEL-11 remain separate acceptance gates.
 
 The correct next physical calculation is therefore not to insert \(\sqrt3\) into a fitted expression. It is to derive the actual three-phase electromagnetic operator from the field or circuit geometry, then ask whether its spin lift and \(2I\) symmetry constrain its spectrum.
+
+
+### Additional exact covariance regression
+
+The finite audit also checks the local gauge-cancellation identity with rational (2\times2) matrices: for an invertible fibre change (S), its derivative (dS), and (\Omega'=S\Omega S^{-1}-(dS)S^{-1}), it verifies exactly that (D'\psi'=S D\psi) and (\gamma'D'\psi'=S\gamma D\psi). This checks the algebraic covariance mechanism used in Theorem III; it is not a realization of the full four-dimensional Clifford representation or a numerical solution of a curved-spacetime Dirac equation.
