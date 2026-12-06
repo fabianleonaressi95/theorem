@@ -66,9 +66,10 @@ def torus_cells(n):
 
 def coboundary_t(alpha, cells_by_dim, p):
     """delta alpha on T^n: for each (p+1)-cell tau,
-    (d alpha)(tau) = sum_i (-1)^{i+1} [alpha(tau|_{x_i=1})
-                                    - alpha(tau|_{x_i=0}]
-    i = 1-based position of edge axis in sorted order (Arnold 2.2.11).
+    (d alpha)(tau) = sum_i (-1)^i [alpha(tau|_{x_i=1})
+                                - alpha(tau|_{x_i=0}]
+    i = 0-based position of edge axis in sorted order; this equals
+    Arnold's (-1)^{i+1} with 1-based i (Def. 2.2.11 boundary sign).
     Faces keep edge indices; the restricted axis becomes a vertex whose
     level is read through the edge orientation."""
     out = {}
@@ -84,7 +85,7 @@ def coboundary_t(alpha, cells_by_dim, p):
                 vf[a] = lvl
                 ef = {b: e for b, e in efree.items() if b != a}
                 cid = cell_id(vf.items(), ef.items())
-                val += ((-1) ** (i + 1)) * sgn * alpha.get(cid, 0.0)
+                val += ((-1) ** i) * sgn * alpha.get(cid, 0.0)
         if val != 0.0:
             out[tau] = val
     return out
@@ -104,7 +105,7 @@ def facet_incidence(tau, cells_by_dim):
             vf[a] = lvl
             ef = {b: e for b, e in efree.items() if b != a}
             cid = cell_id(vf.items(), ef.items())
-            res.append((cid, ((-1) ** (i + 1)) * sgn))
+            res.append((cid, ((-1) ** i) * sgn))
     return res
 
 
