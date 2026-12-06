@@ -111,7 +111,7 @@ python experiments/networking/q6_64_fabric_inferential.py --self-test
 python experiments/networking/q6_64_fabric_inferential.py --seeds 30 --draws 20000
 \`\`\`
 
-The self-test checks the exact 64/192/240 counts, all 192 edge-to-face incidences, and all 4096 ordered source/destination Q6 routes. The workflow uploads the raw per-flow CSV, run summaries and JSON inference report.
+The self-test checks the exact 64/192/240 counts, all 192 edge-to-face incidences, and all 4096 ordered source/destination Q6 routes. The workflow uploads the raw per-flow CSV, run summaries and JSON inference report. In the replicated traffic artifact, all 240 face IDs are actually exercised: 7,680 Q6 flow records contain 9,231 face-routing decisions spanning the complete face set.
 
 **Interpretive limit:** independent seeds quantify stochastic variability of this specified simulator. They do not measure hardware manufacturing variability, real network traffic variability, or the effect of omitted switch arbitration, finite buffers, packet sizes, link bandwidths, flow control and physical topology. Hardware claims require calibration and repeated measurements on a real implementation.
 
