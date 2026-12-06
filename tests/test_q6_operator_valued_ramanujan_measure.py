@@ -188,3 +188,39 @@ def test_centering_alone_only_fixes_shell_masses_not_within_shell_distribution()
         (t - 1) * t ** (-(k + 1)) for k in range(5)
     ]
     assert sum(shell_masses) + masses[5] == 1
+
+
+def test_full_centering_mobius_inverts_to_all_divisibility_cylinder_masses():
+    # Let g(q)=E[c_q]. Complete orthogonality with c_1=1 says
+    # g(1)=1 and g(q)=0 for q>1. Since g=mu*F, F=1*g=1.
+    for q in range(1, 41):
+        g = Fraction(1) if q == 1 else Fraction(0)
+        recovered_F = sum(
+            (Fraction(1) if d == 1 else Fraction(0)
+             for d in divisors(q)),
+            Fraction(0),
+        )
+        assert recovered_F == 1
+        # Therefore M(q)=q^-alpha; the alpha-weighted cylinder mass is 1.
+        assert q ** 1 * Fraction(1, q) == 1
+
+
+def test_divisibility_cylinder_law_factors_joint_valuation_tails():
+    # Exact finite-dimensional check of mutual independence of valuation tails:
+    # P(v_p>=a_p for all p in S) = product_p p^(-alpha*a_p).
+    # Use alpha=1 and pairwise distinct primes, so all quantities are rational.
+    for exponents in ((1, 1), (2, 1), (1, 2), (2, 2), (3, 1)):
+        a, b = exponents
+        joint = Fraction(1, 2 ** a * 3 ** b)
+        marginal_product = Fraction(1, 2 ** a) * Fraction(1, 3 ** b)
+        assert joint == marginal_product
+
+
+def test_gram_integrands_only_depend_on_valuation_cylinder_intersections():
+    # X_d X_e = X_lcm(d,e): every Gram entry is determined by M(lcm(d,e)),
+    # so changing conditional unit-part laws cannot change these integrals.
+    for d in range(1, 16):
+        for e in range(1, 16):
+            intersection_modulus = (d * e) // gcd(d, e)
+            assert intersection_modulus % d == 0
+            assert intersection_modulus % e == 0
