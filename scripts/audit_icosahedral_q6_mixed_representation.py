@@ -438,3 +438,212 @@ if __name__ == "__main__":
     result = run_audit()
     for key, value in result.items():
         print(f"{key}: {value}")
+
+
+def _q6_vertex_permutation(block):
+    """Cyclically rotate bit positions in the lower (0) or upper (1) trigram."""
+    permutation = []
+    for n in range(64):
+        bits = tuple((n >> (5-k)) & 1 for k in range(6))
+        offset = 0 if block == 0 else 3
+        triple = bits[offset:offset+3]
+        rotated = (triple[2], triple[0], triple[1])
+        out = list(bits)
+        out[offset:offset+3] = rotated
+        m = 0
+        for bit in out:
+            m = (m << 1) | bit
+        permutation.append(m)
+    return permutation
+
+
+def _source_q6_edges_and_faces():
+    """Oriented cubical 1- and 2-cells of the six-cube 2-skeleton."""
+    edges = []
+    edge_index = {}
+    for base in range(64):
+        for axis in range(6):
+            if ((base >> (5-axis)) & 1) == 0:
+                edge_index[(base, axis)] = len(edges)
+                edges.append((base, axis))
+
+    B1 = np.zeros((64, len(edges)), dtype=float)
+    for k, (base, axis) in enumerate(edges):
+        head = base | (1 << (5-axis))
+        B1[base, k] = -1
+        B1[head, k] = 1
+
+    faces = []
+    for i in range(6):
+        for j in range(i+1, 6):
+            for base in range(64):
+                if ((base >> (5-i)) & 1) or ((base >> (5-j)) & 1):
+                    continue
+                faces.append((base, i, j))
+    assert len(edges) == 192 and len(faces) == 240
+
+    B2 = np.zeros((len(edges), len(faces)), dtype=float)
+    for k, (base, i, j) in enumerate(faces):
+        bi = base | (1 << (5-i))
+        bj = base | (1 << (5-j))
+        B2[edge_index[(base, i)], k] += 1
+        B2[edge_index[(bi, j)], k] += 1
+        B2[edge_index[(bj, i)], k] -= 1
+        B2[edge_index[(base, j)], k] -= 1
+    assert np.linalg.norm(B1 @ B2) == 0
+    return edges, faces, edge_index, B1, B2
+
+
+def _signed_edge_action(edges, edge_index, vertex_permutation):
+    """Induced signed permutation on oriented cube edges."""
+    p = np.zeros((len(edges), len(edges)), dtype=float)
+    for source_index, (base, axis) in enumerate(edges):
+        tail = base
+        head = base | (1 << (5-axis))
+        mt, mh = vertex_permutation[tail], vertex_permutation[head]
+        target_base = min(mt, mh)
+        differing = mt ^ mh
+        target_axis = 5 - int(np.log2(differing))
+        target_index = edge_index[(target_base, target_axis)]
+        sign = 1 if mt < mh else -1
+        p[target_index, source_index] = sign
+    return p
+
+
+def _soccer_product_graph_and_actions(induced):
+    """1-skeleton of (truncated-icosahedron) x (three-cycle)."""
+    _, graph = _truncated_icosahedron_graph()
+    spatial_edges = sorted(
+        (i, j) for i, neighbors in enumerate(graph)
+        for j in neighbors if i < j
+    )
+    assert len(spatial_edges) == 90
+
+    # Vertex ordering agrees with np.kron(spatial, internal): (v,a).
+    vertex_index = lambda v, a: 3*v + a
+    edge_cells = []
+    edge_index = {}
+    # Spatial edges at each of the three internal vertices.
+    for a in range(3):
+        for i, j in spatial_edges:
+            edge_index[("sp", i, j, a)] = len(edge_cells)
+            edge_cells.append(("sp", i, j, a))
+    # Internal cycle edges, oriented a -> a+1 mod 3.
+    for v in range(60):
+        for a in range(3):
+            edge_index[("int", v, a)] = len(edge_cells)
+            edge_cells.append(("int", v, a))
+    assert len(edge_cells) == 450
+
+    B1 = np.zeros((180, 450), dtype=float)
+    for k, cell in enumerate(edge_cells):
+        if cell[0] == "sp":
+            _, i, j, a = cell
+            B1[vertex_index(i, a), k] = -1
+            B1[vertex_index(j, a), k] = 1
+        else:
+            _, v, a = cell
+            B1[vertex_index(v, a), k] = -1
+            B1[vertex_index(v, (a+1) % 3), k] = 1
+
+    # Spatial action on the 180 vertices and 450 oriented edges.
+    S0sp = np.zeros((180, 180), dtype=float)
+    S1sp = np.zeros((450, 450), dtype=float)
+    for v in range(60):
+        for a in range(3):
+            S0sp[vertex_index(induced[v], a), vertex_index(v, a)] = 1
+    for k, cell in enumerate(edge_cells):
+        if cell[0] == "sp":
+            _, i, j, a = cell
+            mi, mj = induced[i], induced[j]
+            lo, hi = min(mi, mj), max(mi, mj)
+            target = edge_index[("sp", lo, hi, a)]
+            S1sp[target, k] = 1 if mi < mj else -1
+        else:
+            _, v, a = cell
+            S1sp[edge_index[("int", induced[v], a)], k] = 1
+
+    # Internal action: rotate the three copies and the oriented 3-cycle.
+    S0int = np.zeros((180, 180), dtype=float)
+    S1int = np.zeros((450, 450), dtype=float)
+    for v in range(60):
+        for a in range(3):
+            S0int[vertex_index(v, (a+1) % 3), vertex_index(v, a)] = 1
+    for k, cell in enumerate(edge_cells):
+        if cell[0] == "sp":
+            _, i, j, a = cell
+            S1int[edge_index[("sp", i, j, (a+1) % 3)], k] = 1
+        else:
+            _, v, a = cell
+            S1int[edge_index[("int", v, (a+1) % 3)], k] = 1
+
+    assert np.linalg.norm(B1 @ S1sp - S0sp @ B1) < TOL
+    assert np.linalg.norm(B1 @ S1int - S0int @ B1) < TOL
+    assert np.linalg.norm(S0sp @ S0int - S0int @ S0sp) < TOL
+    return B1, S0sp, S0int, S1sp, S1int
+
+
+def audit_equivariant_chain_map():
+    """Construct and audit a degree-0/1 chain map; degree 2 is zero.
+
+    This is deliberately the canonical minimum-norm lift.  It maps every
+    Q6 edge cycle to zero, so it is NOT a Hodge-harmonic or 2-cell transfer.
+    """
+    model = build_model()
+    J = model["J"]
+    induced = [
+        next(i for i in range(60) if abs(model["R"][i, j]) > 0.5)
+        for j in range(60)
+    ]
+    source_edges, source_faces, source_edge_index, B1q, B2q = (
+        _source_q6_edges_and_faces()
+    )
+    B1m, S0sp, S0int, S1sp, S1int = (
+        _soccer_product_graph_and_actions(induced)
+    )
+
+    # Q6 vertex and signed edge actions.
+    pL = _q6_vertex_permutation(0)
+    pU = _q6_vertex_permutation(1)
+    U0L = np.zeros((64, 64), dtype=float)
+    U0U = np.zeros((64, 64), dtype=float)
+    for j in range(64):
+        U0L[pL[j], j] = 1
+        U0U[pU[j], j] = 1
+    U1L = _signed_edge_action(source_edges, source_edge_index, pL)
+    U1U = _signed_edge_action(source_edges, source_edge_index, pU)
+
+    assert np.linalg.norm(B1q @ U1L - U0L @ B1q) < TOL
+    assert np.linalg.norm(B1q @ U1U - U0U @ B1q) < TOL
+    assert np.linalg.norm(B1q @ B2q) < TOL
+    assert np.linalg.norm(S0sp @ J - J @ U0L) < TOL
+    assert np.linalg.norm(S0int @ J - J @ U0U) < TOL
+
+    # The target product graph is connected, so im(B1m) is the
+    # codimension-one zero-sum subspace.  J maps the Q6 constant vector
+    # to the target constant vector, hence the following lift exists.
+    F1 = np.linalg.pinv(B1m) @ J @ B1q
+    residual_chain = np.linalg.norm(B1m @ F1 - J @ B1q)
+    residual_cycle = np.linalg.norm(F1 @ B2q)
+    residual_sp = np.linalg.norm(S1sp @ F1 - F1 @ U1L)
+    residual_int = np.linalg.norm(S1int @ F1 - F1 @ U1U)
+
+    # The canonical lift factors through the vertex boundary, and
+    # therefore annihilates all source 1-cycles (including face boundaries).
+    assert residual_chain < 1e-8
+    assert residual_cycle < 1e-8
+    assert residual_sp < 1e-8
+    assert residual_int < 1e-8
+
+    return {
+        "source_chain_dimensions": [64, 192, 240],
+        "target_product_chain_dimensions": [180, 450, 366],
+        "source_boundary_squared_residual": float(np.linalg.norm(B1q @ B2q)),
+        "degree_1_chain_map_residual": float(residual_chain),
+        "face_boundary_annihilation_residual": float(residual_cycle),
+        "spatial_equivariance_residual": float(residual_sp),
+        "internal_equivariance_residual": float(residual_int),
+        "degree_2_map": "zero map (not a Hodge transfer)",
+        "source_cycle_space_dimension": 129,
+        "transferred_source_cycle_rank": 0,
+    }
