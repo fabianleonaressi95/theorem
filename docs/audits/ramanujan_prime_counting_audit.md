@@ -91,15 +91,16 @@ The historical statement about Hardy and Littlewood in 1914 needs a precise prim
 
 The finite quantity computed in the PDF is
 \[
-T_K(x)=\sum_{\substack{1\le m\le K\\\mu(m)\ne0}}
-\frac{\mu(m)}m
+T(x)=\sum_{m\in S}\frac{\mu(m)}m
 \int_{\mu_S}^{x^{1/m}}\frac{dt}{\log t},
 \]
-with a document-specific stopping rule based on the endpoint crossing mu_S.
+where S is the finite set of square-free indices retained by the source's practical stopping rule.
+
+The source's practical rule is not simply “stop when x^(1/m) crosses mu_S”. It includes the first retained term for which the **unweighted** offset-li integral drops below 1, and then stops. For example, at x=24 it retains m=1,2,3,5, producing approximately 8.553728. The zero-crossing x^(1/m)=mu_S is a separate condition ensuring that the offset integral has not become negative.
 
 This is a finite heuristic approximation, not the exact Mobius inversion formula and not a convergent infinite series obtained by simply replacing J with li. A term becoming smaller than one does not prove that the remaining tail is negligible. A rigorous error estimate needs a bound for J(y)-L(y) and control of the accumulated weighted remainder.
 
-The cutoff x^(1/m)=mu_S is a zero crossing of the chosen offset integral, not an optimal-truncation theorem.
+The cutoff is a practical prescription in the letter, not an optimal-truncation theorem with a proved error bound.
 
 ## 8. Asymptotic expansion of li
 
@@ -113,7 +114,7 @@ The formal factorial series diverges if continued indefinitely. Truncating near 
 
 ## 9. Reproducible checks and status
 
-The companion script scripts/ramanujan_prime_audit.py computes exact pi(n) by a sieve, the finite Soldner-offset-li truncation term by term, and the Gram series R(n). These are numerical checks, not proofs.
+The companion script scripts/ramanujan_prime_audit.py computes exact pi(n) by a sieve, the source's finite Soldner-offset-li truncation term by term, and the Gram series R(n). These are numerical checks, not proofs.
 
 No numerical proximity among 1729, 4096, phi, zeta(2), or prime counts establishes an algebraic or physical law. Such observations remain exploratory until an exact identity or theorem is proved.
 
