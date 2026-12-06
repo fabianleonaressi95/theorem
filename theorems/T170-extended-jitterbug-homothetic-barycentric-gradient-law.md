@@ -12,7 +12,7 @@ V=\{(\pm r,0,0),(0,\pm r,0),(0,0,\pm r)\},
 \]
 and faces indexed by \(s=(s_x,s_y,s_z)\in\{\pm1\}^3\):
 \[
-F_s=\{x:s_xx_1+s_yx_2+s_zz_3=r\}.
+F_s=\{x:s_xx_1+s_yx_2+s_zx_3=r\}.
 \]
 The outward unit normal and face centroid are
 \[
@@ -158,7 +158,7 @@ all pairwise landmark distances scale by \(\lambda\). For a similarity that also
 \[
 x_i(\lambda)=b+\lambda R x_i(1),\qquad R\in SO(3),
 \]
-the same distance criterion holds. Conversely, for a nondegenerate labelled landmark set, equality of all pairwise distances up to one positive factor implies congruence after scaling (up to a rigid motion); it does not identify a fixed homothety centre or exclude a reflection unless orientation is checked separately.
+the same distance criterion holds. Conversely, for a labelled landmark set affinely spanning R^3, equality of all pairwise distances up to one positive factor implies congruence after scaling (up to a rigid motion); it does not identify a fixed homothety centre or exclude a reflection unless orientation is checked separately.
 
 Under \(x\mapsto b+\lambda Rx\),
 \[
