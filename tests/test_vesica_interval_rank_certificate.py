@@ -6,7 +6,7 @@ import sympy as sp
 from scripts.audit_vesica_interval_rank_certificate import (
     T, LOWER, UPPER, assert_positive_on_interval,
     build_polynomial_jacobian, to_poly_matrix, choose_minor,
-    excludes_zero, exact_positive_lower_bound,
+    excludes_zero, exact_positive_lower_bound, certify,
 )
 
 
@@ -45,6 +45,22 @@ class IntervalRankCertificateTests(unittest.TestCase):
         self.assertGreater(
             mp.mpf(exact_positive_lower_bound(tiny_positive)), 0
         )
+
+    def test_local_minor_cover_certifies_constant_rank_lower_bound(self):
+        # A rank-113 polynomial matrix has a constant nonzero 113x113 minor.
+        # This exercises the adaptive cover independently of the geometric model.
+        mp.iv.dps = 40
+        zero = ()
+        one = ((0, sp.Rational(1)),)
+        matrix = [[one if i == j and i < 113 else zero for j in range(120)]
+                  for i in range(120)]
+        accepted, failed = certify(matrix, max_depth=2)
+        self.assertFalse(failed)
+        self.assertTrue(accepted)
+        self.assertEqual(accepted[0]["lo"], float(LOWER))
+        self.assertEqual(accepted[-1]["hi"], float(UPPER))
+        self.assertEqual(len(accepted[0]["minor_rows"]), 113)
+        self.assertEqual(len(accepted[0]["minor_columns"]), 113)
 
     def test_positive_polynomial_root_check_rejects_zero(self):
         with self.assertRaises(ValueError):
