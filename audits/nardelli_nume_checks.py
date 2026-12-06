@@ -92,7 +92,10 @@ def main() -> None:
         "cmmi_difference_from_declared": cmmi - 1.6181840272,
         "claimed_derivative_expression": derivative_claim,
         "claimed_derivative_decimal": 0.0423,
-        "page46_rounded_reconstruction": page46,\n        "de_aquino_critical_abs_xi": de_aquino_critical_xi(),\n        "de_aquino_mass_ratio_at_threshold": de_aquino_mass_ratio(de_aquino_critical_xi()),\n        "de_aquino_mass_ratio_at_zero_momentum": de_aquino_mass_ratio(0.0),
+        "page46_rounded_reconstruction": page46,
+        "de_aquino_critical_abs_xi": de_aquino_critical_xi(),
+        "de_aquino_mass_ratio_at_threshold": de_aquino_mass_ratio(de_aquino_critical_xi()),
+        "de_aquino_mass_ratio_at_zero_momentum": de_aquino_mass_ratio(0.0),
     }
     print(json.dumps(report, indent=2, sort_keys=True))
 
