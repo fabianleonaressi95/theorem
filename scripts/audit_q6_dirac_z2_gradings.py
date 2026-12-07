@@ -10,6 +10,14 @@ Three independent involutions, all ANTICOMMUTING with D_Q6
   O3 = I    (x) G_* spinor chirality Gamma_* of T149
 while O1*O2 COMMUTES with D (bosonic product).
 
+Spin(6) lift candidate (antipode x->-x is -I_6 in SO(6), det=+1,
+central; its spin lift is the Clifford volume element ~Gamma_*):
+  U_R = P_v (x) Gamma_*  COMMUTES with D_Q6 exactly, U_R^2 = I,
+unitary. This is the geometrically natural lift of the antipodal
+isometry to the spinor bundle — a Dirac symmetry, not a new
+chirality. Also G_v (x) Gamma_* commutes (even number of
+anticommuting factors); P_v G_v (x) Gamma_* anticommutes.
+
 This is the fermionic-side analogue of the edge-space grading J1:
 J1 commutes with the Hodge operator A1 (bosonic Laplacian-type),
 while its vertex shadow P_v anticommutes with D_Q6 — the
@@ -18,7 +26,12 @@ this corresponds to remains OPEN (needs the Lorentzian frame).
 """
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.audit_q6_clifford_graph_dirac import (
     graph_dirac, chirality, gamma6, q6_bits)
@@ -52,6 +65,23 @@ def run():
     }
     # also: vertex parity vs antipode commute? (6 even => yes)
     out["Pv_Gv_commute"] = float(np.linalg.norm(Pv @ Gv - Gv @ Pv))
+    # Spin(6) lift candidates: products of two anticommuting
+    # involutions commute with D (even count of anticommuting
+    # factors).
+    gstar = ops["Gamma_star_chirality"]
+    lifts = {
+        "U_R_Pv_x_Gstar": ops["P_v_antipode"] @ gstar,
+        "Gv_x_Gstar": ops["G_v_weight_parity"] @ gstar,
+        "PvGv_x_Gstar": prod @ gstar,
+    }
+    out["spin6_lifts"] = {}
+    for nm, U in lifts.items():
+        out["spin6_lifts"][nm] = {
+            "commutator_norm": float(np.linalg.norm(U @ D - D @ U)),
+            "anticommutator_norm": float(np.linalg.norm(U @ D + D @ U)),
+            "involution": bool(np.allclose(U @ U, np.eye(512))),
+            "unitary": bool(np.allclose(U @ U.conj().T, np.eye(512))),
+        }
     return out
 
 

@@ -195,20 +195,37 @@ arithmetic (`scripts/certify_q6_antipode_chain_map.py`, artifact
 
 Verified exactly over Q:
 
-    J1 d0 = d0 J0,   J2 d1 = d1 J1      (chain maps)
-    J_k^2 = I,  k=0,1,2                (involutions)
-    J_k^T M_k J_k = M_k,  k=0,1,2      (mass isometries)
-    [J1, A1] = 0,  J1^T A1 J1 = A1      (Hodge covariance)
-    [J1, G_2] ~ 6e-15                   (energy-excess covariance)
+    J1 d0 = d0 J0,   J2 d1 = d1 J1      (chain maps, exact over Z)
+    J_k^2 = I,  k=0,1,2                (involutions, exact over Z)
+    J_k^T M_k J_k = M_k,  k=0,1,2      (mass isometries, exact over Q)
+    [J1, A1] = 0,  J1^T A1 J1 = A1      (Hodge covariance, exact over Q)
+    [J1, G_2] ~ 6e-15                   (NUMERIC ONLY — float residual,
+                                         not part of the exact certificate)
 
 Spectral grading: `J1` acts as scalar `s_lambda = +/-1` on EACH of
 the 11 pencil eigenspaces. STRONG certificate
-(`scripts/certify_q6_antipode_grading_modp.py`, three ~2^20 primes):
-spectrum moments reproduce multiplicities
-`[6,15,40,15,45,20,24,15,5,6,1]`, `m(M1^{-1}A1)=0`, and
-`J1 = p(M1^{-1}A1)` as MATRICES mod p, where `p` is the degree-10
-interpolant of `(lambda_i, s_i)` — so the grading is a polynomial
-in the Hodge operator, not merely an observed eigenvalue pattern.
+(`scripts/certify_q6_antipode_grading_modp.py`): spectrum moments
+reproduce multiplicities `[6,15,40,15,45,20,24,15,5,6,1]`,
+`m(M1^{-1}A1)=0`, and `J1 = p(M1^{-1}A1)` as MATRICES modulo
+ELEVEN ~2^20 primes (3 original + 8 extended), where `p` is the
+EXPLICIT rational interpolant of `(lambda_i, s_i)` — all 11
+eigenvalues are rational, so `p in Q[t]` has exact rational
+coefficients (degree 10; `audits/Q6_J1_POLY_RATIONAL_COEFFS.json`).
+The grading is therefore a polynomial in the Hodge operator
+modulo every tested prime.
+
+EXACT-Q status — CONFIRMED
+(`scripts/certify_q6_J1_eigenspace_exact.py`, artifact
+`audits/Q6_J1_EIGENSPACE_EXACT.json`, ~9 min): since (A1, M1) is a
+symmetric positive-definite pencil it is diagonalizable, the 11
+rational eigenvalues exhaust the spectrum (sum m_i = 192), and
+`J1 = p(H)` over Q is EQUIVALENT to `J1|_{E_i} = s_i I` on each
+`E_i = ker_Q(A1 - lambda_i M1)`.  Fraction-free Bareiss
+elimination gives, for every sector: nullity = multiplicity,
+kernel residual exactly 0, and `(J1 - s_i I) v = 0` on a full
+Q-basis (`bad_vectors = 0` for all 11).  So `J1 = p(M1^{-1}A1)`
+holds as a matrix identity over Q — the modular checks are now
+a corroborating certificate, not the primary evidence.
 Sign pattern for J1 (negative of the earlier G=P_e D gauge):
 exact sectors alternate `-,+,-,+,-,+` (= `(-1)^k` on the weight-k
 vertex image, matching T173's transported grading); coexact
@@ -229,6 +246,15 @@ exactly 0.0 on the 512-dim Clifford graph Dirac `D_Q6` of T149):
   (spinor chirality). Their product `P_v G_v (x) I` COMMUTES
   with `D_Q6` (bosonic combination), and `[P_v, G_v]=0` because
   dim Q6 = 6 is even.
+- Spin(6) lift candidate: the antipode `x -> -x` is `-I_6 in SO(6)`
+  (det = +1, central), whose spin lift is the Clifford volume
+  element ~`Gamma_*`. The natural lifted operator on sections is
+  `U_R = P_v (x) Gamma_*`: it COMMUTES with `D_Q6` exactly
+  (`[U_R,D]=0`, residual 0.0), `U_R^2 = I`, unitary — the
+  expected behavior of a geometric isometry lifted to the spinor
+  bundle (a Dirac symmetry, not an independent chirality).
+  `G_v (x) Gamma_*` also commutes; `P_v G_v (x) Gamma_*`
+  anticommutes (odd count of anticommuting factors).
 - So the Z2 carried by `J1` has the correct algebraic role on
   BOTH sides: it COMMUTES with the Hodge/Laplacian operator
   `A1` on edge cochains (bosonic side) while its vertex shadow
@@ -240,9 +266,11 @@ exactly 0.0 on the 512-dim Clifford graph Dirac `D_Q6` of T149):
   T148. The grading is weight parity, not yet spinor chirality
   `Gamma_*` itself — they are independent Z2's on the 512 space.
   The Lorentzian 6D->4D frame lift (T163/T169) is required to
-  decide.
+  decide. Whether `J1` corresponds to `P_v`, `Gamma_*`, or the
+  combined `U_R` on the spinorial side is the next precise
+  question.
 
-### Polynomial-coefficient analysis### Polynomial-coefficient analysis
+### Polynomial-coefficient analysis
 
 Writing G_n = Σ_{j=0}^{10} c_j(n) A1^j (interpolation through the
 11 eigenvalues), the ratios c_j(4)/c_j(3) ≈ 1.496 ≈ 3/2 are

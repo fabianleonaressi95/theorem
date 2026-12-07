@@ -54,10 +54,6 @@ def spdict(M):
     return out
 
 
-def matvec_check():
-    pass
-
-
 def run():
     c = build_q6_two_skeleton_refinement(1)
     verts = [tuple(v) for v in c.vertices]
@@ -65,7 +61,6 @@ def run():
     edges = [tuple(e) for e in c.edges]
     eidx = {e: i for i, e in enumerate(edges)}
     faces = [tuple(f) for f in c.faces]
-    fidx = {f: i for i, f in enumerate(faces)}
     d0 = c.d0.toarray().astype(np.int64)   # (192,64)
     d1 = c.d1.toarray().astype(np.int64)   # (240,192)
 

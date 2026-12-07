@@ -1,0 +1,79 @@
+{
+ "12/7": {
+  "expected_mult": 6,
+  "nullity": 6,
+  "rank": 186,
+  "kernel_residual_max": "0",
+  "bad_vectors": 0
+ },
+ "24/13": {
+  "expected_mult": 15,
+  "nullity": 15,
+  "rank": 177,
+  "kernel_residual_max": "0",
+  "bad_vectors": 0
+ },
+ "36/11": {
+  "expected_mult": 40,
+  "nullity": 40,
+  "rank": 152,
+  "kernel_residual_max": "0",
+  "bad_vectors": 0
+ },
+ "312/79": {
+  "expected_mult": 15,
+  "nullity": 15,
+  "rank": 177,
+  "kernel_residual_max": "0",
+  "bad_vectors": 0
+ },
+ "16/3": {
+  "expected_mult": 45,
+  "nullity": 45,
+  "rank": 147,
+  "kernel_residual_max": "0",
+  "bad_vectors": 0
+ },
+ "132/19": {
+  "expected_mult": 20,
+  "nullity": 20,
+  "rank": 172,
+  "kernel_residual_max": "0",
+  "bad_vectors": 0
+ },
+ "60/7": {
+  "expected_mult": 24,
+  "nullity": 24,
+  "rank": 168,
+  "kernel_residual_max": "0",
+  "bad_vectors": 0
+ },
+ "144/13": {
+  "expected_mult": 15,
+  "nullity": 15,
+  "rank": 177,
+  "kernel_residual_max": "0",
+  "bad_vectors": 0
+ },
+ "72/5": {
+  "expected_mult": 5,
+  "nullity": 5,
+  "rank": 187,
+  "kernel_residual_max": "0",
+  "bad_vectors": 0
+ },
+ "84/5": {
+  "expected_mult": 6,
+  "nullity": 6,
+  "rank": 186,
+  "kernel_residual_max": "0",
+  "bad_vectors": 0
+ },
+ "24": {
+  "expected_mult": 1,
+  "nullity": 1,
+  "rank": 191,
+  "kernel_residual_max": "0",
+  "bad_vectors": 0
+ }
+}
