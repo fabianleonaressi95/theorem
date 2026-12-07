@@ -1,10 +1,10 @@
 # T176 — Lie-Groupoid and Euler–Cartan Framework for the PSU–Anti-Twin Two-Sheet Geometry
 
-Status: FRAMEWORK CARD — mathematical scaffolding with declared
-generalizations. Nothing here is proved beyond finite combinatorial
-identities already certified elsewhere (T173, T174, T177). No
-wormhole solution, no gravitational dynamics, no physical two-sheet
-interpretation is claimed.
+Status: OPEN — PROGRAM / FRAMEWORK CARD. This is mathematical
+scaffolding with declared generalizations, not a theorem asserting a
+physical two-sheet solution. It reuses finite identities certified
+elsewhere (T173, T174, T177); no wormhole solution, gravitational
+dynamics, or physical PSU–Anti-Twin identification is claimed.
 
 Primary structural reference: Izosimov–Khesin, *Vortex sheets and
 diffeomorphism groupoids*, Adv. Math. 338 (2018) 447–501
@@ -13,8 +13,7 @@ Arnold, Ann. Inst. Fourier 16 (1966) 319–361; Ebin–Marsden, Ann. of
 Math. 92 (1970) 102–163; Holm–Marsden–Ratiu, Adv. Math. 137 (1998)
 1–81. Cartan/junction background: Israel, Nuovo Cimento B 44
 (1966) 1; Morris–Thorne, Am. J. Phys. 56 (1988) 395–412;
-Mehdizadeh–Ziaie, Phys. Rev. D 95 (2018) 064049 — note: published
-2017, PRD 95 issue 6 (2017); verify year at citation time.
+Mehdizadeh–Ziaie, Phys. Rev. D 95, 064049 (2017).
 Full bibliography in `docs/research/psu_antitwin_literature_chain.md`.
 
 ## 1. What is borrowed, exactly
