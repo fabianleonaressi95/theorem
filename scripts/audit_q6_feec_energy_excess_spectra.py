@@ -109,11 +109,10 @@ def _edge_automorphism_generators(complex_):
 
 
 def unsigned_aut_covariance_test(G, complex_):
-    """Test whether G commutes with the Aut(Q6) edge action.
+    """Negative control: test pure (unsigned) edge permutations.
 
-    If [G, P_g] = 0 for generators of Z2^6 ⋊ S6, then G lies in the
-    centralizer algebra of the permutation representation on edges —
-    the edge-scheme analogue of the Bose-Mesner algebra.
+    The oriented incidence matrices carry signs, so failure here is
+    expected. This test is not a Bose–Mesner or representation test.
     """
     out = []
     for k, P in enumerate(_edge_automorphism_generators(complex_)):
@@ -134,9 +133,11 @@ def signed_covariance_test(G, complex_):
     permutation R = P D. The group relations of these lifts are
     audited separately by audit_q6_signed_rep_relations.py.
 
-    Returns per-generator error; error ~0 means G belongs to the
-    centralizer of the oriented-automorphism action -- the
-    edge-scheme analogue of the Bose-Mesner algebra.
+    Returns per-generator error. Error ~0 establishes covariance
+    under each constructed signed generator separately. It does not
+    establish that these lifts satisfy the defining group relations;
+    see audit_q6_signed_rep_relations.py. No Bose–Mesner algebra is
+    claimed by this test.
     """
     import collections
     Ps = _edge_automorphism_generators(complex_)
