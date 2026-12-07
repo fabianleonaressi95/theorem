@@ -70,17 +70,15 @@ def test_unique_and_ambiguous_resolution_are_distinguished():
     resolved = _resolve_token("T113-G", ids, keys)
     assert resolved["target_record_key"] == "T113G-cut-project-symmetry-rank-two-isotropy"
     assert resolved["target_path"] == keys["T113G-cut-project-symmetry-rank-two-isotropy"]
-    keys = [
+    key_list = [
         "T113A-metric-action-phonon-phason-mode-sensitivity",
         "T113G-cut-project-symmetry-rank-two-isotropy",
     ]
-    assert _resolve_token("T010", ids, keys)["status"] == "ambiguous"
-    assert _resolve_token("T063", ids, keys)["target_path"] == ids["T063"][0]
-    resolved = _resolve_token("T113-G", ids, keys)
-    assert resolved["target_path"] == keys["T113G-cut-project-symmetry-rank-two-isotropy"]
-    assert _resolve_token("T113G", ids, keys)["target_path"] == keys[
-        "T113G-cut-project-symmetry-rank-two-isotropy"
-    ]
+    assert _resolve_token("T010", ids, key_list)["status"] == "ambiguous"
+    assert _resolve_token("T063", ids, key_list)["target_path"] == ids["T063"][0]
+    resolved = _resolve_token("T113-G", ids, key_list)
+    assert resolved["target_path"] == "T113G-cut-project-symmetry-rank-two-isotropy"
+    assert _resolve_token("T113G", ids, key_list)["target_path"] == "T113G-cut-project-symmetry-rank-two-isotropy"
 
 
 def test_repository_audit_uses_only_declared_dependency_metadata():
@@ -96,7 +94,7 @@ def test_repository_audit_uses_only_declared_dependency_metadata():
     # The historical T095 adapter was implemented in T094 and its
     # prescribed two-core fixture. All three former T095 declarations now
     # resolve to the actual T094 source rather than an invented card.
-    assert audit["ambiguous_references"] == 0
+    assert audit["ambiguous_references"] == 0, [r for r in records if r["status"] == "ambiguous"]
     assert audit["unresolved_references"] == 0
     assert not any(r.get("token") == "T095" for r in records)
     for source in (
