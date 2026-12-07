@@ -131,12 +131,11 @@ def classify(text: str, fname: str) -> tuple[str, str]:
 
 
 def explicit_dependency_index() -> dict[str, list[str]]:
-    """Map each source card to exact target paths or explicit unresolved tokens.
+    """Return declared dependency paths, never incidental prose mentions.
 
     Dependency metadata is parsed only from declared header fields by the
     dedicated audit module. Incidental theorem mentions in prose are excluded.
     """
-    """Return declared dependency paths, never incidental prose mentions."""
     audit = audit_repository()
     index: dict[str, set[str]] = {}
     for item in audit["records"]:
@@ -147,7 +146,6 @@ def explicit_dependency_index() -> dict[str, list[str]]:
             dependency = f"{item['status']}:{item['token']}"
         index.setdefault(source, set()).add(dependency)
     return {source: sorted(dependencies) for source, dependencies in index.items()}
-    return {source: sorted(values) for source, values in index.items()}
 
 
 def extract_refs(text: str) -> tuple[list[str], list[str]]:
@@ -194,9 +192,6 @@ def main() -> int:
         scripts, tests = extract_refs(text)
         rel = path.relative_to(ROOT).as_posix()
         deps = dependency_index.get(rel, [])
-        rel = path.relative_to(ROOT).as_posix()
-        deps = dependency_index.get(rel, [])
-        scripts, tests = extract_refs(text)
         rows.append({
             "id": fid, "record_key": path.stem, "title": title, "area": area_of(fid, title),
             "statement": "", "hypotheses": "", "status": status,
@@ -223,6 +218,11 @@ def main() -> int:
                 break
         r["statement"] = " ".join(body)[:300]
         for l in lines[:40]:
+            # A status sentence may mention "hypotheses" while summarizing
+            # the theorem; do not misclassify that sentence as the hypotheses
+            # field. Prefer a dedicated assumption/hypothesis line.
+            if l.lower().startswith(("**status", "status:")):
+                continue
             if re.search(r"ipotesi|hypothes|assume|assumption|purché|provided", l, re.I):
                 r["hypotheses"] = l[:300]
                 break
