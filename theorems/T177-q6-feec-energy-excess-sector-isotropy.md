@@ -1,5 +1,34 @@
 # T177 — FEEC Energy Excess: Full-Spectrum Isotropy and Oriented Monomial Covariance
 
+Status: MIXED. The antipode chain-map involution, its mass
+isometries, Hodge covariance, and the Z2 grading are CERTIFIED —
+exact over Q plus modular certificates (§3c). The spectral
+statement `G_n = f_n(A1)` and signed covariance remain
+NUMERICALLY VERIFIED at refinements n=2,3,4,5 (residuals
+~1e-12–1e-13); exact-arithmetic certificate not yet run for G_n
+itself. Structural claims below are finite-complex statements, not
+continuum results. Sector fractions have NOT converged by n=5.
+
+Resolves and extends the "two triplets" question: the refinement
+energy excess `G_n` of the FEEC prolongation is (i) numerically
+scalar on EVERY Hodge eigenspace of the edge operator `A1`, (ii)
+numerically represented as a polynomial in `A1`, and (iii)
+covariant under each of 11 constructed SIGNED generator lifts
+associated with the generators of `Aut(Q6) = Z2^6 ⋊ S6`.
+The direct relator check of the signed lifts (§3b) shows that, in
+the exhibited gauge, all tested Coxeter/wreath relations hold as
+exact matrix identities — the monomial lift is a genuine
+representation of `Aut(Q6)` on the tested relations. The
+precisely verified object remains the commutant of this monomial
+group; an exact-arithmetic certificate is still OPEN. No
+Bose–Mesner algebra is claimed: orbital structure,
+matrix/Hadamard closure, and association-scheme regularity
+remain unproved.
+
+## 1. Setup
+
+Coarse complex: Q6 2-skeleton at n=1 (64 vertices, 192 edges,
+240 faces). Fine: n-by-n face subdivision at n=2,3,4. Prolongations
 Status: NUMERICALLY VERIFIED at refinements n=2,3,4,5 for spectral
 isotropy, polynomial interpolation and covariance of G_n (residuals
 ~1e-12–1e-13). Separately, the signed-permutation generators form a
@@ -57,6 +86,7 @@ nonconstant T173 vertex sectors V_1..V_6 (dims C(6,k): 6,15,20,15,6,1
 Within every eigenspace all B_n eigenvalues coincide to ~1e-15 —
 `G_n` acts as the SCALAR b_λ(n) on each eigenspace. Since the
 11 eigenvalues are distinct and `[G_n, A1]` is approximately
+`5.6e-13` (n=2), `7.0e-13` (n=3), and `1.4e-12` (n=4), this means
 `5.6e-13` (n=2), `7.0e-13` (n=3), `1.4e-12` (n=4), and `1.4e-12` (n=5), this means
 
     G_n = f_n(A1),   f_n(λ) = b_λ(n),
@@ -169,6 +199,99 @@ or the limit does not exist in this normalization. Whether a
 closed form for f_λ(∞) exists is OPEN; n=6+ or a structural
 normalization of R_n is required first.
 
+### 3c. Antipode chain map and Z2 grading — canonical, exact
+
+The central inversion `v -> 1-v` on the 6-cube induces operators on
+ALL cochain degrees, certified EXACTLY in integer/rational
+arithmetic (`scripts/certify_q6_antipode_chain_map.py`, artifact
+`audits/Q6_ANTIPODE_CHAIN_MAP_CERT.json`):
+
+- `J0` on C0: unsigned vertex permutation (64);
+- `J1 = -P_e` on C1: edge permutation with UNIFORM sign -1 — the
+  orientation-induced sign (antipode reverses every canonical edge
+  orientation since 6 is even). NO sign-solving needed: `-P_e`
+  already commutes with `A1` — the antipode is the unique
+  UNSIGNED-symmetric lift among Aut(Q6) generators;
+- `J2` on C2: signed face permutation (240), signs uniquely fixed
+  by the intertwining requirement (0 failures, 0 extra entries).
+
+Verified exactly over Q:
+
+    J1 d0 = d0 J0,   J2 d1 = d1 J1      (chain maps, exact over Z)
+    J_k^2 = I,  k=0,1,2                (involutions, exact over Z)
+    J_k^T M_k J_k = M_k,  k=0,1,2      (mass isometries, exact over Q)
+    [J1, A1] = 0,  J1^T A1 J1 = A1      (Hodge covariance, exact over Q)
+    [J1, G_2] ~ 6e-15                   (NUMERIC ONLY — float residual,
+                                         not part of the exact certificate)
+
+Spectral grading: `J1` acts as scalar `s_lambda = +/-1` on EACH of
+the 11 pencil eigenspaces. STRONG certificate
+(`scripts/certify_q6_antipode_grading_modp.py`): spectrum moments
+reproduce multiplicities `[6,15,40,15,45,20,24,15,5,6,1]`,
+`m(M1^{-1}A1)=0`, and `J1 = p(M1^{-1}A1)` as MATRICES modulo
+ELEVEN ~2^20 primes (3 original + 8 extended), where `p` is the
+EXPLICIT rational interpolant of `(lambda_i, s_i)` — all 11
+eigenvalues are rational, so `p in Q[t]` has exact rational
+coefficients (degree 10; `audits/Q6_J1_POLY_RATIONAL_COEFFS.json`).
+The grading is therefore a polynomial in the Hodge operator
+modulo every tested prime.
+
+EXACT-Q status — CONFIRMED
+(`scripts/certify_q6_J1_eigenspace_exact.py`, artifact
+`audits/Q6_J1_EIGENSPACE_EXACT.json`, ~9 min): since (A1, M1) is a
+symmetric positive-definite pencil it is diagonalizable, the 11
+rational eigenvalues exhaust the spectrum (sum m_i = 192), and
+`J1 = p(H)` over Q is EQUIVALENT to `J1|_{E_i} = s_i I` on each
+`E_i = ker_Q(A1 - lambda_i M1)`.  Fraction-free Bareiss
+elimination gives, for every sector: nullity = multiplicity,
+kernel residual exactly 0, and `(J1 - s_i I) v = 0` on a full
+Q-basis (`bad_vectors = 0` for all 11).  So `J1 = p(M1^{-1}A1)`
+holds as a matrix identity over Q — the modular checks are now
+a corroborating certificate, not the primary evidence.
+Sign pattern for J1 (negative of the earlier G=P_e D gauge):
+exact sectors alternate `-,+,-,+,-,+` (= `(-1)^k` on the weight-k
+vertex image, matching T173's transported grading); coexact
+sectors `+,-,+,-,+`.
+
+Relation to T173: `J1` IS the signed edge antipode `A_1 = -P` of
+[q6_edge_antipode.py](../scripts/q6_edge_antipode.py) already used
+there; this card extends its grading from the six exact sectors to
+all eleven eigenspaces and lifts it to a full complex chain map.
+
+Lorentz/chirality status — now sharpened by a fermionic-side
+check (`scripts/audit_q6_dirac_z2_gradings.py`, all residuals
+exactly 0.0 on the 512-dim Clifford graph Dirac `D_Q6` of T149):
+
+- THREE independent involutions anticommute with `D_Q6`:
+  `P_v (x) I` (vertex antipode — the J0/J1 shadow),
+  `G_v (x) I` (Hamming weight parity), and `I (x) Gamma_*`
+  (spinor chirality). Their product `P_v G_v (x) I` COMMUTES
+  with `D_Q6` (bosonic combination), and `[P_v, G_v]=0` because
+  dim Q6 = 6 is even.
+- Spin(6) lift candidate: the antipode `x -> -x` is `-I_6 in SO(6)`
+  (det = +1, central), whose spin lift is the Clifford volume
+  element ~`Gamma_*`. The natural lifted operator on sections is
+  `U_R = P_v (x) Gamma_*`: it COMMUTES with `D_Q6` exactly
+  (`[U_R,D]=0`, residual 0.0), `U_R^2 = I`, unitary — the
+  expected behavior of a geometric isometry lifted to the spinor
+  bundle (a Dirac symmetry, not an independent chirality).
+  `G_v (x) Gamma_*` also commutes; `P_v G_v (x) Gamma_*`
+  anticommutes (odd count of anticommuting factors).
+- So the Z2 carried by `J1` has the correct algebraic role on
+  BOTH sides: it COMMUTES with the Hodge/Laplacian operator
+  `A1` on edge cochains (bosonic side) while its vertex shadow
+  `P_v` ANTICOMMUTES with the Dirac operator `D_Q6` (fermionic
+  side) — precisely the commutation pattern a chirality/parity
+  factor must have.
+- STILL OPEN: which factor of `C_RL = gamma^5 (x) tau_3` (T169)
+  this Z2 is, and its relation to the sheet exchange `tau` of
+  T148. The grading is weight parity, not yet spinor chirality
+  `Gamma_*` itself — they are independent Z2's on the 512 space.
+  The Lorentzian 6D->4D frame lift (T163/T169) is required to
+  decide. Whether `J1` corresponds to `P_v`, `Gamma_*`, or the
+  combined `U_R` on the spinorial side is the next precise
+  question.
+
 ### Polynomial-coefficient analysis
 
 Writing G_n = Σ_{j=0}^{10} c_j(n) A1^j (interpolation through the
@@ -196,6 +319,15 @@ then gave, for the tested relations:
 - wreath comparisons f_i s_j = s_j f_{s_j(i)} hold EXACTLY
   (not only up to sign) in the computed gauge.
 
+So there EXISTS a gauge choice of the signs D_g under which all
+tested Coxeter/wreath relations hold as matrix identities —
+the monomial lift is a genuine representation of Z2^6 ⋊ S6 on
+the tested relations (the relations generate the group, so this
+extends to all elements modulo verifying the remaining relation
+set). Status: NUMERICALLY VERIFIED at ~1e-9; exact-arithmetic
+certificate still OPEN. Caveat: overall sign per generator is a
+gauge freedom; different gauges may shift relator residuals by
+±1, but the exhibited gauge trivializes them.
 The covariance solve determines each diagonal sign vector up to
 an overall sign. A finite Z2 gauge solve on the six flip generators
 chooses those global signs so that every wreath identity is exact.
@@ -222,6 +354,20 @@ diagonal sign matrix `D_g = diag(±1)` such that
 `D_g (P_gᵀ G_n P_g) D_g = G_n` — i.e. covariance under the
 monomial (signed-permutation) representation. Result:
 
+    max signed-conjugation error = 6.9e-14 (n=2), 1.1e-13 (n=3), 1.7e-13 (n=4).
+
+The same test on `A1` itself passes at ~4e-14 for all generators.
+Combined with the direct relator check of §3b (residuals = I in
+the exhibited gauge), `G_n` commutes with each of the 11 signed
+generator operators, which generate a genuine monomial copy of
+Z2^6 ⋊ S6 on the tested relations. The precise current statement
+is therefore: generator-wise signed covariance + genuine
+monomial lift on tested relations + membership in the commutant
+of that group. A commutant is not automatically a Bose–Mesner
+algebra; orbital/Hadamard closure and association-scheme
+regularity have not been established. Independently, the
+observed relation `G_n=f_n(A1)` is a numerical spectral
+statement.
     max signed-conjugation error = 6.9e-14 (n=2), 1.1e-13 (n=3), 1.7e-13 (n=4), 1.9e-13 (n=5).
 
 The same test on `A1` itself passes at ~4e-14 for all generators.
@@ -242,6 +388,9 @@ spectral statement.
   structure on the vertex side.
 - Exact vs coexact discrimination is real and refinement-
   dependent: coexact excess is identically zero at n=2 and
+  uniformly smaller than exact-sector excess at n=3,4. The
+  normalized sector fractions are close between n=3 and n=4, but
+  their limit and any asymptotic ratio remain OPEN.
   uniformly smaller than exact-sector excess at n=3,4,5. The
   normalized sector fractions continue to drift through n=5; their
   limit and any asymptotic ratio remain OPEN.
@@ -249,6 +398,8 @@ spectral statement.
   must use the oriented (monodromy-aware) symmetry, not the
   unsigned permutation group — relevant for T176 sheet
   identification.
+- NOT shown: an exact-arithmetic certificate for `f_n`; a closed
+  form in n and λ; persistence for n≥5 or for the full complex with
 - NOT shown: an exact-arithmetic certificate for the spectral polynomial
   `f_n`; a closed form in n and λ; persistence for n≥6 or for the full complex with
   3-cells; any

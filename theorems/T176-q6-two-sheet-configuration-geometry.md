@@ -14,6 +14,11 @@ Math. 92 (1970) 102–163; Holm–Marsden–Ratiu, Adv. Math. 137 (1998)
 1–81. Cartan/junction background: Israel, Nuovo Cimento B 44
 (1966) 1; Morris–Thorne, Am. J. Phys. 56 (1988) 395–412;
 Mehdizadeh–Ziaie, Phys. Rev. D 95, 064049 (2017).
+Speculative motivation only (not evidence): Haramein–Rauscher 2005,
+*The Origin of Spin*, in Amoroso–Lehnert–Vigier (eds.), *Beyond the
+Standard Model*, Noetic Press, pp. 153–168 — their unsymmetric
+connection is the torsion degree of freedom relevant to §5, but
+they do not derive it from a spin current.
 Full bibliography in `docs/research/psu_antitwin_literature_chain.md`.
 
 ## 1. What is borrowed, exactly

@@ -15,6 +15,7 @@ Construction (all finite, n=1 coarse -> n fine):
     B_S = E_S^T G_n E_S                          for sector S
 
 where E_S are the M1-orthonormal edge eigenvectors of the Hodge
+operator A1 at lambda = 12/7 (exact sector, dim 6) and lambda = 24/13
 edge Hodge operator H1 at lambda = 12/7 (exact sector, dim 6) and lambda = 24/13
 (coexact sector, dim 15) -- the FULL eigenspaces, not the eigsh(k=6)
 sample.
@@ -75,6 +76,7 @@ def _codifferential_on(complex_, X):
 
 
 def _hodge_operator(complex_):
+    """Return (A1_dense, M1_dense, eigvals, eigvecs_M1orth)."""
     """Return (H1_dense, M1_dense, eigvals, eigvecs_M1orth)."""
     M0, M1, M2 = assemble_l2_masses(complex_)
     M1d = M1.toarray()
@@ -219,6 +221,7 @@ def energy_excess(complex_c, complex_f, n):
 
 def run(n_values=(2, 3)):
     coarse = build_q6_two_skeleton_refinement(1)
+    A1, M1d, Aw, XV = _hodge_operator(coarse)
     H1, M1d, Aw, XV = _hodge_operator(coarse)
 
     # Cluster the 192 eigenvalues into distinct eigenspaces.
@@ -254,6 +257,8 @@ def run(n_values=(2, 3)):
     for n in n_values:
         fine = build_q6_two_skeleton_refinement(n)
         G = energy_excess(coarse, fine, n)
+        # [G_n, A1] commutator: does G_n preserve the Hodge splitting?
+        comm_norm = float(np.linalg.norm(G @ A1 - A1 @ G))
         # [G_n, H1] commutator: does G_n preserve the Hodge splitting?
         comm_norm = float(np.linalg.norm(G @ H1 - H1 @ G))
         unsigned = unsigned_aut_covariance_test(G, coarse)
@@ -279,6 +284,7 @@ def run(n_values=(2, 3)):
         results.append({
             "n": n,
             "fine_cell_counts": list(fine.cell_counts),
+            "G_A1_commutator_norm": comm_norm,
             "G_H1_commutator_norm": comm_norm,
             "unsigned_aut_covariance_max_norm": unsigned_max,
             "unsigned_aut_covariance_generators": unsigned,

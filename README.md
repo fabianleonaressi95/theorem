@@ -6,6 +6,11 @@ It brings together source literature, manuscript records, reproducible computati
 
 > **Scientific-status policy.** A symbolic proof, a numerical verification, a model-dependent conclusion, and a research hypothesis are different kinds of evidence. This repository labels them separately and does not treat computational agreement as a substitute for proof or physical validation.
 
+## Repository status at a glance (reorganized 2026-12-07)
+
+- **Purpose:** canonical home for theorem-level mathematics of the RGS–PSU–PRISM–Q6 programme — statements, proofs, audits, dependency graphs. Experimental software, datasets and application code live in companion repositories (see `docs/project/`).
+- **Theorem register:** every card under `theorems/` is inventoried in **[docs/THEOREM_MASTER_REGISTER.md](docs/THEOREM_MASTER_REGISTER.md)** / **[.csv](docs/THEOREM_MASTER_REGISTER.csv)** — one row per card, with epistemic status, proof type, verification scripts/tests, dependencies and limits. Regenerate with `python3 scripts/build_theorem_register.py`; validate with `python3 scripts/check_theorem_register.py`.
+- **Cards:** the current theorem tree contains **317 Markdown records** under `theorems/` (including `theorems/spectral/`); the generated CSV and Markdown registers each contain 317 unique paths. The master registers were reconciled on 2026-12-07 after deduplicating stale dependency rows and adding T173–T177; their status distribution remains heuristic and must be read with its epistemic caveat.
 ## Repository status at a glance (reconciled 2026-12-07)
 
 - **Purpose:** canonical home for theorem-level mathematics of the RGS–PSU–PRISM–Q6 programme — statements, proofs, audits, dependency graphs. Experimental software, datasets and application code live in companion repositories (see `docs/project/`).

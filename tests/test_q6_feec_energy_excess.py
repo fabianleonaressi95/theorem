@@ -47,6 +47,12 @@ def test_coexact_sector_vanishes_n2(result):
 
 def test_G_preserves_hodge_splitting(result):
     ref = result["refinements"][0]
+    assert ref["G_A1_commutator_norm"] < 1e-8
+
+
+def test_unsigned_aut_breaks_oriented_complex(result):
+    # The oriented incidence breaks unsigned Aut(Q6) covariance --
+    # this is EXPECTED, not a bug: M1 is invariant but A1 is not.
     assert ref["G_H1_commutator_norm"] < 1e-8
 
 
@@ -59,6 +65,8 @@ def test_unsigned_aut_breaks_oriented_complex(result):
 
 def test_signed_covariance_holds(result):
     # G_n is covariant under each constructed signed generator on
+    # edges. This test does not certify that the lifts form a true
+    # representation of Aut(Q6), or a Bose-Mesner algebra.
     # edges. The exact group presentation is audited separately; no
     # Bose-Mesner algebra is claimed.
     ref = result["refinements"][0]
