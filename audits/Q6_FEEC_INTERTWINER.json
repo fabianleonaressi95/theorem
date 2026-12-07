@@ -1,0 +1,14 @@
+{
+  "d0": {
+    "row_phase_residual": 4.440892098500626e-16,
+    "n_rows": 192
+  },
+  "d1": {
+    "row_phase_residual": 1.9999923013247394,
+    "n_rows": 240
+  },
+  "d2": {
+    "row_phase_residual": 1.9999945480984953,
+    "n_rows": 160
+  }
+}
