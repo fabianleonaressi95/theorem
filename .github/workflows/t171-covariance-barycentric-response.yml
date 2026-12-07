@@ -1,4 +1,4 @@
-name: T171 Covariance-mediated barycentric response audit
+name: T171 Covariance-mediated barycentric response audit (stable finite differences)
 
 on:
   push:
