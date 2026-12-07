@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - integrate/unified-laws-register-2026-12-07
+  pull_request:
+    branches:
+      - main
+    types: [opened, synchronize, ready_for_review]
 
 permissions:
   contents: write
