@@ -1,5 +1,6 @@
 name: Theorem register reproducibility
 # Canonical inventory gate: regenerate and compare every theorem record
+# CSV comparisons are semantic so quoting and CRLF remain portable.
 
 on:
   pull_request:
