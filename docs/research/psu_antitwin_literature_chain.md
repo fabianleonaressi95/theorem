@@ -11,11 +11,8 @@ hypotheses still to be proved. No analogy is promoted to a theorem.
 1. **V. I. Arnold**, "Sur la géométrie différentielle des groupes de
    Lie de dimension infinie et ses applications à l'hydrodynamique
    des fluides parfaits", *Annales de l'Institut Fourier* **16**
-   (1966), 329–361. Open access:
-   https://archive.numdam.org/articles/10.5802/aif.233/
-   (Note: some secondary sources cite pp. 319–361; the Numdam record
-   gives the article's own pagination — verify page range against the
-   PDF before quoting in print.)
+   (1966), 319–361. DOI: 10.5802/aif.233. Page range verified
+   against the Numdam record (319–361, not 329–361).
    Content: Euler equation = geodesic on SDiff(M) with right-invariant
    L² metric. L1 for single-domain incompressible flow.
 
@@ -122,6 +119,39 @@ hypotheses still to be proved. No analogy is promoted to a theorem.
     (stratified convention — NOT the flat-cube `G^{⊗6}` Whitney
     convention; the two mass matrices differ, verified numerically
     in T173/T177 work).
+
+## E2. Association schemes and combinatorial spectra (for T173/T177)
+
+14. **E. Bannai and T. Itō**, *Algebraic Combinatorics I:
+    Association Schemes*, Benjamin/Cummings (1984).
+    Content: Bose–Mesner algebras, primitive idempotents,
+    P/Q-polynomial schemes, Hamming schemes. The vertex-side
+    statement M0, L0 ∈ BM(H(6,2)) is exactly this theory; the
+    EDGE-side object G_n = f_n(A1) lives in a different algebra
+    (centralizer of the monomial rep) — do not identify them.
+
+15. **P. Delsarte**, "An algebraic approach to the association
+    schemes of coding theory", Philips Research Reports Supplements
+    (1973). Root of the spectral-distribution viewpoint used for
+    the sector fractions f_λ(n).
+
+16. **D. Horak and J. Jost**, "Spectra of combinatorial Laplace
+    operators on simplicial complexes", *Advances in Mathematics*
+    **244** (2013), 303–336. DOI: 10.1016/j.aim.2013.05.007.
+    Content: how combinatorial structure reflects in Hodge/Laplace
+    spectra — framework for the A1 spectral analysis.
+
+17. **L.-H. Lim**, "Hodge Laplacians on graphs", *SIAM Review*
+    **62**(3) (2020), 685–715. DOI: 10.1137/18M1223101.
+    Content: matrix identities, cohomology, Hodge decomposition —
+    readable bridge between our exact/coexact split and standard
+    Hodge theory.
+
+18. **X. Jiang, L.-H. Lim, Y. Yao and Y. Ye**, "Statistical ranking
+    and combinatorial Hodge theory", *Mathematical Programming*
+    **127** (2011), 203–244. DOI: 10.1007/s10107-010-0419-x.
+    Content: exact/coexact/harmonic flow decomposition — direct
+    analogue of our edge-sector split.
 
 ## F. Internal certified anchors (repo)
 

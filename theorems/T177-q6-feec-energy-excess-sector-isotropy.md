@@ -8,8 +8,14 @@ Resolves and extends the "two triplets" question: the refinement
 energy excess `G_n` of the FEEC prolongation is (i) scalar on EVERY
 Hodge eigenspace of the edge operator `A1`, (ii) a polynomial in
 `A1`, and (iii) covariant under the SIGNED automorphism action of
-`Aut(Q6) = Z2^6 ⋊ S6` on edges — the oriented-complex analogue of
-the Bose–Mesner algebra.
+`Aut(Q6) = Z2^6 ⋊ S6` on edges — covariance under the monomial
+(signed-permutation) representation, i.e. membership in the
+CENTRALIZER of that representation. Terminology note: this
+centralizer is NOT yet proved to be a Bose–Mesner algebra — that
+requires orbital structure, closure under matrix and Hadamard
+products, and association-scheme regularity. Until then the
+precise name is "commutante della rappresentazione monomiale
+orientata di Aut(Q6)".
 
 ## 1. Setup
 
@@ -120,13 +126,33 @@ Exact λ=12/7: 1.73571 → 2.90092 → 4.38994 (n=2,3,4)
 Exact λ=24:   0 → 9.6 → 15.4286
 Coex  λ=72/5: 0 → 0.384 → 0.61714
 
-b_λ(n) is NOT decaying in n — it grows. Whether this reflects a
-physical excess or the unnormalized scaling of R_n (fine-vertex
-count grows ~n⁴) is unresolved; asymptotic statements require a
-normalized symbol b_λ(n)/N(n) with N(n) identified first.
-The exact/coexact gap persists at n=4 (coexact ~10–25× smaller)
-but does not close; the n=2 coexact zero is thus a structural
-annihilation at that refinement, not the start of a monotone law.
+b_λ(n) is NOT decaying in n — it grows. tr(G_n) = 160.4 → 472.6 →
+723.3 for n=2,3,4. The growth is dominated by an overall scale;
+the meaningful observable is the NORMALIZATION-FREE sector
+fraction f_λ(n) = d_λ b_λ(n) / tr(G_n):
+
+| sector | n=2 | n=3 | n=4 |
+|---|---|---|---|
+| exact total | 100.00% | 94.40% | 93.88% |
+| coexact total | ~0% | 5.60% | 6.12% |
+
+Per-sector fractions at n=4 vs n=3 differ by < 0.5 percentage
+points for every eigenspace (e.g. λ=132/19: 31.65% → 31.13%;
+λ=24: 2.03% → 2.13%). The spectral distribution of G_n over the
+A1-eigenspaces is CONVERGING while the total excess grows —
+the n=2 coexact zero is a structural annihilation at that single
+refinement, and the exact/coexact ratio stabilizes near 94/6.
+Whether the limit fractions have a closed form in λ is OPEN.
+
+### Polynomial-coefficient analysis
+
+Writing G_n = Σ_{j=0}^{10} c_j(n) A1^j (interpolation through the
+11 eigenvalues), the ratios c_j(4)/c_j(3) ≈ 1.496 ≈ 3/2 are
+uniform across all j, while c_j(3)/c_j(2) ≈ 2.1–2.4 (j-dependent).
+Consistent with c_j(n) ≈ C_j · h(n) for a common scale h(n) plus
+smaller j-dependent corrections — but three n-points cannot fix
+h(n); n=5 needed. The monomial basis λ^j is ill-conditioned
+(λ up to 24); future work should use a Newton/Chebyshev basis.
 
 ## 3b. Signed-representation group relations — CERTIFIED
 
@@ -162,8 +188,10 @@ monomial (signed-permutation) representation. Result:
 
 The same test on `A1` itself passes at ~4e-14 for all generators.
 Hence `G_n` belongs to the centralizer of the oriented
-automorphism action on edges — the correct edge-scheme
-Bose–Mesner algebra for a cochain complex. Equivalently, `G_n`
+automorphism action on edges. NOTE: commutant of a representation
+is not automatically a Bose–Mesner algebra (which would require
+commutativity plus orbital/Hadamard closure); the verified
+statement is centralizer membership only. Equivalently, `G_n`
 is a polynomial in `A1` AND `A1` is signed-covariant, so the
 membership is inherited; the nontrivial content is that the
 prolongation defect respects the full oriented symmetry.
