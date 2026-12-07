@@ -31,3 +31,13 @@ def test_central_antipode_is_not_a_three_plus_three_chirality(report):
     assert anti["12_over_7_minus_multiplicity"] == 6
     assert anti["12_over_7_plus_multiplicity"] == 0
     assert not anti["12_over_7_has_3_plus_3_split"]
+
+
+def test_triple_flip_products_give_ten_unoriented_three_plus_three_candidates(report):
+    assert report["triple_flip_candidate_count"] == 20
+    assert report["unoriented_3plus3_splitting_count"] == 10
+    for item in report["triple_flip_3plus3_candidates"]:
+        assert item["exact_involution"]
+        assert item["preserves_all_11_hodge_eigenspaces"]
+        assert item["12_over_7_plus_multiplicity"] == 3
+        assert item["12_over_7_minus_multiplicity"] == 3
