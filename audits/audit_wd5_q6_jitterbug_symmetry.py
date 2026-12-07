@@ -171,8 +171,8 @@ def main():
     checks=("geometric_O3_isomorphic_to_WD3","geometric_O3_embeds_in_WD5_with_even_sign_parity",
       "Gray_T_is_subgroup_of_geometric_O3","cuboctahedron_is_edge_midpoint_set_of_Q3",
       "Q6_to_Q3_projection_geometric_O3_equivariant","64TG_FCC_vertex_set_geometric_O3_invariant",
-      "64TG_FCC_240_edge_graph_geometric_O3_invariant")
-      "64TG_FCC_240_edge_graph_geometric_O3_invariant","Gray_edge_orbit_partition_geometric_O3_invariant")
+      "64TG_FCC_240_edge_graph_geometric_O3_invariant",
+      "Gray_edge_orbit_partition_geometric_O3_invariant")
     failed=[k for k in checks if not r[k]]
     if failed: raise SystemExit("geometric Weyl/Jitterbug bridge failed: "+", ".join(failed))
 if __name__=="__main__": main()

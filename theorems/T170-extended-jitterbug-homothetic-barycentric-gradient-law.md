@@ -2,7 +2,7 @@
 
 **Status:** exact Euclidean geometry and exact finite-dimensional moment identities are proved below. The Kiper edge-symmetry condition is verified for the regular-octahedral support. The finite mobility and global homothetic continuation of the 50-body/72-revolute-joint assembly remain OPEN until the complete branch is continued and audited with normalized constraints and solid-collision checks.
 
-**Dependencies:** Kiper–Söylemez (2012), Kiper (2011, §§6.2 and 7.2), T068, T070, T097, T098, T130; repository audit research/JITTERBUG_OCTAHDRON_FACE_MIDPOINT_KINEMATICS_2026-12-06.md.
+**Dependencies:** Kiper–Söylemez (2012), Kiper (2011, §§6.2 and 7.2), T068, [T070 — Dirichlet barycentric phase moments](T070-dirichlet-barycentric-phase-moments.md), T097, T098, T130; repository audit research/JITTERBUG_OCTAHDRON_FACE_MIDPOINT_KINEMATICS_2026-12-06.md.
 
 ## 1. Reference octahedron and face centres
 
