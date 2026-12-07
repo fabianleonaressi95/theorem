@@ -95,7 +95,7 @@ d_0\,P_v \;=\; A_1\,d_0 \qquad\text{(residual }0.0\text{ in floating point).}
 
 - **Cube automorphisms do not preserve the splitting.** The \(Q_6\) automorphism group commutes with the Hodge operator but leaks \(|\mathrm{leak}|_F\approx1.0\)–\(1.2\) of \(|GX|_F=1.6\) out of the low eigenspaces. The only certified edge symmetry of the pencil is the \(\mathbb Z_2\) antipode \(A_1=-P\).
 - **The \(M_1\)-chain explanation of \(\sqrt5\) is numerology** (§3).
-- **The \(3+3\) "two triplets" is a basis artifact** (§3).
+- **The original eigsh-selected \\(3+3\\) was basis-dependent;** T178 supplies operator-defined triple-flip candidates, but no unique partition is selected.
 - **Chirality intertwiner \(W\Gamma_{Q6}W^{-1}=C_{RL}\):** no such transport is constructed here. The grading \(P_{\mathrm{signed}}\) is uniform \(-1\) on the whole \(12/7\) space and does not itself split it. T178 constructs a family of triple-flip involutions with \(3+3\) restrictions, but no preferred member or Lorentzian left/right identification is established (**OPEN**).
 
 ## 6. Certificate and reproduction
