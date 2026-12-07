@@ -56,9 +56,21 @@ def evaluate_two_sheet_surface(
     p1 = x[:, tri[:, 1], :]
     p2 = x[:, tri[:, 2], :]
     cross = np.cross(p1 - p0, p2 - p0)
-    areas = 0.5 * np.linalg.norm(cross, axis=2)
+    cross_norm = np.linalg.norm(cross, axis=2)
+    areas = 0.5 * cross_norm
     if np.any(areas <= 0):
         raise ValueError("degenerate triangles are not admissible")
+    v0 = vel[:, tri[:, 0], :]
+    v1 = vel[:, tri[:, 1], :]
+    v2 = vel[:, tri[:, 2], :]
+    cross_rate = (
+        np.cross(v1 - v0, p2 - p0)
+        + np.cross(p1 - p0, v2 - v0)
+    )
+    area_rate = 0.5 * np.sum(
+        np.sum((cross / cross_norm[:, :, None]) * cross_rate, axis=2),
+        axis=1,
+    )
 
     n_vertices = x.shape[1]
     dual = np.zeros((2, n_vertices), dtype=float)
@@ -91,9 +103,7 @@ def evaluate_two_sheet_surface(
         "triangle_areas": areas,
         "dual_vertex_areas": dual,
         "total_area_by_sheet": np.sum(areas, axis=1),
-        "area_rate_by_sheet": np.sum(
-            np.sum(dual[:, :, None] * vel, axis=1), axis=1
-        ),
+        "area_rate_by_sheet": area_rate,
         "kinetic_energy": kinetic,
         "surface_and_flux_energy": flux_energy,
         "intersheet_energy": intersheet_energy,
