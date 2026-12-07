@@ -22,7 +22,7 @@ def build_q6_triangular_refinement(diagonal_choices=None):
     (v0,v1,v2,v3) is the stored cyclic ordering of square f.
     """
     base = build_q6_z2_gauge_data()
-    faces = [tuple(map(int, f)) for f in base["faces"]]
+    faces = [tuple(map(int, f[3])) for f in base["faces"]]
     if diagonal_choices is None:
         choices = np.zeros(240, dtype=np.uint8)
     else:
@@ -109,7 +109,8 @@ def triangle_fluxes_from_links(links, data=None):
     refined = np.ones(len(d["edges"]), dtype=np.int8)
     refined[:192] = s
     edge_index = {e: i for i, e in enumerate(d["edges"])}
-    for f, (v0, v1, v2, v3) in enumerate(d["base"]["faces"]):
+    for f, (_v, _i, _j, cyc) in enumerate(d["base"]["faces"]):
+        v0, v1, v2, v3 = map(int, cyc)
         choice = int(d["diagonal_choices"][f])
         if choice == 0:
             path = (_edge_key(v0, v1), _edge_key(v1, v2))
