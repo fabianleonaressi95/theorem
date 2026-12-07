@@ -83,7 +83,8 @@ def audit():
     plus_x=full_torsion(x,chi,r0,a,J,+1)
     minus_x=full_torsion(x,chi,r0,a,J,-1)
     # Components independent of rotation are even; rotation-induced components odd.
-    rotational={(1,0,3),(2,0,3),(3,0,1),(3,0,2)}
+    rotational={(1,0,3),(1,3,0),(2,0,3),(2,3,0),
+                 (3,0,1),(3,1,0),(3,0,2),(3,2,0)}
     even_error=max(abs(plus_x[k]-minus_x[k]) for k in plus_x if k not in rotational)
     odd_error=max(abs(plus_x[k]+minus_x[k]) for k in plus_x if k in rotational)
     K,kasym,krec=contorsion_from_torsion(plus)
