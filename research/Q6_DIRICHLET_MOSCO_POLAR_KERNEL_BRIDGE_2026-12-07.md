@@ -168,7 +168,29 @@ The project should keep these theorem targets separate.
 
 Only after (G) and (K), plus an explicit geometric map and metric/interface construction, can the polar data be related to a PSU–Anti-Twin throat. Mosco convergence alone neither locates nor proves a wormhole throat.
 
-## 7. Immediate implementation sequence
+## 7. Where the Dirichlet eta function does (and does not) enter
+
+If “Dirichlet” refers to the alternating Dirichlet eta function
+\[
+\eta_D(s)=\sum_{n\geq1}\frac{(-1)^{n-1}}{n^s}
+=(1-2^{1-s})\zeta(s),
+\]
+it is not the quadratic form used in Mosco convergence. There is no direct identity between \(\eta_D\) and the seven-dimensional kernel of \(F_0(U)\).
+
+The legitimate bridge is spectral and comes later:
+
+1. the Dirichlet form defines a non-negative self-adjoint operator (the scalar or covariant Laplacian, after fixing its domain);
+2. Mosco convergence gives strong-resolvent convergence under the standard closed-form hypotheses;
+3. compactness of the resolvent, or an appropriate uniform compactness estimate, is additionally needed to obtain convergence of discrete eigenvalues with multiplicity;
+4. only then can one study spectral quantities such as the heat trace and spectral zeta function
+   \[
+   \zeta_{\Delta}(s)=\sum_{\lambda_j>0}\lambda_j^{-s},
+   \]
+   in a half-plane of convergence, with further uniform eigenvalue-growth estimates needed to pass to limits.
+
+The Dirichlet eta function could enter only if a separate arithmetic/spectral identity rewrites the relevant spectral series as an alternating Dirichlet series. No such identity is currently established for the Q6 polar sector. Therefore the prior eta-function calculations should be preserved as a separate analytic thread; they are not evidence for Mosco convergence or polar-kernel persistence.
+
+## 8. Immediate implementation sequence
 
 1. Keep the existing six-cube/Q1 prolongation builder as the topology and transfer layer.
 2. Add scalar Q1 stiffness and mass matrices; verify symmetry, non-negativity, constants in the Neumann kernel, and mesh-refinement convergence on smooth test functions.
