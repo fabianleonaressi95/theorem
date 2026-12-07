@@ -174,12 +174,12 @@ la relazione di fase del paragrafo 4 è equivalente a
 \tau(\chi)=-i\sqrt7\frac{1-it_7}{1+it_7}.
 }
 \]
-La seconda uguaglianza si ottiene riducendo la forma trigonometrica nella base reale del campo ciclotomico di ordine 7 e usando
+La seconda uguaglianza è la forma algebrica candidata della relazione di fase: il test numerico la conferma, ma la riduzione simbolica della somma trigonometrica a questa espressione deve ancora essere scritta integralmente. Il polinomio minimo pertinente è
 \[
 (2\cos(2\pi/7))^3+(2\cos(2\pi/7))^2
 -2(2\cos(2\pi/7))-1=0.
 \]
-Il test numerico conferma entrambe le forme. La riduzione simbolica completa in un campo di numeri (o una formalizzazione Lean) resta un obiettivo separato; non si spaccia il controllo floating-point per prova formale.
+La dimostrazione esatta in un campo di numeri (o una formalizzazione Lean) resta aperta; non si spaccia il controllo floating-point per prova formale.
 
 ## 5. Confronto con il caso classico modulo 5
 
