@@ -1,27 +1,4 @@
 #!/usr/bin/env python3
-"""Certify that the signed edge-permutation lifts of Aut(Q6)
-= Z2^6 ⋊ S6 respect the group relations, for the oriented Q6
-cochain complex.
-
-For each of the 11 generators g (6 bit-flips, 5 adjacent coordinate
-swaps) we compute a signed permutation R_g = P_g D_g that leaves the
-target operator G invariant (D_g diagonal of signs, solved from the
-covariance equation).  We then evaluate relation words:
-
-  R_g^2 = I            (involutions: flips and swaps)
-  braid: R_s_i R_s_j R_s_i = R_s_j R_s_i R_s_j   (|i-j|=1)
-  commute: distant swaps and all flip pairs
-  wreath: R_f_i R_s_j = R_s_j R_f_{s_j(i)}        (hyperoctahedral)
-
-Each relator is checked at two distinct levels:
-(1) exact representation: the complete signed-permutation matrix of
-every relator must equal I;
-(2) weaker covariance: its permutation part is I and its residual
-diagonal sign lies in the stabilizer of G, D_W G D_W = G.
-The weaker condition does NOT establish a representation of Aut(Q6),
-and does not automatically imply a projective representation (the
-residual diagonal subgroup need not be central). Wreath relations are
-also distinguished as exact equalities versus equality up to sign.
 """Certify the signed monomial representation of Aut(Q6) on oriented edges.
 
 The 11 diagonal sign vectors are first selected by solving the numerical
@@ -100,9 +77,6 @@ def signed_perms(G, complex_):
     for nm, P in zip(names, Ps):
         d = solve_signs(P.T @ G @ P, G)
         if d is None:
-            out.append((nm, P, None))
-        else:
-            out.append((nm, P, np.diag(d)))
             out.append((nm, P.astype(np.int64), None))
         else:
             # Freeze selected signs as integer signed-permutation matrices.
@@ -112,7 +86,6 @@ def signed_perms(G, complex_):
 
 def mat_of(gen_list, word):
     """Product of signed perms along word (indices into gen_list)."""
-    R = np.eye(gen_list[0][1].shape[0])
     R = np.eye(gen_list[0][1].shape[0], dtype=np.int64)
     for idx in word:
         _, P, D = gen_list[idx]
@@ -250,7 +223,6 @@ def run(n=2):
         DG = D @ G @ D
         err = float(np.linalg.norm(DG - G))
         covariant = perm_is_id and err < 1e-8
-        exact = bool(np.allclose(R, np.eye(R.shape[0]), atol=1e-9))
         exact = bool(np.array_equal(R, np.eye(R.shape[0], dtype=np.int64)))
         all_covariant &= covariant
         all_exact &= exact
@@ -270,8 +242,6 @@ def run(n=2):
         R1 = mat_of(gens, [i, 6 + j])
         R2 = mat_of(gens, [6 + j, k])
         # they should differ by overall sign at most: R1 = +- R2
-        exact = bool(np.allclose(R1, R2, atol=1e-9))
-        up_to_sign = exact or bool(np.allclose(R1, -R2, atol=1e-9))
         exact = bool(np.array_equal(R1, R2))
         up_to_sign = exact or bool(np.array_equal(R1, -R2))
         wreath.append({"f_i": i, "s_j": j, "f_k": k,
