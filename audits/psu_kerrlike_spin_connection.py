@@ -30,6 +30,9 @@ def radial_coefficients(ell, chi, r0, oblateness, J):
 def full_line_integrals(chi, r0, oblateness, J, n=20000):
     # ell/r0 = t/(1-t^2), d ell/dt = r0(1+t^2)/(1-t^2)^2
     def transformed(t, index):
+        # The compactified integrand tends to zero at both endpoints.
+        if abs(t) >= 1.0:
+            return 0.0
         den=1.0-t*t
         ell=r0*t/den
         jac=r0*(1.0+t*t)/(den*den)
