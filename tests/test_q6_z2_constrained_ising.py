@@ -6,6 +6,7 @@ from src.q6_z2_constrained_ising import (
     cube_bianchi_products,
     gf2_rank,
     ising_energy,
+    _edge_flip_delta,
     plaquette_fluxes,
     run_q6_z2_ising,
     z2_gauge_transform,
@@ -78,3 +79,17 @@ def test_simulation_is_reproducible_and_preserves_bianchi():
     assert a["diagnostics"]["all_cube_bianchi_constraints_satisfied"]
     assert a["topology"]["independent_face_flux_bits"] == 129
     assert a["counting"]["admissible_face_flux_configurations"] == "2^129"
+
+def test_local_link_flip_energy_delta_matches_full_energy_difference():
+    d = build_q6_z2_gauge_data()
+    rng = np.random.default_rng(305)
+    links = rng.choice(np.array([-1, 1], dtype=np.int8), size=192)
+    w = plaquette_fluxes(links, d)
+    edge, coupling, field = 41, 0.63, -0.17
+    predicted = _edge_flip_delta(w, edge, d, coupling, field)
+    updated_links = links.copy()
+    updated_links[edge] *= -1
+    updated_w = plaquette_fluxes(updated_links, d)
+    actual = (ising_energy(updated_w, coupling, field, d)
+              - ising_energy(w, coupling, field, d))
+    assert predicted == pytest.approx(actual, abs=1e-12)
