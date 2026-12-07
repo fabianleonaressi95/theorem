@@ -838,6 +838,10 @@ Part of the RGS–PSU–PRISM–Q6 research ecosystem:
 
 ## PSU–Anti-Twin / FDT–LQG / induced-gravity research bridge
 
+- **[PSU / Anti-Twin master scientific register](research/PSU_MASTER_REGISTER_2026-12-07.md)** — canonical recovery map for the two-sheet hypothesis, Q6 foundations, existing actions/audits, biverse source bundles, epistemic labels and known negative results.
+- **[PSU recovery backlog](research/PSU_RECOVERY_BACKLOG_2026-12-07.md)** — staged extraction and verification queue for geometry/throat, rotation/flattening, H3/Q6 fifth harmonic, √5/7/49 sectors, antipodal/gauge maps, curvature kernel and continuum limits.
+- **Source archive:** [biverse/bundles](https://github.com/fabianleonaressi95/biverse/tree/main/bundles) — original PSU/Anti-Twin ZIP packages; contents are not presumed audited until extracted and replayed.
+
 - [Integrated research dossier](research/PSU_ANTITWIN_FDT_LQG_SAKHAROV_PARASTATISTICS_2026-12-03.md) — links Manuel Alfaro's FDT/LQG proposal to the existing S011 action, Q6 two-sheet spectral audit, PSU–Anti-Twin hypothesis, Sakharov induced gravity, and the 2026 quantum-permutation/parastatistics result. Source claims and established results are kept separate.
 - [Validation register P1–P10](open-problems/PSU_ANTITWIN_FDT_LQG_VALIDATION_2026-12-03.md) — source recovery, PSU ontology, two-sheet constraints, Lorentzian continuum, statistics, SUSY, induced action, wormhole regularity, FDT measurement map and spectral convergence.
 - [P3 two-sheet Einstein–Cartan action](research/P3_TWO_SHEET_EINSTEIN_CARTAN_PSU_ANTITWIN_2026-12-03.md) — independent coframes/connections, wedge interaction and formal variations.
