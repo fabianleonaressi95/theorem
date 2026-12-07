@@ -71,6 +71,8 @@ def audit(seed: int = 171, n: int = 19, d: int = 3):
     tau = 0.37
     # Current p is treated as the normalized distribution at q=0.
     score = dlog_a + tau * dphi
+    # Since phi0(q)=theta·v(q), its derivative includes theta·v_dot.
+    score = dlog_a + tau * (velocity @ theta + dphi)
     moving_exact = p @ velocity + ((v - c) * p[:, None]).T @ score
     # Reconstruct a smooth one-parameter family and compare by centered FD.
     phi0 = v @ theta
@@ -79,7 +81,7 @@ def audit(seed: int = 171, n: int = 19, d: int = 3):
     def moving_barycentre(q):
         vq = v + q * velocity
         aq = a0 * np.exp(q * dlog_a)
-        phiq = phi0 + q * dphi
+        phiq = vq @ theta + q * dphi
         logits = np.log(aq) + tau * phiq
         logits -= np.max(logits)
         pq = np.exp(logits)
