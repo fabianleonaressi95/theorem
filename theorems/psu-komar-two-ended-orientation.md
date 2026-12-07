@@ -142,6 +142,8 @@ Il risultato non dimostra da solo che PSU e Anti-Twin abbiano spin microscopici 
 - interpretazione fisica dei due segni come spin intrinseci opposti di due universi;
 - una carica Q6 o un accoppiamento dei 49 modi misti derivato da questa carica.
 
+**Verifica riproducibile:** l'audit automatizzato controlla i coefficienti asintotici del termine (g_{t\varphi}), l'integrale angolare di Komar e il cambio di segno sotto (eta\mapsto-\eta); non sostituisce il calcolo del tensore di Einstein nell'interno.
+
 ## Riferimento
 
 M. E. Sukaiti, D. Batic, D. Dutykh, “An exact Kerr-like rotating Morris–Thorne wormhole: throat, ergoregion and equatorial shadow slice”, arXiv:2609.22823 (2026), in particolare Sec. II per la sorgente ZAMO e Appendix A per la normalizzazione Komar all'infinito destro. L'Appendice A del paper esplicita il calcolo del lato destro; l'estensione al lato sinistro qui sopra è ricavata dalla loro espansione asintotica a due end e dalla normale uscente locale.
