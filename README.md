@@ -89,6 +89,10 @@ theorem/
 └── requirements-audit.txt   # Pinned audit dependencies
 ```
 
+### Unified laws register
+
+- **[Unified laws register](docs/UNIFIED_LAWS_REGISTER.md)** — programme-wide index and formalization queue for Q6/hypercube spectra, barycentres and gradients, Green–Kubo/Onsager, Liouville–Koopman–Mori–Zwanzig, Cartan/Kirchhoff, PSU/Anti-Twin, scale laws, information and companion model families. The register separates exact results, conditional statements, numerical audits, model benchmarks and open physical correspondences; it is a navigation layer, not a replacement for theorem cards.
+
 ### Programme-wide integration
 
 - **[T161 programme-wide integration map](docs/T161_PROGRAMME_WIDE_INTEGRATION_MAP_2026-11-27.md)** — connects the 27-chapter monograph, the theorem corpus and the companion 51-step formal suite to the Q6–golden cut-and-project–rhombic triacontahedron–IVM–Lorentzian spin geometric spine. Programme membership and topic links are explicitly distinguished from proof dependencies; all theorem IDs and epistemic statuses are preserved.
