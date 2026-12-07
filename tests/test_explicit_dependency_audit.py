@@ -153,23 +153,3 @@ def test_generator_dependency_index_uses_exact_paths():
         for dependencies in index.values()
         for dependency in dependencies
     )
-
-def test_generator_dependency_index_uses_exact_paths():
-    from build_theorem_register import explicit_dependency_index
-    index = explicit_dependency_index()
-    assert "theorems/T010-rumin-spectrum-poincare-sphere.md" in index[
-        "theorems/T021-rumin-analytic-torsion-2I.md"
-    ]
-    assert "theorems/T016-nielsen-ninomiya.md" in index[
-        "theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md"
-    ]
-    assert "theorems/T016-nielsen-ninomiya-q6-audit.md" in index[
-        "theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md"
-    ]
-    assert not any(
-        dependency.startswith("T")
-        for dependencies in index.values() for dependency in dependencies
-    )
-    assert "unresolved:T095" in index[
-        "theorems/T097-barycentric-kinematic-frank-burgers-law.md"
-    ]
