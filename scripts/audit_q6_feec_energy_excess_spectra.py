@@ -108,7 +108,7 @@ def _edge_automorphism_generators(complex_):
     return Pmats
 
 
-def bose_mesner_commutant_test(G, complex_):
+def unsigned_aut_covariance_test(G, complex_):
     """Test whether G commutes with the Aut(Q6) edge action.
 
     If [G, P_g] = 0 for generators of Z2^6 ⋊ S6, then G lies in the
@@ -235,9 +235,9 @@ def run(n_values=(2, 3)):
         G = energy_excess(coarse, fine, n)
         # [G_n, A1] commutator: does G_n preserve the Hodge splitting?
         comm_norm = float(np.linalg.norm(G @ A1 - A1 @ G))
-        bm = bose_mesner_commutant_test(G, coarse)
-        bm_max = max(max(t["commutator_norm"], t["conjugation_norm"])
-                     for t in bm)
+        unsigned = unsigned_aut_covariance_test(G, coarse)
+        unsigned_max = max(max(t["commutator_norm"], t["conjugation_norm"])
+                           for t in unsigned)
         signed = signed_covariance_test(G, coarse)
         signed_max = max(
             t["signed_conjugation_error"] if
@@ -259,8 +259,8 @@ def run(n_values=(2, 3)):
             "n": n,
             "fine_cell_counts": list(fine.cell_counts),
             "G_A1_commutator_norm": comm_norm,
-            "bose_mesner_max_norm": bm_max,
-            "bose_mesner_generators": bm,
+            "unsigned_aut_covariance_max_norm": unsigned_max,
+            "unsigned_aut_covariance_generators": unsigned,
             "signed_covariance_max": signed_max,
             "signed_covariance_generators": signed,
             "G_frobenius": float(np.linalg.norm(G, "fro")),
@@ -271,7 +271,7 @@ def run(n_values=(2, 3)):
         "eigenspace_dims": {"exact_12_7": 6, "coexact_24_13": 15},
         "refinements": results,
         "status": ("energy-excess spectra on ALL Hodge eigenspaces + "
-                   "Bose-Mesner commutant test; structural diagnostic "
+                   "unsigned Aut covariance negative control; structural diagnostic "
                    "only -- no symmetry or Vesica identification claimed"),
     }
 
