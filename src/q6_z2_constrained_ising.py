@@ -86,6 +86,14 @@ def build_q6_z2_gauge_data():
         for f, g in combinations(fs, 2):
             adjacency.add((min(f, g), max(f, g)))
     adjacency = np.asarray(sorted(adjacency), dtype=np.int32)
+    edge_boundary_pairs = []
+    for fs in edge_faces:
+        affected = set(fs)
+        boundary_pairs = [
+            (int(f), int(g)) for f, g in adjacency
+            if (int(f) in affected) != (int(g) in affected)
+        ]
+        edge_boundary_pairs.append(np.asarray(boundary_pairs, dtype=np.int32))
 
     rank_d1 = gf2_rank(d1)
     rank_d2 = gf2_rank(d2)
@@ -106,6 +114,7 @@ def build_q6_z2_gauge_data():
         "cubes": tuple(cubes),
         "edge_faces": edge_faces,
         "face_adjacency": adjacency,
+        "edge_boundary_pairs": tuple(edge_boundary_pairs),
         "rank_D1_gf2": rank_d1,
         "rank_D2_gf2": rank_d2,
         "n_independent_plaquette_bits": rank_d1,
@@ -163,10 +172,8 @@ def ising_energy(fluxes, coupling=1.0, field=0.0, data=None):
 def _edge_flip_delta(w, edge, data, coupling, field):
     affected = set(data["edge_faces"][edge])
     delta = 2.0 * float(field) * float(np.sum(w[list(affected)]))
-    for f, g in data["face_adjacency"]:
-        f, g = int(f), int(g)
-        if (f in affected) != (g in affected):
-            delta += 2.0 * float(coupling) * float(w[f] * w[g])
+    for f, g in data["edge_boundary_pairs"][edge]:
+        delta += 2.0 * float(coupling) * float(w[int(f)] * w[int(g)])
     return delta
 
 
