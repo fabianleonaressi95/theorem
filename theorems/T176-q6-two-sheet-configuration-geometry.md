@@ -124,7 +124,7 @@ must be re-derived by varying the action, not imported from Israel
 mechanically: `[e]`, `[ω]`, `[T]` may each carry independent jump
 data. Morris–Thorne flare-out `b'(r_0) < 1` is a geometric
 necessity condition for a traversable wormhole, not a stability
-result. Mehdizadeh–Ziaie (PRD 95, 064049) provides an existence
+result. Mehdizadeh–Ziaie (Phys. Rev. D 95, 064049 (2017)) provides an existence
 family with torsion + anisotropic fluid for comparison.
 
 ## 7. Bimetric caution (Hassan–Rosen / Hassan–Kocic 2018)
