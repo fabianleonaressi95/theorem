@@ -56,7 +56,6 @@ jobs:
             git commit -m "register: regenerate explicit dependency paths"
             git push
           fi
-      - name: Check generated register integrity after commit
       - name: Check generated register integrity
         run: python scripts/check_theorem_register.py
       - name: Upload full audit matrix
