@@ -34,15 +34,24 @@ def test_embed_on_surface_radius():
 
 def test_antipode_perm_is_involution():
     c = build_q6_two_skeleton_refinement(1)
-    perm = antipode_edge_perm(c)
+    perm, signs = antipode_edge_perm(c)
     assert np.array_equal(perm[perm], np.arange(len(perm)))
     assert not np.any(perm == np.arange(len(perm)))  # no fixed edges
+    # signed action A1 = diag(signs) P must square to identity
+    A1 = np.diag(signs)[:, perm]
+    assert np.allclose(A1 @ A1, np.eye(len(perm)), atol=1e-12)
+    # and every sign is -1 (orientation reversal on every edge)
+    assert np.all(signs == -1.0)
 
 
 def test_parity_content_pure_states():
     F = np.random.default_rng(1).normal(size=50)
-    perm = np.random.default_rng(2).permutation(50)
-    # make perm an involution for a clean test
-    perm = np.argsort(perm)
-    even, odd = parity_content(F, perm)
+    perm = np.arange(50)[::-1]          # involution
+    signs = -np.ones(50)
+    even, odd = parity_content(F, perm, signs)
     assert abs(even + odd - 1.0) < 1e-12
+    # an A1-even vector must be purely even
+    A1F = signs * F[perm]
+    Fe = 0.5 * (F + A1F)
+    e2, o2 = parity_content(Fe, perm, signs)
+    assert e2 > 1.0 - 1e-12 and o2 < 1e-12

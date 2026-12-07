@@ -88,16 +88,27 @@ def edge_data(complex_):
 
 
 def antipode_edge_perm(complex_):
-    """Permutation of edge indices under vertex antipode p -> 1-p."""
+    """Permutation of edge indices under vertex antipode p -> 1-p.
+
+    The bit-complement is order-reversing on vertex tuples, so the
+    canonical (sorted) edge key flips orientation for EVERY edge:
+    the induced action on 1-cochains is the SIGNED permutation
+    A1 = -P, not P.  Returns (perm, signs) with signs = -1.
+    """
     edges = complex_.edges
     eidx = {e: i for i, e in enumerate(edges)}
     perm = np.empty(len(edges), dtype=int)
+    signs = np.empty(len(edges))
     for i, (a, b) in enumerate(edges):
         aa = tuple(1 - np.asarray(a))
         bb = tuple(1 - np.asarray(b))
-        key = (aa, bb) if aa < bb else (bb, aa)
+        # canonical edges have a < b; complement reverses the order,
+        # so aa > bb for EVERY edge -> the cochain sign is always -1
+        assert aa > bb
+        key, s = (bb, aa), -1.0
         perm[i] = eidx[key]
-    return perm
+        signs[i] = s
+    return perm, signs
 
 
 def cochain_from_field(Xe, edges_uv, Vfun):
@@ -110,9 +121,14 @@ def cochain_from_field(Xe, edges_uv, Vfun):
     return np.sum(Vm * tang, axis=1)
 
 
-def parity_content(F, perm):
-    """Even/odd decomposition of cochain F under edge permutation."""
-    Fp = F[perm]
+def signed_action(F, perm, signs):
+    """(A1 F)_e = sign_e * F_{perm(e)}  for a 1-cochain F."""
+    return signs * F[perm]
+
+
+def parity_content(F, perm, signs):
+    """Even/odd decomposition under the SIGNED antipodal action."""
+    Fp = signed_action(F, perm, signs)
     Fe = 0.5 * (F + Fp)
     Fo = 0.5 * (F - Fp)
     n2 = np.sum(F * F)
@@ -125,8 +141,10 @@ def run(n_lobe=16, seed=7, include_rotation=True):
     nv, ne, nf = complex_.cell_counts
     assert (nv, ne, nf) == (64, 192, 240), complex_.cell_counts
 
-    _, M1, _ = assemble_l2_masses(complex_)
-    M1 = M1.toarray() if hasattr(M1, "toarray") else np.asarray(M1)
+    M0, M1, M2 = assemble_l2_masses(complex_)
+    M0 = M0.toarray() if hasattr(M0, "toarray") else np.asarray(M0)
+    M1c = M1.toarray() if hasattr(M1, "toarray") else np.asarray(M1)
+    M2 = M2.toarray() if hasattr(M2, "toarray") else np.asarray(M2)
 
     _, _, values, X, _ = _hodge1_eigensystem(1, 6)
     assert X.shape == (ne, 6)
@@ -179,7 +197,7 @@ def run(n_lobe=16, seed=7, include_rotation=True):
                "N": FN, "S": FS}
     C = {}
     for name, F in sectors.items():
-        C[name] = X.T @ (M1 @ F)
+        C[name] = X.T @ (M1c @ F)
     Cmat = np.stack([C["c"], C["r"], C["rot"]], axis=1)  # 6 x 3
 
     # block structure: triplet A rows 0:3, triplet B rows 3:6
@@ -189,24 +207,49 @@ def run(n_lobe=16, seed=7, include_rotation=True):
             blk = Cmat[sl, {"c": 0, "r": 1, "rot": 2}[sname]]
             blocks[(tname, sname)] = float(np.linalg.norm(blk))
 
-    # parity under antipode
-    perm = antipode_edge_perm(complex_)
-    parity_modes = [parity_content(X[:, j], perm) for j in range(6)]
-    parity_sectors = {k: parity_content(F, perm) for k, F in sectors.items()}
+    # parity under the SIGNED antipodal action A1 = -P on 1-cochains
+    perm, signs = antipode_edge_perm(complex_)
+    parity_modes = [parity_content(X[:, j], perm, signs)
+                    for j in range(6)]
+    parity_sectors = {k: parity_content(F, perm, signs)
+                      for k, F in sectors.items()}
+
+    # algebraic checks on the signed action
+    A1 = np.diag(signs)[:, perm]          # (A1 F)_e = s_e F_{perm(e)}
+    # A1^2 = I ?
+    A1sq = A1 @ A1
+    involution_err = float(np.abs(A1sq - np.eye(ne)).max())
+    # A1^T M1 A1 = M1 ?  (M1-orthogonality of the symmetry)
+    isom_err = float(np.abs(A1.T @ M1c @ A1 - M1c).max())
+    # [A1, FEEC operator] = 0 ?  operator as in _hodge1_eigensystem
+    d0 = complex_.d0.toarray().astype(float)
+    d1 = complex_.d1.toarray().astype(float)
+    Aop = (M1c @ d0 @ np.linalg.solve(M0, d0.T @ M1c)
+           + d1.T @ M2 @ d1)
+    comm_err = float(np.abs(A1 @ Aop - Aop @ A1).max()
+                     / max(np.abs(Aop).max(), 1e-300))
 
     # parity-projected overlaps: since HW modes are pure Z2 eigenstates,
     # <psi_even, F> only sees the even part of F.  Compare sector
     # content of F_even (couples to triplet A) vs F_odd (triplet B).
     parity_overlap = {}
     for name, F in sectors.items():
-        Fp = F[perm]
+        Fp = signed_action(F, perm, signs)
         for pname, Fp_ in (("even", 0.5 * (F + Fp)),
                            ("odd", 0.5 * (F - Fp))):
-            coeff = X.T @ (M1 @ Fp_)
+            coeff = X.T @ (M1c @ Fp_)
             parity_overlap[f"{name}|{pname}"] = {
                 "tripletA_norm": float(np.linalg.norm(coeff[0:3])),
                 "tripletB_norm": float(np.linalg.norm(coeff[3:6])),
             }
+
+    # energy ratio of the parity sectors of the total field,
+    # in the M1 inner product -- compare with FEEC residual ratio
+    Ft_p = signed_action(Ft, perm, signs)
+    Ft_even = 0.5 * (Ft + Ft_p)
+    Ft_odd = 0.5 * (Ft - Ft_p)
+    E_even = float(Ft_even @ M1c @ Ft_even)
+    E_odd = float(Ft_odd @ M1c @ Ft_odd)
 
     return {
         "n_lobe": n_lobe, "seed": seed,
@@ -217,6 +260,15 @@ def run(n_lobe=16, seed=7, include_rotation=True):
         "mode_parity_even_odd": parity_modes,
         "sector_parity_even_odd": parity_sectors,
         "parity_projected_overlaps": parity_overlap,
+        "signed_action_checks": {
+            "A1_squared_minus_I_max": involution_err,
+            "A1T_M1_A1_minus_M1_max": isom_err,
+            "commutator_A1_FEECop_relative": comm_err,
+        },
+        "parity_sector_energies_M1": {
+            "even": E_even, "odd": E_odd,
+            "ratio_even_over_odd": E_even / max(E_odd, 1e-300),
+        },
         "edge_perm_fixed_points": int(np.sum(perm == np.arange(ne))),
     }
 
