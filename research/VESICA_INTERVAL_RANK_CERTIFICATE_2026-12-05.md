@@ -57,7 +57,7 @@ The revised certificate uses a finite atlas of local \(113\times113\) minors. Fo
 \[
 \sup_{t\in I}\|I-BA_I(t)\|_\infty<1,
 \]
-the Neumann lemma implies \(BA_I(t)\), and hence \(A_I(t)\), is nonsingular throughout \(I\). A finite cover of the closed target interval therefore proves \(\operatorname{rank}J(t)\ge113\) everywhere. The script records each interval, selected row/column sets, midpoint conditioning, and strict Neumann bound. Any unresolved interval fails the audit.
+the Neumann lemma implies \(BA_I(t)\), and hence \(A_I(t)\), is nonsingular throughout \(I\). A finite cover of the closed target interval therefore proves \(\operatorname{rank}J(t)\ge113\) everywhere. The script records each interval, selected row/column sets, midpoint conditioning, and strict Neumann bound. Any unresolved interval fails the audit. The executable certificate is a lower-bound certificate; the separate analytic kernel argument in the next section supplies the upper bound.
 
 ## Exact upper bound
 
