@@ -156,3 +156,11 @@ The pseudo-arclength continuation parameter is not physical time. This static re
 ## 8. References and relation to existing results
 
 The exponential-family identities are standard consequences of differentiating a log-partition function. The contribution recorded here is their explicit formulation as a landmark-barycentre response law, together with the moving-configuration derivative and a protocol for the extended Jitterbug landmark classes. T170 records the octahedral support geometry and its particular applications; T171 states the general finite-dimensional theorem and does not claim priority for exponential-family covariance identities.
+
+
+## 9. Reproducibility
+
+The analytic identities above are proved directly; the following files provide numerical regression checks for the finite-dimensional formulas and their moving-configuration implementation:
+
+- Audit: `scripts/audit_t171_covariance_barycentric_response.py`
+- Tests: `tests/test_t171_covariance_barycentric_response.py`
