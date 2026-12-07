@@ -67,7 +67,7 @@ def symbolic_rank15_block_norm_equations(chirality):
     matrix = symbolic_phase_cycle_matrix(s_c, s_d, chirality)
     field = exact.ALGEBRAIC_FIELD.frac_field(s_c, s_d)
     rows = [
-        [field.from_sympy(sp.cancel(matrix[i, j])) for j in range(16)]
+        [field.from_sympy(matrix[i, j]) for j in range(16)]
         for i in range(15)
     ]
     domain_matrix = DomainMatrix(rows, (15, 16), field)
@@ -96,10 +96,15 @@ def symbolic_rank15_block_norm_equations(chirality):
         raise ArithmeticError("could not identify the normalized free column")
     free_column = free_columns[0]
     minor_columns = [j for j in range(16) if j != free_column]
-    chart_minor = sp.factor(matrix[:, minor_columns].det())
-    chart_numerator, chart_denominator = sp.fraction(sp.cancel(chart_minor))
-    chart_numerator = sp.factor(chart_numerator)
-    chart_denominator = sp.factor(chart_denominator)
+    # Compute the selected pivot minor in the same exact rational-function
+    # DomainMatrix used for elimination.  SymPy's generic expression-level
+    # determinant followed by factor() was the dominant runtime bottleneck.
+    minor_domain = domain_matrix.extract(range(15), minor_columns)
+    minor_determinant = minor_domain.det()
+    chart_minor = field.to_sympy(minor_determinant)
+    chart_numerator, chart_denominator = sp.fraction(chart_minor)
+    chart_numerator = sp.cancel(chart_numerator)
+    chart_denominator = sp.cancel(chart_denominator)
     if chart_numerator == 0:
         raise ArithmeticError("selected rank-15 chart minor vanished identically")
 
@@ -111,7 +116,7 @@ def symbolic_rank15_block_norm_equations(chirality):
     for p in range(1, 8):
         difference = field.to_sympy(norms[p] - norms[0])
         numerator, denominator = sp.fraction(sp.cancel(difference))
-        numerator = sp.factor(numerator)
+        numerator = sp.cancel(numerator)
         equations.append({
             "block_pair": [p, 0],
             "rational_function": sp.sstr(sp.cancel(difference)),
@@ -122,7 +127,7 @@ def symbolic_rank15_block_norm_equations(chirality):
             ),
             "identically_zero": numerator == 0,
             "numerator_total_degree": (
-                int(sp.Poly(numerator, s_c, s_d).total_degree())
+                int(sp.Poly(numerator, s_c, s_d, extension=exact.ALGEBRAIC_FIELD.ext).total_degree())
                 if numerator != 0 else -1
             ),
         })
