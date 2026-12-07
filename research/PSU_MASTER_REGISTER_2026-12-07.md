@@ -80,6 +80,10 @@ The earlier comparison already recorded the standard Hassan–Rosen FLRW ratio v
 `e_n={1, r+3y, 3ry+3y^2, 3ry^2+y^3, ry^3}`.
 A torsional deformation, `Q_0`, a ghost-free extension and a bounce were explicitly left unproved. The prior discrete spectral branch also reported `H_h=[[M_+,Q],[Q†,-M_-]]`, `A_h=D_h†D_h`; the bound `H_h^2≥m^2I` was valid only in the scalar equal-mass case. The reported `λ_inf=0.044359` (uncoupled), `0.044114` (coupled) and candidate `ω=0.4825−0.0074i` were unvalidated numerics, not PSU theorems.
 
+### Historical precision: Sakharov
+
+Do not cite the famous 1967 paper *Violation of CP invariance, C asymmetry, and baryon asymmetry of the Universe* as if that paper itself proposed the twin-universe construction. Its primary subject is baryogenesis and CP violation. The twin/many-sheet cosmological ideas are associated with Sakharov's later work (including 1979–1980 papers) and his 1991 reviews, including *Cosmological models of the Universe with reversal of time's arrow* and *Many-sheeted models of the Universe*. The 2024 Janus article itself discusses a 1967–1980 sequence. Cite the exact Sakharov source relevant to each historical claim.
+
 ### Primary Janus sources to examine
 
 1. Petit, d’Agostini & Debergh, *Physical and Mathematical Consistency of the Janus Cosmological Model* (Progress in Physics, 2019). Treat as the authors' formulation and response, not independent validation: [source PDF](https://www.jp-petit.org/papers/cosmo/2019-Progress-in-Physics-1.pdf).
