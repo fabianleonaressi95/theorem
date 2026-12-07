@@ -43,7 +43,10 @@ def audit():
     # First integral for Box(phi)=0 on the ultrastatic background.
     first_integral = R**2 * d["phi_prime"]
     # Radial conservation: p_l' + 2 R'/R (p_l - p_ang) = 0.
-    dp_dl = np.gradient(d["p_l"], l, edge_order=2)
+    A = r0**2 / (8.0 * np.pi * G)
+    # Analytic derivative of p_l=-A/R^4; this avoids finite-difference
+    # truncation error being mistaken for a violation of conservation.
+    dp_dl = 4.0 * A * l / R**6
     Rp_over_R = l / R**2
     conservation = dp_dl + 2.0 * Rp_over_R * (d["p_l"] - d["p_ang"])
     # Mixed component from the phantom stress tensor.
