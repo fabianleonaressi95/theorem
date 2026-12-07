@@ -19,6 +19,11 @@ class IntervalRankCertificateTests(unittest.TestCase):
         self.assertEqual(len(references), 24)
         polys = to_poly_matrix(matrix)
         rows, cols, smin, smax = choose_minor(polys)
+        self.assertEqual(len(rows), 113)
+        self.assertEqual(len(cols), 113)
+        self.assertGreater(smin, 0)
+        self.assertGreater(smax, smin)
+
     def test_exact_face_normal_and_turning_identities(self):
         matrix, references, checks = build_polynomial_jacobian()
         self.assertEqual(matrix.shape, (120, 120))
@@ -80,6 +85,7 @@ class IntervalRankCertificateTests(unittest.TestCase):
     def test_positive_polynomial_root_check_rejects_zero(self):
         with self.assertRaises(ValueError):
             assert_positive_on_interval((T-sp.Rational(1, 2))**2, "test polynomial")
+
     def test_float_interval_conversion_encloses_exact_binary_endpoints(self):
         mp.iv.dps = 50
         lower = -0.3
