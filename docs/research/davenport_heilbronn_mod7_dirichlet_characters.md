@@ -139,6 +139,48 @@ longrightarrow f_3(s).
 }
 ]
 
+
+### 4.1 Forma trigonometrica esplicita della somma di Gauss
+
+Poiché \\(\\chi(-1)=-1\\), accoppiamo i termini (r) e (7-r):
+[
+\\begin{aligned}
+\\tau(\\chi)
+&=\\sum_{r=1}^{6}\\chi(r)e^{2\\pi ir/7}\\
+&=2i\\sum_{r=1}^{3}\\chi(r)\\sin(2\\pi r/7).
+\\end{aligned}
+]
+Con \\(\\chi(1)=1\\), \\(\\chi(2)=e^{2\\pi i/3}\\), \\(\\chi(3)=e^{\\pi i/3}\\), segue l'identità esatta
+[
+\\boxed{
+\\tau(\\chi)=
+-\\sqrt3\\left(\\sin\\frac{\\pi}{7}+\\sin\\frac{3\\pi}{7}\\right)
++i\\left(
+2\\sin\\frac{2\\pi}{7}
++\\sin\\frac{\\pi}{7}
+-\\sin\\frac{3\\pi}{7}
+\\right).
+}
+]
+Questa formula deriva direttamente dalla somma finita, senza approssimazioni. Con
+[
+t_7=\\frac{\\sqrt3(2\\alpha+1)}3,
+\\qquad
+\\alpha=\\frac1{2\\cos(2\\pi/7)},
+]
+la relazione di fase del paragrafo 4 è equivalente a
+[
+\\boxed{
+\\tau(\\chi)=-i\\sqrt7\\frac{1-it_7}{1+it_7}.
+}
+]
+La seconda uguaglianza si ottiene riducendo la forma trigonometrica nella base reale del campo ciclotomico di ordine 7 e usando
+[
+(2\\cos(2\\pi/7))^3+(2\\cos(2\\pi/7))^2
+-2(2\\cos(2\\pi/7))-1=0.
+]
+Il test numerico conferma entrambe le forme. La riduzione simbolica completa in un campo di numeri (o una formalizzazione Lean) resta un obiettivo separato; non si spaccia il controllo floating-point per prova formale.
+
 ## 5. Confronto con il caso classico modulo 5
 
 Per q=5 si ha ((mathbb Z/5mathbb Z)^	imessimeq C_4), un carattere quartico dispari e il parametro classico
