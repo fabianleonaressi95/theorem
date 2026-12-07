@@ -1,6 +1,6 @@
-# T177 — FEEC Energy Excess: Full-Spectrum Structure and Bose–Mesner Covariance
+# T177 — FEEC Energy Excess: Full-Spectrum Isotropy and Oriented Monomial Covariance
 
-Status: NUMERICALLY VERIFIED at refinements n=2,3 (errors ~1e-13).
+Status: NUMERICALLY VERIFIED at refinements n=2,3,4 (spectral and covariance residuals ~1e-12–1e-13).
 Exact-arithmetic certificate not yet run. Structural claims below
 are finite-complex statements, not continuum results.
 
@@ -20,7 +20,7 @@ orientata di Aut(Q6)".
 ## 1. Setup
 
 Coarse complex: Q6 2-skeleton at n=1 (64 vertices, 192 edges,
-240 faces). Fine: n-by-n face subdivision at n=2,3. Prolongations
+240 faces). Fine: n-by-n face subdivision at n=2,3,4. Prolongations
 `I_k = P_k/n^2` from `audit_q6_feec_commuting_prolongation.py`.
 Codifferentials and masses from `assemble_l2_masses` — the
 STRATIFIED convention (not flat-cube `G^{⊗6}`; see T173 §1).
@@ -56,8 +56,8 @@ nonconstant T173 vertex sectors V_1..V_6 (dims C(6,k): 6,15,20,15,6,1
 
 Within every eigenspace all B_n eigenvalues coincide to ~1e-15 —
 `G_n` acts as the SCALAR b_λ(n) on each eigenspace. Since the
-11 eigenvalues are distinct and `[G_n, A1] ≈ 5.6e-13` (n=2) /
-`7.0e-13` (n=3), this means
+11 eigenvalues are distinct and `[G_n, A1]` is approximately
+`5.6e-13` (n=2), `7.0e-13` (n=3), and `1.4e-12` (n=4), this means
 
     G_n = f_n(A1),   f_n(λ) = b_λ(n),
 
@@ -154,24 +154,29 @@ smaller j-dependent corrections — but three n-points cannot fix
 h(n); n=5 needed. The monomial basis λ^j is ill-conditioned
 (λ up to 24); future work should use a Newton/Chebyshev basis.
 
-## 3b. Signed-representation group relations — CERTIFIED
+## 3b. Signed-lift relators — stabilizer covariance verified; representation lift OPEN
 
-`scripts/audit_q6_signed_rep_relations.py` verifies that the
-signed lifts R_g = P_g D_g of the 11 generators of
-Aut(Q6) = Z2^6 ⋊ S6 satisfy the group relations at the level of
-the operator covariance:
+`scripts/audit_q6_signed_rep_relations.py` checks the 11 signed
+generator lifts R_g = P_g D_g associated with the generators of
+Aut(Q6) = Z2^6 ⋊ S6. The current result is weaker than a genuine
+representation: relator words have identity permutation part, but
+may retain a nontrivial diagonal sign residual.
 
-- 51/51 relation words (involutions g², distant commutation,
-  braid (s_i s_{i+1})³, flip commutation) yield identity
-  permutation part and residual sign D_W with D_W G_2 D_W = G_2
-  (norm < 1e-8);
-- 30/30 wreath relations f_i s_j = s_j f_{s_j(i)} consistent up
-  to sign;
-- conclusion: the monomial lift is a GENUINE representation of
-  Z2^6 ⋊ S6 on the edge space (not merely projective), and its
-  centralizer contains G_2. Status: NUMERICALLY VERIFIED.
+- 51/51 relation words (involutions, distant commutation,
+  braid, and flip commutation) have identity permutation part and
+  residual diagonal sign D_W satisfying D_W G_2 D_W = G_2
+  within the numerical tolerance;
+- 30/30 wreath relations f_i s_j = s_j f_{s_j(i)} agree up to
+  an overall sign, not necessarily exactly;
+- therefore the chosen lifts preserve G_2 generator-by-generator
+  and their relators land in the diagonal sign stabilizer of G_2.
+  This does NOT yet prove a genuine representation of Aut(Q6),
+  nor does it establish that the extension is central/projective.
+  Exact relator identity, or a consistent rephasing/cocycle
+  trivialization, remains OPEN. The finite covariance checks are
+  NUMERICALLY VERIFIED.
 
-## 4. Bose–Mesner covariance — the signed result
+## 4. Signed covariance and the generated monomial symmetry group
 
 Unsigned test: `max_g ||P_gᵀ G_n P_g − G_n||` = 34.5 (n=2),
 88.3 (n=3) — FAILS. This is expected and was traced to the
@@ -187,14 +192,16 @@ monomial (signed-permutation) representation. Result:
     max signed-conjugation error = 6.9e-14 (n=2), 1.1e-13 (n=3).
 
 The same test on `A1` itself passes at ~4e-14 for all generators.
-Hence `G_n` belongs to the centralizer of the oriented
-automorphism action on edges. NOTE: commutant of a representation
-is not automatically a Bose–Mesner algebra (which would require
-commutativity plus orbital/Hadamard closure); the verified
-statement is centralizer membership only. Equivalently, `G_n`
-is a polynomial in `A1` AND `A1` is signed-covariant, so the
-membership is inherited; the nontrivial content is that the
-prolongation defect respects the full oriented symmetry.
+Hence `G_n` commutes with each of the 11 constructed signed
+generator operators, and therefore with the subgroup of monomial
+matrices they generate. Because the relators may leave a nontrivial
+diagonal sign residual, this subgroup has not yet been identified
+with `Aut(Q6)` itself. The precise current statement is generator-wise
+signed covariance and membership in the commutant of the generated
+monomial subgroup. A commutant is not automatically a Bose–Mesner
+algebra; orbital/Hadamard closure and association-scheme regularity
+have not been established. Independently, the observed relation
+`G_n=f_n(A1)` is a numerical spectral statement.
 
 ## 5. Interpretation and limits
 
@@ -204,19 +211,22 @@ prolongation defect respects the full oriented symmetry.
   structure on the vertex side.
 - Exact vs coexact discrimination is real and refinement-
   dependent: coexact excess is identically zero at n=2 and
-  uniformly small at n=3. Whether `f_n(λ_coex)/f_n(λ_ex)` → 0 or
-  stabilizes as n→∞ is the key open quantitative question.
+  uniformly smaller than exact-sector excess at n=3,4. The
+  normalized sector fractions are close between n=3 and n=4, but
+  their limit and any asymptotic ratio remain OPEN.
 - The signed-covariance result means any continuum interpretation
   must use the oriented (monodromy-aware) symmetry, not the
   unsigned permutation group — relevant for T176 sheet
   identification.
-- NOT shown: that `f_n` has a closed form; that the pattern
-  persists for n≥4 or for the full complex with 3-cells; any
+- NOT shown: an exact-arithmetic certificate for `f_n`; a closed
+  form in n and λ; persistence for n≥5 or for the full complex with
+  3-cells; any
   physical two-sheet reading.
 
 ## 6. Reproduction
 
-    python3 scripts/audit_q6_feec_energy_excess_spectra.py   # n=2,3 (~25 s)
+    python3 scripts/audit_q6_feec_energy_excess_spectra.py   # default n=2,3
+    # n=4 is available through run(n_values=(4,)); substantially more expensive
 
 Tests: `tests/test_q6_feec_energy_excess.py` — 6 tests covering
 spectrum coverage (11 eigenspaces, dim sum 192), per-sector
