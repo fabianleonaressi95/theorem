@@ -219,15 +219,28 @@ Relation to T173: `J1` IS the signed edge antipode `A_1 = -P` of
 there; this card extends its grading from the six exact sectors to
 all eleven eigenspaces and lifts it to a full complex chain map.
 
-Lorentz/chirality status: the grading is the Hamming WEIGHT-PARITY
-Z2 (`(-1)^k`, transported by d0) — a parity-type grading, NOT yet
-identified with the Lorentzian `gamma^5 (x) tau_3` of T169, the
-6D Clifford chirality `Gamma_*` of T149, or the PSU/Anti-Twin
-sheet exchange `tau` of T148. The weight parity is well-defined
-under antipode precisely because dim Q6 = 6 is even
-(`wt(1-v) = 6 - wt(v) == wt(v) mod 2`). Whether this Z2 is the
-`gamma^5` or `tau_3` factor requires the Lorentzian frame lift
-(T163/T169) — OPEN, obligation-level, not a identification.
+Lorentz/chirality status — now sharpened by a fermionic-side
+check (`scripts/audit_q6_dirac_z2_gradings.py`, all residuals
+exactly 0.0 on the 512-dim Clifford graph Dirac `D_Q6` of T149):
+
+- THREE independent involutions anticommute with `D_Q6`:
+  `P_v (x) I` (vertex antipode — the J0/J1 shadow),
+  `G_v (x) I` (Hamming weight parity), and `I (x) Gamma_*`
+  (spinor chirality). Their product `P_v G_v (x) I` COMMUTES
+  with `D_Q6` (bosonic combination), and `[P_v, G_v]=0` because
+  dim Q6 = 6 is even.
+- So the Z2 carried by `J1` has the correct algebraic role on
+  BOTH sides: it COMMUTES with the Hodge/Laplacian operator
+  `A1` on edge cochains (bosonic side) while its vertex shadow
+  `P_v` ANTICOMMUTES with the Dirac operator `D_Q6` (fermionic
+  side) — precisely the commutation pattern a chirality/parity
+  factor must have.
+- STILL OPEN: which factor of `C_RL = gamma^5 (x) tau_3` (T169)
+  this Z2 is, and its relation to the sheet exchange `tau` of
+  T148. The grading is weight parity, not yet spinor chirality
+  `Gamma_*` itself — they are independent Z2's on the 512 space.
+  The Lorentzian 6D->4D frame lift (T163/T169) is required to
+  decide.
 
 ### Polynomial-coefficient analysis### Polynomial-coefficient analysis
 
