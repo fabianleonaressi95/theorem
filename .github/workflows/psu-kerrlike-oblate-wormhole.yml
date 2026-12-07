@@ -1,0 +1,31 @@
+name: PSU Kerr-like oblate wormhole
+
+on:
+  push:
+    paths:
+      - "theorems/psu-kerrlike-oblate-wormhole.md"
+      - "audits/psu_kerrlike_oblate_wormhole.py"
+      - "tests/test_psu_kerrlike_oblate_wormhole.py"
+      - ".github/workflows/psu-kerrlike-oblate-wormhole.yml"
+  pull_request:
+    paths:
+      - "theorems/psu-kerrlike-oblate-wormhole.md"
+      - "audits/psu_kerrlike_oblate_wormhole.py"
+      - "tests/test_psu_kerrlike_oblate_wormhole.py"
+      - ".github/workflows/psu-kerrlike-oblate-wormhole.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  signed-throat-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run focused tests
+        run: python -m pytest -q tests/test_psu_kerrlike_oblate_wormhole.py
+      - name: Run reproducible audit
+        run: python audits/psu_kerrlike_oblate_wormhole.py
