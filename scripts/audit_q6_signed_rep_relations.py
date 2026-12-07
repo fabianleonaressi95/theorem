@@ -200,11 +200,13 @@ def run(n=2):
         R1 = mat_of(gens, [i, 6 + j])
         R2 = mat_of(gens, [6 + j, k])
         # they should differ by overall sign at most: R1 = +- R2
-        same = np.allclose(R1, R2, atol=1e-9) or \
-            np.allclose(R1, -R2, atol=1e-9)
+        exact = bool(np.allclose(R1, R2, atol=1e-9))
+        up_to_sign = exact or bool(np.allclose(R1, -R2, atol=1e-9))
         wreath.append({"f_i": i, "s_j": j, "f_k": k,
-                       "consistent_up_to_sign": bool(same)})
-        all_ok &= same
+                       "exact_relation": exact,
+                       "consistent_up_to_sign": up_to_sign})
+        all_wreath_exact &= exact
+        all_wreath_up_to_sign &= up_to_sign
 
     return {
         "n": n,
