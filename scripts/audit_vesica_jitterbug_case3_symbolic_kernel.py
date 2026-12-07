@@ -127,7 +127,7 @@ def symbolic_rank15_block_norm_equations(chirality):
             ),
             "identically_zero": numerator == 0,
             "numerator_total_degree": (
-                int(sp.Poly(numerator, s_c, s_d, extension=exact.ALGEBRAIC_FIELD.ext).total_degree())
+                int(sp.Poly(numerator, s_c, s_d).total_degree())
                 if numerator != 0 else -1
             ),
         })
