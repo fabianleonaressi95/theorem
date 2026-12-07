@@ -49,7 +49,7 @@ def audit() -> dict:
         lambda x: integrand(x, r0, a), -cutoff, cutoff
     )
     derivative0 = omega_prime_exact(0.0, r0, a, J)
-    h = 1e-5 * r0
+    h = 1e-4 * r0
     derivative_fd = (
         omega(h, r0, a, J, cutoff) - omega(-h, r0, a, J, cutoff)
     ) / (2.0 * h)
@@ -63,12 +63,6 @@ def audit() -> dict:
         )
         for x in (-2.0 * r0, 0.0, 1.3 * r0)
     )
-
-    # The signed extension has a finite nonzero derivative at the throat.
-    throat_metric_min = min(
-        r0 * r0 - a * a,
-        r0 * r0 - a * a * (1.0 - chi * chi),
-    ) for chi in (0.0, 0.5, 1.0)
     return {
         "parameters": {"r0": r0, "a": a, "J_ADM": J},
         "regularity_bound_margin": r0 * r0 - a * a,
