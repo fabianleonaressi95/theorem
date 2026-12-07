@@ -165,6 +165,16 @@ Il frame non rotante del secondo infinito è
 \[
 \varphi_-=\varphi-\Omega_-t.
 \]
+Per \(0<|a|<r_0\), indicando con \(\mathbf K(k)\) ed \(\mathbf E(k)\) gli integrali ellittici completi e \(k=a/r_0\), la quadratura si scrive anche
+\[
+\boxed{\Omega_-=
+\frac{12J_{\rm ADM}}{r_0a^2}
+\left[\mathbf K(k)-\mathbf E(k)\right].}
+\]
+Il limite sferico è finito:
+\[
+\lim_{a\to0}\Omega_-=\frac{3\pi J_{\rm ADM}}{r_0^3}.
+\]
 Pertanto i due frame asintotici non sono simultaneamente non rotanti nella stessa coordinata angolare globale quando \(J_{\rm ADM}\ne0\). La velocità angolare relativa è \(\Omega_-\).
 
 Questo è il risultato geometrico più utile per il settore PSU–Anti-Twin: la rotazione relativa è codificata dal twist tra i frame asintotici, non da una funzione imposta a mano come dispari rispetto alla gola.
