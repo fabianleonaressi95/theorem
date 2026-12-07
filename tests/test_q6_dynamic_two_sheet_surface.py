@@ -70,3 +70,15 @@ def test_degenerate_triangles_are_rejected():
             np.array([[0, 1, 2]]), np.stack([vertices, vertices]),
             np.zeros((2, 3, 3)), np.ones((2, 1), dtype=np.int8)
         )
+
+
+def test_area_rate_matches_uniform_radial_velocity_derivative():
+    vertices = np.array([[1., 0., 0.], [0., 1., 0.],
+                         [-1., 0., 0.], [0., -1., 0.]])
+    triangles = np.array([[0, 1, 2], [0, 2, 3]])
+    positions = np.stack([vertices, vertices])
+    velocities = 0.25 * positions
+    fluxes = np.ones((2, 2), dtype=np.int8)
+    result = evaluate_two_sheet_surface(triangles, positions, velocities, fluxes)
+    # Under X(t)=(1+0.25t)X(0), area scales quadratically.
+    assert np.allclose(result["area_rate_by_sheet"], [1., 1.])
