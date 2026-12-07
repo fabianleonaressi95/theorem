@@ -58,9 +58,9 @@ def test_unsigned_aut_breaks_oriented_complex(result):
 
 
 def test_signed_covariance_holds(result):
-    # G_n commutes with the monomial (signed-permutation) action of
-    # Aut(Q6) on edges -- the correct Bose-Mesner analogue for an
-    # oriented cochain complex.
+    # G_n is covariant under each constructed signed generator on
+    # edges. This test does not certify that the lifts form a true
+    # representation of Aut(Q6), or a Bose-Mesner algebra.
     ref = result["refinements"][0]
     assert ref["signed_covariance_max"] < 1e-8
     assert len(ref["signed_covariance_generators"]) == 11
