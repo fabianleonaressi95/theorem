@@ -86,9 +86,10 @@ def _relations(generators):
 
     # The six coordinate flips form (Z2)^6.
     for i in range(6):
-        for j in range(i + 1, 6):
-            results.append((f"f{i}_f{j}_commute",
-                            mats[i] @ mats[j], mats[j] @ mats[i]))
+        for j in range(6):
+            if i != j:
+                results.append((f"f{i}_f{j}_commute",
+                                mats[i] @ mats[j], mats[j] @ mats[i]))
 
     # Wreath conjugation: f_i s_j = s_j f_{s_j(i)}.
     wreath = []
