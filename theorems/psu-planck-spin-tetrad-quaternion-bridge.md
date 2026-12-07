@@ -1,6 +1,6 @@
 # PSU–Anti-Twin: tetrade ZAMO, connessione di spin e ponte quaternionico
 
-**Stato epistemico:** IDENTITÀ DI FRAME E STRUTTURALE DERIVATE DALL'ANSATZ KERR-LIKE; AUDIT ALGEBRICO RIPRODUCIBILE DELLA TETRADE. NON È ANCORA UNA DERIVAZIONE DI SPIN INTRINSECO, DI TORSIONE PSU O DI GRAVITÀ QUANTISTICA.
+**Stato epistemico:** IDENTITÀ DI FRAME E STRUTTURALE DERIVATE DALL'ANSATZ KERR-LIKE; AUDIT ALGEBRICO RIPRODUCIBILE DELLA TETRADE. NON È ANCORA UNA DERIVAZIONE DI SPIN INTRINSECO, DI TORSIONE PSU O DI GRAVITÀ QUANTISTICA.\n\n**Status: OPEN** — la geometria di tetrade è verificata; la derivazione microscopica dello spin PSU e della torsione resta aperta.
 
 ## 1. Perché la scala cambia la domanda
 
