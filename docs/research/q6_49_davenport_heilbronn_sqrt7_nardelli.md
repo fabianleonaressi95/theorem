@@ -200,3 +200,19 @@ t_7=\\frac{\\sqrt3(2\\alpha+1)}3,\\qquad
 Sono parametri distinti. La relazione della fase fra i coefficienti e il numero di radice è stata verificata numericamente nello script; la dimostrazione simbolica completa resta lavoro futuro.
 
 Di conseguenza, leggere la sezione 9 e lo stato epistemico della sezione 10 insieme a questo addendum e alla nota complementare: il ponte modulo 7–caratteri di Dirichlet è documentato; resta aperta la mappa esplicita da tale struttura aritmetica al settore misto Q6 di 49 stati e agli operatori Hodge/Kirchhoff.
+
+
+## Addendum II — coordinata proiettiva esplicita su F_7
+
+La mappa combinatoria promessa nel precedente addendum è ora costruita in
+`docs/research/q6_projective_f7_singer_cycle_fourier_bridge.md`.
+I sette trigrammi non di riferimento sono coordinatizzati mediante il ciclo di Singer di ordine 7 su F_2^3; aggiungendo il trigramma base come punto all'infinito si ottiene una biiezione
+[
+T\simeq \mathbf P^1(\mathbf F_7),\qquad
+T\times T\simeq \mathbf P^1(\mathbf F_7)^2.
+]
+Il blocco misto M_49 diventa la carta affine F_7^2. Questa è una corrispondenza di insiemi esplicita, non un isomorfismo di grafi o complessi cellulari.
+
+L'audit `scripts/audit_q6_projective_f7_singer_cycle.py` verifica il ciclo di Singer, i 9 spigoli del sottografo Q3 indotto sui sette vertici non nulli, i 126 spigoli interni a M_49 e il difetto di commutazione dell'adiacenza cubicale con le traslazioni affini. Il difetto non nullo impedisce di assumere che la Fourier su F_7^2 diagonalizzi il Laplaciano Q6.
+
+La somma di Gauss modulo 7 è stata inoltre riscritta in forma trigonometrica esatta nella nota `docs/research/davenport_heilbronn_mod7_dirichlet_characters.md`; resta da completare la riduzione simbolica in campo di numeri e la formalizzazione Lean.
