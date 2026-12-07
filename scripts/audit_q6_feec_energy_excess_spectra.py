@@ -131,7 +131,8 @@ def signed_covariance_test(G, complex_):
     monomial representation: for each generator P there should exist
     a diagonal sign matrix D (entries +-1) such that
     D (P^T G P) D = G, equivalently [G, P D] = 0 for the signed
-    permutation R = P D.
+    permutation R = P D. The group relations of these lifts are
+    audited separately by audit_q6_signed_rep_relations.py.
 
     Returns per-generator error; error ~0 means G belongs to the
     centralizer of the oriented-automorphism action -- the
