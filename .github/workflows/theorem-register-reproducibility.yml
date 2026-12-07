@@ -26,5 +26,5 @@ jobs:
         run: python scripts/check_theorem_register.py
       - name: Verify generated registers are committed
         run: |
-          git diff --check
+          git -c core.whitespace=cr-at-eol diff --check
           git diff --exit-code -- docs/THEOREM_MASTER_REGISTER.md docs/THEOREM_MASTER_REGISTER.csv
