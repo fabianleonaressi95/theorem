@@ -12,7 +12,7 @@ All claims are finite-complex statements, not continuum results.
 
 Resolves and extends the "two triplets" question: the refinement
 energy excess G_n of the FEEC prolongation is (i) numerically scalar
-on every Hodge eigenspace of A1, (ii) numerically represented by a
+on every Hodge eigenspace of H1, (ii) numerically represented by a
 polynomial in A1, and (iii) numerically invariant under the genuine
 monomial representation of Aut(Q6). No Bose–Mesner algebra is claimed:
 orbital structure, matrix/Hadamard closure, and association-scheme
