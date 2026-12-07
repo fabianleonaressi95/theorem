@@ -88,15 +88,16 @@ def signed_perms(G, complex_):
     for nm, P in zip(names, Ps):
         d = solve_signs(P.T @ G @ P, G)
         if d is None:
-            out.append((nm, P, None))
+            out.append((nm, P.astype(np.int64), None))
         else:
-            out.append((nm, P, np.diag(d)))
+            # Freeze selected signs as integer signed-permutation matrices.
+            out.append((nm, P.astype(np.int64), np.diag(np.sign(d)).astype(np.int64)))
     return out
 
 
 def mat_of(gen_list, word):
     """Product of signed perms along word (indices into gen_list)."""
-    R = np.eye(gen_list[0][1].shape[0])
+    R = np.eye(gen_list[0][1].shape[0], dtype=np.int64)
     for idx in word:
         _, P, D = gen_list[idx]
         R = R @ (P @ D)
@@ -181,7 +182,7 @@ def run(n=2):
         DG = D @ G @ D
         err = float(np.linalg.norm(DG - G))
         covariant = perm_is_id and err < 1e-8
-        exact = bool(np.allclose(R, np.eye(R.shape[0]), atol=1e-9))
+        exact = bool(np.array_equal(R, np.eye(R.shape[0], dtype=np.int64)))
         all_covariant &= covariant
         all_exact &= exact
         results.append({"relation": label,
@@ -200,8 +201,8 @@ def run(n=2):
         R1 = mat_of(gens, [i, 6 + j])
         R2 = mat_of(gens, [6 + j, k])
         # they should differ by overall sign at most: R1 = +- R2
-        exact = bool(np.allclose(R1, R2, atol=1e-9))
-        up_to_sign = exact or bool(np.allclose(R1, -R2, atol=1e-9))
+        exact = bool(np.array_equal(R1, R2))
+        up_to_sign = exact or bool(np.array_equal(R1, -R2))
         wreath.append({"f_i": i, "s_j": j, "f_k": k,
                        "exact_relation": exact,
                        "consistent_up_to_sign": up_to_sign})
@@ -210,6 +211,11 @@ def run(n=2):
 
     return {
         "n": n,
+        "relation_arithmetic": "exact integer arithmetic on entries in {-1,0,1}",
+        "generator_sign_vectors": {
+            nm: np.diag(D).astype(int).tolist()
+            for nm, _, D in gens if D is not None
+        },
         "generators_missing_signs": missing,
         "num_relations": len(results),
         "relations": results,
