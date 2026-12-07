@@ -1,4 +1,6 @@
-from audits.psu_planck_spin_tetrad_quaternion import (\n    audit, coframe, metric_from_coframe, dot_metric, effective_source,\n)
+from audits.psu_planck_spin_tetrad_quaternion import (
+    audit, coframe, metric_from_coframe, dot_metric, effective_source,
+)
 
 
 def test_zamo_is_unit_timelike_and_orthogonal_to_azimuth():
