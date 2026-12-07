@@ -1,0 +1,57 @@
+name: Theorem register reproducibility
+
+on:
+  pull_request:
+    paths:
+      - "theorems/**"
+      - "docs/THEOREM_MASTER_REGISTER.md"
+      - "docs/THEOREM_MASTER_REGISTER.csv"
+      - "scripts/build_theorem_register.py"
+      - "scripts/check_theorem_register.py"
+      - ".github/workflows/theorem-register-reproducibility.yml"
+  workflow_dispatch:
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preserve committed registers
+        run: |
+          cp docs/THEOREM_MASTER_REGISTER.csv /tmp/theorem-register.csv
+          cp docs/THEOREM_MASTER_REGISTER.md /tmp/theorem-register.md
+      - name: Regenerate theorem inventory
+        run: python scripts/build_theorem_register.py
+      - name: Check theorem inventory paths and metadata
+        run: python scripts/check_theorem_register.py
+      - name: Verify generated registers are committed
+        run: |
+          git -c core.whitespace=cr-at-eol diff --check
+          python - <<'PY'
+          import csv
+          import sys
+          from pathlib import Path
+
+          def rows(path):
+              with open(path, newline="", encoding="utf-8") as fh:
+                  return {row["file"]: row for row in csv.DictReader(fh)}
+
+          committed = rows("/tmp/theorem-register.csv")
+          generated = rows("docs/THEOREM_MASTER_REGISTER.csv")
+          if committed != generated:
+              keys = sorted(set(committed) | set(generated))
+              changed = [key for key in keys if committed.get(key) != generated.get(key)]
+              print("CSV semantic differences:", changed)
+              sys.exit(1)
+
+          old_md = Path("/tmp/theorem-register.md").read_text(encoding="utf-8")
+          new_md = Path("docs/THEOREM_MASTER_REGISTER.md").read_text(encoding="utf-8")
+          if old_md != new_md:
+              print("Markdown register differs from generator output")
+              sys.exit(1)
+          print(f"Register reproducibility PASS: {len(generated)} records")
+          PY
