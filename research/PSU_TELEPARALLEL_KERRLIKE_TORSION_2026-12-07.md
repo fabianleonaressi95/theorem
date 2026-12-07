@@ -181,6 +181,13 @@ The audit constructs all 64 torsion components, computes all 64 contorsion compo
 \]
 This relation makes precise how the preceding Levi-Civita calculation and the present teleparallel calculation describe the same tetrad with different connections.
 
+For spinors, with the convention (Dpsi=dpsi+\frac14\omega_{ab}\gamma^{ab}\psi),
+[
+D^{(W)}=d+\frac14\omega_{ab}(W)\gamma^{ab},qquad
+D^{(LC)}=D^{(W)}-\frac14K_{ab}\gamma^{ab}.
+]
+Because (R(\omega(W))=0), the Weitzenböck spin connection is locally inertial/pure gauge on each simply connected exterior patch. The nontrivial comparison with the Levi-Civita spin transport is carried by the contorsion term. Thus a nonzero torsion tensor does not, by itself, prove an independent fermionic spin current or a PSU transfer current; that requires a specified fermion action and its variation with respect to the independent connection.
+
 ## 7. What this does and does not establish
 
 **Established for this chosen teleparallel reference:**
