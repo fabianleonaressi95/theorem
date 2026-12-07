@@ -2,7 +2,7 @@ name: PSU Q6 two-sheet Dirac operator
 on:
   pull_request:
     paths:
-      - "src/q6_q6_two_sheet_dirac.py"
+      - "src/q6_two_sheet_dirac.py"
       - "tests/test_q6_q6_two_sheet_dirac.py"
       - ".github/workflows/psu-q6-two-sheet-dirac.yml"
       - "src/rgs_q6_equivariant_cochains.py"
