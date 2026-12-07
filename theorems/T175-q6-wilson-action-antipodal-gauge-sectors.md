@@ -50,7 +50,16 @@ On the bare Q6 at fixed \(n=1\) only perimeter/finite-size statements are possib
 ## 5. Work queue for this card
 
 1. ~~Fix conventions~~ — done in [audit_q6_wilson_mcmc.py](../scripts/audit_q6_wilson_mcmc.py): canonical edge orientation \(a\to b\), \(a<b\); cyclic face traversal with \(U_e^\dagger\) on reversed steps; Haar measure on \(SU(2)\) via unit quaternions; coupling \(\kappa\) in \(Z=\int\prod dU_e\,e^{\kappa\sum_f\operatorname{ReTr}U_f}\).
-2. **DONE (engine validation).** Independence-Metropolis SU(2) sampler implemented with exact local staple kernels; benchmarks: \(\kappa=0\) reproduces \(\langle W_p\rangle=0\) (Haar), and small \(\kappa\) reproduces the leading strong-coupling coefficient \(\langle W_p\rangle\sim\kappa/2\) (isolated-plaquette \(vMF\) integral \(I_2(2\kappa)/I_1(2\kappa)\)) within statistics. Remaining: larger statistics, autocorrelation analysis, and a nontrivial check at intermediate coupling.
+2. **DONE (engine validation).** Independence-Metropolis SU(2) sampler implemented with exact local staple kernels. Benchmark matrix (code `83085601`, \(n_{burn}=300\), \(n_{sweeps}=1500\), measurement every sweep, binning stderr, lag-1 autocorrelation, quarter-mean drift):
+
+   | \(\kappa\) | \(\langle W_p\rangle\) | stderr | \(\kappa/2\) (leading lattice SC) | isolated-plaquette resummed | acceptance | \(\rho_1\) |
+   |---:|---:|---:|---:|---:|---:|---:|
+   | 0 | 0.00226 | 0.00167 | 0 (exact) | — | 1.000 | −0.06 |
+   | 0.05 | 0.02487 | 0.00094 | 0.02500 | 0.02499 | 0.939 | 0.02 |
+   | 0.10 | 0.04738 | 0.00110 | 0.05000 | 0.04992 | 0.879 | 0.08 |
+   | 0.20 | 0.10084 | 0.00105 | 0.10000 | 0.09934 | 0.761 | 0.09 |
+
+   Assessment: \(\kappa=0\) consistent with exact Haar value \(0\); \(\kappa=0.05\) and \(\kappa=0.20\) agree with the leading lattice strong-coupling term \(\kappa/2\) within \(<1\sigma\). The \(\kappa=0.10\) point sits \(\approx2.4\sigma\) below \(\kappa/2\) with a mild downward quarter-mean drift — flagged for larger statistics rather than interpreted as physics. The isolated-plaquette resummed value \(I_2(2\kappa)/I_1(2\kappa)\) is reported separately: it coincides with \(\kappa/2\) at \(O(\kappa)\) but its higher-order coefficients differ from the lattice series, so it is **not** a same-order benchmark. Remaining: larger statistics at \(\kappa=0.1\), autocorrelation-integrated error, and an intermediate-coupling check.
 3. **\(b_1\) pinned down exactly.** Sympy rational rank gives \(\operatorname{rank}d_0=63\), \(\operatorname{rank}d_1=129\), hence \(b_0=1\), \(b_1=0\), \(b_2=111\), and \(\chi=112\) consistently. **No harmonic 1-forms exist**; Wilson loops are necessarily built from contractible (or torsion) cycles only. Whether \(\pi_1\) of the 2-skeleton is a nontrivial perfect group remains open but is irrelevant for homology-level loop operators.
 4. Compute \(\langle W_\gamma\rangle\) for the 240 face plaquettes and for composite loops (e.g. chains of adjacent faces) at several \(\kappa\); look for perimeter-vs-area scaling *within the finite complex* — this is a finite-size diagnostic, not the asymptotic area law.
 5. Only then attempt the refinement family \(n\to\infty\) and formulate the area-law conjecture with explicit constants.
