@@ -200,7 +200,7 @@ The Dirichlet eta function could enter only if a separate arithmetic/spectral id
 6. Inspect whether the reconstructed polar modes converge to extended functions, concentrate, or vanish in (L^2).
 7. Only then choose the correct limiting Hilbert space: bulk (L^2), bulk-plus-interface, or a rescaled concentrated-state space.
 
-## 8. Epistemic status
+## 9. Epistemic status
 
 | Statement | Status |
 |---|---|
