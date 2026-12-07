@@ -218,6 +218,19 @@ def run():
     # and whether the eigenspace concentrates on M1 level 7/6
     lev76 = proj.get(_frac(7.0 / 6.0))
 
+    # ---------- adjacency-polynomial identities (structural proof) ----------
+    # M0 = (A^2 + 20A + 114I)/72,  L0 = (-A^2 - 5A + 66I)/6  exactly.
+    A2 = Ac @ Ac
+    Iden = np.eye(nv)
+    poly_M0 = (A2 + 20.0 * Ac + 114.0 * Iden) / 72.0
+    poly_L0 = (-A2 - 5.0 * Ac + 66.0 * Iden) / 6.0
+    poly_identities = {
+        "M0_equals_(A^2+20A+114I)/72_max_abs_err":
+            float(np.abs(M0d - poly_M0).max()),
+        "L0_equals_(-A^2-5A+66I)/6_max_abs_err":
+            float(np.abs(L0 - poly_L0).max()),
+    }
+
     return {
         "cell_counts": list(c.cell_counts),
         "vertex_sectors": sectors,
@@ -235,6 +248,7 @@ def run():
         "M1_level_7_6_weight": lev76,
         "identity_2_over_7_6": 2.0 / (7.0 / 6.0),
         "identity_6_times_5_6": 6.0 * (5.0 / 6.0),
+        "adjacency_polynomial_identities": poly_identities,
         "status": (
             "multiplicity-corrected spectral audit; sqrt(5)=sqrt(l0(k=1)) "
             "exact mechanism; channel purity holds on full eigenspaces"),

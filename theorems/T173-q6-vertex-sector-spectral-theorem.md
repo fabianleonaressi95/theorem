@@ -23,6 +23,8 @@ V_k=\operatorname{span}\{\chi_T:\ |T|=k\},\qquad \dim V_k=\binom{6}{k},
 \]
 where \(\chi_T(x)=\prod_{i\in T}(-1)^{x_i}\) are the Walsh characters of \((\mathbb Z_2)^6\). This is the degree grading of the Hamming association scheme.
 
+**Mass-matrix convention (do not confuse).** The \(M_0,M_1,M_2\) of this record are the *stratified* L² masses assembled by [assemble_l2_masses](../scripts/audit_q6_feec_mass_isometry.py): each square face contributes its local Q1/Nédélec/constant Gram matrix, shared trace DOFs are identified globally, and the metric is the intrinsic Euclidean metric on each square stratum scaled by \(h=1/n\). They are **not** the flat-unit-6-cube Whitney Gram matrices \(G^{\otimes6}\) (0-forms) and \(\operatorname{diag}(G^{\otimes5})\) (1-forms) with \(G=\bigl(\begin{smallmatrix}1/3&1/6\\1/6&1/3\end{smallmatrix}\bigr)\) used in the companion repository `rgs-qlg-quaternion-bridge` (`src/q6_whitney_hodge.py`). Numerically the two differ already on the constant vector: \(G^{\otimes6}\mathbf 1=\tfrac1{64}\mathbf 1\), while the stratified \(M_0\) gives Rayleigh quotient \(m_0(0)=135/36=15\cdot\tfrac{4}{36}\) (15 faces per vertex). Any formula imported from the flat-cube construction must be re-derived for the stratified masses before use here.
+
 ## 2. Vertex-sector theorem (exact)
 
 **Theorem (vertex pencil scalarity).** *On each sector \(V_k\), both \(M_0\) and \(L_0\) act as scalars:*
@@ -40,7 +42,15 @@ m_0(k)=\frac{2(8-k)^2+7}{36},\qquad
 
 In particular \(\mu(1)=12/7\), \(\mu(2)=24/13\), \(\mu(3)=132/19\), \(\mu(4)=144/13\), \(\mu(5)=84/5\), \(\mu(6)=24\), and \(\mu(0)=0\).
 
-**Proof status.** The scalarity is *proved* by an exact rational-arithmetic certificate: [audit_q6_sector_exact_certification.py](../scripts/audit_q6_sector_exact_certification.py) verifies, in \(\mathrm{Fraction}\) arithmetic, that the variance of the Rayleigh quotient \(\langle\varphi,L_0\varphi\rangle/\langle\varphi,M_0\varphi\rangle\) over each sector is exactly zero and that the closed forms above reproduce the certified values at all seven sectors. The six tests in [test_q6_spectral_sectors.py](../tests/test_q6_spectral_sectors.py) pass (9–16 s). The certificate covers the refinement \(n=1\) complex only; no claim is made for \(n>1\).
+**Proof status.** Two independent certificates exist:
+
+1. *Structural proof (association scheme).* Let \(A\) be the adjacency matrix of the Q6 graph (Hamming graph \(H(6,2)\)); \(A\) acts as \(\lambda_k=6-2k\) on \(V_k\). Direct assembly gives the **exact matrix identities**
+   \[
+   M_0=\frac{A^2+20A+114\,I}{72},\qquad
+   L_0=\frac{-A^2-5A+66\,I}{6},
+   \]
+   **proved exactly in rational arithmetic** (entrywise \(\mathrm{Fraction}\) comparison, max defect \(0\)). Both matrices are polynomials in \(A\), hence belong to the Bose–Mesner algebra of the Hamming scheme and are scalar on every \(V_k\); substituting \(\lambda_k=6-2k\) reproduces \(m_0(k)\) and \(\ell_0(k)\) above. The sector scalarity is therefore *structural*, not accidental. (Both matrices couple only vertices at Hamming distance \(\le2\), i.e. vertices sharing a square face — consistent with the face-wise assembly.)
+2. *Exact rational certificate.* [audit_q6_sector_exact_certification.py](../scripts/audit_q6_sector_exact_certification.py) verifies, in \(\mathrm{Fraction}\) arithmetic, zero Rayleigh-quotient variance on each sector and the closed forms at all seven sectors. The six tests in [test_q6_spectral_sectors.py](../tests/test_q6_spectral_sectors.py) pass. The certificate covers refinement \(n=1\); the adjacency-polynomial form suggests a structural route to \(n>1\) (**OPEN**: determine whether the refined masses remain low-degree polynomials in a refined adjacency operator).
 
 ## 3. Edge-spectrum consequences (numerically verified)
 

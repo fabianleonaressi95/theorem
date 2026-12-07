@@ -88,3 +88,10 @@ def test_exact_rational_certification():
     assert secs[0]["m0"] == "15/4"
     assert secs[6]["m0"] == "5/12"
     assert secs[3]["l0"] == "11"
+
+
+def test_adjacency_polynomial_identities():
+    d = run_numeric()
+    ids = d["adjacency_polynomial_identities"]
+    assert ids["M0_equals_(A^2+20A+114I)/72_max_abs_err"] < 1e-10
+    assert ids["L0_equals_(-A^2-5A+66I)/6_max_abs_err"] < 1e-10

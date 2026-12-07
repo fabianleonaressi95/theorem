@@ -1,6 +1,6 @@
 # T175 — Q6 Wilson action and antipodal gauge sectors
 
-**Status:** **DEFINITION / PROGRAM CARD.** Everything below is a precise definition or an explicitly open question. No theorem, no simulation result, and no physical claim is asserted here. This card exists so that the Wilson-theory programme has a canonical anchor before any dynamics is computed.
+**Status:** **PARTIALLY CERTIFIED.** The homology of the 2-skeleton is exact (\(b_1=0\), §5.3) and the MCMC engine is validated against exactly solvable limits (§5.2). Everything else — loop spectra, sector observables, area law, mass gap — remains **DEFINITION / OPEN** as stated below.
 
 **Scope warning:** a single finite Q6 complex cannot exhibit confinement or a mass gap. Any area law must be formulated on a *family* of refinements \(n\to\infty\) (or an embedded quasicrystal family), and the mass gap requires a continuum-limit statement. Nothing in this card presupposes either.
 
@@ -49,11 +49,12 @@ On the bare Q6 at fixed \(n=1\) only perimeter/finite-size statements are possib
 
 ## 5. Work queue for this card
 
-1. Fix conventions: edge orientation, face traversal, Haar measure, \(\beta\) normalization — write them once, reference everywhere.
-2. Implement exact enumeration or MCMC for small \(n\); verify detailed balance and reproduce the exactly solvable limits (\(\beta=0\) factorization; strong-coupling expansion to first orders).
-3. Compute \(\langle W_\gamma\rangle\) for the contractible loops of the 240 faces and for non-contractible loops of the \(Q_6\) cubical 2-skeleton. First pin down \(b_1\) exactly: the FEEC Hodge computation at \(n=1\) gives \(\dim\ker d_1-\dim\operatorname{im}d_0=63-63=0\), i.e. **no harmonic 1-forms**, but \(\pi_1\) may still be a nontrivial perfect group — certify the homology and, if needed, the fundamental group separately.
-4. Only then attempt the refinement family \(n\to\infty\) and formulate the area-law conjecture with explicit constants.
-5. Relate any sector decomposition to T173/T174 only through operators proven gauge-invariant; do not import the cochain grading by analogy.
+1. ~~Fix conventions~~ — done in [audit_q6_wilson_mcmc.py](../scripts/audit_q6_wilson_mcmc.py): canonical edge orientation \(a\to b\), \(a<b\); cyclic face traversal with \(U_e^\dagger\) on reversed steps; Haar measure on \(SU(2)\) via unit quaternions; coupling \(\kappa\) in \(Z=\int\prod dU_e\,e^{\kappa\sum_f\operatorname{ReTr}U_f}\).
+2. **DONE (engine validation).** Independence-Metropolis SU(2) sampler implemented with exact local staple kernels; benchmarks: \(\kappa=0\) reproduces \(\langle W_p\rangle=0\) (Haar), and small \(\kappa\) reproduces the leading strong-coupling coefficient \(\langle W_p\rangle\sim\kappa/2\) (isolated-plaquette \(vMF\) integral \(I_2(2\kappa)/I_1(2\kappa)\)) within statistics. Remaining: larger statistics, autocorrelation analysis, and a nontrivial check at intermediate coupling.
+3. **\(b_1\) pinned down exactly.** Sympy rational rank gives \(\operatorname{rank}d_0=63\), \(\operatorname{rank}d_1=129\), hence \(b_0=1\), \(b_1=0\), \(b_2=111\), and \(\chi=112\) consistently. **No harmonic 1-forms exist**; Wilson loops are necessarily built from contractible (or torsion) cycles only. Whether \(\pi_1\) of the 2-skeleton is a nontrivial perfect group remains open but is irrelevant for homology-level loop operators.
+4. Compute \(\langle W_\gamma\rangle\) for the 240 face plaquettes and for composite loops (e.g. chains of adjacent faces) at several \(\kappa\); look for perimeter-vs-area scaling *within the finite complex* — this is a finite-size diagnostic, not the asymptotic area law.
+5. Only then attempt the refinement family \(n\to\infty\) and formulate the area-law conjecture with explicit constants.
+6. Relate any sector decomposition to T173/T174 only through operators proven gauge-invariant; do not import the cochain grading by analogy.
 
 ## 6. Dependencies and boundaries
 
