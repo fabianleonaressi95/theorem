@@ -17,21 +17,6 @@ from __future__ import annotations
 import itertools
 import json
 from fractions import Fraction
-"""Interval rank certificate for the ideal Stachel M_O hinge Jacobian.
-
-The normalized floating-point hinge Jacobian is replaced by a polynomially
-row/column-equivalent matrix. A finite cover of [1/4,3/4] is certified using
-local 113x113 minors and an outward-rounded interval Neumann criterion:
-||I - B A(t)||_infinity < 1 implies A(t) is nonsingular.
-
-For each local minor, the preconditioned polynomial B A(t) is expanded about
-the interval midpoint. Its Taylor coefficient matrix products are enclosed
-with explicit floating-point dot-product error bounds; the polynomial is then
-evaluated with outward-rounded mpmath intervals.
-"""
-from __future__ import annotations
-
-from fractions import Fraction
 import itertools
 import json
 import math
@@ -79,10 +64,6 @@ def assert_positive_on_interval(expr, label):
     return poly
 
 
-def build_polynomial_jacobian():
-    """Build the polynomial hinge matrix and certify all basis scalings regular."""
-    signs = list(itertools.product((1, -1), repeat=3))
-    face_data = {}
 def build_polynomial_jacobian():
     """Build polynomial hinge rows and verify exact Stachel identities."""
     signs = list(itertools.product((1, -1), repeat=3))
@@ -175,9 +156,6 @@ def build_polynomial_jacobian():
                 "reference": [int(x) for x in ref],
                 "q1": [sp.expand(x) for x in q1],
                 "q1_norm_sq": q1_norm_sq,
-            reference_records.append({
-                "face": list(face),
-                "reference": [int(x) for x in ref],
             })
             for qvec in (q1, q2):
                 for c in range(3):
@@ -187,7 +165,6 @@ def build_polynomial_jacobian():
             row += 3
 
     assert row == N
-    return J, reference_records
     return J, reference_records, geometry_checks
 
 
@@ -247,9 +224,7 @@ def exact_positive_lower_bound(x):
     return -value if sign else value
 
 
-def choose_minor(poly_matrix, mid=0.5):
-    A = np.array([[eval_float(poly_matrix[i][j], mid) for j in range(N)] for i in range(N)])
-def choose_minor(poly_matrix, midpoint):
+def choose_minor(poly_matrix, midpoint=0.5):
     A = np.array([[eval_float(poly_matrix[i][j], midpoint) for j in range(N)] for i in range(N)])
     _, _, col_piv = qr(A, pivoting=True, mode="economic")
     cols = list(map(int, col_piv[:RANK_TARGET]))
@@ -295,53 +270,6 @@ def interval_lu_minor(poly_matrix, rows, cols, lo, hi):
                 Aiv[i][j] = Aiv[i][j] - factor_iv*Aiv[k][j]
                 Amid[i][j] = Amid[i][j] - factor_mid*Amid[k][j]
     return True, str(min_pivot_lower), n
-
-
-def certify(poly_matrix, max_depth=8):
-    """Cover the closed interval with locally selected, interval-certified minors.
-
-    A single fixed minor can vanish even when the matrix retains full target
-    rank, simply because another maximal minor is needed in that parameter
-    region.  Re-select rows and columns at each subinterval midpoint, then use
-    outward-rounded interval LU to certify that local minor is nonzero on the
-    entire closed subinterval.  The accepted closed intervals form a cover.
-    """
-    pending = [(float(LOWER), float(UPPER), 0)]
-    accepted = []
-    failed = []
-    while pending:
-        lo, hi, depth = pending.pop()
-        mid = (lo + hi) / 2.0
-        rows, cols, smin, smax = choose_minor(poly_matrix, mid)
-        ok, pivot_lower, stage = interval_lu_minor(poly_matrix, rows, cols, lo, hi)
-        if ok:
-            accepted.append({
-                "lo": lo,
-                "hi": hi,
-                "minor_rows": rows,
-                "minor_columns": cols,
-                "midpoint_minor_singular_values": {
-                    "smallest": smin,
-                    "largest": smax,
-                },
-                "minimum_pivot_abs_lower_bound_exact": pivot_lower,
-            })
-        elif depth < max_depth:
-            pending.append((mid, hi, depth+1))
-            pending.append((lo, mid, depth+1))
-        else:
-            failed.append({
-                "lo": lo,
-                "hi": hi,
-                "failed_pivot_index": stage,
-                "minor_rows": rows,
-                "minor_columns": cols,
-            })
-    accepted.sort(key=lambda item: item["lo"])
-    failed.sort(key=lambda item: item["lo"])
-    if singular[-1] <= 1e-12:
-        raise ArithmeticError("midpoint minor is numerically singular")
-    return rows, cols, float(singular[-1]), float(singular[0])
 
 
 def upper_matmul(X, Y):
@@ -481,29 +409,21 @@ def certify(poly_matrix, max_depth=7):
 
 def main():
     start = time.time()
-    J, refs = build_polynomial_jacobian()
+    J, refs, geometry_checks = build_polynomial_jacobian()
     polys = to_poly_matrix(J)
     rows, cols, smin, smax = choose_minor(polys, 0.5)
     accepted, failed = certify(polys)
     report = {
         "status": "CERTIFIED_RANK_AT_LEAST_113" if not failed else "NOT_CERTIFIED",
-        "interval": [float(LOWER), float(UPPER)],
-        "matrix": "120x120 polynomially equivalent hinge Jacobian",
+        "interval": [str(LOWER), str(UPPER)],
+        "matrix": "120x120 polynomially row/column-equivalent hinge Jacobian",
+        "rank_lower_bound": 113 if not failed else None,
         "minor_shape": [RANK_TARGET, RANK_TARGET],
         "initial_midpoint_minor_rows": rows,
         "initial_midpoint_minor_columns": cols,
-        "initial_midpoint_minor_singular_values": {"smallest": smin, "largest": smax},
-        "minor_selection": "locally pivoted 113x113 minors, each independently certified on its closed subinterval",
-    J, refs, geometry_checks = build_polynomial_jacobian()
-    polys = to_poly_matrix(J)
-    accepted, failed = certify(polys)
-    report = {
-        "status": "CERTIFIED_CONSTANT_RANK_113" if not failed else "NOT_CERTIFIED",
-        "interval": [float(LOWER), float(UPPER)],
-        "matrix": "120x120 polynomially row/column-equivalent hinge Jacobian",
-        "rank_lower_bound": 113 if not failed else None,
-        "rank_upper_bound": 113 if not failed else "analytic branch-kernel argument recorded in note",
-        "minor_strategy": "finite overlapping atlas of local 113x113 minors; each interval has its own midpoint-selected minor",
+        "initial_midpoint_minor_singular_values": {
+            "smallest": smin, "largest": smax
+        },
         "accepted_interval_count": len(accepted),
         "failed_interval_count": len(failed),
         "accepted_intervals": accepted,
@@ -511,41 +431,27 @@ def main():
         "regularity_checks": {
             "face_normals_nonzero": "exact rational-polynomial root count on [1/4,3/4]",
             "face_orientation_scalar_nonzero": "exact rational-polynomial root count on [1/4,3/4]",
-            "transverse_reference_vectors_nonzero": "exact rational-polynomial root count on [1/4,3/4]",
+            "transverse_reference_vectors_nonzero": "exact rational-polynomial root count on [1/4,3/4]"
         },
-        "interval_endpoint_comparison": "exact mpf endpoint tuples; no float conversion in zero-exclusion decisions",
-        "row_column_equivalence": (
-            "Point rows are scaled by the nonzero common length factor and translational "
-            "columns by its inverse; angular rows replace normalized transverse basis "
-            "vectors by polynomially equivalent cross-product vectors. These are "
-            "invertible row/column transformations wherever the face scale, normals, "
-            "and chosen transverse vectors are nonzero."
-        ),
-        "reference_basis_count": len(refs),
-        "scope": (
-            "Each accepted closed subinterval has a locally selected 113x113 minor "
-            "whose nonvanishing is proved by outward-rounded interval LU. The accepted "
-            "subintervals cover [1/4,3/4], establishing rank >=113 throughout that "
-            "interval. A separate exact proof of rank <=113 over the whole interval is "
-            "still required before claiming constant rank 113."
-        ),
-        "epistemic_status": "OUTWARD_ROUNDED_INTERVAL_MINOR_COVER_CERTIFICATE" if not failed else "ALGEBRAIC_REFORMULATION_WITH_INCOMPLETE_INTERVAL_CERTIFICATE",
+        "interval_method": "outward-rounded Taylor enclosure of ||I-B A(t)||_infinity < 1",
+        "interval_endpoint_comparison": "exact mpmath endpoint tuples; no float conversion in zero-exclusion decisions",
         "normal_and_panel_turning_identities": geometry_checks,
         "transverse_reference_count": len(refs),
-        "interval_method": "outward-rounded Taylor-polynomial enclosure of ||I-B A(t)||_infinity < 1",
         "scope": (
-            "The interval cover certifies rank >=113 everywhere on the closed interval. "
-            "The exact Stachel branch supplies a non-rigid tangent in addition to the "
-            "six global SE(3) modes, giving rank <=113. Together these establish rank "
-            "exactly 113 on this interval for the ideal analytical hinge model."
+            "The interval cover certifies rank >=113 throughout the closed interval. "
+            "An exact rank <=113 conclusion requires the independent seven-dimensional "
+            "kernel argument for the ideal Stachel branch; this numerical program does "
+            "not manufacture that upper bound."
         ),
-        "epistemic_status": "INTERVAL_CERTIFIED_CONSTANT_RANK_113" if not failed else "ALGEBRAIC_REFORMULATION_WITH_INCOMPLETE_INTERVAL_COVER",
-        "elapsed_seconds": time.time()-start,
+        "epistemic_status": (
+            "OUTWARD_ROUNDED_INTERVAL_CERTIFICATE_FOR_RANK_LOWER_BOUND"
+            if not failed else "ALGEBRAIC_REFORMULATION_WITH_INCOMPLETE_INTERVAL_COVER"
+        ),
+        "elapsed_seconds": time.time() - start
     }
     print(json.dumps(report, indent=2))
     if failed:
-        raise SystemExit("interval minor certificate incomplete")
-        raise SystemExit("interval rank cover incomplete")
+        raise SystemExit("interval rank lower-bound cover incomplete")
 
 
 if __name__ == "__main__":
