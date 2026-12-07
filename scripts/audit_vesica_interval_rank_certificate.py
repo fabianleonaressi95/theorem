@@ -3,22 +3,19 @@
 The original hinge Jacobian uses normalized panel normals and a conditional
 orthonormal basis transverse to each hinge axis. Those operations obscure
 interval bounds. This script replaces them by polynomially equivalent rows
-and columns, then attempts to certify a fixed 113x113 minor is nonzero on
-[1/4,3/4] using outward-rounded mpmath interval arithmetic.
+and columns, then certifies a finite cover of [1/4,3/4] by locally selected
+113x113 minors using outward-rounded mpmath interval arithmetic.
 
-A PASS certifies rank >=113 throughout the interval. Since six SE(3) modes
-and the known Stachel tangent give rank <=113 at regular branch points, the
-combined conclusion is rank 113 only where those seven generators remain
-independent and the branch tangent is defined. The script does not claim
-global uniqueness or physical/CAD validity.
+A PASS certifies rank >=113 throughout the interval. Rank exactly 113 also
+requires an independent proof that the ideal Stachel branch contributes a
+non-rigid tangent independent of the six SE(3) modes. The script does not
+claim global uniqueness or physical/CAD validity.
 """
 from __future__ import annotations
 
 import itertools
 import json
 from fractions import Fraction
-import itertools
-import json
 import math
 from pathlib import Path
 import sys
