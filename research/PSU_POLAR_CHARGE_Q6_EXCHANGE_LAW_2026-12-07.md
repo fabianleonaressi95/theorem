@@ -84,6 +84,27 @@ For each orbit, normalized parity states are
 \]
 The factor \(1/\sqrt2\) is required for Hilbert-space normalization of a pair of orthonormal basis labels. It does not by itself establish a physical charge quantum.
 
+### 3.1 Preserve the esagrammatic \(1+7+7+49\) decomposition
+
+The complement-pair count \(32+32\) is a decomposition by the eigenvalue of the complement involution. It is **not** a replacement for the model's distinct product-sector decomposition:
+\[
+64=1+7+7+49.
+\]
+With the K'un reference state \(0\) in each trigram factor, write
+\[
+\mathbb R^8=\operatorname{span}\{|0\rangle\}\oplus V_7,
+\qquad \dim V_7=7.
+\]
+Then
+\[
+\mathbb R^8\otimes\mathbb R^8
+=(1\otimes1)\oplus(V_7\otimes1)
+\oplus(1\otimes V_7)\oplus(V_7\otimes V_7),
+\]
+with dimensions \(1,7,7,49\). The 49 mixed sector is retained as a genuine product sector; it must not be collapsed into a generic six-cube or inferred to be a physical charge sector from its dimension alone.
+
+The complement map \(C(u,v)=(u\oplus7,v\oplus7)\) is a separate permutation of the 64 labels. It generally mixes the four K'un-rooted product sectors. Therefore the complement eigenspaces of dimension 32 do not coincide term-by-term with \(1,7,7,49\). A physical identification between complement parity, the 49 mixed modes and polar charge requires an explicitly constructed intertwining map.
+
 ## 4. Do not identify complement with sheet exchange
 
 The complement \(\widehat C\) acts on esagram labels. The sheet swap \(S\) acts on the two-sector index. On the tensor-product carrier
@@ -162,7 +183,7 @@ The factor 2 follows from \(r_s=2GM/c^2\) and the conventional Planck mass defin
 \[
 |x;\pm\rangle=(|x\rangle\pm|Cx\rangle)/\sqrt2.
 \]
-The \(\sqrt2\) normalizes a superposition of two orthonormal states.
+The \(\sqrt2\) normalizes a superposition of two orthonormal basis labels.
 
 ### 6.3 Two-sheet Hadamard transform
 \[
