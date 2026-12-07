@@ -1,27 +1,16 @@
 #!/usr/bin/env python3
-"""Certify that the signed edge-permutation lifts of Aut(Q6)
-= Z2^6 ⋊ S6 respect the group relations, for the oriented Q6
-cochain complex.
+"""Certify the signed monomial representation of Aut(Q6) on oriented edges.
 
-For each of the 11 generators g (6 bit-flips, 5 adjacent coordinate
-swaps) we compute a signed permutation R_g = P_g D_g that leaves the
-target operator G invariant (D_g diagonal of signs, solved from the
-covariance equation).  We then evaluate relation words:
+The 11 diagonal sign vectors are first selected by solving the numerical
+covariance equations D_g (P_g^T G P_g) D_g = G. Since each selected sign
+vector is only defined up to a global sign, a finite Z2 gauge solve fixes
+the six flip-generator signs so the wreath identities hold exactly.
 
-  R_g^2 = I            (involutions: flips and swaps)
-  braid: R_s_i R_s_j R_s_i = R_s_j R_s_i R_s_j   (|i-j|=1)
-  commute: distant swaps and all flip pairs
-  wreath: R_f_i R_s_j = R_s_j R_f_{s_j(i)}        (hyperoctahedral)
-
-Each relator is checked at two distinct levels:
-(1) exact representation: the complete signed-permutation matrix of
-every relator must equal I;
-(2) weaker covariance: its permutation part is I and its residual
-diagonal sign lies in the stabilizer of G, D_W G D_W = G.
-The weaker condition does NOT establish a representation of Aut(Q6),
-and does not automatically imply a projective representation (the
-residual diagonal subgroup need not be central). Wreath relations are
-also distinguished as exact equalities versus equality up to sign.
+After freezing the lifts as integer matrices with entries in {-1,0,1},
+all Coxeter/involution/commutation relators and all wreath identities are
+checked by exact integer matrix products. This proves that the selected
+lifts define a genuine representation of Z2^6 ⋊ S6. It does NOT prove
+that G is invariant exactly: covariance residuals remain numerical.
 
 Usage: python3 scripts/audit_q6_signed_rep_relations.py [G-source]
 Default G-source: recompute G_2 via audit_q6_feec_energy_excess_spectra.
