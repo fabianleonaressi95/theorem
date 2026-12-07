@@ -54,7 +54,7 @@ def test_unsigned_aut_breaks_oriented_complex(result):
     # The oriented incidence breaks unsigned Aut(Q6) covariance --
     # this is EXPECTED, not a bug: M1 is invariant but A1 is not.
     ref = result["refinements"][0]
-    assert ref["bose_mesner_max_norm"] > 1.0
+    assert ref["unsigned_aut_covariance_max_norm"] > 1.0
 
 
 def test_signed_covariance_holds(result):
