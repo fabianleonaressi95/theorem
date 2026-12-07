@@ -1,8 +1,9 @@
 # T177 — FEEC Energy Excess: Full-Spectrum Isotropy and Oriented Monomial Covariance
 
-Status: NUMERICALLY VERIFIED at refinements n=2,3,4 (spectral and covariance residuals ~1e-12–1e-13).
-Exact-arithmetic certificate not yet run. Structural claims below
-are finite-complex statements, not continuum results.
+Status: NUMERICALLY VERIFIED at refinements n=2,3,4,5 (spectral and
+covariance residuals ~1e-12–1e-13). Exact-arithmetic certificate not
+yet run. Structural claims below are finite-complex statements, not
+continuum results. Sector fractions have NOT converged by n=5.
 
 Resolves and extends the "two triplets" question: the refinement
 energy excess `G_n` of the FEEC prolongation is (i) numerically
@@ -138,12 +139,37 @@ fraction f_λ(n) = d_λ b_λ(n) / tr(G_n):
 | coexact total | ~0% | 5.60% | 6.12% |
 
 Per-sector fractions at n=4 vs n=3 differ by < 0.5 percentage
-points for every eigenspace (e.g. λ=132/19: 31.65% → 31.13%;
-λ=24: 2.03% → 2.13%). The spectral distribution of G_n over the
-A1-eigenspaces is STABLE between n=3 and n=4 while the total excess grows —
-the n=2 coexact zero is a structural annihilation at that single
-refinement, and the exact/coexact ratio stabilizes near 94/6.
-Whether the limit fractions have a closed form in λ is OPEN.
+points for every eigenspace — an apparent near-freeze that does
+NOT survive n=5. Full fraction table (percent of tr(G_n)):
+
+| λ | sector | n=3 | n=4 | n=5 |
+|---|---|---|---|---|
+| 12/7 | exact | 3.683 | 3.641 | 3.461 |
+| 24/13 | coexact | 0.441 | 0.500 | 0.525 |
+| 36/11 | coexact | 1.410 | 1.570 | 1.657 |
+| 312/79 | exact | 17.196 | 16.881 | 16.264 |
+| 16/3 | coexact | 1.968 | 2.151 | 2.281 |
+| 132/19 | exact | 31.650 | 31.126 | 30.579 |
+| 60/7 | coexact | 1.371 | 1.469 | 1.566 |
+| 144/13 | exact | 28.052 | 27.972 | 28.232 |
+| 72/5 | coexact | 0.406 | 0.427 | 0.457 |
+| 84/5 | exact | 11.792 | 12.131 | 12.691 |
+| 24 | exact | 2.031 | 2.133 | 2.286 |
+| **exact total** | | 94.40 | 93.88 | **93.51** |
+| **coexact total** | | 5.60 | 6.12 | **6.49** |
+
+n=5 (fine 4672/10560/6000): `[G_5,A1]=1.4e-12`, signed covariance
+1.9e-13 — both structural properties persist. tr(G_5)=994.6.
+
+Convergence status: fractions are STILL DRIFTING at n=5 (exact
+total 94.40→93.88→93.51; coexact 5.60→6.12→6.49). Extrapolations
+f(n)=f∞+a/n and f∞+a/n+b/n² through n=3,4,5 give inconsistent
+limits (e.g. λ=132/19: 26.7 vs 28.4) — no convergence law
+identified. Either the rate is slower than 1/n (this is a
+2-skeleton subdivision, not a standard shape-regular FEM family)
+or the limit does not exist in this normalization. Whether a
+closed form for f_λ(∞) exists is OPEN; n=6+ or a structural
+normalization of R_n is required first.
 
 ### Polynomial-coefficient analysis
 
@@ -155,27 +181,32 @@ smaller j-dependent corrections — but three n-points cannot fix
 h(n); n=5 needed. The monomial basis λ^j is ill-conditioned
 (λ up to 24); future work should use a Newton/Chebyshev basis.
 
-## 3b. Signed-lift relators — stabilizer covariance verified; representation lift OPEN
+## 3b. Signed-lift relators — genuine representation on tested relations (upgraded)
 
 `scripts/audit_q6_signed_rep_relations.py` checks the 11 signed
 generator lifts R_g = P_g D_g associated with the generators of
-Aut(Q6) = Z2^6 ⋊ S6. The current result is weaker than a genuine
-representation: relator words have identity permutation part, but
-may retain a nontrivial diagonal sign residual.
+Aut(Q6) = Z2^6 ⋊ S6. A first pass showed relator words have
+identity permutation part with residual diagonal signs
+stabilizing G_2 — consistent with but weaker than a genuine
+representation. A DIRECT relator check (products of the signed
+permutation matrices themselves, not the stabilizer condition)
+then gave, for the tested relations:
 
-- 51/51 relation words (involutions, distant commutation,
-  braid, and flip commutation) have identity permutation part and
-  residual diagonal sign D_W satisfying D_W G_2 D_W = G_2
-  within the numerical tolerance;
-- 30/30 wreath relations f_i s_j = s_j f_{s_j(i)} agree up to
-  an overall sign, not necessarily exactly;
-- therefore the chosen lifts preserve G_2 generator-by-generator
-  and their relators land in the diagonal sign stabilizer of G_2.
-  This does NOT yet prove a genuine representation of Aut(Q6),
-  nor does it establish that the extension is central/projective.
-  Exact relator identity, or a consistent rephasing/cocycle
-  trivialization, remains OPEN. The finite covariance checks are
-  NUMERICALLY VERIFIED.
+- every generator satisfies R_g^2 = I EXACTLY (not merely ±I);
+- braid words (s_i s_{i+1})^3 evaluate to I exactly;
+- distant-swap and flip commutation words evaluate to I exactly;
+- wreath comparisons f_i s_j = s_j f_{s_j(i)} hold EXACTLY
+  (not only up to sign) in the computed gauge.
+
+So there EXISTS a gauge choice of the signs D_g under which all
+tested Coxeter/wreath relations hold as matrix identities —
+the monomial lift is a genuine representation of Z2^6 ⋊ S6 on
+the tested relations (the relations generate the group, so this
+extends to all elements modulo verifying the remaining relation
+set). Status: NUMERICALLY VERIFIED at ~1e-9; exact-arithmetic
+certificate still OPEN. Caveat: overall sign per generator is a
+gauge freedom; different gauges may shift relator residuals by
+±1, but the exhibited gauge trivializes them.
 
 ## 4. Signed covariance and the generated monomial symmetry group
 
@@ -193,16 +224,17 @@ monomial (signed-permutation) representation. Result:
     max signed-conjugation error = 6.9e-14 (n=2), 1.1e-13 (n=3), 1.7e-13 (n=4).
 
 The same test on `A1` itself passes at ~4e-14 for all generators.
-Hence `G_n` commutes with each of the 11 constructed signed
-generator operators, and therefore with the subgroup of monomial
-matrices they generate. Because the relators may leave a nontrivial
-diagonal sign residual, this subgroup has not yet been identified
-with `Aut(Q6)` itself. The precise current statement is generator-wise
-signed covariance and membership in the commutant of the generated
-monomial subgroup. A commutant is not automatically a Bose–Mesner
-algebra; orbital/Hadamard closure and association-scheme regularity
-have not been established. Independently, the observed relation
-`G_n=f_n(A1)` is a numerical spectral statement.
+Combined with the direct relator check of §3b (residuals = I in
+the exhibited gauge), `G_n` commutes with each of the 11 signed
+generator operators, which generate a genuine monomial copy of
+Z2^6 ⋊ S6 on the tested relations. The precise current statement
+is therefore: generator-wise signed covariance + genuine
+monomial lift on tested relations + membership in the commutant
+of that group. A commutant is not automatically a Bose–Mesner
+algebra; orbital/Hadamard closure and association-scheme
+regularity have not been established. Independently, the
+observed relation `G_n=f_n(A1)` is a numerical spectral
+statement.
 
 ## 5. Interpretation and limits
 

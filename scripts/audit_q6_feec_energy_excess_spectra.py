@@ -45,7 +45,12 @@ from scripts.audit_q6_feec_commuting_prolongation import (
 
 
 def _codifferential(complex_):
-    """delta = M0^{-1} d0^T M1 as a dense (nv x ne) array."""
+    """delta = M0^{-1} d0^T M1 as a dense (nv x ne) array.
+
+    WARNING: dense; only use on the coarse complex.  For fine
+    complexes use _codifferential_on(complex_, X) which applies
+    delta to a small set of columns without forming delta.
+    """
     M0, M1, _ = assemble_l2_masses(complex_)
     M0d = M0.toarray()
     M1d = M1.toarray()
@@ -53,6 +58,20 @@ def _codifferential(complex_):
     W = d0.T @ M1d                     # (nv, ne)
     lu = splu(csr_matrix(M0d).tocsc())
     return lu.solve(W)                 # (nv, ne)
+
+
+def _codifferential_on(complex_, X):
+    """delta @ X for column matrix X (ne_f x k), memory-light.
+
+    delta = M0^{-1} d0^T M1 applied as
+        M1 @ X  ->  d0^T @ (M1 X)  ->  M0^{-1} solve
+    keeping everything sparse until the final solve.
+    """
+    M0, M1, _ = assemble_l2_masses(complex_)
+    Y = M1 @ X                        # (ne, k) sparse
+    Z = complex_.d0.T @ Y             # (nv, k) sparse
+    lu = splu(M0.tocsc())
+    return lu.solve(Z.toarray())      # (nv, k) dense
 
 
 def _hodge_operator(complex_):
@@ -189,8 +208,9 @@ def energy_excess(complex_c, complex_f, n):
     I0 = P0.astype(float) / (n * n)
     I1 = P1.astype(float) / (n * n)
     dc = _codifferential(complex_c)          # (64, 192)
-    df = _codifferential(complex_f)          # (nv_f, ne_f)
-    R = df @ I1 - I0 @ dc                    # (nv_f, 192)
+    # delta_f @ I1 without forming the dense fine codifferential
+    dfI1 = _codifferential_on(complex_f, I1)  # (nv_f, 192)
+    R = dfI1 - I0 @ dc                       # (nv_f, 192)
     M0f, _, _ = assemble_l2_masses(complex_f)
     G = R.T @ M0f.toarray() @ R              # (192, 192)
     G = 0.5 * (G + G.T)
