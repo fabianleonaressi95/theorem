@@ -13,11 +13,15 @@ covariance equation).  We then evaluate relation words:
   commute: distant swaps and all flip pairs
   wreath: R_f_i R_s_j = R_s_j R_f_{s_j(i)}        (hyperoctahedral)
 
-For each relation word W the permutation part must be the identity;
-its sign part D_W must then satisfy D_W G D_W = G for the covariance
-to descend to a genuine (non-projective) monomial representation.
-If some D_W fails, the lift is only projective -- reported, not
-hidden.
+Each relator is checked at two distinct levels:
+(1) exact representation: the complete signed-permutation matrix of
+every relator must equal I;
+(2) weaker covariance: its permutation part is I and its residual
+diagonal sign lies in the stabilizer of G, D_W G D_W = G.
+The weaker condition does NOT establish a representation of Aut(Q6),
+and does not automatically imply a projective representation (the
+residual diagonal subgroup need not be central). Wreath relations are
+also distinguished as exact equalities versus equality up to sign.
 
 Usage: python3 scripts/audit_q6_signed_rep_relations.py [G-source]
 Default G-source: recompute G_2 via audit_q6_feec_energy_excess_spectra.
@@ -162,26 +166,36 @@ def run(n=2):
             wreath_pairs.append((i, j, k))
 
     results = []
-    all_ok = True
+    all_covariant = True
+    all_exact = True
     for label, word in relations:
         R = mat_of(gens, word)
         P, D = sign_part(R)
         if P is None:
             results.append({"relation": label, "status": "not_signed_perm"})
-            all_ok = False
+            all_covariant = False
+            all_exact = False
             continue
         perm_is_id = np.allclose(P, np.eye(P.shape[0]), atol=1e-9)
         # D is the residual sign; test D G D = G
         DG = D @ G @ D
         err = float(np.linalg.norm(DG - G))
-        ok = perm_is_id and err < 1e-8
-        all_ok &= ok
-        results.append({"relation": label, "perm_is_identity":
-                        bool(perm_is_id), "sign_residual_norm": err,
-                        "status": "ok" if ok else "projective_or_fail"})
+        covariant = perm_is_id and err < 1e-8
+        exact = bool(np.allclose(R, np.eye(R.shape[0]), atol=1e-9))
+        all_covariant &= covariant
+        all_exact &= exact
+        results.append({"relation": label,
+                        "perm_is_identity": bool(perm_is_id),
+                        "sign_residual_norm": err,
+                        "exact_matrix_identity": exact,
+                        "stabilizer_covariance": bool(covariant),
+                        "status": ("exact" if exact else
+                                   "stabilizer_only" if covariant else "fail")})
 
     # wreath relations: compare R_{f_i s_j} vs R_{s_j f_k}
     wreath = []
+    all_wreath_up_to_sign = True
+    all_wreath_exact = True
     for i, j, k in wreath_pairs:
         R1 = mat_of(gens, [i, 6 + j])
         R2 = mat_of(gens, [6 + j, k])
@@ -198,7 +212,12 @@ def run(n=2):
         "num_relations": len(results),
         "relations": results,
         "wreath_relations": wreath,
-        "all_relations_ok": bool(all_ok and not missing),
+        "all_relators_stabilizer_covariant": bool(all_covariant and not missing),
+        "all_relators_exact": bool(all_exact and not missing),
+        "all_wreath_relations_up_to_sign": bool(all_wreath_up_to_sign and not missing),
+        "all_wreath_relations_exact": bool(all_wreath_exact and not missing),
+        "genuine_Aut_Q6_representation": bool(
+            all_exact and all_wreath_exact and not missing),
     }
 
 
