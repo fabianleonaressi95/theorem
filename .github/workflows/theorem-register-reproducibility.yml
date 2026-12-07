@@ -1,4 +1,5 @@
 name: Theorem register reproducibility
+# Canonical inventory gate: regenerate and compare every theorem record
 
 on:
   pull_request:
