@@ -6,14 +6,13 @@ It brings together source literature, manuscript records, reproducible computati
 
 > **Scientific-status policy.** A symbolic proof, a numerical verification, a model-dependent conclusion, and a research hypothesis are different kinds of evidence. This repository labels them separately and does not treat computational agreement as a substitute for proof or physical validation.
 
-## Repository status at a glance (reorganized 2026-11-26)
+## Repository status at a glance (reorganized 2026-12-07)
 
 - **Purpose:** canonical home for theorem-level mathematics of the RGS–PSU–PRISM–Q6 programme — statements, proofs, audits, dependency graphs. Experimental software, datasets and application code live in companion repositories (see `docs/project/`).
 - **Theorem register:** every card under `theorems/` is inventoried in **[docs/THEOREM_MASTER_REGISTER.md](docs/THEOREM_MASTER_REGISTER.md)** / **[.csv](docs/THEOREM_MASTER_REGISTER.csv)** — one row per card, with epistemic status, proof type, verification scripts/tests, dependencies and limits. Regenerate with `python3 scripts/build_theorem_register.py`; validate with `python3 scripts/check_theorem_register.py`.
-- **Cards:** the current theorem tree contains **311 Markdown records** under `theorems/` (including `theorems/spectral/`); the generated CSV and Markdown registers each contain 311 unique paths. The current status distribution remains heuristic and must be read with its epistemic caveat.
+- **Cards:** the current theorem tree contains **317 Markdown records** under `theorems/` (including `theorems/spectral/`); the generated CSV and Markdown registers each contain 317 unique paths. The master registers were reconciled on 2026-12-07 after deduplicating stale dependency rows and adding T173–T177; their status distribution remains heuristic and must be read with its epistemic caveat.
 - **Known numbering issue:** legacy display IDs are still reused by multiple files. Explicit dependency metadata now resolves to exact theorem paths; bare display IDs must not be used as unique keys. The register preserves the display ID and a unique `record_key` (the full filename stem). Renumbering theorem titles remains an author decision.
-- **Explicit dependencies:** [the 5 December 2026 audit](docs/EXPLICIT_DEPENDENCY_AUDIT_2026-12-05.md) records 185 declared references: all 185 resolve to exact paths, with zero ambiguous or unresolved references. The historical T095 adapter is implemented in T094 and its two-core fixture.
-- **Explicit dependencies:** [the 5 December 2026 audit](docs/EXPLICIT_DEPENDENCY_AUDIT_2026-12-05.md) records 188 declared references: 185 resolved to exact paths, zero ambiguous and three unresolved `T095` references. Incidental ID mentions in prose are not dependencies.
+- **Explicit dependencies:** [the repaired 5 December 2026 audit](docs/EXPLICIT_DEPENDENCY_AUDIT_2026-12-05.md) records 185 declared references, all 185 resolved to exact paths, with zero ambiguous or unresolved targets. The earlier first-stage snapshot had 188 references and three unresolved `T095` tokens; those were subsequently corrected rather than mapped to a guessed theorem.
 - **Reproduce checks:** `python3 -m pytest tests/` (unit tests), `python3 scripts/check_theorem_register.py` (register consistency), plus per-workflow audit scripts under `scripts/` and `audits/`.
 - **Declared limits:** no card is EXPERIMENTALLY VALIDATED; numerical audits are not proofs; quarantined/unverified material is preserved under `archive/` rather than deleted.
 
@@ -88,6 +87,10 @@ theorem/
 ├── pyproject.toml           # Package metadata (dec-se3)
 └── requirements-audit.txt   # Pinned audit dependencies
 ```
+
+### Unified laws register
+
+- **[Unified laws register](docs/UNIFIED_LAWS_REGISTER.md)** — programme-wide index and formalization queue for Q6/hypercube spectra, barycentres and gradients, Green–Kubo/Onsager, Liouville–Koopman–Mori–Zwanzig, Cartan/Kirchhoff, PSU/Anti-Twin, scale laws, information and companion model families. The register separates exact results, conditional statements, numerical audits, model benchmarks and open physical correspondences; it is a navigation layer, not a replacement for theorem cards.
 
 ### Programme-wide integration
 
