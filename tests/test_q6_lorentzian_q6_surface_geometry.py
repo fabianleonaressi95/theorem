@@ -14,9 +14,11 @@ def tetra_data():
                        [0.,1.,1.,0.], [0.,0.,1.,0.]])
     tangents = np.tile(np.array([[0.,1.,0.,0.], [0.,0.,1.,0.]]),
                        (4,1,1))
-    edges = [(0,1),(1,2),(2,3),(3,0)]
+    edges = [(0,1),(1,2),(2,3),(3,0),(0,2)]
     triangles = [(0,1,2),(0,2,3)]
-    cycle = np.ones(4)
+    # The square is explicitly split along its diagonal; the diagonal is
+    # required by both triangular boundaries but carries zero perimeter flow.
+    cycle = np.array([1.,1.,1.,1.,0.])
     return events, tangents, edges, triangles, cycle
 
 
