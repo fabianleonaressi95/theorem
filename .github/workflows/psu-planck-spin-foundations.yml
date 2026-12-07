@@ -5,11 +5,13 @@ on:
     paths:
       - "audits/psu_planck_spin_foundations.py"
       - "tests/test_psu_planck_spin_foundations.py"
+      - "tests/test_psu_planck_spin_foundations_smoke.py"
       - ".github/workflows/psu-planck-spin-foundations.yml"
   pull_request:
     paths:
       - "audits/psu_planck_spin_foundations.py"
       - "tests/test_psu_planck_spin_foundations.py"
+      - "tests/test_psu_planck_spin_foundations_smoke.py"
       - ".github/workflows/psu-planck-spin-foundations.yml"
 
 jobs:
@@ -22,4 +24,4 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install pytest
       - run: python audits/psu_planck_spin_foundations.py
-      - run: python -m pytest -q tests/test_psu_planck_spin_foundations.py
+      - run: python -m pytest -q tests/test_psu_planck_spin_foundations.py tests/test_psu_planck_spin_foundations_smoke.py
