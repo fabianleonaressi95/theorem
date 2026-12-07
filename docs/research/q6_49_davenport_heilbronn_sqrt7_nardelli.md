@@ -183,3 +183,20 @@ Va verificato se le proiezioni superiore/inferiore commutano con la polarizzazio
 **Aperto:** derivazione da caratteri e somme di Gauss del caso 7; prova di un'equazione funzionale; interpretazione geometrica/fisica dei 49 modi; corrispondenza con curvature, torsioni e polarizzazione PSU.
 
 La priorità è recuperare il calcolo originario di q=7 prima di promuovere il ponte a teorema.
+
+
+## Addendum 2026-12-07 — risultato modulo 7 e caratteri di Dirichlet
+
+La formulazione iniziale della sezione 1 era prudenziale: non era ancora stata ricostruita una funzione di tipo Davenport–Heilbronn modulo 7. La ricerca bibliografica successiva ha individuato la serie (f_3) di periodo 7 in Balanzario–Sánchez-Ortiz (2007), §4, formula (9). La serie è esplicitamente descritta nella nota complementare:
+
+- `docs/research/davenport_heilbronn_mod7_dirichlet_characters.md`
+- audit numerico: `scripts/audit_davenport_heilbronn_mod7_characters.py`
+
+La serie q=7 si espande nella coppia di caratteri primitivi coniugati di ordine 6 modulo 7; la somma di Gauss ha modulo \\(\\sqrt7\\). Questo risolve la domanda sull'esistenza del ponte Dirichlet nel caso q=7, ma non identifica il parametro geometrico \\(\\kappa_7=0.66518\\ldots\\) della sezione 5 con il parametro della serie di Balanzario–Sánchez-Ortiz:
+[
+t_7=\\frac{\\sqrt3(2\\alpha+1)}3,\\qquad
+\\alpha=\\frac1{2\\cos(2\\pi/7)}.
+]
+Sono parametri distinti. La relazione della fase fra i coefficienti e il numero di radice è stata verificata numericamente nello script; la dimostrazione simbolica completa resta lavoro futuro.
+
+Di conseguenza, leggere la sezione 9 e lo stato epistemico della sezione 10 insieme a questo addendum e alla nota complementare: il ponte modulo 7–caratteri di Dirichlet è documentato; resta aperta la mappa esplicita da tale struttura aritmetica al settore misto Q6 di 49 stati e agli operatori Hodge/Kirchhoff.
