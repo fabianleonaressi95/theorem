@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from src.q6_q6_two_sheet_dirac import (
+from src.q6_two_sheet_dirac import (
     build_q6_two_sheet_dirac,
     dirac_matrices,
     q6_mode_basis,
@@ -112,8 +112,7 @@ def test_identical_sheets_have_symmetric_and_antisymmetric_shift():
 
 def test_49_mixed_modes_are_present_and_reported():
     result = build_q6_two_sheet_dirac(
-        embedded_q6(), deformation=0.01 if False else 0.0,
-        mass=0.2, wilson_r=0.9, sheet_coupling=0.05
+        embedded_q6(), mass=0.2, wilson_r=0.9, sheet_coupling=0.05
     )
     blocks = result["sector_block_frobenius_norms"]["PSU"]
     assert "mixed_49" in blocks
