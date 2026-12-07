@@ -67,6 +67,59 @@ These items are preserved because they were explicitly raised in the research di
 | Gauge-covariant antipodal intertwiner | FEEC/Hodge–Dirac antipodal identity failed for the tested transformation law, while flat-case commutation and (J^2=I) passed | Negative result / unresolved construction. Preserve the failed identity and exact operator conventions. |
 | Dirichlet eta / Mosco | User asked whether Dirichlet eta calculations connect to Mosco convergence | The eta function is not itself a Dirichlet form. A possible bridge must pass through self-adjoint operators, resolvent/eigenvalue convergence and spectral traces; see PR #1081. |
 
+
+## 3A. Janus / Jean-Pierre Petit — dedicated comparison dossier
+
+This branch preserves a prior research decision from 26–27 October 2026: proceed in the order **A → B → C**:
+- **A — Hassan–Rosen / TEGR base:** establish a mathematically controlled bimetric or teleparallel starting point before introducing PSU-specific couplings.
+- **B — explicit torsional invariant:** write the torsion scalar/invariant and its variation explicitly; do not use “torsion” as a verbal analogy.
+- **C — full Dirac constraint audit:** identify primary and secondary constraints, their Poisson-bracket closure, and the propagating degrees of freedom. Ghost freedom is not inferred from a plausible action.
+
+The earlier comparison already recorded the standard Hassan–Rosen FLRW ratio variables
+`y=a_-/a_+`, `r=N_-/N_+`, and the elementary-symmetric-polynomial combinations
+`e_n={1, r+3y, 3ry+3y^2, 3ry^2+y^3, ry^3}`.
+A torsional deformation, `Q_0`, a ghost-free extension and a bounce were explicitly left unproved. The prior discrete spectral branch also reported `H_h=[[M_+,Q],[Q†,-M_-]]`, `A_h=D_h†D_h`; the bound `H_h^2≥m^2I` was valid only in the scalar equal-mass case. The reported `λ_inf=0.044359` (uncoupled), `0.044114` (coupled) and candidate `ω=0.4825−0.0074i` were unvalidated numerics, not PSU theorems.
+
+### Primary Janus sources to examine
+
+1. Petit, d’Agostini & Debergh, *Physical and Mathematical Consistency of the Janus Cosmological Model* (Progress in Physics, 2019). Treat as the authors' formulation and response, not independent validation: [source PDF](https://www.jp-petit.org/papers/cosmo/2019-Progress-in-Physics-1.pdf).
+2. Michea, Petit, Debergh & d’Agostini, *Bimetric models* (2020): [source PDF](https://www.jp-petit.org/papers/cosmo/2020-bimetric-models.pdf).
+3. Petit, Margnat & Zejli, *A bimetric cosmological model based on Andreï Sakharov’s twin universe approach*, Eur. Phys. J. C 84, 1226 (2024), DOI [10.1140/epjc/s10052-024-13569-w](https://doi.org/10.1140/epjc/s10052-024-13569-w), arXiv [2412.04644](https://arxiv.org/abs/2412.04644). This is peer-reviewed publication of the Janus bimetric cosmological model.
+4. Petit & Zejli, *Janus Cosmological Model: Mathematically & Physically Consistent* (2024 preprint): [source PDF](https://www.jp-petit.org/papers/cosmo/2024-CITV-Zejli.pdf).
+5. Petit, *Physical and Mathematical Inconsistency of T. Damour’s Criticisms of the Janus Cosmological Model*, J. Modern Physics 17 (2026), DOI [10.4236/jmp.2026.1711064](https://doi.org/10.4236/jmp.2026.1711064). This is a later author rebuttal; it does not erase the need for an independent audit.
+6. Damour's criticism is reproduced/discussed in the 2019 Janus material; inspect the original IHES text directly and compare equation by equation with the 2026 rebuttal. Do not treat either side's account of the dispute as a substitute for checking the identities.
+
+### Comparison questions — Janus versus PSU
+
+- Are the two metrics defined on one common manifold or on two separate sheets? What is the precise map between them?
+- Which metric governs each matter species, photon propagation, and test-particle geodesics?
+- Are the interaction tensors obtained by variation of one common action? Are both covariant divergences compatible with their own Bianchi identities?
+- Is energy-momentum conservation local in each sector, or only a generalized/global balance law? State the exchange current explicitly.
+- Does the Newtonian limit reproduce the claimed same-sign attraction / opposite-sign repulsion without runaway motion, including extended bodies and test particles?
+- Are the equations valid beyond dust/pressureless or weak-field approximations? Check the pressure terms and interior solutions, not only exterior Schwarzschild regions.
+- What is the status of perturbative stability, scalar/vector/tensor modes, Hamiltonian constraints, and possible ghosts?
+- Which observational claims are quantitative predictions with likelihoods/systematics, and which are qualitative interpretations of voids, the Dipole Repeller, early galaxies or lensing?
+
+### Non-negotiable distinction
+
+Janus's positive/negative-mass interaction model is not equivalent to the Boyle–Finn–Turok CPT construction. CPT pairing across a conformal Big-Bang surface does not itself imply negative gravitational mass, two interacting metrics, or a traversable throat. Hassan–Rosen ghost-free bimetric gravity is a third, distinct mathematical framework. The PSU two-sector ansatz must be compared separately to all three.
+
+### PSU-specific bridge already present
+
+The 7 December 2026 PSU–TEGR bridge (commits `7f7d7cfa` and `b12f3368`, document `docs/research/psu_tegr_unified_bridge.md`) records:
+- oriented antipode `A_1=-P`, `A_1^2=I`, `A_1^T M_1 A_1=M_1`, and `[A_1,L_1]≈3.9×10^{-16}`;
+- two triplets at `λ=12/7` (odd) and `λ=24/13` (even), with reported PSU↔HW cross-talk around `10^{-14}`;
+- a common/relative mapping that was falsified in the tested construction;
+- a frame-dragging coupling to one parity sector.
+The antipodal symmetry statements are finite algebraic/numerical results under their stated definitions. Triplets→TEGR contorsion and left/right gauge fields remain ansätze; a Lorentzian metric, black/white-hole interpretation and null-energy-condition analysis remain open.
+
+### Current Janus status in this register
+
+**LITERATURE-ESTABLISHED:** the 2024 EPJC Janus bimetric paper exists and is peer-reviewed; the 2019 and 2024 author papers and 2026 rebuttal exist.
+**PRIOR USER RESEARCH DECISION:** A→B→C protocol above.
+**OPEN:** independent reproduction of the Janus field equations, action variation, both Bianchi/divergence identities, Newtonian limit, FLRW solution, perturbation/Dirac constraints, and direct mapping (if any) to PSU.
+**NOT CLAIMED:** Janus is correct or incorrect as a whole; PSU derives Janus; PSU has a physical negative-mass sector; or any bimetric branch is ghost-free without the full constraint proof.
+
 ## 4. PSU archive bundles in biverse
 
 The following source packages exist in the canonical [biverse/bundles](https://github.com/fabianleonaressi95/biverse/tree/main/bundles) archive. The names are preserved exactly. This register does **not** claim that their binary contents have been extracted, independently replayed or fully mapped to theorem cards. Each bundle must be unpacked in a controlled recovery pass, with a SHA-256 manifest, source inventory, code/data separation and a result-by-result crosswalk.
