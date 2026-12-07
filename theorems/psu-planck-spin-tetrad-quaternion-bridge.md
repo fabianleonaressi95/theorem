@@ -154,7 +154,7 @@ Nel frame ZAMO della soluzione effettiva diagonalizzata, \(T_{03}=0\) significa 
 
 ## 8. Esito
 
-**DERIVATO:** co-tetrade e tetrade duale ZAMO; quadrivelocità unitaria; struttura delle derivate esterne; ingresso di \(\Omega'\) nella connessione; relazione matematica tra vierbein, connessione di Lorentz, lift spinoriale e rappresentazione quaternionica del sottogruppo rotazionale.
+**DERIVATO:** co-tetrade e tetrade duale ZAMO; quadrivelocità unitaria; struttura delle derivate esterne; ingresso di \(\Omega'\) nella connessione; relazione matematica tra vierbein, connessione di Lorentz, lift spinoriale e rappresentazione quaternionica del sottogruppo rotazionale. Audit: `audits/psu_planck_spin_tetrad_quaternion.py`; test: `tests/test_psu_planck_spin_tetrad_quaternion.py`.
 
 **NON DERIVATO:** spin intrinseco PSU; torsione non nulla; dinamica quantistica alla scala di Planck; identificazione fra i quaternioni e i 64 stati Q6; coefficiente di risposta del settore 49.
 
