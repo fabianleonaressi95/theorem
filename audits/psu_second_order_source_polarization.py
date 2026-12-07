@@ -14,7 +14,8 @@ def symmetric_bilinear(seed: int = 20261207, dimension: int = 8):
     """Return a deterministic symmetric bilinear map R^n x R^n -> R^n."""
     rng = np.random.default_rng(seed)
     tensor = rng.normal(size=(dimension, dimension, dimension))
-    tensor = 0.5 * (tensor + tensor.swapaxes(0, 1))
+    # B(x,y)_i = tensor[i,j,k] x_j y_k: symmetry is in axes j and k.
+    tensor = 0.5 * (tensor + tensor.swapaxes(1, 2))
 
     def B(x, y):
         x = np.asarray(x, dtype=float)
