@@ -248,3 +248,12 @@ Sakharov riguarda la dinamica gravitazionale efficace; Bekenstein riguarda limit
 - Non vengono introdotti nuovi risultati numerici, prove Lean, test CI o affermazioni di validazione fisica.
 
 **Conclusione:** il programma Q6–Hodge–chiralità è una sintesi promettente di strutture già studiate, ma la tesi centrale è un problema di intertwining ancora aperto. La priorità è costruire e verificare la mappa tra il grading/cochain Q6 e la chiralità spinoriale Lorentziana, mantenendo distinti antipodalità, decomposizione Hodge e chiralità.
+
+
+## 10. Separate Euler special-functions programme
+
+The symbol Gamma also denotes Euler's special function, which is a separate research branch and must not be conflated with \(\Gamma_{Q6}\) or \(\gamma^5\). The complete indexed synthesis is now collected in:
+
+- [Euler Gamma, Beta, zeta and special functions — consolidated research map](EULER_GAMMA_BETA_ZETA_SPECIAL_FUNCTIONS_INTEGRATION_2026-12-07.md).
+
+That companion note indexes the existing Gamma–Beta local expansion, Dirichlet barycentres and cumulants, supergolden digamma/zeta formulas (T083–T085), Weber–Dedekind eta/discriminant −31 bridge (S009/S010), Hurwitz/Barnes zeta, Rumin spectral torsion and exact Gamma reductions (T023/T040/T044/T045), Pellis audits, and the Q6 Mellin/heat-zeta work. It also lists the original source records and reproducibility entry points. The special-function identities are not asserted to be the same operator as the Q6 grading or Lorentzian chirality.
