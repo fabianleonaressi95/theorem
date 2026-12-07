@@ -62,9 +62,9 @@ class IntervalRankCertificateTests(unittest.TestCase):
         interval_crossing_zero = mp.iv.mpf(["-1e-400", "2e-400"])
         self.assertTrue(excludes_zero(tiny_positive))
         self.assertFalse(excludes_zero(interval_crossing_zero))
-        self.assertGreater(
-            mp.mpf(exact_positive_lower_bound(tiny_positive)), 0
-        )
+        # The lower endpoint is returned as an exact Fraction; compare it
+        # directly rather than coercing a huge rational through binary mpf.
+        self.assertGreater(exact_positive_lower_bound(tiny_positive), Fraction(0))
 
     def test_local_minor_cover_certifies_constant_rank_lower_bound(self):
         # A rank-113 polynomial matrix has a constant nonzero 113x113 minor.
