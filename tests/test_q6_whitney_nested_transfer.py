@@ -5,12 +5,23 @@ from scripts.audit_q6_whitney_nested_transfer import (
     build_nested_whitney_prolongations,
     exact_edge_star_orbit_certificates,
     exact_midpoint_row_coefficients,
+    flux_intertwining_report,
+    common_refinement_2_to_3_report,
+    exact_flux_intertwining_certificate,
+    exact_representative_edge_star_certificate,
 )
 
 
 @pytest.fixture(scope="module")
 def report():
     return {
+        "nested_flux_intertwining": [flux_intertwining_report(2), flux_intertwining_report(3)],
+        "non_nested_2_to_3": common_refinement_2_to_3_report(),
+        "exact_flux_certificates": [exact_flux_intertwining_certificate(2), exact_flux_intertwining_certificate(3)],
+        "exact_representative_edge_star_certificates": [
+            exact_representative_edge_star_certificate(2, 3),
+            exact_representative_edge_star_certificate(3, 3),
+        ],
         "exact_midpoint_row_coefficients": exact_midpoint_row_coefficients(),
         "exact_edge_star_refinement_sweep": [
             exact_edge_star_orbit_certificates(n, 3) for n in (2, 3, 4, 5, 6, 7, 8)
