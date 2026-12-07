@@ -1,9 +1,11 @@
 # T177 — FEEC Energy Excess: Full-Spectrum Isotropy and Oriented Monomial Covariance
 
 Status: NUMERICALLY VERIFIED at refinements n=2,3,4,5 (spectral and
-covariance residuals ~1e-12–1e-13). Exact-arithmetic certificate not
-yet run. Structural claims below are finite-complex statements, not
-continuum results. Sector fractions have NOT converged by n=5.
+covariance residuals ~1e-12–1e-13). The signed-lift group presentation
+is separately checked by exact integer matrix products on the selected
+signed-permutation generators; covariance of those generators with G_n
+remains a floating-point audit. Structural claims below are finite-complex
+statements, not continuum results. Sector fractions have NOT converged by n=5.
 
 Resolves and extends the "two triplets" question: the refinement
 energy excess `G_n` of the FEEC prolongation is (i) numerically
@@ -22,7 +24,7 @@ and association-scheme regularity remain unproved.
 ## 1. Setup
 
 Coarse complex: Q6 2-skeleton at n=1 (64 vertices, 192 edges,
-240 faces). Fine: n-by-n face subdivision at n=2,3,4. Prolongations
+240 faces). Fine: n-by-n face subdivision at n=2,3,4,5. Prolongations
 `I_k = P_k/n^2` from `audit_q6_feec_commuting_prolongation.py`.
 Codifferentials and masses from `assemble_l2_masses` — the
 STRATIFIED convention (not flat-cube `G^{⊗6}`; see T173 §1).
@@ -59,7 +61,7 @@ nonconstant T173 vertex sectors V_1..V_6 (dims C(6,k): 6,15,20,15,6,1
 Within every eigenspace all B_n eigenvalues coincide to ~1e-15 —
 `G_n` acts as the SCALAR b_λ(n) on each eigenspace. Since the
 11 eigenvalues are distinct and `[G_n, A1]` is approximately
-`5.6e-13` (n=2), `7.0e-13` (n=3), and `1.4e-12` (n=4), this means
+`5.6e-13` (n=2), `7.0e-13` (n=3), `1.4e-12` (n=4), and `1.4e-12` (n=5), this means
 
     G_n = f_n(A1),   f_n(λ) = b_λ(n),
 
@@ -221,7 +223,7 @@ diagonal sign matrix `D_g = diag(±1)` such that
 `D_g (P_gᵀ G_n P_g) D_g = G_n` — i.e. covariance under the
 monomial (signed-permutation) representation. Result:
 
-    max signed-conjugation error = 6.9e-14 (n=2), 1.1e-13 (n=3), 1.7e-13 (n=4).
+    max signed-conjugation error = 6.9e-14 (n=2), 1.1e-13 (n=3), 1.7e-13 (n=4), 1.9e-13 (n=5).
 
 The same test on `A1` itself passes at ~4e-14 for all generators.
 Combined with the direct relator check of §3b (residuals = I in
@@ -244,9 +246,9 @@ statement.
   structure on the vertex side.
 - Exact vs coexact discrimination is real and refinement-
   dependent: coexact excess is identically zero at n=2 and
-  uniformly smaller than exact-sector excess at n=3,4. The
-  normalized sector fractions are close between n=3 and n=4, but
-  their limit and any asymptotic ratio remain OPEN.
+  uniformly smaller than exact-sector excess at n=3,4,5. The
+  normalized sector fractions continue to drift through n=5; their
+  limit and any asymptotic ratio remain OPEN.
 - The signed-covariance result means any continuum interpretation
   must use the oriented (monodromy-aware) symmetry, not the
   unsigned permutation group — relevant for T176 sheet
