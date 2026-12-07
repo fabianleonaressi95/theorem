@@ -2,7 +2,7 @@
 
 **Status:** the vertex-pencil sector formulas, the scalarity of both mass and stiffness on each Hamming sector, the exact rational certificate, and the vertex–edge antipodal intertwining are **PROVED / EXACT** under the stated FEEC refinement hypotheses (numerical certificates in exact rational arithmetic; see §6). The uniformity of the signed-antipode parity on each *full* edge eigenspace is **NUMERICALLY VERIFIED** at refinement \(n=1\). Physical identification of the sectors with material modes, continuum limits, and any chirality interpretation remain **OPEN**.
 
-**Scope warning:** this record concerns the finite two-skeleton FEEC pencil of the bare Q6 graph at refinement \(n=1\). It does not claim that the eigenvalues \(\mu(k)\) are phonon frequencies, that the sectors are irreducible representations of a physical symmetry group, or that the antipodal grading is a chiral (left/right) decomposition. The "two triplets" language used in earlier working notes is superseded: the low edge eigenspaces have dimensions \(6\) and \(15\), and the \(3+3\) split was an \(\mathrm{eigsh}(k=6)\) basis artifact.
+**Scope warning:** this record concerns the finite two-skeleton FEEC pencil of the bare Q6 graph at refinement \\(n=1\\). It does not claim that the eigenvalues \\(\\mu(k)\\) are phonon frequencies or that the sectors are irreducible representations of a physical symmetry group. The earlier \\(\\mathrm{eigsh}(k=6)\\) basis alone did not define an operator-selected \\(3+3\\) grading. T178 now identifies 20 exact triple-flip involutions (10 complementary partitions) that split the full six-dimensional \\(12/7\\) eigenspace as \\(3+3\\); these choices are symmetry-related and are not yet identified with physical left/right chirality.
 
 ## 1. Setting and notation
 
@@ -70,7 +70,7 @@ with eigenproblem \(A_1\psi=\lambda M_1\psi\). Numerical diagonalization at \(n=
 | 6 | 1 | \(24\) | \(24\) | 1 | pure gradient \(d_0V_6\) |
 | — | — | — | \(24/13\approx1.846\) | 15 | pure curl (coexact) |
 
-The multiplicity correction is essential: the \(\lambda=12/7\) eigenspace has dimension \(6\) and lies entirely in \(\operatorname{im}d_0\); the \(\lambda=24/13\) eigenspace has dimension \(15\) and lies entirely in the coexact sector. There is no residual mixing and no \(3+3\) substructure.
+The multiplicity correction is essential: the \(\lambda=12/7\) eigenspace has dimension \(6\) and lies entirely in \(\operatorname{im}d_0\); the \(\lambda=24/13\) eigenspace has dimension \(15\) and lies entirely in the coexact sector. There is no residual exact/coexact mixing. No canonical \(3+3\) split is selected by H1 or the antipode alone; see T178 for the non-unique triple-flip grading candidates.
 
 **\(\sqrt5\) mechanism (exact).** For *every* unit vector \(\psi\) in the \(\lambda=12/7\) edge eigenspace,
 \[
@@ -96,7 +96,7 @@ d_0\,P_v \;=\; A_1\,d_0 \qquad\text{(residual }0.0\text{ in floating point).}
 - **Cube automorphisms do not preserve the splitting.** The \(Q_6\) automorphism group commutes with the Hodge operator but leaks \(|\mathrm{leak}|_F\approx1.0\)–\(1.2\) of \(|GX|_F=1.6\) out of the low eigenspaces. The only certified edge symmetry of the pencil is the \(\mathbb Z_2\) antipode \(A_1=-P\).
 - **The \(M_1\)-chain explanation of \(\sqrt5\) is numerology** (§3).
 - **The \(3+3\) "two triplets" is a basis artifact** (§3).
-- **Chirality intertwiner \(W\Gamma_{Q6}W^{-1}=C_{RL}\):** no such transport is constructed here. The grading \(P_{\mathrm{signed}}\) is uniform \(-1\) on the whole \(12/7\) space and does not itself split it into left/right sectors; a genuine \(3+3\) chiral decomposition, if it exists, must come from a different operator (**OPEN**).
+- **Chirality intertwiner \(W\Gamma_{Q6}W^{-1}=C_{RL}\):** no such transport is constructed here. The grading \(P_{\mathrm{signed}}\) is uniform \(-1\) on the whole \(12/7\) space and does not itself split it. T178 constructs a family of triple-flip involutions with \(3+3\) restrictions, but no preferred member or Lorentzian left/right identification is established (**OPEN**).
 
 ## 6. Certificate and reproduction
 
