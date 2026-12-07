@@ -49,6 +49,11 @@ jobs:
               keys = sorted(set(committed) | set(generated))
               changed = [key for key in keys if committed.get(key) != generated.get(key)]
               print("CSV semantic differences:", changed)
+              for key in changed:
+                  old, new = committed.get(key, {}), generated.get(key, {})
+                  for field in sorted(set(old) | set(new)):
+                      if old.get(field) != new.get(field):
+                          print(f"  {key} :: {field}: committed={old.get(field)!r} generated={new.get(field)!r}")
               sys.exit(1)
 
           old_md = Path("/tmp/theorem-register.md").read_text(encoding="utf-8")
