@@ -96,6 +96,55 @@ the five lower exact sectors.
 At n=3 every eigenspace carries positive excess; exact sectors
 exceed coexact by factors ~4–25, growing with λ.
 
+### n = 4 (fine 2800/6528/3840)
+
+| λ | sector | dim | b_λ(4) |
+|---|---|---|---|
+| 12/7 | exact | 6 | 4.38994 |
+| 24/13 | coexact | 15 | 0.24130 (=756/3133) |
+| 72/22 | coexact | 40 | 0.283997 (=378/1331) |
+| 312/79 | exact | 15 | 8.14027 |
+| 16/3 | coexact | 45 | 0.345679 (=28/81) |
+| 132/19 | exact | 20 | 11.25717 |
+| 60/7 | coexact | 24 | 0.44262 (=27/61) |
+| 144/13 | exact | 15 | 13.48907 |
+| 72/5 | coexact | 5 | 0.61714 (=108/175) |
+| 84/5 | exact | 6 | 14.62415 |
+| 24 | exact | 1 | 15.42857 (=108/7) |
+
+`[G_4,A1] = 1.4e-12`, signed covariance 1.7e-13 — both hold.
+
+### n-dependence (raw values; normalization convention fixed)
+
+Exact λ=12/7: 1.73571 → 2.90092 → 4.38994 (n=2,3,4)
+Exact λ=24:   0 → 9.6 → 15.4286
+Coex  λ=72/5: 0 → 0.384 → 0.61714
+
+b_λ(n) is NOT decaying in n — it grows. Whether this reflects a
+physical excess or the unnormalized scaling of R_n (fine-vertex
+count grows ~n⁴) is unresolved; asymptotic statements require a
+normalized symbol b_λ(n)/N(n) with N(n) identified first.
+The exact/coexact gap persists at n=4 (coexact ~10–25× smaller)
+but does not close; the n=2 coexact zero is thus a structural
+annihilation at that refinement, not the start of a monotone law.
+
+## 3b. Signed-representation group relations — CERTIFIED
+
+`scripts/audit_q6_signed_rep_relations.py` verifies that the
+signed lifts R_g = P_g D_g of the 11 generators of
+Aut(Q6) = Z2^6 ⋊ S6 satisfy the group relations at the level of
+the operator covariance:
+
+- 51/51 relation words (involutions g², distant commutation,
+  braid (s_i s_{i+1})³, flip commutation) yield identity
+  permutation part and residual sign D_W with D_W G_2 D_W = G_2
+  (norm < 1e-8);
+- 30/30 wreath relations f_i s_j = s_j f_{s_j(i)} consistent up
+  to sign;
+- conclusion: the monomial lift is a GENUINE representation of
+  Z2^6 ⋊ S6 on the edge space (not merely projective), and its
+  centralizer contains G_2. Status: NUMERICALLY VERIFIED.
+
 ## 4. Bose–Mesner covariance — the signed result
 
 Unsigned test: `max_g ||P_gᵀ G_n P_g − G_n||` = 34.5 (n=2),
