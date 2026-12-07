@@ -30,7 +30,7 @@ def _validate_geometry(triangles, positions, velocities, fluxes):
 
 def evaluate_two_sheet_surface(
     triangles, positions, velocities, triangle_fluxes,
-    surface_density=1.0, flux_tension=0.0, intersheet_stiffness=0.0,
+    surface_density=1.0, area_tension=1.0, flux_tension=0.0, intersheet_stiffness=0.0,
 ):
     """Evaluate areas, action density, and angular momentum for two sheets.
 
@@ -47,9 +47,10 @@ def evaluate_two_sheet_surface(
         triangles, positions, velocities, triangle_fluxes
     )
     rho = float(surface_density)
-    sigma = float(flux_tension)
+    sigma = float(area_tension)
+    lam = float(flux_tension)
     kappa = float(intersheet_stiffness)
-    if not np.all(np.isfinite([rho, sigma, kappa])) or min(rho, sigma, kappa) < 0:
+    if not np.all(np.isfinite([rho, sigma, lam, kappa])) or min(rho, sigma, lam, kappa) < 0:
         raise ValueError("model coefficients must be finite and nonnegative")
 
     p0 = x[:, tri[:, 0], :]
@@ -80,9 +81,7 @@ def evaluate_two_sheet_surface(
     kinetic = 0.5 * rho * float(np.sum(dual[:, :, None] * vel**2))
     area_total = float(np.sum(areas))
     defect = (1.0 - w.astype(float)) / 2.0
-    flux_energy = sigma * area_total + float(
-        flux_tension * np.sum(areas * defect)
-    )
+    flux_energy = sigma * area_total + lam * float(np.sum(areas * defect))
 
     avg_dual = 0.5 * (dual[0] + dual[1])
     separation2 = np.sum((x[0] - x[1])**2, axis=1)
@@ -106,6 +105,8 @@ def evaluate_two_sheet_surface(
         "area_rate_by_sheet": area_rate,
         "kinetic_energy": kinetic,
         "surface_and_flux_energy": flux_energy,
+        "area_tension_energy": sigma * area_total,
+        "flux_defect_energy": lam * float(np.sum(areas * defect)),
         "intersheet_energy": intersheet_energy,
         "potential_energy": potential,
         "lagrangian": kinetic - potential,
