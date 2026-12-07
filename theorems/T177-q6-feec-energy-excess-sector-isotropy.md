@@ -13,7 +13,7 @@ All claims are finite-complex statements, not continuum results.
 Resolves and extends the "two triplets" question: the refinement
 energy excess G_n of the FEEC prolongation is (i) numerically scalar
 on every Hodge eigenspace of H1, (ii) numerically represented by a
-polynomial in A1, and (iii) numerically invariant under the genuine
+polynomial in H1, and (iii) numerically invariant under the genuine
 monomial representation of Aut(Q6). No Bose–Mesner algebra is claimed:
 orbital structure, matrix/Hadamard closure, and association-scheme
 regularity remain unproved.
@@ -27,9 +27,9 @@ STRATIFIED convention (not flat-cube `G^{⊗6}`; see T173 §1).
 
     R_n = δ_f I_1 − I_0 δ_c        (fine verts × 192)
     G_n = R_nᵀ M_{0,f} R_n          (192×192)
-    A1   = M1 d0 M0⁻¹ d0ᵀ M1 + d1ᵀ M2 d1   (edge Hodge operator)
+    H1   = M1 d0 M0⁻¹ d0ᵀ M1 + d1ᵀ M2 d1   (edge Hodge operator)
 
-## 2. Full edge spectrum of A1
+## 2. Full edge spectrum of H1
 
 192 eigenvalues, 11 distinct eigenvalues:
 
@@ -56,10 +56,10 @@ nonconstant T173 vertex sectors V_1..V_6 (dims C(6,k): 6,15,20,15,6,1
 
 Within every eigenspace all B_n eigenvalues coincide to ~1e-15 —
 `G_n` acts as the SCALAR b_λ(n) on each eigenspace. Since the
-11 eigenvalues are distinct and `[G_n, A1]` is approximately
+11 eigenvalues are distinct and `[G_n, H1]` is approximately
 `5.6e-13` (n=2), `7.0e-13` (n=3), `1.4e-12` (n=4), and `1.4e-12` (n=5), this means
 
-    G_n = f_n(A1),   f_n(λ) = b_λ(n),
+    G_n = f_n(H1),   f_n(λ) = b_λ(n),
 
 a polynomial of degree ≤ 10 interpolating the eleven values.
 
@@ -118,7 +118,7 @@ exceed coexact by factors ~4–25, growing with λ.
 | 84/5 | exact | 6 | 14.62415 |
 | 24 | exact | 1 | 15.42857 (=108/7) |
 
-`[G_4,A1] = 1.4e-12`, signed covariance 1.7e-13 — both hold.
+`[G_4,H1] = 1.4e-12`, signed covariance 1.7e-13 — both hold.
 
 ### n-dependence (raw values; normalization convention fixed)
 
@@ -156,7 +156,7 @@ NOT survive n=5. Full fraction table (percent of tr(G_n)):
 | **exact total** | | 94.40 | 93.88 | **93.51** |
 | **coexact total** | | 5.60 | 6.12 | **6.49** |
 
-n=5 (fine 4672/10560/6000): `[G_5,A1]=1.4e-12`, signed covariance
+n=5 (fine 4672/10560/6000): `[G_5,H1]=1.4e-12`, signed covariance
 1.9e-13 — both structural properties persist. tr(G_5)=994.6.
 
 Convergence status: fractions are STILL DRIFTING at n=5 (exact
@@ -171,7 +171,7 @@ normalization of R_n is required first.
 
 ### Polynomial-coefficient analysis
 
-Writing G_n = Σ_{j=0}^{10} c_j(n) A1^j (interpolation through the
+Writing G_n = Σ_{j=0}^{10} c_j(n) H1^j (interpolation through the
 11 eigenvalues), the ratios c_j(4)/c_j(3) ≈ 1.496 ≈ 3/2 are
 uniform across all j, while c_j(3)/c_j(2) ≈ 2.1–2.4 (j-dependent).
 Consistent with c_j(n) ≈ C_j · h(n) for a common scale h(n) plus
@@ -214,7 +214,7 @@ JSON so the representation certificate is reproducible.
 Unsigned test: `max_g ||P_gᵀ G_n P_g − G_n||` = 34.5 (n=2),
 88.3 (n=3) — FAILS. This is expected and was traced to the
 oriented incidence: `M1` is exactly Aut-invariant (conjugation
-error 0.0) but `A1` is not (52.8), because `d0, d1` carry signs.
+error 0.0) but `H1` is not (52.8), because `d0, d1` carry signs.
 
 Signed test: for each of the 11 generators (6 bit-flips + 5
 coordinate swaps) of `Aut(Q6)` acting on edges, we solved for a
@@ -224,14 +224,14 @@ monomial (signed-permutation) representation. Result:
 
     max signed-conjugation error = 6.9e-14 (n=2), 1.1e-13 (n=3), 1.7e-13 (n=4), 1.9e-13 (n=5).
 
-The same test on `A1` itself passes at ~4e-14 for all generators.
+The same test on `H1` itself passes at ~4e-14 for all generators.
 The exact-integer relator check establishes a genuine monomial
 representation of Z2^6 ⋊ S6. For n=2..5, the numerical covariance
 audit gives R_g^T G_n R_g = G_n for every generator, so G_n is
 NUMERICALLY in the commutant of that genuine representation.
 A commutant is not automatically a Bose–Mesner algebra;
 orbital/Hadamard closure and association-scheme regularity have
-not been established. Independently, G_n=f_n(A1) is a numerical
+not been established. Independently, G_n=f_n(H1) is a numerical
 spectral statement.
 
 ## 5. Interpretation and limits
@@ -262,4 +262,4 @@ spectral statement.
 Tests: `tests/test_q6_feec_energy_excess.py` — 6 tests covering
 spectrum coverage (11 eigenspaces, dim sum 192), per-sector
 isotropy, exact values at n=2, unsigned-Aut failure (expected),
-signed covariance, and `[G_n,A1]` smallness.
+signed covariance, and `[G_n,H1]` smallness.
