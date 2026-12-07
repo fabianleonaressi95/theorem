@@ -1,0 +1,8 @@
+{
+  "general_S2_residual": 0.20624214728076956,
+  "rank_d1": 180,
+  "dim_ker_d1": 12,
+  "nf": 240,
+  "interpretation": "no linear S2 exists; obstruction is ker(d1^U) not preserved by S1 (closed-cochain condition)",
+  "flat_J2d1J1_residual": 0.0
+}

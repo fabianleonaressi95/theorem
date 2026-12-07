@@ -1,0 +1,24 @@
+{
+  "AuditA_lift_independence": {
+    "alpha=0.25": {
+      "max_residual": 2.0000000000000004
+    },
+    "alpha=0.5": {
+      "max_residual": 2.0000000000000004
+    },
+    "alpha=0.75": {
+      "max_residual": 2.0000000000000004
+    }
+  },
+  "AuditB_barycentric_local_system": {
+    "link_reproduction_max": 2.482534153247273e-16,
+    "corner_defect_mean_abs": 1.2857677621058585,
+    "corner_defect_arg_std": 1.8130457545042231,
+    "W_f_mean_abs_minus1": 1.2537703302325478,
+    "resid_angle_minus_Wover1": 1.8110541274571674,
+    "resid_angle_minus_Wover2": 1.816270295786961,
+    "resid_angle_minus_Wover4": 1.8117159790995032,
+    "per_face_telescoping_max": 3.1367991959054375,
+    "per_face_telescoping_mean": 1.6029192913260053
+  }
+}
