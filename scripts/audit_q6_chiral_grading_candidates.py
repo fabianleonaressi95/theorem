@@ -18,6 +18,7 @@ This is a finite-complex symmetry audit, not a continuum chirality proof.
 from __future__ import annotations
 
 import json
+from itertools import combinations
 from pathlib import Path
 import sys
 
@@ -195,6 +196,39 @@ def run():
         low["plus_multiplicity"] == 3 and low["minus_multiplicity"] == 3
     )
 
+    # A product of three distinct coordinate flips is another involution.
+    # On the six-dimensional V_1 gradient sector it acts with three +1
+    # and three -1 eigenvalues. Enumerate all 20 oriented 3-subsets; a
+    # subset and its complement define the same unoriented splitting.
+    triple_flip_candidates = []
+    I_int = np.eye(H1.shape[0], dtype=np.int64)
+    for subset in combinations(range(6), 3):
+        R = I_int.copy()
+        for i in subset:
+            R = R @ flip_mats[i]
+        restrictions = _restriction_report(R, M1, eigenspaces)
+        low3 = next(r for r in restrictions
+                    if abs(r["hodge_eigenvalue"] - 12.0/7.0) < 1e-7)
+        preserves_all = all(r["leakage_norm"] < 1e-8 for r in restrictions)
+        split33 = (low3["plus_multiplicity"] == 3
+                   and low3["minus_multiplicity"] == 3)
+        if split33 and preserves_all:
+            complement = tuple(i for i in range(6) if i not in subset)
+            triple_flip_candidates.append({
+                "flip_subset": list(subset),
+                "complementary_subset": list(complement),
+                "exact_involution": bool(np.array_equal(R @ R, I_int)),
+                "preserves_all_11_hodge_eigenspaces": preserves_all,
+                "12_over_7_plus_multiplicity": low3["plus_multiplicity"],
+                "12_over_7_minus_multiplicity": low3["minus_multiplicity"],
+                "restriction_scalar_on_12_over_7": low3["scalar_sign"] in (-1, 1),
+            })
+    unoriented_splittings = [
+        tuple(item["flip_subset"])
+        for item in triple_flip_candidates
+        if tuple(item["flip_subset"]) < tuple(item["complementary_subset"])
+    ]
+
     return {
         "status": "NUMERICALLY_VERIFIED_FINITE_Q6_CHIRAL_GRADING_AUDIT",
         "edge_dimension": H1.shape[0],
@@ -204,6 +238,10 @@ def run():
         "all_group_relations_exact_integer": not failures,
         "group_relation_failures": failures,
         "generator_reports": generator_reports,
+        "triple_flip_3plus3_candidates": triple_flip_candidates,
+        "triple_flip_candidate_count": len(triple_flip_candidates),
+        "unoriented_3plus3_splitting_count": len(unoriented_splittings),
+        "unoriented_3plus3_splittings": [list(x) for x in unoriented_splittings],
         "central_antipode": {
             "matches_T173_signed_antipode_helper_exactly": antipode_matches_helper,
             "scalar_on_every_full_hodge_eigenspace": all(
@@ -218,9 +256,12 @@ def run():
         },
         "interpretation": (
             "The tested finite Aut(Q6) lifts preserve the Hodge eigenspaces. "
-            "A scalar central antipode grading on the full 12/7 eigenspace "
-            "is not a 3+3 chiral decomposition. No transport to the Lorentzian "
-            "C_RL = gamma^5 tensor tau_3 operator is established."
+            "The central antipode is scalar -I on the full 12/7 eigenspace, "
+            "so it is not itself a 3+3 split. Products of three coordinate "
+            "flips do give exact 3+3 involutions: 20 oriented choices, or "
+            "10 partitions up to complement. Q6 alone selects no preferred "
+            "partition, and no transport to Lorentzian C_RL = gamma^5 tensor "
+            "tau_3 is established."
         ),
         "numerical_tolerance": 1e-8,
     }
