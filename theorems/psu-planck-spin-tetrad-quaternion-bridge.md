@@ -93,7 +93,82 @@ Le componenti del tensore di Einstein nella tetrade sono quelle fisicamente inte
 T^{\rm eff}_{ab}=\frac{1}{8\pi G}G_{ab}
 \quad(c=1).
 \]
-In particolare \(\rho=T_{00}\), \(p_\ell=T_{11}\), \(p_\chi=T_{22}\), \(p_\varphi=T_{33}\), e \(j_\varphi=-T_{03}\) con la convenzione di segno dichiarata. Il lavoro di riferimento ricostruisce una sorgente anisotropa effettiva; qui non si attribuiscono valori nuovi a queste componenti senza una valutazione indipendente del tensore di Einstein.
+In particolare \(\rho=T_{00}\), \(p_\ell=T_{11}\), \(p_\chi=T_{22}\), \(p_\varphi=T_{33}\), e \(j_\varphi=-T_{03}\) con la convenzione di segno dichiarata. Il lavoro di riferimento ricostruisce una sorgente anisotropa effettiva; le sue proiezioni esplicite nel frame ZAMO sono date dalle equazioni (57)–(58) del paper citato. Le riportiamo qui nella coordinata firmata, ponendo
+\\[
+q=1-\\chi^2,\\quad r^2=\\ell^2+r_0^2-a^2,\\quad
+\\mathcal K=\\ell^2+r_0^2,\\quad
+\\Sigma=\\ell^2+r_0^2-a^2(1-\\chi^2).
+\\]
+La combinazione rotazionale regolare è
+\\[
+\\boxed{\\mathcal W(\\ell,\\chi)=
+\\frac{9qJ_{\\rm ADM}^2}{\\mathcal K^2\\Sigma}.}
+\\]
+Definiamo inoltre
+\\[
+\\mathcal N_\\rho=
+-r^6-a^2q r^4+a^4(4\\chi^2-1)r^2
++a^6\\chi^2(1+\\chi^2),
+\\]
+dove le potenze di \\(r\\) sono quelle del raggio oblate positivo, con \\(r^2=\\ell^2+r_0^2-a^2\\). Le quattro componenti locali diventano
+\\[
+\\boxed{
+\\begin{aligned}
+8\\pi\\widetilde\\rho&=
+\\frac{r_0^2\\mathcal N_\\rho}{\\mathcal K^2\\Sigma^3}
+-\\mathcal W,\\\\
+8\\pi P_r&=-\\frac{r^2r_0^2}{\\mathcal K\\Sigma^2}
++\\mathcal W,\\\\
+8\\pi P_\\chi&=
+\\frac{r_0^2(r^4-a^4\\chi^2)}{\\mathcal K^2\\Sigma^2}
+-\\mathcal W,\\\\
+8\\pi P_\\varphi&=
+\\frac{r_0^2(r^2-a^2\\chi^2)}{\\Sigma^3}
+-3\\mathcal W.
+\\end{aligned}}
+\\]
+Queste sono le componenti del tensore effettivo ricostruito, non un'equazione di stato microscopica PSU.
+
+### Regolarità e simmetria dei due lati
+
+Alla gola \\(\\ell=0\\):
+\\[
+r_{\\rm th}^2=r_0^2-a^2>0,\\quad
+\\mathcal K_{\\rm th}=r_0^2,\\quad
+\\Sigma_{\\rm th}=r_0^2-a^2(1-\\chi^2)>0
+\\]
+per \\( |a|<r_0\\). Quindi \\(\\mathcal W\\), \\(\\mathcal N_\\rho\\) e tutte le quattro componenti sono finite. La singolarità apparente di \\(\\omega'(r)\\) nella coordinata unilaterale non è una divergenza della sorgente: il termine che entra è la combinazione \\(\\Delta\\omega'^2\\), che nella coordinata firmata diventa finita.
+
+Poiché \\(r^2,\\mathcal K,\\Sigma,q\\) e \\(\\mathcal W\\) dipendono da \\(\\ell^2\\) e \\(J_{\\rm ADM}^2\\), segue esattamente:
+\\[
+(\\widetilde\\rho,P_r,P_\\chi,P_\\varphi)(-\\ell,J)
+=(\\widetilde\\rho,P_r,P_\\chi,P_\\varphi)(\\ell,J),
+\\]
+\\[
+(\\widetilde\\rho,P_r,P_\\chi,P_\\varphi)(\\ell,-J)
+=(\\widetilde\\rho,P_r,P_\\chi,P_\\varphi)(\\ell,J).
+\\]
+Invece \\(\\Omega'\\) è proporzionale a \\(J\\), e la carica angolare Komar cambia segno tra le due estremità con la stessa Killing globale. La sorgente locale è quindi pari, mentre l'orientazione della carica globale conserva l'informazione dispari.
+
+Un controllo particolarmente netto è la NEC radiale all'equatore della gola. I termini \\(\\mathcal W\\) si cancellano tra densità e pressione radiale e si ottiene
+\\[
+\\boxed{
+8\\pi(\\widetilde\\rho+P_r)_{\\rm th,eq}
+=-\\frac{\\hat a^4-2\\hat a^2+2}
+{r_0^2(1-\\hat a^2)^2}<0,
+\\quad \\hat a=a/r_0.}
+\\]
+È indipendente da \\(J_{\\rm ADM}\\). La densità equatoriale è anch'essa negativa:
+\\[
+8\\pi\\widetilde\\rho_{\\rm th,eq}
+=-\\frac{\\hat a^4-\\hat a^2+1+
+9\\hat J^2(1-\\hat a^2)}
+{r_0^2(1-\\hat a^2)^2}<0,
+\\quad \\hat J=J_{\\rm ADM}/r_0^2.
+\\]
+Quindi la rotazione redistribuisce le pressioni e la densità, ma non elimina la violazione radiale della NEC alla gola equatoriale.
+
+
 
 ## 4. Vierbein, spinori e quaternioni: il ponte corretto
 
