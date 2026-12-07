@@ -24,18 +24,20 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+# signs are for J1 = -P_e (canonical); they are the negative of the
+# G = P_e D_antipode convention used in the first pass.
 SPECTRUM = [
-    (Fraction(12, 7),    6, +1),
-    (Fraction(24, 13),  15, -1),
-    (Fraction(36, 11),  40, +1),
-    (Fraction(312, 79), 15, -1),
-    (Fraction(16, 3),   45, -1),
-    (Fraction(132, 19), 20, +1),
-    (Fraction(60, 7),   24, +1),
-    (Fraction(144, 13), 15, -1),
-    (Fraction(72, 5),    5, -1),
-    (Fraction(84, 5),    6, +1),
-    (Fraction(24, 1),    1, -1),
+    (Fraction(12, 7),    6, -1),
+    (Fraction(24, 13),  15, +1),
+    (Fraction(36, 11),  40, -1),
+    (Fraction(312, 79), 15, +1),
+    (Fraction(16, 3),   45, +1),
+    (Fraction(132, 19), 20, -1),
+    (Fraction(60, 7),   24, -1),
+    (Fraction(144, 13), 15, +1),
+    (Fraction(72, 5),    5, +1),
+    (Fraction(84, 5),    6, -1),
+    (Fraction(24, 1),    1, +1),
 ]
 PRIMES = [1048507, 1048517, 1048549]
 NE = 192
@@ -127,8 +129,17 @@ def main():
         M1_frac[(int(i), int(j))] = Fraction(float(v)).limit_denominator(10**9)
 
     from scripts.certify_q6_signed_rep_exact import perm_sign_matrices
-    lifts = perm_sign_matrices(complex_)
-    perm, sgn = lifts["antipode"]
+    # canonical chain-map involution J1 = -P_e (see
+    # certify_q6_antipode_chain_map.py); grading signs s_lambda are
+    # those of J1, i.e. opposite to the G=Pe*D convention.
+    edges = [tuple(e) for e in complex_.edges]
+    eidx = {e: i for i, e in enumerate(edges)}
+    def eanti(edge):
+        a, b = edge
+        ta = tuple(1 - x for x in a); tb = tuple(1 - x for x in b)
+        return eidx[(ta, tb) if ta < tb else (tb, ta)]
+    perm = [eanti(e) for e in edges]
+    sgn = [-1] * NE
     invp = [0] * NE
     for j, i in enumerate(perm):
         invp[i] = j
@@ -179,28 +190,39 @@ def main():
             if coeff[k] % p:
                 mH = (mH + coeff[k] * Pk[k]) % p
         minpoly_zero = bool(np.all(mH == 0))
-        # grading: kernel of (A - lambda M) mod p, test Gamma - sI
-        grad = []
-        for idx, (l, m, s) in enumerate(SPECTRUM):
-            lm = lams[idx]
-            B = (Am - lm * Mm) % p
-            Bi = B.astype(np.int64) % p
-            basis = rref_kernel_mod_p(Bi, p)
-            ok = True
-            for v in basis:
-                # (Gamma v)[i] = sgn[invp[i]] * v[invp[i]]
-                gv = np.array([sgn_i[invp[i]] * v[invp[i]] for i in range(NE)]) % p
-                if np.any((gv - s * v) % p):
-                    ok = False
-                    break
-            grad.append({"lambda": str(l), "kernel_dim_fp": len(basis),
-                         "expected": m, "s": s, "kills": ok})
+        # grading: J1 = p(H) with p interpolating (lambda_i, s_i).
+        # If J1 == p(H) mod p as matrices, J1 acts as s_i on the
+        # lambda_i-eigenspace.  p via Vandermonde solve mod p.
+        # unknowns c_0..c_10 : sum_k c_k lambda_i^k = s_i
+        Vp = [[pow(lams[i], k, p) for k in range(11)] for i in range(11)]
+        Mp = [Vp[i] + [signs[i] % p] for i in range(11)]
+        for c in range(11):
+            piv = next(r for r in range(c, 11) if Mp[r][c] % p)
+            Mp[c], Mp[piv] = Mp[piv], Mp[c]
+            iv = pow(Mp[c][c] % p, p - 2, p)
+            Mp[c] = [(x * iv) % p for x in Mp[c]]
+            for r in range(11):
+                if r != c and Mp[r][c] % p:
+                    f = Mp[r][c] % p
+                    Mp[r] = [(a - f * b) % p for a, b in zip(Mp[r], Mp[c])]
+        coeffs = [Mp[k][11] for k in range(11)]
+        pH = np.zeros((NE, NE))
+        for k in range(11):
+            if coeffs[k] % p:
+                pH = (pH + coeffs[k] * Pk[k]) % p
+        # J1 = -P_e mod p
+        Jm = np.zeros((NE, NE))
+        for j, i in enumerate(perm):
+            Jm[i, j] = (-1) % p
+        poly_match = bool(np.array_equal(pH % p, Jm % p))
+        grad = [{"lambda": str(l), "s": s_, "via": "J1=p(H)"}
+                for l, _, s_ in SPECTRUM]
         report[p] = {"multiplicities": mults, "expected": dims,
                      "mult_match": mults == dims,
                      "minpoly_zero": minpoly_zero, "traces": tr,
-                     "grading": grad}
+                     "grading": grad, "J1_eq_pH_modp": poly_match}
         print(f"  mult_match={mults == dims} minpoly0={minpoly_zero} "
-              f"ker_dims={[g['kernel_dim_fp'] for g in grad]}", flush=True)
+              f"J1=p(H): {poly_match}", flush=True)
     import json
     json.dump(report, open("/tmp/grading_modp.json", "w"), indent=1,
               default=str)

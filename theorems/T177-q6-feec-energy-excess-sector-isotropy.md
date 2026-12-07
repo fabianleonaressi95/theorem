@@ -1,8 +1,12 @@
 # T177 — FEEC Energy Excess: Full-Spectrum Isotropy and Oriented Monomial Covariance
 
-Status: NUMERICALLY VERIFIED at refinements n=2,3,4,5 (spectral and
-covariance residuals ~1e-12–1e-13). Exact-arithmetic certificate not
-yet run. Structural claims below are finite-complex statements, not
+Status: MIXED. The antipode chain-map involution, its mass
+isometries, Hodge covariance, and the Z2 grading are CERTIFIED —
+exact over Q plus modular certificates (§3c). The spectral
+statement `G_n = f_n(A1)` and signed covariance remain
+NUMERICALLY VERIFIED at refinements n=2,3,4,5 (residuals
+~1e-12–1e-13); exact-arithmetic certificate not yet run for G_n
+itself. Structural claims below are finite-complex statements, not
 continuum results. Sector fractions have NOT converged by n=5.
 
 Resolves and extends the "two triplets" question: the refinement
@@ -173,42 +177,59 @@ or the limit does not exist in this normalization. Whether a
 closed form for f_λ(∞) exists is OPEN; n=6+ or a structural
 normalization of R_n is required first.
 
-### 3c. Antipode grading — a Z2 involution refining the spectrum
+### 3c. Antipode chain map and Z2 grading — canonical, exact
 
-The central inversion (antipode) `v -> 1-v` on the 6-cube induces an
-edge permutation; solving for its sign lift against `A1` gives a
-signed operator `Gamma = P_antipode D` with:
+The central inversion `v -> 1-v` on the 6-cube induces operators on
+ALL cochain degrees, certified EXACTLY in integer/rational
+arithmetic (`scripts/certify_q6_antipode_chain_map.py`, artifact
+`audits/Q6_ANTIPODE_CHAIN_MAP_CERT.json`):
 
-- `[Gamma, A1] = 0` and `[Gamma, M1] = 0` — **EXACT over Q**
-  (`scripts/certify_q6_signed_rep_exact.py`, all 12 lifts including
-  `Gamma`: covariance `R^T A1 R = A1` and commutator `[R,A1]=0`
-  verified entrywise in rational arithmetic);
-- `Gamma^2 = I` (involution);
-- on EACH of the 11 pencil eigenspaces `Gamma` acts as the scalar
-  `s_lambda = +/-1`. Certificate chain:
-  `[Gamma,A1]=0`, `[Gamma,M1]=0`, `Gamma^2=I` exact over Q;
-  spectrum moments `tr((M1^{-1}A1)^k)` reproduce the multiplicities
-  `[6,15,40,15,45,20,24,15,5,6,1]` and `m(M1^{-1}A1)=0` for
-  `m=prod(t-lambda_i)` modulo three ~2^20 primes; and
-  `ker(A1-lambda_i M1) subset ker(Gamma - s_i I)` holds modulo all
-  three primes (`scripts/certify_q6_antipode_grading_modp.py`).
-  Status: CERTIFIED MODULO PRIMES — a full Q-arithmetic nullspace
-  certificate is the remaining step to PROVED/EXACT.
+- `J0` on C0: unsigned vertex permutation (64);
+- `J1 = -P_e` on C1: edge permutation with UNIFORM sign -1 — the
+  orientation-induced sign (antipode reverses every canonical edge
+  orientation since 6 is even). NO sign-solving needed: `-P_e`
+  already commutes with `A1` — the antipode is the unique
+  UNSIGNED-symmetric lift among Aut(Q6) generators;
+- `J2` on C2: signed face permutation (240), signs uniquely fixed
+  by the intertwining requirement (0 failures, 0 extra entries).
 
-Sign pattern (eigenspace order by lambda): exact sectors
-`(k=1..6 vertex images)` carry `s = (-1)^{k+1}` — perfect
-alternation `+,-,+,-,+,-`; the five coexact sectors carry
-`-,+,-,+,-` — also perfect alternation. So `Gamma` is a canonical
-Z2 GRADING of the edge space compatible with the Hodge
-decomposition: it does not split any eigenspace (scalar on each)
-but labels every eigenspace by a parity. This is the discrete
-analogue of a grading operator in the monomial commutant — the
-algebraic slot a chiral/sheet-exchange operator would have to
-occupy. It is NOT yet identified with the PSU/Anti-Twin sheet
-exchange `tau` or with `gamma^5 (x) tau_3`; that identification
-requires the chain-map lift to vertices/faces (see T176 O1).
+Verified exactly over Q:
 
-### Polynomial-coefficient analysis
+    J1 d0 = d0 J0,   J2 d1 = d1 J1      (chain maps)
+    J_k^2 = I,  k=0,1,2                (involutions)
+    J_k^T M_k J_k = M_k,  k=0,1,2      (mass isometries)
+    [J1, A1] = 0,  J1^T A1 J1 = A1      (Hodge covariance)
+    [J1, G_2] ~ 6e-15                   (energy-excess covariance)
+
+Spectral grading: `J1` acts as scalar `s_lambda = +/-1` on EACH of
+the 11 pencil eigenspaces. STRONG certificate
+(`scripts/certify_q6_antipode_grading_modp.py`, three ~2^20 primes):
+spectrum moments reproduce multiplicities
+`[6,15,40,15,45,20,24,15,5,6,1]`, `m(M1^{-1}A1)=0`, and
+`J1 = p(M1^{-1}A1)` as MATRICES mod p, where `p` is the degree-10
+interpolant of `(lambda_i, s_i)` — so the grading is a polynomial
+in the Hodge operator, not merely an observed eigenvalue pattern.
+Sign pattern for J1 (negative of the earlier G=P_e D gauge):
+exact sectors alternate `-,+,-,+,-,+` (= `(-1)^k` on the weight-k
+vertex image, matching T173's transported grading); coexact
+sectors `+,-,+,-,+`.
+
+Relation to T173: `J1` IS the signed edge antipode `A_1 = -P` of
+[q6_edge_antipode.py](../scripts/q6_edge_antipode.py) already used
+there; this card extends its grading from the six exact sectors to
+all eleven eigenspaces and lifts it to a full complex chain map.
+
+Lorentz/chirality status: the grading is the Hamming WEIGHT-PARITY
+Z2 (`(-1)^k`, transported by d0) — a parity-type grading, NOT yet
+identified with the Lorentzian `gamma^5 (x) tau_3` of T169, the
+6D Clifford chirality `Gamma_*` of T149, or the PSU/Anti-Twin
+sheet exchange `tau` of T148. The weight parity is well-defined
+under antipode precisely because dim Q6 = 6 is even
+(`wt(1-v) = 6 - wt(v) == wt(v) mod 2`). Whether this Z2 is the
+`gamma^5` or `tau_3` factor requires the Lorentzian frame lift
+(T163/T169) — OPEN, obligation-level, not a identification.
+
+### Polynomial-coefficient analysis### Polynomial-coefficient analysis
 
 Writing G_n = Σ_{j=0}^{10} c_j(n) A1^j (interpolation through the
 11 eigenvalues), the ratios c_j(4)/c_j(3) ≈ 1.496 ≈ 3/2 are
