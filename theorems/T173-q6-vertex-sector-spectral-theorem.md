@@ -70,7 +70,7 @@ with eigenproblem \(A_1\psi=\lambda M_1\psi\). Numerical diagonalization at \(n=
 | 6 | 1 | \(24\) | \(24\) | 1 | pure gradient \(d_0V_6\) |
 | — | — | — | \(24/13\approx1.846\) | 15 | pure curl (coexact) |
 
-The multiplicity correction is essential: the \(\lambda=12/7\) eigenspace has dimension \(6\) and lies entirely in \(\operatorname{im}d_0\); the \(\lambda=24/13\) eigenspace has dimension \(15\) and lies entirely in the coexact sector. There is no residual mixing and no \(3+3\) substructure.
+The multiplicity correction is essential: the \(\lambda=12/7\) eigenspace has dimension \(6\) and lies entirely in \(\operatorname{im}d_0\); the \(\lambda=24/13\) eigenspace has dimension \(15\) and lies entirely in the coexact sector. There is no residual exact/coexact mixing. No canonical \(3+3\) split is selected by H1 or the antipode alone; see T178 for the non-unique triple-flip grading candidates.
 
 **\(\sqrt5\) mechanism (exact).** For *every* unit vector \(\psi\) in the \(\lambda=12/7\) edge eigenspace,
 \[
@@ -96,7 +96,7 @@ d_0\,P_v \;=\; A_1\,d_0 \qquad\text{(residual }0.0\text{ in floating point).}
 - **Cube automorphisms do not preserve the splitting.** The \(Q_6\) automorphism group commutes with the Hodge operator but leaks \(|\mathrm{leak}|_F\approx1.0\)–\(1.2\) of \(|GX|_F=1.6\) out of the low eigenspaces. The only certified edge symmetry of the pencil is the \(\mathbb Z_2\) antipode \(A_1=-P\).
 - **The \(M_1\)-chain explanation of \(\sqrt5\) is numerology** (§3).
 - **The \(3+3\) "two triplets" is a basis artifact** (§3).
-- **Chirality intertwiner \(W\Gamma_{Q6}W^{-1}=C_{RL}\):** no such transport is constructed here. The grading \(P_{\mathrm{signed}}\) is uniform \(-1\) on the whole \(12/7\) space and does not itself split it into left/right sectors; a genuine \(3+3\) chiral decomposition, if it exists, must come from a different operator (**OPEN**).
+- **Chirality intertwiner \(W\Gamma_{Q6}W^{-1}=C_{RL}\):** no such transport is constructed here. The grading \(P_{\mathrm{signed}}\) is uniform \(-1\) on the whole \(12/7\) space and does not itself split it. T178 constructs a family of triple-flip involutions with \(3+3\) restrictions, but no preferred member or Lorentzian left/right identification is established (**OPEN**).
 
 ## 6. Certificate and reproduction
 
