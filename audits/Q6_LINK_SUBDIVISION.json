@@ -1,0 +1,21 @@
+{
+  "alpha=0.25": {
+    "max_residual": 1.3414875847488985e-15,
+    "mean_residual": 2.157345445709838e-16,
+    "frac_gt_1e-9": 0.0
+  },
+  "alpha=0.5": {
+    "max_residual": 7.447602459741819e-16,
+    "mean_residual": 1.5366248810656238e-16,
+    "frac_gt_1e-9": 0.0
+  },
+  "alpha=0.75": {
+    "max_residual": 1.3780300886286245e-15,
+    "mean_residual": 2.160507206835586e-16,
+    "frac_gt_1e-9": 0.0
+  },
+  "winding_stress_alpha0.5": {
+    "max_residual": 4.002966042486721e-16,
+    "mean_residual": 6.974629838512262e-17
+  }
+}
