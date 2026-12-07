@@ -26,8 +26,9 @@ def omega_prime(x,r0,a,J):
     return -6.0*J/((x*x+r0*r0)**1.5*math.sqrt(x*x+r0*r0-a*a))
 
 def torsion_components(x,chi,r0,a,J,side=1):
-    if r0<0 or abs(a)>r0 or x<0 or x*x+r0*r0-a*a<=0 or abs(chi)>=1:
-        raise ValueError("require x>=0, |a|<=r0, r^2>0 and |chi|<1")
+    if (r0<0 or x<0 or abs(chi)>=1 or x*x+r0*r0-a*a<=0
+            or (r0>0 and abs(a)>=r0) or (r0==0 and x<=abs(a))):
+        raise ValueError("require x>=0, physical r0>|a|, or flat reference r0=0 with x>|a|")
     K=x*x+r0*r0
     r=math.sqrt(K-a*a)
     Sigma=r*r+a*a*chi*chi
