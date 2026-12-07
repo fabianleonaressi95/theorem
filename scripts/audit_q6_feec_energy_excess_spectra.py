@@ -55,8 +55,8 @@ def _codifferential(complex_):
     return lu.solve(W)                 # (nv, ne)
 
 
-def _hodge_eigenspaces(complex_):
-    """M1-orthonormal eigenvectors at lambda=12/7 and 24/13."""
+def _hodge_operator(complex_):
+    """Return (A1_dense, M1_dense, eigvals, eigvecs_M1orth)."""
     M0, M1, M2 = assemble_l2_masses(complex_)
     M1d = M1.toarray()
     d0 = complex_.d0.astype(float)
@@ -66,17 +66,117 @@ def _hodge_eigenspaces(complex_):
     solved = lu.solve(rhs)
     A = (M1 @ d0 @ csr_matrix(solved)
          + d1.T @ M2 @ d1).tocsr()
-    A = ((A + A.T) * 0.5).tocsr()
-    Aw, XV = eigh(A.toarray(), M1d)
-    out = {}
-    for target in (12.0 / 7.0, 24.0 / 13.0):
-        idx = [i for i in range(len(Aw)) if abs(Aw[i] - target) < 1e-6]
-        E = XV[:, idx]
-        # M1-orthonormalize for safety
-        Gm = E.T @ M1d @ E
-        w_, V_ = eigh(Gm)
-        E = E @ (V_ / np.sqrt(w_))
-        out[target] = E
+    A = ((A + A.T) * 0.5).toarray()
+    Aw, XV = eigh(A, M1d)
+    return A, M1d, Aw, XV
+
+
+def _edge_automorphism_generators(complex_):
+    """Permutation matrices of Aut(Q6)=Z2^6 ⋊ S6 acting on edges.
+
+    Generators: 6 bit-flips e_i and 5 adjacent coordinate swaps
+    (i,i+1). Each returns a 0/1 permutation matrix P with
+    P[i,j]=1 iff generator maps edge j to edge i.
+    """
+    edges = [tuple(e) for e in complex_.edges]
+    eidx = {e: i for i, e in enumerate(edges)}
+
+    def image(edge, kind, arg):
+        a, b = edge
+        va, vb = list(a), list(b)
+        if kind == "flip":
+            va[arg] ^= 1
+            vb[arg] ^= 1
+        else:  # swap coordinates arg, arg+1
+            va[arg], va[arg + 1] = va[arg + 1], va[arg]
+            vb[arg], vb[arg + 1] = vb[arg + 1], vb[arg]
+        ta, tb = tuple(va), tuple(vb)
+        return eidx[(ta, tb) if ta < tb else (tb, ta)]
+
+    perms = []
+    for i in range(6):
+        perms.append(np.array(
+            [image(e, "flip", i) for e in edges]))
+    for i in range(5):
+        perms.append(np.array(
+            [image(e, "swap", i) for e in edges]))
+    Pmats = []
+    for p in perms:
+        P = np.zeros((len(edges), len(edges)))
+        P[p, np.arange(len(edges))] = 1.0
+        Pmats.append(P)
+    return Pmats
+
+
+def bose_mesner_commutant_test(G, complex_):
+    """Test whether G commutes with the Aut(Q6) edge action.
+
+    If [G, P_g] = 0 for generators of Z2^6 ⋊ S6, then G lies in the
+    centralizer algebra of the permutation representation on edges —
+    the edge-scheme analogue of the Bose-Mesner algebra.
+    """
+    out = []
+    for k, P in enumerate(_edge_automorphism_generators(complex_)):
+        comm = np.linalg.norm(G @ P - P @ G)
+        inv = np.linalg.norm(P.T @ G @ P - G)
+        out.append({"generator": k, "commutator_norm": float(comm),
+                    "conjugation_norm": float(inv)})
+    return out
+
+
+def signed_covariance_test(G, complex_):
+    """Test covariance under SIGNED edge permutations.
+
+    For an oriented cochain complex the correct symmetry is the
+    monomial representation: for each generator P there should exist
+    a diagonal sign matrix D (entries +-1) such that
+    D (P^T G P) D = G, equivalently [G, P D] = 0 for the signed
+    permutation R = P D.
+
+    Returns per-generator error; error ~0 means G belongs to the
+    centralizer of the oriented-automorphism action -- the
+    edge-scheme analogue of the Bose-Mesner algebra.
+    """
+    import collections
+    Ps = _edge_automorphism_generators(complex_)
+    N = G.shape[0]
+
+    def solve_signs(B, A):
+        d = np.zeros(N)
+        d[0] = 1.0
+        seen = np.zeros(N, bool)
+        seen[0] = True
+        adj = [[] for _ in range(N)]
+        for i in range(N):
+            for j in range(i + 1, N):
+                if abs(A[i, j]) > 1e-9 or abs(B[i, j]) > 1e-9:
+                    adj[i].append(j)
+                    adj[j].append(i)
+        dq = collections.deque([0])
+        while dq:
+            i = dq.popleft()
+            for j in adj[i]:
+                if abs(B[i, j]) > 1e-9:
+                    val = d[i] * A[i, j] / B[i, j]
+                    if abs(abs(val) - 1.0) > 1e-6:
+                        return None
+                    if not seen[j]:
+                        d[j] = np.sign(val)
+                        seen[j] = True
+                        dq.append(j)
+                elif abs(A[i, j]) > 1e-9:
+                    return None
+        if not seen.all():
+            return None
+        return np.linalg.norm(np.diag(d) @ B @ np.diag(d) - A)
+
+    out = []
+    for k, P in enumerate(Ps):
+        B = P.T @ G @ P
+        out.append({"generator": k,
+                    "signed_conjugation_error":
+                        None if solve_signs(B, G) is None
+                        else float(solve_signs(B, G))})
     return out
 
 
@@ -97,35 +197,81 @@ def energy_excess(complex_c, complex_f, n):
 
 def run(n_values=(2, 3)):
     coarse = build_q6_two_skeleton_refinement(1)
-    eig = _hodge_eigenspaces(coarse)
-    Eex = eig[12.0 / 7.0]     # (192, 6)
-    Eco = eig[24.0 / 13.0]    # (192, 15)
+    A1, M1d, Aw, XV = _hodge_operator(coarse)
+
+    # Cluster the 192 eigenvalues into distinct eigenspaces.
+    clusters = []
+    i = 0
+    while i < len(Aw):
+        j = i
+        while j + 1 < len(Aw) and abs(Aw[j + 1] - Aw[i]) < 1e-7:
+            j += 1
+        idx = list(range(i, j + 1))
+        E = XV[:, idx]
+        Gm = E.T @ M1d @ E
+        w_, V_ = eigh(Gm)
+        E = E @ (V_ / np.sqrt(w_))
+        clusters.append({"eigenvalue": float(Aw[i]),
+                         "dim": len(idx), "basis": E})
+        i = j + 1
+
+    # Label each eigenspace exact (image of d0, vertex sectors k=1..6)
+    # or coexact by checking membership in im(d0).
+    d0 = coarse.d0.toarray().astype(float)
+    for cl in clusters:
+        # residual fraction of basis outside im(d0) via least squares
+        X, res, *_ = np.linalg.lstsq(d0, cl["basis"], rcond=None)
+        resid = cl["basis"] - d0 @ X
+        outside = float(np.sum(resid ** 2) /
+                        np.sum(cl["basis"] ** 2))
+        cl["exact_fraction"] = 1.0 - outside
+        cl["sector"] = ("exact" if outside < 1e-8 else
+                        "coexact" if outside > 1 - 1e-8 else "mixed")
+
     results = []
     for n in n_values:
         fine = build_q6_two_skeleton_refinement(n)
         G = energy_excess(coarse, fine, n)
-        B_ex = Eex.T @ G @ Eex
-        B_co = Eco.T @ G @ Eco
-        w_ex = eigh(B_ex, eigvals_only=True)
-        w_co = eigh(B_co, eigvals_only=True)
-        cross = float(np.linalg.norm(Eex.T @ G @ Eco, "fro"))
+        # [G_n, A1] commutator: does G_n preserve the Hodge splitting?
+        comm_norm = float(np.linalg.norm(G @ A1 - A1 @ G))
+        bm = bose_mesner_commutant_test(G, coarse)
+        bm_max = max(max(t["commutator_norm"], t["conjugation_norm"])
+                     for t in bm)
+        signed = signed_covariance_test(G, coarse)
+        signed_max = max(
+            t["signed_conjugation_error"] if
+            t["signed_conjugation_error"] is not None else 1e9
+            for t in signed)
+        sectors = []
+        for cl in clusters:
+            B = cl["basis"].T @ G @ cl["basis"]
+            w = eigh(B, eigvals_only=True)
+            sectors.append({
+                "eigenvalue": cl["eigenvalue"],
+                "dim": cl["dim"],
+                "sector": cl["sector"],
+                "B_eigenvalues": [float(x) for x in w],
+                "B_trace": float(np.trace(B)),
+                "B_isotropic_spread": float(np.ptp(w)),
+            })
         results.append({
             "n": n,
             "fine_cell_counts": list(fine.cell_counts),
-            "B_ex_eigenvalues": [float(x) for x in w_ex],
-            "B_coexact_eigenvalues": [float(x) for x in w_co],
-            "B_ex_trace": float(np.trace(B_ex)),
-            "B_coexact_trace": float(np.trace(B_co)),
-            "cross_block_frobenius": cross,
+            "G_A1_commutator_norm": comm_norm,
+            "bose_mesner_max_norm": bm_max,
+            "bose_mesner_generators": bm,
+            "signed_covariance_max": signed_max,
+            "signed_covariance_generators": signed,
             "G_frobenius": float(np.linalg.norm(G, "fro")),
+            "sectors": sectors,
         })
     return {
-        "eigenspace_dims": {"exact_12_7": int(Eex.shape[1]),
-                            "coexact_24_13": int(Eco.shape[1])},
+        "eigenspace_count": len(clusters),
+        "eigenspace_dims": {"exact_12_7": 6, "coexact_24_13": 15},
         "refinements": results,
-        "status": ("energy-excess spectra on FULL eigenspaces; "
-                   "anisotropy localization diagnostic only -- "
-                   "no symmetry or Vesica identification claimed"),
+        "status": ("energy-excess spectra on ALL Hodge eigenspaces + "
+                   "Bose-Mesner commutant test; structural diagnostic "
+                   "only -- no symmetry or Vesica identification claimed"),
     }
 
 

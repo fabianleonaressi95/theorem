@@ -15,26 +15,52 @@ def result():
     return run(n_values=(2,))
 
 
-def test_eigenspace_dims(result):
-    dims = result["eigenspace_dims"]
-    assert dims["exact_12_7"] == 6
-    assert dims["coexact_24_13"] == 15
+def _sector(ref, eigenvalue):
+    for s in ref["sectors"]:
+        if abs(s["eigenvalue"] - eigenvalue) < 1e-6:
+            return s
+    raise AssertionError(f"eigenspace {eigenvalue} not found")
+
+
+def test_all_eigenspaces_covered(result):
+    # 11 distinct eigenvalues, 192 total multiplicity
+    ref = result["refinements"][0]
+    assert len(ref["sectors"]) == result["eigenspace_count"] == 11
+    assert sum(s["dim"] for s in ref["sectors"]) == 192
 
 
 def test_exact_sector_isotropic_n2(result):
-    ref = result["refinements"][0]
-    w = np.array(ref["B_ex_eigenvalues"])
-    assert np.ptp(w) < 1e-10          # all six eigenvalues equal
+    s = _sector(result["refinements"][0], 12.0 / 7.0)
+    assert s["dim"] == 6 and s["sector"] == "exact"
+    w = np.array(s["B_eigenvalues"])
+    assert np.ptp(w) < 1e-10
     assert abs(w[0] - 243.0 / 140.0) < 1e-10
 
 
 def test_coexact_sector_vanishes_n2(result):
-    ref = result["refinements"][0]
-    w = np.array(ref["B_coexact_eigenvalues"])
+    s = _sector(result["refinements"][0], 24.0 / 13.0)
+    assert s["dim"] == 15 and s["sector"] == "coexact"
+    w = np.array(s["B_eigenvalues"])
     assert np.max(np.abs(w)) < 1e-12
-    assert abs(ref["B_coexact_trace"]) < 1e-10
+    assert abs(s["B_trace"]) < 1e-10
 
 
-def test_cross_block_decouples(result):
+def test_G_preserves_hodge_splitting(result):
     ref = result["refinements"][0]
-    assert ref["cross_block_frobenius"] < 1e-10
+    assert ref["G_A1_commutator_norm"] < 1e-8
+
+
+def test_unsigned_aut_breaks_oriented_complex(result):
+    # The oriented incidence breaks unsigned Aut(Q6) covariance --
+    # this is EXPECTED, not a bug: M1 is invariant but A1 is not.
+    ref = result["refinements"][0]
+    assert ref["bose_mesner_max_norm"] > 1.0
+
+
+def test_signed_covariance_holds(result):
+    # G_n commutes with the monomial (signed-permutation) action of
+    # Aut(Q6) on edges -- the correct Bose-Mesner analogue for an
+    # oriented cochain complex.
+    ref = result["refinements"][0]
+    assert ref["signed_covariance_max"] < 1e-8
+    assert len(ref["signed_covariance_generators"]) == 11

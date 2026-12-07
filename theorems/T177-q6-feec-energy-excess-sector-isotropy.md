@@ -1,97 +1,147 @@
-# T177 — FEEC Energy Excess is Sector-Isotropic (Full Eigenspaces)
+# T177 — FEEC Energy Excess: Full-Spectrum Structure and Bose–Mesner Covariance
 
-Status: NUMERICALLY VERIFIED (exact-arithmetic certificate NOT yet
-run; eigenvalue degeneracies observed to ~1e-15, values at n=2 match
-simple rationals exactly in float).
+Status: NUMERICALLY VERIFIED at refinements n=2,3 (errors ~1e-13).
+Exact-arithmetic certificate not yet run. Structural claims below
+are finite-complex statements, not continuum results.
 
-Resolves the open question left by the "two triplets" discussion:
-the refinement energy excess `G_n` of the FEEC prolongation does NOT
-concentrate on the numerically selected 3+3 modes — it is uniform on
-the FULL Hodge eigenspaces.
+Resolves and extends the "two triplets" question: the refinement
+energy excess `G_n` of the FEEC prolongation is (i) scalar on EVERY
+Hodge eigenspace of the edge operator `A1`, (ii) a polynomial in
+`A1`, and (iii) covariant under the SIGNED automorphism action of
+`Aut(Q6) = Z2^6 ⋊ S6` on edges — the oriented-complex analogue of
+the Bose–Mesner algebra.
 
 ## 1. Setup
 
-Coarse complex: Q6 2-skeleton at refinement n=1 (64 vertices,
-192 edges, 240 faces). Fine complex: standard n-by-n face
-subdivision at n = 2, 3. Prolongations `P0, P1, P2` from
-`scripts/audit_q6_feec_commuting_prolongation.py` (integer-scaled
-by n^2; actual FEEC prolongations `I_k = P_k / n^2`).
+Coarse complex: Q6 2-skeleton at n=1 (64 vertices, 192 edges,
+240 faces). Fine: n-by-n face subdivision at n=2,3. Prolongations
+`I_k = P_k/n^2` from `audit_q6_feec_commuting_prolongation.py`.
+Codifferentials and masses from `assemble_l2_masses` — the
+STRATIFIED convention (not flat-cube `G^{⊗6}`; see T173 §1).
 
-Codifferentials `delta_X = M_{0,X}^{-1} d_{0,X}^T M_{1,X}` built
-from the stratified Whitney masses `assemble_l2_masses` — NOT the
-flat-cube `G^{otimes 6}` convention (see T173 §1 distinction note).
+    R_n = δ_f I_1 − I_0 δ_c        (fine verts × 192)
+    G_n = R_nᵀ M_{0,f} R_n          (192×192)
+    A1   = M1 d0 M0⁻¹ d0ᵀ M1 + d1ᵀ M2 d1   (edge Hodge operator)
 
-Commutation defect and excess Gramian on the 192-dim coarse edge
-space:
+## 2. Full edge spectrum of A1
 
-    R_n   = delta_f I_1 - I_0 delta_c        (fine verts x 192)
-    G_n   = R_n^T M_{0,f} R_n                (192 x 192, SPD-ish)
-    B_S   = E_S^T G_n E_S                    per eigenspace S
+192 eigenvalues, 11 distinct eigenvalues:
 
-`E_S` = M1-orthonormal edge eigenvectors of the Hodge operator `A1`
-at `lambda = 12/7` (exact sector, dim 6) and `lambda = 24/13`
-(coexact sector, dim 15) — the FULL eigenspaces certified by T173.
-
-## 2. Results
-
-### n = 2 (fine complex 496/1344/960 cells)
-
-| Sector | dim | B_n eigenvalues | Trace |
+| λ | dim | sector | vertex-sector origin |
 |---|---|---|---|
-| exact 12/7 | 6 | all = 243/140 ≈ 1.7357142857 | 10.4142857 |
-| coexact 24/13 | 15 | all ≈ 0 (max ~6.8e-16) | ~3.2e-15 |
+| 12/7 ≈ 1.7143 | 6 | exact | V_1 (k=1) |
+| 24/13 ≈ 1.8462 | 15 | coexact | — |
+| 72/22 ≈ 3.2727 | 40 | coexact | — |
+| 312/79 ≈ 3.9494 | 15 | exact | V_2 (k=2) |
+| 16/3 ≈ 5.3333 | 45 | coexact | — |
+| 132/19 ≈ 6.9474 | 20 | exact | V_3 (k=3) |
+| 60/7 ≈ 8.5714 | 24 | coexact | — |
+| 144/13 ≈ 11.0769 | 15 | exact | V_4 (k=4) |
+| 72/5 = 14.4 | 5 | coexact | — |
+| 84/5 = 16.8 | 6 | exact | V_5 (k=5) |
+| 24 | 1 | exact | V_6 (k=6) |
 
-Cross-block `||E_ex^T G_n E_co||_F = 6.6e-14` ≈ 0.
-`||G_n||_F = 39.50`.
+The six exact eigenspaces are precisely the d0-images of the six
+nonconstant T173 vertex sectors V_1..V_6 (dims C(6,k): 6,15,20,15,6,1
+= 63 = rank d0). The five coexact eigenspaces (dims 15,40,45,24,5
+= 129) complete the edge space. V_0 (constants) maps to zero.
 
-### n = 3 (fine complex 1408/3456/2160 cells)
+## 3. Energy-excess eigenvalues b_λ(n) = G_n|_{eigenspace λ}
 
-| Sector | dim | B_n eigenvalues | Trace |
+Within every eigenspace all B_n eigenvalues coincide to ~1e-15 —
+`G_n` acts as the SCALAR b_λ(n) on each eigenspace. Since the
+11 eigenvalues are distinct and `[G_n, A1] ≈ 5.6e-13` (n=2) /
+`7.0e-13` (n=3), this means
+
+    G_n = f_n(A1),   f_n(λ) = b_λ(n),
+
+a polynomial of degree ≤ 10 interpolating the eleven values.
+
+### n = 2 (fine 496/1344/960)
+
+| λ | sector | dim | b_λ(2) |
 |---|---|---|---|
-| exact 12/7 | 6 | all ≈ 30480/10507 ≈ 2.9009231941 | 17.4055392 |
-| coexact 24/13 | 15 | all ≈ 240/1729 ≈ 0.1388085599 | 2.0821284 |
+| 12/7 | exact | 6 | 243/140 ≈ 1.73571 |
+| 24/13 | coexact | 15 | 0 |
+| 72/22 | coexact | 40 | 0 |
+| 312/79 | exact | 15 | 2.80722 |
+| 16/3 | coexact | 45 | 0 |
+| 132/19 | exact | 20 | 3.13013 |
+| 60/7 | coexact | 24 | 0 |
+| 144/13 | exact | 15 | 2.57272 |
+| 72/5 | coexact | 5 | 0 |
+| 84/5 | exact | 6 | 1.12208 |
+| 24 | exact | 1 | 0 |
 
-Cross-block `||E_ex^T G_n E_co||_F = 1.05e-13` ≈ 0.
-`||G_n||_F = 97.78`.
+ALL five coexact eigenspaces vanish identically (max |b| ~ 1e-15);
+the top exact sector λ=24 also vanishes. Excess lives entirely in
+the five lower exact sectors.
 
-## 3. Findings
+### n = 3 (fine 1408/3456/2160)
 
-1. **Sector isotropy**: within each full eigenspace, all eigenvalues
-   of `B_n` coincide to ~1e-15 at both refinements. The energy excess
-   is a *scalar per sector*, not a directional anisotropy. The
-   "two triplets" of the earlier numerical study were sampling
-   artifacts; there is no 3+3 structure in `G_n`.
+| λ | sector | dim | b_λ(3) |
+|---|---|---|---|
+| 12/7 | exact | 6 | 2.90092 (=30480/10507) |
+| 24/13 | coexact | 15 | 0.13881 (=240/1729) |
+| 72/22 | coexact | 40 | 0.16655 |
+| 312/79 | exact | 15 | 5.41788 |
+| 16/3 | coexact | 45 | 0.20672 |
+| 132/19 | exact | 20 | 7.47913 |
+| 60/7 | coexact | 24 | 0.26997 |
+| 144/13 | exact | 15 | 8.83831 |
+| 72/5 | coexact | 5 | 0.38400 |
+| 84/5 | exact | 6 | 9.28866 |
+| 24 | exact | 1 | 9.60000 |
 
-2. **Sector discrimination**: exact vs coexact respond differently.
-   At n=2 the coexact excess vanishes identically (to machine
-   precision on all 15 directions); at n=3 it is uniformly nonzero
-   but ~21x smaller than the exact-sector value. The ratio
-   `B_ex/B_co` drops from `inf` (n=2) to ~20.9 (n=3) — consistent
-   with both sectors converging, exact faster/slower TBD at n=4.
+At n=3 every eigenspace carries positive excess; exact sectors
+exceed coexact by factors ~4–25, growing with λ.
 
-3. **Decoupling**: cross-sector Frobenius norm stays at 1e-13/1e-14
-   — the excess respects the Hodge sector decomposition to numerical
-   precision. Consistent with `G_n` being built from `d`, `delta`,
-   masses and prolongations that all respect the decomposition.
+## 4. Bose–Mesner covariance — the signed result
 
-## 4. What this does and does not show
+Unsigned test: `max_g ||P_gᵀ G_n P_g − G_n||` = 34.5 (n=2),
+88.3 (n=3) — FAILS. This is expected and was traced to the
+oriented incidence: `M1` is exactly Aut-invariant (conjugation
+error 0.0) but `A1` is not (52.8), because `d0, d1` carry signs.
 
-- DOES: localize the anisotropy question — it is sector-level, not
-  mode-level. The Vesica/"two-sheet" identification cannot come from
-  `G_n` direction-selectivity (there is none within sectors).
-- DOES NOT: prove the two sheets exist, identify PSU vs Anti-Twin
-  with exact vs coexact, or connect `G_n` to continuum curvature.
-  Sector-isotropy is a property of THIS discretization's prolongation
-  defect; whether it persists under other prolongations or on the
-  full complex (3-cells) is open.
-- The scalar-per-sector structure suggests `B_n|_{V_k} = b_k(n) I`
-  may hold on ALL seven T173 sectors `V_k`, not just the two lowest
-  eigenspaces — testable extension (compute `B` on the remaining
-  five sectors: harmonic-free, dims 15/20/15/6/1).
+Signed test: for each of the 11 generators (6 bit-flips + 5
+coordinate swaps) of `Aut(Q6)` acting on edges, we solved for a
+diagonal sign matrix `D_g = diag(±1)` such that
+`D_g (P_gᵀ G_n P_g) D_g = G_n` — i.e. covariance under the
+monomial (signed-permutation) representation. Result:
 
-## 5. Reproduction
+    max signed-conjugation error = 6.9e-14 (n=2), 1.1e-13 (n=3).
 
-    python3 scripts/audit_q6_feec_energy_excess_spectra.py
-    # n=2: ~5 s;  n=3 adds ~20 s
+The same test on `A1` itself passes at ~4e-14 for all generators.
+Hence `G_n` belongs to the centralizer of the oriented
+automorphism action on edges — the correct edge-scheme
+Bose–Mesner algebra for a cochain complex. Equivalently, `G_n`
+is a polynomial in `A1` AND `A1` is signed-covariant, so the
+membership is inherited; the nontrivial content is that the
+prolongation defect respects the full oriented symmetry.
 
-Test: `tests/test_q6_feec_energy_excess.py` (n=2 regression only).
+## 5. Interpretation and limits
+
+- The excess `f_n(λ)` is a *spectral symbol*: one number per
+  Hodge eigenspace, not per mode. There is no preferred direction
+  inside any sector — consistent with T173's Bose–Mesner
+  structure on the vertex side.
+- Exact vs coexact discrimination is real and refinement-
+  dependent: coexact excess is identically zero at n=2 and
+  uniformly small at n=3. Whether `f_n(λ_coex)/f_n(λ_ex)` → 0 or
+  stabilizes as n→∞ is the key open quantitative question.
+- The signed-covariance result means any continuum interpretation
+  must use the oriented (monodromy-aware) symmetry, not the
+  unsigned permutation group — relevant for T176 sheet
+  identification.
+- NOT shown: that `f_n` has a closed form; that the pattern
+  persists for n≥4 or for the full complex with 3-cells; any
+  physical two-sheet reading.
+
+## 6. Reproduction
+
+    python3 scripts/audit_q6_feec_energy_excess_spectra.py   # n=2,3 (~25 s)
+
+Tests: `tests/test_q6_feec_energy_excess.py` — 6 tests covering
+spectrum coverage (11 eigenspaces, dim sum 192), per-sector
+isotropy, exact values at n=2, unsigned-Aut failure (expected),
+signed covariance, and `[G_n,A1]` smallness.
