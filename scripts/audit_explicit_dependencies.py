@@ -127,8 +127,8 @@ def _resolve_token(
     key_paths = record_key_paths if isinstance(record_key_paths, dict) else {}
     record_keys = list(record_key_paths)
 
-    suffix_match = re.fullmatch(r"(T\\d{3})-([A-Z])", token)
-    compact_match = re.fullmatch(r"T\\d{3}[A-Z]", token)
+    suffix_match = re.fullmatch(r"(T\d{3})-([A-Z])", token)
+    compact_match = re.fullmatch(r"T\d{3}[A-Z]", token)
     if suffix_match:
         prefix = suffix_match.group(1) + suffix_match.group(2)
         candidates = sorted(k for k in record_keys if k.startswith(prefix + "-"))
