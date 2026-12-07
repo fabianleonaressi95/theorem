@@ -11,6 +11,11 @@ It brings together source literature, manuscript records, reproducible computati
 - **Purpose:** canonical home for theorem-level mathematics of the RGS–PSU–PRISM–Q6 programme — statements, proofs, audits, dependency graphs. Experimental software, datasets and application code live in companion repositories (see `docs/project/`).
 - **Theorem register:** every card under `theorems/` is inventoried in **[docs/THEOREM_MASTER_REGISTER.md](docs/THEOREM_MASTER_REGISTER.md)** / **[.csv](docs/THEOREM_MASTER_REGISTER.csv)** — one row per card, with epistemic status, proof type, verification scripts/tests, dependencies and limits. Regenerate with `python3 scripts/build_theorem_register.py`; validate with `python3 scripts/check_theorem_register.py`.
 - **Cards:** the current theorem tree contains **317 Markdown records** under `theorems/` (including `theorems/spectral/`); the generated CSV and Markdown registers each contain 317 unique paths. The master registers were reconciled on 2026-12-07 after deduplicating stale dependency rows and adding T173–T177; their status distribution remains heuristic and must be read with its epistemic caveat.
+## Repository status at a glance (reconciled 2026-12-07)
+
+- **Purpose:** canonical home for theorem-level mathematics of the RGS–PSU–PRISM–Q6 programme — statements, proofs, audits, dependency graphs. Experimental software, datasets and application code live in companion repositories (see `docs/project/`).
+- **Theorem register:** every card under `theorems/` is inventoried in **[docs/THEOREM_MASTER_REGISTER.md](docs/THEOREM_MASTER_REGISTER.md)** / **[.csv](docs/THEOREM_MASTER_REGISTER.csv)** — one row per card, with epistemic status, proof type, verification scripts/tests, dependencies and limits. Regenerate with `python3 scripts/build_theorem_register.py`; validate with `python3 scripts/check_theorem_register.py`.
+- **Cards:** the current theorem tree contains **321 Markdown records** under `theorems/` (including `theorems/spectral/`); the generated CSV and Markdown registers each contain 321 unique paths (inventory snapshot 2026-12-07). The master registers were reconciled on 2026-12-07 after deduplicating stale dependency rows and adding T173–T177; their status distribution remains heuristic and must be read with its epistemic caveat.
 - **Known numbering issue:** legacy display IDs are still reused by multiple files. Explicit dependency metadata now resolves to exact theorem paths; bare display IDs must not be used as unique keys. The register preserves the display ID and a unique `record_key` (the full filename stem). Renumbering theorem titles remains an author decision.
 - **Explicit dependencies:** [the repaired 5 December 2026 audit](docs/EXPLICIT_DEPENDENCY_AUDIT_2026-12-05.md) records 185 declared references, all 185 resolved to exact paths, with zero ambiguous or unresolved targets. The earlier first-stage snapshot had 188 references and three unresolved `T095` tokens; those were subsequently corrected rather than mapped to a guessed theorem.
 - **Reproduce checks:** `python3 -m pytest tests/` (unit tests), `python3 scripts/check_theorem_register.py` (register consistency), plus per-workflow audit scripts under `scripts/` and `audits/`.
@@ -48,12 +53,12 @@ These strands are connected only where an explicit mathematical map, shared oper
 
 ## Repository map
 
-The tree below summarizes the principal areas. The live repository may contain additional scripts, data, tests, and theorem records.
+The tree below summarizes the principal areas. For the canonical maintenance rules and merge gate, see [docs/REPOSITORY_GUIDE.md](docs/REPOSITORY_GUIDE.md). The live repository may contain additional scripts, data, tests, and theorem records.
 
 ```text
 theorem/
-├── .github/workflows/       # Continuous-integration workflows (80)
-├── theorems/                # 284 Markdown result records in the 27-Nov-2026 tree snapshot (+ spectral/)
+├── .github/workflows/       # Focused CI audits (workflow count is intentionally not frozen)
+├── theorems/                # 317 Markdown theorem/result records (current 7-Dec-2026 inventory)
 ├── foundations/             # Established definitions, laws, results
 ├── conjectures/             # Unproved hypotheses (reserved; see register)
 ├── proofs/                  # Standalone formal proofs/certificates (reserved)

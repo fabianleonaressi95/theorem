@@ -22,6 +22,18 @@ The weaker condition does NOT establish a representation of Aut(Q6),
 and does not automatically imply a projective representation (the
 residual diagonal subgroup need not be central). Wreath relations are
 also distinguished as exact equalities versus equality up to sign.
+"""Certify the signed monomial representation of Aut(Q6) on oriented edges.
+
+The 11 diagonal sign vectors are first selected by solving the numerical
+covariance equations D_g (P_g^T G P_g) D_g = G. Since each selected sign
+vector is only defined up to a global sign, a finite Z2 gauge solve fixes
+the six flip-generator signs so the wreath identities hold exactly.
+
+After freezing the lifts as integer matrices with entries in {-1,0,1},
+all Coxeter/involution/commutation relators and all wreath identities are
+checked by exact integer matrix products. This proves that the selected
+lifts define a genuine representation of Z2^6 ⋊ S6. It does NOT prove
+that G is invariant exactly: covariance residuals remain numerical.
 
 Usage: python3 scripts/audit_q6_signed_rep_relations.py [G-source]
 Default G-source: recompute G_2 via audit_q6_feec_energy_excess_spectra.
@@ -91,12 +103,17 @@ def signed_perms(G, complex_):
             out.append((nm, P, None))
         else:
             out.append((nm, P, np.diag(d)))
+            out.append((nm, P.astype(np.int64), None))
+        else:
+            # Freeze selected signs as integer signed-permutation matrices.
+            out.append((nm, P.astype(np.int64), np.diag(np.sign(d)).astype(np.int64)))
     return out
 
 
 def mat_of(gen_list, word):
     """Product of signed perms along word (indices into gen_list)."""
     R = np.eye(gen_list[0][1].shape[0])
+    R = np.eye(gen_list[0][1].shape[0], dtype=np.int64)
     for idx in word:
         _, P, D = gen_list[idx]
         R = R @ (P @ D)
@@ -126,6 +143,53 @@ def sign_part(R):
     if not np.allclose(D, np.diag(np.diag(D)), atol=1e-9):
         return P, None
     return P, np.diag(np.diag(D))
+
+
+def fix_global_flip_sign_gauge(gens, wreath_pairs):
+    """Choose one global sign per flip so all wreath identities are exact.
+
+    Multiplying a generator lift by -I preserves its conjugation action
+    and its involution relation. The residual signs in the wreath
+    identities therefore define a Z2 gauge problem on the six flips.
+    Solve that finite constraint system, then freeze the selected lifts.
+    """
+    adjacency = [[] for _ in range(6)]
+    for i, j, k in wreath_pairs:
+        R1 = mat_of(gens, [i, 6 + j])
+        R2 = mat_of(gens, [6 + j, k])
+        if np.array_equal(R1, R2):
+            ratio = 1
+        elif np.array_equal(R1, -R2):
+            ratio = -1
+        else:
+            raise ArithmeticError(
+                f"wreath comparison ({i},{j},{k}) is not equal up to sign"
+            )
+        adjacency[i].append((k, ratio))
+        adjacency[k].append((i, ratio))
+
+    signs = [None] * 6
+    for root in range(6):
+        if signs[root] is not None:
+            continue
+        signs[root] = 1
+        queue = collections.deque([root])
+        while queue:
+            i = queue.popleft()
+            for k, ratio in adjacency[i]:
+                required = signs[i] * ratio
+                if signs[k] is None:
+                    signs[k] = required
+                    queue.append(k)
+                elif signs[k] != required:
+                    raise ArithmeticError("inconsistent global flip-sign gauge")
+
+    gauged = []
+    for i, (name, P, D) in enumerate(gens):
+        if i < 6 and D is not None:
+            D = D * int(signs[i])
+        gauged.append((name, P, D))
+    return gauged, signs
 
 
 def run(n=2):
@@ -165,6 +229,11 @@ def run(n=2):
                 i + 1 if i == j else j)
             wreath_pairs.append((i, j, k))
 
+    # The covariance solve fixes each diagonal sign vector only up to a
+    # global sign. Choose those six residual signs so the full wreath
+    # presentation is represented by exact matrix equalities.
+    gens, flip_global_signs = fix_global_flip_sign_gauge(gens, wreath_pairs)
+
     results = []
     all_covariant = True
     all_exact = True
@@ -182,6 +251,7 @@ def run(n=2):
         err = float(np.linalg.norm(DG - G))
         covariant = perm_is_id and err < 1e-8
         exact = bool(np.allclose(R, np.eye(R.shape[0]), atol=1e-9))
+        exact = bool(np.array_equal(R, np.eye(R.shape[0], dtype=np.int64)))
         all_covariant &= covariant
         all_exact &= exact
         results.append({"relation": label,
@@ -202,6 +272,8 @@ def run(n=2):
         # they should differ by overall sign at most: R1 = +- R2
         exact = bool(np.allclose(R1, R2, atol=1e-9))
         up_to_sign = exact or bool(np.allclose(R1, -R2, atol=1e-9))
+        exact = bool(np.array_equal(R1, R2))
+        up_to_sign = exact or bool(np.array_equal(R1, -R2))
         wreath.append({"f_i": i, "s_j": j, "f_k": k,
                        "exact_relation": exact,
                        "consistent_up_to_sign": up_to_sign})
@@ -210,6 +282,12 @@ def run(n=2):
 
     return {
         "n": n,
+        "relation_arithmetic": "exact integer arithmetic on entries in {-1,0,1}",
+        "global_flip_sign_gauge": flip_global_signs,
+        "generator_sign_vectors": {
+            nm: np.diag(D).astype(int).tolist()
+            for nm, _, D in gens if D is not None
+        },
         "generators_missing_signs": missing,
         "num_relations": len(results),
         "relations": results,

@@ -29,6 +29,27 @@ remain unproved.
 
 Coarse complex: Q6 2-skeleton at n=1 (64 vertices, 192 edges,
 240 faces). Fine: n-by-n face subdivision at n=2,3,4. Prolongations
+Status: NUMERICALLY VERIFIED at refinements n=2,3,4,5 for spectral
+isotropy, polynomial interpolation and covariance of G_n (residuals
+~1e-12–1e-13). Separately, the signed-permutation generators form a
+genuine representation of Aut(Q6) = Z2^6 ⋊ S6: all defining Coxeter,
+flip-commutation and wreath relations are verified by exact integer
+matrix products after an explicit global flip-sign gauge. The
+covariance of G_n under that representation remains NUMERICALLY
+VERIFIED, not exact. Sector fractions have NOT converged by n=5.
+All claims are finite-complex statements, not continuum results.
+
+Resolves and extends the "two triplets" question: the refinement
+energy excess G_n of the FEEC prolongation is (i) numerically scalar
+on every Hodge eigenspace of H1, (ii) numerically represented by a
+polynomial in A1, and (iii) numerically invariant under the genuine
+monomial representation of Aut(Q6). No Bose–Mesner algebra is claimed:
+orbital structure, matrix/Hadamard closure, and association-scheme
+regularity remain unproved.
+## 1. Setup
+
+Coarse complex: Q6 2-skeleton at n=1 (64 vertices, 192 edges,
+240 faces). Fine: n-by-n face subdivision at n=2,3,4,5. Prolongations
 `I_k = P_k/n^2` from `audit_q6_feec_commuting_prolongation.py`.
 Codifferentials and masses from `assemble_l2_masses` — the
 STRATIFIED convention (not flat-cube `G^{⊗6}`; see T173 §1).
@@ -66,6 +87,7 @@ Within every eigenspace all B_n eigenvalues coincide to ~1e-15 —
 `G_n` acts as the SCALAR b_λ(n) on each eigenspace. Since the
 11 eigenvalues are distinct and `[G_n, A1]` is approximately
 `5.6e-13` (n=2), `7.0e-13` (n=3), and `1.4e-12` (n=4), this means
+`5.6e-13` (n=2), `7.0e-13` (n=3), `1.4e-12` (n=4), and `1.4e-12` (n=5), this means
 
     G_n = f_n(A1),   f_n(λ) = b_λ(n),
 
@@ -306,6 +328,18 @@ set). Status: NUMERICALLY VERIFIED at ~1e-9; exact-arithmetic
 certificate still OPEN. Caveat: overall sign per generator is a
 gauge freedom; different gauges may shift relator residuals by
 ±1, but the exhibited gauge trivializes them.
+The covariance solve determines each diagonal sign vector up to
+an overall sign. A finite Z2 gauge solve on the six flip generators
+chooses those global signs so that every wreath identity is exact.
+The resulting 11 signed-permutation matrices have entries in
+{-1,0,1}; their defining relations are multiplied and checked by
+exact integer arithmetic: 51/51 Coxeter, involution and flip-
+commutation relators, plus 30/30 wreath identities, all equal I
+(or the required equal matrices) exactly. This certifies a genuine
+monomial representation of Z2^6 ⋊ S6 on the 192-dimensional edge
+space. The covariance equation with G_n is a separate numerical
+claim. The selected diagonal sign vectors are emitted in the audit
+JSON so the representation certificate is reproducible.
 
 ## 4. Signed covariance and the generated monomial symmetry group
 
@@ -334,6 +368,17 @@ algebra; orbital/Hadamard closure and association-scheme
 regularity have not been established. Independently, the
 observed relation `G_n=f_n(A1)` is a numerical spectral
 statement.
+    max signed-conjugation error = 6.9e-14 (n=2), 1.1e-13 (n=3), 1.7e-13 (n=4), 1.9e-13 (n=5).
+
+The same test on `A1` itself passes at ~4e-14 for all generators.
+The exact-integer relator check establishes a genuine monomial
+representation of Z2^6 ⋊ S6. For n=2..5, the numerical covariance
+audit gives R_g^T G_n R_g = G_n for every generator, so G_n is
+NUMERICALLY in the commutant of that genuine representation.
+A commutant is not automatically a Bose–Mesner algebra;
+orbital/Hadamard closure and association-scheme regularity have
+not been established. Independently, G_n=f_n(A1) is a numerical
+spectral statement.
 
 ## 5. Interpretation and limits
 
@@ -346,12 +391,17 @@ statement.
   uniformly smaller than exact-sector excess at n=3,4. The
   normalized sector fractions are close between n=3 and n=4, but
   their limit and any asymptotic ratio remain OPEN.
+  uniformly smaller than exact-sector excess at n=3,4,5. The
+  normalized sector fractions continue to drift through n=5; their
+  limit and any asymptotic ratio remain OPEN.
 - The signed-covariance result means any continuum interpretation
   must use the oriented (monodromy-aware) symmetry, not the
   unsigned permutation group — relevant for T176 sheet
   identification.
 - NOT shown: an exact-arithmetic certificate for `f_n`; a closed
   form in n and λ; persistence for n≥5 or for the full complex with
+- NOT shown: an exact-arithmetic certificate for the spectral polynomial
+  `f_n`; a closed form in n and λ; persistence for n≥6 or for the full complex with
   3-cells; any
   physical two-sheet reading.
 
