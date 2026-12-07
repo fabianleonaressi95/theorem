@@ -218,11 +218,6 @@ def main() -> int:
                 break
         r["statement"] = " ".join(body)[:300]
         for l in lines[:40]:
-            # A status sentence may mention "hypotheses" while summarizing
-            # the theorem; do not misclassify that sentence as the hypotheses
-            # field. Prefer a dedicated assumption/hypothesis line.
-            if l.lower().startswith(("**status", "status:")):
-                continue
             if re.search(r"ipotesi|hypothes|assume|assumption|purché|provided", l, re.I):
                 r["hypotheses"] = l[:300]
                 break
