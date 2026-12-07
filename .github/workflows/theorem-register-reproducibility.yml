@@ -1,6 +1,7 @@
 name: Theorem register reproducibility
 # Canonical inventory gate: regenerate and compare every theorem record
 # CSV comparisons are semantic so quoting and CRLF remain portable.
+# All 322 theorem-card paths must resolve.
 
 on:
   pull_request:
