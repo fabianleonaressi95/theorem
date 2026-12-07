@@ -1,0 +1,9 @@
+{
+  "U1_reduction": 0.0,
+  "flat_nilpotence": 0.0,
+  "curved_defect_d1d0": 43.638502478229306,
+  "sparsity_same": true,
+  "gauge_cov_d1": 1.3547828797426182,
+  "monomial_S2": false,
+  "match_residual": null
+}
