@@ -175,8 +175,8 @@ convention explicitly.
   2-skeleton; test whether common/relative splitting commutes with
   `d_0`, `δ`, `P_v`, `A_1`.
 - **O6**: only then — throat solution ansatz (`a(ℓ)=√(a_0²+ℓ²)`
-- **O7**: select (or rule out) one of the ten unoriented triple-flip partitions from [T178](T178-q6-discrete-chiral-grading-candidates.md) using the two-sheet/Vesica geometry; derive its action from the interface variational principle and construct an intertwiner to `C_RL=γ⁵⊗τ₃`. The discrete Q6 candidates alone do not identify physical chirality.
   as starting guess), flare-out check, stability of sectors.
+- **O7**: select (or rule out) one of the ten unoriented triple-flip partitions from [T178](T178-q6-discrete-chiral-grading-candidates.md) using the two-sheet/Vesica geometry; derive its action from the interface variational principle and construct an intertwiner to `C_RL=γ⁵⊗τ₃`. The discrete Q6 candidates alone do not identify physical chirality.
   Wormhole claims remain contingent on O1–O6; the chirality identification is an additional open obligation O7.
 
 ## 10. Epistemic status summary
