@@ -9,23 +9,31 @@
 
 ## 1. Genealogy and claim-by-claim audit
 
-### 1.1 Haramein 2013 — *Quantum Gravity and the Holographic Mass* (PSIJ 3(4):270–292)
+### 1.1 Haramein–Rauscher 2005 — *The Origin of Spin* (Noetic Press proceedings)
+
+N. Haramein & E.A. Rauscher, "The origin of spin: A consideration of torque and Coriolis forces in Einstein's field equations and grand unification theory", in R.L. Amoroso, B. Lehnert & J.-P. Vigier (eds.), *Beyond the Standard Model: Searching for Unity in Physics*, The Noetic Press, 2005, pp. 153–168 (Citeseer doi:10.1.1.518.5884).
+
+- **Content:** torque and Coriolis-force terms added to Einstein's field equations; modified Kerr–Newman metric; a "U4 space" (four copies of U(1)) as modified metrical space; an **unsymmetric affine connection** invoked to preserve the equivalence principle; S³–SU(2) and S⁴ octahedral/cubeoctahedral GUT groups mentioned.
+- **Status:** conference proceedings (Noetic Press), not a peer-reviewed journal; no derivation of the added terms from an action. The *mathematical* hook is real but standard: an unsymmetric connection is precisely the torsion degree of freedom of Einstein–Cartan/Palatini gravity — except that in EC the torsion is sourced algebraically by the spin current (Sciama–Kibble), whereas HR2005 posits torque/Coriolis terms without a spin-current source. The U4 = (U1)⁴ structure rhymes with PSU phase counting but is asserted, not derived. The cubeoctahedron reference resonates with our T155/T156 polyhedral chain at the level of shared vocabulary only.
+- **Relevance to us:** the unsymmetric-connection ↔ torsion link is exactly T176 territory (independent `ω^±`, obligation O3/O4). Citable as *speculative motivation* for why two independent connections might carry physical degrees of freedom — not as evidence.
+
+### 1.2 Haramein 2013 — *Quantum Gravity and the Holographic Mass* (PSIJ 3(4):270–292)
 
 - **Content:** PSU = sphere of radius \(\ell_P/2\); counts \(\eta=A/A_{PSU}\), \(R=V/V_{PSU}\), ratio \(\Phi=\eta/R\); used to argue for Schwarzschild mass and proton mass from PSU counting.
 - **Status:** geometric *definitions* plus algebraic ratios. The identification of a Planck-volume sphere with a physical oscillator is a **model ansatz**, not a derived degree of freedom. No dynamical equation is solved.
 - **Our relation:** the PSU-as-counting-device idea survives in our corpus only as a *model variable* inside Anti-Twin/Q-ball constructions ([PSU–Anti-Twin dossier](PSU_ANTITWIN_FDT_LQG_SAKHAROV_PARASTATISTICS_2026-12-03.md)); it is never promoted to a mass formula.
 
-### 1.2 Haramein et al. 2019 — *Resolving the Vacuum Catastrophe* (JHEPGC 5:412–424)
+### 1.3 Haramein et al. 2019 — *Resolving the Vacuum Catastrophe* (JHEPGC 5:412–424)
 
 - **Content:** PSU-counting applied to vacuum energy density; the authors themselves note the surface entropy is normalized **without** the Bekenstein–Hawking \(1/4\), giving ~5× the BH value — a normalization ambiguity, not a derivation.
 - **Status:** the discrepancy is structural (definition of \(\eta\)), exactly the kind of convention issue our register requires be stated per formula.
 
-### 1.3 Haramein–Guermonprez–Alirol 2023 — *Origin of Mass and the Nature of Gravity* (Zenodo 8381115)
+### 1.4 Haramein–Guermonprez–Alirol 2023 — *Origin of Mass and the Nature of Gravity* (Zenodo 8381115)
 
 - **Content:** PSU as vacuum harmonic oscillator, \(E_0=\tfrac12\hbar\omega_{PSU}=m_Pc^2\), \(\omega_{PSU}=2c/\ell_P\); spherical bubble creation/annihilation picture.
 - **Status:** the oscillator identification is an **ansatz inserted by hand**; \(\omega_{PSU}=2c/\ell_P\) follows from the definition, it is not a solution of any field equation. Dimensional analysis only.
 
-### 1.4 Mathieu 2026 — the unified manuscript (local PDF, March 2 2026)
+### 1.5 Mathieu 2026 — the unified manuscript (local PDF, March 2 2026)
 
 Read directly. Structure: §PSU substrate → §spin foam/MERA → §ZPE–KLD duality → §Observer's Cost → §Quadrivial Stack → falsifiable predictions.
 
@@ -49,7 +57,7 @@ Read directly. Structure: §PSU substrate → §spin foam/MERA → §ZPE–KLD d
 | Q6/FEEC spectral structure | **PROVED/EXACT** (T173: adjacency-polynomial masses, rational certificates, antipodal intertwining T174) | not addressed |
 | Discrete gauge structure | **NUMERICALLY VERIFIED** (T174: central \(\mathbb Z_2\) covariance, Wilson action T175 engine validated) | not addressed |
 | PSU as geometric substrate | model variables inside audited constructions (Q-ball, Anti-Twin, carrier connection) — each with its own audit | asserted as physical substrate |
-| Mass formulas | none claimed | claimed (engineered, see §1.4) |
+| Mass formulas | none claimed | claimed (engineered, see §1.5) |
 | Observer/information bounds | none claimed | claimed (order-of-magnitude estimate) |
 | Cartan/connection on discrete complex | proposal + identities audited ([Discrete Cartan Q6–PSU proposal](DISCRETE_CARTAN_Q6_PSU_ANTITWIN_CONSTRUCTION_PROPOSAL_2026-11-27.md)); curvature/torsion/Bianchi obligations open | spin-foam holonomies assumed, not constructed on a certified complex |
 | Epistemic labeling | register enforces PROVED/CONDITIONAL/NUMERIC/CONJECTURE per item | Zenodo taxonomy exists but manuscript overstates |
