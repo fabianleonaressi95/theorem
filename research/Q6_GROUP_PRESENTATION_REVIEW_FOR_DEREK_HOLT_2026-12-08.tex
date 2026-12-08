@@ -1,0 +1,136 @@
+\\documentclass[11pt,a4paper]{article}
+\\usepackage[margin=2.5cm]{geometry}
+\\usepackage[T1]{fontenc}
+\\usepackage{lmodern}
+\\usepackage{microtype}
+\\usepackage{amsmath,amssymb,mathtools}
+\\usepackage{booktabs,tabularx,array}
+\\usepackage{hyperref}
+\\usepackage{enumitem}
+\\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\\setlength{\\parskip}{0.45em}
+\\setlength{\\parindent}{0pt}
+\\setlist[enumerate]{leftmargin=2em,itemsep=0.25em}
+\\setlist[itemize]{leftmargin=1.5em,itemsep=0.2em}
+\\newcommand{\\Z}{\\mathbb Z}
+\\newcommand{\\F}{\\mathbb F}
+\\title{Q6 Fundamental-Group Presentation\\
+\\large Review Package and Computational Group-Theory Questions}
+\\author{Prepared for discussion with Derek Holt}
+\\date{8 December 2026}
+\\begin{document}
+\\maketitle
+
+\\begin{abstract}
+This note requests a focused independent review of the cellular presentation of the fundamental group of the square-filled 2-skeleton of the standard cubical 6-cube. The topological conclusion is exact: the 2-skeleton is simply connected because the full cube is contractible and attaching cells of dimension at least three does not change the fundamental group. A GAP source file constructs the 129-generator, 240-face-relator presentation and checks its combinatorial counts. This note does not claim that a GAP simplifier has already produced a Tietze trace or that KBMAG has generated an independent certificate. The questions concern correctness, reproducibility, and whether computational simplification adds useful evidence beyond the direct topological proof.
+\\end{abstract}
+
+\\section{The object and its incidence data}
+Let $X=[0,1]^6$ with its standard cubical cell structure, and let $X^{(2)}$ be its 2-skeleton. Its $f$-vector is
+\\[
+(f_0,\\ldots,f_6)=(64,192,240,160,60,12,1).
+\\]
+Thus $X^{(2)}$ has 64 vertices, 192 edges, and 240 square faces. The Q6 labels may be read as six binary line coordinates, equivalently as a pair of three-bit trigrams. The conclusion below requires the actual incidence and attaching maps to be those of the standard cubical 6-cube; the three cell counts alone do not determine the fundamental group of an arbitrary 2-complex.
+
+\\section{Exact topological conclusion}
+The full cube $X$ is contractible, hence $\\pi_1(X)=1$. Attaching cells of dimension at least three does not change the fundamental group. Since $X$ is obtained from $X^{(2)}$ by attaching 3-, 4-, 5- and 6-cells, inclusion induces
+\\[
+\\pi_1(X^{(2)})\\cong\\pi_1(X)=1.
+\\]
+Therefore
+\\[
+\\boxed{\\pi_1(X^{(2)})=1.}
+\\]
+This is a topological proof and does not depend on GAP, KBMAG, a rewriting-system termination result, or a numerical computation.
+
+The 1-skeleton is the connected 6-cube graph, so
+\\[
+\\pi_1(X^{(1)})\\cong F_{|E|-|V|+1}=F_{192-64+1}=F_{129}.
+\\]
+Filling the 240 square faces imposes the face-boundary relations and yields the trivial group. The vertex-translation group $(\\Z/2\\Z)^6$ is a symmetry group acting simply transitively on the vertices; it is not the fundamental group.
+
+\\section{Spanning-tree presentation}
+Represent vertices by integers $0,\\ldots,63$, with bit $i$ representing coordinate $i$. Choose root $0$ and parent
+\\[
+p(v)=v-2^{\\lfloor\\log_2 v\\rfloor},\\qquad v\\ne0.
+\\]
+The 63 parent edges form a spanning tree. The remaining 129 edges give generators $x_e$. For each pair $i<j$ and each choice of the other four bits, the oriented square boundary is
+\\[
+v\\to v+2^i\\to v+2^i+2^j\\to v+2^j\\to v.
+\\]
+Replace tree edges by the identity, non-tree edges by their generators, and reversed edges by inverse generators. The resulting presentation is
+\\[
+\\pi_1(X^{(2)})=
+\\langle x_1,\\ldots,x_{129}\\mid r_1,\\ldots,r_{240}\\rangle.
+\\]
+No relations $x_i^2=1$ are imposed. These generators are based loop generators obtained after collapsing the spanning tree, not the six coordinate translations.
+
+The canonical GAP construction is in \texttt{computations/q6\_fundamental\_group\_presentation.g}; the mathematical discussion is in \texttt{research/Q6\_FUNDAMENTAL\_GROUP\_HOLONOMY\_KBMAG\_2026-12-08.md}. The script checks the counts and constructs the finitely presented group. It does not claim to run a simplifier or produce a Tietze certificate.
+
+\\section{Questions for review}
+\\subsection{Presentation correctness}
+\\begin{enumerate}
+\\item Is the spanning-tree choice and edge orientation implemented consistently?
+\\item Does each of the 240 coordinate squares appear exactly once?
+\\item Are the boundary words correctly reduced after collapsing the tree?
+\\item Are there GAP-specific pitfalls in the free-group and quotient construction?
+\\end{enumerate}
+
+\\subsection{Computational certification}
+The topological argument already proves triviality. The computational question is one of independent reproducibility:
+\\begin{enumerate}
+\\item Is it useful to run a GAP simplification of the 129-generator, 240-relator presentation as a secondary check?
+\\item If a simplifier returns a trivial presentation, what output and transformation trace should be retained?
+\\item Can the transformations be replayed independently, or should a certificate be expressed as elementary Tietze moves?
+\\item Would KBMAG add meaningful independent evidence, or would it be redundant given the direct topological proof?
+\\end{enumerate}
+We do not claim that \texttt{SimplifiedFpGroup} has already reduced this presentation to the trivial presentation. Nor do we claim that a KBMAG certificate has been generated. These are possible verification tasks, not completed results.
+
+\\subsection{Independent implementation}
+Would a second implementation, independent of the current GAP script, be useful to reconstruct the tree, enumerate square boundaries, and compare the presentation data? Which invariants or canonical encodings would make this comparison meaningful?
+
+\\subsection{Connection holonomy}
+For arbitrary edge transports $U_e\\in G$, the 129 non-tree edges determine a representation
+\\[
+\\rho_U:F_{129}\\longrightarrow G.
+\\]
+A square boundary word evaluates to a plaquette holonomy $H_f\\in G$. For a curved discrete connection, $H_f$ is not required to be the identity: it is curvature data, not a relator imposed on the connection. If every square holonomy is the identity, the representation factors through $\\pi_1(X^{(2)})=1$, and the flat connection is gauge-trivial on this simply connected carrier.
+
+This suggests a separate problem: identify and certify the exact subgroup generated by the 129 fundamental-cycle transports for a specified exact edge connection. Approximate floating-point SU(2) matrices alone do not define an exact abstract presentation. An exact algebraic matrix group and its relations must first be established.
+
+\\section{Requested deliverables}
+A useful outcome would be:
+\\begin{enumerate}
+\\item a short mathematical review of the presentation construction;
+\\item any corrections to the GAP script;
+\\item a recommended reproducibility standard for a computational cross-check;
+\\item if worthwhile, an independently replayable simplification record;
+\\item advice on whether connection-holonomy subgroups are a better target for KBMAG than the already topologically trivial fundamental group.
+\\end{enumerate}
+
+\\section{Epistemic status}
+\\begin{center}
+\\begin{tabularx}{\\textwidth}{>{\\raggedright\\arraybackslash}p{0.56\\textwidth}X}
+\\toprule
+Claim & Status\\\\
+\\midrule
+Standard cubical 6-cube cell counts & Exact\\\\
+$\\pi_1(X^{(1)})\\cong F_{129}$ & Exact\\\\
+$\\pi_1(X^{(2)})=1$ for the canonical cubical 2-skeleton & Exact, by contractibility\\\\
+129-generator / 240-relator construction & Implemented in GAP source; count checks in script\\\\
+GAP script executed in a recorded environment & Not yet evidenced in this package\\\\
+GAP Tietze reduction trace & Not yet produced\\\\
+Independent KBMAG certificate & Not yet produced; may be unnecessary for the topological claim\\\\
+Exact group generated by a specified relative connection & Open pending exact link/frame data and relations\\\\
+\\bottomrule
+\\end{tabularx}
+\\end{center}
+
+\\section{Collaboration proposal}
+The request is intentionally narrow. We are not asking for a general endorsement of Q6 or its physical interpretation. We would appreciate an independent assessment of one finite cellular presentation and the appropriate computational standards for auditing it. If useful, a second phase could investigate exact connection-holonomy groups, where computational group theory may contribute a genuinely new classification.
+
+\\vspace{1em}
+Best regards,\\\\
+Fabian
+
+\\end{document}
