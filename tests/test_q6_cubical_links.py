@@ -52,3 +52,29 @@ def test_invalid_face_encoding_is_rejected():
         assert "entries" in str(exc)
     else:
         raise AssertionError("invalid face encoding was accepted")
+
+
+def test_barycentric_double_links_have_exact_symmetric_h_vectors():
+    from src.q6_cubical_links import (
+        barycentric_double_link_data,
+        certify_lefschetz_candidates,
+    )
+    expected = {
+        0: (1, 1),
+        1: (1, 2, 1),
+        2: (1, 5, 5, 1),
+        3: (1, 12, 22, 12, 1),
+        4: (1, 27, 92, 92, 27, 1),
+        5: (1, 58, 359, 604, 359, 58, 1),
+    }
+    for dimension, h_vector in expected.items():
+        data = barycentric_double_link_data(dimension)
+        assert data["h_vector"] == h_vector
+        assert data["h_symmetric"] is True
+        assert data["h_nonnegative"] is True
+        assert data["h_unimodal"] is True
+        assert sum(data["balanced_color_class_sizes"]) == data["f_vector"][0]
+    report = certify_lefschetz_candidates()
+    assert report["dimensions_checked"] == (0, 1, 2, 3, 4, 5)
+    assert report["balanced_l_sop_candidates"] is True
+    assert report["hard_lefschetz_maps_tested"] is False
