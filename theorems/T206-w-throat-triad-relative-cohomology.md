@@ -99,3 +99,23 @@ the throat: five directions couple isometrically, one direction
 (roughly throat-normal) vanishes on the equator.  First
 equivariant, nonzero, geometrically clean coupling between the
 T201 channel and the PSU throat class.
+
+## Addendum W2/W6b — period and explicit V6 map
+
+**W2 — period:** relative cycle space mod `K_-uK0` has dim 166.
+The wall is NOT itself a relative cycle (residual 8.5), but the
+pairing functional on relative cycles has norm **4.118** —
+nonzero period `max <alpha_W, z*> = 4.118` vs continuous
+`4 pi r0^2 = 21.24`.  Ratio ~5.16 undetermined: needs the
+geometric map F for normalization.  The period is TOPologically
+nonzero; its value is convention-dependent until F is built.
+
+**W6b — explicit P: V6 -> H^2(K,A):** the natural
+vertex-incidence map `P(f)(face) = sum_{v in face} f(v)`
+projects ENTIRELY into `im delta_1^rel` (all singular values
+~1e-15, rank 0).  Honest negative: V6 does NOT couple to the
+throat CLASS through incidence averaging — while its equatorial
+RESTRICTION has rank-5 equilateral shadow (W6).  The channel
+sees the throat's vertex content but not its relative
+cohomology class via this map.  A different intertwiner
+(chain-level, e.g. through ker d3) remains open.
