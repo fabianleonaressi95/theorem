@@ -147,3 +147,26 @@ relative cohomology.  Any future coupling must go through a
 non-coboundary operator (e.g. the product-metric Hodge star on
 C^3, not yet constructed as a chain map) or accept that V6 and
 the throat are parallel-but-orthogonal structures.
+
+## Addendum T207 — Hodge star attempt: convention artifact, DEC star needed
+
+Attempted `star_3` on the product metric as a signed permutation
+`cell (S,f) -> (S^c, 0)`:
+
+- It is DEGENERATE by construction: the `fdual=0` convention
+  collapses the 8 bit-variants of each axis-set onto one target
+  (20 targets for 160 cells) -- flagged since T203-J.
+- Under this map, `star_3(ker d3) subset ker delta_3` verified
+  at 1.8e-15 (consistent with `star d = +- d star`).
+- **Artifact:** `star_3(V6 channel) = 0` to 1e-16 -- the channel
+  is odd under the bit-flips the collapse identifies, so it is
+  killed by the projection.  NOT a theorem: the convention is
+  degenerate.
+
+**Conclusion:** a genuine test requires the DEC Hodge star
+`star_k = M_{n-k}^{-1} B_k M_k` built from the T203-J mass
+matrices (all SPD, closed form) -- a well-defined isomorphism
+`C^k -> C^{6-k}` with no collapse.  Whether `star_3(ker d3)`
+acquires a nonzero pairing with the throat class is T207-V.
+The theoretical expectation remains that `star(ker d3)` stays
+in `ker delta_3 = im delta_2` (exact), since H^3(I^6)=0.
