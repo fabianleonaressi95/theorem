@@ -2,9 +2,8 @@
 """Exact certificate for the explicit disk envelope E = C4 * {a} in C4*C3.
 
 The disk is a genuine 2-dimensional PL submanifold with boundary C4.
-Its degree-two Artinian quotient is computed from the projected rational
-coordinates in Q^4.  Its geometric stress is then compared exactly with
-the C4 stress by extension/restriction.
+Its degree-two Artinian quotient is computed from its proper rational
+coordinates in the 3D hyperplane w=0 of the ambient R^4 realization.
 """
 from itertools import combinations
 from sympy import Matrix, Rational
@@ -15,14 +14,14 @@ C3_OTHER = (5, 6)
 C4_EDGES = ((0, 1), (1, 2), (2, 3), (0, 3))
 DISK_TRIANGLES = tuple((a, b, APEX) for a, b in C4_EDGES)
 
-# Inherited free-sum S^3 coordinates in Q^4. The chosen disk lies in a Q^3 subspace.
-# The apex is the first vertex of the triangular join factor.
+# The disk lies in the w=0 hyperplane of the ambient R^4 free-sum realization.
+# These first three coordinates give its proper realization in Q^3.
 POINTS = {
-    0: Matrix([1, 0, 0, 0]),
-    1: Matrix([0, 1, 0, 0]),
-    2: Matrix([-1, 0, 0, 0]),
-    3: Matrix([0, -1, 0, 0]),
-    4: Matrix([0, 0, 1, 0]),
+    0: Matrix([1, 0, 0]),
+    1: Matrix([0, 1, 0]),
+    2: Matrix([-1, 0, 0]),
+    3: Matrix([0, -1, 0]),
+    4: Matrix([0, 0, 1]),
 }
 C4_POINTS = {v: POINTS[v][:2, :] for v in C4}
 
@@ -122,7 +121,7 @@ def main():
     # Artinian degree-two quotient of E, over Q.
     E_edges = list(C4_EDGES) + [(v, APEX) for v in C4]
     RE, monE = relation_matrix(tuple(range(5)), POINTS, E_edges)
-    assert RE.shape == (20, 13)
+    assert RE.shape == (15, 13)
     assert RE.rank() == 12
     stressE = exact_stress(RE)
     assert len(monE) == 13
@@ -159,7 +158,7 @@ def main():
     print(f"E=C4*{{a}}: f-vector={fv}, Euler characteristic={5-8+4}")
     print("boundary(E)=C4: PASS")
     print("vertex/edge links: PL 2-manifold with boundary: PASS")
-    print(f"nondegenerate triangle rank tests={len(dets)}/4: PASS")
+    print(f"nondegenerate triangle rank tests in Q^3={len(dets)}/4: PASS")
     print(f"degree-two relation matrix E: {RE.shape}, rank={RE.rank()}, dim A^2(E)={13-RE.rank()}")
     print(f"degree-two relation matrix C4: {RC.shape}, rank={RC.rank()}, dim A^2(C4)={8-RC.rank()}")
     print("unique geometric stress of E (squares, C4 edges, radial edges):")
