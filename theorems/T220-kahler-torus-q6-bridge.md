@@ -1,7 +1,7 @@
 # T220 — The Kähler 3-torus behind the Q6 quotient
 
 **Status:** STRUCTURAL IDENTIFICATION / CLASSICAL THEOREM  
-**Depends on:** T203-Q6, T203-J, T204, T208, T211, T212  
+**Depends on:** [T203-J](T203-j-q6-jitterbug-metric.md), [T203-Q6](T203-q6-whitney-forms.md), [T204](T204-lefschetz-existence-audit.md), [T208 correction](T208-dual-carrier-correction.md), [T208 PSU audit](T208-psu-hodge-duality.md), [T211](T211-lefschetz-relative-full.md), [T212](T212-torus-lefschetz.md)  
 **Purpose:** recover the compact Kähler manifold already implicit in T212 and state exactly what is, and is not, transferred from the Q6/Jitterbug carrier.
 
 ## 1. The manifold is the complex 3-torus
