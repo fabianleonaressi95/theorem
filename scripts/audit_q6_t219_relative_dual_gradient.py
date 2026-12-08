@@ -113,6 +113,35 @@ def coface_covariance(sigma, all_faces):
     return len(cofaces), cov, expected
 
 
+def exact_integer_rank(sparse, nrows, ncols):
+    """Fraction-free Bareiss elimination; returns rank over Q exactly."""
+    A = [[0] * ncols for _ in range(nrows)]
+    for (r, c), value in sparse.items():
+        A[r][c] = int(value)
+    pivot_row = 0
+    previous_pivot = 1
+    for col in range(ncols):
+        pivot_index = next((r for r in range(pivot_row, nrows)
+                            if A[r][col] != 0), None)
+        if pivot_index is None:
+            continue
+        if pivot_index != pivot_row:
+            A[pivot_row], A[pivot_index] = A[pivot_index], A[pivot_row]
+        pivot = A[pivot_row][col]
+        for r in range(pivot_row + 1, nrows):
+            entry = A[r][col]
+            for c in range(col + 1, ncols):
+                numerator = A[r][c] * pivot - entry * A[pivot_row][c]
+                assert numerator % previous_pivot == 0
+                A[r][c] = numerator // previous_pivot
+            A[r][col] = 0
+        previous_pivot = pivot
+        pivot_row += 1
+        if pivot_row == nrows:
+            break
+    return pivot_row
+
+
 def main():
     faces = faces_by_dim()
     counts = [len(faces[k]) for k in range(N + 1)]
@@ -154,11 +183,21 @@ def main():
         rank_by_degree[str(k)] = N-k
         coface_count_by_degree[str(k)] = 2 ** (N-k)
 
-    # Exact cubical-ball boundary ranks; these also give relative dual
-    # homology ranks by transposition.
-    primal_boundary_ranks = [63, 129, 111, 49, 11, 1]
+    # Compute every primal boundary rank over Q by fraction-free
+    # Bareiss elimination, then obtain the relative dual ranks by transpose.
+    primal_boundary_ranks = [
+        exact_integer_rank(d[k], len(faces[k-1]), len(faces[k]))
+        for k in range(1, N + 1)
+    ]
+    assert primal_boundary_ranks == [63, 129, 111, 49, 11, 1]
     dual_relative_boundary_ranks = list(reversed(primal_boundary_ranks))
-    betti_dual = [0, 0, 0, 0, 0, 0, 1]
+    dual_chain_dims = list(reversed(counts))
+    betti_dual = []
+    for q in range(N + 1):
+        incoming = dual_relative_boundary_ranks[q] if q < N else 0
+        outgoing = dual_relative_boundary_ranks[q-1] if q > 0 else 0
+        betti_dual.append(dual_chain_dims[q] - incoming - outgoing)
+    assert betti_dual == [0, 0, 0, 0, 0, 0, 1]
     assert sum(((-1) ** k) * counts[k] for k in range(7)) == 1
 
     out = {
@@ -172,7 +211,7 @@ def main():
         "dual_block_covariance_rank_by_primal_degree": rank_by_degree,
         "primal_boundary_ranks_cubical_6_ball": primal_boundary_ranks,
         "dual_relative_boundary_ranks_by_chain_degree": dual_relative_boundary_ranks,
-        "dual_relative_betti_numbers_by_chain_degree": betti_dual,
+        "dual_relative_chain_dimensions_by_chain_degree": dual_chain_dims,\n        "dual_relative_betti_numbers_by_chain_degree": betti_dual,
         "status": "PASS_EXACT_INCIDENCE_AND_LOCAL_COVARIANCE",
         "scope_note": "No metric-normalized Hodge star or PSU throat coupling is certified.",
     }
