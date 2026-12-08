@@ -15,7 +15,9 @@ def main() -> int:
     output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n",
                       encoding="utf-8")
     print(json.dumps(report["audit"], indent=2, sort_keys=True))
-    return 0 if all(report["audit"].values()) else 1
+    checks = [value for value in report["audit"].values()
+              if isinstance(value, bool)]
+    return 0 if checks and all(checks) else 1
 
 
 if __name__ == "__main__":
