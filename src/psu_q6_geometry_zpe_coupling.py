@@ -183,3 +183,28 @@ def q6_geometry_gaussian_entanglement(frequencies, coupling_matrix, hbar=1.0):
     return {"symplectic_eigenvalues": nu, "entropy_nats": float(entropy.sum()),
             "reduced_position_covariance": Qp,
             "reduced_momentum_covariance": Pp}
+
+
+def q6_geometry_sector_zpe_weights(frequencies, coupling_matrix, hbar=1.0):
+    """Project Tr(sqrt(K)) onto the full 1+7+7+49 basis, face by face.
+
+    These are diagonal-block traces in the declared Q6 basis, not separately
+    conserved energies. Off-diagonal sector mixing remains in sqrt(K).
+    """
+    h = float(hbar)
+    if not np.isfinite(h) or h <= 0:
+        raise ValueError("hbar must be finite and positive")
+    K = q6_geometry_coupled_stiffness(frequencies, coupling_matrix)
+    values, vectors = np.linalg.eigh(K)
+    if values.min() <= 0:
+        raise ValueError("full oscillator stiffness must be positive definite")
+    root = (vectors * np.sqrt(values)) @ vectors.T
+    sectors = (np.arange(0, 1), np.arange(1, 8), np.arange(8, 15),
+               np.arange(15, 64))
+    weights = np.zeros((2, 4), dtype=float)
+    for face in range(2):
+        for sector, indices in enumerate(sectors):
+            idx = 64 * face + indices
+            weights[face, sector] = 0.5 * h * np.trace(root[np.ix_(idx, idx)]).real
+    return {"sector_names": ("1", "7_upper", "7_lower", "49_mixed"),
+            "face_sector_weights": weights, "total": float(weights.sum())}
