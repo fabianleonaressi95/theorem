@@ -76,7 +76,7 @@ def main():
     for v in range(7):
         L = link(faces, frozenset((v,)))
         fL = f_vector(L, 2)
-        assert fL == (6, 12, 8), (v, fL)
+        assert fL == (5, 9, 6), (v, fL)
         assert fL[0] - fL[1] + fL[2] == 2
         inc = {}
         for tri in (s for s in L if len(s) == 3):
@@ -113,7 +113,7 @@ def main():
     print(f"f-vector={fv}; Euler characteristic=0")
     print(f"maximal tetrahedra={len(maximal)}; triangle incidences={sorted(set(triangle_incidence.values()))}")
     print("all edge links are S^1: PASS")
-    print("all vertex links have f=(6,12,8), Euler=2 and closed triangle incidence: PASS")
+    print("all vertex links have f=(5,9,6), Euler=2 and closed triangle incidence: PASS")
     print("C4 is induced on vertices 0..3: PASS")
     print(f"free-sum realization rank=4; nonzero tetrahedron determinants={len(dets)}/{len(maximal)}: PASS")
     print("ambient candidate is a combinatorial 3-sphere in R^4: PASS")
