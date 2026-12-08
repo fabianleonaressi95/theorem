@@ -66,6 +66,56 @@ def cubical_link(face: Face) -> Dict[str, object]:
     }
 
 
+def _gf2_rank(columns: Iterable[int]) -> int:
+    """Rank of a binary matrix given by integer-encoded columns."""
+    pivots: Dict[int, int] = {}
+    for original in columns:
+        column = int(original)
+        while column:
+            pivot = column.bit_length() - 1
+            if pivot in pivots:
+                column ^= pivots[pivot]
+            else:
+                pivots[pivot] = column
+                break
+    return len(pivots)
+
+
+def double_simplex_chain_betti(dimension: int) -> Dict[str, object]:
+    """Compute F2 homology from the CW boundary matrices of D(Delta^d)."""
+    if dimension < 0:
+        raise ValueError("dimension must be non-negative")
+    if dimension == 0:
+        return {"cell_counts": (2,), "boundary_ranks": tuple(),
+                "betti_f2": (2,)}
+    vertices = tuple(range(dimension + 1))
+    boundary_ranks = []
+    for k in range(1, dimension):
+        rows = tuple(frozenset(s) for s in combinations(vertices, k))
+        row_index = {face: i for i, face in enumerate(rows)}
+        columns = []
+        for cell in combinations(vertices, k + 1):
+            bits = 0
+            for boundary_face in combinations(cell, k):
+                bits ^= 1 << row_index[frozenset(boundary_face)]
+            columns.append(bits)
+        boundary_ranks.append(_gf2_rank(columns))
+    top_boundary_bits = (1 << comb(dimension + 1, dimension)) - 1
+    boundary_ranks.append(_gf2_rank((top_boundary_bits, top_boundary_bits)))
+    cell_counts = tuple(comb(dimension + 1, k + 1)
+                        for k in range(dimension)) + (2,)
+    betti = []
+    for k, count in enumerate(cell_counts):
+        rank_dk = boundary_ranks[k - 1] if k > 0 else 0
+        rank_next = boundary_ranks[k] if k < dimension else 0
+        betti.append(count - rank_dk - rank_next)
+    return {
+        "cell_counts": cell_counts,
+        "boundary_ranks": tuple(boundary_ranks),
+        "betti_f2": tuple(betti),
+    }
+
+
 def doubled_simplex_link(face: Face) -> Dict[str, object]:
     """Link of the corresponding cell in the double of two n-cubes.
 
@@ -76,24 +126,26 @@ def doubled_simplex_link(face: Face) -> Dict[str, object]:
     d = cubical_link(face)["dimension"]
     if d == -1:
         f_vector: Tuple[int, ...] = tuple()
-        betti: Tuple[int, ...] = tuple()
+        chain_data = {"cell_counts": tuple(), "boundary_ranks": tuple(),
+                      "betti_f2": tuple()}
         euler = 0
-    elif d == 0:
-        f_vector = (2,)
-        betti = (2,)
-        euler = 2
+        is_sphere = False
     else:
-        f_vector = tuple(comb(d + 1, j + 1) for j in range(d)) + (2,)
-        betti = tuple(1 if j == 0 or j == d else 0 for j in range(d + 1))
+        f_vector = ((2,) if d == 0 else
+                    tuple(comb(d + 1, j + 1) for j in range(d)) + (2,))
+        chain_data = double_simplex_chain_betti(d)
         euler = sum(((-1) ** j) * f for j, f in enumerate(f_vector))
+        expected_betti = ((2,) if d == 0 else
+                          tuple(1 if j in (0, d) else 0 for j in range(d + 1)))
+        is_sphere = chain_data["betti_f2"] == expected_betti
     return {
         "dimension": d,
         "f_vector": f_vector,
-        "betti_f2": betti,
+        "cell_counts": chain_data["cell_counts"],
+        "boundary_ranks_f2": chain_data["boundary_ranks"],
+        "betti_f2": chain_data["betti_f2"],
         "euler_characteristic": euler,
-        "is_sphere": d >= 0 and euler == (2 if d % 2 == 0 else 0)
-                    and betti == tuple(1 if j == 0 or j == d else 0
-                                       for j in range(d + 1)) if d > 0 else d == 0,
+        "is_sphere": is_sphere,
         "construction": "two simplex links glued along their boundary",
     }
 
