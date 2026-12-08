@@ -110,7 +110,9 @@ def main():
     cert={"status":"LOCAL_SPLIT_PORT_TEMPLATE_PASS","surface":surface,
           "port_vertices":u,"connectors":x,
           "ports":{str(i):list(ports[i]) for i in range(6)},
-          "checks":{"six_disjoint_port_disks":True,\n                    "connected_surface":True,\n                    "coherent_surface_orientation":True,
+          "checks":{"six_disjoint_port_disks":True,
+                    "connected_surface":True,
+                    "coherent_surface_orientation":True,
                     "port_vertices_independent":True,
                     "consecutive_pairs_share_external_connectors":True},
           "scope":"local S2 only; global 64-link gluing, 192 handles, manifold and railway checks remain open"}
