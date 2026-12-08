@@ -75,9 +75,34 @@ Run:
 python scripts/audits/q6_plaquette_weil_lift.py
 ```
 
-The GitHub Actions workflow `.github/workflows/adiprasipto-c4-s3-envelope-setup.yml` runs this audit and uploads `q6-plaquette-weil-lift-certificate`. The successful run is [48157347778](https://github.com/fabianleonaressi95/theorem/actions/runs/48157347778); the artifact is [16213706231](https://github.com/fabianleonaressi95/theorem/actions/runs/48157347778/artifacts/16213706231). Its log confirms ranks 63, 129, 111; the incidence identity; the 1+7+7+49 and 48+48+144 splits; and all 18,336 edge-pair nonintersection checks.
+The GitHub Actions workflow `.github/workflows/adiprasipto-torus-c4-degree3-pairing.yml` runs the Q6 plaquette audit and uploads `q6-plaquette-weil-lift-certificate`; it also runs the hereditary Gray railway audit and uploads `q6-hereditary-gray-railway-certificate`. The successful run is [48157347778](https://github.com/fabianleonaressi95/theorem/actions/runs/48157347778); the artifact is [16213706231](https://github.com/fabianleonaressi95/theorem/actions/runs/48157347778/artifacts/16213706231). Its log confirms ranks 63, 129, 111; the incidence identity; the 1+7+7+49 and 48+48+144 splits; and all 18,336 edge-pair nonintersection checks.
 
-## 6. Exact scope toward Theorem 9.2
+
+## 7. Hereditary Gray railway candidate on the graph
+
+The script `scripts/audits/q6_hereditary_gray_railway.py` constructs the binary-reflected Gray order
+[
+g(i)=i\mathbin{\mathrm{xor}}(i\!\gg\!1),\qquad i=0,\ldots,63.
+]
+It verifies a stronger graph-level property than mere connectedness of the full order: for **every** coordinate face of (Q_6), obtained by fixing any subset of coordinates to 0 or 1, the induced subsequence is itself a Gray Hamiltonian path on that face.
+
+There are (3^6=729) coordinate faces, with dimension counts
+[
+(64,192,240,160,60,12,1)
+]
+for dimensions (0,ldots,6). The audit checks all 729 restrictions and every nonempty initial segment (the total number of checked initial segments is the sum of (2^d) over all dimension-(d) faces).
+
+Since each restricted initial segment is connected and the full coordinate face is connected, the inclusion induces
+[
+H_0(\text{initial segment};\mathbb Q)
+\xrightarrow{\cong}
+H_0(\text{coordinate face};\mathbb Q).
+]
+Thus the candidate order satisfies the hereditary degree-zero injection condition on all coordinate faces.
+
+**Scope warning:** this is a certified hereditary (H_0) railway property for the cubical graph and its coordinate faces. It is not a claim that all hypotheses in Adiprasito's hereditary/octavian railway definition have been verified. In particular, higher homological conditions, the exact railway structure required in §9.3, and the ambient triangulated-manifold realization remain to be established.
+
+## 8. Exact scope toward Theorem 9.2
 
 The audit establishes:
 1. the (1+7+7+49) K'un-referenced state partition;
