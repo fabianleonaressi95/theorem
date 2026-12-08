@@ -389,6 +389,10 @@ def star_union(link_triangles, selected):
 def main():
     local_vertices, local_faces, p, x, ports, centers = local_link()
     assert len(local_vertices) == 32 and len(local_faces) == 60
+    local_edges = {
+        tuple(sorted(e)) for tri in local_faces for e in combinations(tri, 2)
+    }
+    assert len(local_edges) == 90
     assert surface_kind(list(local_faces)) == "sphere"
 
     gray = [i ^ (i >> 1) for i in range(64)]
@@ -652,7 +656,7 @@ def main():
             "prefixes_and_suffixes_connected": prefix_suffix_connected,
         },
         "local_link": {
-            "vertices": len(local_vertices), "edges": 0,
+            "vertices": len(local_vertices), "edges": len(local_edges),
             "triangles": len(local_faces), "euler_characteristic": 2,
             "six_pairwise_disjoint_corner_ports": True,
             "port_centers_interior_after_gluing": True,
