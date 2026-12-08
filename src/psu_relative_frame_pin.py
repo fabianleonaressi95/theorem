@@ -122,7 +122,7 @@ def pin_lift_spacelike_reflection(normal, tolerance=1e-10):
     n = np.asarray(normal, dtype=float)
     R = spacelike_reflection_matrix(n, tolerance)
     gamma = dirac_gamma_matrices_minus_plus_plus_plus()
-    P = sum(n[a] * gamma[a] for a in range(4))
+    n_lower = ETA @ n\n    P = sum(n_lower[a] * gamma[a] for a in range(4))
     eye = np.eye(4, dtype=complex)
     if not np.allclose(P @ P, eye, atol=100*tolerance, rtol=100*tolerance):
         raise ArithmeticError("Pin representative does not square to identity")
@@ -132,7 +132,7 @@ def pin_lift_spacelike_reflection(normal, tolerance=1e-10):
         transformed = -P @ gamma[a] @ Pin_inv
         # Clifford vector coefficient: 1/4 Tr(gamma_b transformed).
         for b in range(4):
-            induced[b, a] = 0.25 * np.trace(gamma[b] @ transformed).real
+            induced[b, a] = 0.25 * np.trace((ETA[b, b] * gamma[b]) @ transformed).real
     if not np.allclose(induced, R, atol=100*tolerance, rtol=100*tolerance):
         raise ArithmeticError("Pin twisted-adjoint action does not match reflection")
     return {
