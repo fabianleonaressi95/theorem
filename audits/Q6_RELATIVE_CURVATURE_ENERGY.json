@@ -1,0 +1,41 @@
+{
+  "part1_relative_energy": {
+    "convention": "Q_f = W_f^+ (W_f^R)^dag; a_f = arccos(ReTr/2); E_rel = sum a_f^2; E_wilson = sum (1 - cos a_f); uniform weights",
+    "E_rel_total": 138.88065517423456,
+    "E_wilson_total": 54.6623301642388,
+    "a_rel_mean": 0.5653637284590715,
+    "a_rel_max": 2.8588198529636557,
+    "E_rel_touching": 52.429642332172776,
+    "E_rel_untouched": 86.45101284206179,
+    "E_wilson_touching": 21.73528840977378,
+    "E_wilson_untouched": 32.92704175446502,
+    "n_touching": 132
+  },
+  "part2_hodge_decomposition": {
+    "d1_shape": [
+      240,
+      192
+    ],
+    "rank_d1": 129,
+    "harmonic_dim_C2": 111,
+    "decomposition": {
+      "alpha_rel": {
+        "exact_fraction": 0.8923684643088267,
+        "harmonic_fraction": 0.1076315356911723,
+        "harmonic_norm": 3.866256353916411,
+        "exact_norm": 11.132507218952764,
+        "harmonic_norm_touching": 2.4419541539220284,
+        "harmonic_norm_untouched": 2.9974652799226833,
+        "harmonic_mean_touching": 0.021532493276307785,
+        "harmonic_mean_untouched": -0.02631749178215312
+      },
+      "wilson": {
+        "exact_fraction": 0.8304108713500485,
+        "harmonic_fraction": 0.1695891286499507,
+        "harmonic_norm": 2.8119379921046814,
+        "exact_norm": 6.222332981674804
+      }
+    },
+    "note": "unweighted Euclidean Hodge; mass-weighted refinement declared OPEN"
+  }
+}
