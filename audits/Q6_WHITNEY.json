@@ -1,0 +1,20 @@
+{
+  "de_rham_diagram_max_err": 1.7763568394002505e-15,
+  "de_rham_commutes": true,
+  "stokes_face_integral_max_err": 0.0,
+  "stokes_holds": true,
+  "intertwiner_shape": [
+    160,
+    64
+  ],
+  "V11_whitney_0_note": "W_0: C^0 -> multilinear forms on I^6 is an isomorphism (dim 64 = 2^6); sector decomposition transports verbatim.  The T201 rank-6 source subspace of V11 maps to a 6-dim space of multilinear polynomials; explicit monomial expansion deferred to T203-J where the Jitterbug geometry fixes a preferred basis.",
+  "sub64_singular_values": [
+    1.0000000000000002,
+    1.0,
+    0.9999999999999999,
+    0.9999999999999999,
+    0.9999999999999999,
+    0.9999999999999998
+  ],
+  "skeleton_vs_full": "W is defined on the full cubical complex; forms of skeleton cocycles extend canonically to I^6.  Since H*(I^6)=R (contractible), every closed Whitney form is exact -- consistent with T202 trivial cup algebra. The nontrivial topology lives in ker d3 / relative cohomology, where Whitney 3-forms on 3-cells give piecewise-multilinear representatives."
+}
