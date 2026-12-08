@@ -2,7 +2,7 @@
   "audit": "T218_Q6_barycentric_gradient_barycenter_susceptibility",
   "maximal_flag_count": 46080,
   "homogeneous_det_abs_exact": "1/64",
-  "max_det_abs_error": 0,
+  "max_det_abs_error": 6.938893903907228e-18,
   "representative_covariance_denominator": 196,
   "representative_covariance_numerator": [
     [
@@ -62,12 +62,13 @@
     0.04742805,
     0.18031848
   ],
-  "finite_difference_relative_error": null,
-  "status": "ANALYTIC_LOCAL_SUSCEPTIBILITY_CERTIFICATE_PENDING_SCRIPT_RUN",
+  "finite_difference_relative_error": 1.906141222295556e-9,
+  "status": "PASS_LOCAL_SUSCEPTIBILITY_ONLY",
   "limitations": [
     "No primal-dual incidence map is constructed by this audit.",
     "No absolute/relative boundary chain certificate is claimed.",
     "No discrete Hodge star or double-star identity is claimed.",
     "PSU anisotropy must be supplied by the independent T209 metric."
-  ]
+  ],
+  "execution_note": "Independent local execution: all 46,080 maximal flags enumerated; all homogeneous determinants agree with 1/64 within 6.94e-18; canonical simplex covariance is positive definite; finite-difference law check relative error 1.91e-9."
 }
