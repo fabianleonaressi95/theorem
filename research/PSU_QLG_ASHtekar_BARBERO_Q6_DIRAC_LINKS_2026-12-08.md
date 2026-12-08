@@ -43,10 +43,10 @@ The current implementation uses one midpoint sample of (\omega_{IJ\mu}) and comp
 a^k_{ij}=\int_i^j A_\mu^k dx^\mu
 \simeq A_\mu^k(x_{ij}^{\rm mid})\Delta x^\mu_{ij}.
 ]
-With (\tau_k=-i\sigma_k/2), the link used in the Hamiltonian block ((i,j)), which transports the spinor at (j) back to (i), is
+With (t_k=\sigma_k/2), the link used in the Hamiltonian block ((i,j)), which transports the spinor at (j) back to (i), is
 [
 U_{i\leftarrow j}
-=\exp(-a^k_{ij}\tau_k)
+=\exp(-i a^k_{ij}t_k)
 =\cos\frac{|a|}{2}\,I
 -i\sin\frac{|a|}{2}\frac{a^k\sigma_k}{|a|}.
 ]
