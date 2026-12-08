@@ -12,6 +12,10 @@ on:
       - "tests/test_q6_quasiperiodic_convergence.py"
       - "research/Q6_CUTOFF_CONVERGENCE_R1_R4_2026-12-08.md"
       - ".github/workflows/q6-cutoff-convergence.yml"
+      - "src/q6_quasiperiodic_symmetry_odd.py"
+      - "tests/test_q6_quasiperiodic_symmetry_odd.py"
+      - "research/Q6_SYMMETRY_ODD_CHANNEL_R5_R6_2026-12-08.md"
+      - ".github/workflows/q6-symmetry-odd-channel.yml"
   push:
     branches: [main]
     paths:
@@ -20,6 +24,10 @@ on:
       - "tests/test_q6_quasiperiodic_comparison.py"
       - "research/Q6_QUASICRYSTAL_THREE_MODEL_COMPARISON_2026-12-08.md"
       - ".github/workflows/q6-quasicrystal-comparison.yml"
+      - "src/q6_quasiperiodic_symmetry_odd.py"
+      - "tests/test_q6_quasiperiodic_symmetry_odd.py"
+      - "research/Q6_SYMMETRY_ODD_CHANNEL_R5_R6_2026-12-08.md"
+      - ".github/workflows/q6-symmetry-odd-channel.yml"
   workflow_dispatch:
 
 permissions:
@@ -43,6 +51,16 @@ jobs:
         run: python -m src.q6_quasiperiodic_convergence --bounds 1 2 3 4 --window 0.6 --coupling 0.15 --kmax 6 --grid-size 7 --output q6_cutoff_convergence.json
       - name: Run convergence tests
         run: pytest -q tests/test_q6_quasiperiodic_convergence.py
+      - name: Run exact Q6 symmetry and odd-channel tests
+        run: pytest -q tests/test_q6_quasiperiodic_symmetry_odd.py
+      - name: Run R=5,6 fine-grid symmetry and odd-channel study
+        run: python -m src.q6_quasiperiodic_symmetry_odd --bounds 5 6 --window 0.6 --coupling 0.15 --kmax 6 --grid-size 9 --output q6_symmetry_odd_channel_R5_R6.json
+      - name: Upload symmetry and odd-channel report
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-symmetry-odd-channel-R5-R6
+          path: q6_symmetry_odd_channel_R5_R6.json
+          if-no-files-found: error
       - name: Upload convergence report
         uses: actions/upload-artifact@v4
         with:
