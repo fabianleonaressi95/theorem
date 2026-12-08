@@ -86,3 +86,19 @@ def test_barycentric_double_links_have_exact_symmetric_h_vectors():
     assert report["dimensions_checked"] == (0, 1, 2, 3, 4, 5)
     assert report["balanced_l_sop_candidates"] is True
     assert report["hard_lefschetz_maps_tested"] is False
+
+
+def test_double_simplex_cellular_boundary_ranks_in_all_link_dimensions():
+    from src.q6_cubical_links import double_simplex_chain_betti
+    expected = {
+        0: ((), (2,)),
+        1: ((1,), (1, 1)),
+        2: ((2, 1), (1, 0, 1)),
+        3: ((3, 3, 1), (1, 0, 0, 1)),
+        4: ((4, 6, 4, 1), (1, 0, 0, 0, 1)),
+        5: ((5, 10, 10, 5, 1), (1, 0, 0, 0, 0, 1)),
+    }
+    for dimension, (ranks, betti) in expected.items():
+        data = double_simplex_chain_betti(dimension)
+        assert data["boundary_ranks"] == ranks
+        assert data["betti_f2"] == betti
