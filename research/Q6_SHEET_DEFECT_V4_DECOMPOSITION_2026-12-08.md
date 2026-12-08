@@ -39,7 +39,7 @@ Crucially, the trivial component is constant over labels:
 [
 (P_{++}d_n)(v)=\frac{1}{64}\mathcal D_{\rm sheet}(n).
 ]
-The three nontrivial components have zero sum over the 64 labels at each site. Therefore the site-aggregated odd sheet imbalance is exactly the trivial representation component; the other three components describe label-pattern asymmetries invisible to the scalar site count.
+The three nontrivial isotypic components have zero total sum over the 64 labels at each site. Thus the scalar site defect depends only on the trivial isotypic component, but it does not determine that component: orbit-to-orbit variations within the trivial sector are lost by summation. The three nontrivial components describe label-pattern asymmetries invisible to the scalar site count.
 
 ## 3. Numerical protocol
 
