@@ -96,7 +96,8 @@ def audit_surface(vertices,faces):
 def main():
     V,F,u,x,ports=build()
     surface=audit_surface(V,F)
-    pverts=[set(z) for z in ports.values()]\n    for port in ports.values(): assert tuple(sorted(port)) in F,("port is not a face",port)
+    pverts=[set(z) for z in ports.values()]
+    for port in ports.values(): assert tuple(sorted(port)) in F,("port is not a face",port)
     for i in range(6):
         for j in range(i+1,6): assert pverts[i].isdisjoint(pverts[j])
     edges={tuple(sorted(e)) for f in F for e in combinations(f,2)}
