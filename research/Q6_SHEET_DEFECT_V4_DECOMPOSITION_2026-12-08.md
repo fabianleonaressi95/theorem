@@ -35,9 +35,9 @@ f=\sum_\chi P_\chi f,\qquad
 \|f\|_2^2=\sum_\chi\|P_\chi f\|_2^2.
 ]
 
-Crucially, the trivial component is constant over labels:
+The trivial isotypic component is invariant under C and T, hence constant on each V4 orbit. This action has 20 orbits, not one transitive orbit, so its invariant subspace has dimension 20 rather than 1. The scalar site defect is the sum of these orbit-constant values:
 [
-(P_{++}d_n)(v)=\frac{1}{64}\mathcal D_{\rm sheet}(n).
+\\mathcal D_{\\rm sheet}(n)=\\sum_{v=0}^{63}(P_{++}d_n)(v).
 ]
 The three nontrivial isotypic components have zero total sum over the 64 labels at each site. Thus the scalar site defect depends only on the trivial isotypic component, but it does not determine that component: orbit-to-orbit variations within the trivial sector are lost by summation. The three nontrivial components describe label-pattern asymmetries invisible to the scalar site count.
 
@@ -54,7 +54,7 @@ Cutoffs R=5,6 use the same (w=0.6), \(\lambda=0.15\). No reciprocal grid is need
 
 ## 4. Interpretation rules
 
-- A nonzero trivial component means unequal PSU/Anti-Twin acceptance counts at that lattice site.
+- A nonzero site sum means unequal PSU/Anti-Twin acceptance counts at that lattice site; the trivial isotypic component additionally resolves the imbalance orbit by orbit.
 - Nontrivial irreps identify label-resolved mismatch patterns that cancel when summed over all 64 labels at a site.
 - Equal global sheet counts do not imply sitewise equality or vanishing defect.
 - V4 decomposition is a representation-theoretic classification, not a physical identification of a new field or particle.
