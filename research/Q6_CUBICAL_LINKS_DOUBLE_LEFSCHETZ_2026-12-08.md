@@ -53,18 +53,54 @@ Thus a vertex link is \(S^5\), a square-cell link is \(S^3\), and a 5-cell link 
 
 This is an exact topological double, useful as a closed combinatorial comparison model. **It is not yet the PSU–Anti-Twin geometry:** gluing two cubes along their complete boundaries is not the same as identifying the PSU throat at \(l=0\). The physical gluing locus and its incidence data must be specified independently.
 
-## 4. Does this prove Hard Lefschetz?
+## 4. Barycentric subdivision and the candidate face-ring package
 
-No. Spherical links are a necessary topological setting for several combinatorial Hodge frameworks, but the sphere alone does not specify:
-- the graded algebra or module;
-- the coefficient field and orientation convention;
-- the linear system of parameters (if using a face ring);
-- the candidate Lefschetz element;
-- the primitive bilinear form and its signature.
+The double of a d-simplex along its boundary is the suspension of its boundary. Its barycentric subdivision is therefore
+\[
+K_d=\operatorname{Susp}(\operatorname{sd}(\partial\Delta^d)),
+\]
+a simplicial d-sphere. For the Q6 cell links, \(d=5-k\), so only dimensions 0 through 5 occur.
 
-For an appropriate simplicial homology sphere and a theorem whose hypotheses are verified, combinatorial Lefschetz results may apply. The doubled cube is initially a regular CW sphere; to use a simplicial face-ring theorem one should first take a compatible barycentric subdivision and then define the ring and parameters. The exact local link enumeration does not by itself prove the required isomorphisms or Hodge–Riemann signs.
+The exact f-vectors and h-vectors computed from the face poset are:
 
-## 5. What must be asked of Adiprasito?
+| Link dimension d | f-vector of K_d | h-vector |
+|---:|---|---|
+| 0 | (2) | (1, 1) |
+| 1 | (4, 4) | (1, 2, 1) |
+| 2 | (8, 18, 12) | (1, 5, 5, 1) |
+| 3 | (16, 64, 96, 48) | (1, 12, 22, 12, 1) |
+| 4 | (32, 210, 540, 600, 240) | (1, 27, 92, 92, 27, 1) |
+| 5 | (64, 664, 2640, 4920, 4320, 1440) | (1, 58, 359, 604, 359, 58, 1) |
+
+All six h-vectors are symmetric, nonnegative and unimodal, as expected for these simplicial spheres. These are exact combinatorial calculations, not numerical eigenvalue fits.
+
+There is also a natural balanced coloring. A barycenter of a proper r-face of \(\Delta^d\) receives color r, for \(r=1,\ldots,d\); the two top-cell barycenters receive color \(d+1\). Every maximal simplex has exactly one vertex of each color. Thus a natural candidate linear system of parameters is
+\[
+\theta_r=\sum_{v\,\text{of color }r}x_v,
+\qquad r=1,\ldots,d+1.
+\]
+The candidate face ring is
+\[
+A_{K_d}=\mathbb Q[x_v:v\in K_d]/I_{K_d},
+\]
+followed by the Artinian reduction \(\overline A_{K_d}=A_{K_d}/(\theta_1,\ldots,\theta_{d+1})\). A Lefschetz element \(\ell\) must then be chosen and its multiplication maps certified.
+
+## 5. Does this prove Hard Lefschetz?
+
+No. We have now specified the simplicial sphere, its exact f/h-vectors and a balanced candidate l.s.o.p.; we have **not** computed the Artinian quotient or certified the ranks/signatures of the Lefschetz maps.
+
+The concrete maps to test are
+\[
+\ell^{d-2i}:\overline A_{K_d}^{,i}
+\longrightarrow\overline A_{K_d}^{\,d-i},
+\qquad 0\leq i\leq\lfloor d/2\rfloor.
+\]
+The Hodge–Riemann part additionally requires the primitive subspaces and the prescribed signs of the induced bilinear forms. A generic \(\ell\) may be the right theorem-level choice, but no particular coefficient vector is being claimed as canonical.
+
+The exact local link enumeration does not by itself prove these isomorphisms or Hodge–Riemann signs. This is now a sharply specified question for Adiprasito: does his link-wise framework apply to these balanced barycentric spheres with the rank-color l.s.o.p., and what is the correct Lefschetz class and bilinear form?
+
+
+## 6. What must be asked of Adiprasito?
 
 1. Is the barycentric subdivision of this regular CW double the right simplicial object for his link-wise framework?
 2. Which face ring/sheaf and l.s.o.p. should be used for each link?
@@ -72,7 +108,7 @@ For an appropriate simplicial homology sphere and a theorem whose hypotheses are
 4. Which theorem gives Hard Lefschetz and Hodge–Riemann for this precise class of links?
 5. What extra data are needed to replace full-boundary doubling by the PSU throat gluing?
 
-## 6. Reproducibility
+## 7. Reproducibility
 
 The module `src/q6_cubical_links.py` enumerates all 729 faces and certifies:
 - the face counts and the cube f-vector;
@@ -82,4 +118,4 @@ The module `src/q6_cubical_links.py` enumerates all 729 faces and certifies:
 
 Tests: `tests/test_q6_cubical_links.py`.
 
-**Epistemic boundary:** the cubical-link and topological-double statements are exact. A canonical Lefschetz package, the PSU throat gluing, the physical operator and the ZPE derivation remain open.
+**Epistemic boundary:** the cubical-link, topological-double, barycentric f/h-vector and balanced-coloring statements are exact. The Hard Lefschetz maps and Hodge–Riemann signatures have not been computed; the PSU throat gluing, physical operator and ZPE derivation remain open.
