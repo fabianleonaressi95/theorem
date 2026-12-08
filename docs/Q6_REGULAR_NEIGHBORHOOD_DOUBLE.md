@@ -62,7 +62,6 @@ The certificate verifies:
 - every triangle belongs to exactly two tetrahedra;
 - the tetrahedron adjacency graph is connected;
 - a coherent orientation is assigned to all tetrahedra, verifying orientability;
-- a coherent orientation can be assigned to all tetrahedra, proving orientability;
 - all 216,576 edge links are connected 2-regular graphs, hence simplicial circles;
 - all 32,256 vertex links are connected closed triangulated surfaces with Euler characteristic 2; together with the edge-link checks, these are 2-spheres;
 - the cubical Euler characteristic of the double is zero;
