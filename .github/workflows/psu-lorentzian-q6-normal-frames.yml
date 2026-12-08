@@ -6,6 +6,7 @@ on:
       - "src/q6_normal_bundle_teleparallel.py"
       - "src/q6_two_sheet_dirac.py"
       - "tests/test_q6_two_sheet_dirac.py"
+      - "research/PSU_QLG_ASHtekar_BARBERO_Q6_DIRAC_LINKS_2026-12-08.md"
       - "tests/test_q6_lorentzian_q6_surface_geometry.py"
       - ".github/workflows/psu-lorentzian-q6-normal-frames.yml"
   workflow_dispatch:

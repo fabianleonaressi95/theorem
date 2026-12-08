@@ -1,8 +1,11 @@
 import numpy as np
 import pytest
 
+from src.rgs_q6_equivariant_cochains import build_q6_cochain_complex
+
 from src.q6_two_sheet_dirac import (
     build_q6_two_sheet_dirac,
+    derive_q6_spin_links_from_lorentz_connection,
     dirac_matrices,
     q6_mode_basis,
 )
@@ -131,3 +134,95 @@ def test_invalid_spin_links_and_degenerate_edges_are_rejected():
     x[1, 1] = x[1, 0]
     with pytest.raises(ValueError, match="zero or degenerate"):
         build_q6_two_sheet_dirac(x)
+
+
+
+def test_zero_lorentz_connection_gives_identity_spin_links():
+    omega = np.zeros((2, 192, 4, 4, 4), dtype=float)
+    derived = derive_q6_spin_links_from_lorentz_connection(
+        embedded_q6(), omega, barbero_immirzi=0.2375
+    )
+    assert np.allclose(derived["spin_links"], np.broadcast_to(
+        np.eye(2), (2, 192, 2, 2)
+    ))
+    assert derived["lorentz_antisymmetry_residual"] == 0.0
+
+
+def test_pure_spatial_rotation_reduces_to_gamma_connection():
+    x = embedded_q6()
+    omega = np.zeros((2, 192, 4, 4, 4), dtype=float)
+    # omega_lower[2,3,mu] = -a gives Gamma^1_mu = +a in the
+    # documented convention Gamma^i = -1/2 epsilon^i_jk omega^{jk}.
+    a = 0.31
+    omega[:, :, 2, 3, 1] = -a
+    omega[:, :, 3, 2, 1] = a
+    result = derive_q6_spin_links_from_lorentz_connection(x, omega, 0.7)
+    edges = result["integrated_ashtekar_barbero"]
+    for s in range(2):
+        for e, (i, j, _d) in enumerate(build_q6_cochain_complex()["edges"]):
+            dx1 = x[j, 0] - x[i, 0]
+            expected_integral = np.array([a * dx1, 0.0, 0.0])
+            assert np.allclose(edges[s, e], expected_integral, atol=1e-12)
+            theta = np.linalg.norm(expected_integral)
+            sigma_x = np.array([[0, 1], [1, 0]], dtype=complex)
+            expected_link = (
+                np.cos(theta / 2) * np.eye(2)
+                - 1j * np.sin(theta / 2) * sigma_x
+            )
+            assert np.allclose(result["spin_links"][s, e], expected_link, atol=1e-12)
+
+
+def test_pure_boost_contributes_gamma_times_extrinsic_curvature():
+    x = embedded_q6()
+    gamma = 0.6
+    k = 0.23
+    omega = np.zeros((2, 192, 4, 4, 4), dtype=float)
+    # With eta=(-,+,+,+), K^1=-omega^{01}=+omega_lower[01]. The first
+    # array component is internal spatial index i=1.
+    omega[:, :, 0, 1, 2] = k
+    omega[:, :, 1, 0, 2] = -k
+    result = derive_q6_spin_links_from_lorentz_connection(x, omega, gamma)
+    for s in range(2):
+        for e, (i, j, _d) in enumerate(build_q6_cochain_complex()["edges"]):
+            dx2 = x[j, 1] - x[i, 1]
+            assert np.allclose(
+                result["integrated_ashtekar_barbero"][s, e],
+                [gamma * k * dx2, 0.0, 0.0],
+                atol=1e-12,
+            )
+
+
+def test_lorentz_connection_derived_links_feed_512_dirac_operator():
+    x = embedded_q6()
+    omega = np.zeros((2, 192, 4, 4, 4), dtype=float)
+    omega[:, :, 2, 3, 0] = -0.07
+    omega[:, :, 3, 2, 0] = 0.07
+    result = build_q6_two_sheet_dirac(
+        x,
+        lorentz_connection_lower=omega,
+        barbero_immirzi=0.2375,
+        mass=0.1,
+        wilson_r=0.8,
+        sheet_coupling=0.04,
+    )
+    assert result["hamiltonian"].shape == (512, 512)
+    assert result["link_derivation"]["connection_reduction"] == (
+        "time-gauge SU(2) Ashtekar-Barbero"
+    )
+    assert np.allclose(
+        result["hamiltonian"], result["hamiltonian"].conj().T, atol=1e-10
+    )
+
+
+def test_invalid_lorentz_connection_is_rejected():
+    omega = np.zeros((2, 192, 4, 4, 4), dtype=float)
+    omega[0, 0, 0, 1, 1] = 0.2
+    with pytest.raises(ValueError, match="antisymmetric"):
+        derive_q6_spin_links_from_lorentz_connection(embedded_q6(), omega)
+    omega[:] = 0.0
+    with pytest.raises(ValueError, match="not both"):
+        build_q6_two_sheet_dirac(
+            embedded_q6(),
+            spin_links=np.broadcast_to(np.eye(2), (2, 192, 2, 2)),
+            lorentz_connection_lower=omega,
+        )
