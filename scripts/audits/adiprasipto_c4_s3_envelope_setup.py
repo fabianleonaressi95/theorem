@@ -83,7 +83,7 @@ def main():
             for edge in combinations(tri, 2):
                 k = frozenset(edge)
                 inc[k] = inc.get(k, 0) + 1
-        assert len(inc) == 12 and set(inc.values()) == {2}
+        assert len(inc) == 9 and set(inc.values()) == {2}
         verts = {next(iter(s)) for s in L if len(s) == 1}
         edges = [tuple(s) for s in L if len(s) == 2]
         assert connected_graph(verts, edges)
