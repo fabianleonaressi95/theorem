@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/audits/adiprasito_torus_c4_degree3_pairing.py"
       - "scripts/audits/adiprasito_torus_c4_geometric_stress_bridge.py"
+      - "scripts/audits/adiprasito_torus_c4_generic_lefschetz.py"
       - "scripts/audits/adiprasipto_c4_s3_envelope_setup.py"
       - "scripts/audits/q6_plaquette_weil_lift.py"
       - "scripts/audits/q6_hereditary_gray_railway.py"
@@ -16,6 +17,7 @@ on:
     paths:
       - "scripts/audits/adiprasito_torus_c4_degree3_pairing.py"
       - "scripts/audits/adiprasito_torus_c4_geometric_stress_bridge.py"
+      - "scripts/audits/adiprasito_torus_c4_generic_lefschetz.py"
       - ".github/workflows/adiprasipto-torus-c4-degree3-pairing.yml"
   workflow_dispatch:
 
@@ -37,6 +39,15 @@ jobs:
         run: python scripts/audits/adiprasito_torus_c4_degree3_pairing.py | tee adiprasito-c4-degree3-pairing.txt
       - name: Compute exact Artinian-geometric stress bridge
         run: python scripts/audits/adiprasito_torus_c4_geometric_stress_bridge.py | tee adiprasito-c4-geometric-stress-bridge.txt
+      - name: Verify generic Lefschetz element over Q
+        run: python scripts/audits/adiprasito_torus_c4_generic_lefschetz.py | tee adiprasito-c4-generic-lefschetz.txt
+      - name: Upload generic Lefschetz certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: adiprasito-c4-generic-lefschetz-exact-certificate
+          path: adiprasito-c4-generic-lefschetz.txt
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload geometric stress bridge certificate
         uses: actions/upload-artifact@v4
         with:
