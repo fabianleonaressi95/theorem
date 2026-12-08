@@ -61,6 +61,7 @@ The generator uses integer cell incidences and finite set operations; no floatin
 The certificate verifies:
 - every triangle belongs to exactly two tetrahedra;
 - the tetrahedron adjacency graph is connected;
+- a coherent orientation is assigned to all tetrahedra, verifying orientability;
 - a coherent orientation can be assigned to all tetrahedra, proving orientability;
 - all 216,576 edge links are connected 2-regular graphs, hence simplicial circles;
 - all 32,256 vertex links are connected closed triangulated surfaces with Euler characteristic 2; together with the edge-link checks, these are 2-spheres;
@@ -73,9 +74,9 @@ These are combinatorial certificates for a closed orientable combinatorial 3-man
 
 Workflow: [Q6 regular-neighborhood double triangulation](https://github.com/fabianleonaressi95/theorem/actions/workflows/q6-regular-neighborhood-double.yml)
 
-Successful run: [48163758095](https://github.com/fabianleonaressi95/theorem/actions/runs/48163758095).
+Successful run: [48164274093](https://github.com/fabianleonaressi95/theorem/actions/runs/48164274093).
 
-Artifact: [q6-regular-neighborhood-double — tetrahedra and certificate](https://github.com/fabianleonaressi95/theorem/actions/runs/48163758095/artifacts/16220465918).
+Artifact: [q6-regular-neighborhood-double — tetrahedra and certificate](https://github.com/fabianleonaressi95/theorem/actions/runs/48164274093/artifacts/16219927085).
 
 The artifact is retained for 90 days. The source generator and workflow are committed on the PR branch.
 
