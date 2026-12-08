@@ -211,7 +211,8 @@ def main():
         "dual_block_covariance_rank_by_primal_degree": rank_by_degree,
         "primal_boundary_ranks_cubical_6_ball": primal_boundary_ranks,
         "dual_relative_boundary_ranks_by_chain_degree": dual_relative_boundary_ranks,
-        "dual_relative_chain_dimensions_by_chain_degree": dual_chain_dims,\n        "dual_relative_betti_numbers_by_chain_degree": betti_dual,
+        "dual_relative_chain_dimensions_by_chain_degree": dual_chain_dims,
+        "dual_relative_betti_numbers_by_chain_degree": betti_dual,
         "status": "PASS_EXACT_INCIDENCE_AND_LOCAL_COVARIANCE",
         "scope_note": "No metric-normalized Hodge star or PSU throat coupling is certified.",
     }
