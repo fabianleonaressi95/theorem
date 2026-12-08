@@ -135,3 +135,15 @@ def test_geometry_zpe_sector_weights_include_the_49_mixed_modes():
     assert result["sector_names"] == ("1", "7_upper", "7_lower", "49_mixed")
     assert result["face_sector_weights"][:, 3].sum() > 0
     assert result["face_sector_weights"].sum() == pytest.approx(result["total"])
+
+
+def test_qlg_lorentz_connection_adapter_uses_canonical_q6_edges():
+    from src.psu_q6_geometry_zpe_coupling import q6_geometry_coupling_from_lorentz_connection
+    xp, xm, edges, up, um, site = fixture()
+    omega = np.zeros((2, 192, 4, 4, 4), dtype=float)
+    result = q6_geometry_coupling_from_lorentz_connection(
+        xp, xm, omega, site, coupling_scale=1.0, barbero_immirzi=1.0
+    )
+    assert result["canonical_q6_edges"].shape == (192, 2)
+    assert result["connection_link_diagnostics"]["spin_links"].shape == (2, 192, 2, 2)
+    assert np.allclose(result["coupling_matrix"], 0.0, atol=1e-12)
