@@ -4,6 +4,8 @@ on:
     paths:
       - "src/q6_cubical_links.py"
       - "tests/test_q6_cubical_links.py"
+      - "src/q6_toric_link_lefschetz.py"
+      - "tests/test_q6_toric_link_lefschetz.py"
       - "research/Q6_CUBICAL_LINKS_DOUBLE_LEFSCHETZ_2026-12-08.md"
       - ".github/workflows/q6-cubical-links-double.yml"
   workflow_dispatch:
@@ -16,5 +18,5 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install pytest
-      - run: python -m pytest -q tests/test_q6_cubical_links.py
+      - run: python -m pytest -q tests/test_q6_cubical_links.py tests/test_q6_toric_link_lefschetz.py
       - run: python -c "from src.q6_cubical_links import certify_q6_links; print(certify_q6_links())"
