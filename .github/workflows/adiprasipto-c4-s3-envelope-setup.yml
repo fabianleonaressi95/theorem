@@ -6,12 +6,14 @@ on:
     paths:
       - "scripts/audits/adiprasipto_c4_s3_envelope_setup.py"
       - "scripts/audits/adiprasipto_c4_cone_disk_envelope.py"
+      - "scripts/audits/q6_plaquette_weil_lift.py"
       - "docs/ADIPRASITO_C4_S3_ENVELOPE_SETUP.md"
       - ".github/workflows/adiprasipto-c4-s3-envelope-setup.yml"
   push:
     branches: [main, "audit/adiprasito-c4-s3-envelope-setup"]
     paths:
       - "scripts/audits/adiprasipto_c4_s3_envelope_setup.py"
+      - "scripts/audits/q6_plaquette_weil_lift.py"
       - "docs/ADIPRASITO_C4_S3_ENVELOPE_SETUP.md"
       - ".github/workflows/adiprasipto-c4-s3-envelope-setup.yml"
   workflow_dispatch:
@@ -36,6 +38,15 @@ jobs:
         run: test -s scripts/audits/adiprasipto_c4_cone_disk_envelope.py
       - name: Verify explicit C4 cone-disk envelope
         run: python scripts/audits/adiprasipto_c4_cone_disk_envelope.py | tee adiprasipto-c4-cone-disk-envelope.txt
+      - name: Verify Q6 plaquette / Weil-stress lift
+        run: python scripts/audits/q6_plaquette_weil_lift.py | tee q6-plaquette-weil-lift.txt
+      - name: Upload Q6 plaquette / Weil-stress certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-plaquette-weil-lift-certificate
+          path: q6-plaquette-weil-lift.txt
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload cone-disk envelope certificate
         uses: actions/upload-artifact@v4
         with:
