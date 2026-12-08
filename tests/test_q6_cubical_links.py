@@ -40,9 +40,17 @@ def test_double_of_cube_has_spherical_cell_links():
     vertex = (0, 0, 0, 0, 0, 0)
     square = (-1, -1, 0, 0, 0, 0)
     five_cell = (-1, -1, -1, -1, -1, 0)
-    assert doubled_simplex_link(vertex)["dimension"] == 5
-    assert doubled_simplex_link(square)["dimension"] == 3
-    assert doubled_simplex_link(five_cell)["betti_f2"] == (2,)
+    vertex_link = doubled_simplex_link(vertex)
+    square_link = doubled_simplex_link(square)
+    five_cell_link = doubled_simplex_link(five_cell)
+    assert vertex_link["dimension"] == 5
+    assert vertex_link["boundary_ranks_f2"] == (5, 10, 10, 5, 1)
+    assert vertex_link["betti_f2"] == (1, 0, 0, 0, 0, 1)
+    assert vertex_link["homology_matches_sphere_f2"] is True
+    assert square_link["dimension"] == 3
+    assert square_link["boundary_ranks_f2"] == (3, 3, 1)
+    assert square_link["betti_f2"] == (1, 0, 0, 1)
+    assert five_cell_link["betti_f2"] == (2,)
 
 
 def test_invalid_face_encoding_is_rejected():
