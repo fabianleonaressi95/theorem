@@ -9,7 +9,7 @@ on:
       - "docs/ADIPRASITO_C4_S3_ENVELOPE_SETUP.md"
       - ".github/workflows/adiprasipto-c4-s3-envelope-setup.yml"
   push:
-    branches: [main]
+    branches: [main, "audit/adiprasito-c4-s3-envelope-setup"]
     paths:
       - "scripts/audits/adiprasipto_c4_s3_envelope_setup.py"
       - "docs/ADIPRASITO_C4_S3_ENVELOPE_SETUP.md"
