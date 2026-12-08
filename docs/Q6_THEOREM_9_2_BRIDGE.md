@@ -73,6 +73,35 @@ Thus these two clauses require injectivity on \(H_0(-;\mathbb Q)\), not injectio
 
 The existing binary-reflected Gray audit verifies that every coordinate-face restriction is a Gray Hamiltonian path and that its nonempty prefixes are connected. This is a useful graph-order certificate, but it does **not** identify those prefixes with the geometric objects \(N_{W'}/U\) and the complementary manifold in (5′)–(6′). Consequently it is not yet a §9.3 railway certificate.
 
+## 3A. Meaning of “octavian” — source definition and Q6 screen
+
+The term is technical in Adiprasito, not a synonym for an eight-state or
+two-tetrahedron configuration. In §7, “octavian” means the extra topological
+simplicity conditions: the initial-segment regular-neighbourhood piece and
+its complement are (k−2)-acyclic, with hereditary compatibility in vertex
+links. In §9.3 for manifolds, (5′) and (6′) replace this by homology
+injections into the ambient manifold through degree k−2.
+
+For this Q6 application, d=4 and k=2, so the target is H0-injectivity.
+Since M is connected, each relevant nonempty neighbourhood and each
+complement must be connected. The new exact screen checks all 63 nonempty
+proper prefixes and suffixes of the 6-bit Gray order in the induced Q6
+graph; all are connected.
+
+This is only the graph-level necessary-condition screen. It does not yet
+identify the actual geometric N_W U and complementary manifolds with
+thickenings of those subgraphs, nor verify Conditions (1)–(3), envelope
+condition (4), or hereditary link compatibility. Therefore octavianity
+remains OPEN.
+
+The two Jitterbug tetrahedra are separate local geometric data: they encode
+the two complementary square-diagonal systems in a trigram. They do not,
+by themselves, imply Adiprasito's octavian conditions.
+
+Details and exact source comparison: docs/Q6_OCTAVIAN_DEFINITION_AND_JITTERBUG.md.
+Screen: scripts/audits/q6_octavian_h0_screen.py.
+Workflow: .github/workflows/q6-octavian-h0-screen.yml.
+
 ## 4. Exact algebraic certificate after the railway gate
 
 For the resulting simplicial 3-manifold \(M\), construct over \(\mathbb Q\):
