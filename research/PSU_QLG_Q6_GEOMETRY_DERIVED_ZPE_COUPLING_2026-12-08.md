@@ -140,3 +140,27 @@ not independent evidence for ER=EPR.
    transition, then prove invariance under the full allowed frame-gauge group.
 5. Study spectral and entropy convergence under Q6 refinement and only then
    formulate a renormalized vacuum stress tensor/backreaction problem.
+
+
+## 8. Connection to the existing QLG Dirac-link pipeline
+
+An end-to-end adapter, `q6_geometry_coupling_from_lorentz_connection`,
+now obtains the canonical 192-edge ordering from
+`build_q6_cochain_complex()`, calls
+`derive_q6_spin_links_from_lorentz_connection()` from
+`q6_two_sheet_dirac.py`, and passes those two face link arrays into the
+relative-loop construction. Thus the intended data path is now explicit:
+[
+\omega^{\pm}_{ab\mu}(x_{ij}^{mid})
+\longrightarrow A^{\pm i}_{\mu}
+\longrightarrow U^{\pm}_{i\leftarrow j}
+\longrightarrow W_{ij}
+\longrightarrow C_{geom}
+\longrightarrow K_{geom}
+\longrightarrow (E_{ZPE},S_{ent}).
+]
+The connection sampler must preserve exactly the canonical edge ordering
+and midpoint convention. The adapter still inherits the assumptions of the
+time-gauge Ashtekar–Barbero reduction and midpoint quadrature; it does not
+solve the QLG connection equation or supply the independent Einstein–Cartan
+or Weitzenböck connection automatically.
