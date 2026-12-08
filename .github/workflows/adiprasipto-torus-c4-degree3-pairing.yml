@@ -1,11 +1,16 @@
 name: Adiprasito C4 torus degree-three pairing audit
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/audits/adiprasito_torus_c4_degree3_pairing.py"
+      - ".github/workflows/adiprasipto-torus-c4-degree3-pairing.yml"
   push:
     branches: [main]
     paths:
       - "scripts/audits/adiprasito_torus_c4_degree3_pairing.py"
-      - ".github/workflows/adiprasito-torus-c4-degree3-pairing.yml"
+      - ".github/workflows/adiprasipto-torus-c4-degree3-pairing.yml"
   workflow_dispatch:
 
 permissions:
@@ -28,6 +33,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: adiprasito-c4-degree3-pairing-exact-certificate
-          path: adiprasipto-c4-degree3-pairing.txt
+          path: adiprasito-c4-degree3-pairing.txt
           if-no-files-found: error
           retention-days: 30
