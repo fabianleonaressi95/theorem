@@ -213,7 +213,9 @@ def audit_orientability(tets, closed):
     adj = defaultdict(list)
     for f, ids in inc.items():
         if len(ids) == 2:
-            (a, i), (b, j) = ids
+            a, b = ids
+            i = next(i for i, v in enumerate(tets[a]) if v not in f)
+            j = next(j for j, v in enumerate(tets[b]) if v not in f)
             relation = -((-1) ** (i+j))
             adj[a].append((b, relation))
             adj[b].append((a, relation))
