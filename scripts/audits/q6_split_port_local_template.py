@@ -38,6 +38,7 @@ def build():
     return set(range(nxt)),faces,u,x,ports
 
 def audit_surface(vertices,faces):
+    faces=sorted(faces)
     used={v for f in faces for v in f}
     assert used==set(vertices),("unused or missing vertices",set(vertices)-used,used-set(vertices))
     edge_inc=defaultdict(list)
