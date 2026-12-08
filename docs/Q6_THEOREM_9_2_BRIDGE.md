@@ -34,6 +34,35 @@ Artifacts:
 
 This is an abstract PL thickening of Q6. It is not claimed to be a metric regular neighborhood of the earlier twisted-cubic coordinate embedding. The Q6 graph is included as a simplicial subdivision, with its paths explicitly recorded.
 
+## 3. Jitterbug tetrahedral pair inside the trigram fibres — exact static certificate
+
+The two distinguished Jitterbug tetrahedra are now identified with the two
+parity classes of the eight states of a single trigram. With
+\(p(b)=((-1)^{b_0},(-1)^{b_1},(-1)^{b_2})\), define
+\[
+T_+=\{b:|b|\equiv0\pmod2\},\qquad
+T_-=\{b:|b|\equiv1\pmod2\}.
+\]
+Each is a regular tetrahedron with four vertices, six edges, squared edge
+length 8 and volume 8/3. Their twelve edges are not Hamming-1 graph edges:
+each of the six edges of either tetrahedron is a face diagonal of a unique
+square of the trigram cube. The two tetrahedra give the two complementary
+diagonal systems on the same six squares.
+
+In Q6=T x T, fixing the other trigram lifts the six squares to six
+plaquettes. Across the eight fibres this gives 48 upper-internal and 48
+lower-internal plaquettes, in agreement with the exact 48+48+144 plaquette
+split. This parity construction is independent of the K'un reference
+decomposition 64=1+7+7+49, which remains unchanged.
+
+Exact script: scripts/audits/q6_jitterbug_tetrahedra.py.
+Detailed certificate: docs/Q6_JITTERBUG_TETRAHEDRA.md.
+CI: [run 48165421726](https://github.com/fabianleonaressi95/theorem/actions/runs/48165421726) — PASS.
+
+Scope is deliberately limited to the exact static coordinate/incidence
+identification. It does not certify the continuous Jitterbug motion law,
+tensegrity dynamics, or the §9.3 railway. It is also not the same object as
+the 184,320 barycentric tetrahedra in the ambient manifold triangulation.
 ## 3. Topological input: railway conditions
 
 The Q6 graph has dimension one. In a combinatorial 3-manifold, this is at the threshold \(d/2-1=1\) in §9.3. The railway parameter in (5′)–(6′) is then \(k=2\), so the required homology injections are only through dimension
