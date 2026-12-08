@@ -106,10 +106,39 @@ jobs:
               echo "Parent already contained: $new_parent"
             else
               if ! git merge --no-ff --no-edit "$new_parent"; then
-                echo "::error::Content conflict while merging synchronized parent $parent into $branch."
-                echo "::error::No remote refs have been pushed; resolve this branch semantically before proceeding."
-                git merge --abort || true
-                exit 1
+                # A frequent stacked-branch collision is an identical workflow
+                # added independently on both sides. Resolve ONLY when every
+                # unmerged path has byte-identical stage-2 and stage-3 blobs.
+                # Any semantic/content difference still aborts the whole dry-run.
+                conflicted_paths="$(git diff --name-only --diff-filter=U)"
+                if [[ -z "$conflicted_paths" ]]; then
+                  echo "::error::Merge failed without an identifiable unmerged path."
+                  git merge --abort || true
+                  exit 1
+                fi
+
+                identical_only=true
+                while IFS= read -r path; do
+                  [[ -z "$path" ]] && continue
+                  ours_blob="$(git rev-parse ":2:$path" 2>/dev/null || true)"
+                  theirs_blob="$(git rev-parse ":3:$path" 2>/dev/null || true)"
+                  if [[ -z "$ours_blob" || -z "$theirs_blob" || "$ours_blob" != "$theirs_blob" ]]; then
+                    echo "::error::Non-identical conflict at $path while merging $parent into $branch."
+                    identical_only=false
+                    break
+                  fi
+                  echo "Identical add/add or modify/modify content; retaining shared blob: $path"
+                  git checkout --ours -- "$path"
+                  git add -- "$path"
+                done <<< "$conflicted_paths"
+
+                if [[ "$identical_only" != "true" ]]; then
+                  git merge --abort || true
+                  echo "::error::No remote refs have been pushed; resolve semantic conflicts before proceeding."
+                  exit 1
+                fi
+
+                git -c core.editor=true commit --no-edit
               fi
             fi
 
