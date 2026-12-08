@@ -206,6 +206,8 @@ def main():
                     tetrahedra.add((vertex, edge, square, cube))
 
     assert len(tetrahedra) == 48 * len(by_dimension[3])
+    cubical_euler = sum((-1) ** d * len(by_dimension[d]) for d in range(4))
+    assert cubical_euler == 0
     simplex_id = {cell: i for i, cell in enumerate(sorted(double_dim))}
 
     def double_cell(local_cell):
@@ -244,7 +246,11 @@ def main():
         u_cells, v_cells = port_cells(u), port_cells(v)
         tube_cube = (tube_block, ((0, 1), (0, 1), (0, 1)))
         path_cells = (u_cells + [tube_cube] + list(reversed(v_cells)))
-        path = [simplex_id[double_cell(cell)] for cell in path_cells]
+        path_roots = [double_cell(cell) for cell in path_cells]
+        for left, right in zip(path_roots, path_roots[1:]):
+            assert (right in double_faces[left] or
+                    left in double_faces[right]), (u, v, left, right)
+        path = [simplex_id[root] for root in path_roots]
         assert len(path) == 9 and len(set(path)) == 9
         q6_paths[(u, v)] = path
 
@@ -258,11 +264,14 @@ def main():
 
     # Exact combinatorial link tests for the barycentric triangulation.
     triangle_incidence = defaultdict(int)
+    triangle_tetrahedra = defaultdict(list)
     vertex_link_triangles = defaultdict(list)
     edge_link_edges = defaultdict(list)
     for tetrahedron in tetrahedra:
         for triangle in combinations(tetrahedron, 3):
-            triangle_incidence[tuple(sorted(triangle))] += 1
+            key = tuple(sorted(triangle))
+            triangle_incidence[key] += 1
+            triangle_tetrahedra[key].append(tetrahedron)
         for edge in combinations(tetrahedron, 2):
             opposite = tuple(sorted(x for x in tetrahedron if x not in edge))
             edge_link_edges[tuple(sorted(edge))].append(opposite)
@@ -270,6 +279,24 @@ def main():
             vertex_link_triangles[vertex].append(
                 tuple(sorted(x for x in tetrahedron if x != vertex)))
     assert set(triangle_incidence.values()) == {2}
+
+    # The tetrahedron adjacency graph is connected.
+    tetra_adjacency = defaultdict(set)
+    for incident in triangle_tetrahedra.values():
+        assert len(incident) == 2
+        a, b = incident
+        tetra_adjacency[a].add(b)
+        tetra_adjacency[b].add(a)
+    start_tetrahedron = next(iter(tetrahedra))
+    reached_tetrahedra = {start_tetrahedron}
+    queue = deque([start_tetrahedron])
+    while queue:
+        current = queue.popleft()
+        for neighbor in tetra_adjacency[current]:
+            if neighbor not in reached_tetrahedra:
+                reached_tetrahedra.add(neighbor)
+                queue.append(neighbor)
+    assert len(reached_tetrahedra) == len(tetrahedra)
 
     # Every edge link is one connected 2-regular graph, hence a circle.
     for edge, link_edges in edge_link_edges.items():
@@ -344,6 +371,8 @@ def main():
     print(f"doubled cubical cells: {len(double_dim)}")
     print(f"simplicial vertices: {len(simplex_id)}")
     print(f"tetrahedra: {len(tetrahedra)}")
+    print(f"cubical Euler characteristic: {cubical_euler}")
+    print("tetrahedron adjacency connected: PASS")
     print("triangle incidence exactly two: PASS")
     print(f"edge links: {len(edge_link_edges)} connected circles: PASS")
     print(f"vertex links: {len(vertex_link_triangles)} S2 links (chi=2): PASS")
