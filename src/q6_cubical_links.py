@@ -129,7 +129,7 @@ def doubled_simplex_link(face: Face) -> Dict[str, object]:
         chain_data = {"cell_counts": tuple(), "boundary_ranks": tuple(),
                       "betti_f2": tuple()}
         euler = 0
-        is_sphere = False
+        is_sphere_by_construction = False\n        homology_matches_sphere = False
     else:
         f_vector = ((2,) if d == 0 else
                     tuple(comb(d + 1, j + 1) for j in range(d)) + (2,))
@@ -137,7 +137,7 @@ def doubled_simplex_link(face: Face) -> Dict[str, object]:
         euler = sum(((-1) ** j) * f for j, f in enumerate(f_vector))
         expected_betti = ((2,) if d == 0 else
                           tuple(1 if j in (0, d) else 0 for j in range(d + 1)))
-        is_sphere = chain_data["betti_f2"] == expected_betti
+        is_sphere_by_construction = True\n        homology_matches_sphere = chain_data["betti_f2"] == expected_betti
     return {
         "dimension": d,
         "f_vector": f_vector,
@@ -145,7 +145,7 @@ def doubled_simplex_link(face: Face) -> Dict[str, object]:
         "boundary_ranks_f2": chain_data["boundary_ranks"],
         "betti_f2": chain_data["betti_f2"],
         "euler_characteristic": euler,
-        "is_sphere": is_sphere,
+        "is_sphere_by_construction": is_sphere_by_construction,\n        "homology_matches_sphere_f2": homology_matches_sphere,
         "construction": "two simplex links glued along their boundary",
     }
 
