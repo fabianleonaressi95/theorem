@@ -1,0 +1,40 @@
+name: Adiprasito C4 3-sphere envelope setup audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/audits/adiprasipto_c4_s3_envelope_setup.py"
+      - "docs/ADIPRASITO_C4_S3_ENVELOPE_SETUP.md"
+      - ".github/workflows/adiprasipto-c4-s3-envelope-setup.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audits/adiprasipto_c4_s3_envelope_setup.py"
+      - "docs/ADIPRASITO_C4_S3_ENVELOPE_SETUP.md"
+      - ".github/workflows/adiprasipto-c4-s3-envelope-setup.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-ambient-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install SymPy
+        run: python -m pip install sympy
+      - name: Verify C4*C3 ambient 3-sphere
+        run: python scripts/audits/adiprasipto_c4_s3_envelope_setup.py | tee adiprasipto-c4-s3-envelope-setup.txt
+      - name: Upload exact ambient certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: adiprasipto-c4-s3-envelope-setup-certificate
+          path: adiprasipto-c4-s3-envelope-setup.txt
+          if-no-files-found: error
+          retention-days: 30
