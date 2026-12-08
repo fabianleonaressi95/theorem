@@ -35,6 +35,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -47,16 +49,15 @@ jobs:
       - name: Audit declared dependency metadata
         run: python scripts/audit_explicit_dependencies.py --summary --output explicit-dependency-audit.json
       - name: Commit regenerated register outputs on the audit branch
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/THEOREM_MASTER_REGISTER.csv docs/THEOREM_MASTER_REGISTER.md
           if ! git diff --cached --quiet; then
             git commit -m "register: regenerate explicit dependency paths"
-            git push
+            git push origin "HEAD:${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}"
           fi
-      - name: Check generated register integrity after commit
       - name: Check generated register integrity
         run: python scripts/check_theorem_register.py
       - name: Upload full audit matrix

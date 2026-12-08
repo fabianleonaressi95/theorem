@@ -1,0 +1,33 @@
+name: PSU Planck spin tetrad quaternion bridge
+
+on:
+  push:
+    paths:
+      - "theorems/psu-planck-spin-tetrad-quaternion-bridge.md"
+      - "audits/psu_planck_spin_tetrad_quaternion.py"
+      - "tests/test_psu_planck_spin_tetrad_quaternion.py"
+      - ".github/workflows/psu-planck-spin-tetrad-quaternion.yml"
+  pull_request:
+    paths:
+      - "theorems/psu-planck-spin-tetrad-quaternion-bridge.md"
+      - "audits/psu_planck_spin_tetrad_quaternion.py"
+      - "tests/test_psu_planck_spin_tetrad_quaternion.py"
+      - ".github/workflows/psu-planck-spin-tetrad-quaternion.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tetrad-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependency
+        run: python -m pip install --upgrade pip pytest
+      - name: Run focused tests
+        run: python -m pytest -q tests/test_psu_planck_spin_tetrad_quaternion.py
+      - name: Run reproducible audit
+        run: python audits/psu_planck_spin_tetrad_quaternion.py
