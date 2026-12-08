@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - "scripts/audits/adiprasito_torus_c4_degree3_pairing.py"
+      - "scripts/audits/adiprasito_torus_c4_geometric_stress_bridge.py"
       - ".github/workflows/adiprasipto-torus-c4-degree3-pairing.yml"
   workflow_dispatch:
 
