@@ -1,7 +1,7 @@
 # Exact Q6 cubical links, their double, and the Lefschetz gate
 
 **Date:** 2026-12-08  
-**Status:** exact finite combinatorics; no Hard Lefschetz theorem claimed.
+**Status:** exact finite combinatorics; exact Artinian Hard Lefschetz rank certificates for the actual barycentric rings in dimensions 0–3; Hodge–Riemann and dimensions 4–5 remain open.
 
 ## 1. Which complex is being audited?
 
@@ -158,3 +158,56 @@ The module `src/q6_cubical_links.py` enumerates all 729 faces and certifies:
 Tests: `tests/test_q6_cubical_links.py`.
 
 **Epistemic boundary:** cubical links, the topological double, mod-two cellular homology, barycentric f/h-vectors, balanced coloring, and the auxiliary cross-polytope toric HL/HR certificate are exact. The HL/HR maps for the barycentric face ring, PSU throat gluing, physical operator and ZPE derivation remain open.
+
+
+## 9. Direct Artinian calculation for the actual barycentric face ring
+
+A second exact-algebra pass now constructs the Stanley–Reisner ring of
+\[
+K_d=\operatorname{Susp}(\operatorname{sd}(\partial\Delta^d))
+\]
+itself. It does not substitute the cross-polytope face ring. The proper nonempty
+faces of \(\Delta^d\) form the vertices of the order complex
+\(\operatorname{sd}(\partial\Delta^d)\); its minimal nonfaces are precisely
+the incomparable pairs. The rank-colour parameters are
+\[
+\theta_r=\sum_{|F|=r}x_F,\quad 1\leq r\leq d,
+\qquad \theta_{d+1}=x_++x_-.
+\]
+After eliminating one variable in each colour class, the suspension relation
+\(x_+x_-=0\) gives the factorization
+\[
+\overline A_{K_d}\cong B_d\otimes_{\mathbb Q}\mathbb Q[z]/(z^2).
+\]
+The Artinian socle degree is \(d+1\), not \(d\). This also corrects the
+degree in the displayed Lefschetz maps above.
+
+The new module \texttt{src/q6_barycentric_link_lefschetz.py} builds the actual
+rank-colour quotient over \(\mathbb Q\), computes a Groebner basis, enumerates
+its standard monomial basis, and forms multiplication matrices for a
+deterministic rational linear-form witness. Exact rank calculations give:
+
+| Sphere dimension d | Hilbert vector of the Artinian ring | Hard Lefschetz map ranks |
+|---:|---|---|
+| 0 | (1, 1) | (1) |
+| 1 | (1, 2, 1) | (1, 2) |
+| 2 | (1, 5, 5, 1) | (1, 5) |
+| 3 | (1, 12, 22, 12, 1) | (1, 12, 22) |
+
+Every listed map has equal source and target dimensions and full rank. These
+are exact computations over \(\mathbb Q\) for the actual barycentric rings
+in dimensions 0 through 3, with the fixed reproducible coefficient seed 2.
+The linear form is a computational witness, not a canonical geometric or
+PSU observable.
+
+**Limits:** SymPy's exact Groebner elimination becomes resource-intensive at
+\(d=4\); dimensions 4 and 5 are therefore not claimed. The implementation
+does not yet construct primitive subspaces or compute Hodge–Riemann Gram
+signatures, even in dimensions 0–3. In particular, symmetry/unimodality of
+the h-vector and full-rank Lefschetz maps do not constitute an HR certificate.
+The auxiliary cross-polytope HR result remains separate and cannot be
+transferred to this ring.
+
+Test: \texttt{tests/test_q6_barycentric_link_lefschetz.py}. The CI workflow
+installs SymPy explicitly and runs the barycentric algebra tests alongside the
+cubical-link and auxiliary toric tests.
