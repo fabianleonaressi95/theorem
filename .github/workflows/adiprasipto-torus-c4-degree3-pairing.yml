@@ -8,6 +8,7 @@ on:
       - "scripts/audits/adiprasito_torus_c4_geometric_stress_bridge.py"
       - "scripts/audits/adiprasipto_c4_s3_envelope_setup.py"
       - "scripts/audits/q6_plaquette_weil_lift.py"
+      - "scripts/audits/q6_hereditary_gray_railway.py"
       - "scripts/audits/adiprasipto_c4_cone_disk_envelope.py"
       - ".github/workflows/adiprasipto-torus-c4-degree3-pairing.yml"
   push:
@@ -59,6 +60,15 @@ jobs:
         with:
           name: adiprasipto-c4-cone-disk-envelope-certificate
           path: adiprasipto-c4-cone-disk-envelope.txt
+          if-no-files-found: error
+          retention-days: 30
+      - name: Verify hereditary Gray railway on all Q6 coordinate faces
+        run: python scripts/audits/q6_hereditary_gray_railway.py | tee q6-hereditary-gray-railway.txt
+      - name: Upload hereditary Gray railway certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-hereditary-gray-railway-certificate
+          path: q6-hereditary-gray-railway.txt
           if-no-files-found: error
           retention-days: 30
       - name: Run exact Q6 plaquette / Weil-stress lift audit
