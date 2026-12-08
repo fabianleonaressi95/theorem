@@ -1,0 +1,35 @@
+name: Q6 regular-neighborhood input audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/audits/q6_regular_neighborhood_input.py"
+      - "docs/Q6_REGULAR_NEIGHBORHOOD_DOUBLE.md"
+      - ".github/workflows/q6-regular-neighborhood-input.yml"
+  push:
+    branches: [main, "audit/adiprasito-c4-s3-envelope-setup"]
+    paths:
+      - "scripts/audits/q6_regular_neighborhood_input.py"
+      - "docs/Q6_REGULAR_NEIGHBORHOOD_DOUBLE.md"
+      - ".github/workflows/q6-regular-neighborhood-input.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-q6-regular-neighborhood-input:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact Q6 graph and regular-neighborhood genus input
+        run: python scripts/audits/q6_regular_neighborhood_input.py | tee q6-regular-neighborhood-input.txt
+      - name: Upload exact input certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-regular-neighborhood-input-certificate
+          path: q6-regular-neighborhood-input.txt
+          if-no-files-found: error
+          retention-days: 30

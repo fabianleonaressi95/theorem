@@ -1,0 +1,28 @@
+name: Q6 disjoint-port link-band obstruction
+
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_link_band_disjoint_port_obstruction.py"
+      - ".github/workflows/q6-link-band-disjoint-port-obstruction.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_link_band_disjoint_port_obstruction.py"
+      - ".github/workflows/q6-link-band-disjoint-port-obstruction.yml"
+  workflow_dispatch:
+
+jobs:
+  obstruction-certificate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify the 320 incompatible band constraints
+        run: python scripts/audits/q6_link_band_disjoint_port_obstruction.py
+      - name: Upload exact obstruction certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-link-band-disjoint-port-obstruction
+          path: q6_link_band_disjoint_port_obstruction.json
