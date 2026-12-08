@@ -1,0 +1,25 @@
+name: Q6 fundamental-group presentation (GAP)
+on:
+  push:
+    branches:
+      - research/q6-fundamental-group-holonomy-2026-12-08
+    paths:
+      - "computations/q6_fundamental_group_presentation.g"
+      - ".github/workflows/q6-fundamental-group-gap.yml"
+  pull_request:
+    paths:
+      - "computations/q6_fundamental_group_presentation.g"
+      - ".github/workflows/q6-fundamental-group-gap.yml"
+  workflow_dispatch:
+
+jobs:
+  gap-presentation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GAP
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gap
+      - name: Execute cellular presentation
+        run: gap -q < computations/q6_fundamental_group_presentation.g
