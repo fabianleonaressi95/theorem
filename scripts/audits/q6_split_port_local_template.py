@@ -24,11 +24,15 @@ def build():
     for i in range(6):
         ui,xi=u[i],x[i]
         old=tuple(sorted((P,ui,xi)))
-        assert old in faces
+        bottom=tuple(sorted((Q,ui,P)))
+        assert old in faces and bottom in faces
         faces.remove(old)
+        faces.remove(bottom)
         ai,ci=nxt,nxt+1
         nxt+=2
-        for tri in ((ui,ai,ci),(ai,P,ci),(P,xi,ci),(xi,ui,ci)):
+        # Split the shared edge P-ui on both incident faces.
+        for tri in ((Q,ui,ai),(Q,ai,P),
+                    (ui,ai,ci),(ai,P,ci),(P,xi,ci),(xi,ui,ci)):
             faces.add(tuple(sorted(tri)))
         ports[i]=(ui,ai,ci)
     return set(range(nxt)),faces,u,x,ports
