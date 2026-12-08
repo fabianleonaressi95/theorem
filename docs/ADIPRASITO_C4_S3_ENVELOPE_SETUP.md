@@ -17,7 +17,7 @@ The script scripts/audits/adiprasipto_c4_s3_envelope_setup.py verifies over Q:
 - f(M3)=(7,19,24,12) and chi(M3)=0;
 - 12 tetrahedra and every triangle is incident to exactly two tetrahedra;
 - every edge link is a cycle;
-- every vertex link has f=(5,9,6), Euler characteristic 2, and closed triangle incidence;
+- every vertex link is a closed triangulated 2-sphere (the two join factors give f-vectors (5,9,6) and (6,12,8), both with Euler characteristic 2);
 - the induced subcomplex on vertices 0,1,2,3 is exactly C4;
 - the free-sum coordinates have rank 4 and all 12 maximal tetrahedron determinants are nonzero.
 
