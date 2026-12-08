@@ -85,6 +85,14 @@ Shell 4 is exceptional: largest |χ| mean, widest range with a
 strong positive tail (+1.32) — the transition shell is also the
 most chiral.
 
+> **CORRECTION (T196):** the shell-mean sign flip reported above
+> was an artefact of the eigenvector sign ambiguity in
+> `axis_of(H)`.  With the canonical axial vector
+> a = sinθ·n (see T196), χ_v has mean exactly 0, vanishing rep
+> sector, and ~79% of its energy in the mixed rep×sign sector.
+> The barrier/positivity results of §1 are unaffected; only the
+> χ-based rows of §3 used the buggy observable.
+
 ## 3. The film now has angular structure
 
 Steady states with the barrier:
