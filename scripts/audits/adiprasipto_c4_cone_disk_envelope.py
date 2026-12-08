@@ -108,7 +108,7 @@ def main():
     for e in C4_EDGES:
         assert len(link(faces, frozenset(e))) == 2  # empty face + one vertex
     for v in C4:
-        assert len(link(faces, frozenset((v, APEX)))) == 2  # empty face + two vertices
+        assert len(link(faces, frozenset((v, APEX)))) == 3  # empty face + two vertices
     assert len(faces) > 0
 
     # Every disk triangle is nondegenerate in Q^3.
@@ -120,7 +120,7 @@ def main():
     assert all(POINTS[v].rank() == 1 for v in POINTS)
 
     # Artinian degree-two quotient of E, over Q.
-    E_edges = [tuple(sorted(e)) for e in edge_incidence]
+    E_edges = list(C4_EDGES) + [(v, APEX) for v in C4]
     RE, monE = relation_matrix(tuple(range(5)), POINTS, E_edges)
     assert RE.shape == (15, 13)
     assert RE.rank() == 12
