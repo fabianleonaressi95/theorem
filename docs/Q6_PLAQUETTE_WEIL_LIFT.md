@@ -1,6 +1,6 @@
 # Q6 plaquette / Weil-stress lift toward Theorem 9.2
 
-**Status:** exact cubical chain-complex and rational spatial-embedding audit implemented; CI result pending. This is a combinatorial/geometric input, not yet the full Theorem 9.2 lift.
+**Status:** exact cubical chain-complex and rational spatial-embedding audit passed in GitHub Actions run 48157347778. This is a combinatorial/geometric input, not yet the full Theorem 9.2 lift.
 
 ## 1. Hexagram state space and K'un reference
 
@@ -75,7 +75,7 @@ Run:
 python scripts/audits/q6_plaquette_weil_lift.py
 ```
 
-The GitHub Actions workflow `.github/workflows/adiprasipto-c4-s3-envelope-setup.yml` runs this audit and uploads `q6-plaquette-weil-lift-certificate`.
+The GitHub Actions workflow `.github/workflows/adiprasipto-c4-s3-envelope-setup.yml` runs this audit and uploads `q6-plaquette-weil-lift-certificate`. The successful run is [48157347778](https://github.com/fabianleonaressi95/theorem/actions/runs/48157347778); the artifact is [16213706231](https://github.com/fabianleonaressi95/theorem/actions/runs/48157347778/artifacts/16213706231). Its log confirms ranks 63, 129, 111; the incidence identity; the 1+7+7+49 and 48+48+144 splits; and all 18,336 edge-pair nonintersection checks.
 
 ## 6. Exact scope toward Theorem 9.2
 
