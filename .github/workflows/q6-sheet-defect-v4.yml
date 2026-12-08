@@ -1,0 +1,35 @@
+name: Q6 sheet-defect V4 decomposition
+
+on:
+  pull_request:
+    paths:
+      - "src/q6_sheet_defect_v4.py"
+      - "tests/test_q6_sheet_defect_v4.py"
+      - "research/Q6_SHEET_DEFECT_V4_DECOMPOSITION_2026-12-08.md"
+      - ".github/workflows/q6-sheet-defect-v4.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  v4-decomposition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip numpy pytest
+      - name: Run exact projector and smoke tests
+        run: pytest -q tests/test_q6_sheet_defect_v4.py
+      - name: Compute R5-R6 site-resolved V4 decomposition
+        run: python -m src.q6_sheet_defect_v4 --bounds 5 6 --window 0.6 --coupling 0.15 --output q6_sheet_defect_v4_R5_R6.json
+      - name: Upload V4 decomposition report
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-sheet-defect-v4-R5-R6
+          path: q6_sheet_defect_v4_R5_R6.json
+          if-no-files-found: error
