@@ -147,7 +147,8 @@ def doubled_simplex_link(face: Face) -> Dict[str, object]:
         "boundary_ranks_f2": chain_data["boundary_ranks"],
         "betti_f2": chain_data["betti_f2"],
         "euler_characteristic": euler,
-        "is_sphere_by_construction": is_sphere_by_construction,\n        "homology_matches_sphere_f2": homology_matches_sphere,
+        "is_sphere_by_construction": is_sphere_by_construction,
+        "homology_matches_sphere_f2": homology_matches_sphere,
         "construction": "two simplex links glued along their boundary",
     }
 
