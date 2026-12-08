@@ -3,7 +3,7 @@
 
 The disk is a genuine 2-dimensional PL submanifold with boundary C4.
 Its degree-two Artinian quotient is computed from the projected rational
-coordinates in Q^3.  Its geometric stress is then compared exactly with
+coordinates in Q^4.  Its geometric stress is then compared exactly with
 the C4 stress by extension/restriction.
 """
 from itertools import combinations
@@ -122,7 +122,7 @@ def main():
     # Artinian degree-two quotient of E, over Q.
     E_edges = list(C4_EDGES) + [(v, APEX) for v in C4]
     RE, monE = relation_matrix(tuple(range(5)), POINTS, E_edges)
-    assert RE.shape == (15, 13)
+    assert RE.shape == (20, 13)
     assert RE.rank() == 12
     stressE = exact_stress(RE)
     assert len(monE) == 13
