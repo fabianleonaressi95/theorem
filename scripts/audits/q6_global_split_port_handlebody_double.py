@@ -416,6 +416,8 @@ def main():
     for a, b in core_edges:
         adj[index[a]].append(index[b])
         adj[index[b]].append(index[a])
+    for row in adj:
+        row.sort()
     s_vertex = apex[gray[0]]
     t_vertex = port_id[(gray[0], gray[1])]
     st_idx = st_numbering(adj, index[s_vertex], index[t_vertex])
