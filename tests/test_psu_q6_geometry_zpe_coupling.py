@@ -123,3 +123,15 @@ def test_invalid_edge_count_rejected():
     xp, xm, edges, up, um, site = fixture()
     with pytest.raises(ValueError):
         q6_geometry_coupling_operator(xp, xm, edges[:191], up, um, site, 1.0)
+
+
+def test_geometry_zpe_sector_weights_include_the_49_mixed_modes():
+    from src.psu_q6_geometry_zpe_coupling import q6_geometry_sector_zpe_weights
+    xp, xm, edges, up, um, site = fixture()
+    up[:] = su2([0.3, 0.4, 1.0], 0.18)
+    C = q6_geometry_coupling_operator(xp, xm, edges, up, um, site, 0.03)["coupling_matrix"]
+    result = q6_geometry_sector_zpe_weights(np.linspace(0.9, 1.4, 64), C)
+    assert result["face_sector_weights"].shape == (2, 4)
+    assert result["sector_names"] == ("1", "7_upper", "7_lower", "49_mixed")
+    assert result["face_sector_weights"][:, 3].sum() > 0
+    assert result["face_sector_weights"].sum() == pytest.approx(result["total"])
