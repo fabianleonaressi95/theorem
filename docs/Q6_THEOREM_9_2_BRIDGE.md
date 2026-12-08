@@ -1,6 +1,6 @@
 # Q6 bridge to Adiprasito Theorem 9.2: dimension-three acceptance plan
 
-**Status:** exact prerequisites are partly certified; the regular-neighborhood double is specified as the ambient PL 3-manifold construction, but its finite triangulation and Artinian certificate are not yet generated.
+**Status:** the closed combinatorial 3-manifold and a simplicial subdivision of Q6 are now generated and CI-certified. The §9.3 railway and dimension-four Artinian/Lefschetz gates remain open.
 
 ## 1. Correct target in dimension three
 
@@ -10,19 +10,29 @@ For a triangulated rational 3-manifold, the parameter in Theorem 9.2 is \(d=4\).
 \]
 The test must be carried out after choosing an admissible Artinian reduction and quotienting by the interior socle. A witness for one fixed reduction establishes a nonzero determinant polynomial in \(\ell\) for that reduction; it does not, by itself, establish the open-dense statement in the space of Artinian reductions.
 
-## 2. Ambient manifold: use the double of a regular neighborhood
+## 2. Ambient manifold and Q6 subcomplex — gate passed
 
-The exact rational twisted-cubic realization embeds the abstract Q6 graph in \(\mathbb R^3\) with pairwise disjoint nonincident edge segments. Since Q6 is connected,
+The explicit cubical construction uses one 3x3x3 cubical 3-ball for each Q6 vertex, with six pairwise disjoint central-square ports. Each Q6 edge is represented by a cubical 1-handle attached to the corresponding ports. The resulting handlebody \(H\) deformation retracts onto Q6 and has genus
 \[
 \beta_1(Q_6)=192-64+1=129.
 \]
-A PL regular neighborhood \(H=N(Q_6)\) in \(S^3\) is a genus-129 handlebody with Q6 as a spine. Its double
+Its double \(M=D(H)\) is the closed orientable 3-manifold
 \[
-M=D(H)=H\cup_{\partial H}H
+M\cong\#^{129}(S^1\times S^2).
 \]
-is a closed orientable PL 3-manifold homeomorphic to \(\#^{129}(S^1\times S^2)\). This avoids the unnecessary requirement that Q6 be a subcomplex of a triangulated \(S^3\).
 
-A finite relative triangulation of H and its simplicial double are still required. The exact construction and acceptance checks are specified in [Q6_REGULAR_NEIGHBORHOOD_DOUBLE.md](Q6_REGULAR_NEIGHBORHOOD_DOUBLE.md). Do not label the ambient-triangulation gate passed until the generated tetrahedron list passes all vertex- and edge-link checks.
+The generator constructs the cubical double and its barycentric triangulation. It explicitly identifies 64 distinguished Q6 vertices and 192 edge paths, each subdivided into eight simplicial edges. Distinct paths meet only at their prescribed common endpoints.
+
+The exact combinatorial CI certificate verifies 184,320 tetrahedra, two tetrahedra per triangle, connected tetrahedron adjacency, a coherent global orientation, 216,576 connected circular edge links, and 32,256 vertex links that are connected closed surfaces of Euler characteristic 2 (hence spheres). The cubical Euler characteristic is zero.
+
+Artifacts:
+- Generator: scripts/audits/q6_regular_neighborhood_double.py
+- Workflow: .github/workflows/q6-regular-neighborhood-double.yml
+- Construction and certificate description: Q6_REGULAR_NEIGHBORHOOD_DOUBLE.md
+- Successful CI run: [48163758095](https://github.com/fabianleonaressi95/theorem/actions/runs/48163758095)
+- Generated tetrahedra and certificate: [artifact 16220465918](https://github.com/fabianleonaressi95/theorem/actions/runs/48163758095/artifacts/16220465918)
+
+This is an abstract PL thickening of Q6. It is not claimed to be a metric regular neighborhood of the earlier twisted-cubic coordinate embedding. The Q6 graph is included as a simplicial subdivision, with its paths explicitly recorded.
 
 ## 3. Topological input: railway conditions
 
@@ -34,9 +44,9 @@ Thus these two clauses require injectivity on \(H_0(-;\mathbb Q)\), not injectio
 
 The existing binary-reflected Gray audit verifies that every coordinate-face restriction is a Gray Hamiltonian path and that its nonempty prefixes are connected. This is a useful graph-order certificate, but it does **not** identify those prefixes with the geometric objects \(N_{W'}/U\) and the complementary manifold in (5′)–(6′). Consequently it is not yet a §9.3 railway certificate.
 
-## 4. Exact algebraic certificate after the geometric gate
+## 4. Exact algebraic certificate after the railway gate
 
-Given the resulting simplicial complex \(M\), construct over \(\mathbb Q\):
+For the resulting simplicial 3-manifold \(M\), construct over \(\mathbb Q\):
 
 1. the Stanley–Reisner ideal \(I_M\), with all minimal nonfaces;
 2. a rank-four linear system of parameters \(\Theta\), with an exact rank/regularity certificate;
@@ -61,20 +71,19 @@ To support the full open-dense conclusion in Theorem 9.2, retain the determinant
 
 Theorem 9.2's biased Poincaré clause applies for \(k<d/2\), hence includes \(k=1\) when \(d=4\). It must be audited separately from the Lefschetz determinant. For every relevant squarefree monomial ideal \(J\), the exact pairing map must have the required nondegeneracy on the first factor. The certificate should enumerate the relevant monomial supports (or give a mathematically justified symmetry reduction), report exact ranks, and include the annihilator/dual formulation where used by the proof.
 
-## 6. Current evidence and scope
+## 6. Current status
 
-Already available:
+Passed:
 - exact Q6 cubical chain-complex ranks and boundary identities;
-- exact K'un-referenced split \(64=1+7+7+49\);
+- K'un-referenced split \(64=1+7+7+49\);
 - rational straight-line graph embedding with exact pairwise edge checks;
 - Gray-code coordinate-face/prefix connectivity audit;
-- exact C4 surface Lefschetz witness and exact C4 envelope/stress checks.
+- exact C4 surface Lefschetz witness and exact C4 envelope/stress checks;
+- explicit closed combinatorial 3-manifold containing a simplicial subdivision of Q6, with complete triangle, edge-link, vertex-link, connectedness, and orientability checks.
 
 Still open:
-- exact rational regular-neighborhood triangulation and simplicial double;
-- complete vertex/edge-link certification of the closed 3-manifold;
-- explicit geometric railway/métro and its actual (5′)–(6′) maps;
-- dimension-four Artinian/socle computation and \(\ell^2\) witness on that manifold;
+- explicit hereditary/octavian railway/métro and the actual (5′)–(6′) maps;
+- dimension-four Artinian/socle computation and \(\ell^2\) witness on this manifold;
 - biased Poincaré nondegeneracy audit for the required squarefree monomial ideals.
 
 **No full Q6 application of Theorem 9.2 is claimed by this plan.**
