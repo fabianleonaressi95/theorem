@@ -66,14 +66,14 @@ def anova_basis():
     for k in range(1, 8):
         f = np.zeros(64)
         f[rep == k] = 1.0
-        f[rep == 0] = -1.0 / 7.0
+        f[rep == 0] = -1.0
         B10.append(f)
     # V01: sign contrasts (7-dim) embedded as f(s)
     B01 = []
     for s in range(1, 8):
         f = np.zeros(64)
         f[sign == s] = 1.0
-        f[sign == 0] = -1.0 / 7.0
+        f[sign == 0] = -1.0
         B01.append(f)
     # V11: product contrasts (49-dim): rep contrast x sign contrast
     B11 = []
@@ -81,13 +81,13 @@ def anova_basis():
     for k in range(1, 8):
         v = np.zeros(8)
         v[k] = 1.0
-        v[0] = -1.0 / 7.0
+        v[0] = -1.0
         rk.append(v)
     sk = []
     for s in range(1, 8):
         v = np.zeros(8)
         v[s] = 1.0
-        v[0] = -1.0 / 7.0
+        v[0] = -1.0
         sk.append(v)
     for a in range(7):
         for b in range(7):

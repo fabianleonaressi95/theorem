@@ -28,9 +28,13 @@ Restricting the Dirichlet form to each ANOVA sector subspace
 | Sector | dim | min eigenvalue | max eigenvalue |
 |---|---|---|---|
 | 00 (mean) | 1 | 0 | 0 |
-| 10 (rep) | 7 | 1.1437813873 | 5.7150506583 |
-| 01 (sign) | 7 | 1.1437813873 | 5.7150506583 |
-| 11 (mixed) | 49 | **2.2875627747** | **11.4301013166** |
+| 10 (rep) | 7 | **2** | **6** |
+| 01 (sign) | 7 | **2** | **6** |
+| 11 (mixed) | 49 | **4** | **12** |
+
+(Corrected contrasts δ_k−δ_0; an earlier draft used a
+misc normalisation that produced irrational-looking values —
+the exact integers above are the true sector spectra.)
 
 Two exact statements:
 
