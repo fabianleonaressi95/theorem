@@ -295,6 +295,8 @@ def certify_q6_links() -> Dict[str, object]:
         doubled = doubled_simplex_link(face)
         if doubled["dimension"] != expected_dim:
             raise AssertionError("incorrect doubled-link dimension")
+        if expected_dim >= 0 and not doubled["homology_matches_sphere_f2"]:
+            raise AssertionError("doubled link does not have the computed sphere homology")
         if expected_dim >= 0:
             expected_betti = ((2,) if expected_dim == 0 else
                               tuple(1 if j in (0, expected_dim) else 0
