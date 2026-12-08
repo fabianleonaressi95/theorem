@@ -170,3 +170,39 @@ matrices (all SPD, closed form) -- a well-defined isomorphism
 acquires a nonzero pairing with the throat class is T207-V.
 The theoretical expectation remains that `star(ker d3)` stays
 in `ker delta_3 = im delta_2` (exact), since H^3(I^6)=0.
+
+## Addendum T207-V — genuine DEC star attempt: Whitney not star-closed
+
+Built the pairing `P_k(sigma,tau) = int W_sigma ^ W_tau` in
+closed form: for `S_tau = S_sigma^c` every axis contributes
+`int lambda^a dx = 1/2`, so `P_k = (1/64) zeta` on complementary
+axis sets -- bit-independent, exact.
+
+Then `star_k = M_{6-k}^{-1} P_k` (and all four index variants)
+from the T203-J mass matrices:
+
+```
+star_3^2 spectrum: eigenvalues {0,1} -- NOT an involution
+|star^2 - I| = 1.125,  |star^2 + I| = 0.875   (all variants)
+star_3(V6 channel) ~ 1e-16 again (same collapse artifact)
+```
+
+**Root cause identified:** the Whitney map `W_k: C^k -> Omega^k`
+intertwines `d` (T203, exact) but does NOT intertwine `star`:
+`star W_sigma` is a polynomial form whose coefficients are NOT
+Whitney forms of any cell -- the Whitney subspace is not
+star-closed on the cubical mesh.  A combinatorial Hodge star
+therefore cannot be pulled back through W; it requires a
+different discrete structure (circumcentric/dual-mesh DEC, or a
+regulation of the carrier).
+
+**Verdict T207:** the chain `Q6 -> W -> M -> star -> duality`
+breaks at the last arrow: M exists (SPD, closed form) and W
+exists (de Rham-exact), but no star on the cubical cochain
+complex is compatible with BOTH.  The obstruction is now
+localized precisely: Whitney forms are d-compatible but not
+star-compatible.  Options: (a) DEC on the barycentric dual
+mesh of the cubical complex, (b) accept the product-metric star
+on the FE space Omega^k(I^6) directly (infinite-dim, not
+combinatorial), (c) PSU-side metric may provide the missing
+structure.
