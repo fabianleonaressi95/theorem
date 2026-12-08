@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/audits/adiprasipto_c4_s3_envelope_setup.py"
+      - "scripts/audits/adiprasipto_c4_cone_disk_envelope.py"
       - "docs/ADIPRASITO_C4_S3_ENVELOPE_SETUP.md"
       - ".github/workflows/adiprasipto-c4-s3-envelope-setup.yml"
   push:
@@ -31,6 +32,15 @@ jobs:
         run: python -m pip install sympy
       - name: Verify C4*C3 ambient 3-sphere
         run: python scripts/audits/adiprasipto_c4_s3_envelope_setup.py | tee adiprasipto-c4-s3-envelope-setup.txt
+      - name: Verify explicit C4 cone-disk envelope
+        run: python scripts/audits/adiprasipto_c4_cone_disk_envelope.py | tee adiprasipto-c4-cone-disk-envelope.txt
+      - name: Upload cone-disk envelope certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: adiprasipto-c4-cone-disk-envelope-certificate
+          path: adiprasipto-c4-cone-disk-envelope.txt
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload exact ambient certificate
         uses: actions/upload-artifact@v4
         with:
