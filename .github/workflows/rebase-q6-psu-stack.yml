@@ -143,10 +143,21 @@ jobs:
                   fi
                 done
 
-                if ! GIT_EDITOR=true git rebase --continue; then
-                  if [[ ! -d "$rebase_merge" && ! -d "$rebase_apply" ]]; then
-                    echo "::error::Rebase continuation failed outside a resolvable conflict."
-                    exit 1
+                if git diff --cached --quiet; then
+                  # The replayed commit became empty because its exact blob
+                  # was already present on the new parent. Skip only this now-empty commit.
+                  if ! git rebase --skip; then
+                    if [[ ! -d "$rebase_merge" && ! -d "$rebase_apply" ]]; then
+                      echo "::error::Rebase skip failed outside an active rebase."
+                      exit 1
+                    fi
+                  fi
+                else
+                  if ! GIT_EDITOR=true git rebase --continue; then
+                    if [[ ! -d "$rebase_merge" && ! -d "$rebase_apply" ]]; then
+                      echo "::error::Rebase continuation failed outside a resolvable conflict."
+                      exit 1
+                    fi
                   fi
                 fi
               done
