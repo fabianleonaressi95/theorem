@@ -32,9 +32,9 @@ The disk has f-vector (5,8,4) and Euler characteristic 1. Its boundary is exactl
 
 ## 3. Exact geometric-stress certificate
 
-The script `scripts/audits/adiprasipto_c4_cone_disk_envelope.py` uses the inherited rational free-sum coordinates in Q^4, restricted to E_C4. Every disk triangle has coordinate rank 3.
+The script `scripts/audits/adiprasipto_c4_cone_disk_envelope.py` uses the the first three coordinates of the ambient free-sum realization; E_C4 lies in the w=0 hyperplane, so this is a proper realization in Q^3. Every disk triangle has coordinate rank 3.
 
-For E_C4, the degree-two relation matrix has shape 20 x 13 and rank 12. Therefore the degree-two quotient and its Weil-dual geometric stress space each have dimension 1.
+For E_C4, the degree-two relation matrix has shape 15 x 13 and rank 12. Therefore the degree-two quotient and its Weil-dual geometric stress space each have dimension 1.
 
 For C4, the restricted two-coordinate relation matrix has shape 8 x 8 and rank 7. Its degree-two quotient and geometric stress space each have dimension 1.
 
