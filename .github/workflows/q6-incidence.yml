@@ -22,6 +22,8 @@ on:
       - "data/q6/**"
       - "src/q6_cubical_links.py"
       - "tests/test_q6_cubical_links.py"
+      - "src/q6_toric_link_lefschetz.py"
+      - "tests/test_q6_toric_link_lefschetz.py"
       - "research/Q6_CUBICAL_LINKS_DOUBLE_LEFSCHETZ_2026-12-08.md"
       - ".github/workflows/q6-incidence.yml"
   workflow_dispatch:
