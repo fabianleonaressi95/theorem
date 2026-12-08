@@ -78,3 +78,28 @@ the cochain level.
   carrier.
 - Prossimo: T206-V (minimal equatorial cycle in H²(K)) e poi
   la verifica esplicita del raccordo `g±`.
+
+## Addendum T206-V — minimal equatorial cycle: negative, with the correct reformulation
+
+Systematic search over equatorial 2-cochains (bands, walls,
+signed/unsigned, lat-0-adjacent) in `H^2(K)=C^2/im d1`:
+
+| candidate | nnz | rel. class residual |
+|---|---|---|
+| signed band \|mean lat\|<=1 | 120 | 0.394 |
+| lat0-adjacent wall signed | 210 | 0.377 |
+| unsigned band | 210 | 0.148 (mostly exact) |
+| random baseline | 240 | ~0.665 |
+
+**No band cochain carries a clean nonzero absolute class** —
+they are all closer to coboundaries than random cochains.
+
+**Reformulation:** the throat is not an absolute H² class — it
+is a class in **relative cohomology** `H²(K, K_+ ∪ K_-)` where
+`K_±` are the lat-sign subcomplexes, because the equator is the
+shared boundary of the two sectors.  The PSU throat `l=0` being
+a *regular interior minimal surface* (not a boundary) matches
+this: its class is relative to the two sides it separates.
+This is T206-W, the correct home for the throat class — and it
+connects directly to the T204 pair `(I⁶,K)` relative
+cohomology where `H³=R¹¹¹` lives.
