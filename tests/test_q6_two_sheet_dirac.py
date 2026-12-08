@@ -177,7 +177,8 @@ def test_pure_boost_contributes_gamma_times_extrinsic_curvature():
     gamma = 0.6
     k = 0.23
     omega = np.zeros((2, 192, 4, 4, 4), dtype=float)
-    # With eta=(-,+,+,+), K^1=-omega^{01}=+omega_lower[01].
+    # With eta=(-,+,+,+), K^1=-omega^{01}=+omega_lower[01]. The first
+    # array component is internal spatial index i=1.
     omega[:, :, 0, 1, 2] = k
     omega[:, :, 1, 0, 2] = -k
     result = derive_q6_spin_links_from_lorentz_connection(x, omega, gamma)
@@ -186,7 +187,7 @@ def test_pure_boost_contributes_gamma_times_extrinsic_curvature():
             dx2 = x[j, 1] - x[i, 1]
             assert np.allclose(
                 result["integrated_ashtekar_barbero"][s, e],
-                [0.0, gamma * k * dx2, 0.0],
+                [gamma * k * dx2, 0.0, 0.0],
                 atol=1e-12,
             )
 
