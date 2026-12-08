@@ -246,3 +246,26 @@ Still open:
 **No full Q6 application of Theorem 9.2 is claimed by this plan.**
 
 Reference: Karim Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, Theorem 9.2 and §§9.3–9.4.
+
+
+## 3G. Global split-port handlebody double — explicit construction under audit
+
+The local corner-port template now has a global PL realization strategy. For each of the 64 Q6 vertices, take a cone 3-ball over a copy of the split-port link sphere. Subdivide each of its six port triangles by a center vertex. For each of the 192 Q6 edges, attach a triangulated triangular-prism handle \(D^2\times I\) between the corresponding port disks. Each port disk is subdivided into three triangles. The prism is triangulated by the three-tetrahedron staircase on each subtriangle; the ordering puts the distinguished core port vertex last in the two subtriangles containing it. Consequently the only cross-handle edge between core port vertices is the matched pair.
+
+The handlebody has the expected Euler characteristic
+\[
+\chi(H)=64-192=-128,
+\]
+and its boundary is expected to be the connected genus-129 surface, with Euler characteristic \(-256\). Doubling along the full boundary gives a closed orientable 3-manifold candidate. The induced core is the 3-subdivision of Q6: 64 block apices plus 384 port vertices, with 576 edges, no triangles, and cycle rank
+\[
+576-448+1=129.
+\]
+The block apices and port-boundary vertices are all interior vertices after doubling.
+
+The implementation is in:
+- scripts/audits/q6_global_split_port_handlebody_double.py
+- .github/workflows/q6-global-split-port-double.yml
+
+The script constructs the tetrahedra explicitly and checks triangle incidences, the boundary surface, the Euler characteristics, orientability, all vertex links, all edge links, and the exact induced-core edge set. It also checks the initial-interval star unions at every core vertex. The workflow artifact is q6-global-split-port-double.
+
+**Scope warning:** even a successful global PL-double certificate is not yet a proof of the full railway. In particular, the regular-neighborhood property must be checked at every ambient vertex for every initial segment, together with the boundary-trace and link-complement requirements. Conditions (1)–(3), the §9.3 maps (5′)–(6′), the degree-two envelope identity, and the Lefschetz/socle gates remain OPEN until separately certified.
