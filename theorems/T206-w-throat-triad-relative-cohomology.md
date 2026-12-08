@@ -62,3 +62,40 @@ relative to the two sides they separate.
 The bridge is now a precise mathematical statement: find the
 map `F` and compare periods.  If `⟨α_eq,z_eq⟩ ≠ 0` matches
 `4πr₀²` under the natural normalization, T206-C is proved.
+
+## Addendum W5/W6 — exact certification and the V6 coupling
+
+**W5 — exact nontriviality (rank certificate, not residue):**
+
+```
+H²(K,K_-uK0) = H²(K,K_+uK0) = 91   (symmetric, both sides)
+rank(delta_1^rel)      = 74
+rank([delta_1^rel|aW]) = 75  > 74   -> alpha_W NONTRIVIAL
+```
+
+Identical on the mirrored pair: the reflection l->-l swaps the
+two relative groups and preserves the wall class — no artificial
+asymmetry from the choice of side.
+
+**Relative cycle:** the wall chain's boundary leaks 120 edges to
+each side; correction within relative faces cannot cancel it
+(max leak 3.6) — consistent with the wall being a nontrivial
+relative homology class as well.  The clean pairing
+`<alpha_W, z_eq>` is deferred to the correct relative-cycle
+representative.
+
+**W6 — V6 sees the throat:**
+
+Restriction of the T201 rank-6 source subspace (vertex functions)
+to the 20 equatorial vertices:
+
+```
+rank = 5 of 6
+singular values: 0.612372436 x5 (identical), ~0 x1
+```
+
+The V6 channel casts a **5-dimensional equilateral shadow** on
+the throat: five directions couple isometrically, one direction
+(roughly throat-normal) vanishes on the equator.  First
+equivariant, nonzero, geometrically clean coupling between the
+T201 channel and the PSU throat class.
