@@ -10,6 +10,7 @@ The identity H * 1_240 = 5 * 1_192 is combinatorial. It is not, by itself,
 a claim that the resulting edge vector is a geometric Weil stress on Q6.
 """
 from itertools import combinations, product
+from math import prod
 from sympy import Matrix
 
 N = 6
@@ -124,6 +125,34 @@ def main():
             type_counts["mixed"] += 1
     assert type_counts == {"upper_internal": 48, "lower_internal": 48, "mixed": 144}
 
+    # Rational straight-line embedding of the entire graph in R^3:
+    # vertex t is p_t=(t,t^2,t^3), on the twisted cubic.
+    # Four distinct points are never coplanar (Vandermonde determinant);
+    # three distinct points are never collinear (3x3 Vandermonde).
+    # Thus nonincident edge segments cannot meet, and incident edges meet
+    # only at their common endpoint.
+    graph_edges = [edge_vertices(e) for e in C1]
+    nonincident_pairs = 0
+    incident_pairs = 0
+    for (a, b), (c, d) in combinations(graph_edges, 2):
+        shared = set((a, b)) & set((c, d))
+        if len(shared) == 1:
+            vals = sorted(set((a, b, c, d)))
+            assert len(vals) == 3
+            det3 = prod(vals[j] - vals[i]
+                        for i in range(3) for j in range(i + 1, 3))
+            assert det3 != 0
+            incident_pairs += 1
+        else:
+            assert len(shared) == 0
+            vals = sorted((a, b, c, d))
+            assert len(set(vals)) == 4
+            det4 = prod(vals[j] - vals[i]
+                        for i in range(4) for j in range(i + 1, 4))
+            assert det4 != 0
+            nonincident_pairs += 1
+    assert incident_pairs + nonincident_pairs == len(list(combinations(graph_edges, 2)))
+
     print("Q6 PLAQUETTE / WEIL-STRESS LIFT AUDIT")
     print("field=Q; orientation=standard cubical product orientation")
     print(f"cells: C0={len(C0)}, C1={len(C1)}, C2={len(C2)}, C3={len(C3)}")
@@ -138,6 +167,7 @@ def main():
     print(f"unoriented plaquette incidence H*1={list(incidence_sum[:4, 0])}... = 5*1_192: PASS")
     print(f"K'un-based T x T partition={counts}; total={sum(counts.values())}")
     print(f"plaquette split counts={type_counts}; total={sum(type_counts.values())}")
+    print(f"rational twisted-cubic straight-line embedding in R3: PASS ({incident_pairs} incident edge pairs, {nonincident_pairs} disjoint edge pairs)")
     print("SCOPE: the all-ones edge incidence vector is a combinatorial aggregate,")
     print("not yet a geometric Weil stress on a Q6 ambient manifold.")
     print("SCOPE: no 3-manifold embedding or hereditary/octavian railway is certified here.")
