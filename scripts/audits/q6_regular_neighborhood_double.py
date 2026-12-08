@@ -280,6 +280,48 @@ def main():
                 tuple(sorted(x for x in tetrahedron if x != vertex)))
     assert set(triangle_incidence.values()) == {2}
 
+    # Solve coherent tetrahedron orientations across every shared triangle.
+    def permutation_sign(values):
+        inversions = sum(
+            values[i] > values[j]
+            for i in range(len(values))
+            for j in range(i + 1, len(values)))
+        return -1 if inversions % 2 else 1
+
+    oriented_faces = defaultdict(list)
+    for tetrahedron in tetrahedra:
+        for omitted in range(4):
+            face = tuple(x for i, x in enumerate(tetrahedron)
+                         if i != omitted)
+            canonical_face = tuple(sorted(face))
+            boundary_factor = ((-1) ** omitted) * permutation_sign(face)
+            oriented_faces[canonical_face].append(
+                (tetrahedron, boundary_factor))
+    orientation_adjacency = defaultdict(list)
+    for face, incident in oriented_faces.items():
+        assert len(incident) == 2, face
+        (tet_a, factor_a), (tet_b, factor_b) = incident
+        relation = -factor_a * factor_b
+        orientation_adjacency[tet_a].append((tet_b, relation))
+        orientation_adjacency[tet_b].append((tet_a, relation))
+    orientation = {}
+    for seed in tetrahedra:
+        if seed in orientation:
+            continue
+        orientation[seed] = 1
+        queue = deque([seed])
+        while queue:
+            current = queue.popleft()
+            for neighbor, relation in orientation_adjacency[current]:
+                required = orientation[current] * relation
+                if neighbor in orientation:
+                    assert orientation[neighbor] == required, (
+                        "nonorientable triangulation", current, neighbor)
+                else:
+                    orientation[neighbor] = required
+                    queue.append(neighbor)
+    assert len(orientation) == len(tetrahedra)
+
     # The tetrahedron adjacency graph is connected.
     tetra_adjacency = defaultdict(set)
     for incident in triangle_tetrahedra.values():
@@ -374,6 +416,7 @@ def main():
     print(f"cubical Euler characteristic: {cubical_euler}")
     print("tetrahedron adjacency connected: PASS")
     print("triangle incidence exactly two: PASS")
+    print("global coherent tetrahedron orientation: PASS")
     print(f"edge links: {len(edge_link_edges)} connected circles: PASS")
     print(f"vertex links: {len(vertex_link_triangles)} S2 links (chi=2): PASS")
     print("Q6 subcomplex: 64 vertices, 192 edges, each edge subdivided into 8: PASS")
