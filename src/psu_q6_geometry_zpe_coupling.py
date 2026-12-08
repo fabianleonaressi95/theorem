@@ -208,3 +208,38 @@ def q6_geometry_sector_zpe_weights(frequencies, coupling_matrix, hbar=1.0):
             weights[face, sector] = 0.5 * h * np.trace(root[np.ix_(idx, idx)]).real
     return {"sector_names": ("1", "7_upper", "7_lower", "49_mixed"),
             "face_sector_weights": weights, "total": float(weights.sum())}
+
+
+def q6_geometry_coupling_from_lorentz_connection(
+    positions_plus, positions_minus, lorentz_connection_lower,
+    face_spin_identifications, coupling_scale, barbero_immirzi=1.0,
+):
+    """End-to-end adapter from sampled QLG Lorentz connection to C_geometry.
+
+    Uses the repository's canonical Q6 edge ordering and the existing
+    time-gauge Ashtekar-Barbero SU(2) link derivation. The Lorentz connection
+    samples must already be evaluated at the corresponding edge midpoints.
+    """
+    from src.rgs_q6_equivariant_cochains import build_q6_cochain_complex
+    from src.q6_two_sheet_dirac import derive_q6_spin_links_from_lorentz_connection
+
+    xp = np.asarray(positions_plus, dtype=float)
+    xm = np.asarray(positions_minus, dtype=float)
+    if xp.shape != (64, 3) or xm.shape != (64, 3):
+        raise ValueError("each face embedding must have shape (64,3)")
+    edges_full = build_q6_cochain_complex()["edges"]
+    if np.asarray(edges_full).shape != (192, 3):
+        raise ArithmeticError("canonical Q6 edge table must have shape (192,3)")
+    edges = np.asarray(edges_full[:, :2], dtype=int)
+    derived = derive_q6_spin_links_from_lorentz_connection(
+        np.stack((xp, xm)), lorentz_connection_lower,
+        barbero_immirzi=barbero_immirzi,
+    )
+    result = q6_geometry_coupling_operator(
+        xp, xm, edges, derived["spin_links"][0], derived["spin_links"][1],
+        face_spin_identifications, coupling_scale,
+    )
+    result["canonical_q6_edges"] = edges
+    result["connection_link_diagnostics"] = derived
+    result["connection_source"] = "q6_two_sheet_dirac.derive_q6_spin_links_from_lorentz_connection"
+    return result
