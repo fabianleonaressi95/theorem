@@ -18,17 +18,21 @@ u_0,x_0,u_1,x_1,\ldots,u_5,x_5.
 
 The suspension vertices are P and Q. The six u_i are pairwise nonadjacent, while x_i is a common neighbour of u_i and u_(i+1).
 
-In each top triangle (P,u_i,x_i), insert a_i on edge P-u_i and an interior vertex c_i. Replace that triangle by
+For each i, the edge P-u_i is shared by two top triangles, (P,x_(i-1),u_i) and (P,u_i,x_i). Insert a_i on that shared edge and an interior vertex c_i in the second triangle. Both incident triangles must be retriangulated consistently; replacing only one would leave a non-simplicial edge subdivision. Replace the pair by the six triangles
 
 \[
-(u_i,a_i,c_i),\quad(a_i,P,c_i),\quad(P,x_i,c_i),\quad(x_i,u_i,c_i).
+\begin{aligned}
+&(P,x_{i-1},a_i),\quad(x_{i-1},u_i,a_i),\\
+&(u_i,a_i,c_i),\quad(a_i,P,c_i),\\
+&(P,x_i,c_i),\quad(x_i,u_i,c_i).
+\end{aligned}
 \]
 
-Declare the corner triangle (u_i,a_i,c_i) to be attaching port D_i. The six D_i are pairwise vertex-disjoint. Connector x_i is outside D_i and D_(i+1), but remains adjacent to both u_i and u_(i+1). There is no edge u_i-u_(i+1). The resulting link is still a triangulated 2-sphere.
+Declare the corner triangle (u_i,a_i,c_i) to be attaching port D_i. The six D_i are pairwise vertex-disjoint. Connector x_i is outside D_i and D_(i+1), but remains adjacent to both u_i and u_(i+1). There is no edge u_i-u_(i+1). The resulting link is a triangulated 2-sphere.
 
 ## 3. Exact audit
 
-The script checks every edge has two incident triangles, every vertex link is a connected circle, Euler characteristic is 2, the six port disks are pairwise vertex-disjoint, the port vertices are independent, and every consecutive pair has a common connector outside both ports.
+The strengthened script checks that every vertex is used, every edge has exactly two incident triangles, the triangle-dual graph is connected, every vertex link is a connected circle, a coherent global orientation exists, and Euler characteristic is 2. It also checks that all six port triangles are actual faces, pairwise vertex-disjoint, that the port vertices are independent, and that every consecutive pair has a common connector outside both ports.
 
 Files:
 - scripts/audits/q6_split_port_local_template.py
