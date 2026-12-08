@@ -8,6 +8,10 @@ on:
       - "tests/test_q6_quasiperiodic_comparison.py"
       - "research/Q6_QUASICRYSTAL_THREE_MODEL_COMPARISON_2026-12-08.md"
       - ".github/workflows/q6-quasicrystal-comparison.yml"
+      - "src/q6_quasiperiodic_convergence.py"
+      - "tests/test_q6_quasiperiodic_convergence.py"
+      - "research/Q6_CUTOFF_CONVERGENCE_R1_R4_2026-12-08.md"
+      - ".github/workflows/q6-cutoff-convergence.yml"
   push:
     branches: [main]
     paths:
@@ -35,6 +39,16 @@ jobs:
         run: pytest -q tests/test_q6_quasiperiodic_comparison.py
       - name: Run three-model finite-patch comparison
         run: python -m src.q6_quasiperiodic_comparison --bound 2 --window 0.6 --coupling 0.15 --kmax 6 --grid-size 7 --output q6_comparison_report.json
+      - name: Run R=1,2,3,4 cutoff convergence
+        run: python -m src.q6_quasiperiodic_convergence --bounds 1 2 3 4 --window 0.6 --coupling 0.15 --kmax 6 --grid-size 7 --output q6_cutoff_convergence.json
+      - name: Run convergence tests
+        run: pytest -q tests/test_q6_quasiperiodic_convergence.py
+      - name: Upload convergence report
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-cutoff-convergence-R1-R4
+          path: q6_cutoff_convergence.json
+          if-no-files-found: error
       - name: Upload numerical report
         uses: actions/upload-artifact@v4
         with:
