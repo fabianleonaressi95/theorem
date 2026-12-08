@@ -5,8 +5,11 @@ on:
       - "src/q6_lorentzian_q6_surface_geometry.py"
       - "src/q6_normal_bundle_teleparallel.py"
       - "src/q6_two_sheet_dirac.py"
+      - "src/q6_oriented_two_face_surface.py"
       - "tests/test_q6_two_sheet_dirac.py"
+      - "tests/test_q6_oriented_two_face_surface.py"
       - "research/PSU_QLG_ASHtekar_BARBERO_Q6_DIRAC_LINKS_2026-12-08.md"
+      - "research/PSU_ORIENTED_TWO_FACE_SURFACE_2026-12-08.md"
       - "tests/test_q6_lorentzian_q6_surface_geometry.py"
       - ".github/workflows/psu-lorentzian-q6-normal-frames.yml"
   workflow_dispatch:
@@ -19,4 +22,4 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install numpy pytest
-      - run: python -m pytest -q tests/test_q6_lorentzian_q6_surface_geometry.py tests/test_q6_normal_bundle_teleparallel.py tests/test_q6_two_sheet_dirac.py
+      - run: python -m pytest -q tests/test_q6_lorentzian_q6_surface_geometry.py tests/test_q6_normal_bundle_teleparallel.py tests/test_q6_two_sheet_dirac.py tests/test_q6_oriented_two_face_surface.py
