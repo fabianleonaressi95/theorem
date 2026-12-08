@@ -88,3 +88,30 @@ The proposed correspondence **fails as stated** — ker d3 is not
 | 4. 1+7+7+49 vs symmetries | T199 done (B3=48 on X; ANOVA sectors invariant, not isotypic) |
 | 5. Positivity | T200 done, corrected spectra |
 | kernel–mixed link | **T201: shared 6-dim irrep only** |
+
+## 5. Verification dossier (T201-V, commit follow-up)
+
+User-requested independent checks, script
+`scripts/audit_q6_t201_verify.py`, data
+`audits/Q6_T201_VERIFICATION.json`,
+`audits/Q6_T201_characters.npz` (chi_V11, chi_ker, sgn6 on all
+4608 elements), `audits/Q6_T201_intertwiner.npy`.
+
+1. **Sign character is a homomorphism**: 0 violations on 400
+   random compositions of G (verified via the vertex-permutation
+   lookup).  The `perm6_sign` twist is a genuine 1-dim rep.
+2. **Intertwiner**: rank exactly 6 (six equal singular values
+   0.1456451, remaining 43 zero), image in ker d3 to 2.7e-16,
+   equivariance under sgn-twisted action to ~1e-16.
+3. **Isotypic decompositions under G0 = B3xB3** (order 2304,
+   irreps = outer products of B3 = S4xZ2 irreps, character table
+   from T199): both spaces decompose into multiplicity-free
+   sums of 9 (V11) and 14 (ker) distinct G0-irreps, dims
+   checking to 49 each.  Untwisted, the two lists have **empty
+   intersection** — consistent with Hom = 0; the common
+   constituent exists only after the sgn6 twist.
+4. **T200 spectra certification**: sector Dirichlet eigenvalues
+   are exact integers (2..6 single-factor, 4..12 mixed) — they
+   are eigenvalues of integer matrices with integer minimal
+   polynomials dividing x(x-2)(x-4)(x-6)... ; reported as
+   numerical eigenvalues recognised as integers to <1e-12.
