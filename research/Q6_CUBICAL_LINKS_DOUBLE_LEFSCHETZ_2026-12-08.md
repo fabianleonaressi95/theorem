@@ -126,17 +126,15 @@ For the largest local link, \(d=5\), the h-vector is \((1,6,15,20,15,6,1)\). The
 
 ## 6. What remains unproved for the barycentric link ring?
 
-No. We have now specified the simplicial sphere, its exact f/h-vectors and a balanced candidate l.s.o.p.; we have **not** computed the Artinian quotient or certified the ranks/signatures of the Lefschetz maps.
-
-The concrete maps to test are
+The Artinian face ring has socle degree d+1. The direct exact computation in Section 9 now certifies the actual barycentric quotient and Hard Lefschetz maps for d=0,1,2,3. The maps are
 \[
-\ell^{d-2i}:\overline A_{K_d}^{,i}
-\longrightarrow\overline A_{K_d}^{\,d-i},
-\qquad 0\leq i\leq\lfloor d/2\rfloor.
+\ell^{d+1-2i}:\overline A_{K_d}^{\,i}
+\longrightarrow\overline A_{K_d}^{\,d+1-i},
+\qquad 0\leq i\leq\lfloor(d+1)/2\rfloor.
 \]
-The Hodge–Riemann part additionally requires the primitive subspaces and the prescribed signs of the induced bilinear forms. A generic \(\ell\) may be the right theorem-level choice, but no particular coefficient vector is being claimed as canonical.
+The higher-dimensional cases d=4,5 and the primitive Hodge–Riemann signatures remain open. The chosen rational linear form is a reproducible computational witness, not a canonical geometric or PSU class.
 
-The exact local link enumeration does not by itself prove these isomorphisms or Hodge–Riemann signs. This is now a sharply specified question for Adiprasito: does his link-wise framework apply to these balanced barycentric spheres with the rank-color l.s.o.p., and what is the correct Lefschetz class and bilinear form?
+The exact local link enumeration and the low-dimensional rank tests do not establish Hodge–Riemann signs. The remaining question for Adiprasito is whether his link-wise framework supplies the correct canonical Lefschetz class and bilinear form for these balanced barycentric spheres.
 
 
 ## 7. What must be asked of Adiprasito?
