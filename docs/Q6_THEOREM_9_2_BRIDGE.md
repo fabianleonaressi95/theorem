@@ -185,21 +185,64 @@ This invalidates the proposed interpretation of the abstract bands as an in-mode
 
 
 
-## 3F. Alternative split-port local sphere template
+## 3F. Split-port local sphere template
 
-The §3E obstruction is tied to the *full-star port* convention of the existing handlebody: each port disk is the entire closed star of its port vertex in the link sphere. It must not be generalized to arbitrary attaching disks.
+The §3E obstruction applies only to the *full-star port* convention. The replacement uses proper corner ports in the suspension of the alternating 12-cycle
+\[
+u_0,x_0,u_1,x_1,\ldots,u_5,x_5.
+\]
+The six \(u_i\) are independent; \(x_i\) is a common neighbour of \(u_i,u_{i+1}\). For each \(i\), split the shared edge \(P-u_i\) in both adjacent top faces \((P,x_{i-1},u_i)\) and \((P,u_i,x_i)\), insert \(a_i\) on that edge and \(c_i\) in the second face, and replace the pair by six triangles. The corner triangle
+\[
+D_i=(u_i,a_i,c_i)
+\]
+is the attaching port. The six ports are pairwise vertex-disjoint, while each \(x_i\) remains outside both adjacent ports and adjacent to \(u_i,u_{i+1}\).
 
-A new local template replaces each full-star port with a proper corner subdisk. Start from the suspension of the alternating 12-cycle u_0,x_0,u_1,x_1,...,u_5,x_5. The six u_i are independent and x_i is a common neighbour of u_i and u_(i+1). In each top face (P,u_i,x_i), split edge P-u_i at a_i and insert c_i, replacing that face by four triangles. The corner triangle (u_i,a_i,c_i) is the new port disk. These six port disks are pairwise vertex-disjoint, while x_i remains outside both adjacent ports and adjacent to both u_i and u_(i+1).
-
-Thus the local common-neighbour mechanism can coexist with pairwise-disjoint *proper corner ports*. The port vertex u_i lies on the boundary of its port disk, not in its interior. This is a local combinatorial S² template only; the boundary-port attachment and its global compatibility must be checked in the 3-dimensional handle construction.
+The resulting link sphere has 26 vertices, 72 edges and 48 triangles. For the global block construction, each port triangle is subdivided by a centre \(b_i\), giving a 32-vertex, 90-edge, 60-triangle \(S^2\). The centre \(b_i\) becomes an interior vertex after the corresponding handle is attached. This is a local combinatorial template; by itself it is not a global railway.
 
 Files:
 - scripts/audits/q6_split_port_local_template.py
 - docs/Q6_SPLIT_PORT_LOCAL_TEMPLATE.md
 - .github/workflows/q6-split-port-local-template.yml
 
-The local script checks the triangulated S² incidence, all vertex links, Euler characteristic 2, six pairwise disjoint port triangles, independence of the six port vertices, and all six connector incidences. It does not construct the 64-link / 192-handle gluing. The global 3-manifold, induced-core subdivision, railway conditions, and exact degree-two envelope remain OPEN.
 
+## 3G. Symmetric global split-port handlebody and double
+
+For each Q6 vertex \(w\), take a cone 3-ball over a copy of the subdivided 32-vertex port sphere. The six distinguished vertices \(p_i\) are assigned to the six Q6 neighbours of \(w\), in the order determined by a deterministic st-numbering of the 3-subdivided Q6 core.
+
+For each Q6 edge \(uv\), let \(p,q\) be its endpoint port vertices and let \((a,b,c)\), \((a',b',c')\) be the two subdivided port triangles, with \(b,b'\) their interior disk centres. Introduce two further handle vertices \(r,s\), and use the path
+\[
+a,b,c,r,s,a',b',c'.
+\]
+The handle 3-ball is the join of the core edge \(pq\) with consecutive edges of this path, together with the two cap tetrahedra
+\[
+(q,a,b,c),\qquad (p,a',b',c').
+\]
+The handle has nine tetrahedra before the middle-cell subdivisions. The three middle tetrahedra are stellarly subdivided. A further 768 interior faces whose vertices all lie on the boundary are stellarly subdivided so that doubling along the boundary yields an honest simplicial complex.
+
+The deterministic GitHub Actions certificate reports:
+
+| Object | Vertices | Edges | Triangles | Tetrahedra | Euler characteristic |
+|---|---:|---:|---:|---:|---:|
+| Handlebody \(H\) | 3,840 | 16,640 | 23,040 | 10,368 | −128 |
+| Boundary \(\partial H\) | 2,048 | 6,912 | 4,608 | — | −256 |
+| Closed double \(D(H)\) | 5,632 | 26,368 | 41,472 | 20,736 | 0 |
+
+The double passes closed face-incidence, connectedness, orientability, spherical vertex-link and circular edge-link checks. The core is the exact 3-subdivision of Q6: 448 vertices, 576 edges, no triangles and cycle rank 129. No additional core edges or triangles are introduced.
+
+The script checks 18,624 ambient vertex-link cuts: for every ambient vertex and every prefix cut through its core neighbours, both the neighbourhood link and its complementary link are empty, disks or spheres. The core order is an st-numbering, so every proper prefix and suffix of the core graph is connected.
+
+The global construction workflow passed on run [48189378353](https://github.com/fabianleonaressi95/theorem/actions/runs/48189378353). Its uploaded artifact is named q6-global-split-port-double.
+
+Files:
+- scripts/audits/q6_global_split_port_handlebody_double.py
+- .github/workflows/q6-global-split-port-double.yml
+
+
+## 3H. Remaining global obstruction: H0 complement gate
+
+The local link checks do not imply global connectedness of the complementary manifold. In the deterministic st-order used by the global certificate, the neighbourhood is connected for every proper prefix, but the complement is disconnected for 426 of the 447 proper prefixes. The first failure occurs at prefix size 22, where the neighbourhood has one component and the complement has two.
+
+This is a genuine failure of the current ordered star-neighbourhood candidate for the §9.3 H0-injectivity gate. It is **not** a nonexistence proof for all possible orders or all relative subdivisions. The next step is to change the relative triangulation or construct a different filtration of regular neighbourhoods, then rerun the full prefix audit. Until that succeeds, the métro conditions, the maps (5′)–(6′), the degree-two envelope identity and the Lefschetz/socle gates remain OPEN. No full Q6 application of Theorem 9.2 is claimed.
 
 ## 4. Exact algebraic certificate after the railway gate
 
