@@ -227,10 +227,10 @@ def q6_geometry_coupling_from_lorentz_connection(
     xm = np.asarray(positions_minus, dtype=float)
     if xp.shape != (64, 3) or xm.shape != (64, 3):
         raise ValueError("each face embedding must have shape (64,3)")
-    edges_full = build_q6_cochain_complex()["edges"]
-    if np.asarray(edges_full).shape != (192, 3):
+    edges_full = np.asarray(build_q6_cochain_complex()["edges"], dtype=int)
+    if edges_full.shape != (192, 3):
         raise ArithmeticError("canonical Q6 edge table must have shape (192,3)")
-    edges = np.asarray(edges_full[:, :2], dtype=int)
+    edges = edges_full[:, :2].copy()
     derived = derive_q6_spin_links_from_lorentz_connection(
         np.stack((xp, xm)), lorentz_connection_lower,
         barbero_immirzi=barbero_immirzi,
