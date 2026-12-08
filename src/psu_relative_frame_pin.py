@@ -122,7 +122,8 @@ def pin_lift_spacelike_reflection(normal, tolerance=1e-10):
     n = np.asarray(normal, dtype=float)
     R = spacelike_reflection_matrix(n, tolerance)
     gamma = dirac_gamma_matrices_minus_plus_plus_plus()
-    n_lower = ETA @ n\n    P = sum(n_lower[a] * gamma[a] for a in range(4))
+    n_lower = ETA @ n
+    P = sum(n_lower[a] * gamma[a] for a in range(4))
     eye = np.eye(4, dtype=complex)
     if not np.allclose(P @ P, eye, atol=100*tolerance, rtol=100*tolerance):
         raise ArithmeticError("Pin representative does not square to identity")
