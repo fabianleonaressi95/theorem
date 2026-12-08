@@ -2,10 +2,11 @@
 """Exact generic Lefschetz witness for the 4x3 toroidal C4 example.
 
 For this closed triangulated surface M (so d=3), the k=1 Lefschetz map
-is multiplication by ell: B^1(M) -> B^2(M).  The already audited
+is multiplication by ell: B^1(M) -> B^2(M).  The script certifies that
+the degree-one interior socle vanishes, hence B^1=A^1.  The exact
 multiplication pairing A^1 x A^2 -> A^3 identifies B^2 with the dual
-of A^1.  Thus this map is an isomorphism iff the symmetric matrix
-Q_ell(a,b)=deg(a*b*ell) on A^1 is nonsingular.
+of A^1.  Thus this map is an isomorphism iff Q_ell(a,b)=deg(a*b*ell)
+is nonsingular on A^1.
 
 All calculations are over Q. A single nonsingular rational witness
 proves that the determinant polynomial is not identically zero, hence
@@ -15,7 +16,7 @@ Requires SymPy.
 from sympy import Matrix
 
 from adiprasito_torus_c4_degree3_pairing import (
-    COLUMNS, D2, D3, I3, VID, degree2_relations, degree3_relations,
+    D1, D2, D3, I2, I3, VID, degree2_relations, degree3_relations,
     quotient_coordinates, theta_matrix,
 )
 
@@ -31,6 +32,24 @@ def main():
     free2 = [j for j in range(R2.cols) if j not in piv2]
     assert R2.shape == (36, 48) and R2.rank() == 33
     assert len(free2) == 15
+
+    # B^1=A^1: the degree-one interior socle consists of classes killed
+    # by every degree-one generator. Build that multiplication map exactly.
+    socle1_map = Matrix.zeros(len(free1) * len(free2), len(free1))
+    for a_idx, a_vertex in enumerate(free1):
+        for b_idx, b_vertex in enumerate(free1):
+            mon = tuple(sorted((a_vertex, b_vertex)))
+            if mon in I2:
+                e = [0] * len(D2)
+                e[I2[mon]] = 1
+                coords = quotient_coordinates(R2r, piv2, e)
+            else:
+                coords = [0] * len(free2)
+            for q, value in enumerate(coords):
+                socle1_map[b_idx * len(free2) + q, a_idx] = value
+    assert socle1_map.shape == (len(free1) * len(free2), len(free1))
+    assert socle1_map.rank() == 9
+    assert socle1_map.nullspace() == []
 
     R3 = degree3_relations()
     R3r, piv3 = R3.rref()
@@ -49,21 +68,20 @@ def main():
     for i, v in enumerate(free1):
         for j, col in enumerate(free2):
             mon = tuple(sorted(D2[col] + (v,)))
-            if mon in {m for m in D3}:
+            if mon in I3:
                 e = [0] * len(D3)
                 e[D3.index(mon)] = 1
                 B[i, j] = quotient_coordinates(R3r, piv3, e)[0] / top_scale
     assert B.shape == (9, 15) and B.rank() == 9
 
     # Tensor T[i,j,k] = deg(x_i*x_j*x_k), using the chosen top generator.
-    # This is the cubic form on A^1; non-face monomials are zero.
     triple = {}
     for i, vi in enumerate(free1):
         for j in range(i, len(free1)):
             vj = free1[j]
             for k, vk in enumerate(free1):
                 mon = tuple(sorted((vi, vj, vk)))
-                if mon in {m for m in D3}:
+                if mon in I3:
                     e = [0] * len(D3)
                     e[D3.index(mon)] = 1
                     triple[(i, j, k)] = (
@@ -72,8 +90,6 @@ def main():
                 else:
                     triple[(i, j, k)] = 0
 
-    # Search a deterministic sequence of small integral vectors. Each
-    # candidate is an exact rational element ell=sum c_i[x_i] in A^1.
     candidates = [
         [1] * 9,
         list(range(1, 10)),
@@ -108,6 +124,8 @@ def main():
     print("GENERIC LEFSCHETZ AUDIT — TOROIDAL C4 SURFACE")
     print("field=Q; M is a closed triangulated 2-manifold (d=3)")
     print(f"dim A^1={len(free1)}; dim A^2={len(free2)}; dim A^3=1")
+    print(f"degree-one socle multiplication map rank={socle1_map.rank()}: PASS")
+    print("Soc^o_1=0; therefore B^1=A^1: PASS")
     print(f"pairing A^1 x A^2 -> A^3: shape={B.shape}, rank={B.rank()}: PASS")
     print("therefore A^1 x B^2 -> A^3 is perfect: PASS")
     print("ell in A^1 coordinates (basis = free vertex classes):")
