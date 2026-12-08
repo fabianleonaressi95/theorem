@@ -11,9 +11,9 @@ from src.psu_q6_geometry_zpe_coupling import (
 
 
 def q6_edges():
-    # 3-regular 64-vertex graph: 64*3/2 = 96? Here three forward
-    # offsets give 192 distinct undirected edges, matching Q6's edge count.
-    return np.array([(i, (i + k) % 64) for k in (1, 2, 3) for i in range(64)])
+    from src.rgs_q6_equivariant_cochains import build_q6_cochain_complex
+    # Canonical Q6 T x T edge order: 64 vertices and 192 edges.
+    return np.asarray(build_q6_cochain_complex()["edges"][:, :2], dtype=int)
 
 
 def su2(axis, angle):
