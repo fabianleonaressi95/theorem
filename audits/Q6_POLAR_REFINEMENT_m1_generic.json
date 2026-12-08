@@ -1,0 +1,9 @@
+{
+  "variant": "random phases on ALL fine edges",
+  "nv": 729,
+  "ne": 2916,
+  "nf": 4860,
+  "rank_F": 716,
+  "dim_ker_F": 13,
+  "ker_capture_frac": 0.06091487179487254
+}
