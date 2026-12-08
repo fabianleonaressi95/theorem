@@ -111,6 +111,114 @@ def euler_characteristic(f_vector: Iterable[int]) -> int:
     return sum(((-1) ** k) * int(value) for k, value in enumerate(f_vector))
 
 
+def _barycentric_boundary_f_vector(n_vertices: int) -> Tuple[int, ...]:
+    """f-vector of sd(boundary of the (n_vertices-1)-simplex)."""
+    if n_vertices < 2:
+        raise ValueError("the boundary simplex needs at least two vertices")
+    proper_faces = tuple(
+        frozenset(choice)
+        for size in range(1, n_vertices)
+        for choice in __import__("itertools").combinations(range(n_vertices), size)
+    )
+    counts = [0] * (n_vertices - 1)
+
+    def extend(chain_length: int, last: frozenset) -> None:
+        counts[chain_length - 1] += 1
+        for candidate in proper_faces:
+            if len(candidate) > len(last) and last < candidate:
+                extend(chain_length + 1, candidate)
+
+    for face in proper_faces:
+        extend(1, face)
+    return tuple(counts)
+
+
+def barycentric_double_link_f_vector(dimension: int) -> Tuple[int, ...]:
+    """f-vector of the barycentric subdivision of D(Delta^dimension).
+
+    D(Delta^d) is the suspension of sd(boundary Delta^d). Its vertices
+    have a balanced coloring by face rank 1,...,d and the two apexes.
+    """
+    if dimension < 0:
+        raise ValueError("dimension must be non-negative")
+    if dimension == 0:
+        return (2,)
+    boundary_f = _barycentric_boundary_f_vector(dimension + 1)
+    result = []
+    for j in range(dimension + 1):
+        current = boundary_f[j] if j < len(boundary_f) else 0
+        previous = 1 if j == 0 else boundary_f[j - 1]
+        result.append(current + 2 * previous)
+    return tuple(result)
+
+
+def h_vector_from_f_vector(f_vector: Tuple[int, ...]) -> Tuple[int, ...]:
+    """Compute the h-vector of a pure simplicial complex from its f-vector."""
+    if not f_vector:
+        raise ValueError("f-vector must include at least f_0")
+    dimension = len(f_vector) - 1
+    h = []
+    for i in range(dimension + 2):
+        value = 0
+        for j in range(i + 1):
+            f_j_minus_1 = 1 if j == 0 else f_vector[j - 1]
+            value += ((-1) ** (i - j)) * comb(dimension + 1 - j, i - j) * f_j_minus_1
+        h.append(value)
+    return tuple(h)
+
+
+def barycentric_double_link_data(dimension: int) -> Dict[str, object]:
+    """Return exact face-ring input data for a simplicial sphere link."""
+    f_vector = barycentric_double_link_f_vector(dimension)
+    h_vector = h_vector_from_f_vector(f_vector)
+    # Rank coloring: a barycenter of an r-face has color r; the two
+    # top-cell barycenters are the two vertices of the final color.
+    color_classes = tuple(comb(dimension + 1, r)
+                          for r in range(1, dimension + 1)) + (2,)
+    return {
+        "dimension": dimension,
+        "f_vector": f_vector,
+        "h_vector": h_vector,
+        "balanced_color_class_sizes": color_classes,
+        "maximal_facets": 2 * __import__("math").factorial(dimension + 1),
+        "h_symmetric": h_vector == tuple(reversed(h_vector)),
+        "h_nonnegative": all(value >= 0 for value in h_vector),
+        "h_unimodal": all(h_vector[i] <= h_vector[i + 1]
+                          for i in range((len(h_vector) - 1) // 2)),
+        "l_sop_candidate": "one sum of vertex variables for each rank color",
+        "lefschetz_element": "generic linear form; not fixed or rank-tested here",
+    }
+
+
+def certify_lefschetz_candidates() -> Dict[str, object]:
+    """Certify combinatorial inputs, not the Hard Lefschetz maps themselves."""
+    expected_h = {
+        0: (1, 1),
+        1: (1, 2, 1),
+        2: (1, 5, 5, 1),
+        3: (1, 12, 22, 12, 1),
+        4: (1, 27, 92, 92, 27, 1),
+        5: (1, 58, 359, 604, 359, 58, 1),
+    }
+    records = []
+    for dimension in range(6):
+        data = barycentric_double_link_data(dimension)
+        if data["h_vector"] != expected_h[dimension]:
+            raise AssertionError("unexpected h-vector for barycentric double link")
+        if not data["h_symmetric"] or not data["h_nonnegative"] or not data["h_unimodal"]:
+            raise AssertionError("h-vector failed the sphere symmetry/positivity checks")
+        if sum(data["balanced_color_class_sizes"]) != data["f_vector"][0]:
+            raise AssertionError("rank coloring does not account for every vertex")
+        records.append(data)
+    return {
+        "dimensions_checked": tuple(range(6)),
+        "records": tuple(records),
+        "balanced_l_sop_candidates": True,
+        "hard_lefschetz_maps_tested": False,
+        "reason": "the graded face-ring quotient and a specific Lefschetz element still need an exact algebraic rank certificate",
+    }
+
+
 def certify_q6_links() -> Dict[str, object]:
     """Exhaustively certify all 729 faces and their cubical/doubled links."""
     n = 6
