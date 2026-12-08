@@ -118,7 +118,50 @@ jobs:
 
             echo "::group::Rebase $branch onto $parent"
             git checkout --force -B "$branch" "$old_head"
-            git rebase --rebase-merges --onto "$new_parent" "$old_parent" "$branch"
+            if ! git rebase --rebase-merges --onto "$new_parent" "$old_parent" "$branch"; then
+              echo "::warning::Rebase paused. Attempting only byte-identical conflict resolution."
+              rebase_merge="$(git rev-parse --git-path rebase-merge)"
+              rebase_apply="$(git rev-parse --git-path rebase-apply)"
+
+              while [[ -d "$rebase_merge" || -d "$rebase_apply" ]]; do
+                mapfile -d '' conflicted < <(git diff --name-only --diff-filter=U -z)
+                if [[ "${#conflicted[@]}" -eq 0 ]]; then
+                  echo "::error::Rebase stopped without resolvable index conflicts; refusing to guess."
+                  exit 1
+                fi
+
+                for path in "${conflicted[@]}"; do
+                  ours="$(git rev-parse ":2:$path" 2>/dev/null || true)"
+                  theirs="$(git rev-parse ":3:$path" 2>/dev/null || true)"
+                  if [[ -n "$ours" && "$ours" == "$theirs" ]]; then
+                    git checkout --ours -- "$path"
+                    git add -- "$path"
+                    echo "Resolved identical add/add blob safely: $path ($ours)"
+                  else
+                    echo "::error::Non-identical conflict in $path; manual review required. No remote refs have been pushed."
+                    exit 1
+                  fi
+                done
+
+                if git diff --cached --quiet; then
+                  # The replayed commit became empty because its exact blob
+                  # was already present on the new parent. Skip only this now-empty commit.
+                  if ! git rebase --skip; then
+                    if [[ ! -d "$rebase_merge" && ! -d "$rebase_apply" ]]; then
+                      echo "::error::Rebase skip failed outside an active rebase."
+                      exit 1
+                    fi
+                  fi
+                else
+                  if ! GIT_EDITOR=true git rebase --continue; then
+                    if [[ ! -d "$rebase_merge" && ! -d "$rebase_apply" ]]; then
+                      echo "::error::Rebase continuation failed outside a resolvable conflict."
+                      exit 1
+                    fi
+                  fi
+                fi
+              done
+            fi
             git diff --check
             new_parent="$(git rev-parse HEAD)"
             echo "Original head: $old_head"
