@@ -11,35 +11,27 @@ therefore canonical: the factor 6 is the literal count of
 throat-wall faces per torus 2-cell, not a normalization
 choice.
 
-## 2. Period normalization = one free parameter
+## 2. CORRECTION: the period is cohomological, not metric
 
-<wT, T^2_ij> = 6 * Area(T^2_ij) where Area depends on the
-circle metric:
+CORRECTED (Adiprasito review): if a_i are INTEGRAL
+generators of H^1(T^6;Z), then
 
-| circle metric | period | implied r0 (4 pi r0^2 = period) |
-|---|---|---|
-| combinatorial edge = 1 | 6.000 | r0 = 0.691 |
-| smooth circumference 2pi | 236.87 | r0 = 4.342 |
-| (reference) r0 = 1.3 Ellis baseline | 21.237 | -- |
-| ball-side pairing T206-W2 | 4.118 | -- |
+    <wT, [T^2_ij]> = 6
 
-The continuum baseline r0=1.3 sits between the two natural
-discrete normalizations; nothing forces either choice yet.
+is a TOPOLOGICAL period -- it does NOT depend on the circle
+metric.  Writing a_i = dx_i/L_i for physical coordinates
+with period L_i leaves the integral class invariant; what
+changes with L_i are geometric AREAS and the metric volume,
+not the cohomological pairing.  The earlier table compared
+normalizations of differential FORMS, not periods.
 
-## What remains open
-
-The period is now reduced to ONE geometric datum: the scale
-of the circle factors (equivalently the identification of
-the combinatorial edge length with a continuum length).
-Candidates to fix it:
-
-- the PSU spatial metric g = gc +/- gr pulled back through
-  the T209 E_par map (rank-3 obstruction returns here);
-- the map F: S^2 -> |K| whose degree would fix units;
-- requiring the torus period to match the ball-side
-  pairing 4.118 -> implies edge length ~0.686 (close to
-  the r0=0.691 combinatorial value -- suggestive but not
-  a proof).
+What remains genuinely open: identifying the integral
+class wT with a geometric area form requires a metric AND
+a units choice; the number 6 alone does not determine r0.
+The comparison 6 <-> 4 pi r0^2 needs the geometric map F
+and a unit convention.  The ball-side pairing 4.118 lives
+in a different (relative, ball) group -- no direct
+comparison is licensed.
 
 ## Program status after T215
 

@@ -128,3 +128,80 @@ Three levels must be kept separate:
 | Throat projects to S2 in E_par | `theorems/T209-q6-cut-project-psu.md` |
 | PSU throat geometries | `theorems/T206-psu-throat-matching.md` |
 | Whitney not star-closed | `theorems/T208-psu-hodge-duality.md` |
+
+---
+
+## Update T210–T216 (with corrections)
+
+Since the first draft, the program produced a verified
+Lefschetz structure on a quotient and an exact certificate
+for the throat class.  Results below incorporate four
+corrections; where a claim was stronger than the computation
+authorized, the corrected statement is given.
+
+### Proved / certified
+
+- **T210**: `alpha_W` is nontrivial over Q:
+  `rank_Q D = 74`, `rank_Q [D|alpha_W] = 75`, `alpha_W` a
+  pivot column of the rational canonical form.  Exact
+  integer-matrix certificate, independently checkable.
+- **T212**: `T^6 = I^6/(x_i=0 ~ x_i=1)` (face identifications
+  by TRANSLATIONS, not flip reflections) has orbit cell
+  counts `C(6,k)` and vanishing boundary; `H*(T^6) =
+  Lambda* R^6`.  For `omega = a1a2+a3a4+a5a6`,
+  `L^{3-k}: H^k -> H^{6-k}` is an isomorphism for all k --
+  hard Lefschetz verified numerically.
+- **T213**: the orbit sum of `alpha_W` descends to
+  `wT = 6 * omega_all`, `omega_all = sum_{i<j} a_i^a_j`,
+  a nonzero class in `H^2(T^6)`.  `omega_all` is
+  NONDEGENERATE (rank-6 alternating matrix) and satisfies
+  hard Lefschetz as well.
+- **T214**: `omega_all^k` is uniform on k-subsets with
+  coefficients `1,2,6` (factorials); `wT^3 = 1296 vol`.
+  Purely algebraic consequence of the exterior product.
+- **T216**: with the G0 action exactly as implemented in
+  T201 (signed permutations on the 6 bit-axes), the
+  character `chi_V6` is irreducible (norm 1) and its
+  multiplicity in EVERY `H^k(T^6)` is ZERO.
+
+### Corrections (must be stated precisely)
+
+1. **Period is cohomological.**  `<wT,[T^2_ij]> = 6` is a
+   pairing of integral classes; it does not depend on the
+   circle metric.  Identifying `wT` with a geometric area
+   `4 pi r0^2` requires a metric and a units convention --
+   the number 6 alone does not determine `r0`.  (T215 doc
+   corrected accordingly.)
+2. **omega_all is NOT G0-invariant.**  It is invariant
+   under the index-32 subgroup: all block-structured
+   permutations (72 elements: `S3 x S3 rtimes Z2`) times
+   {no flips, total flip of all 6 axes} -- stabilizer
+   order 144, verified by enumeration.  Single-axis sign
+   flips send it to distinct classes; its G0-orbit has 32
+   elements.  "Canonical" must read "canonical within the
+   invariant sector", not "G0-fixed".
+3. **Quotient construction.**  `T^6` is `I^6` modulo
+   translations `x_i=0 ~ x_i=1`; the flip maps
+   `x_i -> 1-x_i` are reflections, not the deck
+   transformations.  The cell indexing by free-axis sets
+   is correct for the standard CW structure, but the
+   derivation must be phrased via translations.
+4. **T216 is conditional on the implemented action.**
+   The zero multiplicities hold for the signed-permutation
+   action of G0 used throughout T201/T212/T216.  They do
+   not exclude V6 from other PSU complexes or from
+   non-equivariant couplings.
+
+### Updated conceptual picture
+
+    throat sector  ->  H^2(T^6)  ->  omega_all (Lefschetz)
+    V6 channel     ->  orthogonal isotypic sector (wrt G0)
+
+The two structures coexist on the same carrier and symmetry
+group but in orthogonal sectors.  Whether they are
+complementary facets of one geometry, or whether a
+non-equivariant (metric) bridge exists, remains open.  The
+strongest honest statement: a canonical symplectic
+Lefschetz class on T^6 is constructed and verified; the
+distinguished 6-dim channel is certified irreducible and
+representation-orthogonal to torus cohomology.
