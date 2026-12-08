@@ -154,6 +154,19 @@ The audit checks all 63 Gray prefixes/suffixes, connectedness of the naive star 
 
 This is precisely the link-repair step described in Adiprasito §7.1: the cubical midpoint decomposition from §3B is not enough to establish the simplicial star condition. The star-adapted model now makes the local port geometry explicit and identifies the first prefix where a repair is required. The repair itself, the full hereditary Condition (3), and the degree-two envelope identity remain OPEN.
 
+## 3D. Nested local link-band repair blueprint — 4,160 cuts checked
+
+The first local defect from §3C is now addressed at the local-order level. For each vertex (w\in Q_6), order its six incident ports by the Gray visitation rank of the corresponding neighbour. For every initial segment (W_r), the selected ports at an outside vertex form an initial interval; the not-yet-selected ports form the terminal interval.
+
+The new exact audit checks all 64 links and all 65 cuts per link (4,160 cases). At every cut, each nonempty side's disk-band incidence graph is a path, so its abstract regular-neighbourhood disk has Euler characteristic 1. In the first former obstruction (w=2, W_3=\{0,1,3\}), the selected ports are now ordered (0,3) and are joined by the first band.
+
+Files:
+- `scripts/audits/q6_nested_link_band_blueprint.py`
+- `docs/Q6_NESTED_LINK_BAND_BLUEPRINT.md`
+- `.github/workflows/q6-nested-link-band-blueprint.yml`
+
+This is a **local topological blueprint**, not yet a globally glued simplicial repair. The core (Delta=Q_6) is retained unchanged (64 vertices, 192 edges, no triangles), but this alone does not establish (mathcal A^2(U)=mathcal A^2(\Delta)): ambient triangulation changes can change stress spaces. Global realization, star-union identity, Conditions (2)–(3), and exact degree-two envelope invariance remain OPEN.
+
 ## 4. Exact algebraic certificate after the railway gate
 
 For the resulting simplicial 3-manifold \(M\), construct over \(\mathbb Q\):
