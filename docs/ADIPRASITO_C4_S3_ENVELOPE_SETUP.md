@@ -1,71 +1,71 @@
-# C4 degree-two envelope: explicit 3-sphere ambient candidate
+# C4 degree-two envelope: explicit 3-sphere and disk construction
 
-**Status:** exact ambient-complex audit passed; the hypersurface/envelope itself is not yet constructed.
+**Status:** explicit PL envelope constructed; exact rational stress audit passed in GitHub Actions. The octavian/hereditary railway remains open.
 
-## 1. Why this ambient space
+## 1. Ambient 3-sphere
 
-For degree k=2, Adiprasito's §5.6 asks for a (k-1)-complex inside a (2k-1)-dimensional combinatorial manifold in R^(2k). Thus the target is a 1-complex inside a 3-manifold in R^4, not the existing 2-dimensional torus.
+For degree k=2, the relevant ambient dimension is 2k-1=3. Set
 
-Take M3 = C4 * C3. The join of two polygonal 1-spheres is a combinatorial 3-sphere. It contains the first factor C4 as an induced subcomplex.
+    M3 = C4 * C3
 
-Geometrically, realize the square and triangle in two complementary 2-planes in R^4. The boundary of their free sum is the join of their boundaries, giving the desired realization.
+where * is the simplicial join. This is the standard combinatorial 3-sphere, realized as the boundary of the free sum of a square and a triangle in R^4.
 
-## 2. Exact combinatorial certificate
-
-The script scripts/audits/adiprasipto_c4_s3_envelope_setup.py verifies over Q:
-
-- f(M3)=(7,19,24,12) and chi(M3)=0;
-- 12 tetrahedra and every triangle is incident to exactly two tetrahedra;
+The exact ambient audit verifies:
+- f-vector (7,19,24,12), Euler characteristic 0;
+- 12 tetrahedra, with every triangle incident to exactly two tetrahedra;
 - every edge link is a cycle;
-- every vertex link is a closed triangulated 2-sphere (the two join factors give f-vectors (5,9,6) and (6,12,8), both with Euler characteristic 2);
-- the induced subcomplex on vertices 0,1,2,3 is exactly C4;
-- the free-sum coordinates have rank 4 and all 12 maximal tetrahedron determinants are nonzero.
+- every vertex link is a closed triangulated 2-sphere;
+- C4 is the induced subcomplex on vertices 0,1,2,3;
+- all 12 maximal tetrahedra have nonzero exact determinants in the rational free-sum realization.
 
-This certifies the correct ambient combinatorial dimension and a proper rational realization.
+## 2. Explicit envelope disk
 
-## 3. What follows from Adiprasito §5.6
+Choose a vertex a in the C3 factor and define
 
-Proposition 5.8 states that a (k-1)-subcomplex in a (2k-1)-manifold in R^(2k) lies, after subdivision, in a 2(k-1)-dimensional hypersurface. Corollary 5.9 then gives a hypersurface with boundary E_Delta containing Delta in a refinement, with A^k(Delta) isomorphic to A^k(E_Delta).
+    E_C4 = C4 * {a}.
 
-For k=2, this applies to C4 inside C4*C3 and predicts a 2-dimensional hypersurface-with-boundary E_C4 satisfying A^2(E_C4) isomorphic to A^2(C4). The existing exact audit gives dim A^2(C4)=1.
+Its four triangles are
 
-The existence theorem gives the general construction; the explicit cone-disk realization and its exact stress certificate are provided in Section 5 below.
+    [a,v0,v1], [a,v1,v2], [a,v2,v3], [a,v3,v0].
 
-## 4. Next exact task
+The disk has f-vector (5,8,4) and Euler characteristic 1. Its boundary is exactly C4. The link of a is C4; the links of the four boundary vertices are intervals; boundary-edge links are single vertices; radial-edge links are two-point 0-spheres. Thus E_C4 is a PL 2-disk embedded as a codimension-one subcomplex of M3.
 
-Construct the subdivision and hypersurface explicitly, then certify:
-1. E_C4 is a 2-dimensional PL manifold with boundary and contains the designated copy of C4;
-2. its induced boundary is as required;
-3. the restriction/inclusion map on degree-two face-ring reductions is well-defined;
-4. the induced map A^2(E_C4) to A^2(C4) is an isomorphism over Q, or identify the exact correction needed for the chosen coordinatization.
+## 3. Exact geometric-stress certificate
 
-Only after these checks can the object be called an explicit envelope. The railway and its hereditary/octavian conditions are a subsequent, separate construction.
+The script `scripts/audits/adiprasipto_c4_cone_disk_envelope.py` uses the inherited rational free-sum coordinates in Q^4, restricted to E_C4. Every disk triangle has coordinate rank 3.
 
-Reference: Karim Adiprasito, Combinatorial Lefschetz Theorems Beyond Positivity, §5.6, Proposition 5.8 and Corollary 5.9.
+For E_C4, the degree-two relation matrix has shape 20 x 13 and rank 12. Therefore the degree-two quotient and its Weil-dual geometric stress space each have dimension 1.
 
+For C4, the restricted two-coordinate relation matrix has shape 8 x 8 and rank 7. Its degree-two quotient and geometric stress space each have dimension 1.
 
-## 5. Explicit envelope: the cone disk
+In the ordered monomial bases (five squares, four C4 edges, four radial edges), the unique disk stress is
 
-Choose one vertex (a) of the (C_3) factor and set
-[
-E_{C_4}=C_4*\{a\}.
-]
-This is a subcomplex of (C_4*C_3), with four triangles
-[
-[a,v_0,v_1],\ [a,v_1,v_2],\ [a,v_2,v_3],\ [a,v_3,v_0].
-]
-Its f-vector is ((5,8,4)), its Euler characteristic is 1, and its boundary is exactly the original (C_4). The link of (a) is (C_4); links of boundary vertices are intervals; links of boundary edges are single vertices; links of radial edges are two-point 0-spheres. Thus (E_{C_4}) is an embedded PL 2-disk in the ambient 3-sphere.
+    (0,0,0,0,0, 1,1,1,1, 0,0,0,0).
 
-Use the inherited rational free-sum coordinates in (mathbb Q^4), restricted to the five vertices of the disk. Every triangle has coordinate rank 3. The exact degree-two relation matrix has shape (20\times13), rank 12, and hence
-[
-\dim_{\mathbb Q}\mathcal A^2(E_{C_4})=1.
-]
-For (C_4), the restricted two-coordinate system gives an (8\times8) relation matrix of rank 7, so
-[
-\dim_{\mathbb Q}\mathcal A^2(C_4)=1.
-]
-The unique disk stress has coefficient 1 on each of the four boundary edges, 0 on all five square monomials, and 0 on all four radial edges. It is exactly the extension by zero of the unique (C_4) stress. Restriction back to the boundary is the identity on this one-dimensional stress space. This proves the degree-two stress-space isomorphism for this explicit rational realization.
+For C4, in the basis (four squares, four cycle edges), the unique stress is
 
-The reproducible exact checks are in `scripts/audits/adiprasipto_c4_cone_disk_envelope.py`; the workflow uploads `adiprasipto-c4-cone-disk-envelope-certificate`.
+    (0,0,0,0, 1,1,1,1).
 
-**Scope:** this constructs and certifies the envelope (E_{C_4}). It does not construct an octavian/hereditary railway or prove the separate hypotheses needed to apply Theorem 9.2 to a larger complex.
+Thus the disk stress is exactly the extension by zero of the C4 stress. Restriction to the boundary identifies the two one-dimensional stress spaces. The exact degree-two geometric-stress map is an isomorphism.
+
+The audit log reports:
+- boundary(E_C4)=C4: PASS;
+- PL 2-manifold-with-boundary link checks: PASS;
+- all four triangle rank tests: PASS;
+- rank(E relation matrix)=12 and dim A^2(E_C4)=1;
+- rank(C4 relation matrix)=7 and dim A^2(C4)=1;
+- extension/restriction stress identification: PASS.
+
+## 4. GitHub Actions certificate
+
+The workflow `.github/workflows/adiprasipto-c4-s3-envelope-setup.yml` runs both the ambient 3-sphere audit and the cone-disk envelope audit, then uploads:
+- `adiprasipto-c4-s3-envelope-setup-certificate`;
+- `adiprasipto-c4-cone-disk-envelope-certificate`.
+
+The successful run and artifact IDs are linked from the PR discussion / Actions run.
+
+## 5. Scope boundary
+
+This constructs the degree-two envelope E_C4 explicitly for the stated rational realization. It does **not** construct an octavian/hereditary railway, nor certify the separate hypotheses needed to apply Theorem 9.2 to a larger complex. Those are the next independent tasks.
+
+Reference: Karim Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, §5.6, Proposition 5.8 and Corollary 5.9.
