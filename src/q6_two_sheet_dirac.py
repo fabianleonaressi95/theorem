@@ -266,9 +266,13 @@ def build_q6_two_sheet_dirac(
         (64,3) common embedding or (2,64,3) independent sheet embeddings.
         Coordinates and hbar,c,mass must use a consistent unit system.
     spin_links:
-        Optional SU(2) parallel transports, shape (2,192,2,2), one per
-        oriented Q6 edge (i<j) and sheet. They are lifted to Spin(3) and act
-        on both Weyl blocks. Identity links are the flat benchmark.
+        Optional explicit SU(2) parallel transports, shape (2,192,2,2).
+    lorentz_connection_lower:
+        Optional omega_{IJ mu} samples, shape (2,192,4,4,4), at edge
+        midpoints. If supplied, derive time-gauge Ashtekar-Barbero links.
+        Cannot be supplied together with spin_links.
+    barbero_immirzi:
+        Real Barbero-Immirzi parameter used in A=Gamma+gamma*K.
     mass:
         Dirac mass in the chosen units.
     wilson_r:
