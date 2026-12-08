@@ -199,13 +199,24 @@ def q6_geometry_sector_zpe_weights(frequencies, coupling_matrix, hbar=1.0):
     if values.min() <= 0:
         raise ValueError("full oscillator stiffness must be positive definite")
     root = (vectors * np.sqrt(values)) @ vectors.T
+
+    # The 1+7+7+49 decomposition is a tensor-product mode basis, not the
+    # standard coordinate partition. Project both face blocks into that
+    # orthonormal basis before taking sector traces.
+    from src.q6_two_sheet_dirac import q6_mode_basis
+    mode_basis = q6_mode_basis()
+    transform = np.zeros((128, 128), dtype=float)
+    transform[:64, :64] = mode_basis
+    transform[64:, 64:] = mode_basis
+    root_modes = transform.T @ root @ transform
+
     sectors = (np.arange(0, 1), np.arange(1, 8), np.arange(8, 15),
                np.arange(15, 64))
     weights = np.zeros((2, 4), dtype=float)
     for face in range(2):
         for sector, indices in enumerate(sectors):
             idx = 64 * face + indices
-            weights[face, sector] = 0.5 * h * np.trace(root[np.ix_(idx, idx)]).real
+            weights[face, sector] = 0.5 * h * np.trace(root_modes[np.ix_(idx, idx)]).real
     return {"sector_names": ("1", "7_upper", "7_lower", "49_mixed"),
             "face_sector_weights": weights, "total": float(weights.sum())}
 
