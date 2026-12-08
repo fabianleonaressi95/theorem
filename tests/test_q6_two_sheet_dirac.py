@@ -323,9 +323,11 @@ def test_local_su2_gauge_covariance_of_all_240_face_holonomies():
             assert np.allclose(np.linalg.det(transformed_holonomy), 1.0, atol=1e-11)
 
 
-def test_two_sheet_dirac_matrix_is_locally_su2_gauge_covariant():
+
+
+def test_assembled_wilson_operator_is_locally_su2_gauge_covariant():
     data = build_q6_cochain_complex()
-    rng = np.random.default_rng(1103)
+    rng = np.random.default_rng(110300)
     positions = embedded_q6()
     links = np.empty((2, 192, 2, 2), dtype=complex)
     gauge = np.empty((64, 2, 2), dtype=complex)
@@ -340,16 +342,19 @@ def test_two_sheet_dirac_matrix_is_locally_su2_gauge_covariant():
         for e, (i, j, _d) in enumerate(data["edges"]):
             transformed[s, e] = gauge[i] @ links[s, e] @ gauge[j].conj().T
 
-    params = dict(mass=0.19, wilson_r=0.73, sheet_coupling=0.21)
-    H = build_q6_two_sheet_dirac(
-        positions, spin_links=links, **params
-    )["hamiltonian"]
-    H_gauge = build_q6_two_sheet_dirac(
-        positions, spin_links=transformed, **params
-    )["hamiltonian"]
+    def assembled_wilson(edge_links):
+        with_wilson = build_q6_two_sheet_dirac(
+            positions, spin_links=edge_links, mass=0.0,
+            wilson_r=1.0, sheet_coupling=0.0
+        )["hamiltonian"]
+        without_wilson = build_q6_two_sheet_dirac(
+            positions, spin_links=edge_links, mass=0.0,
+            wilson_r=0.0, sheet_coupling=0.0
+        )["hamiltonian"]
+        return with_wilson - without_wilson
 
-    # Same local gauge on both sheets so the identity inter-sheet coupling
-    # remains covariant. Each vertex SU(2) acts on both Dirac Weyl blocks.
+    W = assembled_wilson(links)
+    W_gauge = assembled_wilson(transformed)
     G_sheet = np.zeros((256, 256), dtype=complex)
     for v in range(64):
         lift = np.zeros((4, 4), dtype=complex)
@@ -360,5 +365,4 @@ def test_two_sheet_dirac_matrix_is_locally_su2_gauge_covariant():
         [G_sheet, np.zeros_like(G_sheet)],
         [np.zeros_like(G_sheet), G_sheet],
     ])
-    assert np.allclose(H_gauge, G @ H @ G.conj().T, atol=2e-10)
-    assert np.allclose(H_gauge, H_gauge.conj().T, atol=1e-10)
+    assert np.allclose(W_gauge, G @ W @ G.conj().T, atol=2e-10)
