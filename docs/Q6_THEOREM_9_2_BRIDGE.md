@@ -102,6 +102,36 @@ Details and exact source comparison: docs/Q6_OCTAVIAN_DEFINITION_AND_JITTERBUG.m
 Screen: scripts/audits/q6_octavian_h0_screen.py.
 Workflow: .github/workflows/q6-octavian-h0-screen.yml.
 
+## 3B. Explicit cubical initial-segment pieces — H0 gate strengthened
+
+The handlebody (H) is now used as an explicit block/handle model for every
+initial segment. Each Q6 vertex has a 3-ball (B_v), and each Q6 edge has a
+product 1-handle (D^2\times[0,1]). For a prefix (W), every crossing
+handle is cut at its midpoint. (N_W) contains the selected vertex balls,
+the full handles internal to (W), and the selected half of each crossing
+handle. Its complement (C_W) in (H) is defined symmetrically.
+
+The product decomposition gives strong deformation retractions
+(N_W\searrow Q6[W]) and
+(C_W\searrow Q6[V(Q6)\setminus W]). Thus the graph connectivity checks
+are now attached to explicit PL codimension-zero pieces and explicit
+midpoint interfaces, not merely used as proxies without a geometric model.
+
+Exact audit:
+- `scripts/audits/q6_cubical_railway_neighbourhoods.py`
+- `docs/Q6_CUBICAL_RAILWAY_NEIGHBOURHOODS.md`
+- CI run [48166586810](https://github.com/fabianleonaressi95/theorem/actions/runs/48166586810): PASS, including the 63 prefix and 63 complement checks.
+
+For all 63 proper nonempty prefixes, both pieces are connected. As (M=D(H))
+is connected, the inclusions induce injections on (H_0(-;\mathbb Q)), as
+required by (5′)–(6′) for (d=4,k=2).
+
+**Scope:** this establishes the H0 gate for the explicit cubical thickening.
+It does not yet certify the precise simplicial star realization in one
+triangulation, Condition (2) on (partial H), Condition (3) and its local
+link equivalences, hereditary recursion, or the degree-two envelope
+identity (4). The full hereditary octavian métro remains OPEN.
+
 ## 4. Exact algebraic certificate after the railway gate
 
 For the resulting simplicial 3-manifold \(M\), construct over \(\mathbb Q\):
