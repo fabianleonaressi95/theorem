@@ -11,7 +11,7 @@ on:
       - "src/psu_q6_geometry_zpe_coupling.py"
       - "tests/test_q6_two_sheet_dirac.py"
       - "tests/test_q6_oriented_two_face_surface.py"
-      - "tests/test_psu_er_epr_q6_entanglement.py tests/test_psu_q6_zero_point_energy.py tests/test_psu_q6_geometry_zpe_coupling.py"
+      - "tests/test_psu_er_epr_q6_entanglement.py"
       - "tests/test_psu_q6_zero_point_energy.py"
       - "tests/test_psu_q6_geometry_zpe_coupling.py"
       - "research/PSU_QLG_ASHtekar_BARBERO_Q6_DIRAC_LINKS_2026-12-08.md"
