@@ -51,6 +51,12 @@ For every boundary k-cell, its link is two copies of \(\Delta^{5-k}\) glued alon
 \]
 Thus a vertex link is \(S^5\), a square-cell link is \(S^3\), and a 5-cell link is \(S^0\). The two top 6-cells have empty link \(S^{-1}\) in the usual augmented convention.
 
+The mod-two cellular boundary matrices of these doubled-simplex links have been constructed and row-reduced exactly. For dimensions \(d=1,\ldots,5\), their boundary-rank sequences are respectively
+\[
+(1),\quad(2,1),\quad(3,3,1),\quad(4,6,4,1),\quad(5,10,10,5,1).
+\]
+They give \(\mathbb F_2\)-Betti vectors \((1,1)\) for \(S^1\), and \((1,0,\ldots,0,1)\) for each \(S^d\), \(d\geq2\); the \(S^0\) link has \((2)\). This is an actual finite chain-rank calculation, not merely an Euler-characteristic check.
+
 This is an exact topological double, useful as a closed combinatorial comparison model. **It is not yet the PSU–Anti-Twin geometry:** gluing two cubes along their complete boundaries is not the same as identifying the PSU throat at \(l=0\). The physical gluing locus and its incidence data must be specified independently.
 
 ## 4. Barycentric subdivision and the candidate face-ring package
