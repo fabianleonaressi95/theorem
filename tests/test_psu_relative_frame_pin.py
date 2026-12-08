@@ -86,5 +86,5 @@ def test_rejects_non_lorentz_and_non_unit_normal():
 def test_relative_map_rejects_non_orthonormal_frame():
     bad = np.eye(4)
     bad[1, 1] = 2.
-    with pytest.raises(ValueError, match="orthonormal"):
+    with pytest.raises(ValueError, match="Lorentz-orthonormal"):
         relative_lorentz_frame_map(np.eye(4)[None], bad[None])
