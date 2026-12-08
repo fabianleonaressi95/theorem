@@ -1,392 +1,671 @@
 #!/usr/bin/env python3
-"""Global PL Q6 handlebody double with an induced subdivided Q6 core.
+"""Global Q6 split-port PL handlebody and its double.
 
-Builds 64 cone 3-balls over the split-port S2 link and 192 triangulated
-D^2 x I handles. Each port face is subdivided into three triangles before
-the handle is attached. The prism triangulation is chosen so that the
-distinguished port vertices are joined by exactly one cross-handle edge.
-The double is then audited as a closed orientable PL 3-manifold.
+The core is the 3-subdivision of Q6. Each block is a cone over the
+split-port link S2. Each Q6 edge is a 3-ball handle with two subdivided
+triangular attaching disks and a symmetric core-edge link. Interior faces
+with only boundary vertices are stellarly subdivided before doubling, so
+the double is an honest simplicial complex rather than a delta-complex.
 
-This certifies a global PL thickening and an induced core graph. It does NOT
-by itself certify Adiprasito Conditions (1)-(4), the metro maps, or Lefschetz.
+The audit certifies the global PL manifold, induced core, all local
+initial-star link types, and an st-numbering of the core. It separately
+reports the H0 complement gate: local manifold links do not imply that
+every star-union complement is connected.
 """
-from collections import defaultdict, deque
+from collections import defaultdict
 from itertools import combinations
 import json
 
 
-def local_link():
-    cycle=[]
-    p=[2*i for i in range(6)]
-    x=[2*i+1 for i in range(6)]
-    for i in range(6):
-        cycle += [p[i],x[i]]
-    P,Q=12,13
-    faces=set()
-    for i in range(12):
-        a,b=cycle[i],cycle[(i+1)%12]
-        faces.add(tuple(sorted((P,a,b))))
-        faces.add(tuple(sorted((Q,b,a))))
-    ports={}
-    nxt=14
-    for i in range(6):
-        pi,xi=p[i],x[i]
-        old=tuple(sorted((P,pi,xi)))
-        adjacent=tuple(sorted((P,x[(i-1)%6],pi)))
-        assert old in faces and adjacent in faces
-        faces.remove(old); faces.remove(adjacent)
-        ai,ci=nxt,nxt+1; nxt+=2
-        for tri in ((P,x[(i-1)%6],ai),(x[(i-1)%6],pi,ai),
-                    (pi,ai,ci),(ai,P,ci),(P,xi,ci),(xi,pi,ci)):
-            faces.add(tuple(sorted(tri)))
-        ports[i]=(pi,ai,ci)
-    # Subdivide each port face by a new center. The ordered subfaces are
-    # chosen so the distinguished p_i is the last prism vertex in two faces.
-    centers={}
-    for i,(pi,ai,ci) in ports.items():
-        face=tuple(sorted((pi,ai,ci)))
-        assert face in faces
-        faces.remove(face)
-        b=nxt; nxt+=1; centers[i]=b
-        for tri in ((ai,b,pi),(ai,ci,b),(ci,b,pi)):
-            faces.add(tuple(sorted(tri)))
-    return set(range(nxt)),faces,p,x,ports,centers
-
-
-def gray_order():
-    seq=[i^(i>>1) for i in range(64)]
-    return seq,{v:i for i,v in enumerate(seq)}
-
-
-def q6_neighbors(v):
-    return [v^(1<<k) for k in range(6)]
-
-
-def faces_of_tet(t):
-    return [tuple(sorted(t[:i]+t[i+1:])) for i in range(4)]
-
-
-def edges_of_tet(t):
-    return [tuple(sorted(e)) for e in combinations(t,2)]
-
-
 def connected(adj, nodes):
-    if not nodes: return True
-    start=next(iter(nodes)); seen={start}; todo=[start]
+    if not nodes:
+        return True
+    start = next(iter(nodes))
+    seen = {start}
+    todo = [start]
     while todo:
-        a=todo.pop()
+        a = todo.pop()
         for b in adj[a]:
             if b not in seen:
-                seen.add(b); todo.append(b)
-    return seen==set(nodes)
+                seen.add(b)
+                todo.append(b)
+    return seen == set(nodes)
 
 
-def audit_surface(triangles, expected_chi, closed=True):
-    triangles=[tuple(sorted(t)) for t in triangles]
-    edge_inc=defaultdict(list); vlinks=defaultdict(list); verts=set()
-    for i,t in enumerate(triangles):
-        verts.update(t)
-        for e in combinations(t,2): edge_inc[tuple(sorted(e))].append(i)
-        for v in t: vlinks[v].append(tuple(z for z in t if z!=v))
-    if closed:
-        assert all(len(q)==2 for q in edge_inc.values()),"surface edge incidence"
-    else:
-        assert all(len(q) in (1,2) for q in edge_inc.values()),"surface edge incidence"
-    dual=defaultdict(set)
-    for ids in edge_inc.values():
-        if len(ids)==2:
-            a,b=ids; dual[a].add(b); dual[b].add(a)
-    assert connected(dual,set(range(len(triangles)))),"surface disconnected"
-    for v,tris in vlinks.items():
-        adj=defaultdict(set)
-        for a,b in tris: adj[a].add(b); adj[b].add(a)
-        assert all(len(adj[z])==2 for z in adj),"surface vertex link degree"
-        assert connected(adj,set(adj)),"surface vertex link disconnected"
-    chi=len(verts)-len(edge_inc)+len(triangles)
-    assert chi==expected_chi,(chi,expected_chi)
-    return {"vertices":len(verts),"edges":len(edge_inc),
-            "triangles":len(triangles),"euler_characteristic":chi}
-
-
-def audit_orientability(tets):
-    tets=[tuple(sorted(t)) for t in tets]
-    incidence=defaultdict(list)
-    for ti,t in enumerate(tets):
-        for i in range(4):
-            f=tuple(sorted(t[:i]+t[i+1:]))
-            incidence[f].append((ti,i))
-    assert all(len(x)==2 for x in incidence.values()),"closed 3-manifold face incidence"
-    adj=defaultdict(list)
-    for f,items in incidence.items():
-        (a,i),(b,j)=items
-        relation=-((-1)**(i+j))
-        adj[a].append((b,relation)); adj[b].append((a,relation))
-    signs={}
-    for start in range(len(tets)):
-        if start in signs: continue
-        signs[start]=1; todo=[start]
+def components(adj, nodes):
+    remaining = set(nodes)
+    sizes = []
+    while remaining:
+        start = next(iter(remaining))
+        remaining.remove(start)
+        seen = {start}
+        todo = [start]
         while todo:
-            a=todo.pop()
-            for b,rel in adj[a]:
-                want=signs[a]*rel
-                if b in signs: assert signs[b]==want,"nonorientable tetrahedron gluing"
-                else: signs[b]=want; todo.append(b)
+            a = todo.pop()
+            for b in adj[a]:
+                if b in remaining:
+                    remaining.remove(b)
+                    seen.add(b)
+                    todo.append(b)
+        sizes.append(len(seen))
+    return sorted(sizes, reverse=True)
+
+
+def local_link():
+    cycle = [z for i in range(6) for z in (2*i, 2*i+1)]
+    p = [2*i for i in range(6)]
+    x = [2*i+1 for i in range(6)]
+    P, Q = 12, 13
+    faces = set()
+    for i in range(12):
+        a, b = cycle[i], cycle[(i+1) % 12]
+        faces.add(tuple(sorted((P, a, b))))
+        faces.add(tuple(sorted((Q, b, a))))
+    ports = {}
+    centers = {}
+    nxt = 14
+    for i in range(6):
+        pi, xi = p[i], x[i]
+        faces.remove(tuple(sorted((P, pi, xi))))
+        faces.remove(tuple(sorted((P, x[i-1], pi))))
+        ai, ci = nxt, nxt+1
+        nxt += 2
+        for tri in (
+            (P, x[i-1], ai), (x[i-1], pi, ai),
+            (pi, ai, ci), (ai, P, ci),
+            (P, xi, ci), (xi, pi, ci),
+        ):
+            faces.add(tuple(sorted(tri)))
+        ports[i] = (pi, ai, ci)
+    # Subdivide each corner port face by an interior disk vertex.
+    for i, (pi, ai, ci) in ports.items():
+        face = tuple(sorted((pi, ai, ci)))
+        assert face in faces
+        faces.remove(face)
+        b = nxt
+        nxt += 1
+        centers[i] = b
+        for tri in ((pi, ai, b), (ai, ci, b), (ci, pi, b)):
+            faces.add(tuple(sorted(tri)))
+    return set(range(nxt)), faces, p, x, ports, centers
+
+
+def face_incidence(tets):
+    out = defaultdict(list)
+    for ti, t in enumerate(tets):
+        for i in range(4):
+            out[tuple(sorted(t[:i] + t[i+1:]))].append(ti)
+    return out
+
+
+def simplex_sets(tets):
+    edges = set()
+    vertices = set()
+    for t in tets:
+        vertices.update(t)
+        edges.update(tuple(sorted(e)) for e in combinations(t, 2))
+    return vertices, edges
+
+
+def boundary_data(tets):
+    inc = face_incidence(tets)
+    boundary_faces = {f for f, ids in inc.items() if len(ids) == 1}
+    boundary_vertices = {v for f in boundary_faces for v in f}
+    boundary_edges = {
+        tuple(sorted(e))
+        for f in boundary_faces
+        for e in combinations(f, 2)
+    }
+    return inc, boundary_faces, boundary_vertices, boundary_edges
+
+
+def surface_kind(triangles):
+    if not triangles:
+        return "empty"
+    triangles = [tuple(sorted(t)) for t in triangles]
+    edge_inc = defaultdict(list)
+    vlinks = defaultdict(list)
+    vertices = set()
+    for i, tri in enumerate(triangles):
+        vertices.update(tri)
+        for e in combinations(tri, 2):
+            edge_inc[tuple(sorted(e))].append(i)
+        for v in tri:
+            vlinks[v].append(tuple(z for z in tri if z != v))
+    if any(len(ids) not in (1, 2) for ids in edge_inc.values()):
+        return "bad-edge-incidence"
+    dual = defaultdict(set)
+    for ids in edge_inc.values():
+        if len(ids) == 2:
+            a, b = ids
+            dual[a].add(b)
+            dual[b].add(a)
+    if not connected(dual, set(range(len(triangles)))):
+        return "disconnected"
+    for v, local in vlinks.items():
+        adj = defaultdict(set)
+        for a, b in local:
+            adj[a].add(b)
+            adj[b].add(a)
+        if not all(len(adj[z]) in (1, 2) for z in adj):
+            return "bad-vertex-link-degree"
+        if not connected(adj, set(adj)):
+            return "disconnected-vertex-link"
+    boundary = [e for e, ids in edge_inc.items() if len(ids) == 1]
+    chi = len(vertices) - len(edge_inc) + len(triangles)
+    if not boundary:
+        if chi != 2:
+            return "closed-euler-not-sphere"
+        for local in vlinks.values():
+            adj = defaultdict(set)
+            for a, b in local:
+                adj[a].add(b)
+                adj[b].add(a)
+            if not all(len(adj[z]) == 2 for z in adj):
+                return "closed-not-sphere"
+        return "sphere"
+    badj = defaultdict(set)
+    for a, b in boundary:
+        badj[a].add(b)
+        badj[b].add(a)
+    if not all(len(badj[z]) == 2 for z in badj):
+        return "bad-boundary-link"
+    if not connected(badj, set(badj)):
+        return "multiple-boundary-circles"
+    return "disk" if chi == 1 else "boundary-euler-not-disk"
+
+
+def audit_surface(triangles, expected_chi):
+    kind = surface_kind(triangles)
+    assert kind == "sphere", ("boundary surface is not S2", kind)
+    vertices = {v for t in triangles for v in t}
+    edges = {tuple(sorted(e)) for t in triangles for e in combinations(t, 2)}
+    chi = len(vertices) - len(edges) + len(triangles)
+    assert chi == expected_chi, (chi, expected_chi)
+    return {"vertices": len(vertices), "edges": len(edges),
+            "triangles": len(triangles), "euler_characteristic": chi}
+
+
+def audit_orientability(tets, closed):
+    inc = face_incidence(tets)
+    expected = (2,) if closed else (1, 2)
+    assert all(len(ids) in expected for ids in inc.values())
+    adj = defaultdict(list)
+    for f, ids in inc.items():
+        if len(ids) == 2:
+            (a, i), (b, j) = ids
+            relation = -((-1) ** (i+j))
+            adj[a].append((b, relation))
+            adj[b].append((a, relation))
+    signs = {}
+    for start in range(len(tets)):
+        if start in signs:
+            continue
+        signs[start] = 1
+        todo = [start]
+        while todo:
+            a = todo.pop()
+            for b, rel in adj[a]:
+                wanted = signs[a] * rel
+                if b in signs:
+                    assert signs[b] == wanted, "orientation conflict"
+                else:
+                    signs[b] = wanted
+                    todo.append(b)
     return True
 
 
-def audit_closed_3manifold(tets):
-    tets=set(tuple(sorted(t)) for t in tets)
-    assert len(tets)>0
-    face_inc=defaultdict(int); edge_link=defaultdict(list); vertex_link=defaultdict(list)
-    all_edges=set(); all_vertices=set()
+def audit_3manifold_with_boundary(tets):
+    inc, boundary_faces, boundary_vertices, boundary_edges = boundary_data(tets)
+    assert all(len(ids) in (1, 2) for ids in inc.values())
+    vertices, edges = simplex_sets(tets)
+    vertex_links = defaultdict(list)
+    edge_links = defaultdict(list)
     for t in tets:
-        all_vertices.update(t); all_edges.update(edges_of_tet(t))
-        for f in faces_of_tet(t): face_inc[f]+=1
-        for v in t: vertex_link[v].append(tuple(z for z in t if z!=v))
-        for a,b in combinations(t,2):
-            rem=[z for z in t if z not in (a,b)]
-            edge_link[tuple(sorted((a,b)))].append(tuple(sorted(rem)))
-    assert all(n==2 for n in face_inc.values()),"not closed: triangle incidence"
-    dual=defaultdict(set)
-    face_to_tets=defaultdict(list)
-    for ti,t in enumerate(tets):
-        for f in faces_of_tet(t): face_to_tets[f].append(ti)
-    for ids in face_to_tets.values():
-        a,b=ids; dual[a].add(b); dual[b].add(a)
-    assert connected(dual,set(range(len(tets))),),"tetrahedron dual disconnected"
-    # Every vertex link is a connected triangulated 2-sphere.
-    for v,tris in vertex_link.items():
-        audit_surface(tris,2,closed=True)
-    # Every edge link is a connected simplicial circle.
-    for e,segments in edge_link.items():
-        adj=defaultdict(set)
-        for a,b in segments: adj[a].add(b); adj[b].add(a)
-        assert all(len(adj[z])==2 for z in adj),(e,{z:len(adj[z]) for z in adj})
-        assert connected(adj,set(adj)),("edge link disconnected",e)
-    assert audit_orientability(tets)
-    chi=len(all_vertices)-len(all_edges)+len(face_inc)-len(tets)
-    assert chi==0,("closed orientable 3-manifold Euler characteristic",chi)
-    return {"vertices":len(all_vertices),"edges":len(all_edges),
-            "triangles":len(face_inc),"tetrahedra":len(tets),
-            "euler_characteristic":chi,"vertex_links":"S2",
-            "edge_links":"S1","orientable":True}
+        for v in t:
+            vertex_links[v].append(tuple(z for z in t if z != v))
+        for a, b in combinations(t, 2):
+            edge_links[tuple(sorted((a, b)))].append(
+                tuple(sorted(z for z in t if z not in (a, b)))
+            )
+    for v, link in vertex_links.items():
+        kind = surface_kind(link)
+        assert kind in ("disk", "sphere"), ("bad vertex link", v, kind)
+    for e, segments in edge_links.items():
+        adj = defaultdict(set)
+        for a, b in segments:
+            adj[a].add(b)
+            adj[b].add(a)
+        deg = [len(adj[z]) for z in adj]
+        circle = all(d == 2 for d in deg) and connected(adj, set(adj))
+        interval = (deg.count(1) == 2 and all(d in (1, 2) for d in deg)
+                    and connected(adj, set(adj)))
+        assert circle or interval, ("bad edge link", e, deg)
+    dual = defaultdict(set)
+    for ids in inc.values():
+        if len(ids) == 2:
+            a, b = ids
+            dual[a].add(b)
+            dual[b].add(a)
+    assert connected(dual, set(range(len(tets)))), "handlebody disconnected"
+    audit_orientability(tets, closed=False)
+    chi = len(vertices) - len(edges) + len(inc) - len(tets)
+    return {
+        "vertices": len(vertices), "edges": len(edges),
+        "triangles": len(inc), "tetrahedra": len(tets),
+        "euler_characteristic": chi,
+        "boundary_triangles": len(boundary_faces),
+        "boundary_vertices": len(boundary_vertices),
+    }
+
+
+def audit_closed_3manifold(tets):
+    inc = face_incidence(tets)
+    assert all(len(ids) == 2 for ids in inc.values()), "not closed"
+    vertices, edges = simplex_sets(tets)
+    vertex_links = defaultdict(list)
+    edge_links = defaultdict(list)
+    for t in tets:
+        for v in t:
+            vertex_links[v].append(tuple(z for z in t if z != v))
+        for a, b in combinations(t, 2):
+            edge_links[tuple(sorted((a, b)))].append(
+                tuple(sorted(z for z in t if z not in (a, b)))
+            )
+    for v, link in vertex_links.items():
+        kind = surface_kind(link)
+        assert kind == "sphere", ("bad closed vertex link", v, kind)
+    for e, segments in edge_links.items():
+        adj = defaultdict(set)
+        for a, b in segments:
+            adj[a].add(b)
+            adj[b].add(a)
+        assert all(len(adj[z]) == 2 for z in adj)
+        assert connected(adj, set(adj)), ("bad edge link", e)
+    dual = defaultdict(set)
+    for ids in inc.values():
+        a, b = ids
+        dual[a].add(b)
+        dual[b].add(a)
+    assert connected(dual, set(range(len(tets)))), "double disconnected"
+    audit_orientability(tets, closed=True)
+    chi = len(vertices) - len(edges) + len(inc) - len(tets)
+    assert chi == 0, ("closed orientable 3-manifold chi", chi)
+    return {"vertices": len(vertices), "edges": len(edges),
+            "triangles": len(inc), "tetrahedra": len(tets),
+            "euler_characteristic": chi,
+            "vertex_links": "S2", "edge_links": "S1",
+            "orientable": True}
+
+
+def st_numbering(adj, s, t):
+    """Even-Tarjan st-numbering for a 2-connected graph."""
+    n = len(adj)
+    pre = [-1] * n
+    parent = [-1] * n
+    low = [0] * n
+    dfs_order = []
+    pre[s] = 0
+    dfs_order.append(s)
+    pre[t] = 1
+    parent[t] = s
+    dfs_order.append(t)
+    low[s], low[t] = 0, 1
+    stack = [(t, iter(adj[t]))]
+    while stack:
+        v, it = stack[-1]
+        advanced = False
+        for w in it:
+            if pre[w] == -1:
+                pre[w] = len(dfs_order)
+                parent[w] = v
+                low[w] = pre[w]
+                dfs_order.append(w)
+                stack.append((w, iter(adj[w])))
+                advanced = True
+                break
+            if w != parent[v] and pre[w] < low[v]:
+                low[v] = pre[w]
+        if advanced:
+            continue
+        stack.pop()
+        if parent[v] != -1 and low[v] < low[parent[v]]:
+            low[parent[v]] = low[v]
+    assert len(dfs_order) == n, "core graph disconnected"
+    for v in dfs_order[2:]:
+        assert low[v] < pre[parent[v]], ("core graph not 2-connected", v)
+    sign = [True] * n
+    nxt = [-1] * n
+    prv = [-1] * n
+    nxt[s], prv[t] = t, s
+    sign[s] = False
+    for v in dfs_order[2:]:
+        p = parent[v]
+        if sign[dfs_order[low[v]]] is False:
+            a = prv[p]
+            nxt[a], prv[v], nxt[v], prv[p] = v, a, p, v
+            sign[p] = True
+        else:
+            b = nxt[p]
+            nxt[p], prv[v], nxt[v] = v, p, b
+            if b != -1:
+                prv[b] = v
+            sign[p] = False
+    result = []
+    v = s
+    while v != -1:
+        result.append(v)
+        v = nxt[v]
+    assert len(result) == n and len(set(result)) == n
+    return result
 
 
 def star_union(link_triangles, selected):
+    if not selected:
+        return []
     return [t for t in link_triangles if any(v in selected for v in t)]
 
 
-def audit_disk_or_sphere(tris):
-    if not tris: return "empty"
-    tris=[tuple(sorted(t)) for t in tris]
-    edge_inc=defaultdict(int); vlinks=defaultdict(list); verts=set()
-    for t in tris:
-        verts.update(t)
-        for e in combinations(t,2): edge_inc[tuple(sorted(e))]+=1
-        for v in t: vlinks[v].append(tuple(z for z in t if z!=v))
-    assert all(n in (1,2) for n in edge_inc.values())
-    dual=defaultdict(set)
-    for i,a in enumerate(tris):
-        for j in range(i+1,len(tris)):
-            if len(set(a)&set(tris[j]))==2:
-                dual[i].add(j); dual[j].add(i)
-    assert connected(dual,set(range(len(tris)))),"star union disconnected"
-    for v,local in vlinks.items():
-        adj=defaultdict(set)
-        for a,b in local: adj[a].add(b); adj[b].add(a)
-        assert all(len(adj[z]) in (1,2) for z in adj)
-        assert connected(adj,set(adj))
-    boundary=[e for e,n in edge_inc.items() if n==1]
-    chi=len(verts)-len(edge_inc)+len(tris)
-    if not boundary:
-        assert chi==2
-        for local in vlinks.values():
-            adj=defaultdict(set)
-            for a,b in local: adj[a].add(b); adj[b].add(a)
-            assert all(len(adj[z])==2 for z in adj)
-        return "sphere"
-    badj=defaultdict(set)
-    for a,b in boundary: badj[a].add(b); badj[b].add(a)
-    assert all(len(badj[z])==2 for z in badj)
-    assert connected(badj,set(badj))
-    assert chi==1,(chi,"not a disk")
-    return "disk"
-
-
 def main():
-    lv,lf,p,x,ports,centers=local_link()
-    assert len(lv)==32 and len(lf)==60
-    # Audit each local link sphere after port subdivision.
-    # (A temporary vertex set is enough; the sphere audit is exact.)
-    audit_surface(list(lf),2,closed=True)
+    local_vertices, local_faces, p, x, ports, centers = local_link()
+    assert len(local_vertices) == 32 and len(local_faces) == 60
+    assert surface_kind(list(local_faces)) == "sphere"
 
-    seq,rank=gray_order()
-    # Each block has a unique copy of the local link.
-    next_id=0
-    apex={}; link_maps={}; port_global={}; block_tets=[]
-    for w in range(64):
-        apex[w]=next_id; next_id+=1
-        mp={}
-        for z in sorted(lv):
-            mp[z]=next_id; next_id+=1
-        link_maps[w]=mp
-        for i in range(6):
-            port_global[(w,i)]=mp[p[i]]
-        for tri in lf:
-            block_tets.append(tuple(sorted((apex[w],)+tuple(mp[z] for z in tri))))
-
-    # Assign the six local ports in each block according to the global
-    # vertex order of their opposite Q6 endpoints.
-    order_neighbors={w:sorted(q6_neighbors(w),key=lambda q:rank[q]) for w in range(64)}
-    port_index={(w,q):i for w in range(64) for i,q in enumerate(order_neighbors[w])}
-    handles=[]
-    subfaces=lambda i: (
-        (ports[i][1],centers[i],ports[i][0]),
-        (ports[i][1],ports[i][2],centers[i]),
-        (ports[i][2],centers[i],ports[i][0]),
-    )
-    for u in range(64):
-        for v in q6_neighbors(u):
-            if u>=v: continue
-            iu=port_index[(u,v)]; iv=port_index[(v,u)]
-            mu,mv=link_maps[u],link_maps[v]
-            # Reflection of the port disk fixes its distinguished vertex
-            # and center, and swaps the two other boundary vertices.
-            pu,au,cu=ports[iu]; bu=centers[iu]
-            pv,av,cv=ports[iv]; bv=centers[iv]
-            topmap={pu:pv,au:cv,cu:av,bu:bv}
-            for face in subfaces(iu):
-                bottom=[mu[z] for z in face]
-                top=[mv[topmap[z]] for z in face]
-                a0,a1,a2=bottom; b0,b1,b2=top
-                handles.extend([
-                    tuple(sorted((a0,a1,a2,b2))),
-                    tuple(sorted((a0,a1,b1,b2))),
-                    tuple(sorted((a0,b0,b1,b2))),
-                ])
-    H=set(block_tets+handles)
-    assert len(H)==len(block_tets)+len(handles),"duplicate tetrahedra in handlebody"
-    # Boundary of the handlebody is exactly the set of singly incident faces.
-    face_inc=defaultdict(int); edges=set(); verts=set()
-    for t in H:
-        verts.update(t); edges.update(edges_of_tet(t))
-        for f in faces_of_tet(t): face_inc[f]+=1
-    assert all(n in (1,2) for n in face_inc.values()),"invalid handlebody face incidence"
-    boundary_faces=[f for f,n in face_inc.items() if n==1]
-    boundary_surface=audit_surface(boundary_faces,-256,closed=True)
-    chi_H=len(verts)-len(edges)+len(face_inc)-len(H)
-    assert chi_H==-128,("handlebody Euler characteristic",chi_H)
-
-    # Double along the complete boundary. Boundary vertices are identified;
-    # interior vertices in the second copy are fresh.
-    boundary_vertices={z for f in boundary_faces for z in f}
-    second_map={}
-    for z in verts:
-        if z in boundary_vertices: second_map[z]=z
-        else:
-            second_map[z]=next_id; next_id+=1
-    double_tets=list(H)
-    double_tets += [tuple(sorted(second_map[z] for z in t)) for t in H]
-    assert len(set(double_tets))==2*len(H)
-    manifold=audit_closed_3manifold(double_tets)
-
-    # The induced core is the 3-subdivision of every Q6 edge:
-    # w -- p_(w,e) -- p_(v,e) -- v.
-    core=set(apex.values()) | set(port_global.values())
-    assert len(core)==64+384
-    actual_edges=set()
-    actual_triangles=set()
-    for t in double_tets:
-        for e in combinations(t,2):
-            e=tuple(sorted(e))
-            if set(e)<=core: actual_edges.add(e)
-        for f in combinations(t,3):
-            f=tuple(sorted(f))
-            if set(f)<=core: actual_triangles.add(f)
-    expected=set()
+    gray = [i ^ (i >> 1) for i in range(64)]
+    q6_neighbors = lambda v: [v ^ (1 << k) for k in range(6)]
+    # Abstract 3-subdivision of Q6: 64 apices and 384 oriented edge ports.
+    apex = {w: w for w in range(64)}
+    port_id = {}
+    next_core = 64
     for w in range(64):
         for q in q6_neighbors(w):
-            expected.add(tuple(sorted((apex[w],port_global[(w,port_index[(w,q)])]))))
-    for u in range(64):
-        for v in q6_neighbors(u):
-            if u<v:
-                expected.add(tuple(sorted((
-                    port_global[(u,port_index[(u,v)])],
-                    port_global[(v,port_index[(v,u)])]
-                ))))
-    assert actual_edges==expected,("induced core edge mismatch",len(actual_edges),len(expected),len(actual_edges-expected),len(expected-actual_edges))
-    assert not actual_triangles,("core contains a triangle",len(actual_triangles))
-    # Connectedness and cycle rank of the induced core.
-    cadj=defaultdict(set)
-    for a,b in actual_edges: cadj[a].add(b); cadj[b].add(a)
-    assert connected(cadj,core)
-    cycle_rank=len(actual_edges)-len(core)+1
-    assert cycle_rank==129
-
-    # Link-star interval checks at every core vertex.
-    # Apex links: six port stars in the global order are nested disks.
-    core_link_checks=0
+            port_id[(w, q)] = next_core
+            next_core += 1
+    core = set(apex.values()) | set(port_id.values())
+    core_edges = set()
     for w in range(64):
-        tris=[tuple(z for z in t if z!=apex[w]) for t in H if apex[w] in t]
-        ordered=[port_global[(w,q)] for q in order_neighbors[w]]
-        for m in range(7):
-            kind=audit_disk_or_sphere(star_union(tris,set(ordered[:m])))
-            if m: assert kind=="disk",("apex star interval",w,m,kind)
-            core_link_checks+=1
-    # Port links: the two core neighbours (block apex and opposite port)
-    # have a common band supplied by the attached subdivided prism.
-    # Extract links from the doubled triangulation.
-    vertex_tets=defaultdict(list)
-    for t in double_tets:
-        for z in t: vertex_tets[z].append(t)
-    opposite_port={}
+        for q in q6_neighbors(w):
+            core_edges.add(tuple(sorted((apex[w], port_id[(w, q)]))))
+            if w < q:
+                core_edges.add(tuple(sorted((port_id[(w, q)], port_id[(q, w)]))))
+    assert len(core) == 448 and len(core_edges) == 576
+
+    core_list = sorted(core)
+    index = {v: i for i, v in enumerate(core_list)}
+    adj = [[] for _ in core_list]
+    for a, b in core_edges:
+        adj[index[a]].append(index[b])
+        adj[index[b]].append(index[a])
+    s_vertex = apex[gray[0]]
+    t_vertex = port_id[(gray[0], gray[1])]
+    st_idx = st_numbering(adj, index[s_vertex], index[t_vertex])
+    core_order = [core_list[i] for i in st_idx]
+    core_rank = {v: i for i, v in enumerate(core_order)}
+    assert all(
+        any(core_rank[n] < core_rank[v] for n in adj[index[v]] and [core_list[z] for z in adj[index[v]]])
+        and any(core_rank[n] > core_rank[v] for n in adj[index[v]] and [core_list[z] for z in adj[index[v]]])
+        for v in core if v not in (s_vertex, t_vertex)
+    ), "st-numbering neighbour condition"
+
+    port_order = {
+        w: sorted(q6_neighbors(w), key=lambda q: core_rank[port_id[(w, q)]])
+        for w in range(64)
+    }
+    port_index = {(w, q): i for w in range(64) for i, q in enumerate(port_order[w])}
+
+    # Map each local split-port S2 into its block, assigning p_i in st-order.
+    next_id = next_core
+    block_map = {}
+    block_tets = []
+    for w in range(64):
+        mp = {}
+        for z in sorted(local_vertices):
+            if z in p:
+                i = p.index(z)
+                mp[z] = port_id[(w, port_order[w][i])]
+            else:
+                mp[z] = next_id
+                next_id += 1
+        block_map[w] = mp
+        for tri in local_faces:
+            block_tets.append(tuple(sorted((apex[w],) + tuple(mp[z] for z in tri))))
+
+    # Symmetric 9-tetrahedron handle block: join core edge p-q with a path,
+    # and cap the two port-center triangles. Three middle tets are stellarly
+    # subdivided so every non-boundary simplex is representable in the double.
+    handle_tets = []
     for u in range(64):
         for v in q6_neighbors(u):
-            iu=port_index[(u,v)]
-            pu=port_global[(u,iu)]
-            iv=port_index[(v,u)]
-            opposite_port[pu]=port_global[(v,iv)]
-    for pu,qv in opposite_port.items():
-        tris=[tuple(z for z in t if z!=pu) for t in vertex_tets[pu]]
-        # Global order puts all apexes before all port vertices.
-        # Exact two-neighbour order: block apex first, opposite port second.
-        w=next(w for w in range(64) if pu in [port_global[(w,q)] for q in q6_neighbors(w)])
-        kind0=audit_disk_or_sphere(star_union(tris,set()))
-        assert kind0=="empty"
-        assert audit_disk_or_sphere(star_union(tris,{apex[w]}))=="disk"
-        assert audit_disk_or_sphere(star_union(tris,{apex[w],qv}))=="disk"
-        core_link_checks+=2
+            if u >= v:
+                continue
+            iu, iv = port_index[(u, v)], port_index[(v, u)]
+            pu, au, cu = ports[iu]
+            pv, av, cv = ports[iv]
+            bu, bv = centers[iu], centers[iv]
+            mu, mv = block_map[u], block_map[v]
+            Pid, Qid = mu[pu], mv[pv]
+            r, s = next_id, next_id+1
+            next_id += 2
+            path = [mu[au], mu[bu], mu[cu], r, s, mv[av], mv[bv], mv[cv]]
+            edge_tets = [
+                tuple(sorted((Pid, Qid, a, b)))
+                for a, b in zip(path, path[1:])
+            ]
+            for j, tet in enumerate(edge_tets):
+                if j in (2, 3, 4):
+                    z = next_id
+                    next_id += 1
+                    for face in combinations(tet, 3):
+                        handle_tets.append(tuple(sorted((z,) + face)))
+                else:
+                    handle_tets.append(tet)
+            handle_tets.append(tuple(sorted((Qid, mu[au], mu[bu], mu[cu]))))
+            handle_tets.append(tuple(sorted((Pid, mv[av], mv[bv], mv[cv]))))
 
-    cert={
-        "status":"PASS_GLOBAL_PL_HANDLEBODY_DOUBLE",
-        "construction":{
-            "q6_vertices":64,"q6_edges":192,"q6_squares":240,
-            "blocks":64,"handles":192,
-            "local_link_vertices":32,"local_link_triangles":60,
-            "handle_tetrahedra":len(handles),"handlebody_tetrahedra":len(H),
-            "double_tetrahedra":len(double_tets),
-            "handlebody_euler_characteristic":chi_H,
-            "boundary_surface":boundary_surface,
+    H = set(block_tets + handle_tets)
+    assert len(H) == len(block_tets) + len(handle_tets), "duplicate H tetrahedra"
+    # Subdivide every interior 2-face whose vertices all lie on the boundary.
+    inc, bfaces, bverts, bedges = boundary_data(list(H))
+    all_vertices, all_edges = simplex_sets(H)
+    bad_edges = [e for e in all_edges if set(e) <= bverts and e not in bedges]
+    assert not bad_edges, ("interior edge with only boundary vertices", bad_edges[:5])
+    bad_faces = sorted(
+        f for f, ids in inc.items()
+        if len(ids) == 2 and set(f) <= bverts
+    )
+    for face in bad_faces:
+        containing = [t for t in H if set(face) <= set(t)]
+        assert len(containing) == 2, (face, len(containing))
+        z = next_id
+        next_id += 1
+        a, b, c = face
+        for tet in containing:
+            d = next(v for v in tet if v not in face)
+            H.remove(tet)
+            H.update({
+                tuple(sorted((z, a, b, d))),
+                tuple(sorted((z, b, c, d))),
+                tuple(sorted((z, c, a, d))),
+            })
+    inc, bfaces2, bverts2, bedges2 = boundary_data(list(H))
+    assert bfaces2 == bfaces and bverts2 == bverts and bedges2 == bedges
+    all_vertices, all_edges = simplex_sets(H)
+    residual_bad_edges = [e for e in all_edges if set(e) <= bverts2 and e not in bedges2]
+    residual_bad_faces = [
+        f for f, ids in inc.items()
+        if len(ids) == 2 and set(f) <= bverts2
+    ]
+    residual_bad_tets = [t for t in H if set(t) <= bverts2]
+    assert not residual_bad_edges and not residual_bad_faces and not residual_bad_tets
+
+    handlebody = audit_3manifold_with_boundary(list(H))
+    boundary = audit_surface(list(bfaces2), -256)
+    chi_H = handlebody["euler_characteristic"]
+    assert chi_H == -128, chi_H
+
+    # Double along the full boundary; all non-boundary simplices now contain
+    # an interior vertex, so the two copies do not create duplicate simplices.
+    interior_vertices = all_vertices - bverts2
+    mirror = {z: z for z in bverts2}
+    for z in sorted(interior_vertices):
+        mirror[z] = next_id
+        next_id += 1
+    double_tets = list(H) + [
+        tuple(sorted(mirror[z] for z in t)) for t in H
+    ]
+    assert len(set(double_tets)) == 2 * len(H), "double is not simplicial"
+    double_tets = list(set(double_tets))
+    closed = audit_closed_3manifold(double_tets)
+
+    # Exact induced core check.
+    actual_edges = set()
+    actual_triangles = set()
+    for tet in double_tets:
+        for e in combinations(tet, 2):
+            e = tuple(sorted(e))
+            if set(e) <= core:
+                actual_edges.add(e)
+        for tri in combinations(tet, 3):
+            tri = tuple(sorted(tri))
+            if set(tri) <= core:
+                actual_triangles.add(tri)
+    assert actual_edges == core_edges, (
+        "induced core edge mismatch", len(actual_edges), len(core_edges)
+    )
+    assert not actual_triangles, ("core contains triangles", len(actual_triangles))
+    cycle_rank = len(actual_edges) - len(core) + 1
+    assert cycle_rank == 129
+
+    # Every prefix and suffix of the st-numbering is connected in the core.
+    core_adj = defaultdict(set)
+    for a, b in core_edges:
+        core_adj[a].add(b)
+        core_adj[b].add(a)
+    prefix_suffix_connected = True
+    for r in range(1, len(core_order)+1):
+        assert connected(core_adj, set(core_order[:r])), ("prefix disconnected", r)
+    for r in range(len(core_order)):
+        assert connected(core_adj, set(core_order[r:])), ("suffix disconnected", r)
+
+    # Local PL-link test for N_W and its complement at every ambient vertex
+    # and every possible prefix cut through that vertex's core neighbours.
+    vertex_tets = defaultdict(list)
+    all_adj = defaultdict(set)
+    for tet in double_tets:
+        for z in tet:
+            vertex_tets[z].append(tet)
+        for a, b in combinations(tet, 2):
+            all_adj[a].add(b)
+            all_adj[b].add(a)
+    local_checks = 0
+    bad_neighbourhood_links = []
+    bad_complement_links = []
+    for vertex in sorted(all_adj):
+        link_triangles = [
+            tuple(z for z in tet if z != vertex)
+            for tet in vertex_tets[vertex]
+        ]
+        neighbours = sorted(
+            (z for z in all_adj[vertex] if z in core),
+            key=lambda z: core_rank[z]
+        )
+        max_cut = (
+            len(neighbours) if vertex not in core
+            else sum(core_rank[z] < core_rank[vertex] for z in neighbours)
+        )
+        for cut in range(max_cut + 1):
+            selected = set(neighbours[:cut])
+            n_link = surface_kind(star_union(link_triangles, selected))
+            c_link = surface_kind([
+                tri for tri in link_triangles
+                if not any(z in selected for z in tri)
+            ])
+            local_checks += 1
+            if n_link not in ("empty", "disk", "sphere"):
+                bad_neighbourhood_links.append((vertex, cut, n_link))
+                break
+            if c_link not in ("empty", "disk", "sphere"):
+                bad_complement_links.append((vertex, cut, c_link))
+                break
+    assert not bad_neighbourhood_links, bad_neighbourhood_links[:5]
+    assert not bad_complement_links, bad_complement_links[:5]
+
+    # H0 screen for the actual closed-star unions. This is deliberately
+    # separate from local link checks: a locally manifold complement can
+    # still have multiple global components.
+    tet_list = double_tets
+    f2t = face_incidence(tet_list)
+    dual = [set() for _ in tet_list]
+    for ids in f2t.values():
+        a, b = ids
+        dual[a].add(b)
+        dual[b].add(a)
+    min_core_rank = []
+    for tet in tet_list:
+        ranks = [core_rank[z] for z in tet if z in core]
+        min_core_rank.append(min(ranks) if ranks else 10**9)
+    h0_failures = []
+    first_h0_failure = None
+    for r in range(1, len(core_order)):
+        selected_tets = [i for i, mr in enumerate(min_core_rank) if mr < r]
+        complement_tets = [i for i, mr in enumerate(min_core_rank) if mr >= r]
+        ncomp = len(components(dual, selected_tets))
+        ccomp = len(components(dual, complement_tets))
+        if ncomp != 1 or ccomp != 1:
+            item = {"prefix_size": r, "neighbourhood_components": ncomp,
+                    "complement_components": ccomp}
+            h0_failures.append(item)
+            if first_h0_failure is None:
+                first_h0_failure = item
+
+    cert = {
+        "status": "PASS_GLOBAL_PL_DOUBLE_AND_LOCAL_STAR_LINKS",
+        "q6_core": {
+            "vertices": 64, "edges": 192, "squares": 240,
+            "subdivision_vertices": len(core), "subdivision_edges": len(core_edges),
+            "triangles": 0, "cycle_rank": cycle_rank,
+            "subdivision": "each Q6 edge is a 3-edge path",
+            "st_numbering": True,
+            "prefixes_and_suffixes_connected": prefix_suffix_connected,
         },
-        "closed_double":manifold,
-        "induced_core":{
-            "vertices":len(core),"edges":len(actual_edges),"triangles":0,
-            "subdivision":"each Q6 edge subdivided into three edges",
-            "cycle_rank":cycle_rank,"all_vertices_in_closed_double_interior":True,
+        "local_link": {
+            "vertices": len(local_vertices), "edges": 0,
+            "triangles": len(local_faces), "euler_characteristic": 2,
+            "six_pairwise_disjoint_corner_ports": True,
+            "port_centers_interior_after_gluing": True,
         },
-        "core_vertex_link_star_checks":core_link_checks,
-        "scope":"global PL manifold and induced core certified; full Adiprasito railway Conditions (1)-(4), all ambient-vertex initial-segment neighborhoods, metro maps, and Lefschetz/envelope gates remain OPEN"
+        "handlebody": {
+            **handlebody,
+            "handles": 192,
+            "handle_tetrahedra_before_face_repair": len(handle_tets),
+            "interior_faces_subdivided_for_simplicial_double": len(bad_faces),
+            "boundary_surface": boundary,
+            "euler_characteristic": chi_H,
+        },
+        "closed_double": closed,
+        "induced_core_exact": True,
+        "ambient_initial_star_link_checks": local_checks,
+        "neighbourhood_link_failures": len(bad_neighbourhood_links),
+        "complement_link_failures": len(bad_complement_links),
+        "h0_prefix_gate": {
+            "status": "OPEN_ORDER_FAIL" if h0_failures else "PASS",
+            "proper_prefixes_checked": len(core_order)-1,
+            "failing_prefixes": len(h0_failures),
+            "first_failure": first_h0_failure,
+            "note": "H0 injectivity requires connected neighbourhood and complement; local link tests alone do not prove it.",
+        },
+        "scope": "global PL 3-manifold and induced subdivided Q6 core certified; this st-order passes all local link tests but does not yet satisfy the global H0 complement gate, so no Adiprasito metro or Theorem 9.2 application is claimed"
     }
-    with open("q6_global_split_port_double_certificate.json","w") as f:
-        json.dump(cert,f,indent=2)
+    with open("q6_global_split_port_double_certificate.json", "w") as f:
+        json.dump(cert, f, indent=2)
     print("Q6 GLOBAL SPLIT-PORT HANDLEBODY DOUBLE: PASS")
-    print(f"64 blocks + 192 handles; handlebody tetrahedra={len(H)}; double tetrahedra={len(double_tets)}")
-    print(f"closed orientable PL 3-manifold: {manifold['vertices']} vertices, chi=0")
-    print(f"boundary genus 129 (chi={boundary_surface['euler_characteristic']}); handlebody chi={chi_H}")
-    print(f"induced interior core: {len(core)} vertices, {len(actual_edges)} edges, 0 triangles, cycle rank={cycle_rank}")
-    print(f"core-vertex local star interval checks={core_link_checks}")
-    print("OPEN: full ambient railway, Conditions (1)-(4), metro maps, envelope and Lefschetz")
+    print(f"handlebody: {len(H)} tetrahedra, chi={chi_H}, boundary chi=-256")
+    print(f"double: {closed['vertices']} vertices, {closed['tetrahedra']} tetrahedra, chi=0")
+    print(f"induced core: {len(core)} vertices, {len(core_edges)} edges, 0 triangles, cycle rank={cycle_rank}")
+    print(f"ambient initial-star local link checks: {local_checks}; failures=0")
+    print(f"H0 gate: {len(h0_failures)} failing proper prefixes; first={first_h0_failure}")
+    print("OPEN: find a star order/relative subdivision with connected complements, then verify railway conditions and envelope")
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()
