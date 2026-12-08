@@ -1,0 +1,38 @@
+name: Q6 regular-neighborhood double triangulation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/audits/q6_regular_neighborhood_double.py"
+      - "docs/Q6_REGULAR_NEIGHBORHOOD_DOUBLE.md"
+      - ".github/workflows/q6-regular-neighborhood-double.yml"
+  push:
+    branches: [main, "audit/adiprasito-c4-s3-envelope-setup"]
+    paths:
+      - "scripts/audits/q6_regular_neighborhood_double.py"
+      - "docs/Q6_REGULAR_NEIGHBORHOOD_DOUBLE.md"
+      - ".github/workflows/q6-regular-neighborhood-double.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  triangulate-and-certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate the double and certify all simplicial links
+        run: |
+          python scripts/audits/q6_regular_neighborhood_double.py q6-regular-neighborhood-double.tri | tee q6-regular-neighborhood-double.txt
+      - name: Upload triangulation and exact certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-regular-neighborhood-double
+          path: |
+            q6-regular-neighborhood-double.tri
+            q6-regular-neighborhood-double.txt
+          if-no-files-found: error
+          retention-days: 90
