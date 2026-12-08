@@ -349,14 +349,10 @@ def main():
     for pu,qv in opposite_port.items():
         tris=[tuple(z for z in t if z!=pu) for t in vertex_tets[pu]]
         # Global order puts all apexes before all port vertices.
-        for selected in (set(),{apex[next(w for w in range(64) if apex[w] in {
-            z for t in vertex_tets[pu] for z in t
-        } and pu in t)]}):
-            pass
-        kind1=audit_disk_or_sphere(star_union(tris,{z for z in tris and []}))
         # Exact two-neighbour order: block apex first, opposite port second.
         w=next(w for w in range(64) if pu in [port_global[(w,q)] for q in q6_neighbors(w)])
-        assert kind1=="empty"
+        kind0=audit_disk_or_sphere(star_union(tris,set()))
+        assert kind0=="empty"
         assert audit_disk_or_sphere(star_union(tris,{apex[w]}))=="disk"
         assert audit_disk_or_sphere(star_union(tris,{apex[w],qv}))=="disk"
         core_link_checks+=2
