@@ -176,13 +176,33 @@ def surface_kind(triangles):
 
 
 def audit_surface(triangles, expected_chi):
-    kind = surface_kind(triangles)
-    assert kind == "sphere", ("boundary surface is not S2", kind)
-    vertices = {v for t in triangles for v in t}
-    edges = {tuple(sorted(e)) for t in triangles for e in combinations(t, 2)}
-    chi = len(vertices) - len(edges) + len(triangles)
+    triangles = [tuple(sorted(t)) for t in triangles]
+    edge_inc = defaultdict(list)
+    vlinks = defaultdict(list)
+    vertices = set()
+    for i, tri in enumerate(triangles):
+        vertices.update(tri)
+        for e in combinations(tri, 2):
+            edge_inc[tuple(sorted(e))].append(i)
+        for v in tri:
+            vlinks[v].append(tuple(z for z in tri if z != v))
+    assert all(len(ids) == 2 for ids in edge_inc.values()), "boundary not closed"
+    dual = defaultdict(set)
+    for ids in edge_inc.values():
+        a, b = ids
+        dual[a].add(b)
+        dual[b].add(a)
+    assert connected(dual, set(range(len(triangles)))), "boundary disconnected"
+    for v, local in vlinks.items():
+        adj = defaultdict(set)
+        for a, b in local:
+            adj[a].add(b)
+            adj[b].add(a)
+        assert all(len(adj[z]) == 2 for z in adj), ("boundary vertex link", v)
+        assert connected(adj, set(adj)), ("boundary vertex link disconnected", v)
+    chi = len(vertices) - len(edge_inc) + len(triangles)
     assert chi == expected_chi, (chi, expected_chi)
-    return {"vertices": len(vertices), "edges": len(edges),
+    return {"vertices": len(vertices), "edges": len(edge_inc),
             "triangles": len(triangles), "euler_characteristic": chi}
 
 
@@ -401,11 +421,12 @@ def main():
     st_idx = st_numbering(adj, index[s_vertex], index[t_vertex])
     core_order = [core_list[i] for i in st_idx]
     core_rank = {v: i for i, v in enumerate(core_order)}
-    assert all(
-        any(core_rank[n] < core_rank[v] for n in adj[index[v]] and [core_list[z] for z in adj[index[v]]])
-        and any(core_rank[n] > core_rank[v] for n in adj[index[v]] and [core_list[z] for z in adj[index[v]]])
-        for v in core if v not in (s_vertex, t_vertex)
-    ), "st-numbering neighbour condition"
+    for v in core:
+        if v in (s_vertex, t_vertex):
+            continue
+        neighbours = [core_list[z] for z in adj[index[v]]]
+        assert any(core_rank[n] < core_rank[v] for n in neighbours)
+        assert any(core_rank[n] > core_rank[v] for n in neighbours)
 
     port_order = {
         w: sorted(q6_neighbors(w), key=lambda q: core_rank[port_id[(w, q)]])
