@@ -1,0 +1,68 @@
+{
+  "absolute_cohomology": {
+    "0": 1,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+  },
+  "relative_dims": {
+    "0": 22,
+    "1": 96,
+    "2": 165,
+    "3": 140,
+    "4": 60,
+    "5": 12,
+    "6": 1
+  },
+  "relative_cohomology_dims": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+  },
+  "A_subcomplex_violations": 0,
+  "wall_rel_cocycle_err": 1.0,
+  "omega_wall_proj_norm": 8.546547739343037,
+  "wall_class_residual_in_H2rel": 4.1178297365396785,
+  "lefschetz_wall": {
+    "omega_cocycle_err": 3.7816971776294395e-16,
+    "maps": {
+      "0": {
+        "dim_Hk": 0,
+        "dim_Hk2": 74,
+        "rank_L": 0,
+        "iso": false
+      },
+      "1": {
+        "dim_Hk": 22,
+        "dim_Hk2": 91,
+        "rank_L": 22,
+        "iso": false
+      },
+      "2": {
+        "dim_Hk": 74,
+        "dim_Hk2": 49,
+        "rank_L": 49,
+        "iso": false
+      },
+      "3": {
+        "dim_Hk": 91,
+        "dim_Hk2": 11,
+        "rank_L": 0,
+        "iso": false
+      },
+      "4": {
+        "dim_Hk": 49,
+        "dim_Hk2": 0,
+        "rank_L": 0,
+        "iso": false
+      }
+    }
+  }
+}
