@@ -111,6 +111,33 @@ def verify_complex():
             incidences[ordered_pair(*edge)] += 1
     assert set(incidences.values()) == {2}
 
+    # Every vertex link is a single cycle (the local PL-manifold condition).
+    for p in VERTICES:
+        link_edges = set()
+        for face in FACES:
+            if p in face:
+                other = [q for q in face if q != p]
+                link_edges.add(ordered_pair(other[0], other[1]))
+        link_vertices = {q for edge in link_edges for q in edge}
+        degrees = {
+            q: sum(q in edge for edge in link_edges)
+            for q in link_vertices
+        }
+        assert len(link_vertices) >= 3
+        assert all(degree == 2 for degree in degrees.values())
+        start = next(iter(link_vertices))
+        reached = {start}
+        frontier = [start]
+        while frontier:
+            current = frontier.pop()
+            for edge in link_edges:
+                if current in edge:
+                    neighbor = edge[0] if edge[1] == current else edge[1]
+                    if neighbor not in reached:
+                        reached.add(neighbor)
+                        frontier.append(neighbor)
+        assert reached == link_vertices
+
     # The induced subcomplex on v_0,...,v_3 has precisely the four C4 edges.
     W = {(j, 0) for j in range(4)}
     induced_edges = {e for e in EDGES if e[0] in W and e[1] in W}
