@@ -16,6 +16,10 @@ from collections import defaultdict
 from itertools import combinations
 import json
 
+import numpy as np
+import scipy.sparse as sp
+from scipy.sparse.csgraph import connected_components
+
 
 def connected(adj, nodes):
     """Return connectivity of the induced subgraph on nodes."""
@@ -390,6 +394,305 @@ def star_union(link_triangles, selected):
     return [t for t in link_triangles if any(v in selected for v in t)]
 
 
+
+def relative_star_regularization(double_tets, core, core_edges, core_order, core_rank):
+    """Relative subdivision preserving local star bands while opening H0 corridors.
+
+    Protect the common link edges of consecutive core-neighbour stars, together
+    with their incident tetrahedra. Subdivide every other edge/face/tetrahedron
+    relatively: protected simplices stay fixed; each unprotected face is fanned
+    from a new face centre and each unprotected tetrahedron is coned from a new
+    interior centre to its triangulated boundary.
+    """
+    orig_tets = sorted(set(tuple(sorted(t)) for t in double_tets))
+    orig_faces = sorted({
+        tuple(sorted(t[:i] + t[i+1:]))
+        for t in orig_tets for i in range(4)
+    })
+    orig_edges = sorted({
+        tuple(sorted(e))
+        for t in orig_tets for e in combinations(t, 2)
+    })
+
+    # Determine the shared link edge for every consecutive pair of core
+    # neighbours. Its corresponding 2-face is protected from subdivision.
+    vertex_tets_orig = defaultdict(list)
+    adj_orig = defaultdict(set)
+    for tet in orig_tets:
+        for v in tet:
+            vertex_tets_orig[v].append(tet)
+        for a, b in combinations(tet, 2):
+            adj_orig[a].add(b)
+            adj_orig[b].add(a)
+
+    protected_triangles = set()
+    for vertex in core:
+        neighbours = sorted(
+            (z for z in adj_orig[vertex] if z in core),
+            key=lambda z: core_rank[z]
+        )
+        link_triangles = [
+            tuple(z for z in tet if z != vertex)
+            for tet in vertex_tets_orig[vertex]
+        ]
+        for left, right in zip(neighbours, neighbours[1:]):
+            left_star = [tri for tri in link_triangles if left in tri]
+            right_star = [tri for tri in link_triangles if right in tri]
+            left_edges = {
+                tuple(sorted(e))
+                for tri in left_star for e in combinations(tri, 2)
+            }
+            right_edges = {
+                tuple(sorted(e))
+                for tri in right_star for e in combinations(tri, 2)
+            }
+            shared = sorted(left_edges & right_edges)
+            assert shared, (
+                "consecutive core-neighbour stars have no common link edge",
+                vertex, left, right
+            )
+            protected_triangles.add(
+                tuple(sorted((vertex,) + shared[0]))
+            )
+
+    original_face_to_tets = face_incidence(orig_tets)
+    protected_tet_indices = set()
+    for face in protected_triangles:
+        ids = original_face_to_tets[face]
+        assert len(ids) == 2, ("protected band face not interior", face)
+        protected_tet_indices.update(ids)
+    protected_tets = {orig_tets[i] for i in protected_tet_indices}
+
+    # Keep every face/edge of a protected tetrahedron fixed so adjacent
+    # subdivided tetrahedra induce exactly the same boundary triangulation.
+    protected_faces = set(protected_triangles)
+    protected_edges = set(tuple(sorted(e)) for e in core_edges)
+    for tet in protected_tets:
+        for i in range(4):
+            face = tuple(sorted(tet[:i] + tet[i+1:]))
+            protected_faces.add(face)
+        protected_edges.update(
+            tuple(sorted(e)) for e in combinations(tet, 2)
+        )
+
+    next_vertex = max(max(t) for t in orig_tets) + 1
+    edge_midpoint = {}
+    for edge in orig_edges:
+        if edge not in protected_edges:
+            edge_midpoint[edge] = next_vertex
+            next_vertex += 1
+    face_centre = {}
+    for face in orig_faces:
+        if face not in protected_faces:
+            face_centre[face] = next_vertex
+            next_vertex += 1
+    tet_centre = {}
+    for tet in orig_tets:
+        if tet not in protected_tets:
+            tet_centre[tet] = next_vertex
+            next_vertex += 1
+
+    face_triangles = {}
+    for face in orig_faces:
+        if face in protected_faces:
+            face_triangles[face] = [face]
+            continue
+        a, b, c = face
+        cycle = [a]
+        for edge, following in (
+            ((a, b), b), ((b, c), c), ((a, c), a)
+        ):
+            edge = tuple(sorted(edge))
+            if edge not in protected_edges:
+                cycle.append(edge_midpoint[edge])
+            cycle.append(following)
+        cycle = cycle[:-1]
+        centre = face_centre[face]
+        face_triangles[face] = [
+            tuple(sorted((centre, cycle[i], cycle[(i+1) % len(cycle)])))
+            for i in range(len(cycle))
+        ]
+
+    relative_tets = []
+    for tet in orig_tets:
+        if tet in protected_tets:
+            relative_tets.append(tet)
+            continue
+        centre = tet_centre[tet]
+        for i in range(4):
+            face = tuple(sorted(tet[:i] + tet[i+1:]))
+            for tri in face_triangles[face]:
+                relative_tets.append(tuple(sorted((centre,) + tri)))
+    assert len(set(relative_tets)) == len(relative_tets), "relative subdivision has duplicate tetrahedra"
+
+    # Vectorized exact face-incidence and dual graph construction.
+    tet_array = np.asarray(relative_tets, dtype=np.int32)
+    n_tets = len(tet_array)
+    faces_array = np.concatenate((
+        tet_array[:, [1, 2, 3]],
+        tet_array[:, [0, 2, 3]],
+        tet_array[:, [0, 1, 3]],
+        tet_array[:, [0, 1, 2]],
+    ), axis=0)
+    owners = np.tile(np.arange(n_tets, dtype=np.int32), 4)
+    faces_array.sort(axis=1)
+    face_order = np.lexsort((
+        faces_array[:, 2], faces_array[:, 1], faces_array[:, 0]
+    ))
+    sorted_faces = faces_array[face_order]
+    sorted_owners = owners[face_order]
+    changes = np.any(sorted_faces[1:] != sorted_faces[:-1], axis=1)
+    starts = np.r_[0, np.flatnonzero(changes) + 1]
+    ends = np.r_[starts[1:], len(sorted_faces)]
+    incidence = ends - starts
+    assert np.all(incidence == 2), "relative subdivision is not a closed 3-pseudomanifold"
+
+    first_owner = sorted_owners[starts]
+    second_owner = sorted_owners[ends - 1]
+    dual = sp.coo_matrix(
+        (
+            np.ones(2 * len(first_owner), dtype=np.int8),
+            (
+                np.r_[first_owner, second_owner],
+                np.r_[second_owner, first_owner],
+            ),
+        ),
+        shape=(n_tets, n_tets),
+    ).tocsr()
+
+    # Each small tetrahedron is in N_W iff it contains a core vertex whose
+    # st-number is below the prefix cut.
+    rank_array = np.full(int(tet_array.max()) + 1, 10**9, dtype=np.int32)
+    for vertex in core:
+        rank_array[vertex] = core_rank[vertex]
+    min_rank = rank_array[tet_array].min(axis=1)
+    h0_failures = []
+    for cut in range(1, len(core_order)):
+        complement_mask = min_rank >= cut
+        neighbourhood_mask = ~complement_mask
+        complement_components = connected_components(
+            dual[complement_mask][:, complement_mask],
+            directed=False, return_labels=False
+        )
+        neighbourhood_components = connected_components(
+            dual[neighbourhood_mask][:, neighbourhood_mask],
+            directed=False, return_labels=False
+        )
+        if complement_components != 1 or neighbourhood_components != 1:
+            h0_failures.append({
+                "prefix_size": cut,
+                "neighbourhood_components": int(neighbourhood_components),
+                "complement_components": int(complement_components),
+            })
+    assert not h0_failures, h0_failures[:5]
+
+    # Exhaustive local link tests. Vertices with no core neighbours still get
+    # a full S2-link check; all other vertices are tested at every prefix cut.
+    vertex_tets = defaultdict(list)
+    core_neighbours = defaultdict(set)
+    for tet in relative_tets:
+        core_vertices = [z for z in tet if z in core]
+        for vertex in tet:
+            vertex_tets[vertex].append(tet)
+            core_neighbours[vertex].update(
+                z for z in core_vertices if z != vertex
+            )
+
+    local_checks = 0
+    neighbourhood_failures = []
+    complement_failures = []
+    full_vertex_links = 0
+    all_vertices = sorted(vertex_tets)
+    for vertex in all_vertices:
+        link_triangles = [
+            tuple(z for z in tet if z != vertex)
+            for tet in vertex_tets[vertex]
+        ]
+        neighbours = sorted(
+            core_neighbours[vertex],
+            key=lambda z: core_rank[z]
+        )
+        if not neighbours and vertex not in core:
+            assert surface_kind(link_triangles) == "sphere", (
+                "non-core vertex link is not S2", vertex
+            )
+            full_vertex_links += 1
+            continue
+        max_cut = (
+            len(neighbours) if vertex not in core
+            else sum(core_rank[z] < core_rank[vertex] for z in neighbours)
+        )
+        for cut in range(max_cut + 1):
+            selected = set(neighbours[:cut])
+            n_link = surface_kind(star_union(link_triangles, selected))
+            c_link = surface_kind([
+                tri for tri in link_triangles
+                if not any(z in selected for z in tri)
+            ])
+            local_checks += 1
+            if n_link not in ("empty", "disk", "sphere"):
+                neighbourhood_failures.append((vertex, cut, n_link))
+                break
+            if c_link not in ("empty", "disk", "sphere"):
+                complement_failures.append((vertex, cut, c_link))
+                break
+        assert not neighbourhood_failures, neighbourhood_failures[:5]
+        assert not complement_failures, complement_failures[:5]
+
+    # The core remains exactly the same induced graph: no new core vertices,
+    # edges or triangles are introduced by this relative subdivision.
+    actual_core_edges = set()
+    actual_core_triangles = set()
+    for tet in relative_tets:
+        for edge in combinations(tet, 2):
+            edge = tuple(sorted(edge))
+            if edge[0] in core and edge[1] in core:
+                actual_core_edges.add(edge)
+        for tri in combinations(tet, 3):
+            tri = tuple(sorted(tri))
+            if all(z in core for z in tri):
+                actual_core_triangles.add(tri)
+    assert actual_core_edges == set(core_edges)
+    assert not actual_core_triangles
+
+    # Exact simplex counts.
+    vertex_count = int(np.unique(tet_array).size)
+    edge_array = np.concatenate((
+        tet_array[:, [0, 1]], tet_array[:, [0, 2]],
+        tet_array[:, [0, 3]], tet_array[:, [1, 2]],
+        tet_array[:, [1, 3]], tet_array[:, [2, 3]],
+    ), axis=0)
+    edge_array.sort(axis=1)
+    edge_count = int(np.unique(edge_array, axis=0).shape[0])
+    face_count = int(len(starts))
+    euler = vertex_count - edge_count + face_count - n_tets
+    assert euler == 0, ("relative subdivision Euler characteristic", euler)
+
+    return {
+        "status": "PASS_RELATIVE_STAR_H0_AND_LOCAL_LINKS",
+        "protected_band_triangles": len(protected_triangles),
+        "protected_tetrahedra": len(protected_tets),
+        "protected_faces": len(protected_faces),
+        "protected_edges": len(protected_edges),
+        "relative_subdivision": "protected band tets unchanged; all other tets coned from interior centres over relatively triangulated faces",
+        "vertices": vertex_count,
+        "edges": edge_count,
+        "triangles": face_count,
+        "tetrahedra": n_tets,
+        "euler_characteristic": euler,
+        "core_vertices": len(core),
+        "core_edges": len(core_edges),
+        "core_triangles": 0,
+        "core_cycle_rank": len(core_edges) - len(core) + 1,
+        "proper_prefixes_checked": len(core_order) - 1,
+        "h0_failures": len(h0_failures),
+        "local_link_cuts": local_checks,
+        "full_links_checked_for_vertices_without_core_neighbours": full_vertex_links,
+        "neighbourhood_link_failures": len(neighbourhood_failures),
+        "complement_link_failures": len(complement_failures),
+        "scope": "all proper-prefix H0 maps and local manifold-link cuts pass; strong deformation retractions, full Condition (3) homotopy equivalences, degree-two envelope and Lefschetz gates remain OPEN",
+    }
+
 def main():
     local_vertices, local_faces, p, x, ports, centers = local_link()
     assert len(local_vertices) == 32 and len(local_faces) == 60
@@ -649,8 +952,12 @@ def main():
             if first_h0_failure is None:
                 first_h0_failure = item
 
+    relative_star_certificate = relative_star_regularization(
+        double_tets, core, core_edges, core_order, core_rank
+    )
+
     cert = {
-        "status": "PASS_GLOBAL_PL_DOUBLE_AND_LOCAL_STAR_LINKS",
+        "status": "PASS_GLOBAL_PL_DOUBLE_AND_RELATIVE_STAR_H0_LOCAL_LINKS",
         "q6_core": {
             "vertices": 64, "edges": 192, "squares": 240,
             "subdivision_vertices": len(core), "subdivision_edges": len(core_edges),
@@ -678,14 +985,15 @@ def main():
         "ambient_initial_star_link_checks": local_checks,
         "neighbourhood_link_failures": len(bad_neighbourhood_links),
         "complement_link_failures": len(bad_complement_links),
-        "h0_prefix_gate": {
+        "unrefined_h0_prefix_gate": {
             "status": "OPEN_ORDER_FAIL" if h0_failures else "PASS",
             "proper_prefixes_checked": len(core_order)-1,
             "failing_prefixes": len(h0_failures),
             "first_failure": first_h0_failure,
             "note": "H0 injectivity requires connected neighbourhood and complement; local link tests alone do not prove it.",
         },
-        "scope": "global PL 3-manifold and induced subdivided Q6 core certified; this st-order passes all local link tests but does not yet satisfy the global H0 complement gate, so no Adiprasito metro or Theorem 9.2 application is claimed"
+        "relative_star_regularization": relative_star_certificate,
+        "scope": "global PL 3-manifold and induced subdivided Q6 core certified; relative subdivision passes all proper-prefix H0 maps and local link cuts; strong deformation retractions, full Condition (3), envelope and Lefschetz gates remain OPEN"
     }
     with open("q6_global_split_port_double_certificate.json", "w") as f:
         json.dump(cert, f, indent=2)
@@ -695,7 +1003,12 @@ def main():
     print(f"induced core: {len(core)} vertices, {len(core_edges)} edges, 0 triangles, cycle rank={cycle_rank}")
     print(f"ambient initial-star local link checks: {local_checks}; failures=0")
     print(f"H0 gate: {len(h0_failures)} failing proper prefixes; first={first_h0_failure}")
-    print("OPEN: find a star order/relative subdivision with connected complements, then verify railway conditions and envelope")
+    print("relative star regularization: PASS")
+    print(f"protected bands: {relative_star_certificate['protected_band_triangles']} triangles, {relative_star_certificate['protected_tetrahedra']} tetrahedra")
+    print(f"relative complex: {relative_star_certificate['vertices']} vertices, {relative_star_certificate['edges']} edges, {relative_star_certificate['triangles']} triangles, {relative_star_certificate['tetrahedra']} tetrahedra")
+    print(f"relative H0 prefixes: {relative_star_certificate['proper_prefixes_checked']}; failures={relative_star_certificate['h0_failures']}")
+    print(f"relative local link cuts: {relative_star_certificate['local_link_cuts']}; failures=0")
+    print("OPEN: exact strong deformation retractions, full Condition (3) homotopy equivalences, degree-two envelope and Lefschetz gates")
 
 
 if __name__ == "__main__":
