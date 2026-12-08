@@ -1,6 +1,8 @@
 import numpy as np
 import pytest
 
+from src.rgs_q6_equivariant_cochains import build_q6_cochain_complex
+
 from src.q6_two_sheet_dirac import (
     build_q6_two_sheet_dirac,
     derive_q6_spin_links_from_lorentz_connection,
@@ -157,11 +159,7 @@ def test_pure_spatial_rotation_reduces_to_gamma_connection():
     result = derive_q6_spin_links_from_lorentz_connection(x, omega, 0.7)
     edges = result["integrated_ashtekar_barbero"]
     for s in range(2):
-        for e, (i, j, _d) in enumerate(
-            __import__("src.rgs_q6_equivariant_cochains", fromlist=[
-                "build_q6_cochain_complex"
-            ]).build_q6_cochain_complex()["edges"]
-        ):
+        for e, (i, j, _d) in enumerate(build_q6_cochain_complex()["edges"]):
             dx1 = x[j, 0] - x[i, 0]
             expected_integral = np.array([a * dx1, 0.0, 0.0])
             assert np.allclose(edges[s, e], expected_integral, atol=1e-12)
@@ -184,11 +182,7 @@ def test_pure_boost_contributes_gamma_times_extrinsic_curvature():
     omega[:, :, 1, 0, 2] = -k
     result = derive_q6_spin_links_from_lorentz_connection(x, omega, gamma)
     for s in range(2):
-        for e, (i, j, _d) in enumerate(
-            __import__("src.rgs_q6_equivariant_cochains", fromlist=[
-                "build_q6_cochain_complex"
-            ]).build_q6_cochain_complex()["edges"]
-        ):
+        for e, (i, j, _d) in enumerate(build_q6_cochain_complex()["edges"]):
             dx2 = x[j, 1] - x[i, 1]
             assert np.allclose(
                 result["integrated_ashtekar_barbero"][s, e],
