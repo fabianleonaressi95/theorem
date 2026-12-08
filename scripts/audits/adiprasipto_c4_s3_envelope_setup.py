@@ -118,7 +118,7 @@ def main():
     print("C4 is induced on vertices 0..3: PASS")
     print(f"free-sum realization rank=4; nonzero tetrahedron determinants={len(dets)}/{len(maximal)}: PASS")
     print("ambient candidate is a combinatorial 3-sphere in R^4: PASS")
-    print("NOT YET CONSTRUCTED: subdivided hypersurface S and envelope E_C4")
+    print("EXPLICIT ENVELOPE: E_C4 = C4 * {a} is audited by adiprasipto_c4_cone_disk_envelope.py")
 
 if __name__ == "__main__":
     main()
