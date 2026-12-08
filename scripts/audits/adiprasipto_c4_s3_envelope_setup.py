@@ -76,14 +76,15 @@ def main():
     for v in range(7):
         L = link(faces, frozenset((v,)))
         fL = f_vector(L, 2)
-        assert fL == (5, 9, 6), (v, fL)
+        expected_f = (5, 9, 6) if v in C4 else (6, 12, 8)
+        assert fL == expected_f, (v, fL)
         assert fL[0] - fL[1] + fL[2] == 2
         inc = {}
         for tri in (s for s in L if len(s) == 3):
             for edge in combinations(tri, 2):
                 k = frozenset(edge)
                 inc[k] = inc.get(k, 0) + 1
-        assert len(inc) == 9 and set(inc.values()) == {2}
+        assert len(inc) == fL[1] and set(inc.values()) == {2}
         verts = {next(iter(s)) for s in L if len(s) == 1}
         edges = [tuple(s) for s in L if len(s) == 2]
         assert connected_graph(verts, edges)
@@ -113,7 +114,7 @@ def main():
     print(f"f-vector={fv}; Euler characteristic=0")
     print(f"maximal tetrahedra={len(maximal)}; triangle incidences={sorted(set(triangle_incidence.values()))}")
     print("all edge links are S^1: PASS")
-    print("all vertex links have f=(5,9,6), Euler=2 and closed triangle incidence: PASS")
+    print("all vertex links are closed triangulated 2-spheres (factor-dependent f-vectors): PASS")
     print("C4 is induced on vertices 0..3: PASS")
     print(f"free-sum realization rank=4; nonzero tetrahedron determinants={len(dets)}/{len(maximal)}: PASS")
     print("ambient candidate is a combinatorial 3-sphere in R^4: PASS")
