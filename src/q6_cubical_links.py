@@ -129,8 +129,8 @@ def doubled_simplex_link(face: Face) -> Dict[str, object]:
         chain_data = {"cell_counts": tuple(), "boundary_ranks": tuple(),
                       "betti_f2": tuple()}
         euler = 0
-        is_sphere_by_construction = False
-        homology_matches_sphere = False
+        is_sphere_by_construction = True  # empty link is S^{-1} in the augmented convention
+        homology_matches_sphere = None  # reduced H_{-1} is not stored in the ordinary chain tuple
     else:
         f_vector = ((2,) if d == 0 else
                     tuple(comb(d + 1, j + 1) for j in range(d)) + (2,))
