@@ -132,6 +132,28 @@ triangulation, Condition (2) on (partial H), Condition (3) and its local
 link equivalences, hereditary recursion, or the degree-two envelope
 identity (4). The full hereditary octavian métro remains OPEN.
 
+## 3C. Star-adapted triangulation and first local repair obstruction
+
+A second, star-adapted PL model is now added. It is an alternative triangulation of the same genus-129 handlebody type, not a subdivision-identification with the earlier 184,320-tetrahedron model.
+
+Construction:
+- a triangulated link sphere (L\cong S^2) has six pairwise disjoint triangular port disks;
+- each of the 64 Q6 vertices is the apex of a cone (v*L_v), hence its closed star is a 3-ball;
+- for each of the 192 Q6 edges, the corresponding port disks are glued with reversed boundary orientation;
+- the 64 core vertices and 192 core edges form an induced 1-dimensional Q6 subcomplex;
+- (U) has 1,024 vertices, 3,008 tetrahedra, (chi(U)=-128), and (chi(\partial U)=-256), hence genus 129;
+- the double has 6,016 tetrahedra and passes closed-manifold and orientability checks.
+
+Exact audit:
+- `scripts/audits/q6_star_adapted_railway_obstruction.py`
+- `docs/Q6_STAR_ADAPTED_RAILWAY_OBSTRUCTION.md`
+- CI [run 48168184262](https://github.com/fabianleonaressi95/theorem/actions/runs/48168184262): PASS.
+
+The audit checks all 63 Gray prefixes/suffixes, connectedness of the naive star unions and complements, and that all 63 boundary traces are PL subsurfaces. It also exposes a genuine obstruction: at the third prefix
+(W_3=\{0,1,3\}), the outside vertex (2) has two selected neighbours (0 and 3). Their port disks are disjoint in (L_2), so the link of vertex 2 in the naive closed-star union has two components. Thus this union is not yet a 3-manifold with boundary. The complementary piece has the corresponding local defect.
+
+This is precisely the link-repair step described in Adiprasito §7.1: the cubical midpoint decomposition from §3B is not enough to establish the simplicial star condition. The star-adapted model now makes the local port geometry explicit and identifies the first prefix where a repair is required. The repair itself, the full hereditary Condition (3), and the degree-two envelope identity remain OPEN.
+
 ## 4. Exact algebraic certificate after the railway gate
 
 For the resulting simplicial 3-manifold \(M\), construct over \(\mathbb Q\):
