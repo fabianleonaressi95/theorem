@@ -8,6 +8,7 @@ on:
       - "scripts/audits/adiprasito_torus_c4_geometric_stress_bridge.py"
       - "scripts/audits/adiprasipto_c4_s3_envelope_setup.py"
       - "scripts/audits/q6_plaquette_weil_lift.py"
+      - "scripts/audits/adiprasipto_c4_cone_disk_envelope.py"
       - ".github/workflows/adiprasipto-torus-c4-degree3-pairing.yml"
   push:
     branches: [main]
@@ -49,6 +50,15 @@ jobs:
         with:
           name: adiprasipto-c4-s3-envelope-setup-certificate
           path: adiprasipto-c4-s3-envelope-setup.txt
+          if-no-files-found: error
+          retention-days: 30
+      - name: Verify explicit C4 cone-disk envelope
+        run: python scripts/audits/adiprasipto_c4_cone_disk_envelope.py | tee adiprasipto-c4-cone-disk-envelope.txt
+      - name: Upload cone-disk envelope certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: adiprasipto-c4-cone-disk-envelope-certificate
+          path: adiprasipto-c4-cone-disk-envelope.txt
           if-no-files-found: error
           retention-days: 30
       - name: Run exact Q6 plaquette / Weil-stress lift audit
