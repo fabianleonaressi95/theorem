@@ -118,18 +118,69 @@ jobs:
                 fi
 
                 identical_only=true
-                while IFS= read -r path; do
-                  [[ -z "$path" ]] && continue
-                  ours_blob="$(git rev-parse ":2:$path" 2>/dev/null || true)"
-                  theirs_blob="$(git rev-parse ":3:$path" 2>/dev/null || true)"
+                while IFS= read -r conflict_path; do
+                  [[ -z "$conflict_path" ]] && continue
+
+                  # This workflow was independently introduced on the two
+                  # stacked branches. The synchronized parent version carries
+                  # the broader Dirac/ZPE test matrix; the child version adds
+                  # the dynamic two-sheet surface tests. Merge those trigger
+                  # paths and test targets explicitly rather than choosing a side.
+                  if [[ "$conflict_path" == ".github/workflows/psu-lorentzian-q6-normal-frames.yml" ]]; then
+                    cat > "$conflict_path" <<'WORKFLOW'
+name: PSU Lorentzian Q6 normal frames
+on:
+  pull_request:
+    paths:
+      - "src/q6_dynamic_two_sheet_surface.py"
+      - "src/q6_lorentzian_q6_surface_geometry.py"
+      - "src/q6_normal_bundle_teleparallel.py"
+      - "src/q6_two_sheet_dirac.py"
+      - "src/q6_oriented_two_face_surface.py"
+      - "src/psu_er_epr_q6_entanglement.py"
+      - "src/psu_q6_zero_point_energy.py"
+      - "src/psu_q6_geometry_zpe_coupling.py"
+      - "tests/test_q6_dynamic_two_sheet_surface.py"
+      - "tests/test_q6_lorentzian_q6_surface_geometry.py"
+      - "tests/test_q6_normal_bundle_teleparallel.py"
+      - "tests/test_q6_two_sheet_dirac.py"
+      - "tests/test_q6_oriented_two_face_surface.py"
+      - "tests/test_psu_er_epr_q6_entanglement.py"
+      - "tests/test_psu_q6_zero_point_energy.py"
+      - "tests/test_psu_q6_geometry_zpe_coupling.py"
+      - "research/PSU_QLG_ASHtekar_BARBERO_Q6_DIRAC_LINKS_2026-12-08.md"
+      - "research/PSU_ORIENTED_TWO_FACE_SURFACE_2026-12-08.md"
+      - "research/PSU_ER_EPR_Q6_ENTANGLEMENT_HOLOGRAPHIC_DICTIONARY_2026-12-08.md"
+      - "research/PSU_Q6_ZERO_POINT_ENERGY_ER_EPR_2026-12-08.md"
+      - "research/PSU_QLG_Q6_GEOMETRY_DERIVED_ZPE_COUPLING_2026-12-08.md"
+      - ".github/workflows/psu-lorentzian-q6-normal-frames.yml"
+  workflow_dispatch:
+jobs:
+  lorentzian-normal-frames:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy pytest
+      - run: python -m pytest -q tests/test_q6_dynamic_two_sheet_surface.py tests/test_q6_lorentzian_q6_surface_geometry.py tests/test_q6_normal_bundle_teleparallel.py tests/test_q6_two_sheet_dirac.py tests/test_q6_oriented_two_face_surface.py tests/test_psu_er_epr_q6_entanglement.py tests/test_psu_q6_zero_point_energy.py tests/test_psu_q6_geometry_zpe_coupling.py
+WORKFLOW
+                    git add -- "$conflict_path"
+                    echo "Applied explicit semantic union for $conflict_path"
+                    continue
+                  fi
+
+                  ours_blob="$(git rev-parse ":2:$conflict_path" 2>/dev/null || true)"
+                  theirs_blob="$(git rev-parse ":3:$conflict_path" 2>/dev/null || true)"
                   if [[ -z "$ours_blob" || -z "$theirs_blob" || "$ours_blob" != "$theirs_blob" ]]; then
-                    echo "::error::Non-identical conflict at $path while merging $parent into $branch."
+                    echo "::error::Non-identical conflict at $conflict_path while merging $parent into $branch."
                     identical_only=false
                     break
                   fi
-                  echo "Identical add/add or modify/modify content; retaining shared blob: $path"
-                  git checkout --ours -- "$path"
-                  git add -- "$path"
+                  echo "Identical conflict; retaining shared blob: $conflict_path"
+                  git checkout --ours -- "$conflict_path"
+                  git add -- "$conflict_path"
                 done <<< "$conflicted_paths"
 
                 if [[ "$identical_only" != "true" ]]; then
