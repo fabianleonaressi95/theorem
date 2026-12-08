@@ -83,7 +83,7 @@ There is no contradiction between the Kähler torus and the T204 obstruction.
 - On the truncated 2-skeleton, the restricted class tested in T204 is exact and there are no degree-4 cells to support a nontrivial Lefschetz product.
 - On the opposite-face quotient \(T^6\), the 2-form is globally defined and represents a nonzero integral cohomology class. It generates a genuine Lefschetz module.
 - The rank-three Jitterbug map \(I^6\to\mathbb R^3\) still induces a degenerate pullback metric. The flat product metric on the six-dimensional torus is a separate intrinsic metric; it is not induced by the Jitterbug embedding.
-- The failed same-primal-carrier Hodge-star ansatz in T208 remains failed. Hard Lefschetz on torus cohomology does not repair or imply a discrete primal/dual Hodge-star isomorphism on the original Q6 ball.
+- The same-primal-carrier Hodge-star ansatz corrected in T208 is structurally impossible in degrees 0, 1, and 2 by the rank bounds (1, 12, 60) < (64, 192, 240); its degree-3 candidate also fails the involution test. Hard Lefschetz on torus cohomology does not repair or imply a discrete primal/dual Hodge-star isomorphism on the original Q6 ball.
 
 ## 5. What is established, and what remains open
 
