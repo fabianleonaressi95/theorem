@@ -11,6 +11,8 @@ on:
       - "data/q6/**"
       - "src/q6_cubical_links.py"
       - "tests/test_q6_cubical_links.py"
+      - "src/q6_toric_link_lefschetz.py"
+      - "tests/test_q6_toric_link_lefschetz.py"
       - "research/Q6_CUBICAL_LINKS_DOUBLE_LEFSCHETZ_2026-12-08.md"
       - ".github/workflows/q6-incidence.yml"
   pull_request:
@@ -48,7 +50,7 @@ jobs:
       - name: Run exhaustive cubical-link and topological-double tests
         run: |
           python -m pip install pytest
-          python -m pytest -q tests/test_q6_cubical_links.py
+          python -m pytest -q tests/test_q6_cubical_links.py tests/test_q6_toric_link_lefschetz.py
           python -c "from src.q6_cubical_links import certify_q6_links; print(certify_q6_links())"
 
       - name: Validate generated package and manifest hashes
