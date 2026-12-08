@@ -70,10 +70,18 @@ def test_face_exchange_and_spin_central_sign_are_distinct_actions():
     # They act on different tensor factors of C^2_face tensor C^2_spin.
     face_action = np.kron(face_swap, np.eye(2))
     spin_action = np.kron(np.eye(2), spin_minus)
+    expected_face = np.array([
+        [0, 0, 1, 0],
+        [0, 0, 0, 1],
+        [1, 0, 0, 0],
+        [0, 1, 0, 0],
+    ], dtype=complex)
+    assert np.allclose(face_action, expected_face)
+    assert np.allclose(spin_action, -np.eye(4))
     assert np.allclose(face_action @ spin_action, spin_action @ face_action)
     assert not np.allclose(face_action, spin_action)
-    assert np.allclose(face_action, np.diag([0, 0, 1, 1]) +
-                       np.diag([0, 0, 0, 0]) if False else face_action)
+    assert np.trace(face_action) == 0
+    assert np.trace(spin_action) == -4
 
 
 @pytest.mark.parametrize("axis", [[0, 0, 0], [np.nan, 0, 1], [1, 2]])
