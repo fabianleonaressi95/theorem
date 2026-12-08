@@ -14,6 +14,8 @@ The construction is deliberately star-adapted: each core vertex link is the desi
 
 Script: `scripts/audits/q6_star_adapted_railway_obstruction.py`.
 
+Successful GitHub Actions run: [48168242167](https://github.com/fabianleonaressi95/theorem/actions/runs/48168242167). Exact JSON artifact: [q6-star-adapted-railway-obstruction](https://github.com/fabianleonaressi95/theorem/actions/runs/48168242167).
+
 CI checks:
 - (U) is a PL 3-manifold with induced boundary;
 - the core is exactly the induced graph Q6: 64 vertices, 192 edges, no triangles;
