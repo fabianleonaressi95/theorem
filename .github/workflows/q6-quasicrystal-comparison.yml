@@ -1,0 +1,43 @@
+name: Q6 quasiperiodic three-model comparison
+
+on:
+  pull_request:
+    paths:
+      - "src/q6_quasiperiodic_cut_project.py"
+      - "src/q6_quasiperiodic_comparison.py"
+      - "tests/test_q6_quasiperiodic_comparison.py"
+      - "research/Q6_QUASICRYSTAL_THREE_MODEL_COMPARISON_2026-12-08.md"
+      - ".github/workflows/q6-quasicrystal-comparison.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/q6_quasiperiodic_cut_project.py"
+      - "src/q6_quasiperiodic_comparison.py"
+      - "tests/test_q6_quasiperiodic_comparison.py"
+      - "research/Q6_QUASICRYSTAL_THREE_MODEL_COMPARISON_2026-12-08.md"
+      - ".github/workflows/q6-quasicrystal-comparison.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip numpy pytest
+      - name: Run focused tests
+        run: pytest -q tests/test_q6_quasiperiodic_comparison.py
+      - name: Run three-model finite-patch comparison
+        run: python -m src.q6_quasiperiodic_comparison --bound 2 --window 0.6 --coupling 0.15 --kmax 6 --grid-size 7 --output q6_comparison_report.json
+      - name: Upload numerical report
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-quasicrystal-comparison-report
+          path: q6_comparison_report.json
+          if-no-files-found: error
