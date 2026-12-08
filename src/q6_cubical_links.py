@@ -11,8 +11,8 @@ it is NOT asserted to be the PSU throat gluing.
 """
 from __future__ import annotations
 
-from itertools import product
-from math import comb
+from itertools import combinations, product
+from math import comb, factorial
 from typing import Dict, Iterable, List, Tuple
 
 Face = Tuple[int, ...]
@@ -118,7 +118,7 @@ def _barycentric_boundary_f_vector(n_vertices: int) -> Tuple[int, ...]:
     proper_faces = tuple(
         frozenset(choice)
         for size in range(1, n_vertices)
-        for choice in __import__("itertools").combinations(range(n_vertices), size)
+        for choice in combinations(range(n_vertices), size)
     )
     counts = [0] * (n_vertices - 1)
 
@@ -180,7 +180,7 @@ def barycentric_double_link_data(dimension: int) -> Dict[str, object]:
         "f_vector": f_vector,
         "h_vector": h_vector,
         "balanced_color_class_sizes": color_classes,
-        "maximal_facets": 2 * __import__("math").factorial(dimension + 1),
+        "maximal_facets": 2 * factorial(dimension + 1),
         "h_symmetric": h_vector == tuple(reversed(h_vector)),
         "h_nonnegative": all(value >= 0 for value in h_vector),
         "h_unimodal": all(h_vector[i] <= h_vector[i + 1]
