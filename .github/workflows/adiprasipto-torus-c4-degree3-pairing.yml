@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/audits/adiprasito_torus_c4_degree3_pairing.py"
       - "scripts/audits/adiprasito_torus_c4_geometric_stress_bridge.py"
+      - "scripts/audits/adiprasipto_c4_s3_envelope_setup.py"
       - ".github/workflows/adiprasipto-torus-c4-degree3-pairing.yml"
   push:
     branches: [main]
@@ -38,6 +39,15 @@ jobs:
         with:
           name: adiprasito-c4-geometric-stress-bridge-exact-certificate
           path: adiprasito-c4-geometric-stress-bridge.txt
+          if-no-files-found: error
+          retention-days: 30
+      - name: Verify C4*C3 ambient 3-sphere
+        run: python scripts/audits/adiprasipto_c4_s3_envelope_setup.py | tee adiprasipto-c4-s3-envelope-setup.txt
+      - name: Upload ambient 3-sphere certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: adiprasipto-c4-s3-envelope-setup-certificate
+          path: adiprasipto-c4-s3-envelope-setup.txt
           if-no-files-found: error
           retention-days: 30
       - name: Upload exact certificate
