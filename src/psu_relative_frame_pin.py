@@ -34,7 +34,7 @@ def validate_orthonormal_lorentz_frames(frames, tolerance=1e-10):
         raise ValueError("tolerance must be positive and finite")
     residuals = np.max(np.abs(np.swapaxes(E, 1, 2) @ ETA @ E - ETA), axis=(1, 2))
     if np.any(residuals > tol):
-        raise ValueError("each frame must satisfy E.T @ eta @ E = eta")
+        raise ValueError("each frame must be Lorentz-orthonormal: E.T @ eta @ E = eta")
     determinants = np.linalg.det(E)
     if np.any(np.abs(np.abs(determinants) - 1.0) > 10 * tol):
         raise ValueError("Lorentz frame determinant must have unit magnitude")
