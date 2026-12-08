@@ -119,3 +119,31 @@ RESTRICTION has rank-5 equilateral shadow (W6).  The channel
 sees the throat's vertex content but not its relative
 cohomology class via this map.  A different intertwiner
 (chain-level, e.g. through ker d3) remains open.
+
+## Addendum W6c — chain-level V6 -> throat: structural orthogonality
+
+Attempted the chain-level coupling `ker d3 -> throat class`:
+
+1. `ker d3 = im d4` (dim 49): it is EXACTLY the kernel of the
+   T198 bulk-boundary isomorphism -- every element is a 3-boundary,
+   so `d3` kills it by definition.  No map through `d3` can reach
+   `H_2(K)` or `H^2(K,A)`.
+2. Cubical intersection form `J` restricted to `ker d3`: zero
+   (T204) -- isotropic.
+3. Throat-flux functional `w` = indicator of lat-crossing
+   3-cells (all 160 cross): `w . Q = 0` EXACTLY on all 49
+   dimensions.  Reason: `w` is a cocycle and `ker d3 = im d4`,
+   so the pairing vanishes identically -- not a V6-specific
+   accident but a property of the whole kernel.
+4. Vertex-incidence `P: V6 -> H^2(K,A)`: rank 0 (W6b).
+
+**Conclusion:** the T201 channel is orthogonal to the throat
+class through EVERY natural cohomological probe.  Its only
+surviving coupling is at the vertex-function level (rank-5
+equilateral shadow on the 20 equatorial vertices).  The channel
+lives in the exact/boundary part of the complex -- "bulk-trivial"
+in the strongest sense -- while the throat class lives in the
+relative cohomology.  Any future coupling must go through a
+non-coboundary operator (e.g. the product-metric Hodge star on
+C^3, not yet constructed as a chain map) or accept that V6 and
+the throat are parallel-but-orthogonal structures.
