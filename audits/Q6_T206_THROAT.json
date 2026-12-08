@@ -1,0 +1,34 @@
+{
+  "ellis": {
+    "R_throat": 1.3,
+    "R_prime_at_0": 0.0,
+    "R_second_at_0": 0.7692307692307693,
+    "minimal_surface": true,
+    "positive_second": true,
+    "throat_area": 21.237166338267002,
+    "energy_density_at_throat": -0.023543630634895757,
+    "density_finite": true,
+    "smoothness": "R depends on l^2 -> C^inf through l=0; single analytic metric joins both sheets -- NO junction conditions needed, the throat is a regular interior minimal surface, not a boundary"
+  },
+  "kerr_like": {
+    "regularity_margin_r0sq_minus_a2": 2.53,
+    "regular": true,
+    "omega_prime_throat": -0.17659242144870052,
+    "integrand_throat_finite": true,
+    "reflection_symmetric": false,
+    "note": "a=0 recovers Ellis (Omega' ~ -C/R^4 even in l); a!=0 gives asymmetric throat -- rotation breaks l->-l, consistent with Kerr-like drag"
+  },
+  "spatial_slice_topology": {
+    "Sigma": "R x S^2 (two asymptotic ends l->+-inf)",
+    "H2_generator": "throat S^2 area class [dA] = r0^2 sin th dth^dphi -- NONZERO in H^2(Sigma)=Z",
+    "significance": "the throat 2-sphere is the Poincare dual of the noncompact l-direction; its area class cannot be exact because flux through it is conserved -- the first genuinely non-exact class in the program"
+  },
+  "discrete_throat_class": {
+    "equatorial_faces": 210,
+    "class_residual_norm": 2.140872096444189,
+    "random_mean_residual": 10.401839975781595,
+    "random_max_residual": 11.062323444918794,
+    "class_nonzero": false
+  },
+  "em_link": "T205: 63% of E-energy at lat=0.  If the equatorial cochain is nonzero in H^2(K), the throat class and the EM concentration are the same cohomology class -- the PSU throat IS the Q6 equator."
+}
