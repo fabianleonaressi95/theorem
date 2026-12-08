@@ -1,0 +1,493 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.45cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  urlcolor=blue!50!black,
+  pdftitle={Q6, Discrete Exterior Calculus, and Connection-Dependent Discretizations},
+  pdfauthor={Research discussion note}
+}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{leftmargin=2em,itemsep=0.35em}
+\setlist[itemize]{leftmargin=1.6em,itemsep=0.25em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Q6 and discrete geometry}
+\rhead{\small Research discussion note}
+\cfoot{\thepage}
+
+\newcommand{\Qsix}{Q_6}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\kerop}{\operatorname{ker}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title{\textbf{Q6, Discrete Exterior Calculus, and\\
+Connection-Dependent Discretizations}\\[0.35em]
+\large A technical note on structure, curvature, stability, and refinement}
+\author{Prepared for scientific discussion with Pedro}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note describes a finite cubical-type complex, denoted by $\Qsix$, and
+sets out a focused mathematical programme concerning discrete exterior
+calculus (DEC), non-Abelian edge connections, face curvature, and stability
+under refinement. The purpose is not to claim novelty for standard cubical
+DEC constructions, Hodge operators, incidence-based Laplacians, or Maxwell
+discretizations. These are established subjects. Instead, we seek to identify
+which properties of a particular finite incidence structure are generic
+consequences of DEC and which depend on its combinatorics, metric data, or
+connection.
+
+The central question is how to formulate connection-dependent discrete
+differential and curvature operators so that stability and appropriate
+continuum limits can be proved under mesh refinement. We distinguish
+topological statements about the underlying complex from statements about
+arbitrary discrete connections, and we distinguish convergence of quadratic
+forms from convergence of kernels or low-energy eigenspaces.
+\end{abstract}
+
+\section{Purpose, scope, and use of AI}
+
+The project is AI-assisted in its research workflow. Computational tools can
+support literature analysis, symbolic exploration, code generation,
+reproducible numerical experiments, and the organization of candidate
+arguments. They do not replace mathematical proof, independent verification,
+or scientific judgement. The intended output is a mathematically checkable
+study in which claims are explicitly classified as proved, computationally
+verified, conjectural, or open.
+
+Following the advice received on the scope of DEC, we take established
+cubical DEC and finite element exterior calculus (FEEC) as the starting
+framework. We do not present the existence of cubical Hodge-star operators,
+incidence-based Laplacians, or Maxwell discretizations as new results. The
+research question is narrower: what can be rigorously established for the
+specific finite complex described below, particularly after introducing
+non-Abelian connection data?
+
+\section{The finite complex and its combinatorial data}
+
+The complex $\Qsix$ is organized combinatorially by pairs of trigrams,
+\[
+  T\times T,\qquad |T|=8,
+\]
+giving $8\cdot 8=64$ vertices. Its finite two-dimensional description has
+the following cell counts:
+\[
+  |V|=64,\qquad |E|=192,\qquad |F|=240,
+\]
+where $V$, $E$, and $F$ denote vertices, geometrical edges (with one chosen
+orientation per edge), and square faces.
+
+The vertex set is additionally organized into four sectors with sizes
+\[
+  64=1+7+7+49.
+\]
+This is a combinatorial partition associated with the paired-trigram
+description. It is not, by itself, a statement about geometric dimension,
+spectral multiplicity, or physical interpretation. Any such further
+interpretation requires a separate argument.
+
+Choose orientations for all edges and faces. Let $C^k(\Qsix;\R)$ denote
+the real cellular cochains. The ordinary coboundary maps are represented by
+\[
+ D_0:C^0(\Qsix;\R)\longrightarrow C^1(\Qsix;\R),
+ \qquad
+ D_1:C^1(\Qsix;\R)\longrightarrow C^2(\Qsix;\R),
+\]
+with matrix sizes
+\[
+ D_0\in\R^{192\times64},\qquad
+ D_1\in\R^{240\times192}.
+\]
+The boundary-of-boundary identity gives
+\[
+ \boxed{D_1D_0=0.}
+\]
+This is the discrete counterpart of $d^2=0$ and is independent of metric
+choices. It is the basic algebraic compatibility condition for the
+untwisted cochain complex.
+
+The associated graph has 64 vertices and 192 edges. A spanning tree has
+63 edges, leaving 129 non-tree edges. Attaching the 240 square-face
+relations gives a finite presentation of the fundamental group of the
+square-filled two-skeleton. The presentation construction and its
+combinatorial counts have been encoded in a GAP script. The distinction
+between constructing this presentation and independently certifying a
+group simplification is maintained throughout this note.
+
+\section{Established DEC background versus Q6-specific questions}
+
+The following distinctions are important.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.29\textwidth}X}
+\toprule
+\textbf{Topic} & \textbf{Status in the present programme}\\
+\midrule
+Cubical Hodge stars and DEC in low dimensions
+& Established framework. We intend to use standard constructions and state
+the metric, primal--dual, and boundary assumptions explicitly.\\
+Incidence-based discrete Laplacians
+& Standard once cochain inner products or Hodge matrices are specified.
+Their spectral properties depend on the complex, metric, and inner products.\\
+Maxwell-type discretizations
+& A well-developed stability and convergence literature exists. Maxwell
+systems are useful benchmarks, not a novelty claim.\\
+The finite Q6 incidence structure
+& A particular combinatorial object to be characterized. We must separate
+properties forced by general chain-complex identities from properties
+specific to this incidence pattern.\\
+Non-Abelian edge connections and refinement
+& The proposed direction: precise definitions, compatibility conditions,
+stability estimates, and convergence questions for a specified family of
+discretizations.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A comparison with Voronoi--Delaunay DEC should be question-driven. We do
+not regard it as a contest between competing discretizations: the
+Voronoi--Delaunay setting is a broader geometric framework. A useful
+comparison would identify which estimates or operator properties depend
+on cubical structure and which survive in more general primal--dual meshes.
+
+\section{Metric operators and discrete Laplacians}
+
+Given positive-definite inner products on cochains, represented by matrices
+$M_k$ on $C^k$, the adjoint of $D_k$ is
+\[
+  D_k^\ast=M_k^{-1}D_k^{\mathsf T}M_{k+1}.
+\]
+The degree-$k$ discrete Hodge Laplacian is
+\[
+  \Delta_k=D_{k-1}D_{k-1}^\ast+D_k^\ast D_k,
+\]
+with absent terms omitted at the ends of the complex. Equivalent conventions
+may reverse the order of factors according to whether boundary or
+coboundary matrices are used; domains, codomains, and inner products must
+always be stated.
+
+The incidence matrices encode the combinatorial differential and its
+topological identities. They do not, by themselves, determine a metric
+Laplacian: cochain inner products, Hodge matrices, or equivalent metric
+data are also required. This is why the combinatorial and metric layers
+should be kept separate.
+
+For a standard DEC construction, the discrete Hodge operator is determined
+by geometric data and a chosen primal--dual pairing. On cubical meshes in
+low dimensions, the dual geometry is particularly compatible with the
+primal grid. The precise discrete Hodge star and its stability constants
+must nevertheless be stated for the actual mesh family and boundary
+conditions under consideration.
+
+\section{Introducing a discrete non-Abelian connection}
+
+Let $G=\SU(2)$ or $\SU(3)$, and assign to each oriented edge $e=(v,w)$ a
+group element
+\[
+  U_e\in G,\qquad U_{\bar e}=U_e^{-1},
+\]
+where $\bar e$ denotes the oppositely oriented edge. Fix a representation
+$R:G\to\mathrm{GL}(V_R)$. A lattice field assigns a vector
+$\psi_v\in V_R$ to each vertex. With the convention that $R(U_e)$ transports
+the value at $w$ to the fibre at $v$, define
+\[
+  (d_{0,U}\psi)_e=R(U_e)\psi_w-\psi_v.
+\]
+This gives a covariant vertex-to-edge difference
+\[
+ d_{0,U}:C^0(\Qsix;V_R)\longrightarrow C^1(\Qsix;V_R).
+\]
+Changing the transport convention changes the placement of inverses but
+not the underlying requirement of consistent orientation and gauge
+covariance.
+
+For a square face $f$ with oriented boundary
+$\partial f=e_1e_2e_3^{-1}e_4^{-1}$, the face holonomy is the ordered product
+\[
+ H_f=U_{e_1}U_{e_2}U_{e_3}^{-1}U_{e_4}^{-1},
+\]
+with multiplication order and base-point convention fixed consistently
+with the edge transport convention. The identity element corresponds to
+zero lattice curvature on that face:
+\[
+ H_f=I.
+\]
+For non-Abelian $G$, the ordering and base point matter, and holonomies
+transform by conjugation under vertex gauge transformations.
+
+In the continuum, the corresponding structural identity is
+\[
+ d_A^2\psi=F_A\wedge\psi,
+\]
+where $d_A$ is the covariant exterior derivative and $F_A$ is the curvature.
+A discrete analogue should express the failure of a covariant
+edge-to-face composition to vanish in terms of face curvature. In
+particular, the ordinary identity $D_1D_0=0$ does not imply
+\[
+ d_{1,U}d_{0,U}=0
+\]
+for a curved connection. The precise discrete formula depends on the
+chosen covariant coboundary and transport convention and must be derived,
+not assumed.
+
+A central point for the proposed work is therefore to formulate the
+covariant two-step operator and face-curvature map in a way that is
+gauge-covariant, orientation-consistent, and compatible with the chosen
+cochain inner products. We should not call a connection-dependent operator
+a cochain differential unless flatness or an appropriate curvature term
+justifies that statement.
+
+\section{Gauge transformations and curvature}
+
+A vertex gauge transformation is a family $g_v\in G$. Under the convention
+above, edge transports transform as
+\[
+ U_e\longmapsto U'_e=g_v\,U_e\,g_w^{-1},
+\]
+and vertex fields as $\psi_v\mapsto g_v\psi_v$, with representation
+matrices understood where appropriate. Then edge and face transports
+transform covariantly; a face holonomy based at $v$ transforms by
+conjugation,
+\[
+ H_f\longmapsto g_v H_f g_v^{-1}.
+\]
+Consequently, conjugacy-invariant quantities such as
+$\tr(H_f)$ are gauge invariant.
+
+This provides a finite-dimensional algebraic test suite for any proposed
+implementation:
+\begin{itemize}
+  \item reversal of an edge must invert its transport;
+  \item changing the starting point or orientation of a face must produce
+        the corresponding inverse or conjugate holonomy;
+  \item gauge transformation must preserve conjugacy classes of face
+        holonomies;
+  \item the covariant edge-to-face composition must agree with the
+        curvature convention.
+\end{itemize}
+These checks are prerequisites for numerical experiments, not substitutes
+for stability or convergence proofs.
+
+\section{Topology versus connection curvature}
+
+The square-filled two-skeleton of the standard six-dimensional cube has
+trivial fundamental group: the full cube is contractible, and attaching
+cells of dimension three and higher does not change the fundamental group.
+The graph alone has free fundamental group of rank 129, corresponding to
+the 129 non-tree edges of a spanning-tree presentation. The 240 square
+boundaries impose the face relations in the two-skeleton.
+
+The GAP script associated with the project constructs the finite
+129-generator, 240-relator presentation and checks the combinatorial
+counts. The script's construction output should not be conflated with a
+separate KBMAG certificate reducing the presentation to the trivial group.
+The topological argument for simple connectivity is independent of that
+computational simplification.
+
+If the square-filled complex is simply connected, every flat representation
+of its fundamental group is trivial up to the relevant equivalence. This
+statement concerns flat connections and global holonomy classes. It does
+\emph{not} imply that every assignment of group elements to edges is flat,
+nor that every face holonomy is the identity. Arbitrary edge assignments
+can have non-trivial local curvature even on a simply connected complex.
+
+This distinction is essential when studying connection-dependent
+operators, gauge fields, and possible PSU/Anti-Twin interpretations.
+Topological triviality of flat global holonomy does not eliminate local
+curvature degrees of freedom.
+
+\section{Refinement, stability, and continuum limits}
+
+A convergence theorem requires a family of complexes
+$\{\mathcal K_h\}_{h\downarrow0}$, not just one finite complex. For each
+mesh scale $h$, one must specify:
+\begin{itemize}
+  \item the geometric realization and the maps between coarse and fine
+        cochain spaces;
+  \item the metric or Hodge matrices and their uniform bounds;
+  \item the discrete connection $U_h$ and how it approximates a continuum
+        connection $A$;
+  \item the covariant differential, curvature, and energy forms;
+  \item boundary conditions and the function spaces in which convergence
+        is sought;
+  \item a consistent identification or transfer map between discrete and
+        continuum spaces.
+\end{itemize}
+
+A typical target is convergence of discrete energy forms to a continuum
+covariant Hodge, Yang--Mills, or Maxwell-type energy, depending on the
+fields and operators chosen. The exact target must be fixed before a
+theorem can be stated. One must also distinguish a refinement of a fixed
+geometric domain from a sequence of unrelated finite complexes.
+
+For nonnegative closed forms $a_h$, Mosco convergence to a form $a$ is
+characterized by:
+\begin{enumerate}
+  \item a liminf inequality for weakly convergent sequences;
+  \item the existence of recovery sequences converging strongly and
+        attaining the limiting upper bound.
+\end{enumerate}
+Under appropriate Hilbert-space identifications and closedness assumptions,
+Mosco convergence yields strong resolvent convergence of the associated
+self-adjoint operators. It does not, by itself, guarantee convergence in
+operator norm, convergence of the entire spectrum, or preservation of
+kernel dimensions.
+
+In particular, persistence of a finite-dimensional kernel requires
+additional control. Typical ingredients include suitable compactness and
+a uniform spectral separation between the zero eigenspace and the rest of
+the spectrum, or a theorem tailored to the operators in question. For
+connection-curvature maps, which need not be self-adjoint or arise directly
+from a quadratic form, the relevant convergence framework may differ from
+Mosco convergence of Laplacian energies.
+
+The distinction matters in practice. A discrete kernel can contain
+mesh-dependent modes, and its dimension can change under refinement even
+when an associated energy form has a well-behaved limit. Therefore,
+convergence of forms, convergence of resolvents, spectral convergence,
+and convergence of kernel projectors should be treated as separate claims
+with separate hypotheses.
+
+\section{A possible analytical framework}
+
+The standard FEEC strategy suggests looking for bounded cochain projections
+or interpolators that commute with the relevant differentials. In a
+connection-dependent setting, the corresponding diagram would have to be
+formulated with covariant operators and compatible parallel transport.
+Schematically, one would seek maps $\Pi_h^k$ for which a suitable
+commuting relation holds, or whose defect is controlled uniformly:
+\[
+ \Pi_h^{k+1}d_A-d_{A,h}\Pi_h^k \longrightarrow 0
+\]
+in a precisely specified operator or energy norm. This displayed relation
+is a research target, not a result established here. Its correct form
+depends on the discrete representation of the connection and on the
+identification of the continuum and discrete bundles.
+
+For Maxwell-type systems, likely relevant ingredients include:
+\begin{itemize}
+  \item uniform boundedness and approximation properties of the discrete
+        Hodge operators;
+  \item a discrete compactness or suitable inf-sup property;
+  \item control of harmonic fields and boundary conditions;
+  \item consistency of parallel transport and curvature approximation;
+  \item uniform estimates independent of the mesh parameter.
+\end{itemize}
+Which of these assumptions are sufficient, necessary, or replaceable is
+precisely what should be determined with reference to the existing
+cubical DEC and FEEC literature.
+
+\section{Questions on which expert guidance is sought}
+
+We would particularly value advice on the following questions.
+
+\begin{enumerate}
+  \item \textbf{Covariant incidence operators.}
+  What is the most appropriate definition of covariant discrete exterior
+  derivatives on a cubical complex with group-valued edge transport?
+  Which identities should replace, or qualify, the untwisted relation
+  $D_1D_0=0$ when curvature is nonzero?
+
+  \item \textbf{Face curvature and Bianchi identities.}
+  Which definition of non-Abelian face curvature and which discrete Bianchi
+  identity are best suited to a cubical two-complex? What assumptions on
+  orientations, parallel transport, and gauge transformations are essential?
+
+  \item \textbf{Uniform stability.}
+  Which coercivity, inf-sup, discrete compactness, or commuting-projection
+  estimates would be the right starting point for proving stability of
+  connection-dependent Maxwell-type discretizations?
+
+  \item \textbf{Refinement and convergence.}
+  What is the most suitable framework for convergence of the covariant
+  operators and their energy forms as $h\to0$: FEEC, Mosco convergence,
+  graph convergence, or a combination? What regularity and approximation
+  assumptions on the continuum connection are necessary?
+
+  \item \textbf{Kernels and low-energy spectra.}
+  What additional hypotheses would justify convergence of harmonic spaces,
+  kernels, or low-energy spectral projectors? In particular, how should one
+  formulate a uniform gap condition when the connection itself varies with
+  the mesh?
+
+  \item \textbf{Role of the cubical structure.}
+  Which of these results are expected to hold for general primal--dual
+  meshes, and which might genuinely depend on the cubical incidence
+  structure of $\Qsix$? Would a carefully controlled Voronoi--Delaunay
+  comparison help isolate those dependencies?
+\end{enumerate}
+
+\section{Proposed research strategy}
+
+A cautious sequence of work would be:
+\begin{enumerate}
+  \item Fix the geometric realization of $\Qsix$, orientations, cochain
+        inner products, and the precise DEC convention.
+  \item Reproduce a standard untwisted cubical DEC benchmark, including a
+        Maxwell-type test problem with known stability expectations.
+  \item Define gauge-covariant edge transport and face holonomy, and verify
+        gauge covariance and orientation consistency algebraically.
+  \item Establish finite-dimensional identities and bounds before making
+        continuum claims.
+  \item Specify a genuine refinement family and compatible transfer maps;
+        test convergence numerically without treating numerical evidence as
+        proof.
+  \item Formulate and prove a stability or convergence theorem under
+        explicit hypotheses, then investigate which hypotheses can be
+        weakened.
+  \item Only after the mathematical framework is fixed, investigate whether
+        the same construction has a meaningful interpretation in the
+        broader PSU/Anti-Twin programme.
+\end{enumerate}
+
+\section{Epistemic status and limitations}
+
+For clarity, this note does not claim:
+\begin{itemize}
+  \item that cubical DEC or cubical Hodge stars are new;
+  \item that the finite cell counts alone imply a continuum limit;
+  \item that $D_1D_0=0$ remains true after arbitrary non-Abelian edge
+        transport;
+  \item that simple connectivity forces arbitrary discrete connections to
+        have trivial curvature;
+  \item that Mosco convergence alone preserves kernel dimensions or the
+        complete spectrum;
+  \item that the proposed connection-dependent refinement theory has
+        already been proved;
+  \item that a computational construction of a group presentation is
+        equivalent to a computer-assisted proof that the presented group
+        is trivial.
+\end{itemize}
+
+The intended contribution, if the programme succeeds, would be a rigorous
+characterization of a particular cubical incidence structure together with
+a well-posed, stable theory of its connection-dependent discrete operators,
+and a clear account of which conclusions are generic DEC results and which
+are specific to this model.
+
+\section*{Closing}
+
+We are grateful for the guidance that helped narrow the scope of this
+project. The main purpose of this note is to ask whether the proposed
+connection-dependent problem is mathematically well posed, which existing
+framework should be used, and what hypotheses would be required for a
+credible stability and convergence result.
+
+\end{document}

@@ -1,0 +1,32 @@
+name: Q6 constrained Z2 plaquette-Ising
+on:
+  pull_request:
+    paths:
+      - "src/q6_z2_constrained_ising.py"
+      - "src/rgs_q6_equivariant_cochains.py"
+      - "tests/test_q6_z2_constrained_ising.py"
+      - "scripts/run_q6_z2_constrained_ising.py"
+      - ".github/workflows/q6-z2-constrained-ising.yml"
+  workflow_dispatch:
+jobs:
+  focused-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install focused dependencies
+        run: python -m pip install --upgrade pip numpy pytest
+      - name: Run constrained Z2 tests
+        run: python -m pytest -q tests/test_q6_z2_constrained_ising.py
+      - name: Run finite pilot at J=-1, 0, +1
+        run: |
+          python scripts/run_q6_z2_constrained_ising.py --sweeps 250 --burn-in 50 --beta 0.5 --coupling -1 --seed 20261207 --output q6_z2_Jm1.json
+          python scripts/run_q6_z2_constrained_ising.py --sweeps 250 --burn-in 50 --beta 0.5 --coupling 0 --seed 20261207 --output q6_z2_J0.json
+          python scripts/run_q6_z2_constrained_ising.py --sweeps 250 --burn-in 50 --beta 0.5 --coupling 1 --seed 20261207 --output q6_z2_Jp1.json
+      - name: Upload pilot time series
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-z2-ising-pilot
+          path: q6_z2_J*.json
