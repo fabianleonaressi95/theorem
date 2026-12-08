@@ -29,8 +29,8 @@ Artifacts:
 - Generator: scripts/audits/q6_regular_neighborhood_double.py
 - Workflow: .github/workflows/q6-regular-neighborhood-double.yml
 - Construction and certificate description: Q6_REGULAR_NEIGHBORHOOD_DOUBLE.md
-- Successful CI run: [48163758095](https://github.com/fabianleonaressi95/theorem/actions/runs/48163758095)
-- Generated tetrahedra and certificate: [artifact 16220465918](https://github.com/fabianleonaressi95/theorem/actions/runs/48163758095/artifacts/16220465918)
+- Successful CI run: [48164274093](https://github.com/fabianleonaressi95/theorem/actions/runs/48164274093)
+- Generated tetrahedra and certificate: [artifact 16219927085](https://github.com/fabianleonaressi95/theorem/actions/runs/48164274093/artifacts/16219927085)
 
 This is an abstract PL thickening of Q6. It is not claimed to be a metric regular neighborhood of the earlier twisted-cubic coordinate embedding. The Q6 graph is included as a simplicial subdivision, with its paths explicitly recorded.
 
