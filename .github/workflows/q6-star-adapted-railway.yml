@@ -1,0 +1,28 @@
+name: Q6 star-adapted railway obstruction audit
+
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_star_adapted_railway_obstruction.py"
+      - ".github/workflows/q6-star-adapted-railway.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_star_adapted_railway_obstruction.py"
+      - ".github/workflows/q6-star-adapted-railway.yml"
+  workflow_dispatch:
+
+jobs:
+  star-adapted-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build star-adapted Q6 handlebody and verify exact obstruction
+        run: python scripts/audits/q6_star_adapted_railway_obstruction.py
+      - name: Upload exact combinatorial certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-star-adapted-railway-obstruction
+          path: q6_star_adapted_railway_obstruction.json
