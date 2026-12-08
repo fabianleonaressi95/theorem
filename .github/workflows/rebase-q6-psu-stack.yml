@@ -1,10 +1,10 @@
-name: Rebase Q6–PSU stacked branches
+name: Synchronize Q6–PSU stacked branches
 
 on:
   workflow_dispatch:
     inputs:
       apply:
-        description: "Push rewritten branches after every local rebase succeeds"
+        description: "Atomically publish all synchronized branches after the complete local dry-run"
         required: true
         type: boolean
         default: false
@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  rebase-stack:
+  synchronize-stack:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -33,7 +33,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Snapshot and rebase the complete stack
+      - name: Snapshot and synchronize the complete stack
         shell: bash
         env:
           APPLY: ${{ inputs.apply }}
@@ -41,7 +41,7 @@ jobs:
         run: |
           set -Eeuo pipefail
 
-          # Ordered from the root PR toward the latest dependent branch.
+          # Dependency order: every child receives the fully synchronized parent.
           branches=(
             "q6-z2-constrained-ising-20261207"
             "q6-triangulated-plaquettes-20261207"
@@ -81,8 +81,7 @@ jobs:
           main_sha="$(git rev-parse refs/remotes/origin/main)"
           echo "Target main: $main_sha"
 
-          # Freeze every remote tip before rewriting anything. This ensures
-          # each old fork point is computed against the original stack.
+          # Freeze every original remote tip before creating any local merge.
           for branch in "${branches[@]}"; do
             git fetch origin "refs/heads/$branch:refs/remotes/origin/$branch" || {
               echo "::error::Missing remote branch: $branch"
@@ -91,58 +90,54 @@ jobs:
             git update-ref "refs/stack-original/$branch" "refs/remotes/origin/$branch"
           done
 
-          for parent in "${parents[@]}"; do
-            if [[ "$parent" != "main" ]]; then
-              git show-ref --verify --quiet "refs/remotes/origin/$parent" || {
-                echo "::error::Missing parent branch: $parent"
-                exit 1
-              }
-            fi
-          done
-
           new_parent="$main_sha"
           for i in "${!branches[@]}"; do
             branch="${branches[$i]}"
             parent="${parents[$i]}"
             old_head="$(git rev-parse "refs/stack-original/$branch")"
-            if [[ "$parent" == "main" ]]; then
-              old_parent="$(git merge-base refs/remotes/origin/main "refs/stack-original/$branch")"
-            else
-              old_parent="$(git merge-base "refs/remotes/origin/$parent" "refs/stack-original/$branch")"
-            fi
 
-            if [[ -z "$old_parent" ]]; then
-              echo "::error::Cannot determine original fork point for $branch"
-              exit 1
-            fi
-
-            echo "::group::Rebase $branch onto $parent"
+            echo "::group::Synchronize $branch with $parent"
             git checkout --force -B "$branch" "$old_head"
-            git rebase --rebase-merges --onto "$new_parent" "$old_parent" "$branch"
+
+            # These branches have genuinely diverged. Merge the synchronized
+            # parent instead of replaying historical commits from an old
+            # merge-base. This preserves all branch commits and merge topology.
+            if git merge-base --is-ancestor "$new_parent" HEAD; then
+              echo "Parent already contained: $new_parent"
+            else
+              if ! git merge --no-ff --no-edit "$new_parent"; then
+                echo "::error::Content conflict while merging synchronized parent $parent into $branch."
+                echo "::error::No remote refs have been pushed; resolve this branch semantically before proceeding."
+                git merge --abort || true
+                exit 1
+              fi
+            fi
+
             git diff --check
             new_parent="$(git rev-parse HEAD)"
             echo "Original head: $old_head"
-            echo "Original fork point: $old_parent"
-            echo "Rebased head: $new_parent"
+            echo "Synchronized head: $new_parent"
             echo "::endgroup::"
           done
 
-          if [[ "$APPLY" == "true" && -z "$STACK_REBASE_TOKEN" ]]; then
-            echo "::error::Set the repository secret STACK_REBASE_TOKEN to a PAT with contents:write before applying. This also allows the resulting pushes to trigger downstream CI workflows."
-            exit 1
-          fi
-
           if [[ "$APPLY" != "true" ]]; then
-            echo "::notice::Dry run completed. No remote branch was modified. Re-run with apply=true to publish the rebased stack."
+            echo "::notice::Complete dry-run succeeded. No remote branch was modified. Review the merge commits and rerun with apply=true to publish atomically."
             exit 0
           fi
 
-          # Publish only after every branch rebased cleanly. The explicit
-          # lease prevents overwriting any branch updated since the snapshot.
+          if [[ -z "$STACK_REBASE_TOKEN" ]]; then
+            echo "::error::Set STACK_REBASE_TOKEN to a token with contents:write before applying. This also allows downstream push-triggered CI."
+            exit 1
+          fi
+
+          # All branches are ready before publishing. --atomic prevents a
+          # partially updated stack; normal fast-forward updates preserve safety.
+          refspecs=()
           for branch in "${branches[@]}"; do
-            expected="$(git rev-parse "refs/stack-original/$branch")"
-            git push origin "refs/heads/$branch:refs/heads/$branch" \
-              --force-with-lease="refs/heads/$branch:$expected"
+            refspecs+=("refs/heads/$branch:refs/heads/$branch")
           done
 
-          echo "::notice::All stack branches were rebased and pushed successfully."
+          git push --dry-run --atomic origin "${refspecs[@]}"
+          git push --atomic origin "${refspecs[@]}"
+
+          echo "::notice::All Q6–PSU branches were synchronized and atomically published."
