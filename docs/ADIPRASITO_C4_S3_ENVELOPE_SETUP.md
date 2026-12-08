@@ -29,7 +29,7 @@ Proposition 5.8 states that a (k-1)-subcomplex in a (2k-1)-manifold in R^(2k) li
 
 For k=2, this applies to C4 inside C4*C3 and predicts a 2-dimensional hypersurface-with-boundary E_C4 satisfying A^2(E_C4) isomorphic to A^2(C4). The existing exact audit gives dim A^2(C4)=1.
 
-The theorem's existence statement is not itself an explicit triangulation or an executable certificate of the resulting stress map. We therefore do not mark the envelope construction complete merely from the ambient audit.
+The existence theorem gives the general construction; the explicit cone-disk realization and its exact stress certificate are provided in Section 5 below.
 
 ## 4. Next exact task
 
