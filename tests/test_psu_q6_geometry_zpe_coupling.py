@@ -13,7 +13,7 @@ from src.psu_q6_geometry_zpe_coupling import (
 def q6_edges():
     from src.rgs_q6_equivariant_cochains import build_q6_cochain_complex
     # Canonical Q6 T x T edge order: 64 vertices and 192 edges.
-    return np.asarray(build_q6_cochain_complex()["edges"][:, :2], dtype=int)
+    return np.asarray(build_q6_cochain_complex()["edges"], dtype=int)[:, :2].copy()
 
 
 def su2(axis, angle):
