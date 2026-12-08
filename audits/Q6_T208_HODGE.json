@@ -1,0 +1,193 @@
+{
+  "dual_complex": {
+    "0": {
+      "dual_dim": 1
+    },
+    "1": {
+      "dual_dim": 12
+    },
+    "2": {
+      "dual_dim": 60
+    },
+    "3": {
+      "dual_dim": 160
+    },
+    "4": {
+      "dual_dim": 240
+    },
+    "5": {
+      "dual_dim": 192
+    },
+    "6": {
+      "dual_dim": 64
+    },
+    "coboundary_squared_max": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0
+    },
+    "chain_complex_exact": true
+  },
+  "geometric_map": {
+    "l_values": [
+      -1.3,
+      -0.866667,
+      -0.433333,
+      0.0,
+      0.433333,
+      0.866667,
+      1.3
+    ],
+    "n_distinct_l": 7,
+    "throat_l0_count": 20,
+    "note": "ANSATZ: rep Hamming weight -> l (8 shells -> 7 l-levels), sign cube -> S^2 direction.  Pullback metric on I^6 is degenerate (rank<=3): PSU metric used ONLY at throat interface, product metric for bulk cell volumes."
+  },
+  "dec_star": {
+    "star_shapes": {
+      "0": [
+        1,
+        64
+      ],
+      "1": [
+        12,
+        192
+      ],
+      "2": [
+        60,
+        240
+      ],
+      "3": [
+        160,
+        160
+      ],
+      "4": [
+        240,
+        60
+      ],
+      "5": [
+        192,
+        12
+      ],
+      "6": [
+        64,
+        1
+      ]
+    },
+    "double_star": {
+      "0": {
+        "dim": 64,
+        "err_vs_+I": 0.9843750000000002,
+        "err_vs_-I": 1.0156250000000002,
+        "is_involution": false
+      },
+      "1": {
+        "dim": 192,
+        "err_vs_+I": 1.03125,
+        "err_vs_-I": 0.96875,
+        "is_involution": false
+      },
+      "2": {
+        "dim": 240,
+        "err_vs_+I": 0.9375,
+        "err_vs_-I": 1.0625,
+        "is_involution": false
+      },
+      "3": {
+        "dim": 160,
+        "err_vs_+I": 1.125,
+        "err_vs_-I": 0.875,
+        "is_involution": false
+      },
+      "4": {
+        "dim": 60,
+        "err_vs_+I": 0.75,
+        "err_vs_-I": 1.25,
+        "is_involution": false
+      },
+      "5": {
+        "dim": 12,
+        "err_vs_+I": 1.5,
+        "err_vs_-I": 0.5000000000000001,
+        "is_involution": false
+      },
+      "6": {
+        "dim": 1,
+        "err_vs_+I": 0.0,
+        "err_vs_-I": 2.0,
+        "is_involution": true
+      }
+    },
+    "all_involutions": false
+  },
+  "hodge_operators": {
+    "1": {
+      "lap_shape": [
+        192,
+        192
+      ],
+      "lap_sym_err": 1.865174681370263e-14,
+      "lap_min_eig": 11.999999999999938,
+      "adjoint_err": 2.498001805406602e-16
+    },
+    "2": {
+      "lap_shape": [
+        240,
+        240
+      ],
+      "lap_sym_err": 7.993605777301127e-15,
+      "lap_min_eig": 23.999999999999957,
+      "adjoint_err": 0.0
+    },
+    "3": {
+      "lap_shape": [
+        160,
+        160
+      ],
+      "lap_sym_err": 7.105427357601002e-15,
+      "lap_min_eig": 35.99999999999994,
+      "adjoint_err": 1.7763568394002505e-15
+    }
+  },
+  "throat_interface": {
+    "wall_faces": 90,
+    "rel1_dim": 96,
+    "rel2_dim": 165
+  },
+  "relative_class": {
+    "H2_relative_dim": 91,
+    "rank_d1rel": 74,
+    "rank_d1rel_plus_alphaW": 75,
+    "alphaW_nontrivial_rank_cert": true,
+    "wall_boundary_leak_on_nonA": 120.0,
+    "wall_is_relative_cycle": false,
+    "period_functional_norm": 4.117829736539678,
+    "distinction": "(a) pairing functional nonzero; (b) relative cycle = wall chain only if leak=0; (c) geometric period needs normalization via F map -- OPEN"
+  },
+  "v6_star": {
+    "channel_norm": 0.002022849150040883,
+    "star_chan_norm": 7.553142662784095e-18,
+    "cocycle_err": 3.3881317890172014e-20,
+    "exact_residual_per_col": [
+      2.51270578477901e-20,
+      8.390900650175925e-21,
+      6.21637931423991e-33,
+      6.586640021733854e-21,
+      9.070153645242204e-21,
+      1.0276712537659641e-20
+    ],
+    "throat_flux_w_star_chan": [
+      6.159776114507605e-18,
+      3.334113069672721e-17,
+      -4.0036073698305576e-18,
+      -1.0071966716466993e-17,
+      1.0847775436541298e-17,
+      1.2274816695207368e-17
+    ],
+    "throat_flux_norm": 3.9184085803410736e-17,
+    "degree_note": "alpha_W is H^2 class; star_3(chan) is C^3 cochain -- pairing tested only against 3-dim throat functional w, NOT against the relative class.  No V6->H^2 claim made."
+  },
+  "missing_data": "Barycentric dual cells of cubical faces are not cubical cells -- used algebraic Poincare dual instead. Pullback of Ellis metric to I^6 degenerate (rank<=3); PSU metric enters only at throat interface.  Geometric normalization of period (F: S^2 -> |K|) still open. star^2 involution verified numerically per degree."
+}

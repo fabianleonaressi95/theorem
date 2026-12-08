@@ -1,0 +1,49 @@
+{
+  "A_skeleton_not_pseudomanifold": {
+    "squares_per_edge_min": 5,
+    "squares_per_edge_max": 5,
+    "squares_per_edge_mean": 5.0,
+    "edges_per_square": [
+      4
+    ],
+    "closed_surface_requires": 2,
+    "poincare_duality": "IMPOSSIBLE on 2-skeleton"
+  },
+  "B_boundary_S5": {
+    "facets_per_ridge_min": 2,
+    "facets_per_ridge_max": 2,
+    "closed_pseudomanifold": true,
+    "ridges_per_facet": [
+      10
+    ],
+    "fundamental_class_dim_ker_d5": 1,
+    "betti": {
+      "0": 1,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 1
+    },
+    "is_S5": true
+  },
+  "C_lefschetz_relative": {
+    "H6": 1,
+    "others": 0,
+    "lefscheitz_pairing": "H^6(M,dM)=Z <-> H_0(M)=Z"
+  },
+  "D_bulk_boundary": {
+    "rank_d3": 111,
+    "b2_skeleton": 111,
+    "note": "160 three-cells kill exactly the 111 H2 classes of the 2-skeleton"
+  },
+  "E_pairing_C2xC4": {
+    "shape": [
+      240,
+      60
+    ],
+    "rank": 60,
+    "nonzero_per_square_min": 240,
+    "note": "incidence pairing, NOT a PD pairing -- C^4 cohomology of full complex is 0"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "jitterbug": {
+    "grid": [
+      0.15,
+      0.25,
+      0.35,
+      0.5,
+      0.65,
+      0.75,
+      0.85
+    ],
+    "rms": [
+      0.5235178452241285,
+      0.5511434036933146,
+      0.6703310782877183,
+      0.6081858410641672,
+      0.6403396855660441,
+      0.7920867882775715,
+      0.8134605540055697
+    ],
+    "assignment_stability": [
+      1.0,
+      0.16666666666666666,
+      0.5,
+      0.5,
+      0.16666666666666666,
+      1.0
+    ],
+    "shells_seen": [
+      0,
+      7
+    ],
+    "note": "12 joints -> 12 of 64 Q6 vertices; shells 0,7 excluded (T189); combinatorial carrier FIXED"
+  },
+  "pullback_metric": {
+    "metric_rank_max": 3,
+    "metric_rank_min": 3,
+    "note": "pullback metric on I^6 from R^3 embedding has rank <= 3 < 6: DEGENERATE -- cannot support a Hodge star on 6-cochains"
+  },
+  "product_metric": {
+    "construction": "flat product metric on I^3_sign x I^3_rep (T188 product structure); Whitney L2 mass matrices in closed form",
+    "mass_matrices": {
+      "0": {
+        "shape": [
+          64,
+          64
+        ],
+        "min_eig": 2.143347050754618e-05,
+        "max_eig": 0.015625,
+        "spd": true,
+        "nnz": 4096
+      },
+      "1": {
+        "shape": [
+          192,
+          192
+        ],
+        "min_eig": 0.00012860082304526506,
+        "max_eig": 0.03125000000000001,
+        "spd": true,
+        "nnz": 6144
+      },
+      "2": {
+        "shape": [
+          240,
+          240
+        ],
+        "min_eig": 0.0007716049382716079,
+        "max_eig": 0.06250000000000001,
+        "spd": true,
+        "nnz": 3840
+      },
+      "3": {
+        "shape": [
+          160,
+          160
+        ],
+        "min_eig": 0.004629629629629631,
+        "max_eig": 0.125,
+        "spd": true,
+        "nnz": 1280
+      },
+      "4": {
+        "shape": [
+          60,
+          60
+        ],
+        "min_eig": 0.02777777777777779,
+        "max_eig": 0.25,
+        "spd": true,
+        "nnz": 240
+      },
+      "5": {
+        "shape": [
+          12,
+          12
+        ],
+        "min_eig": 0.16666666666666666,
+        "max_eig": 0.5,
+        "spd": true,
+        "nnz": 24
+      },
+      "6": {
+        "shape": [
+          1,
+          1
+        ],
+        "min_eig": 1.0,
+        "max_eig": 1.0,
+        "spd": true,
+        "nnz": 1
+      }
+    },
+    "star_support": {
+      "0": {
+        "shape": [
+          1,
+          64
+        ],
+        "nnz": 64
+      },
+      "1": {
+        "shape": [
+          12,
+          192
+        ],
+        "nnz": 192
+      },
+      "2": {
+        "shape": [
+          60,
+          240
+        ],
+        "nnz": 240
+      },
+      "3": {
+        "shape": [
+          160,
+          160
+        ],
+        "nnz": 160
+      },
+      "4": {
+        "shape": [
+          240,
+          60
+        ],
+        "nnz": 60
+      },
+      "5": {
+        "shape": [
+          192,
+          12
+        ],
+        "nnz": 12
+      },
+      "6": {
+        "shape": [
+          64,
+          1
+        ],
+        "nnz": 1
+      }
+    },
+    "caveat": "star convention: dual cell fixed bits set to 0; sign = shuffle parity; full DEC star M_{6-k}^{-1} B M_k deferred to T204"
+  },
+  "V6_transport": {
+    "gram_direct_vs_brute_err": 2.6020852139652106e-18,
+    "gram_6x6_eig": [
+      6.430041152263366e-05,
+      6.430041152263368e-05,
+      6.43004115226337e-05,
+      6.430041152263371e-05,
+      6.430041152263374e-05,
+      6.430041152263378e-05
+    ],
+    "note": "product metric is theta-independent; the Jitterbug embedding's pullback metric is degenerate (rank<=3), so theta-dependence of the channel requires the PSU two-sector metric -- deferred to T205"
+  }
+}
