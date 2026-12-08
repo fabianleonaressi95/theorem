@@ -15,14 +15,14 @@ C3_OTHER = (5, 6)
 C4_EDGES = ((0, 1), (1, 2), (2, 3), (0, 3))
 DISK_TRIANGLES = tuple((a, b, APEX) for a, b in C4_EDGES)
 
-# Rational projection of the free-sum S^3 realization to Q^3.
+# Inherited free-sum S^3 coordinates in Q^4. The chosen disk lies in a Q^3 subspace.
 # The apex is the first vertex of the triangular join factor.
 POINTS = {
-    0: Matrix([1, 0, 0]),
-    1: Matrix([0, 1, 0]),
-    2: Matrix([-1, 0, 0]),
-    3: Matrix([0, -1, 0]),
-    4: Matrix([0, 0, 1]),
+    0: Matrix([1, 0, 0, 0]),
+    1: Matrix([0, 1, 0, 0]),
+    2: Matrix([-1, 0, 0, 0]),
+    3: Matrix([0, -1, 0, 0]),
+    4: Matrix([0, 0, 1, 0]),
 }
 C4_POINTS = {v: POINTS[v][:2, :] for v in C4}
 
@@ -62,7 +62,7 @@ def relation_matrix(vertices, points, edges):
     index = {m: j for j, m in enumerate(monomials)}
     rows = []
     for p in vertices:
-        for r in range(3):
+        for r in range(points[vertices[0]].rows):
             row = [0] * len(monomials)
             for q in vertices:
                 m = tuple(sorted((p, q)))
@@ -114,9 +114,9 @@ def main():
     # Every disk triangle is nondegenerate in Q^3.
     dets = []
     for tri in DISK_TRIANGLES:
-        det = Matrix.hstack(*(POINTS[v] for v in tri)).det()
-        assert det != 0
-        dets.append(det)
+        rank = Matrix.hstack(*(POINTS[v] for v in tri)).rank()
+        assert rank == 3
+        dets.append(rank)
     assert all(POINTS[v].rank() == 1 for v in POINTS)
 
     # Artinian degree-two quotient of E, over Q.
@@ -159,7 +159,7 @@ def main():
     print(f"E=C4*{{a}}: f-vector={fv}, Euler characteristic={5-8+4}")
     print("boundary(E)=C4: PASS")
     print("vertex/edge links: PL 2-manifold with boundary: PASS")
-    print(f"nondegenerate triangle determinants={len(dets)}/4: PASS")
+    print(f"nondegenerate triangle rank tests={len(dets)}/4: PASS")
     print(f"degree-two relation matrix E: {RE.shape}, rank={RE.rank()}, dim A^2(E)={13-RE.rank()}")
     print(f"degree-two relation matrix C4: {RC.shape}, rank={RC.rank()}, dim A^2(C4)={8-RC.rank()}")
     print("unique geometric stress of E (squares, C4 edges, radial edges):")
