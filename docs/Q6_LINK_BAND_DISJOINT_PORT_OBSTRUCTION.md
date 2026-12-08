@@ -1,6 +1,6 @@
 # Q6 nested link-band blueprint: obstruction to realization in the current model
 
-**Status: exact local-order blueprint PASS; its proposed bands cannot be realized inside the existing disjoint-port star-union model.** This is a model-specific no-go, not a no-go theorem for every possible railway.
+**Status: exact local-order blueprint PASS; its proposed bands cannot be realized inside the existing disjoint-port star-union model.** This is a model-specific no-go for the full-star port convention, not a no-go theorem for every possible railway or every choice of attaching disk.
 
 ## 1. The missing simplicial condition
 
@@ -49,3 +49,10 @@ Still open:
 - the dimension-four Artinian/socle and Lefschetz gates.
 
 **No full railway or Theorem 9.2 application is claimed.**
+
+
+## 5. Scope refinement: proper corner ports
+
+A new local S² template shows how the full-star hypothesis can be changed: use proper corner subdisks whose port vertices lie on their boundaries, leaving connector sectors outside the attaching disks. See `docs/Q6_SPLIT_PORT_LOCAL_TEMPLATE.md` and CI run [48172083993](https://github.com/fabianleonaressi95/theorem/actions/runs/48172083993).
+
+This does not invalidate the no-go for the original full-star model. It gives a local alternative that now needs a global 64-link / 192-handle gluing and a fresh manifold audit. In particular, the fact that the port vertices lie on the boundaries of the attaching disks is a topological point that must be checked in the handle attachment.
