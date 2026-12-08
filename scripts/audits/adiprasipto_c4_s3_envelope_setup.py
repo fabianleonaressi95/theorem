@@ -54,7 +54,7 @@ def is_cycle_1sphere(faces):
 def main():
     F4 = cycle_faces(C4, C4_EDGES)
     F3 = cycle_faces(C3, C3_EDGES)
-    maximal = [a | b for a in C4_EDGES for b in C3_EDGES]
+    maximal = [frozenset(a) | frozenset(b) for a in C4_EDGES for b in C3_EDGES]
     assert len(maximal) == 12 and all(len(t) == 4 for t in maximal)
     faces = all_faces(maximal)
     assert faces == join_faces(F4, F3)
