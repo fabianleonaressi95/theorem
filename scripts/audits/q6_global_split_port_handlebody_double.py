@@ -18,18 +18,20 @@ import json
 
 
 def connected(adj, nodes):
-    if not nodes:
+    """Return connectivity of the induced subgraph on nodes."""
+    allowed = set(nodes)
+    if not allowed:
         return True
-    start = next(iter(nodes))
+    start = next(iter(allowed))
     seen = {start}
     todo = [start]
     while todo:
         a = todo.pop()
         for b in adj[a]:
-            if b not in seen:
+            if b in allowed and b not in seen:
                 seen.add(b)
                 todo.append(b)
-    return seen == set(nodes)
+    return seen == allowed
 
 
 def components(adj, nodes):
