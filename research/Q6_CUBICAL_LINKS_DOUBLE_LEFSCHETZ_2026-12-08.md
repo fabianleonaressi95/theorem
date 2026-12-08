@@ -91,7 +91,40 @@ A_{K_d}=\mathbb Q[x_v:v\in K_d]/I_{K_d},
 \]
 followed by the Artinian reduction \(\overline A_{K_d}=A_{K_d}/(\theta_1,\ldots,\theta_{d+1})\). A Lefschetz element \(\ell\) must then be chosen and its multiplication maps certified.
 
-## 5. Does this prove Hard Lefschetz?
+## 5. An auxiliary cross-polytope realization with exact HL/HR
+
+There is a second, deliberately separate realization of the same standard sphere topology. For a link of dimension \(d\), set \(n=d+1\) and use the boundary of the n-dimensional cross-polytope, a simplicial \(d\)-sphere PL-homeomorphic to the doubled simplex link.
+
+Its Stanley–Reisner ring is
+\[
+R=\mathbb Q[x_1,\ldots,x_n,y_1,\ldots,y_n]/(x_1y_1,\ldots,x_ny_n).
+\]
+The balanced linear system of parameters \(\theta_i=x_i+y_i\) gives
+\[
+A=R/(\theta_1,\ldots,\theta_n)
+\cong\mathbb Q[x_1,\ldots,x_n]/(x_1^2,\ldots,x_n^2).
+\]
+Choose the ample class \(\ell=x_1+\cdots+x_n\). In the square-free monomial bases, the Hard Lefschetz map
+\[
+\ell^{n-2k}:A^k\longrightarrow A^{n-k}
+\]
+has matrix entry \((n-2k)!\) when the source k-subset is contained in the target (n-k)-subset, and zero otherwise. Exact rational row reduction gives full rank \(\binom nk\) for every \(0\leq k\leq\lfloor n/2\rfloor\), for all \(n=1,\ldots,6\).
+
+The primitive space has dimension
+\[
+\dim P^k=\binom nk-\binom n{k-1},
+\]
+with \(\binom n{-1}=0\). For
+\[
+Q_k(a,b)=(-1)^k\deg(a b\ell^{n-2k}),
+\]
+the exact rational Gram matrices pass Sylvester's criterion for positive definiteness on every primitive space. Thus this **auxiliary toric model** has both Hard Lefschetz and Hodge–Riemann signatures certified in dimensions 0 through 5.
+
+For the largest local link, \(d=5\), the h-vector is \((1,6,15,20,15,6,1)\). The ranks of the Lefschetz maps for \(k=0,1,2,3\) are \(1,6,15,20\), all full; the primitive dimensions are \(1,5,9,5\), with the Hodge form respectively positive, negative, positive, negative definite.
+
+**Important limitation:** the cross-polytope boundary is an auxiliary PL triangulation of the sphere. Its face ring is not the Stanley–Reisner ring of the barycentric subdivision \(K_d=\operatorname{Susp}(\operatorname{sd}(\partial\Delta^d))\) computed in the previous section. The HL/HR certificate therefore proves the existence of a concrete Hodge–Lefschetz algebra on a PL-equivalent sphere model; it does not transfer automatically to the barycentric face ring or define a canonical PSU Lefschetz class. That transfer/canonicality question is exactly what must be discussed with Adiprasito.
+
+## 6. What remains unproved for the barycentric link ring?
 
 No. We have now specified the simplicial sphere, its exact f/h-vectors and a balanced candidate l.s.o.p.; we have **not** computed the Artinian quotient or certified the ranks/signatures of the Lefschetz maps.
 
@@ -106,7 +139,7 @@ The Hodge–Riemann part additionally requires the primitive subspaces and the p
 The exact local link enumeration does not by itself prove these isomorphisms or Hodge–Riemann signs. This is now a sharply specified question for Adiprasito: does his link-wise framework apply to these balanced barycentric spheres with the rank-color l.s.o.p., and what is the correct Lefschetz class and bilinear form?
 
 
-## 6. What must be asked of Adiprasito?
+## 7. What must be asked of Adiprasito?
 
 1. Is the barycentric subdivision of this regular CW double the right simplicial object for his link-wise framework?
 2. Which face ring/sheaf and l.s.o.p. should be used for each link?
@@ -114,7 +147,7 @@ The exact local link enumeration does not by itself prove these isomorphisms or 
 4. Which theorem gives Hard Lefschetz and Hodge–Riemann for this precise class of links?
 5. What extra data are needed to replace full-boundary doubling by the PSU throat gluing?
 
-## 7. Reproducibility
+## 8. Reproducibility
 
 The module `src/q6_cubical_links.py` enumerates all 729 faces and certifies:
 - the face counts and the cube f-vector;
@@ -124,4 +157,4 @@ The module `src/q6_cubical_links.py` enumerates all 729 faces and certifies:
 
 Tests: `tests/test_q6_cubical_links.py`.
 
-**Epistemic boundary:** the cubical-link, topological-double, barycentric f/h-vector and balanced-coloring statements are exact. The Hard Lefschetz maps and Hodge–Riemann signatures have not been computed; the PSU throat gluing, physical operator and ZPE derivation remain open.
+**Epistemic boundary:** cubical links, the topological double, mod-two cellular homology, barycentric f/h-vectors, balanced coloring, and the auxiliary cross-polytope toric HL/HR certificate are exact. The HL/HR maps for the barycentric face ring, PSU throat gluing, physical operator and ZPE derivation remain open.
