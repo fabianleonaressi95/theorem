@@ -9,12 +9,22 @@ on:
       - "scripts/generate_matrices.py"
       - "tests/test_incidence.py"
       - "data/q6/**"
+      - "src/q6_cubical_links.py"
+      - "tests/test_q6_cubical_links.py"
+      - "src/q6_toric_link_lefschetz.py"
+      - "tests/test_q6_toric_link_lefschetz.py"
+      - "research/Q6_CUBICAL_LINKS_DOUBLE_LEFSCHETZ_2026-12-08.md"
       - ".github/workflows/q6-incidence.yml"
   pull_request:
     paths:
       - "scripts/generate_matrices.py"
       - "tests/test_incidence.py"
       - "data/q6/**"
+      - "src/q6_cubical_links.py"
+      - "tests/test_q6_cubical_links.py"
+      - "src/q6_toric_link_lefschetz.py"
+      - "tests/test_q6_toric_link_lefschetz.py"
+      - "research/Q6_CUBICAL_LINKS_DOUBLE_LEFSCHETZ_2026-12-08.md"
       - ".github/workflows/q6-incidence.yml"
   workflow_dispatch:
 
@@ -38,6 +48,12 @@ jobs:
       # and legacy failures; it is validated by its own workflows.
       - name: Run Q6 incidence tests
         run: python -m unittest discover -s tests -p 'test_incidence.py' -v
+
+      - name: Run exhaustive cubical-link and topological-double tests
+        run: |
+          python -m pip install pytest
+          python -m pytest -q tests/test_q6_cubical_links.py tests/test_q6_toric_link_lefschetz.py
+          python -c "from src.q6_cubical_links import certify_q6_links; print(certify_q6_links())"
 
       - name: Validate generated package and manifest hashes
         run: |
