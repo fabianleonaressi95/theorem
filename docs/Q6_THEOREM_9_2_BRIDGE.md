@@ -238,11 +238,49 @@ Files:
 - .github/workflows/q6-global-split-port-double.yml
 
 
-## 3H. Remaining global obstruction: H0 complement gate
+## 3H. Baseline obstruction in the unrefined double
 
 The local link checks do not imply global connectedness of the complementary manifold. In the deterministic st-order used by the global certificate, the neighbourhood is connected for every proper prefix, but the complement is disconnected for 426 of the 447 proper prefixes. The first failure occurs at prefix size 22, where the neighbourhood has one component and the complement has two.
 
 This is a genuine failure of the current ordered star-neighbourhood candidate for the §9.3 H0-injectivity gate. It is **not** a nonexistence proof for all possible orders or all relative subdivisions. The next step is to change the relative triangulation or construct a different filtration of regular neighbourhoods, then rerun the full prefix audit. Until that succeeds, the métro conditions, the maps (5′)–(6′), the degree-two envelope identity and the Lefschetz/socle gates remain OPEN. No full Q6 application of Theorem 9.2 is claimed.
+
+## 3I. Relative star regularization: all H0 prefix gates pass
+
+The failure in §3H belongs to the unrefined double triangulation. A relative subdivision now resolves that specific obstruction while preserving the induced Q6 core and the common-star bands.
+
+For every core vertex, order its core neighbours by the st-numbering. For each consecutive pair, their stars in the vertex link share an edge. Protect the corresponding 2-face in the 3-manifold, together with all faces and edges of its two incident tetrahedra. In the current model this gives 704 protected band triangles and 1,408 protected tetrahedra. Keep those tetrahedra fixed. Subdivide every other edge not protected by a midpoint, every other face by a face centre and every remaining tetrahedron by coning its relatively triangulated boundary from an interior centre. The protected bands ensure that relative refinement does not destroy the local star intersections.
+
+The resulting relative subdivision has:
+
+| Object | Count |
+|---|---:|
+| Vertices | 83,136 |
+| Edges | 505,664 |
+| Triangles | 845,056 |
+| Tetrahedra | 422,528 |
+| Euler characteristic | 0 |
+
+The core remains exactly the same 3-subdivision of Q6: 448 vertices, 576 edges, no triangles and cycle rank 129. No new core vertices or core-core edges are introduced.
+
+The exhaustive audit checks:
+- every tetrahedral face has incidence two;
+- every ambient vertex link is \(S^2\);
+- 121,600 initial-star neighbourhood/complement link cuts are empty, disks or spheres;
+- all 447 proper core prefixes have connected star neighbourhoods **and** connected complements.
+
+Consequently, for this relative subdivision the two §9.3 homology maps in degree zero,
+\[
+H_0(N_{W'}U)\longrightarrow H_0(M),\qquad
+H_0(C(N_{W'}U,U))\longrightarrow H_0(M),
+\]
+are injective for every proper initial segment: all three spaces are connected.
+
+This closes the H0 gate for the current candidate. It does **not** by itself prove the strong deformation retractions in Condition (1), the full homotopy equivalences in Condition (3), the degree-two envelope identity or the Lefschetz/socle statement. Those remain OPEN; no complete métro or Theorem 9.2 application is claimed until those gates are certified.
+
+Implementation:
+- scripts/audits/q6_global_split_port_handlebody_double.py
+- .github/workflows/q6-global-split-port-double.yml
+- artifact q6-global-split-port-double
 
 ## 4. Exact algebraic certificate after the railway gate
 
