@@ -37,6 +37,7 @@ jobs:
         shell: bash
         env:
           APPLY: ${{ inputs.apply }}
+          STACK_REBASE_TOKEN: ${{ secrets.STACK_REBASE_TOKEN }}
         run: |
           set -Eeuo pipefail
 
@@ -125,6 +126,11 @@ jobs:
             echo "Rebased head: $new_parent"
             echo "::endgroup::"
           done
+
+          if [[ "$APPLY" == "true" && -z "$STACK_REBASE_TOKEN" ]]; then
+            echo "::error::Set the repository secret STACK_REBASE_TOKEN to a PAT with contents:write before applying. This also allows the resulting pushes to trigger downstream CI workflows."
+            exit 1
+          fi
 
           if [[ "$APPLY" != "true" ]]; then
             echo "::notice::Dry run completed. No remote branch was modified. Re-run with apply=true to publish the rebased stack."
