@@ -43,7 +43,7 @@ The degree-two \(C_4\) relation matrix has shape \(8\times8\), rank \(7\), hence
 \dim\mathcal A^2(C_4)=\dim\mathcal A_2(C_4)=1.
 \]
 
-The audit computes its unique stress and extends its divided-power coefficient vector by zero to the 48 torus face-monomial coordinates. It verifies exactly that this extension lies in \(\ker M_2=\mathcal A_2(M)\). After normalization, its Weil-dual functional on the 15-dimensional quotient basis is
+The audit computes its unique stress and extends its divided-power coefficient vector by zero to the 48 torus face-monomial coordinates. It verifies exactly that this extension lies in \(\ker M_2=\mathcal A_2(M)\). In the squarefree edge coordinates, this normalized stress assigns weight (1) to each of the four cycle edges and (0) to the remaining edges. After normalization, its Weil-dual functional on the 15-dimensional quotient basis is
 \[
 \rho^*=(1,0,\ldots,0).
 \]
