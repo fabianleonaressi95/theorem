@@ -16,17 +16,13 @@ Requires SymPy.
 """
 from __future__ import annotations
 
-from sympy import Matrix
+from sympy import Matrix, Rational
 
 from adiprasito_torus_c4_degree3_pairing import (
     COLUMNS, D2, D3, FACE_SETS, I3, VID, VERTICES,
     degree2_relations, degree3_relations, quotient_coordinates,
     vname,
 )
-
-EXPECTED_KERNEL = [
-    [Matrix([3, 5])],  # placeholder is overwritten below with exact rationals
-]
 
 def c4_data():
     W = [VID[(j, 0)] for j in range(4)]
@@ -137,7 +133,7 @@ def main():
 
     # Check the five exact vectors reported in the CI artifact.
     expected = [
-        [__import__("sympy").Rational(3,5), __import__("sympy").Rational(3,2), 0, __import__("sympy").Rational(4,5), __import__("sympy").Rational(3,2), 0, __import__("sympy").Rational(3,5), 1, 0, 0, 0, 0, 0, 0],
+        [Rational(3,5), __import__("sympy").Rational(3,2), 0, __import__("sympy").Rational(4,5), __import__("sympy").Rational(3,2), 0, __import__("sympy").Rational(3,5), 1, 0, 0, 0, 0, 0, 0],
         [7, __import__("sympy").Rational(35,6), 0, 4, __import__("sympy").Rational(5,2), 0, __import__("sympy").Rational(5,3), 0, 1, 0, 0, 0, 0, 0],
         [__import__("sympy").Rational(-3,2), __import__("sympy").Rational(-25,12), 0, -1, __import__("sympy").Rational(-5,4), 0, __import__("sympy").Rational(-1,6), 0, 0, 1, 0, 0, 0, 0],
         [0, 5, 1, 4, 5, 0, 0, 0, 0, 0, 1, 0, 0, 0],
@@ -163,6 +159,8 @@ def main():
     print(f"C4 degree-two relation matrix = {RC4.shape}, rank={RC4.rank()}")
     print(f"dim A^2(C4) = dim geometric stress A_2(C4) = {len(stress_c4)}")
     print("extension-by-zero C4 stress is a torus stress: PASS")
+    print("normalized C4 stress coefficients (global D2 coordinates):")
+    print([(i, vname(D2[i][0]) + "*" + vname(D2[i][1]), embedded[i]) for i in range(48) if embedded[i] != 0])
     print("dual restriction rho*: coordinates on A^2(M) basis = " + str(list(rho_dual_row)))
     print("restriction rho: rank=1; kernel dimension=14; basis K=(k01,...,k14)")
     print(f"pairing B: shape={B.shape}, rank={B.rank()}")
