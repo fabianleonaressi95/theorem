@@ -176,9 +176,20 @@ def main():
     assert R3.rank() == 107
     assert len(free3) == 1
 
+    # Normalize A^3 using the nonzero triangle class [v0*v1*u1], as
+    # suggested in the mathematical setup.  The free monomial from RREF
+    # is only a computational coordinate; it need not itself be a face.
+    top_triangle = tuple(sorted((VID[(0, 0)], VID[(1, 0)], VID[(1, 1)])))
+    assert top_triangle in I3, top_triangle
+    top_vector = [0] * len(D3)
+    top_vector[I3[top_triangle]] = 1
+    top_scale = quotient_coordinates(R3_rref, piv3, top_vector)[0]
+    assert top_scale != 0
+
     # Construct A^1 x A^2 -> A^3 in quotient bases.  A degree-three
     # monomial is represented by its standard basis vector in Q^108;
-    # quotient_coordinates reduces it modulo row(R3).
+    # quotient_coordinates reduces it modulo row(R3).  Divide by top_scale
+    # so the class [v0*v1*u1] is the chosen unit generator of A^3.
     B = Matrix.zeros(len(free1), len(free2))
     for a_idx, vertex in enumerate(free1):
         for b_idx, m2_col in enumerate(free2):
@@ -188,7 +199,7 @@ def main():
                 e = [0] * len(D3)
                 e[I3[product]] = 1
                 coords = quotient_coordinates(R3_rref, piv3, e)
-                B[a_idx, b_idx] = coords[0]
+                B[a_idx, b_idx] = coords[0] / top_scale
 
     # K is spanned by the 14 free degree-two monomials other than column 23.
     k_positions = list(range(1, 15))
@@ -203,8 +214,10 @@ def main():
     print(f"dim A^1 = 12 - rank(theta) = {12 - T1.rank()} (rank theta={T1.rank()})")
     print(f"degree-two relation matrix: {R2.shape}, rank={R2.rank()}, dim A^2={48-R2.rank()}")
     print(f"degree-three relation matrix: {R3.shape}, rank={R3.rank()}, dim A^3={108-R3.rank()}")
-    print(f"degree-three quotient basis monomial: {D3[free3[0]]} = " +
+    print(f"degree-three RREF free monomial: {D3[free3[0]]} = " +
           "*".join(vname(i) for i in D3[free3[0]]))
+    print("chosen A^3 generator: [v0*v1*u1]")
+    print(f"[v0*v1*u1] in free-monomial coordinates: {top_scale}")
     print(f"pairing matrix B: {B.shape}, rank_Q={rank_B}")
     print(f"restricted matrix B_K: {BK.shape}, rank_Q={rank_BK}")
     print(f"dim Rad(A^2) = {radical_dim}")
