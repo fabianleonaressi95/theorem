@@ -184,6 +184,23 @@ Files:
 This invalidates the proposed interpretation of the abstract bands as an in-model simplicial repair. The local ordering result remains true, but the next construction must change the port-gluing architecture or the ambient block model. A replacement must preserve the induced core and be audited afresh as a 3-manifold; only then can its degree-two stress envelope be computed. The equality A^2(U)=A^2(Delta) remains OPEN.
 
 
+
+## 3F. Alternative split-port local sphere template
+
+The §3E obstruction is tied to the *full-star port* convention of the existing handlebody: each port disk is the entire closed star of its port vertex in the link sphere. It must not be generalized to arbitrary attaching disks.
+
+A new local template replaces each full-star port with a proper corner subdisk. Start from the suspension of the alternating 12-cycle u_0,x_0,u_1,x_1,...,u_5,x_5. The six u_i are independent and x_i is a common neighbour of u_i and u_(i+1). In each top face (P,u_i,x_i), split edge P-u_i at a_i and insert c_i, replacing that face by four triangles. The corner triangle (u_i,a_i,c_i) is the new port disk. These six port disks are pairwise vertex-disjoint, while x_i remains outside both adjacent ports and adjacent to both u_i and u_(i+1).
+
+Thus the local common-neighbour mechanism can coexist with pairwise-disjoint *proper corner ports*. The port vertex u_i lies on the boundary of its port disk, not in its interior. This is a local combinatorial S² template only; the boundary-port attachment and its global compatibility must be checked in the 3-dimensional handle construction.
+
+Files:
+- scripts/audits/q6_split_port_local_template.py
+- docs/Q6_SPLIT_PORT_LOCAL_TEMPLATE.md
+- .github/workflows/q6-split-port-local-template.yml
+
+The local script checks the triangulated S² incidence, all vertex links, Euler characteristic 2, six pairwise disjoint port triangles, independence of the six port vertices, and all six connector incidences. It does not construct the 64-link / 192-handle gluing. The global 3-manifold, induced-core subdivision, railway conditions, and exact degree-two envelope remain OPEN.
+
+
 ## 4. Exact algebraic certificate after the railway gate
 
 For the resulting simplicial 3-manifold \(M\), construct over \(\mathbb Q\):
