@@ -167,6 +167,23 @@ Files:
 
 This is a **local topological blueprint**, not yet a globally glued simplicial repair. The core (Delta=Q_6) is retained unchanged (64 vertices, 192 edges, no triangles), but this alone does not establish (mathcal A^2(U)=mathcal A^2(\Delta)): ambient triangulation changes can change stress spaces. Global realization, star-union identity, Conditions (2)–(3), and exact degree-two envelope invariance remain OPEN.
 
+
+## 3E. Exact obstruction to realizing the local bands with disjoint ports
+
+The 4,160-cut audit in §3D verifies an abstract local ordering and path-band incidence pattern. It does not show that the bands lie in the actual simplicial star-unions. In the existing star-adapted handlebody, each edge port is a closed triangular disk in the vertex link, and the six port disks at a vertex are pairwise disjoint.
+
+For distinct core neighbours u,v of w, the closed stars of u and v in L_w can meet only if uv is an edge or u,v have a common neighbour x. The edge option creates the core triangle wuv, forbidden because Delta=Q6 is induced and one-dimensional. The common-neighbour option creates triangles wux and wvx, forcing x to lie in both edge-port disks D_(w,u) and D_(w,v), contrary to their disjointness. Therefore no band between distinct core-neighbour stars can be realized inside their union in this particular model.
+
+The new audit enumerates all five consecutive pairs in each of the 64 Gray-ordered links: 320 constraints. It records a model-specific no-go, not a no-go theorem for every possible railway.
+
+Files:
+- scripts/audits/q6_link_band_disjoint_port_obstruction.py
+- docs/Q6_LINK_BAND_DISJOINT_PORT_OBSTRUCTION.md
+- .github/workflows/q6-link-band-disjoint-port-obstruction.yml
+
+This invalidates the proposed interpretation of the abstract bands as an in-model simplicial repair. The local ordering result remains true, but the next construction must change the port-gluing architecture or the ambient block model. A replacement must preserve the induced core and be audited afresh as a 3-manifold; only then can its degree-two stress envelope be computed. The equality A^2(U)=A^2(Delta) remains OPEN.
+
+
 ## 4. Exact algebraic certificate after the railway gate
 
 For the resulting simplicial 3-manifold \(M\), construct over \(\mathbb Q\):
