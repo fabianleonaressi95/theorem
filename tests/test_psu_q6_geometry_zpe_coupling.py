@@ -130,11 +130,31 @@ def test_geometry_zpe_sector_weights_include_the_49_mixed_modes():
     xp, xm, edges, up, um, site = fixture()
     up[:] = su2([0.3, 0.4, 1.0], 0.18)
     C = q6_geometry_coupling_operator(xp, xm, edges, up, um, site, 0.03)["coupling_matrix"]
-    result = q6_geometry_sector_zpe_weights(np.linspace(0.9, 1.4, 64), C)
+    frequencies = np.linspace(0.9, 1.4, 64)
+    result = q6_geometry_sector_zpe_weights(frequencies, C)
     assert result["face_sector_weights"].shape == (2, 4)
     assert result["sector_names"] == ("1", "7_upper", "7_lower", "49_mixed")
     assert result["face_sector_weights"][:, 3].sum() > 0
     assert result["face_sector_weights"].sum() == pytest.approx(result["total"])
+
+    # Verify that sector traces are computed in the actual orthonormal
+    # tensor-product mode basis, rather than contiguous vertex coordinates.
+    from src.q6_two_sheet_dirac import q6_mode_basis
+    K = q6_geometry_coupled_stiffness(frequencies, C)
+    values, vectors = np.linalg.eigh(K)
+    root = (vectors * np.sqrt(values)) @ vectors.T
+    Q = q6_mode_basis()
+    transform = np.zeros((128, 128))
+    transform[:64, :64] = Q
+    transform[64:, 64:] = Q
+    root_modes = transform.T @ root @ transform
+    blocks = (np.arange(0, 1), np.arange(1, 8), np.arange(8, 15),
+              np.arange(15, 64))
+    expected = np.array([
+        [0.5 * np.trace(root_modes[np.ix_(64*s + b, 64*s + b)]).real
+         for b in blocks] for s in range(2)
+    ])
+    assert np.allclose(result["face_sector_weights"], expected, atol=1e-10)
 
 
 def test_qlg_lorentz_connection_adapter_uses_canonical_q6_edges():
