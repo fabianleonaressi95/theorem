@@ -2,8 +2,8 @@
 
 **Status:** EXACT CERTIFICATE for the finite Q6 lattice splitting; PSU comparison remains OPEN.  
 **Depends on:** T224, T225, T230, T231, T232.  
-**Audit:** \`audits/q6_t233_integral_orthogonal_splitting.py\`.  
-**Tests:** \`tests/test_q6_t233_integral_orthogonal_splitting.py\`.
+**Audit:** `audits/q6_t233_integral_orthogonal_splitting.py`.  
+**Tests:** `tests/test_q6_t233_integral_orthogonal_splitting.py`.
 
 ## Theorem — Integral splitting by the wall functional
 
