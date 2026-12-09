@@ -71,6 +71,7 @@ def audit():
     assert reconstructed == y
     assert period == -30
     kernel_component_gcd = reduce(gcd, (abs(v) for v in kernel_coordinates), 0)
+    assert kernel_component_gcd == 1
 
     return {
         "rank": n,
