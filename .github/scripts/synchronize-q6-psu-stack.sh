@@ -130,6 +130,32 @@ WORKFLOW
           continue
         fi
 
+        # The ER-EPR workflow is also independently extended across the
+        # stack. Preserve the parent workflow only when it contains every
+        # source, test, and research path declared by the child workflow.
+        if [[ "$conflict_path" == ".github/workflows/psu-er-epr-q6.yml" ]]; then
+          child_paths="$(git show ":2:$conflict_path" | grep -E '^[[:space:]]+- "(src|tests|research)/' | sed -E 's/^[[:space:]]+- "([^"]+)".*/\\1/' | sort -u)"
+          parent_paths="$(git show ":3:$conflict_path" | grep -E '^[[:space:]]+- "(src|tests|research)/' | sed -E 's/^[[:space:]]+- "([^"]+)".*/\\1/' | sort -u)"
+          missing_paths="$(comm -23 <(printf '%s\\n' "$child_paths") <(printf '%s\\n' "$parent_paths"))"
+          if [[ -n "$missing_paths" ]]; then
+            echo "::error::Parent ER-EPR workflow omits child paths: $missing_paths"
+            identical_only=false
+            break
+          fi
+          child_tests="$(git show ":2:$conflict_path" | grep -E 'python -m pytest' | grep -oE 'tests/[^[:space:]]+\\.py' | sort -u || true)"
+          parent_tests="$(git show ":3:$conflict_path" | grep -E 'python -m pytest' | grep -oE 'tests/[^[:space:]]+\\.py' | sort -u || true)"
+          missing_tests="$(comm -23 <(printf '%s\\n' "$child_tests") <(printf '%s\\n' "$parent_tests"))"
+          if [[ -n "$missing_tests" ]]; then
+            echo "::error::Parent ER-EPR workflow omits child test targets: $missing_tests"
+            identical_only=false
+            break
+          fi
+          git checkout --theirs -- "$conflict_path"
+          git add -- "$conflict_path"
+          echo "Applied verified ER-EPR workflow superset for $conflict_path"
+          continue
+        fi
+
         # The two-sheet Dirac test file is intentionally extended on the
         # synchronized parent: keep that version only after verifying that
         # it contains every test/helper declaration from the child. This is
