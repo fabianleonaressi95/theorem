@@ -127,9 +127,13 @@ def find_shelling(tetrahedra, max_states=20):
     tetrahedra = tuple(tuple(sorted(t)) for t in tetrahedra)
     n = len(tetrahedra)
     if n == 0:
-        return None
+        return {"order": None, "explored_states": 0, "budget_exhausted": False}
     if n == 1:
-        return (0,)
+        return {
+            "order": (tetrahedra[0],),
+            "explored_states": 0,
+            "budget_exhausted": False,
+        }
 
     faces = [tuple(tuple(sorted(f)) for f in combinations(t, 3)) for t in tetrahedra]
     edges_of = [tuple(tuple(sorted(e)) for e in combinations(t, 2)) for t in tetrahedra]
