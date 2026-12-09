@@ -1,6 +1,7 @@
 from scripts.audits.q6_selected_3d_link_shellings import (
     audit_selected_3d_link_shellings,
     is_disk_patch,
+    find_shelling,
 )
 
 
@@ -22,6 +23,11 @@ def test_all_selected_3d_link_thresholds_are_accounted_for():
     assert report["full_ambient_sphere_states"] == 54832
     assert report["proper_selected_states"] == 137454
     assert (
+        report["fixed_order_shelling_certified_3_balls"]
+        + report["backtracking_recovered_3_balls"]
+        == report["shelling_certified_3_balls"]
+    )
+    assert (
         report["shelling_certified_3_balls"]
         + report["unresolved_threshold_states"]
         + report["full_ambient_sphere_states"]
@@ -33,3 +39,14 @@ def test_all_selected_3d_link_thresholds_are_accounted_for():
         "PARTIAL_SHELLING_CERTIFICATE",
     }
     assert "not classified as non-balls" in report["scope"]
+
+
+def test_backtracking_shelling_search():
+    # Two tetrahedra glued along one triangular face form a PL 3-ball.
+    glued = find_shelling([(0, 1, 2, 3), (0, 1, 2, 4)])
+    assert glued["order"] is not None
+    assert not glued["budget_exhausted"]
+    # Disjoint tetrahedra cannot be a shellable connected 3-ball.
+    disjoint = find_shelling([(0, 1, 2, 3), (4, 5, 6, 7)])
+    assert disjoint["order"] is None
+    assert not disjoint["budget_exhausted"]
