@@ -94,7 +94,7 @@ be a nondegenerate Laurent polynomial with Newton polytope exactly \(\Pi_6\), an
 \[
 \ker(\kappa_{P,f})\cong\operatorname{Lie}\operatorname{Aut}(P).
 \]
-By §§2–4, \(P=X_{\Pi_6}\) and there are no Demazure-root summands. Hence
+By §§2–4, the Giesler fan contains all braid-fan rays and has no Demazure roots, so there are no Demazure-root summands. Hence
 \[
 \boxed{\dim\ker(\kappa_{P,f})=5,\qquad
 \ker(\kappa_{P,f})=\operatorname{Lie}(T)\cdot f.}
