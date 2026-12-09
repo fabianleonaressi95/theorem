@@ -33,8 +33,8 @@ class TestQ6PermutohedralBatyrevJacobian(unittest.TestCase):
         data = certificate["interior_module_degree_two"]
         self.assertEqual(data["twice_polytope_lattice_point_count"], 62683)
         self.assertEqual(data["twice_polytope_interior_lattice_point_count"], 27281)
-        self.assertEqual(len(data["facet_relative_interior_counts"]), 62)
-        self.assertEqual(data["sum_facet_relative_interior_counts"], 18722)
+        self.assertEqual(len(data["twice_polytope_facet_relative_interior_counts"]), 62)
+        self.assertEqual(data["sum_twice_polytope_facet_relative_interior_counts"], 18722)
         self.assertEqual(set(data["facet_relative_interior_counts"].values()), {49, 79, 1281})
         self.assertEqual(certificate["interior_module_face_resolution"]["interior_module_degree_two_dimension"], 23289)
 
