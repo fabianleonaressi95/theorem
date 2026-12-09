@@ -1,6 +1,6 @@
 """Exact audit of the T224 relative two-sheet target and subdivision map."""
 from itertools import combinations, product
-from collections import Counter
+from collections import Counter, defaultdict
 
 
 def weight(v):
@@ -117,6 +117,19 @@ def audit():
     assert len(interface_edges) == 90
     assert set(degree) == interface_vertices
     assert set(degree.values()) == {9}
+    adjacency = defaultdict(set)
+    for a, b in interface_edges:
+        adjacency[a].add(b)
+        adjacency[b].add(a)
+    reached = set()
+    frontier = [next(iter(interface_vertices))]
+    while frontier:
+        vertex = frontier.pop()
+        if vertex in reached:
+            continue
+        reached.add(vertex)
+        frontier.extend(adjacency[vertex] - reached)
+    assert reached == interface_vertices
     for a, b in interface_edges:
         assert sum(x != y for x, y in zip(a, b)) == 2
 
@@ -161,6 +174,7 @@ def audit():
             "degree_min": min(degree.values()),
             "degree_max": max(degree.values()),
             "cycle_rank": len(interface_edges) - len(interface_vertices) + 1,
+            "connected": len(reached) == len(interface_vertices),
         },
         "lower_sheet_f_vector": (len(lower_vertices), lower_edge_count, lower_face_count),
         "upper_sheet_f_vector": (len(upper_vertices), upper_edge_count, upper_face_count),
