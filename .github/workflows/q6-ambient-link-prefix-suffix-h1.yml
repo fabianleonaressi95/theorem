@@ -21,6 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - run: python -m pip install pytest
       - name: Run exact combinatorial audit
         run: python scripts/audits/q6_ambient_link_prefix_suffix_h1.py
       - name: Run regression tests
