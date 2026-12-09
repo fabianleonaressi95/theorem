@@ -32,7 +32,7 @@ jobs:
       - name: Checkout repository with full history
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
           fetch-depth: 0
           token: ${{ secrets.STACK_REBASE_TOKEN || github.token }}
 
