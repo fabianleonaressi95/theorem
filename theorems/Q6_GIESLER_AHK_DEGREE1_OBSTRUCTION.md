@@ -1,6 +1,6 @@
 # Q6 permutohedral facet-form collapse: exact obstruction to the naive AHK–Giesler degree-one map
 
-**Status:** exact integer identity and finite audit. This is a no-go result for one proposed map, not a no-go theorem for every possible AHK–Giesler comparison.
+**Status:** EXACT_CERTIFICATE — exact integer identity and finite audit. This is a no-go result for one proposed map, not a no-go theorem for every possible AHK–Giesler comparison.
 
 ## 1. Setup
 
