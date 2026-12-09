@@ -10,7 +10,6 @@ from __future__ import annotations
 
 from itertools import product
 import json
-from pathlib import Path
 
 BASE = (0, 1, 2, 3, 4, 5)
 N = 6
@@ -66,6 +65,30 @@ def facet_generator_coefficient(x: tuple[int, ...],
     return sum(x[i] for i in subset) - subset_minimum(k)
 
 
+def determinant_bareiss(matrix: list[list[int]]) -> int:
+    """Exact determinant over Z (Bareiss fraction-free elimination)."""
+    a = [row[:] for row in matrix]
+    n = len(a)
+    sign, previous = 1, 1
+    for k in range(n - 1):
+        if a[k][k] == 0:
+            pivot = next((r for r in range(k + 1, n) if a[r][k]), None)
+            if pivot is None:
+                return 0
+            a[k], a[pivot] = a[pivot], a[k]
+            sign *= -1
+        pivot_value = a[k][k]
+        for i in range(k + 1, n):
+            for j in range(k + 1, n):
+                numerator = a[i][j] * pivot_value - a[i][k] * a[k][j]
+                assert numerator % previous == 0
+                a[i][j] = numerator // previous
+        for i in range(k + 1, n):
+            a[i][k] = 0
+        previous = pivot_value
+    return sign * a[n - 1][n - 1]
+
+
 def certificate() -> dict:
     pts = lattice_points()
     ipts = interior_points(pts)
@@ -81,8 +104,8 @@ def certificate() -> dict:
     # Difference matrix in the first five M-coordinates is unitriangular.
     diff = [[witness[i + 1][j] - BASE[j] for j in range(5)]
             for i in range(5)]
-    # Its determinant is +1 by direct upper/lower triangular inspection.
-    det = 1
+    # Compute the unimodular determinant exactly, not by floating point.
+    det = determinant_bareiss(diff)
 
     # Check all 62 facet forms vanish exactly on their respective facets
     # and are nonnegative on the whole lattice-point support.
