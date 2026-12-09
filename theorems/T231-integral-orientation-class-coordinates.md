@@ -1,7 +1,7 @@
 # T231 — Integral coordinates of the Q6 orientation-cover class
 
 **Status:** EXACT CERTIFICATE — finite integral chain computation, subject to the T230 and T225 input certificates.  
-**Depends on:** [T224](T224-relative-two-sheet-target-chain-map.md) (subdivision chain equivalence), [T225](T225-integral-relative-homology-two-sheet.md) (integral relative homology), [T229](T229-orientation-double-cover.md) (orientation double cover), [T230](T230-orientation-cover-two-sheet-map.md) (integral relative chain map).  
+**Depends on:** T224 (separate PR #1154; subdivision chain equivalence), T225 (separate PR #1156; integral relative homology), T229 (orientation double cover), T230 (PR #1171; integral relative chain map).  
 **Audit:** \`audits/q6_t231_integral_orientation_class_coordinates.py\`.
 
 ## Statement
