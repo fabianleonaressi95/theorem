@@ -9,6 +9,12 @@ on:
       - "scripts/build_theorem_register.py"
       - "scripts/check_theorem_register.py"
       - ".github/workflows/t155-levi-civita-hodge.yml"
+      - "audits/q6_t231_integral_orientation_class_coordinates.py"
+      - "audits/q6_t232_orientation_class_divisibility.py"
+      - "audits/q6_t233_integral_orthogonal_splitting.py"
+      - "tests/test_q6_t231_integral_orientation_class_coordinates.py"
+      - "tests/test_q6_t232_orientation_class_divisibility.py"
+      - "tests/test_q6_t233_integral_orthogonal_splitting.py"
   pull_request:
     paths:
       - "scripts/audit_t155_dodecahedral_levi_civita_hodge.py"
@@ -18,6 +24,12 @@ on:
       - "scripts/build_theorem_register.py"
       - "scripts/check_theorem_register.py"
       - ".github/workflows/t155-levi-civita-hodge.yml"
+      - "audits/q6_t231_integral_orientation_class_coordinates.py"
+      - "audits/q6_t232_orientation_class_divisibility.py"
+      - "audits/q6_t233_integral_orthogonal_splitting.py"
+      - "tests/test_q6_t231_integral_orientation_class_coordinates.py"
+      - "tests/test_q6_t232_orientation_class_divisibility.py"
+      - "tests/test_q6_t233_integral_orthogonal_splitting.py"
   workflow_dispatch:
 jobs:
   audit:
@@ -28,6 +40,18 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install numpy scipy
+      - name: Run exact Q6 orientation-lattice audits
+        run: |
+          python audits/q6_t231_integral_orientation_class_coordinates.py
+          python audits/q6_t232_orientation_class_divisibility.py
+          python audits/q6_t233_integral_orthogonal_splitting.py
+      - name: Run exact Q6 orientation-lattice tests
+        run: |
+          python -m unittest tests.test_q6_t231_integral_orientation_class_coordinates
+          python -m unittest tests.test_q6_t232_orientation_class_divisibility
+          python -m unittest tests.test_q6_t233_integral_orthogonal_splitting
+      - name: Audit explicit theorem dependencies
+        run: python scripts/audit_explicit_dependencies.py --summary
       - run: python scripts/audit_t155_dodecahedral_levi_civita_hodge.py
       - run: python -m unittest tests.test_t155_dodecahedral_levi_civita_hodge
       - name: Rebuild and validate the theorem register
