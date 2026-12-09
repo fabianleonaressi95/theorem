@@ -20,8 +20,8 @@ def audit():
 
     # Cone differentials in adjacent degrees. Their product is zero.
     cone_d2 = [[2, 1], [0, 0]]
-    cone_d1 = [[0, 1], [0, 0]]
-    assert matmul(cone_d1, cone_d2) == [[0, 0], [0, 0]]
+    cone_d1 = [[0, 1]]
+    assert matmul(cone_d1, cone_d2) == [[0, 0]]
 
     # T233 wall-period data: alpha(b0)=1, alpha(y)=-30,
     # y=-30*b0+yW and alpha(yW)=0.
