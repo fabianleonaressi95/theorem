@@ -1,4 +1,11 @@
 """T236: exact chain map from the Q6 relative complex to the PSU throat collar."""
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from math import gcd
 from functools import reduce
 
