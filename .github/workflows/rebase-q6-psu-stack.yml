@@ -12,6 +12,7 @@ on:
   # Validate the synchronization plan on PRs that modify this controller.
   # The input is absent on pull_request, so APPLY remains false: this job can
   # only perform the complete local dry-run and cannot publish branch refs.
+  # This PR trigger is intentionally path-scoped to controller maintenance.
   pull_request:
     paths:
       - ".github/workflows/rebase-q6-psu-stack.yml"
