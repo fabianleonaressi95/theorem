@@ -1,0 +1,28 @@
+name: Q6 higher-codimension link diagnostic
+
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_ambient_codim4_6_link_screen.py"
+      - "tests/test_q6_ambient_codim4_6_link_screen.py"
+      - ".github/workflows/q6-metro-codim4-6-link-screen.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_ambient_codim4_6_link_screen.py"
+      - "tests/test_q6_ambient_codim4_6_link_screen.py"
+      - ".github/workflows/q6-metro-codim4-6-link-screen.yml"
+  workflow_dispatch:
+
+jobs:
+  higher-codimension-screen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install pytest
+      - name: Audit links of dimensions three through five
+        run: python scripts/audits/q6_ambient_codim4_6_link_screen.py
+      - name: Run regression tests
+        run: python -m pytest -q tests/test_q6_ambient_codim4_6_link_screen.py
