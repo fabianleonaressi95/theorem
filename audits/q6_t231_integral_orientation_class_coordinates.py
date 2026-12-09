@@ -1,5 +1,7 @@
 """T231: exact integral coordinates of the T230 orientation class.
 
+The relative quotient is taken before applying the inverse subdivision map.
+
 The T224 subdivision map identifies each original relative square with either
 one upper square or the pair of lower/upper triangles of a crossing square.
 This script pulls the T230 cycle back to the canonical T225 cubical basis,
