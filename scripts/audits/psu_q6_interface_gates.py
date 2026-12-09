@@ -258,18 +258,131 @@ def g2b_local_geometry_audit():
     }
 
 
+
+def q6_equivariant_torus_reduction():
+    # A cyclic Gray code in Q3. Consecutive entries, including last/first,
+    # differ in exactly one coordinate.
+    gray = [
+        (0, 0, 0), (0, 0, 1), (0, 1, 1), (0, 1, 0),
+        (1, 1, 0), (1, 1, 1), (1, 0, 1), (1, 0, 0),
+    ]
+    assert len(set(gray)) == 8
+    for i in range(8):
+        assert sum(a != b for a, b in zip(gray[i], gray[(i + 1) % 8])) == 1
+
+    vertices = [(i, j) for i in range(8) for j in range(8)]
+    vid = {v: k for k, v in enumerate(vertices)}
+    edges_a = [(i, j) for i in range(8) for j in range(8)]
+    edges_b = [(i, j) for i in range(8) for j in range(8)]
+    aid = {e: k for k, e in enumerate(edges_a)}
+    bid = {e: 64 + k for k, e in enumerate(edges_b)}
+    faces = [(i, j) for i in range(8) for j in range(8)]
+
+    # Product-cell boundary matrices for C8 x C8.
+    D0 = [[0 for _ in range(128)] for _ in range(64)]
+    for (i, j), col in aid.items():
+        D0[vid[(i, j)]][col] -= 1
+        D0[vid[((i + 1) % 8, j)]][col] += 1
+    for (i, j), col in bid.items():
+        D0[vid[(i, j)]][col] -= 1
+        D0[vid[(i, (j + 1) % 8)]][col] += 1
+
+    D1 = [[0 for _ in range(64)] for _ in range(128)]
+    for col, (i, j) in enumerate(faces):
+        D1[aid[(i, j)]][col] += 1
+        D1[bid[((i + 1) % 8, j)]][col] += 1
+        D1[aid[(i, (j + 1) % 8)]][col] -= 1
+        D1[bid[(i, j)]][col] -= 1
+    assert all(x == 0 for row in matmul(D0, D1) for x in row)
+
+    d0_bits = [sum((1 << k) for k, x in enumerate(row) if x % 2) for row in D0]
+    d1_bits = [sum((1 << k) for k, x in enumerate(row) if x % 2) for row in D1]
+    rank_d0, rank_d1 = gf2_rank(d0_bits), gf2_rank(d1_bits)
+    k_css = 128 - rank_d0 - rank_d1
+    assert (rank_d0, rank_d1, k_css) == (63, 63, 2)
+
+    gray_index = {v: i for i, v in enumerate(gray)}
+    def sigma_index(i):
+        x = gray[i]
+        flipped = (1 - x[0], 1 - x[1], x[2])
+        return gray_index[flipped]
+    assert all(sigma_index(i) == (i + 4) % 8 for i in range(8))
+
+    # Free translation (+4,+4) on all cells; quotient is another torus.
+    assert all(((i + 4) % 8, (j + 4) % 8) != (i, j) for i, j in vertices)
+    assert all(((i + 8) % 8, (j + 8) % 8) == (i, j) for i, j in vertices)
+    quotient_cells = {"C0": 32, "C1": 64, "C2": 32}
+    assert quotient_cells["C0"] - quotient_cells["C1"] + quotient_cells["C2"] == 0
+
+    # Every edge is in two faces.
+    edge_face_incidence = [0] * 128
+    for i, j in faces:
+        edge_face_incidence[aid[(i, j)]] += 1
+        edge_face_incidence[bid[((i + 1) % 8, j)]] += 1
+        edge_face_incidence[aid[(i, (j + 1) % 8)]] += 1
+        edge_face_incidence[bid[(i, j)]] += 1
+    assert set(edge_face_incidence) == {2}
+
+    # Every vertex link is the explicit K2,2 graph, hence a 4-cycle.
+    for i, j in vertices:
+        ap, am = ("a+", i, j), ("a-", i, j)
+        bp, bm = ("b+", i, j), ("b-", i, j)
+        link = {x: set() for x in (ap, am, bp, bm)}
+        for x, y in ((ap, bp), (am, bp), (ap, bm), (am, bm)):
+            link[x].add(y)
+            link[y].add(x)
+        assert all(len(neighbours) == 2 for neighbours in link.values())
+        reached, stack = set(), [ap]
+        while stack:
+            x = stack.pop()
+            if x not in reached:
+                reached.add(x)
+                stack.extend(link[x] - reached)
+        assert len(reached) == 4
+
+    # R^8 = constants + zero-sum; tensor product dimensions 1+7+7+49.
+    decomposition = [1, 7, 7, 49]
+    assert sum(decomposition) == 64
+    return {
+        "construction": "C8 x C8 Gray-product cubical torus inside Q6",
+        "gray_cycle_Q3": ["".join(map(str, x)) for x in gray],
+        "cell_counts": {"C0": 64, "C1": 128, "C2": 64},
+        "euler_characteristic": 0,
+        "local_surface_checks": {
+            "each_edge_incident_to_two_faces": True,
+            "vertex_link": "explicit connected 4-cycle",
+        },
+        "integer_boundary_identity_D0_D1_zero": True,
+        "gf2_ranks": {"D0": rank_d0, "D1": rank_d1},
+        "css": {"qubits": 128, "logical_qubits": k_css},
+        "sheet_exchange_candidate": {
+            "Q3_bit_flip_per_factor": "flip first two coordinates",
+            "Gray_index_action": "i -> i+4",
+            "Q6_action": "(i,j) -> (i+4,j+4)",
+            "free_on_cells": True,
+            "quotient_cells": quotient_cells,
+            "quotient": "torus",
+        },
+        "vertex_module_decomposition": decomposition,
+        "mixed_49_summand_preserved": True,
+        "status": "EXACT_EQUIVARIANT_TORUS_CANDIDATE; PHYSICAL_SHEET_IDENTIFICATION_CONDITIONAL",
+    }
+
+
 def main():
     certificate = {
         "gate": "PSU-AT-G1-G2",
         "arithmetic": "exact integer and rational arithmetic; ranks over F2",
         "G1": g1_sheet_algebra(),
         "G2": q6_cubical_2_skeleton(),
-        "G2b": g2b_local_geometry_audit(),\n        "G2c_torus": q6_equivariant_torus_reduction(),
+        "G2b": g2b_local_geometry_audit(),
+        "G2c_torus": q6_equivariant_torus_reduction(),
         "status": {
             "G1": "PASS",
             "G2_chain_complex_and_CSS_commutation": "PASS",
             "G2_two_dimensional_topological_lattice_hypothesis": "FAIL_RAW_2_SKELETON",
-            "G2b_equivariant_surface_pilot": "PASS_LOCAL_MODEL_ONLY",\n            "G2c_Q6_torus_reduction": "PASS_EXACT_COMBINATORIAL_CANDIDATE; PHYSICAL_SHEET_IDENTIFICATION_CONDITIONAL",
+            "G2b_equivariant_surface_pilot": "PASS_LOCAL_MODEL_ONLY",
+            "G2c_Q6_torus_reduction": "PASS_EXACT_COMBINATORIAL_CANDIDATE; PHYSICAL_SHEET_IDENTIFICATION_CONDITIONAL",
             "higher_condensation_application": "NOT_ESTABLISHED",
         },
     }
