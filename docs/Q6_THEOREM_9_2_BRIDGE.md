@@ -363,6 +363,11 @@ The diagnostic in [Q6 higher-codimension link screen](../research/Q6_METRO_CODIM
 **Verification:** the dedicated workflow completed successfully in GitHub Actions run 48220713450, including the audit and regression tests. This verifies execution and the diagnostic's internal assertions only. The output is deliberately not a PL ball/sphere recognizer; no PL type is inferred from incidence, connectivity or Euler data.
 
 The ambient face links themselves must also be certified as PL spheres, and the selected subcomplexes require all-face PL certificates. The current diagnostic does not establish either conclusion, nor does it construct the actual codimension-zero métro.
+The next local PL layer is formalized in [Q6 métro: codimension-three link disks](../research/Q6_METRO_CODIM3_LINK_DISKS_2026-12-09.md). For each of the 153,600 ambient 3-faces \\(\\rho\\), the selected triangles in \\(\\operatorname{lk}_M(\\rho)\\cong S^2\\) are checked at every distinct threshold of the tabula filtration. The prior exploratory calculation found 359,656 states: 153,600 full 2-spheres and 206,056 proper disks, with no other state. The new script, regression test and dedicated workflow have been pushed on branch `q6-metro-codim3-link-disks`; this result is **pending CI**, not yet a CI-verified gate.
+
+The disk recognition uses connected selected-triangle dual graph, edge incidences one or two, one connected boundary cycle, Euler characteristic one, and the vertex-link interval/circle condition supplied by the codimension-two audit. Thus the codimension-two and codimension-three checks are compatible local PL tests, not independent evidence that a global codimension-zero métro exists.
+
+**Still open:** links of faces of codimension at least four, one common relative subdivision, the actual codimension-zero \\(U\\), Conditions (1)–(3), and the geometric injections (5′)–(6′).
 
 ## 6. Current status
 
