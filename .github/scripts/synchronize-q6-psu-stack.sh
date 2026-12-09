@@ -130,6 +130,23 @@ WORKFLOW
           continue
         fi
 
+        # README conflicts are documentation-only. Preserve the parent
+        # document and append every nonblank child-only line in a labelled
+        # section; this retains both sides without silently dropping entries.
+        if [[ "$conflict_path" == "README.md" ]]; then
+          child_only="$(comm -23 <(git show ":2:$conflict_path" | sed '/^[[:space:]]*$/d' | sort -u) <(git show ":3:$conflict_path" | sed '/^[[:space:]]*$/d' | sort -u))"
+          git show ":3:$conflict_path" > "$conflict_path"
+          if [[ -n "$child_only" ]]; then
+            {
+              printf '\\n\\n## Additional entries preserved from the stacked branch\\n\\n'
+              printf '%s\\n' "$child_only"
+            } >> "$conflict_path"
+          fi
+          git add -- "$conflict_path"
+          echo "Applied line-preserving documentation union for $conflict_path"
+          continue
+        fi
+
         # The ER-EPR workflow is also independently extended across the
         # stack. Preserve the parent workflow only when it contains every
         # source, test, and research path declared by the child workflow.
