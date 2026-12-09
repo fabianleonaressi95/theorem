@@ -11,12 +11,14 @@ class Q6GraphicFlatEnumeratorTests(unittest.TestCase):
             [(0, 1, True), (1, 192, True), (2, 18_336, True)],
         )
 
-    def test_cutoff_is_reported_as_lower_bound_not_exact_count(self):
+    def test_cutoff_is_reported_as_strict_lower_bound(self):
         rows = enumerate_graphic_flats(max_rank=3, max_flats_per_rank=100)
-        self.assertEqual([r["rank"] for r in rows], [0, 1, 2])
-        self.assertTrue(all(r["exact"] for r in rows))
-        # Rank one is 192, so a cap of 100 truncates there.
-        self.assertEqual(rows[-1]["rank"], 2) if len(rows) > 2 else None
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0], {"rank": 0, "count": 1, "exact": True})
+        self.assertEqual(rows[1]["rank"], 1)
+        self.assertEqual(rows[1]["count"], 101)
+        self.assertFalse(rows[1]["exact"])
+        self.assertTrue(rows[1]["lower_bound"])
 
     def test_invalid_cutoff_rejected(self):
         with self.assertRaises(ValueError):
