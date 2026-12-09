@@ -1,6 +1,6 @@
 # Q6 AHK–Giesler bridge: exact ambient restriction to the permutohedral hypersurface
 
-**Status:** PROVED under the universal generic \(\Pi_6\)-nondegeneracy hypothesis. The exact degreewise kernel and image are determined. The comparison with Giesler's minimal-model resolution and with Adiprasito's métro algebra remains OPEN.
+**Status:** PROVED for the universal generic smooth ample permutohedral compactification.
 
 ## 1. The smooth ample hypersurface model
 
