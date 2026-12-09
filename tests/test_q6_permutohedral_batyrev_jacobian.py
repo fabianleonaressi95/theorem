@@ -27,20 +27,21 @@ class TestQ6PermutohedralBatyrevJacobian(unittest.TestCase):
         self.assertEqual(data["interior_module_degree_one_dimension"], 560)
 
     def test_exact_second_interior_jacobian_layer(self):
-        data = MODULE.certificate()["interior_module_degree_two"]
+        certificate = MODULE.certificate()
+        data = certificate["interior_module_degree_two"]
         self.assertEqual(data["twice_polytope_lattice_point_count"], 62683)
         self.assertEqual(data["twice_polytope_interior_lattice_point_count"], 27281)
         self.assertEqual(len(data["facet_relative_interior_counts"]), 62)
         self.assertEqual(data["sum_facet_relative_interior_counts"], 18722)
         self.assertEqual(set(data["facet_relative_interior_counts"].values()), {49, 79, 1281})
-        self.assertEqual(data["interior_module_face_resolution"]["interior_module_degree_two_dimension"], 23289)
+        self.assertEqual(certificate["interior_module_face_resolution"]["interior_module_degree_two_dimension"], 23289)
 
     def test_full_jacobian_degree_two_complete_intersection_count(self):
         data = MODULE.certificate()
         self.assertEqual(data["full_jacobian_degree_two_ambient"]["lattice_point_count"], 62683)
         self.assertEqual(data["full_jacobian_degree_two_dimension"], 45106)
 
-    def test_degree_three_interior_module_rigorous_lower_bound(self):
+    def test_exact_degree_three_interior_module_face_resolution(self):
         data = MODULE.certificate()
         self.assertEqual(data["interior_module_degree_three_ambient"]["lattice_point_count"], 415144)
         self.assertEqual(data["interior_module_degree_three_ambient"]["interior_lattice_point_count"], 238292)
