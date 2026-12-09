@@ -42,6 +42,13 @@ def test_all_selected_3d_link_thresholds_are_accounted_for():
 
 
 def test_backtracking_shelling_search():
+    singleton = find_shelling([(0, 1, 2, 3)])
+    assert singleton["order"] == ((0, 1, 2, 3),)
+    assert not singleton["budget_exhausted"]
+    # A zero search budget is reported as unresolved, not as a negative result.
+    limited = find_shelling([(0, 1, 2, 3), (0, 1, 2, 4)], max_states=0)
+    assert limited["order"] is None
+    assert limited["budget_exhausted"]
     # Two tetrahedra glued along one triangular face form a PL 3-ball.
     glued = find_shelling([(0, 1, 2, 3), (0, 1, 2, 4)])
     assert glued["order"] is not None
