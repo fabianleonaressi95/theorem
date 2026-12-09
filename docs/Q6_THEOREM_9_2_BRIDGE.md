@@ -277,6 +277,8 @@ are injective for every proper initial segment: all three spaces are connected.
 
 This closes the H0 gate for the current candidate. It does **not** by itself prove the strong deformation retractions in Condition (1), the full homotopy equivalences in Condition (3), the degree-two envelope identity or the Lefschetz/socle statement. Those remain OPEN; no complete métro or Theorem 9.2 application is claimed until those gates are certified.
 
+The implementation and artifact were verified by the passing GitHub Actions run [48191842896](https://github.com/fabianleonaressi95/theorem/actions/runs/48191842896).
+
 Implementation:
 - scripts/audits/q6_global_split_port_handlebody_double.py
 - .github/workflows/q6-global-split-port-double.yml
