@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - "scripts/audits/q6_codim1_link_s0_states.py"
+      - "theorems/Q6_SELECTED_3D_LINK_BOUNDARY_DISK_SHELLING_THEOREM.md"
+      - "docs/THEOREM_MASTER_REGISTER.csv"
       - "tests/test_q6_codim1_link_s0_states.py"
       - ".github/workflows/q6-link3d-manifold-recognition.yml"
       - "scripts/audits/q6_selected_3d_link_shellings.py"
@@ -11,6 +13,8 @@ on:
   pull_request:
     paths:
       - "scripts/audits/q6_codim1_link_s0_states.py"
+      - "theorems/Q6_SELECTED_3D_LINK_BOUNDARY_DISK_SHELLING_THEOREM.md"
+      - "docs/THEOREM_MASTER_REGISTER.csv"
       - "tests/test_q6_codim1_link_s0_states.py"
       - ".github/workflows/q6-link3d-manifold-recognition.yml"
       - "scripts/audits/q6_selected_3d_link_shellings.py"
@@ -37,4 +41,4 @@ jobs:
       - name: Print generated theorem-register rows for this PR
         run: |
           python scripts/build_theorem_register.py
-          grep -E "Q6_DIMENSION_INDEPENDENT_PL_LINK_RECOGNITION|Q6_SELECTED_3D_LINKS_PL_MANIFOLD_THEOREM" docs/THEOREM_MASTER_REGISTER.csv
+          grep -E "Q6_DIMENSION_INDEPENDENT_PL_LINK_RECOGNITION|Q6_SELECTED_3D_LINKS_PL_MANIFOLD_THEOREM|Q6_SELECTED_3D_LINK_BOUNDARY_DISK_SHELLING_THEOREM" docs/THEOREM_MASTER_REGISTER.csv
