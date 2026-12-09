@@ -18,11 +18,13 @@ def test_tetrahedron_boundary_patches():
 def test_all_selected_3d_link_thresholds_are_accounted_for():
     report = audit_selected_3d_link_shellings()
     assert report["ambient_2_faces"] == 54832
-    assert report["proper_threshold_states"] == 192286
+    assert report["threshold_states"] == 192286
+    assert report["full_ambient_sphere_states"] == 54832
+    assert report["proper_selected_states"] == 137454
     assert (
         report["shelling_certified_3_balls"]
         + report["unresolved_threshold_states"]
-        == report["proper_threshold_states"]
+        + report["full_ambient_sphere_states"]\n        == report["threshold_states"]
     )
     assert report["ambient_3_link_records"] == 54832
     assert report["status"] in {
