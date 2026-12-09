@@ -54,8 +54,8 @@ def exponent(x: tuple[int, ...]) -> tuple[int, ...]:
 
 def logarithmic_derivative_coefficients(x: tuple[int, ...]) -> tuple[int, ...]:
     """Coefficients of D_j f, D_j=y_j*d/dy_j, j=1..5."""
-    m = tuple(x[i] - BASE[i] for i in range(6))
-    return tuple(m[j] - m[5] for j in range(5))
+    m = tuple(x[i] - BASE[i] for i in range(5))
+    return m
 
 
 def facet_generator_coefficient(x: tuple[int, ...],
