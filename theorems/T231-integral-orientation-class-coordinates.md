@@ -3,6 +3,7 @@
 **Status:** EXACT CERTIFICATE — finite integral chain computation, subject to the T230 and T225 input certificates.  
 **Depends on:** T224 (separate PR #1154; subdivision chain equivalence), T225 (separate PR #1156; integral relative homology), T229 (orientation double cover), T230 (PR #1171; integral relative chain map).  
 **Audit:** \`audits/q6_t231_integral_orientation_class_coordinates.py\`.
+**Tests:** \`tests/test_q6_t231_integral_orientation_class_coordinates.py\`.
 
 ## Statement
 
