@@ -1,4 +1,4 @@
-name: Synchronize Q6–PSU stacked branches
+name: Q6 PSU stack synchronization
 
 on:
   workflow_dispatch:
@@ -49,7 +49,7 @@ jobs:
       - name: Snapshot and synchronize the complete stack
         shell: bash
         env:
-          APPLY: ${{ inputs.apply }}
+          APPLY: ${{ github.event.inputs.apply || 'false' }}
           STACK_REBASE_TOKEN: ${{ secrets.STACK_REBASE_TOKEN }}
         run: |
           set -Eeuo pipefail
