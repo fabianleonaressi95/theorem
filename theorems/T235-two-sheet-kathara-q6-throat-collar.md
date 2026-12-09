@@ -3,7 +3,6 @@
 **Status:** CONDITIONAL THEOREM with an exact finite integral certificate in the companion RGS repository.  
 **Dependencies:** T062, T234. The non-degenerate face lift is implemented as Kathara–Q6 Gate D in the companion repository.  
 **Companion implementation:** \`src/kathara_q6_two_sheet_throat_cylinder.py\`, PR #260 in \`rgs-qlg-quaternion-bridge\`.  
-**Companion tests:** \`tests/test_kathara_q6_two_sheet_throat_cylinder.py\`.
 
 ## 1. Input chain map
 
