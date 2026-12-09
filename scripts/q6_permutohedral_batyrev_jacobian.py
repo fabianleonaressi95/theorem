@@ -125,8 +125,8 @@ def twice_relative_interior_data() -> dict:
     return {
         "twice_polytope_lattice_point_count": len(points),
         "twice_polytope_interior_lattice_point_count": interior_count,
-        "facet_relative_interior_counts": facet_counts,
-        "sum_facet_relative_interior_counts": sum(facet_counts.values()),
+        "twice_polytope_facet_relative_interior_counts": facet_counts,
+        "sum_twice_polytope_facet_relative_interior_counts": sum(facet_counts.values()),
     }
 
 
@@ -207,7 +207,7 @@ def interior_module_resolution_data(degree_two_facet_counts: dict) -> dict:
     # The existing exact enumeration counts Int(2 Gamma) by facet type.
     facet_lstar_twice_sum = sum(
         len(tuple(combinations(range(6), k)))
-        * degree_two_facet_counts["facet_relative_interior_counts"][
+        * degree_two_facet_counts["twice_polytope_facet_relative_interior_counts"][
             ",".join(str(i + 1) for i in range(k))
         ]
         for k in range(1, 6)
@@ -328,7 +328,7 @@ def certificate() -> dict:
         "full_jacobian_degree_two_ambient": degree_two_full,
         "interior_module_degree_three_ambient": degree_three_interior,
         "full_jacobian_degree_two_dimension": degree_two_full["lattice_point_count"] - 6 * len(pts) + 15,
-        "interior_module_degree_three_generator_count_upper_bound": 6 * degree_two["twice_polytope_interior_lattice_point_count"] + degree_two["sum_facet_relative_interior_counts"],
+        "interior_module_degree_three_generator_count_upper_bound": 6 * degree_two["twice_polytope_interior_lattice_point_count"] + degree_two["sum_twice_polytope_facet_relative_interior_counts"],
         "interior_module_degree_three_dimension": resolution["interior_module_degree_three_dimension"],
         "interior_module_degree_three_relation_rank": resolution["degree_three_relation_rank"],
         "affine_span_witness": [list(x) for x in witness],
