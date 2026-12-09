@@ -19,7 +19,7 @@ For a nonempty proper subset \(S\subset[6]\), write \(k=|S|\) and
 \[
 \lambda_S(x)=\sum_{i\in S}x_i-\frac{k(k-1)}2.
 \]
-Use the facet expression and logarithmic Jacobian generators already recorded in the Q6 Giesler card:
+Use the repository's affine facet-slack expression (which is distinct from Giesler's actual root Laurent polynomials \(w_{-\alpha}(f)\) in Corollary 8.4) and the logarithmic Jacobian generators recorded in the Q6 Giesler card:
 \[
 g_S(f_A)=x_0\sum_{x\in\mathcal P}A_x\lambda_S(x)y^{x-b},
 \quad
@@ -80,7 +80,7 @@ x_S\longmapsto[g_S(f_A)]
 \]
 does **not** define a useful injective realization of \(A^1(M_{12}^{\rm full})\) in the Batyrev logarithmic-Jacobian quotient. This failure is exact, not a numerical rank artefact.
 
-This does not rule out a comparison through:
+This calculation audits only the repository's facet-slack candidate; it is not an obstruction to Giesler's actual Kodaira–Spencer construction. In Giesler's Corollary 8.4 the additional kernel vectors are \(w_{-\alpha}(f)=\sum_m\operatorname{ht}_{-\alpha}(m)a_mx^{m-\alpha}\), indexed by Demazure roots of the minimal-model fan. The Q6 root audit proves that this root set is empty, so the Giesler kernel has only the five torus logarithmic directions. This does not rule out a comparison through:
 - a different graded piece of \(R_{\mathrm{Int},f_A}\);
 - the full deformation space or the period-map target in Giesler's infinitesimal Torelli theorem;
 - a residue/polarization construction;
