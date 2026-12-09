@@ -308,9 +308,13 @@ def q6_equivariant_torus_reduction():
         return gray_index[flipped]
     assert all(sigma_index(i) == (i + 4) % 8 for i in range(8))
 
-    # Free translation (+4,+4) on all cells; quotient is another torus.
-    assert all(((i + 4) % 8, (j + 4) % 8) != (i, j) for i, j in vertices)
-    assert all(((i + 8) % 8, (j + 8) % 8) == (i, j) for i, j in vertices)
+    # Free translation (+4,+4) on vertices, both edge families and faces.
+    translate = lambda i, j: ((i + 4) % 8, (j + 4) % 8)
+    assert all(translate(i, j) != (i, j) for i, j in vertices)
+    assert all(translate(*translate(i, j)) == (i, j) for i, j in vertices)
+    assert all(translate(*e) != e and translate(*translate(*e)) == e for e in edges_a)
+    assert all(translate(*e) != e and translate(*translate(*e)) == e for e in edges_b)
+    assert all(translate(*f) != f and translate(*translate(*f)) == f for f in faces)
     quotient_cells = {"C0": 32, "C1": 64, "C2": 32}
     assert quotient_cells["C0"] - quotient_cells["C1"] + quotient_cells["C2"] == 0
 
