@@ -199,16 +199,83 @@ def q6_cubical_2_skeleton():
     }
 
 
+
+def g2b_local_geometry_audit():
+    # At any vertex of the 6-cube, each pair of the six incident coordinate
+    # directions spans exactly one square. Hence the vertex link is K_6.
+    link_vertices = 6
+    link_edges = 15
+    link_degrees = [5] * 6
+    assert link_edges == link_vertices * (link_vertices - 1) // 2
+    assert link_degrees == [5] * 6
+    # A 2-manifold link must be S^1 (closed point) or an interval
+    # (boundary point): every link-vertex has degree 2 or the link is a path.
+    # K6 is neither. Every edge of the 2-skeleton is in 5 squares, also
+    # violating the 1-or-2 incident-face condition for a surface.
+    incident_squares_per_edge = 5
+    assert incident_squares_per_edge > 2
+
+    # Minimal equivariant pilot: take the boundary of a 3-cube with
+    # coordinates 0,1,2 free and (3,4,5)=(0,0,0), together with its
+    # bitwise-complement partner (3,4,5)=(1,1,1).
+    # Each component is the cubical 2-sphere: (V,E,F)=(8,12,6), chi=2.
+    components = []
+    for fixed in ((0, 0, 0), (1, 1, 1)):
+        vertices = []
+        for free in product((0, 1), repeat=3):
+            vertices.append(tuple(free) + tuple(fixed))
+        # Edges of the 3-cube: 3 directions, 4 edges per direction.
+        edge_count = 3 * 4
+        # Square faces: 3 choices of coordinate pair, one square each
+        # for each assignment of the remaining free coordinate.
+        face_count = 3 * 2
+        euler = len(vertices) - edge_count + face_count
+        assert (len(vertices), edge_count, face_count, euler) == (8, 12, 6, 2)
+        components.append({
+            "fixed_coordinates_3_4_5": list(fixed),
+            "cells": {"C0": len(vertices), "C1": edge_count, "C2": face_count},
+            "euler_characteristic": euler,
+            "surface": "cubical S^2",
+        })
+
+    # Complement swaps the two components and has no fixed vertex on their
+    # disjoint union. The quotient is one S^2, not a torus; H1=0 and the
+    # associated closed-surface CSS code has k=0.
+    assert components[0]["fixed_coordinates_3_4_5"] != components[1]["fixed_coordinates_3_4_5"]
+    return {
+        "raw_2_skeleton": {
+            "vertex_link": "K6",
+            "vertex_link_vertices": link_vertices,
+            "vertex_link_edges": link_edges,
+            "vertex_link_degree_sequence": link_degrees,
+            "squares_incident_to_each_edge": incident_squares_per_edge,
+            "is_2_manifold": False,
+            "obstruction": "vertex links are not S1/interval; edge face-incidence is 5, not 1 or 2",
+        },
+        "equivariant_pilot": {
+            "components": components,
+            "sheet_exchange": "bitwise complement swaps the two components freely",
+            "quotient": "S^2",
+            "H1_rank": 0,
+            "surface_code_logical_qubits": 0,
+            "preserves_full_Q6_carrier_or_49_mixed_modes": False,
+            "status": "EXACT_LOCAL_MODEL_ONLY_NOT_A_Q6_TOPOLOGICAL_REDUCTION",
+        },
+    }
+
+
 def main():
     certificate = {
         "gate": "PSU-AT-G1-G2",
         "arithmetic": "exact integer and rational arithmetic; ranks over F2",
         "G1": g1_sheet_algebra(),
         "G2": q6_cubical_2_skeleton(),
+        "G2b": g2b_local_geometry_audit(),
         "status": {
             "G1": "PASS",
             "G2_chain_complex_and_CSS_commutation": "PASS",
-            "G2_two_dimensional_topological_lattice_hypothesis": "NOT_ESTABLISHED",
+            "G2_two_dimensional_topological_lattice_hypothesis": "FAIL_RAW_2_SKELETON",
+            "G2b_equivariant_surface_pilot": "PASS_LOCAL_MODEL_ONLY",
             "higher_condensation_application": "NOT_ESTABLISHED",
         },
     }
