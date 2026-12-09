@@ -340,7 +340,8 @@ Passed for the six-dimensional Theorem 9.2 target:
 - the face-centre simplicial republic \(\Gamma\), with \(f=(304,1152,960)\), preserving the original 64-vertex Q6 graph as an induced subcomplex;
 - one global 304-vertex order, all 2,000 local link prefix/suffix cuts connected;
 - all 303 global prefix/suffix degree-one gates, with exact rational core boundary ranks;
-- filtered codimension-zero PL metro construction in \(M=S^6\), explicit complement retraction, and the degree-one argument for (5′)–(6′).
+- explicit combinatorial ambient \(S^6\) and full-subcomplex incidence audit;
+- all 111,990 external ambient-link prefix/suffix homology gates, in addition to the 2,000 republic-vertex link connectivity cuts.
 
 Still open:
 - construct and serialize a codimension-zero PL métro, then machine-check the star-union identities, strong deformation retractions, boundary condition and terminal link-complement condition;
