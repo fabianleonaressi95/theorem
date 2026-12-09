@@ -48,7 +48,7 @@ The audit separately checks that each shared triangle has exactly one incident t
 
 For each ambient 2-face \(\tau\), the link \(\operatorname{lk}_M(\tau)\) is a triangulated 3-sphere. Each tetrahedron in this link is labelled by the minimum republic-order rank among the three republic vertices of its ambient 6-simplex. A prefix threshold selects all tetrahedra with label below the threshold.
 
-The deterministic rank/lexicographic order certifies some selected states. For states it does not certify, the audit tries a bounded backtracking search over alternative attachment orders. The search budget is 250 visited subsets per state. A successful sequence is a proof by Theorem 2.1; a failed or budget-exhausted search is **unresolved**, not evidence that the complex is not a ball.
+The deterministic rank/lexicographic order certifies some selected states. For states it does not certify, the audit tries a bounded backtracking search over alternative attachment orders. The search budget is 20 visited subsets per state. A successful sequence is a proof by Theorem 2.1; a failed or budget-exhausted search is **unresolved**, not evidence that the complex is not a ball.
 
 The exhaustive audit covers 54,832 ambient 2-faces and 192,286 nonempty threshold states, split into 54,832 full ambient \(S^3\)-link states and 137,454 proper selected states. The current report records fixed-order certificates, backtracking-recovered certificates, budget-exhausted searches, and unresolved states. It does not claim all proper selected states are balls unless the unresolved count is zero.
 
