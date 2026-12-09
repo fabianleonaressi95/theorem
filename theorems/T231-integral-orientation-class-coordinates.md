@@ -1,6 +1,6 @@
 # T231 — Integral coordinates of the orientation-cover class
 
-**Status:** exact finite chain computation, subject to the T230 and T225 input certificates.  
+**Status:** EXACT CERTIFICATE — finite integral chain computation, subject to the T230 and T225 input certificates.  
 **Depends on:** T224 (subdivision chain equivalence), T225 (integral relative homology), T229 (orientation double cover), T230 (integral relative chain map).  
 **Audit:** \`audits/q6_t231_integral_orientation_class_coordinates.py\`.
 
