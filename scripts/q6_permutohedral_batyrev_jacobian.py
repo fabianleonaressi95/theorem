@@ -89,10 +89,50 @@ def determinant_bareiss(matrix: list[list[int]]) -> int:
     return sign * a[n - 1][n - 1]
 
 
+
+def twice_polytope_points() -> list[tuple[int, ...]]:
+    """Integer points of 2*Pi_6 in the affine lattice sum(x_i)=30."""
+    out = []
+    for x in product(range(11), repeat=6):
+        if sum(x) != 30:
+            continue
+        ordered = sorted(x)
+        if all(sum(ordered[:k]) >= k * (k - 1) for k in range(1, 6)):
+            out.append(x)
+    return out
+
+
+def twice_relative_interior_data() -> dict:
+    """Exact interior and relative-interior facet counts for 2*Pi_6."""
+    points = twice_polytope_points()
+    subsets = facet_subsets()
+
+    def slack(x: tuple[int, ...], subset: tuple[int, ...]) -> int:
+        k = len(subset)
+        return sum(x[i] for i in subset) - k * (k - 1)
+
+    interior_count = sum(
+        all(slack(x, subset) > 0 for subset in subsets) for x in points
+    )
+    facet_counts = {}
+    for facet in subsets:
+        facet_counts[tuple(i + 1 for i in facet)] = sum(
+            slack(x, facet) == 0
+            and all(slack(x, other) > 0 for other in subsets if other != facet)
+            for x in points
+        )
+    return {
+        "twice_polytope_lattice_point_count": len(points),
+        "twice_polytope_interior_lattice_point_count": interior_count,
+        "facet_relative_interior_counts": facet_counts,
+        "sum_facet_relative_interior_counts": sum(facet_counts.values()),
+    }
+
 def certificate() -> dict:
     pts = lattice_points()
     ipts = interior_points(pts)
     subsets = facet_subsets()
+    degree_two = twice_relative_interior_data()
 
     # b and its five adjacent transpositions are affinely independent.
     witness = [BASE]
@@ -134,6 +174,7 @@ def certificate() -> dict:
             "reason": "support affinely spans M_R; the six vectors (1,m_1,...,m_5) have rank 6",
         },
         "interior_module_degree_one_dimension": len(ipts),
+        "interior_module_degree_two": degree_two,
         "affine_span_witness": [list(x) for x in witness],
         "difference_matrix": diff,
         "difference_determinant": det,
@@ -147,6 +188,9 @@ def main() -> None:
     assert result["interior_lattice_point_count"] == 560
     assert result["facet_count"] == 62
     assert result["jacobian_degree_one"]["quotient_dimension"] == 2926
+    assert result["interior_module_degree_two"]["twice_polytope_interior_lattice_point_count"] == 27281
+    assert result["interior_module_degree_two"]["sum_facet_relative_interior_counts"] == 18722
+    assert result["interior_module_degree_two"]["twice_polytope_interior_lattice_point_count"] - 6 * 560 - 18722 == 5199
     assert result["difference_determinant"] == 1
     assert all(c["nonnegative"] and c["zero_count"] > 0
                for c in result["facet_checks"])
