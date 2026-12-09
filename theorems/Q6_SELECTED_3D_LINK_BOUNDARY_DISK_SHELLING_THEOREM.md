@@ -50,7 +50,7 @@ For each ambient 2-face \(\tau\), the link \(\operatorname{lk}_M(\tau)\) is a tr
 
 The deterministic rank/lexicographic order certifies some selected states. For states it does not certify, the audit tries a bounded backtracking search over alternative attachment orders. The search budget is 20 visited subsets per state. A successful sequence is a proof by Theorem 2.1; a failed or budget-exhausted search is **unresolved**, not evidence that the complex is not a ball.
 
-The exhaustive audit covers 54,832 ambient 2-faces and 192,286 nonempty threshold states, split into 54,832 full ambient \(S^3\)-link states and 137,454 proper selected states. The current report records fixed-order certificates, backtracking-recovered certificates, budget-exhausted searches, and unresolved states. It does not claim all proper selected states are balls unless the unresolved count is zero.
+The exhaustive audit covers 54,832 ambient 2-faces and 192,286 nonempty threshold states, split into 54,832 full ambient \(S^3\)-link states and 137,454 proper selected states. In the successful audit run 48295033962, 95,752 proper states were certified in the fixed order and 5,100 more by bounded backtracking. The remaining 36,602 states exhausted the 20-subset budget and remain unresolved. Thus 100,852 of 137,454 proper selected states have explicit shelling certificates. The universal claim that all proper selected states are balls is not made.
 
 ## 5. Scope boundary
 
