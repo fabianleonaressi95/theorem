@@ -1,6 +1,6 @@
 # Shelling certificate theorem for selected Q6 three-dimensional links
 
-**Status:** the abstract implication is PROVED. The finite Q6 application is PARTIAL / CONDITIONAL until all selected states have certificates.
+**Status:** PROVED (abstract boundary-disk shelling criterion only). The finite Q6 application remains partial.
 
 ## 1. Definitions
 
@@ -54,9 +54,15 @@ The exhaustive audit covers 54,832 ambient 2-faces and 192,286 nonempty threshol
 
 ## 5. Scope boundary
 
-This theorem recognizes a selected 3-complex as a PL 3-ball only when an explicit shelling certificate is found. It does not by itself:
+This theorem does not claim that every proper Q6 selected state is a PL 3-ball; it recognizes a state only when an explicit shelling certificate is found. It does not by itself:
 - recognize every selected 3-complex as a ball;
 - prove the higher-dimensional selected links are balls;
 - construct the codimension-zero métro \(U\);
 - establish railway Conditions (1)–(3) or Adiprasito's homological injections (5′)–(6′);
 - prove Theorem 9.2.
+
+
+## 6. Reproducibility
+
+- Audit: `scripts/audits/q6_selected_3d_link_shellings.py`
+- Tests: `tests/test_q6_selected_3d_link_shellings.py`
