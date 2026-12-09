@@ -108,7 +108,7 @@ def build_republic():
     # The induced subgraph on the original 64 vertices is exactly Q6.
     induced_core_edges = {e for e in edges if e[0] < 64 and e[1] < 64}
     assert induced_core_edges == set(CORE_EDGES)
-    assert all(t[0] >= 64 for t in triangles)
+    assert all(t[0] < 64 and t[1] < 64 and t[2] >= 64 for t in triangles)
     return tuple(order), global_rank, edges, triangles, centre_data
 
 
