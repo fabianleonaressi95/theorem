@@ -1,5 +1,7 @@
 """T226: exact integral Mayer-Vietoris audit for the Q6 two-sheet complex.
 
+Revision: face-intersection comparison normalized by unoriented cell vertex sets.
+
 All cells are enumerated combinatorially. Boundary matrices have integer
 entries. Connectedness gives rank(d1)=#vertices-1; displayed maximal minors
 of d2 have determinant -1, certifying rank and primitive image over Z.
