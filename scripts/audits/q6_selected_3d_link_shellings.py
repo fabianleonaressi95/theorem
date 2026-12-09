@@ -81,6 +81,30 @@ def is_disk_patch(triangles, tetrahedron):
     if not connected(boundary_graph):
         return False
 
+    # Every vertex link in this 2-dimensional patch must be a path or a
+    # cycle. This excludes pinched/non-manifold vertex neighborhoods.
+    for vertex in vertices:
+        link_edges = []
+        for tri in triangles:
+            if vertex in tri:
+                link_edges.append(tuple(sorted(set(tri) - {vertex})))
+        link_degree = defaultdict(int)
+        link_graph = defaultdict(set)
+        for a, b in link_edges:
+            link_degree[a] += 1
+            link_degree[b] += 1
+            link_graph[a].add(b)
+            link_graph[b].add(a)
+        if any(degree not in (1, 2) for degree in link_degree.values()):
+            return False
+        if not link_graph or not connected(link_graph):
+            return False
+        endpoints = sum(degree == 1 for degree in link_degree.values())
+        if endpoints not in (0, 2):
+            return False
+        if endpoints == 0 and any(degree != 2 for degree in link_degree.values()):
+            return False
+
     chi = len(vertices) - len(edge_incidence) + len(triangles)
     return chi == 1
 
@@ -128,7 +152,7 @@ def audit_selected_3d_link_shellings():
         if not threshold_ends:
             continue
 
-        previous_triangles = set()
+        previous_triangle_incidence = defaultdict(int)
         previous_edges = set()
         previous_vertices = set()
         failed_at = None
@@ -137,8 +161,15 @@ def audit_selected_3d_link_shellings():
                 shared_triangles = [
                     tuple(sorted(face))
                     for face in combinations(tetra, 3)
-                    if tuple(sorted(face)) in previous_triangles
+                    if previous_triangle_incidence[tuple(sorted(face))] > 0
                 ]
+                # In a shelling, the intersection lies in the boundary of
+                # the preceding 3-ball: each shared triangle has one earlier
+                # incident tetrahedron.
+                shared_faces_are_previous_boundary = all(
+                    previous_triangle_incidence[tri] == 1
+                    for tri in shared_triangles
+                )
                 patch = is_disk_patch(shared_triangles, tetra)
                 lower_intersection_ok = True
                 for e in combinations(tetra, 2):
@@ -151,7 +182,12 @@ def audit_selected_3d_link_shellings():
                         if v in previous_vertices and not any(v in t for t in shared_triangles):
                             lower_intersection_ok = False
                             break
-                if patch is False or (patch == "sphere" and index != len(all_tetra) - 1) or not lower_intersection_ok:
+                if (
+                    patch is False
+                    or (patch == "sphere" and index != len(all_tetra) - 1)
+                    or not lower_intersection_ok
+                    or not shared_faces_are_previous_boundary
+                ):
                     failed_at = index + 1
                     if len(summary["first_failure_examples"]) < 8:
                         summary["first_failure_examples"].append({
@@ -160,11 +196,12 @@ def audit_selected_3d_link_shellings():
                             "label": labels[index],
                             "shared_triangles": len(shared_triangles),
                             "lower_intersection_is_generated_by_triangles": lower_intersection_ok,
+                            "shared_triangles_are_previous_boundary": shared_faces_are_previous_boundary,
                         })
                     break
 
             for tri in combinations(tetra, 3):
-                previous_triangles.add(tuple(sorted(tri)))
+                previous_triangle_incidence[tuple(sorted(tri))] += 1
             for e in combinations(tetra, 2):
                 previous_edges.add(tuple(sorted(e)))
             previous_vertices.update(tetra)
