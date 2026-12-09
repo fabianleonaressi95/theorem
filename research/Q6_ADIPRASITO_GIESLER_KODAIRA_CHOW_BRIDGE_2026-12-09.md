@@ -1,33 +1,31 @@
 # Q6: Adiprasito–Giesler–Kodaira–Chow bridge
 
-**Status:** OPEN — component theorems are recorded; the cross-theory comparison is not yet proved.
+**Status:** PARTIALLY PROVED — the permutohedral ambient restriction theorem is now exact; the comparison to Giesler's minimal model and to the Adiprasito métro algebra remains OPEN.
 
-## 1. Three distinct layers
+## 1. Three theories, three algebraic objects
 
-### Adiprasito: manifold Lefschetz
+### Adiprasito: manifold Lefschetz and métros
 
-Theorem 9.2 concerns the Artinian reduction of a triangulated rational manifold, modulo its interior socle:
+For a triangulated rational \((d-1)\)-manifold \(M\), Theorem 9.2 of Adiprasito concerns generic Artinian/socle reductions of its face ring. Its generic Lefschetz maps are
 \[
-B^*(M)=A^*(M)/\operatorname{Soc}_{\mathrm{int}}.
+\mathcal B^k(M)\xrightarrow{\ \ell^{d-2k}\ }\mathcal B^{d-k}(M).
 \]
-It asserts generic Lefschetz isomorphisms
-\[
-\ell^{d-2i}:B^i(M)\longrightarrow B^{d-i}(M)
-\]
-and the stated biased Poincaré nondegeneracy. The two Q6 targets and their separate proof obligations are recorded in Q6_ADIPRASITO_9_2_TWO_TARGETS_AND_GATE_MATRIX_2026-12-09.md. The métro conditions and the Artinian/socle calculations remain open.
+Its biased Poincaré assertion is a separate nondegeneracy statement on squarefree monomial ideals, with the combinatorial-manifold / degree-range qualification in the theorem. A métro is not just a manifold: it is a codimension-zero railway satisfying Conditions (1)–(3), (5′), and (6′), where (5′) and (6′) are homology-inclusion conditions through degree \(k-2\).
+
+The Q6 3-manifold target \(M_3=D(H)\cong\#^{129}(S^1\times S^2)\) has \(d=4,k=2\), so the métro gates (5′)–(6′) are H0 gates. The separate six-sphere target has \(d=7,k=3\), so those gates must be checked through H1. Neither target is replaced by the permutohedral hypersurface below.
 
 ### Giesler 2022: Kodaira–Spencer
 
-The existing Q6 permutohedral theorem verifies the Fine-support and canonical-closure hypotheses for the standard five-dimensional permutohedron \(\Pi_6\), the affine spanning of six interior lattice points, and the absence of Demazure roots in the Giesler minimal-model fan. For a nondegenerate Laurent polynomial \(f\) with Newton polytope \(\Pi_6\), it applies Giesler's theorem to obtain
+The existing Q6 permutohedral theorem verifies the Fine-support and canonical-closure hypotheses for \(\Pi_6\), the affine spanning of six interior lattice points, and the absence of Demazure roots in the Giesler minimal-model fan. For a nondegenerate Laurent polynomial \(f\) with Newton polytope \(\Pi_6\),
 \[
 \ker\kappa_{P,f}=\operatorname{Lie}(T)\cdot f,\qquad
 \dim\ker\kappa_{P,f}=5.
 \]
-This is conditional on nondegeneracy of \(f\); it is a kernel statement, not a computation of the full Kodaira–Spencer image or cokernel.
+This is a kernel theorem, not a computation of the full Kodaira–Spencer image or cokernel.
 
 ### Giesler 2026: infinitesimal Torelli
 
-The same polytope satisfies the non-hyperplane condition on its interior lattice points. For nondegenerate \(f\), Giesler's infinitesimal-Torelli theorem gives injectivity of the differential of the period map on the specified resolved smooth model. Its Hodge-theoretic description uses the Batyrev Jacobian ring and the interior module \(R_{\mathrm{Int},f}\), including ambient deformation directions not induced by varying the hypersurface equation.
+The six interior lattice points give the non-hyperplane condition. For nondegenerate \(f\), Giesler's infinitesimal-Torelli theorem gives injectivity of the differential of the period map on the specified resolved minimal-model hypersurface. Its Jacobian/interior-module formalism describes the variable mixed-Hodge side; it is not the AHK ambient Chow ring.
 
 ## 2. Exact Batyrev dimensions already certified
 
@@ -50,57 +48,89 @@ the exact Q6 calculation gives
 \dim R_{\mathrm{Int},f}^3=67984,\quad
 \operatorname{rank}U_{f,3}=170308.
 \]
-The former degree-two interior value 5199 is withdrawn; the corrected value is 23289. These are universal-field dimensions, not explicit period-map matrices or an identification with the AHK Chow ring.
+The former degree-two interior value 5199 is withdrawn; the corrected value is 23289. These are universal-field dimensions, not an identification with the AHK Chow ring.
 
-## 3. The common toric geometry is not an algebra identification
+## 3. Exact AHK-to-hypersurface restriction theorem
 
-The full Q6 Hodge-12 matroid Chow ring is
+Let \(X=X_{\Pi_6}\) be the smooth projective permutohedral toric fivefold. The polytope \(\Pi_6\) defines an ample divisor \(D\). The universal generic Laurent polynomial is nondegenerate with respect to \(\Pi_6\), so its toric closure is a smooth ample fourfold \(i:Y_A\hookrightarrow X\).
+
+The restriction map
 \[
-A^*(M_{12}^{\mathrm{full}})\cong A^*(X_{\Pi_6})
+r=i^*:A^*(M_{12}^{\mathrm{full}})
+\simeq H^{2*}(X,\mathbb Q)\longrightarrow H^{2*}(Y_A,\mathbb Q)
 \]
-with Hilbert vector
+has the exact degreewise data
 \[
-(1,57,302,302,57,1).
+\begin{array}{c|rrrrrr}
+k&0&1&2&3&4&5\\ \hline
+\dim A^k(X)&1&57&302&302&57&1\\
+\operatorname{rank}r_k&1&57&302&57&1&0\\
+\dim\ker r_k&0&0&0&245&56&1.
+\end{array}
 \]
-Giesler's hypersurface is built from the same permutohedral geometry, but \(R_{\mathrm{Int},f}\) depends on \(f\). The common fan alone does not identify these graded algebras. The dimension 23289 in Jacobian degree two, for example, is not the AHK degree-two dimension 302.
-
-## 4. Correct geometric bridge: ambient restriction
-
-A more natural comparison is the cohomological map
+Therefore the ambient image
 \[
-A^*(M_{12}^{\mathrm{full}})
-\simeq H^{2*}(X_{\Pi_6},\mathbb Q)
-\xrightarrow{\ \widetilde\pi^*\ }
-H^{2*}(\widetilde P,\mathbb Q)
-\xrightarrow{\ i^*\ }
-H^{2*}(Y,\mathbb Q),
+Q_Y:=\operatorname{im}r\cong A^*(X)/\ker r
 \]
-where \(\widetilde P\to X_{\Pi_6}\) is the resolved Giesler toric birational model and \(Y\subset\widetilde P\) is the smooth resolved hypersurface. This is a graded ring map under the stated smooth projective resolution data. Its kernel and image have not yet been computed.
+has Hilbert vector
+\[
+\boxed{(1,57,302,57,1).}
+\]
 
-Since \(Y\) is a fourfold, its degree-ten cohomology vanishes, so the top AHK degree \(A^5\) maps to zero. The full AHK ring therefore cannot inject into \(H^{2*}(Y)\). The actual ambient image is the quotient by the kernel of restriction. Weak Lefschetz gives further injectivity only if the resolved hypersurface is verified to be a smooth ample divisor; nondegeneracy alone does not establish that hypothesis.
+The proof uses weak Lefschetz in degrees \(0,2,4\), Poincaré duality and the Gysin map in degrees \(6,8\), and vanishing in degree \(10\). In degree 3, the transpose Gysin map is \(H^2(Y_A)\to H^4(X)\), identified with multiplication by \(D\) on \(H^2(X)\), which is injective by hard Lefschetz. In degree 4, the transpose is \(1\mapsto D\), hence rank one. The complete proof and the induced Gorenstein/Lefschetz structure are in the theorem card Q6_AHK_GIESLER_AMBIENT_COHOMOLOGY_BRIDGE.md.
 
-The ambient image and the variable Hodge-theoretic part described by Giesler's Jacobian/interior module are different pieces of the cohomology problem. No direct map from the AHK ring to \(R_{\mathrm{Int},f}\), and no canonical direct-sum decomposition, is asserted.
+The quotient \(Q_Y\) is a Poincaré-duality algebra with degree functional
+\[
+\deg_Y(\bar a)=\int_{Y_A}i^*a=\int_X aD.
+\]
+Multiplication by \(\bar D=i^*D\) gives isomorphisms
+\[
+\bar D^4:Q_Y^0\overset{\sim}{\longrightarrow}Q_Y^4,\qquad
+\bar D^2:Q_Y^1\overset{\sim}{\longrightarrow}Q_Y^3,
+\]
+and the identity in degree 2. Its primitive pairings inherit the ordinary Hodge–Riemann relations from the smooth projective fourfold \(Y_A\).
 
-## 5. Exact obstruction to the naive facet map
+This computes the exact ambient contribution. It does **not** yet compute the 57 individual coordinates of the degree functional in a chosen AHK monomial basis.
 
-The audit in Q6_GIESLER_AHK_DEGREE1_OBSTRUCTION.md proves that the 62 affine facet expressions \(g_S(f)\) lie in the six-dimensional span of \(f\) and its five logarithmic derivatives. They vanish in the corresponding Jacobian quotient. Therefore \(x_S\mapsto[g_S(f)]\) cannot realize the 57-dimensional AHK degree-one component.
+## 4. Ambient versus variable primitive cohomology
 
-The ambient restriction map above avoids this collapsed assignment. It is the current candidate bridge.
+The middle cohomology splits orthogonally:
+\[
+H^4(Y_A,\mathbb Q)
+=i^*H^4(X,\mathbb Q)\perp P^4(Y_A,\mathbb Q),
+\qquad
+P^4(Y_A)=\ker\!\left(i_*:H^4(Y_A)\to H^6(X)\right).
+\]
+The ambient summand has dimension 302. Giesler's residue/Jacobian machinery is the candidate coordinate description for the variable primitive Hodge pieces. The exact degree-indexed residue comparison, including the passage from \(Y_A\) to the Giesler minimal-model resolution, remains to be established. In particular, no equality between \(Q_Y\) and \(R_{\mathrm{Int},f}\) is claimed.
 
-## 6. Next proof obligations
+The compactification \(Y_A\subset X\) is smooth and ample. The Giesler minimal-model compactification is a separate birational model; one must not transfer its cohomology or period-map statements to \(Y_A\) without checking the induced birational maps and their exceptional contributions.
 
-1. Fix the actual smooth projective toric resolution and the strict-transform hypersurface used by Giesler.
-2. Compute the pullback of the 62 toric divisor classes to the resolution.
-3. Compute the restriction map degree by degree and its kernel \(I_Y\).
-4. Verify ampleness (or determine the precise nef-and-big situation) of the restricted permutohedral class.
-5. Identify the ambient and variable Hodge pieces and their polarization.
-6. Only then test compatibility with Adiprasito's biased Poincaré pairing and the Q6 métro construction.
+## 5. Exact obstruction and corrected Giesler generators
+
+The audit in Q6_GIESLER_AHK_DEGREE1_OBSTRUCTION.md proves that the 62 repository facet-slack expressions lie in the six-dimensional span of \(f\) and its five logarithmic derivatives. They vanish in the corresponding Jacobian quotient and cannot realize the 57-dimensional AHK degree-one component.
+
+They are not Giesler's actual root Laurent polynomials \(w_{-\alpha}(f)\). Those are indexed by Demazure roots; the Q6 minimal-model fan has no such roots. The existing Giesler card now distinguishes these two constructions.
+
+## 6. The precise Adiprasito boundary
+
+The normal fan's underlying simplicial complex is the order complex of the proper nonempty subsets of \([6]\), hence the barycentric subdivision of \(\partial\Delta^5\), a PL 4-sphere. Its Stanley–Reisner ring modulo a linear system of parameters is the permutohedral Chow ring. This identifies the AHK source with a sphere-level face-ring algebra.
+
+The quotient \(Q_Y\), however, is obtained by restricting ambient cohomology to a smooth complex fourfold. It is not thereby an Artinian/socle reduction of the face ring of \(M_3\), and it does not supply a métro. Its ordinary geometric Hard Lefschetz and Hodge–Riemann package is stronger in positivity but different in logical content from Adiprasito's generic biased pairing.
+
+The next comparison must be an explicit graded map or controlled degeneration between \(Q_Y\) (or its primitive complement) and the Artinian/socle algebra of the Q6 3-manifold target. It must preserve the relevant Lefschetz operator and identify the squarefree ideals on which biased Poincaré nondegeneracy is required. Until that is constructed, Theorem 9.2 is not claimed for Q6.
+
+## 7. Next proof obligations
+
+1. Compare \(Y_A\subset X_{\Pi_6}\) with Giesler's minimal-model hypersurface and its chosen resolution; calculate exceptional contributions to cohomology.
+2. Write the exact residue maps from the graded pieces of \(R_{\mathrm{Int},f_A}\) to the primitive Hodge components, with degree indexing and pairings.
+3. Compute the rational AHK degree vector in a fixed monomial basis from \(a\mapsto\deg_X(aD)\).
+4. Continue the separate \(M_3\) métro construction: verify Conditions (1)–(3) and the H0 inclusions (5′)–(6′). Keep the \(S^6\) target separate, with H0 and H1 inclusions.
+5. Construct and audit a comparison map between the geometric ambient/primitive algebra and the Q6 métro Artinian/socle algebra. Do not infer this map from the shared braid fan.
 
 ## References
 
-- Adiprasito, Combinatorial Lefschetz Theorems Beyond Positivity, §§7.1 and 9.2–9.4: https://arxiv.org/abs/1812.10454
-- Giesler, The Kodaira–Spencer map for minimal toric hypersurfaces: https://arxiv.org/abs/2203.01092
-- Giesler, Jacobian rings and the infinitesimal Torelli Theorem: https://arxiv.org/abs/2601.17765
-- Q6 Giesler/Kodaira theorem: theorems/Q6_PERMUTOHEDRAL_KODAIRA_SPENCER_TORELLI_THEOREM.md
+- Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, Theorems 9.1–9.2, §§9.3–9.4: https://arxiv.org/abs/1812.10454
+- Giesler, *The Kodaira–Spencer map for minimal toric hypersurfaces*: https://arxiv.org/abs/2203.01092
+- Giesler, *Jacobian rings and the infinitesimal Torelli Theorem*: https://arxiv.org/abs/2601.17765
+- Q6 AHK restriction theorem: theorems/Q6_AHK_GIESLER_AMBIENT_COHOMOLOGY_BRIDGE.md
 - Q6 exact Jacobian dimensions: theorems/Q6_PERMUTOHEDRAL_BATYREV_INTERIOR_JACOBIAN_DIMENSIONS.md
-- Q6 ambient cohomology bridge: theorems/Q6_AHK_GIESLER_AMBIENT_COHOMOLOGY_BRIDGE.md
