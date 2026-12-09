@@ -1,0 +1,37 @@
+import importlib.util
+from pathlib import Path
+import unittest
+
+MODULE_PATH = Path(__file__).resolve().parents[1] / "scripts" / "q6_permutohedral_batyrev_jacobian.py"
+SPEC = importlib.util.spec_from_file_location("q6_permutohedral_batyrev_jacobian", MODULE_PATH)
+MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODULE)
+
+
+class TestQ6PermutohedralBatyrevJacobian(unittest.TestCase):
+    def test_exact_lattice_counts_and_fan(self):
+        data = MODULE.certificate()
+        self.assertEqual(data["lattice_point_count"], 2932)
+        self.assertEqual(data["interior_lattice_point_count"], 560)
+        self.assertEqual(data["facet_count"], 62)
+
+    def test_unimodular_affine_span_witness(self):
+        data = MODULE.certificate()
+        self.assertEqual(data["difference_determinant"], 1)
+
+    def test_degree_one_jacobian_dimensions(self):
+        data = MODULE.certificate()
+        self.assertEqual(data["jacobian_degree_one"]["ambient_dimension"], 2932)
+        self.assertEqual(data["jacobian_degree_one"]["number_of_independent_generators"], 6)
+        self.assertEqual(data["jacobian_degree_one"]["quotient_dimension"], 2926)
+        self.assertEqual(data["interior_module_degree_one_dimension"], 560)
+
+    def test_all_facet_generators_are_supported(self):
+        data = MODULE.certificate()
+        self.assertEqual(len(data["facet_checks"]), 62)
+        self.assertTrue(all(row["nonnegative"] for row in data["facet_checks"]))
+        self.assertTrue(all(row["zero_count"] > 0 for row in data["facet_checks"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
