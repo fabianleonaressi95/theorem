@@ -155,6 +155,42 @@ ORDER = global_republic_order()
 ORDER_RANK = {v: i for i, v in enumerate(ORDER)}
 
 
+def verify_republic_is_induced():
+    """Every ambient top simplex meets Gamma in exactly one republic triangle."""
+    gamma_edges = set(CORE_EDGES)
+    gamma_triangles = set()
+    for square in SQUARES:
+        differing = [
+            i for i in range(N)
+            if ((square[0] ^ square[1]) >> i) & 1
+            or ((square[0] ^ square[3]) >> i) & 1
+        ]
+        fixed_mask = sum(1 << i for i in range(N) if i not in differing)
+        centre = CENTRE_ID[(fixed_mask, square[0] & fixed_mask)]
+        for vertex in square:
+            gamma_edges.add(tuple(sorted((centre, vertex))))
+        for i in range(4):
+            gamma_triangles.add(tuple(sorted(
+                (centre, square[i], square[(i + 1) % 4])
+            )))
+    assert len(gamma_edges) == 1152
+    assert len(gamma_triangles) == 960
+    ambient_intersections = set()
+    for facet in S6_FACETS:
+        gamma_part = tuple(sorted(set(facet) & GAMMA_VERTICES))
+        assert len(gamma_part) == 3, gamma_part
+        assert gamma_part in gamma_triangles, gamma_part
+        ambient_intersections.add(gamma_part)
+    assert ambient_intersections == gamma_triangles
+    return {
+        "republic_is_full_subcomplex": True,
+        "ambient_top_simplex_intersection": "exactly one triangle of Gamma",
+        "distinct_republic_triangles_seen": len(ambient_intersections),
+        "republic_edges": len(gamma_edges),
+        "republic_triangles": len(gamma_triangles),
+    }
+
+
 def gf2_rank(vectors):
     basis = {}
     for value in vectors:
@@ -276,6 +312,7 @@ def ambient_link_intersections():
 
 
 def audit_all_ambient_links():
+    induced_report = verify_republic_is_induced()
     complexes, type_counts = ambient_link_intersections()
     checks_by_type = Counter()
     max_local_f_vector = {}
@@ -312,6 +349,7 @@ def audit_all_ambient_links():
         "ambient_vertices": 538,
         "ambient_6_simplices": len(S6_FACETS),
         "republic_vertices": 304,
+        **induced_report,
         "external_ambient_vertices": len(complexes),
         "external_vertex_types": dict(type_counts),
         "local_link_intersection_f_vectors": max_local_f_vector,
