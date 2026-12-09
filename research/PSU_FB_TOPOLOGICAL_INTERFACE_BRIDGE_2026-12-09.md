@@ -134,13 +134,90 @@ The two-sheet Einstein–Cartan action P3 and its P3.1/P3.2 constraint audits re
 | G0 | Source/version manifest for Facebook leads | Exact paper title, authors, version/date, source URL and extracted claim | PARTIAL |
 | G1 | Sheet-algebra unit test | Verify J^2=I, JQJ^-1=-Q, projector identities exactly | PASS (exact finite-dimensional audit) |
 | G2a | Q6 cubical 2-skeleton chain complex | Explicit cells, integer boundary matrices, partial_1 partial_2=0, CSS commutation and exact F2 ranks | PASS (abstract chain complex only) |
-| G2b | Local-link obstruction and equivariant surface pilot | Certify whether raw 2-skeleton is a surface; test a complement-equivariant 2D subcomplex | RAW Q6 2-SKELETON FAIL; PILOT PASS (not a full reduction) |
+| G2b | Local-link obstruction and equivariant surface pilot | Certify whether raw 2-skeleton is a surface; test a complement-equivariant 2D subcomplex | RAW Q6 2-SKELETON FAIL; PILOT PASS (not a full reduction) |\n| G2c | Q6 Gray-product torus | 64 vertices, 2-manifold links, equivariant free involution, exact CSS homology and 49-space preservation | PASS combinatorially; PSU identification CONDITIONAL |
 | G3 | CSS/operator algebra | Exact commutation, centralizer, logical quotient and boundary algebra | OPEN |
 | G4 | Condensation data | Explicit category, E_1-algebra object, anomaly and condensability checks | OPEN |
 | G5 | Cartan interface coupling | Gauge-invariant local action and independent variations in E,L | OPEN |
 | G6 | Continuum/physical validation | 4D refinement, consistency/stability/convergence, causal and perturbative checks | OPEN |
 
 No numerical coefficient or physical parameter is introduced by this literature bridge. Any future code must use exact arithmetic where possible and must report finite-complex results separately from continuum or experimental claims.
+
+
+## 7B. G2c — Q6 Gray-product torus reduction
+
+A stronger candidate than the two-sphere pilot is the product of two cyclic Gray Hamiltonian subgraphs in
+\[
+Q_6=Q_3\square Q_3.
+\]
+Use the cyclic Gray order
+\[
+000,001,011,010,110,111,101,100
+\]
+in each factor. Consecutive words, including the last and first, differ in one bit. The product of these two 8-cycles is a cubical torus
+\[
+K_{\rm tor}=C_8\square C_8\subset Q_6^{(1)}
+\]
+with its product square cells in the 2-skeleton. Its exact cell counts are
+\[
+(f_0,f_1,f_2)=(64,128,64),\qquad \chi=64-128+64=0.
+\]
+Every selected edge belongs to exactly two selected squares, and every vertex link is a 4-cycle. Thus this is a closed cubical 2-manifold, not merely an abstract 2-complex. It uses **all 64 Q6 vertices**.
+
+The associated cellular boundary matrices satisfy the exact integer identity
+\[
+D_0D_1=0.
+\]
+Over \(\mathbb F_2\), the ranks are
+\[
+\operatorname{rank}D_0=63,\qquad \operatorname{rank}D_1=63.
+\]
+Putting qubits on the 128 edges gives
+\[
+k=128-63-63=2,
+\]
+as expected for a torus. This is the first candidate in this line of work with a nontrivial logical sector.
+
+### Equivariant sheet-exchange candidate
+
+In each Q3 factor, flip the first two bits and leave the third fixed:
+\[
+\rho(x_1,x_2,x_3)=(1-x_1,1-x_2,x_3).
+\]
+For the chosen Gray order this acts exactly by index translation \(i\mapsto i+4\). On the product torus,
+\[
+\sigma(i,j)=(i+4,j+4)\pmod 8.
+\]
+It is a free, orientation-preserving involution on vertices, edges and faces. The quotient has cell counts \((32,64,32)\), Euler characteristic zero, and is again a torus; the cover is a two-sheeted torus cover. This supplies an explicit geometric candidate for the unitary \(U\) acting on the non-sheet factor in the exchange-covariance relation \(J_s\otimes U\). It is **not** automatically the physical PSU–Anti-Twin sheet exchange: that identification must agree with the previously declared action on the Q6 trigrams and fields.
+
+### The 49-dimensional mixed sector
+
+At the level of the 64-dimensional vertex-function module, write
+\[
+\mathbb R^8=\langle\mathbf 1\rangle\oplus V_0,
+\qquad V_0=\{f:\sum_{i=0}^7f(i)=0\},\quad \dim V_0=7.
+\]
+Then
+\[
+\mathbb R^{64}\cong
+(\langle\mathbf1\rangle\otimes\langle\mathbf1\rangle)
+\oplus(V_0\otimes\langle\mathbf1\rangle)
+\oplus(\langle\mathbf1\rangle\otimes V_0)
+\oplus(V_0\otimes V_0),
+\]
+with dimensions \(1+7+7+49\). Since the Gray-index translation permutes coordinates, it preserves constants and the zero-sum subspace in each factor; hence it preserves the 49-dimensional mixed tensor summand.
+
+This proves preservation of the **canonical tensor decomposition**. It does not yet prove that this summand is identical to any more specifically defined 49-mode subspace in the existing Q6 representation/register; that basis/intertwiner must be checked against the prior Q6 definitions before declaring the original mixed modes preserved.
+
+### Exact status and limitations
+
+The executable certificate in `scripts/audits/psu_q6_interface_gates.py` constructs the torus cells, checks the boundary identity, computes the \(\mathbb F_2\) ranks, verifies the edge-incidence and free involution, and records the quotient. The CI run is the authority for the implementation status.
+
+- **PASS (combinatorial):** 64-vertex cubical torus subcomplex of Q6; local surface links; Euler characteristic 0.
+- **PASS (algebraic):** CSS chain complex with two logical qubits.
+- **PASS (equivariant candidate):** free involution and torus quotient.
+- **PASS (canonical module):** preservation of the \(1+7+7+49\) tensor decomposition.
+- **CONDITIONAL:** identification of the chosen Q6 involution with the already intended PSU–Anti-Twin sheet swap, and identification of the canonical 49-space with the previously designated mixed-mode subspace.
+- **OPEN:** boundary operator algebra, anyon/defect data, condensable \(E_1\)-algebra, anomaly checks and continuum Cartan coupling.
 
 ## 8. Immediate next steps
 
