@@ -115,7 +115,7 @@ def is_disk_patch(triangles, tetrahedron):
 
 
 
-def find_shelling(tetrahedra):
+def find_shelling(tetrahedra, max_states=250):
     """Backtracking search for a shelling of a finite tetrahedron complex.
 
     A successful sequence starts with one tetrahedron. Every later tetrahedron
@@ -136,10 +136,17 @@ def find_shelling(tetrahedra):
     vertices_of = [set(t) for t in tetrahedra]
     full_mask = (1 << n) - 1
     failed_masks = set()
+    explored_states = 0
+    budget_exhausted = False
 
     def search(mask, tri_incidence, old_edges, old_vertices, order):
+        nonlocal explored_states, budget_exhausted
         if mask == full_mask:
             return tuple(order)
+        if explored_states >= max_states:
+            budget_exhausted = True
+            return None
+        explored_states += 1
         if mask in failed_masks:
             return None
 
@@ -193,8 +200,18 @@ def find_shelling(tetrahedra):
             [start],
         )
         if result is not None:
-            return tuple(tetrahedra[i] for i in result)
-    return None
+            return {
+                "order": tuple(tetrahedra[i] for i in result),
+                "explored_states": explored_states,
+                "budget_exhausted": False,
+            }
+        if budget_exhausted:
+            break
+    return {
+        "order": None,
+        "explored_states": explored_states,
+        "budget_exhausted": budget_exhausted,
+    }
 
 
 def build_link_families():
@@ -220,6 +237,9 @@ def audit_selected_3d_link_shellings():
         "full_ambient_sphere_states": 0,
         "fixed_order_shelling_certified_3_balls": 0,
         "backtracking_recovered_3_balls": 0,
+        "backtracking_budget_exhausted_states": 0,
+        "backtracking_states_explored": 0,
+        "backtracking_budget_per_state": 250,
         "shelling_certified_3_balls": 0,
         "ambient_3_link_records": 0,
         "unresolved_threshold_states": 0,
@@ -308,12 +328,15 @@ def audit_selected_3d_link_shellings():
                     summary["fixed_order_shelling_certified_3_balls"] += 1
                     summary["shelling_certified_3_balls"] += 1
                 else:
-                    alternative = find_shelling(all_tetra[:end])
-                    if alternative is not None:
+                    alternative = find_shelling(all_tetra[:end], max_states=250)
+                    summary["backtracking_states_explored"] += alternative["explored_states"]
+                    if alternative["order"] is not None:
                         summary["backtracking_recovered_3_balls"] += 1
                         summary["shelling_certified_3_balls"] += 1
                     else:
                         summary["unresolved_threshold_states"] += 1
+                        if alternative["budget_exhausted"]:
+                            summary["backtracking_budget_exhausted_states"] += 1
 
         # The complete ambient link is independently required to be closed:
         # every triangle belongs to two tetrahedra.  The S^3 type is inherited
