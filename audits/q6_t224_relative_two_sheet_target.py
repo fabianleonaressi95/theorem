@@ -123,6 +123,15 @@ def audit():
     # Sheet intersections and cell counts.
     lower_vertices = {v for v in original_vertices if weight(v) <= 3}
     upper_vertices = {v for v in original_vertices if weight(v) >= 3}
+    lower_sheet_edges = lower_edges | interface_edges
+    upper_sheet_edges = upper_edges | interface_edges
+    lower_sheet_faces = lower_squares | lower_triangles
+    upper_sheet_faces = upper_squares | upper_triangles
+    assert lower_vertices & upper_vertices == interface_vertices
+    assert lower_sheet_edges & upper_sheet_edges == interface_edges
+    assert not (lower_sheet_faces & upper_sheet_faces)
+    assert len(original_edges) == 192
+    assert lower_edges | upper_edges == original_edges
     lower_face_count = len(lower_squares) + len(lower_triangles)
     upper_face_count = len(upper_squares) + len(upper_triangles)
     lower_edge_count = len(lower_edges) + len(interface_edges)
@@ -160,6 +169,8 @@ def audit():
         "subdivision_chain_identity_checks": chain_checks,
         "relative_chain_map_preserves_interface_edges": True,
         "intersection_is_exactly_interface_graph": True,
+        "all_192_original_edges_preserved": len(original_edges) == 192,
+        "sheet_face_intersection_empty": not (lower_sheet_faces & upper_sheet_faces),
     }
 
 
