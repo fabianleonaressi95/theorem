@@ -102,6 +102,11 @@ def is_disk_patch(triangles, tetrahedron):
         endpoints = sum(degree == 1 for degree in link_degree.values())
         if endpoints not in (0, 2):
             return False
+        # Boundary vertices of the patch have interval links; interior
+        # vertices have circular links. This is the local PL-surface gate.
+        is_boundary_vertex = vertex in boundary_graph
+        if is_boundary_vertex != (endpoints == 2):
+            return False
         if endpoints == 0 and any(degree != 2 for degree in link_degree.values()):
             return False
 
