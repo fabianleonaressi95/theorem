@@ -76,3 +76,5 @@ The nonzero pairing proves that the T206-W cohomology class detects the T230 ori
 ## Scope
 
 This theorem concerns the finite integral pair \((D,A_0)\) and its T224 subdivision-equivalent cubical model. It does not assert a smooth throat, a Lorentzian wormhole, a continuum period map, or physical PSU–Anti-Twin dynamics.
+
+The coordinate vector is attached to the finite Q6 two-sheet carrier, not to the plain torus quotient.
