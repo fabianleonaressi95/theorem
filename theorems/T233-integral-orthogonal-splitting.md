@@ -21,7 +21,7 @@ L=\mathbb Zb_0\oplus L_W,\qquad L_W=\ker\alpha\cong\mathbb Z^{90}.
 \[
 \alpha(e_i)=a_i,\qquad \alpha(e_j)=\varepsilon\in\{-1,1\}.
 \]
-Choose \(b_0=\varepsilon e_j\). For every \(i\ne j\), set
+In the present T232 coordinates the first unit entry is \\(a_0=+1\\), at free column 59; hence \\(j=0\\) and \\(b_0=e_0\\). In general, Choose \(b_0=\varepsilon e_j\). For every \(i\ne j\), set
 \[
 k_i=e_i-a_i b_0.
 \]
