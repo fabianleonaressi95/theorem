@@ -14,6 +14,11 @@ codimension two. It is not a full PL-manifold certificate: higher
 codimension links still need ball/sphere recognition.
 """
 from collections import Counter, defaultdict
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 
 from scripts.audits.q6_ambient_link_prefix_suffix_h1 import (
     GAMMA_VERTICES,
