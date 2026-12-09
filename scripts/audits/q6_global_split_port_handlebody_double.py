@@ -566,6 +566,70 @@ def relative_star_regularization(double_tets, core, core_edges, core_order, core
     for vertex in core:
         rank_array[vertex] = core_rank[vertex]
     min_rank = rank_array[tet_array].min(axis=1)
+
+    # Exact Euler-characteristic comparison with the graph neighbourhood
+    # N_W Delta for every proper prefix. This is a necessary consistency
+    # check for the requested strong deformation retraction.
+    face_min_rank = np.minimum.reduceat(
+        min_rank[sorted_owners], starts
+    )
+    edge_array = np.concatenate((
+        tet_array[:, [0, 1]], tet_array[:, [0, 2]],
+        tet_array[:, [0, 3]], tet_array[:, [1, 2]],
+        tet_array[:, [1, 3]], tet_array[:, [2, 3]],
+    ), axis=0)
+    edge_owners = np.tile(np.arange(n_tets, dtype=np.int32), 6)
+    edge_array.sort(axis=1)
+    edge_order = np.lexsort((edge_array[:, 1], edge_array[:, 0]))
+    sorted_edges = edge_array[edge_order]
+    sorted_edge_owners = edge_owners[edge_order]
+    edge_changes = np.any(sorted_edges[1:] != sorted_edges[:-1], axis=1)
+    edge_starts = np.r_[0, np.flatnonzero(edge_changes) + 1]
+    edge_min_rank = np.minimum.reduceat(
+        min_rank[sorted_edge_owners], edge_starts
+    )
+    vertex_min_rank = np.full(
+        int(tet_array.max()) + 1, 10**9, dtype=np.int32
+    )
+    np.minimum.at(
+        vertex_min_rank, tet_array.reshape(-1),
+        np.repeat(min_rank, 4)
+    )
+
+    def cumulative_rank_counts(values):
+        values = np.asarray(values, dtype=np.int32)
+        values = values[values < len(core_order)]
+        return np.cumsum(np.bincount(values, minlength=len(core_order)))
+
+    n_vertex_cum = cumulative_rank_counts(vertex_min_rank)
+    n_edge_cum = cumulative_rank_counts(edge_min_rank)
+    n_face_cum = cumulative_rank_counts(face_min_rank)
+    n_tet_cum = cumulative_rank_counts(min_rank)
+
+    core_adjacency = defaultdict(set)
+    for a, b in core_edges:
+        core_adjacency[a].add(b)
+        core_adjacency[b].add(a)
+    graph_vertex_thresholds = [
+        min([core_rank[v]] + [core_rank[z] for z in core_adjacency[v]])
+        for v in core
+    ]
+    graph_edge_thresholds = [
+        min(core_rank[a], core_rank[b]) for a, b in core_edges
+    ]
+    graph_vertex_cum = cumulative_rank_counts(graph_vertex_thresholds)
+    graph_edge_cum = cumulative_rank_counts(graph_edge_thresholds)
+    euler_mismatches = []
+    for cut in range(1, len(core_order)):
+        chi_neighbourhood = int(
+            n_vertex_cum[cut-1] - n_edge_cum[cut-1]
+            + n_face_cum[cut-1] - n_tet_cum[cut-1]
+        )
+        chi_graph = int(graph_vertex_cum[cut-1] - graph_edge_cum[cut-1])
+        if chi_neighbourhood != chi_graph:
+            euler_mismatches.append((cut, chi_neighbourhood, chi_graph))
+    assert not euler_mismatches, euler_mismatches[:5]
+
     h0_failures = []
     for cut in range(1, len(core_order)):
         complement_mask = min_rank >= cut
@@ -657,13 +721,7 @@ def relative_star_regularization(double_tets, core, core_edges, core_order, core
 
     # Exact simplex counts.
     vertex_count = int(np.unique(tet_array).size)
-    edge_array = np.concatenate((
-        tet_array[:, [0, 1]], tet_array[:, [0, 2]],
-        tet_array[:, [0, 3]], tet_array[:, [1, 2]],
-        tet_array[:, [1, 3]], tet_array[:, [2, 3]],
-    ), axis=0)
-    edge_array.sort(axis=1)
-    edge_count = int(np.unique(edge_array, axis=0).shape[0])
+    edge_count = int(len(edge_starts))
     face_count = int(len(starts))
     euler = vertex_count - edge_count + face_count - n_tets
     assert euler == 0, ("relative subdivision Euler characteristic", euler)
@@ -686,6 +744,8 @@ def relative_star_regularization(double_tets, core, core_edges, core_order, core
         "core_cycle_rank": len(core_edges) - len(core) + 1,
         "proper_prefixes_checked": len(core_order) - 1,
         "h0_failures": len(h0_failures),
+        "euler_characteristic_matches_core_neighbourhood_prefixes": len(core_order) - 1 - len(euler_mismatches),
+        "euler_characteristic_mismatches": len(euler_mismatches),
         "local_link_cuts": local_checks,
         "full_links_checked_for_vertices_without_core_neighbours": full_vertex_links,
         "neighbourhood_link_failures": len(neighbourhood_failures),
@@ -1007,6 +1067,7 @@ def main():
     print(f"protected bands: {relative_star_certificate['protected_band_triangles']} triangles, {relative_star_certificate['protected_tetrahedra']} tetrahedra")
     print(f"relative complex: {relative_star_certificate['vertices']} vertices, {relative_star_certificate['edges']} edges, {relative_star_certificate['triangles']} triangles, {relative_star_certificate['tetrahedra']} tetrahedra")
     print(f"relative H0 prefixes: {relative_star_certificate['proper_prefixes_checked']}; failures={relative_star_certificate['h0_failures']}")
+    print(f"Euler characteristic matches: {relative_star_certificate['euler_characteristic_matches_core_neighbourhood_prefixes']}; mismatches={relative_star_certificate['euler_characteristic_mismatches']}")
     print(f"relative local link cuts: {relative_star_certificate['local_link_cuts']}; failures=0")
     print("OPEN: exact strong deformation retractions, full Condition (3) homotopy equivalences, degree-two envelope and Lefschetz gates")
 
