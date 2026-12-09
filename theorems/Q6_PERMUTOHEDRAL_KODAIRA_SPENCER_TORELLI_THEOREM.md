@@ -260,7 +260,7 @@ This is an exact generic-field dimension, not a floating-point rank estimate and
 **Important distinction:** this computes the second graded piece of the *interior module* \(R_{\mathrm{Int},f_A}\), not the full graded piece \(R_{f_A}^{2}\). The latter has a different ambient monomial space and has not been computed here. Nor does the value 5199 identify this module with the degree-two part of the AHK Chow ring.
 
 
-## 11. Full Batyrev degree two and the third interior layer
+## 10. Full Batyrev degree two and the third interior layer
 
 ### 11.1 Full Jacobian ring in degree two
 
@@ -314,7 +314,7 @@ Since the dimension of their span cannot exceed their number,
 \]
 This is a rigorous lower bound, not an asserted equality. For \(k=3\), Giesler's degree-two independence statement does not apply; the actual rank of \(U_{f_A,3}\), and hence the exact dimension of \(R_{\mathrm{Int},f_A}^{3}\), remains open. The count also deliberately uses all interior lattice points as an upper bound for the stable-point subset appearing in the full proposition, so it does not overstate the number of relations.
 
-## 10. Proof status and next exact tasks
+## 11. Proof status and next exact tasks
 
 **Proved exactly:** the Fine-support and affine-span witnesses; absence of Demazure roots; the lattice-point counts 2932 and 560; the six independent degree-one Jacobian relations; the dimensions \(\dim R_{f_A}^1=2926\), \(\dim R_{\mathrm{Int},f_A}^1=560\), and \(\dim R_{\mathrm{Int},f_A}^2=5199\); and the 62 symbolic facet generators.
 
