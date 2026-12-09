@@ -4,6 +4,7 @@ from scripts.generate_matrices import build_incidence_data, multiply_is_zero, ra
 from scripts.q6_graphic_flats import (
     count_rank3_graphic_flats,
     enumerate_graphic_flats,
+    graphic_degree_one_dimension_lower_bound,
 )
 
 
@@ -32,6 +33,14 @@ class Q6GraphicFlatEnumeratorTests(unittest.TestCase):
         )
         self.assertEqual(result["count"], 1_160_560)
         self.assertTrue(result["exact"])
+
+    def test_graphic_chow_degree_one_lower_bound_uses_exact_rank_three_stratum(self):
+        result = graphic_degree_one_dimension_lower_bound()
+        self.assertEqual(result["known_nonempty_proper_flats"], 1_179_088)
+        self.assertEqual(result["linear_relation_rank"], 191)
+        self.assertEqual(result["dimension_lower_bound"], 1_178_897)
+        self.assertEqual(result["included_ranks"], [1, 2, 3])
+        self.assertFalse(result["exact"])
 
     def test_square_boundary_matroid_is_cographic_by_exact_rowspace(self):
         data = build_incidence_data()
