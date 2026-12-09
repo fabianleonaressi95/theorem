@@ -304,22 +304,58 @@ To support the full open-dense conclusion in Theorem 9.2, retain the determinant
 
 Theorem 9.2's biased Poincaré clause applies for \(k<d/2\), hence includes \(k=1\) when \(d=4\). It must be audited separately from the Lefschetz determinant. For every relevant squarefree monomial ideal \(J\), the exact pairing map must have the required nondegeneracy on the first factor. The certificate should enumerate the relevant monomial supports (or give a mathematically justified symmetry reduction), report exact ranks, and include the annihilator/dual formulation where used by the proof.
 
+## 6A. Correct 6-sphere republic: exact simplicial degree-one screen
+
+The companion research note [Q6 Gray-prefix/suffix H1 audit](../research/Q6_GRAY_PREFIX_SUFFIX_H1_AUDIT_2026-12-09.md) now fixes the 6-dimensional target separately from the genus-129 3-dimensional handlebody. It triangulates the cubical 2-skeleton by compatible Freudenthal diagonals, giving a simplicial republic with f-vector (64,432,480), embedded in the equatorial boundary of the doubled cubical 6-ball S^6.
+
+For the binary-reflected Gray order on its 64 vertices, exact rational simplicial boundary ranks certify that all 63 induced prefixes and all 63 induced suffixes are connected and have H1=0. This is the earlier diagonal-triangulation screen and is superseded by §6B's face-centre republic, which also certifies all local link orders.
+
+## 6B. Face-centre republic and hereditary link ordering
+
+The stronger construction is recorded in [Q6 face-centre hereditary republic](../research/Q6_FACE_CENTRE_HEREDITARY_REPUBLIC_2026-12-09.md). Each of the 240 cubical squares is coned to its own face-centre, preserving the original 64-vertex Q6 graph as an induced subcomplex. The resulting simplicial republic has f-vector (304,1152,960).
+
+A single global order is obtained by taking the 64-vertex binary-reflected Gray order and inserting each square-centre between the second and third Gray-ranked corners of its square. This is not a collection of separately chosen local orders. It gives an st-ordering on every one of the 304 vertex links:
+- an original cube-vertex link is the subdivision of K6, with the 15 square-centres subdividing its 15 edges;
+- a square-centre link is the boundary 4-cycle of that square.
+
+The exact audit checks all 2,000 proper prefix/suffix cuts in these links and all 303 global cuts. The global degree-one calculation reduces to exact rational ranks of the cubical square-boundary matrices on the Gray prefixes/suffixes; the partial face-centre fans are cones over paths and cannot create H1. The dedicated workflow and regression tests are included in PR #1155.
+
+**Scope:** this closes the explicit republic and its vertex-link order gates. The codimension-zero métro is still a candidate: the common relative subdivision and its star-union identities have not been realized.
+
+**Correction of terminology:** for Theorem 9.2, §9.3 changes the railway to a codimension-zero métro in M. The hypersurface description in §7.1 is the sphere-case construction and must not be used as the ambient object for this manifold application.
+
+## 6C. Codimension-zero métro in the 6-sphere
+
+The status is corrected in [Q6 codimension-zero métro: status of the PL construction](../research/Q6_CODIM_ZERO_METRO_FILTERED_NEIGHBOURHOODS_2026-12-09.md): a regular neighbourhood of \(\Gamma\) exists, but this alone does not provide the simultaneous star-union identities or a single nested filtration satisfying Conditions (1)–(3). The abstract complement retraction applies to \(\Gamma\setminus\Gamma[W]\), not yet to the complement of an actual manifold piece.
+
+A new ambient audit is recorded in [Q6 ambient-link prefix/suffix homology audit](../research/Q6_AMBIENT_LINK_PREFIX_SUFFIX_H1_2026-12-09.md). The explicit ambient \(S^6\) has 538 vertices and 46,080 six-simplices; \(\Gamma\) is full, with every ambient six-simplex meeting it in exactly one republic triangle. At the 234 external ambient vertices, all 111,990 nonempty local prefix/suffix cuts are connected and have \(H_1(-;\mathbb F_2)=0\), hence rational \(H_1=0\). Together with the 2,000 republic-vertex link cuts, this closes a substantial local homology screen for the PL link repair.
+
+**Still not proved:** that the unions of closed stars are PL manifolds with boundary, the exact star-union identity and strong deformation retractions in Condition (1), the boundary clause (2), the terminal link-complement equivalence (3), or the actual manifold-piece injections (5′)–(6′).
+
+**Definition note:** §9.3 defines the manifold métro as codimension zero and explicitly lists Conditions (1)–(3) and (5′)–(6′). Do not add the hypersurface envelope requirement as a separate métro condition. The algebraic §9.4 passage remains separate.
+
 ## 6. Current status
 
-Passed:
-- exact Q6 cubical chain-complex ranks and boundary identities;
-- K'un-referenced split \(64=1+7+7+49\);
-- rational straight-line graph embedding with exact pairwise edge checks;
-- Gray-code coordinate-face/prefix connectivity audit;
-- exact C4 surface Lefschetz witness and exact C4 envelope/stress checks;
-- Theorem 4.1: explicit genus-129 PL handlebody thickening of Q6 and its double \(\#^{129}(S^1\times S^2)\), with an exact induced 3-subdivision core and CI-checked PL links/orientability.
+Passed for the six-dimensional Theorem 9.2 target:
+- the face-centre simplicial republic \(\Gamma\), with \(f=(304,1152,960)\), preserving the original 64-vertex Q6 graph as an induced subcomplex;
+- one global 304-vertex order, all 2,000 local link prefix/suffix cuts connected;
+- all 303 global prefix/suffix degree-one gates, with exact rational core boundary ranks;
+- explicit combinatorial ambient \(S^6\) and full-subcomplex incidence audit;
+- all 111,990 external ambient-link prefix/suffix homology gates, in addition to the 2,000 republic-vertex link connectivity cuts.
 
 Still open:
-- explicit hereditary/octavian railway/métro and the actual (5′)–(6′) maps;
-- dimension-four Artinian/socle computation and \(\ell^2\) witness on this manifold;
-- biased Poincaré nondegeneracy audit for the required squarefree monomial ideals.
+- construct and serialize a codimension-zero PL métro, then machine-check the star-union identities, strong deformation retractions, boundary condition and terminal link-complement condition;
+- complete the \(d=7\) Artinian/socle quotient and certify the four maps
+  \[
+  \ell^7:B^0\to B^7,\quad \ell^5:B^1\to B^6,\quad
+  \ell^3:B^2\to B^5,\quad \ell:B^3\to B^4;
+  \]
+- certify the actual (5′)–(6′) injections on the geometric métro pieces;
+- certify the required biased Poincaré nondegeneracy on squarefree monomial ideals.
 
-**No full Q6 application of Theorem 9.2 is claimed by this plan.**
+The genus-129 3D handlebody and its double remain a separate, valid theorem, but are not the ambient \(S^6\) target for this application.
+
+**Theorem 9.2 is not marked proved.**
 
 Reference: Karim Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, Theorem 9.2 and §§9.3–9.4.
 
