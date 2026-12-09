@@ -1,7 +1,7 @@
 # T235 — Integral cellular PSU–Anti-Twin throat collar
 
 **Status:** EXACT_CERTIFICATE for the finite cellular model; physical geometry and Q6 comparison remain OPEN.  
-**Depends on:** T224–T234, and the WQ6 construction specification.  
+**Dependencies:** [T234](T234-integral-psu-comparison-criterion.md); [T233](T233-integral-orthogonal-splitting.md). The geometric construction contract is cross-referenced to the WQ6-01–08 specification.  
 **Audit:** \`audits/q6_t235_cellular_psu_throat_target.py\`.  
 **Tests:** \`tests/test_q6_t235_cellular_psu_throat_target.py\`.
 
