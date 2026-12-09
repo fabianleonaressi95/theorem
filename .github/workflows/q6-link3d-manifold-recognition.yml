@@ -26,3 +26,7 @@ jobs:
         run: python scripts/audits/q6_codim1_link_s0_states.py
       - name: Run regression tests
         run: python -m pytest -q tests/test_q6_codim1_link_s0_states.py
+      - name: Print generated theorem-register rows for this PR
+        run: |
+          python scripts/build_theorem_register.py
+          grep -E "Q6_DIMENSION_INDEPENDENT_PL_LINK_RECOGNITION|Q6_SELECTED_3D_LINKS_PL_MANIFOLD_THEOREM" docs/THEOREM_MASTER_REGISTER.csv
