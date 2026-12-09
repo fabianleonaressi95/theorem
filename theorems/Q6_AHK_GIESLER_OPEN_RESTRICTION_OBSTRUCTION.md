@@ -1,6 +1,6 @@
-# Q6 AHK-to-Giesler open restriction: exact vanishing of the ambient summand
+# Q6 AHK-to-Giesler torus restriction: exact vanishing of the ambient summand
 
-**Status:** PROVED — every positive-degree AHK ambient class vanishes after restriction to the open torus hypersurface.
+**Status:** PROVED — every positive-degree AHK ambient class vanishes after restriction to the dense torus hypersurface.
 
 ## 1. Compactification diagram
 
@@ -34,7 +34,7 @@ Equivalently, every positive-degree class in the ambient AHK image
 \[
 Q_Y^k=i^*H^{2k}(X,\mathbb Q)
 \]
-lies in the kernel of restriction from the compactification \(Y_A\) to its open torus hypersurface \(Z_f\). In particular,
+lies in the kernel of restriction from the compactification \(Y_A\) to its dense torus hypersurface \(Z_f\). In particular,
 \[
 Q_Y^2\cong\mathbb Q^{302}
 \longrightarrow H^4(Z_f,\mathbb Q)
@@ -82,7 +82,7 @@ Q_Y^2\hookrightarrow H^4(Y_A)
 \twoheadrightarrow H^{2,2}_{\mathrm{wt}=4}(Z_f)
 \cong R^3_{\mathrm{Int},f}.
 \]
-By Theorem 2.1 this composite is exactly zero. Therefore the 302-dimensional AHK ambient component cannot be identified with, or inject into, the 67,984-dimensional Giesler interior-Jacobian component by natural open restriction.
+By Theorem 2.1 this composite is exactly zero. Therefore the 302-dimensional AHK ambient component cannot be identified with, or inject into, the 67,984-dimensional Giesler interior-Jacobian component by natural torus restriction.
 
 ## 4. The actual meeting point: primitive and boundary cohomology
 
