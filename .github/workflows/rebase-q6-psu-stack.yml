@@ -44,6 +44,6 @@ jobs:
       - name: Snapshot and synchronize the complete stack
         shell: bash
         env:
-          APPLY: ${{ github.event.inputs.apply || (contains(github.event.head_commit.message, '[publish-q6-psu-stack]') && 'true') || 'false' }}
-          STACK_REBASE_TOKEN: ${{ secrets.STACK_REBASE_TOKEN || github.token }}
+          APPLY: ${{ github.event.inputs.apply || 'false' }}
+          STACK_REBASE_TOKEN: ${{ secrets.STACK_REBASE_TOKEN }}
         run: bash .github/scripts/synchronize-q6-psu-stack.sh
