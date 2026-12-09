@@ -18,13 +18,18 @@ def test_vertex_link_certificate_gate():
     cut = 17
     vertices = selected_facets[0]
     certified = {
-        (tuple(sorted((*sigma, vertex))), cut)
+        (tuple(sorted((*sigma, vertex))), 12)
         for vertex in vertices
     }
+    threshold_cuts = {
+        tuple(sorted((*sigma, vertex))): [12, 19]
+        for vertex in vertices
+    }
+    # The 4D cut 17 lies between 3D thresholds; use the last actual state.
     assert missing_vertex_link_certificates(
-        sigma, selected_facets, cut, certified
+        sigma, selected_facets, cut, certified, threshold_cuts
     ) == []
-    certified.remove((tuple(sorted((*sigma, 4))), cut))
+    certified.remove((tuple(sorted((*sigma, 4))), 12))
     assert missing_vertex_link_certificates(
-        sigma, selected_facets, cut, certified
+        sigma, selected_facets, cut, certified, threshold_cuts
     ) == [(4, 10, 11)]
