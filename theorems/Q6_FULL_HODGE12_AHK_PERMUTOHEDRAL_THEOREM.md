@@ -106,14 +106,19 @@ is positive definite on \(P^k\) (with the standard real convention).
 
 This establishes the AHK/permutohedral Lefschetz package for the full rank-six Q6 Hodge-12 matroid: the exact representation certificate and its tests are green. It is not a new proof of the general AHK theorem; it is an exact identification of the Q6 matroid with a classical smooth projective toric case.
 
-## 7. What this does not prove
+## 7. The correct D5 observable target and the remaining analytic problem
 
-The identification above is combinatorial and algebraic. It does **not** prove that the AHK degree pairing equals the analytic Bergman metric volume or the D5 type-IV Bergman pairing. Nor does it identify the permutohedral ample class with a geometrically preferred D5/Kähler class. A comparison map
+The notation \(\mathcal H^\ast(D^{IV}_5)\) must not be read as ordinary de Rham cohomology. The bounded symmetric domain \(D^{IV}_5\) is contractible, so its positive-degree de Rham cohomology vanishes. An injective graded realization of the nontrivial AHK Chow ring in that cohomology is impossible.
+
+The correct algebraic target is the algebra of piecewise-polynomial observables on the D5 tangent chart, pulled back from the type-\(A_5\) braid fan. The A5 action on the six parallel classes has permutation character \((6,2,0,1,1)\); removing the diagonal invariant line gives the Q6 coexact character \((5,1,-1,0,0)\). Hence the coexact Q6 module is A5-equivariantly isomorphic to the augmentation subspace
 \[
-\Psi:A^\ast(M_{12}^{\mathrm{full}})\longrightarrow
-\mathcal H^\ast(D^{IV}_5)
+V=\{x\in\mathbb R^6:\sum_i x_i=0\}.
 \]
-and proof that it preserves the relevant graded products and pairings remain open. No numerical agreement or physical interpretation should be promoted to a theorem without that construction.
+After choosing an orthogonal intertwiner \(U\), the map \(\mu(z)=U(\operatorname{Re}z)\) sends the D5 domain to \(V\). Its image contains a neighborhood of the origin, so restriction of braid-fan piecewise-polynomial functions is injective. Quotienting by pulled-back global linear functions realizes the AHK Chow ring as a graded algebra of D5 piecewise-polynomial observables.
+
+This algebraic realization preserves products and the defining flat relations. It does **not** identify the AHK degree with the analytic Bergman integral. The cutoff Bergman functional on representatives does not automatically descend through the full linear ideal: symmetry annihilates a bare linear observable, but not every product of a linear form with a degree-four piecewise-polynomial observable. A distributional/residue construction annihilating the full linear ideal and agreeing with the AHK degree remains open.
+
+The detailed construction and its exact A5 parallel-class character test are recorded in [Q6–AHK–D5 piecewise-polynomial observable realization](https://github.com/fabianleonaressi95/rgs-qlg-quaternion-bridge/blob/main/docs/Q6_AHK_D5_PIECEWISE_POLYNOMIAL_BRIDGE.md), PR #256. The analytic comparison and global Q6 Wilson-to-D5 measure map remain open.
 
 ## 8. Reproducibility and dependency
 
