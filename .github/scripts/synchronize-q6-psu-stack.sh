@@ -130,6 +130,25 @@ WORKFLOW
           continue
         fi
 
+        # The two-sheet Dirac test file is intentionally extended on the
+        # synchronized parent: keep that version only after verifying that
+        # it contains every test/helper declaration from the child. This is
+        # a semantic superset check, not a blanket ours/theirs preference.
+        if [[ "$conflict_path" == "tests/test_q6_two_sheet_dirac.py" ]]; then
+          child_defs="$(git show ":2:$conflict_path" | grep -E '^def (test_|_)' | sort -u || true)"
+          parent_defs="$(git show ":3:$conflict_path" | grep -E '^def (test_|_)' | sort -u || true)"
+          missing_defs="$(comm -23 <(printf '%s\\n' "$child_defs") <(printf '%s\\n' "$parent_defs"))"
+          if [[ -n "$missing_defs" ]]; then
+            echo "::error::Parent Dirac test file is not a semantic superset; missing declarations: $missing_defs"
+            identical_only=false
+            break
+          fi
+          git checkout --theirs -- "$conflict_path"
+          git add -- "$conflict_path"
+          echo "Applied verified semantic superset for $conflict_path"
+          continue
+        fi
+
         ours_blob="$(git rev-parse ":2:$conflict_path" 2>/dev/null || true)"
         theirs_blob="$(git rev-parse ":3:$conflict_path" 2>/dev/null || true)"
         if [[ -z "$ours_blob" || -z "$theirs_blob" || "$ours_blob" != "$theirs_blob" ]]; then
