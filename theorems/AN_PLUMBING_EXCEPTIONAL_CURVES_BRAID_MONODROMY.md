@@ -160,3 +160,12 @@ and \(s_1s_2\) has order three. Under \(\Phi\), exactly the same matrices act on
 - **Established in this note:** the integral plumbing-lattice identification (after choices); the common \(-A_n\) intersection matrix; compatibility of root reflections under the identification; the braid-group representation and its Weyl quotient; the trivial action of pure braids on this homology lattice.
 - **Standard geometric input:** the \(A_n\) Milnor-fiber plumbing description, the \(A_n\) minimal-resolution plumbing description, Picard–Lefschetz theory, and Brieskorn's simultaneous-resolution theorem.
 - **Not claimed:** a canonical choice-free identification of all bases; triviality of pure braid action on derived/Fukaya categories or other structures; an explicit global blow-up sequence for arbitrary \(n\); an identification of this lattice with Q6, its 240 square cells, its Bergman matroid, or an AHK Chow class.
+
+
+## References for the standard geometric inputs
+
+1. J. Milnor, *Singular Points of Complex Hypersurfaces*, Annals of Mathematics Studies 61, Princeton University Press, 1968. In particular, the Milnor fibration, Milnor number, and vanishing-cycle construction.
+2. E. Brieskorn, “Die Auflösung der rationalen Singularitäten holomorpher Abbildungen,” *Mathematische Annalen* 178 (1968), 255–270. Simultaneous resolution of rational double points after the Cartan/Weyl base change.
+3. P. Slodowy, *Simple Singularities and Simple Algebraic Groups*, Lecture Notes in Mathematics 815, Springer, 1980. ADE root systems, discriminant/Cartan covers, and braid-group monodromy.
+
+The plumbing and reflection statements above use these standard ADE results. The explicit lattice matrices and the intertwining identity are written out in this note; no new general simultaneous-resolution theorem is claimed.
