@@ -35,6 +35,18 @@ class TestQ6PermutohedralBatyrevJacobian(unittest.TestCase):
         self.assertEqual(set(data["facet_relative_interior_counts"].values()), {49, 79, 1281})
         self.assertEqual(27281 - 6 * 560 - 18722, 5199)
 
+    def test_full_jacobian_degree_two_complete_intersection_count(self):
+        data = MODULE.certificate()
+        self.assertEqual(data["full_jacobian_degree_two_ambient"]["lattice_point_count"], 62683)
+        self.assertEqual(data["full_jacobian_degree_two_dimension"], 45106)
+
+    def test_degree_three_interior_module_rigorous_lower_bound(self):
+        data = MODULE.certificate()
+        self.assertEqual(data["interior_module_degree_three_ambient"]["lattice_point_count"], 415144)
+        self.assertEqual(data["interior_module_degree_three_ambient"]["interior_lattice_point_count"], 238292)
+        self.assertEqual(data["interior_module_degree_three_generator_count_upper_bound"], 182408)
+        self.assertEqual(data["interior_module_degree_three_dimension_lower_bound"], 55884)
+
     def test_all_facet_generators_are_supported(self):
         data = MODULE.certificate()
         self.assertEqual(len(data["facet_checks"]), 62)
