@@ -1,0 +1,91 @@
+# Q6 permutohedral AHK degree-five Chow vector: exact 126-coordinate certificate
+
+**Status:** EXACT_CERTIFICATE — the full \(S_6\)-invariant degree-five AHK functional is computed by exact integer recursion.
+
+## 1. Object and basis
+
+Let \(\Sigma_{A_5}\) be the braid fan with rays indexed by nonempty proper subsets \(F\subsetneq[6]\), and let
+\[
+P=\mathbb Z[x_F:\varnothing\ne F\subsetneq[6]]
+\big/\langle x_Fx_G:F,G\text{ incomparable}\rangle.
+\]
+The AHK Chow ring is the quotient of \(P\) by the five independent linear relations
+\[
+\sum_{F\ni i}x_F-\sum_{F\ni j}x_F=0.
+\]
+The degree map on the quotient induces an \(S_6\)-invariant functional
+\[
+T:P^5\longrightarrow\mathbb Z.
+\]
+
+A degree-five Stanley–Reisner monomial has support a strict chain
+\[
+F_1\subsetneq\cdots\subsetneq F_s,\qquad
+a_1+\cdots+a_s=5,\quad a_i>0.
+\]
+Its \(S_6\)-orbit is determined by the exponent composition
+\(a=(a_1,\ldots,a_s)\) of 5 and the ordered block-size composition
+\(b=(b_1,\ldots,b_{s+1})\) of 6. The orbit has size
+\[
+o_b=\frac{6!}{b_1!\cdots b_{s+1}!}.
+\]
+The orbit sums \(B_{a,b}\) form a basis of \((P^5)^{S_6}\), with exactly 126 basis elements, spanning 19,502 monomials.
+
+## 2. Exact reduction recurrence
+
+For a chain-supported monomial with a repeated ray \(F=F_j\), let \(F_-\) and \(F_+\) be its predecessor and successor in the support, with \(F_-=\varnothing\) or \(F_+=[6]\) at the ends. Choose
+\[
+i\in F\setminus F_-,\qquad j_0\in F_+\setminus F.
+\]
+The linear relation
+\[
+\sum_{S\ni i}x_S-\sum_{S\ni j_0}x_S=0
+\]
+has coefficient \(+1\) on \(x_F\) and coefficient zero on every other ray already in the monomial. After multiplication by the remaining monomial, incomparable terms vanish by the Stanley–Reisner ideal. Hence
+\[
+x_F^2=
+-\sum_{\substack{\varnothing\ne S\subsetneq F\\i\in S}}x_Sx_F
+-\sum_{\substack{F\subsetneq S\subsetneq[6]\\j_0\notin S}}x_Sx_F.
+\]
+Every ray \(S\) on the right is new in the support. Thus each reduction increases the number of distinct rays by one and terminates after at most five steps.
+
+The terminal monomials have five distinct rays. Such a monomial has degree one if the rays form a maximal chain, and zero otherwise, because the braid fan is smooth and every maximal cone has lattice multiplicity one. This defines an exact integer recursion for \(T\).
+
+For each orbit representative, let \(d_{a,b}\) be the recursively computed degree of one monomial. The coordinate of the degree vector in the orbit-sum basis is
+\[
+\boxed{t_{a,b}=T(B_{a,b})=o_b\,d_{a,b}.}
+\]
+The script prints the complete 126-row CSV vector, with no floating-point operations:
+~~~bash
+python scripts/q6_ahk_degree5_chow_vector.py
+~~~
+
+## 3. Independent top-intersection check
+
+The centered standard permutohedron has toric divisor class
+\[
+D_{\Pi_6}=\sum_{\varnothing\ne S\subsetneq[6]}
+\frac{|S|(6-|S|)}2\,x_S.
+\]
+Expanding \(D_{\Pi_6}^5\) in the orbit-sum basis and applying the exact vector above gives
+\[
+\boxed{\deg(D_{\Pi_6}^5)=5!\,6^4=155520.}
+\]
+This agrees with the normalized volume \(6^4\) of the standard permutohedron and the toric degree/volume formula. The identity is also a regression test for the full vector, not a floating-point check.
+
+The computation verifies:
+- 126 \(S_6\)-orbit coordinates;
+- 19,502 degree-five Stanley–Reisner monomials;
+- integral degree coordinates;
+- independence of the reduction from choosing the smallest or largest admissible \(i,j_0\);
+- the exact top self-intersection \(155520\).
+
+## 4. Scope
+
+This computes the exact AHK degree vector on the invariant orbit-sum basis of degree-five splines. It does not compute the Bergman-spherical Gram matrix or the Riesz coefficients \(c=G^{-1}t\); those remain a separate analytic problem. It also does not by itself identify the AHK ring with Giesler's interior Jacobian module.
+
+## References
+
+- Q6 full Hodge-12 AHK/permutohedral theorem: theorems/Q6_FULL_HODGE12_AHK_PERMUTOHEDRAL_THEOREM.md.
+- Exact orbit-sum basis and Riesz setup: theorems/Q6_AHK_D5_RIESZ_EXPLICIT_BASIS.md.
+- A. Postnikov, *Permutohedra, Associahedra, and Beyond*, IMRN 2009, arXiv:math/0507163; standard permutohedron volume formula.
