@@ -348,11 +348,21 @@ The 111,990 external ambient-link prefix/suffix complexes have now also been aud
 
 ## 6E. Codimension-three link disks and spheres
 
-The next local PL layer is formalized in [Q6 métro: codimension-three link disks](../research/Q6_METRO_CODIM3_LINK_DISKS_2026-12-09.md). For each of the 153,600 ambient 3-faces \\(\\rho\\), the selected triangles in \\(\\operatorname{lk}_M(\\rho)\\cong S^2\\) are checked at every distinct threshold of the tabula filtration. The prior exploratory calculation found 359,656 states: 153,600 full 2-spheres and 206,056 proper disks, with no other state. The new script, regression test and dedicated workflow have been pushed on branch `q6-metro-codim3-link-disks`; this result is **pending CI**, not yet a CI-verified gate.
+The next local PL layer is formalized in [Q6 métro: codimension-three link disks](../research/Q6_METRO_CODIM3_LINK_DISKS_2026-12-09.md). For each of the 153,600 ambient 3-faces \\(\\rho\\), the selected triangles in \\(\\operatorname{lk}_M(\\rho)\\cong S^2\\) are checked at every distinct threshold of the tabula filtration. The audit checks 359,656 states: 153,600 full 2-spheres and 206,056 proper disks, with no other state.
 
-The disk recognition uses connected selected-triangle dual graph, edge incidences one or two, one connected boundary cycle, Euler characteristic one, and the vertex-link interval/circle condition supplied by the codimension-two audit. Thus the codimension-two and codimension-three checks are compatible local PL tests, not independent evidence that a global codimension-zero métro exists.
+**Verification:** the dedicated GitHub Actions workflow for PR #1176 completed successfully (run 48215849039). PR #1176 was merged into the stacked branch \`q6-metro-codim2-caps-audit\`, not into \`main\`; its result is available to downstream branch \`q6-metro-codim4-6-link-screen\`. The codimension-two base PR #1167 remains open against \`main\`.
 
-**Still open:** links of faces of codimension at least four, one common relative subdivision, the actual codimension-zero \\(U\\), Conditions (1)–(3), and the geometric injections (5′)–(6′).
+The disk recognition uses connected selected-triangle dual graph, edge incidences one or two, one connected boundary cycle, Euler characteristic one, and the vertex-link interval/circle condition supplied by the codimension-two audit. Thus these are CI-verified local PL certificates for the stated ambient link states, not evidence that a global codimension-zero métro exists.
+
+**Still open:** links of faces of codimension at least four as PL balls/spheres, one common relative subdivision, the actual codimension-zero \\(U\\), Conditions (1)–(3), and the geometric injections (5′)–(6′).
+
+## 6F. Higher-codimension link diagnostic (dimensions 3, 4 and 5)
+
+The diagnostic in [Q6 higher-codimension link screen](../research/Q6_METRO_CODIM4_6_LINK_SCREEN_2026-12-09.md) enumerates distinct threshold states in links of ambient faces of dimensions 2, 1 and 0, hence link dimensions 3, 4 and 5. For each selected facet union, it records codimension-one incidences, facet-dual connectedness, Euler characteristic and boundary presence.
+
+**Verification:** the dedicated workflow completed successfully in GitHub Actions run 48220713450, including the audit and regression tests. This verifies execution and the diagnostic's internal assertions only. The output is deliberately not a PL ball/sphere recognizer; no PL type is inferred from incidence, connectivity or Euler data.
+
+The ambient face links themselves must also be certified as PL spheres, and the selected subcomplexes require all-face PL certificates. The current diagnostic does not establish either conclusion, nor does it construct the actual codimension-zero métro.
 
 ## 6. Current status
 
@@ -361,7 +371,7 @@ Passed for the six-dimensional Theorem 9.2 target:
 - one global 304-vertex order, all 2,000 local link prefix/suffix cuts connected;
 - all 303 global prefix/suffix degree-one gates, with exact rational core boundary ranks;
 - explicit combinatorial ambient \(S^6\) and full-subcomplex incidence audit;
-- all 111,990 external ambient-link prefix/suffix homology gates, in addition to the 2,000 republic-vertex link connectivity cuts.
+- all 111,990 external ambient-link prefix/suffix homology gates, in addition to the 2,000 republic-vertex link connectivity cuts;\n- CI-verified codimension-two link-interval and codimension-three disk/sphere gates on the stacked railway branch;\n- a CI-passing codimension-four-to-six incidence/connectivity/Euler diagnostic, explicitly not a PL recognition certificate.
 
 Still open:
 - construct and serialize a codimension-zero PL métro, then machine-check the star-union identities, strong deformation retractions, boundary condition and terminal link-complement condition;
