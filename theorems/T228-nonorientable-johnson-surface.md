@@ -1,4 +1,8 @@
-# T228 — A closed nonorientable surface with 1-skeleton J(6,3)
+# T228 — Q6 closed nonorientable surface with 1-skeleton J(6,3)
+
+An explicit mixed top/star triangulation of the Q6 interface graph J(6,3) is a connected closed nonorientable surface with f-vector (20,90,60), vertex links C9, genus 12, and integral homology H1=Z^11⊕Z/2 and H2=0.
+
+This result does not claim a metric, smooth embedding, or Lorentzian PSU/Anti-Twin spacetime.
 
 **Status:** EXACT CERTIFICATE (explicit finite triangulation and integral Smith-normal-form audit)  
 **Depends on:** [T224](T224-relative-two-sheet-target-chain-map.md), [T226](T226-mayer-vietoris-two-sheet.md), [T227](T227-johnson-interface-filling.md)  
