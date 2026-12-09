@@ -232,8 +232,10 @@ def build_link_families():
     return links
 
 
-def audit_selected_3d_link_shellings():
+def audit_selected_3d_link_shellings(include_state_keys=False):
     links = build_link_families()
+    certified_state_keys = []
+    all_threshold_state_keys = []
     summary = {
         "ambient_2_faces": len(links),
         "threshold_states": 0,
@@ -321,22 +323,29 @@ def audit_selected_3d_link_shellings():
             previous_vertices.update(tetra)
 
         for cut, end in threshold_ends:
+            all_threshold_state_keys.append((tau, cut))
             summary["threshold_states"] += 1
             if end == len(all_tetra):
                 # This threshold selects the complete ambient link, which is S^3
                 # by the ambient combinatorial S^6 certificate, not a 3-ball.
                 summary["full_ambient_sphere_states"] += 1
+                if include_state_keys:
+                    certified_state_keys.append((tau, cut) )
             else:
                 summary["proper_selected_states"] += 1
                 if failed_at is None or end < failed_at:
                     summary["fixed_order_shelling_certified_3_balls"] += 1
                     summary["shelling_certified_3_balls"] += 1
+                    if include_state_keys:
+                        certified_state_keys.append((tau, cut))
                 else:
                     alternative = find_shelling(all_tetra[:end], max_states=20)
                     summary["backtracking_states_explored"] += alternative["explored_states"]
                     if alternative["order"] is not None:
                         summary["backtracking_recovered_3_balls"] += 1
                         summary["shelling_certified_3_balls"] += 1
+                        if include_state_keys:
+                            certified_state_keys.append((tau, cut))
                     else:
                         summary["unresolved_threshold_states"] += 1
                         if alternative["budget_exhausted"]:
@@ -353,6 +362,13 @@ def audit_selected_3d_link_shellings():
         if summary["unresolved_threshold_states"] == 0
         else "PARTIAL_SHELLING_CERTIFICATE"
     )
+    if include_state_keys:
+        summary["certified_state_keys"] = [
+            [list(tau), cut] for tau, cut in certified_state_keys
+        ]
+        summary["threshold_state_keys"] = [
+            [list(tau), cut] for tau, cut in all_threshold_state_keys
+        ]
     summary["scope"] = (
         "A successful fixed-order or backtracking shelling proves each "
         "certified proper selected 3-complex is a PL 3-ball. Unresolved "
