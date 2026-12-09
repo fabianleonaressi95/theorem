@@ -202,7 +202,7 @@ By the definition of the interior module, its first graded piece is independent 
 
 There is also a compact exact expression for all 62 facet generators used in Giesler's presentation of the Jacobian ideal. For each nonempty proper subset \(S\subset[6]\), put \(k=|S|\). Then
 \[
-g_S(f_A)=\sum_{x\in\mathcal P}
+g_S(f_A)=x_0\sum_{x\in\mathcal P}
 A_x\left(\sum_{i\in S}x_i-\frac{k(k-1)}2\right)y^{x-b}.
 \]
 Every coefficient is an integer multiple of one \(A_x\); the multiplier is nonnegative on \(\mathcal P\), and it vanishes precisely on the lattice points of the corresponding facet. The audit checks all 62 subsets exactly.
