@@ -103,16 +103,17 @@ def subdivision_images(squares):
     cell_to_square = {}
     square_kind = []
     for j,q in enumerate(squares):
+        q_words=[bitword(v) for v in q]
         weights=list(map(sum,q))
         image=Counter()
         if max(weights) <= 3:
             raise AssertionError("relative square unexpectedly lies in A")
         if min(weights) >= 3:
-            add_cell(image,q,1)
+            add_cell(image,q_words,1)
             kind="upper-square"
         else:
             assert sorted(weights)==[2,3,3,4]
-            v00,v10,v11,v01=q
+            v00,v10,v11,v01=q_words
             add_cell(image,(v00,v10,v01),1)
             add_cell(image,(v10,v11,v01),1)
             kind="crossing-square"
