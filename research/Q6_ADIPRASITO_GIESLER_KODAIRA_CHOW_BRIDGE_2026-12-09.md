@@ -132,3 +132,18 @@ It must be computed from the linear and Stanley–Reisner relations in the AHK C
 - Existing Q6 theorem: `theorems/Q6_PERMUTOHEDRAL_KODAIRA_SPENCER_TORELLI_THEOREM.md`
 - Existing exact Jacobian calculation: `theorems/Q6_PERMUTOHEDRAL_BATYREV_INTERIOR_JACOBIAN_DIMENSIONS.md`
 - Existing Adiprasito target matrix: `research/Q6_ADIPRASITO_9_2_TWO_TARGETS_AND_GATE_MATRIX_2026-12-09.md`
+
+
+## 7. Exact obstruction found: the naive facet-generator map collapses
+
+The proposed degree-one assignment (x_S\mapsto[g_S(f_A)]) has now been audited exactly. For every nonempty proper subset (S\subset[6]), the existing facet expression satisfies
+[
+g_S(f_A)=
+\left(\sum_{i\in S}b_i-\frac{|S|(|S|-1)}2\right)F_0+
+\sum_{j=1}^5(\mathbf1_{j\in S}-\mathbf1_{6\in S})F_j.
+]
+This follows from the affine identity for the facet slack on the hyperplane \(\sum_i x_i=15\). Thus the 62 expressions span exactly the same six-dimensional space as the six logarithmic Jacobian generators. They all vanish in the quotient by \((F_0,\ldots,F_5)\).
+
+The identity has been checked for all 62 facets and all 2,932 lattice support points (181,784 exact integer checks), with exact rank six for the 62-by-6 coefficient matrix. See [the exact obstruction theorem](../theorems/Q6_GIESLER_AHK_DEGREE1_OBSTRUCTION.md), its executable audit `scripts/q6_giesler_ahk_degree1_obstruction.py`, and regression test.
+
+This rules out only the naive facet-to-Jacobian-quotient map. The next comparison must instead use a separately defined graded piece of the interior Jacobian module, a period/deformation space, or a residue/polarization construction. The exact dimensions \(57\) in AHK degree one and \(560\) in the interior Jacobian degree one remain constraints; no arbitrary quotient of dimension 57 is asserted.
