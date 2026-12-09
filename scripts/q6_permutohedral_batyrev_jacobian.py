@@ -345,7 +345,7 @@ def main() -> None:
     assert result["facet_count"] == 62
     assert result["jacobian_degree_one"]["quotient_dimension"] == 2926
     assert result["interior_module_degree_two"]["twice_polytope_interior_lattice_point_count"] == 27281
-    assert result["interior_module_degree_two"]["sum_facet_relative_interior_counts"] == 18722
+    assert result["interior_module_degree_two"]["sum_twice_polytope_facet_relative_interior_counts"] == 18722
     assert result["interior_module_face_resolution"]["interior_module_degree_two_dimension"] == 23289
     assert result["full_jacobian_degree_two_ambient"] == {"scale": 2, "lattice_point_count": 62683, "interior_lattice_point_count": 27281}
     assert result["interior_module_degree_three_ambient"] == {"scale": 3, "lattice_point_count": 415144, "interior_lattice_point_count": 238292}
