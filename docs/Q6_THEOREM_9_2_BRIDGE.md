@@ -310,6 +310,20 @@ The companion research note [Q6 Gray-prefix/suffix H1 audit](../research/Q6_GRAY
 
 For the binary-reflected Gray order on its 64 vertices, exact rational simplicial boundary ranks certify that all 63 induced prefixes and all 63 induced suffixes are connected and have H1=0. This verifies the core-level (k-2)-acyclicity screen for k=3. It does not yet construct the hypersurface railway U, certify the repaired local links/hereditary conditions, prove the degree-three envelope, or compute the manifold-adapted maps (5′)–(6′) on the actual railway pieces. The full Theorem 9.2 application remains OPEN.
 
+## 6B. Face-centre republic and hereditary link ordering
+
+The stronger construction is recorded in [Q6 face-centre hereditary republic](../research/Q6_FACE_CENTRE_HEREDITARY_REPUBLIC_2026-12-09.md). Each of the 240 cubical squares is coned to its own face-centre, preserving the original 64-vertex Q6 graph as an induced subcomplex. The resulting simplicial republic has f-vector (304,1152,960).
+
+A single global order is obtained by taking the 64-vertex binary-reflected Gray order and inserting each square-centre between the second and third Gray-ranked corners of its square. This is not a collection of separately chosen local orders. It gives an st-ordering on every one of the 304 vertex links:
+- an original cube-vertex link is the subdivision of K6, with the 15 square-centres subdividing its 15 edges;
+- a square-centre link is the boundary 4-cycle of that square.
+
+The exact audit checks all 2,000 proper prefix/suffix cuts in these links and all 303 global cuts. The global degree-one calculation reduces to exact rational ranks of the cubical square-boundary matrices on the Gray prefixes/suffixes; the partial face-centre fans are cones over paths and cannot create H1. The dedicated workflow and regression tests are included in PR #1155.
+
+**Scope:** this closes the explicit republic and hereditary link-order gates. It still does not construct the codimension-zero PL railway U or verify Conditions (1)-(4) and the actual maps (5′)-(6′).
+
+**Correction of terminology:** for Theorem 9.2, §9.3 changes the railway to a codimension-zero métro in M. The hypersurface description in §7.1 is the sphere-case construction and must not be used as the ambient object for this manifold application.
+
 ## 6. Current status
 
 Passed:
