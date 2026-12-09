@@ -103,7 +103,9 @@ def audit_selected_3d_link_shellings():
     links = build_link_families()
     summary = {
         "ambient_2_faces": len(links),
-        "proper_threshold_states": 0,
+        "threshold_states": 0,
+        "proper_selected_states": 0,
+        "full_ambient_sphere_states": 0,
         "shelling_certified_3_balls": 0,
         "ambient_3_link_records": 0,
         "unresolved_threshold_states": 0,
@@ -168,11 +170,17 @@ def audit_selected_3d_link_shellings():
             previous_vertices.update(tetra)
 
         for cut, end in threshold_ends:
-            summary["proper_threshold_states"] += 1
-            if failed_at is None or end < failed_at:
-                summary["shelling_certified_3_balls"] += 1
+            summary["threshold_states"] += 1
+            if end == len(all_tetra):
+                # This threshold selects the complete ambient link, which is S^3
+                # by the ambient combinatorial S^6 certificate, not a 3-ball.
+                summary["full_ambient_sphere_states"] += 1
             else:
-                summary["unresolved_threshold_states"] += 1
+                summary["proper_selected_states"] += 1
+                if failed_at is None or end < failed_at:
+                    summary["shelling_certified_3_balls"] += 1
+                else:
+                    summary["unresolved_threshold_states"] += 1
 
         # The complete ambient link is independently required to be closed:
         # every triangle belongs to two tetrahedra.  The S^3 type is inherited
