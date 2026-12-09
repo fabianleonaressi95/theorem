@@ -133,7 +133,7 @@ The two-sheet Einstein–Cartan action P3 and its P3.1/P3.2 constraint audits re
 |---|---|---|---|
 | G0 | Source/version manifest for Facebook leads | Exact paper title, authors, version/date, source URL and extracted claim | PARTIAL |
 | G1 | Sheet-algebra unit test | Verify J^2=I, JQJ^-1=-Q, projector identities exactly | PASS (exact finite-dimensional audit) |
-| G2a | Q6 cubical 2-skeleton chain complex | Explicit cells, integer boundary matrices, partial_1 partial_2=0, CSS commutation and exact F2 ranks | PASS (abstract chain complex only) |\n| G2b | 2D spatial locality/manifold or valid reduction | Prove suitable 2D geometry/locality and hypotheses of a (2+1)D topological-code framework | OPEN |
+| G2a | Q6 cubical 2-skeleton chain complex | Explicit cells, integer boundary matrices, partial_1 partial_2=0, CSS commutation and exact F2 ranks | PASS (abstract chain complex only) |\n| G2b | Local-link obstruction and equivariant surface pilot | Certify whether raw 2-skeleton is a surface; test a complement-equivariant 2D subcomplex | RAW Q6 2-SKELETON FAIL; PILOT PASS (not a full reduction) |
 | G3 | CSS/operator algebra | Exact commutation, centralizer, logical quotient and boundary algebra | OPEN |
 | G4 | Condensation data | Explicit category, E_1-algebra object, anomaly and condensability checks | OPEN |
 | G5 | Cartan interface coupling | Gauge-invariant local action and independent variations in E,L | OPEN |
@@ -242,4 +242,4 @@ Therefore G2a passes as a chain-complex/CSS algebra check, while G2b remains OPE
 - G3 (nontrivial topological order, boundary algebra and logical quotient): `OPEN`
 - G4 (higher-condensation \(E_1\)-algebra/anomaly data): `OPEN`
 
-No CI success is claimed until the GitHub Actions run for this branch reports success.
+CI must rerun after the G2b extension; the prior G1/G2a CI result does not certify the new G2b audit.
