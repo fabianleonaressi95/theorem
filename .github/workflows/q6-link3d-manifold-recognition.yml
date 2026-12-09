@@ -13,6 +13,8 @@ on:
       - "scripts/audits/q6_codim1_link_s0_states.py"
       - "tests/test_q6_codim1_link_s0_states.py"
       - ".github/workflows/q6-link3d-manifold-recognition.yml"
+      - "scripts/audits/q6_selected_3d_link_shellings.py"
+      - "tests/test_q6_selected_3d_link_shellings.py"
   workflow_dispatch:
 
 jobs:
