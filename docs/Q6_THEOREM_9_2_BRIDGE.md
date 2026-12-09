@@ -334,6 +334,18 @@ A new ambient audit is recorded in [Q6 ambient-link prefix/suffix homology audit
 
 **Definition note:** §9.3 defines the manifold métro as codimension zero and explicitly lists Conditions (1)–(3) and (5′)–(6′). Do not add the hypersurface envelope requirement as a separate métro condition. The algebraic §9.4 passage remains separate.
 
+## 6D. Codimension-two link intervals and six-dimensional square-cap homology
+
+The new audit [Q6 métro: codimension-two star links and complete cap homology](../research/Q6_METRO_CODIM2_AND_CAP_HOMOLOGY_2026-12-09.md) pushes the ambient screen one dimension deeper.
+
+For the 304-prefix star unions in the explicit ambient (S^6), every one of the 222,720 codimension-two faces has a circular link: 184,320 links have length four and 38,400 have length six. Across all 303 cuts, the selected ambient facets form either the empty set, the full cycle, or one connected interval in every such link. The exact threshold sweep checks 67,484,160 link/cut pairs. This rules out multiple boundary arcs at codimension two; it does not recognize all higher-codimension links as PL balls or spheres.
+
+The 111,990 external ambient-link prefix/suffix complexes have now also been audited in degree two. Their (H_2) is computed exactly by the kernel of the cubical boundary map on complete square-fan caps, independently checked against the simplicial triangle-boundary rank. The maximal local (eta_2) values are 1, 7, 31, and 101 for 3-face centres, 4-face centres, 5-face centres, and suspension apices respectively. Nonzero (H_2) is retained as genuine cap topology, not treated as a failed acyclicity gate.
+
+**Terminology:** these six-dimensional square-fan caps are 2-chains in the republic and are distinct from the three-dimensional link disks, railway end balls, and terminal tetrahedral handle caps in [the separate cap calculus](Q6_PL_CAP_CALCULUS_AND_RAILWAY_REPAIR.md). The latter does not automatically supply the six-dimensional embedded cap system.
+
+**Still open:** one common relative subdivision, the actual codimension-zero (U), full higher-codimension PL link recognition, Conditions (1)–(3), and the actual geometric injections (5′)–(6′).
+
 ## 6. Current status
 
 Passed for the six-dimensional Theorem 9.2 target:
