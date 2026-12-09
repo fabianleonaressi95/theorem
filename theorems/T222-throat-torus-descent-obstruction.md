@@ -1,7 +1,7 @@
 # T222 — The PSU throat class does not descend through the plain torus quotient
 
-**Status:** EXACT FINITE COMBINATORIAL OBSTRUCTION  
-**Depends on:** T206, T206-W, T212, T220, T221  
+**Status:** EXACT FINITE QUOTIENT OBSTRUCTION; SOURCE THROAT CLASS NUMERICALLY AUDITED  
+**Depends on:** [T206-W](T206-w-throat-triad-relative-cohomology.md), [T212](T212-torus-lefschetz.md), [T221](T221-hexagrammatic-torus-descent.md)  
 **Scope:** the relative throat cohomology class on the Q6 two-skeleton versus the opposite-face cubical quotient. This result does not identify or rule out a different, enriched PSU-to-torus map.
 
 ## 1. The source throat pair
@@ -16,12 +16,7 @@ Set \(A=K_-\cup K_0\). T206-W's crossing-wall indicator \(\alpha_W\), supported 
 \[
 H^2(K,A;\mathbb R).
 \]
-The exact rank certificate recorded in T206-W is
-\[
-\operatorname{rank}\delta^1_{\rm rel}=74,\qquad
-\operatorname{rank}[\delta^1_{\rm rel}\mid\alpha_W]=75.
-\]
-This establishes source-side relative nontriviality. It does not by itself establish descent to another carrier.
+The T206-W audit records \(\dim C^2(K,A)=165\), relative coboundary rank 74, and \(\dim H^2(K,A)=91\). For the wall indicator it reports a least-squares residual of approximately 0.434 (relative to its norm). This is numerical evidence for source-side nontriviality, not an exact augmented-rank certificate. The quotient obstruction proved below is independent of upgrading that numerical source certificate.
 
 ## 2. The quotient forgets the side label
 
@@ -62,7 +57,7 @@ The continuous PSU spatial slice \(\Sigma\simeq\mathbb R\times S^2\) has an abso
 
 Therefore:
 
-1. T206-W's nonzero relative class remains valid on the original Q6 carrier.
+1. T206-W's candidate throat class and its numerical nonzero-residual evidence remain attached to the original Q6 carrier; the source-side nontriviality is not promoted here to an exact rank certificate.
 2. It does **not** descend as the same relative degree-two class under the opposite-face torus quotient.
 3. The ordinary torus still has \(H^2(T^6)\cong\mathbb R^{15}\), but T221's \(3+3\) period decomposition does not supply a canonical image for \([\alpha_W]\).
 4. The proposed identity “PSU throat = Q6 equator = torus class” is **not established by the plain quotient**. It needs extra structure preserving the two sides.
