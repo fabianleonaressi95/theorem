@@ -12,7 +12,7 @@ A successful disk attachment preserves the PL 3-ball property. Starting with one
 
 ## Exact scope of the audit
 
-There are 54,832 ambient 2-faces and 192,286 nonempty proper threshold states in the codimension-four stratum. The script records how many states admit the fixed deterministic shelling order. A failure is unresolved, not a counterexample to ball recognition: another shelling order or a different PL argument may still exist.
+There are 54,832 ambient 2-faces and 192,286 nonempty threshold states in the codimension-four stratum: 54,832 full ambient-link states and 137,454 proper selected states. The full states are classified as ambient S3 links using the ambient combinatorial S6 certificate; the shelling test is applied to proper selected states. The script records how many states admit the fixed deterministic shelling order. A failure is unresolved, not a counterexample to ball recognition: another shelling order or a different PL argument may still exist.
 
 The audit does not use homology or Euler characteristic as a substitute for PL recognition. It does not infer that a 3-manifold with boundary is a ball unless the explicit shelling sequence succeeds.
 
