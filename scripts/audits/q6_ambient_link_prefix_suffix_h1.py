@@ -155,7 +155,6 @@ ORDER = global_republic_order()
 ORDER_RANK = {v: i for i, v in enumerate(ORDER)}
 
 
-
 def verify_republic_is_induced():
     """Every ambient top simplex meets Gamma in exactly one republic triangle."""
     gamma_edges = set(CORE_EDGES)
@@ -190,6 +189,7 @@ def verify_republic_is_induced():
         "republic_edges": len(gamma_edges),
         "republic_triangles": len(gamma_triangles),
     }
+
 
 def gf2_rank(vectors):
     basis = {}
