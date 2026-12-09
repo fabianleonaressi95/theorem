@@ -107,8 +107,8 @@ The degree coordinates \(t_p\) are computed independently by reducing each orbit
 ## 5. Reproducibility
 
 Run:
-\x60\x60\x60bash
+~~~bash
 python scripts/q6_ahk_degree5_spline_basis.py
-\x60\x60\x60
+~~~
 
 The script checks the 126 orbit labels and the total monomial count 19,502 using integer arithmetic only. It deliberately does not fabricate Gram entries or degree coordinates.
