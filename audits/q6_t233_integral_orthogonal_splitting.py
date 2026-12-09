@@ -1,6 +1,12 @@
 """T233: explicit unimodular splitting along the primitive wall functional."""
 from math import gcd
 from functools import reduce
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from audits.q6_t232_orientation_class_divisibility import audit as t232_audit
 from audits.q6_t231_integral_orientation_class_coordinates import D2_PIVOT_COLUMNS
