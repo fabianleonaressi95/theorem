@@ -84,7 +84,7 @@ This is a useful exact core check, but it does not imply the same vanishing for 
 
 ## 5. What must now be constructed (and what is not a substitute)
 
-For a fixed st-order/railway of the 240 square faces and their vertices, the proof package must provide:
+For a fixed linear order of the 64 vertices of the tabula \(\Delta=C^{(2)}\), the proof package must provide:
 
 1. One explicit simplicial triangulation of \(M=D(C)\), with the chosen copy of \(\Delta=C^{(2)}\) as an actual subcomplex.
 2. For every initial segment, the codimension-zero neighbourhood \(N_{W'}U\), its complementary manifold piece, and the precise inclusion/radial-projection maps.
