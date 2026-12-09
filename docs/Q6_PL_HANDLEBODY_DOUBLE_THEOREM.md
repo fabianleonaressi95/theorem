@@ -67,7 +67,7 @@ and the two cap tetrahedra
 \[
 (q,a,b,c),\qquad(p,a',b',c').
 \]
-The three middle tetrahedra (those indexed \(j=2,3,4\)) are stellarly subdivided. Before those stellar subdivisions, the nine-tetrahedron block is a shellable PL 3-ball: the seven consecutive join tetrahedra form a chain, and the two caps attach along boundary triangles. Its two distinguished boundary disks are exactly \(D_u,D_v\). Hence it is a PL 1-handle \(D^2\times[0,1]\). Stellar subdivision preserves this PL type.
+The three middle tetrahedra (those indexed \(j=2,3,4\)) are stellarly subdivided. Before those stellar subdivisions, the nine-tetrahedron block is a shellable PL 3-ball: the seven consecutive join tetrahedra form a chain, and each cap attaches along a two-triangle boundary disk. Its two distinguished boundary disks are exactly \(D_u,D_v\). Hence it is a PL 1-handle \(D^2\times[0,1]\). Stellar subdivision preserves this PL type.
 
 The union of the 64 cone blocks and 192 handles is the compact 3-dimensional block-and-handle complex \(H_0\). To make the double an honest simplicial complex, stellarly subdivide each interior triangular face of \(H_0\) whose vertices all lie on its boundary. The construction has 768 such faces. These are interior stellar subdivisions, so they preserve the PL homeomorphism type and the boundary triangulation. Call the resulting triangulated manifold \(H\).
 
@@ -98,7 +98,7 @@ D(H)&5632&26368&41472&20736&0.
 
 **(a) Local pieces.** The link construction in §2 is a triangulated 2-sphere: the finite audit checks every edge incidence, every vertex link, connectedness and Euler characteristic. Hence each cone \(B_w=A_w*L_w\) is a PL 3-ball. Its six attaching disks are pairwise disjoint.
 
-**(b) Handles.** Each edge block is the explicit nine-tetrahedron ball in §3 before the indicated stellar subdivisions. The consecutive join tetrahedra form a shellable ball; the two caps attach along boundary triangles. The two port disks are disjoint boundary disks. Stellar subdivision preserves the PL type. Thus every edge block is a PL 1-handle attached along the two prescribed port disks.
+**(b) Handles.** Each edge block is the explicit nine-tetrahedron ball in §3 before the indicated stellar subdivisions. The consecutive join tetrahedra form a shellable ball; each cap is shelled along a two-triangle boundary disk. The two port disks are disjoint boundary disks. Stellar subdivision preserves the PL type. Thus every edge block is a PL 1-handle attached along the two prescribed port disks.
 
 **(c) Global handlebody.** The incidence graph of the 0-handles and 1-handles is \(Q_6\), which is connected. A regular thickening of a connected graph with 64 vertex-balls and 192 1-handles is a handlebody. Its genus is the first Betti number of the graph:
 \[
