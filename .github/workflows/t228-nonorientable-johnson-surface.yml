@@ -1,0 +1,23 @@
+name: T228 nonorientable Johnson surface
+on:
+  pull_request:
+    paths:
+      - "theorems/T228-nonorientable-johnson-surface.md"
+      - "audits/q6_t228_nonorientable_johnson_surface.py"
+      - "tests/test_q6_t228_nonorientable_johnson_surface.py"
+      - ".github/workflows/t228-nonorientable-johnson-surface.yml"
+  workflow_dispatch:
+jobs:
+  exact-surface-certificate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Run T228 exact audit
+        run: python audits/q6_t228_nonorientable_johnson_surface.py
+      - name: Run T228 tests
+        run: python -m unittest tests.test_q6_t228_nonorientable_johnson_surface -v
