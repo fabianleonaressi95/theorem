@@ -97,6 +97,8 @@ python scripts/q6_giesler_ahk_degree1_obstruction.py
 python -m unittest tests.test_q6_giesler_ahk_degree1_obstruction
 ~~~
 
+Regression-test source: tests/test_q6_giesler_ahk_degree1_obstruction.py.
+
 The audit enumerates all 2,932 lattice points, checks all 62 affine identities (181,784 exact integer checks), verifies the 560 interior points, and computes the \(62\times6\) coefficient rank over \(\mathbb Q\) using exact fractions.
 
 ## 6. Status
