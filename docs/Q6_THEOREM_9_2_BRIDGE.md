@@ -447,9 +447,11 @@ non-ball certificate.
 
 The 54,832 ambient 2-faces give 192,286 nonempty threshold states:
 54,832 complete ambient (S^3)-links and 137,454 proper selected states.
-The complete CI output determines the exact number certified by either
-shelling search. Until every proper state is certified, the universal
-3-ball recognition statement remains conditional.
+The successful audit run 48295033962 certifies 95,752 proper states by the
+fixed order and 5,100 by bounded backtracking: 100,852 of 137,454. The
+remaining 36,602 states exhausted the 20-subset budget and remain unresolved.
+Until every proper state is certified, universal 3-ball recognition remains
+unproved.
 
 This is still a link-level result. It does not construct the codimension-zero
 metro (U), verify railway Conditions (1)–(3), establish (5′)–(6′), or prove
