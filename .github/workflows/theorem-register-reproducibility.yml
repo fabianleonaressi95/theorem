@@ -12,6 +12,7 @@ on:
       - "tests/test_q6_permutohedral_batyrev_jacobian.py"
       - "scripts/q6_ahk_degree5_chow_vector.py"
       - "tests/test_q6_ahk_degree5_chow_vector.py"
+      - "data/q6_ahk_degree5_chow_vector.csv"
       - ".github/workflows/theorem-register-reproducibility.yml"
   workflow_dispatch:
 
