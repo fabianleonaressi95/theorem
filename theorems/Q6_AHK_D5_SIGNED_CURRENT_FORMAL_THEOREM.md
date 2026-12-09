@@ -19,7 +19,7 @@ and zero on all other edges. The exact Q6 certificate gives
 E_{12}=\bigoplus_{a=1}^6\mathbb Q\omega_a,\qquad
 E_{12}^{coex}=\{\sum_ac_a\omega_a:\sum_ac_a=0\}.
 \]
-The 192 edge-coordinate functionals define the rank-six matroid M=U_{1,32}^{\oplus6}. Its simplification is U_{6,6}; its lattice of flats is B6; and its fine Bergman fan is the type-A5 braid fan Sigma_A5 in
+The 192 edge-coordinate functionals define the rank-six matroid M=U_{1,32}^{\oplus6}. Its simplification is U_{6,6}; its lattice of flats is B6. The Bergman fan of M has the six-dimensional lineality space induced by its six parallel classes; after quotienting this lineality (equivalently, passing to the Bergman fan of the simplification), the resulting rank-five fan is the type-A5 braid fan Sigma_A5 in
 \[
 V=\{x\in\mathbb R^6:\sum_{i=1}^6x_i=0\}.
 \]
