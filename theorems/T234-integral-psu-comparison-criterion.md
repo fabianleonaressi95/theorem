@@ -1,4 +1,4 @@
-# T234 — Integral PSU comparison criterion: mapping cone and wall-period constraint
+# T234 — Q6–PSU integral comparison criterion via mapping cone and wall period
 
 **Status:** CONDITIONAL THEOREM (proved for every supplied finite-free integral chain map); construction of the PSU target and its comparison map remains OPEN.  
 **Depends on:** T224, T225, T230, T231, T232, T233.  
@@ -129,6 +129,6 @@ Thus the missing PSU target is still a genuine construction problem. T234 makes 
 
 - **PROVED (conditional theorem):** mapping-cone differential, long exact sequence, short exact kernel/cokernel sequence and quasi-isomorphism criterion.
 - **PROVED (conditional theorem):** pullback wall-functional compatibility forces the target period \(-30\); under injectivity it preserves the index 30 in the image.
-- **EXACT CERTIFICATE inherited:** the Q6 input values and splitting from T233.
+- **Q6 lattice input:** the exact values and splitting are inherited from T233; T234 adds conditional consequences only.
 - **OPEN:** finite-free integral PSU–Anti-Twin target pair, explicit chain-map matrices, target wall functional, induced map and Smith normal forms.
 - **Not claimed:** a physical throat identification, a PSU generator, a continuum Lorentzian solution, or an isomorphism between the 90-dimensional Q6 kernel and a PSU lattice.
