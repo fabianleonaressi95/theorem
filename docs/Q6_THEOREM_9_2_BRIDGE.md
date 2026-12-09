@@ -324,6 +324,16 @@ The exact audit checks all 2,000 proper prefix/suffix cuts in these links and al
 
 **Correction of terminology:** for Theorem 9.2, §9.3 changes the railway to a codimension-zero métro in M. The hypersurface description in §7.1 is the sphere-case construction and must not be used as the ambient object for this manifold application.
 
+## 6C. Codimension-zero métro in the 6-sphere
+
+The PL construction is now specified in [Q6 codimension-zero métro: filtered regular-neighbourhood construction](../research/Q6_CODIM_ZERO_METRO_FILTERED_NEIGHBOURHOODS_2026-12-09.md). It starts from the face-centre republic and its single global st-order, takes a regular neighbourhood U of the 2-complex in the doubled cubical 6-ball, and chooses a nested relative regular-neighbourhood system for all 304 initial segments. The complement deformation retracts to the vertex-complement subcomplex by the explicit barycentric-coordinate normalization map. The exact H1 audit then gives the degree-one injections required by (5′) and (6′), since H1(S6)=0.
+
+The local link systems are built in the 5-sphere links: original cube-vertex links are subdivided K6 graphs and square-centre links are 4-cycles. The 2,000 local prefix/suffix cuts are all connected, so the degree-two hereditary H0 gate is passed.
+
+**Definition correction:** the manifold métro in §9.3 is codimension zero and is required to satisfy Conditions (1)–(3) and (5′)–(6′). Condition (4), the degree-k envelope from the hypersurface railway definition in §7.1, is not listed as a requirement for this codimension-zero métro. Do not keep it as an extra gate here.
+
+The remaining geometric verification is to serialize the common relative subdivision/collar triangulation and check the star-union identities in that one triangulation. The algebraic §9.4 passage to the interior-socle Lefschetz maps remains separate.
+
 ## 6. Current status
 
 Passed:
