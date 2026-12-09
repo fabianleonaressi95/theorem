@@ -1,6 +1,6 @@
 # Q6 full Hodge-12 matroid and the type-A5 permutohedral Chow ring
 
-**Status:** structural theorem and computational certificate verified. Source PR #255 is merged at commit \`4d025fdbcdb1a62e0b90e507949442ae7af29d3b\`; the final head \`1acb62727b4eca60f787c1c426bb8c45b5e19e91\` passed the complete GitHub Actions test job, including the test suite and lattice holonomy demonstration.
+**Status:** structural theorem and computational certificate verified. Source PR #255 is merged at commit 4d025fdbcdb1a62e0b90e507949442ae7af29d3b; the final head 1acb62727b4eca60f787c1c426bb8c45b5e19e91 passed the complete GitHub Actions test job, including the test suite and lattice holonomy demonstration.
 
 ## 1. Q6 cochain operator
 
@@ -119,7 +119,7 @@ and proof that it preserves the relevant graded products and pairings remain ope
 
 The exact construction, flat enumeration, A5 invariance checks, decomposition audit and rank-six assertions are maintained in:
 
-- \`fabianleonaressi95/rgs-qlg-quaternion-bridge\`, PR [#255](https://github.com/fabianleonaressi95/rgs-qlg-quaternion-bridge/pull/255), file \`src/q6_hodge12_matroid.py\` and \`tests/test_q6_hodge12_matroid.py\`.
-- The preceding coexact rank-five construction is in merged PR [#254](https://github.com/fabianleonaressi95/rgs-qlg-quaternion-bridge/pull/254).
+- fabianleonaressi95/rgs-qlg-quaternion-bridge, PR #255, file src/q6_hodge12_matroid.py and tests/test_q6_hodge12_matroid.py.
+- The preceding coexact rank-five construction is in merged PR #254.
 
 Required computational gates that were required and have now passed at the merged source PR head: exact rank six; six parallel classes of size 32; no loops; 64 flats with the Boolean rank distribution above; exact \(\Delta_1\)-eigenvalue 12; exact \(1+5\) decomposition; and A5 invariance of the represented subspace and its flat lattice.
