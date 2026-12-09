@@ -435,7 +435,7 @@ The Q6 audit now checks all parts of this sufficient certificate:
   circles in its interior.
 
 The deterministic order is supplemented by a bounded alternative-order
-search (250 visited subsets per state). The audit distinguishes fixed-order
+search (20 visited subsets per state). The audit distinguishes fixed-order
 certificates, backtracking-recovered certificates, budget-exhausted searches,
 and unresolved states. Failure of this bounded sufficient test is not a
 non-ball certificate.
