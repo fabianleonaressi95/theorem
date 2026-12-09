@@ -304,6 +304,12 @@ To support the full open-dense conclusion in Theorem 9.2, retain the determinant
 
 Theorem 9.2's biased Poincaré clause applies for \(k<d/2\), hence includes \(k=1\) when \(d=4\). It must be audited separately from the Lefschetz determinant. For every relevant squarefree monomial ideal \(J\), the exact pairing map must have the required nondegeneracy on the first factor. The certificate should enumerate the relevant monomial supports (or give a mathematically justified symmetry reduction), report exact ranks, and include the annihilator/dual formulation where used by the proof.
 
+## 6A. Correct 6-sphere republic: exact simplicial degree-one screen
+
+The companion research note [Q6 Gray-prefix/suffix H1 audit](../research/Q6_GRAY_PREFIX_SUFFIX_H1_AUDIT_2026-12-09.md) now fixes the 6-dimensional target separately from the genus-129 3-dimensional handlebody. It triangulates the cubical 2-skeleton by compatible Freudenthal diagonals, giving a simplicial republic with f-vector (64,432,480), embedded in the equatorial boundary of the doubled cubical 6-ball S^6.
+
+For the binary-reflected Gray order on its 64 vertices, exact rational simplicial boundary ranks certify that all 63 induced prefixes and all 63 induced suffixes are connected and have H1=0. This verifies the core-level (k-2)-acyclicity screen for k=3. It does not yet construct the hypersurface railway U, certify the repaired local links/hereditary conditions, prove the degree-three envelope, or compute the manifold-adapted maps (5′)–(6′) on the actual railway pieces. The full Theorem 9.2 application remains OPEN.
+
 ## 6. Current status
 
 Passed:
