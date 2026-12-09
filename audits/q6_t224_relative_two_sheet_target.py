@@ -1,6 +1,6 @@
 """Exact audit of the T224 relative two-sheet target and subdivision map."""
 from itertools import combinations, product
-from collections import Counter, defaultdict
+from collections import Counter
 
 
 def weight(v):
@@ -28,14 +28,14 @@ def edge_chain(boundary):
     for a, b in zip(boundary, boundary[1:] + boundary[:1]):
         key = edge_key(a, b)
         out[key] += 1 if (a, b) == key else -1
-    return +out
+    return {edge: coefficient for edge, coefficient in out.items() if coefficient}
 
 
 def add_chains(*chains):
     out = Counter()
     for chain in chains:
         out.update(chain)
-    return +out
+    return {edge: coefficient for edge, coefficient in out.items() if coefficient}
 
 
 def square_class(q):
