@@ -1,5 +1,7 @@
 # Q6 permutohedral Kodaira–Spencer and infinitesimal Torelli theorem
 
+> The exact generic Batyrev Jacobian dimensions and the degree-three lower bound are stated separately as [Q6 permutohedral Batyrev interior-Jacobian dimension theorem](Q6_PERMUTOHEDRAL_BATYREV_INTERIOR_JACOBIAN_DIMENSIONS.md). This companion card isolates the quotient-dimension proof and its open boundary.
+
 **Status:** exact polytope hypotheses verified; application of Giesler's theorems is conditional only on choosing a nondegenerate Laurent polynomial with Newton polytope the standard permutohedron. No explicit coefficient vector, Jacobian-ring matrix, or AHK degree vector is claimed.
 
 ## 1. Lattice model
