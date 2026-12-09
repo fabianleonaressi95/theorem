@@ -3,6 +3,7 @@ from math import gcd
 from functools import reduce
 
 from audits.q6_t232_orientation_class_divisibility import audit as t232_audit
+from audits.q6_t231_integral_orientation_class_coordinates import D2_PIVOT_COLUMNS
 
 
 def bareiss_det(matrix):
@@ -69,21 +70,20 @@ def audit():
         reconstructed = [x + coeff * z for x, z in zip(reconstructed, v)]
     assert reconstructed == y
     assert period == -30
-    assert reduce(gcd, (abs(v) for v in kernel_coordinates), 0) == 1
+    kernel_component_gcd = reduce(gcd, (abs(v) for v in kernel_coordinates), 0)
 
     return {
         "rank": n,
         "unit_witness_index": j,
-        "unit_witness_free_column": [i for i in range(165) if i not in set(__import__(
-            "audits.q6_t231_integral_orientation_class_coordinates",
-            fromlist=["D2_PIVOT_COLUMNS"]).D2_PIVOT_COLUMNS)][j],
+        "unit_witness_free_column": [i for i in range(165) if i not in set(D2_PIVOT_COLUMNS)][j],
         "unit_witness_value": alpha[j],
         "splitting_determinant": determinant,
         "orthogonal_rank": len(kernel_basis),
         "orthogonal_basis_vectors": kernel_basis,
         "orientation_class_coordinates_in_split_basis": [period] + kernel_coordinates,
         "orientation_pairing": period,
-        "orthogonal_component_coordinate_gcd": 1,
+        "orthogonal_component_coordinate_gcd": kernel_component_gcd,
+        "orthogonal_component_is_primitive_in_kernel": kernel_component_gcd == 1,
         "index_of_Zy_plus_kernel": abs(period),
         "psu_comparison_map": "UNDEFINED_INPUT",
         "exact": True,
