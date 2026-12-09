@@ -1,6 +1,6 @@
 # T228 — Q6 closed nonorientable surface with 1-skeleton J(6,3)
 
-An explicit mixed top/star triangulation of the Q6 interface graph J(6,3) is a connected closed nonorientable surface with f-vector (20,90,60), vertex links C9, genus 12, and integral homology H1=Z^11⊕Z/2 and H2=0.
+An explicit mixed top/star triangulation of the Q6 interface graph J(6,3) is a connected closed nonorientable surface with f-vector (20,90,60), vertex links C9, genus 12, and integral homology H1=Z^11⊕Z/2 and H2=0. The face system has thirty top and thirty star triangles; every Johnson edge is incident to two faces, and all twenty vertex links are cycles of length nine.
 
 This result does not claim a metric, smooth embedding, or Lorentzian PSU/Anti-Twin spacetime.
 
