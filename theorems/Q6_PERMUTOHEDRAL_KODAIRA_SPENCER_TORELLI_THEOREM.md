@@ -40,7 +40,7 @@ Thus every one of the 62 facet normals belongs to the Fine support \(S_F(\Pi_6)\
 
 Giesler's canonical-closure criterion says that \(\Delta\) is canonically closed when all rays of its normal fan belong to \(S_F(\Delta)\). Consequently \(C(\Pi_6)=\Pi_6\).
 
-In Giesler's minimal-model construction, \(\widetilde\Delta=C(\Delta)+F(\Delta)\) and the auxiliary fan has ray set \(S_F(\Delta)\), refining the normal fan of \(\widetilde\Delta\). Here that ray set is exactly the 62-ray set of the braid fan. The normal fan of a Minkowski sum refines the normal fan of each summand; since the braid fan is simplicial and no new rays are available, the refinement is the braid fan itself. The refining fan with the same rays is also the braid fan. Thus the toric ambient variety in this construction is \(X_{\Pi_6}\), not merely a toric variety with an unrelated fan.
+In Giesler's minimal-model construction, the auxiliary simplicial fan has ray set $S_F(\Delta)$ and refines the normal fan of $\widetilde\Delta=C(\Delta)+F(\Delta)$. The 62 braid-fan rays are all contained in $S_F(\Pi_6)$, as proved above; this support set may contain additional rays, so we do not assert that the minimal-model fan equals the braid fan. The resulting ambient model $P$ has a toric birational morphism to $X_{\Pi_6}$. This distinction is retained in the automorphism argument below.
 
 ## 3. Interior points are not contained in a hyperplane
 
@@ -73,18 +73,15 @@ This is an exact unimodular witness, not a floating-point rank computation. An e
 
 ## 4. Demazure roots: the connected automorphism group is the torus
 
-For the braid fan, the pairing of \(m=(m_i)\in M\) with the ray indexed by \(S\) is
+For each braid-fan ray indexed by $S$, the pairing is
 \[
 \langle m,v_S\rangle=\sum_{i\in S}m_i.
 \]
-A Demazure root is an \(m\in M\) for which exactly one ray \(S\) has pairing \(-1\) and every other ray has nonnegative pairing.
+There are no Demazure roots for the braid fan. Indeed, if the exceptional subset $S$ had at least two elements, all singleton subsets would be nonexceptional, so every $m_i\geq0$, contradicting $\sum_i m_i=0$ and $\sum_{i\in S}m_i=-1$. Thus $S=\{i\}$, $m_i=-1$, and all other coordinates are nonnegative integers summing to 1. Exactly one coordinate $m_j$, $j\ne i$, is 1. Since there is a third index $k\notin\{i,j\}$, the subset $\{i,k\}$ is nonexceptional but has sum $-1$, a contradiction.
 
-There are no such roots. Indeed, if the exceptional subset \(S\) had at least two elements, all singleton subsets would be nonexceptional, so every \(m_i\geq0\), contradicting \(\sum_i m_i=0\) and \(\sum_{i\in S}m_i=-1\). Thus \(S=\{i\}\), \(m_i=-1\), and all other coordinates are nonnegative integers summing to 1. Exactly one coordinate \(m_j\), \(j\ne i\), is 1. Since there is a third index \(k\notin\{i,j\}\), the subset \(\{i,k\}\) is nonexceptional but has sum \(-1\), a contradiction.
-
-Therefore the Demazure-root set is empty and
+The Giesler fan $\Sigma$ contains all 62 braid-fan rays. Any Demazure root for $\Sigma$ would have to satisfy the root inequalities on those rays. If its exceptional ray were one of them, the preceding contradiction applies. If its exceptional ray were an additional ray, all 62 braid-fan rays would be nonexceptional; their singleton inequalities give $m_i\geq0$ for every $i$, and $\sum_i m_i=0$ forces $m=0$, also impossible. Hence $\Sigma$ has no Demazure roots and
 \[
-\operatorname{Lie}\operatorname{Aut}(X_{\Pi_6})=\operatorname{Lie}(T),
-\qquad \dim T=5.
+\operatorname{Lie}\operatorname{Aut}(P)=\operatorname{Lie}(T),\qquad \dim T=5.
 \]
 
 ## 5. Kodaira–Spencer conclusion (Giesler 2022)
