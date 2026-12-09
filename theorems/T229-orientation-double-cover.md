@@ -4,6 +4,8 @@ The orientation double cover of the explicit T228 nonorientable Johnson surface 
 
 **Date:** 2026-12-09
 
+This result does not claim a metric throat, smooth embedding in a four-manifold, or a Lorentzian PSU/Anti-Twin solution.
+
 ## Theorem
 
 Let \\(\\Sigma\\) be the connected closed nonorientable triangulated surface of T228. Its orientation bundle defines a connected two-sheeted covering
@@ -50,7 +52,7 @@ A spanning tree of the lifted 1-skeleton has 39 edges; the remaining 141 edges g
 This proves the topological orientation cover of the combinatorial surface in T228. This result does not claim a metric throat, smooth embedding in a four-manifold, or a Lorentzian PSU/Anti-Twin solution. The two sheets here are local orientations; identifying them with the two physical PSU sectors requires a separate geometric construction.
 
 **Status:** EXACT CERTIFICATE (explicit orientation cocycle, corner quotient, and integral Smith audit)  
-**Depends on:** T228  
+**Depends on:** [T228](T228-nonorientable-johnson-surface.md)  
 **Audit:** `audits/q6_t229_orientation_double_cover.py`  
 **Tests:** `tests/test_q6_t229_orientation_double_cover.py`  
 **Date:** 2026-12-09
