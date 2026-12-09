@@ -67,4 +67,4 @@ The 71 graph cycles of I are not all killed by this filling: the resulting first
 
 ## 5. Limits and next obstruction
 
-The choice of 4-subset (top) triangles is additional combinatorial structure. The graph J(6,3) alone does not distinguish it from the dual 2-subset (star) choice. This theorem does not claim that F_top is a 2-manifold or a continuum throat. It also does not establish a 2-sphere, a torus, or a metric PSU/Anti-Twin wormhole. To obtain a genuine surface one must choose a different face system and prove that every vertex link is a single circle; the edge-incidence condition alone is insufficient.
+The choice of 4-subset (top) triangles is additional combinatorial structure. The graph J(6,3) alone does not distinguish it from the dual 2-subset (star) choice. F_top is not a 2-manifold or a continuum throat. No 2-sphere, torus, or metric PSU/Anti-Twin wormhole is established by this construction. To obtain a genuine surface one must choose a different face system and prove that every vertex link is a single circle; the edge-incidence condition alone is insufficient.
