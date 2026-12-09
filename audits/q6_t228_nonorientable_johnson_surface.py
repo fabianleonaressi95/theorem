@@ -18,7 +18,7 @@ VERTICES = tuple(
 )
 VID = {v: i for i, v in enumerate(VERTICES)}
 EDGES = tuple(
-    (a, b) for a, b in combinations(VERTICES, 2)
+    tuple(sorted((a, b))) for a, b in combinations(VERTICES, 2)
     if sum(x != y for x, y in zip(a, b)) == 2
 )
 EID = {e: i for i, e in enumerate(EDGES)}
