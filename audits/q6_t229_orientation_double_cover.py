@@ -95,7 +95,8 @@ def audit():
     for fi,face in enumerate(FACES):
         for s in (-1,1):
             a,b,c=lift_lookup[(fi,s)]
-            for e,k in ((ek(b,c),1),(ek(a,c),-1),(ek(a,b),1)): bsum[e]+=s*k
+            for u,v,k in ((b,c,1),(a,c,-1),(a,b,1)):
+                bsum[ek(u,v)] += s*k*(1 if u<v else -1)
     assert all(x==0 for x in bsum.values())
 
     # Integral H1 via the spanning-tree fundamental-cycle basis.
@@ -110,8 +111,9 @@ def audit():
     B=zeros(141,120)
     for j,f in enumerate(lf):
         a,b,c=f
-        for e,k in ((ek(b,c),1),(ek(a,c),-1),(ek(a,b),1)):
-            if e in row: B[row[e],j]=k
+        for u,v,k in ((b,c,1),(a,c,-1),(a,b,1)):
+            e=ek(u,v)
+            if e in row: B[row[e],j]=k*(1 if u<v else -1)
     snf=smith_normal_form(B,domain=ZZ)
     inv=[abs(int(snf[i,i])) for i in range(min(snf.rows,snf.cols)) if snf[i,i]!=0]
     assert len(inv)==119 and inv.count(1)==119
