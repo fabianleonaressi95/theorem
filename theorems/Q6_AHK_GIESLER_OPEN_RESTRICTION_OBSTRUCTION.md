@@ -108,7 +108,7 @@ The correct architecture is not a direct AHK-Chow-to-Jacobian-ring map:
 \text{AHK ambient classes}
 \ \xrightarrow{\ \text{compact restriction}\ }\ 
 H^*(Y_A)
-\ \xrightarrow{\ \text{open restriction}\ }\ 
+\ \xrightarrow{\ \text{torus restriction}\ }\ 
 0\quad\text{in positive ambient degrees},
 \]
 while the Giesler interior module is reached through the primitive/relative part.
