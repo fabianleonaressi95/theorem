@@ -118,6 +118,7 @@ This theorem does not by itself establish Adiprasito's Theorem 9.2 for the Q6 th
 
 ## References
 
+- P. Deligne, *Théorie de Hodge II*, Publications Mathématiques de l'IHÉS 40 (1971): mixed Hodge structures and the weight filtration for normal-crossings compactifications.
 - Q6 exact ambient AHK restriction: theorems/Q6_AHK_GIESLER_AMBIENT_COHOMOLOGY_BRIDGE.md.
 - Q6 exact toric-boundary kernel: theorems/Q6_AHK_GIESLER_TORUS_RESTRICTION_OBSTRUCTION.md.
 - Q6 exact Batyrev interior-Jacobian dimensions: theorems/Q6_PERMUTOHEDRAL_BATYREV_INTERIOR_JACOBIAN_DIMENSIONS.md.
