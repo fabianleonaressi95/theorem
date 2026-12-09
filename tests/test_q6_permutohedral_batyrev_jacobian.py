@@ -2,6 +2,8 @@ import importlib.util
 from pathlib import Path
 import unittest
 
+# Regression coverage for the exact Giesler face-resolution dimensions.
+
 MODULE_PATH = Path(__file__).resolve().parents[1] / "scripts" / "q6_permutohedral_batyrev_jacobian.py"
 SPEC = importlib.util.spec_from_file_location("q6_permutohedral_batyrev_jacobian", MODULE_PATH)
 MODULE = importlib.util.module_from_spec(SPEC)
