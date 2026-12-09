@@ -1,113 +1,147 @@
-# Q6 permutohedral AHK-to-Giesler bridge through ambient cohomology
+# Q6 AHK–Giesler bridge: exact ambient restriction to the permutohedral hypersurface
 
-**Status:** OPEN — canonical graded-ring map specified under the resolved toric-model data; image/kernel and Lefschetz compatibility remain open.
+**Status:** PROVED under the universal generic \(\Pi_6\)-nondegeneracy hypothesis. The exact degreewise kernel and image are determined. The comparison with Giesler's minimal-model resolution and with Adiprasito's métro algebra remains OPEN.
 
-## 1. Geometric data
+## 1. The smooth ample hypersurface model
 
-Let \(X=X_{\Pi_6}\) be the smooth projective five-dimensional permutohedral toric variety. The full Q6 Hodge-12 matroid Chow ring is canonically identified with its toric Chow ring:
+Let \(M=\{m\in\mathbb Z^6:\sum_i m_i=0\}\), \(b=(0,1,2,3,4,5)\), and \(\Delta=\Pi_6-b\), where \(\Pi_6\) is the standard five-dimensional permutohedron. Its normal fan is the smooth complete projective type-\(A_5\) braid fan, and let \(X=X_{\Pi_6}\) be the associated smooth projective toric fivefold.
+
+The polytope \(\Delta\) defines an ample torus-invariant Cartier divisor \(D_\Delta\) on \(X\). Let \(f_A\) be the universal Laurent polynomial with algebraically independent coefficients at all 2,932 lattice points of \(\Delta\), over \(K=\mathbb Q(A_x:x\in\Pi_6\cap(b+M))\). The generic point is \(\Delta\)-nondegenerate. Its toric closure
 \[
-A^*(M_{12}^{\mathrm{full}})_{\mathbb Q}\cong A^*(X)_{\mathbb Q}
-\cong H^{2*}(X,\mathbb Q).
+i:Y_A\hookrightarrow X
+\]
+is therefore a smooth ample divisor in the class \(D=[D_\Delta]\), and \(\dim_\mathbb C Y_A=4\).
+
+This is the smooth ample compactification in the fixed permutohedral variety. It is not silently identified with the distinct Giesler minimal-model compactification \(Y_{\min}\); the birational comparison with that model is listed in §7.
+
+The Q6 full Hodge-12 AHK theorem identifies
+\[
+A^*(M_{12}^{\rm full})_\mathbb Q
+\cong A^*(X)_\mathbb Q
+\cong H^{2*}(X,\mathbb Q)
+\]
+with Hilbert vector
+\[
+(1,57,302,302,57,1).
 \]
 
-For a nondegenerate Laurent polynomial \(f\) with Newton polytope \(\Pi_6\), let \(P\) be the Giesler minimal toric model and let \(\pi:P\to X\) be the toric birational morphism recorded in the existing Q6 Giesler theorem. Choose a smooth projective toric resolution \(\rho:\widetilde P\to P\) for which the strict transform / resolved hypersurface \(i:Y\hookrightarrow\widetilde P\) is smooth, as in the functorial resolution used in Giesler's infinitesimal-Torelli theorem. Put \(\widetilde\pi=\pi\circ\rho\).
+## 2. Restriction map
 
-The maps \(\widetilde\pi\) and \(i\) induce pullback and restriction maps on rational cohomology.
-
-## 2. The canonical ambient restriction map
-
-**Proposition 2.1 (ambient AHK-to-hypersurface map).** Under the smooth projective resolution data above, the composite
+Define the graded ring map
 \[
-\mathcal R_Y:=i^*\circ\widetilde\pi^*:
-H^{2*}(X,\mathbb Q)\longrightarrow H^{2*}(Y,\mathbb Q)
+r=i^*:A^*(X)_\mathbb Q\longrightarrow H^{2*}(Y_A,\mathbb Q).
 \]
-is a graded ring homomorphism. Via the AHK/permutohedral identification, it gives
+Since \(i\) is a closed embedding, this is a unital graded ring homomorphism. Its kernel \(I_Y\) is a homogeneous ideal, so
 \[
-\boxed{
-\mathcal R_Y:
-A^*(M_{12}^{\mathrm{full}})_{\mathbb Q}
-\longrightarrow H^{2*}(Y,\mathbb Q).
-}
+Q_Y:=A^*(X)_\mathbb Q/I_Y
+\cong\operatorname{im}(r)
 \]
+is the ambient cohomology subring of \(Y_A\).
 
-**Proof.** Pullback in cohomology for continuous maps and restriction to a smooth subvariety preserve cup products and the unit. Their composite is therefore a graded ring homomorphism. The source identification is the established Q6 full-Hodge-12 AHK theorem. \(\square\)
+## 3. Exact degreewise kernel and image
 
-This is the correct first bridge: it uses the common permutohedral ambient geometry, not the 62 facet polynomials as putative independent Jacobian classes.
-
-## 3. Immediate dimension obstruction and quotient
-
-Since \(\dim_{\mathbb C}Y=4\), one has \(H^{2k}(Y,\mathbb Q)=0\) for \(k>4\). In particular,
+**Theorem 3.1.** In Chow degrees \(k=0,\ldots,5\), the restriction map has the following exact ranks and kernel dimensions:
 \[
-\mathcal R_Y(A^5(M_{12}^{\mathrm{full}}))=0.
+\begin{array}{c|rrrrrr}
+k&0&1&2&3&4&5\\ \hline
+\dim A^k(X)&1&57&302&302&57&1\\
+\operatorname{rank}(r_k)&1&57&302&57&1&0\\
+\dim I_Y^k&0&0&0&245&56&1\\
+\dim Q_Y^k&1&57&302&57&1&0.
+\end{array}
 \]
-But \(\dim A^5(M_{12}^{\mathrm{full}})=1\). Hence the full six-degree AHK ring cannot inject as a graded ring into the cohomology of the fourfold hypersurface.
-
-Define the homogeneous ideal
+In particular,
 \[
-I_Y:=\ker\mathcal R_Y\subset A^*(M_{12}^{\mathrm{full}}).
+\boxed{\operatorname{Hilb}(Q_Y)=(1,57,302,57,1).}
 \]
-Then the actual ambient subring on \(Y\) is exactly
+
+**Proof.** Weak Lefschetz for the smooth ample divisor \(Y_A\subset X\), with \(\dim X=5\), says that \(i^*:H^q(X)\to H^q(Y_A)\) is an isomorphism for \(q<4\) and injective for \(q=4\). This gives ranks 1, 57, and 302 in cohomological degrees \(0,2,4\).
+
+For degree \(k=3\), Poincaré duality identifies the transpose of
 \[
-A^*(M_{12}^{\mathrm{full}})/I_Y
-\cong\operatorname{im}\mathcal R_Y
-\subset H^{2*}(Y,\mathbb Q).
+i^*:H^6(X)\longrightarrow H^6(Y_A)
 \]
-This is a formal first-isomorphism-theorem statement; it does not yet compute \(I_Y\).
-
-## 4. Ambient versus variable Hodge structure
-
-The source of \(\mathcal R_Y\) consists of classes pulled back from the toric ambient space. These are the ambient algebraic classes. Giesler's 2026 Jacobian-ring / infinitesimal-Torelli theorem, by contrast, describes the relevant Hodge pieces and the differential of the period map using the Batyrev Jacobian ring and the interior module \(R_{\mathrm{Int},f}\), including deformation directions not induced by varying the hypersurface equation inside a fixed ambient model.
-
-Thus the two theories meet in the cohomology of \(Y\), but play different roles:
-- the AHK ring supplies ambient algebraic classes and its own degree/Lefschetz structure;
-- the Jacobian/interior module describes the hypersurface's variable Hodge-theoretic data and the infinitesimal period map.
-
-No direct graded-ring map \(A^*_{\mathrm{AHK}}\to R_{\mathrm{Int},f}\) is asserted. Nor is the variable Hodge part assumed to be a canonical direct-sum complement to the ambient image: that requires a primitive decomposition and a specified polarization in the actual resolved model.
-
-## 5. What can be concluded from weak Lefschetz
-
-If, in addition, \(Y\subset\widetilde P\) is a smooth ample divisor in a smooth projective fivefold \(\widetilde P\), the weak Lefschetz theorem gives
+with the Gysin map
 \[
-H^q(\widetilde P,\mathbb Q)\longrightarrow H^q(Y,\mathbb Q)
+i_*:H^2(Y_A)\longrightarrow H^4(X).
 \]
-as an isomorphism for \(q<4\) and an injection for \(q=4\). In particular, it is injective in even degrees \(0,2,4\).
+Weak Lefschetz gives \(H^2(Y_A)\cong H^2(X)\). Under this identification,
+\[
+i_*i^*(\alpha)=D\smile\alpha.
+\]
+Multiplication \(D:H^2(X)\to H^4(X)\) is injective: if \(D\alpha=0\), then \(D^3\alpha=0\), contradicting hard Lefschetz \(D^3:H^2(X)\xrightarrow{\sim}H^8(X)\) unless \(\alpha=0\). Thus \(i_*\) has rank 57, and by duality \(r_3\) has rank 57. Since \(\dim H^6(X)=302\), its kernel has dimension 245.
 
-However, the hypotheses “smooth ample divisor” must be verified for the actual Giesler resolution. A nondegenerate Laurent polynomial and a toric birational morphism alone do not establish ampleness on the chosen resolution. Without that verification, no injectivity claim is made for \(\mathcal R_Y\) in degrees one or two. In all cases degree five is killed by dimension.
+For degree \(k=4\), the transpose of \(i^*:H^8(X)\to H^8(Y_A)\) is \(i_*:H^0(Y_A)\to H^2(X)\), which sends \(1\) to \(D\). Since \(D\ne0\), this map has rank one, hence \(r_4\) has rank one and kernel dimension 56. Finally \(H^{10}(Y_A)=0\), so \(r_5=0\) and its one-dimensional source is the kernel. This proves the table. \(\square\)
 
-## 6. Lefschetz compatibility is a separate theorem
+The table is exact; it does not merely give upper bounds from the dimension of \(Y_A\).
 
-Let \(\ell\in A^1(X)\) be an ample permutohedral class. Its pullback \(\widetilde\pi^*\ell\) is nef, not automatically ample, on a birational toric resolution. Its restriction \(i^*\widetilde\pi^*\ell\) need not be ample on \(Y\). Consequently:
-1. AHK Hard Lefschetz and Hodge–Riemann hold on \(A^*(M_{12}^{\mathrm{full}})\), by the established AHK/toric theorem.
-2. They do not automatically descend to the quotient by \(I_Y\).
-3. They do not automatically hold for the restricted class on \(Y\).
-4. The Giesler period-map injectivity theorem is not a substitute for these missing Lefschetz/polarization checks.
+## 4. The quotient is a Poincaré-duality algebra and satisfies Lefschetz
 
-The next exact geometric tasks are to compute the toric pullback of the 62 divisor classes on the chosen resolution, determine the kernel \(I_Y\) degree by degree, and verify whether the selected permutohedral class remains ample (or only nef and big) on the hypersurface.
+The quotient \(Q_Y\) has top degree four. Its degree functional is
+\[
+\deg_Y(\bar a)=\int_{Y_A}i^*a
+=\int_X aD,\qquad a\in A^4(X).
+\]
+The product pairing
+\[
+Q_Y^k\times Q_Y^{4-k}\longrightarrow\mathbb Q,
+\qquad
+(\bar a,\bar b)\longmapsto\deg_Y(\bar a\bar b)
+\]
+is nondegenerate. For \(k=0,1\), this follows from the Gysin/weak-Lefschetz argument above and Poincaré duality; for \(k=2\), it follows because \(D:H^4(X)\to H^6(X)\) is an isomorphism by hard Lefschetz. Thus \(Q_Y\) is a graded Artinian Gorenstein algebra with Hilbert vector \((1,57,302,57,1)\).
 
-## 7. Exact separation from the failed facet-generator map
+Let \(\bar D=i^*D\in Q_Y^1\). It is ample on \(Y_A\). The maps
+\[
+\bar D^4:Q_Y^0\xrightarrow{\sim}Q_Y^4,\qquad
+\bar D^2:Q_Y^1\xrightarrow{\sim}Q_Y^3,\qquad
+\bar D^0:Q_Y^2\xrightarrow{\sim}Q_Y^2
+\]
+are isomorphisms. For the middle map, if \(\bar D^2 i^*\alpha=0\), pairing with every \(i^*\beta\in Q_Y^1\) gives
+\[
+\int_X \alpha\beta D^3=0\quad\text{for all }\beta\in H^2(X),
+\]
+and hard Lefschetz \(D^3:H^2(X)\to H^8(X)\) forces \(\alpha=0\). Equal dimensions then give the isomorphism. The Hodge–Riemann relations on \(Y_A\) restrict to the primitive subspaces of \(Q_Y\), since \(Q_Y\) is a subalgebra of the cohomology of the smooth projective \(Y_A\).
 
-The independent audit in Q6_GIESLER_AHK_DEGREE1_OBSTRUCTION.md proves that the 62 affine facet expressions \(g_S(f)\) lie in the six-dimensional logarithmic-Jacobian span. Hence they vanish in the logarithmic-Jacobian quotient and cannot realize the 57-dimensional AHK degree-one component.
+This is an ordinary geometric Lefschetz package for this quotient. It is not yet Adiprasito's biased Poincaré statement for all squarefree monomial ideals.
 
-Proposition 2.1 avoids that failure: it uses the geometric pullback/restriction map on cohomology. It is not defined by sending \(x_S\) to \(g_S(f)\).
+## 5. What the map says about AHK and Giesler
 
-## 8. Status matrix
+The exact ambient contribution is now determined:
+\[
+A^*(M_{12}^{\rm full})\twoheadrightarrow Q_Y
+\hookrightarrow H^{2*}(Y_A),
+\qquad
+\operatorname{Hilb}(Q_Y)=(1,57,302,57,1).
+\]
+The lost dimensions are exactly \(245\) in degree three, \(56\) in degree four, and \(1\) in degree five. In particular, the AHK top degree five is necessarily killed, but the calculation also determines the higher kernel in degrees three and four.
 
-| Claim | Status |
-|---|---|
-| \(A^*_{\mathrm{AHK}}\cong H^{2*}(X_{\Pi_6})\) | **ESTABLISHED** |
-| Resolved toric morphism and smooth hypersurface model | **CONDITIONAL ON THE CHOSEN RESOLUTION DATA** |
-| Composite ambient restriction map \(\mathcal R_Y\) | **DEFINED / FORMAL** |
-| \(A^5_{\mathrm{AHK}}\to H^{10}(Y)\) is zero | **PROVED BY DIMENSION** |
-| Degreewise kernel \(I_Y\) and image dimensions | **OPEN** |
-| Weak Lefschetz injectivity | **CONDITIONAL ON AMPLENESS** |
-| Compatibility of AHK ample class with \(Y\) | **OPEN** |
-| Identification with Giesler's \(R_{\mathrm{Int},f}\) | **NOT ASSERTED / OPEN** |
-| Compatibility with Adiprasito's biased Poincaré pairing | **OPEN** |
+Giesler's Batyrev Jacobian and interior module describe the variable/mixed-Hodge side and the infinitesimal period map. They are not the ambient Chow ring. For a smooth ample hypersurface, the middle cohomology has the orthogonal ambient/primitive decomposition
+\[
+H^4(Y_A,\mathbb Q)
+=i^*H^4(X,\mathbb Q)\ \perp\ P^4(Y_A,\mathbb Q),
+\qquad
+P^4(Y_A):=\ker\!\left(i_*:H^4(Y_A)\to H^6(X)\right).
+\]
+The ambient summand has dimension 302. Giesler's residue/Jacobian description is the candidate coordinate system for the variable primitive Hodge pieces; a component-by-component comparison with the universal \(R_{\mathrm{Int},f_A}\) dimensions and the actual resolved model must still be written down. No equality \(Q_Y\simeq R_{\mathrm{Int},f_A}\) is claimed.
+
+## 6. The Adiprasito boundary
+
+The normal fan's underlying simplicial complex is the order complex of the proper nonempty subsets of \([6]\), hence the barycentric subdivision of \(\partial\Delta^5\), a PL \(4\)-sphere. Its Stanley–Reisner ring modulo a linear system of parameters is the permutohedral Chow ring. This gives a direct sphere-level face-ring realization of the AHK source.
+
+It does **not** make \(Q_Y\) an Artinian/socle reduction of the face ring of a non-spherical manifold, and it does not construct an Adiprasito métro. Theorem 9.2 applies to a triangulated rational \((d-1)\)-manifold with its own Artinian/socle reductions and generic Lefschetz elements; its métro conditions (1)–(3), (5′), (6′) are separate topological input. The Q6 three-manifold double target and its required \(H_0/H_1\) inclusion maps remain a distinct route. Thus this theorem supplies an exact ambient Lefschetz algebra and a clean primitive complement, but not yet the desired Theorem 9.2 application.
+
+## 7. Remaining bridge obligations
+
+1. Compare the smooth ample compactification \(Y_A\subset X_{\Pi_6}\) with the Giesler minimal-model hypersurface and its chosen resolution; determine whether the induced birational maps preserve the relevant primitive Hodge pieces.
+2. Write the explicit residue maps from the graded pieces of \(R_{\mathrm{Int},f_A}\) to the primitive Hodge components, with exact degree indexing and pairings.
+3. Compute the rational AHK degree vector in a fixed monomial basis using the exact functional \(a\mapsto\deg_X(aD)\); the rank theorem above determines the quotient Hilbert vector but not the individual coordinates in an arbitrary basis.
+4. For the Adiprasito route, keep the 3-manifold double target separate and construct its métro, including the homology inclusions through \(H_1\). Then test whether its Artinian/socle algebra receives a map from, or a controlled degeneration of, \(Q_Y\).
 
 ## References
 
 - Q6 full Hodge-12 AHK/permutohedral theorem: theorems/Q6_FULL_HODGE12_AHK_PERMUTOHEDRAL_THEOREM.md.
 - Q6 Giesler/Kodaira–Spencer and infinitesimal Torelli theorem: theorems/Q6_PERMUTOHEDRAL_KODAIRA_SPENCER_TORELLI_THEOREM.md.
-- Q6 exact Batyrev interior-Jacobian dimensions: theorems/Q6_PERMUTOHEDRAL_BATYREV_INTERIOR_JACOBIAN_DIMENSIONS.md.
-- Giesler, The Kodaira–Spencer map for minimal toric hypersurfaces, arXiv:2203.01092.
-- Giesler, Jacobian rings and the infinitesimal Torelli Theorem, arXiv:2601.17765.
+- Exact universal-field Batyrev dimensions: theorems/Q6_PERMUTOHEDRAL_BATYREV_INTERIOR_JACOBIAN_DIMENSIONS.md.
+- Giesler, *The Kodaira–Spencer map for minimal toric hypersurfaces*, arXiv:2203.01092.
+- Giesler, *Jacobian rings and the infinitesimal Torelli Theorem*, arXiv:2601.17765.
+- Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, Theorems 9.1–9.2, §§9.3–9.4, arXiv:1812.10454.
