@@ -50,6 +50,6 @@ This result is conditional and partial. It does not:
 
 ## 5. Reproducibility
 
-- Audit: \`scripts/audits/q6_selected_4d_link_manifold_audit.py\`
-- 3D certificate source: \`scripts/audits/q6_selected_3d_link_shellings.py\`
-- Tests: \`tests/test_q6_selected_4d_link_manifold_audit.py\`
+- Audit: `scripts/audits/q6_selected_4d_link_manifold_audit.py`
+- 3D certificate source: `scripts/audits/q6_selected_3d_link_shellings.py`
+- Tests: `tests/test_q6_selected_4d_link_manifold_audit.py`
