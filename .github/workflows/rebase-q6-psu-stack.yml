@@ -17,6 +17,11 @@ on:
       - ".github/workflows/rebase-q6-psu-stack.yml"
       - ".github/workflows/synchronize-q6-psu-stack.yml"
 
+  # GitHub is emitting push events for controller updates; validate them explicitly.
+  push:
+    paths:
+      - ".github/workflows/rebase-q6-psu-stack.yml"
+
 permissions:
   contents: write
 
