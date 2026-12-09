@@ -122,7 +122,15 @@ H^4(Y_A,\mathbb Q)
 \qquad
 P^4(Y_A):=\ker\!\left(i_*:H^4(Y_A)\to H^6(X)\right).
 \]
-The ambient summand has dimension 302. Giesler's residue/Jacobian description is the candidate coordinate system for the variable primitive Hodge pieces; a component-by-component comparison with the universal \(R_{\mathrm{Int},f_A}\) dimensions and the actual resolved model must still be written down. No equality \(Q_Y\simeq R_{\mathrm{Int},f_A}\) is claimed.
+The ambient summand has dimension 302. The exact boundary-kernel theorem in Q6_AHK_GIESLER_TORUS_RESTRICTION_OBSTRUCTION.md proves that the kernel of compact-to-torus restriction on middle cohomology is exactly this ambient summand. Consequently
+\[
+P^4(Y_A)\xrightarrow{\sim}W_4H^4(Z_f)
+\]
+and Giesler's mixed-Hodge identification gives
+\[
+P^4(Y_A)^{5-k,k-1}\cong R^k_{\mathrm{Int},f_A},\qquad k=1,\ldots,5.
+\]
+This is an isomorphism of Hodge-graded vector spaces, not a ring isomorphism between \(Q_Y\) and the interior module. The separate comparison of \(Y_A\) with Giesler's chosen minimal-model resolution remains to be checked.
 
 ## 6. The Adiprasito boundary
 
