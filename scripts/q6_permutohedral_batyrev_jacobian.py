@@ -8,7 +8,7 @@ specialization and is not presented as one.
 """
 from __future__ import annotations
 
-from itertools import product
+from itertools import combinations, product
 import json
 
 BASE = (0, 1, 2, 3, 4, 5)
@@ -44,7 +44,7 @@ def interior_points(points: list[tuple[int, ...]]) -> list[tuple[int, ...]]:
 
 def facet_subsets() -> list[tuple[int, ...]]:
     return [s for k in range(1, 6)
-            for s in __import__("itertools").combinations(range(6), k)]
+            for s in combinations(range(6), k)]
 
 
 def exponent(x: tuple[int, ...]) -> tuple[int, ...]:
@@ -60,7 +60,7 @@ def logarithmic_derivative_coefficients(x: tuple[int, ...]) -> tuple[int, ...]:
 
 def facet_generator_coefficient(x: tuple[int, ...],
                                 subset: tuple[int, ...]) -> int:
-    """Integer multiplier of A_x x^(x-BASE) in g_S(f)."""
+    """Integer multiplier of A_x x0*y^(x-BASE) in g_S(f)."""
     k = len(subset)
     return sum(x[i] for i in subset) - subset_minimum(k)
 
