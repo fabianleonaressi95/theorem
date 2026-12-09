@@ -33,7 +33,7 @@ class TestQ6PermutohedralBatyrevJacobian(unittest.TestCase):
         self.assertEqual(len(data["facet_relative_interior_counts"]), 62)
         self.assertEqual(data["sum_facet_relative_interior_counts"], 18722)
         self.assertEqual(set(data["facet_relative_interior_counts"].values()), {49, 79, 1281})
-        self.assertEqual(27281 - 6 * 560 - 18722, 5199)
+        self.assertEqual(data["interior_module_face_resolution"]["interior_module_degree_two_dimension"], 23289)
 
     def test_full_jacobian_degree_two_complete_intersection_count(self):
         data = MODULE.certificate()
@@ -44,8 +44,13 @@ class TestQ6PermutohedralBatyrevJacobian(unittest.TestCase):
         data = MODULE.certificate()
         self.assertEqual(data["interior_module_degree_three_ambient"]["lattice_point_count"], 415144)
         self.assertEqual(data["interior_module_degree_three_ambient"]["interior_lattice_point_count"], 238292)
-        self.assertEqual(data["interior_module_degree_three_generator_count_upper_bound"], 182408)
-        self.assertEqual(data["interior_module_degree_three_dimension_lower_bound"], 55884)
+        self.assertEqual(data["interior_module_degree_three_dimension"], 67984)
+        self.assertEqual(data["interior_module_degree_three_relation_rank"], 170308)
+        resolution = data["interior_module_face_resolution"]
+        self.assertEqual(resolution["sum_facet_relative_interior_counts"], 632)
+        self.assertEqual(resolution["sum_facet_D_degree_two_dimensions"], 15562)
+        self.assertEqual(resolution["codimension_two_face_count"], 540)
+        self.assertEqual(resolution["sum_codimension_two_face_relative_interior_counts"], 540)
 
     def test_all_facet_generators_are_supported(self):
         data = MODULE.certificate()
