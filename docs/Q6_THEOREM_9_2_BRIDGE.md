@@ -322,3 +322,7 @@ Still open:
 Reference: Karim Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, Theorem 9.2 and §§9.3–9.4.
 
 
+
+## 7. Cap calculus: local links versus railway ends
+
+The three cap operations are now separated in [Q6_PL_CAP_CALCULUS_AND_RAILWAY_REPAIR.md](Q6_PL_CAP_CALCULUS_AND_RAILWAY_REPAIR.md): (i) 2-disk caps in vertex links, (ii) 3-ball collar caps at railway ends, and (iii) terminal tetrahedral caps inside the explicit Q6 1-handle blocks. Only type (iii) is part of the already certified genus-129 handlebody construction. The local PL link criterion and the collar-cap/double lemmas are formalized conditionally; a simultaneous embedded link-cap system for every Q6 prefix, its compatibility with complementary links, and the global railway Conditions (1)–(3) remain OPEN. In particular, the 4,160 local band cuts and the 121,600 relative link cuts are not a substitute for the global cap-realization and homotopy proof.
