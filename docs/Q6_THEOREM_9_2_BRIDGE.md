@@ -384,3 +384,12 @@ Reference: Karim Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity
 ## 7. Cap calculus: local links versus railway ends
 
 The three cap operations are now separated in [Q6_PL_CAP_CALCULUS_AND_RAILWAY_REPAIR.md](Q6_PL_CAP_CALCULUS_AND_RAILWAY_REPAIR.md): (i) 2-disk caps in vertex links, (ii) 3-ball collar caps at railway ends, and (iii) terminal tetrahedral caps inside the explicit Q6 1-handle blocks. Only type (iii) is part of the already certified genus-129 handlebody construction. The local PL link criterion and the collar-cap/double lemmas are formalized conditionally; a simultaneous embedded link-cap system for every Q6 prefix, its compatibility with complementary links, and the global railway Conditions (1)–(3) remain OPEN. In particular, the 4,160 local band cuts and the 121,600 relative link cuts are not a substitute for the global cap-realization and homotopy proof.
+
+
+## 6F. Higher-codimension link diagnostic (dimensions 3, 4 and 5)
+
+A new diagnostic in [Q6 higher-codimension link screen](../research/Q6_METRO_CODIM4_6_LINK_SCREEN_2026-12-09.md) enumerates the distinct threshold states in links of ambient faces of dimensions 2, 1 and 0. These links have dimensions 3, 4 and 5, respectively. For each selected facet union, the audit records codimension-one incidences, facet-dual connectedness, Euler characteristic and whether a boundary is present.
+
+**Scope restriction:** this is an incidence/connectivity/Euler diagnostic. It is not a PL ball/sphere recognizer and does not establish the all-face hypotheses of Theorem 2.1. In particular, even a connected pure complex with the expected Euler characteristic need not be a PL ball. The actual codimension-zero métro and all its face links remain to be constructed and recognized.
+
+The dedicated workflow is q6-metro-codim4-6-link-screen.yml. Numerical state counts and anomaly histograms are taken only from its Actions artifact after a successful run; no unexecuted count is asserted here.
