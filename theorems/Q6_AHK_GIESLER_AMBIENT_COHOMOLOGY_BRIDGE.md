@@ -1,6 +1,6 @@
 # Q6 permutohedral AHK-to-Giesler bridge through ambient cohomology
 
-**Status:** canonical graded-ring map specified under the resolved toric-model data; image/kernel and Lefschetz compatibility OPEN. This is a geometric bridge, not an identification of the AHK ring with the interior Jacobian ring.
+**Status:** OPEN — canonical graded-ring map specified under the resolved toric-model data; image/kernel and Lefschetz compatibility remain open.
 
 ## 1. Geometric data
 
