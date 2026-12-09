@@ -204,7 +204,6 @@ def main() -> int:
             uncertain.append((fid, path.name, why))
 
     # Fill statement/hypotheses/limits from card text where cheaply extractable.
-    # Temporary T231 diagnostic; removed after register reconciliation.
     for r in rows:
         text = (ROOT / r["file"]).read_text(encoding="utf-8", errors="replace")
         lines = [l.strip() for l in text.splitlines() if l.strip()]
