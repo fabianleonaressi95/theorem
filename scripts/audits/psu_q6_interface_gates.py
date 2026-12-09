@@ -264,12 +264,12 @@ def main():
         "arithmetic": "exact integer and rational arithmetic; ranks over F2",
         "G1": g1_sheet_algebra(),
         "G2": q6_cubical_2_skeleton(),
-        "G2b": g2b_local_geometry_audit(),
+        "G2b": g2b_local_geometry_audit(),\n        "G2c_torus": q6_equivariant_torus_reduction(),
         "status": {
             "G1": "PASS",
             "G2_chain_complex_and_CSS_commutation": "PASS",
             "G2_two_dimensional_topological_lattice_hypothesis": "FAIL_RAW_2_SKELETON",
-            "G2b_equivariant_surface_pilot": "PASS_LOCAL_MODEL_ONLY",
+            "G2b_equivariant_surface_pilot": "PASS_LOCAL_MODEL_ONLY",\n            "G2c_Q6_torus_reduction": "PASS_EXACT_COMBINATORIAL_CANDIDATE; PHYSICAL_SHEET_IDENTIFICATION_CONDITIONAL",
             "higher_condensation_application": "NOT_ESTABLISHED",
         },
     }
