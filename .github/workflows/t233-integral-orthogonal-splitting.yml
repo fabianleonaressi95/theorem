@@ -1,0 +1,34 @@
+name: T233 exact integral orthogonal splitting
+
+on:
+  push:
+    branches:
+      - work/t233-integral-orthogonal-splitting
+  pull_request:
+    branches:
+      - work/t232-divisibility-orientation-class
+
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run T231-T232-T233 exact audits
+        run: |
+          python audits/q6_t231_integral_orientation_class_coordinates.py
+          python audits/q6_t232_orientation_class_divisibility.py
+          python audits/q6_t233_integral_orthogonal_splitting.py
+      - name: Run T231-T232-T233 regression tests
+        run: |
+          python -m unittest tests.test_q6_t231_integral_orientation_class_coordinates
+          python -m unittest tests.test_q6_t232_orientation_class_divisibility
+          python -m unittest tests.test_q6_t233_integral_orthogonal_splitting
+      - name: Validate explicit theorem dependencies
+        run: python scripts/audit_explicit_dependencies.py --summary
+      - name: Rebuild theorem register reproducibly
+        run: |
+          python scripts/build_theorem_register.py
+          git diff --exit-code -- docs/THEOREM_MASTER_REGISTER.csv docs/THEOREM_MASTER_REGISTER.md
