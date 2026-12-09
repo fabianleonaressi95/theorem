@@ -1,5 +1,7 @@
 # Q6 permutohedral Kodaira–Spencer and infinitesimal Torelli theorem
 
+> The exact generic Batyrev Jacobian dimensions in degrees two and three are stated separately, with the corrected face-resolution proof, in [Q6 permutohedral Batyrev interior-Jacobian dimension theorem](Q6_PERMUTOHEDRAL_BATYREV_INTERIOR_JACOBIAN_DIMENSIONS.md).
+
 **Status:** exact polytope hypotheses verified; application of Giesler's theorems is conditional only on choosing a nondegenerate Laurent polynomial with Newton polytope the standard permutohedron. No explicit coefficient vector, Jacobian-ring matrix, or AHK degree vector is claimed.
 
 ## 1. Lattice model
@@ -14,7 +16,7 @@ In the affine lattice \(\sum_i x_i=15\), let
 \]
 Translate by an integral point of that affine lattice to regard $\Pi_6$ as a lattice polytope in $M_\mathbb R$. Translation does not change its normal fan or the lattice-point counts used below.
 
-For explicit inequalities and point witnesses we keep affine representatives with coordinate sum 15. Fix $b=(0,1,2,3,4,5)$; the corresponding points of $M$ are $x-b$. Thus every displayed interior point is understood as its translate by $-b$ when used as a Laurent exponent or paired with a ray.
+For explicit inequalities and point witnesses we keep affine representatives with coordinate sum 15. Fix $b=(0,1,2,3,4,5)$ and write $\Delta:=\Pi_6-b\subset M_\mathbb R$. The corresponding points of $M$ are $x-b$. Thus every displayed affine representative $x$ is translated by $-b$ when used as a Laurent exponent; the degree-$k$ lattice points of the unshifted polytope lie in $kb+M$.
 
 The normal fan of \(\Pi_6\) is the type-\(A_5\) braid fan. Its 62 rays are indexed by the nonempty proper subsets \(S\subsetneq[6]\), with primitive ray represented in \(\mathbb R^6/\mathbb R(1,\ldots,1)\) by \(\mathbf 1_S\). Its toric variety is the smooth five-dimensional permutohedral variety \(X_{\Pi_6}\).
 
@@ -90,7 +92,7 @@ The Giesler fan $\Sigma$ contains all 62 braid-fan rays. Any Demazure root for $
 
 Let
 \[
-f=\sum_{m\in\Pi_6\cap M}a_mx^m
+f=\sum_{m\in\Delta\cap M}a_my^m
 \]
 be a nondegenerate Laurent polynomial with Newton polytope exactly \(\Pi_6\), and let \(Y_f\) be its closure in the Giesler minimal toric model. Since \(n=5\) and \(\ell^*(\Pi_6)>0\), Theorem 1.1 / Theorem 6.1 of Giesler applies:
 \[
@@ -162,22 +164,161 @@ with Hilbert vector \((1,57,302,302,57,1)\) and top degree five. The present app
 
 It does **not** calculate the degree-five spline functional, the rational Chow vector \(t\), the Gram matrix \(G\), or \(c=G^{-1}t\). Nor does it identify Giesler's Jacobian ring \(R_{\mathrm{Int},f}\) with the matroid Chow ring. Those would require an additional comparison theorem (including a specified \(f\), a map of graded algebras, and compatibility of the degree/pairing). No such identification is asserted here.
 
-## 8. Proof status and next exact tasks
+## 8. Universal generic Laurent polynomial and first Jacobian layer
 
-**Proved in this note:** the 62 Fine-support rays; nonempty Fine interior; canonical closure \(C(\Pi_6)=\Pi_6\); full-dimensional affine span of the interior lattice points via a unimodular six-point witness; absence of Demazure roots; and the conditional application of Giesler's two theorems.
+The affine lattice representative is fixed by \(b=(0,1,2,3,4,5)\). The lattice points of the permutohedron are exactly the integer vectors
+\[
+\mathcal P=\left\{x\in\{0,\ldots,5\}^6:
+\sum_i x_i=15,\quad
+\sum_{j=1}^k x_{(j)}\geq\frac{k(k-1)}2\ (1\leq k\leq5)
+\right\},
+\]
+where \(x_{(1)}\leq\cdots\leq x_{(6)}\). Exact enumeration gives
+\[
+|\mathcal P|=2932,\qquad
+|\operatorname{Int}(\Pi_6)\cap(b+M)|=560.
+\]
 
-**Conditional input:** a nondegenerate Laurent polynomial \(f\) whose Newton polytope is exactly \(\Pi_6\). The theorem is valid for every such \(f\); this note does not provide a rational coefficient vector or an explicit Gröbner/discriminant certificate for one.
+Introduce 2932 algebraically independent indeterminates \(A_x\), one for each \(x\in\mathcal P\), and set
+\[
+K=\mathbb Q(A_x:x\in\mathcal P),\qquad
+f_A(y)=\sum_{x\in\mathcal P} A_x
+y_1^{x_1-b_1}\cdots y_5^{x_5-b_5}.
+\]
+This is an exact universal generic polynomial over the rational function field \(K\), with Newton polytope exactly \(\Pi_6\). It is not a claimed rational numerical specialization. Nondegeneracy is an open algebraic condition on the coefficient space; the generic point of the full coefficient space lies in the nondegenerate locus \(U_{\mathrm{reg}}(\Pi_6)\). Thus \(f_A\) is a valid generic input for Giesler's theorem over \(K\).
 
-**Still open for the Q6–AHK programme:**
-1. choose and certify an explicit \(f\in U_{\mathrm{reg}}(\Pi_6)\);
-2. compute the Batyrev Jacobian ring and interior module over that coefficient field;
-3. compute the Kodaira–Spencer and period-map matrices in explicit bases;
-4. construct, rather than presume, a comparison with the AHK Chow ring and its degree map;
-5. only then return to the exact degree-five vector \(t\) and the spline/Riesz problem.
+For the Batyrev ring use \(F_0=x_0f_A\) and the five logarithmic derivatives
+\[
+F_j=x_0\left(y_j\frac{\partial f_A}{\partial y_j}\right)
+=x_0\sum_{x\in\mathcal P}A_x(x_j-b_j)y^{x-b},
+\quad j=1,\ldots,5.
+\]
+The degree-one part \(S_{\Pi_6}^1\) has the 2932 monomials \(x_0y^{x-b}\). The six Jacobian generators \(F_0,\ldots,F_5\) are linearly independent over \(K\): a linear relation would give an affine-linear function on the support \(\mathcal P-b\) vanishing identically, but that support affinely spans \(M_\mathbb R\). An explicit unimodular witness is \(b\) together with its five adjacent transpositions; the \(5\times5\) difference matrix in the first five coordinates has determinant \(+1\). Consequently
+\[
+\boxed{\dim_K R_{f_A}^1=2932-6=2926.}
+\]
+By the definition of the interior module, its first graded piece is independent of \(f\):
+\[
+\boxed{\dim_K R_{\mathrm{Int},f_A}^1=560.}
+\]
 
-## References
+There is also a compact exact expression for all 62 facet generators used in Giesler's presentation of the Jacobian ideal. For each nonempty proper subset \(S\subset[6]\), put \(k=|S|\). Then
+\[
+g_S(f_A)=x_0\sum_{x\in\mathcal P}
+A_x\left(\sum_{i\in S}x_i-\frac{k(k-1)}2\right)y^{x-b}.
+\]
+Every coefficient is an integer multiple of one \(A_x\); the multiplier is nonnegative on \(\mathcal P\), and it vanishes precisely on the lattice points of the corresponding facet. The audit checks all 62 subsets exactly.
 
-- J. Giesler, *The Kodaira-Spencer map for minimal toric hypersurfaces*, arXiv:2203.01092v4 (2023), especially Theorems 1.1, 1.4, 6.1 and Corollary 8.4.
-- J. Giesler, *Jacobian rings and the infinitesimal Torelli Theorem*, arXiv:2601.17765v5 (2026), especially Proposition 1.1, Theorems 1.2 and 1.4, and Theorem 11.1.
-- J. Giesler, *The plurigenera of nondegenerate minimal toric hypersurfaces*, arXiv:2112.10523v4 (2022), especially Theorem 1.1 and Corollary 5.1.
-- the existing Q6 full Hodge-12 AHK permutohedral theorem.
+The executable audit is scripts/q6_permutohedral_batyrev_jacobian.py; its regression tests are tests/test_q6_permutohedral_batyrev_jacobian.py. The script uses integer enumeration and fraction-free Bareiss elimination, not floating-point rank estimates.
+
+**Boundary:** the companion dimension card now computes \(R_{\mathrm{Int},f_A}^{2}\), \(R_{\mathrm{Int},f_A}^{3}\), and the degree-three relation rank exactly over the universal coefficient field. It does not yet provide a rational coefficient specialization with an explicit discriminant certificate, explicit period-map matrices, or an identification with the AHK Chow ring.
+
+
+## 9. Second interior Jacobian layer: corrected exact degree-two dimension
+
+Giesler's degree-two exact sequence is
+\[
+0\longrightarrow\bigoplus_{\Gamma\text{ facet}}L^*(\Gamma)
+\longrightarrow D_{\Delta,f_A}^{2}
+\longrightarrow R_{\mathrm{Int},f_A}^{2}
+\longrightarrow0,
+\]
+where
+\[
+D_{\Delta,f_A}^{2}
+=L^*(2\Delta)/(F_0,\ldots,F_5)L^*(\Delta).
+\]
+The degree-two regular-sequence count gives
+\[
+\dim D_{\Delta,f_A}^{2}=27281-6(560)=23921.
+\]
+A facet of type \(|S|=k\) is the product \(\Pi_k\times\Pi_{6-k}\). The relative-interior lattice counts of the standard permutohedra are
+\[
+(I_1,I_2,I_3,I_4,I_5,I_6)
+=(1,0,1,6,51,560).
+\]
+Consequently
+\[
+\sum_{\Gamma\text{ facet}}\ell^*(\Gamma)
+=12(51)+20(1)=632,
+\]
+and
+\[
+\boxed{\dim_KR_{\mathrm{Int},f_A}^{2}=23921-632=23289.}
+\]
+
+**Correction.** The former value 5199 is withdrawn. It resulted from inserting the relative-interior counts of the *doubled* facets \(2\Gamma\) into the degree-two sequence. Those doubled-facet counts belong to the degree-three face-resolution computation, not the degree-two formula.
+
+## 10. Full Batyrev degree two and exact third interior layer
+
+### 10.1 Full Jacobian ring in degree two
+
+For a \(\Delta\)-nondegenerate Laurent polynomial, the six homogeneous logarithmic derivatives form a regular sequence in the Cohen–Macaulay semigroup ring. Hence
+\[
+H_{R_{f_A}}(t)=H_{S_\Delta}(t)(1-t)^6.
+\]
+Using
+\[
+|\Delta\cap M|=2932,\qquad |2\Delta\cap M|=62683,
+\]
+we obtain
+\[
+\boxed{\dim_KR_{f_A}^{2}
+=62683-6(2932)+15=45106.}
+\]
+
+### 10.2 Exact face resolution in degree three
+
+For \(k=3\), Giesler's resolution (Remark 3.6, following Proposition 3.4) is
+\[
+\bigoplus_{F\,\mathrm{codim}=2}D_{F,f_A}^{1}
+\longrightarrow
+\bigoplus_{\Gamma\,\mathrm{facet}}D_{\Gamma,f_A}^{2}
+\longrightarrow D_{\Delta,f_A}^{3}
+\longrightarrow R_{\mathrm{Int},f_A}^{3}\longrightarrow0.
+\]
+The ambient term has dimension
+\[
+\dim D_{\Delta,f_A}^{3}
+=238292-6(27281)+15(560)=83006.
+\]
+For each 4-dimensional facet,
+\[
+\dim D_{\Gamma,f_A}^{2}
+=\ell^*(2\Gamma)-5\ell^*(\Gamma).
+\]
+The exact doubled-facet enumeration gives
+\[
+\sum_\Gamma\ell^*(2\Gamma)
+=12(1281)+30(79)+20(49)=18722,
+\]
+while the undoubled facet count is 632. Thus
+\[
+\sum_\Gamma\dim D_{\Gamma,f_A}^{2}
+=18722-5(632)=15562.
+\]
+
+A codimension-two face is a product \(\Pi_a\times\Pi_b\times\Pi_c\), indexed by an ordered partition of \([6]\) into three nonempty blocks. Its relative-interior count is \(I_aI_bI_c\). Only block sizes \((4,1,1)\) and their three placements contribute: there are 90 such faces, each with 6 relative-interior lattice points. Therefore
+\[
+\#\{F:\operatorname{codim}F=2\}=540,
+\qquad
+\sum_{F\,\mathrm{codim}=2}\ell^*(F)=540.
+\]
+Taking the Euler characteristic of the exact resolution,
+\[
+\boxed{\dim_KR_{\mathrm{Int},f_A}^{3}
+=83006-15562+540=67984.}
+\]
+Since \(\ell^*(3\Delta)=238292\), the degree-three relation space has exact rank
+\[
+\boxed{\operatorname{rank}_K U_{f_A,3}=238292-67984=170308.}
+\]
+The 182408 displayed generators therefore have 12100 independent linear dependencies. This is obtained from the exact face resolution, not by assuming generator independence or by numerical rank sampling.
+
+## 11. Proof status and remaining programme
+
+**Proved exactly over the universal coefficient field:** the support counts 2932 and 560; the degree-one dimensions 2926 and 560; the corrected interior degree-two dimension 23289; the full Batyrev degree-two dimension 45106; the interior degree-three dimension 67984; and the exact degree-three relation rank 170308.
+
+**Generic input:** \(f_A\) has 2932 algebraically independent coefficients over \(K=\mathbb Q(A_x)\). The result is a generic-function-field theorem, not a rational numerical specialization.
+
+**Still separate tasks:** an explicit rational specialization with a nondegeneracy certificate; explicit Kodaira–Spencer and period-map matrices; higher interior-module pieces; and a genuine comparison with the Q6 AHK Chow ring and its degree map. The dimensions computed here do not by themselves identify the interior Jacobian module with the AHK Chow ring.
