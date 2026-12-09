@@ -53,7 +53,9 @@ Away from the vertex, \(\pi\) is an isomorphism. The total hypersurface \(\mathc
 \(x^2+yz-t^2w^2\) with respect to \((x,y,z,w,t)\) can vanish on the projective hypersurface only at
 \((P,t)=([0:0:0:1],0)\).
 
-The submersion assertion away from the vertex is also direct: at every point other than the vertex, the derivatives in the projective coordinates \((x,y,z,w)\) are not all zero. Indeed, their simultaneous vanishing forces \(x=y=z=0\) and \(t^2w=0\), which on \(\mathcal Q\) leaves only the vertex. Thus the fiber equation has a nonzero differential in a fiber direction, and the projection to \(t\) is a submersion there.\n\nIt remains to check the incidence variety near the exceptional locus. Work in the affine chart \(w=1\). On \(u=1\), put \(v=q\). The incidence equations solve as
+The submersion assertion away from the vertex is also direct: at every point other than the vertex, the derivatives in the projective coordinates \((x,y,z,w)\) are not all zero. Indeed, their simultaneous vanishing forces \(x=y=z=0\) and \(t^2w=0\), which on \(\mathcal Q\) leaves only the vertex. Thus the fiber equation has a nonzero differential in a fiber direction, and the projection to \(t\) is a submersion there.
+
+It remains to check the incidence variety near the exceptional locus. Work in the affine chart \(w=1\). On \(u=1\), put \(v=q\). The incidence equations solve as
 \[
 x=-t-yq,\qquad z=-2tq-yq^2,
 \]
