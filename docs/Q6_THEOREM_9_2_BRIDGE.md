@@ -308,7 +308,7 @@ Theorem 9.2's biased Poincaré clause applies for \(k<d/2\), hence includes \(k=
 
 The companion research note [Q6 Gray-prefix/suffix H1 audit](../research/Q6_GRAY_PREFIX_SUFFIX_H1_AUDIT_2026-12-09.md) now fixes the 6-dimensional target separately from the genus-129 3-dimensional handlebody. It triangulates the cubical 2-skeleton by compatible Freudenthal diagonals, giving a simplicial republic with f-vector (64,432,480), embedded in the equatorial boundary of the doubled cubical 6-ball S^6.
 
-For the binary-reflected Gray order on its 64 vertices, exact rational simplicial boundary ranks certify that all 63 induced prefixes and all 63 induced suffixes are connected and have H1=0. This verifies the core-level (k-2)-acyclicity screen for k=3. It does not yet construct the hypersurface railway U, certify the repaired local links/hereditary conditions, prove the degree-three envelope, or compute the manifold-adapted maps (5′)–(6′) on the actual railway pieces. The full Theorem 9.2 application remains OPEN.
+For the binary-reflected Gray order on its 64 vertices, exact rational simplicial boundary ranks certify that all 63 induced prefixes and all 63 induced suffixes are connected and have H1=0. This is the earlier diagonal-triangulation screen and is superseded by §6B's face-centre republic, which also certifies all local link orders.
 
 ## 6B. Face-centre republic and hereditary link ordering
 
@@ -320,7 +320,7 @@ A single global order is obtained by taking the 64-vertex binary-reflected Gray 
 
 The exact audit checks all 2,000 proper prefix/suffix cuts in these links and all 303 global cuts. The global degree-one calculation reduces to exact rational ranks of the cubical square-boundary matrices on the Gray prefixes/suffixes; the partial face-centre fans are cones over paths and cannot create H1. The dedicated workflow and regression tests are included in PR #1155.
 
-**Scope:** this closes the explicit republic and hereditary link-order gates. It still does not construct the codimension-zero PL railway U or verify Conditions (1)-(4) and the actual maps (5′)-(6′).
+**Scope:** this closes the explicit republic and hereditary link-order gates. The filtered codimension-zero PL metro construction is now specified in §6C; the common relative subdivision and its star-union identities still need a serialized finite mesh audit.
 
 **Correction of terminology:** for Theorem 9.2, §9.3 changes the railway to a codimension-zero métro in M. The hypersurface description in §7.1 is the sphere-case construction and must not be used as the ambient object for this manifold application.
 
@@ -336,20 +336,24 @@ The remaining geometric verification is to serialize the common relative subdivi
 
 ## 6. Current status
 
-Passed:
-- exact Q6 cubical chain-complex ranks and boundary identities;
-- K'un-referenced split \(64=1+7+7+49\);
-- rational straight-line graph embedding with exact pairwise edge checks;
-- Gray-code coordinate-face/prefix connectivity audit;
-- exact C4 surface Lefschetz witness and exact C4 envelope/stress checks;
-- Theorem 4.1: explicit genus-129 PL handlebody thickening of Q6 and its double \(\#^{129}(S^1\times S^2)\), with an exact induced 3-subdivision core and CI-checked PL links/orientability.
+Passed for the six-dimensional Theorem 9.2 target:
+- the face-centre simplicial republic \(\Gamma\), with \(f=(304,1152,960)\), preserving the original 64-vertex Q6 graph as an induced subcomplex;
+- one global 304-vertex order, all 2,000 local link prefix/suffix cuts connected;
+- all 303 global prefix/suffix degree-one gates, with exact rational core boundary ranks;
+- filtered codimension-zero PL metro construction in \(M=S^6\), explicit complement retraction, and the degree-one argument for (5′)–(6′).
 
 Still open:
-- explicit hereditary/octavian railway/métro and the actual (5′)–(6′) maps;
-- dimension-four Artinian/socle computation and \(\ell^2\) witness on this manifold;
-- biased Poincaré nondegeneracy audit for the required squarefree monomial ideals.
+- serialize the common relative subdivision/collar triangulation and machine-check the star-union identities and boundary/link regular-neighbourhood conditions in that one mesh;
+- complete the \(d=7\) Artinian/socle quotient and certify the four maps
+  \[
+  \ell^7:B^0\to B^7,\quad \ell^5:B^1\to B^6,\quad
+  \ell^3:B^2\to B^5,\quad \ell:B^3\to B^4;
+  \]
+- certify the required biased Poincaré nondegeneracy on squarefree monomial ideals.
 
-**No full Q6 application of Theorem 9.2 is claimed by this plan.**
+The genus-129 3D handlebody and its double remain a separate, valid theorem, but are not the ambient \(S^6\) target for this application.
+
+**Theorem 9.2 is not marked proved.**
 
 Reference: Karim Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, Theorem 9.2 and §§9.3–9.4.
 
