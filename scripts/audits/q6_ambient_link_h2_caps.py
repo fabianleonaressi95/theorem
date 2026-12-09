@@ -61,15 +61,6 @@ def cap_data(triangles):
     caps = []
     for centre, corners in neighbours.items():
         assert len(corners) == 4, (centre, corners)
-        cycle_edges = {
-            tuple(sorted((a, b)))
-            for a, b, c in triangles
-            if centre in (a, b, c)
-            for x, y in [(tuple(v for v in (a, b, c) if v != centre))]
-            for pair in [(x, y)]
-            for a0, b0 in [pair]
-            if False
-        }
         # The four boundary edges are the core edges occurring in the fan.
         radial_triangles = [t for t in triangles if centre in t]
         boundary = set()
