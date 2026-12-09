@@ -376,6 +376,11 @@ Every proper face link of this 3-complex is one of:
 The new exact (S^0) audit checks 161,280 ambient codimension-one faces over all 303 cuts, i.e. 48,867,840 states. Its dedicated workflow and regression tests passed (run 48224425375). Together with the earlier codimension-two and codimension-three certificates, Theorem 2.1 (all-link PL recognition) yields Theorem 3.1: every nonempty selected \\(K_{\\tau,r}\\) is a PL 3-manifold with boundary.
 
 **Boundary of the conclusion:** this is a local manifold recognition theorem, not a 3-ball/3-sphere recognition theorem. It does not construct the codimension-zero métro \\(U\\), prove the simultaneous star-union identities, or establish Conditions (1)–(3) and (5′)–(6′). Theorem 9.2 remains open.
+The next local PL layer is formalized in [Q6 métro: codimension-three link disks](../research/Q6_METRO_CODIM3_LINK_DISKS_2026-12-09.md). For each of the 153,600 ambient 3-faces \\(\\rho\\), the selected triangles in \\(\\operatorname{lk}_M(\\rho)\\cong S^2\\) are checked at every distinct threshold of the tabula filtration. The prior exploratory calculation found 359,656 states: 153,600 full 2-spheres and 206,056 proper disks, with no other state. The new script, regression test and dedicated workflow have been pushed on branch `q6-metro-codim3-link-disks`; this result is **pending CI**, not yet a CI-verified gate.
+
+The disk recognition uses connected selected-triangle dual graph, edge incidences one or two, one connected boundary cycle, Euler characteristic one, and the vertex-link interval/circle condition supplied by the codimension-two audit. Thus the codimension-two and codimension-three checks are compatible local PL tests, not independent evidence that a global codimension-zero métro exists.
+
+**Still open:** links of faces of codimension at least four, one common relative subdivision, the actual codimension-zero \\(U\\), Conditions (1)–(3), and the geometric injections (5′)–(6′).
 
 ## 6. Current status
 
