@@ -205,39 +205,30 @@ Files:
 - .github/workflows/q6-split-port-local-template.yml
 
 
-## 3G. Symmetric global split-port handlebody and double
+## 3G. Theorem on the global PL handlebody and its double
 
-For each Q6 vertex \(w\), take a cone 3-ball over a copy of the subdivided 32-vertex port sphere. The six distinguished vertices \(p_i\) are assigned to the six Q6 neighbours of \(w\), in the order determined by a deterministic st-numbering of the 3-subdivided Q6 core.
+The local split-port sphere has now been assembled globally. The construction is formalized as **Theorem 4.1 (Q6 handlebody and double)** in [Q6_PL_HANDLEBODY_DOUBLE_THEOREM.md](Q6_PL_HANDLEBODY_DOUBLE_THEOREM.md).
 
-For each Q6 edge \(uv\), let \(p,q\) be its endpoint port vertices and let \((a,b,c)\), \((a',b',c')\) be the two subdivided port triangles, with \(b,b'\) their interior disk centres. Introduce two further handle vertices \(r,s\), and use the path
-\[
-a,b,c,r,s,a',b',c'.
-\]
-The handle 3-ball is the join of the core edge \(pq\) with consecutive edges of this path, together with the two cap tetrahedra
-\[
-(q,a,b,c),\qquad (p,a',b',c').
-\]
-The handle has nine tetrahedra before the middle-cell subdivisions. The three middle tetrahedra are stellarly subdivided. A further 768 interior faces whose vertices all lie on the boundary are stellarly subdivided so that doubling along the boundary yields an honest simplicial complex.
+It proves that:
+- the 64 cone blocks and 192 edge handles form an orientable genus-129 PL handlebody \(H\);
+- \(\partial H\) is the connected genus-129 surface;
+- the simplicial double is a closed orientable PL 3-manifold
+  \[
+  D(H)\cong\#^{129}(S^1\times S^2);
+  \]
+- the induced core is exactly the 3-subdivision of Q6, with 448 vertices, 576 edges, no triangles and cycle rank 129.
 
-The deterministic GitHub Actions certificate reports:
+The verified f-vectors are:
 
-| Object | Vertices | Edges | Triangles | Tetrahedra | Euler characteristic |
+| Object | \(f_0\) | \(f_1\) | \(f_2\) | \(f_3\) | \(\chi\) |
 |---|---:|---:|---:|---:|---:|
-| Handlebody \(H\) | 3,840 | 16,640 | 23,040 | 10,368 | −128 |
-| Boundary \(\partial H\) | 2,048 | 6,912 | 4,608 | — | −256 |
-| Closed double \(D(H)\) | 5,632 | 26,368 | 41,472 | 20,736 | 0 |
+| \(H\) | 3,840 | 16,640 | 23,040 | 10,368 | −128 |
+| \(\partial H\) | 2,048 | 6,912 | 4,608 | — | −256 |
+| \(D(H)\) | 5,632 | 26,368 | 41,472 | 20,736 | 0 |
 
-The double passes closed face-incidence, connectedness, orientability, spherical vertex-link and circular edge-link checks. The core is the exact 3-subdivision of Q6: 448 vertices, 576 edges, no triangles and cycle rank 129. No additional core edges or triangles are introduced.
+The proof object is the explicit tetrahedron construction and finite audit in scripts/audits/q6_global_split_port_handlebody_double.py. GitHub Actions run [48192494957](https://github.com/fabianleonaressi95/theorem/actions/runs/48192494957) passed, including the double, orientability, edge/vertex links, induced-core equality and relative-star checks.
 
-The script checks 18,624 ambient vertex-link cuts: for every ambient vertex and every prefix cut through its core neighbours, both the neighbourhood link and its complementary link are empty, disks or spheres. The core order is an st-numbering, so every proper prefix and suffix of the core graph is connected.
-
-The global construction workflow passed on run [48189378353](https://github.com/fabianleonaressi95/theorem/actions/runs/48189378353). Its uploaded artifact is named q6-global-split-port-double.
-
-Files:
-- scripts/audits/q6_global_split_port_handlebody_double.py
-- .github/workflows/q6-global-split-port-double.yml
-
-
+This theorem settles the PL handlebody/double input. It does not settle the full railway: the strong deformation retractions, Condition (3) homotopy equivalences, degree-two envelope identity and Lefschetz/socle gates remain separate.
 ## 3H. Baseline obstruction in the unrefined double
 
 The local link checks do not imply global connectedness of the complementary manifold. In the deterministic st-order used by the global certificate, the neighbourhood is connected for every proper prefix, but the complement is disconnected for 426 of the 447 proper prefixes. The first failure occurs at prefix size 22, where the neighbourhood has one component and the complement has two.
@@ -277,7 +268,7 @@ are injective for every proper initial segment: all three spaces are connected.
 
 This closes the H0 gate for the current candidate. It does **not** by itself prove the strong deformation retractions in Condition (1), the full homotopy equivalences in Condition (3), the degree-two envelope identity or the Lefschetz/socle statement. Those remain OPEN; no complete métro or Theorem 9.2 application is claimed until those gates are certified.
 
-The implementation and artifact were verified by the passing GitHub Actions run [48191842896](https://github.com/fabianleonaressi95/theorem/actions/runs/48191842896).
+The refined-complex certificate, including the prefix Euler-characteristic comparison, was verified by GitHub Actions run [48192494957](https://github.com/fabianleonaressi95/theorem/actions/runs/48192494957).
 
 Implementation:
 - scripts/audits/q6_global_split_port_handlebody_double.py
@@ -319,7 +310,7 @@ Passed:
 - rational straight-line graph embedding with exact pairwise edge checks;
 - Gray-code coordinate-face/prefix connectivity audit;
 - exact C4 surface Lefschetz witness and exact C4 envelope/stress checks;
-- explicit closed combinatorial 3-manifold containing a simplicial subdivision of Q6, with complete triangle, edge-link, vertex-link, connectedness, and orientability checks.
+- Theorem 4.1: explicit genus-129 PL handlebody thickening of Q6 and its double \(\#^{129}(S^1\times S^2)\), with an exact induced 3-subdivision core and CI-checked PL links/orientability.
 
 Still open:
 - explicit hereditary/octavian railway/métro and the actual (5′)–(6′) maps;
@@ -331,24 +322,3 @@ Still open:
 Reference: Karim Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, Theorem 9.2 and §§9.3–9.4.
 
 
-## 3G. Global split-port handlebody double — explicit construction under audit
-
-The local corner-port template now has a global PL realization strategy. For each of the 64 Q6 vertices, take a cone 3-ball over a copy of the split-port link sphere. Subdivide each of its six port triangles by a center vertex. For each of the 192 Q6 edges, attach a triangulated triangular-prism handle \(D^2\times I\) between the corresponding port disks. Each port disk is subdivided into three triangles. The prism is triangulated by the three-tetrahedron staircase on each subtriangle; the ordering puts the distinguished core port vertex last in the two subtriangles containing it. Consequently the only cross-handle edge between core port vertices is the matched pair.
-
-The handlebody has the expected Euler characteristic
-\[
-\chi(H)=64-192=-128,
-\]
-and its boundary is expected to be the connected genus-129 surface, with Euler characteristic \(-256\). Doubling along the full boundary gives a closed orientable 3-manifold candidate. The induced core is the 3-subdivision of Q6: 64 block apices plus 384 port vertices, with 576 edges, no triangles, and cycle rank
-\[
-576-448+1=129.
-\]
-The block apices and port-boundary vertices are all interior vertices after doubling.
-
-The implementation is in:
-- scripts/audits/q6_global_split_port_handlebody_double.py
-- .github/workflows/q6-global-split-port-double.yml
-
-The script constructs the tetrahedra explicitly and checks triangle incidences, the boundary surface, the Euler characteristics, orientability, all vertex links, all edge links, and the exact induced-core edge set. It also checks the initial-interval star unions at every core vertex. The workflow artifact is q6-global-split-port-double.
-
-**Scope warning:** even a successful global PL-double certificate is not yet a proof of the full railway. In particular, the regular-neighborhood property must be checked at every ambient vertex for every initial segment, together with the boundary-trace and link-complement requirements. Conditions (1)–(3), the §9.3 maps (5′)–(6′), the degree-two envelope identity, and the Lefschetz/socle gates remain OPEN until separately certified.
