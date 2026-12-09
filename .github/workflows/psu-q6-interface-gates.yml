@@ -1,4 +1,4 @@
-name: PSU Q6 interface gates
+name: PSU Q6 interface gates # includes exact G2c Gray-product torus certificate
 
 on:
   push:
