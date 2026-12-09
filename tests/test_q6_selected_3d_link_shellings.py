@@ -43,6 +43,10 @@ def test_all_selected_3d_link_thresholds_are_accounted_for():
 
 def test_backtracking_shelling_search():
     # Two tetrahedra glued along one triangular face form a PL 3-ball.
-    assert find_shelling([(0, 1, 2, 3), (0, 1, 2, 4)]) is not None
+    glued = find_shelling([(0, 1, 2, 3), (0, 1, 2, 4)])
+    assert glued["order"] is not None
+    assert not glued["budget_exhausted"]
     # Disjoint tetrahedra cannot be a shellable connected 3-ball.
-    assert find_shelling([(0, 1, 2, 3), (4, 5, 6, 7)]) is None
+    disjoint = find_shelling([(0, 1, 2, 3), (4, 5, 6, 7)])
+    assert disjoint["order"] is None
+    assert not disjoint["budget_exhausted"]
