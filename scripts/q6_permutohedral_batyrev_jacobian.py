@@ -9,6 +9,7 @@ specialization and is not presented as one.
 from __future__ import annotations
 
 from itertools import combinations, product
+from functools import lru_cache
 import json
 
 BASE = (0, 1, 2, 3, 4, 5)
@@ -163,7 +164,8 @@ def scaled_polytope_counts(scale: int) -> dict:
         "interior_lattice_point_count": interior_count,
     }
 
-
+ 
+@lru_cache(maxsize=1)
 def certificate() -> dict:
     pts = lattice_points()
     ipts = interior_points(pts)
