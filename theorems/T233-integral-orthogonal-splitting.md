@@ -1,4 +1,4 @@
-# T233 — Explicit integral splitting and PSU comparison obstruction
+# T233 — Explicit integral Q6 splitting and PSU comparison obstruction
 
 **Status:** EXACT CERTIFICATE for the finite Q6 lattice splitting; PSU comparison remains OPEN.  
 **Depends on:** T224, T225, T230, T231, T232.  
