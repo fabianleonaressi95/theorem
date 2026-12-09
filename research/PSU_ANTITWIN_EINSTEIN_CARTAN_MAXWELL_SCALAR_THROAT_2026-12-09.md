@@ -349,3 +349,155 @@ Next executable research gates:
 7. **A7 — Q6 bridge:** identify a proven continuum/discrete map before interpreting Q6 data as spacetime dynamics.
 
 No generated theorem-register card is claimed by this document. It is a research dossier with explicit exact references, conditional propositions and open physical obligations.
+
+
+## Appendix A — explicit one-sheet first variations (A1)
+
+This appendix records the independent first variations of the reference action (3.1)–(3.3), with the normalization and conventions of Avilés et al., Eqs. (2.18)–(2.23). It is a transcription-and-derivation audit of the published equations, not a claim that the doubled PSU system has been solved.
+
+### A.1 Elementary variation identities
+
+For independent \(e^a,\omega^{ab},A,\phi\),
+\[
+\delta R^{ab}=D(\delta\omega^{ab}),\qquad
+\delta T^a=D(\delta e^a)+\delta\omega^a{}_b\wedge e^b,
+\]
+\[
+\delta F=d(\delta A),\qquad
+\delta Z^a=\delta(\iota^a d\phi).
+\]
+The last variation includes the coframe dependence of the inverse-frame contraction \(\iota^a\); it is not legitimate to vary \(Z^a\) as though it were an independent scalar one-form when varying the coframe.
+
+For any Lorentz-covariant form \(X\), integration by parts uses
+\[
+D(\delta\omega^{ab}\wedge X_{ab})
+=D(\delta\omega^{ab})\wedge X_{ab}
+-\delta\omega^{ab}\wedge DX_{ab}.
+\]
+Thus the curvature terms generate a boundary contribution as well as a bulk connection equation. The boundary data or boundary action must be fixed before treating the variational principle on a manifold with boundary.
+
+### A.2 Connection variation
+
+The Einstein–Cartan curvature term contributes, after integration by parts, the bulk term proportional to
+\[
+\epsilon_{abcd}\,\delta\omega^{ab}\wedge T^c\wedge e^d.
+\]
+The scalar curvature coupling \(\phi^2R^{ab}\), together with the explicit \(\phi Z^aT^b\) term, contributes to the same connection variation. Collecting these terms defines the scalar spin-density three-form \(*\sigma_{ab}\). With the paper's normalization,
+\[
+\delta_\omega I_{\rm bulk}
+\ \Longrightarrow\
+\epsilon_{abcd}T^c\wedge e^d-\kappa *\sigma_{ab}=0,
+\tag{A.1}
+\]
+where
+\[
+*\sigma_{ab}=
+\frac{1-\lambda}{6-\kappa\phi^2}
+\epsilon_{abcd}\,\phi\,d\phi\wedge e^c\wedge e^d.
+\tag{A.2}
+\]
+Solving the algebraic Cartan equation (A.1) gives
+\[
+T^a=
+\frac{\kappa(1-\lambda)\phi}{6-\kappa\phi^2}
+\,d\phi\wedge e^a.
+\tag{A.3}
+\]
+The denominator restriction \(6-\kappa\phi^2\ne0\) is part of this algebraic branch. Equation (A.3) has only the vector-trace irreducible torsion component. This conclusion follows from the form \(d\phi\wedge e^a\), not from an assumption that all possible torsion tensors have this form.
+
+### A.3 Coframe variation
+
+Define the scalar and electromagnetic stress-energy three-forms by
+\[
+\begin{aligned}
+*\tau^{(\phi)}_d={}&
+\frac13\epsilon_{abcd}
+\left(\frac{\phi^2}{4}R^{ab}+\lambda\phi Z^aT^b\right)
+\wedge e^c\\
+&+\frac16\epsilon_{abcd}
+\left(\frac{\lambda(\lambda-2)}{2}Z^2+V(\phi)\right)
+e^a\wedge e^b\wedge e^c\\
+&-\frac{\lambda}{6}\epsilon_{abcd}
+\left[\phi DZ^a+(3\lambda-5)Z^a d\phi
++\phi Z^n\iota_n(T^a)\right]
+\wedge e^b\wedge e^c ,
+\end{aligned}
+\tag{A.4}
+\]
+and
+\[
+*\tau^{(\mathrm{em})}_d=
+\frac{1}{8\pi}
+\left[
+F\wedge *(e_d\wedge F)
+-(\iota_dF)\wedge *F
+\right].
+\tag{A.5}
+\]
+The independent coframe equation is
+\[
+\frac12\epsilon_{abcd}R^{ab}\wedge e^c
+-\frac{\Lambda}{3!}\epsilon_{abcd}
+e^a\wedge e^b\wedge e^c
+-\kappa\left(*\tau^{(\phi)}_d+
+*\tau^{(\mathrm{em})}_d\right)=0.
+\tag{A.6}
+\]
+All curvature and torsion quantities in (A.4)–(A.6) are those of the independent Riemann–Cartan connection. Substituting (A.3) into (A.6) is a subsequent on-shell reduction; it must not be silently performed during the independent coframe variation.
+
+### A.4 Scalar variation
+
+Varying \(\phi\) in the complete scalar action, integrating derivatives of \(\delta\phi\) by parts, and retaining the torsion terms gives
+\[
+\begin{aligned}
+0={}&\epsilon_{abcd}\Big[
+\lambda(2-\lambda)DZ^a\wedge e^b
+-\frac12\phi R^{ab}
+-\lambda(3\lambda-5)Z^a\wedge T^b
++\lambda d\phi\wedge\iota^a(T^b)
+\Big]\wedge e^c\wedge e^d\\
+&+\epsilon_{abcd}\Big[
+\lambda\phi D(\iota^aT^b)\wedge e^c
+-2\lambda\phi\,\iota^a(T^b)\wedge T^c
+-\frac14\frac{dV(\phi)}{d\phi}
+e^a\wedge e^b\wedge e^c
+\Big]\wedge e^d .
+\end{aligned}
+\tag{A.7}
+\]
+This is not the minimally coupled Klein–Gordon equation. It contains curvature, torsion, and derivatives of the frame-contracted scalar gradient. The potential term is fixed by the conformal model; if \(V=0\), its derivative term vanishes.
+
+### A.5 Maxwell variation
+
+Since \(F=dA\),
+\[
+\delta_A I_A=-\frac{1}{4\pi}\int_M d(\delta A)\wedge *F.
+\]
+After integration by parts,
+\[
+\delta_A I_A=
+-\frac{1}{4\pi}\int_{\partial M}\delta A\wedge *F
++\frac{1}{4\pi}\int_M\delta A\wedge d*F,
+\]
+up to the declared orientation convention. Hence the source-free bulk equation is
+\[
+d*F=0,\qquad dF=0.
+\tag{A.8}
+\]
+The second equation is the Bianchi identity \(d^2A=0\). Neither variation contains \(\delta\omega\): the Maxwell sector is directly independent of the Lorentz connection in this model. Its metric dependence enters through the Hodge star and therefore through the coframe equation.
+
+### A.6 What has actually been checked
+
+| Variation | Result | Status |
+|---|---|---|
+| \(\delta\omega^{ab}\) | Cartan equation (A.1), scalar spin current (A.2), torsion branch (A.3) | EXACT_REFERENCE; algebraic branch condition explicit |
+| \(\delta e^a\) | Coframe equation (A.6) with (A.4)–(A.5) | EXACT_REFERENCE |
+| \(\delta\phi\) | Full conformal scalar equation (A.7) | EXACT_REFERENCE |
+| \(\delta A\) | Maxwell equation (A.8) and boundary flux term | PROVED by direct variation |
+| Boundary variation of the two-sheet action | Requires a declared boundary ensemble and interface action | OPEN |
+
+The equations (A.1)–(A.8) reproduce the published one-sheet field equations and expose the elementary variational identities behind them. No computer algebra, independent symbolic proof certificate, or CI test has been run in this step. In particular, this appendix does **not** yet derive the PSU/Anti-Twin junction equations: those require varying the specified two-sheet action, including its boundary and interface terms.
+
+### A.7 Source
+
+L. Avilés, O. Valdivia, R. Véliz and C. Vera, arXiv:2605.26360v1, Sec. II, especially Eqs. (2.18)–(2.23), pp. 7–8: [https://arxiv.org/pdf/2605.26360](https://arxiv.org/pdf/2605.26360).
