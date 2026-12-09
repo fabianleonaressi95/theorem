@@ -1,46 +1,60 @@
 # T232 — Divisibility of the Q6 orientation-cover class
 
-**Status:** EXACT CERTIFICATE — divisibility in the integral relative homology lattice.  
-**Depends on:** T224 subdivision equivalence, T225 integral relative homology, T230 orientation-cover chain map, T231 integral coordinates.  
+**Status:** EXACT CERTIFICATE — complete integral homology/cohomology divisibility calculation.  
+**Depends on:** T224, T225, T230, T231.  
 **Audit:** `audits/q6_t232_orientation_class_divisibility.py`.  
 **Tests:** `tests/test_q6_t232_orientation_class_divisibility.py`.
 
-## Theorem
+## Theorem A — Homology class has divisibility exactly two
 
-Let (x\in H_2(K,A;\mathbb Z)\) be the class represented by the T230 orientation-cover cycle, pulled back to the original Q6 relative cubical complex by the T224 subdivision equivalence. In the T225 pivot-normalized integral basis of
+Let (x\in H_2(K,A;\mathbb Z)\) be the T230 orientation-cover class, expressed in the T225 pivot-normalized integral basis by T231. Then
 [
-H_2(K,A;\mathbb Z)=\ker\partial_2\cong\mathbb Z^{91},
+H_2(K,A;\mathbb Z)\cong\mathbb Z^{91},\qquad
+\operatorname{div}(x)=2.
 ]
-its T231 coordinate vector (x_F\) has greatest common divisor exactly (2). Hence
-[
-\boxed{\operatorname{div}(x)=2.}
-]
-There is a unique primitive class (y=x/2\) on this rational ray, and
+There is a primitive integral class (y=x/2\) and
 [
 \boxed{x=2y,\qquad \operatorname{div}(y)=1.}
 ]
 
-## Proof
+**Proof.** T225's determinant-one pivot minor identifies the integral kernel with (\mathbb Z^{91}). T231 gives all 91 coordinates of (x). Each is even and at least one has absolute value two, so their gcd is exactly two. Dividing by two gives an integral vector with coordinate gcd one. This is primitivity in the free integral homology lattice. The audit imports the T231 chain construction and verifies the gcd using integer arithmetic.
 
-T225 supplies a determinant-one pivot minor for the relative boundary map. Therefore the 91 free coordinates identify the integral kernel with (\mathbb Z^{91}), not merely with a rational vector space. T231 records all 91 coordinates of (x). Every coordinate is even, and at least one has absolute value (2). Their gcd is therefore exactly (2). Dividing the coordinate vector by (2) gives an integral vector whose coordinates have gcd (1), which is precisely primitivity in a free integral lattice. The audit imports the T231 exact chain computation and checks these gcd statements with integer arithmetic only.
+## Theorem B — The T206-W cohomology class is primitive
 
-## Wall pairing
-
-T231 proves
+Let (\alpha_W\) be the relative 2-cochain equal to one on the 90 crossing squares and zero on the other relative squares. Since the relative carrier is two-dimensional, it is a cocycle. T225 proves (H_1(K,A;\mathbb Z)=0) and (H_2(K,A;\mathbb Z)\cong\mathbb Z^{91}). The universal coefficient theorem therefore gives
 [
-\langle[\alpha_W],x\rangle=-60.
+H^2(K,A;\mathbb Z)\cong
+\operatorname{Hom}(H_2(K,A;\mathbb Z),\mathbb Z).
 ]
-By bilinearity and (x=2y),
+In the dual basis to the T225 pivot-normalized integral homology basis, the complete evaluation vector of ( [\alpha_W]\) is
+[
+\boxed{\begin{aligned}
+&(1,1,-1,1,-1,-1,0,1,1,-1,1,-1,-1,0,1,1,-1,1,-1,-1,0,\\
+&1,1,-1,1,-1,-1,0,1,1,-1,1,1,-1,1,0,0,-1,1,1,-1,1,\\
+&1,-1,1,0,0,-1,1,1,-1,1,1,-1,1,0,0,-1,1,1,1,0,1,\\
+&1,0,1,0,0,0,1,1,1,0,1,1,0,1,0,0,0,1,1,1,0,1,\\
+&1,0,1,0,0,0).
+\end{aligned}}
+]
+The gcd of these 91 evaluations is exactly one. Thus
+[
+\boxed{\operatorname{div}([\alpha_W])=1,}
+]
+so the T206-W cohomology class is primitive. In particular, the audit exhibits a primitive homology basis vector (the first free-coordinate basis vector, free column 59) on which (\alpha_W) evaluates to (+1). This is a full-lattice certificate, not an inference from the single T231 period.
+
+## Pairing of the two distinguished primitive classes
+
+T231 gives (\langle[\alpha_W],x\rangle=-60). Since (x=2y),
 [
 \boxed{\langle[\alpha_W],y\rangle=-30.}
 ]
-This is the period on the primitive homology class. It does not imply that the cohomology class ( [\alpha_W]\) is primitive: a single nonzero pairing, even on a primitive homology vector, does not determine the gcd of all its evaluations on an integral homology basis.
+Both (y\in H_2) and ( [\alpha_W]\in H^2) are primitive, but their mutual pairing is (-30), not (pm1). They are therefore not a unimodular dual pair. Primitivity of each class separately does not imply that they generate mutually dual rank-one summands.
 
-## Exact scope and open questions
+## Exact scope and open question
 
-- **PROVED:** (H_2(K,A;\mathbb Z)\) is free of rank 91 (T225).
-- **PROVED:** the T230 orientation class has divisibility exactly 2; its primitive part has period (-30) against the T206-W cocycle.
-- **OPEN:** divisibility of ( [\alpha_W]\in H^2(K,A;\mathbb Z)\). This requires its full coordinate vector in the dual integral lattice, equivalently its evaluations on all 91 primitive basis cycles.
-- **OPEN:** identification of (y) or ( [\alpha_W]\) with a separately defined PSU throat generator, and the complete PSU–Anti-Twin lattice pairing.
+- **PROVED:** (\operatorname{div}(x)=2) and (y=x/2) is primitive.
+- **PROVED:** ( [\alpha_W]\) is primitive in (H^2(K,A;\mathbb Z)), by its full 91-coordinate dual evaluation vector.
+- **PROVED:** the distinguished pairing is (\langle[\alpha_W],y\rangle=-30).
+- **OPEN:** identification of (y), ( [\alpha_W]), or the rank-90 orthogonal kernel with a separately defined continuum PSU throat generator / PSU–Anti-Twin lattice. That requires an explicit comparison map and the complete integral pairing on the named PSU lattice.
 
-Thus the factor (2) is an exact property of the finite Q6 relative homology class. It is not, by itself, a proof of a physical double-cover multiplicity or a continuum throat identification.
+The factor two is an exact property of the finite Q6 relative homology class. It is not, by itself, a proof of a physical double-cover multiplicity or a continuum throat identification.
