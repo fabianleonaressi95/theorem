@@ -1,6 +1,7 @@
 from scripts.audits.q6_selected_3d_link_shellings import (
     audit_selected_3d_link_shellings,
     is_disk_patch,
+    find_shelling,
 )
 
 
@@ -33,3 +34,10 @@ def test_all_selected_3d_link_thresholds_are_accounted_for():
         "PARTIAL_SHELLING_CERTIFICATE",
     }
     assert "not classified as non-balls" in report["scope"]
+
+
+def test_backtracking_shelling_search():
+    # Two tetrahedra glued along one triangular face form a PL 3-ball.
+    assert find_shelling([(0, 1, 2, 3), (0, 1, 2, 4)]) is not None
+    # Disjoint tetrahedra cannot be a shellable connected 3-ball.
+    assert find_shelling([(0, 1, 2, 3), (4, 5, 6, 7)]) is None
