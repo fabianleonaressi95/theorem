@@ -8,6 +8,8 @@ on:
       - "docs/THEOREM_MASTER_REGISTER.csv"
       - "scripts/build_theorem_register.py"
       - "scripts/check_theorem_register.py"
+      - "scripts/q6_permutohedral_batyrev_jacobian.py"
+      - "tests/test_q6_permutohedral_batyrev_jacobian.py"
       - ".github/workflows/theorem-register-reproducibility.yml"
   workflow_dispatch:
 
@@ -28,6 +30,8 @@ jobs:
         run: python scripts/build_theorem_register.py
       - name: Check theorem inventory paths and metadata
         run: python scripts/check_theorem_register.py
+      - name: Run Q6 permutohedral Batyrev Jacobian tests
+        run: python -m unittest tests.test_q6_permutohedral_batyrev_jacobian
       - name: Verify generated registers are committed
         run: |
           git -c core.whitespace=cr-at-eol diff --check
