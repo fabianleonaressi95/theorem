@@ -45,7 +45,6 @@ with the degree-two map `ell^0:B^2 -> B^2` being the identity. Conditions (5′)
 - `theorems/T167-q6-square-complex-4d-handlebody-thickening.md` and `docs/Q6_PL_HANDLEBODY_DOUBLE_THEOREM.md`: explicit handlebody, boundary, double, and induced core.
 - `docs/Q6_CUBICAL_RAILWAY_NEIGHBOURHOODS.md`: product midpoint pieces and their graph deformation-retraction model; this proves the H0 gate for that cubical model, not the full star-based railway.
 - `docs/Q6_THEOREM_9_2_BRIDGE.md`, §§3I and 3G: relative-star refinement, connected prefix neighbourhoods and complements, and local link-cut checks. The recorded finite gate covers all 447 proper core prefixes.
-- The current open integration PR #1192 has a successful latest all-face link-gate workflow, but is five commits behind `main` and currently non-mergeable. Its selected-3D-link theorem recognizes PL 3-manifolds with boundary, not automatically 3-balls.
 
 **Still OPEN for Track A**
 - Condition (1): exact common-triangulation star-union identities and strong deformation retractions for every prefix. Euler-characteristic agreement and connectedness do not prove a deformation retraction.
@@ -79,6 +78,7 @@ The nontrivial Lefschetz maps are
 - `research/Q6_CODIM_ZERO_METRO_FILTERED_NEIGHBOURHOODS_2026-12-09.md`: face-centre republic, common order, ambient model and the still-open global métro realization.
 - `research/Q6_METRO_CODIM2_AND_CAP_HOMOLOGY_2026-12-09.md` and `research/Q6_METRO_CODIM3_LINK_DISKS_2026-12-09.md`: exact local link gates.
 - `research/Q6_METRO_CODIM4_6_LINK_SCREEN_2026-12-09.md`: higher-codimension incidence diagnostic, explicitly not a PL recognition theorem.
+- Open integration PR [#1192](https://github.com/fabianleonaressi95/theorem/pull/1192): its latest all-face link-gate workflow is successful. Its selected-3D-link theorem recognizes PL 3-manifolds with boundary, not automatically 3-balls; the PR is currently five commits behind `main` and non-mergeable.
 - `theorems/T204-lefschetz-existence-audit.md`, `theorems/T211-lefschetz-relative-full.md`, and `theorems/T212-torus-lefschetz.md` concern different carriers or rings; none supplies the global `B^*(M_6)` Artinian/socle computation required here.
 
 **Still OPEN for Track B**
