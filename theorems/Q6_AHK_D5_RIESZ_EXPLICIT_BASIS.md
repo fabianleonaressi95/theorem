@@ -14,6 +14,9 @@ u_F=\mathbf 1_F-\frac{|F|}{6}\mathbf 1.
 \]
 There are 62 rays. Two rays span a cone precisely when their subsets are comparable; more generally, cones are chains of proper nonempty subsets.
 
+**Matroid quotient convention.** The original edge matroid \(U_{1,32}^{\oplus6}\) has 192 elements and a six-dimensional parallel-class lineality space in its ambient tropical vector space. The fan \(\Sigma_{A_5}\) used here is the Bergman fan after quotienting that lineality (equivalently, the Bergman fan of the simplification \(U_{6,6}\)), in the rank-five space \(V\). Thus statements identifying the Bergman fan with the braid fan are made in this quotient, not as a literal equality in \(\mathbb R^{192}/\mathbb R\mathbf1\).
+
+
 The fan is smooth. Its ring of integral piecewise-polynomial functions is therefore the Stanley–Reisner ring
 \[
 \operatorname{PP}(\Sigma_{A_5};\mathbb Z)
