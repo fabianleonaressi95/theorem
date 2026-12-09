@@ -142,9 +142,112 @@ Indeed, \((B-A)^2=-2\), \((B-A)\cdot A=1\), and
 ### Polarization/exceptional-class corollary
 
 The compact simultaneous resolution carries a relative ample class whose restriction has square four on every fiber. On the central fiber it is \(E+3f_0\); on a smooth fiber it is \(2A+B\). The central exceptional class \(E\) is transported, up to the choice of ruling labels and the Ehresmann identification, to the root class \(B-A\). The contraction class \(H=E+2f_0\), by contrast, has zero intersection with \(E\) and is not relatively ample on the resolved central fiber.
-\n## Consequences and limits
 
-- The quadratic base change is built into the parameterization \(\mu=t^2\); the central fiber is the resolved A1 surface, while noncentral fibers are smooth compact quadrics.
-- Properness is established for the **resolved projective family**, not for the original affine family.
-- Ehresmann gives differentiable local triviality, not a holomorphic trivialization and not constancy of the complex structure.
-- The exceptional curve class is present only as the distinguished ((-2))-section in the central fiber; this theorem does not identify it with any Q6 cycle or any AHK degree class.
+## Picard–Lefschetz monodromy and the quadratic base change
+
+Let
+\[
+\mathcal Q_\mu=\{([x:y:z:w],\mu)\in\mathbb P^3\times\mathbb A^1_\mu:
+x^2+yz=\mu w^2\},
+\]
+and restrict the projection to a sufficiently small punctured disk
+\(0<|\mu|<\varepsilon\). A smooth fiber is a quadric surface
+\(Q_\mu\simeq\mathbb P^1\times\mathbb P^1\). Write \(A,B\in
+H_2(Q_\mu,\mathbb Z)\) for the two ruling classes, with
+\[
+A^2=B^2=0,\qquad A\cdot B=1.
+\]
+The vanishing class is, up to sign,
+\[
+\delta=B-A,\qquad \delta^2=-2.
+\]
+
+### Theorem (A1 Picard–Lefschetz reflection)
+
+The geometric monodromy around a positively oriented simple loop about
+\(\mu=0\) acts on \(H_2(Q_\mu,\mathbb Z)\) by
+\[
+T(\gamma)=\gamma+(\gamma\cdot\delta)\delta.
+\]
+In particular,
+\[
+T(A)=B,\qquad T(B)=A,\qquad T(\delta)=-\delta,
+\]
+and \(T^2=\mathrm{id}\).
+
+**Proof.** The singularity of the central fiber at
+\([0:0:0:1]\) has local equation \(x^2+yz=0\), an ordinary double
+point of complex dimension two (the A1 surface singularity). Its
+smoothing has Milnor number one and a single vanishing 2-sphere.
+The middle-dimensional intersection form on that vanishing sphere is
+\(-2\). The Picard–Lefschetz formula in complex dimension two is
+\(T(\gamma)=\gamma+(\gamma\cdot\delta)\delta\). The simultaneous
+resolution calculation above identifies the transported exceptional
+root with \(B-A\); this is precisely the vanishing root, up to its
+irrelevant sign. Substitution gives
+\[
+A\cdot\delta=1,\qquad B\cdot\delta=-1,
+\]
+hence \(T(A)=B\) and \(T(B)=A\). Applying the formula twice gives
+\(T^2=1\). \(\square\)
+
+### Corollary (effect of the Weyl double cover)
+
+Under the base change \(\mu=t^2\), a loop once around \(t=0\)
+projects to a loop twice around \(\mu=0\). Therefore the monodromy
+of the pulled-back smooth family around \(t=0\) is
+\[
+T_t=T_\mu^2=\mathrm{id}.
+\]
+Thus the quadratic base change kills the A1 Picard–Lefschetz
+monodromy. The Weyl group is \(W(A_1)\simeq\mathbb Z/2\), acting
+on the root lattice \(\mathbb Z\delta\) by \(\delta\mapsto-\delta\).
+
+### Deck transformation is not the same operation as monodromy
+
+The deck involution \(t\mapsto-t\) must not be identified without
+qualification with parallel transport around a loop in the \(\mu\)-plane.
+They are different constructions: the latter is the Picard–Lefschetz
+operator just computed; the former compares two points of the
+base-changed parameter line.
+
+For this particular incidence model there is an explicit lift of the
+deck involution:
+\[
+(t,[x:y:z:w],[u:v])
+\longmapsto
+(-t,[x:-z:-y:w],[v:u]).
+\]
+Indeed, if
+\[
+A_t=\begin{pmatrix}tw+x&y\\z&tw-x\end{pmatrix},
+\qquad
+P=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\]
+then the transformed matrix is \(-P A_t P\), so its kernel is
+\(P(\ker A_t)\), exactly as prescribed by \([u:v]\mapsto[v:u]\).
+This lift preserves the incidence ruling as a fibration (it acts on
+its base \(\mathbb P^1\)); it is not the Picard–Lefschetz reflection
+that exchanges the two ruling classes. Consequently the Weyl
+reflection statement belongs to monodromy over the punctured
+\(\mu\)-disk, while triviality after \(\mu=t^2\) is the
+monodromy statement for the pulled-back family. No claim is made
+that the deck involution itself acts as \(T\) on the cohomology of
+a fixed fiber.
+
+### Scope
+
+This computation is integral and concerns \(H_2\) of the compact
+smooth quadric fibers. It does not assert that the generic fiber
+contains an effective holomorphic curve in class \(\delta\);
+\(\delta\) is the vanishing homology class. It also does not
+identify this A1 root with a Q6 cycle, a Bergman matroid root, or
+an AHK Chow class.
+
+
+## Consequences and limits
+
+- Properness is established for the resolved projective family, not for the original affine family.
+- Ehresmann gives differentiable local triviality, not a holomorphic trivialization.
+- The exceptional class transports to the root \(B-A\) under a chosen marking; Picard–Lefschetz monodromy exchanges the two ruling classes, and the quadratic base change kills that monodromy.
+- No identification with Q6, Bergman geometry, or the AHK Chow ring is claimed.
