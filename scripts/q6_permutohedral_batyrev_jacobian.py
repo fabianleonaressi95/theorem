@@ -128,11 +128,49 @@ def twice_relative_interior_data() -> dict:
         "sum_facet_relative_interior_counts": sum(facet_counts.values()),
     }
 
+
+def scaled_polytope_counts(scale: int) -> dict:
+    """Exact lattice/interior counts for scale*Pi_6 via bounded compositions."""
+    total = 15 * scale
+    bound = 5 * scale
+    facet_thresholds = {
+        subset: scale * subset_minimum(len(subset))
+        for subset in facet_subsets()
+    }
+    lattice_count = 0
+    interior_count = 0
+    # Stars-and-bars: every weak composition of total into six parts appears once.
+    for cuts in combinations(range(total + 5), 5):
+        previous = -1
+        values = []
+        for cut in cuts:
+            values.append(cut - previous - 1)
+            previous = cut
+        values.append(total + 5 - previous - 1)
+        if max(values) > bound:
+            continue
+        x = tuple(values)
+        if any(sum(x[i] for i in subset) < threshold
+               for subset, threshold in facet_thresholds.items()):
+            continue
+        lattice_count += 1
+        if all(sum(x[i] for i in subset) > threshold
+               for subset, threshold in facet_thresholds.items()):
+            interior_count += 1
+    return {
+        "scale": scale,
+        "lattice_point_count": lattice_count,
+        "interior_lattice_point_count": interior_count,
+    }
+
+
 def certificate() -> dict:
     pts = lattice_points()
     ipts = interior_points(pts)
     subsets = facet_subsets()
     degree_two = twice_relative_interior_data()
+    degree_two_full = scaled_polytope_counts(2)
+    degree_three_interior = scaled_polytope_counts(3)
 
     # b and its five adjacent transpositions are affinely independent.
     witness = [BASE]
@@ -175,6 +213,11 @@ def certificate() -> dict:
         },
         "interior_module_degree_one_dimension": len(ipts),
         "interior_module_degree_two": degree_two,
+        "full_jacobian_degree_two_ambient": degree_two_full,
+        "interior_module_degree_three_ambient": degree_three_interior,
+        "full_jacobian_degree_two_dimension": degree_two_full["lattice_point_count"] - 6 * len(pts) + 15,
+        "interior_module_degree_three_generator_count_upper_bound": 6 * degree_two["twice_polytope_interior_lattice_point_count"] + degree_two["sum_facet_relative_interior_counts"],
+        "interior_module_degree_three_dimension_lower_bound": degree_three_interior["interior_lattice_point_count"] - 6 * degree_two["twice_polytope_interior_lattice_point_count"] - degree_two["sum_facet_relative_interior_counts"],
         "affine_span_witness": [list(x) for x in witness],
         "difference_matrix": diff,
         "difference_determinant": det,
@@ -191,6 +234,11 @@ def main() -> None:
     assert result["interior_module_degree_two"]["twice_polytope_interior_lattice_point_count"] == 27281
     assert result["interior_module_degree_two"]["sum_facet_relative_interior_counts"] == 18722
     assert result["interior_module_degree_two"]["twice_polytope_interior_lattice_point_count"] - 6 * 560 - 18722 == 5199
+    assert result["full_jacobian_degree_two_ambient"] == {"scale": 2, "lattice_point_count": 62683, "interior_lattice_point_count": 27281}
+    assert result["interior_module_degree_three_ambient"] == {"scale": 3, "lattice_point_count": 415144, "interior_lattice_point_count": 238292}
+    assert result["full_jacobian_degree_two_dimension"] == 45106
+    assert result["interior_module_degree_three_generator_count_upper_bound"] == 182408
+    assert result["interior_module_degree_three_dimension_lower_bound"] == 55884
     assert result["difference_determinant"] == 1
     assert all(c["nonnegative"] and c["zero_count"] > 0
                for c in result["facet_checks"])
