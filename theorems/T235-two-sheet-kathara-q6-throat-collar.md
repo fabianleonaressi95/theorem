@@ -1,4 +1,4 @@
-# T235 — Two-sheet Kathara–Q6 throat collar and relative fundamental class
+# T235 — Two-sheet Kathara–Q6 throat collar and relative interval class
 
 **Status:** CONDITIONAL THEOREM with an exact finite integral certificate in the companion RGS repository.  
 **Dependencies:** T062, T234. The non-degenerate face lift is implemented as Kathara–Q6 Gate D in the companion repository.  
@@ -63,7 +63,7 @@ The tensor-product differential and the two Gate-D chain identities imply
 \]
 The companion audit constructs these matrices over \(\mathbb Z\) and checks all three identities as exact integer equalities, as well as \(\partial^2=0\) in source and target.
 
-## 3. Relative theorem at the two sheet ends
+## 3. Relative theorem: the interval class at the two sheet ends
 
 Put
 \[
@@ -84,7 +84,7 @@ Both base complexes are connected. Gate-D \(R_0\) is a one-hot map on vertices a
 \[
 F_*:H_1(X,A;\mathbb Z)\xrightarrow{\;\cong\;}H_1(Y,B;\mathbb Z).
 \]
-With the product orientation on \(I\), the relative collar fundamental class maps with degree \(+1\).
+With the product orientation on \(I\), the relative interval generator maps with degree \(+1\).
 
 **Proof.** The product differential formula gives the displayed chain groups and their degree-shifted relative differential. The product map restricts on the relative prism summands to \(R_{n-1}\). The relative homology map in degree one is therefore exactly the map \(H_0(R)\). Since both bases are connected and \(R_0\) sends each source vertex to one target vertex with coefficient \(+1\), this map is the identity on the canonical \(\mathbb Z\) generator. The result follows. \(\square\)
 
