@@ -88,7 +88,61 @@ is relatively ample (the ambient product polarization is relatively ample over \
 
 This completes the proof. \(\square\)
 
-## Consequences and limits
+
+## Relative polarization and transport of the exceptional class
+
+Let
+\[
+\mathscr L=
+\left(\mathcal O_{\mathbb P^3}(1)\boxtimes
+\mathcal O_{\mathbb P^1}(1)\right)
+\big|_{\widetilde{\mathcal Q}}.
+\]
+This is relatively ample over \(B\), since it is the restriction of the Segre polarization on the projective factor
+\(\mathbb P^3\times\mathbb P^1\) in the ambient product over \(B\).
+
+On the central fiber \(F_2\), let \(E\) denote the negative section and let \(f_0\) denote a fiber of the ruling
+\(r:F_2\to\mathbb P^1_{[u:v]}\). Then
+\[
+E^2=-2,\qquad E\cdot f_0=1,\qquad f_0^2=0.
+\]
+The morphism to the quadric cone contracts \(E\), and the pullback of a hyperplane of the cone has class
+\[
+H=E+2f_0.
+\]
+The incidence projection \(r\) contributes the class \(f_0\), so
+\[
+c_1(\mathscr L|_{F_2})=H+f_0=E+3f_0,
+\qquad
+\mathscr L\cdot E=1,
+\qquad
+\mathscr L^2=4.
+\]
+In particular, the relative ample polarization is **not** the contraction polarization \(H\): the extra incidence factor gives strictly positive degree on the exceptional curve.
+
+For a noncentral fiber, write \(A,B\) for the two ruling classes on
+\(\mathbb P^1\times\mathbb P^1\), normalized by
+\[
+A^2=B^2=0,\qquad A\cdot B=1.
+\]
+The hyperplane class is \(A+B\), and the incidence projection selects one ruling; choose labels so that its pullback of \(\mathcal O_{\mathbb P^1}(1)\) has divisor class \(A\). Thus
+\[
+c_1(\mathscr L|_{\mathcal Q_t})=2A+B,
+\qquad
+(2A+B)^2=4.
+\]
+
+Because \(f\) is a proper smooth submersion over the contractible base \(\mathbb A^1(\mathbb C)\), Ehresmann's theorem identifies the integral cohomology lattices of the fibers (noncanonically, after choosing a trivialization). Under an identification compatible with the ruling class \(f_0\leftrightarrow A\) and the hyperplane class \(H\leftrightarrow A+B\), the exceptional class transports as
+\[
+[E]\longleftrightarrow [B-A].
+\]
+Indeed, \((B-A)^2=-2\), \((B-A)\cdot A=1\), and
+\((2A+B)\cdot(B-A)=1\), matching the central intersection data and the degree of the relative polarization. The class is therefore a root of square \(-2\) in the smooth-quadric lattice, represented as the **difference of the two rulings**. This statement concerns the topological local system and intersection pairing; it does not assert that this class is effective or represented by a holomorphic curve on a generic fiber.
+
+### Polarization/exceptional-class corollary
+
+The compact simultaneous resolution carries a relative ample class whose restriction has square four on every fiber. On the central fiber it is \(E+3f_0\); on a smooth fiber it is \(2A+B\). The central exceptional class \(E\) is transported, up to the choice of ruling labels and the Ehresmann identification, to the root class \(B-A\). The contraction class \(H=E+2f_0\), by contrast, has zero intersection with \(E\) and is not relatively ample on the resolved central fiber.
+\n## Consequences and limits
 
 - The quadratic base change is built into the parameterization \(\mu=t^2\); the central fiber is the resolved A1 surface, while noncentral fibers are smooth compact quadrics.
 - Properness is established for the **resolved projective family**, not for the original affine family.
