@@ -6,6 +6,12 @@ the gcd of the 91 coordinates is the exact divisibility of the class.
 """
 from math import gcd
 from functools import reduce
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from audits.q6_t231_integral_orientation_class_coordinates import audit as t231_audit
 
