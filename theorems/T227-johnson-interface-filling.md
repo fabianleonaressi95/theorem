@@ -1,9 +1,13 @@
-# T227 — A canonical 2-dimensional filling of the Johnson interface
+# T227 — Q6 Johnson interface filling and singular-link obstruction
 
 **Status:** EXACT CERTIFICATE (finite combinatorial construction and integral homology argument)  
 **Depends on:** [T224](T224-relative-two-sheet-target-chain-map.md), [T226](T226-mayer-vietoris-two-sheet.md)  
 **Audit:** audits/q6_t227_johnson_interface_filling.py  
+**Tests:** tests/test_q6_t227_johnson_interface_filling.py  
+**Date:** 2026-12-09  
 **Scope:** a specific filling of the graph I=J(6,3). It is not a closed surface and is not identified with a smooth PSU throat.
+
+For the canonical top filling of the Q6 equatorial Johnson graph J(6,3), the exact f-vector is (20,90,60), every edge has two incident faces, and the vertex links are three disjoint 3-cycles. Its integral homology is H1=Z^26 and H2=Z^15.
 
 ## 1. Construction
 
@@ -63,4 +67,4 @@ The 71 graph cycles of I are not all killed by this filling: the resulting first
 
 ## 5. Limits and next obstruction
 
-The choice of 4-subset (top) triangles is additional combinatorial structure. The graph J(6,3) alone does not distinguish it from the dual 2-subset (star) choice. The result does not establish a closed 2-manifold, a 2-sphere, a torus, a metric throat, or a continuum PSU/Anti-Twin wormhole. To obtain a genuine surface one must choose a different face system and prove that every vertex link is a single circle; the edge-incidence condition alone is insufficient.
+The choice of 4-subset (top) triangles is additional combinatorial structure. The graph J(6,3) alone does not distinguish it from the dual 2-subset (star) choice. This theorem does not claim that F_top is a 2-manifold or a continuum throat. It also does not establish a 2-sphere, a torus, or a metric PSU/Anti-Twin wormhole. To obtain a genuine surface one must choose a different face system and prove that every vertex link is a single circle; the edge-incidence condition alone is insufficient.
