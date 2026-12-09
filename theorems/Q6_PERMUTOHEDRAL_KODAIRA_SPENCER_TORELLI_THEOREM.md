@@ -162,7 +162,56 @@ with Hilbert vector \((1,57,302,302,57,1)\) and top degree five. The present app
 
 It does **not** calculate the degree-five spline functional, the rational Chow vector \(t\), the Gram matrix \(G\), or \(c=G^{-1}t\). Nor does it identify Giesler's Jacobian ring \(R_{\mathrm{Int},f}\) with the matroid Chow ring. Those would require an additional comparison theorem (including a specified \(f\), a map of graded algebras, and compatibility of the degree/pairing). No such identification is asserted here.
 
-## 8. Proof status and next exact tasks
+## 8. Universal generic Laurent polynomial and first Jacobian layer
+
+The affine lattice representative is fixed by \(b=(0,1,2,3,4,5)\). The lattice points of the permutohedron are exactly the integer vectors
+\[
+\mathcal P=\left\{x\in\{0,\ldots,5\}^6:
+\sum_i x_i=15,\quad
+\sum_{j=1}^k x_{(j)}\geq\frac{k(k-1)}2\ (1\leq k\leq5)
+\right\},
+\]
+where \(x_{(1)}\leq\cdots\leq x_{(6)}\). Exact enumeration gives
+\[
+|\mathcal P|=2932,\qquad
+|\operatorname{Int}(\Pi_6)\cap(b+M)|=560.
+\]
+
+Introduce 2932 algebraically independent indeterminates \(A_x\), one for each \(x\in\mathcal P\), and set
+\[
+K=\mathbb Q(A_x:x\in\mathcal P),\qquad
+f_A(y)=\sum_{x\in\mathcal P} A_x
+y_1^{x_1-b_1}\cdots y_5^{x_5-b_5}.
+\]
+This is an exact universal generic polynomial over the rational function field \(K\), with Newton polytope exactly \(\Pi_6\). It is not a claimed rational numerical specialization. Nondegeneracy is an open algebraic condition on the coefficient space; the generic point of the full coefficient space lies in the nondegenerate locus \(U_{\mathrm{reg}}(\Pi_6)\). Thus \(f_A\) is a valid generic input for Giesler's theorem over \(K\).
+
+For the Batyrev ring use \(F_0=x_0f_A\) and the five logarithmic derivatives
+\[
+F_j=x_0\left(y_j\frac{\partial f_A}{\partial y_j}\right)
+=x_0\sum_{x\in\mathcal P}A_x(x_j-b_j)y^{x-b},
+\quad j=1,\ldots,5.
+\]
+The degree-one part \(S_{\Pi_6}^1\) has the 2932 monomials \(x_0y^{x-b}\). The six Jacobian generators \(F_0,\ldots,F_5\) are linearly independent over \(K\): a linear relation would give an affine-linear function on the support \(\mathcal P-b\) vanishing identically, but that support affinely spans \(M_\mathbb R\). An explicit unimodular witness is \(b\) together with its five adjacent transpositions; the \(5\times5\) difference matrix in the first five coordinates has determinant \(+1\). Consequently
+\[
+\boxed{\dim_K R_{f_A}^1=2932-6=2926.}
+\]
+By the definition of the interior module, its first graded piece is independent of \(f\):
+\[
+\boxed{\dim_K R_{\mathrm{Int},f_A}^1=560.}
+\]
+
+There is also a compact exact expression for all 62 facet generators used in Giesler's presentation of the Jacobian ideal. For each nonempty proper subset \(S\subset[6]\), put \(k=|S|\). Then
+\[
+g_S(f_A)=\sum_{x\in\mathcal P}
+A_x\left(\sum_{i\in S}x_i-\frac{k(k-1)}2\right)y^{x-b}.
+\]
+Every coefficient is an integer multiple of one \(A_x\); the multiplier is nonnegative on \(\mathcal P\), and it vanishes precisely on the lattice points of the corresponding facet. The audit checks all 62 subsets exactly.
+
+The executable audit is scripts/q6_permutohedral_batyrev_jacobian.py; its regression tests are tests/test_q6_permutohedral_batyrev_jacobian.py. The script uses integer enumeration and fraction-free Bareiss elimination, not floating-point rank estimates.
+
+**Boundary:** this computes the exact support, the six independent degree-one Jacobian relations, \(\dim R_f^1\), \(\dim R_{\mathrm{Int},f}^1\), and the facet generators symbolically. It does not yet compute \(R_f^k\) or \(R_{\mathrm{Int},f}^k\) for \(k\geq2\), the period-map matrix, or a rational specialization \(A_x\mapsto a_x\in\mathbb Q\) with an explicit discriminant certificate. It also does not identify this Jacobian ring with the AHK Chow ring.
+
+## 9. Proof status and next exact tasks
 
 **Proved in this note:** the 62 Fine-support rays; nonempty Fine interior; canonical closure \(C(\Pi_6)=\Pi_6\); full-dimensional affine span of the interior lattice points via a unimodular six-point witness; absence of Demazure roots; and the conditional application of Giesler's two theorems.
 
