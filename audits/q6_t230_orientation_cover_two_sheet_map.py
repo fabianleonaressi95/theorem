@@ -125,10 +125,12 @@ def chain_boundary(chain):
     for (kind,_),coeff in chain.items():
         if kind=="tri":
             a,b,c=_
-            out.update(edge_chain((a,b,c))*coeff)
+            for e,value in edge_chain((a,b,c)).items():
+                out[e] += value*coeff
         else:
             q=canonical_square_from_set(_)
-            out.update(edge_chain(q)*coeff)
+            for e,value in edge_chain(q).items():
+                out[e] += value*coeff
     return Counter({e:c for e,c in out.items() if c})
 
 def canonical_square_from_set(vertices):
