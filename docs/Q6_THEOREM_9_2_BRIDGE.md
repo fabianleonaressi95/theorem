@@ -1,5 +1,7 @@
 # Q6 bridge to Adiprasito Theorem 9.2: dimension-three acceptance plan
 
+> **Scope correction (2026-12-09):** this document concerns the separate 3-dimensional genus-129 handlebody thickening and its double. It is not the Q6 application of Theorem 9.2 to the 6-dimensional full-boundary double (S^6). For the latter, the relevant core is the cubical 2-skeleton (dimension 2), the theorem parameter is (d=7), and the railway maps (5′)–(6′) must be injective through (H_1), not only (H_0). See [the target and railway-degree audit](../research/Q6_THEOREM_9_2_TARGET_AND_RAILWAY_DEGREE_AUDIT_2026-12-09.md). The genus-129 and H0 certificates below must not be used as evidence for those 6-dimensional gates.
+
 **Status:** Theorem 4.1 now formalizes the genus-129 PL handlebody thickening of Q6 and its double \(\#^{129}(S^1\times S^2)\), with a CI-checked explicit triangulation and induced 3-subdivision core. The §9.3 railway homotopy conditions and dimension-four Artinian/Lefschetz gates remain open.
 
 ## 1. Correct target in dimension three
