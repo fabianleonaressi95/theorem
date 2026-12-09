@@ -228,11 +228,15 @@ k=192-63-129=0.
 \]
 Thus this is a valid finite CSS chain-complex construction with 192 edge qubits and **zero logical qubits**. The kernel dimension of \(D_1\) in the truncated 2-skeleton is \(240-129=111\); these are 2-cycles before adjoining 3-cells. In the full six-cube, the 3-cell boundary has rank 111 and kills this \(H_2\), consistently with contractibility.
 
-### What G2 does not prove
+### G2b — exact local obstruction and equivariant pilot
 
-The six-cube 2-skeleton is an abstract 2-dimensional CW complex, but it is not shown to be a 2-manifold or a geometrically local two-dimensional spatial lattice. Its links and ambient six-dimensional combinatorics are not those of the square-lattice/2D cellulation setting assumed by the operator-algebra boundary paper. The code has \(k=0\), so it supplies no nontrivial logical/topological sector by itself.
+The raw 2-skeleton fails the local test for a 2-manifold. At each vertex of the six-cube, the six incident coordinate directions are pairwise joined in the link because every pair spans a square. Thus the vertex link is exactly \(K_6\), with six vertices, fifteen edges and degree sequence \((5,5,5,5,5,5)\). A point-link in a 2-manifold must be a circle (interior) or an interval (boundary), not \(K_6\). Equivalently, every edge of the raw 2-skeleton is incident to five square faces, whereas a surface has one or two incident 2-cells per edge. This is an exact combinatorial obstruction, not a numerical observation.
 
-Therefore G2a passes as a chain-complex/CSS algebra check, while G2b remains OPEN. We must not feed this construction into the (2+1)D boundary/defect algorithm as if its geometric hypotheses had been met. A separate 2D manifold reduction, quotient, or embedding with proven locality and preserved PSU–Anti-Twin action is still required.
+An equivariant pilot subcomplex is now constructed explicitly. Let \(S_0\) be the boundary of the 3-dimensional coordinate subcube with coordinates 0,1,2 free and coordinates (3,4,5) fixed to (0,0,0). Let \(S_1\) be its bitwise-complement partner, with (3,4,5)=(1,1,1). They are disjoint cubical 2-spheres, each with \((f_0,f_1,f_2)=(8,12,6)\) and Euler characteristic 2. Bitwise complement exchanges the two components freely. The quotient of their disjoint union by this exchange is one \(S^2\), not a torus; its first homology vanishes and the associated closed-surface CSS code has zero logical qubits.
+
+This pilot proves that a small 2D manifold carrier with a free sheet exchange can be extracted from Q6. It does **not** preserve all 64 vertices, the 49 mixed modes, or a nontrivial topological sector; it is therefore not yet the required PSU topological reduction and cannot justify applying the (2+1)D boundary/defect algorithm to the full Q6 model. A useful reduction must additionally preserve the designated Q6 data and produce nontrivial, controlled boundary/logical algebra.
+
+**Gate interpretation:** G2a remains PASS as an abstract chain-complex/CSS identity. The unmodified Q6 2-skeleton is explicitly rejected as a 2-manifold. The two-sphere pilot is PASS only as an exact local equivariant model. The full G2b reduction preserving the intended Q6 carrier and 49 mixed modes remains OPEN.
 
 ### Audit outcome
 
