@@ -332,4 +332,4 @@ This is a rigorous lower bound, not an asserted equality. For \(k=3\), Giesler's
 - J. Giesler, *The Kodaira-Spencer map for minimal toric hypersurfaces*, arXiv:2203.01092v4 (2023), especially Theorems 1.1, 1.4, 6.1 and Corollary 8.4.
 - J. Giesler, *Jacobian rings and the infinitesimal Torelli Theorem*, arXiv:2601.17765v5 (2026), especially Proposition 1.1, Theorems 1.2 and 1.4, and Theorem 11.1.
 - J. Giesler, *The plurigenera of nondegenerate minimal toric hypersurfaces*, arXiv:2112.10523v4 (2022), especially Theorem 1.1 and Corollary 5.1.
-- the existing Q6 full Hodge-12 AHK permutohedral theorem.
+- V. V. Batyrev and D. A. Cox, *On the Hodge Structure of Projective Hypersurfaces in Toric Varieties* (1994), Theorem 4.8 (regularity of the logarithmic Jacobian sequence).\n- the existing Q6 full Hodge-12 AHK permutohedral theorem.
