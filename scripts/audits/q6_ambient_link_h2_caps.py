@@ -11,6 +11,11 @@ the complete caps. We independently compare this with the exact F2 rank
 of the full simplicial triangle-boundary matrix for every cut.
 """
 from collections import Counter, defaultdict
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 
 from scripts.audits.q6_ambient_link_prefix_suffix_h1 import (
     ORDER,
