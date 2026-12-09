@@ -13,10 +13,12 @@ on:
       - "audits/q6_t232_orientation_class_divisibility.py"
       - "audits/q6_t233_integral_orthogonal_splitting.py"
       - "audits/q6_t234_integral_psu_comparison_criterion.py"
+      - "audits/q6_t235_cellular_psu_throat_target.py"
       - "tests/test_q6_t231_integral_orientation_class_coordinates.py"
       - "tests/test_q6_t232_orientation_class_divisibility.py"
       - "tests/test_q6_t233_integral_orthogonal_splitting.py"
       - "tests/test_q6_t234_integral_psu_comparison_criterion.py"
+      - "tests/test_q6_t235_cellular_psu_throat_target.py"
   pull_request:
     paths:
       - "scripts/audit_t155_dodecahedral_levi_civita_hodge.py"
@@ -48,12 +50,14 @@ jobs:
           python audits/q6_t232_orientation_class_divisibility.py
           python audits/q6_t233_integral_orthogonal_splitting.py
           python audits/q6_t234_integral_psu_comparison_criterion.py
+          python audits/q6_t235_cellular_psu_throat_target.py
       - name: Run exact Q6 orientation-lattice tests
         run: |
           python -m unittest tests.test_q6_t231_integral_orientation_class_coordinates
           python -m unittest tests.test_q6_t232_orientation_class_divisibility
           python -m unittest tests.test_q6_t233_integral_orthogonal_splitting
           python -m unittest tests.test_q6_t234_integral_psu_comparison_criterion
+          python -m unittest tests.test_q6_t235_cellular_psu_throat_target
       - name: Audit explicit theorem dependencies
         run: python scripts/audit_explicit_dependencies.py --summary
       - run: python scripts/audit_t155_dodecahedral_levi_civita_hodge.py
