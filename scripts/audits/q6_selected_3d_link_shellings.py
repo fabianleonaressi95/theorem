@@ -105,7 +105,7 @@ def audit_selected_3d_link_shellings():
         "ambient_2_faces": len(links),
         "proper_threshold_states": 0,
         "shelling_certified_3_balls": 0,
-        "full_3_sphere_links": 0,
+        "ambient_3_link_records": 0,
         "unresolved_threshold_states": 0,
         "first_failure_examples": [],
     }
@@ -149,7 +149,7 @@ def audit_selected_3d_link_shellings():
                         if v in previous_vertices and not any(v in t for t in shared_triangles):
                             lower_intersection_ok = False
                             break
-                if patch is False or not lower_intersection_ok:
+                if patch is False or (patch == "sphere" and index != len(all_tetra) - 1) or not lower_intersection_ok:
                     failed_at = index + 1
                     if len(summary["first_failure_examples"]) < 8:
                         summary["first_failure_examples"].append({
@@ -178,7 +178,7 @@ def audit_selected_3d_link_shellings():
         # every triangle belongs to two tetrahedra.  The S^3 type is inherited
         # from the ambient combinatorial S^6 certificate, not inferred here.
         if len(all_tetra) and len({label for label in labels}) <= len(ORDER):
-            summary["full_3_sphere_links"] += 1
+            summary["ambient_3_link_records"] += 1
 
     summary["status"] = (
         "PASS_ALL_PROPER_STATES_SHELLABLE_BALLS"
