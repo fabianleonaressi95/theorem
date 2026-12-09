@@ -1,5 +1,7 @@
 """T232: exact divisibility of the T230 orientation class in H_2(K,A; Z).
 
+The repository root is inserted explicitly so this file also runs as a script.
+
 This audit consumes the T231 exact integral kernel-coordinate certificate.
 The T225 unimodular pivot basis identifies H_2(K,A;Z) with Z^91, so
 the gcd of the 91 coordinates is the exact divisibility of the class.
