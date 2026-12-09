@@ -1,6 +1,6 @@
 # Q6 permutohedral Batyrev interior-Jacobian dimension theorem
 
-**Status:** exact over the universal coefficient field. The degree-three statement is a lower bound; its equality case and exact relation rank remain open.
+**Status:** proved exactly over the universal coefficient field for the degree-one and degree-two dimensions and for the degree-three lower bound; the exact degree-three relation rank remains open.
 
 ## 1. Lattice polytope and generic hypersurface
 
