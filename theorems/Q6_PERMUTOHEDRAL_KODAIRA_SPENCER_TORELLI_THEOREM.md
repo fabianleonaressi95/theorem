@@ -12,7 +12,9 @@ In the affine lattice \(\sum_i x_i=15\), let
 \[
 \Pi_6=\operatorname{conv}\{\sigma(0,1,2,3,4,5):\sigma\in S_6\}.
 \]
-Translate by an integral point of that affine lattice to regard \(\Pi_6\) as a lattice polytope in \(M_\mathbb R\). Translation does not change its normal fan or the lattice-point counts used below.
+Translate by an integral point of that affine lattice to regard $\Pi_6$ as a lattice polytope in $M_\mathbb R$. Translation does not change its normal fan or the lattice-point counts used below.
+
+For explicit inequalities and point witnesses we keep affine representatives with coordinate sum 15. Fix $b=(0,1,2,3,4,5)$; the corresponding points of $M$ are $x-b$. Thus every displayed interior point is understood as its translate by $-b$ when used as a Laurent exponent or paired with a ray.
 
 The normal fan of \(\Pi_6\) is the type-\(A_5\) braid fan. Its 62 rays are indexed by the nonempty proper subsets \(S\subsetneq[6]\), with primitive ray represented in \(\mathbb R^6/\mathbb R(1,\ldots,1)\) by \(\mathbf 1_S\). Its toric variety is the smooth five-dimensional permutohedral variety \(X_{\Pi_6}\).
 
