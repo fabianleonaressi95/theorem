@@ -35,13 +35,19 @@ def build_4d_link_families():
     return links
 
 
-def missing_vertex_link_certificates(sigma, selected_facets, cut, certified_3d):
+def missing_vertex_link_certificates(
+    sigma, selected_facets, cut, certified_3d, threshold_cuts_by_tau
+):
     """Return ambient 2-faces whose selected 3D links lack PL ball/S3 proofs."""
     vertices = {v for facet in selected_facets for v in facet}
     missing = []
     for vertex in vertices:
         tau = tuple(sorted(set(sigma) | {vertex}))
-        if (tau, cut) not in certified_3d:
+        available_cuts = [
+            threshold for threshold in threshold_cuts_by_tau.get(tau, ())
+            if threshold <= cut
+        ]
+        if not available_cuts or (tau, max(available_cuts)) not in certified_3d:
             missing.append(tau)
     return sorted(set(missing))
 
@@ -53,6 +59,11 @@ def audit_selected_4d_link_manifolds():
         (tuple(tau), cut)
         for tau, cut in report3["certified_state_keys"]
     }
+    threshold_cuts_by_tau = defaultdict(list)
+    for tau, cut in report3["threshold_state_keys"]:
+        threshold_cuts_by_tau[tuple(tau)].append(cut)
+    for tau in threshold_cuts_by_tau:
+        threshold_cuts_by_tau[tau].sort()
     links = build_4d_link_families()
 
     summary = {
@@ -91,7 +102,7 @@ def audit_selected_4d_link_manifolds():
 
             summary["proper_selected_states"] += 1
             missing = missing_vertex_link_certificates(
-                sigma, selected, cut, certified_3d
+                sigma, selected, cut, certified_3d, threshold_cuts_by_tau
             )
             selected_vertices = {v for facet in selected for v in facet}
             summary["vertex_link_checks"] += len(selected_vertices)
