@@ -7,7 +7,7 @@
 
 ## 1. Chain-level construction
 
-Let \(C_*(D,A_0;\mathbb Z)\) be the T225 relative cellular chain complex, with
+Let \(C_*(K,A;\mathbb Z)\) be the canonical cubical relative chain complex used in T225, with
 \[
 (C_0,C_1,C_2)=(\mathbb Z^{22},\mathbb Z^{96},\mathbb Z^{165}).
 \]
@@ -42,7 +42,7 @@ In matrix form \(F_2=z_T\alpha_{\rm chain}\), a \(22\times165\) integer matrix w
 \partial^P_1F_1=F_0\partial^C_1,\qquad
 \partial^P_2F_2=F_1\partial^C_2.
 \]
-Thus \(F:C_*(D,A_0)\to C_*(K_{\rm PSU})\) is an integral chain map. It is supported in the shared throat 2-cell.
+Thus \(F:C_*(K,A)\to C_*(K_{\rm PSU})\) is an integral chain map. T224 identifies \((K,A)\) with the subdivided two-sheet pair \((D,A_0)\) by a chain-homotopy equivalence, so the induced homology map is the corresponding Q6 relative-homology comparison. This audit does not claim that the degree-1 map is a nonzero realization of each subdivided equatorial diagonal. It is supported in the shared throat 2-cell.
 
 ## 2. Induced homology map and exact Smith data
 
@@ -78,7 +78,7 @@ The constructed chain map sends every source relative 1-chain to zero:
 \[
 F_1=0.
 \]
-In particular, it sends all 90 shared equatorial diagonals/edge generators to zero. The map is supported on the throat 2-cell and realizes the wall period exactly, but it does **not** give a faithful or nondegenerate map of the equatorial interface graph.
+In particular, it cannot realize the 90 shared equatorial diagonals as nonzero target 1-chains. The map is supported on the throat 2-cell and realizes the wall period exactly, but it does **not** give a faithful or nondegenerate map of the equatorial interface graph.
 
 This is not hidden in the certificate. It identifies the next construction problem precisely: enlarge the target 1-skeleton (and, if necessary, its 2-cells) so that a nonzero interface map can be defined while preserving the source square-boundary relations and the same induced wall functional. A proposed interface assignment must satisfy
 \[
