@@ -99,7 +99,30 @@ H^4(Y_A)\longrightarrow H^4(Z_f)
 \]
 comes entirely from the primitive complement \(P^4(Y_A)\). This is the correct source for comparison with Giesler's weight-four mixed-Hodge components.
 
-The kernel of \(P^4(Y_A)\to H^4(Z_f)\), its Hodge filtration, and the precise residue identification with \(R^3_{\mathrm{Int},f}\) are not computed here. They require the relative/cohomology-with-supports sequence for the toric boundary \(Y_A\setminus Z_f\), together with the functorial comparison to Giesler's chosen minimal-model resolution.
+Because the nondegenerate toric closure meets the smooth toric boundary transversely, the boundary \(B=Y_A\setminus Z_f\) is a simple-normal-crossings divisor. For a smooth projective compactification with SNC boundary, Deligne's weight-filtration theorem identifies
+\[
+\operatorname{im}\bigl(H^4(Y_A)\to H^4(Z_f)\bigr)
+=W_4H^4(Z_f).
+\]
+Since the ambient summand is killed, restriction from the primitive complement is **surjective** onto the entire minimal-weight part:
+\[
+P^4(Y_A)\twoheadrightarrow W_4H^4(Z_f).
+\]
+This is a morphism of mixed Hodge structures and is strict, so on each Hodge component Giesler's identification gives canonical surjections
+\[
+\boxed{
+P^4(Y_A)^{5-k,k-1}\twoheadrightarrow
+H^{5-k,k-1}_{\mathrm{wt}=4}(Z_f)
+\cong R^k_{\mathrm{Int},f},
+\qquad k=1,\ldots,5.
+}
+\]
+In particular,
+\[
+P^4(Y_A)^{2,2}\twoheadrightarrow R^3_{\mathrm{Int},f},
+\qquad \dim R^3_{\mathrm{Int},f}=67984.
+\]
+The kernel is the primitive part of the boundary-supported subspace, equivalently the kernel of compact-to-torus restriction on \(P^4(Y_A)\). Its dimension and explicit residue representatives are not yet computed; nor is its comparison with exceptional contributions on Giesler's chosen minimal-model resolution.
 
 ## 5. Consequence for the unified program
 
