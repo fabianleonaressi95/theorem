@@ -43,6 +43,23 @@ x_P=-(\partial_2[R,P])^{-1}\partial_2[R,F]x_F.
 \]
 Thus \(x_F\in\mathbb Z^{91}\) is a complete, exact coordinate vector; no rational row reduction or floating-point rank threshold is used. The audit also verifies the chain equation directly.
 
+
+## Exact certified coordinates
+
+The audit returns the following 91-vector, in ascending order of the free columns (F={0,ldots,164}\setminus P), where (P) is the T225 pivot-column set:
+
+[
+\boxed{x_F=\texttt{[-2, -2, -2, -2, 4, 0, 4, 0, -2, 4, 0, -2, 0, 0, -2, -2, 0, 0, 4, 0, 0, 2, 2, -2, 2, 0, 0, -4, -2, -2, 0, -2, -2, 0, -2, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 2, -2, 0, -2, 0, 0, 0, -2, 0, -2, 2, 4, -2, -2, -2, -2, 0, -2, -2, 0, -2, 0, 0, 6, 0, 0, -2, 0, -2, 0, 0, 0, 0, 2, 0, -2, -2, -2, 0, -2, -2, 0, -2, 0, 0, 6]}}
+]
+
+The exact pairing with the T206-W crossing-wall indicator is
+
+[
+\boxed{\langle\alpha_W,x\rangle=-60.}
+]
+
+Additional audit invariants: 151 relative target cells in the T230 support, relative (ell^1)-norm 334, 89 nonzero source-square coefficients, and source (ell^1)-norm 210. The chain reconstruction and both unit tests pass in GitHub Actions.
+
 ## Pairing with the T206-W wall indicator
 
 The finite T206-W wall indicator is the 2-cochain equal to one on the 90 crossing squares and zero on the other relative squares. Its evaluation on the pulled-back cycle is
