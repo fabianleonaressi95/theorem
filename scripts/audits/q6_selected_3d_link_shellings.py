@@ -115,7 +115,7 @@ def is_disk_patch(triangles, tetrahedron):
 
 
 
-def find_shelling(tetrahedra, max_states=250):
+def find_shelling(tetrahedra, max_states=20):
     """Backtracking search for a shelling of a finite tetrahedron complex.
 
     A successful sequence starts with one tetrahedron. Every later tetrahedron
@@ -239,7 +239,7 @@ def audit_selected_3d_link_shellings():
         "backtracking_recovered_3_balls": 0,
         "backtracking_budget_exhausted_states": 0,
         "backtracking_states_explored": 0,
-        "backtracking_budget_per_state": 250,
+        "backtracking_budget_per_state": 20,
         "shelling_certified_3_balls": 0,
         "ambient_3_link_records": 0,
         "unresolved_threshold_states": 0,
@@ -328,7 +328,7 @@ def audit_selected_3d_link_shellings():
                     summary["fixed_order_shelling_certified_3_balls"] += 1
                     summary["shelling_certified_3_balls"] += 1
                 else:
-                    alternative = find_shelling(all_tetra[:end], max_states=250)
+                    alternative = find_shelling(all_tetra[:end], max_states=20)
                     summary["backtracking_states_explored"] += alternative["explored_states"]
                     if alternative["order"] is not None:
                         summary["backtracking_recovered_3_balls"] += 1
