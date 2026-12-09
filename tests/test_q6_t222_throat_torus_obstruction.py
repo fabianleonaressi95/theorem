@@ -17,6 +17,8 @@ class T222ThroatTorusObstructionTests(unittest.TestCase):
             {"minus": 75, "plus": 75, "cross": 90},
         )
         self.assertTrue(result["each_orbit_contains_minus_plus_cross"])
+        self.assertEqual(result["quotient_2_cells"], 15)
+        self.assertEqual(result["squares_per_quotient_cell"], 16)
         self.assertFalse(result["wall_cochain_descends"])
 
 
