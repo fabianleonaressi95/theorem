@@ -53,11 +53,11 @@ assert len(SQUARES) == 240
 
 
 def cube_edges():
-    return tuple(sorted({
-        tuple(sorted((v, v ^ (1 << bit)))
+    return tuple(sorted(
+        tuple(sorted((v, v ^ (1 << bit))))
         for v in CORE for bit in range(N)
         if not ((v >> bit) & 1)
-    }))
+    ))
 
 
 CORE_EDGES = cube_edges()
