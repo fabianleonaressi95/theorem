@@ -1,6 +1,6 @@
 # Q6 permutohedral Batyrev interior-Jacobian dimension theorem
 
-**Status:** exact over the universal coefficient field in degrees one, two, and three. The degree-three relation rank is computed by Giesler's exact face-resolution, not by a floating-point or specialized generic matrix rank.
+**Status:** proved exactly over the universal coefficient field in degrees one, two, and three. The degree-three relation rank is computed by Giesler's exact face-resolution, not by a floating-point or specialized generic matrix rank.
 
 ## 1. Lattice polytope and generic hypersurface
 
