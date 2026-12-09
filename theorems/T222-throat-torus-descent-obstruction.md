@@ -45,7 +45,7 @@ A cochain on \(T^{(2)}\) pulls back to a cochain on \(K\) that is constant on ev
 - a square in \(K_+\), obtained by fixing all four remaining bits to one, on which \(\alpha_W=0\);
 - crossing squares, on which \(\alpha_W=1\).
 
-The audit checks this orbit-by-orbit. Hence \(\alpha_W\) is not in the image of
+The regression audit enumerates all 15 quotient square cells and all 16 source representatives in each fiber, checking that every fiber contains minus, plus, and crossing representatives. Hence \(\alpha_W\) is not in the image of
 \[
 q^*:C^2(T^{(2)};\mathbb R)\longrightarrow C^2(K;\mathbb R).
 \]
