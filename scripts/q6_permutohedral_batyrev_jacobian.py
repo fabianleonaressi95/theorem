@@ -116,7 +116,7 @@ def twice_relative_interior_data() -> dict:
     )
     facet_counts = {}
     for facet in subsets:
-        facet_counts[tuple(i + 1 for i in facet)] = sum(
+        facet_counts[",".join(str(i + 1) for i in facet)] = sum(
             slack(x, facet) == 0
             and all(slack(x, other) > 0 for other in subsets if other != facet)
             for x in points
