@@ -44,7 +44,7 @@ H^2(K,A;\mathbb R)\cong H^2(K',A';\mathbb R).
 ]
 Consequently any already-certified source class ([\alpha_W]\in H^2(K,A)) has a unique transported class in the refined pair. This statement is conditional on the source class being nonzero; T223 does not upgrade the disputed/heterogeneous T206-W source evidence into a new rank certificate.
 
-At cochain level, the refined representative is the subdivision pullback: on each split square its values on the two oriented triangles are inherited from the original square under the subdivision chain map. It is not obtained by declaring an arbitrary independent flux on each sheet.
+At chain level, the subdivision operator sends an oriented crossing square to the sum of its two oriented triangles, $s([v_{00},v_{10},v_{11},v_{01}])=[v_{00},v_{10},v_{01}]+[v_{10},v_{11},v_{01}]$. The shared diagonal cancels in the boundary, so $\partial s=s\partial$ on each split square. The induced cochain map is $s^*$; it assigns the original square's value to each of the two oriented triangles. This is the subdivision pullback, not an independently chosen flux on each sheet.
 
 ## 5. What this construction establishes — and what remains open
 
