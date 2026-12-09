@@ -127,7 +127,8 @@ def subdivision_images(squares):
 def audit():
     edges,squares,d2=build_source_relative_complex()
     assert (len(edges),len(squares))==(96,165)
-    z=t230_fundamental_image()
+    z=Counter({k:v for k,v in t230_fundamental_image().items()
+               if not (k[0]=="sq" and max(map(wt,k[1]))<=3)})
     cell_to_square,kinds=subdivision_images(squares)
 
     # Pull back by the inverse of the explicit T224 subdivision chain map.
