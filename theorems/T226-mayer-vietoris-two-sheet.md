@@ -1,7 +1,7 @@
 # T226 — Mayer–Vietoris homology of the two-sheet Q6 target
 
 **Status:** EXACT CERTIFICATE (integral Mayer–Vietoris chain audit)  
-**Depends on:** T224, T225  
+**Depends on:** [T224](T224-relative-two-sheet-target-chain-map.md), [T225](T225-integral-relative-homology-two-sheet.md)  
 **Audit:** \`audits/q6_t226_mayer_vietoris.py\`  
 **Scope:** the finite cellular union \(D=D_-\cup_I D_+\), with \(I=J(6,3)\). No sphere, torus, or continuum throat is asserted.
 
@@ -123,4 +123,4 @@ This is a distinct relative pair from T225's \((D,A_0)\), even though the same r
 
 The two sheets contribute 20 absolute 2-classes each. The 71 independent cycles of the shared Johnson interface account, through the Mayer–Vietoris connecting morphism, for the remaining 71 classes of \(H_2(D)\). Thus the decomposition explains the exact count \(111=20+20+71\) and identifies the algebraic role of the retained equatorial diagonals.
 
-The splitting \(H_2(D)\cong\mathbb Z^{40}\oplus\mathbb Z^{71}\) is not canonical. No preferred geometric basis, sphere filling, torus quotient, metric, or continuum PSU throat follows from this homology computation.
+The audit is exercised by `tests/test_q6_t226_mayer_vietoris.py`. The splitting \(H_2(D)\cong\mathbb Z^{40}\oplus\mathbb Z^{71}\) is not canonical. No preferred geometric basis, sphere filling, torus quotient, metric, or continuum PSU throat follows from this homology computation.
