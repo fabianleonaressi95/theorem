@@ -1,7 +1,10 @@
 import unittest
 
 from scripts.generate_matrices import build_incidence_data, multiply_is_zero, rank_over_q
-from scripts.q6_graphic_flats import enumerate_graphic_flats
+from scripts.q6_graphic_flats import (
+    count_rank3_graphic_flats,
+    enumerate_graphic_flats,
+)
 
 
 class Q6GraphicFlatEnumeratorTests(unittest.TestCase):
@@ -21,13 +24,20 @@ class Q6GraphicFlatEnumeratorTests(unittest.TestCase):
         self.assertFalse(rows[1]["exact"])
         self.assertTrue(rows[1]["lower_bound"])
 
+    def test_rank_three_exact_block_classification(self):
+        result = count_rank3_graphic_flats()
+        self.assertEqual(
+            result["by_block_type"],
+            {"4": 5_360, "3+2": 168_960, "2+2+2": 986_240},
+        )
+        self.assertEqual(result["count"], 1_160_560)
+        self.assertTrue(result["exact"])
+
     def test_square_boundary_matroid_is_cographic_by_exact_rowspace(self):
         data = build_incidence_data()
         self.assertTrue(multiply_is_zero(data["D1"], data["D0"]))
         self.assertEqual(rank_over_q(data["D0"]), 63)
         self.assertEqual(rank_over_q(data["D1"]), 129)
-        # row(D1) is contained in ker(D0^T); both have dimension 129,
-        # so they are equal to the graph cycle space over Q.
         self.assertEqual(len(data["D1"]), 240)
         self.assertEqual(len(data["D1"][0]), 192)
 
