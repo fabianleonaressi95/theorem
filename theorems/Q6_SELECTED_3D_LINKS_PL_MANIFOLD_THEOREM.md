@@ -48,3 +48,13 @@ A PL 3-manifold with boundary need not be a 3-ball or 3-sphere. The local all-fa
 Nor does (K_{	au,r}) itself equal the desired codimension-zero métro (Usubset M). This theorem recognizes the local 3-dimensional links of ambient 2-faces in the threshold star unions. It does not prove the star-union identities, simultaneous regular-neighborhood structure, boundary and terminal-link conditions, or the homology injections (5')–(6').
 
 **Theorem 9.2 remains open.**
+
+## 5. Reproducibility
+
+The three inputs are independently reproducible:
+
+- Codimension-three disk/sphere gate: `scripts/audits/q6_ambient_codim3_link_disks.py`, workflow run 48215849039.
+- Codimension-two interval gate: `scripts/audits/q6_ambient_codim2_star_link_intervals.py`, workflow run 48212151175.
+- Codimension-one (S^0) gate: `scripts/audits/q6_codim1_link_s0_states.py`, with regression test `tests/test_q6_codim1_link_s0_states.py` and the dedicated workflow in this PR.
+
+The general local-to-global recognition input is [Theorem 2.1](Q6_DIMENSION_INDEPENDENT_PL_LINK_RECOGNITION.md). The new (S^0) audit has a dedicated CI workflow; its status is pending until that workflow completes.
