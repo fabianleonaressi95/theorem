@@ -106,11 +106,22 @@ g=|E(Q_6)|-|V(Q_6)|+1=192-64+1=129.
 \]
 The attaching orientations are consistent; the tetrahedron-orientation propagation audit has no conflict. The 768 further stellar subdivisions are interior PL subdivisions and do not change the manifold or its boundary. Therefore \(H\) is an orientable genus-129 handlebody.
 
+The tetrahedron count is also transparent from the construction: the 64 cone blocks contribute \(64\cdot60=3,840\) tetrahedra; each of the 192 handles starts with 9 tetrahedra, and stellar subdivision of its three middle tetrahedra adds 9, giving 18 per handle; finally, each of the 768 boundary-vertex interior faces is incident to two tetrahedra and its stellar subdivision replaces those two tetrahedra by six, adding 4. Thus
+\[
+f_3(H)=64\cdot60+192\cdot18+768\cdot4=10,368.
+\]
+The remaining entries of the f-vector are obtained by exact enumeration of the distinct simplices in the explicit tetrahedron list.
+
 **(d) Boundary and double.** The explicit boundary audit verifies that \(\partial H\) is connected, every boundary edge has two incident boundary triangles, every boundary vertex link is a circle, and
 \[
 \chi(\partial H)=2048-6912+4608=-256=2-2(129).
 \]
-Thus \(\partial H\) is the closed orientable genus-129 surface. The interior-face subdivisions ensure that every simplex of \(H\) supported entirely on boundary vertices is already in \(\partial H\). Hence two copies of \(H\) glued along their common boundary form an abstract simplicial complex, not merely a \(\Delta\)-complex. The double audit verifies two tetrahedra at every triangle, spherical vertex links, circular edge links, connectedness and orientability. The standard double-of-a-handlebody identity gives
+Thus \(\partial H\) is the closed orientable genus-129 surface. The interior-face subdivisions ensure that every simplex of \(H\) supported entirely on boundary vertices is already in \(\partial H\). Hence two copies of \(H\) glued along their common boundary form an abstract simplicial complex, not merely a \(\Delta\)-complex. The double audit verifies two tetrahedra at every triangle, spherical vertex links, circular edge links, connectedness and orientability. Since the two copies are glued exactly along \(\partial H\), its f-vector follows by inclusion-exclusion:
+\[
+f_i(D(H))=2f_i(H)-f_i(\partial H)\quad(i=0,1,2),\qquad
+f_3(D(H))=2f_3(H).
+\]
+This gives \((5632,26368,41472,20736)\). The standard double-of-a-handlebody identity gives
 \[
 D(H)\cong\#^{129}(S^1\times S^2).
 \]
