@@ -146,10 +146,11 @@ def audit():
     # Each source square maps to a disjoint cell set, so this is an exact inverse.
     reconstructed=Counter()
     for j,q in enumerate(squares):
+        q_words=[bitword(v) for v in q]
         if kinds[j]=="upper-square":
-            add_cell(reconstructed,q,x[j])
+            add_cell(reconstructed,q_words,x[j])
         else:
-            v00,v10,v11,v01=q
+            v00,v10,v11,v01=q_words
             add_cell(reconstructed,(v00,v10,v01),x[j])
             add_cell(reconstructed,(v10,v11,v01),x[j])
     assert reconstructed==z
