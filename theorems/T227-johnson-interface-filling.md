@@ -7,7 +7,7 @@
 **Date:** 2026-12-09  
 **Scope:** a specific filling of the graph I=J(6,3). It is not a closed surface and is not identified with a smooth PSU throat.
 
-For the canonical top filling of the Q6 equatorial Johnson graph J(6,3), the exact f-vector is (20,90,60), every edge has two incident faces, and the vertex links are three disjoint 3-cycles. Its integral homology is H1=Z^26 and H2=Z^15.
+For the specified top filling of the Q6 equatorial Johnson graph J(6,3), the exact f-vector is (20,90,60), every edge has two incident faces, and the vertex links are three disjoint 3-cycles. Its integral homology is H1=Z^26 and H2=Z^15.
 
 ## 1. Construction
 
