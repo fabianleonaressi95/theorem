@@ -55,13 +55,13 @@ For each orbit representative, let \(d_{a,b}\) be the recursively computed degre
 \[
 \boxed{t_{a,b}=T(B_{a,b})=o_b\,d_{a,b}.}
 \]
-The script prints the complete 126-row CSV vector, with no floating-point operations:
+The complete 126-row CSV vector is committed at data/q6_ahk_degree5_chow_vector.csv and is regenerated/checked by the exact script and regression test, with no floating-point operations:
 ~~~bash
 python scripts/q6_ahk_degree5_chow_vector.py
 python -m unittest tests.test_q6_ahk_degree5_chow_vector
 ~~~
 
-Regression test: tests/test_q6_ahk_degree5_chow_vector.py.
+Regression test: tests/test_q6_ahk_degree5_chow_vector.py. The test compares every committed CSV coordinate with the generated vector.
 
 ## 3. Independent top-intersection check
 
