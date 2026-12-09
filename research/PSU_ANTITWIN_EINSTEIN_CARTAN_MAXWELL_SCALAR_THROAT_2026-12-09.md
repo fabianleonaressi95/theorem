@@ -501,3 +501,42 @@ The equations (A.1)–(A.8) reproduce the published one-sheet field equations an
 ### A.7 Source
 
 L. Avilés, O. Valdivia, R. Véliz and C. Vera, arXiv:2605.26360v1, Sec. II, especially Eqs. (2.18)–(2.23), pp. 7–8: [https://arxiv.org/pdf/2605.26360](https://arxiv.org/pdf/2605.26360).
+
+
+## Appendix B — exact sidewise reduction checks (A2)
+
+Assume, and only for this appendix, that the two bulk regions are decoupled in their interiors and each carries precisely the one-sheet action of Section 3. Let
+\[
+C_s(\phi_s,\lambda_s)=
+\frac{\kappa_s(1-\lambda_s)\phi_s}
+{6-\kappa_s\phi_s^2}.
+\]
+On the regular algebraic branch \(6-\kappa_s\phi_s^2\ne0\), the connection equation on each side reduces to
+\[
+T_s^a=C_s\,d\phi_s\wedge e_s^a,
+\qquad s\in\{-,+\}.
+\tag{B.1}
+\]
+
+The following are exact substitutions into (B.1), not numerical fits:
+
+| Test | Substitution | Consequence | Status |
+|---|---|---|---|
+| Canonical Weyl limit | \(\lambda_s=1\) | \(C_s=0\), hence \(T_s^a=0\) | PROVED, on regular branch |
+| Constant scalar | \(d\phi_s=0\) | \(T_s^a=0\) | PROVED, on regular branch |
+| Vanishing scalar | \(\phi_s=0\) | \(C_s=0\), hence \(T_s^a=0\) | PROVED |
+| Deformed, varying scalar | \(\lambda_s\ne1\), \(\phi_s\ne0\), \(d\phi_s\ne0\) | Torsion is generically nonzero if the denominator is finite | CONDITIONAL |
+| Algebraic denominator locus | \(6-\kappa_s\phi_s^2=0\) | Formula (B.1) is undefined; the unreduced connection equation must be analysed | OPEN branch |
+
+For a decoupled pair, these substitutions apply independently to \(s=-\) and \(s=+\). They do not imply \(\lambda_-=\lambda_+\), \(\phi_-=\phi_+\), equality of torsion traces, or any interface continuity law. Such relations require additional interface equations.
+
+### B.1 What this does not establish
+
+The sidewise formula does not survive automatically after adding a coupling \(S_{\mathrm{int}}[e_-,\omega_-,\phi_-;e_+,\omega_+,\phi_+]\) or a nontrivial interface functional. In that case,
+\[
+\frac{\delta(S_-+S_++S_{\mathrm{int}})}
+{\delta\omega_s^{ab}}=0
+\]
+contains the additional term \(\delta S_{\mathrm{int}}/\delta\omega_s^{ab}\), and (B.1) must be re-derived. In particular, a nonzero inter-sheet spin current can source torsion even when the isolated scalar-gradient contribution vanishes.
+
+**A2 outcome:** the decoupled-side limits are checked exactly. The coupled two-sheet torsion equation remains OPEN.
