@@ -7,6 +7,12 @@ then expresses it in the unimodular-pivot basis of ker(d2).
 """
 from collections import Counter
 from itertools import combinations, product
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from audits.q6_t230_orientation_cover_two_sheet_map import (
     FACES, lower_fill, upper_fill, add_cell, wt
