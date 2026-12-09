@@ -1,0 +1,32 @@
+from scripts.audits.q6_selected_3d_link_shellings import (
+    audit_selected_3d_link_shellings,
+    is_disk_patch,
+)
+
+
+def test_tetrahedron_boundary_patches():
+    tetra = (0, 1, 2, 3)
+    faces = [(0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3)]
+    assert is_disk_patch([faces[0]], tetra) is True
+    assert is_disk_patch([faces[0], faces[1]], tetra) is True
+    assert is_disk_patch(faces[:3], tetra) is True
+    assert is_disk_patch(faces, tetra) == "sphere"
+    assert is_disk_patch([], tetra) is False
+    assert is_disk_patch([faces[0], faces[3]], tetra) is False
+
+
+def test_all_selected_3d_link_thresholds_are_accounted_for():
+    report = audit_selected_3d_link_shellings()
+    assert report["ambient_2_faces"] == 54832
+    assert report["proper_threshold_states"] == 192286
+    assert (
+        report["shelling_certified_3_balls"]
+        + report["unresolved_threshold_states"]
+        == report["proper_threshold_states"]
+    )
+    assert report["ambient_3_link_records"] == 54832
+    assert report["status"] in {
+        "PASS_ALL_PROPER_STATES_SHELLABLE_BALLS",
+        "PARTIAL_SHELLING_CERTIFICATE",
+    }
+    assert "not classified as non-balls" in report["scope"]
