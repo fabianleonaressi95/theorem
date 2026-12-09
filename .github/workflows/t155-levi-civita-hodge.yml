@@ -31,9 +31,13 @@ on:
       - "audits/q6_t231_integral_orientation_class_coordinates.py"
       - "audits/q6_t232_orientation_class_divisibility.py"
       - "audits/q6_t233_integral_orthogonal_splitting.py"
+      - "audits/q6_t234_integral_psu_comparison_criterion.py"
+      - "audits/q6_t235_cellular_psu_throat_target.py"
       - "tests/test_q6_t231_integral_orientation_class_coordinates.py"
       - "tests/test_q6_t232_orientation_class_divisibility.py"
       - "tests/test_q6_t233_integral_orthogonal_splitting.py"
+      - "tests/test_q6_t234_integral_psu_comparison_criterion.py"
+      - "tests/test_q6_t235_cellular_psu_throat_target.py"
   workflow_dispatch:
 jobs:
   audit:
