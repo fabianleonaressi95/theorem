@@ -23,6 +23,11 @@ def test_all_selected_3d_link_thresholds_are_accounted_for():
     assert report["full_ambient_sphere_states"] == 54832
     assert report["proper_selected_states"] == 137454
     assert (
+        report["fixed_order_shelling_certified_3_balls"]
+        + report["backtracking_recovered_3_balls"]
+        == report["shelling_certified_3_balls"]
+    )
+    assert (
         report["shelling_certified_3_balls"]
         + report["unresolved_threshold_states"]
         + report["full_ambient_sphere_states"]
