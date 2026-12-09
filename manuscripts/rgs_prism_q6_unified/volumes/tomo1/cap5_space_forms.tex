@@ -1,0 +1,194 @@
+%=====================================================================
+%  CAPITOLO 5 -- Spherical space forms e la sfera di Poincaré
+%=====================================================================
+\chapter{Spherical space forms and the Poincar\'e homology sphere}
+\label{ch5}
+
+\section{Space forms}
+
+\begin{definition}[Spherical space form]
+A \emph{3-dimensional spherical space form} is a quotient
+\(M=\Gamma\backslash S^3\) where \(\Gamma\subset SO(4)\) is a
+finite group acting freely on the unit \(3\)-sphere
+\(S^3\subset\mathbb R^4\). Equivalently \(M=S^3/\Gamma\) with
+\(\Gamma\) acting freely and isometrically.
+\end{definition}
+
+\begin{theorem}[Fundamental group of a space form]
+\label{thm:pi1}
+If \(M=S^3/\Gamma\) with \(\Gamma\) acting freely, then
+\(\pi_1(M)\cong\Gamma\). In particular every spherical
+\(3\)-manifold is a \(K(\Gamma,1)\) up to the universal cover
+\(S^3\), and its homology is computed by the group homology of
+\(\Gamma\) with \(\mathbb Z\)-coefficients in degrees \(\le3\).
+\end{theorem}
+
+\begin{proof}
+The quotient map \(S^3\to M\) is a covering projection because
+\(\Gamma\) acts freely and properly discontinuously (finite group,
+free isometric action). Since \(S^3\) is simply connected, the
+deck group of the universal cover is \(\Gamma\), and the standard
+theorem on covering spaces gives
+\(\pi_1(M)\cong\Gamma\) (Hatcher, \emph{Algebraic Topology},
+Prop.~1.39). The homology statement follows from the Cartan--Leray
+spectral sequence or, in low degrees, from the Hopf exact sequence
+and Poincar\'e duality for closed orientable \(3\)-manifolds.
+\hfill\(\square\)
+\end{proof}
+
+\section{The Poincar\'e homology sphere}
+
+\begin{definition}[The Poincar\'e sphere]
+The \emph{Poincar\'e homology sphere} (Poincar\'e dodecahedral
+space) is
+\[
+\Sigma=\frac{S^3}{2I},
+\]
+where \(2I\subset SU(2)\cong S^3\) acts on itself by left
+multiplication (equivalently, \(2I\) acts on \(S^3\) via the
+left-regular representation inside \(SO(4)\cong(SU(2)\times
+SU(2))/\{\pm1\}\)).
+\end{definition}
+
+\begin{theorem}[Homology of \(\Sigma\)]\label{thm:poincare-homology}
+\(\Sigma\) is a closed orientable \(3\)-manifold with
+\[
+H_0(\Sigma;\mathbb Z)\cong\mathbb Z,\qquad
+H_1(\Sigma;\mathbb Z)=0,\qquad
+H_2(\Sigma;\mathbb Z)=0,\qquad
+H_3(\Sigma;\mathbb Z)\cong\mathbb Z,
+\]
+i.e.\ it is a \emph{homology sphere}: its integral homology equals
+that of \(S^3\), although \(\pi_1(\Sigma)\cong2I\) is nontrivial.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:pi1}, \(\pi_1(\Sigma)\cong2I\). For a closed
+orientable \(3\)-manifold, \(H_1(M;\mathbb Z)\cong
+\pi_1(M)^{\mathrm{ab}}\) (Hurewicz + universal coefficients). Now
+\(2I\) is perfect (Theorem~\ref{thm:2I}), so
+\(2I^{\mathrm{ab}}=2I/[2I,2I]=0\), whence \(H_1=0\). By Poincar\'e
+duality \(H_2\cong H^1\cong\operatorname{Hom}(H_1,\mathbb Z)
+\oplus\operatorname{Ext}(H_0,\mathbb Z)=0\). \(H_0\cong\mathbb Z\)
+since \(\Sigma\) is connected, and \(H_3\cong\mathbb Z\) since
+\(\Sigma\) is closed, orientable and connected. \hfill\(\square\)
+\end{proof}
+
+\begin{remark}[Why it matters for the programme]
+The Poincar\'e sphere is the smallest spherical space form with
+nonabelian fundamental group and trivial first homology: it is the
+simplest closed \(3\)-manifold that is a homology sphere but not
+simply connected. Its Laplace spectrum is computable exactly by
+the Molien series of \(2I\) (Section~\ref{sec:molien}), making it
+the natural benchmark against which any discrete spectral
+construction --- Q6, PRISM --- can be compared. This is the role
+assigned to it in records S011--S013 and T010.
+\end{remark}
+
+\begin{theorem}[Alternative description]
+\label{thm:poincare-E8}
+\(\Sigma=S^3/2I\) is diffeomorphic to the link of the simple
+singularity of type \(E_8\): the intersection of
+\(S^5\subset\mathbb C^3\) with the complex hypersurface
+\(\{z_1^2+z_2^3+z_3^5=0\}\). This is the geometric content of the
+McKay correspondence at \(2I\).
+\end{theorem}
+
+\begin{proof}[Proof status]
+This is the classical identification of spherical space forms
+associated to binary polyhedral groups with links of Du Val
+singularities: \(S^3/2T\), \(S^3/2O\), \(S^3/2I\) are the links of
+the \(E_6,E_7,E_8\) singularities respectively (Du Val 1934;
+see also Slodowy, \emph{LNM} 815). It is a theorem \EST{} that we
+cite; the programme's records S011--S013 verify the spectral
+consequences. \hfill\(\square\)
+\end{proof}
+
+\section{The Molien series and the spectrum}
+\label{sec:molien}
+
+\begin{definition}[Molien series]
+Let \(\Gamma\) be a finite group acting on a finite-dimensional
+complex vector space \(V\) via \(\rho:\Gamma\to GL(V)\). The
+\emph{Molien series} of the invariant ring \(\mathbb C[V]^\Gamma\)
+is
+\[
+M_\Gamma(t)=\frac{1}{|\Gamma|}\sum_{g\in\Gamma}
+\frac{1}{\det\bigl(I-t\,\rho(g)\bigr)}
+=\sum_{k\ge0}\dim\bigl(\operatorname{Sym}^kV^*\bigr)^\Gamma\,t^k .
+\]
+\end{definition}
+
+\begin{theorem}[Molien's theorem]
+\label{thm:molien}
+The second equality in the definition holds: the Molien series is
+the Hilbert series of the invariant ring. Moreover, for a finite
+subgroup \(\Gamma\subset SU(2)\) acting on \(S^3\subset\mathbb
+C^2\), the scalar Laplace spectrum of \(S^3/\Gamma\) is obtained
+from the multiplicities
+\[
+m_\ell=\dim\bigl(\operatorname{Sym}^{\ell}\mathbb C^2\bigr)^\Gamma
+\]
+of \(\Gamma\)-invariants in the space of homogeneous harmonic
+polynomials of degree \(\ell\); the eigenvalue
+\(\lambda_\ell=\ell(\ell+2)\) occurs with multiplicity \(m_\ell\).
+\end{theorem}
+
+\begin{proof}
+The Molien formula is proved by expanding each determinant as a
+geometric series and averaging over \(\Gamma\): the coefficient of
+\(t^k\) in \(M_\Gamma(t)\) equals
+\(\frac{1}{|\Gamma|}\sum_g\operatorname{tr}\operatorname{Sym}^k\rho^*(g)
+=\dim(\operatorname{Sym}^kV^*)^\Gamma\) by the standard
+averaging/projection formula for finite groups.
+
+For the spectral statement: the Laplacian on \(S^3\) has
+eigenvalues \(\ell(\ell+2)\), \(\ell=0,1,2,\dots\), with
+eigenspace the space \(\mathcal H_\ell\) of homogeneous harmonic
+polynomials of degree \(\ell\) on \(\mathbb R^4\), of dimension
+\((\ell+1)^2\). Restricting to functions on \(S^3\) invariant under
+\(\Gamma\) selects the \(\Gamma\)-invariant subspace; since
+\(\Gamma\subset SU(2)\) acts \(\mathbb C\)-linearly on
+\(\mathbb C^2\), the relevant harmonics organize into
+\(\operatorname{Sym}^{\ell}\mathbb C^2\)-type modules, and the
+invariant multiplicity is exactly the coefficient of the Molien
+series (Ikeda 1995; Lehoucq--Uzan--Weeks 2003). \hfill\(\square\)
+\end{proof}
+
+\begin{remark}[Certificate status]
+For \(\Gamma=2I\), the Molien series is a rational function with
+integer coefficients that can be computed exactly from the
+character table of \(2I\); the dedicated record
+\texttt{poincare\_s3\_2i\_multiplicities}
+evaluates it and gives an \texttt{EXACT\_CERTIFICATE} for the
+scalar multiplicities \(m_\ell\). We do not reproduce the
+coefficients here: an unverified table would violate the
+discipline of this volume, and the certificate is the authoritative
+source.
+\end{remark}
+
+\section{Dirac spectrum on space forms}
+
+\begin{theorem}[Dirac spectrum on \(S^3/\Gamma\), status]
+\label{thm:dirac-sf}
+For a finite \(\Gamma\subset SU(2)\) acting freely on \(S^3\), the
+Dirac operator on the spinor bundle of \(S^3/\Gamma\) has spectrum
+obtained by restricting the \(SU(2)\)-spinor spectrum of \(S^3\)
+to \(\Gamma\)-invariants; the eigenvalues are
+\(\pm(\ell+\tfrac32)\) with multiplicities given by dimensions of
+\(\Gamma\)-invariant subspaces of the spin-\((\ell+\tfrac12)\)
+modules. For \(\Gamma=2I\) the first positive eigenvalue and its
+multiplicity are certified exactly in the programme's spectral
+records.
+\end{theorem}
+
+\begin{proof}[Proof status]
+The Dirac spectrum of round \(S^3\) is classical (B\"ar 1996):
+\(\operatorname{Spec}D=\{\pm(\ell+\tfrac32):\ell\ge0\}\) with
+multiplicity \((\ell+1)(\ell+2)\). The quotient by a freely acting
+finite group selects invariant spinors; the computation reduces to
+the \(2I\) character table, certified in the records
+\texttt{[EXACT\_CERTIFICATE]}. We state the theorem \PROV{} at the
+level of this reduction and cite B\"ar for the \(S^3\) spectrum.
+\hfill\(\square\)
+\end{proof}

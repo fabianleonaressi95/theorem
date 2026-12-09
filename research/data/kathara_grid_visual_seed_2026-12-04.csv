@@ -1,0 +1,16 @@
+node_id,x_px,y_px,sigma_px,source_image_width_px,source_image_height_px,source_kind
+1,255,427,5,512,512,secondary_preview_visual_estimate
+2,255,381,5,512,512,secondary_preview_visual_estimate
+3,154,329,5,512,512,secondary_preview_visual_estimate
+4,356,329,5,512,512,secondary_preview_visual_estimate
+5,255,284,5,512,512,secondary_preview_visual_estimate
+6,154,233,5,512,512,secondary_preview_visual_estimate
+7,356,233,5,512,512,secondary_preview_visual_estimate
+8,255,188,5,512,512,secondary_preview_visual_estimate
+9,154,137,5,512,512,secondary_preview_visual_estimate
+10,356,137,5,512,512,secondary_preview_visual_estimate
+11,255,96,5,512,512,secondary_preview_visual_estimate
+12,255,41,5,512,512,secondary_preview_visual_estimate
+Rajna,255,137,5,512,512,secondary_preview_visual_estimate_bridge_point
+AzurA,255,233,5,512,512,secondary_preview_visual_estimate_bridge_point
+Eumbi,255,329,5,512,512,secondary_preview_visual_estimate_bridge_point

@@ -1,0 +1,246 @@
+name: Vesica Jitterbug 3D frame transport audit
+
+on:
+  push:
+    branches:
+      - "vesica-jitterbug-joint-ray-transport-v2-2026-12-03"
+      - "research/stachel-case3-degeneracy-audit-2026-12-03"
+      - "research/case3-panel-lift-constraints-2026-12-03"
+      - "research/case3-local-frame-hessian-2026-12-03"
+      - "research/case3-generic-static-lift-scan-2026-12-03"
+      - "research/case3-quadratic-panel-metric-solver-2026-12-03"
+      - "research/mt-second-order-integrability-2026-12-04"
+      - "research/64tg-gray-harmonic-lift-2026-12-04"
+      - "research/64tg-radial-cone-ci-2026-12-04"
+      - "research/64tg-constrained-lift-2026-12-04"
+    paths:
+      - "scripts/audit_vesica_jitterbug_joint_transport.py"
+      - "tests/test_vesica_jitterbug_joint_transport.py"
+      - "scripts/audit_vesica_jitterbug_kinematic_connection.py"
+      - "tests/test_vesica_jitterbug_kinematic_connection.py"
+      - "scripts/audit_vesica_jitterbug_body_pin_constraints.py"
+      - "tests/test_vesica_jitterbug_body_pin_constraints.py"
+      - "scripts/audit_vesica_jitterbug_second_order_integrability.py"
+      - "tests/test_vesica_jitterbug_second_order_integrability.py"
+      - "scripts/audit_vesica_jitterbug_stachel_reconstruction.py"
+      - "tests/test_vesica_jitterbug_stachel_reconstruction.py"
+      - "scripts/audit_vesica_jitterbug_revolute_jacobian.py"
+      - "tests/test_vesica_jitterbug_revolute_jacobian.py"
+      - "scripts/audit_vesica_jitterbug_mechanical_transport.py"
+      - "tests/test_vesica_jitterbug_mechanical_transport.py"
+      - "scripts/audit_vesica_jitterbug_finite_transport.py"
+      - "tests/test_vesica_jitterbug_finite_transport.py"
+      - "scripts/audit_vesica_jitterbug_stachel_mt_reconstruction.py"
+      - "tests/test_vesica_jitterbug_stachel_mt_reconstruction.py"
+      - "scripts/audit_vesica_jitterbug_mt_revolute_jacobian.py"
+      - "tests/test_vesica_jitterbug_mt_revolute_jacobian.py"
+      - "scripts/audit_vesica_jitterbug_branch_separation.py"
+      - "tests/test_vesica_jitterbug_branch_separation.py"
+      - "scripts/audit_vesica_jitterbug_case3_spherical_graph.py"
+      - "tests/test_vesica_jitterbug_case3_spherical_graph.py"
+      - "scripts/audit_vesica_jitterbug_stachel_case3_graph.py"
+      - "scripts/audit_vesica_jitterbug_case3_panel_lift.py"
+      - "scripts/audit_vesica_jitterbug_case3_lift_jacobian.py"
+      - "tests/test_vesica_jitterbug_stachel_case3_graph.py"
+      - "tests/test_vesica_jitterbug_case3_panel_lift.py"
+      - "tests/test_vesica_jitterbug_case3_lift_jacobian.py"
+      - "scripts/audit_vesica_jitterbug_case3_second_order.py"
+      - "tests/test_vesica_jitterbug_case3_second_order.py"
+      - "scripts/audit_vesica_jitterbug_case3_generic_lift_scan.py"
+      - "scripts/audit_vesica_jitterbug_case3_metric_solver.py"
+      - "tests/test_vesica_jitterbug_case3_metric_solver.py"
+      - "tests/test_vesica_jitterbug_case3_generic_lift_scan.py"
+      - "scripts/audit_vesica_jitterbug_mt_second_order.py"
+      - "tests/test_vesica_jitterbug_mt_second_order.py"
+      - "audits/64tg-gray-harmonic-lift-2026-12-04"
+      - "audits/audit_64tg_gray_harmonic_lift.py"
+      - "audits/audit_64tg_radial_cone_lift.py"
+      - "audits/audit_64tg_constrained_lift.py"
+      - "tests/test_64tg_constrained_lift.py"
+      - "audits/audit_wd5_q6_jitterbug_symmetry.py"
+      - "tests/test_64tg_gray_harmonic_lift.py"
+      - "tests/test_64tg_radial_cone_lift.py"
+      - "tests/test_wd5_q6_jitterbug_symmetry.py"
+      - "tests/test_64tg_gray_harmonic_lift.py"
+      - "data/64tg_fcc_coordinates.json"
+      - "audits/jitterbug_gray_kinematics.py"
+      - "scripts/audit_vesica_jitterbug_case3_panel_lift_multistart.py"
+      - "tests/test_vesica_jitterbug_case3_panel_lift_multistart.py"
+      - "scripts/audit_vesica_jitterbug_revolute_linkage_model.py"
+      - "tests/test_vesica_jitterbug_revolute_linkage_model.py"
+      - ".github/workflows/vesica-jitterbug-frame-transport.yml"
+  pull_request:
+    paths:
+      - "audits/jitterbug_panel_frames.py"
+      - "audits/jitterbug_gray_kinematics.py"
+      - "scripts/audit_vesica_c6_jitterbug_panel_cycle.py"
+      - "scripts/audit_vesica_jitterbug_frame_transport.py"
+      - "scripts/audit_vesica_jitterbug_joint_transport.py"
+      - "tests/test_vesica_c6_jitterbug_panel_cycle.py"
+      - "tests/test_vesica_jitterbug_frame_transport.py"
+      - "tests/test_vesica_jitterbug_joint_transport.py"
+      - "tests/test_vesica_c6_jitterbug_panel_cycle.py"
+      - "tests/test_vesica_jitterbug_frame_transport.py"
+      - "tests/test_vesica_jitterbug_joint_transport.py"
+      - "scripts/audit_vesica_jitterbug_kinematic_connection.py"
+      - "tests/test_vesica_jitterbug_kinematic_connection.py"
+      - "scripts/audit_vesica_jitterbug_body_pin_constraints.py"
+      - "tests/test_vesica_jitterbug_body_pin_constraints.py"
+      - "scripts/audit_vesica_jitterbug_second_order_integrability.py"
+      - "tests/test_vesica_jitterbug_second_order_integrability.py"
+      - "scripts/audit_vesica_jitterbug_revolute_linkage_model.py"
+      - "tests/test_vesica_jitterbug_revolute_linkage_model.py"
+      - "tests/test_vesica_c6_jitterbug_panel_cycle.py"
+      - "tests/test_vesica_jitterbug_frame_transport.py"
+      - "scripts/audit_vesica_jitterbug_mechanical_transport.py"
+      - "tests/test_vesica_jitterbug_mechanical_transport.py"
+      - "scripts/audit_vesica_jitterbug_finite_transport.py"
+      - "tests/test_vesica_jitterbug_finite_transport.py"
+      - "scripts/audit_vesica_jitterbug_stachel_mt_reconstruction.py"
+      - "tests/test_vesica_jitterbug_stachel_mt_reconstruction.py"
+      - "scripts/audit_vesica_jitterbug_mt_revolute_jacobian.py"
+      - "tests/test_vesica_jitterbug_mt_revolute_jacobian.py"
+      - "scripts/audit_vesica_jitterbug_branch_separation.py"
+      - "tests/test_vesica_jitterbug_branch_separation.py"
+      - "scripts/audit_vesica_jitterbug_case3_spherical_graph.py"
+      - "tests/test_vesica_jitterbug_case3_spherical_graph.py"
+      - "scripts/audit_vesica_jitterbug_stachel_case3_graph.py"
+      - "scripts/audit_vesica_jitterbug_case3_panel_lift.py"
+      - "scripts/audit_vesica_jitterbug_case3_lift_jacobian.py"
+      - "tests/test_vesica_jitterbug_stachel_case3_graph.py"
+      - "tests/test_vesica_jitterbug_case3_panel_lift.py"
+      - "tests/test_vesica_jitterbug_case3_lift_jacobian.py"
+      - "scripts/audit_vesica_jitterbug_case3_second_order.py"
+      - "tests/test_vesica_jitterbug_case3_second_order.py"
+      - "scripts/audit_vesica_jitterbug_case3_panel_lift_multistart.py"
+      - "tests/test_vesica_jitterbug_case3_panel_lift_multistart.py"
+      - "audits/audit_64tg_gray_harmonic_lift.py"
+      - "audits/audit_64tg_constrained_lift.py"
+      - "tests/test_64tg_constrained_lift.py"
+      - "tests/test_64tg_gray_harmonic_lift.py"
+      - "data/64tg_fcc_coordinates.json"
+      - "audits/jitterbug_gray_kinematics.py"
+      - ".github/workflows/vesica-jitterbug-frame-transport.yml"
+  workflow_dispatch:
+
+jobs:
+  vesica-jitterbug-frame-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numerical dependency
+        run: python -m pip install --upgrade pip numpy scipy mpmath pytest sympy
+      - name: Run exact C6 panel-cycle audit
+        run: python scripts/audit_vesica_c6_jitterbug_panel_cycle.py
+      - name: Run 3D frame transport audit
+        run: python scripts/audit_vesica_jitterbug_frame_transport.py --ds 0.02
+      - name: Run candidate point-joint transport audit (ds=0.02)
+        run: python scripts/audit_vesica_jitterbug_joint_transport.py --ds 0.02
+      - name: Check candidate transport sampling refinement (ds=0.01)
+        run: python scripts/audit_vesica_jitterbug_joint_transport.py --ds 0.01
+      - name: Check candidate transport sampling refinement (ds=0.005)
+        run: python scripts/audit_vesica_jitterbug_joint_transport.py --ds 0.005
+      - name: Reconstruct panel angular velocities and audit point-joint constraints
+        run: python scripts/audit_vesica_jitterbug_kinematic_connection.py --ds 0.02
+      - name: Audit full rigid-panel and point-joint constraint Jacobian
+        run: python scripts/audit_vesica_jitterbug_body_pin_constraints.py --ds 0.02
+      - name: Audit second-order integrability of internal mechanisms
+        run: python scripts/audit_vesica_jitterbug_second_order_integrability.py --ds 0.02
+      - name: Audit literature-derived revolute-linkage architecture and mobility count
+        run: python scripts/audit_vesica_jitterbug_revolute_linkage_model.py
+      - name: Run candidate point-joint transport audit
+        run: python scripts/audit_vesica_jitterbug_joint_transport.py --ds 0.02
+      - name: Reconstruct Stachel HEUREKA hinge axes analytically
+        run: python scripts/audit_vesica_jitterbug_stachel_reconstruction.py --all-samples
+      - name: Audit full 20-body / 24-revolute-joint Jacobian along Stachel M_O
+        run: python scripts/audit_vesica_jitterbug_revolute_jacobian.py --all-samples
+      - name: Extract mechanical hinge rates and compare centroid-ray axes
+        run: python scripts/audit_vesica_jitterbug_mechanical_transport.py
+      - name: Integrate finite HEUREKA body twists and audit panel-frame cocycles
+        run: python scripts/audit_vesica_jitterbug_finite_transport.py
+      - name: Reconstruct Stachel tetrahedral M_T branch and audit its landmarks
+        run: python scripts/audit_vesica_jitterbug_stachel_mt_reconstruction.py --all-samples
+      - name: Audit full 20-body / 24-revolute-joint Jacobian along Stachel M_T
+        run: python scripts/audit_vesica_jitterbug_mt_revolute_jacobian.py --all-samples
+      - name: Prove M_O/M_T separation by panel-plane multiplicity
+        run: python scripts/audit_vesica_jitterbug_branch_separation.py --all-samples
+      - name: Audit Stachel Case-3 spherical graph quotient and generic mobility
+        run: python scripts/audit_vesica_jitterbug_case3_spherical_graph.py
+# M_T branch-separation follow-up: run the geometric invariant on PR changes.
+      - name: Audit Stachel Case 3 spherical-graph quotient (no mechanical DOF inference)
+        run: python scripts/audit_vesica_jitterbug_stachel_case3_graph.py
+      - name: Assemble Stachel Case 3 rigid-panel lift constraints
+        run: python scripts/audit_vesica_jitterbug_case3_panel_lift.py
+      - name: Run Case-3 panel-lift assembly tests
+        run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_panel_lift.py" -v
+      - name: Audit exact Case-3 lift and full mechanical Jacobian
+        run: python scripts/audit_vesica_jitterbug_case3_lift_jacobian.py
+      - name: Run Case-3 lift Jacobian tests
+        run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_lift_jacobian.py" -v
+      - name: Reconstruct local DAP frames and evaluate Case-3 second-order obstruction
+        run: python scripts/audit_vesica_jitterbug_case3_second_order.py
+      - name: Test Case-3 nonlinear closure and Hessian projection
+        run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_second_order.py" -v
+      - name: Screen generic Case-3 graph and panel-incidence configurations
+        run: python scripts/audit_vesica_jitterbug_case3_generic_lift_scan.py --grid 5
+      - name: Test generic Case-3 graph and panel-incidence screen
+        run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_generic_lift_scan.py" -v
+      - name: Solve Case-3 quadratic panel metric feasibility search
+        run: python scripts/audit_vesica_jitterbug_case3_metric_solver.py --grid 3 --starts 6 --max-nfev 300
+      - name: Test Case-3 quadratic panel metric solver
+        run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_metric_solver.py" -v
+      - name: Audit second-order compatibility on Stachel M_T tetrahedral branch
+        run: python scripts/audit_vesica_jitterbug_mt_second_order.py
+      - name: Test M_T second-order compatibility and step refinement
+        run: python -m unittest discover -s tests -p "test_vesica_jitterbug_mt_second_order.py" -v
+      - name: Audit full 64-TG graph-harmonic lift along Gray Jitterbug path
+        run: python audits/audit_64tg_gray_harmonic_lift.py --output 64tg-gray-harmonic-lift-report.json
+      - name: Upload full 64-TG lift report
+        uses: actions/upload-artifact@v4
+        with:
+          name: 64tg-gray-harmonic-lift-report
+          path: 64tg-gray-harmonic-lift-report.json
+      - name: Test full 64-TG harmonic lift and cell orientation diagnostics
+        run: python -m unittest discover -s tests -p "test_64tg_gray_harmonic_lift.py" -v
+      # Separate radial-cone candidate; report retained as an artifact for inspection.
+      - name: Audit radial-cone extension of full 64-TG
+        run: python audits/audit_64tg_radial_cone_lift.py --output 64tg-radial-cone-report.json
+      - name: Upload radial-cone lift report
+        uses: actions/upload-artifact@v4
+        with:
+          name: 64tg-radial-cone-report
+          path: 64tg-radial-cone-report.json
+      - name: Test radial-cone extension and cell orientation diagnostics
+        run: python -m unittest discover -s tests -p "test_64tg_radial_cone_lift.py" -v
+      # The geometric W(D3) representation uses a parity compensator in coordinate four.
+      # The orbit-parameter action remains an explicit open check; do not assume full O-equivariance.
+      # Nonlinear orientation-constrained candidate; infeasibility is recorded as a research result, not hidden.
+      - name: Solve orientation-constrained 64-TG lift along Gray path
+        run: python audits/audit_64tg_constrained_lift.py --ds 0.02 --maxiter 250 --output 64tg-constrained-lift-report.json || test $? -eq 2
+      - name: Upload constrained 64-TG lift report
+        uses: actions/upload-artifact@v4
+        with:
+          name: 64tg-constrained-lift-report
+          path: 64tg-constrained-lift-report.json
+      - name: Test constrained 64-TG lift feasibility on initial continuation frames
+        run: python -m unittest discover -s tests -p "test_64tg_constrained_lift.py" -v
+      # The geometric W(D3) representation uses a parity compensator in coordinate four.
+      # The orbit-parameter action remains an explicit open check; do not assume full O-equivariance.
+      # Physical edge-orbit partition is tested separately from the quadratic-form action on w.
+      - name: Audit exact W(D5) to Q6 to W(D3) Jitterbug symmetry bridge
+        run: python audits/audit_wd5_q6_jitterbug_symmetry.py
+      - name: Test Weyl group orders, Q6 orbits and Jitterbug equivariance
+        run: python -m unittest discover -s tests -p "test_wd5_q6_jitterbug_symmetry.py" -v
+      - name: Test deterministic Case-3 multistart panel-lift scan
+        run: python -m unittest discover -s tests -p "test_vesica_jitterbug_case3_panel_lift_multistart.py" -v
+      - name: Smoke-test Case-3 multistart scan
+        run: python scripts/audit_vesica_jitterbug_case3_panel_lift_multistart.py --offsets 0.0 --seeds 2 --max-iter 8
+      - name: Run Case-3 multistart parameter grid
+        run: python scripts/audit_vesica_jitterbug_case3_panel_lift_multistart.py --offsets -0.25 0.0 0.25 --seeds 4 --max-iter 160
+      - name: Run Vesica/Jitterbug regression tests
+        run: python -m unittest discover -s tests -p "test_vesica_*jitterbug*.py" -v
+
+# Finite transport follow-up: run on the updated integration audit.

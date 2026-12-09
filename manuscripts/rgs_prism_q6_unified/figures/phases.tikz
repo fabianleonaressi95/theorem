@@ -1,0 +1,14 @@
+% Three-phase phasor geometry and the Vesica chord (TikZ, reproducible)
+\begin{tikzpicture}[scale=1.1,line cap=round,line join=round]
+  \def\R{1.6}
+  % three unit phasors at 120 degrees
+  \coordinate (O) at (0,0);
+  \coordinate (P0) at (\R,0);
+  \coordinate (P1) at ({\R*cos(120)},{\R*sin(120)});
+  \coordinate (P2) at ({\R*cos(240)},{\R*sin(240)});
+  \draw[->,thick] (O)--(P0) node[right]{$z_0$};
+  \draw[->,thick] (O)--(P1) node[above left]{$z_1$};
+  \draw[->,thick] (O)--(P2) node[below left]{$z_2$};
+  \draw[thick] (P0)--(P1)--(P2)--cycle;
+  \node at (0,-2.6) {$|z_j-z_k|=\sqrt3\,R$};
+\end{tikzpicture}

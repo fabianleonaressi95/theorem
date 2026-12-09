@@ -1,0 +1,29 @@
+name: Vesica relative-frame SO3 transport
+on:
+  push:
+    paths:
+      - "scripts/audit_vesica_relative_frame_so3_transport.py"
+      - "scripts/audit_vesica_jitterbug_mechanical_transport.py"
+      - "scripts/audit_vesica_jitterbug_revolute_jacobian.py"
+      - "scripts/audit_vesica_jitterbug_stachel_reconstruction.py"
+      - "tests/test_vesica_relative_frame_so3_transport.py"
+      - ".github/workflows/vesica-relative-frame-so3-transport.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_vesica_relative_frame_so3_transport.py"
+      - "scripts/audit_vesica_jitterbug_mechanical_transport.py"
+      - "scripts/audit_vesica_jitterbug_revolute_jacobian.py"
+      - "scripts/audit_vesica_jitterbug_stachel_reconstruction.py"
+      - "tests/test_vesica_relative_frame_so3_transport.py"
+      - ".github/workflows/vesica-relative-frame-so3-transport.yml"
+jobs:
+  relative-frame-transport:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy pytest
+      - run: python scripts/audit_vesica_relative_frame_so3_transport.py
+      - run: python -m pytest -q tests/test_vesica_relative_frame_so3_transport.py

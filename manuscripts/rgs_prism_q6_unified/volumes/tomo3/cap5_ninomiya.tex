@@ -1,0 +1,131 @@
+%=====================================================================
+%  CAPITOLO 5 -- Il teorema di Nielsen--Ninomiya
+%=====================================================================
+\chapter{The Nielsen--Ninomiya no-go theorem}
+\label{ch:ninomiya}
+
+One of the deepest obstructions in lattice field theory is the
+Nielsen--Ninomiya theorem: a local, Hermitian, translation-
+invariant lattice Dirac operator with the correct continuum
+limit necessarily exhibits fermion doubling. This chapter states
+the theorem precisely, explains the mechanism, and records the
+standard evasion (Wilson fermions) and its cost.
+
+\section{Statement}
+
+\begin{definition}[Admissible lattice Dirac operator]
+A lattice Dirac operator \(D\) on \(\ell^2(\mathbb Z^d)\otimes
+\mathbb C^4\) is \emph{admissible} if:
+\begin{enumerate}
+\item \textbf{Locality:} \(D_{xy}=0\) for \(|x-y|\) larger than a
+  fixed range;
+\item \textbf{Hermiticity:} \(D=D^{*}\);
+\item \textbf{Translation invariance:} \(D\) commutes with
+  lattice translations;
+\item \textbf{Correct continuum limit:} as the lattice spacing
+  \(a\to0\), \(D\to i\gamma^\mu\partial_\mu\) on smooth fields.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Nielsen--Ninomiya]
+\label{thm:nn}
+No admissible lattice Dirac operator can be simultaneously
+chirally symmetric: \(\{D,\gamma_5\}=0\) is incompatible with
+conditions (1)--(4). Equivalently, any admissible \(D\) has
+eigenvalue branches that cross zero an even number of times in
+the Brillouin zone, producing fermion doublers.
+\end{theorem}
+
+\begin{proof}[Proof mechanism --- status \STATUS{sketch}]
+In momentum space, translation invariance and locality give
+\(D(p)=\sum_{n\in\mathbb Z^d,\,|n|\le R}D_ne^{ip\cdot n}\), a
+trigonometric matrix polynomial on the Brillouin zone
+\(B=(-\pi,\pi]^d\). Chiral symmetry \(\{D,\gamma_5\}=0\) makes
+\(D(p)\) off-diagonal in the chiral basis; Hermiticity makes its
+eigenvalues real. The continuum limit forces a single zero at
+\(p=0\). The topological content: the map
+\(p\mapsto\widehat D(p)/|\widehat D(p)|\) from the Brillouin
+torus \(T^d\) to the space of Dirac matrices has a winding number
+that must be odd to reproduce one Weyl fermion; but periodicity
+of the Brillouin zone forces the total winding to vanish
+(Nielsen--Ninomiya 1981, homotopy proof; the intuitive version
+uses the fact that a periodic real function on a circle has an
+even number of zeros). Hence at least one additional zero ---
+a doubler --- must exist. The full homotopy-theoretic proof is
+in the original papers; we state the theorem with its mechanism
+indicated.
+\hfill\(\square\)
+\end{proof}
+
+\begin{remark}[The four conditions are all necessary]
+Dropping any one condition evades the theorem:
+\begin{itemize}
+\item \textbf{Non-locality} (e.g.\ overlap fermions, Neuberger)
+  restores chiral symmetry at the cost of an exponentially
+  decaying but infinite-range kernel;
+\item \textbf{Non-Hermiticity} (e.g.\ certain domain-wall or
+  complex-action formulations) changes the spectral problem;
+\item \textbf{Breaking translation invariance} (e.g.\ disordered
+  or aperiodic lattices) removes the Brillouin-zone argument;
+\item \textbf{Accepting the wrong continuum limit} is not a
+  solution but an acknowledgment of doublers.
+\end{itemize}
+\end{remark}
+
+\section{The Wilson solution and its cost}
+
+\begin{definition}[Wilson fermion]
+The Wilson Dirac operator adds an irrelevant dimension-5 operator
+\[
+D_W=D_{\mathrm{naive}}-\frac{r}{2}a\,\Delta ,
+\]
+where \(\Delta\) is the lattice Laplacian and \(r>0\) the Wilson
+parameter. The Laplacian term gives the doublers a mass of order
+\(1/a\), lifting them out of the low-energy spectrum.
+\end{definition}
+
+\begin{theorem}[Wilson term lifts doublers]
+\label{thm:wilson}
+For \(r>0\), the Wilson term contributes \(m(p)=r\sum_\mu(1-\cos
+p_\mu)/a\) to the effective mass; at each doubler momentum
+\(p_\mu=\pi\) this is nonzero (\(\sim r/a\)), while at \(p=0\) it
+vanishes. Thus doublers acquire masses \(O(1/a)\) and decouple in
+the continuum limit.
+\end{theorem}
+
+\begin{proof}
+At a corner of the Brillouin zone where \(n_\mu\) components of
+\(p\) equal \(\pi\), \(\sum_\mu(1-\cos p_\mu)=2n_\mu>0\), giving
+mass \(2n_\mu r/a\to\infty\) as \(a\to0\). At \(p=0\) the term is
+zero, preserving the massless physical mode. For \(0<r<2\) no
+additional zeros are introduced.
+\hfill\(\square\)
+\end{proof}
+
+\begin{remark}[The price: explicit chiral symmetry breaking]
+The Wilson term anticommutes with neither \(\gamma_5\) nor the
+naive Dirac operator; it breaks chiral symmetry explicitly. The
+physical consequence is additive quark-mass renormalization and
+the need for fine-tuning (or Ginsparg--Wilson-type improved
+operators such as overlap or domain-wall fermions, which restore
+an exact lattice chiral symmetry via a different mechanism).
+This is the concrete obstruction that the programme's
+spin-geometry and Dirac records (Volumes~IV--V) confront.
+\end{remark}
+
+\section{Status for the programme}
+
+The Nielsen--Ninomiia theorem is \EXACT{} (classical). Its
+consequences for the programme are:
+\begin{itemize}
+\item any lattice Dirac operator on \(Q_6\) or its refinements
+  faces the same obstruction unless one of the four conditions
+  is relaxed;
+\item the programme's \(2I\)/spin records must specify which
+  condition they relax --- Wilson-type explicit breaking,
+  nonlocal overlap, or a non-translation-invariant construction;
+\item the Ginsparg--Wilson relation
+  \(\gamma_5D+D\gamma_5=aD\gamma_5D\) is the standard modern
+  evasion and is the relevant framework for the programme's
+  chiral-symmetry records.
+\end{itemize}

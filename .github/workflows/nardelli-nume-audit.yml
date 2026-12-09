@@ -1,0 +1,30 @@
+name: Nardelli NUME independent audit
+
+on:
+  pull_request:
+    paths:
+      - "docs/audits/nardelli_nume_independent_audit_2026-12-06.md"
+      - "audits/nardelli_nume_checks.py"
+      - "tests/test_nardelli_nume_checks.py"
+      - ".github/workflows/nardelli-nume-audit.yml"
+  push:
+    branches:
+      - "audit/nardelli-numе-wellposed-q6"
+    paths:
+      - "docs/audits/nardelli_nume_independent_audit_2026-12-06.md"
+      - "audits/nardelli_nume_checks.py"
+      - "tests/test_nardelli_nume_checks.py"
+      - ".github/workflows/nardelli-nume-audit.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run numerical audit
+        run: python audits/nardelli_nume_checks.py
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -p "test_nardelli_nume_checks.py" -v

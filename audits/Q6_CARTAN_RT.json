@@ -1,0 +1,153 @@
+{
+  "construction": "T190 sector-resolved discrete Cartan (R,T) on Q6; conventions of audit_q6_discrete_cartan",
+  "class_summary": {
+    "ss": {
+      "n": 48,
+      "E_T": 324.6851640241246,
+      "mean_tnorm": 1.9867023913528146,
+      "mean_holonomy_angle": 1.7418368680039975,
+      "sum_holonomy_angle": 83.60816966419183,
+      "share_E_T": 0.24191377646081683
+    },
+    "sr": {
+      "n": 144,
+      "E_T": 994.3477195764991,
+      "mean_tnorm": 2.251186577267315,
+      "mean_holonomy_angle": 0.49457930832780417,
+      "sum_holonomy_angle": 71.21942039920381,
+      "share_E_T": 0.7408604969091819
+    },
+    "rr": {
+      "n": 48,
+      "E_T": 23.119550933068098,
+      "mean_tnorm": 0.5226444568723134,
+      "mean_holonomy_angle": 0.1206624080789473,
+      "sum_holonomy_angle": 5.7917955877894745,
+      "share_E_T": 0.017225726630001305
+    }
+  },
+  "per_shell_ss": {
+    "0": {
+      "n": 6,
+      "E_T": 10.26531180015958,
+      "hang_sum": 12.566370614359176,
+      "mean_holonomy_angle": 2.094395102393196,
+      "holonomy_all_exact_2pi3": true,
+      "holonomy_min": 2.0943951023931957,
+      "holonomy_max": 2.0943951023931957
+    },
+    "1": {
+      "n": 6,
+      "E_T": 73.8260295598806,
+      "hang_sum": 6.925438864132008,
+      "mean_holonomy_angle": 1.154239810688668,
+      "holonomy_all_exact_2pi3": false,
+      "holonomy_min": 0.8656798580165016,
+      "holonomy_max": 1.7313597160330012
+    },
+    "2": {
+      "n": 6,
+      "E_T": 73.82602955988068,
+      "hang_sum": 6.925438864132009,
+      "mean_holonomy_angle": 1.1542398106886682,
+      "holonomy_all_exact_2pi3": false,
+      "holonomy_min": 0.8656798580165018,
+      "holonomy_max": 1.7313597160330012
+    },
+    "3": {
+      "n": 6,
+      "E_T": 73.8260295598806,
+      "hang_sum": 6.925438864132008,
+      "mean_holonomy_angle": 1.154239810688668,
+      "holonomy_all_exact_2pi3": false,
+      "holonomy_min": 0.8656798580165018,
+      "holonomy_max": 1.7313597160330012
+    },
+    "4": {
+      "n": 6,
+      "E_T": 20.160985854809937,
+      "hang_sum": 12.566370614359165,
+      "mean_holonomy_angle": 2.0943951023931944,
+      "holonomy_all_exact_2pi3": false,
+      "holonomy_min": 0.24135999775869268,
+      "holonomy_max": 3.020912654710445
+    },
+    "5": {
+      "n": 6,
+      "E_T": 20.160985854809944,
+      "hang_sum": 12.566370614359165,
+      "mean_holonomy_angle": 2.0943951023931944,
+      "holonomy_all_exact_2pi3": false,
+      "holonomy_min": 0.24135999775869268,
+      "holonomy_max": 3.020912654710445
+    },
+    "6": {
+      "n": 6,
+      "E_T": 20.160985854809937,
+      "hang_sum": 12.566370614359165,
+      "mean_holonomy_angle": 2.0943951023931944,
+      "holonomy_all_exact_2pi3": false,
+      "holonomy_min": 0.24135999775869268,
+      "holonomy_max": 3.020912654710445
+    },
+    "7": {
+      "n": 6,
+      "E_T": 32.45880597989335,
+      "hang_sum": 12.566370614359176,
+      "mean_holonomy_angle": 2.094395102393196,
+      "holonomy_all_exact_2pi3": true,
+      "holonomy_min": 2.0943951023931957,
+      "holonomy_max": 2.0943951023931957
+    }
+  },
+  "cap_stats": {
+    "shell0": {
+      "n_faces": 6,
+      "E_T": 10.26531180015958,
+      "mean_tnorm": 1.3080081421866596,
+      "mean_holonomy": 2.094395102393196
+    },
+    "shell7": {
+      "n_faces": 6,
+      "E_T": 32.45880597989335,
+      "mean_tnorm": 2.325897890417567,
+      "mean_holonomy": 2.094395102393196
+    },
+    "throat_mixed": {
+      "n_faces": 80,
+      "E_T": 256.0117389312692,
+      "mean_holonomy": 0.24367291127816984
+    }
+  },
+  "psu_at": {
+    "n_complement_pairs": 120,
+    "psu_half": {
+      "n": 80,
+      "E_T": 463.93247806441843,
+      "mean_holonomy": 0.7853981670474746
+    },
+    "at_half": {
+      "n": 80,
+      "E_T": 622.2082175380034,
+      "mean_holonomy": 0.9786712423141697
+    },
+    "mid_faces": {
+      "n": 80,
+      "E_T": 256.0117389312692,
+      "mean_holonomy": 0.24367291127816984
+    },
+    "refl_dt2_mean": 7.515848807678448,
+    "refl_dt2_max": 35.477081891535796,
+    "refl_dhang_mean": 0.4790977980111837,
+    "refl_dhang_max": 2.1552327966939435
+  },
+  "joint_RT_classes": {
+    "TH": 232,
+    "T-": 8
+  },
+  "totals": {
+    "E_T_total": 1342.1524345336918,
+    "faces_T_nonzero": 240,
+    "faces_H_nonzero": 232
+  }
+}

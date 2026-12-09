@@ -1,0 +1,94 @@
+name: Pellis Q6 finite operator theorem checks
+# Includes the oriented cubical Cartan 3+1 pairing audit.
+
+on:
+  pull_request:
+    paths:
+      - "audits/rgs_ideal_q6_ideal_intertwiner.py"
+      - "audits/rgs_ideal_q6_psu_intertwiner.py"
+      - "audits/rgs_ideal_q6_joint_spectrum_obstruction.py"
+      - "audits/rgs_ideal_q6_rank2_connection.py"
+      - "audits/rgs_q6_link_cartan_feec.py"
+      - "audits/rgs_q6_cartan_analytic_variation.py"
+      - "audits/rgs_q6_cubical_cartan_3cochain.py"
+      - "audits/rgs_q6_cubical_cartan_adjoint.py"
+      - "audits/rgs_q6_cubical_cartan_4d_pairing.py"
+      - "audits/rgs_q6_cubical_cartan_2_2_pairing.py"
+      - "audits/rgs_q6_cubical_cartan_2_2_pullback_comparison.py"
+      - "audits/rgs_q6_cubical_cartan_2_2_link_generator_matrix.py"
+      - "tests/test_rgs_ideal_q6_ideal_intertwiner.py"
+      - "tests/test_rgs_ideal_q6_psu_intertwiner.py"
+      - "tests/test_rgs_ideal_q6_joint_spectrum_obstruction.py"
+      - "tests/test_rgs_ideal_q6_rank2_connection.py"
+      - "tests/test_rgs_q6_cartan_analytic_variation.py"
+      - "tests/test_rgs_q6_cubical_cartan_3cochain.py"
+      - "tests/test_rgs_q6_cubical_cartan_adjoint.py"
+      - "tests/test_rgs_q6_cubical_cartan_4d_pairing.py"
+      - "tests/test_rgs_q6_cubical_cartan_2_2_pairing.py"
+      - "tests/test_rgs_q6_cubical_cartan_2_2_pullback_comparison.py"
+      - "tests/test_rgs_q6_cubical_cartan_2_2_link_generator_matrix.py"
+      - "collaborations/pellis/**"
+      - ".github/workflows/pellis-q6-operator-checks.yml"
+  push:
+    branches:
+      - main
+      - pellis-collaboration-dossier-2026-12-03
+      - q6-cartan-analytic-variation-2026-12-03
+      - q6-cartan-4d-cup-pairing-2026-12-03
+    paths:
+      - "audits/rgs_ideal_q6_ideal_intertwiner.py"
+      - "audits/rgs_ideal_q6_psu_intertwiner.py"
+      - "audits/rgs_ideal_q6_joint_spectrum_obstruction.py"
+      - "audits/rgs_ideal_q6_rank2_connection.py"
+      - "tests/test_rgs_ideal_q6_ideal_intertwiner.py"
+      - "tests/test_rgs_ideal_q6_psu_intertwiner.py"
+      - "tests/test_rgs_ideal_q6_joint_spectrum_obstruction.py"
+      - "tests/test_rgs_ideal_q6_rank2_connection.py"
+      - "audits/rgs_q6_cubical_cartan_3cochain.py"
+      - "audits/rgs_q6_cubical_cartan_adjoint.py"
+      - "audits/rgs_q6_cartan_analytic_variation.py"
+      - "audits/rgs_q6_cubical_cartan_4d_pairing.py"
+      - "tests/test_rgs_q6_cubical_cartan_3cochain.py"
+      - "tests/test_rgs_q6_cubical_cartan_adjoint.py"
+      - "tests/test_rgs_q6_cartan_analytic_variation.py"
+      - "tests/test_rgs_q6_cubical_cartan_4d_pairing.py"
+      - ".github/workflows/pellis-q6-operator-checks.yml"
+
+jobs:
+  exact-finite-operator-audits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependency
+        run: python -m pip install numpy pytest
+      - name: Run exact ideal-selected intertwiner audit
+        run: python audits/rgs_ideal_q6_ideal_intertwiner.py
+      - name: Run six-state orbit and dimension audit
+        run: python audits/rgs_ideal_q6_psu_intertwiner.py
+      - name: Run joint-spectrum obstruction audit
+        run: python audits/rgs_ideal_q6_joint_spectrum_obstruction.py
+      - name: Run rank-two SU(2) deck-covariance audit
+        run: python audits/rgs_ideal_q6_rank2_connection.py
+      - name: Run analytic Q6 Cartan variation audit
+        run: python -m pytest -q tests/test_rgs_q6_cartan_analytic_variation.py
+      - name: Run cubical Q6 Cartan 3-cochain audit
+        run: python -m pytest -q tests/test_rgs_q6_cubical_cartan_3cochain.py
+      - name: Run weighted cubical Q6 Cartan adjoint audit
+        run: python -m pytest -q tests/test_rgs_q6_cubical_cartan_adjoint.py
+      - name: Run cubical Q6 4D 3+1 pairing audit
+        run: python -m pytest -q tests/test_rgs_q6_cubical_cartan_4d_pairing.py
+      - name: Run cubical Q6 2+2 pairing audit
+        run: python -m pytest -q tests/test_rgs_q6_cubical_cartan_2_2_pairing.py
+      - name: Report Q6 2+2 versus Palatini pullback diagnostic
+        run: python -m audits.rgs_q6_cubical_cartan_2_2_pullback_comparison
+      - name: Report Q6 2+2 link-generator matrix
+        run: python -m audits.rgs_q6_cubical_cartan_2_2_link_generator_matrix
+      - name: Run Q6 2+2 versus Palatini pullback comparison
+        run: python -m pytest -q tests/test_rgs_q6_cubical_cartan_2_2_pullback_comparison.py
+      - name: Test Q6 2+2 link-generator matrix support
+        run: python -m pytest -q tests/test_rgs_q6_cubical_cartan_2_2_link_generator_matrix.py
+      - name: Run focused pytest suite
+        run: python -m pytest -q tests/test_rgs_ideal_q6_ideal_intertwiner.py tests/test_rgs_ideal_q6_psu_intertwiner.py tests/test_rgs_ideal_q6_joint_spectrum_obstruction.py tests/test_rgs_ideal_q6_rank2_connection.py tests/test_rgs_q6_cartan_analytic_variation.py

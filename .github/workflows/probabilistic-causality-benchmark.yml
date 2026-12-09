@@ -1,0 +1,31 @@
+name: Probabilistic causality benchmark
+
+on:
+  push:
+    paths:
+      - "scripts/audit_probabilistic_causality_gravitons.py"
+      - "tests/test_probabilistic_causality_gravitons.py"
+      - "docs/PROBABILISTIC_CAUSALITY_GRAVITON_BENCHMARK.md"
+      - ".github/workflows/probabilistic-causality-benchmark.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_probabilistic_causality_gravitons.py"
+      - "tests/test_probabilistic_causality_gravitons.py"
+      - "docs/PROBABILISTIC_CAUSALITY_GRAVITON_BENCHMARK.md"
+      - ".github/workflows/probabilistic-causality-benchmark.yml"
+  workflow_dispatch:
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip pytest
+      - name: Run deterministic benchmark
+        run: python scripts/audit_probabilistic_causality_gravitons.py
+      - name: Run tests
+        run: python -m pytest -q tests/test_probabilistic_causality_gravitons.py

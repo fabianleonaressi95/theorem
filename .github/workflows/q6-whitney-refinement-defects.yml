@@ -1,0 +1,54 @@
+name: Q6 Whitney refinement defect audit
+
+on:
+  push:
+    paths:
+      - "scripts/audit_q6_whitney_refinement_defects.py"
+      - "scripts/audit_q6_whitney_nested_transfer.py"
+      - "scripts/audit_q6_whitney_hodge_transport.py"
+      - "scripts/audit_q6_whitney_spectral_refinement.py"
+      - "tests/test_q6_whitney_refinement_defects.py"
+      - "tests/test_q6_whitney_nested_transfer.py"
+      - "research/Q6_WHITNEY_REFINEMENT_DEFECT_AUDIT_2026-12-04.md"
+      - "research/Q6_WHITNEY_NESTED_TRANSFER_2026-12-04.md"
+      - "research/Q6_WHITNEY_EDGE_STAR_RADIUS_2026-12-04.md"
+      - "results/json/q6_whitney_nested_transfer_2026-12-04.json"
+      - "results/json/q6_whitney_nested_intertwining.json"
+      - ".github/workflows/q6-whitney-refinement-defects.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_q6_whitney_refinement_defects.py"
+      - "scripts/audit_q6_whitney_nested_transfer.py"
+      - "scripts/audit_q6_whitney_hodge_transport.py"
+      - "scripts/audit_q6_whitney_spectral_refinement.py"
+      - "tests/test_q6_whitney_refinement_defects.py"
+      - "tests/test_q6_whitney_nested_transfer.py"
+      - "research/Q6_WHITNEY_REFINEMENT_DEFECT_AUDIT_2026-12-04.md"
+      - "research/Q6_WHITNEY_NESTED_TRANSFER_2026-12-04.md"
+      - "results/json/q6_whitney_nested_transfer_2026-12-04.json"
+      - "results/json/q6_whitney_nested_intertwining.json"
+      - ".github/workflows/q6-whitney-refinement-defects.yml"
+  workflow_dispatch:
+
+jobs:
+  q6-whitney-refinement-defects:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy scipy sympy pytest
+      - name: Run refinement defect and kernel tests
+        run: python -m pytest -q tests/test_q6_whitney_refinement_defects.py tests/test_q6_whitney_nested_transfer.py
+      - name: Run nested and non-nested transfer tests
+        run: python -m pytest -q tests/test_q6_whitney_nested_transfer.py
+      - name: Emit n=1 to n=2 defect report
+        run: python -m scripts.audit_q6_whitney_refinement_defects
+      - name: Emit nested and non-nested transfer report
+        run: python -m scripts.audit_q6_whitney_nested_transfer
+      - name: Upload nested-transfer report
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-whitney-nested-transfer-2026-12-04
+          path: results/json/q6_whitney_nested_transfer_2026-12-04.json

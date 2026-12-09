@@ -1,0 +1,68 @@
+{
+  "fixture": "oriented tetrahedron with arbitrary SE(3) edge transports",
+  "vertices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "edges": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "oriented_boundary": [
+    "+[123]",
+    "-[023]",
+    "+[013]",
+    "-[012]"
+  ],
+  "samples": 1000,
+  "seed": 20261126,
+  "tolerance": 2e-11,
+  "identity": "H_013 (G_01^-1 H_123 G_01) H_012^-1 H_023^-1 = I",
+  "residuals": {
+    "group_inverse_max_error": 9.746704834007029e-16,
+    "ordered_bianchi_identity_max_error": 2.299528920302938e-15,
+    "face_holonomy_gauge_covariance_max_error": 1.897149936107019e-15,
+    "bianchi_product_gauge_covariance_max_error": 5.096758096073919e-15
+  },
+  "status": {
+    "SE3_inverse": "numerically_verified",
+    "face_holonomy_gauge_covariance": "numerically_verified",
+    "transported_nonabelian_curvature_bianchi": "numerically_verified",
+    "bianchi_gauge_covariance": "numerically_verified",
+    "discrete_torsion_bianchi": "not_defined_not_tested",
+    "Cartan_torsion_identification": "open",
+    "deWit_Nye_limit": "open"
+  },
+  "interpretation": "The identity is exact by cancellation of oriented edge transports. Random numerical tests check implementation and conventions; they are not an independent proof.",
+  "provenance": {
+    "method": "independent_local_reproduction_of_committed_script_algorithm",
+    "script_path": "scripts/audit_se3_tetrahedral_bianchi.py",
+    "script_blob_sha": "00825869695db2ecdb6699e7ec2b10d6bef3e635",
+    "note": "The committed algorithm and deterministic seed were independently reproduced; this is not a claim that the checked-in script itself was launched from a Git checkout."
+  },
+  "failures": {}
+}

@@ -1,0 +1,48 @@
+name: Q6 64-router fabric inferential benchmark
+
+on:
+  push:
+    branches:
+      - "analysis/q6-fabric-explicit-mapping-inference"
+    paths:
+      - "experiments/networking/q6_64_fabric_inferential.py"
+      - "tests/test_q6_64_fabric_inferential.py"
+      - ".github/workflows/q6-fabric-inferential.yml"
+  pull_request:
+    paths:
+      - "experiments/networking/q6_64_fabric_inferential.py"
+      - "tests/test_q6_64_fabric_inferential.py"
+      - ".github/workflows/q6-fabric-inferential.yml"
+  workflow_dispatch:
+    inputs:
+      seeds:
+        description: "Independent seed replicates per workload/topology cell"
+        required: false
+        default: "30"
+
+jobs:
+  exact-mapping-and-inference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact incidence and route tests
+        run: |
+          python experiments/networking/q6_64_fabric_inferential.py --self-test
+          python -m unittest discover -s tests -p "test_q6_64_fabric_inferential.py" -v
+      - name: Replicated flow-level benchmark
+        env:
+          SEEDS: ${{ github.event.inputs.seeds || '30' }}
+        run: |
+          python experiments/networking/q6_64_fabric_inferential.py \
+            --seeds "${SEEDS}" --draws 20000 \
+            --output q6_fabric_inferential_results
+      - name: Upload raw flows, run summaries and inference report
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-fabric-64-router-inferential
+          path: q6_fabric_inferential_results/
+          if-no-files-found: error

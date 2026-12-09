@@ -1,0 +1,55 @@
+%=====================================================================
+\section{The Kristall structure and the $\sqrt2$ ratio}
+\label{sec:kristall}
+
+\paragraph{Provenance limit.}
+The recovered PRISM/Krist-All source archive
+(\path{PRISM\_KristAll\_recovered\_sources.zip}, SHA-256
+\path{fd2ddd0e\\dots939ac}) was inspected file-by-file.  It
+contains a manuscript on the 64-state coding layer and the
+69{,}120-state product space, a schematic Merkle/Q-PROOF
+pipeline, figure scripts, supplementary PDFs, and a
+\path{Recovered\_Kristall\_related\_python\_notes.py}
+artifact for a \emph{separate} 14-site cube--octahedron model.
+It does \emph{not} contain the data model needed to reproduce
+the previously cited count of $11{,}725$ Krist-All classes, the
+definitions of the matrices $K$ and $W_0$, or a deterministic
+enumerator.  Accordingly:
+
+\begin{theorem}[Krist-All certification status]
+\label{thm:kristall}
+The following claims are \STATUS{unverified pending original
+data}: (i) the number $11{,}725$ of Krist-All classes; (ii) the
+residual $W_0\approx5.22\times10^{-16}$; (iii) the identity
+$K^3=K^2+I$.  What \emph{is} certified by
+\path{verify\_core\_identities.py} is: the product-state
+count $64\cdot6\cdot6\cdot6\cdot5=69{,}120$; bijectivity of the
+canonical mixed-radix index; the supergolden root
+$1.465571231876768$; and simultaneous shift order $960$.
+\end{theorem}
+
+\begin{proof}[Proof status]
+Direct execution of the recovered verifier script on the
+archived package; see \path{reports/KRISTALL\_RECOVERY\_STATUS.md}.
+\end{proof}
+
+\paragraph{The $\sqrt2$ geometry.}
+The cube--octahedron model recovered in the notes uses 14
+sites: 8 cube vertices and 6 octahedron vertices, with a
+corrected 48-edge graph (12 cube edges, 12 octahedron edges,
+24 cross edges; an earlier 51-edge version with three antipodal
+non-edges was erroneous).  After correction the constraint rank
+is $52$ with a four-dimensional constant-site kernel.  The
+$\sqrt2$ ratio enters through the cube body diagonal versus
+edge: for a unit-edge cube the body diagonal is $\sqrt3$ and
+the face diagonal is $\sqrt2$; the octahedron inscribed in the
+cube has vertices at face centres, so cube-vertex to
+face-centre distance is $\sqrt2/2\cdot(\text{edge})$.  These are
+exact Euclidean facts; any further identification with a
+physical coupling constant is \OPEN{} and is not asserted.
+
+\begin{remark}
+The $\sqrt2$ must be treated as a lattice-geometric quantity.
+No document in the recovered archive derives a physical law
+from it.
+\end{remark}

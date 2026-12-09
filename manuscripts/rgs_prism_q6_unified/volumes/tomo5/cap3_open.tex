@@ -1,0 +1,108 @@
+%=====================================================================
+%  CAPITOLO 3 -- I problemi aperti
+%=====================================================================
+\chapter{Open problems}
+\label{ch:open}
+
+This chapter states every open problem of the programme with
+precision sufficient for independent attack. They are ordered by
+theme and by dependency: later problems often presuppose earlier
+ones.
+
+\section{The prolongation problem (Volume~III, Chapter~4)}
+
+\begin{enumerate}
+\item \textbf{Local prolongation} \textbf{[PARTIALLY RESOLVED]}.
+  The divergence-compatible formulation
+  \(\delta_{0,f}P_1=J\delta_{0,c}\) implies \(H_w=0\) identically
+  (Volume~III, Theorem on divergence-compatibility). Exact
+  certificates show solutions exist for \(n_c=1\) (all \(r\)),
+  \(n_c=2\) (\(r=2,3\)), \(n_c=3\) (\(r=3\)), and fail for
+  \(n_c=3,4\) at \(r=2\). Remaining: the exact existence
+  boundary, simultaneous \(H_u=0\) for \(n_c\ge2\), and the
+  6D lift to \(Q_6\).
+\item \textbf{Edge-regularity conjecture} \textbf{[REFINED]}.
+  For the \emph{Whitney} prolongation the conjecture stands; for
+  \emph{general} local prolongations the relevant criterion is
+  the solvability of \(\delta_{0,f}P_1=J\delta_{0,c}\), whose
+  existence boundary is now partially mapped (see above).
+\item \textbf{Higher-degree prolongation.} The \(k=1\to2\)
+  prolongation problem is untouched: even if \(P_1\) is fixed,
+  one needs \(P_2\) with \(d_{2,f}P_2=P_2d_{2,c}\) and
+  compatibility \(P_2d_{1,c}=d_{1,f}P_1\).
+\end{enumerate}
+
+\section{The two-sheet structure (Volume~I, Chapter~6)}
+
+\begin{enumerate}
+\setcounter{enumi}{3}
+\item \textbf{Spin-geometric lift.} Does the sheet exchange
+  \(\tau\) admit a lift to a grading operator on spinors, i.e.\
+  a Dirac operator anticommuting with \(J\)? This is the discrete
+  analogue of chirality and is tied to the \(\eta\)-invariant
+  records.
+\item \textbf{PSU anomaly.} Does the \(PSU(2)=SO(3)\) factor act
+  on the two sheets with a computable anomaly, related to the
+  \(\eta\)-invariants of Volume~IV?
+\item \textbf{Refinement compatibility.} Does any two-sheet-
+  compatible prolongation survive the kernel-exception analysis
+  of Volume~III?
+\end{enumerate}
+
+\section{Spectral and index problems}
+
+\begin{enumerate}
+\setcounter{enumi}{6}
+\item \textbf{Exact Dirac spectrum on \(S^3/2I\).} The
+  multiplicities are certified (record
+  \texttt{poincare\_s3\_2i\_multiplicities}); the closed-form
+  generating function for all eigenvalues is not yet published.
+  Derive it from the \(SU(2)\times SU(2)\) branching rules.
+\item \textbf{Hodge spectra of the filled complex} \textbf{[RESOLVED]}.
+  the Hodge-spectrum theorem of Volume~II gives the closed form
+  \(\Spec(\Delta_k)=\{2j\}^{\binom dk\binom{d-k}{j-k}}\), proved by
+  the tensor-product structure of \(K_d=I^{\times d}\).
+\item \textbf{Index theorem on the lattice.} Is there a lattice
+  analogue of the Atiyah--Singer index theorem for the discrete
+  Dirac operator on \(Q_6\) or its refinements, and does it
+  reproduce the continuum index on \(S^3/2I\)?
+\end{enumerate}
+
+\section{Physical problems}
+
+\begin{enumerate}
+\setcounter{enumi}{9}
+\item \textbf{Nielsen--Ninomiia evasion.} Which of the four
+  conditions (locality, Hermiticity, translation invariance,
+  continuum limit) does the programme's Dirac construction on
+  \(Q_6\) relax, and what is the precise Ginsparg--Wilson
+  relation satisfied?
+\item \textbf{Confinement.} The strong-coupling area law
+  (Volume~III) is proved for small
+  \(\beta\). Extending it to the continuum limit is the
+  Millennium problem; the programme's contribution is the
+  finite-volume spectral data.
+\item \textbf{Spin-glass transition on \(Q_6\).} Does the EA
+  model on \(Q_6\) have a finite-temperature spin-glass phase?
+  This is open even for \(d=3\) lattices; \(Q_6\) is a specific
+  finite test case.
+\item \textbf{Transport coefficients.} The Green--Kubo
+  integrals of Volume~IV are defined; their values on the
+  programme's lattices are \NUM{}. Are any of them universal
+  (independent of the microscopic details) in a provable sense?
+\item \textbf{RGS/PRISM dynamics.} The symmetry backbone is
+  proved; the dynamics is not. What equations of motion, if any,
+  do the programme's records propose, and are they consistent
+  with the Nielsen--Ninomiia and confinement constraints?
+\end{enumerate}
+
+\begin{remark}[The honest summary]
+Of the 311 records, the proved core is: finite group theory and
+representation theory (\EXACT{}), combinatorial topology of the
+cube (\EXACT{}), linear algebra of the discrete complex
+(\EXACT{}), classical lattice gauge theory (\EXACT{} for
+structural results), and a large body of certified numerics
+(\NUM{}). The open problems above are where the programme's
+ambition lives; none is hidden, and each has a clear attack
+strategy.
+\end{remark}

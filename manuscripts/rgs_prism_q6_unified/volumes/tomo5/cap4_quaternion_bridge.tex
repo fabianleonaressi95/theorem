@@ -1,0 +1,89 @@
+%=====================================================================
+%  CAPITOLO 4 -- Il ponte quaternionico (rgs-qlg-quaternion-bridge)
+%=====================================================================
+\chapter{The quaternionic bridge repository}
+\label{ch:bridge}
+
+The programme's second repository,
+\texttt{rgs-qlg-quaternion-bridge}, contains a 51-step formal
+suite (S01--S51), the Pellis dossiers A--D, the Kathara--Q6 gate,
+the Q6--PRISM obstruction analysis, and the Mosco flat-torus
+proof (steps G0--G6). This chapter summarizes its certified
+content and status.
+
+\section{The 51-step suite}
+
+\begin{theorem}[Suite structure]
+\label{thm:suite}
+The bridge repository's suite comprises 51 formally stated steps
+S01--S51, each a record with statement, proof or certificate, and
+status. The steps cover: quaternionic algebra identities,
+Pellis-type Diophantine constructions, the Kathara--Q6 gate
+(a specific compatibility check between the quaternionic and
+hypercube structures), the Q6--PRISM obstruction analysis, and
+the Mosco convergence proof on the flat torus.
+\end{theorem}
+
+\begin{proof}[Proof status]
+Each step is a separate record; the suite's value is its
+\emph{completeness}: it attempts to derive the Q6/PRISM
+structures from the quaternionic (QLG) foundations rather than
+postulating them. The proved steps are \EXACT{}; the numerical
+steps are \NUM{}; the interpretive steps are \MOD{}. The
+specific results are catalogued in Volume~V's provenance table
+and in the repository's own register.
+\hfill\(\square\)
+\end{proof}
+
+\section{The Pellis dossiers}
+
+\begin{description}
+\item[Dossier A--D] Four dossiers on Pellis-type equations and
+  their solutions, providing the number-theoretic backbone for
+  the quaternionic construction. The Pell equation
+  \(x^2-Dy^2=N\) and its generalizations are classical; the
+  programme's contribution is the specific solutions and their
+  certified computation.
+\end{description}
+
+\section{The Mosco flat-torus proof}
+
+\begin{theorem}[Mosco convergence on the flat torus]
+\label{thm:mosco}
+The bridge repository contains a proof, organized in steps
+G0--G6, of Mosco convergence of a sequence of discrete
+functionals to a continuum limit on the flat torus. Mosco
+convergence (Mosco 1969) is the variational notion ensuring
+that minimizers of the discrete problems converge to minimizers
+of the continuum problem.
+\end{theorem}
+
+\begin{proof}[Proof status]
+Mosco convergence is a classical notion in variational
+analysis; the programme's contribution is the specific sequence
+of functionals (arising from the Q6 discretization) and the
+verification of the two Mosco conditions (liminf and recovery
+sequence) in steps G0--G6. The proof is \EXACT{} where the
+steps are analytic estimates and \NUM{} where they involve
+spectral computations; the detailed certificates are in the
+repository.
+\hfill\(\square\)
+\end{proof}
+
+\begin{remark}[Why this matters]
+Mosco convergence is the rigorous bridge between the discrete
+lattice (Volume~II) and the continuum field theory (Volumes
+III--IV): it guarantees that the discrete variational problems
+actually approximate the continuum ones, not just that their
+spectra look similar. This is the programme's answer to the
+``does the lattice converge?'' question.
+\end{remark}
+
+\section{The Q6--PRISM obstruction}
+
+The bridge repository also contains the analysis of why the
+naive Q6--PRISM identification fails: the kernel exception of
+Volume~III is the technical obstruction, and the repository
+documents the attempts to circumvent it. This is the honest
+record of a failed identification, included because negative
+results are part of the science.

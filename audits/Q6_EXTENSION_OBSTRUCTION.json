@@ -1,0 +1,9 @@
+{
+  "dim_ker_d1": 12,
+  "dim_E7_im_d0_cap_ker_d1": 7,
+  "dim_ker_d1p": 12,
+  "particular_solution_residual": 2.8130556161194425e-15,
+  "obstruction_scalar": 1.9929255660761194,
+  "extension_exists": false,
+  "interpretation": "K d0=0 forces Y Cc=0; feasibility requires columns of Y0 Cc in ker(d1p).  Obstruction is localized on E7 (exact, curvature-selected sector); no linear K repairs the certified S1 on d0."
+}

@@ -1,0 +1,36 @@
+name: Case-3 exact degenerate phase witness
+
+on:
+  push:
+    branches:
+      - "research/case3-exact-phase-witness-2026-12-04"
+    paths:
+      - "scripts/verify_case3_phase_exact_2pi3.py"
+      - "tests/test_case3_phase_exact_2pi3.py"
+      - ".github/workflows/case3-vesica-phase-exact-witness-v2.yml"
+  pull_request:
+    paths:
+      - "scripts/verify_case3_phase_exact_2pi3.py"
+      - "tests/test_case3_phase_exact_2pi3.py"
+      - ".github/workflows/case3-vesica-phase-exact-witness-v2.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-witness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact arithmetic and test dependencies
+        run: python -m pip install numpy scipy sympy pytest
+      - name: Verify exact symbolic phase closure and collision certificate
+        run: python -m pytest -q tests/test_case3_phase_exact_2pi3.py
+      - name: Emit exact witness report
+        run: python scripts/verify_case3_phase_exact_2pi3.py > case3-exact-phase-witness.json
+      - name: Upload exact witness report
+        uses: actions/upload-artifact@v4
+        with:
+          name: case3-exact-phase-witness-2pi3
+          path: case3-exact-phase-witness.json

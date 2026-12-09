@@ -1,0 +1,68 @@
+name: Q6 projected face flux and boundary-chain audit
+
+on:
+  pull_request:
+    paths:
+      - "audits/q6_projected_face_flux.py"
+      - "audits/q6_boundary_operators.py"
+      - "audits/aquarius_q6_projected_ac.py"
+      - "audits/aquarius_q6_geometric_inductance.py"
+      - "audits/aquarius_q6_winding_network.py"
+      - "audits/aquarius_q6_physical_routes.py"
+      - "research/AQUARIUS_Q6_PHYSICAL_3D_ROUTES_2026-12-04.md"
+      - "tests/test_aquarius_q6_physical_routes.py"
+      - "research/AQUARIUS_Q6_EXPLICIT_WINDING_NETWORK_2026-12-04.md"
+      - "tests/test_aquarius_q6_winding_network.py"
+      - "research/AQUARIUS_Q6_PROJECTED_FACE_AC_COUPLING_2026-12-04.md"
+      - "research/AQUARIUS_Q6_GEOMETRIC_INDUCTANCE_2026-12-04.md"
+      - "tests/test_aquarius_q6_projected_ac.py"
+      - "tests/test_aquarius_q6_geometric_inductance.py"
+      - "research/AQUARIUS_Q6_PROJECTED_FACE_AC_COUPLING_2026-12-04.md"
+      - "tests/test_aquarius_q6_projected_ac.py"
+      - "tests/test_q6_projected_face_flux.py"
+      - "tests/test_q6_boundary_operators.py"
+      - ".github/workflows/q6-projected-face-flux.yml"
+  push:
+    branches:
+      - "research/q6-projected-face-flux-2026-12-04"
+      - "research/q6-aquarius-rotating-field-coupling-2026-12-04"
+      - "research/q6-aquarius-geometric-inductance-2026-12-04"
+      - "research/q6-aquarius-explicit-winding-network-2026-12-04"
+      - "research/q6-aquarius-physical-3d-routes-2026-12-04"
+    paths:
+      - "audits/q6_projected_face_flux.py"
+      - "audits/q6_boundary_operators.py"
+      - "audits/aquarius_q6_projected_ac.py"
+      - "audits/aquarius_q6_geometric_inductance.py"
+      - "audits/aquarius_q6_winding_network.py"
+      - "audits/aquarius_q6_physical_routes.py"
+      - "tests/test_aquarius_q6_physical_routes.py"
+      - "tests/test_aquarius_q6_winding_network.py"
+      - "tests/test_aquarius_q6_projected_ac.py"
+      - "tests/test_aquarius_q6_geometric_inductance.py"
+      - "tests/test_q6_projected_face_flux.py"
+      - "tests/test_q6_boundary_operators.py"
+      - ".github/workflows/q6-projected-face-flux.yml"
+
+jobs:
+  q6-face-flux-and-chain-complex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: python -m pip install numpy pytest
+      - name: Run projected face flux and Faraday tests
+        run: python -m pytest -q tests/test_q6_projected_face_flux.py
+      - name: Run exact Q6 boundary-chain tests
+        run: python -m pytest -q tests/test_q6_boundary_operators.py
+      - name: Run rotating-field Q6 to Aquarius AC integration tests
+        run: python -m pytest -q tests/test_aquarius_q6_projected_ac.py
+      - name: Run geometry-derived Q6 edge R and L tests
+        run: python -m pytest -q tests/test_aquarius_q6_geometric_inductance.py
+      - name: Run explicit Q6 winding-network tests
+        run: python -m pytest -q tests/test_aquarius_q6_winding_network.py
+      - name: Run explicit 3-D physical route tests
+        run: python -m pytest -q tests/test_aquarius_q6_physical_routes.py

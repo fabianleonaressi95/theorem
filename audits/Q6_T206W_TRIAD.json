@@ -1,0 +1,43 @@
+{
+  "W1_definitions": {
+    "lat": "wt(v)-3 in {-3..3}; equator = lat 0 (20 vtx)",
+    "K_+": "faces with all vertices lat>=0",
+    "K_-": "faces with all vertices lat<=0",
+    "K_0": "faces within lat=0 -> 20 isolated vertices (no internal edges: edge flips change wt by +-1)",
+    "crossing_wall": "faces with vertices on both sides -- in NEITHER K_+ nor K_-"
+  },
+  "W2_side_counts": {
+    "0": {
+      "minus": 42,
+      "plus": 22
+    },
+    "1": {
+      "minus": 96,
+      "plus": 96
+    },
+    "2": {
+      "minus": 75,
+      "cross": 90,
+      "plus": 75
+    }
+  },
+  "K0_check": {
+    "k0_edges": 0,
+    "k0_faces": 0,
+    "k0_vertices": 20
+  },
+  "W3W4_relative": {
+    "rel_C2_dim": 165,
+    "rel_delta1_rank": 74,
+    "H2_relative_dim": 91,
+    "rel1_dim": 96
+  },
+  "throat_class": {
+    "cross_faces": 90,
+    "plus_faces": 75,
+    "cochain_norm": 9.486832980505138,
+    "class_residual": 4.1178297365396785,
+    "rel_residual": 0.4340573661412156
+  },
+  "note": "H^2(K,A) counts relative 2-cochains mod relative coboundaries.  The crossing-wall indicator is the candidate throat class; nonzero residual = nontrivial relative class."
+}

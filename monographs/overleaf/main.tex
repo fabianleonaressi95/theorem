@@ -1,0 +1,192 @@
+% =====================================================================
+%  UNIFIED MONOGRAPH OF THE RGS--PSU--PRISM--Q6--QLG PROGRAMME
+%  Collects the laws, theorems, bibliography and open problems of the
+%  repositories:
+%      * theorem                   (active repository, state 5 Dec 2026)
+%      * theroem                   (archive repository, snapshot 29 Nov 2026)
+%      * theorem-audit             (audit clone of fix/c60-sw-homology-evidence)
+%      * rgs-qlg-quaternion-bridge (implementation repository, 51-step suite)
+%
+%  Compilazione: pdfLaTeX o LuaLaTeX, due passaggi per l'indice.
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{url}
+\def\UrlBreaks{\do\-\do\/\do\_\do\.}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\geometry{margin=2.4cm}
+\emergencystretch=3em
+\setlength{\tabcolsep}{3pt}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!60!black}
+
+% --- convenzione epistemica del programma ------------------------------
+\newcommand{\EST}{\texttt{[E]}}
+\newcommand{\PROV}{\texttt{[P]}}
+\newcommand{\NUM}{\texttt{[N]}}
+\newcommand{\COND}{\texttt{[C]}}
+\newcommand{\MOD}{\texttt{[M]}}
+\newcommand{\IPOT}{\texttt{[H]}}
+\newcommand{\APER}{\texttt{[O]}}
+
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% --- caratteri unicode presenti nel registro generato -------------------
+\DeclareUnicodeCharacter{2208}{$\in$}
+\DeclareUnicodeCharacter{00B0}{\textdegree}
+\DeclareUnicodeCharacter{0303}{\~{}}
+\DeclareUnicodeCharacter{00B2}{\textsuperscript{2}}
+\DeclareUnicodeCharacter{00B3}{\textsuperscript{3}}
+\DeclareUnicodeCharacter{2088}{\textsubscript{8}}
+\DeclareUnicodeCharacter{03BD}{$\nu$}
+\DeclareUnicodeCharacter{03C8}{$\psi$}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\small\itshape Programma RGS--PSU--PRISM--Q6--QLG}
+\fancyhead[RE]{\small\itshape Monografia integrata}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+%=====================================================================
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\Huge\bfseries Programma RGS--PSU--PRISM--Q6--QLG}\\[0.8cm]
+{\Large\itshape Unified monograph: laws, theorems, bibliography\\
+and open problems}\\[1.2cm]
+{\large\textbf{Fabian Leo Naressi}\\
+\small Physicist researcher; founding member, Department of Physics,\\
+Resonance Institute for Open Research\\
+\texttt{fabianleoatlas@gmail.com}}\\[1.2cm]
+{\large Unified collection of the material of the repositories\\
+\texttt{theorem} (active, 5 December 2026), \texttt{theroem}
+(archive, 29 November 2026) and
+\texttt{rgs-qlg-quaternion-bridge} (implementation)}\\[2cm]
+{\large Document status: canonical working synthesis --- edition 1.0}\\[0.5cm]
+{\normalsize Compiled for Overleaf; sources: \texttt{docs/THEOREM\_MASTER\_REGISTER},\\
+\texttt{monographs/}, \texttt{manuscripts/}, \texttt{research/}, \texttt{open-problems/}, \texttt{bibliography/}}
+\vfill
+\end{titlepage}
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+This monograph collects in a single work the entire mathematical and
+physico-mathematical material produced by the
+RGS--PSU--PRISM--Q6--QLG research programme, distributed over three
+git repositories (\texttt{theorem}, active; \texttt{theroem},
+archive; \texttt{rgs-qlg-quaternion-bridge}, implementation; the
+clone \texttt{theorem-audit} is a working copy of the same
+repository). The text organizes about 311 theorem records, 265
+research notes, 240 technical documents, 26 manuscripts, 15
+open-problem registers and eleven bibliographic sectors into a
+single logical structure.
+
+The organizational thesis is explicit: the programme is \emph{not} a
+stated unified physical theory that has been proved, but a
+coordinated research programme containing finite mathematical
+results, geometric constructions, field models, numerical benchmarks
+and interpretive hypotheses. The current unity is architectural and
+methodological: cellular combinatorics, operators, symmetries,
+quadratic forms, refinement and possible continuum limits. Overall
+physical unity is a goal, not an acquired result.
+
+Every statement keeps its epistemic label:
+\EST{} established law or standard theorem; \PROV{} complete proof
+within the declared perimeter; \NUM{} numerical verification on a
+specific instance; \COND{} result conditional on explicit
+hypotheses; \MOD{} model or phenomenology; \IPOT{} underived
+hypothesis; \APER{} open problem. A passing test does not turn
+\NUM{} into \PROV{}; a geometric identity does not prove a physical
+law.
+
+\tableofcontents
+\listoftables
+
+%=====================================================================
+\mainmatter
+\input{prologo}
+\input{part1_programma}
+\input{part2_geometria}
+\input{part11_flessioni_rigidita}
+\input{part3_discreto}
+\input{part4_gauge}
+\input{part5_spettrale}
+\input{part6_rgs_feec}
+\input{part7_fisica}
+\input{part8_sintesi}
+\input{part9_numerici}
+\input{part10_estensioni}
+\input{part12_ponte_geometria_euclidea_fisica}
+\input{part13_kathara_krystal_sqrt2}
+\input{part14_minkowski_three_kerr_psu}
+\input{appendice_register}
+
+\backmatter
+\chapter*{Note on the repositories}
+\addcontentsline{toc}{chapter}{Note on the repositories}
+
+The material is distributed over four local checkouts:
+
+\begin{itemize}
+\item \texttt{theorem/} --- active repository
+  (\texttt{github.com/fabianleonaressi95/theorem}), 311 records in
+  \texttt{theorems/}, 297 notes in \texttt{research/}, 240 documents
+  in \texttt{docs/}; includes the most recent work (December 2026):
+  Whitney kernel exception, skeleton prolongation and coexact
+  projection, Duffy--Jacobi audit, Case-3 symbolic kernel.
+\item \texttt{theroem/} --- separate repository
+  (\texttt{github.com/fabianleonaressi95/theroem}), snapshot of
+  29 November 2026 on branch \texttt{main}; contains a subset of the
+  programme (298 records, 84 research notes). No content file is
+  unique with respect to \texttt{theorem}: every document of the
+  second repository exists in the first in an equal or more recent
+  version. Its role is that of a provenance archive.
+\item \texttt{theorem-audit/} --- working clone of the same
+  repository \texttt{theorem} on branch
+  \texttt{fix/c60-sw-homology-evidence} (27 November 2026), with 7
+  commits dedicated to the induced Stone--Wales chain on C60
+  (normalization on the fundamental class of \(H_2\)); that work has
+  not yet returned to \texttt{main}.
+\item \texttt{rgs-qlg-quaternion-bridge/} --- implementation
+  repository of the programme: the 51-step formalization suite
+  S01--S51, Pellis dossiers A--D, Kathara--Q6 gates, Q6--PRISM
+  obstruction audits, the flat-torus Mosco proof (G0--G6) and the
+  GEC-6/A\(_5\) spectral series, with the Einstein--Cartan/Dirac
+  contorsion audits (see Chapter~\ref{ch:bridge}).
+\end{itemize}
+
+Accordingly, the monograph cites the active repository as the
+canonical source and treats \texttt{theroem} as a historical archive;
+where a result exists only as an unmerged audit (for example the
+Stone--Wales normalization), it is marked explicitly.
+
+\end{document}

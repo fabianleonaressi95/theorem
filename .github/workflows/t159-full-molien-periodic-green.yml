@@ -1,0 +1,25 @@
+name: T159 full Molien periodic Green profile
+
+on:
+  push:
+    paths:
+      - "audits/t159_full_molien_periodic_green.py"
+      - "theorems/T159-full-molien-periodic-green.md"
+      - ".github/workflows/t159-full-molien-periodic-green.yml"
+  pull_request:
+    paths:
+      - "audits/t159_full_molien_periodic_green.py"
+      - "theorems/T159-full-molien-periodic-green.md"
+      - ".github/workflows/t159-full-molien-periodic-green.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-periodic-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact period-60 Molien and Green audit
+        run: python audits/t159_full_molien_periodic_green.py

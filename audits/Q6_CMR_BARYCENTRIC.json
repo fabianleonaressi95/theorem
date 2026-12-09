@@ -1,0 +1,9 @@
+{
+  "U1_reduction": 0.0,
+  "flat_nilpotence": 0.0,
+  "sparsity_same": true,
+  "gauge_cov_bary": 1.3651919860806228,
+  "gauge_cov_vertexface": 1.472014262676289,
+  "monomial_S2": false,
+  "match_residual": null
+}

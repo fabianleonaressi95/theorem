@@ -1,0 +1,70 @@
+{
+  "n_vertices": 64,
+  "n_edges": 192,
+  "edge_length": 1.0,
+  "degree": {
+    "min": 6,
+    "max": 6,
+    "uniform": true
+  },
+  "laplacian_spectrum": {
+    "min": 8.36136715420821e-16,
+    "lambda2_gap": 1.999999999999994,
+    "max": 12.000000000000002,
+    "distinct": [
+      0.0,
+      2.0,
+      4.0,
+      6.0,
+      8.0,
+      10.0,
+      12.0
+    ]
+  },
+  "dirichlet_form": {
+    "definition": "E(f)=sum_edges (f_u-f_v)^2 = f^T L f",
+    "psd": true,
+    "poincare_constant": 1.999999999999994,
+    "kernel_dim": 1
+  },
+  "sector_dirichlet": {
+    "00": {
+      "dim": 1,
+      "min_eig": -7.320533068622124e-16,
+      "max_eig": -7.320533068622124e-16,
+      "psd": true
+    },
+    "10": {
+      "dim": 7,
+      "min_eig": 1.9999999999999991,
+      "max_eig": 6.0,
+      "psd": true
+    },
+    "01": {
+      "dim": 7,
+      "min_eig": 1.9999999999999984,
+      "max_eig": 6.0,
+      "psd": true
+    },
+    "11": {
+      "dim": 49,
+      "min_eig": 3.999999999999996,
+      "max_eig": 12.000000000000007,
+      "psd": true
+    }
+  },
+  "diameter": 6,
+  "ollivier_ricci": {
+    "edges": 192,
+    "min": 0.2857142857142858,
+    "max": 0.2857142857142858,
+    "mean": 0.28571428571428575,
+    "all_positive": true,
+    "nan_count": 0
+  },
+  "bonnet_myers": {
+    "bound_if_kappa_min_pos": 6.999999999999997,
+    "actual_diameter": 6,
+    "consistent": true
+  }
+}

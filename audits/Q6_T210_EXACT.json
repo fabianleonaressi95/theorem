@@ -1,0 +1,141 @@
+{
+  "exact_relative_rank": {
+    "rel1_dim": 96,
+    "rel2_dim": 165,
+    "D_shape": [
+      165,
+      96
+    ],
+    "rank_Q_D": 74,
+    "rank_Q_aug": 75,
+    "alphaW_independent": true,
+    "minor_info": {
+      "rank_aug": 75,
+      "pivot_cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        73,
+        74,
+        76,
+        96
+      ],
+      "last_pivot_is_alphaW": true
+    },
+    "modular_check": {
+      "1000003": {
+        "rank_D": 95,
+        "rank_aug": 95
+      },
+      "1000033": {
+        "rank_D": 95,
+        "rank_aug": 95
+      },
+      "999983": {
+        "rank_D": 95,
+        "rank_aug": 95
+      }
+    },
+    "certificate": "sympy exact rational rref; augmented column is a pivot column -> alpha_W not in im D over Q.  Independently checkable: recompute rank of integer matrices."
+  },
+  "lefschetz_probe": {
+    "skeleton_H": {
+      "H0": 1,
+      "H1": 0,
+      "H2": 111
+    },
+    "note": "Full cubical complex of I^6 is contractible (ball) -> absolute Lefschetz vacuous; only skeleton/relative groups carry topology.  L: H^k->H^{k+2} needs a (k+2)-form pairing -- candidate is cubic intersection J (T204), which vanished on ker d3.  Open."
+  },
+  "v6_uniqueness": {
+    "sub64_shape": [
+      64,
+      6
+    ],
+    "sv_top10": [
+      0.14564513880294386,
+      0.14564513880294366,
+      0.14564513880294358,
+      0.14564513880294358,
+      0.14564513880294355,
+      0.1456451388029434,
+      7.147106701967619e-16,
+      5.948247346861159e-16,
+      5.470799514170508e-16,
+      5.058435761009746e-16
+    ],
+    "sv_around_gap": {
+      "sv6": 0.1456451388029434,
+      "sv7": 7.147106701967619e-16,
+      "ratio": 4.907205802205037e-15
+    },
+    "note": "V6 selected as top-6 singular subspace of T@V11; gap sv7/sv6 measures isolation.  Full symmetry determination requires the G0 character table -- OPEN."
+  }
+}

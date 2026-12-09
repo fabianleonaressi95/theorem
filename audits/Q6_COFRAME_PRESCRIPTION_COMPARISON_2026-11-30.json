@@ -1,0 +1,96 @@
+{
+  "title": "Q6 comparison of site-SPD and radial chord-average coframes",
+  "classification": {
+    "carrier": "hash-checked 64-site RGS seed on exact Q6 incidence",
+    "connection": "same shortest-radial SO(3) link family in both prescriptions",
+    "coframe_A": "sitewise SPD covariance coframe theta_gh=E_g(X_h-X_g)",
+    "coframe_B": "radial-frame symmetric chord average on each edge",
+    "result": "finite numerical comparison; no constitutive selection",
+    "continuum_Cartan_limit": "open",
+    "variational_selection": "open",
+    "raw_A13_binary_replay": "verified_by_separate_archive_audit"
+  },
+  "counts": {
+    "vertices": 64,
+    "edges": 192,
+    "square_faces": 240,
+    "faces_with_nonzero_curvature": 236,
+    "faces_with_nonzero_torsion_A": 240,
+    "faces_with_nonzero_torsion_B": 240
+  },
+  "torsion_norms": {
+    "A_site_SPD": {
+      "min": 0.1197945622917704,
+      "mean": 1.8525813160054148,
+      "rms": 2.364804814473499,
+      "p95": 5.095047299270552,
+      "max": 5.957710833788747,
+      "nonzero_count_gt_1e_10": 240
+    },
+    "B_radial_chord_average": {
+      "min": 0.07199475748947544,
+      "mean": 1.3223417475306045,
+      "rms": 1.9064180276231788,
+      "p95": 3.2202335592653166,
+      "max": 7.74030018733938,
+      "nonzero_count_gt_1e_10": 240
+    }
+  },
+  "same_connection_curvature_angle_mean_rad": 0.6692474408678497,
+  "cross_comparison": {
+    "norm_correlation": 0.7833660012258761,
+    "direction_cosine_after_common_ambient_frame_conversion": {
+      "mean": 0.6249258544073787,
+      "median": 0.8028436977851551,
+      "min": -1.0000000000000002
+    },
+    "fraction_same_hemisphere": 0.9666666666666667,
+    "vector_difference_norm": {
+      "min": 0.03324038785530752,
+      "mean": 1.3401214171623692,
+      "rms": 1.8609599980262925,
+      "p95": 4.4149526709789555,
+      "max": 4.4343632425493835,
+      "nonzero_count_gt_1e_10": 240
+    },
+    "mean_absolute_torsion_norm_difference": 0.7816876552364244,
+    "max_absolute_torsion_norm_difference": 3.4091541732247492
+  },
+  "coframe_B_checks": {
+    "direct_reverse_identity_max": 4.191190976994273e-15,
+    "norm_bound_excess_max": 0,
+    "local_SO3_gauge_covariance_max": 1.3215385308228646e-14,
+    "ambient_SO3_invariance_max": 4.201346158554233e-14,
+    "gauge_samples": 1000,
+    "ambient_samples": 100,
+    "seed": 20261127,
+    "tolerance": 1e-10
+  },
+  "provenance": {
+    "method": "independent_local_reproduction_of_both_finite_Q6_coframe_algorithms",
+    "source_script_path": "scripts/audit_q6_discrete_cartan.py",
+    "source_script_blob_sha": "13841a3ef56f7304b337a51d697cbbc3caad8792",
+    "radial_chord_algorithm_path": "scripts/audit_q6_archived_carrier_coframe.py",
+    "note": "The numerical report was independently reproduced from the hash-checked RGS coordinates and the shortest-radial connection. The raw A13 NPZ arrays were not loaded; this is not an archive replay.",
+    "archive_replay": {
+      "workflow_run_id": 46411114538,
+      "workflow_run_url": "https://github.com/fabianleonaressi95/theorem/actions/runs/46411114538",
+      "workflow_artifact_id": 15374805714,
+      "workflow_artifact_sha256": "6717f065d9c98ab41c7012517fe1b636c8c8cf90baed8d665ae7b066eb0349bc",
+      "script_path": "scripts/audit_q6_archived_carrier_coframe.py",
+      "archived_SO3_minimal_rotation_fit_max": 3.76822190084106e-15,
+      "archived_square_path_sum_norm_min": 0.07199475748947544,
+      "archived_square_path_sum_norm_mean": 1.3223417475306047,
+      "archived_square_path_sum_norm_max": 7.74030018733938,
+      "archived_gauge_covariance_max": 1.3215385308228646e-14,
+      "note": "The comparison script itself reconstructs the minimal-radial connection. This separate run directly loaded the A13 fibre and RGS embedding NPZ archives and verified that the archived links match that connection to numerical precision."
+    }
+  },
+  "interpretation": [
+    "The two coframes share the same finite Q6 carrier and shortest-radial SO(3) connection but are not the same cochain.",
+    "Their torsion magnitudes and vectors differ materially; the discrete torsion observable is prescription-dependent at this finite level.",
+    "The radial chord-average construction is gauge covariant, but this does not select it as the physical coframe.",
+    "The raw A13 binary arrays were not loaded; archive replay remains a separate verification gate.",
+    "No continuum Cartan torsion, deWit-Nye density, Burgers vector, or field equation is inferred."
+  ]
+}

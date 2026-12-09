@@ -1,0 +1,26 @@
+name: DH De Aquino alpha bridge audit
+
+on:
+  push:
+    paths:
+      - "audits/davenport_heilbronn_de_aquino_bridge.py"
+      - "tests/test_davenport_heilbronn_de_aquino_bridge.py"
+      - ".github/workflows/dh-de-aquino-alpha-bridge.yml"
+  pull_request:
+    paths:
+      - "audits/davenport_heilbronn_de_aquino_bridge.py"
+      - "tests/test_davenport_heilbronn_de_aquino_bridge.py"
+      - ".github/workflows/dh-de-aquino-alpha-bridge.yml"
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run arithmetic phase audit
+        run: python -m audits.davenport_heilbronn_de_aquino_bridge
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -p 'test_davenport_heilbronn_de_aquino_bridge.py' -v

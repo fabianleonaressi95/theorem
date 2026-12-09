@@ -1,0 +1,240 @@
+{
+  "title": "RGS-Q6 exact Hodge energy: coarse lift plus codifferential defect",
+  "date": "2026-12-04",
+  "status": "INDEPENDENT_FINITE_LEVEL_ARCHIVE_REPLAY; CONTINUUM_RENORMALIZATION_OPEN",
+  "provenance": {
+    "rgs_archive": "188D_FINAL_BUNDLE.zip",
+    "rgs_archive_sha256": "a2660035925a63e04e63ba2ccf15496fb2ef76be75dd3ad9c814977324b76aa2",
+    "a13_archive": "A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip",
+    "a13_archive_sha256": "7ca0cdfeadbe1d693d4f776a5e22d957630b206b842f4b822f3afb578c488922",
+    "edge_order_matches_archived_A13": true
+  },
+  "definition": {
+    "delta_c": "M0c^-1 d0c^T M1c",
+    "delta_f": "M0f^-1 d0f^T M1f",
+    "remainder": "R = delta_f I1 - I0 delta_c",
+    "identity": "H_exact,f = H_exact,c + (R Y)^T M0f (R Y)",
+    "whitening": "Each A/B form is whitened by the common coarse M1 Gram; M1 mass isometry identifies it with the fine pullback Gram."
+  },
+  "levels": [
+    {
+      "n": 1,
+      "cell_counts": [
+        64,
+        192,
+        240
+      ],
+      "mass0_isometry_rel": 0,
+      "mass1_isometry_rel": 0,
+      "d0_commuting_rel": 0,
+      "R_fro": 0,
+      "orthogonality_rel": 0,
+      "factorization_rel": 0,
+      "excess_min_eig": 0,
+      "joint_fine_over_coarse_trace": 1,
+      "joint_defect_fraction": 0,
+      "A": {
+        "coarse": [
+          1.7492983867,
+          2.2199318081,
+          2.4865709751
+        ],
+        "fine": [
+          1.7492983867,
+          2.2199318081,
+          2.4865709751
+        ],
+        "excess": [
+          0,
+          0,
+          0
+        ],
+        "defect_fraction": 0
+      },
+      "B": {
+        "coarse": [
+          1.8847608211,
+          2.1924941451,
+          3.1716386924
+        ],
+        "fine": [
+          1.8847608211,
+          2.1924941451,
+          3.1716386924
+        ],
+        "excess": [
+          0,
+          0,
+          0
+        ],
+        "defect_fraction": 0
+      }
+    },
+    {
+      "n": 2,
+      "cell_counts": [
+        496,
+        1344,
+        960
+      ],
+      "mass0_isometry_rel": 1.762762129975221e-16,
+      "mass1_isometry_rel": 1.8170289459384295e-17,
+      "d0_commuting_rel": 0,
+      "R_fro": 7.833963861872923,
+      "orthogonality_rel": 2.6403753682137634e-16,
+      "factorization_rel": 4.502334334500863e-16,
+      "excess_min_eig": 0.9219578158544381,
+      "joint_fine_over_coarse_trace": 1.3968870667314812,
+      "joint_defect_fraction": 0.28412251511508435,
+      "A": {
+        "coarse": [
+          1.7492983867,
+          2.2199318081,
+          2.4865709751
+        ],
+        "fine": [
+          2.405176065,
+          3.0717176368,
+          3.5314992097
+        ],
+        "excess": [
+          0.6475630462,
+          0.8521633231,
+          1.0528653723
+        ],
+        "defect_fraction": 0.2833570612078357
+      },
+      "B": {
+        "coarse": [
+          1.8847608211,
+          2.1924941451,
+          3.1716386924
+        ],
+        "fine": [
+          2.5884860065,
+          3.1177703358,
+          4.4296332049
+        ],
+        "excess": [
+          0.703432725,
+          0.9162323978,
+          1.2673307658
+        ],
+        "defect_fraction": 0.2848290596735419
+      }
+    },
+    {
+      "n": 3,
+      "cell_counts": [
+        1408,
+        3456,
+        2160
+      ],
+      "mass0_isometry_rel": 2.067947653896377e-16,
+      "mass1_isometry_rel": 2.251943311102833e-16,
+      "d0_commuting_rel": 4.946780699949287e-17,
+      "R_fro": 18.682765010114363,
+      "orthogonality_rel": 3.9528833819092527e-16,
+      "factorization_rel": 7.314690511913471e-16,
+      "excess_min_eig": 2.562168284866928,
+      "joint_fine_over_coarse_trace": 2.0506626663503353,
+      "joint_defect_fraction": 0.512352754839123,
+      "A": {
+        "coarse": [
+          1.7492983867,
+          2.2199318081,
+          2.4865709751
+        ],
+        "fine": [
+          3.5643012813,
+          4.5391612236,
+          5.151784832
+        ],
+        "excess": [
+          1.8111470067,
+          2.3184846963,
+          2.6698144639
+        ],
+        "defect_fraction": 0.5129626022231861
+      },
+      "B": {
+        "coarse": [
+          1.8847608211,
+          2.1924941451,
+          3.1716386924
+        ],
+        "fine": [
+          3.8496821367,
+          4.563432808,
+          6.4357639712
+        ],
+        "excess": [
+          1.9646720773,
+          2.3671800622,
+          3.2681331178
+        ],
+        "defect_fraction": 0.5118221584503562
+      }
+    },
+    {
+      "n": 4,
+      "cell_counts": [
+        2800,
+        6528,
+        3840
+      ],
+      "mass0_isometry_rel": 1.2881681286921012e-16,
+      "mass1_isometry_rel": 1.2684545329301074e-16,
+      "d0_commuting_rel": 0,
+      "R_fro": 29.105524146581924,
+      "orthogonality_rel": 3.790448482448842e-16,
+      "factorization_rel": 1.1828024813931778e-15,
+      "excess_min_eig": 3.9264291258799853,
+      "joint_fine_over_coarse_trace": 2.6005926151717293,
+      "joint_defect_fraction": 0.6154722603740208,
+      "A": {
+        "coarse": [
+          1.7492983867,
+          2.2199318081,
+          2.4865709751
+        ],
+        "fine": [
+          4.5273576153,
+          5.7540562634,
+          6.5394204215
+        ],
+        "excess": [
+          2.7737954919,
+          3.5334066962,
+          4.0578309423
+        ],
+        "defect_fraction": 0.6162020828088118
+      },
+      "B": {
+        "coarse": [
+          1.8847608211,
+          2.1924941451,
+          3.1716386924
+        ],
+        "fine": [
+          4.886194327,
+          5.8031996474,
+          8.1306641952
+        ],
+        "excess": [
+          3.0011580072,
+          3.6065921477,
+          4.9634143562
+        ],
+        "defect_fraction": 0.6148314955674336
+      }
+    }
+  ],
+  "all_factorizations_pass": true,
+  "epistemic_limits": [
+    "Results are conditional on the two hash-identified supplied archives.",
+    "Only n=1,2,3,4 are evaluated; no asymptotic or continuum law is inferred.",
+    "The defect fraction decomposes exact energy; it is not a fitted renormalization prescription.",
+    "Subtracting the defect would define a different coarse operator and is not justified as a physical correction by this audit."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "cap_vertex_ints": [
+    31,
+    47,
+    55,
+    59,
+    61,
+    62,
+    63
+  ],
+  "cap_description": "Hamming weight >= 5 (polar cap around vertex 63)",
+  "seed_5": {
+    "max_Fe_v_on_cap": 7.487100485198488e-16,
+    "min_Fe_v_off_cap": 0.06851240604893084,
+    "rank_F": 57
+  },
+  "seed_17": {
+    "max_Fe_v_on_cap": 8.328407227501925e-16,
+    "min_Fe_v_off_cap": 0.4422938797335468,
+    "rank_F": 57
+  },
+  "seed_99": {
+    "max_Fe_v_on_cap": 7.927439548276023e-16,
+    "min_Fe_v_off_cap": 0.4828121253000929,
+    "rank_F": 57
+  },
+  "seed_12345": {
+    "max_Fe_v_on_cap": 9.358081280862533e-16,
+    "min_Fe_v_off_cap": 0.011237300823619545,
+    "rank_F": 57
+  },
+  "seed_777": {
+    "max_Fe_v_on_cap": 1.0458181559991732e-15,
+    "min_Fe_v_off_cap": 0.4698985048020511,
+    "rank_F": 57
+  }
+}

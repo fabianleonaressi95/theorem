@@ -1,0 +1,620 @@
+%=====================================================================
+\part{Extensions: micro-swimmers, defect gases and the
+quaternionic bridge}
+%=====================================================================
+
+This part collects the material that completes the monograph beyond
+the core seventeen-chapter spine: the technical addenda of the
+27-chapter monograph (T128--T138), its last chapters (wormholes/EMS,
+spin glass, industrial hysteresis) and the entire content of the third
+repository, \texttt{rgs-qlg-quaternion-bridge}.
+
+\chapter{Purcell micro-swimmers and geometric control on Q6}
+\label{ch:purcell}
+
+\subsection{The continuous reference model}
+
+The work of Micalizio, Morandotti, Shum and Zoppello
+(\emph{Purcell swimmer near a wall}, \emph{Meccanica} \textbf{61}
+(2026), art.~71) provides a continuous benchmark pertinent to the
+programme: two internal angles \((\alpha_-,\alpha_+)\), three body
+variables \((x,y,\theta)\), low-Reynolds hydrodynamic balance and a
+kinematic connection
+\[
+A(s,y,\theta)=-R_{bb}^{-1}R_{bs},
+\]
+whose curvature and iterated Lie brackets determine the small-stroke
+locomotion directions. The paper declares MATLAB/\texttt{ode45}; it
+does not document DOLFINx, PyTorch or TensorFlow for this study.
+
+\begin{theorem}[Numerical reproduction of the benchmark]
+\label{thm:T128}
+An independent numerical reconstruction, based on the integration of
+\(J^TDJ\) and corrected for the arclength interval of the outer
+links, returns \(\Delta x/\xi^2\simeq0.06172485\) for \(\xi=10^{-3}\),
+approaching the published value \(5/81\simeq0.0617284\); the initial
+control fields coincide with those reported analytically in the
+paper. The reproducible certificate is the audit directory
+\texttt{audits/purcell\_swimmer\_wall/} of the active repository,
+which contains the integration script, the corrected outer-link
+arclength interval, the parameter values and the result JSON; the
+published value is \(5/81\) in the paper's units.
+\begin{proof}[Status]
+Classification T128: continuous model and local-controllability
+theorem \MOD{} (proved in the article); MATLAB/\texttt{ode45} use
+\PROV{} (documentary data); benchmark reproduction and quadrature
+stability \NUM{}; the Q6 shape-space map, discrete connection and
+holonomy convergence remain \APER{}. No physical equivalence between
+Q6 and a micro-swimmer is asserted.
+\end{proof}
+\end{theorem}
+
+\footnote{E.~Micalizio, M.~Morandotti, H.~Shum and M.~Zoppello,
+``Purcell swimmer near a wall,'' \emph{Meccanica} \textbf{61} (2026),
+art.~71,
+\href{https://doi.org/10.1007/s11012-026-02136-0}{doi:10.1007/s11012-026-02136-0};
+arXiv:2603.16903.}
+
+\begin{theorem}[Equivariance obstruction and calibrated Q6--Purcell
+map]\label{thm:T129}
+Let \(V_{\rm int}\simeq\mathbb R^3\) be the internal module of the
+standard irreducible three-dimensional representation of \(A_5\)
+(the icosahedral representation, spin-1), and let
+\(W_{\rm shape}\simeq\mathbb R^2\) carry any linear \(A_5\)-action.
+Then
+\[
+\operatorname{Hom}_{A_5}(V_{\rm int},W_{\rm shape})=0.
+\]
+Indeed, the irreducible representations of \(A_5\) have dimensions
+\(1,3,3,4,5\); since \(A_5\) is perfect its abelianization is
+trivial, so the only one-dimensional representation is the trivial
+one, and \(W_{\rm shape}\) decomposes into trivial constituents
+only. The module \(V_{\rm int}\) is irreducible of dimension 3 and
+contains no trivial constituent; by Schur's lemma
+\(\operatorname{Hom}_{A_5}(V_{\rm int},W_{\rm shape})=0\). The
+calibration \(C\) therefore requires additional structure that
+breaks or extends that symmetry (e.g.\ a specified wall geometry and
+swimmer frame); it is not deduced from the golden window alone.
+\begin{proof}
+The argument is complete inside the theorem: the irreducible
+representations of \(A_5\) have dimensions \(1,3,3,4,5\); since
+\(A_5\) is perfect its only one-dimensional representation is the
+trivial one, so \(W_{\rm shape}\) has only trivial constituents,
+while \(V_{\rm int}\) is irreducible of dimension 3 with no
+trivial constituent; Schur's lemma then gives
+\(\operatorname{Hom}_{A_5}(V_{\rm int},W_{\rm shape})=0\).
+\hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+\begin{theorem}[Discrete gradients, barycentres and resistance]
+\label{thm:T130}
+On Q6: the gradient of a scalar field is reconstructed by weighted
+least squares over the six incident edges,
+\(\nabla_{Q6}f(v)=G_v^{-1}b_v\), defined when \(G_v\succ0\) (the
+reconstruction is exact for affine fields); the geometric
+barycentre identity \(M_c=M_o-(x_c-o)\times F\) holds exactly; for
+the declared local-drag model, the kinematic Jacobians and positive
+dissipative tensors give
+\[
+R_h=\sum_iw_iJ_i^TD_iJ_i\succeq0,
+\]
+with the Schur complement providing the force-free connection
+\(A_h=-R_{bb}^{-1}R_{bs}\) and the dissipative metric of shapes.
+\begin{proof}[Status]
+Finite algebraic identities \PROV{}; numerical tests on affine field
+and synthetic drag \NUM{}; calibration of link weights and Jacobians,
+near-wall hydrodynamic connection, convergence and comparison with
+T128 remain \APER{}.
+\end{proof}
+\end{theorem}
+
+\chapter{Phonon--phason modes and Green--Kubo transport}
+\label{ch:phason}
+
+\begin{theorem}[Finite normal modes]\label{thm:T131}
+The finite generalized eigenproblem \(K e_\alpha=\omega_\alpha^2
+Me_\alpha\), with symmetric Hessian \(K\) and positive definite mass
+matrix \(M\), gives the linearized equations \(M\ddot u+Ku=0\); the
+longitudinal/transverse classification follows from eigenvectors with
+respect to a propagation direction and is not to be confused with
+the acoustic/optical distinction.
+\begin{proof}
+With \(K=K^T\) and \(M=M^T\succ0\), the generalized eigenproblem
+\(Ke=\omega^2Me\) has real nonnegative eigenvalues and
+\(M\)-orthonormal eigenvectors: multiply by \(e^T\) and use
+\(e^TKe\ge0\) (stability of the reference configuration) for
+\(\omega^2\ge0\), and \(M\)-orthogonality follows from
+self-adjointness of \(M^{-1}K\) in the \(M\)-inner product. The
+longitudinal/transverse classification is then read off the
+eigenvectors relative to a declared propagation direction.
+\hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+\begin{theorem}[Green--Kubo transport law]
+The transport law uses the total extensive microscopic stress:
+\[
+\eta_{ij,kl}=\frac{1}{k_BT V}
+\int_0^\infty\langle\delta\Pi_{ij}(t)\delta\Pi_{kl}(0)\rangle_{eq}\,dt.
+\]
+The phonon, phason and mixed contributions, together with the
+cross-correlations, must come from the same microscopic dynamics.
+With symmetric stress in six-component Voigt notation, three sectors
+give 18 channels \((a,I)\) and an \(18\times18\) correlation matrix,
+equivalently nine \(6\times6\) sector--sector blocks; cross terms
+vanish only when the equilibrium measure and symmetries impose it.
+Reciprocity follows Onsager--Casimir with parity inversion of
+time-odd fields. The numerical criterion is the plateau of the
+progressive time integral, not a plateau of the correlation: a
+\(t^{-3/2}\) tail in three dimensions is integrable with truncation
+error \(O(t_{\max}^{-1/2})\), while a \(t^{-1}\) tail in two
+dimensions produces a logarithmic divergence. These laws require
+slow diffusive modes with relaxation proportional to \(k^2\); the
+Q6--PRISM exponent remains open until the dynamics of the phonon,
+phason and mixed modes is derived.
+\begin{proof}[Status]
+The Green--Kubo formula is the standard linear-response identity
+\EST{}: for a system in equilibrium at temperature \(T\), the
+transport coefficient is the time integral of the equilibrium
+stress autocorrelation divided by \(k_BTV\). Its validity requires
+(a) a stationary equilibrium measure, (b) decay or integrable tails
+of the correlations, (c) a well-defined total microscopic stress
+current. The Voigt bookkeeping (18 channels, nine \(6\times6\)
+blocks) and the Onsager--Casimir parity rules are algebraic
+consequences of the declared conventions; the plateau criterion
+concerns the progressive integral. The Q6 material inputs
+(Hessian, masses, phason kinetics) are not supplied, so the formula
+is stated as framework, not as a computed coefficient.
+\hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+\begin{theorem}[Coupled OU benchmark]\label{thm:T132}
+The record T132 introduces a reversible two-coordinate Gaussian
+system \(q=(u,w)^T\) with positive definite Hessian and nonzero
+coupling; the Ornstein--Uhlenbeck dynamics has an exact equilibrium
+covariance and a known propagator. For three declared quadratic
+observables --- phonon, phason and interaction contributions --- the
+Wick identity gives analytically the nine ordered correlations
+\[
+C_{ab}(t)=\frac12\operatorname{tr}[S_aE(t)S_bE(t)^T],
+\]
+and the sum of the nine blocks coincides with the total-stress
+correlation; at zero field the block matrix is reciprocal. An
+exact-step OU simulator compares the empirical covariance with the
+analytic one without the Euler--Maruyama discretization error.
+\begin{proof}[Status]
+Exact finite-dimensional Gaussian identities under the stated
+reversible-OU hypotheses \PROV{}; deterministic block-sum checks and
+seeded exact-step Monte Carlo \NUM{}. \emph{Essential limit:} the OU
+bath and the synthetic matrices are benchmark hypotheses, not a model
+of phonon scattering, phason flips or calibrated anharmonic
+relaxation; the integrated coefficient is a result of the mathematical
+model, not a material viscosity. Open: the common derivation of
+Hessian and stress from a Q6/material Hamiltonian, phason kinematics
+and kinetics, the microscopic current and physical convergence.
+\end{proof}
+\end{theorem}
+
+\footnote{The Green--Kubo formula for transport coefficients goes
+back to M.~S.~Green, ``Markoff random processes and the statistical
+theory of time-dependent phenomena. II. Irreversible processes,''
+\emph{J. Chem. Phys.} \textbf{22} (1954), 398--413; the Onsager
+reciprocal relations originate with L.~Onsager, ``Reciprocal
+relations in irreversible processes. I,'' \emph{Phys. Rev.}
+\textbf{37} (1931), 405--426, and the parity generalization is due to
+H.~B.~Callen, ``The application of Onsager's reciprocal relations to
+gyroelectromagnetic effects,'' \emph{Phys. Rev.} \textbf{67} (1945),
+207--212.}
+
+\begin{theorem}[Tetrahedral volume moments and local Ricci]
+\label{thm:T136}
+Let \((M,g)\) be a three-dimensional Riemannian manifold, \(p\in M\),
+\(T\subset T_pM\) a fixed nondegenerate Euclidean tetrahedron, and
+\(T_r=\exp_p(rT)\). In Riemannian normal coordinates at \(p\), with
+the sign convention for which positively curved spheres have smaller
+small-ball volume than Euclidean balls,
+\[
+\sqrt{\det g(x)}
+=1-\frac16\operatorname{Ric}_{ij}(p)x^ix^j+O(|x|^3),
+\]
+and the change of variables \(x=ry\) gives the local volume expansion
+\[
+V_g(T_r)=r^3|T|-\frac{r^5}{6}\operatorname{Ric}_{ij}(p)M^{ij}(T)
++O(r^6),
+\qquad
+M^{ij}(T)=\int_Ty^iy^j\,d^3y .
+\]
+A single tetrahedral volume measurement therefore gives one linear
+functional of the Ricci tensor to leading order, not the full
+tensor. Choosing tetrahedra \(T_1,\dots,T_m\) in the same frame and
+writing \(b_a(r)=-\frac{6}{r^2}\bigl(V_g(T_{a,r})/(r^3|T_a|)-1\bigr)\)
+and \(A_{a,ij}=M^{ij}(T_a)/|T_a|\), the leading-order inverse problem
+is \(b_a(r)=A_{a,ij}\operatorname{Ric}^{ij}(p)+O(r)\). Since
+\(\operatorname{Sym}^2(T_p^*M)\) has dimension six, at least six
+measurements are necessary, and six suffice for leading-order
+identifiability only if the moment tensors \(M(T_a)\) are linearly
+independent in \(\operatorname{Sym}^2(\mathbb R^3)\); for \(m\ge6\)
+recovery is an overdetermined linear inverse problem whose stability
+depends on the condition number of \(A\) and on the measurement and
+truncation errors. The origin and orientation of each tetrahedron
+must be fixed relative to the same frame: translations alter \(M(T)\)
+and hence the measurement functional.
+\begin{proof}[Status]
+The expansion is derived inside the statement: the normal-coordinate
+volume density \(\sqrt{\det g}=1-\tfrac16\mathrm{Ric}_{ij}x^ix^j
++O(|x|^3)\) is the standard small-ball expansion \EST{}, and the
+rescaling \(x=ry\) produces the displayed \(V_g(T_r)\) formula by
+termwise integration over the fixed Euclidean tetrahedron. The
+identifiability analysis (six measurements, rank condition on \(A\))
+is elementary linear algebra; what remains conditional is the
+measurement of \(V_g(T_r)\) itself and the passage to the Q6
+plaquette functional, which is open. \hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+\begin{theorem}[Real weighted Hodge decomposition and Green
+resolvent on Q6]\label{thm:T137}
+On the full six-dimensional cubical complex \(X=I^6\) with
+\(Q_6=X^{(1)}\), the real cellular cochain complex
+\[
+C^0(X;\mathbb R)\xrightarrow{D_0}C^1(X;\mathbb R)
+\xrightarrow{D_1}C^2(X;\mathbb R),
+\qquad
+\dim C^0=64,\ \dim C^1=192,\ \dim C^2=240,
+\]
+satisfies \(D_1D_0=0\). Fix positive cell measures
+\(M_k=\operatorname{diag}(|\sigma|)_{\sigma\in X^{(k)}}\) and define
+the weighted codifferentials and Laplacians
+\[
+\delta_k=M_{k-1}^{-1}D_{k-1}^{T}M_k,\qquad
+\Delta_k=D_{k-1}\delta_k+\delta_{k+1}D_k .
+\]
+Each \(\Delta_k\) is self-adjoint and positive semidefinite on
+\(C^k(X;\mathbb R)\) with respect to the \(M_k\)-inner product, and
+\(\ker\Delta_k=\ker D_k\cap\ker\delta_k\) is the space of harmonic
+cochains, isomorphic to \(H^k(X;\mathbb R)\). T137 constructs the
+Hodge decomposition
+\[
+C^k=\operatorname{im}D_{k-1}\oplus\operatorname{im}\delta_{k+1}
+\oplus\mathcal H^k
+\]
+and the Green resolvent \(G_k=(\Delta_k|_{(\mathcal
+H^k)^\perp})^{-1}\), a proved finite-dimensional theorem under the
+stated hypotheses; the concrete matrix implementation and numerical
+baseline remain to be audited. No Maxwell continuum limit or Kubo
+response is claimed.
+\begin{proof}
+Self-adjointness and positive semidefiniteness of
+\(\Delta_k=D_{k-1}\delta_k+\delta_{k+1}D_k\) in the
+\(M_k\)-inner product follow from \(\delta_k=M_{k-1}^{-1}D_{k-1}^T
+M_k\) being the formal adjoint of \(D_{k-1}\): indeed
+\(\langle D_{k-1}u,v\rangle_{M_k}=\langle u,\delta_kv\rangle_{M_{k-1}}\).
+Hence \(\ker\Delta_k=\ker D_k\cap\ker\delta_k\), and the Hodge
+decomposition is the orthogonal splitting into
+\(\operatorname{im}D_{k-1}\), \(\operatorname{im}\delta_{k+1}\)
+and the harmonic space, which is isomorphic to \(H^k(X;\mathbb
+R)\) by the finite-dimensional Hodge theorem. The Green operator
+\(G_k=(\Delta_k|_{(\mathcal H^k)^\perp})^{-1}\) is well defined
+because \(\Delta_k\) is invertible on the orthogonal complement of
+its kernel. \hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+\begin{theorem}[Exact two-sheet decomposition of the six-dimensional
+icosahedral matrix]\label{thm:T138}
+The signed symmetric matrix \(C_6\), with block decomposition
+\(C_6=\left(\begin{smallmatrix}U&S\\S^T&-U\end{smallmatrix}\right)\),
+satisfies \(C_6^2=5I_6\) from \(U^2=I_3+J_3\),
+\(SS^T=S^TS=4I_3-J_3\) and \(US=SU\). The eigenspaces
+\(V_\pm=\ker(C_6\mp\sqrt5\,I_6)\) are orthogonal real three-spaces,
+with projectors \(P_\pm=\frac12(I_6\pm C_6/\sqrt5)\) and an explicit
+graph parametrization. Each sheet has an \(SO(3)\) rotation group,
+whose standard spin double cover is
+\(\operatorname{Spin}(3)\simeq SU(2)\simeq Sp(1)\); unit quaternions
+realize that cover on imaginary quaternions, but this does not equip
+either three-dimensional sheet with intrinsic quaternionic
+endomorphisms \(I,J,K\). The exterior-square splitting has dimensions
+\(3+9+3\), with \(\Lambda^2C_6\) eigenvalues \(+5\) (multiplicity 6)
+and \(-5\) (multiplicity 9).
+\begin{proof}[Status]
+Exact finite-dimensional algebra \PROV{}; equivariance under a
+specified binary-icosahedral action remains \APER{}: the six-dimensional
+matrices \(R_6(g)\) for generators of a specified \(2I^*\) action are
+not yet available in this construction, and the required test is
+\([C_6,R_6(g)]=0\). Until it is passed, invariance and representation
+type of the two sheets under \(2I^*\) are not claimed.
+\end{proof}
+\end{theorem}
+
+\chapter{Wormholes, EMS models and stability}
+\label{ch:wormhole}
+
+The static spherical ans\"atze, proper radial coordinates and
+Klein--Gordon equations can be studied mathematically. Record T054
+registers a static radial reduction. The historical compilations on
+wormholes, bounce, QNM and stability, however, contain underived
+passages, non-uniform conventions and numerical results not
+accompanied by reproducible sources.
+
+\begin{theorem}[Audit criterion]\label{thm:wormhole-audit}
+A numerical BVP profile, a finite Hessian or a factor \(e^{-S_E}\)
+cannot certify a field solution, physical stability or a tunnelling
+process. A single action, complete variations, boundary conditions,
+gauge control, grid convergence and spectral analysis with well-defined
+domains are required.
+\begin{proof}
+The statement is methodological: a numerical BVP profile, a finite
+Hessian or a factor \(e^{-S_E}\) are outputs of a computation,
+not certificates of a field solution, stability or tunnelling.
+Certification requires a single action, complete variations,
+boundary conditions, gauge control, grid convergence and spectral
+analysis on well-defined domains. This is the audit standard
+applied throughout the wormhole/EMS records \texttt{[O]}.
+\hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+\chapter{Spin glass, correlators and cellular dynamics}
+\label{ch:cellular}
+
+The spin-glass model on Q6 is distinct from the \(SU(2)\) gauge
+sector until a bridge is proved. Microscopic correlations require a
+convention for spin, units, volume, replica averaging and contact.
+The identity between the norm of the sum of spins and self/pair terms
+is algebraic but is not automatically a renormalized quantum
+operator.
+
+The XCont programme integrates cellular automata, evolution of
+rules/initial conditions, two-population co-evolution, symbolic
+encoding of rotations and billiards. These are computational tools
+for seeking dynamics and encodings; they do not prove an emergent
+physical law. Every benchmark must separate rules, seeds, metrics,
+baselines and generalization.
+
+\footnote{For the Edwards--Anderson and Sherrington--Kirkpatrick
+models see S.~F.~Edwards and P.~W.~Anderson, ``Theory of spin
+glasses,'' \emph{J. Phys. F} \textbf{5} (1975), 965--974, and
+D.~Sherrington and S.~Kirkpatrick, ``Solvable model of a spin-glass
+with a multivalley phase structure,'' \emph{Phys. Rev. Lett.}
+\textbf{35} (1975), 1792--1796; the Parisi solution is reviewed in
+M.~Mezard, G.~Parisi and M.~A.~Virasoro, \emph{Spin Glass Theory and
+Beyond}, World Scientific (1987).}
+
+\chapter{Topological synchronization, hysteresis and industrial
+applications}
+\label{ch:industrial}
+
+Record T068 implements NL and NLT models on the cubical 2-skeleton of
+Q6. The multi-seed/multi-rate campaign of 9 November 2026 uses five
+seeds, 21 coupling values, four dwell times and the same frequency
+sample for forward/backward sweeps. The results show rate dependence:
+in the NL model some gaps shrink considerably when slowing the sweep;
+in the NLT model appreciable separations remain at the dwell times
+probed. The result is finite and qualitative: it does not establish a
+rate-independent quasi-static loop or a thermodynamic limit.
+
+\begin{theorem}[Distinction of hysteresis types]
+Synchronization hysteresis (bifurcation/continuation of order) must be
+distinguished from constitutive material hysteresis (history-dependent
+input--output relation). The repository implements Preisach,
+Prandtl--Ishlinskii and Bouc--Wen baselines, loop-area metrics, RMSE
+and branch separation: software benchmarks on synthetic signals.
+Jiles--Atherton still requires a comparator with fixed conventions and
+measured B--H data \texttt{[O]}.
+\begin{proof}
+Synchronization hysteresis is a bifurcation/continuation phenomenon
+of the order parameter under a swept control; constitutive
+hysteresis is a history-dependent input--output relation of a
+material. They have different state spaces, different rate
+dependence and different validation requirements; the T068 campaign
+shows explicitly that the measured gaps depend on the sweep rate,
+which already excludes a rate-independent quasi-static loop.
+Industrial validation of the constitutive side requires measured
+B--H data with fixed conventions, which is registered open.
+\hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+For industrial validation the following are required: material/actuator
+datasets with metadata and units; identical train/validation/test
+splits for every model; controlled excitation and sweep-frequency
+protocols; prediction error, loop area/energy and reversal points;
+generalization on unseen cycles and conditions; computational cost,
+latency and robustness; comparison with industrial compensators and
+physical baselines.
+
+\begin{center}
+\begin{tabular}{p{0.36\linewidth}p{0.34\linewidth}p{0.25\linewidth}}
+\toprule
+Quantity & Value & Status \\
+\midrule
+Seeds / couplings / dwell times & 5 / 21 / 4 & \NUM{} \\
+Forward-backward sweeps & same frequency sample & \NUM{} \\
+Industrial validation & --- & \APER{} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\chapter{The \texttt{rgs-qlg-quaternion-bridge} repository}
+\label{ch:bridge}
+
+The third repository is the \emph{implementation} layer of the
+programme: a Python package
+(\texttt{src/quaternion\_bridge/}) with the 51-step formalization
+suite S01--S51, the Pellis dossiers A--D, the Kathara--Q6 gate
+sequence, the Q6--PRISM obstruction audits, the flat-torus Mosco
+proof and the GEC-6/A\(_5\) spectral series, together with the
+einstein--Cartan/Dirac contorsion audits.
+
+\subsection{The 51-step suite (S01--S51)}
+
+The matrix
+\path{docs/51_STEP_EVIDENCE_MATRIX_2026-11-26.md} traces each of
+the 51 formal records to implementation, test, retained result and
+remaining proof obligation. Its interpretation rule is explicit: a
+path association means that a file exists in the repository tree; it
+does not certify that the implementation proves the mathematical
+claim. Tests establish only their asserted software properties.
+
+The suite spans: Hamilton quaternions (S01); the double cover
+\(SU(2)\to SO(3)\) (S02); the binary icosahedral group \(2I\) (S03);
+intertwiners and Schur's lemma (S04); the six-cube graph (S05--S08);
+weighted Hodge Laplacians (S09); the antipodal involution (S10);
+the recovered RGS seed (S11); the octahedral action \(O_h\) (S12);
+edge/face metrics (S13--S14); graph \(P_1\) FEM (S15); Ellis--RGS
+curved mesh family (S16); the \emph{proved} flat periodic \(P_1\)
+Mosco theorem (S17, with certificate
+\path{docs/FLAT_TORUS_G6_P1_MOSCO_PROOF.md}); the \emph{open}
+curved Ellis--RGS Mosco problem (S18); the aperiodic qutrit chain
+(S19); gauge-covariant qutrit--Q6 embedding (S20); interconnection
+networks (S21); trigram--hexagram encoding (S22); Kathara graph
+transcription (S23--S25); Kathara--Q6 chain-map gates (S26, CANDIDATE
+with metric canonicity OPEN); barycentric quadrature (S27); dyadic
+Q6 subdivision (S28); the five-factor directional embedding
+obstruction (S29); cubical folding \(Q_6\to Q_5\) (S30); periodic
+winding obstruction (S31); path-valued homology map (S32); the
+\(A_6\) equivariance obstruction (S33); the exterior-square target
+(S34); the GEC-6 root-Cayley model on the \(A_5\) lattice (S35);
+the \(m=3\) spectrum (S36); the general-modulus spectral gap (S37,
+OPEN); the flat \(A_5\) torus spectrum (S38); the De~Aquino
+threshold (S39); the pentagon frame normalization (S40); the
+implemented \(Q_6\) action shear derivative (S41); inverse-square
+link-weight shear (S42); metric-weighted plaquette response (S43);
+two-sheet covariant matter energy (S44); the Gibbs stress benchmark
+(S45); the finite OU Green--Kubo integral (S46); the scalar spectrum
+on \(S^3/2I\) (S47); the two-sheet self-adjoint operators (S48); the
+\(D_6\) channel intertwiner (S49); the RGS--PSU--PRISM--Pellis bridge
+discipline (S50, OPEN physical maps); the \(D_6\) splitting and
+possible triplet degeneracy (S51).
+
+The records S18, S26, S37, S39, S43 and S48--S51 retain explicit open
+or conditional parts: they are not to be promoted on the basis of
+passing tests alone.
+
+\begin{theorem}[Flat periodic \(P_1\) Mosco convergence]
+\label{thm:mosco-flat}
+For the flat torus \(\mathbb T_L^d\) (\(d=2\) or \(3\)) and the
+periodic Freudenthal triangulations \(K_h\) with \(h=L/N\to0\), the
+\(P_1\) Dirichlet forms
+\[
+\mathcal Q_h(v)=
+\begin{cases}
+\displaystyle\int_{\mathbb T_L^d}|\nabla v_h|^2\,dx,
+&v=J_hu_h\in V_h,\\
++\infty,&v\notin V_h,
+\end{cases}
+\qquad
+\mathcal Q(v)=
+\begin{cases}
+\displaystyle\int_{\mathbb T_L^d}|\nabla v|^2\,dx,
+&v\in H^1(\mathbb T_L^d),\\
++\infty,&v\notin H^1(\mathbb T_L^d),
+\end{cases}
+\]
+converge in the Mosco sense: (M1) weak-liminf via the uniform
+\(H^1\)-bound and the compact embedding
+\(H^1\hookrightarrow L^2\); (M2) the recovery sequence via the nodal
+interpolant of the limit function. The integral equals
+\(u_h^*K_hu_h\) exactly, with \(\|u_h\|_{L^2}^2=u_h^*M_hu_h\).
+\begin{proof}[Status]
+Analytic Mosco proof for the regular flat Freudenthal \(P_1\) family
+\PROV{}, certificate \path{docs/FLAT_TORUS_G6_P1_MOSCO_PROOF.md}
+(gates G0--G6). \emph{Not claimed:} Mosco convergence for a curved
+RGS-derived family --- record S18 remains OPEN with the missing
+proof obligations: uniform element-map/Jacobian/metric bounds,
+coercivity, compactness, liminf and recovery.
+\end{proof}
+\end{theorem}
+
+\subsection{The Pellis dossiers}
+
+The four dossiers organize the spectral-geometry programme of the
+icosahedral group:
+
+\begin{description}
+\item[Pellis A --- \(2I\) spectral geometry.] Scalar multiplicities
+  on \(S^3/2I\), Reynolds/Molien formulas and action conventions
+  (S47; records T026--T046 of the active repository).
+\item[Pellis B --- two-sheet self-adjoint operators.] The \(SU(2)\)
+  intertwiner is proved; edge exchange is conditional; the operator
+  domain is domain-specific (S48). The dense domain, adjoint blocks,
+  invariant domain and weight symmetry must be specified.
+\item[Pellis C --- \(D_6\) channel intertwiner.] The commutant is
+  finite-exact; the dipole \(\ell=1\) candidate and the physical
+  selection are open (S49). \(D_6\) allows independent 1 and 2
+  blocks and does not force triplet degeneracy: enhanced degeneracy
+  requires a larger irreducible symmetry plus invariant
+  operator/domain (S51).
+\item[Pellis D --- RGS--PSU--PRISM integration.] The bridge
+  discipline is formal: for every bridge one must give \(H_s,H_t,T\)
+  and the preserved property; dimensions and spectra are not maps
+  (S50, OPEN physical maps).
+\end{description}
+
+\subsection{Kathara--Q6 gates and Q6--PRISM obstructions}
+
+The Kathara chain-map sequence (S23--S26, S28, S30) separates chain-map
+identities from injectivity, cellular embedding and metric
+canonicity. The obstruction series (S29--S33) is precise: the
+five-factor directional embedding obstruction is proved \emph{under
+the restricted definition}; the periodic winding obstruction holds
+under edge-to-edge and face-compatibility hypotheses and does not
+apply to path-valued maps; the \(A_6\) equivariance obstruction is
+conditional; the exterior-square target carries the integral formula,
+\(S_6\)-equivariance and the rank-114 kernel certificate.
+
+\subsection{GEC-6 and the \(A_5\) lattice}
+
+The GEC-6 root-Cayley model lives on the root lattice
+\(\{x\in\mathbb Z^6:\sum x_i=0\}\) --- where \(A_5\) denotes the root
+lattice, \emph{not} the alternating group. The \(m=3\) Laplacian
+spectrum is proved by Fourier classification (S36) with numerical
+diagonalization as cross-check; the general-modulus spectral gap
+(S37) remains OPEN pending a global-minimizer certificate and uniform
+remainder; the flat \(A_5\) torus spectrum (S38) is conditional on
+metric and scale normalization. The De~Aquino threshold (S39) is
+proved algebraically but the \(A_5\) bridge is CANDIDATE/OPEN: the
+factor \(1/4\), the physical momentum map and the dynamical
+intertwiner must be derived.
+
+\subsection{Einstein--Cartan, Dirac contorsion and fine-structure
+audits}
+
+The repository hosts a dedicated audit series on the
+Einstein--Cartan/Dirac sector: \path{EC_DIRAC_ACTION_DERIVATION_AND_CONVENTIONS.md},
+\path{EC_DIRAC_CONTORSION_AND_INVARIANT_AUDIT.md},
+\texttt{EC\_CONTACT\_TETRAD\_VARIATION.md},
+\texttt{EC\_FULL\_DIRAC\_HILBERT\_STRESS.md},
+\path{EC_SPIN_ENSEMBLE_AND_COSMOLOGICAL_ADAPTER.md},
+\texttt{ELLIS\_RGS\_INTRINSIC\_SPIN\_DIRAC.md},
+\path{ELLIS_RGS_LEVI_CIVITA_SPIN_CONNECTION.md},
+\texttt{ELLIS\_RGS\_MESH\_SHAPE\_REGULARITY.md},
+\path{FINE_STRUCTURE_CONSTANT_RGS_PSU_AUDIT.md} and the
+WYLER bridge theorems (D5 invariant measure, fine-structure constant,
+Kaluza--Klein geometric bridge). These documents separate the proved
+finite-dimensional identities from the physical identification: the
+fine-structure-constant audit compares the programme's candidate
+formulas against CODATA values without claiming a derivation.
+
+\subsection{Other strands}
+
+The repository additionally contains: the RGS wormhole parameter
+recovery audit; the Q6-D5 Maxwell Hamiltonian and phase-space
+reduction; the Q6 \(U(1)\) character/electric-flux and transfer
+operator audits; the Wilson embedding and spectral audits (periodic
+vs.\ curved Q6, overlap Dirac--K\"ahler, refinement); the unified
+discrete-action and stress-response modules (S41--S43); the
+two-sheet Dirac spectral bridge (S44); the Gibbs stress and
+Green--Kubo thermodynamics modules (S45--S46); the trigram refinement
+and Walsh theorems; the superfluid/DSS/PSU Cantor multiscale bridge;
+and the dependency-graph audits (experiment family, theorem
+dependency, matrix lineage).
+
+\begin{remark}[Cross-model discipline]
+Q6 (64 vertices), the RGS operator (188D), PRISM (69\,120 vertices),
+the Q-ball BVP and the Pellis/GSR resonance operator remain separate
+models until a concrete map and its preserved structure are proved.
+Dimensions and spectra are not maps.
+\end{remark}

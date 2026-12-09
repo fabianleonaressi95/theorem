@@ -1,0 +1,100 @@
+name: Adiprasito C4 torus degree-three pairing audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/audits/adiprasito_torus_c4_degree3_pairing.py"
+      - "scripts/audits/adiprasito_torus_c4_geometric_stress_bridge.py"
+      - "scripts/audits/adiprasito_torus_c4_generic_lefschetz.py"
+      - "scripts/audits/adiprasipto_c4_s3_envelope_setup.py"
+      - "scripts/audits/q6_plaquette_weil_lift.py"
+      - "scripts/audits/q6_hereditary_gray_railway.py"
+      - "scripts/audits/adiprasipto_c4_cone_disk_envelope.py"
+      - ".github/workflows/adiprasipto-torus-c4-degree3-pairing.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audits/adiprasito_torus_c4_degree3_pairing.py"
+      - "scripts/audits/adiprasito_torus_c4_geometric_stress_bridge.py"
+      - "scripts/audits/adiprasito_torus_c4_generic_lefschetz.py"
+      - ".github/workflows/adiprasipto-torus-c4-degree3-pairing.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-degree-three-pairing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install SymPy
+        run: python -m pip install sympy
+      - name: Compute exact pairing and radical over Q
+        run: python scripts/audits/adiprasito_torus_c4_degree3_pairing.py | tee adiprasito-c4-degree3-pairing.txt
+      - name: Compute exact Artinian-geometric stress bridge
+        run: python scripts/audits/adiprasito_torus_c4_geometric_stress_bridge.py | tee adiprasito-c4-geometric-stress-bridge.txt
+      - name: Verify generic Lefschetz element over Q
+        run: python scripts/audits/adiprasito_torus_c4_generic_lefschetz.py | tee adiprasito-c4-generic-lefschetz.txt
+      - name: Upload generic Lefschetz certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: adiprasito-c4-generic-lefschetz-exact-certificate
+          path: adiprasito-c4-generic-lefschetz.txt
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload geometric stress bridge certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: adiprasito-c4-geometric-stress-bridge-exact-certificate
+          path: adiprasito-c4-geometric-stress-bridge.txt
+          if-no-files-found: error
+          retention-days: 30
+      - name: Verify C4*C3 ambient 3-sphere
+        run: python scripts/audits/adiprasipto_c4_s3_envelope_setup.py | tee adiprasipto-c4-s3-envelope-setup.txt
+      - name: Upload ambient 3-sphere certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: adiprasipto-c4-s3-envelope-setup-certificate
+          path: adiprasipto-c4-s3-envelope-setup.txt
+          if-no-files-found: error
+          retention-days: 30
+      - name: Verify explicit C4 cone-disk envelope
+        run: python scripts/audits/adiprasipto_c4_cone_disk_envelope.py | tee adiprasipto-c4-cone-disk-envelope.txt
+      - name: Upload cone-disk envelope certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: adiprasipto-c4-cone-disk-envelope-certificate
+          path: adiprasipto-c4-cone-disk-envelope.txt
+          if-no-files-found: error
+          retention-days: 30
+      - name: Verify hereditary Gray railway on all Q6 coordinate faces
+        run: python scripts/audits/q6_hereditary_gray_railway.py | tee q6-hereditary-gray-railway.txt
+      - name: Upload hereditary Gray railway certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-hereditary-gray-railway-certificate
+          path: q6-hereditary-gray-railway.txt
+          if-no-files-found: error
+          retention-days: 30
+      - name: Run exact Q6 plaquette / Weil-stress lift audit
+        run: python scripts/audits/q6_plaquette_weil_lift.py | tee q6-plaquette-weil-lift.txt
+      - name: Upload Q6 plaquette / Weil-stress certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-plaquette-weil-lift-certificate
+          path: q6-plaquette-weil-lift.txt
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload exact certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: adiprasito-c4-degree3-pairing-exact-certificate
+          path: adiprasito-c4-degree3-pairing.txt
+          if-no-files-found: error
+          retention-days: 30

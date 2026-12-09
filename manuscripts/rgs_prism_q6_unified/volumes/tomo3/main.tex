@@ -1,0 +1,189 @@
+%=====================================================================
+%  VOLUME III --- GAUGE THEORY AND FEEC
+%=====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{hyperref}
+\providecommand{\texorpdfstring}[2]{#1}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{url}
+\def\UrlBreaks{\do\-\do\/\do\_\do\.}
+\usepackage{xcolor}
+
+\geometry{margin=2.4cm}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,
+  citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\leftmark}
+\fancyhead[RO]{\rightmark}
+\fancyhead[LO]{\rightmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Qn}{Q_n}
+\newcommand{\Qd}{Q_d}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\EXACT}{\textsc{exact}}
+\newcommand{\NUM}{\textsc{numerical}}
+\newcommand{\COND}{\textsc{conditional}}
+\newcommand{\OPEN}{\textsc{open}}
+\newcommand{\MOD}{\textsc{model}}
+\newcommand{\CONJ}{\textsc{conjecture}}
+\newcommand{\STATUS}[1]{\textsc{#1}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\PSU}{\mathrm{PSU}}
+\newcommand{\U}{\mathrm{U}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+
+\title{\textbf{The RGS--PSU--PRISM--Q6--QLG Programme}\\[4pt]
+\Large \textit{Volume III --- Gauge Theory and FEEC}}
+\author{Fabian Leo Naressi\\
+\small Physicist researcher, founding member, Department of Physics,\\
+\small Resonance Institute for Open Research\\
+\small \texttt{fabianleoatlas@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+\frontmatter
+
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries The RGS--PSU--PRISM--Q6--QLG Programme}\\[8pt]
+{\LARGE\itshape Volume III --- Gauge Theory and FEEC}\\[30pt]
+{\large A monograph in five volumes}\\[20pt]
+{\large Fabian Leo Naressi}\\[6pt]
+{\normalsize Physicist researcher, founding member, Department of
+Physics,\\ Resonance Institute for Open Research}\\[6pt]
+{\normalsize \texttt{fabianleoatlas@gmail.com}}\\[40pt]
+{\normalsize December 2026}
+\end{titlepage}
+
+\chapter*{Preface to Volume III}
+\addcontentsline{toc}{chapter}{Preface to Volume III}
+
+Volumes I--II established the geometric anchors and the exact
+combinatorial backbone of the programme: the constant
+\(\varphi\), the group \(2I\), the contractible cube complex
+\(K_d\), and the Walsh-diagonalized spectra of \(Q_d\). This
+volume confronts the programme's central technical problem:
+\emph{how does one put gauge fields and differential forms on a
+discrete lattice while preserving the cochain structure?}
+
+The answer has two faces. The first is classical lattice gauge
+theory --- Wilson's plaquette action, strong-coupling expansion,
+holonomy --- which we develop with complete proofs where the
+classical literature provides them. The second is the programme's
+own contribution: the Whitney/prolongation problem on refined
+cubical grids, where exact-arithmetic audits have isolated a
+genuine obstruction (the kernel exception) and a genuine partial
+solution (the coexact projection). Both are treated with the same
+discipline: exact theorems proved here, numerical certificates
+labelled as such, conjectures stated as conjectures.
+
+Conventions: all chain groups are finite-dimensional over \(\Q\)
+unless stated; masses \(M_k\) are symmetric positive definite;
+``exact'' means proved in this volume, ``certified'' means backed
+by an exact-arithmetic or reproducible-numerical certificate in
+the programme's repository records.
+
+\mainmatter
+
+\input{cap1_lgt}
+\input{cap2_connections}
+\input{cap3_whitney}
+\input{cap4_kernel_exception}
+\input{cap5_ninomiya}
+
+\backmatter
+
+\chapter*{Bibliography of Volume III}
+\addcontentsline{toc}{chapter}{Bibliography of Volume III}
+
+\begin{thebibliography}{99}
+\bibitem{wilson1974} K.~G.~Wilson, ``Confinement of quarks,''
+\emph{Physical Review D} \textbf{10} (1974), 2445--2459; lattice
+gauge theory and the plaquette action.
+\bibitem{kogut1979} J.~B.~Kogut, ``An introduction to lattice
+gauge theory and spin systems,'' \emph{Reviews of Modern Physics}
+\textbf{51} (1979), 659--713.
+\bibitem{osterwalderseiler1978} K.~Osterwalder and E.~Seiler,
+``Gauge field theories on a lattice,'' \emph{Annals of Physics}
+\textbf{110} (1978), 440--471; rigorous foundations.
+\bibitem{creutz1983} M.~Creutz, \emph{Quarks, Gluons and Lattices},
+Cambridge University Press, 1983; standard lattice textbook.
+\bibitem{montvay1994} I.~Montvay and G.~M\"unster,
+\emph{Quantum Fields on a Lattice}, Cambridge University Press,
+1994.
+\bibitem{arnoldfalkwinther2006} D.~N.~Arnold, R.~S.~Falk and
+R.~Winther, ``Finite element exterior calculus: from Hodge theory
+to numerical stability,'' \emph{Bulletin of the AMS}
+\textbf{47} (2010), 281--354.
+\bibitem{arnoldfalkwinther2010} D.~N.~Arnold, R.~S.~Falk and
+R.~Winther, ``Finite element exterior calculus: homological
+techniques, and applications,'' \emph{Acta Numerica}
+\textbf{15} (2006), 1--155.
+\bibitem{hirani2003} A.~N.~Hirani, \emph{Discrete Exterior
+Calculus}, Ph.D. thesis, Caltech, 2003.
+\bibitem{desbrun2005} M.~Desbrun, A.~N.~Hirani and M.~Leok,
+``Discrete exterior calculus,'' \emph{arXiv:math/0508341} (2005).
+\bibitem{dabetic2019} D.~Dabeti\'c and R.~Hiptmair, ``Discrete
+de Rham complexes from lattice discretizations,''\
+\emph{arXiv:1911.08360}; Whitney forms on cubical meshes.
+\bibitem{nielsenninomiya1981} H.~B.~Nielsen and M.~Ninomiya,
+``Absence of neutrinos on a lattice: (I) proof by homotopy theory,''
+\emph{Nuclear Physics B} \textbf{185} (1981), 20--40.
+\bibitem{nielsenninomiya1981b} H.~B.~Nielsen and M.~Ninomiya,
+``Absence of neutrinos on a lattice: (II) intuitive topological
+proof,'' \emph{Nuclear Physics B} \textbf{193} (1981), 173--194.
+\bibitem{karsten1981} L.~H.~Karsten, ``Lattice fermions in
+euclidean space-time,'' \emph{Physical Review D} \textbf{24}
+(1981), 169--188.
+\bibitem{wilson1977} K.~G.~Wilson, ``New phenomena in
+subnuclear physics,'' in \emph{Erice 1975 proceedings}; the
+Wilson fermion and the explicit chiral-symmetry breaking.
+\bibitem{hasenfratz1998} A.~Hasenfratz and F.~Knechtli,
+``Fermion discretization errors and improvement,''\
+\emph{Physics Reports} \textbf{376} (2003), 339--390.
+\bibitem{atekinsonetal} M.~F.~Atiyah, V.~K.~Patodi and
+I.~M.~Singer, ``Spectral asymmetry and Riemannian geometry. I,''
+\emph{Mathematical Proceedings of the Cambridge Philosophical
+Society} \textbf{77} (1975), 43--69; \(\eta\)-invariants.
+\bibitem{hateganmarandiuc} C.~Hategan and R.~Marandiuc, lattice
+gauge theory records in the programme bibliography.
+\end{thebibliography}
+
+\end{document}

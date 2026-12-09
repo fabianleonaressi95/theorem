@@ -1,0 +1,110 @@
+name: Q6 incidence validation
+
+on:
+  push:
+    branches:
+      - main
+      - data/q6-incidence-csv-artifacts
+    paths:
+      - "scripts/generate_matrices.py"
+      - "tests/test_incidence.py"
+      - "data/q6/**"
+      - "src/q6_cubical_links.py"
+      - "tests/test_q6_cubical_links.py"
+      - "src/q6_toric_link_lefschetz.py"
+      - "tests/test_q6_toric_link_lefschetz.py"
+      - "research/Q6_CUBICAL_LINKS_DOUBLE_LEFSCHETZ_2026-12-08.md"
+      - ".github/workflows/q6-incidence.yml"
+  pull_request:
+    paths:
+      - "scripts/generate_matrices.py"
+      - "tests/test_incidence.py"
+      - "data/q6/**"
+      - "src/q6_cubical_links.py"
+      - "tests/test_q6_cubical_links.py"
+      - "src/q6_toric_link_lefschetz.py"
+      - "tests/test_q6_toric_link_lefschetz.py"
+      - "research/Q6_CUBICAL_LINKS_DOUBLE_LEFSCHETZ_2026-12-08.md"
+      - ".github/workflows/q6-incidence.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-incidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate exact incidence matrices
+        run: python scripts/generate_matrices.py
+
+      # Keep this workflow scoped to the Q6 incidence package.
+      # The repository-wide unittest suite has unrelated optional dependencies
+      # and legacy failures; it is validated by its own workflows.
+      - name: Run Q6 incidence tests
+        run: python -m unittest discover -s tests -p 'test_incidence.py' -v
+
+      - name: Run exhaustive cubical-link and topological-double tests
+        run: |
+          python -m pip install pytest
+          python -m pytest -q tests/test_q6_cubical_links.py tests/test_q6_toric_link_lefschetz.py
+          python -c "from src.q6_cubical_links import certify_q6_links; print(certify_q6_links())"
+
+      - name: Validate generated package and manifest hashes
+        run: |
+          python - <<'PY'
+          import csv
+          import hashlib
+          import json
+          from pathlib import Path
+
+          root = Path("data/q6")
+          required = (
+              "D0.csv", "D1.csv", "vertices.csv",
+              "edges.csv", "faces.csv", "manifest.json",
+          )
+          for name in required:
+              path = root / name
+              assert path.is_file() and path.stat().st_size > 0, f"Missing/empty: {path}"
+
+          manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+          expected_shapes = {"D0.csv": (192, 64), "D1.csv": (240, 192)}
+          for name, shape in expected_shapes.items():
+              with (root / name).open(newline="", encoding="utf-8") as stream:
+                  rows = list(csv.reader(stream))
+              assert len(rows) == shape[0], f"{name}: expected {shape[0]} rows, got {len(rows)}"
+              assert all(len(row) == shape[1] for row in rows), f"{name}: wrong column count"
+              assert all(value in {"-1", "0", "1"} for row in rows for value in row), f"{name}: non-incidence entry"
+
+          expected_hashes = manifest["sha256"]
+          for name in ("D0.csv", "D1.csv", "vertices.csv", "edges.csv", "faces.csv"):
+              actual = hashlib.sha256((root / name).read_bytes()).hexdigest()
+              assert actual == expected_hashes[name], f"SHA-256 mismatch: {name}"
+
+          validation = manifest["exact_validation"]
+          assert validation["D1_D0_zero"] is True
+          assert validation["rank_over_Q_D0"] == 63
+          assert validation["rank_over_Q_D1"] == 129
+          assert validation["betti_numbers_2_skeleton"] == [1, 0, 111]
+          print("Q6 incidence package: dimensions, entries, exact ranks, chain identity and SHA-256 verified.")
+          PY
+
+      - name: Upload Q6 incidence CSV package
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-incidence-csv-package
+          path: |
+            data/q6/D0.csv
+            data/q6/D1.csv
+            data/q6/vertices.csv
+            data/q6/edges.csv
+            data/q6/faces.csv
+            data/q6/manifest.json
+          if-no-files-found: error
+          compression-level: 9
+          retention-days: 90

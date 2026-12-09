@@ -1,0 +1,45 @@
+%=====================================================================
+\appendix
+\section{Traceability matrix}
+\label{app:traceability}
+
+\begin{longtable}{p{4.3cm}p{2.0cm}p{2.0cm}p{3.4cm}p{1.7cm}}
+\toprule
+Result & Definition & Proof & Script / test & Status\\
+\midrule
+Vesica chord \(\sqrt3R\) & Thm \ref{thm:vesica} & proof & -- & \EXACT{}\\
+Phasor \(\sqrt3\) separation & Thm \ref{thm:phasor} & proof & -- & \EXACT{}\\
+Pentagon fields & Thm \ref{thm:pentagon} & proof & -- & \EXACT{}\\
+Krist-All counts & Thm \ref{thm:kristall} & audit & \path{verify_core_identities.py} & \STATUS{partial}\\
+Planar rotations & Thm \ref{thm:rot} & proof & -- & \EXACT{}\\
+Quaternion cover & Thm \ref{thm:quat} & proof & -- & \EXACT{}\\
+\(C_3\to C_6\) lift & Thm \ref{thm:c3lift} & proof & \path{audit_triphase_spin_geometry.py} & \EXACT{}\\
+Dirac covariance & Thm \ref{thm:diraccov} & proof & same & \EXACT{}\\
+Flat tetrad sector & Thm \ref{thm:flattetrad} & proof+cert & \path{audit_unified_maxwell_bochner_tetrad.py} & \EXACTCERT{}\\
+Polyhedral counts & Thm \ref{thm:poly} & proof & \path{audit_icosahedral_q6_mixed_representation.py} & \EXACTCERT{}\\
+\(12^\circ\) defect & Thm \ref{thm:defect} & proof & \path{audit_soccerball_12deg_response.py} & \EXACT{}\\
+H3 flag Laplacian & Thm \ref{thm:h3flag} & proof+cert & \path{audit_h3_flag_exact_spectrum.py} (PR1039) & \EXACTCERT{}\\
+Sign obstruction & Thm \ref{thm:signobs} & proof & same & \EXACT{}\\
+Trigram \(C_3\) & Thm \ref{thm:trigram} & proof & -- & \EXACT{}\\
+Orbit distribution & Cor. after Thm \ref{thm:trigram} & proof & -- & \EXACT{}\\
+Q6 cell counts & Thm \ref{thm:q6cells} & proof & \path{\path{certs/hodge_spectra.py}} & \EXACTCERT{}\\
+Hodge spectrum \(K_d\) & Thm \ref{thm:hodespec} & proof+cert & \path{\path{certs/hodge_spectra.py}} & \EXACTCERT{}\\
+Mixed rep embedding & Thm \ref{thm:mixedrep} & cert & \path{audit_icosahedral_q6_mixed_representation.py} (PR1044) & \EXACTCERT{}\\
+Chain lift & Thm \ref{thm:chainlift} & proof & same & \EXACT{}\\
+Dodecahedron obstruction & Thm after \ref{thm:mixedrep} & proof & same & \EXACT{}\\
+Discrete Hodge & \S\ref{sec:feec} & proof & FEEC refs & \EXACT{}\\
+Bochner--Weitzenb\"ock & Thm \ref{thm:bochner} & proof+cert & \path{audit_unified_maxwell_bochner_tetrad.py} & \EXACTCERT{}\\
+Maxwell wave eq. & Thm \ref{thm:maxwellwave} & proof+cert & same & \EXACTCERT{}\\
+Mode counts \(Q_3\) & Thm \ref{thm:maxwellcounts} & cert & same & \EXACTCERT{}\\
+\(\sqrt3\) operator & Thm \ref{thm:sqrt3} & proof & \path{audit_three_phase_em_operator.py} (PR1043) & \EXACT{}\\
+Trace \(-2\) & Thm \ref{thm:trace2} & proof & same & \EXACT{}\\
+C3 no-go & Thm \ref{thm:nogo} & proof+cert & \path{audit_c3_maxwell_spectral_no_go.py} (PR1044) & \EXACT{}\\
+Six-dim spectrum & Thm \ref{thm:sixdim} & proof & \path{docs_c3_dual_sector_6d_extension.md} (PR1044) & \EXACT{}\\
+Interpolation \(f\) & Thm \ref{thm:interp} & proof & \path{audit_soccerball_12deg_response.py} & \EXACT{}\\
+Projectors & Thm \ref{thm:projectors} & proof & \path{audit_triphase_maxwell_spectral_bridge.py} & \EXACT{}\\
+Soccer-ball \(f_V\) & Thm \ref{thm:soccerf} & proof & \path{audit_soccerball_12deg_response.py} & \EXACT{}\\
+Pellis value & Thm \ref{thm:pellisnum} & numeric & \path{audit_pellis_gsr_exact_audit.py} & \NUM{}\\
+De Aquino threshold & Thm \ref{thm:deaquino} & proof & \path{audit_davenport_heilbronn_de_aquino_bridge.py} & \EXACT{}\\
+Davenport--Heilbronn & \S\ref{sec:deaquino} & cert & same & \EXACTCERT{}\\
+\bottomrule
+\end{longtable}

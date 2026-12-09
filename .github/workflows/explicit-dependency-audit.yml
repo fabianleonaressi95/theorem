@@ -1,0 +1,76 @@
+name: explicit-dependency-audit
+
+on:
+  push:
+    branches:
+      - audit/explicit-dependency-metadata-2026-12-05
+      - fix/register-explicit-dependency-paths-2026-12-05
+      - fix/explicit-dependency-parser-register-2026-12-05
+    paths:
+      - "scripts/audit_explicit_dependencies.py"
+      - "scripts/build_theorem_register.py"
+      - "scripts/check_theorem_register.py"
+      - "tests/test_explicit_dependency_audit.py"
+      - ".github/workflows/explicit-dependency-audit.yml"
+      - "docs/THEOREM_MASTER_REGISTER.csv"
+      - "docs/THEOREM_MASTER_REGISTER.md"
+      - "theorems/**"
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/audit_explicit_dependencies.py"
+      - "scripts/build_theorem_register.py"
+      - "scripts/check_theorem_register.py"
+      - "tests/test_explicit_dependency_audit.py"
+      - ".github/workflows/explicit-dependency-audit.yml"
+      - "docs/THEOREM_MASTER_REGISTER.csv"
+      - "docs/THEOREM_MASTER_REGISTER.md"
+      - "theorems/**"
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Regenerate primary theorem register
+        run: python scripts/build_theorem_register.py
+      - name: Run explicit dependency parser tests
+        run: |
+          python -m pip install pytest
+          python -m pytest -q tests/test_explicit_dependency_audit.py
+      - name: Audit declared dependency metadata
+        run: python scripts/audit_explicit_dependencies.py --summary --output explicit-dependency-audit.json
+      - name: Commit regenerated register outputs on the audit branch
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/THEOREM_MASTER_REGISTER.csv docs/THEOREM_MASTER_REGISTER.md
+          if ! git diff --cached --quiet; then
+            git commit -m "register: regenerate explicit dependency paths"
+            git push origin "HEAD:${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}"
+          fi
+      - name: Check generated register integrity
+        run: python scripts/check_theorem_register.py
+      - name: Upload full audit matrix
+        uses: actions/upload-artifact@v4
+        with:
+          name: explicit-dependency-audit
+          path: explicit-dependency-audit.json
+          if-no-files-found: error
+      - name: Upload regenerated primary register
+        uses: actions/upload-artifact@v4
+        with:
+          name: regenerated-theorem-register
+          path: |
+            docs/THEOREM_MASTER_REGISTER.csv
+            docs/THEOREM_MASTER_REGISTER.md
+          if-no-files-found: error

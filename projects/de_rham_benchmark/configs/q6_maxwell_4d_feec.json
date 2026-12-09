@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "name": "euclidean_4d_affine_maxwell_feec",
+      "dim": 4,
+      "levels": [1, 2, 3],
+      "map": {"type": "identity"},
+      "metric": {"type": "identity"},
+      "nq": 3,
+      "nqf": 10,
+      "nq_l2": 3,
+      "spectral_max_n": 250
+    },
+    {
+      "name": "euclidean_4d_curved_maxwell_feec",
+      "dim": 4,
+      "levels": [1, 2, 3],
+      "map": {"type": "sinusoid", "amplitude": 0.03, "freq": 1},
+      "metric": {"type": "identity"},
+      "nq": 3,
+      "nqf": 10,
+      "nq_l2": 3,
+      "spectral_max_n": 250
+    }
+  ]
+}

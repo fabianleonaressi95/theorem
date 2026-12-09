@@ -1,0 +1,510 @@
+{
+  "status": "FINITE_LEVEL_EMPIRICAL_SCALING_ONLY",
+  "source_report": "RGS_Q6_ANISOTROPY_AXIS_TRANSPORT_2026-12-04.json",
+  "levels": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "sectors": {
+    "A": {
+      "exact": {
+        "eigenvalue_modes": [
+          {
+            "mode": 0,
+            "values": [
+              1.7492983867,
+              2.405176065,
+              3.5643012813,
+              4.5273576153
+            ],
+            "empirical_log_log_slope": 0.6888957540388039,
+            "log_fit_relative_rms_residual": 0.06629295545169027,
+            "normalized_by_n_squared": [
+              1.7492983867,
+              0.60129401625,
+              0.3960334757,
+              0.28295985095625
+            ]
+          },
+          {
+            "mode": 1,
+            "values": [
+              2.2199318081,
+              3.0717176368,
+              4.5391612236,
+              5.7540562634
+            ],
+            "empirical_log_log_slope": 0.6901084613911331,
+            "log_fit_relative_rms_residual": 0.0638942913920197,
+            "normalized_by_n_squared": [
+              2.2199318081,
+              0.7679294092,
+              0.5043512470666667,
+              0.3596285164625
+            ]
+          },
+          {
+            "mode": 2,
+            "values": [
+              2.4865709751,
+              3.5314992097,
+              5.151784832,
+              6.5394204215
+            ],
+            "empirical_log_log_slope": 0.6992897214651796,
+            "log_fit_relative_rms_residual": 0.05560968598250562,
+            "normalized_by_n_squared": [
+              2.4865709751,
+              0.882874802425,
+              0.5724205368888888,
+              0.40871377634375
+            ]
+          }
+        ],
+        "frobenius_spectral_norm": [
+          3.7644624174688106,
+          5.262300619689907,
+          7.736220989148122,
+          9.816829931720266
+        ],
+        "frobenius_norm_scaling": {
+          "empirical_log_log_slope": 0.6938790685761477,
+          "log_fit_relative_rms_residual": 0.06070339459381798
+        },
+        "trace": [
+          6.4558011699,
+          9.0083929115,
+          13.255247336899998,
+          16.8208343002
+        ],
+        "trace_scaling": {
+          "empirical_log_log_slope": 0.6933291360201553,
+          "log_fit_relative_rms_residual": 0.06129882794895638
+        },
+        "max_min_ratio_over_levels": 2.607764095655658
+      },
+      "coexact": {
+        "eigenvalue_modes": [
+          {
+            "mode": 0,
+            "values": [
+              2.797267189,
+              2.797267189,
+              2.797267189,
+              2.797267189
+            ],
+            "empirical_log_log_slope": 0,
+            "log_fit_relative_rms_residual": 0,
+            "normalized_by_n_squared": [
+              2.797267189,
+              0.69931679725,
+              0.31080746544444443,
+              0.1748291993125
+            ]
+          },
+          {
+            "mode": 1,
+            "values": [
+              3.1396852466,
+              3.1396852466,
+              3.1396852466,
+              3.1396852466
+            ],
+            "empirical_log_log_slope": 0,
+            "log_fit_relative_rms_residual": 1.4144386298944193e-16,
+            "normalized_by_n_squared": [
+              3.1396852466,
+              0.78492131165,
+              0.3488539162888889,
+              0.1962303279125
+            ]
+          },
+          {
+            "mode": 2,
+            "values": [
+              3.7211143716,
+              3.7211143716,
+              3.7211143716,
+              3.7211143716
+            ],
+            "empirical_log_log_slope": 0,
+            "log_fit_relative_rms_residual": 0,
+            "normalized_by_n_squared": [
+              3.7211143716,
+              0.9302785929,
+              0.4134571524,
+              0.232569648225
+            ]
+          }
+        ],
+        "frobenius_spectral_norm": [
+          5.615070733383661,
+          5.615070733383661,
+          5.615070733383661,
+          5.615070733383661
+        ],
+        "frobenius_norm_scaling": {
+          "empirical_log_log_slope": 0,
+          "log_fit_relative_rms_residual": 0
+        },
+        "trace": [
+          9.6580668072,
+          9.6580668072,
+          9.6580668072,
+          9.6580668072
+        ],
+        "trace_scaling": {
+          "empirical_log_log_slope": 0,
+          "log_fit_relative_rms_residual": 0
+        },
+        "max_min_ratio_over_levels": 1
+      },
+      "total": {
+        "eigenvalue_modes": [
+          {
+            "mode": 0,
+            "values": [
+              4.9362483641,
+              5.6294614377,
+              6.799598571,
+              7.7738850989
+            ],
+            "empirical_log_log_slope": 0.32543177284910324,
+            "log_fit_relative_rms_residual": 0.03973536210625639,
+            "normalized_by_n_squared": [
+              4.9362483641,
+              1.407365359425,
+              0.7555109523333333,
+              0.48586781868125
+            ]
+          },
+          {
+            "mode": 1,
+            "values": [
+              5.293205228,
+              6.3268353785,
+              7.9418221921,
+              9.2927557782
+            ],
+            "empirical_log_log_slope": 0.4043120779479866,
+            "log_fit_relative_rms_residual": 0.042805689889262484,
+            "normalized_by_n_squared": [
+              5.293205228,
+              1.581708844625,
+              0.8824246880111111,
+              0.5807972361375
+            ]
+          },
+          {
+            "mode": 2,
+            "values": [
+              5.8844143849,
+              6.7101629024,
+              8.1718933809,
+              9.4122602302
+            ],
+            "empirical_log_log_slope": 0.3362050310643559,
+            "log_fit_relative_rms_residual": 0.04307090930843516,
+            "normalized_by_n_squared": [
+              5.8844143849,
+              1.6775407256,
+              0.9079881534333334,
+              0.5882662643875
+            ]
+          }
+        ],
+        "frobenius_spectral_norm": [
+          9.32796345141985,
+          10.804904819661104,
+          13.269774748897381,
+          15.342074244546383
+        ],
+        "frobenius_norm_scaling": {
+          "empirical_log_log_slope": 0.3567093079646161,
+          "log_fit_relative_rms_residual": 0.04231618327639034
+        },
+        "trace": [
+          16.113867977,
+          18.6664597186,
+          22.913314143999997,
+          26.478901107299997
+        ],
+        "trace_scaling": {
+          "empirical_log_log_slope": 0.3560824045975943,
+          "log_fit_relative_rms_residual": 0.04209465574885856
+        },
+        "max_min_ratio_over_levels": 1.6447399611338636
+      }
+    },
+    "B": {
+      "exact": {
+        "eigenvalue_modes": [
+          {
+            "mode": 0,
+            "values": [
+              1.8847608211,
+              2.5884860065,
+              3.8496821367,
+              4.886194327
+            ],
+            "empirical_log_log_slope": 0.6906072992041223,
+            "log_fit_relative_rms_residual": 0.06723742899086359,
+            "normalized_by_n_squared": [
+              1.8847608211,
+              0.647121501625,
+              0.4277424596333333,
+              0.3053871454375
+            ]
+          },
+          {
+            "mode": 1,
+            "values": [
+              2.1924941451,
+              3.1177703358,
+              4.56343280797,
+              5.8031996474
+            ],
+            "empirical_log_log_slope": 0.7039684824001605,
+            "log_fit_relative_rms_residual": 0.056452484464765536,
+            "normalized_by_n_squared": [
+              2.1924941451,
+              0.77944258395,
+              0.5070480897744445,
+              0.3626999779625
+            ]
+          },
+          {
+            "mode": 2,
+            "values": [
+              3.1716386924,
+              4.4296332049,
+              6.4357639712,
+              8.1306641952
+            ],
+            "empirical_log_log_slope": 0.6810715968490466,
+            "log_fit_relative_rms_residual": 0.05734310735151392,
+            "normalized_by_n_squared": [
+              3.1716386924,
+              1.107408301225,
+              0.715084885688889,
+              0.5081665122
+            ]
+          }
+        ],
+        "frobenius_spectral_norm": [
+          4.2916949943093705,
+          6.003532460359768,
+          8.77861204516295,
+          11.120239269183811
+        ],
+        "frobenius_norm_scaling": {
+          "empirical_log_log_slope": 0.6890053359623962,
+          "log_fit_relative_rms_residual": 0.05898461295508029
+        },
+        "trace": [
+          7.2488936586,
+          10.1358895472,
+          14.84887891587,
+          18.8200581696
+        ],
+        "trace_scaling": {
+          "empirical_log_log_slope": 0.6905351871661408,
+          "log_fit_relative_rms_residual": 0.05961239956977147
+        },
+        "max_min_ratio_over_levels": 2.5911066103087097
+      },
+      "coexact": {
+        "eigenvalue_modes": [
+          {
+            "mode": 0,
+            "values": [
+              2.5125132588,
+              2.5125132588,
+              2.5125132588,
+              2.5125132588
+            ],
+            "empirical_log_log_slope": 0,
+            "log_fit_relative_rms_residual": 0,
+            "normalized_by_n_squared": [
+              2.5125132588,
+              0.6281283147,
+              0.27916813986666666,
+              0.157032078675
+            ]
+          },
+          {
+            "mode": 1,
+            "values": [
+              3.2392169673,
+              3.2392169673,
+              3.2392169673,
+              3.2392169673
+            ],
+            "empirical_log_log_slope": 0,
+            "log_fit_relative_rms_residual": 0,
+            "normalized_by_n_squared": [
+              3.2392169673,
+              0.809804241825,
+              0.3599129963666667,
+              0.20245106045625
+            ]
+          },
+          {
+            "mode": 2,
+            "values": [
+              3.8222610332,
+              3.8222610332,
+              3.8222610332,
+              3.8222610332
+            ],
+            "empirical_log_log_slope": 0,
+            "log_fit_relative_rms_residual": 1.1618495073798524e-16,
+            "normalized_by_n_squared": [
+              3.8222610332,
+              0.9555652583,
+              0.42469567035555555,
+              0.238891314575
+            ]
+          }
+        ],
+        "frobenius_spectral_norm": [
+          5.604902215276296,
+          5.604902215276296,
+          5.604902215276296,
+          5.604902215276296
+        ],
+        "frobenius_norm_scaling": {
+          "empirical_log_log_slope": 0,
+          "log_fit_relative_rms_residual": 0
+        },
+        "trace": [
+          9.5739912593,
+          9.5739912593,
+          9.5739912593,
+          9.5739912593
+        ],
+        "trace_scaling": {
+          "empirical_log_log_slope": 0,
+          "log_fit_relative_rms_residual": 1.855398434456194e-16
+        },
+        "max_min_ratio_over_levels": 1
+      },
+      "total": {
+        "eigenvalue_modes": [
+          {
+            "mode": 0,
+            "values": [
+              5.2979395067,
+              6.2873324288,
+              7.649519676,
+              8.6905286124
+            ],
+            "empirical_log_log_slope": 0.3571539243434576,
+            "log_fit_relative_rms_residual": 0.03154133147977489,
+            "normalized_by_n_squared": [
+              5.2979395067,
+              1.5718331072,
+              0.8499466306666666,
+              0.543158038275
+            ]
+          },
+          {
+            "mode": 1,
+            "values": [
+              5.6279988656,
+              6.379708756,
+              7.7483492477,
+              8.9955160647
+            ],
+            "empirical_log_log_slope": 0.333929604916008,
+            "log_fit_relative_rms_residual": 0.045609406403900245,
+            "normalized_by_n_squared": [
+              5.6279988656,
+              1.594927189,
+              0.8609276941888889,
+              0.56221975404375
+            ]
+          },
+          {
+            "mode": 2,
+            "values": [
+              5.8969465455,
+              7.0428396217,
+              9.0250012513,
+              10.7080047518
+            ],
+            "empirical_log_log_slope": 0.4283720452855936,
+            "log_fit_relative_rms_residual": 0.05029216755195851,
+            "normalized_by_n_squared": [
+              5.8969465455,
+              1.760709905425,
+              1.0027779168111113,
+              0.6692502969875
+            ]
+          }
+        ],
+        "frobenius_spectral_norm": [
+          9.721960337726745,
+          11.394420688153065,
+          14.14223161045706,
+          16.465295703320674
+        ],
+        "frobenius_norm_scaling": {
+          "empirical_log_log_slope": 0.37785134507693563,
+          "log_fit_relative_rms_residual": 0.043532063438731665
+        },
+        "trace": [
+          16.8228849178,
+          19.7098808065,
+          24.422870175,
+          28.3940494289
+        ],
+        "trace_scaling": {
+          "empirical_log_log_slope": 0.37545303588324735,
+          "log_fit_relative_rms_residual": 0.04295606786841134
+        },
+        "max_min_ratio_over_levels": 1.6936188928302809
+      }
+    }
+  },
+  "coupling": {
+    "whitened_hodge_cross_frobenius": [
+      0.5412309189,
+      0.8962969636,
+      1.4481112611,
+      1.916063267
+    ],
+    "whitened_hodge_cross_scaling": {
+      "empirical_log_log_slope": 0.9188939772276653,
+      "log_fit_relative_rms_residual": 0.054665869830300355
+    },
+    "relative_hodge_coupling": [
+      0.0401708931,
+      0.057078699,
+      0.0746717359,
+      0.0851385919
+    ],
+    "relative_hodge_coupling_scaling": {
+      "empirical_log_log_slope": 0.5510282708020705,
+      "log_fit_relative_rms_residual": 0.01666103622518344
+    },
+    "whitened_metric_cross_frobenius": [
+      0.03386615094,
+      0.03386615094,
+      0.03386615094,
+      0.03386615094
+    ],
+    "metric_cross_range": [
+      0.03386615094,
+      0.03386615094
+    ]
+  },
+  "interpretation_limits": [
+    "Log-log slopes are descriptive fits over the sampled finite levels only.",
+    "No asymptotic exponent, continuum convergence, or physical scaling law is established.",
+    "Exact and coexact spectra are compared only after the whitening convention of the source report.",
+    "The coexact invariance observed here is conditional on this prolongation and assembly."
+  ]
+}

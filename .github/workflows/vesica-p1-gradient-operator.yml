@@ -1,0 +1,27 @@
+name: Vesica paired P1 operator audit
+
+on:
+  push:
+    paths:
+      - "scripts/audit_vesica_p1_gradient_operator.py"
+      - ".github/workflows/vesica-p1-gradient-operator.yml"
+      - "docs/research/vesica-p1-gradient-operator.md"
+  pull_request:
+    paths:
+      - "scripts/audit_vesica_p1_gradient_operator.py"
+      - ".github/workflows/vesica-p1-gradient-operator.yml"
+      - "docs/research/vesica-p1-gradient-operator.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-p1-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/audit_vesica_p1_gradient_operator.py

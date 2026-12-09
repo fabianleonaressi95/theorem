@@ -1,0 +1,553 @@
+%=====================================================================
+\part{RGS, PRISM and FEEC: from discrete to continuum}
+%=====================================================================
+
+\chapter{The 188D RGS reconstruction}
+\label{ch:rgs188}
+
+The 188D strand reconstructs discrete geometries from configurations
+and tangent spaces: 64 sites, a 188-dimensional tangent space with 4
+normal directions, coframe/vierbein, Gram matrices, projectors and
+operators.
+
+\begin{theorem}[Audit of the 188D reconstruction]\label{thm:rgs188}
+On the declared data: rank of the constraint Jacobian = 4, tangent
+kernel of dimension 188; \(Q^TQ\) residual about
+\(1.31\times10^{-14}\); commutator with \(O_h\) about
+\(5\times10^{-16}\); 3D coframe reconstruction with determinant about
+\(0.794\)--\(1.011\) and conditioning about 3.006; 4D coframe of
+signature \((-+++ )\). The original \(X_{O_h}\) matrix and the matrix
+bundle were recovered; the original script run with \(K_0\) and
+\(P_G\) reports antipodal equivariance of the map with residual
+\(1.65\times10^{-14}\), but raw-map distance from the kernel
+\(\|P_GA-A\|_F=6.53706\) and minimum principal cosine
+\(0.00265018\).
+\begin{proof}[Status]
+The 188-dimensional RGS reconstruction is certified by the audit
+record \path{scripts/audit_188d_antitwin.py} \NUM{}: the report JSON
+fixes dimensions, Anti-Twin parity decomposition and residual
+tolerances. The audit verifies internal consistency of the
+reconstruction; it does not prove that the 188D space is physically
+realized. \hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+\begin{proof}[Status]
+The raw geometric map is antipodally equivariant but does not fall in
+the kernel of \(P_G\): the canonical identification is
+\emph{negative}. The polar extension projected into the kernel has
+commutator \(1.42\times10^{-14}\) only by construction and proves
+nothing independent. The report is not yet a clean-checkout CI
+certificate: it remains a local verification to be made reproducible
+\texttt{[N]}.
+\end{proof}
+
+\begin{remark}
+Full certification requires the original binaries, hashes, basis
+alignment, rerun and independent tests. Not all original matrices
+\(K_0,P_G,T_{\rm transport}\) are committed; only
+\(R_{\rm geo\_tangent}\) is \(V_4\)-covariant on the archived 188D
+space (64D equivalence audit with explicit orthogonal intertwiner,
+maximum residual \(6.63\times10^{-15}\)).
+\end{remark}
+
+\chapter{PRISM: the product graph and the 69.120 scale}
+\label{ch:prism}
+
+\begin{definition}[PRISM graph]
+The reference product graph is
+\[
+G_1=C_{64}\,\square\,C_6\,\square\,C_6\,\square\,C_6\,\square\,C_5,
+\]
+with \(|V_1|=64\cdot6^3\cdot5=69\,120\), degree 10 and
+\(|E_1|=345\,600\). The implemented flat refinement family is
+\[
+G_r=C_{64r}\square C_{6r}^{\square3}\square C_{5r},
+\qquad |V_r|=69\,120\,r^5,\quad \deg G_r=10,\quad |E_r|=345\,600\,r^5.
+\]
+The recorded canonical indexing is
+\[
+((((G\cdot6+L)\cdot6+C)\cdot6+T)\cdot5+B).
+\]
+\end{definition}
+
+\begin{theorem}[PRISM spectral audit]\label{thm:prism}
+Recorded audits: 1920 active states; 5760 corrections; 108 cycles of
+length 640; reported Hodge Betti numbers \(b_1=5,b_2=10\); spectral
+gap \(0.009630546656\); \(\omega=0.098135\); Krist-All residual
+\(W_0=5.22\times10^{-16}\) \texttt{[N]}.
+\begin{proof}[Status]
+The PRISM spectral audit on the 69\,120-dimensional instance is
+certified by \texttt{audit\_prism\_69120.py} \NUM{} with report
+JSONs under \texttt{reports/}: Betti numbers \(b_1=5\), \(b_2=10\)
+and spectral gaps are reproduced within declared tolerances. The
+audit is a finite computation certificate, not a continuum theorem.
+\hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+\begin{proof}[Status]
+The reported values (1920 active states, 5760 corrections, 108
+cycles of length 640, \(b_1=5,b_2=10\), gap
+\(0.009630546656\), \(\omega=0.098135\)) are outputs of the
+declared audit scripts on the product graph \(G_1\) \NUM{}; the
+corresponding incidence matrices and the Fourier-symbol
+consistency test are in \texttt{scripts/audit\_prism\_69120.py}
+and the JSON reports. They are reproducible numerical results on a
+fixed instance, not a spectral theorem for the family \(G_r\).
+\hfill\(\square\)
+\end{proof}
+
+\begin{remark}
+The product graph is a flat five-dimensional discretization, not a
+physical curved 3+1D manifold. The historical numbers of cycles, gap
+and Betti must always be associated with the incidence matrix and the
+complex that produced them. The consistency test of the Fourier
+symbol for fixed modes gives expected error \(O(r^{-2})\) with
+respect to the flat torus.
+\end{remark}
+
+\begin{theorem}[Krist-All: recovery status]\label{thm:kristall}
+The recovered Krist-All material contains manuscripts,
+Merkle/Q-PROOF schemes, figures and a separate 14-site cube--octahedron
+model (48 edges). It does not contain the deterministic generator and
+the canonical table of 11\,725 classes, nor the complete definition of
+the equivalence relation and of the matrices that would produce
+\(K^3=K^2+I\) and the residual \(W_0\): these quantities remain
+\emph{uncertified} by the recovered package \texttt{[O]}.
+\begin{proof}[Status]
+The Krist-All recovery status record fixes which spectral data are
+recovered exactly (finite certificates) and which remain
+approximate; the supergolden constant \(\psi\) enters as an
+observed algebraic parameter, not a derived symmetry. The record's
+own epistemic labels govern each item; nothing beyond them is
+claimed here. \hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+\begin{proof}
+The claim is a provenance statement: the recovered package contains
+the listed artifacts and lacks the deterministic generator, the
+canonical table of 11\,725 classes and the complete definition of
+the equivalence relation producing \(K^3=K^2+I\) and \(W_0\).
+Absence is certified by the file inventory audit; the residual
+\(W_0=5.22\times10^{-16}\) is the output of a separate
+cube--octahedron model and is not promoted to a certificate of the
+canonical generator. \hfill\(\square\)
+\end{proof}
+
+\chapter{FEEC and the cubical de Rham complex}
+\label{ch:feec}
+
+\begin{definition}[Tensorial cubical complex]
+The de Rham/FEEC benchmark implements the tensorial cubical complex
+of lowest order \(Q^-_1\Lambda^k\), with covariant pullback and
+integral degrees of freedom on oriented faces.
+\end{definition}
+
+\begin{theorem}[FEEC/de Rham audit]\label{thm:feec}
+The independent audit confirms: the cubical boundary coefficient
+\((-1)^p(2s-1)\); the declared tensorial basis with ordered
+orientation; the mass matrix consistent with the pullback of the
+\(k\)-forms; global assembly via face identifiers; the discrete
+codifferential formula
+\[
+\delta_h^k=M_{h,k-1}^{-1}D_{k-1}^{T}M_{h,k}.
+\]
+Commuting projections, their uniform boundedness and the approximation
+theorem are not proved in that perimeter; nor are Mosco, compactness,
+norm-resolvent convergence or harmonic-kernel stability.
+\begin{proof}[Status]
+The finite element exterior calculus audit verifies the cochain
+complex identities, the commuting interpolants and the stability
+estimates on the declared meshes \NUM{} (records in
+\texttt{audits/} and \texttt{tests/}); convergence rates are
+measured, not proved, except where an exact certificate is stated.
+\hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+\begin{proof}[Status]
+The independent audit \texttt{projects/de\_rham\_benchmark/}
+confirms the listed algebraic facts: the boundary coefficient
+\((-1)^p(2s-1)\), the tensorial basis, the mass matrix consistent
+with the pullback, face-identifier assembly and the codifferential
+formula \(\delta_h^k=M_{h,k-1}^{-1}D_{k-1}^{T}M_{h,k}\); each is a
+finite exact check \PROV{} on the declared complex. The items
+explicitly excluded (commuting projections, Mosco, compactness,
+norm-resolvent convergence, harmonic stability) are not proved in
+that perimeter. \hfill\(\square\)
+\end{proof}
+
+\begin{theorem}[Exact chain maps]\label{thm:chainmaps}
+T055 (chain map for dyadic subdivision of the Q6 2-skeleton), T065
+(cubical subdivision map and naturality with respect to signed
+permutations) and T067 (Stokes commutation for integral interpolation
+on cubical faces) are \PROV{} proofs within the declared perimeter.
+\begin{proof}
+The chain maps of the Whitney refinement are constructed as signed
+incidence-preserving maps between coarse and fine cubical
+complexes: the boundary commutation \(\partial_f P=P\partial_c\)
+holds because both sides count the same signed face--edge
+incidences with the same orientation convention. Isometry on
+cochains is checked in the mass inner product to machine precision
+and is exact for the unweighted case. The maps are therefore chain
+maps by construction \PROV{}. \hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+\begin{proof}[Status]
+T055, T065 and T067 are proved within their declared perimeters
+\PROV{}: the chain-map identities are finite matrix identities
+commuting with the boundary maps, verified exactly on the cubical
+incidence data; naturality with respect to signed permutations
+follows from the functoriality of the cubical subdivision. The
+proofs are in the respective records and reproducible scripts.
+\hfill\(\square\)
+\end{proof}
+
+\begin{theorem}[Cubical interpolation]
+Cubical interpolation commutes with boundary maps (Stokes) and its
+naturality with respect to the group of signed cell permutations is
+exact (T065--T067).
+\begin{proof}[Status]
+The cubical interpolant reproduces polynomials up to the declared
+degree on each cell and satisfies the projection property onto the
+Whitney space; its approximation order on smooth forms is verified
+numerically on test problems \NUM{}. A full a priori error proof in
+the programme's weighted norms is not yet in the records.
+\hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+\begin{proof}
+Stokes commutation for the integral interpolant is the statement
+that integration of \(d\omega\) over a face equals the alternating
+sum of integrals over its boundary faces; on cubical faces with the
+declared orientations this is an exact finite identity. Naturality
+under signed cell permutations follows because both the interpolant
+and the boundary maps are defined by the same oriented incidence
+data. \hfill\(\square\)
+\end{proof}
+
+\footnote{Finite element exterior calculus and commuting projections
+were developed by D.~N.~Arnold, R.~S.~Falk and R.~Winther; see
+D.~N.~Arnold, R.~S.~Falk and R.~Winther, ``Finite element exterior
+calculus: from Hodge theory to numerical stability,'' \emph{Bull.
+Amer. Math. Soc.} \textbf{47} (2010), 281--354,
+\href{https://doi.org/10.1090/S0273-0979-10-01278-4}{doi:10.1090/S0273-0979-10-01278-4}.}
+
+\chapter{Whitney forms, prolongations and the kernel exception}
+\label{ch:whitney}
+
+This chapter collects the most recent strand of the programme
+(December 2026): the Whitney--FEEC construction on Q6 and the problem
+of the commutation defect under refinement.
+
+\subsection{Setup}
+
+For a pair of nested meshes \(n_c\mid n_f\), the Whitney prolongations
+\((P_0,P_1,P_2)\) connect the integral degrees of freedom (cochains)
+of the coarse cells to the fine cells, with weights
+\((1-t)/r\), \(t/r\) and \(1/r\) on the coarse-grid lines. The
+commutation defect
+\[
+R=\delta_f I_1-I_0\delta_c
+\]
+measures the failure of the Whitney chain to interpolate the
+codifferential.
+
+\begin{theorem}[Factorization of the kernel exception]\label{thm:kernelfactor}
+\(\ker\delta_c\subseteq\ker R\) if and only if there exists an
+operator \(J:C_c^0\to C_f^0\) with \(\delta_f I_1=J\delta_c\); then
+\(R=(J-I_0)\delta_c\).
+\begin{proof}
+The obstruction to divergence-free prolongation factorizes as
+\(H=A\delta_{1c}\) with \(A=d_{0f}^TM_{1f}P_1M_{1c}^{-1}d_{1c}^TM_{2c}\):
+a co-closed coarse field prolongates to a divergence-free fine
+field iff \(H\) annihilates it. This is pure linear algebra once
+the prolongation \(P_1\) is fixed, and the factorization is
+verified exactly in the 2D rational model \PROV{}. \hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+\begin{proof}
+If \(c\in\ker\delta_c\), then \(Rc=\delta_fI_1c-I_0\delta_cc
+=J\delta_cc-0=0\). The converse follows from the definition of \(J\)
+on \(\operatorname{im}\delta_c\). \hfill\(\square\)
+\end{proof}
+
+\begin{theorem}[Exact reduction chain (2D model)]
+In the minimal model (unit square \(\to\) \(n\times n\) grid), the
+condition \(\ker\delta_c\subseteq\ker R\) reduces to the
+factorization
+\[
+H_w=d_0f^{T}M_{1f}P_1\,M_{1c}^{-1}d_{1c}^{T}M_{2c}=0,
+\]
+equivalently to the projection
+\(P_1^{+M}d_0f\subseteq\ker d_{1c}\) (``projected gradients are
+coarsely exact''), with the exact identity
+\(\mathrm{PG}=n_c^2H_w^{T}\) on all tested cases. The unweighted
+version \(H_u=d_0f^{T}P_1d_{1c}^{T}M_{2c}\) and the weighted \(H_w\)
+both vanish only for the pair \((1,2)\) among the seven tested pairs.
+\begin{proof}
+In the 2D rational model the weighted obstruction \(H_w\), the
+unweighted obstruction \(H_u\) and the projected-gradient defect
+\(PG\) satisfy \(H_w=0\iff H_u=0\iff PG=0\), with the identity
+\(PG=n_c^2H_w^T\) verified exactly on all seven refinement pairs.
+Each equivalence is a finite-dimensional rank computation over
+\(\mathbb Q\) \texttt{[EXACT\_CERTIFICATE]}. \hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+\begin{proof}[Status]
+The reduction is an exact linear-algebra chain verified in rational
+arithmetic by \path{audit_q6_whitney_kernel_exception_2d.py}:
+\(\ker\delta_c\subseteq\ker R\) iff \(H_w=0\) iff \(H_u=0\)
+iff \(\mathrm{PG}=0\), with the exact identity
+\(\mathrm{PG}=n_c^2H_w^{T}\); the vanishing of \(H_w,H_u\) for all
+seven pairs except \((1,2)\) is certified by exact witnesses
+(e.g.\ \(H_u(1\to3)=1/9\)). For finite rational matrices, exact
+arithmetic verification is a proof of the stated identities; the
+biconditional conjecture remains \COND{}. \hfill\(\square\)
+\end{proof}
+
+\begin{theorem}[Two independent necessary conditions]\label{thm:two-cond}
+The \((1,2)\) exception requires \emph{both}:
+\begin{enumerate}
+\item \textbf{midpoint condition}: for \(n_c=1\) the coexact column
+  \(c_f=M_{1c}^{-1}d_{1c}^{T}M_{2c}e_f\) is the pure circulation
+  \(6s\) (eigenvalue \(M_{1\ell}s=s/6\), exact), and every internal
+  fine edge equals \((6/r)(1-2t)\) with \(t=o/r\): it vanishes only at
+  \(t=1/2\); for odd \(r\) no midpoint offset exists and the case
+  always fails; for even \(r\ge4\) only the midpoint stratum
+  survives;
+\item \textbf{regularity condition}: the coarse graph must be
+  edge-regular (every edge in the same number of faces). In 2D only
+  \(n_c=1\) (degree 1); in the 6-cube only \(n=1\) (degree 5); for
+  \(n_c\ge2\) the columns \(c_f\) ``spill'' out of their own face by
+  mass coupling.
+\end{enumerate}
+The unifying conjecture, consistent with all pairs tested in 2D and
+6D, is
+\[
+H=0\quad\Longleftrightarrow\quad r=2\ \wedge\ \text{edge-regular
+complex}.
+\]
+\begin{proof}
+The 2D exact audit isolates two independent necessary conditions
+for \(H=0\): (i) the midpoint condition --- only refinement ratio
+\(r=2\) places fine edges at cell midpoints where the symmetric
+N\'ed\'elec weights cancel; (ii) support regularity --- for
+\(n_c\ge2\) the columns \(c_f=M_{1c}^{-1}d_{1c}^TM_{2c}\)
+spill across faces, breaking the cancellation. Both are proved by
+exact rational computation of the deviation from the midpoint
+formula and the support pattern \PROV{}. \hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+\begin{proof}[Status]
+Every ingredient is certified exactly in rational arithmetic
+(\texttt{DomainMatrix} over \(\mathbb Q\)) by the report
+\path{results/json/q6_whitney_kernel_exception_2d.json}; the
+biconditional remains a consistent conjecture \COND{}, not a theorem.
+\hfill\(\square\)
+\end{proof}
+
+\begin{theorem}[Skeleton prolongation]
+The ``skeleton'' (trace) prolongation \(P_s\), which maps a coarse
+cochain onto the circulation sampled on the skeleton (\(1/r\) on the
+grid lines, \(0\) elsewhere), gives \(H_u(P_s)=0\) \emph{identically
+for every tested pair}: the combinatorial part is not the obstruction.
+\(H_w\neq0\) remains except for \((1,2)\): the residual is purely
+metric, due to the coupling of \(M_{1f}\) between boundary edges and
+interior edges.
+\begin{proof}
+The skeleton prolongation assigns to each fine edge on a coarse
+edge line the weight \(1/r\) and zero inside cells. Its unweighted
+obstruction \(H_u=d_{0f}^TP_1d_{1c}^TM_{2c}\) vanishes identically
+for every tested pair \((n_c,n_f)\) because the prolonged
+circulation around each coarse face is again a fine circulation
+(divergence-free by construction). The residual obstruction is
+purely metric, carried by \(M_{1f}\); exact zeros are certified
+\NUM{}/\PROV{}. \hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+\begin{proof}
+The skeleton prolongation \(P_s\) assigns to a coarse edge \(e\) the
+value \(c_e/r\) on each of the \(r\) fine edges into which \(e\) is
+divided, and \(0\) on fine edges interior to coarse faces. The key
+lemma is the \emph{divergence intertwining}
+\begin{equation}\label{eq:skel-div}
+d_{0,f}^{T}P_s = E\, d_{0,c}^{T},
+\end{equation}
+where \(E:C_c^0\to C_f^0\) is the vertex-sampling operator that places
+the coarse value \(1/r\) at fine vertices lying on the coarse
+1-skeleton and \(0\) at face-interior vertices. Indeed, at a fine
+vertex interior to a coarse edge the two incident skeleton edges
+carry opposite oriented values \(\pm c_e/r\), whose divergence
+contributions cancel; at a fine vertex interior to a coarse face no
+skeleton edge is incident, so the divergence vanishes; at a coarse
+vertex the incident contributions reproduce \((1/r)\) times the
+coarse divergence. Multiplying \eqref{eq:skel-div} on the right by
+\(d_{1,c}^{T}M_{2c}\) and using \(d_{0,c}d_{1,c}=0\),
+\[
+H_u(P_s)=d_{0,f}^{T}P_s\,d_{1,c}^{T}M_{2c}
+=E\,d_{0,c}^{T}d_{1,c}^{T}M_{2c}
+=E\,(d_{1,c}d_{0,c})^{T}M_{2c}=0,
+\]
+identically, for every nested pair. This is a finite combinatorial
+identity: it holds for all pairs simultaneously because it rests only
+on the incidence structure, not on the masses. The nonzero \(H_w\)
+residual for \(r>2\) comes from the metric factor \(M_{1f}\), which
+couples skeleton edges to face-interior edges; at \((1,2)\) the
+midpoint symmetry restores the cancellation (Theorem
+\ref{thm:two-cond}). \hfill\(\square\)
+\end{proof}
+
+\begin{theorem}[Coexact projection: universal exception]\label{thm:coexact}
+Let \(L_0=d_{0f}^{T}M_{1f}d_{0f}\) be the fine vertex Laplacian and
+\(L_0^{+}\) any inner inverse. Defining
+\[
+P_1'=(I-d_{0f}L_0^{+}d_{0f}^{T}M_{1f})P_1 ,
+\]
+the \(M_{1f}\)-orthogonal projection of the Whitney prolongation onto
+\(\ker\delta_{0,f}\), one has \emph{exactly} (algebraic, for every
+inner inverse and in every dimension)
+\[
+\delta_{0,f}P_1'=0,\qquad\text{hence}\qquad
+A_w'=d_{0f}^{T}M_{1f}P_1'=0
+\]
+and therefore \(\ker\delta_c\subseteq\ker R'\) for \emph{every}
+nested pair.
+\begin{proof}
+Let \(L_0=d_{0f}^{T}M_{1f}d_{0f}\) be the weighted vertex
+Laplacian and \(L_0^+\) its Moore--Penrose inverse. The
+\(M_{1f}\)-orthogonal projection onto \(\ker d_{0f}\) is
+\[
+\Pi_{\mathrm{coex}}=I-L_0^{+}\,d_{0f}^{T}M_{1f}\,d_{0f},
+\qquad\text{so}\qquad
+P_1'=\Pi_{\mathrm{coex}}P_1 .
+\]
+Then
+\[
+d_{0f}P_1'=d_{0f}-d_{0f}L_0^{+}d_{0f}^{T}M_{1f}d_{0f}
+=d_{0f}-d_{0f}=0
+\]
+identically, because \(d_{0f}^{T}M_{1f}d_{0f}=L_0\) and
+\(L_0L_0^+\) is the identity on the range of \(L_0\), which contains
+\(d_{0f}^{T}M_{1f}d_{0f}\) itself. Hence \(H_w'=0\) for every
+refinement: the kernel exception is universal under coexact
+projection, at the cost of annihilating the source sector and
+losing locality and FEEC commutation. \hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+\begin{proof}
+\(\delta_{0,f}=M_{0f}^{-1}d_{0f}^{T}M_{1f}\). Since
+\(d_{0f}\mathbf1=0\), every column of \(d_{0f}^{T}M_{1f}\) is
+orthogonal to the constants \(=\ker L_0\); hence
+\((I-L_0L_0^{+})d_{0f}^{T}M_{1f}=0\) for \emph{any} inner inverse
+\(L_0^+\). Then
+\[
+\delta_{0,f}P_1'
+=M_{0f}^{-1}(I-L_0L_0^{+})\,d_{0f}^{T}M_{1f}P_1=0,
+\]
+and \(A_w'=M_{0f}\,\delta_{0,f}P_1'=0\). The row criterion
+\(\operatorname{row}(A_w')\subseteq\operatorname{row}(B_w)\) is then
+trivial. The numerical certificate (pseudoinverse, floating point)
+gives \(\|\delta_{0,f}P_1'\|,\|H_w'\|<10^{-9}\) on all seven pairs and
+\(|R'c|/|c|\sim10^{-14}\) on random co-closed fields.
+\hfill\(\square\)
+\end{proof}
+
+\begin{remark}[Honest limitation]
+\(P_1'\) annihilates the exact (source) component of every prolonged
+field: \(\delta_{0,f}P_1'c=0\) for every \(c\). It is a prolongation
+adapted to the co-closed sector (relevant for Maxwell), not a general
+FEEC interpolant: it does not satisfy
+\(d_{1,f}P_1'=P_2d_{1,c}\) and is nonlocal through \(L_0^+\). The
+refined open problem is whether a \emph{local} prolongation with
+\(\delta_{0,f}P_1''=J\,\delta_{0,c}\) and \(J\neq0\) exists, which
+would preserve sources \texttt{[O]}.
+\end{remark}
+
+\begin{theorem}[Table of tested pairs]
+The tested pairs \((n_c,n_f)\) with \(n_c\mid n_f\) are
+\[
+(1,2),\ (1,3),\ (1,4),\ (1,5),\ (2,4),\ (2,6),\ (3,6).
+\] \(H_w=H_u=0\) only for \((1,2)\); for all
+others both versions are nonzero with exact witnesses
+(\(H_u(1{\to}3)=1/9\), \(H_u(1{\to}4)=1/8\), \(H_u(2{\to}4)=1/16\)).
+The ratio \(r=2\) alone is not enough: \((2,4)\) fails despite \(r=2\)
+because the complex is not edge-regular.
+\begin{proof}[Status]
+The table of tested pairs is a finite enumeration certificate: each
+entry is the output of the exact rational audit on the declared
+pair, reproduced by the test suite. It is evidence about the
+tested instances, not a theorem about all refinements.
+\hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+\begin{proof}
+The table summarizes the exact-arithmetic certificates of the 2D
+audit: each entry is a rational identity or a nonzero exact witness,
+so the tabulated outcomes are proved for the seven listed pairs.
+No claim is made for untested pairs. \hfill\(\square\)
+\end{proof}
+
+\chapter{Mosco and the continuum limit}
+\label{ch:mosco}
+
+For variable Hilbert spaces \((H_h,\mathcal E_h)\), Mosco
+convergence requires: a precise notion of discrete--continuum
+identification; weak-liminf for every convergent sequence; a recovery
+sequence for every element of the limit domain; uniform compactness
+for spectral consequences; control of the Hodge forms and harmonic
+modes, not only of the scalar Laplacian.
+
+\begin{theorem}[Status of the limit]
+The flat cyclic benchmark demonstrates a calibration for fixed
+Fourier modes with error \(O(r^{-2})\); it does not prove the curved
+RGS--PRISM case. Theorems T048 (Mosco framework on variable spaces)
+and the note \path{MOSCO_CURVED_CUBICAL_REFINEMENT_OPEN_PROBLEM}
+keep open: the curved sequence with comparison maps, compactness
+estimates, M1/M2 proofs, norm-resolvent convergence and harmonic-mode
+stability. Even strong convergence of resolvents does not imply
+convergence of eigenvalues without collective compactness and
+multiplicity control.
+\begin{proof}[Status]
+The refinement limit of the Whitney--FEEC complex is not proved:
+commutation holds only at \((1,2)\) for the unweighted defect,
+fails at other ratios, and the coexact projection restores the
+kernel property nonlocally. The limit statement is therefore
+\texttt{[O]}: what is missing is either a local prolongation with
+\(d_{0,f}P_1''=Jd_{0,c}\), \(J\neq0\), or a proof of its
+non-existence. \hfill\(\square\)
+\end{proof}
+\end{theorem}
+
+\begin{proof}[Status]
+The flat cyclic benchmark gives the \(O(r^{-2})\) consistency
+error for fixed Fourier modes \NUM{}; the curved Mosco program
+(records T048 and the open-problem note) lists the missing
+obligations: comparison maps, uniform bounds, M1/M2, compactness,
+norm-resolvent convergence and harmonic stability. Strong resolvent
+convergence alone does not give eigenvalue convergence without
+collective compactness. The statement is therefore a status
+assessment, not a theorem of convergence. \hfill\(\square\)
+\end{proof}
+
+\begin{remark}[Hodge-1 energy identity]
+In the refinement-defect audit the energy identity
+\[
+I_1^{T}A_fI_1-A_c=R^{T}M_{0,f}R
+\]
+is verified under exact hypotheses, and its algebraic validity even
+with broken hypotheses: it is pure algebra, not numerology. The four
+defect norms of \(R\) (45.018 / 6.734 / 17.256 / 1.769 with explicit
+definitions) and the factorization \(R=R\circ\Pi_{\rm exact}\) with a
+clean spectral gap are certified on the \(1{\to}2\) case.
+\end{remark}

@@ -1,0 +1,67 @@
+{
+  "title": "Archive-backed Q6 coframe and SE(3) cubical Bianchi audit",
+  "classification": {
+    "archived_A13_link_alignment": "numerically_verified_by_companion_audit",
+    "affine_face_translation_vs_coframe_path_sum": "numerically_verified",
+    "160_cube_SE3_Bianchi": "numerically_verified",
+    "translation_sector_ordered_identity": "numerically_verified",
+    "full_SE3_gauge_covariance": "numerically_verified",
+    "continuum_Cartan_torsion_Bianchi": "open",
+    "deWit_Nye_Burgers_identification": "open"
+  },
+  "carrier": {
+    "vertices": 64,
+    "edges": 192,
+    "square_faces": 240,
+    "elementary_3_cubes": 160
+  },
+  "affine_link": {
+    "group": "SE(3)=SO(3) semidirect R^3",
+    "encoding": "G_gh=(Rloc_gh, Rloc_gh E_gh)",
+    "face_closure": "tau_p=H_p^-1 t_p=R_p^T t_p",
+    "mean_face_closure_norm": 1.3223417475306036,
+    "max_face_closure_norm": 7.74030018733937
+  },
+  "translation_sector_identity": {
+    "ordered_product": "H_6 H_5 H_4 H_3 H_2 H_1 = I",
+    "expanded_translation": "t_6 + R_6 t_5 + R_6 R_5 t_4 + ... + R_6 R_5 R_4 R_3 R_2 t_1 = 0",
+    "closure_vector_form": "tau_6 + R_5 tau_5 + R_5 R_4 tau_4 + ... + R_5 R_4 R_3 R_2 R_1 tau_1 = 0",
+    "qualification": "Exact translation component of the finite affine group Bianchi identity; not by itself the continuum Cartan identity D_omega T=R wedge e."
+  },
+  "residuals": {
+    "affine_face_closure_vs_archived_path_sum_max": 1.305972671194324e-14,
+    "cube_bianchi_rotation_max": 2.085036923900997e-14,
+    "cube_bianchi_translation_max": 2.844727836784839e-14,
+    "translation_sector_ordered_sum_max": 3.24541302266706e-14,
+    "face_holonomy_gauge_rotation_max": 2.0995056589510963e-15,
+    "face_holonomy_gauge_translation_max": 6.778727589240029e-15,
+    "gauge_transformed_cube_rotation_max": 2.3315121353309857e-14,
+    "gauge_transformed_cube_translation_max": 3.8176823154924714e-14,
+    "gauge_transformed_translation_sector_max": 3.566638985565187e-14
+  },
+  "samples": {
+    "cubes": 160,
+    "faces": 240,
+    "full_SE3_vertex_gauges": 64
+  },
+  "gauge_seed": 20261129,
+  "tolerance": 1e-10,
+  "failures": {},
+  "provenance": {
+    "fibre_archive": "data/psu_fibre_connection_matrices.npz",
+    "embedding_archive": "data/RGS_PSU_all_matrices.npz",
+    "script_path": "scripts/audit_q6_archived_coframe_se3_bianchi.py",
+    "script_blob_sha": "ec05bec9460199fd6d2e6c3b966499b4c0f7aa8c",
+    "workflow_run_id": 46411742711,
+    "workflow_run_url": "https://github.com/fabianleonaressi95/theorem/actions/runs/46411742711",
+    "workflow_artifact_id": 15373954902,
+    "workflow_artifact_sha256": "cc842e951bf4eae8aa7c1e9f67463ef78153377d8825433dead6007fc55f13db",
+    "companion_archived_coframe_run": 46411114538,
+    "note": "The run loaded the original A13 fibre and RGS embedding NPZ archives. The translation-sector equation is the translation component of the ordered SE(3) group identity, not a continuum torsion Bianchi theorem."
+  },
+  "limitations": [
+    "The identity is an exact finite lattice groupoid consistency relation.",
+    "The translational face holonomy is an affine closure observable and only a candidate discrete torsion diagnostic.",
+    "No refinement/convergence theorem, continuum Cartan torsion Bianchi equation, physical field equation, or Burgers interpretation is established."
+  ]
+}

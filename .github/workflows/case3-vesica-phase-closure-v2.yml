@@ -1,0 +1,55 @@
+name: Case-3 vesica phase closure multi-start
+
+on:
+  push:
+    branches:
+      - "research/case3-vesica-phase-closure-2026-12-04"
+    paths:
+      - "scripts/audit_vesica_jitterbug_case3_phase_closure.py"
+      - "tests/test_vesica_jitterbug_case3_phase_closure.py"
+      - ".github/workflows/case3-vesica-phase-closure-v2.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_vesica_jitterbug_case3_phase_closure.py"
+      - "tests/test_vesica_jitterbug_case3_phase_closure.py"
+      - ".github/workflows/case3-vesica-phase-closure-v2.yml"
+  workflow_dispatch:
+
+jobs:
+  phase-closure:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - theta_c: "1.2446686345053"
+            theta_d: "1.2446686345053"
+            label: "diagonal-root-a"
+          - theta_c: "2.0943951023932"
+            theta_d: "2.0943951023932"
+            label: "diagonal-root-b"
+          - theta_c: "1.2446686345053"
+            theta_d: "2.0943951023932"
+            label: "off-diagonal-cross-check"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numerical dependencies
+        run: python -m pip install numpy scipy pytest
+      - name: Test phase and cycle-space reduction
+        run: python -m pytest -q tests/test_vesica_jitterbug_case3_phase_closure.py
+      - name: Exhaust all local triangle orientation parities with four starts each
+        run: >-
+          python scripts/audit_vesica_jitterbug_case3_phase_closure.py
+          --theta-c "${{ matrix.theta_c }}"
+          --theta-d "${{ matrix.theta_d }}"
+          --starts-per-parity 4
+          --max-nfev 500
+          --output "case3-phase-${{ matrix.label }}.json"
+      - name: Upload phase search report
+        uses: actions/upload-artifact@v4
+        with:
+          name: "case3-phase-${{ matrix.label }}"
+          path: "case3-phase-${{ matrix.label }}.json"

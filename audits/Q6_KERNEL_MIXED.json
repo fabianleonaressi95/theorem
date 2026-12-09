@@ -1,0 +1,24 @@
+{
+  "group_order": 4608,
+  "ker_d3_dim": 49,
+  "V11_dim": 49,
+  "sample_invariance_errs": [
+    1.0477729794899915e-15,
+    1.0477729794899915e-15
+  ],
+  "dim_Hom_G(V11, ker_d3)": {
+    "trivial": -1.6190752442450199e-16,
+    "det6": -1.2335811384723961e-17,
+    "perm6_sign": 1.0,
+    "swap_parity": -1.249000902703301e-16,
+    "det6_x_swap": 1.0
+  },
+  "isomorphic_as_G_reps": false,
+  "isomorphic_up_to_twist": {
+    "det6": false,
+    "perm6_sign": true,
+    "swap_parity": false,
+    "det6_x_swap": true
+  },
+  "note": "Hom-dim 1 => unique intertwiner up to scale; 0 => different representations; >1 => multiplicity."
+}

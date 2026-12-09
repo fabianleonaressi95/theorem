@@ -1,0 +1,60 @@
+name: HEUREKA mechanical generator
+
+on:
+  push:
+    paths:
+      - "scripts/audit_vesica_jitterbug_mechanical_generator.py"
+      - "scripts/audit_vesica_jitterbug_mobility_obstruction.py"
+      - "tests/test_vesica_jitterbug_mobility_obstruction.py"
+      - "research/VESICA_JITTERBUG_HEUREKA_MOBILITY_OBSTRUCTION_2026-12-05.md"
+      - "tests/test_vesica_jitterbug_mechanical_generator.py"
+      - "scripts/audit_vesica_jitterbug_hinge_relative_frame_transport.py"
+      - "tests/test_vesica_jitterbug_hinge_relative_frame_transport.py"
+      - "research/VESICA_JITTERBUG_HEUREKA_FINITE_TRANSPORT_2026-12-05.md"
+      - "scripts/audit_vesica_jitterbug_finite_transport.py"
+      - "scripts/audit_vesica_jitterbug_mt_endpoint_rank.py"
+      - "scripts/audit_vesica_jitterbug_mt_endpoint_identifications.py"
+      - "scripts/audit_vesica_jitterbug_mt_endpoint_integrability.py"
+      - "tests/test_vesica_jitterbug_mt_endpoint_identifications.py"
+      - "tests/test_vesica_jitterbug_mt_endpoint_integrability.py"
+      - "research/VESICA_JITTERBUG_MT_SINGULAR_ENDPOINT_2026-12-05.md"
+      - "tests/test_vesica_jitterbug_mt_endpoint_rank.py"
+      - "research/VESICA_JITTERBUG_MT_SINGULAR_ENDPOINT_2026-12-05.md"
+      - "tests/test_vesica_jitterbug_finite_transport.py"
+      - "research/VESICA_JITTERBUG_HEUREKA_FINITE_TRANSPORT_2026-12-05.md"
+      - "research/VESICA_JITTERBUG_HEUREKA_MECHANICAL_GENERATOR_2026-12-05.md"
+      - ".github/workflows/vesica-heureka-mechanical-generator.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_vesica_jitterbug_mechanical_generator.py"
+      - "tests/test_vesica_jitterbug_mechanical_generator.py"
+      - "scripts/audit_vesica_jitterbug_hinge_relative_frame_transport.py"
+      - "tests/test_vesica_jitterbug_hinge_relative_frame_transport.py"
+      - "research/VESICA_JITTERBUG_HEUREKA_FINITE_TRANSPORT_2026-12-05.md"
+      - "scripts/audit_vesica_jitterbug_mt_endpoint_rank.py"
+      - "scripts/audit_vesica_jitterbug_mt_endpoint_identifications.py"
+      - "tests/test_vesica_jitterbug_mt_endpoint_identifications.py"
+      - "research/VESICA_JITTERBUG_MT_SINGULAR_ENDPOINT_2026-12-05.md"
+      - "tests/test_vesica_jitterbug_mt_endpoint_rank.py"
+      - "research/VESICA_JITTERBUG_MT_SINGULAR_ENDPOINT_2026-12-05.md"
+      - "research/VESICA_JITTERBUG_HEUREKA_MECHANICAL_GENERATOR_2026-12-05.md"
+      - ".github/workflows/vesica-heureka-mechanical-generator.yml"
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy
+      - run: python scripts/audit_vesica_jitterbug_mechanical_generator.py
+      - run: python -m unittest tests.test_vesica_jitterbug_mechanical_generator tests.test_vesica_jitterbug_finite_transport tests.test_vesica_jitterbug_hinge_relative_frame_transport tests.test_vesica_jitterbug_mobility_obstruction tests.test_vesica_jitterbug_mt_endpoint_rank tests.test_vesica_jitterbug_mt_endpoint_identifications tests.test_vesica_jitterbug_mt_endpoint_integrability -v
+      - run: python scripts/audit_vesica_jitterbug_mobility_obstruction.py
+      - run: python scripts/audit_vesica_jitterbug_finite_transport.py
+      - run: python scripts/audit_vesica_jitterbug_hinge_relative_frame_transport.py
+      - run: python scripts/audit_vesica_jitterbug_mt_endpoint_rank.py
+      - run: python scripts/audit_vesica_jitterbug_mt_endpoint_identifications.py
+      - run: python scripts/audit_vesica_jitterbug_mt_endpoint_integrability.py

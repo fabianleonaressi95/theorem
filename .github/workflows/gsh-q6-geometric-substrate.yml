@@ -1,0 +1,45 @@
+name: GSH Q6 substrate and time-dependent dynamics
+on:
+  pull_request:
+    paths:
+      - "src/q6_geometric_substrate.py"
+      - "src/rgs_q6_equivariant_cochains.py"
+      - "tests/test_q6_geometric_substrate.py"
+      - "src/q6_gsh_dynamics.py"
+      - "src/rgs_q6_equivariant_cochains.py"
+      - "tests/test_q6_geometric_substrate.py"
+      - "tests/test_q6_gsh_dynamics.py"
+      - ".github/workflows/gsh-q6-geometric-substrate.yml"
+      - "audits/jitterbug_full_matrix_refinement_audit.py"
+      - "audits/jitterbug_nine_loop_mutual_inductance.py"
+      - "audits/jitterbug_near_diagonal_quadrature.py"
+      - "audits/jitterbug_gray_kinematics.py"
+      - "audits/jitterbug_actual_field_dn.py"
+      - "tests/test_jitterbug_full_matrix_refinement_audit.py"
+  workflow_dispatch:
+jobs:
+  focused-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install focused test dependencies
+        run: python -m pip install --upgrade pip numpy pytest
+      - name: Run GSH Q6 substrate tests
+        run: python -m pytest -q tests/test_q6_geometric_substrate.py
+      - name: Run GSH Q6 substrate and dynamics tests
+        run: python -m pytest -q tests/test_q6_geometric_substrate.py tests/test_q6_gsh_dynamics.py
+
+  jitterbug-matrix-refinement:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numerical dependencies
+        run: python -m pip install numpy scipy pytest
+      - name: Test full-matrix refinement audit
+        run: python -m pytest -q tests/test_jitterbug_full_matrix_refinement_audit.py

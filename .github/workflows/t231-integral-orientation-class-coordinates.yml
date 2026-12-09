@@ -1,0 +1,21 @@
+name: T231 integral orientation-class coordinates
+on:
+  pull_request:
+    paths:
+      - "theorems/T231-integral-orientation-class-coordinates.md"
+      - "audits/q6_t231_integral_orientation_class_coordinates.py"
+      - "tests/test_q6_t231_integral_orientation_class_coordinates.py"
+      - ".github/workflows/t231-integral-orientation-class-coordinates.yml"
+  workflow_dispatch:
+jobs:
+  exact-integral-coordinates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run T231 exact audit
+        run: python audits/q6_t231_integral_orientation_class_coordinates.py
+      - name: Run T231 tests
+        run: python -m unittest tests.test_q6_t231_integral_orientation_class_coordinates -v

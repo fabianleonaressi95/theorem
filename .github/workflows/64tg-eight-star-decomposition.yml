@@ -1,0 +1,41 @@
+name: 64-TG exact eight-star decomposition
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_64tg_eight_star_decomposition.py"
+      - "tests/test_64tg_eight_star_decomposition.py"
+      - "research/64tg_eight_star_exact_decomposition_2026-12-04.md"
+      - ".github/workflows/64tg-eight-star-decomposition.yml"
+      - "scripts/audit_64tg_fcc_coordinates.py"
+      - "data/64tg_fcc_coordinates.json"
+  push:
+    branches:
+      - "research/64tg-eight-star-exact-decomposition-2026-12-04"
+    paths:
+      - "scripts/audit_64tg_eight_star_decomposition.py"
+      - "tests/test_64tg_eight_star_decomposition.py"
+      - "research/64tg_eight_star_exact_decomposition_2026-12-04.md"
+      - ".github/workflows/64tg-eight-star-decomposition.yml"
+      - "scripts/audit_64tg_fcc_coordinates.py"
+      - "data/64tg_fcc_coordinates.json"
+
+permissions:
+  contents: read
+
+jobs:
+  exact-eight-star-incidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Regenerate exact FCC coordinate model
+        run: python scripts/audit_64tg_fcc_coordinates.py
+      - name: Verify coordinate dataset reproducibility
+        run: git diff --exit-code -- data/64tg_fcc_coordinates.json
+      - name: Run exact eight-star decomposition audit
+        run: python scripts/audit_64tg_eight_star_decomposition.py
+      - name: Run focused regression tests
+        run: python -m unittest discover -s tests -p "test_64tg_eight_star_decomposition.py" -v

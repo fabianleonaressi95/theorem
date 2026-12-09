@@ -1,0 +1,175 @@
+name: Q6 face-cochain Green-Kubo audit
+
+on:
+  push:
+    paths:
+      - "audits/q6_face_cochain_green_kubo.py"
+      - "scripts/audit_q6_antitwin_temporal_chain.py"
+      - "scripts/audit_q6_discrete_cartan.py"
+      - "scripts/audit_q6_se3_cartan_bianchi.py"
+      - "scripts/audit_q6_cubical_chain_complex.py"
+      - "scripts/audit_rgs_q6_static_coframe_lc_links.py"
+      - "scripts/audit_q6_ivm_psu_spinor.py"
+      - "scripts/audit_q6_spin6_clifford.py"
+      - "scripts/audit_q6_psu_antitwin_chiral_fluid.py"
+      - "scripts/audit_q6_clifford_graph_dirac.py"
+      - "scripts/audit_q6_golden_zonotope_t161.py"
+      - "scripts/psu_q6_fuller_multifractal.py"
+      - "scripts/q6_logscale_stochastic_ensemble.py"
+      - "tests/test_q6_logscale_stochastic_ensemble.py"
+      - "research/Q6_STOCHASTIC_MULTIFRACTAL_LOGS_METALLIC_SUPERGOLDEN.md"
+      - "tests/test_q6_multifractal_triplet_cartan_torsion.py"
+      - "research/Q6_MULTIFRACTAL_LOG_ANISOTROPIC_TRIPLETS_CARTAN_TORSION.md"
+      - "scripts/audit_q6_lorentzian_sl2c_cartan.py"
+      - "tests/test_q6_lorentzian_sl2c_cartan.py"
+      - "audits/q6_discrete_areal_surfaces_cartan_multipoles.py"
+      - "tests/test_q6_discrete_areal_surfaces_cartan_multipoles.py"
+      - "research/Q6_DISCRETE_AREAL_SURFACES_CARTAN_MULTIPOLES_2026-11-30.md"
+      - "audits/q6_radial_shell_isotropy.py"
+      - "tests/test_q6_radial_shell_isotropy.py"
+      - "research/Q6_RADIAL_SHELL_ISOTROPY_PREFLIGHT_2026-11-30.md"
+      - "audits/q6_fisher_cartan_bridge.py"
+      - "tests/test_q6_fisher_cartan_bridge.py"
+      - "research/Q6_FISHER_CARTAN_EXECUTABLE_BRIDGE_2026-11-30.md"
+      - "theorems/T169-q6-lorentzian-sl2c-cartan-links.md"
+      - "scripts/audit_q6_q6_4skeleton_homology_t170.py"
+      - "tests/test_q6_4skeleton_homology_t170.py"
+      - "theorems/T170-q6-4skeleton-homological-manifold-obstruction.md"
+      - "research/PSU_Q6_FULLER_MULTIFRACTAL_RECONSTRUCTION_2026-11-28.md"
+      - "theorems/T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift.md"
+      - "research/Q6_GOLDEN_ZONOTOPE_IVM_LORENTZIAN_SPIN_SYNTHESIS_2026-11-27.md"
+      - "tests/test_q6_golden_zonotope_t161.py"
+      - "scripts/audit_q6_golden_zonotope_t161.py"
+      - "theorems/T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift.md"
+      - "research/Q6_GOLDEN_ZONOTOPE_IVM_LORENTZIAN_SPIN_SYNTHESIS_2026-11-27.md"
+      - "tests/test_q6_ivm_psu_spinor.py"
+      - "tests/test_q6_spin6_clifford.py"
+      - "tests/test_q6_psu_antitwin_chiral_fluid.py"
+      - "tests/test_q6_clifford_graph_dirac.py"
+      - "tests/test_q6_golden_zonotope_t161.py"
+      - "tests/test_q6_face_cochain_green_kubo.py"
+      - "tests/test_q6_discrete_cartan.py"
+      - "tests/test_q6_se3_cartan_bianchi.py"
+      - "tests/test_q6_cubical_chain_complex.py"
+      - ".github/workflows/q6-face-cochain-green-kubo.yml"
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "audits/q6_face_cochain_green_kubo.py"
+      - "scripts/audit_q6_antitwin_temporal_chain.py"
+      - "scripts/audit_q6_discrete_cartan.py"
+      - "scripts/audit_rgs_q6_static_coframe_lc_links.py"
+      - "scripts/audit_q6_ivm_psu_spinor.py"
+      - "scripts/audit_q6_psu_antitwin_chiral_fluid.py"
+      - "scripts/audit_q6_spin6_clifford.py"
+      - "scripts/audit_q6_clifford_graph_dirac.py"
+      - "scripts/psu_q6_fuller_multifractal.py"
+      - "scripts/q6_logscale_stochastic_ensemble.py"
+      - "tests/test_q6_logscale_stochastic_ensemble.py"
+      - "research/Q6_STOCHASTIC_MULTIFRACTAL_LOGS_METALLIC_SUPERGOLDEN.md"
+      - "scripts/audit_q6_lorentzian_sl2c_cartan.py"
+      - "tests/test_q6_lorentzian_sl2c_cartan.py"
+      - "audits/q6_discrete_areal_surfaces_cartan_multipoles.py"
+      - "tests/test_q6_discrete_areal_surfaces_cartan_multipoles.py"
+      - "research/Q6_DISCRETE_AREAL_SURFACES_CARTAN_MULTIPOLES_2026-11-30.md"
+      - "audits/q6_radial_shell_isotropy.py"
+      - "tests/test_q6_radial_shell_isotropy.py"
+      - "research/Q6_RADIAL_SHELL_ISOTROPY_PREFLIGHT_2026-11-30.md"
+      - "audits/q6_fisher_cartan_bridge.py"
+      - "tests/test_q6_fisher_cartan_bridge.py"
+      - "research/Q6_FISHER_CARTAN_EXECUTABLE_BRIDGE_2026-11-30.md"
+      - "theorems/T169-q6-lorentzian-sl2c-cartan-links.md"
+      - "scripts/audit_q6_q6_4skeleton_homology_t170.py"
+      - "tests/test_q6_4skeleton_homology_t170.py"
+      - "theorems/T170-q6-4skeleton-homological-manifold-obstruction.md"
+      - "research/PSU_Q6_FULLER_MULTIFRACTAL_RECONSTRUCTION_2026-11-28.md"
+      - "tests/test_q6_ivm_psu_spinor.py"
+      - "tests/test_q6_spin6_clifford.py"
+      - "tests/test_q6_clifford_graph_dirac.py"
+      - "tests/test_q6_psu_antitwin_chiral_fluid.py"
+      - "tests/test_q6_face_cochain_green_kubo.py"
+      - "tests/test_q6_discrete_cartan.py"
+      - ".github/workflows/q6-face-cochain-green-kubo.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  q6-face-cochain:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install numerical dependencies for coframe and convex-hull audits
+        run: python -m pip install --disable-pip-version-check numpy scipy
+      - name: Run exact Q6 face-cochain unit tests
+        run: python -m unittest discover -s tests -p "test_q6_face_cochain_green_kubo.py" -v
+      - name: Reproduce exact incidence and Green-Kubo audit
+        run: python audits/q6_face_cochain_green_kubo.py
+      - name: Audit exact Anti-Twin temporal chain generator
+        run: python scripts/audit_q6_antitwin_temporal_chain.py
+      - name: Audit static RGS coframe and Q6 Levi-Civita reference links
+        run: python scripts/audit_rgs_q6_static_coframe_lc_links.py
+      - name: Test discrete Q6 Cartan torsion, curvature and gauge covariance
+        run: python -m unittest discover -s tests -p "test_q6_discrete_cartan.py" -v
+      - name: Audit discrete Q6 Cartan face torsion and holonomy
+        run: python scripts/audit_q6_discrete_cartan.py
+      - name: Test exact Q6 cubical chain complex
+        run: python -m unittest discover -s tests -p "test_q6_cubical_chain_complex.py" -v
+      - name: Audit exact Q6 cubical chain complex
+        run: python scripts/audit_q6_cubical_chain_complex.py
+      - name: Test affine SE3 Cartan links and cubical Bianchi identity
+        run: python -m unittest discover -s tests -p "test_q6_se3_cartan_bianchi.py" -v
+      - name: Audit affine SE3 Cartan links and cubical Bianchi identity
+        run: python scripts/audit_q6_se3_cartan_bianchi.py
+      - name: Test Q6 golden-vector PSU and SU2 spin lift
+        run: python -m unittest discover -s tests -p "test_q6_ivm_psu_spinor.py" -v
+      - name: Audit Q6 golden-vector PSU and SU2 spin lift
+        run: python scripts/audit_q6_ivm_psu_spinor.py
+      - name: Test Cl6 and Spin6 Clifford representation
+        run: python -m unittest discover -s tests -p "test_q6_spin6_clifford.py" -v
+      - name: Audit golden SO6 frame and Spin6 plane lift
+        run: python scripts/audit_q6_spin6_clifford.py
+      - name: Audit PSU Q6 Fuller multifractal and discrete Cartan reconstruction
+        run: python scripts/psu_q6_fuller_multifractal.py --spectrum
+      - name: Test multifractal log-scale anisotropic-triplet Cartan torsion
+        run: python -m unittest discover -s tests -p "test_q6_multifractal_triplet_cartan_torsion.py" -v
+      - name: Test stochastic metallic and supergolden log-scale ensemble
+        run: python -m unittest discover -s tests -p "test_q6_logscale_stochastic_ensemble.py" -v
+      - name: Test PSU Anti-Twin chiral fluid gauge locking
+        run: python -m unittest discover -s tests -p "test_q6_psu_antitwin_chiral_fluid.py" -v
+      - name: Audit PSU Anti-Twin chiral fluid gauge locking and JSON artifact
+        run: python scripts/audit_q6_psu_antitwin_chiral_fluid.py
+      - name: Test exact Q6 Clifford graph Dirac operator
+        run: python -m unittest discover -s tests -p "test_q6_clifford_graph_dirac.py" -v
+      - name: Audit Q6 Clifford graph spectrum and corrected sheet covariance
+        run: python scripts/audit_q6_clifford_graph_dirac.py
+      - name: Test T161 golden Q6 zonotope and antipodal projection
+        run: python -m unittest discover -s tests -p "test_q6_golden_zonotope_t161.py" -v
+      - name: Audit T161 golden 6D frame and rhombic triacontahedron window
+        run: python scripts/audit_q6_golden_zonotope_t161.py
+      - name: Test Lorentzian SL2C Cartan links on branched Q6 4-complex
+        run: python -m unittest discover -s tests -p "test_q6_lorentzian_sl2c_cartan.py" -v
+      - name: Audit Lorentzian SL2C face torsion, curvature and cubical Bianchi
+        run: python scripts/audit_q6_lorentzian_sl2c_cartan.py
+      - name: Test Fisher information response coupled to T163/T169 Cartan data
+        run: python -m unittest discover -s tests -p "test_q6_fisher_cartan_bridge.py" -v
+      - name: Audit finite Q6 Fisher-Cartan response tensor
+        run: python -m audits.q6_fisher_cartan_bridge
+      - name: Test Q6 radial-shell and angular-isotropy preflight
+        run: python -m unittest discover -s tests -p "test_q6_radial_shell_isotropy.py" -v
+      - name: Audit Q6 radial shells and angular isotropy
+        run: python audits/q6_radial_shell_isotropy.py
+      - name: Test Q6 discrete areal surfaces and Cartan multipoles
+        run: python -m unittest discover -s tests -p "test_q6_discrete_areal_surfaces_cartan_multipoles.py" -v
+      - name: Audit Q6 discrete areal surfaces and Cartan multipoles
+        run: python -m audits.q6_discrete_areal_surfaces_cartan_multipoles
+      - name: Test exact Q6 4-skeleton homological obstruction
+        run: python -m unittest discover -s tests -p "test_q6_4skeleton_homology_t170.py" -v
+      - name: Audit exact Q6 4-skeleton homology over the rationals
+        run: python scripts/audit_q6_q6_4skeleton_homology_t170.py

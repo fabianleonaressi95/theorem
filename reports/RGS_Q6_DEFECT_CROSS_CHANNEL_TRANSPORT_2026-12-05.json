@@ -1,0 +1,120 @@
+{
+  "title": "RGS-Q6 codifferential-defect cross-channel transport",
+  "date": "2026-12-05",
+  "status": "FINITE_LEVEL_CHANNEL_TRACKING_FROM_ARCHIVE_REPLAY; NO_CONTINUUM_CLAIM",
+  "source": "reports/RGS_Q6_DEFECT_JOINT_AB_FULL_REPLAY_2026-12-05.json (PR #979)",
+  "coordinate_convention": "SVD is applied directly to C_n in the common sector-whitened A/B coordinates. The coarse Gram and its sector whitening are fixed across n; no level-dependent principal-axis frame is inserted.",
+  "matching_rule": "Hungarian assignment maximizing the mean of absolute left and right singular-vector overlaps. Absolute values remove arbitrary SVD sign flips.",
+  "singular_values_descending": {
+    "2": [
+      0.3479665720584109,
+      0.15072020211631298,
+      0.05365977160673077
+    ],
+    "3": [
+      0.8048856714053738,
+      0.4335031305948025,
+      0.2067889575691931
+    ],
+    "4": [
+      1.2069915143559051,
+      0.6544445892153707,
+      0.31636097048009576
+    ]
+  },
+  "minimum_relative_adjacent_singular_value_gaps": {
+    "2": 0.2789360769208867,
+    "3": 0.28167251707904595,
+    "4": 0.2801043874079672
+  },
+  "transitions": [
+    {
+      "from_n": 2,
+      "to_n": 3,
+      "channel_assignment": [
+        {
+          "from_channel": 1,
+          "to_channel": 1,
+          "left_absolute_overlap": 0.9997187218096649,
+          "right_absolute_overlap": 0.9972878582528456,
+          "left_angle_degrees": 1.3589886831468976,
+          "right_angle_degrees": 4.220773300338657,
+          "mean_absolute_overlap": 0.9985032900312553,
+          "singular_value_scale_factor": 2.3131120516664536
+        },
+        {
+          "from_channel": 2,
+          "to_channel": 2,
+          "left_absolute_overlap": 0.9858471762777531,
+          "right_absolute_overlap": 0.9768277647853605,
+          "left_angle_degrees": 9.651009007391528,
+          "right_angle_degrees": 12.358444488461725,
+          "mean_absolute_overlap": 0.9813374705315567,
+          "singular_value_scale_factor": 2.876211181433142
+        },
+        {
+          "from_channel": 3,
+          "to_channel": 3,
+          "left_absolute_overlap": 0.9860978029992435,
+          "right_absolute_overlap": 0.9748994462594067,
+          "left_angle_degrees": 9.564973563333032,
+          "right_angle_degrees": 12.864470349370855,
+          "mean_absolute_overlap": 0.9804986246293251,
+          "singular_value_scale_factor": 3.8537055111739367
+        }
+      ],
+      "minimum_mean_channel_overlap": 0.9804986246293251,
+      "mean_channel_overlap": 0.9867797950508257
+    },
+    {
+      "from_n": 3,
+      "to_n": 4,
+      "channel_assignment": [
+        {
+          "from_channel": 1,
+          "to_channel": 1,
+          "left_absolute_overlap": 0.9999998567986511,
+          "right_absolute_overlap": 0.9999863391732852,
+          "left_angle_degrees": 0.030662756193344784,
+          "right_angle_degrees": 0.2994860624184957,
+          "mean_absolute_overlap": 0.9999930979859681,
+          "singular_value_scale_factor": 1.4995813160003617
+        },
+        {
+          "from_channel": 2,
+          "to_channel": 2,
+          "left_absolute_overlap": 0.9999308168412955,
+          "right_absolute_overlap": 0.9999010510453701,
+          "left_angle_degrees": 0.6739696306390935,
+          "right_angle_degrees": 0.8060218528838962,
+          "mean_absolute_overlap": 0.9999159339433328,
+          "singular_value_scale_factor": 1.5096651973825843
+        },
+        {
+          "from_channel": 3,
+          "to_channel": 3,
+          "left_absolute_overlap": 0.9999308997575969,
+          "right_absolute_overlap": 0.9999103322074601,
+          "left_angle_degrees": 0.673565627207355,
+          "right_angle_degrees": 0.767289251819168,
+          "mean_absolute_overlap": 0.9999206159825285,
+          "singular_value_scale_factor": 1.5298736170389517
+        }
+      ],
+      "minimum_mean_channel_overlap": 0.9999159339433328,
+      "mean_channel_overlap": 0.99994321564061
+    }
+  ],
+  "excluded_adjacent_transitions": [
+    {
+      "from_n": 1,
+      "to_n": 2,
+      "reason": "n=1 defect cross block has rank zero; its SVD directions are arbitrary and are not trackable."
+    }
+  ],
+  "interpretation": {
+    "supported": "The three singular channels preserve their descending-order association from n=2 to n=3 and n=3 to n=4. Directional agreement is already high at 2→3 and extremely high at 3→4.",
+    "not_supported": "No continuum convergence, asymptotic scaling law, physical channel interpretation, or identification with a conserved mode follows from these three finite levels.",
+    "scaling_note": "The singular-value scale factors are nonuniform from 2→3 (2.31, 2.88, 3.85) and closer from 3→4 (1.50, 1.51, 1.53); one interval is insufficient to infer a scaling exponent."
+  }
+}

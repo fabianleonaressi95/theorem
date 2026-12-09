@@ -1,0 +1,61 @@
+{
+  "operator_shapes": {
+    "delta*_1 (C1->C0)": [
+      64,
+      192
+    ],
+    "delta*_2 (C2->C1)": [
+      192,
+      240
+    ]
+  },
+  "codiff_complex_err": 5.2999054797608913e-14,
+  "ampere_operator": {
+    "shape": [
+      192,
+      192
+    ],
+    "symmetry_err": 8.881784197001252e-15,
+    "min_eig": -3.11601514740901e-14,
+    "rank": 129
+  },
+  "ampere_solve": {
+    "residual_norm": 8.252871590253521,
+    "J_norm": 13.35290394948805,
+    "relative_residual": 0.6180581858053383,
+    "note": "J arbitrary => generally NOT in im L; the consistent currents are im(L).  Solvability condition = charge conservation delta*_1 J = rho with rho = delta*_0?  recorded"
+  },
+  "ampere_consistent": {
+    "relative_residual": 1.4100518405376128e-15
+  },
+  "bianchi_err": 1.7763568394002505e-15,
+  "E_sector_energy": {
+    "sign": 74.57291818435262,
+    "rep": 59.21823462526397
+  },
+  "B_sector_energy": {
+    "ss": 238.61807360387274,
+    "sr": 598.5709150952036,
+    "rr": 186.26427372296547
+  },
+  "E_energy_by_latitude": {
+    "-2": {
+      "E2": 16.84623567202883,
+      "n_edges": 36
+    },
+    "0": {
+      "E2": 84.21536516440231,
+      "n_edges": 120
+    },
+    "2": {
+      "E2": 32.7295519731854,
+      "n_edges": 36
+    }
+  },
+  "E_hodge": {
+    "exact_energy_frac": 7.179164699164042e-30,
+    "coexact_energy_frac": 0.9999999999999998,
+    "harmonic_dim": 0,
+    "note": "b1(I6)=0 -> no harmonic 1-forms; E splits exact+coexact only"
+  }
+}

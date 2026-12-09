@@ -1,0 +1,26 @@
+name: Jitterbug octahedral trigram symmetry audit
+
+on:
+  push:
+    paths:
+      - "scripts/audit_t154_in2infinity_geometry.py"
+      - "scripts/audit_t156_jitterbug_incidence.py"
+      - "scripts/audit_jitterbug_octahedral_trigram_symmetry.py"
+      - "tests/test_jitterbug_octahedral_trigram_symmetry.py"
+      - ".github/workflows/jitterbug-octahedral-trigram-symmetry.yml"
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install audit dependencies
+        run: python -m pip install pytest networkx
+      - name: Run audit and regression test
+        run: |
+          python scripts/audit_jitterbug_octahedral_trigram_symmetry.py
+          python -m pytest -q tests/test_jitterbug_octahedral_trigram_symmetry.py

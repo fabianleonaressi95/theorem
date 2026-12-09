@@ -1,0 +1,25 @@
+name: T158 exact Molien-Green transform
+
+on:
+  push:
+    paths:
+      - "audits/t158_molien_green_transform.py"
+      - "theorems/T158-exact-molien-green-spectral-transform.md"
+      - ".github/workflows/t158-molien-green-transform.yml"
+  pull_request:
+    paths:
+      - "audits/t158_molien_green_transform.py"
+      - "theorems/T158-exact-molien-green-spectral-transform.md"
+      - ".github/workflows/t158-molien-green-transform.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-transform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact Q(sqrt(5)) Molien-Green transform
+        run: python audits/t158_molien_green_transform.py
