@@ -208,7 +208,7 @@ def audit():
     assert len(interface_vertices) == 20 and len(interface_edges) == 90
     assert len(set(minus[0]) & set(plus[0])) == 20
     assert len(set(minus[1]) & set(plus[1])) == 90
-    assert not (set(minus[2]) & set(plus[2]))
+    assert not ({frozenset(face) for face in minus[2]} & {frozenset(face) for face in plus[2]})
 
     results = {}
     for key, complex_ in (("minus", minus), ("plus", plus), ("union", union)):
