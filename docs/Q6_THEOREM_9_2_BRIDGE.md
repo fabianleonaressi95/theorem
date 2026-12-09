@@ -1,6 +1,6 @@
 # Q6 bridge to Adiprasito Theorem 9.2: dimension-three acceptance plan
 
-**Status:** the closed combinatorial 3-manifold and a simplicial subdivision of Q6 are now generated and CI-certified. The §9.3 railway and dimension-four Artinian/Lefschetz gates remain open.
+**Status:** Theorem 4.1 now formalizes the genus-129 PL handlebody thickening of Q6 and its double \(\#^{129}(S^1\times S^2)\), with a CI-checked explicit triangulation and induced 3-subdivision core. The §9.3 railway homotopy conditions and dimension-four Artinian/Lefschetz gates remain open.
 
 ## 1. Correct target in dimension three
 
