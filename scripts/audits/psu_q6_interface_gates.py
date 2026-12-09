@@ -63,10 +63,8 @@ def g1_sheet_algebra():
     J = [[0, 1], [1, 0]]
     Q = [[1, 0], [0, -1]]
     I = identity(2)
-    P_plus = [[Fraction(1, 2), 0], [0, Fraction(1, 2)]]
-    P_minus = [[Fraction(1, 2), 0], [0, Fraction(1, 2)]]
-    P_plus[0][0] += Fraction(1, 2)
-    P_minus[1][1] -= Fraction(1, 2)
+    P_plus = [[Fraction(1), 0], [0, Fraction(0)]]
+    P_minus = [[Fraction(0), 0], [0, Fraction(1)]]
 
     assert matrix_equal(matmul(J, J), I)
     assert matrix_equal(matmul(matmul(J, Q), J), matscale(-1, Q))
