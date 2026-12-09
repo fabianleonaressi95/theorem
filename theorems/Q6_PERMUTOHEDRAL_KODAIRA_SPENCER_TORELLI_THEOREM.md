@@ -1,0 +1,183 @@
+# Q6 permutohedral Kodaira–Spencer and infinitesimal Torelli theorem
+
+**Status:** exact polytope hypotheses verified; application of Giesler's theorems is conditional only on choosing a nondegenerate Laurent polynomial with Newton polytope the standard permutohedron. No explicit coefficient vector, Jacobian-ring matrix, or AHK degree vector is claimed.
+
+## 1. Lattice model
+
+Let
+\[
+M=\{(m_1,\ldots,m_6)\in\mathbb Z^6:\sum_i m_i=0\},\qquad \operatorname{rank}M=5.
+\]
+In the affine lattice \(\sum_i x_i=15\), let
+\[
+\Pi_6=\operatorname{conv}\{\sigma(0,1,2,3,4,5):\sigma\in S_6\}.
+\]
+Translate by an integral point of that affine lattice to regard $\Pi_6$ as a lattice polytope in $M_\mathbb R$. Translation does not change its normal fan or the lattice-point counts used below.
+
+For explicit inequalities and point witnesses we keep affine representatives with coordinate sum 15. Fix $b=(0,1,2,3,4,5)$; the corresponding points of $M$ are $x-b$. Thus every displayed interior point is understood as its translate by $-b$ when used as a Laurent exponent or paired with a ray.
+
+The normal fan of \(\Pi_6\) is the type-\(A_5\) braid fan. Its 62 rays are indexed by the nonempty proper subsets \(S\subsetneq[6]\), with primitive ray represented in \(\mathbb R^6/\mathbb R(1,\ldots,1)\) by \(\mathbf 1_S\). Its toric variety is the smooth five-dimensional permutohedral variety \(X_{\Pi_6}\).
+
+This is the same toric variety identified in the Q6 full Hodge-12 AHK theorem from the simplification \(U_{6,6}\) of the full Q6 Hodge-12 matroid. The six-dimensional Q6 eigenspace and its coexact five-dimensional \(A_5\)-module are not being identified with the five-dimensional toric variety itself; the identification here is at the level of the braid fan and its toric Chow ring.
+
+## 2. Fine-interior certificate
+
+For every nonempty proper \(S\subset[6]\), with \(k=|S|\), the facet inequality of \(\Pi_6\) is
+\[
+\sum_{i\in S}x_i\geq \frac{k(k-1)}2.
+\]
+The Fine interior is therefore described by the shifted inequalities
+\[
+\sum_{i\in S}x_i\geq \frac{k(k-1)}2+1
+\quad(\varnothing\ne S\subsetneq[6]).
+\]
+
+Set \(p=(1,1,2,3,4,4)\). It has coordinate sum 15. For \(k=1,\ldots,5\), the sums of its \(k\) smallest coordinates are respectively \(1,2,4,7,11\), strictly greater than \(0,1,3,6,10\), the corresponding minima on \(\Pi_6\). The complementary upper inequalities are strict as well. Hence \(p\) is an interior lattice point and \(F(\Pi_6)\ne\varnothing\).
+
+More strongly, for each fixed subset \(S\) of cardinality \(k\), permute \(p\) so that its \(k\) smallest coordinates occupy \(S\). The resulting interior lattice point lies on the shifted hyperplane
+\[
+\sum_{i\in S}x_i=\frac{k(k-1)}2+1.
+\]
+Thus every one of the 62 facet normals belongs to the Fine support \(S_F(\Pi_6)\).
+
+Giesler's canonical-closure criterion says that \(\Delta\) is canonically closed when all rays of its normal fan belong to \(S_F(\Delta)\). Consequently \(C(\Pi_6)=\Pi_6\).
+
+In Giesler's minimal-model construction, the auxiliary simplicial fan has ray set $S_F(\Delta)$ and refines the normal fan of $\widetilde\Delta=C(\Delta)+F(\Delta)$. The 62 braid-fan rays are all contained in $S_F(\Pi_6)$, as proved above; this support set may contain additional rays, so we do not assert that the minimal-model fan equals the braid fan. The resulting ambient model $P$ has a toric birational morphism to $X_{\Pi_6}$. This distinction is retained in the automorphism argument below.
+
+## 3. Interior points are not contained in a hyperplane
+
+Giesler's 2026 infinitesimal-Torelli theorem requires, in addition to nondegeneracy and \(n\geq4\), that the interior lattice points of \(\Delta\) are not contained in an affine hyperplane.
+
+The following six interior lattice points certify this condition:
+\[
+\begin{aligned}
+p_0&=(1,1,2,3,4,4),&
+p_1&=(1,1,2,4,3,4),\\
+p_2&=(1,1,2,4,4,3),&
+p_3&=(1,1,3,2,4,4),\\
+p_4&=(1,2,1,3,4,4),&
+p_5&=(2,1,1,3,4,4).
+\end{aligned}
+\]
+Each is a permutation of \(p\), so the strict-inequality check in §2 applies. Taking differences from \(p_0\) gives
+\[
+D=\begin{pmatrix}
+0&0&0&1&-1&0\\
+0&0&0&1&0&-1\\
+0&0&1&-1&0&0\\
+0&1&-1&0&0&0\\
+1&0&-1&0&0&0
+\end{pmatrix}.
+\]
+The minor in the first five columns has determinant \(-1\). Hence \(\operatorname{rank}_{\mathbb Q}D=5\), and these six points affinely span the full five-dimensional affine lattice. In particular the interior lattice points are not contained in any affine hyperplane.
+
+This is an exact unimodular witness, not a floating-point rank computation. The theorem only needs the six-point witness above.
+
+## 4. Demazure roots: the connected automorphism group is the torus
+
+For each braid-fan ray indexed by $S$, the pairing is
+\[
+\langle m,v_S\rangle=\sum_{i\in S}m_i.
+\]
+There are no Demazure roots for the braid fan. Indeed, if the exceptional subset $S$ had at least two elements, all singleton subsets would be nonexceptional, so every $m_i\geq0$, contradicting $\sum_i m_i=0$ and $\sum_{i\in S}m_i=-1$. Thus $S=\{i\}$, $m_i=-1$, and all other coordinates are nonnegative integers summing to 1. Exactly one coordinate $m_j$, $j\ne i$, is 1. Since there is a third index $k\notin\{i,j\}$, the subset $\{i,k\}$ is nonexceptional but has sum $-1$, a contradiction.
+
+The Giesler fan $\Sigma$ contains all 62 braid-fan rays. Any Demazure root for $\Sigma$ would have to satisfy the root inequalities on those rays. If its exceptional ray were one of them, the preceding contradiction applies. If its exceptional ray were an additional ray, all 62 braid-fan rays would be nonexceptional; their singleton inequalities give $m_i\geq0$ for every $i$, and $\sum_i m_i=0$ forces $m=0$, also impossible. Hence $\Sigma$ has no Demazure roots and
+\[
+\operatorname{Lie}\operatorname{Aut}(P)=\operatorname{Lie}(T),\qquad \dim T=5.
+\]
+
+## 5. Kodaira–Spencer conclusion (Giesler 2022)
+
+Let
+\[
+f=\sum_{m\in\Pi_6\cap M}a_mx^m
+\]
+be a nondegenerate Laurent polynomial with Newton polytope exactly \(\Pi_6\), and let \(Y_f\) be its closure in the Giesler minimal toric model. Since \(n=5\) and \(\ell^*(\Pi_6)>0\), Theorem 1.1 / Theorem 6.1 of Giesler applies:
+\[
+\ker(\kappa_{P,f})\cong\operatorname{Lie}\operatorname{Aut}(P).
+\]
+By §§2–4, the Giesler fan contains all braid-fan rays and has no Demazure roots, so there are no Demazure-root summands. Hence
+\[
+\boxed{\dim\ker(\kappa_{P,f})=5,\qquad
+\ker(\kappa_{P,f})=\operatorname{Lie}(T)\cdot f.}
+\]
+Equivalently, the only first-order polynomial variations killed by the Kodaira–Spencer map are the five logarithmic torus directions. There are no additional root-automorphism directions.
+
+This is a statement about the kernel, not a computation of the full image or cokernel. In dimension five the older paper also gives the exact sequence
+\[
+0\longrightarrow\operatorname{Im}\kappa_{P,f}
+\longrightarrow\operatorname{Ext}^1_{\mathcal O_Y}(\Omega_Y^1,\mathcal O_Y)
+\longrightarrow\operatorname{Ext}^1_{\mathcal O_P}(\Omega_P^1,\mathcal O_P)
+\longrightarrow0.
+\]
+It separates hypersurface-induced deformations from ambient toric deformations.
+
+## 6. Infinitesimal Torelli conclusion (Giesler 2026)
+
+Theorem 11.1 of Giesler's *Jacobian rings and the infinitesimal Torelli Theorem* applies to an \(n\)-dimensional lattice polytope with \(n\geq4\), provided its interior lattice points are not contained in a hyperplane and \(f\) is nondegenerate. Sections 3 and 5 verify the polytope hypotheses for \(n=5\). Therefore, for every such \(f\), after the functorial toric resolution specified in the theorem (the identity if the ambient model is already smooth), the smooth birational model \(Y\) satisfies
+\[
+\boxed{
+\Phi_f:H^1(Y,T_Y)\longrightarrow
+\bigoplus_p\operatorname{Hom}\!\left(
+H^{4-p}(Y,\Omega_Y^p),
+H^{5-p}(Y,\Omega_Y^{p-1})
+\right)
+\text{ is injective}.}
+\]
+Thus the full infinitesimal deformation space is detected by the differential of the period map. In particular, after quotienting the coefficient space by its five-dimensional torus orbit, the induced hypersurface deformations are Torelli-detectable.
+
+The 2026 paper's mechanism is not the AHK Chow ring: it uses Batyrev's Jacobian ring and interior module \(R_{\mathrm{Int},f}\), identifies the relevant mixed-Hodge pieces with graded components of that module, and factors the period-map differential through the Kodaira–Spencer map and cup-product/contraction maps. It also treats the part of \(H^1(Y,T_Y)\) arising from ambient deformations, i.e. the cokernel of \(\kappa_{P,f}\), which is precisely what the 2022 paper leaves as a separate issue in dimensions \(n\geq4\).
+
+
+### Consequence from Giesler's 2021 Fine-interior paper
+
+The six affinely independent points in §3 lie in the Fine interior, so
+\[
+\dim F(\Pi_6)=5.
+\]
+Giesler's 2021 plurigenera theorem therefore places this hypersurface in the full-dimensional Fine-interior case. Its minimal model has Kodaira dimension
+\[
+\kappa(Y)=5-1=4,
+\]
+and, for every integer $m\geq1$,
+\[
+P_m(Y)=h^0(Y,mK_Y)
+=\ell(mF(\Pi_6))-\ell^*((m-1)F(\Pi_6)),
+\]
+where $\ell$ counts lattice points and $\ell^*$ counts relative-interior lattice points. The canonical volume is
+\[
+K_Y^4=\operatorname{Vol}_{\mathbb Z}(F(\Pi_6))
++\sum_{Q\text{ facet of }F(\Pi_6)}
+\operatorname{Vol}_{\mathbb Z}(Q).
+\]
+These are exact combinatorial formulae, not numerical evaluations: the rational Fine interior and its facet volumes have not yet been enumerated. This is a useful independent invariant of the same toric hypersurface, but it is not the AHK degree functional.
+
+## 7. Exact boundary with the Q6–AHK calculation
+
+The established Q6–AHK result identifies
+\[
+A^\ast(M_{12}^{\mathrm{full}})\cong A^\ast(X_{\Pi_6})
+\]
+with Hilbert vector \((1,57,302,302,57,1)\) and top degree five. The present application supplies a compatible toric hypersurface and a Torelli theorem in the same ambient permutohedral geometry.
+
+It does **not** calculate the degree-five spline functional, the rational Chow vector \(t\), the Gram matrix \(G\), or \(c=G^{-1}t\). Nor does it identify Giesler's Jacobian ring \(R_{\mathrm{Int},f}\) with the matroid Chow ring. Those would require an additional comparison theorem (including a specified \(f\), a map of graded algebras, and compatibility of the degree/pairing). No such identification is asserted here.
+
+## 8. Proof status and next exact tasks
+
+**Proved in this note:** the 62 Fine-support rays; nonempty Fine interior; canonical closure \(C(\Pi_6)=\Pi_6\); full-dimensional affine span of the interior lattice points via a unimodular six-point witness; absence of Demazure roots; and the conditional application of Giesler's two theorems.
+
+**Conditional input:** a nondegenerate Laurent polynomial \(f\) whose Newton polytope is exactly \(\Pi_6\). The theorem is valid for every such \(f\); this note does not provide a rational coefficient vector or an explicit Gröbner/discriminant certificate for one.
+
+**Still open for the Q6–AHK programme:**
+1. choose and certify an explicit \(f\in U_{\mathrm{reg}}(\Pi_6)\);
+2. compute the Batyrev Jacobian ring and interior module over that coefficient field;
+3. compute the Kodaira–Spencer and period-map matrices in explicit bases;
+4. construct, rather than presume, a comparison with the AHK Chow ring and its degree map;
+5. only then return to the exact degree-five vector \(t\) and the spline/Riesz problem.
+
+## References
+
+- J. Giesler, *The Kodaira-Spencer map for minimal toric hypersurfaces*, arXiv:2203.01092v4 (2023), especially Theorems 1.1, 1.4, 6.1 and Corollary 8.4.
+- J. Giesler, *Jacobian rings and the infinitesimal Torelli Theorem*, arXiv:2601.17765v5 (2026), especially Proposition 1.1, Theorems 1.2 and 1.4, and Theorem 11.1.
+- J. Giesler, *The plurigenera of nondegenerate minimal toric hypersurfaces*, arXiv:2112.10523v4 (2022), especially Theorem 1.1 and Corollary 5.1.
+- the existing Q6 full Hodge-12 AHK permutohedral theorem.
