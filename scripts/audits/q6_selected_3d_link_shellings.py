@@ -235,6 +235,7 @@ def build_link_families():
 def audit_selected_3d_link_shellings(include_state_keys=False):
     links = build_link_families()
     certified_state_keys = []
+    all_threshold_state_keys = []
     summary = {
         "ambient_2_faces": len(links),
         "threshold_states": 0,
@@ -322,6 +323,7 @@ def audit_selected_3d_link_shellings(include_state_keys=False):
             previous_vertices.update(tetra)
 
         for cut, end in threshold_ends:
+            all_threshold_state_keys.append((tau, cut))
             summary["threshold_states"] += 1
             if end == len(all_tetra):
                 # This threshold selects the complete ambient link, which is S^3
@@ -363,6 +365,9 @@ def audit_selected_3d_link_shellings(include_state_keys=False):
     if include_state_keys:
         summary["certified_state_keys"] = [
             [list(tau), cut] for tau, cut in certified_state_keys
+        ]
+        summary["threshold_state_keys"] = [
+            [list(tau), cut] for tau, cut in all_threshold_state_keys
         ]
     summary["scope"] = (
         "A successful fixed-order or backtracking shelling proves each "
