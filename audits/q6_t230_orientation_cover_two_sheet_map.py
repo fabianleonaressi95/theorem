@@ -175,7 +175,8 @@ def upper_fill(face_cycle):
     lower=lower_fill([comp(v) for v in face_cycle])
     out=Counter()
     for (kind,verts),coeff in lower.items():
-        transformed=tuple(comp(v) for v in verts)
+        reference=tuple(verts) if kind=="tri" else canonical_square_from_set(verts)
+        transformed=tuple(comp(v) for v in reference)
         add_cell(out,transformed,coeff)
     assert chain_boundary(out)==edge_chain(face_cycle)
     for (kind,verts),coeff in out.items():
