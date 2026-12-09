@@ -4,6 +4,7 @@ from audits.q6_t232_orientation_class_divisibility import audit
 
 
 class T232OrientationClassDivisibilityTests(unittest.TestCase):
+    """Regression checks for the exact Z-lattice divisibility certificate."""
     def test_t230_orientation_class_has_exact_divisibility_two(self):
         result = audit()
         self.assertEqual(result["orientation_class_divisibility"], 2)
