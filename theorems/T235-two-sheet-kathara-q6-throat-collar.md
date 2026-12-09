@@ -95,4 +95,6 @@ With the product orientation on \(I\), the relative collar fundamental class map
 - **OPEN:** a Q6-derived 4D manifold-like refinement, complete throat gluing of 4-cells, nondegenerate Lorentzian coframe, independent \(SO^+(1,3)\) connection, spin lift, and field equations.
 - **Not claimed:** a Lorentzian 4-manifold, a traversable wormhole solution, physical identification of the endpoints with PSU and Anti-Twin, or a continuum limit.
 
+The target is the full Q6 square 2-skeleton: all 64 Q6 vertices remain present, with the established (64=1+7+7+49) labeling retained. No homology rank is assigned to the 49-dimensional mixed combinatorial sector.
+
 This construction advances the discrete two-sheet throat from a collapsed face map to a non-degenerate finite collar. It does not replace WQ6-01/WQ6-02: the next geometric gate is to refine the collar to a 4D complex and construct the actual throat interface/gluing with local-link and orientation checks.
