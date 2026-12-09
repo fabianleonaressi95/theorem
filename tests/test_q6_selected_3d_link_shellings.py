@@ -12,7 +12,7 @@ def test_tetrahedron_boundary_patches():
     assert is_disk_patch(faces[:3], tetra) is True
     assert is_disk_patch(faces, tetra) == "sphere"
     assert is_disk_patch([], tetra) is False
-    assert is_disk_patch([faces[0], faces[3]], tetra) is False
+    assert is_disk_patch([faces[0], faces[3]], tetra) is True
 
 
 def test_all_selected_3d_link_thresholds_are_accounted_for():
