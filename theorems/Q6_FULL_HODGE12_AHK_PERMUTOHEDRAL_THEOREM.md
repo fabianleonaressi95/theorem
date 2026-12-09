@@ -1,6 +1,6 @@
 # Q6 full Hodge-12 matroid and the type-A5 permutohedral Chow ring
 
-**Status:** exact structural theorem conditional on the canonical Q6 Hodge-12 computation recorded in `rgs-qlg-quaternion-bridge` PR #255. The source branch's final CI was still running when this note was prepared. Do not mark the computational certificate as CI-passed until that run succeeds.
+**Status:** structural theorem and computational certificate verified. Source PR #255 is merged at commit `4d025fdbcdb1a62e0b90e507949442ae7af29d3b`; the final head `1acb62727b4eca60f787c1c426bb8c45b5e19e91` passed the complete GitHub Actions test job, including the test suite and lattice holonomy demonstration.
 
 ## 1. Q6 cochain operator
 
@@ -108,7 +108,7 @@ and the Hodge–Riemann bilinear form
 ]
 is positive definite on (P^k) (with the standard real convention).
 
-This establishes the AHK/permutohedral Lefschetz package for the full rank-six Q6 Hodge-12 matroid, once the exact representation certificate and its tests are green. It is not a new proof of the general AHK theorem; it is an exact identification of the Q6 matroid to a classical smooth projective toric case.
+This establishes the AHK/permutohedral Lefschetz package for the full rank-six Q6 Hodge-12 matroid, the exact representation certificate and its tests are green. It is not a new proof of the general AHK theorem; it is an exact identification of the Q6 matroid to a classical smooth projective toric case.
 
 ## 7. What this does not prove
 
@@ -126,4 +126,4 @@ The exact construction, flat enumeration, A5 invariance checks, decomposition au
 - `fabianleonaressi95/rgs-qlg-quaternion-bridge`, PR [#255](https://github.com/fabianleonaressi95/rgs-qlg-quaternion-bridge/pull/255), file `src/q6_hodge12_matroid.py` and `tests/test_q6_hodge12_matroid.py`.
 - The preceding coexact rank-five construction is in merged PR [#254](https://github.com/fabianleonaressi95/rgs-qlg-quaternion-bridge/pull/254).
 
-Required computational gates before treating the Q6 certificate as verified: exact rank six; six parallel classes of size 32; no loops; 64 flats with the Boolean rank distribution above; exact (Delta_1)-eigenvalue 12; exact (1+5) decomposition; and A5 invariance of the represented subspace and its flat lattice. The source PR's CI status must be checked at the current head before merging this note as a proved theorem.
+Required computational gates that were required and have now passed at the merged source PR head: exact rank six; six parallel classes of size 32; no loops; 64 flats with the Boolean rank distribution above; exact (Delta_1)-eigenvalue 12; exact (1+5) decomposition; and A5 invariance of the represented subspace and its flat lattice. The source PR's CI status must be checked at the current head before merging this note as a proved theorem.
