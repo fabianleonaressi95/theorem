@@ -128,6 +128,30 @@ Thus the full infinitesimal deformation space is detected by the differential of
 
 The 2026 paper's mechanism is not the AHK Chow ring: it uses Batyrev's Jacobian ring and interior module \(R_{\mathrm{Int},f}\), identifies the relevant mixed-Hodge pieces with graded components of that module, and factors the period-map differential through the Kodaira–Spencer map and cup-product/contraction maps. It also treats the part of \(H^1(Y,T_Y)\) arising from ambient deformations, i.e. the cokernel of \(\kappa_{P,f}\), which is precisely what the 2022 paper leaves as a separate issue in dimensions \(n\geq4\).
 
+
+### Consequence from Giesler's 2021 Fine-interior paper
+
+The six affinely independent points in §3 lie in the Fine interior, so
+\[
+\dim F(\Pi_6)=5.
+\]
+Giesler's 2021 plurigenera theorem therefore places this hypersurface in the full-dimensional Fine-interior case. Its minimal model has Kodaira dimension
+\[
+\kappa(Y)=5-1=4,
+\]
+and, for every integer $m\geq1$,
+\[
+P_m(Y)=h^0(Y,mK_Y)
+=\ell(mF(\Pi_6))-\ell^*((m-1)F(\Pi_6)),
+\]
+where $\ell$ counts lattice points and $\ell^*$ counts relative-interior lattice points. The canonical volume is
+\[
+K_Y^4=\operatorname{Vol}_{\mathbb Z}(F(\Pi_6))
++\sum_{Q\text{ facet of }F(\Pi_6)}
+\operatorname{Vol}_{\mathbb Z}(Q).
+\]
+These are exact combinatorial formulae, not numerical evaluations: the rational Fine interior and its facet volumes have not yet been enumerated. This is a useful independent invariant of the same toric hypersurface, but it is not the AHK degree functional.
+
 ## 7. Exact boundary with the Q6–AHK calculation
 
 The established Q6–AHK result identifies
