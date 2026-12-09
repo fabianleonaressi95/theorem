@@ -1,5 +1,7 @@
+import csv
 import unittest
 from math import factorial
+from pathlib import Path
 
 from scripts.q6_ahk_degree5_chow_vector import (
     degree_five_monomial_count,
@@ -32,6 +34,23 @@ class Q6AHKDegreeFiveChowVectorTests(unittest.TestCase):
                 degree_state(state, True),
                 msg=f"choice dependence for {row['exponents']} / {row['block_sizes']}",
             )
+
+    def test_committed_csv_matches_exact_generator(self):
+        rows = orbit_records()
+        path = Path(__file__).resolve().parents[1] / "data" / "q6_ahk_degree5_chow_vector.csv"
+        with path.open(newline="", encoding="utf-8") as handle:
+            committed = list(csv.DictReader(handle))
+        expected = [
+            {
+                "exponents": ":".join(map(str, row["exponents"])),
+                "ordered_block_sizes": ":".join(map(str, row["block_sizes"])),
+                "orbit_size": str(row["orbit_size"]),
+                "representative_degree": str(row["representative_degree"]),
+                "degree_coordinate": str(row["degree_coordinate"]),
+            }
+            for row in rows
+        ]
+        self.assertEqual(committed, expected)
 
     def test_permutohedron_top_intersection(self):
         rows = orbit_records()
