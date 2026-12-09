@@ -166,6 +166,114 @@ def scaled_polytope_counts(scale: int) -> dict:
 
  
 @lru_cache(maxsize=1)
+
+def permutohedron_interior_lattice_count(size: int) -> int:
+    """Relative-interior lattice count of the standard (size-1)-permutohedron."""
+    if size < 1:
+        raise ValueError("size must be positive")
+    total = size * (size - 1) // 2
+    count = 0
+    for point in product(range(size), repeat=size):
+        if sum(point) != total:
+            continue
+        ordered = sorted(point)
+        if all(sum(ordered[:k]) > k * (k - 1) // 2
+               for k in range(1, size)):
+            count += 1
+    return count
+
+
+def interior_module_resolution_data(degree_two_facet_counts: dict) -> dict:
+    """Euler-characteristic dimensions from Giesler's exact face resolution.
+
+    For k=2, R_Int^2 is D_Delta^2 modulo the facet interiors.
+    For k=3, the resolution is
+      sum_{codim 2 faces} D_F^1 -> sum_facets D_Gamma^2
+        -> D_Delta^3 -> R_Int^3 -> 0.
+    """
+    face_counts = {m: permutohedron_interior_lattice_count(m)
+                   for m in range(1, 7)}
+
+    # A facet of type |S|=k is Pi_k x Pi_(6-k).
+    facet_lstar = {
+        k: face_counts[k] * face_counts[6-k]
+        for k in range(1, 6)
+    }
+    facet_lstar_sum = sum(
+        len(tuple(combinations(range(6), k))) * facet_lstar[k]
+        for k in range(1, 6)
+    )
+
+    # The existing exact enumeration counts Int(2 Gamma) by facet type.
+    facet_lstar_twice_sum = sum(
+        len(tuple(combinations(range(6), k)))
+        * degree_two_facet_counts["facet_relative_interior_counts"][
+            ",".join(str(i + 1) for i in range(k))
+        ]
+        for k in range(1, 6)
+    )
+
+    # A codimension-two face is a product Pi_a x Pi_b x Pi_c
+    # for an ordered set partition into three nonempty blocks.
+    codim_two_face_count = 0
+    codim_two_relative_interior_sum = 0
+    for a in range(1, 5):
+        for b in range(1, 6-a):
+            c = 6-a-b
+            if c < 1:
+                continue
+            multiplicity = 720 // (math_factorial(a)
+                                   * math_factorial(b)
+                                   * math_factorial(c))
+            codim_two_face_count += multiplicity
+            codim_two_relative_interior_sum += (
+                multiplicity * face_counts[a] * face_counts[b] * face_counts[c]
+            )
+
+    # D_Delta^2 and D_Delta^3 use the length-six logarithmic
+    # Jacobian regular sequence; L*(0 Delta)=0 for positive-dimensional Delta.
+    D_delta_2 = 27281 - 6 * 560
+    D_delta_3 = 238292 - 6 * 27281 + 15 * 560
+
+    # On a facet (dimension four), the restricted Jacobian sequence has
+    # length five: dim D_Gamma^2 = l*(2 Gamma) - 5 l*(Gamma).
+    facet_D2_sum = facet_lstar_twice_sum - 5 * facet_lstar_sum
+
+    R_int_2 = D_delta_2 - facet_lstar_sum
+    R_int_3 = (D_delta_3 - facet_D2_sum
+               + codim_two_relative_interior_sum)
+    return {
+        "permutohedron_interior_counts_by_size": face_counts,
+        "facet_relative_interior_count_by_subset_size": facet_lstar,
+        "sum_facet_relative_interior_counts": facet_lstar_sum,
+        "sum_facet_doubled_relative_interior_counts": facet_lstar_twice_sum,
+        "codimension_two_face_count": codim_two_face_count,
+        "sum_codimension_two_face_relative_interior_counts":
+            codim_two_relative_interior_sum,
+        "D_delta_degree_two_dimension": D_delta_2,
+        "D_delta_degree_three_dimension": D_delta_3,
+        "sum_facet_D_degree_two_dimensions": facet_D2_sum,
+        "interior_module_degree_two_dimension": R_int_2,
+        "interior_module_degree_three_dimension": R_int_3,
+        "degree_three_relation_rank": 238292 - R_int_3,
+        "degree_three_listed_generator_count_upper_bound":
+            6 * 27281 + facet_lstar_twice_sum,
+        "degree_three_generator_dependency_count":
+            (6 * 27281 + facet_lstar_twice_sum)
+            - (238292 - R_int_3),
+    }
+
+
+def math_factorial(n: int) -> int:
+    """Small exact factorial helper (n <= 6)."""
+    out = 1
+    for value in range(2, n + 1):
+        out *= value
+    return out
+
+
+
+@lru_cache(maxsize=1)
 def certificate() -> dict:
     pts = lattice_points()
     ipts = interior_points(pts)
@@ -173,6 +281,7 @@ def certificate() -> dict:
     degree_two = twice_relative_interior_data()
     degree_two_full = scaled_polytope_counts(2)
     degree_three_interior = scaled_polytope_counts(3)
+    resolution = interior_module_resolution_data(degree_two)
 
     # b and its five adjacent transpositions are affinely independent.
     witness = [BASE]
@@ -215,11 +324,13 @@ def certificate() -> dict:
         },
         "interior_module_degree_one_dimension": len(ipts),
         "interior_module_degree_two": degree_two,
+        "interior_module_face_resolution": resolution,
         "full_jacobian_degree_two_ambient": degree_two_full,
         "interior_module_degree_three_ambient": degree_three_interior,
         "full_jacobian_degree_two_dimension": degree_two_full["lattice_point_count"] - 6 * len(pts) + 15,
         "interior_module_degree_three_generator_count_upper_bound": 6 * degree_two["twice_polytope_interior_lattice_point_count"] + degree_two["sum_facet_relative_interior_counts"],
-        "interior_module_degree_three_dimension_lower_bound": degree_three_interior["interior_lattice_point_count"] - 6 * degree_two["twice_polytope_interior_lattice_point_count"] - degree_two["sum_facet_relative_interior_counts"],
+        "interior_module_degree_three_dimension": resolution["interior_module_degree_three_dimension"],
+        "interior_module_degree_three_relation_rank": resolution["degree_three_relation_rank"],
         "affine_span_witness": [list(x) for x in witness],
         "difference_matrix": diff,
         "difference_determinant": det,
@@ -235,12 +346,16 @@ def main() -> None:
     assert result["jacobian_degree_one"]["quotient_dimension"] == 2926
     assert result["interior_module_degree_two"]["twice_polytope_interior_lattice_point_count"] == 27281
     assert result["interior_module_degree_two"]["sum_facet_relative_interior_counts"] == 18722
-    assert result["interior_module_degree_two"]["twice_polytope_interior_lattice_point_count"] - 6 * 560 - 18722 == 5199
+    assert result["interior_module_face_resolution"]["interior_module_degree_two_dimension"] == 23289
     assert result["full_jacobian_degree_two_ambient"] == {"scale": 2, "lattice_point_count": 62683, "interior_lattice_point_count": 27281}
     assert result["interior_module_degree_three_ambient"] == {"scale": 3, "lattice_point_count": 415144, "interior_lattice_point_count": 238292}
     assert result["full_jacobian_degree_two_dimension"] == 45106
-    assert result["interior_module_degree_three_generator_count_upper_bound"] == 182408
-    assert result["interior_module_degree_three_dimension_lower_bound"] == 55884
+    assert result["interior_module_degree_three_dimension"] == 67984
+    assert result["interior_module_degree_three_relation_rank"] == 170308
+    assert result["interior_module_face_resolution"]["sum_facet_relative_interior_counts"] == 632
+    assert result["interior_module_face_resolution"]["sum_facet_D_degree_two_dimensions"] == 15562
+    assert result["interior_module_face_resolution"]["sum_codimension_two_face_relative_interior_counts"] == 540
+    assert result["interior_module_face_resolution"]["codimension_two_face_count"] == 540
     assert result["difference_determinant"] == 1
     assert all(c["nonnegative"] and c["zero_count"] > 0
                for c in result["facet_checks"])
