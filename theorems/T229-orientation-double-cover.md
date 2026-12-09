@@ -3,8 +3,9 @@
 The orientation double cover of the explicit T228 nonorientable Johnson surface is a connected orientable genus-11 surface with f-vector (40,180,120) and integral homology H0=Z, H1=Z^22, H2=Z.
 
 **Date:** 2026-12-09
+**Depends on:** [T228](T228-nonorientable-johnson-surface.md)
 
-This result does not claim a metric throat, smooth embedding in a four-manifold, or a Lorentzian PSU/Anti-Twin solution.
+**Scope:** This result does not claim a metric throat, smooth embedding in a four-manifold, or a Lorentzian PSU/Anti-Twin solution.
 
 ## Theorem
 
@@ -52,7 +53,6 @@ A spanning tree of the lifted 1-skeleton has 39 edges; the remaining 141 edges g
 This proves the topological orientation cover of the combinatorial surface in T228. This result does not claim a metric throat, smooth embedding in a four-manifold, or a Lorentzian PSU/Anti-Twin solution. The two sheets here are local orientations; identifying them with the two physical PSU sectors requires a separate geometric construction.
 
 **Status:** EXACT CERTIFICATE (explicit orientation cocycle, corner quotient, and integral Smith audit)  
-**Depends on:** [T228](T228-nonorientable-johnson-surface.md)  
 **Audit:** `audits/q6_t229_orientation_double_cover.py`  
 **Tests:** `tests/test_q6_t229_orientation_double_cover.py`  
 **Date:** 2026-12-09
