@@ -240,6 +240,10 @@ def main() -> int:
         else:
             r["proof_type"] = "mixed / see card"
 
+    for row in rows:
+        if row["file"].endswith("T231-integral-orientation-class-coordinates.md"):
+            print("T231_REGISTER_ROW", repr(row))
+
     fieldnames = ["id", "record_key", "title", "area", "statement", "hypotheses", "status",
                   "proof_type", "proof_ref", "scripts", "tests", "datasets",
                   "quantitative", "dependencies", "limits", "next_check",
