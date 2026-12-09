@@ -3,8 +3,9 @@
 The T229 orientation double cover admits an explicit integral relative chain map to the T224 two-sheet target. The two lifts of each Johnson edge map to the same shared equatorial diagonal; the positive face lift is filled entirely in the lower sheet and the negative lift entirely in the upper sheet. The orientation fundamental class maps to a nonzero class in H2(D,A0;Z).
 
 **Date:** 2026-12-09  
-**Depends on:** T224, T228, T229  
-**Audit:** `audits/q6_t230_orientation_cover_two_sheet_map.py`
+**Depends on:** [T228](T228-nonorientable-johnson-surface.md), [T229](T229-orientation-double-cover.md), T224 (separate PR #1154; not merged into this stack)  
+**Audit:** `audits/q6_t230_orientation_cover_two_sheet_map.py`  
+**Scope:** This result does not claim a metric throat, smooth embedding, or Lorentzian PSU/Anti-Twin solution.
 
 ## 1. Target and source pairs
 
