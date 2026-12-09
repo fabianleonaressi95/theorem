@@ -213,13 +213,13 @@ The executable audit is scripts/q6_permutohedral_batyrev_jacobian.py; its regres
 
 ## 9. Proof status and next exact tasks
 
-**Proved in this note:** the 62 Fine-support rays; nonempty Fine interior; canonical closure \(C(\Pi_6)=\Pi_6\); full-dimensional affine span of the interior lattice points via a unimodular six-point witness; absence of Demazure roots; and the conditional application of Giesler's two theorems.
+**Proved exactly:** the Fine-support and affine-span witnesses; absence of Demazure roots; the lattice-point counts 2932 and 560; the six independent degree-one Jacobian relations; the dimensions \(\dim R_{f_A}^1=2926\) and \(\dim R_{\mathrm{Int},f_A}^1=560\); and the 62 symbolic facet generators.
 
-**Conditional input:** a nondegenerate Laurent polynomial \(f\) whose Newton polytope is exactly \(\Pi_6\). The theorem is valid for every such \(f\); this note does not provide a rational coefficient vector or an explicit Gröbner/discriminant certificate for one.
+**Generic input:** the universal Laurent polynomial \(f_A\) over \(K=\mathbb Q(A_x)\), with all 2932 coefficients algebraically independent. Its generic point belongs to \(U_{\mathrm{reg}}(\Pi_6)\). This is an exact generic-field construction, not a rational numerical specialization.
 
 **Still open for the Q6–AHK programme:**
-1. choose and certify an explicit \(f\in U_{\mathrm{reg}}(\Pi_6)\);
-2. compute the Batyrev Jacobian ring and interior module over that coefficient field;
+1. specialize the coefficients to rational integers and provide an explicit exact nondegeneracy certificate (or keep the generic function-field model);
+2. compute \(R_{f_A}^k\) and \(R_{\mathrm{Int},f_A}^k\) for \(k\geq2\), using the facet-generator presentation and exact sparse linear algebra;
 3. compute the Kodaira–Spencer and period-map matrices in explicit bases;
 4. construct, rather than presume, a comparison with the AHK Chow ring and its degree map;
 5. only then return to the exact degree-five vector \(t\) and the spline/Riesz problem.
