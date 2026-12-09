@@ -110,9 +110,8 @@ def audit_higher_codimension():
                 }
                 kind = inspect_state(link_dim, facets, selected)
                 histogram[kind] += 1
-                face_threshold_counts[len(labels)] += 0
                 total_states += 1
-        summary[f"codim_{face_size}"] = {
+        summary[f"codim_{7-face_size}"] = {
             "ambient_face_dimension": face_size - 1,
             "link_dimension": link_dim,
             "ambient_faces": len(links),
