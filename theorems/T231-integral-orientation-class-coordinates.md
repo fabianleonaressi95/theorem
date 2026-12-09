@@ -67,7 +67,11 @@ The finite T206-W wall indicator is the 2-cochain equal to one on the 90 crossin
 \langle\alpha_W,x\rangle
 =\sum_{q\ {\rm crossing}}x_q\in\mathbb Z.
 \]
-This is an exact integer period of the T230 class against that cochain. It does **not**, by itself, prove equality with a separately named PSU generator: that identification requires a certified integral cocycle/generator and a complete comparison of its pairings, not merely one period.
+This is an exact integer period of the T230 class against that cochain. It also upgrades the source-side nontriviality of the T206-W wall class from the earlier numerical residual to an exact integral statement: since the relative carrier is two-dimensional, (C^3(K,A;mathbb Z)=0), so (alpha_W) is a cocycle. If it were a coboundary, its evaluation on the cycle (x) would vanish, contradicting (-60). Hence
+[
+\boxed{[\alpha_W]\ne0\quad\text{in }H^2(K,A;\mathbb Z).}
+]
+The nonzero pairing proves that the T206-W cohomology class detects the T230 orientation class. It does **not**, by itself, prove equality with a separately named PSU generator or primitivity of either class: that stronger identification requires a complete integral comparison of the relevant lattices and pairings.
 
 ## Scope
 
