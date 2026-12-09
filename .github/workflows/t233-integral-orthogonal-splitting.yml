@@ -1,4 +1,5 @@
 name: T233 exact integral orthogonal splitting
+# Dedicated integer-only regression gate for the T231-T233 lattice stack.
 
 on:
   push:
