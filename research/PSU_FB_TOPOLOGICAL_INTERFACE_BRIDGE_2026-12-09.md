@@ -132,8 +132,8 @@ The two-sheet Einstein–Cartan action P3 and its P3.1/P3.2 constraint audits re
 | Gate | Required artifact | Acceptance criterion | Status |
 |---|---|---|---|
 | G0 | Source/version manifest for Facebook leads | Exact paper title, authors, version/date, source URL and extracted claim | PARTIAL |
-| G1 | Sheet-algebra unit test | Verify J^2=I, JQJ^-1=-Q, projector identities exactly | OPEN |
-| G2 | Candidate 2D Q6-derived cellulation | Explicit cells, boundary matrices, partial^2=0, declared locality | OPEN |
+| G1 | Sheet-algebra unit test | Verify J^2=I, JQJ^-1=-Q, projector identities exactly | PASS (exact finite-dimensional audit) |
+| G2a | Q6 cubical 2-skeleton chain complex | Explicit cells, integer boundary matrices, partial_1 partial_2=0, CSS commutation and exact F2 ranks | PASS (abstract chain complex only) |\n| G2b | 2D spatial locality/manifold or valid reduction | Prove suitable 2D geometry/locality and hypotheses of a (2+1)D topological-code framework | OPEN |
 | G3 | CSS/operator algebra | Exact commutation, centralizer, logical quotient and boundary algebra | OPEN |
 | G4 | Condensation data | Explicit category, E_1-algebra object, anomaly and condensability checks | OPEN |
 | G5 | Cartan interface coupling | Gauge-invariant local action and independent variations in E,L | OPEN |
@@ -168,3 +168,78 @@ Parent records:
 - research/P3_2_RELATIVE_LORENTZ_AND_ADM_BIMETRIC_CONSTRAINT_AUDIT_2026-12-03.md
 
 This document is a source-grounded research specification. It is not a theorem-register card and must not be counted as a proved PSU result.
+
+
+## 7A. G1/G2 exact audit — 9 December 2026
+
+Executable artifact: `scripts/audits/psu_q6_interface_gates.py`  
+CI workflow: `.github/workflows/psu-q6-interface-gates.yml`
+
+### G1 — two-sheet algebra: PASS
+
+On the sheet factor `C^2`, use the exact matrices
+\[
+J=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+\widehat Q=Q/q_0=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+\quad
+P_+=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
+P_-=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+\]
+Exact rational/integer arithmetic verifies
+\[
+J^2=I,\quad J\widehat QJ^{-1}=-\widehat Q,\quad
+\widehat Q^2=I,
+\]
+\[
+P_\pm^2=P_\pm,\quad P_+P_-=0,\quad P_++P_-=I,\quad
+JP_\pm J^{-1}=P_\mp.
+\]
+For a sheet-diagonal operator \(H_0=\mathrm{diag}(H_+,H_-)\), exchange conjugation swaps the two blocks; invariance is equivalent to \(H_+=H_-\) when the exchange acts trivially on the non-sheet factors. The script exhaustively checks the scalar specialization over a finite integer test set; the block identity itself follows by direct matrix multiplication.
+
+**Interpretation boundary:** this proves a representation-theoretic \(\mathbb Z_2\) exchange identity. It does not prove a physical charge current, a gauge symmetry, anomaly cancellation, or a PSU interaction.
+
+### G2a — Q6 cubical 2-skeleton: PASS as an abstract chain complex
+
+Take the 2-skeleton of the six-dimensional unit cube. Its cells are:
+\[
+(f_0,f_1,f_2)=(64,192,240).
+\]
+Orient every edge in the positive coordinate direction. For a square in directions \(i<j\), use
+\[
+\partial_2[I_i\times I_j]
+=e_j(v+e_i)-e_j(v)-e_i(v+e_j)+e_i(v).
+\]
+The edge boundary is \(\partial_1 e_{vw}=w-v\). The script constructs the integer matrices
+\[
+D_0\in M_{64\times192}(\mathbb Z),\qquad
+D_1\in M_{192\times240}(\mathbb Z)
+\]
+and verifies the exact integer identity \(D_0D_1=0\), not merely its reduction modulo two.
+
+Over \(\mathbb F_2\), the exact row-reduction certificate gives
+\[
+\operatorname{rank}D_0=63,\qquad
+\operatorname{rank}D_1=129.
+\]
+Putting qubits on edges, \(H_X=D_0\) and \(H_Z=D_1^T\), so
+\[
+H_XH_Z^T=D_0D_1=0,\qquad
+k=192-63-129=0.
+\]
+Thus this is a valid finite CSS chain-complex construction with 192 edge qubits and **zero logical qubits**. The kernel dimension of \(D_1\) in the truncated 2-skeleton is \(240-129=111\); these are 2-cycles before adjoining 3-cells. In the full six-cube, the 3-cell boundary has rank 111 and kills this \(H_2\), consistently with contractibility.
+
+### What G2 does not prove
+
+The six-cube 2-skeleton is an abstract 2-dimensional CW complex, but it is not shown to be a 2-manifold or a geometrically local two-dimensional spatial lattice. Its links and ambient six-dimensional combinatorics are not those of the square-lattice/2D cellulation setting assumed by the operator-algebra boundary paper. The code has \(k=0\), so it supplies no nontrivial logical/topological sector by itself.
+
+Therefore G2a passes as a chain-complex/CSS algebra check, while G2b remains OPEN. We must not feed this construction into the (2+1)D boundary/defect algorithm as if its geometric hypotheses had been met. A separate 2D manifold reduction, quotient, or embedding with proven locality and preserved PSU–Anti-Twin action is still required.
+
+### Audit outcome
+
+- G1: `PASS`
+- G2a: `PASS`
+- G2b: `OPEN`
+- G3 (nontrivial topological order, boundary algebra and logical quotient): `OPEN`
+- G4 (higher-condensation \(E_1\)-algebra/anomaly data): `OPEN`
+
+No CI success is claimed until the GitHub Actions run for this branch reports success.
