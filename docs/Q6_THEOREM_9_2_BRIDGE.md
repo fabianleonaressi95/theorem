@@ -320,19 +320,19 @@ A single global order is obtained by taking the 64-vertex binary-reflected Gray 
 
 The exact audit checks all 2,000 proper prefix/suffix cuts in these links and all 303 global cuts. The global degree-one calculation reduces to exact rational ranks of the cubical square-boundary matrices on the Gray prefixes/suffixes; the partial face-centre fans are cones over paths and cannot create H1. The dedicated workflow and regression tests are included in PR #1155.
 
-**Scope:** this closes the explicit republic and hereditary link-order gates. The filtered codimension-zero PL metro construction is now specified in §6C; the common relative subdivision and its star-union identities still need a serialized finite mesh audit.
+**Scope:** this closes the explicit republic and its vertex-link order gates. The codimension-zero métro is still a candidate: the common relative subdivision and its star-union identities have not been realized.
 
 **Correction of terminology:** for Theorem 9.2, §9.3 changes the railway to a codimension-zero métro in M. The hypersurface description in §7.1 is the sphere-case construction and must not be used as the ambient object for this manifold application.
 
 ## 6C. Codimension-zero métro in the 6-sphere
 
-The PL construction is now specified in [Q6 codimension-zero métro: filtered regular-neighbourhood construction](../research/Q6_CODIM_ZERO_METRO_FILTERED_NEIGHBOURHOODS_2026-12-09.md). It starts from the face-centre republic and its single global st-order, takes a regular neighbourhood U of the 2-complex in the doubled cubical 6-ball, and chooses a nested relative regular-neighbourhood system for all 304 initial segments. The complement deformation retracts to the vertex-complement subcomplex by the explicit barycentric-coordinate normalization map. The exact H1 audit then gives the degree-one injections required by (5′) and (6′), since H1(S6)=0.
+The status is corrected in [Q6 codimension-zero métro: status of the PL construction](../research/Q6_CODIM_ZERO_METRO_FILTERED_NEIGHBOURHOODS_2026-12-09.md): a regular neighbourhood of \(\Gamma\) exists, but this alone does not provide the simultaneous star-union identities or a single nested filtration satisfying Conditions (1)–(3). The abstract complement retraction applies to \(\Gamma\setminus\Gamma[W]\), not yet to the complement of an actual manifold piece.
 
-The local link systems are built in the 5-sphere links: original cube-vertex links are subdivided K6 graphs and square-centre links are 4-cycles. The 2,000 local prefix/suffix cuts are all connected, so the degree-two hereditary H0 gate is passed.
+A new ambient audit is recorded in [Q6 ambient-link prefix/suffix homology audit](../research/Q6_AMBIENT_LINK_PREFIX_SUFFIX_H1_2026-12-09.md). The explicit ambient \(S^6\) has 538 vertices and 46,080 six-simplices; \(\Gamma\) is full, with every ambient six-simplex meeting it in exactly one republic triangle. At the 234 external ambient vertices, all 111,990 nonempty local prefix/suffix cuts are connected and have \(H_1(-;\mathbb F_2)=0\), hence rational \(H_1=0\). Together with the 2,000 republic-vertex link cuts, this closes a substantial local homology screen for the PL link repair.
 
-**Definition correction:** the manifold métro in §9.3 is codimension zero and is required to satisfy Conditions (1)–(3) and (5′)–(6′). Condition (4), the degree-k envelope from the hypersurface railway definition in §7.1, is not listed as a requirement for this codimension-zero métro. Do not keep it as an extra gate here.
+**Still not proved:** that the unions of closed stars are PL manifolds with boundary, the exact star-union identity and strong deformation retractions in Condition (1), the boundary clause (2), the terminal link-complement equivalence (3), or the actual manifold-piece injections (5′)–(6′).
 
-The remaining geometric verification is to serialize the common relative subdivision/collar triangulation and check the star-union identities in that one triangulation. The algebraic §9.4 passage to the interior-socle Lefschetz maps remains separate.
+**Definition note:** §9.3 defines the manifold métro as codimension zero and explicitly lists Conditions (1)–(3) and (5′)–(6′). Do not add the hypersurface envelope requirement as a separate métro condition. The algebraic §9.4 passage remains separate.
 
 ## 6. Current status
 
@@ -343,12 +343,13 @@ Passed for the six-dimensional Theorem 9.2 target:
 - filtered codimension-zero PL metro construction in \(M=S^6\), explicit complement retraction, and the degree-one argument for (5′)–(6′).
 
 Still open:
-- serialize the common relative subdivision/collar triangulation and machine-check the star-union identities and boundary/link regular-neighbourhood conditions in that one mesh;
+- construct and serialize a codimension-zero PL métro, then machine-check the star-union identities, strong deformation retractions, boundary condition and terminal link-complement condition;
 - complete the \(d=7\) Artinian/socle quotient and certify the four maps
   \[
   \ell^7:B^0\to B^7,\quad \ell^5:B^1\to B^6,\quad
   \ell^3:B^2\to B^5,\quad \ell:B^3\to B^4;
   \]
+- certify the actual (5′)–(6′) injections on the geometric métro pieces;
 - certify the required biased Poincaré nondegeneracy on squarefree monomial ideals.
 
 The genus-129 3D handlebody and its double remain a separate, valid theorem, but are not the ambient \(S^6\) target for this application.
