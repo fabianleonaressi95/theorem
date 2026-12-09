@@ -12,9 +12,9 @@ class Q6HigherCodimensionLinkScreenTests(unittest.TestCase):
 
     def test_all_three_higher_codimension_strata_are_present(self):
         strata = self.report["strata"]
-        self.assertEqual(set(strata), {"codim_3", "codim_2", "codim_1"})
+        self.assertEqual(set(strata), {"codim_4", "codim_5", "codim_6"})
         self.assertEqual(
-            [strata[k]["link_dimension"] for k in ("codim_3", "codim_2", "codim_1")],
+            [strata[k]["link_dimension"] for k in ("codim_4", "codim_5", "codim_6")],
             [3, 4, 5],
         )
         self.assertTrue(all(v["ambient_faces"] > 0 for v in strata.values()))
