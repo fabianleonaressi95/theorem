@@ -259,6 +259,61 @@ This is an exact generic-field dimension, not a floating-point rank estimate and
 
 **Important distinction:** this computes the second graded piece of the *interior module* \(R_{\mathrm{Int},f_A}\), not the full graded piece \(R_{f_A}^{2}\). The latter has a different ambient monomial space and has not been computed here. Nor does the value 5199 identify this module with the degree-two part of the AHK Chow ring.
 
+
+## 11. Full Batyrev degree two and the third interior layer
+
+### 11.1 Full Jacobian ring in degree two
+
+For a \(\Delta\)-nondegenerate Laurent polynomial, Batyrev's regular-sequence theorem states that the \(n+1\) homogeneous logarithmic derivatives \(F_0,\ldots,F_n\) form a regular sequence in the Cohen–Macaulay semigroup ring \(S_\Delta\). Here \(n=5\), so the six degree-one generators form a regular sequence. Consequently
+\[
+H_{R_{f_A}}(t)=H_{S_{\Pi_6}}(t)(1-t)^6.
+\]
+By definition of the Batyrev semigroup ring,
+\[
+\dim S_{\Pi_6}^k=|k\Pi_6\cap M|.
+\]
+Exact integer enumeration gives
+\[
+|\,\Pi_6\cap M\,|=2932,\qquad
+|\,2\Pi_6\cap M\,|=62683.
+\]
+The coefficient of \(t^2\) in the Hilbert-series product is therefore
+\[
+\dim R_{f_A}^2
+=|2\Pi_6\cap M|-6|\Pi_6\cap M|+{6\choose2}
+=62683-6(2932)+15.
+\]
+Thus
+\[
+\boxed{\dim_K R_{f_A}^2=45106.}
+\]
+This is the full Batyrev Jacobian component, not the interior-module component. The regular-sequence theorem makes this dimension independent of the chosen nondegenerate \(f\), so it applies to the generic \(f_A\).
+
+### 11.2 Third interior-module degree: exact ambient count and rigorous lower bound
+
+For \(k=3\), Giesler's Proposition 3.3 presents
+\[
+R_{\mathrm{Int},f_A}^{3}
+\cong L^*(3\Pi_6)/U_{f_A,3}.
+\]
+The ambient interior lattice-point count, obtained by exact bounded-composition enumeration against all 62 facet inequalities, is
+\[
+|\,\operatorname{Int}(3\Pi_6)\cap M\,|=238292.
+\]
+The displayed generators of \(U_{f_A,3}\) are drawn from:
+- six distinguished facets multiplied by interior lattice points of \(2\Pi_6\), at most \(6(27281)\) generators;
+- all 62 facets multiplied by relative-interior lattice points of \(2\Gamma\), whose total count is 18722.
+
+Thus the total number of listed generators is at most
+\[
+6(27281)+18722=182408.
+\]
+Since the dimension of their span cannot exceed their number,
+\[
+\boxed{\dim_K R_{\mathrm{Int},f_A}^{3}\geq238292-182408=55884.}
+\]
+This is a rigorous lower bound, not an asserted equality. For \(k=3\), Giesler's degree-two independence statement does not apply; the actual rank of \(U_{f_A,3}\), and hence the exact dimension of \(R_{\mathrm{Int},f_A}^{3}\), remains open. The count also deliberately uses all interior lattice points as an upper bound for the stable-point subset appearing in the full proposition, so it does not overstate the number of relations.
+
 ## 10. Proof status and next exact tasks
 
 **Proved exactly:** the Fine-support and affine-span witnesses; absence of Demazure roots; the lattice-point counts 2932 and 560; the six independent degree-one Jacobian relations; the dimensions \(\dim R_{f_A}^1=2926\), \(\dim R_{\mathrm{Int},f_A}^1=560\), and \(\dim R_{\mathrm{Int},f_A}^2=5199\); and the 62 symbolic facet generators.
