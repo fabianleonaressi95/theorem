@@ -1,6 +1,6 @@
 # T226 — Mayer–Vietoris homology of the two-sheet Q6 target
 
-**Status:** EXACT INTEGRAL CERTIFICATE  
+**Status:** EXACT CERTIFICATE (integral Mayer–Vietoris chain audit)  
 **Depends on:** T224, T225  
 **Audit:** \`audits/q6_t226_mayer_vietoris.py\`  
 **Scope:** the finite cellular union \(D=D_-\cup_I D_+\), with \(I=J(6,3)\). No sphere, torus, or continuum throat is asserted.
