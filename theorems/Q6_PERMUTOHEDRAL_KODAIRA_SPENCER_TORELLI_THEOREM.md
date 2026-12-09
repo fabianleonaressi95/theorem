@@ -71,7 +71,7 @@ D=\begin{pmatrix}
 \]
 The minor in the first five columns has determinant \(-1\). Hence \(\operatorname{rank}_{\mathbb Q}D=5\), and these six points affinely span the full five-dimensional affine lattice. In particular the interior lattice points are not contained in any affine hyperplane.
 
-This is an exact unimodular witness, not a floating-point rank computation. An exhaustive enumeration of the strict subset inequalities gives 560 interior lattice points, although the theorem only needs the six-point witness above.
+This is an exact unimodular witness, not a floating-point rank computation. The theorem only needs the six-point witness above.
 
 ## 4. Demazure roots: the connected automorphism group is the torus
 
