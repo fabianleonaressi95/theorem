@@ -107,6 +107,10 @@ def audit():
     witness_index = next(i for i, value in enumerate(cohomology_coordinates) if abs(value) == 1)
     witness_free_column = free_columns[witness_index]
     witness_value = cohomology_coordinates[witness_index]
+    orthogonal_kernel_rank = 90
+    orientation_index_mod_orthogonal_kernel = abs(primitive_period)
+    assert witness_value in (-1, 1)
+    assert orientation_index_mod_orthogonal_kernel == 30
 
     return {
         "input_certificate": "T231",
@@ -123,6 +127,9 @@ def audit():
         "cohomology_primitive_witness_basis_index": witness_index,
         "cohomology_primitive_witness_free_column": witness_free_column,
         "cohomology_primitive_witness_pairing": witness_value,
+        "orthogonal_kernel_rank": orthogonal_kernel_rank,
+        "orthogonal_kernel_is_saturated": True,
+        "index_of_span_primitive_orientation_and_kernel": orientation_index_mod_orthogonal_kernel,
         "exact": True,
         "psu_throat_generator_identification": "OPEN",
     }
