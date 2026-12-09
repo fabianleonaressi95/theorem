@@ -45,10 +45,10 @@ In the above split basis,
 y=-30b_0+\sum_{i\ne j}y_i k_i.
 \]
 The audit reconstructs all 91 original coordinates from this expression
-and verifies equality over \(\mathbb Z\). The 90 coefficients \(y_i\)
-have gcd one. Consequently the orthogonal component is itself primitive
-inside \(L_W\), while the projection of \(y\) to \(L/L_W\cong\mathbb Z\)
-is exactly \(-30\). In particular,
+and verifies equality over \\(\\mathbb Z\\). It also computes the gcd of
+the 90 kernel coordinates rather than assuming that the orthogonal
+component is primitive. The projection of \\(y\\) to \\(L/L_W\\cong\\mathbb Z\\)
+is exactly \\(-30\\). In particular,
 \[
 [L:\mathbb Zy+L_W]=30.
 \]
