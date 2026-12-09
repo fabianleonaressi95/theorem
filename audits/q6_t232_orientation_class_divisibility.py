@@ -102,7 +102,11 @@ def audit():
     # Evaluate alpha_W on the complete integral basis, not only on x.
     cohomology_coordinates = wall_cohomology_coordinates()
     cohomology_divisibility = reduce(gcd, (abs(v) for v in cohomology_coordinates), 0)
-    assert cohomology_divisibility > 0
+    assert cohomology_divisibility == 1
+    free_columns = [j for j in range(165) if j not in set(D2_PIVOT_COLUMNS)]
+    witness_index = next(i for i, value in enumerate(cohomology_coordinates) if abs(value) == 1)
+    witness_free_column = free_columns[witness_index]
+    witness_value = cohomology_coordinates[witness_index]
 
     return {
         "input_certificate": "T231",
@@ -116,6 +120,9 @@ def audit():
         "cohomology_dual_coordinates": cohomology_coordinates,
         "cohomology_class_divisibility": cohomology_divisibility,
         "cohomology_class_is_primitive": cohomology_divisibility == 1,
+        "cohomology_primitive_witness_basis_index": witness_index,
+        "cohomology_primitive_witness_free_column": witness_free_column,
+        "cohomology_primitive_witness_pairing": witness_value,
         "exact": True,
         "psu_throat_generator_identification": "OPEN",
     }
