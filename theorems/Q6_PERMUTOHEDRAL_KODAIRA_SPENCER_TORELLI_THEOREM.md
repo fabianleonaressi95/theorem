@@ -316,13 +316,13 @@ This is a rigorous lower bound, not an asserted equality. For \(k=3\), Giesler's
 
 ## 11. Proof status and next exact tasks
 
-**Proved exactly:** the Fine-support and affine-span witnesses; absence of Demazure roots; the lattice-point counts 2932 and 560; the six independent degree-one Jacobian relations; the dimensions \(\dim R_{f_A}^1=2926\), \(\dim R_{\mathrm{Int},f_A}^1=560\), and \(\dim R_{\mathrm{Int},f_A}^2=5199\); and the 62 symbolic facet generators.
+**Proved exactly:** the Fine-support and affine-span witnesses; absence of Demazure roots; the lattice-point counts 2932, 560, 62683, 27281, 415144, and 238292; the six independent degree-one Jacobian relations; the dimensions \(\dim R_{f_A}^1=2926\), \(\dim R_{\mathrm{Int},f_A}^1=560\), \(\dim R_{\mathrm{Int},f_A}^2=5199\), and \(\dim R_{f_A}^2=45106\); the lower bound \(\dim R_{\mathrm{Int},f_A}^3\geq55884\); and the 62 symbolic facet generators.
 
 **Generic input:** the universal Laurent polynomial \(f_A\) over \(K=\mathbb Q(A_x)\), with all 2932 coefficients algebraically independent. Its generic point belongs to \(U_{\mathrm{reg}}(\Pi_6)\). This is an exact generic-field construction, not a rational numerical specialization.
 
 **Still open for the Q6–AHK programme:**
 1. specialize the coefficients to rational integers and provide an explicit exact nondegeneracy certificate (or keep the generic function-field model);
-2. compute the full Batyrev pieces \(R_{f_A}^k\) for \(k\geq2\), and the interior-module pieces \(R_{\mathrm{Int},f_A}^k\) for \(k\geq3\), using the facet-generator presentation and exact sparse linear algebra;
+2. compute the exact rank of the degree-three interior relation space \(U_{f_A,3}\), then continue to higher interior-module pieces;
 3. compute the Kodaira–Spencer and period-map matrices in explicit bases;
 4. construct, rather than presume, a comparison with the AHK Chow ring and its degree map;
 5. only then return to the exact degree-five vector \(t\) and the spline/Riesz problem.
