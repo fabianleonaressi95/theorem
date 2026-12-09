@@ -134,7 +134,8 @@ The two-sheet Einstein–Cartan action P3 and its P3.1/P3.2 constraint audits re
 | G0 | Source/version manifest for Facebook leads | Exact paper title, authors, version/date, source URL and extracted claim | PARTIAL |
 | G1 | Sheet-algebra unit test | Verify J^2=I, JQJ^-1=-Q, projector identities exactly | PASS (exact finite-dimensional audit) |
 | G2a | Q6 cubical 2-skeleton chain complex | Explicit cells, integer boundary matrices, partial_1 partial_2=0, CSS commutation and exact F2 ranks | PASS (abstract chain complex only) |
-| G2b | Local-link obstruction and equivariant surface pilot | Certify whether raw 2-skeleton is a surface; test a complement-equivariant 2D subcomplex | RAW Q6 2-SKELETON FAIL; PILOT PASS (not a full reduction) |\n| G2c | Q6 Gray-product torus | 64 vertices, 2-manifold links, equivariant free involution, exact CSS homology and 49-space preservation | PASS combinatorially; PSU identification CONDITIONAL |
+| G2b | Local-link obstruction and equivariant surface pilot | Certify whether raw 2-skeleton is a surface; test a complement-equivariant 2D subcomplex | RAW Q6 2-SKELETON FAIL; PILOT PASS (not a full reduction) |
+| G2c | Q6 Gray-product torus | 64 vertices, 2-manifold links, equivariant free involution, exact CSS homology and canonical 49-space invariance | PASS combinatorially; PSU identification CONDITIONAL |
 | G3 | CSS/operator algebra | Exact commutation, centralizer, logical quotient and boundary algebra | OPEN |
 | G4 | Condensation data | Explicit category, E_1-algebra object, anomaly and condensability checks | OPEN |
 | G5 | Cartan interface coupling | Gauge-invariant local action and independent variations in E,L | OPEN |
