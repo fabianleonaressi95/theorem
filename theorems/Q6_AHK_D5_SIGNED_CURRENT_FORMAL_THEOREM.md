@@ -91,20 +91,16 @@ Thus d sigma_B=h_B d omega_B is the unique representing measure whose density be
 
 **Corollary 4.3 (the Riesz density changes sign).** The function h_B takes both positive and negative values.
 
-**Proof.** Suppose h_B is nonnegative. Since T is nonzero, h_B is not identically zero, so it is strictly positive on a nonempty open subset of the sphere. Choose L in V* positive at a point of that subset; on a smaller open set both L and h_B are positive. The function
+**Proof.** Suppose h_B is nonnegative. Since T is nonzero, h_B is not identically zero, so it is strictly positive on a nonempty open subset of the sphere. At any point x of S_B(V), the six coordinates are not all equal, so there are i,j with x_i>x_j. Choose the root linear form L(x)=x_i-x_j. Its zero hyperplane is a wall of the braid fan, so max{L,0} is a continuous piecewise-linear spline on that fan. After shrinking the open set, both L and h_B are positive there. The function
 \[
 f_L(x)=\max\{L(x),0\}^{5}
 =L(x)\max\{L(x),0\}^{4}
 \]
-belongs to I5, because the positive-part fourth power is a degree-four continuous spline on the braid fan. Hence T(f_L)=0, whereas its Riesz integral is strictly positive, a contradiction. The case h_B nonpositive is identical with signs reversed. QED.
+therefore belongs to I5. Hence T(f_L)=0, whereas its Riesz integral is strictly positive, a contradiction. The case h_B nonpositive is identical with signs reversed. QED.
 
 **Corollary 4.4 (no positive representing measure).** No finite positive Borel measure on S_B(V) represents T on all of P5.
 
-**Proof.** If nu were positive and represented T, then for every L in V*,
-\[
-0=T(\max\{L,0\}^{5})=\int\max\{L,0\}^{5}\,d\nu.
-\]
-Positivity forces the support of nu to lie in {L<=0}. Applying the same argument to -L forces it to lie in {L>=0}. Thus the support lies in ker L for every L in V*. Their intersection in V is {0}, which does not meet S_B(V). Therefore nu=0, contradicting T nonzero. QED.
+**Proof.** If nu were positive and represented T, apply the identity to each braid root L_ij(x)=x_i-x_j. Since the hyperplane x_i=x_j is a wall of the braid fan, max{L_ij,0}^5 is a degree-five spline and belongs to I5. Thus its integral is zero, forcing the support of nu into {L_ij<=0}. Applying the same argument to -L_ij forces the support into ker L_ij. This holds for every pair i,j, so the support is contained in the intersection of all hyperplanes x_i=x_j. That intersection in V is {0}, which does not meet S_B(V). Therefore nu=0, contradicting T nonzero. QED.
 
 ## 5. Transport to a signed current supported inside D5
 
