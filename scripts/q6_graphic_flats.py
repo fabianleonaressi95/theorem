@@ -163,6 +163,33 @@ def count_rank3_graphic_flats() -> dict:
     }
 
 
+def graphic_degree_one_dimension_lower_bound() -> dict:
+    """Return a certified lower bound for dim A^1 of the graphic matroid of Q6.
+
+    The degree-one generators are indexed by nonempty proper flats. The
+    connected-matroid linear relations have rank |E|-1 = 191. Only exact
+    rank-one, rank-two, and rank-three flat strata are included, so the
+    returned dimension bound is deliberately marked non-exact.
+    """
+    low = enumerate_graphic_flats(max_rank=2, max_flats_per_rank=20_000)
+    if any(not row["exact"] for row in low):
+        raise RuntimeError("low-rank flat enumeration unexpectedly truncated")
+    rank_three = count_rank3_graphic_flats()
+    if not rank_three["exact"]:
+        raise RuntimeError("rank-three flat count is not certified exact")
+    counts = {row["rank"]: row["count"] for row in low}
+    counts[3] = rank_three["count"]
+    known_flats = sum(counts[k] for k in (1, 2, 3))
+    linear_relation_rank = 192 - 1
+    return {
+        "known_nonempty_proper_flats": known_flats,
+        "linear_relation_rank": linear_relation_rank,
+        "dimension_lower_bound": known_flats - linear_relation_rank,
+        "exact": False,
+        "included_ranks": [1, 2, 3],
+    }
+
+
 def main() -> None:
     for row in enumerate_graphic_flats():
         qualifier = "=" if row["exact"] else ">"
