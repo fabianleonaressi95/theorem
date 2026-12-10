@@ -374,3 +374,50 @@ python -m unittest tests.test_q6_ahk_degree5_riesz_numeric
 ```
 
 The test checks the 126-element gap basis, the committed vector ordering, the full-face normalization, and the high-precision linear-system residual. CI also recomputes the CSV and JSON outputs as workflow artifacts. A future `EXACT_CERTIFICATE` promotion requires validated interval enclosures for the three symmetry-distinct Plackett integrals, propagation through the moment recurrence, and a verified interval linear solve.
+
+
+## 12. Preliminary interval range enclosures for the three 4D representatives
+
+The first interval-arithmetic implementation is now reproducible in
+`scripts/q6_ahk_d5_face_base_integrals_interval.py`. It starts from the exact
+rational entries of each principal matrix (C_J), computes (C_J^{-1}) and
+(det C_J) over (mathbb Q), and only then converts the rational data to
+`mpmath.iv` intervals. For each of 4,096 equal subintervals (I_ksubset[0,1]),
+the implementation evaluates an interval enclosure of the full Plackett
+integrand range and sums
+[
+  P_4(R)=rac1{16}+sum_k |I_k|,f_R(I_k).
+]
+This is a range enclosure, not a Gaussian-quadrature error estimate or a
+scrambled-QMC confidence interval. Decimal serialization expands the displayed
+endpoints outwards.
+
+At 35 decimal interval digits and 4,096 subdivisions, the resulting enclosures
+(rounding the displayed endpoints outwards to 12 decimal places) are:
+
+| Face | (P_4) enclosure | (M_J(0)) enclosure |
+|---|---:|---:|
+| 1234 | [0.006234828189, 0.006243309666] | [0.426328979259, 0.426908930988] |
+| 1235 | [0.009395859366, 0.009401618348] | [0.642475945034, 0.642869736240] |
+| 1245 | [0.010387207881, 0.010394894401] | [0.710262993486, 0.710788587110] |
+| 1345 | same as 1235 | same as 1235 |
+| 2345 | same as 1234 | same as 1234 |
+
+Reflection (i\mapsto6-i) is used only to reuse the corresponding interval
+objects for the two reflected faces. The test
+`tests/test_q6_ahk_d5_face_base_integrals_interval.py` checks containment of
+independently computed high-precision reference values and the exact reflection
+reuse. Reproduce with:
+
+```bash
+python scripts/q6_ahk_d5_face_base_integrals_interval.py
+python -m unittest tests.test_q6_ahk_d5_face_base_integrals_interval
+```
+
+These are **preliminary interval range enclosures for the three 4D base
+representatives**, not yet a full certified Riesz result. The current test
+checks representative containment at a coarser subdivision count; CI also
+runs the default 4,096-subdivision generator. No interval propagation through
+the 1,001 degree-ten moments has been implemented in this step. The Gram
+matrix interval assembly and validated solve (Gc=t) therefore remain
+**OPEN**; no Riesz coefficient is promoted to a certified value.
