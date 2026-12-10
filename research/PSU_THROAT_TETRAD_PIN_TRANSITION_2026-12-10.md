@@ -181,7 +181,8 @@ The tests certify:
 | One-sided throat connection coefficients | **EXACT_CERTIFICATE**, inherited formulas evaluated at \(x=0\) |
 | Constant \(P\) alone matches both inertial connections | **FALSE**, explicit mismatch |
 | Path-ordered \(\Lambda_\Sigma=U_-PU_+^{-1}\) solves the matching equation | **PROVED**, flat-connection transport identity |
-| Closed-form local seam transition solves all three matching equations | **EXACT_CERTIFICATE**, finite-difference audit |\n| Global angular-chart / Pin bundle realization | **OPEN** |
+| Closed-form local seam transition solves all three matching equations | **EXACT_CERTIFICATE**, finite-difference audit |
+| Global angular-chart / Pin bundle realization | **OPEN** |
 | A globally smooth single reference tetrad through the throat | **OPEN** |
 | Interface matter current and six Q6 involutions | **OPEN** |
 
