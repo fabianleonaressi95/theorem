@@ -60,9 +60,11 @@ on:
       - "tests/test_q6_t238_genus11_psu_throat_collar.py"
       - "audits/q6_t240_integral_h1_transfer_snf.py"
       - "audits/q6_t241_johnson_mixed_h1_representation.py"
+      - "audits/q6_t242_barycentric_response_johnson_h1.py"
       - "tests/test_q6_t239_johnson_surface_transfer_to_genus11_interface.py"
       - "tests/test_q6_t240_integral_h1_transfer_snf.py"
       - "tests/test_q6_t241_johnson_mixed_h1_representation.py"
+      - "tests/test_q6_t242_barycentric_response_johnson_h1.py"
   workflow_dispatch:
 jobs:
   audit:
