@@ -7,6 +7,7 @@ subgraph: it contains every cube edge whose endpoints lie in the same block.
 from __future__ import annotations
 
 from itertools import combinations
+from functools import lru_cache
 from typing import Dict, Iterable, List, Tuple
 
 N_VERTICES = 64
@@ -375,13 +376,164 @@ def count_rank5_graphic_flats() -> dict:
         "exact": True,
     }
 
+
+def _count_four_matchings(vertex_mask: int, adjacency: List[int],
+                          edges: List[int]) -> int:
+    """Count 4-edge matchings by summing complementary 2-matching counts."""
+    pair_sum = 0
+    available = [edge for edge in edges if (edge & vertex_mask) == edge]
+    for index, left in enumerate(available):
+        for right in available[index + 1:]:
+            if left & right:
+                continue
+            pair_sum += _count_two_matchings(
+                vertex_mask ^ (left | right), adjacency
+            )
+    if pair_sum % 6:
+        raise ArithmeticError("four-matching count failed divisibility by 6")
+    return pair_sum // 6
+
+
+def _rank6_matching_certificate() -> dict:
+    """Run two independent exact C++ recurrences for the six-matching count."""
+    import shutil
+    import subprocess
+    import tempfile
+    from pathlib import Path
+
+    source = Path(__file__).with_name("q6_rank6_matching_certificate.cpp")
+    compiler = shutil.which("c++") or shutil.which("g++")
+    if compiler is None:
+        raise RuntimeError("a C++17 compiler is required for the rank-six certificate")
+    with tempfile.TemporaryDirectory(prefix="q6-rank6-") as directory:
+        executable = str(Path(directory) / "q6_rank6_certificate")
+        subprocess.run(
+            [compiler, "-O3", "-std=c++17", str(source), "-o", executable],
+            check=True, capture_output=True, text=True, timeout=120,
+        )
+        result = subprocess.run(
+            [executable], check=True, capture_output=True, text=True, timeout=120,
+        )
+    fields = dict(line.split("=", 1) for line in result.stdout.splitlines())
+    pair_count = int(fields["pair_recursion"])
+    triple_count = int(fields["triple_recursion"])
+    if pair_count != triple_count:
+        raise ArithmeticError("independent six-matching recurrences disagree")
+    triple_four_count = int(fields["triple_plus_four"])
+    return {"six_matching": pair_count, "triple_plus_four": triple_four_count}
+
+
+def _induced_edge_count(vertex_mask: int, adjacency: List[int]) -> int:
+    degree_sum = 0
+    pending = vertex_mask
+    while pending:
+        bit = pending & -pending
+        pending -= bit
+        vertex = bit.bit_length() - 1
+        degree_sum += (adjacency[vertex] & vertex_mask).bit_count()
+    return degree_sum // 2
+
+
+@lru_cache(maxsize=1)
+def count_rank6_graphic_flats() -> dict:
+    """Count all eleven rank-six connected-block types exactly.
+
+    The final 6-edge matching count is independently certified by two C++17
+    recurrences; all other strata are counted by the Python connected-block
+    and matching formulas.
+    """
+    adjacency = _cube_adjacency_masks()
+    all_vertices = (1 << N_VERTICES) - 1
+    edges = [
+        (1 << vertex) | (1 << (vertex ^ (1 << axis)))
+        for vertex in range(N_VERTICES)
+        for axis in range(N_AXES)
+        if vertex < (vertex ^ (1 << axis))
+    ]
+    triples = sorted(_connected_vertex_subsets(3, adjacency))
+    quadruples = sorted(_connected_vertex_subsets(4, adjacency))
+    quintuples = _connected_vertex_subsets(5, adjacency)
+    six_sets = _connected_vertex_subsets(6, adjacency)
+    seven_sets = _connected_vertex_subsets(7, adjacency)
+
+    count_7 = len(seven_sets)
+    count_6_2 = sum(
+        156 + _induced_edge_count(block, adjacency) for block in six_sets
+    )
+    count_5_3 = sum(
+        1 for block in quintuples for triple in triples if not (block & triple)
+    )
+    count_4_4 = sum(
+        1 for index, left in enumerate(quadruples)
+        for right in quadruples[index + 1:] if not (left & right)
+    )
+    count_5_2_2 = sum(
+        _count_two_matchings(all_vertices ^ block, adjacency)
+        for block in quintuples
+    )
+    count_4_3_2 = sum(
+        150 + _induced_edge_count(block | triple, adjacency)
+        for block in quadruples for triple in triples if not (block & triple)
+    )
+    count_4_2_2_2 = sum(
+        _count_three_matchings(all_vertices ^ block, adjacency)
+        for block in quadruples
+    )
+
+    triple_disjoint_masks = []
+    for left in triples:
+        compatible = 0
+        for index, right in enumerate(triples):
+            if not (left & right):
+                compatible |= 1 << index
+        triple_disjoint_masks.append(compatible)
+    count_3_3_3_raw = 0
+    count_3_3_2_2 = 0
+    for index, left in enumerate(triples):
+        for other_index in range(index + 1, len(triples)):
+            right = triples[other_index]
+            if left & right:
+                continue
+            remainder = all_vertices ^ (left | right)
+            count_3_3_3_raw += (
+                triple_disjoint_masks[index] & triple_disjoint_masks[other_index]
+            ).bit_count()
+            count_3_3_2_2 += _count_two_matchings(remainder, adjacency)
+    if count_3_3_3_raw % 3:
+        raise ArithmeticError("three-triple partition count failed divisibility by 3")
+    count_3_3_3 = count_3_3_3_raw // 3
+
+    matching_certificate = _rank6_matching_certificate()
+    count_3_2_2_2_2 = matching_certificate["triple_plus_four"]
+    count_2_2_2_2_2_2 = matching_certificate["six_matching"]
+
+    by_type = {
+        "7": count_7,
+        "6+2": count_6_2,
+        "5+3": count_5_3,
+        "4+4": count_4_4,
+        "5+2+2": count_5_2_2,
+        "4+3+2": count_4_3_2,
+        "4+2+2+2": count_4_2_2_2,
+        "3+3+3": count_3_3_3,
+        "3+3+2+2": count_3_3_2_2,
+        "3+2+2+2+2": count_3_2_2_2_2,
+        "2+2+2+2+2+2": count_2_2_2_2_2_2,
+    }
+    return {
+        "rank": 6,
+        "by_block_type": by_type,
+        "count": sum(by_type.values()),
+        "exact": True,
+    }
+
+
 def graphic_degree_one_dimension_lower_bound() -> dict:
     """Return a certified lower bound for dim A^1 of the graphic matroid of Q6.
 
     The degree-one generators are indexed by nonempty proper flats. The
-    connected-matroid linear relations have rank |E|-1 = 191. Only exact
-    rank-one through rank-four flat strata are included, so the
-    returned dimension bound is deliberately marked non-exact.
+    connected-matroid linear relations have rank |E|-1 = 191. Exact strata through rank six are included; the returned dimension bound
+    remains a rigorous lower bound while graphic ranks seven through 62 remain open.
     """
     low = enumerate_graphic_flats(max_rank=2, max_flats_per_rank=20_000)
     if any(not row["exact"] for row in low):
@@ -389,20 +541,24 @@ def graphic_degree_one_dimension_lower_bound() -> dict:
     rank_three = count_rank3_graphic_flats()
     rank_four = count_rank4_graphic_flats()
     rank_five = count_rank5_graphic_flats()
-    if not rank_three["exact"] or not rank_four["exact"] or not rank_five["exact"]:
-        raise RuntimeError("rank-three/four/five flat count is not certified exact")
+    rank_six = count_rank6_graphic_flats()
+    if (not rank_three["exact"] or not rank_four["exact"]
+            or not rank_five["exact"] or not rank_six["exact"]):
+        raise RuntimeError("an included graphic flat stratum is not exactly counted")
     counts = {row["rank"]: row["count"] for row in low}
     counts[3] = rank_three["count"]
     counts[4] = rank_four["count"]
     counts[5] = rank_five["count"]
-    known_flats = sum(counts[k] for k in (1, 2, 3, 4, 5))
+    counts[6] = rank_six["count"]
+    known_flats = sum(counts[k] for k in (1, 2, 3, 4, 5, 6))
     linear_relation_rank = 192 - 1
     return {
         "known_nonempty_proper_flats": known_flats,
         "linear_relation_rank": linear_relation_rank,
         "dimension_lower_bound": known_flats - linear_relation_rank,
         "exact": False,
-        "included_ranks": [1, 2, 3, 4, 5],
+        "included_ranks": [1, 2, 3, 4, 5, 6],
+        "rank_six_complete": True,
     }
 
 
@@ -419,6 +575,9 @@ def main() -> None:
     rank_five = count_rank5_graphic_flats()
     print(f"rank 5 (exact block count): {rank_five['count']}")
     print(f"rank 5 by block type: {rank_five['by_block_type']}")
+    rank_six = count_rank6_graphic_flats()
+    print(f"rank 6 (exact block count): {rank_six['count']}")
+    print(f"rank 6 by block type: {rank_six['by_block_type']}")
 
 
 if __name__ == "__main__":
