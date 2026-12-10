@@ -13,12 +13,25 @@ class T243CovariantWeitzenboeckTests(unittest.TestCase):
         self.assertEqual(self.result["link_landmarks_per_vertex"], 9)
         self.assertEqual(self.result["local_covariance_ranks"], [4] * 20)
         self.assertEqual(self.result["local_covariance_kernel_dimensions"], [2] * 20)
-        self.assertEqual(
-            self.result["adjacent_support_join_ranks"], {5: 90}
-        )
+        self.assertEqual(self.result["adjacent_support_join_ranks"], {5: 90})
         self.assertEqual(
             self.result["adjacent_support_intersection_dimensions"], {3: 90}
         )
+
+    def test_edge_transport_is_exact_and_compatible(self):
+        self.assertEqual(self.result["edge_transport_checks"], 90)
+        self.assertEqual(self.result["connection_status"].split(":")[0],
+                         "EXACT_CERTIFICATE")
+
+    def test_face_holonomy_is_a_reflection_on_each_fiber(self):
+        self.assertEqual(self.result["face_holonomy_orders"], {2: 60})
+        self.assertEqual(self.result["face_holonomy_traces_on_fiber"], {2: 60})
+        self.assertEqual(self.result["face_holonomy_determinants_on_fiber"], {-1: 60})
+        self.assertEqual(self.result["face_holonomy_rank_minus_identity"], {1: 60})
+
+    def test_connection_energy_is_exact(self):
+        self.assertEqual(self.result["connection_stiffness_shape"], [80, 80])
+        self.assertTrue(self.result["connection_stiffness_symmetric"])
 
     def test_exact_hodge_baseline(self):
         self.assertTrue(self.result["D1D0_zero"])
@@ -28,8 +41,7 @@ class T243CovariantWeitzenboeckTests(unittest.TestCase):
         self.assertEqual(self.result["hodge_1_laplacian_rank"], 79)
         self.assertEqual(self.result["hodge_1_harmonic_dimension"], 11)
 
-    def test_no_false_weitzenboeck_claim(self):
-        self.assertTrue(self.result["connection_status"].startswith("OPEN"))
+    def test_weitzenboeck_claim_remains_open(self):
         self.assertTrue(self.result["weitzenboeck_status"].startswith("OPEN"))
 
 
