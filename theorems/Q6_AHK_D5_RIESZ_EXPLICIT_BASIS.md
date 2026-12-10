@@ -99,7 +99,7 @@ B_p(x)B_q(x)\,d\omega_B(x).
 \]
 This formula fixes the integration domains and integrands without arbitrary triangulation choices.
 
-The degree coordinates \(t_p\) are now computed exactly by reducing each orbit sum in the permutohedral Chow presentation. The complete 126-coordinate vector is committed in data/q6_ahk_degree5_chow_vector.csv; its exact recursion and regression test are recorded in Q6_AHK_DEGREE5_EXACT_CHOW_VECTOR.md and scripts/q6_ahk_degree5_chow_vector.py. The two computations must be kept separate: \(t\) is an algebraic intersection vector, while \(G\) depends on the chosen tangent metric and spherical measure.
+The degree coordinates \(t_p\) are now computed exactly by reducing each orbit sum in the permutohedral Chow presentation. The complete 126-coordinate vector is committed in `data/q6_ahk_degree5_chow_vector.csv` and indexed `data/q6_ahk_degree5_chow_vector.json`; its exact recursion and regression test are recorded in Q6_AHK_DEGREE5_EXACT_CHOW_VECTOR.md and scripts/q6_ahk_degree5_chow_vector.py. The two computations must be kept separate: \(t\) is an algebraic intersection vector, while \(G\) depends on the chosen tangent metric and spherical measure.
 
 **Important:** the combinatorial basis, exact cone-integral representation of \\(G\\), and positive-definiteness are proved. Scrambled-Sobol estimates are recorded as NUMERIC only. The coefficient solve is not reported because quadrature uncertainty is amplified by the conditioning of the 126-dimensional system. Do not label \\(G\\) rational or claim exact Riesz coefficients without certified moment enclosures.
 
