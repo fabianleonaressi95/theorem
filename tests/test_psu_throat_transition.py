@@ -1,5 +1,5 @@
 from audits.psu_throat_transition import (
-    audit, identity, matmul, maxabs, throat_connection,
+    audit, throat_connection,
 )
 
 
@@ -30,3 +30,13 @@ def test_nonconstant_transition_must_satisfy_gauge_differential_equation():
 def test_throat_coefficients_are_finite_in_admissible_domain():
     _, _, coeff = throat_connection(1.7, 0.6, 0.5, 0.31)
     assert all(abs(v) < float("inf") for v in coeff.values())
+
+
+def test_boundary_connections_are_lorentz_algebra_valued():
+    A, B, _ = throat_connection(1.7, 0.6, 0.5, 0.31)
+    for connection in (A, B):
+        for matrix in connection.values():
+            for i in range(4):
+                assert abs(matrix[i][i]) < 1e-14
+                for j in range(4):
+                    assert abs(matrix[i][j] + matrix[j][i]) < 1e-14
