@@ -91,8 +91,8 @@ def audit():
                     key = tuple(codim_one)
                     neighbours = active_faces[x][key]
                     # The preceding codimension-one screen checks this bound.
-                    if len(neighbours) > 1:
-                        dsu.union(i, neighbours[0])
+                    for previous in neighbours:
+                        dsu.union(i, previous)
                     neighbours.append(i)
 
             if dsu.components > 1 and (worst_record is None or
