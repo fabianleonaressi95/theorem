@@ -8,6 +8,7 @@ def test_outward_frame_transition_is_a_spatial_reflection():
     assert result["physical_frame_transition_det"] == -1.0
     assert result["physical_frame_transition_square_error"] < 1e-14
     assert result["pin_plus_generator_square"] == 1
+    assert max(result["pin_twisted_adjoint_vector_image_errors"].values()) < 1e-14
 
 
 def test_constant_reflection_does_not_match_the_two_reference_connections():
