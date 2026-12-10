@@ -14,7 +14,10 @@ averaging projector exactly from the integral V6 matrices.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from audit_q6_h1_orbifold_v6 import (
     b3_exact_data,
