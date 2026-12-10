@@ -140,11 +140,11 @@ def audit(data: dict) -> dict:
     degree_sequence = sorted(len(adjacency[v]) for v in vertex_set)
     report = {
         "status": ("EXACT_CERTIFICATE" if not errors else
-                   "INCOMPLETE_SOURCE_DATA" if any("missing square_faces field" in e for e in errors) else
+                   "INCOMPLETE_SOURCE_DATA" if errors == ["missing square_faces field: absence is not an explicit empty incidence set"] else
                    "INVALID_INPUT"),
         "scope": "only the source records supplied to this validator",
         "provenance": provenance,
-        "counts": {"vertices": n, "edges": m, "square_faces": len(face_keys)},
+        "counts": {"vertices": n, "edges": m, "square_faces": len(face_keys) if "square_faces" in data else None},
         "graph": {
             "connected_components": sorted(components, reverse=True),
             "degree_sequence": degree_sequence,
@@ -157,12 +157,15 @@ def audit(data: dict) -> dict:
                 str(k): list(edge_face_incidence.values()).count(k)
                 for k in sorted(set(edge_face_incidence.values()))
             },
-            "all_faces_are_four_cycles_in_graph": not any(
-                "square_faces[" in e for e in errors
+            "all_faces_are_four_cycles_in_graph": (
+                None if "square_faces" not in data else not any(
+                    "square_faces[" in e for e in errors
+                )
             ),
         },
         "errors": errors,
         "q6_target_counts_match": (
+            None if "square_faces" not in data else
             n == 64 and m == 192 and len(face_keys) == 240
         ),
         "warning": (
