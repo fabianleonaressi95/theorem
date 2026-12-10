@@ -1,84 +1,65 @@
-# H1 orbifold V6: reproducibility gate and correction of the preliminary certificate
+# H1 fixed-vertex V6 audit: exact certificate and scope boundary
 
 **Date:** 2026-12-10  
 **Parent:** #1230; work package #1231  
-**Status:** OPEN — the supplied 9-sector / multiplicity-15 claim is a candidate computation, not yet an accepted exact certificate.
+**Status:** **EXACT_CERTIFICATE for the finite fixed-vertex permutation model; OPEN for age-graded fixed-subtorus/orbifold cohomology.**
 
-## 1. Scope: three different carriers must remain separate
+## 1. Three carriers that must not be conflated
 
-The repository already contains three distinct objects:
+1. **Torus cohomology (T216):** the \(G\)-modules \(H^k(T^6;\mathbb Q)\cong\Lambda^k\mathbb Q^6\), in which T216 reports zero \(V_6\)-multiplicity in every degree.
+2. **Fixed subtori (T217):** \(X^g\subset T^6\), with the centralizer action on \(H^*(X^g)\). T217 explicitly labels its earlier all-elements calculation a screen; degree-resolved induction and age data remain open.
+3. **Fixed cube vertices (this certificate):** \(X=V(Q_6)=\{0,1\}^6\), a 64-point permutation set, and its subsets \(X^g\). This is the carrier certified here.
 
-1. **Torus cohomology:** T216 computes the (G_0)-representation on (H^k(T^6;mathbb Q)\cong\Lambda^k\mathbb Q^6) and reports multiplicity zero for the six-dimensional irreducible (V_6) in every degree.
-2. **Fixed subtori:** T217 studies (X^g\subset T^6), with centralizer action on (H^*(X^g)). It explicitly labels its all-elements inner-product calculation a screen, not the final orbifold multiplicity; it requires conjugacy-class and degree-resolved induction.
-3. **Discrete cube vertices:** the new proposed certificate uses (X=V(Q_6)=\{0,1\}^6), a 64-point permutation carrier, and its fixed subsets (X^g).
+The identity fixed-vertex sector is \(\mathbb Q[V(Q_6)]\), not \(H^*(T^6)\). Its \(V_6\)-multiplicity one therefore does not contradict T216's zero.
 
-These are not interchangeable. In particular, a nonzero (V_6)-multiplicity in a permutation module built from fixed **vertices** does not contradict T216's vanishing in torus cohomology. It also does not establish a nonzero class in Borel equivariant cohomology or in the Artinian face-ring quotient required by Adiprasito 9.2.
+## 2. Exact representation and multiplicity formula
 
-## 2. Correct representation-theoretic test
+The group is \(G=(B_3\times B_3)\rtimes C_2\), with block swap, order 4608. Its action on the 64 vertices is faithful; the audit verifies a generating set, the full group order and the 65-class partition.
 
-For a finite group (G), (g\in G), centralizer (C=C_G(g)), and a precisely defined (C)-module (W_g) carried by the fixed sector, the induced-sector multiplicity is
+T201 identifies the relevant \(G_0=B_3\times B_3\) constituents \(1'x-\) and \(3x+\). The six-dimensional \(G\)-representation used here is
 \[
-\operatorname{mult}_G(V_6,\operatorname{Ind}_{C}^{G}W_g)
-=\dim\operatorname{Hom}_{C}(\operatorname{Res}^{G}_{C}V_6,W_g)
-=\frac1{|C|}\sum_{c\in C}\chi_{V_6}(c)\,\overline{\chi_{W_g}(c)}.
+V_6=\operatorname{Ind}_{G_0}^{G}(A\boxtimes B),
 \]
-For the discrete vertex proposal, (W_g=\mathbb Q[X^g]) is the permutation module of the centralizer on the fixed vertices. This must be stated explicitly. The invariant dimension
+where \(A=1'\otimes\det\) and \(B\) is the standard three-dimensional rational \(S_4\)-module. The audit constructs explicit integral \(6\times6\) matrices, checks the representation law on all group elements against generators, and verifies exactly:
 \[
-\dim W_g^{C}=\frac1{|C|}\sum_{c\in C}\chi_{W_g}(c)
+\frac{1}{|G|}\sum_{g\in G}\chi_{V_6}(g)^2=1,\qquad
+\frac{1}{|G|}\sum_{g\in G}\chi_{V_6}(g^2)=1.
 \]
-is a different quantity. Knowing that it equals one does not determine the displayed (V_6)-multiplicity.
+Thus the character is irreducible and has Frobenius–Schur indicator \(+1\), with no floating-point tolerance.
 
-For (g=e), (C=G), and (W_e=\mathbb Q[X]). Its (V_6)-multiplicity is a property of the 64-vertex permutation representation. It is not the multiplicity in (H^*(T^6)). All outputs and prose must preserve this distinction.
+For \(C=C_G(g)\) and \(W_g=\mathbb Q[X^g]\), the centralizer acts by permutation and
+\[
+\chi_{W_g}(h)=|X^g\cap X^h|,\qquad h\in C.
+\]
+The two distinct exact quantities are
+\[
+\dim W_g^C=\frac1{|C|}\sum_{h\in C}|X^g\cap X^h|,
+\quad
+m_g=\dim\operatorname{Hom}_{C}(\operatorname{Res}V_6,W_g)
+=\frac1{|C|}\sum_{h\in C}\chi_{V_6}(h)|X^g\cap X^h|.
+\]
+The latter is the multiplicity in \(\operatorname{Ind}_{C}^{G}W_g\), by Frobenius reciprocity.
 
-## 3. What the supplied table currently establishes — and what it does not
+## 3. Exact result
 
-The supplied summary reports:
-- (|G_0|=4608), 65 conjugacy classes;
-- 9 classes with nonempty fixed vertex sets;
-- one-dimensional centralizer-invariant subspace in each of those sectors;
-- proposed induced (V_6)-multiplicities (1,3,2,2,1,1,3,2,1), summing to 16, with 15 in the eight nonidentity sectors.
+The audit finds 65 conjugacy classes: nine with nonempty fixed-vertex sets and 56 with empty fixed-vertex sets. Each nonempty sector has centralizer-invariant dimension one. Sorted by class size, the exact rows are:
 
-These are **reported inputs**, not independently reproduced repository facts in this branch. The purported files
-`scripts/audits/audit_q6_h1_orbifold_v6.py`,
-`tests/test_q6_h1_orbifold_v6.py`, and
-`audits/Q6_H1_ORBIFOLD_V6.json`
-were not present on the inspected default branch at the time of this audit.
+| Class size | Order | Centralizer | \(\chi_{V_6}(g)\) | Fixed vertices | \(m_g\) |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 4608 | 6 | 64 | 1 |
+| 12 | 2 | 384 | 4 | 32 | 3 |
+| 16 | 3 | 288 | 3 | 16 | 2 |
+| 36 | 2 | 128 | 2 | 16 | 2 |
+| 48 | 2 | 96 | 0 | 8 | 1 |
+| 64 | 3 | 72 | 0 | 4 | 1 |
+| 96 | 6 | 48 | 1 | 8 | 3 |
+| 288 | 4 | 16 | 0 | 4 | 2 |
+| 384 | 6 | 12 | 0 | 2 | 1 |
 
-The identity-sector value 1 is not intrinsically inconsistent with T216: it refers to (\mathbb Q[V(Q_6)]), not (H^*(T^6)). However, the supplied prose conflates “untwisted torus cohomology” and “identity fixed-vertex permutation sector”. They must be renamed and reported separately.
+The eight nonidentity sectors sum to **15**; all nine sectors sum to **16**. All 4,608 class members are checked against explicit conjugators, including the induced bijection on fixed-vertex sets. The audit and regression tests use exact integer arithmetic throughout.
 
-## 4. Exactness defects to resolve before acceptance
+## 4. Interpretation and limits
 
-The pasted JSON reports:
-- `character_norm: 1.0`;
-- `frobenius_schur_indicator: 1`;
-- `max_character_integrality_deviation: 1.7763568394002505e-15`.
+The values 15 and 16 are now independently reproduced as exact multiplicities in the direct sum of induced **fixed-vertex permutation modules**. They are not multiplicities in \(H^*(T^6)\), age-graded orbifold cohomology, or Borel equivariant cohomology.
 
-The first and third are floating-point diagnostics. A deviation near machine precision is not an exact integrality proof. The final audit must use integer/rational character values and exact sums (or provide a separate exact integer certificate whose verification does not depend on floating-point tolerance).
-
-The final reproducibility package must include:
-
-1. A canonical exact encoding of every element of (G_0), its multiplication, and its action on the 64 vertices.
-2. A proof/test that the proposed group is exactly the claimed wreath/semidirect product, with order 4608, and a reproducible conjugacy-class partition with centralizer orders.
-3. An explicit six-dimensional rational representation (V_6), its matrices or exact character table, and exact proofs of character norm 1, irreducibility, rationality and Frobenius–Schur indicator.
-4. For every conjugacy-class representative (g), the exact fixed-vertex set (X^g), centralizer action, and exact permutation character (\chi_{W_g}).
-5. Exact computation of both (\dim W_g^{C_G(g)}) and (\operatorname{mult}_G(V_6,\operatorname{Ind}_{C_G(g)}^G W_g)), with no substitution of one for the other.
-6. A proof that the result is independent of the chosen representative and a test that recomputes the full class sum.
-7. A reconciliation with T216 and T217 that preserves their distinct carriers and coefficient systems.
-
-The sum 16 is the multiplicity in the direct sum of the nine induced fixed-vertex permutation sectors only if all nine sector modules and the induction convention above are the ones actually implemented. The “twisted contribution 15” is then the sum over the eight nonidentity classes. It is not automatically an orbifold cohomology group or a Borel-equivariant cohomology result.
-
-## 5. Relation to Adiprasito 9.2 and H2–H4
-
-Even if the discrete fixed-vertex calculation is certified, it closes only this H1 diagnostic for the specified (G_0\)-set. It does not by itself prove a hypothesis of Adiprasito 9.2.
-
-- H2 still needs an explicitly defined Borel construction and coefficient system, followed by differentials and convergence/extension control.
-- H3 still needs an actual fibration (F\to E\to B).
-- H4 remains a separate analytic/PSU question until a metric and operator are specified and shown to enter the theorem's hypotheses.
-
-The two geometric targets in the repository remain separate: the 3-manifold double (\#^{129}(S^1\times S^2)) has an (H_0)-only railway gate, while the (S^6) target with cubical 2-skeleton requires (H_0+H_1). This H1 representation screen does not certify either railway.
-
-## 6. Decision
-
-**H1 status: OPEN pending reproducible exact artifacts.** The proposed 15/16 figures are retained as a candidate result to reproduce, not entered as a theorem or exact certificate. No theorem-register status is upgraded in this change.
-
-Acceptance criterion: merge only after the exact script, tests, machine-readable certificate, and a source-linked theorem card reproduce the induced-sector multiplicities and pass the checks above.
+Consequently, this closes the discrete fixed-vertex representation-theory diagnostic in H1. It does **not** close the geometric fixed-subtorus version of H1, H2, H3 or H4, and it does not prove a hypothesis or conclusion of Adiprasito 9.2. The two Q6 railway targets remain distinct: the 3-manifold double has an \(H_0\)-only gate, while the \(S^6\) target with cubical 2-skeleton requires \(H_0+H_1\). Neither is certified by this character calculation.
