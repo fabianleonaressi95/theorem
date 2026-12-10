@@ -11,6 +11,9 @@ on:
       - "scripts/q6_permutohedral_batyrev_jacobian.py"
       - "tests/test_q6_permutohedral_batyrev_jacobian.py"
       - "scripts/q6_ahk_degree5_chow_vector.py"
+      - "scripts/q6_graphic_flats.py"
+      - "scripts/q6_rank6_matching_certificate.cpp"
+      - "tests/test_q6_graphic_flats.py"
       - "tests/test_q6_ahk_degree5_chow_vector.py"
       - "data/q6_ahk_degree5_chow_vector.csv"
       - "data/q6_giesler_degree2_facet_resolution.csv"
@@ -39,6 +42,8 @@ jobs:
         run: python -m unittest tests.test_q6_permutohedral_batyrev_jacobian
       - name: Run exact Q6 AHK degree-five Chow-vector tests
         run: python -m unittest tests.test_q6_ahk_degree5_chow_vector
+      - name: Run exact Q6 graphic and cographic flat tests
+        run: python -m unittest tests.test_q6_graphic_flats
       - name: Run exact Q6 Giesler degree-two facet-resolution tests
         run: python -m unittest tests.test_q6_giesler_degree2_facet_resolution
       - name: Verify generated registers are committed

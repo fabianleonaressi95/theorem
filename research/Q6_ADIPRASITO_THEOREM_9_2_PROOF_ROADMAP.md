@@ -61,7 +61,7 @@ For each track, freeze and hash:
 
 A cubical CW model and a simplicial face-ring model are not interchangeable. The same triangulation must underlie the railway pieces and the face ring used later.
 
-**Exit criterion:** canonical input manifest, deterministic reconstruction script, exact incidence checks, and a test that reconstructs the embedded core. Until this passes, downstream computations are exploratory only.
+**Exit criterion:** canonical input manifest, deterministic reconstruction script, exact incidence checks, and regression tests for the embedded core, order and content hashes. The generator's JSON certificate must record the canonical tetrahedron-set hash and the complete core st-numbering. Until the corresponding workflow actually passes and uploads that certificate, downstream computations are exploratory only.
 
 ### Gate 1 — railway/métro geometry
 
@@ -148,7 +148,7 @@ Avoid repeated dispatches on the same SHA. First inspect existing run/job states
 
 ## 7. Immediate work queue
 
-1. **Track A / Gate 0:** identify and freeze the exact common simplicial triangulation of `M3), embedded `K), and the star-based prefix construction. This is the first mathematical blocker.
+1. **Track A / Gate 0:** freeze the deterministic relative triangulation of `M3`, its embedded 448-vertex core, and the 448-vertex st-numbering in one hash-addressed manifest. The existing generator already constructs these objects; the remaining Gate 0 work is to validate and publish the reproducible manifest, then ensure the later star-union pieces use this exact triangulation and order.
 2. **Track A / Gate 1 / Condition (1):** build explicit simplicial collapse or chain-homotopy/SDR certificates for every prefix. Do not use Euler characteristic as a substitute.
 3. **Track A / Gate 1 / Conditions (2)–(3):** boundary and terminal-link hereditary certificates on the same triangulation.
 4. **Track A / Gate 1 / (5′)–(6′):** pin the already documented H0 candidate-piece audit to the exact same geometric pieces and inclusion maps.
