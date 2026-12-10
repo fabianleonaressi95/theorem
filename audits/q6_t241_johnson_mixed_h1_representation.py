@@ -102,7 +102,13 @@ def audit():
     chars_mixed = []
     P = B * (B.T * B).inv() * B.T
     for p in block_permutations():
-        vmap = {v: "".join("1" if (permute_mask(int(v, 2), p) >> i) & 1 else "0" for i in range(6)) for v in vertices}
+        vmap = {
+            v: "".join(
+                "1" if (permute_mask(sum(int(bit) << i for i, bit in enumerate(v)), p) >> i) & 1 else "0"
+                for i in range(6)
+            )
+            for v in vertices
+        }
         mapped_faces = {tuple(sorted(vmap[v] for v in f)) for f in faces}
         if mapped_faces != face_set:
             continue
