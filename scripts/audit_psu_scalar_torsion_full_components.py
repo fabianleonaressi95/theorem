@@ -148,6 +148,32 @@ b_profile_throat = sp.simplify(sp.diff(b_profile, l).subs(l, 0))
 assert sp.simplify(a_profile_throat-1/r0**2) == 0
 assert sp.simplify(b_profile_throat-1/(r0*(R+r0))) == 0
 
+
+# Degenerate branch C(phi_0)=0: second-order throat-jet obstruction.
+# Let q=phi''(0)=V_phi(phi_0), C(l)=c2*l**2+O(l**4),
+# and A=alpha*l, a=beta*l, b=gamma*l+O(l**3).
+C2, q, alpha, beta, gamma = sp.symbols(
+    "C2 q alpha beta gamma", real=True
+)
+degenerate_l2_equations = [
+    3*C2*(beta+gamma)-q**2,
+    3*C2*(alpha+gamma)-q**2,
+    3*C2*(alpha+beta)-q**2,
+]
+degenerate_solution = sp.solve(
+    degenerate_l2_equations, [alpha, beta, gamma], dict=True
+)
+assert degenerate_solution == [{
+    alpha: q**2/(6*C2),
+    beta: q**2/(6*C2),
+    gamma: q**2/(6*C2),
+}]
+profile_anisotropy = sp.simplify(
+    1/r0**2 - 1/(r0*(R+r0))
+)
+assert sp.simplify(profile_anisotropy-R/(r0**2*(R+r0))) == 0
+assert profile_anisotropy.is_positive
+
 Vphi = sp.diff(sp.Function("V")(sp.Symbol("z")), sp.Symbol("z")).subs(
     sp.Symbol("z"), phi
 )
@@ -171,3 +197,5 @@ print("PASS: E^t_t, E^x_x, E^y_y reproduce the three gauge-fixed metric equation
 print("PASS: E^l_l is the radial Hamiltonian constraint omitted by fixing g_ll=1 before variation.")
 print("PASS: radial Bianchi identity = phi' * scalar-equation residual.")
 print("PASS: smooth-even nondegenerate throat no-go for the fixed T2 profile.")
+print("PASS: degenerate C0=0 branch with V_phi(phi0)!=0 is incompatible with the fixed anisotropic T2 throat at order l^2.")
+print("OPEN: degenerate subbranch V(phi0)=V_phi(phi0)=0 requires higher-order/global analysis.")
