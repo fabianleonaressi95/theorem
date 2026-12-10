@@ -181,7 +181,8 @@ def audit():
             for image, coeff in _H_boundary(cell).items(): _add(lhs, image, coeff)
             rhs = {cell: 1}
             for image, coeff in _ip(cell).items(): _add(rhs, image, -coeff)
-            assert lhs == rhs
+            if lhs != rhs:
+                raise AssertionError(f"chain contraction identity failed on product cell {cell!r}: lhs={lhs!r}, rhs={rhs!r}")
 
     # Radial reflection is an integral chain involution.
     for n in range(5):
