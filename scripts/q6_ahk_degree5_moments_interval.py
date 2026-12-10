@@ -86,6 +86,10 @@ def make_engine(subdivisions, dps):
             four_faces[representative] = value
 
     @lru_cache(None)
+    def inverse(face):
+        return interval_matrix_inverse(face)
+
+    @lru_cache(None)
     def base(face):
         if len(face) == 4:
             representative = {
@@ -106,7 +110,7 @@ def make_engine(subdivisions, dps):
         j = next(i for i, value in enumerate(alpha) if value > 0)
         beta = list(alpha)
         beta[j] -= 1
-        inverse = interval_matrix_inverse(face)
+        inverse_matrix = inverse(face)
         rhs = []
         for i in range(len(face)):
             if beta[i] > 0:
@@ -118,7 +122,7 @@ def make_engine(subdivisions, dps):
                 smaller_alpha = tuple(beta[:i] + beta[i+1:])
                 value = moment(smaller_face, smaller_alpha)
             rhs.append(value)
-        return sum(inverse[j][i] * rhs[i] for i in range(len(face)))
+        return sum(inverse_matrix[j][i] * rhs[i] for i in range(len(face)))
 
     return moment, base
 
