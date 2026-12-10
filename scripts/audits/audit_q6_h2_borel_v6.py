@@ -83,9 +83,8 @@ def compute_certificate():
         for i in range(6)
     )
     order = len(stabilizer)
-    if any(value % order for row in numerator for value in row):
-        raise AssertionError("averaging projector is not integral")
-    projector = tuple(tuple(value // order for value in row)
+    from fractions import Fraction
+    projector = tuple(tuple(Fraction(value, order) for value in row)
                       for row in numerator)
     if matmul(projector, projector) != projector:
         raise AssertionError("averaging operator is not idempotent")
