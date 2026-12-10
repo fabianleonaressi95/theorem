@@ -1,0 +1,204 @@
+# Q6: theorem bridge between Adiprasito, AHK, Giesler and Hodge–Kodaira theory
+
+**Status:** synthesis/dependency specification. This document does not claim that Adiprasito Theorem 9.2 has been proved for Q6. It separates established results, exact certificates, conditional transfers and open bridge lemmas.
+
+**Scope:** the Q6 Adiprasito programme, with explicit cross-references to the AHK–Giesler primitive-Hodge programme. The two constructions are not identified unless a map with the required algebraic/topological properties is constructed.
+
+## 1. Executive conclusion
+
+There are three mathematically distinct objects in the current repository:
+
+1. **The Adiprasito object:** a triangulated rational homology manifold (in the current S6 target, a PL 6-sphere) together with the métro/railway data, its hereditary local structure, Artinian reductions, socle quotients and Lefschetz element.
+2. **The AHK object:** the Chow ring of the rank-six Q6 represented matroid / type-A5 braid fan. This is a five-dimensional smooth projective toric situation with a proven Hard Lefschetz and Hodge–Riemann package.
+3. **The Giesler object:** interior Jacobian modules of a nondegenerate Laurent hypersurface in the permutohedral toric fivefold, identified with primitive Hodge components of a smooth projective fourfold.
+
+The second and third objects have a substantial exact bridge in the repository (PR #1228, currently an open PR at the time of this note). The first object remains a separate topological and combinatorial construction. No theorem currently identifies its Artinian/socle algebra with either the AHK Chow ring or a Giesler interior Jacobian module.
+
+The right strategy is therefore **not** to add more unrelated numerical audits. It is to prove the missing maps and implication lemmas in the dependency chain below, while preserving separate status labels for each object.
+
+## 2. Adiprasito Theorem 9.2: target and current Q6 instances
+
+Primary source: Karim Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, Theorem 9.2 and §§7, 9.3–9.4, [arXiv:1812.10454](https://arxiv.org/abs/1812.10454).
+
+The theorem concerns a triangulated rational (d−1)-manifold M, the specified generic Artinian reductions and socle quotients B^k(M), and a generic degree-one Lefschetz element. Its conclusion is the relevant Lefschetz isomorphism
+\[
+B^k(M)\xrightarrow{\;\ell^{d-2k}\;}B^{d-k}(M)
+\]
+in the range and under the hypotheses stated in the paper. The manifold version in §9.3 replaces the spherical acyclicity assumptions by the two inclusion-injectivity conditions (5′) and (6′), together with the railway and hereditary hypotheses. The exact theorem statement, quantifiers and definitions must always be checked against the primary source; this summary is a dependency guide, not a substitute for that transcription.
+
+Two Q6 targets must not be mixed:
+
+| Target | Parameters | Homology required by (5′)–(6′) | Current scope |
+|---|---:|---|---|
+| Cubical handlebody double / M3 | d=4, k=2 | Through degree k−2=0: H0 | Earlier 3D handlebody/railway model |
+| Current S6 republic target | d=7, k=3 | Through degree k−2=1: H0 and H1 | Current 6D PL-link and railway programme |
+
+The M3 H0 certificates do not establish the S6 H1 conditions. Likewise, local H1-vanishing in links does not by itself prove injectivity of the actual maps in (5′) and (6′).
+
+### 2.1 The railway obligations
+
+For the S6 target the proof obligations include:
+
+- the exact railway/metro construction and its tabula order;
+- Conditions (1)–(3) of the railway construction, including regular-neighbourhood and terminal-link statements;
+- hereditary validity of the local link constructions;
+- the two specified homology inclusions in (5′) and (6′), through H1;
+- the required generic Artinian reductions, socle quotients and Lefschetz element.
+
+A selected subcomplex being a PL manifold with boundary is only one possible intermediate lemma. It does not by itself prove that it is the required regular neighbourhood, that its complement has the required topology, or that the two maps are injective.
+
+## 3. Geometric PL layer: what the 4D/5D audits contribute
+
+The selected-link shelling programme addresses local PL recognition for the prefix-selected subcomplexes. The dimensions 4 and 5 here are dimensions of links, not cohomological degrees H4 or H5.
+
+A successful shelling of a proper selected state by attaching d-simplices along nonempty proper unions of boundary facets certifies a PL d-ball; the full selected state is separately checked against the full ambient link. Together with lower-dimensional link certificates, this is intended to feed an all-face PL link-recognition theorem.
+
+Relevant repository chain (each PR's base branch must be checked when integrating):
+
+- PR #1155: Gray-prefix/suffix H1 checks in ambient links; these are local certificates, not the global inclusion maps of (5′)–(6′).
+- PR #1167: codimension-two link intervals and cap homology.
+- PR #1176: codimension-three selected link disks/spheres.
+- PR #1186: all-face recognition for selected 3D links, conditional on its lower-dimensional gates.
+- PR #1217: global diagnostics for selected 3D links; diagnostic only.
+- PR #1225: selected 3D link shelling certificates.
+- PR #1236: theorem note for the selected 3D shelling criterion.
+- PR #1237: selected 4D/5D link shelling audit; merged into its stacked base branch, not by itself evidence that the full S6 railway is complete.
+
+**Critical limitation:** even if all link dimensions 0–5 are certified and the all-face recognition theorem applies, the conclusion is a PL-manifold-with-boundary statement for the selected complex. The actual railway neighbourhood identities, regularity, complementary-piece identifications, hereditary structure and H0/H1 inclusions remain separate obligations.
+
+## 4. AHK layer: established toric Lefschetz package
+
+Repository theorem: `theorems/Q6_FULL_HODGE12_AHK_PERMUTOHEDRAL_THEOREM.md`.
+
+The exact Q6 Hodge-12 representation gives six parallel classes of size 32 and a rank-six represented matroid whose simplification is U_{6,6}. Its lattice of flats is the Boolean lattice B6. The fine Bergman fan is the type-A5 braid fan, whose toric variety is the smooth projective five-dimensional permutohedral variety.
+
+The matroid Chow ring has Hilbert vector
+\[
+(1,57,302,302,57,1)
+\]
+and the ample toric divisor gives the usual Hard Lefschetz and Hodge–Riemann relations. This is a genuine established Lefschetz package for the AHK Chow ring.
+
+**Non-transfer statement:** this result does not prove Lefschetz for the Adiprasito Artinian/socle algebra. Such a transfer requires an explicitly defined graded map or correspondence and proof of the relevant compatibility: grading, products, Lefschetz class, socle/pairing, and injectivity or surjectivity in the required degrees. Matching Hilbert dimensions or sharing the label Q6 is insufficient.
+
+## 5. Giesler / Kodaira–Spencer / primitive Hodge layer
+
+Relevant repository work is collected in PR #1228, *Q6 — exact AHK–Giesler primitive Hodge bridge* (open at the time of this note), including:
+
+- `research/Q6_GIESLER_RESIDUE_POLARIZATION_AND_ADIPRASITO_GATE_2026-12-10.md`;
+- `theorems/Q6_AHK_GIESLER_PRIMITIVE_HODGE_ISOMORPHISM.md`;
+- `theorems/Q6_AHK_GIESLER_AMBIENT_COHOMOLOGY_BRIDGE.md`;
+- `theorems/Q6_AHK_GIESLER_TORUS_RESTRICTION_OBSTRUCTION.md);
+- exact AHK degree-five vector and facet-resolved degree-two data.
+
+The claimed geometric setting in that branch is a smooth ample fourfold Y in the smooth projective permutohedral toric fivefold X, cut out by a generic nondegenerate Laurent polynomial. The primitive middle cohomology is identified with the relevant weight-four cohomology of the open hypersurface, and Giesler's mixed-Hodge result identifies primitive Hodge components with interior Jacobian modules. The recorded primitive Hodge vector is
+\[
+(560,23289,67984,23289,560).
+\]
+The transported primitive Poincaré pairings are proved abstractly perfect with Hodge–Riemann sign pattern (+,−,+) on types (4,0), (3,1), (2,2). Explicit residue representatives, normalization constants and entrywise pairing matrices remain OPEN according to the cited research note.
+
+This is a strong and mathematically meaningful algebraic-geometric result. It is **not** the Adiprasito theorem: it concerns a complex projective fourfold and primitive Hodge cohomology, whereas the S6 metro target concerns a triangulated PL 6-manifold with railway data and a different Artinian/socle construction.
+
+### 5.1 What “Kodaira” can and cannot mean here
+
+The relevant established structures are Hodge decomposition, Poincaré duality, hard Lefschetz and Hodge–Riemann bilinear relations for the smooth projective toric/hypersurface objects. Kodaira vanishing or other coherent-sheaf vanishing theorems may be used only after specifying the complex projective variety, line bundle, positivity hypotheses and sheaf cohomology group.
+
+The current S6 PL object has no complex structure specified. Therefore no Kodaira theorem applies to it merely because the AHK/Giesler auxiliary model is toric or Kähler. A transfer would require a separately constructed geometric realization and a theorem relating its relevant cohomology/algebra to the Adiprasito object.
+
+### 5.2 The algebra comparison is genuinely open
+
+The Giesler interior Jacobian modules, the AHK Chow ring, and the Adiprasito B^k(M) are three different graded objects. The repository's Giesler note explicitly warns that the Hodge-component identifications are vector-space/Hodge-component identifications, not a ring isomorphism with the interior Jacobian module. It also explains why the ambient AHK quotient does not automatically map to the primitive quotient.
+
+A valid comparison must specify:
+1. source and target graded algebras or modules;
+2. the degree of the map and its kernel/cokernel;
+3. product compatibility, if a ring map is claimed;
+4. the image of the Lefschetz class;
+5. compatibility with the degree/pairing and socle;
+6. exact hypotheses under which the map is injective, surjective or an isomorphism.
+
+Until such data are supplied and proved, mark the comparison OPEN.
+
+## 6. Dependency DAG and theorem/test matrix
+
+\[
+\boxed{\text{PL links}}
+\Longrightarrow
+\boxed{\text{actual metro + regular neighbourhoods}}
+\Longrightarrow
+\boxed{\text{(5′),(6′): H}_0,\text{H}_1\text{ injections}}
+\Longrightarrow
+\boxed{\text{Adiprasito hypotheses}}
+\Longrightarrow
+\boxed{\text{Adiprasito Lefschetz conclusion}}
+\]
+
+In parallel:
+\[
+\boxed{\text{Q6 Hodge-12 matroid}}
+\Longrightarrow
+\boxed{\text{AHK Chow ring}}
+\Longrightarrow
+\boxed{\text{permutohedral toric Lefschetz}}
+\Longrightarrow
+\boxed{\text{Giesler primitive Hodge bridge}}
+\]
+The two paths meet only at a future, explicitly proved comparison theorem; no such edge is currently established.
+
+| Gate | Exact object / decisive test | Current status | Evidence / next obligation |
+|---|---|---|---|
+| PL links | Every nonempty face link of each selected prefix is a PL sphere or ball of the correct dimension | PARTIAL / PR-chain | Complete and reconcile all link-dimension audits; apply the all-face theorem with all hypotheses checked |
+| Railway geometry | Actual N_W U identities, boundary regularity and terminal-link conditions (1)–(3) | OPEN | Construct and prove the codimension-zero metro; do not infer from link recognition alone |
+| Homology | Actual maps in (5′),(6′), S6 target through H1 | OPEN | Compute chain maps for the actual neighbourhood and complement; prove injectivity over the specified coefficients |
+| Artinian/socle | Correct reductions, socle quotients and biased Poincaré properties | OPEN for S6 | Define matrices/ideals and exact bases; verify dimensions, radicals and pairings |
+| Lefschetz | Multiplication by the required generic degree-one class on B^k | OPEN for S6 | Exact determinant/rank certificates in the actual S6 algebra |
+| AHK | Rank-six matroid Chow ring, degree and HL/HR | ESTABLISHED in its own object | Existing exact theorem and tests |
+| Giesler | Primitive Hodge components / interior Jacobian modules | BRIDGE RECORDED; see PR #1228 | Verify PR checks and retain OPEN labels for residue matrices and unproved refinements |
+| AHK–Giesler ring comparison | Graded algebra map with product and pairing compatibility | OPEN | Construct explicit map/correspondence or prove an obstruction |
+| Adiprasito–AHK/Giesler comparison | Map from the S6 Artinian/socle algebra to a toric/Hodge object | OPEN | First finish the S6 algebra; then define and test a candidate map |
+| Kodaira/coherent vanishing | A specified coherent sheaf on a specified complex projective variety | NOT AN S6 HYPOTHESIS | Use only where a precise complex-geometric application is stated |
+
+## 7. Relationship to Issue #1230 (H1–H4)
+
+Issue #1230 requests a decisive-test programme for four proposed diagnostics: orbifold fixed sectors/centralisers (H1), Borel equivariant cohomology with V6 coefficients (H2), a specified Leray–Serre fibration (H3), and a PSU metric/operator with a commutator/intertwining test (H4).
+
+These are not standard hypotheses of Adiprasito Theorem 9.2 as stated in the paper. They must therefore be treated as a **separate proposed realization/diagnostic layer**, not silently inserted into the theorem's assumptions. For each H-test, first identify the exact mathematical object and prove why it is necessary for the chosen Q6 realization. In particular:
+- do not posit an orbifold action, coefficient system, fibration or PSU operator without defining it;
+- do not infer a spectral-sequence survivor from an E2-page dimension;
+- do not identify equivariant, orbifold, Borel, ordinary, primitive and PSU cohomology;
+- do not use H1–H4 as substitutes for the railway conditions (1)–(3),(5′),(6′).
+
+The H1–H4 work may provide an additional physical/geometric realization of the construction, but the primary theorem target remains Adiprasito 9.2. If a proposed H-test has no demonstrated logical dependency on 9.2, label it AUXILIARY rather than a theorem hypothesis.
+
+## 8. Prioritized execution plan
+
+1. **Close the PL gate:** poll and archive the exact 4D/5D audit result; complete all-face recognition across dimensions 0–5; keep selected-manifold recognition distinct from regular-neighbourhood identification.
+2. **Construct the actual S6 metro:** prove Conditions (1)–(3), including all prefix and terminal-link statements. This is the geometric bottleneck.
+3. **Prove the two H0/H1 inclusions:** build the actual chain maps for N_{W'}U and its complement in U. Local link Betti numbers are not a substitute.
+4. **Build the S6 Artinian/socle algebra:** exact rational matrices, bases, ideals, quotient dimensions and biased Poincaré pairing.
+5. **Prove the S6 Lefschetz map:** exact determinant or rank certificates for the required generic class, with invariance checks.
+6. **Only then attempt an algebraic comparison:** test whether the AHK/Giesler structures provide a model or obstruction. Do not force a map by matching dimensions.
+7. **Keep H1–H4 separate until their logical role is proved:** define the orbifold/group action, Borel coefficient system, actual fibration and PSU operator before computing.
+
+## 9. Status vocabulary and promotion rules
+
+Use the repository's required labels consistently:
+
+- **PROVED:** a complete mathematical proof with all hypotheses stated.
+- **EXACT_CERTIFICATE:** finite exact data plus a reproducible verifier (for example rational matrices, exact ranks, Smith normal form, exact shelling orders).
+- **NUMERIC:** numerical evidence only; never use it as an exact proof.
+- **CONDITIONAL:** conclusion follows only under an explicitly listed set of assumptions.
+- **OPEN:** a missing construction, implication, computation or proof.
+- **AUXILIARY:** a result that may support a realization but is not a hypothesis/conclusion of Adiprasito 9.2.
+
+A CI pass validates the encoded tests and artifacts, not an unstated theorem. A theorem's status is promoted only when its mathematical assumptions and conclusion are exactly represented by the checked certificate/proof.
+
+## 10. References and repository anchors
+
+- Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, Theorem 9.2 and §§7, 9.3–9.4: https://arxiv.org/abs/1812.10454
+- Giesler, *The Kodaira–Spencer map for minimal toric hypersurfaces*: https://arxiv.org/abs/2203.01092
+- AHK, *Hodge theory for combinatorial geometries*: https://arxiv.org/abs/1511.02888
+- PR #1228, exact Q6 AHK–Giesler primitive Hodge bridge (open at the time of this note): https://github.com/fabianleonaressi95/theorem/pull/1228
+- Issue #1230, Adiprasito Theorem 9.2 métro–railway programme (H1–H4 decisive tests): https://github.com/fabianleonaressi95/theorem/issues/1230
+- `theorems/Q6_FULL_HODGE12_AHK_PERMUTOHEDRAL_THEOREM.md`
+- `research/Q6_GIESLER_RESIDUE_POLARIZATION_AND_ADIPRASITO_GATE_2026-12-10.md` (in PR #1228 branch)
+- `docs/ADIPRASITO_C4_GENERIC_LEFSCHETZ.md`: exact rational witness for a separate 2D toroidal example; not the S6 target.
