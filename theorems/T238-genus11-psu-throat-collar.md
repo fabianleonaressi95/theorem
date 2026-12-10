@@ -1,6 +1,6 @@
 # T238 — Genus-11 PSU–Anti-Twin throat collar
 
-**Status:** EXACT_CERTIFICATE for the finite cellular collar; metric and Lorentzian realization OPEN.  
+**Status:** EXACT_CERTIFICATE for the finite cellular collar; metric and Lorentzian realization are outside the scope of this certificate.  
 **Depends on:** [T228](T228-nonorientable-johnson-surface.md), [T229](T229-orientation-double-cover.md), [T235](T235-cellular-psu-throat-target.md), [T237](T237-johnson-to-torus-homology-obstruction.md).  
 **Audit:** `audits/q6_t238_genus11_psu_throat_collar.py`.  
 **Tests:** `tests/test_q6_t238_genus11_psu_throat_collar.py`.
