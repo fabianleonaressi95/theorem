@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "research/PSU_AFFINE_WEITZENBOCK_THROAT_Q6_BRIDGE_2026-12-10.md"
+      - "research/PSU_DERIVED_Q6_TRANSITION_OPERATOR_AUDIT_2026-12-10.md"
       - "scripts/audit_psu_affine_weitzenbock_bridge.py"
       - "tests/test_psu_affine_weitzenbock_bridge.py"
       - "research/PSU_THROAT_TETRAD_PIN_TRANSITION_2026-12-10.md"
