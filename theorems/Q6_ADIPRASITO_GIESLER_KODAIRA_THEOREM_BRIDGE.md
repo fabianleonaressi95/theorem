@@ -159,7 +159,7 @@ The two paths meet only at a future, explicitly proved comparison theorem; no su
 | PL links | Every nonempty face link of each selected prefix is a PL sphere or ball of the correct dimension | PARTIAL / PR-chain | Complete and reconcile all link-dimension audits; apply the all-face theorem with all hypotheses checked |
 | Railway geometry | Actual N_W U identities, boundary regularity and terminal-link conditions (1)–(3) | OPEN | Construct and prove the codimension-zero metro; do not infer from link recognition alone |
 | Homology | Actual maps in (5′),(6′), S6 target through H1 | OPEN | Compute chain maps for the actual neighbourhood and complement; prove injectivity over the specified coefficients |
-| Artinian/socle | Correct reductions, socle quotients and biased Poincaré properties | OPEN for S6 | Define matrices/ideals and exact bases; verify dimensions, radicals and pairings |
+| Artinian/socle | S6 face ring after the committed 7-form l.s.o.p.; Hilbert vector and Gorenstein structure | PROVED / EXACT_CERTIFICATE | f/h and l.s.o.p. certificates plus Novik–Swartz; explicit quotient bases, multiplication matrices and degree functional remain OPEN |
 | Lefschetz | Multiplication by the required generic degree-one class on B^k | OPEN for S6 | Exact determinant/rank certificates in the actual S6 algebra |
 | AHK | Rank-six matroid Chow ring, degree and HL/HR | ESTABLISHED in its own object | Existing exact theorem and tests |
 | Giesler | Primitive Hodge components / interior Jacobian modules | BRIDGE RECORDED; see PR #1228 | Verify PR checks and retain OPEN labels for residue matrices and unproved refinements |
@@ -184,7 +184,7 @@ The H1–H4 work may provide an additional physical/geometric realization of the
 1. **Close the PL gate:** poll and archive the exact 4D/5D audit result; complete all-face recognition across dimensions 0–5; keep selected-manifold recognition distinct from regular-neighbourhood identification.
 2. **Construct the actual S6 metro:** prove Conditions (1)–(3), including all prefix and terminal-link statements. This is the geometric bottleneck.
 3. **Prove the two H0/H1 inclusions:** build the actual chain maps for N_{W'}U and its complement in U. Local link Betti numbers are not a substitute.
-4. **Build the S6 Artinian/socle algebra:** exact rational matrices, bases, ideals, quotient dimensions and biased Poincaré pairing.
+4. **Compute the explicit S6 quotient:** construct rational bases and multiplication tables for the now-fixed face ring/l.s.o.p.; verify the Hilbert vector and degree functional, then audit the biased pairings.
 5. **Prove the S6 Lefschetz map:** exact determinant or rank certificates for the required generic class, with invariance checks.
 6. **Only then attempt an algebraic comparison:** test whether the AHK/Giesler structures provide a model or obstruction. Do not force a map by matching dimensions.
 7. **Keep H1–H4 separate until their logical role is proved:** define the orbifold/group action, Borel coefficient system, actual fibration and PSU operator before computing.
