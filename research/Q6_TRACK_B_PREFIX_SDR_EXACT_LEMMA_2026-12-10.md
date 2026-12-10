@@ -103,3 +103,31 @@ This is the precise reason the earlier proposal \(\rho(\sigma)=\sigma\cap W\), w
 5. Keep the 6-dimensional Track B evidence separate from the genus-129 3-dimensional Track A handlebody certificates.
 
 The local ambient-link and prefix/suffix homology screens are necessary input for the link-repair construction, but they do not supply items 1–4. The global SDR/métro obligation is therefore **not** marked proved by this note.
+
+
+## 6. Explicit meaning of the 304 vertices and the ambient 538
+
+The word “republic” here denotes the following specific simplicial complex, not the cubical (2)-skeleton by itself and not the ambient sphere.
+
+Let (Q_6=[0,1]^6) be the cubical (6)-cube. Its (64) original vertices and (192) cube edges are retained. For each of its
+[
+\binom 62 2^{6-2}=15\cdot16=240
+]
+square faces (F), introduce one distinct centre vertex (c_F) and cone the boundary (4)-cycle of (F) to (c_F). The resulting fan contributes four radial edges and four triangles per square. Thus
+[
+f_0(\Gamma)=64+240=304,
+\]
+[
+f_1(\Gamma)=192+4\cdot240=1152,
+\qquad
+f_2(\Gamma)=4\cdot240=960.
+]
+No edge is added between two original cube vertices. Consequently the induced subcomplex on those (64) original vertices is exactly the (Q_6) graph.
+
+The ambient combinatorial sphere (M\cong S^6) is a different object. It is obtained by recursively coning the already triangulated boundary of every cubical face of dimensions (3,4,5) to a new face-centre, triangulating the boundary (S^5=\partial[0,1]^6), and taking its suspension by two distinct apex vertices. Its vertex count is
+[
+f_0(M)=64+240+160+60+12+2=538.
+]
+The ambient triangulation has (46{,}080) six-simplices. The exact facet-incidence audit records that every ambient six-simplex meets (V(\Gamma)) in exactly one triangle of \(\Gamma\), and every one of the (960) triangles occurs; this is the certificate that \(\Gamma\) is a full (induced) subcomplex of (M).
+
+**Prefix-count convention.** The frozen order has (304) vertices. It defines (305) nested sets (W_r=\{v_1,\ldots,v_r\}), for (r=0,\ldots,304), including the empty and full sets. There are (303) proper nonempty cuts (r=1,\ldots,303). Therefore “304 vertices”, “305 prefix stages”, and “303 proper nonempty cuts” must not be interchanged in slides or audit summaries.
