@@ -1,0 +1,32 @@
+name: Q6 Track B terminal-link H2 gate
+
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_track_b_terminal_link_h2_gate.py"
+      - "scripts/audits/q6_face_centre_hereditary_republic.py"
+      - ".github/workflows/q6-track-b-terminal-link-h2-gate.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_track_b_terminal_link_h2_gate.py"
+      - "scripts/audits/q6_face_centre_hereditary_republic.py"
+      - ".github/workflows/q6-track-b-terminal-link-h2-gate.yml"
+  workflow_dispatch:
+
+jobs:
+  terminal-link-h2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Run terminal-link and all-prefix exact audit
+        run: python scripts/audits/q6_track_b_terminal_link_h2_gate.py
+      - name: Upload exact JSON certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-track-b-terminal-link-h2-gate
+          path: q6_track_b_terminal_link_h2_gate.json
