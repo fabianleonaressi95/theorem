@@ -80,9 +80,45 @@ def field_equations():
     }
 
 
+def audit_geometry_identities():
+    l, r0, R = sp.symbols("l r0 R", real=True, positive=True)
+    # l is subsequently allowed to have either sign; r is even.
+    l = sp.symbols("l", real=True)
+    r = sp.sqrt(r0**2+l**2)
+    a = l/r**2
+    b = l/(r*(R+r))
+    a_plus_b = sp.factor(a+b)
+    radial_spatial = sp.simplify(sp.diff(a,l)+a**2+sp.diff(b,l)+b**2)
+    density_geometry = sp.simplify(radial_spatial+a*b)
+    expected_density_geometry = r0**2/r**4+1/(r*(R+r))
+    expected_radial_spatial = r0**2*(R+2*r)/(r**4*(R+r))
+    assert sp.simplify(density_geometry-expected_density_geometry)==0
+    assert sp.simplify(radial_spatial-expected_radial_spatial)==0
+    threshold = sp.simplify(radial_spatial/a_plus_b)
+    expected_threshold = r0**2/(l*r**2)
+    assert sp.simplify(threshold-expected_threshold)==0
+
+    # rho is independent of the lapse; the radial NEC is a lapse-gradient test.
+    A = sp.symbols("A", real=True)
+    nec_numerator = sp.simplify(A*a_plus_b-radial_spatial)
+    expected_nec = sp.simplify(a_plus_b*(A-expected_threshold))
+    assert sp.simplify(nec_numerator-expected_nec)==0
+    return {
+        "kappa_rho": "-r0**2/r(l)**4 - 1/(r(l)*(R+r(l)))",
+        "kappa_rho_strictly_negative": True,
+        "kappa_rho_lapse_independent": True,
+        "kappa_rho_plus_p_l": "(a+b)*(N'/N-r0**2/(l*r(l)**2)) for l != 0",
+        "radial_nec_threshold": "N'/N >= r0**2/(l*(r0**2+l**2)) for l>0; reverse inequality for l<0",
+        "smooth_even_lapse": "radial NEC is violated on a punctured neighborhood of the throat",
+        "density_identity_exact": True,
+        "nec_factorization_exact": True,
+    }
+
+
 def audit():
     l,N,H1,H2,direct=build_einstein_tensor()
     field_equations()
+    geometry = audit_geometry_identities()
     A,a,b=sp.diff(N,l)/N,sp.diff(H1,l)/H1,sp.diff(H2,l)/H2
     X,Y,Z=sp.diff(A,l)+A**2,sp.diff(a,l)+a**2,sp.diff(b,l)+b**2
     compact=(-(Y+Z+a*b),A*(a+b)+a*b,A*b+X+Z,A*a+X+Y)
@@ -96,6 +132,7 @@ def audit():
             "kappa*p_x":"A'+A^2+b'+b^2+A*b",
             "kappa*p_y":"A'+A^2+a'+a^2+A*a",
         },
+        "global_geometry_identities":geometry,
         "throat_rho":"-(R+2*r0)/(kappa*r0^2*(R+r0))",
         "throat_radial_pressure":"0",
         "radial_NEC":"strictly violated at throat for kappa>0, r0>0, R>0",
