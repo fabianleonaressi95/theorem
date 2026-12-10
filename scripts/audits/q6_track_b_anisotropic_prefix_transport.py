@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Prefixwise transport audit for the two archive-defined RGS cochain sectors.
+
+Accepts actual relative-metro transfer/restriction matrices as inputs. It does
+not manufacture T_U or infer it from ambient link-connectivity screens.
+"""
+from __future__ import annotations
+import numpy as np
+
+def _sym(a):
+    a = np.asarray(a, dtype=float)
+    if a.ndim != 2 or a.shape[0] != a.shape[1]:
+        raise ValueError("expected a square matrix")
+    return (a + a.T) / 2.0
+
+def _rank(a, tol):
+    return int(np.linalg.matrix_rank(np.asarray(a, dtype=float), tol=tol))
+
+def _spd_inverse_sqrt(g, floor):
+    w, v = np.linalg.eigh(_sym(g))
+    if float(w.min()) <= floor:
+        raise ValueError(f"Gram matrix is not positive definite: lambda_min={w.min():.6e}")
+    return (v / np.sqrt(w)[None, :]) @ v.T, w
+
+def _relative_defect(lhs, rhs):
+    lhs, rhs = np.asarray(lhs, dtype=float), np.asarray(rhs, dtype=float)
+    return float(np.linalg.norm(lhs-rhs, "fro") /
+                 max(float(np.linalg.norm(rhs, "fro")), 1.0))
+
+def _chain_map_audit(p):
+    required = ("rho0", "rho2", "d0_U", "d0_r", "d1_U", "d1_r")
+    missing = [k for k in required if k not in p]
+    if missing:
+        return {"status": "OPEN", "missing": missing}
+    rho0, rho1, rho2 = (np.asarray(p[k], dtype=float)
+                        for k in ("rho0", "rho1", "rho2"))
+    d0u, d0r, d1u, d1r = (np.asarray(p[k], dtype=float)
+                          for k in ("d0_U", "d0_r", "d1_U", "d1_r"))
+    e0 = _relative_defect(rho1 @ d0u, d0r @ rho0)
+    e1 = _relative_defect(rho2 @ d1u, d1r @ rho1)
+    return {"status": "PASS" if max(e0, e1) <= 1e-11 else "FAIL",
+            "d0_commutator_relative": e0, "d1_commutator_relative": e1,
+            "tolerance": 1e-11}
+
+def _sector_summary(y, mass, stiffness, floor, rank_tol):
+    rank = _rank(y, rank_tol)
+    if rank != 3:
+        return {"status": "SECTOR_DEGENERATE", "rank": rank}
+    gram = _sym(y.T @ mass @ y)
+    try:
+        whitening, eig = _spd_inverse_sqrt(gram, floor)
+    except ValueError as exc:
+        return {"status": "SECTOR_DEGENERATE", "rank": rank, "reason": str(exc)}
+    z = y @ whitening
+    h = _sym(z.T @ stiffness @ z)
+    dev = h - np.trace(h) / 3.0 * np.eye(3)
+    return {"status": "ACTIVE", "rank": rank, "gram_eigenvalues": eig.tolist(),
+            "gram_lambda_min": float(eig.min()),
+            "anisotropy_tr_D2": float(np.trace(dev @ dev)),
+            "anisotropy_det_D": float(np.linalg.det(dev)),
+            "relative_anisotropy": float(np.linalg.norm(dev, "fro") /
+                                         max(np.linalg.norm(h, "fro"), 1e-30)),
+            "H": h.tolist(), "_Z": z}
+
+def audit_prefixes(y_coarse, transfer_1, prefixes, *, expected_prefixes=305,
+                   rank_tol=1e-10, gram_floor=1e-12):
+    """Audit fixed [Y_A|Y_B] on one common relative filtration."""
+    y_coarse = np.asarray(y_coarse, dtype=float)
+    transfer_1 = np.asarray(transfer_1, dtype=float)
+    if y_coarse.shape != (192, 6):
+        raise ValueError(f"expected source frame shape (192, 6), got {y_coarse.shape}")
+    if transfer_1.ndim != 2 or transfer_1.shape[1] != 192:
+        raise ValueError("I1 must have shape (number of T_U edges, 192)")
+    if len(prefixes) != expected_prefixes:
+        raise ValueError(f"expected {expected_prefixes} prefixes, got {len(prefixes)}")
+    y_u = transfer_1 @ y_coarse
+    rows = []
+    for r, p in enumerate(prefixes):
+        rho1 = np.asarray(p["rho1"], dtype=float)
+        mass, stiffness = _sym(p["M1"]), _sym(p["A1"])
+        if rho1.ndim != 2 or rho1.shape[1] != y_u.shape[0]:
+            raise ValueError(f"prefix {r}: rho1 has incompatible shape")
+        if mass.shape != (rho1.shape[0], rho1.shape[0]) or stiffness.shape != mass.shape:
+            raise ValueError(f"prefix {r}: M1/A1 dimensions do not match rho1")
+        y_r = rho1 @ y_u
+        a = _sector_summary(y_r[:, :3], mass, stiffness, gram_floor, rank_tol)
+        b = _sector_summary(y_r[:, 3:], mass, stiffness, gram_floor, rank_tol)
+        chain = _chain_map_audit(p)
+        row = {"prefix_index": r,
+               "A": {k:v for k,v in a.items() if k != "_Z"},
+               "B": {k:v for k,v in b.items() if k != "_Z"},
+               "cochain_restriction": chain}
+        if a["status"] == "ACTIVE" and b["status"] == "ACTIVE":
+            za, zb = a["_Z"], b["_Z"]
+            z = np.column_stack((za, zb))
+            h6 = _sym(z.T @ stiffness @ z)
+            cross, metric_cross = h6[:3, 3:], za.T @ mass @ zb
+            row.update({"joint_status": "BOTH_ACTIVE",
+                "metric_cross_block": metric_cross.tolist(),
+                "metric_cross_singular_values": np.linalg.svd(metric_cross, compute_uv=False).tolist(),
+                "Hodge_6x6": h6.tolist(), "Hodge_cross_block": cross.tolist(),
+                "Hodge_cross_singular_values": np.linalg.svd(cross, compute_uv=False).tolist()})
+        else:
+            row["joint_status"] = "JOINT_SECTOR_DEGENERATE"
+        rows.append(row)
+    active = [x["prefix_index"] for x in rows if x["joint_status"] == "BOTH_ACTIVE"]
+    statuses = [x["cochain_restriction"]["status"] for x in rows]
+    return {"status": "FINITE_INPUT_AUDIT_ONLY", "prefix_count": len(rows),
+        "first_jointly_active_prefix": active[0] if active else None,
+        "jointly_active_prefix_count": len(active),
+        "cochain_map_pass_count": statuses.count("PASS"),
+        "cochain_map_fail_count": statuses.count("FAIL"),
+        "cochain_map_open_count": statuses.count("OPEN"), "rows": rows,
+        "limitations": ["Does not construct T_U or N_r.",
+          "Link connectivity does not recognize PL balls/spheres.",
+          "H0/H1 inclusion maps are not certified.",
+          "Missing chain maps are OPEN, never a pass."]}
