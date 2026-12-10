@@ -367,7 +367,7 @@ def count_rank5_graphic_flats() -> dict:
         "4+2+2": count_4_2_2,
         "3+3+2": count_3_3_2,
         "3+2+2+2": count_3_2_2_2,
-        "2+2+2+2+2": count_2_2_2_2,
+        "2+2+2+2+2": count_2_2_2_2_2,
     }
     return {
         "rank": 5,
