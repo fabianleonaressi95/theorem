@@ -1,0 +1,51 @@
+{
+  "title": "Q6 Track B archive-backed RGS rank audit on the relative metro",
+  "date": "2026-12-10",
+  "status": "NUMERIC",
+  "archive_sha256": {
+    "188D_FINAL_BUNDLE.zip": "a2660035925a63e04e63ba2ccf15496fb2ef76be75dd3ad9c814977324b76aa2",
+    "A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip": "7ca0cdfeadbe1d693d4f776a5e22d957630b206b842f4b822f3afb578c488922"
+  },
+  "coordinate_semantics": {
+    "Q_tangent": "192 rows are 64 vertex-major Cartesian displacement triples",
+    "edge_cochain_map": "(B1 u)_e = 0.5 * (u_i + u_j) dot (X_j - X_i)",
+    "archived_edge_order_matches_Q6_FEEC": true
+  },
+  "relative_metro": {
+    "vertices": 6896,
+    "republic_vertices": 304,
+    "cross_edge_midpoint_vertices": 6592,
+    "edges": 165440,
+    "six_simplices": 691200,
+    "boundary_five_simplices": 460800,
+    "prefix_stages": 305,
+    "nonempty_prefixes": 304
+  },
+  "transfer": {
+    "cochain_map": "I = r^* E",
+    "E1_shape": [1152, 192],
+    "Whitney_d0_commutator_defect": 0.0,
+    "Whitney_d1_commutator_defect": 0.0,
+    "Q6_edge_frame_ranks_A_B_joint": [3, 3, 6]
+  },
+  "prefix_rank_result": {
+    "first_joint_rank_six_prefix": 1,
+    "first_prefix_active_edge_count": 7892,
+    "all_304_nonempty_prefixes_rank_A3_B3_joint6": true,
+    "minimum_coordinate_singular_values_A_B_joint": [
+      2.411172326330492,
+      2.080068449330191,
+      1.673949920015293
+    ],
+    "maximum_joint_coordinate_condition_number": 4.03136874967,
+    "rank_tolerance": 1e-10
+  },
+  "limitations": [
+    "Rank preservation is a floating-point archive-backed result.",
+    "Singular values use the stored oriented edge-coordinate Euclidean norm.",
+    "No prefix M1/A1 Hodge matrices were assembled; anisotropy and cross-energy persistence are OPEN.",
+    "Prefix PL manifold recognition and N_r strong deformation retraction/collapse to Gamma[W_r] are OPEN.",
+    "Boundary-trace, terminal-link, and H0/H1 inclusion gates are OPEN.",
+    "No proof of Adiprasito Theorem 9.2 is claimed."
+  ]
+}

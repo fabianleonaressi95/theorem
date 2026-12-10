@@ -1,3 +1,5 @@
+> **CORRECTION — 2026-12-10:** The previous FEEC replay treated the 192 rows of Q_tangent as if they were the 192 Q6 edges. This is false: they are 64 vertex-major Cartesian displacement triples. All FEEC numerical tables and symmetry/spectral conclusions below that were derived from the direct identification Q_tangent J_A/B are **SUPERSEDED / INVALID PENDING REPLAY**. The archive-level J_A/J_B and K0 diagnostics in R^188 remain valid. The corrected edge frame is obtained by integrating the piecewise-linear nodal vector field along each oriented Q6 edge, (B_1 u)_e = 1/2 (u_i+u_j) dot (X_j-X_i); implementation: scripts/audit_rgs_q6_anisotropic_triplets.py. This correction does not yet supply the separate bridge from the 64-point Q6 model to the 538-vertex relative métro.
+
 # RGS–Q6 anisotropic triplets in the FEEC metric: formal framework
 
 ## Status and scope
@@ -20,12 +22,16 @@ Let
 J_A,J_B\in\mathbb R^{188\times3},\qquad
 J=[J_A\;J_B]\in\mathbb R^{188\times6},
 \]
-and let \(Q\in\mathbb R^{192\times188}\) be the archived tangent-to-edge
-isometry. Define
+and let \(Q\in\mathbb R^{192\times188}\) be the archived tangent embedding
+into 64 vertex-major Cartesian displacement triples. Let \(X\in\mathbb
+R^{64\times3}\) be the reconstructed point cloud and let the oriented Q6
+edges be \(e=(i,j)\). Define the edge-integral map
 \[
-Y_A=QJ_A,\qquad Y_B=QJ_B,\qquad
-Y=[Y_A\;Y_B].
+(\mathcal B_1u)_e=\tfrac12(u_i+u_j)\cdot(x_j-x_i),
+\qquad
+Y_A=\mathcal B_1QJ_A,\quad Y_B=\mathcal B_1QJ_B.
 \]
+Only these \(192\)-component objects are degree-one edge cochains.
 At refinement level \(n\), let \(I_1^{(n)}\) denote the edge-cochain
 prolongation used by the FEEC implementation and set
 \[
