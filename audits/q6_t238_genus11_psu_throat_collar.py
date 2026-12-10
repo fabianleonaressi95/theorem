@@ -6,7 +6,11 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from audits.q6_t229_orientation_double_cover import FACES, audit as t229_audit
+import importlib.util
+_t229_spec = importlib.util.spec_from_file_location("q6_t229_orientation_double_cover", ROOT / "audits" / "q6_t229_orientation_double_cover.py")
+_t229 = importlib.util.module_from_spec(_t229_spec)
+_t229_spec.loader.exec_module(_t229)
+FACES, t229_audit = _t229.FACES, _t229.audit
 
 
 def ek(a, b):
