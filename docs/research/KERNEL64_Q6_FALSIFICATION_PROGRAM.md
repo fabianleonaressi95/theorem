@@ -100,11 +100,13 @@ The following are research obligations, not established theorems.
 
 **Question.** Does the source information determine any adjacency structure at all?
 
-**Test.** Construct explicit, mutually non-isomorphic graphs on 64 vertices (including the six-cube graph and suitable alternatives) and show that the supplied source facts—currently cardinality and scale ratios—do not distinguish them.
+**Test.** Construct explicit, mutually non-isomorphic graphs on 64 vertices and compare their invariants. The new exact witness compares Q6 with the bipartite 6-regular circulant graph on Z/64 having neighbour differences ±1, ±3 and ±5. Both have 64 vertices, 192 edges, degree six at every vertex and are bipartite, but their numbers of unoriented simple 4-cycles are 240 and 640, respectively.
 
-**Pass condition.** A proof that the stated source facts are insufficient to identify Q6, together with a precise list of the extra data needed.
+**Result:** **EXACT_CERTIFICATE** for this finite graph-theoretic non-identifiability witness. The four-cycle count is an isomorphism invariant, so the two graphs are non-isomorphic despite sharing those coarse data. The certificate does not identify either graph with Mathieu's physical aggregates.
 
-**Status:** OPEN as a formal repository result; the logical warning is already part of the present source audit.
+**Reproducibility:** run `python3 scripts/audit_kernel64_cardinality_nonidentifiability.py` and `python3 -m pytest tests/test_kernel64_cardinality_nonidentifiability.py`.
+
+**Status:** the logical F1 witness is **EXACT_CERTIFICATE**; the source-specific question of what adjacency, if any, belongs to Mathieu's aggregates remains **OPEN**.
 
 ### F2 — Source incidence reconstruction
 
@@ -261,7 +263,7 @@ A negative result is a valid research outcome. The aim is not to preserve Q6 or 
 |---|---|---|---|
 | 1 | Freeze source manuscript and rendered Eqs. (14)–(15) | Version/hash and visual equation comparison | OPEN |
 | 2 | Source-data specification for 64 aggregates | Explicit identities, labels and provenance | OPEN |
-| 3 | Alternative 64-element candidate suite | Reproducible definitions, no post-hoc selection | OPEN |
+| 3 | Alternative 64-element candidate suite | One exact 6-regular bipartite graph null model certified; broader pre-registered candidate suite still required | PARTIAL |
 | 4 | Independent adjacency/incidence reconstruction | Source-first method and certificate | OPEN |
 | 5 | Variational selection analysis | Functional and admissible class stated | OPEN |
 | 6 | Observable discrimination proposal | Derived predictions and uncertainty | OPEN |
