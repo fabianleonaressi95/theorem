@@ -170,11 +170,56 @@ then the transported sector remains anisotropic.
 **Proof.** The deviatoric projection is linear. Apply the reverse triangle inequality to
 \(\operatorname{dev}(H_s+E_{ss})=\operatorname{dev}(H_s)+\operatorname{dev}(E_{ss})\). \(\square\)
 
+## Theorem 7 — Prefixwise persistence of sector anisotropy
+
+Fix one sector \(s\in\{A,B\}\). Let \(H_{s,*}\) be its symmetric \(3\times3\) Hodge matrix at a reference prefix, and let \(H_{s,r}\) be its symmetric Hodge matrix at another prefix. Both matrices must be expressed in the **same declared coefficient gauge**; in this project the audit uses the archived coefficient ordering and symmetric mass whitening at each prefix. Put
+\[
+\Delta_{s,r}=H_{s,r}-H_{s,*},\qquad
+\operatorname{dev}(H)=H-\tfrac13\operatorname{tr}(H)I_3.
+\]
+Then
+\[
+\|\operatorname{dev}(H_{s,r})\|_F
+\ge
+\|\operatorname{dev}(H_{s,*})\|_F
+-\|\operatorname{dev}(\Delta_{s,r})\|_F.
+\]
+In particular, the sufficient condition
+\[
+\boxed{\|\operatorname{dev}(\Delta_{s,r})\|_F
+<
+\|\operatorname{dev}(H_{s,*})\|_F}
+\]
+certifies that sector \(s\) remains anisotropic at prefix \(r\).
+
+A second sufficient condition follows from Weyl's eigenvalue perturbation bound:
+\[
+\lambda_{\max}(H_{s,r})-\lambda_{\min}(H_{s,r})
+\ge
+\lambda_{\max}(H_{s,*})-\lambda_{\min}(H_{s,*})
+-2\|\Delta_{s,r}\|_2.
+\]
+Thus a strictly positive right-hand side also certifies non-isotropy.
+
+**Proof.** Linearity of the deviatoric projection gives
+\[
+\operatorname{dev}(H_{s,r})
+=\operatorname{dev}(H_{s,*})+\operatorname{dev}(\Delta_{s,r}).
+\]
+The reverse triangle inequality proves the first bound. For the second, Weyl's inequalities give
+\(\lambda_{\max}(H_{s,r})\ge\lambda_{\max}(H_{s,*})-\|\Delta_{s,r}\|_2\) and
+\(\lambda_{\min}(H_{s,r})\le\lambda_{\min}(H_{s,*})+\|\Delta_{s,r}\|_2\).
+Subtracting proves the claim. A symmetric matrix is isotropic exactly when its deviator vanishes, equivalently when its spectral spread is zero. \(\square\)
+
+**Interpretation and limitation.** Apply this theorem independently to A and B. It proves persistence only when the measured perturbation bound is smaller than the reference anisotropy. It does not assert that the bound is small on the actual 305 prefixes. Since the audit compares matrices after prefixwise symmetric mass whitening, the comparison is in the declared archive coefficient gauge; it is not a basis-free identification of physical principal axes. If the reference sector is isotropic, this criterion cannot certify anisotropy at later prefixes.
+
+**Executable audit:** \`anisotropy_persistence_bound\` in \`scripts/audits/q6_track_b_anisotropic_prefix_transport.py\` records both lower bounds. The prefix audit uses the first active prefix of each sector as reference and records a per-prefix result. A \`CERTIFIED_NONISOTROPIC\` output is a finite numerical certificate for the supplied matrices, subject to the stated tolerance and gauge; missing/degenerate sector data remain OPEN.
+
 ## What is proved and what is not
 
 - **PROVED (under the stated interpolation convention):** the edge line-integral formula and orientation reversal.
 - **EXACT_CERTIFICATE / local proof:** the cubical-to-fan cochain identities and simplicial pullback, with the current executable matrix checks in the cited script and tests.
-- **PROVED:** the rank criterion, Gram positivity equivalence, Hodge compression positivity, and anisotropy survival inequality.
+- **PROVED:** the rank criterion, Gram positivity equivalence, Hodge compression positivity, and anisotropy survival inequalities (Theorems 6–7).
 - **CONDITIONAL:** the FEEC energy-excess identity, only under the commuting and mass-isometry hypotheses stated in Theorem 5.
 - **OPEN:** archive-backed ranks of the corrected \(Y_A,Y_B\); all 305 prefix ranks; actual prefix mass/Hodge matrices; numerical anisotropy and A/B coupling on \(T_U\); PL manifold, collapse/SDR and \(H^0,H^1\) gates.
 - **Not claimed:** continuum convergence, a physical law, a new symmetry representation, or a proof of Adiprasito's Theorem 9.2.
