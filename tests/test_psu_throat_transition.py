@@ -64,6 +64,8 @@ def test_north_south_regularizations_remove_polar_frame_singularity():
     assert patching["south_pole_cartesian_connection_phi_dependence"] < 1e-4
     assert patching["north_pole_regularized_transport_phi_dependence"] < 1e-4
     assert patching["south_pole_regularized_transport_phi_dependence"] < 1e-4
+    assert patching["north_pole_regularized_spin_transport_phi_dependence"] < 1e-4
+    assert patching["south_pole_regularized_spin_transport_phi_dependence"] < 1e-4
 
 
 def test_north_south_overlap_cocycle_matches_the_seam_transition():
