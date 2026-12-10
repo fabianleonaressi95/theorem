@@ -118,7 +118,7 @@ def build_report():
              "Audits only the actual republic filtration and finite inputs to "
             "the auxiliary poset SDR lemma. Does not certify railway "
             "Condition (1), the U[W] induced-subcomplex identification, "
-             the tabula trace N_W Delta, boundary traces, "
+            "the tabula trace N_W Delta, boundary traces, "
             "terminal complementary links, actual ambient-piece H1 maps, "
             "envelope identity, or Theorem 9.2."
         ),
