@@ -4,20 +4,20 @@ on:
   push:
     paths:
       - "scripts/audits/q6_codim1_link_s0_states.py"
+      - "scripts/audits/q6_selected_3d_link_shellings.py"
       - "theorems/Q6_SELECTED_3D_LINK_BOUNDARY_DISK_SHELLING_THEOREM.md"
       - "docs/THEOREM_MASTER_REGISTER.csv"
       - "tests/test_q6_codim1_link_s0_states.py"
-      - "scripts/audits/q6_selected_3d_link_shellings.py"
       - "tests/test_q6_selected_3d_link_shellings.py"
       - ".github/workflows/q6-link3d-manifold-recognition.yml"
-      - "scripts/audits/q6_selected_3d_link_shellings.py"
-      - "tests/test_q6_selected_3d_link_shellings.py"
   pull_request:
     paths:
       - "scripts/audits/q6_codim1_link_s0_states.py"
+      - "scripts/audits/q6_selected_3d_link_shellings.py"
       - "theorems/Q6_SELECTED_3D_LINK_BOUNDARY_DISK_SHELLING_THEOREM.md"
       - "docs/THEOREM_MASTER_REGISTER.csv"
       - "tests/test_q6_codim1_link_s0_states.py"
+      - "tests/test_q6_selected_3d_link_shellings.py"
       - ".github/workflows/q6-link3d-manifold-recognition.yml"
   workflow_dispatch:
 
