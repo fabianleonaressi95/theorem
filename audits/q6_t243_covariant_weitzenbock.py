@@ -396,6 +396,7 @@ def audit():
         "holonomy_curvature_shape": list(Rholonomy.shape),
         "holonomy_curvature_selfadjoint_in_metric": G1 * Rholonomy == Rholonomy.T * G1,
         "weitzenboeck_candidate_exact": weitzenboeck_candidate_exact,
+        "weitzenboeck_candidate_status": ("EXACT_IDENTITY" if weitzenboeck_candidate_exact else "REJECTED_BY_NONFACIAL_VERTEX_COUPLING"),
         "weitzenboeck_residual_nonzero_blocks": residual_nonzero_blocks,
         "weitzenboeck_residual_diagonal_blocks": residual_diagonal_blocks,
         "scope": "Exact rational support-space, edge transport, face holonomy, bundle Hodge and line-graph rough audit. The tested line-graph Weitzenboeck candidate is structurally obstructed by missing nonfacial vertex couplings; no teleparallel construction is claimed."
