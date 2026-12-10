@@ -98,7 +98,7 @@ For every nonzero \(m\in M\), at least one of its first five coordinates is nonz
 \]
 Only the zero exponent can possibly have a nonzero image. Therefore the image of the degree-one component of any such map has dimension at most one, and it cannot surject onto the 57-dimensional space \(A_{\mathrm{br}}^1\).
 
-**Conclusion.** There is no surjective degree-one map of this coefficient-independent monomial-to-linear-form type. This does not rule out coefficient-dependent maps, maps from a different Batyrev subquotient, or a correspondence defined through residues, filtrations, or a derived construction.
+**Conclusion.** There is no nonzero degree-one map of this coefficient-independent monomial-to-linear-form type that descends through the full logarithmic Jacobian ideal. This does not rule out coefficient-dependent maps, maps from a different Batyrev subquotient, or a correspondence defined through residues, filtrations, or a derived construction.
 
 ## 4. What a genuine quotient proof must provide
 
