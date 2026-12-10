@@ -62,17 +62,18 @@ For distinct \(v,w\in V(\Gamma)\), in \(\operatorname{sd}M\),
 =
 \begin{cases}
 \varnothing,&\{v,w\}\notin\Gamma,\\[2mm]
-\overline{\operatorname{st}}(b_{\{v,w\}}),&\{v,w\}\in\Gamma.
+\Delta\!\left(\{\sigma\in M:\{v,w\}\subseteq\sigma\}\right),
+&\{v,w\}\in\Gamma,
 \end{cases}
 \tag{2.3}
 \]
-Indeed, a chain of faces can be augmented by both singleton faces exactly when every face in the chain contains both \(v\) and \(w\). This is possible exactly when \(\{v,w\}\) is an edge, and then the chain is precisely in the closed star of its barycentre. In particular, non-adjacent tabula vertices have disjoint closed stars, while the intersection for adjacent vertices lies entirely in \(\operatorname{sd}\Gamma\).
+where the second line is the order complex of the upper interval of ambient faces containing the edge \(\{v,w\}\). Indeed, a chain lies in both closed stars exactly when every face in it contains both \(v\) and \(w\). If the edge is absent, fullness of \(\Gamma\subset M\) rules out any ambient face containing both vertices, so the intersection is empty. If the edge is present, the intersection is generally **not** contained in \(\operatorname{sd}\Gamma\): ambient cofaces of the edge may extend outside the tabula.
 
-The finite audit checks all
+Thus every pair of non-adjacent tabula vertices has disjoint closed stars in the derived triangulation. This is the star-separation feature emphasized in Adiprasito's §7.1. The finite audit checks all
 \[
 \binom{304}{2}=46\,056
 \]
-pairs: 1,152 adjacent and 44,904 non-adjacent. This realizes, in the derived triangulation, the star-separation feature emphasized in Adiprasito's §7.1 construction. It is a local separation statement; it does not replace the required single tabula-preserving railway order or the global link repairs.
+pairs: 1,152 adjacent and 44,904 non-adjacent. The assertion for adjacent pairs is the exact upper-interval description (2.3), not a claim that their intersection lies in the tabula.
 
 ## 3. Explicit strong deformation retraction
 
