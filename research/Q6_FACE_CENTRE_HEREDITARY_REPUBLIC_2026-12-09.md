@@ -66,7 +66,7 @@ The ambient manifold is the double of a coherently triangulated cubical 6-ball. 
 **Still open:**
 - construct a single codimension-zero PL submanifold \(U\subset S^6\) and a compatible triangulation for which the star-union identity in Condition (1) holds for every prefix;
 - realize Conditions (2) and (3), including the hereditary link-neighbourhoods as PL manifolds;
-- prove the degree-three envelope identity \(\mathcal A^3(U)=\mathcal A^3(\Gamma)\);
+- the degree-three envelope identity \(\mathcal A^3(U)=\mathcal A^3(\Gamma)\) remains unproved, but it is Condition (4) for a full railway, not one of the conditions listed in the §9.3 métro definition. It is therefore an optional stronger certificate, not a blocker for the métro gate itself.
 - compute the actual inclusions in (5′)–(6′) for \(N_W U\) and its complement. The core H1 audit is the necessary gate, not a substitute for these maps.
 
 No complete railway or Theorem 9.2 proof is claimed.
