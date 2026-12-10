@@ -14,6 +14,7 @@ on:
   pull_request:
     paths:
       - "scripts/audit_t245_fibonacci_q6_triplets.py"
+      - "research/T245_MATHEMATICAL_FORMALIZATION_ARCHIVED_TRIPLETS.md"
       - "scripts/audits/rgs_q6_oh16_stabilizer_classification.py"
       - "tests/test_t245_fibonacci_q6_triplets.py"
       - ".github/workflows/t245-archive-matrix-replay.yml"
