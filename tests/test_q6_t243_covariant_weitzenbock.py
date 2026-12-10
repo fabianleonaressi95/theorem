@@ -52,6 +52,11 @@ class T243CovariantWeitzenboeckTests(unittest.TestCase):
         self.assertEqual(self.result["face_curl_offdiag_pair_count"], 180)
         self.assertTrue(self.result["face_curl_support_matches_face_pairs"])
         self.assertTrue(self.result["hodge_split_exact"])
+        self.assertEqual(self.result["full_star_pair_count"], 720)
+        self.assertEqual(self.result["full_star_rough_shape"], [360, 360])
+        self.assertTrue(self.result["full_star_rough_selfadjoint_in_metric"])
+        self.assertIsInstance(self.result["full_star_candidate_exact"], bool)
+        self.assertGreaterEqual(self.result["full_star_residual_nonzero_blocks"], 0)
         self.assertIsInstance(self.result["weitzenboeck_candidate_exact"], bool)
         self.assertGreaterEqual(self.result["weitzenboeck_residual_nonzero_blocks"], 0)
 
