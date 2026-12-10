@@ -4,8 +4,10 @@ on:
   push:
     paths:
       - "scripts/audits/q6_track_b_global_sdr.py"
+      - "scripts/audits/q6_relative_republic_star_separation.py"
       - "scripts/audits/q6_face_centre_hereditary_republic.py"
       - "tests/test_q6_track_b_global_sdr.py"
+      - "tests/test_q6_relative_republic_star_separation.py"
       - ".github/workflows/q6-track-b-global-sdr.yml"
   pull_request:
     paths:
@@ -26,5 +28,7 @@ jobs:
       - run: python -m pip install sympy pytest
       - name: Audit all 303 proper prefixes
         run: python scripts/audits/q6_track_b_global_sdr.py
+      - name: Relative republic star-separation audit
+        run: python scripts/audits/q6_relative_republic_star_separation.py
       - name: Regression tests
-        run: python -m pytest -q tests/test_q6_track_b_global_sdr.py
+        run: python -m pytest -q tests/test_q6_track_b_global_sdr.py tests/test_q6_relative_republic_star_separation.py
