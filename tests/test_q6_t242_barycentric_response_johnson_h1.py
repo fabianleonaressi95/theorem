@@ -22,9 +22,11 @@ class T242BarycentricResponseJohnsonH1Tests(unittest.TestCase):
     def test_only_closed_responses_descend_to_h1(self):
         self.assertEqual(self.result["edge_response_matrix_shape"], [90, 49])
         self.assertEqual(self.result["face_curvature_matrix_shape"], [60, 49])
-        self.assertGreaterEqual(self.result["face_curvature_rank"], 0)
-        self.assertGreaterEqual(self.result["closed_parameter_subspace_dimension"], 0)
-        self.assertLessEqual(self.result["induced_H1_image_rank_mod_exact_cochains"], 11)
+        self.assertEqual(self.result["face_curvature_rank"], 0)
+        self.assertEqual(self.result["closed_parameter_subspace_dimension"], 49)
+        self.assertEqual(self.result["edge_response_rank"], 14)
+        self.assertEqual(self.result["closed_edge_cochain_rank"], 14)
+        self.assertEqual(self.result["induced_H1_image_rank_mod_exact_cochains"], 0)
         self.assertEqual(self.result["surface_H1_dimension_over_Q"], 11)
 
     def test_covariance_is_supported_on_local_landmark_spans(self):
