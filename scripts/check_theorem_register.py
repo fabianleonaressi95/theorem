@@ -60,7 +60,8 @@ def main() -> int:
             new = generated_rows.get(path)
             if old != new:
                 changed_fields = sorted(
-                    k for k in set(old or {}) | set(new or {})
+                    (k if k is not None else "<extra-columns>")
+                    for k in set(old or {}) | set(new or {})
                     if (old or {}).get(k) != (new or {}).get(k)
                 )
                 warnings.append(
