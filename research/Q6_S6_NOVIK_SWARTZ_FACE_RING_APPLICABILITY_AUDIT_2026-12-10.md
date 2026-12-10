@@ -173,9 +173,11 @@ There is also a useful grading obstruction to an unqualified AHK identification.
 
 **EXACT_CERTIFICATE:** ambient generator reconstruction, f-vector, h-vector, Euler characteristic, and codimension-one incidence.
 
-**OPEN:** a coherent orientation/facet orientation export, explicit rational l.s.o.p. matrix, quotient bases and multiplication matrices, Adiprasito biased pairings, and the four S6 Lefschetz maps.
+**EXACT_CERTIFICATE:** an explicit rational 7×538 l.s.o.p. matrix with every one of its 46,080 facet restrictions verified nonsingular.
 
-**Next computational task:** build a rational 7×538 l.s.o.p. witness, verify the facet submatrices have rank seven, and compute the Artinian quotient degree by degree. Keep the l.s.o.p./quotient work separate from the already certified combinatorial f/h-vector.
+**OPEN:** explicit quotient bases and multiplication matrices, the socle basis, Adiprasito biased pairings, and the four S6 Lefschetz maps. A coherent orientation/facet orientation export is also not included in this algebraic witness.
+
+**Next computational task:** compute the Artinian quotient degree by degree using the committed l.s.o.p. matrix, then verify its Hilbert function, socle, and multiplication maps by exact rational linear algebra.
 
 ## References
 
