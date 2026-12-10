@@ -271,6 +271,21 @@ def audit():
     Lrough = G1inv * Krough
     assert G1 * Lrough == Lrough.T * G1
 
+    # Structural obstruction: Hodge couples every pair of distinct edges
+    # sharing a vertex through d_A^0 (d_A^0)^*. The line graph includes only
+    # pairs that are sides of a common triangle. A diagonal curvature term
+    # cannot repair these missing off-diagonal couplings.
+    all_incident_edge_pairs = set()
+    for v in vertices:
+        incident = [edge for edge in edges if v in edge]
+        for ii in range(len(incident)):
+            for jj in range(ii + 1, len(incident)):
+                all_incident_edge_pairs.add(tuple(sorted((incident[ii], incident[jj]))))
+    nonfacial_incident_pairs = sorted(all_incident_edge_pairs - edge_face_pairs)
+    assert len(all_incident_edge_pairs) == 20 * (9 * 8 // 2)
+    assert len(edge_face_pairs) == 3 * len(faces)
+    assert len(nonfacial_incident_pairs) == 540
+
     # Independent local curvature candidate: sum (I-Hol_face) over
     # incident triangles, parallel-transported from the face basepoint
     # to the basepoint of each edge-cell. Each summand is positive
@@ -306,6 +321,17 @@ def audit():
                 if i == j:
                     residual_diagonal_blocks += 1
     assert weitzenboeck_residual == DeltaA1 - Lrough - Rholonomy
+
+    # Exact witness outside the line graph: DeltaA1 has a nonzero block,
+    # while both proposed right-hand-side terms have zero in that block.
+    witness_e, witness_f = nonfacial_incident_pairs[0]
+    wi, wj = edge_basis_index[witness_e], edge_basis_index[witness_f]
+    witness_block = DeltaA1[4*wi:4*wi+4, 4*wj:4*wj+4]
+    assert witness_block != sp.zeros(4, 4)
+    assert (witness_e, witness_f) not in edge_face_pairs
+    assert Lrough[4*wi:4*wi+4, 4*wj:4*wj+4] == sp.zeros(4, 4)
+    assert Rholonomy[4*wi:4*wi+4, 4*wj:4*wj+4] == sp.zeros(4, 4)
+    assert weitzenboeck_residual[4*wi:4*wi+4, 4*wj:4*wj+4] == witness_block
 
     # Canonically oriented simplicial coboundaries on the T228 surface.
     D0 = sp.zeros(len(edges), len(vertices))
@@ -361,6 +387,10 @@ def audit():
         "bundle_hodge_1_shape": list(DeltaA1.shape),
         "bundle_hodge_1_selfadjoint_in_metric": G1 * DeltaA1 == DeltaA1.T * G1,
         "rough_edge_adjacency_count": len(edge_face_pairs),
+        "all_incident_edge_pair_count": len(all_incident_edge_pairs),
+        "nonfacial_incident_edge_pair_count": len(nonfacial_incident_pairs),
+        "nonfacial_hodge_witness_edges": [list(witness_e), list(witness_f)],
+        "nonfacial_hodge_witness_block_nonzero": witness_block != sp.zeros(4, 4),
         "rough_laplacian_shape": list(Lrough.shape),
         "rough_laplacian_selfadjoint_in_metric": G1 * Lrough == Lrough.T * G1,
         "holonomy_curvature_shape": list(Rholonomy.shape),
@@ -368,7 +398,7 @@ def audit():
         "weitzenboeck_candidate_exact": weitzenboeck_candidate_exact,
         "weitzenboeck_residual_nonzero_blocks": residual_nonzero_blocks,
         "weitzenboeck_residual_diagonal_blocks": residual_diagonal_blocks,
-        "scope": "Exact rational support-space, edge transport, face holonomy, bundle connection energy, and unweighted simplicial Hodge audit; not yet a Weitzenboeck decomposition or teleparallel construction."
+        "scope": "Exact rational support-space, edge transport, face holonomy, bundle Hodge and line-graph rough audit. The tested line-graph Weitzenboeck candidate is structurally obstructed by missing nonfacial vertex couplings; no teleparallel construction is claimed."
     }
 
 
