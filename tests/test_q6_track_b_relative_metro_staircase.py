@@ -12,7 +12,7 @@ class RelativeMetroStaircaseTests(unittest.TestCase):
         self.assertTrue(all(len(path) == 7 for path in paths))
         self.assertEqual(sum(local_volume_numerators()), 22)
         self.assertEqual(sorted(local_volume_numerators()),
-                         [1] * 9 + [2] * 5 + [4])
+                         [1] * 10 + [2] * 4 + [4])
 
     def test_constructs_common_relative_metro_and_all_star_filtrations(self):
         result = build_relative_metro()
