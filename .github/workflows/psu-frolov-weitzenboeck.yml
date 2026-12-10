@@ -9,6 +9,8 @@ on:
       - "tests/test_psu_frolov_weitzenboeck.py"
       - "scripts/audit_psu_anisotropic_t3_tetrad.py"
       - "tests/test_psu_anisotropic_t3_tetrad.py"
+      - "scripts/audit_psu_3p1_t2_tetrad.py"
+      - "tests/test_psu_3p1_t2_tetrad.py"
       - ".github/workflows/psu-frolov-weitzenboeck.yml"
   pull_request:
     paths:
@@ -16,6 +18,8 @@ on:
       - "tests/test_psu_frolov_weitzenboeck.py"
       - "scripts/audit_psu_anisotropic_t3_tetrad.py"
       - "tests/test_psu_anisotropic_t3_tetrad.py"
+      - "scripts/audit_psu_3p1_t2_tetrad.py"
+      - "tests/test_psu_3p1_t2_tetrad.py"
       - ".github/workflows/psu-frolov-weitzenboeck.yml"
   workflow_dispatch:
 
@@ -34,7 +38,10 @@ jobs:
         run: python scripts/audit_psu_frolov_weitzenboeck.py
       - name: Audit anisotropic T3 tetrad
         run: python scripts/audit_psu_anisotropic_t3_tetrad.py
-      - name: Run both test modules
+      - name: Audit physical 3+1D T2 tetrad
+        run: python scripts/audit_psu_3p1_t2_tetrad.py
+      - name: Run unit tests
         run: |
           python -m unittest tests.test_psu_frolov_weitzenboeck
           python -m unittest tests.test_psu_anisotropic_t3_tetrad
+          python -m unittest tests.test_psu_3p1_t2_tetrad
