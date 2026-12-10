@@ -195,6 +195,41 @@ def regularized_spin_transport(r0: float, a: float, hemisphere: str,
     return clifford_product(h, U)
 
 
+def pin_seam_spin_lift(r0: float, a: float, omega_minus: float,
+                        t: float, chi: float, phi: float) -> dict[int, float]:
+    """Clifford-algebra Pin lift of the local seam transition."""
+    _, _, coeff = throat_connection(r0, a, chi, omega_minus)
+    u, v = coeff["u"], coeff["v"]
+    alpha = math.atan(r0*chi/(coeff["rstar"]*math.sqrt(1.0-chi*chi)))
+    mask12, mask13, mask23 = 6, 10, 12
+    b = {mask13: u, mask23: v}
+    time = {0: math.cos(omega_minus*t/2.0),
+            mask13: math.sin(omega_minus*t/2.0)*u,
+            mask23: math.sin(omega_minus*t/2.0)*v}
+    uphi = {0: math.cos(phi/2.0),
+            mask13: -math.sin(phi/2.0)*u,
+            mask23: -math.sin(phi/2.0)*v}
+    uchi = {0: math.cos(alpha/2.0), mask12: math.sin(alpha/2.0)}
+    uphi_inv = {0: math.cos(phi/2.0),
+                mask13: math.sin(phi/2.0)*u,
+                mask23: math.sin(phi/2.0)*v}
+    uchi_inv = {0: math.cos(alpha/2.0), mask12: -math.sin(alpha/2.0)}
+    U = clifford_product(uphi, uchi)
+    U_inv = clifford_product(uchi_inv, uphi_inv)
+    gamma1 = {1 << 1: 1.0}
+    return clifford_product(clifford_product(clifford_product(time, U),
+                                             gamma1), U_inv)
+
+
+def chart_pin_seam_lift(r0: float, a: float, omega_minus: float,
+                        hemisphere: str, t: float, chi: float,
+                        phi: float) -> dict[int, float]:
+    h = spin_rotation(phi, +1.0 if hemisphere == "north" else -1.0)
+    h_inv = spin_rotation(phi, -1.0 if hemisphere == "north" else +1.0)
+    lam = pin_seam_spin_lift(r0, a, omega_minus, t, chi, phi)
+    return clifford_product(clifford_product(h, lam), h_inv)
+
+
 def spin_overlap_transition(phi: float) -> dict[int, float]:
     """Closed Spin lift exp(phi*gamma23) of the 2phi overlap rotation."""
     mask23 = (1 << 2) | (1 << 3)
@@ -271,6 +306,7 @@ def global_patching_audit() -> dict:
         )
 
     overlap_errors = {}
+    pin_overlap_errors = {}
     for phi in phis:
         chi = 0.37
         lam = seam_transition(r0, a, omega_minus, 0.4, chi, phi)
@@ -282,12 +318,28 @@ def global_patching_audit() -> dict:
         overlap_errors[str(phi)] = maxabs(matadd(
             lam_n, matscale(-1.0, conjugate(g_ns, lam_s))
         ))
+        pin_n = chart_pin_seam_lift(r0, a, omega_minus, "north", 0.4, chi, phi)
+        pin_s = chart_pin_seam_lift(r0, a, omega_minus, "south", 0.4, chi, phi)
+        g_spin = spin_overlap_transition(phi)
+        g_spin_inv = {0: g_spin[0], (1 << 2) | (1 << 3): -g_spin[(1 << 2) | (1 << 3)]}
+        pin_s_in_n = clifford_product(clifford_product(g_spin, pin_s), g_spin_inv)
+        pin_overlap_errors[str(phi)] = clifford_difference_norm(pin_n, pin_s_in_n)
 
     g0 = angular_overlap_transition(0.0)
     g2pi = angular_overlap_transition(2.0*math.pi)
     spin_n_2pi = spin_rotation(2.0*math.pi, +1.0)
     spin_s_2pi = spin_rotation(2.0*math.pi, -1.0)
     spin_g_2pi = spin_overlap_transition(2.0*math.pi)
+    monodromy_phi = 0.41
+    chi_mono = 0.37
+    seam_pin = pin_seam_spin_lift(r0, a, omega_minus, 0.4, chi_mono, monodromy_phi)
+    seam_pin_2pi = pin_seam_spin_lift(r0, a, omega_minus, 0.4, chi_mono, monodromy_phi+2.0*math.pi)
+    north_spin_2pi_error = clifford_difference_norm(
+        regularized_spin_transport(r0, a, "north", math.cos(eps), monodromy_phi),
+        regularized_spin_transport(r0, a, "north", math.cos(eps), monodromy_phi+2.0*math.pi))
+    south_spin_2pi_error = clifford_difference_norm(
+        regularized_spin_transport(r0, a, "south", -math.cos(eps), monodromy_phi),
+        regularized_spin_transport(r0, a, "south", -math.cos(eps), monodromy_phi+2.0*math.pi))
     identity_clifford = {0: 1.0}
     minus_identity_clifford = {0: -1.0}
     gamma1 = {1 << 1: 1.0}
@@ -303,6 +355,10 @@ def global_patching_audit() -> dict:
         "north_pole_regularized_spin_transport_phi_dependence": pole_spin_transport_errors["north"],
         "south_pole_regularized_spin_transport_phi_dependence": pole_spin_transport_errors["south"],
         "seam_transition_overlap_cocycle_errors": overlap_errors,
+        "Pin_seam_overlap_cocycle_errors": pin_overlap_errors,
+        "Pin_seam_lift_2pi_periodicity_error": clifford_difference_norm(seam_pin, seam_pin_2pi),
+        "north_regularized_Spin_2pi_periodicity_error": north_spin_2pi_error,
+        "south_regularized_Spin_2pi_periodicity_error": south_spin_2pi_error,
         "SO3_overlap_identity_at_2pi_error": maxabs(matadd(g2pi, matscale(-1.0, identity()))),
         "Spin_N_chart_2pi_is_minus_identity_error": clifford_difference_norm(spin_n_2pi, minus_identity_clifford),
         "Spin_S_chart_2pi_is_minus_identity_error": clifford_difference_norm(spin_s_2pi, minus_identity_clifford),
@@ -370,6 +426,10 @@ if __name__ == "__main__":
     assert patching["north_pole_regularized_spin_transport_phi_dependence"] < 1e-4
     assert patching["south_pole_regularized_spin_transport_phi_dependence"] < 1e-4
     assert max(patching["seam_transition_overlap_cocycle_errors"].values()) < 1e-12
+    assert max(patching["Pin_seam_overlap_cocycle_errors"].values()) < 1e-12
+    assert patching["Pin_seam_lift_2pi_periodicity_error"] < 1e-12
+    assert patching["north_regularized_Spin_2pi_periodicity_error"] < 1e-12
+    assert patching["south_regularized_Spin_2pi_periodicity_error"] < 1e-12
     assert patching["SO3_overlap_identity_at_2pi_error"] < 1e-12
     assert patching["Spin_N_chart_2pi_is_minus_identity_error"] < 1e-12
     assert patching["Spin_S_chart_2pi_is_minus_identity_error"] < 1e-12
