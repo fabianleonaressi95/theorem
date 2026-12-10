@@ -48,6 +48,9 @@ on:
       - "docs/research/PSU_ANTI_TWIN_RADIAL_SCALAR_DOUBLET_NO_GO.md"
       - "scripts/audit_psu_anti_twin_matter_ansatz.py"
       - "tests/test_psu_anti_twin_matter_ansatz.py"
+      - "scripts/audit_psu_scalar_torsion_minisuperspace.py"
+      - "tests/test_psu_scalar_torsion_minisuperspace.py"
+      - "docs/research/PSU_SCALAR_TORSION_MINISUPERSPACE.md"
       - ".github/workflows/psu-frolov-weitzenboeck.yml"
   workflow_dispatch:
 
