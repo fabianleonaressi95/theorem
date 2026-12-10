@@ -12,7 +12,7 @@ There are three mathematically distinct objects in the current repository:
 2. **The AHK object:** the Chow ring of the rank-six Q6 represented matroid / type-A5 braid fan. This is a five-dimensional smooth projective toric situation with a proven Hard Lefschetz and Hodge–Riemann package.
 3. **The Giesler object:** interior Jacobian modules of a nondegenerate Laurent hypersurface in the permutohedral toric fivefold, identified with primitive Hodge components of a smooth projective fourfold.
 
-The second and third objects have a substantial exact bridge in the repository (PR #1228, currently an open PR at the time of this note). The first object remains a separate topological and combinatorial construction. No theorem currently identifies its Artinian/socle algebra with either the AHK Chow ring or a Giesler interior Jacobian module.
+The second and third objects have a substantial exact bridge in the repository (PR #1228, merged into `main` on 10 December 2026). The first object remains a separate topological and combinatorial construction. No theorem currently identifies its Artinian/socle algebra with either the AHK Chow ring or a Giesler interior Jacobian module.
 
 The right strategy is therefore **not** to add more unrelated numerical audits. It is to prove the missing maps and implication lemmas in the dependency chain below, while preserving separate status labels for each object.
 
@@ -122,9 +122,9 @@ Until such data are supplied and proved, mark the comparison OPEN.
 
 The applicability audit is recorded in `research/Q6_S6_NOVIK_SWARTZ_FACE_RING_APPLICABILITY_AUDIT_2026-12-10.md`.
 
-For the actual ambient triangulated S6, the Stanley–Reisner ring has Krull dimension 7 and an l.s.o.p. has seven linear forms. Conditional on the exact complex being an orientable rational homology 6-sphere, Novik–Swartz Theorems 1.3–1.4 imply that the lower socle components of the Artinian reduction vanish and the Artinian reduction itself is Gorenstein (socle degree 7). Thus the Novik–Swartz lower-socle correction is trivial for the S6 sphere.
+For the actual ambient triangulated S6, the Stanley–Reisner ring has Krull dimension 7. The ambient construction is now fixed as the suspension of the recursively face-centred boundary of the 6-cube, with exact f-vector `(538, 9288, 54832, 153600, 222720, 161280, 46080)` and h-vector `(1, 531, 6081, 16427, 16427, 6081, 531, 1)`. A rational 7×538 l.s.o.p. is committed with column `v` equal to `(1,v+1,...,(v+1)^6)^T`; all 46,080 facet restrictions have nonzero Vandermonde determinants (exact CI audit, five regression tests passed). Since this is a combinatorial S6, Novik–Swartz Theorems 1.3–1.4 now give a **PROVED** structural conclusion: the lower socle components vanish and the Artinian reduction is Gorenstein of socle degree 7.
 
-This does **not** prove the S6 Lefschetz maps, biased Poincaré pairings, or railway. The 304-vertex face-centre republic is only the 2-dimensional core and must not be used as the ambient S6 face ring. The exact ambient f-vector/h-vector and a rational l.s.o.p. matrix have not yet been frozen in this audit.
+This does **not** prove the S6 Lefschetz maps, biased Poincaré pairings, or railway. The 304-vertex face-centre republic is only the 2-dimensional core and must not be used as the ambient S6 face ring. Explicit quotient bases, multiplication matrices and a degree functional remain to be computed.
 
 The separate M3 manifold has nonzero lower socle predicted by the same theorem: for \\(\\#^{129}(S^1\\times S^2)\\), the l.s.o.p. socle dimensions in degrees 2, 3, 4 are 774, 516, 1 respectively. This is a separate algebraic task and cannot be substituted for S6.
 
