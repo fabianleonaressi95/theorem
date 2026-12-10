@@ -2,7 +2,7 @@
 
 **Date:** 10 December 2026  
 **Classification:** exact finite-dimensional theorem for a unitary link; conditional physical interpretation.  
-**Status:** the two-sheet transfer involution and its evolution are **PROVED**. A scalar \(U(1)\) link acting in one common charge sector cannot induce nontrivial permutations of the 64 Q6 labels; this is an **EXACT_NO_GO** under the stated representation hypothesis. Six physical Q6 involutions remain **OPEN**.
+**Status:** the two-sheet transfer involution and its evolution are **PROVED**. The impossibility of obtaining nontrivial Q6-label permutations from a common-charge scalar \(U(1)\) link is **PROVED under the stated representation hypothesis**. Six physical Q6 involutions remain **OPEN**.
 
 ## 1. Why the link must be tested before assigning Q6 flips
 
@@ -123,7 +123,7 @@ A single \(U(1)\) link supplies one relative sheet-transfer channel. It does not
 | Exact exponential and perfect sheet transfer at \(t_*\) | **PROVED** |
 | Common-charge scalar \(U(1)\) link acts trivially on Q6 projective labels | **PROVED** |
 | Scalar link preserves all four declared sectors, including dimension 49 | **PROVED** |
-| One scalar link derives six internal Q6 involutions | **FALSE under the stated hypothesis** |
+| One scalar link derives six internal Q6 involutions | **PROVED IMPOSSIBLE under the stated hypothesis** |
 | Non-Abelian or multi-channel PSU dynamics derives six regular involutions | **OPEN** |
 | Physical identification of the 64 labels with PSU aggregate states | **OPEN** |
 
