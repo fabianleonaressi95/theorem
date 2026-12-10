@@ -24,5 +24,5 @@ class TestQ6PLEmbeddingImageChow(unittest.TestCase):
         o=self.cert["Chow_obstruction"]
         self.assertTrue(o["source_degree_2_nonzero"])
         self.assertTrue(o["target_degree_4_zero"])
-        self.assertIn("impossible",o["conclusion"])
+        self.assertIn("none can be injective",o["conclusion"])
 if __name__=="__main__": unittest.main()
