@@ -126,6 +126,27 @@ targets = [
 diagonal_residuals = [sp.simplify(x-y) for x, y in zip(mixed, targets)]
 assert all(value == 0 for value in diagonal_residuals), diagonal_residuals
 
+# Smooth-even throat: the radial equation is an additional constraint.
+C0, V0, A10, a10, b10 = sp.symbols("C0 V0 A10 a10 b10", nonzero=True)
+radial_throat = -V0
+tt_throat = C0*(a10+b10)-V0
+xx_throat = C0*(A10+b10)-V0
+yy_throat = C0*(A10+a10)-V0
+assert sp.solve([radial_throat, tt_throat, xx_throat, yy_throat],
+                [V0, A10, a10, b10], dict=True) == [
+                    {V0: 0, A10: 0, a10: 0, b10: 0}
+                ]
+
+r0, R, c1, c2 = sp.symbols("r0 R c1 c2", positive=True)
+r_profile = sp.sqrt(r0**2+l**2)
+H1_profile, H2_profile = c1*r_profile, c2*(R+r_profile)
+a_profile = sp.diff(H1_profile, l)/H1_profile
+b_profile = sp.diff(H2_profile, l)/H2_profile
+a_profile_throat = sp.simplify(sp.diff(a_profile, l).subs(l, 0))
+b_profile_throat = sp.simplify(sp.diff(b_profile, l).subs(l, 0))
+assert sp.simplify(a_profile_throat-1/r0**2) == 0
+assert sp.simplify(b_profile_throat-1/(r0*(R+r0))) == 0
+
 Vphi = sp.diff(sp.Function("V")(sp.Symbol("z")), sp.Symbol("z")).subs(
     sp.Symbol("z"), phi
 )
@@ -148,3 +169,4 @@ print("PASS: four diagonal components reduce to E^t_t, E^l_l, E^x_x, E^y_y.")
 print("PASS: E^t_t, E^x_x, E^y_y reproduce the three gauge-fixed metric equations.")
 print("PASS: E^l_l is the radial Hamiltonian constraint omitted by fixing g_ll=1 before variation.")
 print("PASS: radial Bianchi identity = phi' * scalar-equation residual.")
+print("PASS: smooth-even nondegenerate throat no-go for the fixed T2 profile.")
