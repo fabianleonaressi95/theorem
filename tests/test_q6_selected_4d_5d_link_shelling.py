@@ -25,6 +25,12 @@ class Q6Selected4D5DLinkShellingTests(unittest.TestCase):
         index = ShellingIndex((first, second))
         self.assertIsNone(index.greedy_shelling_length({first, second}))
 
+    def test_greedy_does_not_use_unselected_bridge_simplices(self):
+        selected = {(0, 1, 2), (3, 4, 5)}
+        bridge = (1, 2, 3)
+        index = ShellingIndex((*selected, bridge))
+        self.assertIsNone(index.greedy_shelling_length(selected))
+
     def test_single_simplex_is_a_shelling(self):
         simplex = (0, 1, 2, 3, 4, 5)
         index = ShellingIndex((simplex,))
