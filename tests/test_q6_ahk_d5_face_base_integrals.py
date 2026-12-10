@@ -38,8 +38,8 @@ class Q6D5FaceBaseIntegralTests(unittest.TestCase):
         payload = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(len(payload["faces"]), 31)
         self.assertEqual(payload["summary"]["proper_nonempty_face_integrals"], 30)
-        self.assertEqual(payload["summary"]["exact_formula_count"], 16)
-        self.assertEqual(payload["summary"]["numeric_qmc_count"], 15)
+        self.assertEqual(payload["summary"]["exact_formula_count"], 26)
+        self.assertEqual(payload["summary"]["numeric_qmc_count"], 5)
         self.assertFalse(payload["summary"]["interval_certified"])
         self.assertFalse(payload["summary"]["riesz_coefficients_computed"])
 
