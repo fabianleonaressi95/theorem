@@ -159,3 +159,10 @@ This is a reformulation of the open existence problem, not a proved identificati
 - **PROVED:** the AHK comparison requires the boxed Eulerian multiplication-rank profile.
 - **OPEN:** existence of \(\eta\) with that profile.
 - **OPEN:** identification of the resulting quotient with the AHK Chow ring.
+
+
+## References
+
+- J. Giesler, *Jacobian rings and the infinitesimal Torelli Theorem*, arXiv:2601.17765v5 (2026), Definition 2.5 and Remark 2.6 for \(D_f^k\) and the duality with the full Batyrev ring; Proposition 3.4 for the additional face contributions defining \(R_{\mathrm{Int},f}\).
+- V. I. Danilov, *The geometry of toric varieties*, Russian Mathematical Surveys 33 (1978), 97–154; and R. P. Stanley, *Hilbert functions of graded algebras*, Advances in Mathematics 28 (1978), 57–83, for the canonical-module description of normal affine semigroup rings.
+- K. Adiprasito, J. Huh, E. Katz, *Hodge theory for combinatorial geometries*, Annals of Mathematics 188 (2018), 381–452, for the matroid Chow ring and its Poincaré-duality structure.
