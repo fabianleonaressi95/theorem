@@ -1,7 +1,7 @@
 # PSU–Anti-Twin throat: tetrad transition, inertial-connection matching and Pin lift
 
 **Date:** 10 December 2026  
-**Status:** exact one-sided coframe transition and exact gauge-covariant construction of the seam map; numerical boundary mismatch audit. The path-ordered transition is specified exactly, but its global angular-chart realization and a single global tetrad remain to be certified.
+**Status:** exact local seam map; explicit north/south angular-chart cocycle and single-valued Pin overlap lift; numerical regularity audit at both poles. A single global tetrad through the throat and the interface dynamics remain open.
 
 ## 1. Physical coframe transition
 
@@ -159,7 +159,82 @@ With \(\gamma^{ij}=\frac12[\gamma^i,\gamma^j]\), the corresponding local Pin lif
 \]
 The two exponentials are the Spin lifts of the proper spatial transports; the single \(\gamma^1\) factor places the seam transition in the orientation-reversing Pin component.
 
-The executable audit checks these equations by centered finite differences at a nontrivial benchmark point. This is a local closed form in the chosen angular chart; the north/south chart and the \(2\pi\) Spin central sign must still be handled for a global Pin-bundle transition.
+### North/south angular charts and the overlap cocycle
+
+Write \(\chi=\cos\theta\). The polar frame used above is singular at both poles, so use two regularizing frame gauges
+\[
+h_N(\varphi)=e^{\varphi J_{23}},\qquad
+h_S(\varphi)=e^{-\varphi J_{23}}.
+\]
+For the parallel frame \(U_\Sigma\), define
+\[
+U_N=h_NU_\Sigma,\qquad U_S=h_SU_\Sigma.
+\]
+At the north pole,
+\[
+A_\varphi\longrightarrow J_{23},\qquad
+\alpha\longrightarrow+\frac{\pi}{2},
+\]
+so
+\[
+U_N\longrightarrow e^{\frac{\pi}{2}J_{12}},
+\]
+independently of \(\varphi\). At the south pole,
+\[
+A_\varphi\longrightarrow-J_{23},\qquad
+\alpha\longrightarrow-\frac{\pi}{2},
+\]
+and
+\[
+U_S\longrightarrow e^{-\frac{\pi}{2}J_{12}},
+\]
+also independently of \(\varphi\). The apparent polar-frame singularity is therefore removed in the corresponding regular chart.
+
+On the annular overlap, the exact north-to-south transition is
+\[
+\boxed{
+G_{NS}=h_Nh_S^{-1}=e^{2\varphi J_{23}}.
+}
+\]
+It is single-valued:
+\[
+G_{NS}(0)=G_{NS}(2\pi)=I.
+\]
+The two local seam maps are
+\[
+\Lambda_N=h_N\Lambda_\Sigma h_N^{-1},\qquad
+\Lambda_S=h_S\Lambda_\Sigma h_S^{-1},
+\]
+and satisfy the exact overlap cocycle
+\[
+\boxed{\Lambda_N=G_{NS}\Lambda_SG_{NS}^{-1}.}
+\]
+The regularized connection is \(A^{N,S}=h_{N,S}Ah_{N,S}^{-1}-dh_{N,S}h_{N,S}^{-1}\). In local Cartesian polar coordinates \((x_N,y_N)=(\rho_N\cos\varphi,\rho_N\sin\varphi)\) and \((x_S,y_S)=(\rho_S\cos\varphi,\rho_S\sin\varphi)\), the audit checks that its coefficients have finite, azimuth-independent limits as \(\rho_N\to0\) and \(\rho_S\to0\).
+
+### Spin and Pin monodromy
+
+The local Spin lifts of the two regularizing gauges are
+\[
+\widetilde h_N=e^{\frac{\varphi}{2}\gamma^{23}},\qquad
+\widetilde h_S=e^{-\frac{\varphi}{2}\gamma^{23}}.
+\]
+Each local gauge lift changes sign when \(\varphi\mapsto\varphi+2\pi\). The overlap lift, however, is
+\[
+\boxed{
+\widetilde G_{NS}
+=\widetilde h_N\widetilde h_S^{-1}
+=e^{\varphi\gamma^{23}},
+\qquad
+\widetilde G_{NS}(2\pi)=+I.
+}
+\]
+Thus the two local central signs cancel in the transition function. Since \(\gamma^1\) commutes with \(\gamma^{23}\), the Pin reflection lift is compatible with the overlap cocycle:
+\[
+[\widetilde G_{NS},\gamma^1]=0.
+\]
+This certifies the angular overlap and its \(2\pi\) monodromy. It does **not** prove the existence of one globally smooth tetrad through the two-sheet throat: the two-patch atlas is the global object, and the throat gluing remains orientation reversing.
+
+The executable audit checks these equations by centered finite differences at a nontrivial benchmark point. This is a local closed form in the chosen angular chart; the global angular charts and their Spin/Pin monodromy are handled by the two-patch cocycle above.
 
 For a path \(\gamma:p_0\to p\), let \(U_\pm(\gamma)\) be the parallel transports defined by
 \[
@@ -190,7 +265,10 @@ The tests certify:
 - the Pin\(^+\) reflection algebra in the Clifford convention;
 - the exact one-sided throat connection coefficients;
 - a nonzero generic mismatch for the constant reflection alone;
-- the correct first-order gauge equation for the nonconstant transition.
+- the correct first-order gauge equation for the nonconstant transition;
+- regular north/south parallel frames and finite pole limits in local Cartesian coordinates;
+- the exact overlap cocycle (G_{NS}=e^{2\varphi J_{23}}) for the seam map;
+- cancellation of the two local Spin central signs and single-valuedness of the Pin overlap lift.
 
 | Claim | Status |
 |---|---|
@@ -200,8 +278,10 @@ The tests certify:
 | Constant \(P\) alone matches both inertial connections | **FALSE**, explicit mismatch |
 | Path-ordered \(\Lambda_\Sigma=U_-PU_+^{-1}\) solves the matching equation | **PROVED**, flat-connection transport identity |
 | Closed-form local seam transition solves all three matching equations | **PROVED**, flatness identities and closed-form integration; finite-difference regression |
-| Global angular-chart / Pin bundle realization | **OPEN** |
+| North/south angular atlas and SO(3) overlap cocycle | **PROVED**, explicit gauge transition |
+| Spin overlap lift and (2\pi) monodromy | **PROVED**, local central signs cancel |
+| One globally smooth single reference tetrad through the throat | **OPEN** |
 | A globally smooth single reference tetrad through the throat | **OPEN** |
 | Interface matter current and six Q6 involutions | **OPEN** |
 
-**Conclusion.** The throat reflection and its Pin lift are fixed. The inertial connections require the nonconstant transition; on a regular throat chart it is now given in closed form and checked in all three coordinate directions. This is the correct geometric bridge to compute next; it does not yet imply a physical charge-transfer law or six transformations of the 64 Q6 states.
+**Conclusion.** The throat reflection and its Pin lift are fixed. The inertial connections require the nonconstant transition; it is now given in closed form, patched across regular north/south charts, and its Spin/Pin overlap monodromy is certified. This is the correct geometric bridge to compute next; it does not yet imply a physical charge-transfer law or six transformations of the 64 Q6 states.
