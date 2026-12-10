@@ -147,7 +147,7 @@ def main():
         }
     }
     Path("q6_graphic_matroid_low_rank_flats.json").write_text(
-        json.dumps(result, indent=2) + "\\n"
+        json.dumps(result, indent=2) + "\n"
     )
     print(json.dumps(result, indent=2))
 
