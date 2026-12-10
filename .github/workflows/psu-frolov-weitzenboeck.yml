@@ -31,8 +31,19 @@ on:
       - "tests/test_psu_scalar_torsion_minisuperspace.py"
       - "docs/research/PSU_SCALAR_TORSION_MINISUPERSPACE.md"
       - "docs/research/PSU_COVARIANT_SCALAR_TORSION_FIELD_EQUATIONS.md"
+      - "scripts/audit_psu_scalar_torsion_full_components.py"
+      - "tests/test_psu_scalar_torsion_full_components.py"
+      - "docs/research/PSU_COVARIANT_SCALAR_TORSION_FIELD_EQUATIONS.md"
+      - "scripts/audit_psu_scalar_torsion_full_components.py"
+      - "tests/test_psu_scalar_torsion_full_components.py"
       - "scripts/audit_psu_covariant_scalar_torsion.py"
+      - "scripts/audit_psu_scalar_torsion_full_components.py"
+      - "tests/test_psu_scalar_torsion_full_components.py"
       - "tests/test_psu_covariant_scalar_torsion.py"
+      - "scripts/audit_psu_scalar_torsion_full_components.py"
+      - "tests/test_psu_scalar_torsion_full_components.py"
+      - "scripts/audit_psu_scalar_torsion_full_components.py"
+      - "tests/test_psu_scalar_torsion_full_components.py"
       - ".github/workflows/psu-frolov-weitzenboeck.yml"
   pull_request:
     paths:
@@ -102,4 +113,6 @@ jobs:
           python -m unittest tests.test_psu_healthy_matter_nec_no_go
           python -m unittest tests.test_psu_scalar_torsion_minisuperspace
           python -m unittest tests.test_psu_covariant_scalar_torsion
+          python scripts/audit_psu_scalar_torsion_full_components.py
+          python -m unittest tests.test_psu_scalar_torsion_full_components
           python -m unittest tests.test_psu_3p1_t2_ultrastatic_source
