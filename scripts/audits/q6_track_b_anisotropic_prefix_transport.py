@@ -22,37 +22,31 @@ def _spd_inverse_sqrt(g, floor):
         raise ValueError(f"Gram matrix is not positive definite: lambda_min={w.min():.6e}")
     return (v / np.sqrt(w)[None, :]) @ v.T, w
 
-def anisotropy_persistence_bound(reference_h, current_h, *, tolerance=1e-12):
-    """Certify non-isotropy relative to a fixed archive-coefficient gauge.
+def anisotropy_persistence_bound(reference_operator, current_operator, *, tolerance=1e-12):
+    """Certify non-isotropy in one fixed archive coefficient basis.
 
-    The certificate is conditional on both matrices being expressed in the
-    same declared coefficient gauge. It uses
-      ||dev(H_r)||_F >= ||dev(H_*)||_F - ||dev(H_r-H_*)||_F.
+    Operators are T=G^{-1}K, where G is the sector mass Gram and K
+    its Hodge-energy Gram. T need not be Euclidean-symmetric, but T is
+    scalar iff the corresponding generalized Hodge operator is isotropic.
     """
-    href, hcur = _sym(reference_h), _sym(current_h)
-    if href.shape != (3, 3) or hcur.shape != (3, 3):
-        raise ValueError("anisotropy persistence requires two 3x3 matrices")
+    tref = np.asarray(reference_operator, dtype=float)
+    tcur = np.asarray(current_operator, dtype=float)
+    if tref.shape != (3, 3) or tcur.shape != (3, 3):
+        raise ValueError("anisotropy persistence requires two 3x3 operators")
     identity = np.eye(3)
-    dev_ref = href - np.trace(href) / 3.0 * identity
-    delta = hcur - href
+    dev_ref = tref - np.trace(tref) / 3.0 * identity
+    delta = tcur - tref
     dev_delta = delta - np.trace(delta) / 3.0 * identity
     dev_norm = float(np.linalg.norm(dev_ref, "fro"))
     perturbation = float(np.linalg.norm(dev_delta, "fro"))
     lower = dev_norm - perturbation
-    eig_ref = np.linalg.eigvalsh(href)
-    spectral_gap = float(eig_ref[-1] - eig_ref[0])
-    delta_op = float(np.linalg.norm(delta, 2))
-    gap_lower = spectral_gap - 2.0 * delta_op
     return {
         "status": "CERTIFIED_NONISOTROPIC" if lower > tolerance else "NOT_CERTIFIED",
         "reference_deviatoric_frobenius": dev_norm,
         "deviatoric_perturbation_frobenius": perturbation,
         "deviatoric_norm_lower_bound": lower,
-        "reference_spectral_spread": spectral_gap,
-        "twice_operator_perturbation": 2.0 * delta_op,
-        "spectral_spread_lower_bound": gap_lower,
         "tolerance": float(tolerance),
-        "comparison_gauge": "fixed archive coefficient gauge; symmetric mass whitening",
+        "comparison_gauge": "fixed archived J_A/J_B coefficient basis; T=G^{-1}K",
     }
 
 
@@ -94,7 +88,9 @@ def _sector_summary(y, mass, stiffness, floor, rank_tol):
             "anisotropy_det_D": float(np.linalg.det(dev)),
             "relative_anisotropy": float(np.linalg.norm(dev, "fro") /
                                          max(np.linalg.norm(h, "fro"), 1e-30)),
-            "H": h.tolist(), "_Z": z}
+            "H": h.tolist(),
+            "coefficient_operator": np.linalg.solve(gram, y.T @ stiffness @ y).tolist(),
+            "_Z": z}
 
 def load_archive_q6_edge_frame(rgs_bundle, a13_bundle):
     """Build the Q6 edge frame from the archive nodal displacement modes."""
@@ -172,9 +168,9 @@ def audit_prefixes(y_coarse, transfer_1, prefixes, *, expected_prefixes=305,
         else:
             row["joint_status"] = "JOINT_SECTOR_DEGENERATE"
         rows.append(row)
-    # Compare each sector to its first active prefix in the declared
-    # symmetric-whitened archive coefficient gauge. This is a perturbation
-    # certificate, not a claim that the Hodge matrices are invariant.
+    # Compare generalized Hodge operators T=G^{-1}K in the fixed archived
+    # coefficient basis. This avoids comparing matrices in changing
+    # prefixwise mass-whitened orthonormal bases.
     for sector in ("A", "B"):
         reference = next((x for x in rows if x[sector].get("status") == "ACTIVE"), None)
         if reference is None:
@@ -183,13 +179,13 @@ def audit_prefixes(y_coarse, transfer_1, prefixes, *, expected_prefixes=305,
                     "status": "OPEN_NO_ACTIVE_REFERENCE"
                 }
             continue
-        href = np.asarray(reference[sector]["H"], dtype=float)
+        href = np.asarray(reference[sector]["coefficient_operator"], dtype=float)
         for x in rows:
             if x[sector].get("status") != "ACTIVE":
                 result = {"status": "OPEN_SECTOR_DEGENERATE"}
             else:
                 result = anisotropy_persistence_bound(
-                    href, np.asarray(x[sector]["H"], dtype=float),
+                    href, np.asarray(x[sector]["coefficient_operator"], dtype=float),
                     tolerance=1e-12,
                 )
             x.setdefault("anisotropy_persistence", {})[sector] = {
