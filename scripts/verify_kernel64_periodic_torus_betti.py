@@ -84,6 +84,91 @@ def compose_is_zero(left, right):
     return True
 
 
+
+def add_chains(*chains):
+    """Add sparse cellular chains, dropping zero coefficients."""
+    result = {}
+    for chain in chains:
+        for cell, coefficient in chain.items():
+            result[cell] = result.get(cell, 0) + coefficient
+    return {cell: coefficient for cell, coefficient in result.items() if coefficient}
+
+
+def boundary_chain(chain):
+    """Apply the cellular boundary to a sparse chain."""
+    result = {}
+    for cell, coefficient in chain.items():
+        for face, face_coefficient in boundary_of_cell(cell).items():
+            result[face] = result.get(face, 0) + coefficient * face_coefficient
+    return {cell: coefficient for cell, coefficient in result.items() if coefficient}
+
+
+def coordinate_loop(axis: int, fixed: tuple[int, int, int]):
+    """Positive coordinate C4 loop, with the other two coordinates fixed."""
+    assert 0 <= axis < 3 and len(fixed) == 3
+    return {
+        ((axis,), tuple((edge if coordinate == axis else fixed[coordinate])
+                        for coordinate in range(3))): 1
+        for edge in range(4)
+    }
+
+
+def cylinder_strip(axis: int, transverse: int, fixed: tuple[int, int, int],
+                   transverse_start: int):
+    """A product-square strip whose boundary is L_start - L_(start+1)."""
+    assert axis != transverse
+    squares = {}
+    for edge in range(4):
+        indices = [fixed[0], fixed[1], fixed[2]]
+        indices[axis] = edge
+        indices[transverse] = transverse_start
+        square = (tuple(sorted((axis, transverse))), tuple(indices))
+        squares[square] = 1
+    return squares
+
+
+def verify_all_48_attaching_loops():
+    """Verify every added face boundary and an explicit cylinder to its base loop."""
+    verified = 0
+    for axis in range(3):
+        transverse_axes = [k for k in range(3) if k != axis]
+        base_loop = coordinate_loop(axis, (0, 0, 0))
+        assert not boundary_chain(base_loop)
+
+        for first in range(4):
+            for second in range(4):
+                target_list = [0, 0, 0]
+                target_list[transverse_axes[0]] = first
+                target_list[transverse_axes[1]] = second
+                target = tuple(target_list)
+                loop = coordinate_loop(axis, target)
+                assert not boundary_chain(loop)
+
+                # Move one transverse coordinate at a time. A positively
+                # oriented square strip has boundary L_q - L_(q+1), so
+                # negate it to obtain L_(q+1) - L_q.
+                homology_cylinder = {}
+                current = [0, 0, 0]
+                for transverse, destination in (
+                    (transverse_axes[0], first),
+                    (transverse_axes[1], second),
+                ):
+                    for q in range(destination):
+                        strip = cylinder_strip(axis, transverse, tuple(current), q)
+                        homology_cylinder = add_chains(
+                            homology_cylinder,
+                            {cell: -coefficient for cell, coefficient in strip.items()},
+                        )
+                        current[transverse] = q + 1
+
+                difference = add_chains(loop, {c: -v for c, v in base_loop.items()})
+                assert boundary_chain(homology_cylinder) == difference
+                verified += 1
+    assert verified == 48
+    return verified
+
+
+
 def main():
     d1, d2, d3 = (boundary_matrix(k) for k in (1, 2, 3))
     assert compose_is_zero(d1, d2)
@@ -100,6 +185,10 @@ def main():
     b3 = chain_ranks[3] - ranks[3]
 
     assert (b0, b1, b2_skeleton, b2_full, b3) == (1, 3, 66, 3, 1)
+
+    # Construct and verify all 48 coordinate loops and explicit product-square
+    # cylinders proving that each family represents one H1(T^3) generator.
+    verified_loops = verify_all_48_attaching_loops()
 
     # The 48 within-pair Q6 faces attach along 16 parallel copies of
     # each of the three coordinate generators of H1(T^3).
@@ -120,6 +209,7 @@ def main():
     print("boundary_ranks =", ranks)
     print("2-skeleton Betti (b0,b1,b2) =", (b0, b1, b2_skeleton))
     print("full T3 Betti (b0,b1,b2,b3) =", (b0, b1, b2_full, b3))
+    print("explicit attaching loops checked =", verified_loops)
     print("48-face attaching-map rank =", attaching_rank)
     print("kernel rank =", attaching_kernel_rank)
     print("Q6 2-skeleton Betti (b0,b1,b2) =", (b0, q6_b1, q6_b2))
