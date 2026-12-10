@@ -89,9 +89,13 @@ def build_report():
     # Every new relative barycentre b_sigma sees exactly sigma intersect Gamma.
     # This is a face of Gamma by fullness, including the empty face.
     new_vertex_gamma_neighbours = Counter()
+    clique_pair_checks = 0
     for sigma in schedule:
         gamma_part = tuple(v for v in sigma if v in GAMMA_VERTICES)
         assert not gamma_part or gamma_part in gamma_faces, sigma
+        for pair in combinations(gamma_part, 2):
+            assert tuple(sorted(pair)) in gamma_faces, (sigma, pair)
+            clique_pair_checks += 1
         new_vertex_gamma_neighbours[len(gamma_part)] += 1
 
     # Every original edge joining Gamma to an external S-vertex is in the
@@ -106,10 +110,14 @@ def build_report():
     assert len(ORDER) == 304 and len(set(ORDER)) == 304
     assert set(ORDER) == GAMMA_VERTICES
     total_new_vertices = len(schedule)
+    external_vertices = {v for facet in facets for v in facet if v not in GAMMA_VERTICES}
+    nonadjacent_pairs = (304 * 303 // 2) - 1152
+    assert nonadjacent_pairs == 44904
     return {
         "status": "EXACT_CERTIFICATE_RELATIVE_STELLAR_STAR_SEPARATION",
         "ambient_hypersurface": "equatorial combinatorial S5 in the Q6 suspension S6",
         "equatorial_facets": len(facets),
+        "external_original_vertices": len(external_vertices),
         "republic": {
             "vertices": 304,
             "edges": 1152,
@@ -127,6 +135,8 @@ def build_report():
         },
         "new_vertex_gamma_neighbour_counts": dict(sorted(new_vertex_gamma_neighbours.items())),
         "all_new_vertex_gamma_neighbour_sets_are_faces_of_Gamma": True,
+        "new_vertex_gamma_neighbour_pair_checks": clique_pair_checks,
+        "nonadjacent_republic_vertex_pairs": nonadjacent_pairs,
         "all_old_external_vertices_have_no_Gamma_neighbours": True,
         "star_separation": (
             "For every nonedge {v,w} of Gamma, st(v) intersect st(w) "
