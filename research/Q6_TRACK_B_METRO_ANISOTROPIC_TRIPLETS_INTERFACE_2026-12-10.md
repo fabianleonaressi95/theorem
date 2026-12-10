@@ -227,3 +227,12 @@ This document does **not** claim:
 - a continuum limit, a new representation, or a proof of Adiprasito's Theorem 9.2.
 
 The geometric/cochain transfer and the combinatorial 305-stage edge filtration are constructed. The archive-backed prefix rank replay is still OPEN, as are actual prefix Hodge/mass assembly and the PL manifold, collapse, boundary, terminal-link, and homology gates. Link screens remain subordinate diagnostics.
+
+
+## 8. Theorem card
+
+The formal statements and proofs governing this interface are collected in
+[Q6 Track B — theorems on anisotropic triplet transport](../theorems/Q6_TRACK_B_ANISOTROPIC_TRIPLETS_TRANSPORT_2026-12-10.md).
+The card separates the exact line-integral and cochain-transfer constructions,
+the rank/Gram criteria, the conditional FEEC energy-excess identity, and the
+still-open archive-backed prefix/Hodge and PL obligations.
