@@ -201,3 +201,95 @@ PR #846 established finite-level Hodge-energy pullback identities and a positive
 5. **Formal target C:** define the PSU–Anti-Twin recursive map and test (7), then derive throat junction conditions from a specified action.
 
 No particle spectrum, Einstein limit, continuum convergence, physical PSU dynamics, or URRT/RGS equivalence is claimed by this increment.
+
+
+## IV. Gauge-covariant Q6 derivative and discrete continuity theorem
+
+### IV.1 Link variables and covariant incidence
+
+Orient each Q6 edge e=(u,v) by the canonical 0-to-1 coordinate orientation and assign a U(1) link variable
+[
+U_{uv}=e^{ia_{uv}}.
+]
+Define the covariant incidence operator
+[
+(B_Upsi)_{uv}=psi_v-U_{uv}psi_u,
+qquad L_U=B_U^dagger B_U.
+	ag{8}
+]
+For a vertex gauge transformation (g_v=e^{ichi_v}), transform
+[
+psi'_v=g_vpsi_v,qquad
+U'_{uv}=g_vU_{uv}overline{g_u}.
+	ag{9}
+]
+Then (B_{U'}psi'=G B_Upsi) on edge space, and
+[
+L_{U'}=G L_U G^dagger.
+	ag{10}
+]
+Thus (8) is gauge-covariant, while (L_U) is Hermitian and positive semidefinite. The implementation uses complex floating-point link variables, so (10) is tested to numerical tolerance; the identities are algebraic.
+
+### IV.2 Gauge-invariant edge current and local continuity
+
+For the evolution
+[
+ddotpsi+kappa L_Upsi
++m^2psi-alpha|psi|^2psi+eta|psi|^4psi=0,
+	ag{11}
+]
+with fixed time-independent links, define the vertex charge density
+[
+q_v=operatorname{Im}(overline{psi_v}dotpsi_v)
+]
+and the oriented edge current
+[
+J_{u	o v}=kappaoperatorname{Im}
+(overline{psi_v}U_{uv}psi_u).
+	ag{12}
+]
+Let (operatorname{div}J) use the convention that an oriented edge contributes (-J) at its tail and (+J) at its head. Direct expansion of (B_U^dagger B_U) gives
+[
+oxed{dot q+operatorname{div}J=0.}
+	ag{13}
+]
+The onsite terms contribute no imaginary part because they are real multiples of (psi_v). The current (12) is gauge invariant under (9). Summing (13) over vertices cancels every edge contribution, giving conservation of total U(1) charge.
+
+**PROVED:** (13) for the finite graph, fixed unitary links, and the stated differentiable dynamics. This is a finite-dimensional Noether/continuity identity, not a continuum-limit result.
+
+### IV.3 Two-sector exchange theorem
+
+Take two identical sectors with the same (L_U), coefficients, and reciprocal real coupling (mu):
+[
+ddotpsi_pm+kappa L_Upsi_pm
++m^2psi_pm-alpha|psi_pm|^2psi_pm
++eta|psi_pm|^4psi_pm
++mu(psi_pm-psi_mp)=0.
+	ag{14}
+]
+Let (S(psi_+,psi_-)=(psi_-,psi_+)). Because both sector operators and parameters are identical and the coupling is symmetric, the vector field (F) satisfies
+[
+Fcirc S=Scirc F.
+	ag{15}
+]
+The velocity-Verlet update built from this vector field also commutes with S, since each kick and drift is exchange-equivariant. Therefore the exchange commutator vanishes exactly as an algebraic identity for the defined discrete map (up to floating-point roundoff in its implementation).
+
+The common global U(1) symmetry yields conservation of the *total* charge
+[
+Q_{mathrm{tot}}=sum_voperatorname{Im}
+left(overline{psi_{+,v}}dotpsi_{+,v}
++overline{psi_{-,v}}dotpsi_{-,v}ight).
+	ag{16}
+]
+The inter-sector coupling can transfer charge between sectors; separate sector charges are not generally conserved. The Verlet implementation preserves (16) to roundoff in the deterministic regression run.
+
+**PROVED:** exchange equivariance and continuous total-charge conservation for (14), assuming identical sector data and real symmetric coupling.  
+**NUMERIC:** the finite-step implementation's charge drift and exchange test.
+
+### IV.4 Scope and physical limitation
+
+The link field (U_{uv}) is an external, time-independent lattice connection in this experiment. No gauge-field equation, plaquette dynamics, gravitational tetrad equation, teleparallel field equation, or throat junction condition is derived here. To couple the PSU–Anti-Twin geometry dynamically, the links and metric/coframe variables must be included in a specified action and varied together. The two sectors must also be assigned matching gauge data, or an explicit exchange map between their gauge bundles.
+
+### IV.5 Reproduction
+
+The audit script now includes gauge-covariant incidence, the Hermitian graph Laplacian, the gauge-invariant edge current, its vertex divergence, and a symmetric two-sector Verlet map. Regression tests cover (10), positive semidefiniteness, (13), exchange equivariance, and total-charge preservation.
