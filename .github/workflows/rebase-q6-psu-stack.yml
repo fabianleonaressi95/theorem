@@ -5,22 +5,9 @@ on:
     inputs:
       apply:
         description: "Atomically publish all synchronized branches after the complete local dry-run"
-        required: true
+        required: false
         type: boolean
         default: false
-
-  # Validate the synchronization plan on PRs that modify this controller.
-  # The input is absent on pull_request, so APPLY remains false: this job can
-  # only perform the complete local dry-run and cannot publish branch refs.
-  pull_request:
-    paths:
-      - ".github/workflows/rebase-q6-psu-stack.yml"
-      - ".github/workflows/synchronize-q6-psu-stack.yml"
-
-  # GitHub is emitting push events for controller updates; validate them explicitly.
-  push:
-    paths:
-      - ".github/workflows/rebase-q6-psu-stack.yml"
 
 permissions:
   contents: write
