@@ -1,7 +1,7 @@
 # T242 — Covariance-mediated barycentric response and the Johnson-surface H¹ map
 
 **Status:** EXACT_CERTIFICATE — exact rational audit and strengthened CI assertions pass for the finite construction specified in this card.  
-**Depends on:** T171/T218 (gradient–barycenter susceptibility), T201 (49-dimensional Q6 mixed sector), T228 (Johnson surface), T241 (vertex-gradient obstruction).  
+**Depends on:** [T171](T171-covariance-mediated-barycentric-response-law.md) (covariance-mediated barycentric response), [T218](T218-q6-gradient-barycenter-dual-susceptibility.md) (Q6 susceptibility application), [T201](T201-q6-kernel-mixed-identification.md) (49-dimensional Q6 mixed sector), [T228](T228-nonorientable-johnson-surface.md) (Johnson surface), [T241](T241-johnson-mixed-h1-representation.md) (vertex-gradient obstruction).  
 **Audit:** `audits/q6_t242_barycentric_response_johnson_h1.py`.  
 **Tests:** `tests/test_q6_t242_barycentric_response_johnson_h1.py`.
 
