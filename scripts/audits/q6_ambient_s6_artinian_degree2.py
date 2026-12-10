@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Exact degree-2 Artinian reduction certificate for the ambient Q6 S6.
+
+R=Q[Delta_6]/(theta_0,...,theta_6), using the explicit Vandermonde l.s.o.p.
+The degree-2 face-ring basis consists of x_v^2 and x_u*x_v for edges.
+The degree-2 parameter ideal is spanned by theta_j*x_v.
+
+A rank-r minor nonzero modulo p is a nonzero integer minor, hence gives
+rank_Q >= r. Since Delta_6 is a PL 6-sphere, its Stanley-Reisner ring is
+Cohen-Macaulay; quotient by the l.s.o.p. has Hilbert function h(Delta_6).
+Thus dim_Q R_2=h_2=6081 and the relation rank is at most 9826-6081=3745.
+The modular rank 3745 therefore certifies the rational rank and quotient
+dimension exactly.
+"""
+from hashlib import sha256
+from itertools import combinations
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from scripts.audits.q6_ambient_s6_f_vector import ambient_s6_facets
+
+PRIME = 1_000_003
+
+
+def edge_set():
+    edges = set()
+    for facet in ambient_s6_facets():
+        edges.update(combinations(facet, 2))
+    assert len(edges) == 9_288
+    return edges
+
+
+def modular_degree_two_rank():
+    edges = edge_set()
+    monomials = [(v, v) for v in range(538)] + sorted(edges)
+    row_index = {monomial: i for i, monomial in enumerate(monomials)}
+    adjacency = [[] for _ in range(538)]
+    for u, v in edges:
+        adjacency[u].append(v)
+        adjacency[v].append(u)
+
+    pivots = {}
+    pivot_columns = {}
+    for v in range(538):
+        support = [v] + sorted(adjacency[v])
+        for j in range(7):
+            column_index = 7 * v + j
+            column = {
+                row_index[tuple(sorted((v, w)))]: pow(w + 1, j, PRIME)
+                for w in support
+            }
+            while column:
+                pivot = min(column)
+                if pivot not in pivots:
+                    inverse = pow(column[pivot], PRIME - 2, PRIME)
+                    pivots[pivot] = {
+                        row: value * inverse % PRIME
+                        for row, value in column.items() if value % PRIME
+                    }
+                    pivot_columns[pivot] = column_index
+                    break
+                factor = column[pivot]
+                for row, value in pivots[pivot].items():
+                    updated = (column.get(row, 0) - factor * value) % PRIME
+                    if updated:
+                        column[row] = updated
+                    elif row in column:
+                        del column[row]
+
+    pairs = sorted((row, pivot_columns[row]) for row in pivot_columns)
+    digest = sha256(
+        ("\n".join(f"{row},{col}" for row, col in pairs) + "\n").encode()
+    ).hexdigest()
+    return len(pairs), digest, pairs
+
+
+def audit():
+    rank, digest, pairs = modular_degree_two_rank()
+    assert rank == 3_745
+    quotient_dimension = 9_826 - rank
+    assert quotient_dimension == 6_081
+    return {
+        "status": "EXACT_CERTIFICATE",
+        "degree": 2,
+        "coefficient_field": "Q",
+        "modular_witness_field": f"F_{PRIME}",
+        "degree_two_face_ring_basis_size": 9_826,
+        "parameter_relation_columns": 7 * 538,
+        "modular_rank_lower_bound": rank,
+        "pivot_pairs_count": len(pairs),
+        "pivot_pairs_sha256": digest,
+        "Cohen_Macaulay_Hilbert_upper_bound_for_quotient_dimension": 6_081,
+        "rational_parameter_relation_rank": rank,
+        "rational_quotient_dimension": quotient_dimension,
+        "proof": (
+            "The modular pivot minor is nonzero over F_p, hence the same "
+            "integer minor is nonzero over Q and rank_Q>=3745. The PL-sphere "
+            "Cohen-Macaulay Hilbert-series theorem gives dim_Q A_2=h_2=6081, "
+            "so rank_Q<=9826-6081=3745. Equality follows."
+        ),
+        "scope": (
+            "Certifies the degree-2 quotient dimension and relation rank. "
+            "It does not yet construct a quotient basis or multiplication "
+            "matrices, and does not prove a Lefschetz map."
+        ),
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(audit(), indent=2))
+    print("Q6 AMBIENT S6 ARTINIAN DEGREE-2 AUDIT: PASS")
