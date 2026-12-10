@@ -245,3 +245,47 @@ Run the exact rational audit and its tests:
 The status remains **OPEN** for the three inequivalent 4D orthant probabilities,
 the interval propagation to the 1,001 moments, and the 126-coordinate Riesz
 solve. No numerical Riesz coefficients are introduced by this change.
+
+
+## 8. Face-base integral inventory (reproducible, mixed status)
+
+The 31 nonempty coordinate faces of the five-dimensional positive orthant are now
+enumerated explicitly. The full five-face base integral is fixed by the ordered-gap
+density normalization. For each proper nonempty face (J), the zero-degree base
+integral is
+[
+M_J(0)=\int_{\mathbb R_{>0}^{J}}
+\exp\!\left(-\tfrac12 d_J^T C_Jd_J\right)\,d^{|J|}d
+=\frac{(2\pi)^{|J|/2}}{\sqrt{\det C_J}}\,
+\Pr(Y_J>0),
+\quad Y_J\sim N(0,C_J^{-1}).
+]
+This reduces each base value to a centered Gaussian orthant probability.
+
+The new script `scripts/q6_ahk_d5_face_base_integrals.py` enumerates all 31 faces
+and writes a complete CSV/JSON table. It has closed forms for:
+- all five one-dimensional faces, using
+  (M_{\{i\}}(0)=\sqrt{\pi/(2C_{ii})});
+- all ten two-dimensional faces, using
+  (\Pr(Y_1>0,Y_2>0)=1/4+\arcsin(\rho)/(2\pi));
+- the full five-dimensional face, using
+  (M_{[5]}(0)=\pi^{5/2}/(30\sqrt3)).
+
+The remaining ten three-dimensional and five four-dimensional proper faces are
+estimated by independent scrambled-Sobol evaluations of the corresponding
+Gaussian orthant probabilities. Their standard errors are empirical scramble
+errors, **not rigorous enclosures**. The resulting inventory therefore contains
+16 `EXACT_FORMULA` rows (including the full face) and 15 `NUMERIC_QMC` rows.
+It does not yet certify all 30 proper-face base integrals, and it does not authorize
+a Riesz coefficient vector.
+
+Reproduce and persist the full table from the repository root:
+```bash
+python scripts/q6_ahk_d5_face_base_integrals.py --m 18 --scrambles 8 \
+  --csv data/q6_ahk_d5_face_base_integrals.csv \
+  --json data/q6_ahk_d5_face_base_integrals.json
+python -m unittest tests.test_q6_ahk_d5_face_base_integrals
+```
+The CSV and JSON outputs are deterministic for the specified seed and settings,
+but the 15 QMC values remain `NUMERIC`. The recurrence in Section 4 has not yet
+been propagated to certified degree-ten moments; the Riesz solve remains `OPEN`.
