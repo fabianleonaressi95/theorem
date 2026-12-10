@@ -85,7 +85,7 @@ def audit():
     assert quotient_dimension == 6_081
     pivot_rows = {row for row, _ in pairs}
     quotient_basis = [monomials[i] for i in range(len(monomials)) if i not in pivot_rows]
-    basis_payload = json.dumps(quotient_basis, separators=(",", ":")) + "\\n"
+    basis_payload = json.dumps(quotient_basis, separators=(",", ":")) + "\n"
     basis_digest = sha256(basis_payload.encode()).hexdigest()
     assert len(quotient_basis) == quotient_dimension
     assert all(u != v for u, v in quotient_basis)
