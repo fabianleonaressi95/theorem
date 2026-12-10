@@ -11,6 +11,9 @@ on:
       - "tests/test_psu_anisotropic_t3_tetrad.py"
       - "scripts/audit_psu_3p1_t2_tetrad.py"
       - "tests/test_psu_3p1_t2_tetrad.py"
+      - "scripts/audit_psu_3p1_t2_field_equations.py"
+      - "tests/test_psu_3p1_t2_field_equations.py"
+      - "docs/research/PSU_3P1_T2_TELEPARALLEL_FIELD_EQUATIONS.md"
       - ".github/workflows/psu-frolov-weitzenboeck.yml"
   pull_request:
     paths:
@@ -20,6 +23,9 @@ on:
       - "tests/test_psu_anisotropic_t3_tetrad.py"
       - "scripts/audit_psu_3p1_t2_tetrad.py"
       - "tests/test_psu_3p1_t2_tetrad.py"
+      - "scripts/audit_psu_3p1_t2_field_equations.py"
+      - "tests/test_psu_3p1_t2_field_equations.py"
+      - "docs/research/PSU_3P1_T2_TELEPARALLEL_FIELD_EQUATIONS.md"
       - ".github/workflows/psu-frolov-weitzenboeck.yml"
   workflow_dispatch:
 
@@ -40,8 +46,11 @@ jobs:
         run: python scripts/audit_psu_anisotropic_t3_tetrad.py
       - name: Audit physical 3+1D T2 tetrad
         run: python scripts/audit_psu_3p1_t2_tetrad.py
+      - name: Audit physical 3+1D T2 field equations
+        run: python scripts/audit_psu_3p1_t2_field_equations.py
       - name: Run unit tests
         run: |
           python -m unittest tests.test_psu_frolov_weitzenboeck
           python -m unittest tests.test_psu_anisotropic_t3_tetrad
           python -m unittest tests.test_psu_3p1_t2_tetrad
+          python -m unittest tests.test_psu_3p1_t2_field_equations
