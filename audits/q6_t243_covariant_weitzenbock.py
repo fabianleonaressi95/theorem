@@ -345,6 +345,35 @@ def audit():
     assert len(vertex_star_offdiag_pairs) == 720
     assert len(face_curl_offdiag_pairs) == 180
 
+    # Canonical complete-star covariant divergence. For an oriented edge
+    # e=(u,v), its fiber is based at u. The local divergence contributes
+    # -x_e at u and transports x_e back to v with T_uv^{-1}. Assemble this
+    # map directly from incidence orientation and edge transports.
+    StarDiv = sp.MutableSparseMatrix(4 * len(vertices), 4 * len(edges), {})
+    for edge in edges:
+        u, v = edge
+        row = edge_block[edge]
+        Tuv = edge_coord_transport[(u, v)]  # coordinates at v -> coordinates at u
+        put_block(StarDiv, vertex_block[u], row, -sp.eye(4))
+        put_block(StarDiv, vertex_block[v], row, Tuv.inv())
+    assert StarDiv.shape == (80, 360)
+    star_divergence_matches_metric_adjoint = StarDiv == DA0_star
+    assert star_divergence_matches_metric_adjoint
+    Lstar_divergence = DA0 * StarDiv
+    assert Lstar_divergence == vertex_star_term
+    face_residual = DeltaA1 - Lstar_divergence
+    assert face_residual == face_curl_term
+
+    face_residual_offdiag_pairs = set()
+    for i in range(len(edges)):
+        for j in range(i + 1, len(edges)):
+            block = face_residual[4*i:4*i+4, 4*j:4*j+4]
+            if block != sp.zeros(4, 4):
+                face_residual_offdiag_pairs.add((edges[i], edges[j]))
+    assert face_residual_offdiag_pairs == edge_face_pairs
+    assert len(face_residual_offdiag_pairs) == 180
+    face_residual_is_block_diagonal = not face_residual_offdiag_pairs
+
     # Independent local curvature candidate: sum (I-Hol_face) over
     # incident triangles, parallel-transported from the face basepoint
     # to the basepoint of each edge-cell. Each summand is positive
@@ -467,6 +496,12 @@ def audit():
         "face_curl_offdiag_pair_count": len(face_curl_offdiag_pairs),
         "face_curl_support_matches_face_pairs": face_curl_offdiag_pairs == edge_face_pairs,
         "hodge_split_exact": DeltaA1 == vertex_star_term + face_curl_term,
+        "star_divergence_shape": list(StarDiv.shape),
+        "star_divergence_matches_metric_adjoint": star_divergence_matches_metric_adjoint,
+        "star_divergence_laplacian_matches_vertex_term": Lstar_divergence == vertex_star_term,
+        "star_divergence_offdiag_pair_count": len(vertex_star_offdiag_pairs),
+        "face_residual_offdiag_pair_count": len(face_residual_offdiag_pairs),
+        "face_residual_is_block_diagonal": face_residual_is_block_diagonal,
         "nonfacial_hodge_witness_edges": [list(witness_e), list(witness_f)],
         "nonfacial_hodge_witness_block_nonzero": witness_block != sp.zeros(4, 4),
         "full_star_pair_count": len(full_star_pairs),
