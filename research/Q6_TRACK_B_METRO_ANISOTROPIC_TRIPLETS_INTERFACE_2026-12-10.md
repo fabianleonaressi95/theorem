@@ -12,11 +12,30 @@ J=[J_A\;J_B],\qquad
 \operatorname{rank}J_A=\operatorname{rank}J_B=3,\quad
 \operatorname{rank}J=6.
 \]
-The tangent-to-Q6-edge map is \(Q_{\rm tangent}\in\mathbb R^{192\times188}\), and the actual edge-cochain frames are
+The archive matrix \(Q_{\rm tangent}\in\mathbb R^{192\times188}\) maps coefficients to
+\emph{64 vertex-major Cartesian displacement triples}, not to edge-indexed
+cochains. Write
 \[
-Y_A=Q_{\rm tangent}J_A,\qquad Y_B=Q_{\rm tangent}J_B.
+u_A=(Q_{\rm tangent}J_A)\in(\mathbb R^3)^{64},\qquad
+u_B=(Q_{\rm tangent}J_B)\in(\mathbb R^3)^{64}.
 \]
-No replacement of these archive-defined spaces by arbitrary coordinate 3-planes is allowed.
+Given the reconstructed point cloud \(X=(x_i)_{i=1}^{64}\) and a fixed
+orientation of the Q6 graph edges \(e=(i,j)\), a concrete degree-one
+cochain map is the line integral of the piecewise-linear nodal vector field:
+\[
+(\mathcal B_1u)_e=\int_{[x_i,x_j]}u\cdot dx
+=\tfrac12(u_i+u_j)\cdot(x_j-x_i).
+\]
+Thus the edge cochain frames are
+\[
+Y_A=\mathcal B_1Q_{\rm tangent}J_A,\qquad
+Y_B=\mathcal B_1Q_{\rm tangent}J_B.
+\]
+This explicit map is implemented by the nodal-vector-field-to-edge-cochain
+routine; edge orientation and archived edge ordering are part of its input
+contract. It is not the different edge-strain map
+\((u_j-u_i)\cdot\widehat{x_j-x_i}\). No replacement of the archive-defined
+coefficient spaces by arbitrary coordinate 3-planes is allowed.
 
 The 304-vertex republic filtration and its 305 prefixes are geometric data. They do not redefine \(J_A,J_B\). The métro problem must transport/restrict these two fixed cochain sectors through the *same* relative triangulation and the same prefix filtration.
 
@@ -63,7 +82,7 @@ and the whitened Hodge cross-energy norm \(0.5412309\) (relative coupling \(0.04
 
 ## 4. Prefixwise métro interface
 
-Let \(T_U\) be the one relative triangulation still to be constructed, \(N_r\subset U\) the 305 nested métro neighborhoods, and
+Let \(T_U\) be the already constructed common relative triangulation, \(N_r\subset U\) the 305 nested métro neighborhoods, and
 \[
 \rho_{k,r}:C^k(T_U)\longrightarrow C^k(N_r)
 \]
@@ -73,7 +92,14 @@ the simplicial cochain restriction. Once the neighborhoods and inclusions are ac
 \]
 This identity is not inferred from a vertex-link screen.
 
-Let \(\mathcal I_{1}\) denote the already specified coarse-to-\(U\) FEEC/cochain transfer, if it is realized on \(T_U\). The prefix frames are
+A further map \(\mathcal I_1:C^1(Q6)\to C^1(T_U)\) is still required. The
+relative métro is built on a 538-vertex combinatorial 6-sphere and its
+304-vertex republic; the archive displacement field is defined on a separate
+64-point Q6 embedding. No vertex map, geometric realization of the 538
+ambient vertices in the same point cloud, or compatible Whitney transfer
+between these objects is currently certified. Therefore \(\mathcal I_1\)
+must not be inferred from equal dimensions or from the star-union identities.
+If such a map is constructed, the prefix frames are
 \[
 Y_{s,r}=\rho_{1,r}\mathcal I_1Y_s,\qquad s=A,B.
 \]
@@ -172,10 +198,10 @@ These are chain-rule identities, not computed values. The map \(\mathcal Y_s\), 
 The existing archive audit finds that the full FEEC operator is equivariant under the tested actions, while the archived A/B sectors are not invariant under the tested full \(B_6\) generators; the geometry-compatible \(O_h\) subgroup test also found only the identity stabilizing A, B, or their joint six-space. Do not interpret compressed AB/BA blocks as a representation. Any symmetry statement for the métro must use the actual induced action on \(T_U,N_r\), and the transported frames.
 
 This document does **not** claim:
-- construction of \(T_U\) or the 305 literal vertex-star identities;
-- realization of the prefix restrictions \(\rho_{k,r}\);
+- a certified geometric/cochain bridge from the 64-point Q6 displacement model to the 538-vertex relative métro;
+- realization of the coarse-to-métro transfer \(\mathcal I_1\) or the prefix restrictions \(\rho_{k,r}\);
 - prefixwise rank, anisotropy, coupling, or \(H^1\) certificates;
 - PL ball/sphere recognition from link connectivity;
 - a continuum limit, a new representation, or a proof of Adiprasito's Theorem 9.2.
 
-The immediate mathematical target is now precise: construct the common relative métro and its cochain restriction/transfer maps, then run the prefixwise six-by-six anisotropic block audit. Link screens remain subordinate geometric diagnostics.
+The common relative métro and its 305 star-union identities are already constructed combinatorially. The immediate mathematical target is now precise: construct and certify the geometric/cochain bridge \(\mathcal I_1\) from the 64-point Q6 displacement data to this 538-vertex relative métro, then build the actual prefix restrictions and run the six-by-six anisotropic block audit. Link screens remain subordinate geometric diagnostics.
