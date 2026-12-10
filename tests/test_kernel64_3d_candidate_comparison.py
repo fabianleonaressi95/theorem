@@ -31,7 +31,7 @@ def test_periodic_three_torus_one_skeleton_matches_q6():
 def test_graph_isomorphism_does_not_lift_to_natural_cubical_cells():
     report = certify()
     assert report["q6"]["square_2_faces"] == 240
-    assert report["periodic_4x4x4"]["square_2_cells"] == 48
+    assert report["periodic_4x4x4"]["square_2_cells"] == 192
     assert report["q6"]["three_cubes"] == 160
     assert report["periodic_4x4x4"]["three_cells"] == 64
     assert report["natural_square_cell_counts_match"] is False
