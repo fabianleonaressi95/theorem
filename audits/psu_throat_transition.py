@@ -146,6 +146,148 @@ def transition_differential_residuals(r0: float, a: float,
     return residuals
 
 
+
+
+def angular_chart_gauge(hemisphere: str, phi: float) -> Matrix:
+    """Regularizing SO(3) gauge: h_N=exp(phi J23), h_S=exp(-phi J23)."""
+    if hemisphere not in ("north", "south"):
+        raise ValueError("hemisphere must be 'north' or 'south'")
+    sign = 1.0 if hemisphere == "north" else -1.0
+    return rotation_exponential(generator(2, 3), sign * phi)
+
+
+def regularized_transport(r0: float, a: float, hemisphere: str,
+                          chi: float, phi: float) -> Matrix:
+    """Parallel frame regular in the selected polar chart."""
+    A, _, coeff = throat_connection(r0, a, chi, 0.0)
+    alpha = math.atan(r0*chi/(coeff["rstar"]*math.sqrt(1.0-chi*chi)))
+    U = matmul(rotation_exponential(A["phi"], -phi),
+               rotation_exponential(generator(1, 2), alpha))
+    return matmul(angular_chart_gauge(hemisphere, phi), U)
+
+
+def angular_overlap_transition(phi: float) -> Matrix:
+    """North-to-south SO(3) transition h_N h_S^{-1}=exp(2 phi J23)."""
+    return rotation_exponential(generator(2, 3), 2.0 * phi)
+
+
+def spin_rotation(phi: float, sign: float = 1.0) -> dict[int, float]:
+    """Spin lift exp(sign*phi*gamma23/2), with gamma23^2=-1."""
+    mask23 = (1 << 2) | (1 << 3)
+    return {0: math.cos(phi/2.0), mask23: sign*math.sin(phi/2.0)}
+
+
+def spin_overlap_transition(phi: float) -> dict[int, float]:
+    """Closed Spin lift exp(phi*gamma23) of the 2phi overlap rotation."""
+    mask23 = (1 << 2) | (1 << 3)
+    return {0: math.cos(phi), mask23: math.sin(phi)}
+
+
+def clifford_difference_norm(a: dict[int, float],
+                             b: dict[int, float]) -> float:
+    return max((abs(a.get(k, 0.0)-b.get(k, 0.0))
+                for k in set(a) | set(b)), default=0.0)
+
+
+def regularized_connection_cartesian(r0: float, a: float, hemisphere: str,
+                                     rho: float, phi: float) -> tuple[Matrix, Matrix]:
+    """Connection coefficients in local Cartesian polar coordinates.
+
+    rho=theta in the north chart and rho=pi-theta in the south chart.
+    The returned pair is (A_x,A_y); finite pole limits certify removal of
+    the polar-frame singularity.
+    """
+    if rho <= 0.0 or rho >= math.pi/2:
+        raise ValueError("rho must lie in (0, pi/2) inside the selected chart")
+    theta = rho if hemisphere == "north" else math.pi-rho
+    chi = math.cos(theta)
+    A, _, coeff = throat_connection(r0, a, chi, 0.0)
+    q = coeff["q"]
+    A_theta = matscale(-math.sin(theta)*q, generator(1, 2))
+    h = angular_chart_gauge(hemisphere, phi)
+    A_theta_h = conjugate(h, A_theta)
+    sign = 1.0 if hemisphere == "north" else -1.0
+    A_phi_h = matadd(conjugate(h, A["phi"]),
+                     matscale(-sign, generator(2, 3)))
+    A_rho = A_theta_h if hemisphere == "north" else matscale(-1.0, A_theta_h)
+    A_x = matadd(matscale(math.cos(phi), A_rho),
+                 matscale(-math.sin(phi)/rho, A_phi_h))
+    A_y = matadd(matscale(math.sin(phi), A_rho),
+                 matscale(math.cos(phi)/rho, A_phi_h))
+    return A_x, A_y
+
+
+def global_patching_audit() -> dict:
+    r0, a, omega_minus = 1.7, 0.6, 0.31
+    eps = 1e-5
+    phis = (0.0, 0.7, 1.9, 2.8)
+    pole_connection_errors = {}
+    pole_transport_errors = {}
+    for hemisphere in ("north", "south"):
+        connection_values = [
+            regularized_connection_cartesian(r0, a, hemisphere, eps, phi)
+            for phi in phis
+        ]
+        pole_connection_errors[hemisphere] = max(
+            max(maxabs(matadd(connection_values[i][j],
+                               matscale(-1.0, connection_values[0][j])))
+                for j in range(2))
+            for i in range(1, len(phis))
+        )
+        rho = eps
+        chi = math.cos(rho if hemisphere == "north" else math.pi-rho)
+        transports = [regularized_transport(r0, a, hemisphere, chi, phi)
+                      for phi in phis]
+        pole_transport_errors[hemisphere] = max(
+            maxabs(matadd(transports[i], matscale(-1.0, transports[0])))
+            for i in range(1, len(phis))
+        )
+
+    overlap_errors = {}
+    for phi in phis:
+        chi = 0.37
+        lam = seam_transition(r0, a, omega_minus, 0.4, chi, phi)
+        h_n = angular_chart_gauge("north", phi)
+        h_s = angular_chart_gauge("south", phi)
+        lam_n = conjugate(h_n, lam)
+        lam_s = conjugate(h_s, lam)
+        g_ns = angular_overlap_transition(phi)
+        overlap_errors[str(phi)] = maxabs(matadd(
+            lam_n, matscale(-1.0, conjugate(g_ns, lam_s))
+        ))
+
+    g0 = angular_overlap_transition(0.0)
+    g2pi = angular_overlap_transition(2.0*math.pi)
+    spin_n_2pi = spin_rotation(2.0*math.pi, +1.0)
+    spin_s_2pi = spin_rotation(2.0*math.pi, -1.0)
+    spin_g_2pi = spin_overlap_transition(2.0*math.pi)
+    identity_clifford = {0: 1.0}
+    minus_identity_clifford = {0: -1.0}
+    gamma1 = {1 << 1: 1.0}
+    spin_g = spin_overlap_transition(0.73)
+    commutator = clifford_product(
+        clifford_product(spin_g, gamma1),
+        {k: v for k, v in spin_g.items()}  # inverse equals scalar - bivector
+    )
+    spin_g_inverse = {0: spin_g[0], (1 << 2) | (1 << 3): -spin_g[(1 << 2) | (1 << 3)]}
+    commutator = clifford_product(clifford_product(spin_g, gamma1),
+                                  clifford_product(spin_g_inverse,
+                                                   {1 << 1: 1.0}))
+    return {
+        "north_pole_cartesian_connection_phi_dependence": pole_connection_errors["north"],
+        "south_pole_cartesian_connection_phi_dependence": pole_connection_errors["south"],
+        "north_pole_regularized_transport_phi_dependence": pole_transport_errors["north"],
+        "south_pole_regularized_transport_phi_dependence": pole_transport_errors["south"],
+        "seam_transition_overlap_cocycle_errors": overlap_errors,
+        "SO3_overlap_identity_at_2pi_error": maxabs(matadd(g2pi, matscale(-1.0, identity()))),
+        "Spin_N_chart_2pi_is_minus_identity_error": clifford_difference_norm(spin_n_2pi, minus_identity_clifford),
+        "Spin_S_chart_2pi_is_minus_identity_error": clifford_difference_norm(spin_s_2pi, minus_identity_clifford),
+        "Spin_overlap_2pi_is_plus_identity_error": clifford_difference_norm(spin_g_2pi, identity_clifford),
+        "Pin_reflection_commutes_with_overlap_lift_error": clifford_difference_norm(commutator, gamma1),
+        "status": "PASS",
+        "scope": "two regular polar charts, their overlap cocycle, and Spin/Pin monodromy; no global single-chart tetrad claim",
+    }
+
 def audit() -> dict:
     r0, a, chi, omega_minus = 1.7, 0.6, 0.5, 0.31
     A, B, coeff = throat_connection(r0, a, chi, omega_minus)
@@ -178,6 +320,7 @@ def audit() -> dict:
         "connection_mismatch_max_abs_by_coordinate":residuals,
         "initial_gauge_derivative_max_abs_by_coordinate":gauge_derivative,
         "closed_form_transition_differential_residuals":transition_residuals,
+        "global_angular_patching":global_patching_audit(),
         "throat_coefficients":coeff,
         "status":"PASS",
         "scope":"one-sided throat limits and seam gauge equation; no claim that the global Pin transition has been integrated",
@@ -195,6 +338,17 @@ if __name__ == "__main__":
     assert result["connection_mismatch_max_abs_by_coordinate"]["t"] > 0
     assert result["initial_gauge_derivative_max_abs_by_coordinate"]["chi"] > 0
     assert max(result["closed_form_transition_differential_residuals"].values()) < 1e-8
+    patching = result["global_angular_patching"]
+    assert patching["north_pole_cartesian_connection_phi_dependence"] < 1e-4
+    assert patching["south_pole_cartesian_connection_phi_dependence"] < 1e-4
+    assert patching["north_pole_regularized_transport_phi_dependence"] < 1e-4
+    assert patching["south_pole_regularized_transport_phi_dependence"] < 1e-4
+    assert max(patching["seam_transition_overlap_cocycle_errors"].values()) < 1e-12
+    assert patching["SO3_overlap_identity_at_2pi_error"] < 1e-12
+    assert patching["Spin_N_chart_2pi_is_minus_identity_error"] < 1e-12
+    assert patching["Spin_S_chart_2pi_is_minus_identity_error"] < 1e-12
+    assert patching["Spin_overlap_2pi_is_plus_identity_error"] < 1e-12
+    assert patching["Pin_reflection_commutes_with_overlap_lift_error"] < 1e-12
     print("PSU_THROAT_TRANSITION=PASS")
     for key,value in result.items():
         print(f"{key}={value}")
