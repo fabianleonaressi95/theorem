@@ -98,6 +98,51 @@ Equivalently,
 \]
 This equation is the actual seam-matching problem; it must not be replaced by \(P\) alone.
 
+### Closed form on a regular throat chart
+
+For the displayed one-sided connection, set
+\[
+A_\varphi(\chi)=u(\chi)J_{13}+v(\chi)J_{23},\qquad
+q(\chi)=-\frac{r_0r_*}{\Sigma_0\sqrt{1-\chi^2}}.
+\]
+The flatness identities are
+\[
+u'(\chi)+q(\chi)v(\chi)=0,\qquad
+v'(\chi)-q(\chi)u(\chi)=0,\qquad
+u(\chi)^2+v(\chi)^2=1.
+\]
+Moreover,
+\[
+\int_0^\chi q(s)\,ds=-\alpha(\chi),\qquad
+\alpha(\chi)=\arctan\!\frac{r_0\chi}{r_*\sqrt{1-\chi^2}}.
+\]
+Since \(J_{12}^3=-J_{12}\) and \(A_\varphi^3=-A_\varphi\), their exponentials have the Rodrigues form
+\[
+e^{\vartheta J}=I+\sin\vartheta\,J+
+(1-\cos\vartheta)J^2.
+\]
+The common spatial parallel transport from the base point \((t,\chi,\varphi)=(0,0,0)\), along first \(\chi\) and then \(\varphi\), is
+\[
+U_\Sigma(\chi,\varphi)
+=e^{-\varphi A_\varphi(\chi)}e^{\alpha(\chi)J_{12}}.
+\]
+The minus time component is \(B_t=-\Omega_-A_\varphi\), while \(A_t=0\). Therefore the full local seam transition is
+\[
+\boxed{
+\Lambda_\Sigma(t,\chi,\varphi)=
+e^{\Omega_-tA_\varphi(\chi)}
+U_\Sigma(\chi,\varphi)\,
+P\,U_\Sigma(\chi,\varphi)^{-1}.
+}
+\]
+It equals \(P\) at the base point and solves
+\[
+\partial_\mu\Lambda_\Sigma
+=\Lambda_\Sigma A_\mu-B_\mu\Lambda_\Sigma,
+\qquad \mu\in\{t,\chi,\varphi\}.
+\]
+The executable audit checks these equations by centered finite differences at a nontrivial benchmark point. This is a local closed form in the chosen angular chart; the north/south chart and the \(2\pi\) Spin central sign must still be handled for a global Pin-bundle transition.
+
 For a path \(\gamma:p_0\to p\), let \(U_\pm(\gamma)\) be the parallel transports defined by
 \[
 dU_\pm=-\omega_\pm U_\pm,\qquad U_\pm(p_0)=I.
@@ -136,7 +181,7 @@ The tests certify:
 | One-sided throat connection coefficients | **EXACT_CERTIFICATE**, inherited formulas evaluated at \(x=0\) |
 | Constant \(P\) alone matches both inertial connections | **FALSE**, explicit mismatch |
 | Path-ordered \(\Lambda_\Sigma=U_-PU_+^{-1}\) solves the matching equation | **PROVED**, flat-connection transport identity |
-| Global angular-chart / Pin bundle realization | **OPEN** |
+| Closed-form local seam transition solves all three matching equations | **EXACT_CERTIFICATE**, finite-difference audit |\n| Global angular-chart / Pin bundle realization | **OPEN** |
 | A globally smooth single reference tetrad through the throat | **OPEN** |
 | Interface matter current and six Q6 involutions | **OPEN** |
 
