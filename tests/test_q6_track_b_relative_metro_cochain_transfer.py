@@ -41,6 +41,12 @@ class RelativeMetroCochainTransferTests(unittest.TestCase):
         self.assertEqual(report["rows"][0]["joint_rank"], 0)
         self.assertEqual(report["Y_TU"].shape, (165440, 6))
 
+        degenerate = audit_prefix_ranks(
+            np.zeros((192, 6)), edge_data, operators=build_whitney_extension()
+        )
+        self.assertFalse(degenerate["all_nonempty_prefixes_rank_A3_B3_joint6"])
+        self.assertEqual(degenerate["rows"][1]["joint_rank"], 0)
+
     def test_report_does_not_claim_metric_isometry(self):
         report = audit_transfer()
         self.assertEqual(report["status"], "EXACT_COCHAIN_MAP")
