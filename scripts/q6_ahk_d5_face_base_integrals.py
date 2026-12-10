@@ -48,6 +48,17 @@ def exact_face_integral(subset: tuple[int, ...]) -> float | None:
         rho = covariance[0, 1] / math.sqrt(covariance[0, 0] * covariance[1, 1])
         orthant_probability = 0.25 + math.asin(float(rho)) / (2.0 * math.pi)
         return (2.0 * math.pi) / math.sqrt(float(np.linalg.det(c))) * orthant_probability
+    if k == 3:
+        covariance = np.linalg.inv(c)
+        correlations = [
+            covariance[i, j] / math.sqrt(covariance[i, i] * covariance[j, j])
+            for i, j in ((0, 1), (0, 2), (1, 2))
+        ]
+        orthant_probability = 0.125 + sum(
+            math.asin(float(rho)) for rho in correlations
+        ) / (4.0 * math.pi)
+        return ((2.0 * math.pi) ** 1.5
+                / math.sqrt(float(np.linalg.det(c))) * orthant_probability)
     if k == 5:
         return math.pi ** 2.5 / (30.0 * math.sqrt(3.0))
     return None
