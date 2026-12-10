@@ -125,8 +125,8 @@ def audit_prefixes(y_coarse, transfer_1, prefixes, *, expected_prefixes=305,
           "Missing chain maps are OPEN, never a pass."]}
 
 
-def load_archive_source_frame(rgs_bundle, a13_bundle):
-    """Load the original archive-defined Q6 edge frame; never synthesize J_A/J_B."""
+def load_archive_displacement_modes(rgs_bundle, a13_bundle):
+    """Load the archive-defined modes as 64 nodal Cartesian displacement fields."""
     from scripts.audit_rgs_q6_anisotropic_triplets import _load_archives
     arrays, q_tangent, _, archived_edges, hashes = _load_archives(
         rgs_bundle, a13_bundle
@@ -136,10 +136,29 @@ def load_archive_source_frame(rgs_bundle, a13_bundle):
         raise ValueError("archive triplet frames must both have shape (188, 3)")
     if np.asarray(q_tangent).shape != (192, 188):
         raise ValueError("archive Q_tangent must have shape (192, 188)")
-    y = np.asarray(q_tangent) @ np.column_stack((ja, jb))
-    if np.linalg.matrix_rank(y, tol=1e-10) != 6:
-        raise ValueError("archive-defined joint Q6 edge frame has rank below six")
-    return y, {"archive_hashes": hashes,
-               "Q_tangent_shape": list(np.asarray(q_tangent).shape),
-               "J_A_shape": list(ja.shape), "J_B_shape": list(jb.shape),
-               "joint_edge_frame_rank": 6}
+    displacement_modes = (
+        np.asarray(q_tangent) @ np.column_stack((ja, jb))
+    ).reshape(64, 3, 6)
+    return displacement_modes, {
+        "archive_hashes": hashes,
+        "Q_tangent_shape": list(np.asarray(q_tangent).shape),
+        "Q_tangent_row_semantics": "64 vertex-major Cartesian displacement triples",
+        "J_A_shape": list(ja.shape), "J_B_shape": list(jb.shape),
+        "archived_oriented_edge_count": int(len(archived_edges)),
+        "edge_cochain_frame_status": "NOT_YET_CONSTRUCTED",
+    }
+
+
+def nodal_displacements_to_q6_edge_cochains(X, oriented_edges, displacement_modes):
+    """Apply the explicit edge line-integral map to nodal vector fields."""
+    from scripts.audit_rgs_q6_anisotropic_triplets import (
+        nodal_vector_field_to_edge_cochains,
+    )
+    X = np.asarray(X, dtype=float)
+    edges = np.asarray(oriented_edges, dtype=int)
+    modes = np.asarray(displacement_modes, dtype=float)
+    if X.shape != (64, 3) or edges.shape != (192, 3):
+        raise ValueError("expected 64 Q6 points and 192 archived oriented edges")
+    if modes.shape != (64, 3, 6):
+        raise ValueError("expected six archive-defined nodal displacement modes")
+    return nodal_vector_field_to_edge_cochains(X, edges[:, :2], modes)
