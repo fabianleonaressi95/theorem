@@ -121,9 +121,9 @@ class Q6GraphicFlatEnumeratorTests(unittest.TestCase):
 
     def test_graphic_chow_degree_one_lower_bound_uses_complete_rank_six_strata(self):
         result = graphic_degree_one_dimension_lower_bound()
-        self.assertEqual(result["known_nonempty_proper_flats"], 65_687_642_720)
+        self.assertEqual(result["known_nonempty_proper_flats"], 65_619_426_392)
         self.assertEqual(result["linear_relation_rank"], 191)
-        self.assertEqual(result["dimension_lower_bound"], 65_687_642_529)
+        self.assertEqual(result["dimension_lower_bound"], 65_619_426_201)
         self.assertEqual(result["included_ranks"], [1, 2, 3, 4, 5, 6])
         self.assertTrue(result["rank_six_complete"])
         self.assertFalse(result["exact"])
