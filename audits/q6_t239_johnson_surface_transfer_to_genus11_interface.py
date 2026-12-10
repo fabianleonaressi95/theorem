@@ -124,6 +124,8 @@ def build_lifts():
                 oriented_endpoints = tuple(lf[face.index(v)] for v in edge)
                 canonical = ek(*oriented_endpoints)
                 sign = 1 if oriented_endpoints[0] < oriented_endpoints[1] else -1
+                if canonical in lifts:
+                    assert lifts[canonical] == sign, (edge, canonical, lifts[canonical], sign)
                 lifts[canonical] = sign
         assert len(lifts) == 2, (edge, lifts)
         edge_lifts[edge] = lifts
@@ -132,6 +134,9 @@ def build_lifts():
     all_faces = [face for lifts in face_lifts.values() for face in lifts]
     assert (len(roots), len(all_edges), len({tuple(sorted(f)) for f in all_faces})) == (40, 180, 120)
     assert set(all_edges) == set(T238._cover_cells()[1])
+    assert {tuple(sorted(f)) for f in all_faces} == {
+        tuple(sorted(f)) for f in T238._cover_cells()[2]
+    }
     return {
         "base_vertices": base_vertices, "base_edges": base_edges, "base_faces": base_faces,
         "vertex_lifts": vertex_lifts, "edge_lifts": edge_lifts, "face_lifts": face_lifts,
