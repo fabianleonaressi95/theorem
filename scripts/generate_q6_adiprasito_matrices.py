@@ -70,12 +70,9 @@ def wedge(left, right):
 
 def lef_matrix(degree: int) -> sp.Matrix:
     """Matrix of L^(3-k): H^k(T^6)->H^(6-k)(T^6), L=omega wedge."""
-    # Match the committed basis convention: increasing six-bit mask, not
-    # lexicographic tuple order. Each subset is still internally increasing.
-    source = sorted(combinations(range(6), degree),
-                    key=lambda subset: sum(1 << i for i in subset))
-    target = sorted(combinations(range(6), 6-degree),
-                    key=lambda subset: sum(1 << i for i in subset))
+    # The basis is the lexicographically ordered list of increasing tuples.
+    source = list(combinations(range(6), degree))
+    target = list(combinations(range(6), 6-degree))
     target_index = {basis: n for n, basis in enumerate(target)}
     omega_terms = ((0, 1), (2, 3), (4, 5))
     matrix = sp.zeros(len(target), len(source))
