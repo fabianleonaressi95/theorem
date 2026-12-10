@@ -163,6 +163,120 @@ def count_rank3_graphic_flats() -> dict:
     }
 
 
+def _connected_vertex_subsets(size: int, adjacency: List[int]) -> set[int]:
+    """Generate each connected induced vertex subset of a fixed size once."""
+    if size < 1:
+        return set()
+    current = {1 << v for v in range(N_VERTICES)}
+    for _ in range(1, size):
+        following = set()
+        for subset in current:
+            boundary = 0
+            pending = subset
+            while pending:
+                bit = pending & -pending
+                pending -= bit
+                vertex = bit.bit_length() - 1
+                boundary |= adjacency[vertex]
+            boundary &= ~subset
+            while boundary:
+                bit = boundary & -boundary
+                boundary -= bit
+                following.add(subset | bit)
+        current = following
+    return current
+
+
+def _count_two_matchings(vertex_mask: int, adjacency: List[int]) -> int:
+    """Count unordered pairs of vertex-disjoint edges induced by vertex_mask."""
+    degrees = []
+    edge_count_twice = 0
+    pending = vertex_mask
+    while pending:
+        bit = pending & -pending
+        pending -= bit
+        vertex = bit.bit_length() - 1
+        degree = (adjacency[vertex] & vertex_mask).bit_count()
+        degrees.append(degree)
+        edge_count_twice += degree
+    edge_count = edge_count_twice // 2
+    intersecting_pairs = sum(degree * (degree - 1) // 2 for degree in degrees)
+    return edge_count * (edge_count - 1) // 2 - intersecting_pairs
+
+
+def count_rank4_graphic_flats() -> dict:
+    """Count rank-four flats by the exhaustive connected-block types.
+
+    The types are 5, 4+2, 3+3, 3+2+2, and 2+2+2+2. Matching-pair counts
+    use an exact degree formula rather than storing millions of matchings.
+    """
+    adjacency = _cube_adjacency_masks()
+    all_vertices = (1 << N_VERTICES) - 1
+    edges = [
+        (1 << v) | (1 << (v ^ (1 << axis)))
+        for v in range(N_VERTICES)
+        for axis in range(N_AXES)
+        if v < (v ^ (1 << axis))
+    ]
+    triples = sorted(_connected_vertex_subsets(3, adjacency))
+    quadruples = _connected_vertex_subsets(4, adjacency)
+    quintuples = _connected_vertex_subsets(5, adjacency)
+    count_5 = len(quintuples)
+    count_4_2 = sum(1 for block in quadruples for edge in edges if not (block & edge))
+    count_3_3 = sum(
+        1 for i, left in enumerate(triples)
+        for right in triples[i + 1:] if not (left & right)
+    )
+    count_3_2_2 = sum(
+        _count_two_matchings(all_vertices ^ triple, adjacency) for triple in triples
+    )
+    pair_sum = 0
+    for i, left in enumerate(edges):
+        for right in edges[i + 1:]:
+            if not (left & right):
+                pair_sum += _count_two_matchings(all_vertices ^ (left | right), adjacency)
+    if pair_sum % 6:
+        raise ArithmeticError("four-edge matching count failed divisibility by 6")
+    count_2_2_2_2 = pair_sum // 6
+    by_type = {
+        "5": count_5,
+        "4+2": count_4_2,
+        "3+3": count_3_3,
+        "3+2+2": count_3_2_2,
+        "2+2+2+2": count_2_2_2_2,
+    }
+    return {"rank": 4, "by_block_type": by_type,
+            "count": sum(by_type.values()), "exact": True}
+
+def graphic_degree_one_dimension_lower_bound() -> dict:
+    """Return a certified lower bound for dim A^1 of the graphic matroid of Q6.
+
+    The degree-one generators are indexed by nonempty proper flats. The
+    connected-matroid linear relations have rank |E|-1 = 191. Only exact
+    rank-one through rank-four flat strata are included, so the
+    returned dimension bound is deliberately marked non-exact.
+    """
+    low = enumerate_graphic_flats(max_rank=2, max_flats_per_rank=20_000)
+    if any(not row["exact"] for row in low):
+        raise RuntimeError("low-rank flat enumeration unexpectedly truncated")
+    rank_three = count_rank3_graphic_flats()
+    rank_four = count_rank4_graphic_flats()
+    if not rank_three["exact"] or not rank_four["exact"]:
+        raise RuntimeError("rank-three/four flat count is not certified exact")
+    counts = {row["rank"]: row["count"] for row in low}
+    counts[3] = rank_three["count"]
+    counts[4] = rank_four["count"]
+    known_flats = sum(counts[k] for k in (1, 2, 3, 4))
+    linear_relation_rank = 192 - 1
+    return {
+        "known_nonempty_proper_flats": known_flats,
+        "linear_relation_rank": linear_relation_rank,
+        "dimension_lower_bound": known_flats - linear_relation_rank,
+        "exact": False,
+        "included_ranks": [1, 2, 3, 4],
+    }
+
+
 def main() -> None:
     for row in enumerate_graphic_flats():
         qualifier = "=" if row["exact"] else ">"
@@ -170,6 +284,9 @@ def main() -> None:
     rank_three = count_rank3_graphic_flats()
     print(f"rank 3 (exact block count): {rank_three['count']}")
     print(f"rank 3 by block type: {rank_three['by_block_type']}")
+    rank_four = count_rank4_graphic_flats()
+    print(f"rank 4 (exact block count): {rank_four['count']}")
+    print(f"rank 4 by block type: {rank_four['by_block_type']}")
 
 
 if __name__ == "__main__":
