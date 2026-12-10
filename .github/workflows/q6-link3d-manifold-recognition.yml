@@ -39,4 +39,5 @@ jobs:
       - name: Print generated theorem-register rows for this PR
         run: |
           python scripts/build_theorem_register.py
+          grep -E "Q6_DIMENSION_INDEPENDENT_PL_LINK_RECOGNITION|Q6_SELECTED_3D_LINKS_PL_MANIFOLD_THEOREM" docs/THEOREM_MASTER_REGISTER.csv
           grep -E "Q6_DIMENSION_INDEPENDENT_PL_LINK_RECOGNITION|Q6_SELECTED_3D_LINKS_PL_MANIFOLD_THEOREM|Q6_SELECTED_3D_LINK_BOUNDARY_DISK_SHELLING_THEOREM" docs/THEOREM_MASTER_REGISTER.csv
