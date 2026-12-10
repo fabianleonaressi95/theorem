@@ -194,9 +194,18 @@ A CI pass validates the encoded tests and artifacts, not an unstated theorem. A 
 
 ## 10. References and repository anchors
 
+The full source-by-source bibliography, theorem/hypothesis audit and transfer checklist are in `research/Q6_ADIPRASITO_AHK_GIESLER_KODAIRA_BIBLIOGRAPHY_2026-12-10.md`. In particular, keep the following sources distinct:
+
 - Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, Theorem 9.2 and §§7, 9.3–9.4: https://arxiv.org/abs/1812.10454
-- Giesler, *The Kodaira–Spencer map for minimal toric hypersurfaces*: https://arxiv.org/abs/2203.01092
-- AHK, *Hodge theory for combinatorial geometries*: https://arxiv.org/abs/1511.02888
+- AHK, *Hodge Theory for Combinatorial Geometries*, Annals 188 (2018), 381–452: https://doi.org/10.4007/annals.2018.188.2.1
+- Batyrev–Cox, *On the Hodge Structure of Projective Hypersurfaces in Toric Varieties*, Duke Math. J. 75 (1994), 293–338: https://doi.org/10.1215/S0012-7094-94-07509-1
+- Giesler, *The Kodaira–Spencer map for minimal toric hypersurfaces* (2022): https://arxiv.org/abs/2203.01092 — cite for the Kodaira–Spencer kernel/deformation statements.
+- Giesler, *Hodge Theory of Nondegenerate Minimal Toric Hypersurfaces* (Tübingen dissertation, 2023): https://doi.org/10.15496/publikation-90141 — cite, together with Batyrev–Cox as appropriate, for the mixed-Hodge/interior-Jacobian module identification. Do not attribute this entire identification to the 2022 Kodaira–Spencer paper.
+- Novik–Swartz, *Gorenstein Rings through Face Rings of Manifolds*, Compositio Math. 145 (2009), 993–1000: https://doi.org/10.1112/S0010437X09004138
+- Karu, *Hard Lefschetz Theorem for Nonrational Polytopes*, Invent. Math. 157 (2004), 419–447: https://doi.org/10.1007/s00222-004-0358-3
+- Rourke–Sanderson, *Introduction to Piecewise-Linear Topology* (1982): https://link.springer.com/book/10.1007/978-3-642-81735-9
+- Pachner, *Shellings of simplicial balls and P.L. manifolds with boundary*, Discrete Math. 81 (1990), 37–47: https://doi.org/10.1016/0012-365X(90)90178-K
+- Reisner, *Cohen-Macaulay Quotients of Polynomial Rings*, Adv. Math. 21 (1976), 30–49; Hochster, *Cohen-Macaulay Rings, Combinatorics, and Simplicial Complexes* (1977).
 - PR #1228, exact Q6 AHK–Giesler primitive Hodge bridge (open at the time of this note): https://github.com/fabianleonaressi95/theorem/pull/1228
 - Issue #1230, Adiprasito Theorem 9.2 métro–railway programme (H1–H4 decisive tests): https://github.com/fabianleonaressi95/theorem/issues/1230
 - `theorems/Q6_FULL_HODGE12_AHK_PERMUTOHEDRAL_THEOREM.md`
