@@ -25,7 +25,7 @@ class T245ModularCertificateTests(unittest.TestCase):
         result = certify_orbit_matrix(A)
         self.assertEqual(result["exact_rank"], 2)
         self.assertEqual(result["status"], "EXACT_CERTIFICATE_FULL_COLUMN_RANK")
-        self.assertNotEqual(result["full_rank_minor_witness"]["determinant_mod_p"], 0)
+        self.assertNotEqual(result["rank_minor_witness"]["determinant_mod_p"], 0)
 
     def test_certificate_does_not_overclaim_deficient_modular_rank(self):
         A = np.array([[1, 2, 3], [2, 4, 6]], dtype=object)
