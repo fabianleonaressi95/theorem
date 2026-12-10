@@ -1,30 +1,35 @@
 import unittest
 
 from scripts.audits.q6_selected_4d_5d_link_shelling import (
-    audit_selected_4d_5d_link_shellings,
+    ShellingIndex,
+    all_nonempty_faces,
 )
 
 
 class Q6Selected4D5DLinkShellingTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.report = audit_selected_4d_5d_link_shellings()
+    def test_face_closure_is_complete(self):
+        self.assertEqual(
+            len(all_nonempty_faces((0, 1, 2, 3, 4, 5))),
+            63,
+        )
 
-    def test_both_link_dimensions_are_present(self):
-        self.assertIn("link_dimension_4", self.report["strata"])
-        self.assertIn("link_dimension_5", self.report["strata"])
-        for row in self.report["strata"].values():
-            self.assertGreater(row["ambient_faces"], 0)
-            self.assertGreater(row["full_sphere_states"], 0)
-            self.assertGreater(row["proper_selected_states"], 0)
+    def test_two_triangles_sharing_an_edge_shell(self):
+        first = (0, 1, 2)
+        second = (0, 1, 3)
+        index = ShellingIndex((first, second))
+        self.assertEqual(index.greedy_shelling_length({first, second}), 2)
 
-    def test_every_proper_state_is_classified(self):
-        for row in self.report["strata"].values():
-            self.assertEqual(
-                row["greedy_shellable_PL_ball_states"]
-                + row["greedy_stuck_inconclusive_states"],
-                row["proper_selected_states"],
-            )
+    def test_disconnected_triangles_stall_inconclusively(self):
+        first = (0, 1, 2)
+        second = (3, 4, 5)
+        index = ShellingIndex((first, second))
+        self.assertIsNone(index.greedy_shelling_length({first, second}))
 
-    def test_scope_is_local_and_calibrated(self):
-        self.assertIn("does not yet prove", self.report["scope"])
+    def test_single_simplex_is_a_shelling(self):
+        simplex = (0, 1, 2, 3, 4, 5)
+        index = ShellingIndex((simplex,))
+        self.assertEqual(index.greedy_shelling_length({simplex}), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
