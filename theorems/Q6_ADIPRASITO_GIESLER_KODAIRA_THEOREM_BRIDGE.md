@@ -39,7 +39,7 @@ The M3 H0 certificates do not establish the S6 H1 conditions. Likewise, local H1
 
 For the S6 target the proof obligations include:
 
-- the exact railway/metro construction and its tabula order;
+- the §9.3 hereditary octavian metro (abstract existence is supplied by the paper's final §9.3 statement for \(\dim\Gamma\le d/2-1\)); an explicit finite witness and tabula order are still needed for a reproducible repository certificate;
 - Conditions (1)–(3) of the railway construction, including regular-neighbourhood and terminal-link statements;
 - hereditary validity of the local link constructions;
 - the two specified homology inclusions in (5′) and (6′), through H1;
@@ -47,7 +47,7 @@ For the S6 target the proof obligations include:
 
 **Definition precision:** §7.1 distinguishes a full *railway* (Conditions (1)–(4)) from a *métro* (Conditions (1)–(3)). In §9.3 the manifold métro is specified by Conditions (1)–(3) and (5′)–(6′). Condition (4), the degree-k envelope identity, is an additional full-railway requirement and must not be reported as a necessary métro gate.
 
-A selected subcomplex being a PL manifold with boundary is only one possible intermediate lemma. It does not by itself prove that it is the required regular neighbourhood, that its complement has the required topology, or that the two maps are injective.
+Adiprasito's §9.3 existence statement already guarantees an abstract metro for this combinatorial S6 and 2-dimensional tabula. A selected subcomplex being a PL manifold with boundary is only one possible intermediate lemma for an explicit witness; it does not by itself prove the required regular-neighbourhood identities, complementary-piece topology, or the actual chain-level injection maps.
 
 ## 3. Geometric PL layer: what the 4D/5D audits contribute
 
