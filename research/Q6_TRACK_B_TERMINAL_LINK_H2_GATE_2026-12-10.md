@@ -73,7 +73,36 @@ At the full prefix, \(U\searrow\Gamma\), so \(\beta_2(U)=111\). Therefore the la
 
 This is a necessary homological design constraint, not a construction of the required relative triangulation. It does not show that the star union has the correct PL-manifold structure or that Condition (3) holds.
 
-## 4. Reproducibility
+
+## 4. Local PL terminal-link model and Alexander duality
+
+The link \(L=\operatorname{lk}_\Gamma(32)=\operatorname{sd}(K_6)\) is a finite PL graph embedded as a subcomplex of the ambient link
+\[
+\operatorname{lk}_M(32)\cong S^5.
+\]
+Take a closed derived PL regular neighbourhood
+\[
+R_L=\mathcal N_{S^5}(L).
+\]
+By the PL regular-neighbourhood theorem,
+\[
+R_L\searrow_{\mathrm{PL}}L,
+\qquad H_1(R_L;\mathbb Q)\cong\mathbb Q^{10}.
+\]
+Let \(E_L=\overline{S^5\setminus\operatorname{int}R_L}\). Since \(E_L\) is homotopy equivalent to \(S^5\setminus L\), Alexander duality gives
+\[
+\widetilde H_i(E_L;\mathbb Q)
+\cong \widetilde H^{4-i}(L;\mathbb Q).
+\]
+In particular,
+\[
+\boxed{\widetilde H_3(E_L;\mathbb Q)\cong\mathbb Q^{10}.}
+\]
+Thus the terminal link has a concrete local PL regular-neighbourhood pair: the neighbourhood side carries the ten graph 1-cycles, and its exterior carries the dual ten 3-dimensional classes. This is the local topology that a terminal Condition (3) construction must place on the correct side of the link decomposition.
+
+This is a local link model in \(S^5\), not yet an identification with the actual \(U_w\) and \(CU_w\) cut out by a global codimension-zero \(U\subset S^6\). That identification must be made in the same relative triangulation as all 304 prefix star unions.
+
+## 5. Reproducibility
 
 Script:
 `scripts/audits/q6_track_b_terminal_link_h2_gate.py`
@@ -81,7 +110,7 @@ Script:
 The script rebuilds the frozen republic, reruns the exact rational H1 audit for all 303 prefixes and the 2,000 vertex-link connectivity cuts, then checks the terminal link graph and the Euler-characteristic computation of \(\beta_2\). It writes:
 `q6_track_b_terminal_link_h2_gate.json`.
 
-## 5. Remaining construction task
+## 6. Remaining construction task
 
 The new relative triangulation must simultaneously realize all 304 ordinary-star unions and their SDRs. Its terminal stage is now constrained: the last proper prefix has second Betti number 101, and the final link has first Betti number 10. The next geometric construction must build the terminal link complement with this exact homological contribution, then extend the repair compatibly through all earlier prefixes.
 
