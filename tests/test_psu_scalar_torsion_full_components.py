@@ -14,6 +14,7 @@ class FullScalarTorsionComponentAudit(unittest.TestCase):
         self.assertIn("all six off-diagonal symmetric tetrad equations vanish", result.stdout)
         self.assertIn("radial Hamiltonian constraint", result.stdout)
         self.assertIn("radial Bianchi identity", result.stdout)
+        self.assertIn("smooth-even nondegenerate throat no-go", result.stdout)
 
 
 if __name__ == "__main__":
