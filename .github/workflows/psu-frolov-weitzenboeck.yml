@@ -1,22 +1,26 @@
-name: PSU Frolov Weitzenboeck radial audit
+name: PSU Frolov Weitzenboeck audits
 
 on:
   push:
     branches:
-      - "research/psu-frolov-weitzenbock-radial-sector"
+      - "psu-frolov-weitzenboeck-radial-fix"
     paths:
       - "scripts/audit_psu_frolov_weitzenboeck.py"
       - "tests/test_psu_frolov_weitzenboeck.py"
+      - "scripts/audit_psu_anisotropic_t3_tetrad.py"
+      - "tests/test_psu_anisotropic_t3_tetrad.py"
       - ".github/workflows/psu-frolov-weitzenboeck.yml"
   pull_request:
     paths:
       - "scripts/audit_psu_frolov_weitzenboeck.py"
       - "tests/test_psu_frolov_weitzenboeck.py"
+      - "scripts/audit_psu_anisotropic_t3_tetrad.py"
+      - "tests/test_psu_anisotropic_t3_tetrad.py"
       - ".github/workflows/psu-frolov-weitzenboeck.yml"
   workflow_dispatch:
 
 jobs:
-  exact-symbolic-audit:
+  exact-symbolic-audits:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -26,7 +30,11 @@ jobs:
           python-version: "3.12"
       - name: Install SymPy
         run: python -m pip install sympy
-      - name: Run exact audit
+      - name: Audit radial-time block
         run: python scripts/audit_psu_frolov_weitzenboeck.py
-      - name: Run unit tests
-        run: python -m unittest tests.test_psu_frolov_weitzenboeck
+      - name: Audit anisotropic T3 tetrad
+        run: python scripts/audit_psu_anisotropic_t3_tetrad.py
+      - name: Run both test modules
+        run: |
+          python -m unittest tests.test_psu_frolov_weitzenboeck
+          python -m unittest tests.test_psu_anisotropic_t3_tetrad
