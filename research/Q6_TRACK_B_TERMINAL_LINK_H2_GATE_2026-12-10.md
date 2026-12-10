@@ -129,6 +129,30 @@ which imply respectively \((\beta_1,\beta_2)=(0,111)\) and \((0,101)\), provided
 
 The corrected commit is awaiting a fresh GitHub Actions result. Until that result is successful, the new full-complex rank assertions are **implemented but not CI-verified**.
 
+
+## 5.2 Exact rank of the terminal connecting map
+
+For the pair \((\Gamma,\Gamma-32)\), the relative 2-chains are in bijection with triangles containing 32, hence with edges of \(L=\operatorname{sd}(K_6)\). The relative 1-chains are in bijection with edges containing 32, hence with vertices of \(L\). Thus
+\[
+\dim C_2(\Gamma,\Gamma-32)=30,\qquad
+\dim C_1(\Gamma,\Gamma-32)=21.
+\]
+The relative boundary \(\partial_2^{\mathrm{rel}}\) is the incidence map of the connected graph \(L\), so its exact rank is \(21-1=20\), and
+\[
+\dim H_2(\Gamma,\Gamma-32;\mathbb Q)=30-20=10.
+\]
+The long exact sequence contains
+\[
+H_2(\Gamma)\xrightarrow{j}H_2(\Gamma,\Gamma-32)
+\xrightarrow{\delta}H_1(\Gamma-32).
+\]
+Since the exact full-complex calculation gives \(H_1(\Gamma-32;\mathbb Q)=0\), \(j\) is surjective. Consequently
+\[
+\boxed{\operatorname{rank}_{\mathbb Q}j=10.}
+\]
+Independently, the exact Betti dimensions give \(111-101=10\), in agreement with the relative-chain calculation. The audit script now checks and records all four relative quantities (30, 21, 20, 10) and the connecting-map rank 10 in its JSON artifact.
+
+
 ## 6. Remaining construction task
 
 The new relative triangulation must simultaneously realize all 304 ordinary-star unions and their SDRs. Its terminal stage is now constrained: the last proper prefix has second Betti number 101, and the final link has first Betti number 10. The next geometric construction must build the terminal link complement with this exact homological contribution, then extend the repair compatibly through all earlier prefixes.
