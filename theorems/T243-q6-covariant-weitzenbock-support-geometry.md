@@ -2,8 +2,8 @@
 
 **Status:** OPEN — exact rational support-space and Hodge ranks are encoded in the audit; a covariant connection and Weitzenböck curvature term remain unconstructed.  
 **Depends on:** [T171](T171-covariance-mediated-barycentric-response-law.md), [T218](T218-q6-gradient-barycenter-dual-susceptibility.md), [T228](T228-nonorientable-johnson-surface.md), [T242](T242-barycentric-response-johnson-h1.md).  
-**Audit:** \`audits/q6_t243_covariant_weitzenbock.py\`.  
-**Tests:** \`tests/test_q6_t243_covariant_weitzenbock.py\`.
+**Audit path:** audits/q6_t243_covariant_weitzenbock.py.  
+**Test path:** tests/test_q6_t243_covariant_weitzenbock.py.
 
 ## 1. Why the covariance is not itself a metric
 
