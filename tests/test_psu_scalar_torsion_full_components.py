@@ -15,6 +15,8 @@ class FullScalarTorsionComponentAudit(unittest.TestCase):
         self.assertIn("radial Hamiltonian constraint", result.stdout)
         self.assertIn("radial Bianchi identity", result.stdout)
         self.assertIn("smooth-even nondegenerate throat no-go", result.stdout)
+        self.assertIn("degenerate C0=0 branch with V_phi(phi0)!=0", result.stdout)
+        self.assertIn("higher-order/global analysis", result.stdout)
 
 
 if __name__ == "__main__":
