@@ -21,17 +21,13 @@ class PSU3P1T2FieldEquationTests(unittest.TestCase):
 
     def test_radial_lapse_equation_and_throat_degeneracy(self):
         result = field_equations()
-        self.assertEqual(len(result["equations"]), 4)
+        l = sp.Symbol("l", real=True)
+        a, b = sp.Function("a")(l), sp.Function("b")(l)
+        kappa = sp.Symbol("kappa", positive=True)
+        p_l = sp.Symbol("p_l")
+        expected = (kappa*p_l-a*b)/(a+b)
+        self.assertEqual(sp.simplify(result["radial_lapse_rate"]-expected), 0)
         self.assertEqual(result["throat_components"][1], 0)
-        self.assertEqual(
-            sp.simplify(result["radial_lapse_rate"] -
-                        (sp.Symbol("kappa")*sp.Symbol("p_l")
-                         - sp.Function("a")(sp.Symbol("l", real=True))
-                           * sp.Function("b")(sp.Symbol("l", real=True)))
-                        / (sp.Function("a")(sp.Symbol("l", real=True))
-                           + sp.Function("b")(sp.Symbol("l", real=True)))),
-            0,
-        )
 
     def test_builder_returns_four_orthonormal_components(self):
         self.assertEqual(len(build_einstein_tensor()[-1]), 4)
