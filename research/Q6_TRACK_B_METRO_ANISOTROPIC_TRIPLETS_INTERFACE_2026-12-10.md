@@ -1,7 +1,7 @@
 # Track B métro: anisotropic RGS triplets as transported cochain sectors
 
 **Date:** 2026-12-10  
-**Status:** exact relative triangulation, 305 star-union identities, and cubical-Q6-to-T_U cochain transfer CONSTRUCTED; archive-backed prefixwise metric/Hodge audit and prefix PL manifold/SDR gates OPEN.
+**Status:** exact relative triangulation, 305 star-union identities, and cubical-Q6-to-T_U cochain transfer CONSTRUCTED; archive-backed rank six persists on all 304 nonempty prefixes; metric/Hodge and prefix PL manifold/SDR gates OPEN.
 
 ## 1. Correct object
 
@@ -73,12 +73,14 @@ The actual-archive replay dated 2026-12-04 records, at source level,
 \]
 with \(\operatorname{tr}(D_A^2)=\operatorname{tr}(D_B^2)=0.02\) and source cross-block norm \(5.70\,10^{-16}\). These are separate anisotropic \(K_0\)-invariant sectors.
 
-At intrinsic Q6 FEEC refinement \(n=1\), the same report gives
-\[
-\|G_{AB}\|_F=0.0560069,\quad
-\|G_A^{-1/2}G_{AB}G_B^{-1/2}\|_F=0.0338662,
-\]
-and the whitened Hodge cross-energy norm \(0.5412309\) (relative coupling \(0.04017\)). The total relative anisotropies are \(0.0726033\) for A and \(0.0436431\) for B. Hence source-level decoupling does not survive as exact FEEC Hodge decoupling. These are finite-level replay values from the hash-identified archives, not continuum claims.
+The previously reported intrinsic-Q6 FEEC n=1..4 Hodge tables and edge-space
+symmetry alignments are **SUPERSEDED_PENDING_CORRECT_EDGE_REPLAY**: they
+treated the 192 rows of \(Q_{\rm tangent}\) as edge cochains, whereas those
+rows are 64 vertex-major Cartesian displacement triples. The direct
+\(Q_{\rm tangent}J_s\)-to-edge identification was invalid. The corrected
+nodal line-integral map and its relative-métro prolongation are now used below.
+No old FEEC coupling or anisotropy number is carried forward as a valid
+post-correction result.
 
 ## 4. Prefixwise métro interface
 
@@ -124,6 +126,22 @@ The sector is active precisely when \(\operatorname{rank}Y_{s,r}=3\) and \(G_{s,
 Z_{s,r}=Y_{s,r}G_{s,r}^{-1/2}
 \]
 and form \(H_{s,r},D_{s,r},C_{AB,r}\) by the formulas in §2 using the actual prefix Hodge matrix \(A_{1,r}\).
+
+The corrected archive replay has now been run through all 305 restrictions.
+The Q6 edge frames have ranks \((3,3,6)\), and on \(T_U\) all 304 nonempty
+prefixes retain
+\[
+\operatorname{rank}Y_{A,r}=3,\quad
+\operatorname{rank}Y_{B,r}=3,\quad
+\operatorname{rank}[Y_{A,r}\mid Y_{B,r}]=6.
+\]
+The first active stage is \(r=1\) (7,892 edges). Across the nonempty prefixes,
+the minimum singular values in the stored edge-coordinate norm are 2.41117
+(A), 2.08007 (B), and 1.67395 (joint); maximum joint condition number 4.03137.
+This is a **NUMERIC rank-preservation certificate**, not a Hodge or
+anisotropy-preservation theorem. The hash-identified replay and detailed
+limitations are documented in
+Q6_TRACK_B_RELATIVE_METRO_COCHAIN_TRANSFER_2026-12-10.md.
 
 The prefix audit must report, without silently dropping a sector:
 1. rank and smallest eigenvalue of each \(G_{s,r}\);
@@ -210,10 +228,14 @@ These are chain-rule identities, not computed values. The map \(\mathcal Y_s\), 
 The existing archive audit finds that the full FEEC operator is equivariant under the tested actions, while the archived A/B sectors are not invariant under the tested full \(B_6\) generators; the geometry-compatible \(O_h\) subgroup test also found only the identity stabilizing A, B, or their joint six-space. Do not interpret compressed AB/BA blocks as a representation. Any symmetry statement for the métro must use the actual induced action on \(T_U,N_r\), and the transported frames.
 
 This document does **not** claim:
-- archive-backed numerical ranks of the line-integral edge frames and their 305 prefix restrictions;
-- assembly of prefix mass/Hodge matrices and the corresponding anisotropy/coupling values;
-- prefixwise rank, anisotropy, coupling, or \(H^1\) certificates;
-- PL ball/sphere recognition from link connectivity;
+- that the cochain prolongation is a mass isometry;
+- prefixwise Hodge anisotropy or A/B energy-coupling persistence;
+- that every \(N_r\) is a PL 6-manifold or strongly deformation retracts to \(\Gamma[W_r]\);
+- the boundary-trace, terminal-link, or actual \(H^0,H^1\) inclusion conditions;
 - a continuum limit, a new representation, or a proof of Adiprasito's Theorem 9.2.
 
-The common relative métro, its 305 star-union identities, and the cubical-to-métro cochain prolongation are already constructed. The immediate mathematical target is now to run the corrected archive-defined line-integral frames through this transfer, certify their ranks at all 305 prefixes, and assemble the actual prefix mass/Hodge matrices. The PL manifold, SDR, and homology gates remain independent obligations. Link screens remain subordinate geometric diagnostics.
+The geometric/cochain bridge and the 305 coordinate restrictions are now
+constructed, and the archive-backed six-dimensional frame rank is preserved
+on every nonempty prefix. The remaining targets are the actual prefix
+Hodge/mass assembly and the PL manifold, collapse, boundary, terminal-link,
+and homology gates. Link screens remain subordinate diagnostics.
