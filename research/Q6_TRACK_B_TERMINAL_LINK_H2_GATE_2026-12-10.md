@@ -110,6 +110,25 @@ Script:
 The script rebuilds the frozen republic, reruns the exact rational H1 audit for all 303 prefixes and the 2,000 vertex-link connectivity cuts, then checks the terminal link graph and the Euler-characteristic computation of \(\beta_2\). It writes:
 `q6_track_b_terminal_link_h2_gate.json`.
 
+
+## 5.1 Correction: compute the homology of the full 2-complex
+
+The terminal gate now computes the rational rank of the simplicial boundary map of the **full face-centre 2-complex**, rather than using the cycle rank of its 1-skeleton as a proxy for \(H_1\). For a finite 2-complex with no 3-simplices,
+\[
+\beta_1=f_1-f_0+c-\operatorname{rank}_{\mathbb Q}(\partial_2),
+\qquad
+\beta_2=f_2-\operatorname{rank}_{\mathbb Q}(\partial_2).
+\]
+The script asserts the exact rank targets
+\[
+\operatorname{rank}_{\mathbb Q}\partial_2(\Gamma)=849,
+\qquad
+\operatorname{rank}_{\mathbb Q}\partial_2(\Gamma-32)=829,
+\]
+which imply respectively \((\beta_1,\beta_2)=(0,111)\) and \((0,101)\), provided the run succeeds. The previous CI failure exposed an invalid graph-only \(\beta_1\) assertion; that assertion has been replaced by this simplicial boundary computation.
+
+The corrected commit is awaiting a fresh GitHub Actions result. Until that result is successful, the new full-complex rank assertions are **implemented but not CI-verified**.
+
 ## 6. Remaining construction task
 
 The new relative triangulation must simultaneously realize all 304 ordinary-star unions and their SDRs. Its terminal stage is now constrained: the last proper prefix has second Betti number 101, and the final link has first Betti number 10. The next geometric construction must build the terminal link complement with this exact homological contribution, then extend the repair compatibly through all earlier prefixes.
