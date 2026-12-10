@@ -66,7 +66,9 @@ and (A_j=0) for (j>7).
 
 The degree-two component is additionally certified by an exact modular-rank witness. In the 9,826-element degree-two face-ring basis, the 3,766 columns of the parameter-relation matrix have rank at least 3,745 modulo (p=1,000,003). The Cohen–Macaulay Hilbert bound gives rank at most (9,826-6,081=3,745) over (mathbb Q). Therefore the rational relation rank is exactly 3,745 and (dim_{mathbb Q}A_2=6,081). The deterministic pivot-pair digest is `277ca6be5fed947fa968dadca20d1c6cfedfc812640932ef05af41b90de11fae`.
 
-This is a theorem-level dimension statement, with an independent modular certificate in degree two; explicit quotient bases and multiplication tables in all degrees have not yet been materialized.
+The nonpivot monomials give an explicit rational basis of \(A_2\): 6,081 edge monomials, committed in `data/q6_s6_artinian_A2_basis.csv`. Its ordered-pair digest is `b833b5912af571acf31be353c7f34a08ceab55901e9803f6b03fefea41cbd8e0`. The basis is valid because the modular pivot minor is nonzero over \(\mathbb Q\) and the Hilbert upper bound proves the relation rank is exactly 3,745.
+
+This is a theorem-level dimension statement with an explicit degree-two quotient basis. Explicit quotient bases in degrees 0, 1, and 3–7, and multiplication tables in all degrees, have not yet been materialized.
 
 ## 4. Gorenstein consequence from Novik–Swartz
 
@@ -89,6 +91,7 @@ Thus the standard Artinian face-ring reduction for this explicit S6 has a proved
 - Ambient f/h-vector and codimension-one incidence: `scripts/audits/q6_ambient_s6_f_vector.py`.
 - Rational l.s.o.p. and all facet determinants: `scripts/audits/q6_ambient_s6_lsop.py`.
 - Degree-two parameter-relation rank and quotient dimension: `scripts/audits/q6_ambient_s6_artinian_degree2.py`.
+- Explicit 6,081-monomial basis of \(A_2\): `data/q6_s6_artinian_A2_basis.csv`.
 - Matrix: `data/q6_s6_lsop_vandermonde_7x538.csv`.
 - Regression tests: `tests/test_q6_ambient_s6_f_vector.py`, `tests/test_q6_ambient_s6_lsop.py`, `tests/test_q6_ambient_s6_artinian_degree2.py`.
 - GitHub Actions run [48539895976](https://github.com/fabianleonaressi95/theorem/actions/runs/48539895976): both exact audits passed; 5 regression tests passed.
@@ -96,7 +99,7 @@ Thus the standard Artinian face-ring reduction for this explicit S6 has a proved
 ## 6. Logical boundary: what remains OPEN
 
 This theorem does **not** certify:
-1. explicit quotient bases, multiplication matrices, a concrete socle generator, or the degree functional;
+1. explicit quotient bases in degrees 0, 1, and 3–7, multiplication matrices, a concrete socle generator, or the degree functional (the degree-two basis is committed);
 2. the four generic Lefschetz maps
    [
    ell^7:A^0	o A^7,quad
