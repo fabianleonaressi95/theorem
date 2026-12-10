@@ -70,8 +70,12 @@ def wedge(left, right):
 
 def lef_matrix(degree: int) -> sp.Matrix:
     """Matrix of L^(3-k): H^k(T^6)->H^(6-k)(T^6), L=omega wedge."""
-    source = list(combinations(range(6), degree))
-    target = list(combinations(range(6), 6-degree))
+    # Match the committed basis convention: increasing six-bit mask, not
+    # lexicographic tuple order. Each subset is still internally increasing.
+    source = sorted(combinations(range(6), degree),
+                    key=lambda subset: sum(1 << i for i in subset))
+    target = sorted(combinations(range(6), 6-degree),
+                    key=lambda subset: sum(1 << i for i in subset))
     target_index = {basis: n for n, basis in enumerate(target)}
     omega_terms = ((0, 1), (2, 3), (4, 5))
     matrix = sp.zeros(len(target), len(source))
@@ -152,12 +156,15 @@ def main():
     certificate = audit(D0, D1, D2)
 
     if args.check:
-        for name, matrix in matrices.items():
+        # The incidence and Lefschetz CSVs are versioned source data.
+        # Hodge CSVs and exact_certificate.json are generated CI artifacts.
+        committed_names = [
+            "D0_192x64.csv", "D1_240x192.csv", "D2_160x240.csv",
+            *[f"torus_L{3-k}_H{k}_to_H{6-k}.csv" for k in range(4)],
+        ]
+        for name in committed_names:
             stored = read_csv(OUT / name)
-            assert stored == matrix, f"CSV mismatch: {name}"
-        certificate_path = OUT / "exact_certificate.json"
-        stored_certificate = json.loads(certificate_path.read_text())
-        assert stored_certificate == certificate, "JSON certificate mismatch"
+            assert stored == matrices[name], f"CSV mismatch: {name}"
     else:
         for name, matrix in matrices.items():
             write_csv(OUT / name, matrix)
