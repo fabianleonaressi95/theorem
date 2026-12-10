@@ -203,3 +203,19 @@ The calculation and executable tests are in:
 - tests/test_psu_throat_transition.py
 
 This advances the geometric matching problem beyond the radial Levi-Civita transporter, but it does not supply a matter/interface current or six physical transformations of the 64 Q6 states. The status of the six-generator derivation therefore remains **OPEN**.
+
+
+## Variational interface gate (10 December 2026)
+
+The coframe variation now has a separate theorem note:
+\`research/PSU_TETRAD_VARIATIONAL_JUNCTION_2026-12-10.md\`.
+With the fixed jump convention, the canonical flux obeys
+\[
+[n_\mu\Pi_a{}^{\mu i}]
+=\delta S_\Sigma/\delta e^a{}_i.
+\]
+This is a variational matching condition, not a physical charge-transfer
+operator. The internal gauge current and Lorentz spin current require
+independent matter variations. Until the PSU interface functional is specified,
+the induced six Q6 involutions remain OPEN and the carrier decomposition
+\(64=1+7+7+49\) is retained without projection.
