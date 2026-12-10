@@ -1,7 +1,7 @@
 # Track B métro: anisotropic RGS triplets as transported cochain sectors
 
 **Date:** 2026-12-10  
-**Status:** exact combinatorial relative métro, 305 star-union identities, and cubical-Q6-to-T_U cochain transfer CONSTRUCTED; archive-backed prefixwise metric/Hodge audit and PL manifold/SDR gates OPEN.
+**Status:** exact relative triangulation, 305 star-union identities, and cubical-Q6-to-T_U cochain transfer CONSTRUCTED; archive-backed prefixwise metric/Hodge audit and prefix PL manifold/SDR gates OPEN.
 
 ## 1. Correct object
 
