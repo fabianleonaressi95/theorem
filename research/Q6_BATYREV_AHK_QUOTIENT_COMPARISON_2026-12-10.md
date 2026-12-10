@@ -77,26 +77,30 @@ Consider the natural-looking but restrictive proposal to send every degree-one s
 \]
 where the coefficients do not depend on the universal parameters \(A_m\).
 
-For \(\phi\) to descend through the logarithmic Jacobian relations, it must annihilate
+For \(\phi\) to descend through the logarithmic Jacobian ideal, it must annihilate the five logarithmic derivatives
 \[
-D_i f_A=\sum_{m\in\mathcal P}m_iA_m y^m,\qquad i=1,\ldots,5.
+D_i f_A=\sum_{m\in\mathcal P}m_iA_m y^m,\qquad i=1,\ldots,5,
 \]
-Thus
+and the polynomial relation
+\[
+f_A=\sum_{m\in\mathcal P}A_m y^m.
+\]
+The derivative relations give
 \[
 0=\phi(D_i f_A)=
 \sum_{m\in\mathcal P}m_iA_m\phi(y^m)
 \quad\text{in }A_{\mathrm{br}}^1\otimes_\mathbb Q K.
 \]
-The \(A_m\) are algebraically independent. Comparing their coefficients gives
+Since the \(A_m\) are algebraically independent, coefficient comparison yields
 \[
 m_i\phi(y^m)=0
 \quad\text{for every }m\in\mathcal P,\ i=1,\ldots,5.
 \]
-For every nonzero \(m\in M\), at least one of its first five coordinates is nonzero (the sixth is determined by the zero-sum condition). Hence
+For every nonzero \(m\in M\), at least one of its first five coordinates is nonzero (the sixth is determined by the zero-sum condition). Thus \(\phi(y^m)=0\) for every nonzero exponent. Applying \(\phi\) to \(f_A=0\) then gives
 \[
-\phi(y^m)=0\qquad(m\ne0).
+0=\sum_m A_m\phi(y^m)=A_0\phi(1),
 \]
-Only the zero exponent can possibly have a nonzero image. Therefore the image of the degree-one component of any such map has dimension at most one, and it cannot surject onto the 57-dimensional space \(A_{\mathrm{br}}^1\).
+so \(\phi(1)=0\) as well. Hence this entire degree-one map is zero, not merely rank at most one. In particular it cannot surject onto the 57-dimensional space \(A_{\mathrm{br}}^1\).
 
 **Conclusion.** There is no nonzero degree-one map of this coefficient-independent monomial-to-linear-form type that descends through the full logarithmic Jacobian ideal. This does not rule out coefficient-dependent maps, maps from a different Batyrev subquotient, or a correspondence defined through residues, filtrations, or a derived construction.
 
