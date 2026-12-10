@@ -278,8 +278,6 @@ def audit_selected_3d_link_shellings():
                     for face in combinations(tetra, 3)
                     if tuple(sorted(face)) in previous_triangles
                 ]
-                    if previous_triangle_incidence[tuple(sorted(face))] > 0
-                ]
                 # In a shelling, the intersection lies in the boundary of
                 # the preceding 3-ball: each shared triangle has one earlier
                 # incident tetrahedron.
@@ -299,7 +297,6 @@ def audit_selected_3d_link_shellings():
                         if v in previous_vertices and not any(v in t for t in shared_triangles):
                             lower_intersection_ok = False
                             break
-                if patch is False or (patch == "sphere" and index != len(all_tetra) - 1) or not lower_intersection_ok:
                 if (
                     patch is False
                     or (patch == "sphere" and index != len(all_tetra) - 1)
@@ -334,9 +331,6 @@ def audit_selected_3d_link_shellings():
             else:
                 summary["proper_selected_states"] += 1
                 if failed_at is None or end < failed_at:
-                    summary["shelling_certified_3_balls"] += 1
-                else:
-                    summary["unresolved_threshold_states"] += 1
                     summary["fixed_order_shelling_certified_3_balls"] += 1
                     summary["shelling_certified_3_balls"] += 1
                 else:
