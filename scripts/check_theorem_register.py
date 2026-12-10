@@ -60,18 +60,12 @@ def main() -> int:
             new = generated_rows.get(path)
             if old != new:
                 changed_fields = sorted(
-                    (
-                        k for k in set(old or {}) | set(new or {})
-                        if (old or {}).get(k) != (new or {}).get(k)
-                    ),
-                    key=lambda key: (key is not None, "" if key is None else str(key)),
-                    (k if k is not None else "<extra-columns>")
-                    for k in set(old or {}) | set(new or {})
+                    k for k in set(old or {}) | set(new or {})
                     if (old or {}).get(k) != (new or {}).get(k)
                 )
                 warnings.append(
                     f"committed register row differs from generator: {path} "
-                    f"(fields: {', '.join(str(k) for k in changed_fields)})"
+                    f"(fields: {', '.join(changed_fields)})"
                 )
     except (OSError, subprocess.CalledProcessError) as exc:
         warnings.append(f"could not compare committed/generated CSV rows: {exc}")
