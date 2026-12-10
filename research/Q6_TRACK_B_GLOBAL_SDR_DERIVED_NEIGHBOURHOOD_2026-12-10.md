@@ -52,6 +52,28 @@ Equivalently, (2.1) is the closed derived neighbourhood of the full subcomplex \
 
 The standard PL derived-neighbourhood theorem therefore gives that every \(N_r\) is a codimension-zero PL regular neighbourhood of \(|\Gamma_r|\) in \(M\). Since \(N_r\subset U\), this supplies the required nested prefix neighbourhoods inside one \(U\).
 
+### 2.1 Exact star-separation property
+
+For distinct \(v,w\in V(\Gamma)\), in \(\operatorname{sd}M\),
+\[
+\overline{\operatorname{st}}(b_{\{v\}})
+\cap
+\overline{\operatorname{st}}(b_{\{w\}})
+=
+\begin{cases}
+\varnothing,&\{v,w\}\notin\Gamma,\\[2mm]
+\overline{\operatorname{st}}(b_{\{v,w\}}),&\{v,w\}\in\Gamma.
+\end{cases}
+\tag{2.3}
+\]
+Indeed, a chain of faces can be augmented by both singleton faces exactly when every face in the chain contains both \(v\) and \(w\). This is possible exactly when \(\{v,w\}\) is an edge, and then the chain is precisely in the closed star of its barycentre. In particular, non-adjacent tabula vertices have disjoint closed stars, while the intersection for adjacent vertices lies entirely in \(\operatorname{sd}\Gamma\).
+
+The finite audit checks all
+\[
+\binom{304}{2}=46\,056
+\]
+pairs: 1,152 adjacent and 44,904 non-adjacent. This realizes, in the derived triangulation, the star-separation feature emphasized in Adiprasito's §7.1 construction. It is a local separation statement; it does not replace the required single tabula-preserving railway order or the global link repairs.
+
 ## 3. Explicit strong deformation retraction
 
 Let \(P_r\) be the face poset
@@ -146,7 +168,7 @@ For the Track B 304-vertex order, the argument applies to **every** nonempty pre
 5. a strong deformation retraction (3.2), fixed on the target;
 6. naturality of the retractions under prefix inclusions.
 
-This is a proof of the global SDR part of Condition (1), provided the ambient-fullness assertion is admitted from the ambient facet audit cited below. The new finite audit checks the actual 304-vertex order and all 303 proper prefix subcomplexes; the universal poset proof handles all ambient simplices without enumerating the very large \(S^6\) triangulation.
+This is a proof of the global SDR part of Condition (1), provided the ambient-fullness assertion is admitted from the ambient facet audit cited below. The new finite audit checks all 46,056 tabula-vertex pairs and the actual 304-vertex order with all 303 proper prefix subcomplexes; the universal poset proof handles all ambient simplices without enumerating the very large \(S^6\) triangulation.
 
 ## 5. Exact limits — not silently promoted
 
