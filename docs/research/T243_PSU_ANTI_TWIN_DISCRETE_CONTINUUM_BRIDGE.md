@@ -93,7 +93,7 @@ j_I^\mu=-K_{AB}D^\mu\Phi^A(T_I\Phi)^B,
 \]
 assorbendo il coupling in \(T_I\).
 
-## 5. Stress tensor e controprova NEC del proxy sano
+## 5. Stress tensor, anisotropy and NEC: no-go del proxy radiale
 
 Per profili statici dipendenti solo da \(l\), in gauge \(\mathcal A_l=0\) e senza campo di forza interno, poniamo
 \[
@@ -102,37 +102,36 @@ X=K_{AB}\phi'^A\phi'^B.
 La variazione rispetto al tetrade dà
 \[
 \rho=\frac12X+V,\qquad p_l=\frac12X-V,\qquad
-p_x=p_y=-\frac12X-V,
+p_x=p_y=-\frac12X-V.
 \]
-quindi \(\rho+p_l=X\). Se \(K\) è positiva semidefinita, \(X\ge0\): il proxy minimale sano soddisfa la NEC radiale.
+Quindi \(\rho+p_l=X\). Se \(K\) è positiva semidefinita, \(X\ge0\), mentre la geometria T2 richiede una contrazione nulla strettamente negativa.
 
-Il tetrade \(T^2\) fissato richiede invece al throat
+Il no-go è più forte del solo segno NEC: il doppietto radiale dà sempre
 \[
-\kappa(\rho+p_l)(0)
-=-\frac1{r_0^2}-\frac1{r_0(R+r_0)}<0,\qquad \kappa=8\pi G_N.
+p_x-p_y=0
 \]
-Dunque il doppietto minimale sano **non può** sorgere questa geometria. Una \(K\) indefinita può invertire il segno ma introduce una direzione cinetica fantasma. Accoppiamenti non minimali alla torsione, termini a derivate superiori o altri settori esotici possono cambiare il risultato, ma modificano anche le equazioni gravitazionali e vanno variati dall'azione completa.
-
-L'audit scripts/audit_psu_anti_twin_matter_ansatz.py è un no-go condizionale per questo proxy, non una derivazione dell'azione PSU fisica.
-
-Il no-go è più forte del solo segno NEC. Il doppietto radiale dà sempre \(p_x-p_y=0\), anche se \(K\) è indefinita. La sorgente ultrastatica ricostruita dalla geometria richiede invece
+anche se \(K\) è indefinita. La sorgente ultrastatica ricostruita dalla geometria richiede invece
 \[
 \kappa(p_x-p_y)=-\frac{Rr_0^2}{r^4(R+r)}<0\quad(R>0).
 \]
-Quindi il doppietto radiale non può riprodurre il tensore richiesto neppure accettando un ghost. Occorre un settore con stress toroidale anisotropo (per esempio flusso vettoriale) oppure accoppiamenti non minimali, da derivare da un'azione completa.
+Il doppietto radiale non può quindi riprodurre il tensore richiesto neppure accettando un ghost. Occorre un settore con stress toroidale anisotropo (per esempio un flusso vettoriale) oppure accoppiamenti non minimali, da derivare da un'azione completa.
 
-Per completezza, il ramo ultrastatico \(N=N_0\) ha sorgente efficace conservata esattamente:
+Il ramo ultrastatico \(N=N_0\) ha già una sorgente efficace conservata esattamente:
 \[
 \begin{aligned}
 \kappa\rho&=-r_0^2/r^4-1/[r(R+r)],\\
 \kappa p_l&=l^2/[r^3(R+r)],\\
 \kappa p_x&=r_0^2/[r^3(R+r)],\\
-\kappa p_y&=r_0^2/r^4,
+\kappa p_y&=r_0^2/r^4.
 \end{aligned}
 \]
-con \(\kappa(\rho+p_l)=-r_0^2(R+2r)/[r^4(R+r)]<0\) per ogni \(l\) finito. È una ricostruzione esatta della sorgente, non una derivazione microfisica PSU.
+La sua contrazione radiale è
+\[
+\kappa(\rho+p_l)=-\frac{r_0^2(R+2r)}{r^4(R+r)}<0.
+\]
+Questa chiude esattamente il settore geometrico con sorgente anisotropa conservata, ma non ne fornisce ancora la microfisica PSU.
 
-L'audit scripts/audit_psu_anti_twin_matter_ansatz.py è un no-go condizionale per questo proxy, non una derivazione dell'azione PSU fisica.
+L'audit del doppietto scalare è un no-go condizionale per il proxy, non una derivazione dell'azione PSU fisica.
 
 ## 6. Equazioni TEGR e lapse condizionale
 
