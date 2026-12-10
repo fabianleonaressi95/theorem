@@ -71,6 +71,10 @@ def test_north_south_regularizations_remove_polar_frame_singularity():
 def test_north_south_overlap_cocycle_matches_the_seam_transition():
     patching = audit()["global_angular_patching"]
     assert max(patching["seam_transition_overlap_cocycle_errors"].values()) < 1e-12
+    assert max(patching["Pin_seam_overlap_cocycle_errors"].values()) < 1e-12
+    assert patching["Pin_seam_lift_2pi_periodicity_error"] < 1e-12
+    assert patching["north_regularized_Spin_2pi_periodicity_error"] < 1e-12
+    assert patching["south_regularized_Spin_2pi_periodicity_error"] < 1e-12
     assert patching["SO3_overlap_identity_at_2pi_error"] < 1e-12
 
 
