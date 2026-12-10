@@ -5,6 +5,7 @@
 **Date:** 2026-12-10
 
 **Scope:** this is an abstract existence corollary. It does not construct a particular finite triangulation of the métro (U), export its chain maps, or compute the Artinian Lefschetz maps.
+For the explicit combinatorial 6-manifold \(M=\Delta_6\) and its 2-dimensional republic \(\Gamma\), the §9.3 existence statement gives a hereditary octavian codimension-zero métro with tabula \(\Gamma\).
 
 ## 1. Data and dimension check
 
