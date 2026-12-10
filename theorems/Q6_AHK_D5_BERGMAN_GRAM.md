@@ -417,9 +417,9 @@ python -m unittest tests.test_q6_ahk_d5_face_base_integrals_interval
 These are **preliminary interval range enclosures for the three 4D base
 representatives**, not yet a full certified Riesz result. The current test
 checks representative containment at a coarser subdivision count; CI also
-runs the default 4,096-subdivision generator. No interval propagation through
-the 1,001 degree-ten moments has been implemented in this step. The Gram
-matrix interval assembly and validated solve \(Gc=t\) therefore remain
+runs the default 4,096-subdivision generator. The interval propagation through the 1,001 degree-ten moments and assembly of
+the 126x126 interval Gram matrix are now implemented in Section 13, but have
+not yet been CI-verified. The validated interval solve \(Gc=t\) remains
 **OPEN**; no Riesz coefficient is promoted to a certified value.
 
 
