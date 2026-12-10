@@ -174,7 +174,7 @@ def main():
         ),
     }
     Path("q6_matroidal_b6_orbit_certificate.json").write_text(
-        json.dumps(result, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(result, indent=2) + "\n", encoding="utf-8"
     )
     print(json.dumps(result, indent=2))
 
