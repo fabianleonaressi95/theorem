@@ -85,7 +85,7 @@ The degree-three parameter-relation span therefore has exact rational dimension
 [
 73,946-16,427=57,519.
 ]
-It has 68,782 displayed generators (	heta_jm), with (m) ranging over the 9,826 degree-two face-ring monomials. This is a theorem-derived exact rank, not a separately computed modular minor. The audit `scripts/audits/q6_ambient_s6_artinian_degree3.py` checks the monomial count and records this proof boundary. An explicit degree-three quotient basis and multiplication matrices remain OPEN.
+It has 68,782 displayed generators (	heta_jm), with (m) ranging over the 9,826 degree-two face-ring monomials. This is a theorem-derived exact rank, not a separately computed modular minor; no degree-three pivot minor is claimed. The audit `scripts/audits/q6_ambient_s6_artinian_degree3.py` checks the monomial count and records this proof boundary. An explicit degree-three quotient basis and multiplication matrices remain OPEN.
 
 ## 4. Gorenstein consequence from Novik–Swartz
 
