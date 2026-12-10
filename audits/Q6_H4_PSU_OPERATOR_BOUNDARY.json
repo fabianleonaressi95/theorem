@@ -1,0 +1,11 @@
+{
+  "status": "EXACT_CERTIFICATE_WITHIN_FINITE_CONSTITUTIVE_MODEL",
+  "finite_model": "M3 harmonic three-mode constitutive operator",
+  "commutators": {"D4_R": "0", "D4_S": "0", "AntiTwin": "0"},
+  "parity_changing_matrix_element": 0,
+  "continuum_non_equivariant_PSU_operator": "OPEN",
+  "original_64_to_188_geometric_intertwiner": "OPEN pending original X_Oh, K0, P_G arrays and basis alignment",
+  "V6_to_relative_throat_coupling": "OPEN",
+  "Adiprasito_9_2_hypothesis": false,
+  "physical_validation": "NOT_CLAIMED"
+}
