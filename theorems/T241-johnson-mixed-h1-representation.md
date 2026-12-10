@@ -1,6 +1,6 @@
 # T241 — Q6 mixed sector versus Johnson-surface first homology
 
-**Status:** EXACT_CERTIFICATE for the finite restriction and coboundary obstruction.  
+**Status:** OPEN pending reproducible CI execution of the exact restriction, coboundary, and symmetry audit.  
 **Depends on:** [T201](T201-q6-kernel-mixed-identification.md), [T228](T228-nonorientable-johnson-surface.md), [T239](T239-johnson-surface-transfer-to-genus11-interface.md), [T240](T240-integral-h1-transfer-snf.md).  
 **Audit:** `audits/q6_t241_johnson_mixed_h1_representation.py`.  
 **Tests:** `tests/test_q6_t241_johnson_mixed_h1_representation.py`.
