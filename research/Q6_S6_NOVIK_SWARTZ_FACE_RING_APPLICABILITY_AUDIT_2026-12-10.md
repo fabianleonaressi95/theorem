@@ -161,13 +161,13 @@ There is also a useful grading obstruction to an unqualified AHK identification.
 
 **PROVED:** The recursive face-centred triangulation of \(\partial[0,1]^6\) is a combinatorial S5, and its suspension \(\Delta_6\) is a combinatorial S6. The committed rational Vandermonde matrix is an l.s.o.p. by the exact facet-restriction certificate. Novik–Swartz therefore implies that the lower socle ideal is zero and \(A=\mathbb Q[\Delta_6]/(\Theta)\) is Artinian Gorenstein with socle degree seven.
 
-**EXACT_CERTIFICATE:** ambient generator reconstruction, f-vector, h-vector, Euler characteristic, codimension-one incidence, explicit rational l.s.o.p., and the degree-two quotient dimension (rank 3,745; quotient dimension 6,081; pinned pivot digest `277ca6be5fed947fa968dadca20d1c6cfedfc812640932ef05af41b90de11fae`).
+**EXACT_CERTIFICATE:** ambient generator reconstruction, f-vector, h-vector, Euler characteristic, codimension-one incidence, explicit rational l.s.o.p., degree-two quotient dimension (rank 3,745; quotient dimension 6,081; pinned pivot digest `277ca6be5fed947fa968dadca20d1c6cfedfc812640932ef05af41b90de11fae`), and an explicit 6,081-monomial basis of A_2 (digest `b833b5912af571acf31be353c7f34a08ceab55901e9803f6b03fefea41cbd8e0`).
 
 **EXACT_CERTIFICATE:** an explicit rational 7×538 l.s.o.p. matrix with every one of its 46,080 facet restrictions verified nonsingular.
 
 **OPEN:** quotient bases outside degree two and multiplication matrices, a concrete socle generator and degree functional, Adiprasito biased pairings, and the four S6 Lefschetz maps. Orientability follows from the combinatorial-sphere construction; an oriented facet-list export is optional audit data, not a missing theorem hypothesis.
 
-**Next computational task:** construct explicit degree-wise quotient bases using the committed l.s.o.p. matrix; cross-check their dimensions against the Hilbert vector above; then compute multiplication matrices, the degree functional, and the four Lefschetz maps by exact rational linear algebra.
+**Next computational task:** construct explicit quotient bases in degrees A_0, A_1, and A_3 through A_7 using the committed l.s.o.p. matrix; cross-check dimensions against the Hilbert vector; then compute multiplication matrices, the degree functional, and the four Lefschetz maps by exact rational linear algebra.
 
 ## References
 
