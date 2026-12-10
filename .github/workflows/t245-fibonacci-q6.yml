@@ -1,0 +1,25 @@
+name: T245 Fibonacci-Q6 combinatorial audit
+
+on:
+  push:
+    paths:
+      - "scripts/audit_t245_fibonacci_q6_triplets.py"
+      - "tests/test_t245_fibonacci_q6_triplets.py"
+      - ".github/workflows/t245-fibonacci-q6.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_t245_fibonacci_q6_triplets.py"
+      - "tests/test_t245_fibonacci_q6_triplets.py"
+      - ".github/workflows/t245-fibonacci-q6.yml"
+
+jobs:
+  combinatorial-certificate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy sympy
+      - run: python -m unittest tests.test_t245_fibonacci_q6_triplets -v
+      - run: python scripts/audit_t245_fibonacci_q6_triplets.py --output /tmp/t245.json
