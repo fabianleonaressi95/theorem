@@ -1,7 +1,7 @@
 # Q6 Track B: exact prefix retraction lemma and the remaining PL gap
 
 **Date:** 2026-12-10  
-**Status:** \`EXACT_CERTIFICATE\` for the abstract republic-complement SDR below; \`OPEN\` for the actual codimension-zero métro Condition (1). This note does not claim Theorem 9.2 or a completed métro.
+**Status:** `EXACT_CERTIFICATE` for the abstract republic-complement SDR below; `OPEN` for the actual codimension-zero métro Condition (1). This note does not claim Theorem 9.2 or a completed métro.
 
 ## 1. Frozen Track B data
 
