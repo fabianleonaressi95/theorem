@@ -12,7 +12,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from q6_face_centre_hereditary_republic import (
-    build_republic, audit_link_orders, audit_global_prefixes
+    build_republic, audit_link_orders, audit_global_prefixes, core_h1
 )
 
 
@@ -55,6 +55,11 @@ def main():
     edges = set(edge_set)
     triangles = set(triangle_set)
     assert len(order) == 304 and len(edges) == 1152 and len(triangles) == 960
+
+    # Verify the full core 2-skeleton H1 independently; coning each square
+    # boundary to its centre preserves this H1 value for the republic.
+    full_core_h1 = core_h1(range(64))
+    assert full_core_h1["beta1_over_Q"] == 0
 
     # Re-run the exact global H1 and local-link prefix/suffix gates.
     local = audit_link_orders(order, global_rank, triangles)
