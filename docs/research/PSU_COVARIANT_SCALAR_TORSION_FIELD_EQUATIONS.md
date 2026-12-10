@@ -197,6 +197,40 @@ degree of freedom. Its integration constant must nevertheless be fixed
 to zero by the constraint on admissible initial data (or by a boundary
 condition that forces it to vanish); it cannot simply be dropped.
 
+### Consequence at a smooth-even throat
+
+At a smooth-even throat, (A=a=b=phi'=0). The radial constraint gives
+(V(phi_0)=0). Substitution into the other three diagonal equations gives,
+for (C(phi_0)
+e0),
+[
+a'_0+b'_0=0,qquad A'_0+b'_0=0,qquad A'_0+a'_0=0,
+]
+hence
+[
+oxed{A'_0=a'_0=b'_0=0.}
+]
+For the fixed two-torus profile
+[
+H_1=c_1sqrt{r_0^2+l^2},qquad
+H_2=c_2(R+sqrt{r_0^2+l^2}),
+quad r_0,R,c_1,c_2>0,
+]
+one instead has
+[
+a'_0=rac1{r_0^2}>0,qquad
+b'_0=rac1{r_0(R+r_0)}>0.
+]
+Therefore the source-free scalar–torsion model with a smooth-even scalar,
+lapse and torus radii has **no solution on this fixed throat profile on
+the nondegenerate branch (C(phi_0)
+e0)**. This is a conditional
+no-go theorem for the stated action and symmetry assumptions, not a
+no-go for every scalar–torsion theory or for branches with additional
+matter. The only loophole within this action and even ansatz is the
+degenerate branch (C(phi_0)=0), which also requires (V(phi_0)=0)
+and needs a separate constraint/strong-coupling analysis.
+
 ### Component-level certificate
 
 The reproducible audit constructs \(T^\rho{}_{\mu\nu}\), \(K^\rho{}_{\mu\nu}\),
