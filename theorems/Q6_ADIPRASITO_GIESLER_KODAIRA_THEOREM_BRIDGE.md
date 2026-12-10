@@ -82,7 +82,7 @@ and the ample toric divisor gives the usual Hard Lefschetz and Hodge–Riemann r
 
 ## 5. Giesler / Kodaira–Spencer / primitive Hodge layer
 
-Relevant repository work is collected in PR #1228, *Q6 — exact AHK–Giesler primitive Hodge bridge* (open at the time of this note), including:
+Relevant repository work was integrated by PR #1228, *Q6 — exact AHK–Giesler primitive Hodge bridge* (merged into `main` on 10 December 2026), including:
 
 - `research/Q6_GIESLER_RESIDUE_POLARIZATION_AND_ADIPRASITO_GATE_2026-12-10.md`;
 - `theorems/Q6_AHK_GIESLER_PRIMITIVE_HODGE_ISOMORPHISM.md`;
@@ -117,6 +117,16 @@ A valid comparison must specify:
 6. exact hypotheses under which the map is injective, surjective or an isomorphism.
 
 Until such data are supplied and proved, mark the comparison OPEN.
+
+### 5.3 Novik–Swartz audit for the S6 face ring
+
+The applicability audit is recorded in `research/Q6_S6_NOVIK_SWARTZ_FACE_RING_APPLICABILITY_AUDIT_2026-12-10.md`.
+
+For the actual ambient triangulated S6, the Stanley–Reisner ring has Krull dimension 7 and an l.s.o.p. has seven linear forms. Conditional on the exact complex being an orientable rational homology 6-sphere, Novik–Swartz Theorems 1.3–1.4 imply that the lower socle components of the Artinian reduction vanish and the Artinian reduction itself is Gorenstein (socle degree 7). Thus the Novik–Swartz lower-socle correction is trivial for the S6 sphere.
+
+This does **not** prove the S6 Lefschetz maps, biased Poincaré pairings, or railway. The 304-vertex face-centre republic is only the 2-dimensional core and must not be used as the ambient S6 face ring. The exact ambient f-vector/h-vector and a rational l.s.o.p. matrix have not yet been frozen in this audit.
+
+The separate M3 manifold has nonzero lower socle predicted by the same theorem: for \\(\\#^{129}(S^1\\times S^2)\\), the l.s.o.p. socle dimensions in degrees 2, 3, 4 are 774, 516, 1 respectively. This is a separate algebraic task and cannot be substituted for S6.
 
 ## 6. Dependency DAG and theorem/test matrix
 
@@ -206,7 +216,8 @@ The full source-by-source bibliography, theorem/hypothesis audit and transfer ch
 - Rourke–Sanderson, *Introduction to Piecewise-Linear Topology* (1982): https://link.springer.com/book/10.1007/978-3-642-81735-9
 - Pachner, *Shellings of simplicial balls and P.L. manifolds with boundary*, Discrete Math. 81 (1990), 37–47: https://doi.org/10.1016/0012-365X(90)90178-K
 - Reisner, *Cohen-Macaulay Quotients of Polynomial Rings*, Adv. Math. 21 (1976), 30–49; Hochster, *Cohen-Macaulay Rings, Combinatorics, and Simplicial Complexes* (1977).
-- PR #1228, exact Q6 AHK–Giesler primitive Hodge bridge (open at the time of this note): https://github.com/fabianleonaressi95/theorem/pull/1228
+- PR #1228, exact Q6 AHK–Giesler primitive Hodge bridge (merged into `main`): https://github.com/fabianleonaressi95/theorem/pull/1228
+- Novik–Swartz S6 face-ring applicability audit: `research/Q6_S6_NOVIK_SWARTZ_FACE_RING_APPLICABILITY_AUDIT_2026-12-10.md`
 - Issue #1230, Adiprasito Theorem 9.2 métro–railway programme (H1–H4 decisive tests): https://github.com/fabianleonaressi95/theorem/issues/1230
 - `theorems/Q6_FULL_HODGE12_AHK_PERMUTOHEDRAL_THEOREM.md`
 - `research/Q6_GIESLER_RESIDUE_POLARIZATION_AND_ADIPRASITO_GATE_2026-12-10.md` (in PR #1228 branch)
