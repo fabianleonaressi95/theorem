@@ -225,7 +225,13 @@ These are chain-rule identities, not computed values. The map \(\mathcal Y_s\), 
 
 ## 7. Symmetry and what is not claimed
 
-The existing archive audit finds that the full FEEC operator is equivariant under the tested actions, while the archived A/B sectors are not invariant under the tested full \(B_6\) generators; the geometry-compatible \(O_h\) subgroup test also found only the identity stabilizing A, B, or their joint six-space. Do not interpret compressed AB/BA blocks as a representation. Any symmetry statement for the métro must use the actual induced action on \(T_U,N_r\), and the transported frames.
+The previously reported edge-space symmetry and spectral-alignment conclusions
+from the superseded direct \(Q_{\rm tangent}J_s\)-to-edge replay are withdrawn
+pending a corrected replay. The archive-level \(K_0\) anisotropy statements in
+§3 remain valid. No representation or symmetry claim is currently made for
+the corrected \(B_1Q_{\rm tangent}J_s\) frames after transport to \(T_U\).
+Any future symmetry statement must use the actual induced action on
+\(T_U,N_r\), and the transported frames.
 
 This document does **not** claim:
 - that the cochain prolongation is a mass isometry;
