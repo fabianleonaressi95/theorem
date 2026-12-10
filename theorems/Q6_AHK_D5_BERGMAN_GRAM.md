@@ -1,0 +1,156 @@
+# Q6–AHK–D5 Bergman-spherical Gram matrix: exact reduction and numerical audit
+
+**Status: EXACT_REDUCTION + NUMERIC.** The Bergman tangent metric, the 126 gap-monomial basis, and an exact five-dimensional Gaussian-cone integral for every Gram entry are fixed. A scrambled-Sobol implementation supplies numerical estimates. The entries are not yet certified to rigorous intervals, and the Riesz coefficient vector is **not** claimed computed.
+
+## 1. Metric is fixed by the D5 geometry
+
+Use the type-IV domain
+\[
+N(z)=1-2z^\dagger z+|z^Tz|^2,\qquad
+g_{i\bar j}=-5\,\partial_i\partial_{\bar j}\log N(z).
+\]
+At the origin, \(N(0)=1\), \(N_i(0)=0\), and \(N_{i\bar j}(0)=-2\delta_{ij}\). Hence
+\[
+\boxed{g_{i\bar j}(0)=10\delta_{ij}.}
+\]
+With the real Riemannian convention \(ds^2=2\operatorname{Re}(g_{i\bar j}dz_i\,d\bar z_j)\) and \(z=(q+ip)/\sqrt2\), this is ten times the standard Euclidean metric on the real tangent space. Transport through the fixed orthogonal A5 intertwiner therefore gives
+\[
+\langle x,y\rangle_B=10\sum_{i=1}^6x_iy_i
+\quad\text{on }V=\{x\in\mathbb R^6:\sum_i x_i=0\}.
+\]
+Thus the unit sphere \(S_B(V)\) is the Euclidean sphere of radius \(10^{-1/2}\), with normalized surface measure. There is no remaining free metric parameter in the Riesz system once the D5 tangent convention in the signed-current theorem is adopted.
+
+For homogeneous degree-five splines, replacing the Euclidean unit sphere by this sphere multiplies every Gram entry by
+\[
+(10^{-1/2})^{10}=\boxed{10^{-5}}.
+\]
+
+## 2. The 126 orbit sums become all degree-five gap monomials
+
+Fix a Weyl chamber
+\[
+x_{\pi_1}>x_{\pi_2}>\cdots>x_{\pi_6}
+\]
+and define its positive gaps
+\[
+d_j=x_{\pi_j}-x_{\pi_{j+1}},\qquad 1\le j\le5.
+\]
+The maximal cone rays are the prefix flats
+\(F_j=\{\pi_1,\ldots,\pi_j\}\). Since
+\(u_{F_j}=\mathbf1_{F_j}-(j/6)\mathbf1\), the conical coordinate of \(u_{F_j}\) is exactly \(d_j\); equivalently, the piecewise-linear generator \(y_{F_j}\) restricts to \(d_j\) on this chamber.
+
+For a basis orbit sum \(B_{a,b}\), with \(a=(a_1,\ldots,a_k)\) a positive composition of 5 and \(b=(b_1,\ldots,b_{k+1})\) a positive composition of 6, put
+\[
+s_r=b_1+\cdots+b_r.
+\]
+Exactly one chain in the orbit sum is supported in the chosen maximal cone. Therefore
+\[
+B_{a,b}|_{C_\pi}=\prod_{r=1}^k d_{s_r}^{a_r}
+=\prod_{j=1}^5d_j^{\alpha_j},
+\qquad
+\alpha_{s_r}=a_r,\quad \alpha_j=0\text{ otherwise}.
+\]
+This gives a bijection from the 126 orbit labels to all exponent vectors
+\[
+\alpha\in\mathbb Z_{\ge0}^5,\qquad |\alpha|=5,
+\]
+because \(\binom{5+5-1}{5-1}=126\). The invariant spline basis is thus the complete monomial basis of homogeneous degree five in the five chamber gaps.
+
+For two basis labels \(p,q\), write \(\gamma(p,q)=\alpha(p)+\alpha(q)\). It has total degree ten. Weyl invariance means the normalized sphere integral over all 720 chambers equals the conditional integral over any one chamber.
+
+## 3. Exact Gaussian-cone integral for every Gram entry
+
+Let \(X\) be a standard isotropic Gaussian in the five-dimensional Euclidean space \(V\), write \(X=RU\) with \(U\) uniform on the Euclidean unit sphere, and let \(R=\|X\|\). The radial variable is independent of \(U\), and
+\[
+\mathbb E[R^{10}]
+=2^5\frac{\Gamma(15/2)}{\Gamma(5/2)}
+=\boxed{45045}.
+\]
+If \(Z_1,\ldots,Z_6\) are independent standard real Gaussians, then
+\(X_i=Z_i-\bar Z\) is standard isotropic Gaussian on \(V\), and subtracting the common mean does not change the ordered gaps. Let
+\[
+D_j=Z_{(j)}-Z_{(j+1)}>0
+\]
+for the descending order statistics. The joint density of \(D=(D_1,\ldots,D_5)\) is
+\[
+f_D(d)=\frac{30\sqrt3}{\pi^{5/2}}
+\exp\!\left(-\frac12d^TCd\right)
+\mathbf1_{\{d_j>0\}},
+\qquad
+C_{ij}=\min(i,j)-\frac{ij}{6}.
+\]
+The matrix \(C\) is the inverse of the type-A5 Cartan matrix and \(\det C=1/6\). The density constant follows equivalently by conditioning the centered Gaussian on one of its 720 equiprobable order chambers.
+
+Consequently, for the normalized Bergman-spherical Gram matrix
+\[
+G_{pq}=\int_{S_B(V)}B_p(u)B_q(u)\,d\omega_B(u),
+\]
+we have the exact formula
+\[
+\boxed{
+G_{pq}
+=\frac{2\sqrt3}{3003\,10^5\pi^{5/2}}
+\int_{\mathbb R_{>0}^5}
+d_1^{\gamma_1}\cdots d_5^{\gamma_5}
+\exp\!\left(-\frac12d^TCd\right)\,d^5d.
+}
+\tag{3.1}
+\]
+This is an exact convergent integral expression for all 15,876 entries. Since \(G_{pq}\) depends only on the sum exponent \(\gamma\), the full matrix uses only
+\[
+\boxed{\binom{10+5-1}{5-1}=1001}
+\]
+distinct degree-ten moments.
+
+The matrix is mathematically positive definite: a nonzero homogeneous polynomial in the five gaps cannot vanish on the open positive orthant, and the cone density is strictly positive there. Thus the exact Riesz solution \(Gc=t\) exists uniquely.
+
+## 4. Numerical implementation and observed conditioning
+
+The script \`scripts/q6_ahk_degree5_bergman_gram.py\` implements the normalized-sphere expectation using independently scrambled Sobol points. Each point is generated by projecting six independent standard Gaussians to \(V\), normalizing to the Euclidean unit sphere, sorting the coordinates, and evaluating the 126 gap monomials. The result is multiplied by \(10^{-5}\) for the Bergman radius. Independent scrambles provide an empirical standard-error estimate.
+
+Reproduce the default run:
+\[
+\texttt{python scripts/q6\_ahk\_degree5\_bergman\_gram.py --m 17 --scrambles 4 --output /tmp/q6\_ahk\_bergman\_gram.csv}.
+\]
+Here each scramble uses \(2^{17}\) points. A local exploratory run with four scrambles gave:
+- estimated condition number \(\kappa_2(G)\approx6.11\times10^6\);
+- smallest and largest estimated eigenvalues approximately \(1.78\times10^{-14}\) and \(1.09\times10^{-7}\);
+- maximum entrywise relative scramble standard error below one percent for that run.
+
+These are **NUMERIC diagnostics**, not rigorous bounds. More importantly, solving \(Gc=t\) from these approximate entries amplifies the quadrature uncertainty: independent runs at different sample counts produced materially different coefficient vectors. Therefore the script deliberately does **not** publish a Riesz coefficient vector. Reporting one at this stage would be false precision.
+
+## 5. Exact and open parts
+
+**Exact**
+1. The metric at the D5 origin is \(10I\), fixing the sphere radius and the factor \(10^{-5}\).
+2. The 126 invariant orbit sums restrict chamberwise to all degree-five monomials in five positive gaps.
+3. Every Gram entry is the explicit integral (3.1), with a specified positive-definite quadratic form and exact prefactor.
+4. Only 1,001 distinct moments are required.
+5. The exact Gram matrix is positive definite, so the Riesz vector exists uniquely.
+
+**Numerical**
+1. Scrambled-Sobol estimates of the Gram matrix and its condition number.
+2. Empirical entrywise scramble standard errors.
+
+**Still open**
+1. Certified interval enclosures for the 1,001 cone moments (or an analytic recurrence evaluating them).
+2. A validated solve of \(Gc=t\) with propagated interval errors.
+3. Explicit certified coefficients \(c_1,\ldots,c_{126}\).
+
+The exact AHK degree vector \(t\) remains the integer vector in \`data/q6_ahk_degree5_chow_vector.csv\`; it is not replaced by a numerical fit.
+
+## 6. Reproducibility
+
+Run:
+\[
+\texttt{python -m unittest tests.test\_q6\_ahk\_degree5\_bergman\_gram}
+\]
+The tests check the 126-monomial bijection, the inverse-Cartan gap form, its determinant, the radial tenth moment, and symmetry/positive-semidefiniteness of a small independently scrambled numerical Gram estimate.
+
+## References and internal dependencies
+
+- \`theorems/Q6_AHK_D5_SIGNED_CURRENT_FORMAL_THEOREM.md\`, especially the fixed D5 Bergman tangent metric and the canonical Riesz theorem.
+- \`theorems/T002-d5-bergman-volume-density.md\`, which computes the type-IV Bergman metric and volume density.
+- \`theorems/Q6_AHK_D5_RIESZ_EXPLICIT_BASIS.md\`, the canonical 126-element orbit-sum basis.
+- \`theorems/Q6_AHK_DEGREE5_EXACT_CHOW_VECTOR.md\`, the exact integer degree vector.
+- \`scripts/q6_ahk_degree5_bergman_gram.py\` and \`tests/test_q6_ahk_degree5_bergman_gram.py\`.
