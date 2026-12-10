@@ -220,8 +220,8 @@ def q6_current_divergence(edge_current):
         raise ValueError("edge_current must contain 192 entries")
     divergence = np.zeros(64, dtype=np.float64)
     for k, (u, v) in enumerate(edges):
-        divergence[u] -= edge_current[k]
-        divergence[v] += edge_current[k]
+        divergence[u] += edge_current[k]
+        divergence[v] -= edge_current[k]
     return divergence
 
 
