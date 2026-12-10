@@ -122,7 +122,29 @@ The exact orbit decomposition and rank target are serialized by:
 
 These tests verify the lattice-point orbit counts and canonical-module dimensions only. They deliberately do not claim that a candidate \(\eta\) with the required multiplication ranks has been found.
 
-## 5. Next exact computation
+## 5. Macaulay-dual / volume-polynomial formulation
+
+Choose a linear functional \(\lambda:\omega_{R_{f_A}}^6\to K\) on the one-dimensional top canonical component. For \(\eta\in\omega_{R_{f_A}}^1\), define the degree-five polynomial on \(R_{f_A}^1\)
+\[
+\mathcal V_\eta(u)=\lambda(\eta\,u^5).
+\]
+The annihilator quotient \(A_\eta\) is the apolar algebra of this polynomial: its relations are precisely the constant-coefficient differential operators that annihilate \(\mathcal V_\eta\), after passing to the degree-one quotient coordinates.
+
+The AHK Chow ring of the braid fan is likewise the apolar algebra of the permutohedral volume polynomial. Thus the strongest form of the conjecture is to find \(\eta\) and a linear identification
+\[
+\iota:A_{\mathrm{br}}^1\longrightarrow
+(R_{f_A}/I_\eta)^1
+\]
+such that
+\[
+\mathcal V_\eta\circ\iota
+=c\,\operatorname{Vol}_{\mathrm{perm}}
+\]
+for a nonzero scalar \(c\), with the standard normalization of the permutohedral volume polynomial. If this identity is proved, the AHK linear and Stanley–Reisner relations follow from the apolar presentation; one no longer needs to guess 62 unrelated images and verify every product separately.
+
+This is a reformulation of the open existence problem, not a proved identification. In particular, the polynomial \(\mathcal V_\eta\), the element \(\eta\), and the linear map \(\iota\) have not yet been computed.
+
+## 6. Next exact computation
 
 1. Construct the six multiplication maps \(\mu_{\eta,k}\) over the universal coefficient field.
 2. First test the seven-dimensional invariant orbit-sum family.
