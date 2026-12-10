@@ -13,10 +13,20 @@ on:
       - "audits/q6_t232_orientation_class_divisibility.py"
       - "audits/q6_t233_integral_orthogonal_splitting.py"
       - "audits/q6_t234_integral_psu_comparison_criterion.py"
+      - "audits/q6_t235_cellular_psu_throat_target.py"
+      - "audits/q6_t236_q6_to_psu_throat_chain_map.py"
+      - "audits/q6_t237_johnson_to_torus_homology_obstruction.py"
+      - "audits/q6_t238_genus11_psu_throat_collar.py"
+      - "audits/q6_t239_johnson_surface_transfer_to_genus11_interface.py"
       - "tests/test_q6_t231_integral_orientation_class_coordinates.py"
       - "tests/test_q6_t232_orientation_class_divisibility.py"
       - "tests/test_q6_t233_integral_orthogonal_splitting.py"
       - "tests/test_q6_t234_integral_psu_comparison_criterion.py"
+      - "tests/test_q6_t235_cellular_psu_throat_target.py"
+      - "tests/test_q6_t236_q6_to_psu_throat_chain_map.py"
+      - "tests/test_q6_t237_johnson_to_torus_homology_obstruction.py"
+      - "tests/test_q6_t238_genus11_psu_throat_collar.py"
+      - "tests/test_q6_t239_johnson_surface_transfer_to_genus11_interface.py"
   pull_request:
     paths:
       - "scripts/audit_t155_dodecahedral_levi_civita_hodge.py"
@@ -29,6 +39,19 @@ on:
       - "audits/q6_t231_integral_orientation_class_coordinates.py"
       - "audits/q6_t232_orientation_class_divisibility.py"
       - "audits/q6_t233_integral_orthogonal_splitting.py"
+      - "audits/q6_t234_integral_psu_comparison_criterion.py"
+      - "audits/q6_t235_cellular_psu_throat_target.py"
+      - "audits/q6_t236_q6_to_psu_throat_chain_map.py"
+      - "audits/q6_t237_johnson_to_torus_homology_obstruction.py"
+      - "audits/q6_t238_genus11_psu_throat_collar.py"
+      - "tests/test_q6_t231_integral_orientation_class_coordinates.py"
+      - "tests/test_q6_t232_orientation_class_divisibility.py"
+      - "tests/test_q6_t233_integral_orthogonal_splitting.py"
+      - "tests/test_q6_t234_integral_psu_comparison_criterion.py"
+      - "tests/test_q6_t235_cellular_psu_throat_target.py"
+      - "tests/test_q6_t236_q6_to_psu_throat_chain_map.py"
+      - "tests/test_q6_t237_johnson_to_torus_homology_obstruction.py"
+      - "tests/test_q6_t238_genus11_psu_throat_collar.py"
       - "tests/test_q6_t231_integral_orientation_class_coordinates.py"
       - "tests/test_q6_t232_orientation_class_divisibility.py"
       - "tests/test_q6_t233_integral_orthogonal_splitting.py"
@@ -41,6 +64,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: pip install numpy scipy sympy
       - run: pip install numpy scipy
       - name: Run exact Q6 orientation-lattice audits
         run: |
@@ -48,12 +72,22 @@ jobs:
           python audits/q6_t232_orientation_class_divisibility.py
           python audits/q6_t233_integral_orthogonal_splitting.py
           python audits/q6_t234_integral_psu_comparison_criterion.py
+          python audits/q6_t235_cellular_psu_throat_target.py
+          python audits/q6_t236_q6_to_psu_throat_chain_map.py
+          python audits/q6_t237_johnson_to_torus_homology_obstruction.py
+          python audits/q6_t238_genus11_psu_throat_collar.py
+          python audits/q6_t239_johnson_surface_transfer_to_genus11_interface.py
       - name: Run exact Q6 orientation-lattice tests
         run: |
           python -m unittest tests.test_q6_t231_integral_orientation_class_coordinates
           python -m unittest tests.test_q6_t232_orientation_class_divisibility
           python -m unittest tests.test_q6_t233_integral_orthogonal_splitting
           python -m unittest tests.test_q6_t234_integral_psu_comparison_criterion
+          python -m unittest tests.test_q6_t235_cellular_psu_throat_target
+          python -m unittest tests.test_q6_t236_q6_to_psu_throat_chain_map
+          python -m unittest tests.test_q6_t237_johnson_to_torus_homology_obstruction
+          python -m unittest tests.test_q6_t238_genus11_psu_throat_collar
+          python -m unittest tests.test_q6_t239_johnson_surface_transfer_to_genus11_interface
       - name: Audit explicit theorem dependencies
         run: python scripts/audit_explicit_dependencies.py --summary
       - run: python scripts/audit_t155_dodecahedral_levi_civita_hodge.py

@@ -202,14 +202,31 @@ By the definition of the interior module, its first graded piece is independent 
 \boxed{\dim_K R_{\mathrm{Int},f_A}^1=560.}
 \]
 
-There is also a compact exact expression for all 62 facet generators used in Giesler's presentation of the Jacobian ideal. For each nonempty proper subset \(S\subset[6]\), put \(k=|S|\). Then
+The following 62 expressions are the repository's affine facet-slack family; they are **not** the additional Laurent polynomials \(w_{-\alpha}(f)\) in Giesler's Corollary 8.4. For each nonempty proper subset \(S\subset[6]\), put \(k=|S|\). Then
 \[
 g_S(f_A)=x_0\sum_{x\in\mathcal P}
 A_x\left(\sum_{i\in S}x_i-\frac{k(k-1)}2\right)y^{x-b}.
 \]
-Every coefficient is an integer multiple of one \(A_x\); the multiplier is nonnegative on \(\mathcal P\), and it vanishes precisely on the lattice points of the corresponding facet. The audit checks all 62 subsets exactly.
+Every coefficient is an integer multiple of one \(A_x\); the multiplier is nonnegative on \(\mathcal P\), and it vanishes precisely on the lattice points of the corresponding facet.
 
-The executable audit is scripts/q6_permutohedral_batyrev_jacobian.py; its regression tests are tests/test_q6_permutohedral_batyrev_jacobian.py. The script uses integer enumeration and fraction-free Bareiss elimination, not floating-point rank estimates.
+These expressions satisfy the exact identity
+\[
+g_S(f_A)=
+\left(\sum_{i\in S}b_i-\frac{k(k-1)}2\right)F_0+
+\sum_{j=1}^5(\mathbf1_{j\in S}-\mathbf1_{6\in S})F_j,
+\]
+where \(F_0=x_0f_A\) and \(F_j=x_0y_j\partial f_A/\partial y_j\). Hence their span is contained in the six-dimensional span of \(F_0,\ldots,F_5\); modulo the scalar direction \(\mathbb C f_A\), they lie in the five torus logarithmic-derivative directions. They are not 62 independent Giesler kernel generators and are not an AHK divisor-to-Jacobian map.
+
+Giesler's actual additional kernel vectors are
+\[
+w_{-\alpha}(f_A)=
+\sum_{m\in C(\Pi_6)\cap M}
+\operatorname{ht}_{-\alpha}(m)A_m y^{m-\alpha},
+\qquad \alpha\in R(N,\Sigma_{C(\Pi_6)}),
+\]
+with the height function and root set defined in his §8. The Q6 fan audit proves that this Demazure-root set is empty. Thus the Giesler 2022 kernel on this minimal model has only the five torus logarithmic directions, in agreement with the five-dimensional torus Lie algebra. See the exact facet-span audit in the companion theorem Q6_GIESLER_AHK_DEGREE1_OBSTRUCTION.md.
+
+The executable Batyrev dimension audit is scripts/q6_permutohedral_batyrev_jacobian.py; its regression tests are tests/test_q6_permutohedral_batyrev_jacobian.py. The separate facet-span audit is scripts/q6_giesler_ahk_degree1_obstruction.py, with regression test tests/test_q6_giesler_ahk_degree1_obstruction.py. Both use exact integer/rational arithmetic, not floating-point rank estimates.
 
 **Boundary:** the companion dimension card now computes \(R_{\mathrm{Int},f_A}^{2}\), \(R_{\mathrm{Int},f_A}^{3}\), and the degree-three relation rank exactly over the universal coefficient field. It does not yet provide a rational coefficient specialization with an explicit discriminant certificate, explicit period-map matrices, or an identification with the AHK Chow ring.
 

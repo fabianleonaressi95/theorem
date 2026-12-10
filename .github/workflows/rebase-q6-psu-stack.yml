@@ -1,10 +1,19 @@
-name: Synchronize Q6–PSU stacked branches
+name: Q6 PSU stack synchronization
 
 on:
+  push:
+    paths:
+      - ".github/workflows/rebase-q6-psu-stack.yml"
+      - ".github/scripts/synchronize-q6-psu-stack.sh"
+  pull_request:
+    paths:
+      - ".github/workflows/rebase-q6-psu-stack.yml"
+      - ".github/scripts/synchronize-q6-psu-stack.sh"
   workflow_dispatch:
     inputs:
       apply:
         description: "Atomically publish all synchronized branches after the complete local dry-run"
+        description: "Atomically publish after the complete local dry-run"
         required: false
         type: boolean
         default: false
@@ -24,7 +33,7 @@ jobs:
       - name: Checkout repository with full history
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
           fetch-depth: 0
           token: ${{ secrets.STACK_REBASE_TOKEN || github.token }}
 
@@ -36,7 +45,7 @@ jobs:
       - name: Snapshot and synchronize the complete stack
         shell: bash
         env:
-          APPLY: ${{ inputs.apply }}
+          APPLY: ${{ github.event.inputs.apply || 'false' }}
           STACK_REBASE_TOKEN: ${{ secrets.STACK_REBASE_TOKEN }}
         run: |
           set -Eeuo pipefail
@@ -229,3 +238,4 @@ jobs:
           git push --atomic origin "${refspecs[@]}"
 
           echo "::notice::All Q6–PSU branches were synchronized and atomically published."
+        run: bash .github/scripts/synchronize-q6-psu-stack.sh
