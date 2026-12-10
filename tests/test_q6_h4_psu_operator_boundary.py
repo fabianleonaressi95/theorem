@@ -68,10 +68,10 @@ def test_reproducibility_summary_preserves_structured_radial_spin_transport():
     summary = AUDIT.reproducibility_summary(result)
     radial = summary["radial_spin_transport"]
     assert isinstance(radial, dict)
-    assert radial["status"] == "NUMERICALLY_VERIFIED_FOR_DECLARED_KERRLIKE_METRIC"
+    assert radial["status"] == "NUMERICALLY_VERIFIED_FOR_DECLARED_KERRLIKE_METRIC_AND_RADIAL_PATH"
     assert radial["source"] == "research/PSU_KERRLIKE_RADIAL_SPIN_CONNECTION_2026-12-07.md"
     assert radial["operator"].startswith("nabla_ell^spin")
-    assert radial["interface_block"] == "Hermitian and sheet-odd; scalar physical coupling remains OPEN"
+    assert "Hermitian hopping block" in radial["interface_block"] and "not unitary" in radial["interface_block"]
 
 
 def test_repository_kerrlike_radial_spin_transporter_and_interface_block():
