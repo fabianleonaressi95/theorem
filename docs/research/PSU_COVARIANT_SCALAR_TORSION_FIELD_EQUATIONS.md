@@ -2,7 +2,7 @@
 
 Date: 2026-12-10
 
-**Status:** \`EXACT_CERTIFICATE\` for the covariant variational system written below, its flat-spin-connection equation, and the vanishing of the antisymmetric constraint on the diagonal \(T^2\) ansatz. **EXACT_CERTIFICATE** for the corrected symmetry-reduced variation. **OPEN** for a global solution, perturbative stability, and microscopic PSU identification.
+**Status:** `EXACT_CERTIFICATE` for the covariant variational system, the six antisymmetric constraints, and the component-by-component reduction of all ten symmetric tetrad equations on the diagonal \(T^2\) ansatz. `OPEN` for a global solution, perturbative stability, and microscopic PSU identification.
 
 ## 1. Convention audit: the sign is fixed
 
