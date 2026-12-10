@@ -230,7 +230,21 @@ This construction does **not** by itself certify:
 
 In particular, the core \(H_1\) calculation is not substituted for \(H_1(N_r)\) or for the complement. The six-dimensional ambient target still requires the degree-one injections.
 
-## 7. Reproducibility
+## 7. Relative stellar subdivision of the equatorial hypersurface
+
+The initial star-separation prerequisite in Adiprasito §7.1 is now constructed independently of the boundary-core issue. Let \(S\cong S^5\) be the equatorial hypersurface in the suspension \(M\cong S^6\), containing the full republic \(\Gamma\). Stellar-subdivide every positive-dimensional face \(\sigma\in S\setminus\Gamma\), in decreasing dimension, applying the same moves in \(M\). No face of \(\Gamma\) is subdivided, so the 304 republic vertices and their order remain unchanged.
+
+This is the relative barycentric subdivision of \(S\) with respect to \(\Gamma\). When \(\sigma\) is processed, all its proper cofaces outside \(\Gamma\) have already been subdivided; no coface in \(\Gamma\) can contain \(\sigma\), since \(\Gamma\) is a subcomplex. Thus the new barycentre \(b_\sigma\) is adjacent to original republic vertices exactly in \(\sigma\cap V(\Gamma)\). Fullness makes this set a face of \(\Gamma\). Every old external vertex loses all direct republic edges because all cross-edges are subdivided. Consequently, in the resulting hypersurface \(S'\),
+\[
+\overline{\operatorname{st}}_{S'}(v)\cap
+\overline{\operatorname{st}}_{S'}(w)\subseteq\Gamma
+\quad\text{for every nonedge }\{v,w\}\text{ of }\Gamma.
+\]
+The complete finite stellar schedule, by dimension and with SHA-256 digest, is audited in \`research/Q6_RELATIVE_REPUBLIC_STAR_SEPARATION_2026-12-10.md\`.
+
+**Scope distinction.** This closes the preliminary star-separation step for the 304-vertex republic on the hypersurface. It does not repair the separate boundary-core intersection in §5, and it does not yet extend \(\Gamma\) to the required tabula \(\Delta\supset\Gamma\). The local link-disk repairs and the actual métro \(U\) remain open.
+
+## 8. Reproducibility
 
 - Input/order: the existing hereditary-republic audit script.
 - New finite prefix audit: the new Track B global-SDR audit script.
