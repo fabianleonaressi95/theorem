@@ -169,12 +169,12 @@ The earlier report's identical \(O_h^{16}\) leakage extrema and cross-block maxi
 
 The exact classification in Theorem 4 applies to the corrected coarse edge frame \(Y_s=B_1Q_tJ_s\). It does not assert persistence of the same stabilizer or of any Hodge anisotropy under FEEC refinement. A new refinement claim requires the corrected inclusion \(I_{1,n}B_1Q_tJ_s\), freshly assembled \(M_{1,n},A_{1,n}\), and a separate exact or certified numerical analysis.
 
-## Proof obligations for exact coefficient status
+## Remaining proof obligations
 
-1. Reconstruct the archive arrays as exact rationals (or certified algebraic numbers) and prove the characteristic polynomials of (K_A,K_B).
-2. Replace floating residual tests for source invariance and cross-coupling by exact matrix identities.
-3. Prove the 16-element subgroup and its edge lifts as exact signed permutation matrices.
-4. Evaluate the leakage zero/nonzero tests and the cross-block maxima with exact arithmetic or certified interval bounds separated strictly from zero.
-5. Prove the refinement intertwining that explains equality of the leakage coefficients for (n=1,2,3,4).
+1. Recover or derive the symbolic/rational construction of \(K_0,J_A,J_B,Q_t,X\); the present exact certificate is relative to the stored IEEE-754 values and does not establish their intended symbolic provenance.
+2. Replace the numerical source-level \(K_0\)-invariance and cross-coupling residuals by exact identities, and certify the characteristic polynomials of \(K_A,K_B\).
+3. Reassemble the FEEC mass and Hodge matrices using the corrected edge frame \(B_1Q_tJ_s\); regenerate all generalized spectra and A/B energy couplings.
+4. Establish any refinement-persistence claim using \(I_{1,n}B_1Q_tJ_s\) and freshly assembled \(M_{1,n},A_{1,n}\). The former \(n=1,\ldots,4\) leakage equality is invalidated and must not be reused.
+5. Keep the scope of Theorem 4 fixed: it classifies the six archive-defined spaces under the induced 16-element subgroup, not all invariant subspaces in the 188D ambient representation and not the full \(O_h\)-action.
 
-Until these obligations are met, retain the status split above. No coefficient is to be rounded into a claimed exact constant, and no FEEC coefficient is to be substituted for a source coefficient.
+No superseded FEEC coefficient is to be cited, and no numerical coefficient is to be promoted to an exact symbolic constant without a separate certificate.
