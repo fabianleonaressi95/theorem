@@ -68,6 +68,7 @@ def build_report():
     assert (len(vertices), len(edges), len(triangles)) == (304, 1152, 960)
 
     rows = [prefix_record(order, cells, cut) for cut in range(1, 304)]
+    full_prefix = prefix_record(order, cells, 304)
     assert len(rows) == 303
     assert all(row["induced_subcomplex"] for row in rows)
     assert all(row["intersection_retraction_well_defined_on_republic_faces"]
@@ -80,6 +81,7 @@ def build_report():
         "retraction": "rho_W(sigma) = sigma intersect W on the face poset",
         "prefixes_checked": len(rows),
         "full_prefix_included": True,
+        "full_prefix": full_prefix,
         "common_subdivision": "sd M",
         "nestedness": "W subset W' implies N_W subset N_W'",
         "ambient_fullness": {
