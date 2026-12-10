@@ -421,3 +421,32 @@ runs the default 4,096-subdivision generator. No interval propagation through
 the 1,001 degree-ten moments has been implemented in this step. The Gram
 matrix interval assembly and validated solve \(Gc=t\) therefore remain
 **OPEN**; no Riesz coefficient is promoted to a certified value.
+
+
+## 13. Interval propagation through the moment recurrence and Gram assembly
+
+The next stage is implemented in
+scripts/q6_ahk_degree5_moments_interval.py. It imports the interval
+Plackett enclosures for the three inequivalent 4D faces, evaluates the
+1D/2D/3D face bases from their arcsine formulae with interval arithmetic, and
+uses the normalized full-face integral in dimension five. Every principal
+matrix C_J and inverse is formed over Q before conversion to intervals.
+
+The script evaluates the exact integration-by-parts recurrence (4.1) with
+memoization. It enumerates the 1,001 distinct degree-ten exponent vectors
+arising as sums of pairs of the 126 degree-five gap monomials, and then emits
+all 15,876 entries of the interval Gram matrix. Outputs are:
+- data/q6_ahk_degree5_moments_interval.csv and .json;
+- data/q6_ahk_degree5_gram_interval.csv.
+
+A regression test checks the 1,001/126x126 dimensions and that the emitted
+objects remain explicitly marked as not yet solved/certified. The workflow
+runs both the 4D interval base evaluator and the moment/Gram propagation.
+
+**Important status distinction:** the recurrence and interval assembly are
+now implemented, but this step has not yet been executed successfully in
+GitHub Actions or independently run in this environment. Therefore no
+numerical widths for the propagated moments or Gram entries are reported
+here. The validated interval nonsingularity test and interval solution of
+Gc=t are still **OPEN**. The 126 coefficients remain
+NUMERIC_UNCERTIFIED.
