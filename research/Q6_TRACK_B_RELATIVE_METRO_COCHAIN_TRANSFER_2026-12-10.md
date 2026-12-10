@@ -54,16 +54,68 @@ Y_{s,r}=(I_1Y_s)|_{E_r},\qquad s=A,B.
 \]
 This gives one common transfer and a nested 305-stage edge filtration. It does not assert that the \(N_r\) are manifolds or that the restriction pieces have the required homology.
 
-## 4. Application to the archived RGS modes
+## 4. Correct archive semantics and actual transfer
 
-Once the hash-identified archive arrays are loaded, first interpret \(Q_{\rm tangent}J_A,Q_{\rm tangent}J_B\) as 64 vertex-major Cartesian nodal displacement fields. They are not edge cochains. Apply the oriented-edge line-integral map
+The archive matrix \(Q_{\rm tangent}\in\mathbb R^{192\times188}\) does **not**
+directly contain Q6 edge cochains. Its 192 rows are 64 vertex-major Cartesian
+displacement triples. With the archived 188D modes, first form
 \[
-(\mathcal B_1u)_{(v,w)}=\tfrac12(u_v+u_w)\cdot(x_w-x_v)
+U_{\rm nodal}=Q_{\rm tangent}[J_A\mid J_B]\in\mathbb R^{192\times6},
 \]
-using the reconstructed point cloud and the archived edge orientation/order. This produces \(Y_A=\mathcal B_1Q_{\rm tangent}J_A\) and \(Y_B=\mathcal B_1Q_{\rm tangent}J_B\) in the 192-dimensional Q6 edge-cochain space. The actual métro frames are then \(I_1Y_A\) and \(I_1Y_B\), with no replacement by arbitrary three-planes or selected eigenvectors. The corrected nodal-to-edge map is implemented in scripts/audit_rgs_q6_anisotropic_triplets.py.
+then reshape to six nodal vector fields \(u^{(s)}\in\mathbb R^{64\times3}\).
+The corrected edge map is the exact line integral of the piecewise-linear
+nodal vector field:
+\[
+(B_1u)_e=\frac12(u_i+u_j)\cdot(X_j-X_i),
+\]
+where \(X\in\mathbb R^{64\times3}\) and the 192 oriented edges are taken in
+the hash-identified A13 archive order. The repository checks that this order
+matches the Q6 FEEC coarse edge order. The actual coarse edge frames are
+\[
+Y_A^{Q6}=B_1(Q_{\rm tangent}J_A),\qquad
+Y_B^{Q6}=B_1(Q_{\rm tangent}J_B).
+\]
+The direct identification \(Q_{\rm tangent}J_s=Y_s^{Q6}\) is invalid and is
+not used here.
 
-**No metric-isometry claim:** \(E_\bullet\) is a cochain prolongation, not an asserted mass isometry. The exact FEEC excess identity from the intrinsic Q6 refinement cannot be transplanted to \(T_U\) without separately assembling and checking the relevant masses and commuting projections.
+The métro transfer is then
+\[
+Y_{s,T_U}=I_1Y_s^{Q6}=r^*E_1Y_s^{Q6},\qquad s=A,B.
+\]
+The command-line audit accepts the two original archive bundles and exports
+the actual transported frame and its 305 nested edge restrictions. It does
+not substitute synthetic three-planes.
 
+## 5. Archive-backed prefix rank result
+
+The two Library archives were replayed with their stored SHA-256 hashes:
+- 188D_FINAL_BUNDLE.zip: a2660035925a63e04e63ba2ccf15496fb2ef76be75dd3ad9c814977324b76aa2;
+- A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip: 7ca0cdfeadbe1d693d4f776a5e22d957630b206b842f4b822f3afb578c488922.
+
+The corrected Q6 edge frame has ranks \((3,3,6)\) for A, B, and the joint
+six-column frame. On the constructed \(T_U\), the edge basis has 165,440
+edges (6,592 midpoint vertices; 6,896 vertices in total). The first nonempty
+prefix already has 7,892 active edges. At tolerance \(10^{-10}\), all 304
+nonempty prefixes retain
+\[
+\operatorname{rank}Y_{A,r}=3,\qquad
+\operatorname{rank}Y_{B,r}=3,\qquad
+\operatorname{rank}[Y_{A,r}\mid Y_{B,r}]=6.
+\]
+The first jointly rank-six prefix is \(r=1\). Across the 304 nonempty
+prefixes, the minimum coordinate-basis singular values are approximately
+2.41117 for A, 2.08007 for B, and 1.67395 jointly; the maximum joint
+condition number is approximately 4.03137.
+
+**Status of this result: NUMERIC archive-backed rank preservation.** These
+singular values use the stored oriented edge-coordinate Euclidean norm; rank
+itself is invariant under any positive-definite metric. This is not yet a
+Hodge-anisotropy persistence result.
+
+**No metric-isometry claim:** \(E_\bullet\) is a cochain prolongation, not an
+asserted mass isometry. The exact FEEC excess identity from the intrinsic Q6
+refinement cannot be transplanted to \(T_U\) without separately assembling
+and checking the relevant masses and commuting projections.
 ## 5. Scope
 
 **Exact:** the cubical-to-fan Whitney cochain map; the simplicial retraction pullback; the composite cochain map \(I_\bullet\); the nested prefix edge restrictions.
