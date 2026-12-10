@@ -225,6 +225,88 @@ def audit():
     assert DeltaA1.shape == (360, 360)
     assert G1 * DeltaA1 == DeltaA1.T * G1
 
+    # Rough connection Laplacian on the edge-adjacency graph (line graph
+    # induced by the triangular faces). For adjacent edge-cells e,f with
+    # common vertex z, transport from base(f) to base(e) along
+    # base(f) -> z -> base(e). This is an independently specified
+    # graph-connection energy, not defined as a residual of DeltaA1.
+    edge_face_pairs = set()
+    edge_faces = {edge: [] for edge in edges}
+    for fi, (u, v, w) in enumerate(faces):
+        tri_edges = [(u, v), (u, w), (v, w)]
+        for edge in tri_edges:
+            edge_faces[edge].append(fi)
+        for ii in range(3):
+            for jj in range(ii + 1, 3):
+                e, fedge = sorted((tri_edges[ii], tri_edges[jj]))
+                edge_face_pairs.add((e, fedge))
+
+    edge_basis_index = {edge: i for i, edge in enumerate(edges)}
+    Krough = sp.zeros(4 * len(edges), 4 * len(edges))
+    rough_transports = {}
+    for e, fedge in sorted(edge_face_pairs):
+        common = set(e).intersection(fedge)
+        assert len(common) == 1
+        z = next(iter(common))
+        be, bf = e[0], fedge[0]
+        Q = sp.eye(6)
+        if be != z:
+            Q = transport[(be, z)] * Q
+        if z != bf:
+            Q = Q * transport[(z, bf)]
+        Be, Bf = fiber_bases[be], fiber_bases[bf]
+        assert sp.Matrix.hstack(Be, Q * Bf).rank() == 4
+        Tef = Be.gauss_jordan_solve(Q * Bf)[0]
+        assert Tef.T * (Be.T * Be) * Tef == Bf.T * Bf
+        rough_transports[(e, fedge)] = Tef
+        ie, jf = edge_basis_index[e], edge_basis_index[fedge]
+        re, rf = 4 * ie, 4 * jf
+        Ge, Gf = Be.T * Be, Bf.T * Bf
+        cross = -Be.T * Q * Bf
+        Krough[re:re+4, re:re+4] += Ge
+        Krough[rf:rf+4, rf:rf+4] += Gf
+        Krough[re:re+4, rf:rf+4] += cross
+        Krough[rf:rf+4, re:re+4] += cross.T
+    assert Krough == Krough.T
+    Lrough = G1inv * Krough
+    assert G1 * Lrough == Lrough.T * G1
+
+    # Independent local curvature candidate: sum (I-Hol_face) over
+    # incident triangles, parallel-transported from the face basepoint
+    # to the basepoint of each edge-cell. Each summand is positive
+    # semidefinite and metric-self-adjoint. No coefficient is fitted.
+    Rholonomy = sp.zeros(4 * len(edges), 4 * len(edges))
+    for edge in edges:
+        ie = edge_basis_index[edge]
+        be = edge[0]
+        Be = fiber_bases[be]
+        block = sp.zeros(4, 4)
+        for fi in edge_faces[edge]:
+            u, v, w = faces[fi]
+            Bu = fiber_bases[u]
+            Hcoords = face_holonomy_matrices[fi]
+            Q = sp.eye(6) if be == u else transport[(be, u)]
+            T = Be.gauss_jordan_solve(Q * Bu)[0]
+            block += T * (sp.eye(4) - Hcoords) * T.inv()
+        Rholonomy[4*ie:4*ie+4, 4*ie:4*ie+4] = block
+    assert G1 * Rholonomy == Rholonomy.T * G1
+
+    # Test the non-tautological candidate identity. The curvature term
+    # above comes from face holonomy, while Lrough comes from edge
+    # adjacency; neither is defined using the Hodge residual.
+    weitzenboeck_residual = DeltaA1 - Lrough - Rholonomy
+    weitzenboeck_candidate_exact = weitzenboeck_residual.is_zero_matrix
+    residual_nonzero_blocks = 0
+    residual_diagonal_blocks = 0
+    for i in range(len(edges)):
+        for j in range(len(edges)):
+            block = weitzenboeck_residual[4*i:4*i+4, 4*j:4*j+4]
+            if block != sp.zeros(4, 4):
+                residual_nonzero_blocks += 1
+                if i == j:
+                    residual_diagonal_blocks += 1
+    assert weitzenboeck_residual == DeltaA1 - Lrough - Rholonomy
+
     # Canonically oriented simplicial coboundaries on the T228 surface.
     D0 = sp.zeros(len(edges), len(vertices))
     for ei, (a, b) in enumerate(edges):
@@ -264,7 +346,7 @@ def audit():
         "hodge_1_laplacian_rank": Delta1.rank(),
         "hodge_1_harmonic_dimension": harmonic_dimension,
         "connection_status": "EXACT_CERTIFICATE: coordinate-swap transport is an isometry and fixes every adjacent support intersection",
-        "weitzenboeck_status": "OPEN: exact face holonomy and bundle connection energy are constructed; a Hodge-to-connection Weitzenboeck identity remains unproved",
+        "weitzenboeck_status": ("EXACT_CERTIFICATE: specified rough Laplacian plus independently defined holonomy curvature equals bundle Hodge operator" if weitzenboeck_candidate_exact else "OPEN: canonical edge-graph rough Laplacian plus face-holonomy curvature candidate does not equal bundle Hodge operator"),
         "edge_transport_checks": len(edge_transport_checks),
         "face_holonomy_orders": dict(sorted(Counter(face_holonomy_orders).items())),
         "face_holonomy_traces_on_fiber": dict(sorted(Counter(face_holonomy_traces).items())),
@@ -278,6 +360,14 @@ def audit():
         "bundle_curvature_face_ranks": dict(sorted(Counter(d.rank() for d in curvature_defects).items())),
         "bundle_hodge_1_shape": list(DeltaA1.shape),
         "bundle_hodge_1_selfadjoint_in_metric": G1 * DeltaA1 == DeltaA1.T * G1,
+        "rough_edge_adjacency_count": len(edge_face_pairs),
+        "rough_laplacian_shape": list(Lrough.shape),
+        "rough_laplacian_selfadjoint_in_metric": G1 * Lrough == Lrough.T * G1,
+        "holonomy_curvature_shape": list(Rholonomy.shape),
+        "holonomy_curvature_selfadjoint_in_metric": G1 * Rholonomy == Rholonomy.T * G1,
+        "weitzenboeck_candidate_exact": weitzenboeck_candidate_exact,
+        "weitzenboeck_residual_nonzero_blocks": residual_nonzero_blocks,
+        "weitzenboeck_residual_diagonal_blocks": residual_diagonal_blocks,
         "scope": "Exact rational support-space, edge transport, face holonomy, bundle connection energy, and unweighted simplicial Hodge audit; not yet a Weitzenboeck decomposition or teleparallel construction."
     }
 
