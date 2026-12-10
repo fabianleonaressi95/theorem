@@ -299,3 +299,63 @@ This comparison is exact. The same 1-skeleton supports different 2-cell selectio
 The statement “kernel-64 has 64 aggregates” plus the three-dimensional scale ratio does not prove (b_2=111). To prove that value for the physical kernel, one must add an independent physical/geometric rule that selects the 240 square boundaries (and, if a 3-complex is claimed, the 160 3-cell boundaries). A six-bit Q6 encoding cannot serve as that rule unless independently derived from the source physics.
 
 **Status:** the non-implication (P\not\Rightarrow b_2=111) is **PROVED** by the two explicit candidate models. The source-specific value of (b_2) remains **OPEN**, not because the arithmetic is unfinished, but because the source premises do not define the chain complex whose homology is being asked for.
+
+
+## 13. Relative-homology proof of \(b_2(Q6^{(2)})=111\)
+
+The 48 additional Q6 squares have a precise homological role. They are not 48 independent new homology generators: they attach along 48 parallel representatives of the three fundamental coordinate loops of the periodic product torus.
+
+Let \(X=(C_4^3)^{(2)}\) be the standard product 2-skeleton, and let \(Y\) be obtained by attaching the 48 within-Gray-pair Q6 squares. By §11, \(Y=Q6^{(2)}\) as a 2-dimensional CW complex under the Gray vertex bijection.
+
+### Lemma: the attaching map has rank three
+
+The 48 attaching loops split into three families of 16. The family for coordinate \(i\) consists of the coordinate \(C_4\)-loops with the other two coordinates fixed. In \(H_1(X;\mathbb Z)\cong\mathbb Z^3\), all 16 loops in family \(i\) represent the same generator \(e_i\), up to orientation sign. Parallel coordinate loops are homologous because product squares in \(X\) give cylinders between them.
+
+Therefore the relative boundary homomorphism
+\[
+\delta:H_2(Y,X;\mathbb Z)\cong\mathbb Z^{48}
+\longrightarrow H_1(X;\mathbb Z)\cong\mathbb Z^3
+\]
+has columns (equivalently, after transposition, rows) equal to signed copies of \(e_1,e_2,e_3\), with 16 copies of each. Hence
+\[
+\operatorname{rank}\delta=3,\qquad
+\operatorname{rank}\ker\delta=48-3=45,
+\qquad
+\operatorname{coker}\delta=0.
+\]
+
+### Theorem
+
+The product 2-skeleton has
+\[
+H_1(X;\mathbb Z)\cong\mathbb Z^3,\qquad
+H_2(X;\mathbb Z)\cong\mathbb Z^{66}
+\]
+by §12. The long exact sequence of the pair \((Y,X)\) contains
+\[
+0\longrightarrow H_2(X)
+\longrightarrow H_2(Y)
+\longrightarrow \mathbb Z^{48}
+\xrightarrow{\delta}\mathbb Z^3
+\longrightarrow H_1(Y)
+\longrightarrow0.
+\]
+Since \(\delta\) is surjective, \(H_1(Y)=0\), and the sequence gives
+\[
+0\longrightarrow\mathbb Z^{66}
+\longrightarrow H_2(Y)
+\longrightarrow\mathbb Z^{45}
+\longrightarrow0.
+\]
+All groups are free abelian, so
+\[
+H_2(Y)\cong\mathbb Z^{111}.
+\]
+Consequently,
+\[
+\boxed{b_0(Q6^{(2)})=1,\quad b_1(Q6^{(2)})=0,\quad b_2(Q6^{(2)})=66+45=111.}
+\]
+
+This proves the Q6 2-skeleton Betti number by an explicit topological construction, not merely by Euler characteristic. The 48 extra faces kill the three torus \(H_1\) generators; their 45 independent relations among themselves contribute 45 new \(H_2\) classes.
+
+**Scope.** This is an exact theorem about the Q6 candidate 2-skeleton. It does not infer that the physical kernel-64 source selects these 48 loops as 2-cells. That source-identification question remains OPEN. The theorem does, however, identify exactly what additional geometric rule a physical derivation must reproduce.
