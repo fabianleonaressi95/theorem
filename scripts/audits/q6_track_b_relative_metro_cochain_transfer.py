@@ -228,6 +228,118 @@ def pullback_edge_frame(y_q6, edge_data, operators=None):
     return result
 
 
+
+def audit_prefix_ranks(y_q6, edge_data, *, tolerance=1e-10, operators=None):
+    """Archive-frame rank audit on all 305 nested edge restrictions.
+
+    Rank is computed from prefix Gram matrices in the coordinate Euclidean
+    edge metric. Since rank is invariant under any positive-definite metric,
+    this is a valid preservation test, but it is not an anisotropy/Hodge test.
+    """
+    y_tu = pullback_edge_frame(y_q6, edge_data, operators)
+    births = np.asarray(edge_data["birth_rank"], dtype=int)
+    if births.shape != (len(y_tu),):
+        raise ValueError("edge birth-rank array does not match the T_U edge basis")
+
+    by_birth = np.zeros((304, 6, 6), dtype=float)
+    for k in range(304):
+        block = y_tu[births == k]
+        if len(block):
+            by_birth[k] = block.T @ block
+    cumulative = np.cumsum(by_birth, axis=0)
+
+    rows = []
+    for r in range(305):
+        if r == 0:
+            rows.append({"prefix": 0, "edge_count": 0,
+                         "rank_A": 0, "rank_B": 0, "joint_rank": 0})
+            continue
+        gram = (cumulative[r - 1] + cumulative[r - 1].T) / 2.0
+        ga, gb = gram[:3, :3], gram[3:, 3:]
+        wa = np.linalg.eigvalsh(ga)
+        wb = np.linalg.eigvalsh(gb)
+        wj = np.linalg.eigvalsh(gram)
+        cut = tolerance * tolerance
+        rank_a = int(np.count_nonzero(wa > cut))
+        rank_b = int(np.count_nonzero(wb > cut))
+        rank_joint = int(np.count_nonzero(wj > cut))
+        sigma_a = float(np.sqrt(max(float(wa[0]), 0.0)))
+        sigma_b = float(np.sqrt(max(float(wb[0]), 0.0)))
+        sigma_joint = float(np.sqrt(max(float(wj[0]), 0.0)))
+        sigma_max = float(np.sqrt(max(float(wj[-1]), 0.0)))
+        rows.append({
+            "prefix": r,
+            "edge_count": int(np.count_nonzero(births < r)),
+            "rank_A": rank_a,
+            "rank_B": rank_b,
+            "joint_rank": rank_joint,
+            "sigma_min_A": sigma_a,
+            "sigma_min_B": sigma_b,
+            "sigma_min_joint": sigma_joint,
+            "condition_joint": (sigma_max / sigma_joint
+                                if sigma_joint > 0 else None),
+        })
+
+    nonempty = rows[1:]
+    joint = [x["prefix"] for x in nonempty if x["joint_rank"] == 6]
+    return {
+        "status": "NUMERIC_PREFIX_RANK_AUDIT",
+        "prefix_count": 305,
+        "nonempty_prefix_count": 304,
+        "first_joint_rank_six_prefix": joint[0] if joint else None,
+        "all_nonempty_prefixes_rank_A3_B3_joint6": all(
+            x["rank_A"] == 3 and x["rank_B"] == 3 and x["joint_rank"] == 6
+            for x in nonempty
+        ),
+        "minimum_sigma_A": min(x["sigma_min_A"] for x in nonempty),
+        "minimum_sigma_B": min(x["sigma_min_B"] for x in nonempty),
+        "minimum_sigma_joint": min(x["sigma_min_joint"] for x in nonempty),
+        "maximum_joint_condition": max(
+            x["condition_joint"] for x in nonempty
+            if x["condition_joint"] is not None
+        ),
+        "rows": rows,
+        "limitations": [
+            "Rank is a floating-point archive-backed diagnostic.",
+            "No M1/A1 Hodge metric is assembled; no anisotropy persistence is claimed.",
+            "PL manifold/SDR, boundary trace, terminal-link, and H0/H1 gates remain OPEN.",
+        ],
+        "Y_TU": y_tu,
+    }
+
+
+def audit_archived_prefix_ranks(rgs_bundle, a13_bundle, *, tolerance=1e-10):
+    """Load the corrected nodal-displacement edge frame and transport it to T_U."""
+    from scripts.audits.q6_track_b_anisotropic_prefix_transport import (
+        load_archive_q6_edge_frame,
+    )
+    y_q6, source_metadata = load_archive_q6_edge_frame(rgs_bundle, a13_bundle)
+    edge_data = build_relative_edge_filtration()
+    operators = build_whitney_extension()
+    report = audit_prefix_ranks(
+        y_q6, edge_data, tolerance=tolerance, operators=operators
+    )
+    y_tu = report.pop("Y_TU")
+    report["source_metadata"] = source_metadata
+    report["relative_metro"] = {
+        "vertex_count": edge_data["vertex_count"],
+        "edge_count": int(len(edge_data["edges"])),
+        "midpoint_vertex_count": int(len(edge_data["midpoint_edges"])),
+        "prefix_edge_counts": edge_data["prefix_edge_counts"],
+    }
+    report["transfer"] = {
+        "method": "r^* E_1 after the archived nodal-vector-field line-integral map",
+        "E1_shape": list(operators["E1"].shape),
+        "Whitney_d0_defect": operators["cochain_defect_d0"],
+        "Whitney_d1_defect": operators["cochain_defect_d1"],
+    }
+    return report, {
+        "edges": edge_data["edges"],
+        "edge_birth_rank": edge_data["birth_rank"],
+        "Y_Q6": y_q6,
+        "Y_TU": y_tu,
+    }
+
 def audit_transfer():
     ops = build_whitney_extension()
     return {
@@ -255,5 +367,30 @@ def audit_transfer():
 
 
 if __name__ == "__main__":
+    import argparse
     import json
-    print(json.dumps(audit_transfer(), indent=2))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--rgs-bundle")
+    parser.add_argument("--a13-bundle")
+    parser.add_argument("--output-json")
+    parser.add_argument("--output-npz")
+    parser.add_argument("--tolerance", type=float, default=1e-10)
+    args = parser.parse_args()
+    if args.rgs_bundle or args.a13_bundle:
+        if not (args.rgs_bundle and args.a13_bundle):
+            parser.error("both --rgs-bundle and --a13-bundle are required together")
+        report, arrays = audit_archived_prefix_ranks(
+            args.rgs_bundle, args.a13_bundle, tolerance=args.tolerance
+        )
+        payload = json.dumps({k:v for k,v in report.items() if k != "rows"}, indent=2)
+        if args.output_json:
+            Path(args.output_json).write_text(json.dumps(report, indent=2) + "\\n")
+        if args.output_npz:
+            np.savez_compressed(args.output_npz, **arrays,
+                prefix_ranks=np.asarray([[x["rank_A"],x["rank_B"],x["joint_rank"]]
+                                         for x in report["rows"]], dtype=np.int8),
+                prefix_edge_counts=np.asarray([x["edge_count"] for x in report["rows"]],
+                                              dtype=np.int32))
+        print(payload)
+    else:
+        print(json.dumps(audit_transfer(), indent=2))
