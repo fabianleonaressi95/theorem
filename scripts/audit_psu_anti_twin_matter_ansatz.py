@@ -1,8 +1,8 @@
-"""Symbolic audit of a minimal exchange-symmetric PSU/Anti-Twin matter proxy.
+"""No-go audit for a radial exchange-symmetric PSU/Anti-Twin scalar doublet.
 
-This is a conditional two-scalar effective ansatz, not an asserted physical
-PSU matter action.  It tests whether a healthy minimally coupled doublet can
-source the exact throat NEC requirement of the fixed T2 geometry.
+The model is deliberately conditional: two scalar fields depend only on l,
+have a constant symmetric field-space kinetic matrix, and are minimally
+coupled to the metric. It is not asserted to be the microscopic PSU action.
 """
 import sympy as sp
 
@@ -21,9 +21,9 @@ def audit():
     J = sp.Matrix([[0, -1], [1, 0]])
     S = sp.Matrix([[0, 1], [1, 0]])
 
-    # S_m = -int e [1/2 K_AB g^{mu nu} D_mu Phi^A D_nu Phi^B + V]
-    # with D_mu Phi = partial_mu Phi + g A_mu J Phi.
-    # The radial gauge A_l is set to zero only for this local source audit.
+    # S_m = -int e [1/2 K_AB g^munu D_mu Phi^A D_nu Phi^B + V].
+    # Radial gauge A_l=0 and no toroidal scalar/gauge gradients in this
+    # restricted radial-doublet ansatz.
     X = sp.simplify((dPhi.T * K * dPhi)[0])
     rho = sp.simplify(X / 2 + V)
     p_l = sp.simplify(X / 2 - V)
@@ -34,44 +34,47 @@ def audit():
     assert sp.simplify(rho + p_x + 2 * V) == 0
     assert sp.simplify(p_x - p_y) == 0
 
-    # Internal current from variation with respect to A_mu:
-    # j^mu = -g K_AB D^mu Phi^A (J Phi)^B.
+    # Internal current from variation with respect to A_mu.
     j_l = sp.simplify(-g * (dPhi.T * K * J * Phi)[0])
 
-    # The exchange S swaps the two fields.  K and V are invariant provided
-    # V(phi_plus,phi_minus)=V(phi_minus,phi_plus); J changes sign, so A_mu
-    # must also change sign for D_mu Phi to transform covariantly.
+    # Exchange swaps the fields and reverses the internal gauge potential.
     exchange_kinetic = sp.simplify((S * dPhi).T * K * (S * dPhi))[0]
     assert sp.simplify(exchange_kinetic - X) == 0
     assert S * J * S == -J
 
-    # K has eigenvalues k_d +/- k_o.  For a positive-semidefinite field-space
-    # metric, the scalar null contraction is nonnegative.
     eigenvalues = (kd + ko, kd - ko)
     throat_r0, throat_R = sp.symbols("r0 R", positive=True)
+    r = sp.symbols("r", positive=True)
+    required_px_minus_py = -throat_R * throat_r0**2 / (
+        kappa * r**4 * (throat_R + r)
+    )
+    assert required_px_minus_py < 0
+    scalar_px_minus_py = sp.simplify(p_x - p_y)
+    assert scalar_px_minus_py == 0
+
     rho_throat = -(throat_R + 2 * throat_r0) / (
         kappa * throat_r0**2 * (throat_R + throat_r0)
     )
     assert rho_throat < 0
 
     return {
-        "matter_model_status": "CONDITIONAL_EFFECTIVE_ANSATZ_NOT_PHYSICAL_PSU_ACTION",
+        "matter_model_status": "CONDITIONAL_RADIAL_DOUBLEt_NOT_PHYSICAL_PSU_ACTION",
         "action": "S_m=-int e*[1/2 K_AB g^munu D_mu Phi^A D_nu Phi^B + V]",
         "exchange_symmetry": "Phi -> S Phi; A_mu -> -A_mu; K=[[k_d,k_o],[k_o,k_d]]; V symmetric",
-        "tetrad_coupling": "through e=det(e^a_mu) and g^munu=eta^ab e_a^mu e_b^nu",
         "internal_current_radial": str(j_l),
         "stress_components": {
-            "rho": str(rho),
-            "p_l": str(p_l),
-            "p_x": str(p_x),
-            "p_y": str(p_y),
+            "rho": str(rho), "p_l": str(p_l),
+            "p_x": str(p_x), "p_y": str(p_y),
         },
         "radial_null_contraction": str(X),
         "field_space_eigenvalues": [str(v) for v in eigenvalues],
         "healthy_kinetic_condition": "k_d+k_o>=0 and k_d-k_o>=0",
         "healthy_scalar_nec": "rho+p_l=K_AB*phi_prime^A*phi_prime^B>=0",
-        "throat_geometry_requires": "rho(0)+p_l(0)=-(R+2*r0)/(kappa*r0^2*(R+r0))<0",
-        "conclusion": "NO_GO for a healthy minimally coupled two-scalar doublet; an exotic/nonminimal sector is required and changes the field equations",
+        "required_geometry_anisotropy": "-R*r0**2/(kappa*r**4*(R+r)) < 0",
+        "radial_doublet_anisotropy": "p_x-p_y=0",
+        "anisotropy_no_go": "radial scalar doublet cannot source the required T2 stress for any K, including indefinite K, when R>0",
+        "healthy_doublet_no_go": "positive-semidefinite K also forbids the required negative radial null projection",
+        "conclusion": "NO_GO for this restricted radial minimally coupled scalar doublet; anisotropic vector/flux or nonminimal/exotic structure is required",
         "physical_psu_action": "OPEN",
         "unique_lapse_and_frolov_matching": "OPEN",
     }
