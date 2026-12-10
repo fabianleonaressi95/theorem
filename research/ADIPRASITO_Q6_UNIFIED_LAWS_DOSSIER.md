@@ -568,6 +568,16 @@ The first practical theorem target is Track A because its railway homology thres
 7. **Prove the biased Poincaré clause.** Treat every required squarefree monomial ideal as its own non-degeneracy obligation.
 8. **Connect the original laws only through explicit maps.** In particular, do not identify the Boolean-matroid Chow ring, the ambient simplicial sphere face ring, Giesler's interior Jacobian, and the PSU/FEEC cochain spaces merely because their Hilbert vectors or dimensions resemble one another.
 
+## 12A. The theorem dependency graph
+
+The dossier is accompanied by a separate dependency document that orders the results into proof chains, identifies the exact missing bridges, and distinguishes the two Q6 carriers from the parallel AHK, Giesler, FEEC, barycentric, and PSU branches:
+
+- [ADIPRASITO_Q6_THEOREM_DEPENDENCY_GRAPH.md](ADIPRASITO_Q6_THEOREM_DEPENDENCY_GRAPH.md)
+
+**Important refinement:** T177 has mixed status. The antipodal chain-map and signed-generator identities are certified in the stated setup, while the energy-excess spectral scalarity, polynomial representation, and covariance are numerically verified at refinements n=2,3,4,5; their exact arithmetic certificate remains open and the normalized sector fractions are still drifting. The abstract FEEC energy identity is a separate theorem conditional on commuting cochain maps and mass isometries. These statements must not be conflated.
+
+The T242–T243 covariant-Hodge / Weitzenböck workstream is also a separate open branch. The incomplete rough-Laplacian candidate that omitted incident edge pairs not lying in a common face is rejected; the full vertex-star and face couplings must be derived before any discrete Weitzenböck formula can be claimed.
+
 ## 12. Bibliographic anchor
 
 Karim Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, arXiv:1812.10454. The present dossier follows the distinctions between the manifold theorem (Theorem 9.2), the railway construction (§§7.1 and 9.3), and the algebraic transfer and biased Poincaré statements. All claims about the source theorem should be checked against the paper's exact hypotheses and notation before external circulation.
