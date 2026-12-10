@@ -24,6 +24,7 @@ def load(rel, name):
 
 T228 = load("audits/q6_t228_nonorientable_johnson_surface.py", "t241_t228")
 T201 = load("scripts/audit_q6_kernel_mixed.py", "t241_t201")
+T240 = load("audits/q6_t240_integral_h1_transfer_snf.py", "t241_t240")
 
 
 def permutation_sign(values):
@@ -78,6 +79,10 @@ def multiplicities(character):
 
 
 def audit():
+    t240_result = T240.audit()
+    assert t240_result["induced_transfer_rank"] == 11
+    assert t240_result["image_is_primitive"] is True
+
     faces = {tuple(sorted(face)) for face in T228.FACES}
     vertices = {int(v, 2) for v in T228.VERTICES}
     edges = [tuple(sorted(edge)) for edge in T228.EDGES]
@@ -183,8 +188,8 @@ def audit():
         "H1_V4_irrep_multiplicities": h1_mult,
         "V11_V4_irrep_multiplicities": v11_mult,
         "dim_Hom_V4(H1, V11)": hom_dimension,
-        "H1_transfer_image_dimension": 11,
-        "H1_transfer_image_primitive": True,
+        "H1_transfer_image_dimension": t240_result["induced_transfer_rank"],
+        "H1_transfer_image_primitive": t240_result["image_is_primitive"],
         "interpretation": (
             "The T228 triangulation retains only V4 inside the T201 group "
             "after restricting to the Johnson vertices. On V4, H1 and V11 "
