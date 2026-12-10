@@ -82,11 +82,18 @@ def audit_prefixes(y_coarse, transfer_1, prefixes, *, expected_prefixes=305,
             raise ValueError(f"prefix {r}: rho1 has incompatible shape")
         if mass.shape != (rho1.shape[0], rho1.shape[0]) or stiffness.shape != mass.shape:
             raise ValueError(f"prefix {r}: M1/A1 dimensions do not match rho1")
+        mass_eigs = np.linalg.eigvalsh(mass)
+        stiffness_eigs = np.linalg.eigvalsh(stiffness)
+        if float(mass_eigs.min()) <= gram_floor:
+            raise ValueError(f"prefix {r}: M1 is not positive definite")
+        if float(stiffness_eigs.min()) < -gram_floor:
+            raise ValueError(f"prefix {r}: A1 is not positive semidefinite")
         y_r = rho1 @ y_u
         a = _sector_summary(y_r[:, :3], mass, stiffness, gram_floor, rank_tol)
         b = _sector_summary(y_r[:, 3:], mass, stiffness, gram_floor, rank_tol)
+        joint_rank = _rank(y_r, rank_tol)
         chain = _chain_map_audit(p)
-        row = {"prefix_index": r,
+        row = {"prefix_index": r, "joint_rank": joint_rank,
                "A": {k:v for k,v in a.items() if k != "_Z"},
                "B": {k:v for k,v in b.items() if k != "_Z"},
                "cochain_restriction": chain}
@@ -95,7 +102,8 @@ def audit_prefixes(y_coarse, transfer_1, prefixes, *, expected_prefixes=305,
             z = np.column_stack((za, zb))
             h6 = _sym(z.T @ stiffness @ z)
             cross, metric_cross = h6[:3, 3:], za.T @ mass @ zb
-            row.update({"joint_status": "BOTH_ACTIVE",
+            row.update({"joint_status": ("JOINT_RANK_SIX" if joint_rank == 6
+                                         else "JOINT_FRAME_RANK_DEFICIENT"),
                 "metric_cross_block": metric_cross.tolist(),
                 "metric_cross_singular_values": np.linalg.svd(metric_cross, compute_uv=False).tolist(),
                 "Hodge_6x6": h6.tolist(), "Hodge_cross_block": cross.tolist(),
@@ -103,7 +111,7 @@ def audit_prefixes(y_coarse, transfer_1, prefixes, *, expected_prefixes=305,
         else:
             row["joint_status"] = "JOINT_SECTOR_DEGENERATE"
         rows.append(row)
-    active = [x["prefix_index"] for x in rows if x["joint_status"] == "BOTH_ACTIVE"]
+    active = [x["prefix_index"] for x in rows if x["joint_status"] == "JOINT_RANK_SIX"]
     statuses = [x["cochain_restriction"]["status"] for x in rows]
     return {"status": "FINITE_INPUT_AUDIT_ONLY", "prefix_count": len(rows),
         "first_jointly_active_prefix": active[0] if active else None,
