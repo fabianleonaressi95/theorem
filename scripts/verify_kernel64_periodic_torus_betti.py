@@ -71,8 +71,24 @@ def boundary_matrix(k: int):
     return matrix
 
 
+def compose_is_zero(left, right):
+    """Check left @ right = 0 for rectangular integer matrices."""
+    if not left or not right:
+        return True
+    inner = len(right)
+    assert len(left[0]) == inner
+    for row in left:
+        for j in range(len(right[0])):
+            if sum(row[k] * right[k][j] for k in range(inner)) != 0:
+                return False
+    return True
+
+
 def main():
-    ranks = {k: rank_over_q(boundary_matrix(k)) for k in (1, 2, 3)}
+    d1, d2, d3 = (boundary_matrix(k) for k in (1, 2, 3))
+    assert compose_is_zero(d1, d2)
+    assert compose_is_zero(d2, d3)
+    ranks = {1: rank_over_q(d1), 2: rank_over_q(d2), 3: rank_over_q(d3)}
     chain_ranks = {k: len(list(cells(k))) for k in range(4)}
     assert chain_ranks == {0: 64, 1: 192, 2: 192, 3: 64}
     assert ranks == {1: 63, 2: 126, 3: 63}
