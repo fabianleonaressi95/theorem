@@ -60,10 +60,10 @@ def main() -> int:
             new = generated_rows.get(path)
             if old != new:
                 changed_fields = sorted(
-                    (
-                        k for k in set(old or {}) | set(new or {})
+                    [
+                        k for k in (set(old or {}) | set(new or {}))
                         if (old or {}).get(k) != (new or {}).get(k)
-                    ),
+                    ],
                     key=lambda k: (k is None, "" if k is None else str(k)),
                 )
                 warnings.append(
