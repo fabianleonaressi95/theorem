@@ -1,4 +1,4 @@
-"""Exact regression tests for the H4 PSU operator boundary audit."""
+"""Regression tests for the H4 finite model and original-array transport audit."""
 import importlib.util
 from pathlib import Path
 
@@ -18,12 +18,34 @@ def test_existing_finite_operator_is_exact_and_equivariant():
     assert result["commutator"]["AntiTwin"] == [["0", "0", "0"]] * 3
 
 
-def test_parity_changing_coupling_is_exactly_zero_in_this_model():
-    result = AUDIT.compute_certificate()
-    coupling = result["coupling"]
-    assert coupling["exact_value"] == 0
-    assert coupling["matrix"] == [["0", "0", "0"]] * 3
-    assert "not a V6-to-throat" in coupling["scope"]
+def test_original_repository_arrays_are_loaded_and_cross_checked():
+    result = AUDIT.compute_certificate()["original_data"]
+    assert result["status"] == "EXACT_NUMERICAL_CERTIFICATE_WITH_ORIGINAL_REPOSITORY_ARRAYS"
+    assert result["shapes"]["X_Oh_reconstructed"] == [64, 3]
+    assert result["shapes"]["Q_tangent"] == [192, 188]
+    assert result["shapes"]["K0"] == [188, 188]
+    assert result["array_identity_checks"]["K0_npy_matches_canonical_npz_exactly"]
+    assert result["array_identity_checks"]["P_G_npy_matches_canonical_npz_exactly"]
+    assert result["array_identity_checks"]["X_csv_matches_canonical_npz"]
+
+
+def test_geometric_intertwiner_and_transported_operator_replay():
+    original = AUDIT.compute_certificate()["original_data"]
+    r = original["residuals"]
+    assert r["geometric_intertwiner_R_A_minus_A_Pi_fro"] < 1e-8
+    assert r["W_orthogonality_fro"] < 1e-8
+    assert r["K_geo_archive_vs_WtK0W_fro"] < 1e-8
+    assert r["P_G_transport_vs_AAt_fro"] < 1e-8
+    assert r["transported_K_geo_commutator_fro"] < 1e-8
+    assert r["transported_kernel_Kgeo_A_fro"] < 1e-8
+    assert r["K_geo_spectrum_max_abs_difference"] < 1e-8
+    assert r["K_geo_AntiTwin_parity_changing_block_fro"] < 1e-8
+
+
+def test_raw_commutator_is_not_mislabelled_as_basis_independent():
+    original = AUDIT.compute_certificate()["original_data"]
+    assert original["raw_coordinate_diagnostic"]["status"].startswith("CONDITIONAL_ONLY")
+    assert original["basis_transport"]["status"].startswith("CONSTRUCTED_ORTHOGONAL_BASIS_TRANSPORT")
 
 
 def test_continuum_operator_is_not_fabricated():
@@ -33,14 +55,6 @@ def test_continuum_operator_is_not_fabricated():
     assert continuum["metric"] is None
     assert continuum["operator_formula"] is None
     assert continuum["G_representation_on_domain_codomain"] is None
-
-
-def test_geometric_intertwiner_requires_original_arrays_and_basis_alignment():
-    result = AUDIT.compute_certificate()
-    candidate = result["geometric_intertwiner_candidate"]
-    assert candidate["result"].startswith("NOT_RECOMPUTED")
-    assert "X_Oh_reconstructed.npy" in candidate["required_inputs"]
-    assert "same 188D tangent coordinates" in candidate["direct_commutator_warning"]
 
 
 def test_h4_is_not_a_hypothesis_of_adiprasito_9_2():
