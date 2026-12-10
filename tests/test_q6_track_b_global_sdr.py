@@ -9,6 +9,11 @@ class TestQ6TrackBGlobalSDR(unittest.TestCase):
         self.assertEqual(report["status"],
                          "AUDIT_INPUT_ONLY_TRACK_B_DERIVED_SDR")
         self.assertEqual(report["prefixes_checked"], 303)
+        self.assertEqual(report["star_separation"]["vertex_pairs_checked"], 46056)
+        self.assertEqual(report["star_separation"]["adjacent_pairs"], 1152)
+        self.assertEqual(report["star_separation"]["nonadjacent_pairs"], 44904)
+        self.assertTrue(report["star_separation"]["nonadjacent_closed_stars_disjoint"])
+        self.assertTrue(report["star_separation"]["all_pairwise_intersections_are_contained_in_tabula"])
         self.assertTrue(report["full_prefix_included"])
         self.assertEqual(report["full_prefix"]["prefix_vertices"], 304)
         self.assertTrue(report["full_prefix"]["intersection_retraction_well_defined_on_republic_faces"])
