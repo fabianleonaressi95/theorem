@@ -86,7 +86,7 @@ def _one_scramble(
         gaussian -= gaussian.mean(axis=1, keepdims=True)
         gaussian /= np.linalg.norm(gaussian, axis=1, keepdims=True)
         gaussian.sort(axis=1)
-        gaps = gaussian[:, 1:] - gaussian[:, :-1]
+        gaps = (gaussian[:, 1:] - gaussian[:, :-1])[:, ::-1]
         features = np.prod(
             np.power(gaps[:, None, :], exponent_matrix[None, :, :]),
             axis=2,
