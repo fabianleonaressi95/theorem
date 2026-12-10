@@ -1,0 +1,36 @@
+name: Q6 matroidal Lefschetz input certificate
+
+on:
+  push:
+    branches: ["q6/**"]
+    paths:
+      - "scripts/q6_matroidal_lefschetz.py"
+      - "docs/Q6_MATROIDAL_LEFSCHETZ.md"
+      - ".github/workflows/q6-matroidal-lefschetz.yml"
+  pull_request:
+    paths:
+      - "scripts/q6_matroidal_lefschetz.py"
+      - "docs/Q6_MATROIDAL_LEFSCHETZ.md"
+      - ".github/workflows/q6-matroidal-lefschetz.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-input:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate exact Q6 matroidal Lefschetz input certificate
+        run: |
+          python scripts/q6_matroidal_lefschetz.py --output q6_matroidal_lefschetz_certificate.json
+      - name: Upload certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: Q6-MATROIDAL-LEFSCHETZ-INPUT
+          path: q6_matroidal_lefschetz_certificate.json
+          retention-days: 90
