@@ -61,7 +61,9 @@ def _load_archives(rgs_path, a13_path):
             "A13_RGS_PSU_QLG_KAGGLE/RGS_PSU_fiber_connection_audit/"
             "psu_fibre_connection_matrices.npz")), allow_pickle=False)
         Q, K0b, edges = m["Q_tangent"], m["K0"], e["edges"]
+        X = np.asarray(m["X_Oh_reconstructed"], dtype=float)
         hq = hashlib.sha256(np.ascontiguousarray(Q).tobytes()).hexdigest()
+    A["X_Oh_reconstructed"] = X
     return A, Q, K0b, edges, {"J_A_sha256": hja, "J_B_sha256": hjb,
                               "Q_tangent_array_sha256": hq,
                               "188D_bundle_sha256": hrgs,
@@ -76,6 +78,31 @@ def _edge_order_matches(complex_, archived_edges):
         axis = next(k for k, (x, y) in enumerate(zip(a, b)) if x != y)
         rows.append((ia, ib, 5-axis))
     return np.array_equal(np.asarray(rows, dtype=int), archived_edges)
+
+
+def nodal_vector_field_to_edge_cochains(X, edge_vertices, displacement_modes):
+    """Integrate the piecewise-linear nodal vector field along oriented edges.
+
+    X has shape (n_vertices, 3), displacement_modes has shape
+    (n_vertices, 3, n_modes), and edge_vertices stores oriented endpoint
+    indices. The exact line integral on each straight edge is the trapezoidal
+    value 1/2*(u_i+u_j) dot (X_j-X_i).
+    """
+    X = np.asarray(X, dtype=float)
+    edges = np.asarray(edge_vertices, dtype=int)
+    U = np.asarray(displacement_modes, dtype=float)
+    if X.ndim != 2 or X.shape[1] != 3:
+        raise ValueError("X must have shape (n_vertices, 3)")
+    if U.ndim != 3 or U.shape[:2] != X.shape:
+        raise ValueError("displacement_modes must have shape (n_vertices, 3, n_modes)")
+    if edges.ndim != 2 or edges.shape[1] != 2:
+        raise ValueError("edge_vertices must have shape (n_edges, 2)")
+    if edges.size and (edges.min() < 0 or edges.max() >= len(X)):
+        raise ValueError("edge endpoint index outside vertex array")
+    i, j = edges[:, 0], edges[:, 1]
+    dx = X[j] - X[i]
+    umid = 0.5 * (U[i] + U[j])
+    return np.einsum("ecm,ec->em", umid, dx)
 
 
 def _triplet(Y, M1, H_exact, H_coexact, K0, J):
@@ -184,8 +211,9 @@ def summarize_anisotropy_transport(rows, degeneracy_tolerance=1e-8):
 
 def audit_rgs_q6_anisotropic_triplets(rgs_bundle, a13_bundle, n_values=(1,2,3,4)):
     A, Q, K0b, archived_edges, hashes = _load_archives(rgs_bundle, a13_bundle)
-    K0, JA, JB, J, PG = (np.asarray(A[k], dtype=float)
-                          for k in ("K0", "J_A", "J_B", "J", "P_G"))
+    K0, JA, JB, J, PG, X = (np.asarray(A[k], dtype=float)
+                          for k in ("K0", "J_A", "J_B", "J", "P_G",
+                                    "X_Oh_reconstructed"))
     if K0.shape != (188,188) or Q.shape != (192,188):
         raise ValueError("unexpected tangent-to-edge bridge dimensions")
     if JA.shape != (188,3) or JB.shape != (188,3) or J.shape != (188,6):
@@ -199,8 +227,20 @@ def audit_rgs_q6_anisotropic_triplets(rgs_bundle, a13_bundle, n_values=(1,2,3,4)
     if not edge_match:
         raise ValueError("archived edge ordering does not match FEEC")
     q_defect = float(np.linalg.norm(Q.T @ Q - np.eye(188), "fro"))
-    YA, YB = Q @ JA, Q @ JB
+    if X.shape != (64, 3) or archived_edges.shape != (192, 3):
+        raise ValueError("expected 64 embedded Q6 vertices and 192 oriented archived edges")
+    displacement_modes = (Q @ J).reshape(64, 3, 6)
+    Y6_coarse = nodal_vector_field_to_edge_cochains(
+        X, archived_edges[:, :2], displacement_modes
+    )
+    YA, YB = Y6_coarse[:, :3], Y6_coarse[:, 3:]
     source = {
+        "Q_tangent_coordinate_semantics": "64 vertex displacement triples; not edge-indexed",
+        "nodal_to_edge_map": "exact line integral of the piecewise-linear nodal vector field: 1/2*(u_i+u_j) dot (X_j-X_i)",
+        "edge_frame_rank_A": int(np.linalg.matrix_rank(YA, tol=1e-10)),
+        "edge_frame_rank_B": int(np.linalg.matrix_rank(YB, tol=1e-10)),
+        "edge_frame_joint_rank": int(np.linalg.matrix_rank(Y6_coarse, tol=1e-10)),
+        "edge_frame_shape": list(Y6_coarse.shape),
         "Q_column_isometry_defect": q_defect,
         "edge_order_matches_FEEC": edge_match,
         "J_A_J_B_cross_norm": float(np.linalg.norm(JA.T @ JB, "fro")),
@@ -256,7 +296,7 @@ def audit_rgs_q6_anisotropic_triplets(rgs_bundle, a13_bundle, n_values=(1,2,3,4)
         "scope": ("Results conditional on supplied archives; internal consistency is "
                   "checked, historical producer provenance is not certified. "
                   "No continuum limit is claimed."),
-        "bridge": "Y_A=Q_tangent J_A, Y_B=Q_tangent J_B; Q_tangent maps R^188 isometrically into Q6 edge cochains",
+        "bridge": "J_A,J_B -> Q_tangent displacement modes on 64 embedded vertices -> exact edge line integrals on the oriented Q6 graph edges; Q_tangent rows are never interpreted as edge labels",
         "source_triplet_checks": source,
         "metric": "intrinsic Q1/Nedelec/constant-2-form assembled L2 metric",
         "normalization": "Each 3x3 form is whitened by its own FEEC M1 Gram",
