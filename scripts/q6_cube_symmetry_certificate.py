@@ -102,7 +102,7 @@ def main():
         }
     }
     Path("q6_cube_symmetry_certificate.json").write_text(
-        json.dumps(result, indent=2) + "\\n"
+        json.dumps(result, indent=2) + "\n"
     )
     print(json.dumps(result, indent=2))
 
