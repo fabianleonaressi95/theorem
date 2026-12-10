@@ -1,7 +1,7 @@
 # Track B métro: anisotropic RGS triplets as transported cochain sectors
 
 **Date:** 2026-12-10  
-**Status:** exact combinatorial relative métro and 305 star-union identities constructed; archive nodal-displacement-to-Q6-edge line-integral map implemented; bridge from the 64-point Q6 model to the 538-vertex relative métro and prefixwise numerical audit OPEN.
+**Status:** exact combinatorial relative métro, 305 star-union identities, and cubical-Q6-to-T_U cochain transfer CONSTRUCTED; archive-backed prefixwise metric/Hodge audit and PL manifold/SDR gates OPEN.
 
 ## 1. Correct object
 
