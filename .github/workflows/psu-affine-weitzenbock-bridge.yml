@@ -15,6 +15,9 @@ on:
       - "research/PSU_AFFINE_WEITZENBOCK_THROAT_Q6_BRIDGE_2026-12-10.md"
       - "scripts/audit_psu_affine_weitzenbock_bridge.py"
       - "tests/test_psu_affine_weitzenbock_bridge.py"
+      - "research/PSU_THROAT_TETRAD_PIN_TRANSITION_2026-12-10.md"
+      - "audits/psu_throat_transition.py"
+      - "tests/test_psu_throat_transition.py"
       - ".github/workflows/psu-affine-weitzenbock-bridge.yml"
 
 permissions:
