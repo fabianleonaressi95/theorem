@@ -136,6 +136,25 @@ def main():
     link_beta1, link_components = graph_betti1(link_vertices, link_edges)
     assert (len(link_vertices), len(link_edges), link_components, link_beta1) == (21, 30, 1, 10)
 
+    # Relative pair (Gamma, Gamma-32): C_2(rel) has one generator
+    # per triangle through 32, hence one per link edge; C_1(rel)
+    # has one generator per edge through 32, hence one per link vertex.
+    # The relative boundary is the graph incidence map of lk(32).
+    relative_c2 = sum(1 for tri in triangles if terminal in tri)
+    relative_c1 = sum(1 for edge in edges if terminal in edge)
+    relative_rank_d2 = len(link_vertices) - link_components
+    relative_beta2 = relative_c2 - relative_rank_d2
+    assert (relative_c2, relative_c1, relative_rank_d2,
+            relative_beta2) == (30, 21, 20, 10)
+
+    # In the long exact sequence of (Gamma, Gamma-32), the connecting
+    # map H_2(Gamma) -> H_2(Gamma,Gamma-32) is onto because
+    # H_1(Gamma-32;Q)=0. Its rank is therefore dim H_2(rel)=10.
+    # The exact rational boundary ranks above independently give the
+    # same dimension difference 111-101=10.
+    connection_rank = beta2_full - beta2_deleted
+    assert connection_rank == relative_beta2 == link_beta1 == 10
+
     # Classify every republic vertex link. The 64 core links are subdivisions
     # of K6; the 240 square-centre links are 4-cycles.
     core_link_hist = defaultdict(int)
@@ -178,6 +197,13 @@ def main():
             "beta1_Q": link_beta1,
             "type": "subdivision of K6"
         },
+        "relative_pair": {
+            "C2_dimension": relative_c2,
+            "C1_dimension": relative_c1,
+            "rank_relative_d2_Q": relative_rank_d2,
+            "beta2_relative_Q": relative_beta2,
+            "connecting_map_rank_Q": connection_rank
+        },
         "all_core_vertex_links": {
             "count": 64, "f_vector_graph": [21, 30],
             "beta1_Q": 10
@@ -204,6 +230,8 @@ def main():
     print("rank_Q(∂2 Γ)=849; β1(Γ)=0; β2(Γ)=111")
     print("rank_Q(∂2 (Γ−32))=829; β1(Γ−32)=0; β2(Γ−32)=101")
     print("lk_Γ(32)=sd(K6): 21 vertices, 30 edges, β1=10")
+    print("relative pair: dim C2=30, dim C1=21, rank ∂2=20")
+    print("connecting map H2(Γ) -> H2(Γ,Γ−32) has rank 10")
     print("all 64 core links: β1=10; all 240 centre links: β1=1")
     print("all 303 global H1 gates and 2000 local link cuts: PASS")
     print("full and deleted H1 recomputed from exact rational ∂2 ranks")
