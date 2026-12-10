@@ -112,13 +112,27 @@ The following are research obligations, not established theorems.
 
 **Question.** Does an independently obtained aggregate-level adjacency/incidence table exist, and is it isomorphic to the Q6 cubical structure?
 
-**Test.** Obtain source labels and incidence data without using Q6 as the construction rule. Check vertex degrees, edge count, connectedness, cycle structure, square incidences, higher-cell attaching maps and boundary identities. Compare canonical graph/cell-complex invariants before attempting an isomorphism.
+**Exact candidate comparison (not source reconstruction).** A pre-declared 4×4×4 periodic nearest-neighbour lattice has 64 vertices and 192 edges. Pair the six Q6 bits into three 2-bit blocks and use the Gray cycle
+\[
+00\mapsto0,\quad 01\mapsto1,\quad 11\mapsto2,\quad 10\mapsto3.
+\]
+This gives an explicit bijection from \(\{0,1\}^6\) to \((\mathbb Z/4\mathbb Z)^3\) that maps Hamming-one edges exactly to periodic nearest-neighbour edges. Therefore the two **1-skeleta are graph-isomorphic**.
+
+The higher cells do not agree under the natural 3-dimensional cubical cellulation of the periodic lattice:
+- Q6 has \(\binom 62 2^4=240\) square 2-faces and \(\binom 63 2^3=160\) 3-cubes;
+- the 4×4×4 periodic 3-torus cellulation has 48 square 2-cells and 64 3-cells.
+
+Thus this explicit graph isomorphism does **not** establish an isomorphism of the natural cubical cell complexes. Boundary conditions also matter: the open 4×4×4 grid has 64 vertices but only 144 edges, with degrees 3, 4, 5 and 6. These calculations are exact finite certificates for the declared candidates only; they are not claims about Mathieu's aggregates.
+
+**Reproducibility:** run `python3 scripts/audit_kernel64_3d_candidate_comparison.py` and `python3 -m pytest tests/test_kernel64_3d_candidate_comparison.py`.
+
+**Source-data test still required.** Obtain source labels and incidence data without using Q6 as the construction rule. Check vertex degrees, edge count, connectedness, cycle structure, square incidences, higher-cell attaching maps and boundary identities. Compare canonical graph/cell-complex invariants before attempting an isomorphism.
 
 **Pass condition.** A reproducible source dataset and an explicit isomorphism certificate, or a certified obstruction.
 
 **Failure condition.** Missing, ambiguous or incompatible incidence data. A failure here refutes the proposed combinatorial identification in its stated form, not the mathematical validity of Q6 itself.
 
-**Status:** OPEN — source data not supplied.
+**Status:** candidate comparison **EXACT_CERTIFICATE**; source incidence reconstruction remains **OPEN**.
 
 ### F3 — Robustness against alternative 64-element geometries
 
@@ -263,7 +277,7 @@ A negative result is a valid research outcome. The aim is not to preserve Q6 or 
 |---|---|---|---|
 | 1 | Freeze source manuscript and rendered Eqs. (14)–(15) | Version/hash and visual equation comparison | OPEN |
 | 2 | Source-data specification for 64 aggregates | Explicit identities, labels and provenance | OPEN |
-| 3 | Alternative 64-element candidate suite | One exact 6-regular bipartite graph null model certified; broader pre-registered candidate suite still required | PARTIAL |
+| 3 | Alternative 64-element candidate suite | Exact circulant null model; explicit periodic/open 4×4×4 candidates and graph-versus-cell distinction certified; broader source-constrained suite still required | PARTIAL |
 | 4 | Independent adjacency/incidence reconstruction | Source-first method and certificate | OPEN |
 | 5 | Variational selection analysis | Functional and admissible class stated | OPEN |
 | 6 | Observable discrimination proposal | Derived predictions and uncertainty | OPEN |
