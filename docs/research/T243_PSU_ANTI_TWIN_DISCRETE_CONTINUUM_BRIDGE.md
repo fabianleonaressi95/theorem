@@ -145,7 +145,54 @@ necessità logica sotto le ipotesi del teorema, non ancora una scelta del
 modello PSU.
 
 
-## 6. Equazioni TEGR e lapse condizionale
+## 6. Ricostruzione variazionale esatta con due flussi vettoriali
+
+Il no-go del doppietto scalare radiale non esclude un settore vettoriale anisotropo. Per il ramo ultrastatico si può costruire una realizzazione locale esplicita, ma necessariamente esotica nel modello minimo trovato. Introduciamo uno scalare canonico e due campi Abeliani con azione
+\[
+S_m=\int d^4x\,e\left[
+-\frac12(\partial\phi)^2-V(\phi)
++\frac14 f_x(\phi)(F^{(x)})^2
++\frac14 f_y(\phi)(F^{(y)})^2
+\right].
+\]
+I segni (+f_iF_i^2/4) sono opposti a Maxwell sano nella firma ((-+++)): entrambi i vettori sono phantom. Non è quindi una completazione stabile né la teoria microscopica PSU.
+
+Con (r=\sqrt{r_0^2+l^2}), (H_1=c_1r), (H_2=c_2(R+r)), le funzioni sono
+\[
+\phi=2\sqrt{2/\kappa}\,\operatorname{arsinh}\sqrt{r/R},
+\quad
+V=-\frac{Rr_0^2+2r^3}{2\kappa r^4(R+r)},
+\]
+\[
+f_x=\frac{\kappa r^4}{c_2^2(R+r)(Rr_0^2+r^3)},
+\qquad
+f_y=\frac{\kappa(R+r)}{c_1^2r}.
+\]
+I flussi radiali
+\[
+F^{(x)}_{lx}=\frac{c_1c_2(Rr_0^2+r^3)}{\kappa r^3},
+\qquad
+F^{(y)}_{ly}=\frac{c_1c_2}{\kappa}
+\]
+soddisfano esattamente le due prime integrali di Maxwell:
+\[
+f_x\frac{H_2}{H_1}F^{(x)}_{lx}=1,
+\qquad
+f_y\frac{H_1}{H_2}F^{(y)}_{ly}=1.
+\]
+La variazione scalare dà
+\[
+\Box\phi-V_{,\phi}
++\frac14f_{x,\phi}(F^{(x)})^2
++\frac14f_{y,\phi}(F^{(y)})^2=0,
+\]
+anch'essa verificata identicamente. La variazione del tetrade riproduce tutte e quattro le componenti ((\rho,p_l,p_x,p_y)) della sorgente ultrastatica, non solo la NEC. Anche la conservazione radiale è identica a zero.
+
+Questo è un risultato costruttivo: un'azione locale con due flussi anisotropi genera esattamente la sorgente geometrica. Ma i due termini vettoriali sono ghost; la stabilità è esclusa per questa specifica azione. La ricerca di una realizzazione PSU stabile rimane OPEN e deve spiegare come ottenere la NEC radiale negativa senza introdurre gradi di libertà patologici.
+
+L'audit riproducibile è `scripts/audit_psu_anti_twin_vector_source_action.py`; test in `tests/test_psu_anti_twin_vector_source_action.py`; derivazione completa in `docs/research/PSU_ANTI_TWIN_VECTOR_SOURCE_ACTION_RECONSTRUCTION.md`.
+
+## 7. Equazioni TEGR e lapse condizionale
 
 Per la convenzione TEGR equivalente a Einstein:
 \[
@@ -173,7 +220,7 @@ Per un settore sorgente alternativo, il matching a due estremi richiede \(N(l)\t
 \]
 È una condizione di matching, non un valore calcolato: sorgente e kernel Frolov restano OPEN.
 
-## 7. Registro degli stati
+## 8. Registro degli stati
 
 | Oggetto | Stato |
 |---|---|
@@ -183,7 +230,7 @@ Per un settore sorgente alternativo, il matching a due estremi richiede \(N(l)\t
 | Identificazione diretta T243–spin connection teleparallela | esclusa dai diversi dati di olonomia |
 | Equazioni TEGR del tetrade \(T^2\) | EXACT_CERTIFICATE |
 | Proxy scalare: stress tensor e no-go NEC sano | EXACT_CERTIFICATE condizionale al proxy |
-| Azione fisica PSU/Anti-Twin | OPEN |
+| Azione fisica PSU/Anti-Twin stabile | OPEN; il proxy a due flussi phantom è un certificato efficace esatto |
 | Lapse fisico e matching Frolov | OPEN |
 
 Prossime dimostrazioni: (i) termine ruvido discreto indipendente e caratterizzazione del residuo di faccia; (ii) mappa di fibre e connessione interna continua; (iii) gradi di libertà fisici PSU/Anti-Twin e azione, inclusi eventuali termini torsionali; (iv) variazione completa rispetto a tetrade, connessione e materia; (v) NEC, regolarità del throat e matching Frolov ai due estremi.
