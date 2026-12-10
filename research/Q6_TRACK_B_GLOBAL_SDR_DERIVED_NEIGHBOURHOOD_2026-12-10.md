@@ -102,6 +102,39 @@ The construction is natural in \(r\): if \(r\le s\), the inclusions \(P_r\subset
 \]
 So the prefix retractions are compatible under restriction, not merely independently existent.
 
+### 3.1 A second, relative retraction: ambient derived neighbourhood to tabula trace
+
+Let \(P_r(M)\) be as above and let
+\[
+P_r(\Gamma)=\{\tau\in\Gamma:\tau\ne\varnothing,\ \tau\cap W_r\ne\varnothing\}.
+\]
+Because \(\Gamma\) is full in \(M\), the map
+\[
+\pi_r:P_r(M)\longrightarrow P_r(\Gamma),\qquad
+\pi_r(\sigma)=\sigma\cap V(\Gamma)
+\tag{3.3}
+\]
+is well-defined: \(\sigma\) meets \(W_r\subseteq V(\Gamma)\), so the intersection is nonempty; fullness makes it a face of \(\Gamma\). It is order-preserving, satisfies \(\pi_r(\sigma)\subseteq\sigma\), and fixes \(P_r(\Gamma)\). Hence it induces a strong deformation retraction
+\[
+N_r(M)\searrow N_r(\Gamma),
+\tag{3.4}
+\]
+where \(N_r(\Gamma)\) is the same derived star-union formed inside the tabula \(\Gamma\).
+
+The map \(\rho_r\) of (3.1), restricted to \(P_r(\Gamma)\), then gives
+\[
+N_r(\Gamma)\searrow \operatorname{sd}\Gamma_r.
+\tag{3.5}
+\]
+Thus there is an explicit two-stage relative diagram
+\[
+N_r(M)\searrow N_r(\Gamma)\searrow\operatorname{sd}\Gamma_r.
+\tag{3.6}
+\]
+Both order homotopies fix the final target pointwise. This supplies more than an abstract homotopy equivalence: the first retraction is relative to the tabula trace, and the second is relative to the induced prefix.
+
+**Railway caveat.** Diagram (3.6) is in the barycentric derived triangulation. It does not by itself provide the railway's prescribed single vertex order on the vertices of an unsplit tabula, nor prove that every initial segment in a triangulation preserving that tabula has exactly this trace. The identification of the target in (3.6) with the precise \(U[W_r]\) in the chosen railway triangulation must still be made explicitly. No Condition (1) status is upgraded on this basis.
+
 ## 4. Exact scope: auxiliary SDR, not railway Condition (1)
 
 For the Track B 304-vertex order, the argument applies to **every** nonempty prefix, including the full prefix. It establishes, in one common subdivision:
