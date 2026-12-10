@@ -111,7 +111,7 @@ max_{ginmathcal G}ell_{M_1}(T_g;X_B)&=0.9962703988785425,\
 max_{ginmathcal G}ell_{M_1}(T_g;X_{AB})&=0.9865580842067989.
 end{aligned}
 ]
-The reported maxima of the compressed cross-sector blocks are
+The reported maxima of the AB and BA off-diagonal blocks of the joint compression matrix \(R_{X_{AB}}(T_g)\) are
 [
 max_g|R_{AB}(T_g)|_F=0.310967812647631,qquad
 max_g|R_{BA}(T_g)|_F=0.31162599645303163.
@@ -153,7 +153,7 @@ It also reports
 ]
 with relative Hodge coupling (0.04017089307). These are **NUMERICALLY VERIFIED at finite level (n=1)**. They must not be conflated with the source (K_0) spectra in Corollary 1.1; the source sectors' near-orthogonality does not imply FEEC metric orthogonality or Hodge decoupling.
 
-## Theorem 6 — Refinement invariance of the reported leakage coefficients
+## Finite-refinement numerical observation — Stability of the reported leakage coefficients
 
 For the specific signed-cube lift and integrated Nédélec prolongation used in the audit, the report records the same (O_h^{16}) leakage extrema and cross-block maxima at refinements (n=1,2,3,4), while the induced edge action preserves the assembled (M_1) matrix with reported relative defect zero.
 
