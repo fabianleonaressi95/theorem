@@ -22,6 +22,17 @@ R^a{}_b(\omega)=0,\qquad
 T^a{}_{\mu\nu}=2\partial_{[\mu}e^a{}_{\nu]}
 +2\omega^a{}_{b[\mu}e^b{}_{\nu]}.
 \]
+For definiteness, lower spacetime indices with the metric induced by the tetrad, set
+\[
+T_\mu:=T^\nu{}_{\nu\mu},
+\]
+and use the quadratic TEGR scalar convention
+\[
+\mathbb T=
+\frac14T^{\rho\mu\nu}T_{\rho\mu\nu}
++\frac12T^{\rho\mu\nu}T_{\nu\mu\rho}
+-T_\mu T^\mu.
+\]
 Use
 \[
 S_{\rm TEGR}=\frac1{2\kappa}\sum_{s=\pm}
@@ -70,7 +81,7 @@ Then
 \]
 If \(S_\Sigma=0\), the canonical coframe flux is continuous. A nonzero jump must be supported by the surface variation. Reversing the jump convention reverses both sides.
 
-This is the distributional Euler–Lagrange condition for the displayed first-order action, assuming the induced tetrad variation is common on both sides and no additional boundary term changes the canonical momentum.
+The internal indices in (J) are compared after pulling both tetrad variations into the same interface frame using the already constructed Pin-valued seam transition. Thus the common-variation hypothesis means \(\delta e_-^a=\Lambda^a{}_b\delta e_+^b\) in the two local charts (with the corresponding tangent pullback). This is the distributional Euler–Lagrange condition for the displayed first-order action, assuming this matched induced tetrad variation and no additional boundary term changes the canonical momentum.
 
 ## 4. A separate gauge-current equation
 
