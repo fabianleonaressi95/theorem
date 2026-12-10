@@ -14,8 +14,8 @@ class Q6D5FaceBaseIntegralTests(unittest.TestCase):
         self.assertEqual(len(subsets), 31)
         self.assertEqual(sum(len(s) < 5 for s in subsets), 30)
         exact = [exact_face_integral(s) for s in subsets]
-        self.assertEqual(sum(v is not None for v in exact), 16)
-        self.assertEqual(sum(v is None for v in exact), 15)
+        self.assertEqual(sum(v is not None for v in exact), 26)
+        self.assertEqual(sum(v is None for v in exact), 5)
         self.assertAlmostEqual(
             exact_face_integral((0,)),
             math.sqrt(math.pi / (2.0 * (5.0 / 6.0))),
@@ -35,8 +35,8 @@ class Q6D5FaceBaseIntegralTests(unittest.TestCase):
         rows, summary = compute_face_bases(m=8, scrambles=2, seed=1729)
         self.assertEqual(len(rows), 31)
         self.assertEqual(summary["proper_nonempty_face_integrals"], 30)
-        self.assertEqual(summary["exact_formula_count"], 16)
-        self.assertEqual(summary["numeric_qmc_count"], 15)
+        self.assertEqual(summary["exact_formula_count"], 26)
+        self.assertEqual(summary["numeric_qmc_count"], 5)
         self.assertFalse(summary["interval_certified"])
         self.assertFalse(summary["riesz_coefficients_computed"])
         for row in rows:
