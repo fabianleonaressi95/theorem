@@ -41,6 +41,15 @@ class T243CovariantWeitzenboeckTests(unittest.TestCase):
         self.assertEqual(self.result["bundle_hodge_1_shape"], [360, 360])
         self.assertTrue(self.result["bundle_hodge_1_selfadjoint_in_metric"])
 
+    def test_independent_rough_laplacian_and_holonomy_curvature(self):
+        self.assertEqual(self.result["rough_laplacian_shape"], [360, 360])
+        self.assertTrue(self.result["rough_laplacian_selfadjoint_in_metric"])
+        self.assertEqual(self.result["holonomy_curvature_shape"], [360, 360])
+        self.assertTrue(self.result["holonomy_curvature_selfadjoint_in_metric"])
+        self.assertGreater(self.result["rough_edge_adjacency_count"], 0)
+        self.assertIsInstance(self.result["weitzenboeck_candidate_exact"], bool)
+        self.assertGreaterEqual(self.result["weitzenboeck_residual_nonzero_blocks"], 0)
+
     def test_exact_scalar_hodge_baseline(self):
         self.assertTrue(self.result["D1D0_zero"])
         self.assertEqual(self.result["rank_D0"], 19)
