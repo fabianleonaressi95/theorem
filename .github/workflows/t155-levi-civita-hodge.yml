@@ -1,6 +1,8 @@
 name: T155 geometric and theorem-register audits
 on:
   push:
+    branches:
+      - main
     paths:
       - "scripts/audit_t155_dodecahedral_levi_civita_hodge.py"
       - "tests/test_t155_dodecahedral_levi_civita_hodge.py"
