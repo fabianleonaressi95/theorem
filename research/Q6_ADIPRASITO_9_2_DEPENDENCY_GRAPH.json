@@ -64,7 +64,7 @@
       "gate": 0,
       "title": "Freeze common simplicial triangulation, embedded core, order and chain conventions",
       "status": "OPEN",
-      "ci_status": "QUEUED",
+      "ci_status": "UNKNOWN",
       "artifacts": [
         "scripts/audits/q6_global_split_port_handlebody_double.py",
         "tests/test_q6_global_split_port_handlebody_double.py",
@@ -72,9 +72,6 @@
       ],
       "claim_scope": "The deterministic generator constructs the closed double and relative ambient triangulation, the exact induced 448-vertex/576-edge core, and a 448-vertex st-numbering. A canonical manifest with tetrahedron-set and order hashes is now emitted by the script; it is not admitted as a frozen dependency until the PR workflow runs and uploads the regression-tested certificate. The later star-union SDR identity remains outside A0.",
       "unlocks": [
-        "A1"
-      ],
-      "unblocks": [
         "A1"
       ]
     },
@@ -384,6 +381,7 @@
   "ci_snapshot": {
     "as_of": "2026-12-10",
     "head_branch": "docs/adiprasito-q6-proof-dependency-map",
-    "policy": "CI state is provisional until the exact PR head jobs are polled; queued is not test evidence."
+    "head_sha": "1f6ef1ab818c4e2946622d1c1669c11351a168ad",
+    "policy": "No successful run is asserted. Query the exact pull-request head and jobs; queued is not test evidence."
   }
 }
