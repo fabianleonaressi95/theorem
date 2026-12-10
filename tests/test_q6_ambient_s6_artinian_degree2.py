@@ -10,6 +10,7 @@ class Q6AmbientS6ArtinianDegree2Tests(unittest.TestCase):
         self.assertEqual(report["rational_parameter_relation_rank"], 3745)
         self.assertEqual(report["rational_quotient_dimension"], 6081)
         self.assertEqual(report["pivot_pairs_count"], 3745)
+        self.assertEqual(report["pivot_pairs_sha256"], "277ca6be5fed947fa968dadca20d1c6cfedfc812640932ef05af41b90de11fae")
         self.assertEqual(report["quotient_basis_count"], 6081)
         self.assertEqual(report["quotient_basis_sha256"], "0eda94363500e206a2bacd0dfaf927db075d2bc668acdabc56cb6a933e051a80")
 
