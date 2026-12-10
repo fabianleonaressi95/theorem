@@ -63,3 +63,28 @@ def test_missing_face_edge_is_rejected():
     report = audit(data)
     assert report["status"] == "INVALID_INPUT"
     assert any("uses non-edges" in error for error in report["errors"])
+
+
+def test_missing_square_faces_is_not_treated_as_explicitly_empty():
+    data = cube_source_fixture()
+    del data["square_faces"]
+    report = audit(data)
+    assert report["status"] == "INCOMPLETE_SOURCE_DATA"
+    assert any("absence is not an explicit empty" in error for error in report["errors"])
+
+
+def test_explicit_empty_square_faces_is_valid_but_not_q6_compatible():
+    data = cube_source_fixture()
+    data["square_faces"] = []
+    report = audit(data)
+    assert report["status"] == "EXACT_CERTIFICATE"
+    assert report["counts"]["square_faces"] == 0
+    assert report["q6_target_counts_match"] is False
+
+
+def test_kernel64_requires_exactly_64_unique_source_vertices():
+    data = cube_source_fixture()
+    data["vertices"] = data["vertices"][:-1]
+    report = audit(data)
+    assert report["status"] == "INVALID_INPUT"
+    assert any("exactly 64 unique vertices" in error for error in report["errors"])
