@@ -37,17 +37,17 @@ def jump(flux_plus: Vector, flux_minus: Vector) -> Vector:
 def tetrad_interface_residual(
     flux_plus: Vector, flux_minus: Vector, surface_variation: Vector
 ) -> Vector:
-    """[n_mu Pi_a^(mu i)] + delta S_Sigma / delta e_i^a."""
-    return add(jump(flux_plus, flux_minus), surface_variation)
+    """[n_mu Pi_a^(mu i)] - delta S_Sigma / delta e_i^a."""
+    return subtract(jump(flux_plus, flux_minus), surface_variation)
 
 
 def surface_stress_from_variation(
     surface_variation: Vector, surface_density: float
 ) -> Vector:
-    """tau_a^i = -(1/sqrt(|h|)) delta S_Sigma / delta e_i^a."""
+    """tau_a^i = +(1/sqrt(|h|)) delta S_Sigma / delta e_i^a."""
     if surface_density <= 0.0:
         raise ValueError("surface density sqrt(|h|) must be positive")
-    return scale(-1.0 / surface_density, surface_variation)
+    return scale(1.0 / surface_density, surface_variation)
 
 
 def tetrad_stress_balance_residual(
@@ -71,7 +71,7 @@ def gauge_interface_residual(
 def audit() -> dict:
     p_plus = (2.0, -1.0, 0.5)
     p_minus = (0.5, 0.25, -0.5)
-    delta_surface = (-1.5, 1.25, -1.0)
+    delta_surface = (1.5, -1.25, 1.0)
     density = 2.0
     tau = surface_stress_from_variation(delta_surface, density)
     field_plus, field_minus, current = (1.25, -0.75), (0.25, -0.25), (1.0, -0.5)
