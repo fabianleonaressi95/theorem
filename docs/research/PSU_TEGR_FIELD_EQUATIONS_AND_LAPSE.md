@@ -23,16 +23,15 @@ A=N'/N,\qquad B=H_1'/H_1=l/r^2,\qquad
 C=H_2'/H_2=l/[r(R+r)].
 \]
 
-**Correction to the preceding T2 note:** the pulled-back profile
+The pulled-back rates satisfy
 \[
-a_3=Rr'/[r(R+r)]
+B=a_1=r'/r,\qquad C=a_2=r'/(R+r),\qquad
+B-C=a_3=Rr'/[r(R+r)].
 \]
-is not the logarithmic derivative of \(H_1/H_2\). The latter is
+Thus the PSU triplet identity is realized geometrically as
 \[
-\frac d{dl}\log(H_1/H_2)=B-C
-=\frac{Rr'}{r^2(R+r)}.
+a_1=a_2+a_3,\qquad a_3=\frac d{dl}\log(H_1/H_2).
 \]
-These differ by a factor \(r\). The algebraic identity \(A_1=A_2+A_3\) among the original inverse-length profiles remains true, but it does not identify \(A_3\) with the relative logarithmic rate for the scale factors \(H_1=c_1r,\ H_2=c_2(R+r)\). They must not be conflated.
 
 ## 2. Exact Einstein tensor
 
