@@ -149,6 +149,15 @@ def run(rgs,a13):
                 if v not in H: H.add(v); changed=True
     assert len(H)==8 and tuple(perms[zi].tolist()) not in H
     assert len({tuple(compose(np.array(h),perms[zi]).tolist()) for h in H}|H)==16
+    subgroup_keys={tuple(p.tolist()) for p in perms}
+    normal=True
+    for _,q in full:
+        qi=np.argsort(q)
+        for p in perms:
+            conjugate=compose(compose(q,p),qi)
+            if tuple(conjugate.tolist()) not in subgroup_keys:
+                normal=False
+    assert not normal
 
     # Exact B1 equivariance and exact subspace frames over dyadic rationals.
     Qz,kq=dyadic_int(Q)
@@ -211,7 +220,7 @@ def run(rgs,a13):
         "generators":{"r":r.tolist(),"s":s.tolist(),"z":z.tolist()},
         "element_order_distribution":{str(k):orders.count(k) for k in sorted(set(orders))},
         "conjugacy_class_sizes":sorted(classes),"centre_order":centre,
-        "index_in_Oh":3,"normal_in_Oh":False,
+        "index_in_Oh":3,"normal_in_Oh":normal,"normality_tested_exact":True,
         "elements":[{"index":i,"spatial_matrix":S.tolist(),"order":orders[i]}
                     for i,(S,p) in enumerate(G)]},
       "maps":{"Z":"Q_tangent [J_A | J_B] in vertex-major R^192",
