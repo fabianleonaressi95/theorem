@@ -219,6 +219,107 @@ def compute_original_data_certificate():
     }
 
 
+
+def compute_radial_spin_transport():
+    """Evaluate the repository's Kerr-like radial Levi-Civita spin transport."""
+    from audits.psu_kerrlike_spin_connection import full_line_integrals, radial_coefficients
+
+    r0, oblateness, J, chi = 1.7, 0.6, 0.23, 0.5
+    I03, I12 = full_line_integrals(chi, r0, oblateness, J, n=20000)
+
+    # A Dirac representation for signature (-,+,+,+):
+    # gamma^0=i sigma_1 tensor I; gamma^j=sigma_2 tensor sigma_j.
+    s1 = np.array([[0, 1], [1, 0]], dtype=complex)
+    s2 = np.array([[0, -1j], [1j, 0]], dtype=complex)
+    s3 = np.array([[1, 0], [0, -1]], dtype=complex)
+    I2, I4 = np.eye(2, dtype=complex), np.eye(4, dtype=complex)
+    gamma = (
+        1j * np.kron(s1, I2),
+        np.kron(s2, s1),
+        np.kron(s2, s2),
+        np.kron(s2, s3),
+    )
+    eta = (-1, 1, 1, 1)
+    clifford_error = 0.0
+    for a in range(4):
+        for b in range(4):
+            target = 2 * eta[a] * I4 if a == b else np.zeros((4, 4), dtype=complex)
+            clifford_error = max(clifford_error, float(np.linalg.norm(
+                gamma[a] @ gamma[b] + gamma[b] @ gamma[a] - target, ord="fro"
+            )))
+    gamma03 = 0.5 * (gamma[0] @ gamma[3] - gamma[3] @ gamma[0])
+    gamma12 = 0.5 * (gamma[1] @ gamma[2] - gamma[2] @ gamma[1])
+    commutator_generators = float(np.linalg.norm(
+        gamma03 @ gamma12 - gamma12 @ gamma03, ord="fro"
+    ))
+    if clifford_error > 1e-12 or commutator_generators > 1e-12:
+        raise AssertionError("Dirac Clifford representation or commuting radial generators failed")
+    if np.linalg.norm(gamma03 @ gamma03 - I4) > 1e-12:
+        raise AssertionError("gamma03 must square to +I in this signature")
+    if np.linalg.norm(gamma12 @ gamma12 + I4) > 1e-12:
+        raise AssertionError("gamma12 must square to -I in this signature")
+
+    # Since the two generators commute, the path-ordered exponential reduces
+    # to the closed product of a boost exponential and a rotation exponential.
+    W03 = np.cosh(I03 / 2.0) * I4 - np.sinh(I03 / 2.0) * gamma03
+    W12 = np.cos(I12 / 2.0) * I4 - np.sin(I12 / 2.0) * gamma12
+    Wspin = W03 @ W12
+    inverse = np.linalg.inv(Wspin)
+    detW = np.linalg.det(Wspin)
+    throat03, throat12 = radial_coefficients(0.0, chi, r0, oblateness, J)
+
+    # The doubled-sheet Hermitian hopping block is well-defined even when the
+    # Lorentz spin transporter is not unitary in a positive-definite norm.
+    Z = np.block([[I4, np.zeros((4, 4))],
+                  [np.zeros((4, 4)), -I4]])
+    B = np.block([[np.zeros((4, 4)), Wspin.conj().T],
+                  [Wspin, np.zeros((4, 4))]])
+    hermiticity_error = float(np.linalg.norm(B.conj().T - B, ord="fro"))
+    grading_error = float(np.linalg.norm(B @ Z + Z @ B, ord="fro"))
+    unitarity_defect = float(np.linalg.norm(Wspin.conj().T @ Wspin - I4, ord="fro"))
+    square_defect = float(np.linalg.norm(B @ B - np.eye(8), ord="fro"))
+
+    encode = lambda M: [[f"{x.real:.15g}{x.imag:+.15g}j" for x in row] for row in M]
+    if abs(detW - 1.0) > 1e-10:
+        raise AssertionError(f"spin transporter determinant is not one: {detW}")
+    if np.linalg.norm(Wspin @ inverse - I4, ord="fro") > 1e-12:
+        raise AssertionError("spin transporter inverse check failed")
+    if hermiticity_error > 1e-12 or grading_error > 1e-12:
+        raise AssertionError("interface block Hermiticity or sheet-grading identity failed")
+    return {
+        "status": "NUMERICALLY_VERIFIED_FOR_DECLARED_KERRLIKE_METRIC_AND_RADIAL_PATH",
+        "source": "research/PSU_KERRLIKE_RADIAL_SPIN_CONNECTION_2026-12-07.md",
+        "implementation": "audits/psu_kerrlike_spin_connection.py",
+        "operator": "nabla_ell^spin = partial_ell + (1/4)*(omega_03,ell*gamma^03 + omega_12,ell*gamma^12)",
+        "parameters": {"r0": r0, "oblateness_a": oblateness, "J_ADM": J, "chi": chi},
+        "radial_integrals": {"I03": I03, "I12": I12},
+        "throat_connection_coefficients": {"omega_03,ell": throat03, "omega_12,ell": throat12},
+        "Clifford_and_path_checks": {
+            "signature": "(-,+,+,+)",
+            "Clifford_relation_max_fro": clifford_error,
+            "commutator_gamma03_gamma12_fro": commutator_generators,
+            "gamma03_squared_plus_identity_fro": float(np.linalg.norm(gamma03 @ gamma03 - I4)),
+            "gamma12_squared_minus_identity_fro": float(np.linalg.norm(gamma12 @ gamma12 + I4)),
+        },
+        "spin_transporter": {
+            "formula": "exp[-(I03*gamma03 + I12*gamma12)/2]",
+            "matrix_4x4": encode(Wspin),
+            "determinant": {"real": float(detW.real), "imag": float(detW.imag)},
+            "inverse_residual_fro": float(np.linalg.norm(Wspin @ inverse - I4, ord="fro")),
+            "positive_definite_unitarity_defect_fro": unitarity_defect,
+            "classification": "Spin(1,3) Dirac-representation transporter; not a unitary matrix in the standard positive-definite inner product",
+        },
+        "two_sheet_interface_block": {
+            "definition": "B=[[0,Wspin^dagger],[Wspin,0]]",
+            "hermiticity_residual_fro": hermiticity_error,
+            "anticommutator_with_sheet_grading_residual_fro": grading_error,
+            "B_squared_minus_identity_fro": square_defect,
+            "interpretation": "Hermitian hopping block; B^2=I is not asserted because Wspin is not unitary",
+            "scalar_coupling_matrix_element": "OPEN: lambda, endpoint states and their normalization are not specified",
+        },
+        "scope": "This is the torsion-free Levi-Civita radial spin connection of the declared Kerr-like metric, not an independently varied PSU connection or a full 4D Dirac operator.",
+    }
+
 def compute_certificate():
     source = run_audit()
     M = matrix(source["harmonic_sector"]["gram_matrix_M"])
@@ -296,6 +397,7 @@ def compute_certificate():
             "status": "EXACT_MODEL_IDENTITY; epsilon and eta are not empirically or physically calibrated",
         },
         "original_data": compute_original_data_certificate(),
+        "radial_spin_transport": compute_radial_spin_transport(),
         "continuum_psu_operator": {
             "status": "OPEN",
             "metric": None,
@@ -319,7 +421,8 @@ def compute_certificate():
             "original_repository_64_to_188_geometric_intertwiner": "NUMERICALLY_VERIFIED",
             "transported_188D_operator_commutator": "NUMERICALLY_VERIFIED_WITHIN_CONSTRUCTED_BASIS_TRANSPORT",
             "raw_K0_commutator_in_unidentified_basis": "CONDITIONAL",
-            "continuum_non_equivariant_PSU_operator": "OPEN",
+            "radial_spin_transport": "NUMERICALLY_VERIFIED_FOR_DECLARED_KERRLIKE_METRIC",
+        "continuum_non_equivariant_PSU_operator": "OPEN",
             "V6_to_relative_throat_coupling": "OPEN",
             "physical_validation": "NOT_CLAIMED",
             "contribution_to_Adiprasito_9_2": "NONE",
@@ -360,6 +463,8 @@ def reproducibility_summary(result):
             "status": "CONDITIONAL_ONLY",
             "reason": "The untransported K0 coordinate basis has no independent historical basis identifier.",
         },
+        "radial_spin_transport": "NUMERICALLY_VERIFIED_FOR_DECLARED_KERRLIKE_METRIC",
+        "radial_spin_transport": "NUMERICALLY_VERIFIED_FOR_DECLARED_KERRLIKE_METRIC",
         "continuum_non_equivariant_PSU_operator": "OPEN",
         "V6_to_relative_throat_coupling": "OPEN",
         "Adiprasito_9_2_hypothesis": False,
