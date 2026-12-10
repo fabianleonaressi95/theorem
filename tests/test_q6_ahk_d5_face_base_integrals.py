@@ -1,5 +1,7 @@
+import json
 import math
 import unittest
+from pathlib import Path
 
 from scripts.q6_ahk_d5_face_base_integrals import (
     compute_face_bases,
@@ -30,6 +32,16 @@ class Q6D5FaceBaseIntegralTests(unittest.TestCase):
             0.25 + math.asin(float(rho)) / (2.0 * math.pi)
         )
         self.assertAlmostEqual(exact_face_integral((0, 1)), expected, places=13)
+
+    def test_committed_json_artifact_has_all_face_rows(self):
+        path = Path("data/q6_ahk_d5_face_base_integrals.json")
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(len(payload["faces"]), 31)
+        self.assertEqual(payload["summary"]["proper_nonempty_face_integrals"], 30)
+        self.assertEqual(payload["summary"]["exact_formula_count"], 16)
+        self.assertEqual(payload["summary"]["numeric_qmc_count"], 15)
+        self.assertFalse(payload["summary"]["interval_certified"])
+        self.assertFalse(payload["summary"]["riesz_coefficients_computed"])
 
     def test_qmc_face_table_is_complete_and_epistemically_labelled(self):
         rows, summary = compute_face_bases(m=8, scrambles=2, seed=1729)
