@@ -170,7 +170,7 @@ def main():
             write_csv(OUT / name, matrix)
         OUT.mkdir(parents=True, exist_ok=True)
         (OUT / "exact_certificate.json").write_text(
-            json.dumps(certificate, indent=2) + "\\n", encoding="utf-8"
+            json.dumps(certificate, indent=2), encoding="utf-8"
         )
     print("PASS: exact cubical identities/ranks, Hodge matrices, and T6 Lefschetz determinants")
 
