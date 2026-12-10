@@ -48,6 +48,9 @@ on:
       - "audits/q6_t236_q6_to_psu_throat_chain_map.py"
       - "audits/q6_t237_johnson_to_torus_homology_obstruction.py"
       - "audits/q6_t238_genus11_psu_throat_collar.py"
+      - "audits/q6_t239_johnson_surface_transfer_to_genus11_interface.py"
+      - "audits/q6_t240_integral_h1_transfer_snf.py"
+      - "audits/q6_t241_h1_transfer_mixed_sector.py"
       - "tests/test_q6_t231_integral_orientation_class_coordinates.py"
       - "tests/test_q6_t232_orientation_class_divisibility.py"
       - "tests/test_q6_t233_integral_orthogonal_splitting.py"
@@ -56,6 +59,9 @@ on:
       - "tests/test_q6_t236_q6_to_psu_throat_chain_map.py"
       - "tests/test_q6_t237_johnson_to_torus_homology_obstruction.py"
       - "tests/test_q6_t238_genus11_psu_throat_collar.py"
+      - "tests/test_q6_t239_johnson_surface_transfer_to_genus11_interface.py"
+      - "tests/test_q6_t240_integral_h1_transfer_snf.py"
+      - "tests/test_q6_t241_h1_transfer_mixed_sector.py"
   workflow_dispatch:
 jobs:
   audit:
