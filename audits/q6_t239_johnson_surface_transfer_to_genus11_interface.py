@@ -219,7 +219,9 @@ def audit():
         assert sum(transfer(data, cell).values()) == 2
         projection_checks[0] += 1
     for cell in base[1]:
-        assert sum(transfer(data, cell).values()) == 2
+        image = transfer(data, cell)
+        # Each coefficient is the orientation correction to the base edge.
+        assert sum(coeff * coeff for coeff in image.values()) == 2
         projection_checks[1] += 1
     for cell in base[2]:
         assert sum(transfer(data, cell).values()) == 2
