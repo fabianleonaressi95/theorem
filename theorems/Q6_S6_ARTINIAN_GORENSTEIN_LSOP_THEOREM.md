@@ -91,9 +91,10 @@ Thus the standard Artinian face-ring reduction for this explicit S6 has a proved
 - Ambient f/h-vector and codimension-one incidence: `scripts/audits/q6_ambient_s6_f_vector.py`.
 - Rational l.s.o.p. and all facet determinants: `scripts/audits/q6_ambient_s6_lsop.py`.
 - Degree-two parameter-relation rank and quotient dimension: `scripts/audits/q6_ambient_s6_artinian_degree2.py`.
+- Degree-three monomial count, Hilbert dimension, and theorem-derived relation rank: `scripts/audits/q6_ambient_s6_artinian_degree3.py`.
 - Explicit 6,081-monomial basis of \(A_2\): `data/q6_s6_artinian_A2_basis.csv`.
 - Matrix: `data/q6_s6_lsop_vandermonde_7x538.csv`.
-- Regression tests: `tests/test_q6_ambient_s6_f_vector.py`, `tests/test_q6_ambient_s6_lsop.py`, `tests/test_q6_ambient_s6_artinian_degree2.py`.
+- Regression tests: `tests/test_q6_ambient_s6_f_vector.py`, `tests/test_q6_ambient_s6_lsop.py`, `tests/test_q6_ambient_s6_artinian_degree2.py`, `tests/test_q6_ambient_s6_artinian_degree3.py`.
 - GitHub Actions run [48539895976](https://github.com/fabianleonaressi95/theorem/actions/runs/48539895976): both exact audits passed; 5 regression tests passed.
 
 ## 6. Logical boundary: what remains OPEN
