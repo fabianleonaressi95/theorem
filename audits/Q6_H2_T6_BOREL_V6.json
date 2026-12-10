@@ -9,21 +9,77 @@
   "action_convention_audit": {
     "signed_reflections": {
       "H1_action": "signed coordinate permutation",
-      "exterior_dimensions": [1, 6, 15, 20, 15, 6, 1],
-      "invariant_character_inner_product_numerators": [0, 0, 0, 0, 0, 0, 0],
+      "exterior_dimensions": [
+        1,
+        6,
+        15,
+        20,
+        15,
+        6,
+        1
+      ],
+      "invariant_character_inner_product_numerators": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
       "denominator": 4608,
-      "V6_multiplicities_in_Hk_T6": [0, 0, 0, 0, 0, 0, 0]
+      "V6_multiplicities_in_Hk_T6": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     },
     "flip_translations_trivial_on_H1": {
       "H1_action": "coordinate permutation; bit-flip translations act trivially",
-      "exterior_dimensions": [1, 6, 15, 20, 15, 6, 1],
-      "invariant_character_inner_product_numerators": [0, 0, 0, 0, 0, 0, 0],
+      "exterior_dimensions": [
+        1,
+        6,
+        15,
+        20,
+        15,
+        6,
+        1
+      ],
+      "invariant_character_inner_product_numerators": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
       "denominator": 4608,
-      "V6_multiplicities_in_Hk_T6": [0, 0, 0, 0, 0, 0, 0]
+      "V6_multiplicities_in_Hk_T6": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     }
   },
   "rational_borel_cohomology": {
-    "H_G^k(T6;V6)": [0, 0, 0, 0, 0, 0, 0],
+    "H_G^k(T6;V6)": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
     "reason": "For finite G over Q, H^p(G;M)=0 for p>0. The Borel spectral sequence reduces to (H^q(T6;Q) tensor V6*)^G; exact character inner products show these invariant spaces vanish for q=0,...,6.",
     "spectral_sequence": "E2 is zero in every bidegree; E-infinity is zero"
   },
