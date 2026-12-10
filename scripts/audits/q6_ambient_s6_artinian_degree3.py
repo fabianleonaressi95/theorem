@@ -49,6 +49,7 @@ def audit():
     assert quotient_dimension == 16_427
     assert relation_rank == 57_519
     assert relation_columns == 68_782
+    assert relation_columns - relation_rank == 11_263
     return {
         "status": "EXACT_THEOREM_CONSEQUENCE",
         "degree": 3,
@@ -56,6 +57,7 @@ def audit():
         "face_ring_monomial_counts": counts,
         "degree_three_parameter_relation_columns": relation_columns,
         "degree_three_parameter_relation_rank_over_Q": relation_rank,
+        "degree_three_parameter_generator_syzygy_dimension": relation_columns - relation_rank,
         "artinian_quotient_dimension": quotient_dimension,
         "hilbert_value": EXPECTED_H[3],
         "basis_status": "OPEN_NOT_MATERIALIZED",
