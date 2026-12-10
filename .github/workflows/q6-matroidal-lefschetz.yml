@@ -4,13 +4,23 @@ on:
   push:
     branches: ["q6/**"]
     paths:
-      - "scripts/q6_matroidal_lefschetz.py"\n      - "scripts/q6_cube_symmetry_certificate.py"\n      - "scripts/q6_chow_relation_representation.py"\n      - "docs/Q6_MATROIDAL_SYMMETRY_COMPRESSION.md"\n      - "docs/Q6_CHOW_RELATION_REPRESENTATION.md"
+      - "scripts/q6_matroidal_lefschetz.py"
+      - "scripts/q6_graphic_matroid_low_rank_flats.py"
+      - "scripts/q6_cube_symmetry_certificate.py"
+      - "scripts/q6_chow_relation_representation.py"
       - "docs/Q6_MATROIDAL_LEFSCHETZ.md"
+      - "docs/Q6_MATROIDAL_SYMMETRY_COMPRESSION.md"
+      - "docs/Q6_CHOW_RELATION_REPRESENTATION.md"
       - ".github/workflows/q6-matroidal-lefschetz.yml"
   pull_request:
     paths:
       - "scripts/q6_matroidal_lefschetz.py"
+      - "scripts/q6_graphic_matroid_low_rank_flats.py"
+      - "scripts/q6_cube_symmetry_certificate.py"
+      - "scripts/q6_chow_relation_representation.py"
       - "docs/Q6_MATROIDAL_LEFSCHETZ.md"
+      - "docs/Q6_MATROIDAL_SYMMETRY_COMPRESSION.md"
+      - "docs/Q6_CHOW_RELATION_REPRESENTATION.md"
       - ".github/workflows/q6-matroidal-lefschetz.yml"
   workflow_dispatch:
 
@@ -31,11 +41,19 @@ jobs:
       - name: Enumerate low-rank graphic-matroid flats
         run: |
           python scripts/q6_graphic_matroid_low_rank_flats.py
-      - name: Certify cube automorphism orbits\n        run: |\n          python scripts/q6_cube_symmetry_certificate.py\n      - name: Certify degree-one Chow relation representation\n        run: |\n          python scripts/q6_chow_relation_representation.py\n      - name: Upload exact certificates
+      - name: Certify cube automorphism orbits
+        run: |
+          python scripts/q6_cube_symmetry_certificate.py
+      - name: Certify degree-one Chow relation representation
+        run: |
+          python scripts/q6_chow_relation_representation.py
+      - name: Upload exact certificates
         uses: actions/upload-artifact@v4
         with:
           name: Q6-MATROIDAL-LEFSCHETZ-INPUT
           path: |
             q6_matroidal_lefschetz_certificate.json
-            q6_graphic_matroid_low_rank_flats.json\n            q6_cube_symmetry_certificate.json\n            q6_chow_relation_representation.json
+            q6_graphic_matroid_low_rank_flats.json
+            q6_cube_symmetry_certificate.json
+            q6_chow_relation_representation.json
           retention-days: 90
