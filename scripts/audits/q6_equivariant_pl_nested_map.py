@@ -82,7 +82,7 @@ def main() -> dict:
     for key, subset in incident.items():
         F = exact_closure(B, subset)
         rank_F = int(B[:, F].rank())
-        assert rank_F == len(subset) and len(F) < B.cols
+        assert rank_F == len(subset) and F == subset and len(F) < B.cols
         closures[key] = F
         kind = {"v": "vertex", "e": "edge", "s": "square"}[key[0]]
         rank_profile[kind].add(rank_F)
@@ -128,7 +128,8 @@ def main() -> dict:
             "vertex_edge_incidence_pairs": incidence_pairs,
             "full_vertex_edge_square_flags": full_flags,
             "all_cell_chains_map_to_nested_chains": True,
-            "all_closures_proper_flats": True},
+            "all_closures_proper_flats": True,
+            "all_incidence_sets_are_already_flats": True},
         "dimension_obstruction": {
             "PL_double_dimension": 2, "single_factor_fan_support_dimension": 128,
             "product_fan_support_dimension": 256,
