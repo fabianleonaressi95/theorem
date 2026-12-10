@@ -45,6 +45,8 @@ For the S6 target the proof obligations include:
 - the two specified homology inclusions in (5′) and (6′), through H1;
 - the required generic Artinian reductions, socle quotients and Lefschetz element.
 
+**Definition precision:** §7.1 distinguishes a full *railway* (Conditions (1)–(4)) from a *métro* (Conditions (1)–(3)). In §9.3 the manifold métro is specified by Conditions (1)–(3) and (5′)–(6′). Condition (4), the degree-k envelope identity, is an additional full-railway requirement and must not be reported as a necessary métro gate.
+
 A selected subcomplex being a PL manifold with boundary is only one possible intermediate lemma. It does not by itself prove that it is the required regular neighbourhood, that its complement has the required topology, or that the two maps are injective.
 
 ## 3. Geometric PL layer: what the 4D/5D audits contribute
