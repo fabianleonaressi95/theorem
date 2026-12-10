@@ -1,4 +1,4 @@
-# Exact low-rank flat enumeration and Chow degree-one bound for Q6
+# Exact graphic flat enumeration through rank five and Chow degree-one lower bound for Q6
 
 **Status:** exact graphic flat counts through rank five; the resulting Chow-ring statement is a rigorous lower bound, not an exact dimension. Cographic rank-three and higher strata remain open.
 
