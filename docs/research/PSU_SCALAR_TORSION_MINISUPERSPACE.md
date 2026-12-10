@@ -63,18 +63,26 @@ while the scalar equation is
 \[
 \phi''_0-V_{,\phi}(\phi_0)=0.
 \]
-If \(M^2+2F_0\ne0\), subtraction gives the necessary relation
-\[
-\boxed{a'_0=b'_0=A'_0.}
-\]
-If \(M^2+2F_0=0\), the throat equations instead require \(V_0=0\); the coefficient of the tensor kinetic operator degenerates and this branch needs a separate constraint/strong-coupling analysis.
+The full tetrad system also imposes the radial Hamiltonian constraint
+[
+E^l{}_l(0)=-V_0=0.
+]
+Thus (V_0=0). If (M^2+2F_0\ne0), the three remaining throat equations then imply the stronger result
+[
+oxed{A'_0=a'_0=b'_0=0.}
+]
+This supersedes the weaker equality (a'_0=b'_0=A'_0) obtained before the radial constraint was restored. For the fixed profile
+(H_1=c_1\sqrt{r_0^2+l^2}),
+(H_2=c_2(R+\sqrt{r_0^2+l^2})),
+one has (a'_0=1/r_0^2>0) and
+(b'_0=1/[r_0(R+r_0)]>0). Hence the source-free scalar–torsion model excludes a smooth-even throat on this geometry whenever (M^2+2F_0\ne0). The remaining branch (M^2+2F_0=0) is degenerate and requires a separate constraint/strong-coupling analysis.
 
 ## 4. Limits
 
 - This is an exact variational reduction for the specified static diagonal ansatz.
 - The independent flat-spin-connection variation gives the antisymmetric condition \(\partial_{[\rho}f_{\mathbb T}T^\rho{}_{\mu\nu]}=0\); it vanishes identically for the radial scalar and this diagonal coframe. The full derivation is in the covariant field-equations document.
 - The full component reduction is now certified separately; the radial Hamiltonian constraint must be imposed in addition to the three gauge-fixed metric equations.
-- No regular two-ended solution has been constructed.
+- PROVED under the stated smooth-even, source-free, nondegenerate assumptions: the fixed T² throat profile is excluded by the radial Hamiltonian constraint. The degenerate branch remains OPEN.
 - No perturbation/kinetic-matrix analysis has been performed. The sign of \(M^2+2F\) alone is not a stability proof.
 - No microscopic PSU–Anti-Twin interpretation or Q6 coupling is established.
 
