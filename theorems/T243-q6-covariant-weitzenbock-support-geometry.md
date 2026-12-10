@@ -168,6 +168,24 @@ unordered pairs of distinct edge-cells sharing a vertex. Only 180 pairs are side
 
 This rejects this particular line-graph rough operator, not the general possibility of a discrete Weitzenböck formula. A viable rough operator must include the full vertex-incidence coupling (or derive a different first-order operator) before a local curvature remainder can be tested. The residual is not relabelled curvature.
 
+## 5A. Link to the PSU–Anti-Twin continuum program
+
+T243 supplies a finite-rank internal transport system, not automatically the
+Weitzenböck spin connection of a spacetime tetrad. In the PSU T2 model the
+teleparallel spin connection is flat, whereas the T243 face transports have
+reflection holonomy H_tau^2=I, det H_tau=-1. A direct identification on
+contractible face loops is therefore obstructed.
+
+The consistent current interpretation is as an internal PSU/Anti-Twin bundle
+connection, coupled to the tetrad through the matter action and its metric.
+A continuum map must still provide fiber maps Psi_v, a limiting connection
+A_mu, and a holonomy/convergence estimate. The TEGR field equations,
+matter-action closure, throat NEC source and lapse matching are tracked in
+PR #1302 and in
+docs/research/T243_PSU_ANTI_TWIN_DISCRETE_CONTINUUM_BRIDGE.md.
+This link is a programmatic dependency, not a claim that the two connections
+have already been identified.
+
 ## 6. Separate scalar baseline and scope
 
 The ordinary scalar simplicial Hodge Laplacian acts on 90 scalar edge cochains; its audited rank is 79 and its kernel dimension is 11. It is not identified with the bundle operator.
