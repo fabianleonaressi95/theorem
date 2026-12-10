@@ -185,7 +185,17 @@ the local transition is
 \Lambda_\Sigma(t,\chi,\varphi)
 =e^{\Omega_-tA_\varphi}U_\Sigma P U_\Sigma^{-1}.
 \]
-Its three matching equations were checked numerically by centered differences at a nontrivial point; the global angular-chart Pin lift remains OPEN.
+Its three matching equations were checked numerically by centered differences at a nontrivial point. The angular polar singularities are now patched by
+\[
+h_N=e^{\varphi J_{23}},\qquad h_S=e^{-\varphi J_{23}},
+\qquad G_{NS}=h_Nh_S^{-1}=e^{2\varphi J_{23}}.
+\]
+The two regularized parallel frames have azimuth-independent pole limits. The overlap Spin lift is
+\[
+\widetilde G_{NS}=e^{\varphi\gamma^{23}},
+\qquad \widetilde G_{NS}(2\pi)=+I,
+\]
+while the two local chart lifts each acquire the central sign \(-I\); these signs cancel in the overlap. Since \(\gamma^1\) commutes with \(\gamma^{23}\), the Pin reflection is compatible with this cocycle. The two-patch angular atlas and its Pin overlap monodromy are therefore **PROVED**; a single globally smooth tetrad through the two-sheet throat and the interface current remain **OPEN**.
 
 The calculation and executable tests are in:
 - research/PSU_THROAT_TETRAD_PIN_TRANSITION_2026-12-10.md
