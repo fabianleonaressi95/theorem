@@ -109,21 +109,19 @@ def test_anisotropy_transport_flags_unidentifiable_axes_near_degeneracy():
 
 
 
-def test_independent_archive_transport_report_is_complete_and_finite_level():
+def test_legacy_feec_report_is_explicitly_invalidated_pending_correct_replay():
     import json
     from pathlib import Path
 
     path = (Path(__file__).resolve().parents[1] / "reports" /
             "RGS_Q6_ANISOTROPY_AXIS_TRANSPORT_2026-12-04.json")
     report = json.loads(path.read_text(encoding="utf-8"))
-    assert report["status"] == "INDEPENDENT_FINITE_LEVEL_REPLAY; CONTINUUM_LIMIT_OPEN"
-    assert report["provenance"]["edge_order_matches_archived_A13"] is True
-    assert [row["n"] for row in report["levels"]] == [1, 2, 3, 4]
-    assert np.isclose(report["levels"][0]["A"]["relative_anisotropy"], 0.0726032854)
-    assert np.isclose(report["levels"][3]["B"]["relative_anisotropy"], 0.0934053802)
-    assert np.isclose(report["levels"][0]["metric_cross"], 0.03386615094)
-    assert report["axis_transport"]["A"][2]["angles_deg"][1] > 25.0
-    assert report["axis_transport"]["B"][1]["axis_assignment"] == [[0, 1], [1, 0], [2, 2]]
+    assert report["status"] == "SUPERSEDED_PENDING_CORRECT_EDGE_REPLAY"
+    correction = report["edge_identification_correction"]
+    assert correction["status"] == "INVALIDATED"
+    assert "64 vertex-major Cartesian displacement triples" in correction["reason"]
+    assert correction["valid_source_level_results"].startswith("The archived")
+    assert correction["invalidated_results"].startswith("All FEEC")
 
 
 def test_nodal_displacement_to_oriented_edge_cochains_is_line_integral():
