@@ -38,7 +38,20 @@ This rules out the naive identification of the mixed 49-sector with the rank-11 
 
 ## Symmetry gate
 
-The audit enumerates the 72 block permutations \((S_3\times S_3)\rtimes S_2\), tests which preserve the explicit T228 face system, and compares the restricted \(V_{11}\) character with the Johnson \(H^1\) character on that actual automorphism subgroup. The subgroup order and character inner product are emitted by the exact audit; the full 4608-element cube group is not assumed to act on the Johnson surface.
+The audit enumerates all 72 block permutations \((S_3\times S_3)\rtimes S_2\) and tests the explicit T228 face set. Exactly two preserve all 60 faces: the identity and the involution with bit permutation \((0,2,1,5,4,3)\). Thus the induced subgroup is \(C_2\), not the full order-72 block group and certainly not the full 4608-element Q6 symmetry group.
+
+For the nontrivial element, the exact characters are
+\[
+\chi_{H^1}(1)=11,\quad \chi_{H^1}(s)=-1;
+\qquad
+\chi_{V_{11}}(1)=49,\quad \chi_{V_{11}}(s)=9.
+\]
+Consequently the \(+1/-1\) eigenspace dimensions are \((5,6)\) on \(H^1\) and \((29,20)\) on \(V_{11}\). The character inner product is
+\[
+\dim\operatorname{Hom}_{C_2}(V_{11},H^1)
+=29\cdot5+20\cdot6=265.
+\]
+This is the dimension of the space of equivariant linear maps for this small subgroup; it is **not** a multiplicity of an irreducible 49-dimensional representation and does not select a canonical map.
 
 ## Scope
 
