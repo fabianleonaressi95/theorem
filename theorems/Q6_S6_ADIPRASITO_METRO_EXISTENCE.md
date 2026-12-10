@@ -51,3 +51,5 @@ Karim Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, §9.3, e
 - [Author's PDF](https://webusers.imj-prg.fr/~karim.adiprasito/bpa.pdf)
 
 For the distinct sphere-case railway construction, see Proposition 7.1; it is not used as a substitute for the manifold métro statement here.
+
+**Scope note:** This existence corollary is distinct from an explicit finite triangulation and chain-level certificate for the neighbourhood.
