@@ -33,6 +33,18 @@ class TestDegreeOneBatyrevAHKSurjection(unittest.TestCase):
                             for k in range(6))
                 self.assertEqual(value, MODULE.Fraction(int(i == j)))
 
+    def test_chosen_linear_map_fails_multiplicativity_exactly(self):
+        data = MODULE.certificate()
+        witness = data["multiplicativity"]["source_degree_two_binomial_witness"]
+        left = witness["selected_left"]
+        right = witness["selected_right"]
+        pivot = witness["pivot_left"]
+        zero = witness["zero_image_right"]
+        self.assertEqual([a + b for a, b in zip(left, right)],
+                         [a + b for a, b in zip(pivot, zero)])
+        self.assertFalse(data["multiplicativity"]["extends_to_algebra_homomorphism"])
+        self.assertTrue(data["multiplicativity"]["target_rays_form_chain"])
+
     def test_target_basis_eliminates_five_singleton_rays(self):
         data = MODULE.certificate()
         self.assertEqual(len(data["target_basis"]), 57)
