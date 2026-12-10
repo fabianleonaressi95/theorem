@@ -19,7 +19,10 @@ class TestQ6EquivariantPLNestedMap(unittest.TestCase):
         self.assertEqual(checks["vertex_closure_ranks"], [15])
         self.assertEqual(checks["edge_closure_ranks"], [5])
         self.assertEqual(checks["square_closure_ranks"], [1])
-        self.assertTrue(checks["all_incidence_sets_are_already_flats"])
+        self.assertTrue(checks["closure_may_strictly_enlarge_incidence_sets"])
+        flats = self.certificate["cell_flat_closures"]
+        self.assertEqual(len(flats), 496)
+        self.assertTrue(all(isinstance(value, list) for value in flats.values()))
 
     def test_all_cell_flags_are_nested(self):
         checks = self.certificate["exact_checks"]
