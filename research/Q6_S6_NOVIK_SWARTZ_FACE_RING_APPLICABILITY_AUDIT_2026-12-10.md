@@ -75,7 +75,7 @@ A/I_{\mathrm{NS}}=A
 \]
 is Gorenstein. Its socle is one-dimensional and concentrated in degree seven.
 
-**Status:** the ambient combinatorial construction, f/h-vector and codimension-one incidence have an **EXACT_CERTIFICATE** (`scripts/audits/q6_ambient_s6_f_vector.py`). The explicit rational 7×538 l.s.o.p. is also an **EXACT_CERTIFICATE** (`scripts/audits/q6_ambient_s6_lsop.py`): all 46,080 facet restrictions are nonsingular. Since the construction is a combinatorial S6, Novik–Swartz now gives a **PROVED** Gorenstein conclusion with socle degree seven and zero lower socle. Explicit quotient bases and multiplication matrices have not yet been computed.
+**Status:** the ambient combinatorial construction, f/h-vector and codimension-one incidence have an **EXACT_CERTIFICATE** (`scripts/audits/q6_ambient_s6_f_vector.py`). The explicit rational 7×538 l.s.o.p. is also an **EXACT_CERTIFICATE** (`scripts/audits/q6_ambient_s6_lsop.py`): all 46,080 facet restrictions are nonsingular. The degree-two quotient dimension is independently certified by `scripts/audits/q6_ambient_s6_artinian_degree2.py`: a modular rank lower bound 3,745 over \(\mathbb F_{1,000,003}\), combined with the Cohen–Macaulay Hilbert upper bound, gives exact rational rank 3,745 and \(\dim A_2=6,081\). Since the construction is a combinatorial S6, Novik–Swartz gives a **PROVED** Gorenstein conclusion with socle degree seven and zero lower socle. Explicit quotient bases and multiplication matrices in all degrees have not yet been computed.
 
 ## 3. What must be checked on the actual repository triangulation
 
@@ -104,7 +104,7 @@ It is symmetric, as required for a homology sphere. Since the face ring is Cohen
 \dim_{\mathbb Q}A_j=h_j,\qquad A_j=0\text{ for }j>7.
 \]
 
-The committed matrix is \(\Theta_{jv}=(v+1)^j\), for \(j=0,\ldots,6\) and \(v=0,\ldots,537\). Its exact facet audit reports 46,080 nonsingular restrictions; the minimum and maximum absolute determinants are recorded by the script output. The remaining algebra computation must export:
+The committed matrix is \(\Theta_{jv}=(v+1)^j\), for \(j=0,\ldots,6\) and \(v=0,\ldots,537\). Its exact facet audit reports 46,080 nonsingular restrictions; the minimum and maximum absolute determinants are recorded by the script output. In degree two, the 9,826-dimensional face-ring component has a 3,766-column parameter-relation matrix. The modular rank is 3,745, and the h-vector gives the matching rational upper bound; the pivot-pair digest is `277ca6be5fed947fa968dadca20d1c6cfedfc812640932ef05af41b90de11fae`. The remaining algebra computation must export:
 - explicit rational bases for each quotient degree;
 - multiplication matrices in those bases;
 - a one-dimensional degree-seven socle basis and the perfect top-degree pairing;
