@@ -185,4 +185,4 @@ The tests certify:
 | A globally smooth single reference tetrad through the throat | **OPEN** |
 | Interface matter current and six Q6 involutions | **OPEN** |
 
-**Conclusion.** The throat reflection and its Pin lift are fixed. The inertial connections require the nonconstant path-ordered transition above. This is the correct geometric bridge to compute next; it does not yet imply a physical charge-transfer law or six transformations of the 64 Q6 states.
+**Conclusion.** The throat reflection and its Pin lift are fixed. The inertial connections require the nonconstant transition; on a regular throat chart it is now given in closed form and checked in all three coordinate directions. This is the correct geometric bridge to compute next; it does not yet imply a physical charge-transfer law or six transformations of the 64 Q6 states.
