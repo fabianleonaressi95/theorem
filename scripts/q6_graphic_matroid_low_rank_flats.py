@@ -134,7 +134,7 @@ def main():
         "mobius_rank_sums": {
             "rank_0": 1,
             "rank_1": -f1,
-            "rank_2": -f2,
+            "rank_2": f2,
             "rank_3": mu3
         },
         "status": {
