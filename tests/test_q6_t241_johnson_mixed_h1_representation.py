@@ -16,10 +16,14 @@ class T241JohnsonMixedH1Tests(unittest.TestCase):
 
     def test_surface_symmetry_and_representation_comparison(self):
         self.assertEqual(self.result["block_permutation_group_order"], 72)
-        self.assertGreater(self.result["johnson_surface_automorphism_subgroup_order"], 0)
+        self.assertEqual(self.result["johnson_surface_automorphism_subgroup_order"], 2)
         self.assertTrue(self.result["mixed_sector_invariant_under_surface_subgroup"])
         self.assertEqual(self.result["surface_H1_dimension_over_Q"], 11)
-        self.assertTrue(int(self.result["mixed_H1_character_inner_product"]) >= 0)
+        self.assertEqual(self.result["surface_H1_character_values"], [11, -1])
+        self.assertEqual(self.result["mixed_sector_character_values"], [49, 9])
+        self.assertEqual(self.result["mixed_H1_character_inner_product"], "265")
+        self.assertEqual(self.result["mixed_sector_C2_eigenspace_dimensions"], [29, 20])
+        self.assertEqual(self.result["surface_H1_C2_eigenspace_dimensions"], [5, 6])
 
     def test_vertex_gradient_is_exact(self):
         self.assertEqual(self.result["simplicial_coboundary_rank"], 19)
