@@ -129,3 +129,8 @@ The intended architecture is
 \longrightarrow \text{transport and field equations}.
 \]
 This is an organizational and research architecture, not a theorem that every listed family follows from one master equation. Each arrow requires an explicit map, operator identity, or limiting theorem.
+
+
+## 7. Professor-facing synthesis deck source
+
+The slide-ready, two-part presentation is maintained separately at [MAJOR_LAWS_AND_COMPLEMENTARY_LAWS.md](presentations/MAJOR_LAWS_AND_COMPLEMENTARY_LAWS.md). Part I covers the principal laws (Q6 hypercube spectrum and plaquette curvature, Green–Kubo, Liouville–Koopman–Mori–Zwanzig, gradient–barycentre covariance, Hodge–Stokes–Kirchhoff–Maxwell, FEEC energy defect, and Cartan torsion/curvature). Part II covers complementary laws and structures (conservative graph dynamics, hard Lefschetz, AHK Chow/Kodaira–Spencer, orientation double cover/two-sheet chain map, and PSU/Anti-Twin). The document preserves evidence labels and explicit non-claims; it is a presentation source, not a replacement for canonical theorem cards.

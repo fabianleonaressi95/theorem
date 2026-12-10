@@ -361,6 +361,75 @@ This proves the Q6 2-skeleton Betti number by an explicit topological constructi
 **Scope.** This is an exact theorem about the Q6 candidate 2-skeleton. It does not infer that the physical kernel-64 source selects these 48 loops as 2-cells. That source-identification question remains OPEN. The theorem does, however, identify exactly what additional geometric rule a physical derivation must reproduce.
 
 
+## 15. Candidate selection law: elementary-commutator plaquette flatness
+
+The previous sections establish that the 48 additional Q6 faces are the three within-Gray-pair families of coordinate C4 loops. This section identifies a compact local axiom that selects them, and states exactly what is and is not supplied by the kernel-64 source.
+
+### 15.1 Algebraic refinement hypothesis
+
+Assume, as an additional hypothesis, that the 64 aggregate states form a torsor for
+\[
+G=(\mathbb Z/2\mathbb Z)^6
+\]
+with six elementary involutions \(s_1,\ldots,s_6\) acting freely and transitively. Group the generators into three distinguished pairs
+\[
+P_1=\{s_1,s_2\},\quad P_2=\{s_3,s_4\},\quad P_3=\{s_5,s_6\},
+\]
+where each pair resolves one four-state coordinate.
+
+### 15.2 Local law: flat elementary commutators
+
+For every pair of distinct elementary transformations \(s_i,s_j\), impose the plaquette closure rule:
+
+- the two-step paths \(s_i s_j\) and \(s_j s_i\) have the same endpoint (zero commutator holonomy);
+- the resulting four-edge orbit is filled by an elementary 2-cell.
+
+The first clause is algebraic commutativity. The second is the geometric flatness/face-selection axiom: a graph 4-cycle is not automatically a 2-cell unless this rule declares it filled. This distinction is essential.
+
+### 15.3 Exact count theorem
+
+For a fixed pair \(i<j\), fixing the other four binary coordinates gives one orbit of the subgroup \(\langle s_i,s_j\rangle\), hence one square. There are \(2^4=16\) choices of the fixed coordinates. Therefore every generator pair contributes exactly 16 plaquettes. Since there are \(\binom62=15\) pairs,
+\[
+f_2=15\cdot16=240.
+\]
+
+The three pairs internal to \(P_1,P_2,P_3\) contribute
+\[
+3\cdot16=48
+\]
+within-pair faces. The remaining \(\binom32\cdot 2^2=12\) cross-pair direction pairs contribute
+\[
+12\cdot16=192
+\]
+product faces. Thus the rule selects precisely the missing 48 faces:
+\[
+240=192+48.
+\]
+Under the Gray pairing, these are exactly the coordinate C4 loops whose attachments were used in §13. The already-proved relative-homology theorem then yields
+\[
+b_1=0,\qquad b_2=111.
+\]
+
+### 15.4 Physical interpretation and falsifiability
+
+A possible physical reading is that each four-state spatial coordinate has two independent binary elementary transitions, and that elementary transport is locally path-independent: exchanging the order of two transitions produces no residual holonomy. Requiring every such elementary commutator loop to be a filled plaquette is the discrete analogue of a zero-curvature/flatness constraint.
+
+This is a candidate selection principle, not yet a deduction from the published kernel-64 construction. The source supports the scale change and the count 64, but does not state a free transitive \((\mathbb Z_2)^6\) action, identify six elementary involutions, or impose plaquette flatness. The scale ratio \(4^3\) alone does not imply these data. In particular, the refinement into six binary generators is an extra structural postulate, not a consequence of three spatial directions without further physical input.
+
+The hypothesis is falsifiable: a source-derived transition table must exhibit six involutions acting freely and transitively on the 64 states; measured/computed commutator holonomies must be trivial for all generator pairs; and the physical face rule must fill the corresponding 240 orbits. A nontrivial commutator, missing orbit, or source face list inconsistent with these orbits rejects this selection law.
+
+### 15.5 Status
+
+| Claim | Status |
+|---|---|
+| Six commuting involutions acting freely and transitively imply 240 pair-orbit squares under the stated filling rule | **PROVED** |
+| The 48 within-pair squares are exactly the three internal-generator families | **PROVED** |
+| The 48-face attachment pattern gives Q6 2-skeleton \(b_2=111\) | **PROVED** in §13 |
+| Kernel-64 source supplies the six involutions and their transition table | **OPEN** |
+| Kernel-64 source imposes zero commutator holonomy and fills all such plaquettes | **OPEN** |
+| Physical kernel-64 therefore has \(b_2=111\) | **OPEN** |
+
+The new exact verifier enumerates all 240 generator-pair orbits and checks the two orders of the elementary flips agree, with the split 48+192. It certifies the finite combinatorics of the proposed law; it does not turn the source-side postulates into observed facts.
 ## 14. Explicit chain certificate for all 48 attaching loops
 
 Section 13 identifies the 48 added faces with three families of coordinate loops. The finite verifier now checks this statement at chain level, rather than representing the attachment map only by a pre-filled rank-three matrix.
