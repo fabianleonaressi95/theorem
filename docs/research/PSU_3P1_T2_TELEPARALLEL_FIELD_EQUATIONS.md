@@ -83,6 +83,34 @@ Thus the radial null-energy combination is
 ]
 This is an exact geometric obstruction for this static (T^2)-throat ansatz: in TEGR/GR it requires radial NEC-violating support at the throat. It is not a statement that a particular PSU matter model has already been derived. Any proposed PSU–Anti-Twin source must reproduce this stress component, or the metric ansatz / gravitational action must change.
 
+
+## 3a. Global exact no-vacuum identity and lapse reconstruction
+
+For the fixed scale factors, the density combination simplifies at every radial point, not only at the throat:
+\[
+a'+a^2=\frac{H_1''}{H_1}=\frac{r_0^2}{r^4},\quad
+b'+b^2=\frac{H_2''}{H_2}=\frac{r_0^2}{r^3(R+r)},\quad
+ab=\frac{l^2}{r^3(R+r)}.
+\]
+Using \(r^2=r_0^2+l^2\),
+\[
+\boxed{a'+b'+a^2+b^2+ab
+=\frac{r_0^2}{r^4}+\frac1{r(R+r)}>0.}
+\]
+Therefore
+\[
+\boxed{\rho(l)=-\frac1{8\pi G_N}
+\left(\frac{r_0^2}{r(l)^4}+\frac1{r(l)(R+r(l))}\right)<0}
+\]
+for every finite \(l\), independently of the lapse. No choice of \(N(l)\) can make this fixed spatial geometry a vacuum TEGR/GR solution.
+
+The radial equation can be inverted away from the throat:
+\[
+u(l)=\frac{8\pi G_Np_l(l)-a(l)b(l)}{a(l)+b(l)},\qquad
+N(l)=N_0\exp\!\left(\int_0^l u(s)\,ds\right).
+\]
+This is a conditional reconstruction from a supplied radial pressure, not a prediction: the quotient must extend smoothly through \(l=0\), and the transverse pressure equations must be satisfied by the same source. For an even smooth lapse, \(u\) is odd and finite; since \(a+b=O(l)\) and \(ab=O(l^2)\), the source must have \(p_l(0)=0\) and sufficient even-order vanishing to keep the quotient regular. The metric still does not select \(p_l\).
+
 ## 4. What is and is not determined
 
 The metric fixes the required stress tensor through (G_{mu
