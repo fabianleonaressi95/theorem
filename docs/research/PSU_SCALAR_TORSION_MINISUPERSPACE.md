@@ -89,8 +89,11 @@ b'_0=\frac1{r_0(R+r_0)}>0.
 \]
 Hence the source-free scalar–torsion model excludes a smooth-even throat
 on this geometry whenever \(M^2+2F_0\ne0\). The remaining branch
-\(M^2+2F_0=0\) is degenerate and requires a separate
-constraint/strong-coupling analysis.
+\(M^2+2F_0=0\) is degenerate. The full component audit excludes its
+subbranch with \(V_{,\phi}(\phi_0)\ne0\) on the fixed anisotropic T²
+profile at order \(l^2\). The residual case
+\(C_0=V_0=V_{,\phi0}=0\) remains OPEN and has a vanishing local
+quadratic tensor kinetic coefficient at the throat.
 
 ## 4. Limits
 
