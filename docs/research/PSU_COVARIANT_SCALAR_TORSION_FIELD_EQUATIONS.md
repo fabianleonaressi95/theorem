@@ -2,7 +2,7 @@
 
 Date: 2026-12-10
 
-**Status:** `EXACT_CERTIFICATE` for the covariant variational system, the six antisymmetric constraints, and the component-by-component reduction of all ten symmetric tetrad equations on the diagonal \(T^2\) ansatz. `OPEN` for a global solution, perturbative stability, and microscopic PSU identification.
+**Status:** `EXACT_CERTIFICATE` for the covariant variational system, the six antisymmetric constraints, and the component-by-component reduction of all ten symmetric tetrad equations on the diagonal \(T^2\) ansatz. `OPEN` for the degenerate branch, perturbative stability, and microscopic PSU identification.
 
 ## 1. Convention audit: the sign is fixed
 
@@ -199,36 +199,34 @@ condition that forces it to vanish); it cannot simply be dropped.
 
 ### Consequence at a smooth-even throat
 
-At a smooth-even throat, (A=a=b=phi'=0). The radial constraint gives
-(V(phi_0)=0). Substitution into the other three diagonal equations gives,
-for (C(phi_0)
-e0),
-[
-a'_0+b'_0=0,qquad A'_0+b'_0=0,qquad A'_0+a'_0=0,
-]
+At a smooth-even throat, \(A=a=b=\phi'=0\). The radial constraint gives
+\(V(\phi_0)=0\). Substitution into the other three diagonal equations gives,
+for \(C(\phi_0)\ne0\),
+\[
+a'_0+b'_0=0,\qquad A'_0+b'_0=0,\qquad A'_0+a'_0=0,
+\]
 hence
-[
-oxed{A'_0=a'_0=b'_0=0.}
-]
+\[
+\boxed{A'_0=a'_0=b'_0=0.}
+\]
 For the fixed two-torus profile
-[
-H_1=c_1sqrt{r_0^2+l^2},qquad
-H_2=c_2(R+sqrt{r_0^2+l^2}),
-quad r_0,R,c_1,c_2>0,
-]
+\[
+H_1=c_1\sqrt{r_0^2+l^2},\qquad
+H_2=c_2(R+\sqrt{r_0^2+l^2}),
+\quad r_0,R,c_1,c_2>0,
+\]
 one instead has
-[
-a'_0=rac1{r_0^2}>0,qquad
-b'_0=rac1{r_0(R+r_0)}>0.
-]
+\[
+a'_0=\frac1{r_0^2}>0,\qquad
+b'_0=\frac1{r_0(R+r_0)}>0.
+\]
 Therefore the source-free scalar–torsion model with a smooth-even scalar,
 lapse and torus radii has **no solution on this fixed throat profile on
-the nondegenerate branch (C(phi_0)
-e0)**. This is a conditional
+the nondegenerate branch \(C(\phi_0)\ne0\)**. This is a conditional
 no-go theorem for the stated action and symmetry assumptions, not a
 no-go for every scalar–torsion theory or for branches with additional
 matter. The only loophole within this action and even ansatz is the
-degenerate branch (C(phi_0)=0), which also requires (V(phi_0)=0)
+degenerate branch \(C(\phi_0)=0\), which also requires \(V(\phi_0)=0\)
 and needs a separate constraint/strong-coupling analysis.
 
 ### Component-level certificate
@@ -270,7 +268,8 @@ python -m unittest tests.test_psu_covariant_scalar_torsion
 | Antisymmetric constraint on radial diagonal ansatz | \`EXACT_CERTIFICATE\` |
 | Corrected reduced Euler–Lagrange equations | \`EXACT_CERTIFICATE\` |
 | Full component reduction of all symmetric tetrad equations | \`EXACT_CERTIFICATE\` |
-| Radial Hamiltonian constraint imposed in a global solution | \`OPEN\` |
+| Smooth-even nondegenerate scalar–torsion throat on the fixed T² profile | \`PROVED\` (excluded under stated assumptions) |
+| Degenerate branch \(C(\phi_0)=0\) | \`OPEN\` |
 | Regular two-ended solution and stability | \`OPEN\` |
 | Microscopic PSU–Anti-Twin identification | \`OPEN\` |
 
