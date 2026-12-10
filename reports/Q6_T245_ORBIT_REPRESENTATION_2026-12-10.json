@@ -1,0 +1,136 @@
+{
+  "title": "T245 Q6 anisotropic orbit-hull rank and representation certificate",
+  "date": "2026-12-10",
+  "status": "MIXED_EXACT_AND_OPEN",
+  "archive_sha256": {
+    "188D_FINAL_BUNDLE.zip": "a2660035925a63e04e63ba2ccf15496fb2ef76be75dd3ad9c814977324b76aa2",
+    "A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip": "7ca0cdfeadbe1d693d4f776a5e22d957630b206b842f4b822f3afb578c488922"
+  },
+  "group": {
+    "abstract_group": "D8 x C2",
+    "order": 16,
+    "ambient_signed_permutation_group_order": 48
+  },
+  "prime_checks": [1000003, 1000033, 1000037, 1000039, 1000081, 1000099, 1000117, 1000121],
+  "proof_rule": "A nonzero k x k minor modulo a prime is a nonzero integer minor, hence rank_Q >= k. If k equals the number of columns, full column rank is exact.",
+  "orbit_hulls": {
+    "A_source_nodal": {
+      "matrix_shape": [192, 48],
+      "modular_ranks": [48, 48, 48, 48, 48, 48, 48, 48],
+      "rank_lower_bound": 48,
+      "rank_upper_bound": 48,
+      "exact_rank": 48,
+      "minor_witness": {
+        "prime": 1000003,
+        "row_indices_compressed": "0-47",
+        "column_indices_compressed": "0-47",
+        "determinant_mod_prime": 834479
+      },
+      "representation": {
+        "type": "3 copies of the regular representation",
+        "multiplicity_each_1d_irrep": 3,
+        "multiplicity_each_2d_irrep": 6,
+        "dimension": 48
+      }
+    },
+    "B_source_nodal": {
+      "matrix_shape": [192, 48],
+      "modular_ranks": [48, 48, 48, 48, 48, 48, 48, 48],
+      "rank_lower_bound": 48,
+      "rank_upper_bound": 48,
+      "exact_rank": 48,
+      "minor_witness": {
+        "prime": 1000003,
+        "row_indices_compressed": "0-47",
+        "column_indices_compressed": "0-47",
+        "determinant_mod_prime": 703432
+      },
+      "representation": {
+        "type": "3 copies of the regular representation",
+        "multiplicity_each_1d_irrep": 3,
+        "multiplicity_each_2d_irrep": 6,
+        "dimension": 48
+      }
+    },
+    "AB_source_nodal": {
+      "matrix_shape": [192, 96],
+      "modular_ranks": [96, 96, 96, 96, 96, 96, 96, 96],
+      "rank_lower_bound": 96,
+      "rank_upper_bound": 96,
+      "exact_rank": 96,
+      "minor_witness": {
+        "prime": 1000003,
+        "row_indices_compressed": "0-89,91,94,97,100,109,112",
+        "column_indices_compressed": "0-95",
+        "determinant_mod_prime": 536890
+      },
+      "representation": {
+        "type": "6 copies of the regular representation",
+        "multiplicity_each_1d_irrep": 6,
+        "multiplicity_each_2d_irrep": 12,
+        "dimension": 96
+      }
+    },
+    "A_Q6_edge": {
+      "matrix_shape": [192, 48],
+      "modular_ranks": [48, 48, 48, 48, 48, 48, 48, 48],
+      "rank_lower_bound": 48,
+      "rank_upper_bound": 48,
+      "exact_rank": 48,
+      "minor_witness": {
+        "prime": 1000003,
+        "row_indices_compressed": "0-34,36-44,46-47,54,67",
+        "column_indices_compressed": "0-47",
+        "determinant_mod_prime": 693179
+      },
+      "representation": {
+        "type": "3 copies of the regular representation",
+        "multiplicity_each_1d_irrep": 3,
+        "multiplicity_each_2d_irrep": 6,
+        "dimension": 48
+      }
+    },
+    "B_Q6_edge": {
+      "matrix_shape": [192, 48],
+      "modular_ranks": [48, 48, 48, 48, 48, 48, 48, 48],
+      "rank_lower_bound": 48,
+      "rank_upper_bound": 48,
+      "exact_rank": 48,
+      "minor_witness": {
+        "prime": 1000003,
+        "row_indices_compressed": "0-34,36-44,46-47,54,67",
+        "column_indices_compressed": "0-47",
+        "determinant_mod_prime": 376954
+      },
+      "representation": {
+        "type": "3 copies of the regular representation",
+        "multiplicity_each_1d_irrep": 3,
+        "multiplicity_each_2d_irrep": 6,
+        "dimension": 48
+      }
+    },
+    "AB_Q6_edge": {
+      "matrix_shape": [192, 96],
+      "modular_ranks": [95, 95, 95, 95, 95, 95, 95, 95],
+      "rank_lower_bound": 95,
+      "rank_upper_bound": 96,
+      "exact_rank": null,
+      "status": "OPEN_RANK_BRACKET",
+      "rank_minor_witness": {
+        "prime": 1000003,
+        "rank": 95,
+        "row_indices_compressed": "0-44,46-68,70,72-86,88,92-93,95,98,101,115-116,130,142-143",
+        "column_indices_compressed": "0-94",
+        "determinant_mod_prime": 60471
+      },
+      "representation": null,
+      "consequence": "The A and B edge orbit hulls each have dimension 48. Their intersection therefore has dimension 0 or 1; the exact value remains OPEN."
+    }
+  },
+  "interpretation": {
+    "seed_triplet_spaces_are_G_invariant": false,
+    "3_plus_3_or_5_plus_1_on_the_original_six_seed_modes": "not defined under G",
+    "nodal_joint_orbit_hull": "6 copies of the 16-dimensional regular representation",
+    "edge_joint_orbit_hull": "rank interval [95,96]; irreducible decomposition not yet certified"
+  }
+}
