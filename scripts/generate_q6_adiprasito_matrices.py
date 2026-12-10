@@ -132,7 +132,7 @@ def audit(D0, D1, D2):
         "coboundary_ranks": ranks,
         "identities": ["D1*D0=0", "D2*D1=0"],
         "betti_2_skeleton": [1, 0, 111],
-        "betti_full_cube": [1, 0, 0, 0, 0, 0, 0],
+        "c3_cokernel_dimension_before_higher_coboundaries": 49,
         "torus_lefschetz": lef,
         "hodge_matrices": [
             "Delta0=D0.T*D0",
