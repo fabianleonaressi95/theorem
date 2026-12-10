@@ -89,7 +89,7 @@ For a fixed linear order of the 64 vertices of the tabula \(\Delta=C^{(2)}\), th
 1. One explicit simplicial triangulation of \(M=D(C)\), with the chosen copy of \(\Delta=C^{(2)}\) as an actual subcomplex.
 2. For every initial segment, the codimension-zero neighbourhood \(N_{W'}U\), its complementary manifold piece, and the precise inclusion/radial-projection maps.
 3. Exact chain maps and rational homology computations proving \(H_0\)- and \(H_1\)-injectivity for both pieces. Because \(H_1(M)=0\), this means both pieces must have zero \(H_1\).
-4. Conditions (1)–(4) of the railway unchanged: the required strong deformation retractions, boundary and link conditions, hereditary métro compatibility, and the envelope identity. A connectedness audit or a list of local link spheres does not establish these.
+4. For the §9.3 métro, certify Conditions (1)–(3) and the ambient injections (5′)–(6′): strong deformation retractions, boundary regular-neighbourhood restrictions, and terminal-link neighbourhood/complement conditions. Condition (4), the degree-k envelope identity, belongs to the stronger full-railway package; §9.3's métro definition lists (1)–(3), (5′), and (6′), not (4). Do not treat \(\mathcal A^3(U)=\mathcal A^3(\Gamma)\) as a métro blocker.
 5. The face ring of that same global triangulation, its admissible Artinian/socle reductions, the four Lefschetz maps above, and the squarefree-ideal biased pairings. Local link face rings and the auxiliary cross-polytope model are not substitutes for this global algebra.
 
 The existing 3D handlebody/double certificate, its 447-prefix H0 audit, and the local link calculations remain valid for their stated objects. They do not prove the degree-one gates for \((M,\Delta)=(S^6,C^{(2)})\).
@@ -102,10 +102,10 @@ For each piece \(X\), compute boundary matrices over \(\mathbb Q\) and certify
 \[
 b_1(X)=\dim C_1(X)-\operatorname{rank}D_1(X)-\operatorname{rank}D_2(X)=0.
 \]
-The same triangulated pieces must then be checked against Conditions (1)–(4); homology vanishing alone is not sufficient.
+The same triangulated pieces must then be checked against Conditions (1)–(3) and (5′)–(6′); homology vanishing alone is not sufficient. Condition (4) is an optional additional envelope certificate for a full railway.
 
 ## 7. Source
 
-Karim Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, arXiv:1812.10454, Theorem 9.2 and §§9.3–9.4. In §9.3 the manifold railway keeps Conditions (1)–(4), while (5′) and (6′) are ambient homology injections through degree \(k-2\); the existence statement applies to subcomplexes of dimension at most \(d/2-1\).
+Karim Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, arXiv:1812.10454, Theorem 9.2 and §§9.3–9.4. In §9.3 the manifold railway retains Conditions (1)–(4), while (5′) and (6′) are ambient homology injections through degree \(k-2\). Crucially, the §9.3 métro definition explicitly lists Conditions (1)–(3), (5′), and (6′), omitting the optional Condition (4) envelope identity. The existence statement applies to subcomplexes of dimension at most \(d/2-1\).
 
-**Conclusion:** the correct Q6 target is the 2-skeleton of the cubical 6-ball inside its full-boundary double \(S^6\). The railway gate is an \(H_0+H_1\) gate. The prior 3D \(H_0\)-only work cannot be promoted to this application. The full Theorem 9.2 application remains OPEN.
+**Conclusion:** the correct Q6 target is the 2-dimensional face-centre republic in the explicit combinatorial \(S^6\). The abstract hereditary octavian métro exists by the final existence statement in §9.3, since \(d=7\) and \(\dim\Gamma=2\le d/2-1\). The repository still lacks a concrete finite métro witness and the corresponding explicit chain maps; the prior 3D \(H_0\)-only work cannot be promoted to the S6 \(H_0+H_1\) audit. The Artinian/Lefschetz part remains a separate computational obligation.

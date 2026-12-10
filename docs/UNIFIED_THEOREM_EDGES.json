@@ -5,15 +5,15 @@
     "fabianleonaressi95/rgs-qlg-quaternion-bridge"
   ],
   "coverage": {
-    "theorem_markdown_records": 280,
+    "theorem_markdown_records": 407,
     "companion_catalogue_entries": 14,
     "topic_hubs": 8,
     "verified_or_reviewed_direct_edges": 60,
-    "classification_edges": 280,
+    "classification_edges": 407,
     "hub_to_companion_edges": 30,
-    "note": "Synced 27-November-2026 against the live 280-card theorems/ tree and the clean master register. MQ-T005 is now indexed under H-RGS; duplicated T154/T155 display prefixes remain distinct by full filename-stem record key. The Liouville half-factor literature dossier is not part of this inventory. Direct typed crosswalks are unchanged; no dependency edges were invented.",
-    "total_nodes": 334,
-    "total_edges": 370
+    "note": "Synced 10-December-2026 against the live theorems/ inventory and THEOREM_MASTER_REGISTER. New cards are indexed under H-OTHER with provisional filename-only classification edges pending author topic assignment. Existing typed crosswalk edges and caveats are preserved; no proof-dependency edges were invented.",
+    "total_nodes": 461,
+    "total_edges": 497
   },
   "nodes": [
     {
@@ -2437,6 +2437,895 @@
       "repository": "fabianleonaressi95/theorem",
       "path": "theorems/MQ-T005-rgs-tetrahedron-classical-flux-closure.md",
       "topic_hub": "H-RGS"
+    },
+    {
+      "id": "THM:AN_BRAID_MATROID_CHOW_BRIDGE",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/AN_BRAID_MATROID_CHOW_BRIDGE.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:AN_VANISHING_LATTICE_WEYL_MONODROMY",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/AN_VANISHING_LATTICE_WEYL_MONODROMY.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:KODAIRA_A1_MINIMAL_RESOLUTION_KAHLER",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/KODAIRA_A1_MINIMAL_RESOLUTION_KAHLER.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:KODAIRA_A1_PROPER_PROJECTIVE_SIMULTANEOUS_RESOLUTION",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/KODAIRA_A1_PROPER_PROJECTIVE_SIMULTANEOUS_RESOLUTION.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:KODAIRA_A1_SIMULTANEOUS_RESOLUTION",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/KODAIRA_A1_SIMULTANEOUS_RESOLUTION.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:KODAIRA_SPENCER_A1_MINIVERSAL_SMOOTHING",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/KODAIRA_SPENCER_A1_MINIVERSAL_SMOOTHING.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:MATROID_CHOW_AMPLE_CLASS_DESCENT",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/MATROID_CHOW_AMPLE_CLASS_DESCENT.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:Q6-hexagram-cubical-betti-bridge",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/Q6-hexagram-cubical-betti-bridge.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:Q6_ADIPRASITO_GIESLER_KODAIRA_THEOREM_BRIDGE",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/Q6_ADIPRASITO_GIESLER_KODAIRA_THEOREM_BRIDGE.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:Q6_AHK_D5_RIESZ_EXPLICIT_BASIS",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/Q6_AHK_D5_RIESZ_EXPLICIT_BASIS.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:Q6_AHK_D5_SIGNED_CURRENT_FORMAL_THEOREM",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/Q6_AHK_D5_SIGNED_CURRENT_FORMAL_THEOREM.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:Q6_DIMENSION_INDEPENDENT_PL_LINK_RECOGNITION",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/Q6_DIMENSION_INDEPENDENT_PL_LINK_RECOGNITION.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:Q6_FULL_HODGE12_AHK_PERMUTOHEDRAL_THEOREM",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/Q6_FULL_HODGE12_AHK_PERMUTOHEDRAL_THEOREM.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:Q6_GRAPHIC_COGRAPHIC_FLAT_ENUMERATION",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/Q6_GRAPHIC_COGRAPHIC_FLAT_ENUMERATION.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:Q6_PERMUTOHEDRAL_BATYREV_INTERIOR_JACOBIAN_DIMENSIONS",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/Q6_PERMUTOHEDRAL_BATYREV_INTERIOR_JACOBIAN_DIMENSIONS.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:Q6_PERMUTOHEDRAL_KODAIRA_SPENCER_TORELLI_THEOREM",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/Q6_PERMUTOHEDRAL_KODAIRA_SPENCER_TORELLI_THEOREM.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:Q6_S6_ADIPRASITO_METRO_EXISTENCE",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/Q6_S6_ADIPRASITO_METRO_EXISTENCE.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:Q6_S6_ARTINIAN_GORENSTEIN_LSOP_THEOREM",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/Q6_S6_ARTINIAN_GORENSTEIN_LSOP_THEOREM.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:Q6_SELECTED_3D_LINKS_PL_MANIFOLD_THEOREM",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/Q6_SELECTED_3D_LINKS_PL_MANIFOLD_THEOREM.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:Q6_SELECTED_3D_LINK_SHELLING_THEOREM",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/Q6_SELECTED_3D_LINK_SHELLING_THEOREM.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:Q6_THREE_DISTINCT_MATROIDS_AHK_SCOPE",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/Q6_THREE_DISTINCT_MATROIDS_AHK_SCOPE.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T016-nielsen-ninomiya",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T016-nielsen-ninomiya.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T113J-icosahedral-phonon-phason-green-operator",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T113J-icosahedral-phonon-phason-green-operator.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T146-q6-ivm-psu-spinorial-lift",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T146-q6-ivm-psu-spinorial-lift.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T147-spinorial-rgs-q6-spin6-dirac-antitwin",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T147-spinorial-rgs-q6-spin6-dirac-antitwin.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T148-psu-antitwin-chiral-fluid-gauge",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T148-psu-antitwin-chiral-fluid-gauge.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T149-q6-clifford-graph-dirac-spectrum",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T149-q6-clifford-graph-dirac-spectrum.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T156-h4-600cell-molien-green-comparison",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T156-h4-600cell-molien-green-comparison.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T157-2i-cayley-600cell-exact-spectrum",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T157-2i-cayley-600cell-exact-spectrum.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T157-vertex-fixed-metric-obstruction-jitterbug",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T157-vertex-fixed-metric-obstruction-jitterbug.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T158-c6-subgroups-and-restrictions",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T158-c6-subgroups-and-restrictions.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T158-exact-molien-green-spectral-transform",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T158-exact-molien-green-spectral-transform.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T158-standard-snub-cube-twist-angle",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T158-standard-snub-cube-twist-angle.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T159-full-molien-periodic-green",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T159-full-molien-periodic-green.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T159-vertex-fixed-metric-obstruction-jitterbug",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T159-vertex-fixed-metric-obstruction-jitterbug.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T160-covariant-gradient-galerkin",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T160-covariant-gradient-galerkin.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T160-covariant-whitney-commuting-defect",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T160-covariant-whitney-commuting-defect.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T160-standard-snub-cube-twist-angle",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T160-standard-snub-cube-twist-angle.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T160-vesica-frame-naturality",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T160-vesica-frame-naturality.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T162-q6-barycentric-gradient-lorentzian-lift",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T162-q6-barycentric-gradient-lorentzian-lift.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T162-refined-covariant-whitney-commuting-defect",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T162-refined-covariant-whitney-commuting-defect.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T163-q6-golden-cut-project-lorentzian-4complex",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T163-q6-golden-cut-project-lorentzian-4complex.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T164-quaternionic-three-branch-spin-resolution",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T164-quaternionic-three-branch-spin-resolution.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T165-biquaternionic-lorentzian-spin-lift",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T165-biquaternionic-lorentzian-spin-lift.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T166-q6-vertex-link-pl-obstruction",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T166-q6-vertex-link-pl-obstruction.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T167-q6-square-complex-4d-handlebody-thickening",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T167-q6-square-complex-4d-handlebody-thickening.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T168-q6-deterministic-square-attaching-words",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T168-q6-deterministic-square-attaching-words.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T169-q6-lorentzian-sl2c-cartan-links",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T169-q6-lorentzian-sl2c-cartan-links.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T170-extended-jitterbug-homothetic-barycentric-gradient-law",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T170-extended-jitterbug-homothetic-barycentric-gradient-law.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T170-q6-4skeleton-homological-manifold-obstruction",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T170-q6-4skeleton-homological-manifold-obstruction.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T171-covariance-mediated-barycentric-response-law",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T171-covariance-mediated-barycentric-response-law.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T171-infinitesimal-metric-operator-fredholm",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T171-infinitesimal-metric-operator-fredholm.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T172-bell-twins-octahedral-sign-quotient-q6",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T172-bell-twins-octahedral-sign-quotient-q6.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T173-q6-vertex-sector-spectral-theorem",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T173-q6-vertex-sector-spectral-theorem.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T174-q6-antipodal-equivariance-gauge-covariance",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T174-q6-antipodal-equivariance-gauge-covariance.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T175-q6-wilson-action-antipodal-gauge-sectors",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T175-q6-wilson-action-antipodal-gauge-sectors.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T176-q6-two-sheet-configuration-geometry",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T176-q6-two-sheet-configuration-geometry.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T177-q6-feec-energy-excess-sector-isotropy",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T177-q6-feec-energy-excess-sector-isotropy.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T178-q6-discrete-chiral-grading-candidates",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T178-q6-discrete-chiral-grading-candidates.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T179-q6-connection-holonomy-audit",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T179-q6-connection-holonomy-audit.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T180-q6-structured-holonomy-relative-curvature",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T180-q6-structured-holonomy-relative-curvature.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T181-q6-spinor-identification-su2-relative-holonomy",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T181-q6-spinor-identification-su2-relative-holonomy.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T182-q6-spinorial-gauge-sensitivity",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T182-q6-spinorial-gauge-sensitivity.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T183-q6-covariant-plaquette-holonomy",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T183-q6-covariant-plaquette-holonomy.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T184-q6-relative-curvature-energy-hodge",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T184-q6-relative-curvature-energy-hodge.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T185-q6-curvature-hodge-dirac-spectral-coupling",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T185-q6-curvature-hodge-dirac-spectral-coupling.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T186-q6-axis-symmetrization-robustness",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T186-q6-axis-symmetrization-robustness.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T187-q6-seed-symmetry-axial-signature",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T187-q6-seed-symmetry-axial-signature.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T188-q6-jitterbug-bridge-angular-radial",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T188-q6-jitterbug-bridge-angular-radial.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T189-q6-jitterbug-configuration-path",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T189-q6-jitterbug-configuration-path.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T190-q6-discrete-cartan-rt",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T190-q6-discrete-cartan-rt.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T191-q6-defect-identities",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T191-q6-defect-identities.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T192-q6-barycenter-duality-susceptibility",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T192-q6-barycenter-duality-susceptibility.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T193-q6-radial-map",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T193-q6-radial-map.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T194-q6-thin-film-dynamics",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T194-q6-thin-film-dynamics.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T195-q6-film-barrier-chirality",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T195-q6-film-barrier-chirality.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T196-q6-chirality-decomposition",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T196-q6-chirality-decomposition.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T197-pd-q6-poincare-duality",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T197-pd-q6-poincare-duality.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T197-q6-cubical-complex-hodge",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T197-q6-cubical-complex-hodge.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T198-q6-bulk-boundary-hodge",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T198-q6-bulk-boundary-hodge.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T199-q6-symmetry-representation",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T199-q6-symmetry-representation.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T200-q6-positivity-spectral",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T200-q6-positivity-spectral.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T201-q6-kernel-mixed-identification",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T201-q6-kernel-mixed-identification.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T202-q6-cup-product",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T202-q6-cup-product.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T203-j-q6-jitterbug-metric",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T203-j-q6-jitterbug-metric.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T203-q6-whitney-forms",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T203-q6-whitney-forms.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T204-lefschetz-existence-audit",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T204-lefschetz-existence-audit.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T205-kirchhoff-maxwell-bulk",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T205-kirchhoff-maxwell-bulk.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T206-psu-throat-matching",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T206-psu-throat-matching.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T206-w-throat-triad-relative-cohomology",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T206-w-throat-triad-relative-cohomology.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T208-dual-carrier-correction",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T208-dual-carrier-correction.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T208-psu-hodge-duality",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T208-psu-hodge-duality.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T209-q6-cut-project-psu",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T209-q6-cut-project-psu.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T210-exact-relative-certificate",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T210-exact-relative-certificate.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T211-lefschetz-relative-full",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T211-lefschetz-relative-full.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T212-torus-lefschetz",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T212-torus-lefschetz.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T213-throat-class-on-torus",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T213-throat-class-on-torus.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T214-throat-period-torus",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T214-throat-period-torus.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T215-period-normalization",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T215-period-normalization.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T216-v6-torus-orthogonality",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T216-v6-torus-orthogonality.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T217-orbifold-twisted-sectors",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T217-orbifold-twisted-sectors.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T218-q6-gradient-barycenter-dual-susceptibility",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T218-q6-gradient-barycenter-dual-susceptibility.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T219-q6-relative-dual-gradient-blocks",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T219-q6-relative-dual-gradient-blocks.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T220-kahler-torus-q6-bridge",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T220-kahler-torus-q6-bridge.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T221-hexagrammatic-torus-descent",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T221-hexagrammatic-torus-descent.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T222-throat-torus-descent-obstruction",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T222-throat-torus-descent-obstruction.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T223-two-sheet-throat-subdivision",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T223-two-sheet-throat-subdivision.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T224-relative-two-sheet-target-chain-map",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T224-relative-two-sheet-target-chain-map.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T225-integral-relative-homology-two-sheet",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T225-integral-relative-homology-two-sheet.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T226-mayer-vietoris-two-sheet",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T226-mayer-vietoris-two-sheet.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T227-johnson-interface-filling",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T227-johnson-interface-filling.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T228-nonorientable-johnson-surface",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T228-nonorientable-johnson-surface.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T229-orientation-double-cover",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T229-orientation-double-cover.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T230-orientation-cover-two-sheet-map",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T230-orientation-cover-two-sheet-map.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T231-integral-orientation-class-coordinates",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T231-integral-orientation-class-coordinates.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T232-orientation-class-divisibility",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T232-orientation-class-divisibility.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T233-integral-orthogonal-splitting",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T233-integral-orthogonal-splitting.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:T234-integral-psu-comparison-criterion",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/T234-integral-psu-comparison-criterion.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:TEMPORAL_INTERFACE_COVARIANCE_JUMP_2026-12-06",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/TEMPORAL_INTERFACE_COVARIANCE_JUMP_2026-12-06.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:gauss_phase_cyclotomic_intersection_q5_q7_q13",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/number_theory/gauss_phase_cyclotomic_intersection_q5_q7_q13.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:psu-ellis-phantom-background-and-rotational-source",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/psu-ellis-phantom-background-and-rotational-source.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:psu-ellis-slow-rotation-frame-dragging-equation",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/psu-ellis-slow-rotation-frame-dragging-equation.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:psu-kerrlike-oblate-wormhole",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/psu-kerrlike-oblate-wormhole.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:psu-komar-two-ended-orientation",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/psu-komar-two-ended-orientation.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:psu-planck-spin-tetrad-quaternion-bridge",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/psu-planck-spin-tetrad-quaternion-bridge.md",
+      "topic_hub": "H-OTHER"
+    },
+    {
+      "id": "THM:psu-second-order-relative-rotation-source-and-q6-selection",
+      "kind": "theorem-record",
+      "repository": "fabianleonaressi95/theorem",
+      "path": "theorems/psu-second-order-relative-rotation-source-and-q6-selection.md",
+      "topic_hub": "H-OTHER"
     }
   ],
   "edges": [
@@ -5029,6 +5918,895 @@
       "relation": "thematic-index-classification",
       "status": "provisional",
       "caveat": "RGS tetrahedral classical-flux closure record. This topic edge is an index only, not a proof dependency; the exact Euclidean closure theorem and the numerical seed instance have separate evidential scopes."
+    },
+    {
+      "from": "THM:AN_BRAID_MATROID_CHOW_BRIDGE",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:AN_VANISHING_LATTICE_WEYL_MONODROMY",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:KODAIRA_A1_MINIMAL_RESOLUTION_KAHLER",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:KODAIRA_A1_PROPER_PROJECTIVE_SIMULTANEOUS_RESOLUTION",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:KODAIRA_A1_SIMULTANEOUS_RESOLUTION",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:KODAIRA_SPENCER_A1_MINIVERSAL_SMOOTHING",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:MATROID_CHOW_AMPLE_CLASS_DESCENT",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:Q6-hexagram-cubical-betti-bridge",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:Q6_ADIPRASITO_GIESLER_KODAIRA_THEOREM_BRIDGE",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:Q6_AHK_D5_RIESZ_EXPLICIT_BASIS",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:Q6_AHK_D5_SIGNED_CURRENT_FORMAL_THEOREM",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:Q6_DIMENSION_INDEPENDENT_PL_LINK_RECOGNITION",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:Q6_FULL_HODGE12_AHK_PERMUTOHEDRAL_THEOREM",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:Q6_GRAPHIC_COGRAPHIC_FLAT_ENUMERATION",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:Q6_PERMUTOHEDRAL_BATYREV_INTERIOR_JACOBIAN_DIMENSIONS",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:Q6_PERMUTOHEDRAL_KODAIRA_SPENCER_TORELLI_THEOREM",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:Q6_S6_ADIPRASITO_METRO_EXISTENCE",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:Q6_S6_ARTINIAN_GORENSTEIN_LSOP_THEOREM",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:Q6_SELECTED_3D_LINKS_PL_MANIFOLD_THEOREM",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:Q6_SELECTED_3D_LINK_SHELLING_THEOREM",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:Q6_THREE_DISTINCT_MATROIDS_AHK_SCOPE",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T016-nielsen-ninomiya",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T113J-icosahedral-phonon-phason-green-operator",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T146-q6-ivm-psu-spinorial-lift",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T147-spinorial-rgs-q6-spin6-dirac-antitwin",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T148-psu-antitwin-chiral-fluid-gauge",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T149-q6-clifford-graph-dirac-spectrum",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T156-h4-600cell-molien-green-comparison",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T157-2i-cayley-600cell-exact-spectrum",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T157-vertex-fixed-metric-obstruction-jitterbug",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T158-c6-subgroups-and-restrictions",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T158-exact-molien-green-spectral-transform",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T158-standard-snub-cube-twist-angle",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T159-full-molien-periodic-green",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T159-vertex-fixed-metric-obstruction-jitterbug",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T160-covariant-gradient-galerkin",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T160-covariant-whitney-commuting-defect",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T160-standard-snub-cube-twist-angle",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T160-vesica-frame-naturality",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T162-q6-barycentric-gradient-lorentzian-lift",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T162-refined-covariant-whitney-commuting-defect",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T163-q6-golden-cut-project-lorentzian-4complex",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T164-quaternionic-three-branch-spin-resolution",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T165-biquaternionic-lorentzian-spin-lift",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T166-q6-vertex-link-pl-obstruction",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T167-q6-square-complex-4d-handlebody-thickening",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T168-q6-deterministic-square-attaching-words",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T169-q6-lorentzian-sl2c-cartan-links",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T170-extended-jitterbug-homothetic-barycentric-gradient-law",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T170-q6-4skeleton-homological-manifold-obstruction",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T171-covariance-mediated-barycentric-response-law",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T171-infinitesimal-metric-operator-fredholm",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T172-bell-twins-octahedral-sign-quotient-q6",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T173-q6-vertex-sector-spectral-theorem",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T174-q6-antipodal-equivariance-gauge-covariance",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T175-q6-wilson-action-antipodal-gauge-sectors",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T176-q6-two-sheet-configuration-geometry",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T177-q6-feec-energy-excess-sector-isotropy",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T178-q6-discrete-chiral-grading-candidates",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T179-q6-connection-holonomy-audit",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T180-q6-structured-holonomy-relative-curvature",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T181-q6-spinor-identification-su2-relative-holonomy",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T182-q6-spinorial-gauge-sensitivity",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T183-q6-covariant-plaquette-holonomy",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T184-q6-relative-curvature-energy-hodge",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T185-q6-curvature-hodge-dirac-spectral-coupling",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T186-q6-axis-symmetrization-robustness",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T187-q6-seed-symmetry-axial-signature",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T188-q6-jitterbug-bridge-angular-radial",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T189-q6-jitterbug-configuration-path",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T190-q6-discrete-cartan-rt",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T191-q6-defect-identities",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T192-q6-barycenter-duality-susceptibility",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T193-q6-radial-map",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T194-q6-thin-film-dynamics",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T195-q6-film-barrier-chirality",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T196-q6-chirality-decomposition",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T197-pd-q6-poincare-duality",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T197-q6-cubical-complex-hodge",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T198-q6-bulk-boundary-hodge",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T199-q6-symmetry-representation",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T200-q6-positivity-spectral",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T201-q6-kernel-mixed-identification",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T202-q6-cup-product",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T203-j-q6-jitterbug-metric",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T203-q6-whitney-forms",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T204-lefschetz-existence-audit",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T205-kirchhoff-maxwell-bulk",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T206-psu-throat-matching",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T206-w-throat-triad-relative-cohomology",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T208-dual-carrier-correction",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T208-psu-hodge-duality",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T209-q6-cut-project-psu",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T210-exact-relative-certificate",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T211-lefschetz-relative-full",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T212-torus-lefschetz",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T213-throat-class-on-torus",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T214-throat-period-torus",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T215-period-normalization",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T216-v6-torus-orthogonality",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T217-orbifold-twisted-sectors",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T218-q6-gradient-barycenter-dual-susceptibility",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T219-q6-relative-dual-gradient-blocks",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T220-kahler-torus-q6-bridge",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T221-hexagrammatic-torus-descent",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T222-throat-torus-descent-obstruction",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T223-two-sheet-throat-subdivision",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T224-relative-two-sheet-target-chain-map",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T225-integral-relative-homology-two-sheet",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T226-mayer-vietoris-two-sheet",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T227-johnson-interface-filling",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T228-nonorientable-johnson-surface",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T229-orientation-double-cover",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T230-orientation-cover-two-sheet-map",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T231-integral-orientation-class-coordinates",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T232-orientation-class-divisibility",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T233-integral-orthogonal-splitting",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:T234-integral-psu-comparison-criterion",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:TEMPORAL_INTERFACE_COVARIANCE_JUMP_2026-12-06",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:gauss_phase_cyclotomic_intersection_q5_q7_q13",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:psu-ellis-phantom-background-and-rotational-source",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:psu-ellis-slow-rotation-frame-dragging-equation",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:psu-kerrlike-oblate-wormhole",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:psu-komar-two-ended-orientation",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:psu-planck-spin-tetrad-quaternion-bridge",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
+    },
+    {
+      "from": "THM:psu-second-order-relative-rotation-source-and-q6-selection",
+      "to": "H-OTHER",
+      "relation": "thematic-index-classification",
+      "status": "provisional",
+      "caveat": "Added by post-reorg graph sync (2026-12-10); hub parked at H-OTHER pending author topic assignment. Filename-only index edge, not a proof dependency."
     }
   ]
 }

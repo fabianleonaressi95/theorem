@@ -1,6 +1,6 @@
 # Q6 codimension-zero métro: status of the PL construction
 
-**Corrected status (2026-12-09): ambient model and homology gates are explicit; the métro itself is NOT yet constructed.** The previous version described a nested regular-neighbourhood system as if the regular-neighbourhood theorem automatically supplied all the simultaneous star-union identities. That implication was not established, so it is withdrawn.
+**Corrected status (2026-12-10): abstract existence is guaranteed by Adiprasito §9.3; no explicit finite métro witness is yet constructed in the repository.** The previous version described a nested regular-neighbourhood system as if the regular-neighbourhood theorem automatically supplied all the simultaneous star-union identities. That implication was not established, so it is withdrawn.
 
 ## 1. Ambient combinatorial sphere and republic
 
@@ -13,6 +13,8 @@ f(\Gamma)=(304,1152,960).
 The ambient facet audit proves that every six-simplex of M meets \(V(\Gamma)\) in exactly one triangle of \(\Gamma\), and every republic triangle occurs. Hence \(\Gamma\) is a full (induced) subcomplex of M.
 
 ## 2. What is available for the candidate métro
+
+The abstract existence gate is closed by the final statement of Adiprasito §9.3: hereditary octavian railways in combinatorial \((d-1)\)-manifolds exist for every subcomplex of dimension at most \(d/2-1\). Here \(M=S^6\), \(d=7\), and \(\dim\Gamma=2\le 5/2\). The resulting métro exists abstractly. The remaining items below concern an explicit finite triangulation and machine-checkable maps, not existence from scratch.
 
 A closed regular neighbourhood of \(|\Gamma|\) in M exists by PL regular-neighbourhood theory. This gives a codimension-zero 6-manifold candidate \(U\). However, this existence statement alone does **not** show that one common triangulation of U realizes, for every initial segment W, the exact identity
 \[
@@ -61,4 +63,4 @@ The ambient-link homology audit supports item 4 but is not a substitute for its 
 
 **Established:** explicit combinatorial \(S^6\); full induced republic; one global republic order; exact global H1 gates; all 2,000 republic-link connectivity cuts; all 111,990 external ambient-link prefix/suffix H1 gates.
 
-**Not established:** a complete métro, Conditions (1)–(3), the actual maps (5′)–(6′), or Theorem 9.2. No proof status is upgraded on the basis of the homology screens alone.
+**Not established as repository data:** a concrete finite métro (U), its simultaneous Conditions (1)–(3) realizations, or the actual chain maps for (5′)–(6′). Abstract existence is supplied by §9.3, but the local homology screens alone are not an explicit witness. The Artinian/Lefschetz computations are separate.
