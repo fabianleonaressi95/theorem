@@ -1,19 +1,16 @@
 #!/usr/bin/env python3
 """Greedy shelling audit for selected Q6 links of dimensions four and five.
 
-The ambient face sizes 2 and 1 give links of dimensions 4 and 5,
-respectively. For each distinct prefix threshold, this script attempts
-a deterministic shelling order. A candidate d-simplex is appended only
-when its intersection with the preceding subcomplex is exactly the union
-of a nonempty proper subset of its codimension-one facets.
+The ambient face sizes 2 and 1 give links of dimensions 4 and 5.
+For each distinct prefix threshold, this script attempts a deterministic
+shelling. A successful order certifies a PL ball; a stalled greedy search
+is inconclusive. Full states are the complete ambient PL spheres.
 
-Any nonempty proper subset of the boundary facets of a simplex is a
-PL (d-1)-ball. Thus every successful order certifies a PL d-ball.
-A stuck greedy search is inconclusive, not a proof of non-shellability.
-Full selected states are checked against the entire ambient link and
-are PL spheres by the ambient PL-sphere construction.
+The incidence index (simplex faces, facets, facet closures and facet-to-
+simplex adjacency) is built once per ambient link and reused at every
+threshold. Threshold states are also generated incrementally.
 """
-from collections import Counter
+from collections import Counter, defaultdict
 from itertools import combinations
 from pathlib import Path
 import sys
@@ -23,80 +20,113 @@ from scripts.audits.q6_ambient_codim4_6_link_screen import link_families
 
 
 def all_nonempty_faces(simplex):
-    return {
+    return frozenset(
         tuple(sorted(face))
         for size in range(1, len(simplex) + 1)
         for face in combinations(simplex, size)
-    }
+    )
 
 
 def all_nonempty_subfaces(face):
-    return {
+    return frozenset(
         tuple(sorted(subface))
         for size in range(1, len(face) + 1)
         for subface in combinations(face, size)
-    }
+    )
+
+
+class ShellingIndex:
+    """Immutable per-link incidence index reused across prefix states."""
+
+    def __init__(self, simplices):
+        self.simplices = tuple(sorted(set(simplices)))
+        if not self.simplices:
+            self.simplex_size = 0
+            self.facets = {}
+            self.faces = {}
+            self.facet_closures = {}
+            self.face_to_simplices = {}
+            return
+
+        self.simplex_size = len(self.simplices[0])
+        if any(len(s) != self.simplex_size for s in self.simplices):
+            raise ValueError("shelling index requires a pure simplex family")
+
+        self.facets = {}
+        self.faces = {}
+        face_to_simplices = defaultdict(list)
+        all_facets = set()
+        for simplex in self.simplices:
+            facets = tuple(
+                tuple(sorted(face))
+                for face in combinations(simplex, self.simplex_size - 1)
+            )
+            self.facets[simplex] = facets
+            self.faces[simplex] = all_nonempty_faces(simplex)
+            for facet in facets:
+                all_facets.add(facet)
+                face_to_simplices[facet].append(simplex)
+
+        self.facet_closures = {
+            facet: all_nonempty_subfaces(facet) for facet in all_facets
+        }
+        self.face_to_simplices = {
+            facet: tuple(sorted(incident))
+            for facet, incident in face_to_simplices.items()
+        }
+
+    def greedy_shelling_length(self, selected):
+        selected = set(selected)
+        if not selected:
+            return 0
+        if not selected.issubset(self.faces):
+            raise ValueError("selected simplex is not in this link index")
+
+        first = min(selected)
+        added = {first}
+        previous_faces = set(self.faces[first])
+        frontier = set()
+        for facet in self.facets[first]:
+            frontier.update(self.face_to_simplices[facet])
+        frontier.discard(first)
+        order_length = 1
+
+        while len(added) < len(selected):
+            chosen = None
+            for candidate in sorted(frontier - added):
+                shared_facets = (
+                    facet for facet in self.facets[candidate]
+                    if facet in previous_faces
+                )
+                shared = tuple(shared_facets)
+                if not (1 <= len(shared) < self.simplex_size):
+                    continue
+
+                expected_intersection = set()
+                for facet in shared:
+                    expected_intersection.update(self.facet_closures[facet])
+                actual_intersection = self.faces[candidate].intersection(previous_faces)
+                if actual_intersection == expected_intersection:
+                    chosen = candidate
+                    break
+
+            if chosen is None:
+                return None
+
+            order_length += 1
+            added.add(chosen)
+            previous_faces.update(self.faces[chosen])
+            for facet in self.facets[chosen]:
+                frontier.update(self.face_to_simplices[facet])
+            frontier.discard(chosen)
+
+        return order_length
 
 
 def greedy_shelling_length(selected):
-    """Return shelling length, or None if deterministic greedy search stalls."""
+    """Compatibility wrapper for callers that do not reuse an index."""
     selected = set(selected)
-    if not selected:
-        return 0
-
-    simplex_size = len(next(iter(selected)))
-    codim_one_size = simplex_size - 1
-    simplex_facets = {}
-    simplex_faces = {}
-    face_to_simplices = {}
-
-    for simplex in selected:
-        facets = tuple(
-            tuple(sorted(face))
-            for face in combinations(simplex, codim_one_size)
-        )
-        simplex_facets[simplex] = facets
-        simplex_faces[simplex] = all_nonempty_faces(simplex)
-        for facet in facets:
-            face_to_simplices.setdefault(facet, []).append(simplex)
-
-    first = min(selected)
-    order_length = 1
-    added = {first}
-    previous_faces = set(simplex_faces[first])
-    frontier = set()
-    for facet in simplex_facets[first]:
-        frontier.update(face_to_simplices[facet])
-    frontier.discard(first)
-
-    while len(added) < len(selected):
-        chosen = None
-        for candidate in sorted(frontier - added):
-            shared_facets = [
-                facet for facet in simplex_facets[candidate]
-                if facet in previous_faces
-            ]
-            if not (1 <= len(shared_facets) < simplex_size):
-                continue
-            expected_intersection = set()
-            for facet in shared_facets:
-                expected_intersection.update(all_nonempty_subfaces(facet))
-            actual_intersection = simplex_faces[candidate] & previous_faces
-            if actual_intersection == expected_intersection:
-                chosen = candidate
-                break
-
-        if chosen is None:
-            return None
-
-        order_length += 1
-        added.add(chosen)
-        previous_faces.update(simplex_faces[chosen])
-        for facet in simplex_facets[chosen]:
-            frontier.update(face_to_simplices[facet])
-        frontier.discard(chosen)
-
-    return order_length
+    return ShellingIndex(selected).greedy_shelling_length(selected)
 
 
 def audit_selected_4d_5d_link_shellings():
@@ -113,22 +143,31 @@ def audit_selected_4d_5d_link_shellings():
         shelling_length_histogram = Counter()
 
         for ambient_face, labelled_facets in links.items():
-            all_facets = {facet for facet, _ in labelled_facets}
-            assert len(all_facets) == len(labelled_facets), ambient_face
-            labels = sorted({label for _, label in labelled_facets})
-            for cut in (label + 1 for label in labels if label < 303):
+            label_to_facets = defaultdict(list)
+            for facet, label in labelled_facets:
+                label_to_facets[label].append(facet)
+            all_facets = set()
+            for facets_at_label in label_to_facets.values():
+                all_facets.update(facets_at_label)
+            if len(all_facets) != len(labelled_facets):
+                raise AssertionError(f"duplicate link facet at {ambient_face}")
+
+            index = ShellingIndex(all_facets)
+            selected = set()
+            for label in sorted(label_to_facets):
+                if label >= 303:
+                    continue
+                # At cut=label+1, the selected prefix is precisely labels <= label.
+                selected.update(label_to_facets[label])
                 total_states += 1
-                selected = {
-                    facet for facet, label in labelled_facets if label < cut
-                }
                 if not selected:
                     continue
-                if selected == all_facets:
+                if len(selected) == len(all_facets):
                     full_states += 1
                     continue
 
                 boundary_states += 1
-                length = greedy_shelling_length(selected)
+                length = index.greedy_shelling_length(selected)
                 if length is None:
                     stuck_boundary_states += 1
                 else:
