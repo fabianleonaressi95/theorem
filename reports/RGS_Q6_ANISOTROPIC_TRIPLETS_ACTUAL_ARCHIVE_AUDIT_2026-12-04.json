@@ -1,7 +1,7 @@
 {
   "title": "RGS–Q6 actual-archive anisotropic triplet audit",
   "date": "2026-12-04",
-  "status": "FINITE_LEVEL_NUMERICALLY_REPLAYED; SECTOR_IDENTIFICATION_OPEN",
+  "status": "SUPERSEDED_PENDING_CORRECT_EDGE_REPLAY",
   "provenance": {
     "rgs_archive": "188D_FINAL_BUNDLE.zip",
     "rgs_archive_sha256": "a2660035925a63e04e63ba2ccf15496fb2ef76be75dd3ad9c814977324b76aa2",
@@ -122,7 +122,8 @@
       "total_relative_anisotropy": 0.0436430571811135
     },
     "whitened_energy_cross_frobenius": 0.5412309188692791,
-    "energy_cross_relative": 0.04017089307131748
+    "energy_cross_relative": 0.04017089307131748,
+    "status": "INVALIDATED_PENDING_REPLAY"
   },
   "B6_action_on_archived_triplets": {
     "generators": "five adjacent coordinate swaps and six coordinate flips",
@@ -238,7 +239,8 @@
       "compressed_AB_frobenius",
       "compressed_BA_frobenius"
     ],
-    "interpretation": "The full FEEC operator is B6-equivariant, but neither archived triplet nor their joint six-space is invariant under these B6 generators. Nonzero compressed off-diagonal blocks are not a representation because joint leakage is large."
+    "interpretation": "The full FEEC operator is B6-equivariant, but neither archived triplet nor their joint six-space is invariant under these B6 generators. Nonzero compressed off-diagonal blocks are not a representation because joint leakage is large.",
+    "status": "INVALIDATED_PENDING_REPLAY"
   },
   "spectral_alignment_n1": {
     "generalized_eigenproblem": "A1 x = lambda M1 x",
@@ -304,13 +306,15 @@
     ],
     "max_relative_generalized_eigen_residual": 2.268320340784654e-15,
     "M1_orthonormality_defect_for_24_eigenvectors": 4.8208588838873955e-15,
-    "interpretation": "The archived joint six-space is poorly aligned with the lowest complete six-dimensional FEEC eigenspace; principal angles range from about 75.15 to 90 degrees. No A or B match to a complete three-dimensional cluster occurs in the resolved first-24 window."
+    "interpretation": "The archived joint six-space is poorly aligned with the lowest complete six-dimensional FEEC eigenspace; principal angles range from about 75.15 to 90 degrees. No A or B match to a complete three-dimensional cluster occurs in the resolved first-24 window.",
+    "status": "INVALIDATED_PENDING_REPLAY"
   },
   "limitations": [
     "Only refinement n=1 was numerically replayed here; no n>1 transport or convergence conclusion is made.",
     "B6 generator invariance is a specific symmetry test. It does not settle the action of the smaller geometry-compatible O_h subgroup of order 16.",
     "Archive hashes identify the supplied bytes but do not certify historical producer provenance.",
-    "The K0 source invariance and FEEC B6 invariance are different statements and must not be conflated."
+    "The K0 source invariance and FEEC B6 invariance are different statements and must not be conflated.",
+    "The prior FEEC replay's direct Q_tangent-row-to-edge identification was invalid; its FEEC-derived numbers are retained only as historical output and must not be cited as valid results."
   ],
   "conclusion": "At source level K0, A and B are separately invariant, uncoupled, and anisotropic. After transport to the intrinsic FEEC Q6 edge metric, a small metric overlap and nonzero Hodge energy coupling appear. Under the tested full B6 action, A, B, and A+B all leak strongly, so none defines a B6-invariant representation. The first complete low FEEC six-mode eigenspace is not identified with A+B. These are finite-level results only.",
   "T113D_Oh16_action": {
@@ -421,5 +425,12 @@
       }
     ],
     "interpretation": "The full O_h16 action preserves the FEEC M1 metric at every tested refinement, but only the identity preserves archived A, B, or A+B. The other 15 maps have large leakage. The result is stable from n=1 through n=4 because the affine signed-cube lift commutes with the exact FEEC prolongation."
+  },
+  "edge_identification_correction": {
+    "status": "INVALIDATED",
+    "reason": "The previous replay used Q_tangent @ [J_A|J_B] directly as a 192-entry edge-cochain frame. Q_tangent rows are 64 vertex-major Cartesian displacement triples, not graph-edge coordinates.",
+    "valid_source_level_results": "The archived J_A/J_B ranks, K0 restrictions, K0 invariance, and source-level anisotropy in R^188 are unaffected.",
+    "invalidated_results": "All FEEC mass/Hodge blocks, FEEC anisotropy values, edge-space symmetry/leakage, spectral alignment, and refinement-transport values derived from the incorrect direct row identification.",
+    "corrected_map": "Apply the explicit oriented-edge line integral of the piecewise-linear nodal vector field: 1/2*(u_i+u_j) dot (X_j-X_i), then replay the FEEC assembly."
   }
 }
