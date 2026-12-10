@@ -219,3 +219,32 @@ operator. The internal gauge current and Lorentz spin current require
 independent matter variations. Until the PSU interface functional is specified,
 the induced six Q6 involutions remain OPEN and the carrier decomposition
 \(64=1+7+7+49\) is retained without projection.
+
+## 9. Exact two-sheet link theorem and Abelian no-go (10 December 2026)
+
+The Josephson-type link has now been separated into its exact finite-dimensional content and the still-open PSU interpretation. On the doubled carrier
+\[
+\mathbb C^2_{\rm sheet}\otimes\mathcal H_{Q6},\qquad \dim\mathcal H_{Q6}=64,
+\]
+a unitary link \(U\) defines
+\[
+B_U=\begin{pmatrix}0&U^\dagger\\U&0\end{pmatrix},\qquad B_U^2=I_{128}.
+\]
+The exact exponential is
+\[
+e^{-it\kappa B_U}=\cos(\kappa t)I-i\sin(\kappa t)B_U,
+\]
+so the quarter-period evolution transfers a state perfectly between sheets. This proves one sheet-transfer involution on the doubled carrier, not six internal transformations on the 64 labels.
+
+More sharply, if all 64 labels carry the same one-dimensional \(U(1)\) charge, then
+\[
+U_\theta=e^{iq\theta}I_{64}.
+\]
+It changes only a phase: the projective Q6 label is fixed. The link exchanges the sheet coordinate but cannot flip or permute a Q6 label. It preserves the declared decomposition \(64=1+7+7+49\), including all 49 mixed modes. Thus a single common-charge Abelian link is an exact no-go as a source of the six physical Q6 involutions. A non-Abelian/multichannel internal representation or additional dynamical variables would need independent derivation.
+
+The theorem and executable certificate are in
+- `research/PSU_Q6_LINK_TRANSFER_NO_GO_2026-12-10.md`
+- `scripts/audit_psu_q6_link_transfer_no_go.py`
+- `tests/test_psu_q6_link_transfer_no_go.py`
+
+The finite tests certify the block involution, transfer-time probability, label-support invariance, and sector dimensions. The no-go is conditional on the common-charge scalar-link hypothesis; it does not rule out a more elaborate PSU matter sector.
