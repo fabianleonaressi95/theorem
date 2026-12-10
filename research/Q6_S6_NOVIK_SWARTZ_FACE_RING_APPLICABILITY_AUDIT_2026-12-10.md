@@ -1,7 +1,7 @@
 # Q6 S6 face-ring audit under Novik–Swartz
 
 **Date:** 2026-12-10  
-**Status:** CONDITIONAL applicability result; no S6 Artinian matrices or Lefschetz determinants are claimed.  
+**Status:** PROVED structural consequence + EXACT_CERTIFICATE for the explicit S6 triangulation and l.s.o.p.; explicit quotient bases, multiplication matrices and Lefschetz determinants remain OPEN.  
 **Target:** the six-dimensional PL sphere used for the Adiprasito application, not the separate three-dimensional handlebody double.
 
 ## 1. Result of the applicability audit
@@ -75,7 +75,7 @@ A/I_{\mathrm{NS}}=A
 \]
 is Gorenstein. Its socle is one-dimensional and concentrated in degree seven.
 
-**Status:** the ambient combinatorial construction and its global f/h-vector and codimension-one incidence counts now have an **EXACT_COMBINATORIAL_CERTIFICATE** (script `scripts/audits/q6_ambient_s6_f_vector.py`). The Novik–Swartz algebraic conclusion remains **CONDITIONAL** on the stated homology-sphere and l.s.o.p. hypotheses; no l.s.o.p. matrix or Artinian quotient has yet been computed.
+**Status:** the ambient combinatorial construction, f/h-vector and codimension-one incidence have an **EXACT_CERTIFICATE** (`scripts/audits/q6_ambient_s6_f_vector.py`). The explicit rational 7×538 l.s.o.p. is also an **EXACT_CERTIFICATE** (`scripts/audits/q6_ambient_s6_lsop.py`): all 46,080 facet restrictions are nonsingular. Since the construction is a combinatorial S6, Novik–Swartz now gives a **PROVED** Gorenstein conclusion with socle degree seven and zero lower socle. Explicit quotient bases and multiplication matrices have not yet been computed.
 
 ## 3. What must be checked on the actual repository triangulation
 
@@ -85,40 +85,30 @@ f(\Gamma)=(304,1152,960),\qquad \chi(\Gamma)=112.
 \]
 It is the railway core/tabula, **not** the ambient six-sphere \(\Delta_6\). Its Stanley–Reisner ring has Krull dimension three, not seven. It is therefore incorrect to construct the target S6 Artinian algebra from \(\Gamma\) alone.
 
-The ambient S6 is described in the repository as a separate combinatorial sphere containing \(\Gamma\). Before creating numerical Artinian matrices, freeze and cite the exact ambient triangulation generator/data and verify:
+The ambient triangulation is now frozen by `scripts/audits/q6_ambient_s6_f_vector.py`: it is the suspension of the recursively face-centred triangulation of the boundary of the 6-cube, with 538 vertices and 46,080 six-facets. The construction identifies it as a combinatorial S6; the exact audit independently reconstructs all facets, verifies purity, checks that all 161,280 codimension-one faces have incidence two, and computes the f/h-vectors. The 304-vertex republic \(\Gamma\) remains only the 2-dimensional core/tabula, not the ambient face ring.
 
-1. The complete list of ambient vertices and 6-facets, with a stable ordering.
-2. Purity and the correct codimension-one incidence (each 5-face in exactly two 6-facets).
-3. For every nonempty face \(\sigma\), its link is a PL 5−dimensional sphere of the appropriate dimension (equivalently, a complete combinatorial-sphere certificate); homology-only checks are weaker than PL recognition.
-4. Connectedness and orientability, including a coherent orientation of the 6-facets.
-5. The rational homology of the global complex: \(\widetilde H_i=0\) for \(i<6\) and \(\widetilde H_6\cong\mathbb Q\).
-6. The exact ambient f-vector \((f_0,\ldots,f_6)\) and the derived h-vector.
-
-The existing 2-dimensional republic audit and selected ambient-link shelling certificates do not by themselves establish all these facts for the whole ambient triangulation. Do not silently use the republic f-vector as the S6 f-vector.
+The l.s.o.p. is also frozen in `data/q6_s6_lsop_vandermonde_7x538.csv`. Its column at vertex \(v\) is \((1,v+1,\ldots,(v+1)^6)^T\). Each facet restriction is a 7×7 Vandermonde matrix on seven distinct parameters, so its determinant is the nonzero product of pairwise differences. The exact audit checks all 46,080 facets.
 
 ## 4. The h-vector and the exact matrix construction
 
-Once the ambient f-vector is frozen, compute
+The exact ambient f-vector is
 \[
-h(t)=\sum_{i=0}^{7} f_{i-1}t^i(1-t)^{7-i},
-\qquad f_{-1}=1.
+(538,9288,54832,153600,222720,161280,46080),
 \]
-For a homology sphere, the h-vector is symmetric:
+and the computed h-vector is
 \[
-h_i=h_{7-i}.
+(1,531,6081,16427,16427,6081,531,1).
 \]
-This gives a dimension check for the Artinian reduction:
+It is symmetric, as required for a homology sphere. Since the face ring is Cohen–Macaulay and \(\Theta\) is an l.s.o.p., the Artinian reduction has this Hilbert vector:
 \[
 \dim_{\mathbb Q}A_j=h_j,\qquad A_j=0\text{ for }j>7.
 \]
-No numerical h-vector is inserted here because the exact ambient f-vector has not been recovered and independently verified in this audit.
 
-For an exact implementation, choose a rational l.s.o.p. matrix \(\Theta\) with seven rows and one column per ambient vertex. Verify that it is an l.s.o.p. (e.g. by checking the relevant facet submatrices have full rank), then construct the quotient degree by degree using the nonface ideal and the seven linear relations. The verifier should export:
-- the ordered vertex/facet lists and l.s.o.p. matrix;
-- monomial bases for each quotient degree;
-- multiplication matrices;
-- a one-dimensional degree-seven socle basis;
-- exact rational ranks for all claimed maps.
+The committed matrix is \(\Theta_{jv}=(v+1)^j\), for \(j=0,\ldots,6\) and \(v=0,\ldots,537\). Its exact facet audit reports 46,080 nonsingular restrictions; the minimum and maximum absolute determinants are recorded by the script output. The remaining algebra computation must export:
+- explicit rational bases for each quotient degree;
+- multiplication matrices in those bases;
+- a one-dimensional degree-seven socle basis and the perfect top-degree pairing;
+- exact ranks/determinants for all four Lefschetz maps and the biased pairings.
 
 A single generic-looking numerical matrix is not a proof of the open-dense statement. An exact rational witness proves a property for that chosen parameter tuple; promotion to a generic statement requires the determinant-polynomial/nonvanishing argument and the relevant parameter-space hypotheses.
 
@@ -149,7 +139,7 @@ These dimensions are consequences of the Novik–Swartz formula conditional on t
 
 ## 6. What this does and does not identify with Adiprasito
 
-For the S6 sphere, Novik–Swartz supplies the Gorenstein property of the standard Artinian face-ring reduction once the sphere and l.s.o.p. hypotheses are met. It does **not** supply:
+For the explicit combinatorial S6 and the certified l.s.o.p. above, Novik–Swartz Theorems 1.3–1.4 apply: the lower socle components vanish and the Artinian face-ring reduction is Gorenstein of socle degree seven. This is a proved structural conclusion. It does **not** supply:
 
 - the railway/metro Conditions (1)–(4);
 - the two actual H0/H1 inclusion maps in (5′)–(6′);
@@ -169,15 +159,15 @@ There is also a useful grading obstruction to an unqualified AHK identification.
 
 ## 7. Exact conclusion and next gate
 
-**CONDITIONAL:** If the frozen ambient triangulation is an orientable rational homology 6-sphere and \(\Theta\) is an l.s.o.p., its Artinian Stanley–Reisner reduction is already Gorenstein; the Novik–Swartz lower-socle correction vanishes.
+**PROVED:** The recursive face-centred triangulation of \(\partial[0,1]^6\) is a combinatorial S5, and its suspension \(\Delta_6\) is a combinatorial S6. The committed rational Vandermonde matrix is an l.s.o.p. by the exact facet-restriction certificate. Novik–Swartz therefore implies that the lower socle ideal is zero and \(A=\mathbb Q[\Delta_6]/(\Theta)\) is Artinian Gorenstein with socle degree seven.
 
 **EXACT_CERTIFICATE:** ambient generator reconstruction, f-vector, h-vector, Euler characteristic, and codimension-one incidence.
 
 **EXACT_CERTIFICATE:** an explicit rational 7×538 l.s.o.p. matrix with every one of its 46,080 facet restrictions verified nonsingular.
 
-**OPEN:** explicit quotient bases and multiplication matrices, the socle basis, Adiprasito biased pairings, and the four S6 Lefschetz maps. A coherent orientation/facet orientation export is also not included in this algebraic witness.
+**OPEN:** explicit quotient bases and multiplication matrices, a concrete socle generator and degree functional, Adiprasito biased pairings, and the four S6 Lefschetz maps. Orientability follows from the combinatorial-sphere construction; an oriented facet-list export is optional audit data, not a missing theorem hypothesis.
 
-**Next computational task:** compute the Artinian quotient degree by degree using the committed l.s.o.p. matrix, then verify its Hilbert function, socle, and multiplication maps by exact rational linear algebra.
+**Next computational task:** construct explicit degree-wise quotient bases using the committed l.s.o.p. matrix; cross-check their dimensions against the Hilbert vector above; then compute multiplication matrices, the degree functional, and the four Lefschetz maps by exact rational linear algebra.
 
 ## References
 
