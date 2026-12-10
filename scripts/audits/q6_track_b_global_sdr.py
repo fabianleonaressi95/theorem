@@ -18,7 +18,10 @@ import hashlib
 import json
 from itertools import combinations
 
-from scripts.audits.q6_face_centre_hereditary_republic import build_republic
+try:
+    from .q6_face_centre_hereditary_republic import build_republic
+except ImportError:
+    from q6_face_centre_hereditary_republic import build_republic
 
 
 def simplex_closure(vertices, edges, triangles):
