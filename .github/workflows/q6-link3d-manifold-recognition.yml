@@ -2,6 +2,8 @@ name: Q6 3D link all-face manifold recognition gate
 
 on:
   push:
+    branches:
+      - main
     paths:
       - "scripts/audits/q6_codim1_link_s0_states.py"
       - "theorems/Q6_SELECTED_3D_LINK_BOUNDARY_DISK_SHELLING_THEOREM.md"

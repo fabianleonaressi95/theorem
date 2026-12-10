@@ -44,7 +44,7 @@ in degrees \(1,\ldots,6\).
 
 ## 2. Every canonical-module element gives a Gorenstein quotient
 
-For any homogeneous \(\eta\in\omega_{R_{f_A}}^1\), set
+For any nonzero homogeneous \(\eta\in\omega_{R_{f_A}}^1\), set
 \[
 I_\eta=\operatorname{Ann}_{R_{f_A}}(\eta)
 =\{r\in R_{f_A}:r\eta=0\},\qquad
@@ -116,7 +116,35 @@ The 560 lattice points of \(\operatorname{Int}(\Delta)\) split into exactly seve
 \]
 The orbit sizes sum to 560. If the desired quotient is \(S_6\)-equivariant and its canonical generator is invariant, the search for \(\eta\) reduces to linear combinations of these seven orbit sums. This symmetry condition is an additional hypothesis; the unrestricted search remains open.
 
-## 5. Next exact computation
+The exact orbit decomposition and rank target are serialized by:
+- \`scripts/q6_batyrev_ahk_canonical_module.py\`
+- \`tests/test_q6_batyrev_ahk_canonical_module.py\`
+
+These tests verify the lattice-point orbit counts and canonical-module dimensions only. They deliberately do not claim that a candidate \(\eta\) with the required multiplication ranks has been found.
+
+## 5. Macaulay-dual / volume-polynomial formulation
+
+Choose a linear functional \(\lambda:\omega_{R_{f_A}}^6\to K\) on the one-dimensional top canonical component. For \(\eta\in\omega_{R_{f_A}}^1\), define the degree-five polynomial on \(R_{f_A}^1\)
+\[
+\mathcal V_\eta(u)=\lambda(\eta\,u^5).
+\]
+The annihilator quotient \(A_\eta\) is the apolar algebra of this polynomial: its relations are precisely the constant-coefficient differential operators that annihilate \(\mathcal V_\eta\), after passing to the degree-one quotient coordinates.
+
+The AHK Chow ring of the braid fan is likewise the apolar algebra of the permutohedral volume polynomial. Thus the strongest form of the conjecture is to find \(\eta\) and a linear identification
+\[
+\iota:A_{\mathrm{br}}^1\longrightarrow
+(R_{f_A}/I_\eta)^1
+\]
+such that
+\[
+\mathcal V_\eta\circ\iota
+=c\,\operatorname{Vol}_{\mathrm{perm}}
+\]
+for a nonzero scalar \(c\), with the standard normalization of the permutohedral volume polynomial. If this identity is proved, the AHK linear and Stanley–Reisner relations follow from the apolar presentation; one no longer needs to guess 62 unrelated images and verify every product separately.
+
+This is a reformulation of the open existence problem, not a proved identification. In particular, the polynomial \(\mathcal V_\eta\), the element \(\eta\), and the linear map \(\iota\) have not yet been computed.
+
+## 6. Next exact computation
 
 1. Construct the six multiplication maps \(\mu_{\eta,k}\) over the universal coefficient field.
 2. First test the seven-dimensional invariant orbit-sum family.
@@ -127,7 +155,14 @@ The orbit sizes sum to 560. If the desired quotient is \(S_6\)-equivariant and i
 
 **Epistemic boundary**
 - **PROVED:** the canonical module is the interior semigroup reduction \(D_{\Delta,f_A}\), distinct from the face-quotiented \(R_{\mathrm{Int},f_A}\).
-- **PROVED:** every degree-one canonical-module element defines an Artinian Gorenstein annihilator quotient.
+- **PROVED:** every nonzero degree-one canonical-module element defines an Artinian Gorenstein annihilator quotient.
 - **PROVED:** the AHK comparison requires the boxed Eulerian multiplication-rank profile.
 - **OPEN:** existence of \(\eta\) with that profile.
 - **OPEN:** identification of the resulting quotient with the AHK Chow ring.
+
+
+## References
+
+- J. Giesler, *Jacobian rings and the infinitesimal Torelli Theorem*, arXiv:2601.17765v5 (2026), Definition 2.5 and Remark 2.6 for \(D_f^k\) and the duality with the full Batyrev ring; Proposition 3.4 for the additional face contributions defining \(R_{\mathrm{Int},f}\).
+- V. I. Danilov, *The geometry of toric varieties*, Russian Mathematical Surveys 33 (1978), 97–154; and R. P. Stanley, *Hilbert functions of graded algebras*, Advances in Mathematics 28 (1978), 57–83, for the canonical-module description of normal affine semigroup rings.
+- K. Adiprasito, J. Huh, E. Katz, *Hodge theory for combinatorial geometries*, Annals of Mathematics 188 (2018), 381–452, for the matroid Chow ring and its Poincaré-duality structure.
