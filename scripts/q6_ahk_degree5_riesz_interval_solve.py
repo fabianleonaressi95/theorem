@@ -15,8 +15,12 @@ import json
 from pathlib import Path
 
 import mpmath as mp
-from scripts.q6_ahk_degree5_riesz_numeric import gap_basis
-from scripts.q6_ahk_degree5_chow_vector import orbit_records
+try:
+    from .q6_ahk_degree5_riesz_numeric import gap_basis
+    from .q6_ahk_degree5_chow_vector import orbit_records
+except ImportError:
+    from q6_ahk_degree5_riesz_numeric import gap_basis
+    from q6_ahk_degree5_chow_vector import orbit_records
 
 
 def read_gram(path):
