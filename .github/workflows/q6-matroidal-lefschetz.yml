@@ -31,11 +31,11 @@ jobs:
       - name: Enumerate low-rank graphic-matroid flats
         run: |
           python scripts/q6_graphic_matroid_low_rank_flats.py
-      - name: Upload exact certificates
+      - name: Certify cube automorphism orbits\n        run: |\n          python scripts/q6_cube_symmetry_certificate.py\n      - name: Upload exact certificates
         uses: actions/upload-artifact@v4
         with:
           name: Q6-MATROIDAL-LEFSCHETZ-INPUT
           path: |
             q6_matroidal_lefschetz_certificate.json
-            q6_graphic_matroid_low_rank_flats.json
+            q6_graphic_matroid_low_rank_flats.json\n            q6_cube_symmetry_certificate.json
           retention-days: 90
