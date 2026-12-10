@@ -85,7 +85,8 @@
       ]
     },
     "representation_checks": 256,
-    "B1_equivariance_checks": 16
+    "B1_equivariance_checks": 16,
+    "normality_tested_exact": true
   },
   "exact_stabilizers": {
     "A_source_nodal": {
