@@ -13,10 +13,13 @@ from itertools import combinations
 from math import prod
 from pathlib import Path
 import json
-
-from scripts.audits.q6_ambient_s6_f_vector import ambient_s6_facets
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.audits.q6_ambient_s6_f_vector import ambient_s6_facets
 MATRIX_PATH = ROOT / "data" / "q6_s6_lsop_vandermonde_7x538.csv"
 
 
