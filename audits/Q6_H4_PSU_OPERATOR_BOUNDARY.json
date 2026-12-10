@@ -1,0 +1,50 @@
+{
+  "status": "EXACT_CERTIFICATE_WITHIN_FINITE_CONSTITUTIVE_MODEL",
+  "finite_three_mode_model": "EXACT_CERTIFICATE; D4 and Anti-Twin commutators vanish exactly",
+  "original_repository_arrays": {
+    "canonical_source": "data/RGS_PSU_all_matrices.npz",
+    "basis_transport_source": "data/rgs_188d/RGS_PSU_basis_resolution.npz",
+    "X_shape": [
+      64,
+      3
+    ],
+    "K0_shape": [
+      188,
+      188
+    ],
+    "P_G_shape": [
+      188,
+      188
+    ],
+    "K0_and_P_G_standalone_copies": "EXACT_ARRAY_MATCH",
+    "coordinate_csv": "MATCHES_CANONICAL_NPZ"
+  },
+  "geometric_64_to_188_intertwiner": {
+    "status": "NUMERICALLY_VERIFIED",
+    "identity": "R_geo*A_geometry_orthonormal=A_geometry_orthonormal*Pi_AT",
+    "residual": "WITHIN_1E-8"
+  },
+  "basis_transport": {
+    "status": "CONSTRUCTED_ORTHOGONAL_TRANSPORT; not an independently recovered historical basis map",
+    "W_orthogonality": "WITHIN_1E-8",
+    "K_geo_equals_WtK0W": "WITHIN_1E-8",
+    "transported_P_G_equals_AAt": "WITHIN_1E-8",
+    "K_geo_spectrum_matches_K0": "WITHIN_1E-8",
+    "R_geo_commutes_with_K_geo": "WITHIN_1E-8",
+    "parity_changing_block": "ZERO_WITHIN_1E-8"
+  },
+  "raw_R_geo_K0_commutator": {
+    "status": "CONDITIONAL_ONLY",
+    "reason": "The untransported K0 coordinate basis has no independent historical basis identifier."
+  },
+  "radial_spin_transport": {
+    "status": "NUMERICALLY_VERIFIED_FOR_DECLARED_KERRLIKE_METRIC_AND_RADIAL_PATH",
+    "source": "research/PSU_KERRLIKE_RADIAL_SPIN_CONNECTION_2026-12-07.md",
+    "operator": "nabla_ell^spin = partial_ell + (1/4)*(omega_03,ell*gamma^03 + omega_12,ell*gamma^12)",
+    "interface_block": "Hermitian hopping block; B^2=I is not asserted because Wspin is not unitary"
+  },
+  "continuum_non_equivariant_PSU_operator": "OPEN",
+  "V6_to_relative_throat_coupling": "OPEN",
+  "Adiprasito_9_2_hypothesis": false,
+  "physical_validation": "NOT_CLAIMED"
+}

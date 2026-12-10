@@ -1,0 +1,57 @@
+name: Q6 H4 PSU operator boundary exact audit
+
+on:
+  push:
+    paths:
+      - "audits/audit_m3_harmonic_psu_antitwin_effective_action.py"
+      - "audits/psu_kerrlike_spin_connection.py"
+      - "research/PSU_KERRLIKE_RADIAL_SPIN_CONNECTION_2026-12-07.md"
+      - "research/PSU_SPINORIAL_POLAR_TRANSFER_OPERATOR_2026-12-07.md"
+      - "theorems/psu-planck-spin-tetrad-quaternion-bridge.md"
+      - "scripts/audits/audit_q6_h4_psu_operator_boundary.py"
+      - "scripts/rgs_psu_resolve_basis.py"
+      - "tests/test_q6_h4_psu_operator_boundary.py"
+      - "audits/Q6_H4_PSU_OPERATOR_BOUNDARY.json"
+      - "data/RGS_PSU_all_matrices.npz"
+      - "data/rgs_188d/RGS_PSU_basis_resolution.npz"
+      - "data/rgs_188d/X_Oh_reconstructed.csv"
+      - "artifacts/K0.npy"
+      - "artifacts/P_G.npy"
+      - "theorems/T240-h4-psu-operator-commutator-boundary.md"
+      - ".github/workflows/q6-h4-psu-operator-boundary.yml"
+  pull_request:
+    paths:
+      - "audits/audit_m3_harmonic_psu_antitwin_effective_action.py"
+      - "audits/psu_kerrlike_spin_connection.py"
+      - "research/PSU_KERRLIKE_RADIAL_SPIN_CONNECTION_2026-12-07.md"
+      - "research/PSU_SPINORIAL_POLAR_TRANSFER_OPERATOR_2026-12-07.md"
+      - "theorems/psu-planck-spin-tetrad-quaternion-bridge.md"
+      - "scripts/audits/audit_q6_h4_psu_operator_boundary.py"
+      - "scripts/rgs_psu_resolve_basis.py"
+      - "tests/test_q6_h4_psu_operator_boundary.py"
+      - "audits/Q6_H4_PSU_OPERATOR_BOUNDARY.json"
+      - "data/RGS_PSU_all_matrices.npz"
+      - "data/rgs_188d/RGS_PSU_basis_resolution.npz"
+      - "data/rgs_188d/X_Oh_reconstructed.csv"
+      - "artifacts/K0.npy"
+      - "artifacts/P_G.npy"
+      - "theorems/T240-h4-psu-operator-commutator-boundary.md"
+      - ".github/workflows/q6-h4-psu-operator-boundary.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-h4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install numerical and exact algebra dependencies
+        run: python -m pip install numpy scipy sympy pytest
+      - name: Recompute H4 certificate from committed original arrays
+        run: python scripts/audits/audit_q6_h4_psu_operator_boundary.py
+      - name: Run H4 regression tests
+        run: python -m pytest -q tests/test_q6_h4_psu_operator_boundary.py
+      - name: Require JSON reproducibility
+        run: git diff --exit-code -- audits/Q6_H4_PSU_OPERATOR_BOUNDARY.json
