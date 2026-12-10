@@ -70,11 +70,28 @@ The centered standard permutohedron has toric divisor class
 D_{\Pi_6}=\sum_{\varnothing\ne S\subsetneq[6]}
 \frac{|S|(6-|S|)}2\,x_S.
 \]
-Expanding \(D_{\Pi_6}^5\) in the orbit-sum basis and applying the exact vector above gives
+For the orbit indexed by exponent composition \(a=(a_1,\ldots,a_k)\) and ordered block composition \(b=(b_1,\ldots,b_{k+1})\), put \(s_r=b_1+\cdots+b_r\). The coefficient contributed by the multinomial expansion of \(D_{\Pi_6}^5\) to the representative monomial is
 \[
-\boxed{\deg(D_{\Pi_6}^5)=5!\,6^4=155520.}
+c_{a,b}=\frac{5!}{a_1!\cdots a_k!}
+\prod_{r=1}^k\left(\frac{s_r(6-s_r)}2\right)^{a_r}.
 \]
-This agrees with the normalized volume \(6^4\) of the standard permutohedron and the toric degree/volume formula. The identity is also a regression test for the full vector, not a floating-point check.
+Since \(t_{a,b}=o_b d_{a,b}\) is already the **orbit-sum** coordinate, the exact contraction is
+\[
+\boxed{\deg(D_{\Pi_6}^5)=\sum_{(a,b)}t_{a,b}c_{a,b}
+=155520=5!\,6^4.}
+\]
+The unweighted sum of the 126 coordinates is instead \(\sum t_{a,b}=-48\); it must not be confused with the divisor evaluation. The independent audit writes every one of the 126 rational contributions to `data/q6_ahk_degree5_top_intersection_contributions.csv`, with a machine-readable checksum in `data/q6_ahk_degree5_top_intersection_audit.json`. Its exact subtotals grouped by chain length \(k\) are:
+\[
+\begin{array}{c|r}
+k&\text{contribution to }D_{\Pi_6}^5\\\hline
+1&2763885/8\\
+2&-93870375/8\\
+3&220271325/4\\
+4&-82404000\\
+5&38880000
+\end{array}
+\]
+Their sum is exactly \(155520\). This agrees with the normalized volume \(6^4\) of the standard permutohedron and the toric degree/volume formula. All operations in the orbit audit use rational arithmetic; no floating-point evaluation is involved.
 
 The computation verifies:
 - 126 \(S_6\)-orbit coordinates;
