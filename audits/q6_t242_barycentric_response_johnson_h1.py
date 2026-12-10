@@ -157,7 +157,7 @@ def audit():
         "induced_H1_image_rank_mod_exact_cochains": induced_H1_image_rank,
         "surface_H1_dimension_over_Q": 11,
         "D1D0_zero": True,
-        "status": "EXACT_CERTIFICATE — exact rational audit and strengthened CI assertions pass",
+        "status": "OPEN pending corrected CI confirmation",
         "scope": "The induced map is defined only on the exact kernel of the computed curvature operator; no H1 map is claimed for nonclosed response cochains."
     }
 
