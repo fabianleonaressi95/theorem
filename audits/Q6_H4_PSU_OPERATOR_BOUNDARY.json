@@ -4,9 +4,18 @@
   "original_repository_arrays": {
     "canonical_source": "data/RGS_PSU_all_matrices.npz",
     "basis_transport_source": "data/rgs_188d/RGS_PSU_basis_resolution.npz",
-    "X_shape": [64, 3],
-    "K0_shape": [188, 188],
-    "P_G_shape": [188, 188],
+    "X_shape": [
+      64,
+      3
+    ],
+    "K0_shape": [
+      188,
+      188
+    ],
+    "P_G_shape": [
+      188,
+      188
+    ],
     "K0_and_P_G_standalone_copies": "EXACT_ARRAY_MATCH",
     "coordinate_csv": "MATCHES_CANONICAL_NPZ"
   },
