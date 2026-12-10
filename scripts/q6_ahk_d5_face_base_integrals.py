@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Evaluate the 31 zero-degree face integrals for the A5 Gaussian gap cone.
 
-Dimensions 1 and 2 have closed forms; the full five-face integral is fixed by
-normalization. Proper faces of dimensions 3 and 4 are estimated by independently
-scrambled Sobol integration of the corresponding Gaussian orthant probability.
+Dimensions 1, 2, and 3 have closed arcsine formulas; the full five-face
+integral is fixed by normalization. Only the five dimension-four proper faces
+are estimated by independently scrambled Sobol integration of their
+four-variate Gaussian orthant probabilities.
 The latter are NUMERIC estimates, never interval certificates.
 """
 from __future__ import annotations
