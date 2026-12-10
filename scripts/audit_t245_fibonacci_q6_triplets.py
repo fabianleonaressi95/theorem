@@ -23,6 +23,9 @@ import sympy as sp
 
 from scripts.audits import rgs_q6_oh16_stabilizer_classification as base
 
+EXPECTED_RGS_SHA256 = "a2660035925a63e04e63ba2ccf15496fb2ef76be75dd3ad9c814977324b76aa2"
+EXPECTED_A13_SHA256 = "7ca0cdfeadbe1d693d4f776a5e22d957630b206b842f4b822f3afb578c488922"
+
 
 def compositions_12(n: int) -> list[tuple[int, ...]]:
     if n < 1:
@@ -154,6 +157,13 @@ def exact_transporter_indices(source, target, actions):
 
 
 def archive_matrix_application(rgs_bundle: Path, a13_bundle: Path):
+    rgs_hash = hashlib.sha256(rgs_bundle.read_bytes()).hexdigest()
+    a13_hash = hashlib.sha256(a13_bundle.read_bytes()).hexdigest()
+    if rgs_hash != EXPECTED_RGS_SHA256 or a13_hash != EXPECTED_A13_SHA256:
+        raise ValueError(
+            "archive SHA-256 mismatch: T245 is pinned to the two bundles "
+            "used by the existing exact stabilizer certificate"
+        )
     with zipfile.ZipFile(rgs_bundle) as z:
         JA = np.load(z.open("J_A.npy"), allow_pickle=False)
         JB = np.load(z.open("J_B.npy"), allow_pickle=False)
@@ -221,8 +231,8 @@ def archive_matrix_application(rgs_bundle: Path, a13_bundle: Path):
     return {
         "status": "ARCHIVE_BACKED_EXACT_DYADIC_TRANSPORTER_TEST",
         "archive_sha256": {
-            "rgs_bundle": hashlib.sha256(rgs_bundle.read_bytes()).hexdigest(),
-            "a13_bundle": hashlib.sha256(a13_bundle.read_bytes()).hexdigest(),
+            "rgs_bundle": rgs_hash,
+            "a13_bundle": a13_hash,
         },
         "group_order": len(G),
         "actual_archived_triplets": {
