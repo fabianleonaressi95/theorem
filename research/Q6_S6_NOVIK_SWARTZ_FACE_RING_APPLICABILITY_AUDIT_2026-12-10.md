@@ -175,4 +175,5 @@ There is also a useful grading obstruction to an unqualified AHK identification.
 - Karim Adiprasito, “Combinatorial Lefschetz Theorems Beyond Positivity,” Theorem 9.2 and §9.3. https://arxiv.org/abs/1812.10454
 - Q6 target and railway-degree audit: `research/Q6_THEOREM_9_2_TARGET_AND_RAILWAY_DEGREE_AUDIT_2026-12-09.md`
 - Q6 face-centre republic audit: `research/Q6_FACE_CENTRE_HEREDITARY_REPUBLIC_2026-12-09.md`
+- Formal theorem card for the exact S6 l.s.o.p. and Gorenstein consequence: `theorems/Q6_S6_ARTINIAN_GORENSTEIN_LSOP_THEOREM.md`
 - Q6 ambient AHK quotient: `theorems/Q6_AHK_GIESLER_AMBIENT_COHOMOLOGY_BRIDGE.md`
