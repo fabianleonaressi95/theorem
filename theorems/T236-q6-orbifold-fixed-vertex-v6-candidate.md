@@ -19,6 +19,11 @@ where \(A=1'\otimes\det\) is the \(1'x-\) constituent in T201 and \(B\) is the s
 
 The audit constructs integral \(6\times6\) matrices for \(V_6\), checks the representation law on every group element against a generating set, and obtains exact integer character values. The exact character norm is \(4608/4608=1\), proving irreducibility; the Frobenius–Schur indicator is \(4608/4608=+1\).
 
+
+The identification with T201's mixed sector is also exact at the character level. The 7D contrast representation on one 8-vertex factor decomposes pointwise as \(A\oplus B\oplus C\), with \(C=3'x-\). Hence the 49D mixed sector has the tensor-product character on \(B_3\times B_3\), with the corresponding block-swap trace on the other coset. The exact inner product \(\langle\chi_{V_6},\chi_{V_{11}}\rangle_G=1\) proves that this induced 6D module occurs exactly once in the mixed sector.
+
+Moreover, the six-coordinate permutation sign restricts on \(G_0=B_3\times B_3\) to \(\operatorname{sgn}_4(g_1)\operatorname{sgn}_4(g_2)\). Its twist sends the two constituents \(1'x-\boxtimes3x+\) and \(3x+\boxtimes1'x-\) to \(1x-\boxtimes3'x+\) and \(3'x+\boxtimes1x-\), respectively, matching the T201 kernel-side pair.
+
 ## Fixed-vertex sector modules and multiplicity
 
 For a class representative \(g\), put \(C=C_G(g)\) and \(W_g=\mathbb Q[X^g]\), with \(C\) acting by permutation on the fixed vertices. The exact multiplicity is computed by Frobenius reciprocity:
