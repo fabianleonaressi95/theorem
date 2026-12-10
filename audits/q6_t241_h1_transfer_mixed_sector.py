@@ -180,7 +180,7 @@ def audit():
         "full_T201_group_order": 4608,
         "T201_group_preserving_Johnson_vertices": 144,
         "T228_face_stabilizer_inside_that_group": 4,
-        "common_stabilizer": "V4 = <global_complement, simultaneous coordinate swaps (1 2)(4 6)>",
+        "common_stabilizer": "V4 = <global_complement, simultaneous coordinate swaps (2 3)(4 6)> in one-based indexing",
         "stabilizer_element_order": ["identity", "complement", "tau", "complement_tau"],
         "chain_traces_C0_C1_C2": chain_traces,
         "H1_character": h1_character,
