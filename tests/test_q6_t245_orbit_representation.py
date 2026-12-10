@@ -1,44 +1,38 @@
-import itertools
 import unittest
 import numpy as np
-import sympy as sp
 
-from scripts.audits.q6_t245_orbit_representation import irreducible_characters
+from scripts.audits.q6_t245_orbit_representation import (
+    certify_orbit_matrix, det_mod, rank_mod_p_witness
+)
 
 
-class T245RepresentationTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        r = sp.Matrix([[-1, 0, 0], [0, 0, 1], [0, -1, 0]])
-        s = sp.diag(-1, -1, 1)
-        z = -sp.eye(3)
-        cls.group = []
-        for a, b, c in itertools.product(range(4), range(2), range(2)):
-            S = (r ** a) * (s ** b) * (z ** c)
-            cls.group.append((np.array(S.tolist(), dtype=int), None))
+class T245ModularCertificateTests(unittest.TestCase):
+    def test_full_rank_minor_mod_prime_is_nonzero(self):
+        A = np.array([[1, 2], [3, 5]], dtype=object)
+        rank, rows, cols = rank_mod_p_witness(A, 101)
+        self.assertEqual(rank, 2)
+        minor = [[A[i, j] for j in cols] for i in rows]
+        self.assertNotEqual(det_mod(minor, 101), 0)
 
-    def test_ten_irreducible_characters_are_orthonormal(self):
-        chars, coords = irreducible_characters(self.group)
-        self.assertEqual(len(chars), 10)
-        self.assertEqual(len(set(coords.values())), 16)
-        names = list(chars)
-        for i, left in enumerate(names):
-            for right in names[i:]:
-                inner = sp.Rational(sum(chars[left][k] * chars[right][k]
-                                        for k in range(16)), 16)
-                self.assertEqual(inner, 1 if left == right else 0)
+    def test_modular_deficiency_is_only_a_lower_bound(self):
+        A = np.array([[1, 2, 3], [2, 4, 6]], dtype=object)
+        rank, _, _ = rank_mod_p_witness(A, 101)
+        self.assertEqual(rank, 1)
+        self.assertLess(rank, A.shape[1])
 
-    def test_regular_character_contains_each_irrep_with_its_dimension(self):
-        chars, _ = irreducible_characters(self.group)
-        regular = [16] + [0] * 15
-        dimensions = {n: (2 if n.startswith("2d_") else 1) for n in chars}
-        multiplicities = {
-            n: sp.Rational(sum(regular[k] * chars[n][k]
-                               for k in range(16)), 16)
-            for n in chars
-        }
-        self.assertTrue(all(multiplicities[n] == dimensions[n] for n in chars))
-        self.assertEqual(sum(dimensions[n] * multiplicities[n] for n in chars), 16)
+    def test_certificate_marks_full_column_rank_exact(self):
+        A = np.array([[1, 2], [3, 5], [7, 11]], dtype=object)
+        result = certify_orbit_matrix(A)
+        self.assertEqual(result["exact_rank"], 2)
+        self.assertEqual(result["status"], "EXACT_CERTIFICATE_FULL_COLUMN_RANK")
+        self.assertNotEqual(result["full_rank_minor_witness"]["determinant_mod_p"], 0)
+
+    def test_certificate_does_not_overclaim_deficient_modular_rank(self):
+        A = np.array([[1, 2, 3], [2, 4, 6]], dtype=object)
+        result = certify_orbit_matrix(A)
+        self.assertIsNone(result["exact_rank"])
+        self.assertEqual(result["status"], "OPEN_RANK_BRACKET")
+        self.assertEqual(result["rank_upper_bound"], 3)
 
 
 if __name__ == "__main__":
