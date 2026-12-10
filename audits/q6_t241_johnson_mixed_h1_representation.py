@@ -83,7 +83,8 @@ def audit():
     B = mixed_basis()
     restriction = sp.zeros(20, 49)
     for i, label in enumerate(labels):
-        restriction[i, :] = B[label, :]
+        for j in range(49):
+            restriction[i, j] = B[label, j]
     restriction_rank = restriction.rank()
     assert restriction_rank == 20
 
