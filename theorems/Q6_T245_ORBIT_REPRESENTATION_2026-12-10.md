@@ -1,7 +1,7 @@
 # T245 — Exact representation decomposition of the Q6 anisotropic orbit hulls
 
 **Date:** 2026-12-10  
-**Status:** MIXED — exact full-rank certificates for five orbit hulls; the joint corrected-edge orbit hull remains OPEN in the interval [95,96].
+**Status:** OPEN — mixed result: five exact full-rank certificates; the joint corrected-edge orbit-hull rank remains in [95,96].
 
 ## 1. Why the six-dimensional seed is not a representation
 
