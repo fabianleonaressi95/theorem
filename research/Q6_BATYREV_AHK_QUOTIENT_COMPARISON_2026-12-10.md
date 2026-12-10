@@ -104,7 +104,67 @@ so \(\phi(1)=0\) as well. Hence this entire degree-one map is zero, not merely r
 
 **Conclusion.** There is no nonzero degree-one map of this coefficient-independent monomial-to-linear-form type that descends through the full logarithmic Jacobian ideal. This does not rule out coefficient-dependent maps, maps from a different Batyrev subquotient, or a correspondence defined through residues, filtrations, or a derived construction.
 
-## 4. What a genuine quotient proof must provide
+## 4. An explicit coefficient-dependent degree-one surjection
+
+The coefficient-independent obstruction above does not prevent a \(K\)-linear map on the degree-one quotient. In fact, a surjection of degree-one vector spaces can be constructed explicitly.
+
+Let
+\[
+q(x)=(1,x_1-b_1,\ldots,x_5-b_5)^T\in\mathbb Z^6.
+\]
+The six degree-one Jacobian relations have coefficient columns \(A_xq(x)\). Choose the six pivot lattice points
+\[
+p_0=b,\qquad
+p_i=b+(e_i-e_{i+1})\quad(1\le i\le5),
+\]
+where the displayed differences are in the first-five-coordinate convention (equivalently, swap adjacent entries \(i-1,i\) of \(b\)). The matrix \(Q=(q(p_0)\ \cdots\ q(p_5))\) is unimodular:
+\[
+Q=\begin{pmatrix}
+1&1&1&1&1&1\\
+0&1&0&0&0&0\\
+0&-1&1&0&0&0\\
+0&0&-1&1&0&0\\
+0&0&0&-1&1&0\\
+0&0&0&0&-1&1
+\end{pmatrix},\qquad \det Q=1.
+\]
+Choose any 57 further lattice points \(s_1,\ldots,s_{57}\), disjoint from the pivots. On the AHK side, the five independent linear relations can be solved for the singleton rays \(x_{\{1\}},\ldots,x_{\{5\}}\); the remaining 57 ray variables \(z_1,\ldots,z_{57}\) form a basis of \(A_{\mathrm{br}}^1\).
+
+Define a \(K\)-linear map on the 2932-dimensional semigroup degree-one space by
+\[
+L(y^{s_j})=z_j,\qquad
+L(y^x)=0\quad(x\notin\{s_j\}\cup\{p_k\}),
+\]
+and
+\[
+L(y^{p_k})=
+-\sum_{j=1}^{57}
+\frac{A_{s_j}}{A_{p_k}}
+\bigl(Q^{-1}q(s_j)\bigr)_k z_j.
+\]
+For each of the six Jacobian relations, its image is zero because, coefficient-by-coefficient in each independent \(A_{s_j}\),
+\[
+A_{s_j}q(s_j)+
+Q\,\operatorname{diag}(A_{p_0},\ldots,A_{p_5})
+\begin{pmatrix}
+-\frac{A_{s_j}}{A_{p_0}}(Q^{-1}q(s_j))_0\\
+\vdots\\
+-\frac{A_{s_j}}{A_{p_5}}(Q^{-1}q(s_j))_5
+\end{pmatrix}=0.
+\]
+Thus \(L\) descends to a well-defined **surjective \(K\)-linear map**
+\[
+\overline L:R_{f_A}^1\twoheadrightarrow A_{\mathrm{br}}^1\otimes_\mathbb Q K.
+\]
+Surjectivity is immediate from the 57 selected monomials, whose images are the chosen target basis.
+
+This construction is exact and coefficient-dependent, but deliberately noncanonical: it depends on the selected 57 lattice points and the six pivots. Most importantly, it is only a degree-one linear map. It has **not** been shown to preserve products, and it does not yet define a graded algebra homomorphism.
+
+The reproducible formula and exact integer/rational verification are implemented in:
+- \`scripts/q6_batyrev_ahk_degree_one_surjection.py\`
+- \`tests/test_q6_batyrev_ahk_degree_one_surjection.py\`
+
+## 5. What a genuine quotient proof must provide
 
 A proposed map
 \[
@@ -122,7 +182,7 @@ must specify all of the following.
 
 A viable computational route is to first construct the degree-one map over the rational-function field, encode the five Jacobian constraints in the AHK quotient basis, and compute exact ranks over a certified fraction-free or modular-with-lifting pipeline. Only after the degree-one map is established should degree-two products and the kernel ideal be generated. Any modular computation must include a nonzero pivot minor and an independent upper bound; floating-point rank is not a proof.
 
-## 5. Immediate next theorem target
+## 6. Immediate next theorem target
 
 The next target is **not** “Batyrev equals AHK.” It is:
 
@@ -130,10 +190,11 @@ The next target is **not** “Batyrev equals AHK.” It is:
 
 The first finite task is to solve the degree-one compatibility problem with coefficients in \(K\), while recording whether the map is required to be canonical under relabelling by \(S_6\). Equivariance is a separate constraint and must not be silently assumed.
 
-## 6. Epistemic boundary
+## 7. Epistemic boundary
 
 - **PROVED:** the two degree-one dimensions differ, so no direct graded isomorphism exists.
-- **PROVED:** no surjection can arise from a coefficient-independent assignment of each degree-one semigroup monomial to a fixed rational linear form in the 62 braid-fan ray variables.
+- **PROVED:** no nonzero degree-one map of the stated coefficient-independent monomial-to-fixed-linear-form type descends through the full logarithmic Jacobian ideal.
+- **PROVED:** a surjective coefficient-dependent (K)-linear map exists in degree one, by the explicit pivot construction above.
 - **OPEN:** existence or nonexistence of a coefficient-dependent graded surjection.
 - **OPEN:** any canonical quotient of the interior module with the required multiplication.
 - **OPEN:** identification of a residue pairing, Lefschetz operator, or top-degree functional across the two constructions.
