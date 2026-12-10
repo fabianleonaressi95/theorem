@@ -5,6 +5,7 @@ import numpy as np
 
 from scripts.q6_ahk_degree5_bergman_gram import (
     compute_gram,
+    distinct_degree_ten_moments,
     gap_exponent_basis,
     gap_precision_matrix,
     gaussian_gap_density_constant,
@@ -20,6 +21,7 @@ class Q6AHKBergmanGramTests(unittest.TestCase):
         self.assertEqual(len({tuple(row) for row in exponents.tolist()}), 126)
         self.assertTrue(np.all(exponents.sum(axis=1) == 5))
         self.assertEqual(math.comb(9, 4), 126)
+        self.assertEqual(len(distinct_degree_ten_moments()), 1001)
 
     def test_exact_gaussian_gap_geometry(self):
         precision = gap_precision_matrix()
