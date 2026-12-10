@@ -21,11 +21,15 @@ class Q6D5FaceBaseIntegralTests(unittest.TestCase):
             math.sqrt(math.pi / (2.0 * (5.0 / 6.0))),
             places=13,
         )
-        self.assertAlmostEqual(
-            exact_face_integral((0, 1)),
-            math.pi * math.sqrt(3.0) / 3.0,
-            places=12,
+        # The bivariate orthant formula is exact: P(X>0)=1/4+asin(rho)/(2pi).
+        import numpy as np
+        c = np.array([[5.0 / 6.0, 2.0 / 3.0], [2.0 / 3.0, 4.0 / 3.0]])
+        cov = np.linalg.inv(c)
+        rho = cov[0, 1] / math.sqrt(cov[0, 0] * cov[1, 1])
+        expected = 2.0 * math.pi / math.sqrt(float(np.linalg.det(c))) * (
+            0.25 + math.asin(float(rho)) / (2.0 * math.pi)
         )
+        self.assertAlmostEqual(exact_face_integral((0, 1)), expected, places=13)
 
     def test_qmc_face_table_is_complete_and_epistemically_labelled(self):
         rows, summary = compute_face_bases(m=8, scrambles=2, seed=1729)
