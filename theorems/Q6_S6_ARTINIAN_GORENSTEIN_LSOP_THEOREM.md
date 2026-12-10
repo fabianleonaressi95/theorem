@@ -70,6 +70,23 @@ The nonpivot monomials give an explicit rational basis of \(A_2\): 6,081 edge mo
 
 This is a theorem-level dimension statement with an explicit degree-two quotient basis. Explicit quotient bases in degrees 0, 1, and 3–7, and multiplication tables in all degrees, have not yet been materialized.
 
+### Degree three: exact dimension and relation rank
+
+The degree-three face-ring monomials split into:
+- 538 cubes (x_v^3);
+- 18,576 repeated-edge monomials (x_u^2x_v) and (x_ux_v^2);
+- 54,832 squarefree triangle monomials.
+
+Thus (dim_{mathbb Q}S_3=73,946). Cohen–Macaulayness and the certified l.s.o.p. give
+[
+\dim_{mathbb Q}A_3=h_3=16,427.
+]
+The degree-three parameter-relation span therefore has exact rational dimension
+[
+73,946-16,427=57,519.
+]
+It has 68,782 displayed generators (	heta_jm), with (m) ranging over the 9,826 degree-two face-ring monomials. This is a theorem-derived exact rank, not a separately computed modular minor. The audit `scripts/audits/q6_ambient_s6_artinian_degree3.py` checks the monomial count and records this proof boundary. An explicit degree-three quotient basis and multiplication matrices remain OPEN.
+
 ## 4. Gorenstein consequence from Novik–Swartz
 
 The complex (Delta_6) is a rational homology 6-sphere. For a connected orientable homology manifold without boundary, Novik–Swartz Theorem 1.3 gives
