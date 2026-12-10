@@ -223,7 +223,7 @@ The next target is **not** “Batyrev equals AHK.” It is:
 
 > Determine whether the universal Batyrev ring (or a canonically specified interior subquotient) admits a coefficient-dependent graded algebra surjection onto the braid-fan AHK Chow ring. If it does, exhibit the map and its kernel; if it does not, prove an obstruction.
 
-The first finite task is to solve the degree-one compatibility problem with coefficients in \(K\), while recording whether the map is required to be canonical under relabelling by \(S_6\). Equivariance is a separate constraint and must not be silently assumed.
+The next structural route is recorded in `research/Q6_BATYREV_AHK_CANONICAL_MODULE_ANNIHILATOR_2026-12-10.md`: search for a degree-one element of the canonical module whose annihilator quotient has the Eulerian Hilbert vector. This is more constrained and more natural than an arbitrary degree-one linear surjection. The pivot map in this note is only a vector-space construction and its degree-two binomial witness proves that it is not multiplicative.
 
 ## 7. Epistemic boundary
 
