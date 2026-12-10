@@ -128,17 +128,19 @@ Q=\begin{pmatrix}
 0&0&0&0&-1&1
 \end{pmatrix},\qquad \det Q=1.
 \]
-Choose any 57 further lattice points \(s_1,\ldots,s_{57}\), disjoint from the pivots. On the AHK side, the five independent linear relations can be solved for the singleton rays \(x_{\{1\}},\ldots,x_{\{5\}}\); the remaining 57 ray variables \(z_1,\ldots,z_{57}\) form a basis of \(A_{\mathrm{br}}^1\).
+Choose any 57 further lattice points \(s_0,\ldots,s_{56}\), disjoint from the pivots. On the AHK side, the five independent linear relations can be solved for the singleton rays \(x_{\{1\}},\ldots,x_{\{5\}}\); the remaining 57 ray variables \(z_0,\ldots,z_{56}\) form a basis of \(A_{\mathrm{br}}^1\).
 
 Define a \(K\)-linear map on the 2932-dimensional semigroup degree-one space by
 \[
-L(y^{s_j})=z_j,\qquad
-L(y^x)=0\quad(x\notin\{s_j\}\cup\{p_k\}),
+\begin{aligned}
+L(y^{s_j})&=z_j &&(0\le j\le56),\\
+L(y^x)&=0 &&(x\notin\{s_j\}\cup\{p_k\}),
+\end{aligned}
 \]
 and
 \[
 L(y^{p_k})=
--\sum_{j=1}^{57}
+-\sum_{j=0}^{56}
 \frac{A_{s_j}}{A_{p_k}}
 \bigl(Q^{-1}q(s_j)\bigr)_k z_j.
 \]
@@ -158,7 +160,40 @@ Thus \(L\) descends to a well-defined **surjective \(K\)-linear map**
 \]
 Surjectivity is immediate from the 57 selected monomials, whose images are the chosen target basis.
 
-This construction is exact and coefficient-dependent, but deliberately noncanonical: it depends on the selected 57 lattice points and the six pivots. Most importantly, it is only a degree-one linear map. It has **not** been shown to preserve products, and it does not yet define a graded algebra homomorphism.
+This construction is exact and coefficient-dependent, but deliberately noncanonical: it depends on the selected 57 lattice points and the six pivots. It is only a degree-one linear map, and the particular section just constructed **fails multiplicativity**. The failure is certified by an explicit degree-two binomial.
+
+For the deterministic selection in the script, the two selected source points are
+\[
+s_0=(0,1,2,4,4,4),\qquad
+s_{54}=(0,2,3,2,3,5),
+\]
+and the alternative decomposition is
+\[
+p_0=(0,1,2,3,4,5),\qquad
+v=(0,2,3,3,3,4).
+\]
+They satisfy the exact semigroup relation
+\[
+s_0+s_{54}=p_0+v=(0,3,5,6,7,9).
+\]
+By construction, \(L(y^v)=0\), whereas \(L(y^{s_0})=z_0\) and \(L(y^{s_{54}})=z_{54}\). The corresponding target rays are
+\[
+z_0=x_{\{6\}},\qquad
+z_{54}=x_{\{1,2,4,5,6\}}.
+\]
+These subsets form a chain, hence span a cone of the braid fan. Their product is the class of the associated nonempty invariant codimension-two orbit closure in the projective permutohedral variety, and is nonzero (its intersection with a suitable power of an ample divisor is positive). Therefore
+\[
+L(y^{s_0}y^{s_{54}})=x_{\{6\}}x_{\{1,2,4,5,6\}}\ne0,
+\]
+while
+\[
+L(y^{p_0}y^v)=L(y^{p_0})L(y^v)=0.
+\]
+Since the two source products are the same semigroup monomial, no algebra homomorphism can extend this particular degree-one map.
+
+The counterexample is encoded and regression-tested in the same script and test file. It rules out this chosen linear section, **not** all possible coefficient-dependent degree-one maps or all possible algebra quotients.
+
+
 
 The reproducible formula and exact integer/rational verification are implemented in:
 - \`scripts/q6_batyrev_ahk_degree_one_surjection.py\`
@@ -188,13 +223,13 @@ The next target is **not** “Batyrev equals AHK.” It is:
 
 > Determine whether the universal Batyrev ring (or a canonically specified interior subquotient) admits a coefficient-dependent graded algebra surjection onto the braid-fan AHK Chow ring. If it does, exhibit the map and its kernel; if it does not, prove an obstruction.
 
-The first finite task is to solve the degree-one compatibility problem with coefficients in \(K\), while recording whether the map is required to be canonical under relabelling by \(S_6\). Equivariance is a separate constraint and must not be silently assumed.
+The next structural route is recorded in `research/Q6_BATYREV_AHK_CANONICAL_MODULE_ANNIHILATOR_2026-12-10.md`: search for a degree-one element of the canonical module whose annihilator quotient has the Eulerian Hilbert vector. This is more constrained and more natural than an arbitrary degree-one linear surjection. The pivot map in this note is only a vector-space construction and its degree-two binomial witness proves that it is not multiplicative.
 
 ## 7. Epistemic boundary
 
 - **PROVED:** the two degree-one dimensions differ, so no direct graded isomorphism exists.
 - **PROVED:** no nonzero degree-one map of the stated coefficient-independent monomial-to-fixed-linear-form type descends through the full logarithmic Jacobian ideal.
-- **PROVED:** a surjective coefficient-dependent (K)-linear map exists in degree one, by the explicit pivot construction above.
+- **PROVED:** a surjective coefficient-dependent \\(K\\)-linear map exists in degree one, by the explicit pivot construction above.
 - **OPEN:** existence or nonexistence of a coefficient-dependent graded surjection.
 - **OPEN:** any canonical quotient of the interior module with the required multiplication.
 - **OPEN:** identification of a residue pairing, Lefschetz operator, or top-degree functional across the two constructions.
