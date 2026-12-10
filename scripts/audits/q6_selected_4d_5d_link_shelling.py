@@ -1,14 +1,10 @@
 #!/usr/bin/env python3
-"""Greedy shelling audit for selected Q6 links of dimensions four and five.
+"""Instrumented greedy shelling audit for selected Q6 links of dimensions four and five.
 
-The ambient face sizes 2 and 1 give links of dimensions 4 and 5.
-For each distinct prefix threshold, this script attempts a deterministic
-shelling. A successful order certifies a PL ball; a stalled greedy search
-is inconclusive. Full states are the complete ambient PL spheres.
-
-The incidence index (simplex faces, facets, facet closures and facet-to-
-simplex adjacency) is built once per ambient link and reused at every
-threshold. Threshold states are also generated incrementally.
+Successful simplex orders are exact shelling certificates. Greedy stalls are
+inconclusive. Prefix certificates are extended only after checking every new
+simplex against the exact shelling-intersection criterion; otherwise the
+deterministic full greedy search is rerun.
 """
 from collections import Counter, defaultdict
 from itertools import combinations
@@ -89,7 +85,7 @@ class ShellingIndex:
         return self.faces[candidate].intersection(previous_faces) == expected_intersection
 
     def extend_shelling_order(self, previous_order, additions):
-        """Append new simplices only when each exact shelling test passes."""
+        """Return an extended certificate iff every appended simplex shells."""
         if not previous_order:
             return None
         previous_faces = set()
@@ -106,49 +102,38 @@ class ShellingIndex:
     def greedy_shelling_order(self, selected):
         selected = set(selected)
         if not selected:
-            return 0
+            return ()
         if not selected.issubset(self.faces):
             raise ValueError("selected simplex is not in this link index")
 
         first = min(selected)
         added = {first}
+        order = [first]
         previous_faces = set(self.faces[first])
         frontier = set()
         for facet in self.facets[first]:
             frontier.update(self.face_to_simplices[facet])
         frontier.discard(first)
-        order = [first]
 
         while len(added) < len(selected):
             chosen = None
             for candidate in sorted(frontier - added):
-                shared_facets = (
-                    facet for facet in self.facets[candidate]
-                    if facet in previous_faces
-                )
-                shared = tuple(shared_facets)
-                if not (1 <= len(shared) < self.simplex_size):
-                    continue
-
-                expected_intersection = set()
-                for facet in shared:
-                    expected_intersection.update(self.facet_closures[facet])
-                actual_intersection = self.faces[candidate].intersection(previous_faces)
-                if actual_intersection == expected_intersection:
+                if candidate in selected and self._append_is_shelling(candidate, previous_faces):
                     chosen = candidate
                     break
-
             if chosen is None:
                 return None
-
-            order_length += 1
+            order.append(chosen)
             added.add(chosen)
             previous_faces.update(self.faces[chosen])
             for facet in self.facets[chosen]:
                 frontier.update(self.face_to_simplices[facet])
             frontier.discard(chosen)
+        return tuple(order)
 
-        return order_length
+    def greedy_shelling_length(self, selected):
+        order = self.greedy_shelling_order(selected)
+        return None if order is None else len(order)
 
 
 def greedy_shelling_length(selected):
@@ -158,19 +143,21 @@ def greedy_shelling_length(selected):
 
 
 def audit_selected_4d_5d_link_shellings():
+    audit_started = perf_counter()
     strata = {}
     total_states = 0
 
     for face_size in (2, 1):
         link_dim = 6 - face_size
         links = link_families(face_size)
-        full_states = 0
-        boundary_states = 0
-        shellable_boundary_states = 0
-        stuck_boundary_states = 0
-        shelling_length_histogram = Counter()\n        incremental_reuse_states = 0\n        greedy_fallback_states = 0\n        threshold_seconds = 0.0\n        slowest_links = []
+        full_states = boundary_states = shellable_states = stuck_states = 0
+        shelling_length_histogram = Counter()
+        incremental_reuse_states = greedy_fallback_states = 0
+        shelling_search_seconds = 0.0
+        slowest_links = []
 
         for ambient_face, labelled_facets in links.items():
+            link_started = perf_counter()
             label_to_facets = defaultdict(list)
             for facet, label in labelled_facets:
                 label_to_facets[label].append(facet)
@@ -182,10 +169,11 @@ def audit_selected_4d_5d_link_shellings():
 
             index = ShellingIndex(all_facets)
             selected = set()
+            previous_selected = set()
+            previous_order = None
             for label in sorted(label_to_facets):
                 if label >= 303:
                     continue
-                # At cut=label+1, the selected prefix is precisely labels <= label.
                 selected.update(label_to_facets[label])
                 total_states += 1
                 if not selected:
@@ -195,26 +183,52 @@ def audit_selected_4d_5d_link_shellings():
                     continue
 
                 boundary_states += 1
-                length = index.greedy_shelling_length(selected)
-                if length is None:
-                    stuck_boundary_states += 1
+                new_simplices = selected - previous_selected
+                state_started = perf_counter()
+                order = (
+                    index.extend_shelling_order(previous_order, new_simplices)
+                    if previous_order is not None else None
+                )
+                if order is not None:
+                    incremental_reuse_states += 1
                 else:
-                    shellable_boundary_states += 1
-                    shelling_length_histogram[length] += 1
+                    greedy_fallback_states += 1
+                    order = index.greedy_shelling_order(selected)
+                shelling_search_seconds += perf_counter() - state_started
+                previous_selected = set(selected)
+                previous_order = order
+
+                if order is None:
+                    stuck_states += 1
+                else:
+                    shellable_states += 1
+                    shelling_length_histogram[len(order)] += 1
+
+            slowest_links.append({
+                "ambient_face": list(ambient_face),
+                "seconds": round(perf_counter() - link_started, 6),
+            })
 
         strata[f"link_dimension_{link_dim}"] = {
             "ambient_face_size": face_size,
             "ambient_faces": len(links),
             "full_sphere_states": full_states,
             "proper_selected_states": boundary_states,
-            "greedy_shellable_PL_ball_states": shellable_boundary_states,
-            "greedy_stuck_inconclusive_states": stuck_boundary_states,
-            "shelling_length_histogram": dict(sorted(shelling_length_histogram.items())),\n            "incremental_reuse_states": incremental_reuse_states,\n            "greedy_fallback_states": greedy_fallback_states,\n            "shelling_search_seconds": round(threshold_seconds, 6),\n            "slowest_ambient_links": sorted(slowest_links, key=lambda x: x["seconds"], reverse=True)[:10],
+            "greedy_shellable_PL_ball_states": shellable_states,
+            "greedy_stuck_inconclusive_states": stuck_states,
+            "shelling_length_histogram": dict(sorted(shelling_length_histogram.items())),
+            "incremental_reuse_states": incremental_reuse_states,
+            "greedy_fallback_states": greedy_fallback_states,
+            "shelling_search_seconds": round(shelling_search_seconds, 6),
+            "slowest_ambient_links": sorted(
+                slowest_links, key=lambda item: item["seconds"], reverse=True
+            )[:10],
         }
 
     return {
         "status": "PASS_Q6_SELECTED_4D_5D_LINK_SHELLING_AUDIT",
-        "total_distinct_threshold_states": total_states,\n        "elapsed_seconds": round(perf_counter() - audit_started, 6),
+        "total_distinct_threshold_states": total_states,
+        "elapsed_seconds": round(perf_counter() - audit_started, 6),
         "strata": strata,
         "scope": (
             "A successful order certifies a selected link is a PL ball by "
