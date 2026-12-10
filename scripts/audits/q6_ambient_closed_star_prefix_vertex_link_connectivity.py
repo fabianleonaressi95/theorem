@@ -22,11 +22,13 @@ class IncrementalDisjointSet:
         self.parent = [-1] * count
         self.size = [1] * count
         self.components = 0
+        self.active = 0
 
     def activate(self, i):
         assert self.parent[i] == -1
         self.parent[i] = i
         self.components += 1
+        self.active += 1
 
     def find(self, x):
         while self.parent[x] != x:
@@ -102,8 +104,7 @@ def audit():
                     "prefix_length": r,
                     "ambient_vertex": x,
                     "link_dimension": 5,
-                    "link_facets": sum(dsu.parent[i] != -1
-                                       for i in range(len(dsu.parent))),
+                    "link_facets": dsu.active,
                     "dual_components": dsu.components,
                 }
             if dsu.components > 1 and first_failure is None:
@@ -113,7 +114,7 @@ def audit():
                     "ambient_vertex": x,
                     "link_dimension": 5,
                     "dual_components": dsu.components,
-                    "link_facets": sum(p != -1 for p in dsu.parent),
+                    "link_facets": dsu.active,
                 }
         tested += 1
 
