@@ -103,7 +103,7 @@ def audit():
     assert [
         row["monomial_type"] for row in basis_rows
     ] == ["square" if u == v else "edge" for u, v in quotient_basis]
-    assert all(u != v for u, v in quotient_basis if u == v) is False
+    assert all(u != v for u, v in quotient_basis)
     return {
         "status": "EXACT_CERTIFICATE",
         "degree": 2,
