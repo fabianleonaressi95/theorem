@@ -115,6 +115,25 @@ Dunque il doppietto minimale sano **non può** sorgere questa geometria. Una \(K
 
 L'audit scripts/audit_psu_anti_twin_matter_ansatz.py è un no-go condizionale per questo proxy, non una derivazione dell'azione PSU fisica.
 
+Il no-go è più forte del solo segno NEC. Il doppietto radiale dà sempre \(p_x-p_y=0\), anche se \(K\) è indefinita. La sorgente ultrastatica ricostruita dalla geometria richiede invece
+\[
+\kappa(p_x-p_y)=-\frac{Rr_0^2}{r^4(R+r)}<0\quad(R>0).
+\]
+Quindi il doppietto radiale non può riprodurre il tensore richiesto neppure accettando un ghost. Occorre un settore con stress toroidale anisotropo (per esempio flusso vettoriale) oppure accoppiamenti non minimali, da derivare da un'azione completa.
+
+Per completezza, il ramo ultrastatico \(N=N_0\) ha sorgente efficace conservata esattamente:
+\[
+\begin{aligned}
+\kappa\rho&=-r_0^2/r^4-1/[r(R+r)],\\
+\kappa p_l&=l^2/[r^3(R+r)],\\
+\kappa p_x&=r_0^2/[r^3(R+r)],\\
+\kappa p_y&=r_0^2/r^4,
+\end{aligned}
+\]
+con \(\kappa(\rho+p_l)=-r_0^2(R+2r)/[r^4(R+r)]<0\) per ogni \(l\) finito. È una ricostruzione esatta della sorgente, non una derivazione microfisica PSU.
+
+L'audit scripts/audit_psu_anti_twin_matter_ansatz.py è un no-go condizionale per questo proxy, non una derivazione dell'azione PSU fisica.
+
 ## 6. Equazioni TEGR e lapse condizionale
 
 Per la convenzione TEGR equivalente a Einstein:
