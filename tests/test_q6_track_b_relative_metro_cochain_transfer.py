@@ -2,7 +2,8 @@ import unittest
 import numpy as np
 
 from scripts.audits.q6_track_b_relative_metro_cochain_transfer import (
-    audit_transfer, build_whitney_extension,
+    audit_prefix_ranks, audit_transfer, build_relative_edge_filtration,
+    build_whitney_extension,
 )
 
 
@@ -20,6 +21,25 @@ class RelativeMetroCochainTransferTests(unittest.TestCase):
         y = np.arange(192, dtype=float)[:, None]
         extended = ops["E1"] @ y
         np.testing.assert_array_equal(extended[:192, 0], y[:, 0])
+
+
+    def test_relative_edge_filtration_and_prefix_restrictions(self):
+        edge_data = build_relative_edge_filtration()
+        self.assertEqual(edge_data["vertex_count"], 6896)
+        self.assertEqual(edge_data["midpoint_edges"].shape, (6592, 2))
+        self.assertEqual(edge_data["edges"].shape, (165440, 2))
+        self.assertEqual(edge_data["prefix_edge_counts"][0], 0)
+        self.assertEqual(edge_data["prefix_edge_counts"][1], 7892)
+        self.assertEqual(edge_data["prefix_edge_counts"][304], 165440)
+
+        rng = np.random.default_rng(20261210)
+        y_q6 = rng.normal(size=(192, 6))
+        report = audit_prefix_ranks(
+            y_q6, edge_data, operators=build_whitney_extension()
+        )
+        self.assertEqual(report["prefix_count"], 305)
+        self.assertEqual(report["rows"][0]["joint_rank"], 0)
+        self.assertEqual(report["Y_TU"].shape, (165440, 6))
 
     def test_report_does_not_claim_metric_isometry(self):
         report = audit_transfer()
