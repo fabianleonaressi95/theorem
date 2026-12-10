@@ -4,7 +4,9 @@
 
 **Critical boundary.** No source incidence table is currently established by the published kernel-64 description. This contract does not manufacture one. The included test fixture is synthetic and is explicitly not evidence about François Mathieu's aggregates.
 
-## 1. Input format
+## 1. Source boundary and input format
+
+The located kernel-64 manuscript passage describes the second proton screening and the enlarged `2ℓ` surface mesh. It does not specify a 64-vertex graph or any square/cube incidence. Consequently, the screening formula must not be used to manufacture a combinatorial structure.
 
 A JSON dataset must contain:
 
