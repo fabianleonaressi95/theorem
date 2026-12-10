@@ -65,27 +65,37 @@ Hence \(H_f=I\) with \(\tau_f\ne0\) is a flat Lorentz connection with nonzero tr
 
 Under an affine frame change \(h_i\) at the base vertex, the loop holonomy is conjugated, \(G_f\mapsto h_iG_fh_i^{-1}\). For \(H_f=I\), this sends \(\tau_f\mapsto L_i\tau_f\); the components depend on the base frame, while vanishing/nonvanishing and the Minkowski norm are invariant under Lorentz frame changes.
 
-## 3. Throat gluing: exact order-two criterion
+## 3. Throat gluing: transition functions versus physical involutions
 
-Let the geometric transition across the throat be an affine map
+For an ordinary atlas gluing between two distinct exterior patches, the transition function
 \[
-G_\Sigma=(\Lambda_\Sigma,b_\Sigma).
+g_{-+}=(\Lambda_{-+},b_{-+})
 \]
-Its square is exactly
+maps the plus-frame description to the minus-frame description. The reverse transition is its inverse,
+\[
+g_{+-}=g_{-+}^{-1}.
+\]
+This inverse-pair condition is the ordinary consistency requirement; it does **not** require the one-way transition function itself to square to the identity. This distinction matters because a coordinate/frame transition is not automatically a physical PSU/Anti-Twin symmetry.
+
+A stronger condition is appropriate only if the model proposes a single affine self-map of an already identified common throat carrier as an actual order-two operation. For
+\[
+G_\Sigma=(\Lambda_\Sigma,b_\Sigma),
+\]
+the affine group law gives
 \[
 G_\Sigma^2=
 (\Lambda_\Sigma^2,
 b_\Sigma+\Lambda_\Sigma b_\Sigma)
 =(\Lambda_\Sigma^2,(I+\Lambda_\Sigma)b_\Sigma).
 \]
-Therefore a genuinely involutive affine seam must satisfy both
+Such a physical affine involution must satisfy
 \[
 \boxed{\Lambda_\Sigma^2=I,\qquad
 (I+\Lambda_\Sigma)b_\Sigma=0.}
 \]
-This is a necessary algebraic matching condition, not a field equation.
+This is an exact algebraic criterion, not a field equation and not a requirement on an ordinary one-way atlas transition.
 
-A useful immediate obstruction follows: if the Lorentz part is the identity, then an order-two seam forces \(b_\Sigma=0\). A nonzero pure translation cannot be an involution. A nonzero translation is compatible with order two only when it lies in the \(-1\)-eigenspace of an involutive Lorentz part. The code tests this condition exactly up to a declared numerical tolerance.
+A useful immediate obstruction follows for this stronger hypothesis: if the Lorentz part is the identity, an order-two affine self-map forces \(b_\Sigma=0\). A nonzero pure translation cannot be an involution. A nonzero translation is compatible with order two only when it lies in the \(-1\)-eigenspace of an involutive Lorentz part. The code tests this candidate self-map criterion; it does not impose it on the unknown atlas transition.
 
 If the gluing reverses spacetime or spatial orientation, its lift to spinors must be specified in the appropriate Pin bundle; an \(SO^+(1,3)\) spin lift cannot silently encode an orientation-reversing transition. The existing local exterior reference tetrads do not yet determine this Pin/Spin seam datum.
 
@@ -113,7 +123,7 @@ Run the following commands:
 The finite tests certify:
 - affine composition and inverse;
 - zero Lorentz curvature with nonzero translational closure defect;
-- the exact affine seam-square criterion;
+- the exact affine self-map square criterion (not imposed on ordinary patch transition functions);
 - impossibility of a nonzero pure-translation involution;
 - compatibility of a nonzero seam translation with an involutive Lorentz part precisely when the translation lies in its \(-1\)-eigenspace.
 
@@ -122,7 +132,7 @@ The finite tests certify:
 | Local exterior \(R(\omega)=0\), explicit \(T\) and \(K\) | **EXACT_CERTIFICATE**, inherited patchwise construction |
 | Affine group composition and inverse | **PROVED**, algebraic identity |
 | Flat Lorentz face can have nonzero translational closure defect | **PROVED**, affine composition |
-| Order-two seam criterion | **PROVED**, algebraic identity |
+| Order-two affine self-map criterion | **PROVED**, algebraic identity; not an atlas-gluing requirement |
 | A globally smooth PSU/Anti-Twin tetrad and seam Pin/Spin lift | **OPEN** |
 | Interface action/current derived from a variational principle | **OPEN** |
 | Six physical involutions on the 64 Q6 aggregates | **OPEN** |
