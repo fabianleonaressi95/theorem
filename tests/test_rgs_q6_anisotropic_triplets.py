@@ -142,3 +142,49 @@ def test_nodal_displacement_to_oriented_edge_cochains_is_line_integral():
         X, np.array([[1, 0]]), U
     )[0]
     assert np.allclose(reversed_value, -Y[0])
+
+
+def test_rank_gram_equivalence_and_separate_sector_whitening():
+    rng = np.random.default_rng(20261210)
+    q, _ = np.linalg.qr(rng.normal(size=(12, 12)))
+    mass = q @ np.diag(np.linspace(0.5, 2.0, 12)) @ q.T
+    stiffness = q @ np.diag(np.linspace(0.0, 3.0, 12)) @ q.T
+    ya = rng.normal(size=(12, 3))
+    yb = rng.normal(size=(12, 3))
+    y = np.column_stack((ya, yb))
+
+    gram_a = ya.T @ mass @ ya
+    gram_b = yb.T @ mass @ yb
+    gram_joint = y.T @ mass @ y
+    assert np.linalg.matrix_rank(ya) == 3
+    assert np.linalg.matrix_rank(yb) == 3
+    assert np.linalg.matrix_rank(y) == 6
+    assert np.linalg.eigvalsh(gram_a).min() > 0
+    assert np.linalg.eigvalsh(gram_b).min() > 0
+    assert np.linalg.eigvalsh(gram_joint).min() > 0
+
+    za = ya @ _invsqrt_spd(gram_a)
+    zb = yb @ _invsqrt_spd(gram_b)
+    z = np.column_stack((za, zb))
+    assert np.allclose(za.T @ mass @ za, np.eye(3), atol=1e-12)
+    assert np.allclose(zb.T @ mass @ zb, np.eye(3), atol=1e-12)
+    h6 = z.T @ stiffness @ z
+    assert np.linalg.eigvalsh((h6 + h6.T) / 2).min() > -1e-12
+
+    # A and B can each have rank three while the joint frame loses rank.
+    yb_overlap = ya.copy()
+    overlap = np.column_stack((ya, yb_overlap))
+    assert np.linalg.matrix_rank(ya) == 3
+    assert np.linalg.matrix_rank(yb_overlap) == 3
+    assert np.linalg.matrix_rank(overlap) == 3
+    assert np.linalg.eigvalsh(overlap.T @ mass @ overlap).min() < 1e-10
+
+
+def test_joint_prefix_rank_is_kernel_triviality():
+    rng = np.random.default_rng(1283)
+    transfer = rng.normal(size=(10, 6))
+    assert np.linalg.matrix_rank(transfer) == 6
+    assert np.linalg.matrix_rank(transfer) == 6  # injective on the six coefficient modes
+    collapsed = transfer.copy()
+    collapsed[:, 5] = collapsed[:, 0] + collapsed[:, 1]
+    assert np.linalg.matrix_rank(collapsed) < 6
