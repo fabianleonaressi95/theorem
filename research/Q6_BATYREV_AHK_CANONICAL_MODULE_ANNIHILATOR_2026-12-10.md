@@ -44,7 +44,7 @@ in degrees \(1,\ldots,6\).
 
 ## 2. Every canonical-module element gives a Gorenstein quotient
 
-For any homogeneous \(\eta\in\omega_{R_{f_A}}^1\), set
+For any nonzero homogeneous \(\eta\in\omega_{R_{f_A}}^1\), set
 \[
 I_\eta=\operatorname{Ann}_{R_{f_A}}(\eta)
 =\{r\in R_{f_A}:r\eta=0\},\qquad
@@ -155,7 +155,7 @@ This is a reformulation of the open existence problem, not a proved identificati
 
 **Epistemic boundary**
 - **PROVED:** the canonical module is the interior semigroup reduction \(D_{\Delta,f_A}\), distinct from the face-quotiented \(R_{\mathrm{Int},f_A}\).
-- **PROVED:** every degree-one canonical-module element defines an Artinian Gorenstein annihilator quotient.
+- **PROVED:** every nonzero degree-one canonical-module element defines an Artinian Gorenstein annihilator quotient.
 - **PROVED:** the AHK comparison requires the boxed Eulerian multiplication-rank profile.
 - **OPEN:** existence of \(\eta\) with that profile.
 - **OPEN:** identification of the resulting quotient with the AHK Chow ring.
