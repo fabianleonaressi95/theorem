@@ -4,9 +4,9 @@
 
 ## 1. Distinct flat rays
 
-For each cell c of Q6^(2), let S(c) be the set of square 2-cells containing c. T246 computes the matroid closure over Q, F(c)=cl_M(S(c)). The incidence set S(c) need not itself be a flat; the audit records the actual closure. Its rank is 15 for vertices, 5 for edges and 1 for squares.
+For each cell c of Q6^(2), let S(c) be the set of square 2-cells containing c. T246 computes the matroid closure over Q, F(c)=cl_M(S(c)), and verifies F(c)=S(c) as sets (without relying on list order). Thus each incidence set is itself a flat, of rank 15 for vertices, 5 for edges and 1 for squares.
 
-T247 checks that the 496 actual closure flats F(c), not the raw incidence sets S(c), are pairwise distinct. Thus the 64 shared vertices, 192 edges and 240 squares determine distinct rays in the maximal nested-set fan. Every full flag v<e<q gives a strict chain F(q)<F(e)<F(v). The four strata F(q), F(e) minus F(q), F(v) minus F(e), and E minus F(v) are all nonempty. Their indicator vectors prove that the three nested-set ray generators are linearly independent modulo the all-ones vector.
+T247 checks that the 496 closure flats F(c) are pairwise distinct; T246 independently certifies that these equal the incidence sets S(c). Thus the 64 shared vertices, 192 edges and 240 squares determine distinct rays in the maximal nested-set fan. Every full flag v<e<q gives a strict chain F(q)<F(e)<F(v). The four strata F(q), F(e) minus F(q), F(v) minus F(e), and E minus F(v) are all nonempty. Their indicator vectors prove that the three nested-set ray generators are linearly independent modulo the all-ones vector.
 
 ## 2. Injectivity on one sheet
 
