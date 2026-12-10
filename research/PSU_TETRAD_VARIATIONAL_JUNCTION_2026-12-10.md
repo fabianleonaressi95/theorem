@@ -47,16 +47,20 @@ The first variation on each side has the form
 
 ## 3. Distributional junction equation
 
-Choose a common normal \(n\) directed from \(M_-\) to \(M_+\), and define \([X]=X_+-X_-\). With the interface Euler derivative oriented consistently with this jump, stationarity gives
+Choose a common normal \(n\) directed from \(M_-\) to \(M_+\), and define \([X]=X_+-X_-\). The outward normal of \(M_-\) at \(\Sigma\) is \(+n\), while that of \(M_+\) is \(-n\). Therefore the sum of the two gravitational boundary variations is
 \[
-\boxed{
-[n_\mu\Pi_a{}^{\mu i}]
-+\frac{\delta S_\Sigma}{\delta e^a{}_i}=0.
-}\tag{J}
+-\int_\Sigma d^3y\,[n_\mu\Pi_a{}^{\mu i}]\,\delta e^a{}_i.
 \]
+Adding the interface variation \(+\int_\Sigma(\delta S_\Sigma/\delta e^a{}_i)\delta e^a{}_i\), stationarity gives
+\[
+\boxed{[n_\mu\Pi_a{}^{\mu i}]
+-\frac{\delta S_\Sigma}{\delta e^a{}_i}=0.}\tag{J}
+\]
+This is the distributional Euler–Lagrange identity for the chosen common normal and jump convention.
+
 Define the surface stress by
 \[
-\tau_a{}^i:=-\frac1{\sqrt{|h|}}
+\tau_a{}^i:=+\frac1{\sqrt{|h|}}
 \frac{\delta S_\Sigma}{\delta e^a{}_i}.
 \]
 Then
@@ -64,7 +68,7 @@ Then
 \boxed{[n_\mu\Pi_a{}^{\mu i}]
 =\sqrt{|h|}\,\tau_a{}^i.}\tag{J'}
 \]
-If \(S_\Sigma=0\), the canonical coframe flux is continuous. A nonzero jump must be supported by the surface variation. Reversing the jump convention reverses both sides; the convention above is fixed for this note.
+If \(S_\Sigma=0\), the canonical coframe flux is continuous. A nonzero jump must be supported by the surface variation. Reversing the jump convention reverses both sides.
 
 This is the distributional Euler–Lagrange condition for the displayed first-order action, assuming the induced tetrad variation is common on both sides and no additional boundary term changes the canonical momentum.
 
