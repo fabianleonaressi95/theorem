@@ -340,8 +340,7 @@ def count_rank5_graphic_flats() -> dict:
                 continue
             available = all_vertices ^ (left | right)
             count_3_3_2 += sum(
-                1 for edge in edges if not (available & edge) == 0
-                and (available & edge) == edge
+                1 for edge in edges if (available & edge) == edge
             )
 
     count_3_2_2_2 = sum(
