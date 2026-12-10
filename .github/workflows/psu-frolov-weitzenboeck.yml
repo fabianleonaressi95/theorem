@@ -1,0 +1,32 @@
+name: PSU Frolov Weitzenboeck radial audit
+
+on:
+  push:
+    branches:
+      - "research/psu-frolov-weitzenbock-radial-sector"
+    paths:
+      - "scripts/audit_psu_frolov_weitzenboeck.py"
+      - "tests/test_psu_frolov_weitzenboeck.py"
+      - ".github/workflows/psu-frolov-weitzenboeck.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_psu_frolov_weitzenboeck.py"
+      - "tests/test_psu_frolov_weitzenboeck.py"
+      - ".github/workflows/psu-frolov-weitzenboeck.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-symbolic-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install SymPy
+        run: python -m pip install sympy
+      - name: Run exact audit
+        run: python scripts/audit_psu_frolov_weitzenboeck.py
+      - name: Run unit tests
+        run: python -m unittest tests.test_psu_frolov_weitzenboeck
