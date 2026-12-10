@@ -177,6 +177,24 @@ def spin_rotation(phi: float, sign: float = 1.0) -> dict[int, float]:
     return {0: math.cos(phi/2.0), mask23: sign*math.sin(phi/2.0)}
 
 
+def regularized_spin_transport(r0: float, a: float, hemisphere: str,
+                                chi: float, phi: float) -> dict[int, float]:
+    """Spin lift of the regularized polar parallel frame."""
+    A, _, coeff = throat_connection(r0, a, chi, 0.0)
+    u, v = coeff["u"], coeff["v"]
+    alpha = math.atan(r0*chi/(coeff["rstar"]*math.sqrt(1.0-chi*chi)))
+    mask12, mask13, mask23 = 6, 10, 12
+    Uphi = {
+        0: math.cos(phi/2.0),
+        mask13: -u*math.sin(phi/2.0),
+        mask23: -v*math.sin(phi/2.0),
+    }
+    Uchi = {0: math.cos(alpha/2.0), mask12: math.sin(alpha/2.0)}
+    U = clifford_product(Uphi, Uchi)
+    h = spin_rotation(phi, +1.0 if hemisphere == "north" else -1.0)
+    return clifford_product(h, U)
+
+
 def spin_overlap_transition(phi: float) -> dict[int, float]:
     """Closed Spin lift exp(phi*gamma23) of the 2phi overlap rotation."""
     mask23 = (1 << 2) | (1 << 3)
@@ -223,6 +241,7 @@ def global_patching_audit() -> dict:
     phis = (0.0, 0.7, 1.9, 2.8)
     pole_connection_errors = {}
     pole_transport_errors = {}
+    pole_spin_transport_errors = {}
     for hemisphere in ("north", "south"):
         connection_values = [
             regularized_connection_cartesian(r0, a, hemisphere, eps, phi)
@@ -240,6 +259,14 @@ def global_patching_audit() -> dict:
                       for phi in phis]
         pole_transport_errors[hemisphere] = max(
             maxabs(matadd(transports[i], matscale(-1.0, transports[0])))
+            for i in range(1, len(phis))
+        )
+        spin_transports = [
+            regularized_spin_transport(r0, a, hemisphere, chi, phi)
+            for phi in phis
+        ]
+        pole_spin_transport_errors[hemisphere] = max(
+            clifford_difference_norm(spin_transports[i], spin_transports[0])
             for i in range(1, len(phis))
         )
 
@@ -273,6 +300,8 @@ def global_patching_audit() -> dict:
         "south_pole_cartesian_connection_phi_dependence": pole_connection_errors["south"],
         "north_pole_regularized_transport_phi_dependence": pole_transport_errors["north"],
         "south_pole_regularized_transport_phi_dependence": pole_transport_errors["south"],
+        "north_pole_regularized_spin_transport_phi_dependence": pole_spin_transport_errors["north"],
+        "south_pole_regularized_spin_transport_phi_dependence": pole_spin_transport_errors["south"],
         "seam_transition_overlap_cocycle_errors": overlap_errors,
         "SO3_overlap_identity_at_2pi_error": maxabs(matadd(g2pi, matscale(-1.0, identity()))),
         "Spin_N_chart_2pi_is_minus_identity_error": clifford_difference_norm(spin_n_2pi, minus_identity_clifford),
@@ -338,6 +367,8 @@ if __name__ == "__main__":
     assert patching["south_pole_cartesian_connection_phi_dependence"] < 1e-4
     assert patching["north_pole_regularized_transport_phi_dependence"] < 1e-4
     assert patching["south_pole_regularized_transport_phi_dependence"] < 1e-4
+    assert patching["north_pole_regularized_spin_transport_phi_dependence"] < 1e-4
+    assert patching["south_pole_regularized_spin_transport_phi_dependence"] < 1e-4
     assert max(patching["seam_transition_overlap_cocycle_errors"].values()) < 1e-12
     assert patching["SO3_overlap_identity_at_2pi_error"] < 1e-12
     assert patching["Spin_N_chart_2pi_is_minus_identity_error"] < 1e-12
