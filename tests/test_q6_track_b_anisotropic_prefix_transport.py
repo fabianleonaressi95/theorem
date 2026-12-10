@@ -28,6 +28,22 @@ class PrefixTripletTransportTests(unittest.TestCase):
         report = audit_prefixes(self.y, self.transfer, [p]*305)
         self.assertEqual(report["rows"][0]["joint_status"], "JOINT_SECTOR_DEGENERATE")
         self.assertEqual(report["rows"][0]["A"]["status"], "SECTOR_DEGENERATE")
+    def test_individually_active_but_jointly_dependent_is_not_success(self):
+        y = np.zeros((192, 6)); y[:3, :3] = np.eye(3); y[:3, 3:] = np.eye(3)
+        transfer = np.zeros((3, 192)); transfer[:, :3] = np.eye(3)
+        p = {"rho1": np.eye(3), "M1": np.eye(3), "A1": np.eye(3)}
+        report = audit_prefixes(y, transfer, [p]*305)
+        row = report["rows"][0]
+        self.assertEqual(row["A"]["status"], "ACTIVE")
+        self.assertEqual(row["B"]["status"], "ACTIVE")
+        self.assertEqual(row["joint_rank"], 3)
+        self.assertEqual(row["joint_status"], "JOINT_FRAME_RANK_DEFICIENT")
+        self.assertIsNone(report["first_jointly_active_prefix"])
+    def test_indefinite_mass_is_rejected(self):
+        p = {"rho1": np.eye(6), "M1": np.diag([1.,1.,1.,1.,1.,-1.]),
+             "A1": np.eye(6)}
+        with self.assertRaises(ValueError):
+            audit_prefixes(self.y, self.transfer, [p]*305)
 
 if __name__ == "__main__":
     unittest.main()
