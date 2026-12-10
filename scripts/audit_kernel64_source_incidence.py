@@ -36,6 +36,8 @@ def audit(data: dict) -> dict:
             errors.append(f"invalid vertex record: {item!r}")
     if len(ids) != len(set(ids)):
         errors.append("vertex identifiers are not unique")
+    if len(set(ids)) != 64:
+        errors.append(f"kernel-64 input must contain exactly 64 unique vertices; found {len(set(ids))}")
     vertex_set = set(ids)
 
     raw_edges = data.get("edges")
@@ -99,9 +101,12 @@ def audit(data: dict) -> dict:
                     bipartite = False
 
     # Source faces are supplied as cyclically ordered vertex IDs.
-    raw_faces = data.get("square_faces", [])
-    if not isinstance(raw_faces, list):
-        errors.append("square_faces must be a list")
+    raw_faces = data.get("square_faces")
+    if "square_faces" not in data:
+        errors.append("missing square_faces field: absence is not an explicit empty incidence set")
+        raw_faces = []
+    elif not isinstance(raw_faces, list):
+        errors.append("square_faces must be a list (use [] only when the source explicitly states there are no square faces)")
         raw_faces = []
     face_keys = set()
     edge_face_incidence = {e: 0 for e in edges}
@@ -134,7 +139,9 @@ def audit(data: dict) -> dict:
     n, m = len(vertex_set), len(edges)
     degree_sequence = sorted(len(adjacency[v]) for v in vertex_set)
     report = {
-        "status": "EXACT_CERTIFICATE" if not errors else "INVALID_INPUT",
+        "status": ("EXACT_CERTIFICATE" if not errors else
+                   "INCOMPLETE_SOURCE_DATA" if any("missing square_faces field" in e for e in errors) else
+                   "INVALID_INPUT"),
         "scope": "only the source records supplied to this validator",
         "provenance": provenance,
         "counts": {"vertices": n, "edges": m, "square_faces": len(face_keys)},
