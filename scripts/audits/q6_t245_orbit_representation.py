@@ -178,6 +178,14 @@ def run(rgs_bundle, a13_bundle):
         raise ValueError(f"expected group orders (48,16), got ({len(ambient)},{len(G)})")
     Ds = [vertex_lift(S, p) for S, p in G]
     Ts = [edge_lift(p, edges) for S, p in G]
+    pidx = {tuple(p.tolist()): i for i, (_, p) in enumerate(G)}
+    for i, (_, p) in enumerate(G):
+        for j, (_, q) in enumerate(G):
+            k = pidx[tuple(compose(p, q).tolist())]
+            if not np.array_equal(Ds[k], Ds[j] @ Ds[i]):
+                raise AssertionError("vertex action multiplication law failed")
+            if not np.array_equal(Ts[k], Ts[j] @ Ts[i]):
+                raise AssertionError("edge action multiplication law failed")
     irreps, coords = irreducible_characters(G)
 
     Qz, _ = dyadic_int(Q)
