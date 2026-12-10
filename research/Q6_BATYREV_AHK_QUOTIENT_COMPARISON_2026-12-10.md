@@ -227,7 +227,7 @@ The first finite task is to solve the degree-one compatibility problem with coef
 
 - **PROVED:** the two degree-one dimensions differ, so no direct graded isomorphism exists.
 - **PROVED:** no nonzero degree-one map of the stated coefficient-independent monomial-to-fixed-linear-form type descends through the full logarithmic Jacobian ideal.
-- **PROVED:** a surjective coefficient-dependent (K)-linear map exists in degree one, by the explicit pivot construction above.
+- **PROVED:** a surjective coefficient-dependent \\(K\\)-linear map exists in degree one, by the explicit pivot construction above.
 - **OPEN:** existence or nonexistence of a coefficient-dependent graded surjection.
 - **OPEN:** any canonical quotient of the interior module with the required multiplication.
 - **OPEN:** identification of a residue pairing, Lefschetz operator, or top-degree functional across the two constructions.
