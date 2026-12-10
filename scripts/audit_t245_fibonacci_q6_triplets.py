@@ -159,6 +159,33 @@ def exact_transporter_indices(source, target, actions):
     return found
 
 
+
+def exact_dyadic_matrix(a):
+    """Interpret every stored float64 entry as its exact rational value."""
+    a = np.asarray(a, dtype=np.float64)
+    return sp.Matrix([
+        [sp.Rational(*float(a[i, j]).as_integer_ratio()) for j in range(a.shape[1])]
+        for i in range(a.shape[0])
+    ])
+
+
+def exact_anisotropy(H):
+    """Exact isotropic/traceless decomposition and invariants over Q."""
+    Hs = (H + H.T) / 2
+    mu = sp.trace(Hs) / 3
+    A = Hs - mu * sp.eye(3)
+    I2 = sp.trace(A * A)
+    I3 = A.det()
+    return {
+        "gram_symmetric_exact": [[str(Hs[i, j]) for j in range(3)] for i in range(3)],
+        "isotropic_coefficient_exact": str(mu),
+        "traceless_tensor_exact": [[str(A[i, j]) for j in range(3)] for i in range(3)],
+        "tr_A2_exact": str(I2),
+        "det_A_exact": str(I3),
+        "characteristic_polynomial_exact": f"lambda^3 - ({I2}/2)*lambda - ({I3})",
+        "eigenvalues_numeric": [float(x) for x in np.linalg.eigvalsh(np.array(Hs.evalf(), dtype=float))],
+    }
+
 def archive_matrix_application(rgs_bundle: Path, a13_bundle: Path):
     rgs_hash = hashlib.sha256(rgs_bundle.read_bytes()).hexdigest()
     a13_hash = hashlib.sha256(a13_bundle.read_bytes()).hexdigest()
@@ -217,19 +244,18 @@ def archive_matrix_application(rgs_bundle: Path, a13_bundle: Path):
         "edge_B_to_A": exact_transporter_indices(Y[:, 3:], Y[:, :3], Ts),
     }
 
-    HA = (JA.T @ K0 @ JA + (JA.T @ K0 @ JA).T) / 2
-    HB = (JB.T @ K0 @ JB + (JB.T @ K0 @ JB).T) / 2
-    CAB = JA.T @ K0 @ JB
-    def anisotropy(H):
-        D = H - np.trace(H) * np.eye(3) / 3
-        return {
-            "gram": H.tolist(),
-            "eigenvalues": np.linalg.eigvalsh(H).tolist(),
-            "mean": float(np.trace(H) / 3),
-            "traceless_tensor": D.tolist(),
-            "tr_D2": float(np.trace(D @ D)),
-            "det_D": float(np.linalg.det(D)),
-        }
+    JAq = exact_dyadic_matrix(JA)
+    JBq = exact_dyadic_matrix(JB)
+    K0q = exact_dyadic_matrix(K0)
+    HAq = JAq.T * K0q * JAq
+    HBq = JBq.T * K0q * JBq
+    CABq = JAq.T * K0q * JBq
+    JABq = JAq.row_join(JBq)
+    joint_rank_exact = int(JABq.rank())
+    cross_euclidean_exact = JAq.T * JBq
+
+    def matrix_strings(M):
+        return [[str(M[i, j]) for j in range(M.cols)] for i in range(M.rows)]
 
     return {
         "status": "ARCHIVE_BACKED_EXACT_DYADIC_TRANSPORTER_TEST",
@@ -239,11 +265,11 @@ def archive_matrix_application(rgs_bundle: Path, a13_bundle: Path):
         },
         "group_order": len(G),
         "actual_archived_triplets": {
-            "A": anisotropy(HA),
-            "B": anisotropy(HB),
-            "cross_energy_block_CAB": CAB.tolist(),
-            "euclidean_cross_gram_JATJB": (JA.T @ JB).tolist(),
-            "joint_rank": int(np.linalg.matrix_rank(np.column_stack((JA, JB)), tol=1e-10)),
+            "A": exact_anisotropy(HAq),
+            "B": exact_anisotropy(HBq),
+            "cross_energy_block_CAB_exact": matrix_strings(CABq),
+            "euclidean_cross_gram_JATJB_exact": matrix_strings(cross_euclidean_exact),
+            "joint_rank_exact": joint_rank_exact,
         },
         "exact_transporter_sets": transporters,
         "transporter_counts": {k: len(v) for k, v in transporters.items()},
