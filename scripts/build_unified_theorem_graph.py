@@ -67,7 +67,7 @@ def main() -> int:
                 "relation": "thematic-index-classification",
                 "status": "provisional",
                 "caveat": (
-                    "Added by post-reorg graph sync (2026-11-27); hub parked "
+                    "Added by post-reorg graph sync (2026-12-10); hub parked "
                     "at H-OTHER pending author topic assignment. Filename-only "
                     "index edge, not a proof dependency."
                 ),
@@ -99,7 +99,7 @@ def main() -> int:
         "total_nodes": len(graph["nodes"]),
         "total_edges": len(graph["edges"]),
         "note": (
-            "Synced 27-November-2026 against the post-reorganisation inventory "
+            "Synced 10-December-2026 against the post-reorganisation inventory "
             "(the same card set covered by THEOREM_MASTER_REGISTER). File paths "
             "are stable identifiers; node ids embed unique filename stems, so "
             "duplicated T-prefixes do not collide. Cards added since the "
