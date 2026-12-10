@@ -1,3 +1,4 @@
+import unittest
 import csv
 from pathlib import Path
 
@@ -33,6 +34,7 @@ def test_exact_degree_two_facet_resolution_table():
     assert 23921 - 632 == 23289
 
 
+class GieslerDegreeTwoFacetResolutionTests(unittest.TestCase):
 # unittest (used by the repository CI) does not discover module-level pytest functions.
 import unittest
 
