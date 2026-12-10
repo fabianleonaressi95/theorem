@@ -2,27 +2,26 @@
 
 Date: 2026-12-10
 
-**Status:** \`EXACT_CERTIFICATE\` for the Einstein tensor of the stated metric, its rate-form equations, and the throat source constraints. \`OPEN\` for a physical lapse solution because no PSU–Anti-Twin matter action or stress tensor has been specified.
+**Status:** `EXACT_CERTIFICATE` for the Einstein tensor, global density identity, radial-NEC factorization, and throat constraints of the stated metric. `OPEN` for a physical lapse solution because no PSU–Anti-Twin matter action or stress tensor has been specified.
 
 ## 1. Metric and conventions
 
-Use the 3+1D metric
+Use
 \[
 ds^2=-N(l)^2dt^2+dl^2+H_1(l)^2dx^2+H_2(l)^2dy^2,
 \]
-with \(N,H_1,H_2>0\). Define
+with (N,H_1,H_2>0). Define
 \[
 A=N'/N,\qquad a=H_1'/H_1,\qquad b=H_2'/H_2,
 \]
-and \(X=A'+A^2\), \(Y=a'+a^2\), \(Z=b'+b^2\). We use signature \((-+++)\) and the TEGR normalization dynamically equivalent to
+and (X=A'+A^2), (Y=a'+a^2), (Z=b'+b^2). We use signature ((-+++)) and Einstein-equivalent TEGR normalization
 \[
 G_{\hat a\hat b}=\kappa T_{\hat a\hat b},\qquad \kappa=8\pi G_N>0.
 \]
-A cosmological constant or a different action normalization must be included explicitly; neither is silently absorbed into the source.
 
-## 2. Einstein tensor, derived directly
+## 2. Exact Einstein tensor and field equations
 
-The audit constructs coordinate Christoffel symbols, the Ricci tensor, scalar curvature, and Einstein tensor from the metric, then converts to the orthonormal frame. It independently checks:
+The audit constructs Christoffels, Ricci, scalar curvature and Einstein tensor directly from the metric, then checks the orthonormal components:
 \[
 \boxed{
 \begin{aligned}
@@ -32,7 +31,7 @@ G_{\hat2\hat2}&=Ab+X+Z,\\
 G_{\hat3\hat3}&=Aa+X+Y.
 \end{aligned}}
 \]
-For \(T_{\hat a\hat b}=\operatorname{diag}(\rho,p_l,p_x,p_y)\), the equations are
+Thus for (T_{\hat a\hat b}=\operatorname{diag}(\rho,p_l,p_x,p_y)):
 \[
 \begin{aligned}
 \kappa\rho&=-(a'+b'+a^2+b^2+ab),\\
@@ -42,83 +41,98 @@ For \(T_{\hat a\hat b}=\operatorname{diag}(\rho,p_l,p_x,p_y)\), the equations ar
 \end{aligned}
 \]
 
-## 3. What determines the lapse
+## 3. Global density theorem
 
-Away from \(a+b=0\), the radial equation gives
+For (r(l)=\sqrt{r_0^2+l^2}), (H_1=c_1r), (H_2=c_2(R+r)), with (r_0,R,c_1,c_2>0):
 \[
-\boxed{A=\frac{N'}N=\frac{\kappa p_l-ab}{a+b}.}
+a=\frac{l}{r^2},\qquad b=\frac{l}{r(R+r)}.
 \]
-If \(p_l(l)\) is supplied by a matter model and the quotient is regular, then
+The identities
 \[
-N(l)=N(l_*)\exp\left(\int_{l_*}^{l}
-\frac{\kappa p_l(s)-a(s)b(s)}{a(s)+b(s)}\,ds\right).
+a'+a^2=\frac{r_0^2}{r^4},\qquad
+b'+b^2=\frac{r_0^2}{r^3(R+r)},\qquad
+ab=\frac{l^2}{r^3(R+r)}
 \]
-This is a conditional reconstruction, not yet a PSU solution: \(p_l\) is unknown until the PSU/Anti-Twin matter action and its field equations are specified. The two torus equations and the energy equation are consistency conditions. The source must also obey covariant conservation (the contracted Bianchi identity).
+give
+\[
+\boxed{
+\kappa\rho(l)=-
+\left(\frac{r_0^2}{r(l)^4}
++\frac{1}{r(l)(R+r(l))}\right)<0
+\quad\text{for every finite }l.
+}
+\]
+This is independent of (N(l)). It is therefore impossible to obtain a vacuum solution for this fixed spatial geometry by adjusting the lapse. Any source supporting it must have negative energy density in the static orthonormal frame everywhere at finite (l).
 
-At \(a+b=0\), division is invalid. The undivided radial equation must be imposed. In particular this degeneracy occurs at the symmetric throat, where the radial equation cannot determine \(A\).
+## 4. Radial NEC: exact factorization and lapse threshold
 
-## 4. Exact throat source constraint
+Adding the radial pressure cancels the (ab) term:
+\[
+\kappa(\rho+p_l)
+=A(a+b)-(a'+a^2)-(b'+b^2).
+\]
+Since
+\[
+a+b=\frac{l(R+2r)}{r^2(R+r)},\qquad
+\frac{(a'+a^2)+(b'+b^2)}{a+b}
+=\frac{r_0^2}{lr^2}\quad(l\ne0),
+\]
+we obtain the exact factorization
+\[
+\boxed{
+\kappa(\rho+p_l)=
+(a+b)\left(\frac{N'}N-\frac{r_0^2}{l(r_0^2+l^2)}\right),
+\quad l\ne0.
+}
+\]
+Consequently radial NEC satisfaction requires
+\[
+\frac{N'}N\ge\frac{r_0^2}{l(r_0^2+l^2)}
+\quad(l>0),
+\qquad
+\frac{N'}N\le\frac{r_0^2}{l(r_0^2+l^2)}
+\quad(l<0).
+\]
+For a smooth positive even lapse, (N'/N) is finite near the throat, whereas the threshold behaves as (1/l). The radial NEC is therefore violated not only at (l=0), but throughout some punctured neighborhood on both sides of the throat. This conclusion requires smoothness and positivity of the lapse; no matter equation of state has been assumed.
 
-For
+## 5. Lapse equation and throat constraints
+
+Away from (a+b=0), the radial field equation gives
 \[
-r(l)=\sqrt{r_0^2+l^2},\qquad H_1=c_1r,\qquad H_2=c_2(R+r),
+\frac{N'}N=\frac{\kappa p_l-ab}{a+b}.
 \]
-we have
-\[
-a=\frac{l}{r_0^2+l^2},\quad
-b=\frac{l}{r(R+r)},\quad
-a(0)=b(0)=0,
-\]
-\[
-a'(0)=\frac1{r_0^2},\qquad
-b'(0)=\frac1{r_0(R+r_0)}.
-\]
-For a smooth even positive lapse, \(A(0)=0\) and \(X(0)=N''(0)/N(0)\). Hence
+At the symmetric throat division is invalid. For a smooth even lapse:
 \[
 \boxed{
 \begin{aligned}
-\kappa\rho(0)&=-\frac1{r_0^2}-\frac1{r_0(R+r_0)}
-=-\frac{R+2r_0}{r_0^2(R+r_0)}<0,\\
+\kappa\rho(0)&=-\frac{R+2r_0}{r_0^2(R+r_0)}<0,\\
 \kappa p_l(0)&=0,\\
 \kappa p_x(0)&=\frac{N''(0)}{N(0)}+\frac1{r_0(R+r_0)},\\
 \kappa p_y(0)&=\frac{N''(0)}{N(0)}+\frac1{r_0^2}.
 \end{aligned}}
 \]
-Thus
-\[
-\rho(0)+p_l(0)=\rho(0)<0.
-\]
-The radial NEC is necessarily violated at the throat for this metric ansatz in Einstein-equivalent TEGR. This is a geometric source requirement; it does not prove that the proposed PSU–Anti-Twin matter sector supplies the required stress.
-
-The two torus pressures must satisfy
+The torus pressures obey
 \[
 \kappa(p_x-p_y)(0)=\frac1{r_0(R+r_0)}-\frac1{r_0^2}.
 \]
-Once one of them is known, it fixes \(N''(0)/N(0)\); the other is a consistency check.
 
-## 5. What is still needed
+## 6. What remains open
 
-To obtain a physical \(N(l)\), rather than a family of source-reconstruction metrics, we still need:
-1. the explicit PSU and Anti-Twin matter action, including exchange/coupling terms;
-2. variation with respect to the tetrad and matter fields, yielding \(\rho,p_l,p_x,p_y\);
-3. the precise teleparallel action normalization, boundary term, and any cosmological term;
-4. asymptotic lapse normalization and throat matching/junction data;
-5. conservation and regularity checks, especially at \(a+b=0\).
+A physical (N(l)) still requires the PSU–Anti-Twin matter action and its variation, which must produce all four stresses consistently and satisfy covariant conservation. Boundary normalization at both ends and throat regularity must then be imposed. The exact geometric source reconstruction is not itself a derived PSU matter model.
 
-Until then the exact result is the geometric field-equation system plus a negative-throat-energy requirement—not a solved lapse or closed dynamical solution.
+## 7. Reproducibility and status
 
-## 6. Reproducibility and status
-
-\`\`\`bash
+Run:
+```bash
 python scripts/audit_psu_3p1_t2_field_equations.py
 python -m unittest tests.test_psu_3p1_t2_field_equations
-\`\`\`
+```
 
 | Claim | Status |
 |---|---|
-| Einstein tensor from the stated metric | \`EXACT_CERTIFICATE\` |
-| Four rate-form TEGR/Einstein equations | \`EXACT_CERTIFICATE\` |
-| Radial lapse-rate formula where \(a+b\ne0\) | \`EXACT_CERTIFICATE\`, conditional on known \(p_l\) |
-| Negative throat energy density and radial NEC violation | \`EXACT_CERTIFICATE\` for this ansatz |
-| Physical matter action and stress tensor | \`OPEN\` |
-| Unique physical \(N(l)\) | \`OPEN\` |
+| Einstein tensor from the metric | `EXACT_CERTIFICATE` |
+| Global negative-density identity | `EXACT_CERTIFICATE` |
+| Radial NEC factorization and lapse threshold | `EXACT_CERTIFICATE` |
+| NEC violation near throat for smooth positive even lapse | `PROVED` under stated regularity assumptions |
+| PSU–Anti-Twin matter action and stress tensor | `OPEN` |
+| Unique physical (N(l)) | `OPEN` |
