@@ -36,7 +36,7 @@ A(\Delta_6,\Theta)=S/(\theta_1,\ldots,\theta_7)
 \]
 is finite-dimensional over \(\mathbb Q\). Over the infinite field \(\mathbb Q\), generic choices of seven linear forms are l.s.o.p.'s once the complex and its vertex set are fixed.
 
-Assume the topological gate has been established:
+The topological gate is established for this \\(\\Delta_6\\) by the recursive face-centred triangulation of the cube boundary and its suspension:
 \[
 \widetilde H_i(\Delta_6;\mathbb Q)=
 \begin{cases}
@@ -77,7 +77,7 @@ is Gorenstein. Its socle is one-dimensional and concentrated in degree seven.
 
 **Status:** the ambient combinatorial construction, f/h-vector and codimension-one incidence have an **EXACT_CERTIFICATE** (`scripts/audits/q6_ambient_s6_f_vector.py`). The explicit rational 7×538 l.s.o.p. is also an **EXACT_CERTIFICATE** (`scripts/audits/q6_ambient_s6_lsop.py`): all 46,080 facet restrictions are nonsingular. The degree-two quotient dimension is independently certified by `scripts/audits/q6_ambient_s6_artinian_degree2.py`: a modular rank lower bound 3,745 over \(\mathbb F_{1,000,003}\), combined with the Cohen–Macaulay Hilbert upper bound, gives exact rational rank 3,745 and \(\dim A_2=6,081\). Since the construction is a combinatorial S6, Novik–Swartz gives a **PROVED** Gorenstein conclusion with socle degree seven and zero lower socle. Explicit quotient bases and multiplication matrices in all degrees have not yet been computed.
 
-## 3. What must be checked on the actual repository triangulation
+## 3. Actual repository triangulation and l.s.o.p. certificate
 
 The face-centre republic \(\Gamma\) is a 2-dimensional subcomplex with
 \[
@@ -141,8 +141,8 @@ These dimensions are consequences of the Novik–Swartz formula conditional on t
 
 For the explicit combinatorial S6 and the certified l.s.o.p. above, Novik–Swartz Theorems 1.3–1.4 apply: the lower socle components vanish and the Artinian face-ring reduction is Gorenstein of socle degree seven. This is a proved structural conclusion. It does **not** supply:
 
-- the railway/metro Conditions (1)–(4);
-- the two actual H0/H1 inclusion maps in (5′)–(6′);
+- an explicit finite metro witness for Conditions (1)–(3), together with chain-level certificates for (5′)–(6′); the abstract existence statement is supplied by §9.3. Condition (4), the degree-k envelope identity, is an additional full-railway property and is not listed as a métro gate in §9.3;
+- explicit H0/H1 chain maps for a chosen finite witness in (5′)–(6′);
 - a generic Lefschetz element or any of the four maps
   \[
   \ell^7:A^0\to A^7,\quad
@@ -161,7 +161,7 @@ There is also a useful grading obstruction to an unqualified AHK identification.
 
 **PROVED:** The recursive face-centred triangulation of \(\partial[0,1]^6\) is a combinatorial S5, and its suspension \(\Delta_6\) is a combinatorial S6. The committed rational Vandermonde matrix is an l.s.o.p. by the exact facet-restriction certificate. Novik–Swartz therefore implies that the lower socle ideal is zero and \(A=\mathbb Q[\Delta_6]/(\Theta)\) is Artinian Gorenstein with socle degree seven.
 
-**EXACT_CERTIFICATE:** ambient generator reconstruction, f-vector, h-vector, Euler characteristic, and codimension-one incidence.
+**EXACT_CERTIFICATE:** ambient generator reconstruction, f-vector, h-vector, Euler characteristic, codimension-one incidence, explicit rational l.s.o.p., and the degree-two quotient dimension (rank 3,745; quotient dimension 6,081; pinned pivot digest `277ca6be5fed947fa968dadca20d1c6cfedfc812640932ef05af41b90de11fae`).
 
 **EXACT_CERTIFICATE:** an explicit rational 7×538 l.s.o.p. matrix with every one of its 46,080 facet restrictions verified nonsingular.
 
@@ -176,4 +176,6 @@ There is also a useful grading obstruction to an unqualified AHK identification.
 - Q6 target and railway-degree audit: `research/Q6_THEOREM_9_2_TARGET_AND_RAILWAY_DEGREE_AUDIT_2026-12-09.md`
 - Q6 face-centre republic audit: `research/Q6_FACE_CENTRE_HEREDITARY_REPUBLIC_2026-12-09.md`
 - Formal theorem card for the exact S6 l.s.o.p. and Gorenstein consequence: `theorems/Q6_S6_ARTINIAN_GORENSTEIN_LSOP_THEOREM.md`
+- Degree-two modular rank audit: `scripts/audits/q6_ambient_s6_artinian_degree2.py`
+- Degree-two regression test: `tests/test_q6_ambient_s6_artinian_degree2.py`
 - Q6 ambient AHK quotient: `theorems/Q6_AHK_GIESLER_AMBIENT_COHOMOLOGY_BRIDGE.md`
