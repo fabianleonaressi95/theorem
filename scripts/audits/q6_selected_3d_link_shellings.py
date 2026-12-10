@@ -331,9 +331,6 @@ def audit_selected_3d_link_shellings():
             else:
                 summary["proper_selected_states"] += 1
                 if failed_at is None or end < failed_at:
-                    summary["shelling_certified_3_balls"] += 1
-                else:
-                    summary["unresolved_threshold_states"] += 1
                     summary["fixed_order_shelling_certified_3_balls"] += 1
                     summary["shelling_certified_3_balls"] += 1
                 else:
