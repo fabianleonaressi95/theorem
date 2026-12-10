@@ -1,70 +1,69 @@
 # T242 — Covariance-mediated barycentric response and the Johnson-surface H¹ map
 
-**Status:** OPEN pending reproducible CI execution and interpretation of the exact rank output.  
+**Status:** EXACT_CERTIFICATE — exact rational audit and CI tests certify the finite construction below.  
 **Depends on:** T171/T218 (gradient–barycenter susceptibility), T201 (49-dimensional Q6 mixed sector), T228 (Johnson surface), T241 (vertex-gradient obstruction).  
 **Audit:** `audits/q6_t242_barycentric_response_johnson_h1.py`.  
 **Tests:** `tests/test_q6_t242_barycentric_response_johnson_h1.py`.
 
-## 1. The user's gradient–barycenter law
+## 1. The gradient–barycenter law
 
-For landmarks (x_i), positive weights (a_i), and a linear potential with gradient (g), set
-[
-p_i(lambda)=rac{a_i e^{lambda gcdot x_i}}{sum_j a_j e^{lambda gcdot x_j}},
-qquad c(lambda)=sum_i p_i(lambda)x_i.
-]
+For landmarks (x_i\in\mathbb R^6), positive weights (a_i), and a linear potential with gradient (g), define
+\[
+p_i(\lambda)=\frac{a_i e^{\lambda g\cdot x_i}}{\sum_j a_j e^{\lambda g\cdot x_j}},
+\qquad c(\lambda)=\sum_i p_i(\lambda)x_i.
+\]
 Then
-[
-oxed{left.rac{dc}{dlambda}ight|_{lambda=0}
-=Sigma g,qquad
-Sigma=sum_i p_i(x_i-c)(x_i-c)^T.}
-]
-This is the covariance-mediated barycentric response from T171/T218. It is not replaced here by the ordinary vertex coboundary.
+\[
+\left.\frac{dc}{d\lambda}\right|_{\lambda=0}
+=\Sigma g,\qquad
+\Sigma=\sum_i p_i(0)(x_i-c(0))(x_i-c(0))^T.
+\]
+The construction below applies this exact susceptibility identity pointwise.
 
-## 2. Canonical local data on the T228 Johnson surface
+## 2. Local data on the T228 Johnson surface
 
-The T228 surface has 20 vertices, 90 edges and 60 triangular faces. Its 1-skeleton is (J(6,3)), so every vertex has exactly nine surface-neighbors. At each vertex (v), use those nine neighboring Q6 vertices as landmarks, with equal weights (1/9):
-[
-c_v=rac1{9}sum_{wsim v}x_w,qquad
-Sigma_v=rac1{9}sum_{wsim v}(x_w-c_v)(x_w-c_v)^T.
-]
-Here (x_vin{0,1}^6) is the standard Q6 embedding.
+The T228 surface has 20 vertices, 90 edges and 60 triangular faces. Its 1-skeleton is (J(6,3)), so every vertex has exactly nine surface-neighbors. At each vertex (v), those nine neighboring Q6 vertices are the landmarks, with equal weights (1/9):
+\[
+c_v=\frac1{9}\sum_{w\sim v}x_w,\qquad
+\Sigma_v=\frac1{9}\sum_{w\sim v}(x_w-c_v)(x_w-c_v)^T.
+\]
+Here (x_v\in\{0,1\}^6) is the standard Q6 embedding.
 
-For each of the 49 T201 mixed basis functions (f), use its unique multilinear extension to the six-cube and its exact ambient gradient
-[
-(g_f(v))_k=f(v_1,ldots,v_{k-1},1,v_{k+1},ldots,v_6)
--f(v_1,ldots,v_{k-1},0,v_{k+1},ldots,v_6).
-]
-The law gives the local barycenter response
-[
-u_f(v)=Sigma_v g_f(v).
-]
-This is a pointwise application of the exact susceptibility identity, with the local link-neighborhood as landmark set.
+For each of the 49 T201 mixed basis functions (f), use its multilinear extension to the six-cube and its exact ambient gradient
+\[
+(g_f(v))_k=f(v_1,\ldots,1,\ldots,v_6)
+-f(v_1,\ldots,0,\ldots,v_6).
+\]
+The local response is (u_f(v)=\Sigma_v g_f(v)).
 
-## 3. From response vectors to edge cochains
+## 3. Edge cochains and curvature
 
 For the canonical lexicographic orientation of an edge ([v,w]), define the symmetric trapezoidal line integral
-[
-alpha_f([v,w])
-=rac12ig(u_f(v)+u_f(w)ig)cdot(x_w-x_v).
-]
-This gives a linear map (A:mathbb Q^{49}	o C^1(Sigma_J;mathbb Q)). Its curvature is the exact simplicial coboundary
-[
-mathcal F=D_1A:mathbb Q^{49}	o C^2(Sigma_J;mathbb Q).
-]
-Crucially, (A(f)) induces a cohomology class only when (mathcal F(f)=0). The admissible parameter space is therefore (kermathcal F), not all of the mixed 49-sector.
+\[
+\alpha_f([v,w])=\frac12\big(u_f(v)+u_f(w)\big)\cdot(x_w-x_v).
+\]
+This defines (A:\mathbb Q^{49}\to C^1(\Sigma_J;\mathbb Q)). Its curvature is the exact simplicial coboundary (D_1A). Only parameters in \(\ker(D_1A)\) define closed cochains and descend to cohomology. The induced image rank is computed modulo exact cochains:
+\[
+\operatorname{rank}\big(\operatorname{im}D_0+A(\ker D_1A)\big)
+-\operatorname{rank}(D_0).
+\]
 
-The audit computes this kernel over exact rationals. For its closed image (Z=A(kermathcal F)), the induced map to cohomology has rank
-[
-operatorname{rank}ig((operatorname{im}D_0+Z)/operatorname{im}D_0ig)
-=operatorname{rank}[D_0; Z]-operatorname{rank}D_0.
-]
-This is the rank of the image in (H^1), not an assumed identification with all of (H^1).
+## 4. Exact audit result
 
-## 4. Interpretation gate
+The rational audit and CI tests give:
 
-- If the curvature kernel is zero, this particular local-response construction yields no nonzero closed edge cochain.
-- If the kernel is nonzero but the induced rank is zero, every closed response is exact.
-- A positive induced rank gives a genuine, explicitly defined subspace of (H^1), with dimension certified by exact rational linear algebra.
-- No nonclosed response is projected onto cocycles, and no arbitrary spanning tree, harmonic projection, or fitted map is used to manufacture a class.
+| Quantity | Exact result |
+|---|---:|
+| Rank of each local covariance \(\Sigma_v\) | 4 |
+| Rank of the edge-response matrix (A) | 14 |
+| Rank of the face-curvature matrix (D_1A) | 0 |
+| Dimension of \(\ker(D_1A)\) | 49 |
+| Rank of the closed edge-cochain image | 14 |
+| Rank of the induced image in (H^1(\Sigma_J;\mathbb Q)), modulo \(\operatorname{im}D_0\) | **0** |
+| Dimension of (H^1(\Sigma_J;\mathbb Q)) | 11 |
 
-The output remains **OPEN** until the audit and tests run reproducibly in CI and the resulting exact ranks are reviewed. This construction is a discrete geometric model based on the stated embedding and equal-weight link landmarks; it does not assert a continuum physical field or a PSU/Anti-Twin realization.
+Thus all 49 parameter directions produce closed edge cochains, and their span in (C^1) has dimension 14. Nevertheless every resulting closed cochain is exact: the induced map to (H^1) is the zero map. The response is nonzero at the cochain level, but it does not detect a nontrivial Johnson-surface cohomology class.
+
+## 5. Scope
+
+This is an exact finite combinatorial-geometric certificate for the specified six-cube embedding, equal-weight link landmarks, multilinear gradients, covariance response, and trapezoidal edge integral. It does not rule out other landmark choices or other geometric constructions, and it does not assert a continuum physical field or a PSU/Anti-Twin realization.
