@@ -22,6 +22,10 @@ on:
   pull_request:
     paths:
       - "audits/audit_m3_harmonic_psu_antitwin_effective_action.py"
+      - "audits/psu_kerrlike_spin_connection.py"
+      - "research/PSU_KERRLIKE_RADIAL_SPIN_CONNECTION_2026-12-07.md"
+      - "research/PSU_SPINORIAL_POLAR_TRANSFER_OPERATOR_2026-12-07.md"
+      - "theorems/psu-planck-spin-tetrad-quaternion-bridge.md"
       - "scripts/audits/audit_q6_h4_psu_operator_boundary.py"
       - "scripts/rgs_psu_resolve_basis.py"
       - "tests/test_q6_h4_psu_operator_boundary.py"
