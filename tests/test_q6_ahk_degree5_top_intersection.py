@@ -46,14 +46,33 @@ class Q6AHKDegreeFiveTopIntersectionTests(unittest.TestCase):
         with csv_path.open(newline="", encoding="utf-8") as handle:
             committed = list(csv.DictReader(handle))
         self.assertEqual(len(committed), 126)
-        self.assertEqual(
-            [row["weighted_contribution"] for row in committed],
-            [f"{r['weighted_contribution'].numerator}/{r['weighted_contribution'].denominator}"
-             for r in rows],
-        )
+        expected = []
+        for r in rows:
+            expected.append({
+                "index": str(r["index"]),
+                "exponents": ":".join(map(str, r["exponents"])),
+                "ordered_block_sizes": ":".join(map(str, r["block_sizes"])),
+                "orbit_size": str(r["orbit_size"]),
+                "representative_degree": str(r["representative_degree"]),
+                "degree_coordinate": str(r["degree_coordinate"]),
+                "divisor_expansion_coefficient": (
+                    f"{r['divisor_expansion_coefficient'].numerator}/"
+                    f"{r['divisor_expansion_coefficient'].denominator}"
+                ),
+                "weighted_contribution": (
+                    f"{r['weighted_contribution'].numerator}/"
+                    f"{r['weighted_contribution'].denominator}"
+                ),
+            })
+        self.assertEqual(committed, expected)
         payload = json.loads(json_path.read_text(encoding="utf-8"))
         self.assertEqual(payload["weighted_total"], "155520/1")
+        self.assertEqual(payload["unweighted_sum_of_126_coordinates"], -48)
         self.assertEqual(len(payload["coordinates"]), 126)
+        self.assertEqual(
+            [row["weighted_contribution"] for row in payload["coordinates"]],
+            [row["weighted_contribution"] for row in expected],
+        )
 
 
 if __name__ == "__main__":
