@@ -55,13 +55,13 @@ For each orbit representative, let \(d_{a,b}\) be the recursively computed degre
 \[
 \boxed{t_{a,b}=T(B_{a,b})=o_b\,d_{a,b}.}
 \]
-The complete 126-row CSV vector is committed at data/q6_ahk_degree5_chow_vector.csv and is regenerated/checked by the exact script and regression test, with no floating-point operations:
+The complete 126-row vector is committed in both `data/q6_ahk_degree5_chow_vector.csv` (human-readable table) and `data/q6_ahk_degree5_chow_vector.json` (indexed machine-readable record). The JSON records the canonical basis index, both compositions, orbit size, representative degree, and orbit-sum coordinate for every row. The CSV and JSON are regenerated/checked against the exact script, with no floating-point operations:
 ~~~bash
 python scripts/q6_ahk_degree5_chow_vector.py
 python -m unittest tests.test_q6_ahk_degree5_chow_vector
 ~~~
 
-Regression test: tests/test_q6_ahk_degree5_chow_vector.py. The test compares every committed CSV coordinate with the generated vector.
+Regression test: `tests/test_q6_ahk_degree5_chow_vector.py`. It compares every committed CSV and JSON coordinate with the exact generator, and checks the metadata and checksums. The indexed vector has 126 entries, represents 19,502 monomials, has coordinate sum −48, 55 nonzero entries (28 negative and 27 positive), and ends with the maximal-chain coordinate 720.
 
 ## 3. Independent top-intersection check
 
