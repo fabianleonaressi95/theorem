@@ -166,14 +166,25 @@ def audit():
         "restriction_is_surjective_onto_vertex_cochains": True,
         "block_permutation_group_order": 72,
         "johnson_surface_automorphism_subgroup_order": group_order,
+        "surface_automorphism_permutations": [list(p) for p in valid],
+        "surface_H1_character_values": [int(x) for x in chars_h1],
+        "mixed_sector_character_values": [int(x) for x in chars_mixed],
         "mixed_sector_invariant_under_surface_subgroup": invariant,
         "surface_H1_dimension_over_Q": 11,
         "mixed_H1_character_inner_product": str(hom_dimension),
+        "mixed_sector_C2_eigenspace_dimensions": [
+            int((49 + chars_mixed[1]) // 2),
+            int((49 - chars_mixed[1]) // 2),
+        ],
+        "surface_H1_C2_eigenspace_dimensions": [
+            int((11 + chars_h1[1]) // 2),
+            int((11 - chars_h1[1]) // 2),
+        ],
         "mixed_gradient_rank": exact_gradients.rank(),
         "simplicial_coboundary_rank": D0.rank(),
         "restricted_gradient_is_exact": True,
         "induced_H1_map_from_vertex_gradient_rank": 0,
-        "status": "EXACT_CERTIFICATE for restriction rank and exact-gradient obstruction",
+        "status": "EXACT_CERTIFICATE for restriction, coboundary obstruction, and C2 character calculation",
         "scope": "No canonical nonzero map V11 -> H1 is supplied by vertex restriction followed by simplicial coboundary."
     }
 
