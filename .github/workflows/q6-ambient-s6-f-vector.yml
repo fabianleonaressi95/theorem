@@ -7,11 +7,13 @@ on:
       - "scripts/audits/q6_ambient_s6_lsop.py"
       - "scripts/audits/q6_ambient_s6_artinian_degree2.py"
       - "scripts/audits/q6_ambient_s6_artinian_degree3.py"
+      - "scripts/audits/q6_ambient_s6_artinian_degree3_rank.py"
       - "data/q6_s6_lsop_vandermonde_7x538.csv"
       - "tests/test_q6_ambient_s6_f_vector.py"
       - "tests/test_q6_ambient_s6_lsop.py"
       - "tests/test_q6_ambient_s6_artinian_degree2.py"
       - "tests/test_q6_ambient_s6_artinian_degree3.py"
+      - "tests/test_q6_ambient_s6_artinian_degree3_rank.py"
       - ".github/workflows/q6-ambient-s6-f-vector.yml"
   pull_request:
     paths:
@@ -43,5 +45,7 @@ jobs:
         run: python scripts/audits/q6_ambient_s6_artinian_degree2.py
       - name: Run exact degree-three Hilbert audit
         run: python scripts/audits/q6_ambient_s6_artinian_degree3.py
+      - name: Run modular degree-three rank witness and export basis
+        run: python scripts/audits/q6_ambient_s6_artinian_degree3_rank.py
       - name: Run regression tests
         run: python -m unittest tests.test_q6_ambient_s6_f_vector tests.test_q6_ambient_s6_lsop tests.test_q6_ambient_s6_artinian_degree2 tests.test_q6_ambient_s6_artinian_degree3
