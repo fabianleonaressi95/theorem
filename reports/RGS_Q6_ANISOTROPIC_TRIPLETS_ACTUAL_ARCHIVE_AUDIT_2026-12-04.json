@@ -8,8 +8,8 @@
     "a13_archive": "A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip",
     "a13_archive_sha256": "7ca0cdfeadbe1d693d4f776a5e22d957630b206b842f4b822f3afb578c488922",
     "source_script": "scripts/audit_rgs_q6_anisotropic_triplets.py",
-    "source_script_blob_sha": "ab405edf155812c100607c05dc85e80241fa8bed",
-    "execution_note": "Independent Python replay of the repository's n=1 Q6 refinement, intrinsic FEEC mass assembly, generalized Hodge-1 eigenproblem, and metric-action formulas on the two supplied archives. The archived inputs are hash-identified; producer provenance is not certified."
+    "source_script_blob_sha": "67a9ace70a7ca4d05a2edf617495c89c3051d7be",
+    "execution_note": "Historical replay retained for provenance only. Its direct Q_tangent-row-to-edge identification is invalid and all FEEC-derived values are superseded pending the corrected nodal-vector-field edge-line-integral replay."
   },
   "archive_consistency": {
     "Q_tangent_shape": [
