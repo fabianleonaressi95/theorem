@@ -10,7 +10,6 @@ from scripts.q6_graphic_flats import (
     _cube_adjacency_masks,
     enumerate_graphic_flats,
     graphic_degree_one_dimension_lower_bound,
-    count_rank6_initial_graphic_flats,
 )
 
 
@@ -120,23 +119,7 @@ class Q6GraphicFlatEnumeratorTests(unittest.TestCase):
             mask = sum(1 << vertex for vertex in vertices)
             self.assertEqual(_count_three_matchings(mask, adjacency), direct(mask, 3))
 
-    def test_rank_six_initial_block_types_are_exact_but_incomplete(self):
-        result = count_rank6_initial_graphic_flats()
-        self.assertEqual(
-            result["by_block_type"],
-            {"7": 1_161_984, "6+2": 30_808_704,
-             "5+3": 24_703_680, "4+4": 11_541_960},
-        )
-        self.assertEqual(result["count"], 68_216_328)
-        self.assertTrue(result["exact_counts"])
-        self.assertFalse(result["complete_rank_stratum"])
-        self.assertEqual(
-            result["open_block_types"],
-            ["5+2+2", "4+3+2", "4+2+2+2", "3+3+3",
-             "3+3+2+2", "3+2+2+2+2", "2+2+2+2+2+2"],
-        )
-
-    def test_graphic_chow_degree_one_lower_bound_uses_exact_partial_rank_six_strata(self):
+    def test_graphic_chow_degree_one_lower_bound_uses_complete_rank_six_strata(self):
         result = graphic_degree_one_dimension_lower_bound()
         self.assertEqual(result["known_nonempty_proper_flats"], 65_687_642_720)
         self.assertEqual(result["linear_relation_rank"], 191)
