@@ -74,6 +74,7 @@ def closed_base(face):
 
 def make_engine(subdivisions, dps):
     mp.iv.dps = dps
+    mp.mp.dps = dps + 12
     four_faces = {}
     for face in itertools.combinations(range(5), 4):
         # Reflection i -> 6-i identifies two pairs; evaluate only three reps.
@@ -135,6 +136,7 @@ def bounds(x, digits):
 
 
 def compute(subdivisions=4096, dps=35, output_dir=Path("data")):
+    mp.mp.dps = dps + 12
     moment, base = make_engine(subdivisions, dps)
     faces = tuple(range(5))
     basis = gap_basis()
