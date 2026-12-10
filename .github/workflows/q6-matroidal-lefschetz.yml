@@ -28,9 +28,14 @@ jobs:
       - name: Generate exact Q6 matroidal Lefschetz input certificate
         run: |
           python scripts/q6_matroidal_lefschetz.py --output q6_matroidal_lefschetz_certificate.json
-      - name: Upload certificate
+      - name: Enumerate low-rank graphic-matroid flats
+        run: |
+          python scripts/q6_graphic_matroid_low_rank_flats.py
+      - name: Upload exact certificates
         uses: actions/upload-artifact@v4
         with:
           name: Q6-MATROIDAL-LEFSCHETZ-INPUT
-          path: q6_matroidal_lefschetz_certificate.json
+          path: |
+            q6_matroidal_lefschetz_certificate.json
+            q6_graphic_matroid_low_rank_flats.json
           retention-days: 90
