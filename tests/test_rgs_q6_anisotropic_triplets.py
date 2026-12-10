@@ -188,3 +188,37 @@ def test_joint_prefix_rank_is_kernel_triviality():
     collapsed = transfer.copy()
     collapsed[:, 5] = collapsed[:, 0] + collapsed[:, 1]
     assert np.linalg.matrix_rank(collapsed) < 6
+
+
+def test_prefix_anisotropy_persistence_bound_certifies_small_perturbations():
+    from scripts.audits.q6_track_b_anisotropic_prefix_transport import (
+        anisotropy_persistence_bound,
+    )
+    reference = np.diag([1.0, 2.0, 4.0])
+    small = reference + np.diag([0.01, -0.01, 0.0])
+    result = anisotropy_persistence_bound(reference, small)
+    assert result["status"] == "CERTIFIED_NONISOTROPIC"
+    assert result["deviatoric_norm_lower_bound"] > 0.0
+    assert result["spectral_spread_lower_bound"] > 0.0
+
+
+def test_prefix_anisotropy_persistence_bound_refuses_large_isotropizing_shift():
+    from scripts.audits.q6_track_b_anisotropic_prefix_transport import (
+        anisotropy_persistence_bound,
+    )
+    reference = np.diag([1.0, 2.0, 4.0])
+    isotropic = 2.0 * np.eye(3)
+    result = anisotropy_persistence_bound(reference, isotropic)
+    assert result["status"] == "NOT_CERTIFIED"
+    assert result["deviatoric_norm_lower_bound"] <= 0.0
+
+
+def test_prefix_anisotropy_bound_ignores_scalar_energy_shift():
+    from scripts.audits.q6_track_b_anisotropic_prefix_transport import (
+        anisotropy_persistence_bound,
+    )
+    reference = np.diag([1.0, 2.0, 4.0])
+    shifted = reference + 100.0 * np.eye(3)
+    result = anisotropy_persistence_bound(reference, shifted)
+    assert result["status"] == "CERTIFIED_NONISOTROPIC"
+    assert np.isclose(result["deviatoric_perturbation_frobenius"], 0.0)
