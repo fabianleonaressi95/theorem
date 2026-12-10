@@ -115,3 +115,23 @@ def audit_prefixes(y_coarse, transfer_1, prefixes, *, expected_prefixes=305,
           "Link connectivity does not recognize PL balls/spheres.",
           "H0/H1 inclusion maps are not certified.",
           "Missing chain maps are OPEN, never a pass."]}
+
+
+def load_archive_source_frame(rgs_bundle, a13_bundle):
+    """Load the original archive-defined Q6 edge frame; never synthesize J_A/J_B."""
+    from scripts.audit_rgs_q6_anisotropic_triplets import _load_archives
+    arrays, q_tangent, _, archived_edges, hashes = _load_archives(
+        rgs_bundle, a13_bundle
+    )
+    ja, jb = (np.asarray(arrays[k], dtype=float) for k in ("J_A", "J_B"))
+    if ja.shape != (188, 3) or jb.shape != (188, 3):
+        raise ValueError("archive triplet frames must both have shape (188, 3)")
+    if np.asarray(q_tangent).shape != (192, 188):
+        raise ValueError("archive Q_tangent must have shape (192, 188)")
+    y = np.asarray(q_tangent) @ np.column_stack((ja, jb))
+    if np.linalg.matrix_rank(y, tol=1e-10) != 6:
+        raise ValueError("archive-defined joint Q6 edge frame has rank below six")
+    return y, {"archive_hashes": hashes,
+               "Q_tangent_shape": list(np.asarray(q_tangent).shape),
+               "J_A_shape": list(ja.shape), "J_B_shape": list(jb.shape),
+               "joint_edge_frame_rank": 6}
