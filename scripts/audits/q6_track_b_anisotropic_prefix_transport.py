@@ -62,6 +62,33 @@ def _sector_summary(y, mass, stiffness, floor, rank_tol):
                                          max(np.linalg.norm(h, "fro"), 1e-30)),
             "H": h.tolist(), "_Z": z}
 
+def load_archive_q6_edge_frame(rgs_bundle, a13_bundle):
+    """Build the Q6 edge frame from the archive nodal displacement modes."""
+    from scripts.audit_rgs_q6_anisotropic_triplets import _load_archives
+    displacement_modes, source = load_archive_displacement_modes(
+        rgs_bundle, a13_bundle
+    )
+    arrays, _, _, oriented_edges, _ = _load_archives(rgs_bundle, a13_bundle)
+    X = np.asarray(arrays["X_Oh_reconstructed"], dtype=float)
+    y = nodal_displacements_to_q6_edge_cochains(
+        X, oriented_edges, displacement_modes
+    )
+    ranks = {
+        "A": _rank(y[:, :3], 1e-10),
+        "B": _rank(y[:, 3:], 1e-10),
+        "joint": _rank(y, 1e-10),
+    }
+    return y, {
+        **source,
+        "nodal_point_cloud_shape": list(X.shape),
+        "oriented_edge_shape": list(np.asarray(oriented_edges).shape),
+        "edge_frame_shape": list(y.shape),
+        "edge_frame_ranks": ranks,
+        "edge_frame_status": "RANK_SIX" if ranks["joint"] == 6 else "RANK_DEFICIENT",
+        "edge_map": "piecewise-linear nodal vector-field line integral",
+    }
+
+
 def audit_prefixes(y_coarse, transfer_1, prefixes, *, expected_prefixes=305,
                    rank_tol=1e-10, gram_floor=1e-12):
     """Audit fixed [Y_A|Y_B] on one common relative filtration."""
