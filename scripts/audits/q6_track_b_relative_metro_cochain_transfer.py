@@ -309,18 +309,53 @@ def audit_prefix_ranks(y_q6, edge_data, *, tolerance=1e-10, operators=None):
 
 
 def audit_archived_prefix_ranks(rgs_bundle, a13_bundle, *, tolerance=1e-10):
-    """Load the corrected nodal-displacement edge frame and transport it to T_U."""
-    from scripts.audits.q6_track_b_anisotropic_prefix_transport import (
-        load_archive_q6_edge_frame,
+    """Load corrected nodal modes, form Q6 edge integrals, and transport to T_U."""
+    from scripts.audit_rgs_q6_anisotropic_triplets import (
+        _load_archives, _edge_order_matches, nodal_vector_field_to_edge_cochains,
     )
-    y_q6, source_metadata = load_archive_q6_edge_frame(rgs_bundle, a13_bundle)
+    from scripts.audit_q6_singular_feec_refinement import build_q6_two_skeleton_refinement
+
+    arrays, q_tangent, _k0b, archived_edges, hashes = _load_archives(
+        rgs_bundle, a13_bundle
+    )
+    ja = np.asarray(arrays["J_A"], dtype=float)
+    jb = np.asarray(arrays["J_B"], dtype=float)
+    if ja.shape != (188, 3) or jb.shape != (188, 3):
+        raise ValueError("archive triplet frames must both have shape (188, 3)")
+    q_tangent = np.asarray(q_tangent, dtype=float)
+    if q_tangent.shape != (192, 188):
+        raise ValueError("Q_tangent must have shape (192, 188)")
+    coarse = build_q6_two_skeleton_refinement(1)
+    if not _edge_order_matches(coarse, archived_edges):
+        raise ValueError("A13 archived edge order does not match the Q6 FEEC order")
+
+    displacement_modes = (
+        q_tangent @ np.column_stack((ja, jb))
+    ).reshape(64, 3, 6)
+    y_q6 = nodal_vector_field_to_edge_cochains(
+        arrays["X_Oh_reconstructed"], np.asarray(archived_edges)[:, :2],
+        displacement_modes,
+    )
     edge_data = build_relative_edge_filtration()
     operators = build_whitney_extension()
     report = audit_prefix_ranks(
         y_q6, edge_data, tolerance=tolerance, operators=operators
     )
     y_tu = report.pop("Y_TU")
-    report["source_metadata"] = source_metadata
+    report["source_metadata"] = {
+        "archive_hashes": hashes,
+        "Q_tangent_shape": list(q_tangent.shape),
+        "Q_tangent_row_semantics": "64 vertex-major Cartesian displacement triples",
+        "J_A_shape": list(ja.shape), "J_B_shape": list(jb.shape),
+        "archived_edge_count": int(len(archived_edges)),
+        "edge_order_matches_Q6_FEEC": True,
+        "line_integral": "0.5*(u_i+u_j) dot (X_j-X_i)",
+        "Q6_edge_frame_ranks": [
+            int(np.linalg.matrix_rank(y_q6[:, :3], tol=tolerance)),
+            int(np.linalg.matrix_rank(y_q6[:, 3:], tol=tolerance)),
+            int(np.linalg.matrix_rank(y_q6, tol=tolerance)),
+        ],
+    }
     report["relative_metro"] = {
         "vertex_count": edge_data["vertex_count"],
         "edge_count": int(len(edge_data["edges"])),
@@ -339,6 +374,7 @@ def audit_archived_prefix_ranks(rgs_bundle, a13_bundle, *, tolerance=1e-10):
         "Y_Q6": y_q6,
         "Y_TU": y_tu,
     }
+
 
 def audit_transfer():
     ops = build_whitney_extension()
