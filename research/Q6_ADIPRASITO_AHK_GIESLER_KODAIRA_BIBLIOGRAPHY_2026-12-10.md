@@ -166,12 +166,12 @@ Before promoting any bridge from one package to another, require:
 | Face-ring CM/socle tools | ESTABLISHED under their hypotheses | Reisner; Hochster; Novik–Swartz | Apply to the exact S6 object and quotient |
 | PL shelling/regular-neighbourhood theory | ESTABLISHED as general theory | Rourke–Sanderson; Pachner | Prove actual Q6 prefix neighbourhood and complement statements |
 | Adiprasito S6 railway and (5′),(6′) | OPEN | Adiprasito gives the theorem and hypotheses | Actual railway plus H0/H1 inclusion maps |
-| S6 Artinian/socle algebra and Lefschetz map | OPEN | Literature gives general frameworks | Define the exact algebra and certify the required map |
+| S6 Artinian face-ring structure | PROVED / EXACT_CERTIFICATE | Combinatorial S6 + Vandermonde l.s.o.p. + Novik–Swartz | Explicit quotient bases, multiplication matrices, degree functional and Lefschetz maps remain OPEN |
 | AHK/Giesler ↔ Adiprasito comparison | OPEN | No cited source supplies this Q6-specific map | Construct and prove a compatible comparison theorem |
 
 ## 6. Immediate research priorities
 
-1. **Novik–Swartz applicability audit:** determine whether the exact S6 triangulated object is a homology manifold without boundary over the chosen field; specify the l.s.o.p., socle and quotient, and compare the resulting algebra with Adiprasito's B^3(M). Do not assume they are identical.
+1. **S6 Artinian algebra computation:** the ambient combinatorial S6 and rational 7×538 Vandermonde l.s.o.p. are now exact certificates. Novik–Swartz proves the resulting Artinian reduction is Gorenstein with Hilbert vector `(1, 531, 6081, 16427, 16427, 6081, 531, 1)`. Next construct explicit quotient bases, multiplication matrices and the degree functional, then compare the resulting algebra with Adiprasito's B^3(M). Do not assume they are identical.
 2. **Batyrev–Cox/Giesler hypothesis audit:** record the precise lattice polytope, nondegeneracy, smooth ample toric closure and grading conventions; distinguish the 2022 KS theorem from the 2023 mixed-Hodge/Jacobian statement.
 3. **AHK–Giesler ring-level gap:** test whether the recorded vector-space/Hodge identifications can be upgraded to a product-compatible map. If not, record a precise obstruction.
 4. **S6 railway remains first bottleneck:** local link shellings do not replace the prefix regular-neighbourhood and H0/H1 injection proofs.
