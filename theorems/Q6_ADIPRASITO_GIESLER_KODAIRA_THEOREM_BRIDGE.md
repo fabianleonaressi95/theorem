@@ -33,7 +33,7 @@ Two Q6 targets must not be mixed:
 | Cubical handlebody double / M3 | d=4, k=2 | Through degree k−2=0: H0 | Earlier 3D handlebody/railway model |
 | Current S6 republic target | d=7, k=3 | Through degree k−2=1: H0 and H1 | Current 6D PL-link and railway programme |
 
-The M3 H0 certificates do not establish the S6 H1 conditions. Likewise, local H1-vanishing in links does not by itself prove injectivity of the actual maps in (5′) and (6′).
+The M3 H0 certificates do not establish the S6 H1 conditions. The abstract S6 injections are guaranteed by the final existence statement in §9.3; local H1-vanishing in links does not by itself provide the explicit chain maps for a finite Q6 witness.
 
 ### 2.1 The railway obligations
 
@@ -42,7 +42,7 @@ For the S6 target the proof obligations include:
 - the §9.3 hereditary octavian metro (abstract existence is supplied by the paper's final §9.3 statement for \(\dim\Gamma\le d/2-1\)); an explicit finite witness and tabula order are still needed for a reproducible repository certificate;
 - Conditions (1)–(3) of the railway construction, including regular-neighbourhood and terminal-link statements;
 - hereditary validity of the local link constructions;
-- the two specified homology inclusions in (5′) and (6′), through H1;
+- the two specified homology inclusions in (5′) and (6′), through H1 (abstract existence is supplied by §9.3; explicit chain maps are still needed for a finite repository witness);
 - the required generic Artinian reductions, socle quotients and Lefschetz element.
 
 **Definition precision:** §7.1 distinguishes a full *railway* (Conditions (1)–(4)) from a *métro* (Conditions (1)–(3)). In §9.3 the manifold métro is specified by Conditions (1)–(3) and (5′)–(6′). Condition (4), the degree-k envelope identity, is an additional full-railway requirement and must not be reported as a necessary métro gate.
@@ -66,7 +66,7 @@ Relevant repository chain (each PR's base branch must be checked when integratin
 - PR #1236: theorem note for the selected 3D shelling criterion.
 - PR #1237: selected 4D/5D link shelling audit; merged into its stacked base branch, not by itself evidence that the full S6 railway is complete.
 
-**Critical limitation:** even if all link dimensions 0–5 are certified and the all-face recognition theorem applies, the conclusion is a PL-manifold-with-boundary statement for the selected complex. The actual railway neighbourhood identities, regularity, complementary-piece identifications, hereditary structure and H0/H1 inclusions remain separate obligations.
+**Critical limitation:** even if all link dimensions 0–5 are certified and the all-face recognition theorem applies, the conclusion is a PL-manifold-with-boundary statement for the selected complex. §9.3 already guarantees abstract existence of the required metro; what remains separate is an explicit finite Q6 witness with its neighbourhood identities, regularity, complementary-piece triangulations, hereditary links and chain-level H0/H1 maps.
 
 ## 4. AHK layer: established toric Lefschetz package
 
@@ -159,8 +159,8 @@ The two paths meet only at a future, explicitly proved comparison theorem; no su
 | Gate | Exact object / decisive test | Current status | Evidence / next obligation |
 |---|---|---|---|
 | PL links | Every nonempty face link of each selected prefix is a PL sphere or ball of the correct dimension | PARTIAL / PR-chain | Complete and reconcile all link-dimension audits; apply the all-face theorem with all hypotheses checked |
-| Railway geometry | Actual N_W U identities, boundary regularity and terminal-link conditions (1)–(3) | OPEN | Construct and prove the codimension-zero metro; do not infer from link recognition alone |
-| Homology | Actual maps in (5′),(6′), S6 target through H1 | OPEN | Compute chain maps for the actual neighbourhood and complement; prove injectivity over the specified coefficients |
+| Railway geometry | §9.3 guarantees an abstract hereditary octavian metro; explicit N_W U identities, boundary regularity and terminal-link triangulations (1)–(3) | PROVED (abstract) / OPEN (explicit) | Produce one finite Q6 witness; do not infer it from link recognition alone |
+| Homology | §9.3 guarantees the abstract H0/H1 injections (5′),(6′); explicit maps for a finite Q6 witness | PROVED (abstract) / OPEN (explicit) | Export chain maps for the chosen neighbourhood and complement; verify injectivity over the specified coefficients |
 | Artinian/socle | S6 face ring after the committed 7-form l.s.o.p.; Hilbert vector and Gorenstein structure | PROVED / EXACT_CERTIFICATE | f/h and l.s.o.p. certificates plus Novik–Swartz; explicit quotient bases, multiplication matrices and degree functional remain OPEN |
 | Lefschetz | Multiplication by the required generic degree-one class on B^k | OPEN for S6 | Exact determinant/rank certificates in the actual S6 algebra |
 | AHK | Rank-six matroid Chow ring, degree and HL/HR | ESTABLISHED in its own object | Existing exact theorem and tests |
@@ -184,8 +184,8 @@ The H1–H4 work may provide an additional physical/geometric realization of the
 ## 8. Prioritized execution plan
 
 1. **Close the PL gate:** poll and archive the exact 4D/5D audit result; complete all-face recognition across dimensions 0–5; keep selected-manifold recognition distinct from regular-neighbourhood identification.
-2. **Construct the actual S6 metro:** prove Conditions (1)–(3), including all prefix and terminal-link statements. This is the geometric bottleneck.
-3. **Prove the two H0/H1 inclusions:** build the actual chain maps for N_{W'}U and its complement in U. Local link Betti numbers are not a substitute.
+2. **Construct an explicit finite S6 metro witness:** abstract existence is guaranteed by §9.3; the repository still needs a common triangulation and verified Conditions (1)–(3) for all prefixes and terminal links.
+3. **Export the two H0/H1 inclusion maps:** build chain matrices for the explicit N_{W'}U and its complement in U. §9.3 gives abstract injectivity; local link Betti numbers are not explicit maps.
 4. **Compute the explicit S6 quotient:** construct rational bases and multiplication tables for the now-fixed face ring/l.s.o.p.; verify the Hilbert vector and degree functional, then audit the biased pairings.
 5. **Prove the S6 Lefschetz map:** exact determinant or rank certificates for the required generic class, with invariance checks.
 6. **Only then attempt an algebraic comparison:** test whether the AHK/Giesler structures provide a model or obstruction. Do not force a map by matching dimensions.
