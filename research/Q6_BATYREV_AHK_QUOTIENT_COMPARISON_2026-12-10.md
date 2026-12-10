@@ -128,7 +128,7 @@ Q=\begin{pmatrix}
 0&0&0&0&-1&1
 \end{pmatrix},\qquad \det Q=1.
 \]
-Choose any 57 further lattice points \(s_1,\ldots,s_{57}\), disjoint from the pivots. On the AHK side, the five independent linear relations can be solved for the singleton rays \(x_{\{1\}},\ldots,x_{\{5\}}\); the remaining 57 ray variables \(z_1,\ldots,z_{57}\) form a basis of \(A_{\mathrm{br}}^1\).
+Choose any 57 further lattice points \(s_0,\ldots,s_{56}\), disjoint from the pivots. On the AHK side, the five independent linear relations can be solved for the singleton rays \(x_{\{1\}},\ldots,x_{\{5\}}\); the remaining 57 ray variables \(z_1,\ldots,z_{57}\) form a basis of \(A_{\mathrm{br}}^1\).
 
 Define a \(K\)-linear map on the 2932-dimensional semigroup degree-one space by
 \[
