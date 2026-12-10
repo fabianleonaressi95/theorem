@@ -2,9 +2,9 @@
 
 **Status: EXACT_CERTIFICATE (for the finite fixed-vertex permutation model only).**  
 **Related work:** T201, T216, T217; Adiprasito H1 issue #1231.  
-**Audit:** \`scripts/audits/audit_q6_h1_orbifold_v6.py\`  
-**Certificate:** \`audits/Q6_H1_ORBIFOLD_V6.json\`  
-**Tests:** \`tests/test_q6_h1_orbifold_v6.py\`
+**Audit:** `scripts/audits/audit_q6_h1_orbifold_v6.py`  
+**Certificate:** `audits/Q6_H1_ORBIFOLD_V6.json`  
+**Tests:** `tests/test_q6_h1_orbifold_v6.py`
 
 ## The certified object
 
