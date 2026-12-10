@@ -93,6 +93,20 @@ It enumerates the nonzero off-diagonal 4-by-4 blocks of each summand and checks 
 
 This is a sharper exact sparsity statement than the previous 540-pair obstruction: it identifies the complete vertex-star coupling that the truncated rough candidate omitted. It is still an operator-level Hodge decomposition, not a Weitzenböck theorem: no claim is made that \(V_A\) is a geometrically canonical rough Laplacian or that \(C_A\) is a zeroth-order curvature endomorphism.
 
+## 4B. Second candidate: complete vertex-star rough energy
+
+A second graph-connection energy is now assembled on the complete incidence graph of edge-cells: two distinct edge-cells are adjacent whenever they share a vertex, whether or not they lie in a common triangular face. Thus the candidate uses all
+\[
+20\binom{9}{2}=720
+\]
+unordered pairs. For a pair \(e,f\) meeting at \(z\), the transport is the two-step coordinate-swap transport from the least vertex of \(f\) to \(z\), then to the least vertex of \(e\). Each pair contributes the squared norm of the transported difference, using the induced rank-four fiber Gram metrics. This defines a symmetric stiffness matrix independently of the Hodge residual.
+
+The corresponding operator \(L_{\mathrm{star}}=G_1^{-1}K_{\mathrm{star}}\) is checked for metric self-adjointness. The audit then tests, without fitting coefficients,
+\[
+\Delta_{A,1}\stackrel{?}{=}L_{\mathrm{star}}+R_{\mathrm{hol}}.
+\]
+The exact residual block count and the equality flag are emitted by the audit and asserted to have the expected data types by the unit tests. A zero residual would certify this specific identity; a nonzero residual leaves T243 OPEN. In either case, support agreement alone is not treated as proof: the matrix entries, metric weights, and transports determine the test.
+
 ## 5. Independent holonomy-curvature candidate
 
 For each edge-cell \(e\), sum the face curvature operators \(I-H_\tau\) over its incident triangular faces \(\tau\), transporting each from the face basepoint to the edge basepoint. In local coordinates this defines a block-diagonal endomorphism \(R_{\rm hol}\) of the 360-dimensional edge-fiber space:
