@@ -12,8 +12,10 @@ on:
   pull_request:
     paths:
       - "scripts/audits/q6_track_b_global_sdr.py"
+      - "scripts/audits/q6_relative_republic_star_separation.py"
       - "scripts/audits/q6_face_centre_hereditary_republic.py"
       - "tests/test_q6_track_b_global_sdr.py"
+      - "tests/test_q6_relative_republic_star_separation.py"
       - ".github/workflows/q6-track-b-global-sdr.yml"
   workflow_dispatch:
 
