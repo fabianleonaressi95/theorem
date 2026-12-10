@@ -86,8 +86,8 @@ def test_gauge_invariant_edge_current_satisfies_discrete_continuity():
     laplacian = gauge_covariant_laplacian(links)
     local_charge_rate = -kappa * np.imag(np.conj(psi) * (laplacian @ psi))
     assert np.allclose(
-        local_charge_rate, q6_current_divergence(current),
-        atol=2e-13, rtol=2e-13
+        local_charge_rate + q6_current_divergence(current),
+        0.0, atol=2e-13, rtol=2e-13
     )
 
 
