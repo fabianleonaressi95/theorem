@@ -41,6 +41,8 @@ jobs:
         run: python scripts/check_theorem_register.py
       - name: Run Q6 permutohedral Batyrev Jacobian tests
         run: python -m unittest tests.test_q6_permutohedral_batyrev_jacobian
+      - name: Run exact Q6 AHK degree-five Chow vector tests
+        run: python -m unittest tests.test_q6_ahk_degree5_chow_vector
       - name: Run exact Q6 AHK degree-five Chow-vector tests
         run: python -m unittest tests.test_q6_ahk_degree5_chow_vector
       - name: Run exact Q6 graphic and cographic flat tests
@@ -67,6 +69,34 @@ jobs:
           git diff --exit-code HEAD -- docs/THEOREM_MASTER_REGISTER.csv docs/THEOREM_MASTER_REGISTER.md
           python - <<'PY'
           import csv
+          import sys
+          from pathlib import Path
+
+          def rows(path):
+              with open(path, newline="", encoding="utf-8") as fh:
+                  return {row["file"]: row for row in csv.DictReader(fh)}
+
+          committed = rows("/tmp/theorem-register.csv")
+          generated = rows("docs/THEOREM_MASTER_REGISTER.csv")
+          if committed != generated:
+              keys = sorted(set(committed) | set(generated))
+              changed = [key for key in keys if committed.get(key) != generated.get(key)]
+              print("CSV semantic differences:", changed)
+              sys.exit(1)
+
+          old_md = Path("/tmp/theorem-register.md").read_text(encoding="utf-8")
+          new_md = Path("docs/THEOREM_MASTER_REGISTER.md").read_text(encoding="utf-8")
+          if old_md != new_md:
+              import difflib
+              print("Markdown register differs from generator output:")
+              print("".join(difflib.unified_diff(
+                  old_md.splitlines(keepends=True),
+                  new_md.splitlines(keepends=True),
+                  fromfile="committed",
+                  tofile="generated",
+              )))
+              sys.exit(1)
+          print(f"Register reproducibility PASS: {len(generated)} records")
           with open("docs/THEOREM_MASTER_REGISTER.csv", newline="", encoding="utf-8") as fh:
               count = sum(1 for _ in csv.DictReader(fh))
           print(f"Register reproducibility PASS: {count} records; generated outputs match HEAD")
