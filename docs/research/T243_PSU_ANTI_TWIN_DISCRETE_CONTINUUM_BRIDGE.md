@@ -1,0 +1,159 @@
+# T243–PSU/Anti-Twin: ponte tra Hodge discreto e dinamica teleparallela
+
+**Status complessivo: OPEN.** Questo documento unifica il percorso discreto e quello continuo, senza identificare connessioni diverse e senza inventare un'azione fisica PSU.
+
+## 1. Catena unica
+
+\[
+\text{Hodge covariante }J(6,3)
+\to \text{trasporto sulle fibre}
+\to \text{connessione interna continua}
+\to \text{tetrade PSU--Anti-Twin}
+\to S_{\rm materia}
+\to T_{\hat a\hat b}
+\to \text{equazioni TEGR}
+\to N(l)
+\to \text{matching Frolov}.
+\]
+
+## 2. Dati discreti T243
+
+Sul complesso \(J(6,3)\), con 20 vertici, 90 archi e 60 facce, le fibre di covarianza hanno rango 4. I trasporti sugli archi sono scambi di coordinate; le 60 olonomie di faccia sono riflessioni esatte con spettro \((1,1,1,-1)\).
+
+\[
+d_A^0:\mathbb Q^{80}\to\mathbb Q^{360},\qquad
+d_A^1:\mathbb Q^{360}\to\mathbb Q^{240},
+\]
+\[
+\Delta_{A,1}=d_A^0(d_A^0)^*+(d_A^1)^*d_A^1.
+\]
+Il termine di stella accoppia tutte le 720 coppie non ordinate di archi incidenti; il termine di faccia ha 180 coppie fuori diagonale.
+
+Per un arco orientato \(u\to v\), basato in \(u\), la divergenza covariante sulle stelle è costruita localmente:
+\[
+(\operatorname{Div}_A x)_u\mathrel{+}=-x_{(u,v)},\qquad
+(\operatorname{Div}_A x)_v\mathrel{+}=T_{uv}^{-1}x_{(u,v)}.
+\]
+L'audit aggiornato verifica \(\operatorname{Div}_A=(d_A^0)^*\) e
+\(d_A^0\operatorname{Div}_A=d_A^0(d_A^0)^*\). Il residuo è il termine di curl sulle facce, con 180 blocchi fuori diagonale: non è un endomorfismo locale diagonale di sola curvatura. **T243 resta OPEN:** la divergenza completa è costruita, non la formula discreta di Weitzenböck.
+
+## 3. Il ponte e la distinzione delle connessioni
+
+Il coframe PSU \(T^2\) è
+\[
+e^a{}_\mu=\operatorname{diag}(N(l),1,H_1(l),H_2(l)),\qquad e=NH_1H_2,
+\]
+\[
+ds^2=-N^2dt^2+dl^2+H_1^2dx^2+H_2^2dy^2.
+\]
+La connessione di Weitzenböck del tetrade è piatta, con torsione non nulla. La connessione interna discreta T243 ha invece olonomia di riflessione su ogni faccia:
+\[
+H_\tau^2=I,\qquad \det H_\tau=-1.
+\]
+Non si possono identificare direttamente i trasporti T243 con la connessione di spin teleparallela: su un loop contrattile la connessione teleparallela piatta ha olonomia identità, mentre qui l'olonomia è una riflessione.
+
+Il ponte coerente è trattare T243 come connessione interna sul doppietto PSU/Anti-Twin, distinta dalla connessione di spin del tetrade. La materia si accoppia al tetrade tramite \(e,g^{\mu\nu}\) e alla connessione interna tramite \(D_\mu\). Un'eventuale identificazione/riduzione dei bundle richiede una mappa di fibre e compatibilità delle olonomie, ancora OPEN.
+
+In un raffinamento, per mappe \(\Psi_v:U_v\to E_{x_v}\), andrebbe dimostrato
+\[
+\Psi_uP_{uv}\Psi_v^{-1}
+=\mathcal P\exp\left(-\int_u^v\mathcal A\right)+O(h^2).
+\]
+È una condizione di convergenza, non un risultato acquisito.
+
+## 4. Azione di prova, correnti e accoppiamento al tetrade
+
+Non essendo ancora specificata l'azione fisica PSU, si introduce solo un proxy efficace condizionale con doppietto reale \(\Phi=(\phi_+,\phi_-)^T\), matrice cinetica \(K(\Phi)\), potenziale \(V(\Phi)\) e connessione interna \(\mathcal A_\mu\):
+\[
+S_m=-\int d^4x\,e\left[
+\frac12K_{AB}g^{\mu\nu}D_\mu\Phi^AD_\nu\Phi^B+V(\Phi)
+\right],\qquad D_\mu\Phi=\partial_\mu\Phi+\mathcal A_\mu\Phi.
+\]
+L'accoppiamento al tetrade avviene tramite \(e\) e
+\(g^{\mu\nu}=\eta^{ab}e_a{}^\mu e_b{}^\nu\). \(\mathcal A_\mu\) è una connessione interna, non la connessione di spin di Weitzenböck.
+
+Per lo scambio \(S(\phi_+,\phi_-)=(\phi_-,\phi_+)\), la simmetria richiede
+\[
+K(S\Phi)=SK(\Phi)S^T,\qquad V(S\Phi)=V(\Phi).
+\]
+Per il caso costante minimo:
+\[
+K=\begin{pmatrix}k_d&k_o\\k_o&k_d\end{pmatrix},\qquad
+\operatorname{spec}K=\{k_d+k_o,k_d-k_o\}.
+\]
+Le correnti sono definite dalle variazioni:
+\[
+\tau_a{}^\mu=e^{-1}\frac{\delta S_m}{\delta e^a{}_\mu},\quad
+j_I^\mu=e^{-1}\frac{\delta S_m}{\delta\mathcal A_\mu^I},\quad
+\mathcal E_A=e^{-1}\frac{\delta S_m}{\delta\Phi^A}.
+\]
+Per un generatore interno \(T_I\), la corrente scalare è
+\[
+j_I^\mu=-K_{AB}D^\mu\Phi^A(T_I\Phi)^B,
+\]
+assorbendo il coupling in \(T_I\).
+
+## 5. Stress tensor e controprova NEC del proxy sano
+
+Per profili statici dipendenti solo da \(l\), in gauge \(\mathcal A_l=0\) e senza campo di forza interno, poniamo
+\[
+X=K_{AB}\phi'^A\phi'^B.
+\]
+La variazione rispetto al tetrade dà
+\[
+\rho=\frac12X+V,\qquad p_l=\frac12X-V,\qquad
+p_x=p_y=-\frac12X-V,
+\]
+quindi \(\rho+p_l=X\). Se \(K\) è positiva semidefinita, \(X\ge0\): il proxy minimale sano soddisfa la NEC radiale.
+
+Il tetrade \(T^2\) fissato richiede invece al throat
+\[
+\kappa(\rho+p_l)(0)
+=-\frac1{r_0^2}-\frac1{r_0(R+r_0)}<0,\qquad \kappa=8\pi G_N.
+\]
+Dunque il doppietto minimale sano **non può** sorgere questa geometria. Una \(K\) indefinita può invertire il segno ma introduce una direzione cinetica fantasma. Accoppiamenti non minimali alla torsione, termini a derivate superiori o altri settori esotici possono cambiare il risultato, ma modificano anche le equazioni gravitazionali e vanno variati dall'azione completa.
+
+L'audit scripts/audit_psu_anti_twin_matter_ansatz.py è un no-go condizionale per questo proxy, non una derivazione dell'azione PSU fisica.
+
+## 6. Equazioni TEGR e lapse condizionale
+
+Per la convenzione TEGR equivalente a Einstein:
+\[
+\begin{aligned}
+\kappa\rho&=-(a'+b'+a^2+b^2+ab),\\
+\kappa p_l&=A(a+b)+ab,\\
+\kappa p_x&=A'+A^2+b'+b^2+Ab,\\
+\kappa p_y&=A'+A^2+a'+a^2+Aa,
+\end{aligned}
+\quad A=N'/N,\quad a=H_1'/H_1,\quad b=H_2'/H_2.
+\]
+Per \(a+b\ne0\):
+\[
+A(l)=\frac{\kappa p_l(l)-a(l)b(l)}{a(l)+b(l)},\qquad
+N(l)=N(l_*)\exp\int_{l_*}^{l}A(s)\,ds.
+\]
+È condizionale a \(p_l\) noto. Al throat \(a+b=0\), quindi va imposta l'equazione non divisa; per una soluzione liscia pari è necessario \(p_l(0)=0\), oltre alla regolarità del quoziente. La geometria impone
+\[
+\rho(0)=-\frac{R+2r_0}{\kappa r_0^2(R+r_0)}<0,\qquad p_l(0)=0.
+\]
+
+Per un settore sorgente alternativo, il matching a due estremi richiede \(N(l)\to N_\pm>0\), integrabilità di \(A\), dati di flusso/corrente e condizioni al contorno per il kernel di Green. Se \(A\) fosse noto:
+\[
+\log\frac{N_+}{N_-}=\int_{-\infty}^{+\infty}A(l)\,dl.
+\]
+È una condizione di matching, non un valore calcolato: sorgente e kernel Frolov restano OPEN.
+
+## 7. Registro degli stati
+
+| Oggetto | Stato |
+|---|---|
+| Supporti, trasporti e olonomie T243 | EXACT_CERTIFICATE per il modello finito |
+| Divergenza covariante completa sulle stelle | EXACT_CERTIFICATE dopo esecuzione dell'audit aggiornato |
+| Formula discreta di Weitzenböck con residuo di ordine zero | OPEN |
+| Identificazione diretta T243–spin connection teleparallela | esclusa dai diversi dati di olonomia |
+| Equazioni TEGR del tetrade \(T^2\) | EXACT_CERTIFICATE |
+| Proxy scalare: stress tensor e no-go NEC sano | EXACT_CERTIFICATE condizionale al proxy |
+| Azione fisica PSU/Anti-Twin | OPEN |
+| Lapse fisico e matching Frolov | OPEN |
+
+Prossime dimostrazioni: (i) termine ruvido discreto indipendente e caratterizzazione del residuo di faccia; (ii) mappa di fibre e connessione interna continua; (iii) gradi di libertà fisici PSU/Anti-Twin e azione, inclusi eventuali termini torsionali; (iv) variazione completa rispetto a tetrade, connessione e materia; (v) NEC, regolarità del throat e matching Frolov ai due estremi.
