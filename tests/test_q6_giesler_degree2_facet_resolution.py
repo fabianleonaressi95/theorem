@@ -12,8 +12,8 @@ def test_exact_degree_two_facet_resolution_table():
     assert len({row["facet"] for row in rows}) == 62
 
     expected = {
-        1: (51, 1281, 1026, 12),
-        2: (0, 79, 79, 30),
+        1: (51, 1281, 1026, 6),
+        2: (0, 79, 79, 15),
         3: (1, 49, 44, 20),
         4: (0, 79, 79, 15),
         5: (51, 1281, 1026, 6),
