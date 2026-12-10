@@ -73,7 +73,7 @@ def make_engine(dps):
         elif k==4:
             P=p4(R)
         elif k==5:
-            return mp.pi**mp.mpf(5)/ (30*mp.sqrt(3))
+            return mp.pi**(mp.mpf(5)/2)/ (30*mp.sqrt(3))
         else:
             raise AssertionError("unsupported face dimension")
         return (2*mp.pi)**(mp.mpf(k)/2)/mp.sqrt(det)*P
@@ -98,8 +98,6 @@ def make_engine(dps):
 def compute(dps=50):
     base,moment=make_engine(dps)
     basis=gap_basis()
-    pref=2*mp.sqrt(3)/(3003*mp.mpf(10)**5*mp.pi**mp.mpf(5)/2)
-    # Correct exponent is pi^(5/2), expressed without binary floats.
     pref=2*mp.sqrt(3)/(3003*mp.mpf(10)**5*mp.pi**(mp.mpf(5)/2))
     G=mp.matrix(126,126)
     for i,a in enumerate(basis):
