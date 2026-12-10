@@ -266,6 +266,7 @@ def audit_selected_3d_link_shellings():
         if not threshold_ends:
             continue
 
+        previous_triangles = set()
         previous_triangle_incidence = defaultdict(int)
         previous_edges = set()
         previous_vertices = set()
@@ -275,7 +276,7 @@ def audit_selected_3d_link_shellings():
                 shared_triangles = [
                     tuple(sorted(face))
                     for face in combinations(tetra, 3)
-                    if previous_triangle_incidence[tuple(sorted(face))] > 0
+                    if tuple(sorted(face)) in previous_triangles
                 ]
                 # In a shelling, the intersection lies in the boundary of
                 # the preceding 3-ball: each shared triangle has one earlier
@@ -315,6 +316,7 @@ def audit_selected_3d_link_shellings():
                     break
 
             for tri in combinations(tetra, 3):
+                previous_triangles.add(tuple(sorted(tri)))
                 previous_triangle_incidence[tuple(sorted(tri))] += 1
             for e in combinations(tetra, 2):
                 previous_edges.add(tuple(sorted(e)))
@@ -354,6 +356,9 @@ def audit_selected_3d_link_shellings():
         else "PARTIAL_SHELLING_CERTIFICATE"
     )
     summary["scope"] = (
+        "A successful fixed-order shelling proves each proper selected "
+        "3-complex is a PL 3-ball. Unresolved states are not classified as "
+        "non-balls; they require a different shelling order or another proof. "
         "A successful fixed-order or backtracking shelling proves each "
         "certified proper selected 3-complex is a PL 3-ball. Unresolved "
         "states are not classified as non-balls; they require a different "
