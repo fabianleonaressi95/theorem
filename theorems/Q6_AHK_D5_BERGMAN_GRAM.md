@@ -301,3 +301,15 @@ python -m unittest tests.test_q6_ahk_d5_face_base_integrals
 The CSV and JSON outputs are deterministic for the specified seed and settings,
 but the 15 QMC values remain `NUMERIC`. The recurrence in Section 4 has not yet
 been propagated to certified degree-ten moments; the Riesz solve remains `OPEN`.
+
+
+## 9. Corrected face-base inventory (2026-12-10)
+
+The face-base evaluator includes the centered trivariate Gaussian orthant identity
+\[\Pr(Y_1,Y_2,Y_3>0)=\frac18+\frac{1}{4\pi}(\arcsin\rho_{12}+\arcsin\rho_{13}+\arcsin\rho_{23}).\]
+
+Accordingly, all five one-dimensional, all ten two-dimensional, and all ten three-dimensional proper-face bases have closed formulas. Together with the normalized full five-dimensional face, the generated 31-row inventory contains **26 EXACT_FORMULA rows and 5 NUMERIC_QMC rows**. The five remaining numerical rows are exactly the five four-dimensional proper faces.
+
+The committed CSV and JSON are regenerated from scripts/q6_ahk_d5_face_base_integrals.py. The regression test checks the 26/5 status split, all 31 faces, and that interval certification and the Riesz coefficient computation remain false. The QMC standard errors for the five four-dimensional rows are empirical scramble errors, not rigorous intervals.
+
+This corrects the earlier inventory paragraph in this document that described the ten three-dimensional faces as QMC-only. No certified 4D orthant probability, degree-ten moment interval, or Riesz coefficient is claimed.
