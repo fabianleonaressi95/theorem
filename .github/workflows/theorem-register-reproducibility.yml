@@ -11,6 +11,16 @@ on:
       - "docs/THEOREM_MASTER_REGISTER.csv"
       - "scripts/build_theorem_register.py"
       - "scripts/check_theorem_register.py"
+      - "scripts/q6_permutohedral_batyrev_jacobian.py"
+      - "tests/test_q6_permutohedral_batyrev_jacobian.py"
+      - "scripts/q6_ahk_degree5_chow_vector.py"
+      - "scripts/q6_graphic_flats.py"
+      - "scripts/q6_rank6_matching_certificate.cpp"
+      - "tests/test_q6_graphic_flats.py"
+      - "tests/test_q6_ahk_degree5_chow_vector.py"
+      - "data/q6_ahk_degree5_chow_vector.csv"
+      - "data/q6_giesler_degree2_facet_resolution.csv"
+      - "tests/test_q6_giesler_degree2_facet_resolution.py"
       - ".github/workflows/theorem-register-reproducibility.yml"
   workflow_dispatch:
 
@@ -29,6 +39,14 @@ jobs:
         run: python scripts/build_theorem_register.py
       - name: Check theorem inventory paths and metadata
         run: python scripts/check_theorem_register.py
+      - name: Run Q6 permutohedral Batyrev Jacobian tests
+        run: python -m unittest tests.test_q6_permutohedral_batyrev_jacobian
+      - name: Run exact Q6 AHK degree-five Chow-vector tests
+        run: python -m unittest tests.test_q6_ahk_degree5_chow_vector
+      - name: Run exact Q6 graphic and cographic flat tests
+        run: python -m unittest tests.test_q6_graphic_flats
+      - name: Run exact Q6 Giesler degree-two facet-resolution tests
+        run: python -m unittest tests.test_q6_giesler_degree2_facet_resolution
       - name: Commit regenerated theorem registers to the same-repository PR branch
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         env:

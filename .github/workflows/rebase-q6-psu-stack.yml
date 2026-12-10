@@ -1,6 +1,14 @@
 name: Q6 PSU stack synchronization
 
 on:
+  push:
+    paths:
+      - ".github/workflows/rebase-q6-psu-stack.yml"
+      - ".github/scripts/synchronize-q6-psu-stack.sh"
+  pull_request:
+    paths:
+      - ".github/workflows/rebase-q6-psu-stack.yml"
+      - ".github/scripts/synchronize-q6-psu-stack.sh"
   workflow_dispatch:
     inputs:
       apply:
