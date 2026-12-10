@@ -116,7 +116,7 @@ def main():
     parser.add_argument("--output", default="q6_matroidal_lefschetz_certificate.json")
     args = parser.parse_args()
     cert = build_certificate()
-    Path(args.output).write_text(json.dumps(cert, indent=2) + "\\n")
+    Path(args.output).write_text(json.dumps(cert, indent=2) + "\n")
     print(json.dumps(cert, indent=2))
 
 
