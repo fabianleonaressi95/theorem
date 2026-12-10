@@ -3,7 +3,11 @@ import unittest
 from pathlib import Path
 
 
-DATA = Path(__file__).resolve().parents[1] / "data" / "q6_giesler_degree2_facet_resolution.csv"
+DATA = (
+    Path(__file__).resolve().parents[1]
+    / "data"
+    / "q6_giesler_degree2_facet_resolution.csv"
+)
 
 
 class TestExactDegreeTwoFacetResolution(unittest.TestCase):
@@ -63,19 +67,20 @@ def test_exact_degree_two_facet_resolution_table():
         group = [row for row in rows if int(row["subset_size"]) == k]
         assert len(group) == multiplicity
         assert {
-            (int(row["relative_interior_lattice_points_Gamma"]),
-             int(row["relative_interior_lattice_points_2Gamma"]),
-             int(row["dim_D_Gamma_degree2"]))
+            (
+                int(row["relative_interior_lattice_points_Gamma"]),
+                int(row["relative_interior_lattice_points_2Gamma"]),
+                int(row["dim_D_Gamma_degree2"]),
+            )
             for row in group
         } == {(gamma, twice_gamma, d2)}
 
-    assert sum(int(row["relative_interior_lattice_points_Gamma"]) for row in rows) == 632
+    assert (
+        sum(int(row["relative_interior_lattice_points_Gamma"]) for row in rows)
+        == 632
+    )
     assert sum(int(row["dim_D_Gamma_degree2"]) for row in rows) == 15562
     assert 23921 - 632 == 23289
-
-
-# unittest (used by the repository CI) does not discover module-level pytest functions.
-import unittest
 
 
 class TestExactDegreeTwoFacetResolution(unittest.TestCase):
