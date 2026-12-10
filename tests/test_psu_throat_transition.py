@@ -56,3 +56,25 @@ def test_closed_form_transition_has_the_pin_reflection_at_the_base_point():
     for i in range(4):
         for j in range(4):
             assert abs(P[i][j]-expected[i][j]) < 1e-14
+
+
+def test_north_south_regularizations_remove_polar_frame_singularity():
+    patching = audit()["global_angular_patching"]
+    assert patching["north_pole_cartesian_connection_phi_dependence"] < 1e-4
+    assert patching["south_pole_cartesian_connection_phi_dependence"] < 1e-4
+    assert patching["north_pole_regularized_transport_phi_dependence"] < 1e-4
+    assert patching["south_pole_regularized_transport_phi_dependence"] < 1e-4
+
+
+def test_north_south_overlap_cocycle_matches_the_seam_transition():
+    patching = audit()["global_angular_patching"]
+    assert max(patching["seam_transition_overlap_cocycle_errors"].values()) < 1e-12
+    assert patching["SO3_overlap_identity_at_2pi_error"] < 1e-12
+
+
+def test_spin_lifts_have_consistent_two_pi_monodromy():
+    patching = audit()["global_angular_patching"]
+    assert patching["Spin_N_chart_2pi_is_minus_identity_error"] < 1e-12
+    assert patching["Spin_S_chart_2pi_is_minus_identity_error"] < 1e-12
+    assert patching["Spin_overlap_2pi_is_plus_identity_error"] < 1e-12
+    assert patching["Pin_reflection_overlap_commutator_error"] < 1e-12
