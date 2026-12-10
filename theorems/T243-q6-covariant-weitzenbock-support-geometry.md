@@ -78,6 +78,21 @@ omitting an identity factor when a basepoint equals \(z\). The rough energy is
 \]
 Its stiffness matrix \(K_{\rm rough}\) is assembled independently from these edge-adjacency transports; the operator is \(L_{\rm rough}=G_1^{-1}K_{\rm rough}\). The audit verifies exact symmetry of the stiffness and metric self-adjointness of \(L_{\rm rough}\).
 
+## 4A. Exact full-star support audit
+
+The incomplete face-line-graph adjacency is not used as a proxy for the vertex contribution. The audit now extracts the two summands of the metric Hodge operator separately,
+\[
+V_A=d_A^0(d_A^0)^*,\qquad C_A=(d_A^1)^*d_A^1,
+\qquad \Delta_{A,1}=V_A+C_A.
+\]
+It enumerates the nonzero off-diagonal 4-by-4 blocks of each summand and checks their supports against independently enumerated cell incidences:
+
+- \(V_A\) has exactly 720 off-diagonal edge-pair blocks, precisely all unordered pairs of edges sharing a vertex;
+- \(C_A\) has exactly 180 off-diagonal edge-pair blocks, precisely the three edge-pairs in each of the 60 triangular faces;
+- the two matrices sum exactly to \(\Delta_{A,1}\).
+
+This is a sharper exact sparsity statement than the previous 540-pair obstruction: it identifies the complete vertex-star coupling that the truncated rough candidate omitted. It is still an operator-level Hodge decomposition, not a Weitzenböck theorem: no claim is made that \(V_A\) is a geometrically canonical rough Laplacian or that \(C_A\) is a zeroth-order curvature endomorphism.
+
 ## 5. Independent holonomy-curvature candidate
 
 For each edge-cell \(e\), sum the face curvature operators \(I-H_\tau\) over its incident triangular faces \(\tau\), transporting each from the face basepoint to the edge basepoint. In local coordinates this defines a block-diagonal endomorphism \(R_{\rm hol}\) of the 360-dimensional edge-fiber space:
