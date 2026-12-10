@@ -7,10 +7,10 @@ on:
       - "scripts/q6_matroidal_lefschetz.py"
       - "scripts/q6_graphic_matroid_low_rank_flats.py"
       - "scripts/q6_cube_symmetry_certificate.py"
-      - "scripts/q6_chow_relation_representation.py"
+      - "scripts/q6_chow_relation_representation.py"\n      - "scripts/q6_low_rank_flat_orbits.py"
       - "docs/Q6_MATROIDAL_LEFSCHETZ.md"
       - "docs/Q6_MATROIDAL_SYMMETRY_COMPRESSION.md"
-      - "docs/Q6_CHOW_RELATION_REPRESENTATION.md"
+      - "docs/Q6_CHOW_RELATION_REPRESENTATION.md"\n      - "docs/Q6_LOW_RANK_FLAT_ORBITS.md"
       - ".github/workflows/q6-matroidal-lefschetz.yml"
   pull_request:
     paths:
@@ -55,5 +55,5 @@ jobs:
             q6_matroidal_lefschetz_certificate.json
             q6_graphic_matroid_low_rank_flats.json
             q6_cube_symmetry_certificate.json
-            q6_chow_relation_representation.json
+            q6_chow_relation_representation.json\n            q6_low_rank_flat_orbits.json
           retention-days: 90
