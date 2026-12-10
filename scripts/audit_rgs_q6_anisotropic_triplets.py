@@ -234,12 +234,20 @@ def audit_rgs_q6_anisotropic_triplets(rgs_bundle, a13_bundle, n_values=(1,2,3,4)
         X, archived_edges[:, :2], displacement_modes
     )
     YA, YB = Y6_coarse[:, :3], Y6_coarse[:, 3:]
+    rank_a = int(np.linalg.matrix_rank(YA, tol=1e-10))
+    rank_b = int(np.linalg.matrix_rank(YB, tol=1e-10))
+    rank_joint = int(np.linalg.matrix_rank(Y6_coarse, tol=1e-10))
+    if rank_a != 3 or rank_b != 3 or rank_joint != 6:
+        raise ValueError(
+            "nodal-to-edge line-integral map does not preserve the two 3D "
+            f"sectors: rank_A={rank_a}, rank_B={rank_b}, joint={rank_joint}"
+        )
     source = {
         "Q_tangent_coordinate_semantics": "64 vertex displacement triples; not edge-indexed",
         "nodal_to_edge_map": "exact line integral of the piecewise-linear nodal vector field: 1/2*(u_i+u_j) dot (X_j-X_i)",
-        "edge_frame_rank_A": int(np.linalg.matrix_rank(YA, tol=1e-10)),
-        "edge_frame_rank_B": int(np.linalg.matrix_rank(YB, tol=1e-10)),
-        "edge_frame_joint_rank": int(np.linalg.matrix_rank(Y6_coarse, tol=1e-10)),
+        "edge_frame_rank_A": rank_a,
+        "edge_frame_rank_B": rank_b,
+        "edge_frame_joint_rank": rank_joint,
         "edge_frame_shape": list(Y6_coarse.shape),
         "Q_column_isometry_defect": q_defect,
         "edge_order_matches_FEEC": edge_match,
