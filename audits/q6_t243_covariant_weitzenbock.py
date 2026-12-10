@@ -291,6 +291,38 @@ def audit():
     Lrough = G1inv * Krough
     assert G1 * Lrough == Lrough.T * G1
 
+    # Second independent rough candidate: complete vertex-star graph.
+    # Unlike the rejected face-line graph, every unordered pair of edges
+    # sharing a vertex is included. Transport follows base(f)->z->base(e).
+    full_star_pairs = set(all_incident_edge_pairs)
+    Kfullstar = sp.zeros(4 * len(edges), 4 * len(edges))
+    full_star_transports = {}
+    for e, fedge in sorted(full_star_pairs):
+        common = set(e).intersection(fedge)
+        assert len(common) == 1
+        z = next(iter(common))
+        be, bf = e[0], fedge[0]
+        Q = sp.eye(6)
+        if be != z:
+            Q = transport[(be, z)] * Q
+        if z != bf:
+            Q = Q * transport[(z, bf)]
+        Be, Bf = fiber_bases[be], fiber_bases[bf]
+        Tef = Be.gauss_jordan_solve(Q * Bf)[0]
+        assert Tef.T * (Be.T * Be) * Tef == Bf.T * Bf
+        full_star_transports[(e, fedge)] = Tef
+        ie, jf = edge_basis_index[e], edge_basis_index[fedge]
+        re, rf = 4 * ie, 4 * jf
+        Ge, Gf = Be.T * Be, Bf.T * Bf
+        cross = -Be.T * Q * Bf
+        Kfullstar[re:re+4, re:re+4] += Ge
+        Kfullstar[rf:rf+4, rf:rf+4] += Gf
+        Kfullstar[re:re+4, rf:rf+4] += cross
+        Kfullstar[rf:rf+4, re:re+4] += cross.T
+    assert Kfullstar == Kfullstar.T
+    Lfullstar = G1inv * Kfullstar
+    assert G1 * Lfullstar == Lfullstar.T * G1
+
     # Structural obstruction: Hodge couples every pair of distinct edges
     # sharing a vertex through d_A^0 (d_A^0)^*. The line graph includes only
     # pairs that are sides of a common triangle. A diagonal curvature term
@@ -330,6 +362,20 @@ def audit():
             block += T * (sp.eye(4) - Hcoords) * T.inv()
         Rholonomy[4*ie:4*ie+4, 4*ie:4*ie+4] = block
     assert G1 * Rholonomy == Rholonomy.T * G1
+
+    # Test the complete-star rough candidate against the independently
+    # defined face-holonomy endomorphism. Keep the residual explicit.
+    full_star_residual = DeltaA1 - Lfullstar - Rholonomy
+    full_star_residual_nonzero_blocks = 0
+    full_star_residual_diagonal_blocks = 0
+    for i in range(len(edges)):
+        for j in range(len(edges)):
+            block = full_star_residual[4*i:4*i+4, 4*j:4*j+4]
+            if block != sp.zeros(4, 4):
+                full_star_residual_nonzero_blocks += 1
+                if i == j:
+                    full_star_residual_diagonal_blocks += 1
+    full_star_candidate_exact = full_star_residual.is_zero_matrix
 
     # Test the non-tautological candidate identity. The curvature term
     # above comes from face holonomy, while Lrough comes from edge
@@ -421,6 +467,12 @@ def audit():
         "hodge_split_exact": DeltaA1 == vertex_star_term + face_curl_term,
         "nonfacial_hodge_witness_edges": [list(witness_e), list(witness_f)],
         "nonfacial_hodge_witness_block_nonzero": witness_block != sp.zeros(4, 4),
+        "full_star_pair_count": len(full_star_pairs),
+        "full_star_rough_shape": list(Lfullstar.shape),
+        "full_star_rough_selfadjoint_in_metric": G1 * Lfullstar == Lfullstar.T * G1,
+        "full_star_candidate_exact": full_star_candidate_exact,
+        "full_star_residual_nonzero_blocks": full_star_residual_nonzero_blocks,
+        "full_star_residual_diagonal_blocks": full_star_residual_diagonal_blocks,
         "rough_laplacian_shape": list(Lrough.shape),
         "rough_laplacian_selfadjoint_in_metric": G1 * Lrough == Lrough.T * G1,
         "holonomy_curvature_shape": list(Rholonomy.shape),
@@ -429,7 +481,7 @@ def audit():
         "weitzenboeck_candidate_status": ("EXACT_IDENTITY" if weitzenboeck_candidate_exact else "REJECTED_BY_NONFACIAL_VERTEX_COUPLING"),
         "weitzenboeck_residual_nonzero_blocks": residual_nonzero_blocks,
         "weitzenboeck_residual_diagonal_blocks": residual_diagonal_blocks,
-        "scope": "Exact rational support-space, edge transport, face holonomy, bundle Hodge and line-graph rough audit. The tested line-graph Weitzenboeck candidate is structurally obstructed by missing nonfacial vertex couplings; no teleparallel construction is claimed."
+        "scope": "Exact rational support-space, edge transport, face holonomy, bundle Hodge, face-line and complete-vertex-star rough candidates. Neither candidate is called a Weitzenboeck identity unless its exact residual vanishes; no teleparallel construction is claimed."
     }
 
 
