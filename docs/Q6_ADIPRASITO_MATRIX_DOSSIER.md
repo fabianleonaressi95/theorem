@@ -4,7 +4,7 @@
 
 ## 1. Modello combinatorio e convenzioni
 
-Sia Q6 il complesso cubico completo del 6-cubo e sia Q6^(2) il suo 2-scheletro. I vertici sono le parole binarie v=(v1,...,v6), ordinate lessicograficamente. Un k-cubo è indicizzato da una coppia (v,I), dove I è un sottoinsieme crescente di {1,...,6}, |I|=k, e v_i=0 per ogni i in I.
+Sia Q6 il complesso cubico completo del 6-cubo e sia Q6^(2) il suo 2-scheletro. Un vertice è codificato da un intero v in {0,...,63}, con coordinate binarie v_i definite da v = somma_i v_i 2^(i-1). I vertici sono ordinati per codice intero crescente. Un k-cubo è indicizzato da (v,I), dove I è un sottoinsieme crescente di {1,...,6}, |I|=k, e v_i=0 per ogni i in I. Nelle matrici, gli indici delle coordinate sono implementati da 0 a 5, corrispondenti a i=1,...,6 in questa descrizione.
 
 Orientazioni:
 - vertice: orientazione positiva;
@@ -35,10 +35,10 @@ In particolare, D1 D0 = 0 e D2 D1 = 0. Le dimensioni delle matrici sono certific
 
 Il 2-scheletro del 6-cubo è semplicemente connesso. La matrice D1 ha rango 129; dunque
 
-b2(Q6^(2)) = dim ker(D2 assente nel 2-scheletro) - dim im(D1)
-           = 240 - 129 = 111.
+b2(Q6^(2)) = dim ker(d^2) - dim im(D1)
+           = 240 - 129 = 111,
 
-Più precisamente, H2(Q6^(2); Z) è libero di rango 111 e non vi è torsione. Per il teorema di Hurewicz e Whitehead, Q6^(2) è omotopicamente equivalente a un bouquet di 111 sfere bidimensionali.
+dove d^2 è nullo perché nel 2-scheletro non vi sono 3-celle. Più precisamente, H2(Q6^(2); Z) è libero di rango 111 e non vi è torsione. Per il teorema di Hurewicz e Whitehead, Q6^(2) è omotopicamente equivalente a un bouquet di 111 sfere bidimensionali.
 
 Nel complesso cubico completo, D2 ha rango 111 e pertanto
 
