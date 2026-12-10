@@ -1,6 +1,6 @@
 # T242 — Covariance-mediated barycentric response and the Johnson-surface H¹ map
 
-**Status:** EXACT_CERTIFICATE — exact rational audit and CI tests certify the finite construction below.  
+**Status:** OPEN — exact rational audit output is recorded below; final CI confirmation of the audit and strengthened assertions is pending.  
 **Depends on:** T171/T218 (gradient–barycenter susceptibility), T201 (49-dimensional Q6 mixed sector), T228 (Johnson surface), T241 (vertex-gradient obstruction).  
 **Audit:** `audits/q6_t242_barycentric_response_johnson_h1.py`.  
 **Tests:** `tests/test_q6_t242_barycentric_response_johnson_h1.py`.
@@ -50,7 +50,7 @@ This defines (A:\mathbb Q^{49}\to C^1(\Sigma_J;\mathbb Q)). Its curvature is the
 
 ## 4. Exact audit result
 
-The rational audit and CI tests give:
+The exact rational audit reports the following ranks. The strengthened CI assertions are pending execution:
 
 | Quantity | Exact result |
 |---|---:|
@@ -62,7 +62,7 @@ The rational audit and CI tests give:
 | Rank of the induced image in (H^1(\Sigma_J;\mathbb Q)), modulo \(\operatorname{im}D_0\) | **0** |
 | Dimension of (H^1(\Sigma_J;\mathbb Q)) | 11 |
 
-Thus all 49 parameter directions produce closed edge cochains, and their span in (C^1) has dimension 14. Nevertheless every resulting closed cochain is exact: the induced map to (H^1) is the zero map. The response is nonzero at the cochain level, but it does not detect a nontrivial Johnson-surface cohomology class.
+Thus the computed construction has 49 closed parameter directions, and their span in (C^1) has dimension 14. The final CI run must reproduce these values before this record can be promoted. The computed induced map to (H^1) has rank zero, so the resulting closed cochains are exact in this finite model; the CI gate remains open. The response is nonzero at the cochain level, but it does not detect a nontrivial Johnson-surface cohomology class.
 
 ## 5. Scope
 
