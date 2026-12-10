@@ -93,7 +93,9 @@ University record: https://publikationen.uni-tuebingen.de/
 **Isabella Novik, Ed Swartz**, “Gorenstein Rings through Face Rings of Manifolds,” *Compositio Mathematica* **145** (2009), no. 4, 993–1000. DOI: https://doi.org/10.1112/S0010437X09004138  
 Preprint: https://arxiv.org/abs/0806.1017
 
-- Studies face rings of homology manifolds without boundary modulo a generic system of parameters, describes the socle and constructs a specific Gorenstein quotient.
+- Theorem 1.3 gives the socle dimensions of an l.s.o.p. Artinian reduction in terms of the reduced Betti numbers: `dim Soc(k(Δ))_i = binom(d,i) β̃_{i−1}(Δ)` for a connected orientable homology manifold without boundary of dimension d−1.
+- Theorem 1.4 proves that quotienting by the sum of socle components in degrees below d gives a Gorenstein algebra.
+- For a homology sphere, all reduced Betti numbers below the top degree vanish, so the lower socle ideal is zero: the l.s.o.p. reduction is already Gorenstein.
 - **Q6 relevance:** this is a key reference for the Artinian/socle audit, but applicability must be checked against the exact object: homology manifold without boundary, coefficient field, generic parameters, and the precise quotient. Do not apply it automatically to a manifold-with-boundary selected subcomplex or to a different algebra.
 
 ### I. Karu — Hard Lefschetz for nonrational polytopes
