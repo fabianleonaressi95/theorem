@@ -92,4 +92,5 @@ jobs:
           python -m unittest tests.test_psu_anti_twin_vector_source_action
           python scripts/audit_psu_healthy_matter_nec_no_go.py
           python -m unittest tests.test_psu_healthy_matter_nec_no_go
+          python -m unittest tests.test_psu_scalar_torsion_minisuperspace
           python -m unittest tests.test_psu_3p1_t2_ultrastatic_source
