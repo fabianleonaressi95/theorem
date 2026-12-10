@@ -450,3 +450,28 @@ numerical widths for the propagated moments or Gram entries are reported
 here. The validated interval nonsingularity test and interval solution of
 Gc=t are still **OPEN**. The 126 coefficients remain
 NUMERIC_UNCERTIFIED.
+
+
+## 14. Validated contraction test for the Riesz system
+
+A final-stage validation attempt is implemented in
+scripts/q6_ahk_degree5_riesz_interval_solve.py. It reads the outward-decimal
+interval Gram matrix and exact integer Chow target, chooses a fixed decimal
+midpoint inverse B as preconditioner, and evaluates with interval arithmetic
+both q = ||I-BG||_infinity and the preconditioned residual
+r = B(t-G x_0). If q<1, the contraction map x -> x+B(t-Gx) gives a uniform
+box of radius ||r||_infinity/(1-q) containing the unique solution for every
+Gram matrix represented by the interval input. The test does not assume that
+the approximate preconditioner is an exact inverse: q<1 itself implies BG,
+B, and G are nonsingular.
+
+If q>=1, the program records OPEN_CONTRACTION_NOT_ESTABLISHED and emits no
+coefficient enclosure. If q<1, it records a VALIDATED_UNIFORM_CONTRACTION_ENCLOSURE
+and all 126 outward coefficient intervals. CI runs this test after moment and
+Gram assembly and stores its JSON output.
+
+At the time of this documentation update, the workflow has been queued but
+has not completed. Thus neither branch of the contraction test has yet been
+observed, and no coefficient enclosure is claimed. The status of the Riesz
+vector remains NUMERIC_UNCERTIFIED until a successful validated result is
+actually produced.
