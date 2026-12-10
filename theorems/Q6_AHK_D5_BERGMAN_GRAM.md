@@ -313,3 +313,41 @@ Accordingly, all five one-dimensional, all ten two-dimensional, and all ten thre
 The committed CSV and JSON are regenerated from scripts/q6_ahk_d5_face_base_integrals.py. The regression test checks the 26/5 status split, all 31 faces, and that interval certification and the Riesz coefficient computation remain false. The QMC standard errors for the five four-dimensional rows are empirical scramble errors, not rigorous intervals.
 
 This corrects the earlier inventory paragraph in this document that described the ten three-dimensional faces as QMC-only. No certified 4D orthant probability, degree-ten moment interval, or Riesz coefficient is claimed.
+
+
+
+## 10. Plackett one-dimensional reduction for the five 4D face bases
+
+The remaining five 4D face-base integrals have an exact reduction to one-dimensional quadrature. This improves the earlier four-variate orthant representation but does **not** by itself certify a numerical value.
+
+For a 4D centered Gaussian with correlation matrix R, set R(t)=I+t(R-I), 0<=t<=1. Plackett's differentiation identity gives
+\[
+\frac{d}{dt}\Pr_{R(t)}(X_1,\ldots,X_4>0)
+=\sum_{i<j}R_{ij}\,\phi_2(0,0;tR_{ij})\,\Pr(X_k,X_ell>0\mid X_i=X_j=0),
+\]
+where {k,ell} is the complementary pair, and the conditional law is the centered bivariate Gaussian with covariance equal to the Schur complement of the (i,j) block in R(t). Its orthant probability is elementary:
+\[
+\Pr(X_k,X_ell>0\mid X_i=X_j=0)=\frac14+\frac{1}{2\pi}\arcsin(\rho_{k\ell\mid ij}(t)),
+\]
+and
+\[
+\phi_2(0,0;tR_{ij})=\frac{1}{2\pi\sqrt{1-t^2R_{ij}^2}}.
+\]
+Since R(0)=I has orthant probability 1/16, integration from 0 to 1 gives an exact one-dimensional integral for the required 4D probability. The interpolation remains positive definite because it is a convex combination of I and R.
+
+The implementation is scripts/q6_ahk_d5_face_base_integrals_plackett.py. It uses scipy.integrate.quad to evaluate the one-dimensional representation, and commits both CSV and JSON outputs in data/q6_ahk_d5_face_base_integrals_plackett.{csv,json}. The five computed face-base values are approximately:
+- (1,2,3,4): 0.42661895129813215;
+- (1,2,3,5) and (1,3,4,5): 0.642672839715298;
+- (1,2,4,5): 0.710525796855168;
+- (2,3,4,5): 0.42661895129813265.
+
+These agree at the displayed scale with the earlier independent QMC estimates. The quadrature error estimates reported by SciPy are diagnostic estimates, **not rigorous interval bounds**. All five rows therefore retain status NUMERIC_1D_PLACKETT; interval_certified=false remains explicit.
+
+Regression tests in tests/test_q6_ahk_d5_face_base_integrals_plackett.py check the independent case, a block-diagonal case against the product of the two-dimensional arcsine formulae, and positivity of all five face integrals. Run:
+
+```bash
+python -m unittest tests.test_q6_ahk_d5_face_base_integrals_plackett
+python scripts/q6_ahk_d5_face_base_integrals_plackett.py
+```
+
+This reduces the remaining analytic task from five 4D orthant integrations to three symmetry-inequivalent 1D integrals. It does not yet supply interval enclosures for the three integrals, does not propagate certified values through the 1,001-moment recurrence, and does not compute the 126 Riesz coefficients. Those statuses remain OPEN.
