@@ -61,9 +61,7 @@ def verify_submodularity_identity():
     n = 192
     for p in range(1, n):
         for s in range(1, n - p + 1):
-            for q in (0, 1, n - p - s):
-                if q < 0 or p + s + q > n:
-                    continue
+            for q in range(0, n - p - s + 1):
                 size_s = p + q
                 size_t = s + q
                 size_union = p + s + q
