@@ -1,7 +1,7 @@
 # Q6 S6 face-ring audit under Novik–Swartz
 
 **Date:** 2026-12-10  
-**Status:** PROVED structural consequence + EXACT_CERTIFICATE for the explicit S6 triangulation and l.s.o.p.; explicit quotient bases, multiplication matrices and Lefschetz determinants remain OPEN.  
+**Status:** PROVED structural consequence + EXACT_CERTIFICATE for the explicit S6 triangulation, l.s.o.p. and degree-two quotient basis; quotient bases in the other degrees, multiplication matrices and Lefschetz determinants remain OPEN.  
 **Target:** the six-dimensional PL sphere used for the Adiprasito application, not the separate three-dimensional handlebody double.
 
 ## 1. Result of the applicability audit
@@ -75,7 +75,7 @@ A/I_{\mathrm{NS}}=A
 \]
 is Gorenstein. Its socle is one-dimensional and concentrated in degree seven.
 
-**Status:** the ambient combinatorial construction, f/h-vector and codimension-one incidence have an **EXACT_CERTIFICATE** (`scripts/audits/q6_ambient_s6_f_vector.py`). The explicit rational 7×538 l.s.o.p. is also an **EXACT_CERTIFICATE** (`scripts/audits/q6_ambient_s6_lsop.py`): all 46,080 facet restrictions are nonsingular. The degree-two quotient dimension is independently certified by `scripts/audits/q6_ambient_s6_artinian_degree2.py`: a modular rank lower bound 3,745 over \(\mathbb F_{1,000,003}\), combined with the Cohen–Macaulay Hilbert upper bound, gives exact rational rank 3,745 and \(\dim A_2=6,081\). Since the construction is a combinatorial S6, Novik–Swartz gives a **PROVED** Gorenstein conclusion with socle degree seven and zero lower socle. Explicit quotient bases and multiplication matrices in all degrees have not yet been computed.
+**Status:** the ambient combinatorial construction, f/h-vector and codimension-one incidence have an **EXACT_CERTIFICATE** (`scripts/audits/q6_ambient_s6_f_vector.py`). The explicit rational 7×538 l.s.o.p. is also an **EXACT_CERTIFICATE** (`scripts/audits/q6_ambient_s6_lsop.py`): all 46,080 facet restrictions are nonsingular. The degree-two quotient dimension is independently certified by `scripts/audits/q6_ambient_s6_artinian_degree2.py`: a modular rank lower bound 3,745 over \(\mathbb F_{1,000,003}\), combined with the Cohen–Macaulay Hilbert upper bound, gives exact rational rank 3,745 and \(\dim A_2=6,081\). Since the construction is a combinatorial S6, Novik–Swartz gives a **PROVED** Gorenstein conclusion with socle degree seven and zero lower socle. An explicit 6,081-monomial rational basis for A_2 is now committed; quotient bases in the other degrees and multiplication matrices have not yet been computed.
 
 ## 3. Actual repository triangulation and l.s.o.p. certificate
 
@@ -104,8 +104,8 @@ It is symmetric, as required for a homology sphere. Since the face ring is Cohen
 \dim_{\mathbb Q}A_j=h_j,\qquad A_j=0\text{ for }j>7.
 \]
 
-The committed matrix is \(\Theta_{jv}=(v+1)^j\), for \(j=0,\ldots,6\) and \(v=0,\ldots,537\). Its exact facet audit reports 46,080 nonsingular restrictions; the minimum and maximum absolute determinants are recorded by the script output. In degree two, the 9,826-dimensional face-ring component has a 3,766-column parameter-relation matrix. The modular rank is 3,745, and the h-vector gives the matching rational upper bound; the pivot-pair digest is `277ca6be5fed947fa968dadca20d1c6cfedfc812640932ef05af41b90de11fae`. The remaining algebra computation must export:
-- explicit rational bases for each quotient degree;
+The committed matrix is \(\Theta_{jv}=(v+1)^j\), for \(j=0,\ldots,6\) and \(v=0,\ldots,537\). Its exact facet audit reports 46,080 nonsingular restrictions; the minimum and maximum absolute determinants are recorded by the script output. In degree two, the 9,826-dimensional face-ring component has a 3,766-column parameter-relation matrix. The modular rank is 3,745, and the h-vector gives the matching rational upper bound; the pivot-pair digest is `277ca6be5fed947fa968dadca20d1c6cfedfc812640932ef05af41b90de11fae`. The nonpivot edge monomials form an explicit 6,081-element basis of A_2, committed in `data/q6_s6_artinian_A2_basis.csv` with ordered-pair digest `b833b5912af571acf31be353c7f34a08ceab55901e9803f6b03fefea41cbd8e0`. The remaining algebra computation must export:
+- explicit rational bases for A_0, A_1, and A_3 through A_7;
 - multiplication matrices in those bases;
 - a one-dimensional degree-seven socle basis and the perfect top-degree pairing;
 - exact ranks/determinants for all four Lefschetz maps and the biased pairings.
@@ -165,7 +165,7 @@ There is also a useful grading obstruction to an unqualified AHK identification.
 
 **EXACT_CERTIFICATE:** an explicit rational 7×538 l.s.o.p. matrix with every one of its 46,080 facet restrictions verified nonsingular.
 
-**OPEN:** explicit quotient bases and multiplication matrices, a concrete socle generator and degree functional, Adiprasito biased pairings, and the four S6 Lefschetz maps. Orientability follows from the combinatorial-sphere construction; an oriented facet-list export is optional audit data, not a missing theorem hypothesis.
+**OPEN:** quotient bases outside degree two and multiplication matrices, a concrete socle generator and degree functional, Adiprasito biased pairings, and the four S6 Lefschetz maps. Orientability follows from the combinatorial-sphere construction; an oriented facet-list export is optional audit data, not a missing theorem hypothesis.
 
 **Next computational task:** construct explicit degree-wise quotient bases using the committed l.s.o.p. matrix; cross-check their dimensions against the Hilbert vector above; then compute multiplication matrices, the degree functional, and the four Lefschetz maps by exact rational linear algebra.
 
@@ -178,4 +178,5 @@ There is also a useful grading obstruction to an unqualified AHK identification.
 - Formal theorem card for the exact S6 l.s.o.p. and Gorenstein consequence: `theorems/Q6_S6_ARTINIAN_GORENSTEIN_LSOP_THEOREM.md`
 - Degree-two modular rank audit: `scripts/audits/q6_ambient_s6_artinian_degree2.py`
 - Degree-two regression test: `tests/test_q6_ambient_s6_artinian_degree2.py`
+- Explicit degree-two quotient basis: `data/q6_s6_artinian_A2_basis.csv`
 - Q6 ambient AHK quotient: `theorems/Q6_AHK_GIESLER_AMBIENT_COHOMOLOGY_BRIDGE.md`
