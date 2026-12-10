@@ -111,7 +111,7 @@ def plackett_integrand_interval(t, correlation):
 
 
 def interval_string(value) -> tuple[str, str]:
-    return str(value.a), str(value.b)
+    return mp.nstr(mp.mpf(value.a), mp.iv.dps), mp.nstr(mp.mpf(value.b), mp.iv.dps)
 
 
 def enclose_face(subset: tuple[int, ...], subdivisions: int):
@@ -120,7 +120,7 @@ def enclose_face(subset: tuple[int, ...], subdivisions: int):
     for k in range(subdivisions):
         left = mp.iv.mpf(k) / subdivisions
         right = mp.iv.mpf(k + 1) / subdivisions
-        t_interval = mp.iv.mpf([str(left.a), str(right.b)])
+        t_interval = mp.iv.mpf([mp.mpf(k) / subdivisions, mp.mpf(k + 1) / subdivisions])
         integral += plackett_integrand_interval(t_interval, correlation) / subdivisions
     probability = mp.iv.mpf(1)/16 + integral
     prefactor = (2 * mp.iv.pi)**2 / mp.iv.sqrt(interval_fraction(determinant))
