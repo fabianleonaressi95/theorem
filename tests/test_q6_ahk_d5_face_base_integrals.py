@@ -57,5 +57,21 @@ class Q6D5FaceBaseIntegralTests(unittest.TestCase):
                 self.assertGreaterEqual(float(row["standard_error"]), 0.0)
 
 
+    def test_committed_rows_match_closed_form_generator(self):
+        path = Path("data/q6_ahk_d5_face_base_integrals.json")
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        by_subset = {row["subset_1_based"]: row for row in payload["faces"]}
+        for subset in face_subsets():
+            key = ",".join(str(i + 1) for i in subset)
+            row = by_subset[key]
+            exact = exact_face_integral(subset)
+            if exact is not None:
+                self.assertEqual(row["status"], "EXACT_FORMULA")
+                self.assertAlmostEqual(row["integral"], exact, places=12)
+            else:
+                self.assertEqual(row["status"], "NUMERIC_QMC")
+                self.assertEqual(len(subset), 4)
+
+
 if __name__ == "__main__":
     unittest.main()
