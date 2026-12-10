@@ -107,6 +107,44 @@ The corresponding operator \(L_{\mathrm{star}}=G_1^{-1}K_{\mathrm{star}}\) is ch
 \]
 The exact residual block count and the equality flag are emitted by the audit and asserted to have the expected data types by the unit tests. A zero residual would certify this specific identity; a nonzero residual leaves T243 OPEN. In either case, support agreement alone is not treated as proof: the matrix entries, metric weights, and transports determine the test.
 
+## 4C. Complete-star covariant divergence (corrected operator-level split)
+
+The complete vertex-star coupling is not correctly represented by the pairwise
+complete-graph energy in §4B. A star Laplacian built from all pairwise
+differences has diagonal degree contributions that are not those of
+\(d_A^0(d_A^0)^*\). The required first-order star map is instead the
+covariant divergence on each oriented star.
+
+For an oriented edge \(e=(u,v)\), based at its least endpoint \(u\), let
+\(T_{uv}\) be the coordinate transport from the fiber at \(v\) to the
+fiber at \(u\). Define \(\mathsf{Div}_A:C^1_A\to\bigoplus_v U_v\) by
+the local contributions
+\[
+(\mathsf{Div}_A x)_u\mathrel{+}= -x_e,\qquad
+(\mathsf{Div}_A x)_v\mathrel{+}=T_{uv}^{-1}x_e.
+\]
+This is assembled directly from oriented incidence and the connection
+transports, rather than by subtracting an operator from the Hodge Laplacian.
+The exact audit checks
+\[
+\mathsf{Div}_A=(d_A^0)^*,\qquad
+d_A^0\mathsf{Div}_A=d_A^0(d_A^0)^*,
+\]
+including the induced fiber Gram metrics. Consequently its off-diagonal
+support consists of all 720 unordered pairs of incident edge-cells.
+
+The remaining term is then exactly
+\[
+\Delta_{A,1}-d_A^0\mathsf{Div}_A=(d_A^1)^*d_A^1.
+\]
+It has 180 nonzero off-diagonal edge-pair blocks, one pair for each pair of
+sides of a triangular face. It is therefore not a zeroth-order,
+block-diagonal endomorphism of edge fibers. This construction establishes
+the complete-star divergence part, but **does not establish a Weitzenböck
+formula**: the face-curl term still has differential support. The pairwise
+complete-star graph candidate of §4B remains a separate candidate and is
+not identified with this divergence operator.
+
 ## 5. Independent holonomy-curvature candidate
 
 For each edge-cell \(e\), sum the face curvature operators \(I-H_\tau\) over its incident triangular faces \(\tau\), transporting each from the face basepoint to the edge basepoint. In local coordinates this defines a block-diagonal endomorphism \(R_{\rm hol}\) of the 360-dimensional edge-fiber space:
