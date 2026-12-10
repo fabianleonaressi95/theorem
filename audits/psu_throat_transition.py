@@ -265,14 +265,9 @@ def global_patching_audit() -> dict:
     minus_identity_clifford = {0: -1.0}
     gamma1 = {1 << 1: 1.0}
     spin_g = spin_overlap_transition(0.73)
-    commutator = clifford_product(
-        clifford_product(spin_g, gamma1),
-        {k: v for k, v in spin_g.items()}  # inverse equals scalar - bivector
-    )
     spin_g_inverse = {0: spin_g[0], (1 << 2) | (1 << 3): -spin_g[(1 << 2) | (1 << 3)]}
     commutator = clifford_product(clifford_product(spin_g, gamma1),
-                                  clifford_product(spin_g_inverse,
-                                                   {1 << 1: 1.0}))
+                                  clifford_product(spin_g_inverse, gamma1))
     return {
         "north_pole_cartesian_connection_phi_dependence": pole_connection_errors["north"],
         "south_pole_cartesian_connection_phi_dependence": pole_connection_errors["south"],
@@ -283,7 +278,7 @@ def global_patching_audit() -> dict:
         "Spin_N_chart_2pi_is_minus_identity_error": clifford_difference_norm(spin_n_2pi, minus_identity_clifford),
         "Spin_S_chart_2pi_is_minus_identity_error": clifford_difference_norm(spin_s_2pi, minus_identity_clifford),
         "Spin_overlap_2pi_is_plus_identity_error": clifford_difference_norm(spin_g_2pi, identity_clifford),
-        "Pin_reflection_commutes_with_overlap_lift_error": clifford_difference_norm(commutator, gamma1),
+        "Pin_reflection_overlap_commutator_error": clifford_difference_norm(commutator, identity_clifford),
         "status": "PASS",
         "scope": "two regular polar charts, their overlap cocycle, and Spin/Pin monodromy; no global single-chart tetrad claim",
     }
@@ -348,7 +343,7 @@ if __name__ == "__main__":
     assert patching["Spin_N_chart_2pi_is_minus_identity_error"] < 1e-12
     assert patching["Spin_S_chart_2pi_is_minus_identity_error"] < 1e-12
     assert patching["Spin_overlap_2pi_is_plus_identity_error"] < 1e-12
-    assert patching["Pin_reflection_commutes_with_overlap_lift_error"] < 1e-12
+    assert patching["Pin_reflection_overlap_commutator_error"] < 1e-12
     print("PSU_THROAT_TRANSITION=PASS")
     for key,value in result.items():
         print(f"{key}={value}")
