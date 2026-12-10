@@ -135,6 +135,7 @@ def enclose_face(subset: tuple[int, ...], subdivisions: int):
 
 def compute(subdivisions: int = 4096, dps: int = 35):
     mp.iv.dps = dps
+    mp.mp.dps = dps + 12
     representatives = [
         (0, 1, 2, 3),  # 1234
         (0, 1, 2, 4),  # 1235
