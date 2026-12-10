@@ -92,7 +92,14 @@ The audit tests the non-tautological candidate identity
 \[
 \boxed{\Delta_{A,1}\stackrel{?}{=}L_{\rm rough}+R_{\rm hol}}.
 \]
-It records the exact Boolean equality result and the number of nonzero \(4\times4\) residual blocks. If the equality fails, this specific candidate is rejected; it does not license redefining curvature as the residual. A different discretization or weighting would require an independently justified geometric derivation.
+
+**The chosen candidate is structurally obstructed.** Each of the 20 vertices has valence 9, hence there are
+\[
+20\binom 92=720
+\]
+unordered pairs of distinct edge-cells sharing a vertex. Only 180 pairs are sides of a common triangular face (three per face), so 540 incident pairs are absent from the chosen line graph. For any such nonfacial incident pair \(e,f\), the \(d_A^0(d_A^0)^*\) term has a nonzero \(4\times4\) off-diagonal block: both edge-to-vertex incidence blocks and the vertex Gram inverse are invertible. The \((d_A^1)^*d_A^1\) term contributes zero there because no face contains both edges. By construction, \(L_{\rm rough}\) also has zero there, and \(R_{\rm hol}\) is block diagonal. Thus the proposed equality cannot hold. The audit records an explicit exact matrix witness in addition to the 540-pair count.
+
+This rejects this particular line-graph rough operator, not the general possibility of a discrete Weitzenböck formula. A viable rough operator must include the full vertex-incidence coupling (or derive a different first-order operator) before a local curvature remainder can be tested. The residual is not relabelled curvature.
 
 ## 6. Separate scalar baseline and scope
 
