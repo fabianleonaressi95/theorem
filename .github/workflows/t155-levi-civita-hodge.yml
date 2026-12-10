@@ -52,6 +52,9 @@ on:
       - "tests/test_q6_t236_q6_to_psu_throat_chain_map.py"
       - "tests/test_q6_t237_johnson_to_torus_homology_obstruction.py"
       - "tests/test_q6_t238_genus11_psu_throat_collar.py"
+      - "tests/test_q6_t231_integral_orientation_class_coordinates.py"
+      - "tests/test_q6_t232_orientation_class_divisibility.py"
+      - "tests/test_q6_t233_integral_orthogonal_splitting.py"
   workflow_dispatch:
 jobs:
   audit:
@@ -62,6 +65,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install numpy scipy sympy
+      - run: pip install numpy scipy
       - name: Run exact Q6 orientation-lattice audits
         run: |
           python audits/q6_t231_integral_orientation_class_coordinates.py
