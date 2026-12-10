@@ -172,48 +172,43 @@ then the transported sector remains anisotropic.
 
 ## Theorem 7 — Prefixwise persistence of sector anisotropy
 
-Fix one sector \(s\in\{A,B\}\). Let \(H_{s,*}\) be its symmetric \(3\times3\) Hodge matrix at a reference prefix, and let \(H_{s,r}\) be its symmetric Hodge matrix at another prefix. Both matrices must be expressed in the **same declared coefficient gauge**; in this project the audit uses the archived coefficient ordering and symmetric mass whitening at each prefix. Put
+Fix one sector \(s\in\{A,B\}\). At prefix \(r\), let
 \[
-\Delta_{s,r}=H_{s,r}-H_{s,*},\qquad
-\operatorname{dev}(H)=H-\tfrac13\operatorname{tr}(H)I_3.
+G_{s,r}=Y_{s,r}^{T}M_{1,r}Y_{s,r},\qquad
+K_{s,r}=Y_{s,r}^{T}A_{1,r}Y_{s,r},
+\qquad T_{s,r}=G_{s,r}^{-1}K_{s,r},
+\]
+where \(G_{s,r}\succ0\). The matrix \(T_{s,r}\) is the generalized Hodge operator in the **fixed archived coefficient basis** of \(J_s\); it need not be Euclidean-symmetric. It is isotropic exactly when it is a scalar multiple of \(I_3\). Choose a reference active prefix \(*\), and put
+\[
+\Delta_{s,r}=T_{s,r}-T_{s,*},\qquad
+\operatorname{dev}(T)=T-\tfrac13\operatorname{tr}(T)I_3.
 \]
 Then
 \[
-\|\operatorname{dev}(H_{s,r})\|_F
+\|\operatorname{dev}(T_{s,r})\|_F
 \ge
-\|\operatorname{dev}(H_{s,*})\|_F
+\|\operatorname{dev}(T_{s,*})\|_F
 -\|\operatorname{dev}(\Delta_{s,r})\|_F.
 \]
-In particular, the sufficient condition
+Consequently,
 \[
 \boxed{\|\operatorname{dev}(\Delta_{s,r})\|_F
 <
-\|\operatorname{dev}(H_{s,*})\|_F}
+\|\operatorname{dev}(T_{s,*})\|_F}
 \]
-certifies that sector \(s\) remains anisotropic at prefix \(r\).
+is sufficient to certify that sector \(s\) remains anisotropic at prefix \(r\).
 
-A second sufficient condition follows from Weyl's eigenvalue perturbation bound:
+**Proof.** The generalized Hodge operator acts on the three-dimensional archive coefficient space. It is scalar precisely when its deviator vanishes. Linearity gives
 \[
-\lambda_{\max}(H_{s,r})-\lambda_{\min}(H_{s,r})
-\ge
-\lambda_{\max}(H_{s,*})-\lambda_{\min}(H_{s,*})
--2\|\Delta_{s,r}\|_2.
+\operatorname{dev}(T_{s,r})
+=\operatorname{dev}(T_{s,*})+\operatorname{dev}(\Delta_{s,r}).
 \]
-Thus a strictly positive right-hand side also certifies non-isotropy.
+The reverse triangle inequality proves the bound. \(\square\)
 
-**Proof.** Linearity of the deviatoric projection gives
-\[
-\operatorname{dev}(H_{s,r})
-=\operatorname{dev}(H_{s,*})+\operatorname{dev}(\Delta_{s,r}).
-\]
-The reverse triangle inequality proves the first bound. For the second, Weyl's inequalities give
-\(\lambda_{\max}(H_{s,r})\ge\lambda_{\max}(H_{s,*})-\|\Delta_{s,r}\|_2\) and
-\(\lambda_{\min}(H_{s,r})\le\lambda_{\min}(H_{s,*})+\|\Delta_{s,r}\|_2\).
-Subtracting proves the claim. A symmetric matrix is isotropic exactly when its deviator vanishes, equivalently when its spectral spread is zero. \(\square\)
+**Interpretation and limitation.** Apply the result independently to A and B. The comparison is made in the same raw archived coefficient basis, not between matrices expressed in changing prefixwise whitened bases. The Frobenius bound is a sufficient certificate, not a necessary condition. It does not assert that the bound passes on the actual 305 prefixes; a degenerate sector or missing Hodge matrix remains OPEN. The generalized eigenvalues of \((K_{s,r},G_{s,r})\) are the invariant spectral data; the coefficient-basis Frobenius bound is a declared-gauge stability test.
 
-**Interpretation and limitation.** Apply this theorem independently to A and B. It proves persistence only when the measured perturbation bound is smaller than the reference anisotropy. It does not assert that the bound is small on the actual 305 prefixes. Since the audit compares matrices after prefixwise symmetric mass whitening, the comparison is in the declared archive coefficient gauge; it is not a basis-free identification of physical principal axes. If the reference sector is isotropic, this criterion cannot certify anisotropy at later prefixes.
+**Executable audit:** \`anisotropy_persistence_bound\` in \`scripts/audits/q6_track_b_anisotropic_prefix_transport.py\` records the lower bound using \(T=G^{-1}K\), with the first active prefix of each sector as reference. \`CERTIFIED_NONISOTROPIC\` is a finite numerical certificate for the supplied matrices and tolerance, not a continuum or physical claim.
 
-**Executable audit:** \`anisotropy_persistence_bound\` in \`scripts/audits/q6_track_b_anisotropic_prefix_transport.py\` records both lower bounds. The prefix audit uses the first active prefix of each sector as reference and records a per-prefix result. A \`CERTIFIED_NONISOTROPIC\` output is a finite numerical certificate for the supplied matrices, subject to the stated tolerance and gauge; missing/degenerate sector data remain OPEN.
 
 ## What is proved and what is not
 
