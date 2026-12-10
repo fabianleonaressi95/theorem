@@ -36,9 +36,11 @@ jobs:
           cache: pip
       - name: Install exact-arithmetic dependency
         run: python -m pip install --upgrade pip sympy
-      - name: Generate incidence, Hodge, and Lefschetz matrices
+      - name: Verify committed incidence and Lefschetz source matrices
+        run: python scripts/generate_q6_adiprasito_matrices.py --check
+      - name: Generate Hodge matrices and exact JSON certificate
         run: python scripts/generate_q6_adiprasito_matrices.py
-      - name: Re-read every generated CSV and verify exact certificates
+      - name: Re-run exact mathematical assertions
         run: python scripts/generate_q6_adiprasito_matrices.py --check
       - name: Assemble portable research bundle
         shell: bash
