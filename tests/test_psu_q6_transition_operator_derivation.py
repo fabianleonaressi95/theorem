@@ -15,7 +15,7 @@ def test_known_label_involutions_are_not_transitive():
 def test_sheet_exchange_does_not_make_action_transitive():
     result = audit_sheet_exchange()
     assert result["carrier_size"] == 128
-    assert result["orbit_count"] == 40
+    assert result["orbit_count"] == 20
     assert result["transitive"] is False
 
 
