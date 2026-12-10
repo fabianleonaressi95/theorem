@@ -179,3 +179,73 @@ The three useful structural hypotheses are now explicit and distinguishable:
 - H0 preserves the source-supported cardinality statement without over-interpretation.
 
 No winner can be selected from the currently available source information. The next valid advance is to obtain source-side adjacency or incidence evidence, or to derive an independent physical principle that selects one of these extensions. Until then, all source-identification claims remain **OPEN**.
+
+
+## 11. Exact reconciliation theorem: the 48 squares and 96 cubes
+
+The discrepancy between H1 and H2 has an exact combinatorial explanation. It is not a discrepancy in the 1-skeleton: it is a choice of which graph cycles are declared to be 2-cells, and which 3-cubes are declared to be 3-cells.
+
+### 11.1 Explicit graph isomorphism
+
+Write a Q6 vertex as a bit string
+\[
+x=(a_1,b_1,a_2,b_2,a_3,b_3)\in\{0,1\}^6.
+\]
+For each pair define the two-bit Gray map
+\[
+00\mapsto0,\quad 01\mapsto1,\quad 11\mapsto2,\quad 10\mapsto3.
+\]
+Let \(\gamma(a,b)\in\mathbb Z/4\mathbb Z\) be this map and set
+\[
+\Phi(x)=\bigl(\gamma(a_1,b_1),\gamma(a_2,b_2),\gamma(a_3,b_3)\bigr).
+\]
+Flipping either bit in a pair moves its Gray coordinate by one step around C4. Conversely, every C4 edge is obtained by flipping exactly one of the two bits. Therefore \(\Phi\) is a bijection preserving adjacency, and
+\[
+Q_6^{(1)}\cong C_4\square C_4\square C_4.
+\]
+This is an explicit graph isomorphism, not merely a match of graph statistics.
+
+### 11.2 Why there are exactly 48 additional Q6 squares
+
+The 2-faces of the six-cube are indexed by choosing two distinct bit directions and fixing the other four bits. There are
+\[
+\binom62 2^4=15\cdot16=240.
+\]
+Partition the six bit directions into the three Gray pairs
+\(P_i=\{a_i,b_i\}\).
+
+There are two disjoint types:
+
+- **Within-pair faces:** choose both directions from one pair. There are \(3\) choices of pair and \(2^4=16\) assignments of the other bits, hence \(3\cdot16=48\) faces. Under \(\Phi\), their boundaries are the three families of coordinate C4 cycles. These are cycles in the graph, but are not 2-cells of the standard product cellulation of the 3-torus.
+- **Cross-pair faces:** choose one bit direction from each of two distinct Gray pairs. There are \(\binom32\cdot2^2=12\) choices of direction pair and \(2^4=16\) assignments of fixed bits, hence \(12\cdot16=192\) faces. These are exactly the standard product squares of \(C_4^3\): one edge in each of two factors, with the third coordinate fixed.
+
+Thus the 240 Q6 square faces split exactly as
+\[
+240=192+48.
+\]
+The extra 48 are identified explicitly: they are the three families of fundamental coordinate cycles, one family for each C4 factor and 16 choices of the other four bits.
+
+### 11.3 Why there are exactly 96 additional Q6 cubes
+
+A 3-face of the six-cube is indexed by choosing three bit directions and fixing the other three bits. Hence
+\[
+\binom63 2^3=20\cdot8=160.
+\]
+Classify the selected directions by their occupancy among the three Gray pairs:
+
+- **One direction from each of the three pairs (type 1+1+1):** there are \(2^3=8\) direction choices and \(2^3=8\) assignments of fixed bits, giving \(8\cdot8=64\) cubes. These are exactly the 64 standard product 3-cells of the periodic cubulation.
+- **Both directions from one pair and one direction from a second pair (type 2+1+0):** choose the full pair in 3 ways, the second pair in 2 ways, the selected bit in that pair in 2 ways, and the three fixed bits in \(2^3=8\) ways. This gives \(3\cdot2\cdot2\cdot8=96\) cubes.
+
+There is no third occupancy type for a 3-element subset of three 2-element pairs. Therefore
+\[
+160=64+96.
+\]
+The 96 additional cubes are precisely those whose three varying bit directions occupy two Gray pairs with pattern 2+1.
+
+### 11.4 Theorem and consequence
+
+**Theorem.** Under the explicit Gray bijection \(\Phi\), the Q6 hypercube graph and the periodic product graph have the same 1-skeleton. The standard product cubulation selects 192 of the 240 Q6 square cycles and 64 of the 160 Q6 3-cubes. The omitted cells are exactly 48 within-pair square faces and 96 type-2+1 cube faces.
+
+**Proof.** The graph statement follows because each bit flip changes exactly one Gray coordinate by one C4 edge. The square and cube counts follow from the disjoint direction-occupancy partitions above. The descriptions of the selected product cells follow from the product-cell rule: a product k-cell varies in k distinct C4 factors, hence uses at most one bit direction from each Gray pair. Conversely, every such selection is a product cell. QED.
+
+**Important boundary of the result.** This theorem resolves the H1/H2 counting discrepancy at the level of the two explicitly defined candidate complexes. It does not show that the source kernel-64 aggregates carry either cellulation. In particular, it does not manufacture source incidences, and it does not close the kernel-64-to-Q6 identification. That source question remains **OPEN** until independent aggregate incidence data are supplied.
