@@ -120,7 +120,7 @@ This gives an explicit bijection from \(\{0,1\}^6\) to \((\mathbb Z/4\mathbb Z)^
 
 The higher cells do not agree under the natural 3-dimensional cubical cellulation of the periodic lattice:
 - Q6 has \(\binom 62 2^4=240\) square 2-faces and \(\binom 63 2^3=160\) 3-cubes;
-- the 4×4×4 periodic 3-torus cellulation has 48 square 2-cells and 64 3-cells.
+- the 4×4×4 periodic 3-torus cellulation has 192 square 2-cells and 64 3-cells.
 
 Thus this explicit graph isomorphism does **not** establish an isomorphism of the natural cubical cell complexes. Boundary conditions also matter: the open 4×4×4 grid has 64 vertices but only 144 edges, with degrees 3, 4, 5 and 6. These calculations are exact finite certificates for the declared candidates only; they are not claims about Mathieu's aggregates.
 
