@@ -341,7 +341,7 @@ The implementation is scripts/q6_ahk_d5_face_base_integrals_plackett.py. It uses
 - (1,2,4,5): 0.710525796855168;
 - (2,3,4,5): 0.42661895129813265.
 
-These agree at the displayed scale with the earlier independent QMC estimates. The quadrature error estimates reported by SciPy are diagnostic estimates, **not rigorous interval bounds**. All five rows therefore retain status NUMERIC_1D_PLACKETT; interval_certified=false remains explicit.
+The earlier QMC estimates do **not** agree with these values to the displayed precision. In the face order above, the absolute differences from the committed QMC estimates are approximately 1.25e-3, 8.4e-5, 6.6e-4, 1.32e-3, and 8.2e-4. These discrepancies are larger than some of the empirical scramble errors and must be treated as an unresolved numerical cross-check, not hidden as agreement. The deterministic one-dimensional Plackett reduction is a better-controlled numerical route, but the quadrature error estimates reported by SciPy are diagnostic estimates, **not rigorous interval bounds**. All five rows therefore retain status NUMERIC_1D_PLACKETT; interval_certified=false remains explicit. The Riesz solve remains OPEN.
 
 Regression tests in tests/test_q6_ahk_d5_face_base_integrals_plackett.py check the independent case, a block-diagonal case against the product of the two-dimensional arcsine formulae, and positivity of all five face integrals. Run:
 
