@@ -158,7 +158,40 @@ Thus \(L\) descends to a well-defined **surjective \(K\)-linear map**
 \]
 Surjectivity is immediate from the 57 selected monomials, whose images are the chosen target basis.
 
-This construction is exact and coefficient-dependent, but deliberately noncanonical: it depends on the selected 57 lattice points and the six pivots. Most importantly, it is only a degree-one linear map. It has **not** been shown to preserve products, and it does not yet define a graded algebra homomorphism.
+This construction is exact and coefficient-dependent, but deliberately noncanonical: it depends on the selected 57 lattice points and the six pivots. It is only a degree-one linear map, and the particular section just constructed **fails multiplicativity**. The failure is certified by an explicit degree-two binomial.
+
+For the deterministic selection in the script, the two selected source points are
+\[
+s_0=(0,1,2,4,4,4),\qquad
+s_{54}=(0,2,3,2,3,5),
+\]
+and the alternative decomposition is
+\[
+p_0=(0,1,2,3,4,5),\qquad
+v=(0,2,3,3,3,4).
+\]
+They satisfy the exact semigroup relation
+\[
+s_0+s_{54}=p_0+v=(0,3,5,6,7,9).
+\]
+By construction, \(L(y^v)=0\), whereas \(L(y^{s_0})=z_0\) and \(L(y^{s_{54}})=z_{54}\). The corresponding target rays are
+\[
+z_0=x_{\{6\}},\qquad
+z_{54}=x_{\{1,2,4,5,6\}}.
+\]
+These subsets form a chain, hence span a cone of the braid fan. Their product is the class of the associated nonempty invariant codimension-two orbit closure in the projective permutohedral variety, and is nonzero (its intersection with a suitable power of an ample divisor is positive). Therefore
+\[
+L(y^{s_0}y^{s_{54}})=x_{\{6\}}x_{\{1,2,4,5,6\}}\ne0,
+\]
+while
+\[
+L(y^{p_0}y^v)=L(y^{p_0})L(y^v)=0.
+\]
+Since the two source products are the same semigroup monomial, no algebra homomorphism can extend this particular degree-one map.
+
+The counterexample is encoded and regression-tested in the same script and test file. It rules out this chosen linear section, **not** all possible coefficient-dependent degree-one maps or all possible algebra quotients.
+
+
 
 The reproducible formula and exact integer/rational verification are implemented in:
 - \`scripts/q6_batyrev_ahk_degree_one_surjection.py\`
