@@ -1,0 +1,71 @@
+name: Q6 Adiprasito matrix artifacts
+
+on:
+  push:
+    branches:
+      - q6/adiprasito-matrix-dossier
+    paths:
+      - "scripts/generate_q6_adiprasito_matrices.py"
+      - "docs/Q6_ADIPRASITO_MATRIX_DOSSIER.md"
+      - "docs/Q6_MATRIX_GENERATION_MATHEMATICAL_SPEC.md"
+      - "data/q6_adiprasito/**"
+      - ".github/workflows/q6-adiprasito-artifacts.yml"
+  pull_request:
+    paths:
+      - "scripts/generate_q6_adiprasito_matrices.py"
+      - "docs/Q6_ADIPRASITO_MATRIX_DOSSIER.md"
+      - "docs/Q6_MATRIX_GENERATION_MATHEMATICAL_SPEC.md"
+      - "data/q6_adiprasito/**"
+      - ".github/workflows/q6-adiprasito-artifacts.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install exact-arithmetic dependency
+        run: python -m pip install --upgrade pip sympy
+      - name: Verify committed incidence and Lefschetz source matrices
+        run: python scripts/generate_q6_adiprasito_matrices.py --check
+      - name: Generate Hodge matrices and exact JSON certificate
+        run: python scripts/generate_q6_adiprasito_matrices.py
+      - name: Re-run exact mathematical assertions
+        run: python scripts/generate_q6_adiprasito_matrices.py --check
+      - name: Assemble portable research bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/q6-adiprasito-artifacts/source build/q6-adiprasito-artifacts/docs
+          cp scripts/generate_q6_adiprasito_matrices.py build/q6-adiprasito-artifacts/source/
+          cp docs/Q6_ADIPRASITO_MATRIX_DOSSIER.md docs/Q6_MATRIX_GENERATION_MATHEMATICAL_SPEC.md build/q6-adiprasito-artifacts/docs/
+          cp -R data/q6_adiprasito build/q6-adiprasito-artifacts/
+          cat > build/q6-adiprasito-artifacts/README.txt <<'EOF'
+          Q6 / Adiprasito exact matrix bundle
+          Contents: source Python generator; mathematical dossier and specification;
+          incidence, Hodge and T6 Lefschetz CSV matrices; exact_certificate.json.
+          Reproduce with Python 3.12 and SymPy:
+            python source/generate_q6_adiprasito_matrices.py
+            python source/generate_q6_adiprasito_matrices.py --check
+          EOF
+          cd build
+          zip -qr Q6_ADIPRASITO_MATRIX_ARTIFACTS.zip q6-adiprasito-artifacts
+      - name: Upload matrix directory and portable ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Q6-ADIPRASITO-MATRIX-ARTIFACTS
+          path: |
+            build/q6-adiprasito-artifacts/
+            build/Q6_ADIPRASITO_MATRIX_ARTIFACTS.zip
+          if-no-files-found: error
+          retention-days: 90
