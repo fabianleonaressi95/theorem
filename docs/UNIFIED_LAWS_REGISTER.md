@@ -128,3 +128,11 @@ The intended architecture is
 \longrightarrow \text{transport and field equations}.
 \]
 This is an organizational and research architecture, not a theorem that every listed family follows from one master equation. Each arrow requires an explicit map, operator identity, or limiting theorem.
+
+
+## RGS–Q6 anisotropic coefficient theorem family (2026-12-10)
+
+| Canonical card | Independent statements | Status boundary |
+|---|---|---|
+| [RGS–Q6 anisotropic coefficient theorems](../theorems/RGS_Q6_ANISOTROPIC_COEFFICIENT_THEOREMS_2026-12-10.md) | (1) three-mode deviatoric invariant; (2) source-space invariant/uncoupled splitting criterion; (3) exact characterization of metric leakage and subspace invariance; (4) finite induced \\(O_h^{16}\\) stabilizer audit; (5) generalized FEEC Hodge operator and source/transport distinction; (6) finite-refinement leakage comparison | General algebraic statements **PROVED**. Source spectra, source residuals, FEEC spectra/couplings, and \\(O_h^{16}\\) leakage coefficients are **NUMERICALLY VERIFIED** on the hash-identified supplied archives. Exact rational certification of the archive coefficients, exact zero/nonzero leakage, and refinement intertwining remain explicit proof obligations. No ambient 188D representation classification or continuum limit is claimed. |
+
