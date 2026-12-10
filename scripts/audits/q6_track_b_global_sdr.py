@@ -67,9 +67,9 @@ def build_report():
     cells = simplex_closure(vertices, edges, triangles)
     assert (len(vertices), len(edges), len(triangles)) == (304, 1152, 960)
 
-    # In sd(M), closed stars of the singleton barycentres b_{v}, b_{w}
-    # intersect iff {v,w} is an edge of Gamma. In that case the intersection
-    # is exactly the closed star of b_{vw}, hence lies in sd(Gamma).
+    # In sd(M), closed stars of singleton barycentres b_v and b_w
+    # intersect iff {v,w} is an edge of Gamma. For a non-edge, fullness
+    # rules out any ambient simplex containing both vertices.
     edge_set = {tuple(sorted(e)) for e in edges}
     adjacent_pairs = 0
     nonadjacent_pairs = 0
@@ -85,8 +85,8 @@ def build_report():
         "adjacent_pairs": adjacent_pairs,
         "nonadjacent_pairs": nonadjacent_pairs,
         "nonadjacent_closed_stars_disjoint": True,
-        "adjacent_closed_star_intersection_is_edge_barycentre_star": True,
-        "all_pairwise_intersections_are_contained_in_tabula": True,
+        "adjacent_closed_star_intersection_is_upper_interval_of_faces_containing_edge": True,
+        "nonadjacent_closed_star_intersections_are_empty": True,
         "status": "EXACT_COMBINATORIAL_LEMMA_IN_SD_M",
     }
 
@@ -118,7 +118,7 @@ def build_report():
              "Audits only the actual republic filtration and finite inputs to "
             "the auxiliary poset SDR lemma. Does not certify railway "
             "Condition (1), the U[W] induced-subcomplex identification, "
-             "the tabula trace N_W Delta, boundary traces, "
+             the tabula trace N_W Delta, boundary traces, "
             "terminal complementary links, actual ambient-piece H1 maps, "
             "envelope identity, or Theorem 9.2."
         ),
