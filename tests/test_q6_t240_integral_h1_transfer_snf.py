@@ -23,8 +23,8 @@ class T240IntegralH1TransferTests(unittest.TestCase):
     def test_image_lattice_and_cokernel(self):
         self.assertEqual(self.result["cokernel_free_rank"], 11)
         factors = self.result["cokernel_torsion_invariants"]
-        self.assertEqual(self.result["image_is_primitive"], len(factors) == 0)
-        self.assertTrue(all(d > 1 for d in factors))
+        self.assertEqual(factors, [])
+        self.assertTrue(self.result["image_is_primitive"])
 
     def test_deck_eigenspaces(self):
         self.assertEqual(self.result["deck_invariant_H1_rank_over_Q"], 11)
