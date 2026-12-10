@@ -291,6 +291,22 @@ def audit():
     Lrough = G1inv * Krough
     assert G1 * Lrough == Lrough.T * G1
 
+
+    # Structural obstruction: Hodge couples every pair of distinct edges
+    # sharing a vertex through d_A^0 (d_A^0)^*. The line graph includes only
+    # pairs that are sides of a common triangle. A diagonal curvature term
+    # cannot repair these missing off-diagonal couplings.
+    all_incident_edge_pairs = set()
+    for v in vertices:
+        incident = [edge for edge in edges if v in edge]
+        for ii in range(len(incident)):
+            for jj in range(ii + 1, len(incident)):
+                all_incident_edge_pairs.add(tuple(sorted((incident[ii], incident[jj]))))
+    nonfacial_incident_pairs = sorted(all_incident_edge_pairs - edge_face_pairs)
+    assert len(all_incident_edge_pairs) == 20 * (9 * 8 // 2)
+    assert len(edge_face_pairs) == 3 * len(faces)
+    assert len(nonfacial_incident_pairs) == 540
+
     # Second independent rough candidate: complete vertex-star graph.
     # Unlike the rejected face-line graph, every unordered pair of edges
     # sharing a vertex is included. Transport follows base(f)->z->base(e).
@@ -323,20 +339,6 @@ def audit():
     Lfullstar = G1inv * Kfullstar
     assert G1 * Lfullstar == Lfullstar.T * G1
 
-    # Structural obstruction: Hodge couples every pair of distinct edges
-    # sharing a vertex through d_A^0 (d_A^0)^*. The line graph includes only
-    # pairs that are sides of a common triangle. A diagonal curvature term
-    # cannot repair these missing off-diagonal couplings.
-    all_incident_edge_pairs = set()
-    for v in vertices:
-        incident = [edge for edge in edges if v in edge]
-        for ii in range(len(incident)):
-            for jj in range(ii + 1, len(incident)):
-                all_incident_edge_pairs.add(tuple(sorted((incident[ii], incident[jj]))))
-    nonfacial_incident_pairs = sorted(all_incident_edge_pairs - edge_face_pairs)
-    assert len(all_incident_edge_pairs) == 20 * (9 * 8 // 2)
-    assert len(edge_face_pairs) == 3 * len(faces)
-    assert len(nonfacial_incident_pairs) == 540
 
     assert vertex_star_offdiag_pairs == all_incident_edge_pairs
     assert face_curl_offdiag_pairs == edge_face_pairs
