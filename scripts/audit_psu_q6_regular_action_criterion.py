@@ -48,7 +48,7 @@ def orbit_partition(states, generators):
 
 def generated_maps(generators, states):
     """Enumerate the generated permutation group by its action on all states."""
-    identity = tuple(states)
+    identity = tuple(range(len(states)))
     index = {state: i for i, state in enumerate(states)}
     perms = [tuple(index[g(state)] for state in states) for g in generators]
     seen = {identity: (i for i in range(len(states)))}
