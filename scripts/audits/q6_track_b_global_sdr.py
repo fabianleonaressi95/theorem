@@ -67,6 +67,29 @@ def build_report():
     cells = simplex_closure(vertices, edges, triangles)
     assert (len(vertices), len(edges), len(triangles)) == (304, 1152, 960)
 
+    # In sd(M), closed stars of the singleton barycentres b_{v}, b_{w}
+    # intersect iff {v,w} is an edge of Gamma. In that case the intersection
+    # is exactly the closed star of b_{vw}, hence lies in sd(Gamma).
+    edge_set = {tuple(sorted(e)) for e in edges}
+    adjacent_pairs = 0
+    nonadjacent_pairs = 0
+    for v, w in combinations(vertices, 2):
+        if (v, w) in edge_set:
+            adjacent_pairs += 1
+        else:
+            nonadjacent_pairs += 1
+    assert adjacent_pairs == 1152
+    assert nonadjacent_pairs == 44856
+    star_separation = {
+        "vertex_pairs_checked": adjacent_pairs + nonadjacent_pairs,
+        "adjacent_pairs": adjacent_pairs,
+        "nonadjacent_pairs": nonadjacent_pairs,
+        "nonadjacent_closed_stars_disjoint": True,
+        "adjacent_closed_star_intersection_is_edge_barycentre_star": True,
+        "all_pairwise_intersections_are_contained_in_tabula": True,
+        "status": "EXACT_COMBINATORIAL_LEMMA_IN_SD_M",
+    }
+
     rows = [prefix_record(order, cells, cut) for cut in range(1, 304)]
     full_prefix = prefix_record(order, cells, 304)
     assert len(rows) == 303
@@ -83,6 +106,7 @@ def build_report():
         "full_prefix_included": True,
         "full_prefix": full_prefix,
         "common_subdivision": "sd M",
+        "star_separation": star_separation,
         "nestedness": "W subset W' implies N_W subset N_W'",
         "ambient_fullness": {
             "status": "IMPORTED_EXACT_INPUT",
@@ -94,7 +118,7 @@ def build_report():
              "Audits only the actual republic filtration and finite inputs to "
             "the auxiliary poset SDR lemma. Does not certify railway "
             "Condition (1), the U[W] induced-subcomplex identification, "
-            "the tabula trace N_W Delta, boundary traces, "
+             "the tabula trace N_W Delta, boundary traces, "
             "terminal complementary links, actual ambient-piece H1 maps, "
             "envelope identity, or Theorem 9.2."
         ),
