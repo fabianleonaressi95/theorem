@@ -146,24 +146,23 @@ def orbit_matrix(F, actions):
 def certify_orbit_matrix(A):
     columns = A.shape[1]
     prime_results = {}
-    witness = None
+    best_witness = None
     lower_bound = 0
     for p in PRIMES:
         rank, rows, cols = rank_mod_p_witness(A, p)
-        lower_bound = max(lower_bound, rank)
         item = {"rank_mod_p": rank}
         if rank:
-            item["pivot_rows_zero_based"] = rows
-            item["pivot_columns_zero_based"] = cols
-        if rank == columns:
             minor = [[A[i, j] for j in cols] for i in rows]
             determinant = det_mod(minor, p)
             if determinant == 0:
-                raise AssertionError("claimed pivot minor vanished modulo p")
-            item["full_column_rank_minor_determinant_mod_p"] = determinant
-            witness = {"prime": p, "rows_zero_based": rows,
-                       "columns_zero_based": cols,
-                       "determinant_mod_p": determinant}
+                raise AssertionError("pivot minor vanished modulo p")
+            item["pivot_minor_determinant_mod_p"] = determinant
+            if rank > lower_bound:
+                lower_bound = rank
+                best_witness = {"prime": p, "rank": rank,
+                                "rows_zero_based": rows,
+                                "columns_zero_based": cols,
+                                "determinant_mod_p": determinant}
         prime_results[str(p)] = item
     exact = lower_bound == columns
     return {
@@ -173,10 +172,9 @@ def certify_orbit_matrix(A):
         "exact_rank": columns if exact else None,
         "status": "EXACT_CERTIFICATE_FULL_COLUMN_RANK" if exact
                   else "OPEN_RANK_BRACKET",
-        "full_rank_minor_witness": witness,
+        "rank_minor_witness": best_witness,
         "modular_rank_checks": prime_results,
     }
-
 
 def run(rgs_bundle, a13_bundle):
     with zipfile.ZipFile(rgs_bundle) as zf:
