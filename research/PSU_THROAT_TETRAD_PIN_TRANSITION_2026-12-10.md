@@ -200,10 +200,14 @@ It is single-valued:
 \[
 G_{NS}(0)=G_{NS}(2\pi)=I.
 \]
-The two local seam maps are
+The two local seam maps and their Pin lifts are
 \[
 \Lambda_N=h_N\Lambda_\Sigma h_N^{-1},\qquad
 \Lambda_S=h_S\Lambda_\Sigma h_S^{-1},
+\]
+\[
+\widetilde\Lambda_N=\widetilde h_N\widetilde\Lambda_\Sigma\widetilde h_N^{-1},\qquad
+\widetilde\Lambda_S=\widetilde h_S\widetilde\Lambda_\Sigma\widetilde h_S^{-1}.
 \]
 and satisfy the exact overlap cocycle
 \[
@@ -234,7 +238,7 @@ Thus the two local central signs cancel in the transition function. Since \(\gam
 \]
 This certifies the angular overlap and its \(2\pi\) monodromy. It does **not** prove the existence of one globally smooth tetrad through the two-sheet throat: the two-patch atlas is the global object, and the throat gluing remains orientation reversing.
 
-The executable audit checks these equations by centered finite differences at a nontrivial benchmark point. This is a local closed form in the chosen angular chart; the global angular charts and their Spin/Pin monodromy are handled by the two-patch cocycle above.
+The executable audit checks these equations by centered finite differences at a nontrivial benchmark point. This is a local closed form in the chosen angular chart; the global angular charts and their Spin/Pin monodromy are handled by the two-patch cocycle below.
 
 For a path \(\gamma:p_0\to p\), let \(U_\pm(\gamma)\) be the parallel transports defined by
 \[
