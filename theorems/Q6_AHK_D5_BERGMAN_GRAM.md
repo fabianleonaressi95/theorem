@@ -148,7 +148,7 @@ M_{\{1,\ldots,5\}}(0)=\frac{\pi^{5/2}}{30\sqrt3}.
 \]
 The remaining (M_J(0)), for proper nonempty (J), are orthant Gaussian integrals for the principal submatrices (C_J). They are the explicit base-data bottleneck; they must be evaluated or enclosed rigorously before (4.1) yields certified degree-ten moments. Different choices of \(\alpha\) leading to the same target moment provide exact recurrence-consistency checks.
 
-This recurrence identifies the next rigorous route: certify the 31 proper-face base integrals, propagate (4.1) to all 1,001 degree-ten moments on the full face, assemble (G), and only then solve (Gc=t) with interval error propagation. No coefficients are inferred from the current QMC matrix.
+This recurrence identifies the next rigorous route: certify the 30 proper nonempty-face base integrals, propagate (4.1) to all 1,001 degree-ten moments on the full face, assemble (G), and only then solve (Gc=t) with interval error propagation. No coefficients are inferred from the current QMC matrix.
 
 ## 5. Numerical implementation and observed conditioning
 
@@ -179,7 +179,7 @@ These are **NUMERIC diagnostics**, not rigorous bounds. More importantly, solvin
 2. Empirical entrywise scramble standard errors.
 
 **Still open**
-1. Certified values/intervals for the 31 proper-face base integrals \\(M_J(0)\\), then propagation of recurrence (4.1) to the 1,001 full-face degree-ten moments.
+1. Certified values/intervals for the 30 proper nonempty-face base integrals \\(M_J(0)\\), then propagation of recurrence (4.1) to the 1,001 full-face degree-ten moments.
 2. A validated solve of \(Gc=t\) with propagated interval errors.
 3. Explicit certified coefficients \(c_1,\ldots,c_{126}\).
 
