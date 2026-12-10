@@ -184,6 +184,14 @@ jobs:
                     continue
                   fi
 
+                  # The synchronized parent carries the complete Dirac test suite;
+                  # it contains every test in the child plus two gauge-covariance tests.
+                  if [[ "$conflict_path" == "tests/test_q6_two_sheet_dirac.py" ]]; then
+                    git checkout --theirs -- "$conflict_path"
+                    git add -- "$conflict_path"
+                    echo "Resolved Dirac test add/add conflict with the parent superset"
+                    continue
+                  fi
                   ours_blob="$(git rev-parse ":2:$conflict_path" 2>/dev/null || true)"
                   theirs_blob="$(git rev-parse ":3:$conflict_path" 2>/dev/null || true)"
                   if [[ -z "$ours_blob" || -z "$theirs_blob" || "$ours_blob" != "$theirs_blob" ]]; then
