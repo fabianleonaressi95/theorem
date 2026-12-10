@@ -21,7 +21,7 @@ Restrict first to elements preserving the Johnson weight-three vertex set, which
 [
 Hcong V_4={1,c,	au,c	au},
 ]
-where (c) is global bitwise complement and (	au) simultaneously exchanges coordinate positions ((1 2)(4 6)) in the six-bit convention. Thus the chosen triangulation does **not** carry the full T201 group action.
+where (c) is global bitwise complement and (	au) simultaneously exchanges coordinate positions ((2 3)(4 6)) in one-based indexing (equivalently, ((1 2)(3 5)) in zero-based indexing). Thus the chosen triangulation does **not** carry the full T201 group action.
 
 ## Characters on the common stabilizer
 
