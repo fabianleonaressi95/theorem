@@ -133,6 +133,18 @@ Questa chiude esattamente il settore geometrico con sorgente anisotropa conserva
 
 L'audit del doppietto scalare è un no-go condizionale per il proxy, non una derivazione dell'azione PSU fisica.
 
+Il risultato è stato rafforzato dal teorema generale in
+`docs/research/PSU_HEALTHY_MINIMAL_MATTER_NEC_NO_GO.md`: non basta aggiungere
+al doppietto campi di gauge Maxwell/Yang--Mills sani. Qualunque somma di
+scalari e campi di gauge minimamente accoppiati con metriche cinetiche
+positive-semidefinite soddisfa la NEC, mentre la geometria richiede una
+contrazione nulla radiale negativa. La via microfisica deve quindi uscire
+dalla classe minimale (per esempio mediante accoppiamenti torsionali non
+minimali o una modifica delle equazioni gravitazionali); questa è una
+necessità logica sotto le ipotesi del teorema, non ancora una scelta del
+modello PSU.
+
+
 ## 6. Equazioni TEGR e lapse condizionale
 
 Per la convenzione TEGR equivalente a Einstein:
