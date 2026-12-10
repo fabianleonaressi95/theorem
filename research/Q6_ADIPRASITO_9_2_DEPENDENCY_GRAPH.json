@@ -1,0 +1,387 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Q6 application of Adiprasito Theorem 9.2 — proof dependency graph",
+  "generated_on": "2026-12-10",
+  "canonical_document": "research/Q6_ADIPRASITO_THEOREM_9_2_PROOF_ROADMAP.md",
+  "crosswalk": "research/Q6_ADIPRASITO_9_2_TWO_TARGETS_AND_GATE_MATRIX_2026-12-09.md",
+  "status_vocabulary": [
+    "PROVED",
+    "EXACT_CERTIFICATE",
+    "NUMERIC",
+    "CONDITIONAL",
+    "OPEN"
+  ],
+  "ci_vocabulary": [
+    "PASS",
+    "FAIL",
+    "QUEUED",
+    "NOT_RUN",
+    "UNKNOWN"
+  ],
+  "policy": {
+    "ci_is_separate_from_mathematical_status": true,
+    "queued_is_evidence_of_no_test_execution": true,
+    "track_transfer_requires_explicit_proved_map": true,
+    "infrastructure_only_pr_is_not_a_mathematical_dependency": true
+  },
+  "targets": [
+    {
+      "id": "A",
+      "name": "Non-spherical 3-manifold",
+      "ambient": "M3 = D(H) ≅ #^129(S1 × S2)",
+      "d": 4,
+      "core": "exact 3-subdivision K of Q6 graph",
+      "core_dimension": 1,
+      "railway_k": 2,
+      "homology_gate_degree": 0,
+      "lefschetz_maps": [
+        "ell^4:B^0→B^4",
+        "ell^2:B^1→B^3"
+      ],
+      "priority": "FIRST"
+    },
+    {
+      "id": "B",
+      "name": "Six-sphere with cubical 2-skeleton",
+      "ambient": "M6 = D([0,1]^6) ≅ S6",
+      "core": "Delta = C^(2), (f0,f1,f2)=(64,192,240)",
+      "core_dimension": 2,
+      "railway_k": 3,
+      "homology_gate_degree": 1,
+      "lefschetz_maps": [
+        "ell^7:B^0→B^7",
+        "ell^5:B^1→B^6",
+        "ell^3:B^2→B^5",
+        "ell:B^3→B^4"
+      ],
+      "priority": "SECOND_SEPARATE_TRACK"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "A0",
+      "track": "A",
+      "gate": 0,
+      "title": "Freeze common simplicial triangulation, embedded core, order and chain conventions",
+      "status": "OPEN",
+      "ci_status": "UNKNOWN",
+      "artifacts": [
+        "scripts/audits/q6_global_split_port_handlebody_double.py",
+        "tests/test_q6_global_split_port_handlebody_double.py",
+        "docs/Q6_PL_HANDLEBODY_DOUBLE_THEOREM.md"
+      ],
+      "claim_scope": "The deterministic generator constructs the closed double and relative ambient triangulation, the exact induced 448-vertex/576-edge core, and a 448-vertex st-numbering. A canonical manifest with tetrahedron-set and order hashes is now emitted by the script; it is not admitted as a frozen dependency until the PR workflow runs and uploads the regression-tested certificate. The later star-union SDR identity remains outside A0.",
+      "unlocks": [
+        "A1"
+      ]
+    },
+    {
+      "id": "A1",
+      "track": "A",
+      "gate": 1,
+      "title": "Condition (1): star-union regular neighbourhoods and explicit SDRs for every prefix",
+      "status": "OPEN",
+      "ci_status": "UNKNOWN",
+      "artifacts": [
+        "docs/Q6_THEOREM_9_2_BRIDGE.md"
+      ],
+      "unlocks": [
+        "A2",
+        "A3"
+      ]
+    },
+    {
+      "id": "A2",
+      "track": "A",
+      "gate": 1,
+      "title": "Condition (2): boundary regular-neighbourhood traces",
+      "status": "OPEN",
+      "ci_status": "UNKNOWN",
+      "unlocks": [
+        "A4"
+      ]
+    },
+    {
+      "id": "A3",
+      "track": "A",
+      "gate": 1,
+      "title": "Condition (3): terminal-link pieces, complements and hereditary compatibility",
+      "status": "OPEN",
+      "ci_status": "UNKNOWN",
+      "artifacts": [
+        "docs/Q6_THEOREM_9_2_BRIDGE.md"
+      ],
+      "unlocks": [
+        "A4"
+      ]
+    },
+    {
+      "id": "A4",
+      "track": "A",
+      "gate": 1,
+      "title": "Conditions (5′)–(6′): H0 injections for the exact same pieces and maps",
+      "status": "CONDITIONAL",
+      "ci_status": "UNKNOWN",
+      "artifacts": [
+        "docs/Q6_CUBICAL_RAILWAY_NEIGHBOURHOODS.md",
+        "docs/Q6_THEOREM_9_2_BRIDGE.md"
+      ],
+      "claim_scope": "Existing H0 evidence is for documented candidate/cubical pieces; it is not yet pinned to the final common-triangulation star-based métro.",
+      "unlocks": [
+        "A5"
+      ]
+    },
+    {
+      "id": "A5",
+      "track": "A",
+      "gate": 2,
+      "title": "Exact face ring, admissible Artinian reductions and interior-socle quotient B*(M3)",
+      "status": "OPEN",
+      "ci_status": "NOT_RUN",
+      "unlocks": [
+        "A6",
+        "A7"
+      ]
+    },
+    {
+      "id": "A6",
+      "track": "A",
+      "gate": 3,
+      "title": "Generic Lefschetz maps ell^4 and ell^2",
+      "status": "OPEN",
+      "ci_status": "NOT_RUN",
+      "unlocks": [
+        "A8"
+      ]
+    },
+    {
+      "id": "A7",
+      "track": "A",
+      "gate": 3,
+      "title": "Biased Poincare non-degeneracy for required squarefree monomial ideals",
+      "status": "OPEN",
+      "ci_status": "NOT_RUN",
+      "unlocks": [
+        "A8"
+      ]
+    },
+    {
+      "id": "A8",
+      "track": "A",
+      "gate": 4,
+      "title": "Assemble Theorem 9.2 for M3",
+      "status": "OPEN",
+      "ci_status": "NOT_RUN"
+    },
+    {
+      "id": "B0",
+      "track": "B",
+      "gate": 0,
+      "title": "Freeze simplicial triangulation of S6 with cubical Delta as actual subcomplex",
+      "status": "OPEN",
+      "ci_status": "UNKNOWN",
+      "artifacts": [
+        "research/Q6_THEOREM_9_2_TARGET_AND_RAILWAY_DEGREE_AUDIT_2026-12-09.md"
+      ],
+      "unlocks": [
+        "B1"
+      ]
+    },
+    {
+      "id": "B1",
+      "track": "B",
+      "gate": 1,
+      "title": "Construct codimension-zero métro and Conditions (1)–(3)",
+      "status": "OPEN",
+      "ci_status": "UNKNOWN",
+      "artifacts": [
+        "research/Q6_CODIM_ZERO_METRO_FILTERED_NEIGHBOURHOODS_2026-12-09.md"
+      ],
+      "unlocks": [
+        "B2"
+      ]
+    },
+    {
+      "id": "B2",
+      "track": "B",
+      "gate": 1,
+      "title": "Conditions (5′)–(6′): H0 and H1 injections for all prefixes and complements",
+      "status": "OPEN",
+      "ci_status": "UNKNOWN",
+      "claim_scope": "Since H1(S6;Q)=0, every required piece must have H1=0; local screens are not a global certificate.",
+      "unlocks": [
+        "B3"
+      ]
+    },
+    {
+      "id": "B3",
+      "track": "B",
+      "gate": 2,
+      "title": "Exact face ring and Artinian/socle quotient B*(M6)",
+      "status": "OPEN",
+      "ci_status": "NOT_RUN",
+      "unlocks": [
+        "B4",
+        "B5"
+      ]
+    },
+    {
+      "id": "B4",
+      "track": "B",
+      "gate": 3,
+      "title": "Four generic Lefschetz isomorphisms",
+      "status": "OPEN",
+      "ci_status": "NOT_RUN",
+      "unlocks": [
+        "B6"
+      ]
+    },
+    {
+      "id": "B5",
+      "track": "B",
+      "gate": 3,
+      "title": "Biased Poincare non-degeneracy on squarefree ideals",
+      "status": "OPEN",
+      "ci_status": "NOT_RUN",
+      "unlocks": [
+        "B6"
+      ]
+    },
+    {
+      "id": "B6",
+      "track": "B",
+      "gate": 4,
+      "title": "Assemble Theorem 9.2 for S6 with cubical 2-skeleton",
+      "status": "OPEN",
+      "ci_status": "NOT_RUN"
+    }
+  ],
+  "edges": [
+    [
+      "A0",
+      "A1"
+    ],
+    [
+      "A1",
+      "A2"
+    ],
+    [
+      "A1",
+      "A3"
+    ],
+    [
+      "A2",
+      "A4"
+    ],
+    [
+      "A3",
+      "A4"
+    ],
+    [
+      "A4",
+      "A5"
+    ],
+    [
+      "A5",
+      "A6"
+    ],
+    [
+      "A5",
+      "A7"
+    ],
+    [
+      "A6",
+      "A8"
+    ],
+    [
+      "A7",
+      "A8"
+    ],
+    [
+      "B0",
+      "B1"
+    ],
+    [
+      "B1",
+      "B2"
+    ],
+    [
+      "B2",
+      "B3"
+    ],
+    [
+      "B3",
+      "B4"
+    ],
+    [
+      "B3",
+      "B5"
+    ],
+    [
+      "B4",
+      "B6"
+    ],
+    [
+      "B5",
+      "B6"
+    ]
+  ],
+  "non_dependencies": [
+    {
+      "source": "selected-3D-link-shelling",
+      "target": "A1",
+      "reason": "Local selected-link shelling does not prove all-prefix common-triangulation SDRs."
+    },
+    {
+      "source": "selected-3D-link-shelling",
+      "target": "B1",
+      "reason": "A local 3D link result does not construct the global codimension-zero S6 métro."
+    },
+    {
+      "source": "Track A H0 certificates",
+      "target": "B2",
+      "reason": "Track B requires H0 and H1 through degree one; no cross-track transfer."
+    },
+    {
+      "source": "Q6 T212 torus Lefschetz",
+      "target": "A6",
+      "reason": "Different carrier and ring."
+    },
+    {
+      "source": "AHK permutohedral Chow ring",
+      "target": "A5",
+      "reason": "No proved graded map to the manifold face-ring Artinian/socle quotient."
+    },
+    {
+      "source": "Giesler Jacobian/interior ring",
+      "target": "A5",
+      "reason": "Different algebraic object; comparison map remains open."
+    }
+  ],
+  "pull_requests": [
+    {
+      "number": 1192,
+      "role": "local-link integration candidate",
+      "dependency_status": "NOT_ADMITTED",
+      "reason": "Crosswalk records it as open/non-mergeable and local 3D-link recognition does not close global métro conditions."
+    },
+    {
+      "number": 1248,
+      "role": "AHK/Giesler/Kodaira bridge",
+      "dependency_status": "CONTEXT_ONLY",
+      "reason": "Results concern toric/hypersurface/Jacobian objects; no demonstrated map to B*(M3) or B*(M6)."
+    },
+    {
+      "number": 1236,
+      "role": "selected 3D link shelling",
+      "dependency_status": "LOCAL_TOOL_ONLY",
+      "reason": "Selected local shelling does not establish a full railway/métro or theorem-level dependency."
+    }
+  ],
+  "ci_snapshot": {
+    "as_of": "2026-12-10",
+    "head_branch": "docs/adiprasito-q6-proof-dependency-map",
+    "head_sha": "1f6ef1ab818c4e2946622d1c1669c11351a168ad",
+    "policy": "No successful run is asserted. Query the exact pull-request head and jobs; queued is not test evidence."
+  }
+}
