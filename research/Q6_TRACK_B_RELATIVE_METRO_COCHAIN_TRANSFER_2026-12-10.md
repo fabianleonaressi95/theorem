@@ -50,7 +50,7 @@ E_r=\{e:\operatorname{birth}(e)<r\}.
 \]
 The restriction \(\rho_{1,r}\) is literal coordinate restriction, and the transported frame is
 \[
-Y_{s,r}=(I_1Y_s)|_{E_r},\qquad s=A,B.
+Y_{s,r}=(I_1Y_s^{Q6})|_{E_r},\qquad s=A,B.
 \]
 This gives one common transfer and a nested 305-stage edge filtration. It does not assert that the \(N_r\) are manifolds or that the restriction pieces have the required homology.
 
@@ -116,7 +116,7 @@ Hodge-anisotropy persistence result.
 asserted mass isometry. The exact FEEC excess identity from the intrinsic Q6
 refinement cannot be transplanted to \(T_U\) without separately assembling
 and checking the relevant masses and commuting projections.
-## 5. Scope
+## 6. Scope
 
 **Exact:** the cubical-to-fan Whitney cochain map; the simplicial retraction pullback; the composite cochain map \(I_\bullet\); the nested prefix edge restrictions.
 
