@@ -26,7 +26,7 @@ def digest_indices(values: list[int]) -> str:
     return sha256(",".join(map(str, values)).encode()).hexdigest()
 
 
-def exact_column_basis(matrix: sp.Matrix) -> list[int]:
+def exact_column_basis(matrix: sp.Matrix, target_rank: int) -> list[int]:
     """Greedy lexicographic basis, with every rank test over Q."""
     chosen: list[int] = []
     rank = 0
@@ -36,9 +36,9 @@ def exact_column_basis(matrix: sp.Matrix) -> list[int]:
         if new_rank > rank:
             chosen.append(j)
             rank = new_rank
-        if rank == matrix.rows:
+        if rank == target_rank:
             break
-    assert rank == matrix.rows
+    assert rank == target_rank
     return chosen
 
 
@@ -64,7 +64,7 @@ def main() -> dict:
     assert int(D0.rank()) == 63
     assert int(B.rank()) == 129
 
-    basis = exact_column_basis(B)
+    basis = exact_column_basis(B, 129)
     assert len(basis) == 129
     # The prefix S_k is independent of rank k; its closure F_k is a proper
     # flat of rank k. Thus F_1 < ... < F_128 is a maximal flat flag.
