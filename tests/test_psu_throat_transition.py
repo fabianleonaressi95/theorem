@@ -1,5 +1,5 @@
 from audits.psu_throat_transition import (
-    audit, throat_connection,
+    audit, seam_transition, throat_connection, transition_differential_residuals,
 )
 
 
@@ -40,3 +40,19 @@ def test_boundary_connections_are_lorentz_algebra_valued():
                 assert abs(matrix[i][i]) < 1e-14
                 for j in range(4):
                     assert abs(matrix[i][j] + matrix[j][i]) < 1e-14
+
+
+def test_closed_form_transition_solves_all_throat_matching_equations():
+    residuals = transition_differential_residuals(
+        1.7, 0.6, 0.31, t=0.4, chi=0.5, phi=0.7
+    )
+    assert max(residuals.values()) < 1e-8
+
+
+def test_closed_form_transition_has_the_pin_reflection_at_the_base_point():
+    P = seam_transition(1.7, 0.6, 0.31, t=0.0, chi=0.0, phi=0.0)
+    expected = ((1.,0.,0.,0.),(0.,-1.,0.,0.),
+                (0.,0.,1.,0.),(0.,0.,0.,1.))
+    for i in range(4):
+        for j in range(4):
+            assert abs(P[i][j]-expected[i][j]) < 1e-14
