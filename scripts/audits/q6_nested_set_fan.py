@@ -43,14 +43,17 @@ def exact_column_basis(matrix: sp.Matrix, target_rank: int) -> list[int]:
 
 
 def closure(matrix: sp.Matrix, subset: list[int]) -> list[int]:
-    """Flat closure in the column matroid, exactly over Q."""
-    base_rank = int(matrix[:, subset].rank()) if subset else 0
+    """Flat closure in the column matroid, exactly over Q.
+
+    A column c lies in span(A) iff it is annihilated by every vector in
+    ker(A.T). Compute that left annihilator once, then test all 240 columns.
+    """
+    A = matrix[:, subset] if subset else sp.zeros(matrix.rows, 0)
+    annihilator = A.T.nullspace()
     result = []
     for j in range(matrix.cols):
-        if j in subset:
-            result.append(j)
-            continue
-        if int(matrix[:, subset + [j]].rank()) == base_rank:
+        column = matrix[:, j]
+        if all((y.T * column)[0] == 0 for y in annihilator):
             result.append(j)
     return result
 
