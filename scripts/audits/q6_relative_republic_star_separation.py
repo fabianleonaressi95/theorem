@@ -110,12 +110,15 @@ def build_report():
     assert len(ORDER) == 304 and len(set(ORDER)) == 304
     assert set(ORDER) == GAMMA_VERTICES
     total_new_vertices = len(schedule)
+    order_hash = sha256(",".join(map(str, ORDER)).encode("ascii")).hexdigest()
     external_vertices = {v for facet in facets for v in facet if v not in GAMMA_VERTICES}
     nonadjacent_pairs = (304 * 303 // 2) - 1152
     assert nonadjacent_pairs == 44904
     return {
         "status": "EXACT_CERTIFICATE_RELATIVE_STELLAR_STAR_SEPARATION",
         "ambient_hypersurface": "equatorial combinatorial S5 in the Q6 suspension S6",
+        "ambient_extension": "the same stellar schedule is applied in M, keeping S-prime as a hypersurface subcomplex",
+        "original_order_sha256": order_hash,
         "equatorial_facets": len(facets),
         "external_original_vertices": len(external_vertices),
         "republic": {
