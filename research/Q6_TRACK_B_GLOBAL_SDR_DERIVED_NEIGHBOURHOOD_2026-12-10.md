@@ -172,29 +172,29 @@ For the Track B 304-vertex order, the argument applies to **every** nonempty pre
 
 This is an exact auxiliary PL theorem, conditional on the ambient-fullness assertion from the facet audit. It is **not yet a proof of railway Condition (1)**: the identification of the final target with the precise \(U[W_r]\), in a triangulation preserving the railway's ordered tabula vertices, has not been supplied. Nor has the complete railway diagram been checked for every prefix. The finite audit checks all 46,056 tabula-vertex pairs and the actual 304-vertex order with all 303 proper prefix subcomplexes; the universal poset proof handles all ambient simplices using the imported fullness premise.
 
-## 5. Boundary trace: Condition (2) in the derived model
+## 5. Boundary trace: exact SDR and the remaining manifold test
 
-Write \(X=V(M)\setminus V(\Gamma)\). The boundary of the derived regular neighbourhood \(U\) has a particularly simple face-poset description:
+Write \(X=V(M)\setminus V(\Gamma)\). The boundary of the derived regular neighbourhood \(U\) has the face-poset description
 \[
 \partial U=\Delta(P_\partial),\qquad
 P_\partial=\{\sigma\in M:\sigma\cap V(\Gamma)\ne\varnothing,\
 \sigma\cap X\ne\varnothing\}.
 \tag{5.1}
 \]
-To see this, consider a chain in \(P_\Gamma\) with smallest face \(\sigma_0\). The link of the chain in \(U=\Delta(P_\Gamma)\) is a join of the ordinary face-poset intervals above and between its members with the lower interval
+Indeed, for a chain in \(P_\Gamma\), the link in \(U=\Delta(P_\Gamma)\) is a join of ordinary face-poset intervals with the lower interval
 \[
 \Delta\{\rho:\varnothing\ne\rho\subsetneq\sigma_0,\
-\rho\cap V(\Gamma)\ne\varnothing\}.
+\rho\cap V(\Gamma)\ne\varnothing\},
 \]
-If \(\sigma_0\subseteq V(\Gamma)\), this lower interval is the barycentric subdivision of \(\partial\sigma_0\), hence a sphere. If \(\sigma_0\) is mixed, it is the derived neighbourhood in \(\partial\sigma_0\) of the nonempty proper face \(\sigma_0\cap V(\Gamma)\), hence a PL ball. Thus a chain is a boundary simplex exactly when its smallest face is mixed, which gives (5.1).
+where \(\sigma_0\) is the smallest face in the chain. If \(\sigma_0\) lies in \(\Gamma\), this lower interval is \(\operatorname{sd}(\partial\sigma_0)\), a sphere. If \(\sigma_0\) is mixed, it is the derived neighbourhood in \(\partial\sigma_0\) of the nonempty proper face \(\sigma_0\cap V(\Gamma)\), hence a PL ball. Thus the boundary simplices are exactly the chains whose smallest face is mixed, giving (5.1).
 
-The trace \(T_r=N_r\cap\partial U\) is therefore
+The trace \(T_r=N_r\cap\partial U\) is
 \[
 T_r=\Delta(P_{\partial,r}),\qquad
 P_{\partial,r}=\{\sigma\in P_\partial:\sigma\cap W_r\ne\varnothing\}.
 \tag{5.2}
 \]
-Define the full subposet
+Define
 \[
 Q_r=\{\sigma\in M:
 \varnothing\ne\sigma\cap W_r,\quad
@@ -207,17 +207,16 @@ For every \(\sigma\in P_{\partial,r}\), the face
 q_r(\sigma)=\sigma\cap(W_r\cup X)
 \tag{5.4}
 \]
-is nonempty, mixed, belongs to \(Q_r\), and is contained in \(\sigma\). Conversely, every face containing a member of \(Q_r\) belongs to \(P_{\partial,r}\). Hence \(P_{\partial,r}\) is exactly the upper closure of \(Q_r\) in \(P_\partial\), and \(T_r\) is the closed derived neighbourhood in \(\partial U\) of the induced subcomplex
+is mixed, meets \(W_r\), belongs to \(Q_r\), and is contained in \(\sigma\). Conversely, every face containing a member of \(Q_r\) belongs to \(P_{\partial,r}\). Hence \(P_{\partial,r}\) is the upper closure of \(Q_r\) in \(P_\partial\). The order map \(q_r:P_{\partial,r}\to Q_r\) is order-preserving, fixes \(Q_r\), and satisfies \(q_r(\sigma)\subseteq\sigma\). It gives the exact relative SDR
 \[
-K_r^\partial=\Delta(Q_r)\subseteq\partial U.
-\]
-
-The map \(q_r:P_{\partial,r}\to Q_r\) is order-preserving, fixes \(Q_r\), and satisfies \(q_r(\sigma)\subseteq\sigma\). It therefore induces the explicit relative strong deformation retraction
-\[
-\boxed{\quad N_r\cap\partial U=T_r\searrow K_r^\partial.\quad}
+\boxed{\quad T_r=N_r\cap\partial U\searrow K_r^\partial:=\Delta(Q_r).\quad}
 \tag{5.5}
 \]
-By the PL derived-neighbourhood theorem, \(T_r\) is a regular neighbourhood in \(\partial U\). Thus **Condition (2) is proved for this derived-neighbourhood filtration**, with its boundary core \(K_r^\partial\) specified by (5.3). This does not yet prove the remaining railway Conditions (1) and (3), nor the homology injections (5′)–(6′).
+This determines the homotopy type of every boundary trace by an explicit finite poset map.
+
+**What (5.5) does not prove.** An SDR does not imply that \(T_r\) is a PL manifold with boundary, so it does not yet prove railway Condition (2). The obvious star-neighbourhood argument around \(K_r^\partial\) has a concrete obstruction: take an ambient 6-simplex whose republic triangle is \(\{a,b,c\}\), with external vertex \(x\), and a prefix containing \(a,b\) but not \(c\). The boundary vertices \(b_{\{a,x\}}\) and \(b_{\{b,x\}}\) are non-adjacent in \(K_r^\partial\), but their closed stars in \(\partial U\) meet at \(b_{\{a,b,c,x\}}\), which is outside \(K_r^\partial\). Thus the non-adjacent-star separation needed to infer a regular neighbourhood is not automatic for this boundary core. A compatible relative subdivision or a different boundary core is still required.
+
+Accordingly, Condition (2) remains **OPEN** for the current derived model. The exact trace SDR (5.5) is retained as a useful input for the boundary repair; it is not promoted to a manifold certificate.
 
 ## 6. Exact limits — not silently promoted
 
