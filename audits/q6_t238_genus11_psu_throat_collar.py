@@ -131,7 +131,9 @@ def _H(cell):
 
 def _ip(cell):
     s, l, t = cell
-    return {cell: 1} if l == ("v0",) else {}
+    if l in (("vm",), ("v0",), ("vp",)):
+        return {(s, ("v0",), t): 1}
+    return {}
 
 
 def _reflection(cell):
