@@ -21,7 +21,10 @@ from pathlib import Path
 import numpy as np
 import sympy as sp
 
-from scripts.audits import rgs_q6_oh16_stabilizer_classification as base
+try:
+    from scripts.audits import rgs_q6_oh16_stabilizer_classification as base
+except ModuleNotFoundError:
+    from audits import rgs_q6_oh16_stabilizer_classification as base
 
 EXPECTED_RGS_SHA256 = "a2660035925a63e04e63ba2ccf15496fb2ef76be75dd3ad9c814977324b76aa2"
 EXPECTED_A13_SHA256 = "7ca0cdfeadbe1d693d4f776a5e22d957630b206b842f4b822f3afb578c488922"
