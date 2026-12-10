@@ -60,9 +60,11 @@ def main() -> int:
             new = generated_rows.get(path)
             if old != new:
                 changed_fields = sorted(
-                    (k if k is not None else "<extra-columns>")
-                    for k in set(old or {}) | set(new or {})
-                    if (old or {}).get(k) != (new or {}).get(k)
+                    {
+                        "<extra-columns>" if field is None else str(field)
+                        for field in (set(old or {}) | set(new or {}))
+                        if (old or {}).get(field) != (new or {}).get(field)
+                    }
                 )
                 warnings.append(
                     f"committed register row differs from generator: {path} "
