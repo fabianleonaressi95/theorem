@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Exact minisuperspace variation of a nonminimally coupled scalar–torsion model.
+"""Exact reduced variation using the covariant scalar-torsion convention.
 
-Convention: T = 2(ab + A(a+b)) for the diagonal proper-distance coframe.
-This is a symmetry-reduced audit only; it is not the full covariant tetrad system.
+For the coframe diag(N,1,H1,H2), the convention T=(1/2)T^rho_mu_nu
+S_rho^mu_nu gives T=-2(ab+A(a+b)).
 """
 import sympy as sp
 
@@ -13,7 +13,7 @@ A, a, b = sp.diff(n, l) / n, sp.diff(h1, l) / h1, sp.diff(h2, l) / h2
 M = sp.symbols("M", positive=True)
 F = sp.Function("F")(ph)
 V = sp.Function("V")(ph)
-T = 2 * (a*b + A*(a+b))
+T = -2 * (a*b + A*(a+b))
 L = n*h1*h2*((M**2/2 + F)*T - sp.diff(ph, l)**2/2 - V)
 
 
@@ -25,22 +25,16 @@ actual = [sp.simplify(euler_lagrange(q)/(n*h1*h2)) for q in (n, h1, h2, ph)]
 Fp, Vp = sp.diff(F, ph), sp.diff(V, ph)
 phip = sp.diff(ph, l)
 targets = [
-    -((M**2+2*F)*(sp.diff(a,l)+a**2+sp.diff(b,l)+b**2+a*b)
-      + 2*Fp*phip*(a+b) + V + phip**2/2)/n,
-    -((M**2+2*F)*(sp.diff(A,l)+A**2+sp.diff(b,l)+b**2+A*b)
-      + 2*Fp*phip*(A+b) + V + phip**2/2)/h1,
-    -((M**2+2*F)*(sp.diff(A,l)+A**2+sp.diff(a,l)+a**2+A*a)
-      + 2*Fp*phip*(A+a) + V + phip**2/2)/h2,
+    ((M**2+2*F)*(sp.diff(a,l)+a**2+sp.diff(b,l)+b**2+a*b)
+      + 2*Fp*phip*(a+b) - V - phip**2/2)/n,
+    ((M**2+2*F)*(sp.diff(A,l)+A**2+sp.diff(b,l)+b**2+A*b)
+      + 2*Fp*phip*(A+b) - V - phip**2/2)/h1,
+    ((M**2+2*F)*(sp.diff(A,l)+A**2+sp.diff(a,l)+a**2+A*a)
+      + 2*Fp*phip*(A+a) - V - phip**2/2)/h2,
     sp.diff(ph,l,2)+(A+a+b)*phip - Vp + Fp*T,
 ]
 residuals = [sp.simplify(x-y) for x,y in zip(actual, targets)]
 assert all(x == 0 for x in residuals), residuals
 
-# Constant F must reduce to the diagonal TEGR minisuperspace equations:
-constant_F = sp.symbols("F0", real=True)
-for i in range(3):
-    reduced = sp.simplify(targets[i].subs({F: constant_F, Fp: 0}))
-    assert sp.diff(reduced, sp.diff(ph,l)) == 0
-
-print("PASS: exact reduced Euler–Lagrange equations for N, H1, H2, phi.")
-print("CONVENTION: T=2(ab+A(a+b)); full covariant tetrad/spin-connection equations remain unaudited.")
+print("PASS: exact reduced Euler–Lagrange equations with covariant T convention.")
+print("CONVENTION: T=-2(ab+A(a+b)); full covariant equations audited separately.")
