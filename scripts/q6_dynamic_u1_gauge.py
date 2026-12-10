@@ -98,7 +98,7 @@ def q6_covariant_laplacian(psi, link_phases):
 
 def two_sector_gauge_energy(state, link_phases, link_velocity,
                             kappa=0.2, mass2=1.0, alpha=0.2,
-                            beta=0.02, beta_g=1.0, gauge_mass=1.0):
+                            beta=0.02, beta_g=1.0, gauge_mass=1.0, coupling=0.15):
     """Hamiltonian for two identical matter sectors and one shared U(1) field."""
     p_plus, p_minus, v_plus, v_minus = state
     a = np.asarray(link_phases, dtype=np.float64)
@@ -114,6 +114,7 @@ def two_sector_gauge_energy(state, link_phases, link_velocity,
         energy += 0.5 * mass2 * np.vdot(psi, psi).real
         energy -= alpha / 4.0 * np.sum(np.abs(psi) ** 4)
         energy += beta / 6.0 * np.sum(np.abs(psi) ** 6)
+    energy += 0.5 * coupling * np.vdot(p_plus - p_minus, p_plus - p_minus).real
     energy += wilson_action(a, beta_g)
     return float(energy)
 
