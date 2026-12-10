@@ -19,8 +19,6 @@ on:
       - "tests/test_psu_anti_twin_matter_ansatz.py"
       - "docs/research/PSU_3P1_T2_TELEPARALLEL_FIELD_EQUATIONS.md"
       - "docs/research/T243_PSU_ANTI_TWIN_DISCRETE_CONTINUUM_BRIDGE.md"
-      - "scripts/audit_psu_anti_twin_matter_ansatz.py"
-      - "tests/test_psu_anti_twin_matter_ansatz.py"
       - "docs/research/PSU_3P1_T2_ULTRASTATIC_SOURCE_RECONSTRUCTION.md"
       - "docs/research/PSU_ANTI_TWIN_RADIAL_SCALAR_DOUBLET_NO_GO.md"
       - ".github/workflows/psu-frolov-weitzenboeck.yml"
@@ -38,6 +36,9 @@ on:
       - "tests/test_psu_3p1_t2_ultrastatic_source.py"
       - "docs/research/PSU_3P1_T2_TELEPARALLEL_FIELD_EQUATIONS.md"
       - "docs/research/PSU_3P1_T2_ULTRASTATIC_SOURCE_RECONSTRUCTION.md"
+      - "docs/research/PSU_ANTI_TWIN_RADIAL_SCALAR_DOUBLET_NO_GO.md"
+      - "scripts/audit_psu_anti_twin_matter_ansatz.py"
+      - "tests/test_psu_anti_twin_matter_ansatz.py"
       - ".github/workflows/psu-frolov-weitzenboeck.yml"
   workflow_dispatch:
 
@@ -73,4 +74,3 @@ jobs:
           python scripts/audit_psu_anti_twin_matter_ansatz.py
           python -m unittest tests.test_psu_anti_twin_matter_ansatz
           python -m unittest tests.test_psu_3p1_t2_ultrastatic_source
-          python -m unittest tests.test_psu_anti_twin_matter_ansatz
