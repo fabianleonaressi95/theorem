@@ -347,7 +347,7 @@ def audit() -> dict:
         "global_angular_patching":global_patching_audit(),
         "throat_coefficients":coeff,
         "status":"PASS",
-        "scope":"one-sided throat limits and seam gauge equation; no claim that the global Pin transition has been integrated",
+        "scope":"two-patch angular atlas and single-valued Pin overlap lift; global single tetrad through the throat and interface dynamics remain open",
     }
 
 
