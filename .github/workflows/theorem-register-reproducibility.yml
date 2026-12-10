@@ -57,7 +57,14 @@ jobs:
           old_md = Path("/tmp/theorem-register.md").read_text(encoding="utf-8")
           new_md = Path("docs/THEOREM_MASTER_REGISTER.md").read_text(encoding="utf-8")
           if old_md != new_md:
-              print("Markdown register differs from generator output")
+              import difflib
+              print("Markdown register differs from generator output:")
+              print("".join(difflib.unified_diff(
+                  old_md.splitlines(keepends=True),
+                  new_md.splitlines(keepends=True),
+                  fromfile="committed",
+                  tofile="generated",
+              )))
               sys.exit(1)
           print(f"Register reproducibility PASS: {len(generated)} records")
           PY
