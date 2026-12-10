@@ -70,22 +70,26 @@ def rank_three_universe():
     triples = connected_masks(3)
     quadruples = connected_masks(4)
     flats = set()
+    counts = {"[4]": 0, "[3,3]": 0, "[3,2]": 0, "[2,2,2]": 0}
 
     # Type [4].
     for a in quadruples:
         flats.add(pack((a,)))
+        counts["[4]"] += 1
 
     # Type [3,3].
     for i, a in enumerate(triples):
         for b in triples[i + 1:]:
             if not (a & b):
                 flats.add(pack((a, b)))
+                counts["[3,3]"] += 1
 
     # Type [3,2].
     for a in triples:
         for b in edges:
             if not (a & b):
                 flats.add(pack((a, b)))
+                counts["[3,2]"] += 1
 
     # Type [2,2,2].
     for i, a in enumerate(edges):
@@ -96,30 +100,17 @@ def rank_three_universe():
             for c in edges[j + 1:]:
                 if not (a & c) and not (b & c):
                     flats.add(pack((a, b, c)))
+                    counts["[2,2,2]"] += 1
 
-    expected = {
-        "type_4": 5360,
-        "type_3_3": 406080,
-        "type_3_2": 168960,
-        "type_2_2_2": 986240,
-    }
-    observed = {
-        "type_4": len(quadruples),
-        "type_3_3": sum(1 for x in flats if len(unpack(x)) == 1),
-        "type_3_2": sum(1 for x in flats if len(unpack(x)) == 2
-                        and (unpack(x)[0].bit_count(),
-                             unpack(x)[1].bit_count()) in ((7, 3), (3, 7))),
-        "type_2_2_2": sum(1 for x in flats if len(unpack(x)) == 3),
-    }
-    # The [3,3] and [3,2] encodings have three and two vertices per block;
-    # all flat keys are unique and the global count is the primary guard.
-    assert len(flats) == 1566640, (len(flats), observed)
-    assert observed["type_4"] == expected["type_4"]
+    expected = {"[4]": 5360, "[3,3]": 406080,
+                "[3,2]": 168960, "[2,2,2]": 986240}
+    assert counts == expected, (counts, expected)
+    assert len(flats) == sum(expected.values()) == 1566640
     return flats, {
-        "connected_4_vertex_blocks": len(quadruples),
-        "two_disjoint_connected_3_vertex_blocks": expected["type_3_3"],
-        "one_connected_3_vertex_block_plus_disjoint_edge": expected["type_3_2"],
-        "three_pairwise_disjoint_edges": expected["type_2_2_2"],
+        "connected_4_vertex_blocks": counts["[4]"],
+        "two_disjoint_connected_3_vertex_blocks": counts["[3,3]"],
+        "one_connected_3_vertex_block_plus_disjoint_edge": counts["[3,2]"],
+        "three_pairwise_disjoint_edges": counts["[2,2,2]"],
         "observed_unique_flats": len(flats),
     }
 
