@@ -100,7 +100,24 @@ def b3_exact_data(sp):
     p4 = tuple(p4)
     a_character = permutation_sign(p4) * eps
     b_character = sum(1 for i, image in enumerate(p4) if image == i) - 1
-    return p4, eps, a_character, b_character
+    cycle_type_seen = set()
+    cycle_lengths = []
+    for i in range(4):
+        if i not in cycle_type_seen:
+            j, length = i, 0
+            while j not in cycle_type_seen:
+                cycle_type_seen.add(j)
+                length += 1
+                j = p4[j]
+            cycle_lengths.append(length)
+    cycle_type = tuple(sorted(cycle_lengths, reverse=True))
+    s4_class = {
+        (1, 1, 1, 1): 0, (2, 1, 1): 1, (2, 2): 2,
+        (3, 1): 3, (4,): 4,
+    }[cycle_type]
+    standard_sign_character = (3, -1, -1, 0, 1)[s4_class]
+    c_character = standard_sign_character * eps
+    return p4, eps, a_character, b_character, c_character
 
 
 def standard_s4_matrix(p4):
@@ -128,8 +145,8 @@ def matmul(a, b):
 def rho_v6(element, b3_data):
     """Exact 6x6 rational matrix of Ind_(H x H)^G(A tensor B)."""
     lo, hi, swap = element
-    plo, _, alo, _ = b3_data[lo]
-    phi, _, ahi, _ = b3_data[hi]
+    plo, _, alo, _, _ = b3_data[lo]
+    phi, _, ahi, _, _ = b3_data[hi]
     blo = standard_s4_matrix(plo)
     bhi = standard_s4_matrix(phi)
     upper = tuple(tuple(alo * bhi[i][j] for j in range(3)) for i in range(3))
@@ -220,6 +237,18 @@ def element_order(index, permutations, lookup, identity_index):
             return order
 
 
+def axis_permutation_sign(vertex_perm):
+    """Sign of the linear coordinate permutation of an affine cube map."""
+    translation = vertex_perm[0]
+    axis_map = []
+    for axis in range(6):
+        difference = vertex_perm[1 << axis] ^ translation
+        if difference == 0 or difference & (difference - 1):
+            raise AssertionError("cube action is not a signed coordinate permutation")
+        axis_map.append(difference.bit_length() - 1)
+    return permutation_sign(axis_map)
+
+
 def compute_certificate():
     signed_perms = signed_perms_3()
     elements = [
@@ -260,6 +289,41 @@ def compute_certificate():
     character = [matrix_trace(matrix) for matrix in representation_matrices]
     if any(not isinstance(value, int) for value in character):
         raise AssertionError("V6 character is not integer-valued")
+
+    # Exact bridge to T201's mixed 49-dimensional vertex-function sector.
+    sp8 = [tuple(apply_sp3(x, sp) for x in range(8)) for sp in signed_perms]
+    sp8_lookup = {p: i for i, p in enumerate(sp8)}
+    chi7 = [sum(1 for x in range(8) if p[x] == x) - 1 for p in sp8]
+    a_chars = [data[2] for data in b3_data]
+    b_chars = [data[3] for data in b3_data]
+    c_chars = [data[4] for data in b3_data]
+    if any(chi7[i] != a_chars[i] + b_chars[i] + c_chars[i]
+           for i in range(48)):
+        raise AssertionError("the exact 7D contrast decomposition A+B+C failed")
+
+    chi_v11 = []
+    sign6 = []
+    for (lo, hi, swap), p in zip(elements, permutations):
+        il, ih = b3_index[lo], b3_index[hi]
+        if not swap:
+            chi_v11.append(chi7[il] * chi7[ih])
+            sign6.append(axis_permutation_sign(p))
+            if sign6[-1] != permutation_sign(b3_data[il][0]) * permutation_sign(b3_data[ih][0]):
+                raise AssertionError("sign6 restriction to G0 is not sign4 x sign4")
+        else:
+            product8 = tuple(sp8[il][sp8[ih][x]] for x in range(8))
+            chi_v11.append(chi7[sp8_lookup[product8]])
+            sign6.append(axis_permutation_sign(p))
+
+    v6_in_v11_numerator = sum(a * b for a, b in zip(character, chi_v11))
+    if v6_in_v11_numerator != 4608:
+        raise AssertionError("V6 is not a unique constituent of the exact V11 sector")
+
+    for g in range(4608):
+        for s in generator_indices:
+            product_index = lookup[compose(permutations[g], permutations[s])]
+            if sign6[product_index] != sign6[g] * sign6[s]:
+                raise AssertionError("the T201 permutation-sign twist is not a character")
 
     for g in range(4608):
         for s in generator_indices:
@@ -393,6 +457,11 @@ def compute_certificate():
             "irreducible": True,
             "frobenius_schur_indicator": 1,
             "character_first_10": character[:10],
+            "exact_multiplicity_in_T201_mixed_V11": v6_in_v11_numerator // 4608,
+            "V11_exact_7d_factor_decomposition": "Q^8 / Q = A(1'x-) + B(3x+) + C(3'x-)",
+            "T201_sign6_twist_is_exact_character": True,
+            "T201_sign6_restriction_to_G0": "sign4(low) * sign4(high)",
+            "T201_twisted_G0_pair": "(1x- tensor 3'x+) + (3'x+ tensor 1x-)",
         },
         "fixed_vertex_sectors": {
             "classes_with_nonempty_fixed_set": len(sector_rows),
