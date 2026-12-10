@@ -46,3 +46,70 @@ def test_u1_charge_and_hamiltonian_are_real_scalars():
         float,
     )
     assert 0.0 <= phase_coherence(psi) <= 1.0
+
+
+def test_gauge_covariant_laplacian_transforms_by_vertex_conjugation():
+    from scripts.audit_q6_urrt_recursion import (
+        gauge_covariant_laplacian,
+        gauge_transform_link_phases,
+    )
+    rng = np.random.default_rng(77)
+    links = rng.normal(size=192)
+    chi = rng.normal(size=64)
+    transformed = gauge_transform_link_phases(links, chi)
+    lu = gauge_covariant_laplacian(links)
+    lu_prime = gauge_covariant_laplacian(transformed)
+    g = np.exp(1j * chi)
+    expected = g[:, None] * lu * np.conj(g[None, :])
+    assert np.allclose(lu_prime, expected, atol=5e-14, rtol=5e-14)
+
+
+def test_gauge_covariant_laplacian_is_hermitian_positive_semidefinite():
+    from scripts.audit_q6_urrt_recursion import gauge_covariant_laplacian
+    rng = np.random.default_rng(78)
+    laplacian = gauge_covariant_laplacian(rng.normal(size=192))
+    assert np.allclose(laplacian, laplacian.conj().T, atol=1e-14)
+    assert np.linalg.eigvalsh(laplacian).min() >= -1e-12
+
+
+def test_gauge_invariant_edge_current_satisfies_discrete_continuity():
+    from scripts.audit_q6_urrt_recursion import (
+        gauge_covariant_laplacian,
+        gauge_invariant_edge_current,
+        q6_current_divergence,
+    )
+    rng = np.random.default_rng(79)
+    psi = rng.normal(size=64) + 1j * rng.normal(size=64)
+    links = rng.normal(size=192)
+    kappa = 0.37
+    current = gauge_invariant_edge_current(psi, links, kappa)
+    laplacian = gauge_covariant_laplacian(links)
+    local_charge_rate = -kappa * np.imag(np.conj(psi) * (laplacian @ psi))
+    assert np.allclose(
+        local_charge_rate, q6_current_divergence(current),
+        atol=2e-13, rtol=2e-13
+    )
+
+
+def test_two_sector_recursion_commutes_with_exchange_involution():
+    from scripts.audit_q6_urrt_recursion import (
+        q6_graph_laplacian,
+        two_sector_verlet_step,
+    )
+    rng = np.random.default_rng(80)
+    state = tuple(
+        rng.normal(size=64) + 1j * rng.normal(size=64) for _ in range(4)
+    )
+    swapped = (state[1], state[0], state[3], state[2])
+    laplacian = q6_graph_laplacian()
+    direct = two_sector_verlet_step(state, laplacian)
+    after_swap = two_sector_verlet_step(swapped, laplacian)
+    swap_after = (direct[1], direct[0], direct[3], direct[2])
+    assert all(np.allclose(x, y, atol=2e-13, rtol=2e-13)
+               for x, y in zip(after_swap, swap_after))
+
+
+def test_two_sector_total_u1_charge_is_preserved_by_verlet_to_roundoff():
+    from scripts.audit_q6_urrt_recursion import run_two_sector_exchange_experiment
+    result = run_two_sector_exchange_experiment()
+    assert result["absolute_total_charge_drift"] < 1e-12
