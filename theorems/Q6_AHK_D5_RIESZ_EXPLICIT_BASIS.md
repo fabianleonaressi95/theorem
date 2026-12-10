@@ -1,6 +1,6 @@
 # Explicit degree-five spline basis and the reduced Riesz system
 
-**Status: exact combinatorial basis proved; numerical/algebraic Gram entries and degree coordinates not yet evaluated.** This note replaces the vague instruction "choose a rational spline basis" by a canonical finite basis and a 126-dimensional invariant linear system. It does not claim that the Bergman integrals or the coefficients have already been computed.
+**Status: exact combinatorial basis and exact AHK degree vector certified; Bergman Gram entries and Riesz coefficients remain uncomputed.** This note replaces the vague instruction "choose a rational spline basis" by a canonical finite basis and a 126-dimensional invariant linear system. It does not claim that the Bergman integrals or the coefficients have already been computed.
 
 ## 1. Stanley–Reisner model
 
@@ -100,9 +100,9 @@ B_p(x)B_q(x)\,d\omega_B(x).
 \]
 This formula fixes the integration domains and integrands without arbitrary triangulation choices.
 
-The degree coordinates \(t_p\) are computed independently by reducing each orbit sum in the permutohedral Chow presentation and applying the normalized toric/AHK degree map. The two computations must be kept separate: \(t\) is an algebraic intersection vector, while \(G\) depends on the chosen tangent metric and spherical measure.
+The degree coordinates \(t_p\) are now computed exactly by reducing each orbit sum in the permutohedral Chow presentation. The complete 126-coordinate vector is committed in data/q6_ahk_degree5_chow_vector.csv; its exact recursion and regression test are recorded in Q6_AHK_DEGREE5_EXACT_CHOW_VECTOR.md and scripts/q6_ahk_degree5_chow_vector.py. The two computations must be kept separate: \(t\) is an algebraic intersection vector, while \(G\) depends on the chosen tangent metric and spherical measure.
 
-**Important:** the combinatorial basis and the 126-dimensional reduction are exact. No entries of \(G\), no coordinates of \(t\), and no coefficients \(c_q\) are asserted in this note. In particular, one must not label \(G\) rational without proving that the spherical chamber moments have the claimed arithmetic form. The next computational deliverable is the exact Chow reduction for \(t\), followed by certified evaluation of the 126-by-126 chamber-moment Gram matrix.
+**Important:** the combinatorial basis and the 126-dimensional reduction are exact. No entries of \(G\) and no coefficients \(c_q\) are asserted in this note. In particular, one must not label \(G\) rational without proving that the spherical chamber moments have the claimed arithmetic form. The next computational deliverable is certified evaluation of the 126-by-126 chamber-moment Gram matrix.
 
 ## 5. Reproducibility
 
