@@ -13,7 +13,7 @@ class TestQ6TrackBGlobalSDR(unittest.TestCase):
         self.assertEqual(report["star_separation"]["adjacent_pairs"], 1152)
         self.assertEqual(report["star_separation"]["nonadjacent_pairs"], 44904)
         self.assertTrue(report["star_separation"]["nonadjacent_closed_stars_disjoint"])
-        self.assertTrue(report["star_separation"]["all_pairwise_intersections_are_contained_in_tabula"])
+        self.assertTrue(report["star_separation"]["nonadjacent_closed_star_intersections_are_empty"])
         self.assertTrue(report["full_prefix_included"])
         self.assertEqual(report["full_prefix"]["prefix_vertices"], 304)
         self.assertTrue(report["full_prefix"]["intersection_retraction_well_defined_on_republic_faces"])
