@@ -172,20 +172,66 @@ For the Track B 304-vertex order, the argument applies to **every** nonempty pre
 
 This is an exact auxiliary PL theorem, conditional on the ambient-fullness assertion from the facet audit. It is **not yet a proof of railway Condition (1)**: the identification of the final target with the precise \(U[W_r]\), in a triangulation preserving the railway's ordered tabula vertices, has not been supplied. Nor has the complete railway diagram been checked for every prefix. The finite audit checks all 46,056 tabula-vertex pairs and the actual 304-vertex order with all 303 proper prefix subcomplexes; the universal poset proof handles all ambient simplices using the imported fullness premise.
 
-## 5. Exact limits — not silently promoted
+## 5. Boundary trace: Condition (2) in the derived model
+
+Write \(X=V(M)\setminus V(\Gamma)\). The boundary of the derived regular neighbourhood \(U\) has a particularly simple face-poset description:
+\[
+\partial U=\Delta(P_\partial),\qquad
+P_\partial=\{\sigma\in M:\sigma\cap V(\Gamma)\ne\varnothing,\
+\sigma\cap X\ne\varnothing\}.
+\tag{5.1}
+\]
+To see this, consider a chain in \(P_\Gamma\) with smallest face \(\sigma_0\). The link of the chain in \(U=\Delta(P_\Gamma)\) is a join of the ordinary face-poset intervals above and between its members with the lower interval
+\[
+\Delta\{\rho:\varnothing\ne\rho\subsetneq\sigma_0,\
+\rho\cap V(\Gamma)\ne\varnothing\}.
+\]
+If \(\sigma_0\subseteq V(\Gamma)\), this lower interval is the barycentric subdivision of \(\partial\sigma_0\), hence a sphere. If \(\sigma_0\) is mixed, it is the derived neighbourhood in \(\partial\sigma_0\) of the nonempty proper face \(\sigma_0\cap V(\Gamma)\), hence a PL ball. Thus a chain is a boundary simplex exactly when its smallest face is mixed, which gives (5.1).
+
+The trace \(T_r=N_r\cap\partial U\) is therefore
+\[
+T_r=\Delta(P_{\partial,r}),\qquad
+P_{\partial,r}=\{\sigma\in P_\partial:\sigma\cap W_r\ne\varnothing\}.
+\tag{5.2}
+\]
+Define the full subposet
+\[
+Q_r=\{\sigma\in M:
+\varnothing\ne\sigma\cap W_r,\quad
+\sigma\cap X\ne\varnothing,\quad
+\sigma\cap(V(\Gamma)\setminus W_r)=\varnothing\}.
+\tag{5.3}
+\]
+For every \(\sigma\in P_{\partial,r}\), the face
+\[
+q_r(\sigma)=\sigma\cap(W_r\cup X)
+\tag{5.4}
+\]
+is nonempty, mixed, belongs to \(Q_r\), and is contained in \(\sigma\). Conversely, every face containing a member of \(Q_r\) belongs to \(P_{\partial,r}\). Hence \(P_{\partial,r}\) is exactly the upper closure of \(Q_r\) in \(P_\partial\), and \(T_r\) is the closed derived neighbourhood in \(\partial U\) of the induced subcomplex
+\[
+K_r^\partial=\Delta(Q_r)\subseteq\partial U.
+\]
+
+The map \(q_r:P_{\partial,r}\to Q_r\) is order-preserving, fixes \(Q_r\), and satisfies \(q_r(\sigma)\subseteq\sigma\). It therefore induces the explicit relative strong deformation retraction
+\[
+\boxed{\quad N_r\cap\partial U=T_r\searrow K_r^\partial.\quad}
+\tag{5.5}
+\]
+By the PL derived-neighbourhood theorem, \(T_r\) is a regular neighbourhood in \(\partial U\). Thus **Condition (2) is proved for this derived-neighbourhood filtration**, with its boundary core \(K_r^\partial\) specified by (5.3). This does not yet prove the remaining railway Conditions (1) and (3), nor the homology injections (5′)–(6′).
+
+## 6. Exact limits — not silently promoted
 
 This construction does **not** by itself certify:
 
 - the full railway Condition (1), including the exact (U[W_r]) and tabula-trace identifications in the railway triangulation;
 - Condition (2): that \(N_r\cap\partial U\) is the required regular neighbourhood in \(\partial U\);
-- Condition (3): terminal link pieces, their complements, and hereditary compatibility;
 - Conditions (5′)–(6′): the actual \(H_0\) and \(H_1\) maps of these exact \(N_r\) and complementary manifold pieces;
 - the degree-three envelope identity \(\mathcal A^3(U)=\mathcal A^3(\Gamma)\);
 - the Artinian/socle algebra, Lefschetz maps, biased Poincaré pairings, or Theorem 9.2.
 
 In particular, the core \(H_1\) calculation is not substituted for \(H_1(N_r)\) or for the complement. The six-dimensional ambient target still requires the degree-one injections.
 
-## 6. Reproducibility
+## 7. Reproducibility
 
 - Input/order: the existing hereditary-republic audit script.
 - New finite prefix audit: the new Track B global-SDR audit script.
