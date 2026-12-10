@@ -121,7 +121,7 @@ def main():
         }
     }
     Path("q6_chow_relation_representation.json").write_text(
-        json.dumps(result, indent=2) + "\\n"
+        json.dumps(result, indent=2) + "\n"
     )
     print(json.dumps(result, indent=2))
 
