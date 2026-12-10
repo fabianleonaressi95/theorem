@@ -37,7 +37,12 @@
       0,
       -4,
       0
-    ]
+    ],
+    "exact_multiplicity_in_T201_mixed_V11": 1,
+    "V11_exact_7d_factor_decomposition": "Q^8 / Q = A(1'x-) + B(3x+) + C(3'x-)",
+    "T201_sign6_twist_is_exact_character": true,
+    "T201_sign6_restriction_to_G0": "sign4(low) * sign4(high)",
+    "T201_twisted_G0_pair": "(1x- tensor 3'x+) + (3'x+ tensor 1x-)"
   },
   "fixed_vertex_sectors": {
     "classes_with_nonempty_fixed_set": 9,
