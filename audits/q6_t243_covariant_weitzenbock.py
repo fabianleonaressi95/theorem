@@ -149,6 +149,82 @@ def audit():
     assert Kconn == Kconn.T
     assert (Kconn - Kconn.T).is_zero_matrix
 
+    # Bundle-valued cellular cochains with fibers based at the least
+    # vertex of each simplex. Curvature is retained: d_A^1 d_A^0 need
+    # not vanish for this non-flat connection.
+    edge_bases = {edge: fiber_bases[edge[0]] for edge in edges}
+    face_bases = {face: fiber_bases[face[0]] for face in faces}
+    edge_coord_transport = {}
+    for u, v in edges:
+        edge_coord_transport[(u, v)] = fiber_bases[u].gauss_jordan_solve(
+            transport[(u, v)] * fiber_bases[v]
+        )[0]
+
+    vertex_block = {v: 4 * i for i, v in enumerate(vertices)}
+    edge_block = {e: 4 * i for i, e in enumerate(edges)}
+    face_block = {f: 4 * i for i, f in enumerate(faces)}
+    DA0 = sp.MutableSparseMatrix(4 * len(edges), 4 * len(vertices), {})
+    DA1 = sp.MutableSparseMatrix(4 * len(faces), 4 * len(edges), {})
+    G0 = sp.MutableSparseMatrix(4 * len(vertices), 4 * len(vertices), {})
+    G1 = sp.MutableSparseMatrix(4 * len(edges), 4 * len(edges), {})
+    G2 = sp.MutableSparseMatrix(4 * len(faces), 4 * len(faces), {})
+    G0inv = sp.MutableSparseMatrix(4 * len(vertices), 4 * len(vertices), {})
+    G1inv = sp.MutableSparseMatrix(4 * len(edges), 4 * len(edges), {})
+    G2inv = sp.MutableSparseMatrix(4 * len(faces), 4 * len(faces), {})
+
+    def put_block(M, row, col, block):
+        for i in range(4):
+            for j in range(4):
+                if block[i, j] != 0:
+                    M[row + i, col + j] = block[i, j]
+
+    def put_gram(M, Minv, offset, B):
+        gram = B.T * B
+        put_block(M, offset, offset, gram)
+        put_block(Minv, offset, offset, gram.inv())
+
+    for v in vertices:
+        put_gram(G0, G0inv, vertex_block[v], fiber_bases[v])
+    for edge in edges:
+        put_gram(G1, G1inv, edge_block[edge], edge_bases[edge])
+        u, v = edge
+        row = edge_block[edge]
+        put_block(DA0, row, vertex_block[u], -sp.eye(4))
+        put_block(DA0, row, vertex_block[v], edge_coord_transport[(u, v)])
+    for face in faces:
+        put_gram(G2, G2inv, face_block[face], face_bases[face])
+        u, v, w = face
+        row = face_block[face]
+        e_uv, e_uw, e_vw = (u, v), (u, w), (v, w)
+        put_block(DA1, row, edge_block[e_uv], sp.eye(4))
+        put_block(DA1, row, edge_block[e_uw], -sp.eye(4))
+        put_block(
+            DA1, row, edge_block[e_vw],
+            edge_coord_transport[(u, v)]
+        )
+
+    curvature_defects = []
+    for u, v, w in faces:
+        defect = (
+            edge_coord_transport[(u, v)] * edge_coord_transport[(v, w)]
+            - edge_coord_transport[(u, w)]
+        )
+        assert defect.rank() == 1
+        curvature_defects.append(defect)
+    DA2DA0 = DA1 * DA0
+    assert DA0.shape == (360, 80)
+    assert DA1.shape == (240, 360)
+    assert DA2DA0.shape == (240, 80)
+
+    # Metric adjoints and the degree-one bundle Hodge operator. This is
+    # well-defined as a positive self-adjoint operator even though d_A^2
+    # is the nonzero curvature defect above.
+    DA0_star = G0inv * DA0.T * G1
+    DA1_star = G1inv * DA1.T * G2
+    DeltaA1 = DA0 * DA0_star + DA1_star * DA1
+    assert DeltaA1.shape == (360, 360)
+    assert G1 * DeltaA1 == DeltaA1.T * G1
+
     # Canonically oriented simplicial coboundaries on the T228 surface.
     D0 = sp.zeros(len(edges), len(vertices))
     for ei, (a, b) in enumerate(edges):
@@ -196,6 +272,12 @@ def audit():
         "face_holonomy_rank_minus_identity": dict(sorted(Counter(face_holonomy_ranks).items())),
         "connection_stiffness_shape": list(Kconn.shape),
         "connection_stiffness_symmetric": Kconn == Kconn.T,
+        "bundle_DA0_shape": list(DA0.shape),
+        "bundle_DA1_shape": list(DA1.shape),
+        "bundle_curvature_defect_shape": list(DA2DA0.shape),
+        "bundle_curvature_face_ranks": dict(sorted(Counter(d.rank() for d in curvature_defects).items())),
+        "bundle_hodge_1_shape": list(DeltaA1.shape),
+        "bundle_hodge_1_selfadjoint_in_metric": G1 * DeltaA1 == DeltaA1.T * G1,
         "scope": "Exact rational support-space, edge transport, face holonomy, bundle connection energy, and unweighted simplicial Hodge audit; not yet a Weitzenboeck decomposition or teleparallel construction."
     }
 
