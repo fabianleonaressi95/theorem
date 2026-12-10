@@ -77,6 +77,8 @@ jobs:
             q6_ahk_d5_face_base_integrals.json
             data/q6_ahk_d5_face_base_integrals_plackett.csv
             data/q6_ahk_d5_face_base_integrals_plackett.json
+            data/q6_ahk_d5_face_base_integrals_interval.csv
+            data/q6_ahk_d5_face_base_integrals_interval.json
             data/q6_ahk_degree5_riesz_numeric.csv
             data/q6_ahk_degree5_riesz_numeric.json
             data/q6_ahk_degree5_top_intersection_contributions.csv
