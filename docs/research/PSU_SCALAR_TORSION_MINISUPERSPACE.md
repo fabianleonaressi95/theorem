@@ -1,88 +1,169 @@
-# PSU–Anti-Twin: nonminimal scalar–torsion minisuperspace equations
+# PSU–Anti-Twin: covariant scalar–torsion field equations
 
 Date: 2026-12-10
 
-**Status:** `EXACT_CERTIFICATE` for the Euler–Lagrange equations obtained by varying the stated diagonal, one-dimensional reduction. **OPEN** for the full covariant tetrad and inertial-spin-connection equations, their antisymmetric constraints, stability, and a PSU microscopic interpretation.
+**Status:** \`EXACT_CERTIFICATE\` for the covariant variational system written below, its flat-spin-connection equation, and the vanishing of the antisymmetric constraint on the diagonal \(T^2\) ansatz. **EXACT_CERTIFICATE** for the corrected symmetry-reduced variation. **OPEN** for a global solution, perturbative stability, and microscopic PSU identification.
 
-## 1. Why this is the next model class
+## 1. Convention audit: the sign is fixed
 
-The fixed T² geometry has a strictly negative radial null projection in Einstein-equivalent TEGR. The exact two-flux reconstruction reproduces its source, but both Maxwell sectors have the phantom sign. Healthy minimally coupled scalar and Yang–Mills fields obey the NEC and cannot replace those sectors. A nonminimal scalar–torsion coupling changes the gravitational field equations themselves, so the former effective Einstein-source tensor must not be reused as the complete matter tensor.
+Use signature \((-+++)\), the torsion convention
+\[
+T^\rho{}_{\mu\nu}=\Gamma^\rho{}_{\nu\mu}-\Gamma^\rho{}_{\mu\nu},
+\]
+and the superpotential convention
+\[
+S_\rho{}^{\mu\nu}
+=K^{\mu\nu}{}_\rho-\delta^\mu_\rho T_\sigma{}^{\sigma\nu}
++\delta^\nu_\rho T_\sigma{}^{\sigma\mu},
+\quad
+K^\rho{}_{\mu\nu}
+=\frac12(T_\mu{}^\rho{}_\nu+T_\nu{}^\rho{}_\mu-T^\rho{}_{\mu\nu}).
+\]
+The torsion scalar is
+\[
+\mathbb T=\frac12T^\rho{}_{\mu\nu}S_\rho{}^{\mu\nu}.
+\]
+For
+\[
+e^0=N(l)dt,\quad e^1=dl,\quad
+e^2=H_1(l)dx,\quad e^3=H_2(l)dy,
+\]
+with inertial spin connection zero in this proper Cartesian-product frame, direct contraction gives
+\[
+\boxed{\mathbb T=-2[ab+A(a+b)]},
+\quad A=N'/N,\quad a=H_1'/H_1,\quad b=H_2'/H_2.
+\]
+This is the convention used in the covariant scalar–torsion literature cited below. The earlier reduced audit used the opposite sign. Its sign has now been corrected; all equations in this document use \(\mathbb T\), not the earlier \(+2[ab+A(a+b)]\).
 
-We therefore test, rather than assume physically, the restricted action
-[
-S_{m red}=int dl,dtdxdy,eleft[
-left(rac{M^2}{2}+F(phi)ight)T
--rac12(phi')^2-V(phi)ight],
-quad e=NH_1H_2.
-]
-Use the diagonal proper-distance coframe
-[
-e^0=Ndt,quad e^1=dl,quad e^2=H_1dx,quad e^3=H_2dy,
-]
-and define
-[
-A=N'/N,quad a=H_1'/H_1,quad b=H_2'/H_2,qquad
-oxed{T:=2[ab+A(a+b)]}.
-]
-The sign and normalization of (T) are fixed by this displayed convention; changing the torsion-scalar convention changes the signs in the action and equations.
+## 2. Covariant action
 
-## 2. Exact reduced Euler–Lagrange equations
+Take the test action
+\[
+S=\frac1{2\kappa_g}\int d^4x\,e\,
+\left[(M^2+2F(\phi))\mathbb T
+-g^{\mu\nu}\partial_\mu\phi\partial_\nu\phi
+-2V(\phi)\right]+S_m[e,\chi].
+\]
+Here \(e=\det(e^a{}_\mu)\), \(\kappa_g>0\), \(F\) and \(V\) are functions to be determined, and \(S_m\) is any additional matter action independent of \(\phi\) and locally Lorentz invariant. For the source-free scalar–torsion test set \(S_m=0\). The flat spin connection \(\omega^a{}_{b\mu}\) is an independent variable subject to \(R^a{}_{b\mu\nu}(\omega)=0\), not a field that may be set to zero in every Lorentz frame.
 
-Direct variation of the reduced action with respect to (N,H_1,H_2,phi), with no use of Einstein equations, gives
-[
-oxed{egin{aligned}
+In the notation of Hohmann–Järv–Ualikhanova, this corresponds to
+\[
+f(\mathbb T,\phi)=(M^2+2F(\phi))\mathbb T-2V(\phi),
+\qquad Z(\phi)=-1.
+\]
+The overall normalization \(\kappa_g\) is kept separate from the matter convention.
+
+## 3. Full tetrad equations
+
+Let \(\mathring\nabla\) denote the Levi–Civita derivative. The symmetric tetrad equations are
+\[
+\boxed{\begin{aligned}
+&\frac12 f g_{\mu\nu}
++\mathring\nabla_\rho\!\left(f_{\mathbb T}S_{(\mu\nu)}{}^\rho\right)
+-\frac12 f_{\mathbb T}
+ S_{(\mu}{}^{\rho\sigma}T_{\nu)\rho\sigma}\\
+&\qquad
++\partial_\mu\phi\,\partial_\nu\phi
+-\frac12g_{\mu\nu}(\partial\phi)^2
+=\kappa_g\,\Theta_{\mu\nu},
+\end{aligned}}
+\]
+where
+\[
+f_{\mathbb T}=M^2+2F(\phi),\qquad
+f= (M^2+2F)\mathbb T-2V.
+\]
+\(\Theta_{\mu\nu}\) is defined by the normalization chosen for \(S_m\); it vanishes in the source-free test. These are the ten symmetric equations; they are not replaced by the four equations of the diagonal truncation.
+
+The scalar Euler–Lagrange equation is
+\[
+\boxed{\mathring\Box\phi-V_{,\phi}+F_{,\phi}\mathbb T=0.}
+\]
+
+## 4. Flat spin-connection equation and antisymmetric tetrad equation
+
+Vary the inertial spin connection by a flatness-preserving variation
+\[
+\delta\omega^{ab}{}_\mu=-D_\mu\lambda^{ab},
+\qquad \lambda^{ab}=-\lambda^{ba}.
+\]
+The resulting six connection equations are equivalent to the antisymmetric part of the tetrad equations:
+\[
+\boxed{\partial_{[\rho}f_{\mathbb T}\,
+T^\rho{}_{\mu\nu]}=0.}
+\]
+Since
+\[
+\partial_\mu f_{\mathbb T}
+=2F_{,\phi}\partial_\mu\phi,
+\]
+this is a genuine condition whenever \(F_{,\phi}\partial_\mu\phi\ne0\). It must be imposed together with the symmetric equations; setting the spin connection to zero before checking it is not generally legitimate.
+
+For the present diagonal ansatz, \(\phi=\phi(l)\), and the only nonzero torsion components are
+\[
+T^t{}_{lt}=A,\qquad T^x{}_{lx}=a,\qquad T^y{}_{ly}=b
+\]
+and their antisymmetric partners. There is no component with upper index \(l\), and the traces \(T^\rho{}_{t\rho}\), \(T^\rho{}_{x\rho}\), \(T^\rho{}_{y\rho}\) vanish. Every component of
+\(\partial_{[\rho}f_{\mathbb T}T^\rho{}_{\mu\nu]}\) therefore vanishes: the connection equation is **identically satisfied** by this diagonal proper-distance coframe with \(\omega=0\). This verifies that this particular frame is admissible for the radial scalar profile. It does not imply that \(\omega=0\) remains admissible after an arbitrary local Lorentz transformation; the spin connection must transform with the tetrad.
+
+## 5. Corrected reduced equations
+
+Substitution of the same ansatz into the action, followed by direct variation of \(N,H_1,H_2,\phi\), gives
+\[
+\boxed{\begin{aligned}
 0={}&(M^2+2F)(a'+a^2+b'+b^2+ab)
-+2F_{,phi}phi'(a+b)+V+	frac12phi'^2,\
++2F_{,\phi}\phi'(a+b)-V-\tfrac12\phi'^2,\\
 0={}&(M^2+2F)(A'+A^2+b'+b^2+Ab)
-+2F_{,phi}phi'(A+b)+V+	frac12phi'^2,\
++2F_{,\phi}\phi'(A+b)-V-\tfrac12\phi'^2,\\
 0={}&(M^2+2F)(A'+A^2+a'+a^2+Aa)
-+2F_{,phi}phi'(A+a)+V+	frac12phi'^2,\
-0={}&phi''+(A+a+b)phi'-V_{,phi}+F_{,phi}T.
-end{aligned}}
-]
-The first three equations correspond, respectively, to lapse, (H_1), and (H_2) variation; the last is the scalar equation. The script derives the Euler–Lagrange operator from the one-dimensional Lagrangian and checks each displayed equation symbolically.
++2F_{,\phi}\phi'(A+a)-V-\tfrac12\phi'^2,\\
+0={}&\phi''+(A+a+b)\phi'-V_{,\phi}
+-2F_{,\phi}[ab+A(a+b)].
+\end{aligned}}
+\]
+The last line is exactly \(\phi''+(A+a+b)\phi'-V_{,\phi}+F_{,\phi}\mathbb T=0\).
 
-## 3. What the equations do and do not establish
+For smooth even \(N,H_1,H_2,\phi\), at the throat \(A=a=b=\phi'=\mathbb T=0\). If \(M^2+2F(\phi_0)\ne0\), the first three equations imply
+\[
+(M^2+2F_0)(a'_0+b'_0)-V_0=0,\quad
+(M^2+2F_0)(A'_0+b'_0)-V_0=0,\quad
+(M^2+2F_0)(A'_0+a'_0)-V_0=0,
+\]
+hence
+\[
+\boxed{a'_0=b'_0=A'_0.}
+\]
+If \(M^2+2F_0=0\), these equations instead force \(V_0=0\); the coefficient of the tensor kinetic operator degenerates at the throat, so this branch is not accepted without a separate constraint and strong-coupling analysis.
 
-- They are necessary equations within the diagonal, static, (T^2)-symmetric truncation.
-- They do **not** establish that the full covariant theory admits this ansatz. A full tetrad variation, inertial spin-connection variation, and antisymmetric/off-diagonal equations are still required.
-- The reduced system has radial reparameterization gauge fixed by (g_{ll}=1). Consequently one equation may be related to the others by the radial Noether identity; it must not be counted as an independent propagating equation without a constraint analysis.
-- The coupling (F(phi)T) cannot be declared stable merely because the scalar kinetic term is canonical. The tensor/scalar kinetic matrix, characteristic speeds, and constraint rank must be computed on a solution.
-- A candidate solution must be checked against the throat conditions (N(0)>0), (H_i(0)>0), (N'(0)=H_i'(0)=0), and against both asymptotic ends. It must also reproduce the required geometry through these modified equations, not by inserting the old TEGR effective source.
+## 6. What is now established, and what is not
 
-## 4. Immediate throat constraints
+- The covariant action, tetrad equations, scalar equation, and flat-spin-connection equation are specified with one consistent torsion convention.
+- The antisymmetric/connection equation is checked and vanishes on the diagonal radial ansatz. This is not an omitted equation.
+- The corrected reduced equations follow from direct one-dimensional variation and are consistent with the scalar equation.
+- The full symmetric tetrad equations still have to be evaluated component by component on the ansatz and compared with the reduced equations. The reduced variation alone does not certify that all off-diagonal tetrad equations vanish.
+- No regular two-ended solution \(N(l),\phi(l)\) has yet been constructed.
+- No perturbation analysis has been done. In particular, \(M^2+2F>0\) is at most a necessary tensor-kinetic sign condition in this normalization; it is not a proof of scalar stability, absence of ghosts, hyperbolicity, or absence of strong coupling.
+- The model is a test scalar–torsion completion, not a derived microscopic PSU–Anti-Twin action. No Q6 coupling is inferred.
 
-For smooth even (N,H_1,H_2,phi), one has (A(0)=a(0)=b(0)=phi'(0)=0) and (T(0)=0). The reduced equations therefore imply
-[
-egin{aligned}
-(M^2+2F_0),[a'_0+b'_0]+V_0&=0,\
-(M^2+2F_0),[A'_0+b'_0]+V_0&=0,\
-(M^2+2F_0),[A'_0+a'_0]+V_0&=0,\
-phi''_0-V_{,phi}(phi_0)&=0.
-end{aligned}
-]
-If (M^2+2F_0
-e0), subtracting the first three equations yields the necessary isotropy of the second derivatives:
-[
-oxed{a'_0=b'_0=A'_0.}
-]
-This is a sharp constraint of this *reduced action and ansatz*, not a theorem about general scalar–torsion gravity. If (M^2+2F_0=0), the equations instead force (V_0=0) at the throat and the effective tensor coefficient degenerates; that branch requires a separate strong-coupling/constraint analysis and is not accepted as a healthy solution.
+## 7. Reproducibility
 
-## 5. Reproducibility and status
-
-Run:
-```bash
+\`\`\`bash
 python scripts/audit_psu_scalar_torsion_minisuperspace.py
 python -m unittest tests.test_psu_scalar_torsion_minisuperspace
-```
+python scripts/audit_psu_covariant_scalar_torsion.py
+python -m unittest tests.test_psu_covariant_scalar_torsion
+\`\`\`
 
 | Claim | Status |
 |---|---|
-| Reduced Euler–Lagrange equations | `EXACT_CERTIFICATE` |
-| Throat constraints under smooth even profiles | `PROVED` within the reduced ansatz |
-| Full covariant tetrad/spin-connection equations | `OPEN` |
-| Existence of a regular two-ended solution | `OPEN` |
-| Ghost/gradient stability and strong-coupling analysis | `OPEN` |
-| PSU–Anti-Twin microscopic identification and Q6 coupling | `OPEN` |
+| Torsion scalar for diagonal \(T^2\) coframe | \`EXACT_CERTIFICATE\` |
+| Covariant tetrad/scalar/spin-connection variational equations | \`EXACT_CERTIFICATE\` (general variational identities) |
+| Antisymmetric constraint on radial diagonal ansatz | \`EXACT_CERTIFICATE\` |
+| Corrected reduced Euler–Lagrange equations | \`EXACT_CERTIFICATE\` |
+| Full component reduction of all symmetric tetrad equations | \`OPEN\` |
+| Regular two-ended solution and stability | \`OPEN\` |
+| Microscopic PSU–Anti-Twin identification | \`OPEN\` |
 
-This result does not yet solve the exotic-source problem. It replaces a phantom matter reconstruction by a precisely defined modified-gravity test whose full covariant consistency and stability remain to be established.
+## References
+
+- M. Hohmann, L. Järv, U. Ualikhanova, “Covariant formulation of scalar-torsion gravity,” *Phys. Rev. D* 97, 104011 (2018), [arXiv:1801.05786](https://arxiv.org/abs/1801.05786). In particular, the covariant tetrad equations, constrained flat-spin-connection variation, and equivalence of the antisymmetric tetrad and connection equations.
