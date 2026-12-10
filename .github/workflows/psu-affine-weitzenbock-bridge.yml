@@ -13,6 +13,9 @@ on:
       - "research/PSU_TETRAD_VARIATIONAL_JUNCTION_2026-12-10.md"
       - "scripts/audit_psu_tetrad_variational_junction.py"
       - "tests/test_psu_tetrad_variational_junction.py"
+      - "research/PSU_Q6_LINK_TRANSFER_NO_GO_2026-12-10.md"
+      - "scripts/audit_psu_q6_link_transfer_no_go.py"
+      - "tests/test_psu_q6_link_transfer_no_go.py"
       - ".github/workflows/psu-affine-weitzenbock-bridge.yml"
   pull_request:
     paths:
@@ -23,6 +26,9 @@ on:
       - "research/PSU_THROAT_TETRAD_PIN_TRANSITION_2026-12-10.md"
       - "audits/psu_throat_transition.py"
       - "tests/test_psu_throat_transition.py"
+      - "research/PSU_Q6_LINK_TRANSFER_NO_GO_2026-12-10.md"
+      - "scripts/audit_psu_q6_link_transfer_no_go.py"
+      - "tests/test_psu_q6_link_transfer_no_go.py"
       - ".github/workflows/psu-affine-weitzenbock-bridge.yml"
 
 permissions:
@@ -43,3 +49,5 @@ jobs:
       - run: python audits/psu_throat_transition.py
       - run: python -m pytest -q tests/test_psu_tetrad_variational_junction.py
       - run: python scripts/audit_psu_tetrad_variational_junction.py
+      - run: python -m pytest -q tests/test_psu_q6_link_transfer_no_go.py
+      - run: python scripts/audit_psu_q6_link_transfer_no_go.py
