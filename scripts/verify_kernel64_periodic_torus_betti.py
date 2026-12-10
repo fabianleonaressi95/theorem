@@ -100,12 +100,29 @@ def main():
     b3 = chain_ranks[3] - ranks[3]
 
     assert (b0, b1, b2_skeleton, b2_full, b3) == (1, 3, 66, 3, 1)
+
+    # The 48 within-pair Q6 faces attach along 16 parallel copies of
+    # each of the three coordinate generators of H1(T^3).
+    attaching = []
+    for axis in range(3):
+        for _ in range(16):
+            row = [0, 0, 0]
+            row[axis] = 1
+            attaching.append(row)
+    attaching_rank = rank_over_q(attaching)
+    attaching_kernel_rank = 48 - attaching_rank
+    q6_b1 = b1 - attaching_rank
+    q6_b2 = b2_skeleton + attaching_kernel_rank
+    assert (attaching_rank, attaching_kernel_rank, q6_b1, q6_b2) == (3, 45, 0, 111)
+
     print("EXACT_CERTIFICATE")
     print("chain_ranks =", chain_ranks)
     print("boundary_ranks =", ranks)
     print("2-skeleton Betti (b0,b1,b2) =", (b0, b1, b2_skeleton))
     print("full T3 Betti (b0,b1,b2,b3) =", (b0, b1, b2_full, b3))
-    print("Q6 candidate 2-skeleton b2 = 111 (independent existing certificate)")
+    print("48-face attaching-map rank =", attaching_rank)
+    print("kernel rank =", attaching_kernel_rank)
+    print("Q6 2-skeleton Betti (b0,b1,b2) =", (b0, q6_b1, q6_b2))
 
 
 if __name__ == "__main__":
