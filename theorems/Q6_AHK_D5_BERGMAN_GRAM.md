@@ -96,7 +96,11 @@ d_1^{\gamma_1}\cdots d_5^{\gamma_5}
 }
 \tag{3.1}
 \]
-This is an exact convergent integral expression for all 15,876 entries. Since \(G_{pq}\) depends only on the sum exponent \(\gamma\), the full matrix uses only
+This is an exact convergent integral expression for all 15,876 entries. Equivalently, if
+\[
+F(s)=\int_{\mathbb R_{>0}^5}\exp\!\left(-\tfrac12d^TCd+s^Td\right)\,d^5d,
+\]
+then the unscaled moment indexed by \(\gamma\) is \(\partial_s^\gamma F(0)\). This generating-function form is the target for a future exact/interval recurrence. Since \(G_{pq}\) depends only on the sum exponent \(\gamma\), the full matrix uses only
 \[
 \boxed{\binom{10+5-1}{5-1}=1001}
 \]
