@@ -150,3 +150,31 @@ For symmetry operators \(S_i\) on a quantum Hilbert space, the corresponding con
 The exact audit has narrowed the missing step. The six Q6 flips exist as a regular coordinate action, but the currently derived PSU operators are not those flips: the known label involutions are non-transitive, sheet exchange acts on a different factor, and the computed radial spin transport is generically not involutive. The existing effective PSU actions do not yet contain a microscopic transition law that can bridge this gap.
 
 Therefore the physically honest result is a **no-go for deriving the six maps from the currently specified PSU data**, not a claim that no future PSU dynamics could produce them. The next derivation must start from a fully specified Hamiltonian/interface action and its state space; absent that input, assigning six bit flips to PSU would be circular.
+
+
+## 8. Geometric follow-up: throat transition in the Weitzenböck sector
+
+The missing geometry has now been sharpened using the already-derived patchwise teleparallel torsion. In the signed coordinate \(\ell\), the outward coordinates satisfy \(x_+=\ell\), \(x_-=-\ell\), so the physical outward tetrads meet with
+\[
+P=\operatorname{diag}(1,-1,1,1).
+\]
+This is an orientation-reversing spatial-normal transition. Its lift is Pin\(^+\), represented by \(p=\gamma^1\) with \(p^2=+I\), not by an ordinary Spin element.
+
+The two exterior inertial reference connections are normalized in different asymptotically nonrotating frames. Their one-sided throat pullbacks do not match under the constant reflection \(P\) alone. The required nonconstant transition is instead determined by
+\[
+d\Lambda_\Sigma=\Lambda_\Sigma A_+-A_-\Lambda_\Sigma,\qquad
+\Lambda_\Sigma(p_0)=P,
+\]
+and is given on a path \(\gamma:p_0\to p\) by
+\[
+\Lambda_\Sigma(p)=U_-(\gamma)P\,U_+(\gamma)^{-1},
+\qquad dU_\pm=-A_\pm U_\pm.
+\]
+The associated Pin lift is \(\widetilde U_-\gamma^1\widetilde U_+^{-1}\). Flatness makes this path-independent on a simply connected consistently trivialized seam chart; the global angular-chart and bundle realization remains OPEN.
+
+The calculation and executable tests are in:
+- research/PSU_THROAT_TETRAD_PIN_TRANSITION_2026-12-10.md
+- audits/psu_throat_transition.py
+- tests/test_psu_throat_transition.py
+
+This advances the geometric matching problem beyond the radial Levi-Civita transporter, but it does not supply a matter/interface current or six physical transformations of the 64 Q6 states. The status of the six-generator derivation therefore remains **OPEN**.
