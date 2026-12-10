@@ -1,0 +1,30 @@
+name: Q6 Track B global SDR derived neighbourhood
+
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_track_b_global_sdr.py"
+      - "scripts/audits/q6_face_centre_hereditary_republic.py"
+      - "tests/test_q6_track_b_global_sdr.py"
+      - ".github/workflows/q6-track-b-global-sdr.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_track_b_global_sdr.py"
+      - "scripts/audits/q6_face_centre_hereditary_republic.py"
+      - "tests/test_q6_track_b_global_sdr.py"
+      - ".github/workflows/q6-track-b-global-sdr.yml"
+  workflow_dispatch:
+
+jobs:
+  global-sdr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy pytest
+      - name: Audit all 303 proper prefixes
+        run: python scripts/audits/q6_track_b_global_sdr.py
+      - name: Regression tests
+        run: python -m pytest -q tests/test_q6_track_b_global_sdr.py
