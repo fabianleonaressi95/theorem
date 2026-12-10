@@ -1085,7 +1085,7 @@ def main():
             "generator": "scripts/audits/q6_global_split_port_handlebody_double.py",
             "coefficient_field_for_theorem_application": "Q",
             "simplicial_dimension": 3,
-            "core_encoding": "apex IDs 0..63; oriented port IDs 64..447 in lexicographic (base, Hamming-neighbour) order",
+            "core_encoding": "apex IDs 0..63; oriented port IDs 64..447 assigned by base vertex ascending, then coordinate-bit index 0..5",
             "core_vertex_count": len(core),
             "core_edge_count": len(core_edges),
             "core_edges_sha256": core_edges_sha256,
