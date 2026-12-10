@@ -69,12 +69,12 @@ The repository already contains an exact stabilizer certificate for the archive-
 - the exact stabilizers of \(Z_A,Z_B,[Z_A|Z_B],Y_A,Y_B,[Y_A|Y_B]\) are all trivial for the stored binary64 arrays interpreted as exact dyadic rationals.
 
 The already committed source-level archive audit reports
-\\[
-\\operatorname{spec}(J_A^TK_0J_A)=(0.5,0.6,0.7),\\qquad
-\\operatorname{spec}(J_B^TK_0J_B)=(0.8,0.9,1.0).
-\\]
+\[
+\operatorname{spec}(J_A^TK_0J_A)=(0.5,0.6,0.7),\qquad
+\operatorname{spec}(J_B^TK_0J_B)=(0.8,0.9,1.0).
+\]
 For both restrictions, the traceless anisotropy has
-\\(\\operatorname{tr}(D^2)\\simeq0.02\\) and determinant numerically near zero. The source cross-energy block has Frobenius norm about \\(5.70\\times10^{-16}\\) in the historical archive audit. These are source-`K0` diagnostics only; the old FEEC values in that historical report are explicitly superseded because of the former nodal/edge identification error.
+\(\operatorname{tr}(D^2)\simeq0.02\) and determinant numerically near zero. The source cross-energy block has Frobenius norm about \(5.70\times10^{-16}\) in the historical archive audit. These are source-`K0` diagnostics only; the old FEEC values in that historical report are explicitly superseded because of the former nodal/edge identification error.
 
 A trivial stabilizer does **not** answer whether some group element maps \(V_A\) to \(V_B\). T245 therefore adds a separate exact transporter test for all 16 group elements, in both directions and in both nodal and corrected edge representations. It solves
 \[
