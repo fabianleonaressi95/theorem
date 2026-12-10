@@ -120,7 +120,7 @@ Until such data are supplied and proved, mark the comparison OPEN.
 
 ### 5.3 Novik–Swartz audit for the S6 face ring
 
-The applicability audit is recorded in `research/Q6_S6_NOVIK_SWARTZ_FACE_RING_APPLICABILITY_AUDIT_2026-12-10.md`.
+The applicability audit is recorded in `research/Q6_S6_NOVIK_SWARTZ_FACE_RING_APPLICABILITY_AUDIT_2026-12-10.md`; the proved structural result is formalized in `theorems/Q6_S6_ARTINIAN_GORENSTEIN_LSOP_THEOREM.md`.
 
 For the actual ambient triangulated S6, the Stanley–Reisner ring has Krull dimension 7. The ambient construction is now fixed as the suspension of the recursively face-centred boundary of the 6-cube, with exact f-vector `(538, 9288, 54832, 153600, 222720, 161280, 46080)` and h-vector `(1, 531, 6081, 16427, 16427, 6081, 531, 1)`. A rational 7×538 l.s.o.p. is committed with column `v` equal to `(1,v+1,...,(v+1)^6)^T`; all 46,080 facet restrictions have nonzero Vandermonde determinants (exact CI audit, five regression tests passed). Since this is a combinatorial S6, Novik–Swartz Theorems 1.3–1.4 now give a **PROVED** structural conclusion: the lower socle components vanish and the Artinian reduction is Gorenstein of socle degree 7.
 
