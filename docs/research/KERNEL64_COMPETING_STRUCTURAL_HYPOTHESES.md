@@ -249,3 +249,53 @@ The 96 additional cubes are precisely those whose three varying bit directions o
 **Proof.** The graph statement follows because each bit flip changes exactly one Gray coordinate by one C4 edge. The square and cube counts follow from the disjoint direction-occupancy partitions above. The descriptions of the selected product cells follow from the product-cell rule: a product k-cell varies in k distinct C4 factors, hence uses at most one bit direction from each Gray pair. Conversely, every such selection is a product cell. QED.
 
 **Important boundary of the result.** This theorem resolves the H1/H2 counting discrepancy at the level of the two explicitly defined candidate complexes. It does not show that the source kernel-64 aggregates carry either cellulation. In particular, it does not manufacture source incidences, and it does not close the kernel-64-to-Q6 identification. That source question remains **OPEN** until independent aggregate incidence data are supplied.
+
+
+## 12. A no-go theorem from the actual source premises
+
+The published kernel-64 premise is a three-dimensional scale statement: the aggregation scale is four times the PSU scale, so the volume ratio is (4^3=64). The source also discusses a surface-information ratio. Neither statement assigns labels to the 64 volume elements, specifies which elements touch, or declares any graph cycle to be a 2-cell. In particular, the physical (4^3) scaling is not a six-bit degree-of-freedom postulate.
+
+This gives a rigorous logical obstruction to deriving Q6 from the published premises alone.
+
+### Proposition (incidence underdetermination)
+
+Let (P) consist only of:
+1. a set (V) of 64 aggregate placeholders, motivated by a three-dimensional volume ratio (4^3);
+2. any scalar volume/surface information ratios that depend only on the aggregate scale and not on pairwise or higher incidence labels.
+
+Then (P) does not determine the 1-skeleton, the square 2-cells, the 3-cells, or the second Betti number of a proposed 2-skeleton.
+
+**Proof.** The premises are invariant under every permutation of the 64 placeholders and contain no binary relation on pairs, no selected 4-cycles, and no selected 3-cell boundaries. Consequently they cannot distinguish two structures on the same carrier that have the same aggregate scale but different incidence data. Explicit examples are H1 and H2: both have 64 vertices and 192 edges, and their 1-skeleta are isomorphic by the Gray map of §11, yet their declared square sets differ (192 versus 240). Their 2-skeleton second Betti numbers are different, as computed below (66 versus 111). Thus (P) cannot entail (b_2=111). QED.
+
+### Exact computation for H1: the periodic product 2-skeleton
+
+For one factor (C_4), the cellular chain complex has four vertices and four oriented edges, with boundary (e_imapsto v_{i+1}-v_i) (indices modulo four). Its boundary map has rank 3 and its homology has rank 1 in degrees 0 and 1. The product chain complex for (T^3=C_4^3) has
+[
+(operatorname{rank}C_0,operatorname{rank}C_1,operatorname{rank}C_2,operatorname{rank}C_3)
+=(64,192,192,64).
+]
+The tensor-product boundary maps have exact ranks
+[
+(operatorname{rank}partial_1,operatorname{rank}partial_2,operatorname{rank}partial_3)
+=(63,126,63).
+]
+Hence the 2-skeleton, before attaching 3-cells, has
+[
+b_0=1,qquad b_1=192-63-126=3,
+]
+[
+oxed{b_2=192-126=66}.
+]
+After the 64 product 3-cells are attached, (operatorname{rank}partial_3=63), and the full torus has (b_2=192-126-63=3), as expected.
+
+For H2/Q6, the certified 2-skeleton has (f=(64,192,240)), (b_0=1), (b_1=0), and therefore
+[
+oxed{b_2=240-(192-64+1)=240-129=111}.
+]
+This comparison is exact. The same 1-skeleton supports different 2-cell selections and therefore different (b_2).
+
+### Consequence for the research question
+
+The statement “kernel-64 has 64 aggregates” plus the three-dimensional scale ratio does not prove (b_2=111). To prove that value for the physical kernel, one must add an independent physical/geometric rule that selects the 240 square boundaries (and, if a 3-complex is claimed, the 160 3-cell boundaries). A six-bit Q6 encoding cannot serve as that rule unless independently derived from the source physics.
+
+**Status:** the non-implication (P\not\Rightarrow b_2=111) is **PROVED** by the two explicit candidate models. The source-specific value of (b_2) remains **OPEN**, not because the arithmetic is unfinished, but because the source premises do not define the chain complex whose homology is being asked for.
