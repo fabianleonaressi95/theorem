@@ -61,3 +61,15 @@ def test_h4_is_not_a_hypothesis_of_adiprasito_9_2():
     result = AUDIT.compute_certificate()
     assert result["relationship_to_adiprasito_9_2"]["required_hypothesis"] is False
     assert result["status_table"]["contribution_to_Adiprasito_9_2"] == "NONE"
+
+
+def test_repository_kerrlike_radial_spin_transporter_and_interface_block():
+    result = AUDIT.compute_radial_spin_transport()
+    assert result["status"].startswith("NUMERICALLY_VERIFIED")
+    assert result["Clifford_and_path_checks"]["Clifford_relation_max_fro"] < 1e-12
+    assert result["Clifford_and_path_checks"]["commutator_gamma03_gamma12_fro"] < 1e-12
+    assert result["spin_transporter"]["inverse_residual_fro"] < 1e-12
+    assert abs(result["spin_transporter"]["determinant"]["real"] - 1.0) < 1e-10
+    assert result["two_sheet_interface_block"]["hermiticity_residual_fro"] < 1e-12
+    assert result["two_sheet_interface_block"]["anticommutator_with_sheet_grading_residual_fro"] < 1e-12
+    assert result["two_sheet_interface_block"]["scalar_coupling_matrix_element"].startswith("OPEN")
