@@ -14,7 +14,11 @@ import argparse, csv, json
 from functools import lru_cache
 from pathlib import Path
 import mpmath as mp
-from scripts.q6_ahk_degree5_chow_vector import orbit_records
+try:
+    # Package import for unittest/module execution; sibling import for direct script execution.
+    from .q6_ahk_degree5_chow_vector import orbit_records
+except ImportError:
+    from q6_ahk_degree5_chow_vector import orbit_records
 
 def compositions(total, parts, prefix=()):
     if parts == 1:
