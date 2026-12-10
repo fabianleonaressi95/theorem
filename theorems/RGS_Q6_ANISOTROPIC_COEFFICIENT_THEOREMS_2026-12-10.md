@@ -1,11 +1,11 @@
 # RGS–Q6 anisotropic coefficient theorems
 
 **Date:** 2026-12-10  
-**Status:** mixed: exact finite-dimensional lemmas + archive-backed numerical certificates.  
-**Primary source:** `reports/RGS_Q6_ANISOTROPIC_TRIPLETS_ACTUAL_ARCHIVE_AUDIT_2026-12-04.json` and its companion research note.  
+**Status:** exact finite-dimensional lemmas + exact finite stabilizer certificate for the stored archive arrays; corrected FEEC spectral coefficients remain OPEN.  
+**Primary source:** `research/RGS_Q6_OH16_STABILIZER_CLASSIFICATION_2026-12-10.md`, `reports/RGS_Q6_OH16_STABILIZER_CLASSIFICATION_2026-12-10.json`, and the reproducible classifier in `scripts/audits/rgs_q6_oh16_stabilizer_classification.py`.  
 **Archive scope:** the two supplied, SHA-256-identified RGS/A13 bundles. Their byte identity is recorded; historical producer provenance is not independently certified.
 
-This card promotes the source coefficients, anisotropy invariants, symmetry-leakage coefficients, and transported FEEC coefficients to separate mathematical statements. It deliberately does **not** turn floating-point observations into exact rational theorems.
+This card separates general algebraic lemmas from archive-specific statements. The stabilizer classification is exact over the dyadic rationals represented by the stored binary64 arrays; this does not certify their unknown symbolic provenance.
 
 ## Definitions
 
@@ -99,65 +99,75 @@ X^TME_X(T)=0.
 
 This theorem supplies the exact meaning of every leakage coefficient below; a nonzero compressed off-diagonal block alone is **not** evidence of an invariant two-sector representation. Invariance requires zero leakage of the entire tested subspace.
 
-## Theorem 4 — Finite (O_h^{16}) stabilizer result for the archived triplets
+## Theorem 4 — Exact stabilizer classification of the RGS–Q6 triplet spaces
 
-Let (mathcal G) be the 16-element subgroup induced on the Q6 edge complex by the archive-derived signed coordinate permutations that preserve the Q6 adjacency matrix. For (ginmathcal G), let (T_g) be its induced edge action and let (M_1) be the assembled FEEC edge metric. Apply Theorem 3 to (X_A=QJ_A), (X_B=QJ_B), and (X_{AB}=[X_Amid X_B]).
+Let \(X\in\mathbb R^{64\times3}\) be the archived 64-site seed. Let \(O_h(X)\) be the 48 signed coordinate permutations inducing permutations of these sites, and define the adjacency-preserving subgroup
+\[
+G=\{S\in O_h(X):P_SA_{Q6}P_S^T=A_{Q6}\}.
+\]
+Exact enumeration gives \(|G|=16\), with \(G\cong D_8\times C_2\), where \(D_8\) has order 8. Explicit generators are
+\[
+r=\begin{pmatrix}-1&0&0\\0&0&1\\0&-1&0\end{pmatrix},\quad
+s=\operatorname{diag}(-1,-1,1),\quad z=-I_3,
+\]
+satisfying \(r^4=s^2=z^2=I\), \(srs=r^{-1}\), and \(z\) central and independent of \(\langle r,s\rangle\). The subgroup has index 3 and is not normal in the full 48-element point group.
 
-The archive audit reports, at each refinement (n=1,2,3,4), exactly one zero-leakage element for each of the three spaces: the identity. The reported maximum leakages are
-[
-egin{aligned}
-max_{ginmathcal G}ell_{M_1}(T_g;X_A)&=0.9958318628938043,\
-max_{ginmathcal G}ell_{M_1}(T_g;X_B)&=0.9962703988785425,\
-max_{ginmathcal G}ell_{M_1}(T_g;X_{AB})&=0.9865580842067989.
-end{aligned}
-]
-The reported maxima of the AB and BA off-diagonal blocks of the joint compression matrix \(R_{X_{AB}}(T_g)\) are
-[
-max_g|R_{AB}(T_g)|_F=0.310967812647631,qquad
-max_g|R_{BA}(T_g)|_F=0.31162599645303163.
-]
+Let \(Q_t\in\mathbb R^{192\times188}\) be the archived tangent frame and \(J_A,J_B\in\mathbb R^{188\times3}\). Define nodal displacement frames
+\[
+Z_A=Q_tJ_A,\quad Z_B=Q_tJ_B,\quad Z_{AB}=[Z_A\mid Z_B].
+\]
+The spatial action on nodal vector fields is \((D_gu)_{p_g(i)}=S_gu_i\). Define the corrected nodal-to-edge map on each archived oriented edge \(e=(i,j)\) by
+\[
+(B_1u)_e=\frac12(u_i+u_j)\cdot(X_j-X_i),
+\]
+and put \(Y_A=B_1Z_A,\;Y_B=B_1Z_B,\;Y_{AB}=[Y_A\mid Y_B]\). Let \(T_g\) be the signed edge-permutation induced by \(g\).
 
-**Status.** The general equivalence in Theorem 3 is **PROVED**. The subgroup construction, its order/closure, and the quoted leakage and block coefficients are presently an **ARCHIVE-BACKED FINITE NUMERICAL CERTIFICATE** (reported identically through (n=1,ldots,4)); they are not yet a rational exact certificate. Therefore the precise repository claim is: *the supplied archive audit finds the identity as the only stabilizer element of each tested triplet space under this induced (O_h^{16}) action*. It is not a claim that no other invariant subspace exists in the ambient 188-dimensional representation.
+**Exact conclusion for the two hash-identified archive bundles:**
+\[
+\begin{aligned}
+\operatorname{Stab}_G(\operatorname{im}Z_A)
+&=\operatorname{Stab}_G(\operatorname{im}Z_B)
+=\operatorname{Stab}_G(\operatorname{im}Z_{AB})\\
+&=\operatorname{Stab}_G(\operatorname{im}Y_A)
+=\operatorname{Stab}_G(\operatorname{im}Y_B)
+=\operatorname{Stab}_G(\operatorname{im}Y_{AB})
+=\{I\}.
+\end{aligned}
+\]
+The exact ranks are \(3,3,6\) for both the nodal and corrected edge frames. The script constructs exact signed-permutation representations, verifies \(B_1D_g=T_gB_1\) for all 16 elements, and uses exact rational row reduction of the stored binary64 data. For each of the 15 nonidentity elements and each tested space, it records a nonzero rational entry of \(D_gF-FR_g\) or \(T_gF-FR_g\), respectively. The machine-readable report records the pivot minors and all witnesses.
 
-## Theorem 5 — Transported FEEC coefficients are distinct from source coefficients
+**Proof.** The 48 signed coordinate permutations are enumerated and filtered by exact preservation of the archived Q6 adjacency. The resulting 16 maps are closed and satisfy the displayed \(D_8\times C_2\) presentation. Their vertex and edge lifts satisfy the group multiplication law, and the exact integer form of \(B_1\) intertwines the two actions. Each of the six frames has the stated exact rank. For each nonidentity group element, the unique coefficient action determined by an invertible pivot-row minor leaves a nonzero exact rational residual entry. Thus no nonidentity element stabilizes any of the six spaces; the identity stabilizes all of them. \(\square\)
 
-For a transported sector (Y_s=QJ_s), an SPD FEEC mass (M_1), and the assembled Hodge stiffness (A_1), define
-[
-G_s=Y_s^TM_1Y_s,qquad K_s^{m FEEC}=Y_s^TA_1Y_s.
-]
-The generalized Hodge operator on the archived coefficient space is
-[
-T_s=G_s^{-1}K_s^{m FEEC}.
-]
-Its generalized eigenvalues are invariant under a change of basis within the sector. If one instead uses the symmetric mass-whitened representative
-(G_s^{-1/2}K_s^{m FEEC}G_s^{-1/2}), its eigenvalues agree with those of (T_s).
+**Status boundary.** This is an **EXACT_CERTIFICATE_FOR_STORED_IEEE754_ARCHIVE_ARRAYS**: every stored float64 entry is interpreted as its exact dyadic rational. It does not certify an unrecorded symbolic construction or historical producer provenance. It classifies only these six archive-defined spaces, not every invariant subspace of the 188-dimensional ambient representation.
 
-**Proof.** The whitened matrix is similar to (G_s^{-1}K_s^{m FEEC}):
-[
-G_s^{1/2}T_sG_s^{-1/2}
-=G_s^{-1/2}K_s^{m FEEC}G_s^{-1/2}.
-]
-Similarity preserves the spectrum. (square)
+## Theorem 5 — Generalized FEEC Hodge operator after the corrected edge map
 
-**Archive-backed (n=1) coefficients.** The report gives the following mass-whitened total-Hodge spectra:
-[
-egin{aligned}
-A &: (4.9362483641, 5.2932052280, 5.8844143849),\
-B &: (5.2979395067, 5.6279988656, 5.8969465455).
-end{aligned}
-]
-It also reports
-[
-|G_{AB}^{m whitened}|_F=0.03386615094,qquad
-|H_{AB}^{m whitened}|_F=0.54123091887,
-]
-with relative Hodge coupling (0.04017089307). These are **NUMERICALLY VERIFIED at finite level (n=1)**. They must not be conflated with the source (K_0) spectra in Corollary 1.1; the source sectors' near-orthogonality does not imply FEEC metric orthogonality or Hodge decoupling.
+For a sector \(s\in\{A,B\}\), use the corrected coarse edge frame
+\[
+Y_s=B_1Q_tJ_s,
+\]
+not \(Q_tJ_s\) interpreted directly as edge cochains. Given an SPD FEEC edge mass \(M_1\) and assembled Hodge stiffness \(A_1\), define
+\[
+G_s=Y_s^TM_1Y_s,\qquad K_s^{\rm FEEC}=Y_s^TA_1Y_s,\qquad
+T_s=G_s^{-1}K_s^{\rm FEEC}.
+\]
+The symmetric mass-whitened representative
+\[
+H_s=G_s^{-1/2}K_s^{\rm FEEC}G_s^{-1/2}
+\]
+is similar to \(T_s\), since
+\[
+G_s^{1/2}T_sG_s^{-1/2}=H_s.
+\]
+Thus the generalized eigenvalues are invariant under a change of basis within the sector.
 
-## Finite-refinement numerical observation — Stability of the reported leakage coefficients
+**Archive status.** The previously quoted \(n=1\) FEEC spectra, mass overlaps and Hodge couplings in the 2026-12-04 report were computed using the invalid direct identification of \(Q_tJ_s\) with edge cochains. They are **SUPERSEDED / INVALID** and are not reproduced here. The corrected FEEC mass/Hodge coefficient tables must be regenerated from \(Y_s=B_1Q_tJ_s\); the exact stabilizer theorem above does not by itself certify those spectral coefficients.
 
-For the specific signed-cube lift and integrated Nédélec prolongation used in the audit, the report records the same (O_h^{16}) leakage extrema and cross-block maxima at refinements (n=1,2,3,4), while the induced edge action preserves the assembled (M_1) matrix with reported relative defect zero.
+## Finite-refinement status — previous leakage comparison superseded
 
-This is a finite-family observation for four refinements. It is **not** a theorem of convergence as (n\to\infty), and the equality of the displayed decimal coefficients is not yet promoted to exact equality absent an exact intertwining proof for the complete construction.
+The earlier report's identical \(O_h^{16}\) leakage extrema and cross-block maxima at \(n=1,2,3,4\) used the invalid direct edge identification and are **SUPERSEDED / INVALID**. They are not a refinement-persistence theorem.
+
+The exact classification in Theorem 4 applies to the corrected coarse edge frame \(Y_s=B_1Q_tJ_s\). It does not assert persistence of the same stabilizer or of any Hodge anisotropy under FEEC refinement. A new refinement claim requires the corrected inclusion \(I_{1,n}B_1Q_tJ_s\), freshly assembled \(M_{1,n},A_{1,n}\), and a separate exact or certified numerical analysis.
 
 ## Proof obligations for exact coefficient status
 
