@@ -11,6 +11,9 @@ class TestQ6RelativeRepublicStarSeparation(unittest.TestCase):
             "EXACT_CERTIFICATE_RELATIVE_STELLAR_STAR_SEPARATION",
         )
         self.assertEqual(report["equatorial_facets"], 23040)
+        self.assertEqual(report["external_original_vertices"], 232)
+        self.assertEqual(report["nonadjacent_republic_vertex_pairs"], 44904)
+        self.assertGreater(report["new_vertex_gamma_neighbour_pair_checks"], 0)
         self.assertEqual(report["republic"]["vertices"], 304)
         self.assertEqual(report["republic"]["edges"], 1152)
         self.assertEqual(report["republic"]["triangles"], 960)
