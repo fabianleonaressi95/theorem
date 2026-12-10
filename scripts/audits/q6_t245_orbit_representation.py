@@ -46,6 +46,10 @@ def perm_map(X, S):
     return np.array(p, dtype=int) if len(set(p)) == 64 else None
 
 
+def compose(p, q):
+    return q[p]
+
+
 def edge_lift(p, edges):
     pairs = [tuple(map(int, e[:2])) for e in edges]
     lookup = {tuple(sorted(e)): (i, e) for i, e in enumerate(pairs)}
