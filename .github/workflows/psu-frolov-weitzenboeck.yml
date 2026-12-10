@@ -14,9 +14,12 @@ on:
       - "scripts/audit_psu_3p1_t2_field_equations.py"
       - "tests/test_psu_3p1_t2_field_equations.py"
       - "scripts/audit_psu_3p1_t2_ultrastatic_source.py"
+      - "scripts/audit_psu_anti_twin_matter_ansatz.py"
       - "tests/test_psu_3p1_t2_ultrastatic_source.py"
+      - "tests/test_psu_anti_twin_matter_ansatz.py"
       - "docs/research/PSU_3P1_T2_TELEPARALLEL_FIELD_EQUATIONS.md"
       - "docs/research/PSU_3P1_T2_ULTRASTATIC_SOURCE_RECONSTRUCTION.md"
+      - "docs/research/PSU_ANTI_TWIN_RADIAL_SCALAR_DOUBLET_NO_GO.md"
       - ".github/workflows/psu-frolov-weitzenboeck.yml"
   pull_request:
     paths:
@@ -56,6 +59,8 @@ jobs:
         run: python scripts/audit_psu_3p1_t2_field_equations.py
       - name: Audit exact ultrastatic T2 source reconstruction
         run: python scripts/audit_psu_3p1_t2_ultrastatic_source.py
+      - name: Audit PSU–Anti-Twin radial scalar doublet no-go
+        run: python scripts/audit_psu_anti_twin_matter_ansatz.py
       - name: Run unit tests
         run: |
           python -m unittest tests.test_psu_frolov_weitzenboeck
@@ -63,3 +68,4 @@ jobs:
           python -m unittest tests.test_psu_3p1_t2_tetrad
           python -m unittest tests.test_psu_3p1_t2_field_equations
           python -m unittest tests.test_psu_3p1_t2_ultrastatic_source
+          python -m unittest tests.test_psu_anti_twin_matter_ansatz
