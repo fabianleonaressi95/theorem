@@ -1,4 +1,5 @@
 import csv
+import json
 import unittest
 from math import factorial
 from pathlib import Path
@@ -51,6 +52,36 @@ class Q6AHKDegreeFiveChowVectorTests(unittest.TestCase):
             for row in rows
         ]
         self.assertEqual(committed, expected)
+
+
+    def test_committed_json_matches_exact_generator_and_csv(self):
+        rows = orbit_records()
+        path = Path(__file__).resolve().parents[1] / "data" / "q6_ahk_degree5_chow_vector.json"
+        with path.open(encoding="utf-8") as handle:
+            payload = json.load(handle)
+        self.assertEqual(payload["status"], "EXACT_CERTIFICATE")
+        self.assertEqual(payload["dimension"], 126)
+        self.assertEqual(payload["monomial_count"], 19502)
+        self.assertEqual(len(payload["coordinates"]), 126)
+        expected = [
+            {
+                "index": index,
+                "exponents": list(row["exponents"]),
+                "ordered_block_sizes": list(row["block_sizes"]),
+                "orbit_size": row["orbit_size"],
+                "representative_degree": row["representative_degree"],
+                "degree_coordinate": row["degree_coordinate"],
+            }
+            for index, row in enumerate(rows, start=1)
+        ]
+        self.assertEqual(payload["coordinates"], expected)
+        vector = [row["degree_coordinate"] for row in rows]
+        self.assertEqual(payload["checksums"], {
+            "sum": sum(vector),
+            "nonzero": sum(value != 0 for value in vector),
+            "negative": sum(value < 0 for value in vector),
+            "positive": sum(value > 0 for value in vector),
+        })
 
     def test_permutohedron_top_intersection(self):
         rows = orbit_records()
