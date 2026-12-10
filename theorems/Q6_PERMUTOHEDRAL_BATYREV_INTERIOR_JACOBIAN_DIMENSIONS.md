@@ -191,6 +191,22 @@ For nondegenerate \(f_A\), the six logarithmic Jacobian generators form a regula
 
 ## 4. Reproducibility and proof boundary
 
+The degree-two facet contributions are also serialized one facet per row in
+`data/q6_giesler_degree2_facet_resolution.csv`. The table records
+\(\ell^*(\Gamma)\), \(\ell^*(2\Gamma)\), and
+\(\dim D_{\Gamma,f_A}^{2}=\ell^*(2\Gamma)-5\ell^*(\Gamma)\)
+for all 62 facets. Its regression test checks the five subset-size orbits,
+the exact totals 632 and 15,562, and the final dimension 23,289:
+`tests/test_q6_giesler_degree2_facet_resolution.py`.
+
+This is a facet-resolution certificate, **not** an explicit basis of
+\(R_{\mathrm{Int},f_A}^{2}\). Constructing a coefficient-level basis in
+the universal field, or a certified rational specialization attaining the
+generic rank, remains OPEN. The duality theorem gives an abstract dual basis
+of degree five from any chosen degree-one basis, but explicit Laurent
+representatives and the residue-pairing matrix remain OPEN.
+
+
 Exact lattice enumeration and the face-product counts are implemented in:
 - scripts/q6_permutohedral_batyrev_jacobian.py
 - tests/test_q6_permutohedral_batyrev_jacobian.py
