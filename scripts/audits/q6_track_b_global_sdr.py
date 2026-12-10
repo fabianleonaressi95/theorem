@@ -79,7 +79,7 @@ def build_report():
         else:
             nonadjacent_pairs += 1
     assert adjacent_pairs == 1152
-    assert nonadjacent_pairs == 44856
+    assert nonadjacent_pairs == 44904
     star_separation = {
         "vertex_pairs_checked": adjacent_pairs + nonadjacent_pairs,
         "adjacent_pairs": adjacent_pairs,
