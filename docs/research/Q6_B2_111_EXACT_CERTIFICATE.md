@@ -65,4 +65,8 @@ The script uses only the Python standard library. The certificate is exact over 
 
 ## Scope
 
-This proves the stated result for the standard 2-skeleton of the 6-cube with the orientation convention above. If “Q6” denotes a different 2-complex or a quotient/identification of cells, its incidence matrices must be specified and audited separately.
+## Match with the repository's Q6 definition
+
+This is the repository's Q6 carrier, not merely a model with the same cell counts. The canonical construction in `scripts/audit_q6_cubical_chain_complex.py` defines a six-bit binary vertex, Hamming-one edges, and k-cells by choosing k free bit positions and fixing the remaining bits; its companion specification is `research/Q6_CUBICAL_CHAIN_COMPLEX_AUDIT_2026-11-27.md`. That is precisely the standard cubical cell structure on the six-cube used here. The repository's `scripts/audit_q6_full_cubical_hodge.py` independently constructs the same cubical incidence maps and computes their ranks exactly with SymPy; `tests/test_q6_full_cubical_hodge.py` checks the cell counts, ranks, chain identities, and full-complex Betti numbers.
+
+Therefore the identification is established: the repository's 64-vertex, 192-edge, 240-square Q6 carrier is the 2-skeleton of the six-cube, and its second Betti number is exactly 111. This statement does not assert that the full cubical 6-complex has b2=111: its 160 three-cells kill those classes, and its full Betti vector is (1,0,0,0,0,0,0).
