@@ -25,7 +25,7 @@ The m=4 class consists of the 240 square 4-cycles (one connected block of size 4
 
 ## Möbius values through rank 3
 
-For rank 1 and rank 2 flats, the Möbius value is -1. For a rank-3 flat F with m edges, every pair of its edges determines a distinct rank-2 flat below F because Q6 has no triangles. Thus
+For rank-1 flats the Möbius value is -1. For rank-2 flats it is +1, since each such flat contains exactly two rank-1 flats. For a rank-3 flat F with m edges, every pair of its edges determines a distinct rank-2 flat below F because Q6 has no triangles. Thus
 
 mu( F ) = -[1 - m + binom(m,2)] = -1 + m - binom(m,2).
 
