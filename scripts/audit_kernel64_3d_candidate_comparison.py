@@ -110,7 +110,7 @@ def certify() -> dict:
     graph_isomorphism = explicit_bijection and mapped_edges == p_edges
 
     q6_faces, q6_cubes = q6_square_faces(), q6_three_cubes()
-    torus_faces = 3 * (N ** 2)  # one 2-cell for each coordinate pair and base point
+    torus_faces = 3 * (N ** 3)  # 3 coordinate pairs times 4^3 choices of lower corner
     torus_cubes = N ** 3
 
     return {
