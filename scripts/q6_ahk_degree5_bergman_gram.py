@@ -15,6 +15,11 @@ import math
 from pathlib import Path
 from typing import Any
 
+# Make the repository root importable both when executed as a script and
+# when imported by unittest from the repository root.
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import numpy as np
 from scipy.stats import norm, qmc
 
