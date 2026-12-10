@@ -13,7 +13,10 @@ on:
       - "tests/test_psu_3p1_t2_tetrad.py"
       - "scripts/audit_psu_3p1_t2_field_equations.py"
       - "tests/test_psu_3p1_t2_field_equations.py"
+      - "scripts/audit_psu_3p1_t2_ultrastatic_source.py"
+      - "tests/test_psu_3p1_t2_ultrastatic_source.py"
       - "docs/research/PSU_3P1_T2_TELEPARALLEL_FIELD_EQUATIONS.md"
+      - "docs/research/PSU_3P1_T2_ULTRASTATIC_SOURCE_RECONSTRUCTION.md"
       - ".github/workflows/psu-frolov-weitzenboeck.yml"
   pull_request:
     paths:
@@ -25,7 +28,10 @@ on:
       - "tests/test_psu_3p1_t2_tetrad.py"
       - "scripts/audit_psu_3p1_t2_field_equations.py"
       - "tests/test_psu_3p1_t2_field_equations.py"
+      - "scripts/audit_psu_3p1_t2_ultrastatic_source.py"
+      - "tests/test_psu_3p1_t2_ultrastatic_source.py"
       - "docs/research/PSU_3P1_T2_TELEPARALLEL_FIELD_EQUATIONS.md"
+      - "docs/research/PSU_3P1_T2_ULTRASTATIC_SOURCE_RECONSTRUCTION.md"
       - ".github/workflows/psu-frolov-weitzenboeck.yml"
   workflow_dispatch:
 
@@ -48,9 +54,12 @@ jobs:
         run: python scripts/audit_psu_3p1_t2_tetrad.py
       - name: Audit physical 3+1D T2 field equations
         run: python scripts/audit_psu_3p1_t2_field_equations.py
+      - name: Audit exact ultrastatic T2 source reconstruction
+        run: python scripts/audit_psu_3p1_t2_ultrastatic_source.py
       - name: Run unit tests
         run: |
           python -m unittest tests.test_psu_frolov_weitzenboeck
           python -m unittest tests.test_psu_anisotropic_t3_tetrad
           python -m unittest tests.test_psu_3p1_t2_tetrad
           python -m unittest tests.test_psu_3p1_t2_field_equations
+          python -m unittest tests.test_psu_3p1_t2_ultrastatic_source
