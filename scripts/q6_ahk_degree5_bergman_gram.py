@@ -49,6 +49,20 @@ def gap_exponent_basis() -> tuple[list[dict[str, Any]], np.ndarray]:
     return records, exponents
 
 
+def distinct_degree_ten_moments() -> list[tuple[int, ...]]:
+    """Return the 1,001 distinct exponent vectors used by Gram entries."""
+    _, exponents = gap_exponent_basis()
+    moments = {
+        tuple((exponents[i] + exponents[j]).tolist())
+        for i in range(len(exponents))
+        for j in range(i, len(exponents))
+    }
+    result = sorted(moments)
+    if len(result) != math.comb(14, 4):
+        raise AssertionError(f"expected 1,001 moments, got {len(result)}")
+    return result
+
+
 def gap_precision_matrix() -> np.ndarray:
     """Precision matrix C_ij=min(i,j)-ij/6 for ordered Gaussian gaps."""
     return np.array([
@@ -120,7 +134,7 @@ def compute_gram(
     diagnostics = {
         "status": "NUMERIC",
         "basis_dimension": 126,
-        "distinct_degree_ten_gap_moments": math.comb(14, 4),
+        "distinct_degree_ten_gap_moments": len(distinct_degree_ten_moments()),
         "samples_per_scramble": 1 << m,
         "scrambles": scrambles,
         "seed": seed,
