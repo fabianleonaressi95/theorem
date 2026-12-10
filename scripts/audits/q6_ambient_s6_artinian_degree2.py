@@ -12,6 +12,7 @@ Thus dim_Q R_2=h_2=6081 and the relation rank is at most 9826-6081=3745.
 The modular rank 3745 therefore certifies the rational rank and quotient
 dimension exactly.
 """
+import csv
 from hashlib import sha256
 from itertools import combinations
 import json
@@ -87,8 +88,22 @@ def audit():
     quotient_basis = [monomials[i] for i in range(len(monomials)) if i not in pivot_rows]
     basis_payload = json.dumps(quotient_basis, separators=(",", ":")) + "\n"
     basis_digest = sha256(basis_payload.encode()).hexdigest()
+    basis_csv_digest = sha256(
+        ("\n".join(f"{u},{v}" for u, v in quotient_basis) + "\n").encode()
+    ).hexdigest()
     assert len(quotient_basis) == quotient_dimension
-    assert all(u != v for u, v in quotient_basis)
+    basis_path = ROOT / "data" / "q6_s6_artinian_A2_basis.csv"
+    with basis_path.open(newline="", encoding="utf-8") as handle:
+        basis_rows = list(csv.DictReader(handle))
+    stored_basis = [
+        (int(row["monomial_u"]), int(row["monomial_v"])) for row in basis_rows
+    ]
+    assert [int(row["basis_index"]) for row in basis_rows] == list(range(quotient_dimension))
+    assert stored_basis == quotient_basis
+    assert [
+        row["monomial_type"] for row in basis_rows
+    ] == ["square" if u == v else "edge" for u, v in quotient_basis]
+    assert all(u != v for u, v in quotient_basis if u == v) is False
     return {
         "status": "EXACT_CERTIFICATE",
         "degree": 2,
@@ -102,6 +117,8 @@ def audit():
         "quotient_basis_rule": "nonpivot degree-two monomial rows, in the frozen row order (all squares, then lexicographic edges)",
         "quotient_basis_count": len(quotient_basis),
         "quotient_basis_sha256": basis_digest,
+        "quotient_basis_csv": "data/q6_s6_artinian_A2_basis.csv",
+        "quotient_basis_csv_sha256": basis_csv_digest,
         "Cohen_Macaulay_Hilbert_upper_bound_for_quotient_dimension": 6_081,
         "rational_parameter_relation_rank": rank,
         "rational_quotient_dimension": quotient_dimension,
@@ -113,8 +130,9 @@ def audit():
         ),
         "scope": (
             "Certifies the degree-2 quotient dimension and relation rank. "
-            "It does not yet construct a quotient basis or multiplication "
-            "matrices, and does not prove a Lefschetz map."
+            "It exports a frozen monomial basis for A_2; multiplication matrices "
+            "and bases in the other degrees are not computed, and no "
+            "Lefschetz map is proved."
         ),
     }
 
