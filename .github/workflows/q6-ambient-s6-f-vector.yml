@@ -4,7 +4,10 @@ on:
   push:
     paths:
       - "scripts/audits/q6_ambient_s6_f_vector.py"
+      - "scripts/audits/q6_ambient_s6_lsop.py"
+      - "data/q6_s6_lsop_vandermonde_7x538.csv"
       - "tests/test_q6_ambient_s6_f_vector.py"
+      - "tests/test_q6_ambient_s6_lsop.py"
       - ".github/workflows/q6-ambient-s6-f-vector.yml"
   pull_request:
     paths:
@@ -23,5 +26,7 @@ jobs:
           python-version: "3.11"
       - name: Run exact combinatorial audit
         run: python scripts/audits/q6_ambient_s6_f_vector.py
+      - name: Run exact rational l.s.o.p. audit
+        run: python scripts/audits/q6_ambient_s6_lsop.py
       - name: Run regression tests
-        run: python -m unittest tests.test_q6_ambient_s6_f_vector
+        run: python -m unittest tests.test_q6_ambient_s6_f_vector tests.test_q6_ambient_s6_lsop
