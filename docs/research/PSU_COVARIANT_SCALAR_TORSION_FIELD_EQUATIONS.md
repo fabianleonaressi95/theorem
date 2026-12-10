@@ -341,10 +341,13 @@ python -m unittest tests.test_psu_scalar_torsion_full_components
 | Corrected reduced Euler–Lagrange equations | \`EXACT_CERTIFICATE\` |
 | Full component reduction of all symmetric tetrad equations | \`EXACT_CERTIFICATE\` |
 | Smooth-even nondegenerate scalar–torsion throat on the fixed T² profile | \`PROVED\` (excluded under stated assumptions) |
-| Degenerate branch \(C(\phi_0)=0\) | \`OPEN\` |
+| Degenerate branch with \(V_{,\phi}(\phi_0)\ne0\) on fixed anisotropic T² throat | \`PROVED\` (excluded at order \(l^2\)) |
+| Residual degenerate subbranch \(C_0=V_0=V_{,\phi0}=0\) | \`OPEN\` |
+| Local tensor quadratic kinetic coefficient at degenerate throat | \`PROVED\` (vanishes) |
 | Regular two-ended solution and stability | \`OPEN\` |
 | Microscopic PSU–Anti-Twin identification | \`OPEN\` |
 
 ## References
 
 - M. Hohmann, L. Järv, U. Ualikhanova, “Covariant formulation of scalar-torsion gravity,” *Phys. Rev. D* 97, 104011 (2018), [arXiv:1801.05786](https://arxiv.org/abs/1801.05786). In particular, the covariant tetrad equations, constrained flat-spin-connection variation, and equivalence of the antisymmetric tetrad and connection equations.
+- H. Abedi, S. Capozziello, R. D’Agostino, O. Luongo, “Effective gravitational coupling in modified teleparallel theories,” [arXiv:1803.07171](https://arxiv.org/abs/1803.07171). Their scalar–torsion expressions show the effective gravitational coupling scaling inversely with the nonminimal torsion coefficient; this supports treating its zero as a singular gravitational-kinetic limit, not as a regular Einstein-frame point.
