@@ -116,6 +116,12 @@ The 560 lattice points of \(\operatorname{Int}(\Delta)\) split into exactly seve
 \]
 The orbit sizes sum to 560. If the desired quotient is \(S_6\)-equivariant and its canonical generator is invariant, the search for \(\eta\) reduces to linear combinations of these seven orbit sums. This symmetry condition is an additional hypothesis; the unrestricted search remains open.
 
+The exact orbit decomposition and rank target are serialized by:
+- \`scripts/q6_batyrev_ahk_canonical_module.py\`
+- \`tests/test_q6_batyrev_ahk_canonical_module.py\`
+
+These tests verify the lattice-point orbit counts and canonical-module dimensions only. They deliberately do not claim that a candidate \(\eta\) with the required multiplication ranks has been found.
+
 ## 5. Next exact computation
 
 1. Construct the six multiplication maps \(\mu_{\eta,k}\) over the universal coefficient field.
