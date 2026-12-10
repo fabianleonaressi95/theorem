@@ -37,7 +37,12 @@
     "status": "CONDITIONAL_ONLY",
     "reason": "The untransported K0 coordinate basis has no independent historical basis identifier."
   },
-  "radial_spin_transport": "NUMERICALLY_VERIFIED_FOR_DECLARED_KERRLIKE_METRIC",
+  "radial_spin_transport": {
+    "status": "NUMERICALLY_VERIFIED_FOR_DECLARED_KERRLIKE_METRIC_AND_RADIAL_PATH",
+    "source": "research/PSU_KERRLIKE_RADIAL_SPIN_CONNECTION_2026-12-07.md",
+    "operator": "nabla_ell^spin = partial_ell + (1/4)*(omega_03,ell*gamma^03 + omega_12,ell*gamma^12)",
+    "interface_block": "Hermitian hopping block; B^2=I is not asserted because Wspin is not unitary"
+  },
   "continuum_non_equivariant_PSU_operator": "OPEN",
   "V6_to_relative_throat_coupling": "OPEN",
   "Adiprasito_9_2_hypothesis": false,
