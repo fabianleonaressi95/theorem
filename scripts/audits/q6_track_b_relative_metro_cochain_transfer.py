@@ -259,10 +259,16 @@ def audit_prefix_ranks(y_q6, edge_data, *, tolerance=1e-10, operators=None):
         wa = np.linalg.eigvalsh(ga)
         wb = np.linalg.eigvalsh(gb)
         wj = np.linalg.eigvalsh(gram)
-        cut = tolerance * tolerance
-        rank_a = int(np.count_nonzero(wa > cut))
-        rank_b = int(np.count_nonzero(wb > cut))
-        rank_joint = int(np.count_nonzero(wj > cut))
+        # Gram eigenvalues square the singular values; include a standard
+        # floating-point backward-error floor so exact rank loss is not
+        # mistaken for a tiny positive eigenvalue.
+        eps = np.finfo(float).eps
+        cut_a = max(tolerance * tolerance, eps * max(float(wa[-1]), 0.0) * 3)
+        cut_b = max(tolerance * tolerance, eps * max(float(wb[-1]), 0.0) * 3)
+        cut_joint = max(tolerance * tolerance, eps * max(float(wj[-1]), 0.0) * 6)
+        rank_a = int(np.count_nonzero(wa > cut_a))
+        rank_b = int(np.count_nonzero(wb > cut_b))
+        rank_joint = int(np.count_nonzero(wj > cut_joint))
         sigma_a = float(np.sqrt(max(float(wa[0]), 0.0)))
         sigma_b = float(np.sqrt(max(float(wb[0]), 0.0)))
         sigma_joint = float(np.sqrt(max(float(wj[0]), 0.0)))
