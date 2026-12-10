@@ -46,6 +46,36 @@ def conjugate(g: Matrix, a: Matrix) -> Matrix:
     return matmul(matmul(g, a), transpose(g))
 
 
+def clifford_product(a: dict[int, float], b: dict[int, float]) -> dict[int, float]:
+    """Multiply Clifford monomials; signature is (-,+,+,+)."""
+    metric = (-1.0, 1.0, 1.0, 1.0)
+    out: dict[int, float] = {}
+    for ma, ca in a.items():
+        for mb, cb in b.items():
+            swaps = sum(1 for i in range(4) if ma & (1 << i)
+                        for j in range(4) if mb & (1 << j) and i > j)
+            common = ma & mb
+            factor = (-1.0) ** swaps
+            for i in range(4):
+                if common & (1 << i):
+                    factor *= metric[i]
+            mask = ma ^ mb
+            out[mask] = out.get(mask, 0.0) + ca * cb * factor
+    return {k:v for k,v in out.items() if abs(v) > 1e-14}
+
+
+def pin_reflection_images() -> tuple[dict[int, float], dict[int, float]]:
+    """Return p^2 and the twisted-adjoint images of the four gamma vectors."""
+    p = {1 << 1: 1.0}  # p = gamma^1, p^{-1}=p in (-+++)
+    p2 = clifford_product(p, p)
+    images = {}
+    for i in range(4):
+        gamma_i = {1 << i: 1.0}
+        image = clifford_product(clifford_product(p, gamma_i), p)
+        images[i] = {k:-v for k,v in image.items()}
+    return p2, images
+
+
 def throat_connection(r0: float, a: float, chi: float,
                       omega_minus: float) -> tuple[dict, dict, dict]:
     if not (r0 > abs(a)) or abs(chi) >= 1.0:
@@ -76,7 +106,14 @@ def audit() -> dict:
     P = ((1.,0.,0.,0.),(0.,-1.,0.,0.),
          (0.,0.,1.,0.),(0.,0.,0.,1.))
     Pin_square_error = maxabs(matadd(matmul(P,P), matscale(-1.,identity())))
-    det_P = -1.0
+    det_P = P[0][0] * P[1][1] * P[2][2] * P[3][3]
+    pin_square, pin_images = pin_reflection_images()
+    pin_square_scalar = pin_square.get(0, 0.0)
+    pin_vector_image_errors = {
+        i: max(abs(pin_images[i].get(1 << j, 0.0) - ( -1.0 if i == 1 and j == i else 1.0 if i != 1 and j == i else 0.0))
+               for j in range(4))
+        for i in range(4)
+    }
     residuals = {key:maxabs(matadd(B[key],matscale(-1.,conjugate(P,A[key]))))
                  for key in A}
     gauge_derivative = {
@@ -87,7 +124,8 @@ def audit() -> dict:
     return {
         "physical_frame_transition_det":det_P,
         "physical_frame_transition_square_error":Pin_square_error,
-        "pin_plus_generator_square":1,
+        "pin_plus_generator_square":pin_square_scalar,
+        "pin_twisted_adjoint_vector_image_errors":pin_vector_image_errors,
         "connection_mismatch_max_abs_by_coordinate":residuals,
         "initial_gauge_derivative_max_abs_by_coordinate":gauge_derivative,
         "throat_coefficients":coeff,
@@ -101,6 +139,7 @@ if __name__ == "__main__":
     assert result["physical_frame_transition_det"] == -1.0
     assert result["physical_frame_transition_square_error"] < 1e-14
     assert result["pin_plus_generator_square"] == 1
+    assert max(result["pin_twisted_adjoint_vector_image_errors"].values()) < 1e-14
     assert result["connection_mismatch_max_abs_by_coordinate"]["chi"] > 0
     assert result["connection_mismatch_max_abs_by_coordinate"]["phi"] > 0
     assert result["connection_mismatch_max_abs_by_coordinate"]["t"] > 0
