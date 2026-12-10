@@ -12,7 +12,7 @@ Orientazioni:
 - quadrato (v,i,j), i<j: orientazione e_i wedge e_j;
 - 3-cubo (v,i,j,k), i<j<k: orientazione e_i wedge e_j wedge e_k.
 
-Le matrici CSV usano queste basi ordinate. Ogni riga corrisponde a una cella di dimensione superiore e ogni colonna a una cella di dimensione inferiore.
+Le matrici CSV usano queste basi ordinate. Ogni riga corrisponde a una cella di dimensione superiore e ogni colonna a una cella di dimensione inferiore. La codifica implementativa è nu(v)=somma_i v_i 2^(i-1), quindi i vertici sono ordinati per codice intero crescente; gli indici Python 0,...,5 corrispondono alle coordinate matematiche 1,...,6.
 
 ## 2. Matrici di cobordo cubiche
 
@@ -102,7 +102,7 @@ Sia H*(T6;Q)=Lambda*(a1,...,a6) e sia
 
 omega = a1 wedge a2 + a3 wedge a4 + a5 wedge a6.
 
-Per k=0,1,2,3 si considera L^(3-k): H^k(T6) -> H^(6-k)(T6). Le basi sono i sottoinsiemi crescenti, in ordine lessicografico. Le matrici sono salvate nei CSV torus_L*_H*_to_H*.csv.
+Per k=0,1,2,3 si considera L^(3-k): H^k(T6) -> H^(6-k)(T6). Le basi sono i sottoinsiemi crescenti, in ordine lessicografico. Le matrici sono salvate nei CSV torus_L*_H*_to_H*.csv. Il generatore esporta inoltre Delta_0, Delta_1, il Laplaciano del 2-scheletro in grado 2 e quello del 3-scheletro in grado 2.
 
 I certificati attesi, da verificare con lo script, sono:
 
@@ -143,10 +143,17 @@ La correzione comunicata nella discussione con Adiprasito è:
 
 Questi valori sono registrati qui come CORREZIONE DA VERIFICARE con l'azione segnata completa; non sono marcati come certificato indipendente finché non viene aggiunto il test esaustivo della rappresentazione esterna.
 
-## 9. Riproducibilità e stato
+## 9. Generazione automatica degli artefatti
+
+La workflow GitHub Actions .github/workflows/q6-adiprasito-artifacts.yml rigenera le matrici, esegue il controllo esatto, assembla un bundle portabile e pubblica l'artefatto Q6-ADIPRASITO-MATRIX-ARTIFACTS. Il bundle contiene i CSV di incidenza, i quattro Laplaciani, le quattro matrici Lefschetz, exact_certificate.json, il generatore Python e le due note matematiche. L'artefatto è disponibile nella sezione Actions della PR, nella run della workflow.
+
+La traduzione matematica dettagliata di ogni algoritmo Python è in docs/Q6_MATRIX_GENERATION_MATHEMATICAL_SPEC.md. Il codice è accompagnato da definizioni di basi, orientazioni, formule di cobordo, prodotto esterno con segno di Koszul e formule dei Laplaciani.
+
+## 10. Riproducibilità e stato
 
 Eseguire:
 
+python scripts/generate_q6_adiprasito_matrices.py
 python scripts/generate_q6_adiprasito_matrices.py --check
 
 Il controllo verifica le dimensioni, le identità di complesso, i ranghi razionali e i determinanti delle mappe Lefschetz. Le etichette sono:
