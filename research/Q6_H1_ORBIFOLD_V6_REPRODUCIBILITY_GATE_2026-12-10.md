@@ -40,6 +40,9 @@ m_g=\dim\operatorname{Hom}_{C}(\operatorname{Res}V_6,W_g)
 \]
 The latter is the multiplicity in \(\operatorname{Ind}_{C}^{G}W_g\), by Frobenius reciprocity.
 
+
+The exact 7D contrast character on one 8-vertex factor splits as \(A+B+C\), where \(A=1'x-\), \(B=3x+\), and \(C=3'x-\). The mixed 49D character is the tensor product of these two contrast characters (with the block-swap trace on the swapped coset). The exact inner product of the induced 6D character with the full mixed-sector character is one. Thus this rational module occurs exactly once in T201's mixed 49D carrier. The six-coordinate permutation-sign twist restricts to \(\operatorname{sgn}_4\otimes\operatorname{sgn}_4\) on \(G_0\) and maps the A/B pair to the kernel-side pair \(1x-\otimes3'x+\) and \(3'x+\otimes1x-\) in T201.
+
 ## 3. Exact result
 
 The audit finds 65 conjugacy classes: nine with nonempty fixed-vertex sets and 56 with empty fixed-vertex sets. Each nonempty sector has centralizer-invariant dimension one. Sorted by class size, the exact rows are:
