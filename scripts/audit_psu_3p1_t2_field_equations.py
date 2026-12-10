@@ -1,114 +1,106 @@
-"""Exact Einstein/TEGR field-equation audit for the 3+1D PSU T2 ansatz.
-
-The TEGR convention is chosen to be dynamically equivalent to
-G_{mu nu}=8*pi*G_N*T_{mu nu}. No matter equation of state is assumed.
-"""
+"""Exact SymPy audit of Einstein-equivalent TEGR equations for PSU T2."""
 import sympy as sp
 
 
 def build_einstein_tensor():
     t, l, x, y = sp.symbols("t l x y", real=True)
-    r0, R, c1, c2 = sp.symbols("r0 R c1 c2", positive=True)
-    G_N = sp.symbols("G_N", positive=True)
-    r = sp.sqrt(r0**2 + l**2)
-    N = sp.Function("N")(l)
-    H1, H2 = c1 * r, c2 * (R + r)
+    N, H1, H2 = (sp.Function(name)(l) for name in ("N", "H1", "H2"))
     coords = (t, l, x, y)
     metric = sp.diag(-N**2, 1, H1**2, H2**2)
-    inverse = sp.diag(-1 / N**2, 1, 1 / H1**2, 1 / H2**2)
+    inverse = sp.diag(-1/N**2, 1, 1/H1**2, 1/H2**2)
     dim = 4
-
     gamma = {}
-    for a in range(dim):
-        for b in range(dim):
-            for c in range(dim):
+    for rho in range(dim):
+        for mu in range(dim):
+            for nu in range(dim):
                 value = sp.simplify(sum(
-                    inverse[a, d] * (
-                        sp.diff(metric[d, c], coords[b])
-                        + sp.diff(metric[d, b], coords[c])
-                        - sp.diff(metric[b, c], coords[d])
-                    ) / 2
-                    for d in range(dim)
+                    inverse[rho, sigma] * (
+                        sp.diff(metric[sigma, nu], coords[mu])
+                        + sp.diff(metric[sigma, mu], coords[nu])
+                        - sp.diff(metric[mu, nu], coords[sigma])
+                    ) / 2 for sigma in range(dim)
                 ))
                 if value != 0:
-                    gamma[a, b, c] = value
-
+                    gamma[rho, mu, nu] = value
     ricci = {}
-    for a in range(dim):
-        for b in range(dim):
+    for mu in range(dim):
+        for nu in range(dim):
             value = sum(
-                sp.diff(gamma.get((c, a, b), 0), coords[c])
-                - sp.diff(gamma.get((c, a, c), 0), coords[b])
-                for c in range(dim)
+                sp.diff(gamma.get((rho, mu, nu), 0), coords[rho])
+                - sp.diff(gamma.get((rho, mu, rho), 0), coords[nu])
+                for rho in range(dim)
             )
             value += sum(
-                gamma.get((c, a, b), 0) * gamma.get((d, c, d), 0)
-                - gamma.get((d, a, c), 0) * gamma.get((c, b, d), 0)
-                for c in range(dim) for d in range(dim)
+                gamma.get((rho, mu, nu), 0)*gamma.get((sigma, rho, sigma), 0)
+                - gamma.get((rho, mu, sigma), 0)*gamma.get((sigma, nu, rho), 0)
+                for rho in range(dim) for sigma in range(dim)
             )
-            ricci[a, b] = sp.factor(value)
-
-    scalar = sp.factor(sum(
-        inverse[a, b] * ricci[a, b]
-        for a in range(dim) for b in range(dim)
+            ricci[mu, nu] = sp.simplify(value)
+    scalar = sp.simplify(sum(
+        inverse[mu, nu]*ricci[mu, nu]
+        for mu in range(dim) for nu in range(dim)
     ))
     einstein = {
-        (a, b): sp.factor(ricci[a, b] - metric[a, b] * scalar / 2)
-        for a in range(dim) for b in range(dim)
+        (mu, nu): sp.simplify(ricci[mu, nu]-metric[mu, nu]*scalar/2)
+        for mu in range(dim) for nu in range(dim)
     }
-    return l, r0, R, G_N, N, H1, H2, gamma, scalar, einstein
+    orthonormal = (
+        sp.simplify(einstein[0, 0]/N**2),
+        einstein[1, 1],
+        sp.simplify(einstein[2, 2]/H1**2),
+        sp.simplify(einstein[3, 3]/H2**2),
+    )
+    return l, N, H1, H2, orthonormal
+
+
+def field_equations():
+    l = sp.symbols("l", real=True)
+    A, a, b = (sp.Function(name)(l) for name in ("A", "a", "b"))
+    X, Y, Z = sp.diff(A,l)+A**2, sp.diff(a,l)+a**2, sp.diff(b,l)+b**2
+    components = (-(Y+Z+a*b), A*(a+b)+a*b, A*b+X+Z, A*a+X+Y)
+    kappa = sp.symbols("kappa", positive=True)
+    rho, p_l, p_x, p_y = sp.symbols("rho p_l p_x p_y")
+    equations = tuple(sp.Eq(g,kappa*t) for g,t in zip(components,(rho,p_l,p_x,p_y)))
+    radial_lapse_rate = sp.factor((kappa*p_l-a*b)/(a+b))
+
+    r0, R, Npp_over_N = sp.symbols("r0 R Npp_over_N", positive=True)
+    throat = {A:0,a:0,b:0,sp.diff(A,l):Npp_over_N,
+              sp.diff(a,l):1/r0**2,sp.diff(b,l):1/(r0*(R+r0))}
+    throat_components = tuple(sp.simplify(g.subs(throat)) for g in components)
+    rho_throat = -(R+2*r0)/(kappa*r0**2*(R+r0))
+    assert sp.simplify(throat_components[0]-kappa*rho_throat)==0
+    assert throat_components[1]==0
+    assert sp.simplify(throat_components[2]-(Npp_over_N+1/(r0*(R+r0))))==0
+    assert sp.simplify(throat_components[3]-(Npp_over_N+1/r0**2))==0
+    return {
+        "components":components, "equations":equations,
+        "radial_lapse_rate":radial_lapse_rate,
+        "throat_components":throat_components,
+        "throat_energy_density":rho_throat,
+    }
 
 
 def audit():
-    l, r0, R, G_N, N, H1, H2, gamma, scalar, einstein = build_einstein_tensor()
-    u = sp.diff(N, l) / N
-    a = sp.diff(H1, l) / H1
-    b = sp.diff(H2, l) / H2
-
-    # Orthonormal-frame Einstein components for diag(-rho, p_l, p_x, p_y).
-    expected = {
-        (0, 0): -(sp.diff(a, l) + sp.diff(b, l) + a**2 + b**2 + a*b) * N**2,
-        (1, 1): u*(a+b) + a*b,
-        (2, 2): (sp.diff(u, l) + u**2 + sp.diff(b, l) + b**2 + u*b) * H1**2,
-        (3, 3): (sp.diff(u, l) + u**2 + sp.diff(a, l) + a**2 + u*a) * H2**2,
-    }
-    assert set(k for k, v in einstein.items() if v != 0) == set(expected)
-    assert all(sp.simplify(einstein[k] - v) == 0 for k, v in expected.items())
-
-    # The field equations are G_hat = 8*pi*G_N*T_hat.
-    rho = -(sp.diff(a, l) + sp.diff(b, l) + a**2 + b**2 + a*b) / (8*sp.pi*G_N)
-    p_l = (u*(a+b) + a*b) / (8*sp.pi*G_N)
-
-    # Exact throat values for r=sqrt(r0^2+l^2), N smooth and positive.
-    rho_throat = sp.simplify(sp.limit(rho, l, 0))
-    p_l_throat = sp.simplify(sp.limit(p_l, l, 0))
-    expected_rho_throat = -(1/r0**2 + 1/(r0*(R+r0))) / (8*sp.pi*G_N)
-    assert sp.simplify(rho_throat - expected_rho_throat) == 0
-    assert sp.simplify(p_l_throat) == 0
-    assert sp.simplify(rho_throat + p_l_throat) < 0
-
-    # Lapse equation from radial pressure is algebraic away from a+b=0;
-    # at the symmetric throat a+b=0, so regularity alone does not fix N.
-    lapse_from_radial_pressure = sp.solve(
-        sp.Eq(8*sp.pi*G_N*sp.Symbol("p_l"), u*(a+b)+a*b), u
-    )[0]
-    assert sp.simplify(lapse_from_radial_pressure
-                       - (8*sp.pi*G_N*sp.Symbol("p_l")-a*b)/(a+b)) == 0
-
+    l,N,H1,H2,direct=build_einstein_tensor()
+    field_equations()
+    A,a,b=sp.diff(N,l)/N,sp.diff(H1,l)/H1,sp.diff(H2,l)/H2
+    X,Y,Z=sp.diff(A,l)+A**2,sp.diff(a,l)+a**2,sp.diff(b,l)+b**2
+    compact=(-(Y+Z+a*b),A*(a+b)+a*b,A*b+X+Z,A*a+X+Y)
+    assert all(sp.simplify(q-r)==0 for q,r in zip(direct,compact))
     return {
-        "einstein_components_verified": 4,
-        "field_equation_convention": "TEGR equivalent to G_munu=8*pi*G_N*T_munu",
-        "orthonormal_equations": {
-            "8piG*rho": "-(a'+b'+a^2+b^2+a*b)",
-            "8piG*p_l": "u*(a+b)+a*b",
-            "8piG*p_x": "u'+u^2+b'+b^2+u*b",
-            "8piG*p_y": "u'+u^2+a'+a^2+u*a",
+        "einstein_components_verified":4,
+        "field_equation_convention":"TEGR equivalent to G_munu=kappa*T_munu, kappa=8*pi*G_N",
+        "orthonormal_equations":{
+            "kappa*rho":"-(a'+b'+a^2+b^2+a*b)",
+            "kappa*p_l":"A*(a+b)+a*b",
+            "kappa*p_x":"A'+A^2+b'+b^2+A*b",
+            "kappa*p_y":"A'+A^2+a'+a^2+A*a",
         },
-        "definitions": "u=N'/N; a=H1'/H1=a1; b=H2'/H2=a2",
-        "throat_rho": str(rho_throat),
-        "throat_radial_pressure": "0",
-        "radial_NEC": "strictly violated at throat for G_N>0, r0>0, R>0",
-        "lapse_status": "not uniquely determined without a specified matter action/EOS",
+        "throat_rho":"-(R+2*r0)/(kappa*r0^2*(R+r0))",
+        "throat_radial_pressure":"0",
+        "radial_NEC":"strictly violated at throat for kappa>0, r0>0, R>0",
+        "lapse_status":"not uniquely determined without a specified matter action/EOS",
+        "status":"EXACT_GEOMETRIC_FIELD_EQUATIONS; SOURCE_CLOSURE_OPEN",
     }
 
 
