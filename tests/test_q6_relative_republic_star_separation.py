@@ -17,6 +17,8 @@ class TestQ6RelativeRepublicStarSeparation(unittest.TestCase):
         self.assertEqual(report["republic"]["vertices"], 304)
         self.assertEqual(report["republic"]["edges"], 1152)
         self.assertEqual(report["republic"]["triangles"], 960)
+        self.assertEqual(len(report["original_order_sha256"]), 64)
+        self.assertIn("same stellar schedule", report["ambient_extension"])
         subdivision = report["relative_subdivision"]
         self.assertTrue(subdivision["tabula_vertices_preserved"])
         self.assertTrue(subdivision["tabula_order_preserved"])
