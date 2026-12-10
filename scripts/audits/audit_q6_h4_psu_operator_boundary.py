@@ -361,6 +361,7 @@ def compute_certificate():
         raise AssertionError("generalized characteristic polynomial mismatch")
 
     stringify = lambda X: [[str(x) for x in row] for row in X.tolist()]
+    radial_spin_transport = compute_radial_spin_transport()
     return {
         "status": "EXACT_CERTIFICATE_WITHIN_FINITE_CONSTITUTIVE_MODEL",
         "model": {
@@ -397,7 +398,7 @@ def compute_certificate():
             "status": "EXACT_MODEL_IDENTITY; epsilon and eta are not empirically or physically calibrated",
         },
         "original_data": compute_original_data_certificate(),
-        "radial_spin_transport": compute_radial_spin_transport(),
+        "radial_spin_transport": radial_spin_transport,
         "continuum_psu_operator": {
             "status": "OPEN",
             "metric": None,
@@ -422,12 +423,7 @@ def compute_certificate():
             "original_repository_64_to_188_geometric_intertwiner": "NUMERICALLY_VERIFIED",
             "transported_188D_operator_commutator": "NUMERICALLY_VERIFIED_WITHIN_CONSTRUCTED_BASIS_TRANSPORT",
             "raw_K0_commutator_in_unidentified_basis": "CONDITIONAL",
-            "radial_spin_transport": {
-            "status": "NUMERICALLY_VERIFIED_FOR_DECLARED_KERRLIKE_METRIC",
-            "source": result["radial_spin_transport"]["source"],
-            "operator": result["radial_spin_transport"]["operator"],
-            "interface_block": "Hermitian and sheet-odd; scalar physical coupling remains OPEN",
-        },
+            "radial_spin_transport": "NUMERICALLY_VERIFIED_FOR_DECLARED_KERRLIKE_METRIC_AND_RADIAL_PATH",
         "continuum_non_equivariant_PSU_operator": "OPEN",
             "V6_to_relative_throat_coupling": "OPEN",
             "physical_validation": "NOT_CLAIMED",
@@ -469,7 +465,12 @@ def reproducibility_summary(result):
             "status": "CONDITIONAL_ONLY",
             "reason": "The untransported K0 coordinate basis has no independent historical basis identifier.",
         },
-        "radial_spin_transport": "NUMERICALLY_VERIFIED_FOR_DECLARED_KERRLIKE_METRIC",
+        "radial_spin_transport": {
+            "status": result["radial_spin_transport"]["status"],
+            "source": result["radial_spin_transport"]["source"],
+            "operator": result["radial_spin_transport"]["operator"],
+            "interface_block": result["radial_spin_transport"]["two_sheet_interface_block"]["interpretation"],
+        },
         "continuum_non_equivariant_PSU_operator": "OPEN",
         "V6_to_relative_throat_coupling": "OPEN",
         "Adiprasito_9_2_hypothesis": False,
