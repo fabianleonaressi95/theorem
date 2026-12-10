@@ -118,3 +118,5 @@ H4 is **not a hypothesis of Theorem 9.2**. It does not discharge the PL métro/r
 | (V_6\to H^2(K,K_-\cup K_0)) coupling | OPEN |
 | physical validation | NOT_CLAIMED |
 | contribution to Adiprasito 9.2 hypotheses | NONE |
+
+**Scope note:** This card keeps the original-array transport and radial spin computation separate from the continuum PSU operator.
