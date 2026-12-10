@@ -409,7 +409,8 @@ def compute_certificate():
             "regularity_and_self_adjoint_extension": None,
             "G_representation_on_domain_codomain": None,
             "normalized_states_and_coupling_element": None,
-            "reason": "No single declared continuum PSU metric operator with compatible G-action and normalized states is present.",
+            "available_geometric_seed": "A two-ended Kerr-like metric, orthonormal coframe, torsion-free Levi-Civita connection and radial spin transporter are specified in the repository.",
+            "reason": "The available seed is not yet a matter-derived independent two-sheet PSU connection or a complete 4D Dirac boundary-value operator with fixed spin-bundle matching, domain, gauge link and normalized endpoint states.",
         },
         "relationship_to_adiprasito_9_2": {
             "required_hypothesis": False,
@@ -463,7 +464,6 @@ def reproducibility_summary(result):
             "status": "CONDITIONAL_ONLY",
             "reason": "The untransported K0 coordinate basis has no independent historical basis identifier.",
         },
-        "radial_spin_transport": "NUMERICALLY_VERIFIED_FOR_DECLARED_KERRLIKE_METRIC",
         "radial_spin_transport": "NUMERICALLY_VERIFIED_FOR_DECLARED_KERRLIKE_METRIC",
         "continuum_non_equivariant_PSU_operator": "OPEN",
         "V6_to_relative_throat_coupling": "OPEN",
