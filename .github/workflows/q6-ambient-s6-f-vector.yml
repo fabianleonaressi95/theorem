@@ -1,0 +1,27 @@
+name: Q6 ambient S6 exact f-h vector audit
+
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_ambient_s6_f_vector.py"
+      - "tests/test_q6_ambient_s6_f_vector.py"
+      - ".github/workflows/q6-ambient-s6-f-vector.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_ambient_s6_f_vector.py"
+      - "tests/test_q6_ambient_s6_f_vector.py"
+      - ".github/workflows/q6-ambient-s6-f-vector.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-s6-fh-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact combinatorial audit
+        run: python scripts/audits/q6_ambient_s6_f_vector.py
+      - name: Run regression tests
+        run: python -m unittest tests.test_q6_ambient_s6_f_vector
