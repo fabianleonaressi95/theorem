@@ -7,7 +7,7 @@ class TestQ6TrackBGlobalSDR(unittest.TestCase):
     def test_all_303_prefixes_are_induced_and_retraction_is_well_defined(self):
         report = build_report()
         self.assertEqual(report["status"],
-                         "EXACT_CERTIFICATE_TRACK_B_ALL_PREFIX_SDR_INPUT")
+                         "AUDIT_INPUT_ONLY_TRACK_B_DERIVED_SDR")
         self.assertEqual(report["prefixes_checked"], 303)
         self.assertTrue(report["full_prefix_included"])
         self.assertEqual(report["full_prefix"]["prefix_vertices"], 304)
