@@ -124,3 +124,23 @@ def test_independent_archive_transport_report_is_complete_and_finite_level():
     assert np.isclose(report["levels"][0]["metric_cross"], 0.03386615094)
     assert report["axis_transport"]["A"][2]["angles_deg"][1] > 25.0
     assert report["axis_transport"]["B"][1]["axis_assignment"] == [[0, 1], [1, 0], [2, 2]]
+
+
+def test_nodal_displacement_to_oriented_edge_cochains_is_line_integral():
+    from scripts.audit_rgs_q6_anisotropic_triplets import nodal_vector_field_to_edge_cochains
+
+    X = np.array([[0., 0., 0.], [2., 0., 0.], [0., 3., 0.]])
+    U = np.zeros((3, 3, 2))
+    U[:, 0, 0] = 1.0  # constant x-translation
+    U[:, 1, 1] = X[:, 0]  # u_y = x
+    edges = np.array([[0, 1], [1, 2], [2, 0]])
+    Y = nodal_vector_field_to_edge_cochains(X, edges, U)
+    assert Y.shape == (3, 2)
+    assert np.allclose(Y[:, 0], [2.0, -2.0, 0.0])
+    # On edge (0,1), integral of u_y=x against dy is zero.
+    assert np.isclose(Y[0, 1], 0.0)
+    # Reversing an edge reverses its oriented line integral.
+    reversed_value = nodal_vector_field_to_edge_cochains(
+        X, np.array([[1, 0]]), U
+    )[0]
+    assert np.allclose(reversed_value, -Y[0])
