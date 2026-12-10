@@ -18,10 +18,16 @@ from pathlib import Path
 
 import mpmath as mp
 
-from scripts.q6_ahk_d5_face_base_integrals_interval import (
-    determinant_fraction, enclose_face, interval_fraction, inverse_fraction,
-)
-from scripts.q6_ahk_degree5_riesz_numeric import gap_basis
+try:
+    from .q6_ahk_d5_face_base_integrals_interval import (
+        determinant_fraction, enclose_face, interval_fraction, inverse_fraction,
+    )
+    from .q6_ahk_degree5_riesz_numeric import gap_basis
+except ImportError:
+    from q6_ahk_d5_face_base_integrals_interval import (
+        determinant_fraction, enclose_face, interval_fraction, inverse_fraction,
+    )
+    from q6_ahk_degree5_riesz_numeric import gap_basis
 
 
 def exact_c_matrix(face):
