@@ -351,3 +351,26 @@ python scripts/q6_ahk_d5_face_base_integrals_plackett.py
 ```
 
 This reduces the remaining analytic task from five 4D orthant integrations to three symmetry-inequivalent 1D integrals. It does not yet supply interval enclosures for the three integrals, does not propagate certified values through the 1,001-moment recurrence, and does not compute the 126 Riesz coefficients. Those statuses remain OPEN.
+
+
+## 11. Full 126-coordinate exploratory Riesz vector (not certified)
+
+The face recurrence and the Plackett one-dimensional formula now support a high-precision exploratory solve. The implementation is `scripts/q6_ahk_degree5_riesz_numeric.py`; it evaluates the five dimension-four face bases with `mpmath.quad`, evaluates the other face bases by their closed arcsine formulas, propagates moments using (4.1), assembles all 1,001 degree-ten moments, forms the full 126 by 126 Gram matrix, and solves `G c = t` at 50 decimal working digits.
+
+The complete coefficient vector in the canonical 126-orbit order is committed in:
+- `data/q6_ahk_degree5_riesz_numeric.csv` (all 126 coefficients, with exponent and block-composition labels);
+- `data/q6_ahk_degree5_riesz_numeric.json` (method, precision, residual, and epistemic status).
+
+The current high-precision run gives a linear-system residual of approximately `8.38e-48`. This checks that the computed vector solves the numerically assembled system; it is **not** an enclosure of the error in the entries of the Gram matrix or in the coefficients. The numerical 2-norm condition estimate from a double-precision diagnostic is approximately `6.13e6`. Coefficients range from approximately `-1.36e16` to `4.29e16`, making it especially important not to confuse working precision or a tiny algebraic residual with a rigorous forward-error bound.
+
+**Status: `NUMERIC_UNCERTIFIED`, not `EXACT_CERTIFICATE`.** The five Plackett integrals are evaluated by high-precision quadrature, not interval arithmetic with directed rounding and a proven remainder. Consequently the 126 coefficients are useful reproducible numerical data, but no certified digits are claimed. The exact Chow vector remains separately recorded as `EXACT_CERTIFICATE`; it is not replaced by this Riesz approximation.
+
+Reproduce the numeric vector with:
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/q6_ahk_degree5_riesz_numeric.py --dps 50
+python -m unittest tests.test_q6_ahk_degree5_riesz_numeric
+```
+
+The test checks the 126-element gap basis, the committed vector ordering, the full-face normalization, and the high-precision linear-system residual. CI also recomputes the CSV and JSON outputs as workflow artifacts. A future `EXACT_CERTIFICATE` promotion requires validated interval enclosures for the three symmetry-distinct Plackett integrals, propagation through the moment recurrence, and a verified interval linear solve.
