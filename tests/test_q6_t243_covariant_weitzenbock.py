@@ -33,7 +33,15 @@ class T243CovariantWeitzenboeckTests(unittest.TestCase):
         self.assertEqual(self.result["connection_stiffness_shape"], [80, 80])
         self.assertTrue(self.result["connection_stiffness_symmetric"])
 
-    def test_exact_hodge_baseline(self):
+    def test_bundle_valued_covariant_hodge_operators(self):
+        self.assertEqual(self.result["bundle_DA0_shape"], [360, 80])
+        self.assertEqual(self.result["bundle_DA1_shape"], [240, 360])
+        self.assertEqual(self.result["bundle_curvature_defect_shape"], [240, 80])
+        self.assertEqual(self.result["bundle_curvature_face_ranks"], {1: 60})
+        self.assertEqual(self.result["bundle_hodge_1_shape"], [360, 360])
+        self.assertTrue(self.result["bundle_hodge_1_selfadjoint_in_metric"])
+
+    def test_exact_scalar_hodge_baseline(self):
         self.assertTrue(self.result["D1D0_zero"])
         self.assertEqual(self.result["rank_D0"], 19)
         self.assertEqual(self.result["rank_D1"], 60)
