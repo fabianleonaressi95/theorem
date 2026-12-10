@@ -126,12 +126,15 @@ Let \(d_c^k,d_f^k\) be coarse and fine coboundaries, and let \(I_k\) be a cochai
 \delta_\bullet^0=M_{0,\bullet}^{-1}(d_\bullet^0)^TM_{1,\bullet},
 \qquad R=\delta_f^0I_1-I_0\delta_c^0.
 \]
-Assume the degree-zero and degree-one mass-isometry identities
+Assume the cochain identities in degrees zero and one, the mass isometries in degrees zero, one and two
 \[
-I_0^TM_{0,f}I_0=M_{0,c},\qquad
-I_1^TM_{1,f}I_1=M_{1,c},
+I_k^TM_{k,f}I_k=M_{k,c},\qquad k=0,1,2,
 \]
-and the commuting cochain identities in degrees zero and one. For the degree-one Hodge energies \(A_{1,c},A_{1,f}\) formed from exact and coexact parts under these conventions,
+and the projected codifferential-defect orthogonality
+\[
+I_0^TM_{0,f}R=0.
+\]
+For the degree-one Hodge energies \(A_{1,c},A_{1,f}\) formed from exact and coexact parts under these conventions,
 \[
 I_1^TA_{1,f}I_1-A_{1,c}=R^TM_{0,f}R\succeq0.
 \]
@@ -142,9 +145,9 @@ Z^T(I_1^TA_{1,f}I_1-A_{1,c})Z
 \]
 Its A/B block \(E_{AB}=Z_A^TR^TM_{0,f}RZ_B\) need not vanish. Positivity of the full six-by-six excess therefore does not imply preservation of zero cross-coupling.
 
-**Proof.** This is the degree-one FEEC energy-excess identity under the stated commuting and mass-isometry hypotheses. The six-dimensional statement follows by congruence with \(Z\). Positive semidefiniteness is preserved by congruence. A positive-semidefinite block matrix can have nonzero off-diagonal blocks, so no vanishing conclusion for \(E_{AB}\) follows. \(\square\)
+**Proof.** Under the degree-zero mass isometry and cochain commutation, the codifferential defect is \(R=\delta_fI_1-I_0\delta_c\). The assumed projected orthogonality \(I_0^TM_{0,f}R=0\) removes the mixed coarse/fine cross term when expanding the pulled-back exact energy. The degree-one and degree-two mass isometries and the degree-one cochain identity preserve the coexact contribution. The remaining term is exactly \(R^TM_{0,f}R\). Congruence with \(Z\) gives the six-dimensional identity. Positive semidefiniteness is preserved by congruence. A positive-semidefinite block matrix can have nonzero off-diagonal blocks, so no vanishing conclusion for \(E_{AB}\) follows. \(\square\)
 
-**Status boundary.** The hypotheses of this theorem are not yet certified for the relative métro transfer \(I_\bullet=r^*E_\bullet\). In particular, \(E_\bullet\) is a cochain prolongation, not an asserted mass isometry. Do not apply this identity to the métro before assembling the masses and checking the hypotheses.
+**Status boundary.** The identity has been checked numerically for the separate nested cubical refinement in Q6_WHITNEY_HODGE_TRANSPORT_AUDIT_2026-12-04.md, including the projected defect orthogonality. Its hypotheses are not certified for the relative métro transfer \(I_\bullet=r^*E_\bullet\). In particular, \(E_\bullet\) is a cochain prolongation, not an asserted mass isometry. Do not apply this identity to the métro before assembling the masses and checking every hypothesis.
 
 ## Theorem 6 — Quantitative anisotropy survival bound
 
