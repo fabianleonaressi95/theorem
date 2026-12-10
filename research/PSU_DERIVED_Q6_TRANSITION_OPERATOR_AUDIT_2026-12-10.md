@@ -172,6 +172,21 @@ and is given on a path \(\gamma:p_0\to p\) by
 \]
 The associated Pin lift is \(\widetilde U_-\gamma^1\widetilde U_+^{-1}\). Flatness makes this path-independent on a simply connected consistently trivialized seam chart; the global angular-chart and bundle realization remains OPEN.
 
+
+On a regular angular chart this path-ordered expression has also been reduced to a closed form. With
+\[
+A_\varphi=uJ_{13}+vJ_{23},\quad
+\alpha(\chi)=\arctan\frac{r_0\chi}{\sqrt{r_0^2-a^2}\sqrt{1-\chi^2}},
+\quad
+U_\Sigma=e^{-\varphi A_\varphi}e^{\alpha J_{12}},
+\]
+the local transition is
+\[
+\Lambda_\Sigma(t,\chi,\varphi)
+=e^{\Omega_-tA_\varphi}U_\Sigma P U_\Sigma^{-1}.
+\]
+Its three matching equations were checked numerically by centered differences at a nontrivial point; the global angular-chart Pin lift remains OPEN.
+
 The calculation and executable tests are in:
 - research/PSU_THROAT_TETRAD_PIN_TRANSITION_2026-12-10.md
 - audits/psu_throat_transition.py
