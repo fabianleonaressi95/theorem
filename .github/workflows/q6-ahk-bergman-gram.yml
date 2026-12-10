@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "scripts/q6_ahk_degree5_bergman_gram.py"
+      - "scripts/q6_ahk_d5_face_base_integrals.py"
+      - "tests/test_q6_ahk_d5_face_base_integrals.py"
       - "tests/test_q6_ahk_degree5_bergman_gram.py"
       - "theorems/Q6_AHK_D5_BERGMAN_GRAM.md"
       - "scripts/q6_ahk_degree5_chow_vector.py"
@@ -30,6 +32,7 @@ jobs:
         run: |
           python -m unittest tests.test_q6_ahk_degree5_chow_vector
           python -m unittest tests.test_q6_ahk_degree5_bergman_gram
+          python -m unittest tests.test_q6_ahk_d5_face_base_integrals
       - name: Estimate 126 by 126 Bergman Gram matrix
         run: |
           python scripts/q6_ahk_degree5_bergman_gram.py \
@@ -37,10 +40,18 @@ jobs:
             --output q6_ahk_degree5_bergman_gram.csv \
             > q6_ahk_degree5_bergman_gram_metadata.json
           cat q6_ahk_degree5_bergman_gram_metadata.json
+      - name: Compute all 31 face-base integrals
+        run: |
+          python scripts/q6_ahk_d5_face_base_integrals.py \\
+            --m 18 --scrambles 8 \\
+            --csv q6_ahk_d5_face_base_integrals.csv \\
+            --json q6_ahk_d5_face_base_integrals.json
       - uses: actions/upload-artifact@v4
         with:
           name: q6-ahk-degree5-bergman-gram-numeric
           path: |
             q6_ahk_degree5_bergman_gram.csv
             q6_ahk_degree5_bergman_gram_metadata.json
+            q6_ahk_d5_face_base_integrals.csv
+            q6_ahk_d5_face_base_integrals.json
           if-no-files-found: error
