@@ -34,9 +34,7 @@ def maxabs(a: Matrix) -> float:
 
 
 def generator(i: int, j: int) -> Matrix:
-    out = [list(row) for row in identity()]
-    out[i][i] = 0.0
-    out[j][j] = 0.0
+    out = [[0.0 for _ in range(4)] for _ in range(4)]
     out[i][j] = 1.0
     out[j][i] = -1.0
     return tuple(tuple(row) for row in out)
