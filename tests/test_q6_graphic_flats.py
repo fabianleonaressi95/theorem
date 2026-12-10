@@ -3,7 +3,9 @@ import unittest
 from scripts.generate_matrices import build_incidence_data, multiply_is_zero, rank_over_q
 from scripts.q6_graphic_flats import (
     count_rank3_graphic_flats,
+    count_rank4_graphic_flats,
     enumerate_graphic_flats,
+    graphic_degree_one_dimension_lower_bound,
 )
 
 
@@ -32,6 +34,29 @@ class Q6GraphicFlatEnumeratorTests(unittest.TestCase):
         )
         self.assertEqual(result["count"], 1_160_560)
         self.assertTrue(result["exact"])
+
+    def test_rank_four_exact_block_classification(self):
+        result = count_rank4_graphic_flats()
+        self.assertEqual(
+            result["by_block_type"],
+            {
+                "5": 31_680,
+                "4+2": 916_800,
+                "3+3": 406_080,
+                "3+2+2": 13_971_840,
+                "2+2+2+2": 39_408_480,
+            },
+        )
+        self.assertEqual(result["count"], 54_734_880)
+        self.assertTrue(result["exact"])
+
+    def test_graphic_chow_degree_one_lower_bound_uses_exact_rank_four_strata(self):
+        result = graphic_degree_one_dimension_lower_bound()
+        self.assertEqual(result["known_nonempty_proper_flats"], 55_913_968)
+        self.assertEqual(result["linear_relation_rank"], 191)
+        self.assertEqual(result["dimension_lower_bound"], 55_913_777)
+        self.assertEqual(result["included_ranks"], [1, 2, 3, 4])
+        self.assertFalse(result["exact"])
 
     def test_square_boundary_matroid_is_cographic_by_exact_rowspace(self):
         data = build_incidence_data()
