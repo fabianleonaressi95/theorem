@@ -63,6 +63,17 @@ def test_h4_is_not_a_hypothesis_of_adiprasito_9_2():
     assert result["status_table"]["contribution_to_Adiprasito_9_2"] == "NONE"
 
 
+def test_reproducibility_summary_preserves_structured_radial_spin_transport():
+    result = AUDIT.compute_certificate()
+    summary = AUDIT.reproducibility_summary(result)
+    radial = summary["radial_spin_transport"]
+    assert isinstance(radial, dict)
+    assert radial["status"] == "NUMERICALLY_VERIFIED_FOR_DECLARED_KERRLIKE_METRIC"
+    assert radial["source"] == "research/PSU_KERRLIKE_RADIAL_SPIN_CONNECTION_2026-12-07.md"
+    assert radial["operator"].startswith("nabla_ell^spin")
+    assert radial["interface_block"] == "Hermitian and sheet-odd; scalar physical coupling remains OPEN"
+
+
 def test_repository_kerrlike_radial_spin_transporter_and_interface_block():
     result = AUDIT.compute_radial_spin_transport()
     assert result["status"].startswith("NUMERICALLY_VERIFIED")
