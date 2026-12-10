@@ -293,3 +293,93 @@ The link field (U_{uv}) is an external, time-independent lattice connection in t
 ### IV.5 Reproduction
 
 The audit script now includes gauge-covariant incidence, the Hermitian graph Laplacian, the gauge-invariant edge current, its vertex divergence, and a symmetric two-sector Verlet map. Regression tests cover (10), positive semidefiniteness, (13), exchange equivariance, and total-charge preservation.
+
+
+## V. Dynamical compact U(1) field on Q6
+
+### V.1 Curvature, Wilson plaquettes, and the cubical Bianchi identity
+
+Assign a real link phase (a_e) to each of the 192 oriented edges. With the already fixed face-edge incidence matrix (D_1), define
+[
+F=D_1ainmathbb R^{240},qquad W_f=exp(iF_f).
+]
+The Wilson magnetic energy is
+[
+E_{m W}(a)=eta_gsum_{f=1}^{240}(1-cos F_f),
+qquad eta_ggeq0.
+]
+Under a residual (time-independent) vertex gauge transformation,
+[
+a'=a+D_0chi,
+]
+one has (F'=D_1a'=F), exactly, because (D_1D_0=0). Thus every plaquette holonomy is gauge invariant.
+
+The 160 oriented 3-cubes define (D_2:C_2	o C_3). Their boundary orientations are induced by the ordered coordinate triples (i<j<k). The second exact chain identity is
+[
+oxed{D_2D_1=0}.
+]
+It is the discrete cubical Bianchi identity: the oriented sum of face curvatures around every elementary 3-cube vanishes for the real, unwrapped curvature (F=D_1a). For compact holonomies this implies the corresponding product of oriented plaquette holonomies around each cube is one.
+
+### V.2 Matter and gauge Hamiltonian
+
+Use one shared link field for the two exchanged sectors. For (sigmain{+,-}), let
+[
+(B_Upsi_sigma)_e=psi_{sigma,v}-e^{ia_e}psi_{sigma,u},
+qquad L_U=B_U^dagger B_U.
+]
+In temporal gauge (A_0=0), consider the finite-dimensional Hamiltonian
+[
+egin{aligned}
+H={}&sum_{sigma=pm}left[
+rac12|pi_sigma|^2
++rac{kappa}{2}|B_Upsi_sigma|^2
++rac{m^2}{2}|psi_sigma|^2
+-rac{alpha}{4}sum_v|psi_{sigma,v}|^4
++rac{eta}{6}sum_v|psi_{sigma,v}|^6
+ight]\
+&+rac{M}{2}|dot a|^2
++eta_gsum_f(1-cos F_f)
++rac{mu}{2}|psi_+-psi_-|^2,
+end{aligned}
+]
+where (M>0), (eta_ggeq0), and (mu) is real. The code's energy routine reports the uncoupled matter-sector version; the force routine includes the reciprocal coupling (mu). The coupling term must be included in any reported total-energy diagnostic when (mu
+e0).
+
+The link derivative of the magnetic energy is
+[
+
+abla_a E_{m W}=eta_gD_1^{T}sin(D_1a).
+]
+For each matter sector the link derivative of its covariant spatial energy is
+[
+(J_sigma)_e
+=kappa,operatorname{Im}
+left(overline{psi_{sigma,v}}e^{ia_e}psi_{sigma,u}ight).
+]
+Consequently the link equation in this temporal-gauge Hamiltonian model is
+[
+Mddot a
+=-eta_gD_1^Tsin(D_1a)-J_+-J_-.
+	ag{17}
+]
+The matter equations use (L_Upsi_sigma), the same onsite cubic–quintic potential as (14), and the reciprocal term (mu(psi_sigma-psi_{-sigma})). These equations follow from the displayed Hamiltonian with canonical kinetic terms.
+
+**PROVED (finite-dimensional variational identity):** the Wilson and matter link gradients in (17), including their signs, are the derivatives of the stated energies.  
+**EXACT_CERTIFICATE:** (D_2D_1=0) and (D_1D_0=0) in integer arithmetic.  
+**NUMERIC:** the regression tests compare analytic link gradients with centered finite differences and test plaquette gauge invariance.
+
+### V.3 PSU–Anti-Twin exchange
+
+The involution exchanges (psi_+leftrightarrowpsi_-) and their momenta, leaving the shared (a,dot a) unchanged. Because the two sectors have identical coefficients and the coupling is reciprocal, the Hamiltonian and all three acceleration components are invariant/equivariant under this exchange. This is the discrete shared-connection realization of the two-sheet symmetry; it is not yet a geometric gluing theorem at a wormhole throat.
+
+### V.4 Gauge-symmetry scope and open items
+
+The dynamical link model is explicitly in temporal gauge. It has residual time-independent vertex gauge symmetry. A fully time-dependent lattice gauge theory requires a temporal potential (A_{0,v}), a covariant time derivative, an electric field (E_e=dot a_e-(A_{0,v}-A_{0,u})), and the associated Gauss constraint. Those variables and constraint are **OPEN** in this increment. Also **OPEN**: a coupled TEGR/Cartan gravitational action, PSU throat junction conditions, continuum convergence, and physical interpretation of the two sectors.
+
+### V.5 Reproduction
+
+```bash
+python -m pytest -q tests/test_q6_urrt_recursion.py tests/test_q6_dynamic_u1_gauge.py
+```
+
+The implementation is in `scripts/q6_dynamic_u1_gauge.py`; exact and numerical regression tests are in `tests/test_q6_dynamic_u1_gauge.py`.
