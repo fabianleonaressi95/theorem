@@ -92,7 +92,7 @@ the simplicial cochain restriction. Once the neighborhoods and inclusions are ac
 \]
 This identity is not inferred from a vertex-link screen.
 
-The missing transfer is now constructed as the composite
+The cubical cochain transfer is constructed as the composite
 \[
 C^\bullet(Q_6^{(2)})\xrightarrow{E_\bullet}
 C^\bullet(\Gamma)\xrightarrow{r^*}C^\bullet(T_U),
@@ -210,10 +210,10 @@ These are chain-rule identities, not computed values. The map \(\mathcal Y_s\), 
 The existing archive audit finds that the full FEEC operator is equivariant under the tested actions, while the archived A/B sectors are not invariant under the tested full \(B_6\) generators; the geometry-compatible \(O_h\) subgroup test also found only the identity stabilizing A, B, or their joint six-space. Do not interpret compressed AB/BA blocks as a representation. Any symmetry statement for the métro must use the actual induced action on \(T_U,N_r\), and the transported frames.
 
 This document does **not** claim:
-- a certified geometric/cochain bridge from the 64-point Q6 displacement model to the 538-vertex relative métro;
-- realization of the coarse-to-métro transfer \(\mathcal I_1\) or the prefix restrictions \(\rho_{k,r}\);
+- archive-backed numerical ranks of the line-integral edge frames and their 305 prefix restrictions;
+- assembly of prefix mass/Hodge matrices and the corresponding anisotropy/coupling values;
 - prefixwise rank, anisotropy, coupling, or \(H^1\) certificates;
 - PL ball/sphere recognition from link connectivity;
 - a continuum limit, a new representation, or a proof of Adiprasito's Theorem 9.2.
 
-The common relative métro and its 305 star-union identities are already constructed combinatorially. The immediate mathematical target is now precise: construct and certify the geometric/cochain bridge \(\mathcal I_1\) from the 64-point Q6 displacement data to this 538-vertex relative métro, then build the actual prefix restrictions and run the six-by-six anisotropic block audit. Link screens remain subordinate geometric diagnostics.
+The common relative métro, its 305 star-union identities, and the cubical-to-métro cochain prolongation are already constructed. The immediate mathematical target is now to run the corrected archive-defined line-integral frames through this transfer, certify their ranks at all 305 prefixes, and assemble the actual prefix mass/Hodge matrices. The PL manifold, SDR, and homology gates remain independent obligations. Link screens remain subordinate geometric diagnostics.
