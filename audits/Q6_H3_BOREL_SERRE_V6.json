@@ -1,0 +1,52 @@
+{
+  "status": "EXACT_CERTIFICATE",
+  "fibration": {
+    "fiber": "F=T6=(S1)^6",
+    "base": "B=BG, the classifying space of the finite group G",
+    "total_space": "E=EG x_G T6",
+    "projection": "[e,x] -> [e]",
+    "fiber_inclusion": "x -> [e0,x] over the chosen basepoint [e0]",
+    "structure_group": "G=(B3 x B3) semidirect C2, order 4608",
+    "construction": "associated bundle to the universal principal G-bundle EG -> BG",
+    "is_fibration": true,
+    "local_coefficients": "the rational G-module V6 from H1, pulled back from BG",
+    "base_fundamental_group": "pi1(BG)=G; its action on H^q(T6;Q) tensor V6 is diagonal",
+    "convergence": "first-quadrant Serre spectral sequence; fiber has finite CW type and each total degree has a finite filtration"
+  },
+  "spectral_sequence": {
+    "E2": "E2^{p,q}=H^p(G; H^q(T6;Q) tensor V6), 0<=q<=6",
+    "positive_group_cohomology": "H^p(G;M)=0 for p>0 for every rational G-module M, by averaging since |G|=4608 is invertible in Q",
+    "p0_column": "E2^{0,q}=(Lambda^q H1(T6;Q) tensor V6)^G; all seven dimensions are exactly zero",
+    "differentials": "d_r:E_r^{p,q}->E_r^{p+r,q-r+1}; all vanish because E2 is identically zero",
+    "extensions": "none; every associated-graded term is zero",
+    "abutment": "H_G^n(T6;V6)=0 for all n"
+  },
+  "action_conventions": {
+    "signed_reflections": {
+      "fiber_cohomology_dimensions": [1,6,15,20,15,6,1],
+      "E2_p0_dimensions_q0_to_q6": [0,0,0,0,0,0,0],
+      "E2_positive_p_columns": "0 for every p>0 and q",
+      "differentials": "all zero; every E2 term is zero",
+      "transgressions": "all zero; no source or target classes",
+      "E_infinity": "zero in every bidegree",
+      "associated_graded_total_cohomology": "zero in every total degree"
+    },
+    "flip_translations_trivial_on_H1": {
+      "fiber_cohomology_dimensions": [1,6,15,20,15,6,1],
+      "E2_p0_dimensions_q0_to_q6": [0,0,0,0,0,0,0],
+      "E2_positive_p_columns": "0 for every p>0 and q",
+      "differentials": "all zero; every E2 term is zero",
+      "transgressions": "all zero; no source or target classes",
+      "E_infinity": "zero in every bidegree",
+      "associated_graded_total_cohomology": "zero in every total degree"
+    }
+  },
+  "relation_to_adiprasito_9_2": {
+    "theorem_9_2_requires_this_fibration": false,
+    "reason": "The cited manifold theorem is formulated through a PL manifold, a codimension-zero metro, regular-neighbourhood/star-union and link conditions, ambient homology injections, and Artinian/socle face-ring Lefschetz maps. It contains no fibration F->E->B hypothesis.",
+    "track_A": "M3=D(H) and its genus-129 core; no fiber, total space, base, projection, or structure group for a metro fibration has been defined by the current certificates.",
+    "track_B": "M6=D([0,1]^6)~=S6 with Delta=C^(2); no metro fibration has been defined. The canonical T6 Borel bundle is a separate construction.",
+    "conclusion": "The Borel Serre calculation is exact but cannot certify metro conditions, the H0/H1 railway gates, Artinian reductions, or Lefschetz maps for either manifold target."
+  },
+  "scope_warning": "The exact spectral-sequence result is for the two explicit candidate G-actions on T6 tested in H2. T212's source convention must still be resolved. No fibration for the Adiprasito metro has been constructed or is asserted."
+}
