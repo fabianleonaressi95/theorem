@@ -7,6 +7,8 @@ on:
     paths:
       - "scripts/audit_q6_urrt_recursion.py"
       - "tests/test_q6_urrt_recursion.py"
+      - "scripts/q6_dynamic_u1_gauge.py"
+      - "tests/test_q6_dynamic_u1_gauge.py"
       - "docs/research/URRT_RGS_PRISM_PSU_THREE_PHASE.md"
       - ".github/workflows/urrt-q6-recursion.yml"
   pull_request:
@@ -32,4 +34,4 @@ jobs:
       - name: Run exact and numerical audit
         run: python scripts/audit_q6_urrt_recursion.py
       - name: Run regression tests
-        run: python -m pytest -q tests/test_q6_urrt_recursion.py
+        run: python -m pytest -q tests/test_q6_urrt_recursion.py tests/test_q6_dynamic_u1_gauge.py
