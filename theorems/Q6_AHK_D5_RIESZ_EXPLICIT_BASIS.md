@@ -1,8 +1,6 @@
 # Explicit degree-five spline basis and the reduced Riesz system
 
 **Status: exact combinatorial basis and exact AHK degree vector certified; Gram entries have an exact Gaussian-cone integral reduction and numerical estimates; rigorous intervals and Riesz coefficients remain open.** This note replaces the vague instruction "choose a rational spline basis" by a canonical finite basis and a 126-dimensional invariant linear system.
-**Status: exact combinatorial basis and exact AHK degree vector certified; Bergman Gram entries and Riesz coefficients remain uncomputed.** This note replaces the vague instruction "choose a rational spline basis" by a canonical finite basis and a 126-dimensional invariant linear system. It does not claim that the Bergman integrals or the coefficients have already been computed.
-
 ## 1. Stanley–Reisner model
 
 Let \(\Sigma_{A_5}\) be the braid fan in
