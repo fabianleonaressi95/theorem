@@ -147,7 +147,7 @@ def audit():
         "mixed_sector_dimension": 49,
         "gradient_convention": "exact partial derivatives of the multilinear extension on {0,1}^6",
         "susceptibility_law": "dc/dlambda = Sigma g",
-        "local_covariance_ranks": sorted(set(covariance_ranks)),
+        "local_covariance_ranks": sorted(covariance_ranks),
         "edge_response_matrix_shape": [90, 49],
         "edge_response_rank": alpha.rank(),
         "face_curvature_matrix_shape": [60, 49],
