@@ -1,6 +1,6 @@
 # T242 — Covariance-mediated barycentric response and the Johnson-surface H¹ map
 
-**Status:** EXACT_CERTIFICATE — exact rational audit and strengthened CI assertions pass for the finite construction specified in this card.  
+**Status:** OPEN — exact-rational audit output is available; strengthened CI confirmation is pending.  
 **Depends on:** [T171](T171-covariance-mediated-barycentric-response-law.md) (covariance-mediated barycentric response), [T218](T218-q6-gradient-barycenter-dual-susceptibility.md) (Q6 susceptibility application), [T201](T201-q6-kernel-mixed-identification.md) (49-dimensional Q6 mixed sector), [T228](T228-nonorientable-johnson-surface.md) (Johnson surface), [T241](T241-johnson-mixed-h1-representation.md) (vertex-gradient obstruction).  
 **Audit:** `audits/q6_t242_barycentric_response_johnson_h1.py`.  
 **Tests:** `tests/test_q6_t242_barycentric_response_johnson_h1.py`.
@@ -48,9 +48,9 @@ This defines (A:\mathbb Q^{49}\to C^1(\Sigma_J;\mathbb Q)). Its curvature is the
 -\operatorname{rank}(D_0).
 \]
 
-## 4. Exact audit result
+## 4. Exact-rational audit output (CI confirmation pending)
 
-The exact rational audit and strengthened CI assertions pass in GitHub Actions for the following ranks:
+The exact-rational audit has reported the following ranks. The previous CI attempt executed the audit but failed one strengthened assertion because the test expected twenty explicit covariance ranks while the output had been compressed to a single distinct value. The audit now returns all twenty ranks; the corrected assertion is awaiting a fresh CI run.
 
 | Quantity | Exact result |
 |---|---:|
@@ -62,7 +62,7 @@ The exact rational audit and strengthened CI assertions pass in GitHub Actions f
 | Rank of the induced image in (H^1(\Sigma_J;\mathbb Q)), modulo \(\operatorname{im}D_0\) | **0** |
 | Dimension of (H^1(\Sigma_J;\mathbb Q)) | 11 |
 
-Thus the computed construction has 49 closed parameter directions, and their span in (C^1) has dimension 14. The CI run reproduces these values. The computed induced map to (H^1) has rank zero, so the resulting closed cochains are exact in this finite model. The response is nonzero at the cochain level, but it does not detect a nontrivial Johnson-surface cohomology class.
+Thus the computed construction has 49 closed parameter directions, and their span in (C^1) has dimension 14. The current CI run must reproduce these values before this card can be promoted from OPEN. The computed induced map to (H^1) has rank zero, so the resulting closed cochains are exact in this finite model. The response is nonzero at the cochain level, but it does not detect a nontrivial Johnson-surface cohomology class.
 
 ## 5. Scope
 
