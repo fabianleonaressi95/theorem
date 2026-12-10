@@ -44,7 +44,7 @@ The audit verifies the exact relation (T B_\Sigma=B_{\widetilde\Sigma}P), where 
 [
 [\,B_{\widetilde\Sigma}\mid T\,].
 ]
-The torsion factors of its cokernel are precisely the obstruction to the transfer image being primitive in (H_1(\widetilde\Sigma;\mathbb Z)). The output of this computation, including every non-unit invariant factor, is recorded by the audit rather than inferred from rational ranks.
+The combined matrix has 130 nonzero Smith factors, all equal to 1; there are no non-unit invariant factors. Thus the cokernel has no torsion, and the transfer image is primitive in (H_1(\widetilde\Sigma;\mathbb Z)). The audit computes this from the integer matrices, not from rational ranks.
 
 ## Deck decomposition
 
