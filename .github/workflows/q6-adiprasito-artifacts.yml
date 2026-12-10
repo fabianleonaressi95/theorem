@@ -3,7 +3,7 @@ name: Q6 Adiprasito matrix artifacts
 on:
   push:
     branches:
-      - q6/adiprasito-matrix-dossier
+      - 'q6/**'
     paths:
       - "scripts/generate_q6_adiprasito_matrices.py"
       - "docs/Q6_ADIPRASITO_MATRIX_DOSSIER.md"
