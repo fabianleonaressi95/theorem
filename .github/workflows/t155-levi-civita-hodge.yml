@@ -60,7 +60,8 @@ on:
       - "audits/q6_t241_johnson_mixed_h1_representation.py"
       - "tests/test_q6_t239_johnson_surface_transfer_to_genus11_interface.py"
       - "tests/test_q6_t240_integral_h1_transfer_snf.py"
-      - "tests/test_q6_t241_johnson_mixed_h1_representation.py"  workflow_dispatch:
+      - "tests/test_q6_t241_johnson_mixed_h1_representation.py"
+  workflow_dispatch:
 jobs:
   audit:
     runs-on: ubuntu-latest
