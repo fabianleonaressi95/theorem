@@ -40,3 +40,31 @@ Run:
 ```bash
 python scripts/q6_low_rank_flat_orbits.py
 ```
+
+## Computed rank-two orbit data
+
+The complete BFS gives ten orbits: one orbit of connected 3-vertex blocks
+(size 960), and nine orbits of two disjoint edges. In the vertex encoding
+(v\in\{0,\ldots,63\}), representatives and orbit sizes are:
+
+| Representative blocks | Orbit size | Stabilizer |
+|---|---:|---:|
+| ({(0,1),(62,63)}) | 96 | 480 |
+| ({(0,1),(2,3)}) | 480 | 96 |
+| ({(0,1),(30,31)}) | 480 | 96 |
+| ({(0,1),(6,7)}) | 960 | 48 |
+| ({(0,1),(14,15)}) | 960 | 48 |
+| ({(0,1),(30,62)}) | 960 | 48 |
+| ({(0,1,2)}) | 960 | 48 |
+| ({(0,1),(2,6)}) | 3,840 | 12 |
+| ({(0,1),(14,30)}) | 3,840 | 12 |
+| ({(0,1),(6,14)}) | 5,760 | 8 |
+
+The orbit-size sum is
+[
+96+480+480+960+960+960+960+3840+3840+5760=18,336.
+]
+Every stabilizer order is (46,080/|G\cdot F|), and the sum check
+recovers the independently enumerated rank-two flat count. The single
+3-vertex-block orbit has size 960, as expected from vertex-transitivity and
+the connected-triple count.
