@@ -24,7 +24,6 @@ def audit():
                     Gamma[(rho, nu, mu)] = value
     assert Gamma == {(0, 0, 1): sp.diff(N, l) / N}
 
-    # T is antisymmetric in its last two indices; store both signs.
     torsion = {}
     for rho in range(2):
         for mu in range(2):
@@ -65,7 +64,8 @@ def audit():
     r, R = sp.symbols("r R", positive=True)
     A1, A2, A3 = 1 / r, 1 / (R + r), R / (r * (R + r))
     assert sp.simplify(A1 - A2 - A3) == 0
-    assert sp.simplify(A1.subs(R, r / 2) / A2.subs(R, r / 2)) == 3
+    # At R/r=1/2, A1:A2:A3 = 3:2:1, hence A1/A3=3 and A2/A3=2.
+    assert sp.simplify(A1.subs(R, r / 2) / A3.subs(R, r / 2)) == 3
     assert sp.simplify(A2.subs(R, r / 2) / A3.subs(R, r / 2)) == 2
 
     return {
