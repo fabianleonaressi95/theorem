@@ -31,3 +31,12 @@ def test_exact_degree_two_facet_resolution_table():
     assert sum(int(row["relative_interior_lattice_points_Gamma"]) for row in rows) == 632
     assert sum(int(row["dim_D_Gamma_degree2"]) for row in rows) == 15562
     assert 23921 - 632 == 23289
+
+
+# unittest (used by the repository CI) does not discover module-level pytest functions.
+import unittest
+
+
+class TestExactDegreeTwoFacetResolution(unittest.TestCase):
+    def test_exact_degree_two_facet_resolution_table(self):
+        test_exact_degree_two_facet_resolution_table()
