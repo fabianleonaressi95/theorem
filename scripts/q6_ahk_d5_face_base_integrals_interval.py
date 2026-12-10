@@ -111,7 +111,12 @@ def plackett_integrand_interval(t, correlation):
 
 
 def interval_string(value) -> tuple[str, str]:
-    return mp.nstr(mp.mpf(value.a), mp.iv.dps), mp.nstr(mp.mpf(value.b), mp.iv.dps)
+    # Expand before decimal serialization so nearest-decimal formatting cannot
+    # move a displayed endpoint inward relative to the binary interval bound.
+    guard = mp.mpf(10) ** (-(mp.iv.dps - 4))
+    lower = mp.mpf(value.a) - guard
+    upper = mp.mpf(value.b) + guard
+    return mp.nstr(lower, mp.iv.dps - 5), mp.nstr(upper, mp.iv.dps - 5)
 
 
 def enclose_face(subset: tuple[int, ...], subdivisions: int):
