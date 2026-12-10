@@ -127,7 +127,8 @@ diagonal_residuals = [sp.simplify(x-y) for x, y in zip(mixed, targets)]
 assert all(value == 0 for value in diagonal_residuals), diagonal_residuals
 
 # Smooth-even throat: the radial equation is an additional constraint.
-C0, V0, A10, a10, b10 = sp.symbols("C0 V0 A10 a10 b10", nonzero=True)
+C0 = sp.symbols("C0", nonzero=True)
+V0, A10, a10, b10 = sp.symbols("V0 A10 a10 b10")
 radial_throat = -V0
 tt_throat = C0*(a10+b10)-V0
 xx_throat = C0*(A10+b10)-V0
