@@ -51,31 +51,46 @@ For smooth even \(N,H_1,H_2,\phi\),
 \[
 A(0)=a(0)=b(0)=\phi'(0)=\mathbb T(0)=0.
 \]
-Writing \(F_0=F(\phi(0))\) and \(V_0=V(\phi(0))\), the first three equations become
+Writing \(F_0=F(\phi(0))\) and \(V_0=V(\phi(0))\), the first three
+gauge-fixed equations become
 \[
 \begin{aligned}
 (M^2+2F_0)(a'_0+b'_0)-V_0&=0,\\
 (M^2+2F_0)(A'_0+b'_0)-V_0&=0,\\
-(M^2+2F_0)(A'_0+a'_0)-V_0&=0,
+(M^2+2F_0)(A'_0+a'_0)-V_0&=0.
 \end{aligned}
 \]
-while the scalar equation is
+The scalar equation is
 \[
 \phi''_0-V_{,\phi}(\phi_0)=0.
 \]
+
 The full tetrad system also imposes the radial Hamiltonian constraint
-[
+\[
 E^l{}_l(0)=-V_0=0.
-]
-Thus (V_0=0). If (M^2+2F_0\ne0), the three remaining throat equations then imply the stronger result
-[
-oxed{A'_0=a'_0=b'_0=0.}
-]
-This supersedes the weaker equality (a'_0=b'_0=A'_0) obtained before the radial constraint was restored. For the fixed profile
-(H_1=c_1\sqrt{r_0^2+l^2}),
-(H_2=c_2(R+\sqrt{r_0^2+l^2})),
-one has (a'_0=1/r_0^2>0) and
-(b'_0=1/[r_0(R+r_0)]>0). Hence the source-free scalar–torsion model excludes a smooth-even throat on this geometry whenever (M^2+2F_0\ne0). The remaining branch (M^2+2F_0=0) is degenerate and requires a separate constraint/strong-coupling analysis.
+\]
+Thus \(V_0=0\). If \(M^2+2F_0\ne0\), the three remaining throat equations
+then imply the stronger result
+\[
+\boxed{A'_0=a'_0=b'_0=0.}
+\]
+This supersedes the weaker equality \(a'_0=b'_0=A'_0\) obtained before
+the radial constraint was restored.
+
+For the fixed profile
+\[
+H_1=c_1\sqrt{r_0^2+l^2},\qquad
+H_2=c_2(R+\sqrt{r_0^2+l^2}),
+\]
+one has
+\[
+a'_0=\frac1{r_0^2}>0,\qquad
+b'_0=\frac1{r_0(R+r_0)}>0.
+\]
+Hence the source-free scalar–torsion model excludes a smooth-even throat
+on this geometry whenever \(M^2+2F_0\ne0\). The remaining branch
+\(M^2+2F_0=0\) is degenerate and requires a separate
+constraint/strong-coupling analysis.
 
 ## 4. Limits
 
