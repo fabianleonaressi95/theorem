@@ -10,6 +10,8 @@ class TestQ6TrackBGlobalSDR(unittest.TestCase):
                          "EXACT_CERTIFICATE_TRACK_B_ALL_PREFIX_SDR_INPUT")
         self.assertEqual(report["prefixes_checked"], 303)
         self.assertTrue(report["full_prefix_included"])
+        self.assertEqual(report["full_prefix"]["prefix_vertices"], 304)
+        self.assertTrue(report["full_prefix"]["intersection_retraction_well_defined_on_republic_faces"])
         self.assertEqual(len(report["all_prefixes"]), 303)
         self.assertTrue(all(row["induced_subcomplex"]
                             for row in report["all_prefixes"]))
