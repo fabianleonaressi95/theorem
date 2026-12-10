@@ -98,6 +98,54 @@ def throat_connection(r0: float, a: float, chi: float,
     return A, B, {"rstar":rstar,"sigma":sigma,"q":q,"u":u,"v":v}
 
 
+def rotation_exponential(generator_matrix: Matrix, angle: float) -> Matrix:
+    """exp(angle*J) when J^3=-J (a unit spatial rotation generator)."""
+    square = matmul(generator_matrix, generator_matrix)
+    return matadd(
+        matadd(identity(), matscale(math.sin(angle), generator_matrix)),
+        matscale(1.0-math.cos(angle), square),
+    )
+
+
+def seam_transition(r0: float, a: float, omega_minus: float,
+                    t: float, chi: float, phi: float) -> Matrix:
+    """Closed-form local throat transition Lambda=U_- P U_+^{-1}."""
+    A, _, coeff = throat_connection(r0, a, chi, omega_minus)
+    rstar = coeff["rstar"]
+    alpha = math.atan(r0*chi/(rstar*math.sqrt(1.0-chi*chi)))
+    J12, J13, J23 = generator(1,2), generator(1,3), generator(2,3)
+    Aphi = A["phi"]
+    Uchi = rotation_exponential(J12, alpha)
+    Uphi = rotation_exponential(Aphi, -phi)
+    U = matmul(Uphi, Uchi)
+    P = ((1.,0.,0.,0.),(0.,-1.,0.,0.),
+         (0.,0.,1.,0.),(0.,0.,0.,1.))
+    Ut = rotation_exponential(Aphi, omega_minus*t)
+    return matmul(matmul(matmul(Ut, U), P), transpose(U))
+
+
+def transition_differential_residuals(r0: float, a: float,
+                                      omega_minus: float, t: float,
+                                      chi: float, phi: float,
+                                      h: float = 1e-6) -> dict[str, float]:
+    """Central-difference check of dLambda = Lambda A - B Lambda."""
+    A, B, _ = throat_connection(r0, a, chi, omega_minus)
+    base = [t, chi, phi]
+    names = ("t", "chi", "phi")
+    residuals = {}
+    for axis, name in enumerate(names):
+        plus, minus = base.copy(), base.copy()
+        plus[axis] += h
+        minus[axis] -= h
+        lp = seam_transition(r0, a, omega_minus, *plus)
+        lm = seam_transition(r0, a, omega_minus, *minus)
+        derivative = matscale(1.0/(2.0*h), matadd(lp, matscale(-1.0, lm)))
+        lam = seam_transition(r0, a, omega_minus, t, chi, phi)
+        rhs = matadd(matmul(lam, A[name]), matscale(-1.0, matmul(B[name], lam)))
+        residuals[name] = maxabs(matadd(derivative, matscale(-1.0, rhs)))
+    return residuals
+
+
 def audit() -> dict:
     r0, a, chi, omega_minus = 1.7, 0.6, 0.5, 0.31
     A, B, coeff = throat_connection(r0, a, chi, omega_minus)
@@ -114,6 +162,9 @@ def audit() -> dict:
     }
     residuals = {key:maxabs(matadd(B[key],matscale(-1.,conjugate(P,A[key]))))
                  for key in A}
+    transition_residuals = transition_differential_residuals(
+        r0, a, omega_minus, t=0.4, chi=chi, phi=0.7
+    )
     gauge_derivative = {
         key:maxabs(matadd(matmul(P,A[key]),matscale(-1.,matmul(B[key],P))))
         for key in A
@@ -126,6 +177,7 @@ def audit() -> dict:
         "pin_twisted_adjoint_vector_image_errors":pin_vector_image_errors,
         "connection_mismatch_max_abs_by_coordinate":residuals,
         "initial_gauge_derivative_max_abs_by_coordinate":gauge_derivative,
+        "closed_form_transition_differential_residuals":transition_residuals,
         "throat_coefficients":coeff,
         "status":"PASS",
         "scope":"one-sided throat limits and seam gauge equation; no claim that the global Pin transition has been integrated",
@@ -142,6 +194,7 @@ if __name__ == "__main__":
     assert result["connection_mismatch_max_abs_by_coordinate"]["phi"] > 0
     assert result["connection_mismatch_max_abs_by_coordinate"]["t"] > 0
     assert result["initial_gauge_derivative_max_abs_by_coordinate"]["chi"] > 0
+    assert max(result["closed_form_transition_differential_residuals"].values()) < 1e-8
     print("PSU_THROAT_TRANSITION=PASS")
     for key,value in result.items():
         print(f"{key}={value}")
