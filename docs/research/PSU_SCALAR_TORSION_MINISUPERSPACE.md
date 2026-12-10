@@ -2,7 +2,7 @@
 
 Date: 2026-12-10
 
-**Status:** \`EXACT_CERTIFICATE\` for the one-dimensional Euler–Lagrange equations and throat constraints of the stated ansatz. The full covariant tetrad and spin-connection equations are documented separately in [PSU_COVARIANT_SCALAR_TORSION_FIELD_EQUATIONS.md](PSU_COVARIANT_SCALAR_TORSION_FIELD_EQUATIONS.md).
+**Status:** \`EXACT_CERTIFICATE\` for the gauge-fixed one-dimensional Euler–Lagrange equations and throat constraints of the stated ansatz. The full component audit additionally supplies the radial Hamiltonian constraint; see the covariant field-equations document. The full covariant tetrad and spin-connection equations are documented separately in [PSU_COVARIANT_SCALAR_TORSION_FIELD_EQUATIONS.md](PSU_COVARIANT_SCALAR_TORSION_FIELD_EQUATIONS.md).
 
 ## 1. Convention and action
 
@@ -43,7 +43,7 @@ Varying independently with respect to \(N,H_1,H_2,\phi\) gives
 -2F_{,\phi}[ab+A(a+b)].
 \end{aligned}}
 \]
-The last equation is \(\Box\phi-V_{,\phi}+F_{,\phi}\mathbb T=0\). The first three are the reduced lapse and two scale-factor equations. They are necessary equations of the symmetric truncation; they do not replace the full ten symmetric tetrad equations.
+The last equation is \(\Box\phi-V_{,\phi}+F_{,\phi}\mathbb T=0\). The first three are the reduced lapse and two scale-factor equations. They reproduce (E^t{}_t=0), (E^x{}_x=0), and (E^y{}_y=0) in the full tetrad system. Because (g_{ll}=1) was fixed before variation, this reduced action omits the radial Hamiltonian constraint (E^l{}_l=C[A(a+b)+ab]-V+\tfrac12\phi'^2=0). The six off-diagonal symmetric equations vanish identically on this ansatz. The constraint is a first integral under the scalar equation and the other three metric equations, but its integration constant must still be fixed.
 
 ## 3. Throat constraints
 
@@ -73,7 +73,7 @@ If \(M^2+2F_0=0\), the throat equations instead require \(V_0=0\); the coefficie
 
 - This is an exact variational reduction for the specified static diagonal ansatz.
 - The independent flat-spin-connection variation gives the antisymmetric condition \(\partial_{[\rho}f_{\mathbb T}T^\rho{}_{\mu\nu]}=0\); it vanishes identically for the radial scalar and this diagonal coframe. The full derivation is in the covariant field-equations document.
-- The full symmetric tetrad equations still require explicit component reduction and comparison with this minisuperspace system.
+- The full component reduction is now certified separately; the radial Hamiltonian constraint must be imposed in addition to the three gauge-fixed metric equations.
 - No regular two-ended solution has been constructed.
 - No perturbation/kinetic-matrix analysis has been performed. The sign of \(M^2+2F\) alone is not a stability proof.
 - No microscopic PSU–Anti-Twin interpretation or Q6 coupling is established.
