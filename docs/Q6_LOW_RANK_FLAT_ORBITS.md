@@ -31,10 +31,10 @@ sample and not an inference from the transitivity of vertices or edges.
 ## Scope
 
 The certificate provides orbit representatives, orbit sizes and stabilizer
-orders for all rank-one and rank-two flats. Rank-three and higher flat orbits,
-the full permutation representation on all flats, the Chow quotient in
-degree one, higher Chow degrees, and Lefschetz multiplication blocks remain
-open. Orbit data alone are not a Lefschetz certificate.
+orders for all rank-one and rank-two flats. Rank-three orbits are now certified separately in `docs/Q6_RANK3_FLAT_ORBITS.md`.
+Rank-four and higher flat orbits, the full permutation representation on all
+flats, the Chow quotient in degree one, higher Chow degrees, and Lefschetz
+multiplication blocks remain open. Orbit data alone are not a Lefschetz certificate.
 
 Run:
 ```bash
