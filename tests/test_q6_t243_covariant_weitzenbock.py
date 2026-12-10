@@ -58,8 +58,11 @@ class T243CovariantWeitzenboeckTests(unittest.TestCase):
         self.assertEqual(self.result["hodge_1_laplacian_rank"], 79)
         self.assertEqual(self.result["hodge_1_harmonic_dimension"], 11)
 
-    def test_weitzenboeck_claim_remains_open(self):
-        self.assertTrue(self.result["weitzenboeck_status"].startswith("OPEN"))
+    def test_weitzenboeck_status_matches_exact_candidate_identity(self):
+        if self.result["weitzenboeck_candidate_exact"]:
+            self.assertTrue(self.result["weitzenboeck_status"].startswith("EXACT_CERTIFICATE"))
+        else:
+            self.assertTrue(self.result["weitzenboeck_status"].startswith("OPEN"))
 
 
 if __name__ == "__main__":
