@@ -1,0 +1,296 @@
+{
+  "summary": {
+    "status": "MIXED_EXACT_AND_NUMERIC",
+    "face_integrals_total_including_full_face": 31,
+    "proper_nonempty_face_integrals": 30,
+    "exact_formula_count": 16,
+    "numeric_qmc_count": 15,
+    "qmc_exponent": 18,
+    "samples_per_scramble": 262144,
+    "scrambles": 8,
+    "seed": 20261210,
+    "interval_certified": false,
+    "riesz_coefficients_computed": false
+  },
+  "faces": [
+    {
+      "subset_1_based": "1",
+      "dimension": 1,
+      "integral": 1.3729368492956535,
+      "standard_error": 0,
+      "status": "EXACT_FORMULA",
+      "orthant_probability": null,
+      "orthant_probability_se": null
+    },
+    {
+      "subset_1_based": "2",
+      "dimension": 1,
+      "integral": 1.0854018818374014,
+      "standard_error": 0,
+      "status": "EXACT_FORMULA",
+      "orthant_probability": null,
+      "orthant_probability_se": null
+    },
+    {
+      "subset_1_based": "3",
+      "dimension": 1,
+      "integral": 1.0233267079464885,
+      "standard_error": 0,
+      "status": "EXACT_FORMULA",
+      "orthant_probability": null,
+      "orthant_probability_se": null
+    },
+    {
+      "subset_1_based": "4",
+      "dimension": 1,
+      "integral": 1.0854018818374014,
+      "standard_error": 0,
+      "status": "EXACT_FORMULA",
+      "orthant_probability": null,
+      "orthant_probability_se": null
+    },
+    {
+      "subset_1_based": "5",
+      "dimension": 1,
+      "integral": 1.3729368492956537,
+      "standard_error": 0,
+      "status": "EXACT_FORMULA",
+      "orthant_probability": null,
+      "orthant_probability_se": null
+    },
+    {
+      "subset_1_based": "1,2",
+      "dimension": 2,
+      "integral": 1.0852184130224136,
+      "standard_error": 0,
+      "status": "EXACT_FORMULA",
+      "orthant_probability": null,
+      "orthant_probability_se": null
+    },
+    {
+      "subset_1_based": "1,3",
+      "dimension": 2,
+      "integral": 1.1071487177940904,
+      "standard_error": 0,
+      "status": "EXACT_FORMULA",
+      "orthant_probability": null,
+      "orthant_probability_se": null
+    },
+    {
+      "subset_1_based": "1,4",
+      "dimension": 2,
+      "integral": 1.2490457723982544,
+      "standard_error": 0,
+      "status": "EXACT_FORMULA",
+      "orthant_probability": null,
+      "orthant_probability_se": null
+    },
+    {
+      "subset_1_based": "1,5",
+      "dimension": 2,
+      "integral": 1.6772126644407648,
+      "standard_error": 0,
+      "status": "EXACT_FORMULA",
+      "orthant_probability": null,
+      "orthant_probability_se": null
+    },
+    {
+      "subset_1_based": "2,3",
+      "dimension": 2,
+      "integral": 0.7853981633974483,
+      "standard_error": 0,
+      "status": "EXACT_FORMULA",
+      "orthant_probability": null,
+      "orthant_probability_se": null
+    },
+    {
+      "subset_1_based": "2,4",
+      "dimension": 2,
+      "integral": 0.9068996821171087,
+      "standard_error": 0,
+      "status": "EXACT_FORMULA",
+      "orthant_probability": null,
+      "orthant_probability_se": null
+    },
+    {
+      "subset_1_based": "2,5",
+      "dimension": 2,
+      "integral": 1.2490457723982544,
+      "standard_error": 0,
+      "status": "EXACT_FORMULA",
+      "orthant_probability": null,
+      "orthant_probability_se": null
+    },
+    {
+      "subset_1_based": "3,4",
+      "dimension": 2,
+      "integral": 0.7853981633974483,
+      "standard_error": 0,
+      "status": "EXACT_FORMULA",
+      "orthant_probability": null,
+      "orthant_probability_se": null
+    },
+    {
+      "subset_1_based": "3,5",
+      "dimension": 2,
+      "integral": 1.1071487177940906,
+      "standard_error": 0,
+      "status": "EXACT_FORMULA",
+      "orthant_probability": null,
+      "orthant_probability_se": null
+    },
+    {
+      "subset_1_based": "4,5",
+      "dimension": 2,
+      "integral": 1.085218413022414,
+      "standard_error": 0,
+      "status": "EXACT_FORMULA",
+      "orthant_probability": null,
+      "orthant_probability_se": null
+    },
+    {
+      "subset_1_based": "1,2,3",
+      "dimension": 3,
+      "integral": 0.6879267521110216,
+      "standard_error": 0.0001992627974869191,
+      "status": "NUMERIC_QMC",
+      "orthant_probability": 0.030885696411132812,
+      "orthant_probability_se": 0.00000894625808682142
+    },
+    {
+      "subset_1_based": "1,2,4",
+      "dimension": 3,
+      "integral": 0.8208330183659048,
+      "standard_error": 0.0003981412788684829,
+      "status": "NUMERIC_QMC",
+      "orthant_probability": 0.04255390167236328,
+      "orthant_probability_se": 0.000020640574213750627
+    },
+    {
+      "subset_1_based": "1,2,5",
+      "dimension": 3,
+      "integral": 1.1688446064669036,
+      "standard_error": 0.00023758878689464518,
+      "status": "NUMERIC_QMC",
+      "orthant_probability": 0.052477359771728516,
+      "orthant_probability_se": 0.000010666971621904704
+    },
+    {
+      "subset_1_based": "1,3,4",
+      "dimension": 3,
+      "integral": 0.770097771180652,
+      "standard_error": 0.0004814606574365571,
+      "status": "NUMERIC_QMC",
+      "orthant_probability": 0.039923667907714844,
+      "orthant_probability_se": 0.000024960045487026975
+    },
+    {
+      "subset_1_based": "1,3,5",
+      "dimension": 3,
+      "integral": 1.119836175635339,
+      "standard_error": 0.00020043197719719333,
+      "status": "NUMERIC_QMC",
+      "orthant_probability": 0.05805492401123047,
+      "orthant_probability_se": 0.000010390862037477952
+    },
+    {
+      "subset_1_based": "1,4,5",
+      "dimension": 3,
+      "integral": 1.168143637442644,
+      "standard_error": 0.00036045761208642946,
+      "status": "NUMERIC_QMC",
+      "orthant_probability": 0.05244588851928711,
+      "orthant_probability_se": 0.000016183386300677882
+    },
+    {
+      "subset_1_based": "2,3,4",
+      "dimension": 3,
+      "integral": 0.5221057960884136,
+      "standard_error": 0.0003679133225906656,
+      "status": "NUMERIC_QMC",
+      "orthant_probability": 0.027067184448242188,
+      "orthant_probability_se": 0.000019073486328125
+    },
+    {
+      "subset_1_based": "2,3,5",
+      "dimension": 3,
+      "integral": 0.7693251532032117,
+      "standard_error": 0.000201873952459175,
+      "status": "NUMERIC_QMC",
+      "orthant_probability": 0.03988361358642578,
+      "orthant_probability_se": 0.000010465617404451986
+    },
+    {
+      "subset_1_based": "2,4,5",
+      "dimension": 3,
+      "integral": 0.8208146226997755,
+      "standard_error": 0.0003084459312802397,
+      "status": "NUMERIC_QMC",
+      "orthant_probability": 0.042552947998046875,
+      "orthant_probability_se": 0.00001599055780805447
+    },
+    {
+      "subset_1_based": "3,4,5",
+      "dimension": 3,
+      "integral": 0.6878736483970627,
+      "standard_error": 0.0003609936752584356,
+      "status": "NUMERIC_QMC",
+      "orthant_probability": 0.030883312225341797,
+      "orthant_probability_se": 0.00001620745381126235
+    },
+    {
+      "subset_1_based": "1,2,3,4",
+      "dimension": 4,
+      "integral": 0.4253709521129028,
+      "standard_error": 0.0004972429512217583,
+      "status": "NUMERIC_QMC",
+      "orthant_probability": 0.006220817565917969,
+      "orthant_probability_se": 0.000007271906250589925
+    },
+    {
+      "subset_1_based": "1,2,3,5",
+      "dimension": 4,
+      "integral": 0.6425885883980601,
+      "standard_error": 0.0010491812663856492,
+      "status": "NUMERIC_QMC",
+      "orthant_probability": 0.009397506713867188,
+      "orthant_probability_se": 0.0000153437022893645
+    },
+    {
+      "subset_1_based": "1,2,4,5",
+      "dimension": 4,
+      "integral": 0.7111904957447984,
+      "standard_error": 0.0012759651940506254,
+      "status": "NUMERIC_QMC",
+      "orthant_probability": 0.010400772094726562,
+      "orthant_probability_se": 0.00001866029321753794
+    },
+    {
+      "subset_1_based": "1,3,4,5",
+      "dimension": 4,
+      "integral": 0.641349580565752,
+      "standard_error": 0.0011345846644326666,
+      "status": "NUMERIC_QMC",
+      "orthant_probability": 0.009379386901855469,
+      "orthant_probability_se": 0.00001659268028403245
+    },
+    {
+      "subset_1_based": "2,3,4,5",
+      "dimension": 4,
+      "integral": 0.42579482321342926,
+      "standard_error": 0.0005789520575344071,
+      "status": "NUMERIC_QMC",
+      "orthant_probability": 0.006227016448974609,
+      "orthant_probability_se": 0.000008466857248819516
+    },
+    {
+      "subset_1_based": "1,2,3,4,5",
+      "dimension": 5,
+      "integral": 0.33666099268336497,
+      "standard_error": 0,
+      "status": "EXACT_FORMULA",
+      "orthant_probability": null,
+      "orthant_probability_se": null
+    }
+  ]
+}
