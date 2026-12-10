@@ -90,7 +90,7 @@ def _cube_adjacency_masks() -> List[int]:
 
 def _is_connected_subset(vertices: Tuple[int, ...],
                          adjacency: List[int]) -> bool:
-    """Test connectivity of the induced cube subgraph on at most four vertices."""
+    """Test connectivity of the induced cube subgraph on a small vertex set."""
     allowed = sum(1 << v for v in vertices)
     reached = 1 << vertices[0]
     frontier = reached
@@ -248,6 +248,134 @@ def count_rank4_graphic_flats() -> dict:
     return {"rank": 4, "by_block_type": by_type,
             "count": sum(by_type.values()), "exact": True}
 
+
+def _count_three_matchings(vertex_mask: int, adjacency: List[int]) -> int:
+    """Count 3-edge matchings in an induced subgraph of the triangle-free cube.
+
+    Regard its edges as vertices of the line graph. Three pairwise-disjoint
+    original edges are an independent triple in that line graph. Inclusion-
+    exclusion over conflict edges gives
+      C(m,3) - q(m-2) + sum_e C(deg_L(e),2) - triangles(L).
+    Here q=sum_v C(deg_G(v),2), deg_L(uv)=deg_G(u)+deg_G(v)-2, and,
+    because Q6 is triangle-free, triangles(L)=sum_v C(deg_G(v),3).
+    """
+    degrees = [0] * N_VERTICES
+    pending = vertex_mask
+    degree_sum = 0
+    while pending:
+        bit = pending & -pending
+        pending -= bit
+        vertex = bit.bit_length() - 1
+        degree = (adjacency[vertex] & vertex_mask).bit_count()
+        degrees[vertex] = degree
+        degree_sum += degree
+    edge_count = degree_sum // 2
+    if edge_count < 3:
+        return 0
+
+    conflict_pairs = sum(degree * (degree - 1) // 2 for degree in degrees)
+    conflict_wedges = 0
+    pending = vertex_mask
+    while pending:
+        bit = pending & -pending
+        pending -= bit
+        vertex = bit.bit_length() - 1
+        neighbors = adjacency[vertex] & vertex_mask
+        while neighbors:
+            other_bit = neighbors & -neighbors
+            neighbors -= other_bit
+            other = other_bit.bit_length() - 1
+            if vertex < other:
+                line_degree = degrees[vertex] + degrees[other] - 2
+                conflict_wedges += line_degree * (line_degree - 1) // 2
+    line_triangles = sum(
+        degree * (degree - 1) * (degree - 2) // 6 for degree in degrees
+    )
+    count = (
+        edge_count * (edge_count - 1) * (edge_count - 2) // 6
+        - conflict_pairs * (edge_count - 2)
+        + conflict_wedges
+        - line_triangles
+    )
+    if count < 0:
+        raise ArithmeticError("three-matching inclusion-exclusion became negative")
+    return count
+
+
+def count_rank5_graphic_flats() -> dict:
+    """Count rank-five flats by all seven exhaustive connected-block types.
+
+    Types: 6, 5+2, 4+3, 4+2+2, 3+3+2, 3+2+2+2, and 2+2+2+2+2.
+    The last two use an exact triangle-free line-graph formula for 3-matchings.
+    """
+    adjacency = _cube_adjacency_masks()
+    all_vertices = (1 << N_VERTICES) - 1
+    edges = [
+        (1 << vertex) | (1 << (vertex ^ (1 << axis)))
+        for vertex in range(N_VERTICES)
+        for axis in range(N_AXES)
+        if vertex < (vertex ^ (1 << axis))
+    ]
+    triples = sorted(_connected_vertex_subsets(3, adjacency))
+    quadruples = _connected_vertex_subsets(4, adjacency)
+    quintuples = _connected_vertex_subsets(5, adjacency)
+    six_sets = _connected_vertex_subsets(6, adjacency)
+
+    count_6 = len(six_sets)
+    count_5_2 = sum(
+        1 for block in quintuples for edge in edges if not (block & edge)
+    )
+    count_4_3 = sum(
+        1 for block in quadruples for triple in triples if not (block & triple)
+    )
+    count_4_2_2 = sum(
+        _count_two_matchings(all_vertices ^ block, adjacency)
+        for block in quadruples
+    )
+
+    count_3_3_2 = 0
+    for index, left in enumerate(triples):
+        for right in triples[index + 1:]:
+            if left & right:
+                continue
+            available = all_vertices ^ (left | right)
+            count_3_3_2 += sum(
+                1 for edge in edges if not (available & edge) == 0
+                and (available & edge) == edge
+            )
+
+    count_3_2_2_2 = sum(
+        _count_three_matchings(all_vertices ^ triple, adjacency)
+        for triple in triples
+    )
+
+    pair_sum = 0
+    for index, left in enumerate(edges):
+        for right in edges[index + 1:]:
+            if not (left & right):
+                pair_sum += _count_three_matchings(
+                    all_vertices ^ (left | right), adjacency
+                )
+    if pair_sum % 10:
+        raise ArithmeticError("five-edge matching count failed divisibility by 10")
+    count_2_2_2_2_2 = pair_sum // 10
+
+    by_type = {
+        "6": count_6,
+        "5+2": count_5_2,
+        "4+3": count_4_3,
+        "4+2+2": count_4_2_2,
+        "3+3+2": count_3_3_2,
+        "3+2+2+2": count_3_2_2_2,
+        "2+2+2+2+2": count_2_2_2_2,
+    }
+    return {
+        "rank": 5,
+        "by_block_type": by_type,
+        "count": sum(by_type.values()),
+        "exact": True,
+    }
+
 def graphic_degree_one_dimension_lower_bound() -> dict:
     """Return a certified lower bound for dim A^1 of the graphic matroid of Q6.
 
@@ -261,19 +389,21 @@ def graphic_degree_one_dimension_lower_bound() -> dict:
         raise RuntimeError("low-rank flat enumeration unexpectedly truncated")
     rank_three = count_rank3_graphic_flats()
     rank_four = count_rank4_graphic_flats()
-    if not rank_three["exact"] or not rank_four["exact"]:
-        raise RuntimeError("rank-three/four flat count is not certified exact")
+    rank_five = count_rank5_graphic_flats()
+    if not rank_three["exact"] or not rank_four["exact"] or not rank_five["exact"]:
+        raise RuntimeError("rank-three/four/five flat count is not certified exact")
     counts = {row["rank"]: row["count"] for row in low}
     counts[3] = rank_three["count"]
     counts[4] = rank_four["count"]
-    known_flats = sum(counts[k] for k in (1, 2, 3, 4))
+    counts[5] = rank_five["count"]
+    known_flats = sum(counts[k] for k in (1, 2, 3, 4, 5))
     linear_relation_rank = 192 - 1
     return {
         "known_nonempty_proper_flats": known_flats,
         "linear_relation_rank": linear_relation_rank,
         "dimension_lower_bound": known_flats - linear_relation_rank,
         "exact": False,
-        "included_ranks": [1, 2, 3, 4],
+        "included_ranks": [1, 2, 3, 4, 5],
     }
 
 
@@ -287,6 +417,9 @@ def main() -> None:
     rank_four = count_rank4_graphic_flats()
     print(f"rank 4 (exact block count): {rank_four['count']}")
     print(f"rank 4 by block type: {rank_four['by_block_type']}")
+    rank_five = count_rank5_graphic_flats()
+    print(f"rank 5 (exact block count): {rank_five['count']}")
+    print(f"rank 5 by block type: {rank_five['by_block_type']}")
 
 
 if __name__ == "__main__":
