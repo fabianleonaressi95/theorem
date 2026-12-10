@@ -1,5 +1,11 @@
 """T238 exact genus-11 Johnson orientation-cover PSU collar."""
 from collections import defaultdict
+from pathlib import Path
+import sys
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from audits.q6_t229_orientation_double_cover import FACES, audit as t229_audit
 
 
