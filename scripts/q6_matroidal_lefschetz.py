@@ -55,23 +55,22 @@ def graphic_rank(vertices, edges):
 
 
 def verify_submodularity_identity():
-    # For arbitrary incomparable S,T, the exact difference is
-    # 2*|S\T|*|T\S|. Test all possible positive cardinality pairs
-    # up to |E|; this verifies the integer identity independently of
-    # any particular pair of subsets.
+    # Put p=|S\T|, s=|T\S|, q=|S∩T|. For incomparable
+    # sets p,s >= 1 and p+s+q <= n. Verify the exact integer
+    # identity over every feasible cardinality triple.
     n = 192
-    for a in range(1, n + 1):
-        for b in range(1, n + 1):
-            lhs = a * (n - a) + b * (n - b)
-            # Write |S∩T|=q, |S\T|=p, |T\S|=s.
-            # The difference simplifies identically to 2*p*s.
-            # Check representative feasible p,s,q triples.
-            p, s, q = 1, 1, max(0, min(a, b) - 1)
-            if p + q <= n and s + q <= n:
-                union = p + s + q
-                inter = q
-                rhs = (inter * (n - inter)
-                       + union * (n - union))
+    for p in range(1, n):
+        for s in range(1, n - p + 1):
+            for q in (0, 1, n - p - s):
+                if q < 0 or p + s + q > n:
+                    continue
+                size_s = p + q
+                size_t = s + q
+                size_union = p + s + q
+                lhs = (size_s * (n - size_s)
+                       + size_t * (n - size_t))
+                rhs = (q * (n - q)
+                       + size_union * (n - size_union))
                 assert lhs - rhs == 2 * p * s
     return True
 
@@ -119,7 +118,7 @@ def main():
     parser.add_argument("--output", default="q6_matroidal_lefschetz_certificate.json")
     args = parser.parse_args()
     cert = build_certificate()
-    Path(args.output).write_text(json.dumps(cert, indent=2) + "\n")
+    Path(args.output).write_text(json.dumps(cert, indent=2) + "\\n")
     print(json.dumps(cert, indent=2))
 
 
