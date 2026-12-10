@@ -109,7 +109,7 @@ def audit():
         dx = coords[w] - coords[v]
         alpha[ei, :] = (
             (responses[v] + responses[w]).T * dx / 2
-        )
+        ).T
 
     # Oriented simplicial coboundaries in the canonical sorted
     # vertex/edge/face orientations.
