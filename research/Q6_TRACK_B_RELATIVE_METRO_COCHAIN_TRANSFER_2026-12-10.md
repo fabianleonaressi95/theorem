@@ -1,6 +1,6 @@
 # Q6 Track B — exact cochain transfer into the relative métro
 
-**Status: EXACT_COCHAIN_MAP from the cubical Q6 two-skeleton through the face-centre fan and into \(T_U\). Metric isometry and prefix manifold/SDR claims remain OPEN.**
+**Status: EXACT_COCHAIN_MAP from the cubical Q6 two-skeleton through the face-centre fan and into \(T_U\). The archive displacement-to-edge line-integral map is implemented; archive-backed prefix ranks, metric/Hodge values and prefix manifold/SDR claims remain OPEN.**
 
 ## 1. Factor the transfer
 
@@ -56,11 +56,11 @@ This gives one common transfer and a nested 305-stage edge filtration. It does n
 
 ## 4. Application to the archived RGS modes
 
-Once the hash-identified archive arrays are loaded in the established FEEC edge order, set
+Once the hash-identified archive arrays are loaded, first interpret \(Q_{\rm tangent}J_A,Q_{\rm tangent}J_B\) as 64 vertex-major Cartesian nodal displacement fields. They are not edge cochains. Apply the oriented-edge line-integral map
 \[
-Y_A=Q_{\rm tangent}J_A,\qquad Y_B=Q_{\rm tangent}J_B.
+(\mathcal B_1u)_{(v,w)}=\tfrac12(u_v+u_w)\cdot(x_w-x_v)
 \]
-The actual métro frames are then \(I_1Y_A\) and \(I_1Y_B\), with no replacement by arbitrary three-planes or selected eigenvectors. The script accepts these \(192\times3\) matrices as input; it deliberately does not hard-code archive values.
+using the reconstructed point cloud and the archived edge orientation/order. This produces \(Y_A=\mathcal B_1Q_{\rm tangent}J_A\) and \(Y_B=\mathcal B_1Q_{\rm tangent}J_B\) in the 192-dimensional Q6 edge-cochain space. The actual métro frames are then \(I_1Y_A\) and \(I_1Y_B\), with no replacement by arbitrary three-planes or selected eigenvectors. The corrected nodal-to-edge map is implemented in scripts/audit_rgs_q6_anisotropic_triplets.py.
 
 **No metric-isometry claim:** \(E_\bullet\) is a cochain prolongation, not an asserted mass isometry. The exact FEEC excess identity from the intrinsic Q6 refinement cannot be transplanted to \(T_U\) without separately assembling and checking the relevant masses and commuting projections.
 
