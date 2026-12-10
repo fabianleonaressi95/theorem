@@ -30,6 +30,7 @@ class T239JohnsonSurfaceTransferTests(unittest.TestCase):
         self.assertEqual(self.result["projection_after_transfer"],
                          "2 * identity on C_*(Sigma_J; Z)")
         self.assertTrue(self.result["deck_involution_exchanges_all_cell_lifts"])
+        self.assertTrue(self.result["local_graph_covering_bijective_on_vertex_stars"])
 
     def test_scope_is_not_overclaimed(self):
         self.assertEqual(self.result["chain_group_maps_injective"], [True, True, True])
