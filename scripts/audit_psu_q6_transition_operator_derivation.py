@@ -85,7 +85,7 @@ def audit_sheet_exchange():
 
     assert all(sheet_swap(sheet_swap(x)) == x for x in carrier)
     orbits = orbit_partition(carrier, (sheet_swap, lift_c, lift_t))
-    assert orbits == Counter({2: 16, 4: 24})
+    assert orbits == Counter({4: 8, 8: 12})
     return {
         "carrier_size": len(carrier),
         "orbit_size_histogram": dict(sorted(orbits.items())),
