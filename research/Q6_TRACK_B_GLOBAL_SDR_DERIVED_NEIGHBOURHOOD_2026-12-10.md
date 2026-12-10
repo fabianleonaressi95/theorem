@@ -158,23 +158,25 @@ Both order homotopies fix the final target pointwise. This supplies more than an
 
 **Railway caveat.** Diagram (3.6) is in the barycentric derived triangulation. It does not by itself provide the railway's prescribed single vertex order on the vertices of an unsplit tabula, nor prove that every initial segment in a triangulation preserving that tabula has exactly this trace. The identification of the target in (3.6) with the precise \(U[W_r]\) in the chosen railway triangulation must still be made explicitly. No Condition (1) status is upgraded on this basis.
 
-## 4. Exact scope: auxiliary SDR, not railway Condition (1)
+## 4. Exact scope: auxiliary derived-neighbourhood theorem
 
-For the Track B 304-vertex order, the argument applies to **every** nonempty prefix, including the full prefix. It establishes, in one common subdivision:
+For the Track B 304-vertex order, the argument applies to **every** nonempty prefix, including the full prefix. It establishes, in one common barycentric derived triangulation:
 
 1. the star-union identity (2.1);
-2. the nestedness \(N_r\subseteq U\);
-3. regular-neighbourhood status of every \(N_r\);
-4. an explicit order-poset retraction (3.1);
-5. a strong deformation retraction (3.2), fixed on the target;
-6. naturality of the retractions under prefix inclusions.
+2. nestedness \(N_r\subseteq U\);
+3. regular-neighbourhood status of every derived \(N_r\) around \(\Gamma_r\);
+4. the explicit relative order retraction \(N_r(M)\searrow N_r(\Gamma)\);
+5. the second retraction \(N_r(\Gamma)\searrow\operatorname{sd}\Gamma_r\);
+6. naturality of these maps for the 304-prefix filtration;
+7. disjointness of closed stars for all non-adjacent tabula-vertex pairs.
 
-This is a proof of the global SDR part of Condition (1), provided the ambient-fullness assertion is admitted from the ambient facet audit cited below. The new finite audit checks all 46,056 tabula-vertex pairs and the actual 304-vertex order with all 303 proper prefix subcomplexes; the universal poset proof handles all ambient simplices without enumerating the very large \(S^6\) triangulation.
+This is an exact auxiliary PL theorem, conditional on the ambient-fullness assertion from the facet audit. It is **not yet a proof of railway Condition (1)**: the identification of the final target with the precise \(U[W_r]\), in a triangulation preserving the railway's ordered tabula vertices, has not been supplied. Nor has the complete railway diagram been checked for every prefix. The finite audit checks all 46,056 tabula-vertex pairs and the actual 304-vertex order with all 303 proper prefix subcomplexes; the universal poset proof handles all ambient simplices using the imported fullness premise.
 
 ## 5. Exact limits — not silently promoted
 
 This construction does **not** by itself certify:
 
+- the full railway Condition (1), including the exact (U[W_r]) and tabula-trace identifications in the railway triangulation;
 - Condition (2): that \(N_r\cap\partial U\) is the required regular neighbourhood in \(\partial U\);
 - Condition (3): terminal link pieces, their complements, and hereditary compatibility;
 - Conditions (5′)–(6′): the actual \(H_0\) and \(H_1\) maps of these exact \(N_r\) and complementary manifold pieces;
