@@ -248,3 +248,31 @@ The theorem and executable certificate are in
 - `tests/test_psu_q6_link_transfer_no_go.py`
 
 The finite tests certify the block involution, transfer-time probability, label-support invariance, and sector dimensions. The no-go is conditional on the common-charge scalar-link hypothesis; it does not rule out a more elaborate PSU matter sector.
+
+## 10. Regular six-involution holonomy criterion (10 December 2026)
+
+The necessary-and-sufficient finite criterion is now proved separately in
+`research/PSU_Q6_REGULAR_ACTION_HOLONOMY_CRITERION_2026-12-10.md`.
+If six source-derived permutations satisfy `s_i^2=1` and pairwise commute,
+they generate an elementary abelian group of order at most 64. Their action
+on the 64 labels is regular exactly when the 64 products
+`s_1^{e_1}...s_6^{e_6}` send one base label to 64 distinct labels.
+Equivalently, the word-orbit map from `F_2^6` to the physical label set is
+a bijection. In that case the action is necessarily conjugate to the
+translation action of `F_2^6`; this is a rigidity/classification result,
+not a derivation of the six generators from PSU.
+
+The criterion has two independent gates: (i) all 15 induced holonomy
+commutators are trivial and each induced map is involutive; (ii) the 64
+words act distinctly. A central phase in the full unitary commutator may
+be projectively invisible, but it must be retained until the matter
+representation is specified.
+
+The known `C`, `T_hex`, and sheet exchange still generate only an order-eight
+group on the doubled 128-state carrier and retain 20 orbits. They do not
+meet the regularity criterion. The 49 mixed modes remain in the full
+`1+7+7+49` carrier. A PSU-derived six-generator representation remains OPEN.
+
+Executable certificate:
+- `scripts/audit_psu_q6_regular_action_criterion.py`
+- `tests/test_psu_q6_regular_action_criterion.py`
