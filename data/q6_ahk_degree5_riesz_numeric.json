@@ -11,5 +11,7 @@
   "coefficient_scale_max_approx": "4.28504738563e16",
   "coefficients_certified": false,
   "interval_enclosures": false,
-  "warning": "High-precision quadrature and linear solve are not rigorous interval arithmetic. Residual is a linear-system backward check, not an enclosure of coefficient error. Coefficients are exploratory numerical values and must not be used as exact data."
+  "warning": "High-precision quadrature and linear solve are not rigorous interval arithmetic. Residual is a linear-system backward check, not an enclosure of coefficient error. CSV coefficients are rounded to approximately 12 significant digits; no certified digits are claimed.",
+  "stored_coefficient_significant_digits_approx": 12,
+  "linear_system_residual_refers_to": "unrounded internal 50-digit solve, not the rounded CSV coefficients"
 }
