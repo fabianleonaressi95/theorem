@@ -248,7 +248,7 @@ J_{u	o v}=kappaoperatorname{Im}
 (overline{psi_v}U_{uv}psi_u).
 	ag{12}
 ]
-Let (operatorname{div}J) use the convention that an oriented edge contributes (-J) at its tail and (+J) at its head. Direct expansion of (B_U^dagger B_U) gives
+Let (operatorname{div}J) use the convention that an oriented edge contributes (+J) at its tail and (-J) at its head. Direct expansion of (B_U^dagger B_U) gives
 [
 oxed{dot q+operatorname{div}J=0.}
 	ag{13}
