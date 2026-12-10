@@ -21,11 +21,14 @@ from collections import Counter
 from hashlib import sha256
 from itertools import combinations
 
-from scripts.audits.q6_ambient_link_prefix_suffix_h1 import (
-    GAMMA_VERTICES,
-    ORDER,
-    S6_FACETS,
-)
+try:
+    from .q6_ambient_link_prefix_suffix_h1 import (
+        GAMMA_VERTICES, ORDER, S6_FACETS,
+    )
+except ImportError:
+    from q6_ambient_link_prefix_suffix_h1 import (
+        GAMMA_VERTICES, ORDER, S6_FACETS,
+    )
 
 
 def equatorial_facets():
