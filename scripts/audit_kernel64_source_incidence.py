@@ -118,7 +118,7 @@ def audit(data: dict) -> dict:
         if any(v not in vertex_set for v in face):
             errors.append(f"square_faces[{i}] references unknown vertex")
             continue
-        cyc = [tuple(sorted((face[j], face[(j + 1) % 4])) for j in range(4)]
+        cyc = [tuple(sorted((face[j], face[(j + 1) % 4]))) for j in range(4)]
         missing = [e for e in cyc if e not in edges]
         if missing:
             errors.append(f"square_faces[{i}] uses non-edges: {missing!r}")
