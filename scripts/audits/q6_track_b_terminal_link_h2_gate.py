@@ -36,6 +36,40 @@ def graph_betti1(vertices, edges):
     return len(edges) - len(vertices) + components, components
 
 
+def exact_homology_2complex(vertices, edges, triangles):
+    """Return exact Q-homology ranks for a finite simplicial 2-complex."""
+    from sympy import QQ
+    from sympy.polys.matrices import DomainMatrix
+
+    vertices = set(vertices)
+    edges = tuple(sorted(e for e in edges
+                         if e[0] in vertices and e[1] in vertices))
+    edge_index = {e: i for i, e in enumerate(edges)}
+    triangles = tuple(sorted(t for t in triangles
+                             if all(v in vertices for v in t)))
+
+    # Boundary of [a,b,c], with a<b<c:
+    # [b,c] - [a,c] + [a,b]. All edge orientations are increasing.
+    entries = {}
+    for col, (a, b, c) in enumerate(triangles):
+        for edge, sign in (((b, c), 1), ((a, c), -1), ((a, b), 1)):
+            entries[(edge_index[edge], col)] = sign
+    rank_d2 = int(DomainMatrix.from_dok(
+        entries, (len(edges), len(triangles)), QQ
+    ).rank()) if triangles else 0
+
+    beta1_graph, components = graph_betti1(vertices, edges)
+    rank_d1 = len(vertices) - components
+    beta1 = len(edges) - rank_d1 - rank_d2
+    beta2 = len(triangles) - rank_d2
+    return {
+        "vertices": len(vertices), "edges": len(edges),
+        "triangles": len(triangles), "components": components,
+        "rank_d1_over_Q": rank_d1, "rank_d2_over_Q": rank_d2,
+        "beta1_over_Q": beta1, "beta2_over_Q": beta2,
+    }
+
+
 def link_graph(vertex, triangles):
     edges = set()
     vertices = set()
@@ -72,21 +106,30 @@ def main():
     remaining_edges = {e for e in edges if terminal not in e}
     remaining_triangles = {t for t in triangles if terminal not in t}
 
-    # The existing exact global prefix audit proves H1=0 for this 303-vertex
-    # induced prefix. Connectivity is checked independently here.
-    beta1, components = graph_betti1(remaining, remaining_edges)
-    assert components == 1
-    assert beta1 == 0
-
-    # Since this is a 2-complex with no 3-simplices, beta_2 is the Euler
-    # characteristic minus beta_0 plus beta_1.
+    # Compute H1 from the actual simplicial boundary map of the full
+    # 2-complex. A graph cycle-rank check alone is NOT H1 of a 2-complex.
+    deleted_homology = exact_homology_2complex(
+        remaining, remaining_edges, remaining_triangles
+    )
+    full_homology = exact_homology_2complex(
+        set(range(304)), edges, triangles
+    )
+    assert deleted_homology["components"] == 1
+    assert deleted_homology["rank_d2_over_Q"] == 829
+    assert deleted_homology["beta1_over_Q"] == 0
+    assert deleted_homology["beta2_over_Q"] == 101
+    assert full_homology["components"] == 1
+    assert full_homology["rank_d2_over_Q"] == 849
+    assert full_homology["beta1_over_Q"] == 0
+    assert full_homology["beta2_over_Q"] == 111
     chi_deleted = (len(remaining) - len(remaining_edges)
                    + len(remaining_triangles))
-    beta2_deleted = chi_deleted - components + beta1
     chi_full = 304 - 1152 + 960
-    beta2_full = chi_full - 1  # H1(full)=0, connected, and dim=2.
-    assert beta2_full == 111
-    assert beta2_deleted == 101
+    assert chi_deleted == 102 and chi_full == 112
+    components = deleted_homology["components"]
+    beta1 = deleted_homology["beta1_over_Q"]
+    beta2_deleted = deleted_homology["beta2_over_Q"]
+    beta2_full = full_homology["beta2_over_Q"]
 
     # Exact link graph of the terminal core vertex: subdivision of K_6.
     link_vertices, link_edges = link_graph(terminal, triangles)
@@ -114,7 +157,9 @@ def main():
         "frozen_order_last_vertex": terminal,
         "proper_terminal_prefix": 303,
         "full_republic": {
-            "chi": chi_full, "beta1_Q": 0, "beta2_Q": beta2_full
+            "chi": chi_full, "beta1_Q": full_homology["beta1_over_Q"],
+            "rank_d2_Q": full_homology["rank_d2_over_Q"],
+            "beta2_Q": beta2_full
         },
         "terminal_prefix": {
             "vertices": len(remaining),
@@ -122,6 +167,7 @@ def main():
             "triangles": len(remaining_triangles),
             "chi": chi_deleted,
             "components": components,
+            "rank_d2_Q": deleted_homology["rank_d2_over_Q"],
             "beta1_Q": beta1,
             "beta2_Q": beta2_deleted
         },
@@ -155,10 +201,12 @@ def main():
     print("Q6 TRACK B TERMINAL-LINK H2 GATE: PASS")
     print("f(Γ)=(304,1152,960); β2(Γ)=111")
     print("frozen final vertex=32; Γ−32 has f=(303,1131,930)")
-    print("β1(Γ−32)=0 and β2(Γ−32)=101")
+    print("rank_Q(∂2 Γ)=849; β1(Γ)=0; β2(Γ)=111")
+    print("rank_Q(∂2 (Γ−32))=829; β1(Γ−32)=0; β2(Γ−32)=101")
     print("lk_Γ(32)=sd(K6): 21 vertices, 30 edges, β1=10")
     print("all 64 core links: β1=10; all 240 centre links: β1=1")
     print("all 303 global H1 gates and 2000 local link cuts: PASS")
+    print("full and deleted H1 recomputed from exact rational ∂2 ranks")
     print("NECESSARY: terminal métro piece must carry β2=101;")
     print("the terminal complement/link must account for the 10 lost classes.")
     print("OPEN: geometric relative triangulation and literal star identities.")
