@@ -75,7 +75,7 @@ A/I_{\mathrm{NS}}=A
 \]
 is Gorenstein. Its socle is one-dimensional and concentrated in degree seven.
 
-**Status:** the implication above is **CONDITIONAL** on the exact ambient complex being an orientable rational homology 6-sphere and on using an actual l.s.o.p. for its Stanley–Reisner ring. The project's construction describes the ambient as a combinatorial S6, but this note does not substitute a fresh all-face link verification or a stored global f-vector for that construction.
+**Status:** the ambient combinatorial construction and its global f/h-vector and codimension-one incidence counts now have an **EXACT_COMBINATORIAL_CERTIFICATE** (script `scripts/audits/q6_ambient_s6_f_vector.py`). The Novik–Swartz algebraic conclusion remains **CONDITIONAL** on the stated homology-sphere and l.s.o.p. hypotheses; no l.s.o.p. matrix or Artinian quotient has yet been computed.
 
 ## 3. What must be checked on the actual repository triangulation
 
@@ -171,9 +171,11 @@ There is also a useful grading obstruction to an unqualified AHK identification.
 
 **CONDITIONAL:** If the frozen ambient triangulation is an orientable rational homology 6-sphere and \(\Theta\) is an l.s.o.p., its Artinian Stanley–Reisner reduction is already Gorenstein; the Novik–Swartz lower-socle correction vanishes.
 
-**OPEN:** the exact ambient triangulation/f-vector-to-h-vector data package, rational l.s.o.p. matrix, explicit quotient bases and multiplication matrices, the Adiprasito biased pairings, and the four S6 Lefschetz maps.
+**EXACT_CERTIFICATE:** ambient generator reconstruction, f-vector, h-vector, Euler characteristic, and codimension-one incidence.
 
-**Next computational task:** recover the exact ambient S6 generator and facet data from the repository, freeze the vertex order, compute the f/h-vector, and only then build the rational l.s.o.p. quotient. This is the correct route; do not build the algebra on the 304-vertex, 2-dimensional republic.
+**OPEN:** a coherent orientation/facet orientation export, explicit rational l.s.o.p. matrix, quotient bases and multiplication matrices, Adiprasito biased pairings, and the four S6 Lefschetz maps.
+
+**Next computational task:** build a rational 7×538 l.s.o.p. witness, verify the facet submatrices have rank seven, and compute the Artinian quotient degree by degree. Keep the l.s.o.p./quotient work separate from the already certified combinatorial f/h-vector.
 
 ## References
 
