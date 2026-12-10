@@ -225,6 +225,26 @@ def audit():
     assert DeltaA1.shape == (360, 360)
     assert G1 * DeltaA1 == DeltaA1.T * G1
 
+    # Resolve the full vertex-star contribution independently, rather than
+    # truncating it to pairs of edges that share a triangular face.
+    # For each vertex v, assemble the local divergence map from its incident
+    # edge fibers to the v-fiber, then form its metric adjoint product.
+    # This reproduces the complete d_A^0(d_A^0)^* block pattern.
+    vertex_star_term = DA0 * DA0_star
+    face_curl_term = DA1_star * DA1
+    assert DeltaA1 == vertex_star_term + face_curl_term
+
+    vertex_star_offdiag_pairs = set()
+    face_curl_offdiag_pairs = set()
+    for i in range(len(edges)):
+        for j in range(i + 1, len(edges)):
+            bi = vertex_star_term[4*i:4*i+4, 4*j:4*j+4]
+            bf = face_curl_term[4*i:4*i+4, 4*j:4*j+4]
+            if bi != sp.zeros(4, 4):
+                vertex_star_offdiag_pairs.add((edges[i], edges[j]))
+            if bf != sp.zeros(4, 4):
+                face_curl_offdiag_pairs.add((edges[i], edges[j]))
+
     # Rough connection Laplacian on the edge-adjacency graph (line graph
     # induced by the triangular faces). For adjacent edge-cells e,f with
     # common vertex z, transport from base(f) to base(e) along
@@ -285,6 +305,11 @@ def audit():
     assert len(all_incident_edge_pairs) == 20 * (9 * 8 // 2)
     assert len(edge_face_pairs) == 3 * len(faces)
     assert len(nonfacial_incident_pairs) == 540
+
+    assert vertex_star_offdiag_pairs == all_incident_edge_pairs
+    assert face_curl_offdiag_pairs == edge_face_pairs
+    assert len(vertex_star_offdiag_pairs) == 720
+    assert len(face_curl_offdiag_pairs) == 180
 
     # Independent local curvature candidate: sum (I-Hol_face) over
     # incident triangles, parallel-transported from the face basepoint
@@ -389,6 +414,11 @@ def audit():
         "rough_edge_adjacency_count": len(edge_face_pairs),
         "all_incident_edge_pair_count": len(all_incident_edge_pairs),
         "nonfacial_incident_edge_pair_count": len(nonfacial_incident_pairs),
+        "vertex_star_offdiag_pair_count": len(vertex_star_offdiag_pairs),
+        "vertex_star_support_matches_all_incident_pairs": vertex_star_offdiag_pairs == all_incident_edge_pairs,
+        "face_curl_offdiag_pair_count": len(face_curl_offdiag_pairs),
+        "face_curl_support_matches_face_pairs": face_curl_offdiag_pairs == edge_face_pairs,
+        "hodge_split_exact": DeltaA1 == vertex_star_term + face_curl_term,
         "nonfacial_hodge_witness_edges": [list(witness_e), list(witness_f)],
         "nonfacial_hodge_witness_block_nonzero": witness_block != sp.zeros(4, 4),
         "rough_laplacian_shape": list(Lrough.shape),
