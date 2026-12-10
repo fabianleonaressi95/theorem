@@ -96,15 +96,17 @@ This is the correct prefixwise survival gate. It is not a statement that the gat
 
 ## Theorem 4 — Positive Hodge mass and the six-by-six Gram block
 
-Let \(M_{1,r}\) be symmetric positive definite on \(C^1(N_r)\), and let \(Y_r=[Y_{A,r}\;Y_{B,r}]\). Then
+Let \(M_{1,r}\) be symmetric positive definite on \(C^1(N_r)\), and let \(Y_r=[Y_{A,r}\;Y_{B,r}]\). Define the sector Gram matrices
 \[
-G_r=Y_r^TM_{1,r}Y_r
+G_{A,r}=Y_{A,r}^TM_{1,r}Y_{A,r},\qquad
+G_{B,r}=Y_{B,r}^TM_{1,r}Y_{B,r},
 \]
-is positive definite if and only if \(\operatorname{rank}Y_r=6\). In that case its block decomposition
+and the joint Gram matrix \(G_r=Y_r^TM_{1,r}Y_r\). Then \(G_{A,r}\succ0\) iff \(\operatorname{rank}Y_{A,r}=3\), \(G_{B,r}\succ0\) iff \(\operatorname{rank}Y_{B,r}=3\), and \(G_r\succ0\) iff \(\operatorname{rank}Y_r=6\). On separately active sectors, set
 \[
-G_r=\begin{pmatrix}G_{AA,r}&G_{AB,r}\\G_{AB,r}^T&G_{BB,r}\end{pmatrix}
+Z_{A,r}=Y_{A,r}G_{A,r}^{-1/2},\qquad
+Z_{B,r}=Y_{B,r}G_{B,r}^{-1/2},\qquad Z_r=[Z_{A,r}\;Z_{B,r}].
 \]
-is positive definite, and the whitened joint frame \(Z_r=Y_rG_r^{-1/2}\) satisfies \(Z_r^TM_{1,r}Z_r=I_6\).
+Then each sector is individually mass-orthonormal, \(Z_{s,r}^TM_{1,r}Z_{s,r}=I_3\); the cross-sector mass block need not vanish.
 
 For a symmetric positive-semidefinite Hodge stiffness \(A_{1,r}\), the compressed Hodge block
 \[
@@ -113,11 +115,7 @@ For a symmetric positive-semidefinite Hodge stiffness \(A_{1,r}\), the compresse
 \]
 is positive semidefinite. The cross-block \(C_{AB,r}\) vanishes exactly when the two whitened sectors are orthogonal for the \(A_{1,r}\)-energy. This is distinct from orthogonality in the mass metric \(M_{1,r}\).
 
-**Proof.** For every \(c\in\mathbb R^6\),
-\[
-c^TG_rc=(Y_rc)^TM_{1,r}(Y_rc).
-\]
-Positive definiteness of \(M_{1,r}\) makes this strictly positive for every nonzero \(c\) exactly when \(Y_rc\ne0\) for every nonzero \(c\), which is equivalent to rank six. Whitening is direct. Positive semidefiniteness of the compression follows from \(q^T\mathscr H_rq=(Z_rq)^TA_{1,r}(Z_rq)\ge0\). The cross-block is zero precisely when every A-vector is energy-orthogonal to every B-vector. \(\square\)
+**Proof.** For every \(c\in\mathbb R^6\), \(c^TG_rc=(Y_rc)^TM_{1,r}(Y_rc)\). Positive definiteness of \(M_{1,r}\) makes this strictly positive for every nonzero \(c\) exactly when \(Y_r\) has trivial kernel, equivalently rank six. The same argument applies to each three-column sector. The stated sector whitening follows by construction. Positive semidefiniteness of the compression follows from \(q^T\mathscr H_rq=(Z_rq)^TA_{1,r}(Z_rq)\ge0\). The cross-block is zero precisely when every A-vector is energy-orthogonal to every B-vector. \(\square
 
 ## Theorem 5 — Exact energy-excess identity on the joint sector
 
