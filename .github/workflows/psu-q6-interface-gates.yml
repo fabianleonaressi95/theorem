@@ -1,9 +1,10 @@
-name: PSU Q6 interface gates
+name: PSU Q6 interface gates # includes exact G2c Gray-product torus certificate
 
 on:
   push:
     branches:
       - research/psu-topological-interface-2026-12-09
+      - research/psu-q6-g2b-geometry-2026-12-09
     paths:
       - "scripts/audits/psu_q6_interface_gates.py"
       - ".github/workflows/psu-q6-interface-gates.yml"
