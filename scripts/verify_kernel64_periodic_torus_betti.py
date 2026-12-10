@@ -123,7 +123,9 @@ def cylinder_strip(axis: int, transverse: int, fixed: tuple[int, int, int],
         indices[axis] = edge
         indices[transverse] = transverse_start
         square = (tuple(sorted((axis, transverse))), tuple(indices))
-        squares[square] = 1
+        # Correct the orientation when the varying axis is second in the
+        # canonical sorted pair used by boundary_of_cell.
+        squares[square] = 1 if axis < transverse else -1
     return squares
 
 
