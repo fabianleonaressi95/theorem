@@ -66,10 +66,11 @@
       "status": "OPEN",
       "ci_status": "UNKNOWN",
       "artifacts": [
-        "theorems/T167-q6-square-complex-4d-handlebody-thickening.md",
+        "scripts/audits/q6_global_split_port_handlebody_double.py",
+        "tests/test_q6_global_split_port_handlebody_double.py",
         "docs/Q6_PL_HANDLEBODY_DOUBLE_THEOREM.md"
       ],
-      "claim_scope": "Existing handlebody/double construction is not yet a frozen common triangulation for all star-prefix pieces and face-ring computations.",
+      "claim_scope": "The deterministic generator constructs the closed double and relative ambient triangulation, the exact induced 448-vertex/576-edge core, and a 448-vertex st-numbering. A canonical manifest with tetrahedron-set and order hashes is now emitted by the script; it is not admitted as a frozen dependency until the PR workflow runs and uploads the regression-tested certificate. The later star-union SDR identity remains outside A0.",
       "unlocks": [
         "A1"
       ]
@@ -379,6 +380,8 @@
   ],
   "ci_snapshot": {
     "as_of": "2026-12-10",
-    "policy": "No run IDs are asserted here. Populate only after querying the exact head SHA and jobs; queued jobs are not test evidence."
+    "head_branch": "docs/adiprasito-q6-proof-dependency-map",
+    "head_sha": "1f6ef1ab818c4e2946622d1c1669c11351a168ad",
+    "policy": "No successful run is asserted. Query the exact pull-request head and jobs; queued is not test evidence."
   }
 }
