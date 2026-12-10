@@ -1,6 +1,6 @@
 # T240 — Integral first-homology map of the Johnson orientation-cover transfer
 
-**Status:** OPEN pending the committed Smith-normal-form audit.  
+**Status:** EXACT_CERTIFICATE — exact integral Smith-normal-form audit passed.  
 **Depends on:** [T228](T228-nonorientable-johnson-surface.md), [T229](T229-orientation-double-cover.md), [T239](T239-johnson-surface-transfer-to-genus11-interface.md).  
 **Audit:** `audits/q6_t240_integral_h1_transfer_snf.py`.  
 **Tests:** `tests/test_q6_t240_integral_h1_transfer_snf.py`.
