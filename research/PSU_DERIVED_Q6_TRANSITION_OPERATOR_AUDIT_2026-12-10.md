@@ -276,3 +276,32 @@ meet the regularity criterion. The 49 mixed modes remain in the full
 Executable certificate:
 - `scripts/audit_psu_q6_regular_action_criterion.py`
 - `tests/test_psu_q6_regular_action_criterion.py`
+
+## 11. Topological rank obstruction for flat six-generator holonomy (10 December 2026)
+
+A new necessary condition has been proved in
+`research/PSU_Q6_HOLONOMY_TOPOLOGY_OBSTRUCTION_2026-12-10.md`.
+If the physical transitions are the holonomy image of a flat representation
+`pi_1(M) -> (Z_2)^6`, a regular action on all 64 Q6 labels forces the
+induced map
+`H_1(M; F_2) -> F_2^6` to be surjective. In particular,
+`dim H_1(M; F_2) >= 6`. This is a necessary topological gate, not a
+sufficient construction of the PSU generators.
+
+For the angular throat base `S^2), and also for the product worldvolume
+`R x S^2`, the first mod-two homology vanishes. Therefore flat holonomy
+along loops confined to this angular throat cannot generate a nontrivial
+`(Z_2)^6` regular action. The north/south Pin chart cocycle is not to be
+mistaken for six fundamental-group generators. This does not exclude a
+larger PSU configuration space, defects, non-flat sectors, or additional
+internal gauge degrees of freedom; their topology and connection must be
+specified independently.
+
+Exact GF(2) rank certificate:
+- `scripts/audit_psu_q6_holonomy_topology_obstruction.py`
+- `tests/test_psu_q6_holonomy_topology_obstruction.py`
+
+The CI workflow now runs this theorem audit and its tests. The full PSU
+configuration-space topology and a source-derived surjective holonomy
+representation remain **OPEN**. The decomposition
+`64=1+7+7+49` remains intact.
