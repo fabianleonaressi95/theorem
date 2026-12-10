@@ -422,7 +422,12 @@ def compute_certificate():
             "original_repository_64_to_188_geometric_intertwiner": "NUMERICALLY_VERIFIED",
             "transported_188D_operator_commutator": "NUMERICALLY_VERIFIED_WITHIN_CONSTRUCTED_BASIS_TRANSPORT",
             "raw_K0_commutator_in_unidentified_basis": "CONDITIONAL",
-            "radial_spin_transport": "NUMERICALLY_VERIFIED_FOR_DECLARED_KERRLIKE_METRIC",
+            "radial_spin_transport": {
+            "status": "NUMERICALLY_VERIFIED_FOR_DECLARED_KERRLIKE_METRIC",
+            "source": result["radial_spin_transport"]["source"],
+            "operator": result["radial_spin_transport"]["operator"],
+            "interface_block": "Hermitian and sheet-odd; scalar physical coupling remains OPEN",
+        },
         "continuum_non_equivariant_PSU_operator": "OPEN",
             "V6_to_relative_throat_coupling": "OPEN",
             "physical_validation": "NOT_CLAIMED",
