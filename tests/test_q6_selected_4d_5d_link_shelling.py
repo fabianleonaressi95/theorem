@@ -31,6 +31,14 @@ class Q6Selected4D5DLinkShellingTests(unittest.TestCase):
         index = ShellingIndex((*selected, bridge))
         self.assertIsNone(index.greedy_shelling_length(selected))
 
+    def test_incremental_extension_checks_each_new_simplex(self):
+        first = (0, 1, 2)
+        second = (0, 1, 3)
+        disconnected = (4, 5, 6)
+        index = ShellingIndex((first, second, disconnected))
+        self.assertEqual(index.extend_shelling_order((first,), {second}), (first, second))
+        self.assertIsNone(index.extend_shelling_order((first,), {disconnected}))
+
     def test_single_simplex_is_a_shelling(self):
         simplex = (0, 1, 2, 3, 4, 5)
         index = ShellingIndex((simplex,))
