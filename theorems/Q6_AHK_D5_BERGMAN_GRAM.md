@@ -200,3 +200,48 @@ The tests check the 126-monomial bijection, the inverse-Cartan gap form, its det
 - \`theorems/Q6_AHK_D5_RIESZ_EXPLICIT_BASIS.md\`, the canonical 126-element orbit-sum basis.
 - \`theorems/Q6_AHK_DEGREE5_EXACT_CHOW_VECTOR.md\`, the exact integer degree vector.
 - \`scripts/q6_ahk_degree5_bergman_gram.py\` and \`tests/test_q6_ahk_degree5_bergman_gram.py\`.
+
+
+## 8. Exact rational audit of the 30 face bases (follow-up)
+
+The face-base problem has now been reduced further, without promoting an unevaluated
+integral to a certified number. The new module
+`scripts/q6_ahk_degree5_face_base_integrals.py` enumerates all 30 nonempty proper
+coordinate subsets (J\subsetneq\{1,\ldots,5\}), computes each principal
+matrix (C_J), its determinant and inverse **exactly over \\(\\mathbb Q\\)**,
+and records the corresponding Gaussian correlation matrix.
+
+The identity used is
+\[
+M_J(0)=\frac{(2\pi)^{|J|/2}}{\sqrt{\det C_J}}\,
+\Pr(Y_J>0),\qquad Y_J\sim N(0,C_J^{-1}).
+\]
+For dimensions 1, 2 and 3, the centered Gaussian orthant probabilities are
+given by the exact formulas
+\[
+P_1=\tfrac12,\quad
+P_2=\tfrac14+\frac{\arcsin\rho_{12}}{2\pi},\quad
+P_3=\tfrac18+\frac{\arcsin\rho_{12}+\arcsin\rho_{13}
++\arcsin\rho_{23}}{4\pi}.
+\]
+Thus 25 of the 30 face bases have explicit arcsine expressions once their
+exact rational correlation data are substituted. The five dimension-four
+faces still require their four-variate centered Gaussian orthant probabilities;
+these are **not** replaced by unvalidated floating-point values.
+
+The reflection (i\mapsto6-i) preserves (C) and identifies face integrals.
+It reduces the 30 bases to 18 distinct symmetry representatives, distributed
+as 3, 6, 6, 3 in dimensions 1 through 4. In particular, only three inequivalent
+four-dimensional orthant bases remain. This is a genuine reduction of the
+certification workload, not a completion of it.
+
+Run the exact rational audit and its tests:
+\[
+\texttt{python -m unittest tests.test\_q6\_ahk\_degree5\_face\_base\_integrals}
+\]
+\[
+\texttt{python -m scripts.q6\_ahk\_degree5\_face\_base\_integrals}
+\]
+The status remains **OPEN** for the three inequivalent 4D orthant probabilities,
+the interval propagation to the 1,001 moments, and the 126-coordinate Riesz
+solve. No numerical Riesz coefficients are introduced by this change.
