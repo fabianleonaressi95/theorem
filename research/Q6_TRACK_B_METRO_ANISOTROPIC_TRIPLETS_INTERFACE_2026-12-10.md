@@ -92,16 +92,28 @@ the simplicial cochain restriction. Once the neighborhoods and inclusions are ac
 \]
 This identity is not inferred from a vertex-link screen.
 
-A further map \(\mathcal I_1:C^1(Q6)\to C^1(T_U)\) is still required. The
-relative métro is built on a 538-vertex combinatorial 6-sphere and its
-304-vertex republic; the archive displacement field is defined on a separate
-64-point Q6 embedding. No vertex map, geometric realization of the 538
-ambient vertices in the same point cloud, or compatible Whitney transfer
-between these objects is currently certified. Therefore \(\mathcal I_1\)
-must not be inferred from equal dimensions or from the star-union identities.
-If such a map is constructed, the prefix frames are
+The missing transfer is now constructed as the composite
 \[
-Y_{s,r}=\rho_{1,r}\mathcal I_1Y_s,\qquad s=A,B.
+C^\bullet(Q_6^{(2)})\xrightarrow{E_\bullet}
+C^\bullet(\Gamma)\xrightarrow{r^*}C^\bullet(T_U),
+\qquad I_\bullet=r^*E_\bullet.
+\]
+The map \(E_\bullet\) is the cubical-to-face-centre-fan Whitney
+extension: it keeps cube-edge cochains, assigns the exact dyadic Whitney
+integrals to centre-to-corner radial edges, averages corner values at each
+square centre, and assigns one quarter of each square 2-cochain to each
+oriented fan triangle. Its two cochain identities are checked with zero
+defect. The simplicial map \(r:T_U\to\Gamma\) fixes the 304 republic
+vertices and sends each midpoint of a cross-edge \(ab\), with
+\(a\in\Gamma\), to \(a\). Every staircase simplex maps into
+its parent republic triangle, so \(r\) is simplicial and \(r^*\)
+is an exact cochain map.
+
+Thus \(I_1\) is now an explicit cochain prolongation from the archived
+192-edge Q6 order into the common relative triangulation. It is not asserted
+to be a mass isometry. The prefix frames are
+\[
+Y_{s,r}=\rho_{1,r}I_1Y_s,\qquad s=A,B.
 \]
 For each prefix, compute
 \[
