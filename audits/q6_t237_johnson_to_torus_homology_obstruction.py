@@ -1,5 +1,12 @@
 """T237 exact no-go: Johnson surface H1 cannot inject into torus-interface H1."""
 
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from audits.q6_t228_nonorientable_johnson_surface import audit as audit_t228
 from audits.q6_t235_cellular_psu_throat_target import audit as audit_t235
 
