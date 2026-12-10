@@ -1,7 +1,7 @@
 # Track B métro: anisotropic RGS triplets as transported cochain sectors
 
 **Date:** 2026-12-10  
-**Status:** exact relative triangulation, 305 star-union identities, and cubical-Q6-to-T_U cochain transfer CONSTRUCTED; archive-backed rank six persists on all 304 nonempty prefixes; metric/Hodge and prefix PL manifold/SDR gates OPEN.
+**Status:** exact relative triangulation, 305 star-union identities, and cubical-Q6-to-T_U cochain transfer CONSTRUCTED. The archive displacement-to-edge line-integral map is implemented. Archive-backed prefix rank replay, metric/Hodge values, and prefix PL manifold/SDR gates remain OPEN.
 
 ## 1. Correct object
 
@@ -127,21 +127,7 @@ Z_{s,r}=Y_{s,r}G_{s,r}^{-1/2}
 \]
 and form \(H_{s,r},D_{s,r},C_{AB,r}\) by the formulas in §2 using the actual prefix Hodge matrix \(A_{1,r}\).
 
-The corrected archive replay has now been run through all 305 restrictions.
-The Q6 edge frames have ranks \((3,3,6)\), and on \(T_U\) all 304 nonempty
-prefixes retain
-\[
-\operatorname{rank}Y_{A,r}=3,\quad
-\operatorname{rank}Y_{B,r}=3,\quad
-\operatorname{rank}[Y_{A,r}\mid Y_{B,r}]=6.
-\]
-The first active stage is \(r=1\) (7,892 edges). Across the nonempty prefixes,
-the minimum singular values in the stored edge-coordinate norm are 2.41117
-(A), 2.08007 (B), and 1.67395 (joint); maximum joint condition number 4.03137.
-This is a **NUMERIC rank-preservation certificate**, not a Hodge or
-anisotropy-preservation theorem. The hash-identified replay and detailed
-limitations are documented in
-Q6_TRACK_B_RELATIVE_METRO_COCHAIN_TRANSFER_2026-12-10.md.
+The executable transfer can now construct the transported frame from the corrected archive line-integral cochains. However, the current branch does not contain a hash-identified output artifact for the 305-prefix replay (ranks, singular values, and condition numbers). Therefore the numerical assertion that all 304 nonempty prefixes retain joint rank six is **OPEN**, not certified by the presence of the transfer code or by synthetic unit tests. The next required artifact is a deterministic archive-backed report recording source hashes, edge-order checks, all 305 ranks, singular values, and the first active prefix.
 
 The prefix audit must report, without silently dropping a sector:
 1. rank and smallest eigenvalue of each \(G_{s,r}\);
@@ -240,8 +226,4 @@ This document does **not** claim:
 - the boundary-trace, terminal-link, or actual \(H^0,H^1\) inclusion conditions;
 - a continuum limit, a new representation, or a proof of Adiprasito's Theorem 9.2.
 
-The geometric/cochain bridge and the 305 coordinate restrictions are now
-constructed, and the archive-backed six-dimensional frame rank is preserved
-on every nonempty prefix. The remaining targets are the actual prefix
-Hodge/mass assembly and the PL manifold, collapse, boundary, terminal-link,
-and homology gates. Link screens remain subordinate diagnostics.
+The geometric/cochain transfer and the combinatorial 305-stage edge filtration are constructed. The archive-backed prefix rank replay is still OPEN, as are actual prefix Hodge/mass assembly and the PL manifold, collapse, boundary, terminal-link, and homology gates. Link screens remain subordinate diagnostics.
