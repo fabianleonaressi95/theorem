@@ -2,7 +2,7 @@
 
 Date: 2026-12-10
 
-**Status:** `EXACT_CERTIFICATE` for the covariant variational system, the six antisymmetric constraints, and the component-by-component reduction of all ten symmetric tetrad equations on the diagonal \(T^2\) ansatz. `OPEN` for the degenerate branch, perturbative stability, and microscopic PSU identification.
+**Status:** `EXACT_CERTIFICATE` for the covariant variational system, the six antisymmetric constraints, and the component-by-component reduction of all ten symmetric tetrad equations on the diagonal \(T^2\) ansatz. `OPEN` for the residual degenerate subbranch (C_0=V_0=V_{phi0}=0), its higher-order/global completion, full perturbation stability, and microscopic PSU identification.
 
 ## 1. Convention audit: the sign is fixed
 
@@ -229,6 +229,76 @@ matter. The only loophole within this action and even ansatz is the
 degenerate branch \(C(\phi_0)=0\), which also requires \(V(\phi_0)=0\)
 and needs a separate constraint/strong-coupling analysis.
 
+### Degenerate branch \(C(\phi_0)=0\): exact second-order throat-jet test
+
+At the throat, the radial constraint gives \(V(\phi_0)=0\). The scalar
+equation gives
+\[
+q:=\phi''(0)=V_{,\phi}(\phi_0).
+\]
+Write the smooth-even expansions
+\[
+\phi=\phi_0+\frac12q\,l^2+O(l^4),\quad
+A=\alpha l+O(l^3),\quad a=\beta l+O(l^3),\quad
+b=\gamma l+O(l^3),
+\]
+and, since \(C(\phi_0)=0\),
+\[
+C(l)=c_2l^2+O(l^4),\qquad
+c_2=F_{,\phi}(\phi_0)q.
+\]
+The coefficients of \(l^2\) in \(E^t{}_t=E^x{}_x=E^y{}_y=0\) are
+\[
+\begin{aligned}
+3c_2(\beta+\gamma)-q^2&=0,\\
+3c_2(\alpha+\gamma)-q^2&=0,\\
+3c_2(\alpha+\beta)-q^2&=0.
+\end{aligned}
+\]
+If \(q\ne0\), these equations require \(c_2\ne0\) and force
+\[
+\boxed{\alpha=\beta=\gamma=\frac{q^2}{6c_2}.}
+\]
+But for the prescribed two-torus profile,
+\[
+\beta=\frac1{r_0^2},\qquad
+\gamma=\frac1{r_0(R+r_0)},\qquad
+\beta-\gamma=\frac{R}{r_0^2(R+r_0)}>0.
+\]
+Therefore the degenerate branch with
+\(V_{,\phi}(\phi_0)\ne0\) is also excluded for this fixed anisotropic
+\(T^2\) throat. The only remaining smooth-even degenerate subbranch has
+\[
+\boxed{C(\phi_0)=V(\phi_0)=V_{,\phi}(\phi_0)=0.}
+\]
+This is a local jet obstruction only. It does not prove that the last
+subbranch has a global solution; higher-order equations and boundary
+conditions remain OPEN.
+
+### Perturbative meaning of \(C(\phi_0)=0\)
+
+At the throat \(A=a=b=0\), so the background Weitzenböck torsion tensor
+vanishes there. The torsion scalar is quadratic in torsion; consequently
+its first variation about that point vanishes:
+\[
+\overline{T^\rho{}_{\mu\nu}}(0)=0,\qquad
+\delta\mathbb T^{(1)}(0)=0.
+\]
+Also smooth-evenness gives \(C(\phi_0)=0\) and \(C'(0)=0\). Freezing the
+background coefficients at the throat, the principal two-derivative
+tensor perturbation term is therefore multiplied by
+\[
+Q_T(0)\propto f_{\mathbb T}(0)=C(\phi_0)=0.
+\]
+The scalar's canonical kinetic term does not restore the missing
+transverse-traceless graviton kinetic term. Thus the quadratic tensor
+kinetic operator loses rank at the throat. This is an exact local
+degeneracy of the quadratic theory, not merely a sign change. Nonlinear
+terms may then dominate arbitrarily close to the throat; calling this
+"strong coupling" is the standard diagnosis, but its scale and the full
+constraint structure require a dedicated higher-order perturbation
+calculation. No stable or weakly coupled completion is established.
+
 ### Component-level certificate
 
 The reproducible audit constructs \(T^\rho{}_{\mu\nu}\), \(K^\rho{}_{\mu\nu}\),
@@ -249,7 +319,7 @@ python -m unittest tests.test_psu_scalar_torsion_full_components
 - The corrected reduced equations follow from direct one-dimensional variation and are consistent with the scalar equation.
 - The full symmetric tetrad equations have now been evaluated component by component: all six off-diagonal equations vanish, three diagonal equations reproduce the gauge-fixed variation, and the fourth is the radial Hamiltonian constraint. The constraint is retained explicitly.
 - No regular two-ended solution \(N(l),\phi(l)\) has yet been constructed.
-- No perturbation analysis has been done. In particular, \(M^2+2F>0\) is at most a necessary tensor-kinetic sign condition in this normalization; it is not a proof of scalar stability, absence of ghosts, hyperbolicity, or absence of strong coupling.
+- The residual degenerate branch has a vanishing local quadratic tensor kinetic coefficient at the throat. This establishes loss of the linear tensor kinetic operator there; the nonlinear strong-coupling scale, scalar/vector perturbations, constraints, and hyperbolicity remain to be calculated.
 - The model is a test scalar–torsion completion, not a derived microscopic PSU–Anti-Twin action. No Q6 coupling is inferred.
 
 ## 8. Reproducibility
@@ -259,6 +329,8 @@ python scripts/audit_psu_scalar_torsion_minisuperspace.py
 python -m unittest tests.test_psu_scalar_torsion_minisuperspace
 python scripts/audit_psu_covariant_scalar_torsion.py
 python -m unittest tests.test_psu_covariant_scalar_torsion
+python scripts/audit_psu_scalar_torsion_full_components.py
+python -m unittest tests.test_psu_scalar_torsion_full_components
 \`\`\`
 
 | Claim | Status |
