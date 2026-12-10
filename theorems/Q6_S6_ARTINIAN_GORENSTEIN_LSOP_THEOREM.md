@@ -64,7 +64,9 @@ A combinatorial sphere is Cohen–Macaulay over (mathbb Q). Since (Theta) is an 
 ]
 and (A_j=0) for (j>7).
 
-This is a theorem-level dimension statement; the explicit quotient bases and multiplication tables have not yet been materialized.
+The degree-two component is additionally certified by an exact modular-rank witness. In the 9,826-element degree-two face-ring basis, the 3,766 columns of the parameter-relation matrix have rank at least 3,745 modulo (p=1,000,003). The Cohen–Macaulay Hilbert bound gives rank at most (9,826-6,081=3,745) over (mathbb Q). Therefore the rational relation rank is exactly 3,745 and (dim_{mathbb Q}A_2=6,081). The deterministic pivot-pair digest is `277ca6be5fed947fa968dadca20d1c6cfedfc812640932ef05af41b90de11fae`.
+
+This is a theorem-level dimension statement, with an independent modular certificate in degree two; explicit quotient bases and multiplication tables in all degrees have not yet been materialized.
 
 ## 4. Gorenstein consequence from Novik–Swartz
 
@@ -86,8 +88,9 @@ Thus the standard Artinian face-ring reduction for this explicit S6 has a proved
 
 - Ambient f/h-vector and codimension-one incidence: `scripts/audits/q6_ambient_s6_f_vector.py`.
 - Rational l.s.o.p. and all facet determinants: `scripts/audits/q6_ambient_s6_lsop.py`.
+- Degree-two parameter-relation rank and quotient dimension: `scripts/audits/q6_ambient_s6_artinian_degree2.py`.
 - Matrix: `data/q6_s6_lsop_vandermonde_7x538.csv`.
-- Regression tests: `tests/test_q6_ambient_s6_f_vector.py`, `tests/test_q6_ambient_s6_lsop.py`.
+- Regression tests: `tests/test_q6_ambient_s6_f_vector.py`, `tests/test_q6_ambient_s6_lsop.py`, `tests/test_q6_ambient_s6_artinian_degree2.py`.
 - GitHub Actions run [48539895976](https://github.com/fabianleonaressi95/theorem/actions/runs/48539895976): both exact audits passed; 5 regression tests passed.
 
 ## 6. Logical boundary: what remains OPEN
