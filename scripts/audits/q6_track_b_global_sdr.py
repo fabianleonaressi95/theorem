@@ -75,7 +75,7 @@ def build_report():
                for row in rows)
 
     return {
-        "status": "EXACT_CERTIFICATE_TRACK_B_ALL_PREFIX_SDR_INPUT",
+        "status": "AUDIT_INPUT_ONLY_TRACK_B_DERIVED_SDR",
         "ambient": "M = combinatorial S6; Gamma is the full 304-vertex republic",
         "construction": "N_W = union_{w in W} closed_star_{sd M}(b_{ {w} })",
         "retraction": "rho_W(sigma) = sigma intersect W on the face poset",
@@ -91,8 +91,10 @@ def build_report():
         },
         "all_prefixes": rows,
         "scope": (
-            "Certifies the actual republic filtration and the hypotheses of "
-            "the universal poset SDR proof. Does not certify boundary traces, "
+             "Audits only the actual republic filtration and finite inputs to "
+            "the auxiliary poset SDR lemma. Does not certify railway "
+            "Condition (1), the U[W] induced-subcomplex identification, "
+            "the tabula trace N_W Delta, boundary traces, "
             "terminal complementary links, actual ambient-piece H1 maps, "
             "envelope identity, or Theorem 9.2."
         ),
@@ -102,5 +104,5 @@ def build_report():
 if __name__ == "__main__":
     report = build_report()
     print(json.dumps(report, indent=2))
-    print("Q6 TRACK B GLOBAL SDR INPUT AUDIT: PASS")
-    print("303 proper prefixes; common derived-neighbourhood SDR theorem applies")
+    print("Q6 TRACK B DERIVED-SDR INPUT AUDIT: PASS (auxiliary input only)")
+    print("303 proper prefixes audited; this is not a railway Condition (1) certificate")
