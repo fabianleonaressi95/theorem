@@ -22,6 +22,40 @@ def _spd_inverse_sqrt(g, floor):
         raise ValueError(f"Gram matrix is not positive definite: lambda_min={w.min():.6e}")
     return (v / np.sqrt(w)[None, :]) @ v.T, w
 
+def anisotropy_persistence_bound(reference_h, current_h, *, tolerance=1e-12):
+    """Certify non-isotropy relative to a fixed archive-coefficient gauge.
+
+    The certificate is conditional on both matrices being expressed in the
+    same declared coefficient gauge. It uses
+      ||dev(H_r)||_F >= ||dev(H_*)||_F - ||dev(H_r-H_*)||_F.
+    """
+    href, hcur = _sym(reference_h), _sym(current_h)
+    if href.shape != (3, 3) or hcur.shape != (3, 3):
+        raise ValueError("anisotropy persistence requires two 3x3 matrices")
+    identity = np.eye(3)
+    dev_ref = href - np.trace(href) / 3.0 * identity
+    delta = hcur - href
+    dev_delta = delta - np.trace(delta) / 3.0 * identity
+    dev_norm = float(np.linalg.norm(dev_ref, "fro"))
+    perturbation = float(np.linalg.norm(dev_delta, "fro"))
+    lower = dev_norm - perturbation
+    eig_ref = np.linalg.eigvalsh(href)
+    spectral_gap = float(eig_ref[-1] - eig_ref[0])
+    delta_op = float(np.linalg.norm(delta, 2))
+    gap_lower = spectral_gap - 2.0 * delta_op
+    return {
+        "status": "CERTIFIED_NONISOTROPIC" if lower > tolerance else "NOT_CERTIFIED",
+        "reference_deviatoric_frobenius": dev_norm,
+        "deviatoric_perturbation_frobenius": perturbation,
+        "deviatoric_norm_lower_bound": lower,
+        "reference_spectral_spread": spectral_gap,
+        "twice_operator_perturbation": 2.0 * delta_op,
+        "spectral_spread_lower_bound": gap_lower,
+        "tolerance": float(tolerance),
+        "comparison_gauge": "fixed archive coefficient gauge; symmetric mass whitening",
+    }
+
+
 def _relative_defect(lhs, rhs):
     lhs, rhs = np.asarray(lhs, dtype=float), np.asarray(rhs, dtype=float)
     return float(np.linalg.norm(lhs-rhs, "fro") /
@@ -138,6 +172,29 @@ def audit_prefixes(y_coarse, transfer_1, prefixes, *, expected_prefixes=305,
         else:
             row["joint_status"] = "JOINT_SECTOR_DEGENERATE"
         rows.append(row)
+    # Compare each sector to its first active prefix in the declared
+    # symmetric-whitened archive coefficient gauge. This is a perturbation
+    # certificate, not a claim that the Hodge matrices are invariant.
+    for sector in ("A", "B"):
+        reference = next((x for x in rows if x[sector].get("status") == "ACTIVE"), None)
+        if reference is None:
+            for x in rows:
+                x.setdefault("anisotropy_persistence", {})[sector] = {
+                    "status": "OPEN_NO_ACTIVE_REFERENCE"
+                }
+            continue
+        href = np.asarray(reference[sector]["H"], dtype=float)
+        for x in rows:
+            if x[sector].get("status") != "ACTIVE":
+                result = {"status": "OPEN_SECTOR_DEGENERATE"}
+            else:
+                result = anisotropy_persistence_bound(
+                    href, np.asarray(x[sector]["H"], dtype=float),
+                    tolerance=1e-12,
+                )
+            x.setdefault("anisotropy_persistence", {})[sector] = {
+                **result, "reference_prefix_index": reference["prefix_index"]
+            }
     active = [x["prefix_index"] for x in rows if x["joint_status"] == "JOINT_RANK_SIX"]
     statuses = [x["cochain_restriction"]["status"] for x in rows]
     return {"status": "FINITE_INPUT_AUDIT_ONLY", "prefix_count": len(rows),
