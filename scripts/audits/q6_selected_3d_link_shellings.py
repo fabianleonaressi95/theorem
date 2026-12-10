@@ -297,7 +297,6 @@ def audit_selected_3d_link_shellings():
                         if v in previous_vertices and not any(v in t for t in shared_triangles):
                             lower_intersection_ok = False
                             break
-                if patch is False or (patch == "sphere" and index != len(all_tetra) - 1) or not lower_intersection_ok:
                 if (
                     patch is False
                     or (patch == "sphere" and index != len(all_tetra) - 1)
