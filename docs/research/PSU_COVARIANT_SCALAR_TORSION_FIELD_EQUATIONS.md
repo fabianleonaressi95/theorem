@@ -135,17 +135,92 @@ hence
 \]
 If \(M^2+2F_0=0\), these equations instead force \(V_0=0\); the coefficient of the tensor kinetic operator degenerates at the throat, so this branch is not accepted without a separate constraint and strong-coupling analysis.
 
-## 6. What is now established, and what is not
+
+## 6. Full component reduction of the ten symmetric tetrad equations
+
+Set
+\[
+C(\phi)=M^2+2F(\phi),\qquad C'=2F_{,\phi}\phi'.
+\]
+For the field equation (44) of Hohmann–Järv–Ualikhanova, with
+\(f=C\mathbb T-2V\) and \(Z=-1\), direct contraction of the
+superpotential and the Levi–Civita divergence gives the four mixed
+diagonal components
+\[
+\boxed{\begin{aligned}
+E^t{}_t={}&C(a'+a^2+b'+b^2+ab)+C'(a+b)-V-\tfrac12\phi'^2,\\
+E^l{}_l={}&C[A(a+b)+ab]-V+\tfrac12\phi'^2,\\
+E^x{}_x={}&C(A'+A^2+b'+b^2+Ab)+C'(A+b)-V-\tfrac12\phi'^2,\\
+E^y{}_y={}&C(A'+A^2+a'+a^2+Aa)+C'(A+a)-V-\tfrac12\phi'^2.
+\end{aligned}}
+\]
+The six off-diagonal symmetric components vanish identically:
+\[
+E_{tl}=E_{tx}=E_{ty}=E_{lx}=E_{ly}=E_{xy}=0.
+\]
+The six antisymmetric components are not counted again here: they are
+precisely the flat-spin-connection constraints of Section 4, already
+verified to vanish for the radial scalar and this diagonal coframe.
+
+The three equations obtained by varying \(N,H_1,H_2\) after imposing
+\(g_{ll}=1\) agree respectively with
+\[
+E^t{}_t=0,\qquad E^x{}_x=0,\qquad E^y{}_y=0.
+\]
+There is, however, a fourth diagonal equation:
+\[
+\boxed{E^l{}_l=C[A(a+b)+ab]-V+\tfrac12\phi'^2=0.}
+\]
+It is the radial Hamiltonian constraint. It is absent from the gauge-fixed
+one-dimensional variation because \(g_{ll}=1\) was imposed before
+variation. It must be imposed as a constraint on initial/throat data; the
+three gauge-fixed metric equations alone are not a complete list of the
+four diagonal tetrad equations.
+
+This constraint is related to the other equations by radial
+diffeomorphism invariance. Writing \(\mathcal E_\phi\) for the scalar
+Euler–Lagrange residual, the exact radial identity is
+\[
+\boxed{
+(E^l{}_l)' +(A+a+b)E^l{}_l
+-AE^t{}_t-aE^x{}_x-bE^y{}_y
+=\phi'\mathcal E_\phi.
+}
+\]
+Thus, when the scalar equation and the other three diagonal equations
+hold,
+\[
+(NH_1H_2 E^l{}_l)'=0.
+\]
+The radial constraint is a first integral, not an additional propagating
+degree of freedom. Its integration constant must nevertheless be fixed
+to zero by the constraint on admissible initial data (or by a boundary
+condition that forces it to vanish); it cannot simply be dropped.
+
+### Component-level certificate
+
+The reproducible audit constructs \(T^\rho{}_{\mu\nu}\), \(K^\rho{}_{\mu\nu}\),
+\(S_\rho{}^{\mu\nu}\), the symmetric superpotential divergence, and the
+quadratic torsion contraction from the definitions, then evaluates all
+16 components of the symmetric field equation. It checks the six
+off-diagonal zeros, all four diagonal formulae, and the radial Bianchi
+identity. Run:
+\`\`\`bash
+python scripts/audit_psu_scalar_torsion_full_components.py
+python -m unittest tests.test_psu_scalar_torsion_full_components
+\`\`\`
+
+## 7. What is now established, and what is not
 
 - The covariant action, tetrad equations, scalar equation, and flat-spin-connection equation are specified with one consistent torsion convention.
 - The antisymmetric/connection equation is checked and vanishes on the diagonal radial ansatz. This is not an omitted equation.
 - The corrected reduced equations follow from direct one-dimensional variation and are consistent with the scalar equation.
-- The full symmetric tetrad equations still have to be evaluated component by component on the ansatz and compared with the reduced equations. The reduced variation alone does not certify that all off-diagonal tetrad equations vanish.
+- The full symmetric tetrad equations have now been evaluated component by component: all six off-diagonal equations vanish, three diagonal equations reproduce the gauge-fixed variation, and the fourth is the radial Hamiltonian constraint. The constraint is retained explicitly.
 - No regular two-ended solution \(N(l),\phi(l)\) has yet been constructed.
 - No perturbation analysis has been done. In particular, \(M^2+2F>0\) is at most a necessary tensor-kinetic sign condition in this normalization; it is not a proof of scalar stability, absence of ghosts, hyperbolicity, or absence of strong coupling.
 - The model is a test scalar–torsion completion, not a derived microscopic PSU–Anti-Twin action. No Q6 coupling is inferred.
 
-## 7. Reproducibility
+## 8. Reproducibility
 
 \`\`\`bash
 python scripts/audit_psu_scalar_torsion_minisuperspace.py
@@ -160,7 +235,8 @@ python -m unittest tests.test_psu_covariant_scalar_torsion
 | Covariant tetrad/scalar/spin-connection variational equations | \`EXACT_CERTIFICATE\` (general variational identities) |
 | Antisymmetric constraint on radial diagonal ansatz | \`EXACT_CERTIFICATE\` |
 | Corrected reduced Euler–Lagrange equations | \`EXACT_CERTIFICATE\` |
-| Full component reduction of all symmetric tetrad equations | \`OPEN\` |
+| Full component reduction of all symmetric tetrad equations | \`EXACT_CERTIFICATE\` |
+| Radial Hamiltonian constraint imposed in a global solution | \`OPEN\` |
 | Regular two-ended solution and stability | \`OPEN\` |
 | Microscopic PSU–Anti-Twin identification | \`OPEN\` |
 
