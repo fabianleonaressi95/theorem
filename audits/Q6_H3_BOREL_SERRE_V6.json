@@ -23,8 +23,24 @@
   },
   "action_conventions": {
     "signed_reflections": {
-      "fiber_cohomology_dimensions": [1,6,15,20,15,6,1],
-      "E2_p0_dimensions_q0_to_q6": [0,0,0,0,0,0,0],
+      "fiber_cohomology_dimensions": [
+        1,
+        6,
+        15,
+        20,
+        15,
+        6,
+        1
+      ],
+      "E2_p0_dimensions_q0_to_q6": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
       "E2_positive_p_columns": "0 for every p>0 and q",
       "differentials": "all zero; every E2 term is zero",
       "transgressions": "all zero; no source or target classes",
@@ -32,8 +48,24 @@
       "associated_graded_total_cohomology": "zero in every total degree"
     },
     "flip_translations_trivial_on_H1": {
-      "fiber_cohomology_dimensions": [1,6,15,20,15,6,1],
-      "E2_p0_dimensions_q0_to_q6": [0,0,0,0,0,0,0],
+      "fiber_cohomology_dimensions": [
+        1,
+        6,
+        15,
+        20,
+        15,
+        6,
+        1
+      ],
+      "E2_p0_dimensions_q0_to_q6": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
       "E2_positive_p_columns": "0 for every p>0 and q",
       "differentials": "all zero; every E2 term is zero",
       "transgressions": "all zero; no source or target classes",

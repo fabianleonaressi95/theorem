@@ -67,3 +67,5 @@ The two Q6 targets remain distinct:
 The Borel fibration above is a valid associated bundle, but its fiber is the torus (T^6), its base is (BG), and its total space is (EG\times_G T^6). None is the manifold métro, its regular-neighbourhood piece, or the ambient target in either Adiprasito track. Therefore this calculation cannot certify Conditions (1)–(3), the (H_0/H_1) railway gates, the global face ring, or any of the four Track-B Lefschetz maps.
 
 **Conclusion:** H3 is **EXACT_CERTIFICATE** for the canonical Borel fibration of the two specified torus actions. H3 does not produce a new fibration for Adiprasito's métro; that proposed geometric route is **OPEN / not currently defined**, and it is not required by the statement of Theorem 9.2.
+
+**Scope note:** This is the specified rational Borel calculation for the two recorded torus actions.

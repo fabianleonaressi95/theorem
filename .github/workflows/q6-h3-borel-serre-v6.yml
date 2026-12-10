@@ -35,5 +35,7 @@ jobs:
         run: python -m pip install pytest
       - name: Run H3 regression tests
         run: python -m pytest -q tests/test_q6_h3_borel_serre_v6.py
+      - name: Run inherited Q6 Giesler degree-two facet regression
+        run: python -m unittest tests.test_q6_giesler_degree2_facet_resolution
       - name: Require committed JSON to be reproducible
         run: git diff --exit-code -- audits/Q6_H3_BOREL_SERRE_V6.json
