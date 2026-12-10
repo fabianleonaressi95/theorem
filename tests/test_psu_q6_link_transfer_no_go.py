@@ -51,9 +51,15 @@ def test_transfer_probability_is_sin_squared_for_any_angle():
 
 
 def test_scalar_phase_preserves_all_sector_supports():
-    # A common U(1) phase changes amplitudes, never basis-label support.
-    for start, width in zip((0, 1, 8, 15), SECTOR_DIMS):
+    # Apply one common U(1) character to each basis vector and check
+    # that the nonzero support remains exactly the same label.
+    phase = complex(math.cos(0.9), math.sin(0.9))
+    start = 0
+    for width in SECTOR_DIMS:
         for label in range(start, start + width):
-            amplitude = complex(math.cos(0.9), math.sin(0.9))
-            assert abs(abs(amplitude) - 1.0) < 1e-12
-            assert label == label
+            state = [0j] * N_Q6
+            state[label] = 1.0 + 0.0j
+            transformed = [phase * z for z in state]
+            support = [i for i, z in enumerate(transformed) if abs(z) > 1e-12]
+            assert support == [label]
+        start += width
