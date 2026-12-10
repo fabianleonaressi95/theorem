@@ -6,6 +6,9 @@ on:
       - "research/PSU_AFFINE_WEITZENBOCK_THROAT_Q6_BRIDGE_2026-12-10.md"
       - "scripts/audit_psu_affine_weitzenbock_bridge.py"
       - "tests/test_psu_affine_weitzenbock_bridge.py"
+      - "research/PSU_THROAT_TETRAD_PIN_TRANSITION_2026-12-10.md"
+      - "audits/psu_throat_transition.py"
+      - "tests/test_psu_throat_transition.py"
       - ".github/workflows/psu-affine-weitzenbock-bridge.yml"
   pull_request:
     paths:
@@ -28,3 +31,5 @@ jobs:
       - run: python -m pip install pytest
       - run: python -m pytest -q tests/test_psu_affine_weitzenbock_bridge.py
       - run: python scripts/audit_psu_affine_weitzenbock_bridge.py
+      - run: python -m pytest -q tests/test_psu_throat_transition.py
+      - run: python audits/psu_throat_transition.py
