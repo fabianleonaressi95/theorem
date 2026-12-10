@@ -237,8 +237,36 @@ def audit():
     for lifts in data["vertex_lifts"].values():
         deck[lifts[0]], deck[lifts[1]] = lifts[1], lifts[0]
     assert all(deck[deck[v]] == v and deck[v] != v for v in deck)
-    assert all(len(x) == 2 for x in data["edge_lifts"].values())
-    assert all(len(x) == 2 for x in data["face_lifts"].values())
+
+    # Verify the lifted 1-skeleton is a genuine two-sheet graph covering:
+    # at each lifted vertex, the nine incident base edges lift bijectively
+    # to its nine incident lifted edges.
+    for base_vertex, vertex_lifts in data["vertex_lifts"].items():
+        v = base_vertex[0]
+        incident = [e for e in data["base_edges"] if v in e]
+        assert len(incident) == 9
+        for lifted_vertex in vertex_lifts:
+            local_lifts = []
+            for edge in incident:
+                incident_lifts = [
+                    lifted_edge for lifted_edge in data["edge_lifts"][edge]
+                    if lifted_vertex in lifted_edge
+                ]
+                assert len(incident_lifts) == 1, (v, lifted_vertex, edge, incident_lifts)
+                local_lifts.extend(incident_lifts)
+            assert len(set(local_lifts)) == 9
+
+    # Deck transformation exchanges the two lifts of every edge and face.
+    for lifts in data["edge_lifts"].values():
+        assert len(lifts) == 2
+        a, b = lifts
+        assert ek(deck[a[0]], deck[a[1]]) == b
+        assert ek(deck[b[0]], deck[b[1]]) == a
+    for lifts in data["face_lifts"].values():
+        assert len(lifts) == 2
+        a, b = lifts
+        assert tuple(deck[v] for v in a) == b
+        assert tuple(deck[v] for v in b) == a
 
     return {
         "base_surface_f_vector": [20, 90, 60],
@@ -254,6 +282,7 @@ def audit():
         "transfer_has_disjoint_cell_supports": True,
         "projection_after_transfer": "2 * identity on C_*(Sigma_J; Z)",
         "deck_involution_exchanges_all_cell_lifts": True,
+        "local_graph_covering_bijective_on_vertex_stars": True,
         "embedded_in_t238_shared_interface_at_t0": True,
         "chain_group_maps_injective": [True, True, True],
         "homology_H1_injectivity_claimed": False,
