@@ -1,1 +1,0 @@
-pip install -qqq -r applications/network-dynamics/requirements.txt
