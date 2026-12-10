@@ -141,6 +141,24 @@ It equals \(P\) at the base point and solves
 =\Lambda_\Sigma A_\mu-B_\mu\Lambda_\Sigma,
 \qquad \mu\in\{t,\chi,\varphi\}.
 \]
+With \(\gamma^{ij}=\frac12[\gamma^i,\gamma^j]\), the corresponding local Pin lift in the same convention is
+\[
+\widetilde U_\Sigma
+=\exp\!\left[-\frac{\varphi}{2}
+(u\gamma^{13}+v\gamma^{23})\right]
+\exp\!\left[\frac{\alpha}{2}\gamma^{12}\right],
+\]
+\[
+\boxed{
+\widetilde\Lambda_\Sigma
+=\exp\!\left[\frac{\Omega_-t}{2}
+(u\gamma^{13}+v\gamma^{23})\right]
+\widetilde U_\Sigma\,\gamma^1\,
+\widetilde U_\Sigma^{-1}.
+}
+\]
+The two exponentials are the Spin lifts of the proper spatial transports; the single \(\gamma^1\) factor places the seam transition in the orientation-reversing Pin component.
+
 The executable audit checks these equations by centered finite differences at a nontrivial benchmark point. This is a local closed form in the chosen angular chart; the north/south chart and the \(2\pi\) Spin central sign must still be handled for a global Pin-bundle transition.
 
 For a path \(\gamma:p_0\to p\), let \(U_\pm(\gamma)\) be the parallel transports defined by
