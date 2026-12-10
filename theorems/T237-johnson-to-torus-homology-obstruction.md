@@ -1,4 +1,4 @@
-# T237 — Homology obstruction for a Johnson-surface map into the PSU torus throat
+# T237 — Q6 Johnson-to-torus homology obstruction
 
 **Status:** EXACT_CERTIFICATE (algebraic no-go for homology-faithful maps).  
 **Depends on:** [T228](T228-nonorientable-johnson-surface.md), [T235](T235-cellular-psu-throat-target.md).  
@@ -6,6 +6,8 @@
 **Tests:** \`tests/test_q6_t237_johnson_to_torus_homology_obstruction.py\`.
 
 The T228 Johnson surface has integral first homology \(\mathbb Z^{11}\oplus\mathbb Z/2\), whereas the T235 throat interface \(T^2\times[0,1]\) has first homology \(\mathbb Z^2\). Consequently no continuous map, cellular map, or chain map inducing homology can be injective on \(H_1\).
+
+Limitation: no edge-level graph obstruction is claimed; the no-go concerns injectivity on first homology only.
 
 ## 1. Exact input groups
 
