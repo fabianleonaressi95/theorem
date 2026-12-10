@@ -30,8 +30,7 @@ class T242BarycentricResponseJohnsonH1Tests(unittest.TestCase):
         self.assertEqual(self.result["surface_H1_dimension_over_Q"], 11)
 
     def test_covariance_is_supported_on_local_landmark_spans(self):
-        self.assertTrue(self.result["local_covariance_ranks"])
-        self.assertTrue(all(0 <= r <= 6 for r in self.result["local_covariance_ranks"]))
+        self.assertEqual(self.result["local_covariance_ranks"], [4] * 20)
 
 
 if __name__ == "__main__":
