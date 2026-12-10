@@ -235,6 +235,18 @@ as 3, 6, 6, 3 in dimensions 1 through 4. In particular, only three inequivalent
 four-dimensional orthant bases remain. This is a genuine reduction of the
 certification workload, not a completion of it.
 
+A separate reproducible evaluator, `scripts/q6_ahk_d5_face_base_integrals.py`,
+writes a complete 31-row table (30 proper faces plus the full face) to CSV
+and JSON. It evaluates dimensions 1, 2 and 3 from their closed arcsine formulas,
+and uses the normalization value for the full five-dimensional face. This
+accounts for 26 exact-formula rows in the complete table (25 proper faces plus
+the full face). The five dimension-four faces are estimated by independently
+scrambled-Sobol evaluations of their four-variate orthant probabilities and
+are explicitly marked `NUMERIC_QMC`; the summary sets
+`interval_certified=false`. The CI artifact contains both face tables and the
+126-by-126 Gram estimate. These QMC rows are diagnostics only and do not close
+the interval-certification gap.
+
 Run the exact rational audit and its tests:
 \[
 \texttt{python -m unittest tests.test\_q6\_ahk\_degree5\_face\_base\_integrals}
