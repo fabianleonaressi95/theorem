@@ -132,8 +132,10 @@ Choose any 57 further lattice points \(s_0,\ldots,s_{56}\), disjoint from the pi
 
 Define a \(K\)-linear map on the 2932-dimensional semigroup degree-one space by
 \[
-L(y^{s_j})=z_j,\qquad 0\le j\le56,
-L(y^x)=0\quad(x\notin\{s_j\}\cup\{p_k\}),
+\begin{aligned}
+L(y^{s_j})&=z_j &&(0\le j\le56),\\
+L(y^x)&=0 &&(x\notin\{s_j\}\cup\{p_k\}),
+\end{aligned}
 \]
 and
 \[
