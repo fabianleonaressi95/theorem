@@ -49,9 +49,9 @@ jobs:
           cat q6_ahk_degree5_bergman_gram_metadata.json
       - name: Compute all 31 face-base integrals
         run: |
-          python scripts/q6_ahk_d5_face_base_integrals.py \\
-            --m 18 --scrambles 8 \\
-            --csv q6_ahk_d5_face_base_integrals.csv \\
+          python scripts/q6_ahk_d5_face_base_integrals.py \
+            --m 18 --scrambles 8 \
+            --csv q6_ahk_d5_face_base_integrals.csv \
             --json q6_ahk_d5_face_base_integrals.json
       - name: Evaluate 4D face bases by Plackett one-dimensional quadrature
         run: python scripts/q6_ahk_d5_face_base_integrals_plackett.py
