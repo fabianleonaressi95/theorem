@@ -1,6 +1,6 @@
 # Q6: theorem bridge between Adiprasito, AHK, Giesler and Hodge–Kodaira theory
 
-**Status:** synthesis/dependency specification. This document does not claim that Adiprasito Theorem 9.2 has been proved for Q6. It separates established results, exact certificates, conditional transfers and open bridge lemmas.
+**Status:** OPEN — synthesis/dependency specification. This document does not claim that Adiprasito Theorem 9.2 has been proved for Q6. It separates established results, verified results in distinct theories, conditional transfers and open bridge lemmas.
 
 **Scope:** the Q6 Adiprasito programme, with explicit cross-references to the AHK–Giesler primitive-Hodge programme. The two constructions are not identified unless a map with the required algebraic/topological properties is constructed.
 
