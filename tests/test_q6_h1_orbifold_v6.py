@@ -36,6 +36,14 @@ class TestQ6H1OrbifoldV6(unittest.TestCase):
         self.assertTrue(v6["irreducible"])
         self.assertEqual(v6["frobenius_schur_indicator"], 1)
         self.assertEqual(v6["character_first_10"], [6, 0, -4, 0, -4, 0, 2, 0, -4, 0])
+        self.assertEqual(v6["exact_multiplicity_in_T201_mixed_V11"], 1)
+        self.assertEqual(v6["V11_exact_7d_factor_decomposition"],
+                         "Q^8 / Q = A(1'x-) + B(3x+) + C(3'x-)")
+        self.assertTrue(v6["T201_sign6_twist_is_exact_character"])
+        self.assertEqual(v6["T201_sign6_restriction_to_G0"],
+                         "sign4(low) * sign4(high)")
+        self.assertEqual(v6["T201_twisted_G0_pair"],
+                         "(1x- tensor 3'x+) + (3'x+ tensor 1x-)")
 
     def test_nine_fixed_vertex_sectors_and_exact_multiplicities(self):
         sectors = self.certificate["fixed_vertex_sectors"]
