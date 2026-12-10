@@ -68,7 +68,7 @@ def main() -> int:
                 )
                 warnings.append(
                     f"committed register row differs from generator: {path} "
-                    f"(fields: {', '.join(changed_fields)})"
+                    f"(fields: {', '.join(str(k) for k in changed_fields)})"
                 )
     except (OSError, subprocess.CalledProcessError) as exc:
         warnings.append(f"could not compare committed/generated CSV rows: {exc}")
