@@ -135,6 +135,20 @@ def certificate() -> dict:
         checks.append(all(v == 0 for v in residual))
     assert all(checks)
 
+    # This particular section does not extend multiplicatively. In the
+    # semigroup algebra, s_0+s_54=p_0+v. The chosen target rays
+    # target_basis[0] subset target_basis[54] form a cone, hence their
+    # product is a nonzero invariant codimension-two cycle in the
+    # projective permutohedral variety. But v is mapped to zero.
+    s0, s54 = selected[0], selected[54]
+    p0 = pivots[0]
+    v = (0, 2, 3, 3, 3, 4)
+    assert tuple(a + b for a, b in zip(s0, s54)) == tuple(
+        a + b for a, b in zip(p0, v))
+    assert v in points and v not in set(selected) | set(pivots)
+    r0, r54 = target_basis[0], target_basis[54]
+    assert set(r0).issubset(set(r54))
+
     return {
         "status": "EXACT_DEGREE_ONE_LINEAR_SURJECTION_ONLY",
         "source_lattice_points": len(points),
@@ -153,7 +167,22 @@ def certificate() -> dict:
         "jacobian_compatibility_checks": len(checks),
         "jacobian_compatibility_all_exact": all(checks),
         "surjectivity_witness": "the 57 selected source monomials map to the 57 target basis rays",
-        "multiplicativity": "NOT CHECKED; no graded algebra homomorphism is claimed",
+        "multiplicativity": {
+            "extends_to_algebra_homomorphism": False,
+            "source_degree_two_binomial_witness": {
+                "selected_left": list(s0),
+                "selected_right": list(s54),
+                "pivot_left": list(p0),
+                "zero_image_right": list(v),
+                "equal_sum": [a + b for a, b in zip(s0, s54)],
+            },
+            "target_rays": [
+                [i + 1 for i in r0],
+                [i + 1 for i in r54],
+            ],
+            "target_rays_form_chain": True,
+            "reason": "the selected pair maps to a nonzero comparable-ray product, while the alternative decomposition has a zero-image factor",
+        },
     }
 
 
