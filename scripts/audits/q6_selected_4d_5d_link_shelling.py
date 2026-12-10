@@ -208,6 +208,16 @@ def audit_selected_4d_5d_link_shellings():
                 "ambient_face": list(ambient_face),
                 "seconds": round(perf_counter() - link_started, 6),
             })
+            print(json.dumps({
+                "progress": "link_complete",
+                "link_dimension": link_dim,
+                "ambient_face": list(ambient_face),
+                "elapsed_seconds": round(perf_counter() - link_started, 6),
+                "threshold_states_processed": sum(1 for label in label_to_facets if label < 303),
+                "boundary_states": boundary_states,
+                "shellable_states": shellable_states,
+                "inconclusive_states": stuck_states,
+            }), flush=True)
 
         strata[f"link_dimension_{link_dim}"] = {
             "ambient_face_size": face_size,
