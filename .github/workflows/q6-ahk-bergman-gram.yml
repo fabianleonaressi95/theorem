@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - "scripts/q6_ahk_degree5_bergman_gram.py"
+      - "scripts/q6_ahk_degree5_riesz_numeric.py"
+      - "tests/test_q6_ahk_degree5_riesz_numeric.py"
+      - "data/q6_ahk_degree5_riesz_numeric.csv"
+      - "data/q6_ahk_degree5_riesz_numeric.json"
       - "scripts/q6_ahk_d5_face_base_integrals.py"
       - "scripts/q6_ahk_d5_face_base_integrals_plackett.py"
       - "tests/test_q6_ahk_d5_face_base_integrals.py"
@@ -40,6 +44,7 @@ jobs:
           python -m unittest tests.test_q6_ahk_degree5_bergman_gram
           python -m unittest tests.test_q6_ahk_d5_face_base_integrals
           python -m unittest tests.test_q6_ahk_d5_face_base_integrals_plackett
+          python -m unittest tests.test_q6_ahk_degree5_riesz_numeric
       - name: Estimate 126 by 126 Bergman Gram matrix
         run: |
           python scripts/q6_ahk_degree5_bergman_gram.py \
@@ -53,6 +58,8 @@ jobs:
             --m 18 --scrambles 8 \
             --csv q6_ahk_d5_face_base_integrals.csv \
             --json q6_ahk_d5_face_base_integrals.json
+      - name: Recompute exploratory 126-coordinate Riesz vector
+        run: python scripts/q6_ahk_degree5_riesz_numeric.py --dps 50
       - name: Evaluate 4D face bases by Plackett one-dimensional quadrature
         run: python scripts/q6_ahk_d5_face_base_integrals_plackett.py
       - uses: actions/upload-artifact@v4
@@ -65,4 +72,6 @@ jobs:
             q6_ahk_d5_face_base_integrals.json
             data/q6_ahk_d5_face_base_integrals_plackett.csv
             data/q6_ahk_d5_face_base_integrals_plackett.json
+            data/q6_ahk_degree5_riesz_numeric.csv
+            data/q6_ahk_degree5_riesz_numeric.json
           if-no-files-found: error
