@@ -288,7 +288,7 @@ induced map
 `dim H_1(M; F_2) >= 6`. This is a necessary topological gate, not a
 sufficient construction of the PSU generators.
 
-For the angular throat base `S^2), and also for the product worldvolume
+For the angular throat base `S^2`, and also for the product worldvolume
 `R x S^2`, the first mod-two homology vanishes. Therefore flat holonomy
 along loops confined to this angular throat cannot generate a nontrivial
 `(Z_2)^6` regular action. The north/south Pin chart cocycle is not to be
@@ -305,3 +305,30 @@ The CI workflow now runs this theorem audit and its tests. The full PSU
 configuration-space topology and a source-derived surjective holonomy
 representation remain **OPEN**. The decomposition
 `64=1+7+7+49` remains intact.
+
+
+## 12. Tetrad-frame configuration-space obstruction (10 December 2026)
+
+The new theorem in `research/PSU_Q6_TETRAD_FRAME_TOPOLOGY_OBSTRUCTION_2026-12-10.md`
+extends the base-space rank obstruction to the full proper, time-oriented
+orthonormal tetrad-frame bundle over the two-sided throat
+`X=R x S^2`. Since the Lorentz fiber `SO^+(1,3)` deformation retracts
+onto `SO(3)`, its fundamental group is `Z_2`. The homotopy long exact
+sequence of any principal Lorentz frame bundle over simply connected X
+shows that the total-space fundamental group is a quotient of `Z_2`.
+Thus `b1(E;F_2) <= 1`, independent of the bundle's clutching class.
+
+Consequently, the throat plus its tetrad-frame degrees of freedom cannot
+supply the six independent mod-two cycles required by a flat regular
+`(Z_2)^6) holonomy action on the 64 Q6 labels. This is stronger than the
+base-only result, but remains conditional on this being the complete
+configuration bundle. Additional PSU matter/internal variables or a
+different global base remain OPEN and must be specified, not appended
+ad hoc.
+
+Exact rank-gate regression:
+- `scripts/audit_psu_q6_tetrad_frame_topology.py`
+- `tests/test_psu_q6_tetrad_frame_topology.py`
+
+The CI workflow runs the new test and audit. The carrier
+`64=1+7+7+49` is unchanged.
