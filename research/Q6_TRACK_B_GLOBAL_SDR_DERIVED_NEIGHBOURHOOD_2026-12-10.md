@@ -1,7 +1,7 @@
 # Track B: one global derived-neighbourhood construction gives all prefix SDRs
 
 **Date:** 2026-12-10  
-**Status:** exact PL construction for Condition (1), conditional only on the already documented ambient-fullness input; Conditions (2)–(3), (5′)–(6′), and Theorem 9.2 remain OPEN.
+**Status:** exact auxiliary PL SDR lemma for the derived star-union (N_r); **not yet a proof of railway Condition (1)**. The railway-compatible induced subcomplex (U[W_r]), the tabula trace (N_{W_r}\Delta), and their simultaneous identifications remain OPEN. Conditions (2)–(3), (5′)–(6′), and Theorem 9.2 remain OPEN.
 
 ## 1. Fixed input
 
@@ -102,7 +102,7 @@ The construction is natural in \(r\): if \(r\le s\), the inclusions \(P_r\subset
 \]
 So the prefix retractions are compatible under restriction, not merely independently existent.
 
-## 4. What this closes
+## 4. Exact scope: auxiliary SDR, not railway Condition (1)
 
 For the Track B 304-vertex order, the argument applies to **every** nonempty prefix, including the full prefix. It establishes, in one common subdivision:
 
@@ -133,4 +133,4 @@ In particular, the core \(H_1\) calculation is not substituted for \(H_1(N_r)\) 
 - New finite prefix audit: the new Track B global-SDR audit script.
 - Regression test: the new Track B global-SDR test.
 - Ambient fullness premise: the codimension-zero filtered-neighbourhood note, §1 (ambient facet audit: every 6-simplex meets the republic vertices in exactly one republic triangle, and every republic triangle occurs).
-- This note proves the SDR theorem; the test checks the actual prefix filtration and its finite combinatorial hypotheses. CI status and mathematical status are recorded separately.
+- This note proves only the auxiliary order-poset SDR theorem; the test checks the finite republic-prefix input, not the ambient PL regular-neighbourhood or railway axioms. CI status and mathematical status are recorded separately.
