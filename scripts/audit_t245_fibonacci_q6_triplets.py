@@ -43,12 +43,12 @@ def compositions_12(n: int) -> list[tuple[int, ...]]:
 def boundary_word(parts: tuple[int, ...]) -> str:
     """1 marks a cut; 0 marks continuation inside a part of size two."""
     n = sum(parts)
-    bits = []
+    cuts = set()
     pos = 0
     for part in parts[:-1]:
         pos += part
-        bits.append("1" if pos < n else "")
-    return "".join(bits)
+        cuts.add(pos)
+    return "".join("1" if gap in cuts else "0" for gap in range(1, n))
 
 
 def admissible_hexagrams() -> list[str]:
