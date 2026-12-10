@@ -27,6 +27,7 @@ The audit reconstructs the T229 corner quotient from the 60 T228 faces and verif
 - each of the 60 base faces has exactly two distinct lifted faces, giving all 120 cover faces;
 - different base cells have disjoint lifted-cell supports in each degree;
 - the deck involution exchanges the two lifts of every base cell;
+- at each of the 40 lifted vertices, the nine incident lifted edges map bijectively to the nine incident Johnson edges (the local graph-covering condition);
 - the transfer commutes with the integral simplicial boundary in degrees 1 and 2, checked on every generator;
 - inclusion into the T238 (t=0), (l=0) interface slice preserves these boundary identities.
 
