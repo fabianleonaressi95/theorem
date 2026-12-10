@@ -139,3 +139,33 @@ The finite tests certify:
 | Physical kernel-64 plaquette filling | **OPEN** |
 
 **Conclusion.** The next geometric object is not another radial Levi-Civita transporter. It is the affine gluing holonomy of the two teleparallel exterior patches, with its Lorentz and translational parts audited separately. Only after the seam data and interface variational principle are fixed can one ask whether a physical action on Q6 is induced.
+
+
+## 6. Variational coframe junction (added 10 December 2026)
+
+The missing distributional first-variation layer is formalized in
+\`research/PSU_TETRAD_VARIATIONAL_JUNCTION_2026-12-10.md\`. For the covariant
+TEGR action with canonical momentum
+\[
+\Pi_a{}^{\mu\nu}
+=\frac{\partial(e\mathbb T/2\kappa)}
+{\partial(\partial_\mu e^a{}_\nu)},
+\]
+a common normal from the minus to the plus region and jump
+\([X]=X_+-X_-\) give
+\[
+[n_\mu\Pi_a{}^{\mu i}]
+=\frac{\delta S_\Sigma}{\delta e^a{}_i}
+=\sqrt{|h|}\,\tau_a{}^i.
+\]
+This is the universal tetrad-flux junction condition for the displayed action
+and common induced tetrad variation. It does not determine the surface
+functional derivative until an interface action is supplied.
+
+An internal gauge-current law
+\([n_\mu F^{\mu i}]=j_\Sigma^i\) is a separate, conditional equation requiring
+a Maxwell bulk term and an explicit gauge-coupled interface action. Neither
+this current nor the Lorentz spin current is identified with the coframe
+canonical momentum. The PSU surface stress, matter spin current, and charge
+transfer remain OPEN; the six Q6 transformations are not derived by this
+variational identity.
