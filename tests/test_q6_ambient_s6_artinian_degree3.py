@@ -14,6 +14,7 @@ class Q6AmbientS6ArtinianDegree3Tests(unittest.TestCase):
         self.assertEqual(report["artinian_quotient_dimension"], 16427)
         self.assertEqual(report["degree_three_parameter_relation_rank_over_Q"], 57519)
         self.assertEqual(report["degree_three_parameter_relation_columns"], 68782)
+        self.assertEqual(report["degree_three_parameter_generator_syzygy_dimension"], 11263)
 
     def test_does_not_claim_an_explicit_basis_or_matrix_rank_witness(self):
         report = audit()
