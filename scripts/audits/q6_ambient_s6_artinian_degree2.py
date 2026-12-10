@@ -75,14 +75,20 @@ def modular_degree_two_rank():
     digest = sha256(
         ("\n".join(f"{row},{col}" for row, col in pairs) + "\n").encode()
     ).hexdigest()
-    return len(pairs), digest, pairs
+    return len(pairs), digest, pairs, monomials
 
 
 def audit():
-    rank, digest, pairs = modular_degree_two_rank()
+    rank, digest, pairs, monomials = modular_degree_two_rank()
     assert rank == 3_745
     quotient_dimension = 9_826 - rank
     assert quotient_dimension == 6_081
+    pivot_rows = {row for row, _ in pairs}
+    quotient_basis = [monomials[i] for i in range(len(monomials)) if i not in pivot_rows]
+    basis_payload = json.dumps(quotient_basis, separators=(",", ":")) + "\\n"
+    basis_digest = sha256(basis_payload.encode()).hexdigest()
+    assert len(quotient_basis) == quotient_dimension
+    assert all(u != v for u, v in quotient_basis)
     return {
         "status": "EXACT_CERTIFICATE",
         "degree": 2,
@@ -93,6 +99,9 @@ def audit():
         "modular_rank_lower_bound": rank,
         "pivot_pairs_count": len(pairs),
         "pivot_pairs_sha256": digest,
+        "quotient_basis_rule": "nonpivot degree-two monomial rows, in the frozen row order (all squares, then lexicographic edges)",
+        "quotient_basis_count": len(quotient_basis),
+        "quotient_basis_sha256": basis_digest,
         "Cohen_Macaulay_Hilbert_upper_bound_for_quotient_dimension": 6_081,
         "rational_parameter_relation_rank": rank,
         "rational_quotient_dimension": quotient_dimension,
