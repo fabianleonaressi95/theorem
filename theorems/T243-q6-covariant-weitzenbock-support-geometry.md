@@ -1,6 +1,6 @@
 # T243 — Covariance-support connection and bundle-valued Hodge operator on the Johnson surface
 
-**Status:** OPEN — the edge connection, its exact face holonomy, bundle-valued covariant differentials, curvature defect, and metric Hodge operator are explicitly constructed; the Weitzenböck decomposition remains open pending a geometric rough-Laplacian/curvature split.  
+**Status:** OPEN pending CI — the audit now constructs an independent edge-graph rough Laplacian and a face-holonomy curvature candidate, then tests their exact matrix identity with the bundle Hodge operator.  
 **Depends on:** T171, T218, T228, T242.  
 **Audit:** audits/q6_t243_covariant_weitzenbock.py.  
 **Tests:** tests/test_q6_t243_covariant_weitzenbock.py.
@@ -20,7 +20,7 @@ U_S=\left\{y\in\mathbb Q^6:
 \]
 It is positive semidefinite but degenerate on the ambient six-dimensional space, so it is not inverted or misidentified as a Riemannian metric.
 
-For adjacent \(S,T\), the audit gives
+For adjacent \(S,T\),
 \[
 \dim(U_S+U_T)=5,\qquad \dim(U_S\cap U_T)=3.
 \]
@@ -38,72 +38,64 @@ All 60 face holonomies are reflections:
 H_{STR}^2=I,\quad \operatorname{tr}H_{STR}=2,\quad
 \det H_{STR}=-1,\quad \operatorname{rank}(H_{STR}-I)=1.
 \]
-Their fiber eigenvalues are \(1,1,1,-1\). This is a non-flat discrete metric connection with an exact order-two holonomy certificate on every triangular face.
+Their fiber eigenvalues are \(1,1,1,-1\).
 
-## 3. Connection energy on vertex sections
+## 3. Bundle-valued covariant differentials and Hodge operator
 
-For exact basis matrices \(B_S\in\mathbb Q^{6\times4}\) of \(U_S\), write \(s_S=B_Sx_S\). The covariant edge difference is
+Orient edges and faces by increasing vertex order; place each cell's fiber at its least vertex. In local coordinates,
 \[
-(\nabla s)_{ST}=B_Sx_S-P_{ST}B_Tx_T.
+(d_A^0s)_{uv}=P_{uv}s_v-s_u,\qquad
+(d_A^1\alpha)_{uvw}=P_{uv}\alpha_{vw}-\alpha_{uw}+\alpha_{uv}.
 \]
-The audit assembles
-\[
-\mathcal E(s)=\sum_{\{S,T\}\in E}
-\|B_Sx_S-P_{ST}B_Tx_T\|^2=x^TK_\nabla x,
-\]
-with \(K_\nabla\) an exact symmetric \(80\times80\) stiffness matrix.
-
-## 4. Bundle-valued covariant differentials
-
-Orient every edge and face by increasing vertex order. Put the fiber of an edge at its least vertex and the fiber of a face at its least vertex. In local fiber coordinates, define
-\[
-(d_A^0s)_{uv}=P_{uv}s_v-s_u,
-\]
-and
-\[
-(d_A^1\alpha)_{uvw}
-=P_{uv}\alpha_{vw}-\alpha_{uw}+\alpha_{uv},
-\qquad u<v<w,
-\]
-where \(P_{uv}\) transports from the fiber at \(v\) back to the fiber at \(u\). The audit builds these as exact rational matrices
+The exact matrices have dimensions
 \[
 d_A^0:\mathbb Q^{80}\to\mathbb Q^{360},\qquad
 d_A^1:\mathbb Q^{360}\to\mathbb Q^{240}.
 \]
-Because the connection is curved, these maps do **not** form a cochain complex. Instead,
+Their composition is the curvature defect
 \[
-(d_A^1d_A^0s)_{uvw}
-=(P_{uv}P_{vw}-P_{uw})s_w.
+(d_A^1d_A^0s)_{uvw}=(P_{uv}P_{vw}-P_{uw})s_w,
 \]
-The audit verifies that each of the 60 face curvature-defect blocks has rank exactly one. This is the discrete \(d_A^2=F_A\) relation in the chosen conventions.
+with rank-one block on each of the 60 faces.
 
-## 5. Metric bundle Hodge operator
-
-The basis Gram matrices induce block fiber metrics \(G_0,G_1,G_2\). The audit forms the metric adjoints
-\[
-(d_A^0)^*=G_0^{-1}(d_A^0)^TG_1,\qquad
-(d_A^1)^*=G_1^{-1}(d_A^1)^TG_2
-\]
-and the degree-one bundle Hodge operator
+Using the cellwise Gram matrices \(G_0,G_1,G_2\), the audit forms metric adjoints and
 \[
 \Delta_{A,1}=d_A^0(d_A^0)^*+(d_A^1)^*d_A^1
 \]
-as an exact \(360\times360\) matrix. It verifies self-adjointness in the edge-fiber metric:
+as a \(360\times360\) matrix, and checks \(G_1\Delta_{A,1}=\Delta_{A,1}^TG_1\).
+
+## 4. Independent rough Laplacian
+
+The rough operator is not defined by subtracting from \(\Delta_{A,1}\). Its underlying graph is the line graph of the triangular surface: two edge-cells are adjacent when they occur as two sides of one triangular face. For adjacent edges \(e,f\), let \(z=e\cap f\), and let \(b_e,b_f\) be their least vertices. Define transport from the fiber at \(b_f\) to the fiber at \(b_e\) by the two-step path
 \[
-G_1\Delta_{A,1}=\Delta_{A,1}^TG_1.
+Q_{e\leftarrow f}=P_{b_ez}P_{zb_f},
 \]
-This operator is well-defined and positive semidefinite, even though \(d_A^1d_A^0\ne0\).
-
-## 6. What remains for Weitzenböck
-
-The construction now provides the connection, face holonomy, curvature defect, and a bundle-valued Hodge operator. A Weitzenböck formula still requires a geometrically specified rough Laplacian on these edge cochains and a curvature endomorphism on the same 360-dimensional space. The identity
+omitting an identity factor when a basepoint equals \(z\). The rough energy is
 \[
-\Delta_{A,1}=\nabla_A^*\nabla_A+\mathcal R_A
+\mathcal E_{\rm rough}(x)=
+\sum_{\{e,f\}\text{ adjacent}}
+\|B_{b_e}x_e-Q_{e\leftarrow f}B_{b_f}x_f\|^2.
 \]
-must then be checked as an exact rational matrix equality, with the rough derivative and \(\mathcal R_A\) defined independently from the Hodge operator. Defining \(\mathcal R_A\) merely as the residual would be tautological and is not accepted as a proof.
+Its stiffness matrix \(K_{\rm rough}\) is assembled independently from these edge-adjacency transports; the operator is \(L_{\rm rough}=G_1^{-1}K_{\rm rough}\). The audit verifies exact symmetry of the stiffness and metric self-adjointness of \(L_{\rm rough}\).
 
-The ordinary scalar simplicial Hodge Laplacian remains a separate baseline: it acts on 90 scalar edge cochains, has rank 79, and kernel dimension 11. It is not equated with the 360-dimensional bundle operator.
+## 5. Independent holonomy-curvature candidate
 
-## 7. Scope
+For each edge-cell \(e\), sum the face curvature operators \(I-H_\tau\) over its incident triangular faces \(\tau\), transporting each from the face basepoint to the edge basepoint. In local coordinates this defines a block-diagonal endomorphism \(R_{\rm hol}\) of the 360-dimensional edge-fiber space:
+\[
+(R_{\rm hol})_e=
+\sum_{\tau\supset e}
+T_{e,\tau}(I-H_\tau)T_{e,\tau}^{-1}.
+\]
+No coefficient is fitted from the Hodge residual. Since each \(H_\tau\) is an orthogonal reflection, every summand is positive semidefinite and self-adjoint in the transported fiber metric.
 
-All claims in this card concern the specified finite embedding, the coordinate-swap metric connection, and exact rational linear algebra. No Levi-Civita connection, teleparallel torsion pair, continuum gravitational result, or completed Weitzenböck identity is claimed.
+The audit tests the non-tautological candidate identity
+\[
+\boxed{\Delta_{A,1}\stackrel{?}{=}L_{\rm rough}+R_{\rm hol}}.
+\]
+It records the exact Boolean equality result and the number of nonzero \(4\times4\) residual blocks. If the equality fails, this specific candidate is rejected; it does not license redefining curvature as the residual. A different discretization or weighting would require an independently justified geometric derivation.
+
+## 6. Separate scalar baseline and scope
+
+The ordinary scalar simplicial Hodge Laplacian acts on 90 scalar edge cochains; its audited rank is 79 and its kernel dimension is 11. It is not identified with the bundle operator.
+
+All constructions concern the specified finite embedding and coordinate-swap connection. No Levi-Civita connection, teleparallel torsion pair, continuum gravitational result, or successful Weitzenböck identity is claimed unless the exact candidate equality passes in CI.
