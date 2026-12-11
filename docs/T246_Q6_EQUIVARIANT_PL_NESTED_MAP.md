@@ -14,7 +14,7 @@ For a proper flat F, write u_F for its indicator vector modulo the all-ones vect
 
 For every nonempty cell c of K, define S(c) to be the set of square 2-cells containing c, and put F(c)=cl_M(S(c)), where closure is computed by exact rational rank preservation.
 
-The cubical incidence structure gives |S(v)|=15, |S(e)|=5, and |S(q)|=1. The audit checks for all 496 cells that S(c) is independent and already closed: F(c)=S(c). Thus these incidence sets are themselves proper flats, of ranks respectively 15, 5 and 1.
+The cubical incidence structure gives |S(v)|=15, |S(e)|=5, and |S(q)|=1. The audit checks for all 496 cells that S(c) is independent and closed, comparing the computed closure and incidence set as sets (not as ordered lists): F(c)=S(c). Thus these incidence sets are proper flats, of ranks respectively 15, 5 and 1.
 
 If c is a face of c', then S(c') is contained in S(c). Monotonicity of matroid closure gives F(c') contained in F(c). The ranks are distinct, so every strict cell chain maps to a strict chain of proper flats, hence to a nested set for the maximal building set.
 
@@ -58,7 +58,7 @@ The audit reconstructs the canonical cubical cells and B2, computes all 496 clos
 ## 6. Status ledger
 
 - PROVED: incidence closure is order-reversing.
-- EXACT_CERTIFICATE: all 496 incidence sets are flats, ranks 15/5/1, 384 vertex-edge incidences and 1,920 full flags.
+- EXACT_CERTIFICATE: all 496 incidence sets are proper flats, ranks 15/5/1, 384 vertex-edge incidences and 1,920 full flags.
 - PROVED: the affine extension is a continuous sheet-equivariant PL map into the product fan support.
 - PROVED: no equivariant PL homeomorphism exists, by total and fixed-set dimension obstructions.
 - OPEN: injectivity and embedding of Psi.

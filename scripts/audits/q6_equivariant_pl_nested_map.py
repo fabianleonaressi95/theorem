@@ -82,7 +82,7 @@ def main() -> dict:
     for key, subset in incident.items():
         F = exact_closure(B, subset)
         rank_F = int(B[:, F].rank())
-        assert rank_F == len(subset) and F == subset and len(F) < B.cols
+        assert rank_F == len(subset) and set(F) == set(subset) and len(F) < B.cols
         closures[key] = F
         kind = {"v": "vertex", "e": "edge", "s": "square"}[key[0]]
         rank_profile[kind].add(rank_F)
@@ -121,6 +121,7 @@ def main() -> dict:
             "minus_nonshared_cell_image": "(0,u_F)",
             "extension": "affine on each barycentric simplex",
             "equivariant": True, "injective": "not claimed", "homeomorphism": "not claimed"},
+        "cell_flat_closures": {f"{key[0]}:{key[1]}": sorted(value) for key, value in closures.items()},
         "exact_checks": {
             "cell_closures": len(closures),
             "vertex_closure_ranks": [15], "edge_closure_ranks": [5],
