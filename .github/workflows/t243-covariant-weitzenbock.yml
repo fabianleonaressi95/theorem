@@ -1,0 +1,36 @@
+name: T243 covariance-support and Hodge audit
+
+on:
+  push:
+    branches:
+      - "work/t243-q6-covariant-weitzenbock"
+    paths:
+      - "audits/q6_t243_covariant_weitzenbock.py"
+      - "tests/test_q6_t243_covariant_weitzenbock.py"
+      - "audits/q6_t228_nonorientable_johnson_surface.py"
+      - ".github/workflows/t243-covariant-weitzenbock.yml"
+  pull_request:
+    paths:
+      - "audits/q6_t243_covariant_weitzenbock.py"
+      - "tests/test_q6_t243_covariant_weitzenbock.py"
+      - "audits/q6_t228_nonorientable_johnson_surface.py"
+      - ".github/workflows/t243-covariant-weitzenbock.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-rational-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Run T228 base audit
+        run: python audits/q6_t228_nonorientable_johnson_surface.py
+      - name: Run T243 exact audit
+        run: python audits/q6_t243_covariant_weitzenbock.py
+      - name: Run T243 tests
+        run: python -m unittest tests.test_q6_t243_covariant_weitzenbock
