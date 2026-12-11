@@ -241,9 +241,9 @@ def audit():
             bi = vertex_star_term[4*i:4*i+4, 4*j:4*j+4]
             bf = face_curl_term[4*i:4*i+4, 4*j:4*j+4]
             if bi != sp.zeros(4, 4):
-                vertex_star_offdiag_pairs.add((edges[i], edges[j]))
+                vertex_star_offdiag_pairs.add(tuple(sorted((edges[i], edges[j]))))
             if bf != sp.zeros(4, 4):
-                face_curl_offdiag_pairs.add((edges[i], edges[j]))
+                face_curl_offdiag_pairs.add(tuple(sorted((edges[i], edges[j]))))
 
     # Rough connection Laplacian on the edge-adjacency graph (line graph
     # induced by the triangular faces). For adjacent edge-cells e,f with
@@ -369,7 +369,7 @@ def audit():
         for j in range(i + 1, len(edges)):
             block = face_residual[4*i:4*i+4, 4*j:4*j+4]
             if block != sp.zeros(4, 4):
-                face_residual_offdiag_pairs.add((edges[i], edges[j]))
+                face_residual_offdiag_pairs.add(tuple(sorted((edges[i], edges[j]))))
     assert face_residual_offdiag_pairs == edge_face_pairs
     assert len(face_residual_offdiag_pairs) == 180
     face_residual_is_block_diagonal = not face_residual_offdiag_pairs
