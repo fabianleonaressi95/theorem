@@ -31,7 +31,7 @@ H_1(\widetilde\Sigma_J;\mathbb Z)\cong\mathbb Z^{22}.
 2. On the free quotient, the transfer is injective. Indeed, if (x\) is a free class and (\operatorname{Tr}(x)=0), then (2x=p_*\operatorname{Tr}(x)=0), hence (x=0).
 3. Thus the induced map has kernel exactly (\mathbb Z/2) and image rank 11.
 
-The remaining integral question is whether this rank-11 image is a primitive sublattice of (\mathbb Z^{22}\), and, if not, what its exact divisibility invariants are.
+The exact Smith-normal-form audit resolves this question: the rank-11 transfer image is a primitive sublattice of (\\mathbb Z^{22}); its cokernel is torsion-free of free rank 11.
 
 ## Smith-normal-form computation
 

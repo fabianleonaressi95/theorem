@@ -19,6 +19,8 @@ on:
       - "audits/q6_t238_genus11_psu_throat_collar.py"
       - "audits/q6_t239_johnson_surface_transfer_to_genus11_interface.py"
       - "audits/q6_t240_integral_h1_transfer_snf.py"
+      - "audits/q6_t241_johnson_mixed_h1_representation.py"
+      - "audits/q6_t242_barycentric_response_johnson_h1.py"
       - "audits/q6_t241_h1_transfer_mixed_sector.py"
       - "tests/test_q6_t231_integral_orientation_class_coordinates.py"
       - "tests/test_q6_t232_orientation_class_divisibility.py"
@@ -30,6 +32,8 @@ on:
       - "tests/test_q6_t238_genus11_psu_throat_collar.py"
       - "tests/test_q6_t239_johnson_surface_transfer_to_genus11_interface.py"
       - "tests/test_q6_t240_integral_h1_transfer_snf.py"
+      - "tests/test_q6_t241_johnson_mixed_h1_representation.py"
+      - "tests/test_q6_t242_barycentric_response_johnson_h1.py"
       - "tests/test_q6_t241_h1_transfer_mixed_sector.py"
   pull_request:
     paths:
@@ -59,6 +63,13 @@ on:
       - "tests/test_q6_t236_q6_to_psu_throat_chain_map.py"
       - "tests/test_q6_t237_johnson_to_torus_homology_obstruction.py"
       - "tests/test_q6_t238_genus11_psu_throat_collar.py"
+      - "audits/q6_t240_integral_h1_transfer_snf.py"
+      - "audits/q6_t241_johnson_mixed_h1_representation.py"
+      - "audits/q6_t242_barycentric_response_johnson_h1.py"
+      - "tests/test_q6_t239_johnson_surface_transfer_to_genus11_interface.py"
+      - "tests/test_q6_t240_integral_h1_transfer_snf.py"
+      - "tests/test_q6_t241_johnson_mixed_h1_representation.py"
+      - "tests/test_q6_t242_barycentric_response_johnson_h1.py"
       - "tests/test_q6_t239_johnson_surface_transfer_to_genus11_interface.py"
       - "tests/test_q6_t240_integral_h1_transfer_snf.py"
       - "tests/test_q6_t241_h1_transfer_mixed_sector.py"
@@ -84,6 +95,8 @@ jobs:
           python audits/q6_t238_genus11_psu_throat_collar.py
           python audits/q6_t239_johnson_surface_transfer_to_genus11_interface.py
           python audits/q6_t240_integral_h1_transfer_snf.py
+          python audits/q6_t241_johnson_mixed_h1_representation.py
+          python audits/q6_t242_barycentric_response_johnson_h1.py
           python audits/q6_t241_h1_transfer_mixed_sector.py
       - name: Run exact Q6 orientation-lattice tests
         run: |
@@ -97,6 +110,8 @@ jobs:
           python -m unittest tests.test_q6_t238_genus11_psu_throat_collar
           python -m unittest tests.test_q6_t239_johnson_surface_transfer_to_genus11_interface
           python -m unittest tests.test_q6_t240_integral_h1_transfer_snf
+          python -m unittest tests.test_q6_t241_johnson_mixed_h1_representation
+          python -m unittest tests.test_q6_t242_barycentric_response_johnson_h1
           python -m unittest tests.test_q6_t241_h1_transfer_mixed_sector
       - name: Audit explicit theorem dependencies
         run: python scripts/audit_explicit_dependencies.py --summary
