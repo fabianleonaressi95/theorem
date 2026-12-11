@@ -1,0 +1,119 @@
+name: PSU Frolov Weitzenboeck audits
+
+on:
+  push:
+    branches:
+      - "psu-frolov-weitzenboeck-radial-fix"
+    paths:
+      - "scripts/audit_psu_frolov_weitzenboeck.py"
+      - "tests/test_psu_frolov_weitzenboeck.py"
+      - "scripts/audit_psu_anisotropic_t3_tetrad.py"
+      - "tests/test_psu_anisotropic_t3_tetrad.py"
+      - "scripts/audit_psu_3p1_t2_tetrad.py"
+      - "tests/test_psu_3p1_t2_tetrad.py"
+      - "scripts/audit_psu_3p1_t2_field_equations.py"
+      - "tests/test_psu_3p1_t2_field_equations.py"
+      - "scripts/audit_psu_3p1_t2_ultrastatic_source.py"
+      - "tests/test_psu_3p1_t2_ultrastatic_source.py"
+      - "scripts/audit_psu_anti_twin_matter_ansatz.py"
+      - "tests/test_psu_anti_twin_matter_ansatz.py"
+      - "scripts/audit_psu_anti_twin_vector_source_action.py"
+      - "tests/test_psu_anti_twin_vector_source_action.py"
+      - "docs/research/PSU_ANTI_TWIN_VECTOR_SOURCE_ACTION_RECONSTRUCTION.md"
+      - "docs/research/PSU_HEALTHY_MINIMAL_MATTER_NEC_NO_GO.md"
+      - "scripts/audit_psu_healthy_matter_nec_no_go.py"
+      - "tests/test_psu_healthy_matter_nec_no_go.py"
+      - "docs/research/PSU_3P1_T2_TELEPARALLEL_FIELD_EQUATIONS.md"
+      - "docs/research/T243_PSU_ANTI_TWIN_DISCRETE_CONTINUUM_BRIDGE.md"
+      - "docs/research/PSU_3P1_T2_ULTRASTATIC_SOURCE_RECONSTRUCTION.md"
+      - "docs/research/PSU_ANTI_TWIN_RADIAL_SCALAR_DOUBLET_NO_GO.md"
+      - "scripts/audit_psu_scalar_torsion_minisuperspace.py"
+      - "tests/test_psu_scalar_torsion_minisuperspace.py"
+      - "docs/research/PSU_SCALAR_TORSION_MINISUPERSPACE.md"
+      - "docs/research/PSU_COVARIANT_SCALAR_TORSION_FIELD_EQUATIONS.md"
+      - "scripts/audit_psu_covariant_scalar_torsion.py"
+      - "tests/test_psu_covariant_scalar_torsion.py"
+      - "scripts/audit_psu_scalar_torsion_full_components.py"
+      - "tests/test_psu_scalar_torsion_full_components.py"
+      - ".github/workflows/psu-frolov-weitzenboeck.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_psu_frolov_weitzenboeck.py"
+      - "tests/test_psu_frolov_weitzenboeck.py"
+      - "scripts/audit_psu_anisotropic_t3_tetrad.py"
+      - "tests/test_psu_anisotropic_t3_tetrad.py"
+      - "scripts/audit_psu_3p1_t2_tetrad.py"
+      - "tests/test_psu_3p1_t2_tetrad.py"
+      - "scripts/audit_psu_3p1_t2_field_equations.py"
+      - "tests/test_psu_3p1_t2_field_equations.py"
+      - "scripts/audit_psu_3p1_t2_ultrastatic_source.py"
+      - "tests/test_psu_3p1_t2_ultrastatic_source.py"
+      - "scripts/audit_psu_anti_twin_matter_ansatz.py"
+      - "tests/test_psu_anti_twin_matter_ansatz.py"
+      - "scripts/audit_psu_anti_twin_vector_source_action.py"
+      - "tests/test_psu_anti_twin_vector_source_action.py"
+      - "docs/research/PSU_ANTI_TWIN_VECTOR_SOURCE_ACTION_RECONSTRUCTION.md"
+      - "docs/research/PSU_HEALTHY_MINIMAL_MATTER_NEC_NO_GO.md"
+      - "scripts/audit_psu_healthy_matter_nec_no_go.py"
+      - "tests/test_psu_healthy_matter_nec_no_go.py"
+      - "docs/research/PSU_3P1_T2_TELEPARALLEL_FIELD_EQUATIONS.md"
+      - "docs/research/T243_PSU_ANTI_TWIN_DISCRETE_CONTINUUM_BRIDGE.md"
+      - "docs/research/PSU_3P1_T2_ULTRASTATIC_SOURCE_RECONSTRUCTION.md"
+      - "docs/research/PSU_ANTI_TWIN_RADIAL_SCALAR_DOUBLET_NO_GO.md"
+      - "scripts/audit_psu_scalar_torsion_minisuperspace.py"
+      - "tests/test_psu_scalar_torsion_minisuperspace.py"
+      - "docs/research/PSU_SCALAR_TORSION_MINISUPERSPACE.md"
+      - "docs/research/PSU_COVARIANT_SCALAR_TORSION_FIELD_EQUATIONS.md"
+      - "scripts/audit_psu_covariant_scalar_torsion.py"
+      - "tests/test_psu_covariant_scalar_torsion.py"
+      - "scripts/audit_psu_scalar_torsion_full_components.py"
+      - "tests/test_psu_scalar_torsion_full_components.py"
+      - ".github/workflows/psu-frolov-weitzenboeck.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-symbolic-audits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install SymPy
+        run: python -m pip install sympy
+      - name: Audit radial-time block
+        run: python scripts/audit_psu_frolov_weitzenboeck.py
+      - name: Audit anisotropic T3 tetrad
+        run: python scripts/audit_psu_anisotropic_t3_tetrad.py
+      - name: Audit physical 3+1D T2 tetrad
+        run: python scripts/audit_psu_3p1_t2_tetrad.py
+      - name: Audit physical 3+1D T2 field equations
+        run: python scripts/audit_psu_3p1_t2_field_equations.py
+      - name: Audit exact ultrastatic T2 source reconstruction
+        run: python scripts/audit_psu_3p1_t2_ultrastatic_source.py
+      - name: Audit PSU–Anti-Twin radial scalar doublet no-go
+        run: python scripts/audit_psu_anti_twin_matter_ansatz.py
+      - name: Audit exact PSU two-flux matter action reconstruction
+        run: python scripts/audit_psu_anti_twin_vector_source_action.py
+      - name: Audit nonminimal scalar-torsion minisuperspace equations
+        run: python scripts/audit_psu_scalar_torsion_minisuperspace.py
+      - name: Audit covariant scalar-torsion scalar and spin constraint
+        run: python scripts/audit_psu_covariant_scalar_torsion.py
+      - name: Audit all symmetric scalar-torsion tetrad components
+        run: python scripts/audit_psu_scalar_torsion_full_components.py
+      - name: Run unit tests
+        run: |
+          python -m unittest tests.test_psu_frolov_weitzenboeck
+          python -m unittest tests.test_psu_anisotropic_t3_tetrad
+          python -m unittest tests.test_psu_3p1_t2_tetrad
+          python -m unittest tests.test_psu_3p1_t2_field_equations
+          python scripts/audit_psu_anti_twin_matter_ansatz.py
+          python -m unittest tests.test_psu_anti_twin_matter_ansatz
+          python -m unittest tests.test_psu_anti_twin_vector_source_action
+          python scripts/audit_psu_healthy_matter_nec_no_go.py
+          python -m unittest tests.test_psu_healthy_matter_nec_no_go
+          python -m unittest tests.test_psu_scalar_torsion_minisuperspace
+          python -m unittest tests.test_psu_covariant_scalar_torsion
+          python -m unittest tests.test_psu_scalar_torsion_full_components
+          python -m unittest tests.test_psu_3p1_t2_ultrastatic_source
