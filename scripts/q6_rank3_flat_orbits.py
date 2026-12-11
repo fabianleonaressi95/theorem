@@ -62,7 +62,7 @@ def connected_masks(size):
 
 def edge_masks():
     return [sum(1 << v for v in (a, b))
-            for a in range(NV) for b in (a + 1, NV)
+            for a in range(NV) for b in range(a + 1, NV)
             if (a ^ b).bit_count() == 1]
 
 
