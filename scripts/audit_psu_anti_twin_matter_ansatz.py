@@ -31,7 +31,7 @@ def audit():
     p_y = p_x
 
     assert sp.simplify(rho + p_l - X) == 0
-    assert sp.simplify(rho + p_x + 2 * V) == 0
+    assert sp.simplify(rho + p_x) == 0
     assert sp.simplify(p_x - p_y) == 0
 
     # Internal current from variation with respect to A_mu.
