@@ -35,6 +35,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Save base theorem-register snapshot
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+        run: |
+          git show "${BASE_SHA}:docs/THEOREM_MASTER_REGISTER.csv" > /tmp/theorem-register.csv
+          git show "${BASE_SHA}:docs/THEOREM_MASTER_REGISTER.md" > /tmp/theorem-register.md
       - name: Regenerate theorem inventory
         run: python scripts/build_theorem_register.py
       - name: Check theorem inventory paths and metadata
