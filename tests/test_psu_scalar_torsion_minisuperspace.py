@@ -12,7 +12,7 @@ class ScalarTorsionMinisuperspaceAudit(unittest.TestCase):
             cwd=root, capture_output=True, text=True, check=True,
         )
         self.assertIn("PASS: exact reduced Euler–Lagrange equations", result.stdout)
-        self.assertIn("full covariant tetrad/spin-connection equations remain unaudited", result.stdout)
+        self.assertIn("full covariant equations audited separately", result.stdout)
 
 
 if __name__ == "__main__":
