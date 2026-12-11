@@ -1,0 +1,81 @@
+name: T245 exact archive matrix replay
+
+on:
+  workflow_dispatch:
+    inputs:
+      rgs_bundle_url:
+        description: HTTPS download URL for 188D_FINAL_BUNDLE.zip
+        required: false
+        type: string
+      a13_bundle_url:
+        description: HTTPS download URL for A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip
+        required: false
+        type: string
+  pull_request:
+    paths:
+      - "scripts/audit_t245_fibonacci_q6_triplets.py"
+      - "research/T245_MATHEMATICAL_FORMALIZATION_ARCHIVED_TRIPLETS.md"
+      - "scripts/audits/rgs_q6_oh16_stabilizer_classification.py"
+      - "tests/test_t245_fibonacci_q6_triplets.py"
+      - ".github/workflows/t245-archive-matrix-replay.yml"
+  push:
+    paths:
+      - "scripts/audit_t245_fibonacci_q6_triplets.py"
+      - "scripts/audits/rgs_q6_oh16_stabilizer_classification.py"
+      - "tests/test_t245_fibonacci_q6_triplets.py"
+      - ".github/workflows/t245-archive-matrix-replay.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  combinatorial-and-unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy sympy
+      - run: python -m unittest discover -s tests -p 'test_t245_fibonacci_q6_triplets.py' -v
+      - run: python scripts/audit_t245_fibonacci_q6_triplets.py --output /tmp/t245-combinatorial.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: t245-combinatorial-certificate
+          path: /tmp/t245-combinatorial.json
+
+  archive-matrix-replay:
+    if: github.event_name == 'workflow_dispatch' && inputs.rgs_bundle_url != '' && inputs.a13_bundle_url != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install exact arithmetic dependencies
+        run: python -m pip install numpy sympy
+      - name: Download the two pinned source bundles
+        env:
+          RGS_URL: ${{ inputs.rgs_bundle_url }}
+          A13_URL: ${{ inputs.a13_bundle_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$RGS_URL" in https://*) ;; *) echo "RGS URL must use HTTPS"; exit 2;; esac
+          case "$A13_URL" in https://*) ;; *) echo "A13 URL must use HTTPS"; exit 2;; esac
+          curl --fail --location --retry 3 "$RGS_URL" -o /tmp/188D_FINAL_BUNDLE.zip
+          curl --fail --location --retry 3 "$A13_URL" -o /tmp/A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip
+      - name: Verify immutable archive identities
+        run: |
+          echo "a2660035925a63e04e63ba2ccf15496fb2ef76be75dd3ad9c814977324b76aa2  /tmp/188D_FINAL_BUNDLE.zip" | sha256sum --check -
+          echo "7ca0cdfeadbe1d693d4f776a5e22d957630b206b842f4b822f3afb578c488922  /tmp/A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip" | sha256sum --check -
+      - name: Apply all 16 Q6-preserving actions to archived triplets
+        run: |
+          python scripts/audit_t245_fibonacci_q6_triplets.py \
+            --rgs-bundle /tmp/188D_FINAL_BUNDLE.zip \
+            --a13-bundle /tmp/A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip \
+            --output reports/T245_ARCHIVE_MATRIX_REPLAY.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: t245-archive-matrix-replay
+          path: reports/T245_ARCHIVE_MATRIX_REPLAY.json
