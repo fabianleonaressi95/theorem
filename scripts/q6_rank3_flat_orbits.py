@@ -130,8 +130,8 @@ def generators():
 
 
 def vertex_map(perm, flips):
-    return tuple((((v >> i) & 1) ^ flips[i]) << perm[i]
-                 for v in range(NV))
+    return tuple(sum(((((v >> i) & 1) ^ flips[i]) << perm[i])
+                     for i in range(N)) for v in range(NV))
 
 
 def build_mask_lut(vmap):
