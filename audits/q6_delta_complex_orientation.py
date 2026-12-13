@@ -159,5 +159,14 @@ if __name__ == "__main__":
     import json
     result = audit()
     print(json.dumps(result, indent=2))
-    if not all(result["checks"].values()):
+    checks = result["checks"]
+    if not (
+        checks["all_square_perimeters_recovered"]
+        and checks["diagonal_cancellation_failures"] == 0
+        and checks["D1D2_is_zero"]
+        and checks["D1D2_max_abs"] == 0
+        and checks["each_triangle_has_three_edges"]
+        and checks["orientation_reversal_is_minus_sign"]
+        and checks["global_vertex_labels_unique"]
+    ):
         raise SystemExit("oriented Q6 Delta-complex audit failed")
