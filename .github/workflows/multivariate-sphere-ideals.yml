@@ -10,6 +10,7 @@ on:
   push:
     branches:
       - 'sphere-number-systems-hyperreal-surreal-padic'
+      - 'sphere-ideal-intersection-elimination'
     paths:
       - 'scripts/groebner_sphere_ideals.py'
       - 'tests/test_groebner_sphere_ideals.py'

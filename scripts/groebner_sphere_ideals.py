@@ -174,6 +174,40 @@ class IdealQXYZ:
         """A Groebner basis of I+J; its zero locus is V(I) intersect V(J)."""
         return self.sum(other).groebner()
 
+    def ideal_intersection(self, other: "IdealQXYZ") -> "IdealQXYZ":
+        """Compute I intersect J by elimination in Q[t,x_1,...,x_n].
+
+        The auxiliary ideal is t*I + (1-t)*J. With lex order t > x_1 > ...,
+        its elimination ideal (intersection with Q[x_1,...,x_n]) is I intersect J.
+        Returned generators are the exact elimination Groebner basis.
+        """
+        if self.nvars != other.nvars:
+            raise ValueError("ideals must use the same polynomial ring")
+
+        def lift(poly: Polynomial) -> Polynomial:
+            return {(0,) + monomial: coefficient
+                    for monomial, coefficient in poly.items()}
+
+        t_monomial = (1,) + (0,) * self.nvars
+        generators = []
+        for polynomial in self.generators:
+            generators.append(monomial_multiple(lift(polynomial), t_monomial))
+        for polynomial in other.generators:
+            lifted = lift(polynomial)
+            generators.append(subtract(
+                lifted, monomial_multiple(lifted, t_monomial)
+            ))
+
+        elimination_basis = groebner_basis(generators)
+        eliminated = []
+        for polynomial in elimination_basis:
+            if all(monomial[0] == 0 for monomial in polynomial):
+                eliminated.append({
+                    monomial[1:]: coefficient
+                    for monomial, coefficient in polynomial.items()
+                })
+        return IdealQXYZ(self.nvars, tuple(eliminated))
+
 
 def sphere_polynomial(center: tuple[Fraction, ...], radius: Fraction) -> Polynomial:
     """Return sum_i (x_i-c_i)^2-r^2 over Q, in ascending variable order."""
