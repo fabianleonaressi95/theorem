@@ -36,7 +36,7 @@ Let the plus cap have (a_+=a), and the minus cap (a_-=-a). The naive identificat
 
 Instead test the explicit gluing map
 [
-\iota:(t,\theta,\phi)_+\mapsto(t,\theta,-\phi)_-.
+\iota:(t,\theta,\phi)_+\mapsto(t,\pi-\theta,-\phi)_-.
 ]
 Its tangent Jacobian is (J=\operatorname{diag}(1,1,-1)). Because (g_{t\phi}) is odd in (a), the pullback (J^T h_-J) equals (h_+). All other induced components are even in (a). This gives an exact first-fundamental-form match, up to floating-point roundoff in the accompanying script.
 
@@ -71,7 +71,7 @@ A coframe (e^A{}_{\mu}) on each side must satisfy
 \iota^*e^- = \Lambda(x)e^+,
 \qquad \Lambda(x)\in SO(1,3)
 ]
-on the throat, for a chosen orthonormal frame. The spin connection must transform as
+on the throat, for a chosen orthonormal frame. For the standard Carter orthonormal coframe, the pullback under this map gives the Lorentz-frame relation \\(\Lambda=\operatorname{diag}(1,1,-1,-1)\\) in the \\(0,1,2,3\\) frame: it is a proper, time-orientation-preserving rotation by \\(\pi\\) in the \\(2\\)-\\(3\\) plane. The spin connection must transform as
 [
 \iota^*\omega^-=
 \Lambda\omega^+\Lambda^{-1}
