@@ -1,0 +1,90 @@
+# Registro delle estensioni — roadmap del programma
+
+Ogni struttura che non segue da `AX-POINT-001` da sola deve essere
+introdotta qui come **estensione candidata**, con prerequisiti,
+stato e punto di aggancio al canone. Nessuna estensione è "vera per
+default": diventa parte del sistema solo quando è dichiarata,
+formalizzata e verificata.
+
+Stati: `PROPOSED` (in discussione) → `SPECIFIED` (formulazione
+precisa) → `FORMALIZED` (kernel-checked) → `ACTIVE` (usata dal
+motore). `REJECTED`/`SUPERSEDED` chiudono la voce.
+
+## Mappa dei livelli
+
+| Livello | Contenuto | Estensioni |
+|---|---|---|
+| 0 | `∃ x ∈ U : Point(x)` | AX-POINT-001 (fatto) |
+| 1 | Geometria: assi, incidenza, coordinate | EXT-GEOM-001… |
+| 2 | Relatività: evento spazio-temporale, metrica | EXT-REL-001… |
+| 3 | Multiscala: sfere, sezioni, proiezioni, frattali | EXT-SCALE-001… (POM-001) |
+| 4 | Domini numerici e quantizzazione | `NUMERIC_DOMAINS.md` |
+
+## Estensioni proposte
+
+### EXT-GEOM-001 — Struttura di incidenza
+- **Prerequisiti**: `point`, `set-theory`
+- **Contenuto**: nozioni di retta/piano, relazione di incidenza
+  `I(p,l)`, eventuale parallelismo.
+- **Stato**: PROPOSED — da confrontare con i linguaggi di Hilbert
+  e Tarski (vedi `axioms/AX-POINT-001.md`, precedenti).
+- **Vincolo**: non deve incorporare di nascosto metrica o
+  dimensione.
+
+### EXT-GEOM-002 — Coordinate cartesiane e origine
+- **Prerequisiti**: EXT-GEOM-001, `euclidean-plane`/`affine-space`
+- **Contenuto**: scelta di assi indipendenti, intersezione comune
+  come origine `O`, coordinate `(x,y,z)`, distance euclidea.
+- **Stato**: PROPOSED.
+- **Nota**: la sfera `x²+y²+z²=r²` è derivata *dopo* la metrica,
+  non prima.
+
+### EXT-REL-001 — Spazio di Minkowski
+- **Prerequisiti**: EXT-GEOM-002, `real-field`, `smooth-manifold`
+- **Contenuto**: eventi `P=(ct,x,y,z)`, intervallo
+  `s²=c²Δt²−Δx²−Δy²−Δz²`, nozione di tipo temporale/spazialluce.
+- **Stato**: PROPOSED — da collocare al livello 2, prima di
+  eventuali strutture curvate (Kerr, gola PSU–Anti-Twin del
+  repository).
+- **Vincolo**: la sfera spaziale `x²+y²+z²=r²` a tempo costante
+  non è una sfera euclidea 4-dimensionale né un'ipersuperficie
+  di tipo Minkowski: sono oggetti distinti.
+
+### EXT-REL-002 — Gruppo di Lorentz e osservatori
+- **Prerequisiti**: EXT-REL-001
+- **Contenuto**: trasformazioni di Lorentz, rapidità, invarianza
+  dell'intervallo; sistemi di riferimento dei osservatori.
+- **Stato**: PROPOSED.
+- **Domanda aperta**: una struttura frattale locale dello
+  spazio-tempo può essere compatibile con l'invarianza di Lorentz?
+  Problema matematico/fisico **aperto** — non una proprietà
+  dimostrata. Va affrontato come congettura da verificare, con
+  possibili rotture di simmetria dichiarate (es. discrezione,
+  anisotropia di scala).
+
+### EXT-SCALE-001 — POM-001, osservabilità multiscala
+- **Prerequisiti**: EXT-GEOM-002 (metrica), nozione di limite
+- **Contenuto**: successioni di osservazioni locali centrate su un
+  punto/evento, a scale `r_n=r_0λ^{-n}`; classificazione
+  autosimilarità esatta/approssimata/statistica/assente.
+- **Stato**: PROPOSED — vedi `axioms/POM-001.md`.
+- **Estensione spazio-temporale**: `ℳ(P,r,Λ)` con `Λ`
+  trasformazione di Lorentz — da specificare dopo EXT-REL-002.
+
+### EXT-SCALE-002 — Rami geometrico e logico separati
+- **Contenuto**: il ramo geometrico (sfere, scala, frattali) e il
+  ramo logico (ricorsione, rappresentabilità, incompletezza)
+  restano distinti finché non esiste un ponte formale.
+- **Stato**: PRINCIPIO — nessun ponte assunto.
+- **Domanda aperta**: esiste una struttura multiscala che codifica
+  e risolve classi di problemi indecidibili? Da trattare come
+  teorema da dimostrare, non come presupposto.
+
+## Regole
+
+1. Un'estensione entra in `ACTIVE` solo dopo formalizzazione
+   kernel-checked e registrazione nel canone/dipendenze.
+2. Le domande aperte restano `OPEN` finché non esiste dimostrazione
+   o controesempio.
+3. Nessuna estensione può modificare retroattivamente
+   AX-POINT-001: l'assioma resta `∃ x ∈ U : Point(x)`.
