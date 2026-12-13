@@ -84,17 +84,19 @@ Punti → Identità → Distanza → Tempo → Evento → Spazio-tempo
 - **Prerequisiti**: spazio affine euclideo, misura positiva con
   massa finita e momenti richiesti; per il gradiente, potenziale
   differenziabile e integrabilità.
-- **Contenuto**: definizione del baricentro, annullamento del
-  primo momento, identità variazionale
-  `d bε/dε|₀ = −Cov(X,Φ(X))` per la misura inclinata
-  `dμε ∝ exp(−εΦ)dμ`, e caso affine
-  `d bε/dε|₀ = −Σ∇Φ`.
-- **Stato**: SPECIFIED — identità analitica sotto le ipotesi
-  esplicitate in `axioms/BARYCENTER-GRADIENT-001.md`;
-  non ancora dichiarata kernel-checked.
-- **Uso fisico**: collega la distribuzione di massa al campo
-  attraverso la media dell'accelerazione; non implica che ogni
-  corpo si ridistribuisca secondo la misura inclinata.
+- **Contenuto**: legge esatta dei landmark pesati
+  `pᵢ(τ) ∝ aᵢ exp(τ g·vᵢ)`,
+  `c=Σᵢpᵢvᵢ`, `Σ=Σᵢpᵢ(vᵢ−c)(vᵢ−c)ᵀ` e
+  `dc/dτ = Σg`; generatrice
+  `∇log Z=c`, `∇²log Z=Σ`.
+- **Stato**: SPECIFIED — identità finite esatte dimostrate
+  analiticamente in `axioms/BARYCENTER-GRADIENT-001.md`;
+  non ancora dichiarate kernel-checked.
+- **Uso fisico**: il Sole è il sistema di riferimento per
+  discretizzare la distribuzione di massa/landmark e studiare
+  la risposta a un gradiente efficace. La riponderazione dei
+  landmark non equivale automaticamente a una redistribuzione
+  materiale della massa solare.
 - **Vincolo fondazionale**: non è conseguenza di AX-POINT-001;
   richiede struttura affine, misura e gradiente.
 
