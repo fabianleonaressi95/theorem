@@ -72,6 +72,14 @@
 - source: Gauss 1801.
 - notes: Pietra miliare della teoria algebrica dei numeri.
 
+### CANON-ARI-010 — Teorema di Zeckendorf
+- status: E
+- requires: int-ring
+- depends: CANON-ARI-003
+- statement: Ogni intero positivo $N$ si scrive in modo unico come somma di numeri di Fibonacci non consecutivi: $N=\sum_i a_i F_i$ con $a_i\in\{0,1\}$ e $a_i a_{i+1}=0$.
+- source: Zeckendorf 1972 (equivalente a L. Carlitz 1968; precedenti di Lucas).
+- notes: Codifica discreta alternativa al binario; usata in ZECKENDORF-Q6-TWIN-001 per la quantizzazione dei tick relativistici.
+
 ### CANON-ALG-001 — Definizione di campo
 - status: AX
 - requires: set-theory, first-order-logic

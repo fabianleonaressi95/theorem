@@ -105,6 +105,7 @@ Generato da `scripts/build_canon_register.py` — non modificare a mano.
 | CANON-ARI-007 | Piccolo teorema di Fermat ed Eulero–Fermat | E | CANON-ARI-003 | `docs/canonical_mathematics/10-arithmetic-algebra.md` |
 | CANON-ARI-008 | Teorema di Dirichlet sulle progressioni aritmetiche | E | CANON-ARI-007 | `docs/canonical_mathematics/10-arithmetic-algebra.md` |
 | CANON-ARI-009 | Legge di reciprocità quadratica | E | CANON-ARI-007 | `docs/canonical_mathematics/10-arithmetic-algebra.md` |
+| CANON-ARI-010 | Teorema di Zeckendorf | E | CANON-ARI-003 | `docs/canonical_mathematics/10-arithmetic-algebra.md` |
 
 ## COM — Combinatoria
 
