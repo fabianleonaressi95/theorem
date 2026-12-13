@@ -150,7 +150,17 @@ Use the dimensionless grid
 [
 \chi=0,\ 0.3,\ 0.5,\ 0.7,\ 0.9.
 ]
-For each value, compute (r_H/M=1+\sqrt{1-\chi^2}), (\widehat b), (\alpha), and (\beta) from the exact formulas above. These are geometric coefficients, not a computed horizon spectrum. The BVP outputs should be reported only after convergence tests in angular resolution and in the small parameter controlling (\Psi_H).
+For each value, compute (r_H/M=1+\sqrt{1-\chi^2}), (\widehat b), (\alpha), and (\beta) from the exact formulas above. These are geometric coefficients, not a computed horizon spectrum. Direct evaluation of the displayed closed formulas gives:
+
+| \\(\\chi=a/M\\) | \\(\\widehat b\\) | \\(r_H/M\\) | \\(\\alpha\\) | \\(\\beta\\) |
+|---:|---:|---:|---:|---:|
+| 0.0 | 1.000000000 | 2.000000000 | 1.000000000 | 0.000000000 |
+| 0.3 | 0.953939201 | 1.953939201 | 0.948576275 | 0.005362926 |
+| 0.5 | 0.866025404 | 1.866025404 | 0.852563509 | 0.013461894 |
+| 0.7 | 0.714142843 | 1.714142843 | 0.692880445 | 0.021262398 |
+| 0.9 | 0.435889894 | 1.435889894 | 0.417228833 | 0.018661062 |
+
+The table is a numerical evaluation of the analytic coefficients only; it is **not** a solution of the horizon-shift BVP, an eigenvalue spectrum, or a throat-matching calculation. The BVP outputs should be reported only after convergence tests in angular resolution and in the small parameter controlling (\\Psi_H).
 
 Required numerical diagnostics:
 - BVP residual in the interior and both endpoint conditions;
