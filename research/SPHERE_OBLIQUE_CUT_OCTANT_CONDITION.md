@@ -1,35 +1,57 @@
-# Oblique spherical cut and octant coverage condition
+# Oblique spherical cut, chord hinge, and octant coverage
 
-**Status: NUMERIC / testable geometric constraint.**
+**Status: NUMERIC / testable geometric construction.**
 
-The equatorial cut z=0 is unsuitable for an eight-octant experiment: its entire rim lies on a coordinate plane and therefore belongs to no strict open octant. Replace it with an oblique plane
+## 1. Cut the sphere into two pieces first
+
+The equatorial cut z=0 is unsuitable for an eight-octant experiment because its rim lies on a coordinate plane. Use an oblique plane
 \[
-\Pi_n=\{x\in\mathbb R^3:n\cdot x=0\},\qquad n\not\parallel e_x,e_y,e_z.
+\Pi_n=\{x\in\mathbb R^3:n\cdot x=0\},\qquad n=(1,1,1)/\sqrt3
 \]
-The original sphere is cut into two distinct hemispherical pieces along this plane. Their common rim is the great circle
+(or another generic normal). This divides the ordinary sphere into two distinct hemispherical pieces. The common rim is
 \[
 C_0(t)=R(u\cos t+v\sin t),
 \]
-where \((u,v,n)\) is an orthonormal frame. Keep one piece fixed and move the other rigidly:
-\[
-C_1(t)=c+RQ(u\cos t+v\sin t),\qquad Q\in SO(3).
-\]
+where \((u,v,n)\) is an orthonormal frame.
 
-For each rim, count the strict Cartesian octants visited by a dense parameter sample, excluding coordinate-plane boundary samples:
+## 2. Move one piece while retaining actual contact
+
+Choose two distinct points on the rim:
+\[
+p_\pm=R(u\cos\delta\pm v\sin\delta),\quad 0<\delta<\pi/2.
+\]
+Their chord defines a hinge axis with direction \(w=(p_+-p_-)/\|p_+-p_-\|\) and pivot \(a=(p_++p_-)/2\). Rotate the second hemispherical piece by angle \(\theta\) about this chord:
+\[
+Q=\operatorname{Rot}(w,\theta),\qquad c=a-Qa.
+\]
+Thus its moved rim is
+\[
+C_1(t)=c+RQ(u\cos t+v\sin t).
+\]
+Because the rigid motion fixes the hinge line, both \(p_+\) and \(p_-\) remain common points of the two 3D rims. This is stronger than merely intersecting their projections: there are two exact spatial contacts, up to floating-point tolerance. The moved circle's centre is translated by the induced vector \(c\), while its plane is tilted.
+
+## 3. Mandatory octant condition
+
+For each circle, sample its 3D points and count strict Cartesian octants, excluding samples on coordinate planes:
 \[
 N_{\mathrm{oct}}(C_i)=
 \#\{(\operatorname{sgn}x,\operatorname{sgn}y,\operatorname{sgn}z):
 (x,y,z)\in C_i,\ xyz\ne0\}.
 \]
-The experiment accepts a configuration only if
+Accept only configurations satisfying
 \[
-\boxed{N_{\mathrm{oct}}(C_0)\ge4,\qquad
-N_{\mathrm{oct}}(C_1)\ge4.}
+\boxed{N_{\mathrm{oct}}(C_0)\ge4,\qquad N_{\mathrm{oct}}(C_1)\ge4.}
 \]
-For the generic oblique normal \(n=(1,1,1)/\sqrt3\), the centred great circle visits six strict octants (the two sign patterns with all signs equal are excluded). The moved circle is checked independently; coverage is not assumed to survive arbitrary translation.
+For the default oblique normal, both the fixed and hinged circles visit at least six strict octants in the reference configuration. Each circle is checked independently; the condition is not inferred from the other circle.
 
-Project the two rims to the observation plane and solve for projected ellipse intersections. Every root must retain two residuals: projected mismatch and actual 3D rim separation. A crossing in the projection is not a spatial contact unless the latter is zero within tolerance.
+## 4. Projection and triangles
 
-At each projected crossing form the triangle with vertices equal to the two projected rim centres and the crossing point. Record signed area, side lengths, angles, quadrant, and the source-rim octant labels. The octant condition is a precondition on each whole circle, not a claim that every intersection point lies in four octants.
+Project the two rims orthogonally to xy. Their images are ellipses in general. Solve the projected intersection equations and report, at every root:
+- projected residual;
+- true 3D rim-to-rim gap;
+- triangle with vertices at the two projected rim centres and the crossing;
+- signed area, side lengths, angles and quadrant.
 
-A numerical scan must reject, rather than silently accept, any configuration where either rim visits fewer than four strict octants.
+The two hinge endpoints must appear among the projected crossings, except in degenerate projections where distinct 3D points collapse to the same image. Other projected crossings may have nonzero spatial gap and must not be called physical contacts.
+
+A parameter scan varies \(\delta\) and \(\theta\), rejecting any configuration where either rim visits fewer than four strict octants. This directly studies how the two cut spherical parts approach, tilt, translate, and intersect while preserving two actual 3D rim contacts.
