@@ -36,7 +36,7 @@ For two octants s,t define
 C_{st}=\frac{\mathbf v_s\cdot\mathbf v_t}{\omega_K^2}
 =\frac{s_xt_x+s_yt_y}{3}.
 \]
-The script stores B=3C, with integer entries in {-2,-1,0,1,2}. Across all 64 ordered pairs there are 20 negative, 20 positive and 24 zero entries. The matrix has rank 2. Every row sum and every column sum is exactly zero.
+The script stores B=3C, with integer entries in {-2,-1,0,1,2}. Across all 64 ordered pairs there are 16 negative, 16 positive and 32 zero entries. The matrix has rank 2. Every row sum and every column sum is exactly zero.
 
 ## 4. Exact 1+7+7+49 split
 
