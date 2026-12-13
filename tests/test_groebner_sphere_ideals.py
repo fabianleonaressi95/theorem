@@ -39,3 +39,33 @@ def test_zero_ideal_and_unit_ideal_edge_cases():
     unit = IdealQXYZ(3, (constant(1, 3),))
     assert zero.groebner() == []
     assert unit.groebner() == [{(0, 0, 0): F(1)}]
+
+
+def test_ideal_intersection_of_coordinate_hyperplanes_is_product_ideal():
+    x = variable(0, 2)
+    y = variable(1, 2)
+    I = IdealQXYZ(2, (x,))
+    J = IdealQXYZ(2, (y,))
+    result = I.ideal_intersection(J)
+    assert {format_polynomial(f, ("x", "y")) for f in result.groebner()} == {
+        "1*x*y"
+    }
+
+
+def test_nonprincipal_ideal_intersection_by_elimination():
+    x = variable(0, 3)
+    y = variable(1, 3)
+    z = variable(2, 3)
+    I = IdealQXYZ(3, (x, y))
+    J = IdealQXYZ(3, (x, z))
+    result = I.ideal_intersection(J)
+    rendered = {format_polynomial(f) for f in result.groebner()}
+    assert rendered == {"1*x", "1*y*z"}
+
+
+def test_ideal_intersection_unit_and_zero_edge_cases():
+    zero = IdealQXYZ(2, ())
+    unit = IdealQXYZ(2, (constant(1, 2),))
+    x_ideal = IdealQXYZ(2, (variable(0, 2),))
+    assert zero.ideal_intersection(x_ideal).groebner() == []
+    assert unit.ideal_intersection(x_ideal).groebner() == x_ideal.groebner()
