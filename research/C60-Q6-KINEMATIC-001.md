@@ -1,0 +1,81 @@
+# C60-Q6-KINEMATIC-001 — C₆₀ + 3 assi + 1 vincolo radiale = 64 stati Q6
+
+**Stato**: ipotesi numerica e geometrica; OPEN.
+**Collegamento**: issue #1332; Q6 = T×T; TCREST-VESICA-001;
+LAWSON-VESICA-Q6-001.
+
+## La decomposizione proposta
+
+```
+64 = 60 (vertici C₆₀) + 3 (assi x,y,z) + 1 (vincolo radiale)
+```
+
+da confrontare con la decomposizione consolidata di Q6:
+
+```
+64 = 1 + 7 + 7 + 49
+```
+
+Non basta che le somme combacino: serve una mappa che rispetti
+adiacenze, simmetrie e trasformazioni. `⊔` è un'unione di etichette,
+non un'identificazione di oggetti geometrici.
+
+## Fatto di simmetria candidato (da verificare)
+
+Il gruppo delle rotazioni icosaedriche ha **esattamente 60
+elementi** e C₆₀ ha **60 vertici**: un candidato naturale per la
+corrispondenza vertice↔stato è l'azione del gruppo di rotazione
+sui propri vertici (4 orbite di stabilizzatore: 12 vertici di
+tipo pentagono, 20+... da classificare). Verificare se l'azione è
+libera o ha stabilizzatori non banali — determina se la mappa è
+biiettiva o solo G-equivaria.
+
+## Legge cinematica candidata
+
+Per ogni vertice `i`:
+
+```
+r_i(t) = c(t) + R·R(t)·u_i ,   ||r_i(t) − c(t)|| = R
+```
+
+- `c(t)`: centro del pallone (collegabile a X_⊙ o al baricentro);
+- `R(t)`: rotazione;
+- `u_i`: 60 direzioni radiali iniziali;
+- i 3 assi etichettano il riferimento; il vincolo radiale fissa
+  tutti i vertici sulla sfera di raggio R.
+
+Due istanti `t₁,t₂` con `|c₂−c₁| = R` producono la condizione di
+vesica sulle proiezioni (vedi LAWSON-VESICA-Q6-001).
+
+## Infrastruttura esistente nel repo (da riusare)
+
+- `scripts/audit_c60_q6_bridge.py` + `tests/test_c60_q6_bridge.py`:
+  complessi cellulari — C₆₀ ha 60/90/32 celle (β = 1,0,1);
+  Q6 ha 64/192/240 celle (β₂ = 111); Kathara uccide la classe
+  fondamentale di C₆₀.
+- `scripts/audit_q6_c60_v4_equivariance.py`, `_v4_locality.py`:
+  audit di equivarianza V4.
+- `tests/test_c60_stone_wales.py`, `test_c60_sw_orbits.py`:
+  orbite di Stone–Wales (i difetti che muovono i vertici).
+- `tests/test_c60_graph_huckel_bridge.py`: ponte grafo–Hückel.
+
+## Test decisivi (in ordine)
+
+1. **Biiezione esplicita**: mappa `V(C₆₀) → 60` stati di Q6;
+   identificare senza ambiguità i 4 stati esclusi.
+2. **Adiacenza**: i 90 spigoli di C₆₀ vs i 192 edge del 1-scheletro
+   Q6 — la mappa preserva, restringe o viola l'adiacenza?
+3. **Simmetria**: l'azione di I_h (ordine 120) su C₆₀ vs
+   l'automorfismo di T×T su Q6 — stessi quozienti?
+4. **Cinematica**: integrare `r_i(t)` per un `R(t)` dato, proiettare
+   su un piano, misurare la condizione di vesica `|c₂−c₁|=R`.
+5. **Decomposizione**: classificare i 64 stati Q6 come
+   {60 vertici, 3 assi, 1 vincolo} E come {1,7,7,49} — le due
+   partizioni devono essere compatibili o la seconda è decorativa.
+
+## Cosa non è dimostrato
+
+- che `60+3+1` sia una partizione naturale di Q6 e non una
+  coincidenza numerica;
+- che i 4 stati supplementari abbiano un significato geometrico;
+- che la legge `r_i(t)` produca le simmetrie di Lawson.
