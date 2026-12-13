@@ -144,8 +144,8 @@ def edge_transporter(bits3, coordinate, cap, steps=16):
             ph0,ph1=-ph0,-ph1
         dx=np.array([0.0,0.0,a*(math.cos(th1)-math.cos(th0)),
                      (ph1-ph0+math.pi)%(2*math.pi)-math.pi])
-        A=sum(spin[mu]*dx[mu]*steps/(q1-q0) for mu in range(4))
-        U=expm(-A/steps)@U
+        A=sum(spin[mu]*dx[mu]/((q1-q0)*steps) for mu in range(4))
+        U=expm(-A)@U
     return U
 
 
