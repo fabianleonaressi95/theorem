@@ -69,6 +69,14 @@ La seconda gerarchia di scala è quindi
 \widetilde R_n=R_0q^n.
 \]
 
+Le due successioni hanno estensioni continue canoniche (per parametro reale \(t\ge0\)):
+
+\[
+R_\phi(t)=R_0\phi^{-t},\qquad R_s(t)=R_0q^t.
+\]
+
+Per \(t=n\in\mathbb N\) si recuperano esattamente i livelli discreti. La continuità del parametro e la densità delle curve nella palla sono due aspetti complementari: la prima interpola le scale, la seconda fornisce la famiglia geometrica continua.
+
 Le due gerarchie sono mantenute distinte: non si assume che \(q=1/\phi\), né che una sia derivata dall'altra.
 
 ## Vesica: formula esatta
