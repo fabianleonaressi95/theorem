@@ -26,12 +26,12 @@ def test_three_unit_spheres_have_two_exact_quadratic_surd_points():
 
 def test_three_spheres_tangent_at_one_point():
     a = Sphere3((F(0), F(0), F(0)), F(1))
-    b = Sphere3((F(2), F(0), F(0)), F(1))
-    c = Sphere3((F(0), F(2), F(0)), F(1))
+    b = Sphere3((F(0), F(3, 4), F(0)), F(5, 4))
+    c = Sphere3((F(0), F(0), F(3, 4)), F(5, 4))
     result = triple_sphere_intersection(a, b, c)
     assert result.classification == "tangent_point"
     assert len(result.points) == 1
-    assert tuple(x.a for x in result.points[0]) == (F(1), F(1), F(0))
+    assert tuple(x.a for x in result.points[0]) == (F(0), F(0), F(1))
 
 
 def test_three_spheres_have_no_common_real_point():
