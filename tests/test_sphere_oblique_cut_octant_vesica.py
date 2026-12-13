@@ -8,9 +8,10 @@ class TestObliqueCutOctants(unittest.TestCase):
         self.assertGreaterEqual(len(result["moved_rim_octants"]), 4)
         self.assertTrue(result["octant_coverage_pass"])
 
-    def test_oblique_cut_is_not_equatorial_boundary_case(self):
-        result = solve(cut_normal=(1,1,1))
-        self.assertNotIn("z=0 boundary-only", result["fixed_rim_octants"])
+    def test_generic_oblique_great_circle_visits_six_octants(self):
+        result = solve(translation=(0,0,0), angles=(0,0,0))
+        self.assertEqual(len(result["fixed_rim_octants"]), 6)
+        self.assertTrue(all(len(label) == 3 for label in result["fixed_rim_octants"]))
 
     def test_projection_and_spatial_gap_are_both_reported(self):
         result = solve()
