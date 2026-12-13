@@ -81,6 +81,34 @@ nozione di adiacenza pertinente per gli stati Q6 non è il flip
 di bit. La biiezione `V(C₆₀)↔I` resta valida come
 corrispondenza di simmetria, non come mappa di grafo.
 
+## Test 5 eseguito — partizione degli stati (audit `q6_state_partition`)
+
+**Aritmetica: verificata.** Con `RADIAL={(0,0)}`, `ASSI` = 3 stati,
+`VERTICI` = rimanenti 60, la partizione `{60,3,1}` è coerente in
+cardinalità per ogni scelta.
+
+**Intersezione con i blocchi canonici `1+7+7+49`:**
+- Assi nel primo fattore `(w,0)`: intersezione `{0,4,7,49}` —
+  i 60 vertici = B01(7) + B11(49) + 4 residui di B10.
+- **Tutte e 35 le scelte** di 3 trigrammi fra i 7 non nulli danno
+  lo stesso vettore: l'aritmetica non distingue le scelte.
+
+**Simmetria: distingue.**
+- Assi in un solo fattore: preservate dalle 12 permutazioni di bit
+  ma **non** dallo swap `(t,s)→(s,t)` dei due fattori — rompe la
+  simmetria T×T.
+- **Assi diagonali `(w,w)`, w∈{1,2,4}**: unica scelta preservata
+  anche dallo swap; intersezione `{0,7,7,46}` — i 60 vertici =
+  B10(7) + B01(7) + 46 residui di B11. Le 3 assi diagonali cadono
+  dentro B11.
+
+**Lettura candidata**: se i due fattori T sono spazio e tempo,
+gli assi diagonali `(w,w)` sono direzioni che compaiono in entrambi
+i fattori — coerente con direzioni nulle/luminose. Restano OPEN:
+se i 60 stati-residuo possano supportare la struttura di C₆₀ con
+un'adiacenza non ipercubica, e se la partizione diagonale sia
+quella fisicamente rilevante.
+
 ## Test decisivi (in ordine)
 
 1. ~~Biiezione esplicita~~ — **fatta**: azione simply-transitive
