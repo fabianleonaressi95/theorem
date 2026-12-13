@@ -178,3 +178,24 @@ theorem pointModel3T_not_subsingleton : ¬ Subsingleton PointModel3T := by
   intro h
   have h12 : PointModel3T.p1 = PointModel3T.p2 := h.elim _ _
   exact PointModel3T.noConfusion h12
+
+/-!
+## Principio di distinzione (AX-IDENTITY-002 — candidato)
+
+Per ogni coppia di oggetti dell'universo, essi sono identici oppure
+distinti. **Questa è una proprietà della logica classica con
+uguaglianza, non un nuovo assioma geometrico**: segue dal terzo
+assioma di Lean (`propext`/`Classical.em`). La registriamo perché
+la distinzione è il primo passo *candidato* verso la costruzione
+di spazio e tempo — ma la costruzione vera richiede estensioni.
+-/
+
+/-- Per ogni coppia di oggetti, identità o distinzione. Teorema di
+logica classica, non assioma geometrico. -/
+theorem identity_or_distinction (x y : U) : x = y ∨ x ≠ y :=
+  Classical.em (x = y)
+
+/-- Conseguenza: se due punti sono distinti, la loro coincidenza è
+esclusa — ma ciò non introduce ancora una distanza. -/
+theorem distinct_points_not_equal {x y : U} (h : x ≠ y) : ¬ x = y :=
+  h

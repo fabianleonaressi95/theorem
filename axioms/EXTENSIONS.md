@@ -15,10 +15,19 @@ motore). `REJECTED`/`SUPERSEDED` chiudono la voce.
 | Livello | Contenuto | Estensioni |
 |---|---|---|
 | 0 | `∃ x ∈ U : Point(x)` | AX-POINT-001 (fatto) |
-| 1 | Geometria: assi, incidenza, coordinate | EXT-GEOM-001… |
-| 2 | Relatività: evento spazio-temporale, metrica | EXT-REL-001… |
+| 0.5 | distinzione `x=y ∨ x≠y` | AX-IDENTITY-002 (logica, fatto) |
+| 1 | Geometria: assi, incidenza, coordinate, distanza | EXT-GEOM-001… |
+| 2 | Relatività: tempo, evento, spazio-tempo, Lorentz | EXT-REL-001… |
 | 3 | Multiscala: sfere, sezioni, proiezioni, frattali | EXT-SCALE-001… (POM-001) |
 | 4 | Domini numerici e quantizzazione | `NUMERIC_DOMAINS.md` |
+
+Catena candidata del "primo grande teorema" — vedi
+`research/HIERARCHICAL_SPACETIME_CONSTRUCTION.md`:
+
+```
+Punti → Identità → Distanza → Tempo → Evento → Spazio-tempo
+      → Lorentz → Geometria multiscala
+```
 
 ## Estensioni proposte
 
