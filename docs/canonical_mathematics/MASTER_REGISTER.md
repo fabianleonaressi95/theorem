@@ -193,6 +193,12 @@ Generato da `scripts/build_canon_register.py` — non modificare a mano.
 | CANON-DIF-048 | Equazioni di campo di Einstein | E | CANON-DIF-047, CANON-DIF-013 | `docs/canonical_mathematics/90-differential-geometry.md` |
 | CANON-DIF-049 | Teorema di Penrose–Hawking (singolarità) | E | CANON-DIF-048 | `docs/canonical_mathematics/90-differential-geometry.md` |
 | CANON-DIF-050 | Compatibilità frattale–Lorentz: domanda aperta | O | CANON-DIF-042, CANON-GEO-052 | `docs/canonical_mathematics/90-differential-geometry.md` |
+| CANON-DIF-051 | Spazio causale (schema) | AX | CANON-DIF-044 | `docs/canonical_mathematics/90-differential-geometry.md` |
+| CANON-DIF-052 | Teorema di Malament | E | CANON-DIF-051 | `docs/canonical_mathematics/90-differential-geometry.md` |
+| CANON-DIF-053 | Teorema di Zeeman | E | CANON-DIF-044 | `docs/canonical_mathematics/90-differential-geometry.md` |
+| CANON-DIF-054 | Ricostruzione della metrica da causale + volume | E | CANON-DIF-052 | `docs/canonical_mathematics/90-differential-geometry.md` |
+| CANON-DIF-055 | Condizioni di distinguibilità causale | E | CANON-DIF-051 | `docs/canonical_mathematics/90-differential-geometry.md` |
+| CANON-DIF-056 | Teorema di Penrose: struttura causale e singolarità | E | CANON-DIF-049, CANON-DIF-051 | `docs/canonical_mathematics/90-differential-geometry.md` |
 
 ## GEO — Geometria
 

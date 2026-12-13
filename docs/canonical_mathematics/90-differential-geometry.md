@@ -399,3 +399,51 @@
 - statement: Una struttura frattale locale dello spazio-tempo può essere compatibile con l'invarianza di Lorentz? Possibili rotture dichiarate: discrezione, anisotropia di scala, violazione di Poincaré a scala piccola.
 - source: Problema aperto del programma; vedi `axioms/EXTENSIONS.md`.
 - notes: Non è una proprietà dimostrata; va trattata come congettura da verificare.
+
+### CANON-DIF-051 — Spazio causale (schema)
+- status: AX
+- requires: lorentzian-structure, causal-order
+- depends: CANON-DIF-044
+- statement: Uno spazio causale $(X,\ll)$ è un insieme con una relazione di precedenza temporale irriflessiva, transitiva e localmente finita; $x\ll y$ indica che $y$ è nel futuro causale di $x$.
+- source: Kronheimer–Penrose 1967; Malament.
+- notes: Schema; la relazione causale è un dato primitivo alternativo alla metrica.
+
+### CANON-DIF-052 — Teorema di Malament
+- status: E
+- requires: lorentzian-structure, causal-order
+- depends: CANON-DIF-051
+- statement: Per uno spazio-tempo fortemente causale, globalmente iperbolico, distinguibile e temporalmente orientabile, la struttura causale determina la geometria conforme: esiste un unico (a meno di scala costante) diffeomorfismo che preserva il cono luce.
+- source: Malament 1977; Malament–Hawking–Earman.
+- notes: Il risultato più vicino alla direzione "relazioni causali ⇒ geometria"; non determina la scala metrica senza ulteriore informazione (es. volume).
+
+### CANON-DIF-053 — Teorema di Zeeman
+- status: E
+- requires: lorentzian-structure, causal-order
+- depends: CANON-DIF-044
+- statement: La topologia di un spazio-tempo lorentziano è determinata dalla sua relazione causale: gli insiemi aperti sono le unioni di futur relativamente compatti.
+- source: Zeeman 1964; Zeeman–Göbel.
+- notes: La causalità determina la topologia, non solo la conforme.
+
+### CANON-DIF-054 — Ricostruzione della metrica da causale + volume
+- status: E
+- requires: lorentzian-structure, measure-space
+- depends: CANON-DIF-052
+- statement: Data la relazione causale e una misura di volume compatibile, la metrica lorentziana è determinata: la scala locale si recupera dalla misura.
+- source: Malament; Hawking–King–McCarthy 1976.
+- notes: Chiude il gap di scala lasciato da Malament.
+
+### CANON-DIF-055 — Condizioni di distinguibilità causale
+- status: E
+- requires: lorentzian-structure, causal-order
+- depends: CANON-DIF-051
+- statement: Forte causalità, iperbolicità globale, distinguibilità (nessun contenimento stretto di $I^+(x)$ in $I^+(y)$ per $x\neq y$) e orientabilità temporale sono le ipotesi che rendono Malament applicabile.
+- source: Malament; standard nella letteratura.
+- notes: La distinguibilità è essenziale: senza di essa la metrica non è unica.
+
+### CANON-DIF-056 — Teorema di Penrose: struttura causale e singolarità
+- status: E
+- requires: lorentzian-structure, causal-order
+- depends: CANON-DIF-049, CANON-DIF-051
+- statement: In uno spazio-tempo che soddisfa condizioni di energia e ha una superficie intrappolata, esiste una geodetica incompleta futura.
+- source: Penrose 1965.
+- notes: Lega la struttura causale alle singolarità.

@@ -1,86 +1,100 @@
-# Costruzione gerarchica dello spazio-tempo — programma
+# TCREST-001 — Teorema di costruzione relazionale dello spazio-tempo
 
-**Stato**: programma di ricerca, nessun teorema dimostrato.
+**Stato**: teorema **candidato OPEN** — nessuna parte è dimostrata
+come tesi unitaria; i lemmi hanno stati misti.
 **Collegamento**: issue #1332; `axioms/AX-POINT-001.md`,
 `axioms/AX-IDENTITY-002.md`, `axioms/EXTENSIONS.md`.
 
-## Obiettivo
+## Enunciato candidato
 
-Il "primo grande teorema" candidato del programma:
+> Una struttura spazio-temporale può essere costruita a partire
+> dall'esistenza dei punti, dalla loro identità o distinzione e da
+> relazioni di separazione, introducendo condizioni precise che
+> permettano di definire distanza, tempo ed eventi.
 
-> **Costruzione gerarchica dello spazio-tempo a partire
-> dall'esistenza e dalla distinzione dei punti.**
-
-Non è ancora dimostrato. La catena di dipendenze è precisa e ogni
-anello va giustificato come teorema o come estensione dichiarata.
-
-## Catena delle dipendenze
+Versione condizionata:
 
 ```
-AX-POINT-001          ∃ x ∈ U : Point(x)              [fatto]
-AX-IDENTITY-002       ∀ x y : x=y ∨ x≠y               [logica classica]
-GEO-DISTANCE          d:P×P→ℝ≥0, d(x,y)=0⇔x=y          [estensione]
-TIME-STRUCTURE        relazione temporale / Δt         [OPEN]
-EVENT-SPACETIME       E=(P,t), intervallo              [estensione]
-LORENTZ               invarianza dell'intervallo       [estensione]
-MULTISCALE            sfere, scala, frattali           [POM-001]
+Relazioni tra punti + struttura di separazione
+  + ordine temporale + informazione di scala
+      ⇒  Struttura spazio-temporale
 ```
 
-## Cosa è già noto (onesto)
+## I quattro lemmi
 
-- La distinzione è logica, non geometria (kernel-checked in
-  `AXPoint.lean`).
-- La metrica euclidea `d(x,y)=√Σ(xᵢ−yᵢ)²` è un'estensione
-  standard, non una derivazione.
-- `Δt = d/v` è il tempo di percorrenza a velocità `v`: una
-  *scelta* di unità, non una definizione universale del tempo.
-- L'intervallo di Minkowski e l'invarianza di Lorentz sono
-  strutture consolidate (CANON-DIF-041…045), non conseguenze.
-- In relatività generale la relazione distanza–tempo è più
-  profonda di `d/c`: dipende dalla metrica e dalla sezione
-  temporale.
-
-## Il compito dimostrativo
-
-Per ogni freccia della catena, decidere:
-
-1. **teorema**: segue dalle assunzioni precedenti;
-2. **estensione**: richiede un nuovo assioma/struttura —
-   dichiararlo in `axioms/EXTENSIONS.md`;
-3. **open**: nessuna delle precedenti — registrare la domanda.
-
-Il risultato utile non è "dimostrare tutto", ma una **mappa
-verificata** di che cosa è derivabile, che cosa è scelto, che cosa
-è sconosciuto.
-
-## Tabelle dei casi (per la specifica)
-
-Evento `E=(P,t)`:
-
-| Spazio | Tempo | Interpretazione |
+| Lemma | Contenuto | Stato |
 |---|---|---|
-| stesso punto | stesso istante | evento coincidente |
-| punti distinti | stesso istante | separazione spaziale |
-| stesso punto | istanti diversi | separazione temporale |
-| punti distinti | istanti diversi | separazione spazio-temporale |
+| **A — Distinzione** | `x=y ∨ x≠y` | **PROVED** (logica classica; `identity_or_distinction` in `AXPoint.lean`) |
+| **B — Separazione** | condizioni affinché la relazione tra punti generi una distanza `d` | **CONDITIONAL** — richiede EXT-GEOM-*; `d(x,y)=0 ⇔ x=y` è una proprietà da imporre, non un teorema |
+| **C — Temporalità** | quando una relazione orientata tra eventi definisce un ordine temporale | **OPEN** — vedi sotto, tre candidati |
+| **D — Ricostruzione** | strutture precedenti + ipotesi ⇒ geometria lorentziana | **CONDITIONAL/OPEN** — Malament (CANON-DIF-052) copre il caso causale→conforme; la parte "dal punto" resta da dimostrare |
 
-La classificazione di Minkowski (`s²<0`, `=0`, `>0`) estende questa
-tabella e va registrata come estensione, non come conseguenza.
+## Tre candidati per l'origine del tempo (da confrontare)
 
-## Domande aperte
+Nessuno escluso a priori:
 
-- La distinzione tra punti fonda lo spazio; la distinzione tra
-  eventi fonda il tempo — quale legge le lega?
-- Quale numero minimo di strutture aggiuntive produce uno
-  spazio-tempo coerente?
-- Compatibilità frattale–Lorentz: vedi EXT-REL-002 /
-  CANON-DIF-050 — OPEN.
+1. **Distanza + successione**: `Δt = d(P,Q)/v` — il tempo come
+   tempo di percorrenza; semplice ma non universale.
+2. **Tempo di luce**: `Δt = d(P,Q)/c` — legato alla costante `c`;
+   richiede già una nozione di luce/velocità massima.
+3. **Ordine causale**: relazione `≺` tra eventi senza metrica
+   iniziale — la via di Malament–Zeeman; la più generale, ma
+   richiede condizioni di distinguibilità (CANON-DIF-055).
 
-## Regole
+La strategia è **confrontare i tre**: se una costruzione produce una
+geometria equivalente a Lorentz, è un risultato; se produce qualcosa
+di più generale, è un contributo; se sono incompatibili, la
+mappa delle incompatibilità è comunque un risultato.
 
-- Nessuna freccia viene marcata "derivata" senza dimostrazione o
-  riferimento a un teorema del canone.
-- Le estensioni si accumulano in `axioms/EXTENSIONS.md` con il
-  loro prerequisito minimo.
-- Se una costruzione richiede una scelta non canonica (es.
-  convenzione di segno della metrica), la scelta va dichiarata.
+## Il ruolo di Malament (CANON-DIF-052)
+
+Il teorema di Malament (1977) è il risultato consolidato più
+vicino: sotto forte causalità, iperbolicità globale,
+distinguibilità e orientabilità temporale, la **struttura causale
+determina la geometria conforme**. Non determina la scala metrica:
+serve una misura di volume (CANON-DIF-054).
+
+TCREST-001 non ripete Malament: la domanda è se la struttura
+causale (o le relazioni di separazione) possa essere *costruita*
+dalle relazioni tra punti, invece di assunta.
+
+## Cosa NON si assume
+
+- la formula di Lorentz non è il punto di partenza: è un output
+  candidato da ricostruire;
+- nessuna simulazione è una dimostrazione;
+- il continuo di eventi non è conseguenza del solo assioma:
+  richiede la struttura continua (livello 1–2);
+- la metrica non è una conseguenza della sola distinzione.
+
+## Struttura della verifica
+
+- **PROVED**: teoremi già dimostrabili nella logica e nella
+  geometria standard (es. Lemma A).
+- **CONDITIONAL**: validi solo con ipotesi geometriche/causali
+  aggiuntive (es. Lemma B con EXT-GEOM-*; Malament con le sue
+  quattro condizioni).
+- **OPEN**: la tesi unitaria — la costruzione completa a partire
+  dal punto.
+
+## Catena aggiornata
+
+```
+AX-POINT-001      ∃ x ∈ U : Point(x)                    [fatto]
+AX-IDENTITY-002   ∀ x y : x=y ∨ x≠y                     [logica]
+GEO-DISTANCE      d(x,y), d=0⇔=                          [estensione]
+TIME-STRUCTURE    Δt: 3 candidati (d/v, d/c, causale)    [OPEN]
+EVENT-SPACETIME   E=(P,t), intervallo                    [estensione]
+LORENTZ           invarianza / Malament                  [estensione]
+MULTISCALE        sfere, scala, frattali                 [POM-001]
+```
+
+## Prossimi passi concreti
+
+1. Formalizzare il Lemma B: quali relazioni `R(x,y)` generano una
+   metrica (condizioni di simmetria, positività, disuguaglianza
+   triangolare) — candidata: assiomi di una "pre-metrica".
+2. Formalizzare il Lemma C per ciascuno dei tre candidati e
+   confrontare i modelli.
+3. Verificare se la "informazione di scala" di Malament può essere
+   lett come una struttura aggiuntiva al canone (misura di volume).

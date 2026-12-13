@@ -63,6 +63,7 @@ I tag `requires` usano questo vocabolario controllato (definito anche in
   "algebraic-geometry": "geometria algebrica",
   "banach-space": "spazio di Banach",
   "bicomplex": "numeri bicomplessi",
+  "causal-order": "relazione d'ordine causale",
   "cell-complex": "complesso cellulare",
   "characteristic-classes": "classi caratteristiche",
   "choice-axiom": "assioma della scelta",

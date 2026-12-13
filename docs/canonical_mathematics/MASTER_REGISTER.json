@@ -5998,6 +5998,109 @@
       "statement": "Una struttura frattale locale dello spazio-tempo può essere compatibile con l'invarianza di Lorentz? Possibili rotture dichiarate: discrezione, anisotropia di scala, violazione di Poincaré a scala piccola.",
       "source": "Problema aperto del programma; vedi `axioms/EXTENSIONS.md`.",
       "notes": "Non è una proprietà dimostrata; va trattata come congettura da verificare."
+    },
+    {
+      "id": "CANON-DIF-051",
+      "domain": "DIF",
+      "title": "Spazio causale (schema)",
+      "file": "docs/canonical_mathematics/90-differential-geometry.md",
+      "status": "AX",
+      "requires": [
+        "lorentzian-structure",
+        "causal-order"
+      ],
+      "depends": [
+        "CANON-DIF-044"
+      ],
+      "statement": "Uno spazio causale $(X,\\ll)$ è un insieme con una relazione di precedenza temporale irriflessiva, transitiva e localmente finita; $x\\ll y$ indica che $y$ è nel futuro causale di $x$.",
+      "source": "Kronheimer–Penrose 1967; Malament.",
+      "notes": "Schema; la relazione causale è un dato primitivo alternativo alla metrica."
+    },
+    {
+      "id": "CANON-DIF-052",
+      "domain": "DIF",
+      "title": "Teorema di Malament",
+      "file": "docs/canonical_mathematics/90-differential-geometry.md",
+      "status": "E",
+      "requires": [
+        "lorentzian-structure",
+        "causal-order"
+      ],
+      "depends": [
+        "CANON-DIF-051"
+      ],
+      "statement": "Per uno spazio-tempo fortemente causale, globalmente iperbolico, distinguibile e temporalmente orientabile, la struttura causale determina la geometria conforme: esiste un unico (a meno di scala costante) diffeomorfismo che preserva il cono luce.",
+      "source": "Malament 1977; Malament–Hawking–Earman.",
+      "notes": "Il risultato più vicino alla direzione \"relazioni causali ⇒ geometria\"; non determina la scala metrica senza ulteriore informazione (es. volume)."
+    },
+    {
+      "id": "CANON-DIF-053",
+      "domain": "DIF",
+      "title": "Teorema di Zeeman",
+      "file": "docs/canonical_mathematics/90-differential-geometry.md",
+      "status": "E",
+      "requires": [
+        "lorentzian-structure",
+        "causal-order"
+      ],
+      "depends": [
+        "CANON-DIF-044"
+      ],
+      "statement": "La topologia di un spazio-tempo lorentziano è determinata dalla sua relazione causale: gli insiemi aperti sono le unioni di futur relativamente compatti.",
+      "source": "Zeeman 1964; Zeeman–Göbel.",
+      "notes": "La causalità determina la topologia, non solo la conforme."
+    },
+    {
+      "id": "CANON-DIF-054",
+      "domain": "DIF",
+      "title": "Ricostruzione della metrica da causale + volume",
+      "file": "docs/canonical_mathematics/90-differential-geometry.md",
+      "status": "E",
+      "requires": [
+        "lorentzian-structure",
+        "measure-space"
+      ],
+      "depends": [
+        "CANON-DIF-052"
+      ],
+      "statement": "Data la relazione causale e una misura di volume compatibile, la metrica lorentziana è determinata: la scala locale si recupera dalla misura.",
+      "source": "Malament; Hawking–King–McCarthy 1976.",
+      "notes": "Chiude il gap di scala lasciato da Malament."
+    },
+    {
+      "id": "CANON-DIF-055",
+      "domain": "DIF",
+      "title": "Condizioni di distinguibilità causale",
+      "file": "docs/canonical_mathematics/90-differential-geometry.md",
+      "status": "E",
+      "requires": [
+        "lorentzian-structure",
+        "causal-order"
+      ],
+      "depends": [
+        "CANON-DIF-051"
+      ],
+      "statement": "Forte causalità, iperbolicità globale, distinguibilità (nessun contenimento stretto di $I^+(x)$ in $I^+(y)$ per $x\\neq y$) e orientabilità temporale sono le ipotesi che rendono Malament applicabile.",
+      "source": "Malament; standard nella letteratura.",
+      "notes": "La distinguibilità è essenziale: senza di essa la metrica non è unica."
+    },
+    {
+      "id": "CANON-DIF-056",
+      "domain": "DIF",
+      "title": "Teorema di Penrose: struttura causale e singolarità",
+      "file": "docs/canonical_mathematics/90-differential-geometry.md",
+      "status": "E",
+      "requires": [
+        "lorentzian-structure",
+        "causal-order"
+      ],
+      "depends": [
+        "CANON-DIF-049",
+        "CANON-DIF-051"
+      ],
+      "statement": "In uno spazio-tempo che soddisfa condizioni di energia e ha una superficie intrappolata, esiste una geodetica incompleta futura.",
+      "source": "Penrose 1965.",
+      "notes": "Lega la struttura causale alle singolarità."
     }
   ],
   "graph": {
@@ -8528,6 +8631,48 @@
         "domain": "DIF",
         "status": "O",
         "file": "docs/canonical_mathematics/90-differential-geometry.md"
+      },
+      {
+        "id": "CANON-DIF-051",
+        "title": "Spazio causale (schema)",
+        "domain": "DIF",
+        "status": "AX",
+        "file": "docs/canonical_mathematics/90-differential-geometry.md"
+      },
+      {
+        "id": "CANON-DIF-052",
+        "title": "Teorema di Malament",
+        "domain": "DIF",
+        "status": "E",
+        "file": "docs/canonical_mathematics/90-differential-geometry.md"
+      },
+      {
+        "id": "CANON-DIF-053",
+        "title": "Teorema di Zeeman",
+        "domain": "DIF",
+        "status": "E",
+        "file": "docs/canonical_mathematics/90-differential-geometry.md"
+      },
+      {
+        "id": "CANON-DIF-054",
+        "title": "Ricostruzione della metrica da causale + volume",
+        "domain": "DIF",
+        "status": "E",
+        "file": "docs/canonical_mathematics/90-differential-geometry.md"
+      },
+      {
+        "id": "CANON-DIF-055",
+        "title": "Condizioni di distinguibilità causale",
+        "domain": "DIF",
+        "status": "E",
+        "file": "docs/canonical_mathematics/90-differential-geometry.md"
+      },
+      {
+        "id": "CANON-DIF-056",
+        "title": "Teorema di Penrose: struttura causale e singolarità",
+        "domain": "DIF",
+        "status": "E",
+        "file": "docs/canonical_mathematics/90-differential-geometry.md"
       }
     ],
     "edges": [
@@ -10514,6 +10659,41 @@
       {
         "from": "CANON-DIF-050",
         "to": "CANON-GEO-052",
+        "kind": "depends"
+      },
+      {
+        "from": "CANON-DIF-051",
+        "to": "CANON-DIF-044",
+        "kind": "depends"
+      },
+      {
+        "from": "CANON-DIF-052",
+        "to": "CANON-DIF-051",
+        "kind": "depends"
+      },
+      {
+        "from": "CANON-DIF-053",
+        "to": "CANON-DIF-044",
+        "kind": "depends"
+      },
+      {
+        "from": "CANON-DIF-054",
+        "to": "CANON-DIF-052",
+        "kind": "depends"
+      },
+      {
+        "from": "CANON-DIF-055",
+        "to": "CANON-DIF-051",
+        "kind": "depends"
+      },
+      {
+        "from": "CANON-DIF-056",
+        "to": "CANON-DIF-049",
+        "kind": "depends"
+      },
+      {
+        "from": "CANON-DIF-056",
+        "to": "CANON-DIF-051",
         "kind": "depends"
       }
     ],
