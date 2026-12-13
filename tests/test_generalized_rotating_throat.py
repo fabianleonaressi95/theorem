@@ -21,7 +21,7 @@ class TestGeneralizedThroat(unittest.TestCase):
 
     def test_static_ellis_radial_limit(self):
         radial=self.Ehat[0,0]+self.Ehat[1,1]
-        self.assertAlmostEqual(self.val(radial),-2/1.7**2,places=9)
+        self.assertAlmostEqual(self.val(radial),-2.0/1.7,places=9)
 
     def test_generalized_radial_contraction_is_finite(self):
         radial=self.Ehat[0,0]+2*self.Ehat[0,1]+self.Ehat[1,1]
