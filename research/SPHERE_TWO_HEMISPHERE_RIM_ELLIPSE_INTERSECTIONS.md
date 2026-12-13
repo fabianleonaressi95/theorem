@@ -32,11 +32,11 @@ The experiment therefore studies the intersection of the two projected boundary 
 
 ## 3. Triangles and sector bookkeeping
 
-For every isolated intersection point \(p_j\) of the two projected rims, let \(o_+\) and \(o_-\) be the projected centers of the two rim circles. Form the two triangles
+For every isolated intersection point \(p_j\) of the two projected rims, let \(o_+\) and \(o_-\) be the projected centers of the two rim circles. The projected triangle is
 \[
-T_j^+=(o_+,o_-,p_j),\qquad T_j^-=(o_+,o_-,p_j)
+T_j=(o_+,o_-,p_j).
 \]
-with orientation distinguished by the sign of their oriented area and by the upper/lower hemisphere labels. The common base is \(|o_+-o_-|\). Record side lengths, angles, signed area, and degeneracy.
+Its signed area, side lengths, angles, and degeneracy are recorded. The upper/lower hemisphere labels provide two oriented *bookkeeping copies* of this same projected triangle; they are not two different planar triangles. The common base is \(|o_+-o_-|\).
 
 The projection plane has four open quadrants. Pairing each quadrant with the source hemisphere label \(+\) or \(-\) gives eight labelled sectors. A projected intersection on an axis is assigned to the corresponding boundary stratum, not double-counted as an interior point of two sectors.
 
