@@ -55,9 +55,10 @@ If the underlying extensive variables have parities
 \[
 L_{QJ}(a)=-L_{JQ}(-a).
 \]
-At a time-reversal-invariant reference state \(a=0\), the cross coefficient
-vanishes under these assumptions. A spin-induced cross coefficient is
-allowed for nonzero \(a\); isolate its odd part by
+At \(a=0\), the relation makes this cross block antisymmetric under the
+stated parity assignment; it does **not** by itself force each off-diagonal
+entry to vanish. Its antisymmetric part is nondissipative/reversible in the
+linear entropy-production matrix. A spin-odd contribution can be isolated by
 \[
 L_{QJ}^{\rm odd}(a)=\tfrac12[L_{QJ}(a)-L_{QJ}(-a)].
 \]
