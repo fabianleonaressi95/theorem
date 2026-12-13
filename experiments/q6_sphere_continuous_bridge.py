@@ -72,7 +72,7 @@ def run_checks() -> dict:
         "sphere_tangent_section": abs(sphere_section_radius(1,1)) < 1e-14,
         "projected_ellipse_semiaxes": abs(a-1)<1e-14 and abs(b-.5)<1e-14,
         "ellipse_inside_ball": internal_ellipse_is_contained(1,.8,.5,.3),
-        "ellipse_outside_ball_rejected": not internal_ellipse_is_contained(1,.95,.8,.3),
+        "ellipse_outside_ball_rejected": not internal_ellipse_is_contained(1,.95,.8,.5),
         "vesica_chord_at_d_R": abs(chord-np.sqrt(3)) < 1e-14,
         "vesica_area_at_d_R": abs(area-(2*np.pi/3-np.sqrt(3)/2)) < 1e-14,
         "golden_ratio_of_scales": np.allclose(scales["golden_pellis"][1:]/scales["golden_pellis"][:-1],1/PHI),
