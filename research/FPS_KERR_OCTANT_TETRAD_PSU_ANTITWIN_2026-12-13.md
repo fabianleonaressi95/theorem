@@ -94,3 +94,19 @@ This is an exact algebraic audit of the published FPS Kerr–Schild ansatz and o
 ## Reference
 
 V. P. Frolov and J. Pinedo Soto, “Nonlocal Modification of the Kerr Metric,” Symmetry 15 (2023), 1771, DOI 10.3390/sym15091771, arXiv:2308.00114; especially Eqs. (13), (15)–(16), (72)–(77), Appendix A (A1)–(A2).
+
+
+## 7. GF1 numerical weighting on the exterior
+
+A reproducible benchmark was evaluated with M=1, a/M=0.7, ell/M=1/3 (mu=3), using the actual exterior GF1 potential Phi=mu Re[erf((r+i y)/(2 ell))/((r+i y)/(2 ell))]. At an octant representative y= a s_z/sqrt(3), the potential and the denominator of omega are even in y. Therefore the scalar FPS shift is the same in all eight octants; the signed local velocity directions still differ.
+
+| r/M | omega_FPS M | nonzero singular value of weighted 8x8 kernel |
+|---:|---:|---:|
+| 1.714143 (Kerr horizon reference) | -0.204251751 | 0.111250074 |
+| 2 | -0.140002446 | 0.052268493 |
+| 3 | -0.0472334506 | 0.00594933027 |
+| 5 | -0.0108580996 | 0.000314395537 |
+
+For K_st=omega_s omega_t (s_x t_x+s_y t_y)/3, all eight weights coincide at these symmetric octant representatives. The weighted kernel is therefore omega^2 C: it retains 16 negative, 16 positive, 32 zero entries, zero row/column sums, and rank 2. Its two nonzero singular values are both 8 omega^2/3. This explicitly shows the FPS radial attenuation but does not produce 49 independent modes.
+
+Reproduce with scripts/audit_fps_kerr_octant_weighting.py and tests.test_fps_kerr_octant_weighting. The benchmark is a numerical evaluation of the FPS metric ansatz, not a solution of its full nonlocal field equations.
