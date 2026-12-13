@@ -1,0 +1,33 @@
+name: Kerr octant rotation sign audit
+
+on:
+  push:
+    paths:
+      - "scripts/audit_kerr_octant_rotation.py"
+      - "tests/test_kerr_octant_rotation.py"
+      - "research/KERR_OCTANT_ROTATION_Q6_2026-12-13.md"
+      - ".github/workflows/kerr-octant-rotation.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_kerr_octant_rotation.py"
+      - "tests/test_kerr_octant_rotation.py"
+      - "research/KERR_OCTANT_ROTATION_Q6_2026-12-13.md"
+      - ".github/workflows/kerr-octant-rotation.yml"
+
+jobs:
+  octant-rotation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate exact octant sign certificate
+        run: python scripts/audit_kerr_octant_rotation.py --output research/data/KERR_OCTANT_ROTATION_2026-12-13.json
+      - name: Run regression tests
+        run: python -m unittest tests.test_kerr_octant_rotation -v
+      - name: Upload certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: kerr-octant-rotation-certificate
+          path: research/data/KERR_OCTANT_ROTATION_2026-12-13.json
