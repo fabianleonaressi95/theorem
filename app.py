@@ -32,13 +32,46 @@ def figure(spheres, sections):
         e1 = np.cross(n,h); e1 /= np.linalg.norm(e1); e2 = np.cross(n,e1)
         c = np.array([float(t) for t in section.center]); r = np.sqrt(float(section.radius_squared))
         t = np.linspace(0,2*np.pi,240); p = c[:,None] + r*(e1[:,None]*np.cos(t)+e2[:,None]*np.sin(t))
-        fig.add_trace(go.Scatter3d(x=p[0],y=p[1],z=p[2],mode="lines",name=label,line=dict(width=6,color="#111111")))
+        fig.add_trace(go.Scatter3d(x=p[0],y=p[1],z=p[2],mode="lines",name=label,line=dict(width=7,color="#111111")))
     fig.update_layout(height=600, scene=dict(aspectmode="data",xaxis_title="x",yaxis_title="y",zaxis_title="z"))
     return fig
 
 geo, geomq, opq = st.tabs(["Geometria", "Quantizzazione geometrica", "Quantizzazione operatoriale"])
 with geo:
-    st.subheader("Famiglia di sfere")
+    st.subheader("Intersezione immediata: basta un numero")
+    st.write("Inserisci la distanza d tra i centri di due sfere unitarie. Il grafico e la classificazione si aggiornano automaticamente.")
+    d_text = st.text_input("Numero d (anche frazione, per esempio 3/2)", "1")
+    try:
+        d = Q(d_text)
+        if d < 0:
+            st.error("La distanza d deve essere non negativa.")
+        else:
+            unit_spheres = [
+                Sphere3((Fraction(0), Fraction(0), Fraction(0)), Fraction(1), "Sfera A"),
+                Sphere3((d, Fraction(0), Fraction(0)), Fraction(1), "Sfera B"),
+            ]
+            section = sphere_intersection(unit_spheres[0], unit_spheres[1])
+            st.plotly_chart(figure(unit_spheres, [(section, "Circonferenza d'intersezione")]), use_container_width=True)
+            st.metric("Classificazione esatta", section.classification.upper())
+            if section.classification == "circle":
+                st.write("Centro della circonferenza:", tuple(map(str, section.center)))
+                st.write("Raggio al quadrato:", str(section.radius_squared))
+                st.write("Raggio:", f"√({section.radius_squared})")
+                st.success("Le due sfere si intersecano lungo una circonferenza.")
+            elif section.classification == "tangent":
+                st.info("Le sfere sono tangenti: l'intersezione è un solo punto.")
+            elif section.classification == "coincident":
+                st.info("Le sfere coincidono: ogni punto della superficie è comune.")
+            elif section.classification == "empty":
+                st.info("Le superfici non hanno punti reali in comune.")
+            else:
+                st.info("Caso degenere: sfere concentriche distinte.")
+            st.caption("Per due sfere di raggio 1: 0 < d < 2 dà una circonferenza; d = 2 una tangenza; d > 2 nessuna intersezione reale. d = 0 dà sfere coincidenti.")
+    except Exception as e:
+        st.error("Inserisci un numero valido (intero, decimale o frazione): %s" % e)
+
+    st.divider()
+    st.subheader("Famiglia di sfere: configurazione completa")
     st.write("Coordinate e raggi accettano interi, decimali o frazioni, ad esempio 1/2.")
     n = st.slider("Numero di sfere", 2, 6, 3)
     defaults = [("0","0","0","1"),("1","0","0","1"),("0","1","0","1")]
@@ -47,12 +80,12 @@ with geo:
     for i in range(n):
         with cols[i%3]:
             st.markdown("**Sfera %d**" % (i+1))
-            d = defaults[i] if i < len(defaults) else (str(i),"0","0","1")
+            d0 = defaults[i] if i < len(defaults) else (str(i),"0","0","1")
             name = st.text_input("Nome", "Sfera %d" % (i+1), key="nm%d"%i)
-            x = st.text_input("Centro x", d[0], key="cx%d"%i)
-            y = st.text_input("Centro y", d[1], key="cy%d"%i)
-            z = st.text_input("Centro z", d[2], key="cz%d"%i)
-            r = st.text_input("Raggio", d[3], key="rr%d"%i)
+            x = st.text_input("Centro x", d0[0], key="cx%d"%i)
+            y = st.text_input("Centro y", d0[1], key="cy%d"%i)
+            z = st.text_input("Centro z", d0[2], key="cz%d"%i)
+            r = st.text_input("Raggio", d0[3], key="rr%d"%i)
             try: spheres.append(Sphere3((Q(x),Q(y),Q(z)),Q(r),name))
             except Exception as e: st.error("%s: %s"%(name,e))
     if len(spheres) == n:
