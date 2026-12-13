@@ -35,7 +35,7 @@ def compute_einstein():
            for j in range(dim)] for i in range(dim)]
     Gamma = [[[
         sp.simplify(sum(ginv[a,d] * (
-            dg[d,b][c] + dg[d,c][b] - dg[b,c][d]
+            dg[d][b][c] + dg[d][c][b] - dg[b][c][d]
         ) for d in range(dim))/2)
         for c in range(dim)] for b in range(dim)] for a in range(dim)]
     Ric = sp.MutableDenseMatrix.zeros(dim, dim)
