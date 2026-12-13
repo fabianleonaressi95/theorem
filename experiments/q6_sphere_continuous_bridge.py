@@ -22,6 +22,18 @@ def superaurea_root() -> float:
 S = superaurea_root()
 Q = S - 1.0
 
+def golden_scale(t: float, radius0: float = 1.0) -> float:
+    """Continuous extension R_phi(t)=R0*phi^(-t); integers recover Pellis radii."""
+    if radius0 <= 0 or t < 0:
+        raise ValueError("require radius0 > 0 and t >= 0")
+    return float(radius0 * PHI**(-t))
+
+def superaurea_scale(t: float, radius0: float = 1.0) -> float:
+    """Continuous extension R_s(t)=R0*(s-1)^t; integers recover contraction levels."""
+    if radius0 <= 0 or t < 0:
+        raise ValueError("require radius0 > 0 and t >= 0")
+    return float(radius0 * Q**t)
+
 def sphere_section_radius(radius: float, offset: float) -> float:
     """Radius of the planar section of a sphere by a plane offset from center."""
     if radius <= 0 or abs(offset) > radius:
@@ -77,6 +89,8 @@ def run_checks() -> dict:
         "vesica_area_at_d_R": abs(area-(2*np.pi/3-np.sqrt(3)/2)) < 1e-14,
         "golden_ratio_of_scales": np.allclose(scales["golden_pellis"][1:]/scales["golden_pellis"][:-1],1/PHI),
         "superaurea_ratio_of_scales": np.allclose(scales["superaurea_contraction"][1:]/scales["superaurea_contraction"][:-1],Q),
+        "golden_continuous_extension_matches_integer_levels": all(abs(golden_scale(float(k))-scales["golden_pellis"][k]) < 1e-14 for k in range(8)),
+        "superaurea_continuous_extension_matches_integer_levels": all(abs(superaurea_scale(float(k))-scales["superaurea_contraction"][k]) < 1e-14 for k in range(8)),
     }
     assert all(checks.values()), checks
     return {"status":"PASS","checks":checks,
@@ -100,9 +114,11 @@ def render(output: Path, levels: int = 9) -> dict:
         ax.plot(aa*np.cos(t),bb*np.sin(t),lw=1.8,label=f"inclinazione={np.rad2deg(tilt):.0f}°")
     ax.set_aspect("equal"); ax.set_title("Proiezioni ellittiche")
     ax.set_xlabel("asse maggiore"); ax.set_ylabel("asse minore"); ax.legend(fontsize=8); ax.grid(alpha=.2)
-    ax=axes[2]; n=scales["n"]
-    ax.semilogy(n,scales["golden_pellis"],"o-",label=r"$R_0\phi^{-n}$")
-    ax.semilogy(n,scales["superaurea_contraction"],"s-",label=r"$R_0(s-1)^n$")
+    ax=axes[2]; n=scales["n"]; t_cont=np.linspace(0,max(1,levels-1),400)
+    ax.semilogy(t_cont,[golden_scale(float(t)) for t in t_cont],label=r"$R_0\phi^{-t}$")
+    ax.semilogy(t_cont,[superaurea_scale(float(t)) for t in t_cont],label=r"$R_0(s-1)^t$")
+    ax.semilogy(n,scales["golden_pellis"],"o",ms=4)
+    ax.semilogy(n,scales["superaurea_contraction"],"s",ms=4)
     ax.set_title("Due gerarchie di scala"); ax.set_xlabel("livello n")
     ax.set_ylabel("raggio normalizzato"); ax.grid(alpha=.2); ax.legend(fontsize=8)
     fig.suptitle("Ponte discreto-continuo: sfera, cerchi, ellissi, phi e superaurea",fontsize=13)
