@@ -204,6 +204,8 @@ Generato da `scripts/build_canon_register.py` — non modificare a mano.
 | CANON-DIF-058 | Topologia di Alexandrov | E | CANON-DIF-057 | `docs/canonical_mathematics/90-differential-geometry.md` |
 | CANON-DIF-059 | Coni di luce e superficie di Cauchy | E | CANON-DIF-044, CANON-DIF-057 | `docs/canonical_mathematics/90-differential-geometry.md` |
 | CANON-DIF-060 | Intervallo nullo e separazione lorentziana | E | CANON-DIF-043, CANON-DIF-044 | `docs/canonical_mathematics/90-differential-geometry.md` |
+| CANON-DIF-061 | Superfici minime in S³ e superficie di Lawson ξ_{m,k} | E | CANON-DIF-001 | `docs/canonical_mathematics/90-differential-geometry.md` |
+| CANON-DIF-062 | Metodo DPW e curva spettrale per superfici a curvatura media costante | E | CANON-DIF-061 | `docs/canonical_mathematics/90-differential-geometry.md` |
 
 ## GEO — Geometria
 

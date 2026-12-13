@@ -479,3 +479,19 @@
 - statement: Due eventi distinti possono avere intervallo nullo ($s^2=0$): la separazione lorentziana non è una metrica positiva e non può essere usata come distanza in senso stretto.
 - source: Conseguenza diretta della metrica di firma.
 - notes: Vincolo per la costruzione di "distanze" in TCREST-001.
+
+### CANON-DIF-061 — Superfici minime in S³ e superficie di Lawson ξ_{m,k}
+- status: E
+- requires: riemannian-manifold
+- depends: CANON-DIF-001
+- statement: Lawson (1970) costruì superfici minime compatte ξ_{m,k} ⊂ S³ per ogni m,k ≥ 1, di genere g = m·k, con gruppo di simmetrie contenente ℤ_{m+1}×ℤ_{k+1}; ξ_{m,k} ≅ ξ_{k,m}, ξ_{1,1} è il toro di Clifford. Per k grande ξ_{m,k} è una desingularizzazione di m+1 grandi sfere incidenti lungo un equatore comune.
+- source: Lawson, "Complete minimal surfaces in S³", Ann. of Math. 1970; Brendle survey 2013.
+- notes: Due convenzioni di indicizzazione esistono in letteratura (genere mk vs (m−1)(k−1)); verificare sempre la convenzione. Rilevante per LAWSON-VESICA-Q6-001: le simmetrie finite sono il candidato strutturale per la golatura PSU–Anti-Twin.
+
+### CANON-DIF-062 — Metodo DPW e curva spettrale per superfici a curvatura media costante
+- status: E
+- requires: riemannian-manifold
+- depends: CANON-DIF-061
+- statement: Il metodo Dorfmeister–Pedit–Wu associa a una superficie a curvatura media costante (o minimale) un potenziale olomorfo e una curva spettrale; le superfici di Lawson ammettono questa descrizione, e la loro area è stimabile in genere g → ∞.
+- source: Dorfmeister–Pedit–Wu 1998; Heller–Heller–Traizet.
+- notes: Possibile ponte con connessioni e formalismo di Cartan usato nel programma Q6; connessione spettrale ≠ connessione metrica, da non confondere.
