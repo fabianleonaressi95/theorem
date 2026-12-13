@@ -10,7 +10,8 @@ def test_radial_shells_exact():
     with pytest.raises(ValueError): radial_shell(-1,F(1))
 
 def test_geometric_area_spectrum_exact_symbolic_pair():
-    assert lqg_area_spectrum(F(1,2),F(1,2),F(1,10))==(F(1,100),F(3,4))
+    # 8 * gamma * lp^2 = 8 * 1/2 * (1/10)^2 = 1/25.
+    assert lqg_area_spectrum(F(1,2),F(1,2),F(1,10))==(F(1,25),F(3,4))
     q=GeometricQuantum(3,F(1,10),F(1,2))
     assert q.radius==F(3,10) and q.area_over_pi==F(9,25)
     assert q.magnetic_labels==(F(-1,2),F(1,2))
