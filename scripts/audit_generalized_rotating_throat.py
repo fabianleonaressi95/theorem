@@ -31,11 +31,17 @@ g = sp.Matrix([
 ginv = sp.simplify(g.inv())
 
 def throat_substitutions():
-    sub = {N: N0, rf(l): r0, sp.diff(N,l): 0, sp.diff(r,l): 0,
-           Om: 0, sp.diff(N,l,2): N2, sp.diff(r,l,2): r2,
-           sp.diff(Om,l): w1, sp.diff(Om,l,2): 0}
-    # Derivatives of metric expressions can leave evaluated function objects.
-    return sub
+    # Expressions are first evaluated at l=0. Derivatives therefore appear
+    # as Subs(Derivative(f(l),l,...), l, 0), not as derivatives at generic l.
+    return {
+        Nf(0): N0, rf(0): r0, Of(0): 0,
+        sp.Subs(sp.Derivative(Nf(l), l), l, 0): 0,
+        sp.Subs(sp.Derivative(rf(l), l), l, 0): 0,
+        sp.Subs(sp.Derivative(Of(l), l), l, 0): w1,
+        sp.Subs(sp.Derivative(Nf(l), l, l), l, 0): N2,
+        sp.Subs(sp.Derivative(rf(l), l, l), l, 0): r2,
+        sp.Subs(sp.Derivative(Of(l), l, l), l, 0): 0,
+    }
 
 def compute_throat_einstein():
     dim = 4
