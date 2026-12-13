@@ -24,7 +24,7 @@ STRUCTURES = (
     Structure('F_q', 'field', True, True, None, 'finite/discrete', 'finite point sets'),
     Structure('Z/nZ', 'ring', True, True, None, None, 'finite ring; may have zero divisors'),
     Structure('K/Q finite', 'field', True, True, None, 'places/valuations', 'algebraic number geometry'),
-    Structure('O_K', 'ring', True, True, True, 'prime ideals', 'arithmetic lattices and ideals'),
+    Structure('O_K', 'ring', True, True, None, 'prime ideals', 'arithmetic lattices and ideals'),
     Structure('Q_p', 'field', True, True, None, 'p-adic valuation', 'ultrametric geometry'),
     Structure('Z_p', 'ring', True, True, None, 'p-adic valuation', 'p-adic integral geometry'),
     Structure('*R', 'field', True, True, True, 'non-Archimedean order', 'infinitesimal metric model'),
