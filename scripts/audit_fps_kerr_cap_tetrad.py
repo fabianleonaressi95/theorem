@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 import sympy as sp
 
-t,r,y,p,a,M,eps,Phi=sp.symbols("t r y phi a M epsilon Phi", real=True, nonzero=True)
+t,r,y,p,a,M,Phi=sp.symbols("t r y phi a M Phi", real=True, nonzero=True)
+eps=sp.Integer(1)  # outgoing Kerr-Schild branch; epsilon^2=1
 Sigma=r**2+y**2
 Dr=r**2+a**2
 Dy=a**2-y**2
