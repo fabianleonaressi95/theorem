@@ -10,7 +10,7 @@ def test_kerr_separated_operator_limits_and_symmetries():
 def test_kerr_delta_horizons_and_extremality():
     assert np.isclose(delta(2.0,1.0,0.0),0.0)
     assert np.isclose(delta(1.0,1.0,1.0),0.0)
-    assert np.isclose(delta(3.0,1.0,0.5),7.25)
+    assert np.isclose(delta(3.0,1.0,0.5),3.25)
 
 def test_radial_potential_rejects_horizon():
     try:
