@@ -117,6 +117,11 @@ def main() -> None:
             solutions = [solve_case(chi, mu, n, args.tol, args.eps)
                          for n in RESOLUTIONS]
             row = {k: v for k, v in solutions[-1].items() if not k.startswith("_")}
+            row["nodes_80"] = solutions[0]["nodes"]
+            row["nodes_160"] = solutions[1]["nodes"]
+            row["nodes_320"] = solutions[2]["nodes"]
+            row["max_rms_residual"] = max(s["max_rms_residual"] for s in solutions)
+            row["max_boundary_residual"] = max(s["max_boundary_residual"] for s in solutions)
             if chi != 0:
                 row["maxdiff_80_160"] = float(np.max(np.abs(
                     solutions[0]["_values"] - solutions[1]["_values"])))
@@ -125,15 +130,14 @@ def main() -> None:
             else:
                 row["maxdiff_80_160"] = 0.0
                 row["maxdiff_160_320"] = 0.0
-            row["resolutions"] = "80,160,320"
             rows.append(row)
 
     fields = [
         "mu", "chi", "bhat", "rH_over_M", "alpha", "beta",
-        "h_pole", "h_equator", "h_min", "h_max", "nodes",
+        "h_pole", "h_equator", "h_min", "h_max",
+        "nodes_80", "nodes_160", "nodes_320",
         "maxdiff_80_160", "maxdiff_160_320",
-        "max_rms_residual", "max_boundary_residual",
-        "resolutions", "method",
+        "max_rms_residual", "max_boundary_residual", "method",
     ]
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
