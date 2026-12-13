@@ -479,3 +479,19 @@
 - statement: I polinomi sono densi in $C([a,b])$ in norma uniforme.
 - source: Weierstrass 1885.
 - notes: Casi speciali del teorema di Stone–Weierstrass.
+
+### CANON-ANA-061 — Polinomi di Zernike e aberrazioni ottiche
+- status: E
+- requires: compact-space, measure-space
+- depends: CANON-ANA-060
+- statement: I polinomi di Zernike $Z_n^m(\rho,\theta)$ formano una base ortogonale sul disco unitario per l'ottica ondulatoria; descrivono piston, tilt, defocus, astigmatismo e aberrazioni di ordine superiore delle pupille.
+- source: Zernike 1934; Born & Wolf.
+- notes: Strumento standard per modellare deformazioni della pupilla; candidato per i "modi" ottici in EYE-Q6-001.
+
+### CANON-ANA-062 — Funzioni di sensibilità spettrale e color matching functions
+- status: E
+- requires: measure-space, continuous-functions
+- depends: CANON-ANA-001
+- statement: La risposta di un fotorecettore $C_j = \int I(\lambda) S_j(\lambda) d\lambda$ con $S_j$ sensibilità spettrale (coni S/M/L, bastoncelli); le CIE color matching functions $\bar x,\bar y,\bar z$ permettono di mappare spettri in colori percettivi.
+- source: CIE 1931; Stockman–Sharpe.
+- notes: Base per il modello a 4 canali (3 coni + bastoncelli) di EYE-Q6-001; i canali biologici non sono dimensioni dello spaziotempo.

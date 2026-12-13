@@ -91,6 +91,8 @@ Generato da `scripts/build_canon_register.py` — non modificare a mano.
 | CANON-ANA-058 | Teorema di approssimazione di Stone–Weierstrass (versione trigonometrica) | E | CANON-ANA-027 | `docs/canonical_mathematics/40-analysis.md` |
 | CANON-ANA-059 | Teorema di convergenza delle serie di Fourier | E | CANON-ANA-058 | `docs/canonical_mathematics/40-analysis.md` |
 | CANON-ANA-060 | Teorema di approssimazione di Weierstrass (polinomi) | E | CANON-ANA-027 | `docs/canonical_mathematics/40-analysis.md` |
+| CANON-ANA-061 | Polinomi di Zernike e aberrazioni ottiche | E | CANON-ANA-060 | `docs/canonical_mathematics/40-analysis.md` |
+| CANON-ANA-062 | Funzioni di sensibilità spettrale e color matching functions | E | CANON-ANA-001 | `docs/canonical_mathematics/40-analysis.md` |
 
 ## ARI — Aritmetica
 
