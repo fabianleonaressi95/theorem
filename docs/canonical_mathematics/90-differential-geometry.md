@@ -447,3 +447,35 @@
 - statement: In uno spazio-tempo che soddisfa condizioni di energia e ha una superficie intrappolata, esiste una geodetica incompleta futura.
 - source: Penrose 1965.
 - notes: Lega la struttura causale alle singolarità.
+
+### CANON-DIF-057 — Intervallo di Alexandrov (diamante causale)
+- status: E
+- requires: lorentzian-structure, causal-order
+- depends: CANON-DIF-051
+- statement: Per due eventi $A,B$ con $A\ll B$, l'insieme $J^+(A)\cap J^-(B)=\{X:A\leq X\leq B\}$ è il diamante causale (intervallo di Alexandrov); le sue sezioni spaziali a tempo $t$ sono palle di raggio decrescente.
+- source: Alexandrov; Kronheimer–Penrose.
+- notes: In Minkowski 1+1 con $A=(-T/2,0)$, $B=(T/2,0)$: sezioni $r(t)=c(T/2-|t|)$.
+
+### CANON-DIF-058 — Topologia di Alexandrov
+- status: E
+- requires: lorentzian-structure, causal-order
+- depends: CANON-DIF-057
+- statement: La topologia indotta dalla relazione causale (base: futur/passato di aperti) coincide con la topologia di varietà per spazi-tempo fortemente causali.
+- source: Alexandrov 1943; Bernal–Sánchez.
+- notes: Collega ordine causale e topologia.
+
+### CANON-DIF-059 — Coni di luce e superficie di Cauchy
+- status: E
+- requires: lorentzian-structure
+- depends: CANON-DIF-044, CANON-DIF-057
+- statement: Una superficie di Cauchy è una ipersuperficie di tipo spazio che ogni curva causale interseca esattamente una volta; la sua esistenza è equivalente alla global hyperbolicity.
+- source: Leray 1953; Geroch.
+- notes: Strumento per la formulazione iniziale del problema.
+
+### CANON-DIF-060 — Intervallo nullo e separazione lorentziana
+- status: E
+- requires: lorentzian-structure
+- depends: CANON-DIF-043, CANON-DIF-044
+- statement: Due eventi distinti possono avere intervallo nullo ($s^2=0$): la separazione lorentziana non è una metrica positiva e non può essere usata come distanza in senso stretto.
+- source: Conseguenza diretta della metrica di firma.
+- notes: Vincolo per la costruzione di "distanze" in TCREST-001.

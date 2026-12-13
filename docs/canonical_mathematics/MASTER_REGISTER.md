@@ -199,6 +199,10 @@ Generato da `scripts/build_canon_register.py` — non modificare a mano.
 | CANON-DIF-054 | Ricostruzione della metrica da causale + volume | E | CANON-DIF-052 | `docs/canonical_mathematics/90-differential-geometry.md` |
 | CANON-DIF-055 | Condizioni di distinguibilità causale | E | CANON-DIF-051 | `docs/canonical_mathematics/90-differential-geometry.md` |
 | CANON-DIF-056 | Teorema di Penrose: struttura causale e singolarità | E | CANON-DIF-049, CANON-DIF-051 | `docs/canonical_mathematics/90-differential-geometry.md` |
+| CANON-DIF-057 | Intervallo di Alexandrov (diamante causale) | E | CANON-DIF-051 | `docs/canonical_mathematics/90-differential-geometry.md` |
+| CANON-DIF-058 | Topologia di Alexandrov | E | CANON-DIF-057 | `docs/canonical_mathematics/90-differential-geometry.md` |
+| CANON-DIF-059 | Coni di luce e superficie di Cauchy | E | CANON-DIF-044, CANON-DIF-057 | `docs/canonical_mathematics/90-differential-geometry.md` |
+| CANON-DIF-060 | Intervallo nullo e separazione lorentziana | E | CANON-DIF-043, CANON-DIF-044 | `docs/canonical_mathematics/90-differential-geometry.md` |
 
 ## GEO — Geometria
 

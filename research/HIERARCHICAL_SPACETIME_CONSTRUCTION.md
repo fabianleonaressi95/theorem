@@ -1,5 +1,10 @@
 # TCREST-001 — Teorema di costruzione relazionale dello spazio-tempo
 
+> **Nota**: la specifica completa a tre percorsi + prova condizionata
+> + piano di verifica è in `research/TCREST-001-relational-spacetime.md`.
+> La controparte vesica/diamante causale è in
+> `research/TCREST-VESICA-001.md`.
+
 **Stato**: teorema **candidato OPEN** — nessuna parte è dimostrata
 come tesi unitaria; i lemmi hanno stati misti.
 **Collegamento**: issue #1332; `axioms/AX-POINT-001.md`,
