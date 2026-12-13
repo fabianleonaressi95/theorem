@@ -169,7 +169,7 @@ Required numerical diagnostics:
 - parity check (\widehat h(-x)=\widehat h(x));
 - sensitivity to the stable evaluation of (\operatorname{erfc}(z)).
 
-No numerical horizon-shift values are asserted in this note.
+The GF1 first-order horizon-shift BVP has now been solved numerically for the benchmark grid documented in §11. These results remain perturbative model calculations, not a solution of the full nonlocal field equations.
 
 ## 6. Important symmetry obstruction: (a\) versus (-a)
 
@@ -236,7 +236,7 @@ Only after these choices can one compute junction residuals and decide whether t
 | Kerr identities and oblate coordinates | STANDARD |
 | FPS nonlocal Kerr–Schild construction | LITERATURE RESULT; not a full nonlinear field-equation solution |
 | FPS horizon-shift ODE and endpoint conditions | LITERATURE RESULT; first-order perturbative BVP |
-| Five-spin numerical horizon-shift table | OPEN; not computed here |
+| GF1 horizon-shift BVP on the five-spin grid, \u03bc=3,4 | NUMERIC; convergence-tested; see §11 and CSV |
 | Fibonacci-oblate FEM operator | OPEN |
 | Q6 (1+7+7+49) operator projection | OPEN |
 | Opposite-spin two-cap throat matching | OPEN |
@@ -245,6 +245,57 @@ Only after these choices can one compute junction residuals and decide whether t
 ### Acceptance criteria for a future implementation
 
 A computational contribution may be labelled **NUMERIC** only after it includes executable source, pinned numerical dependencies, test cases, convergence data, and machine-readable output. A symbolic identity may be labelled **PROVED** only with its assumptions and derivation. No numerical fit or finite-resolution spectrum is a proof of a physical wormhole.
+
+
+## 11. Reproducible GF1 horizon-shift calculation (NUMERIC)
+
+The FPS equations (99), (103), (104), (106), and (110) were implemented directly for the GF1 model. In dimensionless variables, for \(0<\chi<1\),
+\[
+\zeta(x)=\frac{\mu}{2}\left[(1+\widehat b)+i\chi x\right],
+\quad
+f(x)=\frac{\mu}{2\widehat b}
+\left[(1+\widehat b)^2+\chi^2x^2\right]
+\Re\left(\frac{\operatorname{erfc}(\zeta)}{\zeta}\right),
+\]
+\[
+F(x)=(\alpha+\beta x^2)f(x).
+\]
+We solved the equivalent half-domain equation in \(\theta\in[\varepsilon,\pi/2]\):
+\[
+h_{\theta\theta}+\cot\theta\,h_\theta
+-(\alpha+\beta\cos^2\theta)h
+=F(\cos\theta),
+\]
+with equatorial evenness \(h_\theta(\pi/2)=0\) and the FPS axis regularity condition (106) imposed at \(\theta=\varepsilon\) using \(h_x=-h_\theta/\sin\theta\). The calculation uses \(\varepsilon=10^{-5}\), SciPy `solve_bvp`, tolerance \(10^{-8}\), and initial meshes of 80, 160, and 320 points. The \(\chi=0\) row is the analytic spherical limit \(h=-2\operatorname{erfc}(\mu)\).
+
+### Computed horizon displacement
+
+All entries are \(h/M\). “Pole” denotes the regular-axis limit and “equator” the value at \(\theta=\pi/2\).
+
+| \(\mu=M/\ell\) | \(a/M\) | \(h_{pole}/M\) | \(h_{eq}/M\) | Range of \(h/M\) |
+|---:|---:|---:|---:|---:|
+| 3 | 0.0 | -4.4180994e-5 | -4.4180994e-5 | constant |
+| 3 | 0.3 | 3.7948991e-5 | 4.9928485e-6 | [4.99285e-6, 3.79490e-5] |
+| 3 | 0.5 | -9.0427963e-5 | -6.1363645e-5 | [-9.65879e-5, -5.98878e-5] |
+| 3 | 0.7 | -2.4805830e-4 | -7.7727341e-5 | [-2.48058e-4, -5.91807e-5] |
+| 3 | 0.9 | 3.2408508e-3 | 1.6255399e-3 | [1.62554e-3, 3.24085e-3] |
+| 4 | 0.0 | -3.0834516e-8 | -3.0834516e-8 | constant |
+| 4 | 0.3 | 1.6684764e-7 | 4.2183670e-8 | [4.21837e-8, 1.66848e-7] |
+| 4 | 0.5 | -5.9086185e-7 | -2.6527460e-7 | [-5.90862e-7, -2.65268e-7] |
+| 4 | 0.7 | 3.2127672e-6 | 1.6483386e-6 | [1.64834e-6, 3.21277e-6] |
+| 4 | 0.9 | 1.7784203e-5 | 2.5167293e-5 | [1.77842e-5, 3.19426e-5] |
+
+### Numerical checks
+
+- The largest reported maximum collocation RMS residual over the nonzero-spin cases is \(1.00\times10^{-8}\), consistent with the requested BVP tolerance.
+- The largest absolute change in the sampled profile between the 160- and 320-point initial meshes is below \(8.0\times10^{-13}\) for \(\mu=3\) and below \(7.1\times10^{-14}\) for \(\mu=4\).
+- For \((\chi,\mu)=(0.9,3)\), varying the polar cutoff from \(10^{-4}\) to \(10^{-6}\) changes the pole value from \(3.24085030\times10^{-3}\) to \(3.24085082\times10^{-3}\), supporting endpoint-cutoff stability at the displayed precision.
+- The local limit is consistent: as \(\mu=M/\ell\to\infty\), the complementary-error-function source tends to zero and the displacement tends to zero.
+
+Machine-readable results: `research/data/FPS_KERR_HORIZON_SHIFT_GF1_2026-12-13.csv`. Reproduction script: `scripts/audit_fps_kerr_horizon_shift.py`.
+
+**Interpretation limit:** these are numerical solutions of the FPS *linearized, first-order horizon-shift BVP* for a prescribed GF1 nonlocal Kerr–Schild potential. They are not the spectrum of a Kerr operator, not a solution of the exact infinite-derivative nonlinear gravity equations, and not a PSU–Anti-Twin throat. The scalar result remains even under spin reversal and cannot distinguish co-rotating from counter-rotating caps.
+
 
 ## References
 
