@@ -11,7 +11,7 @@ import json
 import numpy as np
 
 TANGENT = (0, 2, 3)  # t, theta, phi in (t,r,theta,phi)
-J = np.diag([1.0, 1.0, -1.0])
+J = np.diag([1.0, -1.0, -1.0])  # theta -> pi-theta, phi -> -phi
 
 
 def kerr_metric(r: float, th: float, a: float) -> np.ndarray:
@@ -47,7 +47,7 @@ def one_case(a: float, r0: float, ntheta: int, dr: float):
     shell_rows = []
     for th in ths:
         hp, Kp = induced_and_K(r0, th, +a, dr)
-        hm, Km = induced_and_K(r0, th, -a, dr)
+        hm, Km = induced_and_K(r0, np.pi-th, -a, dr)
         hmp = J.T @ hm @ J
         Kmp = J.T @ Km @ J
         max_h_err = max(max_h_err, float(np.max(np.abs(hp-hmp))))
@@ -89,7 +89,7 @@ def main():
     args = p.parse_args()
     results = [one_case(a, args.r0, args.n_theta, args.dr) for a in args.spins]
     out = {"model": "GR Kerr cut-and-paste thin shell",
-           "identification": "t-=t+, theta-=theta+, phi-=-phi+",
+           "identification": "t-=t+, theta-=pi-theta+, phi-=-phi+",
            "normal_convention": "sum of outward-oriented K tensors",
            "results": results}
     rendered = json.dumps(out, indent=2)
