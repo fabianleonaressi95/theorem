@@ -12,7 +12,7 @@ class TestOppositeSpinKerrThroat(unittest.TestCase):
         for a in (0.3, 0.5, 0.7, 0.9):
             for theta in np.linspace(0.1, np.pi-0.1, 13):
                 hp, _ = induced_and_K(3.0, theta, +a, 1e-5)
-                hm, _ = induced_and_K(3.0, theta, -a, 1e-5)
+                hm, _ = induced_and_K(3.0, np.pi-theta, -a, 1e-5)
                 np.testing.assert_allclose(hp, J.T @ hm @ J, rtol=0, atol=1e-13)
 
     def test_throat_is_outside_horizon(self):
