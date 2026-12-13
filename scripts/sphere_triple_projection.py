@@ -38,10 +38,17 @@ class QuadraticSurd:
 @dataclass(frozen=True)
 class TripleIntersection:
     classification: Literal[
-        "two_points", "tangent_point", "empty", "dependent_radical_planes"
+        "two_points", "tangent_point", "empty", "circle", "sphere", "point"
     ]
     points: tuple[tuple[QuadraticSurd, QuadraticSurd, QuadraticSurd], ...]
     discriminant: Fraction | None
+    degeneracy: Literal[
+        "independent_radical_planes", "parallel_distinct_radical_planes",
+        "coincident_radical_planes", "one_trivial_radical_equation",
+        "zero_normal_inconsistent", "all_three_spheres_coincident"
+    ] = "independent_radical_planes"
+    component: CircleSection | None = None
+    reason: str | None = None
 
 
 @dataclass(frozen=True)
@@ -103,7 +110,71 @@ def triple_sphere_intersection(
     direction = _cross(n1, n2)
     denom = _norm2(direction)
     if denom == 0:
-        return TripleIntersection("dependent_radical_planes", (), None)
+        # The radical-plane normals are dependent. Resolve every affine
+        # degeneracy instead of returning a generic "dependent" label.
+        zero1 = _norm2(n1) == 0
+        zero2 = _norm2(n2) == 0
+        if zero1 and k1 != 0 or zero2 and k2 != 0:
+            return TripleIntersection(
+                "empty", (), None, "zero_normal_inconsistent",
+                reason="A concentric sphere equation reduces to 0 = nonzero."
+            )
+        if zero1 and zero2:
+            if k1 == 0 and k2 == 0:
+                if s1.radius == 0:
+                    p0 = tuple(QuadraticSurd(x, 0, 0) for x in s1.center)
+                    return TripleIntersection(
+                        "point", (p0,), None, "all_three_spheres_coincident",
+                        reason="All three sphere equations define the same radius-zero sphere."
+                    )
+                return TripleIntersection(
+                    "sphere", (), None, "all_three_spheres_coincident",
+                    reason="All three sphere equations define the same sphere surface."
+                )
+            return TripleIntersection(
+                "empty", (), None, "zero_normal_inconsistent",
+                reason="At least one concentric radical equation is inconsistent."
+            )
+
+        # Choose the nonzero normal and test whether the two planes coincide.
+        n, k = (n1, k1) if not zero1 else (n2, k2)
+        other_n, other_k = (n2, k2) if not zero1 else (n1, k1)
+        # Dependent normals: other_n = lambda*n. The plane equations agree
+        # iff other_k = lambda*k; use a nonzero coordinate for lambda.
+        idx = next(i for i, value in enumerate(n) if value != 0)
+        lam = other_n[idx] / n[idx]
+        if other_k != lam * k:
+            return TripleIntersection(
+                "empty", (), None, "parallel_distinct_radical_planes",
+                reason="The radical planes are parallel and distinct."
+            )
+
+        # Coincident radical planes (or one equation 0=0): intersect the
+        # remaining plane with the first sphere exactly.
+        plane_kind = ("one_trivial_radical_equation"
+                      if zero1 or zero2 else "coincident_radical_planes")
+        signed = k - _dot(n, s1.center)
+        normal2 = _norm2(n)
+        center = tuple(s1.center[i] + signed*n[i]/normal2 for i in range(3))
+        rho2 = s1.radius**2 - signed**2/normal2
+        section = CircleSection(center, n, rho2,
+                                "circle" if rho2 > 0 else
+                                "tangent" if rho2 == 0 else "empty")
+        if rho2 < 0:
+            return TripleIntersection(
+                "empty", (), None, plane_kind, component=section,
+                reason="The coincident radical plane misses the first sphere."
+            )
+        if rho2 == 0:
+            p0 = tuple(QuadraticSurd(x, 0, 0) for x in center)
+            return TripleIntersection(
+                "tangent_point", (p0,), None, plane_kind, component=section,
+                reason="The radical plane is tangent to the first sphere."
+            )
+        return TripleIntersection(
+            "circle", (), None, plane_kind, component=section,
+            reason="The common locus is the exact circle cut from the first sphere by the common radical plane."
+        )
 
     # Exact point p on the intersection line of the two radical planes.
     p = _scale(1/denom, _add(_scale(k1, _cross(n2, direction)),
