@@ -97,6 +97,8 @@ python scripts/audit_kerr_opposite_spin_throat.py --r0 3 --spins 0.3 0.5 0.7 0.9
 ```
 The script uses a centered finite difference for (\partial_r g_{ab}), checks the exact induced-metric pullback, and evaluates the Israel tensor in the common throat chart. The derivative step is reduced in a repeat run to check numerical stability.
 
+The machine-readable table is `research/data/KERR_OPPOSITE_SPIN_THIN_SHELL_2026-12-13.csv`; the reproduction program is `scripts/audit_kerr_opposite_spin_throat.py`; regression tests are in `tests/test_kerr_opposite_spin_throat.py`.
+
 ## 7. What this establishes — and what remains open
 
 - **Established analytically:** the map (\phi_-=-\phi_+) makes the induced three-metric agree for the pair (a,-a).
