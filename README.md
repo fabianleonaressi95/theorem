@@ -17,6 +17,7 @@ It brings together source literature, manuscript records, reproducible computati
 - **Declared limits:** no card is EXPERIMENTALLY VALIDATED; numerical audits are not proofs; quarantined/unverified material is preserved under `archive/` rather than deleted.
 
 ## Research scope
+- [Kerr–Frolov–PSU–Anti-Twin bridge (2026-12-13)](research/KERR_FROLOV_PSU_ANTI_TWIN_BRIDGE_2026-12-13.md) — FPS GF1 horizon-shift BVP with a reproducible SciPy solver, five-spin benchmark data, convergence diagnostics, and explicit OPEN gates for the rotating two-cap throat and Q6 projection.
 - [Human Design Rave Mandala ↔ 12-sector cycle ↔ Q6](research/HUMAN_DESIGN_RAVEMANDALA_Q6_12SECTOR_BRIDGE.md) — exact 64 Gate / 12 sign overlay, 76-cell common refinement, 12×64 rational incidence matrix, surviving C4 angular equivariance (90° = 3 signs = 16 Gates), and failure of that action to preserve Q6 adjacency. Matrix: `research/data/HUMAN_DESIGN_GATE_SIGN_INCIDENCE_EIGHTHS_DEG.csv`; audit: `research/audits/audit_human_design_ravemandala_q6.py`. No physical identification is asserted.
 - [C4-equivariant operator bridge for the 12×64 incidence structure](research/HUMAN_DESIGN_Q6_C4_OPERATOR_BRIDGE.md) — exact integer-lattice map, full row rank 12, sector and Gate Gram operators, C4-isotypic decomposition, and the explicit Q6-adjacency obstruction. Smith normal form and exact Fourier blocks remain open.
 
