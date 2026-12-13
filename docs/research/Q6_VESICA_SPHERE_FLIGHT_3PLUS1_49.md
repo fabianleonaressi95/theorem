@@ -97,7 +97,17 @@ Scelto uno stato di riferimento \((0,0)\), la decomposizione canonica è
 
 con cardinalità \(1+7+7+49\). I 49 stati misti non vengono eliminati né compressi.
 
-La lettura **3+1** è un'interpretazione cinematica da formalizzare: tre componenti spaziali della posizione/velocità e una variabile temporale o di fase. Non è, da sola, una dimostrazione che il settore Q6 di dimensione quattro coincida con lo spaziotempo fisico. Serve una mappa esplicita, con dominio, codominio e proprietà di compatibilità dichiarati.
+La lettura **3+1** va intesa anzitutto in senso relativistico: un evento è descritto da quattro coordinate
+\[
+X^\mu=(ct,x,y,z),\qquad \mu=0,1,2,3,
+\]
+con tre coordinate spaziali e una coordinata temporale. Non si tratta dei quattro momenti statistici di una distribuzione. La metrica di Minkowski, nella convenzione \((-+++ )\), è
+\[
+ds^2=\eta_{\mu\nu}dX^\mu dX^\nu=-c^2dt^2+dx^2+dy^2+dz^2.
+\]
+La traiettoria del centro del pallone è una linea d'universo \(X_b^\mu(\tau)\); ogni giocatore ha una propria linea d'universo \(X_i^\mu(\tau_i)\). Un segnale luminoso ideale collega eventi separati da intervalli nulli, \(ds^2=0\). Perciò l'osservazione non è istantanea a distanza: l'evento del pallone visto dal giocatore è sul suo cono di luce passato.
+
+Questa struttura 3+1 è cinematica relativistica e non va identificata automaticamente con i quattro settori dimensionali \(1+7+7+49\) di Q6. La partizione Q6 resta una decomposizione combinatoria di 64 stati. Un'eventuale mappa tra coordinate/eventi 3+1 e stati Q6 deve essere definita separatamente e verificata.
 
 ## 5. Stato a 64 componenti e operatore di evoluzione
 
