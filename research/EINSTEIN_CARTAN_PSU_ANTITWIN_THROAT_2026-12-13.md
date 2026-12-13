@@ -81,3 +81,6 @@ This is a necessary throat-level condition, not proof that the Dirac/EC spin int
 2. F. Cabral, F. S. N. Lobo, D. Rubiera-Garcia, “Einstein–Cartan–Dirac gravity with U(1) symmetry breaking,” *Eur. Phys. J. C* 79 (2019), 1023. https://doi.org/10.1140/epjc/s10052-019-7536-3.
 3. “The phase structure of Einstein–Cartan theory,” arXiv:0804.4619 (2008), for the algebraic Cartan relation and induced axial four-fermion term.
 
+
+
+The executable audit and regression suite are wired to the `PSU–Anti-Twin Einstein–Cartan Cartan-source audit` GitHub Actions workflow.
