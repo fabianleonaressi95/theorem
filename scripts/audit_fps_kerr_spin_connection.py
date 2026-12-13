@@ -17,18 +17,22 @@ eta = sp.diag(-1, 1, 1, 1)
 Sigma, Dr, Dy = r**2 + y**2, r**2 + a**2, a**2 - y**2
 
 
-def fps_coframe():
+def fps_coframe_and_inverse():
     l = sp.Matrix([-1, eps*Sigma/Dr, 0, -Dy/a])
     eb = sp.diag(1, sp.sqrt(Sigma/Dr), sp.sqrt(Sigma/Dy),
                  sp.sqrt(Dr*Dy)/a)
-    l_flat = eb.inv().T*l
+    eb_inv = sp.diag(1, sp.sqrt(Dr/Sigma), sp.sqrt(Dy/Sigma),
+                     a/sp.sqrt(Dr*Dy))
+    l_flat = eb_inv.T*l
     l_up = eta*l_flat
-    return eb + Phi*sp.Rational(1, 2)*(l_up*l.T)
+    E = eb + Phi*sp.Rational(1, 2)*(l_up*l.T)
+    # Exact null rank-one inverse; l_a l^a = 0.
+    e = eb_inv - Phi*sp.Rational(1, 2)*(eb_inv*l_up)*(l.T*eb_inv)
+    return E, e
 
 
-def anholonomy(E):
+def anholonomy(E, e):
     """C^a_bc from [e_b,e_c]=C^a_bc e_a; C is antisymmetric in b,c."""
-    e = E.inv()  # e[mu,a]
     C = [[[sp.S.Zero for _ in range(4)] for _ in range(4)]
          for _ in range(4)]
     for A in range(4):
@@ -62,8 +66,8 @@ def spin_connection_frame(C):
 
 
 def audit():
-    E = fps_coframe()
-    C = anholonomy(E)
+    E, e = fps_coframe_and_inverse()
+    C = anholonomy(E, e)
     G = spin_connection_frame(C)
     torsion = []
     metric_compat = []
