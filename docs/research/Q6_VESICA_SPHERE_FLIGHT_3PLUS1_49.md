@@ -186,3 +186,30 @@ Il primo rilascio deve contenere:
 - analisi riproducibile e classificazione dei risultati secondo PROVED / EXACT_CERTIFICATE / NUMERIC / CONDITIONAL / OPEN.
 
 **Conclusione:** la geometria canonica della vesica è esatta; il collegamento tra sovrapposizione, tre direzioni, nucleo 3+1 e accoppiamento dei 49 modi misti è il programma di ricerca da formalizzare e sottoporre a test.
+
+
+## 11. Implementazione numerica iniziale
+
+Implementazione: `research/simulations/q6_vesica_sphere_flight.py`.
+Test: `tests/test_q6_vesica_sphere_flight.py`.
+
+Esecuzione dalla root del repository:
+
+```bash
+python3 research/simulations/q6_vesica_sphere_flight.py --output q6_vesica_flight.csv
+python3 -m pytest tests/test_q6_vesica_sphere_flight.py -q
+```
+
+Parametri modificabili da CLI: durata, frequenza di campionamento, velocità iniziale orizzontale/verticale, vettore di spin, coefficiente fenomenologico di Magnus, intensità di accoppiamento Q6 e file CSV di output.
+
+Il simulatore:
+- integra il modello puntiforme della sfera con gravità, drag quadratico e termine di Magnus opzionale;
+- confronta la posizione con quella a tempo successivo (t+\Delta t), con default (\Delta t=R/\|v_0\|), così che la separazione iniziale sia canonica (d\simeq R);
+- calcola (q=d/R), la corda della vesica e il peso normalizzato (w(q)=\ell(d)/(\sqrt3R));
+- costruisce il grafo 6-cubo sui 64 stati ((a,b)\in\{0,\ldots,7\}^2), con 192 archi;
+- usa un generatore reale antisimmetrico orientato e integra (\dot\Psi=\kappa w(q)K\Psi), preservando la norma euclidea;
+- esporta le quattro norme settoriali (1,7,7,49), oltre alle osservabili cinematiche.
+
+**Interpretazione:** l'orientamento degli archi e il generatore antisimmetrico sono una scelta numerica riproducibile per un primo esperimento di trasporto sul grafo Q6. Il peso (w(q)) è una scelta di accoppiamento motivata dalla corda canonica. Né questo generatore né il suo accoppiamento sono derivati da una teoria fisica; non costituiscono prova che i 49 modi siano gradi di libertà del pallone. Il conteggio di direzioni accessibili non è ancora implementato: richiede una definizione operativa indipendente e falsificabile.
+
+Test previsti: identità canonica \(\ell(R)=\sqrt3R\), limiti della corda, partizione disgiunta dei 64 stati, antisimmetria del generatore e conteggio di 192 archi, limite balistico senza drag e conservazione della norma Q6.
