@@ -57,6 +57,32 @@ spettrale (CANON-DIF-062). È un possibile collegamento con il
 formale di Cartan/connessioni del programma Q6 — ma la connessione
 spettrale non è la connessione metrica: non confonderle.
 
+## Due stati cinematici → vesica → Lawson
+
+Costruzione candidata: due configurazioni di un oggetto esteso
+(pallone di raggio `R`) in due istanti `t₁,t₂` danno due sfere
+occupate `B₁,B₂` con centri `C₁=x(t₁)`, `C₂=x(t₂)`.
+
+- Intersezione non vuota: `|C₂−C₁| < 2R` (sfere in ℝ³).
+- **Vesica classica**: `|C₂−C₁| = R` esatto.
+- Separazione dei centri legata al momento:
+  `C₂−C₁ = ∫ c²p(t)/E(t) dt`.
+- Non è il pallone che occupa due posizioni: è un'intersezione
+  fra configurazioni confrontate.
+
+**Passaggio a S³ (verificato)**: in `S³ ⊂ ℝ⁴` due grandi sfere
+(intersezioni con iperpiani) si intersecano lungo una **grande
+circonferenza** — il sotto-spazio comune ha dimensione 2, quindi
+la intersezione è `S¹` (verifica numerica: SVD dei due normali,
+`dim U₁∩U₂ = 2`). La "lente" di ℝ³ diventa una **circonferenza di
+incrocio** in S³.
+
+Questo è esattamente il punto di aggancio con Lawson: le `ξ_{m,k}`
+sono desingularizzazioni di `m+1` grandi sfere incidenti lungo un
+equatore comune. La golatura `l=0` candidata non è una lente
+euclidea ma la curva di incrocio `S¹` residue dopo la
+risoluzione delle singolarità.
+
 ## Cosa non è dimostrato
 
 - che la golatura PSU–Anti-Twin sia una superficie di Lawson;
