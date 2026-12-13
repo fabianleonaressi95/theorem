@@ -18,7 +18,19 @@ with rational A,B,C and discriminant Delta=B^2-4AC. The real classification is e
 - Delta=0: one tangent common point;
 - Delta<0: no common real point.
 
-Each coordinate is returned as a quadratic surd a+b sqrt(Delta), with rational a,b,Delta. If the two radical-plane normals are dependent, the implementation reports `dependent_radical_planes`; the coincident/parallel-plane degeneracies are not yet resolved into circle/empty subcases.
+Each coordinate is returned as a quadratic surd a+b sqrt(Delta), with rational a,b,Delta. If the two radical-plane normals are dependent, the implementation does not stop at a generic degeneracy label. It resolves the affine alternatives exactly:
+
+| Radical-plane configuration | Exact classification of the common locus |
+|---|---|
+| Parallel, distinct planes | `empty` |
+| Coincident planes, cutting the first sphere | `circle` |
+| Coincident planes, tangent to the first sphere | `tangent_point` |
+| Coincident planes, missing the first sphere | `empty` |
+| One radical equation is `0=0` | Intersect the other plane with the first sphere: circle, tangent point, or empty |
+| A concentric radical equation is `0=k`, with (k\\ne0) | `empty` |
+| All three sphere equations coincide | `sphere` (or `point` when the common radius is zero) |
+
+The result carries a separate `degeneracy` field, an explanatory `reason`, and, for plane/sphere intersections, the exact `CircleSection` component. Thus the geometric dimension is not conflated with the algebraic cause of degeneracy.
 
 ## Exact demonstration
 Three unit spheres centered at (0,0,0), (1,0,0), and (0,1,0) have common points
@@ -49,7 +61,8 @@ All coefficients are rational. This is a nondegenerate ellipse. If the dropped n
 
 ## Status
 - **EXACT:** rational radical planes, triple-intersection discriminant, quadratic-surd point representation, pairwise circle data, projected ellipse/segment coefficients.
-- **OPEN:** dependent radical-plane degeneracies; common intersection of four or more spheres as one simultaneous system; certified sign/octant predicates on quadratic surds; CAD and real-root isolation; interactive rendering; arbitrary oblique projectors beyond coordinate planes.
+- **EXACT:** dependent radical-plane alternatives, including parallel-distinct, coincident, one-trivial-equation, inconsistent zero-normal, and all-three-coincident cases.
+- **OPEN:** common intersection of four or more spheres as one simultaneous system; certified sign/octant predicates on quadratic surds; CAD and real-root isolation; interactive rendering; arbitrary oblique projectors beyond coordinate planes.
 - **NUMERIC:** the earlier sampled circle octant audit remains numerical and is not upgraded by this extension.
 
 ## Reproducibility
