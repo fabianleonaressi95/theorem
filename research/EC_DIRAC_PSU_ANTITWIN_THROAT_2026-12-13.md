@@ -82,3 +82,6 @@ This equation must be solved together with the metric equations and the boundary
 2. S.-S. Xue, “The phase structure of Einstein–Cartan theory,” *Physics Letters B* 665 (2008), 54–57. https://doi.org/10.1016/j.physletb.2008.05.051.
 3. F. W. Hehl et al., “General Relativity with Spin and Torsion: Foundations and Prospects,” *Rev. Mod. Phys.* 48 (1976), 393–416.
 
+
+
+The executable symbolic audit and its regression tests are wired to the `PSU–Anti-Twin minimal EC-Dirac stress audit` GitHub Actions workflow.
