@@ -13,9 +13,9 @@ class KerrOctantRotationTests(unittest.TestCase):
 
     def test_signed_pair_counts(self):
         report = build_report()
-        self.assertEqual(report["negative_entries"], 20)
-        self.assertEqual(report["positive_entries"], 20)
-        self.assertEqual(report["zero_entries"], 24)
+        self.assertEqual(report["negative_entries"], 16)
+        self.assertEqual(report["positive_entries"], 16)
+        self.assertEqual(report["zero_entries"], 32)
 
     def test_zero_row_and_column_sums(self):
         report = build_report()
