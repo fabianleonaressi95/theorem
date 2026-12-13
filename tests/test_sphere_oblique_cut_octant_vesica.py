@@ -9,11 +9,18 @@ class TestObliqueCutOctants(unittest.TestCase):
         self.assertTrue(result["octant_coverage_pass"])
 
     def test_generic_oblique_great_circle_visits_six_octants(self):
-        result = solve(translation=(0,0,0), angles=(0,0,0))
+        result = solve(hinge_angle=0.0)
         self.assertEqual(len(result["fixed_rim_octants"]), 6)
+        self.assertEqual(len(result["moved_rim_octants"]), 6)
         self.assertTrue(all(len(label) == 3 for label in result["fixed_rim_octants"]))
 
-    def test_projection_and_spatial_gap_are_both_reported(self):
+    def test_hinge_preserves_two_true_three_dimensional_contacts(self):
+        result = solve()
+        self.assertEqual(len(result["exact_3d_hinge_contacts"]), 2)
+        for contact in result["exact_3d_hinge_contacts"]:
+            self.assertLess(contact["spatial_gap"], 1e-10)
+
+    def test_projected_and_spatial_residuals_are_both_reported(self):
         result = solve()
         for hit in result["hits"]:
             self.assertIn("projected_residual", hit)
