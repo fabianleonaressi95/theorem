@@ -129,14 +129,16 @@ def simulate(
         lag_seconds = ball.radius / np.linalg.norm(v0)
     if lag_seconds <= 0:
         raise ValueError("lag_seconds must be positive")
-    lag_index = max(1, int(round(lag_seconds * sample_rate)))
-    lag = lag_index / sample_rate
+    lag = float(lag_seconds)
     q = np.zeros(len(times))
     chord = np.zeros(len(times))
+    # Compare each sample with the later configuration t + lag. This keeps
+    # the initial pair canonical (q≈1 for the default lag) instead of
+    # fabricating a zero-separation prehistory at t=0.
     for i, t in enumerate(times):
-        past_t = max(0.0, t - lag)
-        past_pos = np.array([np.interp(past_t, times, positions[:, j]) for j in range(3)])
-        d = np.linalg.norm(positions[i] - past_pos)
+        future_t = min(duration, t + lag)
+        future_pos = np.array([np.interp(future_t, times, positions[:, j]) for j in range(3)])
+        d = np.linalg.norm(future_pos - positions[i])
         q[i] = d / ball.radius
         chord[i] = vesica_chord(ball.radius, d)
 
