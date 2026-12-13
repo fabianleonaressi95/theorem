@@ -13,6 +13,7 @@ Requires sympy and numpy. No field equations are solved.
 from __future__ import annotations
 import argparse
 import json
+import math
 import sympy as sp
 
 t, l, th, ph = sp.symbols("t l theta phi", real=True)
@@ -100,7 +101,7 @@ def main():
             "Ghat_matrix": vals,
             "radial_null_contraction": radial_nec,
             "azimuthal_null_contraction": azimuthal_nec,
-            "effective_stress_radial_NEC": radial_nec/(8*sp.pi.evalf())
+            "effective_stress_radial_NEC": float(radial_nec/(8*math.pi))
         })
     rendered = json.dumps(result, indent=2)
     if args.output:
