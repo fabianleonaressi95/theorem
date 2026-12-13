@@ -1,119 +1,128 @@
-# BARYCENTER-GRADIENT-001 — Legge di risposta del baricentro al gradiente
+# BARYCENTER-GRADIENT-001 — Legge dei landmark: gradiente e baricentro
 
-- **ID**: `BARYCENTER-GRADIENT-001`
-- **Tipo**: teorema di analisi/probabilità sotto ipotesi esplicite
-- **Stato**: SPECIFIED — identità variazionale esatta; espansione locale condizionata
-- **Prerequisiti**: spazio affine euclideo finito-dimensionale, misura di massa/probabilità, momento secondo finito; per la versione potenziale, integrabilità e derivabilità sotto il segno d'integrale.
-- **Collegamento fondazionale**: `AX-POINT-001` fornisce solo esistenza di un punto; non implica spazio affine, misura, gradiente o baricentro.
+- **ID**: \`BARYCENTER-GRADIENT-001\`
+- **Tipo**: identità esatta per una famiglia esponenziale discreta; estensione continua sotto ipotesi d'integrabilità.
+- **Stato**: SPECIFIED; identità analitica esatta, non ancora kernel-checked.
+- **Prerequisiti**: landmark \(v_i\in\mathbb R^n\), pesi iniziali \(a_i>0\), gradiente \(g\in\mathbb R^n\).
+- **Collegamento fondazionale**: AX-POINT-001 non implica coordinate, pesi, gradiente o baricentro; questi sono strutture aggiunte.
 
-## 1. Baricentro e annullamento del primo momento
+## 1. Legge originale gradiente–baricentro
 
-Sia \(\mu\) una misura positiva finita su \(\mathbb R^n\), con massa totale
+Per landmark \(v_1,\ldots,v_N\) e pesi iniziali \(a_i>0\), definiamo
 \[
-M=\int d\mu>0
-\]
-e primo momento finito. Il baricentro è
-\[
-b=\frac1M\int x\,d\mu(x).
-\]
-Per definizione,
-\[
-\boxed{\int (x-b)\,d\mu(x)=0.}
-\]
-Se \(\mu\) è una distribuzione di massa, questa è la condizione di annullamento del momento primo rispetto a \(b\). Il baricentro è un punto geometrico dello spazio affine, non necessariamente una particella materiale.
-
-## 2. Legge esatta gradiente–baricentro: risposta a un potenziale
-
-Normalizziamo \(\mu\) a probabilità e indichiamo con \(X\) la variabile posizione. Sia \(\Phi\) un potenziale scalare e introduciamo la famiglia di misure inclinate
-\[
-d\mu_\varepsilon(x)=
-\frac{e^{-\varepsilon\Phi(x)}}{Z(\varepsilon)}d\mu(x),
+p_i(\tau)=\frac{a_i e^{\tau\,g\cdot v_i}}
+{\sum_j a_j e^{\tau\,g\cdot v_j}},
 \qquad
-Z(\varepsilon)=\int e^{-\varepsilon\Phi}\,d\mu.
+c(\tau)=\sum_i p_i(\tau)v_i.
 \]
-Sia \(b_\varepsilon=\mathbb E_\varepsilon[X]\) il baricentro della distribuzione inclinata e \(b=b_0\). Se la derivazione sotto l'integrale è lecita e le covarianze sono finite, allora
+La matrice di covarianza pesata è
 \[
-\boxed{
-\left.\frac{d b_\varepsilon}{d\varepsilon}\right|_{\varepsilon=0}
-=-\operatorname{Cov}(X,\Phi(X)).
-}
+\Sigma(\tau)=\sum_i p_i(\tau)
+(v_i-c(\tau))(v_i-c(\tau))^T.
 \]
-Questa identità è esatta al primo ordine nella variazione del parametro \(\varepsilon\). La covarianza è vettoriale:
+Allora vale l'identità esatta
 \[
-\operatorname{Cov}(X,\Phi)
-=\mathbb E[(X-b)(\Phi(X)-\mathbb E\Phi)].
+\boxed{\frac{dc}{d\tau}=\Sigma(\tau)g.}
 \]
+Questa è la legge da preservare: il gradiente modifica i pesi dei landmark e la covarianza geometrica determina direzione e ampiezza della risposta del baricentro.
 
-## 3. Forma locale in termini del gradiente
+### Dimostrazione
 
-Sia \(\Sigma=\mathbb E[(X-b)(X-b)^T]\) la matrice di covarianza. Se il potenziale è affine,
+Ponendo \(Z(\tau)=\sum_j a_j e^{\tau g\cdot v_j}\), si ha
 \[
-\Phi(x)=\Phi(b)+g\cdot(x-b),
-\qquad g=\nabla\Phi,
+\frac{dp_i}{d\tau}=p_i\,g\cdot(v_i-c).
 \]
-allora
+Pertanto
 \[
-\operatorname{Cov}(X,\Phi(X))=\Sigma g
+\frac{dc}{d\tau}
+=\sum_i v_i\frac{dp_i}{d\tau}
+=\sum_i p_i v_i\big(g\cdot(v_i-c)\big)
+=\left[\sum_i p_i(v_i-c)(v_i-c)^T\right]g
+=\Sigma g.
 \]
-e quindi
+La dimostrazione è algebrica e vale per ogni insieme finito di landmark e ogni \(\tau\in\mathbb R\).
+
+## 2. Struttura generatrice: funzione di partizione
+
+Con parametro vettoriale \(\theta\), definiamo
 \[
-\boxed{
-\left.\frac{d b_\varepsilon}{d\varepsilon}\right|_0
-=-\Sigma\nabla\Phi.
-}
+Z(\theta)=\sum_i a_i e^{\theta\cdot v_i},
+\qquad
+p_i(\theta)=\frac{a_i e^{\theta\cdot v_i}}{Z(\theta)}.
 \]
-Per un potenziale regolare non affine, la stessa espressione è il termine lineare locale; i termini successivi dipendono da Hessiana, momenti centrali di ordine superiore e regolarità/integrabilità. Non si dichiara un'identità esatta globale senza tali ipotesi.
-
-**Interpretazione**: la risposta del baricentro non dipende soltanto dal gradiente, ma anche dalla geometria della distribuzione tramite \(\Sigma\). Nelle direzioni con maggiore dispersione, la risposta lineare può essere maggiore. Se \(\Sigma\) è singolare, alcune direzioni non producono spostamento al primo ordine.
-
-## 4. Legge del centro di massa in un campo di accelerazione
-
-Per una distribuzione di massa totale \(M\), con accelerazione locale \(a(x,t)\), la legge di Newton integrata dà
+Allora
 \[
-\boxed{
-M\ddot b(t)=\int a(x,t)\,d\mu(x)
-}
+\boxed{\nabla_\theta\log Z(\theta)=c(\theta)},
+\qquad
+\boxed{\nabla_\theta^2\log Z(\theta)=\Sigma(\theta)}.
 \]
-quando \(\mu\) è la distribuzione di massa e le forze considerate sono rappresentate dall'accelerazione locale; eventuali forze interne si cancellano nella risultante totale sotto le usuali ipotesi di azione-reazione. Se \(a(x,t)\) è uniforme, \(\ddot b=a\). Se \(a=-\nabla\Phi\), allora
+In particolare
 \[
-\ddot b=-\frac1M\int\nabla\Phi(x)\,d\mu(x).
+g^T\Sigma g=\operatorname{Var}_{p}(g\cdot v)\geq0.
 \]
-Per un gradiente affine, la media coincide con il gradiente valutato in \(b\). In campi non uniformi compaiono correzioni dipendenti dall'estensione e dai momenti della distribuzione.
+La matrice \(\Sigma\) definisce l'ellissoide di dispersione dei landmark e governa la suscettibilità del baricentro al gradiente.
 
-## 5. Gradiente medio: espansione attorno al baricentro
+## 3. Caso continuo
 
-Per \(\Phi\in C^3\), con integrabilità sufficiente del resto di Taylor,
+Per una misura di riferimento positiva \(d\mu(v)\), con funzione di partizione finita e momenti sufficienti,
 \[
-\mathbb E[\nabla\Phi(X)]
-=\nabla\Phi(b)
-+\frac12\,\mathbb E\!\left[D^3\Phi(b)[X-b,X-b,\cdot]\right]
-+\text{resto}.
+Z(\theta)=\int e^{\theta\cdot v}\,d\mu(v),\quad
+c(\theta)=\nabla_\theta\log Z(\theta),\quad
+\Sigma(\theta)=\nabla_\theta^2\log Z(\theta).
 \]
-In particolare, se \(\nabla\Phi\) è affine, il termine correttivo è nullo e
+Dove le derivate sotto il segno d'integrale sono giustificate,
 \[
-\boxed{\mathbb E[\nabla\Phi(X)]=\nabla\Phi(b).}
+\frac{d}{d\tau}c(\tau g)=\Sigma(\tau g)g.
 \]
-Per potenziali non quadratici non si deve confondere il gradiente medio con il gradiente al baricentro.
+Questa è l'estensione continua della stessa legge, non una legge diversa.
 
-## 6. Stato epistemico e limiti
+## 4. Applicazione fisica di riferimento: il Sole
 
-- **PROVED (identità analitica)**: annullamento del primo momento al baricentro.
-- **PROVED (sotto ipotesi di derivabilità/integrabilità)**: derivata del baricentro inclinato uguale a \(-\operatorname{Cov}(X,\Phi(X))\).
-- **PROVED (potenziale affine)**: risposta lineare \(-\Sigma\nabla\Phi\).
-- **CONDITIONAL**: approssimazione locale per potenziali non affini; richiede controllo del resto e dei momenti.
-- **NON CONSEGUENZA di AX-POINT-001**: la legge richiede una struttura affine, una misura, un campo scalare e un'operazione di gradiente.
-- **Cautela fisica**: l'inclinazione esponenziale è una famiglia matematica di misure (ad esempio un modello di pesatura); non significa che ogni distribuzione materiale si ridistribuisca automaticamente secondo \(e^{-\varepsilon\Phi}\). La legge del centro di massa è invece una conseguenza della dinamica di Newton sotto le ipotesi indicate.
+Adottiamo il **Sole** come sistema fisico di riferimento per la distribuzione di massa e per il campo gravitazionale.
 
-## 7. Test minimi per il motore
+- I landmark \(v_i\) rappresentano punti/campioni della struttura solare (per esempio celle di un modello radiale o punti di una discretizzazione), espressi rispetto a un'origine dichiarata.
+- I pesi \(a_i\) rappresentano pesi di riferimento: masse delle celle oppure pesi osservativi, a seconda del modello.
+- Il vettore \(g\) rappresenta il gradiente efficace del potenziale/campo scelto nel modello. La convenzione di segno va dichiarata: se si usa il gradiente del potenziale gravitazionale \(\nabla\Phi_\odot\), l'accelerazione gravitazionale è \(-\nabla\Phi_\odot\).
+- Il baricentro pesato \(c(\tau)\) descrive la risposta della distribuzione di landmark alla riponderazione esponenziale; la legge \(\dot c=\Sigma g\) ne dà la variazione esatta.
 
-1. Verificare numericamente/razionalmente \(\int(x-b)d\mu=0\) su distribuzioni finite.
-2. Per una distribuzione finita, confrontare la derivata numerica di \(b_\varepsilon\) con \(-\operatorname{Cov}(X,\Phi(X))\).
-3. Per \(\Phi(x)=g\cdot x+c\), verificare \(b'_0=-\Sigma g\).
-4. Per gradiente affine, verificare \(\mathbb E[\nabla\Phi(X)]=\nabla\Phi(b)\).
-5. Separare i test **EXACT** (aritmetica razionale) dai test **NUMERIC** (differenze finite e campi non lineari).
+**Distinzione fisica essenziale**: il baricentro di massa reale del Sole è \(b_\odot=M_\odot^{-1}\int x\,dm\). La legge \(\dot c=\Sigma g\) descrive invece il baricentro della distribuzione riponderata. Non afferma che la massa solare si ridistribuisca automaticamente secondo \(e^{\tau g\cdot v}\), né che il centro di massa del Sole si sposti per il solo fatto di calcolare il gradiente. Per modellare una risposta materiale reale servono equazioni costitutive/dinamiche e condizioni al contorno.
+
+Per una distribuzione solare idealmente sferica e isolata, il gradiente del suo potenziale è radiale e si annulla al centro per simmetria; non va confuso il gradiente locale con un gradiente uniforme applicato a tutti i landmark. Un gradiente esterno o una perturbazione di marea costituisce un'applicazione distinta, da modellare esplicitamente.
+
+## 5. Collegamento geometrico e Jitterbug
+
+La catena operativa è:
+\[
+\text{landmark}\longrightarrow\Sigma
+\longrightarrow\text{ellissoide di dispersione}
+\longrightarrow\Sigma g
+\longrightarrow\text{spostamento del baricentro}.
+\]
+Il confronto con la geometria Jitterbug/Vesica/Q6 può essere condotto confrontando covarianze e mappe tra configurazioni. In particolare, la relazione proposta
+\[
+D\psi\,\Sigma_0 g\stackrel{?}{=}\Sigma_7D\psi g
+\]
+resta una condizione da verificare per la mappa \(\psi\), non un'identità assunta.
+
+## 6. Stato epistemico e test
+
+- **PROVED (esatto)**: \(\dot c=\Sigma g\) per un numero finito di landmark e pesi esponenziali normalizzati.
+- **PROVED (esatto)**: \(\nabla\log Z=c\), \(\nabla^2\log Z=\Sigma\).
+- **PROVED (esatto)**: \(g^T\Sigma g\geq0\).
+- **CONDITIONAL**: versione continua, sotto ipotesi di finitezza e derivabilità della funzione di partizione.
+- **MODEL-DEPENDENT**: interpretazione dei landmark e dei pesi come campioni della struttura solare.
+- **OPEN**: identificare la risposta dei landmark riponderati con una redistribuzione fisica della massa solare; richiede un modello dinamico aggiuntivo.
+
+Test minimi:
+1. derivata analitica \(\dot c\) contro \(\Sigma g\) su landmark razionali;
+2. identità gradiente/Hessiana di \(\log Z\);
+3. positività semidefinita di \(\Sigma\);
+4. covarianza della legge sotto traslazioni dell'origine;
+5. caso solare sfericamente simmetrico e caso perturbato da gradiente esterno, mantenuti separati;
+6. confronto geometrico tra landmark Jitterbug/Vesica/Q6, senza assumere la dualità come già dimostrata.
 
 ## Collegamenti
 
-- Fondazione: `axioms/AX-POINT-001.md`
-- Roadmap delle estensioni: `axioms/EXTENSIONS.md`
-- La legge non modifica AX-POINT-001 e non retrodata metrica o gradiente al livello fondazionale.
+- Fondazione: \`axioms/AX-POINT-001.md\`
+- Roadmap: \`axioms/EXTENSIONS.md\`
+- L'assioma del punto resta invariato; la legge usa strutture geometriche e analitiche esplicite.
