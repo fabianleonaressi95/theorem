@@ -80,6 +80,24 @@ Punti → Identità → Distanza → Tempo → Evento → Spazio-tempo
 - **Estensione spazio-temporale**: `ℳ(P,r,Λ)` con `Λ`
   trasformazione di Lorentz — da specificare dopo EXT-REL-002.
 
+### EXT-MASS-001 — Baricentro e risposta al gradiente
+- **Prerequisiti**: spazio affine euclideo, misura positiva con
+  massa finita e momenti richiesti; per il gradiente, potenziale
+  differenziabile e integrabilità.
+- **Contenuto**: definizione del baricentro, annullamento del
+  primo momento, identità variazionale
+  `d bε/dε|₀ = −Cov(X,Φ(X))` per la misura inclinata
+  `dμε ∝ exp(−εΦ)dμ`, e caso affine
+  `d bε/dε|₀ = −Σ∇Φ`.
+- **Stato**: SPECIFIED — identità analitica sotto le ipotesi
+  esplicitate in `axioms/BARYCENTER-GRADIENT-001.md`;
+  non ancora dichiarata kernel-checked.
+- **Uso fisico**: collega la distribuzione di massa al campo
+  attraverso la media dell'accelerazione; non implica che ogni
+  corpo si ridistribuisca secondo la misura inclinata.
+- **Vincolo fondazionale**: non è conseguenza di AX-POINT-001;
+  richiede struttura affine, misura e gradiente.
+
 ### EXT-SCALE-002 — Rami geometrico e logico separati
 - **Contenuto**: il ramo geometrico (sfere, scala, frattali) e il
   ramo logico (ricorsione, rappresentabilità, incompletezza)
