@@ -30,6 +30,7 @@ def _decimal(x, precision=100):
 
 def fibonacci_weights(n):
     if n < 1: return []
+    if n == 1: return [1]
     f=[1,2]
     while f[-1]+f[-2] <= n: f.append(f[-1]+f[-2])
     return f
