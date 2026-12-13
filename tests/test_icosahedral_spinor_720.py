@@ -1,5 +1,7 @@
 from collections import Counter
+from cmath import exp
 from itertools import permutations
+from math import pi
 
 
 def permutation_sign(p):
@@ -52,10 +54,14 @@ def test_a5_has_no_element_of_order_30_or_60():
 
 
 def test_sixty_spinorial_steps_of_twelve_degrees():
-    # Physical rotation angle. The spin representation uses half-angle.
+    # For rotations about z, U(theta) is diagonal with half-angle phases.
+    def spinor_diagonal(theta_degrees):
+        half_angle = theta_degrees * pi / 360.0
+        return (exp(-1j * half_angle), exp(1j * half_angle))
+
     assert 60 * 12 == 720
     assert 30 * 12 == 360
-    # For U(theta)=exp(-i theta sigma_n / 2):
-    # theta=360 degrees gives -I; theta=720 degrees gives +I.
-    assert (30 * 12) // 180 == 2
-    assert (60 * 12) // 180 == 4
+    assert all(abs(z + 1) < 1e-12
+               for z in spinor_diagonal(30 * 12))
+    assert all(abs(z - 1) < 1e-12
+               for z in spinor_diagonal(60 * 12))
