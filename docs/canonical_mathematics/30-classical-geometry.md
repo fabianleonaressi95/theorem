@@ -287,3 +287,11 @@
 - statement: Non esiste una costruzione con riga e compasso che duplichi il volume di un cubo o che trisecchi un angolo generico.
 - source: Dehn 1901; risolto negativamente.
 - notes: Basato sull'invariante di Dehn; fondamento della teoria delle costruzioni.
+
+### CANON-GEO-061 — Intersezione di sfere e circonferenze: condizione di non vuoto
+- status: E
+- requires: euclidean-space
+- depends: CANON-GEO-026
+- statement: Due sfere (o circonferenze) di raggi $R_i,R_{i+1}$ con centri a distanza $d$ si intersecano se e solo se $|R_i-R_{i+1}|\le d\le R_i+R_{i+1}$; l'intersezione è una sfera (o circonferenza) di dimensione minore.
+- source: Geometria elementare.
+- notes: Condizione esatta alla base delle "catene di sfere" SOLAR-CIRCLE-CHAIN-001; vale anche per le sezioni planari dei coni luminosi.

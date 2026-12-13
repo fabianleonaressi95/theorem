@@ -269,6 +269,7 @@ Generato da `scripts/build_canon_register.py` — non modificare a mano.
 | CANON-GEO-058 | Teorema di Marstrand–Mattila | E | CANON-GEO-043 | `docs/canonical_mathematics/45-metric-geometry.md` |
 | CANON-GEO-059 | Teorema di Besicovitch | E | CANON-GEO-043 | `docs/canonical_mathematics/45-metric-geometry.md` |
 | CANON-GEO-060 | Curvatura di Minkowski (box dimension) | E | CANON-GEO-044 | `docs/canonical_mathematics/45-metric-geometry.md` |
+| CANON-GEO-061 | Intersezione di sfere e circonferenze: condizione di non vuoto | E | CANON-GEO-026 | `docs/canonical_mathematics/30-classical-geometry.md` |
 
 ## LIN — Algebra lineare
 

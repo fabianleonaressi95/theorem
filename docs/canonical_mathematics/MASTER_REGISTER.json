@@ -1497,6 +1497,22 @@
       "notes": "Basato sull'invariante di Dehn; fondamento della teoria delle costruzioni."
     },
     {
+      "id": "CANON-GEO-061",
+      "domain": "GEO",
+      "title": "Intersezione di sfere e circonferenze: condizione di non vuoto",
+      "file": "docs/canonical_mathematics/30-classical-geometry.md",
+      "status": "E",
+      "requires": [
+        "euclidean-space"
+      ],
+      "depends": [
+        "CANON-GEO-026"
+      ],
+      "statement": "Due sfere (o circonferenze) di raggi $R_i,R_{i+1}$ con centri a distanza $d$ si intersecano se e solo se $|R_i-R_{i+1}|\\le d\\le R_i+R_{i+1}$; l'intersezione è una sfera (o circonferenza) di dimensione minore.",
+      "source": "Geometria elementare.",
+      "notes": "Condizione esatta alla base delle \"catene di sfere\" SOLAR-CIRCLE-CHAIN-001; vale anche per le sezioni planari dei coni luminosi."
+    },
+    {
       "id": "CANON-ANA-001",
       "domain": "ANA",
       "title": "Completezza di Dedekind dei reali",
@@ -6813,6 +6829,13 @@
         "file": "docs/canonical_mathematics/30-classical-geometry.md"
       },
       {
+        "id": "CANON-GEO-061",
+        "title": "Intersezione di sfere e circonferenze: condizione di non vuoto",
+        "domain": "GEO",
+        "status": "E",
+        "file": "docs/canonical_mathematics/30-classical-geometry.md"
+      },
+      {
         "id": "CANON-ANA-001",
         "title": "Completezza di Dedekind dei reali",
         "domain": "ANA",
@@ -9338,6 +9361,11 @@
       {
         "from": "CANON-GEO-036",
         "to": "CANON-GEO-005",
+        "kind": "depends"
+      },
+      {
+        "from": "CANON-GEO-061",
+        "to": "CANON-GEO-026",
         "kind": "depends"
       },
       {
