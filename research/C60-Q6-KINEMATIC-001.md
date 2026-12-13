@@ -59,12 +59,36 @@ vesica sulle proiezioni (vedi LAWSON-VESICA-Q6-001).
   orbite di Stone–Wales (i difetti che muovono i vertici).
 - `tests/test_c60_graph_huckel_bridge.py`: ponte grafo–Hückel.
 
+## Test 1 eseguito — risultato (audit `c60_q6_vertex_bijection`)
+
+**A) Simmetria: PROVED.** Il gruppo di rotazione icosaedrico I
+(ord. 60) agisce sui 60 vertici in modo **semplamente transitivo**:
+orbita unica di dimensione 60, tutti gli stabilizzatori banali.
+Quindi esiste una biiezione canonica (a meno di scelta del
+puntobase) `V(C₆₀) ↔ I`. I 12 pentagoni sono confermati
+(24 5-cicli orientati).
+
+**B) Ostruzione adiacenza: PROVED (negativa).** Nel repo Q6 è
+l'ipercubo a 6 bit: 64 vertici, 192 archi Hamming-1, grafo
+**bipartito** (32/32). Poiché C₆₀ contiene 5-cicli, **nessuna
+mappa iniettiva V(C₆₀) → V(Q6) può preservare l'adiacenza**:
+un 5-ciclo non si immerge in un grafo bipartito.
+
+**Conseguenza per l'ipotesi `64=60+3+1`:** la corrispondenza
+vertici↔stati non può essere un embedding di grafo. O la
+corrispondenza non preserva l'adiacenza ipercubica, oppure la
+nozione di adiacenza pertinente per gli stati Q6 non è il flip
+di bit. La biiezione `V(C₆₀)↔I` resta valida come
+corrispondenza di simmetria, non come mappa di grafo.
+
 ## Test decisivi (in ordine)
 
-1. **Biiezione esplicita**: mappa `V(C₆₀) → 60` stati di Q6;
-   identificare senza ambiguità i 4 stati esclusi.
-2. **Adiacenza**: i 90 spigoli di C₆₀ vs i 192 edge del 1-scheletro
-   Q6 — la mappa preserva, restringe o viola l'adiacenza?
+1. ~~Biiezione esplicita~~ — **fatta**: azione simply-transitive
+   di I su V(C₆₀) (60↔60 canonica); embedding in Q6 **impossibile**
+   per adiacenza ipercubica (grafo bipartito vs 5-cicli).
+2. ~~Adiacenza~~ — **risolta negativamente**: impossibile per
+   adiacenza ipercubica (ostruzione bipartita); resta aperta per
+   adiacenze alternative (es. mappa di stati non insiemistica).
 3. **Simmetria**: l'azione di I_h (ordine 120) su C₆₀ vs
    l'automorfismo di T×T su Q6 — stessi quozienti?
 4. **Cinematica**: integrare `r_i(t)` per un `R(t)` dato, proiettare
