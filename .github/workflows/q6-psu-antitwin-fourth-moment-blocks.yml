@@ -1,0 +1,28 @@
+name: Q6 PSU Anti-Twin fourth-moment blocks
+on:
+  push:
+    paths:
+      - "scripts/audit_q6_psu_antitwin_fourth_moment_blocks.py"
+      - "src/rgs_seed_64_reconstruction.py"
+      - "src/rgs_fourth_moment_bridge.py"
+      - "tests/test_q6_psu_antitwin_fourth_moment_blocks.py"
+      - ".github/workflows/q6-psu-antitwin-fourth-moment-blocks.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_q6_psu_antitwin_fourth_moment_blocks.py"
+      - "src/rgs_seed_64_reconstruction.py"
+      - "src/rgs_fourth_moment_bridge.py"
+      - "tests/test_q6_psu_antitwin_fourth_moment_blocks.py"
+      - ".github/workflows/q6-psu-antitwin-fourth-moment-blocks.yml"
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy pytest
+      - run: python -m pytest -q tests/test_q6_psu_antitwin_fourth_moment_blocks.py
+      - run: python scripts/audit_q6_psu_antitwin_fourth_moment_blocks.py

@@ -1,0 +1,2358 @@
+{
+  "status": "EXACT_CERTIFICATE",
+  "basis_dimension": 126,
+  "stanley_reisner_degree_five_monomials": 19502,
+  "unweighted_sum_of_126_coordinates": -48,
+  "warning": "The raw coordinate sum is -48, not 155520. The top intersection is the weighted contraction against D^5.",
+  "divisor": "D = sum_{nonempty proper F subset [6]} |F|(6-|F|)/2 * x_F",
+  "contraction": "sum_(a,b) t_(a,b) * 5!/prod(a_i!) * prod_r (s_r*(6-s_r)/2)^a_r, s_r=b_1+...+b_r",
+  "chain_length_subtotals": {
+    "1": "2763885/8",
+    "2": "-93870375/8",
+    "3": "220271325/4",
+    "4": "-82404000/1",
+    "5": "38880000/1"
+  },
+  "weighted_total": "155520/1",
+  "target_factorization": "5! * 6^4 = 155520",
+  "coordinates": [
+    {
+      "index": 1,
+      "exponents": [
+        5
+      ],
+      "ordered_block_sizes": [
+        1,
+        5
+      ],
+      "orbit_size": 6,
+      "representative_degree": 1,
+      "degree_coordinate": 6,
+      "divisor_expansion_coefficient": "3125/32",
+      "weighted_contribution": "9375/16"
+    },
+    {
+      "index": 2,
+      "exponents": [
+        5
+      ],
+      "ordered_block_sizes": [
+        2,
+        4
+      ],
+      "orbit_size": 15,
+      "representative_degree": 4,
+      "degree_coordinate": 60,
+      "divisor_expansion_coefficient": "1024/1",
+      "weighted_contribution": "61440/1"
+    },
+    {
+      "index": 3,
+      "exponents": [
+        5
+      ],
+      "ordered_block_sizes": [
+        3,
+        3
+      ],
+      "orbit_size": 20,
+      "representative_degree": 6,
+      "degree_coordinate": 120,
+      "divisor_expansion_coefficient": "59049/32",
+      "weighted_contribution": "885735/4"
+    },
+    {
+      "index": 4,
+      "exponents": [
+        5
+      ],
+      "ordered_block_sizes": [
+        4,
+        2
+      ],
+      "orbit_size": 15,
+      "representative_degree": 4,
+      "degree_coordinate": 60,
+      "divisor_expansion_coefficient": "1024/1",
+      "weighted_contribution": "61440/1"
+    },
+    {
+      "index": 5,
+      "exponents": [
+        5
+      ],
+      "ordered_block_sizes": [
+        5,
+        1
+      ],
+      "orbit_size": 6,
+      "representative_degree": 1,
+      "degree_coordinate": 6,
+      "divisor_expansion_coefficient": "3125/32",
+      "weighted_contribution": "9375/16"
+    },
+    {
+      "index": 6,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        4
+      ],
+      "orbit_size": 30,
+      "representative_degree": -1,
+      "degree_coordinate": -30,
+      "divisor_expansion_coefficient": "3200/1",
+      "weighted_contribution": "-96000/1"
+    },
+    {
+      "index": 7,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        3
+      ],
+      "orbit_size": 60,
+      "representative_degree": -3,
+      "degree_coordinate": -180,
+      "divisor_expansion_coefficient": "164025/32",
+      "weighted_contribution": "-7381125/8"
+    },
+    {
+      "index": 8,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        2
+      ],
+      "orbit_size": 60,
+      "representative_degree": -3,
+      "degree_coordinate": -180,
+      "divisor_expansion_coefficient": "3200/1",
+      "weighted_contribution": "-576000/1"
+    },
+    {
+      "index": 9,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        1,
+        4,
+        1
+      ],
+      "orbit_size": 30,
+      "representative_degree": -1,
+      "degree_coordinate": -30,
+      "divisor_expansion_coefficient": "15625/32",
+      "weighted_contribution": "-234375/16"
+    },
+    {
+      "index": 10,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        3
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "32805/4",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 11,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        2
+      ],
+      "orbit_size": 90,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "5120/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 12,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        2,
+        3,
+        1
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "3125/4",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 13,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        2
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "5760/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 14,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        3,
+        2,
+        1
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "28125/32",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 15,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        4,
+        1,
+        1
+      ],
+      "orbit_size": 30,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "3125/4",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 16,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        4
+      ],
+      "orbit_size": 30,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "4000/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 17,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        3
+      ],
+      "orbit_size": 60,
+      "representative_degree": -1,
+      "degree_coordinate": -60,
+      "divisor_expansion_coefficient": "91125/16",
+      "weighted_contribution": "-1366875/4"
+    },
+    {
+      "index": 18,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        2
+      ],
+      "orbit_size": 60,
+      "representative_degree": -4,
+      "degree_coordinate": -240,
+      "divisor_expansion_coefficient": "4000/1",
+      "weighted_contribution": "-960000/1"
+    },
+    {
+      "index": 19,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        4,
+        1
+      ],
+      "orbit_size": 30,
+      "representative_degree": -3,
+      "degree_coordinate": -90,
+      "divisor_expansion_coefficient": "15625/16",
+      "weighted_contribution": "-703125/8"
+    },
+    {
+      "index": 20,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        3
+      ],
+      "orbit_size": 60,
+      "representative_degree": -1,
+      "degree_coordinate": -60,
+      "divisor_expansion_coefficient": "14580/1",
+      "weighted_contribution": "-874800/1"
+    },
+    {
+      "index": 21,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        2
+      ],
+      "orbit_size": 90,
+      "representative_degree": -2,
+      "degree_coordinate": -180,
+      "divisor_expansion_coefficient": "10240/1",
+      "weighted_contribution": "-1843200/1"
+    },
+    {
+      "index": 22,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        2,
+        3,
+        1
+      ],
+      "orbit_size": 60,
+      "representative_degree": -1,
+      "degree_coordinate": -60,
+      "divisor_expansion_coefficient": "2500/1",
+      "weighted_contribution": "-150000/1"
+    },
+    {
+      "index": 23,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        2
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "12960/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 24,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        3,
+        2,
+        1
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "50625/16",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 25,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        4,
+        1,
+        1
+      ],
+      "orbit_size": 30,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "2500/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 26,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        4
+      ],
+      "orbit_size": 30,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "2500/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 27,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        3
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "50625/16",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 28,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        2
+      ],
+      "orbit_size": 60,
+      "representative_degree": -1,
+      "degree_coordinate": -60,
+      "divisor_expansion_coefficient": "2500/1",
+      "weighted_contribution": "-150000/1"
+    },
+    {
+      "index": 29,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        4,
+        1
+      ],
+      "orbit_size": 30,
+      "representative_degree": -3,
+      "degree_coordinate": -90,
+      "divisor_expansion_coefficient": "15625/16",
+      "weighted_contribution": "-703125/8"
+    },
+    {
+      "index": 30,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        3
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "12960/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 31,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        2
+      ],
+      "orbit_size": 90,
+      "representative_degree": -2,
+      "degree_coordinate": -180,
+      "divisor_expansion_coefficient": "10240/1",
+      "weighted_contribution": "-1843200/1"
+    },
+    {
+      "index": 32,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        3,
+        1
+      ],
+      "orbit_size": 60,
+      "representative_degree": -4,
+      "degree_coordinate": -240,
+      "divisor_expansion_coefficient": "4000/1",
+      "weighted_contribution": "-960000/1"
+    },
+    {
+      "index": 33,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        2
+      ],
+      "orbit_size": 60,
+      "representative_degree": -1,
+      "degree_coordinate": -60,
+      "divisor_expansion_coefficient": "14580/1",
+      "weighted_contribution": "-874800/1"
+    },
+    {
+      "index": 34,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        3,
+        2,
+        1
+      ],
+      "orbit_size": 60,
+      "representative_degree": -1,
+      "degree_coordinate": -60,
+      "divisor_expansion_coefficient": "91125/16",
+      "weighted_contribution": "-1366875/4"
+    },
+    {
+      "index": 35,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        4,
+        1,
+        1
+      ],
+      "orbit_size": 30,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "4000/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 36,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        4
+      ],
+      "orbit_size": 30,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "3125/4",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 37,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        3
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "28125/32",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 38,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        2
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "3125/4",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 39,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        4,
+        1
+      ],
+      "orbit_size": 30,
+      "representative_degree": -1,
+      "degree_coordinate": -30,
+      "divisor_expansion_coefficient": "15625/32",
+      "weighted_contribution": "-234375/16"
+    },
+    {
+      "index": 40,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        3
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "5760/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 41,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        2
+      ],
+      "orbit_size": 90,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "5120/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 42,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        3,
+        1
+      ],
+      "orbit_size": 60,
+      "representative_degree": -3,
+      "degree_coordinate": -180,
+      "divisor_expansion_coefficient": "3200/1",
+      "weighted_contribution": "-576000/1"
+    },
+    {
+      "index": 43,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        2
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "32805/4",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 44,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        3,
+        2,
+        1
+      ],
+      "orbit_size": 60,
+      "representative_degree": -3,
+      "degree_coordinate": -180,
+      "divisor_expansion_coefficient": "164025/32",
+      "weighted_contribution": "-7381125/8"
+    },
+    {
+      "index": 45,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        4,
+        1,
+        1
+      ],
+      "orbit_size": 30,
+      "representative_degree": -1,
+      "degree_coordinate": -30,
+      "divisor_expansion_coefficient": "3200/1",
+      "weighted_contribution": "-96000/1"
+    },
+    {
+      "index": 46,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "orbit_size": 120,
+      "representative_degree": 1,
+      "degree_coordinate": 120,
+      "divisor_expansion_coefficient": "18225/1",
+      "weighted_contribution": "2187000/1"
+    },
+    {
+      "index": 47,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 2,
+      "degree_coordinate": 360,
+      "divisor_expansion_coefficient": "12800/1",
+      "weighted_contribution": "4608000/1"
+    },
+    {
+      "index": 48,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 1,
+      "degree_coordinate": 120,
+      "divisor_expansion_coefficient": "3125/1",
+      "weighted_contribution": "375000/1"
+    },
+    {
+      "index": 49,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "14400/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 50,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "28125/8",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 51,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "3125/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 52,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "23040/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 53,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "5625/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 54,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "5000/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 55,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "5625/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 56,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "24300/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 57,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180,
+      "divisor_expansion_coefficient": "19200/1",
+      "weighted_contribution": "3456000/1"
+    },
+    {
+      "index": 58,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 2,
+      "degree_coordinate": 240,
+      "divisor_expansion_coefficient": "7500/1",
+      "weighted_contribution": "1800000/1"
+    },
+    {
+      "index": 59,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180,
+      "divisor_expansion_coefficient": "24300/1",
+      "weighted_contribution": "4374000/1"
+    },
+    {
+      "index": 60,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180,
+      "divisor_expansion_coefficient": "151875/16",
+      "weighted_contribution": "6834375/4"
+    },
+    {
+      "index": 61,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "7500/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 62,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "38880/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 63,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "30375/2",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 64,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "12000/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 65,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "13500/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 66,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "14400/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 67,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "12800/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 68,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 1,
+      "degree_coordinate": 120,
+      "divisor_expansion_coefficient": "8000/1",
+      "weighted_contribution": "960000/1"
+    },
+    {
+      "index": 69,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "18225/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 70,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 2,
+      "degree_coordinate": 360,
+      "divisor_expansion_coefficient": "91125/8",
+      "weighted_contribution": "4100625/1"
+    },
+    {
+      "index": 71,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 1,
+      "degree_coordinate": 120,
+      "divisor_expansion_coefficient": "8000/1",
+      "weighted_contribution": "960000/1"
+    },
+    {
+      "index": 72,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "29160/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 73,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "18225/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 74,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "12800/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 75,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "14400/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 76,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "30375/2",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 77,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "12000/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 78,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "9375/2",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 79,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180,
+      "divisor_expansion_coefficient": "13500/1",
+      "weighted_contribution": "2430000/1"
+    },
+    {
+      "index": 80,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180,
+      "divisor_expansion_coefficient": "84375/16",
+      "weighted_contribution": "3796875/4"
+    },
+    {
+      "index": 81,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "9375/2",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 82,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180,
+      "divisor_expansion_coefficient": "34560/1",
+      "weighted_contribution": "6220800/1"
+    },
+    {
+      "index": 83,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180,
+      "divisor_expansion_coefficient": "13500/1",
+      "weighted_contribution": "2430000/1"
+    },
+    {
+      "index": 84,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "12000/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 85,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "30375/2",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 86,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "13500/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 87,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "12000/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 88,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "7500/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 89,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "30375/2",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 90,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180,
+      "divisor_expansion_coefficient": "151875/16",
+      "weighted_contribution": "6834375/4"
+    },
+    {
+      "index": 91,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 2,
+      "degree_coordinate": 240,
+      "divisor_expansion_coefficient": "7500/1",
+      "weighted_contribution": "1800000/1"
+    },
+    {
+      "index": 92,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "38880/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 93,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180,
+      "divisor_expansion_coefficient": "24300/1",
+      "weighted_contribution": "4374000/1"
+    },
+    {
+      "index": 94,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180,
+      "divisor_expansion_coefficient": "19200/1",
+      "weighted_contribution": "3456000/1"
+    },
+    {
+      "index": 95,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "24300/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 96,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "5625/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 97,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "5000/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 98,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "3125/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 99,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "5625/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 100,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "28125/8",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 101,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 1,
+      "degree_coordinate": 120,
+      "divisor_expansion_coefficient": "3125/1",
+      "weighted_contribution": "375000/1"
+    },
+    {
+      "index": 102,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "23040/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 103,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "14400/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 104,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 2,
+      "degree_coordinate": 360,
+      "divisor_expansion_coefficient": "12800/1",
+      "weighted_contribution": "4608000/1"
+    },
+    {
+      "index": 105,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 1,
+      "degree_coordinate": 120,
+      "divisor_expansion_coefficient": "18225/1",
+      "weighted_contribution": "2187000/1"
+    },
+    {
+      "index": 106,
+      "exponents": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 360,
+      "representative_degree": -1,
+      "degree_coordinate": -360,
+      "divisor_expansion_coefficient": "43200/1",
+      "weighted_contribution": "-15552000/1"
+    },
+    {
+      "index": 107,
+      "exponents": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": -1,
+      "degree_coordinate": -360,
+      "divisor_expansion_coefficient": "16875/1",
+      "weighted_contribution": "-6075000/1"
+    },
+    {
+      "index": 108,
+      "exponents": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "15000/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 109,
+      "exponents": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "16875/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 110,
+      "exponents": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "27000/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 111,
+      "exponents": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "48600/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 112,
+      "exponents": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": -1,
+      "degree_coordinate": -360,
+      "divisor_expansion_coefficient": "30375/1",
+      "weighted_contribution": "-10935000/1"
+    },
+    {
+      "index": 113,
+      "exponents": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": -1,
+      "degree_coordinate": -360,
+      "divisor_expansion_coefficient": "24000/1",
+      "weighted_contribution": "-8640000/1"
+    },
+    {
+      "index": 114,
+      "exponents": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "27000/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 115,
+      "exponents": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "43200/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 116,
+      "exponents": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "43200/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 117,
+      "exponents": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "27000/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 118,
+      "exponents": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": -1,
+      "degree_coordinate": -360,
+      "divisor_expansion_coefficient": "24000/1",
+      "weighted_contribution": "-8640000/1"
+    },
+    {
+      "index": 119,
+      "exponents": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": -1,
+      "degree_coordinate": -360,
+      "divisor_expansion_coefficient": "30375/1",
+      "weighted_contribution": "-10935000/1"
+    },
+    {
+      "index": 120,
+      "exponents": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "48600/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 121,
+      "exponents": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "27000/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 122,
+      "exponents": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "16875/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 123,
+      "exponents": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0,
+      "divisor_expansion_coefficient": "15000/1",
+      "weighted_contribution": "0/1"
+    },
+    {
+      "index": 124,
+      "exponents": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": -1,
+      "degree_coordinate": -360,
+      "divisor_expansion_coefficient": "16875/1",
+      "weighted_contribution": "-6075000/1"
+    },
+    {
+      "index": 125,
+      "exponents": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": -1,
+      "degree_coordinate": -360,
+      "divisor_expansion_coefficient": "43200/1",
+      "weighted_contribution": "-15552000/1"
+    },
+    {
+      "index": 126,
+      "exponents": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 720,
+      "representative_degree": 1,
+      "degree_coordinate": 720,
+      "divisor_expansion_coefficient": "54000/1",
+      "weighted_contribution": "38880000/1"
+    }
+  ]
+}

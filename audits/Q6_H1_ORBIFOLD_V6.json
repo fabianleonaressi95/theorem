@@ -1,0 +1,149 @@
+{
+  "status": "EXACT_CERTIFICATE",
+  "carrier": "X = V(Q6) = {0,1}^6 (64 vertices)",
+  "sector_module": "Ind_{C_G(g)}^G Q[X^g], one summand per conjugacy class",
+  "group": {
+    "description": "(B3 x B3) semidirect C2, with block swap",
+    "order": 4608,
+    "faithful_action_on_64_vertices": true,
+    "conjugacy_class_count": 65,
+    "class_sizes_sum": 4608,
+    "generating_set_size": 11,
+    "representative_invariance_checks": 4608
+  },
+  "v6": {
+    "construction": "Ind_{B3 x B3}^G(A tensor B)",
+    "factor_A": "1' of S4 times determinant character of B3 (T201: 1'x-)",
+    "factor_B": "standard 3-dimensional rational S4 representation (T201: 3x+)",
+    "dimension": 6,
+    "field": "Q",
+    "explicit_integral_6x6_matrices": true,
+    "representation_law_checked_on_all_elements_and_generators": true,
+    "character_values_integral": true,
+    "character_norm_numerator": 4608,
+    "character_norm_denominator": 4608,
+    "frobenius_schur_numerator": 4608,
+    "frobenius_schur_denominator": 4608,
+    "irreducible": true,
+    "frobenius_schur_indicator": 1,
+    "character_first_10": [
+      6,
+      0,
+      -4,
+      0,
+      -4,
+      0,
+      2,
+      0,
+      -4,
+      0
+    ],
+    "exact_multiplicity_in_T201_mixed_V11": 1,
+    "V11_exact_7d_factor_decomposition": "Q^8 / Q = A(1'x-) + B(3x+) + C(3'x-)",
+    "T201_sign6_twist_is_exact_character": true,
+    "T201_sign6_restriction_to_G0": "sign4(low) * sign4(high)",
+    "T201_twisted_G0_pair": "(1x- tensor 3'x+) + (3'x+ tensor 1x-)"
+  },
+  "fixed_vertex_sectors": {
+    "classes_with_nonempty_fixed_set": 9,
+    "classes_with_empty_fixed_set": 56,
+    "centralizer_invariant_dimension_each_nonempty_sector": 1,
+    "twisted_nonidentity_v6_multiplicity": 15,
+    "total_inertia_v6_multiplicity_in_this_permutation_model": 16,
+    "multiplicity_formula": "sum_{h in C_G(g)} chi_V6(h) * |X^g intersect X^h| / |C_G(g)|",
+    "invariant_dimension_formula": "sum_{h in C_G(g)} |X^g intersect X^h| / |C_G(g)|",
+    "sectors_sorted_by_class_size": [
+      {
+        "class_index": 0,
+        "class_size": 1,
+        "element_order": 1,
+        "centralizer_order": 4608,
+        "chi_v6_representative": 6,
+        "fixed_vertices": 64,
+        "centralizer_invariant_dimension": 1,
+        "induced_v6_multiplicity": 1
+      },
+      {
+        "class_index": 8,
+        "class_size": 12,
+        "element_order": 2,
+        "centralizer_order": 384,
+        "chi_v6_representative": 4,
+        "fixed_vertices": 32,
+        "centralizer_invariant_dimension": 1,
+        "induced_v6_multiplicity": 3
+      },
+      {
+        "class_index": 16,
+        "class_size": 16,
+        "element_order": 3,
+        "centralizer_order": 288,
+        "chi_v6_representative": 3,
+        "fixed_vertices": 16,
+        "centralizer_invariant_dimension": 1,
+        "induced_v6_multiplicity": 2
+      },
+      {
+        "class_index": 44,
+        "class_size": 36,
+        "element_order": 2,
+        "centralizer_order": 128,
+        "chi_v6_representative": 2,
+        "fixed_vertices": 16,
+        "centralizer_invariant_dimension": 1,
+        "induced_v6_multiplicity": 2
+      },
+      {
+        "class_index": 1,
+        "class_size": 48,
+        "element_order": 2,
+        "centralizer_order": 96,
+        "chi_v6_representative": 0,
+        "fixed_vertices": 8,
+        "centralizer_invariant_dimension": 1,
+        "induced_v6_multiplicity": 1
+      },
+      {
+        "class_index": 62,
+        "class_size": 64,
+        "element_order": 3,
+        "centralizer_order": 72,
+        "chi_v6_representative": 0,
+        "fixed_vertices": 4,
+        "centralizer_invariant_dimension": 1,
+        "induced_v6_multiplicity": 1
+      },
+      {
+        "class_index": 48,
+        "class_size": 96,
+        "element_order": 6,
+        "centralizer_order": 48,
+        "chi_v6_representative": 1,
+        "fixed_vertices": 8,
+        "centralizer_invariant_dimension": 1,
+        "induced_v6_multiplicity": 3
+      },
+      {
+        "class_index": 9,
+        "class_size": 288,
+        "element_order": 4,
+        "centralizer_order": 16,
+        "chi_v6_representative": 0,
+        "fixed_vertices": 4,
+        "centralizer_invariant_dimension": 1,
+        "induced_v6_multiplicity": 2
+      },
+      {
+        "class_index": 17,
+        "class_size": 384,
+        "element_order": 6,
+        "centralizer_order": 12,
+        "chi_v6_representative": 0,
+        "fixed_vertices": 2,
+        "centralizer_invariant_dimension": 1,
+        "induced_v6_multiplicity": 1
+      }
+    ]
+  },
+  "scope_warning": "Exact fixed-vertex permutation-sector certificate only. Not H*(T^6), age-graded orbifold cohomology, Borel equivariant cohomology, or a proof of Adiprasito 9.2."
+}

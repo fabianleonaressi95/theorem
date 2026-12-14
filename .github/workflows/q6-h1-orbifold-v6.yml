@@ -1,0 +1,35 @@
+name: Q6 H1 exact fixed-vertex V6 certificate
+
+on:
+  push:
+    paths:
+      - "scripts/audits/audit_q6_h1_orbifold_v6.py"
+      - "tests/test_q6_h1_orbifold_v6.py"
+      - "audits/Q6_H1_ORBIFOLD_V6.json"
+      - "theorems/T236-q6-orbifold-fixed-vertex-v6-candidate.md"
+      - ".github/workflows/q6-h1-orbifold-v6.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/audit_q6_h1_orbifold_v6.py"
+      - "tests/test_q6_h1_orbifold_v6.py"
+      - "audits/Q6_H1_ORBIFOLD_V6.json"
+      - "theorems/T236-q6-orbifold-fixed-vertex-v6-candidate.md"
+      - ".github/workflows/q6-h1-orbifold-v6.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-h1-v6:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Recompute exact certificate
+        run: python scripts/audits/audit_q6_h1_orbifold_v6.py
+      - name: Install test runner
+        run: python -m pip install pytest
+      - name: Run exact H1 regression tests
+        run: python -m pytest -q tests/test_q6_h1_orbifold_v6.py
+      - name: Require committed JSON to be reproducible
+        run: git diff --exit-code -- audits/Q6_H1_ORBIFOLD_V6.json

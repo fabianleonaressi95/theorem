@@ -1,0 +1,25 @@
+name: Q6 ambient closed-star prefix link screen
+
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_ambient_closed_star_prefix_pseudomanifold.py"
+      - "scripts/audits/q6_ambient_link_prefix_suffix_h1.py"
+      - ".github/workflows/q6-ambient-closed-star-prefix-link-screen.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_ambient_closed_star_prefix_pseudomanifold.py"
+      - "scripts/audits/q6_ambient_link_prefix_suffix_h1.py"
+      - ".github/workflows/q6-ambient-closed-star-prefix-link-screen.yml"
+  workflow_dispatch:
+
+jobs:
+  ambient-closed-star-link-screen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run necessary local pseudomanifold screen
+        run: python scripts/audits/q6_ambient_closed_star_prefix_pseudomanifold.py

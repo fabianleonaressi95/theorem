@@ -1,0 +1,29 @@
+name: RGS Q6 fourth-moment nonlocal filter
+
+on:
+  push:
+    paths:
+      - "src/rgs_seed_64_reconstruction.py"
+      - "src/rgs_fourth_moment_bridge.py"
+      - "scripts/audit_rgs_q6_fourth_moment_filter.py"
+      - "tests/test_rgs_q6_fourth_moment_filter.py"
+      - ".github/workflows/rgs-q6-fourth-moment-filter.yml"
+  pull_request:
+    paths:
+      - "src/rgs_seed_64_reconstruction.py"
+      - "src/rgs_fourth_moment_bridge.py"
+      - "scripts/audit_rgs_q6_fourth_moment_filter.py"
+      - "tests/test_rgs_q6_fourth_moment_filter.py"
+      - ".github/workflows/rgs-q6-fourth-moment-filter.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip numpy pytest
+      - run: python scripts/audit_rgs_q6_fourth_moment_filter.py
+      - run: python -m pytest -q tests/test_rgs_q6_fourth_moment_filter.py
