@@ -234,6 +234,13 @@ The golden section is crossed when \(r(t_*)=R_0/\sqrt\varphi\), namely
 \]
 This is an exact real parameter. It is not asserted to be an integer substitution step or a finite straightedge-and-compass construction.
 
+
+### 5.3 Straightedge-and-compass boundary
+
+Starting from rational coordinates and the ordinary Euclidean straightedge-and-compass rules, constructible real numbers lie in towers of quadratic field extensions. Therefore \(\sqrt3\) and \(\varphi=(1+\sqrt5)/2\) are constructible. The real root \(\psi\) of \(x^3-x^2-1\) is not constructible by these rules: the polynomial has no rational root and is irreducible over \(\mathbb Q\), so \([\mathbb Q(\psi):\mathbb Q]=3\), which is not a power of two.
+
+This distinction is central to the programme. The Euclidean apparatus constructs the canonical Vesica and the golden section; the superaurea scale is introduced algebraically and then continuously interpolated. The interpolation does not turn \(\psi\) into a straightedge-and-compass constructible number.
+
 ### 5.2 Substitution matrix
 
 For the substitution
