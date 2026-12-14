@@ -4,6 +4,7 @@ on:
     paths:
       - "experiments/Q6_SPHERE_CONTINUOUS_BRIDGE.md"
       - "collaborations/pellis/04_pellis_functions_golden_spheres_resonance.md"
+      - "collaborations/pellis/04_pellis_functions_golden_spheres_resonance.md"
       - "experiments/q6_sphere_continuous_bridge.py"
       - "tests/test_q6_sphere_continuous_bridge.py"
       - ".github/workflows/q6-vesica-sphere-continuous-bridge.yml"
