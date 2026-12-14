@@ -58,6 +58,24 @@ def vesica_chord(radius: float, distance: float) -> float:
         raise ValueError("require radius > 0 and 0 <= distance <= 2R")
     return float(2*np.sqrt(radius**2 - distance**2/4))
 
+def vesica_chord_ratio(distance_over_radius: float) -> float:
+    """Common-chord length divided by R; x=d/R lies in [0,2]."""
+    if not 0.0 <= distance_over_radius <= 2.0:
+        raise ValueError("require 0 <= d/R <= 2")
+    return float(np.sqrt(max(0.0, 4.0 - distance_over_radius**2)))
+
+def vesica_sphere_section_pair(radius: float, distance: float) -> tuple[float, float]:
+    """Return Vesica chord and the diameter of the sphere section at offset d/2."""
+    if radius <= 0 or not 0.0 <= distance <= 2.0 * radius:
+        raise ValueError("require radius > 0 and 0 <= distance <= 2R")
+    chord = vesica_chord(radius, distance)
+    section_diameter = 2.0 * sphere_section_radius(radius, distance / 2.0)
+    return chord, section_diameter
+
+def golden_section_crossing_parameter() -> float:
+    """t where R0*(psi-1)^t = R0/sqrt(phi), with psi-1=psi**-2."""
+    return float(np.log(PHI) / (4.0 * np.log(S)))
+
 def vesica_lens_area(radius: float, distance: float) -> float:
     if radius <= 0 or not 0 <= distance <= 2*radius:
         raise ValueError("require radius > 0 and 0 <= distance <= 2R")
@@ -87,6 +105,14 @@ def run_checks() -> dict:
         "ellipse_outside_ball_rejected": not internal_ellipse_is_contained(1,.95,.8,.5),
         "vesica_chord_at_d_R": abs(chord-np.sqrt(3)) < 1e-14,
         "vesica_area_at_d_R": abs(area-(2*np.pi/3-np.sqrt(3)/2)) < 1e-14,
+        "vesica_chord_range_at_coincident_limit": abs(vesica_chord_ratio(0.0)-2.0) < 1e-14,
+        "vesica_chord_range_at_tangency": abs(vesica_chord_ratio(2.0)) < 1e-14,
+        "vesica_chord_ratio_at_canonical_distance": abs(vesica_chord_ratio(1.0)-np.sqrt(3)) < 1e-14,
+        "vesica_equals_sphere_section_diameter": all(abs(a-b) < 1e-13 for a,b in (vesica_sphere_section_pair(1.0, 0.25), vesica_sphere_section_pair(1.0, 1.0), vesica_sphere_section_pair(1.0, 1.75))),
+        "golden_section_radius": abs(sphere_section_radius(1.0, 1.0/PHI)-1.0/np.sqrt(PHI)) < 1e-14,
+        "golden_vesica_section": abs(vesica_chord(1.0, 2.0/PHI)-2.0/np.sqrt(PHI)) < 1e-14,
+        "golden_crossing_parameter": abs(superaurea_scale(golden_section_crossing_parameter())-1.0/np.sqrt(PHI)) < 1e-13,
+
         "golden_ratio_of_scales": np.allclose(scales["golden_pellis"][1:]/scales["golden_pellis"][:-1],1/PHI),
         "superaurea_ratio_of_scales": np.allclose(scales["superaurea_contraction"][1:]/scales["superaurea_contraction"][:-1],Q),
         "golden_continuous_extension_matches_integer_levels": all(abs(golden_scale(float(k))-scales["golden_pellis"][k]) < 1e-14 for k in range(8)),
