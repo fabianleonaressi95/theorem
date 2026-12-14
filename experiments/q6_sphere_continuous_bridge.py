@@ -118,6 +118,7 @@ def run_checks() -> dict:
         "golden_continuous_extension_matches_integer_levels": all(abs(golden_scale(float(k))-scales["golden_pellis"][k]) < 1e-14 for k in range(8)),
         "superaurea_continuous_extension_matches_integer_levels": all(abs(superaurea_scale(float(k))-scales["superaurea_contraction"][k]) < 1e-14 for k in range(8)),
     }
+    checks = {name: bool(value) for name, value in checks.items()}
     assert all(checks.values()), checks
     return {"status":"PASS","checks":checks,
             "constants":{"phi":float(PHI),"superaurea_s":float(S),"superaurea_q":float(Q)},
