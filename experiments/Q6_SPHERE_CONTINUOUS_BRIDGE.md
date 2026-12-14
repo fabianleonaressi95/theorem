@@ -145,3 +145,20 @@ I test verificano le identità di \(\phi\) e della superaurea, il raggio delle s
 - **EXACT:** formule delle sezioni circolari, ellissi interne, proiezioni ellittiche, gerarchia aurea, identità algebrica della superaurea, corda e area della vesica.
 - **NUMERIC:** residui floating-point e grafici campionati.
 - **OPEN:** mappa canonica fra i 64 stati Q6 e una famiglia scelta di curve; derivazione di dinamica quantistica, gravità o espansione cosmologica da queste geometrie.
+
+
+## Vesica and spherical sections
+
+For equal circles of radius \(R>0\), centre separation \(0<d\leq2R\), the common chord is \(L(d)=2\sqrt{R^2-d^2/4}\). A sphere of radius \(R\) cut at offset \(z=d/2\) has section radius \(r=\sqrt{R^2-d^2/4}\). Hence \(L(d)=2r\): the Vesica chord is exactly the diameter of that spherical section.
+
+With \(x=d/R\), \(L/R=\sqrt{4-x^2}\). This is continuous and strictly decreasing for \(0<x\leq2\). Its image is \([0,2)\); the upper endpoint 2 is only the limit \(d\to0^+\), where the circles coincide and there is no distinguished common chord. At \(d=2R\) they are tangent and \(L=0\). The inverse is \(d=\sqrt{4R^2-L^2}\). Thus every normalized length below 2 is represented at fixed \(R\); varying \(R\) represents every nonnegative physical length. This is a continuous parametrization, not a finite straightedge-and-compass construction of every real.
+
+The canonical Vesica is \(d=R\), giving \(L=\sqrt3R\). The golden sphere section has \(z=\pm R/\varphi\), \(r=R/\sqrt\varphi\), since \(1-\varphi^{-2}=\varphi^{-1}\). Its Vesica representative is \(d=2R/\varphi\), \(L=2R/\sqrt\varphi\). These are two parameter values in the same family, not the same configuration.
+
+For the superaurea root \(\psi^3-\psi^2-1=0\), retain the repository convention \(q=\psi-1=\psi^{-2}\), not \(\psi^{-1}\). Set \(r(t)=R_0q^t=R_0\psi^{-2t}\) and \(z(t)=\pm\sqrt{R_0^2-r(t)^2}\). Then \(r(t)^2+z(t)^2=R_0^2\), and integer \(t=n\) gives the discrete scales \(R_0q^n\). The golden section occurs at \(t_*=\ln\varphi/(4\ln\psi)\), where \(r(t_*)=R_0/\sqrt\varphi\) and \(z(t_*)=\pm R_0/\varphi\). It is not an integer iterate.
+
+The incidence matrix of \(A\mapsto AC,\ B\mapsto A,\ C\mapsto B\) is \(M=[[1,1,0],[0,0,1],[1,0,0]]\), with characteristic polynomial \(\lambda^3-\lambda^2-1\) and Perron root \(\psi\). The scalar interpolation uses \(q=\psi^{-2}\); no intertwiner from the full substitution matrix to circle configurations has yet been constructed.
+
+For a spherical circle \(C(n,h)=\{x\in S^2:n\cdot x=h\}\), every rotation \(U\in SO(3)\) sends it to \(C(Un,h)\). Isotropic radial scaling changes \(h\) but not the normal direction, so it commutes with every rotation, in particular with \(I\subset SO(3)\) and \(P_5\in I\), where \(P_5^5=I\). This proves equivariance of the isotropic scale family, not an identification of \(M\) with \(P_5\).
+
+**Status:** EXACT for the chord/section identity, continuous range, inverse, golden section and scale crossing, and rotational equivariance; NUMERIC for floating-point audits and plots; OPEN for a geometric representation of the full substitution matrix, a nontrivial coupling with icosahedral rotation, and any physical or fine-structure-constant derivation.
