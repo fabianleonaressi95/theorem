@@ -162,3 +162,8 @@ The incidence matrix of \(A\mapsto AC,\ B\mapsto A,\ C\mapsto B\) is \(M=[[1,1,0
 For a spherical circle \(C(n,h)=\{x\in S^2:n\cdot x=h\}\), every rotation \(U\in SO(3)\) sends it to \(C(Un,h)\). Isotropic radial scaling changes \(h\) but not the normal direction, so it commutes with every rotation, in particular with \(I\subset SO(3)\) and \(P_5\in I\), where \(P_5^5=I\). This proves equivariance of the isotropic scale family, not an identification of \(M\) with \(P_5\).
 
 **Status:** EXACT for the chord/section identity, continuous range, inverse, golden section and scale crossing, and rotational equivariance; NUMERIC for floating-point audits and plots; OPEN for a geometric representation of the full substitution matrix, a nontrivial coupling with icosahedral rotation, and any physical or fine-structure-constant derivation.
+
+
+## Foundational programme
+
+The Vesica/sphere identities in this file are now placed in the wider axiomatic narrative from the distinguished point and Euclidean construction rules through the continuous spherical family, icosahedral symmetry, Q6 and testable football hypotheses. See [POINT_TO_SPHERE_TO_FOOTBALL_PROGRAM](../foundations/POINT_TO_SPHERE_TO_FOOTBALL_PROGRAM.md). That document keeps the exact geometric results separate from the open discrete/continuous and football-dynamics hypotheses.
