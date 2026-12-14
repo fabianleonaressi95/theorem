@@ -1,0 +1,24 @@
+# Audit — Registro dei problemi aperti
+## "Dalla Vesica Piscis alla sfera" (45 pp.)
+
+Legenda: PROVED / EXACT / NUMERIC / CONDITIONAL / OPEN / HYPOTHESIS.
+Nota metodologica: l'audit si basa sul layer testuale del PDF (estratto con `pdftotext -layout`, 455 righe). Le diapositive sono prevalentemente grafiche: il contenuto delle immagini non è verificabile da questo strato. Dove la slide contiene affermazioni in sola immagine, il problema è marcato OPEN con richiesta della pagina.
+
+| # | Pag. | Problema | Gravità | Stato | Soluzione proposta |
+|---|------|----------|---------|-------|--------------------|
+| P1 | ~p.12 (Sez.3) | Slide chiama **L "l'altezza della vesica"**, ma L=√3·R è la **corda comune** (larghezza massima), non l'altezza. Per d=R l'altezza totale della vesica è R (2×sagitta, sagitta=R−d/2=R/2). | ALTA — errore terminologico in formula corretta | PROVED (correzione) | Rinominare: L = corda comune = 2r; h_vesica = 2(R−d/2). Scheda in `04_tavole_mancanti.md`. |
+| P2 | ~p.14 (Sez.4) | Formula r=√(R²−d²/4) corretta per sfere di raggio uguale R, ma la slide non specifica **sfere congruenti** né il **piano radicale** come sede del cerchio. | MEDIA | PROVED (integrazione) | Aggiungere: intersezione = cerchio nel piano radicale; r formula vale per R₁=R₂=R. |
+| P3 | ~p.17 (Sez.5) | "60 × 12° = 720°, come nel teorema di Cartesio": difetto angolare per vertice = 360°−(2·120°+108°)=12° ✓, totale 720°=4π sr ✓. Ma va precisato: è il **difetto metrico intrinseco** della sfera (Gauss–Bonnet), non solo "Cartesio". | BASSA | PROVED | Citare Gauss–Bonnet: ∫K dA = 4π. |
+| P4 | ~p.19 (Sez.6) | A₅: "60 vertici e 60 elementi" dichiarato onestamente come coincidenza numerica. Conteggi classi 1+24+20+15=60 corretti; ma slide dice "24 rotazioni di ordine 5 intorno a **6** assi" (4 per asse ✓), "20 di ordine 3 intorno a **10** assi" ✓, "15 di ordine 2 intorno a **15** assi" ✓ — verificato. | — | PROVED (testo) | Mantenere la cautela esistente; aggiungere che l'azione su 60 vertici è transitiva con stabilizzatore banale → biiezione **non canonica** (dipende dalla scelta del punto base). |
+| P5 | ~p.21 (Sez.7) | Tavola doppio ricoprimento **mancante** (la slide stessa lo dichiara: "[Tavola da inserire]"). | ALTA | OPEN→PROVED | Tavola completa in `04_tavole_mancanti.md` §T1. |
+| P6 | ~p.23–24 (Sez.8) | Q6: 64=1+7+7+49 affermato senza derivazione. T=1⊕V con V irriducibile di dim 7 (rappresentazione di Z₂³ non banale? No: 8=1+7 è la decomposizione della **rappresentazione regolare di Z₂³** in irriducibili: otto 1-dim... attenzione — vedi verifiche). | ALTA | CONDITIONAL | Formalizzazione in `02_verifiche_matematiche.md` §V4. **Attenzione**: 8=1+7 non è la decomposizione in irriducibili di Z₂³ (che darebbe 1+1+1+1+1+1+1+1). La decomposizione 1+7 è quella della **rappresentazione di permutazione** di T sull'insieme a 8 elementi, o di un'azione con orbite {1,7}. Va specificato quale T. |
+| P7 | ~p.25–31 (Sez.9) | PSU–Anti-Twin: g±=g_c±g_r con g_c, g_r **non definiti**; "f_AT = duale/riflesso di f_PSU" non formalizzato; trasferimento di quadrimomento = ipotesi dichiarata. | ALTA | HYPOTHESIS | Modello calcolabile minimo in `02_verifiche_matematiche.md` §V9 e `06_appendice_tecnica.md` §A7. |
+| P8 | ~p.33–39 (Sez.10) | Momenti N^μ e T^μν citati correttamente come primi momenti della distribuzione; "il pallone come distribuzione" ok. Manca: equazione del moto, Magnus, conservazione esplicite. | MEDIA | CONDITIONAL | Formule in appendice §A6. |
+| P9 | Assente | **Visione binoculare, Zernike, Fibonacci/Zeckendorf** non compaiono nel layer testuale. La narrazione richiesta ("due osservatori → visione binoculare → Zernike → Fibonacci e Zeckendorf") non è verificabile: o sono solo in immagine, o mancanti. | ALTA | OPEN | Richiedere le pagine immagine o l'originale; se mancanti, sono da aggiungere (materiale in `05_presentazione_rivista.md`). |
+| P10 | ~p.41–43 (Sez.12) | Tabella "Tre livelli" coerente con l'audit: le voci "da verificare" corrispondono a quanto sopra. | — | PROVED | Allineare le etichette a quelle canoniche (PROVED/EXACT/NUMERIC/CONDITIONAL/OPEN/HYPOTHESIS). |
+| P11 | ~p.13 (Sez.2) | ψ≈1,4655712 radice di x³−x²−1=0 (numero plastico) non costruibile ✓; "q=ψ−1=ψ⁻²≈0,465571" verificato: ψ⁻² = 1/ψ² ≈ 1/2.1479 ≈ 0.4656 ✓; nota "la tavola riporta 0,682328" = errore segnalato e corretto ✓. | BASSA | PROVED | Mantenere la correzione; 0,682328 probabilmente π/… verificare fonte. |
+
+## Problemi non risolvibili con le informazioni disponibili
+
+- **Contenuto delle ~40 immagini**: figure, tavole numeriche, eventuali sezioni binoculare/Zernike/Fibonacci. Dato mancante: rendering PNG delle pagine. Test minimo: `pdftoppm -png -r 150` e ricontrollo mirato.
+- **Fonti delle tavole** ("Tavola 9, 11, 12, 13"): provenienza non indicata nel testo.

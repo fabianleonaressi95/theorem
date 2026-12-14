@@ -1,0 +1,456 @@
+PRESENTAZIONE SCIENTIFICA
+
+
+
+
+Dalla Vesica Piscis alla
+sfera
+Simmetrie, struttura discreta e ipotesi PSU–Anti-Twin
+
+
+Per Baldi e Guadagnuolo
+Tre livelli di certezza: dimostrato, da verificare, ipotesi fisica.
+SEZIONE 1: IL PUNTO
+
+
+
+
+                      Il punto P₀ esiste prima di coordinate, metrica e relazioni: è il primitivo.
+SEZIONE 1: IL PUNTO
+
+
+
+
+                      Metrica e incidenza sono strutture aggiuntive: non si ricavano da un solo punto.
+SEZIONE 1: IL PUNTO
+
+
+Tutto parte da un punto assoluto P₀
+
+   P₀ è l'elemento iniziale della costruzione.
+   Il punto ontologico è l'entità; il punto geometrico è la
+   sua rappresentazione con una posizione.
+   Dalle relazioni tra punti nasce la distanza, primo
+   strumento misurabile.
+
+
+
+
+                                                              Vettori u, v, w: relazioni tra punti sulla sfera.
+SEZIONE 1: IL PUNTO
+
+
+
+
+                      Vettori u = AB, v = AC e w di lunghezza ℓ con orientazione libera θ.
+SEZIONE 2: DALLE RELAZIONI ALLA GEOMETRIA CARTESIANA
+
+
+Dalle relazioni alla geometria cartesiana
+                                                                     Piano cartesiano: ogni punto ha coordinate (x,
+                                                                     y).
+                                                                     Estensione a tre dimensioni con gli assi X, Y, Z.
+
+
+
+
+                                                                    Rappresentabile            Costruibile
+                                                                    Ogni coordinata reale      Solo i numeri ottenibili
+                                                                    individua un punto: è la   con riga e compasso:
+                                                                    geometria analitica.       un vincolo più stretto.
+
+Sintesi: P₀, relazioni, coordinate, sfera, vesica, simmetrie, Q6.
+SEZIONE 2: COSTRUIBILITÀ
+
+
+
+
+                       Riga e compasso: retta per due punti, circonferenza di centro e raggio dati, intersezioni.
+SEZIONE 2: COSTRUIBILITÀ
+
+
+
+
+                           √3 e φ si costruiscono con riga e compasso; la radice cubica di 2 no.
+SEZIONE 2: COSTRUIBILITÀ
+
+
+
+
+                      ψ ≈ 1,4655712319 è radice di x³ − x² − 1 = 0: grado 3, non costruibile con riga e compasso.
+SEZIONE 2: COSTRUIBILITÀ
+
+
+
+
+                           Correzione: q = ψ − 1 = ψ⁻² ≈ 0,465571 (la tavola riporta 0,682328).
+SEZIONE 3: LA VESICA PISCIS
+
+
+Due cerchi congruenti a distanza R
+
+
+                                                    d=R
+
+
+                                        L = √3 · R
+                                                      ≈ 1,732 R
+
+
+                              L è l'altezza della vesica: L = 2·√(R² − (R/2)²) = √3·R. Il
+                              rapporto è esatto, non approssimato.
+SEZIONE 3: LA VESICA PISCIS
+
+
+
+
+                              Due cerchi di raggio R con d ≤ 2R: il triangolo ABC, con u + w = v.
+SEZIONE 4: DALLA VESICA ALLA SFERA
+
+
+Due sfere si intersecano in un cerchio
+
+                                                                  r = √(R² − d²/4)
+
+
+                                                            d=R          ⇒ r = (√3/2) · R
+                                                         Sezione sferica: il piano che taglia una sfera.
+                                                         Intersezione: i punti comuni alle due sfere.
+Tavola 13: centri direzionali e intersezione di sfere.   Raccordo topologico: come due regioni si toccano, non
+                                                         una misura.
+SEZIONE 4: DALLA VESICA ALLA SFERA
+
+
+
+
+                            Dalla vesica nel piano (2D) alle due calotte emisferiche nello spazio (3D).
+SEZIONE 4: DALLA VESICA ALLA SFERA
+
+
+
+
+                        Dai cerchi 2D alle calotte sferiche: il cerchio d'intersezione giace sul piano radicale.
+SEZIONE 4: DALLA VESICA ALLA SFERA
+
+
+
+
+                        La corda comune della vesica è il diametro del cerchio di sezione della sfera: L = 2r.
+SEZIONE 5: LA STRUTTURA DEL PALLONE
+
+
+Il pallone: 60 vertici, 90 spigoli
+
+
+12
+pentagoni regolari
+                               20
+                               esagoni regolari
+
+
+
+
+60
+vertici
+                               90
+                               spigoli
+                                                  Tavola 11: icosaedro troncato nella sfera circoscritta.
+
+
+   60 × 12° = 720°
+   Difetto angolare totale, come nel teorema di
+   Cartesio.
+SEZIONE 6: SIMMETRIE ICOSAEDRICHE
+
+
+Il gruppo A₅ ha 60 elementi
+
+        1 + 24 + 20 + 15 = 60
+
+    1 identità.
+    24 rotazioni di ordine 5, intorno a 6 assi.
+    20 rotazioni di ordine 3, intorno a 10 assi.
+    15 rotazioni di ordine 2, intorno a 15 assi.
+
+
+
+                                                                   Tavola 9: simmetria icosaedrica nello spazio.
+La coincidenza tra 60 vertici e 60 elementi di A₅ è numerica: la
+corrispondenza geometrica va ancora dimostrata.
+SEZIONE 7: DALLE ROTAZIONI AGLI SPINORI
+
+
+Dalle rotazioni agli spinori
+
+          1                          {±1}                             2I                         A₅                           1
+       identità
+                        →       2 elementi: il segno
+                                                       →      120 elementi in SU(2)
+                                                                                      →       60 rotazioni
+                                                                                                               →        elemento neutro
+
+
+
+
+              [Tavola da inserire: gruppo binario 2I   ⊂ SU(2) e sollevamento spinoriale. Non è tra le immagini caricate.]
+
+
+   Ogni rotazione di A₅ si solleva a due elementi di 2I, che differiscono per il segno.
+   Una rotazione di 360° nello spazio corrisponde a 720° per lo spinore: per tornare allo stesso spinore servono due giri.
+SEZIONE 8: LA STRUTTURA Q6
+
+
+Q6: 64 configurazioni, 1 + 7 + 7 + 49
+
+
+
+
+Q6 = T × T: 8 × 8 = 64 configurazioni.                                                  64 = 1 + 7 + 7 + 49: i 49 modi misti.
+
+
+
+I 64 stati non si identificano automaticamente con i 60 vertici: la corrispondenza va dimostrata.
+SEZIONE 8: LA STRUTTURA Q6
+
+
+
+
+                             5, 8 e 13 esagrammi: 8 × 8 = 64 = 1 + 7 + 7 + 49.
+SEZIONE 9: IL MODELLO PSU–ANTI-TWIN
+
+
+Due settori e una gola di raccordo
+
+                                                        Settore PSU
+                                                        Settore primario, con forza collettiva f_PSU.
+
+
+
+
+                                                        Settore Anti-Twin
+                                                        Settore di riflesso, con forza f_AT.
+
+
+
+
+                                                        Gola
+                                                        Regione di raccordo tra i due settori.
+
+Campo = spazio delle fasi; gola = zona di scambio.
+
+
+                                                     Coordinata radiale l: l < 0, l = 0, l > 0
+SEZIONE 9: IL MODELLO PSU–ANTI-TWIN
+
+
+Anti-Twin come riflesso di PSU
+                                                       PSU: la squadra reale, il settore primario.
+                                                       Anti-Twin: l'immagine speculare, attraverso la
+                                                       superficie GOLA.
+                                                       Stessa configurazione, descrizione simmetrica.
+
+
+
+
+                                                       Ipotesi di modello
+                                                       Non è ancora una soluzione dimostrata.
+Ipotesi: la stessa squadra vista in modo simmetrico.
+SEZIONE 9: IL MODELLO PSU–ANTI-TWIN
+
+
+f_AT è il duale di f_PSU
+
+
+                                           f_AT = duale / riflesso di f_PSU
+
+
+
+
+                                                      g± = g_c ± g_r
+                                              Ansatz del modello: g_c e g_r sono ancora da
+                                                                definire.
+
+
+f_AT come duale o riflesso di f_PSU.
+                                       Ipotesi di modello: il duale va ancora definito in forma
+                                       esplicita.
+SEZIONE 9: IL MODELLO PSU–ANTI-TWIN
+
+
+Quadrimomento attraverso la gola
+                                                                        Ipotesi di lavoro: il quadrimomento potrebbe
+                                                                        attraversare la gola.
+                                                                        Nella relatività il quadrimomento è conservato: il
+                                                                        modello lo usa come canale.
+                                                                        Non è un fenomeno dimostrato.
+
+
+
+
+                                                                        Ipotesi fisica
+                                                                        Da verificare prima di ogni conclusione.
+Ipotesi di lavoro: trasferimento di quadrimomento attraverso la gola.
+SEZIONE 9: IL MODELLO PSU–ANTI-TWIN
+
+
+
+
+                               Modello teorico a due settori, f_PSU e f_AT, con regione di gola.
+SEZIONE 9: IL MODELLO PSU–ANTI-TWIN
+
+
+
+
+                                 Distribuzione f_PSU e f_AT nello spazio dei quadrimomenti.
+SEZIONE 10: DAL DISCRETO AL CONTINUO
+
+
+Dal discreto al continuo
+   Q6 è uno spazio di configurazioni discrete: una
+   struttura combinatoria.
+   La geometria sferica è continua: connessione e
+   curvatura la descrivono.
+   Rotazione e traiettoria (ω, r(t)) descrivono la dinamica:
+   sono equazioni, non combinatoria.
+
+
+
+
+                                                               Tavola 12: dinamica tridimensionale del pallone.
+
+  La combinatoria non determina da sola le
+  equazioni dinamiche.
+SEZIONE 10: DAL DISCRETO AL CONTINUO
+
+
+
+
+                             Dal microscopico al macroscopico: dai punti discreti al fluido perfetto.
+SEZIONE 10: DAL DISCRETO AL CONTINUO
+
+
+
+
+                              I primi due momenti: corrente N^μ e tensore energia-impulso T^μν.
+SEZIONE 10: DAL DISCRETO AL CONTINUO
+
+
+
+
+                           Il pallone come distribuzione nello spazio delle fasi, non come singolo punto.
+SEZIONE 11: PROSPETTIVE COMPUTAZIONALI
+
+
+Esplorare le configurazioni al computer
+                                                                   Rappresentazione cartesiana XYZ delle
+                                                                   configurazioni.
+                                                                   Simulazioni geometriche per verificare le
+                                                                   simmetrie.
+                                                                   Reti neurali come strumenti di esplorazione.
+
+
+
+
+                                                                   Un risultato numerico non è una
+                                                                   dimostrazione.
+Campo da calcio in coordinate XYZ, con traiettorie e baricentro.
+SEZIONE 12: RISULTATI E PROGRAMMA
+
+
+Tre livelli di certezza
+
+  Dimostrato                             Da verificare                         Ipotesi fisica
+
+     Identità geometriche: L = √3·R, r     Corrispondenza tra i 60 vertici e     Interpretazione PSU–Anti-Twin.
+     = (√3/2)·R.                           i 60 elementi di A₅.                  Raccordo geometrico-dinamico.
+     Conteggi: 12, 20, 60, 90, 32;         Azione di A₅ sulle                    Trasferimento di
+     Eulero.                               configurazioni.                       quadrimomento attraverso la
+     Doppio ricoprimento 1 → {±1} →        Discretizzazione dei 720°.            gola.
+     2I → A₅ → 1.                          Struttura Q6 come modello.
+APPENDICE: LA METAFORA CALCISTICA
+
+
+Una mappa di lettura, non una prova
+
+
+
+
+Legenda: metafora calcistica e significato matematico.                   Metafora del modello: squadre, campo e gola.
+
+
+
+Ogni elemento della metafora va ricondotto alla sua definizione matematica prima di essere usato come argomento.
+APPENDICE: LEGGI E GIOCATORI
+
+
+Leggi di conservazione e giocatori
+
+
+
+
+Leggi di conservazione: regole del gioco.                                    Giocatori come configurazioni con quadrimomento p^μ.
+
+
+
+Le equazioni di conservazione sono una legge standard della fisica, ma la loro applicazione al modello è un'ipotesi.
+APPENDICE B: IL PALLONE NELLO SPAZIO-TEMPO
+
+
+
+
+                         Il pallone nello spazio-tempo di Minkowski: linea di universo dentro il cono di luce.
+APPENDICE B: IL PALLONE NELLO SPAZIO-TEMPO
+
+
+
+
+                              Il film dei movimenti: fotogrammi discreti di una traiettoria continua.
+APPENDICE B: IL PALLONE NELLO SPAZIO-TEMPO
+
+
+
+
+                          La linea di universo come successione continua di eventi, non di molti palloni.
+APPENDICE B: IL PALLONE NELLO SPAZIO-TEMPO
+
+
+
+
+                                  Rotazione e effetto Magnus: la forza dipende da ω × v.
+APPENDICE B: IL PALLONE NELLO SPAZIO-TEMPO
+
+
+
+
+                               Il momento angolare: l'altitudine non genera un momento infinito.
+APPENDICE B: IL PALLONE NELLO SPAZIO-TEMPO
+
+
+
+
+                        Nello spazio: linea di universo, quadrimomento e separazione dei momenti angolari.
+APPENDICE B: IL PALLONE NELLO SPAZIO-TEMPO
+
+
+
+
+                            Attraversamento della troposfera: densità decrescente, resistenza ridotta.
+APPENDICE B: IL PALLONE NELLO SPAZIO-TEMPO
+
+
+
+
+                            Superamento della stratosfera: effetto Magnus quasi estinto nel rarefatto.
+APPENDICE B: IL PALLONE NELLO SPAZIO-TEMPO
+
+
+
+
+                            Oltre i 50-100 km: traiettoria balistica, nessuna accelerazione spontanea.
+APPENDICE B: IL PALLONE NELLO SPAZIO-TEMPO
+
+
+
+
+                                 Sintesi: dal moto del pallone alla fisica dei fluidi relativistici.
+
