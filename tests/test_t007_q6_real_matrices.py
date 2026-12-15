@@ -14,11 +14,13 @@ class T007Q6RealMatrixAuditTests(unittest.TestCase):
         self.assertEqual(result["q6"]["rank_D1"], 129)
         self.assertTrue(result["q6"]["D1_D0_zero_exact"])
         self.assertEqual(result["cycle_lattice"]["rank"], 129)
+        self.assertTrue(result["cycle_lattice"]["Z1_saturated_in_Z192"])
         self.assertTrue(result["cycle_lattice"]["fundamental_chord_block_identity"])
         self.assertEqual(result["d5_mode_map"]["eigenspace_dimension_exact"], 5)
         self.assertEqual(result["d5_mode_map"]["cycle_to_mode_rank_Q"], 5)
         self.assertEqual(result["d5_mode_map"]["integer_kernel_rank"], 124)
         self.assertTrue(result["d5_mode_map"]["kernel_saturated"])
+        self.assertTrue(result["d5_mode_map"]["L_saturated_in_Z192"])
         self.assertEqual(result["d5_mode_map"]["quotient_rank"], 5)
 
 
