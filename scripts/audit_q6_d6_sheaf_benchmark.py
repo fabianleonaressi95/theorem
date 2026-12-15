@@ -342,7 +342,7 @@ def main():
         raise AssertionError("sheaf Laplacian lost positive semidefiniteness")
     output = Path(__file__).resolve().parents[1] / "audits" / "Q6_D6_SHEAF_BENCHMARK.json"
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n")
+    output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps(report, indent=2, sort_keys=True))
 
 
