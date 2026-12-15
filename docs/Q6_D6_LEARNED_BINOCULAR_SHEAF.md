@@ -50,3 +50,27 @@ La partizione (64=1+7+7+49) è preservata. Nessun meccanismo biologico è attrib
 | (F\ne0) per le restrizioni apprese | NUMERIC da verificare nell'audit |
 | Vantaggio predittivo rispetto alle baseline | OPEN fino all'esito del benchmark |
 | Interpretazione fisiologica | OPEN; non testata |
+
+## Esito del benchmark CI (seed 20261215)
+
+**Verdetto:** `NUMERIC` — la calibrazione non ortogonale appresa peggiora l'errore nel benchmark sintetico considerato.
+
+| Modello | Errore relativo medio test | Errore relativo mediano test |
+|---|---:|---:|
+| Grafo ordinario | 12.1391% | 8.1905% |
+| Sheaf sferica ortogonale | 12.1393% | 8.1900% |
+| Sheaf non ortogonale appresa | 12.3406% | 8.6044% |
+
+Differenza appresa meno riferimento, bootstrap appaiato (2.000 repliche):
+- rispetto al grafo: **+0.002015**, IC percentile 95% `[+0.000956, +0.003107]`;
+- rispetto alla sheaf sferica: **+0.002013**, IC percentile 95% `[+0.000956, +0.003110]`.
+
+Entrambi gli intervalli sono positivi: nel singolo benchmark l'errore del modello appreso è maggiore. Non va quindi presentato come miglioramento.
+
+La decomposizione è numericamente ricostruita con errore Frobenius zero; il minimo autovalore di Bochner è `-3.6e-15` (compatibile con zero a precisione floating-point). Il termine di Forman è non nullo su 64/64 blocchi, con norma Frobenius `40.1595`.
+
+La correlazione tra norma locale di Forman e residuo held-out di consistenza è **negativa** (Pearson `-0.528`, Spearman `-0.689`). È una diagnostica descrittiva su un solo split: non dimostra causalità né validazione fisiologica e non supporta l'ipotesi iniziale che valori Forman alti localizzino residui più alti.
+
+Il risultato suggerisce che questa parametrizzazione semplice delle restrizioni non ortogonali è troppo flessibile o non adatta all'obiettivo di profondità usato. Il baseline ortogonale resta preferibile finché ulteriori split/semi e dati indipendenti non mostrino il contrario.
+
+Audit completo: `audits/Q6_D6_LEARNED_BINOCULAR_SHEAF.json`.
