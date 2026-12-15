@@ -117,7 +117,11 @@ EYE_OFF = {"default": ({0.0,0.0},{0.0,0.0}),
 
 EDGES = np.array([0.17213258, 0.3258972, 0.5186336])
 EDGES2 = np.sort(np.concatenate([EDGES,
-    (EDGES[:-1]+EDGES[1:])/2, [EDGES[0]/2]]))  # 7 edges -> 8 bands
+    (EDGES[:-1]+EDGES[1:])/2,
+    [EDGES[0]/2, (EDGES[-1]+np.pi/2)/2]]))
+# Split ALL four certified bands, including the outer band:
+# 7 interior edges -> 8 bands -> 16 zones/eye -> 256 pair states.
+assert len(EDGES2) == 7
 
 def observables(traj, eye_off=(0.0, 0.0)):
     """per-eye continuous (h,v); eye_off=(dy,dz) added to
@@ -234,6 +238,10 @@ def analyze(traj, name, asym=False):
     dL2 = z2[:-1,0] ^ z2[1:,0]; dR2 = z2[:-1,1] ^ z2[1:,1]
     chL2 = dL2 != 0; chR2 = dR2 != 0
     out["L4_refined"] = {
+     "edges": EDGES2.tolist(),
+     "bands_per_eye": int(len(EDGES2)+1),
+     "zones_per_eye": int(2*(len(EDGES2)+1)),
+     "pair_state_space": int((2*(len(EDGES2)+1))**2),
      "sector_frac": {
        "1": float(np.mean(~chL2 & ~chR2)),
        "single_eye": float(np.mean(chL2 ^ chR2)),
