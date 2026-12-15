@@ -322,6 +322,167 @@ def build_noncanonical_mixed_to_harmonic_map(cells, boundary_3):
         "equivariance": "NOT_CLAIMED; see S3 x S3 character obstruction",
     }
 
+
+def dense_matrix_product(left, right):
+    """Exact dense matrix product over Q, skipping zero entries."""
+    rows, inner, cols = len(left), len(right), len(right[0])
+    result = [[Fraction(0) for _ in range(cols)] for _ in range(rows)]
+    for i in range(rows):
+        for k, value in enumerate(left[i]):
+            if value:
+                for j, other in enumerate(right[k]):
+                    if other:
+                        result[i][j] += value * other
+    return result
+
+
+def exact_dense_rank(rows):
+    """Exact row rank over Q for a dense matrix."""
+    pivots = {}
+    for row in rows:
+        vector = {j: value for j, value in enumerate(row) if value}
+        while vector:
+            pivot = min(vector)
+            if pivot not in pivots:
+                scale = vector[pivot]
+                pivots[pivot] = {
+                    j: value / scale for j, value in vector.items()
+                }
+                break
+            factor = vector[pivot]
+            for j, value in pivots[pivot].items():
+                updated = vector.get(j, Fraction(0)) - factor * value
+                if updated:
+                    vector[j] = updated
+                else:
+                    vector.pop(j, None)
+    return len(pivots)
+
+
+def apply_coordinate_permutation_to_chain(vector, cells_3, coordinate_permutation):
+    """Apply a signed coordinate permutation to a 3-chain."""
+    index = {cell: i for i, cell in enumerate(cells_3)}
+    result = [Fraction(0) for _ in cells_3]
+    for source, coefficient in enumerate(vector):
+        if coefficient:
+            image, sign = permute_cubical_cell(
+                cells_3[source], coordinate_permutation
+            )
+            result[index[image]] += sign * coefficient
+    return result
+
+
+def build_diagonal_c3_equivariant_map(cells, boundary_3, kernel_basis, free_cols):
+    """Reynolds-average a fixed diagonal seed to obtain an exact C3 intertwiner."""
+    # Simultaneous cyclic rotation of the three coordinates in each factor.
+    coordinate_cycle = (1, 2, 0, 4, 5, 3)
+    mixed_states = [
+        (left, right)
+        for left in range(1, 1 << 3)
+        for right in range(1, 1 << 3)
+    ]
+    state_index = {state: i for i, state in enumerate(mixed_states)}
+
+    def rotate_vector(vector):
+        return sum(
+            ((vector >> i) & 1) << ((i + 1) % 3)
+            for i in range(3)
+        )
+
+    state_cycle = [
+        state_index[(rotate_vector(left), rotate_vector(right))]
+        for left, right in mixed_states
+    ]
+    state_cycle_squared = [state_cycle[state_cycle[j]] for j in range(49)]
+
+    # P is the permutation representation on the 49 mixed states.
+    P = [[Fraction(0) for _ in range(49)] for _ in range(49)]
+    for source, target in enumerate(state_cycle):
+        P[target][source] = Fraction(1)
+
+    # M is the induced action on ker(partial_3), in the RREF kernel basis.
+    cell_action = [[Fraction(0) for _ in range(49)] for _ in range(49)]
+    for source, basis_vector in enumerate(kernel_basis):
+        image = apply_coordinate_permutation_to_chain(
+            basis_vector, cells[3], coordinate_cycle
+        )
+        for target, free_column in enumerate(free_cols):
+            cell_action[target][source] = image[free_column]
+
+    M2 = dense_matrix_product(cell_action, cell_action)
+    # A0 is a deterministic seed: diagonal entries 1,...,49.
+    seed = [
+        [Fraction(i + 1) if i == j else Fraction(0) for j in range(49)]
+        for i in range(49)
+    ]
+    M_seed = dense_matrix_product(cell_action, seed)
+    M2_seed = dense_matrix_product(M2, seed)
+
+    # Reynolds projection: A = (1/3) sum_{g in C3} M(g) A0 P(g)^(-1).
+    averaged = [
+        [
+            (
+                seed[i][j]
+                + M_seed[i][state_cycle_squared[j]]
+                + M2_seed[i][state_cycle[j]]
+            ) / 3
+            for j in range(49)
+        ]
+        for i in range(49)
+    ]
+
+    lhs = dense_matrix_product(cell_action, averaged)
+    rhs = [
+        [averaged[i][state_cycle[j]] for j in range(49)]
+        for i in range(49)
+    ]
+    if lhs != rhs:
+        raise AssertionError("C3 intertwining identity M A = A P failed")
+
+    rank = exact_dense_rank(averaged)
+    if rank != 49:
+        raise AssertionError(
+            f"Reynolds-averaged C3 intertwiner is singular: rank={rank}"
+        )
+
+    # Check that the induced chain action and mixed-state action both have order 3.
+    M3 = dense_matrix_product(M2, cell_action)
+    P2 = dense_matrix_product(P, P)
+    P3 = dense_matrix_product(P2, P)
+    identity = [
+        [Fraction(int(i == j)) for j in range(49)]
+        for i in range(49)
+    ]
+    if M3 != identity or P3 != identity:
+        raise AssertionError("The proposed cyclic actions do not have order 3")
+
+    mixed_character = [49, sum(P[i][i] for i in range(49)),
+                       sum(P2[i][i] for i in range(49))]
+    harmonic_character = [49, sum(cell_action[i][i] for i in range(49)),
+                          sum(M2[i][i] for i in range(49))]
+    if mixed_character != harmonic_character:
+        raise AssertionError("C3 characters of mixed and harmonic modules differ")
+
+    return {
+        "status": "EXACT_C3_EQUIVARIANT_ISOMORPHISM",
+        "group": "diagonal C3: simultaneous cyclic coordinate rotation in both 3-bit factors",
+        "seed": "diagonal matrix diag(1,...,49) in lexicographic mixed-state and RREF-kernel bases",
+        "construction": "Reynolds average A=(1/3) sum_g M(g) A0 P(g)^(-1)",
+        "rank_over_Q": rank,
+        "intertwining_identity_verified": "M A = A P",
+        "mixed_character_on_identity_generator_generator_squared": [
+            int(value) for value in mixed_character
+        ],
+        "harmonic_character_on_identity_generator_generator_squared": [
+            int(value) for value in harmonic_character
+        ],
+        "denominators_in_intertwiner": sorted({
+            value.denominator for row in averaged for value in row
+        }),
+        "canonicality": "C3-equivariant, but still depends on the declared lexicographic bases and seed",
+        "boundary_kernel": "The codomain basis is the exact RREF basis of ker(partial_3)",
+    }
+
 def main():
     cells = [cells_of_dimension(k) for k in range(4)]
     counts = [len(level) for level in cells]
@@ -370,6 +531,12 @@ def main():
     walsh_spectrum = verify_vertex_walsh_spectrum(cells[0], cells[1])
     explicit_map = build_noncanonical_mixed_to_harmonic_map(cells, boundaries[3])
     character_comparison = compare_mixed_and_harmonic_characters(cells)
+    _, free_cols, kernel_basis = exact_rref_kernel(
+        boundaries[3], len(cells[2]), len(cells[3])
+    )
+    diagonal_c3_map = build_diagonal_c3_equivariant_map(
+        cells, boundaries[3], kernel_basis, free_cols
+    )
     if character_comparison["equivariant_isomorphism_exists"]:
         raise AssertionError("Expected the S3 x S3 character obstruction to be detected")
     euler = sum(((-1) ** k) * counts[k] for k in range(4))
@@ -394,10 +561,12 @@ def main():
         "euler_characteristic": euler,
         "mixed_to_harmonic_map": explicit_map,
         "S3xS3_equivariance_test": character_comparison,
+        "diagonal_C3_equivariant_map": diagonal_c3_map,
         "interpretation": {
             "linear_isomorphism": "EXACT_NONCANONICAL",
             "S3xS3_equivariant_isomorphism": "NO_GO_FOR_THIS_NATURAL_ACTION",
-            "unrestricted_natural_or_GL3xGL3_equivariance": "NOT_TESTED",
+            "diagonal_C3_equivariant_isomorphism": "EXACT_CERTIFICATE",
+            "full_GL3xGL3_equivariance": "NOT_TESTED",
         },
     }
     print(json.dumps(report, indent=2, sort_keys=True))
