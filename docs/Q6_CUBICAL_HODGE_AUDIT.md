@@ -254,6 +254,8 @@ Lo script:
 | Spettro Walsh del Laplaciano sui vertici | PROVED e controllo esatto implementato |
 | Esecuzione del programma nel CI | EXACT_CERTIFICATE — GitHub Actions PASS |
 | Isomorfismo lineare esplicito `V_mixed -> H^3` via base RREF | EXACT_CERTIFICATE — non canonico |
+| Mappa `C3`-equivariante via Reynolds | EXACT_CERTIFICATE — CI PASS #49606427079 |
+| Mappa `C3`-equivariante a livello di catene via orbite di 4-celle | EXACT_CERTIFICATE — controlli esatti locali PASS; CI dedicato non ancora rieseguito dopo la correzione |
 | Isomorfismo `S3 x S3`-equivariante per l'azione di permutazione delle coordinate | NO-GO circoscritto |
 | Convergenza a Laplace–de Rham di una varietà continua | OPEN |
 | Interpretazione fisica o fisiologica dei 49 modi armonici | MODELLO DA VERIFICARE |
