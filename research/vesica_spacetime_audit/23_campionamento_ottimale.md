@@ -43,3 +43,27 @@ costo informativa** che includa: densità del segnale +
 geometria di corrispondenza + tolleranza Panum. La scelta
 è ora un problema di ottimizzazione dichiarato, non di
 gusto.
+
+## Aggiornamento — test decisivo (branch devin/zone-rule-pareto)
+
+La domanda delle quattro condizioni ha una risposta
+computazionale: **sì, esiste una zone-rule che le soddisfa
+quasi tutte**.
+
+Riformulazione decisiva: le zone devono essere definite su
+**coordinate ciclopiche** (direzione media dei due occhi),
+poi tirate indietro per corrispondenza — non partizionate
+per occhio indipendentemente.
+
+| Regola | J_quant | zone-match vicino orottero |
+|--------|---------|---------------------------|
+| k-means indipendente | 22.24 | 0.361 |
+| **zone ciclopiche** | 23.95 | **1.000** |
+
+La corrispondenza binoculare è **costruita nella scelta del
+sistema di coordinate**, non appresa. Costo: ~8% di errore
+di quantizzazione in più — il prezzo esatto della
+coerenza percettiva.
+
+Restano aperti: stabilità (testata parzialmente), mappa
+zona→T esplicita, rappresentabilità da trasduttore finito.
