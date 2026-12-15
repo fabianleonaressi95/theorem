@@ -6,9 +6,9 @@
 
 ## 1. Scopo e separazione dei livelli
 
-L'audit Hodge della PR #1394 costruisce già il complesso cubicale troncato e i quattro Laplaciani cellulari con aritmetica esatta. Questo contributo non li ricostruisce e non modifica i relativi script. Aggiunge un fascio cellulare di rango due sul grafo Q6, destinato a rappresentare due canali locali astratti associati alle osservazioni retiniche sinistra e destra.
+L'audit Hodge della PR #1394 costruisce già il complesso cubicale troncato e i quattro Laplaciani cellulari con aritmetica esatta. Questo contributo non li ricostruisce e non modifica i relativi script. Aggiunge un fascio cellulare di rango due sul grafo Q6. Il nucleo algebrico è feature-agnostico; l'adapter D6 successivo interpreta i due componenti degli stalk come coordinate orizzontale e verticale della disparità binoculare in un frame tangente locale.
 
-La scelta di due coordinate nel gambo (stalk) è una convenzione di modellazione. Non afferma che la retina abbia due soli gradi di libertà, né che le coordinate Q6 siano recettori anatomici. Il modello non sostituisce ottica, fisiologia, geometria di Panum o dati psicofisici.
+La scelta di due coordinate nel gambo (stalk) è una convenzione di modellazione. Non afferma che la retina abbia due soli gradi di libertà, né che le coordinate Q6 siano recettori anatomici. Il significato concreto è assegnato dall'adapter D6, che conserva separatamente le osservazioni dei due occhi e la disparità 2D. Il modello non sostituisce ottica, fisiologia, geometria di Panum o dati psicofisici.
 
 La partizione di riferimento è conservata:
 \[
@@ -23,7 +23,7 @@ Si usa il grafo ipercubico sui vertici v in F_2^6. A ogni vertice si assegna uno
 \[
 \mathcal F(v)=\mathbb R^2,
 \]
-con coordinate interpretate come feature locali dei canali sinistro e destro. A ogni spigolo e=(u,v), orientato da u<v, si assegna
+con coordinate il cui significato è fornito dall'adapter osservativo. Nell'integrazione D6 sono le componenti della disparità tangente 2D. A ogni spigolo e=(u,v), orientato da u<v, si assegna
 \[
 \mathcal F(e)=\mathbb R^2.
 \]
@@ -114,3 +114,4 @@ Non si identifica il kernel del Laplaciano del fascio di grado zero con il 49-di
 ## Addendum D6 (integrazione successiva)
 
 Il modulo `src/q6_d6_binocular.py` collega le osservazioni continue `(h_L,v_L,h_R,v_R)` alla codifica Q6 e costruisce la connessione sferica di Levi-Civita. Per la semantica concreta degli stalk, le soglie e il benchmark hold-out si veda [Q6_D6_BINOCULAR_SHEAF_INTEGRATION.md](Q6_D6_BINOCULAR_SHEAF_INTEGRATION.md). Il precedente prototipo di rango due resta l'operatore algebrico sottostante; non si devono interpretare i due canali come due recettori oculari.
+
