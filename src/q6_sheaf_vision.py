@@ -1,4 +1,9 @@
-"""Finite rank-two cellular sheaf on the Q6 binocular state graph."""
+"""Finite rank-two cellular sheaf on the Q6 binocular state graph.
+
+The algebraic core is feature-agnostic. The D6 integration interprets
+R^2 stalk values as local horizontal/vertical binocular-disparity
+coordinates in spherical tangent frames.
+"""
 from __future__ import annotations
 from dataclasses import dataclass
 from math import cos, sin
@@ -43,7 +48,11 @@ def _validate(u: Matrix) -> None:
 
 @dataclass(frozen=True)
 class Q6BinocularSheaf:
-    """Vertex/edge stalks are R^2; edge restriction maps are (U_e,I)."""
+    """Vertex/edge stalks are R^2; restrictions are (U_e,I).
+
+The feature meaning is supplied by the observation adapter, not hard-coded
+in this algebraic operator.
+"""
     transports: Mapping[tuple[int,int],Matrix]
 
     @classmethod
