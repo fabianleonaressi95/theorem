@@ -30,6 +30,99 @@ def auc_positive(scores, positive):
         ranks[order[i:j]] = 0.5*(i+1+j); i = j
     return float((ranks[p].sum()-n1*(n1+1)/2)/(n1*n0))
 
+
+def stratified_split(labels, seed=20261221):
+    """Deterministic 60/20/20 split within each synthetic regime."""
+    rng = np.random.default_rng(seed)
+    train, val, test = [], [], []
+    labels = np.asarray(labels)
+    for label in sorted(set(labels.tolist())):
+        idx = np.flatnonzero(labels == label)
+        rng.shuffle(idx)
+        n_train, n_val = int(.60*len(idx)), int(.20*len(idx))
+        train.extend(idx[:n_train]); val.extend(idx[n_train:n_train+n_val])
+        test.extend(idx[n_train+n_val:])
+    return tuple(np.asarray(part, dtype=int) for part in (train, val, test))
+
+
+def _ridge_fit_standardized(x, y, alpha):
+    mean, scale = x.mean(axis=0), x.std(axis=0)
+    scale[scale < 1e-12] = 1.0
+    z = (x-mean)/scale
+    design = np.column_stack((np.ones(len(z)), z))
+    penalty = np.eye(design.shape[1])*alpha
+    penalty[0, 0] = 0.0
+    coef = np.linalg.solve(design.T@design+penalty, design.T@y)
+    return mean, scale, coef
+
+
+def _ridge_predict_standardized(model, x):
+    mean, scale, coef = model
+    return np.column_stack((np.ones(len(x)), (x-mean)/scale))@coef
+
+
+def incremental_forman_audit(rows):
+    """Held-out regression of known synthetic latent disparity magnitude."""
+    labels = [r["label"] for r in rows]
+    train, val, test = stratified_split(labels)
+    target = np.asarray([r["latent_disparity_magnitude"] for r in rows], float)
+    names = ("geodesic_disparity", "transport_distortion", "sheaf_residual_energy",
+             "forman_signed_energy", "forman_absolute_block_energy")
+    columns = {n: np.asarray([r[n] for r in rows], float) for n in names}
+    models = {
+        "geometry_only": (names[0],),
+        "geometry_plus_transport": names[:2],
+        "geometry_transport_sheaf": names[:3],
+        "plus_forman_signed": names[:4],
+        "plus_forman_absolute": (names[0], names[1], names[2], names[4]),
+        "plus_both_forman": names,
+    }
+    alpha_grid = (1e-6, 1e-4, 1e-2, 0.1, 1.0, 10.0, 100.0)
+    predictions, report = {}, {}
+    for model_name, features in models.items():
+        x = np.column_stack([columns[f] for f in features])
+        candidates = []
+        for alpha in alpha_grid:
+            fitted = _ridge_fit_standardized(x[train], target[train], alpha)
+            pred = _ridge_predict_standardized(fitted, x[val])
+            candidates.append((float(np.mean((pred-target[val])**2)), alpha))
+        _, selected_alpha = min(candidates)
+        fit_idx = np.concatenate((train, val))
+        fitted = _ridge_fit_standardized(x[fit_idx], target[fit_idx], selected_alpha)
+        pred = _ridge_predict_standardized(fitted, x[test])
+        predictions[model_name] = pred
+        err = pred-target[test]
+        report[model_name] = {
+            "features": list(features), "selected_ridge_alpha": float(selected_alpha),
+            "test_rmse_rad": float(np.sqrt(np.mean(err**2))),
+            "test_mae_rad": float(np.mean(np.abs(err))),
+            "test_r2": float(1.0-np.sum(err**2)/np.sum((target[test]-target[test].mean())**2)),
+        }
+    reference = "geometry_transport_sheaf"
+    rng = np.random.default_rng(20261222)
+    comparisons = {}
+    for model_name in ("plus_forman_signed", "plus_forman_absolute", "plus_both_forman"):
+        delta = (np.abs(predictions[model_name]-target[test])
+                 - np.abs(predictions[reference]-target[test]))
+        boot = np.asarray([np.mean(delta[rng.integers(0, len(delta), len(delta))])
+                           for _ in range(2000)])
+        lo, hi = np.quantile(boot, [0.025, 0.975])
+        comparisons[model_name] = {
+            "reference_model": reference, "delta_test_mae_rad_vs_reference": float(np.mean(delta)),
+            "paired_bootstrap_95_percentile_ci": [float(lo), float(hi)],
+            "bootstrap_replicates": 2000,
+            "interpretation": ("INCREMENTAL_IMPROVEMENT" if hi < 0 else
+                               "INCREMENTAL_HARM" if lo > 0 else "NO_RESOLVED_INCREMENT"),
+        }
+    return {
+        "target": "exact synthetic latent disparity magnitude (radians)",
+        "split": "stratified 60/20/20; train-only standardization; validation-selected ridge; held-out test",
+        "n_train": int(len(train)), "n_validation": int(len(val)), "n_test": int(len(test)),
+        "models": report, "forman_increment_vs_geometry_transport_sheaf": comparisons,
+        "interpretation_limit": "Synthetic latent-target prediction only; no psychophysical or physiological inference.",
+    }
+
+
 def trial(rng, band, frames):
     hc, vc = rng.uniform(-.25,.25), rng.uniform(-.16,.16)
     mag, ang = rng.uniform(*band), rng.uniform(0, 2*np.pi)
@@ -47,7 +140,7 @@ def trial(rng, band, frames):
         distort.extend(np.linalg.norm(transported-np.column_stack((d_h[m],d_v[m])),axis=1))
     rl, rr = base.rays(h_l,v_l), base.rays(h_r,v_r)
     geo=np.arccos(np.clip(np.sum(rl*rr,axis=1),-1,1))
-    return x.reshape(128), float(np.median(geo)), float(np.mean(distort))
+    return x.reshape(128), float(np.median(geo)), float(np.mean(distort)), float(mag)
 
 def main():
     rng=np.random.default_rng(SEED)
@@ -73,8 +166,8 @@ def main():
     rows=[]
     for label,band in BANDS.items():
         for _ in range(N_PER_CLASS):
-            x,g,t=trial(rng,band,frames)
-            rows.append({"label":label,"geodesic_disparity":g,"transport_distortion":t,
+            x,g,t,latent_mag=trial(rng,band,frames)
+            rows.append({"label":label,"latent_disparity_magnitude":latent_mag,"geodesic_disparity":g,"transport_distortion":t,
                          "sheaf_residual_energy":float(x@L@x),
                          "forman_signed_energy":float(x@split.forman@x),
                          "forman_absolute_block_energy":float(sum(abs(float(x[2*i:2*i+2]@b@x[2*i:2*i+2])) for i,b in enumerate(split.forman_blocks)))})
@@ -91,6 +184,7 @@ def main():
         "validation_selected_regularization":selected_reg,"stress_trials_used_for_fit":0,"training_states_observed":int(covered)},
       "q6":{"vertices":64,"edges":192,"partition":[1,7,7,49]},
       "class_medians":summary,
+      "incremental_forman_information":incremental_forman_audit(rows),
       "nonfusion_vs_other_auc":{m:auc_positive([r[m] for r in rows],positive) for m in metrics},
       "operator":{"laplacian_min_eigenvalue":float(np.linalg.eigvalsh(L)[0]),
         "bochner_min_eigenvalue":split.bochner_min_eigenvalue,
@@ -102,6 +196,7 @@ def main():
         "human_eye_tracking":"NOT_USED","neural_data":"NOT_USED","physiological_claim":"NOT_MADE",
         "49_sector_mechanism":"NOT_ESTABLISHED",
         "auc_warning":"Labels are defined by latent disparity bands; AUC is a simulation sanity check, not biological evidence.",
+        "incremental_forman_warning":"Incremental comparison predicts known synthetic latent disparity only; not an independent biological signal.",
         "forman_warning":"Forman energy is operator-dependent combinatorial data, not ocular curvature."}}
     if split.reconstruction_error>1e-8 or split.bochner_min_eigenvalue < -1e-8 or np.linalg.eigvalsh(L)[0] < -1e-8: raise AssertionError("PSD/decomposition audit failed")
     if np.linalg.norm(sphsplit.forman,"fro")>1e-8: raise AssertionError("orthogonal spherical control should have F=0")
