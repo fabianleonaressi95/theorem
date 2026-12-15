@@ -122,3 +122,109 @@ L'attività nuova dovrebbe concentrarsi sui raccordi ancora aperti, non riscrive
 Il lavoro precedente ha già realizzato molto più di una proposta generica: esiste una catena concreta **T129 → T161 → T163 → T169**, dal frame aureo 6D alla connessione lorentziana discreta. PR #1373 ha inoltre separato e certificato il ramo ciclotomico C5/C6.
 
 La questione scientifica ora non è ripetere Minkowski o cut-and-project in generale. È risolvere la ramificazione del 4-complex, derivare fisicamente la direzione temporale, e costruire i ponti mancanti verso i 49 modi e verso D5/D6. Nessuno di questi passaggi va dichiarato dimostrato prima dei relativi certificati.
+
+
+## 9. Topologia: T166–T170 e il percorso di varietà già costruito
+
+La ramificazione non è più soltanto un conteggio di incidenze. È stata dimostrata con due ostruzioni indipendenti.
+
+### 9.1 Ostruzione locale — T166
+
+Per il 4-scheletro cubico grezzo (K=I^6_{(4)}), il link di ogni vertice è
+\[
+\operatorname{Lk}_K(v)=(\Delta^5)^{(3)},\qquad
+(f_0,f_1,f_2,f_3)=(6,15,20,15),
+\]
+con
+\[
+H_3(\operatorname{Lk}_K(v);\mathbb Z)\cong\mathbb Z^5.
+\]
+Non è né (S^3) né una 3-ball; quindi il carrier grezzo non è una 4-varietà PL. Il risultato è riprodotto con eliminazione esatta su Q in scripts/audit_q6_vertex_link_t166.py.
+
+### 9.2 Ostruzione globale — T170
+
+Per lo stesso (K), i ranghi delle mappe di bordo sono
+\[
+(\operatorname{rk}\partial_1,\ldots,\operatorname{rk}\partial_5)
+=(63,129,111,49,11).
+\]
+Poiché (C_5(K)=0), segue
+\[
+H_4(K;\mathbb Z)\cong\mathbb Z^{11},
+\qquad
+(H_0,\ldots,H_4)=(\mathbb Z,0,0,0,\mathbb Z^{11}).
+\]
+Una varietà compatta connessa di dimensione 4 ha rango di (H_4) al più uno. Pertanto nessuna 4-varietà compatta connessa può avere il tipo di omotopia del 4-scheletro grezzo. Non basta riparare i link preservando il tipo di omotopia.
+
+### 9.3 Alternativa già costruita — T167 e T168
+
+T167 costruisce un 4D handlebody liscio compatto con bordo, con handle counts
+\[
+(h_0,h_1,h_2)=(1,129,240),
+\]
+il cui spine ha il tipo di omotopia del quadrato 2-scheletro (Q_6^{(2)}):
+\[
+H_1=0,\qquad H_2\cong\mathbb Z^{111},\qquad \chi=112.
+\]
+T168 rende deterministici l'albero BFS, i 129 generatori e le 240 parole di attacco. Le parole determinano le classi di omotopia delle curve, ma non le loro immersioni né le 240 framings intere. La costruzione di un framing canonico resta aperta.
+
+È quindi un vero carrier di varietà per i dati 64/192/240, ma non conserva ancora le 160 facce cubiche 3D e le 60 celle 4D del carrier originale.
+
+Un secondo oggetto, distinto, è il 3D handlebody di genere 129 e il suo doppio PL descritto in docs/Q6_PL_HANDLEBODY_DOUBLE_THEOREM.md. Esso contiene un core che è la 3-suddivisione del grafo Q6, ma non è una risoluzione 4D del complesso T163. Non confondere:
+- il 4D handlebody T167 con spine Q6^(2);
+- il 3D handlebody e il suo doppio PL;
+- il 4D cubical skeleton I^6_(4), che resta non-manifold.
+
+Riferimenti: [T166](../../theorems/T166-q6-vertex-link-pl-obstruction.md), [T167](../../theorems/T167-q6-square-complex-4d-handlebody-thickening.md), [T168](../../theorems/T168-q6-deterministic-square-attaching-words.md), [T170](../../theorems/T170-q6-4skeleton-homological-manifold-obstruction.md).
+
+## 10. Gli altri ponti già esistenti: Q6, 49 modi, due fogli e campionamento
+
+### 10.1 I 49 modi non sono H3 né ker d3
+
+T201 confronta il settore misto V11 di dimensione 49 con ker d3, anch'esso di dimensione 49. Dimostra che non sono lo stesso modulo: condividono soltanto un costituente irriducibile di dimensione 6, con twist di segno della permutazione. L'intertwiner esplicito ha rango esattamente 6. Quindi non è lecito usare la coincidenza dimensionale per identificare la finestra interna 3D, il settore misto e i cicli 3-dimensionali.
+
+### 10.2 Due fogli e grading
+
+T173/T174 forniscono risultati finiti sullo spettro, l'intertwining antipodale e la covarianza gauge del due-scheletrone Q6. Il grading (-1)^k è un fatto sul modello discreto; non è automaticamente chiralità fisica. T176 formula il gruppoide PSU–Anti-Twin e le equazioni Euler–Cartan come programma OPEN: interfaccia, azione, matching e condizioni al throat devono ancora essere specificati.
+
+### 10.3 Cut-and-project decorato e finestra
+
+T209 mostra che alcune decomposizioni razionali 3+3 rispettano simmetrie diverse e che le finestre naturali testate non selezionano esattamente i 20 stati equatoriali. Il documento Q6_DECORATED_QUASIPERIODIC_CUT_PROJECT_2026-12-08.md definisce un altro modello a pendenza irrazionale tan(theta)=sqrt(2), con decorazioni Q6 e una nuvola finita; la diffrazione del model set infinito resta condizionale e la convergenza numerica va verificata. Queste costruzioni non sono la proiezione aurea icosaedrale di T129/T161.
+
+### 10.4 D5 e D6
+
+D5 va collegato ai campi e ai trasporti sul carrier spazio-temporale, mentre D6 è l'operatore di misura/campionamento. Il benchmark lorentziano PSU del dicembre 2026 costruisce già normali nulle da piani tangenti in un tetrade comune e verifica il caso Minkowski piatto con trasporto identità e difetto di chiusura nullo. Non è ancora un benchmark Kerr o una soluzione PSU curva.
+
+Riferimenti: [T201](../../theorems/T201-q6-kernel-mixed-identification.md), [T173](../../theorems/T173-q6-vertex-sector-spectral-theorem.md), [T176](../../theorems/T176-q6-two-sheet-configuration-geometry.md), [T209](../../theorems/T209-q6-cut-project-psu.md), [benchmark normali lorentziane](../../research/PSU_LORENTZIAN_Q6_NORMAL_FRAMES_2026-12-08.md).
+
+## 11. Prossimo lavoro: un solo ramo principale, con gate espliciti
+
+La priorità topologica più coerente è **estendere T167**, non riparare il 4-scheletro grezzo e non riscrivere il cut-and-project.
+
+### Gate H1 — framing geometrico dei 240 2-handle
+
+Input: le 240 parole esatte di T168 e un embedding esplicito del grafo Q6 nella frontiera del 1-handlebody. Output richiesto:
+- 240 curve disgiunte effettivamente costruite in una triangolazione dichiarata di ∂H1;
+- framing interi indotti da una normale/sezione geometrica specificata;
+- certificato che ogni curva rappresenta la parola assegnata;
+- matrice di linking e omologia della frontiera dopo gli attacchi.
+
+Non è accettabile assegnare framing zero senza derivarlo dall'embedding.
+
+### Gate H2 — 3-handle e 4-handle
+
+Costruire le sfere di attacco per i 160 strati 3D e specificare quali combinazioni di essi diventano dipendenti dopo le 240 relazioni 2D. Poi determinare quali 4-handle sono ammissibili. Il risultato deve preservare le incidenze dichiarate o spiegare esattamente quali vengono sostituite.
+
+### Gate H3 — trasporto di Cartan e spin
+
+Solo sul nuovo carrier di varietà:
+- trasportare i dati T164/T165/T169;
+- definire coframe e connessione su celle e interfacce;
+- verificare cocicli, inverse-link, orientabilità e struttura spin;
+- distinguere torsione e curvatura, senza identificare la chiusura di faccia con una forma di Cartan continua senza un teorema di raffinamento.
+
+### Gate H4 — D5/D6 e limite continuo
+
+Specificare campo, propagatore, sensore e operatore di campionamento. Confrontare la ricostruzione con griglia regolare e baseline cut-and-project. Per un limite continuo occorrono una famiglia di raffinamenti, mappe di confronto e convergenza degli operatori/energie; una singola nuvola finita non basta.
+
+**Decisione epistemica:** T166 e T170 sono no-go esatti per il carrier grezzo e per ogni risoluzione che ne conservi il tipo di omotopia; T167 è una costruzione di varietà esistente per il solo square spine; H1–H4 sono problemi OPEN. Nessuna dinamica PSU–Anti-Twin o gravità indotta viene dichiarata chiusa.
