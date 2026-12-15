@@ -206,3 +206,8 @@ L'architettura è coerente quando ogni affermazione trasversale ha un arco tipiz
 ## 10. Letteratura disciplinare
 
 La bibliografia ragionata e il crosswalk delle fonti per ciascun dominio e arco sono mantenuti in [`D0_D6_LITERATURE_REVIEW.md`](D0_D6_LITERATURE_REVIEW.md). La rassegna distingue fonti primarie, testi specialistici, standard, strumenti trasferibili e analogie interpretative; non usa la letteratura come validazione automatica delle ipotesi Q6. Ogni claim dovrà essere collegato a capitolo, teorema, pagina o protocollo specifico.
+
+
+## 11. D4 — complesso cubicale e Hodge discreta
+
+L'audit specifico del 3-scheletro cubicale del 6-cubo è documentato in [Q6_CUBICAL_HODGE_AUDIT.md](Q6_CUBICAL_HODGE_AUDIT.md). La nota fissa orientazioni, matrici di bordo, co-bordo, prodotti interni e Laplaciani; distingue il Betti superiore 49 del 3-scheletro dai 49 stati misti della partizione ANOVA. L'identificazione fra i due spazi resta OPEN. Lo script riproducibile è [audit_q6_cubical_hodge.py](../scripts/audit_q6_cubical_hodge.py), eseguito dal workflow [q6-cubical-hodge-audit.yml](../.github/workflows/q6-cubical-hodge-audit.yml).
