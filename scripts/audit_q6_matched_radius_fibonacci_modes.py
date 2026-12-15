@@ -134,6 +134,25 @@ def main():
         null[i] = np.mean(values[chosen]) - np.mean(values[mask])
     perm_tail = float((1 + np.sum(np.abs(null) >= abs(diff))) / (len(null) + 1))
 
+    # Angular harmonic energy has a strong intrinsic order dependence. A raw
+    # F-vs-N comparison is therefore confounded by the different m distributions.
+    # Remove a preregistered linear trend in log10(mean energy) versus m, then
+    # compare the mean residuals. This is exploratory with only 13 mode orders.
+    log_values = np.log10(np.maximum(values, np.finfo(float).tiny))
+    trend = np.polyval(np.polyfit(MODES.astype(float), log_values, 1), MODES)
+    residuals = log_values - trend
+    residual_map = {int(m): float(residuals[i]) for i,m in enumerate(MODES)}
+    residual_diff = float(np.mean([residual_map[int(m)] for m in FIB]) -
+                          np.mean([residual_map[int(m)] for m in NONFIB]))
+    residual_null = np.empty(20000, dtype=float)
+    for i in range(len(residual_null)):
+        chosen = rng.choice(len(residuals), size=len(FIB), replace=False)
+        mask = np.ones(len(residuals), dtype=bool)
+        mask[chosen] = False
+        residual_null[i] = np.mean(residuals[chosen]) - np.mean(residuals[mask])
+    residual_perm_tail = float((1 + np.sum(np.abs(residual_null) >= abs(residual_diff))) /
+                               (len(residual_null) + 1))
+
     # Bootstrap across seeds: recompute paired F-N contrast after averaging
     # over apertures, baselines and shells within each seed and mode.
     seed_mode = {seed: {int(m): [] for m in MODES} for seed in SEEDS}
@@ -176,7 +195,11 @@ def main():
         "mode_means": {str(k): v for k,v in mode_means.items()},
         "seed_level_paired_differences": seed_diffs,
         "seed_bootstrap_95pct_interval_for_difference": ci,
-        "mode_label_permutation_two_sided_tail_fraction": perm_tail,
+        "mode_label_permutation_two_sided_tail_fraction_raw": perm_tail,
+        "log_energy_linear_order_trend_coefficients": [float(x) for x in np.polyfit(MODES.astype(float), log_values, 1)],
+        "log_energy_residual_by_mode_after_linear_order_detrend": {str(k): v for k,v in residual_map.items()},
+        "F_minus_nonF_mean_detrended_log_energy": residual_diff,
+        "detrended_mode_label_permutation_two_sided_tail_fraction": residual_perm_tail,
         "permutation_draws": len(null),
         "mean_geometric_disparity_by_baseline": {
           b: float(np.mean(v)) for b,v in disparity_by_baseline.items()
@@ -198,7 +221,7 @@ def main():
       },
       "verdict": {
         "matched_radius_mode_comparison": "NUMERIC synthetic comparison",
-        "Fibonacci_spectral_preference": "NOT ESTABLISHED unless effect is stable and robust across controls; this audit is not physiological evidence",
+        "Fibonacci_spectral_preference": "NOT ESTABLISHED; raw energy is strongly order-dependent and the exploratory linear log-energy detrend must be interpreted cautiously",
         "physiological_validation": "OPEN",
         "canonical_Q6_spectral_quantizer": "OPEN"
       },
