@@ -41,13 +41,14 @@ def mixed_state_orbits():
             current = (rotate_vector(current[0]), rotate_vector(current[1]))
         if current != start or len(set(orbit)) not in (1, 3):
             raise AssertionError("Invalid C3 orbit on mixed states")
-        if len(orbit) == 1 and start != (7, 7):
-            raise AssertionError("Unexpected fixed mixed state")
-        if len(orbit) == 3:
-            unseen.difference_update(orbit)
-        else:
+        unique_orbit = list(dict.fromkeys(orbit))
+        if len(unique_orbit) == 1:
+            if start != (7, 7):
+                raise AssertionError("Unexpected fixed mixed state")
             unseen.remove(start)
-        orbits.append(orbit)
+        else:
+            unseen.difference_update(unique_orbit)
+        orbits.append(unique_orbit)
     return states, orbits
 
 
