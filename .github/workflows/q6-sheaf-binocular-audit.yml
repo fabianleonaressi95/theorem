@@ -1,4 +1,15 @@
-  pull_request:
+name: Q6 binocular sheaf audit
+
+on:
+  push:
+    branches:
+      - research/q6-sheaf-binocular-vision-2026-12-15
+      - research/q6-d6-bochner-weitzenbock-2026-12-15
+      - research/q6-d6-learned-binocular-sheaf-2026-12-15
+      - research/q6-d6-constrained-multiseed-2026-12-15
+      - research/q6-d6-binocular-fusion-diagnostics-2026-12-15
+      - research/q6-d6-forman-incremental-information-2026-12-15
+      - research/q6-d6-gazebasevr-real-data-ingestion-2026-12-15
     paths:
       - "src/q6_sheaf_vision.py"
       - "src/q6_d6_binocular.py"
@@ -23,6 +34,28 @@
       - "docs/Q6_D6_CONSTRAINED_MULTISEED.md"
       - "docs/Q6_D6_BINOCULAR_FUSION_DIAGNOSTICS.md"
       - "docs/Q6_D6_GAZEBASEVR_REAL_DATA_PROTOCOL.md"
+      - ".github/workflows/q6-sheaf-binocular-audit.yml"
+  pull_request:
+    paths:
+      - "src/q6_sheaf_vision.py"
+      - "src/q6_d6_binocular.py"
+      - "src/q6_weitzenbock.py"
+      - "src/q6_learned_binocular_sheaf.py"
+      - "tests/test_q6_sheaf_vision.py"
+      - "tests/test_q6_d6_binocular.py"
+      - "tests/test_q6_weitzenbock.py"
+      - "tests/test_q6_learned_binocular_sheaf.py"
+      - "tests/test_q6_d6_direction_shared_restrictions.py"
+      - "scripts/audit_q6_sheaf_vision.py"
+      - "scripts/audit_q6_d6_sheaf_benchmark.py"
+      - "scripts/audit_q6_d6_bochner_weitzenbock.py"
+      - "scripts/audit_q6_d6_learned_binocular_sheaf.py"
+      - "scripts/audit_q6_d6_constrained_multiseed.py"
+      - "scripts/audit_q6_d6_binocular_fusion_diagnostics.py"
+      - "docs/Q6_D6_BOCHNER_WEITZENBOECK.md"
+      - "docs/Q6_D6_LEARNED_BINOCULAR_SHEAF.md"
+      - "docs/Q6_D6_CONSTRAINED_MULTISEED.md"
+      - "docs/Q6_D6_BINOCULAR_FUSION_DIAGNOSTICS.md"
       - ".github/workflows/q6-sheaf-binocular-audit.yml"
   workflow_dispatch:
 
