@@ -147,3 +147,24 @@ La specifica e il programma riproducibile sono mantenuti in [Q6_CUBICAL_HODGE_AU
 | Convergenza a una geometria Riemanniana continua | OPEN | Richiede famiglia di raffinamenti e teorema di convergenza |
 
 Il workflow dedicato è [q6-cubical-hodge-audit.yml](../.github/workflows/q6-cubical-hodge-audit.yml). Il run GitHub Actions #49604039223 è concluso con esito positivo; il certificato riguarda esattamente i controlli implementati nello script e non l'identificazione dei due 49, che resta OPEN.
+
+
+## 9. D4 — mappa esplicita fra i due spazi di dimensione 49
+
+L'audit cubicale ora costruisce un isomorfismo lineare esatto
+`V_mixed -> H^3` mediante una base del nucleo di `partial_3` calcolata in forma RREF su `Q`. La corrispondenza è **NON CANONICA**: dipende dall'ordinamento lessicografico degli stati e delle celle cubicali. La verifica esatta controlla che ciascuno dei 49 vettori della base appartenga a `ker(partial_3)`.
+
+È stato inoltre dimostrato un NO-GO circoscritto per l'equivarianza rispetto all'azione naturale di `S3 x S3` per permutazione separata delle coordinate dei due fattori:
+- per identità sul primo fattore e una trasposizione sul secondo, il carattere dei 49 stati misti vale 21;
+- le tracce sulle catene cubicali sono `(32,64,32,-16)`, da cui il carattere di `H3` vale `-15`;
+- i caratteri differenti escludono un isomorfismo equivarante per questa specifica azione.
+
+Il test del programma esamina tutti i 36 elementi di `S3 x S3` e conta 15 discrepanze. Questo non esclude un isomorfismo lineare non equivarante e non decide l'equivarianza rispetto a gruppi diversi, inclusa un'eventuale azione di `GL(3,2) x GL(3,2)` da definire separatamente.
+
+| Affermazione | Stato |
+|---|---|
+| Isomorfismo lineare esplicito tra i due spazi 49 via RREF | EXACT_CERTIFICATE — non canonico |
+| Isomorfismo equivarante sotto `S3 x S3` per permutazione coordinate | NO-GO circoscritto |
+| Corrispondenza naturale/geometrica fra i due spazi | OPEN |
+| Equivarianza rispetto a `GL(3,2) x GL(3,2)` | OPEN / azione da definire |
+| Nuovo run CI per la versione estesa dello script | PENDING |
