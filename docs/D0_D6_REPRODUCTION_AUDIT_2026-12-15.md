@@ -18,7 +18,7 @@ La mappa D0–D6 regge come architettura di lavoro, ma la lettura diretta degli 
 | #1389 | D6↔D4 | Observer sintetico: curva quasi piatta e MI di disparità ~0.248 bit; non è un modello umano | NUMERIC, non fisiologico |
 | #1390 | D3→D6→D4 | Mappa Φ definita; copertura bassa e transizioni quasi tutte self-loop; nota omette una piccola occupazione 7_R | EXACT_DEFINITION + NUMERIC |
 | #1391 | D3→D6 | JSON mostra accordo pinhole/sfera 100% su A e 99.943% su B | NUMERIC, confronto geometrico semplificato |
-| #1392 | D1→D4 | Baseline persistenza non battuta; script usa denominatore di copertura fisso 64 anche a L1/L2; test eye-swap non implementato correttamente | predizione negativa qualitativa da conservare; statistiche di copertura e H2 da rifare |
+| #1392 | D1→D4 | Baseline persistenza non battuta; script usa denominatore di copertura fisso 64 anche a L1/L2; test eye-swap non discriminante | predizione negativa qualitativa da conservare; statistiche di copertura e H2 da rifare |
 | #1393 | D3→D4 | Le dimensioni dichiarate per S2 non coincidono con la codifica nel codice (1024, non 2048); l'affermazione «ogni stato una sola volta» non è dimostrata dai soli riepiloghi JSON | esperimento da correggere prima di generalizzare |
 
 ## 2. Findings bloccanti e riparazioni richieste
@@ -55,7 +55,7 @@ File letti:
 
 Questo errore non cambia il numero assoluto di stati visitati, il self-loop o l'accuratezza riportati, ma invalida la colonna `frac_of_space` e le interpretazioni quantitative che ne dipendono.
 
-**Test eye-swap non eseguito.** Nel codice `make_phi(edges)` contiene un argomento `swap_eyes`, ma il corpo non lo usa per invertire l'ordine degli occhi. Il successivo `phi_swap` implementa l'ordine invertito; tuttavia il JSON restituisce per A e A_eyeswap le stesse occupazioni di settore e la stessa frazione 7_L, mentre la nota afferma che l'eye-swap sposta massa tra 7_L e 7_R. Inoltre la funzione `sectors` collassa 7_L e 7_R in un'unica etichetta 7, per cui non può da sola documentare lo spostamento tra i due settori. H2 è quindi **non verificata** dal risultato pubblicato.
+**Test eye-swap non discriminante.** Il codice definisce un `phi_swap` che inverte effettivamente l'ordine degli occhi, ma la traiettoria A è simmetrica rispetto al piano mediano (y=0): lo scambio restituisce quindi la stessa occupazione aggregata. Inoltre la funzione `sectors` collassa 7_L e 7_R in un'unica etichetta 7, per cui l'output non può documentare uno spostamento tra i due settori. La nota afferma che l'eye-swap sposta massa tra 7_L e 7_R, ma il JSON non lo mostra. H2 è quindi **non verificata** dal risultato pubblicato; serve una traiettoria asimmetrica e statistiche separate 7_L/7_R.
 
 **Geometria dei livelli:** L1 costruisce 8 bande/16 zone per occhio (256 coppie) e L2 14 bande/28 zone (784 coppie), come dichiarato. Tuttavia la seconda chiamata `refine(E1, PSI)` tratta gli estremi di `E1` come estremi del dominio e non reinserisce esplicitamente i limiti fisici (0) e (\pi/2): la partizione L2 va controllata rispetto al dominio completo prima di chiamarla raffinamento annidato.
 
