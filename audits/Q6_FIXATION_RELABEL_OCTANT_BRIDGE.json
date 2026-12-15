@@ -41,7 +41,7 @@
     "states_possible":64,
     "missing_states":[[5,6]],
     "surjective_on_sample":false,
-    "reference_sector_sizes":{"reference_1":89,"left_only_7":683,"right_only_7":633,"mixed_49":18595}
+    "sample_counts_by_ANOVA_sector":{"reference_1":89,"left_only_7":683,"right_only_7":633,"mixed_49":18595}
   },
   "octant_to_pair_relation": {
     "0":{"distinct_q6_pairs":20,"top_pairs":[[[6,6],1456],[[4,4],216],[[4,6],137],[[2,4],90],[[2,2],42],[[0,2],35],[[0,4],30],[[2,6],29],[[1,6],24],[[7,2],23]]},
