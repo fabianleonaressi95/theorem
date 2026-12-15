@@ -25,3 +25,20 @@ L'AUC non-fusione-vs-altri è descrittiva rispetto a etichette definite dalle ba
 Il controllo sferico ortogonale deve avere (F=0) per il Laplaciano di grado zero considerato. Una sheaf appresa non ortogonale può avere (F\ne0). Forman è una quantità combinatoria dell'operatore, non curvatura oculare.
 
 La partizione (64=1+7+7+49) è preservata. Nessun significato fisiologico è assegnato ai 49 stati misti. Fusione, disparità fusionabile e non-fusione cliniche restano **OPEN**: richiedono dati psicofisici indipendenti e soglie definite sperimentalmente.
+
+## Test condizionale dell'informazione incrementale di Forman
+
+L'audit esteso aggiunge un test predittivo distinto dall'AUC di classificazione dei regimi. Poiché le etichette dei regimi sono definite proprio da bande della disparità latente, classificare tali etichette non può stabilire che Forman contenga informazione indipendente dalla geometria.
+
+Per evitare questa circolarità, il test predice la **magnitudine latente esatta** generata per ogni trial, non l'etichetta del regime. Il predittore geodetico è una misura rumorosa (mediana degli angoli osservati); si confrontano modelli annidati:
+1. sola disparità geodetica;
+2. geodetica + distorsione di trasporto;
+3. geodetica + trasporto + residuo sheaf (riferimento senza Forman);
+4. riferimento + Forman firmata;
+5. riferimento + Forman assoluta locale;
+6. riferimento + entrambe le rappresentazioni Forman.
+
+Lo split è stratificato 60/20/20 per regime. Standardizzazione e stima sono limitate al training; la regolarizzazione ridge è scelta sulla validation; il test rimane intatto. Le differenze di MAE tra modelli con Forman e riferimento sono accompagnate da intervalli bootstrap appaiati al 95% (2.000 repliche).
+
+Questa è una verifica dell'informazione incrementale **nel generatore sintetico specificato**. Un miglioramento non dimostrerebbe un segnale fisiologico; l'assenza di miglioramento non escluderebbe utilità in dati reali. I trial restano sintetici e le bande non sono soglie psicofisiche.
+\n
