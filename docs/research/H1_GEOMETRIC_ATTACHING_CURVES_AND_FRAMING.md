@@ -113,7 +113,8 @@ This does not close H1. It converts the vague request “construct the 240 curve
 - **PROVED EXACTLY:** the framing classes of an oriented knot in an oriented 3-manifold form a \(\mathbb Z\)-torsor.
 - **PROVED EXACTLY:** T168 words determine free-homotopy classes, not embeddings or integer framings.
 - **EXISTENCE:** the finite family of loop classes admits pairwise disjoint representatives in a 3-manifold after general-position perturbation.
-- **OPEN:** frozen boundary triangulation/handle atlas, explicit polygonal link, reference normal field, computed framing integers and any well-defined linking data, post-attachment boundary homology, and H2/H3/H4 extension.
+- **CONSTRUCTED:** frozen PL boundary triangulation and labelled 129-handle atlas (G1; see `Q6_G1_PL_BOUNDARY_ATLAS.md`).
+- **OPEN:** explicit polygonal link, reference normal field, computed framing integers and any well-defined linking data, post-attachment boundary homology, and H2/H3/H4 extension.
 
 
 ## 8. Homology restriction on ordinary linking numbers
