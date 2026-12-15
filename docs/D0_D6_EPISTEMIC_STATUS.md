@@ -131,3 +131,19 @@ Questa è una lista di riferimenti-base da verificare e completare con edizioni 
 - J. Stillwell, *Elements of Algebra* — algebra lineare e strutture finite (integrare con testi specifici su gruppi finiti e rappresentazioni).
 
 I riferimenti non sostituiscono le fonti primarie per ogni teorema o risultato sperimentale.
+
+
+## 8. D4 — audit cubicale e Hodge finita
+
+La specifica e il programma riproducibile sono mantenuti in [Q6_CUBICAL_HODGE_AUDIT.md](Q6_CUBICAL_HODGE_AUDIT.md) e [audit_q6_cubical_hodge.py](../scripts/audit_q6_cubical_hodge.py).
+
+| Affermazione | Stato | Precisazione |
+|---|---|---|
+| Celle del 3-scheletro: (64, 192, 240, 160) | PROVED per costruzione | Non è il complesso cubicale completo |
+| Betti del 3-scheletro: (1, 0, 0, 49) | PROVED | Derivazione topologica e rango atteso |
+| Hodge finita con prodotto interno euclideo | PROVED | Teorema finito-dimensionale, non convergenza continua |
+| Controlli matriciali esatti H1–H4 | PENDING | Script e workflow aggiunti; attendere esito Actions |
+| Identificazione dei 49 armonici con i 49 stati misti | OPEN | Uguaglianza dimensionale non basta |
+| Convergenza a una geometria Riemanniana continua | OPEN | Richiede famiglia di raffinamenti e teorema di convergenza |
+
+Il workflow dedicato è [q6-cubical-hodge-audit.yml](../.github/workflows/q6-cubical-hodge-audit.yml). Non promuovere i controlli implementati a certificati eseguiti finché il run GitHub Actions non è concluso con esito positivo.
