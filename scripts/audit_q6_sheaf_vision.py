@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Numerical audit for the Q6 binocular cellular-sheaf prototype."""
 import json
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.q6_sheaf_vision import Q6BinocularSheaf,q6_edges,q6_squares,sheaf_neural_layer
 
 def main():
