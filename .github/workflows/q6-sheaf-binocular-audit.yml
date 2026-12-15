@@ -7,6 +7,7 @@ on:
       - research/q6-d6-bochner-weitzenbock-2026-12-15
       - research/q6-d6-learned-binocular-sheaf-2026-12-15
       - research/q6-d6-constrained-multiseed-2026-12-15
+      - research/q6-d6-binocular-fusion-diagnostics-2026-12-15
     paths:
       - "src/q6_sheaf_vision.py"
       - "src/q6_d6_binocular.py"
@@ -22,9 +23,11 @@ on:
       - "scripts/audit_q6_d6_bochner_weitzenbock.py"
       - "scripts/audit_q6_d6_learned_binocular_sheaf.py"
       - "scripts/audit_q6_d6_constrained_multiseed.py"
+      - "scripts/audit_q6_d6_binocular_fusion_diagnostics.py"
       - "docs/Q6_D6_BOCHNER_WEITZENBOECK.md"
       - "docs/Q6_D6_LEARNED_BINOCULAR_SHEAF.md"
       - "docs/Q6_D6_CONSTRAINED_MULTISEED.md"
+      - "docs/Q6_D6_BINOCULAR_FUSION_DIAGNOSTICS.md"
       - ".github/workflows/q6-sheaf-binocular-audit.yml"
   pull_request:
     paths:
@@ -42,9 +45,11 @@ on:
       - "scripts/audit_q6_d6_bochner_weitzenbock.py"
       - "scripts/audit_q6_d6_learned_binocular_sheaf.py"
       - "scripts/audit_q6_d6_constrained_multiseed.py"
+      - "scripts/audit_q6_d6_binocular_fusion_diagnostics.py"
       - "docs/Q6_D6_BOCHNER_WEITZENBOECK.md"
       - "docs/Q6_D6_LEARNED_BINOCULAR_SHEAF.md"
       - "docs/Q6_D6_CONSTRAINED_MULTISEED.md"
+      - "docs/Q6_D6_BINOCULAR_FUSION_DIAGNOSTICS.md"
       - ".github/workflows/q6-sheaf-binocular-audit.yml"
   workflow_dispatch:
 
