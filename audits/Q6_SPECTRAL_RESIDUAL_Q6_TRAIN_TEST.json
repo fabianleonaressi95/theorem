@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "synthetic_model": "calibrated pinhole binocular point-cloud projection",
+    "train_seeds": [20261215, 20261216, 20261217],
+    "test_seeds": [20261218, 20261219, 20261220],
+    "fit_scope": "feature mean/std and PCA fitted on train seeds only; frozen for test",
+    "train_conditions": 351,
+    "test_conditions": 351,
+    "apertures_deg": [15.0, 25.0, 35.0],
+    "baselines": [0.25, 0.5, 0.75],
+    "radii": [0.1, 0.2, 0.30000000000000004, 0.4, 0.5, 0.6000000000000001, 0.7000000000000001, 0.8, 0.9, 1.0, 1.1, 1.2000000000000002, 1.3],
+    "directions_per_shell": 512,
+    "modes": [1,2,3,4,5,6,7,8,9,10,11,12,13],
+    "quantizer": "train-fitted PCA first-three-score signs per eye; Q6=8*left+right",
+    "fibonacci_labels_used": false
+  },
+  "train_summary": {
+    "paired_conditions": 351,
+    "eye_states_occupied": 8,
+    "q6_states_occupied": 16,
+    "q6_state_counts": [0,7,0,0,7,52,0,0,8,11,0,0,0,0,0,0,13,25,0,0,0,0,0,39,0,40,0,0,0,0,0,4,0,0,0,0,41,12,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,52,0,16,0,0,0,0,0,0,0,19]
+  },
+  "test_summary": {
+    "paired_conditions": 351,
+    "eye_states_occupied": 8,
+    "q6_states_occupied": 16,
+    "q6_states_missing": [2,5,6,9,10,11,13,15,17,18,19,21,23,25,26,27,28,29,30,31,32,33,34,35,37,39,41,42,43,44,45,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63],
+    "q6_state_counts": [52,13,0,13,25,0,0,13,27,0,0,0,112,0,27,0,1,0,0,0,5,0,10,0,26,0,0,0,0,0,0,0,0,0,0,0,7,0,6,0,13,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+    "train_test_distribution_TV": 0.9002849002849003,
+    "per_test_seed": {
+      "20261218": {"conditions":117,"occupied_q6_states":6,"occupied_eye_states":5},
+      "20261219": {"conditions":117,"occupied_q6_states":5,"occupied_eye_states":4},
+      "20261220": {"conditions":117,"occupied_q6_states":8,"occupied_eye_states":7}
+    },
+    "pairwise_test_seed_TV": [
+      {"seeds":[20261218,20261219],"tv":0.888888888888889},
+      {"seeds":[20261218,20261220],"tv":0.5726495726495727},
+      {"seeds":[20261219,20261220],"tv":1.0}
+    ]
+  },
+  "verdict": {
+    "out_of_sample_generalization": "NUMERIC; poor on this synthetic held-out split",
+    "q6_64_state_coverage": "16/64 states in held-out test; not surjective",
+    "canonical_quantizer": "OPEN",
+    "physiological_interpretation": "OPEN"
+  }
+}
