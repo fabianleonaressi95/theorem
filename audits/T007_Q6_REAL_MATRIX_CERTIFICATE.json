@@ -32,7 +32,8 @@
     "integer_gauss_law_exact": true,
     "fundamental_chord_block_identity": true,
     "rank_Z1": 129,
-    "basis_sha256": "756aeb270c45f8c24932fe8b056b11ecde4b03a3d3d3579495fb11eb875d44a0"
+    "basis_sha256": "756aeb270c45f8c24932fe8b056b11ecde4b03a3d3d3579495fb11eb875d44a0",
+    "Z1_saturated_in_Z192": true
   },
   "d5_mode_map": {
     "operator": "D1^T D1",
@@ -51,7 +52,8 @@
     "quotient_rank": 5,
     "quotient_torsion_free": true,
     "mode_map_sha256": "9173b9624074541976cb7fe3761de7e2196e62b6d0105b5c0d5bded20af486b0",
-    "interpretation": "Z^129/K_Z embeds as a rank-five subgroup of Q^5; the annihilator quotient H_L/G is therefore a connected 5-torus."
+    "interpretation": "Z^129/K_Z embeds as a rank-five subgroup of Q^5; the annihilator quotient H_L/G is therefore a connected 5-torus.",
+    "L_saturated_in_Z192": true
   },
   "scope": {
     "certified": [
@@ -75,6 +77,7 @@
       "src/rgs_q6_d5_integer_fiber_quotient.py"
     ],
     "method": "Independent exact SymPy reconstruction in this session; the local commit 0797ff0d was not available from the remote repository.",
-    "matrix_convention": "Repository cochain convention: D0_cochain is 192x64; the vertex-edge boundary matrix used in T006/T007 is D0_boundary = D0_cochain^T, 64x192."
+    "matrix_convention": "Repository cochain convention: D0_cochain is 192x64; the vertex-edge boundary matrix used in T006/T007 is D0_boundary = D0_cochain^T, 64x192.",
+    "saturation_argument": "Z1 is the kernel of the integer boundary map Z^192 -> Z^64, hence saturated; the fundamental-cycle matrix identifies Z^129 with Z1. K_Z is the kernel of the rational mode map Z^129 -> Q^5, hence saturated. Therefore L=K_Z*C is saturated in Z^192."
   }
 }
