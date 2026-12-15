@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - research/q6-sheaf-binocular-vision-2026-12-15
+      - research/q6-d6-bochner-weitzenbock-2026-12-15
     paths:
       - "src/q6_sheaf_vision.py"
       - "src/q6_weitzenbock.py"
@@ -18,6 +19,10 @@ on:
       - ".github/workflows/q6-sheaf-binocular-audit.yml"
   pull_request:
     paths:
+      - "src/q6_weitzenbock.py"
+      - "tests/test_q6_weitzenbock.py"
+      - "scripts/audit_q6_d6_bochner_weitzenbock.py"
+      - "docs/Q6_D6_BOCHNER_WEITZENBOECK.md"
       - "src/q6_sheaf_vision.py"
       - "src/q6_d6_binocular.py"
       - "tests/test_q6_sheaf_vision.py"
