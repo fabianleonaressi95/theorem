@@ -1,62 +1,64 @@
 # Audit — Nuova presentazione (struttura narrante)
 
-Narrazione da preservare: **Punto → relazioni → circonferenze → Vesica → due osservatori → visione binoculare → Zernike → Fibonacci/Zeckendorf → Q6 → pallone → PSU–Anti-Twin.**
-
-Le sezioni in **grassetto** sono assenti o solo accennate nel layer testuale del PDF — da verificare nelle immagini o da aggiungere.
-
----
+Narrazione da preservare: **Punto → relazioni → circonferenze → Vesica → due osservatori → visione binoculare → Zernike → Fibonacci/Zeckendorf → Q6 → pallone → spinori → dinamica → PSU–Anti-Twin.**
 
 ## Slide 1 — Titolo
-«Dalla Vesica Piscis alla sfera: simmetrie, struttura discreta e ipotesi PSU–Anti-Twin»
-Sottotitolo: «Tre livelli di certezza: dimostrato, modello, ipotesi»
+«Dalla Vesica Piscis alla sfera: simmetrie, struttura discreta e ipotesi PSU–Anti-Twin». Sottotitolo: «Risultati dimostrati, modelli condizionali e ipotesi».
 
-## Slide 2 — Il punto P₀ (come attuale)
-P₀ esiste prima di coordinate e metrica. Ontologico ≠ geometrico.
+## Slide 2 — Il punto P₀
+Elemento geometrico senza estensione; coordinate e metrica sono strutture introdotte successivamente.
 
 ## Slide 3 — Dalle relazioni alla metrica
-Punto → relazioni → distanza → norma → metrica. Assiomi necessari: esistenza di almeno due punti, una funzione distanza simmetrica definita positiva.
+Punto → coppia → segmento → distanza (metrica) → vettore → coordinate → spazio affine/euclideo. Richiamare T1–T4.
 
 ## Slide 4 — Costruibilità
-Riga e compasso: √3 e φ costruibili; cubica di 2 e ψ≈1,4656 no. Correzione già presente: q=ψ−1=ψ⁻²≈0,465571.
+√3 e φ sono costruibili con riga e compasso; il numero plastico ψ, radice di x³−x²−1, non è costruibile perché ha grado algebrico 3. q=ψ−1=ψ⁻².
 
-## Slide 5 — Vesica Piscis (CORRETTA)
-Due cerchi R, d=R: **corda comune** L=2√(R²−d²/4)=√3R≈1,732R [EXACT].
-**Altezza** h=2(R−d/2)=R [EXACT]. Non confondere le due grandezze.
+## Slide 5 — Vesica Piscis
+Due circonferenze congruenti, distanza d=R: corda comune L=√3R; altezza h=R. Non confondere corda e altezza.
 
-## Slide 6 — Dalla vesica al cerchio di sezione
-Due sfere congruenti → cerchio nel **piano radicale**: r=√(R²−d²/4)=L/2; per d=R, r=(√3/2)R. Le calotte = sezioni tagliate.
+## Slide 6 — Dalla Vesica al cerchio di sezione
+Due sfere congruenti: intersezione circolare nel piano radicale, r=√(R²−d²/4)=L/2. Le sezioni piane di una sfera sono cerchi; ellissi solo in appropriate proiezioni.
 
-## **Slide 7 — Due osservatori** (NUOVA)
-O_L, O_R separati di b≈6,5 cm. Ogni punto P proietta due raggi: due prospettive distinte dello stesso evento. La "vesica" è l'analogo 2D della sovrapposizione delle due proiezioni — ma la profondità non è l'area di sovrapposizione: è la disparità retinica.
+## Slide 7 — Due osservatori
+O_L,O_R, baseline b; ogni punto produce due raggi e due proiezioni centrali. Una singola immagine non determina la profondità.
 
-## **Slide 8 — Visione binoculare** (NUOVA)
-Disparità δx≈b·X/Z → distanza Z. Convergenza oculare, fusione, horopter, cerchio di Vieth–Müller. Dominanza direzionale vs sensoriale: distinzione da precisare (la slide attuale non la fa).
+## Slide 8 — Geometria binoculare
+Corrispondenze, disparità, calibrazione, triangolazione, vincolo epipolare e cerchio di Vieth–Müller. La Vesica rappresenta al più una sovrapposizione geometrica, non la disparità.
 
-## **Slide 9 — Zernike** (NUOVA)
-Fronti d'onda W_L(ρ,θ), W_R(ρ,θ) sulla pupilla; espansione in Z_n^m. I 7 coefficienti per canale = **scelta di troncamento da giustificare**, non dato fisiologico. Differenze L−R = anisocoria.
+## Slide 9 — Zernike
+Fronti d'onda W_L,W_R sulla pupilla; espansione ortogonale in Zernike. I sette coefficienti sono una scelta di troncamento da motivare, non una legge fisiologica.
 
-## **Slide 10 — Fibonacci e Zeckendorf** (NUOVA)
-G_F={1,2,3,5,8,13} (6 elementi), G_Z={4,6,7,9,10,11,12} (7). Partizione 6+7 di {1..13}; Zeckendorf verificato. **Non** due gruppi da 7: la mappatura a Q6 deve specificare il 6° Fibonacci.
+## Slide 10 — Fibonacci e Zeckendorf
+Partizione G_F/G_Z di {1,…,13} in 6+7. Il teorema di Zeckendorf giustifica le rappresentazioni non consecutive. Non presentare due gruppi da 7.
 
-## Slide 11 — Q6 (CORRETTA)
-Q6=T_L⊗T_R, T=1⊕V → 64=1+7+7+49. Specificare l'azione che definisce T. Mappa occhi↔settori: da costruire (OPEN).
+## Slide 11 — Q6
+T_L⊗T_R e 64=1+7+7+49 soltanto dopo aver dichiarato T=1⊕V e l'azione che lo produce. La mappa occhi↔settori resta OPEN.
 
-## Slide 12 — Pallone
-60 vertici, 90 spigoli, 12P+20H. Difetto 12°/vertice, totale 720°=4π sr (Gauss–Bonnet). A₅: 60 elementi; biiezione non canonica.
+## Slide 12 — Pallone e curvatura
+V=60,E=90,F=32; Eulero; difetto 12° per vertice; somma 720° per Gauss–Bonnet discreto.
 
-## Slide 13 — Spinori (con tavola T1)
-1→{±1}→2I(120)→A₅(60)→1. 360°→−1, 720°→+1. Cautela: proprietà del gruppo, non del pallone.
+## Slide 13 — A₅ e spinori
+Classi di A₅: 1,15,20,12,12. Doppio ricoprimento 2I→A₅, ordine 120→60. Il pallone non diventa per questo uno spinore.
 
 ## Slide 14 — Dal discreto al continuo
-Posizione, velocità, quadrimomento p^μ, momento angolare L^{μν} separati. Momenti N^μ, T^μν = primi momenti della distribuzione (definizioni standard).
+Posizione, velocità, quadrimomento, momento angolare e momenti della distribuzione distinti. Le formule cinetiche richiedono convenzioni di misura.
 
-## Slide 15 — PSU–Anti-Twin (HYPOTHESIS)
-g±=g_c±g_r: g_c fondo (Minkowski/Schwarzschild), g_r perturbazione con parità opposta; gola l=0 = ipersuperficie di simmetria; f_AT = riflesso di f_PSU. Trasferimento di quadrimomento: ipotesi, non fenomeno.
+## Slide 15 — PSU–Anti-Twin
+Ansatz g±=g_c±g_r come HYPOTHESIS. Specificare campi, equazioni, condizioni alla gola e bilancio; non dichiarare dimostrato il trasferimento di quadrimomento.
 
-## Slide 16 — Tre livelli di certezza (aggiornato)
-Dimostrato: geometria vesica/sfera, conteggi, gruppi, identità ψ. Modello: Q6 1+7+7+49, N^μ/T^μν. Ipotesi: PSU–AT, trasferimento, orbifold/olografia.
+## Slide 16 — Tre livelli di certezza
+PROVED/EXACT: geometria, conteggi e identità algebriche verificate. CONDITIONAL/NUMERIC: modelli Q6, trasporto e diagnostiche. OPEN/HYPOTHESIS: identificazioni ottiche-Q6 e PSU–Anti-Twin.
+
+## Slide tecnica di riserva 17 — Trasporto FEEC dell'anisotropia
+Da tenere come slide tecnica per il relatore e per le domande matematiche. Mostrare Y → (G,K) → T=G⁻¹K → dev(T) e la stima di persistenza del Theorem 7. Esplicitare rango, SPD, base comune e difetto deviatorico. Distinguere commuting d, isometria di massa, codifferenziale e convergenza spettrale.
 
 ---
 
-## Note per Gemini (incarico immagine)
-Se si vuole una slide grafica aggiuntiva: servono (a) figura dei due osservatori con raggi e orizzonte stereoscopico; (b) tavola T1 del ricoprimento; (c) diagramma T=1⊕V → 1+7+7+49. Le immagini esistenti non sono state analizzate (layer testuale solo).
+## Note per Gemini (incarico grafico)
+1. Tavola binoculare: due centri, raggi, piani immagine, corrispondenze ed epipolari.
+2. Tavola del doppio ricoprimento spinoriale.
+3. Diagramma T=1⊕V e prodotto tensoriale 1+7+7+49, con ipotesi sull'azione.
+4. Tavola FEEC: trasporto, compressione delle forme, pencil generalizzato, parte deviatorica e bound di persistenza.
+
+Non sostituire le tavole originali concentriche: inserirle nella sequenza narrativa e conservare la provenienza.
