@@ -5,6 +5,7 @@ Only Python's standard library is used.  The 3-sphere is C_516 * C'_516.
 The 258 deleted tetrahedra are paired into 129 S^2 x I tubes.
 """
 from itertools import combinations
+from collections import Counter
 
 N = 516
 VERTICES = tuple(range(2 * N))  # a_i = i, b_j = N+j
@@ -50,6 +51,15 @@ def tube_tetrahedra(ball_a, ball_b):
     return tuple(tuple(sorted(t)) for t in result)
 
 
+def tube_boundary_triangles(ball_a, ball_b):
+    """Return boundary 2-faces of the triangulated S^2 x I tube."""
+    counts = Counter()
+    for tet in tube_tetrahedra(ball_a, ball_b):
+        for face in combinations(tet, 3):
+            counts[tuple(sorted(face))] += 1
+    assert all(value in (1, 2) for value in counts.values())
+    return {face for face, value in counts.items() if value == 1}
+
 def audit():
     balls = selected_balls()
     used = set()
@@ -63,6 +73,12 @@ def audit():
         tets = tube_tetrahedra(balls[2 * r], balls[2 * r + 1])
         assert len(tets) == PRISM_TETS_PER_TUBE
         assert len(set(tets)) == PRISM_TETS_PER_TUBE
+        expected_boundary = {
+            tuple(sorted(face))
+            for ball in (balls[2 * r], balls[2 * r + 1])
+            for face in combinations(ball, 3)
+        }
+        assert tube_boundary_triangles(balls[2 * r], balls[2 * r + 1]) == expected_boundary
         all_tube_tets.extend(tets)
 
     assert len(all_tube_tets) == TUBES * PRISM_TETS_PER_TUBE
