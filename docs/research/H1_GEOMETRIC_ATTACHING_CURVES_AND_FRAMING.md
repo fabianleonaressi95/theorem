@@ -47,9 +47,11 @@ The phrase “the curves can be made disjoint” must therefore not be reported 
 
 The next implementation must freeze the following data before reporting numerical framings.
 
-### G1 — Handle atlas and boundary triangulation
+### G1 — Handle atlas and boundary triangulation — CONSTRUCTED
 
-Publish the explicit 0/1-handle coordinate atlas for \(H_1\), its induced triangulation of \(Y=\partial H_1\), orientation of every simplex, and a canonical identification of the 129 free generators with oriented 1-handle passages. A triangulation of the abstract 3-manifold without the generator atlas is insufficient to decode the words geometrically.
+The finite PL boundary atlas is specified in `Q6_G1_PL_BOUNDARY_ATLAS.md`. It realizes \\(Y=\\partial H_1\\cong\\#^{129}(S^1\\times S^2)\\) as the join \\(C_{516}*C'_{516}\\cong S^3\\), with 258 pairwise vertex-disjoint tetrahedral 3-balls removed and paired by 129 explicitly triangulated \\(S^2\\times I\\) tubes. The model has 1032 vertices and 267546 tetrahedra. Each tube is labelled by one T168 chord generator. The standard-library audit and tests check the finite counts, disjointness, prism tetrahedra, and exact tube boundary faces.
+
+This fixes the ambient PL boundary and handle labels. It does not yet specify the 240 generator loops as polygonal edge paths in the boundary; a collar and explicit connector arcs are still needed.
 
 ### G2 — Polygonal representatives
 
