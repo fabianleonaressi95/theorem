@@ -1,0 +1,103 @@
+{
+  "eisenstein_units": {
+    "count": 6,
+    "all_sixth_roots": true,
+    "group_order": 6,
+    "is_C6": true
+  },
+  "pentagon_rotations": {
+    "count": 5,
+    "angle_deg": 72.0,
+    "group": "C5"
+  },
+  "crystallographic_check": {
+    "1": {
+      "trace_2cos": 2.0,
+      "integer_trace": true,
+      "allowed": true
+    },
+    "2": {
+      "trace_2cos": -2.0,
+      "integer_trace": true,
+      "allowed": true
+    },
+    "3": {
+      "trace_2cos": -0.9999999999999996,
+      "integer_trace": true,
+      "allowed": true
+    },
+    "4": {
+      "trace_2cos": 1.2246467991473532e-16,
+      "integer_trace": true,
+      "allowed": true
+    },
+    "5": {
+      "trace_2cos": 0.6180339887498949,
+      "integer_trace": false,
+      "allowed": false
+    },
+    "6": {
+      "trace_2cos": 1.0000000000000002,
+      "integer_trace": true,
+      "allowed": true
+    },
+    "7": {
+      "trace_2cos": 1.2469796037174672,
+      "integer_trace": false,
+      "allowed": false
+    },
+    "8": {
+      "trace_2cos": 1.4142135623730951,
+      "integer_trace": false,
+      "allowed": false
+    },
+    "9": {
+      "trace_2cos": 1.532088886237956,
+      "integer_trace": false,
+      "allowed": false
+    },
+    "10": {
+      "trace_2cos": 1.618033988749895,
+      "integer_trace": false,
+      "allowed": false
+    },
+    "11": {
+      "trace_2cos": 1.6825070656623624,
+      "integer_trace": false,
+      "allowed": false
+    },
+    "12": {
+      "trace_2cos": 1.7320508075688774,
+      "integer_trace": false,
+      "allowed": false
+    }
+  },
+  "allowed_rotation_orders": [
+    1,
+    2,
+    3,
+    4,
+    6
+  ],
+  "common_rotational_symmetry": {
+    "gcd(6,5)": 1,
+    "nontrivial_common": false,
+    "only_identity_shared": true
+  },
+  "cyclotomic_fields": {
+    "eisenstein": "Q(zeta_3) = Q(sqrt(-3)), degree 2 over Q",
+    "pentagon": "Q(zeta_5), degree 4 over Q",
+    "same_field": false,
+    "golden_ratio_partner": "Z[phi] (pentagonal/icosahedral, Penrose tilings, A5) -- NOT Z[omega]"
+  },
+  "verdict": {
+    "invariant_preserving_map": "IMPOSSIBLE -- proven obstruction",
+    "reason": "C6 units vs C5 rotations share only identity; crystallographic restriction forbids 5-fold on any periodic lattice; different cyclotomic fields",
+    "correct_branches": [
+      "Eisenstein Z[omega] <-> hexagonal/triangular lattice, C6 symmetry, norm a^2+ab+b^2",
+      "pentagon <-> golden ratio Z[phi], Penrose/icosahedral A5, aperiodic/quasicrystalline -- different category"
+    ],
+    "bridge_reformulation": "any Eisenstein-pentagon connection must be a NON-symmetry map (e.g., arithmetic coincidence site overlaps) or must be split into the two correct branches",
+    "literature": "crystallographic restriction theorem (e.g., Joyce-Monaghan symmetry notes; Senechal, Quasicrystals and Geometry); Eisenstein integers = Z[zeta_3] ring of integers of Q(zeta_3)"
+  }
+}
