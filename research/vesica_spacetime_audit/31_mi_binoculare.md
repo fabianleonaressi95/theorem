@@ -69,31 +69,29 @@ Script: `scripts/audit_binocular_mi_v2.py` →
 4. **Disparità 2D**: stimolo `(h_c,v_c,δ_h,δ_v)` —
    ricostruzione binoculare completa, non solo orizzontale.
 
-### Risultati v2
+### Risultati v2 — marginale condizionale corretta
 
-| Quantità | v1 | v2 |
-|----------|-----|-----|
+| Quantità | v1 | v2 corretto |
+|----------|-----|-------------|
 | I(S;Z₆₄) | 2.975 | **3.020 bit** [CI 2.999–3.031] |
 | Guadagno 2° occhio | +0.98 | **+1.01 bit** |
-| **I(S;Z\|C=49)** | — | **2.825 bit** [CI 2.800–2.848] |
-| I(S;Z\|C=7_L) | — | 1.031 bit |
-| I(S;Z\|C=7_R) | — | 1.042 bit |
+| **I(S;Z\|C=49)** | — | **2.768 bit** [bootstrap CI 2.744–2.787] |
+| I(S;Z\|C=7_L) | — | 1.000 bit |
+| I(S;Z\|C=7_R) | — | 1.002 bit |
 
-**La regola di catena verificata esattamente**:
-`I(S;C) + Σ_c p(c)·I(S;Z|C=c) = I(S;Z)`.
+La marginale è ora costruita con lo stesso prior condizionale usato nel termine congiunto:
+`p(z|c)=Σ_s p(s|c)p(z|s,c)`, con `p(s|c)∝p(c|s)` per il prior uniforme sugli stimoli.
 
-### Il finding decisivo
+**Chain rule:** `I(S;C)+Σ_c p(c)I(S;Z|C=c)=I(S;Z)`. Il residuo assoluto ricalcolato è circa `1.3×10⁻¹⁵ bit`, con tolleranza dichiarata `10⁻¹⁰ bit`.
 
-**Il settore 49 da solo trasporta 2.83 bit** — il 94%
-dell'informazione del canale binoculare (3.02 bit). I
-settori 7_L/7_R portano ~1 bit ciascuno *quando attivi*,
-ma la struttura fine del 49 è il canale dominante.
+### Interpretazione: MI condizionata e contributo pesato non sono la stessa quantità
 
-**Risposta alla domanda della review**: i 49 modi misti
-NON sono solo "dimensione algebrica" — trasportano
-informazione statistica distinguibile e prevalente.
-La codifica a 64 stati non è ridondante: la maggior parte
-del segnale vive nella struttura fine del settore 49.
+I **2.768 bit** sono la MI condizionata *dato* che l'uscita ricade nel settore 49. Non vanno confrontati direttamente con la MI totale. Il contributo incondizionato del settore è:
 
-Convergenza piena: 3.08 → 3.02 bit (n_obs 60→250),
-bias MC decrescente, stabile.
+`p(C=49)·I(S;Z|C=49)=2.168 bit`
+
+La frequenza del settore è circa 78.35%; il contributo pesato rappresenta circa **71.8%** della MI totale del canale (3.020 bit). I settori 7_L e 7_R hanno MI condizionate di circa 1 bit, ma frequenze rispettivamente di circa 5.55% e 5.60%.
+
+**Conclusione limitata al modello sintetico:** la struttura interna del settore 49 contribuisce in modo dominante all'informazione del canale simulato. Questo non dimostra che i 49 modi siano gradi di libertà fisici né che la retina umana realizzi questa codifica.
+
+Convergenza sul set completo: 3.08 → 3.02 bit (n_obs 60→250), nel protocollo numerico dichiarato.
