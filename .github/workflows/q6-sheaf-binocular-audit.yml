@@ -30,10 +30,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install test dependency
-        run: python -m pip install "pytest>=8"
+        run: python -m pip install "pytest>=8" "numpy>=1.26"
       - name: Compile implementation and audit
         run: python -m py_compile src/q6_sheaf_vision.py scripts/audit_q6_sheaf_vision.py
       - name: Run focused tests
         run: python -m pytest -q tests/test_q6_sheaf_vision.py
       - name: Run reproducible audit
         run: python scripts/audit_q6_sheaf_vision.py
+      - name: Run D6 binocular graph/sheaf benchmark
+        run: python scripts/audit_q6_d6_sheaf_benchmark.py
