@@ -1,4 +1,5 @@
-import numpy as np\nfrom scripts.audit_q6_d6_binocular_fusion_diagnostics import auc_positive, BANDS
+import numpy as np
+from scripts.audit_q6_d6_binocular_fusion_diagnostics import auc_positive, BANDS
 
 def test_regime_bands_are_disjoint_and_ordered():
     a,b,c=BANDS.values()
