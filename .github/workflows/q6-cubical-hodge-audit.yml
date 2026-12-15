@@ -1,0 +1,32 @@
+name: Q6 cubical Hodge exact audit
+
+on:
+  push:
+    branches:
+      - main
+      - docs/d0-d6-multidimensional-architecture-2026-12-15
+    paths:
+      - "scripts/audit_q6_cubical_hodge.py"
+      - ".github/workflows/q6-cubical-hodge-audit.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_q6_cubical_hodge.py"
+      - ".github/workflows/q6-cubical-hodge-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-cubical-hodge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact Q6 cubical and Hodge audit
+        run: python scripts/audit_q6_cubical_hodge.py
