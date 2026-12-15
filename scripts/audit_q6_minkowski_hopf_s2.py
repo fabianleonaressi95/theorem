@@ -91,6 +91,7 @@ def main():
     # norms squared equal 1/2, total Euclidean norm squared 1, and Q=0.
     all_bits = list(itertools.product((0, 1), repeat=6))
     all_hopf = Counter()
+    projective_reps = set()
     for bits in all_bits:
         s = signs(bits)
         a2 = s[0] * s[0] + s[1] * s[1]
@@ -99,10 +100,15 @@ def main():
             raise AssertionError("Unexpected cube block norms")
         if a2 / 4 != b2 / 8 or a2 / 4 + b2 / 8 != 1:
             raise AssertionError("Normalized point is not unit-null")
+        projective_reps.add(min(s, tuple(-x for x in s)))
         n = hopf_from_signs(s)
         if sum(x*x for x in n) != 1:
             raise AssertionError("Hopf image is not on S2")
         all_hopf[n] += 1
+    if len(projective_reps) != 32:
+        raise AssertionError("The projective quotient must identify exactly 32 antipodal pairs")
+    if len(all_hopf) != 4 or set(all_hopf.values()) != {16}:
+        raise AssertionError("The full cube must map to four equatorial directions, 16 each")
 
     mixed = [(u, v) for u in range(1, 8) for v in range(1, 8)]
     mixed_hopf = Counter(hopf_from_signs(signs(state_bits(u, v)))
@@ -110,16 +116,28 @@ def main():
     diagonal_hopf = Counter(hopf_from_signs(signs(state_bits(u, u)))
                             for u in range(1, 8))
     off_hopf = Counter(hopf_from_signs(signs(state_bits(u, v)))
-                       for u, v in range(1, 8) for v in range(1, 8) if u != v)
+                       for u in range(1, 8) for v in range(1, 8) if u != v)
     if sum(mixed_hopf.values()) != 49 or sum(diagonal_hopf.values()) != 7:
         raise AssertionError("Incorrect mixed or diagonal state count")
     if mixed_hopf != diagonal_hopf + off_hopf:
         raise AssertionError("Diagonal/off-diagonal Hopf counts do not add")
+    expected_mixed = {(1, 0, 0): 11, (0, -1, 0): 10,
+                      (-1, 0, 0): 14, (0, 1, 0): 14}
+    expected_diagonal = {(1, 0, 0): 1, (0, -1, 0): 0,
+                         (-1, 0, 0): 2, (0, 1, 0): 4}
+    expected_off = {(1, 0, 0): 10, (0, -1, 0): 10,
+                    (-1, 0, 0): 12, (0, 1, 0): 10}
+    if dict(mixed_hopf) != expected_mixed:
+        raise AssertionError("Unexpected 49-state Hopf distribution")
+    if dict(diagonal_hopf) != expected_diagonal or dict(off_hopf) != expected_off:
+        raise AssertionError("Unexpected diagonal/off-diagonal Hopf distribution")
 
-    # The Fano completion map is still defined independently. Record the
-    # distribution of the six ordered pairs on each line under this chart.
+    # Record the six ordered pairs on each Fano line under this chart.
     line_hopf = {}
-    for line in fano_lines():
+    lines = set(fano_lines())
+    if len(lines) != 7:
+        raise AssertionError("The Fano plane must have seven lines")
+    for line in sorted(lines):
         counts = Counter()
         for u, v in itertools.permutations(line, 2):
             counts[hopf_from_signs(signs(state_bits(u, v)))] += 1
@@ -129,33 +147,35 @@ def main():
             ",".join(map(str, k)): counts[k] for k in sorted(counts)
         }
 
-    # C3 compatibility of the Fano pairing remains a separate combinatorial
-    # property; the selected 2+4 split / Hopf chart is not asserted C3-equivariant.
-    lines = set(fano_lines())
+    # Verify the Fano pair-to-line map commutes with the diagonal C3 action.
     for u, v in itertools.product(range(1, 8), repeat=2):
-        if u != v:
-            line = tuple(sorted((u, v, u ^ v)))
-            rotated = tuple(sorted((rotate_bits3(u), rotate_bits3(v),
-                                    rotate_bits3(u) ^ rotate_bits3(v))))
-            if line not in lines or rotated not in lines:
-                raise AssertionError("Fano line completion failed")
+        if u == v:
+            continue
+        line = tuple(sorted((u, v, u ^ v)))
+        ru, rv = rotate_bits3(u), rotate_bits3(v)
+        rotated_line_from_pair = tuple(sorted((ru, rv, ru ^ rv)))
+        rotated_line = tuple(sorted(rotate_bits3(x) for x in line))
+        if rotated_line_from_pair != rotated_line or rotated_line not in lines:
+            raise AssertionError("Fano completion is not C3-equivariant")
 
     report = {
         "status": "PASS",
         "arithmetic": "exact_integer_checks_plus_exact_complex_clifford_entries",
         "clifford_signature": "(2,4), eta=diag(+,+,-,-,-,-)",
-        "clifford_representation": "8x8 complex Dirac matrices; 64 anticommutator checks",
+        "clifford_representation": "8x8 complex Dirac matrices",
+        "clifford_anticommutator_checks": clifford_checks,
         "ambient_null_cone": "Q= a1^2+a2^2-b1^2-b2^2-b3^2-b4^2 = 0",
         "cube_to_null_cone": "block normalization on the Euclidean S5 section",
         "projective_null_cone_topology": "(S1 x S3)/Z2",
         "cube_vertices": 64,
-        "projective_antipodal_pairs": 32,
+        "projective_antipodal_pairs": len(projective_reps),
         "hopf_map": "S3 -> S2, n=(2 Re(conj(z1)z2), 2 Im(conj(z1)z2), |z1|^2-|z2|^2)",
         "all_64_hopf_directions": {str(k): v for k, v in sorted(all_hopf.items())},
         "mixed_49_hopf_directions": {str(k): v for k, v in sorted(mixed_hopf.items())},
         "diagonal_7_hopf_directions": {str(k): v for k, v in sorted(diagonal_hopf.items())},
         "off_diagonal_42_hopf_directions": {str(k): v for k, v in sorted(off_hopf.items())},
         "fano_line_hopf_distribution": line_hopf,
+        "fano_pair_to_line_C3_equivariance": True,
         "scope_limit": (
             "The Hopf image of the chosen cube chart is four equatorial S2 points, "
             "not a dense or uniform S2 sample. The 2+4 split and complex pairing "
