@@ -177,10 +177,12 @@ def audit():
     assert witnesses.rank() == 124
     assert witnesses * mode_map == sp.zeros(124, 5)
 
-    # Saturation is proved algebraically, not inferred from the witness rows:
-    # K_Z = {z in Z^129 : z M = 0} is the kernel of a homomorphism to Q^5.
-    # If nz lies in K_Z for n != 0, then n(zM)=0 in Q^5, hence zM=0.
-    # Thus K_Z is saturated and Z^129/K_Z embeds in Q^5.
+    # Saturation is proved algebraically, not inferred from the witness rows.
+    # Z1=ker(D0_boundary: Z^192 -> Z^64) is saturated because Z^64 is
+    # torsion-free.  The fundamental-cycle matrix identifies Z^129 with Z1.
+    # K_Z=ker(M: Z^129 -> Q^5) is saturated for the same reason.  Hence
+    # L=K_Z*C is saturated in Z^192 (two-stage saturation argument).
+    # Thus Z^129/K_Z embeds in Q^5 and has no finite torsion.
     return {
         "audit": "T006_T007_Q6_REAL_MATRIX_EXACT_AUDIT",
         "status": "EXACT_CERTIFICATE",
@@ -203,6 +205,7 @@ def audit():
             "integer_gauss_law_exact": True,
             "fundamental_chord_block_identity": True,
             "rank_Z1": 129,
+            "Z1_saturated_in_Z192": True,
             "basis_sha256": matrix_digest(cycles),
         },
         "d5_mode_map": {
@@ -216,6 +219,7 @@ def audit():
             "integer_kernel_rank": witnesses.rank(),
             "integer_kernel_witnesses_annihilated_exact": True,
             "kernel_saturated": True,
+            "L_saturated_in_Z192": True,
             "quotient_rank": 5,
             "quotient_torsion_free": True,
             "mode_map_sha256": matrix_digest(mode_map),
