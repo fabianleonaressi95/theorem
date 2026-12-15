@@ -10,10 +10,26 @@
     "cyclopean_zone_match": 1.0,
     "match_interpretation": "The 1.000 score follows from copying the same cyclopean labels to both eyes. It certifies coordinate-label consistency, not independent validation of Panum fusional tolerance.",
     "lambda_sweep_labels": {
-      "0.0": [0, 1, 1],
-      "0.5": [0, 1, 1],
-      "2.0": [0, 1, 1],
-      "8.0": [0, 1, 1]
+      "0.0": [
+        0,
+        1,
+        1
+      ],
+      "0.5": [
+        0,
+        1,
+        1
+      ],
+      "2.0": [
+        0,
+        1,
+        1
+      ],
+      "8.0": [
+        0,
+        1,
+        1
+      ]
     },
     "lambda_sweep_finding": "The code multiplies every centroid distance for a given sample by the same positive scalar. The argmin is invariant, so this lambda sweep does not explore a genuine Pareto trade-off.",
     "stability": "NOT_TESTED_IN_CYCLOPEAN_SCRIPT",
