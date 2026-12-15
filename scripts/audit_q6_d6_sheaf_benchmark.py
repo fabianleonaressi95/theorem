@@ -210,7 +210,7 @@ def score_model(X, y, train, val, test):
     pred = ridge_predict(model, X[test])
     z_pred = np.exp(pred)
     z_true = np.exp(y[test])
-    return {
+    metrics = {
         "selected_ridge_alpha": alpha,
         "validation_log_rmse": best[0],
         "test_log_rmse": float(np.sqrt(np.mean((pred-y[test])**2))),
@@ -219,6 +219,7 @@ def score_model(X, y, train, val, test):
         "test_mean_absolute_relative_error": float(
             np.mean(np.abs(z_pred-z_true)/z_true)),
     }
+    return metrics, z_pred, z_true
 
 
 def continuous_baseline(records, test):
@@ -268,6 +269,22 @@ def main():
             q = 8*zl+zr
             X_sheaf_no49[:, 2*q:2*q+2] = 0.0
 
+    graph_metrics, graph_z, z_true = score_model(X_graph, y, train, val, test)
+    sheaf_metrics, sheaf_z, _ = score_model(X_sheaf, y, train, val, test)
+    no49_metrics, no49_z, _ = score_model(X_sheaf_no49, y, train, val, test)
+
+    # Paired bootstrap over held-out stimuli; negative means sheaf has lower error.
+    graph_err = np.abs(graph_z-z_true)/z_true
+    sheaf_err = np.abs(sheaf_z-z_true)/z_true
+    paired_delta = sheaf_err-graph_err
+    boot_rng = np.random.default_rng(SEED+2)
+    boot_means = np.asarray([
+        np.mean(paired_delta[boot_rng.integers(0, len(paired_delta),
+                                                len(paired_delta))])
+        for _ in range(2000)
+    ])
+    paired_ci = np.percentile(boot_means, [2.5, 97.5]).tolist()
+
     report = {
         "status": "NUMERIC_SYNTHETIC_BENCHMARK",
         "scope": "D6 binocular angles -> Q6 states -> graph/sheaf diffusion",
@@ -293,9 +310,21 @@ def main():
                     for b in range(1,8))/max(1.0,state_counts.sum())),
         },
         "continuous_triangulation": continuous_baseline(records, test),
-        "ordinary_graph_diffusion": score_model(X_graph, y, train, val, test),
-        "spherical_sheaf_diffusion": score_model(X_sheaf, y, train, val, test),
-        "sheaf_without_49_sector": score_model(X_sheaf_no49, y, train, val, test),
+        "ordinary_graph_diffusion": graph_metrics,
+        "spherical_sheaf_diffusion": sheaf_metrics,
+        "sheaf_without_49_sector": no49_metrics,
+        "paired_sheaf_minus_graph_relative_error": {
+            "mean_difference": float(np.mean(paired_delta)),
+            "median_difference": float(np.median(paired_delta)),
+            "bootstrap_95_percentile_CI_mean": [float(x) for x in paired_ci],
+            "bootstrap_replicates": 2000,
+            "interpretation": (
+                "NO_DEMONSTRATED_SHEAF_ADVANTAGE" if paired_ci[0] <= 0 <= paired_ci[1]
+                else ("SHEAF_LOWER_ERROR_IN_THIS_SYNTHETIC_BENCHMARK"
+                      if paired_ci[1] < 0 else
+                      "SHEAF_HIGHER_ERROR_IN_THIS_SYNTHETIC_BENCHMARK")
+            ),
+        },
         "sheaf_connection": {
             "curvature_energy": sheaf.curvature_energy(),
             "laplacian_min_eigenvalue": float(np.linalg.eigvalsh(L_sheaf).min()),
@@ -311,6 +340,9 @@ def main():
     }
     if report["sheaf_connection"]["laplacian_min_eigenvalue"] < -1e-8:
         raise AssertionError("sheaf Laplacian lost positive semidefiniteness")
+    output = Path(__file__).resolve().parents[1] / "audits" / "Q6_D6_SHEAF_BENCHMARK.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n")
     print(json.dumps(report, indent=2, sort_keys=True))
 
 
