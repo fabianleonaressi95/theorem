@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "research/**"
+      - "main"
     paths:
       - "experiments/q6_minkowski_cut_project_c5_c6_audit.py"
       - "experiments/q6_c5_c6_minkowski_intertwiner_audit.py"
