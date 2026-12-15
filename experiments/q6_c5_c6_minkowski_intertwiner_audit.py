@@ -15,7 +15,7 @@ import numpy as np
 C = np.zeros((8, 8), dtype=np.int64)
 for j in range(7):
     C[j + 1, j] = 1
-C[:, 7] = np.array([-1, -1, 0, 1, 1, 1, -1, 0], dtype=np.int64)
+C[:, 7] = np.array([-1, -1, 0, 1, 1, 1, 0, -1], dtype=np.int64)
 I8 = np.eye(8, dtype=np.int64)
 
 def ipow(M: np.ndarray, n: int) -> np.ndarray:
