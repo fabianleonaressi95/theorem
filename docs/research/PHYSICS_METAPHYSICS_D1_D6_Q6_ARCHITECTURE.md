@@ -387,3 +387,8 @@ La parola Minkowski ha qui due significati diversi: immersione di Minkowski di u
 Il nuovo crosswalk [SPACETIME_MINKOWSKI_CUT_AND_PROJECT.md](SPACETIME_MINKOWSKI_CUT_AND_PROJECT.md) mappa i risultati, i loro status e i problemi residui, evitando di duplicare le costruzioni già certificate.
 
 **Limiti da preservare:** T163/T169 lavorano su un 4-complex ramificato, non su una 4-varietà; la direzione interna scelta come tempo è una selezione geometrica, non ancora un tempo fisico derivato; il ponte dal settore misto 49 alla finestra interna e il limite continuo restano **OPEN**. D5 (campi propaganti) e D6 (misura/proiezione osservativa) sono livelli funzionali dell'architettura, non coordinate automaticamente fornite dal cut-and-project.
+
+
+Il raccordo topologico è ora dettagliato nel crosswalk: T166 dimostra il link locale non-sferico, T170 dimostra (H_4(K)=\mathbb Z^{11}) e l'impossibilità di una varietà compatta connessa omotopicamente equivalente al 4-scheletro grezzo; T167 costruisce invece un handlebody 4D con spine (Q_6^{(2)}), e T168 fissa le 240 parole di attacco. La continuazione coerente è estendere T167, non suddividere soltanto il carrier grezzo.
+
+Il documento distingue inoltre il 4D handlebody T167 dal doppio del 3D handlebody PL di genere 129, e conserva la non-identificazione T201 tra i due moduli di dimensione 49. I dettagli, i limiti e i gate H1–H4 sono nel crosswalk complementare.
