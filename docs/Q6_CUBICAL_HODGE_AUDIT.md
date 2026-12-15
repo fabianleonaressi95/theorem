@@ -187,13 +187,45 @@ soddisfa \(MA=AP\). Il controllo esatto verifica inoltre \(\operatorname{rank}_{
 
 Il risultato non contraddice il NO-GO \(S_3\times S_3\): la riflessione/trasposizione che completa \(C_3\) a \(S_3\) non è richiesta e il gruppo più grande non ammette l'intertwiner per l'azione cubicale già testata. Non si rivendica equivarianza sotto \(S_3\times S_3\), \(GL(3,2)\times GL(3,2)\) o tutto \(B_6\).
 
+### 6.4 Mappa a livello di catene tramite orbite di 4-celle
+
+Il test d'incidenza del piano di Fano chiarisce un limite metodologico. Con i sette vettori non nulli di \\(\\mathbb F_2^3\\) come punti e le rette \\(\\{u,v,u+v\\}\\), la matrice d'incidenza \\(B\\) soddisfa
+\\[
+BB^T=2I_7+J_7,\\qquad \\det B=-24.
+\\]
+È quindi invertibile su \\(\\mathbb Q\\). Tuttavia \\(B\\) manda naturalmente il modulo dei punti nel modulo delle rette. Identificare rette e punti richiede una polarità (o una scelta equivalente); non si deve nascondere questa scelta dentro un ordinamento delle colonne. Inoltre l'azione completa \\(GL(3,2)\\) sui piani di Fano non è un'azione per automorfismi del complesso cubicale del 6-cubo. L'incidenza di Fano, da sola, non fornisce dunque una mappa canonica verso \\(H_3\\).
+
+È stata allora costruita una mappa più diretta, usando il fatto che nel cubo completo le frontiere delle 4-celle sono 3-cicli. Il 6-cubo ha 60 celle di dimensione 4; sotto la permutazione diagonale \\(C_3:(0\,1\,2)(3\,4\,5)\\), esse formano 20 orbite di cardinalità 3. I 49 stati misti formano invece 1 orbita fissa e 16 orbite di cardinalità 3.
+
+La costruzione deterministica è:
+1. si ordina lessicograficamente l'insieme delle 4-celle e si prendono le 20 orbite orientate di \\(C_3\\);
+2. l'immagine dello stato misto fisso \\((111,111)\\) è la somma delle tre frontiere orientate nella prima orbita di 4-celle;
+3. si percorrono le altre orbite di 4-celle in ordine lessicografico e si accetta un'orbita solo quando le sue tre frontiere aumentano di 3 il rango razionale della famiglia già scelta;
+4. le 16 orbite accettate sono assegnate, in ordine lessicografico, alle 16 orbite libere degli stati misti; gli altri due elementi di ciascuna orbita sono mandati nelle immagini ottenute applicando l'azione orientata di \\(C_3\\).
+
+Con l'ordinamento dichiarato, gli indici zero-based delle orbite accettate sono
+\\[
+(1,2,3,4,5,6,7,8,9,10,11,12,14,16,17,19).
+\\]
+Il certificato controlla su \\(\\mathbb Q\\): rango 49 della matrice \\(160\\times49\\) così costruita; \\(\\partial_3 T(x)=0\\) per tutti i 49 stati; e l'identità di equivarianza \\(T(gx)=gT(x)\\) per ogni stato e per il generatore di \\(C_3\\). Poiché \\(\\dim H_3=49\\), questi controlli danno un isomorfismo esplicito
+\\[
+T:V_{\\rm mixed}\\longrightarrow H_3.
+\\]
+
+**Stato: EXACT_CERTIFICATE quando il job CI dedicato termina con PASS.** La costruzione è a livello di catene e non usa una base RREF del kernel né un seme denso di Reynolds. È deterministica rispetto alle coordinate, all'orientamento e all'ordinamento lessicografico dichiarati; non si afferma che sia invariata sotto un gruppo più grande o indipendente da ogni scelta di etichettatura. Non si rivendica equivarianza sotto \\(S_3\\times S_3\\) o \\(GL(3,2)\\times GL(3,2)\\).
+
+Script: [scripts/audit_q6_c3_orbit_chain_map.py](../scripts/audit_q6_c3_orbit_chain_map.py). Il workflow esegue questo audit insieme all'audit cubicale/Hodge preesistente.
+
 ## 7. Script riproducibile
 
-File: [scripts/audit_q6_cubical_hodge.py](../scripts/audit_q6_cubical_hodge.py)
+File principali:
+- [scripts/audit_q6_cubical_hodge.py](../scripts/audit_q6_cubical_hodge.py)
+- [scripts/audit_q6_c3_orbit_chain_map.py](../scripts/audit_q6_c3_orbit_chain_map.py)
 
 Esecuzione:
 ~~~bash
 python scripts/audit_q6_cubical_hodge.py
+python scripts/audit_q6_c3_orbit_chain_map.py
 ~~~
 
 Dipendenze: solo libreria standard Python. I ranghi sono calcolati esattamente su \(\mathbb Q\) con fractions.Fraction; non sono usate tolleranze floating-point.
