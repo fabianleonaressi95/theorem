@@ -228,3 +228,12 @@ Solo sul nuovo carrier di varietà:
 Specificare campo, propagatore, sensore e operatore di campionamento. Confrontare la ricostruzione con griglia regolare e baseline cut-and-project. Per un limite continuo occorrono una famiglia di raffinamenti, mappe di confronto e convergenza degli operatori/energie; una singola nuvola finita non basta.
 
 **Decisione epistemica:** T166 e T170 sono no-go esatti per il carrier grezzo e per ogni risoluzione che ne conservi il tipo di omotopia; T167 è una costruzione di varietà esistente per il solo square spine; H1–H4 sono problemi OPEN. Nessuna dinamica PSU–Anti-Twin o gravità indotta viene dichiarata chiusa.
+
+
+## 12. H1 — perché le parole non determinano i framing
+
+Il nuovo documento [H1_GEOMETRIC_ATTACHING_CURVES_AND_FRAMING.md](H1_GEOMETRIC_ATTACHING_CURVES_AND_FRAMING.md) formalizza un punto essenziale di T168: le 240 parole determinano classi di omotopia libera, non embedding né framing. Per una curva orientata in una 3-varietà orientata, le classi di framing formano un torsore di \(\mathbb Z\); per 240 componenti, dopo aver fissato il link, il torsore è \(\mathbb Z^{240}\). Non esiste quindi un vettore canonico di 240 interi ricavabile dalle sole parole.
+
+Il documento specifica i dati necessari per un framing riproducibile: atlante dei manici, triangolazione della frontiera, 240 edge-path con read-back delle parole, trivializzazione normale di riferimento, push-off, matrice di linking e audit integrale. Un framing potrà essere detto canonico **rispetto all'atlante pubblicato**, non intrinseco alle sole combinazioni Q6.
+
+**H1 resta OPEN:** questa formalizzazione non spaccia l'esistenza per una costruzione delle curve.
