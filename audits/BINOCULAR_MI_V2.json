@@ -17,26 +17,30 @@
   "second_eye_gain_bits": 1.0098687093136975,
   "sector_conditional_MI": {
     "1": {
-      "I_given_sector_bits": 0.0,
+      "I_given_sector_bits": 0,
       "sector_frequency": 0.10498567901234568
     },
+    "49": {
+      "I_given_sector_bits": 2.7675685938643193,
+      "sector_frequency": 0.7835120987654322,
+      "weighted_information_contribution_bits": 2.168423477455929,
+      "fraction_of_total_I64": 0.7181135178680303
+    },
     "7_L": {
-      "I_given_sector_bits": 1.031120193028942,
+      "I_given_sector_bits": 0.9995265319426987,
       "sector_frequency": 0.05546271604938272
     },
     "7_R": {
-      "I_given_sector_bits": 1.0424142608881655,
+      "I_given_sector_bits": 1.00215814058107,
       "sector_frequency": 0.05603950617283951
-    },
-    "49": {
-      "I_given_sector_bits": 2.8247805828184536,
-      "sector_frequency": 0.7835120987654322
     }
   },
   "chain_rule_check": {
-    "I_S_sector_label_bits": 0.7395906185305626,
-    "weighted_conditional_sum_bits": 3.068445488412937,
-    "I_S_Z64_bits": 3.0196109995166935,
+    "I_S_sector_label_bits": 0.7395906185305425,
+    "weighted_conditional_sum_bits": 3.0196109995166878,
+    "I_S_Z64_bits": 3.019610999516689,
+    "absolute_residual_bits": 1.3322676295501878e-15,
+    "tolerance_bits": 1e-10,
     "consistent": true
   },
   "bootstrap_I64": {
@@ -50,10 +54,10 @@
   },
   "bootstrap_I49": {
     "B": 200,
-    "mean": 2.8223121378381792,
+    "mean": 2.7649595875374122,
     "ci95": [
-      2.7998356116260177,
-      2.8476644453884985
+      2.74439619,
+      2.78719683
     ]
   },
   "convergence_full_set": {
@@ -71,10 +75,10 @@
     }
   },
   "verdict": {
-    "sector_49_isolated": "YES -- I(S;Z|C=49) computed with proper conditioning",
-    "bootstrap": "stimulus-level, B=200, CI reported",
-    "convergence": "full 2018-stimulus set",
-    "disparity": "2D (dh,dv) -- full binocular model",
-    "status": "v2 corrections applied; 49-sector contribution now isolated"
+    "sector_49_isolated": "conditional MI recomputed with p(s|C=49) proportional to p(C=49|s); weighted contribution reported separately",
+    "bootstrap": "stimulus-level bootstrap, B=200, corrected conditional MI",
+    "convergence": "full 2025-stimulus set",
+    "disparity": "2D (dh,dv) full binocular model",
+    "status": "corrected conditional marginal; chain rule residual within numerical tolerance"
   }
 }
