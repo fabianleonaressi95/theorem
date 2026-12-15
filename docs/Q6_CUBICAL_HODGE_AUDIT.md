@@ -188,7 +188,7 @@ Lo script:
 7. costruisce una base RREF esatta di `ker(partial_3)` e la mappa lineare non canonica dai 49 stati misti;
 8. confronta i caratteri di `S3 x S3` e verifica il NO-GO di equivarianza circoscritto.
 
-**Esecuzione CI dell'estensione:** PENDING. Il precedente run [#49604039223](https://github.com/fabianleonaressi95/theorem/actions/runs/49604039223) certifica la versione precedente dello script; la nuova costruzione RREF e il test dei caratteri devono superare un nuovo run prima di essere promossi a certificato CI. Workflow: [Q6 cubical Hodge exact audit](../.github/workflows/q6-cubical-hodge-audit.yml).
+**Esecuzione CI dell'estensione:** PASS. Il job `exact-cubical-hodge` ha eseguito la versione estesa dello script con RREF e confronto dei caratteri nel run [GitHub Actions #49605124951](https://github.com/fabianleonaressi95/theorem/actions/runs/49605124951); il job è terminato `success`. Workflow: [Q6 cubical Hodge exact audit](../.github/workflows/q6-cubical-hodge-audit.yml).
 
 ## 8. Registro epistemico
 
