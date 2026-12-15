@@ -1,0 +1,129 @@
+# D0–D6 — Registro epistemico e crosswalk delle evidenze
+
+**Avvertenza:** questo documento registra il perimetro delle affermazioni e gli audit da consultare. Le PR aperte non sono assunte come già integrate nel branch `main`; i numeri riportati nelle loro descrizioni sono risultati dichiarati nei rispettivi branch e vanno verificati sul commit/artefatto prima di essere citati come baseline consolidata.
+
+## 1. Regole di status
+
+- **PROVED:** prova matematica con ipotesi e convenzioni.
+- **EXACT_CERTIFICATE:** verifica finita esatta, riproducibile.
+- **NUMERIC:** output numerico con parametri, tolleranze e protocollo.
+- **CONDITIONAL:** risultato valido solo sotto ipotesi esplicite.
+- **MODELLO DA VERIFICARE:** modello proposto o implementato senza validazione adeguata.
+- **OPEN:** domanda non risolta.
+- **BLOCKED:** dati o prerequisiti mancanti.
+
+Gli status si assegnano alle singole affermazioni, non ai capitoli interi.
+
+## 2. Baseline concettuale
+
+| Affermazione | Stato | Limite |
+|---|---|---|
+| (T=\mathbb F_2^3), (Q6=T_L\times T_R), cardinalità 64 | EXACT_CERTIFICATE | definizione combinatoria |
+| (64=1+7+7+49) rispetto a (0,0) | EXACT_CERTIFICATE | non è automaticamente una decomposizione irriducibile |
+| i 49 stati misti appartengono alla partizione | EXACT_CERTIFICATE | non interpretarli come 49 modi indipendenti senza ulteriore struttura |
+| (64=1+6+15+20+15+6+1) | EXACT_CERTIFICATE | decomposizione distinta, da non confondere con ANOVA |
+| D5 descrive la fisica della luce | established physics / scope note | ogni modello applicativo deve dichiarare regime e condizioni |
+| D6 trasforma segnali ottici in immagini/osservazioni | CONDITIONAL | dipende dal modello ottico, anatomico e percettivo |
+| (Phi) codifica osservazioni in Q6 | NUMERIC per configurazioni testate | non è legge universale né dinamica predittiva |
+| Q6 predice la dinamica fisica | OPEN | codifica e matrice di transizione descrittiva non bastano |
+
+## 3. Evidenze recenti da mantenere separate
+
+Le seguenti PR sono aperte nella fotografia del repository consultata il 2026-12-15. Le loro descrizioni costituiscono una mappa delle evidenze in lavorazione, non un'affermazione che siano già state fuse nel branch principale.
+
+### #1384 — correzione mappa zona→T
+
+Descrizione: correzione della codifica delle quattro bande orizzontali e del segno verticale; viene riportata esplorazione di 32/64 stati e una misura informativa su un ensemble sintetico.  
+**Uso nell'architettura:** candidata evidenza per D6→D4.  
+**Limite:** la validità è circoscritta a mappa, ensemble e modello dichiarati; non equivale a fisiologia Panum.
+
+### #1385 — informazione mutua binoculare
+
+Descrizione: canale (S\to Z=(z_L,z_R)\in T\times T), con risultati informativi e bootstrap.  
+**Uso:** D4–D6, informazione del canale.  
+**Limite:** MI/capacità del canale non equivale a prestazione dell'osservatore umano; leggere il report e la sua versione aggiornata prima di riportare numeri.
+
+### #1386 — audit del testo
+
+Descrizione: controllo claim-by-claim e correzione degli status.  
+**Uso:** fonte per mantenere allineate note e risultati.  
+**Limite:** la nota di audit va consultata nel branch PR; non copiare lo status senza verificare il claim esatto.
+
+### #1387 — dinamica continua del pallone B0–B4
+
+Descrizione: modello ODE progressivo con gravità, drag, Magnus, spin e urto.  
+**Uso:** dinamica fisica dell'oggetto, collegabile a D3/D5/D6 e al tempo.  
+**Limite:** una ODE continua validata non dimostra che Q6 sia un modello predittivo della traiettoria.
+
+### #1388 — NO-GO circoscritto sulla legge di gruppo
+
+Descrizione: nessuna azione regolare compatibile con la partizione ANOVA e con il fissaggio del singleton di riferimento.  
+**Uso:** D4, vincolo sulla codifica gruppale.  
+**Limite:** non è un'impossibilità generale per tutte le codifiche non regolari o mappe equivarianti.
+
+### #1389 — ideal observer parziale
+
+Descrizione: stima informativa sulla disparità nel canale Q6.  
+**Uso:** D6→D4 e informazione percettiva.  
+**Limite:** observer parziale; non dimostra un limite umano universale né sostituisce un dataset psicofisico.
+
+### #1390 — ponte dinamica→Q6
+
+Descrizione: mappa osservativa da traiettoria a sequenza di stati Q6; la predizione è dichiarata OPEN.  
+**Uso:** distingue codifica di traiettoria e previsione temporale.  
+**Limite:** copertura e risoluzione limitate; transizioni descrittive non sono una legge di evoluzione.
+
+### #1391 — pinhole vs globo oculare sferico
+
+Descrizione: confronto geometrico circoscritto fra modello pinhole e un'approssimazione di globo sferico, a soglie e traiettorie fissate.  
+**Uso:** D3→D6.  
+**Limite:** non è un modello oculare completo; l'accordo fra due modelli semplificati non valida la fisiologia.
+
+### #1392 — raffinamento multiscala e predizione
+
+Descrizione: test di soglie derivate da rapporti aurei/superaurei; la descrizione PR riferisce che il raffinamento non migliora la previsione rispetto alla persistenza e può peggiorarla per sparsità.  
+**Uso:** D1–D4 e D4 dinamico; risultato negativo da conservare.  
+**Limite:** circoscritto a livelli, soglie, traiettorie e protocollo testati; non è un NO-GO generale per ogni raffinamento.
+
+### #1393 — stato aumentato
+
+Descrizione: test di aggiunta di direzione di velocità, bande di velocità/spin e storia; la descrizione PR riferisce che l'aumento di stato testato non supera la baseline di persistenza e identifica scarsità di ricorrenza.  
+**Uso:** D4 dinamico.  
+**Limite:** non prova che ogni stato aumentato fallisca; motiva la ricerca di codifica delle variazioni, regimi ricorrenti o eventi.
+
+## 4. Conseguenze architetturali dei risultati negativi
+
+1. Non chiamare «legge dinamica Q6» la sola sequenza codificata.
+2. Tenere distinti stato, variazione (Delta q), evento e regime.
+3. Non assumere che più zone o più variabili migliorino la predizione: la sparsità può peggiorare la stima.
+4. Usare baseline esplicite, inclusa persistenza, e valutazione su traiettorie indipendenti.
+5. Mantenere separati geometria dell'occhio, ottica, fisiologia e quantizzazione.
+6. Non usare il fallimento di un modello sintetico come conclusione universale sul sistema visivo.
+
+## 5. Crosswalk dei capitoli
+
+| Nota | Evidenze/documenti da collegare | Stato di redazione |
+|---|---|---|
+| D0 | definizioni di punto, riferimento, metrica | da consolidare |
+| D1 | cerchio, π, poligoni, successioni | collegare a fonti e dimostrazioni |
+| D2 | Vesica, intersezioni, geometria piana | formule euclidee formalizzabili |
+| D3 | sfera, sezioni, curvatura, occhio come geometria | separare geometria e anatomia |
+| D4 | Q6, partizione, complessi, simmetrie, codifica | mantenere 49 e gli status per azione |
+| D5 | Maxwell, ottica fisica, luce-materia | bibliografia primaria da completare |
+| D6 | pinhole, globo, retina, binocularità, Panum | separare simulazioni da dati psicofisici |
+
+## 6. Bibliografia minima da completare
+
+Questa è una lista di riferimenti-base da verificare e completare con edizioni e pagine prima della versione editoriale:
+
+- J. D. Jackson, *Classical Electrodynamics* — elettromagnetismo classico.
+- M. Born e E. Wolf, *Principles of Optics* — ottica e formazione delle immagini.
+- R. S. Berns, *Billmeyer and Saltzman's Principles of Color Technology* — colorimetria e risposta spettrale.
+- D. A. Atchison e G. Smith, *Optics of the Human Eye* — ottica oculare.
+- I. P. Howard e B. J. Rogers, *Seeing in Depth* — visione binoculare e stereopsi.
+- D. H. Hubel, *Eye, Brain, and Vision* — basi neurofisiologiche della visione.
+- C. E. Shannon, “A Mathematical Theory of Communication” (1948) — teoria dell'informazione.
+- A. T. White, *Graphs, Groups and Surfaces* — strutture combinatorie e topologiche (riferimento introduttivo da integrare secondo il capitolo).
+- J. Stillwell, *Elements of Algebra* — algebra lineare e strutture finite (integrare con testi specifici su gruppi finiti e rappresentazioni).
+
+I riferimenti non sostituiscono le fonti primarie per ogni teorema o risultato sperimentale.
