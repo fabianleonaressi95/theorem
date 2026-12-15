@@ -13,7 +13,8 @@ def test_auc_ties_and_perfect_separation():
 def test_controlled_diagnostic_audit():
     root=Path(__file__).resolve().parents[1]
     run=subprocess.run([sys.executable,str(root/"scripts/audit_q6_d6_binocular_fusion_diagnostics.py")],
-        cwd=root,capture_output=True,text=True,check=True,timeout=180)
+        cwd=root,capture_output=True,text=True,check=False,timeout=180)
+    assert run.returncode == 0, run.stderr
     report=json.loads(run.stdout)
     assert report["status"]=="NUMERIC_CONTROLLED_SYNTHETIC_DIAGNOSTIC"
     assert report["epistemic_limits"]["clinical_classes"]=="NOT_MODELED"
