@@ -296,7 +296,7 @@ def main():
             "seed": SEED, "split": "70/15/15 by stimulus",
             "zone_edges_rad": list(CANONICAL_ZONE_EDGES),
             "filter_tau": TAU,
-            "features": "occupancy-weighted local tangent disparity (2D)",
+            "features": "first-order occupancy-weighted local tangent disparity (2D)",
             "connection": "training-only state frames; spherical Levi-Civita transport",
             "readout": "ridge; alpha selected on validation set",
         },
