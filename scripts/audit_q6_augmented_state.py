@@ -6,9 +6,7 @@ State levels:
   S0 = q6 zone pair                          (64 states)
   S1 = q6 x v_dir   (8 direction octants)    (512)
   S2 = q6 x v_dir x speed_band x spin_band (64*8*4*4 = 8192)
-  S3 = S1 with 2-step history                (512^2 too big
-       -> use (q_t, q_{t-1}) compressed to
-       transition-pair id)
+  S3 = q_t x (vdir_t, vdir_{t-1})             (64*8*8 = 4096)
 
 Velocity direction: octant of (vx,vy,vz) via
 sign bits + dominant axis? Use 8 sectors =
@@ -92,11 +90,11 @@ def states(traj,oms,level):
     if level=="S1": return q*8+vd
     if level=="S2": return ((q*8+vd)*4+vb)*4+sb
     if level=="S3":
-        # pair of consecutive S1 states -> need map;
-        # compress: state = q*64 + (vd_t*8+vd_{t-1})
-        s1=q*8+vd
-        out=np.zeros(n,int); out[0]=s1[0]*64
-        out[1:]=s1[1:]*64+s1[:-1]
+        # Current Q6 state plus current and previous velocity octant.
+        # This is NOT the full pair (S1_t,S1_{t-1}); cardinality is 64*8*8.
+        out=np.zeros(n,int)
+        out[0]=q[0]*64+vd[0]*8+vd[0]
+        out[1:]=q[1:]*64+vd[1:]*8+vd[:-1]
         return out
 
 def markov_eval(sA,sB,n_states,alpha=0.5):
@@ -122,6 +120,8 @@ def markov_eval(sA,sB,n_states,alpha=0.5):
     _,countA=np.unique(sA,return_counts=True)
     _,countB=np.unique(sB,return_counts=True)
     return {"acc":acc,"persist":pers,"state_space":int(n_states),
+            "coverage_A":float(len(countA)/n_states),
+            "coverage_B":float(len(countB)/n_states),
             "max_visits_A":int(countA.max()),"max_visits_B":int(countB.max()),
             "singleton_states_A":int(np.sum(countA==1)),
             "singleton_states_B":int(np.sum(countB==1)),
@@ -137,7 +137,7 @@ trajA,omA=simulate([0,0,1.0],[20,0,10],[0,0,30],3.0,
                    sd=0.5,ret_om=True)
 trajB,omB=simulate([0,0,0.8],[15,-2,8],[10,0,25],3.5,
                    sd=0.4,ret_om=True)
-STATE_SPACES={"S0":64,"S1":512,"S2":8192,"S3":32768}
+STATE_SPACES={"S0":64,"S1":512,"S2":8192,"S3":4096}
 for lv in ("S0","S1","S2","S3"):
     sA=states(trajA,omA,lv); sB=states(trajB,omB,lv)
     r=markov_eval(sA,sB,STATE_SPACES[lv]); r["level"]=lv
@@ -150,7 +150,7 @@ res["verdict"]={
  "question":"which augmented-state level makes Q6 "
    "dynamics predictive?",
  "results":"see S0-S3: acc vs persist vs acc_on_changes",
- "note":"S2 includes all declared factors (q, v_dir, speed, spin); S3 is 32768 states. "
+ "note":"S2 includes all declared factors (q, v_dir, speed, spin); S3 stores q_t with current and previous velocity octants (4096 states), not the full S1 history pair. "
    "Dirichlet smoothing alpha=0.5 is scaled by the actual state-space cardinality. "
    "Per-state visit counts are summarized in S0-S3.",
  "status":"EXPERIMENT COMPLETE",
