@@ -370,3 +370,25 @@ Q6 è un possibile livello discreto di organizzazione/quantizzazione che deve es
 La metafisica specifica le domande e le assunzioni di fondo. La matematica ne esplicita le conseguenze. La fisica seleziona modelli attraverso osservabili e test. L'epistemologia chiarisce che cosa i dati permettono davvero di conoscere.
 
 **Conclusione epistemica:** è costruita un'architettura coerente per formulare e testare il ponte. L'unificazione fisica-metafisica, la derivazione empirica di Q6 e l'interpretazione fisiologica dei canali oculari restano questioni aperte.
+
+
+## 11. Estensione D3–D4: Minkowski e cut-and-project
+
+La transizione dalla geometria spaziale D3 allo spazio-tempo D4 è formalizzata nel documento complementare [SPACETIME_MINKOWSKI_CUT_AND_PROJECT.md](SPACETIME_MINKOWSKI_CUT_AND_PROJECT.md).
+
+I punti essenziali sono:
+
+- D3 può essere uno spazio affine reale tridimensionale con prodotto interno positivo, se tale struttura viene assunta.
+- D4 introduce una varietà quadridimensionale con metrica lorentziana di segnatura \((-+++ )\). In coordinate inerziali:
+  \[
+  ds^2=-c^2dt^2+dx^2+dy^2+dz^2.
+  \]
+- La metrica di Minkowski distingue intervalli timelike, null e spacelike e definisce i coni di luce. Il tempo non è una quarta direzione euclidea.
+- Il cut-and-project standard parte invece da un reticolo in uno spazio euclideo ambiente \(E=E_{\parallel}\oplus E_{\perp}\), seleziona i punti attraverso una finestra interna \(W\) e li proietta nello spazio fisico:
+  \[
+  \Lambda(W)=\{\pi_{\parallel}(\gamma):\gamma\in\Gamma,\;\pi_{\perp}(\gamma)\in W\}.
+  \]
+
+Questi formalismi non sono identificati. Il cut-and-project può essere applicato a una sezione spaziale o usato per campionare un campo definito sullo spazio-tempo; per renderlo dinamico occorre specificare come variano nel tempo reticolo, finestra o campo. Lo spazio interno non è automaticamente il tempo, D5 o D6.
+
+**Stato:** la geometria di Minkowski e la definizione cut-and-project sono strutture matematiche standard; il loro accoppiamento dinamico con Q6 e con la mappa osservativa è **OPEN**.
