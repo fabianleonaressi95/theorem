@@ -7,7 +7,10 @@ class T007Q6RealMatrixAuditTests(unittest.TestCase):
     def test_exact_matrix_certificate(self):
         result = audit()
         self.assertEqual(result["status"], "EXACT_CERTIFICATE")
+        self.assertEqual(result["q6"]["D0_cochain_shape"], [192, 64])
+        self.assertEqual(result["q6"]["D0_boundary_shape"], [64, 192])
         self.assertEqual(result["q6"]["rank_D0"], 63)
+        self.assertTrue(result["q6"]["boundary_annihilates_cycle_basis_exact"])
         self.assertEqual(result["q6"]["rank_D1"], 129)
         self.assertTrue(result["q6"]["D1_D0_zero_exact"])
         self.assertEqual(result["cycle_lattice"]["rank"], 129)
