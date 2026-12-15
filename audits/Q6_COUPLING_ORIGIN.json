@@ -8,7 +8,8 @@
     },
     "perturbations": "LATP/LATM lateral offsets populate band-edge straddling; VERT vertical eccentricity; OFF generic IC; BASYM asymmetric observer geometry (right eye +1cm y, +3cm z)",
     "decisive_criterion": "||P_L Dq||^2, ||P_R Dq||^2, ||P_M Dq||^2 computed on the d-histogram; single-eye changes appearing at L4 but not L2 => encoding; absent at L1 too => geometric/physical",
-    "L4_refinement_correction": "The outer certified band [EDGES[-1], pi/2] is now split as well: EDGES2 has 7 cuts, 8 bands, 16 zones/eye, 256 pair states. L4 values below were independently recomputed with this corrected edge list."
+    "L4_refinement_correction": "The outer certified band [EDGES[-1], pi/2] is now split as well: EDGES2 has 7 cuts, 8 bands, 16 zones/eye, 256 pair states. L4 values below were independently recomputed with this corrected edge list.",
+    "temporal_pairing_correction": "The L/R single-eye event counts happen to be equal in each tested trajectory, but explicit step-index audit finds zero opposite-label pairs at adjacent steps. Do not describe them as adjacent-step pairs."
   },
   "A": {
     "name": "A",
@@ -41,7 +42,15 @@
         "7R": 0
       },
       "distinct_d": 4,
-      "n_change_steps": 5
+      "n_change_steps": 5,
+      "temporal_pairing": {
+        "n_7L": 0,
+        "n_7R": 0,
+        "counts_equal": true,
+        "adjacent_opposite_pairs": 0,
+        "nearest_step_gap": null,
+        "interpretation": "equal marginal counts do not imply adjacent temporal pairing"
+      }
     },
     "L3_anova": {
       "d_hist_energy_frac": {
@@ -117,7 +126,15 @@
         "7R": 0.001142857142857143
       },
       "distinct_d": 6,
-      "n_change_steps": 7
+      "n_change_steps": 7,
+      "temporal_pairing": {
+        "n_7L": 2,
+        "n_7R": 2,
+        "counts_equal": true,
+        "adjacent_opposite_pairs": 0,
+        "nearest_step_gap": 2,
+        "interpretation": "equal marginal counts do not imply adjacent temporal pairing"
+      }
     },
     "L3_anova": {
       "d_hist_energy_frac": {
@@ -193,7 +210,15 @@
         "7R": 0.0017142857142857142
       },
       "distinct_d": 6,
-      "n_change_steps": 8
+      "n_change_steps": 8,
+      "temporal_pairing": {
+        "n_7L": 3,
+        "n_7R": 3,
+        "counts_equal": true,
+        "adjacent_opposite_pairs": 0,
+        "nearest_step_gap": 3,
+        "interpretation": "equal marginal counts do not imply adjacent temporal pairing"
+      }
     },
     "L3_anova": {
       "d_hist_energy_frac": {
@@ -269,7 +294,15 @@
         "7R": 0.0017142857142857142
       },
       "distinct_d": 5,
-      "n_change_steps": 6
+      "n_change_steps": 6,
+      "temporal_pairing": {
+        "n_7L": 3,
+        "n_7R": 3,
+        "counts_equal": true,
+        "adjacent_opposite_pairs": 0,
+        "nearest_step_gap": 3,
+        "interpretation": "equal marginal counts do not imply adjacent temporal pairing"
+      }
     },
     "L3_anova": {
       "d_hist_energy_frac": {
@@ -345,7 +378,15 @@
         "7R": 0
       },
       "distinct_d": 4,
-      "n_change_steps": 4
+      "n_change_steps": 4,
+      "temporal_pairing": {
+        "n_7L": 0,
+        "n_7R": 0,
+        "counts_equal": true,
+        "adjacent_opposite_pairs": 0,
+        "nearest_step_gap": null,
+        "interpretation": "equal marginal counts do not imply adjacent temporal pairing"
+      }
     },
     "L3_anova": {
       "d_hist_energy_frac": {
@@ -421,7 +462,15 @@
         "7R": 0.0013333333333333333
       },
       "distinct_d": 6,
-      "n_change_steps": 6
+      "n_change_steps": 6,
+      "temporal_pairing": {
+        "n_7L": 2,
+        "n_7R": 2,
+        "counts_equal": true,
+        "adjacent_opposite_pairs": 0,
+        "nearest_step_gap": 6,
+        "interpretation": "equal marginal counts do not imply adjacent temporal pairing"
+      }
     },
     "L3_anova": {
       "d_hist_energy_frac": {
@@ -497,7 +546,15 @@
         "7R": 0.002285714285714286
       },
       "distinct_d": 8,
-      "n_change_steps": 9
+      "n_change_steps": 9,
+      "temporal_pairing": {
+        "n_7L": 4,
+        "n_7R": 4,
+        "counts_equal": true,
+        "adjacent_opposite_pairs": 0,
+        "nearest_step_gap": 2,
+        "interpretation": "equal marginal counts do not imply adjacent temporal pairing"
+      }
     },
     "L3_anova": {
       "d_hist_energy_frac": {
