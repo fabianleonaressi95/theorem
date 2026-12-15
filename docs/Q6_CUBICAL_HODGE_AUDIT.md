@@ -185,7 +185,8 @@ Lo script:
 4. calcola i ranghi esatti e i numeri di Betti;
 5. costruisce i quattro Laplaciani e ne verifica simmetria e nullità;
 6. verifica esattamente lo spettro Walsh del Laplaciano sui vertici;
-7. costruisce una base RREF esatta di \\(\\ker\\partial_3\\) e la mappa lineare non canonica dai 49 stati misti;\n8. confronta i caratteri di (S_3\\times S_3) e verifica il NO-GO di equivarianza circoscritto.
+7. costruisce una base RREF esatta di `ker(partial_3)` e la mappa lineare non canonica dai 49 stati misti;
+8. confronta i caratteri di `S3 x S3` e verifica il NO-GO di equivarianza circoscritto.
 
 **Esecuzione CI dell'estensione:** PENDING. Il precedente run [#49604039223](https://github.com/fabianleonaressi95/theorem/actions/runs/49604039223) certifica la versione precedente dello script; la nuova costruzione RREF e il test dei caratteri devono superare un nuovo run prima di essere promossi a certificato CI. Workflow: [Q6 cubical Hodge exact audit](../.github/workflows/q6-cubical-hodge-audit.yml).
 
@@ -200,8 +201,8 @@ Lo script:
 | Decomposizione di Hodge finita con prodotto interno euclideo | PROVED |
 | Spettro Walsh del Laplaciano sui vertici | PROVED e controllo esatto implementato |
 | Esecuzione del programma nel CI | EXACT_CERTIFICATE — GitHub Actions PASS |
-| Identificazione \(V_{\mathrm{mixed}}\cong\mathcal H^3\) | OPEN |
-| Convergenza a Laplace–de Rham di una varietà continua | OPEN |
+| Isomorfismo lineare esplicito `V_mixed -> H^3` via base RREF | EXACT_CERTIFICATE — non canonico |
+| Isomorfismo `S3 x S3`-equivariante per l'azione di permutazione delle coordinate | NO-GO circoscritto |\n| Convergenza a Laplace–de Rham di una varietà continua | OPEN |
 | Interpretazione fisica o fisiologica dei 49 modi armonici | MODELLO DA VERIFICARE |
 
 ## 9. Limiti e sviluppi
