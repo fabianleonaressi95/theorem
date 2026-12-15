@@ -39,7 +39,7 @@ Because \(Y\) is three-dimensional, finitely many loop representatives of prescr
 2. a deterministic polygonal representative for each of the 240 words;
 3. a certificate that the resulting component reads back to its prescribed word;
 4. a normal section that defines its framing;
-5. the resulting 240×240 framed linking matrix.
+5. the resulting linking data, including a full 240×240 matrix only if the required homological hypotheses and pairing are specified.
 
 The phrase “the curves can be made disjoint” must therefore not be reported as “the 240 attaching curves have been constructed.”
 
@@ -66,7 +66,7 @@ The output must include a read-back map from each edge path to the free-group wo
 
 Freeze an explicit oriented trivialization (parallelization) of \(TY\), or another explicit normal-reference structure, in the same handle atlas. For each oriented tangent vector to \(K_i\), use the reference structure to define a nonzero normal vector field and push \(K_i\) slightly in that direction.
 
-The framing integer is then computed relative to this frozen reference convention, for example by the self-linking number of \(K_i\) and its push-off, with orientations and linking convention specified. The reference trivialization is part of the input and must be versioned and hashed. A different parallelization can shift the integers; the output is therefore **canonical relative to the published atlas**, not absolute or intrinsic to the abstract Q6 words.
+The framing integer is then computed relative to this frozen reference convention, The framing integer is computed as the winding class of the chosen normal section relative to this frozen reference trivialization. It is not automatically a self-linking number: an attaching component can represent a nonzero class in H_1(Y;Z), in which case the ordinary bounding-chain definition of linking is unavailable. The reference trivialization is part of the input and must be versioned and hashed. A different parallelization can shift the integers; the output is therefore **canonical relative to the published atlas**, not absolute or intrinsic to the abstract Q6 words.
 
 ### G4 — Linking and 2-handle certificate
 
@@ -88,7 +88,7 @@ The following checks are mandatory:
 - **G3:** all 240 paths are embedded and pairwise disjoint;
 - **G4:** every push-off is disjoint from its core and its normal-section winding is reproducible; ordinary self-linking is used only when its homological hypotheses hold;
 - **G5:** changing a framing by one full twist changes only the corresponding diagonal coefficient by ±1, under the fixed orientation convention;
-- **G6:** reordering components conjugates the linking matrix by the corresponding permutation matrix;
+- **G6:** reordering components conjugates any well-defined linking matrix by the corresponding permutation matrix;
 - **G7:** reversing a component orientation applies the standard row/column sign changes and leaves the underlying unoriented surgery data consistently represented.
 
 The existing exact invariants remain the baseline:
