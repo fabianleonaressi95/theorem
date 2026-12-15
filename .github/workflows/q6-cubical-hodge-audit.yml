@@ -7,10 +7,12 @@ on:
       - docs/d0-d6-multidimensional-architecture-2026-12-15
     paths:
       - "scripts/audit_q6_cubical_hodge.py"
+      - "scripts/audit_q6_c3_orbit_chain_map.py"
       - ".github/workflows/q6-cubical-hodge-audit.yml"
   pull_request:
     paths:
       - "scripts/audit_q6_cubical_hodge.py"
+      - "scripts/audit_q6_c3_orbit_chain_map.py"
       - ".github/workflows/q6-cubical-hodge-audit.yml"
   workflow_dispatch:
 
@@ -30,3 +32,5 @@ jobs:
           python-version: "3.12"
       - name: Run exact Q6 cubical and Hodge audit
         run: python scripts/audit_q6_cubical_hodge.py
+      - name: Run exact C3 orbit chain-map audit
+        run: python scripts/audit_q6_c3_orbit_chain_map.py
