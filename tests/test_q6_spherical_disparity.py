@@ -26,7 +26,7 @@ def test_small_angle_limit_matches_first_order_angular_disparity():
     hl, vl, hr, vr = 0.12, -0.08, 0.1201, -0.0798
     a = spherical_log_disparity(ray_from_angles(hl, vl),
                                 ray_from_angles(hr, vr))
-    assert a[2] == pytest.approx(hr-hl, abs=2e-7)
+    assert a[2] == pytest.approx(math.cos(-0.0799)*(hr-hl), abs=2e-10)
     assert a[3] == pytest.approx(vr-vl, abs=2e-7)
 
 
