@@ -106,4 +106,6 @@ T167 is deliberately a first manifold carrier and not a claim that the full Q6 4
 
 ## 7. Explicit combinatorial input — T168
 
+The geometric ambient boundary is now fixed by G1: see `docs/research/Q6_G1_PL_BOUNDARY_ATLAS.md`. G1 supplies a finite PL triangulation of \\(Y=\\partial H_1\\), a deterministic orientation, 129 labelled tubes, and the handle-to-generator label convention. It does not yet supply the 240 attaching curves or framings.
+
 The formerly abstract phrase "take the square attaching words" is now made deterministic in T168. The lexicographic breadth-first tree rooted at vertex 0, the 129 oriented chord generators, and all 240 cyclic square words are specified algorithmically. The exact rational audit returns rank 129 and kernel rank 111. T168 does not choose geometric attaching curves or framings; those remain genuine geometric data, not consequences of the word list.
