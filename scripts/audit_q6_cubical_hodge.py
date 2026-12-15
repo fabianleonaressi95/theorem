@@ -8,7 +8,7 @@ Run: python scripts/audit_q6_cubical_hodge.py
 from __future__ import annotations
 
 from fractions import Fraction
-from itertools import combinations
+from itertools import combinations, permutations
 import json
 from math import comb
 
@@ -160,6 +160,168 @@ def verify_vertex_walsh_spectrum(vertices, edges):
     return {str(2 * j): multiplicities[j] for j in range(N + 1)}
 
 
+
+def exact_rref_kernel(columns, nrows, ncols):
+    """Return exact RREF pivots, free columns and a Q-basis of ker(A)."""
+    matrix = [
+        [Fraction(columns[j].get(i, 0)) for j in range(ncols)]
+        for i in range(nrows)
+    ]
+    pivot_cols = []
+    pivot_row = 0
+    for col in range(ncols):
+        pivot = next((i for i in range(pivot_row, nrows) if matrix[i][col]), None)
+        if pivot is None:
+            continue
+        matrix[pivot_row], matrix[pivot] = matrix[pivot], matrix[pivot_row]
+        scale = matrix[pivot_row][col]
+        matrix[pivot_row] = [value / scale for value in matrix[pivot_row]]
+        for row in range(nrows):
+            if row != pivot_row and matrix[row][col]:
+                factor = matrix[row][col]
+                matrix[row] = [
+                    value - factor * pivot_value
+                    for value, pivot_value in zip(matrix[row], matrix[pivot_row])
+                ]
+        pivot_cols.append(col)
+        pivot_row += 1
+        if pivot_row == nrows:
+            break
+
+    pivot_set = set(pivot_cols)
+    free_cols = [col for col in range(ncols) if col not in pivot_set]
+    kernel_basis = []
+    for free_col in free_cols:
+        vector = [Fraction(0) for _ in range(ncols)]
+        vector[free_col] = Fraction(1)
+        for row, pivot_col in enumerate(pivot_cols):
+            vector[pivot_col] = -matrix[row][free_col]
+        kernel_basis.append(vector)
+    return pivot_cols, free_cols, kernel_basis
+
+
+def permute_cubical_cell(cell, coordinate_permutation):
+    """Apply a coordinate permutation, including its induced orientation sign."""
+    free_mask, base = cell
+    old_free = [i for i in range(N) if (free_mask >> i) & 1]
+    mapped_free = [coordinate_permutation[i] for i in old_free]
+    inversions = sum(
+        mapped_free[i] > mapped_free[j]
+        for i in range(len(mapped_free))
+        for j in range(i + 1, len(mapped_free))
+    )
+    sign = -1 if inversions % 2 else 1
+    new_free = sorted(mapped_free)
+    new_mask = sum(1 << i for i in new_free)
+    new_base = 0
+    for i in range(N):
+        if not ((free_mask >> i) & 1) and ((base >> i) & 1):
+            new_base |= 1 << coordinate_permutation[i]
+    return (new_mask, new_base), sign
+
+
+def chain_character(cells_k, coordinate_permutation):
+    """Trace of the induced oriented coordinate-permutation action on C_k."""
+    trace = 0
+    for cell in cells_k:
+        image, sign = permute_cubical_cell(cell, coordinate_permutation)
+        if image == cell:
+            trace += sign
+    return trace
+
+
+def fixed_nonzero_vectors(coordinate_permutation):
+    """Number of nonzero F_2^3 vectors fixed by a permutation of 3 coordinates."""
+    return sum(
+        1
+        for vector in range(1, 1 << 3)
+        if sum(
+            ((vector >> i) & 1) << coordinate_permutation[i]
+            for i in range(3)
+        ) == vector
+    )
+
+
+def compare_mixed_and_harmonic_characters(cells):
+    """Compare characters on S3 x S3; one mismatch disproves equivariance."""
+    mismatches = []
+    tested = 0
+    for left_perm in permutations(range(3)):
+        for right_perm in permutations(range(3)):
+            coordinate_perm = tuple(left_perm) + tuple(3 + i for i in right_perm)
+            traces = [
+                chain_character(cells[k], coordinate_perm)
+                for k in range(4)
+            ]
+            # Euler-Poincare character identity; H_0 is the trivial module
+            # and H_1=H_2=0 for this 3-skeleton.
+            harmonic_character = 1 - traces[0] + traces[1] - traces[2] + traces[3]
+            mixed_character = (
+                fixed_nonzero_vectors(left_perm)
+                * fixed_nonzero_vectors(right_perm)
+            )
+            tested += 1
+            if harmonic_character != mixed_character:
+                mismatches.append({
+                    "left_permutation": list(left_perm),
+                    "right_permutation": list(right_perm),
+                    "chain_traces_C0_to_C3": traces,
+                    "H3_character": harmonic_character,
+                    "mixed_vertex_character": mixed_character,
+                })
+    return {
+        "group": "S3 x S3 acting by coordinate permutations in the two 3-bit factors",
+        "elements_tested": tested,
+        "character_mismatches": len(mismatches),
+        "first_mismatch": mismatches[0] if mismatches else None,
+        "equivariant_isomorphism_exists": len(mismatches) == 0,
+    }
+
+
+def build_noncanonical_mixed_to_harmonic_map(cells, boundary_3):
+    """Map lexicographic mixed-state basis to the RREF kernel basis of partial_3."""
+    pivot_cols, free_cols, kernel_basis = exact_rref_kernel(
+        boundary_3, len(cells[2]), len(cells[3])
+    )
+    mixed_states = [
+        (left, right)
+        for left in range(1, 1 << 3)
+        for right in range(1, 1 << 3)
+    ]
+    if len(mixed_states) != len(kernel_basis):
+        raise AssertionError("Mixed-state dimension does not equal dim ker(partial_3)")
+
+    for vector in kernel_basis:
+        for row in range(len(cells[2])):
+            value = sum(
+                Fraction(boundary_3[col].get(row, 0)) * vector[col]
+                for col in range(len(cells[3]))
+            )
+            if value:
+                raise AssertionError("RREF kernel basis contains a non-cycle")
+
+    mapping = []
+    for state, free_col in zip(mixed_states, free_cols):
+        free_cell = cells[3][free_col]
+        mapping.append({
+            "mixed_state": list(state),
+            "free_3_cell": {
+                "free_coordinate_mask": free_cell[0],
+                "fixed_coordinate_bits": free_cell[1],
+            },
+        })
+    return {
+        "status": "EXACT_NONCANONICAL_LINEAR_ISOMORPHISM",
+        "domain_basis_order": "lexicographic (left=1..7, right=1..7)",
+        "codomain_basis": "RREF nullspace basis of partial_3 over Q, using lexicographic cell order",
+        "dimension": len(kernel_basis),
+        "boundary_kernel_verified_exactly": True,
+        "pivot_column_count": len(pivot_cols),
+        "free_column_count": len(free_cols),
+        "basis_assignment": mapping,
+        "equivariance": "NOT_CLAIMED; see S3 x S3 character obstruction",
+    }
+
 def main():
     cells = [cells_of_dimension(k) for k in range(4)]
     counts = [len(level) for level in cells]
@@ -206,6 +368,10 @@ def main():
             raise AssertionError(f"Hodge nullity mismatch in degree {k}")
 
     walsh_spectrum = verify_vertex_walsh_spectrum(cells[0], cells[1])
+    explicit_map = build_noncanonical_mixed_to_harmonic_map(cells, boundaries[3])
+    character_comparison = compare_mixed_and_harmonic_characters(cells)
+    if character_comparison["equivariant_isomorphism_exists"]:
+        raise AssertionError("Expected the S3 x S3 character obstruction to be detected")
     euler = sum(((-1) ** k) * counts[k] for k in range(4))
     if euler != -48:
         raise AssertionError(f"Unexpected Euler characteristic: {euler}")
@@ -226,14 +392,12 @@ def main():
         "hodge_laplacians": hodge,
         "vertex_graph_laplacian_spectrum": walsh_spectrum,
         "euler_characteristic": euler,
-        "mixed_49_identification": {
-            "status": "OPEN",
-            "reason": (
-                "The 49-dimensional coordinate subspace supported on mixed "
-                "vertices lies in C^0, whereas H^3 lies in C^3. Equal dimensions "
-                "do not define a canonical identification; an explicit map "
-                "with declared properties is still required."
-            ),
+        "mixed_to_harmonic_map": explicit_map,
+        "S3xS3_equivariance_test": character_comparison,
+        "interpretation": {
+            "linear_isomorphism": "EXACT_NONCANONICAL",
+            "S3xS3_equivariant_isomorphism": "NO_GO_FOR_THIS_NATURAL_ACTION",
+            "unrestricted_natural_or_GL3xGL3_equivariance": "NOT_TESTED",
         },
     }
     print(json.dumps(report, indent=2, sort_keys=True))
