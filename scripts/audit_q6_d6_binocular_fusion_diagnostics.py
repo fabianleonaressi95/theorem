@@ -122,7 +122,8 @@ def incremental_forman_audit(rows):
         "interpretation_limit": "Synthetic latent-target prediction only; no psychophysical or physiological inference.",
     }
 
-\ndef trial(rng, band, frames):
+
+def trial(rng, band, frames):
     hc, vc = rng.uniform(-.25,.25), rng.uniform(-.16,.16)
     mag, ang = rng.uniform(*band), rng.uniform(0, 2*np.pi)
     dh, dv = mag*np.cos(ang), mag*np.sin(ang)
@@ -183,6 +184,7 @@ def main():
         "validation_selected_regularization":selected_reg,"stress_trials_used_for_fit":0,"training_states_observed":int(covered)},
       "q6":{"vertices":64,"edges":192,"partition":[1,7,7,49]},
       "class_medians":summary,
+      "incremental_forman_information":incremental_forman_audit(rows),
       "nonfusion_vs_other_auc":{m:auc_positive([r[m] for r in rows],positive) for m in metrics},
       "operator":{"laplacian_min_eigenvalue":float(np.linalg.eigvalsh(L)[0]),
         "bochner_min_eigenvalue":split.bochner_min_eigenvalue,
@@ -193,7 +195,8 @@ def main():
       "epistemic_limits":{"clinical_classes":"NOT_MODELED","psychophysical_fusion_limits":"NOT_ESTIMATED",
         "human_eye_tracking":"NOT_USED","neural_data":"NOT_USED","physiological_claim":"NOT_MADE",
         "49_sector_mechanism":"NOT_ESTABLISHED",
-        "auc_warning":"Labels are defined by latent disparity bands; AUC is a simulation sanity check, not biological evidence.",\n        "incremental_forman_warning":"Incremental comparison predicts known synthetic latent disparity only; not an independent biological signal.",
+        "auc_warning":"Labels are defined by latent disparity bands; AUC is a simulation sanity check, not biological evidence.",
+        "incremental_forman_warning":"Incremental comparison predicts known synthetic latent disparity only; not an independent biological signal.",
         "forman_warning":"Forman energy is operator-dependent combinatorial data, not ocular curvature."}}
     if split.reconstruction_error>1e-8 or split.bochner_min_eigenvalue < -1e-8 or np.linalg.eigvalsh(L)[0] < -1e-8: raise AssertionError("PSD/decomposition audit failed")
     if np.linalg.norm(sphsplit.forman,"fro")>1e-8: raise AssertionError("orthogonal spherical control should have F=0")
