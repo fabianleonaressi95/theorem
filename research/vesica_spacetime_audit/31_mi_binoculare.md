@@ -64,7 +64,7 @@ Script: `scripts/audit_binocular_mi_v2.py` →
    condizionamento proprio per ciascun settore.
 2. **Bootstrap vero**: 200 repliche a livello stimolo
    sulle distribuzioni empiriche memorizzate.
-3. **Convergenza sul set completo** (2018 stimoli, non
+3. **Convergenza sul set completo** (2025 stimoli, non
    sottoinsieme).
 4. **Disparità 2D**: stimolo `(h_c,v_c,δ_h,δ_v)` —
    ricostruzione binoculare completa, non solo orizzontale.
