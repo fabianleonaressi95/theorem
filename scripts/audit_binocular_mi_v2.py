@@ -98,7 +98,7 @@ def sector_conditional_mi(P64, c):
     wk = w[keep]
     # conditional output dist q(z|s,c) = p(z|s)/p(c|s)
     Q = subk / wk[:, None]
-        # p(s|c) is proportional to p(c|s) for the uniform stimulus prior.
+    # p(s|c) is proportional to p(c|s) for the uniform stimulus prior.
     # Use the SAME conditional prior for both the joint and marginal.
     ps = wk / wk.sum()
     pzc = np.sum(ps[:, None] * Q, axis=0)  # p(z|c)
