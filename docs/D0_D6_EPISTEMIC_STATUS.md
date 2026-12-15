@@ -143,7 +143,8 @@ La specifica e il programma riproducibile sono mantenuti in [Q6_CUBICAL_HODGE_AU
 | Betti del 3-scheletro: (1, 0, 0, 49) | PROVED | Derivazione topologica e rango atteso |
 | Hodge finita con prodotto interno euclideo | PROVED | Teorema finito-dimensionale, non convergenza continua |
 | Controlli matriciali esatti H1–H4 | EXACT_CERTIFICATE | GitHub Actions run #49604039223: job exact-cubical-hodge PASS; codice script invariato dopo il run |
-| Isomorfismo lineare esplicito tra i due spazi 49 via RREF | EXACT_CERTIFICATE | Mappa costruita; non canonica |\n| Equivarianza sotto `S3 x S3` per permutazione coordinate | NO-GO circoscritto | Caratteri 21 e -15 per identità × trasposizione |
+| Isomorfismo lineare esplicito tra i due spazi 49 via RREF | EXACT_CERTIFICATE | Mappa costruita; non canonica |
+| Equivarianza sotto `S3 x S3` per permutazione coordinate | NO-GO circoscritto | Caratteri 21 e -15 per identità × trasposizione |
 | Convergenza a una geometria Riemanniana continua | OPEN | Richiede famiglia di raffinamenti e teorema di convergenza |
 
 Il workflow dedicato è [q6-cubical-hodge-audit.yml](../.github/workflows/q6-cubical-hodge-audit.yml). Il run #49604039223 certifica la prima versione dell'audit; la versione estesa con mappa RREF e test dei caratteri è stata eseguita con successo nel run #49605124951.
