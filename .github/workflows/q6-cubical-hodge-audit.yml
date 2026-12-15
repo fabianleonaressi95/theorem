@@ -11,6 +11,8 @@ on:
       - "scripts/audit_q6_mixed_fano_structure.py"
       - "scripts/audit_q6_minkowski_hopf_s2.py"
       - "docs/Q6_MINKOWSKI_HOPF_S2_BRIDGE.md"
+      - "scripts/audit_q6_celestial_equal_area_grid.py"
+      - "docs/Q6_CELESTIAL_EQUAL_AREA_64_GRID.md"
       - ".github/workflows/q6-cubical-hodge-audit.yml"
   pull_request:
     paths:
@@ -46,3 +48,5 @@ jobs:
         run: python scripts/audit_q6_mixed_fano_structure.py
       - name: Run exact Minkowski and Hopf S2 audit
         run: python scripts/audit_q6_minkowski_hopf_s2.py
+      - name: Run exact 64-cell celestial equal-area grid audit
+        run: python scripts/audit_q6_celestial_equal_area_grid.py
