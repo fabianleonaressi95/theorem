@@ -195,6 +195,8 @@ allora ||dev(T_{s,r})||_F>0: l'anisotropia deviatorica non può annullarsi al li
 ||dev(T_{s,r})||_F ≥ ||dev(T_{s,*})||_F − ||dev(T_{s,r}−T_{s,*})||_F.
 La condizione sufficiente va quindi formulata con quest'ultimo termine.
 
+**Condizione di confronto tra basi:** le matrici T_{s,r} e T_{s,*} devono essere espresse nella stessa identificazione tridimensionale e in una base coerente. La norma di Frobenius della parte deviatorica non è invariante sotto un cambio di base arbitrario non ortogonale. Se le basi ridotte variano, occorre specificare una mappa di identificazione ortogonale comune oppure confrontare le forme simmetrizzate G^{-1/2}KG^{-1/2} dopo averle riportate a un frame ortonormale coerente.
+
 **Interpretazione:** il risultato è una persistenza quantitativa della parte anisotropa sotto una variazione controllata dell'operatore compresso. Non afferma che l'anisotropia sia automaticamente preservata da ogni raffinamento o da ogni mappa FEEC. La stima richiede un controllo del difetto tra i due operatori compressi.
 
 **Avvertenza di nomenclatura:** chiamarlo “Theorem 7 — Persistence of anisotropy under prefix restriction” è corretto come nome interno del risultato. La dimostrazione sopra è una conseguenza della disuguaglianza triangolare inversa una volta verificate le ipotesi di rango e positività; non va presentata come teorema generale della letteratura FEEC senza una fonte pubblicata.
