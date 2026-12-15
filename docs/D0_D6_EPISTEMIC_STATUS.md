@@ -189,7 +189,7 @@ La mappa è quindi C3-equivarante e invertibile, ma dipende dalle basi lessicogr
 | Affermazione | Stato |
 |---|---|
 | Equivalenza dei caratteri per il C3 diagonale | PROVED |
-| Intertwiner razionale esplicito, rango 49 | EXACT_CERTIFICATE — in attesa del nuovo CI |
+| Intertwiner razionale esplicito, rango 49 | EXACT_CERTIFICATE — run #49606427079 SUCCESS |
 | Equivarianza completa sotto S3 x S3 | NO-GO circoscritto già certificato |
 | Equivarianza sotto GL(3,2) x GL(3,2) | OPEN |
 | Canonicità indipendente dalle basi e dal seme | OPEN |
