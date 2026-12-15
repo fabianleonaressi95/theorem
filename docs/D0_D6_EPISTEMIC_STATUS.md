@@ -142,8 +142,8 @@ La specifica e il programma riproducibile sono mantenuti in [Q6_CUBICAL_HODGE_AU
 | Celle del 3-scheletro: (64, 192, 240, 160) | PROVED per costruzione | Non è il complesso cubicale completo |
 | Betti del 3-scheletro: (1, 0, 0, 49) | PROVED | Derivazione topologica e rango atteso |
 | Hodge finita con prodotto interno euclideo | PROVED | Teorema finito-dimensionale, non convergenza continua |
-| Controlli matriciali esatti H1–H4 | PENDING | Script e workflow aggiunti; attendere esito Actions |
+| Controlli matriciali esatti H1–H4 | EXACT_CERTIFICATE | GitHub Actions run #49604039223: job exact-cubical-hodge PASS; codice script invariato dopo il run |
 | Identificazione dei 49 armonici con i 49 stati misti | OPEN | Uguaglianza dimensionale non basta |
 | Convergenza a una geometria Riemanniana continua | OPEN | Richiede famiglia di raffinamenti e teorema di convergenza |
 
-Il workflow dedicato è [q6-cubical-hodge-audit.yml](../.github/workflows/q6-cubical-hodge-audit.yml). Non promuovere i controlli implementati a certificati eseguiti finché il run GitHub Actions non è concluso con esito positivo.
+Il workflow dedicato è [q6-cubical-hodge-audit.yml](../.github/workflows/q6-cubical-hodge-audit.yml). Il run GitHub Actions #49604039223 è concluso con esito positivo; il certificato riguarda esattamente i controlli implementati nello script e non l'identificazione dei due 49, che resta OPEN.
