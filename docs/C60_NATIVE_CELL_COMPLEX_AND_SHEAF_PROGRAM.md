@@ -45,7 +45,7 @@ two-face incidence of every edge, and Euler characteristic.
 
 Expected exact inventory:
 [
-(f_0,f_1,f_2)=(60,90,32),\qquad
+(f_0,f_1,f_2)=(60,90,32),qquad
 60-90+32=2.
 ]
 
@@ -108,6 +108,6 @@ parameter matching and receptive-field matching must be reported separately.
 ## 6. Reproduction
 
 ```bash
-python -m unittest tests.test_c60_cell_complex
+python -m unittest discover -s tests -p 'test_c60_cell_complex.py'
 python -m src.c60_cell_complex
 ```
