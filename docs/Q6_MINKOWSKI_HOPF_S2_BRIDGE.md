@@ -68,7 +68,7 @@ n_1=2\operatorname{Re}(\bar z_1z_2),\quad
 n_2=2\operatorname{Im}(\bar z_1z_2),\quad
 n_3=|z_1|^2-|z_2|^2.
 \]
-Si verifica \(n_1^2+n_2^2+n_3^2=1\). Questa è la mappa di Hopf \(S^3\to S^2\); \(S^2\) è la sfera delle direzioni nulle/celesti e, nella descrizione spinoriale a due componenti, anche la sfera di Poincaré.
+Si verifica \(n_1^2+n_2^2+n_3^2=1\). Questa è la mappa di Hopf \(S^3\to S^2\). La stessa struttura matematica \(\mathbb{CP}^1\simeq S^2\) descrive sia le direzioni nulle celesti sia la sfera di Poincaré di uno spinore/Jones vector normalizzato. Le interpretazioni fisiche restano distinte: una direzione celeste è una direzione di propagazione nello spazio-tempo; un punto della sfera di Poincaré è uno stato di polarizzazione. La coincidenza è nella geometria spinoriale e nella fibratura Hopf, non nell'identità degli osservabili.
 
 **Risultato non banale dell'audit:** per i vertici del cubo scelti, \(|z_1|=|z_2|=1/\sqrt2\), quindi \(n_3=0\). I 64 vertici non coprono \(S^2\): si concentrano esattamente in quattro punti equatoriali cardinali, 16 vertici per punto.
 
