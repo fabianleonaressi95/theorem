@@ -9,15 +9,18 @@ on:
       - research/q6-d6-constrained-multiseed-2026-12-15
       - research/q6-d6-binocular-fusion-diagnostics-2026-12-15
       - research/q6-d6-forman-incremental-information-2026-12-15
+      - research/q6-d6-gazebasevr-real-data-ingestion-2026-12-15
     paths:
       - "src/q6_sheaf_vision.py"
       - "src/q6_d6_binocular.py"
       - "src/q6_weitzenbock.py"
       - "src/q6_learned_binocular_sheaf.py"
+      - "src/q6_gazebasevr.py"
       - "tests/test_q6_sheaf_vision.py"
       - "tests/test_q6_d6_binocular.py"
       - "tests/test_q6_weitzenbock.py"
       - "tests/test_q6_learned_binocular_sheaf.py"
+      - "tests/test_q6_gazebasevr.py"
       - "tests/test_q6_d6_direction_shared_restrictions.py"
       - "scripts/audit_q6_sheaf_vision.py"
       - "scripts/audit_q6_d6_sheaf_benchmark.py"
@@ -25,6 +28,7 @@ on:
       - "scripts/audit_q6_d6_learned_binocular_sheaf.py"
       - "scripts/audit_q6_d6_constrained_multiseed.py"
       - "scripts/audit_q6_d6_binocular_fusion_diagnostics.py"
+      - "scripts/audit_q6_d6_gazebasevr_ingestion.py"
       - "docs/Q6_D6_BOCHNER_WEITZENBOECK.md"
       - "docs/Q6_D6_LEARNED_BINOCULAR_SHEAF.md"
       - "docs/Q6_D6_CONSTRAINED_MULTISEED.md"
@@ -69,9 +73,9 @@ jobs:
       - name: Install test dependency
         run: python -m pip install "pytest>=8" "numpy>=1.26"
       - name: Compile implementation and audits
-        run: python -m py_compile src/q6_sheaf_vision.py src/q6_d6_binocular.py src/q6_weitzenbock.py src/q6_learned_binocular_sheaf.py scripts/audit_q6_sheaf_vision.py scripts/audit_q6_d6_sheaf_benchmark.py scripts/audit_q6_d6_bochner_weitzenbock.py scripts/audit_q6_d6_learned_binocular_sheaf.py scripts/audit_q6_d6_constrained_multiseed.py scripts/audit_q6_d6_binocular_fusion_diagnostics.py
+        run: python -m py_compile src/q6_sheaf_vision.py src/q6_d6_binocular.py src/q6_weitzenbock.py src/q6_learned_binocular_sheaf.py scripts/audit_q6_sheaf_vision.py scripts/audit_q6_d6_sheaf_benchmark.py scripts/audit_q6_d6_bochner_weitzenbock.py scripts/audit_q6_d6_learned_binocular_sheaf.py scripts/audit_q6_d6_constrained_multiseed.py scripts/audit_q6_d6_binocular_fusion_diagnostics.py scripts/audit_q6_d6_gazebasevr_ingestion.py
       - name: Run focused tests
-        run: python -m pytest -q tests/test_q6_sheaf_vision.py tests/test_q6_d6_binocular.py tests/test_q6_weitzenbock.py tests/test_q6_learned_binocular_sheaf.py tests/test_q6_d6_direction_shared_restrictions.py tests/test_q6_d6_binocular_fusion_diagnostics.py
+        run: python -m pytest -q tests/test_q6_sheaf_vision.py tests/test_q6_d6_binocular.py tests/test_q6_weitzenbock.py tests/test_q6_learned_binocular_sheaf.py tests/test_q6_d6_direction_shared_restrictions.py tests/test_q6_d6_binocular_fusion_diagnostics.py tests/test_q6_gazebasevr.py
       - name: Run reproducible sheaf audit
         run: python scripts/audit_q6_sheaf_vision.py
       - name: Run block Bochner-Weitzenboeck audit
