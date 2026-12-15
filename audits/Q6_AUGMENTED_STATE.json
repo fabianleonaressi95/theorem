@@ -1,0 +1,48 @@
+{
+  "S0": {
+    "acc": 0.984,
+    "persist": 0.996,
+    "acc_on_changes": 0.0,
+    "n_changes": 7,
+    "mean_logp_change": -2.7833354307399607,
+    "states_A": 5,
+    "states_B": 7,
+    "level": "S0"
+  },
+  "S1": {
+    "acc": 0.0,
+    "persist": 0.9954285714285714,
+    "acc_on_changes": 0.0,
+    "n_changes": 8,
+    "mean_logp_change": -1.1302106257432554,
+    "states_A": 8,
+    "states_B": 9,
+    "level": "S1"
+  },
+  "S2": {
+    "acc": 0.9668571428571429,
+    "persist": 0.9948571428571429,
+    "acc_on_changes": 0.0,
+    "n_changes": 9,
+    "mean_logp_change": -2.204793468929569,
+    "states_A": 9,
+    "states_B": 10,
+    "level": "S2"
+  },
+  "S3": {
+    "acc": 0.0,
+    "persist": 0.9914285714285714,
+    "acc_on_changes": 0.0,
+    "n_changes": 15,
+    "mean_logp_change": -0.9262476846577107,
+    "states_A": 13,
+    "states_B": 16,
+    "level": "S3"
+  },
+  "verdict": {
+    "question": "which augmented-state level makes Q6 dynamics predictive?",
+    "results": "see S0-S3: acc vs persist vs acc_on_changes",
+    "note": "S3 history-state space is large; smoothing alpha=0.5 used for unseen transitions",
+    "status": "EXPERIMENT COMPLETE"
+  }
+}
