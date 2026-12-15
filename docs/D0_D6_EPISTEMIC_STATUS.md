@@ -169,3 +169,27 @@ Il test del programma esamina tutti i 36 elementi di `S3 x S3` e conta 15 discre
 | Corrispondenza naturale/geometrica fra i due spazi | OPEN |
 | Equivarianza rispetto a `GL(3,2) x GL(3,2)` | OPEN / azione da definire |
 | Nuovo run CI per la versione estesa dello script | EXACT_CERTIFICATE — run #49605124951 SUCCESS |
+
+
+## 10. D4 — simmetria ciclica diagonale dei due 49
+
+È stata costruita una struttura di simmetria comune più piccola di quella esclusa dal NO-GO precedente: il gruppo ciclico diagonale C3, che ruota simultaneamente le tre coordinate di ciascun fattore F2^3.
+
+Per i tre elementi di C3, le tracce sul modulo dei 49 stati misti e su H3 sono entrambe (49, 1, 1). La semisemplicità delle rappresentazioni di un gruppo finito su Q implica l'isomorfismo dei moduli.
+
+In più, lo script costruisce l'intertwiner mediante la proiezione di Reynolds
+A = (1/3) sum_g M(g) A0 P(g)^(-1),
+con A0 = diag(1,...,49), e verifica esattamente:
+- M A = A P;
+- rank_Q(A) = 49;
+- gli operatori di entrambi i moduli hanno ordine 3.
+
+La mappa è quindi C3-equivarante e invertibile, ma dipende dalle basi lessicografiche e dal seme dichiarato. Non è ancora una corrispondenza intrinseca indipendente da ogni scelta.
+
+| Affermazione | Stato |
+|---|---|
+| Equivalenza dei caratteri per il C3 diagonale | PROVED |
+| Intertwiner razionale esplicito, rango 49 | EXACT_CERTIFICATE — in attesa del nuovo CI |
+| Equivarianza completa sotto S3 x S3 | NO-GO circoscritto già certificato |
+| Equivarianza sotto GL(3,2) x GL(3,2) | OPEN |
+| Canonicità indipendente dalle basi e dal seme | OPEN |
