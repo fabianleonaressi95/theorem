@@ -1,113 +1,111 @@
 # C60-native cellular complex and binocular sheaf programme
 
-**Status:** exact combinatorial construction implemented; binocular learning and
-connection/curvature experiments remain OPEN. This document is a research
-specification, not a claim of predictive improvement.
+**Status:** exact C60 cell construction and rank-k orthogonal edge-connection
+operators implemented; regression CI added. Binocular learning and any
+performance claim remain **OPEN**.
 
-## 1. Separation from the existing Q6--C60 results
+## 1. Separation from existing Q6--C60 results
 
 The repository already contains a distinct Q6--C60 programme:
 
-- `docs/Q6_C60_V4_EQUIVARIANCE.md`: a verified 64-dimensional representation
-  equivalence after restriction to (V_4), with an explicit orthogonal
-  intertwiner. This is not a canonical assignment of Q6 states to C60 faces.
-- `docs/Q6_C60_V4_LOCALITY.md`: optimization over the (O(16)^4) commutant
-  reaches a near-local numerical candidate, but exact locality remains OPEN.
-- `docs/Q6_C60_EQUIVARIANCE_CONSOLIDATED_2026-11-26.md`: the actual 32-face
-  tangent-bundle representation has an order-three character obstruction to
-  the tested (A_4) equivalence; spectral comparison is not authorized.
+- \`docs/Q6_C60_V4_EQUIVARIANCE.md\`: verified 64-dimensional representation
+  equivalence after restriction to \(V_4\), not a canonical assignment of
+  Q6 states to C60 faces.
+- \`docs/Q6_C60_V4_LOCALITY.md\`: near-local numerical candidate over the
+  \(O(16)^4\) commutant; exact locality remains OPEN.
+- \`docs/Q6_C60_EQUIVARIANCE_CONSOLIDATED_2026-11-26.md\`: an order-three
+  character obstruction for the tested \(A_4\) action on the actual
+  32-face tangent-fibre representation; spectral comparison is unauthorized.
 
-The present branch studies the **native 60-vertex / 90-edge / 32-face C60
-cell complex**. It does not silently identify it with the 64-dimensional
-Q6 state space or the 32-face direct sum of tangent planes.
+This branch studies the **native 60-vertex / 90-edge / 32-face C60 complex**.
+It does not conflate that complex with the 64-dimensional Q6 state space or
+the direct sum of 32 face-tangent planes.
 
-## 2. Exact construction
+## 2. Exact native C60 complex
 
 The icosahedron has 12 vertices, 30 edges and 20 triangular faces. The
-truncated-icosahedron vertices are its 60 directed edges ((u,v)). The
-truncation edges consist of:
-
-1. 30 edges joining ((u,v)) to ((v,u));
-2. 60 edges joining ((u,v)) and ((u,w)) around the link of each
-   original icosahedron vertex.
+truncated-icosahedron vertices are its 60 directed edges \((u,v)\). The
+truncation edges consist of 30 pairs joining \((u,v)\) to \((v,u)\), plus
+60 edges around the links of the original icosahedron vertices.
 
 The 32 polygonal faces consist of 12 pentagonal vertex links and 20
 hexagons obtained by truncating the original triangles.
 
-The implementation `src/c60_cell_complex.py` constructs integer incidence
-matrices
-[
-d_0:C^0\to C^1,\qquad d_1:C^1\to C^2
-]
-with shapes (90\times60) and (32\times90), and checks exactly that
-(d_1d_0=0). It also checks the f-vector, face sizes, 3-regularity,
-two-face incidence of every edge, and Euler characteristic.
+\`src/c60_cell_complex.py\` constructs integer incidence matrices
+\(d_0:C^0\to C^1\) and \(d_1:C^1\to C^2\), of shapes \(90\times60\) and
+\(32\times90\). It checks exactly \(d_1d_0=0\), the f-vector, face sizes,
+3-regularity, two-face incidence of every edge, and Euler characteristic.
 
-Expected exact inventory:
-[
-(f_0,f_1,f_2)=(60,90,32),qquad
-60-90+32=2.
-]
+\[
+(f_0,f_1,f_2)=(60,90,32),\qquad 60-90+32=2.
+\]
 
-## 3. Sheaf connection to be added after the cell audit
+## 3. Implemented sheaf connection
 
-The first binocular model should place a fixed-dimensional real stalk at
-each native C60 vertex and use edge transport maps
-[
-T_{uv}:\mathbb R^k\to\mathbb R^k,qquad
-T_{vu}=T_{uv}^{-1}.
-]
-For (k=2), the edge disagreement is
-[
-r_{uv}=x_v-T_{uv}x_u,
-qquad
-E_0(x)=\sum_{\{u,v\}\in E(C60)}\|r_{uv}\|^2.
-]
-For each oriented polygonal face (f), the ordered product of transports
-around its boundary gives the discrete holonomy (H_f). The flat-connection
-condition is (H_f=I); nontrivial holonomy is a measured obstruction, not
-something to erase by forcing (d_1d_0=0) for an arbitrary learned connection.
+\`src/c60_sheaf_connection.py\` implements a rank-\(k\) orthogonal connection
+on the C60 1-skeleton. For a canonical oriented edge \(u<v\), the stored
+matrix \(T_{uv}\in SO(k)\) maps the stalk at \(u\) to the stalk at \(v\);
+reverse transport is \(T_{vu}=T_{uv}^{T}=T_{uv}^{-1}\).
 
-This distinction matters: the exact cellular incidence identity (d_1d_0=0)
-is topological, whereas a general learned connection can have curvature.
-The eventual covariant Hodge/Weitzenbock operator must be derived from a
-consistent cellular-sheaf differential and its adjoint, with all stalk maps
-and inner products specified. It must not be asserted by simply adding an
-informal “curvature term”.
+The vertex-to-edge covariant coboundary has block row
+\[
+(D_0x)_{uv}=x_v-T_{uv}x_u,
+\]
+and the positive semidefinite sheaf Hodge 0-Laplacian is
+\[
+\Delta_0^{\mathcal F}=D_0^TD_0.
+\]
+For rank two, a constructor accepts one \(SO(2)\) angle per edge.
 
-## 4. Binocular experiment
+For each oriented polygon \(f=(v_0,\ldots,v_{m-1})\), the code computes the
+ordered loop transport \(H_f\) and the curvature diagnostic
+\[
+\kappa_f=\|H_f-I\|_F.
+\]
+Identity transports give zero face holonomy. General learned transports may
+have nonzero holonomy.
 
-Use the same binocular observations, train/validation/test protocol and
-metrics as the current Q6 D6 experiment. Compare:
+**Important mathematical distinction:** for a non-flat connection, face
+holonomy is curvature; it is not a license to assert a flat cellular
+differential or \(d_1D_0=0\). The present implementation therefore does not
+invent a face coboundary. A covariant higher-degree complex and a
+Weitzenbock identity remain future work and must be derived with explicit
+stalks, restriction maps, inner products and flatness/curvature assumptions.
 
-- continuous baseline;
-- graph neural network on C60;
-- C60 sheaf model with identity transport;
-- C60 sheaf model with geometry-initialized transport;
-- C60 sheaf model with learned transport;
-- existing Q6 SNN baseline.
+## 4. Regression and CI
 
-Control parameter count, data split, random seeds, optimization budget and
-hyperparameter selection. Fit all preprocessing on training data only.
-Report paired test differences with confidence intervals; no claim of
-improvement from sub-percentage-point differences without a suitable
-uncertainty analysis.
+Workflow: \`.github/workflows/c60-native-sheaf.yml\`.
 
-The C60 and Q6 models do not have the same number of vertices or edges, so
-parameter matching and receptive-field matching must be reported separately.
+It runs the C60 complex and sheaf regression tests and emits the exact
+inventory. The tests cover:
+- \((60,90,32)\), 12 pentagons and 20 hexagons;
+- exact chain identity \(d_1d_0=0\);
+- 3-regularity and two faces per edge;
+- sheaf coboundary and Laplacian dimensions \((180,120)\), \((120,120)\)
+  for rank two;
+- symmetry and positive semidefiniteness of \(\Delta_0^{\mathcal F}\);
+- inverse reverse transports;
+- zero holonomy for the identity connection and nonzero curvature for a
+  deliberately perturbed edge connection.
 
-## 5. Status labels
-
-- **EXACT_CERTIFICATE:** integer cell inventory and incidence identities
-  emitted by the deterministic constructor and regression tests.
-- **OPEN:** binocular learning, transport learning, curvature prediction,
-  Hodge/Weitzenbock decomposition and any superiority claim.
-- **NOT_AUTHORIZED:** spectral identification with Q6 unless a separately
-  defined and verified operator intertwiner is supplied.
-
-## 6. Reproduction
-
-```bash
-python -m unittest discover -s tests -p 'test_c60_cell_complex.py'
+Reproduce locally:
+\`\`\`bash
+python -m unittest discover -s tests -p 'test_c60_*.py' -v
 python -m src.c60_cell_complex
-```
+\`\`\`
+
+## 5. Binocular experiment still OPEN
+
+The next learning stage must use the same binocular observations,
+train/validation/test protocol and metrics as the existing Q6 D6 experiment.
+Compare continuous baseline, C60 GNN, C60 SNN with identity transport,
+C60 SNN with learned transport, and Q6 SNN. Geometry-initialized transport
+must wait until a reproducible 3D embedding and orientation convention are
+added.
+
+Control data splits, seeds, parameter count, receptive field, optimization
+budget and hyperparameter selection. Fit preprocessing on training data
+only. Report paired test differences with confidence intervals.
+
+No predictive gain, Weitzenbock decomposition, or Q6--C60 spectral
+identification is claimed by this scaffold.
