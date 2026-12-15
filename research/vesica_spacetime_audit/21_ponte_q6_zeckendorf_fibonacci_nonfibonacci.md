@@ -121,3 +121,37 @@ mostrano che un singolo ottante contiene più coppie Q6.
 Non si conclude che la natura o la visione siano governate dalla sequenza
 di Fibonacci. Si conclude soltanto che esiste una codifica candidata,
 esplicita e falsificabile, il cui esito geometrico deve essere misurato.
+
+
+## Replay numerico sul campione geometrico seed 31
+
+È stato aggiunto lo script
+`scripts/audit_q6_zeckendorf_partition.py`, che riusa la stessa scena
+sintetica da 20.000 punti, la stessa quantizzazione angolare e la
+rietichettatura rispetto alla fissazione. Con la convenzione \(n=a+1\)
+si ottiene:
+
+| Classe ordinata | Punti | Frequenza |
+|---|---:|---:|
+| FF | 7.215 | 36,075% |
+| FN | 2.073 | 10,365% |
+| NF | 1.791 | 8,955% |
+| NN | 8.921 | 44,605% |
+| Totale | 20.000 | 100% |
+
+Il campione raggiunge 63/64 stati Q6; lo stato relativo mancante è
+\((5,6)\), che appartiene alla classe NN con questa codifica.
+
+La tabella ottante × classe mostra che nessuno degli otto ottanti è
+identificato da una sola classe: in ciascun ottante compaiono almeno due
+classi. La distribuzione osservata è quindi non uniforme rispetto alle
+64 coppie teoriche e dipende dalla scena sintetica, dalle soglie della
+quantizzazione e dalla convenzione d'indici.
+
+Riproduzione:
+
+```bash
+python3 scripts/audit_q6_zeckendorf_partition.py
+```
+
+L'output previsto è `audits/Q6_ZECKENDORF_PARTITION.json`.
