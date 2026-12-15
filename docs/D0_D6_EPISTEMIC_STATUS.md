@@ -167,4 +167,4 @@ Il test del programma esamina tutti i 36 elementi di `S3 x S3` e conta 15 discre
 | Isomorfismo equivarante sotto `S3 x S3` per permutazione coordinate | NO-GO circoscritto |
 | Corrispondenza naturale/geometrica fra i due spazi | OPEN |
 | Equivarianza rispetto a `GL(3,2) x GL(3,2)` | OPEN / azione da definire |
-| Nuovo run CI per la versione estesa dello script | PENDING |
+| Nuovo run CI per la versione estesa dello script | EXACT_CERTIFICATE — run #49605124951 SUCCESS |
