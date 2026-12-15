@@ -110,7 +110,7 @@ def markov_eval(sA,sB,n_states,alpha=0.5):
         return max(d.items(),key=lambda kv:kv[1])[0]
     def prob(a,b):
         d=trans.get(a)
-        if not d: return 0.5  # smoothing floor
+        if not d: return 1.0/n_states
         tot=sum(d.values())+alpha*n_states
         return (d.get(b,0)+alpha)/tot
     ch=np.where(sB[1:]!=sB[:-1])[0]
@@ -119,7 +119,7 @@ def markov_eval(sA,sB,n_states,alpha=0.5):
     pers=float(np.mean(sB[1:]==sB[:-1]))
     acc_c=float(np.mean(preds[ch]==sB[1:][ch])) if len(ch) else None
     ll=sum(np.log(max(prob(sB[i],sB[i+1]),1e-12)) for i in ch)
-        _,countA=np.unique(sA,return_counts=True)
+    _,countA=np.unique(sA,return_counts=True)
     _,countB=np.unique(sB,return_counts=True)
     return {"acc":acc,"persist":pers,"state_space":int(n_states),
             "max_visits_A":int(countA.max()),"max_visits_B":int(countB.max()),
