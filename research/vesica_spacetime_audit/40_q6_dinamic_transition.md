@@ -30,9 +30,22 @@ dezione settoriale 1+7+7+49:
 
 **Biiezione**: z[t+1] = z[t] XOR d[t], quindi
 (q_t, d_t) ↔ (q_t, q_{t+1}): lo stato esteso *è* una
-coppia ordinata di configurazioni consecutive, e
-prevedere d_{t+1} da (q_t,d_t) equivale a un Markov del
-secondo ordine su q.
+coppia ordinata di configurazioni consecutive. Questo
+**consente** di costruire il predittore del secondo
+ordine P(q_{t+2} | q_t, q_{t+1}); **non dimostra** che il
+processo sia Markoviano di secondo ordine — l'ordine di
+Markov andrebbe verificato confrontando distribuzioni
+condizionate su storie di lunghezza diversa (non fatto
+qui, resta OPEN).
+
+**Partizione ≠ ANOVA**: la classificazione degli eventi
+(dL,dR) in {1, 7_L, 7_R, 49} è una partizione esatta dei
+64 eventi, **non** la decomposizione ortogonale
+R⁶⁴ = V₀⊕V_L⊕V_R⊕V_M che richiede i proiettori
+J⊗J, Q⊗J, J⊗Q, Q⊗Q. «7_L/7_R vuoti» dice che nessun
+*evento osservato* cade in quelle classi; non afferma che
+le componenti ANOVA V_L, V_R siano nulle — la proiezione
+dei dati è demandata al follow-up (#1398).
 
 ## I cinque test
 
@@ -125,10 +138,13 @@ testate*.
 2. **Ma l'esperimento conferma il quadro precedente**:
    la dinamica discreta osservata è ~99.7% persistenza;
    i rari eventi di cambiamento (0.2–0.4%) sono tutti
-   nel settore 49 — i settori 7_L/7_R non sono mai
-   popolati, quindi la "modalità mista" non può essere
-   valutata come tale: *tutto ciò che si muove si muove
-   insieme*.
+   nel settore 49 *come partizione degli eventi* — nessun
+   evento 7_L/7_R è stato osservato. Questo non prova che
+   le componenti ANOVA V_L,V_R siano nulle (vanno
+   proiettati i dati, v. #1398), né che i due osservatori
+   siano fisicamente vincolati: potrebbe essere
+   correlazione geometrica della traiettoria o perdita di
+   risoluzione della quantizzazione.
 3. **Nessuna evidenza di informazione aggiuntiva**:
    MI estesa ≈ MI di primo ordine; il predittore del
    secondo ordine non batte il primo.

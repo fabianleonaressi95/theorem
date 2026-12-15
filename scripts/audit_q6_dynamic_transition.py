@@ -14,12 +14,25 @@ zone is unchanged; the 8 symbols per eye are exactly the
 cube vertices, so (dL,dR) lives in the SAME T x T = 64
 alphabet and inherits the SAME sector decomposition
 1 + 7 + 7 + 49 (reference / left-only / right-only /
-mixed 7x7).
+mixed 7x7). IMPORTANT DISTINCTION: this is an exact
+PARTITION of the 64 change-events into four classes --
+NOT the orthogonal ANOVA decomposition
+R^64 = V0 (+) VL (+) VR (+) VM, which would require the
+projectors J(x)J, Q(x)J, J(x)Q, Q(x)Q. "7_L/7_R empty"
+below means no observed EVENT falls in those classes; it
+does NOT assert the ANOVA components VL, VR vanish --
+that requires projecting data, done in the follow-up
+audit (see PR notes).
 
 Bijection note: z[t+1] = z[t] XOR d[t], so
 (q_t, d_t) <-> (q_t, q_{t+1}); the extended state IS an
-ordered pair of consecutive configurations. Predicting
-d_{t+1} from (q_t,d_t) == second-order Markov on q.
+ordered pair of consecutive configurations, which
+ALLOWS building a second-order predictor
+P(q_{t+2} | q_t, q_{t+1}). This does NOT by itself prove
+the process is second-order Markov: the Markov order
+would have to be tested by comparing conditional
+distributions across different history lengths (not
+done here -- flagged as OPEN).
 
 Trajectory ensemble {A,B,Am,Bm} identical to #1395
 (deterministic sim -> robustness via trajectory
@@ -51,6 +64,18 @@ non-degenerate battery instead:
    I(d'; 1[sec(d)=49]),
    I(dL';dR' | M49)   [coupling inside the mixed sector]
 and flag the degeneracy explicitly in the JSON.
+
+PRECISION CORRECTIONS (post-review):
+ - the 1+7+7+49 classification of d-events is an exact
+   PARTITION of the 64 change-events, NOT the orthogonal
+   ANOVA decomposition R^64 = V0(+)VL(+)VR(+)VM (needs
+   projectors JxJ, QxJ, JxQ, QxQ). Empty 7_L/7_R classes
+   do not prove VL,VR vanish -- projecting data is the
+   follow-up audit's job.
+ - the bijection permits a second-order predictor but
+   does NOT prove the process is second-order Markov;
+   Markov order needs conditional-distribution
+   comparison across history lengths (OPEN).
 
 Output: audits/Q6_DYNAMIC_TRANSITION.json
 """
@@ -186,8 +211,9 @@ res["design"] = {
  "bijection": "z[t+1]=z[t] XOR d[t] -> (q_t,d_t) == "
               "(q_t,q_{t+1}); extended state = ordered "
               "pair of consecutive configurations; "
-              "d_{t+1}|(q_t,d_t) prediction == "
-              "second-order Markov on q",
+              "permits second-order predictor "
+              "P(q''|q,q') -- does NOT prove the process "
+              "is 2nd-order Markov",
  "ensemble": "{A,B,Am,Bm}, 12 ordered pairs, "
              "deterministic -> no seeds",
  "literal_MI_caveat": "I(Delta q'; M49 | M1,ML,MR) "
@@ -195,6 +221,10 @@ res["design"] = {
    "alphabet, so conditioning on 3 determines the 4th. "
    "Reported instead: full conditional-MI battery + "
    "I(d';1[sec49]) + coupling MI inside M49",
+ "precision_corrections": "event classification is a "
+   "PARTITION, not the ANOVA orthogonal decomposition; "
+   "bijection permits 2nd-order predictor but does not "
+   "prove 2nd-order Markov property",
 }
 
 # ---------- T1+T2+T3 per trajectory --------------------------

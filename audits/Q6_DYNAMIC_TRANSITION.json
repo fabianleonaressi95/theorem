@@ -2,9 +2,10 @@
   "design": {
     "fixed": "certified zone edges, pinhole, B0-B4, 64-state alphabet -- IDENTICAL to #1390/#1395",
     "delta_q": "d_e = z_e[t] XOR z_e[t+1] in F_2^3 (zone->T map, note 28): d_e=0 iff unchanged; (dL,dR) lives in the same T x T alphabet with sectors 1+7+7+49",
-    "bijection": "z[t+1]=z[t] XOR d[t] -> (q_t,d_t) == (q_t,q_{t+1}); extended state = ordered pair of consecutive configurations; d_{t+1}|(q_t,d_t) prediction == second-order Markov on q",
+    "bijection": "z[t+1]=z[t] XOR d[t] -> (q_t,d_t) == (q_t,q_{t+1}); extended state = ordered pair of consecutive configurations; permits second-order predictor P(q''|q,q') -- does NOT prove the process is 2nd-order Markov",
     "ensemble": "{A,B,Am,Bm}, 12 ordered pairs, deterministic -> no seeds",
-    "literal_MI_caveat": "I(Delta q'; M49 | M1,ML,MR) degenerates: the 4 change-sectors PARTITION the alphabet, so conditioning on 3 determines the 4th. Reported instead: full conditional-MI battery + I(d';1[sec49]) + coupling MI inside M49"
+    "literal_MI_caveat": "I(Delta q'; M49 | M1,ML,MR) degenerates: the 4 change-sectors PARTITION the alphabet, so conditioning on 3 determines the 4th. Reported instead: full conditional-MI battery + I(d';1[sec49]) + coupling MI inside M49",
+    "precision_corrections": "event classification is a PARTITION, not the ANOVA orthogonal decomposition; bijection permits 2nd-order predictor but does not prove 2nd-order Markov property"
   },
   "T1_coverage": {
     "A": {
