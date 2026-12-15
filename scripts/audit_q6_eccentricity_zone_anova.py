@@ -112,7 +112,7 @@ def summarize(traj, dy, dz):
                     for i in range(4) for j in range(i+1, 4))
     parseval = float(np.linalg.norm(trans_prob - sum(trans_pieces, np.zeros((8, 8)))))
     return {
-        "q_states": int(len(np.unique(qstate)),
+        "q_states": int(len(np.unique(qstate))),
         "events": counts,
         "delta_anova": dict(zip(NAMES, map(float, trans_energy))),
         "state_anova": dict(zip(NAMES, map(float, state_energy))),
