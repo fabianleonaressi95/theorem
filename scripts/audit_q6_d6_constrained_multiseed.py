@@ -15,7 +15,7 @@ from src.q6_learned_binocular_sheaf import (  # noqa: E402
     fit_edge_restrictions, fit_direction_shared_restrictions,
     learned_sheaf_laplacian,
 )
-from src.q6_sheaf_vision import Q6BinocularSheaf  # noqa: E402
+from src.q6_sheaf_vision import Q6BinocularSheaf, q6_edges  # noqa: E402
 from src.q6_weitzenbock import block_bochner_weitzenboeck  # noqa: E402
 
 SEEDS = (20261215, 20261216, 20261217, 20261218, 20261219)
@@ -120,10 +120,9 @@ def main():
         split = block_bochner_weitzenboeck(shared_lap, block_size=2)
         eigenvalues = np.linalg.eigvalsh(shared_lap)
         t_values = 0.5*(shared_params.left_scales-shared_params.right_scales)
+        edges = q6_edges()
         direction_values = np.asarray([
-            t_values[next(i for i, edge in enumerate(__import__(
-                "src.q6_sheaf_vision", fromlist=["q6_edges"]).q6_edges())
-                if edge[2] == k)]
+            t_values[next(i for i, edge in enumerate(edges) if edge[2] == k)]
             for k in range(6)
         ])
         forman_norms.append(float(np.linalg.norm(split.forman, ord="fro")))
