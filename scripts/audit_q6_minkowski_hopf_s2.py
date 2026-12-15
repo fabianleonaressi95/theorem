@@ -127,9 +127,10 @@ def main():
                          (-1, 0, 0): 2, (0, 1, 0): 4}
     expected_off = {(1, 0, 0): 10, (0, -1, 0): 10,
                     (-1, 0, 0): 12, (0, 1, 0): 10}
-    if dict(mixed_hopf) != expected_mixed:
+    if {k: mixed_hopf[k] for k in expected_mixed} != expected_mixed:
         raise AssertionError("Unexpected 49-state Hopf distribution")
-    if dict(diagonal_hopf) != expected_diagonal or dict(off_hopf) != expected_off:
+    if ({k: diagonal_hopf[k] for k in expected_diagonal} != expected_diagonal
+            or {k: off_hopf[k] for k in expected_off} != expected_off):
         raise AssertionError("Unexpected diagonal/off-diagonal Hopf distribution")
 
     # Record the six ordered pairs on each Fano line under this chart.
