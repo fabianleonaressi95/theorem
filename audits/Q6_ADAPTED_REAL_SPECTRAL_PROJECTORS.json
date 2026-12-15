@@ -1,0 +1,63 @@
+{
+  "title": "Q6 adapted real-spectral projectors for the multiquadratic tensor algebra",
+  "field": "K=Q(sqrt(2),sqrt(3),sqrt(5))",
+  "basis_subset_mask_order": [
+    "1",
+    "sqrt2",
+    "sqrt3",
+    "sqrt6",
+    "sqrt5",
+    "sqrt10",
+    "sqrt15",
+    "sqrt30"
+  ],
+  "embedding_matrix": "E[g,S]=(-1)^popcount(g&S)*sqrt(d_S)",
+  "embedding_inverse": "E^(-1)=diag(1/(8*d_S))*E^T",
+  "factor_projectors": {
+    "A0": "E^(-1) diag(1,0,0,0,0,0,0,0) E",
+    "A1": "I-A0"
+  },
+  "tensor_projectors": {
+    "P0": "A0 tensor A0",
+    "PL": "A1 tensor A0",
+    "PR": "A0 tensor A1",
+    "PM": "A1 tensor A1"
+  },
+  "ranks": {
+    "P0": 1,
+    "PL": 7,
+    "PR": 7,
+    "PM": 49
+  },
+  "diagonalization": {
+    "sqrt2": true,
+    "sqrt3": true,
+    "sqrt5": true,
+    "phi": true
+  },
+  "checks": {
+    "E_Einv_identity": true,
+    "Einv_E_identity": true,
+    "sqrt2_diagonalized": true,
+    "sqrt3_diagonalized": true,
+    "sqrt5_diagonalized": true,
+    "phi_diagonalized": true,
+    "A0_idempotent": true,
+    "A1_idempotent": true,
+    "A0A1_zero": true,
+    "A0_plus_A1_identity": true,
+    "rank_A0_one": true,
+    "rank_A1_seven": true,
+    "tensor_ranks_1_7_7_49": true
+  },
+  "all_checks_pass": true,
+  "commutation_certificate": "After real scalar extension, E tensor E simultaneously diagonalizes all L_a tensor I and I tensor L_b (a,b in K). The four projectors are pullbacks of diagonal coordinate selectors, hence commute with the full multiplication algebra.",
+  "metric": "Orthogonality is for the pullback of the standard Euclidean metric on real embedding coordinates, not the old coefficient-space Euclidean metric.",
+  "noncanonical_choice": "One real embedding is distinguished in each factor. Changing it permutes the 1+7+7+49 blocks.",
+  "status": {
+    "real_split_invariance": "EXACT_CERTIFICATE",
+    "Q_rational_projectors_on_original_lattice": "OPEN",
+    "canonical_identification_with_uniform_J_projectors": "FALSE",
+    "physical_or_optical_interpretation": "OPEN"
+  }
+}
