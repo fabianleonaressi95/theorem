@@ -135,3 +135,14 @@ La verifica statica dei file e degli script nei branch #1384–#1393 è document
 - #1393: cardinalità S2 implementata pari a 1024, non 2048; la visita unica di ogni stato non è certificata dal JSON.
 
 Restano validi come risultati circoscritti: il NO-GO di #1388 sotto le ipotesi dichiarate, la definizione osservativa di Φ in #1390 e il mancato superamento della persistenza nei protocolli #1392–#1393. Gli status quantitativi coinvolti non vanno promossi prima delle riparazioni e dei rerun.
+
+
+## 10. Stato dopo le riparazioni #1385 / #1392 / #1393
+
+Le tre PR sono state aggiornate direttamente sui rispettivi branch; il dettaglio dei ricalcoli e dei limiti è nell'addendum di `D0_D6_REPRODUCTION_AUDIT_2026-12-15.md`.
+
+- **#1385:** marginale condizionale ora pesata coerentemente; chain-rule residual ≈ 1.3e-15 bit. `I(S;Z|C=49)=2.768` bit, ma il contributo pesato è 2.168 bit (71.8% del totale), non 94%.
+- **#1392:** L2 ridefinito come raffinamento annidato completo da 1024 stati; coperture 5/64, 7/256, 10/1024; eye-swap su B scambia 7_L/7_R esattamente. Markov non supera persistenza.
+- **#1393:** S2 ora include q, direzione, velocità e spin (8192 stati); S3 è q_t con ottanti di velocità corrente/precedente (4096). Gli stati ripetuti sono presenti: la diagnosi corretta è copertura molto bassa, non «ogni stato una sola volta».
+
+I numeri aggiornati sono ricalcolati indipendentemente in Python riproducendo formule e parametri. Non sono ancora un rerun dei file nel runtime del repository: i commit aggiornati non mostrano check-run associati. Gli status restano NUMERIC e circoscritti; la superiorità predittiva Q6 resta OPEN.
