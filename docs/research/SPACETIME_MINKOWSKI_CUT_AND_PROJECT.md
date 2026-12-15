@@ -232,7 +232,7 @@ Specificare campo, propagatore, sensore e operatore di campionamento. Confrontar
 
 ## 12. H1 — perché le parole non determinano i framing
 
-Il nuovo documento [Q6_H1_ATTACHING_LINK_FRAMING_AUDIT.md](H1_GEOMETRIC_ATTACHING_CURVES_AND_FRAMING.md) formalizza un punto essenziale di T168: le 240 parole determinano classi di omotopia libera, non embedding né framing. Per una curva orientata in una 3-varietà orientata, le classi di framing formano un torsore di \(\mathbb Z\); per 240 componenti, dopo aver fissato il link, il torsore è \(\mathbb Z^{240}\). Non esiste quindi un vettore canonico di 240 interi ricavabile dalle sole parole.
+Il nuovo documento [H1_GEOMETRIC_ATTACHING_CURVES_AND_FRAMING.md](H1_GEOMETRIC_ATTACHING_CURVES_AND_FRAMING.md) formalizza un punto essenziale di T168: le 240 parole determinano classi di omotopia libera, non embedding né framing. Per una curva orientata in una 3-varietà orientata, le classi di framing formano un torsore di \(\mathbb Z\); per 240 componenti, dopo aver fissato il link, il torsore è \(\mathbb Z^{240}\). Non esiste quindi un vettore canonico di 240 interi ricavabile dalle sole parole.
 
 Il documento specifica i dati necessari per un framing riproducibile: atlante dei manici, triangolazione della frontiera, 240 edge-path con read-back delle parole, trivializzazione normale di riferimento, push-off, matrice di linking e audit integrale. Un framing potrà essere detto canonico **rispetto all'atlante pubblicato**, non intrinseco alle sole combinazioni Q6.
 
