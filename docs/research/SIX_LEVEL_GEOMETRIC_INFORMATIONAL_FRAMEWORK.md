@@ -356,3 +356,66 @@ La tesi formalizzabile non è che la luce aggiunga automaticamente una coordinat
 \to\text{ricostruzione}.}
 \]
 D1–D4 descrivono supporto geometrico e temporale; D5 il campo e il trasporto; D6 l'osservazione e la rappresentazione. La priorità scientifica è definire l'operatore diretto, studiarne nucleo, rango e stabilità, quindi verificarne la discretizzazione su Q6. La costruzione resta aperta alle intuizioni del progetto senza confondere analogie, modelli e risultati dimostrati.
+
+
+## 17. Integrazione con le PR ottiche e FEEC già aperte nel repository
+
+Al 15 dicembre 2026 risultano aperte PR che sviluppano parti operative del presente schema. Sono richiamate come evidenza di lavoro in corso, non come risultati già integrati in main o automaticamente accettati come teoremi.
+
+### 17.1 PR #1367 — spettro, luce, informazione e Q6
+
+La nota research/vesica_spacetime_audit/21_spettro_luce_q6.md propone una catena concreta:
+
+\[
+L(\lambda,x,\theta,t)\to(c_L,c_R)\to(f_L,f_R)\to Q6.
+\]
+
+Distingue correttamente quattro oggetti che non vanno identificati:
+- spettro elettromagnetico \(L(\lambda)\);
+- campo radiativo/ottico dipendente anche da posizione, direzione e tempo;
+- spettro matematico di un operatore;
+- coefficienti modali di Zernike.
+
+L'operatore spettrale verso i tre canali conici per occhio è modellato mediante integrali di sensibilità. La nota dichiara che le sensibilità impiegate sono funzioni lognormali esemplificative, non primarie cone fundamentals misurate. Il rango non superiore a sei descrive la compressione del particolare operatore modellato, non una proprietà universale della visione.
+
+La nota evidenzia un punto metodologico importante: una fusione media dei due canali può cancellare la disparità utile alla profondità. I canali sinistro e destro devono quindi rimanere distinti almeno fino alla fase di corrispondenza stereoscopica. La fattorizzazione \(H_{\rm spec}\otimes H_{\rm spat}\otimes H_{\rm binoc}\) è dichiarata formale, non una fattorizzazione esatta dimostrata.
+
+**Conseguenza per D5–D6:** D5 va descritto come campo radiativo e propagazione; D6 come catena di operatori distinti, non come un unico atto di proiezione. La sequenza può comprendere risposta spettrale, formazione dell'immagine, campionamento, matching e codifica Q6.
+
+### 17.2 PR #1364 e #1369 — campionamento discreto e vincolo di Panum
+
+La PR #1364 propone una regola a otto zone per ciascun occhio e associa la coppia di zone a uno stato di \(T\times T\). La nota riporta che tutti i 64 stati sono raggiunti in un esperimento sintetico con 20.000 punti e che la compatibilità delle zone è più frequente vicino all'orottero che lontano. La regola è però una scelta modellistica; la sua canonicalità resta OPEN.
+
+La PR #1369 confronta tale regola con una quantizzazione Voronoi/Lloyd. La quantizzazione ottimale riequilibra la popolazione del settore 7_L, ma peggiora drasticamente la corrispondenza delle zone vicino all'orottero. Il risultato è un utile controesempio all'idea che la sola compressione statistica renda una discretizzazione percettivamente corretta.
+
+**Conclusione:** la funzione obiettivo per il campionamento deve includere geometria delle corrispondenze e tolleranza fusiva, non soltanto densità dei dati o bilanciamento delle zone. I numeri riportati sono risultati di esperimenti sintetici e dipendono dalla scena, dal modello e dalla regola adottata.
+
+### 17.3 PR #1363 e #1368 — trasporto anisotropo e masse di Hodge
+
+La PR #1363 confronta famiglie finite di pesi uniformi, per-direzione, fattorizzati per lo stesso fattore, dipendenti dall'altro fattore e casuali. I commutatori numerici indicano preservazione della decomposizione \(1+7+7+49\) per le prime famiglie e leakage per le seconde. È un audit computazionale importante, ma il campionamento di cinque famiglie di pesi non prova da solo un teorema universale “se e solo se” per tutte le possibili anisotropie.
+
+La PR #1368 estende il controllo a un Laplaciano di Hodge con prescrizioni di massa. La nota disponibile dichiara risultati sul Laplaciano delle 0-forme e lascia condizionali le forme di grado \(k\geq1\), le matrici di massa non diagonali e la convergenza al continuo.
+
+**Conclusione FEEC:** i risultati computazionali sostengono una congettura strutturale di compatibilità fra fattorizzazione per fattore e preservazione dei settori. Per elevare la congettura a teorema generale occorrono una classe di operatori precisamente definita, ipotesi necessarie e sufficienti, prova simbolica e controesempi certificati fuori classe.
+
+### 17.4 PR #1366 — modello ottico e osservatore ideale
+
+La nota di validazione richiama la ricostruzione pesata dei due canali e la triangolazione stereoscopica. Qualifica correttamente:
+- la fusione lineare come approssimazione di primo ordine in condizioni controllate;
+- i pesi come potenzialmente dipendenti dal segnale/contrasto;
+- la fusione come limitata dal regime di compatibilità, con soppressione e diplopia fuori da esso;
+- il matching come problema di corrispondenza/ottimizzazione, non semplice somma.
+
+Il riferimento bibliografico al modello di osservatore ideale del 2020 deve essere completato con titolo, autori, rivista e DOI prima di essere usato come fonte definitiva. La formulazione \(R_LH_L+R_RH_R=I\) è una condizione di ricostruzione nel modello lineare, non una legge fisiologica universale.
+
+### 17.5 Stato delle PR e regola di integrazione
+
+Riferimenti di lavoro:
+- PR #1363 — trasporto anisotropo: https://github.com/fabianleonaressi95/theorem/pull/1363
+- PR #1364 — mappa campionamento/Q6: https://github.com/fabianleonaressi95/theorem/pull/1364
+- PR #1366 — validazione del modello ottico: https://github.com/fabianleonaressi95/theorem/pull/1366
+- PR #1367 — spettro, luce e ricostruzione Q6: https://github.com/fabianleonaressi95/theorem/pull/1367
+- PR #1368 — massa di Hodge anisotropa: https://github.com/fabianleonaressi95/theorem/pull/1368
+- PR #1369 — campionamento ottimale e Panum: https://github.com/fabianleonaressi95/theorem/pull/1369
+
+Prima del merge, le note e gli audit di queste PR restano branch-local. Il presente dossier ne sintetizza i risultati dichiarati e le limitazioni, senza attribuire loro lo stato PROVED nel registro principale.
