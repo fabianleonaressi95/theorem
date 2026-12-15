@@ -13,6 +13,7 @@ on:
       - "tests/test_q6_spherical_disparity.py"
       - "scripts/audit_q6_sheaf_vision.py"
       - "scripts/audit_q6_d6_sheaf_benchmark.py"
+      - "scripts/audit_q6_d6_four_way_multiseed.py"
       - ".github/workflows/q6-sheaf-binocular-audit.yml"
   pull_request:
     paths:
@@ -31,7 +32,7 @@ permissions:
 jobs:
   sheaf-audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
