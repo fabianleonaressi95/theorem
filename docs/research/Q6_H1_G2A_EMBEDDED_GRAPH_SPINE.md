@@ -68,12 +68,11 @@ For every one of the 240 T168 words, replace each signed letter \(g_r^{\pm1}\) b
 ## 5. Exact audit and reproducibility
 
 Run:
-\[
-\begin{aligned}
-&\text{python scripts/audit\_q6\_g2\_graph\_spine.py}\\
-&\text{python -m unittest tests.test\_q6\_g2\_graph\_spine -v}
-\end{aligned}
-\]
+
+```bash
+python scripts/audit_q6_g2_graph_spine.py
+python -m unittest discover -s tests -p "test_q6_g2_graph_spine.py" -v
+```
 
 The standard-library audit verifies:
 - all 265998 surviving dual vertices are reached;
