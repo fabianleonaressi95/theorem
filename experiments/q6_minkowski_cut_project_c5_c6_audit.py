@@ -48,6 +48,7 @@ def main() -> None:
         "all_internal_edges_sqrt2": np.max(np.abs(np.array(internal_lengths)-math.sqrt(2.0))) < 2e-14,
         "full_reconstruction": max(np.linalg.norm(h - U.T @ (U @ h)) for h in vertices) < 3e-14,
     }
+    checks = {k: bool(v) for k, v in checks.items()}
     result = {
         "status": "PASS" if all(checks.values()) else "FAIL",
         "checks": checks,
