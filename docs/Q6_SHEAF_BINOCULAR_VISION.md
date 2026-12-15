@@ -109,3 +109,8 @@ Esecuzione:
 5. Analizzare spettro e nullità del Laplaciano del fascio per famiglie di connessioni; distinguere il kernel da H^3 del complesso cubicale già studiato.
 
 Non si identifica il kernel del Laplaciano del fascio di grado zero con il 49-dimensionale H^3 del 3-scheletro: sono oggetti di grado, complesso e significato differenti.
+
+
+## Addendum D6 (integrazione successiva)
+
+Il modulo `src/q6_d6_binocular.py` collega le osservazioni continue `(h_L,v_L,h_R,v_R)` alla codifica Q6 e costruisce la connessione sferica di Levi-Civita. Per la semantica concreta degli stalk, le soglie e il benchmark hold-out si veda [Q6_D6_BINOCULAR_SHEAF_INTEGRATION.md](Q6_D6_BINOCULAR_SHEAF_INTEGRATION.md). Il precedente prototipo di rango due resta l'operatore algebrico sottostante; non si devono interpretare i due canali come due recettori oculari.
