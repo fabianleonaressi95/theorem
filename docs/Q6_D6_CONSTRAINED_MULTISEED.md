@@ -46,3 +46,32 @@ The bootstrap quantifies variability across these synthetic datasets and stimuli
 | (L=\delta^\mathsf T\delta\succeq0) | PROVED by construction |
 | Five-seed predictive comparison | NUMERIC |
 | Generalization to human binocular vision | OPEN |
+
+## CI result: five independent synthetic seeds
+
+**Verdict:** `NUMERIC`. The 12-parameter direction-shared model reduces error relative to the 384-parameter edgewise model, but it does not beat either fixed reference.
+
+Mean test errors across five seeds:
+
+| Model | Mean relative depth error | Median relative depth error | Test log-RMSE |
+|---|---:|---:|---:|
+| Ordinary graph | 11.9240% | 8.3363% | 0.169057 |
+| Orthogonal spherical sheaf | 11.9246% | 8.3381% | 0.169053 |
+| Edgewise learned (384 parameters) | 12.1803% | 8.7142% | 0.170564 |
+| Direction-shared learned (12 parameters) | 11.9788% | 8.3860% | 0.169368 |
+
+Hierarchical paired bootstrap (4,000 replicates; resample seeds, then held-out stimuli):
+
+| Difference: shared minus reference | Mean difference | 95% interval |
+|---|---:|---:|
+| vs. edgewise learned | −0.2014 percentage points | [−0.3312, −0.0978] pp |
+| vs. ordinary graph | +0.0548 percentage points | [+0.0319, +0.0802] pp |
+| vs. spherical sheaf | +0.0543 percentage points | [+0.0307, +0.0801] pp |
+
+Thus the constrained parameterization is a reproducible improvement over the over-flexible edgewise fit, but the small difference still favours the ordinary graph and orthogonal spherical sheaf. It is not evidence that learning non-orthogonal maps improves binocular reconstruction.
+
+Validation selected regularization values `[2.0, 0.05, 0.05, 2.0, 0.05]` across the five seeds. The variation itself is worth monitoring; it suggests that the best shrinkage is not stable across these synthetic noise realizations.
+
+The Q6 decomposition remains `64=1+7+7+49`. All 64 Forman blocks are nonzero in the constrained operator; this remains an algebraic operator profile, not a measure of ocular curvature. Human eye-tracking, neural data, and physiological validation were not used.
+
+Full per-seed report: `audits/Q6_D6_CONSTRAINED_MULTISEED.json`.
