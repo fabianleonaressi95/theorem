@@ -127,7 +127,7 @@ result = {
 }
 Path("audits").mkdir(exist_ok=True)
 Path("audits/Q6_ADAPTED_REAL_SPECTRAL_PROJECTORS.json").write_text(
-    json.dumps(result, indent=2, sort_keys=True) + "\\n",
+    json.dumps(result, indent=2, sort_keys=True) + "\n",
     encoding="utf-8"
 )
 print(json.dumps(result, indent=2, sort_keys=True))
