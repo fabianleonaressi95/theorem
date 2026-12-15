@@ -58,11 +58,15 @@ A=0, LATP=6/1750 (0.34%), BASYM=8/1750 (0.46%).
 | BASYM| 0.229% | 0.229% | 0.057% | 0.571% |
 
 Con perturbazioni asimmetriche i settori 7_L/7_R **si
-popolano** — ma sempre in coppie esatte (7_L=7_R): ogni
-attraversamento differenziale fra i due occhi appare
-come una coppia L-only/R-only a step adiacenti (un occhio
-attraversa il bordo uno step prima dell'altro). Non è un
-vincolo: è la struttura temporale degli attraversamenti.
+popolano**. In questo ensemble i conteggi marginali sono
+uguali per ogni traiettoria (ad esempio LATP: 3 eventi
+7_L e 3 eventi 7_R), ma il controllo esplicito degli
+indici temporali trova **zero coppie opposte a passi
+adiacenti**. La distanza minima tra un evento 7_L e un
+evento 7_R è 2–6 passi, quando entrambi sono presenti.
+Quindi l'uguaglianza dei conteggi non autorizza a parlare
+di coppie temporali speculari: è una simmetria aggregata
+del campione scelto.
 
 ### L3 — proiezioni ANOVA su R⁶⁴ (il criterio decisivo)
 
@@ -85,8 +89,12 @@ per gli eventi dinamici è anche quella condizionata a d≠0:
 nel campione corrente V_L e V_R sono circa 7.8–14.3% e
 V_M circa 61.7–79.3%. Questi valori sono descrittivi e
 fragili: il numero di cambi non nulli è soltanto 4–9 per
-traiettoria. V_L=V_R esattamente perché gli
-eventi asimmetrici arrivano in coppie speculari.
+traiettoria. V_L=V_R nei risultati riportati perché gli istogrammi
+marginali L/R hanno energie uguali in questo ensemble;
+il controllo temporale non mostra coppie adiacenti.
+L'uguaglianza ANOVA è quindi una proprietà aggregata
+dei dati campionati, non una legge di accoppiamento
+istantaneo dei due occhi.
 
 ### L4 — risoluzione rinfittita
 
@@ -106,18 +114,22 @@ ma non quantifica una perdita fisiologica generale.
 
 ## Verdetto sulle tre ipotesi
 
-- **H_phys (vincolo fisico)**: **rifiutata come
+- **H_phys (vincolo fisico)**: **non supportata come
   proprietà generale** — perturbazioni e osservatore
-  asimmetrico producono eventi 7_L/7_R non nulli. Resta
-  vera *nei regimi testati al baseline*: correlazione
-  continua ~1.
+  asimmetrico producono eventi 7_L/7_R non nulli nel
+  modello. Non è una confutazione di ogni possibile
+  vincolo fisico: il test riguarda un modello pinhole
+  sintetico e un ensemble finito.
 - **H_geom (geometria)**: **parzialmente confermata** —
-  la baseline mantiene gli occhi correlati; i cambi
-  asimmetrici compaiono solo quando la traiettoria
-  straddle i bordi di banda o l'osservatore è asimmetrico.
+  la baseline mantiene forti correlazioni tra le
+  osservabili; gli eventi asimmetrici compaiono in
+  traiettorie eccentriche e con geometria osservatore
+  asimmetrica. Correlazione non significa identità
+  cinematica né accoppiamento causale.
 - **H_enc (codifica)**: **parzialmente confermata** —
-  la risoluzione rinfittita rivela ~2× eventi mono-occhio;
-  la quantizzazione a 8 zone ne nasconde una frazione.
+  la risoluzione rinfittita rivela più eventi mono-occhio
+  per alcune traiettorie (LATP/LATM: 0.171% → 0.800%);
+  il fattore varia e dipende dal campionamento.
 
 ## Conclusione onesta
 
@@ -129,13 +141,13 @@ ma non quantifica una perdita fisiologica generale.
    artefatto di campionamento** (traiettorie baseline
    simmetriche e rarefatte), con un contributo di
    risoluzione quantizzata.
-3. Il vincolo osservato ha origine **geometrica e di
-   codifica**, non dinamica: stessa palla, stessa
-   fisica, ma il campionamento deve includere
-   traiettorie eccentriche e/o osservatori asimmetrici
-   per popolare i settori singoli.
+3. Nel modello testato, geometria e risoluzione
+   contribuiscono alla popolazione osservata dei settori
+   singoli. Non è identificata una causa fisica generale,
+   né è dimostrato che geometria e codifica siano le
+   sole cause possibili.
 
-Status: **ORIGINE = GEOMETRIA+CODIFICA nel modello sintetico testato —
+Status: **GEOMETRIA+CODIFICA contribuiscono nel modello sintetico testato —
 settori 7_L/7_R popolabili con perturbazioni; risoluzione
 8-zone ne nasconde una frazione**.
 
@@ -143,3 +155,9 @@ settori 7_L/7_R popolabili con perturbazioni; risoluzione
 ## Nota di audit sulla risoluzione L4
 
 La prima implementazione L4 ometteva la divisione della banda angolare esterna e quindi non realizzava la cardinalità dichiarata. La correzione è stata applicata a `scripts/audit_q6_coupling_origin.py` e i risultati L4 in `audits/Q6_COUPLING_ORIGIN.json` sono stati ricalcolati indipendentemente con 7 soglie, 8 bande per occhio e 256 stati binoculari. Il confronto L2→L4 va riferito a questi nuovi valori, non alla precedente tabella a 14 zone.
+
+
+## Controllo temporale 7_L / 7_R
+
+L'audit ora registra gli indici dei passi in cui si verificano gli eventi mono-occhio. I conteggi 7_L e 7_R sono uguali in ciascuna traiettoria, ma non esistono coppie opposte a passi adiacenti. Le distanze minime osservate sono: B=2, LATP=3, LATM=3, OFF=6, BASYM=2 passi. Questo corregge la precedente interpretazione secondo cui gli eventi arriverebbero sempre in coppie adiacenti. È una proprietà aggregata del campione, non una regola temporale.
+
