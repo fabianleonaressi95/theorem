@@ -78,7 +78,7 @@ def refine(edges, ratio):
         out.append(a+(b-a)/ratio); out.append(b)
     return np.array(out[1:-1])  # interior cuts only
 E1 = refine(EDGES_ALL, PHI)      # 7 bands -> 14 zones/eye
-E2 = refine(E1, PSI)             # 13 bands -> 26 zones/eye
+E2 = refine(np.concatenate([[0.0], E1, [np.pi/2]]), PSI)  # split every L1 band; nested L2
 
 def make_phi(edges):
     def f(traj, swap_eyes=False):
@@ -96,12 +96,12 @@ def make_phi(edges):
     return f
 
 PHIS=[make_phi(E0), make_phi(E1), make_phi(E2)]
-NAMES=["L0_64","L1_784","L2_2704"]  # (2K)^2 states
-KVALS=[4,8,14]  # bands -> zones/eye = 2K... wait
+NAMES=["L0_64","L1_256","L2_1024"]
+KVALS=[4,8,16]  # bands -> zones/eye = 2K
 # bands = len(edges)+1; zones/eye = 2*bands
 # E0:4 bands->8 zones; E1:8->16; E2:14->28
 # states = (2*bands)^2: L0=64, L1=256, L2=784
-NAMES=["L0_64","L1_256","L2_784"]
+NAMES=["L0_64","L1_256","L2_1024"]
 
 trajA=simulate([0,0,1.0],[20,0,10],[0,0,30],3.0,
                stage=4,spin_decay=0.5)
@@ -121,19 +121,19 @@ def mi_phase(q,phase):
             if p>0: mi+=p*np.log2(p/(pq[qq]*pp[ph]))
     return float(mi)
 
-def stats(q,phase):
+def stats(q,phase,n_states):
     T=np.zeros((q.max()+1,q.max()+1))
     for a,b in zip(q[:-1],q[1:]): T[a,b]+=1
     sl=float(np.mean(q[1:]==q[:-1]))
     return {"states_visited":int(len(np.unique(q))),
-            "frac_of_space":float(len(np.unique(q))/(q.max()+1)**0 if False else len(np.unique(q))/((2*(len(E0)+1))**2)),
+            "frac_of_space":float(len(np.unique(q))/n_states),
             "self_loop":sl,
             "MI_q_phase":mi_phase(q,phase),
             "_T":T}
 
 res["levels"]={}
 for lv,(nm,f) in enumerate(zip(NAMES,PHIS)):
-    qA=f(trajA); st=stats(qA,phaseA)
+    qA=f(trajA); n_states=(2*(len([E0,E1,E2][lv])+1))**2; st=stats(qA,phaseA,n_states)
     T=st.pop("_T")
     # predict B
     qB=f(trajB)
@@ -156,43 +156,40 @@ for lv,(nm,f) in enumerate(zip(NAMES,PHIS)):
           "predAcc",round(acc,4),"onChg",
           None if acc_c is None else round(acc_c,4))
 
-# ---------- T3: 7_L asymmetry hypotheses ----------------------
-# sector at L0 for A, Am (mirrored), and eye-swapped
+# ---------- T3: 7_L / 7_R asymmetry and eye-swap ----------------
 f0=PHIS[0]
-def sectors(q,K=8):
+def sector_fractions(q,K=8):
     zL,zR=q//K,q%K
-    return np.where((zL>0)&(zR>0),49,np.where(zL>0,7,np.where(zR>0,7,1)))
-qA0=qA if False else f0(trajA)
-qAm=f0(trajAm); qAs=f0(trajA)  # swap via mirrored geom below
-# eye-swap: exchange h sign? emulate by swapping y->-y per eye
-# simplest: compute zones with order reversed
-qAsw=f0(trajA)  # placeholder; do explicit:
-def phi_swap(traj):
-    q=np.zeros(len(traj),dtype=int)
-    for i,s in enumerate(traj):
-        x,y,z=s[:3]; zs=[]
-        for se in (1,-1):   # swapped order
-            ey=se*B/2
-            h=np.arctan2(y-ey,x); v=np.arctan2(z-Z_EYE,x)
-            zs.append(int(np.searchsorted(E0,abs(h))*2+(v>=0)))
-        q[i]=zs[0]*8+zs[1]
-    return q
-qAsw=phi_swap(trajA)
-for lab,qq in (("A",qA0),("Am_mirror",qAm),("A_eyeswap",qAsw)):
-    s=sectors(qq)
-    res.setdefault("T3_asymmetry",{})[lab]={
-     "sector_1":float(np.mean(s==1)),
-     "sector_7":float(np.mean(s==7)),
-     "sector_49":float(np.mean(s==49)),
-     "frac_7L_of_7":float(np.mean((qq//8>0)&(qq%8==0)) /
-                          max(np.mean(s==7),1e-12)) if np.mean(s==7)>0 else 0.0,
+    return {
+      "sector_1":float(np.mean((zL==0)&(zR==0))),
+      "sector_7_L":float(np.mean((zL>0)&(zR==0))),
+      "sector_7_R":float(np.mean((zL==0)&(zR>0))),
+      "sector_49":float(np.mean((zL>0)&(zR>0))),
     }
+
+qA0=f0(trajA)
+qAm=f0(trajAm)
+qB0=f0(trajB)
+qBsw=phi_swap(trajB)
+for lab,qq in (("A",qA0),("Am_mirror",qAm),("B",qB0),("B_eyeswap",qBsw)):
+    res.setdefault("T3_asymmetry",{})[lab]=sector_fractions(qq)
+
+b=sector_fractions(qB0); bs=sector_fractions(qBsw)
+swap_residual=max(abs(b["sector_7_L"]-bs["sector_7_R"]),
+                  abs(b["sector_7_R"]-bs["sector_7_L"]),
+                  abs(b["sector_1"]-bs["sector_1"]),
+                  abs(b["sector_49"]-bs["sector_49"]))
+res["T3_asymmetry"]["eye_swap_exchange_check"]={
+ "passed":bool(swap_residual<1e-12),
+ "max_abs_residual":float(swap_residual),
+ "nontrivial_7_mass":bool((b["sector_7_L"]+b["sector_7_R"])>0),
+ "interpretation":"eye swap exchanges 7_L and 7_R labels; it does not create physical mass or prove a physiological asymmetry"
+}
 res["T3_asymmetry"]["note"]=(
- "H1 dynamics: mirrored traj still no 7_L -> not "
- "launch asymmetry; H2 geometry: eye-swap moves mass "
- "between 7_L/7_R -> labeling convention contributes; "
- "H3 sampling: single trajectory family under-covers "
- "state space (only ~8% visited at L0)")
+ "The centered trajectory A is mirror-symmetric, so its eye-swap is not a discriminating biological test. "
+ "Trajectory B is checked with separate 7_L and 7_R labels; the swap must exchange these fractions exactly. "
+ "A nonzero exchange is a label covariance check, not evidence that the observer's physiology is asymmetric."
+)
 
 res["verdict"]={
  "refinement":"phi/psi-derived thresholds implemented "
@@ -201,9 +198,8 @@ res["verdict"]={
  "prediction":"Markov predictor evaluated on hold-out "
    "traj B at all levels -- see levels.*.pred_B_*",
  "self_loop":"refinement effect measured per level",
- "asymmetry":"7_L absence tested under mirror + "
-   "eye-swap -> see T3_asymmetry",
- "honest":"L2 has 784 states -- likely too sparse for "
+ "asymmetry":"separate 7_L/7_R fractions and exact eye-swap label exchange -> see T3_asymmetry",
+ "honest":"L2 has 1024 states -- likely too sparse for "
    "1500-sample trajectories; sparsity itself is a "
    "finding about required state-space vs data",
  "status":"multiscale experiment run; predictive "
