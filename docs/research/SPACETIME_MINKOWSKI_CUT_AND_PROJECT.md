@@ -1,306 +1,124 @@
-# D3–D4: spazio-tempo di Minkowski e costruzioni cut-and-project
+# Crosswalk D3–D4: Minkowski, golden cut-and-project e Q6
 
-**Versione:** 1.0  
 **Data:** 2026-12-15  
-**Stato:** SPECIFICA MATEMATICA E PROGRAMMA DI RICERCA — non nuova teoria gravitazionale  
-**Documento padre:** `PHYSICS_METAPHYSICS_D1_D6_Q6_ARCHITECTURE.md`  
-**Fondazioni:** `FOUNDATIONS_AXIOMS_D0_D3.md`
+**Funzione:** indice di raccordo e controllo delle dipendenze; non ripete né sostituisce le schede già integrate.  
+**Stato:** risultati finiti esistenti identificati; ponte dinamico/continuum ancora aperto.
 
-## 0. Obiettivo e separazione dei formalismi
+## 1. Correzione terminologica essenziale
 
-Questo documento sviluppa due strutture che devono essere tenute distinte ma che possono dialogare:
+Nel repository la parola **Minkowski** è usata in almeno due sensi distinti:
 
-1. **Minkowski:** geometria lorentziana dello spazio-tempo fisico relativistico, con struttura causale.
-2. **Cut-and-project:** costruzione geometrica discreta ottenuta proiettando un reticolo di uno spazio ambiente su uno spazio fisico, selezionando i punti mediante una finestra nello spazio interno.
+1. **Immersione di Minkowski di un campo numerico:** mappa reale ottenuta dalle immersioni archimedee di un campo, ad esempio (\mathbb Q(\zeta_{30})\hookrightarrow\mathbb R^8\). È il senso usato nel certificato ciclotomico C5/C6 della PR #1373.
+2. **Spazio-tempo di Minkowski:** spazio affine quadridimensionale con metrica lorentziana, ad esempio (\eta=\operatorname{diag}(1,-1,-1,-1)\). È il senso relativistico sviluppato nelle schede T163 e T169.
 
-Il cut-and-project standard è formulato in uno spazio euclideo ambiente. Non è automaticamente una proiezione nello spazio-tempo di Minkowski. L'identificazione dello spazio interno con il tempo, con una dimensione nascosta, con D5 o D6 richiederebbe una struttura e una dimostrazione aggiuntive.
+I due usi non sono intercambiabili. Una immersione di Minkowski di un campo numerico non introduce di per sé tempo fisico, causalità o segnatura lorentziana.
 
-La relazione proposta in questa ricerca è quindi una **interfaccia tra geometria continua e codifica discreta**, non un'identità tra i due formalismi.
+Anche **cut-and-project** ha due livelli da non confondere:
+- la decomposizione ortogonale finita (\mathbb R^6=E_\parallel\oplus E_\perp) applicata ai 64 vertici Q6;
+- un model set infinito ottenuto da un reticolo, una finestra interna e le condizioni standard di irriducibilità/iniettività e regolarità.
 
-## 1. D3: dal piano affine allo spazio affine
+Il primo è già costruito per Q6; il secondo richiede le proprie ipotesi e non è dimostrato dalla sola enumerazione dei 64 stati.
 
-Sia (A) uno spazio affine reale tridimensionale modellato su (V\cong\mathbb R^3). Senza un prodotto interno, (A) consente di definire rette, piani, parallelismo e combinazioni affini, ma non lunghezze o angoli.
+## 2. Mappa dei risultati già presenti nel repository
 
-Scegliendo un prodotto interno positivo definito (h) su (V), si ottiene una geometria euclidea spaziale:
-
-\[
-h:V\times V\to\mathbb R,\qquad h(v,v)>0\quad(v\ne0).
-\]
-
-La distanza è (d(p,q)=\sqrt{h(\overrightarrow{pq},\overrightarrow{pq})}). La scelta di (h) è una struttura aggiunta; non è conseguenza della sola dimensione affine 3.
-
-## 2. D4: varietà spazio-temporale lorentziana
-
-### 2.1 Definizione
-
-Uno spazio-tempo relativistico classico è modellato da una varietà differenziabile quadridimensionale (M), dotata di una metrica lorentziana (g) di segnatura ((-+++)) (convenzione qui adottata):
-
-\[
-(M,g),\qquad \dim M=4,\qquad \operatorname{sign}(g)=(-,+,+,+).
-\]
-
-In coordinate inerziali di Minkowski:
-
-\[
-ds^2=g_{\mu\nu}dx^\mu dx^\nu
-=-c^2dt^2+dx^2+dy^2+dz^2.
-\]
-
-La coordinata temporale non è una quarta direzione euclidea: il segno distinto della metrica determina la struttura causale.
-
-### 2.2 Intervallo e classificazione causale
-
-Per una separazione infinitesima o, in Minkowski, tra eventi:
-
-\[
-\Delta s^2=-c^2\Delta t^2+\Delta x^2+\Delta y^2+\Delta z^2.
-\]
-
-- **timelike:** (\Delta s^2<0);
-- **null/lightlike:** (\Delta s^2=0);
-- **spacelike:** (\Delta s^2>0).
-
-Il cono di luce separa le direzioni causalmente accessibili da quelle non accessibili a un osservatore/ evento secondo la struttura lorentziana. La scelta del verso futuro richiede un'orientazione temporale (time orientation), ulteriore struttura globale.
-
-Per una curva (\gamma(\lambda)), il carattere causale è determinato da (g(\dot\gamma,\dot\gamma)). Per una curva timelike parametrizzata dal tempo proprio (\tau):
-
-\[
-c^2d\tau^2=-ds^2
-\]
-
-con la convenzione ((-+++)).
-
-### 2.3 Trasformazioni di Lorentz
-
-Le trasformazioni lineari inerziali che preservano la forma quadratica di Minkowski appartengono al gruppo di Lorentz:
-
-\[
-\Lambda^T\eta\Lambda=\eta,
-\qquad
-\eta=\operatorname{diag}(-1,1,1,1).
-\]
-
-Le trasformazioni di Lorentz preservano l'intervallo e i coni di luce, non le coordinate temporali e spaziali separatamente. Le trasformazioni di Poincaré aggiungono le traslazioni.
-
-### 2.4 Dalla relatività speciale alla geometria curva
-
-Minkowski è il modello piatto. In relatività generale la metrica (g_{\mu\nu}(x)) può variare con la posizione e la curvatura è descritta dalla connessione e dal tensore di Riemann. Le equazioni di Einstein, nella convenzione usuale, sono:
-
-\[
-G_{\mu\nu}+\Lambda g_{\mu\nu}
-=\frac{8\pi G}{c^4}T_{\mu\nu}.
-\]
-
-Questa equazione è una legge fisica del modello relativistico generale, non una conseguenza degli assiomi D0–D3. Richiede il principio fisico di accoppiamento tra geometria e tensore energia-impulso.
-
-## 3. D3 e D4: che cosa viene mantenuto e che cosa cambia
-
-| Struttura | D3 euclideo | D4 Minkowski |
+| Riferimento | Risultato già formalizzato | Limite esplicito |
 |---|---|---|
-| Dimensione | 3 | 4 |
-| Metrica | positiva definita | lorentziana |
-| Norma | positiva per ogni vettore non nullo | può essere positiva, negativa o nulla |
-| Causalità | non intrinseca | definita dai coni di luce |
-| Simmetrie lineari | ortogonali (O(3)) | Lorentz (O(1,3)) |
-| Invariante fondamentale | distanza euclidea | intervallo lorentziano |
-| Interpretazione | spazio | spazio-tempo |
+| T129 | Frame aureo esatto (6D\to3D_\parallel\oplus3D_\perp), mappa di forma calibrata | Calibrazione fisica e limite di raffinamento OPEN |
+| T161 | Finestra interna come proiezione del cubo centrato; zonotopo/triacontaedro rombico con 32 vertici, 60 spigoli, 30 facce | Isomorfismo IVM/FCC non provato; ponte lorentziano condizionale |
+| T163 | Selezione di una direzione interna (\hat c=(1,1,2)/\sqrt6), frame (4\times6), metrica (\eta=\mathrm{diag}(1,-1,-1,-1)), 60 4-celle e 1440 4-simplessi | Il complesso è ramificato, non una 4-varietà |
+| T169 | Link globali (SL(2,\mathbb C)), trasporto (SO^+(1,3)), torsione/curvatura sulle 240 facce e identità di Bianchi sui 160 cubi | Nessuna azione variazionale o limite continuo; persiste l'ostruzione di varietà |
+| T113-G | Teorema di isotropia per tensori simmetrici invarianti sotto gruppi con azione appropriata | L'isotropia del modello completo dipende dalla simmetria effettiva di reticolo, finestra e interazioni |
+| PR #1373 | Certificati Q6 (6D\to3D+3D) e azioni ciclotomiche C5/C6 su modulo di rango 8 | Il modulo ciclotomico di rango 8 non è il modulo booleano Q6 di rango 6; nessuna mappa ai 49 modi |
 
-Una sezione spaziale a tempo costante in coordinate inerziali di Minkowski eredita la metrica euclidea (dx^2+dy^2+dz^2). Questa è una struttura indotta nel caso standard; in uno spazio-tempo generale, la geometria delle ipersuperfici spaziali dipende dalla foliazione scelta.
+Riferimenti sorgente:
+- [T129 — Q6 cut-and-project shape map](../../theorems/T129-q6-cut-project-purcell-shape-map.md)
+- [T161 — Q6 golden zonotope e lift lorentziano](../../theorems/T161-q6-ivm-rhombic-triacontahedron-lorentzian-spin-lift.md)
+- [T163 — Q6 Lorentzian 4-complex](../../theorems/T163-q6-golden-cut-project-lorentzian-4complex.md)
+- [T169 — Lorentzian (SL(2,\mathbb C)) Cartan links](../../theorems/T169-q6-lorentzian-sl2c-cartan-links.md)
+- [T113-G — cut-and-project symmetry/isotropy](../../theorems/T113G-cut-project-symmetry-rank-two-isotropy.md)
+- [PR #1373 — Minkowski cut-and-project icosaedrale Q6: 6D → 3D + 3D](https://github.com/fabianleonaressi95/theorem/pull/1373)
+- [Sintesi RGS 4D–6D–3D, Cartan e teleparallelismo](../../research/RGS_4D6D3D_RC_TELEPARALLEL_CUT_PROJECT_SYNTHESIS_2026-11-27.md)
 
-## 4. Cut-and-project: definizione standard
+## 3. Cosa ha già una certificazione e cosa no
 
-### 4.1 Spazio ambiente e decomposizione
+### 3.1 Frame aureo 6D
 
-Sia (E=\mathbb R^N) uno spazio euclideo ambiente, con decomposizione ortogonale:
+Con (\varphi=(1+\sqrt5)/2) e (\varphi'=(1-\sqrt5)/2), il frame di T129/T161 costruisce due 3-piani ortogonali. Per la convenzione documentata:
+- 64 vertici Q6;
+- 192 spigoli;
+- lunghezza proiettata (\sqrt2) per ogni spigolo in entrambi i settori;
+- ricostruzione (6D\) da (3D_\parallel+3D_\perp);
+- finestra (W=P_\perp([-1/2,1/2]^6)), con involucro zonotopico a 32 vertici.
 
-\[
-E=E_{\parallel}\oplus E_{\perp},
-\qquad
-\dim E_{\parallel}=d,
-\qquad
-\dim E_{\perp}=N-d.
-\]
+Le identità di ortogonalità e ricostruzione discendono dalle matrici normalizzate. I controlli implementativi usano aritmetica floating-point con tolleranze; la classificazione del documento sorgente distingue le identità algebriche dai residui numerici.
 
-Le proiezioni ortogonali sono:
+### 3.2 Il passaggio 6D→4D non sceglie il tempo dalla fisica
 
-\[
-\pi_{\parallel}:E\to E_{\parallel},
-\qquad
-\pi_{\perp}:E\to E_{\perp}.
-\]
+T163 sceglie una direzione interna tramite una regola riproducibile di non degenerazione: (c=(1,1,2)). La mette come prima coordinata e assegna esplicitamente la segnatura lorentziana. È una costruzione finita ben definita, ma la scelta è una **gauge/ansatz geometrica**, non una derivazione di un tempo fisico privilegiato da equazioni di campo o da un osservabile torsionale.
 
-Sia (\Gamma\subset E) un reticolo pieno (lattice) di rango (N), e sia (W\subset E_{\perp}) una finestra, tipicamente compatta e con interno non vuoto.
+T169 costruisce poi una connessione discreta (SL(2,\mathbb C)) sulle 192 connessioni orientate. Il suo risultato è più forte di un semplice disegno lorentziano, ma rimane sul carrier ramificato di T163.
 
-### 4.2 Insieme modello
+### 3.3 Ostacolo topologico globale
 
-Il modello cut-and-project associato è:
+Nel 4-scheletro cubico di Q6:
+- 60 celle coordinate 4D;
+- 160 facce coordinate 3D;
+- ogni 3-faccia è incidente a 3 celle 4D.
 
-\[
-\boxed{
-\Lambda(W)=
-\{\pi_{\parallel}(\gamma):
-\gamma\in\Gamma,\;
-\pi_{\perp}(\gamma)\in W\}.
-}
-\]
+Per una 4-varietà PL senza bordo, una faccia di codimensione uno deve avere il link locale compatibile con una varietà (nel caso interno, incidenza bilaterale). Il conteggio a tre incidenze segnala la ramificazione. La triangolazione conforme di Freudenthal non rimuove questa ostruzione.
 
-La proiezione fisica seleziona le posizioni; la proiezione interna decide quali punti del reticolo vengono ammessi dalla finestra.
+Quindi non si deve descrivere il carrier T163/T169 come uno spazio-tempo liscio o come una 4-varietà già ottenuta. Serve una risoluzione/gluing/quotient dimostrato e compatibile con le connessioni.
 
-Condizioni standard importanti:
-- (\pi_{\parallel}|_{\Gamma}) è iniettiva, per evitare collisioni di punti reticolari distinti nella proiezione fisica;
-- (\pi_{\perp}(\Gamma)) è densa in (E_{\perp}), condizione tipica per ottenere insiemi modello non periodici;
-- per un modello set regolare, (W) è compatta, è la chiusura del proprio interno e il suo bordo ha misura di Haar nulla.
+## 4. Il ramo ciclotomico C5/C6 è distinto
 
-La scelta di finestra aperta/chiusa e il trattamento dei punti sul bordo vanno dichiarati. Le proprietà di uniformità, ripetitività e diffrazione richiedono ipotesi ulteriori e non sono tutte automatiche dalla formula.
+PR #1373 contiene anche un certificato integrale sul modulo (\mathbb Z[\zeta_{30}]), di rango (\varphi(30)=8):
+- (G_5=C^6), ordine 5;
+- (G_6=C^5), ordine 6;
+- le due azioni commutano e il prodotto ha ordine 30;
+- la loro immersione reale è in (\mathbb R^8=\mathbb R^2\oplus\mathbb R^6).
 
-### 4.3 Interpretazione
+Questo risultato è **EXACT_CERTIFICATE** per le identità matriciali intere sul modulo ciclotomico; i residui dell'immersione reale sono **NUMERIC**. Non costituisce una rappresentazione già costruita sul modulo booleano Q6 di rango 6, né sul settore misto di dimensione 49. Inoltre la decomposizione (2+6) ciclotomica è distinta dalla decomposizione aurea (3+3).
 
-Il cut-and-project produce insiemi discreti e spesso aperiodici nello spazio fisico, pur partendo da un reticolo periodico in uno spazio di dimensione superiore. Il termine «proiezione» qui ha un significato matematico preciso: non è una metafora dell'osservazione ottica né la mappa di misura D6.
+## 5. Relazione con D0–D6
 
-La finestra interna è un criterio di selezione geometrica. Non è, senza ulteriori postulati, una variabile temporale, una memoria, una coscienza o un campo fisico nascosto.
+Il raccordo coerente con l'architettura è:
 
-## 5. Esempio canonico: catena di Fibonacci
+- **D3:** geometria spaziale euclidea (E_\parallel\cong\mathbb R^3), quando è assegnato il prodotto interno;
+- **D4:** costruzione lorentziana finita T163/T169, con la riserva che il carrier non è ancora una 4-varietà;
+- **D5:** campi propaganti definiti su una geometria spazio-temporale adeguata; l'ottica geometrica può associare raggi a geodetiche nulle sotto le sue ipotesi, ma non è una conseguenza della sola proiezione Q6;
+- **D6:** operatore osservativo/di misura che campiona e codifica; non coincide con la proiezione interna del cut-and-project.
 
-Un esempio illustrativo in (E=\mathbb R^2) parte da un reticolo quadrato (\Gamma=\mathbb Z^2), scegliendo due direzioni non commensurabili come spazio fisico e interno. Una finestra intervallare nello spazio interno seleziona i punti del reticolo le cui coordinate interne cadono nell'intervallo; la proiezione dei punti selezionati sulla retta fisica genera una catena di punti con due spaziature, che nel caso canonico possono essere associate a lunghezze in rapporto aureo.
+Il cut-and-project aureo fornisce qui una geometria fisica/interna e una finestra. Non dimostra da solo propagazione luminosa, misura o decoder Q6.
 
-Per evitare ambiguità, la costruzione effettiva deve dichiarare:
-- i versori unitari (e_{\parallel},e_{\perp});
-- la convenzione di proiezione;
-- la finestra (W) e la sua traslazione;
-- la regola per i punti di bordo;
-- la normalizzazione delle lunghezze.
+## 6. Prossimi problemi non duplicativi
 
-Il rapporto aureo non è prodotto da qualsiasi finestra o qualsiasi orientazione: è legato alla scelta specifica della pendenza irrazionale/rotazione e della finestra canonica.
+L'attività nuova dovrebbe concentrarsi sui raccordi ancora aperti, non riscrivere il frame aureo:
 
-## 6. Interfaccia possibile tra Minkowski e cut-and-project
+1. **Risoluzione della ramificazione T163:** costruire un complesso risolto o un thickening PL e dimostrare la compatibilità dei link, delle facce e della connessione T169.
+2. **Origine del tempo:** sostituire la selezione geometrica (c=(1,1,2)) con una regola derivata da un osservabile indipendente, ad esempio il trace torsionale già previsto nella sintesi RGS, e testare stabilità rispetto a gauge, base e permutazioni.
+3. **Cut-and-project dinamico:** definire (W_t), il reticolo o un campo evolutivo, e provare covarianza rispetto alla foliazione scelta; non chiamare dinamica una famiglia statica di finestre.
+4. **Ponte 49:** costruire una mappa equivarante dal settore (U_L^0\otimes U_R^0) verso funzioni o dati sulla finestra interna, con kernel, immagine e rango esatti. Non identificare 49 con le tre coordinate interne.
+5. **D5/D6:** specificare campo, propagatore, sensore e operatore di campionamento; poi confrontare la ricostruzione con baseline e test indipendenti.
 
-I due formalismi possono essere messi in relazione in più modi, ma nessuno è automatico.
+## 7. Registro epistemico
 
-### Opzione A — reticolo spaziale su una sezione temporale
-
-Si fissa una foliazione o una sezione spaziale (\Sigma_t\) dello spazio-tempo. Su una rappresentazione spaziale euclidea di (\Sigma_t) si costruisce un cut-and-project:
-
-\[
-\Lambda_t(W)\subset\Sigma_t.
-\]
-
-La dipendenza da (t) può essere introdotta da una famiglia di finestre (W_t), da una deformazione del reticolo o da una dinamica esplicita. Senza una legge per (W_t) o per il reticolo, la sequenza di insiemi è solo una famiglia cinematica, non una dinamica fisica.
-
-### Opzione B — campionamento discreto di campi continui
-
-Un campo fisico (\Phi(x,t)) può essere campionato sui punti di un insieme modello:
-
-\[
-D_t=\{\Phi(x,t):x\in\Lambda_t(W)\}.
-\]
-
-Questo definisce un operatore di campionamento. Per ricostruire il campo servono condizioni su regolarità, densità di campionamento, banda/spettro e geometria dei punti. Non ogni insieme cut-and-project è automaticamente un campionamento stabile o completo.
-
-### Opzione C — embedding in uno spazio-tempo di dimensione superiore
-
-Si potrebbe postulare un ambiente (\mathcal E\) con una forma bilineare e una decomposizione in sottospazi, uno dei quali ha firma lorentziana. Questo è un nuovo modello, non il cut-and-project euclideo standard. Occorre definire:
-- firma della forma bilineare;
-- reticolo compatibile con tale struttura;
-- proiezioni e loro continuità;
-- causalità sul sottospazio fisico;
-- dinamica e osservabili;
-- condizioni che evitino instabilità o direzioni temporali multiple.
-
-Non si deve trasferire la formula euclidea standard in un ambiente lorentziano senza dimostrare che la costruzione è matematicamente ben definita.
-
-## 7. Collegamento prudente con Q6 e con D5–D6
-
-Q6 può essere studiato come codifica finita o quantizzatore applicato a:
-- configurazioni di campi campionati su (\Lambda(W));
-- classi di simmetria del pattern;
-- coppie di osservazioni o canali;
-- stati di un automa dinamico definito separatamente.
-
-Per esempio, una mappa candidata sarebbe:
-
-\[
-\mathcal C:\;\mathcal D(\Lambda(W))\to T\times T,
-\qquad |T|=8.
-\]
-
-Ma la definizione di tale mappa, la sua stabilità e la sua capacità predittiva sono problemi empirici e computazionali distinti. La decomposizione (64=1+7+7+49) rimane un fatto lineare esatto sullo spazio delle funzioni su (T\times T); non è una conseguenza automatica del cut-and-project.
-
-D5 può descrivere il campo luminoso o elettromagnetico che viene valutato/campionato; D6 può descrivere il rivelatore e la mappa che converte l'interazione in dati. Il pattern cut-and-project può definire una griglia o un insieme di campionamento, ma non sostituisce né la propagazione né la misura.
-
-## 8. Programma di verifica computazionale
-
-### Test CP-1 — geometria esatta
-- scegliere (N,d,\Gamma,E_{\parallel},E_{\perp},W);
-- verificare rango e base del reticolo;
-- verificare l'iniettività della proiezione fisica sul sottoinsieme finito enumerato;
-- enumerare i punti ammessi e conservare coordinate fisiche/interne;
-- trattare esplicitamente i punti sul bordo.
-
-### Test CP-2 — periodicità e statistiche
-- verificare se esistono periodi non banali nel campione;
-- distinguere periodicità del campione finito da aperiodicità matematica dell'insieme infinito;
-- misurare distribuzioni di spaziature e autocorrelazioni;
-- non inferire diffrazione pura-point da un grafico finito.
-
-### Test CP-3 — campionamento di campi
-- definire un campo sintetico con spettro noto;
-- campionarlo su reticolo regolare e su model set;
-- confrontare errore di ricostruzione e stabilità rispetto a rumore;
-- variare finestra, orientazione, densità e banda;
-- confrontare con baseline e split indipendenti.
-
-### Test CP-4 — interfaccia Minkowski
-- fissare una foliazione e una metrica lorentziana;
-- definire le sezioni spaziali;
-- costruire il pattern su ciascuna sezione;
-- specificare una legge temporale per reticolo/finestra/campo;
-- verificare covarianza o dichiarare esplicitamente la dipendenza dalla foliazione.
-
-### Test CP-5 — decoder Q6
-- preregistrare la mappa dai dati del pattern alle due etichette (T);
-- congelare feature, normalizzazione, PCA/quantizzatore e soglie sul training;
-- testare su semi/configurazioni non visti;
-- riportare copertura 8/8 per canale, copertura 64/64 per coppia, distribuzione, stabilità e prestazioni rispetto a baseline;
-- non forzare la suriettività.
-
-## 9. Registro epistemico
-
-| Affermazione | Stato |
+| Risultato | Stato corretto |
 |---|---|
-| metrica di Minkowski con firma ((-+++)) e intervallo invariato da Lorentz | **PROVED** (algebra lineare) |
-| classificazione timelike/null/spacelike | **DEFINIZIONE esatta** |
-| relatività generale come teoria geometrica con equazioni di Einstein | **MODELLO FISICO standard** |
-| formula cut-and-project | **DEFINIZIONE esatta** |
-| proprietà di un model set regolare sotto ipotesi dichiarate | **CONDITIONAL / risultati standard** |
-| rapporto aureo in ogni cut-and-project | **FALSO** |
-| identificazione dello spazio interno con il tempo | **OPEN / non automatica** |
-| cut-and-project come modello di D6 | **FALSO senza ulteriore mappa** |
-| derivazione di Q6 dal cut-and-project | **OPEN** |
-| dinamica fisica di finestre/reticoli nel tempo | **OPEN finché non specificata** |
+| Golden frame (6D\to3D+3D), ortogonalità e ricostruzione | **EXACT** (identità algebriche) |
+| 64 vertici, 192 spigoli, proiezioni di lunghezza (\sqrt2) | **EXACT** per il carrier finito e la convenzione fissata |
+| Finestra cubica proiettata / zonotopo 32-60-30 | **EXACT** come costruzione geometrica finita |
+| Model set infinito e proprietà di patch/diffrazione | **CONDITIONAL** sulle ipotesi del cut-and-project |
+| Frame Lorentziano T163 | **EXACT finite construction**, ma scelta temporale **MODEL/GAUGE** |
+| Connessione (SL(2,\mathbb C)), torsione/curvatura T169 | **NUMERICALLY AUDITED finite construction** |
+| Carrier come 4-varietà lorentziana | **OPEN / attualmente ostacolato** |
+| Tempo fisico derivato da torsione | **OPEN** |
+| Limite continuo/azioni di campo/Sakharov | **OPEN** |
+| Mappa del settore 49 alla finestra | **OPEN** |
+| C5×C6 sul modulo ciclotomico rango 8 | **EXACT_CERTIFICATE** |
+| Trasferimento di C5×C6 al Q6 booleano e ai 49 modi | **OPEN** |
 
-## 10. Conclusione
+## 8. Sintesi
 
-Minkowski e cut-and-project forniscono due strumenti complementari ma non intercambiabili:
+Il lavoro precedente ha già realizzato molto più di una proposta generica: esiste una catena concreta **T129 → T161 → T163 → T169**, dal frame aureo 6D alla connessione lorentziana discreta. PR #1373 ha inoltre separato e certificato il ramo ciclotomico C5/C6.
 
-\[
-\boxed{
-\text{D3: geometria spaziale}
-\quad\longrightarrow\quad
-\text{D4: geometria lorentziana e causalità}
-}
-\]
-
-e, su una sezione spaziale o su un ambiente euclideo specificato,
-
-\[
-\boxed{
-\text{reticolo in }E
-\quad\xrightarrow{\text{finestra interna + proiezione}}
-\quad
-\text{insieme discreto in }E_{\parallel}.
-}
-\]
-
-Il primo descrive intervalli e causalità dello spazio-tempo; il secondo genera strutture discrete e potenzialmente aperiodiche. Il ponte scientifico da sviluppare è l'uso controllato di pattern cut-and-project come griglie o campionamenti di campi fisici definiti su uno spazio-tempo, mantenendo esplicite la foliazione, la dinamica e la mappa osservativa.
-
-Nessuna identificazione ontologica o fisica ulteriore è assunta senza un modello e un test.
+La questione scientifica ora non è ripetere Minkowski o cut-and-project in generale. È risolvere la ramificazione del 4-complex, derivare fisicamente la direzione temporale, e costruire i ponti mancanti verso i 49 modi e verso D5/D6. Nessuno di questi passaggi va dichiarato dimostrato prima dei relativi certificati.
