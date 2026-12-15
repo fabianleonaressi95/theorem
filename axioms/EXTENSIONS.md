@@ -117,3 +117,24 @@ Punti → Identità → Distanza → Tempo → Evento → Spazio-tempo
    o controesempio.
 3. Nessuna estensione può modificare retroattivamente
    AX-POINT-001: l'assioma resta `∃ x ∈ U : Point(x)`.
+
+
+## Mappa D1–D6 — livelli geometrici, fisici e osservativi
+
+Il dossier docs/research/SIX_LEVEL_GEOMETRIC_INFORMATIONAL_FRAMEWORK.md esplicita una convenzione a sei livelli. Questa mappa è una **organizzazione di ricerca**, non una nuova sequenza di assiomi già attivi.
+
+| Livello | Contenuto | Prerequisito / stato |
+|---|---|---|
+| Fondazione | AX-POINT-001: esistenza di almeno un punto | Attivo; non implica pluralità o dimensione |
+| D1 | Retta affine / una dimensione spaziale | Richiede almeno due punti distinti e struttura affine |
+| D2 | Piano affine / due dimensioni spaziali | Richiede due direzioni indipendenti |
+| D3 | Spazio affine tridimensionale | Richiede tre direzioni indipendenti; metrica da aggiungere |
+| D4 | Tempo e spazio-tempo lorentziano | Estensione relativistica con metrica e causalità |
+| D5 | Campo elettromagnetico, luce e propagazione | Campo sullo spazio-tempo; non è una coordinata extra standard |
+| D6 | Proiezione, misura e rappresentazione | Operatore di osservazione/problema inverso; non è una coordinata extra standard |
+
+D5 e D6 sono per ora livelli funzionali. Un'eventuale interpretazione come quinta e sesta coordinata geometrica richiede una costruzione separata di fibre, carte, transizioni e metrica. Non si aggiungono implicitamente a EXT-REL-001.
+
+La relazione modello è \(\mathcal O_\theta=\Pi_\theta\circ\mathcal T\), con \(\mathcal T\) che descrive generazione/trasporto del segnale e \(\Pi_\theta\) l'acquisizione dipendente dall'osservatore. La ricostruibilità va verificata tramite nucleo, rango, identificabilità e stabilità.
+
+La connessione con Q6, in particolare la decomposizione \(64=1+7+7+49\) e l'ipotesi dei due canali binoculari, resta **OPEN**. Il dossier binoculare esistente contiene anche una struttura 6+7/42 distinta: non fonderle senza una mappa certificata.
