@@ -1,0 +1,133 @@
+{
+  "t1_zeckendorf_1_13": {
+    "reps": {
+      "1": [
+        1
+      ],
+      "2": [
+        2
+      ],
+      "3": [
+        3
+      ],
+      "4": [
+        1,
+        3
+      ],
+      "5": [
+        5
+      ],
+      "6": [
+        1,
+        5
+      ],
+      "7": [
+        2,
+        5
+      ],
+      "8": [
+        8
+      ],
+      "9": [
+        1,
+        8
+      ],
+      "10": [
+        2,
+        8
+      ],
+      "11": [
+        3,
+        8
+      ],
+      "12": [
+        1,
+        3,
+        8
+      ],
+      "13": [
+        13
+      ]
+    },
+    "single_term_set": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      13
+    ],
+    "multi_term_set": [
+      4,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12
+    ],
+    "G_F_equals_single_term": true,
+    "G_Z_equals_multi_term": true,
+    "verdict": "EXACT: the deck's G_F/G_Z split in [1,13] is exactly single-term vs multi-term Zeckendorf. It is a restatement, not yet a Q6 link."
+  },
+  "t2a_numerology": {
+    "abs_G_F": 6,
+    "dim_Q6": 6,
+    "abs_G_Z": 7,
+    "sector_size": 7,
+    "note": "6 and 7 coincide with Q6 dimension and sector size \u2014 necessary but not sufficient for a link"
+  },
+  "t2b_zeckendorf_0_63": {
+    "weight_histogram": {
+      "0": 1,
+      "1": 9,
+      "2": 26,
+      "3": 23,
+      "4": 5
+    },
+    "only_small_fib_count": 7,
+    "uses_big_fib_count": 56,
+    "target_partition": "1 + 7 + 7 + 49",
+    "verdict": "No Zeckendorf-weight or low/high split of 0..63 reproduces {1,7,7,49}; the coincidence is at the level of counts 6 and 7 only"
+  },
+  "t2c_trigrams_1_8": {
+    "zeckendorf_weights": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 2,
+      "5": 1,
+      "6": 2,
+      "7": 2,
+      "8": 1
+    },
+    "states_by_weight": {
+      "1": [
+        1,
+        2,
+        3,
+        5,
+        8
+      ],
+      "2": [
+        4,
+        6,
+        7
+      ]
+    },
+    "partition_sizes": [
+      3,
+      5
+    ],
+    "target": "1 + 7 for one T factor",
+    "verdict": "weight split gives [3, 5], not 1+7"
+  },
+  "t3_gf_subsets": {
+    "valid_nonconsecutive_subsets": 21,
+    "distinct_sums": 21,
+    "max_sum": 20,
+    "needed_to_index_8_trigrams": 8,
+    "verdict": "G_F supports only 21 distinct Zeckendorf sums (max 20) \u2014 cannot index 8 trigram states plus a distinguished reference"
+  },
+  "overall": "M8 Fibonacci-Q6: the G_F/G_Z partition is EXACTLY the single/multi-term Zeckendorf split of [1,13]. The link to Q6 sectors rests on count coincidences (6=dim, 7=sector) with no canonical map: T3 shows G_F cannot even index the 8 trigram states under Zeckendorf constraints. Status: CONDITIONAL \u2014 requires an explicit proposed map before any further claim."
+}
