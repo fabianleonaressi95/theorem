@@ -384,7 +384,7 @@ La nota evidenzia un punto metodologico importante: una fusione media dei due ca
 
 ### 17.2 PR #1364 e #1369 — campionamento discreto e vincolo di Panum
 
-La PR #1364 propone una regola a otto zone per ciascun occhio e associa la coppia di zone a uno stato di \(T\times T\). La nota riporta che tutti i 64 stati sono raggiunti in un esperimento sintetico con 20.000 punti e che la compatibilità delle zone è più frequente vicino all'orottero che lontano. La regola è però una scelta modellistica; la sua canonicalità resta OPEN.
+La PR #1364 propone una regola a otto zone per ciascun occhio e associa la coppia di zone a uno stato di \(T\times T\). L'audit del JSON registra 63 stati raggiunti su 64 e surjective=false, mentre la nota Markdown dichiara erroneamente 64/64: la suriettività non è quindi dimostrata. Anche la semantica dello stato 0 come riferimento neutro è da correggere. La compatibilità delle etichette è più frequente vicino alla soglia sintetica scelta che lontano, ma non costituisce da sola una verifica fisiologica dell'area di Panum. La regola resta modellistica e la sua canonicalità OPEN.
 
 La PR #1369 confronta tale regola con una quantizzazione Voronoi/Lloyd. La quantizzazione ottimale riequilibra la popolazione del settore 7_L, ma peggiora drasticamente la corrispondenza delle zone vicino all'orottero. Il risultato è un utile controesempio all'idea che la sola compressione statistica renda una discretizzazione percettivamente corretta.
 
@@ -419,3 +419,17 @@ Riferimenti di lavoro:
 - PR #1369 — campionamento ottimale e Panum: https://github.com/fabianleonaressi95/theorem/pull/1369
 
 Prima del merge, le note e gli audit di queste PR restano branch-local. Il presente dossier ne sintetizza i risultati dichiarati e le limitazioni, senza attribuire loro lo stato PROVED nel registro principale.
+
+
+## 18. Audit indipendente delle PR ottiche e FEEC #1363–#1369
+
+L'audit puntuale è registrato in docs/research/AUDIT_OPTICAL_FEEC_PRS_1363_1369.md. Le conclusioni da recepire nel programma D1–D6 sono:
+
+1. La partizione dei 64 stati in blocchi di cardinalità \(1+7+7+49\) è distinta dalla decomposizione ANOVA dello spazio delle funzioni, anche se le dimensioni coincidono. La prima è una partizione di punti; la seconda una somma diretta di sottospazi funzionali. Il raccordo percettivo va costruito esplicitamente.
+2. PR #1364: il JSON dà 63/64 e surjective=false; la dichiarazione di suriettività nel testo è errata. La zona etichettata 0 non è attualmente una zona neutra centrata sulla fissazione; il test monoculare è codificato per definizione, non simulato.
+3. PR #1366: \(R_LH_L+R_RH_R=I\) è una condizione algebrica di ricostruzione, non una legge fisiologica. Il riferimento JOV 2020 non prova fusione binoculare lineare.
+4. PR #1367: l'operatore di fusione è calcolato ma non usato per generare Q6; le risposte dei coni e le coordinate retiniche sono sottoprocedure parallele. Il rango della matrice discreta 6×40 non è il rango dell'operatore continuo radiance-to-retina. La formula dei conteggi Zernike va corretta.
+5. PR #1363 e #1368: gli audit sostengono esempi numerici per il grafo prodotto e per il Laplaciano pesato su 0-cochain; le equivalenze necessarie e sufficienti richiedono una prova simbolica. Il test k=1 e la sola \(\Delta_0\) non costituiscono un teorema FEEC generale.
+6. PR #1369: il codice esegue Lloyd/k-means euclideo non pesato; la corrispondenza fra etichette dei due occhi e la stabilità della partizione non sono certificate.
+
+Di conseguenza, le PR sono riferimenti di ricerca utili, ma le loro conclusioni restano NUMERIC, MODEL, CONDITIONAL o OPEN nei punti indicati. Nessun risultato è promosso a PROVED sulla sola base dei campioni numerici.
