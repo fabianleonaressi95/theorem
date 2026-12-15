@@ -115,3 +115,58 @@ def heldout_node_residual_profile(
         node_energy[u] += 0.5 * energy
         node_energy[v] += 0.5 * energy
     return node_energy / max(1, len(edges))
+
+
+def fit_direction_shared_restrictions(
+    features: np.ndarray,
+    train_indices: np.ndarray,
+    regularization: float = 0.2,
+    max_deviation: float = 0.20,
+) -> LearnedEdgeRestrictions:
+    """Fit only 12 parameters: one two-coordinate gain pair per Q6 direction.
+
+    All 32 edges parallel to a given coordinate direction share the same
+    symmetric-gauge restrictions. This is a lower-capacity alternative to
+    independently fitting 384 edge-coordinate gains.
+    """
+    x = np.asarray(features, dtype=float)
+    ids = np.asarray(train_indices, dtype=int)
+    if x.ndim != 2 or x.shape[1] != 128:
+        raise ValueError("features must have shape (n_samples, 128)")
+    if ids.ndim != 1 or ids.size == 0 or np.any(ids < 0) or np.any(ids >= len(x)):
+        raise ValueError("train_indices must select at least one valid row")
+    if len(np.unique(ids)) != len(ids):
+        raise ValueError("train_indices must be unique")
+    if not np.all(np.isfinite(x[ids])):
+        raise ValueError("training features must be finite")
+    if regularization < 0.0:
+        raise ValueError("regularization must be nonnegative")
+    if not (0.0 < max_deviation < 1.0):
+        raise ValueError("max_deviation must lie strictly between zero and one")
+
+    train = x[ids].reshape(len(ids), 64, 2)
+    edges = q6_edges()
+    # Six direction-level parameter pairs, shared by all parallel edges.
+    t_by_direction = np.zeros((6, 2), dtype=float)
+    for direction in range(6):
+        numerator = np.zeros(2, dtype=float)
+        denominator0 = np.zeros(2, dtype=float)
+        for u, v, k in edges:
+            if k != direction:
+                continue
+            summed = train[:, u, :] + train[:, v, :]
+            difference = train[:, u, :] - train[:, v, :]
+            numerator += np.sum(difference * summed, axis=0)
+            denominator0 += np.sum(summed * summed, axis=0)
+        denominator = denominator0 * (1.0 + 2.0 * regularization)
+        t_by_direction[direction] = np.divide(
+            -numerator, denominator, out=np.zeros(2), where=denominator > 1e-18
+        )
+    t_by_direction = np.clip(t_by_direction, -max_deviation, max_deviation)
+
+    left = np.ones((len(edges), 2), dtype=float)
+    right = np.ones((len(edges), 2), dtype=float)
+    for e, (_u, _v, direction) in enumerate(edges):
+        left[e] = 1.0 + t_by_direction[direction]
+        right[e] = 1.0 - t_by_direction[direction]
+    return LearnedEdgeRestrictions(left, right, max_deviation, regularization)
