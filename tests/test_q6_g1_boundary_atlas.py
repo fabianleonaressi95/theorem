@@ -1,4 +1,5 @@
 import unittest
+from itertools import combinations
 
 from scripts.audit_q6_g1_boundary_atlas import (
     BASE_TETRAHEDRA,
@@ -8,6 +9,7 @@ from scripts.audit_q6_g1_boundary_atlas import (
     audit,
     selected_balls,
     tube_tetrahedra,
+    tube_boundary_triangles,
 )
 
 
@@ -30,6 +32,18 @@ class TestQ6G1BoundaryAtlas(unittest.TestCase):
                 12,
             )
 
+    def test_tube_boundary_is_exactly_the_two_end_spheres(self):
+        balls = selected_balls()
+        for r in range(TUBES):
+            expected = {
+                tuple(sorted(face))
+                for ball in (balls[2*r], balls[2*r+1])
+                for face in combinations(ball, 3)
+            }
+            self.assertEqual(
+                tube_boundary_triangles(balls[2*r], balls[2*r+1]),
+                expected,
+            )
     def test_global_exact_counts(self):
         result = audit()
         self.assertEqual(result["boundary_atlas_tetrahedra"], 267546)
