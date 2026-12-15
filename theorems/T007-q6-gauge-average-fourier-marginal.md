@@ -128,3 +128,10 @@ Il T007 non identifica questi due spazi. Per costruire il ponte occorre ancora:
 - Dati Q6 e quoziente intero: `docs/RGS_Q6_U1_TRANSFER_OPERATOR.md`, `docs/Q6_D5_INTEGER_FIBER_QUOTIENT.md`, `docs/Q6_D5_WILSON_FIVE_TORUS_MARGINAL.md`.
 
 Le fonti esterne forniscono la generatrice Bessel e gli strumenti di analisi armonica. La selezione del reticolo dei cicli e il raggruppamento per il sottoreticolo \(L\) seguono dalle matrici intere Q6 e dal kernel saturo dei cinque modi.
+
+
+## 7. Exact matrix audit (2026-12-15)
+
+The supporting Q6/D5 matrix layer is now independently rebuilt over exact integers and rationals by `scripts/audit_t007_q6_real_matrices.py`. Matrix convention is explicit: the code stores the coboundary `D0_cochain` as 192 x 64, while T006/T007 denote the vertex-edge boundary by `D0_boundary = D0_cochain^T`, of size 64 x 192. The audit verifies `rank(D0)=63`, `rank(D1)=129`, `D1*D0_cochain=0`, a full integral fundamental-cycle basis of rank 129, the exact five-dimensional eigenspace `ker(D1^T D1 - 12 I)`, and rank five of the cycle-to-mode map. Its integer kernel has rank 124 and is saturated because it is the kernel of a homomorphism from `Z^129` into the torsion-free additive group `Q^5`. The embedded cycle lattice `Z1=ker(D0_boundary: Z^192 -> Z^64)` is also saturated; the fundamental-cycle matrix identifies `Z^129` with `Z1`. Hence the image lattice `L=K_Z C` is saturated in `Z^192`, which is the needed annihilator identity `H_L^perp=L`, not merely `H_L^perp=sat(L)`. Consequently the quotient is torsion-free of rank five. The machine-readable result is `audits/T007_Q6_REAL_MATRIX_CERTIFICATE.json`.
+
+This certificate validates the finite-dimensional matrix and lattice claims underlying T006/T007. It does **not** numerically evaluate the complete rank-124 Wilson fibre sum, prove a Wilson-to-Hua/Bergman limit, or establish a physical 3+1-dimensional reduction.
