@@ -6,14 +6,20 @@ on:
       - research/q6-sheaf-binocular-vision-2026-12-15
     paths:
       - "src/q6_sheaf_vision.py"
+      - "src/q6_d6_binocular.py"
       - "tests/test_q6_sheaf_vision.py"
+      - "tests/test_q6_d6_binocular.py"
       - "scripts/audit_q6_sheaf_vision.py"
+      - "scripts/audit_q6_d6_sheaf_benchmark.py"
       - ".github/workflows/q6-sheaf-binocular-audit.yml"
   pull_request:
     paths:
       - "src/q6_sheaf_vision.py"
+      - "src/q6_d6_binocular.py"
       - "tests/test_q6_sheaf_vision.py"
+      - "tests/test_q6_d6_binocular.py"
       - "scripts/audit_q6_sheaf_vision.py"
+      - "scripts/audit_q6_d6_sheaf_benchmark.py"
       - ".github/workflows/q6-sheaf-binocular-audit.yml"
   workflow_dispatch:
 
