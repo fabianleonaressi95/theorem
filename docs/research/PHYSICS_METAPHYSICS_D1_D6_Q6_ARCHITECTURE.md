@@ -372,23 +372,18 @@ La metafisica specifica le domande e le assunzioni di fondo. La matematica ne es
 **Conclusione epistemica:** è costruita un'architettura coerente per formulare e testare il ponte. L'unificazione fisica-metafisica, la derivazione empirica di Q6 e l'interpretazione fisiologica dei canali oculari restano questioni aperte.
 
 
-## 11. Estensione D3–D4: Minkowski e cut-and-project
+## 11. Raccordo con i risultati Minkowski e cut-and-project già esistenti
 
-La transizione dalla geometria spaziale D3 allo spazio-tempo D4 è formalizzata nel documento complementare [SPACETIME_MINKOWSKI_CUT_AND_PROJECT.md](SPACETIME_MINKOWSKI_CUT_AND_PROJECT.md).
+Il ponte D3–D4 non parte da zero. Il repository contiene già la catena Q6:
 
-I punti essenziali sono:
+- **T129:** frame aureo e cut-and-project (6D\to3D_\parallel\oplus3D_\perp);
+- **T161:** finestra interna proiettata e zonotopo rombico;
+- **T163:** frame lorentziano finito (6D\to4D), con carrier ramificato;
+- **T169:** connessione discreta (SL(2,\mathbb C)), torsione, curvatura e identità cubiche di Bianchi;
+- **PR #1373:** audit del frame Q6 (3+3) e certificato ciclotomico C5/C6 di rango 8.
 
-- D3 può essere uno spazio affine reale tridimensionale con prodotto interno positivo, se tale struttura viene assunta.
-- D4 introduce una varietà quadridimensionale con metrica lorentziana di segnatura \((-+++ )\). In coordinate inerziali:
-  \[
-  ds^2=-c^2dt^2+dx^2+dy^2+dz^2.
-  \]
-- La metrica di Minkowski distingue intervalli timelike, null e spacelike e definisce i coni di luce. Il tempo non è una quarta direzione euclidea.
-- Il cut-and-project standard parte invece da un reticolo in uno spazio euclideo ambiente \(E=E_{\parallel}\oplus E_{\perp}\), seleziona i punti attraverso una finestra interna \(W\) e li proietta nello spazio fisico:
-  \[
-  \Lambda(W)=\{\pi_{\parallel}(\gamma):\gamma\in\Gamma,\;\pi_{\perp}(\gamma)\in W\}.
-  \]
+La parola Minkowski ha qui due significati diversi: immersione di Minkowski di un campo numerico (PR #1373) e spazio-tempo con metrica lorentziana (T163/T169). Non vanno confusi. Analogamente, la proiezione aurea finita dei 64 stati non equivale da sola a un model set infinito.
 
-Questi formalismi non sono identificati. Il cut-and-project può essere applicato a una sezione spaziale o usato per campionare un campo definito sullo spazio-tempo; per renderlo dinamico occorre specificare come variano nel tempo reticolo, finestra o campo. Lo spazio interno non è automaticamente il tempo, D5 o D6.
+Il nuovo crosswalk [SPACETIME_MINKOWSKI_CUT_AND_PROJECT.md](SPACETIME_MINKOWSKI_CUT_AND_PROJECT.md) mappa i risultati, i loro status e i problemi residui, evitando di duplicare le costruzioni già certificate.
 
-**Stato:** la geometria di Minkowski e la definizione cut-and-project sono strutture matematiche standard; il loro accoppiamento dinamico con Q6 e con la mappa osservativa è **OPEN**.
+**Limiti da preservare:** T163/T169 lavorano su un 4-complex ramificato, non su una 4-varietà; la direzione interna scelta come tempo è una selezione geometrica, non ancora un tempo fisico derivato; il ponte dal settore misto 49 alla finestra interna e il limite continuo restano **OPEN**. D5 (campi propaganti) e D6 (misura/proiezione osservativa) sono livelli funzionali dell'architettura, non coordinate automaticamente fornite dal cut-and-project.
