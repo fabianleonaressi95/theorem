@@ -1,0 +1,197 @@
+{
+  "A_spectral_integral": {
+    "flat_spectrum_cone_integrals": [
+      1.0,
+      0.9999999999999999,
+      1.0
+    ],
+    "note": "each S_j normalized to unit integral -> flat spectrum gives ~1.0 per cone",
+    "values": [
+      1.0,
+      0.9999999999999999,
+      1.0
+    ]
+  },
+  "cone_responses": {
+    "L_eye": [
+      1.0838706587619265,
+      1.0974582398928052,
+      1.4789720511146154
+    ],
+    "R_eye": [
+      1.07687296303942,
+      1.0855706775042977,
+      1.460435603708619
+    ],
+    "per_source_dim": [
+      40,
+      3
+    ]
+  },
+  "images": {
+    "retinal_image_dim": [
+      40,
+      2
+    ],
+    "fused_dim": [
+      40,
+      2
+    ],
+    "fusion_weights": "wL=wR=0.5 (symmetric baseline)"
+  },
+  "Q6_sampling": {
+    "n_sources": 40,
+    "sector_histogram": {
+      "49": 34,
+      "7_R": 5,
+      "1": 1
+    },
+    "distinct_states": 18,
+    "state_histogram_top": [
+      [
+        [
+          7,
+          7
+        ],
+        8
+      ],
+      [
+        [
+          5,
+          5
+        ],
+        5
+      ],
+      [
+        [
+          6,
+          6
+        ],
+        5
+      ],
+      [
+        [
+          0,
+          6
+        ],
+        3
+      ],
+      [
+        [
+          6,
+          4
+        ],
+        3
+      ],
+      [
+        [
+          3,
+          3
+        ],
+        2
+      ],
+      [
+        [
+          4,
+          2
+        ],
+        2
+      ],
+      [
+        [
+          1,
+          1
+        ],
+        2
+      ],
+      [
+        [
+          0,
+          5
+        ],
+        1
+      ],
+      [
+        [
+          5,
+          7
+        ],
+        1
+      ]
+    ]
+  },
+  "operator_ranks": {
+    "O_light_to_cones": {
+      "shape": [
+        6,
+        40
+      ],
+      "rank": 6,
+      "max_rank": 6,
+      "loss": "scene has N_SRC*7 dof (pos3+spectral4); O compresses to 6 dims -> massive loss"
+    },
+    "S_image_to_q6": {
+      "zones_per_eye": 8,
+      "states": 64,
+      "rank": "8x8 -> 64 states (product)",
+      "loss": "continuous deviations -> 3 bits/eye; Panum tolerance band further quantizes"
+    }
+  },
+  "coupling_consistency": {
+    "sector_probabilities": {
+      "49": 0.85,
+      "7_R": 0.125,
+      "1": 0.025
+    },
+    "note": "with symmetric scene, sectors 7_L~7_R and 49 dominant; exact coupling rules are algebraic (#1357), sampling shows the histogram only"
+  },
+  "zernike_counts": {
+    "n<=2": 9,
+    "n<=3": 16,
+    "n<=4": 25,
+    "n<=5": 36,
+    "note": "3,6,10,15,21 -- no natural 7; selection of 7 modes is NON-canonical"
+  },
+  "tensor_structure": {
+    "H_spectral": "dim = #wavelength bins = 81 (or cone-integrated -> 3 per eye)",
+    "H_spatial": "retinal image dim = 2*N_SRC deviations",
+    "H_binocular": "2 eyes x 3 cones = 6 channels",
+    "H_Q6": "64 states = 8x8",
+    "note": "H_spec x H_spat x H_binoc is a formal product; the maps O,B,S are NOT tensor-factorized (spectral integral mixes lambda before spatial sampling) -> exact tensor transport FAILS, consistent with #1363 anisotropic theorem"
+  },
+  "feec_compatibility": {
+    "fusion_weights": "w_eye constant per eye",
+    "theorem_1363": "factor-structured weights preserve ANOVA sectors exactly",
+    "verdict": "COMPATIBLE for constant/symmetric weights; signal-dependent weights (Georgeson-Wallis) would leak across sectors unless they factorize per eye"
+  },
+  "information_chain": {
+    "stage_1_light_to_cones": {
+      "in": "continuous L(lam,x,theta,t)",
+      "out": "6 numbers (3 cones x 2 eyes)",
+      "loss": "EXTREME: all spatial/spectral detail -> 3-dimensional cone space per eye"
+    },
+    "stage_2_images": {
+      "in": "6 cone signals",
+      "out": "2 retinal images (deviation coords)",
+      "loss": "spectral info already collapsed; spatial positions retained per source"
+    },
+    "stage_3_fusion": {
+      "in": "2 images",
+      "out": "1 fused image",
+      "loss": "binocular disparity info averaged away UNLESS kept as separate channels"
+    },
+    "stage_4_sampling": {
+      "in": "fused/separate images",
+      "out": "64 Q6 states",
+      "loss": "continuous -> 6 bits total; zone rule choice-dependent"
+    },
+    "total": "the chain is a sequence of PROJECTIONS; each stage loses information; Q6 is the coarsest representation, not a conserved quantity"
+  },
+  "verdict": {
+    "chain_built": "L -> cones -> images -> fusion -> Q6 explicit and audited",
+    "ANOVA_compatible": "sector histogram produced; algebraic sectors (#1356) are the target structure, not derived from optics",
+    "tensor_product": "formal only; maps do not factorize cleanly (spectral integral precedes spatial sampling)",
+    "FEEC": "compatible for factorized weights (#1363); signal-dependent weights leak",
+    "open": "Hodge/mass/spectrum CONDITIONAL; zone-rule canonicality OPEN; Zeckendorf-group-law OPEN; real cone sensitivities = model functions"
+  }
+}
