@@ -5,7 +5,7 @@
 State levels:
   S0 = q6 zone pair                          (64 states)
   S1 = q6 x v_dir   (8 direction octants)    (512)
-  S2 = q6 x (v_dir x speed_band x spin_band) (512*4*4)
+  S2 = q6 x v_dir x speed_band x spin_band (64*8*4*4 = 8192)
   S3 = S1 with 2-step history                (512^2 too big
        -> use (q_t, q_{t-1}) compressed to
        transition-pair id)
@@ -90,7 +90,7 @@ def states(traj,oms,level):
     sb=np.array([sband(np.linalg.norm(o)) for o in O])
     if level=="S0": return q
     if level=="S1": return q*8+vd
-    if level=="S2": return (q*4+vb)*4+sb
+    if level=="S2": return ((q*8+vd)*4+vb)*4+sb
     if level=="S3":
         # pair of consecutive S1 states -> need map;
         # compress: state = q*64 + (vd_t*8+vd_{t-1})
@@ -99,7 +99,7 @@ def states(traj,oms,level):
         out[1:]=s1[1:]*64+s1[:-1]
         return out
 
-def markov_eval(sA,sB):
+def markov_eval(sA,sB,n_states,alpha=0.5):
     # dict-based counts: handles large state spaces
     from collections import defaultdict
     trans=defaultdict(lambda: defaultdict(int))
@@ -111,15 +111,22 @@ def markov_eval(sA,sB):
     def prob(a,b):
         d=trans.get(a)
         if not d: return 0.5  # smoothing floor
-        tot=sum(d.values())+0.5*64
-        return (d.get(b,0)+0.5)/tot
+        tot=sum(d.values())+alpha*n_states
+        return (d.get(b,0)+alpha)/tot
     ch=np.where(sB[1:]!=sB[:-1])[0]
     preds=np.array([pred_next(sB[i]) for i in range(len(sB)-1)])
     acc=float(np.mean(preds==sB[1:]))
     pers=float(np.mean(sB[1:]==sB[:-1]))
     acc_c=float(np.mean(preds[ch]==sB[1:][ch])) if len(ch) else None
     ll=sum(np.log(max(prob(sB[i],sB[i+1]),1e-12)) for i in ch)
-    return {"acc":acc,"persist":pers,
+        _,countA=np.unique(sA,return_counts=True)
+    _,countB=np.unique(sB,return_counts=True)
+    return {"acc":acc,"persist":pers,"state_space":int(n_states),
+            "max_visits_A":int(countA.max()),"max_visits_B":int(countB.max()),
+            "singleton_states_A":int(np.sum(countA==1)),
+            "singleton_states_B":int(np.sum(countB==1)),
+            "repeated_states_A":int(np.sum(countA>1)),
+            "repeated_states_B":int(np.sum(countB>1)),
             "acc_on_changes":acc_c,
             "n_changes":int(len(ch)),
             "mean_logp_change":float(ll/max(len(ch),1)),
@@ -130,9 +137,10 @@ trajA,omA=simulate([0,0,1.0],[20,0,10],[0,0,30],3.0,
                    sd=0.5,ret_om=True)
 trajB,omB=simulate([0,0,0.8],[15,-2,8],[10,0,25],3.5,
                    sd=0.4,ret_om=True)
+STATE_SPACES={"S0":64,"S1":512,"S2":8192,"S3":32768}
 for lv in ("S0","S1","S2","S3"):
     sA=states(trajA,omA,lv); sB=states(trajB,omB,lv)
-    r=markov_eval(sA,sB); r["level"]=lv
+    r=markov_eval(sA,sB,STATE_SPACES[lv]); r["level"]=lv
     res[lv]=r
     print(lv,"states",r["states_A"],"->",r["states_B"],
           "acc",round(r["acc"],4),"pers",round(r["persist"],4),
@@ -142,8 +150,9 @@ res["verdict"]={
  "question":"which augmented-state level makes Q6 "
    "dynamics predictive?",
  "results":"see S0-S3: acc vs persist vs acc_on_changes",
- "note":"S3 history-state space is large; smoothing "
-   "alpha=0.5 used for unseen transitions",
+ "note":"S2 includes all declared factors (q, v_dir, speed, spin); S3 is 32768 states. "
+   "Dirichlet smoothing alpha=0.5 is scaled by the actual state-space cardinality. "
+   "Per-state visit counts are summarized in S0-S3.",
  "status":"EXPERIMENT COMPLETE",
 }
 OUT.write_text(json.dumps(res,indent=2,default=str))
