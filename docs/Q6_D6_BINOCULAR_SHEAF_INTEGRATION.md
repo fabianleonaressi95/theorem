@@ -43,7 +43,7 @@ Il prototipo sheaf di rango due viene interpretato qui come un fascio di **vetto
 \[
 \mathcal F(q)=T_{c_q}S^2\simeq\mathbb R^2.
 \]
-Il riferimento locale c_q è la direzione ciclopica media associata allo stato q, stimata esclusivamente sui dati di training. Le due componenti dello stalk sono le componenti orizzontale/verticale della disparità nel frame tangente locale.
+Il riferimento locale c_q è la direzione ciclopica media associata allo stato q, stimata esclusivamente sui dati di training. Le due componenti dello stalk sono l'approssimazione al primo ordine delle componenti orizzontale/verticale della disparità nel frame tangente locale, ottenuta da (h_R-h_L, v_R-v_L) presso la direzione ciclopica. Non si usa qui il log-map sferico esatto fra i due raggi oculari.
 
 Per un arco q→q', il trasporto U_{qq'} è la rappresentazione 2×2 del trasporto parallelo di Levi-Civita lungo il minore arco geodetico sulla sfera unitaria. Le mappe di restrizione sono (U_e,I), quindi
 \[
@@ -56,7 +56,7 @@ Gli stati non osservati nel training ricevono il frame ciclopico medio globale. 
 
 ## 4. Benchmark
 
-Il benchmark usa stimoli sintetici 2D (h_c,v_c,d_h,d_v), rumore gaussiano indipendente per occhio e la medesima codifica Q6. Le feature per nodo sono le medie della disparità tangente trasportata nel frame dello stato, pesate per la frequenza dello stato. Il target è la profondità ottenuta dalla triangolazione pinhole dei raggi senza rumore.
+Il benchmark usa stimoli sintetici 2D (h_c,v_c,d_h,d_v), rumore gaussiano indipendente per occhio e la medesima codifica Q6. Le feature per nodo sono le medie della disparità tangente al primo ordine, trasportata nel frame dello stato e pesata per la frequenza dello stato. Il target è la profondità ottenuta dalla triangolazione pinhole dei raggi senza rumore.
 
 Confronti:
 1. triangolazione continua sui raggi rumorosi (baseline geometrica, nessuna rete);
