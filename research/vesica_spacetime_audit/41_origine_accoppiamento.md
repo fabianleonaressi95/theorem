@@ -47,14 +47,15 @@ A=0, LATP=6/1750 (0.34%), BASYM=8/1750 (0.46%).
 
 ### L2 — quantizzato: i perturbati popolano 7_L/7_R
 
-| Traj | 7_L | 7_R | 49 | L4 single-eye |
-|------|-----|-----|-----|---------------|
-| A    | 0    | 0    | 0.33% | 0     |
-| LATP | 0.17%| 0.17%| 0.11% | 0.69% |
-| LATM | 0.17%| 0.17%| 0     | 0.69% |
-| VERT | 0    | 0    | 0.23% | 0     |
-| OFF  | 0.13%| 0.13%| 0.13% | 0.53% |
-| BASYM| 0.23%| 0.23%| 0.06% | 0.57% |
+| Traj | 7_L | 7_R | 49 | L4 single-eye (16 zone/eye) |
+|------|-----|-----|-----|----------------------------|
+| A    | 0    | 0    | 0.33% | 0      |
+| B    | 0.114% | 0.114% | 0.171% | 0.343% |
+| LATP | 0.171% | 0.171% | 0.114% | 0.800% |
+| LATM | 0.171% | 0.171% | 0      | 0.800% |
+| VERT | 0    | 0    | 0.229% | 0      |
+| OFF  | 0.133% | 0.133% | 0.133% | 0.533% |
+| BASYM| 0.229% | 0.229% | 0.057% | 0.571% |
 
 Con perturbazioni asimmetriche i settori 7_L/7_R **si
 popolano** — ma sempre in coppie esatte (7_L=7_R): ogni
@@ -65,7 +66,8 @@ vincolo: è la struttura temporale degli attraversamenti.
 
 ### L3 — proiezioni ANOVA su R⁶⁴ (il criterio decisivo)
 
-Energie dell'istogramma di d (normalizzate):
+Energie dell'istogramma di d (normalizzate; attenzione:
+l'istogramma include il grande atomo di persistenza d=0):
 
 | Traj | V₀ | V_L | V_R | V_M |
 |------|-----|------|------|------|
@@ -76,18 +78,31 @@ Energie dell'istogramma di d (normalizzate):
 (e quasi identiche condizionate ai soli d≠0: V_L=V_R
 ~8–14%, V_M ~62–79%). Le componenti V_L,V_R **non sono
 nulle**: portano ~11% dell'energia dell'istogramma —
-la loro sorgente è in gran parte il picco di d=0 che si
-proietta su tutti i settori, ma restano presenti anche
-se si esclude. V_L=V_R esattamente perché gli
+una parte rilevante della loro energia nell'istogramma
+completo deriva dal picco d=0, che si proietta anche sui
+settori Q⊗J e J⊗Q. Per questo la misura più informativa
+per gli eventi dinamici è anche quella condizionata a d≠0:
+nel campione corrente V_L e V_R sono circa 7.8–14.3% e
+V_M circa 61.7–79.3%. Questi valori sono descrittivi e
+fragili: il numero di cambi non nulli è soltanto 4–9 per
+traiettoria. V_L=V_R esattamente perché gli
 eventi asimmetrici arrivano in coppie speculari.
 
 ### L4 — risoluzione rinfittita
 
-A parità di traiettoria, la quantizzazione a 16 zone
-raddoppia~triplica il tasso di eventi mono-occhio
-(LATP: 0.34% → 0.69%): **una parte delle variazioni
-mono-occhio esiste ma è sotto la risoluzione delle 8
-zone** → supporto parziale per H_enc.
+Correzione di riproducibilità: la prima versione del codice
+aggiungeva soltanto sei soglie, quindi implementava 14
+zone/occhio (196 stati), non le 16 dichiarate. Mancava
+la soglia mediana della banda esterna [0.5186, π/2].
+Ora L4 divide tutte e quattro le bande: sette soglie,
+otto bande, 16 zone/occhio e 256 stati binoculari.
+I valori L4 della tabella sono stati ricalcolati con la
+soglia esterna inclusa. Per LATP e LATM gli eventi
+mono-occhio passano da 0.171% a 0.800% (circa 4.7×);
+per B da 0.229% a 0.343% (1.5×). Il rapporto dipende
+dalla traiettoria: non esiste un unico fattore universale.
+Questo sostiene H_enc nel modello e nell'ensemble testati,
+ma non quantifica una perdita fisiologica generale.
 
 ## Verdetto sulle tre ipotesi
 
@@ -120,6 +135,11 @@ zone** → supporto parziale per H_enc.
    traiettorie eccentriche e/o osservatori asimmetrici
    per popolare i settori singoli.
 
-Status: **ORIGINE = GEOMETRIA+CODIFICA (non fisica) —
+Status: **ORIGINE = GEOMETRIA+CODIFICA nel modello sintetico testato —
 settori 7_L/7_R popolabili con perturbazioni; risoluzione
 8-zone ne nasconde una frazione**.
+
+
+## Nota di audit sulla risoluzione L4
+
+La prima implementazione L4 ometteva la divisione della banda angolare esterna e quindi non realizzava la cardinalità dichiarata. La correzione è stata applicata a `scripts/audit_q6_coupling_origin.py` e i risultati L4 in `audits/Q6_COUPLING_ORIGIN.json` sono stati ricalcolati indipendentemente con 7 soglie, 8 bande per occhio e 256 stati binoculari. Il confronto L2→L4 va riferito a questi nuovi valori, non alla precedente tabella a 14 zone.
