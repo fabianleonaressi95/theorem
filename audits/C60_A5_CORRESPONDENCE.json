@@ -1,0 +1,30 @@
+{
+  "a5_order": 60,
+  "permutes_icosahedron_vertices": true,
+  "class_sizes_by_order": {
+    "1": 1,
+    "5": 24,
+    "3": 20,
+    "2": 15
+  },
+  "expected_classes": {
+    "1": 1,
+    "2": 15,
+    "3": 20,
+    "5": 24
+  },
+  "truncation_parameter_t": 0.33330000000000004,
+  "num_vertices": 60,
+  "num_edges_icosahedron": 30,
+  "edge_uniformity": {
+    "nn_dist_std": 5.551115123125783e-17,
+    "max_within_vertex_spread": 0.00010514622242369098,
+    "third_neighbor_gap_min": 0.56704382884747
+  },
+  "action_on_vertices_ok": true,
+  "orbit_size_of_base_vertex": 60,
+  "free_transitive": true,
+  "correspondence": "g -> g.v0 is a bijection A5 -> V60; canonical up to choice of base vertex",
+  "deck_correction_check": "slide says 24 rotations of order 5 around 6 axes: 24/4 = 6 axes OK; class sum 1+24+20+15 = 60 OK",
+  "table_file": "c60_a5_bijection.csv"
+}
