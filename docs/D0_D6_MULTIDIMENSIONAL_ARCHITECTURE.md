@@ -201,3 +201,8 @@ Non promuovere un risultato numerico a teorema; non promuovere un modello geomet
 ## 9. Criterio di completamento
 
 L'architettura è coerente quando ogni affermazione trasversale ha un arco tipizzato, ogni arco ha uno stato epistemico, ogni risultato rimanda a un certificato o a una fonte, e nessuna analogia è presentata come equivalenza. Questa documentazione definisce il programma; non dichiara dimostrato un teorema unificato D0–D6.
+
+
+## 10. Letteratura disciplinare
+
+La bibliografia ragionata e il crosswalk delle fonti per ciascun dominio e arco sono mantenuti in [`D0_D6_LITERATURE_REVIEW.md`](D0_D6_LITERATURE_REVIEW.md). La rassegna distingue fonti primarie, testi specialistici, standard, strumenti trasferibili e analogie interpretative; non usa la letteratura come validazione automatica delle ipotesi Q6. Ogni claim dovrà essere collegato a capitolo, teorema, pagina o protocollo specifico.
