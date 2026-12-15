@@ -6,13 +6,21 @@ on:
       - research/q6-sheaf-binocular-vision-2026-12-15
       - research/q6-d6-bochner-weitzenbock-2026-12-15
       - research/q6-d6-learned-binocular-sheaf-2026-12-15
+      - research/q6-d6-constrained-multiseed-2026-12-15
     paths:
       - "src/q6_sheaf_vision.py"
       - "src/q6_weitzenbock.py"
       - "src/q6_learned_binocular_sheaf.py"
+      - "src/q6_learned_binocular_sheaf.py"
+      - "tests/test_q6_d6_direction_shared_restrictions.py"
+      - "scripts/audit_q6_d6_constrained_multiseed.py"
+      - "docs/Q6_D6_CONSTRAINED_MULTISEED.md"
       - "tests/test_q6_learned_binocular_sheaf.py"
+      - "tests/test_q6_d6_direction_shared_restrictions.py"
       - "scripts/audit_q6_d6_learned_binocular_sheaf.py"
+      - "scripts/audit_q6_d6_constrained_multiseed.py"
       - "docs/Q6_D6_LEARNED_BINOCULAR_SHEAF.md"
+      - "docs/Q6_D6_CONSTRAINED_MULTISEED.md"
       - "tests/test_q6_weitzenbock.py"
       - "scripts/audit_q6_d6_bochner_weitzenbock.py"
       - "src/q6_d6_binocular.py"
@@ -43,7 +51,7 @@ permissions:
 jobs:
   sheaf-audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -54,12 +62,12 @@ jobs:
       - name: Compile implementation and audit
         run: python -m py_compile src/q6_sheaf_vision.py src/q6_d6_binocular.py src/q6_weitzenbock.py scripts/audit_q6_sheaf_vision.py scripts/audit_q6_d6_sheaf_benchmark.py scripts/audit_q6_d6_bochner_weitzenbock.py
       - name: Run focused tests
-        run: python -m pytest -q tests/test_q6_sheaf_vision.py tests/test_q6_d6_binocular.py tests/test_q6_weitzenbock.py
+        run: python -m pytest -q tests/test_q6_sheaf_vision.py tests/test_q6_d6_binocular.py tests/test_q6_weitzenbock.py tests/test_q6_learned_binocular_sheaf.py tests/test_q6_d6_direction_shared_restrictions.py
       - name: Run reproducible audit
         run: python scripts/audit_q6_sheaf_vision.py
       - name: Run exact block Bochner-Weitzenboeck audit
         run: python scripts/audit_q6_d6_bochner_weitzenbock.py
       - name: Run learned binocular audit when present in the checked-out revision
         run: if [ -f scripts/audit_q6_d6_learned_binocular_sheaf.py ]; then python -m py_compile src/q6_learned_binocular_sheaf.py scripts/audit_q6_d6_learned_binocular_sheaf.py && python -m pytest -q tests/test_q6_learned_binocular_sheaf.py && python scripts/audit_q6_d6_learned_binocular_sheaf.py; fi
-      - name: Run D6 binocular graph/sheaf benchmark
+      - name: Run five-seed constrained binocular sheaf benchmark\n        run: python scripts/audit_q6_d6_constrained_multiseed.py\n      - name: Run D6 binocular graph/sheaf benchmark
         run: python scripts/audit_q6_d6_sheaf_benchmark.py
