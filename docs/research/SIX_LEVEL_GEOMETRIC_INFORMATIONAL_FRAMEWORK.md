@@ -433,3 +433,55 @@ L'audit puntuale è registrato in docs/research/AUDIT_OPTICAL_FEEC_PRS_1363_1369
 6. PR #1369: il codice esegue Lloyd/k-means euclideo non pesato; la corrispondenza fra etichette dei due occhi e la stabilità della partizione non sono certificate.
 
 Di conseguenza, le PR sono riferimenti di ricerca utili, ma le loro conclusioni restano NUMERIC, MODEL, CONDITIONAL o OPEN nei punti indicati. Nessun risultato è promosso a PROVED sulla sola base dei campioni numerici.
+
+
+## 19. Asse radiale, proiezione monoculare e triangolazione
+
+### 19.1 Correzione geometrica: la profondità non è un quarto asse spaziale
+La descrizione ottica centrata sull'occhio deve esplicitare la coordinata radiale. In coordinate sferiche un punto rispetto al centro di proiezione \(O\) è descritto da
+\[
+P=O+r\,\mathbf u(\theta,\phi),\qquad r>0,
+\]
+dove \(r\) è la distanza radiale e \((\theta,\phi)\) individuano la direzione. La terna \((r,\theta,\phi)\) descrive ancora tre dimensioni spaziali, non quattro: il raggio è una coordinata dello spazio tridimensionale, non una dimensione aggiuntiva.
+
+In coordinate cartesiane eye-centred, la stessa geometria si scrive \(P-O=(x,y,z)\), scegliendo per esempio \(z\) lungo l'asse ottico e \(x,y\) nel piano trasversale. La distanza è
+\[
+r=\|P-O\|=\sqrt{x^2+y^2+z^2}.
+\]
+Il teorema di Pitagora calcola la distanza quando le componenti sono note; non ricava da solo la profondità da una singola immagine.
+
+### 19.2 Che cosa determina un solo occhio
+Nel modello di camera stenopeica, un punto \(P=O+r\mathbf u\) proietta sul medesimo punto immagine per ogni \(r>0\), se la direzione \(\mathbf u\) resta invariata. L'immagine monoculare identifica quindi una direzione/raggio visuale, non la posizione tridimensionale completa. La profondità può essere stimata usando informazioni aggiuntive: dimensione nota, prospettiva, occlusione, sfocatura, movimento parallattico, accomodazione o conoscenza della scena. Questi indizi introducono vincoli o prior, non cancellano l'ambiguità geometrica della sola proiezione.
+
+Formalmente, per la proiezione prospettica ideale
+\[
+\pi(x,y,z)=\left(f\frac{x}{z},f\frac{y}{z}\right),\quad z>0,
+\]
+si ha \(\pi(\lambda x,\lambda y,\lambda z)=\pi(x,y,z)\) per ogni \(\lambda>0\). Il nucleo dell'informazione geometrica perduta è dunque la scala lungo il raggio visuale.
+
+### 19.3 Il terzo punto e la triangolazione
+Per determinare una distanza metrica con la trigonometria occorre un vincolo ulteriore: per esempio un secondo centro di osservazione noto, oppure un punto di riferimento la cui posizione sia nota. Con due occhi \(O_L,O_R\), la base oculare \(b=|O_LO_R|\) e due direzioni di vista calibrate definiscono un triangolo. L'intersezione delle due rette visuali determina \(P\) nel caso ideale; con rumore si stima il punto di minima distanza fra le rette.
+
+Nel modello stereo rettificato, per focal length \(f\), baseline \(b\) e disparità \(d\) misurata sul piano immagine:
+\[
+Z=\frac{fb}{d}.
+\]
+La formula richiede calibrazione, corrispondenze fra immagini e disparità non nulla; non è una legge applicabile senza tali ipotesi. La visione binoculare fornisce quindi una triangolazione naturale, mentre il monocolo necessita di indizi aggiuntivi o di movimento.
+
+Il “terzo punto” può anche essere un riferimento esterno noto \(A\): conoscendo \(OA\), gli angoli del triangolo \(OAP\) o altri vincoli sufficienti, si può risolvere la distanza. Il punto aggiuntivo non deve essere necessariamente un secondo occhio; ciò che conta è la presenza di una baseline o di vincoli geometrici indipendenti.
+
+### 19.4 Conseguenza per D1–D6
+Questa correzione precisa il ruolo delle sei fasi:
+- D1–D3: spazio tridimensionale; la coordinata radiale è esplicita nella parametrizzazione eye-centred \((r,\theta,\phi)\), senza essere una quarta dimensione spaziale.
+- D4: tempo e struttura causale relativistica.
+- D5: campo luminoso e propagazione del segnale, che trasporta direzione, spettro, fase, polarizzazione e tempi di arrivo.
+- D6: formazione della rappresentazione/proiezione, che in monoculare collassa i punti lungo un raggio visuale nella stessa posizione immagine; nel binoculare combina due proiezioni calibrate e può recuperare profondità per triangolazione.
+
+D5 e D6 restano livelli funzionali del modello, non coordinate supplementari dello spazio-tempo. L'asse radiale non va aggiunto come D7: va reso esplicito dentro D1–D3 e nella geometria della proiezione D6.
+
+### 19.5 Implicazione per Q6 e i due gruppi di sette
+La coppia di canali oculari può essere modellata come due mappe di proiezione distinte \(\pi_L,\pi_R\), con centri \(O_L,O_R\). Le loro immagini non vanno mediate prima della calibrazione e della corrispondenza. Il dato stereoscopico è la relazione fra le due osservazioni, in particolare la disparità e la sua geometria, non la semplice uguaglianza delle etichette di zona.
+
+La partizione Q6 \(1+7+7+49\) può codificare due famiglie di stati e le loro combinazioni, ma non è ancora dimostrato che i blocchi 7 e 49 coincidano con canali monoculari e informazione di profondità. Il passaggio richiede una mappa esplicita da raggi visuali/coppie di raggi a stati Q6, una definizione del riferimento neutro e un audit di rango/iniettività sul dominio dichiarato.
+
+**Stato:** geometria prospettica e triangolazione classiche; loro uso come architettura D1–D6 ben definito; identificazione dei settori Q6 con classi percettive OPEN.
