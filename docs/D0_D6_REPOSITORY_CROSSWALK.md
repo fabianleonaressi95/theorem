@@ -125,3 +125,13 @@ Il crosswalk è pronto per revisione quando:
 - i 49 stati misti restano espliciti;
 - nessuna analogia è presentata come prova;
 - D5 e D6 sono collegati da una catena fisica e fisiologica a più passaggi, non da una singola freccia indistinta.
+
+
+## 9. Audit diretto degli artefatti (2026-12-15)
+
+La verifica statica dei file e degli script nei branch #1384–#1393 è documentata in [`D0_D6_REPRODUCTION_AUDIT_2026-12-15.md`](D0_D6_REPRODUCTION_AUDIT_2026-12-15.md). Non è un rerun runtime. Sono emerse tre correzioni prioritarie:
+- #1385: marginale errata nella MI condizionata al settore e controllo della chain rule con tolleranza permissiva; il claim quantitativo sul settore 49 è BLOCKED.
+- #1392: denominatore della copertura multiscala fisso a 64, test eye-swap non dimostrato e costruzione L2 da verificare.
+- #1393: cardinalità S2 implementata pari a 1024, non 2048; la visita unica di ogni stato non è certificata dal JSON.
+
+Restano validi come risultati circoscritti: il NO-GO di #1388 sotto le ipotesi dichiarate, la definizione osservativa di Φ in #1390 e il mancato superamento della persistenza nei protocolli #1392–#1393. Gli status quantitativi coinvolti non vanno promossi prima delle riparazioni e dei rerun.
