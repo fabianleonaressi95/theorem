@@ -48,8 +48,8 @@
     "lms_output_dimension": 3,
     "matrix_rank": 3,
     "kernel_dimension": 78,
-    "alternative_spectrum_minimum": 0.0009347833099034731,
-    "spectral_l2_difference": 2.4941454094026265,
+    "alternative_spectrum_minimum": 0.00093478331,
+    "spectral_l2_difference": 2.494145409403,
     "lms_difference_norm": 0.0,
     "exact_claim": "For the specified 3x81 model sensitivity matrix, rank is 3 and kernel dimension is 78. The constructed pair is nonnegative, spectrally distinct, and LMS-identical to numerical precision.",
     "not_established": [
