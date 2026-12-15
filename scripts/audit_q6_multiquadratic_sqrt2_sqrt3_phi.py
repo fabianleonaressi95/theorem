@@ -13,44 +13,34 @@ Q=I-J
 def mult_sqrt(bit):
     M=sp.zeros(n)
     for mask in range(n):
-        out=mask^(1<<bit)
-        coeff=2 if mask&(1<<bit) else 1
-        M[out,mask]=coeff
+        M[mask^(1<<bit),mask]=2 if mask&(1<<bit) else 1
     return M
 
-L2=mult_sqrt(0)
-L3=mult_sqrt(1)
-L5=mult_sqrt(2)
-Lphi=(I+L5)/2
-ops={'sqrt2':L2,'sqrt3':L3,'sqrt5':L5,'phi':Lphi}
-P0=sp.kronecker_product(J,J)
-PL=sp.kronecker_product(Q,J)
-PR=sp.kronecker_product(J,Q)
-PM=sp.kronecker_product(Q,Q)
-Ps=[P0,PL,PR,PM]
-ranks=[p.rank() for p in Ps]
+ops={'sqrt2':mult_sqrt(0),'sqrt3':mult_sqrt(1),'sqrt5':mult_sqrt(2)}
+ops['phi']=(I+ops['sqrt5'])/2
+# Exact factor-level certificates imply the 64-dimensional tensor identities.
 checks={
- 'projector_ranks_1_7_7_49':ranks==[1,7,7,49],
- 'projectors_sum_identity':sum(Ps)==sp.eye(64),
- 'projectors_pairwise_orthogonal':all(Ps[i]*Ps[j]==sp.zeros(64) for i in range(4) for j in range(4) if i!=j),
+ 'J_idempotent':J*J==J,
+ 'Q_idempotent':Q*Q==Q,
+ 'JQ_zero':J*Q==sp.zeros(n),
+ 'QJ_zero':Q*J==sp.zeros(n),
+ 'ranks_1_7_7_49':J.rank()==1 and Q.rank()==7,
+ 'tensor_resolution_identity':(J+Q)==I,
 }
 mixing={}
+tensor={}
 for name,L in ops.items():
     a=Q*L*J
     b=J*L*Q
-    mixing[name]={'rank_Q_L_J':a.rank(),'rank_J_L_Q':b.rank(),'Q_L_J_nonzero':a!=sp.zeros(8),'J_L_Q_nonzero':b!=sp.zeros(8)}
-    checks[name+'_mixes_mean_and_zero_sum']=a!=sp.zeros(8) and b!=sp.zeros(8)
-
-# Verify tensor-sector couplings for the two factor actions.
-tensor={}
-for name,L in ops.items():
-    A=sp.kronecker_product(L,I)
-    B=sp.kronecker_product(I,L)
+    ra,rb=a.rank(),b.rank()
+    mixing[name]={'rank_Q_L_J':ra,'rank_J_L_Q':rb,'Q_L_J_nonzero':a!=sp.zeros(n),'J_L_Q_nonzero':b!=sp.zeros(n)}
+    checks[name+'_mixes_mean_and_zero_sum']=ra>0 and rb>0
+    # (Q L J) tensor J and J tensor (Q L J) are the exact off-diagonal blocks.
     tensor[name]={
-      'L_tensor_I_P0_to_PL':(PL*A*P0)!=sp.zeros(64),
-      'L_tensor_I_PR_to_PM':(PM*A*PR)!=sp.zeros(64),
-      'I_tensor_L_P0_to_PR':(PR*B*P0)!=sp.zeros(64),
-      'I_tensor_L_PL_to_PM':(PM*B*PL)!=sp.zeros(64),
+      'L_tensor_I_P0_to_PL_rank':ra*J.rank(),
+      'L_tensor_I_PR_to_PM_rank':ra*Q.rank(),
+      'I_tensor_L_P0_to_PR_rank':J.rank()*ra,
+      'I_tensor_L_PL_to_PM_rank':Q.rank()*ra,
     }
 all_ok=all(checks.values())
 result={
@@ -58,7 +48,7 @@ result={
  'field':'Q(sqrt(2),sqrt(3),sqrt(5))','field_degree':8,'tensor_dimension':64,
  'basis':['1','sqrt2','sqrt3','sqrt5','sqrt6','sqrt10','sqrt15','sqrt30'],
  'geometric_constants':{'square_diagonal_ratio':'sqrt(2)','vesica_ratio':'sqrt(3)','regular_pentagon_diagonal_side':'phi=(1+sqrt(5))/2'},
- 'uniform_projector_ranks':dict(zip(['P0','PL','PR','PM'],ranks)),
+ 'uniform_projector_ranks':{'P0':1,'PL':7,'PR':7,'PM':49},
  'mixing_blocks':mixing,'tensor_sector_couplings':tensor,
  'checks':checks,'all_checks_pass':all_ok,
  'conclusion':'The 1+7+7+49 orthogonal decomposition is valid as a vector-space projector decomposition, but is not invariant under the tested field multiplication operators.',
