@@ -211,3 +211,10 @@ La bibliografia ragionata e il crosswalk delle fonti per ciascun dominio e arco 
 ## 11. D4 — complesso cubicale e Hodge discreta
 
 L'audit specifico del 3-scheletro cubicale del 6-cubo è documentato in [Q6_CUBICAL_HODGE_AUDIT.md](Q6_CUBICAL_HODGE_AUDIT.md). La nota fissa orientazioni, matrici di bordo, co-bordo, prodotti interni e Laplaciani; distingue il Betti superiore 49 del 3-scheletro dai 49 stati misti della partizione ANOVA. L'identificazione fra i due spazi resta OPEN. Lo script riproducibile è [audit_q6_cubical_hodge.py](../scripts/audit_q6_cubical_hodge.py), eseguito dal workflow [q6-cubical-hodge-audit.yml](../.github/workflows/q6-cubical-hodge-audit.yml).
+
+
+### 11.1 Mappa fra i 49 stati misti e le armoniche cubicali
+
+L'audit D4 costruisce ora un isomorfismo lineare esatto fra il sottospazio coordinato dei 49 stati misti e `H^3) del 3-scheletro cubicale. La costruzione usa la base RREF di `ker(partial_3)` su `Q` e un ordinamento lessicografico esplicito: è quindi un'identificazione **non canonica**, non una legge geometrica già derivata.
+
+Il confronto dei caratteri mostra che non esiste un isomorfismo equivarante per l'azione naturale `S3 x S3` di permutazione separata delle coordinate dei due fattori. Il NO-GO è limitato a questa azione; le azioni di gruppi più ampi e la corrispondenza naturale restano aperte. Dettagli e certificato riproducibile: [Q6_CUBICAL_HODGE_AUDIT.md](Q6_CUBICAL_HODGE_AUDIT.md).
