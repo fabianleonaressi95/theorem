@@ -54,3 +54,7 @@ Questa bibliografia sostiene i passaggi del dossier [D1–D6](../docs/research/S
 - Wallis, S. & Georgeson, M. (2012). “What is Binocular Fusion?” *i-Perception*, 3, 220. DOI: https://doi.org/10.1068/id220. Breve discussione sperimentale dei limiti del modello di semplice somma dei segnali binoculari.
 
 **Riferimento ancora da completare:** la nota di PR #1366 cita un “JOV 2020 ideal observer” ma non fornisce metadati sufficienti per identificare univocamente l'articolo. Non inserirlo come fonte verificata finché titolo, autori, volume/pagine e DOI non sono recuperati.
+
+
+### Osservatore computazionale — citazione identificata ma non pertinente alla fusione
+- Cottaris, N. P., Wandell, B. A., Rieke, F. & Brainard, D. H. (2020). “A computational observer model of spatial contrast sensitivity: Effects of photocurrent encoding, fixational eye movements, and inference engine.” *Journal of Vision*, 20(7):17, 1–25. DOI: https://doi.org/10.1167/jov.20.7.17. È pertinente alla catena di codifica retinica e all'osservatore computazionale per sensibilità al contrasto; non è una dimostrazione di fusione binoculare lineare.
