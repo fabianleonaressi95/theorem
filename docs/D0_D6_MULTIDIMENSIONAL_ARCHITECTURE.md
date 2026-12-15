@@ -218,3 +218,10 @@ L'audit specifico del 3-scheletro cubicale del 6-cubo è documentato in [Q6_CUBI
 L'audit D4 costruisce ora un isomorfismo lineare esatto fra il sottospazio coordinato dei 49 stati misti e `H^3) del 3-scheletro cubicale. La costruzione usa la base RREF di `ker(partial_3)` su `Q` e un ordinamento lessicografico esplicito: è quindi un'identificazione **non canonica**, non una legge geometrica già derivata.
 
 Il confronto dei caratteri mostra che non esiste un isomorfismo equivarante per l'azione naturale `S3 x S3` di permutazione separata delle coordinate dei due fattori. Il NO-GO è limitato a questa azione; le azioni di gruppi più ampi e la corrispondenza naturale restano aperte. Dettagli e certificato riproducibile: [Q6_CUBICAL_HODGE_AUDIT.md](Q6_CUBICAL_HODGE_AUDIT.md).
+
+
+### 11.2 Simmetria comune dei 49: rotazione ciclica diagonale
+
+Il NO-GO per l'equivarianza sotto S3 x S3 non elimina ogni simmetria condivisa. La costruzione D4 individua il sottogruppo diagonale C3, che ruota simultaneamente le coordinate dei due fattori. Le rappresentazioni sui 49 stati misti e sulle armoniche cubicali hanno carattere comune (49,1,1).
+
+La proiezione di Reynolds fornisce un intertwiner razionale esplicito, verificato di rango 49 e con identità M A = A P. La mappa è dunque C3-equivarante, ma dipende dalle basi e dal seme scelti; non va confusa con una corrispondenza canonica universale. Il certificato riproducibile e lo stato del CI sono riportati in Q6_CUBICAL_HODGE_AUDIT.md.
