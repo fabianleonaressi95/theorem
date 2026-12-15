@@ -247,6 +247,6 @@ Per trasformare questa nota in risultati verificabili, il lavoro va suddiviso:
 - S. Banach, *Sur les opérations dans les ensembles abstraits et leur application aux équations intégrales*, 1922 (principio di contrazione).
 - L.-G. Huang e X. Zhang, *Cone metric spaces and fixed point theorems of contractive mappings*, 2007 (formulazione di metriche coniche; verificare le ipotesi della versione utilizzata).
 - D. N. Arnold, R. S. Falk e R. Winther, lavori fondativi su finite element exterior calculus (complessi, pullback e stabilità).
-- A. T.? — Per i dettagli ottici e fisiologici inserire riferimenti specialistici verificati su horopter, Panum, mosaico dei coni, PSF/OTF e polinomi di Zernike prima di attribuire numeri o soglie quantitative.
+- La bibliografia specialistica su horopter, area di Panum, mosaico dei coni, PSF/OTF e polinomi di Zernike va completata con riferimenti primari verificati prima di attribuire numeri o soglie quantitative.
 
 **Nota redazionale:** questa nota raccoglie il quadro concettuale e le formulazioni matematiche utilizzabili. Non dichiara dimostrato che la visione biologica implementi Q6, Zeckendorf, un matching 6×7 o un algoritmo di Banach. Tali collegamenti restano ipotesi da formalizzare e confrontare con dati sperimentali.
