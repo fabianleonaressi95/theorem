@@ -17,7 +17,7 @@
       0.5186336
     ],
     "filter_tau": 0.08333333333333333,
-    "features": "occupancy-weighted local tangent disparity (2D)",
+    "features": "first-order occupancy-weighted local tangent disparity (2D)",
     "connection": "training-only state frames; spherical Levi-Civita transport",
     "readout": "ridge; alpha selected on validation set"
   },
