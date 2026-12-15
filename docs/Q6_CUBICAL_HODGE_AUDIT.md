@@ -163,9 +163,29 @@ Per l'elemento che è identità sul primo fattore e trasposizione di due coordin
   \operatorname{tr}(g\mid H_3)=1-32+64-32-16=-15.
   \]
 
-Le tracce \(21\) e \(-15\) sono diverse. **Non esiste quindi un isomorfismo \(S_3\times S_3\)-equivariante** fra la rappresentazione sui 49 stati misti e \(H_3\), per questa azione naturale di permutazione delle coordinate. Il controllo esamina tutti i 36 elementi del gruppo e rileva 15 caratteri discordanti.
+Le tracce \(21\) e \(-15\) sono diverse. **Non esiste quindi un isomorfismo \(S_3\times S_3\)-equivariante** fra la rappresentazione sui 49 stati misti e \(H_3\), per questa azione naturale di permutazione delle coordinate. Il controllo esamina tutti i 36 elementi del gruppo e rileva 15 caratteri discordanti. Il sottogruppo diagonale (C_3), invece, ammette l'intertwiner esatto descritto nella sezione 6.3.
 
 Questo NO-GO è circoscritto: non esclude un isomorfismo lineare non equivarante, né decide equivarianza rispetto ad altri gruppi o azioni. In particolare non testa \(GL(3,2)\times GL(3,2)\), che non agisce automaticamente per automorfismi cubicali sul 6-cubo.
+
+### 6.3 Struttura compatibile: rotazione ciclica diagonale \(C_3\)
+
+La simmetria comune che sopravvive al NO-GO precedente è il sottogruppo ciclico diagonale \(C_3\): si applica la stessa rotazione \(0\mapsto1\mapsto2\mapsto0\) alle coordinate del primo fattore e alle coordinate del secondo fattore. Sul cubo a sei coordinate essa agisce come \((0\,1\,2)(3\,4\,5)\); sui 49 stati misti agisce simultaneamente sui due vettori binari non nulli.
+
+Per l'identità e i due elementi non banali, i caratteri delle due rappresentazioni coincidono:
+\[
+\chi_{V_{\rm mixed}}=(49,1,1)=\chi_{\mathcal H^3}.
+\]
+Poiché \(C_3\) è finito e il campo è \(\mathbb Q\), la rappresentazione è semisemplice; l'uguaglianza dei caratteri implica l'isomorfismo delle rappresentazioni razionali.
+
+Il programma costruisce anche un intertwiner esplicito. Siano \(P\) la matrice di permutazione sui 49 stati misti, \(M\) l'azione indotta sulla base RREF di \(\ker\partial_3\), e \(A_0=\operatorname{diag}(1,\ldots,49)\) nella base lessicografica dichiarata. La proiezione di Reynolds
+\[
+A=\frac13\sum_{g\in C_3}M(g)A_0P(g)^{-1}
+\]
+soddisfa \(MA=AP\). Il controllo esatto verifica inoltre \(\operatorname{rank}_{\mathbb Q}A=49\), quindi \(A\) è invertibile e definisce un isomorfismo \(C_3\)-equivariante \(V_{\rm mixed}\to\mathcal H^3\).
+
+**Stato: EXACT_CERTIFICATE per l'intertwiner \(C_3\)-equivariante**, soggetto al run CI indicato sotto. La costruzione dipende dalle basi lessicografiche e dal seme \(A_0\): è canonica rispetto all'azione \(C_3\) una volta fissati questi dati, non è ancora una mappa intrinseca indipendente da ogni scelta.
+
+Il risultato non contraddice il NO-GO \(S_3\times S_3\): la riflessione/trasposizione che completa \(C_3\) a \(S_3\) non è richiesta e il gruppo più grande non ammette l'intertwiner per l'azione cubicale già testata. Non si rivendica equivarianza sotto \(S_3\times S_3\), \(GL(3,2)\times GL(3,2)\) o tutto \(B_6\).
 
 ## 7. Script riproducibile
 
@@ -188,7 +208,7 @@ Lo script:
 7. costruisce una base RREF esatta di `ker(partial_3)` e la mappa lineare non canonica dai 49 stati misti;
 8. confronta i caratteri di `S3 x S3` e verifica il NO-GO di equivarianza circoscritto.
 
-**Esecuzione CI dell'estensione:** PASS. Il job `exact-cubical-hodge` ha eseguito la versione estesa dello script con RREF e confronto dei caratteri nel run [GitHub Actions #49605124951](https://github.com/fabianleonaressi95/theorem/actions/runs/49605124951); il job è terminato `success`. Workflow: [Q6 cubical Hodge exact audit](../.github/workflows/q6-cubical-hodge-audit.yml).
+**Esecuzione CI dell'estensione RREF + (C_3):** PENDING. Il run [#49605124951](https://github.com/fabianleonaressi95/theorem/actions/runs/49605124951) certifica la versione precedente, senza l'intertwiner ciclico. Il nuovo controllo (C_3) deve superare il run successivo prima di essere promosso a certificato CI. Workflow: [Q6 cubical Hodge exact audit](../.github/workflows/q6-cubical-hodge-audit.yml).
 
 ## 8. Registro epistemico
 
