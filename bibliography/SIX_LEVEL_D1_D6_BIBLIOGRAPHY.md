@@ -45,3 +45,12 @@ Questa bibliografia sostiene i passaggi del dossier [D1–D6](../docs/research/S
 - Burt–Julesz (1980) è un riferimento specifico per la revisione della nozione classica di area fusiva di Panum.
 - La letteratura FEEC sostiene complessi discreti e proiezioni commutanti. Non fornisce automaticamente il teorema di trasporto anisotropo per la geometria Q6: mappe, tensori, norme e costanti devono essere specificati e dimostrati nel progetto.
 - Il dossier interno BINOCULAR_SPECTRAL_COMBINATORIAL_CONES_FEEC.md contiene ulteriori riferimenti e ipotesi; il ramo 6+7/42 resta distinto da 1+7+7+49 finché non è certificato un ponte.
+
+
+### Integrazione dalla revisione delle PR ottiche
+- Marr, D. & Poggio, T. (1976). “Cooperative Computation of Stereo Disparity.” *Science*, 194(4262), 283–287. DOI: https://doi.org/10.1126/science.968482. Riferimento primario per il problema di corrispondenza stereoscopica e un algoritmo cooperativo.
+- Marr, D. & Poggio, T. (1979). “A Computational Theory of Human Stereo Vision.” *Proceedings of the Royal Society of London B*, 204(1156), 301–328. DOI: https://doi.org/10.1098/rspb.1979.0029.
+- Georgeson, M. A. & Wallis, S. A. (2014). “Binocular fusion, suppression and diplopia for blurred edges.” *Ophthalmic and Physiological Optics*, 34(2), 163–185. DOI: https://doi.org/10.1111/opo.12108. Utile per qualificare fusione, soppressione e diplopia in funzione della disparità e della sfocatura.
+- Wallis, S. & Georgeson, M. (2012). “What is Binocular Fusion?” *i-Perception*, 3, 220. DOI: https://doi.org/10.1068/id220. Breve discussione sperimentale dei limiti del modello di semplice somma dei segnali binoculari.
+
+**Riferimento ancora da completare:** la nota di PR #1366 cita un “JOV 2020 ideal observer” ma non fornisce metadati sufficienti per identificare univocamente l'articolo. Non inserirlo come fonte verificata finché titolo, autori, volume/pagine e DOI non sono recuperati.
