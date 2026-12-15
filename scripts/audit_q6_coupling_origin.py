@@ -281,6 +281,19 @@ res["design"] = {
    "||P_M Dq||^2 computed on the d-histogram; "
    "single-eye changes appearing at L4 but not L2 "
    "=> encoding; absent at L1 too => geometric/physical",
+ "L4_refinement_correction": "outer certified band "
+   "[EDGES[-1], pi/2] is split as well: EDGES2 has 7 "
+   "cuts -> 8 bands -> 16 zones/eye -> 256 pair states; "
+   "L4 values recomputed with this corrected edge list",
+ "temporal_pairing_correction": "L/R single-eye event "
+   "counts happen to be equal per trajectory, but the "
+   "explicit step-index audit finds zero opposite-label "
+   "pairs at adjacent steps (nearest gaps 2-6); do NOT "
+   "describe them as adjacent-step pairs",
+ "anova_caveat": "d-histogram energies include the huge "
+   "d=0 persistence mass; conditional-on-nonzero "
+   "energies are descriptive estimates on 4-9 changes "
+   "per trajectory, not stable physical coefficients",
 }
 
 for name, tr in TRAJ.items():
@@ -315,6 +328,9 @@ res["verdict"] = {
  "reading": "compare L1 crossings vs L2 sectors vs L3 "
    "ANOVA energies vs L4 refined resolution per "
    "trajectory; see aggregate table",
+ "L4": "corrected 16 zones/eye (7 cuts, 8 bands, 256 "
+   "pair states); compare recomputed single-eye event "
+   "rates per trajectory in aggregate",
  "status": "coupling-origin audit run",
 }
 OUT.write_text(json.dumps(res, indent=2, default=str))
