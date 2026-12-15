@@ -40,7 +40,10 @@ def spherical_log_disparity(
     change sign), and is exact on S^2 away from antipodal configurations.
     """
     left, right = _unit(ray_left), _unit(ray_right)
-    center = _unit(tuple(left[i]+right[i] for i in range(3)))
+    midpoint_sum = tuple(left[i]+right[i] for i in range(3))
+    if sqrt(_dot(midpoint_sum, midpoint_sum)) < 1e-12:
+        raise ValueError("spherical logarithm is undefined at antipodes")
+    center = _unit(midpoint_sum)
     x, y, z = center
     h = atan2(x, z)
     v = atan2(y, sqrt(x*x+z*z))
