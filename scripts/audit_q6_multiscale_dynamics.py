@@ -77,7 +77,7 @@ def refine(edges, ratio):
     for a,b in zip(edges[:-1],edges[1:]):
         out.append(a+(b-a)/ratio); out.append(b)
     return np.array(out[1:-1])  # interior cuts only
-E1 = refine(EDGES_ALL, PHI)      # 7 bands -> 14 zones/eye
+E1 = refine(EDGES_ALL, PHI)      # 8 bands -> 16 zones/eye
 E2 = refine(np.concatenate([[0.0], E1, [np.pi/2]]), PSI)  # split every L1 band; nested L2
 
 def make_phi(edges):
@@ -99,9 +99,8 @@ PHIS=[make_phi(E0), make_phi(E1), make_phi(E2)]
 NAMES=["L0_64","L1_256","L2_1024"]
 KVALS=[4,8,16]  # bands -> zones/eye = 2K
 # bands = len(edges)+1; zones/eye = 2*bands
-# E0:4 bands->8 zones; E1:8->16; E2:14->28
-# states = (2*bands)^2: L0=64, L1=256, L2=784
-NAMES=["L0_64","L1_256","L2_1024"]
+# E0:4 bands->8 zones; E1:8->16; E2:16->32
+# states = (2*bands)^2: L0=64, L1=256, L2=1024
 
 trajA=simulate([0,0,1.0],[20,0,10],[0,0,30],3.0,
                stage=4,spin_decay=0.5)
@@ -170,7 +169,7 @@ def sector_fractions(q,K=8):
 qA0=f0(trajA)
 qAm=f0(trajAm)
 qB0=f0(trajB)
-qBsw=phi_swap(trajB)
+qBsw=f0(trajB,swap_eyes=True)
 for lab,qq in (("A",qA0),("Am_mirror",qAm),("B",qB0),("B_eyeswap",qBsw)):
     res.setdefault("T3_asymmetry",{})[lab]=sector_fractions(qq)
 
