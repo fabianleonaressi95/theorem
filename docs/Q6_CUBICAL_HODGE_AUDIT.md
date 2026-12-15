@@ -143,11 +143,25 @@ La partizione degli stati Q6 rispetto a \((0,0)\) distingue:
 
 Il sottospazio coordinato delle funzioni sui vertici supportate sui 49 stati misti ha dimensione 49 ed è contenuto in \(C^0\). Lo spazio armonico \(\mathcal H^3=\ker\Delta_3\) ha anch'esso dimensione 49, ma è contenuto in \(C^3\).
 
-**Conclusione:** l'uguaglianza delle dimensioni non fornisce un'identificazione canonica. Non si dichiara un isomorfismo fra i due spazi. Resta OPEN la costruzione di una mappa esplicita
-\[
-\mathcal T:V_{\mathrm{mixed}}\longrightarrow\mathcal H^3
-\]
-e la verifica delle sue proprietà (linearità, iniettività, suriettività, equivarianza rispetto a un gruppo dichiarato e indipendenza da ordinamenti arbitrari).
+**Conclusione aggiornata:** un isomorfismo lineare esiste e viene costruito in modo esatto, ma è **NON CANONICO**. Si ordinano lessicograficamente i 49 stati misti `(l,r)`, con (l,r\in\{1,\ldots,7\}), e si ordinano lessicograficamente le 160 celle 3-dimensionali. Si riduce esattamente `partial_3` su (mathbb Q) in forma ridotta per righe; per ciascuna delle 49 colonne libere si pone la variabile libera uguale a 1 e le altre a 0. I 49 vettori risultanti formano una base esatta di (ker\partial_3\cong\mathcal H^3). La mappa (mathcal T) manda il j-esimo vettore della base canonica dei 49 stati misti nel j-esimo vettore di questa base RREF.
+
+La mappa è lineare, iniettiva e suriettiva per costruzione; il programma verifica esattamente (partial_3mathcal T(e_{l,r})=0). Dipende però dall'ordinamento delle celle e dalla scelta della forma RREF: non è una corrispondenza geometrica intrinseca.
+
+### Ostruzione di equivarianza sotto (S_3\times S_3)
+
+Si considera il sottogruppo (S_3\times S_3) che permuta separatamente le tre coordinate del primo e del secondo fattore. Sullo spazio dei 49 stati misti agisce per permutazione delle coppie di vettori non nulli. Sul complesso cubicale agisce per permutazione delle sei coordinate, con il segno indotto dall'orientamento delle celle.
+
+Per l'elemento che è identità sul primo fattore e trasposizione di due coordinate sul secondo:
+- la traccia sulla rappresentazione dei 49 stati misti è (7\cdot3=21), perché la trasposizione fissa 3 vettori non nulli di (mathbb F_2^3);
+- le tracce sulle catene cubicali (C_0,C_1,C_2,C_3) sono rispettivamente (32,64,32,-16);
+- per l'identità di Eulero–Poincaré delle tracce, usando (H_0\cong\mathbb Q) banale e (H_1=H_2=0),
+  [
+  \operatorname{tr}(g\mid H_3)=1-32+64-32-16=-15.
+  ]
+
+Le tracce (21) e (-15) sono diverse. **Non esiste quindi un isomorfismo (S_3\times S_3)-equivariante** fra la rappresentazione sui 49 stati misti e (H_3), per questa azione naturale di permutazione delle coordinate. Il controllo esamina tutti i 36 elementi del gruppo e rileva 15 caratteri discordanti.
+
+Questo NO-GO è circoscritto: non esclude un isomorfismo lineare non equivarante, né decide equivarianza rispetto ad altri gruppi o azioni (in particolare non testa (GL(3,2)\times GL(3,2)), che non agisce automaticamente per automorfismi cubicali sul 6-cubo).
 
 ## 7. Script riproducibile
 
@@ -167,7 +181,7 @@ Lo script:
 4. calcola i ranghi esatti e i numeri di Betti;
 5. costruisce i quattro Laplaciani e ne verifica simmetria e nullità;
 6. verifica esattamente lo spettro Walsh del Laplaciano sui vertici;
-7. restituisce un rapporto JSON e mantiene OPEN l'identificazione dei due 49.
+7. costruisce una base RREF esatta di \\(\\ker\\partial_3\\) e la mappa lineare non canonica dai 49 stati misti;\n8. confronta i caratteri di (S_3\\times S_3) e verifica il NO-GO di equivarianza circoscritto.
 
 **Esecuzione CI:** PASS. Il job `exact-cubical-hodge` è terminato con `success` nel run [GitHub Actions #49604039223](https://github.com/fabianleonaressi95/theorem/actions/runs/49604039223). Il run ha eseguito lo script con Python 3.12; tutti gli assert implementati sono passati. Il codice dello script non è cambiato dopo quel run. Workflow: [Q6 cubical Hodge exact audit](../.github/workflows/q6-cubical-hodge-audit.yml).
 
