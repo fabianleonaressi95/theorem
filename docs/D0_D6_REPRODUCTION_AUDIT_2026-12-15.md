@@ -118,3 +118,51 @@ L'argomento è un teorema breve e valido sotto le ipotesi espresse: una partizio
 - **BLOCKED:** decomposizione MI per settore di #1385; metriche di copertura e test H2 di #1392; cardinalità e diagnosi assoluta di ricorrenza di #1393.
 - **OPEN:** previsione Q6 superiore a persistenza e confronto con dati sperimentali/psicofisici umani.
 
+
+
+## 7. Addendum — riparazioni e ricalcolo indipendente (2026-12-15)
+
+Questa sezione **supersede** le diagnosi quantitative delle sezioni 1–3 per #1385, #1392 e #1393. I branch delle tre PR sono stati aggiornati con correzioni a script, JSON e note. I risultati numerici qui sotto sono stati ricalcolati indipendentemente in Python riproducendo le formule e i parametri del codice aggiornato; non sono stati ottenuti eseguendo direttamente i file dal repository. GitHub non ha restituito check-run o workflow per i nuovi commit, quindi resta da fare un rerun nel runtime/CI del progetto.
+
+### #1385 — MI condizionale corretta
+
+La marginale è ora costruita usando il medesimo prior condizionale del termine congiunto:
+`p(s|c) ∝ p(c|s)` e `p(z|c)=Σ_s p(s|c)p(z|s,c)`.
+
+Ricalcolo sullo stesso ensemble (2025 stimoli, 250 osservazioni per stimolo):
+- `I(S;Z64)=3.0196109995 bit`;
+- `I(S;Z8)=2.0097422902 bit`;
+- `I(S;C)=0.7395906185 bit`;
+- `I(S;Z|C=49)=2.7675685939 bit`;
+- frequenza di `C=49`: 0.7835120988;
+- contributo pesato del settore 49: 2.1684234775 bit, circa 71.81% della MI totale;
+- residuo della chain rule: circa `1.33e-15 bit`, soglia numerica `1e-10 bit`;
+- bootstrap stimolo-level B=200 per la MI condizionata del 49: media 2.7649596 bit, CI percentile 95% [2.7443962, 2.7871968].
+
+La vecchia interpretazione «2.825 bit = 94% della MI totale» era doppiamente scorretta: il valore condizionale era calcolato con marginale incoerente e una MI condizionata non è il contributo incondizionato. Il nuovo report separa le due quantità. La stima resta NUMERIC, riferita al canale sintetico.
+
+### #1392 — cardinalità, copertura e scambio degli occhi
+
+L2 ora raffina tutte le bande L1 reinserendo i limiti fisici `0` e `pi/2`. Le cardinalità effettive sono L0=64, L1=256, L2=1024. Le coperture ricalcolate sono:
+- L0: 5/64 = 7.8125%;
+- L1: 7/256 = 2.734375%;
+- L2: 10/1024 = 0.9765625%.
+
+La diagnostica distingue 7_L da 7_R. La traiettoria A è simmetrica e non discrimina lo scambio; sulla traiettoria B, 7_R=1.313535% diventa 7_L=1.313535% dopo eye-swap, con residuo massimo 0. È un controllo esatto di permutazione delle etichette, non una prova fisiologica.
+
+Il predittore Markov continua a non superare la persistenza: sulle transizioni non-self-loop l'accuratezza è 14.29%, 9.09% e 7.14% ai livelli L0–L2, con soli 7, 11 e 14 cambi. Il risultato è NUMERIC e circoscritto.
+
+### #1393 — spazio aumentato e ricorrenza
+
+La codifica S2 ora corrisponde alla definizione dichiarata e include tutti i fattori: `q × v_dir × speed_band × spin_band = 64×8×4×4 = 8192`. S3 è stato definito senza ambiguità come `q_t × (vdir_t,vdir_{t-1})`, con cardinalità 4096; non è il prodotto completo `S1_t × S1_{t-1}`.
+
+Gli istogrammi di visita smentiscono la vecchia frase «ogni stato è visitato una sola volta»: esistono ripetizioni sostanziali in tutti i livelli. Esempi: massimo conteggio per stato in A/B = 843/1081 per S0, 626/1053 per S1, 439/541 per S2, 626/1053 per S3. La copertura però crolla a 0.134% in S2 e 0.220–0.244% in S3. Il finding corretto è quindi **bassa copertura dello spazio aumentato con stati ripetuti**, non assenza di ricorrenza.
+
+La persistenza resta superiore al Markov su tutti i livelli e l'accuratezza sui cambi resta 0% in questo hold-out sintetico. La diagnosi è NUMERIC, non un NO-GO universale per Q6.
+
+### Stato dopo le riparazioni
+
+- **Corretto nei branch delle PR:** script, JSON e note di #1385, #1392, #1393.
+- **Ricalcolo indipendente:** eseguito con Python sulle stesse formule, griglie, traiettorie e parametri riportati.
+- **Non ancora certificato:** esecuzione dei file aggiornati nel runtime del repository, test di regressione e CI; i nuovi commit non hanno check-run associati.
+- **Status epistemico:** risultati NUMERIC aggiornati; previsione Q6 superiore alla persistenza resta OPEN.
