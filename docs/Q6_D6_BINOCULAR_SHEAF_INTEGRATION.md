@@ -85,3 +85,22 @@ I 49 stati misti sono mantenuti come settore combinatorio. Un eventuale loro con
 | Miglioramento SNN rispetto a GNN | OPEN fino all'audit hold-out | benchmark sintetico, split per stimolo |
 | Interpretazione fisiologica dei 49 stati | OPEN | non identificata |
 
+
+## 7. Primo audit CI e risultato negativo da conservare
+
+Run GitHub Actions #49631391706: SUCCESS. I 12 test dei due moduli sheaf/D6 passano; compilazione e i due audit sono completati. Il JSON riproducibile è [Q6_D6_SHEAF_BENCHMARK.json](../audits/Q6_D6_SHEAF_BENCHMARK.json).
+
+Protocollo: 2.025 stimoli, 100 repliche rumorose per stimolo, sigma=0,05 rad, baseline=0,065 m, fissazione=0,30 m; split per stimolo 70/15/15. Sono stati osservati 58 stati su 64 nel training; per i sei non osservati è stato usato il frame ciclopico medio globale, come dichiarato nel protocollo. La massa del settore 49 nel training è 78,42%.
+
+| Modello | Errore relativo mediano test | Errore relativo medio test |
+|---|---:|---:|
+| Triangolazione pinhole continua su raggi rumorosi | 10,72% | 13,72% |
+| GNN: diffusione ordinaria + ridge | 8,1905% | 12,1391% |
+| Sheaf: trasporto sferico + ridge | 8,1900% | 12,1393% |
+| Sheaf senza settore 49 | 14,6235% | 20,0351% |
+
+**Risultato da non sovrainterpretare:** la differenza appaiata SNN−GNN nell'errore relativo medio è +1,74×10⁻⁶; bootstrap appaiato a 2.000 repliche, IC percentile 95% [−6,24×10⁻⁶, +8,98×10⁻⁶]. L'intervallo include zero. Verdetto: **NO_DEMONSTRATED_SHEAF_ADVANTAGE** in questo benchmark. La connessione ha curvatura discreta K=0,050889 e il Laplaciano ha autovalori estremi numerici 0,0000525 e 11,9999475, ma questo non si traduce in un guadagno predittivo misurabile rispetto alla GNN.
+
+L'ablazione del settore 49 peggiora l'errore in questo ensemble sintetico; è un'indicazione di dipendenza dal settore nel protocollo, non una prova di un meccanismo fisiologico dei 49 stati. La triangolazione continua è un baseline geometrico non addestrato, mentre GNN/SNN usano un readout supervisionato; il confronto non è una gara a parità di ipotesi statistiche.
+
+Status finale del benchmark: **NUMERIC**, sintetico e dipendente da griglia, soglie, rumore, baseline, fissazione e split dichiarati. Nessuna validazione umana, nessuna validazione fisiologica e nessun modello deep end-to-end sono stati eseguiti.
