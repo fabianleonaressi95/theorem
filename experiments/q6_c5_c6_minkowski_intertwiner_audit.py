@@ -67,6 +67,7 @@ def main() -> None:
         "minkowski_embedding_full_rank": np.linalg.matrix_rank(B) == 8,
         "physical_internal_split_preserved": np.linalg.norm(D5[:2, 2:]) + np.linalg.norm(D5[2:, :2]) + np.linalg.norm(D6[:2, 2:]) + np.linalg.norm(D6[2:, :2]) < 1e-14,
     }
+    checks = {k: bool(v) for k, v in checks.items()}
     result = {
         "status": "PASS" if all(checks.values()) else "FAIL",
         "checks": checks,
