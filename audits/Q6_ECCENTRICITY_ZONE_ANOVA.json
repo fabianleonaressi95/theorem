@@ -1,0 +1,229 @@
+{
+  "audit": "Q6 eccentric target: continuous binocular geometry -> certified zones -> ANOVA",
+  "status": {
+    "F2_3_zone_bijection": "EXACT_CERTIFICATE",
+    "event_partition_1_7_7_49": "EXACT_CERTIFICATE",
+    "ANOVA_projectors_and_orthogonality": "EXACT_CERTIFICATE",
+    "deterministic_B0_B4_eccentricity_sweep": "NUMERIC",
+    "physiological_eye_model": "OPEN",
+    "predictive_gain_or_physical_law": "OPEN"
+  },
+  "fixed": {
+    "B_m": 0.065,
+    "eye_height_m": 1.6,
+    "dt_s": 0.002,
+    "zone_edges_rad": [
+      0.17213258,
+      0.3258972,
+      0.5186336
+    ],
+    "trajectories": {
+      "A": 1501,
+      "B": 1751,
+      "Am": 1501,
+      "Bm": 1751
+    },
+    "dynamics_changed": false,
+    "thresholds_changed": false,
+    "noise_or_seed": "none"
+  },
+  "geometry": {
+    "eye_centres": "(0,+/-B/2,H)",
+    "target": "(x,y+dy,z+dz)",
+    "azimuth": "atan2(y_eye,x)",
+    "elevation": "atan2(z+dz-H,hypot(x,y_eye))",
+    "zone": "2*searchsorted(edges,abs(azimuth))+int(elevation>=0)"
+  },
+  "ANOVA": {
+    "J": "ones(8,8)/8",
+    "Q": "I-J",
+    "components": {
+      "1": "JFJ",
+      "49": "QFQ",
+      "7L": "QFJ",
+      "7R": "JFQ"
+    },
+    "partition_is_not_ANOVA": true
+  },
+  "baseline": {
+    "A": {
+      "q_states": 5,
+      "events": {
+        "1": 1495,
+        "49": 5,
+        "7L": 0,
+        "7R": 0
+      },
+      "delta_anova_fraction": {
+        "1": 0.01573,
+        "49": 0.76573,
+        "7L": 0.10927,
+        "7R": 0.10927
+      }
+    },
+    "B": {
+      "q_states": 7,
+      "events": {
+        "1": 1743,
+        "49": 3,
+        "7L": 2,
+        "7R": 2
+      },
+      "delta_anova_fraction": {
+        "1": 0.015751,
+        "49": 0.765177,
+        "7L": 0.109536,
+        "7R": 0.109536
+      }
+    },
+    "Am": {
+      "q_states": 4,
+      "events": {
+        "1": 1497,
+        "49": 3,
+        "7L": 0,
+        "7R": 0
+      },
+      "delta_anova_fraction": {
+        "1": 0.015688,
+        "49": 0.765688,
+        "7L": 0.109312,
+        "7R": 0.109312
+      }
+    },
+    "Bm": {
+      "q_states": 6,
+      "events": {
+        "1": 1745,
+        "49": 1,
+        "7L": 2,
+        "7R": 2
+      },
+      "delta_anova_fraction": {
+        "1": 0.015715,
+        "49": 0.765141,
+        "7L": 0.109572,
+        "7R": 0.109572
+      }
+    }
+  },
+  "max_monocular_events_per_trajectory_condition": {
+    "7L": 3,
+    "7R": 3
+  },
+  "numerical_checks": {
+    "max_parseval_residual": 2.226243832048403e-16,
+    "max_cross_inner_product": 4.85722573273506e-17
+  },
+  "grid_conditions": 25,
+  "lateral_summary": [
+    {
+      "dy_m": -0.1,
+      "five_dz_total_events": {
+        "1": 32383,
+        "49": 37,
+        "7L": 40,
+        "7R": 40
+      },
+      "mean_angular_offset_rms_rad": 0.0853244
+    },
+    {
+      "dy_m": -0.05,
+      "five_dz_total_events": {
+        "1": 32367,
+        "49": 18,
+        "7L": 55,
+        "7R": 60
+      },
+      "mean_angular_offset_rms_rad": 0.0774358
+    },
+    {
+      "dy_m": 0,
+      "five_dz_total_events": {
+        "1": 32402,
+        "49": 58,
+        "7L": 20,
+        "7R": 20
+      },
+      "mean_angular_offset_rms_rad": 0.0525038
+    },
+    {
+      "dy_m": 0.05,
+      "five_dz_total_events": {
+        "1": 32367,
+        "49": 18,
+        "7L": 60,
+        "7R": 55
+      },
+      "mean_angular_offset_rms_rad": 0.0775538
+    },
+    {
+      "dy_m": 0.1,
+      "five_dz_total_events": {
+        "1": 32383,
+        "49": 37,
+        "7L": 40,
+        "7R": 40
+      },
+      "mean_angular_offset_rms_rad": 0.0853574
+    }
+  ],
+  "vertical_summary": [
+    {
+      "dz_m": -1,
+      "five_dy_total_events": {
+        "1": 32378,
+        "49": 36,
+        "7L": 43,
+        "7R": 43
+      },
+      "mean_angular_offset_rms_rad": 0.0808726
+    },
+    {
+      "dz_m": -0.5,
+      "five_dy_total_events": {
+        "1": 32378,
+        "49": 36,
+        "7L": 43,
+        "7R": 43
+      },
+      "mean_angular_offset_rms_rad": 0.0585572
+    },
+    {
+      "dz_m": 0,
+      "five_dy_total_events": {
+        "1": 32378,
+        "49": 36,
+        "7L": 43,
+        "7R": 43
+      },
+      "mean_angular_offset_rms_rad": 0.0410618
+    },
+    {
+      "dz_m": 0.5,
+      "five_dy_total_events": {
+        "1": 32380,
+        "49": 34,
+        "7L": 43,
+        "7R": 43
+      },
+      "mean_angular_offset_rms_rad": 0.0707948
+    },
+    {
+      "dz_m": 1,
+      "five_dy_total_events": {
+        "1": 32388,
+        "49": 26,
+        "7L": 43,
+        "7R": 43
+      },
+      "mean_angular_offset_rms_rad": 0.1268888
+    }
+  ],
+  "interpretation": [
+    "Common lateral target offsets populate both monocular transition-event classes, but sparsely.",
+    "Continuous per-eye angles change before quantization; discrete counts depend on threshold crossings.",
+    "ANOVA projection energies are nonzero even when event-partition classes 7L/7R are empty.",
+    "No physiological validation, predictive gain, or universal coupling law is established."
+  ]
+}
