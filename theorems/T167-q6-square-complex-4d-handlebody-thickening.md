@@ -89,11 +89,12 @@ In particular, this is not yet a global resolution of the T164 three-branch junc
 
 ## 5. Next exact obligations
 
-1. Choose and publish a spanning tree and the 240 square words.
-2. Specify the 240 attaching curves and integer framings algorithmically; verify their words in \(\pi_1(H_1)\).
-3. Compute the boundary 3-manifold and its homology for the chosen framed link.
-4. Determine whether the 160 triple 3-faces can be represented by compatible 3-handle attaching spheres, and whether the 60 four-cells can be represented by 4-handle attachments.
-5. Only after these steps, transport the T164 quaternionic lift and T165 \(SL(2,\mathbb C)\) data to the resolved interfaces and construct independent Cartan coframe/connection fields.
+1. **G1 constructed:** the explicit PL boundary atlas is in `docs/research/Q6_G1_PL_BOUNDARY_ATLAS.md`, with a standard-library exact combinatorial audit and tests. It realizes \\(\\partial H_1\\cong\\#^{129}(S^1\\times S^2)\\) using 1032 vertices and 267546 tetrahedra.
+2. **H1-G2 open:** construct the 240 polygonal attaching curves in that frozen triangulation; verify their T168 words by read-back and certify embeddedness/disjointness.
+3. **H1-G3 open:** construct a reference normal trivialization and compute the 240 framing winding classes. Do not assign arbitrary zero framings.
+4. **H1-G4 open:** compute the post-surgery boundary and integral homology, using only well-defined linking/intersection pairings.
+5. Determine whether the 160 triple 3-faces can be represented by compatible 3-handle attaching spheres, and whether the 60 four-cells can be represented by 4-handle attachments.
+6. Only after these steps, transport the T164 quaternionic lift and T165 \\(SL(2,\\mathbb C)\\) data to the resolved interfaces and construct independent Cartan coframe/connection fields.
 
 ## 6. Classification
 
