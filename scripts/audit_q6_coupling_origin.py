@@ -204,6 +204,13 @@ def analyze(traj, name, asym=False):
     dL = z[:-1,0] ^ z[1:,0]; dR = z[:-1,1] ^ z[1:,1]
     d = dL*8 + dR
     chL = (dL != 0); chR = (dR != 0)
+    idxL = np.flatnonzero(chL & ~chR)
+    idxR = np.flatnonzero(~chL & chR)
+    adjacent_pairs = [(int(i),int(j)) for i in idxL for j in idxR
+                      if abs(int(i)-int(j)) == 1]
+    nearest_gap = (int(min(abs(int(i)-int(j))
+                           for i in idxL for j in idxR))
+                   if len(idxL) and len(idxR) else None)
     out["L2_quantized"] = {
      "sector_frac": {
        "1": float(np.mean(~chL & ~chR)),
@@ -212,6 +219,13 @@ def analyze(traj, name, asym=False):
        "49": float(np.mean(chL & chR))},
      "distinct_d": int(len(np.unique(d))),
      "n_change_steps": int(np.sum(chL | chR)),
+     "temporal_pairing": {
+       "n_7L": int(len(idxL)), "n_7R": int(len(idxR)),
+       "counts_equal": bool(len(idxL)==len(idxR)),
+       "adjacent_opposite_pairs": int(len(adjacent_pairs)),
+       "nearest_step_gap": nearest_gap,
+       "interpretation": "equal marginal counts do not imply adjacent temporal pairing"
+     },
     }
     # ---- L3 ANOVA projections on R^64 ----------------------
     J8 = np.ones((8,8))/8; Q8 = np.eye(8)-J8
