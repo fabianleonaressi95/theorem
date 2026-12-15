@@ -66,7 +66,7 @@ The output must include a read-back map from each edge path to the free-group wo
 
 Freeze an explicit oriented trivialization (parallelization) of \(TY\), or another explicit normal-reference structure, in the same handle atlas. For each oriented tangent vector to \(K_i\), use the reference structure to define a nonzero normal vector field and push \(K_i\) slightly in that direction.
 
-The framing integer is then computed relative to this frozen reference convention, The framing integer is computed as the winding class of the chosen normal section relative to this frozen reference trivialization. It is not automatically a self-linking number: an attaching component can represent a nonzero class in H_1(Y;Z), in which case the ordinary bounding-chain definition of linking is unavailable. The reference trivialization is part of the input and must be versioned and hashed. A different parallelization can shift the integers; the output is therefore **canonical relative to the published atlas**, not absolute or intrinsic to the abstract Q6 words.
+The framing integer is computed as the winding class of the chosen normal section relative to this frozen reference trivialization. It is not automatically a self-linking number: an attaching component can represent a nonzero class in H_1(Y;Z), in which case the ordinary bounding-chain definition of linking is unavailable. The reference trivialization is part of the input and must be versioned and hashed. A different parallelization can shift the integers; the output is therefore **canonical relative to the published atlas**, not absolute or intrinsic to the abstract Q6 words.
 
 ### G4 — Linking and 2-handle certificate
 
