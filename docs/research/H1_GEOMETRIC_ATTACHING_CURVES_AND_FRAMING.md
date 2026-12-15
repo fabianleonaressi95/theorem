@@ -28,11 +28,7 @@ However, homotopy classes of oriented framings form a torsor for
 \]
 Thus a framing is not a property of the free-homotopy class of \(K\). Given one framing, every integer twist produces another, and no integer is distinguished until a reference normal trivialization or equivalent geometric structure is supplied.
 
-For a 240-component oriented link \(L=\bigsqcup_{i=1}^{240}K_i\), the framing choices form a torsor for \(\mathbb Z^{240}\) once the embeddings and orientations are fixed. The off-diagonal linking numbers
-\[
-\operatorname{lk}(K_i,K_j),\quad i\ne j,
-\]
-depend on the embedded link; the diagonal entries of the framed linking matrix additionally depend on the chosen framings (self-linking relative to the chosen reference convention).
+For a 240-component oriented link \(L=\bigsqcup_{i=1}^{240}K_i\), the framing choices form a torsor for \(\mathbb Z^{240}\) once the embeddings and orientations are fixed. When the relevant homological hypotheses hold, off-diagonal linking data depend on the embedded link; diagonal framing coefficients depend on the chosen reference normal trivializations. Ordinary integer linking is not defined for arbitrary non-null-homologous components in this boundary, as detailed in Section 8.
 
 **Consequence.** The 240 T168 words alone cannot determine 240 canonical integers. Setting every framing to zero without specifying a reference field/normal section would silently add 240 conventions and cannot be labelled a Q6-derived geometric result.
 
@@ -90,7 +86,7 @@ The following checks are mandatory:
 - **G1:** every attaching path lies in the frozen boundary triangulation and is closed;
 - **G2:** each path decodes to exactly its assigned T168 conjugacy class;
 - **G3:** all 240 paths are embedded and pairwise disjoint;
-- **G4:** every push-off is disjoint from its core and its linking number is reproducible;
+- **G4:** every push-off is disjoint from its core and its normal-section winding is reproducible; ordinary self-linking is used only when its homological hypotheses hold;
 - **G5:** changing a framing by one full twist changes only the corresponding diagonal coefficient by ±1, under the fixed orientation convention;
 - **G6:** reordering components conjugates the linking matrix by the corresponding permutation matrix;
 - **G7:** reversing a component orientation applies the standard row/column sign changes and leaves the underlying unoriented surgery data consistently represented.
@@ -117,7 +113,7 @@ This does not close H1. It converts the vague request “construct the 240 curve
 - **PROVED EXACTLY:** the framing classes of an oriented knot in an oriented 3-manifold form a \(\mathbb Z\)-torsor.
 - **PROVED EXACTLY:** T168 words determine free-homotopy classes, not embeddings or integer framings.
 - **EXISTENCE:** the finite family of loop classes admits pairwise disjoint representatives in a 3-manifold after general-position perturbation.
-- **OPEN:** frozen boundary triangulation/handle atlas, explicit polygonal link, reference normal field, computed framing/linking matrix, post-attachment boundary homology, and H2/H3/H4 extension.
+- **OPEN:** frozen boundary triangulation/handle atlas, explicit polygonal link, reference normal field, computed framing integers and any well-defined linking data, post-attachment boundary homology, and H2/H3/H4 extension.
 
 
 ## 8. Homology restriction on ordinary linking numbers
