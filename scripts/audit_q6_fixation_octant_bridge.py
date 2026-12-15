@@ -141,7 +141,7 @@ def main():
             "states_possible": 64,
             "missing_states": [list(x) for x in missing],
             "surjective_on_sample": len(state_counts) == 64,
-            "reference_sector_sizes": {
+            "sample_counts_by_ANOVA_sector": {
                 "reference_1": sum(n for (a, b), n in state_counts.items()
                                    if a == 0 and b == 0),
                 "left_only_7": sum(n for (a, b), n in state_counts.items()
