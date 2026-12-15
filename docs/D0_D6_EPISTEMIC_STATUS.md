@@ -112,7 +112,11 @@ Descrizione: test di aggiunta di direzione di velocità, bande di velocità/spin
 | D5 | Maxwell, ottica fisica, luce-materia | bibliografia primaria da completare |
 | D6 | pinhole, globo, retina, binocularità, Panum | separare simulazioni da dati psicofisici |
 
-## 6. Bibliografia minima da completare
+## 6. Bibliografia e mappa della letteratura
+
+La rassegna disciplinare estesa è in [`D0_D6_LITERATURE_REVIEW.md`](D0_D6_LITERATURE_REVIEW.md). Copre D0–D6, informazione, dinamica, Fibonacci/Zeckendorf, frattali e contesto Bach–Escher–Gödel. La lista seguente resta una selezione minima e non sostituisce la mappa estesa.
+
+## 7. Bibliografia minima da completare
 
 Questa è una lista di riferimenti-base da verificare e completare con edizioni e pagine prima della versione editoriale:
 
