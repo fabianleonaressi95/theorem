@@ -1,0 +1,80 @@
+{
+  "level_I": {
+    "Aut_plus_order": 168,
+    "Aut_plus_expected": 168,
+    "Aut_dH_order": 48,
+    "Aut_dH_expected": 48,
+    "intersection_order": 6,
+    "intersection_expected": 6,
+    "status": "EXACT"
+  },
+  "orbits": {
+    "GL32_on_T": [
+      1,
+      7
+    ],
+    "B3_on_T": [
+      8
+    ],
+    "S3_on_T": [
+      1,
+      1,
+      3,
+      3
+    ],
+    "GLxGL_on_TxT": [
+      49,
+      7,
+      7,
+      1
+    ],
+    "B3xB3_on_TxT": [
+      64
+    ],
+    "S3xS3_on_TxT": [
+      9,
+      9,
+      9,
+      9,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      1,
+      1,
+      1,
+      1
+    ],
+    "B3_single_factor_on_TxT": [
+      64
+    ]
+  },
+  "level_II_ANOVA": {
+    "idempotency_violations": 0,
+    "max_cross_term": 1.1674688993323912e-15,
+    "reconstruction_error": 2.220446049250313e-16,
+    "status": "EXACT"
+  },
+  "level_III_GL32": {
+    "order": 168,
+    "two_transitive_on_deviants": true,
+    "C_T_decomposition": "2*1 + V6  (0 fixed; 7 nonzero = one 2-transitive orbit)",
+    "each_7_sector_refines_to": "1 + 6",
+    "mixed_49_refines_to": "1 + 6_L + 6_R + 36",
+    "full_64_under_GLxGL": "4*1 + 2*V6_L + 2*V6_R + V6_L x V6_R = 4 + 12 + 12 + 36",
+    "note": "V6_L x V6_R is irreducible of dim 36 for the product group (outer tensor product)"
+  },
+  "verdict": {
+    "stratified_theorem": "CERTIFIED",
+    "summary": "Three levels with distinct symmetry groups: Aut(+)=GL(3,2) [168], Aut(d_H)=B3 [48], intersection S3 [6].  ANOVA decomposition 1+7+7+49 canonical and orthogonal; under GL(3,2)xGL(3,2) it refines to 4+12+12+36.  No single group preserves both structures.",
+    "caveats": [
+      "1+7+7+49 is canonical w.r.t. product+uniform mean, NOT a decomposition into irreducibles for an arbitrary group",
+      "Leibniz rule is the exact finite-difference (twisted) rule, not the continuous product rule",
+      "GL(3,2) and B3 are symmetry groups of DIFFERENT structures; the theorem does not select between them"
+    ]
+  }
+}
