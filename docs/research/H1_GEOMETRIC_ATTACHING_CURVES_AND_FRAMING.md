@@ -77,8 +77,8 @@ The framing integer is then computed relative to this frozen reference conventio
 Publish:
 - the 240 component edge paths and their word read-back;
 - the reference normal field and push-off paths;
-- the full symmetric 240×240 linking matrix under the declared convention;
-- the 240 diagonal framing values;
+- the 240 diagonal framing/winding values relative to the fixed reference trivialization;
+- off-diagonal linking data only for pairs for which the declared homological hypotheses make the pairing well-defined, or a separately defined equivariant/intersection pairing;
 - exact or certified intersection/linking computations (not floating visual estimates);
 - the resulting cellular/handle boundary maps and integral homology of the post-attachment boundary and 4-manifold.
 
@@ -118,3 +118,10 @@ This does not close H1. It converts the vague request “construct the 240 curve
 - **PROVED EXACTLY:** T168 words determine free-homotopy classes, not embeddings or integer framings.
 - **EXISTENCE:** the finite family of loop classes admits pairwise disjoint representatives in a 3-manifold after general-position perturbation.
 - **OPEN:** frozen boundary triangulation/handle atlas, explicit polygonal link, reference normal field, computed framing/linking matrix, post-attachment boundary homology, and H2/H3/H4 extension.
+
+
+## 8. Homology restriction on ordinary linking numbers
+
+For the standard boundary (Y=\#^{129}(S^1\times S^2)), (H_1(Y;\mathbb Z)\cong\mathbb Z^{129}). The T168 square words are cycles in the graph spine and need not be null-homologous in (Y). Therefore an ordinary integer linking number defined by bounding one component with an integral 2-chain cannot be assumed for every pair. The geometric audit must first compute the homology class of every component under the fixed boundary-to-handlebody map. It may report ordinary linking only when the relevant class is zero (or after a specified surgery/quotient); otherwise it must use a precisely defined alternative pairing.
+
+This restriction is part of H1, not a cosmetic convention. A full symmetric integer linking matrix is not a valid default output for this boundary.
