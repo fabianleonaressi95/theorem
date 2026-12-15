@@ -74,7 +74,7 @@ def main():
     def paired_delta(a, b, seed):
         ea = np.abs(a-z_true)/z_true
         eb = np.abs(b-z_true)/z_true
-        delta = eb-ea
+        delta = ea-eb
         boot_rng = np.random.default_rng(seed)
         boot = np.asarray([
             np.mean(delta[boot_rng.integers(0, len(delta), len(delta))])
