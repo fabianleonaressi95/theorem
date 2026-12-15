@@ -35,6 +35,8 @@ class C60SheafConnection:
         transports = np.asarray(edge_transports, dtype=float)
         if transports.ndim != 3 or transports.shape[0] != len(complex_.edges):
             raise ValueError("edge_transports must have shape (90, k, k)")
+        if transports.shape[1] < 1:
+            raise ValueError("stalk rank must be positive")
         if transports.shape[1] != transports.shape[2]:
             raise ValueError("each edge transport must be square")
         if not np.all(np.isfinite(transports)):
