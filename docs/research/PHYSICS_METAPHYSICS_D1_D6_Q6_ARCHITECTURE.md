@@ -392,3 +392,8 @@ Il nuovo crosswalk [SPACETIME_MINKOWSKI_CUT_AND_PROJECT.md](SPACETIME_MINKOWSKI_
 Il raccordo topologico è ora dettagliato nel crosswalk: T166 dimostra il link locale non-sferico, T170 dimostra (H_4(K)=\mathbb Z^{11}) e l'impossibilità di una varietà compatta connessa omotopicamente equivalente al 4-scheletro grezzo; T167 costruisce invece un handlebody 4D con spine (Q_6^{(2)}), e T168 fissa le 240 parole di attacco. La continuazione coerente è estendere T167, non suddividere soltanto il carrier grezzo.
 
 Il documento distingue inoltre il 4D handlebody T167 dal doppio del 3D handlebody PL di genere 129, e conserva la non-identificazione T201 tra i due moduli di dimensione 49. I dettagli, i limiti e i gate H1–H4 sono nel crosswalk complementare.
+
+
+## 12. Gate H1 per l'estensione dell'handlebody
+
+La costruzione T167 conserva il Q6 square spine; T168 fissa le 240 parole di attacco. Il documento [H1 — geometric attaching curves and framing](H1_GEOMETRIC_ATTACHING_CURVES_AND_FRAMING.md) formalizza perché le parole non determinano né embedding né framing e definisce il contratto riproducibile per costruirli. Il framing richiede una trivializzazione normale di riferimento; senza questa struttura, i 240 interi non sono determinati. H1 resta **OPEN** fino alla pubblicazione del link poligonale disgiunto, dei push-off e della matrice di linking certificata.
