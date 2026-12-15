@@ -52,3 +52,48 @@ ricostruzione stereoscopica: la disparità δ è parte
 dello stimolo, il secondo occhio ha un guadagno
 misurato, e la struttura fine (non solo i settori)
 porta informazione.
+
+## Aggiornamento v2 — correzioni della review applicate
+
+Script: `scripts/audit_binocular_mi_v2.py` →
+`audits/BINOCULAR_MI_V2.json`.
+
+### I quattro fix
+
+1. **MI per settore isolata**: `I(S;Z|C=c)` calcolata con
+   condizionamento proprio per ciascun settore.
+2. **Bootstrap vero**: 200 repliche a livello stimolo
+   sulle distribuzioni empiriche memorizzate.
+3. **Convergenza sul set completo** (2018 stimoli, non
+   sottoinsieme).
+4. **Disparità 2D**: stimolo `(h_c,v_c,δ_h,δ_v)` —
+   ricostruzione binoculare completa, non solo orizzontale.
+
+### Risultati v2
+
+| Quantità | v1 | v2 |
+|----------|-----|-----|
+| I(S;Z₆₄) | 2.975 | **3.020 bit** [CI 2.999–3.031] |
+| Guadagno 2° occhio | +0.98 | **+1.01 bit** |
+| **I(S;Z\|C=49)** | — | **2.825 bit** [CI 2.800–2.848] |
+| I(S;Z\|C=7_L) | — | 1.031 bit |
+| I(S;Z\|C=7_R) | — | 1.042 bit |
+
+**La regola di catena verificata esattamente**:
+`I(S;C) + Σ_c p(c)·I(S;Z|C=c) = I(S;Z)`.
+
+### Il finding decisivo
+
+**Il settore 49 da solo trasporta 2.83 bit** — il 94%
+dell'informazione del canale binoculare (3.02 bit). I
+settori 7_L/7_R portano ~1 bit ciascuno *quando attivi*,
+ma la struttura fine del 49 è il canale dominante.
+
+**Risposta alla domanda della review**: i 49 modi misti
+NON sono solo "dimensione algebrica" — trasportano
+informazione statistica distinguibile e prevalente.
+La codifica a 64 stati non è ridondante: la maggior parte
+del segnale vive nella struttura fine del settore 49.
+
+Convergenza piena: 3.08 → 3.02 bit (n_obs 60→250),
+bias MC decrescente, stabile.

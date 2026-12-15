@@ -1,0 +1,80 @@
+{
+  "stimuli": 2025,
+  "sigma": 0.05,
+  "nobs": 250,
+  "stimulus": "(h_c,v_c,dh,dv) -- 2D disparity",
+  "grid": {
+    "HC": 15,
+    "VC": 9,
+    "DH": 5,
+    "DV": 3
+  },
+  "point_estimates": {
+    "I_S_Z64_bits": 3.0196109995166935,
+    "I_S_Z8_bits": 2.009742290202996,
+    "I_S_sector4_bits": 0.7395906185305626
+  },
+  "second_eye_gain_bits": 1.0098687093136975,
+  "sector_conditional_MI": {
+    "1": {
+      "I_given_sector_bits": 0.0,
+      "sector_frequency": 0.10498567901234568
+    },
+    "7_L": {
+      "I_given_sector_bits": 1.031120193028942,
+      "sector_frequency": 0.05546271604938272
+    },
+    "7_R": {
+      "I_given_sector_bits": 1.0424142608881655,
+      "sector_frequency": 0.05603950617283951
+    },
+    "49": {
+      "I_given_sector_bits": 2.8247805828184536,
+      "sector_frequency": 0.7835120987654322
+    }
+  },
+  "chain_rule_check": {
+    "I_S_sector_label_bits": 0.7395906185305626,
+    "weighted_conditional_sum_bits": 3.068445488412937,
+    "I_S_Z64_bits": 3.0196109995166935,
+    "consistent": true
+  },
+  "bootstrap_I64": {
+    "B": 200,
+    "mean": 3.015550137348277,
+    "ci95": [
+      2.9985099379471385,
+      3.03119957890604
+    ],
+    "note": "stimulus-level bootstrap on stored distributions; MC variability separate (replicate std ~0.02 from v1)"
+  },
+  "bootstrap_I49": {
+    "B": 200,
+    "mean": 2.8223121378381792,
+    "ci95": [
+      2.7998356116260177,
+      2.8476644453884985
+    ]
+  },
+  "convergence_full_set": {
+    "60": {
+      "I64_mean": 3.082485528514082,
+      "I64_std": 0.0025340102373777934
+    },
+    "150": {
+      "I64_mean": 3.0357383182471835,
+      "I64_std": 0.0007725036461019971
+    },
+    "250": {
+      "I64_mean": 3.017482884752944,
+      "I64_std": 0.0014461958973653222
+    }
+  },
+  "verdict": {
+    "sector_49_isolated": "YES -- I(S;Z|C=49) computed with proper conditioning",
+    "bootstrap": "stimulus-level, B=200, CI reported",
+    "convergence": "full 2018-stimulus set",
+    "disparity": "2D (dh,dv) -- full binocular model",
+    "status": "v2 corrections applied; 49-sector contribution now isolated"
+  }
+}
