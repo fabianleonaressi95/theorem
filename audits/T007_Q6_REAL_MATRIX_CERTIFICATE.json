@@ -6,17 +6,22 @@
     "vertices": 64,
     "edges": 192,
     "square_faces": 240,
-    "D0_shape": [
-      192,
-      64
-    ],
     "D1_shape": [
       240,
       192
     ],
     "rank_D0": 63,
     "rank_D1": 129,
-    "D1_D0_zero_exact": true
+    "D1_D0_zero_exact": true,
+    "D0_cochain_shape": [
+      192,
+      64
+    ],
+    "D0_boundary_shape": [
+      64,
+      192
+    ],
+    "boundary_annihilates_cycle_basis_exact": true
   },
   "cycle_lattice": {
     "basis_shape": [
@@ -69,6 +74,7 @@
       "src/rgs_q6_u1_character_electric_flux.py",
       "src/rgs_q6_d5_integer_fiber_quotient.py"
     ],
-    "method": "Independent exact SymPy reconstruction in this session; the local commit 0797ff0d was not available from the remote repository."
+    "method": "Independent exact SymPy reconstruction in this session; the local commit 0797ff0d was not available from the remote repository.",
+    "matrix_convention": "Repository cochain convention: D0_cochain is 192x64; the vertex-edge boundary matrix used in T006/T007 is D0_boundary = D0_cochain^T, 64x192."
   }
 }
