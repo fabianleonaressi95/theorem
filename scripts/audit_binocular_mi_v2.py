@@ -98,9 +98,10 @@ def sector_conditional_mi(P64, c):
     wk = w[keep]
     # conditional output dist q(z|s,c) = p(z|s)/p(c|s)
     Q = subk / wk[:, None]
-    pzc = Q.mean(0)         # marginal over kept stimuli ~ p(z|c)
-    # stimulus prior within sector ~ w (normalized)
+        # p(s|c) is proportional to p(c|s) for the uniform stimulus prior.
+    # Use the SAME conditional prior for both the joint and marginal.
     ps = wk / wk.sum()
+    pzc = np.sum(ps[:, None] * Q, axis=0)  # p(z|c)
     mi = 0.0
     for i in range(len(Q)):
         for k in range(Q.shape[1]):
@@ -140,8 +141,9 @@ res["chain_rule_check"] = {
     "I_S_sector_label_bits": Ic,
     "weighted_conditional_sum_bits": decomp,
     "I_S_Z64_bits": res["point_estimates"]["I_S_Z64_bits"],
-    "consistent": abs(decomp - res["point_estimates"]
-                      ["I_S_Z64_bits"]) < 0.05,
+    "absolute_residual_bits": abs(decomp - res["point_estimates"]["I_S_Z64_bits"]),
+    "tolerance_bits": 1e-10,
+    "consistent": abs(decomp - res["point_estimates"]["I_S_Z64_bits"]) < 1e-10,
 }
 
 # ---- stimulus bootstrap --------------------------------------------
@@ -184,13 +186,11 @@ for nobs in (60, 150, 250):
 res["convergence_full_set"] = conv
 
 res["verdict"] = {
-    "sector_49_isolated": "YES -- I(S;Z|C=49) computed "
-        "with proper conditioning",
+    "sector_49_isolated": "RECOMPUTE -- weighted conditional prior and exact chain-rule audit",
     "bootstrap": "stimulus-level, B=200, CI reported",
     "convergence": "full 2018-stimulus set",
     "disparity": "2D (dh,dv) -- full binocular model",
-    "status": "v2 corrections applied; 49-sector "
-        "contribution now isolated",
+    "status": "conditional MI corrected; interpret only after rerun and chain-rule residual check",
 }
 OUT.write_text(json.dumps(res, indent=2, default=str))
 print(json.dumps(res["point_estimates"], indent=2))
