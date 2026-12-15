@@ -105,6 +105,8 @@ def audit_metamerism():
     _, _, vt = np.linalg.svd(sens * dl, full_matrices=True)
     rank = int(np.linalg.matrix_rank(sens * dl))
     null = vt[-1]
+    if null[np.argmax(np.abs(null))] < 0:
+        null = -null
 
     def spectrum(mu, sigma, amp=1.0):
         return amp * np.exp(-0.5 * ((lam-mu)/sigma)**2)
@@ -122,9 +124,9 @@ def audit_metamerism():
         "lms_output_dimension": 3,
         "matrix_rank": rank,
         "kernel_dimension": 81 - rank,
-        "alternative_spectrum_minimum": float(alt.min()),
-        "spectral_l2_difference": spectral_delta,
-        "lms_difference_norm": cone_delta,
+        "alternative_spectrum_minimum": round(float(alt.min()), 12),
+        "spectral_l2_difference": round(spectral_delta, 12),
+        "lms_difference_norm": round(cone_delta, 12),
         "exact_claim": (
             "For the specified 3x81 model sensitivity matrix, rank is 3 "
             "and kernel dimension is 78. The constructed pair is nonnegative, "
