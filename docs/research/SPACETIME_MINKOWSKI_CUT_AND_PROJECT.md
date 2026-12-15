@@ -232,8 +232,15 @@ Specificare campo, propagatore, sensore e operatore di campionamento. Confrontar
 
 ## 12. H1 — perché le parole non determinano i framing
 
-Il nuovo documento [H1_GEOMETRIC_ATTACHING_CURVES_AND_FRAMING.md](H1_GEOMETRIC_ATTACHING_CURVES_AND_FRAMING.md) formalizza un punto essenziale di T168: le 240 parole determinano classi di omotopia libera, non embedding né framing. Per una curva orientata in una 3-varietà orientata, le classi di framing formano un torsore di \(\mathbb Z\); per 240 componenti, dopo aver fissato il link, il torsore è \(\mathbb Z^{240}\). Non esiste quindi un vettore canonico di 240 interi ricavabile dalle sole parole.
+Il nuovo documento [Q6_H1_ATTACHING_LINK_FRAMING_AUDIT.md](H1_GEOMETRIC_ATTACHING_CURVES_AND_FRAMING.md) formalizza un punto essenziale di T168: le 240 parole determinano classi di omotopia libera, non embedding né framing. Per una curva orientata in una 3-varietà orientata, le classi di framing formano un torsore di \(\mathbb Z\); per 240 componenti, dopo aver fissato il link, il torsore è \(\mathbb Z^{240}\). Non esiste quindi un vettore canonico di 240 interi ricavabile dalle sole parole.
 
 Il documento specifica i dati necessari per un framing riproducibile: atlante dei manici, triangolazione della frontiera, 240 edge-path con read-back delle parole, trivializzazione normale di riferimento, push-off, matrice di linking e audit integrale. Un framing potrà essere detto canonico **rispetto all'atlante pubblicato**, non intrinseco alle sole combinazioni Q6.
 
 **H1 resta OPEN:** questa formalizzazione non spaccia l'esistenza per una costruzione delle curve.
+
+
+## 13. H1 refinement — linking is not automatic
+
+The H1 audit also records that (Y=\\partial H^{(1)}\\cong\\#^{129}(S^1\\times S^2)) has (H_1(Y;\\mathbb Z)\\cong\\mathbb Z^{129}). Consequently, the usual integer linking number is not automatically defined for every pair of attaching components: a component representing a nonzero homology class is not the boundary of an integral 2-chain in (Y). Any claimed 240-by-240 linking matrix must state the surgery stage, coefficient system, covering, or bounding-chain choices that make its entries well-defined.
+
+The exact status remains: T168 supplies words; general position supplies existence of disjoint representatives; the explicit triangulated link, reference parallelization, 240 winding integers, and post-surgery homology are still **OPEN**.
