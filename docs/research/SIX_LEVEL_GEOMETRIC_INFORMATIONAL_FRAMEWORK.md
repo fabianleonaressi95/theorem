@@ -406,7 +406,7 @@ La nota di validazione richiama la ricostruzione pesata dei due canali e la tria
 - la fusione come limitata dal regime di compatibilità, con soppressione e diplopia fuori da esso;
 - il matching come problema di corrispondenza/ottimizzazione, non semplice somma.
 
-Il riferimento bibliografico al modello di osservatore ideale del 2020 deve essere completato con titolo, autori, rivista e DOI prima di essere usato come fonte definitiva. La formulazione \(R_LH_L+R_RH_R=I\) è una condizione di ricostruzione nel modello lineare, non una legge fisiologica universale.
+La ricerca bibliografica identifica Cottaris, Wandell, Rieke e Brainard (2020), Journal of Vision 20(7):17, DOI 10.1167/jov.20.7.17, ma il lavoro riguarda la sensibilità al contrasto spaziale e non dimostra la fusione binoculare lineare. Non va usato come fonte a sostegno di tale affermazione. La citazione “Georgeson & Wallis (1976)” resta priva di metadati identificabili e va rimossa o completata. La formulazione \(R_LH_L+R_RH_R=I\) è una condizione di ricostruzione nel modello lineare, non una legge fisiologica universale.
 
 ### 17.5 Stato delle PR e regola di integrazione
 
