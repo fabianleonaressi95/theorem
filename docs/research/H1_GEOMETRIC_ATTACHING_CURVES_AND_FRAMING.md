@@ -53,16 +53,21 @@ The finite PL boundary atlas is specified in `Q6_G1_PL_BOUNDARY_ATLAS.md`. It re
 
 This fixes the ambient PL boundary and handle labels. It does not yet specify the 240 generator loops as polygonal edge paths in the boundary; a collar and explicit connector arcs are still needed.
 
-### G2 — Polygonal representatives
+### G2a — Embedded graph spine and exact word realization — CONSTRUCTED
 
-For each T168 word \(w_i\):
-1. replace each generator letter by the corresponding oriented passage in the frozen handle atlas;
-2. join consecutive passages by paths in the prescribed 0-handle boundary charts;
-3. perturb the resulting polygonal loop into general position;
-4. resolve every crossing by a specified local over/under rule in the 3-manifold;
-5. record the resulting oriented polygonal cycle \(K_i\) as an ordered list of boundary-triangulation edges (or a precisely defined edge path).
+The deterministic dual-BFS construction in Q6_H1_G2A_EMBEDDED_GRAPH_SPINE.md embeds a connecting tree in the punctured join sphere and adds the 129 G1 tube arcs. The surviving dual graph has 265998 vertices and a BFS tree with 265997 edges; the 258 boundary ports are distinct. Adding the 129 tube arcs gives an embedded graph \(\Gamma\subset Y\) with \(\beta_1(\Gamma)=129\), a chosen basis of \(\pi_1(Y)\).
 
-The output must include a read-back map from each edge path to the free-group word, followed by free reduction and cyclic conjugacy comparison with the T168 word. The audit must verify 240 components, no self-intersection, and pairwise disjointness.
+Every signed T168 generator is represented by the corresponding tree–tube–tree graph loop. All 240 square words expand to closed based graph walks, and the audit reads back the exact signed tube labels. The deterministic parent-tree hash is recorded in the G2a certificate.
+
+### G2b — Disjoint polygonal link — OPEN
+
+The 240 graph walks can share edges and vertices and may self-revisit. They are not yet 240 embedded, pairwise-disjoint circles. The next construction must triangulate a regular neighborhood of \(\Gamma\), route parallel strands through each edge tube, resolve all vertex-ball pairings by deterministic rational PL arcs, and certify in a common subdivision:
+1. no self-intersections;
+2. pairwise disjointness;
+3. exact free-group word read-back after perturbation;
+4. preservation of the assigned free-homotopy classes.
+
+Only this G2b output closes the attaching-link construction.
 
 ### G3 — Reference normal field and induced framing
 
@@ -115,8 +120,9 @@ This does not close H1. It converts the vague request “construct the 240 curve
 - **PROVED EXACTLY:** the framing classes of an oriented knot in an oriented 3-manifold form a \(\mathbb Z\)-torsor.
 - **PROVED EXACTLY:** T168 words determine free-homotopy classes, not embeddings or integer framings.
 - **EXISTENCE:** the finite family of loop classes admits pairwise disjoint representatives in a 3-manifold after general-position perturbation.
-- **CONSTRUCTED:** frozen PL boundary triangulation and labelled 129-handle atlas (G1; see `Q6_G1_PL_BOUNDARY_ATLAS.md`).
-- **OPEN:** explicit polygonal link, reference normal field, computed framing integers and any well-defined linking data, post-attachment boundary homology, and H2/H3/H4 extension.
+- **CONSTRUCTED:** frozen PL boundary triangulation and labelled 129-handle atlas (G1).
+- **CONSTRUCTED:** embedded graph spine of rank 129 and exact graph-walk realization/read-back of all 240 T168 words (G2a).
+- **OPEN:** 240 disjoint polygonal link components (G2b), reference normal field, computed framing integers and well-defined linking data, post-attachment boundary homology, and H2/H3/H4 extension.
 
 
 ## 8. Homology restriction on ordinary linking numbers
