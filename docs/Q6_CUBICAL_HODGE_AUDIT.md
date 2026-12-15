@@ -169,7 +169,7 @@ Lo script:
 6. verifica esattamente lo spettro Walsh del Laplaciano sui vertici;
 7. restituisce un rapporto JSON e mantiene OPEN l'identificazione dei due 49.
 
-**Stato dell'esecuzione in questa revisione:** lo script è stato aggiunto al branch; non si dichiara qui un'esecuzione locale né un certificato CI già superato. L'esito effettivo va letto dai controlli GitHub Actions della PR dopo il commit.
+**Stato dell'esecuzione in questa revisione:** lo script e il workflow GitHub Actions dedicato sono stati aggiunti al branch. Non si dichiara qui un'esecuzione già superata: l'esito effettivo va letto dal run associato al commit della PR. Workflow: [Q6 cubical Hodge exact audit](../.github/workflows/q6-cubical-hodge-audit.yml).
 
 ## 8. Registro epistemico
 
@@ -181,7 +181,7 @@ Lo script:
 | Betti \((1,0,0,49)\) | PROVED |
 | Decomposizione di Hodge finita con prodotto interno euclideo | PROVED |
 | Spettro Walsh del Laplaciano sui vertici | PROVED e controllo esatto implementato |
-| Esecuzione del programma nel CI | BLOCKED fino al risultato del workflow |
+| Esecuzione del programma nel CI | PENDING fino al risultato del workflow |
 | Identificazione \(V_{\mathrm{mixed}}\cong\mathcal H^3\) | OPEN |
 | Convergenza a Laplace–de Rham di una varietà continua | OPEN |
 | Interpretazione fisica o fisiologica dei 49 modi armonici | MODELLO DA VERIFICARE |
