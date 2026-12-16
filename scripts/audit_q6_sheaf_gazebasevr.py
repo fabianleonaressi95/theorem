@@ -34,14 +34,21 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "scripts"))
 
 import audit_gazebasevr_q6 as gb  # noqa: E402
-from src.q6_dynamic_sheaf import Q6DynamicSheaf, sheaf_energy  # noqa: E402
+from src.q6_dynamic_sheaf import (  # noqa: E402
+    Q6DynamicSheaf, one_hot, sheaf_energy, softmax_ce_fit,
+    softmax_ce_probs, temperature_scale,
+)
 
 OUT_DEFAULT = REPO / "audits" / "Q6_SHEAF_GAZEBASEVR.json"
 
 
 def pack_sheaf_features(pack):
-    """Extract (xL, xR, xL_prev, xR_prev, q, q_next, change) from a
-    transition pack produced by gb.pack_transitions/merge_packs."""
+    """Extract sheaf-model arrays from a transition pack.
+
+    Returns continuous per-eye features, previous-sample features,
+    joint Q6 indices, change flags, and CATEGORICAL zone labels
+    (current + previous, derived from feat_prev through the certified
+    zone map) for the state-only ablation."""
     s = pack["state"]
     sp = pack["state_sp"]
     fc = pack["feat_cur"]          # (N,4): hL,vL,hR,vR radians
@@ -55,7 +62,20 @@ def pack_sheaf_features(pack):
     q = s[idx]
     qn = sp[idx]
     ch = (q != qn).astype(int)
-    return xL, xR, xLp, xRp, q, qn, ch, idx
+    # categorical zones: current from pack, previous via certified map
+    zl = pack["zL"][idx]
+    zr = pack["zR"][idx]
+    zl_prev = gb.zone_index(fp[idx, 0], fp[idx, 1])
+    zr_prev = gb.zone_index(fp[idx, 2], fp[idx, 3])
+    return (xL, xR, xLp, xRp, q, qn, ch, idx,
+            zl, zr, zl_prev, zr_prev)
+
+
+def state_only_inputs(zl, zr, zl_prev, zr_prev):
+    """One-hot categorical features for the M4 state-only ablation:
+    x_left = onehot(zL), x_right = onehot(zR), prev likewise."""
+    return (one_hot(zl, 8), one_hot(zr, 8),
+            one_hot(zl_prev, 8), one_hot(zr_prev, 8))
 
 
 def acc_ll_rows(P, y):
@@ -120,8 +140,9 @@ def run(zip_path, n_subjects, seed, out_path):
         base["gated_markov"].append(gb.score_rows(
             jm_gated[xt], yt))
 
-    # ---- M4 dynamic sheaf -------------------------------------------
-    xL, xR, xLp, xRp, q, qn, ch, _ = pack_sheaf_features(train_pack)
+    # ---- M4 dynamic sheaf (continuous features) ----------------------
+    (xL, xR, xLp, xRp, q, qn, ch, _, zl, zr, zlp, zrp) = \
+        pack_sheaf_features(train_pack)
     # subsample training transitions for ridge tractability while
     # keeping ALL change transitions
     rng = np.random.default_rng(seed)
@@ -135,27 +156,95 @@ def run(zip_path, n_subjects, seed, out_path):
         ch[fit_idx], xLp[fit_idx], xRp[fit_idx],
         alpha_state=10.0, alpha_gate=10.0, alpha_trans=10.0)
 
+    # ---- M4s state-only ablation (control 1) --------------------------
+    # Same architecture and split; per-eye inputs are one-hot zone
+    # labels instead of continuous (h,v) deviations.
+    sL, sR, sLp, sRp = state_only_inputs(zl, zr, zlp, zrp)
+    model_so = Q6DynamicSheaf.fit(
+        sL[fit_idx], sR[fit_idx], q[fit_idx], qn[fit_idx],
+        ch[fit_idx], sLp[fit_idx], sRp[fit_idx],
+        alpha_state=10.0, alpha_gate=10.0, alpha_trans=10.0)
+
+    # ---- calibrated variants (control 3) ------------------------------
+    ch_idx = np.nonzero(ch)[0]
+    if len(ch_idx) > 60000:
+        ch_idx = rng.choice(ch_idx, 60000, replace=False)
+    Ftr = Q6DynamicSheaf._trans_features_static(
+        xL[ch_idx], xR[ch_idx], q[ch_idx])
+    Wce = softmax_ce_fit(Ftr, qn[ch_idx], l2=1e-4, epochs=40,
+                         lr=0.05, batch=8192, seed=seed)
+    logits_tr = model.next_logits(xL[ch_idx], xR[ch_idx], q[ch_idx])
+    T_cal, _ = temperature_scale(logits_tr, qn[ch_idx])
+
+    def sector_of(states):
+        a, b = states // 8, states % 8
+        return np.where((a == 0) & (b == 0), "1",
+               np.where(b == 0, "7_L",
+               np.where(a == 0, "7_R", "49")))
+
     m4 = {"accuracy": [], "log_loss": [], "coherence_js": [],
           "gate_bce": []}
+    m4s = {"accuracy": [], "log_loss": []}
+    m4ce = {"accuracy": [], "log_loss": []}
+    m4t = {"accuracy": [], "log_loss": []}
+    sector_stats = {}   # sector -> {"M3": [correct,total], "M4": [...]}
     all_test_states = []
     for k in test_keys:
         pk = test_packs[k]
-        aL, aR, aLp, aRp, qq, qn_, cc, idx = pack_sheaf_features(pk)
+        (aL, aR, aLp, aRp, qq, qn_, cc, idx,
+         azl, azr, azlp, azrp) = pack_sheaf_features(pk)
         m = cc == 1
         if not m.any():
             continue
+        yt = qn_[m]
+        xt_state = qq[m]
+        # M4 continuous (ridge)
         Pnext = model.next_posterior(aL[m], aR[m], qq[m])
-        acc, ll = acc_ll_rows(Pnext, qn_[m])
+        acc, ll = acc_ll_rows(Pnext, yt)
         m4["accuracy"].append(acc)
         m4["log_loss"].append(ll)
+        # M4s state-only
+        sLi, sRi, _, _ = state_only_inputs(azl, azr, azlp, azrp)
+        Pso = model_so.next_posterior(sLi[m], sRi[m], qq[m])
+        acc_so, ll_so = acc_ll_rows(Pso, yt)
+        m4s["accuracy"].append(acc_so)
+        m4s["log_loss"].append(ll_so)
+        # M4-CE calibrated transition head (same continuous features)
+        Fte = Q6DynamicSheaf._trans_features_static(
+            aL[m], aR[m], qq[m])
+        Pce = softmax_ce_probs(Fte, Wce)
+        acc_ce, ll_ce = acc_ll_rows(Pce, yt)
+        m4ce["accuracy"].append(acc_ce)
+        m4ce["log_loss"].append(ll_ce)
+        # M4-T temperature-calibrated ridge head
+        Zt = model.next_logits(aL[m], aR[m], qq[m]) / T_cal
+        Zt -= Zt.max(1, keepdims=True)
+        Et = np.exp(Zt)
+        Pt = Et / Et.sum(1, keepdims=True)
+        acc_t, ll_t = acc_ll_rows(Pt, yt)
+        m4t["accuracy"].append(acc_t)
+        m4t["log_loss"].append(ll_t)
+        # per-sector breakdown (control 2): pooled correct/total
+        sec = sector_of(xt_state)
+        # M3 gated markov on same rows
+        Pm3 = jm_gated[xt_state]
+        pred3 = Pm3.argmax(1)
+        pred4 = Pnext.argmax(1)
+        for sname in np.unique(sec):
+            sm = sec == sname
+            d = sector_stats.setdefault(
+                sname, {"M3": [0, 0], "M4": [0, 0], "M4s": [0, 0]})
+            d["M3"][0] += int((pred3[sm] == yt[sm]).sum())
+            d["M3"][1] += int(sm.sum())
+            d["M4"][0] += int((pred4[sm] == yt[sm]).sum())
+            d["M4"][1] += int(sm.sum())
+            d["M4s"][0] += int((Pso.argmax(1)[sm] == yt[sm]).sum())
+            d["M4s"][1] += int(sm.sum())
         coh = model.coherence(aL[m][:2000], aR[m][:2000])
         m4["coherence_js"].append(float(np.mean(coh)))
-        # gate quality: does gate_prob rank changes above persistence?
         gp = model.gate_prob(aL, aR, aLp, aRp)
-        yt = cc
-        # Brier-ish: mean |g - y|
-        m4["gate_bce"].append(float(np.mean((gp - yt) ** 2)))
-        all_test_states.append(qn_[m])
+        m4["gate_bce"].append(float(np.mean((gp - cc) ** 2)))
+        all_test_states.append(yt)
 
     # negative control: shuffled eye pairing destroys coherence
     rng2 = np.random.default_rng(seed + 3)
@@ -197,7 +286,31 @@ def run(zip_path, n_subjects, seed, out_path):
                     "accuracy": gb.bootstrap_ci(m4["accuracy"]),
                     "log_loss": gb.bootstrap_ci(m4["log_loss"]),
                 },
+                "M4_state_only_ablation": {
+                    "accuracy": gb.bootstrap_ci(m4s["accuracy"]),
+                    "log_loss": gb.bootstrap_ci(m4s["log_loss"]),
+                    "note": "same architecture/split; per-eye inputs "
+                            "are one-hot zone labels, no continuous "
+                            "(h,v) features -- isolates architecture "
+                            "from feature richness",
+                },
+                "M4_softmax_ce": {
+                    "accuracy": gb.bootstrap_ci(m4ce["accuracy"]),
+                    "log_loss": gb.bootstrap_ci(m4ce["log_loss"]),
+                    "note": "calibrated multinomial-CE transition "
+                            "head on the same continuous features",
+                },
+                "M4_temperature_calibrated": {
+                    "accuracy": gb.bootstrap_ci(m4t["accuracy"]),
+                    "log_loss": gb.bootstrap_ci(m4t["log_loss"]),
+                    "temperature": T_cal,
+                },
             },
+            "sector_breakdown_change_only": {
+                s: {m: (v[0] / v[1] if v[1] else None)
+                    for m, v in d.items()}
+                | {f"{m}_n": v[1] for m, v in d.items()}
+                for s, d in sorted(sector_stats.items())},
             "coherence": {
                 "mean_JS_paired": float(np.mean(m4["coherence_js"])),
                 "mean_JS_shuffled": float(np.mean(coh_shuf))
@@ -211,12 +324,14 @@ def run(zip_path, n_subjects, seed, out_path):
                 model.state_posterior(
                     xL[fit_idx[:512]], xR[fit_idx[:512]])),
         },
-        "confound": "M4 sees continuous (h,v) features + previous "
-                    "features + state one-hot; M3 sees states only. "
-                    "The accuracy gap conflates feature richness "
-                    "with architecture -- a state-only M4 ablation "
-                    "is required before attributing gain to the "
-                    "sheaf structure itself",
+        "confound": "RESOLVED for feature richness by the "
+                    "M4_state_only_ablation row (one-hot zone inputs, "
+                    "same architecture/split). Remaining caveat: this "
+                    "model is a product-of-experts ridge network with "
+                    "JS-divergence coherence -- it is NOT yet a sheaf "
+                    "Laplacian L_F = delta*_F delta_F (reviewer comment "
+                    "on PR #1436); true sheaf transports are future "
+                    "work (issue #1434 control 4)",
         "limitations": [
             "ridge heads are least-squares approximations; M4 "
             "log-loss is uncalibrated (same caveat as synthetic run)",

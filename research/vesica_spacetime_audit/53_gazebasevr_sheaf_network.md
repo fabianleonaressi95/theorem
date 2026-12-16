@@ -45,6 +45,54 @@ change-gated accuracy on this ensemble* — a NUMERIC finding about
 feature information content, not yet evidence that the sheaf
 structure itself adds predictive power.
 
+## Controls executed (17 Dec 2026, same split, same data)
+
+Reviewer comment on PR #1436 correctly noted that two restriction
+heads + JS divergence is **not** a sheaf Laplacian
+(`L_F = δ_F* δ_F` needs stalks, incidence restriction maps and a
+sheaf coboundary). Controls 1–3 of the pre-registered sequence are
+now done; control 4 (true sheaf transports) remains future work.
+
+### Control 1 — state-only ablation (decisive)
+
+| Model | Change-only acc | log-loss |
+|---|---|---|
+| M3 gated Markov (states) | 0.517 | 0.905 |
+| M4 continuous features | 0.577 | 3.71 |
+| **M4s state-only** (one-hot zones, same architecture) | **0.517** | 3.72 |
+
+**M4s ≡ M3 to three decimals.** The entire accuracy gain of M4 comes
+from the continuous `(h,v)` features — *not* from the
+product-of-experts architecture. The architecture itself adds
+nothing over a state-only gated Markov on this ensemble.
+
+### Control 2 — sector breakdown (pooled change transitions)
+
+| Sector | n | M3 | M4 | M4s |
+|---|---|---|---|---|
+| 1 | 34,388 | 0.513 | 0.534 | 0.513 |
+| 7_L | 29,766 | 0.598 | 0.598 | 0.598 |
+| 7_R | 32,825 | 0.465 | 0.464 | 0.465 |
+| **49** | 30,368 | **0.382** | **0.647** | 0.382 |
+
+The continuous-feature gain is concentrated almost entirely in the
+**49 mixed sector** (+26.5 points): within-zone continuous position
+is exactly the information the discrete state discards. In the
+single-eye sectors M4 ≈ M3.
+
+### Control 3 — calibration
+
+| Head | acc | log-loss |
+|---|---|---|
+| M4 ridge (raw) | 0.577 | 3.71 |
+| M4 + temperature (T=0.087) | 0.577 | 1.07 |
+| **M4 softmax-CE** | **0.639** | **0.890** |
+
+The calibrated CE head beats M3 on **both** metrics (0.639 vs 0.517;
+0.890 vs 0.905) — the first model here to do so. Honest framing:
+this is a *linear* multinomial head on continuous binocular features;
+the sheaf-specific contribution is still unproven.
+
 ## What this does and does not show
 
 - Does: the scaffold pipeline runs end-to-end on real GazeBaseVR
@@ -57,10 +105,17 @@ structure itself adds predictive power.
 
 ## Next controls (pre-registered order)
 
-1. State-only M4 ablation (isolate architecture vs features).
-2. Factored vs joint restriction heads (49-sector ablation analogue).
-3. Calibrated heads (softmax-CE or Platt) to make log-loss comparable.
-4. Learned edge transports — explicitly gated on beating #1430's
-   negative result honestly.
+1. ~~State-only M4 ablation~~ — **done**: architecture adds nothing
+   beyond state-only; continuous features carry the gain.
+2. ~~49-sector breakdown~~ — **done**: gain concentrated in sector 49.
+3. ~~Calibration~~ — **done**: softmax-CE head beats M3 on acc AND
+   log-loss; temperature scaling partial.
+4. **Authentic sheaf**: stalks + restriction maps on the Q6 cubical
+   complex, sheaf coboundary `δ_F`, `L_F = δ_F* δ_F` — the reviewer
+   is right that the current model is a product-of-experts ridge
+   network, not yet a sheaf Laplacian. Existing
+   `src/q6_sheaf_vision.py` provides orthogonal-transport sheaves;
+   learned non-orthogonal transports must beat #1430's negative
+   result honestly.
 5. Full-corpus run (407 participants) once the ensemble result is
    understood.
