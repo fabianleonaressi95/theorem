@@ -8,7 +8,7 @@ coordinate decomposition, not a physiological claim about independent modes.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from math import acos, cos, sin, sqrt
+from math import acos, atan2, cos, pi, sin, sqrt
 from typing import Sequence
 
 Vec3 = tuple[float, float, float]
@@ -212,6 +212,57 @@ class BinocularModeCoordinates:
 
 def binocular_state_from_quaternions(left: Quat, right: Quat) -> BinocularSO3State:
     return BinocularSO3State(quaternion_to_matrix(left), quaternion_to_matrix(right))
+
+
+
+def ocular_torsion(rotation_delta: Mat3,
+                   visual_axis: Vec3 = (0.0, 0.0, 1.0)) -> float:
+    """Extract signed swing-twist torsion about a calibrated local visual axis.
+
+    rotation_delta is relative to the calibrated reference and expressed in
+    that reference/body frame. visual_axis is expressed in the same frame.
+    The principal signed angle lies in [-pi, pi]. This is not Cartan torsion.
+    """
+    _validate_rotation(rotation_delta, tol=1e-7)
+    axis_norm = _norm(visual_axis)
+    if axis_norm < 1e-12:
+        raise ValueError("visual axis must be nonzero")
+    axis = tuple(x / axis_norm for x in visual_axis)
+    w, x, y, z = matrix_to_quaternion(rotation_delta)
+    projection = x*axis[0] + y*axis[1] + z*axis[2]
+    if sqrt(w*w + projection*projection) < 1e-12:
+        raise ValueError("twist is undefined for this swing singularity")
+    angle = 2.0 * atan2(projection, w)
+    angle = (angle + pi) % (2.0*pi) - pi
+    if abs(angle + pi) < 1e-12 and projection > 0.0:
+        return pi
+    return angle
+
+
+@dataclass(frozen=True)
+class BinocularTorsionModes:
+    """Common and differential modes under a shared external sign convention."""
+    left: float
+    right: float
+
+    @property
+    def cycloversion(self) -> float:
+        return 0.5 * (self.left + self.right)
+
+    @property
+    def cyclovergence(self) -> float:
+        return 0.5 * (self.left - self.right)
+
+
+def binocular_torsion_modes(left_delta: Mat3, right_delta: Mat3,
+                            left_visual_axis: Vec3 = (0.0, 0.0, 1.0),
+                            right_visual_axis: Vec3 = (0.0, 0.0, 1.0)
+                            ) -> BinocularTorsionModes:
+    """Extract axial twists; both eyes' positive signs must be externally aligned."""
+    return BinocularTorsionModes(
+        ocular_torsion(left_delta, left_visual_axis),
+        ocular_torsion(right_delta, right_visual_axis),
+    )
 
 
 def q6_pair_index(left_zone: int, right_zone: int) -> int:
