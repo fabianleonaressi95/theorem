@@ -48,6 +48,7 @@ from src.q6_learned_binocular_sheaf import (  # noqa: E402
     learned_sheaf_laplacian,
 )
 from src.q6_d6_binocular import build_spherical_q6_sheaf  # noqa: E402
+from src.q6_sheaf_vision import Q6BinocularSheaf  # noqa: E402
 from src.q6_sheaf_vision import Q6BinocularSheaf, q6_edges  # noqa: E402
 from src.q6_sheaf_weitzenbock import (  # noqa: E402
     bochner_forman_split, curvature_report,
@@ -349,6 +350,10 @@ def run(zip_path, seed, out_path, limit=None):
     Fbase_val = Q6DynamicSheaf._trans_features_static(
         xL[ch_idx][val_rows], xR[ch_idx][val_rows],
         q[ch_idx][val_rows])
+    sf_tr = {nm: sa.sheaf_block_features(C_ch[fit_rows], q_fit_idx, f)
+             for nm, f in filts.items()}
+    sf_v = {nm: sa.sheaf_block_features(C_ch[val_rows],
+              q[ch_idx][val_rows], f) for nm, f in filts.items()}
 
     # ---- relational field features (roadmap item: holonomy/residual
     # beyond F).  sheaf_block_features only ever sees the DIAGONAL
@@ -439,6 +444,7 @@ def run(zip_path, seed, out_path, limit=None):
 
     W_base, T_base = fit_ce_variant(
         np.zeros((len(fit_rows), 0)), np.zeros((len(val_rows), 0)))
+    W_m5 = {nm: fit_ce_variant(sf_tr[nm], sf_v[nm]) for nm in filts}
     W_m5 = {nm: fit_ce_variant(sf_tr[nm], sf_v[nm])
             for nm in sf_tr}
 
@@ -522,6 +528,10 @@ def run(zip_path, seed, out_path, limit=None):
         Eb = np.exp(Zb); Pb = Eb / Eb.sum(1, keepdims=True)
         acc_b2, ll_b2 = sa.acc_ll_rows(Pb, yt)
         m5_base[k] = (acc_b2, ll_b2)
+        sf_cache = {}
+        acc_l = acc_ls = None
+        for nm, (Wv, Tv) in W_m5.items():
+            sf = sa.sheaf_block_features(C_te, xt_state, filts[nm])
         sf_all = make_feats(C_te, xt_state)
         sf_cache = {}
         acc_l = acc_ls = None
