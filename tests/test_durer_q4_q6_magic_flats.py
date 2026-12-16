@@ -7,7 +7,14 @@ from scripts.audit_durer_q4_q6_magic_flats import (
 
 class DurerQ4Q6AffineMagicFlatsTests(unittest.TestCase):
     def test_durer_square_is_the_documented_array(self):
-        self.assertEqual(DURER[0], (16, 3, 2, 13))
+        reconstructed = tuple(
+            tuple(
+                durer_label(i, j, k, ell)
+                for k in range(2) for ell in range(2)
+            )
+            for i in range(2) for j in range(2)
+        )
+        self.assertEqual(reconstructed, DURER)
         self.assertEqual(tuple(sum(row) for row in DURER), (34,) * 4)
         self.assertEqual(
             tuple(sum(DURER[r][c] for r in range(4)) for c in range(4)),
