@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.q6_degree_one_cubical_weitzenbock import (
+from src.q6_degree_one_cubical_weitzenboeck import (
     audit_standard_connections,
     covariant_coboundaries_degree_0_1,
     cubical_face_cube_incidence,
