@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - "src/q6_e8_utau_weitzenbock.py"
+      - "src/q6_e8_utau_projection.py"
+      - "scripts/audit_e8_h3_e10_intertwiner.py"
       - "src/q6_d6_binocular.py"
       - "src/q6_sheaf_vision.py"
       - "src/q6_weitzenbock.py"
@@ -20,5 +22,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install --upgrade pip
-      - run: python -m pip install numpy pytest
+      - run: python -m pip install numpy sympy pytest
       - run: python -m pytest -q tests/test_q6_e8_utau_weitzenbock.py
