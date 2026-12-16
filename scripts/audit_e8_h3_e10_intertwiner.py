@@ -257,14 +257,19 @@ def run_audit() -> dict:
     minkowski_checks = (
         u_gram == expected_u_gram
         and all(x > 0 for x in [sp.N(v.subs(TAU, (1+sp.sqrt(5))/2)) for v in u_gram_minors])
-        and all(restricted_generators[i].T * u_gram * restricted_generators[i] == u_gram
-                for i in range(3))
+        and all(
+            is_zero_matrix(reduce_matrix(
+                restricted_generators[i].T * u_gram
+                * restricted_generators[i] - u_gram
+            ))
+            for i in range(3)
+        )
         and all((u10.T * s * timelike) == sp.zeros(3, 1) for _ in [0])
         and timelike_norm == -2
         and all(g * timelike == timelike for g in h3_e10)
         and all(restriction_checks)
     )
-    eta4 = sp.diag(1, 1, 1, -2)
+    eta4 = sp.diag(u_gram, sp.Matrix([[-2]]))
     lorentz_lifts = []
     for restricted in restricted_generators:
         lift = sp.eye(4)
