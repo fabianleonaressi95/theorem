@@ -1,6 +1,6 @@
 # Q6–E8/U_tau spherical projection: degree-zero Weitzenböck test
 
-**Status:** implementation prototype; algebraic compatibility theorem proved under orthogonal-transport hypotheses; numerical tests pending CI. This note does not claim that the exact E8/U_tau projection matrix is wired into the adapter.
+**Status:** exact Q(tau) projection coefficients are now wired into the spherical adapter; the final unit-vector normalization and Levi-Civita transports are numerical. CI execution is pending. The exact upstream E8/H3 intertwiner audit is run before projection.
 
 ## 1. Data model
 
@@ -41,8 +41,9 @@ This is an exact algebraic consequence of orthogonality and the graph Laplacian 
 ## 3. What this establishes — and what it does not
 
 - **PROVED (conditional theorem):** for orthogonal rank-two edge transports on the Q6 1-skeleton with the stated restrictions, the degree-zero Forman residual vanishes.
-- **NUMERIC (pending CI):** the code constructs spherical Levi-Civita transports from a supplied 64-ray array and checks reconstruction, spectrum and residual.
-- **OPEN:** inserting the exact E8/U_tau projection coordinates into this adapter; exact arithmetic for the 64 projected rays; face-level degree-one operator and its curvature term.
+- **EXACT_CERTIFICATE:** the 64 projection coefficients and the 32/16 collision multiplicities are computed over \\(\\mathbb Q(\\tau)\\), subject to the upstream E8/H3 audit.
+- **NUMERIC (pending CI):** the code constructs spherical Levi-Civita transports from the exact projected rays and checks reconstruction, spectrum, square holonomy and residual.
+- **OPEN:** exact algebraic treatment of the normalized S2 coordinates and face-level degree-one operator/curvature term.
 - **Not implied:** (F=0) does not mean spherical holonomy is zero. Holonomy around squares can be nontrivial; it is stored by the edge transports and is independent of this degree-zero block split.
 - **Not implied:** the learned diagonal sheaf from the GazeBaseVR benchmark is not orthogonal. Its nonzero, potentially indefinite Forman residual is a different operator and cannot be identified with the spherical Levi-Civita result.
 
