@@ -1,0 +1,49 @@
+{
+  "audit": "Q6_SHEAF_SYNTHETIC",
+  "status": "NUMERIC synthetic benchmark -- NOT physiological",
+  "spec": "research/vesica_spacetime_audit/52_q6_dynamic_binocular_sheaf.md",
+  "issue": 1434,
+  "design": {
+    "clusters": 24,
+    "steps_per_cluster": 3000,
+    "train_clusters": 18,
+    "test_clusters": 6,
+    "seed": 20261217,
+    "alpha_markov": 0.5,
+    "encoding": "certified zone_index + q6_encode (EXACT_CERTIFICATE)"
+  },
+  "results": {
+    "change_only": {
+      "n_transitions": 4270,
+      "joint_markov_M2": [
+        0.000702576112412178,
+        3.1241867865104327
+      ],
+      "gated_markov_M3": [
+        0.32857142857142857,
+        1.8517553278984091
+      ],
+      "marginal_M1": [
+        0.048243559718969556,
+        3.649969628072522
+      ],
+      "dynamic_sheaf_M4": {
+        "accuracy": 0.32903981264637,
+        "log_loss": 3.9210188496118135
+      }
+    },
+    "coherence": {
+      "mean_JS_divergence": 5.6429321226547786e-06,
+      "shuffled_control": 0.00015270274608609056,
+      "note": "lower = eyes agree on joint state; shuffled pairing must be higher"
+    },
+    "sheaf_energy_mean": 0.0005777020732085101,
+    "log_loss_caveat": "M4 log-loss is uncalibrated -- ridge heads output least-squares scores passed through softmax, not maximum-likelihood probabilities; accuracy is the comparable metric at this scaffold stage"
+  },
+  "limitations": [
+    "synthetic data with planted predictability -- a pipeline test, not evidence about eyes",
+    "ridge heads are linear closed-form; no learned edge transports (the PR #1430 object) are implemented yet",
+    "M4 log-loss is uncalibrated (see log_loss_caveat)",
+    "Weitzenbock decomposition NOT derived for this operator (spec \u00a73)"
+  ]
+}
