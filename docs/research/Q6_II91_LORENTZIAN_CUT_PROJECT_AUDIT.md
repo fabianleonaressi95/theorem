@@ -89,3 +89,88 @@ Reproduction:
 - `python -m pytest tests/test_d6_e10_coxeter_obstruction.py -q`
 
 Classification: `EXACT_CERTIFICATE` for the characteristic-polynomial gcd obstruction.
+
+
+## 7. Exact positive bridge: a D6 parabolic subsystem with Minkowski complement
+
+The E10 Dynkin diagram contains the six-node subdiagram
+\[
+\{0,1,2,3,4,8\},
+\]
+whose induced Cartan/Gram graph is D6: a trivalent node with arms of lengths
+3, 1, 1. Let A be the 10x6 coordinate inclusion of these six simple roots.
+Its Gram matrix is positive definite with determinant 4, hence the span is
+a Euclidean D6 root space.
+
+An explicit integral basis B for the orthogonal complement
+\(\ker(A^T S)\subset\mathbb R^{9,1}\) is given by the columns
+\[
+B=\begin{pmatrix}
+0&0&1&-1\\
+0&0&2&-2\\
+0&0&2&-3\\
+0&0&2&-4\\
+0&0&2&-5\\
+0&0&2&-6\\
+1&0&0&0\\
+0&1&0&0\\
+0&0&1&0\\
+0&0&0&2
+\end{pmatrix}.
+\]
+Direct exact multiplication gives \(A^T S B=0\) and
+\[
+B^T S B=
+\begin{pmatrix}
+2&-1&-2&6\\
+-1&2&0&0\\
+-2&0&4&-14\\
+6&0&-14&50
+\end{pmatrix},
+\qquad \det(B^T S B)=-4.
+\]
+The leading principal minors are \((2,3,4,-4)\), so the LDL/Sylvester
+pivots are \((2,3/2,4/3,-2)\): the complement has exact signature
+\((3,1)\). The gcd of its maximal minors is 1, so B is a primitive
+integral basis of the lattice intersection with this rational subspace.
+
+For each of the six selected simple reflections \(R_i\), exact matrix
+multiplication verifies
+\[
+R_i A=A\,s_i^{D_6},\qquad R_i B=B.
+\]
+Thus the standard parabolic Weyl subgroup \(W(D_6)\subset W(E_{10})\)
+acts on the Euclidean D6 root span and fixes the Lorentzian complement
+pointwise. This supplies an exact real orthogonal splitting
+\[
+\boxed{\mathbb R^{9,1}=E_{D_6}^{6,0}\oplus E_{M}^{3,1}}
+\]
+adapted to a finite D6 subgroup of the E10 reflection group.
+
+The combined 10x10 basis [A B] has determinant -4. Consequently the two
+integral orthogonal sublattices have discriminants 4 and -4 and their
+orthogonal direct sum has index 4 in the unimodular lattice \(II_{9,1}\).
+The ambient lattice is therefore a finite-index overlattice/gluing of
+\(D_6\oplus K_{3,1}\), not an integral orthogonal direct sum. This
+distinction is essential.
+
+**Interpretation:** this is a stronger bridge than the shared dimension six:
+the D6 root lattice is literally a parabolic root subsystem of E10, and
+its orthogonal complement is Lorentzian four-space. It is not the same
+decomposition as the four Coxeter-spectral splittings in §2: the full E10
+Coxeter element need not preserve this parabolic splitting. The D6 Weyl
+subgroup does preserve it.
+
+**Still open:** identify the H3 golden projection inside this D6 subsystem,
+then determine whether its 3D physical projection can be related to a
+celestial section of the Lorentzian complement by an equivariant map. The
+six-dimensional D6 space and the four-dimensional Minkowski complement
+are orthogonal sectors; do not identify the H3 physical 3-space with the
+Minkowski 3+1-space.
+
+Reproduction:
+- `python scripts/audit_e10_d6_parabolic_minkowski.py`
+- `python -m pytest tests/test_e10_d6_parabolic_minkowski.py -q`
+
+Classification: `EXACT_CERTIFICATE` for the D6 parabolic embedding, orthogonal
+complement signature, primitive complement basis, and reflection action.
