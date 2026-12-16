@@ -40,4 +40,4 @@ def test_generic_orthogonal_connection_has_face_curvature_obstruction():
 def test_full_degree_one_audit():
     r = audit_standard_connections()
     assert r["status"] == "NUMERIC_AUDIT_WITH_EXACT_INCIDENCE_COUNTS"
-    assert set(r["cases"]) == {"flat", "coordinate_orthogonal"}
+    assert set(r["cases"]) == {"flat", "generic_curved"}
