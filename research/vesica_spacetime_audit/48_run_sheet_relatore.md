@@ -18,7 +18,7 @@ observation) is the recurring visual; learn the five bridge cues.
 | 7 | 19:00–22:00 | 3.0 | ANOVA = orthogonal split; Leibniz mixed term ≠ proven 49 ID | "…we need derivatives on a discrete space" | Compress Leibniz to one line |
 | 8 | 22:00–25:00 | 3.0 | Cubical counts, ∂²=0, FEEC/Hodge = machinery | "…what do these results buy us — and not" | Move counts to appendix, keep Δ=dδ+δd |
 | 9 | 25:00–27:00 | 2.0 | Epistemic firewall: certified vs open | "…the continuous geometry it would encode" | — |
-| 10 | 27:00–30:00 | 3.0 | Vesica exact; NOT the generator of T/Fano/Q6 | "…two eyes have exact reference geometry" | — |
+| 10 | 27:00–30:00 | 3.0 | Vesica: 4 punti canonici; C1 sphere-bit; completamento algebrico T/Fano/Q6; copertura congiunta 12/64 da non nascondere | "…due sfere danno un bit; due occhi danno la geometria esatta" | Se in ritardo: tagliare la digressione storica (già assente) — meglio ridurre la lista degli 8 candidati a "shared e complementari collassano" |
 | 11 | 30:00–34:00 | 4.0 | VM horopter (δ=0 locus) vs Panum band; triangulation | "…how do we choose a finite basis" | Panum detail → appendix |
 | 12 | 34:00–39:00 | 5.0 | Zernike basis; "seven" = choice; exact Gram/stiffness/Hodge masses | "…do other discrete structures resonate with Q6" | Matrix detail → appendix |
 | 13 | 39:00–41:00 | 2.0 | Fibonacci/Zeckendorf: encodings exist, none canonical | "…a second resonance test" | — |

@@ -41,6 +41,19 @@ the refinement; never present 49→(1+6+6+36) as unconditional.
   cut-and-project window, or a map to Q6 (note 46 §2C, §6).
 - The generic binocular triangle is not a Vesica: for eccentric
   target `X ≠ 0`, `r_L ≠ r_R` (PR #1399, `EXACT`).
+- **Binary completion (PR #1427, nota 50)**: alternative to the
+  prohibited direct generation — the vesica supplies metric
+  support; three binary coordinates per channel generate
+  T=F₂³; PG(2,2) and Q6=T×T follow algebraically
+  (`EXACT_CERTIFICATE`). Screened 8 candidates for the third bit:
+  only `C1_sphere = 1{|P−E_E|≤R}`, `R=|F−E_E|`, is canonical
+  (no threshold) and genuinely eye-specific (analytic witnesses);
+  `C6_band` survives but is threshold-conditional; shared
+  (δ, Panum, horopter, depth) and complementary (dev-from-
+  cyclopean, closer-eye) candidates carry one binocular degree of
+  freedom and collapse the product to ≤32 states. Joint audit:
+  only 12–20 of 64 (T_L,T_R) pairs realized on the
+  near-fixation grid — `NUMERIC`; full coverage OPEN.
 
 ## D. Vieth–Müller / Panum audit parameters
 
