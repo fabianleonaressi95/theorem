@@ -174,3 +174,109 @@ Reproduction:
 
 Classification: `EXACT_CERTIFICATE` for the D6 parabolic embedding, orthogonal
 complement signature, primitive complement basis, and reflection action.
+
+
+## 8. Exact H3 subgroup, Q6 corner orbits, and the Lorentzian representation
+
+The previously open H3 identification is now explicit. The construction follows
+Al-Siyabi, Koca and Koca, *Icosahedral Polyhedra from D6 Lattice and Danzer's
+ABCK Tiling*, **Symmetry 12** (2020), 1983, §2, equations (1), (3), (5)-(7),
+DOI: https://doi.org/10.3390/sym12121983.
+
+### 8.1 Integral six-dimensional generators
+
+In the orthonormal D6 coordinates l_1,...,l_6, let r_i exchange
+l_i,l_{i+1} for i=1,...,5, and let r_6 exchange l_5 with -l_6. Define
+\[
+R_1=r_1r_5,\qquad R_2=r_2r_4,\qquad R_3=r_3r_6.
+\]
+These are explicit integral signed-permutation matrices preserving the
+D6 root lattice. Exact matrix multiplication verifies
+\[
+R_i^2=1,\quad (R_1R_2)^3=1,\quad
+(R_2R_3)^5=1,\quad (R_3R_1)^2=1.
+\]
+An exact breadth-first closure of the generated matrices has 120 distinct
+elements. Thus this is the full Coxeter group W(H3), not merely its
+rotational subgroup.
+
+### 8.2 Golden and conjugate three-dimensional representations
+
+Put tau=(1+sqrt(5))/2 and sigma=1-tau=-1/tau.
+The paper's six-to-three projection matrix P_parallel and its
+three-dimensional generators rho_i(tau) satisfy the exact intertwining
+identities
+\[
+P_\parallel R_i=\rho_i(\tau)P_\parallel.
+\]
+The identities are checked in the exact quadratic field Q(sqrt(5)),
+reducing by tau^2-tau-1=0. Algebraic conjugation tau -> sigma gives
+the second exact three-dimensional representation on the complementary
+space. Both representations are therefore obtained from the same
+integral D6 action; the golden projection is not a numerical fit.
+
+### 8.3 Exact action on the 64 Q6 corners
+
+The 64 vertices v in {+/-1}^6 all lie in
+\[
+D_6=\{m\in\mathbb Z^6:\;\sum_i m_i\equiv0\pmod2\}.
+\]
+The H3 action partitions these 64 corners into four exact orbits:
+\[
+\boxed{64=12+12+20+20.}
+\]
+Representatives may be taken as
+\[
+(1,1,1,1,1,1)\;(20),\quad
+(-1,-1,1,1,1,1)\;(12),\quad
+(-1,1,1,1,1,1)\;(20),\quad
+(-1,-1,-1,-1,-1,1)\;(12).
+\]
+This is an orbit decomposition under the H3 subgroup. It is not the
+separate graded decomposition 64=1+7+7+49; the two structures must
+not be conflated.
+
+The standard D6 simple-root basis is aligned with the E10 parabolic roots
+on nodes [4,3,2,1,0,8]. Mapping a corner by v -> A L^{-1}v gives 64
+distinct vectors in the E10 D6 parabolic lattice. Exact checks show that
+all three H3 generators act equivariantly on these embedded corners.
+
+### 8.4 The Lorentzian representation and its precise limitation
+
+The golden three-dimensional representation is orthogonal. Adjoining a
+fixed timelike coordinate gives
+\[
+\widehat\rho(h)=
+\begin{pmatrix}\rho_\parallel(h)&0\\0&1\end{pmatrix},
+\qquad
+\eta=\operatorname{diag}(1,1,1,-1).
+\]
+The orientation-preserving subgroup has order 60 and is A5; its
+matrices lie in SO^+(3,1), preserve the future time axis, and induce
+the standard icosahedral action on the celestial sphere (the
+projectivized future null cone). The full order-120 group, including
+reflections, lies in the corresponding time-preserving Lorentz group
+with both spatial orientations.
+
+There is, however, an essential distinction. In the specific parabolic
+embedding W(D6) subset W(E10) certified in §7, every D6 reflection fixes
+the Lorentzian orthogonal complement pointwise. Hence this parabolic H3
+action on the E10 complement is trivial. The nontrivial A5 subset
+SO^+(3,1) just constructed is an exact abstract Lorentzian representation
+of the same group, but it is not the action inherited from that parabolic
+subgroup. The common fixed space of the golden three-dimensional
+representation is zero, so there is no nonzero spatial intertwiner to
+the trivial parabolic action. A different E10 subgroup/action would be
+needed to obtain a nontrivial Lorentzian action directly from the lattice.
+
+**Status:** EXACT_CERTIFICATE for the H3 subgroup of W(D6), its order and
+Coxeter relations, the two Galois-conjugate 3D intertwiners, the Q6 corner
+orbit decomposition, the equivariant embedding of the 64 corners into the
+E10 D6 parabolic, and the abstract A5 Lorentz representation.
+**OPEN:** a nontrivial Lorentzian action induced by an E10 subgroup on the
+specific Minkowski complement; a Q6-compatible cut-and-project window;
+and the relation of the H3 orbit split to the separate 1+7+7+49 grading.
+
+Reproduction:
+- python scripts/audit_h3_d6_q6_lorentzian.py
+- python -m pytest tests/test_h3_d6_q6_lorentzian.py -q
