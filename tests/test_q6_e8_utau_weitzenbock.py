@@ -39,6 +39,8 @@ def test_orthogonal_spherical_connection_has_zero_forman_residual():
     assert report["forman_fro"] < 1e-8
     assert report["forman_max_abs"] < 1e-9
     assert report["bochner_min_eigenvalue"] > -1e-8
+    # Curvature/holonomy is not the same object as the degree-zero Forman term.
+    assert report["square_holonomy_energy"] > 1e-8
     assert report["operator_min_eigenvalue"] > -1e-8
 
 
