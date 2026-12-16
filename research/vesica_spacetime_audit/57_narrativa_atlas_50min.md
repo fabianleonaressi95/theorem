@@ -26,6 +26,15 @@ senza mappa esplicita non è un ponte.
 - (h,v) → sfera: la mappa esiste ma è una scelta di proiezione.
 - Cinematica binoculare SO(3)_L×SO(3)_R: audit bibliografico —
   la configurazione generale ha più gradi di libertà dei 6 esplorati.
+- Q6 → S²: **nessuna mappa canonica**. La proiezione radiale
+  D6→H3 di #1439 è degenere (32 direzioni, 2→1 — verificato);
+  #1440 trasporta i 64 stati in E8 in modo isometrico ed equivariante,
+  con azione icosaedrica A5 su un M^{3,1} — la proiezione su U_τ è
+  il prossimo candidato, ancora OPEN.
+- Reticoli eccezionali (PR #1440): H3 scritto in E10, D6 parabolico
+  con complemento Lorentziano, intertwiner isometrico D6–E8 —
+  tutto EXACT_CERTIFICATE, ma le orbite H3 (12+12+20+20) NON sono
+  i settori 1+7+7+49.
 - Zernike: si misurano coefficienti da campi/traiettorie — **mai
   "i modi di Zernike" direttamente**. Ottica (wavefront,
   aberrometro) ≠ eye-tracking (proiezione spaziale) ≠ dinamica

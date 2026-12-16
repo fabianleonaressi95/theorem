@@ -50,7 +50,9 @@ Zeckendorf/Fibonacci, Leibniz, cut-and-project, immagine storica.
 | B1 | (h,v) → T² tangente sfera | stereographic/tangent frame | sfera celeste ≈ direzione sguardo | usato per i trasporti | CONDITIONAL |
 | B2 | trasporto LC sferico | `tangent_transport` (PR #1431) | metrica sferica standard | spherical ≡ graph sul nostro ensemble (frame troppo simili) | NUMERIC — **degenere** |
 | B3 | 6 DOF binoculari | SO(3)_L × SO(3)_R | configurazione generale, non 6 DOF esplorati | audit bibliografico PR #1441 | CONDITIONAL |
-| B4 | Q6 → S² | **non esiste mappa canonica** | — | PR #1415 griglia celeste a 64 celle esiste come candidato | OPEN — vietato inventare proiezione |
+| B4 | Q6 → S² | **nessuna mappa canonica** | — | PR #1415 griglia celeste a 64 celle esiste come candidato | OPEN — vietato inventare proiezione |
+| B5 | Q6 → S² via D6→H3 cut-and-project | bit→{±1}⁶→v·P→direzione radiale | proiezione ortogonale 6×6 (PR #1439) | **proiezione DEGENERE 2→1**: 32 direzioni distinte, molteplicità 2 — verificato a 30 cifre; il certificato "64 distinte" di #1439 era un artefatto sympy (confronto strutturale) | FAIL — commento pubblicato su #1439 |
+| B6 | Q6 → E8 → M^{3,1} | x(v)=A_E8·T_iso·L⁻¹v, T_iso isometria esatta Q(√5) | intertwiner D6–E8 (PR #1440) | 64/64 punti distinti, metrica conservata, equivarianza H3, versione integrale esiste | EXACT_CERTIFICATE (lati E8); proiezione su U_τ → S² celeste **OPEN** |
 
 ### C. Sheaf, Hodge, Bochner–Weitzenböck, Forman
 
@@ -69,6 +71,33 @@ Zeckendorf/Fibonacci, Leibniz, cut-and-project, immagine storica.
 | D1 | Weitzenböck ↔ Cartan | identità operatoriale ≠ curvatura di Cartan; torsione oculare fisiologica, curvatura di superficie e curvatura di connessione sono tre nozioni distinte | OPEN |
 | D2 | dislocazione/disclinazione cristallina ↔ difetti binoculari | analogia qualitativa solo | ANALOGY |
 | D3 | teleparallelismo ↔ binoculare | nessuna costruzione con unità/trasformazioni | OPEN |
+
+### F. Reticoli eccezionali e Lorentz (PR #1440)
+
+| Ponte | Oggetti | Mappa | Evidenza | Stato |
+|---|---|---|---|---|
+| F1 | H3 in W(E10) | β₁=R₂R₀, β₂=R₁R₃, β₃=R₈R₄ | relazioni di Coxeter esatte, chiusura 120, A5 orientation-preserving | EXACT_CERTIFICATE |
+| F2 | D6 parabolico ⊂ E10 | nodi {0,1,2,3,4,8}, complemento Lorentziano | firma (3,1) esatta, base primitiva, azione di riflessione | EXACT_CERTIFICATE |
+| F3 | E8 parabolico ⊂ E10 | nodi I_E8, t=(6,12,10,8,6,4,2,1,8,4)ᵀ, tᵀSt=−2 | M^{3,1}=U_τ⊕Rt invariante, H3 agisce su U_τ e fissa t | EXACT_CERTIFICATE |
+| F4 | A5 → S² celeste | azione icosaedrale su U_τ (proiettivizzata: cono nullo futuro) | rappresentazione ortogonale + aggiunta coordinata temporale | EXACT_CERTIFICATE (astratta); **non** è l'azione del parabolico D6 (che fissa il complemento) — chiarito in #1440 §8.4/9 |
+| F5 | Q6 → E8 | trasporto dei 64 vertici {±1}⁶ | iniettività, isometria, equivarianza, orbite 12+12+20+20 | EXACT_CERTIFICATE |
+| F6 | II_{9,1} Coxeter splitting | 4 possibili R^{3,1}⊕R⁶ spettrali | gcd esatti: nessun autovalore radice di unità → non coniugabile al Coxeter D6 | EXACT_CERTIFICATE (ostruzione); splitting spettrale NUMERIC |
+
+**Distinct structures, non confondere** (da #1440): le quattro costruzioni
+D6→R³⊕R³, il ponte Minkowski (2,4), il rank-8 cyclotomic R²⊕R⁶ e il
+nuovo II_{9,1} sono oggetti diversi; la dimensione 6 condivisa è una
+traccia di ricerca, non un'identificazione. Le orbite H3 12+12+20+20
+**non** sono la graduazione 1+7+7+49.
+
+**Incrocio con il programma sheaf (uso concreto, non solo atlas):**
+i 64 punti E8 forniscono una metrica esatta e intrinseca sui stati
+Q6. I `state_frames` usati oggi per i trasporti LC sferici sono medie
+empiriche (h,v) — una scelta di chart CONDITIONAL. Proiettando i
+punti E8 sullo spazio U_τ si otterrebbero direzioni celesti canoniche
+per stato: frame intrinseci per le restriction maps sheaf, senza
+passare dalla sfera gaussiana dei dati. È il candidato naturale per
+sostituire/upgradare B1–B2 e per costruire un Laplaciano sheaf la
+cui geometria non dipende dalla proiezione (h,v)→S².
 
 ### E. Ponti ulteriori
 
@@ -117,6 +146,15 @@ Da registrare come controesempio: la geometria esiste ma non differisce.
   a n=122, l'assegnazione stato→blocco non conta → segnale locale.
 - **cochain_raw**: se ≈ forman, il "vantaggio sheaf" si riduce a
   "disparità locale aiuta" — il ponte relazionale non è supportato.
+- **LOCALITÀ STRUTTURALE delle varianti M5 esistenti**: la cochain ha
+  supporto solo sul blocco dello stato corrente, quindi
+  `sheaf_block_features` vede esclusivamente il blocco 2×2 diagonale
+  del filtro — i blocchi extra-diagonali di L_F non entrano mai.
+  Ogni variante filtrata (graph/spherical/learned/forman) è
+  intrinsecamente locale; solo le varianti `field_*` (campo medio denso
+  per stato, fit_rows only) e `*_div` rendono visibile la struttura
+  relazionale. Questo rende i controlli Forman attesi e definisce il
+  test relazionale corretto.
 - **24-ensemble = 22 partecipanti**: le chiavi (round,subject)
   collassano; la lezione è che l'unità statistica è il partecipante.
 
@@ -133,13 +171,20 @@ Da registrare come controesempio: la geometria esiste ma non differisce.
 - Dürer **non** intendeva Q6; l'estensione è un nostro modello.
 - Zernike sui dati oculari **non** sono aberrazioni ottiche.
 - Cut-and-project 6D→3D **non** è una proiezione canonica verso S².
+- La proiezione radiale D6→H3 **non** è iniettiva (32 direzioni, 2→1).
+- Le orbite H3 12+12+20+20 **non** sono i settori 1+7+7+49.
+- Il complemento del parabolico D6 in E10 **non** porta un'azione
+  lorentziana non banale (fissato puntualmente); quella di #1440 §9
+  usa il parabolico E8 — costruzioni diverse.
+- I 64 punti in E8 **non** sono una sezione di modello quasicristallo:
+  finestra di accettazione e regola di campionamento ancora OPEN.
 
 ## 6. Gerarchia dei risultati
 
 | Etichetta | Contenuto |
 |---|---|
 | PROVED | algebra Q6=F₂⁶, 1+7+7+49, identità polinomiali Zernike/Leibniz parziali |
-| EXACT_CERTIFICATE | L_F=δ^Tδ (test esplicito), L_F=B+F (errore 0.0), matrici Zernike esatte, estensione Dürer→Q6 |
+| EXACT_CERTIFICATE | L_F=δ^Tδ (test esplicito), L_F=B+F (errore 0.0), matrici Zernike esatte, estensione Dürer→Q6, H3⊂W(E10), parabolici D6/E8 in E10, M^{3,1}=U_τ⊕Rt, intertwiner D6–E8, trasporto 64 stati in E8, obstruzione gcd Coxeter |
 | NUMERIC | tutti i benchmark GazeBaseVR (24 e 407), olonomia, split B/F spettro |
 | CONDITIONAL | mappa (h,v)→sfera, 6 DOF binoculari, Zeckendorf↔Q6 |
 | OPEN | Q6→S² canonica, interpretazione Forman come curvatura, Cartan↔binoculare, convergenza spettrale Zernike |
@@ -152,15 +197,28 @@ Da registrare come controesempio: la geometria esiste ma non differisce.
    il segnale è locale e il ponte "curvatura" si chiude come
    ANALOGY; se `forman` batte entrambi, resta aperto il caso
    "assegnazione stato-specifica".
-2. **Informazione aggiuntiva di olonomia/residuo sheaf** oltre F:
-   feature di residuo edge su facce adiacenti — se non battono F,
-   la componente relazionale è morta.
+2. **Relazionale beyond-F** (implementato, run in corso):
+   `field_*` (stessi filtri su campo medio denso — i blocchi
+   off-diagonal contano), `learned_div`/`graph_div` (divergenza dei
+   residui edge A_e μ_u − B_e μ_v per stato), `nbr_raw` (media
+   dei vicini senza parametri). Se nessuna batte `learned_forman`,
+   la componente relazionale è morta; `combo4`/`combo8` verificano
+   la capacità matched.
 3. **Stabilità**: split per seed (24-ensemble), task, settore,
    distribuzione dei diff per soggetto (frac_positive nel JSON).
-4. **Capacità matched**: +2 feature grezze (dh,dv) vs +2 filtrate —
-   già parzialmente coperto da cochain_raw; estendere a 4/8 feature.
-5. **Q6→S²**: costruire e testare una mappa esplicita (es.
-   proiezione della griglia a 64 celle di #1415) prima di qualunque
-   trasporto "sferico reale".
+4. **Capacità matched**: `combo4` = cochain_raw + field_learned,
+   `combo8` = + nbr_raw + learned_div — confrontati con le varianti
+   a 2 feature.
+5. **Q6→S²**: la proiezione radiale di #1439 è degenere (32 dir.,
+   2→1). Prossimo candidato: proiettare i 64 punti E8 di #1440 sullo
+   spazio U_τ a 3 dimensioni e normalizzare — se le 64 direzioni
+   sono distinte E si allineano ai frame (h,v) reali
+   (alignment_report + permutation null già implementati in
+   src/q6_sign_s2.py), il ponte passa a NUMERIC; altrimenti resta
+   OPEN. La griglia a 64 celle di #1415 è il candidato alternativo.
 6. **Cartan**: nessun esperimento finché non esiste una costruzione
-   con unità e trasformazioni — richiede nota teorica separata.
+   con unità e trasformazioni — l'audit bibliografico di PR #1441
+   (nota 54) è la base teorica esistente.
+7. **Cut-and-project completo II_{9,1}**: finestra di accettazione
+   e patch finita (gate G5 di #1440) prima di qualunque traduzione
+   quasicristallo dei dati oculari.
