@@ -1,0 +1,95 @@
+{
+  "audit": "Q6_SHEAF_GAZEBASEVR",
+  "status": "NUMERIC on 24-subject seeded ensemble -- NOT physiological validation of Q6 or of sheaves",
+  "spec": "research/vesica_spacetime_audit/52_q6_dynamic_binocular_sheaf.md",
+  "issue": 1434,
+  "preprocessing": "IDENTICAL to PR #1432 (audit_gazebasevr_q6): same zip, seeded 24 subjects, 17/7 split, certified zone->T->Q6 on paired samples",
+  "design": {
+    "n_subjects": 24,
+    "seed": 20261216,
+    "train_subjects": 17,
+    "test_subjects": 7,
+    "train_transitions_used": 1698775,
+    "features": "per-eye (h,v) deviations in radians; gate adds prev+delta; transition head adds current-state one-hot"
+  },
+  "results": {
+    "change_only": {
+      "marginal_M1": {
+        "accuracy": {
+          "mean": 0.28727639674423255,
+          "ci95": [
+            0.23741314307803538,
+            0.3379451468899344
+          ],
+          "n": 7
+        },
+        "log_loss": {
+          "mean": 1.6079616924027265,
+          "ci95": [
+            1.586624042376766,
+            1.632950726710286
+          ],
+          "n": 7
+        }
+      },
+      "gated_markov_M3": {
+        "accuracy": {
+          "mean": 0.5168446295965572,
+          "ci95": [
+            0.43015963452470884,
+            0.6152042458785952
+          ],
+          "n": 7
+        },
+        "log_loss": {
+          "mean": 0.9048467914317272,
+          "ci95": [
+            0.8928418020022938,
+            0.9197250143742821
+          ],
+          "n": 7
+        }
+      },
+      "dynamic_sheaf_M4": {
+        "accuracy": {
+          "mean": 0.5768556374486761,
+          "ci95": [
+            0.5160769031341612,
+            0.6471580329772341
+          ],
+          "n": 7
+        },
+        "log_loss": {
+          "mean": 3.708250642219432,
+          "ci95": [
+            3.6985097063630694,
+            3.7173250179622364
+          ],
+          "n": 7
+        }
+      }
+    },
+    "coherence": {
+      "mean_JS_paired": 2.5827564665935827e-05,
+      "mean_JS_shuffled": 8.989057817136244e-05
+    },
+    "gate": {
+      "mean_squared_error_vs_change": {
+        "mean": 0.15823652380935452,
+        "ci95": [
+          0.14977309900577354,
+          0.16686595376806618
+        ],
+        "n": 7
+      }
+    },
+    "sheaf_energy": 0.008481297740583085
+  },
+  "limitations": [
+    "ridge heads are least-squares approximations; M4 log-loss is uncalibrated (same caveat as synthetic run)",
+    "no learned edge transports (the PR #1430 object) yet",
+    "Weitzenbock decomposition NOT derived for this operator",
+    "24-subject seeded ensemble; generalization to all 407 participants and other tasks remains OPEN"
+  ],
+  "confound": "M4 sees continuous (h,v) features + previous features + state one-hot; M3 sees states only. The accuracy gap conflates feature richness with architecture -- a state-only M4 ablation is required before attributing gain to the sheaf structure itself"
+}
