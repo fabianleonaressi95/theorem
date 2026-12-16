@@ -26,6 +26,6 @@ jobs:
       - name: Compile implementation and audit
         run: python -m py_compile src/q6_degree_one_cubical_weitzenboeck.py scripts/audit_q6_degree_one_cubical_weitzenboeck.py
       - name: Run degree-one covariant tests
-        run: python -m pytest -q tests/test_q6_degree_one_cubical_weitzenboeck
+        run: python -m pytest -q tests/test_q6_degree_one_cubical_weitzenboeck.py
       - name: Run reproducible degree-one audit
         run: python scripts/audit_q6_degree_one_cubical_weitzenboeck.py
