@@ -10,9 +10,11 @@ def test_two_hemisphere_global_cohomology_at_degree_two():
     assert betti == (1, 0, 1)
 
 
-def test_global_chain_identity_at_higher_small_degree():
-    (_, _), (d0, d1), _ = global_complex(3)
-    assert matmul(d1, d0) == zero_matrix(len(d1), len(d0[0]))
+def test_sphere_betti_numbers_through_degree_five():
+    for n in range(2, 6):
+        dims, ranks, betti = audit_global_sphere_complex(n)
+        assert betti == (1, 0, 1)
+        assert dims[1] - ranks[0] - ranks[1] == 0
 
 
 def test_trace_matching_is_exact_rational():
