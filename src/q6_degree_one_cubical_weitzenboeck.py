@@ -178,13 +178,20 @@ def degree_one_bochner_report(
     return report, d0, d1
 
 
+def random_orthogonal_connection(seed: int = 20261216) -> Q6BinocularSheaf:
+    """Deterministic generic SO(2) edge transports with nonzero plaquette flux."""
+    rng = np.random.default_rng(seed)
+    return Q6BinocularSheaf({
+        (u, v): rot(float(rng.uniform(-0.7, 0.7)))
+        for u, v, _axis in q6_edges()
+    })
+
+
 def audit_standard_connections() -> dict:
     flat = Q6BinocularSheaf.flat()
-    coordinate = Q6BinocularSheaf.coordinate_rotations(
-        (0.13, -0.21, 0.31, -0.17, 0.23, -0.29)
-    )
+    curved = random_orthogonal_connection()
     reports = {}
-    for name, sheaf in (("flat", flat), ("coordinate_orthogonal", coordinate)):
+    for name, sheaf in (("flat", flat), ("generic_curved", curved)):
         report, d0, d1 = degree_one_bochner_report(sheaf)
         reports[name] = report
         if report["decomposition_error_fro"] > 1e-8:
@@ -195,8 +202,10 @@ def audit_standard_connections() -> dict:
             raise AssertionError("Q6 face/cube incidence balance failed")
         if name == "flat" and report["d1d0_fro"] > 1e-8:
             raise AssertionError("flat connection must have D1 D0 = 0")
-        if name == "coordinate_orthogonal" and report["d1d0_fro"] < 1e-8:
-            raise AssertionError("generic coordinate connection should have nonzero holonomy")
+        if name == "generic_curved" and report["d1d0_fro"] < 1e-8:
+            raise AssertionError("generic edge connection should have nonzero holonomy")
+        if abs(report["d1d0_holonomy_match_fro"]) > 1e-8:
+            raise AssertionError("D1 D0 norm does not match the face-holonomy defect")
         if d1.shape != (480, 384) or d0.shape != (384, 128):
             raise AssertionError("unexpected covariant coboundary dimensions")
     return {
