@@ -22,7 +22,7 @@ Codifica Q6:  q(t) = 8·T_L + T_R ∈ {0,…,63}
 Complessio cubico Q6: 64 vertici, 192 archi, 240 facce
         │  sheaf: stalk R², restriction maps, coboundary δ_F
         ▼
-L_F = δ_F* δ_F  →  split B + F (Bochner–Weitzenböck, esatto)
+L_F = δ_F* δ_F  →  split B + F (Bochner–Weitzenböck; per trasporti ortogonali rank-2 su Q6, F=0)
         │  olonomia sulle 240 facce (NUMERIC)
         ▼
 Predizione: stato successivo (change-gated), coerenza, calibrazione
@@ -61,6 +61,7 @@ Zeckendorf/Fibonacci, Leibniz, cut-and-project, immagine storica.
 | C3 | L_F → B + F | block_bochner_weitzenboeck | ricostruzione 0.0 | EXACT_CERTIFICATE (identità); **interpretazione OPEN** |
 | C4 | F → "curvatura" | olonomia 240 facce, T=B⁻¹A | olonomia media 0.97, trasporti scala ~2.1 | NUMERIC — F **indefinita**, block-diagonale |
 | C5 | sheaf-features → predizione | +2 coordinate filtrate su testa CE | full-corpus: learned +0.028, shared +0.031, forman +0.043 (CI esclusi 0) | NUMERIC |
+| C6 | E8/U_tau → S² con fibra Q6 | proiezione esatta in Q(τ), 32 direzioni positive con fibra a 2 stati; trasporti LC rank-2 ortogonali | PR #1447 merged; test dedicato #49887055301 PASS; audit binocular sheaf #49889335246 PASS | EXACT_CERTIFICATE (proiezione); PROVED/CONDITIONAL (\(L_F=B, F=0\) per trasporti ortogonali); NUMERIC (normalizzazione S², frame, trasporti e olonomia) |
 
 ### D. Geometria differenziale e difetti
 
@@ -164,3 +165,15 @@ Da registrare come controesempio: la geometria esiste ma non differisce.
    trasporto "sferico reale".
 6. **Cartan**: nessun esperimento finché non esiste una costruzione
    con unità e trasformazioni — richiede nota teorica separata.
+
+
+### Aggiornamento CI del 2026-12-16
+
+I workflow ripristinati e rieseguiti su `main` sono entrambi verdi:
+
+- `Q6 cubical Hodge exact audit`, run [#49889341204](https://github.com/fabianleonaressi95/theorem/actions/runs/49889341204): installazione, compilazione, test cubical/Hodge, chain map C3, Fano 49, Minkowski–Hopf S² e griglia celeste a 64 celle tutti **PASS**.
+- `Q6 binocular sheaf audit`, run [#49889335246](https://github.com/fabianleonaressi95/theorem/actions/runs/49889335246): test binocular/sheaf, audit riproducibile, Bochner–Weitzenböck, learned sheaf, benchmark D6, multi-seed e diagnostiche di fusione tutti **PASS**.
+
+Il test dedicato della costruzione E8/U_tau sulla head PR #1447 è **PASS**, run [#49887055301](https://github.com/fabianleonaressi95/theorem/actions/runs/49887055301). La PR #1447 è merged nel commit `ac2350c560560e1654e11fd2bf6022d1443e8d53`. I due workflow generali sono stati poi corretti e rieseguiti su commit successivi di `main`; il loro esito verde non va retrodatato al merge commit.
+
+Questi esiti attestano l'esecuzione positiva degli script e test elencati, non una dimostrazione fisica della corrispondenza tra percezione binoculare e geometria di Cartan.
