@@ -31,5 +31,5 @@ def test_small_angle_limit_matches_first_order_angular_disparity():
 
 
 def test_antipodal_rays_are_rejected():
-    with pytest.raises(ValueError, match="antipodal"):
+    with pytest.raises(ValueError, match="antipode"):
         spherical_log_disparity((0, 0, 1), (0, 0, -1))
