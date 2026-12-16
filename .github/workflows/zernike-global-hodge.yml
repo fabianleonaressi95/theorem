@@ -1,0 +1,62 @@
+name: Zernike global Hodge exact tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "research/audits/audit_zernike_*.py"
+      - "research/ZECKENDORF_ZERNIKE_*.md"
+      - "tests/test_zernike_*.py"
+      - ".github/workflows/zernike-global-hodge.yml"
+  pull_request:
+    paths:
+      - "research/audits/audit_zernike_*.py"
+      - "research/ZECKENDORF_ZERNIKE_*.md"
+      - "tests/test_zernike_*.py"
+      - ".github/workflows/zernike-global-hodge.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zernike-global-hodge-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exact-zernike-hodge:
+    name: Exact de Rham, Hodge and equatorial gluing
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: .
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Run exact audit scripts
+        run: |
+          python research/audits/audit_zernike_polynomial_derham.py
+          python research/audits/audit_zernike_hodge_laplacians.py
+          python research/audits/audit_zernike_equatorial_gluing.py
+          python research/audits/audit_zernike_global_hodge.py
+
+      - name: Run focused pytest suite
+        run: |
+          python -m pytest -q \
+            tests/test_zernike_polynomial_derham.py \
+            tests/test_zernike_hodge_laplacians.py \
+            tests/test_zernike_equatorial_gluing.py \
+            tests/test_zernike_global_hodge.py
