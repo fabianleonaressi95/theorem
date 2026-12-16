@@ -686,15 +686,27 @@ blocks — Gram, stiffness, Hodge mass — with status tags. Caveat line:
 "seven modes = chosen subset, not canonical truncation".
 
 **Script (~340 words):**
-> To compare what two eyes receive, we need a common basis for
-> image-like functions — a way to decompose a retinal image into named,
-> comparable components. Zernike polynomials are the standard choice:
-> an orthogonal basis on the disk, indexed by radial order and angular
-> frequency — the same family used for telescope mirrors and
-> ophthalmic aberration corrections. Each mode has a name and a shape;
-> a retinal signal becomes a list of coefficients.
+> One precision before the mathematics, because it matters: Zernike
+> modes are not measured directly — they are coefficients we compute.
+> In optics, an aberrometer reconstructs the wavefront and we expand
+> it in the Zernike basis; with eye-tracking, we measure gaze
+> trajectories and project the resulting spatial fields — occupancy,
+> velocity — onto the same orthogonal basis on the disk. In both
+> cases the modes are a *representation* we choose, not a quantity
+> the instrument reports.
 >
-> Two honest caveats before the mathematics. First: "seven modes per
+> So the honest formulation for our data is: we measure eye
+> trajectories; we project the resulting spatial fields onto the
+> Zernike basis; and we compare that continuous representation with
+> the discrete Q6 decomposition — 64 joint states versus a smooth
+> modal expansion. Zernike polynomials are the standard choice for
+> the continuous side: an orthogonal basis on the disk, indexed by
+> radial order and angular frequency — the same family used for
+> telescope mirrors and ophthalmic aberration corrections. Each mode
+> has a name and a shape; a retinal signal becomes a list of
+> coefficients.
+>
+> Two honest caveats before the result. First: "seven modes per
 > channel" — a number that appears in earlier versions of this story —
 > is **not** a natural Zernike truncation. Cutting at radial order two
 > gives six modes; order three gives ten. Seven is a *selected* set; if
