@@ -62,12 +62,21 @@ REST_PER_SUBJ = 1500   # max persistence rows kept per TRAIN subject
 GATE_SAMPLE = 3000     # valid rows kept per TEST subject (gate/coh)
 
 
+def person_key(p):
+    """Participant identity = numeric subject id. 85 of the 407
+    participants have recordings in multiple rounds; grouping by
+    (round, subject) would leak the same person across the split
+    (verified against participant_details.xlsx: 502 round-keys vs
+    407 unique Participant IDs, bijection confirmed)."""
+    return p["subject"]
+
+
 def subject_packs(zf, members, key):
-    """Load all recordings of one subject, return merged transition
-    pack (train side; task labels not needed)."""
+    """Load all recordings of one participant, return merged
+    transition pack (train side; task labels not needed)."""
     parts = []
     for name, p in members:
-        if gb.subject_key(p) != key:
+        if person_key(p) != key:
             continue
         try:
             d = gb.load_recording(zf, name)
@@ -83,10 +92,10 @@ def subject_packs(zf, members, key):
 
 
 def subject_task_packs(zf, members, key):
-    """Return {task: merged pack} for one subject (test side)."""
+    """Return {task: merged pack} for one participant (test side)."""
     by_task = {}
     for name, p in members:
-        if gb.subject_key(p) != key:
+        if person_key(p) != key:
             continue
         try:
             d = gb.load_recording(zf, name)
@@ -112,11 +121,13 @@ def feat_dict(f):
 def run(zip_path, seed, out_path, limit=None):
     zf = zipfile.ZipFile(zip_path)
     members = gb.list_members(zf)
-    keys = sorted({gb.subject_key(p) for _n, p in members})
+    # participant-level keys: 407 unique participants (85 with
+    # multiple recording rounds pooled into one group)
+    keys = sorted({person_key(p) for _n, p in members})
     if limit:
         keys = keys[:limit]
     by_subj = {k: [(n, p) for n, p in members
-                   if gb.subject_key(p) == k] for k in keys}
+                   if person_key(p) == k] for k in keys}
     train_keys, test_keys = gb.subject_split(keys, seed=seed)
     test_set = set(test_keys)
 
@@ -508,6 +519,10 @@ def run(zip_path, seed, out_path, limit=None):
                          "change rows kept in full",
         "design": {
             "n_subjects": len(keys), "seed": seed,
+            "unit": "unique participant (407; 85 have multiple "
+                    "recording rounds pooled -- split is "
+                    "participant-level, verified vs "
+                    "participant_details.xlsx)",
             "train_subjects": len(train_keys),
             "test_subjects": len(test_keys),
             "ch_per_train_subject": CH_PER_SUBJ,
