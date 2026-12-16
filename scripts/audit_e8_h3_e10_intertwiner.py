@@ -246,6 +246,24 @@ def run_audit() -> dict:
     u_gram_minors = [
         reduce_q(u_gram[:k, :k].det()) for k in range(1, 4)
     ]
+    # Exact sign certificate, avoiding floating-point positivity tests:
+    # tau=(1+sqrt(5))/2 < 7/4 because sqrt(5)<5/2.
+    # Since each minor is a-b*tau with b>0, substitution tau=7/4
+    # gives a strict positive lower bound for the first two and zero
+    # for the third; strict tau<7/4 makes the third strictly positive.
+    tau_upper = sp.Rational(7, 4)
+    tau_upper_certificate = sp.Rational(25, 4) > 5
+    minor_lower_bounds = [
+        sp.Rational(6, 5) - sp.Rational(2, 5) * tau_upper,
+        sp.Rational(3, 5) - sp.Rational(1, 5) * tau_upper,
+        sp.Rational(14, 25) - sp.Rational(8, 25) * tau_upper,
+    ]
+    u_gram_positive_exact = (
+        tau_upper_certificate
+        and all(value >= 0 for value in minor_lower_bounds)
+        and all(value > 0 for value in u_gram_minors[:2])
+        and u_gram_minors[2] > 0
+    )
 
     # Timelike E8-orthogonal vector in the II_{1,1} complement.
     complement_basis = sp.Matrix([
@@ -256,7 +274,7 @@ def run_audit() -> dict:
     timelike_norm = (timelike.T * s * timelike)[0]
     minkowski_checks = (
         u_gram == expected_u_gram
-        and all(x > 0 for x in [sp.N(v.subs(TAU, (1+sp.sqrt(5))/2)) for v in u_gram_minors])
+        and u_gram_positive_exact
         and all(
             is_zero_matrix(reduce_matrix(
                 restricted_generators[i].T * u_gram
@@ -453,6 +471,11 @@ def run_audit() -> dict:
             [str(reduce_q(x)) for x in row] for row in u_gram.tolist()
         ],
         "U_tau_Gram_leading_minors": [str(x) for x in u_gram_minors],
+        "U_tau_Gram_positive_definite_exact": u_gram_positive_exact,
+        "U_tau_Gram_minor_rational_lower_bounds_at_tau_7_4": [
+            str(x) for x in minor_lower_bounds
+        ],
+        "tau_less_than_7_4_exact_certificate": tau_upper_certificate,
         "timelike_vector_E10_coordinates": [int(x) for x in timelike],
         "timelike_norm": int(timelike_norm),
         "integral_D6_to_E8_intertwiner": [
