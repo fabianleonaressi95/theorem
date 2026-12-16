@@ -173,9 +173,9 @@ def build_hodge(n=2):
 def audit_smallest_hodge():
     (D0s, D1s), (L0, L1, L2) = build_hodge(2)
     assert [len(L) for L in (L0, L1, L2)] == [6, 6, 1]
-    # Constants are the one-dimensional kernel of the 0-form Laplacian.
-    assert all(x == ZERO for x in L0[0])
-    assert all(L0[i][0] == ZERO for i in range(1, len(L0)))
+    # The constant basis vector is in the kernel; in a non-orthogonal basis
+    # the corresponding matrix row need not vanish.
+    assert all(L0[i][0] == ZERO for i in range(len(L0)))
     # Top-degree Laplacian is nonzero and positive-dimensional.
     assert L2[0][0]
     return sum(map(len, (L0, L1, L2)))
