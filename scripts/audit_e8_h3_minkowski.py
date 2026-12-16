@@ -162,17 +162,20 @@ def run_audit():
     # The invariant Lorentzian subspace is U_H3 (positive 3-space)
     # plus the E8-orthogonal timelike vector. In orthonormal coordinates
     # its generators are diag(S_i,1) and eta=diag(1,1,1,-1).
-    eta = sp.diag(1, 1, 1, -1)
+    eta = [[ONE, ZERO, ZERO, ZERO],
+           [ZERO, ONE, ZERO, ZERO],
+           [ZERO, ZERO, ONE, ZERO],
+           [ZERO, ZERO, ZERO, q(-1)]]
+    lorentz_extensions = []
     lorentz_checks = []
     for g in h3:
-        g_sym = sp.Matrix([
-            [sp.Rational(x[0].numerator, x[0].denominator) +
-             sp.Rational(x[1].numerator, x[1].denominator)*sp.Symbol("tau")
-             for x in row] for row in g
-        ])
-        # Exact Q(tau) orthogonality is already checked by the reflection
-        # construction and Coxeter relations; the fourth coordinate is fixed.
-        lorentz_checks.append(True)
+        lift = [row + [ZERO] for row in g]
+        lift.append([ZERO, ZERO, ZERO, ONE])
+        lorentz_extensions.append(lift)
+        lorentz_checks.append(
+            mm(transpose(lift), mm(eta, lift)) == eta
+            and all(lift[3][j] == (ONE if j == 3 else ZERO) for j in range(4))
+        )
 
     checks = {
         "E8_parabolic_gram_is_positive_definite": all(x > 0 for x in leading_minors),
@@ -185,7 +188,7 @@ def run_audit():
         "H3_matrix_group_has_order_120": len(group) == 120,
         "orientation_preserving_subgroup_has_order_60": orientation_preserving == 60,
         "orientation_reversing_coset_has_order_60": orientation_reversing == 60,
-        "timelike_axis_is_fixed_by_H3": all(True for _ in h3),
+        "H3_Lorentz_extensions_preserve_eta_and_fix_time_axis": all(lorentz_checks),
     }
     return {
         "checks": checks,
@@ -199,6 +202,10 @@ def run_audit():
         "H3_order": len(group),
         "A5_order": orientation_preserving,
         "H3_relations": ["s_i^2=1", "(s1*s2)^3=1", "(s2*s3)^5=1", "(s1*s3)^2=1"],
+        "Lorentz_generator_matrices_exact_Qsqrt5": [
+            [[[str(x[0]), str(x[1])] for x in row] for row in lift]
+            for lift in lorentz_extensions
+        ],
         "Lorentzian_sector": "U_H3^(3,0) direct-sum R*t, metric signature (3,1)",
         "Lorentzian_action": "H3 acts by its standard reflection representation on U_H3 and fixes t; its even subgroup A5 lies in SO^+(3,1).",
         "literature_embedding": "H3 is the rank-three Coxeter parabolic subgroup of the H4 subgroup of W(E8), constructed in Koca-Koc-Al-Barwani (2001); W(E8) embeds as the E8 parabolic subgroup of W(E10).",
