@@ -47,3 +47,20 @@ def test_antipodal_neighbor_is_rejected_as_ambiguous():
     directions[1] = -directions[0]
     with pytest.raises(ValueError, match="antipodal"):
         projected_edge_data(directions)
+
+
+
+def test_exact_e8_utau_projection_drives_spherical_weitzenboeck():
+    from src.q6_e8_utau_weitzenbock import build_exact_e8_utau_sheaf
+
+    sheaf, fiber_edges, projection = build_exact_e8_utau_sheaf()
+    assert projection["positive_ray_count"] == 32
+    assert projection["projective_line_count"] == 16
+    assert projection["pair_hamming_counts"] == {1: 12, 3: 20}
+    assert len(projection["directions"]) == 64
+    assert len(fiber_edges) == 192
+    assert set(fiber_edges.values()) <= {0, 1}
+    report = bochner_forman_report(sheaf)
+    assert report["reconstruction_error_fro"] < 1e-8
+    assert report["forman_fro"] < 1e-8
+    assert report["bochner_min_eigenvalue"] > -1e-8
