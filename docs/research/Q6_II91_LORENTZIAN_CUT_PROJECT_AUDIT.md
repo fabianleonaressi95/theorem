@@ -337,10 +337,17 @@ DOI: https://doi.org/10.1088/0305-4470/34/50/303.
 The first three simple generators of this H4 Coxeter system form its
 rank-three H3 parabolic subgroup (the 5--3 subdiagram).
 
-In the four-dimensional H4 reflection representation, the span U_H3 of
-those three simple roots is a positive-definite invariant 3-space; the
-orthogonal line in that block is fixed. The exact standard H3 reflection
-matrices used by the audit are defined by the simple roots
+In the four-dimensional defining reflection representation of H4,
+the span U_H3 of the first three simple roots is a positive-definite
+invariant 3-space; the orthogonal line in that block is fixed. Koca et al.
+also exhibit the 8-dimensional E8 representation as 4+4' after an
+orthogonal change of basis (their equations (11)-(13), pp. 11205-11206).
+Restricting either 4-dimensional H4 block to the rank-three parabolic
+therefore gives a 3+1 decomposition. This establishes the representation-
+theoretic route to an invariant 3-space inside the real E8 root span.
+
+The exact standard H3 reflection matrices used as an abstract model by
+this audit are defined by the simple roots
 \[
 \alpha_1=e_2,\quad
 \alpha_2=-\tfrac12((\tau-1)e_1+e_2+\tau e_3),\quad
@@ -369,8 +376,12 @@ generators act as
 \widehat s_i=\begin{pmatrix}s_i&0\\0&1\end{pmatrix},
 \qquad \eta=\operatorname{diag}(1,1,1,-1).
 \]
-The audit verifies the Coxeter relations, the order 120/60 split, and
-widehat{s}_i^T eta widehat{s}_i=eta exactly. The even subgroup
+The script verifies the Coxeter relations, the order 120/60 split,
+orthogonality of all 120 abstract H3 matrices, and
+widehat{s}_i^T eta widehat{s}_i=eta exactly. These are exact checks of
+the abstract H3 representation and its Lorentz lift; the script does not
+yet transport the generators through Koca et al.'s 8-by-8 E8 basis-change
+matrix into the ten E10 simple-root coordinates. The even subgroup
 A5 preserves both spatial and time orientation, hence
 \[
 \boxed{A_5\hookrightarrow SO^+(3,1).}
@@ -378,11 +389,18 @@ A5 preserves both spatial and time orientation, hence
 Its action on the projectivized future null cone is the icosahedral
 action on the celestial S2.
 
-This is now an E10-Weyl-induced action, not merely an abstract
-representation: the H3 subgroup is contained in the E8 parabolic Weyl
-group, itself contained in W(E10), and the timelike axis t is an explicit
-vector in the E10 lattice fixed by that subgroup. The nontrivial spatial
-3-space is inside the E8 root span.
+At the group-theoretic level, this gives an E10-Weyl-induced
+representation: Koca et al. place H4 (hence its H3 parabolic) inside
+W(E8), and W(E8) is the selected parabolic subgroup of W(E10); the
+timelike axis t is an explicit E10 lattice vector fixed by W(E8).
+The invariant 3-space in the E8 real root span follows by transporting
+the standard H4 reflection block through the published orthogonal
+block-diagonalization. However, the actual 8-by-8-to-10-dimensional
+transport matrix and the resulting E10-coordinate basis for U_H3 have
+not yet been encoded or checked in this repository. Thus the existence
+argument is representation-theoretic with a published input, while the
+explicit lattice-coordinate realization remains an OPEN implementation
+gate.
 
 The distinction with §7 remains important: the earlier D6 parabolic
 subgroup fixes its own four-dimensional orthogonal complement pointwise.
@@ -390,13 +408,19 @@ The new E8-parabolic construction instead supplies an invariant 3+1
 Minkowski subspace inside the E10 space. It does not claim that the
 D6 complement and this new Minkowski sector are the same subspace.
 
-Status: EXACT_CERTIFICATE for the E8 parabolic Gram matrix, its integral
-Lorentzian complement and timelike vector, the exact H3 reflection
-representation and its Lorentz extension. The H3-in-W(E8) inclusion is
-the published Koca–Koc–Al-Barwani construction, used as an explicit
-literature input. OPEN for writing the H3 generators as explicit words
-in the ten chosen E10 simple reflections and for coupling this
-Lorentzian sector equivariantly to the 64 labelled Q6 corners.
+Status:
+- EXACT_CERTIFICATE: E8 parabolic Gram matrix and positive definiteness;
+  integral orthogonal complement; explicit timelike vector of norm -2;
+  exact abstract H3 Coxeter matrices over Q(sqrt(5)); order 120 and A5
+  order 60; exact Lorentz-form preservation for the abstract lift.
+- LITERATURE_INPUT: H4 inside W(E8), its 4+4' decomposition, and the
+  standard H4/H3 parabolic restriction, from Koca–Koc–Al-Barwani (2001).
+- CONDITIONAL: the resulting invariant Minkowski 3+1 subspace inside
+  the E10 real vector space, pending explicit transport of the published
+  8D block basis into the E10 simple-root basis.
+- OPEN: explicit E10 simple-reflection words and coordinate intertwiners;
+  coupling to the 64 labelled Q6 corners while preserving 1+7+7+49;
+  cut-and-project window and celestial/spinorial transport.
 
 Reproduction:
 - python scripts/audit_e8_h3_minkowski.py
