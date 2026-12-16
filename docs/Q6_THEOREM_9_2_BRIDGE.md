@@ -456,3 +456,25 @@ unproved.
 This is still a link-level result. It does not construct the codimension-zero
 metro (U), verify railway Conditions (1)–(3), establish (5′)–(6′), or prove
 Adiprasito's Theorem 9.2.
+
+
+## 6I. Conditional recognition of selected 4D links
+
+The vertex-link criterion is formalized in
+`theorems/Q6_SELECTED_4D_LINKS_PL_MANIFOLD_THEOREM.md`: if every vertex
+link of a finite pure 4-complex is a PL 3-ball or PL 3-sphere, then every
+proper face link is a PL ball or sphere, and the dimension-independent
+all-face theorem recognizes the complex as a PL 4-manifold with boundary.
+
+For an ambient edge \(\sigma\) and cut \(r\), each vertex link of the
+selected 4D link \(K_{\sigma,r}\) is the selected 3D link associated with
+\(\tau=\sigma\cup\{v\}\) at the same cut. The new audit invokes the
+3D shelling certificates and accepts a 4D state only when every one of
+these vertex-link keys is certified as a PL 3-ball or full ambient \(S^3\).
+Complete ambient links are separately recognized as \(S^4\).
+
+This is a conditional, partial 4D-manifold recognition result. Missing 3D
+shelling certificates leave a 4D state unresolved; they do not prove it is
+not a manifold. The audit does not recognize 4-balls/4-spheres, selected
+5D links, or the codimension-zero métro, and it does not close
+Adiprasito's Conditions (1)–(3), (5′)–(6′), or Theorem 9.2.
