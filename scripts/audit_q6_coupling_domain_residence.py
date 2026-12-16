@@ -63,16 +63,18 @@ def partition_metrics(h: np.ndarray, v: np.ndarray, partition: str) -> dict:
     z = np.column_stack([
         zone_labels(h[:, eye], v[:, eye], partition) for eye in range(2)
     ])
-    dl = z[1:, 0] != z[:-1, 0]
-    dr = z[1:, 1] != z[:-1, 1]
-    hist = np.bincount(dl.astype(int) * 8 + dr.astype(int), minlength=64)
+    delta_l = z[1:, 0] ^ z[:-1, 0]
+    delta_r = z[1:, 1] ^ z[:-1, 1]
+    left_changed, right_changed = delta_l != 0, delta_r != 0
+    # Preserve the full 8 x 8 XOR displacement state, as in #1401/#1404.
+    hist = np.bincount(delta_l * 8 + delta_r, minlength=64)
     energy = anova_energy(hist)
     return {
-        "single_eye_rate": float(np.mean(dl ^ dr)),
-        "left_only_rate": float(np.mean(dl & ~dr)),
-        "right_only_rate": float(np.mean(~dl & dr)),
-        "both_eye_rate": float(np.mean(dl & dr)),
-        "nonzero_transition_steps": int(np.sum(dl | dr)),
+        "single_eye_rate": float(np.mean(left_changed ^ right_changed)),
+        "left_only_rate": float(np.mean(left_changed & ~right_changed)),
+        "right_only_rate": float(np.mean(~left_changed & right_changed)),
+        "both_eye_rate": float(np.mean(left_changed & right_changed)),
+        "nonzero_transition_steps": int(np.sum(left_changed | right_changed)),
         "anova_full_histogram": energy,
         "pair_state_count": 64,
         "states_per_eye": 8,
