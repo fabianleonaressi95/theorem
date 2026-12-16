@@ -46,8 +46,8 @@ def exact_audit() -> dict:
         "diagonal_roots_norm_squared_2": all(s[i, i] == 2 for i in range(N)),
         "determinant_minus_one": s.det() == -1,
         "lorentzian_signature_9_1_by_exact_sylvester_pivots":
-            sum(1 for x in pivots if x > 0) == 9
-            and sum(1 for x in pivots if x < 0) == 1,
+            sum(1 for x in pivots if bool(x > 0)) == 9
+            and sum(1 for x in pivots if bool(x < 0)) == 1,
         "integral_even_gram_form": all(x.q == 1 for x in s)
             and all(s[i, i] % 2 == 0 for i in range(N)),
         "coxeter_matrix_integral": all(x.q == 1 for x in c),
