@@ -26,7 +26,8 @@ def _exact_matrices() -> tuple[sp.Matrix, sp.Matrix, sp.Matrix]:
         raise ArithmeticError("the upstream exact E8/H3 intertwiner audit failed")
     S = e10_gram()
     inclusion = sp.eye(10)[:, E8_NODES]
-    U = sp.Matrix(audit["E10_coordinates_of_H3_three_space_basis"]).applyfunc(
+    # The audit serializes the three basis columns as three row-lists.
+    U = sp.Matrix(audit["E10_coordinates_of_H3_three_space_basis"]).T.applyfunc(
         lambda x: reduce_q(sp.sympify(x))
     )
     T = sp.Matrix(audit["isometric_D6_to_E8_intertwiner"]).applyfunc(
