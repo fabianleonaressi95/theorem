@@ -43,7 +43,7 @@ For the Baldi–Guadagnuolo scientific meeting, the preferred architecture is:
 - The 49 refinement (1+6+6+36) under (GL(3,2)\times GL(3,2)) is conditional on choosing that group action. The natural symmetry group of Q6 remains OPEN. The seven-dimensional permutation module is reducible; do not call the 7 irreducible.
 
 **C. Geometry of observation**
-- Vesica is an exact Euclidean intersection construction, not the generator of (T), the Fano plane or Q6.
+- Vesica is an exact Euclidean intersection construction: it does not *directly* generate (T), the Fano plane or Q6 (only 4 canonical points, PR #1352), but it canonically supplies an eye-specific metric predicate (`C1_sphere`, PR #1427) usable in an algebraic binary completion — joint 64-state coverage remains OPEN.
 - Vieth–Müller is the ideal zero-disparity horopter in the specified symmetric model; Panum is a tolerance region, not the horopter. The empirical horopter may depart from the ideal circle.
 - Triangulation is the geometric reconstruction principle; stereopsis and physiological integration remain models to test.
 - Zernike is a disk basis for each eye/channel. Seven modes are an explicitly selected set, not a natural radial truncation: (n\leq2) gives six modes and (n\leq3) gives ten. The exact finite Gram/stiffness/Hodge certificates from #1417–#1419 are later results; transfer to Q6 and real-data validation remain OPEN.
@@ -99,7 +99,7 @@ The audience-facing legend should remain consistent throughout:
 - PDF pp. 8–10 and 29–34: use the Q6 8×8 product and ANOVA diagram as the central mathematical visual.
 - PDF pp. 11, 43–45, 60–64: retain the warning that the natural symmetry group and irreducibility interpretation are not settled.
 - PDF pp. 15–16: keep the cubical counts and (partial\circ\partial=0), but state FEEC convergence only under hypotheses.
-- PDF pp. 37–39: retain Vesica and Eisenstein as a compatibility/arithmetic branch; do not say Vesica generates Fano/Q6.
+- PDF pp. 37–39: retain Vesica and Eisenstein as a compatibility/arithmetic branch; do not say Vesica *directly* generates Fano/Q6 — the binary-completion route (PR #1427) is a separate, labelled proposal.
 - PDF pp. 46–49: use triangulation and the ideal horopter as observation geometry; the solid reconstruction experiment remains a plan, not a result.
 - PDF pp. 84–86: retain the disk basis and the explicit “seven is a chosen set” caveat.
 - PDF pp. 103–105: update the old A5 correspondence slide with PR #1349.
@@ -192,7 +192,7 @@ early concepts before scripting. Fixes are implemented in
 |---|---------------------------|-------------------|
 | F1 | Slide 3 plants the ball at minute 3 but it returns only at 43:00 — risk of a dangling thread | Explicit plant-and-return promise on slide 3 ("returns at minute forty-three"); callback opening on slide 15 |
 | F2 | Cubical topology/FEEC/Hodge (22–27 min) precedes observation geometry — audience lacks the reason a discrete calculus matters | Slide 8 reframed as "the alphabet needs a calculus": motivated by the change/dynamics question, explicitly labelled machinery-not-claim; slide 9 is the dedicated epistemic firewall |
-| F3 | Vesica at 27–30 min follows the whole discrete core and can read as a non-sequitur (or worse, as "Vesica generates Q6") | Slide 10 explicitly motivated as stratum C — the continuous geometry a code might encode — with the non-generation statement on-slide |
+| F3 | Vesica at 27–30 min follows the whole discrete core and can read as a non-sequitur (or worse, as "Vesica generates Q6") | Slide 10 explicitly motivated as stratum C — the continuous geometry a code might encode. Revised after PR #1427: replaces the blanket "does not generate" with the precise distinction — no *direct* generation of T/Fano/Q6 (4 canonical points only), but a canonical eye-specific metric predicate `C1_sphere` can feed an algebraic binary completion; joint 64-state coverage stated as OPEN (12–20/64 measured) |
 | F4 | Slides 13–14 (Fibonacci, C60/A5) risk a "catalogue of bridges" feel | Unified under one question — "does the Q6 alphabet resonate with other exact discrete structures?" — with the negative/positive contrast as the takeaway |
 | F5 | Parallel-branches slide can become a laundry list | Three fenced lanes, one status line each, zero arrows into Q6; "methodological, not ontological" unification stated |
 | F6 | Bridge-audit slide needs the recurring navigation, not a new diagram | Three-strata map recurs on slides 4, 9, 11, 16, 17; slide 17 compresses the 7-field bridge template (source/target/map/preserved/lost/status/next test) into one table |
@@ -213,10 +213,32 @@ early concepts before scripting. Fixes are implemented in
   Q6 dynamics summary, Fibonacci obstruction, Minkowski lattice,
   PR status table, CI note).
 - `45_deck_unificato_baldi_guadagnuolo.md` — unchanged content;
+- Slide-10 revision (post-#1427): the Vesica slide now presents the
+  binary-completion result — `C1_sphere` as the unique canonical
+  eye-specific third bit, the shared/complementary degeneracy of the
+  other candidates, and the measured joint coverage (12–20/64,
+  `NUMERIC`, full coverage OPEN). Slides 4, 5 and 17 updated:
+  Fano-provenance paragraph, two-T-coordinates footnote, three new
+  bridge-table rows. Run sheet and appendix updated accordingly.
   superseded for the 50-minute format by note 47 (header pointer
   added).
 - This note — §9 added; §8 running order remains the timing
   authority.
+- Talk-script v2 (17 Dec 2026, post-#1432): GazeBaseVR promoted to
+  the experimental climax — new slide 15 "Il ritorno: dalla pallina
+  ai dati oculari reali" (39:00–44:00) carries the ball negative
+  result, the 63/64 occupancy, and the change-gated prediction
+  (0.517 vs 0.287 acc, 0.905 vs 1.608 log-loss, 24 subjects 17/7
+  split, explicitly NUMERIC). Slide 16 condensed to sheaf/D6/
+  Weitzenböck incl. the learned-sheaf negative result (#1430) and
+  A=B+F, F=0 (#1431). Slides 12–14 compressed to free ~4 min.
+  Slide 17 bridge table gains two NUMERIC rows (GazeBaseVR→Q6,
+  Q6→previsione). Slide 18 rewritten around the closing thesis
+  "una struttura matematica diventa interessante quando ci permette
+  di prevedere qualcosa che non abbiamo ancora osservato" + three
+  falsifiable tests. Run sheet retimed, cut ladder reprioritised,
+  delivery/music direction (57 BPM, Camelot 9B, double-time
+  inserts) added. Appendix §F/§K updated for PRs #1427–#1431.
 
 ### Claims audit spot-check (issue requirement 6)
 
@@ -227,5 +249,11 @@ modes = selected not canonical (slide 12); VM horopter ≠ Panum
 tolerance (slide 11); Fibonacci–Q6 maps non-canonical (slide 13);
 C60–A5 bijection exists, interpretation OPEN (slide 14); Minkowski–
 Eisenstein, holography/Orch OR, PSU–Anti-Twin = parallel branches,
-not consequences (slides 13–16). No OPEN result is presented as
-established.
+not consequences (slides 13–16). v2 additions: GazeBaseVR numbers are
+NUMERIC on a 24-subject seeded ensemble, never physiological
+validation (slide 15); learned sheaf worse than ordinary graph is
+reported as a negative result, not hidden (slide 16);
+Bochner–Weitzenböck F=0 stated as exact only for the tested
+operator class (slide 16); persistence accuracy 0.887 is named
+trivial and the gated comparison is the claim (slide 15). No OPEN
+result is presented as established.

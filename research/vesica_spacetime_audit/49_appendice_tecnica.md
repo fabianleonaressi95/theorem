@@ -41,6 +41,19 @@ the refinement; never present 49→(1+6+6+36) as unconditional.
   cut-and-project window, or a map to Q6 (note 46 §2C, §6).
 - The generic binocular triangle is not a Vesica: for eccentric
   target `X ≠ 0`, `r_L ≠ r_R` (PR #1399, `EXACT`).
+- **Binary completion (PR #1427, nota 50)**: alternative to the
+  prohibited direct generation — the vesica supplies metric
+  support; three binary coordinates per channel generate
+  T=F₂³; PG(2,2) and Q6=T×T follow algebraically
+  (`EXACT_CERTIFICATE`). Screened 8 candidates for the third bit:
+  only `C1_sphere = 1{|P−E_E|≤R}`, `R=|F−E_E|`, is canonical
+  (no threshold) and genuinely eye-specific (analytic witnesses);
+  `C6_band` survives but is threshold-conditional; shared
+  (δ, Panum, horopter, depth) and complementary (dev-from-
+  cyclopean, closer-eye) candidates carry one binocular degree of
+  freedom and collapse the product to ≤32 states. Joint audit:
+  only 12–20 of 64 (T_L,T_R) pairs realized on the
+  near-fixation grid — `NUMERIC`; full coverage OPEN.
 
 ## D. Vieth–Müller / Panum audit parameters
 
@@ -84,7 +97,22 @@ From `13_architettura_vieth_muller.md` / `BINOCULAR_VIETH_MULLER_BRIDGE`:
   over-flexible edgewise fit but remains slightly worse than the
   ordinary graph / orthogonal sheaf — `NUMERIC`.
 - GazeBaseVR (#1413): ingestion + quality-control protocol only;
-  **no real-data benchmark exists yet**.
+  the real-data benchmark now exists — see §J (PR #1432).
+- Learned non-orthogonal sheaf v2 (PR #1430): benchmark on 2,025
+  stimuli, 58/64 Q6 states observed in training, ~78.4% of mass in
+  the 49-sector; mean relative error ordinary graph 12.1391%,
+  spherical sheaf 12.1393%, **learned sheaf 12.3406%** — learning
+  restrictions does NOT beat ordinary diffusion (`NUMERIC` negative
+  result, PR open/not mergeable at time of writing).
+- D0–D6 architecture (PR #1429): seven model *levels*, not spatial
+  dimensions — D0–D3 ordinary geometry, D4 discrete Q6, D5 light
+  propagation, D6 observation/reconstruction; linked by explicit
+  audited operators.
+- Bochner–Weitzenböck on Q6 (PR #1431): `A = B + F`; for the Q6
+  Laplacian with Levi-Civita orthogonal degree-zero transports
+  `F = 0`, `B = A` — `EXACT` for that operator class; does NOT
+  imply vanishing geometric curvature. Direct link to the
+  Guadagnuolo programme.
 
 ## G. Q6 trajectory/dynamics audit summary (#1384–#1404)
 
@@ -132,7 +160,28 @@ From `13_architettura_vieth_muller.md` / `BINOCULAR_VIETH_MULLER_BRIDGE`:
 - **No** cut-and-project window, quasicrystal, or Q6 map —
   parallel branch only.
 
-## J. PR-by-PR status table (as of 17 Dec 2026)
+## J. GazeBaseVR empirical validation (PR #1432, note 51)
+
+- Archive verified: MD5 `048c04b00fd64347375cc8d37b451a22`
+  matches the official Figshare record (DOI
+  10.6084/m9.figshare.21308391); full CRC PASS; 5020 recordings,
+  407 unique participants, tasks VRG/PUR/VID/TEX/RAN at 250 Hz.
+- Protocol: certified zone→T map applied unchanged to per-eye
+  deviation-from-stimulus; joint states `t_L·8+t_R` from paired
+  samples only; participant-held-out split; baselines =
+  persistence, marginal product, factored Markov, continuous
+  persistence/linear; negative control = time-shuffle.
+- First NUMERIC results (24-subject seeded ensemble, 3.8M
+  transitions): 63/64 joint states occupied; MI(L,R)=0.22 bit;
+  joint Markov log-loss 0.446 vs factored 0.458 vs marginal
+  1.656; on change-only transitions the change-gated Markov
+  reaches accuracy 0.517 / log-loss 0.905 vs marginal 0.287 /
+  1.608. VID/TEX excluded (no stimulus channel).
+- Status: dataset results `NUMERIC`; physiological validation
+  `OPEN`. GazeBaseVR is an *available* validation dataset —
+  it has not validated Q6.
+
+## K. PR-by-PR status table (as of 17 Dec 2026)
 
 | PR | Subject | Headline status |
 |----|---------|-----------------|
@@ -149,10 +198,17 @@ From `13_architettura_vieth_muller.md` / `BINOCULAR_VIETH_MULLER_BRIDGE`:
 | #1402/#1403 | eccentricity / XYZ-vs-zones | NUMERIC / FALSE_NONINJECTIVE |
 | #1406–#1410 | D6 spherical disparity + sheaf series | EXACT feature; NUMERIC benchmarks; no sheaf gain |
 | #1413 | GazeBaseVR ingestion | protocol only |
+| #1432 | GazeBaseVR × Q6 validation | provenance EXACT; NUMERIC results; OPEN physiology |
 | #1414 | C60 native cell complex + sheaf | EXACT complex; learning OPEN |
 | #1415 | celestial 64-cell grid | EXACT construction |
 | #1417–#1419 | Zernike Gram/stiffness/Hodge masses | EXACT_CERTIFICATE; transfer OPEN |
 | #1422 | presentation audit (note 44) | merged |
+| #1426 | 50-min talk script v1 | merged; post-merge commits carried to v2 branch |
+| #1427 | vesica binary completion (note 50) | C1_sphere only canonical eye-specific bit; joint (T_L,T_R) coverage 10–20/64 on grid — NUMERIC |
+| #1428 | disparity-stratified 49-sector audit | C1 joint support 12/64 across all |disparity| tertiles; mixed-design rank 11/49 (saturates m−1 bound) — NUMERIC |
+| #1429 | D0–D6 multidimensional architecture | architecture doc; levels not spatial dims |
+| #1430 | learned binocular sheaf benchmark | negative result: learned 12.3406% > graph 12.1391% — NUMERIC |
+| #1431 | Bochner–Weitzenböck on Q6 | F=0, B=A for LC orthogonal transports — EXACT for that class |
 
 *CI note:* PRs #1406/#1407 had a trivial test-regex failure
 (`antipodal` vs `antipodes`), fixed on-branch; older research PRs

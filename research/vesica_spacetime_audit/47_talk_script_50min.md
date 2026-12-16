@@ -16,11 +16,12 @@ map, preserved, lost, status, next test. It appears on slides 4, 9, 11, 16
 and 17 — the audience should learn to navigate by it.
 
 **Timing model (estimate, not rehearsal):** ~135 words/minute spoken.
-Measured scripted text: ≈ 6,000 words ≈ 44 min of speech; plus ~18 slide
-transitions and pauses ≈ 5 min → **≈ 49 min total (estimate)**. Per-slide
-counts verified 17 Dec 2026 (range 77–117% of word budget; slide 2 runs
-slightly over, slide 3/12 under — both within delivery tolerance). If
-rehearsal shows overrun, apply the cut ladder in `48_run_sheet.md`.
+Measured scripted text v2: ≈ 6,150 words ≈ 45–46 min of speech; plus
+~18 slide transitions and pauses ≈ 4–5 min → **≈ 50 min total
+(estimate)**. v2 (17 Dec 2026): GazeBaseVR promoted to the experimental
+climax (slide 15), sheaf/D6/Weitzenböck condensed into slide 16,
+slides 12–14 retimed to free 4 minutes. If rehearsal shows overrun,
+apply the cut ladder in `48_run_sheet.md`.
 
 ---
 
@@ -133,9 +134,10 @@ the ball pinned to stratum C→dynamics.
 > "does it classify?" — *does it predict the next observation?*
 >
 > Keep this ball in mind. It is the only dynamical element in the talk,
-> and it returns near the end, at minute forty-three, as our first real
-> test of whether a discrete encoding can do more than describe. When it
-> returns, the verdict will be precise: encoding yes, prediction not yet.
+> and it returns at minute thirty-nine — as the honest negative result
+> that sets up the real-data test. When it returns, the verdict will be
+> precise: a simulated trajectory visits five to seven of the
+> sixty-four states and does not predict; real eyes visit sixty-three.
 >
 > Before we can encode anything, though, we need the alphabet. And the
 > alphabet begins with the smallest possible structure: three binary
@@ -194,6 +196,14 @@ highlighted.
 > plane, and one of the most studied finite geometries. This is
 > *incidence* geometry: the structure is which points lie on which lines.
 >
+> Nel nostro programma, la scelta delle tre coordinate è un passaggio
+> distinto dalla costruzione di Fano. La nuova verifica propone, per
+> ciascun occhio, due segni angolari e un predicato di appartenenza
+> alla sfera della vesica. Una volta fissate le tre coordinate, i sette
+> vettori non nulli generano il piano di Fano per la regola algebrica
+> z=x+y modulo due. La Fano è quindi una struttura dell'algebra
+> binaria, non un disegno nascosto nella vesica.
+>
 > Do not confuse it with the cube: the same eight elements also form the
 > vertices of a cube, equipped with a *metric* — Hamming distance counts
 > how many bits differ between two states. Same eight objects, two
@@ -229,6 +239,12 @@ and the product count; the choice of K'un is a convention, labelled as such.
 
 **On screen:** the 8×8 grid; rows = left channel, columns = right channel;
 cell (0,0) marked as reference; the 7×7 mixed block outlined.
+**Nota a piè di pagina:** «Due coordinate di T, due funzioni
+diverse: la codifica a zone `{band_hi(|h|), band_lo(|h|), sgn(v)}`
+è quella usata nella pipeline delle traiettorie; il completamento
+vesica `{sgn(h_E), sgn(v_E), b_E(P)}` è una nuova proposta
+geometrica da validare — non sostituire l'una con l'altra nei
+risultati dinamici già ottenuti.»
 
 **Script (~540 words):**
 > Now the construction that gives the name of the programme. Q-six is the
@@ -522,63 +538,73 @@ the talk's epistemic firewall slide.
 
 ---
 
-## Slide 10 — The Vesica: an exact construction, not a generator (27:00–30:00)
+## Slide 10 — La vesica: da supporto metrico a completamento binario (27:00–30:00)
 
-**On screen:** two congruent circles, common chord L; two spheres,
-intersection circle in the radical plane. Caption: "exact Euclidean
-construction — a candidate *geometric* source, not the origin of T or Q6".
+**On screen:** due sfere congruenti centrate nei due punti oculari
+(E_L, E_R) con raggio R=|F−E_E|; la loro intersezione (la vesica)
+evidenziata e, separatamente, le due regioni di appartenenza alle
+sfere. Accanto: `C1_sphere: b_E(P) = 1{|P−E_E| ≤ R}`. Didascalia:
+"costruzione euclidea esatta — fornisce un predicato geometrico,
+non un generatore di T, Fano o Q6".
 
-**Script (~400 words):**
-> Now we cross to the other side of the map: the continuous geometry that
-a discrete code might encode. The Vesica Piscis is the common region of
-> two congruent circles. Its chord length is exact: two times the square
-> root of R-squared minus d-squared over four — where R is the common
-> radius and d the centre separation. At the symmetric case d equals R,
-> the chord is root-three times R: the equilateral triangle appears for
-> free, which is why this construction has attracted geometers for
-> millennia.
+**Script (~430 parole):**
+> La vesica piscis è la regione comune a due sfere congruenti,
+> centrate nei due punti di osservazione. La costruzione geometrica
+> è esatta. Ma dobbiamo distinguere due domande: quanti punti
+> canonici produce la geometria e quale informazione binaria
+> possiamo estrarre da essa.
 >
-> Lift to spheres: two equal spheres intersect in a circle lying in the
-> radical plane — the plane midway between the centres, perpendicular to
-> the centre line. Same formula, one dimension up: the chord becomes a
-> diameter.
+> I lavori precedenti hanno stabilito un limite preciso: la
+> costruzione Vieth–Müller fornisce quattro punti canonici, non
+> sette. Non possiamo quindi ottenere direttamente il piano di
+> Fano dalla figura, né identificare la Tetraktys con una
+> configurazione Fano.
 >
-> Why start here? Two reasons. First, it is the simplest non-trivial
-> *bicircular* geometry — and binocular vision is bicircular: two
-> viewpoints, two projection directions, one reconstructed point.
-> Second, historically it is the natural bridge between circle and lens —
-> the vesica *is* a lens shape, which is suggestive for an organ whose
-> entire job is to be a lens.
+> La nuova verifica cambia il problema. Non chiediamo più alla
+> vesica di generare sette punti. Le chiediamo se possa fornire un
+> osservabile binario distinto per ciascun occhio.
 >
-> The discipline, once more: this is an exact construction. It does
-> **not** generate the Fano plane, the alphabet T, or Q6 — despite the
-> beauty of the picture and the temptation of the numerology. It is a
-> candidate geometric *source* for the observation stratum, nothing
-> more. The next slide gives that stratum its real content: the exact
-> geometry of two eyes.
+> Il candidato più semplice è l'appartenenza alla sfera di
+> fissazione:
 >
-> A historical note that belongs here, because it explains the appeal.
-> The vesica appears across traditions — in medieval cathedral geometry,
-> in constructions attributed to Renaissance artists, in the metaphor of
-> the "vesica piscis", the fish's bladder. Its chord-to-radius ratio at
-> the symmetric case is root-three — an algebraic number of degree two,
-> constructible with ruler and compass, unlike the cube root of two or
-> the plastic number we will meet later. That constructibility is why it
-> rewards formalization: everything about it is exact, and the exactness
-> can be audited line by line.
+> b_E(P) = 1{|P−E_E| ≤ R},   R = |F−E_E|.
 >
-> One more reason the vesica earns its place in this story specifically:
-> it is the simplest shape that is *defined by two centres*. The whole
-> binocular apparatus — two eyes, one baseline, one reconstructed point —
-> is a two-centre construction. The vesica is the two-centre motif in
-> its purest form, which is why it keeps appearing whenever this
-> programme reaches for a geometric emblem.
+> È un predicato geometrico senza una soglia aggiunta: per ogni
+> occhio, dice se il punto osservato appartiene o meno alla sua
+> sfera di riferimento.
+>
+> L'audit ha confrontato otto candidati. I predicati condivisi,
+> come disparità, Panum, appartenenza all'orottero e profondità,
+> non distinguono i due canali. Due altri candidati apparentemente
+> specifici per occhio sono invece complementari: misurano lo
+> stesso grado di libertà con segno opposto. Il candidato C1
+> supera questa degenerazione mediante testimoni geometrici
+> analitici.
+>
+> A questo punto possiamo affiancare il bit C1 a due coordinate
+> angolari binarie per occhio. Otteniamo così una codifica a tre
+> bit, cioè un alfabeto di otto etichette per canale. Da qui la
+> costruzione algebrica di Fano e del prodotto Q6 segue
+> esattamente.
+>
+> Ma attenzione al confine: l'esistenza geometrica del bit è
+> certificata nel modello; che il sistema visivo lo utilizzi come
+> osservabile neurale, e che la sottile regione di differenza sia
+> psicofisicamente risolvibile, resta aperto. E una misura onesta:
+> sull'ensemble di prova vicino alla fissazione, le coppie
+> congiunte (T_L, T_R) realizzate sono una frazione delle 64 —
+> i due canali sono troppo correlati per riempire il prodotto.
+> La vesica non disegna Fano: fornisce un predicato geometrico
+> che può entrare in un completamento binario.
 
-**Transition cue:** *"Two circles are suggestive; two eyes have an exact
-reference geometry of their own."*
+**Transition cue:** *"Due sfere danno un bit; due occhi danno la
+geometria esatta della visione binoculare."*
 
-**Evidence note:** formulas `EXACT`; non-generation of T/Fano/Q6 stated
-explicitly (note 46 §6, item on Vesica/Eisenstein).
+**Evidence note:** quattro punti canonici `EXACT` (PR #1352);
+C1_sphere canonico, eye-specific, senza soglia — `NUMERIC` su
+griglia + witness analitici; copertura congiunta (T_L,T_R)
+12/64 su ensemble vicino-alla-fissazione — `NUMERIC`, copertura
+piena OPEN; uso fisiologico del bit OPEN (nota 50, PR #1427).
 
 ---
 
@@ -653,18 +679,18 @@ physiological fusion `MODEL TO TEST`.
 
 ---
 
-## Slide 12 — Zernike modes and the certified finite matrices (34:00–39:00)
+## Slide 12 — Zernike modes and the certified finite matrices (34:00–36:30)
 
 **On screen:** a few Zernike modes on a disk; then three labelled matrix
 blocks — Gram, stiffness, Hodge mass — with status tags. Caveat line:
 "seven modes = chosen subset, not canonical truncation".
 
-**Script (~680 words):**
+**Script (~340 words):**
 > To compare what two eyes receive, we need a common basis for
 > image-like functions — a way to decompose a retinal image into named,
 > comparable components. Zernike polynomials are the standard choice:
 > an orthogonal basis on the disk, indexed by radial order and angular
-> frequency — the same family used for telescope mirrors and for
+> frequency — the same family used for telescope mirrors and
 > ophthalmic aberration corrections. Each mode has a name and a shape;
 > a retinal signal becomes a list of coefficients.
 >
@@ -690,43 +716,19 @@ blocks — Gram, stiffness, Hodge mass — with status tags. Caveat line:
 > result. The eye does not come equipped with a Gram matrix. What the
 > certificate gives us is a *rigorous finite representation* — a place
 > where modal analysis of binocular data could one day be done exactly
-> rather than approximately, and where the discrete Hodge machinery of
-> slide eight meets continuous image analysis.
+> rather than approximately.
 >
-> To make the modes concrete: the lowest orders are the ones an
-> ophthalmologist recognizes — piston and tilt, defocus, astigmatism,
-> coma, spherical aberration. Each coefficient measures one named
-> distortion of the wavefront. Comparing the left and right coefficient
-> vectors is therefore a *structured* comparison of the two eyes'
-> inputs — far more informative than comparing raw pixel intensities,
-> and exactly the kind of representation where an exact Gram matrix
-> earns its keep.
->
-> Let me say what those three matrices *are*, because the names are
-> opaque. The **Gram matrix** records inner products between basis
-> modes — it tells you how to measure angles and lengths in coefficient
-> space. The **stiffness matrix** is the Galerkin discretization of the
-> Laplacian — it encodes how modes couple through gradients, the
-> discrete analogue of "how much does this mode bend". The **Hodge mass
-> matrices** do the same job for differential forms in degrees zero,
-> one and two — functions, fluxes, and area densities respectively.
-> Together they are the finite algebraic skeleton of calculus on the
-> hemisphere: exact entries, verified identities, no approximation.
->
-> And the reason the hemisphere matters: the stereographic projection
-> maps the retinal sphere — minus a point — conformally onto the disk,
-> preserving angles. Zernike orthogonality on the flat disk is *not*
-> the spherical inner product; the certified matrices use the correct
-> spherical measure, which is exactly the kind of subtlety that makes
-> "exact" worth saying.
+> The reason the hemisphere matters: stereographic projection maps the
+> retinal sphere conformally onto the disk, preserving angles. Zernike
+> orthogonality on the flat disk is *not* the spherical inner product;
+> the certified matrices use the correct spherical measure — exactly
+> the kind of subtlety that makes "exact" worth saying.
 >
 > Notice the pattern, because it is the pattern of the whole talk:
-> exact object first, interpretation strictly afterwards. The matrices
-> are certified; the claim that they describe vision is not — and we do
-> not make it.
+> exact object first, interpretation strictly afterwards.
 
 **Transition cue:** *"With a modal language for images and a discrete
-alphabet for states, we can ask whether other exact discrete structures
+alphabet for states, we ask whether other exact discrete structures
 resonate with Q6 — starting with the oldest one."*
 
 **Evidence note:** Gram/stiffness/Hodge masses `EXACT_CERTIFICATE`
@@ -735,40 +737,29 @@ data `OPEN`.
 
 ---
 
-## Slide 13 — Fibonacci and Zeckendorf: encodings without a canonical law (39:00–41:00)
+## Slide 13 — Fibonacci and Zeckendorf: encodings without a canonical law (36:30–37:45)
 
 **On screen:** Fibonacci recurrence; a Zeckendorf expansion; eight Q6
 labels; a **dotted** arrow marked "non-canonical encoding".
 
-**Script (~270 words):**
+**Script (~180 words):**
 > The first resonance test uses the oldest discrete structure in the
-> story: Fibonacci numbers and Zeckendorf representations — the theorem
-> that every positive integer is uniquely a sum of non-consecutive
-> Fibonacci numbers. Beautiful, exact, and ancient.
+> story: Fibonacci numbers and Zeckendorf representations — every
+> positive integer uniquely a sum of non-consecutive Fibonacci numbers.
+> Beautiful, exact, ancient.
 >
-> We have constructed explicit maps from these representations to the
-> eight Q6 labels. The honest result is threefold. The maps exist — that
-> part is exact. They are **non-canonical** — several incompatible
-> choices work, and the obvious positional one is tautological: it just
-> repackages the label, proving nothing. And the decisive obstruction:
-> no constructed encoding preserves the group law of the alphabet — the
-> carry structure of Fibonacci arithmetic does not match the binary
-> structure of F-two-cubed, and a finite-state automaton preserving the
-> operation does not exist in the tested family.
+> We constructed explicit maps from these representations to the eight
+> Q6 labels. The honest result is threefold: the maps exist; they are
+> **non-canonical** — several incompatible choices work, and the obvious
+> positional one is tautological; and no constructed encoding preserves
+> the group law — Fibonacci carry structure does not match binary
+> F-two-cubed, and no finite-state automaton preserving the operation
+> exists in the tested family.
 >
 > So the correct sentence is not "Fibonacci is Q6". It is: *encodings
-> exist; canonical algebraic compatibility remains open.* That negative
-> result is itself informative — it tells us the alphabet's group
-> structure is doing real work, and cannot be casually identified with
-> any numeral system that happens to have eight symbols.
->
-> It is worth being explicit about what would count as success here,
-> because the standard is high by design. A *canonical* map would have
-> to be forced by the structures themselves — defined without arbitrary
-> choices, compatible with the group operation, and stable under the
-> natural symmetries. None of the constructed encodings meets all three
-> criteria. The search is now a precisely formulated obstruction
-> problem, which is more valuable than a vague hope.
+> exist; canonical algebraic compatibility remains open.* A negative
+> result that tells us the alphabet's group structure is doing real
+> work.
 
 **Transition cue:** *"A second resonance test has a stronger — but
 different — outcome."*
@@ -778,214 +769,299 @@ group-law obstruction documented (notes 14/19/24); automaton `OPEN`.
 
 ---
 
-## Slide 14 — C60 and A5: a constructed bijection, an open meaning (41:00–43:00)
+## Slide 14 — C60 and A5: a constructed bijection, an open meaning (37:45–39:00)
 
 **On screen:** truncated icosahedron (60 vertices) ↔ A₅ (60 elements);
 solid arrow "explicit bijection — PR #1349"; dotted arrow "interpretation
 OPEN". Class sizes: 1+15+20+12+12.
 
-**Script (~270 words):**
-> The second resonance test involves the icosahedral structure — fitting,
-> since our test object is a ball whose panels are pentagons and
-> hexagons.
+**Script (~160 words):**
+> The second resonance test involves the icosahedral structure —
+> fitting, since our test object is a ball whose panels are pentagons
+> and hexagons.
 >
 > The truncated icosahedron has sixty vertices; its rotational symmetry
-> group, A-five, has sixty elements. Earlier versions of this story said
-> the correspondence was not yet built. It now is: an explicit bijection
-> between the vertex set and the group elements, with the conjugacy-class
-> structure verified — and a correction worth stating: the twenty-four
-> order-five rotations split into **two** classes of twelve, not one.
+> group, A-five, has sixty elements. An explicit bijection between them
+> is now constructed, with conjugacy classes verified — including a
+> correction: the twenty-four order-five rotations split into **two**
+> classes of twelve.
 >
-> What this is not: a claim that the ball *is* A-five, or that vertices
-> correspond to group elements physiologically. A bijection between two
-> sixty-element sets is a finite fact. Its meaning — dynamical,
-> perceptual, or merely numerical — remains open. But it is the strongest
-> *positive* discrete correspondence we have, and it stands in deliberate
-> contrast to the Fibonacci case: there, encodings exist but none is
-> canonical; here, one correspondence is constructed and its
-> interpretation is the open part.
->
-> A word on why this slide follows the Fibonacci one so directly: both
-> are *resonance tests* — we take a second, independently famous
-> discrete structure and ask whether Q6's alphabet resonates with it.
-> Fibonacci answered "encodings exist, none canonical". The icosahedral
-> group answers "a correspondence is constructed, its meaning is open".
-> The two answers are deliberately different in kind — one negative,
-> one positive-but-uninterpreted — and together they calibrate how much
-> weight any single numerical coincidence deserves.
+> What this is not: a claim that the ball *is* A-five. A bijection
+> between two sixty-element sets is a finite fact; its meaning remains
+> open. But it is the strongest *positive* discrete correspondence we
+> have — deliberately contrasted with Fibonacci: there, encodings
+> exist but none is canonical; here, one correspondence is constructed
+> and its interpretation is the open part.
 
-**Transition cue:** *"Both resonance tests are static. The ball was
-promised as our dynamical test — here it returns."*
+**Transition cue:** *"Both resonance tests are static. Now the question
+changes: does any of this describe eyes that actually move?"*
 
 **Evidence note:** bijection `EXACT`/constructed (#1349); class split
 corrected; interpretation `OPEN`.
 
 ---
 
-## Slide 15 — The ball returns: encoding versus prediction (43:00–46:00)
+## Slide 15 — Il ritorno: dalla pallina ai dati oculari reali (39:00–44:00)
 
-**On screen:** continuous trajectory with force arrows (gravity, drag,
-Magnus); below it the same trajectory as Q6 labels; occupancy bar: ~5–7 of
-64 states. Status banner: "encoding validated / prediction OPEN".
+**On screen:** top — the ball trajectory as a Q6 label strip (~5–7 of
+64 states visited, greyed); bottom — GazeBaseVR pipeline diagram:
+paired (L,R) gaze samples → per-eye deviation → certified zone→T map →
+joint 8×8 state grid, occupancy bar **63/64**; result cards:
+persistence 0.887 · gated Q6 0.517 vs marginal 0.287 · log-loss 0.905 vs
+1.608. Status banner: "NUMERIC — 24 subjects, 17/7 split — not
+physiological validation".
 
-**Script (~400 words):**
-> Remember the ball from minute three? Here is what the audits actually
-> found — and I will be precise, because this is the result most easily
-> oversold.
+**Script (~720 words):**
+> Ricordate la pallina del minuto tre? Ecco cosa hanno trovato davvero
+> gli audit — e sarò preciso, perché questo è il risultato più facile da
+> sovra-esporre.
 >
-> The dynamical model is standard: gravity, quadratic drag, and a Magnus
-> term for a spinning ball. The impulse relation — force integrated over
-> time equals change in momentum — is exact. The coefficients need
-> calibration; that part is engineering, not controversy.
+> Il modello dinamico è standard: gravità, resistenza quadratica, un
+> termine di Magnus per una palla rotante. La relazione impulso-forza è
+> esatta; i coefficienti richiedono calibrazione — ingegneria, non
+> controversia. La domanda Q6 era diversa: alimentare le osservazioni
+> binoculari della traiettoria nella mappa zona→T certificata e
+> chiedere che cosa appare la sequenza di sessantaquattro stati.
+> Risposta: è una codifica valida, distingue traiettorie diverse — ma
+> visita solo circa cinque-sette stati su sessantaquattro, perché la
+> quantizzazione è grossolana. E il test predittivo, su cinque audit
+> indipendenti: **nessun guadagno robusto**. Onesto: Q6 era una
+> codifica strutturata, non ancora una legge della dinamica.
 >
-> The Q6 question is different: feed the binocular observations of the
-> trajectory into the zone code — the certified map from eight zones per
-> eye to the F-two-cubed labels — and ask what the sixty-four-state
-> sequence looks like. Answer: it is a valid encoding. It distinguishes
-> different trajectories. It visits only about five to seven of the
-> sixty-four states, because the quantization is coarse — and we showed
-> that making the eye model spherical changes almost nothing; the
-> bottleneck is the discretization itself, not the eye geometry.
+> Adesso la domanda vera. Qualcuno può legittimamente chiedere: tutto
+> questo descrive mai occhi veri? Allora smettiamo di costruire
+> esempi artificiali. Prendiamo un archivio reale di osservazioni
+> oculari: **GazeBaseVR**.
 >
-> And the harder question — does the sequence *predict* the next state?
-> Across five audits — threshold placement, extended state with
-> transition variables, multi-scale refinement, coverage studies,
-> seed replication — **no robust predictive gain**. The information
-> content is real but small: a few tenths of a bit about phase. The
-> one-eye-only change events exist but are rare and resolution-
-> dependent — roughly one percent in the hundred-trajectory ensemble —
-> so the mixed sector dominates observed dynamics without being the
-> only possibility.
+> Oltre cinquemila registrazioni binoculari — quattromilaventidue
+> file di dati — di **quattrocentosette partecipanti unici**,
+> campionati a
+> 250 hertz, in task di vergenza, inseguimento liscio e saccadi
+> casuali. L'archivio è verificato: hash e CRC completi, provenienza
+> Figshare documentata. Nessun dato grezzo nel repository — gli script
+> leggono lo zip direttamente.
 >
-> The honest verdict: Q6 is a structured encoding of the observation,
-> not yet a law of dynamics. The ball was the test; the test is
-> reported, not hidden.
+> La codifica è la cosa importante, e fatela con attenzione. Non due
+> serie oculari indipendenti: **campioni binoculari appaiati**. Per
+> ogni istante, l'occhio sinistro e il destro producono una
+> deviazione rispetto allo stimolo; ogni deviazione attraversa la
+> stessa mappa zona→T certificata — otto zone, otto etichette F₂³ —
+> e la coppia di etichette forma lo stato congiunto Q6, da zero a
+> sessanta-tré.
 >
-> And let me be equally precise about what *would* change the verdict,
-> because a negative result without a falsification path is just a
-> dead end. The prediction problem could yield to: richer trajectory
-> ensembles that actually populate more of the sixty-four states;
-> adaptive or finer zone boundaries; state variables that capture the
-> continuous variation the quantization currently discards; or real
-> binocular data where the statistics differ from simulation. Each is
-> a concrete, testable direction — which is why I call this OPEN
-> rather than FAILED.
+> E qui il primo risultato che cambia il quadro: **sessantatré stati
+> su sessantaquattro vengono effettivamente visitati**. Nella
+> simulazione erano cinque-sette. I dati reali esplorano lo spazio di
+> stato in un modo che il nostro modello sintetico non riusciva nemmeno
+> a immaginare. L'informazione mutua fra i due canali è bassa —
+> zero virgola due bit — ma non nulla: i due occhi si parlano.
+>
+> Ora il test vero: Q6 riesce a prevedere dove si sposta lo sguardo?
+> Serve distinguere tre problemi diversi, perché confonderli è il modo
+> più facile di mentire a se stessi. Primo: prevedere che lo sguardo
+> *rimanga* — banale, accuratezza zero virgola ottantanove, e non
+> dice niente. Secondo: prevedere *che* avviene un cambiamento.
+> Terzo — il interessante — prevedere *quale* stato arriva,
+> sapendo che un cambiamento è avvenuto.
+>
+> Per il terzo costruiamo un predittore "change-gated": un Markov
+> congiunto addestrato solo sulle transizioni di cambiamento, su uno
+> split rigoroso per partecipante — diciassette soggetti per il
+> training, sette mai visti per il test — e valutato esclusivamente
+> sulle transizioni in cui lo stato cambia davvero.
+>
+> Il risultato: **accuratezza zero virgola cinquantasette contro zero
+> virgola ventottootto del baseline marginale** — il prodotto delle
+> statistiche dei due canali separati. In log-loss: zero virgola nove
+> contro uno virgola sei. E il controllo negativo — mescolare il
+> tempo, distruggere la struttura sequenziale — riporta le prestazioni
+> al livello marginale. La struttura è reale, non un artefatto.
+>
+> E le precise, perché questo NON è il risultato che vorreste
+> sentire travestito. Ventiquattro soggetti nell'ensemble selezionato,
+> non i quattrocentosette: è un campione, non una validazione
+> fisiologica. La codifica usa angoli con l'approssimazione κ —
+> l'angolo di rotazione oculare è piccolo e approssimato. I bordi
+> delle zone sono condizionali, non canonici. Due task — video e
+> lettura — sono esclusi perché lo stimolo non ha coordinate
+> confrontabili. La generalizzazione all'intero dataset e ad altri
+> task è **aperta**.
+>
+> Ma il contrasto con la pallina è il punto: la simulazione visitava
+> cinque-sette stati e non prediceva nulla; i dati reali visitano
+> sessantatré stati e la codifica congiunta contiene informazione
+> predittiva misurabile sulle transizioni. Non abbiamo dimostrato come
+> funziona il cervello. Abbiamo ottenuto qualcosa di più interessante
+> di un'analogia geometrica: **una prima evidenza quantitativa che la
+> codifica congiunta può contenere informazione predittiva**.
+> Adesso dobbiamo capire perché.
 
-**Transition cue:** *"Before the synthesis, one last look at the branches
-that must not be mistaken for consequences."*
+**Transition cue:** *"E per capire perché, dobbiamo costruire gli
+operatori che muovono l'informazione fra gli stati — le sheaf."*
 
-**Evidence note:** dynamics model `STANDARD`+calibration; zone→T map
-`EXACT`; occupancy/prediction `NUMERIC`/`OPEN`; coupling rates `NUMERIC`
-ensemble-dependent.
+**Evidence note:** GazeBaseVR `NUMERIC` (PR #1432, audits/GAZEBASEVR_Q6.json):
+63/64 states, MI 0.222 bit, 24 subjects 17/7 split, ~3.8M transitions,
+gated acc 0.517 vs marginal 0.287, ll 0.905 vs 1.608, shuffle control
+≈ marginal. Simulation occupancy 5–7/64 `NUMERIC`. κ-angle, CONDITIONAL
+zone edges, VID/TEX excluded, generalization `OPEN`. Not physiological
+validation.
 
 ---
 
-## Slide 16 — Parallel branches: visible, separate, not consequences (46:00–48:00)
+## Slide 16 — Sheaf, D6 e Weitzenböck: l'aggiornamento più recente (44:00–47:30)
 
-**On screen:** the three-strata map centre; three side lanes —
-(algebraic: Vesica/Eisenstein arithmetic, Q(ζ₁₅) Minkowski lattice) ·
-(discrete resonances: Fibonacci/Zeckendorf, C60/A5) · (physical
-hypotheses: holography/Orch OR, PSU–Anti-Twin). One line each. No arrows
-into Q6.
+**On screen:** the D0–D6 level diagram (D0–D3 ordinary geometry · D4
+Q6 discrete · D5 light propagation · D6 observation/reconstruction,
+explicit operators between levels — "not seven spatial dimensions");
+beneath it the sheaf cartoon: Q6 nodes, restriction arrows, Laplacian;
+result strip: graph 12.1391% · spherical sheaf 12.1393% · **learned
+sheaf 12.3406%** — worse. Then the Bochner–Weitzenböck box:
+A = B + F, with F = 0, B = A for LC orthogonal transports. Status tags:
+`NUMERIC negative result` / `EXACT for this operator class`.
 
-**Script (~270 words):**
-> I want to end the scientific content by fencing off three families of
-> results, because the strongest temptation in this material is to connect
-> everything into one story. Resist it — the fences are part of the
-> science.
+**Script (~500 words):**
+> Per capire perché la codifica congiunta contiene informazione, serve
+> un linguaggio per il trasporto dell'informazione fra stati. È la
+> domanda che ha guidato le ultime tre linee di lavoro — e una di
+> esse ha prodotto un risultato che non dobbiamo nascondere.
 >
-> **Algebraic branches:** the Vesica–Eisenstein arithmetic is exact but
-> parallel — a norm computation, not a generator. The cyclotomic field
-> Q-of-zeta-fifteen embeds in four complex dimensions with a certified
-> Minkowski covolume — interesting lattice geometry, no map to Q6, no
-> quasicrystal, no cut-and-project window.
+> La prima è un'architettura, non un teorema. Abbiamo organizzato il
+> programma in **sette livelli — D0 a D6**: D0–D3 geometria ordinaria,
+> D4 la struttura discreta Q6, D5 la propagazione fisica della luce,
+> D6 l'osservazione e la ricostruzione. Non sono sette dimensioni
+> spaziali: sono livelli differenti collegati da operatori espliciti.
+> Ogni freccia è una mappa auditata — la stessa disciplina della
+> slide diciassette, applicata all'architettura.
 >
-> **Discrete resonances:** Fibonacci encodings are non-canonical;
-> C60–A5 is a constructed bijection with open meaning. Both are *about*
-> Q6, not *of* Q6.
+> La seconda linea è la più concreta: una **sheaf binoculare**. In
+> una sheaf, ogni nodo è uno stato Q6 e ogni collegamento trasporta
+> informazione secondo regole di restrizione; il Laplaciano misura
+> l'inconsistenza complessiva. Abbiamo costruito un benchmark
+> sintetico — duemilaventicinque stimoli, cinquantotto stati su
+> sessantaquattro osservati nel training, e circa il settantasette per
+> cento della massa concentrata nel settore misto da quarantanove —
+> e misurato l'errore di ricostruzione per tre modelli.
 >
-> **Physical hypotheses:** holography, Orch OR, and the PSU–Anti-Twin
-> ansatz are research hypotheses — physically motivated, mathematically
-> unproved, and **not** consequences of anything certified here.
+> Il risultato va detto con le parole giuste: **grafo ordinario,
+> dodici virgola quattordici per cento di errore relativo medio;
+> sheaf sferica, praticamente uguale; sheaf con restrizioni apprese
+> dal dato — peggio, dodici virgola trentaquattro.** Abbiamo provato a
+> rendere intelligente la rete — a imparare quali informazioni ogni
+> collegamento deve trasportare — e la rete ha sbagliato di più.
 >
-> The unification in this programme is methodological: explicit maps,
-> audited losses, honest labels. Not ontological. That distinction is
-> the difference between a research architecture and a claim of a final
-> theory.
+> Non è un fallimento da nascondere. È un risultato che ci dice dove
+> la nostra ipotesi non funziona: le restrizioni geometriche che
+> avevamo scelto non catturano la struttura che i dati richiedono.
+> E ci porta a una domanda più interessante: **quale struttura
+> geometrica deve avere davvero un operatore perché migliori la
+> ricostruzione?**
 >
-> Notice what is *absent* from this slide: no arrow from any parallel
-> branch into the main chain, and no arrow from the main chain into the
-> physical-hypothesis lane. Every connection we actually audited is on
-> the centre map; everything here is a research direction that shares
-> vocabulary with Q6 but has not been shown to share structure. Keeping
-> that boundary visible is what makes the certified part of the talk
-> trustworthy.
+> La terza linea è il collegamento diretto con Guadagnuolo: la
+> decomposizione di **Bochner–Weitzenböck**. Ogni Laplaciano si
+> scrive come A = B + F — una parte di Bochner, legata alla
+> curvatura, e una parte di Forman, legata alla combinatoria. Per il
+> Laplaciano Q6 con trasporti ortogonali di Levi-Civita abbiamo
+> dimostrato: **F = 0, quindi B = A**. Attenzione a cosa NON dice:
+> non che la curvatura geometrica sia zero — dice che per questa
+> particolare classe di operatori di grado zero, la decomposizione
+> non produce un termine locale di Forman non banale. È un'identità
+> strutturale esatta, e il punto in cui la nostra matematica incontra
+> il linguaggio del vostro programma.
+>
+> E il recinto delle branche parallele resta: Fibonacci, C60,
+> l'aritmetica di Vesica, le ipotesi fisiche — sono direzioni di
+> ricerca che condividono vocabolario con Q6, non conseguenze di ciò
+> che è certificato. I confini restano visibili.
 
-**Transition cue:** *"Which brings me to the map itself — the audit of
-every bridge we crossed."*
+**Transition cue:** *"Il quadro completo sta in una tabella — ogni
+freccia, la sua mappa, ciò che conserva, ciò che perde, il suo
+stato."*
 
-**Evidence note:** every lane carries its status; no arrow implies
-derivation.
+**Evidence note:** D0–D6 `ARCHITECTURE` (#1429); sheaf benchmark
+`NUMERIC` negative — learned sheaf worse (#1430); Bochner–Weitzenböck
+F=0, B=A `EXACT for LC orthogonal transports on Q6` (#1431); parallel
+branches fenced.
 
 ---
 
-## Slide 17 — The bridge audit: maps, losses, statuses (48:00–49:00)
+## Slide 17 — La mappa dei ponti: mappe, perdite, stati (47:30–49:00)
 
 **On screen:** the bridge table — one row per transition:
 
-| Bridge | Map | Preserved | Lost | Status | Next test |
+| Ponte | Mappa | Preserva | Perde | Stato | Prossimo test |
 |---|---|---|---|---|---|
-| world→light→eyes | physics+optics | radiometry | spectrum detail | model | — |
-| eyes→signals | LMS/metamers | 3 cone dims | 78-dim kernel | EXACT (model) | real spectra |
-| signals→geometry | triangulation | 3D position | image detail | EXACT (ideal) | noise/real data |
-| geometry→zones | cyclopean sampling | zone labels | metric detail | NUMERIC | adaptive zones |
-| zones→Q6 | zone→T map | F₂³ structure | within-zone info | EXACT_CERT | finer grids |
-| Q6→dynamics | transition code | trajectory ID | predictive law | OPEN | independent ensembles |
-| Q6↔Fibonacci | encodings | injectivity | group law | OPEN | canonical map? |
-| C60↔A5 | bijection | set structure | interpretation | EXACT/OPEN | physical test |
+| mondo→luce→occhi | fisica+ottica | radiometria | dettaglio spettrale | modello | — |
+| occhi→segnali | LMS/metameri | 3 dim coni | kernel 78-dim | EXACT (modello) | spettri reali |
+| segnali→geometria | triangolazione | posizione 3D | dettaglio immagine | EXACT (ideale) | rumore/dati reali |
+| geometria→zone | campionamento ciclopico | etichette zona | dettaglio metrico | NUMERIC | zone adattive |
+| zone→Q6 | mappa zona→T | struttura F₂³ | info intra-zona | EXACT_CERT | griglie più fini |
+| Q6→dinamica pallina | codice transizione | ID traiettoria | legge predittiva | OPEN | ensemble indipendenti |
+| GazeBaseVR→Q6 | campioni appaiati→stati congiunti | 63/64 stati occupati | κ-angle, bordi condizionali | NUMERIC | tutti i 407 soggetti |
+| Q6→previsione | Markov congiunto gated | 0.517 vs 0.287 | solo cambiamenti | NUMERIC | order-2, altri task |
+| Q6↔Fibonacci | codifiche | iniettività | legge di gruppo | OPEN | mappa canonica? |
+| C60↔A5 | corrispondenza biunivoca | struttura d'insieme | interpretazione | EXACT/OPEN | test fisico |
+| Vesica→bit per occhio | b_E(P)=1{|P−E_E|≤R} | appartenenza sfera | distanza esatta | geometrico esatto | validazione psicofisica |
+| Tre bit→T | (sgn h, sgn v, b_E) | tre etichette binarie | valori angolari | esatto come codifica | confronto mappa zona→T |
+| T→Fano→Q6 | somma F₂³, prodotto | incidenza, partizione | geometria euclidea | CERTIFICATO ESATTO | copertura congiunta |
 
-**Script (~140 words):**
-> Here is the whole talk compressed into its method. Every arrow we
-> crossed is a map with a stated domain, a stated loss, and a stated
-> status. Some are exact certificates; some are numerical findings on
-> declared ensembles; some — the predictive dynamics, the canonical
-> Fibonacci law, the meaning of A-five — are open.
+**Script (~200 words):**
+> Ecco l'intero incontro compresso nel suo metodo. Ogni freccia che
+> abbiamo attraversato è una mappa con dominio dichiarato, una
+> perdita dichiarata e uno stato dichiarato. Alcune sono certificati
+> esatti — comprese le righe nuove in basso: la codifica GazeBaseVR→Q6
+> e la previsione gated, che sono **numeriche**, non certificate.
+> Altre — la dinamica predittiva della pallina, la legge canonica di
+> Fibonacci, il significato di A-cinque, lo stato fisiologico del
+> bit di Vesica — sono aperte.
 >
-> This table is the deliverable. Not a unified theory — an *audited*
-> pathway, where every claim knows its evidence level.
+> Questa tabella è il deliverable. Non una teoria unificata: un
+> percorso **auditato**, dove ogni affermazione conosce il proprio
+> livello di evidenza. Si legge come programma di ricerca, non come
+> tabellone — e le due righe centrali nuove, GazeBaseVR→Q6 e
+> Q6→previsione, sono la prova che il programma ha cominciato a
+> produrre numeri, non solo certificati.
 >
-> Read it as a research programme, not a scoreboard. Two rows are exact
-> certificates; three are numerical findings on declared ensembles; two
-> are genuinely open — the predictive dynamics and the canonical
-> Fibonacci law — and one is an interpretation question. The point is
-> not that we have solved the pipeline; it is that we can now say,
-> for every stage, precisely how far the evidence reaches.
+> Guardate la colonna "Stato" dall'alto in basso: modelli, certificati
+> esatti, numerica su ensemble dichiarati, ipotesi aperte. La
+> transizione dal basso verso l'alto è il percorso che abbiamo
+> percorso in questi cinquanta minuti — e la riga di previsione è
+> l'unica che si è mossa grazie ai dati reali.
 
-**Transition cue:** *"And that is the programme I want to leave you
-with."*
+**Transition cue:** *"E questo è il programma che voglio lasciarvi."*
 
-**Evidence note:** the table is the issue's required 7-field bridge audit
-compressed; full version in appendix.
+**Evidence note:** the table is the issue's required 7-field bridge
+audit compressed; full version in appendix.
 
 ---
 
-## Slide 18 — Closing: what is established, what comes next (49:00–50:00)
+## Slide 18 — Chiusura: una struttura diventa interessante quando prevede (49:00–50:00)
 
-**On screen:** three takeaways + three falsifiable next tests.
+**On screen:** the guiding sentence large; three experiments as three
+cards: (1) GazeBaseVR completo — 407 partecipanti, task indipendenti;
+(2) codifica Vesica/C1 vs standard; (3) Markov order-2 e modelli
+temporali più ricchi. No victory lap — a research programme.
 
 **Script (~140 words):**
-> Three takeaways. First: the discrete algebra is exact — the product,
-> the partition, the calculus on sixty-four states; those are
-> certificates, not analogies. Second: the observation geometry has an
-> exact backbone — Vieth–Müller, Panum as tolerance, triangulation —
-> but the bridge from continuous observation to discrete code is audited,
-> not automatic. Third: the dynamics is the open frontier — Q6 encodes
-> trajectories but does not yet predict them.
+> Abbiamo costruito un alfabeto. Abbiamo dimostrato come si
+> organizza. Abbiamo trovato una geometria che può contribuire a
+> definirne gli osservabili. Abbiamo costruito operatori per
+> confrontare le informazioni. E abbiamo scoperto che la dimensione
+> matematica dello spazio non coincide necessariamente con quella che
+> le osservazioni riescono a esplorare.
 >
-> The next tests are concrete: independent trajectory ensembles for
-> predictive skill; real binocular data — the GazeBaseVR protocol is
-> ready; and a canonical-map question for Fibonacci that is now precisely
-> formulated. The programme continues where the certificates end.
+> La domanda non è più soltanto come costruire sessantaquattro stati.
+> È: quali di questi stati sono effettivamente accessibili, quali
+> relazioni conservano informazione, quali operatori riescono a
+> ricostruirla?
+>
+> **Una struttura matematica non diventa interessante quando riesce a
+> rappresentare tutto. Diventa interessante quando ci permette di
+> prevedere qualcosa che non abbiamo ancora osservato.**
+>
+> È qui che la matematica incontra l'esperimento — e i tre test sono
+> concreti: ripetere su tutti i soggetti e task indipendenti;
+> confrontare la codifica standard con quella di Vesica/C1; verificare
+> se il vantaggio predittivo sopravvive a Markov di ordine due.
 
 **Final questions on screen:**
 1. Which information should a discretization preserve?
@@ -1000,4 +1076,4 @@ Dense material displaced from the main talk — cubical chain details,
 full Vesica/Eisenstein arithmetic, the GL(3,2) conditional refinement,
 the complete PR-by-PR status table, speaker formula pronunciations,
 and the 10-minute Q&A bank — lives in `49_appendice_tecnica.md` and in
-note 45 §"discussion".
+the issue-#1424 thread.
