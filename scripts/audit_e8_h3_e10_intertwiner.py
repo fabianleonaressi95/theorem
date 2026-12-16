@@ -456,6 +456,9 @@ def run_audit() -> dict:
         "Q6_map_preserves_the_exact_Euclidean_metric": q6_metric,
         "Q6_1_7_7_49_labels_are_all_retained": q6_label_partition,
     }
+    # SymPy may return BooleanTrue/BooleanFalse from exact matrix predicates;
+    # normalize every public audit flag to a native JSON-serializable bool.
+    checks = {name: bool(value) for name, value in checks.items()}
     return {
         "checks": checks,
         "all_exact_checks_pass": all(checks.values()),
