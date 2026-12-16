@@ -5,6 +5,7 @@ from src.q6_degree_one_cubical_weitzenboeck import (
     covariant_coboundaries_degree_0_1,
     cubical_face_cube_incidence,
     degree_one_bochner_report,
+    random_orthogonal_connection,
 )
 from src.q6_sheaf_vision import Q6BinocularSheaf
 
@@ -27,14 +28,12 @@ def test_flat_connection_has_covariant_complex_at_degree_zero_to_one():
 
 
 def test_generic_orthogonal_connection_has_face_curvature_obstruction():
-    sheaf = Q6BinocularSheaf.coordinate_rotations(
-        (0.13, -0.21, 0.31, -0.17, 0.23, -0.29)
-    )
+    sheaf = random_orthogonal_connection()
     report, _, _ = degree_one_bochner_report(sheaf)
     assert report["d1d0_fro"] > 1e-8
     assert report["laplacian_min_eigenvalue"] > -1e-8
     assert report["decomposition_error_fro"] < 1e-8
-    assert report["d1d0_holonomy_match_fro"] < 1e-8
+    assert abs(report["d1d0_holonomy_match_fro"]) < 1e-8
 
 
 def test_full_degree_one_audit():
