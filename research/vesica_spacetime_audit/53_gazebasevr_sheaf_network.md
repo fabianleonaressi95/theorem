@@ -127,6 +127,44 @@ This is still `NUMERIC` on 24 subjects — but it is the first
 controlled evidence that sheaf-structured features add predictive
 information *beyond* identical raw inputs.
 
+**Correction (audit):** the "24-subject" ensemble contains **22
+distinct participants** — `subject_key = round+subject` splits the
+85 multi-round participants into separate keys; the seeded draw
+happened to place both round-collisions inside the train split, so
+no participant leaks into test, but n is 22, not 24. The
+full-corpus driver therefore splits by participant id (407 unique,
+verified against `participant_details.xlsx`).
+
+### Phase C — sheaf curvature and Bochner–Weitzenböck (in progress)
+
+`src/q6_sheaf_weitzenbock.py` separates two objects that must not
+be conflated:
+
+- **Connection curvature (holonomy).** For invertible edge
+  restrictions, `T_{u→v} = B_e^{-1} A_e`; the learned diagonal
+  gains give positive-diagonal (non-orthogonal) transports — a
+  sheaf/gauge transport, not a metric connection. Holonomy around
+  each of the 240 Q6 squares is the ordered product; deviation
+  from `I` is reported as `NUMERIC`.
+- **Operator decomposition.** `block_bochner_weitzenboeck` splits
+  `L_F = B + F` *exactly* (reconstruction error ~0 —
+  `EXACT_CERTIFICATE` for the identity). Interpreting `B` as the
+  connection/Bochner part and `F` as the block-diagonal
+  Forman/curvature part is `OPEN` — the algebraic split is proved,
+  the geometric reading is not.
+
+Controlled ablations of M5 (identical rows/features/protocol, zero
+new parameters — the filters derive from the same `L_F`):
+
+| Variant | Filter | Role |
+|---|---|---|
+| `learned_bochner` | `I − τB` | M6: connection part only |
+| `learned` (= M5) | `I − τ(B+F)` | M7: connection + curvature |
+| `learned_forman` | `I − τF` | curvature-block diagnostic |
+
+Numbers pending the full-corpus run; the 24-subject JSON will be
+regenerated with the same script.
+
 ## What this does and does not show
 
 - Does: the scaffold pipeline runs end-to-end on real GazeBaseVR
