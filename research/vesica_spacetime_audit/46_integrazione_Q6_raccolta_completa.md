@@ -118,3 +118,62 @@ The audience-facing legend should remain consistent throughout:
 6. falsifiable next test.
 
 This is the framework to use for all future revisions of the Baldi–Guadagnuolo deck.
+
+
+## 8. The single 50-minute conference: integrated running order
+
+**Decision:** the target is one 50-minute conference, not a 27-minute core plus a separate 50-minute talk. The 16-slide script is a source draft, not the timing or sequence authority. The full collection is integrated by hierarchy: the mathematical spine receives the most time; connected applications are shown at the level their evidence supports; parallel hypotheses are visible but not allowed to hijack the argument.
+
+### Running order (50:00 total)
+
+| Time | Duration | Segment | What the audience must take away |
+|---|---:|---|---|
+| 00:00–03:00 | 3 min | **1. The question: seeing, encoding, reconstructing** | World → light → eyes → signals → reconstruction. State the problem, not a claim that perception is already explained. |
+| 03:00–08:00 | 5 min | **2. The observation problem** | Two viewpoints, rays and triangulation; distinguish physical scene, retinal/image data and reconstructed geometry. Introduce the ball as an intuitive test object, but defer its dynamics. |
+| 08:00–15:00 | 7 min | **3. The discrete alphabet: T and Q6** | (T=\mathbb F_2^3), eight states; seven nonzero vectors and (PG(2,2)), distinguished from the Hamming cube metric. Define (Q6=T\times T), 64 ordered pairs; K'un is a chosen reference, not an intrinsic physical origin. Show the 8×8 matrix. |
+| 15:00–22:00 | 7 min | **4. Algebra of relations: why 49 matters** | Derive the reference-dependent (1+7_L+7_R+49_{LR}) partition and the tensor/ANOVA decomposition. Explain the mixed block (D_L\times D_R), the exact discrete Leibniz identity and its mixed term. State explicitly that this does not canonically identify the Leibniz term with the 49-dimensional block. |
+| 22:00–27:00 | 5 min | **5. Topology, cubical structure and Hodge** | Present the relevant Q6 cubical counts and (partial\circ\partial=0), then the role of FEEC, cellular Laplacians and Hodge decomposition. Explain that convergence requires hypotheses; the natural symmetry group and irreducibility claims remain qualified. Mention the D6/sheaf audit: tested flat orthogonal (F=0) is trivial, learned sheaf variants did not improve the benchmark, and GazeBaseVR is a protocol rather than a real-data result. |
+| 27:00–34:00 | 7 min | **6. Geometry of observation: Vesica, horopter and stereopsis** | Give the exact Vesica construction and keep its circles, common region, sphere-section circle and radical plane distinct. Then explain Vieth–Müller as the ideal zero-disparity horopter in the specified symmetric model; Panum is a tolerance region, not the horopter. Triangulation links observations to 3D reconstruction. Do not claim a generic binocular triangle is a Vesica. |
+| 34:00–39:00 | 5 min | **7. Zernike and the eye as a measured field** | Introduce Zernike disk modes and the distinction between a chosen seven-mode subset and canonical radial truncations ((n\leq2): six; (n\leq3): ten). Show the exact hemisphere Gram, stiffness and Hodge mass certificates from #1417–#1419. Clearly label transfer to Q6 and physiological/real-data validation OPEN. |
+| 39:00–43:00 | 4 min | **8. Two number/structure bridges: Fibonacci and C60/A5** | Give Fibonacci recurrence and Zeckendorf representation briefly; update status: encodings exist but are non-canonical, positional encoding is tautological and group-law compatibility is obstructed/not established. Then show the explicit 60-vertex ↔ A5 bijection from #1349; its interpretation remains OPEN. Correct class split: (1+15+20+12+12=60). |
+| 43:00–46:00 | 3 min | **9. From encoding to dynamics: the ball test** | Return to the ball: define what a trajectory/state encoding could measure and what would count as prediction. Report tested Q6 occupancy (~5–7 of 64 states in that setup, dependent on initial conditions and resolution); this is not a physical law. Prediction remains OPEN. |
+| 46:00–48:00 | 2 min | **10. Parallel branches and physical hypotheses** | One compact visual with separate lanes: Vesica/Eisenstein arithmetic; Minkowski–Eisenstein and (mathbb Q(\zeta_{15})) as a parallel algebraic branch; holography/Orch OR as theoretical hypotheses; PSU–Anti-Twin as a physical research hypothesis. State that none follows as a theorem from Q6 or Vesica. |
+| 48:00–50:00 | 2 min | **11. Synthesis and falsifiable programme** | Return to the three strata: discrete geometry → algebra of relations → geometry of observation. For every bridge state source, target, map, preserved/lost information, evidence status and next falsifiable test. End with the programme, not a claim of completed unification. |
+
+**Total: 50 minutes exactly.** This is the spoken conference duration. If the event allocates questions inside the same 50-minute slot, reserve 5 minutes for questions and compress the spoken version to 45 minutes by reducing segments 2, 5, 8 and 10; do not cut the Q6 partition, the 49 mixed modes, or the evidence-status slide.
+
+### Slide count and pacing
+
+Use **18 slides**, not 16 overloaded slides and not one slide per topic:
+
+1. Title and central question (0–1)
+2. World → light → eyes → signals → reconstruction (1–3)
+3. Two viewpoints, triangulation and the ball as test object (3–8)
+4. (T=\mathbb F_2^3), Fano incidence versus Hamming metric (8–11)
+5. (Q6=T\times T): 8×8 product and K'un reference (11–15)
+6. Exact (1+7_L+7_R+49_{LR}) partition (15–19)
+7. Tensor/ANOVA and discrete Leibniz identity (19–22)
+8. Cubical topology, FEEC and Hodge operators (22–25)
+9. What symmetry and sheaf/Hodge results do—and do not—say (25–27)
+10. Vesica construction and its exact geometric objects (27–30)
+11. Vieth–Müller, Panum and binocular triangulation (30–34)
+12. Zernike modes and the exact finite Hodge matrices (34–39)
+13. Fibonacci/Zeckendorf and the non-canonical Q6 encoding (39–41)
+14. C60 vertices and explicit A5 bijection (41–43)
+15. Ball dynamics and Q6 state occupancy (43–46)
+16. Parallel algebraic and physical branches (46–48)
+17. Bridge audit: maps, invariants, information loss, status (48–49)
+18. Closing: what is established and what experiment comes next (49–50)
+
+### Rules that make this fit without distorting the science
+
+- **One governing diagram:** use the three strata as the recurring visual navigation. Each application attaches to a stratum or to a bridge; do not draw an unverified solid arrow.
+- **One mathematical derivation on stage:** derive the 64-state product and (1+7+7+49) partition carefully. Other certificates are shown as results with assumptions, not re-proved in the talk.
+- **One evidence legend everywhere:** EXACT CERTIFICATE / NUMERIC / CONDITIONAL / OPEN / PHYSICAL HYPOTHESIS. Never let a visual transition upgrade an OPEN bridge.
+- **Parallel branches stay parallel:** Minkowski–Eisenstein, holography/Orch OR and PSU–Anti-Twin receive a common 2-minute outlook slide, not a forced place in the Q6 derivation.
+- **Use a visual appendix, not spoken detours:** detailed matrices, all cubical counts, representation-theoretic qualifications, full Vesica formulae, the PR inventory and the full physical ansatz remain backup slides/handout material.
+- **No new unsupported claim:** in particular, no assertion that Q6 predicts eye movements, that the 49 block is a measured physiological sector, that seven Zernike modes are canonical, or that the physical hypotheses have been derived.
+
+### Rehearsal acceptance test
+
+The talk is ready only when a timed rehearsal lands at 48–50 minutes without skipping the derivation of the 49 block; a listener can explain the three strata and at least one explicit bridge; and every claim on the slides has an evidence label and a traceable source in the research register or relevant PR.
