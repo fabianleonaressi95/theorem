@@ -25,6 +25,7 @@ uses the task label of each retained transition row.
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 import sys
 import zipfile
@@ -48,6 +49,10 @@ from src.q6_learned_binocular_sheaf import (  # noqa: E402
 )
 from src.q6_d6_binocular import build_spherical_q6_sheaf  # noqa: E402
 from src.q6_sheaf_vision import Q6BinocularSheaf  # noqa: E402
+from src.q6_sheaf_weitzenbock import (  # noqa: E402
+    bochner_forman_split, curvature_report,
+)
+from src.q6_weitzenbock import block_bochner_weitzenboeck  # noqa: E402
 import audit_q6_d6_sheaf_benchmark as d6base  # noqa: E402
 
 OUT_DEFAULT = REPO / "audits" / "Q6_SHEAF_GAZEBASEVR_FULL.json"
@@ -238,6 +243,7 @@ def run(zip_path, seed, out_path, limit=None):
     qn_val = qn[ch_idx][val_rows]
 
     filts = {"graph": filt_graph, "spherical": filt_sph}
+    lap_dict, lp_dict = {}, {}
     for nm, lp in (
             ("learned", fit_edge_restrictions(
                 C_ch[fit_rows], np.arange(len(fit_rows)),
@@ -245,11 +251,44 @@ def run(zip_path, seed, out_path, limit=None):
             ("learned_shared", fit_direction_shared_restrictions(
                 C_ch[fit_rows], np.arange(len(fit_rows))))):
         L_l = learned_sheaf_laplacian(lp)
+        lap_dict[nm] = L_l
+        lp_dict[nm] = lp
         lam = float(np.linalg.eigvalsh(L_l)[-1])
         tau_l = 0.9 / lam if lam > 1e-12 else 0.0
         filts[nm] = np.eye(128) - tau_l * L_l
         if nm == "learned":
             learned_tau = tau_l
+
+    # phase C: Bochner/Weitzenboeck split -> M6 (B) / Forman (F)
+    wb = {}
+    if "learned" in lap_dict:
+        L_l = lap_dict["learned"]
+        dec = block_bochner_weitzenboeck(L_l, block_size=2)
+        B, Fm = dec.bochner, dec.forman
+        wb["learned"] = {
+            "bochner_forman_split": bochner_forman_split(L_l),
+            "curvature": dataclasses.asdict(
+                curvature_report(lp_dict["learned"])),
+        }
+        lamB = float(np.linalg.eigvalsh(B)[-1])
+        eigF = np.linalg.eigvalsh(Fm)
+        lamF = float(max(abs(eigF[0]), abs(eigF[-1])))
+        filts["learned_bochner"] = (
+            np.eye(128) - (0.9 / lamB if lamB > 1e-12 else 0.0) * B)
+        filts["learned_forman"] = (
+            np.eye(128) - (0.9 / lamF if lamF > 1e-12 else 0.0) * Fm)
+        wb["learned"]["forman_lambda_min"] = float(eigF[0])
+        wb["learned"]["forman_lambda_max"] = float(eigF[-1])
+    sph_sheaf = build_spherical_q6_sheaf(frames)
+    wb["spherical"] = {
+        "curvature_energy": sph_sheaf.curvature_energy(),
+        "bochner_forman_split": bochner_forman_split(
+            d6base.laplacian_matrix(sph_sheaf)),
+    }
+    wb["graph"] = {
+        "bochner_forman_split": bochner_forman_split(
+            d6base.laplacian_matrix(Q6BinocularSheaf.flat())),
+    }
 
     Fbase_fit = Q6DynamicSheaf._trans_features_static(
         xL[ch_idx][fit_rows], xR[ch_idx][fit_rows], q_fit_idx)
@@ -299,6 +338,7 @@ def run(zip_path, seed, out_path, limit=None):
     base_m = {"marginal": [], "gated_markov": []}
     m5_base, m5_acc, m5_ll = {}, {}, {}
     m5_diff, m5_diff_shared = [], []
+    m5_diff_bochner, m5_diff_forman = [], []
     loco_acc = {}
     sector_stats = {}
     coh_js, gate_bce = [], []
@@ -366,8 +406,14 @@ def run(zip_path, seed, out_path, limit=None):
                 acc_l = acc_v
             elif nm == "learned_shared":
                 acc_ls = acc_v
+            elif nm == "learned_bochner":
+                acc_b = acc_v
+            elif nm == "learned_forman":
+                acc_f = acc_v
         m5_diff.append(acc_l - acc_b2)
         m5_diff_shared.append(acc_ls - acc_b2)
+        m5_diff_bochner.append(acc_b - acc_b2)
+        m5_diff_forman.append(acc_f - acc_b2)
 
         Fl = np.hstack([Fte, sf_cache["learned"]])
         for sec_name, Wl in loco_W.items():
@@ -514,6 +560,15 @@ def run(zip_path, seed, out_path, limit=None):
                     gb.bootstrap_ci(m5_diff),
                 "paired_diff_learned_shared_minus_base":
                     gb.bootstrap_ci(m5_diff_shared),
+                "paired_diff_learned_bochner_minus_base":
+                    gb.bootstrap_ci(m5_diff_bochner),
+                "paired_diff_learned_forman_minus_base":
+                    gb.bootstrap_ci(m5_diff_forman),
+                "model_map": "M6_connection = learned_bochner "
+                             "(Bochner part B of L_F = B + F); "
+                             "M7_connection_plus_curvature = "
+                             "learned (full L_F); learned_forman "
+                             "isolates the Forman/curvature block",
                 "loco_sector_ablation_learned": {
                     sec: gb.bootstrap_ci(v) for sec, v in
                     loco_acc.items()},
@@ -534,6 +589,7 @@ def run(zip_path, seed, out_path, limit=None):
             "sheaf_energy": sheaf_energy(
                 model.state_posterior(
                     xL[fit_idx[:512]], xR[fit_idx[:512]])),
+            "sheaf_weitzenbock": wb,
             "per_task_change_only": per_task_out,
         },
         "confound": "same as 24-subject run: feature richness resolved "

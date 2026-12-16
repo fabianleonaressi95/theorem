@@ -22,6 +22,7 @@ Usage:
       --out audits/Q6_SHEAF_GAZEBASEVR.json [--subjects 24]
 """
 import argparse
+import dataclasses
 import json
 import sys
 import zipfile
@@ -47,6 +48,10 @@ from src.q6_learned_binocular_sheaf import (  # noqa: E402
     learned_sheaf_laplacian,
 )
 from src.q6_sheaf_vision import Q6BinocularSheaf  # noqa: E402
+from src.q6_sheaf_weitzenbock import (  # noqa: E402
+    bochner_forman_split, curvature_report,
+)
+from src.q6_weitzenbock import block_bochner_weitzenboeck  # noqa: E402
 
 OUT_DEFAULT = REPO / "audits" / "Q6_SHEAF_GAZEBASEVR.json"
 
@@ -163,13 +168,12 @@ def run(zip_path, n_subjects, seed, out_path):
         if d.ndim != 2 or d.shape[1] < 16 or d.shape[0] < 100:
             continue
         rec = gb.recording_states(d)
-        rec["task"] = p["task"]
-        recs.setdefault(key, []).append(rec)
+        task = p["task"]
+        pk = gb.pack_transitions_single(rec)
+        recs.setdefault(key, []).append((task, pk))
 
-    subj_trans = {}
-    for key, rl in recs.items():
-        parts = [gb.pack_transitions_single(r) for r in rl]
-        subj_trans[key] = gb.merge_packs(parts)
+    subj_trans = {key: gb.merge_packs([pk for _t, pk in rl])
+                  for key, rl in recs.items()}
 
     train_keys, test_keys = gb.subject_split(
         list(subj_trans.keys()), seed=seed)
@@ -179,6 +183,16 @@ def run(zip_path, n_subjects, seed, out_path):
 
     train_pack = pool(train_keys)
     test_packs = {k: subj_trans[k] for k in test_keys}
+    # per-(subject, task) test packs for the per-task breakdown
+    # (FB phase B): same transition packs, grouped by task; training
+    # stays pooled across tasks
+    test_task_packs = {}
+    for k in test_keys:
+        by_task = {}
+        for t, pk in recs[k]:
+            by_task.setdefault(t, []).append(pk)
+        for t, pls in by_task.items():
+            test_task_packs[(k, t)] = gb.merge_packs(pls)
 
     # ---- baselines M1-M3 on the same split (change-only) ------------
     tr_s, tr_sp = train_pack["state"], train_pack["state_sp"]
@@ -202,12 +216,14 @@ def run(zip_path, n_subjects, seed, out_path):
     # ---- M4 dynamic sheaf (continuous features) ----------------------
     (xL, xR, xLp, xRp, q, qn, ch, _, zl, zr, zlp, zrp) = \
         pack_sheaf_features(train_pack)
-    # subsample training transitions for ridge tractability while
-    # keeping ALL change transitions
+    # subsample training transitions for ridge tractability; at full
+    # corpus scale cap change rows too (documented in output design)
     rng = np.random.default_rng(seed)
     keep = np.nonzero(ch)[0]
+    if len(keep) > 200000:
+        keep = rng.choice(keep, 200000, replace=False)
     rest = np.nonzero(~ch.astype(bool))[0]
-    n_rest = min(len(rest), 4 * len(keep))
+    n_rest = min(len(rest), 4 * len(keep), 400000)
     rest_sub = rng.choice(rest, size=n_rest, replace=False)
     fit_idx = np.sort(np.concatenate([keep, rest_sub]))
     model = Q6DynamicSheaf.fit(
@@ -263,6 +279,8 @@ def run(zip_path, n_subjects, seed, out_path):
     # learned restrictions fit on FIT rows only -- val/test rows never
     # enter the restriction fit
     filts = {"graph": filt_graph, "spherical": filt_sph}
+    lap_dict = {}
+    lp_dict = {}
     for nm, lp in (
             ("learned", fit_edge_restrictions(
                 C_ch[fit_rows], np.arange(len(fit_rows)),
@@ -270,11 +288,48 @@ def run(zip_path, n_subjects, seed, out_path):
             ("learned_shared", fit_direction_shared_restrictions(
                 C_ch[fit_rows], np.arange(len(fit_rows))))):
         L_l = learned_sheaf_laplacian(lp)
+        lap_dict[nm] = L_l
+        lp_dict[nm] = lp
         lam = float(np.linalg.eigvalsh(L_l)[-1])
         tau_l = 0.9 / lam if lam > 1e-12 else 0.0
         filts[nm] = np.eye(128) - tau_l * L_l
         if nm == "learned":
             learned_tau = tau_l
+
+    # ---- phase C: Bochner/Weitzenboeck split of the learned
+    # Laplacian -> M6 (connection/Bochner part) and curvature-block
+    # (Forman part) controlled ablations of M5 = B + F -------------
+    wb = {}
+    if "learned" in lap_dict:
+        L_l = lap_dict["learned"]
+        dec = block_bochner_weitzenboeck(L_l, block_size=2)
+        B, Fm = dec.bochner, dec.forman
+        wb["learned"] = {
+            "bochner_forman_split": bochner_forman_split(L_l),
+            "curvature": dataclasses.asdict(
+                curvature_report(lp_dict["learned"])),
+        }
+        lamB = float(np.linalg.eigvalsh(B)[-1])
+        eigF = np.linalg.eigvalsh(Fm)
+        lamF = float(max(abs(eigF[0]), abs(eigF[-1])))
+        filts["learned_bochner"] = (
+            np.eye(128) - (0.9 / lamB if lamB > 1e-12 else 0.0) * B)
+        filts["learned_forman"] = (
+            np.eye(128) - (0.9 / lamF if lamF > 1e-12 else 0.0) * Fm)
+        wb["learned"]["forman_lambda_min"] = float(eigF[0])
+        wb["learned"]["forman_lambda_max"] = float(eigF[-1])
+    # spherical sheaf: orthogonal transports -> holonomy via
+    # Q6BinocularSheaf; graph sheaf: trivial
+    sph_sheaf = build_spherical_q6_sheaf(frames)
+    wb["spherical"] = {
+        "curvature_energy": sph_sheaf.curvature_energy(),
+        "bochner_forman_split": bochner_forman_split(
+            d6base.laplacian_matrix(sph_sheaf)),
+    }
+    wb["graph"] = {
+        "bochner_forman_split": bochner_forman_split(
+            d6base.laplacian_matrix(Q6BinocularSheaf.flat())),
+    }
     Fbase_fit = Q6DynamicSheaf._trans_features_static(
         xL[ch_idx][fit_rows], xR[ch_idx][fit_rows], q_fit_idx)
     Fbase_val = Q6DynamicSheaf._trans_features_static(
@@ -327,6 +382,8 @@ def run(zip_path, n_subjects, seed, out_path):
     m5_ll = {}            # variant -> [ll per subject]
     m5_diff = []          # paired learned-sheaf minus base-CE acc
     m5_diff_shared = []   # paired direction-shared sheaf minus base
+    m5_diff_bochner = []  # paired M6 (Bochner/connection) minus base
+    m5_diff_forman = []   # paired Forman/curvature-block minus base
     loco_acc = {}         # sector -> [acc per subject]
     sector_stats = {}   # sector -> {"M3": [correct,total], "M4": [...]}
     all_test_states = []
@@ -393,9 +450,15 @@ def run(zip_path, n_subjects, seed, out_path):
                 acc_l = acc_v
             elif nm == "learned_shared":
                 acc_ls = acc_v
+            elif nm == "learned_bochner":
+                acc_b = acc_v
+            elif nm == "learned_forman":
+                acc_f = acc_v
         # paired per-subject differences vs base CE
         m5_diff.append(acc_l - acc_b2)
         m5_diff_shared.append(acc_ls - acc_b2)
+        m5_diff_bochner.append(acc_b - acc_b2)
+        m5_diff_forman.append(acc_f - acc_b2)
         # leave-one-sector-out (accuracy only; temperature irrelevant)
         Fl = np.hstack([Fbase_te, sf_cache["learned"]])
         for sec_name, Wl in loco_W.items():
@@ -427,6 +490,63 @@ def run(zip_path, n_subjects, seed, out_path):
         m4["gate_bce"].append(float(np.mean((gp - cc) ** 2)))
         all_test_states.append(yt)
 
+    # ---- per-task breakdown (phase B): identical fitted objects and
+    # protocol, change rows only, recordings grouped by task --------
+    task_scores = {}    # (task, model) -> {subj: (acc, ll)}
+    task_paired = {}    # task -> {"learned_minus_base": {subj: d}, ...}
+    for (k, t), pk in test_task_packs.items():
+        (aL, aR, aLp, aRp, qq, qn_, cc, idx,
+         azl, azr, azlp, azrp) = pack_sheaf_features(pk)
+        m = cc == 1
+        if not m.any():
+            continue
+        yt = qn_[m]
+        xt_state = qq[m]
+        scores = {}
+        scores["gated_markov_M3"] = acc_ll_rows(
+            jm_gated[xt_state], yt)
+        Fte = Q6DynamicSheaf._trans_features_static(
+            aL[m], aR[m], qq[m])
+        scores["M4_softmax_ce"] = acc_ll_rows(
+            softmax_ce_probs(Fte, Wce), yt)
+        Zb = Fte @ W_base / T_base
+        Zb -= Zb.max(1, keepdims=True)
+        Eb = np.exp(Zb)
+        Pb = Eb / Eb.sum(1, keepdims=True)
+        scores["base_ce_valcal"] = acc_ll_rows(Pb, yt)
+        fc_te = np.hstack([aL[m], aR[m]])
+        C_te = build_cochains(fc_te, xt_state, frames)
+        for nm in ("learned", "learned_shared"):
+            sf = sheaf_block_features(C_te, xt_state, filts[nm])
+            Fv = np.hstack([Fte, sf])
+            Wv, Tv = W_m5[nm]
+            Zv = Fv @ Wv / Tv
+            Zv -= Zv.max(1, keepdims=True)
+            Ev = np.exp(Zv)
+            Pv = Ev / Ev.sum(1, keepdims=True)
+            scores[f"M5_{nm}"] = acc_ll_rows(Pv, yt)
+        for nm_, sc in scores.items():
+            task_scores.setdefault((t, nm_), {})[k] = sc
+        dp = task_paired.setdefault(
+            t, {"learned_minus_base": {}, "shared_minus_base": {}})
+        dp["learned_minus_base"][k] = (
+            scores["M5_learned"][0] - scores["base_ce_valcal"][0])
+        dp["shared_minus_base"][k] = (
+            scores["M5_learned_shared"][0]
+            - scores["base_ce_valcal"][0])
+
+    per_task_out = {}
+    for (t, nm_), d in sorted(task_scores.items()):
+        per_task_out.setdefault(t, {})[nm_] = {
+            "accuracy": gb.bootstrap_ci([v[0] for v in d.values()]),
+            "log_loss": gb.bootstrap_ci([v[1] for v in d.values()]),
+            "n_subjects": len(d)}
+    for t, dp in task_paired.items():
+        per_task_out[t]["paired_diff_learned_minus_base"] = \
+            gb.bootstrap_ci(list(dp["learned_minus_base"].values()))
+        per_task_out[t]["paired_diff_shared_minus_base"] = \
+            gb.bootstrap_ci(list(dp["shared_minus_base"].values()))
+
     # negative control: shuffled eye pairing destroys coherence
     rng2 = np.random.default_rng(seed + 3)
     coh_shuf = []
@@ -441,13 +561,14 @@ def run(zip_path, n_subjects, seed, out_path):
 
     out = {
         "audit": "Q6_SHEAF_GAZEBASEVR",
-        "status": "NUMERIC on 24-subject seeded ensemble -- NOT "
+        "status": f"NUMERIC on {n_subjects}-subject ensemble -- NOT "
                   "physiological validation of Q6 or of sheaves",
         "spec": "research/vesica_spacetime_audit/52_q6_dynamic_binocular_sheaf.md",
         "issue": 1434,
         "preprocessing": "IDENTICAL to PR #1432 (audit_gazebasevr_q6): "
-                         "same zip, seeded 24 subjects, 17/7 split, "
-                         "certified zone->T->Q6 on paired samples",
+                         "same zip, seeded subject subset, 70/30 "
+                         "subject split, certified zone->T->Q6 on "
+                         "paired samples",
         "design": {
             "n_subjects": n_subjects, "seed": seed,
             "train_subjects": len(train_keys),
@@ -492,7 +613,9 @@ def run(zip_path, n_subjects, seed, out_path):
                             "base CE head + 2 sheaf-filtered disparity "
                             "coords at own state block; L_F = "
                             "delta^T delta for graph/spherical/"
-                            "learned/learned_shared transports; "
+                            "learned/learned_shared/"
+                            "learned_bochner(M6)/learned_forman "
+                            "transports; "
                             "restrictions and CE weights fit on "
                             "fit_rows only; temperature fitted on "
                             "internal validation rows only; paired "
@@ -507,10 +630,20 @@ def run(zip_path, n_subjects, seed, out_path):
                     nm: {"accuracy": gb.bootstrap_ci(m5_acc[nm]),
                          "log_loss": gb.bootstrap_ci(m5_ll[nm])}
                     for nm in m5_acc},
+                "model_map": "M6_connection = learned_bochner "
+                             "(Bochner part B of L_F = B + F); "
+                             "M7_connection_plus_curvature = "
+                             "learned (full L_F = B + F, identical "
+                             "to M5); learned_forman isolates the "
+                             "block-diagonal Forman/curvature part",
                 "paired_diff_learned_minus_base":
                     gb.bootstrap_ci(m5_diff),
                 "paired_diff_learned_shared_minus_base":
                     gb.bootstrap_ci(m5_diff_shared),
+                "paired_diff_learned_bochner_minus_base":
+                    gb.bootstrap_ci(m5_diff_bochner),
+                "paired_diff_learned_forman_minus_base":
+                    gb.bootstrap_ci(m5_diff_forman),
                 "loco_sector_ablation_learned": {
                     sec: gb.bootstrap_ci(v) for sec, v in
                     loco_acc.items()},
@@ -536,6 +669,8 @@ def run(zip_path, n_subjects, seed, out_path):
             "sheaf_energy": sheaf_energy(
                 model.state_posterior(
                     xL[fit_idx[:512]], xR[fit_idx[:512]])),
+            "sheaf_weitzenbock": wb,
+            "per_task_change_only": per_task_out,
         },
         "confound": "RESOLVED for feature richness by the "
                     "M4_state_only_ablation row (one-hot zone inputs, "
@@ -553,9 +688,9 @@ def run(zip_path, n_subjects, seed, out_path):
             "(PR #1430 machinery); full non-orthogonal transports "
             "remain OPEN",
             "Weitzenbock decomposition NOT derived for this operator",
-            "24-subject seeded ensemble; paired statistics have n=7 "
-            "held-out subjects; generalization to all 407 "
-            "participants and other tasks remains OPEN",
+            f"{n_subjects}-subject seeded ensemble; paired "
+            "statistics are per held-out subject; results are "
+            "NUMERIC, generalization beyond this corpus OPEN",
         ],
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
