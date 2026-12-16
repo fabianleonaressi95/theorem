@@ -265,7 +265,7 @@ def run(factors: tuple[float, ...] = DOMAIN_FACTORS) -> dict:
               flush=True)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     output_path = (
-        OUT.with_name(f"Q6_COUPLING_DOMAIN_RESIDENCE_x{factors[0]}.json")
+        OUT.with_name(f"Q6_COUPLING_DOMAIN_RESIDENCE_x{factors[0]:g}.json")
         if len(factors) == 1 else OUT
     )
     output_path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n",
