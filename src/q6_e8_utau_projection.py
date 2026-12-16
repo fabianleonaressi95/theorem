@@ -44,11 +44,13 @@ def _key(vector: sp.Matrix, signed: bool) -> tuple[str, ...]:
     pivot = next((x for x in entries if x != 0), None)
     if pivot is None:
         raise ValueError("zero projected vector")
-    if float(sp.N(pivot)) == 0:
-        raise ArithmeticError("failed to choose a projective pivot")
     if signed:
-        # Divide by |pivot| using its exact sign at the positive real root.
-        scale = -pivot if float(sp.N(pivot)) < 0 else pivot
+        # Evaluate the algebraic sign in the distinguished positive embedding.
+        phi = (1 + sp.sqrt(5)) / 2
+        real_pivot = float(sp.N(pivot.subs(TAU, phi)))
+        if real_pivot == 0:
+            raise ArithmeticError("failed to choose a projective pivot")
+        scale = -pivot if real_pivot < 0 else pivot
         return tuple(str(reduce_q(x / scale)) for x in entries)
     return tuple(str(reduce_q(x / pivot)) for x in entries)
 
