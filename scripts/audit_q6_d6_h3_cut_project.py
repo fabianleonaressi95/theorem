@@ -291,7 +291,6 @@ def main() -> None:
     print("physical projection injective on Z6: rank 6 kernel certificate")
     print("internal projection dense for Z6: rank 6 irrationality certificate")
     print("regular CPS window W=pi_perp([-1,1]^6): rhombic triacontahedron (32,60,30)")
-    print("acceptance window pi_perp([-1,1]^6): rhombic triacontahedron (32,60,30)")
     print("projected edges: 192, all squared length 2 in both spaces")
     print("projected square faces: 240, all golden rhombi")
     print("golden-rhombus diagonal ratio: phi")
