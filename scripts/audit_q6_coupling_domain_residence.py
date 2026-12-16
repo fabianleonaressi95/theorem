@@ -20,7 +20,7 @@ from audit_q6_coupling_stability import (  # noqa: E402
 
 SEEDS = (20261215, 20261216, 20261217)
 DOMAIN_FACTORS = (1.0, 1.25, 1.5, 2.0)
-N_TRAJ = 60
+N_TRAJ = 100
 EDGE_TOL_RAD = 0.01
 MEDIATION_BOOTSTRAPS = 1000
 OUT = Path(__file__).resolve().parent.parent / "audits" / "Q6_COUPLING_DOMAIN_RESIDENCE.json"
@@ -76,27 +76,6 @@ def partition_metrics(h: np.ndarray, v: np.ndarray, partition: str) -> dict:
         "anova_full_histogram": energy,
         "pair_state_count": 64,
         "states_per_eye": 8,
-    }
-
-
-def boundary_residence(h: np.ndarray, v: np.ndarray,
-                       tolerance: float = EDGE_TOL_RAD) -> dict:
-    """Fraction of sampled flight time within tolerance of canonical boundaries."""
-    per_eye = []
-    for eye in range(2):
-        horizontal_edges = np.min(
-            np.abs(np.abs(h[:, eye, None]) - EDGES[None, :]), axis=1
-        )
-        vertical_edge = np.abs(v[:, eye])
-        near = (horizontal_edges <= tolerance) | (vertical_edge <= tolerance)
-        per_eye.append(float(np.mean(near)))
-    return {
-        "left_fraction": per_eye[0],
-        "right_fraction": per_eye[1],
-        "either_eye_fraction": float(np.mean(
-            np.asarray(per_eye)  # kept for explicit per-eye values below
-        )),
-        "union_fraction": None,
     }
 
 
@@ -234,7 +213,8 @@ def run() -> dict:
         }
         all_rows = []
         for seed in SEEDS:
-            u = lhs(N_TRAJ, len(bounds), seed + int(factor * 1000))
+            lhs_seed = seed if factor == 1.0 else seed + int(factor * 1000)
+            u = lhs(N_TRAJ, len(bounds), lhs_seed)
             names = list(bounds)
             rows = []
             for i in range(N_TRAJ):
