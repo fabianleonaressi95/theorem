@@ -125,6 +125,17 @@ def main() -> None:
     assert len({tuple(parallel[v]) for v in vertices}) == 64
     assert len({tuple(perpendicular[v]) for v in vertices}) == 64
 
+    # Radial normalization of the finite projected vertex shell is defined
+    # and injective: it gives 64 distinct directions on S2.
+    directions_parallel = {
+        v: parallel[v] / sp.sqrt(norm_sq(parallel[v])) for v in vertices
+    }
+    directions_perpendicular = {
+        v: perpendicular[v] / sp.sqrt(norm_sq(perpendicular[v])) for v in vertices
+    }
+    assert len({tuple(directions_parallel[v]) for v in vertices}) == 64
+    assert len({tuple(directions_perpendicular[v]) for v in vertices}) == 64
+
     # Every projected Q6 edge has squared length 2 in BOTH 3-spaces.
     edge_count = 0
     for v in vertices:
@@ -228,6 +239,7 @@ def main() -> None:
     print("Q6 vertices in D6: 64")
     print("orthogonal splitting: 3 + 3")
     print("distinct parallel/perpendicular projections: 64 / 64")
+    print("distinct radial directions on S2: 64 / 64")
     print("projected edges: 192, all squared length 2 in both spaces")
     print("projected square faces: 240, all golden rhombi")
     print("golden-rhombus diagonal ratio: phi")
