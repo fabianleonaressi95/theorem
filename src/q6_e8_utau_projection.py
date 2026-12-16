@@ -47,8 +47,8 @@ def _key(vector: sp.Matrix, signed: bool) -> tuple[str, ...]:
     if scale == 0:
         raise ArithmeticError("failed to choose a projective pivot")
     if signed:
-        # Preserve antipodal sign while identifying positive scalar multiples.
-        scale = sp.sign(sp.N(pivot)) * sp.Abs(pivot)
+        # Divide by |pivot| using its exact sign at the positive real root.
+        scale = -pivot if float(sp.N(pivot)) < 0 else pivot
         return tuple(str(reduce_q(x / scale)) for x in entries)
     return tuple(str(reduce_q(x / pivot)) for x in entries)
 
