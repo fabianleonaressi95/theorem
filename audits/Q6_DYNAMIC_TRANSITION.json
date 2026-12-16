@@ -1,0 +1,662 @@
+{
+  "design": {
+    "fixed": "certified zone edges, pinhole, B0-B4, 64-state alphabet -- IDENTICAL to #1390/#1395",
+    "delta_q": "d_e = z_e[t] XOR z_e[t+1] in F_2^3 (zone->T map, note 28): d_e=0 iff unchanged; (dL,dR) lives in the same T x T alphabet with sectors 1+7+7+49",
+    "bijection": "z[t+1]=z[t] XOR d[t] -> (q_t,d_t) == (q_t,q_{t+1}); extended state = ordered pair of consecutive configurations; permits second-order predictor P(q''|q,q') -- does NOT prove the process is 2nd-order Markov",
+    "ensemble": "{A,B,Am,Bm}, 12 ordered pairs, deterministic -> no seeds",
+    "literal_MI_caveat": "I(Delta q'; M49 | M1,ML,MR) degenerates: the 4 change-sectors PARTITION the alphabet, so conditioning on 3 determines the 4th. Reported instead: full conditional-MI battery + I(d';1[sec49]) + coupling MI inside M49",
+    "precision_corrections": "event classification is a PARTITION, not the ANOVA orthogonal decomposition; bijection permits 2nd-order predictor but does not prove 2nd-order Markov property"
+  },
+  "T1_coverage": {
+    "A": {
+      "len": 1501,
+      "distinct_q": 5,
+      "distinct_d": 4,
+      "distinct_extended_qd": 9,
+      "unique_q_transitions": 5,
+      "d_nonzero_frac": 0.0033333333333333335
+    },
+    "B": {
+      "len": 1751,
+      "distinct_q": 7,
+      "distinct_d": 6,
+      "distinct_extended_qd": 12,
+      "unique_q_transitions": 7,
+      "d_nonzero_frac": 0.004
+    },
+    "Am": {
+      "len": 1501,
+      "distinct_q": 4,
+      "distinct_d": 3,
+      "distinct_extended_qd": 6,
+      "unique_q_transitions": 4,
+      "d_nonzero_frac": 0.002
+    },
+    "Bm": {
+      "len": 1751,
+      "distinct_q": 6,
+      "distinct_d": 5,
+      "distinct_extended_qd": 9,
+      "unique_q_transitions": 6,
+      "d_nonzero_frac": 0.002857142857142857
+    }
+  },
+  "T2_decomposition": {
+    "A": {
+      "sector_frac": {
+        "1": 0.9966666666666667,
+        "7L": 0.0,
+        "7R": 0.0,
+        "49": 0.0033333333333333335
+      },
+      "H_sector_bits": 0.032230355211769486,
+      "H_d_given_sector_bits": 0.005073093649624541,
+      "H_sector_plus_within_check": 0.03730344886139403
+    },
+    "B": {
+      "sector_frac": {
+        "1": 0.996,
+        "7L": 0.001142857142857143,
+        "7R": 0.001142857142857143,
+        "49": 0.0017142857142857142
+      },
+      "H_sector_bits": 0.043848987152129724,
+      "H_d_given_sector_bits": 0.0027170785726648395,
+      "H_sector_plus_within_check": 0.04656606572479456
+    },
+    "Am": {
+      "sector_frac": {
+        "1": 0.998,
+        "7L": 0.0,
+        "7R": 0.0,
+        "49": 0.002
+      },
+      "H_sector_bits": 0.020814071335501033,
+      "H_d_given_sector_bits": 0.0018365916681089792,
+      "H_sector_plus_within_check": 0.022650663003610013
+    },
+    "Bm": {
+      "sector_frac": {
+        "1": 0.9971428571428571,
+        "7L": 0.001142857142857143,
+        "7R": 0.001142857142857143,
+        "49": 0.0005714285714285715
+      },
+      "H_sector_bits": 0.032610775111525235,
+      "H_d_given_sector_bits": 0.001142857142857143,
+      "H_sector_plus_within_check": 0.033753632254382375
+    }
+  },
+  "T3_coupling": {
+    "A": {
+      "n_M49_steps": 5,
+      "M49_frac": 0.0033333333333333335,
+      "MI_dL_dR_given_M49_bits": 1.5219280948873621,
+      "max_abs_joint_minus_product": 0.24,
+      "sector_transition_counts": [
+        [
+          1490,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "B": {
+      "n_M49_steps": 3,
+      "M49_frac": 0.0017142857142857142,
+      "MI_dL_dR_given_M49_bits": 0.9182958340544893,
+      "max_abs_joint_minus_product": 0.2222222222222222,
+      "sector_transition_counts": [
+        [
+          1737,
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    "Am": {
+      "n_M49_steps": 3,
+      "M49_frac": 0.002,
+      "MI_dL_dR_given_M49_bits": 0.9182958340544893,
+      "max_abs_joint_minus_product": 0.2222222222222222,
+      "sector_transition_counts": [
+        [
+          1494,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "Bm": {
+      "n_M49_steps": 1,
+      "M49_frac": 0.0005714285714285715,
+      "sector_transition_counts": [
+        [
+          1741,
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "MI_battery": {
+    "pooled": {
+      "I_dnext_dcur_bits": 0.010416918250030115,
+      "I_dnext_qcur_bits": 0.027958290575583328,
+      "I_dnext_secDcur_bits": 0.008261745836237013,
+      "I_dnext_secQcur_bits": 0.008275091554627266,
+      "I_dnext_extQD_bits": 0.02921317336732161,
+      "I_dnext_is49cur_bits": 0.0049152585336223985,
+      "n_pairs": 6496
+    },
+    "per_traj": {
+      "A": {
+        "I_dnext_dcur_bits": 0.006676083355831594,
+        "I_dnext_qcur_bits": 0.02134677155878424,
+        "I_dnext_secDcur_bits": 0.00560227383319196,
+        "I_dnext_secQcur_bits": 0.0016664666435560588,
+        "I_dnext_extQD_bits": 0.02268509648802662,
+        "I_dnext_is49cur_bits": 0.00560227383319196,
+        "n_pairs": 1499
+      },
+      "B": {
+        "I_dnext_dcur_bits": 0.011691865906505526,
+        "I_dnext_qcur_bits": 0.029385727256982887,
+        "I_dnext_secDcur_bits": 0.010116744407269694,
+        "I_dnext_secQcur_bits": 0.00975888563848308,
+        "I_dnext_extQD_bits": 0.03057331296422773,
+        "I_dnext_is49cur_bits": 0.0042708041231445636,
+        "n_pairs": 1749
+      },
+      "Am": {
+        "I_dnext_dcur_bits": 0.006668349471082665,
+        "I_dnext_qcur_bits": 0.021329623256795847,
+        "I_dnext_secDcur_bits": 0.006164755406930918,
+        "I_dnext_secQcur_bits": 0.018661177626375567,
+        "I_dnext_extQD_bits": 0.022663846072005986,
+        "I_dnext_is49cur_bits": 0.006164755406930918,
+        "n_pairs": 1499
+      },
+      "Bm": {
+        "I_dnext_dcur_bits": 0.01168428471561905,
+        "I_dnext_qcur_bits": 0.02931081955254671,
+        "I_dnext_secDcur_bits": 0.011684284715619052,
+        "I_dnext_secQcur_bits": 0.02544687293590058,
+        "I_dnext_extQD_bits": 0.030495590757971293,
+        "I_dnext_is49cur_bits": 0.005840249915337077,
+        "n_pairs": 1749
+      }
+    }
+  },
+  "T4_prediction": {
+    "pairs": {
+      "A->B": {
+        "n_test": 1749,
+        "n_changes": 7,
+        "P1_markov": {
+          "acc_all": 0.9845626072041166,
+          "acc_on_changes": 0.14285714285714285,
+          "uncovered_frac": 0.01429388221841052
+        },
+        "P2_extended_raw": {
+          "acc_covered_only": 0.9982588508415554,
+          "uncovered_frac": 0.014865637507146942,
+          "n_uncovered": 26
+        },
+        "P2_extended_backoff": {
+          "acc_all": 0.9839908519153803,
+          "acc_on_changes": 0.0,
+          "frac_needed_P1_fallback": 0.0005717552887364208,
+          "frac_fully_uncovered": 0.01429388221841052
+        },
+        "persistence": {
+          "acc_all": 0.9959977129788451,
+          "acc_on_changes": 0.0
+        },
+        "majority_successor": {
+          "state": 9,
+          "acc_all": 0.3676386506575186,
+          "acc_on_changes": 0.14285714285714285
+        },
+        "random_uniform64_expected": 0.015625
+      },
+      "A->Am": {
+        "n_test": 1499,
+        "n_changes": 3,
+        "P1_markov": {
+          "acc_all": 0.9993328885923949,
+          "acc_on_changes": 1.0,
+          "uncovered_frac": 0.0
+        },
+        "P2_extended_raw": {
+          "acc_covered_only": 1.0,
+          "uncovered_frac": 0.0,
+          "n_uncovered": 0
+        },
+        "P2_extended_backoff": {
+          "acc_all": 1.0,
+          "acc_on_changes": 1.0,
+          "frac_needed_P1_fallback": 0.0,
+          "frac_fully_uncovered": 0.0
+        },
+        "persistence": {
+          "acc_all": 0.9979986657771848,
+          "acc_on_changes": 0.0
+        },
+        "majority_successor": {
+          "state": 9,
+          "acc_all": 0.0,
+          "acc_on_changes": 0.0
+        },
+        "random_uniform64_expected": 0.015625
+      },
+      "A->Bm": {
+        "n_test": 1749,
+        "n_changes": 5,
+        "P1_markov": {
+          "acc_all": 0.9857061177815895,
+          "acc_on_changes": 0.2,
+          "uncovered_frac": 0.01429388221841052
+        },
+        "P2_extended_raw": {
+          "acc_covered_only": 0.9994196169471852,
+          "uncovered_frac": 0.014865637507146942,
+          "n_uncovered": 26
+        },
+        "P2_extended_backoff": {
+          "acc_all": 0.985134362492853,
+          "acc_on_changes": 0.0,
+          "frac_needed_P1_fallback": 0.0005717552887364208,
+          "frac_fully_uncovered": 0.01429388221841052
+        },
+        "persistence": {
+          "acc_all": 0.9971412235563178,
+          "acc_on_changes": 0.0
+        },
+        "majority_successor": {
+          "state": 9,
+          "acc_all": 0.0,
+          "acc_on_changes": 0.0
+        },
+        "random_uniform64_expected": 0.015625
+      },
+      "B->A": {
+        "n_test": 1499,
+        "n_changes": 5,
+        "P1_markov": {
+          "acc_all": 0.9966644429619747,
+          "acc_on_changes": 0.2,
+          "uncovered_frac": 0.0020013342228152103
+        },
+        "P2_extended_raw": {
+          "acc_covered_only": 0.9979933110367893,
+          "uncovered_frac": 0.00266844563042028,
+          "n_uncovered": 4
+        },
+        "P2_extended_backoff": {
+          "acc_all": 0.9966644429619747,
+          "acc_on_changes": 0.2,
+          "frac_needed_P1_fallback": 0.00066711140760507,
+          "frac_fully_uncovered": 0.0020013342228152103
+        },
+        "persistence": {
+          "acc_all": 0.9966644429619747,
+          "acc_on_changes": 0.0
+        },
+        "majority_successor": {
+          "state": 0,
+          "acc_all": 0.43562374916611074,
+          "acc_on_changes": 0.4
+        },
+        "random_uniform64_expected": 0.015625
+      },
+      "B->Am": {
+        "n_test": 1499,
+        "n_changes": 3,
+        "P1_markov": {
+          "acc_all": 0.9979986657771848,
+          "acc_on_changes": 0.3333333333333333,
+          "uncovered_frac": 0.0020013342228152103
+        },
+        "P2_extended_raw": {
+          "acc_covered_only": 0.9993311036789297,
+          "uncovered_frac": 0.00266844563042028,
+          "n_uncovered": 4
+        },
+        "P2_extended_backoff": {
+          "acc_all": 0.9979986657771848,
+          "acc_on_changes": 0.3333333333333333,
+          "frac_needed_P1_fallback": 0.00066711140760507,
+          "frac_fully_uncovered": 0.0020013342228152103
+        },
+        "persistence": {
+          "acc_all": 0.9979986657771848,
+          "acc_on_changes": 0.0
+        },
+        "majority_successor": {
+          "state": 0,
+          "acc_all": 0.9979986657771848,
+          "acc_on_changes": 0.3333333333333333
+        },
+        "random_uniform64_expected": 0.015625
+      },
+      "B->Bm": {
+        "n_test": 1749,
+        "n_changes": 5,
+        "P1_markov": {
+          "acc_all": 0.9857061177815895,
+          "acc_on_changes": 0.2,
+          "uncovered_frac": 0.01429388221841052
+        },
+        "P2_extended_raw": {
+          "acc_covered_only": 0.9994196169471852,
+          "uncovered_frac": 0.014865637507146942,
+          "n_uncovered": 26
+        },
+        "P2_extended_backoff": {
+          "acc_all": 0.9857061177815895,
+          "acc_on_changes": 0.2,
+          "frac_needed_P1_fallback": 0.0005717552887364208,
+          "frac_fully_uncovered": 0.01429388221841052
+        },
+        "persistence": {
+          "acc_all": 0.9971412235563178,
+          "acc_on_changes": 0.0
+        },
+        "majority_successor": {
+          "state": 0,
+          "acc_all": 0.9857061177815895,
+          "acc_on_changes": 0.2
+        },
+        "random_uniform64_expected": 0.015625
+      },
+      "Am->A": {
+        "n_test": 1499,
+        "n_changes": 5,
+        "P1_markov": {
+          "acc_all": 0.43695797198132086,
+          "acc_on_changes": 0.8,
+          "uncovered_frac": 0.5623749166110741
+        },
+        "P2_extended_raw": {
+          "acc_covered_only": 0.9984732824427481,
+          "uncovered_frac": 0.5630420280186791,
+          "n_uncovered": 844
+        },
+        "P2_extended_backoff": {
+          "acc_all": 0.437625083388926,
+          "acc_on_changes": 0.8,
+          "frac_needed_P1_fallback": 0.00066711140760507,
+          "frac_fully_uncovered": 0.5623749166110741
+        },
+        "persistence": {
+          "acc_all": 0.9966644429619747,
+          "acc_on_changes": 0.0
+        },
+        "majority_successor": {
+          "state": 0,
+          "acc_all": 0.43562374916611074,
+          "acc_on_changes": 0.4
+        },
+        "random_uniform64_expected": 0.015625
+      },
+      "Am->B": {
+        "n_test": 1749,
+        "n_changes": 7,
+        "P1_markov": {
+          "acc_all": 0.6180674671240709,
+          "acc_on_changes": 0.2857142857142857,
+          "uncovered_frac": 0.3819325328759291
+        },
+        "P2_extended_raw": {
+          "acc_covered_only": 0.9981464318813716,
+          "uncovered_frac": 0.38307604345340196,
+          "n_uncovered": 670
+        },
+        "P2_extended_backoff": {
+          "acc_all": 0.6180674671240709,
+          "acc_on_changes": 0.2857142857142857,
+          "frac_needed_P1_fallback": 0.0011435105774728416,
+          "frac_fully_uncovered": 0.3819325328759291
+        },
+        "persistence": {
+          "acc_all": 0.9959977129788451,
+          "acc_on_changes": 0.0
+        },
+        "majority_successor": {
+          "state": 0,
+          "acc_all": 0.6180674671240709,
+          "acc_on_changes": 0.2857142857142857
+        },
+        "random_uniform64_expected": 0.015625
+      },
+      "Am->Bm": {
+        "n_test": 1749,
+        "n_changes": 5,
+        "P1_markov": {
+          "acc_all": 0.9857061177815895,
+          "acc_on_changes": 0.2,
+          "uncovered_frac": 0.01429388221841052
+        },
+        "P2_extended_raw": {
+          "acc_covered_only": 0.9994196169471852,
+          "uncovered_frac": 0.014865637507146942,
+          "n_uncovered": 26
+        },
+        "P2_extended_backoff": {
+          "acc_all": 0.9857061177815895,
+          "acc_on_changes": 0.2,
+          "frac_needed_P1_fallback": 0.0005717552887364208,
+          "frac_fully_uncovered": 0.01429388221841052
+        },
+        "persistence": {
+          "acc_all": 0.9971412235563178,
+          "acc_on_changes": 0.0
+        },
+        "majority_successor": {
+          "state": 0,
+          "acc_all": 0.9857061177815895,
+          "acc_on_changes": 0.2
+        },
+        "random_uniform64_expected": 0.015625
+      },
+      "Bm->A": {
+        "n_test": 1499,
+        "n_changes": 5,
+        "P1_markov": {
+          "acc_all": 0.43562374916611074,
+          "acc_on_changes": 0.4,
+          "uncovered_frac": 0.5643762508338893
+        },
+        "P2_extended_raw": {
+          "acc_covered_only": 0.9969278033794163,
+          "uncovered_frac": 0.5657104736490994,
+          "n_uncovered": 848
+        },
+        "P2_extended_backoff": {
+          "acc_all": 0.43562374916611074,
+          "acc_on_changes": 0.4,
+          "frac_needed_P1_fallback": 0.00133422281521014,
+          "frac_fully_uncovered": 0.5643762508338893
+        },
+        "persistence": {
+          "acc_all": 0.9966644429619747,
+          "acc_on_changes": 0.0
+        },
+        "majority_successor": {
+          "state": 0,
+          "acc_all": 0.43562374916611074,
+          "acc_on_changes": 0.4
+        },
+        "random_uniform64_expected": 0.015625
+      },
+      "Bm->B": {
+        "n_test": 1749,
+        "n_changes": 7,
+        "P1_markov": {
+          "acc_all": 0.6180674671240709,
+          "acc_on_changes": 0.2857142857142857,
+          "uncovered_frac": 0.3819325328759291
+        },
+        "P2_extended_raw": {
+          "acc_covered_only": 0.9981464318813716,
+          "uncovered_frac": 0.38307604345340196,
+          "n_uncovered": 670
+        },
+        "P2_extended_backoff": {
+          "acc_all": 0.6180674671240709,
+          "acc_on_changes": 0.2857142857142857,
+          "frac_needed_P1_fallback": 0.0011435105774728416,
+          "frac_fully_uncovered": 0.3819325328759291
+        },
+        "persistence": {
+          "acc_all": 0.9959977129788451,
+          "acc_on_changes": 0.0
+        },
+        "majority_successor": {
+          "state": 0,
+          "acc_all": 0.6180674671240709,
+          "acc_on_changes": 0.2857142857142857
+        },
+        "random_uniform64_expected": 0.015625
+      },
+      "Bm->Am": {
+        "n_test": 1499,
+        "n_changes": 3,
+        "P1_markov": {
+          "acc_all": 0.9979986657771848,
+          "acc_on_changes": 0.3333333333333333,
+          "uncovered_frac": 0.0020013342228152103
+        },
+        "P2_extended_raw": {
+          "acc_covered_only": 0.9993311036789297,
+          "uncovered_frac": 0.00266844563042028,
+          "n_uncovered": 4
+        },
+        "P2_extended_backoff": {
+          "acc_all": 0.9979986657771848,
+          "acc_on_changes": 0.3333333333333333,
+          "frac_needed_P1_fallback": 0.00066711140760507,
+          "frac_fully_uncovered": 0.0020013342228152103
+        },
+        "persistence": {
+          "acc_all": 0.9979986657771848,
+          "acc_on_changes": 0.0
+        },
+        "majority_successor": {
+          "state": 0,
+          "acc_all": 0.9979986657771848,
+          "acc_on_changes": 0.3333333333333333
+        },
+        "random_uniform64_expected": 0.015625
+      }
+    },
+    "aggregate": {
+      "P1_markov": {
+        "mean_acc_all": 0.8368660232544332,
+        "mean_acc_on_changes": 0.36507936507936506
+      },
+      "P2_extended_backoff": {
+        "mean_acc_all": 0.8368819159409112,
+        "mean_acc_on_changes": 0.3365079365079365
+      },
+      "persistence": {
+        "mean_acc_all": 0.9969505113185807,
+        "mean_acc_on_changes": 0.0
+      },
+      "majority_successor": {
+        "mean_acc_all": 0.5731711999601284,
+        "mean_acc_on_changes": 0.24841269841269842
+      },
+      "P2_extended_raw": {
+        "mean_uncovered_frac": 0.1635310396245359,
+        "mean_acc_covered_only": 0.9987389308052222
+      }
+    }
+  },
+  "verdict": {
+    "T1_coverage": "see T1_coverage -- distinct d and extended (q,d) states per trajectory",
+    "T2_decomposition": "see T2_decomposition -- sector fractions and entropy split of the change alphabet",
+    "T3_coupling": "see T3_coupling -- MI(dL;dR|M49) and sector transition table; larger alphabet != more information, measured not assumed",
+    "T4_prediction": "see T4_prediction.pairs/aggregate -- second-order (extended) vs first-order Markov vs baselines, leave-one-out, C1 uncovered explicit",
+    "T5_generalization": "all 12 ordered pairs reported incl. mirrors; per-pair numbers in T4_prediction.pairs",
+    "honest": "self-loop ~99.7% => d=0 dominates; M49 events are rare by construction. Any positive MI is evidence of structure in the FEW observed transitions, not a dynamical law",
+    "status": "dynamic-transition audit run; predictive content of the 49 mixed modes: see numbers"
+  }
+}
