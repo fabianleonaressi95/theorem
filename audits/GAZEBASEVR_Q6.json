@@ -1,0 +1,365 @@
+{
+  "audit": "GAZEBASEVR_Q6",
+  "provenance": {
+    "dataset": "GazeBaseVR",
+    "paper_doi": "10.1038/s41597-023-02075-5",
+    "figshare_doi": "10.6084/m9.figshare.21308391",
+    "archive": "/home/fabianleo/Scaricati/gazebasevr.zip"
+  },
+  "design": {
+    "members_by_task": {
+      "VRG": 1004,
+      "PUR": 1004,
+      "RAN": 1004
+    },
+    "subjects_selected": 24,
+    "recordings_loaded": 144,
+    "skipped": {},
+    "tasks_primary": [
+      "PUR",
+      "RAN",
+      "VRG"
+    ],
+    "tasks_excluded": {
+      "VID": "no stimulus channel (xT,yT NaN) -> deviation-from-fixation undefined",
+      "TEX": "no stimulus channel (xT,yT NaN) -> deviation-from-fixation undefined"
+    },
+    "zone_edges_rad": [
+      0.17213258,
+      0.3258972,
+      0.5186336
+    ],
+    "edges_status": "certified zone->T map applied UNCHANGED to per-eye deviation-from-stimulus; units converted dva->rad",
+    "max_dt_ms": 24.0,
+    "alpha": 0.5,
+    "seed": 20261216,
+    "train_subjects": 17,
+    "test_subjects": 7
+  },
+  "limitations": [
+    "gaze dva is eye-globe rotation, not ray direction; kappa-angle neglected (first-order approx, OPEN)",
+    "stimulus position reconstructed as zT*d(xT,yT) rel. cyclopean eye; per-eye parallax via cl*/cr* positions",
+    "zone edges certified for ball-trajectory |h| distribution; transfer to gaze deviations is an assumption (CONDITIONAL)",
+    "subject subset is a seeded sample, not the full corpus; results are NUMERIC on this ensemble"
+  ],
+  "occupancy": {
+    "n_samples": 3808841,
+    "occupied_states": 63,
+    "of": 64,
+    "H_joint_bits": 2.2556106259674427,
+    "H_L_bits": 1.234708838565644,
+    "H_R_bits": 1.2424618538325378,
+    "MI_LR_bits": 0.2215600664307389,
+    "top_states": [
+      0,
+      9,
+      8,
+      1,
+      18,
+      27,
+      45,
+      36,
+      12,
+      25
+    ]
+  },
+  "occupancy_by_task": {
+    "RAN": {
+      "n_samples": 1186620,
+      "occupied_states": 58,
+      "of": 64,
+      "H_joint_bits": 2.554553720498601,
+      "H_L_bits": 1.5160039263153648,
+      "H_R_bits": 1.5153200759514174,
+      "MI_LR_bits": 0.4767702817681809,
+      "top_states": [
+        0,
+        9,
+        1,
+        8,
+        27,
+        18,
+        45,
+        36,
+        2,
+        25
+      ]
+    },
+    "VRG": {
+      "n_samples": 709497,
+      "occupied_states": 39,
+      "of": 64,
+      "H_joint_bits": 1.982780005085165,
+      "H_L_bits": 0.9937060948655817,
+      "H_R_bits": 1.1372236156729627,
+      "MI_LR_bits": 0.14814970545337958,
+      "top_states": [
+        9,
+        0,
+        8,
+        1,
+        12,
+        4,
+        5,
+        14,
+        3,
+        13
+      ]
+    },
+    "PUR": {
+      "n_samples": 1912724,
+      "occupied_states": 61,
+      "of": 64,
+      "H_joint_bits": 2.0014708992373578,
+      "H_L_bits": 1.0386638941009143,
+      "H_R_bits": 1.0104129298959867,
+      "MI_LR_bits": 0.047605924759543505,
+      "top_states": [
+        0,
+        8,
+        1,
+        9,
+        24,
+        25,
+        2,
+        18,
+        49,
+        12
+      ]
+    }
+  },
+  "prediction": {
+    "persist": {
+      "accuracy": {
+        "mean": 0.8870445299860762,
+        "ci95": [
+          0.8581226500198117,
+          0.9155267641052021
+        ],
+        "n": 7
+      }
+    },
+    "marginal": {
+      "accuracy": {
+        "mean": 0.41985551833579265,
+        "ci95": [
+          0.2603935249613762,
+          0.5952579116637693
+        ],
+        "n": 7
+      },
+      "log_loss": {
+        "mean": 1.6556586684281362,
+        "ci95": [
+          1.6000897032287693,
+          1.7168161846122882
+        ],
+        "n": 7
+      }
+    },
+    "joint_markov": {
+      "accuracy": {
+        "mean": 0.8870445299860762,
+        "ci95": [
+          0.8581226500198117,
+          0.9155267641052021
+        ],
+        "n": 7
+      },
+      "log_loss": {
+        "mean": 0.44549846205013777,
+        "ci95": [
+          0.3595352355195608,
+          0.5336264127368482
+        ],
+        "n": 7
+      },
+      "macro_f1": {
+        "mean": 0.6203057230745833,
+        "ci95": [
+          0.5593359633620621,
+          0.6692891721065575
+        ],
+        "n": 7
+      }
+    },
+    "factored_markov": {
+      "accuracy": {
+        "mean": 0.8870445299860762,
+        "ci95": [
+          0.8581226500198117,
+          0.9155267641052021
+        ],
+        "n": 7
+      },
+      "log_loss": {
+        "mean": 0.4584178499391775,
+        "ci95": [
+          0.37546150402295264,
+          0.5427148950838397
+        ],
+        "n": 7
+      },
+      "macro_f1": {
+        "mean": 0.6203057230745833,
+        "ci95": [
+          0.5593359633620621,
+          0.6692891721065575
+        ],
+        "n": 7
+      }
+    },
+    "cont_persist": {
+      "accuracy": {
+        "mean": 0.8870412186351834,
+        "ci95": [
+          0.8581182551917879,
+          0.9155253942007869
+        ],
+        "n": 7
+      }
+    },
+    "cont_linear": {
+      "accuracy": {
+        "mean": 0.8220746567572549,
+        "ci95": [
+          0.7800194535181043,
+          0.8646395647426398
+        ],
+        "n": 7
+      }
+    },
+    "negative_control": {
+      "joint_markov_time_shuffled": {
+        "mean": 0.3710908085779222,
+        "ci95": [
+          0.28878873533689303,
+          0.4582245168956133
+        ],
+        "n": 7
+      },
+      "marginal_time_shuffled": {
+        "mean": 0.41985551833579265,
+        "ci95": [
+          0.2603935249613762,
+          0.5952579116637693
+        ],
+        "n": 7
+      },
+      "note": "shuffling s' within recordings destroys temporal pairing; joint Markov should fall toward the marginal-product level"
+    }
+  },
+  "prediction_change_only": {
+    "note": "metrics restricted to transitions with s' != s; persistence is identically 0 here by construction -- this is where predictive content beyond staying still is measured",
+    "predictors": {
+      "persist": {
+        "accuracy": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 7
+        }
+      },
+      "marginal": {
+        "accuracy": {
+          "mean": 0.28727639674423255,
+          "ci95": [
+            0.23741314307803538,
+            0.3379451468899344
+          ],
+          "n": 7
+        },
+        "log_loss": {
+          "mean": 1.6079616924027265,
+          "ci95": [
+            1.586624042376766,
+            1.632950726710286
+          ],
+          "n": 7
+        }
+      },
+      "joint_markov": {
+        "accuracy": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 7
+        },
+        "log_loss": {
+          "mean": 2.92745017730887,
+          "ci95": [
+            2.91585976968904,
+            2.9396592528528798
+          ],
+          "n": 7
+        }
+      },
+      "factored_markov": {
+        "accuracy": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 7
+        },
+        "log_loss": {
+          "mean": 2.9890423790234046,
+          "ci95": [
+            2.9542194888094113,
+            3.0267309802697984
+          ],
+          "n": 7
+        }
+      },
+      "cont_persist": {
+        "accuracy": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 7
+        }
+      },
+      "cont_linear": {
+        "accuracy": {
+          "mean": 0.14405721792449047,
+          "ci95": [
+            0.13714611955627734,
+            0.15258242907653505
+          ],
+          "n": 7
+        }
+      },
+      "joint_markov_gated": {
+        "accuracy": {
+          "mean": 0.5168446295965572,
+          "ci95": [
+            0.43015963452470884,
+            0.6152042458785952
+          ],
+          "n": 7
+        },
+        "log_loss": {
+          "mean": 0.9048467914317272,
+          "ci95": [
+            0.8928418020022938,
+            0.9197250143742821
+          ],
+          "n": 7
+        }
+      }
+    }
+  },
+  "status": {
+    "schema_encoding": "EXACT_CERTIFICATE",
+    "dataset_results": "NUMERIC",
+    "physiological_interpretation": "OPEN",
+    "note": "GazeBaseVR availability is not validation of Q6; claims limited to aggregate metrics above"
+  }
+}
