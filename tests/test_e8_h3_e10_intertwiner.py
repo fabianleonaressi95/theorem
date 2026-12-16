@@ -16,6 +16,8 @@ def test_exact_d6_e8_intertwiner_and_q6_corner_transport():
     result = run_audit()
     assert result["checks"]["integral_D6_to_E8_intertwiner_has_rank_six"]
     assert result["checks"]["algebraic_intertwiner_is_an_exact_isometry"]
+    assert result["U_tau_Gram_positive_definite_exact"] is True
+    assert result["tau_less_than_7_4_exact_certificate"] is True
     assert result["checks"]["all_64_Q6_corners_map_injectively_to_E8"]
     assert result["checks"]["Q6_map_preserves_the_exact_Euclidean_metric"]
     assert result["Q6_mapped_isometric_corner_count"] == 64
