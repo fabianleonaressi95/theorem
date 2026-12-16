@@ -21,6 +21,10 @@ Hess mostra inoltre che la fusione fuori dal piano orizzontale richiede aggiusta
 
 **Conseguenza:** la base matematica corretta per la cinematica è una coppia di rotazioni 3D, non sei coordinate cartesiane retiniche e non la quadrupla D6 già usata negli audit precedenti.
 
+### Aggiornamento 2026: formulazione binocular Listing
+
+Turski (2026), *Ab Initio Binocular Formulation of Listing's Law*, Journal of Eye Movement Research 19(3):56, DOI [10.3390/jemr19030056](https://doi.org/10.3390/jemr19030056), formula una cinematica binoculare che tiene conto delle asimmetrie degli assi ottici e scompone il cambiamento di postura in parte senza torsione e parte torsionale. Usa vettori di Rodrigues e discute vincoli binoculari, regola del mezzo angolo e non-commutatività delle sequenze di rotazioni. È un riferimento recente utile per la parametrizzazione e per il problema dei vincoli; non è una dimostrazione di una connessione di Cartan nella retina o nella scena.
+
 ## 2. Due modi torsionali binoculari: cycloversion e cyclovergence
 
 Van Rijn, Van der Steen & Collewijn (1992), *Visually induced cycloversion and cyclovergence*, Vision Research 32, 1875–1883, DOI [10.1016/0042-6989(92)90048-N](https://doi.org/10.1016/0042-6989(92)90048-N), confrontano movimenti torsionali con stimoli in fase e in opposizione di fase. Gli autori distinguono:
