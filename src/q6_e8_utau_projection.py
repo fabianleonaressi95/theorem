@@ -85,11 +85,12 @@ def exact_q6_utau_projection() -> dict[str, Any]:
         raise AssertionError("expected 16 projective lines with four Q6 preimages")
 
     # Cholesky maps the exact U_tau Gram metric to ordinary Euclidean R^3.
-    Gnum = np.array(G.evalf(30).tolist(), dtype=float)
+    phi = (1 + sp.sqrt(5)) / 2
+    Gnum = np.array(G.subs(TAU, phi).evalf(30).tolist(), dtype=float)
     C = np.linalg.cholesky(Gnum).T
     directions = np.empty((64, 3), dtype=float)
     for i, c in enumerate(exact_coords):
-        raw = C @ np.array(c.evalf(30), dtype=float).reshape(3)
+        raw = C @ np.array(c.subs(TAU, phi).evalf(30), dtype=float).reshape(3)
         directions[i] = raw / np.linalg.norm(raw)
 
     fiber_labels = np.zeros(64, dtype=int)
