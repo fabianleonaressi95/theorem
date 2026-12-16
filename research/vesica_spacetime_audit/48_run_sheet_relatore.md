@@ -49,3 +49,9 @@ table, the 49-sector explanation (slides 5–7), any evidence label.
       correction-sensitive claims.
 - [ ] If Q&A inside the 50-min slot: compress to 45 min via the cut
       ladder before slide 10; protect slides 6, 9, 17.
+- [ ] If asked about empirical validation: GazeBaseVR is an
+      *available* dataset with a defined protocol (issue #1424,
+      PR #1432, nota 51) — say "validation protocol exists and
+      first NUMERIC results are in", never "Q6 is validated".
+      First results: 63/64 joint states occupied; change-gated
+      Markov 0.517 acc vs 0.287 marginal on held-out subjects.
