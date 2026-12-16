@@ -273,10 +273,131 @@ needed to obtain a nontrivial Lorentzian action directly from the lattice.
 Coxeter relations, the two Galois-conjugate 3D intertwiners, the Q6 corner
 orbit decomposition, the equivariant embedding of the 64 corners into the
 E10 D6 parabolic, and the abstract A5 Lorentz representation.
-**OPEN:** a nontrivial Lorentzian action induced by an E10 subgroup on the
-specific Minkowski complement; a Q6-compatible cut-and-project window;
-and the relation of the H3 orbit split to the separate 1+7+7+49 grading.
+**Updated by §9:** a nontrivial Lorentzian action induced by an E10 Weyl
+subgroup is now obtained on an invariant 3+1 subspace using the E8 parabolic.
+The earlier D6 parabolic complement is still pointwise fixed.
+**OPEN:** explicit E10 simple-root words for the chosen H3 generators;
+a Q6-compatible cut-and-project window; and the relation of the H3 orbit
+split to the separate 1+7+7+49 grading.
 
 Reproduction:
 - python scripts/audit_h3_d6_q6_lorentzian.py
 - python -m pytest tests/test_h3_d6_q6_lorentzian.py -q
+
+
+## 9. A nontrivial E10-induced Lorentzian action via the E8 parabolic
+
+This closes the previous obstruction without changing or misidentifying the
+D6 parabolic complement. The key is to use a different finite parabolic
+subgroup of W(E10).
+
+### 9.1 The E8 parabolic inside II(9,1)
+
+With the E10 numbering used in the audit scripts, take the E8 simple-root
+nodes
+\[
+I_{E8}=[0,1,2,3,4,5,8,9].
+\]
+Let A be the 10-by-8 inclusion matrix of these simple-root basis vectors
+and S the E10 Gram matrix. The exact Gram matrix G8=A^TSA has leading
+principal minors
+\[
+(2,3,4,5,6,7,4,1)
+\]
+and determinant 1. Thus this is a positive-definite E8 root sublattice.
+
+An integral basis of its orthogonal complement is
+\[
+B=\begin{pmatrix}
+0&3\\0&6\\0&5\\0&4\\0&3\\0&2\\0&1\\1&0\\0&4\\0&2
+\end{pmatrix},
+\qquad A^TSB=0,
+\]
+with
+\[
+B^TSB=\begin{pmatrix}2&-1\\-1&0\end{pmatrix}.
+\]
+In particular
+\[
+t=B\binom{1}{2}
+=(6,12,10,8,6,4,2,1,8,4)^T,
+\qquad t^TSt=-2,
+\]
+is an explicit integral timelike vector orthogonal to the E8 parabolic.
+The E8 Weyl group therefore embeds in W(E10) and fixes t.
+
+### 9.2 H3 inside W(E8)
+
+Koca, Koc and Al-Barwani construct the noncrystallographic Coxeter group
+H4 as a subgroup of W(E8), giving its generators in the E8/icosian
+realization and displaying the two four-dimensional irreducible blocks:
+M. Koca, R. Koc, M. Al-Barwani, Noncrystallographic Coxeter group H4 in
+E8, J. Phys. A: Math. Gen. 34 (2001), 11201–11213,
+DOI: https://doi.org/10.1088/0305-4470/34/50/303.
+The first three simple generators of this H4 Coxeter system form its
+rank-three H3 parabolic subgroup (the 5--3 subdiagram).
+
+In the four-dimensional H4 reflection representation, the span U_H3 of
+those three simple roots is a positive-definite invariant 3-space; the
+orthogonal line in that block is fixed. The exact standard H3 reflection
+matrices used by the audit are defined by the simple roots
+\[
+\alpha_1=e_2,\quad
+\alpha_2=-\tfrac12((\tau-1)e_1+e_2+\tau e_3),\quad
+\alpha_3=e_3,
+\qquad \tau^2=\tau+1.
+\]
+They satisfy, exactly over Q(sqrt(5)),
+\[
+s_i^2=1,\quad(s_1s_2)^3=1,\quad
+(s_2s_3)^5=1,\quad(s_1s_3)^2=1.
+\]
+The exact matrix closure has 120 elements; its determinant +1 subgroup
+has 60 elements and is A5.
+
+### 9.3 The induced Minkowski sector
+
+The direct sum
+\[
+\boxed{M^{3,1}=U_{H3}\oplus\mathbb Rt}
+\]
+is invariant under this H3 subgroup of W(E8) subset W(E10). Its metric
+is the positive Euclidean metric on U_H3 and the negative norm on t,
+so its signature is exactly (3,1). In orthonormal coordinates the
+generators act as
+\[
+\widehat s_i=\begin{pmatrix}s_i&0\\0&1\end{pmatrix},
+\qquad \eta=\operatorname{diag}(1,1,1,-1).
+\]
+The audit verifies the Coxeter relations, the order 120/60 split, and
+widehat{s}_i^T eta widehat{s}_i=eta exactly. The even subgroup
+A5 preserves both spatial and time orientation, hence
+\[
+\boxed{A_5\hookrightarrow SO^+(3,1).}
+\]
+Its action on the projectivized future null cone is the icosahedral
+action on the celestial S2.
+
+This is now an E10-Weyl-induced action, not merely an abstract
+representation: the H3 subgroup is contained in the E8 parabolic Weyl
+group, itself contained in W(E10), and the timelike axis t is an explicit
+vector in the E10 lattice fixed by that subgroup. The nontrivial spatial
+3-space is inside the E8 root span.
+
+The distinction with §7 remains important: the earlier D6 parabolic
+subgroup fixes its own four-dimensional orthogonal complement pointwise.
+The new E8-parabolic construction instead supplies an invariant 3+1
+Minkowski subspace inside the E10 space. It does not claim that the
+D6 complement and this new Minkowski sector are the same subspace.
+
+Status: EXACT_CERTIFICATE for the E8 parabolic Gram matrix, its integral
+Lorentzian complement and timelike vector, the exact H3 reflection
+representation and its Lorentz extension. The H3-in-W(E8) inclusion is
+the published Koca–Koc–Al-Barwani construction, used as an explicit
+literature input. OPEN for writing the H3 generators as explicit words
+in the ten chosen E10 simple reflections and for coupling this
+Lorentzian sector equivariantly to the 64 labelled Q6 corners.
+
+Reproduction:
+- python scripts/audit_e8_h3_minkowski.py
+- python -m pytest tests/test_e8_h3_minkowski.py -q
