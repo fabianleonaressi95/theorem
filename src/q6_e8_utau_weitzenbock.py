@@ -18,6 +18,7 @@ import numpy as np
 from src.q6_d6_binocular import tangent_transport
 from src.q6_sheaf_vision import Q6BinocularSheaf, q6_edges
 from src.q6_weitzenbock import block_bochner_weitzenboeck, dense_sheaf_laplacian
+from src.q6_e8_utau_projection import exact_q6_utau_projection
 
 
 def _angles(direction: np.ndarray) -> tuple[float, float]:
@@ -79,3 +80,13 @@ def bochner_forman_report(sheaf: Q6BinocularSheaf) -> dict:
         "forman_max_abs": float(np.max(np.abs(dec.forman))),
         "orthogonal_connection_expected_forman_zero": True,
     }
+
+
+
+def build_exact_e8_utau_sheaf() -> tuple[Q6BinocularSheaf, dict, dict]:
+    """Build the spherical sheaf from the exact Q6--E8--U_tau map."""
+    projection = exact_q6_utau_projection()
+    sheaf, fiber_edges = projected_edge_data(
+        projection["directions"], projection["fiber_labels"]
+    )
+    return sheaf, fiber_edges, projection
