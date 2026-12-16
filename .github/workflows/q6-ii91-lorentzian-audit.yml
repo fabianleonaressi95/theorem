@@ -1,0 +1,25 @@
+name: Q6-II9,1 Lorentzian Coxeter audit
+
+on:
+  push:
+    branches:
+      - main
+      - research/q6-ii91-lorentzian-cut-project-audit
+  pull_request:
+    paths:
+      - "scripts/audit_ii91_e10_coxeter.py"
+      - "tests/test_ii91_e10_coxeter.py"
+      - "docs/research/Q6_II91_LORENTZIAN_CUT_PROJECT_AUDIT.md"
+      - ".github/workflows/q6-ii91-lorentzian-audit.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip sympy pytest
+      - run: python scripts/audit_ii91_e10_coxeter.py
+      - run: python -m pytest tests/test_ii91_e10_coxeter.py -q
