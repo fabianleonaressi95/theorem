@@ -61,3 +61,36 @@ I terzili cambiano anche la distribuzione spaziale dei punti: perciò le statist
 - \`EXACT_CERTIFICATE\`: algebra di Q6 e dimensione astratta 49.
 - \`NUMERIC\`: diagnostiche sul reticolo sintetico comune.
 - \`OPEN\`: interpretazione fisiologica, varietà continua, raggiungibilità ecologica delle 64 coppie e generalizzazione a dati reali.
+
+
+## Risultato numerico del reticolo fissato
+
+Esecuzione deterministica del protocollo (10.625 punti, terzili da
+3.542 / 3.542 / 3.541 punti). I valori sono diagnostiche sintetiche,
+non dati oculari umani.
+
+| Regime | `|δ|` mediana (rad) | C1 supporto /64 | C1 H (bit) | C1 rango centrato /49 | C6 supporto /64 | C6 rango /49 |
+|---|---:|---:|---:|---:|---:|---:|
+| Bassa disparità | 0.004867 | 12 | 3.1681 | 11 | 16 | 15 |
+| Intermedia | 0.012564 | 12 | 2.8241 | 11 | 12 | 11 |
+| Alta disparità | 0.031053 | 12 | 2.9480 | 11 | 16 | 15 |
+
+Intervalli di (|δ|): bassa 0.000106–0.009301 rad;
+intermedia 0.009301–0.015621 rad; alta 0.015621–0.129647 rad.
+
+**Esito principale:** per la codifica canonica C1, il supporto congiunto
+resta 12/64 in tutti e tre i terzili e il rango centrato resta 11/49.
+L'entropia non è monotona (3.1681 → 2.8241 → 2.9480 bit). Quindi
+questo audit non mostra un aumento della dimensione identificabile
+con la disparità nel campionamento considerato.
+
+**Sensibilità C6:** supporto e rango seguono 16/15 → 12/11 → 16/15,
+anch'essi non monotoni. Questo risultato è inoltre condizionato dalla
+soglia (e_1), quindi non sostituisce C1.
+
+La conclusione non è che la copertura piena sia impossibile: la griglia
+e la distribuzione spaziale dei terzili non sono un disegno fattoriale
+che isoli disparità, eccentricità e profondità. La domanda scientifica
+resta aperta; il prossimo passo corretto è un campionamento controllato
+che vari separatamente profondità e posizione retinica, seguito da
+dati binoculari reali.
