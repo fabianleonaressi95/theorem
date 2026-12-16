@@ -26,9 +26,9 @@ def coxeter_from_gram(gram: sp.Matrix, order: list[int]) -> sp.Matrix:
 
 
 def d6_gram() -> sp.Matrix:
-    # D6 diagram: 0--1--2--3--4, with branch 5 attached to 2.
+    # D6 diagram: 0--1--2--3, with terminal branches 4 and 5 at node 3.
     g = 2 * sp.eye(6)
-    for i, j in [(0, 1), (1, 2), (2, 3), (3, 4), (2, 5)]:
+    for i, j in [(0, 1), (1, 2), (2, 3), (3, 4), (3, 5)]:
         g[i, j] = g[j, i] = -1
     return g
 
