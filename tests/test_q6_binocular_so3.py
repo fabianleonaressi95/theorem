@@ -7,6 +7,8 @@ from src.q6_binocular_so3 import (
     exp_so3,
     log_so3,
     matrix_to_quaternion,
+    ocular_torsion,
+    binocular_torsion_modes,
     q6_pair_index,
     q6_pair_sector,
     quaternion_to_matrix,
@@ -85,3 +87,29 @@ def test_q6_pair_partition_is_exactly_1_7_7_49():
 def test_q6_pair_rejects_invalid_eye_zones(left, right):
     with pytest.raises(ValueError):
         q6_pair_index(left, right)
+
+
+def test_ocular_torsion_about_calibrated_visual_axis():
+    angle = 0.37
+    assert ocular_torsion(exp_so3((0.0, 0.0, angle))) == pytest.approx(angle)
+
+
+def test_ocular_torsion_uses_calibrated_axis_not_fixed_global_z():
+    angle = -0.42
+    rotation = exp_so3((angle, 0.0, 0.0))
+    assert ocular_torsion(rotation, (1.0, 0.0, 0.0)) == pytest.approx(angle)
+    assert ocular_torsion(rotation, (0.0, 0.0, 1.0)) == pytest.approx(0.0)
+
+
+def test_cycloversion_and_cyclovergence_modes():
+    modes = binocular_torsion_modes(
+        exp_so3((0.0, 0.0, 0.30)), exp_so3((0.0, 0.0, 0.10)))
+    assert modes.left == pytest.approx(0.30)
+    assert modes.right == pytest.approx(0.10)
+    assert modes.cycloversion == pytest.approx(0.20)
+    assert modes.cyclovergence == pytest.approx(0.10)
+
+
+def test_binocular_torsion_rejects_zero_visual_axis():
+    with pytest.raises(ValueError):
+        ocular_torsion(exp_so3((0.0, 0.0, 0.1)), (0.0, 0.0, 0.0))
