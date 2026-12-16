@@ -290,6 +290,24 @@ def run(zip_path, seed, out_path, limit=None):
             np.eye(128) - (0.9 / lamF if lamF > 1e-12 else 0.0) * Fm)
         wb["learned"]["forman_lambda_min"] = float(eigF[0])
         wb["learned"]["forman_lambda_max"] = float(eigF[-1])
+        # decisive controls (PR #1444 mandate): F is block-diagonal,
+        # so its own-state feature depends ONLY on the local cochain.
+        # cochain_raw = unfiltered transported disparity (same 2-dim
+        # capacity, zero sheaf structure); forman_perm = F with the
+        # 64 state blocks randomly permuted (same block norms and
+        # spectrum, destroyed state assignment).
+        filts["cochain_raw"] = np.eye(128)
+        rng4 = np.random.default_rng(seed + 23)
+        vperm = rng4.permutation(64)
+        P = np.zeros((128, 128))
+        for new_i, old_i in enumerate(vperm):
+            P[2 * new_i:2 * new_i + 2, 2 * old_i:2 * old_i + 2] = \
+                np.eye(2)
+        F_perm = P @ Fm @ P.T
+        filts["forman_perm"] = (
+            np.eye(128)
+            - (0.9 / lamF if lamF > 1e-12 else 0.0) * F_perm)
+        wb["learned"]["forman_perm_seed"] = seed + 23
     sph_sheaf = build_spherical_q6_sheaf(frames)
     wb["spherical"] = {
         "curvature_energy": sph_sheaf.curvature_energy(),
@@ -350,6 +368,7 @@ def run(zip_path, seed, out_path, limit=None):
     m5_base, m5_acc, m5_ll = {}, {}, {}
     m5_diff, m5_diff_shared = [], []
     m5_diff_bochner, m5_diff_forman = [], []
+    m5_diff_raw, m5_diff_fperm = [], []
     loco_acc = {}
     sector_stats = {}
     coh_js, gate_bce = [], []
@@ -421,10 +440,16 @@ def run(zip_path, seed, out_path, limit=None):
                 acc_b = acc_v
             elif nm == "learned_forman":
                 acc_f = acc_v
+            elif nm == "cochain_raw":
+                acc_raw = acc_v
+            elif nm == "forman_perm":
+                acc_fp = acc_v
         m5_diff.append(acc_l - acc_b2)
         m5_diff_shared.append(acc_ls - acc_b2)
         m5_diff_bochner.append(acc_b - acc_b2)
         m5_diff_forman.append(acc_f - acc_b2)
+        m5_diff_raw.append(acc_raw - acc_b2)
+        m5_diff_fperm.append(acc_fp - acc_b2)
 
         Fl = np.hstack([Fte, sf_cache["learned"]])
         for sec_name, Wl in loco_W.items():
@@ -579,6 +604,22 @@ def run(zip_path, seed, out_path, limit=None):
                     gb.bootstrap_ci(m5_diff_bochner),
                 "paired_diff_learned_forman_minus_base":
                     gb.bootstrap_ci(m5_diff_forman),
+                "paired_diff_cochain_raw_minus_base":
+                    gb.bootstrap_ci(m5_diff_raw),
+                "paired_diff_forman_perm_minus_base":
+                    gb.bootstrap_ci(m5_diff_fperm),
+                "frac_positive_subjects": {
+                    "learned": float(np.mean(np.array(m5_diff) > 0)),
+                    "learned_shared": float(
+                        np.mean(np.array(m5_diff_shared) > 0)),
+                    "learned_bochner": float(
+                        np.mean(np.array(m5_diff_bochner) > 0)),
+                    "learned_forman": float(
+                        np.mean(np.array(m5_diff_forman) > 0)),
+                    "cochain_raw": float(
+                        np.mean(np.array(m5_diff_raw) > 0)),
+                    "forman_perm": float(
+                        np.mean(np.array(m5_diff_fperm) > 0))},
                 "model_map": "M6_connection = learned_bochner "
                              "(Bochner part B of L_F = B + F); "
                              "M7_connection_plus_curvature = "
