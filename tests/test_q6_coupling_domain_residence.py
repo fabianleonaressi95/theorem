@@ -28,8 +28,9 @@ def test_expanded_domains_preserve_midpoints_and_widen_intervals():
     "canonical", "axis_swapped", "polar_octants"
 ])
 def test_each_partition_has_exactly_eight_labels(partition):
-    h = np.linspace(-1.2, 1.2, 257)
-    v = np.sin(np.linspace(-np.pi, np.pi, 257)) * 0.8
+    axis = np.linspace(-1.2, 1.2, 33)
+    hh, vv = np.meshgrid(axis, axis)
+    h, v = hh.ravel(), vv.ravel()
     labels = zone_labels(h, v, partition)
     assert labels.shape == h.shape
     assert set(np.unique(labels)).issubset(set(range(8)))
