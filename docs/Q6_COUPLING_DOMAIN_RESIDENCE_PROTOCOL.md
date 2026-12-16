@@ -29,7 +29,7 @@ Each eye has exactly eight labels, so each binocular product has 64 states:
 
 1. **Canonical:** four absolute-horizontal bands crossed with vertical sign.
 2. **Axis-swapped:** four absolute-vertical bands crossed with horizontal sign.
-3. **Polar octants:** eight equal angular sectors in the tangent ((h,v))-plane.
+3. **Polar octants:** eight equal angular sectors in the tangent `(h,v)` plane.
 
 For each partition, the audit records left-only, right-only, both-eye and single-eye transition rates, transition counts, and the same four-way (V_0,V_L,V_R,V_M) ANOVA projection energies on the 64-state product.
 
@@ -79,7 +79,7 @@ The canonical mono-eye rate changes only modestly across the tested joint expans
 
 ### Residence-path diagnostic
 
-At factor 1.0, the standardized indirect product (a b=-0.00366), with 95% bootstrap CI ([-0.01920,0.00690]); both component paths include zero, and direct-coefficient attenuation is about 0.6% (CI also includes zero). At factors 1.25 and 2.0 the indirect-product intervals exclude zero, with estimated attenuation about 3.3% and 6.4%; at factor 1.5 the interval again includes zero. The direct (v_{z0}) coefficient remains large in magnitude throughout.
+At factor 1.0, the standardized indirect product `a*b = -0.00366`, with 95% bootstrap CI `[-0.01920, 0.00690]`; both component paths include zero, and direct-coefficient attenuation is about 0.6% (CI also includes zero). At factors 1.25 and 2.0 the indirect-product intervals exclude zero, with estimated attenuation about 3.3% and 6.4%; at factor 1.5 the interval again includes zero. The direct `vz0` coefficient remains large in magnitude throughout.
 
 **Conclusion:** boundary residence is a plausible partial pathway in some expanded boxes, but the pattern is not consistent enough to establish mediation. The (v_{z0}) association is not explained away by the measured dwell fraction.
 
@@ -87,9 +87,7 @@ At factor 1.0, the standardized indirect product (a b=-0.00366), with 95% bootst
 
 Across all four domains, the three encodings yield similar (V_0,V_L,V_R,V_M) energy profiles (approximately 1.59%, 11.02–11.04%, 11.02–11.04%, and 76.32–76.38%). The mono-eye rate is more encoding-sensitive: polar-octant values are lower than canonical values, especially at factor 2.0 (0.8583% vs 1.0817%); the axis-swapped control is also generally lower.
 
-A crucial algebraic limitation: **the dimensions (1+7+7+49) are forced by any eight-state-per-eye product**,
-`\(\mathbb R^8=\mathbf 1\oplus\mathbf 1^\perp\)` and
-`\(\mathbb R^8\otimes\mathbb R^8=(1\otimes1)\oplus(7\otimes1)\oplus(1\otimes7)\oplus(7\otimes7)\)`.
+A crucial algebraic limitation: **the dimensions `1+7+7+49` are forced by any eight-state-per-eye product**: `R^8 = 1 ⊕ 7`, hence `R^8 ⊗ R^8 = (1⊗1) ⊕ (7⊗1) ⊕ (1⊗7) ⊕ (7⊗7)`.
 Therefore equal-cardinality partition controls cannot establish that this dimension split is uniquely Q6-specific. What they test is whether the *measured transition statistics and projection energies* are sensitive to the chosen encoding.
 
-**Overall status:** NUMERIC synthetic-model robustness within the tested parameter domains. The data support a stable broad ANOVA profile, modest partition dependence of mono-eye event rates, and only conditional evidence for a boundary-residence pathway. They do not prove a universal or physiological (1+7+7+49) law.
+**Overall status:** NUMERIC synthetic-model robustness within the tested parameter domains. The data support a stable broad ANOVA profile, modest partition dependence of mono-eye event rates, and only conditional evidence for a boundary-residence pathway. They do not prove a universal or physiological `1+7+7+49` law.
