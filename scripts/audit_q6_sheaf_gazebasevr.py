@@ -34,10 +34,18 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "scripts"))
 
 import audit_gazebasevr_q6 as gb  # noqa: E402
+import audit_q6_d6_sheaf_benchmark as d6base  # noqa: E402
+from src.q6_d6_binocular import (  # noqa: E402
+    build_spherical_q6_sheaf, tangent_transport,
+)
 from src.q6_dynamic_sheaf import (  # noqa: E402
     Q6DynamicSheaf, one_hot, sheaf_energy, softmax_ce_fit,
     softmax_ce_probs, temperature_scale,
 )
+from src.q6_learned_binocular_sheaf import (  # noqa: E402
+    fit_edge_restrictions, learned_sheaf_laplacian,
+)
+from src.q6_sheaf_vision import Q6BinocularSheaf  # noqa: E402
 
 OUT_DEFAULT = REPO / "audits" / "Q6_SHEAF_GAZEBASEVR.json"
 
@@ -76,6 +84,56 @@ def state_only_inputs(zl, zr, zl_prev, zr_prev):
     x_left = onehot(zL), x_right = onehot(zR), prev likewise."""
     return (one_hot(zl, 8), one_hot(zr, 8),
             one_hot(zl_prev, 8), one_hot(zr_prev, 8))
+
+
+# ---------------------------------------------------------------------
+# M5 -- authentic sheaf (control 4): stalks, restriction maps,
+# coboundary delta_F, L_F = delta_F^T delta_F on the Q6 complex.
+# ---------------------------------------------------------------------
+def state_frames(fc, q):
+    """Per-state mean cyclopean (h,v) angles from transition features.
+
+    fc columns: hL,vL,hR,vR (radians). Returns 64 (h,v) frames with
+    global-mean fallback for unvisited states (same convention as the
+    D6 benchmark's fit_state_frames)."""
+    hc = 0.5 * (fc[:, 0] + fc[:, 2])
+    vc = 0.5 * (fc[:, 1] + fc[:, 3])
+    sh = np.bincount(q, weights=hc, minlength=64)
+    sv = np.bincount(q, weights=vc, minlength=64)
+    cnt = np.bincount(q, minlength=64)
+    gh, gv = float(hc.mean()), float(vc.mean())
+    frames = [(float(sh[i] / cnt[i]) if cnt[i] else gh,
+               float(sv[i] / cnt[i]) if cnt[i] else gv)
+              for i in range(64)]
+    return frames
+
+
+def build_cochains(fc, q, frames):
+    """(n,128) sheaf cochains: at each sample's state block, the
+    binocular disparity (dh,dv) parallel-transported from the
+    cyclopean observation frame to the state frame (spherical LC
+    transport, src.q6_d6_binocular.tangent_transport)."""
+    n = len(q)
+    C = np.zeros((n, 128), dtype=float)
+    for i in range(n):
+        hc = 0.5 * (fc[i, 0] + fc[i, 2])
+        vc = 0.5 * (fc[i, 1] + fc[i, 3])
+        dh = fc[i, 2] - fc[i, 0]
+        dv = fc[i, 3] - fc[i, 1]
+        ((a, b), (c, d)) = tangent_transport((hc, vc), frames[q[i]])
+        C[i, 2 * q[i]] = a * dh + b * dv
+        C[i, 2 * q[i] + 1] = c * dh + d * dv
+    return C
+
+
+def sheaf_block_features(C, q, filt):
+    """Sheaf-filtered cochain restricted to each sample's own state
+    block: returns (n,2). filt is a (128,128) matrix (I - tau*L_F)."""
+    F = C @ filt.T
+    out = np.zeros((len(q), 2))
+    for i in range(len(q)):
+        out[i] = F[i, 2 * q[i]:2 * q[i] + 2]
+    return out
 
 
 def acc_ll_rows(P, y):
@@ -176,17 +234,89 @@ def run(zip_path, n_subjects, seed, out_path):
     logits_tr = model.next_logits(xL[ch_idx], xR[ch_idx], q[ch_idx])
     T_cal, _ = temperature_scale(logits_tr, qn[ch_idx])
 
+    # ---- M5 authentic sheaf (control 4) -------------------------------
+    # Stalks R^2 on the 64 Q6 vertices; cochain = disparity transported
+    # to per-state frames; L_F = delta_F^T delta_F for three transports:
+    # flat graph, spherical LC (frames from train), learned diagonal
+    # restrictions (fit on train change rows only -- PR #1430 object).
+    fc_tr = np.hstack([xL, xR])
+    frames = state_frames(fc_tr, q)
+    filt_graph = np.eye(128) - d6base.TAU * d6base.laplacian_matrix(
+        Q6BinocularSheaf.flat())
+    filt_sph = np.eye(128) - d6base.TAU * d6base.laplacian_matrix(
+        build_spherical_q6_sheaf(frames))
+    fc_ch = np.hstack([xL[ch_idx], xR[ch_idx]])
+    C_ch = build_cochains(fc_ch, q[ch_idx], frames)
+    lparams = fit_edge_restrictions(
+        C_ch, np.arange(len(ch_idx)), regularization=0.05)
+    L_learned = learned_sheaf_laplacian(lparams)
+    lam = float(np.linalg.eigvalsh(L_learned)[-1])
+    tau_l = 0.9 / lam if lam > 1e-12 else 0.0
+    filt_learned = np.eye(128) - tau_l * L_learned
+    filts = {"graph": filt_graph, "spherical": filt_sph,
+             "learned": filt_learned}
+
+    # internal train/val split of change rows: temperature is fitted
+    # on validation rows only, never on test (reviewer requirement)
+    rng3 = np.random.default_rng(seed + 11)
+    ch_perm = rng3.permutation(len(ch_idx))
+    n_val = max(1, int(0.15 * len(ch_perm)))
+    val_rows, fit_rows = ch_perm[:n_val], ch_perm[n_val:]
+    q_fit_idx = q[ch_idx][fit_rows]
+    qn_fit = qn[ch_idx][fit_rows]
+    qn_val = qn[ch_idx][val_rows]
+    Fbase_fit = Q6DynamicSheaf._trans_features_static(
+        xL[ch_idx][fit_rows], xR[ch_idx][fit_rows], q_fit_idx)
+    Fbase_val = Q6DynamicSheaf._trans_features_static(
+        xL[ch_idx][val_rows], xR[ch_idx][val_rows],
+        q[ch_idx][val_rows])
+    sf_tr = {nm: sheaf_block_features(C_ch[fit_rows], q_fit_idx, f)
+             for nm, f in filts.items()}
+    sf_v = {nm: sheaf_block_features(C_ch[val_rows],
+              q[ch_idx][val_rows], f) for nm, f in filts.items()}
+
+    def fit_ce_variant(extra_fit, extra_val):
+        Ff = np.hstack([Fbase_fit, extra_fit])
+        Fv = np.hstack([Fbase_val, extra_val])
+        W = softmax_ce_fit(Ff, qn_fit, l2=1e-4, epochs=40,
+                           lr=0.05, batch=8192, seed=seed)
+        Tv, _ = temperature_scale(Fv @ W, qn_val)
+        return W, Tv
+
+    W_base, T_base = fit_ce_variant(
+        np.zeros((len(fit_rows), 0)), np.zeros((len(val_rows), 0)))
+    W_m5 = {}
+    for nm in filts:
+        W_m5[nm] = fit_ce_variant(sf_tr[nm], sf_v[nm])
+
     def sector_of(states):
         a, b = states // 8, states % 8
         return np.where((a == 0) & (b == 0), "1",
                np.where(b == 0, "7_L",
                np.where(a == 0, "7_R", "49")))
 
+    # leave-one-sector-out ablation on the LEARNED-sheaf features
+    sec_fit = sector_of(q_fit_idx)
+    loco_W = {}
+    for sec_name in ("1", "7_L", "7_R", "49"):
+        keepm = sec_fit != sec_name
+        if keepm.sum() < 1000:
+            continue
+        Ff = np.hstack([Fbase_fit[keepm], sf_tr["learned"][keepm]])
+        loco_W[sec_name] = softmax_ce_fit(
+            Ff, qn_fit[keepm], l2=1e-4, epochs=40, lr=0.05,
+            batch=8192, seed=seed)
+
     m4 = {"accuracy": [], "log_loss": [], "coherence_js": [],
           "gate_bce": []}
     m4s = {"accuracy": [], "log_loss": []}
     m4ce = {"accuracy": [], "log_loss": []}
     m4t = {"accuracy": [], "log_loss": []}
+    m5_base = {}          # subj -> (acc, ll) base CE val-calibrated
+    m5_acc = {}           # variant -> [acc per subject]
+    m5_ll = {}            # variant -> [ll per subject]
+    m5_diff = []          # paired learned-sheaf minus base-CE acc
+    loco_acc = {}         # sector -> [acc per subject]
     sector_stats = {}   # sector -> {"M3": [correct,total], "M4": [...]}
     all_test_states = []
     for k in test_keys:
@@ -224,6 +354,43 @@ def run(zip_path, n_subjects, seed, out_path):
         acc_t, ll_t = acc_ll_rows(Pt, yt)
         m4t["accuracy"].append(acc_t)
         m4t["log_loss"].append(ll_t)
+        # ---- M5 sheaf variants (control 4), val-calibrated protocol --
+        fc_te = np.hstack([aL[m], aR[m]])
+        C_te = build_cochains(fc_te, xt_state, frames)
+        Fbase_te = Q6DynamicSheaf._trans_features_static(
+            aL[m], aR[m], qq[m])
+        # base CE head (same fit/val protocol as M5)
+        Zb = Fbase_te @ W_base / T_base
+        Zb -= Zb.max(1, keepdims=True)
+        Eb = np.exp(Zb)
+        Pb = Eb / Eb.sum(1, keepdims=True)
+        acc_b2, ll_b2 = acc_ll_rows(Pb, yt)
+        m5_base[k] = (acc_b2, ll_b2)
+        sf_cache = {}
+        for nm, (Wv, Tv) in W_m5.items():
+            sf = sheaf_block_features(C_te, xt_state, filts[nm])
+            sf_cache[nm] = sf
+            Fv = np.hstack([Fbase_te, sf])
+            Zv = Fv @ Wv / Tv
+            Zv -= Zv.max(1, keepdims=True)
+            Ev = np.exp(Zv)
+            Pv = Ev / Ev.sum(1, keepdims=True)
+            acc_v, ll_v = acc_ll_rows(Pv, yt)
+            m5_acc.setdefault(nm, []).append(acc_v)
+            m5_ll.setdefault(nm, []).append(ll_v)
+            if nm == "learned":
+                acc_l = acc_v
+        # paired per-subject difference: learned sheaf vs base CE
+        m5_diff.append(acc_l - acc_b2)
+        # leave-one-sector-out (accuracy only; temperature irrelevant)
+        Fl = np.hstack([Fbase_te, sf_cache["learned"]])
+        for sec_name, Wl in loco_W.items():
+            Zl = Fl @ Wl
+            Zl -= Zl.max(1, keepdims=True)
+            El = np.exp(Zl)
+            Pl = El / El.sum(1, keepdims=True)
+            acc_lc, _ = acc_ll_rows(Pl, yt)
+            loco_acc.setdefault(sec_name, []).append(acc_lc)
         # per-sector breakdown (control 2): pooled correct/total
         sec = sector_of(xt_state)
         # M3 gated markov on same rows
@@ -305,6 +472,30 @@ def run(zip_path, n_subjects, seed, out_path):
                     "log_loss": gb.bootstrap_ci(m4t["log_loss"]),
                     "temperature": T_cal,
                 },
+            },
+            "sheaf_m5_control4": {
+                "protocol": "identical split/features; M5 = base CE "
+                            "head + 2 sheaf-filtered disparity coords "
+                            "at own state block; L_F = delta^T delta "
+                            "for graph/spherical/learned transports; "
+                            "temperature fitted on internal "
+                            "validation rows only",
+                "base_ce_valcal": {
+                    "accuracy": gb.bootstrap_ci(
+                        [v[0] for v in m5_base.values()]),
+                    "log_loss": gb.bootstrap_ci(
+                        [v[1] for v in m5_base.values()]),
+                },
+                "variants": {
+                    nm: {"accuracy": gb.bootstrap_ci(m5_acc[nm]),
+                         "log_loss": gb.bootstrap_ci(m5_ll[nm])}
+                    for nm in m5_acc},
+                "paired_diff_learned_minus_base":
+                    gb.bootstrap_ci(m5_diff),
+                "loco_sector_ablation_learned": {
+                    sec: gb.bootstrap_ci(v) for sec, v in
+                    loco_acc.items()},
+                "learned_tau": tau_l,
             },
             "sector_breakdown_change_only": {
                 s: {m: (v[0] / v[1] if v[1] else None)
