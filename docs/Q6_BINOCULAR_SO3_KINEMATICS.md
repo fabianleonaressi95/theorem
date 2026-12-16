@@ -70,3 +70,26 @@ This module only combines already-defined per-eye zone labels. It does **not** i
 5. exhaustive Q6 index coverage and the (1+7+7+49) partition.
 
 The tests certify the implementation's declared algebra, not a physiological model.
+
+
+## 7. Calibrated ocular torsion: swing-twist extraction
+
+For each eye, let Q_i be the measured orientation change from a calibrated reference, represented in the declared reference/body-frame convention, and let a_i be that eye's calibrated visual-axis direction in the same frame. For a normalized quaternion q=(w,v), the twist factor is obtained by projecting its vector part onto a_i:
+
+\\[
+q_{\\rm twist}\\propto (w,(v\\cdot a_i)a_i),\\qquad
+\\tau_i=2\\operatorname{atan2}(v\\cdot a_i,w).
+\\]
+
+The signed angle is returned in [-pi,pi]. The pi branch and a pure 180-degree swing orthogonal to the axis require explicit branch/singularity handling. This is a swing-twist decomposition, not a component read from a rotation vector and not a frame-independent physiological measurement.
+
+With both eyes' positive torsion signs calibrated to the same external convention, define
+
+\\[
+\\tau_{\\rm cv}=(\\tau_L+\\tau_R)/2,\\qquad
+\\tau_{\\rm cg}=(\\tau_L-\\tau_R)/2.
+\\]
+
+Here cycloversion (cv) is the conjugate/common component and cyclovergence (cg) the differential component. If a data source defines the right-eye positive direction oppositely, convert its sign before applying these formulas. These two scalars are the torsional projection of each eye's orientation change, not the full six-dimensional midpoint/relative coordinates.
+
+**Status:** EXACT_CERTIFICATE for the stated swing-twist projection and modal arithmetic under the declared convention; physiological validity on a dataset remains CONDITIONAL on calibration, coordinate-frame metadata, and measurement quality.
