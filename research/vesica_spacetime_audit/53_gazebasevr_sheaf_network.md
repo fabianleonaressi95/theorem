@@ -165,6 +165,65 @@ new parameters — the filters derive from the same `L_F`):
 Numbers pending the full-corpus run; the 24-subject JSON will be
 regenerated with the same script.
 
+### Full-corpus results (407 participants, n = 122 held-out)
+
+`audits/Q6_SHEAF_GAZEBASEVR_FULL.json` — participant-level split
+(285 train / 122 test), streaming driver, identical model
+protocols. ~2.85M pooled change-transition rows in the sector
+breakdown.
+
+| Model | Change-only acc | log-loss |
+|---|---|---|
+| marginal | 0.284 | 1.654 |
+| gated Markov M3 | 0.521 | 0.941 |
+| M4 ridge | 0.553 | 3.712 |
+| M4s state-only | 0.521 | 3.726 |
+| M4 softmax-CE | 0.637 | 0.921 |
+| base CE (val-cal) | 0.636 | 0.893 |
+| + graph sheaf | 0.657 | 0.884 |
+| + spherical sheaf | 0.657 | 0.884 |
+| + learned sheaf | 0.664 | 0.881 |
+| + direction-shared | 0.667 | 0.879 |
+| **+ Bochner/connection (M6)** | **0.658** | **0.884** |
+| **+ Forman/curvature block** | **0.679** | **0.873** |
+
+**Paired per-subject diffs vs base CE (n = 122, all CIs exclude 0):**
+learned **+0.028** [+0.025, +0.031]; shared **+0.031** [+0.028,
++0.034]; Bochner **+0.022** [+0.020, +0.025]; **Forman +0.043**
+[+0.039, +0.047] — the block-diagonal "curvature" part alone
+outperforms the full `L_F`. Honest caveat: F is *indefinite*
+(λ ∈ [−2.96, +6.52], 29 negative eigenvalues), so the filter
+`I−τF` is a feature map, not a diffusion; and F being
+block-diagonal means this gain may be local per-state information
+rather than relational — the sheaf-geometry interpretation stays
+`OPEN`.
+
+**Per-task (VRG/PUR/RAN, n = 122 each):** ordering identical on all
+three tasks — M5_shared > M5_learned > base CE > M4ce > M3. PUR is
+easiest (base 0.686 → M5 0.716), VRG hardest (0.590 → 0.625), RAN
+middle (0.603 → 0.633). Sheaf gain replicates across tasks
+(+0.028 to +0.034 paired) — no task hides the effect.
+
+**Sector breakdown (full data):** unlike the 24-ensemble, M4 > M3
+now in *all four* sectors (sector 1: 0.550 vs 0.494) — the
+sector-49 concentration was a small-sample artifact; continuous
+features help everywhere, most in 49 (0.647 vs 0.382 at n=24;
+0.532 vs 0.482 at full scale — the gap narrows with data).
+
+**Weitzenböck diagnostics (NUMERIC):** `L_F = B + F` reconstruction
+error = 0.0 (`EXACT_CERTIFICATE` for the identity). B is PSD
+(λ_min ≈ 0). Learned transports are far from isometric
+(scale 2.06 ± 0.71); mean square-holonomy deviation 0.97, max 8.4 —
+substantial gauge curvature, consistent with F carrying signal.
+Spherical transports remain near-degenerate (graph ≡ spherical).
+
+**Status:** `NUMERIC` on the full corpus — sheaf-structured
+features add +2.8 to +4.3 accuracy points over identical-input
+baselines (paired per-subject means, CIs exclude zero), robust
+across tasks. Still not physiological validation; the Forman-block
+result in particular needs the geometric interpretation settled
+before any curvature claim.
+
 ## What this does and does not show
 
 - Does: the scaffold pipeline runs end-to-end on real GazeBaseVR
@@ -189,5 +248,7 @@ regenerated with the same script.
    transports); LOCO shows sector 1 dominates predictable mass,
    49 hardest. Restrictions and CE weights fit on fit rows only;
    temperature on validation only; paired unit = 7 held-out subjects.
-5. Full-corpus run (407 participants) — **next**, with the same
-   protocol; then per-subject paired stats at scale.
+5. ~~Full-corpus run~~ — **done**: 407 participants, participant-level
+   split, per-task metrics, paired diffs, M6/M7 ablations, Weitzenböck
+   diagnostics. Open: geometric interpretation of the Forman block;
+   non-orthogonal transports; presentation material update.
