@@ -21,7 +21,7 @@ A global one-form is obtained by matching its tangential trace:
 =
 (-P_S\sin\theta+Q_S\cos\theta).
 \]
-There is no tangential two-form trace on a one-dimensional boundary.
+There is no tangential two-form trace on a one-dimensional boundary. The southern chart is assigned the opposite local orientation; top-form coefficient vectors are converted to one common global orientation by a minus sign on the southern block.
 
 ## 2. Exact finite trace constraints
 
