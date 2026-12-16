@@ -89,11 +89,13 @@ In particular, this is not yet a global resolution of the T164 three-branch junc
 
 ## 5. Next exact obligations
 
-1. Choose and publish a spanning tree and the 240 square words.
-2. Specify the 240 attaching curves and integer framings algorithmically; verify their words in \(\pi_1(H_1)\).
-3. Compute the boundary 3-manifold and its homology for the chosen framed link.
-4. Determine whether the 160 triple 3-faces can be represented by compatible 3-handle attaching spheres, and whether the 60 four-cells can be represented by 4-handle attachments.
-5. Only after these steps, transport the T164 quaternionic lift and T165 \(SL(2,\mathbb C)\) data to the resolved interfaces and construct independent Cartan coframe/connection fields.
+1. **G1 constructed:** the explicit PL boundary atlas is in `docs/research/Q6_G1_PL_BOUNDARY_ATLAS.md`, with a standard-library exact combinatorial audit and tests. It realizes \\(\\partial H_1\\cong\\#^{129}(S^1\\times S^2)\\) using 1032 vertices and 267546 tetrahedra.
+2. **H1-G2a constructed:** an explicit embedded rank-129 graph spine in the G1 boundary, with a deterministic dual-BFS tree, 258 boundary ports, 129 tube arcs, and exact expansion/read-back of all 240 T168 words (see `docs/research/Q6_H1_G2A_EMBEDDED_GRAPH_SPINE.md`).
+3. **H1-G2b open:** perturb the 240 graph walks inside a fixed regular neighborhood to obtain 240 embedded, pairwise-disjoint polygonal circles and certify exact word read-back.
+4. **H1-G3 open:** construct a reference normal trivialization and compute the 240 framing winding classes. Do not assign arbitrary zero framings.
+5. **H1-G4 open:** compute the post-surgery boundary and integral homology, using only well-defined linking/intersection pairings.
+6. Determine whether the 160 triple 3-faces can be represented by compatible 3-handle attaching spheres, and whether the 60 four-cells can be represented by 4-handle attachments.
+7. Only after these steps, transport the T164 quaternionic lift and T165 \\(SL(2,\\mathbb C)\\) data to the resolved interfaces and construct independent Cartan coframe/connection fields.
 
 ## 6. Classification
 
@@ -105,5 +107,7 @@ In particular, this is not yet a global resolution of the T164 three-branch junc
 T167 is deliberately a first manifold carrier and not a claim that the full Q6 4-skeleton has become a 4-manifold.
 
 ## 7. Explicit combinatorial input — T168
+
+The geometric ambient boundary is now fixed by G1: see `docs/research/Q6_G1_PL_BOUNDARY_ATLAS.md`. G1 supplies a finite PL triangulation of \\(Y=\\partial H_1\\), a deterministic orientation, 129 labelled tubes, and the handle-to-generator label convention. It does not yet supply the 240 attaching curves or framings.
 
 The formerly abstract phrase "take the square attaching words" is now made deterministic in T168. The lexicographic breadth-first tree rooted at vertex 0, the 129 oriented chord generators, and all 240 cyclic square words are specified algorithmically. The exact rational audit returns rank 129 and kernel rank 111. T168 does not choose geometric attaching curves or framings; those remain genuine geometric data, not consequences of the word list.
