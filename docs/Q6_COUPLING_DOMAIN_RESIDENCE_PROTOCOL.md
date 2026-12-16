@@ -9,7 +9,7 @@
 This follow-up separates three possible sources of the observed (1+7+7+49) organization:
 
 1. **Parameter-box dependence:** does the mono-eye event rate and the ANOVA profile persist when all ten parameter intervals are expanded jointly?
-2. **Boundary residence:** does the fraction of flight samples near canonical angular boundaries statistically account for some of the association between initial vertical velocity (v_{z0}) and mono-eye events?
+2. **Boundary residence:** does the fraction of flight samples near canonical angular boundaries statistically account for some of the association between initial vertical velocity `vz0` and mono-eye events?
 3. **Partition dependence:** do the results persist under equal-cardinality alternatives to the canonical per-eye partition?
 
 The parent model functions (`simulate`, `observables`, `lhs`, `boot`, and the certified angular edges) are imported unchanged. No redefinition of the physical model or parent metrics is made.
@@ -39,10 +39,10 @@ Equal cardinality does not imply equal area under the empirical observation dist
 
 For each domain, standardized linear path coefficients are reported for:
 
-- (v_{z0}ightarrow) boundary residence;
+- (v_{z0}→) boundary residence;
 - boundary residence (ightarrow) canonical mono-eye event rate, adjusted for (v_{z0});
 - total and direct (v_{z0}) coefficients;
-- product (a b) and direct-coefficient attenuation.
+- product `a*b` and direct-coefficient attenuation.
 
 Trajectory bootstrap intervals quantify sampling variability. This is a **descriptive mediation diagnostic**, not causal mediation: the design is observational over jointly sampled parameters, residence is measured from the same simulated trajectory, and unmeasured model dependencies remain.
 
