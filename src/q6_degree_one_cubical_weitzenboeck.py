@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from itertools import combinations
 import numpy as np
 
-from src.q6_sheaf_vision import Q6BinocularSheaf, q6_edges, q6_squares
+from src.q6_sheaf_vision import Q6BinocularSheaf, q6_edges, q6_squares, rot
 from src.q6_weitzenbock import block_bochner_weitzenboeck
 
 
@@ -76,9 +76,10 @@ def covariant_coboundaries_degree_0_1(
                 # target lo and reverse its orientation.
                 oriented_from_canonical = -_transport(sheaf, a, b)
                 sign = 1.0
-            block = prefix_to_base @ oriented_from_canonical
+            edge_to_base = prefix_to_base @ _transport(sheaf, b, a)
+            block = edge_to_base @ oriented_from_canonical
             d1[2*fi:2*fi+2, 2*ei:2*ei+2] += block
-            prefix_to_base = prefix_to_base @ _transport(sheaf, b, a)
+            prefix_to_base = edge_to_base
 
         # Closing edge v3->v0: its target is already the face basepoint.
         a, b = path[3], path[0]
