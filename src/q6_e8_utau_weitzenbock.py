@@ -78,6 +78,7 @@ def bochner_forman_report(sheaf: Q6BinocularSheaf) -> dict:
         "operator_min_eigenvalue": float(np.linalg.eigvalsh(dec.operator).min()),
         "forman_fro": float(np.linalg.norm(dec.forman, ord="fro")),
         "forman_max_abs": float(np.max(np.abs(dec.forman))),
+        "square_holonomy_energy": float(sheaf.curvature_energy()),
         "orthogonal_connection_expected_forman_zero": True,
     }
 
