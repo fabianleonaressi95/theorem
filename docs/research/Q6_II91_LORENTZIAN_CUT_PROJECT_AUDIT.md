@@ -53,3 +53,39 @@ Run: python scripts/audit_ii91_e10_coxeter.py
 Run: python -m pytest tests/test_ii91_e10_coxeter.py -q
 
 The script uses SymPy. Exact lattice and Coxeter identities are separated from the floating-point eigenvalue-location diagnostic.
+
+
+## 6. Exact comparison: D6 versus E10 Coxeter generators
+
+A second audit constructs the finite D6 Coxeter element from the D6 Dynkin diagram
+(three arms of lengths 3, 1, 1) and compares it with the E10 Coxeter element
+used above. It obtains the exact D6 characteristic polynomial
+\[
+\chi_{D6}(x)=(x+1)^2\Phi_{10}(x)
+=(x+1)^2(x^4-x^3+x^2-x+1),
+\]
+and verifies \(C_{D6}^{10}=I\), \(C_{D6}^{5}\ne I\).
+
+For the E10 element, exact polynomial gcd calculations give
+\[
+\gcd(\chi_{E10}(x),x^{10}-1)=1,
+\qquad
+\gcd(\chi_{E10}(x),x^{30}-1)=1.
+\]
+Therefore none of the E10 Coxeter eigenvalues is a 10th or 30th root of unity.
+In particular, no invariant restriction of this E10 element can be conjugate
+to the selected finite D6 Coxeter generator (nor to a finite order-30 Coxeter
+generator) as a linear operator: the minimal polynomial of a restriction
+would still have to divide the full characteristic polynomial, while a
+finite-order restriction has only roots of unity as eigenvalues.
+
+**Scope:** this is a precise obstruction to identifying these particular
+Coxeter generators. It does not rule out an embedding of W(D6) or H3 through
+a different subgroup/action, an intertwiner involving another E10 element,
+or a Q6 Boolean-module map into the internal space.
+
+Reproduction:
+- `python scripts/audit_d6_e10_coxeter_obstruction.py`
+- `python -m pytest tests/test_d6_e10_coxeter_obstruction.py -q`
+
+Classification: `EXACT_CERTIFICATE` for the characteristic-polynomial gcd obstruction.
