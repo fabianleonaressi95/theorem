@@ -26,8 +26,10 @@ def durer_label(i: int, j: int, k: int, ell: int) -> int:
     """Sudbery's affine-binary labelling, returning the original 1..16."""
     a = j ^ k ^ ell ^ 1
     b = i ^ k ^ ell ^ 1
-    c = i ^ j ^ ell ^ 1
-    d = i ^ j ^ k ^ 1
+    # Reconstructed from the displayed 4x4 array. The last two output
+    # coordinates are the reverse of the natural (k, ell) order.
+    c = i ^ j ^ k ^ 1
+    d = i ^ j ^ ell ^ 1
     return 8 * a + 4 * b + 2 * c + d + 1
 
 
@@ -87,7 +89,18 @@ def affine_magic_flat_sums(n: int) -> list[int]:
     sums = []
     for direction in directions:
         for coset in affine_cosets(direction, n):
-            sums.append(sum(even_dim_label(x, n) for x in coset))
+            if n == 4:
+                # x = i + 2j + 4k + 8ell; use Dürer's actual cell labels.
+                labels = (
+                    durer_label(
+                        (x >> 0) & 1, (x >> 1) & 1,
+                        (x >> 2) & 1, (x >> 3) & 1,
+                    )
+                    for x in coset
+                )
+            else:
+                labels = (even_dim_label(x, n) for x in coset)
+            sums.append(sum(labels))
     return sums
 
 
