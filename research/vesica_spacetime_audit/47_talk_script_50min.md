@@ -194,6 +194,14 @@ highlighted.
 > plane, and one of the most studied finite geometries. This is
 > *incidence* geometry: the structure is which points lie on which lines.
 >
+> Nel nostro programma, la scelta delle tre coordinate è un passaggio
+> distinto dalla costruzione di Fano. La nuova verifica propone, per
+> ciascun occhio, due segni angolari e un predicato di appartenenza
+> alla sfera della vesica. Una volta fissate le tre coordinate, i sette
+> vettori non nulli generano il piano di Fano per la regola algebrica
+> z=x+y modulo due. La Fano è quindi una struttura dell'algebra
+> binaria, non un disegno nascosto nella vesica.
+>
 > Do not confuse it with the cube: the same eight elements also form the
 > vertices of a cube, equipped with a *metric* — Hamming distance counts
 > how many bits differ between two states. Same eight objects, two
@@ -229,6 +237,12 @@ and the product count; the choice of K'un is a convention, labelled as such.
 
 **On screen:** the 8×8 grid; rows = left channel, columns = right channel;
 cell (0,0) marked as reference; the 7×7 mixed block outlined.
+**Nota a piè di pagina:** «Due coordinate di T, due funzioni
+diverse: la codifica a zone `{band_hi(|h|), band_lo(|h|), sgn(v)}`
+è quella usata nella pipeline delle traiettorie; il completamento
+vesica `{sgn(h_E), sgn(v_E), b_E(P)}` è una nuova proposta
+geometrica da validare — non sostituire l'una con l'altra nei
+risultati dinamici già ottenuti.»
 
 **Script (~540 words):**
 > Now the construction that gives the name of the programme. Q-six is the
@@ -522,63 +536,73 @@ the talk's epistemic firewall slide.
 
 ---
 
-## Slide 10 — The Vesica: an exact construction, not a generator (27:00–30:00)
+## Slide 10 — La vesica: da supporto metrico a completamento binario (27:00–30:00)
 
-**On screen:** two congruent circles, common chord L; two spheres,
-intersection circle in the radical plane. Caption: "exact Euclidean
-construction — a candidate *geometric* source, not the origin of T or Q6".
+**On screen:** due sfere congruenti centrate nei due punti oculari
+(E_L, E_R) con raggio R=|F−E_E|; la loro intersezione (la vesica)
+evidenziata e, separatamente, le due regioni di appartenenza alle
+sfere. Accanto: `C1_sphere: b_E(P) = 1{|P−E_E| ≤ R}`. Didascalia:
+"costruzione euclidea esatta — fornisce un predicato geometrico,
+non un generatore di T, Fano o Q6".
 
-**Script (~400 words):**
-> Now we cross to the other side of the map: the continuous geometry that
-a discrete code might encode. The Vesica Piscis is the common region of
-> two congruent circles. Its chord length is exact: two times the square
-> root of R-squared minus d-squared over four — where R is the common
-> radius and d the centre separation. At the symmetric case d equals R,
-> the chord is root-three times R: the equilateral triangle appears for
-> free, which is why this construction has attracted geometers for
-> millennia.
+**Script (~430 parole):**
+> La vesica piscis è la regione comune a due sfere congruenti,
+> centrate nei due punti di osservazione. La costruzione geometrica
+> è esatta. Ma dobbiamo distinguere due domande: quanti punti
+> canonici produce la geometria e quale informazione binaria
+> possiamo estrarre da essa.
 >
-> Lift to spheres: two equal spheres intersect in a circle lying in the
-> radical plane — the plane midway between the centres, perpendicular to
-> the centre line. Same formula, one dimension up: the chord becomes a
-> diameter.
+> I lavori precedenti hanno stabilito un limite preciso: la
+> costruzione Vieth–Müller fornisce quattro punti canonici, non
+> sette. Non possiamo quindi ottenere direttamente il piano di
+> Fano dalla figura, né identificare la Tetraktys con una
+> configurazione Fano.
 >
-> Why start here? Two reasons. First, it is the simplest non-trivial
-> *bicircular* geometry — and binocular vision is bicircular: two
-> viewpoints, two projection directions, one reconstructed point.
-> Second, historically it is the natural bridge between circle and lens —
-> the vesica *is* a lens shape, which is suggestive for an organ whose
-> entire job is to be a lens.
+> La nuova verifica cambia il problema. Non chiediamo più alla
+> vesica di generare sette punti. Le chiediamo se possa fornire un
+> osservabile binario distinto per ciascun occhio.
 >
-> The discipline, once more: this is an exact construction. It does
-> **not** generate the Fano plane, the alphabet T, or Q6 — despite the
-> beauty of the picture and the temptation of the numerology. It is a
-> candidate geometric *source* for the observation stratum, nothing
-> more. The next slide gives that stratum its real content: the exact
-> geometry of two eyes.
+> Il candidato più semplice è l'appartenenza alla sfera di
+> fissazione:
 >
-> A historical note that belongs here, because it explains the appeal.
-> The vesica appears across traditions — in medieval cathedral geometry,
-> in constructions attributed to Renaissance artists, in the metaphor of
-> the "vesica piscis", the fish's bladder. Its chord-to-radius ratio at
-> the symmetric case is root-three — an algebraic number of degree two,
-> constructible with ruler and compass, unlike the cube root of two or
-> the plastic number we will meet later. That constructibility is why it
-> rewards formalization: everything about it is exact, and the exactness
-> can be audited line by line.
+> b_E(P) = 1{|P−E_E| ≤ R},   R = |F−E_E|.
 >
-> One more reason the vesica earns its place in this story specifically:
-> it is the simplest shape that is *defined by two centres*. The whole
-> binocular apparatus — two eyes, one baseline, one reconstructed point —
-> is a two-centre construction. The vesica is the two-centre motif in
-> its purest form, which is why it keeps appearing whenever this
-> programme reaches for a geometric emblem.
+> È un predicato geometrico senza una soglia aggiunta: per ogni
+> occhio, dice se il punto osservato appartiene o meno alla sua
+> sfera di riferimento.
+>
+> L'audit ha confrontato otto candidati. I predicati condivisi,
+> come disparità, Panum, appartenenza all'orottero e profondità,
+> non distinguono i due canali. Due altri candidati apparentemente
+> specifici per occhio sono invece complementari: misurano lo
+> stesso grado di libertà con segno opposto. Il candidato C1
+> supera questa degenerazione mediante testimoni geometrici
+> analitici.
+>
+> A questo punto possiamo affiancare il bit C1 a due coordinate
+> angolari binarie per occhio. Otteniamo così una codifica a tre
+> bit, cioè un alfabeto di otto etichette per canale. Da qui la
+> costruzione algebrica di Fano e del prodotto Q6 segue
+> esattamente.
+>
+> Ma attenzione al confine: l'esistenza geometrica del bit è
+> certificata nel modello; che il sistema visivo lo utilizzi come
+> osservabile neurale, e che la sottile regione di differenza sia
+> psicofisicamente risolvibile, resta aperto. E una misura onesta:
+> sull'ensemble di prova vicino alla fissazione, le coppie
+> congiunte (T_L, T_R) realizzate sono una frazione delle 64 —
+> i due canali sono troppo correlati per riempire il prodotto.
+> La vesica non disegna Fano: fornisce un predicato geometrico
+> che può entrare in un completamento binario.
 
-**Transition cue:** *"Two circles are suggestive; two eyes have an exact
-reference geometry of their own."*
+**Transition cue:** *"Due sfere danno un bit; due occhi danno la
+geometria esatta della visione binoculare."*
 
-**Evidence note:** formulas `EXACT`; non-generation of T/Fano/Q6 stated
-explicitly (note 46 §6, item on Vesica/Eisenstein).
+**Evidence note:** quattro punti canonici `EXACT` (PR #1352);
+C1_sphere canonico, eye-specific, senza soglia — `NUMERIC` su
+griglia + witness analitici; copertura congiunta (T_L,T_R)
+12/64 su ensemble vicino-alla-fissazione — `NUMERIC`, copertura
+piena OPEN; uso fisiologico del bit OPEN (nota 50, PR #1427).
 
 ---
 
@@ -943,6 +967,9 @@ derivation.
 | Q6→dynamics | transition code | trajectory ID | predictive law | OPEN | independent ensembles |
 | Q6↔Fibonacci | encodings | injectivity | group law | OPEN | canonical map? |
 | C60↔A5 | bijection | set structure | interpretation | EXACT/OPEN | physical test |
+| Vesica→bit per occhio | b_E(P)=1{|P−E_E|≤R} | appartenenza alla sfera di riferimento | distanza esatta e posizione interna | geometrico esatto nel modello | validazione psicofisica |
+| Tre bit→T | (sgn h, sgn v, b_E) | tre etichette binarie | valori angolari e metrici | esatto come codifica; scelta fisiologica aperta | confronto con mappa zona→T |
+| T→Fano→Q6 | somma in F₂³, prodotto | incidenza e partizione 1+7+7+49 | geometria euclidea diretta | CERTIFICATO ESATTO | copertura congiunta 64 stati |
 
 **Script (~140 words):**
 > Here is the whole talk compressed into its method. Every arrow we
@@ -954,10 +981,12 @@ derivation.
 > This table is the deliverable. Not a unified theory — an *audited*
 > pathway, where every claim knows its evidence level.
 >
-> Read it as a research programme, not a scoreboard. Two rows are exact
-> certificates; three are numerical findings on declared ensembles; two
-> are genuinely open — the predictive dynamics and the canonical
-> Fibonacci law — and one is an interpretation question. The point is
+> Read it as a research programme, not a scoreboard. Some rows are
+> exact certificates — including the new algebraic completion from
+> three bits to Fano and Q6; some are numerical findings on declared
+> ensembles; some — the predictive dynamics, the canonical Fibonacci
+> law, the meaning of A-five, the physiological status of the vesica
+> bit — are open. The point is
 > not that we have solved the pipeline; it is that we can now say,
 > for every stage, precisely how far the evidence reaches.
 
