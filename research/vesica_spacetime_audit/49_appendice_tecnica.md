@@ -145,7 +145,28 @@ From `13_architettura_vieth_muller.md` / `BINOCULAR_VIETH_MULLER_BRIDGE`:
 - **No** cut-and-project window, quasicrystal, or Q6 map —
   parallel branch only.
 
-## J. PR-by-PR status table (as of 17 Dec 2026)
+## J. GazeBaseVR empirical validation (PR #1432, note 51)
+
+- Archive verified: MD5 `048c04b00fd64347375cc8d37b451a22`
+  matches the official Figshare record (DOI
+  10.6084/m9.figshare.21308391); full CRC PASS; 5020 recordings,
+  407 unique participants, tasks VRG/PUR/VID/TEX/RAN at 250 Hz.
+- Protocol: certified zone→T map applied unchanged to per-eye
+  deviation-from-stimulus; joint states `t_L·8+t_R` from paired
+  samples only; participant-held-out split; baselines =
+  persistence, marginal product, factored Markov, continuous
+  persistence/linear; negative control = time-shuffle.
+- First NUMERIC results (24-subject seeded ensemble, 3.8M
+  transitions): 63/64 joint states occupied; MI(L,R)=0.22 bit;
+  joint Markov log-loss 0.446 vs factored 0.458 vs marginal
+  1.656; on change-only transitions the change-gated Markov
+  reaches accuracy 0.517 / log-loss 0.905 vs marginal 0.287 /
+  1.608. VID/TEX excluded (no stimulus channel).
+- Status: dataset results `NUMERIC`; physiological validation
+  `OPEN`. GazeBaseVR is an *available* validation dataset —
+  it has not validated Q6.
+
+## K. PR-by-PR status table (as of 17 Dec 2026)
 
 | PR | Subject | Headline status |
 |----|---------|-----------------|
@@ -162,6 +183,7 @@ From `13_architettura_vieth_muller.md` / `BINOCULAR_VIETH_MULLER_BRIDGE`:
 | #1402/#1403 | eccentricity / XYZ-vs-zones | NUMERIC / FALSE_NONINJECTIVE |
 | #1406–#1410 | D6 spherical disparity + sheaf series | EXACT feature; NUMERIC benchmarks; no sheaf gain |
 | #1413 | GazeBaseVR ingestion | protocol only |
+| #1432 | GazeBaseVR × Q6 validation | provenance EXACT; NUMERIC results; OPEN physiology |
 | #1414 | C60 native cell complex + sheaf | EXACT complex; learning OPEN |
 | #1415 | celestial 64-cell grid | EXACT construction |
 | #1417–#1419 | Zernike Gram/stiffness/Hodge masses | EXACT_CERTIFICATE; transfer OPEN |
