@@ -79,7 +79,7 @@ The program also checks that exactly 86 four-element subsets of ({1,\ldots,16}) 
 
 ```bash
 python scripts/audit_durer_q4_q6_magic_flats.py
-python -m unittest tests.test_durer_q4_q6_magic_flats -v
+python -m unittest discover -s tests -p 'test_durer_q4_q6_magic_flats.py' -v
 ```
 
 The audit is dependency-free and uses exact integer and GF(2) operations.
