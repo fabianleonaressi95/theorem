@@ -7,6 +7,7 @@ on the parent branch.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -180,7 +181,7 @@ def summarize_partitions(rows: list[dict], seed: int) -> dict:
     return result
 
 
-def run() -> dict:
+def run(factors: tuple[float, ...] = DOMAIN_FACTORS) -> dict:
     result = {
         "metadata": {
             "title": "Q6 coupling expanded-domain, boundary-residence and partition audit",
@@ -189,7 +190,7 @@ def run() -> dict:
             "model_functions": "imports existing simulate/observables/EDGES/boot unchanged",
             "seeds": list(SEEDS),
             "trajectories_per_seed_per_domain": N_TRAJ,
-            "domain_factors": list(DOMAIN_FACTORS),
+            "domain_factors": list(factors),
             "boundary_tolerance_rad": EDGE_TOL_RAD,
             "partitions": {
                 "canonical": "four absolute-horizontal bands crossed with vertical sign",
@@ -206,7 +207,7 @@ def run() -> dict:
         },
         "domains": {},
     }
-    for factor in DOMAIN_FACTORS:
+    for factor in factors:
         bounds = expanded_params(factor)
         domain_key = f"x{factor:g}"
         domain = {
@@ -263,11 +264,19 @@ def run() -> dict:
               domain["pooled_seed_summary"]["boundary_residence_union"]["mean"],
               flush=True)
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n",
-                   encoding="utf-8")
-    print("wrote", OUT)
+    output_path = (
+        OUT.with_name(f"Q6_COUPLING_DOMAIN_RESIDENCE_x{factors[0]:g}.json")
+        if len(factors) == 1 else OUT
+    )
+    output_path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n",
+                           encoding="utf-8")
+    print("wrote", output_path)
     return result
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--factor", type=float, choices=DOMAIN_FACTORS,
+                        help="run one expansion factor (used by the CI matrix)")
+    args = parser.parse_args()
+    run((args.factor,) if args.factor is not None else DOMAIN_FACTORS)
