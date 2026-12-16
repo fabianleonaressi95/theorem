@@ -92,7 +92,9 @@ def reflection(root: list[Q]):
     out = eye(3)
     for i in range(3):
         for j in range(3):
-            out[i][j] = qsub(out[i][j], (2*root[i][0]*root[j][0], 2*root[i][1]*root[j][0] + 2*root[i][0]*root[j][1] + 2*root[i][1]*root[j][1]))
+            # Compute 2 * (a+b*tau) * (c+d*tau) in Q[tau]/(tau^2-tau-1).
+            product = qmul(root[i], root[j])
+            out[i][j] = qsub(out[i][j], (2*product[0], 2*product[1]))
     return out
 
 
@@ -158,6 +160,9 @@ def run_audit():
     dets = [det3(g) for g in group.values()]
     orientation_preserving = sum(d == ONE for d in dets)
     orientation_reversing = sum(d == q(-1) for d in dets)
+    all_group_elements_orthogonal = all(
+        mm(transpose(g), g) == identity for g in group.values()
+    )
 
     # The invariant Lorentzian subspace is U_H3 (positive 3-space)
     # plus the E8-orthogonal timelike vector. In orthonormal coordinates
@@ -186,6 +191,7 @@ def run_audit():
         "chosen_timelike_vector_is_orthogonal_to_E8": (a.T*s*timelike) == sp.zeros(8, 1),
         "H3_Coxeter_relations_exact_over_Q_sqrt5": relations,
         "H3_matrix_group_has_order_120": len(group) == 120,
+        "all_120_H3_matrices_are_exactly_orthogonal": all_group_elements_orthogonal,
         "orientation_preserving_subgroup_has_order_60": orientation_preserving == 60,
         "orientation_reversing_coset_has_order_60": orientation_reversing == 60,
         "H3_Lorentz_extensions_preserve_eta_and_fix_time_axis": all(lorentz_checks),
