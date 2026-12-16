@@ -5,7 +5,7 @@ u<v. For each oriented square (v0,v1,v2,v3), the covariant curl transports
 each edge value back to v0 along the preceding boundary path. Consequently
 D1 D0 is the square holonomy defect, not zero for a curved connection.
 
-This is a finite-dimensional discrete connection construction (Q6 degree-one audit: corrected face-base transport, generic curvature, and norm identity). Its
+This is a finite-dimensional discrete connection construction (Q6 degree-one audit: corrected face-base transport, generic curvature, norm identity, and corrected tests). Its
 Bochner--Forman block split is an operator identity; it is not by itself
 Cartan curvature or a continuum Weitzenboeck theorem.
 """
