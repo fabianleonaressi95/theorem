@@ -1,6 +1,6 @@
 # Q6 degree-one covariant cubical Weitzenboeck audit
 
-**Status:** implementation and numerical audit candidate; exact combinatorial incidence counts; no Cartan identification claimed.
+**Status (2026-12-16):** focused CI passed (run [#49893131251](https://github.com/fabianleonaressi95/theorem/actions/runs/49893131251)); 4 tests passed and the reproducible audit completed. Numerical values are committed in `audits/Q6_DEGREE_ONE_CUBICAL_WEITZENBOECK.json`. No Cartan identification claimed.
 
 ## Construction
 
@@ -56,3 +56,24 @@ This verifies the underlying face/cube incidence bookkeeping. It is **not** a co
 python -m unittest tests.test_q6_degree_one_cubical_weitzenboeck
 python scripts/audit_q6_degree_one_cubical_weitzenboeck.py
 ```
+
+## Verified numerical outcome (CI run #49893131251)
+
+For the flat connection:
+- \(\|D_1D_0\|_F=0\), and the aggregate face-holonomy defect is 0.
+- \(\Delta_1\) has minimum eigenvalue approximately 2.
+- The block decomposition reconstructs exactly to floating-point output (reported residual 0); the Forman remainder is nonzero, with minimum eigenvalue 2.
+
+For the deterministic generic curved edge connection:
+- \(\|D_1D_0\|_F=16.909960478653595\).
+- The aggregate face-holonomy defect has the same Frobenius norm; the independently checked difference is 0 at reported precision.
+- \(\lambda_{\min}(\Delta_1)=1.5847625203072726\), while the Bochner part has minimum eigenvalue 1.203980994865491.
+- The Forman remainder is indefinite: minimum eigenvalue -2.0404365167625587. This is a concrete warning against identifying the Forman block with a positive curvature tensor.
+
+In both cases, the matrices have dimensions \(D_0:384\times128\), \(D_1:480\times384\), and \(\Delta_1:384\times384\). The exact combinatorial count is 240 square faces, 160 cubes and 960 face/cube incidences; every square belongs to four 3-cubes and every 3-cube has six square facets.
+
+## What this establishes — and what it does not
+
+The face operator is now internally consistent: its covariant composition \(D_1D_0\) agrees in norm with the independently evaluated square-holonomy defect. This validates the chosen degree-zero-to-one discrete covariant curl for the tested orthogonal connections.
+
+It does **not** establish a full degree-one Weitzenboeck identity in the differential-geometric sense, a covariant Bianchi identity on 3-cells, or an identification with Cartan curvature/torsion. In particular, the face/cube incidence count is only combinatorial. The non-abelian lattice Bianchi construction with basepoint conjugations and orientation ordering remains **OPEN**.
