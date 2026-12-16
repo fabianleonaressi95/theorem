@@ -252,7 +252,7 @@ def run_audit() -> dict:
     # gives a strict positive lower bound for the first two and zero
     # for the third; strict tau<7/4 makes the third strictly positive.
     tau_upper = sp.Rational(7, 4)
-    tau_upper_certificate = sp.Rational(25, 4) > 5
+    tau_upper_certificate = bool(sp.Rational(25, 4) > 5)
     minor_lower_bounds = [
         sp.Rational(6, 5) - sp.Rational(2, 5) * tau_upper,
         sp.Rational(3, 5) - sp.Rational(1, 5) * tau_upper,
@@ -263,7 +263,7 @@ def run_audit() -> dict:
         reduce_q((3 - TAU) / 5),
         reduce_q((14 - 8*TAU) / 25),
     ]
-    u_gram_positive_exact = (
+    u_gram_positive_exact = bool(
         u_gram_minors == expected_u_gram_minors
         and tau_upper_certificate
         and all(value >= 0 for value in minor_lower_bounds)
