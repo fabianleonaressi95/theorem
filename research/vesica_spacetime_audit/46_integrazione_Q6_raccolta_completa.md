@@ -177,3 +177,55 @@ Use **18 slides**, not 16 overloaded slides and not one slide per topic:
 ### Rehearsal acceptance test
 
 The talk is ready only when a timed rehearsal lands at 48–50 minutes without skipping the derivation of the 49 block; a listener can explain the three strata and at least one explicit bridge; and every claim on the slides has an evidence label and a traceable source in the research register or relevant PR.
+
+## 9. Issue #1424 revision — flow audit and change log (17 Dec 2026)
+
+The 18-slide running order in §8 was audited for narrative jumps and
+early concepts before scripting. Fixes are implemented in
+`47_talk_script_50min.md`; the presenter aid is
+`48_run_sheet_relatore.md`; displaced detail is in
+`49_appendice_tecnica.md`.
+
+### Flow problems found → fixes applied
+
+| # | Problem in the §8 sequence | Fix in the script |
+|---|---------------------------|-------------------|
+| F1 | Slide 3 plants the ball at minute 3 but it returns only at 43:00 — risk of a dangling thread | Explicit plant-and-return promise on slide 3 ("returns at minute forty-three"); callback opening on slide 15 |
+| F2 | Cubical topology/FEEC/Hodge (22–27 min) precedes observation geometry — audience lacks the reason a discrete calculus matters | Slide 8 reframed as "the alphabet needs a calculus": motivated by the change/dynamics question, explicitly labelled machinery-not-claim; slide 9 is the dedicated epistemic firewall |
+| F3 | Vesica at 27–30 min follows the whole discrete core and can read as a non-sequitur (or worse, as "Vesica generates Q6") | Slide 10 explicitly motivated as stratum C — the continuous geometry a code might encode — with the non-generation statement on-slide |
+| F4 | Slides 13–14 (Fibonacci, C60/A5) risk a "catalogue of bridges" feel | Unified under one question — "does the Q6 alphabet resonate with other exact discrete structures?" — with the negative/positive contrast as the takeaway |
+| F5 | Parallel-branches slide can become a laundry list | Three fenced lanes, one status line each, zero arrows into Q6; "methodological, not ontological" unification stated |
+| F6 | Bridge-audit slide needs the recurring navigation, not a new diagram | Three-strata map recurs on slides 4, 9, 11, 16, 17; slide 17 compresses the 7-field bridge template (source/target/map/preserved/lost/status/next test) into one table |
+| F7 | Closing must end on programme, not on "unification achieved" | Slide 18 ends with three takeaways + three falsifiable tests; the three final questions kept on screen |
+| F8 | Notation order: F₂³, PG(2,2)/Fano vs Hamming, K'un, ANOVA, FEEC, horopter/Panum all needed first-use definitions | Each is defined at first use in slides 4–11; LMS/metamerism deliberately kept out of the main talk (appendix only) to protect the 50-minute budget |
+| F9 | 49-sector is the most correction-sensitive content; must not be rushed or cut | Slides 5–7 carry it across 11 minutes; slide 6 is the talk's only full derivation; both required caveats (function space ≠ event census; 49 is largest, not residual) spoken verbatim |
+| F10 | Timing realism unverified | Word budgets assigned per slide at ~135 wpm; measured scripted text ≈ 6,000 words ≈ 44 min speech + ~5 min transitions/pauses ≈ 49 min total — labelled estimate pending rehearsal; five-step cut ladder documented in the run sheet |
+
+### Change log
+
+- `47_talk_script_50min.md` — new: complete 18-slide script with
+  spoken text, word budgets, verbatim transition cues, evidence notes.
+- `48_run_sheet_relatore.md` — new: one-page timeline, per-slide
+  objective/cue/cut, five-step cut ladder, pre-talk checklist.
+- `49_appendice_tecnica.md` — new: displaced technical detail
+  (cubical counts, GL(3,2) refinement caveat, Vesica/Eisenstein,
+  VM/Panum parameters, Zernike–Hodge certificates, D6 sheaf results,
+  Q6 dynamics summary, Fibonacci obstruction, Minkowski lattice,
+  PR status table, CI note).
+- `45_deck_unificato_baldi_guadagnuolo.md` — unchanged content;
+  superseded for the 50-minute format by note 47 (header pointer
+  added).
+- This note — §9 added; §8 running order remains the timing
+  authority.
+
+### Claims audit spot-check (issue requirement 6)
+
+Every slide's evidence note in note 47 was checked against the
+status labels: Q6 = encoding not predictive dynamics (slides 5, 9,
+15); 49 ≠ measured physiological sector (slides 5–7); seven Zernike
+modes = selected not canonical (slide 12); VM horopter ≠ Panum
+tolerance (slide 11); Fibonacci–Q6 maps non-canonical (slide 13);
+C60–A5 bijection exists, interpretation OPEN (slide 14); Minkowski–
+Eisenstein, holography/Orch OR, PSU–Anti-Twin = parallel branches,
+not consequences (slides 13–16). No OPEN result is presented as
+established.

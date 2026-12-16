@@ -1,6 +1,11 @@
 # Unified presentation — scientific deck and speaker notes
 ## From geometric construction to binocular reconstruction, discrete encoding, and open dynamics
 
+> **Superseded for the 50-minute format (17 Dec 2026):** the timing and
+> sequence authority is now note `46` §8 implemented by
+> `47_talk_script_50min.md`. This document remains the source draft for
+> slide content and the 10-minute Q&A bank.
+
 **Audience:** Baldi and Guadagnuolo  
 **Presentation language:** English  
 **Timing:** 27 minutes presentation + 10 minutes discussion + 3 minutes closing = 40 minutes  
