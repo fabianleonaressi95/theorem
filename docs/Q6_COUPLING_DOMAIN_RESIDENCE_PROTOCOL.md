@@ -39,9 +39,9 @@ Equal cardinality does not imply equal area under the empirical observation dist
 
 For each domain, standardized linear path coefficients are reported for:
 
-- (v_{z0}→) boundary residence;
-- boundary residence (ightarrow) canonical mono-eye event rate, adjusted for (v_{z0});
-- total and direct (v_{z0}) coefficients;
+- `vz0` → boundary residence;
+- boundary residence → canonical mono-eye event rate, adjusted for `vz0`;
+- total and direct `vz0` coefficients;
 - product `a*b` and direct-coefficient attenuation.
 
 Trajectory bootstrap intervals quantify sampling variability. This is a **descriptive mediation diagnostic**, not causal mediation: the design is observational over jointly sampled parameters, residence is measured from the same simulated trajectory, and unmeasured model dependencies remain.
@@ -49,7 +49,7 @@ Trajectory bootstrap intervals quantify sampling variability. This is a **descri
 ## Interpretation rules
 
 - A stable profile across these four joint domains supports robustness only over the tested domains, not universality.
-- A strong residence association and attenuation of the (v_{z0}) coefficient are consistent with the proposed boundary-dwell mechanism, but do not prove it.
+- A strong residence association and attenuation of the `vz0` coefficient are consistent with the proposed boundary-dwell mechanism, but do not prove it.
 - A partition-sensitive profile means the numerical rates depend on the encoding; it does not invalidate the abstract 8×8 product state space.
 - No outcome from this synthetic model is evidence about human fusion, Panum's area, clinical stereopsis, or actual ocular physiology.
 
@@ -81,7 +81,7 @@ The canonical mono-eye rate changes only modestly across the tested joint expans
 
 At factor 1.0, the standardized indirect product `a*b = -0.00366`, with 95% bootstrap CI `[-0.01920, 0.00690]`; both component paths include zero, and direct-coefficient attenuation is about 0.6% (CI also includes zero). At factors 1.25 and 2.0 the indirect-product intervals exclude zero, with estimated attenuation about 3.3% and 6.4%; at factor 1.5 the interval again includes zero. The direct `vz0` coefficient remains large in magnitude throughout.
 
-**Conclusion:** boundary residence is a plausible partial pathway in some expanded boxes, but the pattern is not consistent enough to establish mediation. The (v_{z0}) association is not explained away by the measured dwell fraction.
+**Conclusion:** boundary residence is a plausible partial pathway in some expanded boxes, but the pattern is not consistent enough to establish mediation. The `vz0` association is not explained away by the measured dwell fraction.
 
 ### Partition comparison
 
