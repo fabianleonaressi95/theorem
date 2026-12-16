@@ -152,7 +152,7 @@ def main() -> None:
     assert rational_coefficients.col_join(tau_coefficients).rank() == 6
 
     # Density of the internal projection for the self-dual lattice Z6:
-    # E_perp contains no nonzero integer vector (same irrationality test).
+    # E_parallel contains no nonzero vector of the dual lattice Z6*.
     rational_coefficients_perp = sp.Matrix([
         [0, 0, 0, 0, -1, 1],
         [-1, -1, 0, 0, 0, 0],
