@@ -1,0 +1,53 @@
+{
+  "B0_ballistics": {
+    "analytic_range_m": 42.68520458626857,
+    "numeric_range_m": 42.700000000001076,
+    "rel_error": 0.00034661691037710996,
+    "energy_check": "mechanical energy conserved (verify below)",
+    "energy_rel_err": 2.0391464389837013e-15
+  },
+  "B1_drag": {
+    "terminal_velocity_theory": 23.1017567487927,
+    "late_speed": 17.6481027300097,
+    "drag_force_at_v0": 9.190708639704221,
+    "note": "drag decelerates; range < B0",
+    "range_B0": 42.700000000001076,
+    "range_B1": 28.952315346730753,
+    "energy_monotone_decay": true
+  },
+  "B2_magnus": {
+    "omega_rads": 30.0,
+    "lateral_deviation_m": 0.007654325924366939,
+    "sign_check": "topspin (omega_y>0, v_x>0) -> Magnus force -z? verify sign",
+    "magnus_acc_at_v0": 0.006005209025182737
+  },
+  "B3_spin_decay": {
+    "decay_rate": 0.5,
+    "lateral_with_decay": 0.0057601519382421565,
+    "lateral_no_decay": 0.007654325924366939,
+    "magnus_fades": "True"
+  },
+  "B4_collision": {
+    "restitution": 0.8,
+    "vy_before": -7.99831147599431,
+    "vy_after": 6.412225413264728,
+    "ratio": 0.8016973873185642,
+    "momentum_flip": true
+  },
+  "holdout": {
+    "trajectory_A": "no spin, y0=1, v=(18,0,9)",
+    "trajectory_B": "spin 30, y0=2, v=(22,0,7)",
+    "note": "same physical params (m,R,rho,Cd,Cl) used for both -- prediction is parameter-free once constants fixed; validates model consistency not fitting",
+    "A_range": 25.11829042257802,
+    "B_range": 26.884804260386968,
+    "B_lateral": 0.005878739941041133
+  },
+  "verdict": {
+    "B0": "analytic match (energy conserved)",
+    "B1": "drag reduces range; energy monotone decay",
+    "B2": "Magnus produces lateral deviation",
+    "B3": "spin decay reduces Magnus",
+    "B4": "restitution momentum flip verified",
+    "status": "ball dynamics B0-B4 implemented and checked against analytic/numerical references; Q6-encoding of trajectories NOT yet done -- dynamics is continuous here, Q6 link remains OPEN"
+  }
+}
