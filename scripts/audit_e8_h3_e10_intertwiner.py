@@ -258,11 +258,15 @@ def run_audit() -> dict:
         sp.Rational(3, 5) - sp.Rational(1, 5) * tau_upper,
         sp.Rational(14, 25) - sp.Rational(8, 25) * tau_upper,
     ]
+    expected_u_gram_minors = [
+        reduce_q((6 - 2*TAU) / 5),
+        reduce_q((3 - TAU) / 5),
+        reduce_q((14 - 8*TAU) / 25),
+    ]
     u_gram_positive_exact = (
-        tau_upper_certificate
+        u_gram_minors == expected_u_gram_minors
+        and tau_upper_certificate
         and all(value >= 0 for value in minor_lower_bounds)
-        and all(value > 0 for value in u_gram_minors[:2])
-        and u_gram_minors[2] > 0
     )
 
     # Timelike E8-orthogonal vector in the II_{1,1} complement.
