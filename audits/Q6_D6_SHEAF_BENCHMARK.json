@@ -1,0 +1,86 @@
+{
+  "status": "NUMERIC_SYNTHETIC_BENCHMARK",
+  "scope": "D6 binocular angles -> Q6 states -> graph/sheaf diffusion",
+  "protocol": {
+    "stimuli_requested": 2025,
+    "stimuli_used": 2025,
+    "stimuli_skipped_nontriangulable": 0,
+    "observations_per_stimulus": 100,
+    "noise_sigma_rad": 0.05,
+    "baseline_m": 0.065,
+    "fixation_distance_m": 0.3,
+    "seed": 20261215,
+    "split": "70/15/15 by stimulus",
+    "zone_edges_rad": [
+      0.17213258,
+      0.3258972,
+      0.5186336
+    ],
+    "filter_tau": 0.08333333333333333,
+    "features": "first-order occupancy-weighted local tangent disparity (2D)",
+    "connection": "training-only state frames; spherical Levi-Civita transport",
+    "readout": "ridge; alpha selected on validation set"
+  },
+  "q6": {
+    "vertices": 64,
+    "edges": 192,
+    "partition": [
+      1,
+      7,
+      7,
+      49
+    ],
+    "training_states_observed": 58,
+    "training_states_unobserved": 6,
+    "sector_49_training_mass_fraction": 0.7841637261820749
+  },
+  "continuous_triangulation": {
+    "test_median_absolute_relative_error": 0.10720391706159384,
+    "test_mean_absolute_relative_error": 0.13721235384919017,
+    "mean_valid_ray_fraction": 0.9751475409836066,
+    "valid_stimulus_fraction": 1
+  },
+  "ordinary_graph_diffusion": {
+    "selected_ridge_alpha": 0.01,
+    "validation_log_rmse": 0.15760481583826988,
+    "test_log_rmse": 0.17495153751087772,
+    "test_median_absolute_relative_error": 0.08190534861501411,
+    "test_mean_absolute_relative_error": 0.12139138850070738
+  },
+  "spherical_sheaf_diffusion": {
+    "selected_ridge_alpha": 0.01,
+    "validation_log_rmse": 0.15760219671549272,
+    "test_log_rmse": 0.17494771193870293,
+    "test_median_absolute_relative_error": 0.0819002768115544,
+    "test_mean_absolute_relative_error": 0.1213931289148615
+  },
+  "paired_sheaf_minus_graph_relative_error": {
+    "mean_difference": 0.00000174041415412468,
+    "median_difference": 0.0000036390567142718933,
+    "bootstrap_95_percentile_CI_mean": [
+      -0.0000062366367874073215,
+      0.000008983812512102059
+    ],
+    "bootstrap_replicates": 2000,
+    "interpretation": "NO_DEMONSTRATED_SHEAF_ADVANTAGE"
+  },
+  "sheaf_without_49_sector": {
+    "selected_ridge_alpha": 0.0001,
+    "validation_log_rmse": 0.24588405259842225,
+    "test_log_rmse": 0.2713100221045861,
+    "test_median_absolute_relative_error": 0.14623463129155995,
+    "test_mean_absolute_relative_error": 0.20035116565924568
+  },
+  "sheaf_connection": {
+    "curvature_energy": 0.05088896161167552,
+    "laplacian_min_eigenvalue": 0.00005252601707148578,
+    "laplacian_max_eigenvalue": 11.999947473982928,
+    "energy_identity": "L=delta*delta by construction"
+  },
+  "epistemic_limits": {
+    "human_validation": "NOT_PERFORMED",
+    "physiological_claim": "NOT_MADE",
+    "deep_end_to_end_training": "NOT_IMPLEMENTED",
+    "49_sector_mechanism": "NOT_ESTABLISHED"
+  }
+}
