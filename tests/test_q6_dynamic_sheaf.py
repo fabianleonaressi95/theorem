@@ -10,8 +10,9 @@ import pytest
 
 from src.q6_d6_binocular import q6_encode, zone_index
 from src.q6_dynamic_sheaf import (
-    N_STATES, Q6DynamicSheaf, RestrictionHead, q6_graph_laplacian,
-    sheaf_energy,
+    N_STATES, Q6DynamicSheaf, RestrictionHead, one_hot,
+    q6_graph_laplacian, sheaf_energy, softmax_ce_fit,
+    softmax_ce_probs, temperature_scale,
 )
 
 EDGES = np.array([0.17213258, 0.3258972, 0.5186336])
@@ -157,3 +158,37 @@ def test_next_posterior_shape_and_normalization():
 
 def test_n_states_constant():
     assert N_STATES == 64
+
+
+def test_one_hot():
+    oh = one_hot(np.array([0, 5, 63]), 64)
+    assert oh.shape == (3, 64)
+    assert oh[1, 5] == 1.0 and oh.sum() == 3.0
+
+
+def test_softmax_ce_fit_recovers_separable_rule():
+    rng = np.random.default_rng(7)
+    n = 3000
+    F = rng.normal(size=(n, 6))
+    y = (F[:, 0] + F[:, 1] > 0).astype(int) * 32 + \
+        (F[:, 2] - F[:, 3] > 0).astype(int) * 16 + 7
+    W = softmax_ce_fit(F, y, l2=1e-3, epochs=30, lr=0.1,
+                       batch=1024, seed=0)
+    P = softmax_ce_probs(F, W)
+    assert (P.argmax(1) == y).mean() > 0.9
+    assert np.allclose(P.sum(1), 1.0)
+
+
+def test_temperature_scale_improves_or_matches_nll():
+    rng = np.random.default_rng(8)
+    n = 500
+    logits = rng.normal(size=(n, 64)) * 3.0   # overconfident
+    y = rng.integers(0, 64, size=n)
+    T, P = temperature_scale(logits, y)
+    assert T > 0.0
+    # calibrated NLL must not exceed the T=1 NLL
+    Z1 = logits - logits.max(1, keepdims=True)
+    p1 = np.exp(Z1) / np.exp(Z1).sum(1, keepdims=True)
+    nll1 = -np.mean(np.log(np.clip(p1[np.arange(n), y], 1e-12, 1)))
+    nllT = -np.mean(np.log(np.clip(P[np.arange(n), y], 1e-12, 1)))
+    assert nllT <= nll1 + 1e-6

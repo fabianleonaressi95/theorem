@@ -200,3 +200,88 @@ class Q6DynamicSheaf:
         oh = np.zeros((x_left.shape[0], N_STATES))
         oh[np.arange(x_left.shape[0]), np.asarray(q, dtype=int)] = 1.0
         return np.hstack([x_left, x_right, oh])
+
+
+# ---------------------------------------------------------------------
+# Calibrated softmax-CE head (multinomial logistic regression, Adam)
+# ---------------------------------------------------------------------
+def softmax_ce_fit(F: np.ndarray, y: np.ndarray, *, l2: float = 1e-3,
+                   epochs: int = 60, lr: float = 0.05,
+                   batch: int = 4096, seed: int = 0) -> np.ndarray:
+    """Full-batch-minibatch Adam fit of W (d,64) for CE on one-hot y.
+
+    Returns weights; predictions via ``softmax_ce_probs``. Deterministic
+    given ``seed``. Used to replace the uncalibrated ridge transition
+    head when log-loss matters (issue #1434 control 3).
+    """
+    F = np.asarray(F, dtype=float)
+    y = np.asarray(y, dtype=int)
+    n, d = F.shape
+    rng = np.random.default_rng(seed)
+    W = np.zeros((d, N_STATES))
+    m = np.zeros_like(W)
+    v = np.zeros_like(W)
+    b1, b2, eps = 0.9, 0.999, 1e-8
+    step = 0
+    for _ in range(epochs):
+        perm = rng.permutation(n)
+        for lo in range(0, n, batch):
+            idx = perm[lo:lo + batch]
+            Fb, yb = F[idx], y[idx]
+            Z = Fb @ W
+            Z -= Z.max(1, keepdims=True)
+            P = np.exp(Z)
+            P /= P.sum(1, keepdims=True)
+            P[np.arange(len(yb)), yb] -= 1.0
+            G = Fb.T @ P / len(yb) + l2 * W
+            step += 1
+            m = b1 * m + (1 - b1) * G
+            v = b2 * v + (1 - b2) * G * G
+            W -= lr * (m / (1 - b1 ** step)) / (np.sqrt(v / (1 - b2 ** step)) + eps)
+    return W
+
+
+def softmax_ce_probs(F: np.ndarray, W: np.ndarray) -> np.ndarray:
+    Z = np.asarray(F, dtype=float) @ W
+    Z -= Z.max(1, keepdims=True)
+    E = np.exp(Z)
+    return E / E.sum(1, keepdims=True)
+
+
+def temperature_scale(logits: np.ndarray, y: np.ndarray,
+                     ) -> tuple[float, np.ndarray]:
+    """Fit scalar temperature T minimizing CE of softmax(logits/T).
+
+    Returns (T, calibrated probabilities on the same rows). Cheap
+    calibration for ridge heads whose scores are uncalibrated.
+    """
+    logits = np.asarray(logits, dtype=float)
+    y = np.asarray(y, dtype=int)
+
+    def nll(t):
+        Z = logits / np.exp(t[0])
+        Z -= Z.max(1, keepdims=True)
+        lse = np.log(np.exp(Z).sum(1))
+        return float(np.mean(lse - Z[np.arange(len(y)), y]))
+
+    # golden-section search on log-T in [-3, 3]
+    a, b = -3.0, 3.0
+    gr = (np.sqrt(5) - 1) / 2
+    c, d = b - gr * (b - a), a + gr * (b - a)
+    for _ in range(80):
+        if nll([c]) < nll([d]):
+            b = d
+        else:
+            a = c
+        c, d = b - gr * (b - a), a + gr * (b - a)
+    T = float(np.exp((a + b) / 2))
+    Z = logits / T
+    Z -= Z.max(1, keepdims=True)
+    E = np.exp(Z)
+    return T, E / E.sum(1, keepdims=True)
+
+
+def one_hot(idx: np.ndarray, n_classes: int) -> np.ndarray:
+    out = np.zeros((len(idx), n_classes))
+    out[np.arange(len(idx)), np.asarray(idx, dtype=int)] = 1.0
+    return out

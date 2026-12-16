@@ -1,0 +1,186 @@
+{
+  "audit": "Q6_SHEAF_GAZEBASEVR",
+  "status": "NUMERIC on 24-subject seeded ensemble -- NOT physiological validation of Q6 or of sheaves",
+  "spec": "research/vesica_spacetime_audit/52_q6_dynamic_binocular_sheaf.md",
+  "issue": 1434,
+  "preprocessing": "IDENTICAL to PR #1432 (audit_gazebasevr_q6): same zip, seeded 24 subjects, 17/7 split, certified zone->T->Q6 on paired samples",
+  "design": {
+    "n_subjects": 24,
+    "seed": 20261216,
+    "train_subjects": 17,
+    "test_subjects": 7,
+    "train_transitions_used": 1698775,
+    "features": "per-eye (h,v) deviations in radians; gate adds prev+delta; transition head adds current-state one-hot"
+  },
+  "results": {
+    "change_only": {
+      "marginal_M1": {
+        "accuracy": {
+          "mean": 0.28727639674423255,
+          "ci95": [
+            0.23741314307803538,
+            0.3379451468899344
+          ],
+          "n": 7
+        },
+        "log_loss": {
+          "mean": 1.6079616924027265,
+          "ci95": [
+            1.586624042376766,
+            1.632950726710286
+          ],
+          "n": 7
+        }
+      },
+      "gated_markov_M3": {
+        "accuracy": {
+          "mean": 0.5168446295965572,
+          "ci95": [
+            0.43015963452470884,
+            0.6152042458785952
+          ],
+          "n": 7
+        },
+        "log_loss": {
+          "mean": 0.9048467914317272,
+          "ci95": [
+            0.8928418020022938,
+            0.9197250143742821
+          ],
+          "n": 7
+        }
+      },
+      "dynamic_sheaf_M4": {
+        "accuracy": {
+          "mean": 0.5768556374486761,
+          "ci95": [
+            0.5160769031341612,
+            0.6471580329772341
+          ],
+          "n": 7
+        },
+        "log_loss": {
+          "mean": 3.708250642219432,
+          "ci95": [
+            3.6985097063630694,
+            3.7173250179622364
+          ],
+          "n": 7
+        }
+      },
+      "M4_state_only_ablation": {
+        "accuracy": {
+          "mean": 0.5168041713582223,
+          "ci95": [
+            0.43019023181627064,
+            0.6151931319272
+          ],
+          "n": 7
+        },
+        "log_loss": {
+          "mean": 3.723132978121728,
+          "ci95": [
+            3.7114951538817067,
+            3.733353148467798
+          ],
+          "n": 7
+        },
+        "note": "same architecture/split; per-eye inputs are one-hot zone labels, no continuous (h,v) features -- isolates architecture from feature richness"
+      },
+      "M4_softmax_ce": {
+        "accuracy": {
+          "mean": 0.6394452189724488,
+          "ci95": [
+            0.5994592220905055,
+            0.6846879206239357
+          ],
+          "n": 7
+        },
+        "log_loss": {
+          "mean": 0.8896124059438444,
+          "ci95": [
+            0.8718309080291838,
+            0.906002315382073
+          ],
+          "n": 7
+        },
+        "note": "calibrated multinomial-CE transition head on the same continuous features"
+      },
+      "M4_temperature_calibrated": {
+        "accuracy": {
+          "mean": 0.5768556374486761,
+          "ci95": [
+            0.5160769031341612,
+            0.6471580329772341
+          ],
+          "n": 7
+        },
+        "log_loss": {
+          "mean": 1.0705892898548417,
+          "ci95": [
+            0.9970766350745383,
+            1.1400526487672524
+          ],
+          "n": 7
+        },
+        "temperature": 0.08734208084845424
+      }
+    },
+    "sector_breakdown_change_only": {
+      "1": {
+        "M3": 0.513144120041875,
+        "M4": 0.5339071769221821,
+        "M4s": 0.513144120041875,
+        "M3_n": 34388,
+        "M4_n": 34388,
+        "M4s_n": 34388
+      },
+      "49": {
+        "M3": 0.3815200210748156,
+        "M4": 0.647359062170706,
+        "M4s": 0.3815200210748156,
+        "M3_n": 30368,
+        "M4_n": 30368,
+        "M4s_n": 30368
+      },
+      "7_L": {
+        "M3": 0.5984344554189344,
+        "M4": 0.5981656924007257,
+        "M4s": 0.5984344554189344,
+        "M3_n": 29766,
+        "M4_n": 29766,
+        "M4s_n": 29766
+      },
+      "7_R": {
+        "M3": 0.4645849200304646,
+        "M4": 0.46397562833206396,
+        "M4s": 0.4645849200304646,
+        "M3_n": 32825,
+        "M4_n": 32825,
+        "M4s_n": 32825
+      }
+    },
+    "coherence": {
+      "mean_JS_paired": 2.5827564665935827e-05,
+      "mean_JS_shuffled": 8.989057817136244e-05
+    },
+    "gate": {
+      "mean_squared_error_vs_change": {
+        "mean": 0.15823652380935452,
+        "ci95": [
+          0.14977309900577354,
+          0.16686595376806618
+        ],
+        "n": 7
+      }
+    },
+    "sheaf_energy": 0.008481297740583085
+  },
+  "confound": "RESOLVED for feature richness by the M4_state_only_ablation row (one-hot zone inputs, same architecture/split). Remaining caveat: this model is a product-of-experts ridge network with JS-divergence coherence -- it is NOT yet a sheaf Laplacian L_F = delta*_F delta_F (reviewer comment on PR #1436); true sheaf transports are future work (issue #1434 control 4)",
+  "limitations": [
+    "ridge heads are least-squares approximations; M4 log-loss is uncalibrated (same caveat as synthetic run)",
+    "no learned edge transports (the PR #1430 object) yet",
+    "Weitzenbock decomposition NOT derived for this operator",
+    "24-subject seeded ensemble; generalization to all 407 participants and other tasks remains OPEN"
+  ]
+}
