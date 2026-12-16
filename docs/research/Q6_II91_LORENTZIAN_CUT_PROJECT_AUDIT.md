@@ -379,9 +379,9 @@ generators act as
 The script verifies the Coxeter relations, the order 120/60 split,
 orthogonality of all 120 abstract H3 matrices, and
 widehat{s}_i^T eta widehat{s}_i=eta exactly. These are exact checks of
-the abstract H3 representation and its Lorentz lift; the script does not
-yet transport the generators through Koca et al.'s 8-by-8 E8 basis-change
-matrix into the ten E10 simple-root coordinates. The even subgroup
+the abstract H3 representation and its Lorentz lift. Section 10 below
+now closes the coordinate-level gate by giving explicit E10 simple-
+reflection words and an exact E10-coordinate basis for the H3 three-space. The even subgroup
 A5 preserves both spatial and time orientation, hence
 \[
 \boxed{A_5\hookrightarrow SO^+(3,1).}
@@ -393,14 +393,11 @@ At the group-theoretic level, this gives an E10-Weyl-induced
 representation: Koca et al. place H4 (hence its H3 parabolic) inside
 W(E8), and W(E8) is the selected parabolic subgroup of W(E10); the
 timelike axis t is an explicit E10 lattice vector fixed by W(E8).
-The invariant 3-space in the E8 real root span follows by transporting
-the standard H4 reflection block through the published orthogonal
-block-diagonalization. However, the actual 8-by-8-to-10-dimensional
-transport matrix and the resulting E10-coordinate basis for U_H3 have
-not yet been encoded or checked in this repository. Thus the existence
-argument is representation-theoretic with a published input, while the
-explicit lattice-coordinate realization remains an OPEN implementation
-gate.
+The invariant 3-space in the E8 real root span follows from the
+published H4 reflection construction. Section 10 gives the actual
+E10 simple-reflection words, an exact E10-coordinate basis for the
+selected H3 three-space, and exact restricted generator matrices. The
+coordinate-level implementation gate is therefore closed.
 
 The distinction with §7 remains important: the earlier D6 parabolic
 subgroup fixes its own four-dimensional orthogonal complement pointwise.
@@ -415,13 +412,228 @@ Status:
   order 60; exact Lorentz-form preservation for the abstract lift.
 - LITERATURE_INPUT: H4 inside W(E8), its 4+4' decomposition, and the
   standard H4/H3 parabolic restriction, from Koca–Koc–Al-Barwani (2001).
-- CONDITIONAL: the resulting invariant Minkowski 3+1 subspace inside
-  the E10 real vector space, pending explicit transport of the published
-  8D block basis into the E10 simple-root basis.
-- OPEN: explicit E10 simple-reflection words and coordinate intertwiners;
-  coupling to the 64 labelled Q6 corners while preserving 1+7+7+49;
-  cut-and-project window and celestial/spinorial transport.
+- EXACT_CERTIFICATE (completed in §10): explicit E10 simple-reflection
+  words, invariant H3 three-space in E10 coordinates, and its Lorentzian
+  extension by the fixed timelike vector.
+- OPEN: cut-and-project window and celestial/spinorial transport; determine
+  whether the 1+7+7+49 sectors can be refined into H3-invariant modules.
+  The point labels and their cardinalities are preserved, but the four
+  sectors are not all invariant under H3.
 
 Reproduction:
 - python scripts/audit_e8_h3_minkowski.py
 - python -m pytest tests/test_e8_h3_minkowski.py -q
+
+
+## 10. Explicit E10 words, the D6--E8 intertwiner, and all 64 Q6 states
+
+This section closes the coordinate-level gate left open in §9. It also
+connects the D6 realization carrying Q6 to the E8 parabolic realization
+carrying the nontrivial Lorentzian H3 action.
+
+### 10.1 H3 generators as words in the ten E10 simple reflections
+
+The eight E8 simple roots in Koca--Koc--Al-Barwani's equation (5) are
+ordered as
+\[
+(-\sigma\alpha_4,-\sigma\alpha_3,-\sigma\alpha_2,
+ \alpha_1,\alpha_2,\alpha_3,\alpha_4,-\sigma\alpha_1).
+\]
+Their Dynkin graph is identified with the E10 parabolic nodes
+\([5,4,3,2,1,8,9,0]\). Since the paired H4 generators are
+\(\beta_i=r_i r'_i\), the first three H3 generators are the following
+actual words in the E10 simple reflections:
+\[
+\boxed{\beta_1=R_2R_0,\qquad
+       \beta_2=R_1R_3,\qquad
+       \beta_3=R_8R_4.}
+\]
+The fourth H4 generator is \(R_9R_5\). Direct integer matrix
+multiplication verifies
+\[
+\beta_i^2=I,\quad(\beta_1\beta_2)^5=I,\quad
+(\beta_2\beta_3)^3=I,\quad(\beta_1\beta_3)^2=I,
+\]
+and \(\beta_i^T S\beta_i=S\). The generated group has exactly 120
+elements. Thus the H3 subgroup is no longer only a literature-level
+existence input: its generators are explicit in the chosen E10 basis.
+
+### 10.2 Exact E10 coordinates for the invariant three-space
+
+Use the standard three-dimensional H3 reflection representation over
+\(\mathbb Q(\tau)\), \(\tau^2-\tau-1=0\), with the generator order
+matched to \((\beta_1,\beta_2,\beta_3)\). Its character idempotent is
+\[
+P_\tau=\frac{3}{120}\sum_{g\in H_3}\chi_\tau(g^{-1})\,\rho_{E10}(g).
+\]
+The exact audit verifies \(P_\tau^2=P_\tau\) and
+\(\operatorname{tr}P_\tau=3\). Three independent columns give the
+following explicit E10 simple-root-coordinate basis:
+\[
+U_\tau=
+\begin{pmatrix}
+(3-\tau)/5&0&0\\
+0&(2+\tau)/5&0\\
+(2\tau-1)/5&0&0\\
+0&(2\tau-1)/5&0\\
+0&0&(3-\tau)/5\\
+0&0&0\\
+0&0&0\\
+0&0&0\\
+0&0&(2\tau-1)/5\\
+0&0&0
+\end{pmatrix}.
+\]
+The restricted generators \(\beta_i U_\tau=U_\tau M_i\) are
+\[
+M_1=\begin{pmatrix}-1&1+\tau&0\\0&1&0\\0&0&1\end{pmatrix},\quad
+M_2=\begin{pmatrix}1&0&0\\1&-1&\tau-1\\0&0&1\end{pmatrix},\quad
+M_3=\begin{pmatrix}1&0&0\\0&1&0\\0&\tau&-1\end{pmatrix}.
+\]
+The induced positive Gram matrix is
+\[
+G_\tau=U_\tau^TSU_\tau=
+\frac15\begin{pmatrix}
+6-2\tau&-(2+\tau)&0\\
+-(2+\tau)&4+2\tau&1-2\tau\\
+0&1-2\tau&6-2\tau
+\end{pmatrix}.
+\]
+Its leading principal minors are
+\[
+\frac{6-2\tau}{5},\qquad
+\frac{3-\tau}{5},\qquad
+\frac{14-8\tau}{25},
+\]
+all strictly positive for \(\tau=(1+\sqrt5)/2\). The integral vector
+\[
+t=(6,12,10,8,6,4,2,1,8,4)^T
+\]
+is fixed by the H3 words, orthogonal to \(U_\tau\), and has \(t^TSt=-2\).
+Consequently
+\[
+M^{3,1}=U_\tau\oplus\mathbb Rt
+\]
+is an explicit invariant Minkowski subspace in E10 simple-root
+coordinates. In the basis \((U_\tau,t)\), the metric is
+\(\operatorname{diag}(G_\tau,-2)\) and the generators act as
+\(\operatorname{diag}(M_i,1)\). The determinant-\(+1\) subgroup has
+order 60 and is \(A_5\subset SO^+(3,1)\).
+
+### 10.3 Exact D6--E8 intertwiner
+
+The D6 parabolic uses the root order \([4,3,2,1,0,8]\), with Gram
+matrix \(G_{D6}\). Its H3 generators are aligned with the E8 H3
+generators by reversing the order of the two Coxeter labels. Closing
+the two exact representations simultaneously gives 120 paired group
+elements.
+
+A Reynolds average with seed \(X=(I_6,0)^T\) gives the following
+integral \(8\times6\) intertwiner:
+\[
+T_{\mathbb Z}=
+\begin{pmatrix}
+0&0&44&0&0&-12\\
+0&44&0&32&0&0\\
+0&0&32&0&0&44\\
+0&-12&0&44&0&0\\
+-12&0&0&0&44&0\\
+0&0&0&0&0&0\\
+44&0&0&0&32&0\\
+0&0&0&0&0&0
+\end{pmatrix}.
+\]
+It has rank six and satisfies, for each of the three generators,
+\[
+\rho_{E8}(\beta_i)T_{\mathbb Z}
+=T_{\mathbb Z}\rho_{D6}(\beta_i).
+\]
+Thus it maps the D6 root lattice into the E8 parabolic root lattice.
+It is not an isometry: the two inequivalent three-dimensional H3
+summands acquire different exact metric factors
+\[
+a=2080+880\tau,\qquad b=2960-880\tau.
+\]
+
+Let \(P_{D6,\tau}\) be the rank-three character projector on the
+\(\tau\)-representation in the D6 module. The exact metric correction is
+\[
+C_\tau=I_6+
+\left(\frac{29}{26+11\tau}-1\right)P_{D6,\tau},
+\qquad
+\lambda=44\tau-32.
+\]
+The corrected map
+\[
+\boxed{T_{\rm iso}=\lambda^{-1}T_{\mathbb Z}C_\tau}
+\]
+has entries in \(\mathbb Q(\sqrt5)\) and satisfies the exact identities
+\[
+T_{\rm iso}^TG_{E8}T_{\rm iso}=G_{D6},\qquad
+\rho_{E8}(\beta_i)T_{\rm iso}
+=T_{\rm iso}\rho_{D6}(\beta_i).
+\]
+For reproducibility, its reduced matrix is
+\[
+T_{\rm iso}=\frac15
+\begin{pmatrix}
+0&0&4\tau-2&0&0&1-2\tau\\
+0&4\tau-2&0&2\tau-1&0&0\\
+0&0&2\tau-1&0&0&4\tau-2\\
+0&1-2\tau&0&4\tau-2&0&0\\
+1-2\tau&0&0&0&4\tau-2&0\\
+0&0&0&0&0&0\\
+4\tau-2&0&0&0&2\tau-1&0\\
+0&0&0&0&0&0
+\end{pmatrix}.
+\]
+The distinction is important: \(T_{\mathbb Z}\) is integral and
+lattice-preserving but not metric-normalized; \(T_{\rm iso}\) is an
+exact Euclidean isometry over \(\mathbb Q(\sqrt5)\), but is not claimed
+to preserve the integral lattice.
+
+### 10.4 Transport of the 64 Q6 corners
+
+Let \(L\) be the D6 simple-root basis in orthonormal coordinates,
+so \(G_{D6}=L^TL\). For each Q6 corner
+\(v\in\{\pm1\}^6\), its D6 simple-root coordinates are \(L^{-1}v\).
+The exact E8/E10 image is
+\[
+\boxed{x(v)=A_{E8}\,T_{\rm iso}\,L^{-1}v,}
+\]
+where \(A_{E8}\) is the inclusion of nodes \([0,1,2,3,4,5,8,9]\)
+into E10. The audit verifies:
+- all 64 D6 simple-root coordinate vectors are integral;
+- all 64 isometric images are distinct;
+- all 64 images lie in the E8 parabolic real subspace of E10;
+- the map is H3-equivariant and preserves the exact Euclidean metric;
+- the integral map \(A_{E8}T_{\mathbb Z}L^{-1}\) also gives 64 distinct
+  points in the E8 root lattice.
+
+With the explicit convention that K'un is the all-minus trigram in
+each three-bit block, the 64 labels split exactly as
+\[
+\boxed{64=1_{\rm ref}+7_{\rm lower}+7_{\rm upper}+49_{\rm mixed}.}
+\]
+All 49 mixed labels are retained as distinct points. This is a
+pointwise-labelled transport, not a claim that the four sectors are
+H3-invariant submodules: the first H3 generator mixes these sectors.
+The existing H3 orbit decomposition \(12+12+20+20\) remains a distinct
+and compatible orbit statement.
+
+**Status:**
+- EXACT_CERTIFICATE: E10 simple-reflection words for H3; exact order 120;
+  character projector and explicit invariant E10 three-space; fixed
+  timelike vector; Minkowski \(3+1\) action; integral rank-six D6--E8
+  intertwiner; algebraic isometric correction; injective, equivariant
+  transport of all 64 Q6 corners and exact preservation of their metric.
+- LITERATURE_INPUT: the E8 root ordering and paired-reflection construction
+  from Koca--Koc--Al-Barwani (2001); the D6 H3 generators from
+  Al-Siyabi--Koca--Koca (2020).
+- OPEN: H3-invariant refinement of the \(1+7+7+49\) labelled sectors;
+  a regular cut-and-project window and model-set acceptance proof; the
+  induced celestial \(S^2\) coordinates and spinorial lift.
+
+Reproduction:
+- \`python scripts/audit_e8_h3_e10_intertwiner.py\`
+- \`python -m pytest tests/test_e8_h3_e10_intertwiner.py -q\`
