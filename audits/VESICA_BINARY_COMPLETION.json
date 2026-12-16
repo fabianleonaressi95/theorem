@@ -1,6 +1,6 @@
 {
   "audit": "VESICA_BINARY_COMPLETION",
-  "proposal": "Vesica supplies metric support; three independent binary observables per channel generate T=F_2^3; PG(2,2) and Q6=T x T follow algebraically. Does NOT claim vesica generates Fano (PRs #1352/#1353).",
+  "proposal": "Vesica supplies metric support; three binary coordinates per channel generate T=F_2^3; PG(2,2) and Q6=T x T follow algebraically. Does NOT claim vesica generates Fano (PRs #1352/#1353).",
   "geometry": {
     "baseline_b": 0.065,
     "fixation_D": 2.0,
@@ -70,9 +70,10 @@
       "q6": {
         "patterns_L": 8,
         "patterns_R": 8,
-        "reachable_states_if_independent": 64,
+        "product_bound": 64,
+        "joint_pairs_realized": 12,
         "max_reachable_states": 64,
-        "note": "eye-specific third bit -> full 64 possible"
+        "note": "eye-specific third bit -> up to 64 states; joint_pairs_realized is the measured count, not a proof of full coverage"
       },
       "bit3_L_vs_R_corr_measured": 1.0,
       "degenerate_third_bit": false,
@@ -101,7 +102,12 @@
           "differs": true
         }
       ],
-      "eye_specificity_proven": true
+      "eye_specificity_proven": true,
+      "joint_pairs": {
+        "realized_on_grid": 12,
+        "of": 64,
+        "note": "actual (T_L(P),T_R(P)) pairs over identical P; patterns_L x patterns_R is only an upper bound under channel independence"
+      }
     },
     "C2_disp": {
       "eye_specific": false,
@@ -126,13 +132,19 @@
       "q6": {
         "patterns_L": 8,
         "patterns_R": 8,
-        "reachable_states_if_independent": 64,
+        "product_bound": 64,
+        "joint_pairs_realized": 12,
         "max_reachable_states": 32,
         "note": "third bit shared/complementary -> one binocular degree of freedom -> <=32 states"
       },
       "bit3_L_vs_R_corr_measured": 1.0,
       "degenerate_third_bit": true,
-      "degeneracy": "shared_bit (scalar of P, identical on both channels)"
+      "degeneracy": "shared_bit (scalar of P, identical on both channels)",
+      "joint_pairs": {
+        "realized_on_grid": 12,
+        "of": 64,
+        "note": "actual (T_L(P),T_R(P)) pairs over identical P; patterns_L x patterns_R is only an upper bound under channel independence"
+      }
     },
     "C3_panum": {
       "eye_specific": false,
@@ -157,13 +169,19 @@
       "q6": {
         "patterns_L": 8,
         "patterns_R": 8,
-        "reachable_states_if_independent": 64,
+        "product_bound": 64,
+        "joint_pairs_realized": 14,
         "max_reachable_states": 32,
         "note": "third bit shared/complementary -> one binocular degree of freedom -> <=32 states"
       },
       "bit3_L_vs_R_corr_measured": 1.0,
       "degenerate_third_bit": true,
-      "degeneracy": "shared_bit (scalar of P, identical on both channels)"
+      "degeneracy": "shared_bit (scalar of P, identical on both channels)",
+      "joint_pairs": {
+        "realized_on_grid": 14,
+        "of": 64,
+        "note": "actual (T_L(P),T_R(P)) pairs over identical P; patterns_L x patterns_R is only an upper bound under channel independence"
+      }
     },
     "C4_hor": {
       "eye_specific": false,
@@ -188,13 +206,19 @@
       "q6": {
         "patterns_L": 8,
         "patterns_R": 8,
-        "reachable_states_if_independent": 64,
+        "product_bound": 64,
+        "joint_pairs_realized": 12,
         "max_reachable_states": 32,
         "note": "third bit shared/complementary -> one binocular degree of freedom -> <=32 states"
       },
       "bit3_L_vs_R_corr_measured": 1.0,
       "degenerate_third_bit": true,
-      "degeneracy": "shared_bit (scalar of P, identical on both channels)"
+      "degeneracy": "shared_bit (scalar of P, identical on both channels)",
+      "joint_pairs": {
+        "realized_on_grid": 12,
+        "of": 64,
+        "note": "actual (T_L(P),T_R(P)) pairs over identical P; patterns_L x patterns_R is only an upper bound under channel independence"
+      }
     },
     "C5_near": {
       "eye_specific": false,
@@ -219,13 +243,19 @@
       "q6": {
         "patterns_L": 8,
         "patterns_R": 8,
-        "reachable_states_if_independent": 64,
+        "product_bound": 64,
+        "joint_pairs_realized": 12,
         "max_reachable_states": 32,
         "note": "third bit shared/complementary -> one binocular degree of freedom -> <=32 states"
       },
       "bit3_L_vs_R_corr_measured": 1.0,
       "degenerate_third_bit": true,
-      "degeneracy": "shared_bit (scalar of P, identical on both channels)"
+      "degeneracy": "shared_bit (scalar of P, identical on both channels)",
+      "joint_pairs": {
+        "realized_on_grid": 12,
+        "of": 64,
+        "note": "actual (T_L(P),T_R(P)) pairs over identical P; patterns_L x patterns_R is only an upper bound under channel independence"
+      }
     },
     "C6_band": {
       "eye_specific": true,
@@ -250,9 +280,10 @@
       "q6": {
         "patterns_L": 8,
         "patterns_R": 8,
-        "reachable_states_if_independent": 64,
+        "product_bound": 64,
+        "joint_pairs_realized": 20,
         "max_reachable_states": 64,
-        "note": "eye-specific third bit -> full 64 possible"
+        "note": "eye-specific third bit -> up to 64 states; joint_pairs_realized is the measured count, not a proof of full coverage"
       },
       "bit3_L_vs_R_corr_measured": 0.9203557866299664,
       "degenerate_third_bit": false,
@@ -270,7 +301,12 @@
           "differs": true
         }
       ],
-      "eye_specificity_proven": true
+      "eye_specificity_proven": true,
+      "joint_pairs": {
+        "realized_on_grid": 20,
+        "of": 64,
+        "note": "actual (T_L(P),T_R(P)) pairs over identical P; patterns_L x patterns_R is only an upper bound under channel independence"
+      }
     },
     "C7_devc": {
       "eye_specific": true,
@@ -295,13 +331,19 @@
       "q6": {
         "patterns_L": 8,
         "patterns_R": 8,
-        "reachable_states_if_independent": 64,
+        "product_bound": 64,
+        "joint_pairs_realized": 12,
         "max_reachable_states": 32,
         "note": "third bit shared/complementary -> one binocular degree of freedom -> <=32 states"
       },
       "bit3_L_vs_R_corr_measured": -1.0,
       "degenerate_third_bit": true,
-      "degeneracy": "complementary_bit (same binocular observable, opposite sign)"
+      "degeneracy": "complementary_bit (same binocular observable, opposite sign)",
+      "joint_pairs": {
+        "realized_on_grid": 12,
+        "of": 64,
+        "note": "actual (T_L(P),T_R(P)) pairs over identical P; patterns_L x patterns_R is only an upper bound under channel independence"
+      }
     },
     "C8_close": {
       "eye_specific": true,
@@ -348,13 +390,19 @@
       "q6": {
         "patterns_L": 6,
         "patterns_R": 6,
-        "reachable_states_if_independent": 36,
+        "product_bound": 36,
+        "joint_pairs_realized": 10,
         "max_reachable_states": 32,
         "note": "third bit shared/complementary -> one binocular degree of freedom -> <=32 states"
       },
       "bit3_L_vs_R_corr_measured": -0.9251675108049453,
       "degenerate_third_bit": true,
-      "degeneracy": "complementary_bit (same binocular observable, opposite sign)"
+      "degeneracy": "complementary_bit (same binocular observable, opposite sign)",
+      "joint_pairs": {
+        "realized_on_grid": 10,
+        "of": 64,
+        "note": "actual (T_L(P),T_R(P)) pairs over identical P; patterns_L x patterns_R is only an upper bound under channel independence"
+      }
     }
   },
   "algebraic_certificates": {
@@ -385,10 +433,12 @@
     "status": "certified for trajectory pipeline (note 28); different coordinate system than vesica completion"
   },
   "verdict": {
-    "algebraic_completion": "EXACT_CERTIFICATE -- T=F_2^3 -> PG(2,2) -> Q6=F_2^6 -> 1+7+7+49 all follow by construction once three binary observables are fixed",
+    "algebraic_completion": "EXACT_CERTIFICATE -- T=F_2^3 -> PG(2,2) -> Q6=F_2^6 -> 1+7+7+49 all follow by construction once three binary coordinates are fixed",
+    "coverage_caveat": "per-eye coverage of all 8 patterns is verified on the grid and total correlation is nonzero; physiological independence of the coordinates is NOT demonstrated",
     "third_bit_screen": "of 8 candidates, only TWO are eye-specific: C1_sphere (canonical, no threshold, literally the vesica sphere membership -- witness-verified; the measured grid corr=1.0 is a sampling artifact of the ~b-thick crescent) and C6_band (eye-specific but CONDITIONAL on the certified |h| edge). All shared (C2,C3,C4,C5) and complementary (C7,C8) candidates carry a single binocular degree of freedom and collapse Q6 to <=32 states",
     "minimal_non_arbitrary_condition": "C1_sphere = |P - E_E| <= R with R = |F - E_E|: the vesica's own defining sphere-membership predicate, one bit per eye, no free parameter. This is the minimal non-arbitrary third observable the vesica canonically supplies",
     "open": [
+      "joint coverage: joint_pairs_realized counts actual (T_L,T_R) pairs on shared grid points; full 64-state coverage on realistic ensembles is NOT yet proven",
       "whether sgn(h),sgn(v) base bits or the certified |h|-band+v_sign zone convention (note 28) is the right per-channel encoding",
       "physiological validation of the sphere-membership bit as a neural observable",
       "whether C1's thin crescent (~baseline thick) is resolvable at psychophysical thresholds"

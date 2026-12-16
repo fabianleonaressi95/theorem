@@ -2,8 +2,8 @@
 """Vesica-Binary Completion-Fano-Q6 audit (issue-level research note).
 
 Tests the proposal: the vesica/bicircular geometry supplies the
-metric support, and THREE independent binary observables per eye
-channel generate T = F_2^3 algebraically, after which
+metric support, and THREE binary coordinates per eye channel
+generate T = F_2^3 algebraically, after which
 PG(2,2) and Q6 = T x T = F_2^6 follow by construction — WITHOUT
 claiming the vesica generates Fano (prohibited by PRs #1352/#1353:
 only 4 canonical points on the VM circle, Tetraktys has no Fano).
@@ -287,15 +287,31 @@ for third in THIRD:
         entry["analytic_witnesses"] = wits
         entry["eye_specificity_proven"] = all(
             w["differs"] for w in wits)
+    # Joint audit: count ACTUAL pairs (T_L(P), T_R(P)) observed on
+    # the SAME grid points -- patterns_L x patterns_R only bounds
+    # the reachable set under channel independence and does NOT
+    # imply all 64 Q6 states occur.
+    joint = set(zip(patL, patR))
+    n_joint = len(joint)
+    entry["joint_pairs"] = {
+        "realized_on_grid": n_joint,
+        "of": 64,
+        "note": "actual (T_L(P),T_R(P)) pairs over identical P; "
+                "patterns_L x patterns_R is only an upper bound "
+                "under channel independence",
+    }
     nL = entry["per_eye"]["L"]["patterns_realized"]
     nR = entry["per_eye"]["R"]["patterns_realized"]
     entry["q6"] = {
         "patterns_L": nL, "patterns_R": nR,
-        "reachable_states_if_independent": nL * nR,
+        "product_bound": nL * nR,
+        "joint_pairs_realized": n_joint,
         "max_reachable_states": (32 if degenerate else 64),
         "note": ("third bit shared/complementary -> one binocular "
                  "degree of freedom -> <=32 states" if degenerate
-                 else "eye-specific third bit -> full 64 possible"),
+                 else "eye-specific third bit -> up to 64 states; "
+                      "joint_pairs_realized is the measured count, "
+                      "not a proof of full coverage"),
     }
     results[third] = entry
 
@@ -367,8 +383,8 @@ zone_bits = {"structure": "{band_hi(|h|), band_lo(|h|), sgn(v)}",
 
 out = {
     "audit": "VESICA_BINARY_COMPLETION",
-    "proposal": "Vesica supplies metric support; three independent "
-                "binary observables per channel generate T=F_2^3; "
+    "proposal": "Vesica supplies metric support; three binary "
+                "coordinates per channel generate T=F_2^3; "
                 "PG(2,2) and Q6=T x T follow algebraically. Does NOT "
                 "claim vesica generates Fano (PRs #1352/#1353).",
     "geometry": {
@@ -401,7 +417,12 @@ out = {
         "algebraic_completion": "EXACT_CERTIFICATE -- T=F_2^3 -> "
                                 "PG(2,2) -> Q6=F_2^6 -> 1+7+7+49 "
                                 "all follow by construction once "
-                                "three binary observables are fixed",
+                                "three binary coordinates are fixed",
+        "coverage_caveat": "per-eye coverage of all 8 patterns is "
+                           "verified on the grid and total "
+                           "correlation is nonzero; physiological "
+                           "independence of the coordinates is "
+                           "NOT demonstrated",
         "third_bit_screen": (
             "of 8 candidates, only TWO are eye-specific: "
             "C1_sphere (canonical, no threshold, literally the "
@@ -418,7 +439,10 @@ out = {
             "one bit per eye, no free parameter. This is the "
             "minimal non-arbitrary third observable the vesica "
             "canonically supplies"),
-        "open": ["whether sgn(h),sgn(v) base bits or the certified "
+        "open": ["joint coverage: joint_pairs_realized counts actual "
+                 "(T_L,T_R) pairs on shared grid points; full 64-state "
+                 "coverage on realistic ensembles is NOT yet proven",
+                 "whether sgn(h),sgn(v) base bits or the certified "
                  "|h|-band+v_sign zone convention (note 28) is the "
                  "right per-channel encoding",
                  "physiological validation of the sphere-membership "

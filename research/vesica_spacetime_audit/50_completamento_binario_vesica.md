@@ -18,7 +18,7 @@ una procedura indipendente e verificabile:
 
 ```
 vesica → supporto metrico
-   + 3 osservabili binarie indipendenti per canale → T = F_2^3
+   + 3 coordinate binarie per canale → T = F_2^3
    → PG(2,2) per via algebrica (retta(x,y) = {x,y,x+y})
    → Q6 = T × T = F_2^6, 64 = 1+7+7+49
 ```
@@ -26,8 +26,8 @@ vesica → supporto metrico
 ## La domanda precisa
 
 *Quale condizione geometrica aggiuntiva, minima e non arbitraria,
-permette di ottenere tre osservabili binarie indipendenti dalla
-struttura della vesica?*
+permette di ottenere tre coordinate binarie dagli osservabili
+della struttura della vesica?*
 
 ## Setup
 
@@ -119,8 +119,51 @@ appartenenza alla sfera di fissazione. L'audit non dichiara
 nessuno dei due canonico per la fisiologia; la mappa zona→T resta
 il riferimento certificato per le analisi Q6 esistenti.
 
+## Attenzione alla formulazione
+
+Tre precisioni che l'audit impone:
+
+1. **Non «statisticamente indipendenti»**: la griglia verifica che
+   ogni occhio realizza tutti gli 8 pattern e che il terzo
+   predicato è strutturalmente eye-specific, ma la total
+   correlation è **non nulla** e l'indipendenza fisiologica non è
+   dimostrata.
+2. **Non «64 stati raggiunti»**: `patterns_L × patterns_R` è un
+   upper bound *se i canali fossero indipendenti*. L'audit
+   congiunto conta le coppie effettive `(T_L(P),T_R(P))` sugli
+   **stessi** punti P.
+
+## Audit congiunto dei 64 stati
+
+Coppie `(T_L,T_R)` effettivamente osservate sulla griglia
+(10.625 punti, ensemble vicino-alla-fissazione):
+
+| Terzo bit | Coppie giunte /64 |
+|-----------|-------------------|
+| C1_sphere | **12** |
+| C2_disp | 12 |
+| C3_panum | 14 |
+| C4_hor | 12 |
+| C5_near | 12 |
+| C6_band | **20** |
+| C7_devc | 12 |
+| C8_close | 10 |
+
+**Q6=F₂⁶ e la partizione 1+7+7+49 restano `EXACT_CERTIFICATE`**
+per costruzione algebrica; la **copertura congiunta** è
+`NUMERIC` e bassa su questo ensemble: i bit base `sgn(h),sgn(v)`
+sono quasi determinati l'uno dall'altro tra i due occhi
+(disparità piccola vicino alla fissazione), quindi le coppie si
+concentrano su una diagonale sottile. La copertura piena
+delle 64 combinazioni richiede ensemble con disparità grandi
+(bersagli periferici o prossimi) — audit futuro.
+
 ## Cosa resta OPEN
 
+0. **Copertura congiunta**: su questo ensemble si osservano
+   12–20 coppie (T_L,T_R) su 64; serve un audit con bersagli a
+   disparità grande per stabilire se le 64 combinazioni siano
+   raggiungibili in condizioni ecologiche.
 1. Se `{sgn(h), sgn(v)}` siano i bit base giusti o se la
    convenzione zona `{band(|h|), sgn(v)}` sia preferibile —
    domanda di codifica, non di geometria.
@@ -140,5 +183,7 @@ certificato con un argomento fisiologico o geometrico
 aggiuntivo.
 
 Status: `EXACT_CERTIFICATE` per la parte algebrica e per la
-classificazione strutturale; `NUMERIC` per copertura/indipendenza
-su griglia; `OPEN` per la scelta fisiologica del terzo bit.
+classificazione strutturale; `NUMERIC` per copertura per-occhio,
+correlazioni e **copertura congiunta** (12–20/64 su questo
+ensemble); `OPEN` per la scelta fisiologica del terzo bit e per
+la raggiungibilità piena degli stati Q6.
