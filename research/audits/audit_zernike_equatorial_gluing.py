@@ -143,7 +143,10 @@ def global_complex(n):
     B0,free0=nullspace_basis(T0)
     B1,free1=nullspace_basis(T1)
     D0ambient=block_diag(d0,d0)
-    D1ambient=block_diag(d1,d1)
+    # Express both top-form coefficients in one global orientation: the
+    # southern chart has the opposite local orientation, hence the minus sign.
+    D1south=[[-x for x in row] for row in d1]
+    D1ambient=block_diag(d1,D1south)
     image0=matmul(D0ambient,B0)
     image1=matmul(D1ambient,B1)
     # Verify matching is preserved by d0.
@@ -169,11 +172,10 @@ def audit_global_sphere_complex(n=2):
 
 
 def main():
-    dims,ranks,betti=audit_global_sphere_complex(2)
+    for n in range(2,6):
+        dims,ranks,betti=audit_global_sphere_complex(n)
+        print(f"PASS N={n}: dimensions={dims}, ranks={ranks}, Betti={betti}")
     print("PASS exact equatorial trace matching and global chain identity")
-    print("Global dimensions C0,C1,C2:",dims)
-    print("Differential ranks:",ranks)
-    print("Global cohomology dimensions:",betti)
     print("LIMIT: matching tangential traces gives a conforming weak de Rham complex.")
     print("LIMIT: no higher smoothness matching, elliptic domain, or spectral convergence.")
 
