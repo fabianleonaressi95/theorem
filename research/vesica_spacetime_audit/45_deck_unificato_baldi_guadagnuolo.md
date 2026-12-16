@@ -79,7 +79,7 @@ Do not claim that the mathematical model is a model of the brain. The opening qu
 
 Show:
 [
-d(P,Q)=sqrt{(Delta x)^2+(Delta y)^2+(Delta z)^2}.
+d(P,Q)=\\sqrt{(\\Delta x)^2+(\\Delta y)^2+(\\Delta z)^2}.
 ]
 
 ### Visual direction
@@ -151,11 +151,11 @@ Do not call the Vesica the geometry of stereopsis. The generic binocular triangl
 
 In the audited configuration:
 [
-delta=0 quad 	ext{on the front Vieth–Müller arc}.
+\\delta=0 \\quad \\text{on the front Vieth–Müller arc}.
 ]
 The numerical Panum band used in the audit is:
 [
-|delta|leq 0.02 	ext{rad}.
+|\\delta|\\leq 0.02 \\text{rad}.
 ]
 
 ### Visual direction
