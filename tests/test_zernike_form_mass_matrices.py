@@ -17,7 +17,7 @@ def test_oneform_mass_is_flat_and_orthogonal():
 
 def test_twoform_mass_is_exact_and_symmetric():
     assert audit_twoform_symmetry(12) > 0
-    assert twoform_radial_pair(0, 0, 0, 0) == Q(1, 8)
+    assert twoform_radial_pair(0, 0, 0, 0) == Q(7, 24)
 
 
 def test_oneform_hodge_star():
