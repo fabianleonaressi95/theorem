@@ -1,0 +1,95 @@
+{
+  "audit": "continuous binocular XYZ reconstruction versus Q6 zone quantization",
+  "status": {
+    "continuous_pinhole_inverse": "EXACT_CERTIFICATE",
+    "abstract_8_zone_label_bijection_to_F2_3": "EXACT_CERTIFICATE",
+    "finite_3d_grid": "NUMERIC",
+    "unique_xyz_reconstruction_from_zone_pair": "FALSE_NONINJECTIVE",
+    "physiological_validation": "OPEN"
+  },
+  "camera": {
+    "baseline_m": 0.065,
+    "eye_height_m": 1.6,
+    "eye_centres": "E_L=(-B/2,H,0), E_R=(+B/2,H,0)",
+    "axes": "parallel, forward +Z, normalized focal length 1",
+    "zone_edges_abs_azimuth_rad": [
+      0.16835871803629107,
+      0.32732595961597327,
+      0.533915971298763
+    ],
+    "zone_rule": "2*searchsorted(edges,abs(azimuth))+int(elevation>=0)",
+    "threshold_warning": "reused from PR #1384; scene-derived, not universal"
+  },
+  "continuous_inverse": {
+    "uL": "tan(azimuth_L)=(X+B/2)/Z",
+    "uR": "tan(azimuth_R)=(X-B/2)/Z",
+    "disparity": "uL-uR=B/Z",
+    "Z": "B/(uL-uR)",
+    "X": "Z*(uL+uR)/2",
+    "YL": "H+tan(elevation_L)*sqrt((X+B/2)^2+Z^2)",
+    "YR": "H+tan(elevation_R)*sqrt((X-B/2)^2+Z^2)",
+    "Y": "(YL+YR)/2"
+  },
+  "grid": {
+    "X_m": [
+      -0.4,
+      0.4,
+      17
+    ],
+    "Y_m": [
+      1.1,
+      2.1,
+      11
+    ],
+    "Z_m": [
+      0.5,
+      4,
+      15
+    ],
+    "points": 2805,
+    "distinct_zone_pairs": 20,
+    "possible_zone_pairs": 64,
+    "zone_pairs_with_multiple_3d_points": 20,
+    "max_points_sharing_one_zone_pair": 1086
+  },
+  "numerical_checks": {
+    "max_abs_xyz_reconstruction_error_m": 5.329070518200751e-15,
+    "max_abs_left_right_vertical_reconstruction_disagreement_m": 4.440892098500626e-16
+  },
+  "collision_witness": {
+    "zone_pair": [
+      1,
+      1
+    ],
+    "point_A_m": [
+      -0.05,
+      2.1,
+      0.5
+    ],
+    "point_B_m": [
+      0.4,
+      1.6,
+      4
+    ],
+    "euclidean_separation_m": 3.5640566774393476
+  },
+  "max_multiplicity_code": {
+    "zone_pair": [
+      1,
+      1
+    ],
+    "multiplicity": 1086,
+    "coordinate_span_m": [
+      0.8,
+      0.5,
+      3.5
+    ]
+  },
+  "interpretation": [
+    "Continuous calibrated binocular angles recover XYZ in this ideal noiseless pinhole geometry.",
+    "The pair of 8-zone labels is a many-to-one quantization: distinct 3-D targets share the same Q6 code.",
+    "The 64-state code organizes coarse binocular categories but cannot by itself uniquely reconstruct continuous XYZ.",
+    "The 49 mixed sector is not automatically equivalent to full 3-D depth information.",
+    "A mutual-information comparison requires an explicit 3-D stimulus prior and observation-noise model."
+  ]
+}
