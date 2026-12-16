@@ -44,8 +44,7 @@ def _key(vector: sp.Matrix, signed: bool) -> tuple[str, ...]:
     pivot = next((x for x in entries if x != 0), None)
     if pivot is None:
         raise ValueError("zero projected vector")
-    scale = abs(float(sp.N(pivot))) if signed else float(sp.N(pivot))
-    if scale == 0:
+    if float(sp.N(pivot)) == 0:
         raise ArithmeticError("failed to choose a projective pivot")
     if signed:
         # Divide by |pivot| using its exact sign at the positive real root.
