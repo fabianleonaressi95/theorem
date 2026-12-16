@@ -59,6 +59,7 @@ The script `scripts/audit_q6_d6_h3_cut_project.py` checks all assertions symboli
 
 1. **Lattice inclusion.** All 64 hypercube vertices are elements of (D_6), all have squared norm 6.
 2. **No collisions.** The 64 vertices have 64 distinct projections in each of (E_\parallel) and (E_\perp).
+   Their radial normalizations are also 64 distinct directions on each corresponding S²; this is a finite-set statement, not yet a continuous map of the whole complex.
 3. **Edges.** All 192 Q6 edges project to squared length 2 in each 3-space.
 4. **Square faces.** For every pair of coordinate directions, the two projected edge vectors have squared lengths 2 and absolute inner product (2/\sqrt5). Each of the 240 square faces therefore projects to a rhombus with diagonal ratio
 \[
