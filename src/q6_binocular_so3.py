@@ -96,7 +96,7 @@ def log_so3(r: Mat3) -> Vec3:
     c = max(-1.0, min(1.0, (r[0][0] + r[1][1] + r[2][2] - 1.0) / 2.0))
     theta = acos(c)
     if theta < 1e-7:
-        return _vee(_add_scaled(r, _transpose(r), -1.0))
+        return tuple(0.5*x for x in _vee(_add_scaled(r, _transpose(r), -1.0)))  # type: ignore[return-value]
     if 3.141592653589793 - theta < 1e-6:
         # At pi the skew part vanishes. Recover an axis from (R+I)/2.
         d = [max(0.0, (r[i][i] + 1.0) / 2.0) for i in range(3)]
@@ -114,7 +114,7 @@ def log_so3(r: Mat3) -> Vec3:
             axis = [-x for x in axis]
         return tuple(theta*x for x in axis)  # type: ignore[return-value]
     v = _vee(_add_scaled(r, _transpose(r), -1.0))
-    factor = theta / sin(theta)
+    factor = theta / (2.0*sin(theta))
     return tuple(factor*x for x in v)  # type: ignore[return-value]
 
 
