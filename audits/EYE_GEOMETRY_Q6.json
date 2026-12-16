@@ -1,0 +1,41 @@
+{
+  "A": {
+    "agree_frac": 1.0,
+    "state_changes": 0,
+    "pinhole": {
+      "visited": 5,
+      "self_loop": 0.9966666666666667,
+      "MI_phase": 0.20032349535399083
+    },
+    "sphere": {
+      "visited": 5,
+      "self_loop": 0.9966666666666667,
+      "MI_phase": 0.20032349535399083
+    }
+  },
+  "B": {
+    "agree_frac": 0.9994288977727013,
+    "state_changes": 1,
+    "pinhole": {
+      "visited": 7,
+      "self_loop": 0.996,
+      "MI_phase": 0.267712527471582
+    },
+    "sphere": {
+      "visited": 7,
+      "self_loop": 0.996,
+      "MI_phase": 0.2707372008508284
+    }
+  },
+  "decomposition": {
+    "geometry_effect": "fraction of timesteps where spherical-eye nodal offset changes the Q6 state",
+    "discretization_effect": "zone quantization (dominant -- see #1390: 5-7/64 states, self-loop 99.7%)",
+    "note": "nodal offset ~5mm vs baseline 65mm changes parallax by <8%; zone boundaries are ~0.1-0.5 rad wide so most states unchanged -- geometry is a small correction, discretization is the bottleneck"
+  },
+  "verdict": {
+    "comparison": "pinhole vs spherical-eye Q6 sequences on identical trajectories",
+    "result": "see per-traj agree_frac -- expected >99% agreement; spherical correction is minor",
+    "conclusion": "the 8-zone limit is a DISCRETIZATION problem, not a pinhole-geometry problem; upgrading the eye model alone will not recover the lost dynamics -- finer zones or state augmentation (position+velocity) is required",
+    "status": "EXPERIMENT COMPLETE -- geometry-vs-discretization decomposition measured"
+  }
+}
