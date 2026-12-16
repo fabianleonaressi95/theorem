@@ -49,16 +49,13 @@ def exact_global_hodge(n=2):
 
     # The global constant scalar and the globally oriented constant area form
     # are represented by unit coefficients on both chart blocks.
-    c0free = [j for j in range(len(B0raw)) if any(B0raw[j][k] for k in range(len(B0raw[0])))]
-    # Recover free-coordinate indices from the same exact trace nullspace.
+    # In the nullspace's free-coordinate chart, a constant on both disks
+    # has coefficient one at the two ambient constant-monomial indices.
     T0 = paired_constraint(trace_rows_for_scalar(n))
     _, free0 = nullspace_basis(T0)
-    c0 = [ZERO for _ in free0]
-    for j, ambient in enumerate(free0):
-        c0[j] = lift_matrix([[1]])[0][0] if all(B0raw[ambient][k] == 1 for k in range(len(B0raw[0]))) else ZERO
-    # A robust constant vector is obtained by reading its free ambient entries.
-    for j, ambient in enumerate(free0):
-        c0[j] = lift_matrix([[1 if ambient in (0, len(monomials(n))) else 0]])[0][0]
+    constant_indices = (0, len(monomials(n)))
+    c0 = [lift_matrix([[1 if ambient in constant_indices else 0]])[0][0]
+          for ambient in free0]
     assert all(x == ZERO for row in mmul(L0, [[x] for x in c0]) for x in row)
 
     area = [[ZERO],[ZERO]]
