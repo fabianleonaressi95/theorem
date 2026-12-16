@@ -2,6 +2,9 @@
   "S0": {
     "acc": 0.984,
     "persist": 0.996,
+    "acc_on_changes": 0.0,
+    "n_changes": 7,
+    "mean_logp_change": -2.7833354307399607,
     "state_space": 64,
     "coverage_A": 0.078125,
     "coverage_B": 0.109375,
@@ -19,6 +22,11 @@
     "level": "S0"
   },
   "S1": {
+    "acc": 0.0,
+    "persist": 0.9954285714285714,
+    "acc_on_changes": 0.0,
+    "n_changes": 8,
+    "mean_logp_change": -1.1302106257432554,
     "acc": 0,
     "persist": 0.9954285714285714,
     "state_space": 512,
@@ -38,6 +46,23 @@
     "level": "S1"
   },
   "S2": {
+    "acc": 0.9668571428571429,
+    "persist": 0.9948571428571429,
+    "acc_on_changes": 0.0,
+    "n_changes": 9,
+    "mean_logp_change": -2.204793468929569,
+    "states_A": 9,
+    "states_B": 10,
+    "level": "S2"
+  },
+  "S3": {
+    "acc": 0.0,
+    "persist": 0.9914285714285714,
+    "acc_on_changes": 0.0,
+    "n_changes": 15,
+    "mean_logp_change": -0.9262476846577107,
+    "states_A": 13,
+    "states_B": 16,
     "acc": 0,
     "persist": 0.9942857142857143,
     "state_space": 8192,
@@ -77,6 +102,11 @@
   },
   "verdict": {
     "question": "which augmented-state level makes Q6 dynamics predictive?",
+    "results": "see S0-S3: acc vs persist vs acc_on_changes",
+    "note": "S3 history-state space is large; smoothing alpha=0.5 used for unseen transitions",
+    "status": "EXPERIMENT COMPLETE"
+  }
+}
     "results": "see S0-S3: accuracy, persistence, accuracy on changes, coverage and per-state visit summaries",
     "note": "S2 is q x v_dir x speed_band x spin_band (8192 states). S3 is q_t x (vdir_t,vdir_t-1) (4096 states), not a full pair of S1 states. All levels have repeated states; the earlier claim that every augmented state is visited exactly once is false.",
     "status": "NUMERIC; Markov predictor does not beat persistence on this synthetic hold-out protocol"
