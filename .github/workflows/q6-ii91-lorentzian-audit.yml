@@ -15,8 +15,10 @@ on:
       - "tests/test_e10_d6_parabolic_minkowski.py"
       - "scripts/audit_h3_d6_q6_lorentzian.py"
       - "scripts/audit_e8_h3_minkowski.py"
+      - "scripts/audit_e8_h3_e10_intertwiner.py"
       - "tests/test_h3_d6_q6_lorentzian.py"
       - "tests/test_e8_h3_minkowski.py"
+      - "tests/test_e8_h3_e10_intertwiner.py"
       - "docs/research/Q6_II91_LORENTZIAN_CUT_PROJECT_AUDIT.md"
       - ".github/workflows/q6-ii91-lorentzian-audit.yml"
 
@@ -29,5 +31,5 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install --upgrade pip sympy pytest
-      - run: python scripts/audit_ii91_e10_coxeter.py && python scripts/audit_d6_e10_coxeter_obstruction.py && python scripts/audit_e10_d6_parabolic_minkowski.py && python scripts/audit_h3_d6_q6_lorentzian.py && python scripts/audit_e8_h3_minkowski.py
-      - run: python -m pytest tests/test_ii91_e10_coxeter.py tests/test_d6_e10_coxeter_obstruction.py tests/test_e10_d6_parabolic_minkowski.py tests/test_h3_d6_q6_lorentzian.py tests/test_e8_h3_minkowski.py -q
+      - run: python scripts/audit_ii91_e10_coxeter.py && python scripts/audit_d6_e10_coxeter_obstruction.py && python scripts/audit_e10_d6_parabolic_minkowski.py && python scripts/audit_h3_d6_q6_lorentzian.py && python scripts/audit_e8_h3_minkowski.py && python scripts/audit_e8_h3_e10_intertwiner.py
+      - run: python -m pytest tests/test_ii91_e10_coxeter.py tests/test_d6_e10_coxeter_obstruction.py tests/test_e10_d6_parabolic_minkowski.py tests/test_h3_d6_q6_lorentzian.py tests/test_e8_h3_minkowski.py tests/test_e8_h3_e10_intertwiner.py -q
