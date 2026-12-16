@@ -22,7 +22,7 @@ class DisparitySupportRankAuditTests(unittest.TestCase):
         self.assertEqual(len(self.data["regimes"]), 3)
         sizes = [v["C1_sphere"]["n_points"]
                  for v in self.data["regimes"].values()]
-        self.assertEqual(sizes, [10625 // 3 + 1, 10625 // 3, 10625 // 3])
+        self.assertEqual(sizes, [10625 // 3 + 1, 10625 // 3 + 1, 10625 // 3])
 
     def test_joint_support_and_centered_rank_bounds(self):
         for regime in self.data["regimes"].values():
@@ -35,7 +35,6 @@ class DisparitySupportRankAuditTests(unittest.TestCase):
                 self.assertEqual(len(regime[key]["singular_values_49"]), 49)
 
     def test_entropy_and_effective_support_are_consistent(self):
-        import math
         for regime in self.data["regimes"].values():
             result = regime["C1_sphere"]
             self.assertGreaterEqual(result["joint_entropy_bits"], 0.0)
