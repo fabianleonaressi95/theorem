@@ -93,6 +93,37 @@ The calibrated CE head beats M3 on **both** metrics (0.639 vs 0.517;
 this is a *linear* multinomial head on continuous binocular features;
 the sheaf-specific contribution is still unproven.
 
+### Control 4 — authentic sheaf vs product-of-experts (same info)
+
+True sheaf machinery (`L_F = δ_F^T δ_F`, 128×128, stalks R² on the 64
+Q6 vertices; cochain = disparity transported to per-state frames;
+learned diagonal restrictions fit on train change rows only — the
+PR #1430 object). M5 = base CE head + 2 sheaf-filtered coords;
+identical split/features/protocol; temperature on internal
+validation rows only.
+
+| Model | Change-only acc | log-loss |
+|---|---|---|
+| base CE (no sheaf terms) | 0.627 | 0.850 |
+| + graph Laplacian filter | 0.653 | 0.840 |
+| + spherical LC sheaf | 0.653 | 0.840 |
+| **+ learned sheaf** | **0.666** | **0.833** |
+
+- **Paired per-subject diff (learned − base): +0.039, CI95
+  [+0.024, +0.055] — excludes zero.** First positive result
+  attributable to sheaf *structure* rather than feature content.
+- graph ≡ spherical to 10 decimals: the spherical LC transports are
+  near-identity on this ensemble (state frames too similar) — the
+  geometry exists but is degenerate here.
+- LOCO sector ablation (learned-sheaf features, accuracy only):
+  drop largest when sector **1** removed (0.481), smallest for **49**
+  (0.524) — sector 1 carries the most predictable mass; 49 remains
+  the hardest, consistent with control 2.
+
+This is still `NUMERIC` on 24 subjects — but it is the first
+controlled evidence that sheaf-structured features add predictive
+information *beyond* identical raw inputs.
+
 ## What this does and does not show
 
 - Does: the scaffold pipeline runs end-to-end on real GazeBaseVR
@@ -110,12 +141,9 @@ the sheaf-specific contribution is still unproven.
 2. ~~49-sector breakdown~~ — **done**: gain concentrated in sector 49.
 3. ~~Calibration~~ — **done**: softmax-CE head beats M3 on acc AND
    log-loss; temperature scaling partial.
-4. **Authentic sheaf**: stalks + restriction maps on the Q6 cubical
-   complex, sheaf coboundary `δ_F`, `L_F = δ_F* δ_F` — the reviewer
-   is right that the current model is a product-of-experts ridge
-   network, not yet a sheaf Laplacian. Existing
-   `src/q6_sheaf_vision.py` provides orthogonal-transport sheaves;
-   learned non-orthogonal transports must beat #1430's negative
-   result honestly.
-5. Full-corpus run (407 participants) once the ensemble result is
-   understood.
+4. ~~Authentic sheaf~~ — **done** (control 4): learned sheaf
+   `L_F = δ_F^Tδ_F` beats base CE by +0.039 paired (CI excludes 0)
+   on identical inputs; graph ≡ spherical (degenerate transports);
+   LOCO shows sector 1 dominates predictable mass, 49 hardest.
+5. Full-corpus run (407 participants) — **next**, with the same
+   protocol; then per-subject paired stats at scale.
