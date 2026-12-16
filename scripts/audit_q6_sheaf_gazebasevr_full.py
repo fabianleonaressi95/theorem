@@ -49,10 +49,12 @@ from src.q6_learned_binocular_sheaf import (  # noqa: E402
 )
 from src.q6_d6_binocular import build_spherical_q6_sheaf  # noqa: E402
 from src.q6_sheaf_vision import Q6BinocularSheaf  # noqa: E402
+from src.q6_sheaf_vision import Q6BinocularSheaf, q6_edges  # noqa: E402
 from src.q6_sheaf_weitzenbock import (  # noqa: E402
     bochner_forman_split, curvature_report,
 )
 from src.q6_weitzenbock import block_bochner_weitzenboeck  # noqa: E402
+from src import q6_sign_s2  # noqa: E402
 import audit_q6_d6_sheaf_benchmark as d6base  # noqa: E402
 
 OUT_DEFAULT = REPO / "audits" / "Q6_SHEAF_GAZEBASEVR_FULL.json"
@@ -319,6 +321,30 @@ def run(zip_path, seed, out_path, limit=None):
             d6base.laplacian_matrix(Q6BinocularSheaf.flat())),
     }
 
+    # Q6 -> S^2 candidate map (PR #1439 projection): align the 64
+    # empirical per-state (h,v) frames, mapped to S^2, against the
+    # 64 projected sign-vertex directions, paired by state index.
+    # NUMERIC diagnostic for the CONDITIONAL identification of the
+    # cut-and-project sphere with the gaze sphere.
+    try:
+        fr = np.asarray(frames, dtype=float)
+        Fdirs = q6_sign_s2.angles_to_s2(fr)
+        wb["q6_s2_candidate"] = {
+            "map": "state bits -> {+-1}^6 -> v @ P_parallel "
+                   "(PR #1439 D6->H3 cut-and-project) -> radial S^2",
+            "parallel": q6_sign_s2.alignment_report(
+                Fdirs, q6_sign_s2.s2_directions(perp=False),
+                seed=seed),
+            "perpendicular": q6_sign_s2.alignment_report(
+                Fdirs, q6_sign_s2.s2_directions(perp=True),
+                seed=seed),
+            "status": "CONDITIONAL candidate map; alignment is "
+                      "NUMERIC evidence only, chart convention "
+                      "declared in src/q6_sign_s2.angles_to_s2",
+        }
+    except Exception as exc:  # never let diagnostics kill the run
+        wb["q6_s2_candidate"] = {"error": str(exc)}
+
     Fbase_fit = Q6DynamicSheaf._trans_features_static(
         xL[ch_idx][fit_rows], xR[ch_idx][fit_rows], q_fit_idx)
     Fbase_val = Q6DynamicSheaf._trans_features_static(
@@ -328,6 +354,85 @@ def run(zip_path, seed, out_path, limit=None):
              for nm, f in filts.items()}
     sf_v = {nm: sa.sheaf_block_features(C_ch[val_rows],
               q[ch_idx][val_rows], f) for nm, f in filts.items()}
+
+    # ---- relational field features (roadmap item: holonomy/residual
+    # beyond F).  sheaf_block_features only ever sees the DIAGONAL
+    # 2x2 block of a filter because each cochain row is supported on
+    # a single state block -- so every existing M5 variant is
+    # intrinsically LOCAL.  To test relational structure we build a
+    # dense per-state mean cochain field mu (64,2) from fit_rows
+    # ONLY, then apply the full 128x128 filter: off-diagonal blocks
+    # now genuinely mix neighbouring states.
+    Cf_fit = C_ch[fit_rows].reshape(len(fit_rows), 64, 2)
+    own_fit = Cf_fit[np.arange(len(fit_rows)), q_fit_idx, :]
+    mu2 = np.zeros((64, 2))
+    cnt_mu = np.bincount(q_fit_idx, minlength=64)
+    np.add.at(mu2, q_fit_idx, own_fit)
+    gmean = own_fit.mean(0) if len(own_fit) else np.zeros(2)
+    mu2 = np.divide(mu2, cnt_mu[:, None],
+                    out=np.tile(gmean, (64, 1)),
+                    where=cnt_mu[:, None] > 0)
+    mu_flat = mu2.reshape(-1)
+
+    def field_tbl(fmat):
+        """(64,2) per-state feature table = filt applied to the
+        dense mean-cochain field; gather by state index."""
+        return (fmat @ mu_flat).reshape(64, 2)
+
+    q_val_idx = q[ch_idx][val_rows]
+
+    # neighbour-mean raw field: graph adjacency average of mu,
+    # zero learned parameters, purely relational control
+    edges_q6 = q6_edges()
+    adj = np.zeros((64, 64))
+    for u, v, _k in edges_q6:
+        adj[u, v] += 1.0
+        adj[v, u] += 1.0
+    deg = adj.sum(1, keepdims=True)
+    nbr_tbl = (adj @ mu2) / np.maximum(deg, 1.0)
+
+    # edge-residual divergence per state: r_e = A_e mu_u - B_e mu_v,
+    # accumulated with orientation sign (u:+, v:-), degree-normalised.
+    # learned_div uses the fitted restrictions; graph_div is the
+    # parameter-free control (A=B=I -> mu_u - mu_v).
+    def div_table(left_scales, right_scales):
+        div = np.zeros((64, 2))
+        for e, (u, v, _k) in enumerate(edges_q6):
+            r = (left_scales[e] * mu2[u]
+                 - right_scales[e] * mu2[v])
+            div[u] += r
+            div[v] -= r
+        return div / 6.0
+
+    ones2 = np.ones((len(edges_q6), 2))
+    ld_tbl = div_table(lp_dict["learned"].left_scales,
+                       lp_dict["learned"].right_scales)
+    gd_tbl = div_table(ones2, ones2)
+
+    field_names = ("graph", "spherical", "learned",
+                   "learned_shared", "learned_forman", "cochain_raw")
+    field_tbls = {nm: field_tbl(filts[nm]) for nm in field_names}
+
+    def make_feats(Cr, qr):
+        """All M5 extra-feature variants for cochain rows Cr at
+        states qr.  Filter variants are per-sample; field/div/nbr
+        variants are per-state tables gathered by state."""
+        out = {nm: sa.sheaf_block_features(Cr, qr, f)
+               for nm, f in filts.items()}
+        for nm, tbl in field_tbls.items():
+            out[f"field_{nm}"] = tbl[qr]
+        out["nbr_raw"] = nbr_tbl[qr]
+        out["learned_div"] = ld_tbl[qr]
+        out["graph_div"] = gd_tbl[qr]
+        out["combo4"] = np.hstack(
+            [out["cochain_raw"], out["field_learned"]])
+        out["combo8"] = np.hstack(
+            [out["cochain_raw"], out["nbr_raw"],
+             out["field_learned"], out["learned_div"]])
+        return out
+
+    sf_tr = make_feats(C_ch[fit_rows], q_fit_idx)
+    sf_v = make_feats(C_ch[val_rows], q_val_idx)
 
     def fit_ce_variant(extra_fit, extra_val):
         Ff = np.hstack([Fbase_fit, extra_fit])
@@ -340,6 +445,8 @@ def run(zip_path, seed, out_path, limit=None):
     W_base, T_base = fit_ce_variant(
         np.zeros((len(fit_rows), 0)), np.zeros((len(val_rows), 0)))
     W_m5 = {nm: fit_ce_variant(sf_tr[nm], sf_v[nm]) for nm in filts}
+    W_m5 = {nm: fit_ce_variant(sf_tr[nm], sf_v[nm])
+            for nm in sf_tr}
 
     def sector_of(states):
         a, b = states // 8, states % 8
@@ -369,6 +476,7 @@ def run(zip_path, seed, out_path, limit=None):
     m5_diff, m5_diff_shared = [], []
     m5_diff_bochner, m5_diff_forman = [], []
     m5_diff_raw, m5_diff_fperm = [], []
+    m5_diff_extra = {}   # relational/capacity variants -> [d]
     loco_acc = {}
     sector_stats = {}
     coh_js, gate_bce = [], []
@@ -424,6 +532,12 @@ def run(zip_path, seed, out_path, limit=None):
         acc_l = acc_ls = None
         for nm, (Wv, Tv) in W_m5.items():
             sf = sa.sheaf_block_features(C_te, xt_state, filts[nm])
+        sf_all = make_feats(C_te, xt_state)
+        sf_cache = {}
+        acc_l = acc_ls = None
+        acc_extra = {}
+        for nm, (Wv, Tv) in W_m5.items():
+            sf = sf_all[nm]
             sf_cache[nm] = sf
             Fv = np.hstack([Fte, sf])
             Zv = Fv @ Wv / Tv
@@ -444,12 +558,16 @@ def run(zip_path, seed, out_path, limit=None):
                 acc_raw = acc_v
             elif nm == "forman_perm":
                 acc_fp = acc_v
+            else:
+                acc_extra[nm] = acc_v
         m5_diff.append(acc_l - acc_b2)
         m5_diff_shared.append(acc_ls - acc_b2)
         m5_diff_bochner.append(acc_b - acc_b2)
         m5_diff_forman.append(acc_f - acc_b2)
         m5_diff_raw.append(acc_raw - acc_b2)
         m5_diff_fperm.append(acc_fp - acc_b2)
+        for nm2, acc_v in acc_extra.items():
+            m5_diff_extra.setdefault(nm2, []).append(acc_v - acc_b2)
 
         Fl = np.hstack([Fte, sf_cache["learned"]])
         for sec_name, Wl in loco_W.items():
@@ -608,6 +726,9 @@ def run(zip_path, seed, out_path, limit=None):
                     gb.bootstrap_ci(m5_diff_raw),
                 "paired_diff_forman_perm_minus_base":
                     gb.bootstrap_ci(m5_diff_fperm),
+                "paired_diff_relational_variants": {
+                    nm: gb.bootstrap_ci(dv)
+                    for nm, dv in m5_diff_extra.items()},
                 "frac_positive_subjects": {
                     "learned": float(np.mean(np.array(m5_diff) > 0)),
                     "learned_shared": float(
@@ -620,6 +741,16 @@ def run(zip_path, seed, out_path, limit=None):
                         np.mean(np.array(m5_diff_raw) > 0)),
                     "forman_perm": float(
                         np.mean(np.array(m5_diff_fperm) > 0))},
+                "frac_positive_relational_variants": {
+                    nm: float(np.mean(np.array(dv) > 0))
+                    for nm, dv in m5_diff_extra.items()},
+                "relational_variants_note": "field_* apply the same "
+                    "128x128 filters to a dense per-state mean "
+                    "cochain (fit_rows only) so off-diagonal blocks "
+                    "matter; nbr_raw/graph_div are parameter-free "
+                    "relational controls; learned_div accumulates "
+                    "edge residuals A_e mu_u - B_e mu_v per state; "
+                    "combo4/combo8 are capacity-matched bundles",
                 "model_map": "M6_connection = learned_bochner "
                              "(Bochner part B of L_F = B + F); "
                              "M7_connection_plus_curvature = "
