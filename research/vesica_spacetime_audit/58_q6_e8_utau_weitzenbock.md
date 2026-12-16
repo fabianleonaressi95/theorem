@@ -1,6 +1,6 @@
 # Q6–E8/U_tau spherical projection: degree-zero Weitzenböck test
 
-**Status:** exact Q(tau) projection coefficients are now wired into the spherical adapter; the final unit-vector normalization and Levi-Civita transports are numerical. CI execution is pending. The exact upstream E8/H3 intertwiner audit is run before projection.
+**Status (2026-12-16):** PR #1447 is merged. The exact Q(tau) projection and degree-zero orthogonal-transport test passed in CI (run #49887055301). The general binocular sheaf and cubical Hodge workflows were subsequently repaired and both passed on `main` (runs #49889335246 and #49889341204). The exact upstream E8/H3 intertwiner audit is run before projection.
 
 ## 1. Data model
 
@@ -42,9 +42,19 @@ This is an exact algebraic consequence of orthogonality and the graph Laplacian 
 
 - **PROVED (conditional theorem):** for orthogonal rank-two edge transports on the Q6 1-skeleton with the stated restrictions, the degree-zero Forman residual vanishes.
 - **EXACT_CERTIFICATE:** the 64 projection coefficients and the 32/16 collision multiplicities are computed over \\(\\mathbb Q(\\tau)\\), subject to the upstream E8/H3 audit.
-- **NUMERIC (pending CI):** the code constructs spherical Levi-Civita transports from the exact projected rays and checks reconstruction, spectrum, square holonomy and residual.
+- **NUMERIC (CI PASS):** the code constructs spherical Levi-Civita transports from the exact projected rays and checks reconstruction, spectrum, square holonomy and residual; the focused test suite passed in run #49887055301.
 - **OPEN:** exact algebraic treatment of the normalized S2 coordinates and face-level degree-one operator/curvature term.
 - **Not implied:** (F=0) does not mean spherical holonomy is zero. Holonomy around squares can be nontrivial; it is stored by the edge transports and is independent of this degree-zero block split.
 - **Not implied:** the learned diagonal sheaf from the GazeBaseVR benchmark is not orthogonal. Its nonzero, potentially indefinite Forman residual is a different operator and cannot be identified with the spherical Levi-Civita result.
 
 The previous full-corpus audit explicitly recorded that its learned Weitzenböck decomposition was not derived for the projection operator. This adapter addresses the graph-level orthogonal-connection case only; it does not rewrite the empirical benchmark's status.
+
+
+## 4. CI provenance and scope
+
+- PR #1447: merged at `ac2350c560560e1654e11fd2bf6022d1443e8d53`.
+- Focused E8/U_tau Weitzenböck workflow: [run #49887055301](https://github.com/fabianleonaressi95/theorem/actions/runs/49887055301), **success**.
+- General binocular/sheaf audit: [run #49889335246](https://github.com/fabianleonaressi95/theorem/actions/runs/49889335246), **success**.
+- General cubical/Hodge audit: [run #49889341204](https://github.com/fabianleonaressi95/theorem/actions/runs/49889341204), **success**.
+
+The latter two runs were triggered by subsequent workflow-file repairs on `main`; they validate those workflow executions on their respective commits, not retroactively the merge commit of PR #1447. The result remains scoped to the listed tests and audit scripts. It does not prove a face-level degree-one Weitzenböck formula, a Cartan identification, or a physical interpretation.
