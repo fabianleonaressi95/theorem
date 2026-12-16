@@ -113,6 +113,8 @@ def main() -> None:
 
     P_parallel = Q[:, :3]
     P_perp = Q[:, 3:]
+    row_parallel = [P_parallel.row(i) for i in range(6)]
+    row_perp = [P_perp.row(i) for i in range(6)]
     vertices = list(product((-1, 1), repeat=6))
 
     # Q6 is a 64-point subset of D6: integer coordinates, even coordinate sum.
