@@ -578,7 +578,7 @@ Do not say that the observed Q6 labels predict the ball’s trajectory. The curr
 ---
 
 # Slide 16 — One architecture, different evidence levels
-**Time:** 1:45
+**Time:** 2:00
 
 ### On screen
 **A map of results, not a claim that everything is already unified**
