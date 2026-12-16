@@ -43,7 +43,8 @@ from src.q6_dynamic_sheaf import (  # noqa: E402
     softmax_ce_probs, temperature_scale,
 )
 from src.q6_learned_binocular_sheaf import (  # noqa: E402
-    fit_edge_restrictions, learned_sheaf_laplacian,
+    fit_direction_shared_restrictions, fit_edge_restrictions,
+    learned_sheaf_laplacian,
 )
 from src.q6_sheaf_vision import Q6BinocularSheaf  # noqa: E402
 
@@ -245,19 +246,10 @@ def run(zip_path, n_subjects, seed, out_path):
         Q6BinocularSheaf.flat())
     filt_sph = np.eye(128) - d6base.TAU * d6base.laplacian_matrix(
         build_spherical_q6_sheaf(frames))
-    fc_ch = np.hstack([xL[ch_idx], xR[ch_idx]])
-    C_ch = build_cochains(fc_ch, q[ch_idx], frames)
-    lparams = fit_edge_restrictions(
-        C_ch, np.arange(len(ch_idx)), regularization=0.05)
-    L_learned = learned_sheaf_laplacian(lparams)
-    lam = float(np.linalg.eigvalsh(L_learned)[-1])
-    tau_l = 0.9 / lam if lam > 1e-12 else 0.0
-    filt_learned = np.eye(128) - tau_l * L_learned
-    filts = {"graph": filt_graph, "spherical": filt_sph,
-             "learned": filt_learned}
-
-    # internal train/val split of change rows: temperature is fitted
-    # on validation rows only, never on test (reviewer requirement)
+    # internal train/val split of change rows FIRST: restriction maps,
+    # CE weights and temperatures are fitted on fit_rows only;
+    # val_rows are used exclusively for temperature scaling, never for
+    # any fit (reviewer requirement, PR #1438 phase A).
     rng3 = np.random.default_rng(seed + 11)
     ch_perm = rng3.permutation(len(ch_idx))
     n_val = max(1, int(0.15 * len(ch_perm)))
@@ -265,6 +257,24 @@ def run(zip_path, n_subjects, seed, out_path):
     q_fit_idx = q[ch_idx][fit_rows]
     qn_fit = qn[ch_idx][fit_rows]
     qn_val = qn[ch_idx][val_rows]
+
+    fc_ch = np.hstack([xL[ch_idx], xR[ch_idx]])
+    C_ch = build_cochains(fc_ch, q[ch_idx], frames)
+    # learned restrictions fit on FIT rows only -- val/test rows never
+    # enter the restriction fit
+    filts = {"graph": filt_graph, "spherical": filt_sph}
+    for nm, lp in (
+            ("learned", fit_edge_restrictions(
+                C_ch[fit_rows], np.arange(len(fit_rows)),
+                regularization=0.05)),
+            ("learned_shared", fit_direction_shared_restrictions(
+                C_ch[fit_rows], np.arange(len(fit_rows))))):
+        L_l = learned_sheaf_laplacian(lp)
+        lam = float(np.linalg.eigvalsh(L_l)[-1])
+        tau_l = 0.9 / lam if lam > 1e-12 else 0.0
+        filts[nm] = np.eye(128) - tau_l * L_l
+        if nm == "learned":
+            learned_tau = tau_l
     Fbase_fit = Q6DynamicSheaf._trans_features_static(
         xL[ch_idx][fit_rows], xR[ch_idx][fit_rows], q_fit_idx)
     Fbase_val = Q6DynamicSheaf._trans_features_static(
@@ -316,6 +326,7 @@ def run(zip_path, n_subjects, seed, out_path):
     m5_acc = {}           # variant -> [acc per subject]
     m5_ll = {}            # variant -> [ll per subject]
     m5_diff = []          # paired learned-sheaf minus base-CE acc
+    m5_diff_shared = []   # paired direction-shared sheaf minus base
     loco_acc = {}         # sector -> [acc per subject]
     sector_stats = {}   # sector -> {"M3": [correct,total], "M4": [...]}
     all_test_states = []
@@ -380,8 +391,11 @@ def run(zip_path, n_subjects, seed, out_path):
             m5_ll.setdefault(nm, []).append(ll_v)
             if nm == "learned":
                 acc_l = acc_v
-        # paired per-subject difference: learned sheaf vs base CE
+            elif nm == "learned_shared":
+                acc_ls = acc_v
+        # paired per-subject differences vs base CE
         m5_diff.append(acc_l - acc_b2)
+        m5_diff_shared.append(acc_ls - acc_b2)
         # leave-one-sector-out (accuracy only; temperature irrelevant)
         Fl = np.hstack([Fbase_te, sf_cache["learned"]])
         for sec_name, Wl in loco_W.items():
@@ -474,12 +488,15 @@ def run(zip_path, n_subjects, seed, out_path):
                 },
             },
             "sheaf_m5_control4": {
-                "protocol": "identical split/features; M5 = base CE "
-                            "head + 2 sheaf-filtered disparity coords "
-                            "at own state block; L_F = delta^T delta "
-                            "for graph/spherical/learned transports; "
-                            "temperature fitted on internal "
-                            "validation rows only",
+                "protocol": "identical split/features/rows; M5 = "
+                            "base CE head + 2 sheaf-filtered disparity "
+                            "coords at own state block; L_F = "
+                            "delta^T delta for graph/spherical/"
+                            "learned/learned_shared transports; "
+                            "restrictions and CE weights fit on "
+                            "fit_rows only; temperature fitted on "
+                            "internal validation rows only; paired "
+                            "unit = held-out subjects",
                 "base_ce_valcal": {
                     "accuracy": gb.bootstrap_ci(
                         [v[0] for v in m5_base.values()]),
@@ -492,10 +509,15 @@ def run(zip_path, n_subjects, seed, out_path):
                     for nm in m5_acc},
                 "paired_diff_learned_minus_base":
                     gb.bootstrap_ci(m5_diff),
+                "paired_diff_learned_shared_minus_base":
+                    gb.bootstrap_ci(m5_diff_shared),
                 "loco_sector_ablation_learned": {
                     sec: gb.bootstrap_ci(v) for sec, v in
                     loco_acc.items()},
-                "learned_tau": tau_l,
+                "learned_tau": learned_tau,
+                "paired_unit": "7 held-out subjects (paired "
+                               "per-subject differences, not 24 "
+                               "independent observations)",
             },
             "sector_breakdown_change_only": {
                 s: {m: (v[0] / v[1] if v[1] else None)
@@ -521,14 +543,18 @@ def run(zip_path, n_subjects, seed, out_path):
                     "model is a product-of-experts ridge network with "
                     "JS-divergence coherence -- it is NOT yet a sheaf "
                     "Laplacian L_F = delta*_F delta_F (reviewer comment "
-                    "on PR #1436); true sheaf transports are future "
-                    "work (issue #1434 control 4)",
+                    "on PR #1436). M5 sheaf variants DO use a true "
+                    "sheaf Laplacian L_F = delta*_F delta_F (issue "
+                    "#1434 control 4, PR #1438)",
         "limitations": [
             "ridge heads are least-squares approximations; M4 "
             "log-loss is uncalibrated (same caveat as synthetic run)",
-            "no learned edge transports (the PR #1430 object) yet",
+            "M5 learned restrictions are diagonal positive gains "
+            "(PR #1430 machinery); full non-orthogonal transports "
+            "remain OPEN",
             "Weitzenbock decomposition NOT derived for this operator",
-            "24-subject seeded ensemble; generalization to all 407 "
+            "24-subject seeded ensemble; paired statistics have n=7 "
+            "held-out subjects; generalization to all 407 "
             "participants and other tasks remains OPEN",
         ],
     }

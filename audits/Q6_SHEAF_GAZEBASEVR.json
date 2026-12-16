@@ -127,7 +127,7 @@
       }
     },
     "sheaf_m5_control4": {
-      "protocol": "identical split/features; M5 = base CE head + 2 sheaf-filtered disparity coords at own state block; L_F = delta^T delta for graph/spherical/learned transports; temperature fitted on internal validation rows only",
+      "protocol": "identical split/features/rows; M5 = base CE head + 2 sheaf-filtered disparity coords at own state block; L_F = delta^T delta for graph/spherical/learned/learned_shared transports; restrictions and CE weights fit on fit_rows only; temperature fitted on internal validation rows only; paired unit = held-out subjects",
       "base_ce_valcal": {
         "accuracy": {
           "mean": 0.6270239489628227,
@@ -185,66 +185,93 @@
         },
         "learned": {
           "accuracy": {
-            "mean": 0.6658909859907577,
+            "mean": 0.6655354604631695,
             "ci95": [
-              0.6285453437979154,
-              0.7064793911422508
+              0.6283991794464105,
+              0.70615975192918
             ],
             "n": 7
           },
           "log_loss": {
-            "mean": 0.8327810384735411,
+            "mean": 0.8329907851912344,
             "ci95": [
-              0.8100676888422147,
-              0.8548423325176537
+              0.8103102780430367,
+              0.855030599859863
+            ],
+            "n": 7
+          }
+        },
+        "learned_shared": {
+          "accuracy": {
+            "mean": 0.6636132492581656,
+            "ci95": [
+              0.6258966989142827,
+              0.7044767548942089
+            ],
+            "n": 7
+          },
+          "log_loss": {
+            "mean": 0.8342421527252907,
+            "ci95": [
+              0.811762232470265,
+              0.8560681732641944
             ],
             "n": 7
           }
         }
       },
       "paired_diff_learned_minus_base": {
-        "mean": 0.0388670370279351,
+        "mean": 0.03851151150034677,
         "ci95": [
-          0.024492646852724606,
-          0.05493066701598581
+          0.02434120998401838,
+          0.05436780202994968
+        ],
+        "n": 7
+      },
+      "paired_diff_learned_shared_minus_base": {
+        "mean": 0.036589300295342894,
+        "ci95": [
+          0.023080931389793464,
+          0.05154112857927861
         ],
         "n": 7
       },
       "loco_sector_ablation_learned": {
         "1": {
-          "mean": 0.48065598613555466,
+          "mean": 0.4801144262441248,
           "ci95": [
-            0.4604210396828566,
-            0.5018716102101509
+            0.46018009980898145,
+            0.5013180838392702
           ],
           "n": 7
         },
         "7_L": {
-          "mean": 0.4993386412619329,
+          "mean": 0.4989647971237004,
           "ci95": [
-            0.460011851291024,
-            0.5376178402271806
+            0.45986490619629233,
+            0.5368237525323744
           ],
           "n": 7
         },
         "7_R": {
-          "mean": 0.519245638521007,
+          "mean": 0.5188553693009836,
           "ci95": [
-            0.4502489332221628,
-            0.5886097217104458
+            0.4497352543517033,
+            0.588244615516636
           ],
           "n": 7
         },
         "49": {
-          "mean": 0.5238558713686757,
+          "mean": 0.5234484535514335,
           "ci95": [
-            0.4580309488206103,
-            0.5979165316218847
+            0.4576281002278824,
+            0.5974487692951428
           ],
           "n": 7
         }
       },
-      "learned_tau": 0.06537501709113908
+      "learned_tau": 0.06534525981360509,
+      "paired_unit": "7 held-out subjects (paired per-subject differences, not 24 independent observations)"
     },
     "sector_breakdown_change_only": {
       "1": {
@@ -296,11 +323,11 @@
     },
     "sheaf_energy": 0.008481297740583085
   },
-  "confound": "RESOLVED for feature richness by the M4_state_only_ablation row (one-hot zone inputs, same architecture/split). Remaining caveat: this model is a product-of-experts ridge network with JS-divergence coherence -- it is NOT yet a sheaf Laplacian L_F = delta*_F delta_F (reviewer comment on PR #1436); true sheaf transports are future work (issue #1434 control 4)",
+  "confound": "RESOLVED for feature richness by the M4_state_only_ablation row (one-hot zone inputs, same architecture/split). Remaining caveat: this model is a product-of-experts ridge network with JS-divergence coherence -- it is NOT yet a sheaf Laplacian L_F = delta*_F delta_F (reviewer comment on PR #1436). M5 sheaf variants DO use a true sheaf Laplacian L_F = delta*_F delta_F (issue #1434 control 4, PR #1438)",
   "limitations": [
     "ridge heads are least-squares approximations; M4 log-loss is uncalibrated (same caveat as synthetic run)",
-    "no learned edge transports (the PR #1430 object) yet",
+    "M5 learned restrictions are diagonal positive gains (PR #1430 machinery); full non-orthogonal transports remain OPEN",
     "Weitzenbock decomposition NOT derived for this operator",
-    "24-subject seeded ensemble; generalization to all 407 participants and other tasks remains OPEN"
+    "24-subject seeded ensemble; paired statistics have n=7 held-out subjects; generalization to all 407 participants and other tasks remains OPEN"
   ]
 }
