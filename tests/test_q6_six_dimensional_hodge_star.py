@@ -33,6 +33,8 @@ def test_weighted_report_has_reproducible_spectral_rows():
         assert len(row["lowest_six_weighted_eigenvalues"]) == 6
         assert row["symmetry_fro"] < 1e-10
         assert len(row["flat_connection_lowest_six_eigenvalues"]) == 6
-        assert len(row["curved_minus_flat_lowest_six"]) == 6
+        assert row["flat_min_abs_error"] < 1e-8
+        assert np.isfinite(row["curved_min_shift_from_flat_min"])
+        assert np.isfinite(row["curved_min_gap_to_pi2"])
         assert row["lowest_six_weighted_eigenvalues"][0] >= 0.0
         assert row["flat_connection_lowest_six_eigenvalues"][0] >= 0.0
