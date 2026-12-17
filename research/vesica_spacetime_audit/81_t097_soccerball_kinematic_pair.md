@@ -1,0 +1,39 @@
+# T097 kinematic pair on the inflated soccer-ball shell
+
+For each fan triangle (T) in panel (f), this audit defines
+[
+F_T=G_f+D_T.
+]
+(F_T) is the affine macroscopic gradient from the three material landmarks.
+(G_f) is the least-squares affine gradient fitted to the reference seam
+vertices and the current bulged panel-centre landmark. (D_T=F_T-G_f) is
+the within-panel structured mismatch.
+
+This is an explicit modelling convention, not a uniquely implied physical
+gradient. Each reference panel has an oriented 2-D chart. Its projected
+2-by-2 gradient is polar-decomposed; the reported Frank angle is relative to
+that panel chart, not the full 3-D Levi-Civita holonomy.
+
+Across each shared material edge, evaluate the two adjacent triangle mismatch
+tensors on the edge in their respective panel charts, take the 3-D jump, and
+project it into the target triangle tangent frame. The resulting target-chart
+2-vector is exported in the f:g key format accepted by the existing T097
+SE(2) adapter.
+
+Controls:
+- (F_T=G_f+D_T) is checked numerically.
+- At q=0 the planar fan is affine within each panel, so the residual vanishes.
+- The bulged synthetic shell has finite nonzero triangle-to-panel residuals.
+- Physical Burgers interpretation remains CONDITIONAL on validating the
+  structured-gradient convention, material frame, orientation and loop rule.
+
+This is a synthetic sagitta model, not measured ball data or an elasticity
+solution. It does not infer pressure mechanics, human binocular physiology,
+teleparallel field equations, or a Q6 transfer.
+
+Reproduce with:
+`python -m src.soccerball_t097_kinematic_extraction`
+and
+`python -m unittest tests.test_soccerball_t097_kinematic_extraction -v`
+
+Status: NUMERIC synthetic kinematic extraction; physical Frank/Burgers charges OPEN.
