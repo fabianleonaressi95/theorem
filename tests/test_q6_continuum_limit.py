@@ -76,3 +76,14 @@ def test_dirichlet_covariant_laplacian_spectrum_converges():
     sp4 = covariant_laplacian_spectrum(2, 4, theta, n_eig=6)
     sp8 = covariant_laplacian_spectrum(2, 8, theta, n_eig=6)
     assert sp8["max_abs_diff"] < sp4["max_abs_diff"]
+
+
+# Differential Cartan refinement is kept in the established continuum CI.
+def test_separated_differential_cartan_bianchi_refinement():
+    from src.q6_cartan_refinement import refinement_report
+
+    report = refinement_report(levels=(2, 4, 8))
+    assert report["curvature_norm_max"] > 1e-3
+    assert report["torsion_norm_max"] > 1e-3
+    assert report["estimated_orders"]["D_omega_Omega"] > 1.8
+    assert report["estimated_orders"]["D_omega_T_minus_Omega_wedge_e"] > 1.8
