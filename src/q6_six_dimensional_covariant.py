@@ -135,7 +135,7 @@ class CovariantCubicalComplex:
         )))
 
     def d1d0_holonomy_defect_norm(self):
-        return float(np.linalg.norm(self.d1 @ self.d0, ord="fro"))
+        return float(np.linalg.norm((self.d1 @ self.d0).data))
 
 
 def build_covariant_complex(n: int, *, flat: bool = False) -> CovariantCubicalComplex:
