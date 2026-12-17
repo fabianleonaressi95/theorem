@@ -1,0 +1,32 @@
+name: Q6 selected 4D and 5D link shelling audit
+
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_selected_4d_5d_link_shelling.py"
+      - "scripts/audits/q6_ambient_codim4_6_link_screen.py"
+      - "scripts/audits/q6_ambient_link_prefix_suffix_h1.py"
+      - "tests/test_q6_selected_4d_5d_link_shelling.py"
+      - ".github/workflows/q6-selected-4d-5d-link-shelling.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_selected_4d_5d_link_shelling.py"
+      - "scripts/audits/q6_ambient_codim4_6_link_screen.py"
+      - "scripts/audits/q6_ambient_link_prefix_suffix_h1.py"
+      - "tests/test_q6_selected_4d_5d_link_shelling.py"
+      - ".github/workflows/q6-selected-4d-5d-link-shelling.yml"
+  workflow_dispatch:
+
+jobs:
+  shelling:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install pytest
+      - name: Audit selected 4D and 5D link states
+        run: python scripts/audits/q6_selected_4d_5d_link_shelling.py
+      - name: Run regression tests
+        run: python -m pytest -q tests/test_q6_selected_4d_5d_link_shelling.py
