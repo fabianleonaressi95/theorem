@@ -7,6 +7,10 @@ def test_flat_boundary_audit_resolves_three_refinement_levels():
     report = flat_boundary_compatibility_report(levels=(1, 2, 3))
     assert report["status"] == "NUMERIC_FLAT_BOUNDARY_COMPATIBILITY_DIAGNOSTIC"
     assert [row["n"] for row in report["rows"]] == [1, 2, 3]
+def test_flat_boundary_audit_separates_boundary_and_interior_blocks():
+    report = flat_boundary_compatibility_report(levels=(1, 2))
+    assert report["status"] == "NUMERIC_FLAT_BOUNDARY_COMPATIBILITY_DIAGNOSTIC"
+    assert len(report["rows"]) == 2
     for row in report["rows"]:
         assert row["flat_curvature_fro"] < 1e-10
         assert np.isfinite(row["relative_flat_residual"])
@@ -21,3 +25,6 @@ def test_flat_boundary_audit_resolves_three_refinement_levels():
     assert report["rows"][0]["interior_edges"] == 0
     assert report["rows"][1]["interior_edges"] == 12
     assert report["rows"][2]["interior_edges"] == 576
+        assert row["block_norm_square_closure_error"] < 1e-7
+    assert report["rows"][0]["interior_edges"] == 0
+    assert report["rows"][1]["interior_edges"] > 0

@@ -35,6 +35,11 @@ def flat_boundary_compatibility_report(levels=(1, 2, 3)):
         if n < 1:
             raise ValueError("refinement levels must be positive integers")
         c = build_covariant_complex(n, flat=True)
+def flat_boundary_compatibility_report(levels=(1, 2)):
+    """Compare flat weighted Hodge and rough operators by edge location."""
+    rows = []
+    for n in levels:
+        c = build_covariant_complex(int(n), flat=True)
         _m0, m1, _m2, hodge = weighted_hodge_matrices(c)
         mass = m1.diagonal()
         energy = build_independent_rough_matrix(c)
@@ -48,6 +53,7 @@ def flat_boundary_compatibility_report(levels=(1, 2, 3)):
         boundary_edges, interior_edges = [], []
         for ei, (p, _q, direction) in enumerate(c.edges):
             if all(0 < p[k] < n for k in range(6) if k != direction):
+            if all(0 < p[k] < int(n) for k in range(6) if k != direction):
                 interior_edges.append(ei)
             else:
                 boundary_edges.append(ei)
@@ -67,6 +73,10 @@ def flat_boundary_compatibility_report(levels=(1, 2, 3)):
         block_sq = _fro(bb)**2 + _fro(ii)**2 + _fro(bi)**2 + _fro(ib)**2
         rows.append({
             "n": n,
+        hodge_norm = max(_fro(hodge), 1.0)
+        block_sq = _fro(bb)**2 + _fro(ii)**2 + _fro(bi)**2 + _fro(ib)**2
+        rows.append({
+            "n": int(n),
             "vertices": c.vertex_count,
             "edges": c.edge_count,
             "boundary_edges": len(boundary_edges),
@@ -76,6 +86,8 @@ def flat_boundary_compatibility_report(levels=(1, 2, 3)):
             "rough_fro": _fro(rough),
             "flat_hodge_minus_rough_fro": residual_fro,
             "relative_flat_residual": residual_fro / hodge_norm,
+            "flat_hodge_minus_rough_fro": _fro(residual),
+            "relative_flat_residual": _fro(residual) / hodge_norm,
             "boundary_boundary_fro": _fro(bb),
             "interior_interior_fro": _fro(ii),
             "boundary_interior_fro": _fro(bi),
@@ -87,6 +99,7 @@ def flat_boundary_compatibility_report(levels=(1, 2, 3)):
             "mixed_block_fraction_of_residual_sq":
                 ((_fro(bi)**2 + _fro(ib)**2) / block_sq) if block_sq else 0.0,
             "block_norm_square_closure_error": abs(block_sq - residual_fro**2),
+            "block_norm_square_closure_error": abs(block_sq - _fro(residual)**2),
         })
     return {
         "status": "NUMERIC_FLAT_BOUNDARY_COMPATIBILITY_DIAGNOSTIC",
