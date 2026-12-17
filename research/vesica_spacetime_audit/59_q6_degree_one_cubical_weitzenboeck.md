@@ -1,6 +1,6 @@
 # Q6 degree-one covariant cubical Weitzenboeck audit
 
-**Status (2026-12-16):** focused CI passed (run [#49893131251](https://github.com/fabianleonaressi95/theorem/actions/runs/49893131251)); 4 tests passed and the reproducible audit completed. Numerical values are committed in `audits/Q6_DEGREE_ONE_CUBICAL_WEITZENBOECK.json`. No Cartan identification claimed.
+**Status (2026-12-17):** focused CI passed on PR #1449 final commit (run [#50037144139](https://github.com/fabianleonaressi95/theorem/actions/runs/50037144139)); 9 tests passed and the reproducible audit completed, including the cubical Bianchi identity on all 160 3-cells for SO(2) and SO(3) links. Numerical values are committed in `audits/Q6_DEGREE_ONE_CUBICAL_WEITZENBOECK.json`. No Cartan identification claimed.
 
 ## Construction
 
