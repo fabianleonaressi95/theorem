@@ -224,6 +224,21 @@ early concepts before scripting. Fixes are implemented in
   added).
 - This note — §9 added; §8 running order remains the timing
   authority.
+- Talk-script v2 (17 Dec 2026, post-#1432): GazeBaseVR promoted to
+  the experimental climax — new slide 15 "Il ritorno: dalla pallina
+  ai dati oculari reali" (39:00–44:00) carries the ball negative
+  result, the 63/64 occupancy, and the change-gated prediction
+  (0.517 vs 0.287 acc, 0.905 vs 1.608 log-loss, 24 subjects 17/7
+  split, explicitly NUMERIC). Slide 16 condensed to sheaf/D6/
+  Weitzenböck incl. the learned-sheaf negative result (#1430) and
+  A=B+F, F=0 (#1431). Slides 12–14 compressed to free ~4 min.
+  Slide 17 bridge table gains two NUMERIC rows (GazeBaseVR→Q6,
+  Q6→previsione). Slide 18 rewritten around the closing thesis
+  "una struttura matematica diventa interessante quando ci permette
+  di prevedere qualcosa che non abbiamo ancora osservato" + three
+  falsifiable tests. Run sheet retimed, cut ladder reprioritised,
+  delivery/music direction (57 BPM, Camelot 9B, double-time
+  inserts) added. Appendix §F/§K updated for PRs #1427–#1431.
 
 ### Claims audit spot-check (issue requirement 6)
 
@@ -236,3 +251,11 @@ C60–A5 bijection exists, interpretation OPEN (slide 14); Minkowski–
 Eisenstein, holography/Orch OR, PSU–Anti-Twin = parallel branches,
 not consequences (slides 13–16). No OPEN result is presented as
 established.
+not consequences (slides 13–16). v2 additions: GazeBaseVR numbers are
+NUMERIC on a 24-subject seeded ensemble, never physiological
+validation (slide 15); learned sheaf worse than ordinary graph is
+reported as a negative result, not hidden (slide 16);
+Bochner–Weitzenböck F=0 stated as exact only for the tested
+operator class (slide 16); persistence accuracy 0.887 is named
+trivial and the gated comparison is the claim (slide 15). No OPEN
+result is presented as established.

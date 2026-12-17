@@ -98,6 +98,22 @@ From `13_architettura_vieth_muller.md` / `BINOCULAR_VIETH_MULLER_BRIDGE`:
   ordinary graph / orthogonal sheaf — `NUMERIC`.
 - GazeBaseVR (#1413): ingestion + quality-control protocol only;
   **no real-data benchmark exists yet**.
+  the real-data benchmark now exists — see §J (PR #1432).
+- Learned non-orthogonal sheaf v2 (PR #1430): benchmark on 2,025
+  stimuli, 58/64 Q6 states observed in training, ~78.4% of mass in
+  the 49-sector; mean relative error ordinary graph 12.1391%,
+  spherical sheaf 12.1393%, **learned sheaf 12.3406%** — learning
+  restrictions does NOT beat ordinary diffusion (`NUMERIC` negative
+  result, PR open/not mergeable at time of writing).
+- D0–D6 architecture (PR #1429): seven model *levels*, not spatial
+  dimensions — D0–D3 ordinary geometry, D4 discrete Q6, D5 light
+  propagation, D6 observation/reconstruction; linked by explicit
+  audited operators.
+- Bochner–Weitzenböck on Q6 (PR #1431): `A = B + F`; for the Q6
+  Laplacian with Levi-Civita orthogonal degree-zero transports
+  `F = 0`, `B = A` — `EXACT` for that operator class; does NOT
+  imply vanishing geometric curvature. Direct link to the
+  Guadagnuolo programme.
 
 ## G. Q6 trajectory/dynamics audit summary (#1384–#1404)
 
@@ -188,6 +204,12 @@ From `13_architettura_vieth_muller.md` / `BINOCULAR_VIETH_MULLER_BRIDGE`:
 | #1415 | celestial 64-cell grid | EXACT construction |
 | #1417–#1419 | Zernike Gram/stiffness/Hodge masses | EXACT_CERTIFICATE; transfer OPEN |
 | #1422 | presentation audit (note 44) | merged |
+| #1426 | 50-min talk script v1 | merged; post-merge commits carried to v2 branch |
+| #1427 | vesica binary completion (note 50) | C1_sphere only canonical eye-specific bit; joint (T_L,T_R) coverage 10–20/64 on grid — NUMERIC |
+| #1428 | disparity-stratified 49-sector audit | C1 joint support 12/64 across all |disparity| tertiles; mixed-design rank 11/49 (saturates m−1 bound) — NUMERIC |
+| #1429 | D0–D6 multidimensional architecture | architecture doc; levels not spatial dims |
+| #1430 | learned binocular sheaf benchmark | negative result: learned 12.3406% > graph 12.1391% — NUMERIC |
+| #1431 | Bochner–Weitzenböck on Q6 | F=0, B=A for LC orthogonal transports — EXACT for that class |
 
 *CI note:* PRs #1406/#1407 had a trivial test-regex failure
 (`antipodal` vs `antipodes`), fixed on-branch; older research PRs

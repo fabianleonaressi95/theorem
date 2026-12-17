@@ -1,0 +1,67 @@
+ 
+
+Tavola 4 — Tetrade e quadrivettori
+
+   
+ 
+  
+ 
+ 
+ 
+ 
+
+Spaziotinio curvo © Riferimento di Minkowski
+i (timelike) (locale, piatto)
+
+Varietà a 4 dimensioni us » PI
+
+con curvatura Base ortonormale
+
+{ea} con 1a = diag(-1,1,1,1)
+
+Tetrade (vierbein)
+Trasforma il riferimento locale
+
+in base coordinato sulla varietà:
+Osservatore locale
+
+ 
+
+ 
+
+      
+
+ 
+   
+
+ 
+
+ 
+
+d
+Sistema di riferimento Ca P Cna = € Fra
+localmente piatto Xn
+Quadrivettore posizione Riferimento di tetrade locale Connessione
+n “gg =
+° i V+3V,
+Vettore posizione di un evento ( v
+iP P rispetto all'origine dello Î
+| spazio delle coordinate. i we
+0 x £ tempo prop
+
+ 
+
+ty: quadrivelocità
+
+ 
+
+ 
+
+xy = (x0,21,22,29) fegrte ll o Ta e # Connessione l'p,, definisce il rasporto parallelo
+(ug = -0%, timelike). in ciascun punt dell paziotempo. ela variazione: SV, = Tp, V, di,
+——» Componente temporale (timelike) | > Componenti spaziali (spacelike) | ---> Trasporto parallelo /trasporto di vett Tab: metrica di Minkowsk! locale
+
+gv: metrica dello spaziotempo curvo
+
+ 
+
