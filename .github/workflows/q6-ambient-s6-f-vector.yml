@@ -37,13 +37,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run exact combinatorial audit
-        run: python scripts/audits/q6_ambient_s6_f_vector.py
-      - name: Run exact rational l.s.o.p. audit
-        run: python scripts/audits/q6_ambient_s6_lsop.py
-      - name: Run exact degree-two Artinian quotient audit
-        run: python scripts/audits/q6_ambient_s6_artinian_degree2.py
-      - name: Run exact degree-three Hilbert audit
-        run: python scripts/audits/q6_ambient_s6_artinian_degree3.py
-      - name: Run regression tests
+      - name: Run exact S6 audits and regression tests (one evaluation per audit)
         run: python -m unittest tests.test_q6_ambient_s6_f_vector tests.test_q6_ambient_s6_lsop tests.test_q6_ambient_s6_artinian_degree2 tests.test_q6_ambient_s6_artinian_degree3
