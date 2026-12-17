@@ -85,10 +85,10 @@ def cartan_bianchi_identities_report(data=None):
         "torsion_norm_max": float(np.max(torsion_norms)),
         "face_holonomy_angle_mean": float(np.mean(rot_angles)),
         "open_items": [
-            "continuum limit h->0 of the Cartan structure (Phase 3-5 "
+            "OPEN: continuum limit h->0 of the Cartan structure (Phase 3-5 "
             "machinery not yet applied to SE(3))",
-            "separated verification of D_omega T = Omega wedge e",
-            "identification with spacetime Cartan geometry / TEGR",
-            "any binocular-vision or physiological interpretation",
+            "OPEN: separated verification of D_omega T = Omega wedge e",
+            "OPEN: identification with spacetime Cartan geometry / TEGR",
+            "OPEN: any binocular-vision or physiological interpretation",
         ],
     }
