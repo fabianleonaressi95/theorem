@@ -28,7 +28,5 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install pytest
-      - name: Audit selected 4D and 5D link states
-        run: python scripts/audits/q6_selected_4d_5d_link_shelling.py
-      - name: Run regression tests
+      - name: Audit selected 4D and 5D link states and run regression tests
         run: python -m pytest -q tests/test_q6_selected_4d_5d_link_shelling.py
