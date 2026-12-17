@@ -1,4 +1,5 @@
 import numpy as np
+from scipy.sparse import diags
 
 from src.q6_six_dimensional_covariant import build_covariant_complex
 from src.q6_discrete_weitzenboeck import (
@@ -9,10 +10,14 @@ from src.q6_discrete_weitzenboeck import (
 from src.q6_six_dimensional_hodge_star import hodge_star_weights
 
 
+def sparse_fro(matrix):
+    return float(np.linalg.norm(matrix.data))
+
+
 def test_independent_rough_energy_is_symmetric_positive_semidefinite():
     c = build_covariant_complex(1)
     B = build_independent_rough_matrix(c)
-    assert np.linalg.norm((B-B.T).toarray(), ord="fro") < 1e-10
+    assert sparse_fro(B-B.T) < 1e-10
     assert np.linalg.eigvalsh(B.toarray()).min() > -1e-8
 
 
@@ -21,9 +26,11 @@ def test_curvature_action_is_nonzero_and_mass_self_adjoint():
     C = build_independent_curvature_matrix(c)
     _w0, w1, _w2 = hodge_star_weights(c)
     mass = np.repeat(w1, 3)
-    Csym = (np.sqrt(mass)[:,None] * C.toarray()) / np.sqrt(mass)[None,:]
-    assert np.linalg.norm(C.data) > 1e-5
-    assert np.linalg.norm(Csym-Csym.T, ord="fro") < 1e-8
+    root = diags(np.sqrt(mass), format="csr")
+    invroot = diags(1.0/np.sqrt(mass), format="csr")
+    Csym = root @ C @ invroot
+    assert sparse_fro(C) > 1e-5
+    assert sparse_fro(Csym-Csym.T) < 1e-8
 
 
 def test_report_compares_three_independent_operators():
