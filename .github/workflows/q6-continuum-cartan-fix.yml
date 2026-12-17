@@ -29,3 +29,9 @@ jobs:
       - run: python -m pip install --upgrade pip numpy scipy pytest
       - run: python -m pytest -q tests/test_q6_continuum_limit.py tests/test_q6_discrete_cartan.py
       - run: python scripts/audit_q6_continuum_cartan_bridge.py --output /tmp/q6-continuum-cartan-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q6-continuum-cartan-audit
+          path: /tmp/q6-continuum-cartan-audit.json
+          if-no-files-found: error
+          retention-days: 30
