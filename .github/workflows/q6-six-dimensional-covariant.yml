@@ -1,5 +1,10 @@
 name: Q6 six-dimensional covariant refinement
 on:
+  push:
+    paths:
+      - "src/q6_six_dimensional_covariant.py"
+      - "tests/test_q6_six_dimensional_covariant.py"
+      - ".github/workflows/q6-six-dimensional-covariant.yml"
   pull_request:
     paths:
       - "src/q6_six_dimensional_covariant.py"
