@@ -1,0 +1,46 @@
+{
+  "audit": "quantum_morphodynamics_q6_variational_stage2",
+  "checks": {
+    "curved_connection_detects_flux": true,
+    "curved_connection_has_covariant_d_squared_defect": true,
+    "flat_connection_covariant_d_squared_zero": true,
+    "flat_connection_has_zero_face_curvature": true,
+    "gauge_covariance": true,
+    "gradient_step_decreases_energy": true,
+    "madelung_continuity_identity": true,
+    "madelung_phase_identity": true,
+    "q6_counts": true,
+    "variational_gradient_matches_finite_difference": true
+  },
+  "diagnostics": {
+    "curved_connection_covariant_curl_norm": 0.7857486843240563,
+    "curved_connection_max_holonomy_deviation": 0.3678930670560826,
+    "finite_difference_gradient_max_residual": 2.0554163232544553e-10,
+    "flat_connection_covariant_curl_residual": 1.831026719408895e-15,
+    "flat_connection_max_holonomy_residual": 5.661048867003677e-16,
+    "gauge_covariance_residual": 1.98987980632323e-16,
+    "gradient_step_energy_change": -7.609611616388179e-07,
+    "madelung_continuity_max_residual": 1.3877787807814457e-17,
+    "madelung_phase_rate_max_residual": 0.0
+  },
+  "epistemic_status": "NUMERIC",
+  "open_items": [
+    "derive or empirically justify the chosen energy and mobility from the target physics",
+    "construct a discrete Weitzenboeck identity for the chosen 1-form/sheaf connection Laplacians",
+    "study zeros, phase singularities, and continuum convergence",
+    "compare with binocular data only after specifying an observation map"
+  ],
+  "q6": {
+    "edges": 192,
+    "square_faces": 240,
+    "vertices": 64
+  },
+  "schema_version": 1,
+  "variational_model": {
+    "energy": "Tr(rho H(x,U)) + kappa/2 * ||x||^2",
+    "geometry_law": "xdot = -mobility * grad_x(E)",
+    "hamiltonian": "H(x,U) = D_A(U)^* diag(exp(x)) D_A(U) / 6",
+    "law_status": "derived gradient flow of the explicitly chosen energy; physical validity OPEN",
+    "continuous_energy_balance_for_unitary_rho": "dE/dt = -mobility * ||grad_x(E)||^2 <= 0"
+  }
+}
