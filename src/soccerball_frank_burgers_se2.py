@@ -53,14 +53,19 @@ def soccerball_frank_burgers_se2_report(q=1.0, bulge_fraction=0.08,
             edge_to_triangles[tuple(sorted((tri[k], tri[(k+1)%3])))].append(tid)
     mismatch = _prepare_mismatch(mismatch_edge_integrals)
     links = {}
+    valid_dual_edges = set()
     for edge, adjacent in edge_to_triangles.items():
         if len(adjacent) != 2:
             continue
         f, g = sorted(adjacent)
+        valid_dual_edges.add((f, g))
         U, _ = _link_transport(f, g, edge, normals, frames, points)
         b = mismatch.get((f, g), np.zeros(2))
         links[(f, g)] = (U, b)
         links[(g, f)] = (U.T, -U.T @ b)
+    unknown = sorted(set(mismatch) - valid_dual_edges)
+    if unknown:
+        raise ValueError(f"mismatch supplied on non-adjacent dual faces: {unknown}")
     loops = []
     for vertex, incident in sorted(vertex_to_triangles.items()):
         cycle = _ordered_triangle_cycle(vertex, incident, edge_to_triangles)
