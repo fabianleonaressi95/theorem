@@ -8,9 +8,17 @@ on:
       - "src/soccerball_measured_binocular_t097.py"
       - "tests/test_soccerball_t097_kinematic_extraction.py"
       - "tests/test_soccerball_measured_binocular_t097.py"
+      - "tests/test_soccerball_supplied_binocular_fixture.py"
+      - "tests/test_soccerball_measured_binocular_t097.py"
+      - "tests/test_soccerball_supplied_binocular_fixture.py"
       - "research/vesica_spacetime_audit/81_t097_soccerball_kinematic_pair.md"
       - "research/vesica_spacetime_audit/82_measured_binocular_t097_input.md"
+      - "research/vesica_spacetime_audit/83_supplied_binocular_stereo_fixture.md"
+      - "research/vesica_spacetime_audit/soccerball_binocular_synthetic_fixture.json"
+      - "research/vesica_spacetime_audit/82_measured_binocular_t097_input.md"
       - "research/vesica_spacetime_audit/soccerball_binocular_landmarks_template.json"
+      - "research/vesica_spacetime_audit/soccerball_binocular_synthetic_fixture.json"
+      - "research/vesica_spacetime_audit/83_supplied_binocular_stereo_fixture.md"
       - ".github/workflows/soccerball-t097-kinematic-extraction.yml"
   pull_request:
     paths:
@@ -32,4 +40,4 @@ jobs:
       - name: Run T097 kinematic extraction
         run: python -m src.soccerball_t097_kinematic_extraction
       - name: Run focused tests
-        run: python -m unittest tests.test_soccerball_t097_kinematic_extraction tests.test_soccerball_measured_binocular_t097 tests.test_soccerball_frank_burgers_se2 -v
+        run: python -m unittest tests.test_soccerball_t097_kinematic_extraction tests.test_soccerball_measured_binocular_t097 tests.test_soccerball_supplied_binocular_fixture tests.test_soccerball_frank_burgers_se2 -v
