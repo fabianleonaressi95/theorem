@@ -38,7 +38,8 @@ class TestSoccerballFrankBurgersSE2(unittest.TestCase):
         f, g = next(adj for adj in edge_map.values() if len(adj) == 2)
         report = frank_burgers_report(mismatch_links={(f, g): np.array([0.01, -0.02])})
         self.assertTrue(report["kinematic_mismatch_supplied"])
-        self.assertTrue(all(x["translation_is_t097_burgers"] for x in report["loops"]))
+        self.assertFalse(report["mismatch_cochain_complete_on_all_directed_dual_links"])
+        self.assertTrue(all(not x["translation_is_t097_burgers"] for x in report["loops"]))
 
 if __name__ == "__main__":
     unittest.main()
