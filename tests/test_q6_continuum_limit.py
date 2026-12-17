@@ -2,7 +2,7 @@ import numpy as np
 
 from src.q6_continuum_limit import (
     cell_counts, cube_bianchi_residuals, curvature_shadow,
-    face_curvature_numeric, grid_squares, holonomy_expansion_check,
+    face_curvature_numeric, face_holonomy, grid_squares, holonomy_expansion_check,
     make_links, smooth_so2_connection, smooth_so3_connection,
     covariant_laplacian_spectrum,
 )
@@ -59,12 +59,16 @@ def test_face_curvature_is_evaluated_from_connection_not_links():
     assert np.allclose(F, expected, atol=1e-7)
 
 
-def test_face_holonomy_uses_actual_nonperiodic_face():
-    A = smooth_so2_connection()
-    links = make_links(2, 3, A, n_sub=16)
-    square = grid_squares(2, 3)[0]
-    assert np.linalg.norm(links[(square[0], square[1])]) > 0
-    assert np.linalg.norm(square[2]) > 0
+def test_face_holonomy_matches_local_curvature():
+    J = np.array([[0.0, -1.0], [1.0, 0.0]])
+    A = lambda x, mu: (x[0] * J if mu == 1 else np.zeros((2, 2)))
+    n = 8
+    links = make_links(2, n, A, n_sub=32)
+    square = grid_squares(2, n)[0]
+    U = face_holonomy(links, square)
+    F = face_curvature_numeric(A, (0.5/n, 0.5/n), 0, 1)
+    target = np.eye(2) - (1/n)**2 * F
+    assert np.linalg.norm(U - target) < 2e-3
 
 
 def test_dirichlet_covariant_laplacian_spectrum_converges():
