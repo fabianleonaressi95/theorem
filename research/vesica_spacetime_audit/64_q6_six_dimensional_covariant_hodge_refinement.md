@@ -8,7 +8,7 @@ test with Q6. The domain is the non-periodic cube \([0,1]^6\).
 
 For \(K_n\), each coordinate has \(n\) intervals. Thus \(K_1\) is the
 six-dimensional unit cube: 64 vertices, 192 edges, 240 square faces and
-160 three-cells. \(K_2\) has 729 vertices, 4,374 edges and 10,935 squares.
+160 three-cells. \(K_2\) has 729 vertices, 2,916 edges and 4,860 squares.
 
 ## Smooth connection and links
 
