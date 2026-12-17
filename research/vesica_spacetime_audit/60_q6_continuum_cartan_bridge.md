@@ -13,7 +13,7 @@ K_h = [0,1]^d \text{ subdivided into } n^d \text{ cubes},\qquad h=1/n,
 \]
 with vertices \(\{0,\ldots,n\}^d\) and no periodic identifications.
 For \(d=6,n=1\), the exact counts are 64 vertices, 192 edges, 240 squares,
-and 160 three-cells. For \(d=3,n=4\), the counts are 125, 300, 300, and 64.
+and 160 three-cells. For \(d=3,n=4\), the counts are 125, 300, 240, and 64.
 
 ## Connection and holonomy
 
