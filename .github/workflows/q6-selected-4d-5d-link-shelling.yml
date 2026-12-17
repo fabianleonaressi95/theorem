@@ -2,6 +2,8 @@ name: Q6 selected 4D and 5D link shelling audit
 
 on:
   push:
+    branches:
+      - main
     paths:
       - "scripts/audits/q6_selected_4d_5d_link_shelling.py"
       - "scripts/audits/q6_ambient_codim4_6_link_screen.py"
