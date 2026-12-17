@@ -118,6 +118,19 @@ def discrete_weitzenboeck_report(levels=(1, 2)):
         split_sym = (rough_sym + curvature_sym).tocsr()
         residual = (hodge_sym-split_sym).tocsr()
         scale = max(_fro_norm(hodge_sym), _fro_norm(split_sym), 1.0)
+        # Flat-connection control: isolates rough/Hodge and boundary mismatch
+        # without any bundle curvature contribution.
+        flat = build_covariant_complex(int(n), flat=True)
+        _fm0, fm1, _fm2, flat_hodge = weighted_hodge_matrices(flat)
+        flat_mass = fm1.diagonal()
+        flat_rough_energy = build_independent_rough_matrix(flat)
+        flat_rough = _symmetric_representation(
+            diags(1.0/flat_mass, format="csr") @ flat_rough_energy, flat_mass
+        )
+        flat_curvature = build_independent_curvature_matrix(flat)
+        flat_curvature_sym = _symmetric_representation(flat_curvature, flat_mass)
+        flat_split = (flat_rough + flat_curvature_sym).tocsr()
+        flat_scale = max(_fro_norm(flat_hodge), _fro_norm(flat_split), 1.0)
         rows.append({
             "n": int(n), "h": 1.0/int(n),
             "vertices": c.vertex_count, "edges": c.edge_count,
@@ -131,6 +144,11 @@ def discrete_weitzenboeck_report(levels=(1, 2)):
             "rough_plus_curvature_fro": _fro_norm(split_sym),
             "full_relative_split_residual": _fro_norm(residual)/scale,
             "full_absolute_split_residual": _fro_norm(residual),
+            "flat_curvature_fro": _fro_norm(flat_curvature_sym),
+            "flat_hodge_fro": _fro_norm(flat_hodge),
+            "flat_rough_fro": _fro_norm(flat_rough),
+            "flat_relative_split_residual": _fro_norm(flat_hodge-flat_split)/flat_scale,
+            "flat_absolute_split_residual": _fro_norm(flat_hodge-flat_split),
         })
     return {
         "status": "NUMERIC_EXPLORATORY_DISCRETE_WEITZENBOECK_SPLIT",
