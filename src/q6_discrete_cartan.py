@@ -7,12 +7,13 @@ Cartan-group element (U_e, b_e) in SE(3) = SO(3) semidirect R^3 with
 b_e = U_e theta_e, where U_e is the rotational link and theta_e the
 coframe increment.
 
-The six-face cube product of affine holonomies equals (I, 0) exactly on
-all 160 cubes: this is the integrated lattice form of BOTH Cartan
-Bianchi identities D_omega Omega = 0 and D_omega T = Omega wedge e,
-jointly -- the rotational and translational parts are not separated at
-this level. Separating them requires the infinitesimal expansion of
-Phase 3-4 applied to the SE(3) connection, which remains OPEN.
+The six-face cube product of affine holonomies equals (I, 0) to numerical
+precision on all 160 cubes. This is an integrated, path-ordered SE(3)
+groupoid identity. Its rotational and translational components are
+consistent with the two Cartan Bianchi identities, but this finite lattice
+identity is not by itself a derivation of either differential identity.
+Separating and recovering D_omega Omega = 0 and
+D_omega T = Omega wedge e in the h -> 0 limit remains OPEN.
 
 The gauge-curvature of PR #1449 is the rotational part U_e of this
 Cartan connection; it is NOT identified with Cartan curvature Omega
