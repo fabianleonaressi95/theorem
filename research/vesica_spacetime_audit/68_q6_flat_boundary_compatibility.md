@@ -79,3 +79,24 @@ operations under the declared conventions. Residual magnitudes and their
 localization are **NUMERIC**. A compatible discrete connection Laplacian,
 boundary domain, and Weitzenboeck identity remain **OPEN**. No continuum
 operator convergence, Lorentzian, Spin(1,3), or TEGR claim follows.
+
+
+## Bulk-normalized diagnostic (follow-up)
+
+The K2/K3 interior residual must not be normalized by the global Hodge norm,
+because the global matrix is dominated by boundary degrees of freedom. The
+report therefore also extracts the interior principal blocks of the Hodge
+and rough operators and reports
+
+`interior_relative_residual = ||(H-R)_{II}||_F / max(||H_{II}||_F,1)`.
+
+This is a like-for-like bulk comparison. It is undefined (`null`) at K1,
+which has no interior edge degrees of freedom. The added fields are
+`interior_hodge_fro`, `interior_rough_fro`,
+`interior_relative_residual`, and `interior_dof_count`.
+
+This remains a finite-matrix NUMERIC diagnostic. Even a decreasing
+bulk-normalized residual over K2/K3 would not by itself establish strong
+resolvent, operator-norm, Mosco, or spectral convergence. The interior
+principal block also does not impose a continuum boundary condition; it is
+only a diagnostic restriction of the already assembled matrices.
