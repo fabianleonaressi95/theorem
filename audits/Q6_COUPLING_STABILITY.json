@@ -1,0 +1,408 @@
+{
+  "metadata": {
+    "title": "Q6 binocular coupling stability audit",
+    "status": "NUMERIC synthetic-model ensemble; not physiological validation",
+    "seed": 20261215,
+    "n_trajectories": 100,
+    "dt_s": 0.002,
+    "max_flight_time_s": 2.5,
+    "bootstrap_replicates": 3000,
+    "sampling": "deterministic NumPy Latin hypercube; one jittered point per stratum per parameter",
+    "uncertainty_unit": "trajectory (not pooled time steps)",
+    "model": "drag+Magnus pinhole model; spin decay 0.4/s; observation stops at z<=R or T_MAX",
+    "certified_edges": [
+      0.17213258,
+      0.3258972,
+      0.5186336
+    ],
+    "refined_edges": [
+      0.08606629,
+      0.17213258,
+      0.24901489,
+      0.3258972,
+      0.4222654,
+      0.5186336,
+      1.0447149633974484
+    ],
+    "refined_resolution": {
+      "bands_per_eye": 8,
+      "zones_per_eye": 16,
+      "pair_state_space": 256
+    },
+    "parameter_ranges": {
+      "y0": [
+        -1.5,
+        1.5
+      ],
+      "z0": [
+        0.8,
+        1.8
+      ],
+      "vx0": [
+        14,
+        20
+      ],
+      "vy0": [
+        -3,
+        3
+      ],
+      "vz0": [
+        5,
+        11
+      ],
+      "omega_z": [
+        -25,
+        25
+      ],
+      "eye_sep": [
+        0.055,
+        0.075
+      ],
+      "eye_height": [
+        1.5,
+        1.7
+      ],
+      "right_eye_dy": [
+        -0.01,
+        0.01
+      ],
+      "right_eye_dz": [
+        -0.03,
+        0.03
+      ]
+    },
+    "latin_hypercube_strata_check": {
+      "eye_height": {
+        "all_100_strata_occupied_once": true,
+        "min_occupancy": 1,
+        "max_occupancy": 1
+      },
+      "eye_sep": {
+        "all_100_strata_occupied_once": true,
+        "min_occupancy": 1,
+        "max_occupancy": 1
+      },
+      "omega_z": {
+        "all_100_strata_occupied_once": true,
+        "min_occupancy": 1,
+        "max_occupancy": 1
+      },
+      "right_eye_dy": {
+        "all_100_strata_occupied_once": true,
+        "min_occupancy": 1,
+        "max_occupancy": 1
+      },
+      "right_eye_dz": {
+        "all_100_strata_occupied_once": true,
+        "min_occupancy": 1,
+        "max_occupancy": 1
+      },
+      "vx0": {
+        "all_100_strata_occupied_once": true,
+        "min_occupancy": 1,
+        "max_occupancy": 1
+      },
+      "vy0": {
+        "all_100_strata_occupied_once": true,
+        "min_occupancy": 1,
+        "max_occupancy": 1
+      },
+      "vz0": {
+        "all_100_strata_occupied_once": true,
+        "min_occupancy": 1,
+        "max_occupancy": 1
+      },
+      "y0": {
+        "all_100_strata_occupied_once": true,
+        "min_occupancy": 1,
+        "max_occupancy": 1
+      },
+      "z0": {
+        "all_100_strata_occupied_once": true,
+        "min_occupancy": 1,
+        "max_occupancy": 1
+      }
+    },
+    "limitations": [
+      "synthetic point-mass trajectory and pinhole observers, not a physiological eye model",
+      "one Latin-hypercube design and one fixed seed; repeat-seed stability remains OPEN",
+      "bootstrap intervals quantify trajectory-sample uncertainty conditional on this parameter box, not model uncertainty",
+      "ANOVA energies are computed per-trajectory from event histograms; sparse nonzero transitions can make conditional energies unstable",
+      "Pearson parameter-response correlations are descriptive and not causal or partial effects"
+    ]
+  },
+  "summary": {
+    "L1_corr_dh_LR": {
+      "n": 100,
+      "mean": 0.9540875681468147,
+      "median": 0.9989926517824423,
+      "q10": 0.9731453124693633,
+      "q90": 0.9996845087154461,
+      "bootstrap_mean_ci95": [
+        0.8986204930097804,
+        0.9934878437585629
+      ]
+    },
+    "L1_corr_dv_LR": {
+      "n": 100,
+      "mean": 0.9977418637351632,
+      "median": 0.9996247460623571,
+      "q10": 0.9931018836326122,
+      "q90": 0.999983615741111,
+      "bootstrap_mean_ci95": [
+        0.9967895790526107,
+        0.9985698019344191
+      ]
+    },
+    "L2_7L_rate": {
+      "n": 100,
+      "mean": 0.00512617129841586,
+      "median": 0.0049746903887818595,
+      "q10": 0.003229156767936499,
+      "q90": 0.007289693771147666,
+      "bootstrap_mean_ci95": [
+        0.004827337440254474,
+        0.005423639526695346
+      ]
+    },
+    "L2_7R_rate": {
+      "n": 100,
+      "mean": 0.005163058444102697,
+      "median": 0.0050346149580976825,
+      "q10": 0.003229156767936499,
+      "q90": 0.0073212227649415524,
+      "bootstrap_mean_ci95": [
+        0.00486522607892296,
+        0.005444703073736555
+      ]
+    },
+    "L2_both_rate": {
+      "n": 100,
+      "mean": 0.0006383292803630461,
+      "median": 0,
+      "q10": 0,
+      "q90": 0.0020912162162162167,
+      "bootstrap_mean_ci95": [
+        0.00045948057323490297,
+        0.0008138798946586723
+      ]
+    },
+    "L2_nonzero_change_steps": {
+      "n": 100,
+      "mean": 8.87,
+      "median": 9,
+      "q10": 7,
+      "q90": 10,
+      "bootstrap_mean_ci95": [
+        8.62,
+        9.1
+      ]
+    },
+    "L2_single_eye_rate": {
+      "n": 100,
+      "mean": 0.010289229742518557,
+      "median": 0.009949380777563719,
+      "q10": 0.006576200789153588,
+      "q90": 0.01464119030500957,
+      "bootstrap_mean_ci95": [
+        0.009685921848646254,
+        0.01090121036253613
+      ]
+    },
+    "L3_full_V0": {
+      "n": 100,
+      "mean": 0.01597209892561284,
+      "median": 0.0159603807339552,
+      "q10": 0.01587804030873865,
+      "q90": 0.016092144646425114,
+      "bootstrap_mean_ci95": [
+        0.015956145214519435,
+        0.015988388055744682
+      ]
+    },
+    "L3_full_VL": {
+      "n": 100,
+      "mean": 0.1103361932045053,
+      "median": 0.11030959783154043,
+      "q10": 0.10991816735039525,
+      "q90": 0.11076966160638484,
+      "bootstrap_mean_ci95": [
+        0.11027544753370766,
+        0.11039885808720933
+      ]
+    },
+    "L3_full_VR": {
+      "n": 100,
+      "mean": 0.11032683669744568,
+      "median": 0.11029615373176493,
+      "q10": 0.10991816735039524,
+      "q90": 0.11076355837185738,
+      "bootstrap_mean_ci95": [
+        0.11026750127080262,
+        0.11038763160533059
+      ]
+    },
+    "L3_full_VM": {
+      "n": 100,
+      "mean": 0.7633648711724361,
+      "median": 0.7634391297150198,
+      "q10": 0.7623687689732928,
+      "q90": 0.7642116125028109,
+      "bootstrap_mean_ci95": [
+        0.7632275924964098,
+        0.7634987052043343
+      ]
+    },
+    "L3_nonzero_V0": {
+      "n": 100,
+      "mean": 0.0852359185952936,
+      "median": 0.08680555555555554,
+      "q10": 0.07142857142857142,
+      "q90": 0.09735576923076925,
+      "bootstrap_mean_ci95": [
+        0.0835085842542874,
+        0.08684091490107115
+      ]
+    },
+    "L3_nonzero_VL": {
+      "n": 100,
+      "mean": 0.13742527437839935,
+      "median": 0.14756944444444442,
+      "q10": 0.08928571428571429,
+      "q90": 0.14930555555555552,
+      "bootstrap_mean_ci95": [
+        0.13249858258061384,
+        0.14214811577311576
+      ]
+    },
+    "L3_nonzero_VR": {
+      "n": 100,
+      "mean": 0.13567269362581857,
+      "median": 0.14583333333333334,
+      "q10": 0.08928571428571429,
+      "q90": 0.14930555555555552,
+      "bootstrap_mean_ci95": [
+        0.13079290908744032,
+        0.14004043959512708
+      ]
+    },
+    "L3_nonzero_VM": {
+      "n": 100,
+      "mean": 0.6416661134004883,
+      "median": 0.6165865384615384,
+      "q10": 0.6145833333333334,
+      "q90": 0.75,
+      "bootstrap_mean_ci95": [
+        0.6319926205305113,
+        0.652353386283855
+      ]
+    },
+    "L4_both_rate": {
+      "n": 100,
+      "mean": 0.0010679898288899563,
+      "median": 0.0009511171895776008,
+      "q10": 0,
+      "q90": 0.0028637075847376277,
+      "bootstrap_mean_ci95": [
+        0.0008287852559341015,
+        0.0013195266681372676
+      ]
+    },
+    "L4_single_eye_rate": {
+      "n": 100,
+      "mean": 0.018557897168701393,
+      "median": 0.0180360902527402,
+      "q10": 0.013169658271620208,
+      "q90": 0.025362923181259975,
+      "bootstrap_mean_ci95": [
+        0.017634486544025815,
+        0.019463635301457116
+      ]
+    }
+  },
+  "paired_differences": {
+    "L2_7L_minus_7R": {
+      "n": 100,
+      "mean": -0.000036887145686837866,
+      "median": 0,
+      "q10": 0,
+      "q90": 0,
+      "bootstrap_mean_ci95": [
+        -0.00012801441333834068,
+        0.00005360851900903051
+      ]
+    },
+    "L3_full_VL_minus_VR": {
+      "n": 100,
+      "mean": 0.00000935650705962049,
+      "median": 0,
+      "q10": -2.7755575615628914e-17,
+      "q90": 2.914335439641048e-17,
+      "bootstrap_mean_ci95": [
+        -0.000013452345412802335,
+        0.00003178048991209402
+      ]
+    },
+    "L3_nonzero_VL_minus_VR": {
+      "n": 100,
+      "mean": 0.0017525807525807563,
+      "median": 0,
+      "q10": 0,
+      "q90": 2.7755575615628914e-17,
+      "bootstrap_mean_ci95": [
+        -0.001758638583638581,
+        0.005435267510267515
+      ]
+    }
+  },
+  "parameter_sensitivity_pearson_descriptive": {
+    "eye_height": {
+      "L2_single_eye_rate": -0.044015416979136884,
+      "L4_single_eye_rate": -0.03345071754987429
+    },
+    "eye_sep": {
+      "L2_single_eye_rate": 0.05162018469524526,
+      "L4_single_eye_rate": 0.11199210562877224
+    },
+    "omega_z": {
+      "L2_single_eye_rate": -0.14824128575300388,
+      "L4_single_eye_rate": -0.1175132375715367
+    },
+    "right_eye_dy": {
+      "L2_single_eye_rate": 0.2228311167595456,
+      "L4_single_eye_rate": 0.17948589354829717
+    },
+    "right_eye_dz": {
+      "L2_single_eye_rate": 0.002814415523750807,
+      "L4_single_eye_rate": 0.019763293743563656
+    },
+    "vx0": {
+      "L2_single_eye_rate": 0.11036984817490068,
+      "L4_single_eye_rate": 0.06824583526296298
+    },
+    "vy0": {
+      "L2_single_eye_rate": -0.03348885082002731,
+      "L4_single_eye_rate": -0.038118459107209124
+    },
+    "vz0": {
+      "L2_single_eye_rate": -0.6390820041006893,
+      "L4_single_eye_rate": -0.6395742242717827
+    },
+    "y0": {
+      "L2_single_eye_rate": 0.12269079486265476,
+      "L4_single_eye_rate": 0.1315719673938903
+    },
+    "z0": {
+      "L2_single_eye_rate": -0.1828963734106877,
+      "L4_single_eye_rate": -0.15588678794208538
+    }
+  },
+  "trajectory_coverage": {
+    "n_with_any_L2_single_eye_event": 100,
+    "n_with_any_L4_single_eye_event": 100,
+    "min_L2_nonzero_change_steps": 5,
+    "max_L2_nonzero_change_steps": 10,
+    "n_with_negative_L1_horizontal_correlation": 2,
+    "min_L1_horizontal_correlation": -0.8657234248112102
+  }
+}
