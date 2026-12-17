@@ -249,6 +249,8 @@ modes = selected not canonical (slide 12); VM horopter ≠ Panum
 tolerance (slide 11); Fibonacci–Q6 maps non-canonical (slide 13);
 C60–A5 bijection exists, interpretation OPEN (slide 14); Minkowski–
 Eisenstein, holography/Orch OR, PSU–Anti-Twin = parallel branches,
+not consequences (slides 13–16). No OPEN result is presented as
+established.
 not consequences (slides 13–16). v2 additions: GazeBaseVR numbers are
 NUMERIC on a 24-subject seeded ensemble, never physiological
 validation (slide 15); learned sheaf worse than ordinary graph is

@@ -16,6 +16,11 @@ map, preserved, lost, status, next test. It appears on slides 4, 9, 11, 16
 and 17 — the audience should learn to navigate by it.
 
 **Timing model (estimate, not rehearsal):** ~135 words/minute spoken.
+Measured scripted text: ≈ 6,000 words ≈ 44 min of speech; plus ~18 slide
+transitions and pauses ≈ 5 min → **≈ 49 min total (estimate)**. Per-slide
+counts verified 17 Dec 2026 (range 77–117% of word budget; slide 2 runs
+slightly over, slide 3/12 under — both within delivery tolerance). If
+rehearsal shows overrun, apply the cut ladder in `48_run_sheet.md`.
 Measured scripted text v2: ≈ 6,150 words ≈ 45–46 min of speech; plus
 ~18 slide transitions and pauses ≈ 4–5 min → **≈ 50 min total
 (estimate)**. v2 (17 Dec 2026): GazeBaseVR promoted to the experimental
@@ -134,6 +139,9 @@ the ball pinned to stratum C→dynamics.
 > "does it classify?" — *does it predict the next observation?*
 >
 > Keep this ball in mind. It is the only dynamical element in the talk,
+> and it returns near the end, at minute forty-three, as our first real
+> test of whether a discrete encoding can do more than describe. When it
+> returns, the verdict will be precise: encoding yes, prediction not yet.
 > and it returns at minute thirty-nine — as the honest negative result
 > that sets up the real-data test. When it returns, the verdict will be
 > precise: a simulated trajectory visits five to seven of the
@@ -679,12 +687,23 @@ physiological fusion `MODEL TO TEST`.
 
 ---
 
+## Slide 12 — Zernike modes and the certified finite matrices (34:00–39:00)
 ## Slide 12 — Zernike modes and the certified finite matrices (34:00–36:30)
 
 **On screen:** a few Zernike modes on a disk; then three labelled matrix
 blocks — Gram, stiffness, Hodge mass — with status tags. Caveat line:
 "seven modes = chosen subset, not canonical truncation".
 
+**Script (~680 words):**
+> To compare what two eyes receive, we need a common basis for
+> image-like functions — a way to decompose a retinal image into named,
+> comparable components. Zernike polynomials are the standard choice:
+> an orthogonal basis on the disk, indexed by radial order and angular
+> frequency — the same family used for telescope mirrors and for
+> ophthalmic aberration corrections. Each mode has a name and a shape;
+> a retinal signal becomes a list of coefficients.
+>
+> Two honest caveats before the mathematics. First: "seven modes per
 **Script (~340 words):**
 > One precision before the mathematics, because it matters: Zernike
 > modes are not measured directly — they are coefficients we compute.
@@ -728,6 +747,43 @@ blocks — Gram, stiffness, Hodge mass — with status tags. Caveat line:
 > result. The eye does not come equipped with a Gram matrix. What the
 > certificate gives us is a *rigorous finite representation* — a place
 > where modal analysis of binocular data could one day be done exactly
+> rather than approximately, and where the discrete Hodge machinery of
+> slide eight meets continuous image analysis.
+>
+> To make the modes concrete: the lowest orders are the ones an
+> ophthalmologist recognizes — piston and tilt, defocus, astigmatism,
+> coma, spherical aberration. Each coefficient measures one named
+> distortion of the wavefront. Comparing the left and right coefficient
+> vectors is therefore a *structured* comparison of the two eyes'
+> inputs — far more informative than comparing raw pixel intensities,
+> and exactly the kind of representation where an exact Gram matrix
+> earns its keep.
+>
+> Let me say what those three matrices *are*, because the names are
+> opaque. The **Gram matrix** records inner products between basis
+> modes — it tells you how to measure angles and lengths in coefficient
+> space. The **stiffness matrix** is the Galerkin discretization of the
+> Laplacian — it encodes how modes couple through gradients, the
+> discrete analogue of "how much does this mode bend". The **Hodge mass
+> matrices** do the same job for differential forms in degrees zero,
+> one and two — functions, fluxes, and area densities respectively.
+> Together they are the finite algebraic skeleton of calculus on the
+> hemisphere: exact entries, verified identities, no approximation.
+>
+> And the reason the hemisphere matters: the stereographic projection
+> maps the retinal sphere — minus a point — conformally onto the disk,
+> preserving angles. Zernike orthogonality on the flat disk is *not*
+> the spherical inner product; the certified matrices use the correct
+> spherical measure, which is exactly the kind of subtlety that makes
+> "exact" worth saying.
+>
+> Notice the pattern, because it is the pattern of the whole talk:
+> exact object first, interpretation strictly afterwards. The matrices
+> are certified; the claim that they describe vision is not — and we do
+> not make it.
+
+**Transition cue:** *"With a modal language for images and a discrete
+alphabet for states, we can ask whether other exact discrete structures
 > rather than approximately.
 >
 > The reason the hemisphere matters: stereographic projection maps the
@@ -749,11 +805,41 @@ data `OPEN`.
 
 ---
 
+## Slide 13 — Fibonacci and Zeckendorf: encodings without a canonical law (39:00–41:00)
 ## Slide 13 — Fibonacci and Zeckendorf: encodings without a canonical law (36:30–37:45)
 
 **On screen:** Fibonacci recurrence; a Zeckendorf expansion; eight Q6
 labels; a **dotted** arrow marked "non-canonical encoding".
 
+**Script (~270 words):**
+> The first resonance test uses the oldest discrete structure in the
+> story: Fibonacci numbers and Zeckendorf representations — the theorem
+> that every positive integer is uniquely a sum of non-consecutive
+> Fibonacci numbers. Beautiful, exact, and ancient.
+>
+> We have constructed explicit maps from these representations to the
+> eight Q6 labels. The honest result is threefold. The maps exist — that
+> part is exact. They are **non-canonical** — several incompatible
+> choices work, and the obvious positional one is tautological: it just
+> repackages the label, proving nothing. And the decisive obstruction:
+> no constructed encoding preserves the group law of the alphabet — the
+> carry structure of Fibonacci arithmetic does not match the binary
+> structure of F-two-cubed, and a finite-state automaton preserving the
+> operation does not exist in the tested family.
+>
+> So the correct sentence is not "Fibonacci is Q6". It is: *encodings
+> exist; canonical algebraic compatibility remains open.* That negative
+> result is itself informative — it tells us the alphabet's group
+> structure is doing real work, and cannot be casually identified with
+> any numeral system that happens to have eight symbols.
+>
+> It is worth being explicit about what would count as success here,
+> because the standard is high by design. A *canonical* map would have
+> to be forced by the structures themselves — defined without arbitrary
+> choices, compatible with the group operation, and stable under the
+> natural symmetries. None of the constructed encodings meets all three
+> criteria. The search is now a precisely formulated obstruction
+> problem, which is more valuable than a vague hope.
 **Script (~180 words):**
 > The first resonance test uses the oldest discrete structure in the
 > story: Fibonacci numbers and Zeckendorf representations — every
@@ -781,12 +867,45 @@ group-law obstruction documented (notes 14/19/24); automaton `OPEN`.
 
 ---
 
+## Slide 14 — C60 and A5: a constructed bijection, an open meaning (41:00–43:00)
 ## Slide 14 — C60 and A5: a constructed bijection, an open meaning (37:45–39:00)
 
 **On screen:** truncated icosahedron (60 vertices) ↔ A₅ (60 elements);
 solid arrow "explicit bijection — PR #1349"; dotted arrow "interpretation
 OPEN". Class sizes: 1+15+20+12+12.
 
+**Script (~270 words):**
+> The second resonance test involves the icosahedral structure — fitting,
+> since our test object is a ball whose panels are pentagons and
+> hexagons.
+>
+> The truncated icosahedron has sixty vertices; its rotational symmetry
+> group, A-five, has sixty elements. Earlier versions of this story said
+> the correspondence was not yet built. It now is: an explicit bijection
+> between the vertex set and the group elements, with the conjugacy-class
+> structure verified — and a correction worth stating: the twenty-four
+> order-five rotations split into **two** classes of twelve, not one.
+>
+> What this is not: a claim that the ball *is* A-five, or that vertices
+> correspond to group elements physiologically. A bijection between two
+> sixty-element sets is a finite fact. Its meaning — dynamical,
+> perceptual, or merely numerical — remains open. But it is the strongest
+> *positive* discrete correspondence we have, and it stands in deliberate
+> contrast to the Fibonacci case: there, encodings exist but none is
+> canonical; here, one correspondence is constructed and its
+> interpretation is the open part.
+>
+> A word on why this slide follows the Fibonacci one so directly: both
+> are *resonance tests* — we take a second, independently famous
+> discrete structure and ask whether Q6's alphabet resonates with it.
+> Fibonacci answered "encodings exist, none canonical". The icosahedral
+> group answers "a correspondence is constructed, its meaning is open".
+> The two answers are deliberately different in kind — one negative,
+> one positive-but-uninterpreted — and together they calibrate how much
+> weight any single numerical coincidence deserves.
+
+**Transition cue:** *"Both resonance tests are static. The ball was
+promised as our dynamical test — here it returns."*
 **Script (~160 words):**
 > The second resonance test involves the icosahedral structure —
 > fitting, since our test object is a ball whose panels are pentagons
@@ -813,6 +932,175 @@ corrected; interpretation `OPEN`.
 
 ---
 
+## Slide 15 — The ball returns: encoding versus prediction (43:00–46:00)
+
+**On screen:** continuous trajectory with force arrows (gravity, drag,
+Magnus); below it the same trajectory as Q6 labels; occupancy bar: ~5–7 of
+64 states. Status banner: "encoding validated / prediction OPEN".
+
+**Script (~400 words):**
+> Remember the ball from minute three? Here is what the audits actually
+> found — and I will be precise, because this is the result most easily
+> oversold.
+>
+> The dynamical model is standard: gravity, quadratic drag, and a Magnus
+> term for a spinning ball. The impulse relation — force integrated over
+> time equals change in momentum — is exact. The coefficients need
+> calibration; that part is engineering, not controversy.
+>
+> The Q6 question is different: feed the binocular observations of the
+> trajectory into the zone code — the certified map from eight zones per
+> eye to the F-two-cubed labels — and ask what the sixty-four-state
+> sequence looks like. Answer: it is a valid encoding. It distinguishes
+> different trajectories. It visits only about five to seven of the
+> sixty-four states, because the quantization is coarse — and we showed
+> that making the eye model spherical changes almost nothing; the
+> bottleneck is the discretization itself, not the eye geometry.
+>
+> And the harder question — does the sequence *predict* the next state?
+> Across five audits — threshold placement, extended state with
+> transition variables, multi-scale refinement, coverage studies,
+> seed replication — **no robust predictive gain**. The information
+> content is real but small: a few tenths of a bit about phase. The
+> one-eye-only change events exist but are rare and resolution-
+> dependent — roughly one percent in the hundred-trajectory ensemble —
+> so the mixed sector dominates observed dynamics without being the
+> only possibility.
+>
+> The honest verdict: Q6 is a structured encoding of the observation,
+> not yet a law of dynamics. The ball was the test; the test is
+> reported, not hidden.
+>
+> And let me be equally precise about what *would* change the verdict,
+> because a negative result without a falsification path is just a
+> dead end. The prediction problem could yield to: richer trajectory
+> ensembles that actually populate more of the sixty-four states;
+> adaptive or finer zone boundaries; state variables that capture the
+> continuous variation the quantization currently discards; or real
+> binocular data where the statistics differ from simulation. Each is
+> a concrete, testable direction — which is why I call this OPEN
+> rather than FAILED.
+
+**Transition cue:** *"Before the synthesis, one last look at the branches
+that must not be mistaken for consequences."*
+
+**Evidence note:** dynamics model `STANDARD`+calibration; zone→T map
+`EXACT`; occupancy/prediction `NUMERIC`/`OPEN`; coupling rates `NUMERIC`
+ensemble-dependent.
+
+---
+
+## Slide 16 — Parallel branches: visible, separate, not consequences (46:00–48:00)
+
+**On screen:** the three-strata map centre; three side lanes —
+(algebraic: Vesica/Eisenstein arithmetic, Q(ζ₁₅) Minkowski lattice) ·
+(discrete resonances: Fibonacci/Zeckendorf, C60/A5) · (physical
+hypotheses: holography/Orch OR, PSU–Anti-Twin). One line each. No arrows
+into Q6.
+
+**Script (~270 words):**
+> I want to end the scientific content by fencing off three families of
+> results, because the strongest temptation in this material is to connect
+> everything into one story. Resist it — the fences are part of the
+> science.
+>
+> **Algebraic branches:** the Vesica–Eisenstein arithmetic is exact but
+> parallel — a norm computation, not a generator. The cyclotomic field
+> Q-of-zeta-fifteen embeds in four complex dimensions with a certified
+> Minkowski covolume — interesting lattice geometry, no map to Q6, no
+> quasicrystal, no cut-and-project window.
+>
+> **Discrete resonances:** Fibonacci encodings are non-canonical;
+> C60–A5 is a constructed bijection with open meaning. Both are *about*
+> Q6, not *of* Q6.
+>
+> **Physical hypotheses:** holography, Orch OR, and the PSU–Anti-Twin
+> ansatz are research hypotheses — physically motivated, mathematically
+> unproved, and **not** consequences of anything certified here.
+>
+> The unification in this programme is methodological: explicit maps,
+> audited losses, honest labels. Not ontological. That distinction is
+> the difference between a research architecture and a claim of a final
+> theory.
+>
+> Notice what is *absent* from this slide: no arrow from any parallel
+> branch into the main chain, and no arrow from the main chain into the
+> physical-hypothesis lane. Every connection we actually audited is on
+> the centre map; everything here is a research direction that shares
+> vocabulary with Q6 but has not been shown to share structure. Keeping
+> that boundary visible is what makes the certified part of the talk
+> trustworthy.
+
+**Transition cue:** *"Which brings me to the map itself — the audit of
+every bridge we crossed."*
+
+**Evidence note:** every lane carries its status; no arrow implies
+derivation.
+
+---
+
+## Slide 17 — The bridge audit: maps, losses, statuses (48:00–49:00)
+
+**On screen:** the bridge table — one row per transition:
+
+| Bridge | Map | Preserved | Lost | Status | Next test |
+|---|---|---|---|---|---|
+| world→light→eyes | physics+optics | radiometry | spectrum detail | model | — |
+| eyes→signals | LMS/metamers | 3 cone dims | 78-dim kernel | EXACT (model) | real spectra |
+| signals→geometry | triangulation | 3D position | image detail | EXACT (ideal) | noise/real data |
+| geometry→zones | cyclopean sampling | zone labels | metric detail | NUMERIC | adaptive zones |
+| zones→Q6 | zone→T map | F₂³ structure | within-zone info | EXACT_CERT | finer grids |
+| Q6→dynamics | transition code | trajectory ID | predictive law | OPEN | independent ensembles |
+| Q6↔Fibonacci | encodings | injectivity | group law | OPEN | canonical map? |
+| C60↔A5 | bijection | set structure | interpretation | EXACT/OPEN | physical test |
+| Vesica→bit per occhio | b_E(P)=1{|P−E_E|≤R} | appartenenza alla sfera di riferimento | distanza esatta e posizione interna | geometrico esatto nel modello | validazione psicofisica |
+| Tre bit→T | (sgn h, sgn v, b_E) | tre etichette binarie | valori angolari e metrici | esatto come codifica; scelta fisiologica aperta | confronto con mappa zona→T |
+| T→Fano→Q6 | somma in F₂³, prodotto | incidenza e partizione 1+7+7+49 | geometria euclidea diretta | CERTIFICATO ESATTO | copertura congiunta 64 stati |
+
+**Script (~140 words):**
+> Here is the whole talk compressed into its method. Every arrow we
+> crossed is a map with a stated domain, a stated loss, and a stated
+> status. Some are exact certificates; some are numerical findings on
+> declared ensembles; some — the predictive dynamics, the canonical
+> Fibonacci law, the meaning of A-five — are open.
+>
+> This table is the deliverable. Not a unified theory — an *audited*
+> pathway, where every claim knows its evidence level.
+>
+> Read it as a research programme, not a scoreboard. Some rows are
+> exact certificates — including the new algebraic completion from
+> three bits to Fano and Q6; some are numerical findings on declared
+> ensembles; some — the predictive dynamics, the canonical Fibonacci
+> law, the meaning of A-five, the physiological status of the vesica
+> bit — are open. The point is
+> not that we have solved the pipeline; it is that we can now say,
+> for every stage, precisely how far the evidence reaches.
+
+**Transition cue:** *"And that is the programme I want to leave you
+with."*
+
+**Evidence note:** the table is the issue's required 7-field bridge audit
+compressed; full version in appendix.
+
+---
+
+## Slide 18 — Closing: what is established, what comes next (49:00–50:00)
+
+**On screen:** three takeaways + three falsifiable next tests.
+
+**Script (~140 words):**
+> Three takeaways. First: the discrete algebra is exact — the product,
+> the partition, the calculus on sixty-four states; those are
+> certificates, not analogies. Second: the observation geometry has an
+> exact backbone — Vieth–Müller, Panum as tolerance, triangulation —
+> but the bridge from continuous observation to discrete code is audited,
+> not automatic. Third: the dynamics is the open frontier — Q6 encodes
+> trajectories but does not yet predict them.
+>
+> The next tests are concrete: independent trajectory ensembles for
+> predictive skill; real binocular data — the GazeBaseVR protocol is
+> ready; and a canonical-map question for Fibonacci that is now precisely
+> formulated. The programme continues where the certificates end.
 ## Slide 15 — Il ritorno: dalla pallina ai dati oculari reali (39:00–44:00)
 
 **On screen:** top — the ball trajectory as a Q6 label strip (~5–7 of
@@ -1088,4 +1376,5 @@ Dense material displaced from the main talk — cubical chain details,
 full Vesica/Eisenstein arithmetic, the GL(3,2) conditional refinement,
 the complete PR-by-PR status table, speaker formula pronunciations,
 and the 10-minute Q&A bank — lives in `49_appendice_tecnica.md` and in
+note 45 §"discussion".
 the issue-#1424 thread.
