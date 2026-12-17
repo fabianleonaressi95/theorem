@@ -67,6 +67,18 @@ def flat_boundary_compatibility_report(levels=(1, 2, 3)):
         bi = residual[boundary_dofs, :][:, interior_dofs]
         ib = residual[interior_dofs, :][:, boundary_dofs]
 
+        # Normalize the bulk mismatch against the Hodge operator restricted
+        # to exactly the same interior principal block. This avoids comparing
+        # an interior residual with a global, boundary-dominated denominator.
+        hodge_ii = hodge[interior_dofs, :][:, interior_dofs]
+        rough_ii = rough[interior_dofs, :][:, interior_dofs]
+        interior_hodge_fro = _fro(hodge_ii)
+        interior_rough_fro = _fro(rough_ii)
+        interior_relative_residual = (
+            _fro(ii) / max(interior_hodge_fro, 1.0)
+            if interior_dofs.size else None
+        )
+
         residual_fro = _fro(residual)
         hodge_fro = _fro(hodge)
         hodge_norm = max(hodge_fro, 1.0)
@@ -87,6 +99,10 @@ def flat_boundary_compatibility_report(levels=(1, 2, 3)):
             "relative_flat_residual": residual_fro / hodge_norm,
             "boundary_boundary_fro": bb_fro,
             "interior_interior_fro": ii_fro,
+            "interior_hodge_fro": interior_hodge_fro,
+            "interior_rough_fro": interior_rough_fro,
+            "interior_relative_residual": interior_relative_residual,
+            "interior_dof_count": int(interior_dofs.size),
             "boundary_interior_fro": bi_fro,
             "interior_boundary_fro": ib_fro,
             "boundary_block_fraction_of_residual_sq":
