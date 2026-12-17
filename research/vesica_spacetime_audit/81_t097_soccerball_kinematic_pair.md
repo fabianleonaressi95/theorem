@@ -23,7 +23,8 @@ SE(2) adapter.
 Controls:
 - (F_T=G_f+D_T) is checked numerically.
 - At q=0 the planar fan is affine within each panel, so the residual vanishes.
-- The bulged synthetic shell has finite nonzero triangle-to-panel residuals.
+- The bulged synthetic shell has finite nonzero triangle-to-panel residuals, but its edge-tangential mismatch cochain is zero to numerical precision because seam landmarks are fixed and shared.
+- Consequently the SE(2) adapter returns zero Burgers translation on this no-slip control. This is a meaningful null result, not a failed extraction and not evidence for a nonzero physical Burgers charge.
 - Physical Burgers interpretation remains CONDITIONAL on validating the
   structured-gradient convention, material frame, orientation and loop rule.
 
