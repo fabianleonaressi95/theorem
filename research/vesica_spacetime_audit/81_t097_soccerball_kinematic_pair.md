@@ -14,9 +14,12 @@ gradient. Each reference panel has an oriented 2-D chart. Its projected
 2-by-2 gradient is polar-decomposed; the reported Frank angle is relative to
 that panel chart, not the full 3-D Levi-Civita holonomy.
 
-Across each shared material edge, evaluate the two adjacent triangle mismatch
-tensors on the edge in their respective panel charts, take the 3-D jump, and
-project it into the target triangle tangent frame. The resulting target-chart
+Across each shared material edge, the dual path runs from triangle centroid
+f to the primal-edge midpoint and then to triangle centroid g. Integrate the
+piecewise-constant mismatch tensor on the two half-segments in their respective
+panel charts, sum the 3-D contributions, and project into the target triangle
+tangent frame. This is a genuine discrete line integral of D along a dual edge,
+not the jump of its tangential trace along the primal seam. The resulting
 2-vector is exported in the f:g key format accepted by the existing T097
 SE(2) adapter.
 
