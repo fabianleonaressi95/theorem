@@ -84,12 +84,15 @@ def weighted_low_spectrum(sym: csr_matrix, k: int = 6):
     return [float(max(0.0, x)) for x in vals]
 
 
-def weighted_refinement_report(levels=(1, 2)):
+def weighted_refinement_report(levels=(1, 2, 3)):
     rows = []
     for n in levels:
         c = build_covariant_complex(n)
         m0, m1, m2, sym = weighted_hodge_matrices(c)
         vals = weighted_low_spectrum(sym)
+        flat_complex = build_covariant_complex(n, flat=True)
+        _, _, _, flat_sym = weighted_hodge_matrices(flat_complex)
+        flat_vals = weighted_low_spectrum(flat_sym)
         rows.append({
             "n": n, "h": 1.0 / n,
             "vertices": c.vertex_count, "edges": c.edge_count,
@@ -99,6 +102,10 @@ def weighted_refinement_report(levels=(1, 2)):
             "m2_min_max": [float(m2.diagonal().min()), float(m2.diagonal().max())],
             "symmetry_fro": float(np.linalg.norm((sym - sym.T).data)),
             "lowest_six_weighted_eigenvalues": vals,
+            "flat_connection_lowest_six_eigenvalues": flat_vals,
+            "curved_minus_flat_lowest_six": [
+                float(a - b) for a, b in zip(vals, flat_vals)
+            ],
         })
     return {
         "status": "NUMERIC_WEIGHTED_6D_CUBICAL_HODGE_STAR",
@@ -114,6 +121,7 @@ def weighted_refinement_report(levels=(1, 2)):
         "limits": [
             "The diagonal primal/dual volume ratio is an explicit cubical DEC choice, not a unique discretization.",
             "The boundary truncation convention is encoded cellwise and tested by weight ranges.",
+            "The flat-connection spectrum is a boundary/mesh baseline; curved-minus-flat is only a diagnostic comparison, not a curvature-action decomposition.",
             "The reported eigenvalues are NUMERIC on only the stated mesh levels.",
             "No operator-norm, strong-resolvent, Mosco, or spectral convergence theorem is established.",
             "A discrete rough-Laplacian plus independent curvature-action decomposition remains OPEN.",
