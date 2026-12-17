@@ -72,3 +72,25 @@ No convergence rate or spectral convergence theorem is claimed.
 \`\`\`bash
 python -m pytest -q tests/test_q6_six_dimensional_covariant.py
 \`\`\`
+
+## First reproducible numerical output (CI)
+
+The smooth-link audit passed all five tests. The two refinement levels gave:
+
+| Quantity | K1 (n=1) | K2 (n=2) |
+|---|---:|---:|
+| \(\|D_1D_0\|_F\) | 0.6645372536 | 3.5111692812 |
+| independent plaquette defect | 0.6645372536 | 3.5111692812 |
+| absolute matching error | \(1.33\times10^{-15}\) | \(6.62\times10^{-14}\) |
+| lowest eigenvalue of counting-inner-product \(\Delta_1\) | 1.9588828066 | 0.9881573334 |
+| naive \(h^{-2}\)-scaled lowest eigenvalue | 1.9588828066 | 3.9526293335 |
+
+The six lowest unscaled eigenvalues are also emitted in the workflow log.
+The near-exact match between the two curvature norms is strong evidence for
+the assembled face-basepoint transport convention. The smallest eigenvalue
+roughly halves from K1 to K2; the naive \(h^{-2}\) rescaling does not stabilize
+between these two very coarse levels. This is a warning, not a convergence
+claim: the counting inner product is not yet a geometrically normalized
+discrete Hodge star, and two levels are insufficient for an asymptotic
+spectral statement. A mass-matrix / discrete-Hodge-star normalization and
+more refinement levels are required before interpreting continuum spectra.
