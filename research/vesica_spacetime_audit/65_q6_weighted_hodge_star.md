@@ -86,3 +86,27 @@ exhibit a stable low-spectrum refinement trend. This is a diagnostic
 negative result, not evidence of spectral convergence. It motivates
 checking boundary conditions, cochain scaling conventions, and the
 connection discretization before adding a curvature correction term.
+
+
+## Boundary-versus-curvature diagnostic (follow-up)
+
+The report now evaluates K1, K2, and K3 (n=1,2,3) and, at each
+resolution, computes a second spectrum with the connection set identically
+flat. This separates two influences that were previously mixed:
+
+1. the mesh and natural boundary treatment, represented by the flat-link
+   baseline;
+2. the effect of the sampled non-Abelian connection, represented only by
+   the componentwise curved-minus-flat spectral differences.
+
+This subtraction is a diagnostic, not the independent curvature endomorphism
+required by a Weitzenboeck identity. It does not by itself identify a
+curvature term or prove convergence. In particular, a nonzero spectral
+difference is not a pointwise or operator identity.
+
+The K3 run is intended to show whether the low spectrum begins to settle
+after the very coarse K1/K2 levels. All values remain NUMERIC. If the
+curved and flat spectra drift together, the dominant issue is likely the
+mesh/boundary normalization; if their difference has a controlled trend,
+that is useful evidence for a subsequent independent curvature-action
+construction. Neither outcome alone establishes a theorem.
