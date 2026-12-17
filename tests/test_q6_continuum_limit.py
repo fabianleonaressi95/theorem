@@ -76,4 +76,3 @@ def test_dirichlet_covariant_laplacian_spectrum_converges():
     sp4 = covariant_laplacian_spectrum(2, 4, theta, n_eig=6)
     sp8 = covariant_laplacian_spectrum(2, 8, theta, n_eig=6)
     assert sp8["max_abs_diff"] < sp4["max_abs_diff"]
-    assert sp8["max_abs_diff"] < sp4["max_abs_diff"]
