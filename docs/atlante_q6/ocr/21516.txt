@@ -1,0 +1,98 @@
+TAVOLA A: Geometria Binoculare e Raggi Visivi - Modello Q6
+
+TAVOLA A: | DUE OCCHI CHE OSSERVANO IL PALLONE
+
+Geometria binoculare, raggi visivi e base interoculare nello spazio tridimensionale
+
+Pallone da calcio,
+
+Rc
+
+P=(X,Y,Z)
+
+(spherical surface)
+
+(
+
+a
+
+Campo binoculare
+
+,
+
+2
+
+;
+
+Campo visivo
+
+Campo visivo
+
+sinistro (L)
+
+destro (R)
+
+Angolo di
+
+Xp Yer Zp)
+
+A
+
+convergenza @
+
+x
+
+a
+
+Occhio Sinistro
+
+A
+
+¢
+
+\
+
+Occhio Destro
+
+LS
+
+R
+
+(Xt Yur 21)
+
+Base interoculare b
+
+(Xp, Yr Zh)
+
+1. RAGGI VISIVI E CONVERGENZA
+
+2. DISPARITÀ BINOCULARE
+
+3. SISTEMA BINOCULARE
+
+La differenza angolare e prospettica tra
+
+Distanza interpupillare b.
+
+P,=R,-P+T,
+
+b
+
+le due visuali contiene l'informazione
+
+Due punti di osservazione distinti L e R
+
+Ons
+
+Z
+
+cruciale sulla profondita Z
+
+generano due proiezioni retiniche
+
+Pr=Rrp-P+Tr
+
+|
+
+distinte dello stesso oggetto sferico
+
