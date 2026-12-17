@@ -229,6 +229,18 @@ def build_report() -> dict[str, Any]:
     curved_hol = plaquette_holonomies(edges, curved_links)
     curved_curl = covariant_curl_of_gradient(edges, curved_links, vertex_field)
 
+    checks = {
+        "q6_counts": len(edges) == 192 and len(q6_squares()) == 240,
+        "variational_gradient_matches_finite_difference": gradient_residual < 2e-7,
+        "gradient_step_decreases_energy": f1 < f0,
+        "madelung_continuity_identity": continuity_residual < 2e-12,
+        "madelung_phase_identity": phase_residual < 2e-12,
+        "gauge_covariance": gauge_residual < 2e-12,
+        "flat_connection_has_zero_face_curvature": np.max(np.abs(flat_hol - 1)) < 2e-12,
+        "flat_connection_covariant_d_squared_zero": np.max(np.abs(flat_curl)) < 2e-12,
+        "curved_connection_detects_flux": np.max(np.abs(curved_hol - 1)) > 1e-4,
+        "curved_connection_has_covariant_d_squared_defect": np.linalg.norm(curved_curl) > 1e-4,
+    }
     return {
         "schema_version": 1,
         "audit": "quantum_morphodynamics_q6_variational_stage2",
@@ -252,18 +264,7 @@ def build_report() -> dict[str, Any]:
             "curved_connection_max_holonomy_deviation": float(np.max(np.abs(curved_hol - 1))),
             "curved_connection_covariant_curl_norm": float(np.linalg.norm(curved_curl)),
         },
-        "checks": {
-            "q6_counts": len(edges) == 192 and len(q6_squares()) == 240,
-            "variational_gradient_matches_finite_difference": gradient_residual < 2e-7,
-            "gradient_step_decreases_energy": f1 < f0,
-            "madelung_continuity_identity": continuity_residual < 2e-12,
-            "madelung_phase_identity": phase_residual < 2e-12,
-            "gauge_covariance": gauge_residual < 2e-12,
-            "flat_connection_has_zero_face_curvature": np.max(np.abs(flat_hol - 1)) < 2e-12,
-            "flat_connection_covariant_d_squared_zero": np.max(np.abs(flat_curl)) < 2e-12,
-            "curved_connection_detects_flux": np.max(np.abs(curved_hol - 1)) > 1e-4,
-            "curved_connection_has_covariant_d_squared_defect": np.linalg.norm(curved_curl) > 1e-4,
-        },
+        "checks": {name: bool(value) for name, value in checks.items()},
         "open_items": [
             "derive or empirically justify the chosen energy and mobility from the target physics",
             "construct a discrete Weitzenboeck identity for the chosen 1-form/sheaf connection Laplacians",
