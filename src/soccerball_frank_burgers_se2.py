@@ -66,6 +66,7 @@ def frank_burgers_report(q=1.0, bulge_fraction=0.08, mismatch_links=None):
             U = rotations[(f, g)]
             translations[(g, f)] = -U.T @ b
 
+    mismatch_cochain_complete = supplied and len(translations) == len(rotations)
     loops, max_rotation_error, max_defect_error = [], 0.0, 0.0
     burgers_norms, solder_norms = [], []
     for vertex, incident in sorted(vertex_to_triangles.items()):
@@ -96,7 +97,7 @@ def frank_burgers_report(q=1.0, bulge_fraction=0.08, mismatch_links=None):
             "frank_matches_regge_up_to_orientation": float(angle_error),
             "se2_holonomy_rotation": H_R.tolist(),
             "se2_holonomy_translation": H_b.tolist(),
-            "translation_is_t097_burgers": bool(supplied),
+            "translation_is_t097_burgers": bool(mismatch_cochain_complete),
             "solder_development_separate": solder.tolist(),
             "solder_development_is_not_burgers": True,
         })
@@ -111,9 +112,12 @@ def frank_burgers_report(q=1.0, bulge_fraction=0.08, mismatch_links=None):
             "translation_input": "T097 structured-gradient mismatch integral",
         },
         "kinematic_mismatch_supplied": bool(supplied),
+        "mismatch_cochain_complete_on_all_directed_dual_links": bool(mismatch_cochain_complete),
         "classification": ("NUMERIC Frank/Regge holonomy plus supplied T097 mismatch closure"
-                           if supplied else
-                           "NUMERIC Frank/Regge holonomy; Burgers channel OPEN; zero-mismatch null control only"),
+                           if mismatch_cochain_complete else
+                           ("NUMERIC Frank/Regge holonomy; partial mismatch test only, not a complete Burgers loop cochain"
+                            if supplied else
+                            "NUMERIC Frank/Regge holonomy; Burgers channel OPEN; zero-mismatch null control only")),
         "diagnostics": {
             "loop_count": len(loops),
             "max_rotation_orthogonality_error": max_rotation_error,
