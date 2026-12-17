@@ -9,6 +9,9 @@ class TestSoccerballT097KinematicExtraction(unittest.TestCase):
         self.assertEqual(r["mesh"]["panels"],32)
         self.assertEqual(r["mesh"]["triangles"],180)
         self.assertEqual(r["mesh"]["dual_edges"],270)
+        # Radial-only bulging with fixed seam landmarks creates no in-plane
+        # polar rotation in the panel mean-gradient field.
+        self.assertLess(r["structured_gradient"]["max_abs_polar_angle_radians"],1e-12)
         self.assertLess(r["macroscopic_gradient_and_mismatch"]["decomposition_max_error"],1e-12)
         adapter=r["frank_burgers_se2_adapter"]
         self.assertEqual(adapter["input_mismatch_edge_count"],270)
