@@ -4,6 +4,7 @@ on:
     paths:
       - "src/q6_six_dimensional_covariant.py"
       - "tests/test_q6_six_dimensional_covariant.py"
+      - "research/vesica_spacetime_audit/64_q6_six_dimensional_covariant_hodge_refinement.md"
       - ".github/workflows/q6-six-dimensional-covariant.yml"
   pull_request:
     paths:
