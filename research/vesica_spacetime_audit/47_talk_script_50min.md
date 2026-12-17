@@ -1286,8 +1286,9 @@ all 160 cubes for SO(2) and SO(3) links.
 > confine: questa è un'identità di reticolo esatta, **non** la
 > Bianchi del continuo, e non identifica nulla con la curvatura di
 > Cartan. Ma è la prima volta che la nostra struttura discreta
-> soddisfa una delle identità differenziali che definiscono una
-> connessione.
+> soddisfa un'identità esatta di olonomia — il precursore discreto
+> delle identità covarianti del continuo, non l'identità differenziale
+> vera e propria.
 >
 > E il recinto delle branche parallele resta: Fibonacci, C60,
 > l'aritmetica di Vesica, le ipotesi fisiche — sono direzioni di
