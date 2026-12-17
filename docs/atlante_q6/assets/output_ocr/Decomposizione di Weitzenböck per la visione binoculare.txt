@@ -1,0 +1,95 @@
+ 
+
+Q6 Dynamic Sheaf: Decomposizione di Weitzenb
+
+ 
+
+ 
+
+ 
+
+1. Geometria del problema 2. Decomposizione di Weitzenbick 3. Cosa misuriamo
+Il grafo Q6 (cubo 3D) E D (| Tras ) ( )
+des ) Laplaciano sheaf le FPEOO | Sn | Resi
+E |
+W Li Wi ò F Op ) TI
+64 vertici =
+192 archi
+Connessione ì Resa
+(Bochner) =,
+Ì ma di Olonomia Verifica
+Stalk: R2 per vertice Vi Ve sh E ip | trasporto su sulle facce numerica
+jcti ogni arco |
+(stneton eps apro) Trasporti Olonomia Termine E AS - 2)
+J
+
+192 archi 240 facce di a È A E n è
+Pa) si __CISMOI 4. Risultati: la geometria aggiunge informazione
+
+Modello Accuracy f | Log-loss | Vasi
+
+ 
+
+ 
+
+   
+ 
+ 
+ 
+   
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+pe n x M3 - Markov gated 0.517 0.905 | Ms-M7
+Identità di Weitzenbòck (discreta): MA - Feature continue 0.577 371* superano
+ef
+x _ V7* R MS - Sheaf (Lr) 0.666 0.833 il controllo
+Gocrenza ga Lp = VeVe + Rr + Ep M6 - Sheaf + connessione | 0.672 0820 || eo con
+positi
+Coe OniciO M7 - Sheaf + curvatura 0.675 0.812 | 5 »
+
+DI = geometrica 6. Impatto sul comportamento
+
+0.8 —@— M3 Markov
+
+ 
+
+| La struttura sheaf migliora la previsione
+—&— MS Sheaf quando include la geometria della connessione
+
+Connessione Residuo
+(Weitzenbòck).
+«> ©“
+
+Coerenza ten Limite della î 1 IL TR
+dei trasporti nei cicli descrizione ;
+i i Zion ) PRE Settori Q6
+
+ 
+
+@ Il guadagno è verificato su 24 soggetti e in
+prospettiva sul full-corpus (407).
+
+ 
+
+9 Un ponte concreto tra geometria differenziale,
+49 sheaf e visione binoculare.
+

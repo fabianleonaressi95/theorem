@@ -1,0 +1,50 @@
+Local link audit
+
+local link classification PL manifold recognition PL ball recognition
+
+ 
+
+Central simplex
+(tetrahedron) VA
+i N
+
+2-sphere + PL 2-manifold
+
+B Cc
+
+ 
+
+Simplex o inati
+
+Link of a vertex
+L(A)
+
+ 
+    
+ 
+  
+
+ 
+
+ 
+
+ 
+
+& Linkofanedge  /P° iI ai
+
+LAB) 0-sphere > PL O-manifold 0-ball
+
+4 Link of a face AII links are PL manifolds AIl links are PL balls
+(ABC) + local manifold certificate + local ball certificate
+
+triangulated O-sphere (two points)
+
+ 
+
+ 
+
+ 
+
+Local link certificates # global métro.
+Local certificates do not automatically give a global métro.
+

@@ -1,0 +1,24 @@
+Track B: The six-sphere
+
+(1) Schematic of the 6-cube Q; (2) Its two-skeleton highlighted (3) Double construction leading to S°
+cubical complex (vertices, edges, and squares) (triangulated ambient sphere 5°)
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+Qe = [0,1]° (6-dimensional cube) two-skeleton sk3(06) $$ = double(sk,(Q6)) / —
+(triangulated ambient sphere 5°)
+
+Note: The cubical boundary itself is not yet the complete railway construction.
+
+ 
+
+ 
+

@@ -1,0 +1,57 @@
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+D
+O
+INI
+(ci
+Gi
+Sì
+(ci
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+1 TAVOLA 14 — CAMPO DA CALCIO IN COORDINATE XYZ/—T__
+
+Dinamica Collettiva, Traiettorie 3D e Baricentro di Squadra
+
+ 
+
+St EA OI IA CO)
+
++ Traiettoria 3D del pallone: py(t)
+
+* Proiezioni ortogonali sui piani XY, XZ, YZ
+* Baricentro dinamico della squadra
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+

@@ -1,0 +1,56 @@
+ 
+
+ 
+
+TAVOLA 5 - L'INSIEME DEI MOMENTI
+
+Il pallone come distribuzione nello spazio delle fasi f(x*, p) e i momenti relativistici
+
+EVA (o) FRAZ AIA DISTINZIONE SCALA
+DI DISTRIBUZIONE f(2%, p*) Ie ooo) 7
+f(al, pl) MACROSCOPICA
+
+Descrizione microscopica: il pallone è L
+modellizato come un insieme continuo 0 e “a e
+discreto di elementi cinematici. Ogni elemento Ò Micro, MassO,
+i ee OO po ento Di) Elementi discreti | Grandezze medie
+fi f(x, p£) - Funzione di distribuzione °%) NEI quadrimomento pl |. corrente N
+
+nello spazio delle fasi, che descrive la Î n
+|enelosnaz i funzione di - tensore energia-
+
+densità di elementi con quadrimomento i Rn impulso Te
+
+(x, p") fi tt ite
+1 tn velocità collettiva
+ue
+
+Il pallone non è un singolo punto, ma
+una distribuzione spaziotemporale i
+cui momenti integrati ne definiscono
+le proprietà macroscopiche.
+
+(ail (ON Te] VIA i Ceto] oe
+
+N = | p'f(c,9) dp || re posa
+
+Corrente di numero/massa relativistica: descrive il | Tensore energia-impulso macroscopico: descrive la
+
+ 
+
+ 
+
+flusso macroscopico degli elementi nello spaziotempo. densità e il flusso di energia e quantità di moto.
+Componente temporale N° = c n (densità di elementi), 7° = densità di energia, T°' = flusso di energia,
+componente spaziale N (flusso). Ti = pressioni e sforzi.
+
+   
+
+ 
+
+ 
+
+MODELLO CINETICO RELATIVISTICO: Dall'insieme dei momenti microscopici alla dinamica continua del fluido nello spaziotempo di Minkowski
+
+ 
+

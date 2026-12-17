@@ -1,0 +1,79 @@
+ 
+
+TAVOLA 6 - IL PALLONE CHE RUOTA
+
+Cinematica rotazionale, momento angolare ed effetto Magnus aerodinamico
+
+  
+       
+   
+ 
+
+Traiettoria
+rettilinea/balistica 3
+(enza spin) __--
+
+Momento angolare L
+Asse di rotazione w
+
+Traiettoria curva
+(con spin / Effetto Magnus)
+
+Fy=k(wxv)
+
+SEZIONE TRASVERSALE E MECCANICA DEL FLUSSO
+
+Alta velocità del flusso | Bassa pressione (Ppassa)
+
+  
+   
+
+Punto di distacco
+
+\a
+
+> Fm
+y Forza di Magnus
+
+ 
+
+Punto di distacco
+
+Bassa velocità del flusso | Alta pressione (Pata)
+
+ 
+
+DINAMICA ROTAZIONALE RELAZIONE DELL'EFFETTO MAGNUS
+= A 1
+p=mv L=/Ww E= 0 li? E Fm Lv, FyLw
+quantità dimoto momento angolare "9 — 2 Fu=k(wx v) Kk=pVCL
+
+ 
+
+Il moto del pallone è una sovrapposizione di traslazione del
+
+La forza di Magnus è proporzionale al prodotto vettoriale
+baricentro e rotazione attorno all'asse di simmetria w.
+
+tra velocità angolare w e velocità di traslazione v.
+
+ 
+
+REQUISITO FONDAMENTALE DI FLUIDO MATERIALE
+L'effetto Magnus aerodinamico richiede un fluido materiale (aria,
+densità p > 0) e NON sopravvive come forza aerodinamica nel
+vuoto. Nel vuoto (p = 0), in assenza di interazione viscosa e
+gradiente di pressione, il pallone rotante segue una traiettoria
+puramente parabolica/geodetica, conservando il proprio
+momento angolare senza alcuna deviazione laterale.
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+

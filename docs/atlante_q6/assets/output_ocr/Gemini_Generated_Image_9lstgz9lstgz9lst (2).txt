@@ -1,0 +1,75 @@
+ 
+
+TAVOLA 10 — Q6 COME CONFIGURAZIONE TRIDIMENSIONALE E STRUTTURA DISCRETA
+
+ 
+
+ 
+
+ 
+
+ 
+
+IENA
+| Q6=TxT
+(8x8= 64 CONFIGURAZIONI)
+
+i E 7 (Puro A)
+
+ 
+
+ 
+
+ 
+
+49
+FIOM
+7x7)
+
+ 
+
+ 
+
+ 
+
+ 
+
+STRUTTURA COMBINATORIA 218)
+DSS Ha |
+(Non reticolo euclideo continuo) J
+A O Tag tao
+I
+BO I
+Decomposizione: (ge ci
+64=1+7+7+49 Ga Esagramma combinatorio:
+SI PALO
+DO
+ki h
+si
+
+ab 1 h b H e Proiezioni discrete
+
+Origine / Stato Base: h E 2 STE NDA ATA
+LIO i
+
+[OLIO]
+
+LI
+
+2 6
+7 gi h n, Ri
+SORIA %9 4 ; 9 ped
+TOGO SZ: ooo Sa
+AO. N
+LD Ù 0 7 Settore Puro B
+À d Mu)
+fi I
+
+(Y-axis, {0} x Tg)
+
+ 
+
+ 
+
+ 
+

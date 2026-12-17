@@ -1,0 +1,43 @@
+ 
+
+ 
+
+TAVOLA 8 - DAL MICROSCOPICO AL MACROSCOPICO
+
+Transizione di scala: dai punti e quadrimomenti discreti al fluido perfetto relativistico
+
+1. PUNTI E MOMENTI 2. FUNZIONE DI DISTRIBUZIONE 3. PRIMO MOMENTO: 4. SECONDO MOMENTO: 5. FLUIDO RELATIVISTICO
+DISCRETI f(x, pr) CORRENTE N* TENSORE ENERGIA-IMPULSO TP MACROSCOPICO
+
+I
+(Microscopico)
+fa",p") Nve= [pjdP me = pp fap
+
+ 
+
+ 
+
+* Punti materiali e!" È delle fasi 2 > i
+- Quadrimomenti individuali (posizione-momento) i particelle erge pe
+pi = (E;/c, pi) «dn = f(a!, p") dx dp «N"=nu + Contributo cinetico integrato * Pressione isotropa p
++ Media statistica su microstati * Conservazione: d,.Nl = 0 ‘9,1 =0
+
+ 
+
++ N particelle discrete
+MODELLO DI FLUIDO PERFETTO ISOTROPO (in unità c = 1)
+
+av av uv € : densità di energia a riposo ul : quadrivelocità del fluido (u*u, = -1)
+Te = (e+p)luu+pg' |, de
+
+Questa perun
+
+ 
+
+Sintesi: Il passaggio dal discreto (punti e momenti p{°) al continuo (fluido macroscopico T”) avviene tramite l'integrazione della funzione di distribuzione f nello spazio delle fasi,
+raccordando la dinamica microscopica con la fisica dei continui relativistici.
+
+ 
+
+ 
+

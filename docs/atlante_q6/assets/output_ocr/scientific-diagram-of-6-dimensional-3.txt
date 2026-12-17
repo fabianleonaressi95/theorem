@@ -1,0 +1,115 @@
+ATLAS OF HYPERCUBES
+PLATE Q6
+
+ 
+
+MIZAR TIRA
+VOCI SIIT RINCARI
+
+differing by one bit.
+
+I] MATHEMATICAL NOTES |
+
+6-DIMENSIONAL HYPERCUBE Q
+
+PROJECTION INTO 3D SPACE
+
+   
+
+ 
+ 
+   
+
+3A VA
+V
+
+         
+ 
+   
+
+  
+
+a
+
+  
+ 
+ 
+ 
+
+  
+  
+  
+
+dA
+
+na
+SI
+(N È
+
+O
+
+    
+       
+
+ 
+  
+  
+ 
+
+     
+ 
+
+  
+
+NOE Ente SI ONT RI OTVANNI
+EIA IIC
+OPEN SICA NARA OPA RI
+
+ 
+
+LEGEND
+
+SS]
+32 vertices
+
+OSIO)
+32 vertices
+
+— Edges of Q; (one bit flip)
+192 total
+
+ 
+
+CORRA
+(one of 240)
+
+Highlighted cubic 3-cell
+(one of 160)
+
+ 
+
+ 
+
+ 
+
+KEY FEATURES
+
+DIRO rORÌ
+
+* 192 edges (6 - 25)
+
+METTERE
+
+E STEESIO
+
+* Vertex degree: 6
+COSE)
+
+DICA
+odd parity
+
+* Nota 3D cube —
+ENO IITO
+
+ 
+

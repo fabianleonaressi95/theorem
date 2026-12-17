@@ -1,0 +1,44 @@
+ 
+
+TAVOLA 12 — DINAMICA TRIDIMENSIONALE DEL PALLONE
+
+ 
+
+ 
+
+(o)
+O= (0,0,0)
+O
+
+mî=mg+Fp+Fwm
+
+= (x(6)
+
+         
+
+ 
+
+PROIEZIONE PIANO XY
+
+(Deriva)
+
+Sue
+
+PROIEZIONE PIANO XZ
+
+(Traiettoria verticale)
+
+ 
+
+PROIEZIONE PIANO YZ
+
+(Deviazione Magnus)
+
+ 
+
+ 
+
+ 
+
+ 
+

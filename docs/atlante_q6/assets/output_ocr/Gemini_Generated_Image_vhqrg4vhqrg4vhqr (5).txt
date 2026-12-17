@@ -1,0 +1,96 @@
+ 
+
+TAVOLA 17 - DISTRIBUZIONE DEI QUADRIMOMENTI
+
+Descrizione cinetica nello spazio delle fasi, quadricorrente NY e tensore energia-impulso TY
+
+Spazio delle fasi f(x”, p") I i dell’
+
+FUNZIONE DI DISTRIBUZIONE f(x", p”)
+
+ 
+
+LL. 1. Primo momento — Quadricorrente N" = [pf dP
+Microscopic di fiase-space
+
+elements with in individual
+quadrimomento pi°
+
+S(0",pù)
+
+     
+  
+ 
+ 
+ 
+   
+
+Corrente macroscopica
+di numero/massa
+N" =nul
+
+ 
+
+2. Secondo momento + Tensore energia-impulso
+1 = Jp'p"fdP
+
+poi
+(flusso di
+7% o
+(densità di energia)
+energia)
+
+Spazio delle
+posizioni e più
+(pressione
+Statistical density e sforzi)
+Spazio dei distribution (density)
+‘quadrimomenti p’
+
+  
+
+ 
+
+| fidotto a 7 sul masssshel).
+
+dn= f(e! p"), da dp
+Descrive il numero di elementi cinematici
+all'evento 2" con quadrimomento p.
+Nello spazio delle fasi relativistico (8 dimensioni,
+
+PRIMO MOMENTO: CORRENTE N”
+
+ 
+
+n= [p° (2,9) dP
+
+N° =cn: densità macroscopica di particelle
+N=nv :flusso di particelle
+
+Equazione di continuità: d,.N% = 0 (conservazione)
+
+SECONDO MOMENTO: TENSORE 7!”
+
+ 
+
+ 
+
+= [ps de
+1° = e (densità di energia)
+T°' = c gi (flusso di energia)
+Ti = Pi (tensore degli sforzi / pressione)
+Legge di conservazione: d,T" = 0
+
+ 
+
+ 
+
+La descrizione cinetica del pallone nello spazio delle fasi f(x/, p*) permette di definire rigorosamente le grandezze Moe
+il primo momento produce la corrente N e il secondo momento produce il tensore energia-impulso TY.
+
+ 
+
+ 
+
+ 
+

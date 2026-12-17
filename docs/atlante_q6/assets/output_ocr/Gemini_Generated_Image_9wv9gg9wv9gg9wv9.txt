@@ -1,0 +1,21 @@
+IMAGE 9 — LEFSCHETZ MULTIPLICATION MAPS
+Lefschetz maps for graded vector spaces B° on Track A (d = 4) and Track B (d= 7)
+
+ 
+
+TRACK A (d= 4) TRACK B (d=7)
+B° B°
+pB!
+BI B?
+B3
+e :B°> BI B? @:B' > B3 © :B°> BT Ve: 6: B' > BS
+B4
+B i
+ps
+Bù B?
+{ rheorem-level verification of these maps: open) { rheorem-level verification of these maps: oPen]
+
+ 
+
+Lefschetz multiplication maps for the two independent targets. Complete verification remains open.
+

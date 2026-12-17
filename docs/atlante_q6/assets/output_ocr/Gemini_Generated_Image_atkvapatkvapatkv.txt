@@ -1,0 +1,76 @@
+ 
+
+TAVOLA 11 - EFFETTO MAGNUS: IL PALLONE ROTANTE NELLO SPAZIO
+
+ 
+
+   
+ 
+  
+  
+ 
+    
+   
+    
+  
+
+È Verso di rotazione SEZIONE GEOMETRICA E DISTRIBUZIONE
+Asse SEO Velocità di ASIMMETRICA DEL FLUSSO
+traslazione v
+
+Bassa velocità Vaia |
+v
+
+al A Alta pressione (Pana)
+Linee di flusso d'aria -
+
+Traiettoria rettilinea
+(Senza spin)
+
+Traiettoria curva
+(con spin / Effetto Magnus)
+
+Resistenza
+
+    
+
+Forza di Magnus
+Fu=k(wxv)
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+Alta velocità vaa | Punto di distacco
+Bassa pressione (Passa) dello strato limite
+Forza di gravità
+Fg=mg
+‘COLLEGAMENTO GEOMETRICO E LEGGE GRADIENTE-BARICENTRO DISTINZIONE RIGOROSA
+RELAZIONE MATEMATICA: circolazione l'e un gradiente asimmetrico di pressione VP sulla sfera S?. Campo vettoriale tangenziale su S?, deformazione della metrica
+Fo La forza di Magnus agisce come derivata temporale del baricentro del sistema ball- della linea d'universo, accoppiamento geometrico w x v.
+Fu k(wxv) M Mu spostando il centro geometrico istantaneo della traiettoria. Sua gn
+e Spostamento del baricentro indotto Viscosità, strato limite, effetto Bernoulli, asimmetria della scia
+k=pVCr Fylw rai Z()g | dal gradiente asimmetrico VP e conservazione della quantità di moto del fluido deflesso.
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+

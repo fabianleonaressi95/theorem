@@ -1,0 +1,72 @@
+ 
+
+ 
+
+ 
+
+TAVOLA 12 - ATTRAVERSAMENTO DELLA TROPOSFERA
+
+Gradiente di densità atmosferica, resistenza aerodinamica e disaccoppiamento moto-rotazione
+
+    
+  
+  
+
+     
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+12km + si È ea: ius
+[Troposfera (Imite tropopausa =.11:12 km) GRADIENTE DI DENSITÀ ATMOSFERICA
+T1km] sec Si v -2/H
+- p(2) = poe
+10km A ( Con quota z crescente, la densità p diminuisce
+ola) zo o e Y rapidamente.
+9km | ( mm) YÈ Fs La resistenza aerodinamica decresce proporzionalmente:
+A DAI 1
+8km | [ = 5Cpp(2) Av
++15°0 LE 2
+i, Sl
+7km]
+DISTINZIONE: TRASLAZIONE vs ROTAZIONE
+6kmA = + MOTO TRASLATORIO:
+È di
+skm | | intermediate air Guidato da EP = Fgray + Faero
+= 0.6 kg/m? dr
++ MOTO ROTATORIO:
+4km] La velocità angolare w e il momento di spin S persistono
+quasi intatti poiché la coppia di attrito aerodinamico è
+a km minima rispetto alla resistenza frontale.
+k Disaccoppiamento: dei iii
+2km] | 03m" il moto traslatorio v decelera per EVOLUZIONE DEL QUADRIMOMENTO
+d Ce vi Da Fs e Fo, mentre la rotazione w Tp
+im | pe si conserva quasi indipendente. ip)
+pf = (E/e,p), con 7 = Kttav + Kiro
+Okm
+Nella FOROS: il gradiente di densità riduce progressivamente la resistenza aerodinamica Fp e l'effetto Magnus,
+Î tra il moto del dalla gravità) e lo spin rotazionale quasi conservato.
+
+ 
+
+ 
+
+ 
+

@@ -1,0 +1,94 @@
+  
+ 
+
+1. COMBINATORIAL GEOMETRY OF Qs
+
+dare ta ge (e E ESE Nt 07
+
+Illustration of passage from combinatorial geometry to operators. No specific eigenvalues or multiplicities
+EE RO E A E ANI
+
+ 
+
+VIDON VO LOTTATO RA 3. COCHAIN COMPLEX
+
+{OTTO LIETI Di
+res sila lele. COSTI CL Oni Dual cochain complex (C*, é* = Dj)
+
+ 
+ 
+
+SAD
+
+ 
+
+O-cochains —1-cochains 2-cochains
+(vertices) —(edgesì —(‘quares)
+
+ 
+
+CASSIO) Ratei (USI EIUS
+
+   
+
+— Edges (1-cells)
+DO Squares (2-cells) ci (OTT ACI. N ZIE PANE PREDE CIAO
+
+[speso
+
+CESSO
+
+na (5-cells) (6-cells)
+
+   
+
+ 
+
+ 
+
+ 
+
+(SETE CI]
+
+4. CELLULAR HODGE LAPLACIANS {CTS I SE PRE PE SET Sr EL IC
+
+CTR TO RT
+
+ 
+
+na
+
+5. HARMONIC DECOMPOSITION (HODGE THEOREM)
+COSA ES I ONTO
+
+ 
+
+HARMONIC MODES POTITO (OPTION AO
+Ker(Ay) = H*(Q6;R) pl (027359) Lu.(0079)
+
+ 
+
+(0)
+
+—-- Exact (boundaries)
+
+   
+
+Closed and co-clos:
+CRORZEO CAMINI CEN
+
+Represent topological holes = re
+(Betti numbers) CSI Ol.
+
+Re IO)
+
+ 
+
+ 
+
+ 
+
+IRA IRR RITA ATI
+
+ 
+

@@ -1,0 +1,42 @@
+What is Q6?
+
+ 
+
+Qo = Q3 x Q3
+
+(000,001) (000,010)
+(001,000) (010,000)
+(001,001) (010,001)
+
+ 
+
+ 
+
+(000,011)
+64 vertices as ordered pairs of binary triples
+
+ 
+
+ 
+
+Schematic projection — not a faithful embedding in 3-space
+
+ 
+
+ 
+
+64 vertices
+
+192 edges
+240 squares
+
+160 three-cubes
+
+60 four-cubes
+
+12 five-cubes
+
+1 six-cube
+
+ 
+

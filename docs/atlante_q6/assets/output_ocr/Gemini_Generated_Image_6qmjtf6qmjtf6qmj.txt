@@ -1,0 +1,63 @@
+ 
+
+TAVOLA 1 - IL PALLONE FERMO
+
+Sistema di riferimento geometrico, punti superficiali e stato di quiete
+
+ 
+       
+  
+
+INQUADRAMENTO GEOMETRICO
+* Formula: 52 = { x € R3 : ||x||= R}
+* Equazione della sfera: 2 + y° + 2° = R?
+* Superficie S = 47.R?, Volume V = $R°
+
++ Struttura discreta (32 pannelli: 12 pentagoni,
+20 esagoni, 60 vertici, 90 spigoli)
+
+* Vettore posizione: r = (1,9, 2)
+
+STATO DI QUIETE E QUADRIMOMENTO
+
+e Pi= (20 Yin 2)
+
+ 
+
+ 
+
+* Condizione di quiete:
+
+* Risultante: pf = (mo c, 0)
+
+* Energia a riposo: E = mp c°
+
+Il pallone è in quiete nel sistema di riferimento
+proprio. La quantità di moto spaziale è nulla,
+p= (0,0,0).
+
+ 
+
+Centro geometrico
+de
+
+,0,0)
+
+ 
+
+Linea di universo in quiete
+
+Sezione trasversale piana
+@=0) (diagramma ct-x)
+
+ 
+
+ 
+
+Dalla quiete al moto: Nella configurazione di riposo, il baricentro coincide con il centro geometrico O. Il quadrimomento iniziale p”
+contiene solo la componente energetica temporale, descrivendo l'immobilità nello spazio tridimensionale prima del moto.
+
+ 
+
+ 
+

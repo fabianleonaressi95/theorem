@@ -1,0 +1,116 @@
+IMAGE 10 — AHK, GIESLER AND KODAIRA: THREE DISTINCT ALGEBRAIC STRUCTURES
+
+A. Permutohedral
+AHK Chow ring
+
+ 
+
+© Combinatorial degree
+computations on permutohedral
+variety Xr
+
+® Face-ring structure and Chow
+ring A*(Xx)
+
+® Known combinatorial degrees
+& intersection numbers
+
+ASA A°->... A°
+Graded pieces and
+combinatorial Poincaré duality
+
+® No established ring isomorphism
+to manifold face rings
+
+ 
+
+Tr gr
+
+ 
+
+‘comparison
+to be
+
+established
+
+ 
+
+ 
+
+B. Giesler's Jacobian /
+interior algebra
++ Kodaira-Spencer
+
+C. Manifold face-ring
+Artinian / socle quotient
+(Adiprasito Thm 9.2 target)
+
+ 
+
+ 
+
+® Jacobian ideal / and interior
+algebra structure
+
+® Kodaira-Spencer map and
+deformation theory references
+
+® Known results for deformation
+space and critical locus
+
+KS: Tg + H!(X,©x)
+Interior algebra quotient |
+
+R= Cha, xa /I
+
+® Known geometric results only;
+no automatic Lefschetz maps
+for general quotient
+
+ 
+
+no established ring nigi
+
+graded
+compatibility
+
+not yet
+
+proved
+
+ 
+
+e Artinian reduction of the
+manifold face ring: k[A] /(©)
+
+e Socle quotient and interior
+algebra structure
+
+® Target algebraic structure for
+
+ 
+
+ 
+
+Adiprasito 89.2 / Thm 9.2
+
+K[A] / (©, Socleinterior)
+
+Required graded pieces:
+B' = (K[A]/(©)); / Socle;
+
+ 
+
+® Goal: prove Lefschetz property
+BI
+
+| (4-2: BIS
+
+ 
+
+ 
+
+Exact AHK degree computations and Giesler/Kodaira results do not by themselves prove the required Lefschetz maps for the manifold quotient.
+
+ 
+

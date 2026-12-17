@@ -1,0 +1,77 @@
+ 
+
+TAVOLA 16 - IL LIMITE DEL MOMENTO ANGOLARE
+
+Conservazione, variazioni sotto coppie esterne e dinamica dei limiti fisici e matematici
+
+Conservazione e Coppie Torcenti Differenza Braccio vs Velocità Angolare CONSERVAZIONE E COPPIE ESTERNE
+
+ 
+
+ds -
+A. Assenza di coppie: Fun Test (coppie esterne)
+IS)
+
+/dt = 0 Lob=FXP
+*
+
+Test =0 = S=]Iw= costante
+
+dLorb
+de TX
+
+S = Iw = costante
+
+ 
+  
+   
+   
+   
+
+ 
+
+r (per fixed p)
+
+ 
+
+limite di rottura [| BRACCIO ORBITALE vs VELOCITÀ ANGOLARE _
+
+TE * Lotp = rx p cresce all'aumentare della distanza r
+e alone, dal centro di riferimento O (puro effetto
+geometrico del braccio).
+* S = It dipende unicamente dallo spin proprio:
+la velocità angolare w non aumenta con la quota.
+
+ 
+
+ror parameter
+LIMITE MATEMATICO DI UNA POSSIBILE
+
+ 
+
+Sx A Limite matematico di divergenza per DIVERGENZA
+B. Presenza di 1 — covs limite fisico di integrità: FERRO I IR ET II
+arb = 1% p diverge formalmente solo
+gna sem tt RE velocità angolare l'altitudine NON genera momento Lia
+SSta intrinseca angolare infinito; l'energia e il e I
+= IO ie sia) Nessuna divergenza fisica dello spin: l'altitudine
+rigorosemente limitati dalle condizioni | NONgenera momento angolere infinito. Lo spin w è
+PE e ltaiare estoni rigorosamente limitato dall'energia cinetica iniziale
+
+ 
+
+ 
+
+e dal limite di rottura centrifuga del materiale.
+
+ 
+
+ 
+
+L'altitudine non genera momento angolare infinito: il momento orbitale Lo; aumenta geometricamente col braccio r,
+mentre lo spin S = Iw si conserva invariato nel vuoto, limitato rigorosamente dall'integrità strutturale del pallone.
+
+ 
+
+ 
+

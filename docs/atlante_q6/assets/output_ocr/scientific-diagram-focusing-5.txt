@@ -1,0 +1,83 @@
+4 vertices:
+ASA
+
+differ in exacty
+
+CILS CIO
+(here, bits i and j)
+
+4 original edges
+(solid blue)
+
+Geometry of Square 2-Faces and Diagonals in Qg
+
+Ge : 6-dimensional hypercube * Vertices: binary strings of length 6
+
+[OXOlOlo(olo]
+CCA
+O
+
+110000
+Cogo)
+e
+
+ 
+
+ 
+
+d i Chosen diagonal e
+LOSE TICITC IT CI: INNS
+
+   
+
+(og IoR 111100
+differin EEE IERI] differin
+bits 3,4 bits 3,4
+
+Forms two triangles (auxiliary structure)
+
+COVE STE TER ETIENNE TO RETI ORA
+VITE e e ET A
+
+ 
+
+ 
+
+Euclidean metric: diagonal d = V2 - a for side a
+(a = edge length, d = diagonal length)
+
+ 
+
+[ Triangulation
+
+is auxiliary. It is a geometric tool, not part of the hypercube graph.
+
+ 
+
+100000
+®
+
+Hi
+4
+c
+SV DI
+
+ue)
+
+000001 ®
+
+ 
+
+LEGATA CANA Ce MIE OG FPSS
+(solid blue = edges of Qg, dashed gold = diagonals of square faces)
+
+Qe has 240 square 2-faces in total.
+
+Each square 2-face has 2 diagonals
+(ETe e Et ETICA IEEE
+
+ 
+
+Rem TOT EEE
+=--- Dashed gold (- - -) : diagonals of square faces (added)
+

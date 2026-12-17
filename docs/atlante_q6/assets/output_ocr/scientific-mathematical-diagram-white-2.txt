@@ -1,0 +1,29 @@
+Four-sector decomposition
+R=(106W)®(18W)=197087949
+
+ 
+
+constant sector factor sector
+
+1 7
+
+ 
+
+ 
+
+ 
+
+factor sector mixed tensor sector
+
+7 49
+
+ 
+
+ 
+
+ 
+
+ 
+
+The 49-dimensional mixed sector carries the essential combinatorial information.
+

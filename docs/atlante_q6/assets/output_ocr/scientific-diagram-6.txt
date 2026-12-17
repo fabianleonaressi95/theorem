@@ -1,0 +1,123 @@
+Cubic 3-Cells and Boundary Operators in Qg
+
+ 
+
+0
+(O ]NTERIt e (eee II ROERO PRASSI EI]
+by 6-bit binaries differing in 3 fixed bit positions
+
+000000
+
+   
+   
+
+aISOIeaIO]
+(ToiotonI
+
+CTS
+
+CUZCO
+
+a[crOaIO)
+
+001001
+i DICA Te
+these 3 bits
+(Hamming distance 3)
+CIANI)
+
+Bit 4 (pos 4) —
+100101
+COOXELI
+
+COUNT OF CUBIC 3-CELLS
+160 cubic 3-cellsin a;
+
+Eachiis determined by choosing 3 bit positions
+to vary (C(6,3) = 20) and fixing the other
+| 3bits(2°=8) > 20x8=160.
+
+Bit 6 (pos 6)
+
+7
+001110
+
+101110
+
+12 solid edges (1-skeleton of the cube) | 6 square faces (2-cells) |
+Highlighted face with both diagonals (dashed gold)
+
+BOUNDARY OPERATOR SCHEMATIC (over Z/2Z or R; schematic, no matrices)
+
+ 
+
+ 
+
+MEI Do: C+ Co edi Composition
+(PPTTN (ECC CAGRICI] (CCIE)
+
+ica E RIM ie A07) Ta ETRE e ITA
+convention. Di Cha È TTI (boundary of a
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+boundary is zero)
+
+(RIO ECCO
+culi SENSATA
+
+LEGEND: CUBIC 3-CELLS IN Qg
+
+| (SIT eten]
+
+| (3-dimensional face of Qg)
+
+| ERESSE]
+
+| (12 per cube)
+RACC
+
+| square face (dashed gold)
+
+USS REZZA
+in Qg overall.
+
+RELATION SUMMARY (Q6)
+@ Vertices (0-cells): 64
+Si: (00:
+Squares (2-cells): 240
+
+ED Cubes (3-cells): 160
+
+ 
+
+ 
+
+ 
+
+ 
+
+| These ranks are i
+H O) meo H
+i CISTI
+
+VOTI TIC
+
+ 
+

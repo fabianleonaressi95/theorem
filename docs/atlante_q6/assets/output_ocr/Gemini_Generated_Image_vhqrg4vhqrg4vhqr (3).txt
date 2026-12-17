@@ -1,0 +1,95 @@
+TAVOLA 15 - IL PALLONE NELLO SPAZIO
+
+Linea di universo in Minkowski, quadrimomento e separazione dei momenti angolari
+
+ 
+  
+ 
+  
+  
+ 
+ 
+ 
+ 
+
+ct (Tempo)
+
+  
+
+Linea di universo
+del pallone
+(Timelike)
+
+ 
+ 
+  
+   
+    
+
+ 
+
+(È.o) = (mye, myv)
+
+i
+IVistico in ip e m202)
+Asse di | Invriante relatvistco: p“pu = m%c
+CHA” l |
+
+n dp
+Nello spazio vuoto (9 = 0): “7 = Kay
+
+ 
+
+U* (quadrivelocità)
+
+ 
+
+ 
+
+ds? =00n
+
+cone boundary) p' (quadrimomento)
+
+Lob =rXP
+S=Iw
+J= Lo +8
+
+Quantità di moto * Lorb: Dipendente dal sistema di riferimento
+
+(FRS | (osizione del baricentro)
+* S: Invariante intrinseco indipendente da r
+(momento di spin).
+
+Momento angolare
+orbitale:
+Lod =rXP
+
+ 
+
+{ DINAMICA NEL VUOTO
+
+Nello spazio, in assenza di atmosfera, non vi è
+| attrito né effetto Magnus.
+
+Lorb e S si conservano indipendentemente
+| (trascurando coppie mareali):
+
+ds dLor
+dr
+
+central referencte pi
+reference origin O
+
+{ Nello spazio, la linea di universo del pallone è interamente timelike entro i coni di Minkowski. Il quadrimomento p'' e lo spin Pro,
+
+=LF
+| intrinseco S = Itu si conservano in assenza di forze dissipative, separati dal momento orbitale Losp = r x p. | dr
+
+‘grav
+
+ 
+
+QUADRIMOMENTO NELLO SPAZIOTEMPO )
+
+{ SEPARAZIONE DEI MOMENTI ANGOLARI |
+

@@ -1,0 +1,132 @@
+ 
+
+TAVOLA 9a
+
+IL FILM DEI MOVIMENTI
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+   
+
+ 
+
+  
+
+   
+
+ 
+
+     
+
+  
+
+   
+
+ 
+
+   
+  
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+     
+
+ 
+
+ 
+
+   
+
+ 
+
+ 
+
+— MODELL(
+
+CCEGTONI
+
+ 
+
+  
+
+ 
+
+ 
+
+ 
+
+p"=(m-y:c,myv) | LINEA DI UNIVERSO: Successione continua di eventi nello spaziotempo
+
+dello velocità e quadr del pallone
+:t=t FOTOGRAMMA 5: t = ts FOTOGRAMMA 6: t = tg
+Lancio / Istante iniziale Fase ascendente Apice della traiettoria Fase discendente Arrivo / Termine della sequenza
+T T T
+1 {
+Va
+Va
+ga sE
+4 ;
+î 1133 (X3:Ya.23)
+i : = (4 Ya 24)
+ita= (Ya za) Ì
+AK ‘ i A
+im=0YuZi) y ,
+Ye 26)
+eee ei ea ei
+{ Posizione: r(t,) Posizione: rt) Posizione: r(t3) Posizione: stò Pose: n { Posizione: re)
+Velocità: vi locità: va Velocità: va Velocità: Velocità: ve
+[ = (E/c.pi) [cu = (E2/c, pa) 23/0, Pa) = (Es/c, pa) ) fa p"5 = (E3/c pe) Quadrimomento: p = (Es/c, pe)
+,t=t 7 M tezza, v,= 0 i
+della quantità di moto gravitazionale incremento di velocità cinematica
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+Il film dei movimenti rappresenta la discretizzazione temporale
+(samplng) di una traiettoria continua nello spaziotempo Minkowski,
+do posizione r(0), velocità vt) e quadrimomento p' ad
+opiaistano
+
+ 
+
+ 
+
+ 
+

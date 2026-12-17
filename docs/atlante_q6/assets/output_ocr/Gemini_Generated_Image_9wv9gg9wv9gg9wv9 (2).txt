@@ -1,0 +1,50 @@
+IMAGE 11 — THE COMPLETE PROOF-DEPENDENCY GRAPH
+Dependency graph of the Q6-Adiprasito program. Open obligations remain explicit.
+
+     
+ 
+
+PL construction
+CERTIFIED / o
+FINITE INPUT ne
+
+conditions and
+certificates
+
+CERTIFIED
+
+     
+
+global }
+Sab /mdeo î
+
+  
+
+ 
+
+ 
+
+     
+
+ 
+
+di
+Faf 7 Homology potential comparison —
+OPEN | injections | » ", not yet established
+| andrailwey |
+i conditions | Correct
+È; manifold
+face-ring ci
+Artinian
+alesn reduction
+and interior
+socle quotient
+Adiprasito's
+Theorem 9.2
+[7] Certified finite inputs Open proof obligations
+[__] Conditional results / intermediate algebraic steps » Potential comparisons (unproven / non-established)
+
+ 
+
+Di di graph of the Q6-Adiprasito program. Open obligations remain explicit.
+

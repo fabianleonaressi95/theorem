@@ -1,0 +1,57 @@
+ 
+
+ 
+
+TAVOLA 11 — PALLONE COME GEOMETRIA TRIDIMENSIONALE
+
+ 
+
+Icosaedro Troncato e Sfera Circoscritta
+
+in Coordinate XYZ
+
+* 12 Pentagoni regolari (Fs)
+
+* 20 Esagoni regolari (Fg)
+
+DIRE ie VETO)
+
+* 90 Spigoli (E = 90)
+
+* Eulero:V-E+F=60-90+32=2
+
+Difetto angolare totale:
+60 x 12° = 720° = 4rtrad
+(Teorema di Cartesio)
+
+Ro= 3 V58+18V5 = 2.478a
+
+e
+4
+RIZZO.
+E O DA, mi
+
+PALLONE
+TE FISICO
+ES CTS
+32 facce piatte, pressurizzata,
+Bei Tett, SNA
+difetto 12°) tensione elastica)
+
+ 
+
+   
+
+Ymm
+
+ 
+
+PIENE sto
+CIECO UA VO VERA
+
+ 
+
+ 
+
+ 
+

@@ -1,0 +1,15 @@
+Campo di gioco = spazio delle fasi (x*”, p#)
+
+Settore PSU Settore Anti-Twin
+
+Coe:
+di quadrimomento
+
+ 
+
+ 
+
+| ® Campo di gioco = spazio delle fasi (x*#, pf) | © Formazione della squadra = funzione di distribuzione f ]
+
+ 
+

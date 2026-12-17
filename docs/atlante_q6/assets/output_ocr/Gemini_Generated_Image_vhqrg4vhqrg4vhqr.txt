@@ -1,0 +1,94 @@
+ 
+
+ 
+
+100+ km +
+
+85km
+
+50 km}
+
+ 
+
+TAVOLA 14 —- ATTRAVERSAMENTO DELL'ATMOSFERA SUPERIORE
+
+Quota > 50-100 km (Mesosfera e Termosfera): transizione spaziale e traiettoria balistica
+
+Asse di rotazione w
+
+| _Linea di Kérmén
+
+Termosfera È
+Spazio sub-orbitale /
+p< 106 kg/m3 Vuoto (p = 0)
+
+- Traiet listica
+(Vuoto quasi totale) ARES
+
+x puramente
+gravitazionale
+
+Mesosfera
+Forza di gravità
+
+[ORESTE
+
+Cammino libero medio
+
+A >> dimensioni del pallone
+(Regime molecolare libero /
+Knudsen Kn >> 10)
+
+AE
+MOTAN TASTE
+
+dalla velocità i
+
+ale vo, dalla gravità F, e
+dalle forze resi
+
+ 
+
+ 
+
+( DINAMICA BALISTICA NEL VUOTO
+SUB-ORBITALE
+
+ 
+
+d_p-_SMem
+P=Fon S
+ee o
+dr
+
+ll moto è interamente kepleriano/balistico.
+La rotazione w e la traslazione v sono
+totalmente disaccoppiate.
+
+IL PALLONE NON ACCELERA
+SPONTANEAMENTE
+
+Nessuna spinta propulsiva: la traiettoria
+dipende strettamente dalle condizioni iniziali
+di lancio (va) e dall'attrazione gravitazionale
+terrestre. ll moto rallenta progressivamente
+avvicinandosi all'apogeo.
+
+QUADRIMOMENTO NELLO
+SPAZIOTEMPO
+
+p''= (E/c, p), con E = yme? e p = ymv.
+In Minkowski: la linea di universo è una
+geodetica nello spaziotempo curvato dalla
+gravità (0 moto balistico nello spaziotempo
+piatto con forza esterna Fo).
+
+ 
+
+Attraversamento dell'atmosfera superiore (>50-100 km): Al limite dello spazio (linea di Kàrman), l’aerodinamica è nulla.
+La traiettoria è interamente balistica e determinata da vo e gravità, mentre lo spin S si conserva intatto.
+
+ 
+
+ 
+

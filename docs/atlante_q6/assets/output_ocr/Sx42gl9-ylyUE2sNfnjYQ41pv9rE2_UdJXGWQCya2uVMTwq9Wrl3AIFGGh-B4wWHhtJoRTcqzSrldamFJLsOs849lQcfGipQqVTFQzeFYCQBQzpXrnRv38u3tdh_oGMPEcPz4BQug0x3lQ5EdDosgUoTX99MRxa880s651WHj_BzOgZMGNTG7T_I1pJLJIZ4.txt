@@ -1,0 +1,91 @@
+ition (Pixels)
+
+Y pos
+
+ 
+
+Right eye Y (Pixels)
+
+1000
+
+®
+s
+s
+
+600
+
+400
+
+200
+
+1000
+
+800
+
+600
+
+400
+
+200
+
+Eye movements (Random pixel: Both eyes)
+
+* Fixation (Left eye)
+* Saccade (Left eye)
++ Fixation (Right eye)
+Saccade (Right eye)
+
+over
+
+    
+   
+ 
+   
+  
+
+TR
+
+ 
+
+ 
+
+ 
+
+rt
+200 400 600 800 1000 1200 1400 1600 1800
+X position (Pixels)
+Saccades (r = 0.9876) Fixations (r = 0.9959)
+ca
+$ 1500 ica
+da
+a
+x 1000
+o
+s
+© -,
+È 500
+A
+CA
+
+ 
+
+ 
+
+ 
+
+ 
+
+200 400 ‘60
+Left eye Y (Pixels)
+
+800
+
+1000
+
+ 
+
+ 
+
+200 400 600 800 1000 1200 1400 1600 1800
+Left eye X (Pixels)
+

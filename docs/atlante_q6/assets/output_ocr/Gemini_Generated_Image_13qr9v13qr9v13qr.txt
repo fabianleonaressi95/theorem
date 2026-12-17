@@ -1,0 +1,44 @@
+ 
+
+PROGRAMMA MATEMATICO PER BALDI — INCONTRO SCIENTIFICO
+
+TAVOLA 1: Costruzione geometrica della Vesica Piscis
+Rapporto metrico fondamentale tra corda comune e distanza tra i centri
+
+ 
+
+Corda comune CD,
+|C-D|=v3=1.732
+
+o Centri A=0,B=1 > |A-B|=1
+
+© Intersezioni C=1+w, D=1+w? (w= e2ri/8)
+
+eC-D=iv3 > |C-D|=v3
+
+IC-DI
+
+IA-BI
+
+® Terminologia: Proprietà metrica intrinseca
+(non cross-ratio proiettivo)
+
+va
+
+® Rapporto metrico esatto:
+
+ 
+
+ 
+
+ 
+
+ 
+
+La configurazione elementare di due cerchi unitari con centri a distanza unitaria genera esattamente il rapporto v3.
+Questa proprietà metrica esatta costituisce il nucleo di partenza del programma.
+
+F. L. Naressi — Resonance Institute for Open Research Slide 1/16
+
+ 
+

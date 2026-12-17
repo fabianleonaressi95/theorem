@@ -1,0 +1,101 @@
+ 
+
+ 
+
+ 
+
+VOLA 4
+
+IL PALLONE NELLO SPAZIOTEMPO DI MINKOWSKI
+
+ 
+
+Progetto matematico e fisico: dal punto allo spaziotempo — Modello geometrico relativistico
+
+(COORDINATE SPAZIOTEMPORALI
+Quadrivettore posizione nello spaziotempo:
+XP(7) = (et(7),x(7); y(7); z(7))
+t=tempo proprio ‘c= velocità della luce
+Metrica di Minkowski (segnatura + - - -):
+ds = dt? — da? — dy? — de?
+* ds? = 0 peri raggi luminosi (superficie del cono)
+
++ ds? > O per traiettorie timelike (linea di universo)
+* ds? < 0 per intervalli spacelike (altrove)
+
+IL PALLONE COME TUBO DI UNIVERSO
+(WORLDTUBE)
+
+x
+Un oggetto esteso tridimensionale (sfera S*)
+genera un tubo di universo timelike.
+Sezione t = cost. -» sfera S* del pallone
+
+ 
+
+ 
+
+   
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+  
+      
+     
+
+Linea di universo del pallone
+CONO LUMINOSO (Timelike)
+
+FUTURO, dt > 0
+
+Raggi luminosi
+ls? = 0)
+
+Altrove
+(Spacelike, ds? < 0) Sezioni spaziali
+sferiche S®
+
+CONI DI LUCE E CAUSALITÀ
+
+Cono Futuro
+(azzurro, ct> 0):
+eventi che il pallone
+può influenzare
+
+Passato causale
+
+CONO PASSATO,
+dt<o Altrove (grigio):
+eventi causalmente
+i lessi
+
+/ ds = c2dt? - dii? =0
+per la luce
+
+Cono Passato
+(viola, ct < 0)
+eventi che possono
+influenzare il pallone
+
+  
+
+RELAZIONE GEOMETRICA E FISICA
+ll pallone da calcio come riferimento sferico tridimensionale S° immerso
+nello spaziotempo quadri-dimensionale M*. Il moto del baricentro traccia
+
+la linea di universo, mentre la struttura fisica definisce la sezione spaziale.
+
+ 
+
+ 
+
+ 
+

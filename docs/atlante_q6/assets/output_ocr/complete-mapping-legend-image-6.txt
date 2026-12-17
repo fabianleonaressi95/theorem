@@ -1,0 +1,48 @@
+LEGENDA COMPLETA DELLA MAPPA
+
+      
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+Metafora calci Significato matematico/fisico
+Squadra PSU Îosu Funzione di distribuzione della componente PSU
+Squadra Anti-Twin far Funzione di distribuzione della componente Anti-Twin
+Giocatori Sr Insiemi di configurazioni nello spazio delle fasi, con quadri-impulso p
+Campo E Spazio delle fasi (tutte le configurazioni possibili del sistema)
+Gola I Regione di raccordo tra le due componenti (zona di transizione/interazione)
+Arbitro To Leggi di conservazione (energia, momento, ecc.) che vincolano l'evoluzione
+Pallone dI Sfera S? geometrica (struttura di spazio delle direzioni/impingi)
+Formazione fini. ae ra
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+f = fesu + far
+
+ 
+

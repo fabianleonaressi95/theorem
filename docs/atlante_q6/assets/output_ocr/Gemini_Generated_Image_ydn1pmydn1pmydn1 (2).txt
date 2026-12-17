@@ -1,0 +1,75 @@
+ 
+
+TAVOLA 7 - LA DISTRIBUZIONE PSU/ANTI-TWIN
+
+Modello teorico a due settori e dinamica dei quadrimomenti nello spaziotempo
+
+FORMULAZIONE MATEMATICA DEL MODELLO
+
+Fe, pF) = fesu(e”, pf) + far(e4, p")
+lt e NR
+
+  
+ 
+   
+  
+ 
+ 
+ 
+   
+   
+     
+
+SETTORE ANTI-TWIN
+far
+
+GOLA
+(Regione di raccordo)
+Frecce di scambio
+
+e trasferimento
+(da studiare)
+
+fosu: fari Gola:
+Settore primario Settore speculare/ Dominio di connessione
+(PSU) Anti-Twin e raccordi
+
+ 
+
+Distribuzione Anti-Twin:
+
+Far(2”, p“)
+SETTORE PSU
+
+fesu
+
+Faraone CARATTERISTICHE DEI DUE SETTORI
+
++ Settore PSU:
+Stati cinematici standard
+
++ Settore Anti-Twin (AT):
+Stati coniugati e complementari
+
+* Gola di raccordo:
+Regione di transizione e interazione
+da studiare
+
+Distribuzione PSU: > ‘Anti-Twin
+Sesu(e”, p*) Pallone come
+riferimento
+geometrico (S?)
+
+ 
+
+ 
+
+ 
+
+AVVERTENZA SCIENTIFICA: Modello teorico ipotizzato proposto come framework di analisi matematica. Si tratta di un'ipotesi teorica di lavoro da studiare e
+verificare, non di un fenomeno fisico sperimentalmente dimostrato.
+
+ 
+
+ 
+

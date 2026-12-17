@@ -1,0 +1,88 @@
+ 
+
+SETTORE PSU
+
+ 
+
+Pallone come
+riferimento
+geometrico S?
+
+(fesu)
+
+fosu
+
+TAVOLA 18 - PSU E ANTI-TWIN
+
+Modello teorico a due settori: f = fpsu + far, regione di gola e scambio di quadrimomento
+
+(Regione di raccordo
+e accoppiamento)
+
+Frecce di scambio
+e trasferimento di
+quadrimomento
+(da studiare)
+
+Gola
+I
+
+SETTORE ANTI-TWIN
+(far)
+
+FORMULAZIONE DEL MODELLO TEORICO
+
+ 
+
+LA GOLA E LO SCAMBIO DI QUADRIMOMENTO
+
+F(24, p#) = fmpsu(e“, p“) + frmar(e” p')
+* fosv: Settore primario (PSU), descrive gli stati
+cinematici ordinari.
+* fur: Settore speculare / Anti-Twin, stati cinematici
+coniugati
+
+ 
+
+: zona di transizione tra
+
+  
+
+Regione di raccordo topologi
+PSU e Anti-Twin.
+
+Frecce di scambio: DrmpsuAt € DrmATPSU:
+
+Si studiano i tassi di trasferimento e conservazione del
+quadrimomento totale attraverso la gola.
+
+ 
+
+STATUTO EPISTEMICO (IMPORTANTE)
+
+ 
+
+ 
+
+NOTA: Modello teorico ipotizzato proposto come
+framework di analisi matematica.
+
+Non si tratta di un fenomeno fisico sperimentalmente
+dimostrato, bensì di un'ipotesi di lavoro per lo studio di
+dualità e strutture simmetriche nello spazio delle fasi.
+
+ 
+
+ 
+
+ 
+
+ 
+
+TAVOLA TEORICA (IPOTESI): Il modello f = fpsu + far divide lo spazio delle fasi in due settori connessi da una gola di raccordo,
+ipotizzando un trasferimento di quadrimomento da studiare, distinto dalle leggi fisiche sperimentali consolidate.
+
+ 
+
+ 
+

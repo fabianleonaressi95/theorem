@@ -1,0 +1,17 @@
+Q6 two-skeleton Full six-dimensional cube Q6
+
+filling
+higher faces
+
+ 
+
+64 vertices, 192 edges, 240 squares
+
+ 
+
+contractible
+
+Betti numbers (1, 0, 111)
+
+Never attribute b, = 111 to the full cube
+
