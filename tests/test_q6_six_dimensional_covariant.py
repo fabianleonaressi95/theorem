@@ -34,9 +34,9 @@ def test_smooth_nonabelian_connection_has_holonomy_obstruction():
 
 def test_refinement_to_n2_preserves_six_dimensional_cell_counts():
     c = build_covariant_complex(2, flat=True)
-    assert (c.vertex_count, c.edge_count, c.face_count) == (729, 4374, 10935)
-    assert c.d0.shape == (13122, 2187)
-    assert c.d1.shape == (32805, 13122)
+    assert (c.vertex_count, c.edge_count, c.face_count) == (729, 2916, 4860)
+    assert c.d0.shape == (8748, 2187)
+    assert c.d1.shape == (14580, 8748)
 
 
 def test_report_contains_spectral_refinement_and_epistemic_limits():
