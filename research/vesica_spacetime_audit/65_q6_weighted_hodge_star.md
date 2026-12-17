@@ -96,13 +96,18 @@ flat. This separates two influences that were previously mixed:
 
 1. the mesh and natural boundary treatment, represented by the flat-link
    baseline;
-2. the effect of the sampled non-Abelian connection, represented only by
-   the componentwise curved-minus-flat spectral differences.
+2. the effect of the sampled non-Abelian connection, represented by the
+   difference between the two lowest eigenvalues only. Sorted higher
+   eigenvalues are not mode-matched, so their rankwise differences are not
+   interpreted.
 
-This subtraction is a diagnostic, not the independent curvature endomorphism
-required by a Weitzenboeck identity. It does not by itself identify a
-curvature term or prove convergence. In particular, a nonzero spectral
-difference is not a pointwise or operator identity.
+The flat product-grid minimum is calibrated against
+\(4n^2\sin^2(\pi/(2n))\), the exact lowest eigenvalue of the scalar
+one-dimensional path factor. Agreement checks the mesh scaling and
+boundary dual-cell weights in the flat baseline. The curved-minus-flat
+minimum shift is a diagnostic only, not the independent curvature
+endomorphism required by a Weitzenboeck identity. It does not identify a
+curvature term or prove convergence.
 
 The K3 run is intended to show whether the low spectrum begins to settle
 after the very coarse K1/K2 levels. All values remain NUMERIC. If the
@@ -110,3 +115,31 @@ curved and flat spectra drift together, the dominant issue is likely the
 mesh/boundary normalization; if their difference has a controlled trend,
 that is useful evidence for a subsequent independent curvature-action
 construction. Neither outcome alone establishes a theorem.
+
+
+## K3 outcome and correction of the comparison protocol
+
+The K3 report completed successfully. Its first eigenvalues are:
+
+| n | curved minimum | flat minimum | flat product-grid prediction |
+|---:|---:|---:|---:|
+| 1 | 3.9177656 | 4.0000000 | 4.0000000 |
+| 2 | 7.9322681 | 8.0000000 | 8.0000000 |
+| 3 | 8.8087073 | 9.0000000 | 9.0000000 |
+
+For the flat baseline, the full lowest-six spectra are degenerate/reordered
+differently across resolutions. Therefore subtracting the sorted lists
+rank-by-rank is not a valid mode comparison. The implementation was
+corrected to report only the minimum-eigenvalue shift, while retaining both
+spectra separately. This avoids treating eigenvalue rank as mode identity.
+
+The flat minimum agrees with the exact product-grid value
+\(4n^2\sin^2(\pi/(2n))\) to numerical precision at all three tested
+levels. It approaches \(\pi^2\) from below. The curved minimum also rises
+toward that scale over these coarse levels, but three points do not prove
+convergence. The curved-flat minimum shifts are approximately
+-0.08223, -0.06773, and -0.19129, so they are not yet a clean monotone
+curvature signature.
+
+CI run 50055644173 completed the tests and K3 spectral report successfully.
+A follow-up run is required for the corrected minimum-only comparison code.
