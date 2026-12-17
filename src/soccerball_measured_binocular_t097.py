@@ -143,6 +143,7 @@ def extract_measured_t097(data):
       "status":"NUMERIC_MEASURED_BINOCULAR_T097_EXTRACTION",
       "input_landmark_count":len(reference),
       "triangulated_landmark_count":len(current),
+      "triangulated_landmarks_3d":{k:v.tolist() for k,v in current.items()},
       "stereo_reprojection":{"max_error_px":float(errors.max()),
         "rms_error_px":float(np.sqrt(np.mean(errors**2))),
         "per_landmark":reprojection},
