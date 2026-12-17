@@ -1,0 +1,695 @@
+{
+  "design": {
+    "levels": "L1 continuous observables -> L2 certified quantization -> L3 true ANOVA projections (J,Q per eye, Kronecker) -> L4 refined resolution (8 bands, 16 zones/eye)",
+    "hypotheses": {
+      "H_phys": "eyes physically constrained",
+      "H_geom": "trajectory+baseline geometry correlates",
+      "H_enc": "quantization hides single-eye variation"
+    },
+    "perturbations": "LATP/LATM lateral offsets populate band-edge straddling; VERT vertical eccentricity; OFF generic IC; BASYM asymmetric observer geometry (right eye +1cm y, +3cm z)",
+    "decisive_criterion": "||P_L Dq||^2, ||P_R Dq||^2, ||P_M Dq||^2 computed on the d-histogram; single-eye changes appearing at L4 but not L2 => encoding; absent at L1 too => geometric/physical",
+    "L4_refinement_correction": "outer certified band [EDGES[-1], pi/2] is split as well: EDGES2 has 7 cuts -> 8 bands -> 16 zones/eye -> 256 pair states; L4 values recomputed with this corrected edge list",
+    "temporal_pairing_correction": "L/R single-eye event counts happen to be equal per trajectory, but the explicit step-index audit finds zero opposite-label pairs at adjacent steps (nearest gaps 2-6); do NOT describe them as adjacent-step pairs",
+    "anova_caveat": "d-histogram energies include the huge d=0 persistence mass; conditional-on-nonzero energies are descriptive estimates on 4-9 changes per trajectory, not stable physical coefficients"
+  },
+  "A": {
+    "name": "A",
+    "L1_continuous": {
+      "corr_dh_L_R": -0.9999999999883026,
+      "corr_dv_L_R": 1.0,
+      "corr_h_L_R": -0.9999952447088877,
+      "corr_v_L_R": 0.9999999999999999,
+      "sign_dh_agree_frac": 0.0,
+      "median_abs_dh": [
+        1.3131753189488853e-06,
+        1.636952498607503e-06
+      ],
+      "median_abs_dv": [
+        0.0005635037335716027,
+        0.0005635037335716027
+      ],
+      "crossings": {
+        "steps_L_only": 0,
+        "steps_R_only": 0,
+        "steps_both": 5,
+        "frac_any_asym": 0.0
+      }
+    },
+    "L2_quantized": {
+      "sector_frac": {
+        "1": 0.9966666666666667,
+        "7L": 0.0,
+        "7R": 0.0,
+        "49": 0.0033333333333333335
+      },
+      "distinct_d": 4,
+      "n_change_steps": 5,
+      "temporal_pairing": {
+        "n_7L": 0,
+        "n_7R": 0,
+        "counts_equal": true,
+        "adjacent_opposite_pairs": 0,
+        "nearest_step_gap": null,
+        "interpretation": "equal marginal counts do not imply adjacent temporal pairing"
+      }
+    },
+    "L3_anova": {
+      "d_hist_energy_frac": {
+        "V0": 0.015729626484429313,
+        "VL": 0.10927037351557066,
+        "VR": 0.10927037351557066,
+        "VM": 0.7657296264844294
+      },
+      "q_hist_energy_frac": {
+        "V0": 0.0309596009953679,
+        "VL": 0.09404039900463207,
+        "VR": 0.09404039900463207,
+        "VM": 0.780959600995368
+      },
+      "d_nonzero_hist_energy_frac": {
+        "V0": 0.043402777777777776,
+        "VL": 0.08159722222222222,
+        "VR": 0.08159722222222222,
+        "VM": 0.7934027777777779
+      },
+      "n_nonzero_d": 5
+    },
+    "L4_refined": {
+      "edges": [
+        0.08606629,
+        0.17213258,
+        0.24901489,
+        0.3258972,
+        0.4222654,
+        0.5186336,
+        1.0447149633974484
+      ],
+      "bands_per_eye": 8,
+      "zones_per_eye": 16,
+      "pair_state_space": 256,
+      "sector_frac": {
+        "1": 0.9946666666666667,
+        "single_eye": 0.0,
+        "both": 0.005333333333333333
+      },
+      "n_change_steps": 8,
+      "distinct_d2": 6
+    }
+  },
+  "B": {
+    "name": "B",
+    "L1_continuous": {
+      "corr_dh_L_R": -0.9994666376178605,
+      "corr_dv_L_R": 1.0,
+      "corr_h_L_R": -0.999219441882928,
+      "corr_v_L_R": 1.0,
+      "sign_dh_agree_frac": 0.0,
+      "median_abs_dh": [
+        1.2413839266950388e-06,
+        1.5508235425149008e-06
+      ],
+      "median_abs_dv": [
+        0.000640232829703942,
+        0.000640232829703942
+      ],
+      "crossings": {
+        "steps_L_only": 2,
+        "steps_R_only": 2,
+        "steps_both": 3,
+        "frac_any_asym": 0.002285714285714286
+      }
+    },
+    "L2_quantized": {
+      "sector_frac": {
+        "1": 0.996,
+        "7L": 0.001142857142857143,
+        "7R": 0.001142857142857143,
+        "49": 0.0017142857142857142
+      },
+      "distinct_d": 6,
+      "n_change_steps": 7,
+      "temporal_pairing": {
+        "n_7L": 2,
+        "n_7R": 2,
+        "counts_equal": true,
+        "adjacent_opposite_pairs": 0,
+        "nearest_step_gap": 2,
+        "interpretation": "equal marginal counts do not imply adjacent temporal pairing"
+      }
+    },
+    "L3_anova": {
+      "d_hist_energy_frac": {
+        "V0": 0.015750696990842843,
+        "VL": 0.10953624599250834,
+        "VR": 0.10953624599250833,
+        "VM": 0.7651768110241405
+      },
+      "q_hist_energy_frac": {
+        "V0": 0.03027326779301354,
+        "VL": 0.09866126835037325,
+        "VR": 0.09472736413409244,
+        "VM": 0.7763380997225208
+      },
+      "d_nonzero_hist_energy_frac": {
+        "V0": 0.06960227272727273,
+        "VL": 0.07812500000000001,
+        "VR": 0.07812500000000001,
+        "VM": 0.7741477272727273
+      },
+      "n_nonzero_d": 7
+    },
+    "L4_refined": {
+      "edges": [
+        0.08606629,
+        0.17213258,
+        0.24901489,
+        0.3258972,
+        0.4222654,
+        0.5186336,
+        1.0447149633974484
+      ],
+      "bands_per_eye": 8,
+      "zones_per_eye": 16,
+      "pair_state_space": 256,
+      "sector_frac": {
+        "1": 0.9937142857142857,
+        "single_eye": 0.0034285714285714284,
+        "both": 0.002857142857142857
+      },
+      "n_change_steps": 11,
+      "distinct_d2": 10
+    }
+  },
+  "LATP": {
+    "name": "LATP",
+    "L1_continuous": {
+      "corr_dh_L_R": 0.9997716434661597,
+      "corr_dv_L_R": 1.0,
+      "corr_h_L_R": 0.9998977447032193,
+      "corr_v_L_R": 1.0,
+      "sign_dh_agree_frac": 1.0,
+      "median_abs_dh": [
+        5.576395570268053e-05,
+        5.341124357658572e-05
+      ],
+      "median_abs_dv": [
+        0.0005710307864160991,
+        0.0005710307864160991
+      ],
+      "crossings": {
+        "steps_L_only": 3,
+        "steps_R_only": 3,
+        "steps_both": 2,
+        "frac_any_asym": 0.0034285714285714284
+      }
+    },
+    "L2_quantized": {
+      "sector_frac": {
+        "1": 0.9954285714285714,
+        "7L": 0.0017142857142857142,
+        "7R": 0.0017142857142857142,
+        "49": 0.001142857142857143
+      },
+      "distinct_d": 6,
+      "n_change_steps": 8,
+      "temporal_pairing": {
+        "n_7L": 3,
+        "n_7R": 3,
+        "counts_equal": true,
+        "adjacent_opposite_pairs": 0,
+        "nearest_step_gap": 3,
+        "interpretation": "equal marginal counts do not imply adjacent temporal pairing"
+      }
+    },
+    "L3_anova": {
+      "d_hist_energy_frac": {
+        "V0": 0.01576876999042371,
+        "VL": 0.10966193240048534,
+        "VR": 0.10966193240048534,
+        "VM": 0.7649073652086057
+      },
+      "q_hist_energy_frac": {
+        "V0": 0.036692939888127975,
+        "VL": 0.08868849422755379,
+        "VR": 0.08956433742289935,
+        "VM": 0.7850542284614189
+      },
+      "d_nonzero_hist_energy_frac": {
+        "V0": 0.07142857142857142,
+        "VL": 0.08928571428571429,
+        "VR": 0.08928571428571429,
+        "VM": 0.75
+      },
+      "n_nonzero_d": 8
+    },
+    "L4_refined": {
+      "edges": [
+        0.08606629,
+        0.17213258,
+        0.24901489,
+        0.3258972,
+        0.4222654,
+        0.5186336,
+        1.0447149633974484
+      ],
+      "bands_per_eye": 8,
+      "zones_per_eye": 16,
+      "pair_state_space": 256,
+      "sector_frac": {
+        "1": 0.9908571428571429,
+        "single_eye": 0.008,
+        "both": 0.001142857142857143
+      },
+      "n_change_steps": 16,
+      "distinct_d2": 8
+    }
+  },
+  "LATM": {
+    "name": "LATM",
+    "L1_continuous": {
+      "corr_dh_L_R": 0.9997719122079552,
+      "corr_dv_L_R": 1.0,
+      "corr_h_L_R": 0.9998981125535706,
+      "corr_v_L_R": 1.0,
+      "sign_dh_agree_frac": 1.0,
+      "median_abs_dh": [
+        5.12278492769587e-05,
+        5.3482656513802185e-05
+      ],
+      "median_abs_dv": [
+        0.00029257801508075776,
+        0.00029257801508075776
+      ],
+      "crossings": {
+        "steps_L_only": 3,
+        "steps_R_only": 3,
+        "steps_both": 0,
+        "frac_any_asym": 0.0034285714285714284
+      }
+    },
+    "L2_quantized": {
+      "sector_frac": {
+        "1": 0.9965714285714286,
+        "7L": 0.0017142857142857142,
+        "7R": 0.0017142857142857142,
+        "49": 0.0
+      },
+      "distinct_d": 5,
+      "n_change_steps": 6,
+      "temporal_pairing": {
+        "n_7L": 3,
+        "n_7R": 3,
+        "counts_equal": true,
+        "adjacent_opposite_pairs": 0,
+        "nearest_step_gap": 3,
+        "interpretation": "equal marginal counts do not imply adjacent temporal pairing"
+      }
+    },
+    "L3_anova": {
+      "d_hist_energy_frac": {
+        "V0": 0.015732644681356128,
+        "VL": 0.10969756416638117,
+        "VR": 0.10969756416638117,
+        "VM": 0.7648722269858815
+      },
+      "q_hist_energy_frac": {
+        "V0": 0.021609311278630278,
+        "VL": 0.10566263994033183,
+        "VR": 0.10363133715047901,
+        "VM": 0.7690967116305588
+      },
+      "d_nonzero_hist_energy_frac": {
+        "V0": 0.05625,
+        "VL": 0.11875,
+        "VR": 0.11875,
+        "VM": 0.70625
+      },
+      "n_nonzero_d": 6
+    },
+    "L4_refined": {
+      "edges": [
+        0.08606629,
+        0.17213258,
+        0.24901489,
+        0.3258972,
+        0.4222654,
+        0.5186336,
+        1.0447149633974484
+      ],
+      "bands_per_eye": 8,
+      "zones_per_eye": 16,
+      "pair_state_space": 256,
+      "sector_frac": {
+        "1": 0.992,
+        "single_eye": 0.008,
+        "both": 0.0
+      },
+      "n_change_steps": 14,
+      "distinct_d2": 7
+    }
+  },
+  "VERT": {
+    "name": "VERT",
+    "L1_continuous": {
+      "corr_dh_L_R": -0.999999999998075,
+      "corr_dv_L_R": 0.9999999999999999,
+      "corr_h_L_R": -0.9999978980307909,
+      "corr_v_L_R": 1.0,
+      "sign_dh_agree_frac": 0.0,
+      "median_abs_dh": [
+        1.2279528299250072e-06,
+        1.4152531926411686e-06
+      ],
+      "median_abs_dv": [
+        0.0007216410550163477,
+        0.0007216410550163477
+      ],
+      "crossings": {
+        "steps_L_only": 0,
+        "steps_R_only": 0,
+        "steps_both": 4,
+        "frac_any_asym": 0.0
+      }
+    },
+    "L2_quantized": {
+      "sector_frac": {
+        "1": 0.9977142857142857,
+        "7L": 0.0,
+        "7R": 0.0,
+        "49": 0.002285714285714286
+      },
+      "distinct_d": 4,
+      "n_change_steps": 4,
+      "temporal_pairing": {
+        "n_7L": 0,
+        "n_7R": 0,
+        "counts_equal": true,
+        "adjacent_opposite_pairs": 0,
+        "nearest_step_gap": null,
+        "interpretation": "equal marginal counts do not imply adjacent temporal pairing"
+      }
+    },
+    "L3_anova": {
+      "d_hist_energy_frac": {
+        "V0": 0.015696643324207605,
+        "VL": 0.10930335667579243,
+        "VR": 0.10930335667579243,
+        "VM": 0.7656966433242076
+      },
+      "q_hist_energy_frac": {
+        "V0": 0.029362083751897708,
+        "VL": 0.09563791624810224,
+        "VR": 0.09563791624810226,
+        "VM": 0.7793620837518979
+      },
+      "d_nonzero_hist_energy_frac": {
+        "V0": 0.041666666666666664,
+        "VL": 0.08333333333333333,
+        "VR": 0.08333333333333333,
+        "VM": 0.7916666666666666
+      },
+      "n_nonzero_d": 4
+    },
+    "L4_refined": {
+      "edges": [
+        0.08606629,
+        0.17213258,
+        0.24901489,
+        0.3258972,
+        0.4222654,
+        0.5186336,
+        1.0447149633974484
+      ],
+      "bands_per_eye": 8,
+      "zones_per_eye": 16,
+      "pair_state_space": 256,
+      "sector_frac": {
+        "1": 0.996,
+        "single_eye": 0.0,
+        "both": 0.004
+      },
+      "n_change_steps": 7,
+      "distinct_d2": 5
+    }
+  },
+  "OFF": {
+    "name": "OFF",
+    "L1_continuous": {
+      "corr_dh_L_R": 0.9993743125534414,
+      "corr_dv_L_R": 1.0,
+      "corr_h_L_R": 0.9998184948338696,
+      "corr_v_L_R": 1.0,
+      "sign_dh_agree_frac": 1.0,
+      "median_abs_dh": [
+        3.134532606616225e-05,
+        2.765209062736973e-05
+      ],
+      "median_abs_dv": [
+        0.0006920644432265727,
+        0.0006920644432265727
+      ],
+      "crossings": {
+        "steps_L_only": 2,
+        "steps_R_only": 2,
+        "steps_both": 2,
+        "frac_any_asym": 0.0026666666666666666
+      }
+    },
+    "L2_quantized": {
+      "sector_frac": {
+        "1": 0.996,
+        "7L": 0.0013333333333333333,
+        "7R": 0.0013333333333333333,
+        "49": 0.0013333333333333333
+      },
+      "distinct_d": 6,
+      "n_change_steps": 6,
+      "temporal_pairing": {
+        "n_7L": 2,
+        "n_7R": 2,
+        "counts_equal": true,
+        "adjacent_opposite_pairs": 0,
+        "nearest_step_gap": 6,
+        "interpretation": "equal marginal counts do not imply adjacent temporal pairing"
+      }
+    },
+    "L3_anova": {
+      "d_hist_energy_frac": {
+        "V0": 0.01575069756689384,
+        "VL": 0.10958408525996798,
+        "VR": 0.10958408525996798,
+        "VM": 0.7650811319131703
+      },
+      "q_hist_energy_frac": {
+        "V0": 0.03572635306564639,
+        "VL": 0.08974352834765134,
+        "VR": 0.09193106481927836,
+        "VM": 0.782599053767424
+      },
+      "d_nonzero_hist_energy_frac": {
+        "V0": 0.0703125,
+        "VL": 0.08593749999999999,
+        "VR": 0.0859375,
+        "VM": 0.7578125
+      },
+      "n_nonzero_d": 6
+    },
+    "L4_refined": {
+      "edges": [
+        0.08606629,
+        0.17213258,
+        0.24901489,
+        0.3258972,
+        0.4222654,
+        0.5186336,
+        1.0447149633974484
+      ],
+      "bands_per_eye": 8,
+      "zones_per_eye": 16,
+      "pair_state_space": 256,
+      "sector_frac": {
+        "1": 0.9933333333333333,
+        "single_eye": 0.005333333333333333,
+        "both": 0.0013333333333333333
+      },
+      "n_change_steps": 10,
+      "distinct_d2": 8
+    }
+  },
+  "BASYM": {
+    "name": "BASYM",
+    "L1_continuous": {
+      "corr_dh_L_R": -0.9955898356791981,
+      "corr_dv_L_R": 0.9997087517636394,
+      "corr_h_L_R": -0.9912187296603547,
+      "corr_v_L_R": 0.999902696064564,
+      "sign_dh_agree_frac": 0.0,
+      "median_abs_dh": [
+        1.2413839266950388e-06,
+        1.9799929019265194e-06
+      ],
+      "median_abs_dv": [
+        0.000640232829703942,
+        0.0006388704185715105
+      ],
+      "crossings": {
+        "steps_L_only": 4,
+        "steps_R_only": 4,
+        "steps_both": 1,
+        "frac_any_asym": 0.004571428571428572
+      }
+    },
+    "L2_quantized": {
+      "sector_frac": {
+        "1": 0.9948571428571429,
+        "7L": 0.002285714285714286,
+        "7R": 0.002285714285714286,
+        "49": 0.0005714285714285715
+      },
+      "distinct_d": 8,
+      "n_change_steps": 9,
+      "temporal_pairing": {
+        "n_7L": 4,
+        "n_7R": 4,
+        "counts_equal": true,
+        "adjacent_opposite_pairs": 0,
+        "nearest_step_gap": 2,
+        "interpretation": "equal marginal counts do not imply adjacent temporal pairing"
+      }
+    },
+    "L3_anova": {
+      "d_hist_energy_frac": {
+        "V0": 0.015786894929685453,
+        "VL": 0.10978798001645607,
+        "VR": 0.10978798001645605,
+        "VM": 0.7646371450374024
+      },
+      "q_hist_energy_frac": {
+        "V0": 0.030766160638079923,
+        "VL": 0.10026761734406517,
+        "VR": 0.09509521130184205,
+        "VM": 0.7738710107160128
+      },
+      "d_nonzero_hist_energy_frac": {
+        "V0": 0.09735576923076927,
+        "VL": 0.14302884615384615,
+        "VR": 0.14302884615384615,
+        "VM": 0.6165865384615384
+      },
+      "n_nonzero_d": 9
+    },
+    "L4_refined": {
+      "edges": [
+        0.08606629,
+        0.17213258,
+        0.24901489,
+        0.3258972,
+        0.4222654,
+        0.5186336,
+        1.0447149633974484
+      ],
+      "bands_per_eye": 8,
+      "zones_per_eye": 16,
+      "pair_state_space": 256,
+      "sector_frac": {
+        "1": 0.9925714285714285,
+        "single_eye": 0.005714285714285714,
+        "both": 0.0017142857142857142
+      },
+      "n_change_steps": 13,
+      "distinct_d2": 11
+    }
+  },
+  "aggregate": [
+    {
+      "traj": "A",
+      "L2_7L": 0.0,
+      "L2_7R": 0.0,
+      "L2_49": 0.0033333333333333335,
+      "L4_single_eye": 0.0,
+      "VL_energy": 0.10927037351557066,
+      "VR_energy": 0.10927037351557066,
+      "VM_energy": 0.7657296264844294,
+      "VL_energy_nonzero": 0.08159722222222222,
+      "VR_energy_nonzero": 0.08159722222222222
+    },
+    {
+      "traj": "B",
+      "L2_7L": 0.001142857142857143,
+      "L2_7R": 0.001142857142857143,
+      "L2_49": 0.0017142857142857142,
+      "L4_single_eye": 0.0034285714285714284,
+      "VL_energy": 0.10953624599250834,
+      "VR_energy": 0.10953624599250833,
+      "VM_energy": 0.7651768110241405,
+      "VL_energy_nonzero": 0.07812500000000001,
+      "VR_energy_nonzero": 0.07812500000000001
+    },
+    {
+      "traj": "LATP",
+      "L2_7L": 0.0017142857142857142,
+      "L2_7R": 0.0017142857142857142,
+      "L2_49": 0.001142857142857143,
+      "L4_single_eye": 0.008,
+      "VL_energy": 0.10966193240048534,
+      "VR_energy": 0.10966193240048534,
+      "VM_energy": 0.7649073652086057,
+      "VL_energy_nonzero": 0.08928571428571429,
+      "VR_energy_nonzero": 0.08928571428571429
+    },
+    {
+      "traj": "LATM",
+      "L2_7L": 0.0017142857142857142,
+      "L2_7R": 0.0017142857142857142,
+      "L2_49": 0.0,
+      "L4_single_eye": 0.008,
+      "VL_energy": 0.10969756416638117,
+      "VR_energy": 0.10969756416638117,
+      "VM_energy": 0.7648722269858815,
+      "VL_energy_nonzero": 0.11875,
+      "VR_energy_nonzero": 0.11875
+    },
+    {
+      "traj": "VERT",
+      "L2_7L": 0.0,
+      "L2_7R": 0.0,
+      "L2_49": 0.002285714285714286,
+      "L4_single_eye": 0.0,
+      "VL_energy": 0.10930335667579243,
+      "VR_energy": 0.10930335667579243,
+      "VM_energy": 0.7656966433242076,
+      "VL_energy_nonzero": 0.08333333333333333,
+      "VR_energy_nonzero": 0.08333333333333333
+    },
+    {
+      "traj": "OFF",
+      "L2_7L": 0.0013333333333333333,
+      "L2_7R": 0.0013333333333333333,
+      "L2_49": 0.0013333333333333333,
+      "L4_single_eye": 0.005333333333333333,
+      "VL_energy": 0.10958408525996798,
+      "VR_energy": 0.10958408525996798,
+      "VM_energy": 0.7650811319131703,
+      "VL_energy_nonzero": 0.08593749999999999,
+      "VR_energy_nonzero": 0.0859375
+    },
+    {
+      "traj": "BASYM",
+      "L2_7L": 0.002285714285714286,
+      "L2_7R": 0.002285714285714286,
+      "L2_49": 0.0005714285714285715,
+      "L4_single_eye": 0.005714285714285714,
+      "VL_energy": 0.10978798001645607,
+      "VR_energy": 0.10978798001645605,
+      "VM_energy": 0.7646371450374024,
+      "VL_energy_nonzero": 0.14302884615384615,
+      "VR_energy_nonzero": 0.14302884615384615
+    }
+  ],
+  "verdict": {
+    "question": "are empty 7_L/7_R event classes due to physics, geometry, or encoding?",
+    "reading": "compare L1 crossings vs L2 sectors vs L3 ANOVA energies vs L4 refined resolution per trajectory; see aggregate table",
+    "L4": "corrected 16 zones/eye (7 cuts, 8 bands, 256 pair states); compare recomputed single-eye event rates per trajectory in aggregate",
+    "status": "coupling-origin audit run"
+  }
+}
