@@ -23,12 +23,9 @@ class TestSuppliedSoccerballStereoFixture(unittest.TestCase):
         # The table's common disparity is 322.15 px, while P_R and the
         # stated 0.3452 m baseline imply 322.186666... px at Z=1.5 m.
         # DLT therefore reconstructs a small, systematic depth offset.
-        recovered_z = np.asarray([
-            # DLT points are not returned individually; use the known
-            # constant-disparity pinhole relation as an independent check.
-            1400.0 * 0.3452 / 322.15
-        ])
-        self.assertAlmostEqual(float(recovered_z[0]), 1.500170728, places=8)
+        recovered = np.asarray(list(report["triangulated_landmarks_3d"].values()))
+        self.assertTrue(np.allclose(recovered[:, 2], 1400.0 * 0.3452 / 322.15, atol=1e-9))
+        self.assertAlmostEqual(float(recovered[:, 2].mean()), 1.5001707279217755, places=10)
 
     def test_fixture_records_the_baseline_disparity_mismatch(self):
         data = json.loads(DATA.read_text(encoding="utf-8"))
