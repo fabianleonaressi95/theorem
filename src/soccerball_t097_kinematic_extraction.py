@@ -98,15 +98,20 @@ def _build_kinematics(q=1.0, bulge_fraction=0.08):
         a,b = edge
         _, Ef = tri_chart[f]
         _, Eg = tri_chart[g]
-        dxf = (reference[b]-reference[a]) @ Ef
-        dxg = (reference[b]-reference[a]) @ Eg
-        jump3 = tri_D[g] @ dxg - tri_D[f] @ dxf
-        bfg = frames[g][:,:2].T @ jump3
+        # Integrate the piecewise-constant mismatch tensor along the
+        # dual segment: centroid(f) -> primal-edge midpoint -> centroid(g).
+        midpoint = 0.5*(reference[a]+reference[b])
+        centroid_f = reference[list(triangles[f])].mean(axis=0)
+        centroid_g = reference[list(triangles[g])].mean(axis=0)
+        dxf = (midpoint-centroid_f) @ Ef
+        dxg = (centroid_g-midpoint) @ Eg
+        integral3 = tri_D[f] @ dxf + tri_D[g] @ dxg
+        bfg = frames[g][:,:2].T @ integral3
         mismatch_edges[f"{f}:{g}"] = bfg.tolist()
         edge_records.append({"dual_edge":[f,g], "primal_edge":[a,b],
           "panel_pair":[tri_panel[f],tri_panel[g]],
           "mismatch_integral_target_chart":bfg.tolist(),
-          "mismatch_norm_3d":float(np.linalg.norm(jump3))})
+          "mismatch_norm_3d":float(np.linalg.norm(integral3))})
     return {"points":points,"triangles":triangles,"panels":panels,
       "triangle_panel":tri_panel,"triangle_gradients":tri_F,
       "triangle_mismatches":tri_D,"mismatch_edges":mismatch_edges,
@@ -142,7 +147,7 @@ def soccerball_t097_kinematic_report(q=1.0, bulge_fraction=0.08):
         "edge_records":d["edge_records"]},
       "epistemic_limits":[
         "G is a declared panelwise least-squares convention, not a uniquely implied physical field.",
-        "D is the triangle-gradient residual relative to the panel affine fit; edge values are interface jumps in the stated target frame.",
+        "D is the triangle-gradient residual relative to the panel affine fit; edge values are piecewise-constant line integrals along centroid-edge-midpoint-centroid dual segments in the stated target frame.",
         "This is a synthetic sagitta-shell kinematic model, not a pressure or elasticity solution.",
         "Frank angles are in-plane polar angles relative to each panel reference chart, not total 3-D Levi-Civita holonomy.",
         "The SE(2) Burgers interpretation remains conditional on validating this G convention and the T097 loop/frame conventions.",
