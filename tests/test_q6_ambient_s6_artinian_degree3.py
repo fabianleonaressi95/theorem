@@ -4,8 +4,12 @@ from scripts.audits.q6_ambient_s6_artinian_degree3 import audit
 
 
 class Q6AmbientS6ArtinianDegree3Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.report = audit()
+
     def test_exact_degree_three_hilbert_dimension(self):
-        report = audit()
+        report = self.report
         self.assertEqual(report["status"], "EXACT_THEOREM_CONSEQUENCE")
         self.assertEqual(report["face_ring_monomial_counts"]["cubes"], 538)
         self.assertEqual(report["face_ring_monomial_counts"]["repeated_edge_monomials"], 18576)
