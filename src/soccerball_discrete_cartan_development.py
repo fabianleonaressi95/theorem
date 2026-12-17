@@ -14,6 +14,7 @@ Burgers vector.
 from __future__ import annotations
 
 from collections import defaultdict
+import json
 import numpy as np
 
 from src.soccerball_binocular_inflated_landmarks import (
@@ -98,11 +99,6 @@ def _corner_angle(points, tri, vertex):
 
 def _ordered_triangle_cycle(vertex, incident, edge_to_triangles):
     adjacency = {t: set() for t in incident}
-    for t in incident:
-        tri = None
-        # The two edges of this triangle that contain the selected vertex.
-        others = [x for x in range(3) if True]
-        # triangle IDs are recovered by the caller's edge incidence map.
     for edge, adjacent in edge_to_triangles.items():
         if vertex in edge and len(adjacent) == 2:
             a, b = adjacent
@@ -248,3 +244,7 @@ def discrete_cartan_development_report(q=1.0, bulge_fraction=0.08):
             "No teleparallel connection, Burgers torsion, Q6 transfer, human binocular physiology, or real material-pressure law is inferred.",
         ],
     }
+
+
+if __name__ == "__main__":
+    print(json.dumps(discrete_cartan_development_report(), indent=2, sort_keys=True))
