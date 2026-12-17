@@ -1,0 +1,98 @@
+TAVOLA 3: LEIBNIZ — IL MOSAICO CHE CONTINUOSE E DEL DISCRETO
+
+La dialettica tra variazione infinitesima (d) e accumulazione globale (f)
+
+Gi
+
+SI
+
+Da vicino:
+
+PP
+
+BA
+
+Da lontano:
+
+| Tasselli (Differenziale d)
+
+A
+
+La
+
+a
+
+L'Unità (Integrale J)
+
+— l'infinitesimo,
+
+as
+
+— la composizione,
+
+la pendenza locale,
+
+NU
+
+A
+
+A
+
+la somma dei contributi,
+
+la tessera infinitesima dx, dy
+
+My
+
+DI
+
+la forma globale ricostruita
+
+Teorema Fondamentale del Calcolo:
+
+all fdx) =f) dx ef df= f(b) - fa)
+
+dA =r? sin@ dé dp
+
+L'Integrale J:
+
+l'accumulazione dei
+
+La Derivata df / dx:
+
+singoli tasselli
+
+A
+
+la lente locale che misura il
+
+Lo
+
+|
+
+cambiamento puntuale
+
+mel
+
+|
+
+LA NOTAZIONE DI LEIBNIZ: d e f
+
+d (Differenziale):
+
+J (Somma / Integrale):
+
+Ponte tra locale e globale:
+
+ricostruzione della totalità
+
+scomposizione nel dettaglio
+
+Dal dettaglio puntuale alla
+
+infinitesimo (locale)
+
+(globale)
+
+geometria complessiva
+
