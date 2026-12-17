@@ -9,22 +9,23 @@ on:
       - "tests/test_soccerball_t097_kinematic_extraction.py"
       - "tests/test_soccerball_measured_binocular_t097.py"
       - "tests/test_soccerball_supplied_binocular_fixture.py"
+      - "research/vesica_spacetime_audit/81_t097_soccerball_kinematic_pair.md"
+      - "research/vesica_spacetime_audit/82_measured_binocular_t097_input.md"
+      - "research/vesica_spacetime_audit/83_supplied_binocular_stereo_fixture.md"
+      - "research/vesica_spacetime_audit/soccerball_binocular_landmarks_template.json"
+      - "research/vesica_spacetime_audit/soccerball_binocular_synthetic_fixture.json"
+      - ".github/workflows/soccerball-t097-kinematic-extraction.yml"
+  pull_request:
+    paths:
+      - "src/soccerball_t097_kinematic_extraction.py"
+      - "src/soccerball_measured_binocular_t097.py"
+      - "tests/test_soccerball_t097_kinematic_extraction.py"
       - "tests/test_soccerball_measured_binocular_t097.py"
       - "tests/test_soccerball_supplied_binocular_fixture.py"
       - "research/vesica_spacetime_audit/81_t097_soccerball_kinematic_pair.md"
       - "research/vesica_spacetime_audit/82_measured_binocular_t097_input.md"
       - "research/vesica_spacetime_audit/83_supplied_binocular_stereo_fixture.md"
       - "research/vesica_spacetime_audit/soccerball_binocular_synthetic_fixture.json"
-      - "research/vesica_spacetime_audit/82_measured_binocular_t097_input.md"
-      - "research/vesica_spacetime_audit/soccerball_binocular_landmarks_template.json"
-      - "research/vesica_spacetime_audit/soccerball_binocular_synthetic_fixture.json"
-      - "research/vesica_spacetime_audit/83_supplied_binocular_stereo_fixture.md"
-      - ".github/workflows/soccerball-t097-kinematic-extraction.yml"
-  pull_request:
-    paths:
-      - "src/soccerball_t097_kinematic_extraction.py"
-      - "tests/test_soccerball_t097_kinematic_extraction.py"
-      - "research/vesica_spacetime_audit/81_t097_soccerball_kinematic_pair.md"
       - ".github/workflows/soccerball-t097-kinematic-extraction.yml"
   workflow_dispatch:
 jobs:
