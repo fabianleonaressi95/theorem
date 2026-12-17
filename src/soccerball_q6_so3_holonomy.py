@@ -118,8 +118,9 @@ def soccerball_so3_regge_holonomy_report():
         for k in range(len(cycle)):
             f0 = cycle[k]
             f1 = cycle[(k + 1) % len(cycle)]
-            H = _minimal_rotation(normals[f1], normals[f0]) @ H
-        # The product fixes the initial face normal; inverse orientation changes sign only.
+            H = _minimal_rotation(normals[f0], normals[f1]) @ H
+        # Column-vector convention: apply f0->f1, then f1->f2, then f2->f0.
+        # The ordered product therefore fixes the initial face normal.
         angle = _rotation_angle(H)
         expected = np.pi / 15.0
         axis = _unit(np.asarray([
