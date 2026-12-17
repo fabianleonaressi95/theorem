@@ -60,3 +60,29 @@ python -m pytest -q tests/test_q6_six_dimensional_hodge_star.py
 ```
 
 The CI workflow emits the six smallest weighted eigenvalues on K1 and K2.
+
+
+## First reproducible CI spectrum (2026-12-17)
+
+The weighted-Hodge workflow completed successfully (run 50055251746).
+The computed low spectra are:
+
+| Quantity | K1 (n=1) | K2 (n=2) |
+|---|---:|---:|
+| vertices | 64 | 729 |
+| edges | 192 | 2,916 |
+| squares | 240 | 4,860 |
+| M0 diagonal min/max | 0.015625 / 0.015625 | 0.000244140625 / 0.015625 |
+| M1 diagonal min/max | 0.03125 / 0.03125 | 0.001953125 / 0.0625 |
+| M2 diagonal min/max | 0.0625 / 0.0625 | 0.015625 / 0.25 |
+| symmetry Frobenius residual | 0 | 0 |
+| lowest six eigenvalues | 3.917766, 3.925498, 3.949629, 3.999471, 4.000197, 4.000337 | 7.932268, 7.933265, 7.933265, 7.935704, 7.935704, 7.992601 |
+
+The weighted operator is exactly symmetric after the stated M1 similarity
+transform, and its finite-mesh positivity is tested. However, the low
+eigenvalues approximately double from K1 to K2. Therefore this diagonal
+star and the present boundary/connection discretization do **not** yet
+exhibit a stable low-spectrum refinement trend. This is a diagnostic
+negative result, not evidence of spectral convergence. It motivates
+checking boundary conditions, cochain scaling conventions, and the
+connection discretization before adding a curvature correction term.
