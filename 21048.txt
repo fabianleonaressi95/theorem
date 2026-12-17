@@ -1,0 +1,45 @@
+Tavola 3 — Rotazione, spin e quaternioni
+
+ 
+
+Vettore 0 Rotazione attorno asse @ Riferimento locale o Quaternione
+
+q= (409 I B)= tn i+mjtazk
+
+ 
+
+lal=1,3= (4,-%1-9,-%)
+dq=d9=1
+
+ 
+
+Un vettore 0 € R° Il vettore v ruota di un angolo @ Terna ortonormale {e1, €», €3} Il quaternione rappresenta una rotazione
+
+in coordinate cartesiane. attorno all'asse n. ancorata al punto P. di 0 nel piano vettoriale (Im g).
+
+ 
+
+6 s0(3)— su2)
+
+(doppio ricoprimento)
+
+Rotazione ordinaria (S0(3))
+£ ì Dopo 360°
+i 1 360° siritona
+
+G > allo stesso elemento.
+
+Spinoriale (SU(2))
+d ì Occorrono 720°
+1 720° perritorare
+“ N fr lo stsso elemento.
+
+Il ricoprimento è a due fogli:
+SU(2) + SO(3) è 2:1.
+(Illustrazione concettuale,
+non origine fisica dello spin.)
+
+ 
+
+GEOMETRIA — ALGEBRA — TOPOLOGIA
+

@@ -1,0 +1,118 @@
+name: Q6 binocular sheaf audit
+
+on:
+  push:
+    branches:
+      - main
+      - research/q6-sheaf-binocular-vision-2026-12-15
+      - research/q6-d6-bochner-weitzenbock-2026-12-15
+      - research/q6-d6-learned-binocular-sheaf-2026-12-15
+      - research/q6-d6-constrained-multiseed-2026-12-15
+      - research/q6-d6-binocular-fusion-diagnostics-2026-12-15
+      - research/q6-d6-forman-incremental-information-2026-12-15
+    paths:
+      - "src/q6_sheaf_vision.py"
+      - "src/q6_d6_binocular.py"
+      - "src/q6_weitzenbock.py"
+      - "src/q6_learned_binocular_sheaf.py"
+      - "src/q6_spherical_disparity.py"
+      - "tests/test_q6_sheaf_vision.py"
+      - "tests/test_q6_d6_binocular.py"
+      - "tests/test_q6_weitzenbock.py"
+      - "tests/test_q6_learned_binocular_sheaf.py"
+      - "tests/test_q6_d6_direction_shared_restrictions.py"
+      - "tests/test_q6_d6_binocular_fusion_diagnostics.py"
+      - "scripts/audit_q6_sheaf_vision.py"
+      - "scripts/audit_q6_d6_sheaf_benchmark.py"
+      - "scripts/audit_q6_d6_bochner_weitzenbock.py"
+      - "scripts/audit_q6_d6_learned_binocular_sheaf.py"
+      - "scripts/audit_q6_d6_constrained_multiseed.py"
+      - "scripts/audit_q6_d6_binocular_fusion_diagnostics.py"
+      - "scripts/audit_q6_d6_four_way_multiseed.py"
+      - "docs/Q6_D6_BOCHNER_WEITZENBOECK.md"
+      - "docs/Q6_D6_LEARNED_BINOCULAR_SHEAF.md"
+      - "docs/Q6_D6_CONSTRAINED_MULTISEED.md"
+      - "docs/Q6_D6_BINOCULAR_FUSION_DIAGNOSTICS.md"
+      - ".github/workflows/q6-sheaf-binocular-audit.yml"
+  pull_request:
+    paths:
+      - "src/q6_sheaf_vision.py"
+      - "src/q6_d6_binocular.py"
+      - "src/q6_weitzenbock.py"
+      - "src/q6_learned_binocular_sheaf.py"
+      - "src/q6_spherical_disparity.py"
+      - "tests/test_q6_sheaf_vision.py"
+      - "tests/test_q6_d6_binocular.py"
+      - "tests/test_q6_weitzenbock.py"
+      - "tests/test_q6_learned_binocular_sheaf.py"
+      - "tests/test_q6_d6_direction_shared_restrictions.py"
+      - "tests/test_q6_d6_binocular_fusion_diagnostics.py"
+      - "scripts/audit_q6_sheaf_vision.py"
+      - "scripts/audit_q6_d6_sheaf_benchmark.py"
+      - "scripts/audit_q6_d6_bochner_weitzenbock.py"
+      - "scripts/audit_q6_d6_learned_binocular_sheaf.py"
+      - "scripts/audit_q6_d6_constrained_multiseed.py"
+      - "scripts/audit_q6_d6_binocular_fusion_diagnostics.py"
+      - "scripts/audit_q6_d6_four_way_multiseed.py"
+      - "docs/Q6_D6_BOCHNER_WEITZENBOECK.md"
+      - "docs/Q6_D6_LEARNED_BINOCULAR_SHEAF.md"
+      - "docs/Q6_D6_CONSTRAINED_MULTISEED.md"
+      - "docs/Q6_D6_BINOCULAR_FUSION_DIAGNOSTICS.md"
+      - ".github/workflows/q6-sheaf-binocular-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sheaf-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install project and audit dependencies
+        run: python -m pip install -e ".[test,symbolic]"
+      - name: Compile implementation and audit scripts
+        run: >-
+          python -m py_compile
+          src/q6_sheaf_vision.py
+          src/q6_d6_binocular.py
+          src/q6_weitzenbock.py
+          src/q6_learned_binocular_sheaf.py
+          src/q6_spherical_disparity.py
+          scripts/audit_q6_sheaf_vision.py
+          scripts/audit_q6_d6_sheaf_benchmark.py
+          scripts/audit_q6_d6_bochner_weitzenbock.py
+          scripts/audit_q6_d6_learned_binocular_sheaf.py
+          scripts/audit_q6_d6_constrained_multiseed.py
+          scripts/audit_q6_d6_binocular_fusion_diagnostics.py
+          scripts/audit_q6_d6_four_way_multiseed.py
+      - name: Run focused binocular and sheaf tests
+        run: >-
+          python -m pytest -q
+          tests/test_q6_sheaf_vision.py
+          tests/test_q6_d6_binocular.py
+          tests/test_q6_weitzenbock.py
+          tests/test_q6_learned_binocular_sheaf.py
+          tests/test_q6_d6_direction_shared_restrictions.py
+          tests/test_q6_d6_binocular_fusion_diagnostics.py
+      - name: Run reproducible sheaf audit
+        run: python scripts/audit_q6_sheaf_vision.py
+      - name: Run block Bochner-Weitzenboeck audit
+        run: python scripts/audit_q6_d6_bochner_weitzenbock.py
+      - name: Run learned binocular audit
+        run: python scripts/audit_q6_d6_learned_binocular_sheaf.py
+      - name: Run D6 graph and sheaf benchmark
+        run: python scripts/audit_q6_d6_sheaf_benchmark.py
+      - name: Run constrained multi-seed benchmark
+        run: python scripts/audit_q6_d6_constrained_multiseed.py
+      - name: Run binocular fusion diagnostics
+        run: python scripts/audit_q6_d6_binocular_fusion_diagnostics.py
+      - name: Run four-way multi-seed benchmark
+        run: python scripts/audit_q6_d6_four_way_multiseed.py

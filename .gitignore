@@ -1,3 +1,10 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# GazeBaseVR raw data must never enter the repository (issue #1424).
+# Obtain the archive from the official Figshare record
+# DOI 10.6084/m9.figshare.21308391 under its upstream licence.
+gazebasevr*.zip
+data/gazebasevr/
+participant_details.xlsx

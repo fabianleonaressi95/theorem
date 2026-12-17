@@ -1,0 +1,98 @@
+{
+  "status": "NUMERIC_SYNTHETIC_TRAIN_ONLY_LEARNED_SHEAF_BENCHMARK",
+  "scope": "D6 binocular disparity features -> learned Q6 edge restrictions -> depth readout",
+  "protocol": {
+    "stimuli_used": 2025,
+    "stimuli_skipped_nontriangulable": 0,
+    "split": "70/15/15 by stimulus; same deterministic split as base benchmark",
+    "seed": 20261215,
+    "restriction_fit": "training features only; one positive diagonal gain pair per edge and stalk coordinate",
+    "calibration_objective": "min_t sum_train(((1+t)x_u-(1-t)x_v)^2) + 2 lambda_e t^2",
+    "regularization": 0.05,
+    "max_gain_deviation": 0.45,
+    "learned_filter_tau": 0.06394025335796319,
+    "readout": "same validation-selected ridge readout as baseline"
+  },
+  "q6": {
+    "vertices": 64,
+    "edges": 192,
+    "partition": [
+      1,
+      7,
+      7,
+      49
+    ],
+    "training_states_observed": 58,
+    "training_states_unobserved": 6,
+    "sector_49_training_mass_fraction": 0.7841637261820749
+  },
+  "metrics": {
+    "ordinary_graph_diffusion": {
+      "selected_ridge_alpha": 0.01,
+      "test_log_rmse": 0.17495153751087772,
+      "test_mean_absolute_relative_error": 0.12139138850070738,
+      "test_median_absolute_relative_error": 0.08190534861501411,
+      "validation_log_rmse": 0.15760481583826988
+    },
+    "orthogonal_spherical_sheaf": {
+      "selected_ridge_alpha": 0.01,
+      "test_log_rmse": 0.17494771193870293,
+      "test_mean_absolute_relative_error": 0.1213931289148615,
+      "test_median_absolute_relative_error": 0.0819002768115544,
+      "validation_log_rmse": 0.15760219671549272
+    },
+    "learned_nonorthogonal_sheaf": {
+      "selected_ridge_alpha": 0.01,
+      "test_log_rmse": 0.1766298652014527,
+      "test_mean_absolute_relative_error": 0.12340622978744507,
+      "test_median_absolute_relative_error": 0.08604360381737032,
+      "validation_log_rmse": 0.15988399448362298
+    }
+  },
+  "paired_comparisons": {
+    "learned_vs_graph": {
+      "mean_learned_minus_reference": 0.002014841286737703,
+      "median_learned_minus_reference": 0.0006804557408347789,
+      "bootstrap_95_percentile_CI_mean": [
+        0.0009562440245650117,
+        0.0031067374646705686
+      ],
+      "replicates": 2000,
+      "interpretation": "LEARNED_HIGHER_ERROR_IN_THIS_SYNTHETIC_BENCHMARK"
+    },
+    "learned_vs_spherical": {
+      "mean_learned_minus_reference": 0.0020131008725835777,
+      "median_learned_minus_reference": 0.0006891830072009303,
+      "bootstrap_95_percentile_CI_mean": [
+        0.0009555435410845084,
+        0.0031100906498174627
+      ],
+      "replicates": 2000,
+      "interpretation": "LEARNED_HIGHER_ERROR_IN_THIS_SYNTHETIC_BENCHMARK"
+    }
+  },
+  "learned_operator": {
+    "laplacian_min_eigenvalue": 0.06062554809241239,
+    "laplacian_max_eigenvalue": 14.075640191186592,
+    "bochner_min_eigenvalue": -3.552713678800501e-15,
+    "decomposition_reconstruction_error": 0,
+    "forman_frobenius_norm": 40.1594671903704,
+    "forman_nonzero_vertex_blocks": 64,
+    "gain_min": 0.55,
+    "gain_max": 1.45,
+    "mean_absolute_edge_gain_asymmetry": 0.39397368894159007
+  },
+  "forman_localization_diagnostic": {
+    "target": "held-out edge-consistency residual energy, attributed equally to incident vertices",
+    "pearson_correlation_forman_norm_vs_heldout_residual": -0.5279321834221201,
+    "spearman_correlation_forman_norm_vs_heldout_residual": -0.6887820512820512,
+    "interpretation": "DESCRIPTIVE_ONLY; inverse association in this one synthetic split, not causal or physiological"
+  },
+  "epistemic_limits": {
+    "human_validation": "NOT_PERFORMED",
+    "physiological_claim": "NOT_MADE",
+    "learned_restrictions": "synthetic calibration from training-only features; not learned from human eye-tracking or neural data",
+    "forman_localization": "single-split descriptive correlation only",
+    "sector_49_mechanism": "NOT_ESTABLISHED"
+  }
+}

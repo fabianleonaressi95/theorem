@@ -1,0 +1,118 @@
+ 
+
+ 
+
+ 
+
+ATLANTE MATEMATICO
+
+ 
+
+ 
+
+Costruzione:
+
+1. Disegna due cerchi di raggio 1 centrati
+in (0,0) e (1,0).
+
+2. La loro intersezione C ha altezza v3.
+
+Minimo polinomio su @ : x2-3=0
+(grado 2) > costruibile.
+
+@ @ (rapporto aureo) da segmento e proporzione
+
+Costruzione:
+
+1. Segmento AB = 1.
+
+2. Perpendicolare in B di lunghezza 1/2.
+
+3. Arco di centro A raggio AC interseca
+la semiretta in D.
+
+4 Ap=g= 148.
+
+Minimo polinomio su @ : x2-x-1=0
+(grado 2) > costruibile.
+
+Le costruzioni euclidea utilizzano solo intersezioni di rette e cerchi:
+estensioni di grado 2 ad ogni passo —» torre quadratica finita.
+
+ 
+
+ 
+
+ 
+
+ 
+
+Equazione cubica irriducibile su Q :
+x3-2=0
+(radice reale y = 2
+Il grado 3 non è una potenza di 2 + non è
+costruibile con riga e compasso.
+
+Motivo:
+
+Se fosse costruibile, [Q(w) : @] = 3 dividerebbe 2%
+per qualche K (teorema della torre quadratica), ma 3 } 2*.
+Contraddizione.
+
+Interpolazione algebrica continua vs. costruzione euclidea discreta
+
+COSTRUIBILE (grado potenza di 2) NON COSTRUIBILE (grado 3)
+(CERTI (= 2
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+»
+Q=kckckic..cK=K
+[Ki : Ki] = 2
+(estensione quadratica)
+
+Q Raggiungibile in un numero finito
+di intersezioni dirette e cerchi.
+
+ 
+
+Richiede una estensione di grado 3:
+non inseribile in nessuna torre
+quadratica finita.
+
+ 
+
+ 
+
+® compasso (cerchi)
+
+ 
+
+Crt] riga (rette) I costruzione euclidea
+
+Fonte: Euclidis Elementa, Cartesio, Gauss, Wantzel (1837)
+
+ 
+
+ 
+
+ 
+

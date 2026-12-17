@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "classification": "NUMERIC synthetic audit + EXACT algebraic parity",
+    "angular_samples": 2048,
+    "radial_samples": 96,
+    "maximum_angular_order_reported": 12,
+    "controlled_interocular_shift_rad": 0.037,
+    "synthetic_modes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      8
+    ],
+    "retinal_inversion_convention": "I_ret(r,theta)=I_obj(r,theta+pi)",
+    "warning": "not physiological; no retinal sampling, measured data, or neural processing"
+  },
+  "retinal_inversion": {
+    "left_max_coefficient_error": 0,
+    "right_max_coefficient_error": 0,
+    "law": "c_ret,m(r)=(-1)^m c_obj,m(r)",
+    "passed": true
+  },
+  "binocular_cross_spectrum": {
+    "both_eyes_inverted_max_error": 0,
+    "one_eye_only_inverted_max_error_vs_parity_law": 0,
+    "both_eye_inversion_invariant": true,
+    "one_eye_only_parity_law_passed": true,
+    "interpretation": "common inversion cancels in S_LR; one-channel inversion multiplies it by (-1)^m"
+  },
+  "controlled_phase": {
+    "expected_relation": "arg(S_LR,m)=m*DELTA modulo 2pi",
+    "modes": [
+      {
+        "m": 1,
+        "observed_phase_rad": 0.037,
+        "expected_phase_rad": 0.037,
+        "wrapped_error_rad": -6.94e-18
+      },
+      {
+        "m": 2,
+        "observed_phase_rad": 0.074,
+        "expected_phase_rad": 0.074,
+        "wrapped_error_rad": -2.08e-16
+      },
+      {
+        "m": 3,
+        "observed_phase_rad": 0.111,
+        "expected_phase_rad": 0.111,
+        "wrapped_error_rad": -2.36e-16
+      },
+      {
+        "m": 4,
+        "observed_phase_rad": 0.148,
+        "expected_phase_rad": 0.148,
+        "wrapped_error_rad": -3.61e-16
+      },
+      {
+        "m": 5,
+        "observed_phase_rad": 0.185,
+        "expected_phase_rad": 0.185,
+        "wrapped_error_rad": -5.83e-16
+      },
+      {
+        "m": 8,
+        "observed_phase_rad": 0.296,
+        "expected_phase_rad": 0.296,
+        "wrapped_error_rad": -6.66e-16
+      }
+    ],
+    "max_abs_wrapped_error_rad": 6.66e-16
+  },
+  "zernike_parity": {
+    "modes_tested": 28,
+    "max_abs_error": 7.93246387593538e-15,
+    "all_within_tolerance": true
+  },
+  "verdict": {
+    "ideal_inversion_parity": "EXACT identity; NUMERIC implementation check",
+    "common_binocular_inversion": "EXACT cancellation with matched coordinates",
+    "single_channel_inversion": "EXACT (-1)^m factor",
+    "controlled_phase_recovery": "NUMERIC synthetic check",
+    "physiological_calibration": "OPEN",
+    "Fibonacci_or_Zeckendorf_spectral_preference": "OPEN; not assumed"
+  }
+}

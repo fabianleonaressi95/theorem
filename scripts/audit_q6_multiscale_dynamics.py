@@ -79,6 +79,8 @@ def refine(edges, ratio):
     return np.array(out[1:-1])  # interior cuts only
 E1 = refine(EDGES_ALL, PHI)      # 7 bands -> 14 zones/eye
 E2 = refine(E1, PSI)             # 13 bands -> 26 zones/eye
+E1 = refine(EDGES_ALL, PHI)      # 8 bands -> 16 zones/eye
+E2 = refine(np.concatenate([[0.0], E1, [np.pi/2]]), PSI)  # split every L1 band; nested L2
 
 def make_phi(edges):
     def f(traj, swap_eyes=False):
@@ -102,6 +104,11 @@ KVALS=[4,8,14]  # bands -> zones/eye = 2K... wait
 # E0:4 bands->8 zones; E1:8->16; E2:14->28
 # states = (2*bands)^2: L0=64, L1=256, L2=784
 NAMES=["L0_64","L1_256","L2_784"]
+NAMES=["L0_64","L1_256","L2_1024"]
+KVALS=[4,8,16]  # bands -> zones/eye = 2K
+# bands = len(edges)+1; zones/eye = 2*bands
+# E0:4 bands->8 zones; E1:8->16; E2:16->32
+# states = (2*bands)^2: L0=64, L1=256, L2=1024
 
 trajA=simulate([0,0,1.0],[20,0,10],[0,0,30],3.0,
                stage=4,spin_decay=0.5)
@@ -122,11 +129,13 @@ def mi_phase(q,phase):
     return float(mi)
 
 def stats(q,phase):
+def stats(q,phase,n_states):
     T=np.zeros((q.max()+1,q.max()+1))
     for a,b in zip(q[:-1],q[1:]): T[a,b]+=1
     sl=float(np.mean(q[1:]==q[:-1]))
     return {"states_visited":int(len(np.unique(q))),
             "frac_of_space":float(len(np.unique(q))/(q.max()+1)**0 if False else len(np.unique(q))/((2*(len(E0)+1))**2)),
+            "frac_of_space":float(len(np.unique(q))/n_states),
             "self_loop":sl,
             "MI_q_phase":mi_phase(q,phase),
             "_T":T}
@@ -134,6 +143,7 @@ def stats(q,phase):
 res["levels"]={}
 for lv,(nm,f) in enumerate(zip(NAMES,PHIS)):
     qA=f(trajA); st=stats(qA,phaseA)
+    qA=f(trajA); n_states=(2*(len([E0,E1,E2][lv])+1))**2; st=stats(qA,phaseA,n_states)
     T=st.pop("_T")
     # predict B
     qB=f(trajB)
@@ -193,6 +203,40 @@ res["T3_asymmetry"]["note"]=(
  "between 7_L/7_R -> labeling convention contributes; "
  "H3 sampling: single trajectory family under-covers "
  "state space (only ~8% visited at L0)")
+# ---------- T3: 7_L / 7_R asymmetry and eye-swap ----------------
+f0=PHIS[0]
+def sector_fractions(q,K=8):
+    zL,zR=q//K,q%K
+    return {
+      "sector_1":float(np.mean((zL==0)&(zR==0))),
+      "sector_7_L":float(np.mean((zL>0)&(zR==0))),
+      "sector_7_R":float(np.mean((zL==0)&(zR>0))),
+      "sector_49":float(np.mean((zL>0)&(zR>0))),
+    }
+
+qA0=f0(trajA)
+qAm=f0(trajAm)
+qB0=f0(trajB)
+qBsw=f0(trajB,swap_eyes=True)
+for lab,qq in (("A",qA0),("Am_mirror",qAm),("B",qB0),("B_eyeswap",qBsw)):
+    res.setdefault("T3_asymmetry",{})[lab]=sector_fractions(qq)
+
+b=sector_fractions(qB0); bs=sector_fractions(qBsw)
+swap_residual=max(abs(b["sector_7_L"]-bs["sector_7_R"]),
+                  abs(b["sector_7_R"]-bs["sector_7_L"]),
+                  abs(b["sector_1"]-bs["sector_1"]),
+                  abs(b["sector_49"]-bs["sector_49"]))
+res["T3_asymmetry"]["eye_swap_exchange_check"]={
+ "passed":bool(swap_residual<1e-12),
+ "max_abs_residual":float(swap_residual),
+ "nontrivial_7_mass":bool((b["sector_7_L"]+b["sector_7_R"])>0),
+ "interpretation":"eye swap exchanges 7_L and 7_R labels; it does not create physical mass or prove a physiological asymmetry"
+}
+res["T3_asymmetry"]["note"]=(
+ "The centered trajectory A is mirror-symmetric, so its eye-swap is not a discriminating biological test. "
+ "Trajectory B is checked with separate 7_L and 7_R labels; the swap must exchange these fractions exactly. "
+ "A nonzero exchange is a label covariance check, not evidence that the observer's physiology is asymmetric."
+)
 
 res["verdict"]={
  "refinement":"phi/psi-derived thresholds implemented "
@@ -204,6 +248,8 @@ res["verdict"]={
  "asymmetry":"7_L absence tested under mirror + "
    "eye-swap -> see T3_asymmetry",
  "honest":"L2 has 784 states -- likely too sparse for "
+ "asymmetry":"separate 7_L/7_R fractions and exact eye-swap label exchange -> see T3_asymmetry",
+ "honest":"L2 has 1024 states -- likely too sparse for "
    "1500-sample trajectories; sparsity itself is a "
    "finding about required state-space vs data",
  "status":"multiscale experiment run; predictive "
