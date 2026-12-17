@@ -5,6 +5,7 @@ import json
 import numpy as np
 from src.soccerball_binocular_inflated_landmarks import _surface_at_bulge, _unit
 from src.soccerball_discrete_cartan_development import _mesh, _triangle_geometry
+from src.soccerball_frank_burgers_se2 import soccerball_frank_burgers_se2_report
 from src.truncated_icosahedron_curvature import _planar_faces, truncated_icosahedron_vertices
 
 
@@ -117,6 +118,7 @@ def soccerball_t097_kinematic_report(q=1.0, bulge_fraction=0.08):
         "max_abs_polar_angle_radians":float(np.max(np.abs(angles))),
         "mean_panel_fit_residual":float(np.mean([p["fit_residual"] for p in d["panels"]])),
         "max_panel_fit_residual":float(np.max([p["fit_residual"] for p in d["panels"]]))},
+      "frank_burgers_se2_adapter":soccerball_frank_burgers_se2_report(q=q, bulge_fraction=bulge_fraction, mismatch_edge_integrals=d["mismatch_edges"]),
       "macroscopic_gradient_and_mismatch":{"triangle_gradient_shape":list(F.shape),
         "mismatch_shape":list(D.shape),
         "decomposition_max_error":float(np.max(np.abs(F-G-D))),
