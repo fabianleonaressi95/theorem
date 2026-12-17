@@ -57,17 +57,29 @@ def _build_kinematics(q=1.0, bulge_fraction=0.08):
     panels, tri_panel, tri_F, tri_D, tri_chart = [], [], [], [], []
     for pid, face in enumerate(faces):
         origin, E = _panel_chart(vertices, face)
-        ids = list(face) + [len(vertices)+pid]
-        x2 = (reference[ids]-origin) @ E
-        G, residual = _fit_gradient(x2, current[ids])
-        theta, R = _polar_angle(G, E)
-        panels.append({"panel_id":pid, "G":G, "theta":theta, "R":R,
-                       "fit_residual":residual, "E":E})
+        tri_ids = []
+        tri_data = []
+        tri_weights = []
         for k in range(len(face)):
-            tid = len(tri_panel)
+            tid = len(tri_panel) + len(tri_ids)
             tri = triangles[tid]
-            xt = (reference[list(tri)]-origin) @ E
+            Xref = reference[list(tri)]
+            xt = (Xref-origin) @ E
             F = _triangle_gradient(xt, current[list(tri)])
+            area = 0.5 * abs(float(np.linalg.det((xt[1:]-xt[0]).T)))
+            tri_ids.append(tid)
+            tri_data.append(F)
+            tri_weights.append(area)
+        weights = np.asarray(tri_weights,dtype=float)
+        G = np.average(np.asarray(tri_data),axis=0,weights=weights)
+        theta, R = _polar_angle(G,E)
+        deviations = np.asarray(tri_data)-G
+        mean_deviation = float(np.sqrt(np.average(
+            np.sum(deviations*deviations,axis=(1,2)),weights=weights)))
+        panels.append({"panel_id":pid,"G":G,"theta":theta,"R":R,
+                       "mean_gradient_deviation":mean_deviation,
+                       "reference_area":float(weights.sum()),"E":E})
+        for tid,F in zip(tri_ids,tri_data):
             tri_panel.append(pid)
             tri_F.append(F)
             tri_D.append(F-G)
@@ -112,12 +124,12 @@ def soccerball_t097_kinematic_report(q=1.0, bulge_fraction=0.08):
       "decomposition":"F_T = G_panel + D_T; D_T is the triangle-to-panel affine-fit residual",
       "mesh":{"material_vertices":len(d["points"]),"triangles":len(d["triangles"]),
               "panels":len(d["panels"]),"dual_edges":len(d["edge_records"])},
-      "structured_gradient":{"definition":"panelwise least-squares affine gradient from reference seam vertices and the current bulged centre landmark",
+      "structured_gradient":{"definition":"area-weighted mean of the fan-triangle macroscopic gradients within each panel",
         "panel_polar_angles_radians":angles.tolist(),
         "mean_polar_angle_radians":float(np.mean(angles)),
         "max_abs_polar_angle_radians":float(np.max(np.abs(angles))),
-        "mean_panel_fit_residual":float(np.mean([p["fit_residual"] for p in d["panels"]])),
-        "max_panel_fit_residual":float(np.max([p["fit_residual"] for p in d["panels"]]))},
+        "mean_panel_gradient_deviation":float(np.mean([p["mean_gradient_deviation"] for p in d["panels"]])),
+        "max_panel_gradient_deviation":float(np.max([p["mean_gradient_deviation"] for p in d["panels"]]))},
       "frank_burgers_se2_adapter":soccerball_frank_burgers_se2_report(q=q, bulge_fraction=bulge_fraction, mismatch_edge_integrals=d["mismatch_edges"]),
       "macroscopic_gradient_and_mismatch":{"triangle_gradient_shape":list(F.shape),
         "mismatch_shape":list(D.shape),
