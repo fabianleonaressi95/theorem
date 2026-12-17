@@ -43,3 +43,5 @@ def test_report_compares_three_independent_operators():
         assert row["curvature_symmetry_fro"] < 1e-8
         assert row["curvature_fro"] > 0
         assert np.isfinite(row["full_relative_split_residual"])
+        assert row["flat_curvature_fro"] < 1e-10
+        assert np.isfinite(row["flat_relative_split_residual"])
