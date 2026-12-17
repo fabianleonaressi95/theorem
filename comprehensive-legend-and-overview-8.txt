@@ -1,0 +1,113 @@
+ 
+
+ 
+
+Legend and Correspondence of Views for Qg = T x T Geometry
+
+Comprehensive Legend and Overview Panel * Verified Counts * Three Linked Views
+1. LEGEND & SYMBOL KEY
+
+TRIGRAM & HEXAGRAM LINE STYLES
+
+ 
+
+ 
+
+2. GEOMETRIC BUILDING BLOCKS (Qs = T x T)
+COLOR KEY (Q6=T x T)
+
+ 
+ 
+
+ 
+
+ 
+
+         
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+LOWER TRIGRAM T (3-BIT) UPPER TRIGRAMT (3-87) i &=T*T Cau HYPERCUBE)
+Li HB Overall Structure (06) 000 000 AE cacao 000011
+Yang (solid, unbroken) Urra (7) Componin di”
+=1 HIM Upper Trigram (T) Component 100, Tnt Slan
+. III. Mixed / Internal Configurations (49) 2
+Yin (broken, two halves) HI (C9t0t) HI (9 tota) Ti o DA
+------ = RIDI Diagonals & Geometric Relations % i 1001 % ‘00010 Tolo — too
+a E ia el 8 vertices(trigrams) i 8 vertices (trgrams) ‘ng estone oa) I
+[ jecondary / Derived Structures [ 12 edges 12 edges - - - Face diagonals (not graph edges)
+3. MIXED CONFIGURATIONS: 49 MIXED (CROSS TERMS)“ — _
+na n esisto (non-dominant, interacting)
+1 ZERO HEXAGRAM (000000) 7 LOWER TRIGRAM DOMINANT 7 UPPER TRIGRAM DOMINANT
+—— | (lower T structure) {upper T structure) ééeeejléìééìé
+> blasi a A hub A A
+== 55£5555S5S|\S5£S5S5s5s èè60666866666
+E, Î Exactly one 1 in lower 3 bits; Exactly one 1 in upper 3 bits; HD Lower weight > 1 and upper weight > 1 (7x7 = 49)
+Allyang (soli) || upper = 000 JI lower = 000 ) \__BRRI All other mixed distributions (Hamming wt 2 to 5)
+c =
+(A-GLOBALCOUNTS (VERIFIO) 192 i es%208 cia | © GEE 147+7+49 Binomial Hamming Weight Distribution (Gi)
+8 Trigrams 64 Hexagrams. Original Os Edges | | | aree: sd Bipartition Hexagram Classes (6,0) C(6,1) C(6,2) C(6,3) C(6,4) C(6,5) C(6,6) | |
+(er 7) Qi (TxTedges) ||| (2face9) (tm) | @ Coro)
+| È dI ne: ti ‘160 Cao ©1+7+7+49 16 16 20 18 6 1 |
+5. THREE LINKED VIEWS OF Q5=TxT = 2 i
+VIEW A: 8 x 8 MATRIX (T x T ARRAY) o VIEW B: HYPERCUBE SKELETON (6-BIT Q, GRAPH) VIEW C: ALGEBRAIC DECOMPOSITIONS
+1 ...-_.; Q = Tx T (Cartesian product)
+i euri E(Qe) = (E(T) x V(T)) U (V(T) x E(T)) (edge partition)
+i » not graph edges) Faces & Cubes via product structure
+$ © Gray dashed = secondary (240 squares, 160 cubes)
+(derived) GEOMETRIC RELATIONS (GOLD)
+Rows = Lower Trigram (1), Columns = Upper Trigram (7) na + Face diagonals span 2-faces (squares)
+64 cells = 64 hexagrams ) Hamming distance = graph distance |_L__* Cube diagonal & higher eltions induce algebrac structure
+La TTI TTT II
+
+Veri
+
+ 
+
+ 
+
+ 
+
