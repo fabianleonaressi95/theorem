@@ -303,15 +303,15 @@ def covariant_laplacian_spectrum(d, n, theta, n_eig=12):
         i = index[v]
         si = slice(2*i, 2*i+2)
         L[si, si] += 2*d*np.eye(2)
-        for mu in range(d):
-            for sign in (-1, 1):
-                w = list(v); w[mu] += sign; w = tuple(w)
-                if w not in index:
-                    continue
-                j = index[w]
-                sj = slice(2*j, 2*j+2)
-                U = links[(v, w)]
-                L[si, sj] -= U
+    # Add each undirected interior edge exactly once and keep L symmetric.
+    for v, w, _axis in grid_edges(d, n):
+        if v not in index or w not in index:
+            continue
+        i, j = index[v], index[w]
+        si, sj = slice(2*i, 2*i+2), slice(2*j, 2*j+2)
+        U = links[(v, w)]
+        L[si, sj] -= U.T
+        L[sj, si] -= U
     vals = np.linalg.eigvalsh(L) * n*n
     vals = np.sort(vals)
     # Generate enough positive integer multi-indices for the requested modes.
