@@ -49,9 +49,11 @@ def flat_boundary_compatibility_report(levels=(1, 2, 3)):
 
         boundary_edges = []
         interior_edges = []
-        for edge_index, (p, _q, direction) in enumerate(complex_.edges):
+        for edge_index, (p, q, _direction) in enumerate(complex_.edges):
+            # Both endpoints must lie strictly inside the open cube.
+            # Transverse-only testing incorrectly includes edges touching a face.
             is_interior = all(
-                0 < p[k] < n for k in range(6) if k != direction
+                0 < p[k] < n and 0 < q[k] < n for k in range(6)
             )
             (interior_edges if is_interior else boundary_edges).append(edge_index)
 
@@ -124,8 +126,8 @@ def flat_boundary_compatibility_report(levels=(1, 2, 3)):
             "transported graph rough operator"
         ),
         "classification": (
-            "an edge is interior only when every transverse fixed coordinate "
-            "is strictly between boundary layers"
+            "an edge is interior only when both endpoints are strictly inside "
+            "the open cube in all six coordinates"
         ),
         "rows": rows,
         "interpretation": [
