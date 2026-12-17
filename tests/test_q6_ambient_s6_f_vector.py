@@ -6,8 +6,12 @@ from scripts.audits.q6_ambient_s6_f_vector import (
 
 
 class Q6AmbientS6FVectorTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.report = audit()
+
     def test_exact_f_and_h_vectors(self):
-        report = audit()
+        report = self.report
         self.assertEqual(tuple(report["f_vector"]), EXPECTED_F)
         self.assertEqual(tuple(report["h_vector"]), EXPECTED_H)
         self.assertEqual(report["status"], "EXACT_CERTIFICATE")
@@ -20,11 +24,11 @@ class Q6AmbientS6FVectorTests(unittest.TestCase):
 
     def test_codimension_one_incidence_and_euler(self):
         report = audit()
-        self.assertEqual(report["codimension_one_faces"], 161280)
+        self.assertEqual(self.report["codimension_one_faces"], 161280)
         self.assertEqual(
-            report["codimension_one_incidence_histogram"], {"2": 161280}
+            self.report["codimension_one_incidence_histogram"], {"2": 161280}
         )
-        self.assertEqual(report["euler_characteristic"], 2)
+        self.assertEqual(self.report["euler_characteristic"], 2)
 
 
 if __name__ == "__main__":
