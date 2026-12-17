@@ -28,6 +28,6 @@ jobs:
       - name: Install numerical dependency
         run: python -m pip install numpy
       - name: Run binocular inflated-landmark audit
-        run: python -m scripts.soccerball_binocular_inflated_landmarks
+        run: python -m src.soccerball_binocular_inflated_landmarks
       - name: Run focused tests
         run: python -m unittest tests.test_soccerball_binocular_inflated_landmarks -v
