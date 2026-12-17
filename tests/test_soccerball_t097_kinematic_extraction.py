@@ -14,7 +14,7 @@ class TestSoccerballT097KinematicExtraction(unittest.TestCase):
         self.assertEqual(adapter["input_mismatch_edge_count"],270)
         self.assertEqual(adapter["vertex_loop_count"],92)
 
-    def test_bulged_shell_has_finite_nonzero_residual(self):
+    def test_bulged_shell_has_finite_nonzero_interface_mismatch(self):
         d=_build_kinematics()
         D=np.asarray(d["triangle_mismatches"])
         self.assertTrue(np.isfinite(D).all())
