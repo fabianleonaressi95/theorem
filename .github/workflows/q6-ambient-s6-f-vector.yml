@@ -2,6 +2,8 @@ name: Q6 ambient S6 exact f-h vector audit
 
 on:
   push:
+    branches:
+      - main
     paths:
       - "scripts/audits/q6_ambient_s6_f_vector.py"
       - "scripts/audits/q6_ambient_s6_lsop.py"
