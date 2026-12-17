@@ -11,6 +11,7 @@ continuum spectral convergence.
 """
 from __future__ import annotations
 
+from math import pi, sin
 import numpy as np
 from scipy.sparse import diags, csr_matrix
 from scipy.sparse.linalg import eigsh
@@ -103,9 +104,10 @@ def weighted_refinement_report(levels=(1, 2, 3)):
             "symmetry_fro": float(np.linalg.norm((sym - sym.T).data)),
             "lowest_six_weighted_eigenvalues": vals,
             "flat_connection_lowest_six_eigenvalues": flat_vals,
-            "curved_minus_flat_lowest_six": [
-                float(a - b) for a, b in zip(vals, flat_vals)
-            ],
+            "flat_expected_min_eigenvalue": float(4.0 * n*n * sin(pi/(2.0*n))**2),
+            "flat_min_abs_error": float(abs(flat_vals[0] - 4.0*n*n*sin(pi/(2.0*n))**2)),
+            "curved_min_shift_from_flat_min": float(vals[0] - flat_vals[0]),
+            "curved_min_gap_to_pi2": float(vals[0] - pi*pi),
         })
     return {
         "status": "NUMERIC_WEIGHTED_6D_CUBICAL_HODGE_STAR",
@@ -121,7 +123,8 @@ def weighted_refinement_report(levels=(1, 2, 3)):
         "limits": [
             "The diagonal primal/dual volume ratio is an explicit cubical DEC choice, not a unique discretization.",
             "The boundary truncation convention is encoded cellwise and tested by weight ranges.",
-            "The flat-connection spectrum is a boundary/mesh baseline; curved-minus-flat is only a diagnostic comparison, not a curvature-action decomposition.",
+            "The flat-connection lowest eigenvalue is compared with the exact product-grid value 4 n^2 sin^2(pi/(2n)); this is a mesh/boundary calibration, not a curved-field theorem.",
+            "Only the lowest eigenvalue is compared between curved and flat cases; rankwise subtraction of sorted eigenvalue lists is not mode matching and is intentionally not reported.",
             "The reported eigenvalues are NUMERIC on only the stated mesh levels.",
             "No operator-norm, strong-resolvent, Mosco, or spectral convergence theorem is established.",
             "A discrete rough-Laplacian plus independent curvature-action decomposition remains OPEN.",
