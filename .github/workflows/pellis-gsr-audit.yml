@@ -29,7 +29,8 @@ jobs:
           tests.test_pellis_gsr_spectral_audit
           tests.test_pellis_gsr_operator_domains
           -v
-      - name: Regenerate machine-readable report
+      - name: Regenerate and compare committed audit manifest
         run: |
           python -m audits.pellis_gsr_spectral_audit > /tmp/pellis_gsr_spectral_audit.json
           python -m json.tool /tmp/pellis_gsr_spectral_audit.json > /dev/null
+          cmp /tmp/pellis_gsr_spectral_audit.json audits/data/pellis_gsr_spectral_audit.json
