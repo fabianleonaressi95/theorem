@@ -137,8 +137,10 @@ def audit():
     n = cell_counts[1]
     rank_hx = boundary_ranks[1]
     rank_hz = boundary_ranks[2]
-    dx = shortest_relative_path()
-    dz = min_edge_cut()
+    # With H_X=partial_1 and H_Z=partial_2^T, cuts are logical X
+    # representatives and relative paths are logical Z representatives.
+    dx = min_edge_cut()
+    dz = shortest_relative_path()
     return {
         "dimension": N,
         "boundary_components": {
