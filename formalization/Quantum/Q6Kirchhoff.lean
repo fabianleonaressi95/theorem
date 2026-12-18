@@ -273,4 +273,123 @@ theorem laplacian_eq_neg_half_divergence
   rw [divergence_gradient_eq_neg_two_laplacian]
   ring
 
+
+-- ============================================================
+-- KERNEL OF THE Q6 GRAPH LAPLACIAN: CONNECTIVITY AND ZERO ENERGY
+-- ============================================================
+
+/-- The Laplacian vanishes at every vertex. -/
+def IsHarmonic (f : Potential) : Prop :=
+  ∀ v : Vertex, laplacian f v = 0
+
+/-- A potential is constant if all its values agree. -/
+def IsConstantPotential (f : Potential) : Prop :=
+  ∃ c : ℝ, ∀ v : Vertex, f v = c
+
+/-- The Boolean vertex obtained by flipping a finite set
+    of coordinates. -/
+def flipCoordinates (v : Vertex) (s : Finset Coordinate) : Vertex :=
+  fun k => if k ∈ s then !v k else v k
+
+/-- Flipping a coordinate not in the set leaves the vertex
+    unchanged in that coordinate. -/
+theorem flipCoordinates_apply_not_mem
+    (v : Vertex) (s : Finset Coordinate)
+    (k : Coordinate) (h : k ∉ s) :
+    flipCoordinates v s k = v k := by
+  simp [flipCoordinates, h]
+
+/-- Flipping a coordinate in the set reverses its Boolean value. -/
+theorem flipCoordinates_apply_mem
+    (v : Vertex) (s : Finset Coordinate)
+    (k : Coordinate) (h : k ∈ s) :
+    flipCoordinates v s k = !v k := by
+  simp [flipCoordinates, h]
+
+/-- The set of coordinates on which two vertices differ. -/
+def differingCoordinates (v w : Vertex) : Finset Coordinate :=
+  Finset.univ.filter (fun i => v i ≠ w i)
+
+/-- Flipping precisely the differing coordinates transforms
+    one Boolean vertex into the other. -/
+theorem flipCoordinates_differing
+    (v w : Vertex) :
+    flipCoordinates v (differingCoordinates v w) = w := by
+  funext k
+  simp [flipCoordinates, differingCoordinates]
+  by_cases h : v k = w k
+  · simp [h]
+  · cases hv : v k <;> cases hw : w k <;> simp_all
+
+/-- Every vertex can be reached from any other by coordinate flips. -/
+theorem q6_connected_by_flips
+    (v w : Vertex) :
+    ∃ s : Finset Coordinate,
+      flipCoordinates v s = w := by
+  exact ⟨differingCoordinates v w, flipCoordinates_differing v w⟩
+
+/-- Every summand of the Dirichlet energy is nonnegative. -/
+theorem dirichletEnergy_summand_nonneg
+    (f : Potential) (v : Vertex) (i : Coordinate) :
+    0 ≤ (f (flipVertex v i) - f v) ^ 2 := by
+  exact sq_nonneg _
+
+/--
+A zero Dirichlet energy forces every coordinate-edge
+difference to vanish.
+-/
+theorem dirichletEnergy_zero_implies_edge_equal
+    (f : Potential)
+    (hE : dirichletEnergy f = 0) :
+    ∀ v : Vertex, ∀ i : Coordinate,
+      f (flipVertex v i) = f v := by
+  intro v i
+  unfold dirichletEnergy at hE
+
+  have hInnerNonneg (x : Vertex) :
+      0 ≤ ∑ j : Coordinate,
+        (f (flipVertex x j) - f x) ^ 2 := by
+    apply Finset.sum_nonneg
+    intro j _hj
+    exact sq_nonneg _
+
+  have hInner :
+      (f (flipVertex v i) - f v) ^ 2 ≤
+        ∑ j : Coordinate,
+          (f (flipVertex v j) - f v) ^ 2 := by
+    exact Finset.single_le_sum
+      (fun j _hj => sq_nonneg
+        (f (flipVertex v j) - f v))
+      (Finset.mem_univ i)
+
+  have hOuter :
+      (∑ j : Coordinate,
+        (f (flipVertex v j) - f v) ^ 2) ≤
+        ∑ x : Vertex, ∑ j : Coordinate,
+          (f (flipVertex x j) - f x) ^ 2 := by
+    exact Finset.single_le_sum
+      (fun x _hx => hInnerNonneg x)
+      (Finset.mem_univ v)
+
+  have hTerm :
+      (f (flipVertex v i) - f v) ^ 2 ≤ 0 := by
+    calc
+      (f (flipVertex v i) - f v) ^ 2
+          ≤ ∑ j : Coordinate,
+              (f (flipVertex v j) - f v) ^ 2 := hInner
+      _ ≤ ∑ x : Vertex, ∑ j : Coordinate,
+              (f (flipVertex x j) - f x) ^ 2 := hOuter
+      _ = 0 := hE
+
+  have hZero :
+      (f (flipVertex v i) - f v) ^ 2 = 0 :=
+    le_antisymm hTerm (sq_nonneg _)
+
+  have hDiff :
+      f (flipVertex v i) - f v = 0 := by
+    nlinarith [hZero]
+
+  linarith
+
+
 end Q6Kirchhoff
