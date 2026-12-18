@@ -138,6 +138,16 @@ theorem tangent_centers_distance (s : ℝ) :
   change s^2 = (2*(s/2))^2
   ring
 
+theorem centers_distance_eq_sum_radii
+    (s : ℝ) (hs : 0 < s) :
+    Real.sqrt (distSq (leftCenter s) (rightCenter s)) =
+      radius s + radius s := by
+  rw [centers_distance_squared]
+  change Real.sqrt (s^2) = s/2 + s/2
+  rw [Real.sqrt_sq_eq_abs]
+  rw [abs_of_pos hs]
+  ring
+
 -- ============================================================
 -- 6. Punto di tangenza Q
 -- ============================================================
