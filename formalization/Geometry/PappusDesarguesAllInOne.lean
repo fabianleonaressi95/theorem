@@ -1233,3 +1233,165 @@ theorem desargues_config_not_col_3
     cfg.center_on_CCprime cfg.center_on_BBprime hCC_ne_BB
 
 end HessenbergReduction
+
+
+/-! =========================================================
+    HESSENBERG — TELA AUSILIARIA AFP (Q, E, X, F)
+========================================================= -/
+
+/-
+  Traduzione fedele della costruzione ausiliaria del lemma_1
+  di Bordg (AFP, Projective_Geometry/Pappus_Desargues).
+
+  Q = AB ∩ B'C'
+  E = AC ∩ OQ
+  X₀ = AC' ∩ OB
+  F = A'C' ∩ OQ
+
+  Le disuguaglianze fra rette necessarie a definire le intersezioni
+  sono esplicite. Questa tela non assume le tre conclusioni di Pappo
+  e non dichiara ancora dimostrato il passaggio di Hessenberg.
+-/
+
+namespace HessenbergReduction
+
+open ProjectiveIncidence
+
+variable {G : ProjectiveIncidence.{u, v}}
+variable {hJoin : G.JoinExists}
+variable {hMeet : G.MeetExists}
+
+namespace AFPFrame
+
+variable (cfg : DesarguesConfiguration.Data G hJoin hMeet)
+
+abbrev ABLine : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin cfg.A cfg.B cfg.A_ne_B
+
+abbrev ACLine : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin cfg.A cfg.C cfg.A_ne_C
+
+abbrev AprimeCprimeLine : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin cfg.Aprime cfg.Cprime cfg.Aprime_ne_Cprime
+
+abbrev ACprimeLine : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin cfg.A cfg.Cprime cfg.A_ne_Cprime
+
+abbrev BprimeCprimeLine : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin cfg.Bprime cfg.Cprime cfg.Bprime_ne_Cprime
+
+abbrev OBLine : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin cfg.O cfg.B cfg.B_ne_Bprime.symm
+
+/-- Primo punto ausiliario della costruzione AFP: Q = AB ∩ B'C'. -/
+noncomputable def Q
+    (hAB_BpCp : ABLine cfg ≠ BprimeCprimeLine cfg) : G.Point :=
+  ProjectiveIncidence.meetPoint G hMeet
+    (ABLine cfg) (BprimeCprimeLine cfg) hAB_BpCp
+
+/-- Retta OQ, definita quando O e Q sono distinti. -/
+noncomputable def OQLine
+    (hAB_BpCp : ABLine cfg ≠ BprimeCprimeLine cfg)
+    (hOQ : cfg.O ≠ Q cfg hAB_BpCp) : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin cfg.O
+    (Q cfg hAB_BpCp) hOQ
+
+/--
+Ipotesi di non-degenerazione esattamente necessarie per costruire
+E, X₀ e F dopo aver definito Q. Non vengono dedotte dalla sola
+struttura DesarguesConfiguration.Data.
+-/
+structure Nondegenerate
+    (hAB_BpCp : ABLine cfg ≠ BprimeCprimeLine cfg) where
+  O_ne_Q : cfg.O ≠ Q cfg hAB_BpCp
+  AC_ne_OQ :
+    ACLine cfg ≠ OQLine cfg hAB_BpCp O_ne_Q
+  ACprime_ne_OB :
+    ACprimeLine cfg ≠ OBLine cfg
+  AprimeCprime_ne_OQ :
+    AprimeCprimeLine cfg ≠ OQLine cfg hAB_BpCp O_ne_Q
+
+/-- E = AC ∩ OQ. -/
+noncomputable def E
+    (hAB_BpCp : ABLine cfg ≠ BprimeCprimeLine cfg)
+    (hFrame : Nondegenerate cfg hAB_BpCp) : G.Point :=
+  ProjectiveIncidence.meetPoint G hMeet
+    (ACLine cfg)
+    (OQLine cfg hAB_BpCp hFrame.O_ne_Q)
+    hFrame.AC_ne_OQ
+
+/-- X₀ = AC' ∩ OB (non è il punto X della configurazione di Desargues). -/
+noncomputable def X₀
+    (hAB_BpCp : ABLine cfg ≠ BprimeCprimeLine cfg)
+    (hFrame : Nondegenerate cfg hAB_BpCp) : G.Point :=
+  ProjectiveIncidence.meetPoint G hMeet
+    (ACprimeLine cfg) (OBLine cfg) hFrame.ACprime_ne_OB
+
+/-- F = A'C' ∩ OQ. -/
+noncomputable def F
+    (hAB_BpCp : ABLine cfg ≠ BprimeCprimeLine cfg)
+    (hFrame : Nondegenerate cfg hAB_BpCp) : G.Point :=
+  ProjectiveIncidence.meetPoint G hMeet
+    (AprimeCprimeLine cfg)
+    (OQLine cfg hAB_BpCp hFrame.O_ne_Q)
+    hFrame.AprimeCprime_ne_OQ
+
+/-- Q appartiene ad AB. -/
+theorem Q_on_AB
+    (hAB_BpCp : ABLine cfg ≠ BprimeCprimeLine cfg) :
+    G.Inc (Q cfg hAB_BpCp) (ABLine cfg) :=
+  ProjectiveIncidence.meetPoint_left G hMeet _ _ hAB_BpCp
+
+/-- Q appartiene a B'C'. -/
+theorem Q_on_BprimeCprime
+    (hAB_BpCp : ABLine cfg ≠ BprimeCprimeLine cfg) :
+    G.Inc (Q cfg hAB_BpCp) (BprimeCprimeLine cfg) :=
+  ProjectiveIncidence.meetPoint_right G hMeet _ _ hAB_BpCp
+
+/-- E appartiene ad AC. -/
+theorem E_on_AC
+    (hAB_BpCp : ABLine cfg ≠ BprimeCprimeLine cfg)
+    (hFrame : Nondegenerate cfg hAB_BpCp) :
+    G.Inc (E cfg hAB_BpCp hFrame) (ACLine cfg) :=
+  ProjectiveIncidence.meetPoint_left G hMeet _ _ hFrame.AC_ne_OQ
+
+/-- E appartiene a OQ. -/
+theorem E_on_OQ
+    (hAB_BpCp : ABLine cfg ≠ BprimeCprimeLine cfg)
+    (hFrame : Nondegenerate cfg hAB_BpCp) :
+    G.Inc (E cfg hAB_BpCp hFrame)
+      (OQLine cfg hAB_BpCp hFrame.O_ne_Q) :=
+  ProjectiveIncidence.meetPoint_right G hMeet _ _ hFrame.AC_ne_OQ
+
+/-- X₀ appartiene ad AC'. -/
+theorem X₀_on_ACprime
+    (hAB_BpCp : ABLine cfg ≠ BprimeCprimeLine cfg)
+    (hFrame : Nondegenerate cfg hAB_BpCp) :
+    G.Inc (X₀ cfg hAB_BpCp hFrame) (ACprimeLine cfg) :=
+  ProjectiveIncidence.meetPoint_left G hMeet _ _ hFrame.ACprime_ne_OB
+
+/-- X₀ appartiene a OB. -/
+theorem X₀_on_OB
+    (hAB_BpCp : ABLine cfg ≠ BprimeCprimeLine cfg)
+    (hFrame : Nondegenerate cfg hAB_BpCp) :
+    G.Inc (X₀ cfg hAB_BpCp hFrame) (OBLine cfg) :=
+  ProjectiveIncidence.meetPoint_right G hMeet _ _ hFrame.ACprime_ne_OB
+
+/-- F appartiene ad A'C'. -/
+theorem F_on_AprimeCprime
+    (hAB_BpCp : ABLine cfg ≠ BprimeCprimeLine cfg)
+    (hFrame : Nondegenerate cfg hAB_BpCp) :
+    G.Inc (F cfg hAB_BpCp hFrame) (AprimeCprimeLine cfg) :=
+  ProjectiveIncidence.meetPoint_left G hMeet _ _ hFrame.AprimeCprime_ne_OQ
+
+/-- F appartiene a OQ. -/
+theorem F_on_OQ
+    (hAB_BpCp : ABLine cfg ≠ BprimeCprimeLine cfg)
+    (hFrame : Nondegenerate cfg hAB_BpCp) :
+    G.Inc (F cfg hAB_BpCp hFrame)
+      (OQLine cfg hAB_BpCp hFrame.O_ne_Q) :=
+  ProjectiveIncidence.meetPoint_right G hMeet _ _ hFrame.AprimeCprime_ne_OQ
+
+end AFPFrame
+
+end HessenbergReduction
