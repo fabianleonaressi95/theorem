@@ -187,7 +187,19 @@ The author-supplied PDF `5473588.pdf` is now available and has been inspected di
 
 The ten displayed P_n values on PDF p. 19 are:
 `137.036, 51.431, 19.284, 7.231, 2.709, 1.014, 0.380, 0.142, 0.053, 0.020`.
-Their arithmetic sum is **219.300**, not 137.036. The first row alone is already 137.036, and every subsequent displayed contribution is positive. Thus the printed statement that summing these ten P_n values approaches 137.036 is contradicted by the table as printed. This is an exact arithmetic check on the rounded printed entries; it does not depend on interpreting the missing equation glyphs.
+Their arithmetic sum is **219.300**, not 137.036. In addition, the final three printed radii are not the corresponding powers of φ; see §9.2a. The first row alone is already 137.036, and every subsequent displayed contribution is positive. Thus the printed statement that summing these ten P_n values approaches 137.036 is contradicted by the table as printed. This is an exact arithmetic check on the rounded printed entries; it does not depend on interpreting the missing equation glyphs.
+
+### 9.2a The last three printed radii are not golden powers
+
+The radius column also ceases to follow the claimed geometric progression in its final three rows. Comparing the printed values on PDF p. 19 with R_n/R_0=φ^(n−1) gives:
+
+| Table row n | Printed radius | Golden power φ^(n−1) | Difference (printed − power) |
+|---:|---:|---:|---:|
+| 8 | 28.0345 | 29.0344 | −0.9999 |
+| 9 | 43.9789 | 46.9787 | −2.9998 |
+| 10 | 68.0134 | 76.0132 | −7.9998 |
+
+Rows 1–7 agree with the corresponding golden powers to the displayed four-decimal precision; rows 8–10 do not. This is a second, independent arithmetic defect in the same table, beyond the global direction conflict with the shrinking-radius equations. The script records all ten printed-vs-expected differences and flags rows 8–10 at a 5×10⁻⁴ tolerance.
 
 ### 9.3 Eq. (132): energy does not decay across levels
 
