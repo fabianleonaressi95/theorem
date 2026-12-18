@@ -113,3 +113,71 @@ isomorphism with a projective plane over the field.
 An ordered field requires additional order structure and is not
 a consequence of Pappus alone.
 -/
+
+namespace ProjectiveIncidence
+
+/--
+A chosen projective coordinate axis.
+
+The point `infinity` is excluded from the scalar carrier.
+The distinct points `zero` and `one` are the proposed additive
+and multiplicative unit coordinates. No algebraic operations are
+introduced by this definition.
+-/
+structure CoordinateAxis (P : Plane) where
+  line : P.Line
+  infinity : P.Point
+  zero : P.Point
+  one : P.Point
+  infinity_on_line : P.Inc infinity line
+  zero_on_line : P.Inc zero line
+  one_on_line : P.Inc one line
+  infinity_ne_zero : infinity ≠ zero
+  infinity_ne_one : infinity ≠ one
+  zero_ne_one : zero ≠ one
+
+/--
+The candidate scalar carrier associated with a chosen projective axis:
+all points on the axis except its distinguished point at infinity.
+This is only a set of geometric points; addition and multiplication
+must still be constructed from incidence.
+-/
+def ScalarCarrier {P : Plane} (A : CoordinateAxis P) :=
+  {x : P.Point // P.Inc x A.line ∧ x ≠ A.infinity}
+
+/-- The chosen zero point belongs to the scalar carrier. -/
+def scalarZero {P : Plane} (A : CoordinateAxis P) :
+    ScalarCarrier A :=
+  ⟨A.zero, A.zero_on_line, A.infinity_ne_zero.symm⟩
+
+/-- The chosen unit point belongs to the scalar carrier. -/
+def scalarOne {P : Plane} (A : CoordinateAxis P) :
+    ScalarCarrier A :=
+  ⟨A.one, A.one_on_line, A.infinity_ne_one.symm⟩
+
+/-- The zero and one coordinate points are distinct. -/
+theorem scalarZero_ne_scalarOne {P : Plane} (A : CoordinateAxis P) :
+    scalarZero A ≠ scalarOne A := by
+  intro h
+  have hpoint : A.zero = A.one := congrArg Subtype.val h
+  exact A.zero_ne_one hpoint
+
+end ProjectiveIncidence
+
+/-!
+## Next coordinatization obligations
+
+The scalar carrier above is constructed solely from the incidence plane
+and a chosen projective axis. It is not yet a field.
+
+The next geometric constructions must define:
+1. addition on ScalarCarrier using a fixed projective frame and joins/
+   intersections;
+2. multiplication using the same frame;
+3. proofs of additive and multiplicative identities and inverses;
+4. distributivity and associativity;
+5. commutativity of multiplication, where Pappus is essential.
+
+Only after these constructions and proofs may a Lean `Field` instance
+be built. No algebraic operation or field law is assumed in this file.
+-/
