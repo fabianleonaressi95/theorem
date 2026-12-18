@@ -70,7 +70,7 @@ def audit(n: int = 6) -> dict:
     edge_code_k = edge_qubits - ranks[1] - ranks[2]
 
     # Dual 2-form CSS placement: qubits on square faces, X checks from edges,
-    # Z checks from 3-cells. H_X=d_2^T and H_Z=d_3^T.
+    # X checks from edges and Z checks from 3-cells. H_X=d_2 and H_Z=d_3^T.
     face_qubits = counts[2]
     face_code_k = face_qubits - ranks[2] - ranks[3]
     h2_two_skeleton = counts[2] - ranks[2]
