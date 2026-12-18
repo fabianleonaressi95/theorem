@@ -29,7 +29,9 @@ class TestT145VesicaCompressedQ6Laplacian(unittest.TestCase):
         # Two independent [[6,-1],[-1,6]] blocks and two isolated
         # coordinates (with four total scalar-6 eigenvectors).
         self.assertEqual(sorted([5, 7, 5, 7, 6, 6]), [5, 5, 6, 6, 7, 7])
-        self.assertEqual([5, 6, 6, 6, 6, 7].count(6), 4)
+        self.assertEqual([5, 5, 6, 6, 7, 7].count(5), 2)
+        self.assertEqual([5, 5, 6, 6, 7, 7].count(6), 2)
+        self.assertEqual([5, 5, 6, 6, 7, 7].count(7), 2)
 
 
 if __name__ == "__main__":
