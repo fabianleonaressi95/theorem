@@ -90,7 +90,6 @@ def audit() -> dict:
             "all_pair_unions_have_five_points": all(len(p["union"]) == 5 for p in pair_records),
             "all_pair_complements_have_two_points": all(len(p["complement"]) == 2 for p in pair_records),
             "decomposition": "7 = 1_shared + 2_left_private + 2_right_private + 2_outside = 5_union + 2_outside",
-            "pairs": pair_records,
         },
         "q6_binocular_product": {
             "factor_cardinalities": [8, 8],
