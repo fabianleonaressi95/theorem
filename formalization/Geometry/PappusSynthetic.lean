@@ -615,6 +615,34 @@ theorem X_on_AprimeBprime (cfg : Data G hJoin hMeet) :
   ProjectiveIncidence.meetPoint_right G hMeet _ _
     cfg.AB_ne_AprimeBprime
 
+
+/--
+Ogni punto comune ai lati AB e A'B' coincide
+con il punto canonico X.
+-/
+theorem X_eq_of_inc
+    (cfg : Data G hJoin hMeet)
+    (hMeetUnique : G.MeetUnique)
+    (P : G.Point)
+    (hP_AB :
+      G.Inc P
+        (ProjectiveIncidence.joinLine G hJoin
+          cfg.A cfg.B cfg.A_ne_B))
+    (hP_AprimeBprime :
+      G.Inc P
+        (ProjectiveIncidence.joinLine G hJoin
+          cfg.Aprime cfg.Bprime cfg.Aprime_ne_Bprime)) :
+    P = X cfg := by
+  simpa [X] using
+    (ProjectiveIncidence.meetPoint_eq_of_inc
+      G hMeet hMeetUnique
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.A cfg.B cfg.A_ne_B)
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.Aprime cfg.Bprime cfg.Aprime_ne_Bprime)
+      cfg.AB_ne_AprimeBprime
+      P hP_AB hP_AprimeBprime)
+
 /-- Y appartiene al lato AC. -/
 theorem Y_on_AC (cfg : Data G hJoin hMeet) :
     G.Inc (Y cfg)
