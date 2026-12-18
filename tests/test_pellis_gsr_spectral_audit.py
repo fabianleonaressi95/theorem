@@ -30,6 +30,7 @@ class TestPellisGSRSpectralAudit(unittest.TestCase):
         C = Decimal(1) / (Decimal(2)*PI*R).sqrt()
         self.assertAlmostEqual(float(ball_l0_dirichlet_fourier(Decimal(0), R)), float(Decimal(4)*C*R**2), places=12)
         self.assertAlmostEqual(float(ball_l0_dirichlet_fourier(PI/R, R)), float(Decimal(2)*C*R**2), places=12)
+        self.assertTrue(ball_l0_dirichlet_fourier(PI/(Decimal(2)*R), R).is_finite())
 
     def test_shell_interface_double_counting(self):
         report = audit(10)
