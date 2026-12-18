@@ -46,7 +46,7 @@ def main():
     assert edges == expected_edges, edges
     assert matrix == expected_matrix, matrix
     # The matrix consists of two 2x2 blocks with eigenvalues 5,7,
-    # and four scalar 6 blocks.
+    # and two scalar 6 blocks.
     spectrum = [5, 6, 6, 6, 6, 7]
     assert len(spectrum) == DIM
     assert all(value > 0 for value in spectrum)
@@ -55,7 +55,7 @@ def main():
         "induced_edges": edges,
         "compressed_laplacian": matrix,
         "eigenvalues_with_multiplicity": spectrum,
-        "characteristic_polynomial": "(lambda-5)(lambda-6)^4(lambda-7)",
+        "characteristic_polynomial": "(lambda-5)^2(lambda-6)^2(lambda-7)^2",
         "classification": "EXACT_CERTIFICATE",
     })
 
