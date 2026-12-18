@@ -22,8 +22,8 @@ def test_relative_css_parameters():
     assert result["rank_HX"] == 56
     assert result["rank_HZ"] == 127
     assert result["k"] == 1
-    assert result["dX"] == 4
-    assert result["dZ"] == 16
+    assert result["dX"] == 16
+    assert result["dZ"] == 4
     assert result["distance"] == 4
 
 
