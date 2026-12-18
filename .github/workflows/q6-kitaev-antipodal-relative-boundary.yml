@@ -3,14 +3,12 @@ name: Q6 antipodal relative-boundary CSS audit
 on:
   push:
     branches:
-      - research/q6-kitaev-antipodal-boundary-v01
+      - research/q6-kitaev-relative-boundary-code-v01
     paths:
-      - '.github/workflows/q6-kitaev-antipodal-relative-boundary.yml'
       - 'scripts/audit_q6_kitaev_antipodal_boundary.py'
       - 'tests/test_q6_kitaev_antipodal_boundary.py'
   pull_request:
     paths:
-      - '.github/workflows/q6-kitaev-antipodal-relative-boundary.yml'
       - 'scripts/audit_q6_kitaev_antipodal_boundary.py'
       - 'tests/test_q6_kitaev_antipodal_boundary.py'
   workflow_dispatch:
