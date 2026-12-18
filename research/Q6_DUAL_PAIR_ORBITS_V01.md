@@ -68,7 +68,33 @@ Aggregating by the vertex stratum of (v), there are 224 admissible pairs over (7
 
 **Therefore the partition does not select a unique qubit-generating pair.** It does identify whether the translation direction is left-supported, right-supported, or mixed. The smaller orbits (E,A) and (A,E) are the fully aligned left/right subclasses, not the entirety of the 7 sectors. This distinction prevents an overclaim.
 
-## 5. Reproducibility
+## 5. A minimal-locality selection principle (conditional)
+
+The group action alone leaves eight orbits. To refine them without choosing a representative by hand, declare the following structural criterion:
+
+\[
+S(v,\chi)=\#\{i\in\{L,R\}:v_i\ne0\}
+          +\#\{i\in\{L,R\}:\chi_i\ne0\}.
+\]
+
+Minimize the total number of active factor blocks. The eight orbit scores are:
+
+| Orbit | Active blocks in (v) | Active blocks in (\chi) | (S) |
+|---|---:|---:|---:|
+| (E,A) | 1 | 1 | **2** |
+| (E,B) | 2 | 1 | 3 |
+| (E,C) | 1 | 2 | 3 |
+| (E,D) | 2 | 2 | 4 |
+| (A,E) | 1 | 1 | **2** |
+| (B,E) | 2 | 1 | 3 |
+| (C,E) | 1 | 2 | 3 |
+| (D,E) | 2 | 2 | 4 |
+
+Thus the minimum is attained exactly by ((E,A)) and ((A,E)). This is a mathematically explicit **conditional selection rule**: if the qubit-generating translation and character are required to be maximally localized across the two named factors, the qubit lies entirely in one factor. The two solutions are exchanged by (L\leftrightarrow R); the rule does not select a unique side. Selecting one branch would require an additional symmetry-breaking datum (for example, a specified interface or boundary condition), which is not supplied by Q6 itself.
+
+This criterion is a declared locality/sparsity principle, not a theorem that nature must minimize support. It narrows eight symmetry classes to a mirror pair without an arbitrary representative choice, but physical justification remains **CONDITIONAL / OPEN**.
+
+## 6. Reproducibility
 
 Run:
 `python scripts/audit_q6_dual_pair_orbits.py`
@@ -76,10 +102,11 @@ Run:
 
 The audit constructs GL(3,2), its inverses, all five local orbits, all eight global orbits, and checks exact coverage of the 2016 admissible pairs. The test file is included; repository CI/pytest is not claimed as executed here.
 
-## 6. Epistemic status
+## 7. Epistemic status
 
 - **PROVED by finite classification:** five local GL(3,2) pair orbits and eight global product-group orbits.
 - **EXACT finite certificate encoded:** 168 group elements, 2016 admissible global pairs, disjoint orbit coverage.
 - **PROVED:** the vertex partition classifies (v), not (chi).
-- **OPEN:** whether an additional physical or dynamical principle selects one orbit or a specific representative.
+- **CONDITIONAL:** under the explicit minimum-factor-support criterion, exactly the two mirror orbits (E,A) and (A,E) are selected.
+- **OPEN:** whether a physical/dynamical principle justifies this locality criterion and, if so, breaks the L/R exchange to select one branch.
 - **NOT CLAIMED:** a unique symmetry-selected physical qubit, photon-ion mapping, or experimental realization.
