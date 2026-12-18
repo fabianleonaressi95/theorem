@@ -554,4 +554,16 @@ theorem pappus_implies_desargues_statement
     G.DesarguesTheorem :=
   hImp hPlane hPappus
 
+/--
+Versione packaged del passaggio di Hessenberg per una struttura
+PappianProjectivePlane. La dipendenza dall'implicazione resta
+esplicita: questa costruzione non prova da sola Hessenberg.
+-/
+theorem pappianProjectivePlane_desargues
+    (G : ProjectiveIncidence.{u, v})
+    (P : G.PappianProjectivePlane)
+    (hImp : G.PappusImpliesDesargues) :
+    G.DesarguesTheorem :=
+  hImp P.projective P.pappus
+
 end ProjectiveIncidence
