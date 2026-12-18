@@ -290,3 +290,67 @@ This is a complete composition-factor profile, including dimensions, isomorphism
 - **EXACT COMPUTATIONAL OBSERVATION (user-run MeatAxe/Hom tests):** the 12 composition factors are absolutely irreducible over GF(2); among them there are four pairwise non-isomorphic 3-dimensional simple modules, each with multiplicity 2, and four pairwise non-isomorphic 9-dimensional simple modules, each with multiplicity 1.
 - **OPEN:** pinned standalone replay with GAP version and exact `reps` source checksum; independent invariant-subspace verification.
 - **NOT CLAIMED:** a semisimple/irreducible direct-sum decomposition of the original 64-dimensional module.
+
+
+## Identification of the four 3-dimensional simple types (user-run GAP session)
+
+The user constructed four 3-dimensional candidate representations of
+\[
+G=GL(3,2)_L\times GL(3,2)_R:
+\]
+- `natL`: natural representation on the left factor, trivial on the right;
+- `dualL`: contragredient representation on the left factor, trivial on the right;
+- `natR`: trivial on the left factor, natural on the right;
+- `dualR`: trivial on the left factor, contragredient on the right.
+
+The left and right generator matrices were extracted from the corresponding 8-point actions. The user checked that both ordered pairs of matrices agree with the chosen standard `glgens` in the same generator order. The dual matrices were constructed as
+`TransposedMat(g^-1)`. The four candidate modules were each reported irreducible and absolutely irreducible:
+
+```text
+List(candidates, IsIrreducibleRep):
+[ true, true, true, true ]
+
+List(candidates, IsAbsolutelyIrreducibleRep):
+[ true, true, true, true ]
+```
+
+Using the `HomBasis` operation exposed by `GroupRepOps`, the user computed
+`DimHom(simple3[i], candidates[j])`. The resulting matrix (rows in the order
+`simple3[1..8]`; columns in the order `[natL, dualL, natR, dualR]`) is:
+
+```text
+[ [ 0, 0, 0, 1 ],
+  [ 0, 1, 0, 0 ],
+  [ 0, 1, 0, 0 ],
+  [ 0, 0, 0, 1 ],
+  [ 0, 0, 1, 0 ],
+  [ 1, 0, 0, 0 ],
+  [ 1, 0, 0, 0 ],
+  [ 0, 0, 1, 0 ] ]
+```
+
+The column multiplicities are `[2,2,2,2]`. Since the eight source modules and all four candidates are absolutely irreducible, each nonzero Hom space identifies an isomorphism. The observed assignments are therefore:
+
+| Simple factors | Candidate | Identification |
+|---|---|---|
+| `simple3[1]`, `simple3[4]` | `dualR` | right-factor dual |
+| `simple3[2]`, `simple3[3]` | `dualL` | left-factor dual |
+| `simple3[5]`, `simple3[8]` | `natR` | right-factor natural |
+| `simple3[6]`, `simple3[7]` | `natL` | left-factor natural |
+
+Thus the four 3-dimensional simple isomorphism classes in the recorded composition
+series are identified with
+\[
+T_L,\quad T_L^*,\quad T_R,\quad T_R^*,
+\]
+each occurring with multiplicity two. This gives a concrete representation-theoretic
+identification of the four classes; it does not assert that the 60-dimensional
+quotient is semisimple or a direct sum of these simple modules and the 9-dimensional
+factors.
+
+**Epistemic status:** EXACT COMPUTATIONAL OBSERVATION from the user-run GAP
+`DimHom` matrix and absolute-irreducibility tests. The result is not yet a pinned,
+independently replayable certificate: the GAP version, exact `reps` source checksum,
+and complete candidate-construction transcript still need to be archived. The
+generator-order checks and the reported candidate irreducibility tests are part of
+the recorded evidence.
