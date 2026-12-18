@@ -232,7 +232,44 @@ IsAbsolutelyIrreducibleRep(sub9), IsAbsolutelyIrreducibleRep(quot9): true, true
 Length(ProperSubmodule(sub9)), Length(ProperSubmodule(quot9)): 0, 0
 ```
 
-The 9-dimensional submodule of the 27-dimensional quotient was also reported absolutely irreducible. The first 9-dimensional submodule of the original 36-dimensional summand was tested irreducible, but its absolute irreducibility was not separately tested. The absolute irreducibility of the eight 3-dimensional factors has not yet been tested.
+The 9-dimensional submodule of the 27-dimensional quotient was also reported absolutely irreducible. At this stage, absolute irreducibility remained untested for the first 9-dimensional submodule of the original 36-dimensional summand and for all eight 3-dimensional factors.
+
+The user then assembled the 12 simple factors into:
+```gap
+simple3 := Concatenation(subQ{[1..4]}, quotQ{[1..4]});;
+simple9 := [subQ[5], sub27, sub9, quot9];;
+```
+The reported dimensions were `[3,3,3,3,3,3,3,3]` and `[9,9,9,9]`. Pairwise Hom-space dimensions were:
+
+```text
+H3 =
+[ [1,0,0,1,0,0,0,0],
+  [0,1,1,0,0,0,0,0],
+  [0,1,1,0,0,0,0,0],
+  [1,0,0,1,0,0,0,0],
+  [0,0,0,0,1,0,0,1],
+  [0,0,0,0,0,1,1,0],
+  [0,0,0,0,0,1,1,0],
+  [0,0,0,0,1,0,0,1] ]
+
+H9 = identity matrix of size 4.
+```
+
+For the four nonzero off-diagonal Hom spaces in `H3`, the reported basis-map ranks were all 3:
+```text
+1 -> 4: [3]
+2 -> 3: [3]
+5 -> 8: [3]
+6 -> 7: [3]
+```
+No nonzero off-diagonal Hom spaces were found among the four 9-dimensional factors. Since all 12 factors had already been tested simple, a nonzero homomorphism between two of them is an isomorphism. The Hom data therefore identifies exactly four isomorphism classes among the 3-dimensional factors, each occurring twice, and four pairwise non-isomorphic 9-dimensional factors, each occurring once.
+
+Finally, the user reported:
+```text
+IsAbsolutelyIrreducibleRep(simple3): [true,true,true,true,true,true,true,true]
+IsAbsolutelyIrreducibleRep(simple9): [true,true,true,true]
+```
+Thus **all 12 composition factors are absolutely irreducible over GF(2)**. In particular, this resolves the previous untested status for the first 9-dimensional factor and all eight 3-dimensional factors.
 
 The resulting composition-factor dimension count for the 60-dimensional quotient is:
 
@@ -245,11 +282,11 @@ or
 60=8\cdot3+4\cdot9.
 \]
 
-This is a complete composition-factor **dimension profile** for the five returned indecomposable summands, as reported by the MeatAxe tests. It does not identify isomorphism classes among the simple factors: equal dimensions do not imply isomorphism. The multiplicities of pairwise non-isomorphic simple modules, and the absolute irreducibility of the 3-dimensional factors and of the first 9-dimensional factor, remain OPEN. The exact submodule bases and a pinned replay script/source version have not yet been archived, so the recorded computation is not yet an independently replayable certificate.
+This is a complete composition-factor profile, including dimensions, isomorphism classes, and multiplicities, for the five returned indecomposable summands, as reported by the MeatAxe and Hom-space tests. The exact submodule bases and a pinned replay script/source version have not yet been archived, so the recorded computation is not yet an independently replayable certificate.
 
 ## Updated epistemic status
 
 - **EXACT COMPUTATIONAL OBSERVATION (MeatAxe, user-run):** all five returned indecomposable summands are reducible; recursive proper-submodule/quotient tests give the composition-factor dimension profile \(3^8+9^4\), with all 12 factors reported irreducible.
-- **PARTIAL ABSOLUTE-IRREDUCIBILITY RESULT:** three of the four 9-dimensional factors explicitly tested are absolutely irreducible; the fourth 9-dimensional factor and all eight 3-dimensional factors have not yet been tested for absolute irreducibility.
-- **OPEN:** isomorphism classes and multiplicities among the 12 simple factors; absolute irreducibility of the untested factors; pinned standalone replay with GAP version and exact `reps` source checksum; independent invariant-subspace verification.
+- **EXACT COMPUTATIONAL OBSERVATION (user-run MeatAxe/Hom tests):** the 12 composition factors are absolutely irreducible over GF(2); among them there are four pairwise non-isomorphic 3-dimensional simple modules, each with multiplicity 2, and four pairwise non-isomorphic 9-dimensional simple modules, each with multiplicity 1.
+- **OPEN:** pinned standalone replay with GAP version and exact `reps` source checksum; independent invariant-subspace verification.
 - **NOT CLAIMED:** a semisimple/irreducible direct-sum decomposition of the original 64-dimensional module.
