@@ -32,6 +32,24 @@ class TestPellisGSRSpectralAudit(unittest.TestCase):
         self.assertAlmostEqual(float(ball_l0_dirichlet_fourier(PI/R, R)), float(Decimal(2)*C*R**2), places=12)
         self.assertTrue(ball_l0_dirichlet_fourier(PI/(Decimal(2)*R), R).is_finite())
 
+    def test_source_table_contributions_do_not_sum_to_claimed_target(self):
+        report = audit(10)
+        pdf = report["source_pdf_verification"]
+        self.assertEqual(pdf["source_table_Pn_sum_rounded"], "219.3")
+        self.assertNotEqual(pdf["source_table_Pn_sum_rounded"], pdf["source_table_claimed_target"])
+
+    def test_operator_expectation_bound_is_below_alpha_inverse(self):
+        report = audit(10)
+        pdf = report["source_pdf_verification"]
+        self.assertEqual(pdf["operator"]["conclusion"], "EXACT_CONTRADICTION_BY_OPERATOR_NORM")
+        self.assertLess(float(pdf["operator"]["normalized_expectation_upper_bound"]), 1.0)
+        self.assertLess(float(pdf["operator"]["normalized_expectation_upper_bound"]), 137.036)
+
+    def test_negative_pellis_coefficient_cannot_be_probability_block(self):
+        pdf = audit(10)["source_pdf_verification"]
+        self.assertTrue(pdf["coefficient_encoding"]["negative_block_sum_impossible"])
+        self.assertEqual(pdf["coefficient_encoding"]["pellis_coefficients"]["a3"], -2)
+
     def test_shell_interface_double_counting(self):
         report = audit(10)
         unique = Decimal(report["interface_area"]["unique_interfaces_sum_of_R_squared_over_R0_squared"])
