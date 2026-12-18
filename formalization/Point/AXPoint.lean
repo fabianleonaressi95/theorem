@@ -268,3 +268,83 @@ We have NOT proved:
 Those require separately stated extension axioms or independently
 constructed models. No such geometric axiom is added here.
 -/
+
+
+/-!
+## Model-theoretic independence checks for incidence
+
+The following structures are *interpretations* of the language, not
+new primitive carriers in the foundational theory above. They are
+used to test which sentences follow from the sole point-existence
+sentence. Each interpretation has its own carrier, point predicate,
+line predicate, and incidence relation.
+-/
+
+/-- A concrete interpretation of the point/line/incidence language. -/
+structure IncidenceModel where
+  Carrier : Type
+  IsPoint : Carrier → Prop
+  IsLine : Carrier → Prop
+  Incident : Carrier → Carrier → Prop
+  point_exists : ∃ x : Carrier, IsPoint x
+
+/-- A model with three points but no line-objects at all. -/
+def modelNoLines : IncidenceModel where
+  Carrier := Obj4
+  IsPoint := pointPred3
+  IsLine := fun _ => False
+  Incident := fun _ _ => False
+  point_exists := model3_point_exists
+
+/-- The point-existence sentence holds in the no-lines model. -/
+theorem modelNoLines_has_point :
+    ∃ x : modelNoLines.Carrier, modelNoLines.IsPoint x :=
+  modelNoLines.point_exists
+
+/-- The no-lines model has no line-object. -/
+theorem modelNoLines_no_line :
+    ¬ ∃ l : modelNoLines.Carrier, modelNoLines.IsLine l := by
+  rintro ⟨l, hl⟩
+  exact hl
+
+/--
+A model with points and a line-object, but with empty incidence.
+Thus line existence alone does not force any incidence.
+-/
+def modelLineWithoutIncidence : IncidenceModel where
+  Carrier := Obj4
+  IsPoint := pointPred3
+  IsLine := fun x => x = Obj4.d
+  Incident := fun _ _ => False
+  point_exists := model3_point_exists
+
+/-- A line-object exists in the second model. -/
+theorem modelLineWithoutIncidence_has_line :
+    ∃ l : modelLineWithoutIncidence.Carrier,
+      modelLineWithoutIncidence.IsLine l :=
+  ⟨Obj4.d, rfl⟩
+
+/-- No point is incident with any line in the second model. -/
+theorem modelLineWithoutIncidence_no_incidence
+    (p l : modelLineWithoutIncidence.Carrier) :
+    ¬ modelLineWithoutIncidence.Incident p l :=
+  fun h => h
+
+/-- The three point-objects in the second model are pairwise distinct. -/
+theorem modelLineWithoutIncidence_three_distinct_points :
+    modelLineWithoutIncidence.IsPoint Obj4.a ∧
+    modelLineWithoutIncidence.IsPoint Obj4.b ∧
+    Obj4.a ≠ Obj4.b := by
+  exact ⟨Or.inl rfl, Or.inr (Or.inl rfl), by decide⟩
+
+/-!
+### Independence conclusions
+
+* Point existence does not imply line existence: `modelNoLines`.
+* Point existence plus line existence does not imply incidence:
+  `modelLineWithoutIncidence`.
+* Point existence does not imply uniqueness of points: the models
+  above contain three distinct points.
+* These are countermodels to logical implication, not assertions
+  that the foundational universe U has any of these particular forms.
+-/
