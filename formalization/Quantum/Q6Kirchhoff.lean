@@ -392,4 +392,15 @@ theorem dirichletEnergy_zero_implies_edge_equal
   linarith
 
 
+
+/-- A harmonic potential has zero weighted Laplacian sum. -/
+theorem harmonic_weighted_laplacian_sum_zero
+    (f : Potential)
+    (hH : IsHarmonic f) :
+    (∑ v : Vertex, f v * laplacian f v) = 0 := by
+  apply Finset.sum_eq_zero
+  intro v hv
+  simp [hH v]
+
+
 end Q6Kirchhoff
