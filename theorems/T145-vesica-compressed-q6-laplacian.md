@@ -45,11 +45,11 @@ L_{\rm ves}=
 0&0&0&0&0&6
 \end{pmatrix}.}
 \]
-The two nontrivial blocks are each \(\begin{psmallmatrix}6&-1\\-1&6\end{psmallmatrix}\); the remaining four coordinates are isolated in the induced adjacency (but retain ambient diagonal degree 6 under compression).
+The two nontrivial blocks are each \(\begin{psmallmatrix}6&-1\\-1&6\end{psmallmatrix}\); the remaining two coordinates are isolated in the induced adjacency (but retain ambient diagonal degree 6 under compression).
 
 Hence
 \[
-\boxed{\operatorname{Spec}(L_{\rm ves})=\{5,6,6,6,6,7\}}
+\boxed{\operatorname{Spec}(L_{\rm ves})=\{5,5,6,6,7,7\}}
 \]
 with multiplicities \(2,2,2\), respectively. The characteristic polynomial is
 \[
