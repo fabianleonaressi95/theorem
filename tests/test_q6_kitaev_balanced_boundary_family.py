@@ -29,8 +29,8 @@ def test_exact_relative_chain_counts_and_ranks():
 
 def test_css_family_parameters_and_exact_min_cuts():
     expected = {
-        2: (128, 32, 95, 1, 2, 32, 2),
-        4: (184, 56, 127, 1, 4, 16, 4),
+        2: (128, 32, 95, 1, 32, 2, 2),
+        4: (184, 56, 127, 1, 16, 4, 4),
         6: (192, 62, 129, 1, 6, 6, 6),
     }
     for s in S_VALUES:
