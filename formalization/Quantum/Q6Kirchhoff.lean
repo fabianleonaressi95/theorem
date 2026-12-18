@@ -1,0 +1,218 @@
+import Mathlib
+
+namespace Q6Kirchhoff
+
+/-- The 64 vertices of the six-dimensional binary cube. -/
+abbrev Vertex := Fin 6 → Bool
+
+/-- A coordinate of a Q6 vertex. -/
+abbrev Coordinate := Fin 6
+
+/-- A directed coordinate incidence is specified by source and coordinate. -/
+abbrev DirectedEdge := Vertex × Coordinate
+
+/-- Flip exactly one coordinate. -/
+def flipVertex (v : Vertex) (i : Coordinate) : Vertex :=
+  fun k => if k = i then !v k else v k
+
+theorem flipVertex_involutive (v : Vertex) (i : Coordinate) :
+    flipVertex (flipVertex v i) i = v := by
+  funext k
+  by_cases h : k = i
+  · subst k
+    simp [flipVertex]
+  · simp [flipVertex, h]
+
+theorem flipVertex_comm (v : Vertex) (i j : Coordinate) :
+    flipVertex (flipVertex v i) j =
+      flipVertex (flipVertex v j) i := by
+  funext k
+  by_cases hki : k = i
+  · subst k
+    by_cases hij : i = j
+    · subst j
+      simp [flipVertex]
+    · have hji : j ≠ i := Ne.symm hij
+      simp [flipVertex, hij, hji]
+  · by_cases hkj : k = j
+    · subst k
+      by_cases hij : i = j
+      · subst j
+        simp [flipVertex]
+      · have hji : j ≠ i := Ne.symm hij
+        simp [flipVertex, hij, hji]
+    · simp [flipVertex, hki, hkj]
+
+/-- The target of a directed coordinate incidence. -/
+def edgeTarget (e : DirectedEdge) : Vertex :=
+  flipVertex e.1 e.2
+
+/-- Every vertex has six coordinate directions. -/
+theorem q6_degree :
+    Fintype.card Coordinate = 6 := by
+  rfl
+
+/-- A real-valued potential on the vertices. -/
+abbrev Potential := Vertex → ℝ
+
+/-- A real-valued current on directed coordinate incidences. -/
+abbrev Current := DirectedEdge → ℝ
+
+/-- The constant potential with value c. -/
+def constantPotential (c : ℝ) : Potential :=
+  fun _ => c
+
+/-- Discrete gradient along a directed coordinate incidence. -/
+def gradient (f : Potential) (e : DirectedEdge) : ℝ :=
+  f (edgeTarget e) - f e.1
+
+theorem gradient_constant (c : ℝ) (e : DirectedEdge) :
+    gradient (constantPotential c) e = 0 := by
+  simp [gradient, constantPotential]
+
+/--
+Positive graph Laplacian:
+Δ f(v) = Σ_i (f(v) - f(v with coordinate i flipped)).
+-/
+def laplacian (f : Potential) (v : Vertex) : ℝ :=
+  ∑ i : Coordinate, (f v - f (flipVertex v i))
+
+theorem laplacian_constant (c : ℝ) (v : Vertex) :
+    laplacian (constantPotential c) v = 0 := by
+  simp [laplacian, constantPotential]
+
+theorem laplacian_add (f g : Potential) (v : Vertex) :
+    laplacian (fun w => f w + g w) v =
+      laplacian f v + laplacian g v := by
+  unfold laplacian
+  calc
+    (∑ i : Coordinate,
+        ((f v + g v) - (f (flipVertex v i) + g (flipVertex v i)))) =
+      ∑ i : Coordinate,
+        ((f v - f (flipVertex v i)) +
+          (g v - g (flipVertex v i))) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+    _ =
+      (∑ i : Coordinate, (f v - f (flipVertex v i))) +
+        (∑ i : Coordinate, (g v - g (flipVertex v i))) := by
+          rw [Finset.sum_add_distrib]
+
+theorem laplacian_smul (a : ℝ) (f : Potential) (v : Vertex) :
+    laplacian (fun w => a * f w) v =
+      a * laplacian f v := by
+  unfold laplacian
+  calc
+    (∑ i : Coordinate,
+        (a * f v - a * f (flipVertex v i))) =
+      ∑ i : Coordinate,
+        a * (f v - f (flipVertex v i)) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+    _ = a * (∑ i : Coordinate,
+        (f v - f (flipVertex v i))) := by
+          rw [← Finset.mul_sum]
+
+/-- Dirichlet energy of a potential on Q6. -/
+def dirichletEnergy (f : Potential) : ℝ :=
+  ∑ v : Vertex, ∑ i : Coordinate,
+    (f (flipVertex v i) - f v) ^ 2
+
+theorem dirichletEnergy_nonneg (f : Potential) :
+    0 ≤ dirichletEnergy f := by
+  unfold dirichletEnergy
+  apply Finset.sum_nonneg
+  intro v hv
+  apply Finset.sum_nonneg
+  intro i hi
+  exact sq_nonneg _
+
+theorem dirichletEnergy_constant (c : ℝ) :
+    dirichletEnergy (constantPotential c) = 0 := by
+  simp [dirichletEnergy, constantPotential]
+
+/-- The energy is the sum of squared discrete gradients. -/
+theorem dirichletEnergy_eq_gradient (f : Potential) :
+    dirichletEnergy f =
+      ∑ v : Vertex, ∑ i : Coordinate,
+        (gradient f (v, i)) ^ 2 := by
+  rfl
+
+/--
+The symmetrized divergence at v:
+for each coordinate, subtract the current on the reversed incidence.
+-/
+def IsKirchhoffConserved (J : Current) (v : Vertex) : Prop :=
+  (∑ i : Coordinate,
+    (J (v, i) - J (flipVertex v i, i))) = 0
+
+/-- Kirchhoff's node law at every Q6 vertex. -/
+def SatisfiesKirchhoffNodeLaw (J : Current) : Prop :=
+  ∀ v : Vertex, IsKirchhoffConserved J v
+
+theorem zeroCurrent_kirchhoff :
+    SatisfiesKirchhoffNodeLaw (fun _ => 0) := by
+  intro v
+  simp [IsKirchhoffConserved]
+
+/-- A cycle current is a current satisfying the node law. -/
+def IsCycleCurrent (J : Current) : Prop :=
+  SatisfiesKirchhoffNodeLaw J
+
+/-- Multiplicative plaquette holonomy of a group-valued connection. -/
+def plaquetteHolonomy {G : Type*} [Group G]
+    (U : Vertex → Coordinate → G)
+    (v : Vertex) (i j : Coordinate) : G :=
+  U v i *
+    U (flipVertex v i) j *
+    (U (flipVertex v j) i)⁻¹ *
+    (U v j)⁻¹
+
+/-- A connection is flat when all coordinate plaquette holonomies are trivial. -/
+def IsFlat {G : Type*} [Group G]
+    (U : Vertex → Coordinate → G) : Prop :=
+  ∀ (v : Vertex) (i j : Coordinate),
+    i ≠ j → plaquetteHolonomy U v i j = 1
+
+/-- Additive circulation around a coordinate plaquette. -/
+def plaquetteCirculation
+    (A : Vertex → Coordinate → ℝ)
+    (v : Vertex) (i j : Coordinate) : ℝ :=
+  A v i +
+    A (flipVertex v i) j -
+    A (flipVertex v j) i -
+    A v j
+
+/-- Vanishing additive circulation on every coordinate plaquette. -/
+def IsAdditivelyFlat
+    (A : Vertex → Coordinate → ℝ) : Prop :=
+  ∀ (v : Vertex) (i j : Coordinate),
+    i ≠ j → plaquetteCirculation A v i j = 0
+
+theorem zeroField_flat :
+    IsAdditivelyFlat (fun _ _ => 0) := by
+  intro v i j hij
+  simp [plaquetteCirculation]
+
+/-- Q6 has exactly 64 vertices. -/
+theorem q6_vertex_count :
+    Fintype.card Vertex = 64 := by
+  simp [Vertex]
+
+/--
+There are 384 directed coordinate incidences:
+each of 64 vertices has six outgoing coordinate directions.
+Each undirected Q6 edge is represented twice.
+-/
+theorem q6_directed_edge_count :
+    Fintype.card DirectedEdge = 384 := by
+  simp [DirectedEdge, Vertex, Coordinate]
+
+/-- Handshake count: 64 vertices of degree 6 give 192 undirected edges. -/
+theorem q6_undirected_edge_count_from_handshake :
+    (64 * 6) / 2 = 192 := by
+  norm_num
+
+end Q6Kirchhoff
