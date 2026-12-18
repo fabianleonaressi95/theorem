@@ -127,6 +127,57 @@ theorem meetPoint_eq_of_inc
   · exact meetPoint_left G hMeet l m hlm
   · exact meetPoint_right G hMeet l m hlm
 
+
+
+/--
+Trasferimento d'incidenza da una retta canonica AB a qualunque
+retta che contenga gli stessi due punti distinti A e B.
+-/
+theorem joinLine_inc_iff_of_inc
+    (hJoin : G.JoinExists)
+    (hUnique : G.JoinUnique)
+    (A B : G.Point)
+    (hAB : A ≠ B)
+    (l : G.Line)
+    (hA : G.Inc A l)
+    (hB : G.Inc B l)
+    (P : G.Point) :
+    G.Inc P (joinLine G hJoin A B hAB) ↔ G.Inc P l := by
+  have hEq :=
+    joinLine_eq_of_inc G hJoin hUnique A B hAB l hA hB
+  constructor
+  · intro hP
+    rw [← hEq] at hP
+    exact hP
+  · intro hP
+    rw [hEq] at hP
+    exact hP
+
+/--
+Trasferimento d'incidenza dal punto canonico l ∩ m a qualunque
+punto P che appartenga a entrambe le rette distinte.
+-/
+theorem meetPoint_inc_iff_of_common
+    (hMeet : G.MeetExists)
+    (hUnique : G.MeetUnique)
+    (l m : G.Line)
+    (hlm : l ≠ m)
+    (P : G.Point)
+    (hPl : G.Inc P l)
+    (hPm : G.Inc P m)
+    (n : G.Line) :
+    G.Inc P n ↔
+      G.Inc (meetPoint G hMeet l m hlm) n := by
+  have hEq :=
+    meetPoint_eq_of_inc G hMeet hUnique l m hlm P hPl hPm
+  constructor
+  · intro hPn
+    rw [hEq] at hPn
+    exact hPn
+  · intro hPn
+    rw [← hEq] at hPn
+    exact hPn
+
 end ProjectiveIncidence
 
 /-- Dati di base della configurazione standard di Pappo. -/
