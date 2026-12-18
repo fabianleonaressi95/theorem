@@ -7,7 +7,7 @@ from decimal import Decimal, getcontext
 getcontext().prec = 50
 D = Decimal
 PHI = (D(1) + D(5).sqrt()) / D(2)
-PI = D(str(math.pi))
+PI = D("3.1415926535897932384626433832795028841971693993751")
 
 
 def dec(x: Decimal) -> str:
