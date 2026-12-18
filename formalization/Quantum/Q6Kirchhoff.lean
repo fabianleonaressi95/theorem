@@ -702,4 +702,75 @@ theorem q6_square_pythagoras
   rw [q6SquaredDistance_flip v j]
   norm_num
 
+
+
+/-! ## Oriented chains and triangulation of Q6 squares -/
+
+/-- Formal integer chains of directed vertex pairs. -/
+abbrev Q6EdgeChain := (Vertex × Vertex) →₀ ℤ
+
+/-- The oriented edge from a to b, with the reverse edge
+    carrying the opposite coefficient. -/
+noncomputable def orientedEdgeChain (a b : Vertex) : Q6EdgeChain :=
+  Finsupp.single (a, b) 1 - Finsupp.single (b, a) 1
+
+/-- Boundary of the oriented triangle (a,b,c). -/
+noncomputable def triangleBoundary (a b c : Vertex) : Q6EdgeChain :=
+  orientedEdgeChain a b +
+    orientedEdgeChain b c +
+    orientedEdgeChain c a
+
+/-- Boundary of the oriented quadrilateral (a,b,c,d). -/
+noncomputable def squareBoundary (a b c d : Vertex) : Q6EdgeChain :=
+  orientedEdgeChain a b +
+    orientedEdgeChain b c +
+    orientedEdgeChain c d +
+    orientedEdgeChain d a
+
+/-- Reversing an oriented edge changes its sign. -/
+theorem orientedEdgeChain_reverse (a b : Vertex) :
+    orientedEdgeChain b a = - orientedEdgeChain a b := by
+  unfold orientedEdgeChain
+  abel
+
+/-- Triangulating a quadrilateral along the diagonal a-c
+    gives the original boundary: the internal diagonal cancels. -/
+theorem triangulatedSquare_boundary
+    (a b c d : Vertex) :
+    triangleBoundary a b c +
+      triangleBoundary a c d =
+        squareBoundary a b c d := by
+  unfold triangleBoundary squareBoundary
+  unfold orientedEdgeChain
+  abel
+
+/-- The four vertices of an elementary Q6 coordinate square. -/
+noncomputable def q6SquareBoundary (v : Vertex) (i j : Coordinate) :
+    Q6EdgeChain :=
+  squareBoundary v
+    (flipVertex v i)
+    (flipVertex (flipVertex v i) j)
+    (flipVertex v j)
+
+/-- The two triangles obtained by splitting a Q6 square
+    along its diagonal. -/
+noncomputable def q6TriangulatedSquareBoundary
+    (v : Vertex) (i j : Coordinate) : Q6EdgeChain :=
+  triangleBoundary v
+      (flipVertex v i)
+      (flipVertex (flipVertex v i) j) +
+    triangleBoundary v
+      (flipVertex (flipVertex v i) j)
+      (flipVertex v j)
+
+/-- The diagonal cancels in every elementary Q6 square. -/
+theorem q6_triangulation_boundary
+    (v : Vertex) (i j : Coordinate) :
+    q6TriangulatedSquareBoundary v i j =
+      q6SquareBoundary v i j := by
+  exact triangulatedSquare_boundary
+    v (flipVertex v i)
+    (flipVertex (flipVertex v i) j)
+    (flipVertex v j)
+
 end Q6Kirchhoff
