@@ -353,4 +353,19 @@ example : Real.sqrt (5 * (4:ℝ)^2) = 4 * Real.sqrt 5 := by
       rw [mul_pow, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 5)]
       ring
 
+theorem circle_intersection_eq_singleton
+    (s : ℝ) (hs : 0 < s) :
+    {p : Point | circleLeft s p ∧ circleRight s p} = {Q s} := by
+  ext p
+  constructor
+  · intro hp
+    rcases hp with ⟨hL, hR⟩
+    have h := common_point_eq_Q s hs p hL hR
+    simp [h]
+  · intro hp
+    have h : p = Q s := by
+      simpa using hp
+    subst p
+    exact ⟨Q_on_left_circle s, Q_on_right_circle s⟩
+
 end SquarePairCircles
