@@ -44,7 +44,6 @@ theorem positive_of_ne {p q : P} (h : p ≠ q) :
 theorem reverse_triangle (p q r : P) :
     M.d p q - M.d p r ≤ M.d r q := by
   have h := M.triangle p r q
-  rw [M.symm r q] at h
   linarith
 
 end MetricAxioms
@@ -73,7 +72,9 @@ def euclideanMetric : MetricAxioms Point where
       simp [euclideanDistance]
   symm := by
     intro p q
-    simp [euclideanDistance, norm_neg]
+    change ‖p - q‖ = ‖q - p‖
+    rw [show p - q = -(q - p) by abel]
+    exact norm_neg _
   triangle := by
     intro p q r
     unfold euclideanDistance
