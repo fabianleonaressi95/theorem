@@ -275,3 +275,84 @@ These are definitions/ansätze in the manuscript, not a fully specified Fourier 
 | Pellis zeta-like series eqs. (26)–(27) | EXACT_GEOMETRIC_SERIES_CONDITIONAL_ON s>-1 |
 | Physical derivation of α | OPEN |
 
+
+
+## 10. Minimal mathematically coherent reformulation (not a repair attributed to Pellis)
+
+The source equations cannot all be retained unchanged. The following separates the mathematical objects and states what additional assumptions would be needed. It is a candidate framework for testing, not a derivation of the fine-structure constant.
+
+### 10.1 Keep the shrinking geometry, but distinguish surface, ball, and shell modes
+
+Choose nested radii
+\[
+R_n=R_0\varphi^{-n},\qquad n=0,\ldots,N.
+\]
+For a shell \(D_n=\{R_{n+1}<r<R_n\}\), specify a field \(u_n\), a differential operator, and boundary conditions on both interfaces. A radial Dirichlet shell mode has
+\[
+k_{q,n}=\frac{q\pi}{R_n-R_{n+1}}
+=\frac{q\pi}{R_0}\varphi^{n+2}.
+\]
+This is not the same spectrum as a ball mode \(q\pi/R_n\), nor as a surface harmonic \(\ell(\ell+1)/R_n^2\). A physical model must choose one domain or explicitly couple the three.
+
+### 10.2 Replace the divergent unweighted modal sum by a finite-energy condition
+
+The printed formula (132), with no modal amplitude or occupation factor, gives
+\[
+E_{n,m}=2\rho v^2m^2\pi^3,
+\]
+independent of n. Thus the sum over infinitely many shells diverges for every occupied fixed m. Summing over all m also diverges.
+
+A standard mathematical way to express a finite-energy field is to introduce actual modal amplitudes \(a_{n,m}\), not to insert a fitted decay after seeing the divergence:
+\[
+E_{\rm field}=C\sum_{n,m}m^2|a_{n,m}|^2,\qquad C>0.
+\]
+The admissible field space is the quadratic-form domain
+\[
+\mathcal Q=\left\{a:\sum_{n,m}m^2|a_{n,m}|^2<\infty\right\}.
+\]
+This is a well-defined finite-energy condition. It does **not** determine the amplitudes, prove a golden decay law, or reproduce Pellis's claimed convergence. The amplitudes must follow from a specified source, dynamics, or variational problem. A finite number of shells is another possible model, but it is a cutoff, not convergence of the infinite series.
+
+### 10.3 The stated operator cannot have the stated expectation; its inverse is a distinct candidate
+
+For the source operator
+\[
+\widehat R_\varphi=\sum_{n\ge1}\varphi^{-n}|n\rangle\langle n|,
+\]
+the spectrum lies in \((0,\varphi^{-1}]\). Hence every normalized-state expectation lies in \((0,\varphi^{-1}]\), proving the incompatibility with 137.036.
+
+One can define a different, unbounded positive operator
+\[
+\widehat K_\varphi=\widehat R_\varphi^{-1}
+=\sum_{n\ge1}\varphi^n|n\rangle\langle n|.
+\]
+Its quadratic-form expectation is
+\[
+\langle\Psi,\widehat K_\varphi\Psi\rangle
+=\sum_{n\ge1}\varphi^n|c_n|^2,\qquad \sum_n|c_n|^2=1,
+\]
+provided the weighted sum is finite. Values larger than one, including 137.036, are mathematically possible for some states. But this does not predict 137.036: it transfers the problem to an independently justified state-selection law. Choosing coefficients to obtain 137.036 would be circular. The operator is unbounded, so its domain/finite-form condition must be stated explicitly.
+
+### 10.4 Signed Pellis coefficients are not probabilities
+
+If \(p_k=\sum_{n\in B_k}|c_n|^2\), then necessarily \(p_k\ge0\) and \(\sum_kp_k=1\). The source's coefficient \(-2\) cannot be such a block probability.
+
+Two mathematically distinct alternatives are possible, neither equivalent to the printed probability interpretation:
+
+1. Treat the signed coefficients as eigenvalues of a self-adjoint observable. The expectation is then a convex combination of those eigenvalues and depends on a separately specified normalized state.
+2. Decompose each signed coefficient into differences of nonnegative weights. This requires extra positive and negative sectors and a new observable; it is not the source's equation (126).
+
+Neither alternative supplies a state-selection principle or a derivation of α. The coefficients 360, −2, and the term \((3\varphi)^{-5}\) remain unexplained inputs until independently derived.
+
+### 10.5 What would count as a genuine derivation
+
+A predictive derivation would need, in this order:
+
+1. A fixed geometric domain and boundary conditions, selected independently of α.
+2. A self-adjoint field operator and its spectrum, including multiplicities.
+3. A dynamical or variational principle selecting a normalized state, with no α-dependent fit.
+4. A finite-energy condition and a proof that the relevant expectation exists.
+5. A dimensionless observable whose normalization is fixed independently of α.
+6. A derivation of every integer coefficient and the factor 3 in \((3\varphi)^{-5}\) from the preceding structure.
+7. An uncertainty/error analysis and a blind prediction of α, not a post-hoc numerical match.
+
+Until these conditions are met, the physical derivation of α remains **OPEN**. The inverse-operator construction is mathematically admissible but is not evidence that GSR predicts α.
