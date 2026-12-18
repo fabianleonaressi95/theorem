@@ -69,6 +69,16 @@ def audit(levels: int = 10) -> dict:
         "137.036", "51.431", "19.284", "7.231", "2.709",
         "1.014", "0.380", "0.142", "0.053", "0.020"
     )]
+    printed_radius_values = [D(x) for x in (
+        "1.0000", "1.6180", "2.6180", "4.2361", "6.8541",
+        "11.0902", "17.9443", "28.0345", "43.9789", "68.0134"
+    )]
+    radius_deviations = [
+        {"row_n": n + 1, "printed": dec(printed_radius_values[n]),
+         "phi_power": dec(PHI**n),
+         "difference": dec(printed_radius_values[n] - PHI**n)}
+        for n in range(len(printed_radius_values))
+    ]
     return {
         "status": "independent_benchmark_not_source_reconstruction",
         "source_pdf_verification": {
@@ -77,6 +87,11 @@ def audit(levels: int = 10) -> dict:
             "verified_pdf_pages": [12, 15, 19, 21, 27, 28, 29, 30, 31, 32],
             "source_table_Pn_sum_rounded": dec(sum(source_phi_values, D(0))),
             "source_table_claimed_target": "137.036",
+            "source_table_radius_vs_phi_power": radius_deviations,
+            "source_table_radius_rows_outside_5e-4_rounding_tolerance": [
+                x["row_n"] for x in radius_deviations
+                if abs(D(x["difference"])) > D("0.0005")
+            ],
             "eq132_energy_level_dependence": "independent_of_n_for_fixed_m",
             "eq132_energy_per_mode": "2*rho*v^2*m^2*pi^3",
             "infinite_level_sum": "diverges_for_each_fixed_m",
