@@ -534,12 +534,11 @@ def DesarguesTheorem
       DesarguesConfiguration.Collinear cfg
 
 /--
-Passo successivo ancora aperto: derivare DesarguesTheorem G
-da PappusTheorem G sotto gli assiomi di piano proiettivo.
-Non viene introdotta un'ipotesi nascosta né un falso lemma di
-implicazione: la riduzione sintetica Pappus → Desargues resta da provare.
+Enunciato-obiettivo di Hessenberg nella forma corretta:
+in un piano proiettivo, la proprietà di Pappo implica quella
+di Desargues. La dimostrazione sintetica resta OPEN.
 -/
 def PappusImpliesDesargues (G : ProjectiveIncidence.{u, v}) : Prop :=
-  G.PappusTheorem → G.DesarguesTheorem
+  G.ProjectivePlane → G.PappusTheorem → G.DesarguesTheorem
 
 end ProjectiveIncidence
