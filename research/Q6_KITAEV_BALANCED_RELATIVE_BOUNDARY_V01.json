@@ -1,6 +1,6 @@
-{
+<escape>{
   "id": "Q6_KITAEV_BALANCED_RELATIVE_BOUNDARY_V01",
-  "status": "DRAFT_NOT_EXECUTED",
+  "status": "LOGICAL_LABEL_CORRECTION_CI_PENDING",
   "construction": {
     "ambient_complex": "cubical Q6",
     "field": "F2",
@@ -11,22 +11,25 @@
     "A1": "selected coordinates all 1",
     "relative_pair": "A=A0 union A1"
   },
-  "predicted_css": {
+  "css": {
+    "check_convention": "HX=partial_1; HZ=partial_2^T",
     "parameters": "[[184,1,4]]",
     "n": 184,
     "rank_HX": 56,
     "rank_HZ": 127,
     "k": 1,
-    "dX": 4,
-    "dZ": 16,
+    "dX": 16,
+    "dX_representative": "edge cut separating A0 from A1",
+    "dZ": 4,
+    "dZ_representative": "relative path joining A0 to A1",
     "distance": 4
   },
   "provenance": {
     "parent_pr": 1515,
     "audit_script": "scripts/audit_q6_kitaev_balanced_relative_boundary.py",
     "tests": "tests/test_q6_kitaev_balanced_relative_boundary.py",
-    "execution": "NOT_RUN",
-    "ci": "NOT_VERIFIED",
+    "execution": "CORRECTED_LABELS_CI_PENDING",
+    "ci": "PENDING",
     "merge": "NOT_REQUESTED"
   },
   "limitations": [
@@ -34,4 +37,4 @@
     "The factor-exchange symmetry is preserved; neither L nor R is selected.",
     "No physical realization or fault-tolerance claim is made."
   ]
-}
+}</escape>
