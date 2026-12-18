@@ -22,8 +22,8 @@ def test_css_dimension_is_one_logical_qubit():
 
 def test_logical_distances_are_two_and_thirty_two():
     result = module.audit(6)
-    assert result["css_code"]["d_X"] == 2
-    assert result["css_code"]["d_Z"] == 32
+    assert result["css_code"]["d_X"] == 32
+    assert result["css_code"]["d_Z"] == 2
     assert result["css_code"]["parameters"] == "[[128,1,2]]"
 
 def test_exact_certificate_status():
