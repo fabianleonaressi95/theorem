@@ -1,0 +1,28 @@
+name: Pellis GSR audit
+
+on:
+  pull_request:
+    paths:
+      - "audits/pellis_gsr_spectral_audit.py"
+      - "audits/data/pellis_gsr_spectral_audit.json"
+      - "tests/test_pellis_gsr_spectral_audit.py"
+      - ".github/workflows/pellis-gsr-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Pellis GSR audit tests
+        run: python -m unittest tests.test_pellis_gsr_spectral_audit -v
+      - name: Regenerate machine-readable report
+        run: |
+          python -m audits.pellis_gsr_spectral_audit > /tmp/pellis_gsr_spectral_audit.json
+          python -m json.tool /tmp/pellis_gsr_spectral_audit.json > /dev/null
