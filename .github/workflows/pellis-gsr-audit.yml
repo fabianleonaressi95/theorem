@@ -1,4 +1,5 @@
 name: Pellis GSR audit
+# Manifest equality is enforced against the committed schema-v2 summary.
 
 on:
   pull_request:
