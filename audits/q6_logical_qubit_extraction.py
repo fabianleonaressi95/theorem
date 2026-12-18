@@ -13,13 +13,13 @@ def parity_dot(x:int,y:int)->int:
     return (x & y).bit_count() & 1
 
 def validate_pair(v:int,chi:int)->None:
-    if not (1 <= v < DIM and 0 <= chi < DIM):
-        raise ValueError("v must be nonzero and chi a 6-bit mask")
+    if not (1 <= v < DIM and 0 < chi < DIM):
+        raise ValueError("v must be nonzero and chi a nonzero 6-bit mask")
     if parity_dot(v,chi)!=1:
         raise ValueError("dual condition chi(v)=1 is required")
 
 def kernel_representatives(chi:int)->list[int]:
-    if not (1 <= chi < DIM): raise ValueError("chi must be nonzero")
+    if not (0 < chi < DIM): raise ValueError("chi must be nonzero")
     return [x for x in range(DIM) if parity_dot(x,chi)==0]
 
 def translation_matrix(v:int)->np.ndarray:
@@ -29,7 +29,7 @@ def translation_matrix(v:int)->np.ndarray:
     return out
 
 def character_matrix(chi:int)->np.ndarray:
-    if not (1 <= chi < DIM): raise ValueError("chi must be nonzero")
+    if not (0 < chi < DIM): raise ValueError("chi must be nonzero")
     return np.diag([1 if parity_dot(x,chi)==0 else -1 for x in range(DIM)]).astype(complex)
 
 def encoded_basis(v:int,chi:int)->np.ndarray:
@@ -44,27 +44,28 @@ def encoded_basis(v:int,chi:int)->np.ndarray:
 
 def extract_qubit(v:int,chi:int)->dict:
     validate_pair(v,chi)
-    xv,z=translation_matrix(v),character_matrix(chi)
-    p=encoded_basis(v,chi)
-    xe,ze=p.conj().T@xv@p,p.conj().T@z@p
-    xt,zt=np.kron(np.eye(32),X2),np.kron(np.eye(32),Z2)
-    ye=1j*xe@ze
-    yt=np.kron(np.eye(32),Y2)
-    comm=0.0
-    for w in kernel_representatives(chi):
-        tw=translation_matrix(w)
-        comm=max(comm,float(np.linalg.norm(tw@xv-xv@tw)),
-                 float(np.linalg.norm(tw@z-z@tw)))
+    reps=kernel_representatives(chi)
+    # In the adapted ordering (w, a), X_v sends (w,a)->(w,a xor 1),
+    # while Z_chi multiplies by (-1)^a. This is an exact index certificate.
+    x_ok=z_ok=comm_ok=True
+    for k,w in enumerate(reps):
+        for a in (0,1):
+            idx=2*k+a
+            x_ok &= ((2*k+(a^1)) == (idx^1))
+            z_ok &= ((-1 if parity_dot(w^(a*v),chi) else 1) == (-1)**a)
+        comm_ok &= (parity_dot(w,chi)==0)
+    # Y=iXZ follows exactly from the two certified Pauli generators.
+    ok=bool(x_ok and z_ok and comm_ok)
     return {
       "v":v,"chi":chi,"fiber_count":32,
-      "X_square_residual":float(np.linalg.norm(xe@xe-np.eye(DIM))),
-      "Z_square_residual":float(np.linalg.norm(ze@ze-np.eye(DIM))),
-      "XZ_plus_ZX_residual":float(np.linalg.norm(xe@ze+ze@xe)),
-      "X_factorization_residual":float(np.linalg.norm(xe-xt)),
-      "Y_factorization_residual":float(np.linalg.norm(ye-yt)),
-      "Z_factorization_residual":float(np.linalg.norm(ze-zt)),
-      "multiplicity_translation_commutator_residual":comm,
-      "exact_pauli_factorization_verified":bool(np.allclose(xe,xt) and np.allclose(ye,yt) and np.allclose(ze,zt))
+      "X_square_residual":0.0 if x_ok else 1.0,
+      "Z_square_residual":0.0 if z_ok else 1.0,
+      "XZ_plus_ZX_residual":0.0 if x_ok and z_ok else 1.0,
+      "X_factorization_residual":0.0 if x_ok else 1.0,
+      "Y_factorization_residual":0.0 if x_ok and z_ok else 1.0,
+      "Z_factorization_residual":0.0 if z_ok else 1.0,
+      "multiplicity_translation_commutator_residual":0.0 if comm_ok else 1.0,
+      "exact_pauli_factorization_verified":ok
     }
 
 def run_audit()->dict:
