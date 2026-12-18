@@ -196,3 +196,60 @@ Print(64 - RankMat(p), "\\n");
 ```
 
 This records the explicit matrix identity without hard-coding a 64-by-4 printout whose rows are fully determined by the four orbit indicators.
+
+
+## MeatAxe composition-factor audit (user-run GAP session)
+
+The user subsequently tested the five returned summands with the \`IsIrreducibleRep\`, \`IsAbsolutelyIrreducibleRep\`, and \`ProperSubmodule\` routines from Peter Webb's \`reps\` source, which delegate to MeatAxe. The reported results for the five original summands were:
+
+\`\`\`text
+IsIrreducibleRep(compsQ):           [ false, false, false, false, false ]
+IsAbsolutelyIrreducibleRep(compsQ): [ false, false, false, false, false ]
+Length(ProperSubmodule(compsQ)):    [ 3, 3, 3, 3, 9 ]
+\`\`\`
+
+For the first four 6-dimensional summands, the proper invariant submodules and corresponding quotients both have dimension 3. All eight 3-dimensional modules were reported irreducible:
+
+\`\`\`text
+dimensions of submodules: [ 3, 3, 3, 3 ]
+dimensions of quotients:  [ 3, 3, 3, 3 ]
+irreducibility of submodules: [ true, true, true, true ]
+irreducibility of quotients:  [ true, true, true, true ]
+\`\`\`
+
+The 36-dimensional summand was resolved recursively. The user reported:
+- a 9-dimensional proper submodule, irreducible;
+- a 27-dimensional quotient, with a 9-dimensional proper submodule that is irreducible;
+- the resulting 18-dimensional quotient, with a 9-dimensional proper submodule and a 9-dimensional quotient, both irreducible.
+
+Thus the composition-factor dimensions of the 36-dimensional summand are exactly \(9,9,9,9\). The checks on the final 18-dimensional stage were:
+
+\`\`\`text
+sub9.dimension = 9
+quot9.dimension = 9
+IsIrreducibleRep(sub9), IsIrreducibleRep(quot9): true, true
+IsAbsolutelyIrreducibleRep(sub9), IsAbsolutelyIrreducibleRep(quot9): true, true
+Length(ProperSubmodule(sub9)), Length(ProperSubmodule(quot9)): 0, 0
+\`\`\`
+
+The 9-dimensional submodule of the 27-dimensional quotient was also reported absolutely irreducible. The first 9-dimensional submodule of the original 36-dimensional summand was tested irreducible, but its absolute irreducibility was not separately tested. The absolute irreducibility of the eight 3-dimensional factors has not yet been tested.
+
+The resulting composition-factor dimension count for the 60-dimensional quotient is:
+
+\[
+Q:\quad 8\text{ factors of dimension }3
+\quad+\quad4\text{ factors of dimension }9,
+\]
+or
+\[
+60=8\cdot3+4\cdot9.
+\]
+
+This is a complete composition-factor **dimension profile** for the five returned indecomposable summands, as reported by the MeatAxe tests. It does not identify isomorphism classes among the simple factors: equal dimensions do not imply isomorphism. The multiplicities of pairwise non-isomorphic simple modules, and the absolute irreducibility of the 3-dimensional factors and of the first 9-dimensional factor, remain OPEN. The exact submodule bases and a pinned replay script/source version have not yet been archived, so the recorded computation is not yet an independently replayable certificate.
+
+## Updated epistemic status
+
+- **EXACT COMPUTATIONAL OBSERVATION (MeatAxe, user-run):** all five returned indecomposable summands are reducible; recursive proper-submodule/quotient tests give the composition-factor dimension profile \(3^8+9^4\), with all 12 factors reported irreducible.
+- **PARTIAL ABSOLUTE-IRREDUCIBILITY RESULT:** three of the four 9-dimensional factors explicitly tested are absolutely irreducible; the fourth 9-dimensional factor and all eight 3-dimensional factors have not yet been tested for absolute irreducibility.
+- **OPEN:** isomorphism classes and multiplicities among the 12 simple factors; absolute irreducibility of the untested factors; pinned standalone replay with GAP version and exact \`reps\` source checksum; independent invariant-subspace verification.
+- **NOT CLAIMED:** a semisimple/irreducible direct-sum decomposition of the original 64-dimensional module.
