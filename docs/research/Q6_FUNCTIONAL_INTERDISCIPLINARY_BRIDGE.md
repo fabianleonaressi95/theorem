@@ -227,3 +227,114 @@ No claim of a universal Q6 theorem, automatic continuum limit, or equivalence am
 The objective is to develop Q6 as a reusable mathematical interface for cross-disciplinary work. The success criterion is not that every theory can be reduced to Q6, but that selected translations can be defined precisely, their hypotheses made explicit, and the invariants they preserve proved.
 
 The next practical step is to choose one bridge at a time—starting with the finite cochain/Hilbert/transport layer—and formalise it, then extend only where the required structures and proofs exist.
+
+
+## 12. Comparison with established literature
+
+This section separates established mathematical machinery from the possible Q6-specific contribution. The references below are a focused comparison, not an exhaustive systematic review; absence of an identical construction in this list is not proof of priority.
+
+### 12.1 Closest methodological precedents: DEC and FEEC
+
+Discrete Exterior Calculus (DEC) and Finite Element Exterior Calculus (FEEC) are the closest precedents for the proposed structural-translation programme.
+
+- DEC develops discrete differential forms and discrete analogues of exterior calculus on meshes and cell complexes. It already provides a language for discrete differential operators and geometric structures.
+- FEEC goes further in the direction of rigorous compatibility with continuum analysis: discrete differential-form spaces are assembled into subcomplexes, and bounded cochain projections commuting with the differential are central to stability and convergence. Its applications include Hodge Laplacians, Maxwell equations, elasticity, and eigenvalue problems.
+
+Consequently, neither “put differential forms on a finite complex” nor “connect discrete topology to Hilbert-space PDE analysis” is a novelty claim available to this project. A Q6-specific contribution would have to identify a new, useful choice of Q6 complexes, coefficient/fibre data, symmetry actions, or inter-domain translation maps, and prove what those maps preserve.
+
+A useful target condition, when a continuum complex is actually defined, is a commuting relation
+\[
+d_{\rm cont}\,I_h=I_h\,d_{\rm disc},
+\]
+where the domain and codomain of each map are stated. This equation is a design criterion, not something supplied automatically by the Q6 graph.
+
+### 12.2 Graph analysis and discrete Sobolev structures
+
+Graph Dirichlet forms, graph Laplacians, energy spaces, spectral estimates, heat flow, and intrinsic metrics are established subjects. In particular, Keller–Lenz–Wojciechowski provide a comprehensive treatment of the interaction between graph geometry, Laplacian spectral theory, Dirichlet forms, and heat flow.
+
+The finite-dimensional energy norm in §3.3 is therefore a legitimate discrete Sobolev-type construction, but not a new Sobolev theory. The Q6-specific work lies in selecting weights, cochain degrees, boundary conditions, and symmetry constraints, then proving the relevant inequalities or spectral statements for those choices. Any continuum Sobolev claim additionally needs a refinement family and a convergence theorem.
+
+### 12.3 Discrete connections and gauge structures
+
+Dimakis–Müller-Hoissen explicitly develop differential calculus on discrete sets and connect graphs, topology, and gauge theory. This is a direct precedent for treating discrete spaces as carriers of differential and gauge-theoretic data. Thus edge transports, loop holonomy, and face-based curvature are established types of construction.
+
+The possible Q6-specific question is narrower: what additional structure is obtained by placing such data on the 6-cube, and how does it interact with the automorphism group, the cubical cochain complex, and any justified sector decomposition? A claim of novelty would require an explicit construction and comparison against existing graph-connection and lattice-gauge formulations.
+
+### 12.4 GNS, KMS, Fock, and Krein structures
+
+The GNS theorem is standard: a positive state on a C*-algebra determines a cyclic Hilbert-space representation, unique up to unitary equivalence in the usual formulation. KMS is also established, but it is a condition relative to a specified one-parameter automorphism group (the dynamics) on an algebra. Fock space requires additional one-particle and CCR/CAR data. These are not consequences of the finite cube alone.
+
+Krein spaces must remain a distinct branch because their inner product is indefinite. There are specialised indefinite-metric representation theories, including Krein-space versions of GNS-type constructions; therefore the correct distinction is not “GNS can never involve Krein spaces,” but rather “the ordinary positive-state C*-algebra GNS theorem yields a Hilbert representation and does not, by itself, produce an indefinite metric.”
+
+The potential contribution is an explicit Q6-based observable algebra, a proved positive state, a specified dynamics where KMS is intended, and a carefully defined representation/fibre construction. Merely listing these theories in one diagram is an organisational proposal, not a mathematical bridge.
+
+### 12.5 Fréchet spaces, projective limits, and continuum limits
+
+Projective-limit constructions are a standard route to locally convex and Fréchet spaces under suitable hypotheses. A finite Q6 cochain space does not become Fréchet in a substantive smooth-function sense merely by being finite-dimensional. The projective system, bonding maps, seminorms, and resulting topology must be supplied.
+
+Mosco convergence of Dirichlet forms is an established framework for certain varying-space or varying-measure problems. It can be relevant to a Q6 refinement programme, but only after the approximating spaces, identifications, forms, and limiting Hilbert space have been defined. A single fixed Q6 is not a sequence of finer discretisations and does not establish a continuum or spectral limit.
+
+### 12.6 Moduli and Teichmüller theory
+
+Hilbert bundles, representation bundles, and parameter-dependent families are established geometric constructions. Teichmüller theory is a specialised moduli theory for marked complex/conformal structures on surfaces. It should enter only if the Q6 application genuinely carries such structures; it is not a generic name for a parameter space of arbitrary Q6 models.
+
+### 12.7 Literature-to-project assessment
+
+| Proposed Q6 interface | Status in the literature | What remains Q6-specific |
+|---|---|---|
+| Finite cochains and incidence operators | Standard algebraic topology / cellular cohomology | Exact complex chosen and verified |
+| Discrete forms and Hodge operators | DEC and FEEC are mature frameworks | Q6 weights, symmetries, and target application |
+| Hilbert and graph-energy/Sobolev structures | Standard finite-dimensional analysis and graph Dirichlet theory | Sharp Q6 inequalities or application-specific estimates |
+| Edge connections, holonomy, curvature | Existing graph and lattice gauge formalisms | Q6-specific representation and symmetry constraints |
+| GNS and KMS | Established operator-algebraic theory | Explicit Q6 observable algebra, state, and dynamics |
+| Fock and Krein structures | Established, but mathematically distinct constructions | Explicit input data and compatibility with Q6 |
+| Fréchet/projective limits | Established functional analysis | A concrete compatible Q6 refinement system |
+| Continuum/spectral convergence | Established frameworks such as FEEC and Mosco convergence | A proved Q6 approximation theorem |
+| Moduli and bundles | Established differential/geometric theory | A defined Q6 family over a meaningful parameter space |
+| One integrated Q6 interoperability architecture | No claim of priority is made | Potential contribution if the maps and preserved invariants are constructed and proved |
+
+## 13. Cubical-complex convention: graph, 2-skeleton, and full cube
+
+The phrase “Q6 cochain complex” must always identify which cell complex is intended. Three objects are distinct:
+
+1. **The graph Q6:** 64 vertices and 192 undirected edges. Its graph cycle rank is
+   \[
+   192-64+1=129.
+   \]
+   The graph alone defines the vertex-to-edge incidence map, but it does not contain square 2-cells.
+
+2. **The cubical 2-skeleton \(Q_6^{(2)}\):** it has 64 vertices, 192 edges, and 240 square faces. Its Euler characteristic is
+   \[
+   \chi(Q_6^{(2)})=64-192+240=112.
+   \]
+   With the previously audited ranks \(\operatorname{rank}D_0=63\) and \(\operatorname{rank}D_1=129\), its Betti numbers are
+   \[
+   (b_0,b_1,b_2)=(1,0,111).
+   \]
+   The nonzero \(b_2\) is a feature of the truncated 2-skeleton: its square-face cycles have not yet been quotiented by the boundaries of 3-cells.
+
+3. **The full cubical 6-cube:** it contains cells in every dimension, with cell counts
+   \[
+   (f_0,f_1,f_2,f_3,f_4,f_5,f_6)
+   =(64,192,240,160,60,12,1).
+   \]
+   It is contractible, so its homology is \(b_0=1\) and \(b_k=0\) for \(k>0\). In particular, the 160 three-cells supply the next boundary relations that kill the 111-dimensional second homology of the 2-skeleton.
+
+Therefore, the statements “cycle rank 129,” “the 2-skeleton has Betti numbers (1,0,111),” and “the full cube is contractible” are compatible, but refer to different algebraic objects. They must not be merged into one Hodge calculation. Every matrix dimension, rank, Laplacian, and Betti claim in future work should name the chosen complex and its truncation explicitly.
+
+## 14. Bibliography and entry points
+
+1. D. N. Arnold, R. S. Falk, R. Winther, “Finite element exterior calculus, homological techniques, and applications,” *Acta Numerica* 15 (2006), 1–155. DOI: [10.1017/S0962492906210018](https://doi.org/10.1017/S0962492906210018). Foundational FEEC survey, including subcomplexes and commuting projections.
+2. D. N. Arnold, R. S. Falk, R. Winther, “Finite element exterior calculus: from Hodge theory to numerical stability,” *Bull. Amer. Math. Soc.* 47 (2010), 281–354. [arXiv:0906.4325](https://arxiv.org/abs/0906.4325). Hilbert-complex framework and stability/convergence conditions.
+3. M. Desbrun, A. N. Hirani, M. Leok, J. E. Marsden, “Discrete Exterior Calculus,” [arXiv:math/0508341](https://arxiv.org/abs/math/0508341). Discrete differential forms and operators.
+4. A. Dimakis, F. Müller-Hoissen, “Discrete differential calculus: graphs, topologies and gauge theory,” [arXiv:hep-th/9404112](https://arxiv.org/abs/hep-th/9404112); DOI: [10.1063/1.530638](https://doi.org/10.1063/1.530638). Discrete differential calculus and gauge structures on graphs.
+5. M. Keller, D. Lenz, R. K. Wojciechowski, *Graphs and Discrete Dirichlet Spaces*, Springer, 2021. DOI: [10.1007/978-3-030-81459-5](https://doi.org/10.1007/978-3-030-81459-5). Graph Dirichlet forms, spectral geometry, heat flow, and intrinsic metrics.
+6. A. V. Kolesnikov, “Mosco convergence of Dirichlet forms in infinite dimensions with changing reference measures,” *Journal of Functional Analysis* 230 (2006), 382–418. DOI: [10.1016/j.jfa.2005.06.002](https://doi.org/10.1016/j.jfa.2005.06.002). One reference for Mosco convergence in a varying-measure setting.
+7. For the GNS construction, use a standard C*-algebra/operator-algebra text and state the hypotheses explicitly: a C*-algebra and a positive state (or the corresponding positive functional formulation). For KMS, cite a source for the chosen convention and the specified C*-dynamical system; do not cite “KMS” without defining the dynamics.
+8. For Fréchet/projective-limit claims, cite the precise locally convex-space theorem used in the eventual construction. The general phrase “projective limit of Hilbert spaces” is not by itself a sufficient reference or hypothesis list.
+
+## 15. Revised novelty statement
+
+The literature already contains the principal mathematical tools invoked here: discrete differential calculus, graph Dirichlet forms, Hilbert complexes, compatible finite-element discretisations, graph connections, C*-algebraic states and representations, and convergence theories. The project should not present those tools as newly invented.
+
+The defensible research question is whether a specifically defined Q6-based architecture can coordinate selected instances of these tools across different domains while preserving explicitly identified structures—for example, cochain identities, symmetry actions, positivity, holonomy classes, or spectral data. This remains a **research programme / OPEN** until the relevant maps, assumptions, and preservation theorems are provided. No priority claim is made by this focused bibliography.
