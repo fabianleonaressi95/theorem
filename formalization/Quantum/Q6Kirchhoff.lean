@@ -579,3 +579,59 @@ theorem dirichletEnergy_zero_iff_constant
   · rintro ⟨c, hc⟩
     unfold dirichletEnergy
     simp [hc]
+
+
+namespace Q6Kirchhoff
+
+-- ============================================================
+-- FINITE REAL INNER PRODUCT ON Q6 POTENTIALS
+-- ============================================================
+
+/-- Canonical real inner product on the finite vertex space of Q6. -/
+def q6InnerProduct (f g : Potential) : ℝ :=
+  ∑ v : Vertex, f v * g v
+
+/-- Symmetry of the Q6 inner product. -/
+theorem q6InnerProduct_comm (f g : Potential) :
+    q6InnerProduct f g = q6InnerProduct g f := by
+  unfold q6InnerProduct
+  apply Finset.sum_congr rfl
+  intro v hv
+  ring
+
+/-- Additivity in the first argument. -/
+theorem q6InnerProduct_add_left (f g h : Potential) :
+    q6InnerProduct (fun v => f v + g v) h =
+      q6InnerProduct f h + q6InnerProduct g h := by
+  unfold q6InnerProduct
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro v hv
+  ring
+
+/-- Homogeneity in the first argument. -/
+theorem q6InnerProduct_smul_left (a : ℝ) (f g : Potential) :
+    q6InnerProduct (fun v => a * f v) g =
+      a * q6InnerProduct f g := by
+  unfold q6InnerProduct
+  simp_rw [show ∀ v, (a * f v) * g v = a * (f v * g v) from
+    fun v => by ring]
+  rw [Finset.mul_sum]
+
+/-- Nonnegativity of the squared norm. -/
+theorem q6InnerProduct_self_nonneg (f : Potential) :
+    0 ≤ q6InnerProduct f f := by
+  unfold q6InnerProduct
+  apply Finset.sum_nonneg
+  intro v hv
+  exact mul_self_nonneg (f v)
+
+/-- The squared norm is the sum of the pointwise squares. -/
+theorem q6InnerProduct_self_eq_sum_sq (f : Potential) :
+    q6InnerProduct f f = ∑ v : Vertex, (f v) ^ 2 := by
+  unfold q6InnerProduct
+  apply Finset.sum_congr rfl
+  intro v hv
+  ring
+
+end Q6Kirchhoff
