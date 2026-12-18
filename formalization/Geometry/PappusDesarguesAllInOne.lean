@@ -1103,3 +1103,101 @@ theorem collinear3_ABC_ABD_left
     hC, hD⟩
 
 end HessenbergReduction
+
+
+/-! =========================================================
+    HESSENBERG — ESCLUSIONE DELLE CONFIGURAZIONI DEGENERI
+========================================================= -/
+
+namespace HessenbergReduction
+
+open ProjectiveIncidence
+
+variable {G : ProjectiveIncidence.{u, v}}
+
+/--
+Una conseguenza strutturale della configurazione prospettiva:
+se O appartiene ad AA' e BB', se A,A' e O,B' sono coppie
+distinte, e se le rette AA' e BB' sono distinte, allora
+A,A',B' non possono essere collineari.
+
+È il nucleo geometrico del primo lemma
+`desargues_config_not_col_1` della prova AFP.
+Le ipotesi di distinzione sono esplicite: non vengono nascoste
+dentro una nozione informale di configurazione.
+-/
+theorem not_collinear_A_Aprime_Bprime
+    (hJoin : G.JoinExists)
+    (hUnique : G.JoinUnique)
+    (A Aprime B Bprime O : G.Point)
+    (hAA' : A ≠ Aprime)
+    (hOB' : O ≠ Bprime)
+    (hO_AA' :
+      G.Inc O
+        (ProjectiveIncidence.joinLine G hJoin A Aprime hAA'))
+    (hO_BB' :
+      G.Inc O
+        (ProjectiveIncidence.joinLine G hJoin B Bprime
+          (by
+            intro h
+            subst Bprime
+            exact hOB' rfl)))
+    (hLines :
+      ProjectiveIncidence.joinLine G hJoin A Aprime hAA' ≠
+      ProjectiveIncidence.joinLine G hJoin B Bprime
+        (by
+          intro h
+          subst Bprime
+          exact hOB' rfl))
+    : ¬ Collinear3 A Aprime Bprime := by
+  intro hCol
+  have hBprimeAA' :=
+    collinear3_point_on_join
+      hJoin hUnique A Aprime Bprime hAA' hCol
+  have hBB' : B ≠ Bprime := by
+    intro h
+    subst Bprime
+    exact hOB' rfl
+  let lOB := ProjectiveIncidence.joinLine G hJoin O Bprime hOB'
+  have hAA_eq_lOB :
+      ProjectiveIncidence.joinLine G hJoin A Aprime hAA' = lOB := by
+    symm
+    exact ProjectiveIncidence.joinLine_eq_of_inc
+      G hJoin hUnique O Bprime hOB'
+      (ProjectiveIncidence.joinLine G hJoin A Aprime hAA')
+      hO_AA' hBprimeAA'
+  have hBprimeBB' :
+      G.Inc Bprime
+        (ProjectiveIncidence.joinLine G hJoin B Bprime hBB') :=
+    ProjectiveIncidence.joinLine_right G hJoin B Bprime hBB'
+  have hBB_eq_lOB :
+      ProjectiveIncidence.joinLine G hJoin B Bprime hBB' = lOB := by
+    symm
+    exact ProjectiveIncidence.joinLine_eq_of_inc
+      G hJoin hUnique O Bprime hOB'
+      (ProjectiveIncidence.joinLine G hJoin B Bprime hBB')
+      hO_BB' hBprimeBB'
+  exact hLines (hAA_eq_lOB.trans hBB_eq_lOB.symm)
+
+/--
+Versione con ipotesi di distinzione raccolte in un unico
+pacchetto. La conclusione è la negazione della collinearità
+di A,A',B'.
+-/
+theorem desargues_config_not_col_1
+    (hJoin : G.JoinExists)
+    (hUnique : G.JoinUnique)
+    (cfg : DesarguesConfiguration.Data G hJoin hMeet)
+    (hOB' : cfg.O ≠ cfg.Bprime)
+    (hAA_ne_BB :
+      ProjectiveIncidence.joinLine G hJoin
+        cfg.A cfg.Aprime cfg.A_ne_Aprime ≠
+      ProjectiveIncidence.joinLine G hJoin
+        cfg.B cfg.Bprime cfg.B_ne_Bprime) :
+    ¬ Collinear3 cfg.A cfg.Aprime cfg.Bprime := by
+  apply not_collinear_A_Aprime_Bprime
+    hJoin hUnique cfg.A cfg.Aprime cfg.B cfg.Bprime cfg.O
+    cfg.A_ne_Aprime hOB'
+    cfg.center_on_AAprime cfg.center_on_BBprime hAA_ne_BB
+
+end HessenbergReduction
