@@ -14,6 +14,10 @@ def dec(x: Decimal) -> str:
     return format(x, ".30g")
 
 
+def _sin_decimal(x: Decimal) -> Decimal:
+    return D(str(math.sin(float(x))))
+
+
 def ball_l0_dirichlet_fourier(p: Decimal, radius: Decimal) -> Decimal:
     """Unnormalised 3-D radial Fourier transform of the normalized l=0 ball mode."""
     k = PI / radius
@@ -23,8 +27,8 @@ def ball_l0_dirichlet_fourier(p: Decimal, radius: Decimal) -> Decimal:
     if p == k:
         return D(2) * C * radius**2
     integral = D("0.5") * (
-        ((k - p) * radius).sin() / (k - p)
-        - ((k + p) * radius).sin() / (k + p)
+        _sin_decimal((k - p) * radius) / (k - p)
+        - _sin_decimal((k + p) * radius) / (k + p)
     )
     return D(4) * PI * C * integral / p
 
