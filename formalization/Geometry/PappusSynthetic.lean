@@ -511,6 +511,53 @@ noncomputable def Z
     (ProjectiveIncidence.joinLine G hJoin cfg.Bprime cfg.Cprime cfg.Bprime_ne_Cprime)
     cfg.BC_ne_BprimeCprime
 
+/-! Incidenze canoniche dei tre punti di intersezione. -/
+
+/-- X appartiene al lato AB. -/
+theorem X_on_AB (cfg : Data G hJoin hMeet) :
+    G.Inc (X cfg)
+      (ProjectiveIncidence.joinLine G hJoin cfg.A cfg.B cfg.A_ne_B) :=
+  ProjectiveIncidence.meetPoint_left G hMeet _ _
+    cfg.AB_ne_AprimeBprime
+
+/-- X appartiene al lato A'B'. -/
+theorem X_on_AprimeBprime (cfg : Data G hJoin hMeet) :
+    G.Inc (X cfg)
+      (ProjectiveIncidence.joinLine G hJoin cfg.Aprime cfg.Bprime
+        cfg.Aprime_ne_Bprime) :=
+  ProjectiveIncidence.meetPoint_right G hMeet _ _
+    cfg.AB_ne_AprimeBprime
+
+/-- Y appartiene al lato AC. -/
+theorem Y_on_AC (cfg : Data G hJoin hMeet) :
+    G.Inc (Y cfg)
+      (ProjectiveIncidence.joinLine G hJoin cfg.A cfg.C cfg.A_ne_C) :=
+  ProjectiveIncidence.meetPoint_left G hMeet _ _
+    cfg.AC_ne_AprimeCprime
+
+/-- Y appartiene al lato A'C'. -/
+theorem Y_on_AprimeCprime (cfg : Data G hJoin hMeet) :
+    G.Inc (Y cfg)
+      (ProjectiveIncidence.joinLine G hJoin cfg.Aprime cfg.Cprime
+        cfg.Aprime_ne_Cprime) :=
+  ProjectiveIncidence.meetPoint_right G hMeet _ _
+    cfg.AC_ne_AprimeCprime
+
+/-- Z appartiene al lato BC. -/
+theorem Z_on_BC (cfg : Data G hJoin hMeet) :
+    G.Inc (Z cfg)
+      (ProjectiveIncidence.joinLine G hJoin cfg.B cfg.C cfg.B_ne_C) :=
+  ProjectiveIncidence.meetPoint_left G hMeet _ _
+    cfg.BC_ne_BprimeCprime
+
+/-- Z appartiene al lato B'C'. -/
+theorem Z_on_BprimeCprime (cfg : Data G hJoin hMeet) :
+    G.Inc (Z cfg)
+      (ProjectiveIncidence.joinLine G hJoin cfg.Bprime cfg.Cprime
+        cfg.Bprime_ne_Cprime) :=
+  ProjectiveIncidence.meetPoint_right G hMeet _ _
+    cfg.BC_ne_BprimeCprime
+
 /-- I tre punti d'intersezione dei lati corrispondenti sono collineari. -/
 def Collinear (cfg : Data G hJoin hMeet) : Prop :=
   ∃ axis : G.Line,
