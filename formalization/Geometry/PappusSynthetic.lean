@@ -434,6 +434,8 @@ end ProjectiveIncidence
 namespace DesarguesConfiguration
 
 variable {G : ProjectiveIncidence.{u, v}}
+variable {hJoin : G.JoinExists}
+variable {hMeet : G.MeetExists}
 
 /--
 Dati di una configurazione di Desargues.
