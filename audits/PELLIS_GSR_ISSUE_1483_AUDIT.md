@@ -1,10 +1,10 @@
 # Pellis GSR — independent geometry and spectral audit (Issue #1483)
 
-**Status:** working audit, not a complete source transcription.
+**Status:** working audit with direct inspection of the author-supplied 52-page PDF; not a complete physical derivation.
 
 **Primary source:** Stergios Pellis, *Fine-Structure Constant via the Golden Spheres Resonance*, dated 11 September 2025, SSRN DOI [10.2139/ssrn.5473588](https://doi.org/10.2139/ssrn.5473588). The SSRN record identifies a 52-page preprint posted 2 October 2025. An author-uploaded full-text page is available on [ResearchGate](https://www.researchgate.net/publication/396140582_Fine-Structure_Constant_via_the_Golden_Spheres_Resonance).
 
-**Access limitation:** the browser-readable full text was inspected, but the PDF binary could not be downloaded in this audit session. The text extraction omits the mathematical contents of several displayed equations and does not provide dependable PDF page numbers. This document therefore records section/equation locators where visible, does not invent page locators, and marks exact source transcription as pending direct PDF verification.
+**Source-access history:** the first audit tranche used the browser-readable transcription because the PDF binary was not then available. The author-supplied PDF has since been uploaded and inspected directly; the exact equations, page locators, and additional contradictions are recorded in §9 below. §9 supersedes earlier provisional OPEN labels where direct verification is now complete.
 
 ## 1. Executive findings
 
@@ -143,7 +143,7 @@ These tests validate the declared benchmark constructions. They do not prove tha
 
 ## 7. Open items
 
-1. Obtain the source PDF and inspect displayed equations/tables (especially eqs. (1), (10)–(14), (25)–(27), (59)–(74), (78)–(92), (99)–(115), (121)–(138)). Add PDF page locators only after direct inspection.
+1. Extend direct-PDF transcription to the remaining displayed equations (especially eqs. (1), (10)–(14), (78)–(115), and the later operator/energy sections); page locators already verified are listed in §9.
 2. Ask Pellis which radius/frequency convention is intended and whether the table has an inverted radius column, inverted index, or different interpretation.
 3. Determine whether the objects are surfaces, balls, finite shells, or independent cavities. State the field equation and boundary conditions.
 4. Verify the complete energy expression in eq. (132). Under the visible definitions A_n∝φ^-2n and k_nm²∝φ^2n, their product is level-independent. An infinite sum over levels therefore needs a further decaying factor, finite cutoff, or different energy law.
@@ -161,8 +161,8 @@ These tests validate the declared benchmark constructions. They do not prove tha
 | Shell volumes telescope | PROVED |
 | Surface, ball, shell spectra above | CONDITIONAL_STANDARD_BVP |
 | Ball ℓ=0 normalization and Fourier endpoint limits | EXACT_CONSTRUCTION |
-| Exact source Fourier convention | OPEN |
-| Energy convergence in §12 | OPEN pending exact eq. (132) transcription |
+| Exact source Fourier convention | See §9.5: SOURCE_FORMULA_TRANSCRIBED; interpretation OPEN |
+| Energy convergence in §12 | See §9.3: EXACT_CONTRADICTION_WITHIN_PRINTED_EQUATIONS |
 | Physical derivation of α | OPEN |
 
 ## References
