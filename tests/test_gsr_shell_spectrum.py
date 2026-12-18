@@ -41,6 +41,12 @@ class TestGSRShellSpectrum(unittest.TestCase):
             row["k_shell_l0_q1"] / row["k_ball_l0_q1"], PHI**2, places=12
         )
 
+    def test_source_area_times_ball_wavenumber_squared_is_scale_invariant(self):
+        rows = spectral_rows(1.0, 10)
+        values = [row["A_outer_times_k_ball_l0_q1_squared"] for row in rows]
+        for value in values:
+            self.assertAlmostEqual(value, 4.0 * math.pi**3, places=11)
+
     def test_surface_ball_shell_degeneracies_are_not_interchangeable(self):
         row = spectral_rows(1.0, 1)[0]
         self.assertEqual(row["surface_l1_degeneracy"], 3)
