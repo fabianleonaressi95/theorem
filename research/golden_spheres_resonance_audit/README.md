@@ -222,3 +222,38 @@ Tests cover shell count/radius indexing, volume telescoping, φ-scaling, the φ�
 - a derivation of the fine-structure constant from GSR.
 
 No merge is authorized by this audit.
+
+
+## 13. More precise source locators from the author-uploaded rendering
+
+The public ResearchGate rendering exposes text line locators that can be used until the PDF page images are available:
+- §4, equations (42)–(44), radius definition, negative indices for smaller spheres, and inverse-radius frequency statement: ResearchGate rendering lines 975–988.
+- §6, equations (71)–(77), standing-wave boundary-condition heading and the explicit shrinking-radius convention R_n=R_0 φ^(-n): lines 1362–1382.
+- §7, coefficient fitting and explicit statement that a,b weights need physical/experimental justification or selection rules: lines 1451–1504.
+- §8–9, shell definition and shell volume references (94)–(96), spherical Bessel roots and boundary conditions (99)–(101): lines 1567–1624.
+- §9, fundamental standing-wave mode and harmonic labels (107)–(111): lines 1743–1779.
+- §11, normalized state, arbitrary series representability, normalization rescaling and eigenvalues φ^(-n): lines 1865–1928.
+- §11, source's own requested first-principles coefficient derivation and independent predictions: lines 1970–1999.
+- §12, shrinking radii, surface area A_n, and k_(n,m)=(mπ/R_0)φ^n: lines 2001–2018.
+- §12, source statement about energy convergence and the choice c_(n,m) proportional to k²A_n: lines 2020–2042.
+
+These are line locators in the public HTML text extraction, not PDF page numbers. They improve traceability but do not replace checking the original PDF images where equation glyphs are omitted.
+
+## 14. Additional conditional energy-scaling diagnostic
+
+The §12 text identifies A_n=4πR_n² and k_(n,m)=(mπ/R_0)φ^n, while also stating that R_n=R_0φ^(-n). Hence k_(n,m)=mπ/R_n. Therefore, for every fixed m,
+[
+A_n k_{n,m}^2
+=4πR_n^2\frac{m^2π^2}{R_n^2}
+=4π^3m^2,
+]
+which is independent of n.
+
+The numerical report includes this quantity for m=1 at all ten levels and the test checks the invariant value 4π³.
+
+This gives a specific conditional consistency check on the source's convergence claim: **if** the energy formula (132) is proportional to A_n k² with an amplitude independent of n, then the geometric decrease of A_n is exactly cancelled by the increase of k². The per-level contribution does not decay, so summing the same mode over infinitely many levels would not converge. Convergence would require an additional n-dependent amplitude/weight, a different dependence on k, or a restriction on the levels/modes.
+
+The OCR rendering omits the actual displayed formula (132), so this is not yet a definitive contradiction of the author's energy expression. It is an exact consequence of the two definitions visible in the text and a precise question for the author. **Classification: CONDITIONAL.**
+
+Question to Pellis: what is the n-dependence of the mode amplitude/normalization in (132), and where is the summable decay factor introduced in the energy per level?
+
