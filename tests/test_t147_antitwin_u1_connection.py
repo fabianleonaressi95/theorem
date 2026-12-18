@@ -1,4 +1,5 @@
 import importlib.util
+import math
 from pathlib import Path
 import unittest
 
@@ -40,5 +41,4 @@ class TestT147AntiTwinU1Connection(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    import math
     unittest.main()
