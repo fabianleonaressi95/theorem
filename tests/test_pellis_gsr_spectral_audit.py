@@ -38,6 +38,10 @@ class TestPellisGSRSpectralAudit(unittest.TestCase):
         self.assertEqual(pdf["source_table_Pn_sum_rounded"], "219.3")
         self.assertNotEqual(pdf["source_table_Pn_sum_rounded"], pdf["source_table_claimed_target"])
 
+    def test_source_table_late_radii_are_not_phi_powers(self):
+        pdf = audit(10)["source_pdf_verification"]
+        self.assertEqual(pdf["source_table_radius_rows_outside_5e-4_rounding_tolerance"], [8, 9, 10])
+
     def test_operator_expectation_bound_is_below_alpha_inverse(self):
         report = audit(10)
         pdf = report["source_pdf_verification"]
