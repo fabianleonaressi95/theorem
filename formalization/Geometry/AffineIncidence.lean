@@ -1,99 +1,137 @@
 /-!
-# AX-AFFINE-INCIDENCE-001 — Axiomatized affine incidence geometry
+# AX-AFFINE-INCIDENCE-001 — Two-sorted affine incidence geometry
 
-This module introduces an explicit geometric extension of AX-POINT-001.
-It does NOT claim that affine incidence follows from the one-point axiom.
+Points and lines are separate types. Incidence is primitive.
+No coordinates, field, order, metric, or distance are assumed.
 
-The universe contains objects; predicates distinguish points and lines.
-Incidence is primitive. The axioms specify non-degeneracy, unique joining
-lines, and the affine parallel postulate.
-
-No coordinates, scalar field, distance, metric, or order are assumed.
-The coordinatization problem is deliberately left open.
+The axioms are the standard synthetic affine-plane pattern:
+non-degeneracy, unique joining lines, line extensionality, and
+the Euclidean parallel axiom.
 -/
 
 universe u
 
 namespace AffineIncidence
 
-/--
-An affine-incidence geometry over a general object universe.
-Points and lines are predicates on objects, preserving the distinction
-between the universe and its geometric sub-classes.
--/
+/-- A two-sorted affine incidence structure. -/
 structure Geometry where
-  Object : Type u
-  IsPoint : Object → Prop
-  IsLine : Object → Prop
-  Inc : Object → Object → Prop
-  point_exists : ∃ p, IsPoint p
-  /-- Three non-collinear, pairwise distinct points exist. -/
-  nondegenerate :
-    ∃ p q r,
-      IsPoint p ∧ IsPoint q ∧ IsPoint r ∧
-      p ≠ q ∧ q ≠ r ∧ p ≠ r ∧
-      ∀ l, IsLine l →
-        ¬ (Inc p l ∧ Inc q l ∧ Inc r l)
-  /-- Any two distinct points lie on exactly one line. -/
-  unique_joining_line :
-    ∀ p q, IsPoint p → IsPoint q → p ≠ q →
-      ∃! l, IsLine l ∧ Inc p l ∧ Inc q l
-  /-- Parallel means that two lines have no common incident point. -/
-  /-- Through an external point there is exactly one parallel line. -/
-  parallel_postulate :
-    ∀ l p, IsLine l → IsPoint p → ¬ Inc p l →
-      ∃! m, IsLine m ∧ Inc p m ∧
-        ∀ x, IsPoint x → ¬ (Inc x l ∧ Inc x m)
+  PointType : Type u
+  LineType : Type u
+  Inc : PointType → LineType → Prop
 
-/-- The affine-incidence axioms imply the existence of two distinct points. -/
+  /-- Three pairwise distinct points not all incident with one line. -/
+  nondegenerate :
+    ∃ p q r : PointType,
+      p ≠ q ∧ q ≠ r ∧ p ≠ r ∧
+      ∀ l : LineType, ¬ (Inc p l ∧ Inc q l ∧ Inc r l)
+
+  /-- Every two distinct points are incident with at least one line. -/
+  join_exists :
+    ∀ p q : PointType, p ≠ q →
+      ∃ l : LineType, Inc p l ∧ Inc q l
+
+  /-- The line through two distinct points is unique. -/
+  join_unique :
+    ∀ p q : PointType, p ≠ q →
+      ∀ l m : LineType,
+        (Inc p l ∧ Inc q l) →
+        (Inc p m ∧ Inc q m) →
+        l = m
+
+  /-- Lines are extensional: their incident point sets determine them. -/
+  line_extensionality :
+    ∀ l m : LineType,
+      (∀ p : PointType, Inc p l ↔ Inc p m) →
+      l = m
+
+  /--
+  Euclidean parallel axiom:
+  for a line and a point not on it, there exists a line through the point
+  having no point in common with the original line.
+  -/
+  parallel_exists :
+    ∀ l : LineType, ∀ p : PointType, ¬ Inc p l →
+      ∃ m : LineType,
+        Inc p m ∧
+        ∀ x : PointType, ¬ (Inc x l ∧ Inc x m)
+
+  /-- The parallel through an external point is unique. -/
+  parallel_unique :
+    ∀ l : LineType, ∀ p : PointType, ¬ Inc p l →
+      ∀ m n : LineType,
+        (Inc p m ∧ ∀ x : PointType, ¬ (Inc x l ∧ Inc x m)) →
+        (Inc p n ∧ ∀ x : PointType, ¬ (Inc x l ∧ Inc x n)) →
+        m = n
+
+/-- The axioms imply that at least three distinct points exist. -/
+theorem exists_three_distinct_points (G : Geometry) :
+    ∃ p q r : Geometry.PointType G,
+      p ≠ q ∧ q ≠ r ∧ p ≠ r := by
+  obtain ⟨p, q, r, hpq, hqr, hpr, _⟩ :=
+    Geometry.nondegenerate G
+  exact ⟨p, q, r, hpq, hqr, hpr⟩
+
+/-- In particular, at least two distinct points exist. -/
 theorem exists_two_distinct_points (G : Geometry) :
-    ∃ p q : G.Object,
-      G.IsPoint p ∧ G.IsPoint q ∧ p ≠ q := by
-  obtain ⟨p, q, r, hp, hq, hr, hpq, hqr, hpr, _⟩ := G.nondegenerate
-  exact ⟨p, q, hp, hq, hpq⟩
+    ∃ p q : Geometry.PointType G, p ≠ q := by
+  obtain ⟨p, q, r, hpq, hqr, hpr⟩ :=
+    exists_three_distinct_points G
+  exact ⟨p, q, hpq⟩
 
 /-- Two distinct points determine a line. -/
 theorem line_through_two_points (G : Geometry)
-    (p q : G.Object) (hp : G.IsPoint p) (hq : G.IsPoint q)
-    (hpq : p ≠ q) :
-    ∃ l : G.Object, G.IsLine l ∧ G.Inc p l ∧ G.Inc q l := by
-  obtain ⟨l, hl, hline⟩ := G.unique_joining_line p q hp hq hpq
-  exact ⟨l, hline⟩
+    (p q : Geometry.PointType G) (hpq : p ≠ q) :
+    ∃ l : Geometry.LineType G,
+      Geometry.Inc G p l ∧ Geometry.Inc G q l :=
+  Geometry.join_exists G p q hpq
 
-/-- The non-degeneracy axiom supplies at least one point. -/
-theorem point_exists (G : Geometry) : ∃ p, G.IsPoint p :=
-  G.point_exists
+/-- Two lines through the same two distinct points are equal. -/
+theorem unique_line_through_two_points (G : Geometry)
+    (p q : Geometry.PointType G) (hpq : p ≠ q)
+    (l m : Geometry.LineType G)
+    (hl : Geometry.Inc G p l ∧ Geometry.Inc G q l)
+    (hm : Geometry.Inc G p m ∧ Geometry.Inc G q m) :
+    l = m :=
+  Geometry.join_unique G p q hpq l m hl hm
 
-/--
-The structure is an extension of the point-existence theory, not a
-consequence of it: its additional fields are explicit geometric axioms.
--/
-def ExtendsPointExistence (G : Geometry) : Prop :=
-  ∃ p, G.IsPoint p
+/-- A parallel line exists through every point external to a given line. -/
+theorem parallel_through_external_point (G : Geometry)
+    (l : Geometry.LineType G) (p : Geometry.PointType G)
+    (hpl : ¬ Geometry.Inc G p l) :
+    ∃ m : Geometry.LineType G,
+      Geometry.Inc G p m ∧
+      ∀ x : Geometry.PointType G,
+        ¬ (Geometry.Inc G x l ∧ Geometry.Inc G x m) :=
+  Geometry.parallel_exists G l p hpl
 
-theorem geometry_extends_point_existence (G : Geometry) :
-    ExtendsPointExistence G :=
-  G.point_exists
+/-- The parallel line through an external point is unique. -/
+theorem unique_parallel_through_external_point (G : Geometry)
+    (l : Geometry.LineType G) (p : Geometry.PointType G)
+    (hpl : ¬ Geometry.Inc G p l)
+    (m n : Geometry.LineType G)
+    (hm : Geometry.Inc G p m ∧
+      ∀ x : Geometry.PointType G,
+        ¬ (Geometry.Inc G x l ∧ Geometry.Inc G x m))
+    (hn : Geometry.Inc G p n ∧
+      ∀ x : Geometry.PointType G,
+        ¬ (Geometry.Inc G x l ∧ Geometry.Inc G x n)) :
+    m = n :=
+  Geometry.parallel_unique G l p hpl m n hm hn
 
 end AffineIncidence
 
 /-!
-## Coordinatization status
+## Mathematical status
 
-The axioms above define affine incidence geometry, but do not by
-themselves provide a field in this file. A coordinatization theorem
-requires an additional Desargues/Pappus-type condition (with the
-precise hypotheses and construction to be formalized separately):
-Desarguesian projective planes coordinatize over division rings;
-the Pappus condition is what yields a commutative field.
+This file axiomatizes a two-sorted Euclidean affine incidence plane.
+It does not derive these axioms from AX-POINT-001.
 
-Therefore the following remain OPEN here:
+The affine incidence axioms alone do not provide coordinates.
+A separate coordinatization development is required. In the standard
+theory, Desargues' theorem yields coordinatization by a division ring
+for the associated projective plane; Pappus' theorem forces that
+division ring to be commutative. An order on the resulting field
+requires additional hypotheses and is not asserted here.
 
-* construction of a coordinate ring/field from incidence;
-* proof that the required Desargues/Pappus condition holds;
-* construction of an ordered field (which needs further order axioms);
-* consistency/model construction for this axiom package independent
-  of an already-given field.
-
-No field existence is asserted or hidden in this module.
+No field, ordered field, or infinitude theorem is postulated here.
 -/
