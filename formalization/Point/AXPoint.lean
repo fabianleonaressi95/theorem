@@ -207,6 +207,31 @@ theorem distinct_points_not_equal {x y : U} (h : x ≠ y) : ¬ x = y :=
 
 
 /-!
+## Explicit nonempty point set
+
+The point set is represented as the subtype of the original universe
+whose elements satisfy the primitive predicate Point. This is not a
+new universe or a new geometric axiom.
+-/
+
+/-- The set/type of all points selected by the primitive predicate. -/
+abbrev PointSet : Type u :=
+  {x : U // Point x}
+
+/-- Compatibility name for the point carrier used by incidence extensions. -/
+abbrev PointCarrier : Type u := PointSet
+
+/-- AX-POINT-001 implies that the point set is nonempty. -/
+theorem pointSet_nonempty : Nonempty PointSet := by
+  obtain ⟨x, hx⟩ := AX_POINT_001
+  exact ⟨⟨x, hx⟩⟩
+
+/-- Existential formulation: the point set has at least one element. -/
+theorem pointSet_has_element : ∃ p : PointSet, True := by
+  obtain ⟨p⟩ := pointSet_nonempty
+  exact ⟨p, True.intro⟩
+
+/-!
 ## First extension: incidence vocabulary over the original universe
 
 This extension reuses the original carrier `U` and the original
