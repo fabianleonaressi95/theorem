@@ -7,9 +7,8 @@ universe-plus-predicate formulation.
 
 The structure below packages an arbitrary interpretation of the
 one-predicate language together with the sole requirement that at least
-one point exists. Two concrete interpretations show that the
-existence requirement is compatible both with uniqueness and with
-non-uniqueness. Thus uniqueness is not forced by AX-POINT-001.
+one point exists. Concrete interpretations show that the existence
+requirement is compatible with both one point and multiple points.
 -/
 
 namespace PointAxiomModels
@@ -25,6 +24,10 @@ structure PointTheory where
 def HasUniquePoint (T : PointTheory) : Prop :=
   ∀ x y : T.Carrier, T.isPoint x → T.isPoint y → x = y
 
+/-- There are two distinct points in the theory. -/
+def HasTwoDistinctPoints (T : PointTheory) : Prop :=
+  ∃ x y : T.Carrier, T.isPoint x ∧ T.isPoint y ∧ x ≠ y
+
 /-- A model in which the unique object is a point. -/
 def singletonModel : PointTheory where
   Carrier := PUnit
@@ -37,6 +40,15 @@ theorem singletonModel_unique : HasUniquePoint singletonModel := by
   cases x
   cases y
   rfl
+
+/-- The singleton model has no two distinct points. -/
+theorem singletonModel_not_two_distinct :
+    ¬ HasTwoDistinctPoints singletonModel := by
+  intro h
+  obtain ⟨x, y, hx, hy, hxy⟩ := h
+  cases x
+  cases y
+  exact hxy rfl
 
 /-- Three distinct objects, all interpreted as points. -/
 inductive ThreeObjects
@@ -56,6 +68,11 @@ theorem threePointModel_has_points :
     threePointModel.isPoint ThreeObjects.c :=
   ⟨True.intro, True.intro, True.intro⟩
 
+/-- The three-point model has two distinct points. -/
+theorem threePointModel_has_two_distinct :
+    HasTwoDistinctPoints threePointModel :=
+  ⟨ThreeObjects.a, ThreeObjects.b, True.intro, True.intro, by decide⟩
+
 /-- Uniqueness fails in a model satisfying the existence-only theory. -/
 theorem threePointModel_not_unique : ¬ HasUniquePoint threePointModel := by
   intro h
@@ -73,10 +90,10 @@ theorem threePointModel_distinct :
 /-!
 ## Semantic conclusion
 
-Both `singletonModel` and `threePointModel` satisfy the same
-existence-only specification. The first has a unique point; the second
-does not. Consequently, the existence axiom alone cannot entail
-uniqueness in ordinary model semantics.
+Both concrete models satisfy the same existence-only specification.
+The singleton model has exactly one point; the three-object model has
+three. Consequently, AX-POINT-001 alone forces neither uniqueness nor
+the existence of two distinct points.
 
 This is a countermodel result, not a derivation of a second point in
 the adopted foundational theory. The existence of two distinct points
