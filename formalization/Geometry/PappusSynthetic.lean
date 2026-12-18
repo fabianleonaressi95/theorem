@@ -423,3 +423,121 @@ theorem pappus_collinearity
   P.pappus hJoin hMeet cfg
 
 end ProjectiveIncidence
+
+
+/-! =========================================================
+    DESARGUES — CONFIGURAZIONE SINTETICA
+========================================================= -/
+
+namespace DesarguesConfiguration
+
+variable {G : ProjectiveIncidence.{u, v}}
+
+/--
+Dati di una configurazione di Desargues.
+I triangoli (A,B,C) e (A',B',C') sono prospettivi da O:
+le tre rette AA', BB', CC' passano per O.
+Le intersezioni dei lati corrispondenti sono definite solo quando
+le rispettive rette sono distinte; tali condizioni sono esplicite.
+-/
+structure Data
+    (G : ProjectiveIncidence.{u, v})
+    (hJoin : G.JoinExists)
+    (hMeet : G.MeetExists) where
+
+  A : G.Point
+  B : G.Point
+  C : G.Point
+  Aprime : G.Point
+  Bprime : G.Point
+  Cprime : G.Point
+  O : G.Point
+
+  A_ne_B : A ≠ B
+  A_ne_C : A ≠ C
+  B_ne_C : B ≠ C
+  Aprime_ne_Bprime : Aprime ≠ Bprime
+  Aprime_ne_Cprime : Aprime ≠ Cprime
+  Bprime_ne_Cprime : Bprime ≠ Cprime
+
+  A_ne_Aprime : A ≠ Aprime
+  B_ne_Bprime : B ≠ Bprime
+  C_ne_Cprime : C ≠ Cprime
+
+  AB_ne_AprimeBprime :
+    ProjectiveIncidence.joinLine G hJoin A B A_ne_B ≠
+    ProjectiveIncidence.joinLine G hJoin Aprime Bprime Aprime_ne_Bprime
+
+  AC_ne_AprimeCprime :
+    ProjectiveIncidence.joinLine G hJoin A C A_ne_C ≠
+    ProjectiveIncidence.joinLine G hJoin Aprime Cprime Aprime_ne_Cprime
+
+  BC_ne_BprimeCprime :
+    ProjectiveIncidence.joinLine G hJoin B C B_ne_C ≠
+    ProjectiveIncidence.joinLine G hJoin Bprime Cprime Bprime_ne_Cprime
+
+  center_on_AAprime :
+    G.Inc O (ProjectiveIncidence.joinLine G hJoin A Aprime A_ne_Aprime)
+
+  center_on_BBprime :
+    G.Inc O (ProjectiveIncidence.joinLine G hJoin B Bprime B_ne_Bprime)
+
+  center_on_CCprime :
+    G.Inc O (ProjectiveIncidence.joinLine G hJoin C Cprime C_ne_Cprime)
+
+/-- Intersezione dei lati AB e A'B'. -/
+noncomputable def X
+    (cfg : Data G hJoin hMeet) : G.Point :=
+  ProjectiveIncidence.meetPoint G hMeet
+    (ProjectiveIncidence.joinLine G hJoin cfg.A cfg.B cfg.A_ne_B)
+    (ProjectiveIncidence.joinLine G hJoin cfg.Aprime cfg.Bprime cfg.Aprime_ne_Bprime)
+    cfg.AB_ne_AprimeBprime
+
+/-- Intersezione dei lati AC e A'C'. -/
+noncomputable def Y
+    (cfg : Data G hJoin hMeet) : G.Point :=
+  ProjectiveIncidence.meetPoint G hMeet
+    (ProjectiveIncidence.joinLine G hJoin cfg.A cfg.C cfg.A_ne_C)
+    (ProjectiveIncidence.joinLine G hJoin cfg.Aprime cfg.Cprime cfg.Aprime_ne_Cprime)
+    cfg.AC_ne_AprimeCprime
+
+/-- Intersezione dei lati BC e B'C'. -/
+noncomputable def Z
+    (cfg : Data G hJoin hMeet) : G.Point :=
+  ProjectiveIncidence.meetPoint G hMeet
+    (ProjectiveIncidence.joinLine G hJoin cfg.B cfg.C cfg.B_ne_C)
+    (ProjectiveIncidence.joinLine G hJoin cfg.Bprime cfg.Cprime cfg.Bprime_ne_Cprime)
+    cfg.BC_ne_BprimeCprime
+
+/-- I tre punti d'intersezione dei lati corrispondenti sono collineari. -/
+def Collinear (cfg : Data G hJoin hMeet) : Prop :=
+  ∃ axis : G.Line,
+    G.Inc (X cfg) axis ∧
+    G.Inc (Y cfg) axis ∧
+    G.Inc (Z cfg) axis
+
+end DesarguesConfiguration
+
+namespace ProjectiveIncidence
+
+/--
+Proprietà di Desargues nella forma prospettiva-da-un-punto:
+se due triangoli sono prospettivi da O, le intersezioni dei lati
+corrispondenti sono collineari.
+-/
+def DesarguesTheorem
+    (G : ProjectiveIncidence.{u, v}) : Prop :=
+  ∀ (hJoin : G.JoinExists) (hMeet : G.MeetExists),
+    ∀ cfg : DesarguesConfiguration.Data G hJoin hMeet,
+      DesarguesConfiguration.Collinear cfg
+
+/--
+Passo successivo ancora aperto: derivare DesarguesTheorem G
+da PappusTheorem G sotto gli assiomi di piano proiettivo.
+Non viene introdotta un'ipotesi nascosta né un falso lemma di
+implicazione: la riduzione sintetica Pappus → Desargues resta da provare.
+-/
+def PappusImpliesDesargues (G : ProjectiveIncidence.{u, v}) : Prop :=
+  G.PappusTheorem → G.DesarguesTheorem
+
+end ProjectiveIncidence
