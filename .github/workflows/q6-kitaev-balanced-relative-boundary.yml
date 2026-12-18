@@ -5,15 +5,19 @@ on:
     branches:
       - research/q6-kitaev-relative-boundary-code-v01
     paths:
-      - '.github/workflows/q6-kitaev-balanced-relative-boundary.yml'
       - 'scripts/audit_q6_kitaev_balanced_relative_boundary.py'
       - 'tests/test_q6_kitaev_balanced_relative_boundary.py'
   pull_request:
     paths:
-      - '.github/workflows/q6-kitaev-balanced-relative-boundary.yml'
       - 'scripts/audit_q6_kitaev_balanced_relative_boundary.py'
       - 'tests/test_q6_kitaev_balanced_relative_boundary.py'
   workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Branch or ref containing the Q6 audit script and tests
+        required: true
+        default: research/q6-kitaev-relative-boundary-code-v01
+        type: string
 
 permissions:
   contents: read
@@ -28,8 +32,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Checkout
+      - name: Checkout audit source
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref || github.event.pull_request.head.sha || github.sha }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
