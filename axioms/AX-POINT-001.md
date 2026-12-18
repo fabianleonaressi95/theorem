@@ -109,3 +109,23 @@ Ogni struttura successiva deve essere introdotta come definizione costruita su d
 Le dimostrazioni Lean di `universe_nonempty`, `pointSet_nonempty` e `pointSet_has_element` sono prove formali condizionate al solo assioma `AX_POINT_001` e alle dichiarazioni della firma.
 
 La modifica documentale non costituisce di per sé un'esecuzione del kernel Lean. Lo stato di compilazione deve essere registrato solo dopo un'esecuzione verificabile con il toolchain del progetto.
+## 7. Vocabolario d'incidenza: estensione parametrica
+
+Il file Lean definisce il carrier delle rette come sottotipo di `U`, parametrizzato da un predicato esplicito:
+
+```lean
+abbrev LineCarrier (Line : U → Prop) : Type u :=
+  {l : U // Line l}
+```
+
+L'incidenza è parametrizzata separatamente:
+
+```lean
+def Incides (Incident : U → U → Prop)
+    (p : PointCarrier) (l : LineCarrier Line) : Prop :=
+  Incident p.1 l.1
+```
+
+Non viene introdotta una struttura aggregata `IncidenceVocabulary`: predicato delle rette e relazione d'incidenza restano parametri espliciti. Questa scelta evita di imporre al carrier fondazionale un ulteriore livello di universo per il solo raggruppamento dei predicati. La definizione non afferma che esistano rette né che vi sia alcuna incidenza.
+
+`incidence_is_well_typed` è una riscrittura definizionale (`Iff.rfl`), non un assioma geometrico.
