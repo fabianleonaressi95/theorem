@@ -3,7 +3,7 @@
   "status": "independent_benchmark_not_source_reconstruction",
   "source_doi": "10.2139/ssrn.5473588",
   "levels": 10,
-  "phi_decimal": "1.618033988749894848204586834366",
+  "phi_decimal": "1.61803398874989484820458683437",
   "source_table_Pn_sum_rounded": "219.300",
   "source_table_claimed_target": "137.036",
   "radius_rows_outside_rounding_tolerance": [
@@ -16,8 +16,8 @@
   "bounded_operator_expectation_upper_bound": "0.618033988749894848204586834366",
   "negative_probability_block": true,
   "physical_alpha_derivation": "OPEN",
-  "fourier_benchmark_p_zero": "1.595769121605730711759784239737",
-  "fourier_benchmark_p_first_root": "0.797884560802865355879892119868",
+  "fourier_benchmark_p_zero": "1.59576912160573071175978423974",
+  "fourier_benchmark_p_first_root": "0.797884560802865355879892119869",
   "classification": {
     "radius_scaling_in_source": "SOURCE_CONFLICT",
     "ten_shell_geometry": "EXACT_CONSTRUCTION",
