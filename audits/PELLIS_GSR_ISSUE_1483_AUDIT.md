@@ -12,7 +12,7 @@
 2. **The table is not a nested sequence of concentric spheres.** Its radii increase with the index. The source's descriptions “nested” and “smaller” instead require decreasing radii. A relabeling alone does not reconcile the paired (R_n,f_n) data with the stated inverse-radius wave law.
 3. **Ten shells require eleven boundary radii.** Ten listed spheres provide only nine adjacent annuli. This audit uses R_0,...,R_10 for ten shells and keeps the central ball separate.
 4. **There are three different spectral problems.** The Laplacian on a spherical surface, in a ball, and in a finite-thickness spherical shell have different domains, characteristic equations, and degeneracies.
-5. **The energy-scaling claim needs a convergence check.** In §12 the text gives A_n=4πR_n² and k_nm=(mπ/R_0)φ^n. Thus A_n k_nm² is independent of n. If the mode energy in eq. (132) is proportional to this product, a sum over infinitely many levels does not converge without an additional level weight or cutoff. The exact displayed eq. (132) must be checked in the PDF before treating this as a definitive source contradiction.
+5. **The energy-scaling claim needs a convergence check.** In §12 the text gives A_n=4πR_n² and k_nm=(mπ/R_0)φ^n. Thus A_n k_nm² is independent of n. If the mode energy in eq. (132) is proportional to this product, a sum over infinitely many levels does not converge without an additional level weight or cutoff. Direct inspection of eq. (132) on PDF p. 31 confirms the cancellation; see §9.3.
 6. **The Fourier-series language is under-specified.** The accessible text names a “Pellis Fourier Series” but does not fix a transform convention, measure, basis normalization, or boundary-value problem sufficient to verify a unique transform. This audit supplies one explicitly labeled standard ball-mode benchmark, not a formula attributed to Pellis.
 
 ## 2. Source discrepancy ledger
@@ -146,7 +146,7 @@ These tests validate the declared benchmark constructions. They do not prove tha
 1. Extend direct-PDF transcription to the remaining displayed equations (especially eqs. (1), (10)–(14), (78)–(115), and the later operator/energy sections); page locators already verified are listed in §9.
 2. Ask Pellis which radius/frequency convention is intended and whether the table has an inverted radius column, inverted index, or different interpretation.
 3. Determine whether the objects are surfaces, balls, finite shells, or independent cavities. State the field equation and boundary conditions.
-4. Verify the complete energy expression in eq. (132). Under the visible definitions A_n∝φ^-2n and k_nm²∝φ^2n, their product is level-independent. An infinite sum over levels therefore needs a further decaying factor, finite cutoff, or different energy law.
+4. The energy contradiction in eq. (132) is verified in §9.3. Any finite-energy reformulation must add independently derived modal amplitudes/occupations or a stated finite cutoff; see §10.2.
 5. Recover the exact Fourier definitions and normalizations.
 6. Specify the Golden Resonance Operator's Hilbert space, domain, normalized basis, eigenvalues, and interaction terms. The source's §11 normalization freedom is not an independent state-selection rule.
 7. Derive coefficients 360, -2, 1 and factor 3 in (3φ)^-5 from independently specified geometry or dynamics. Numerical agreement with α^-1 is insufficient.
@@ -167,8 +167,8 @@ These tests validate the declared benchmark constructions. They do not prove tha
 
 ## References
 
-1. S. Pellis, *Fine-Structure Constant via the Golden Spheres Resonance* (11 September 2025), SSRN DOI [10.2139/ssrn.5473588](https://doi.org/10.2139/ssrn.5473588), 52-page preprint posted 2 October 2025. Source locations above are section/equation locators; PDF page numbers await direct inspection.
-2. Author-uploaded full-text transcription: [ResearchGate record](https://www.researchgate.net/publication/396140582_Fine-Structure_Constant_via_the_Golden_Spheres_Resonance). OCR omits displayed equation bodies in multiple locations.
+1. S. Pellis, *Fine-Structure Constant via the Golden Spheres Resonance* (11 September 2025), SSRN DOI [10.2139/ssrn.5473588](https://doi.org/10.2139/ssrn.5473588), 52-page preprint posted 2 October 2025. PDF page locators verified by direct inspection are recorded in §9.
+2. Author-uploaded full-text transcription: [ResearchGate record](https://www.researchgate.net/publication/396140582_Fine-Structure_Constant_via_the_Golden_Spheres_Resonance). The direct-PDF transcription in §9 supersedes OCR-only limitations for the equations listed there.
 3. Existing audit: [04_pellis_functions_golden_spheres_resonance.md](../collaborations/pellis/04_pellis_functions_golden_spheres_resonance.md). This new audit does not replace or overwrite it.
 
 
