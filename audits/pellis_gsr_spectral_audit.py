@@ -118,6 +118,16 @@ def audit(levels: int = 10) -> dict:
                 "alpha_physical_derivation": "OPEN"
             }
         },
+        "candidate_reformulation": {
+            "status": "MATHEMATICALLY_ADMISSIBLE_NOT_A_PHYSICAL_DERIVATION",
+            "source_operator_expectation_range": "(0, phi^(-1)]",
+            "inverse_operator": "K_phi=diag(phi^n), positive_unbounded",
+            "inverse_operator_quadratic_form_domain": "sum_n phi^n*|c_n|^2 < infinity",
+            "finite_energy_modal_condition": "sum_{n,m} m^2*|a_{n,m}|^2 < infinity",
+            "state_selection": "OPEN; no alpha-dependent fitting permitted",
+            "coefficient_sign_constraint": "block sums of squared moduli must be nonnegative",
+            "physical_alpha_derivation": "OPEN"
+        },
         "source": {
             "title": "Fine-Structure Constant via the Golden Spheres Resonance",
             "author": "Stergios Pellis",
