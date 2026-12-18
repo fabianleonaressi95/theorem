@@ -1,0 +1,969 @@
+import Mathlib
+
+universe u v
+
+/-
+  PAPPUS — FONDAZIONE SINTETICA
+  Configurazione standard e costruzioni canoniche.
+  Stato del teorema: OPEN.
+-/
+
+structure ProjectiveIncidence where
+  Point : Type u
+  Line : Type v
+  Inc : Point → Line → Prop
+
+namespace ProjectiveIncidence
+
+variable (G : ProjectiveIncidence.{u, v})
+
+def JoinExists : Prop :=
+  ∀ A B : G.Point, A ≠ B →
+    ∃ l : G.Line, G.Inc A l ∧ G.Inc B l
+
+def JoinUnique : Prop :=
+  ∀ A B : G.Point, A ≠ B →
+    ∀ l m : G.Line,
+      G.Inc A l → G.Inc B l →
+      G.Inc A m → G.Inc B m →
+      l = m
+
+def MeetExists : Prop :=
+  ∀ l m : G.Line, l ≠ m →
+    ∃ P : G.Point, G.Inc P l ∧ G.Inc P m
+
+def MeetUnique : Prop :=
+  ∀ l m : G.Line, l ≠ m →
+    ∀ P Q : G.Point,
+      G.Inc P l → G.Inc P m →
+      G.Inc Q l → G.Inc Q m →
+      P = Q
+
+def Nondegenerate : Prop :=
+  ∃ A B C D : G.Point,
+    A ≠ B ∧ A ≠ C ∧ A ≠ D ∧
+    B ≠ C ∧ B ≠ D ∧ C ≠ D ∧
+    ∀ line : G.Line,
+      ¬ (G.Inc A line ∧ G.Inc B line ∧ G.Inc C line) ∧
+      ¬ (G.Inc A line ∧ G.Inc B line ∧ G.Inc D line) ∧
+      ¬ (G.Inc A line ∧ G.Inc C line ∧ G.Inc D line) ∧
+      ¬ (G.Inc B line ∧ G.Inc C line ∧ G.Inc D line)
+
+def ProjectivePlane : Prop :=
+  G.JoinExists ∧ G.JoinUnique ∧
+  G.MeetExists ∧ G.MeetUnique ∧ G.Nondegenerate
+
+noncomputable def joinLine
+    (hJoin : G.JoinExists)
+    (A B : G.Point)
+    (hAB : A ≠ B) : G.Line :=
+  Classical.choose (hJoin A B hAB)
+
+theorem joinLine_left
+    (hJoin : G.JoinExists)
+    (A B : G.Point)
+    (hAB : A ≠ B) :
+    G.Inc A (joinLine G hJoin A B hAB) :=
+  (Classical.choose_spec (hJoin A B hAB)).1
+
+theorem joinLine_right
+    (hJoin : G.JoinExists)
+    (A B : G.Point)
+    (hAB : A ≠ B) :
+    G.Inc B (joinLine G hJoin A B hAB) :=
+  (Classical.choose_spec (hJoin A B hAB)).2
+
+
+/-- Ogni retta che contiene A e B coincide con la retta canonica AB. -/
+theorem joinLine_eq_of_inc
+    (hJoin : G.JoinExists)
+    (hUnique : G.JoinUnique)
+    (A B : G.Point)
+    (hAB : A ≠ B)
+    (l : G.Line)
+    (hA : G.Inc A l)
+    (hB : G.Inc B l) :
+    l = joinLine G hJoin A B hAB := by
+  apply hUnique A B hAB l (joinLine G hJoin A B hAB)
+  · exact hA
+  · exact hB
+  · exact joinLine_left G hJoin A B hAB
+  · exact joinLine_right G hJoin A B hAB
+
+noncomputable def meetPoint
+    (hMeet : G.MeetExists)
+    (l m : G.Line)
+    (hlm : l ≠ m) : G.Point :=
+  Classical.choose (hMeet l m hlm)
+
+theorem meetPoint_left
+    (hMeet : G.MeetExists)
+    (l m : G.Line)
+    (hlm : l ≠ m) :
+    G.Inc (meetPoint G hMeet l m hlm) l :=
+  (Classical.choose_spec (hMeet l m hlm)).1
+
+theorem meetPoint_right
+    (hMeet : G.MeetExists)
+    (l m : G.Line)
+    (hlm : l ≠ m) :
+    G.Inc (meetPoint G hMeet l m hlm) m :=
+  (Classical.choose_spec (hMeet l m hlm)).2
+
+
+/-- Ogni punto comune a due rette distinte coincide con la loro intersezione canonica. -/
+theorem meetPoint_eq_of_inc
+    (hMeet : G.MeetExists)
+    (hUnique : G.MeetUnique)
+    (l m : G.Line)
+    (hlm : l ≠ m)
+    (P : G.Point)
+    (hPl : G.Inc P l)
+    (hPm : G.Inc P m) :
+    P = meetPoint G hMeet l m hlm := by
+  apply hUnique l m hlm P (meetPoint G hMeet l m hlm)
+  · exact hPl
+  · exact hPm
+  · exact meetPoint_left G hMeet l m hlm
+  · exact meetPoint_right G hMeet l m hlm
+
+
+
+/--
+Trasferimento d'incidenza da una retta canonica AB a qualunque
+retta che contenga gli stessi due punti distinti A e B.
+-/
+theorem joinLine_inc_iff_of_inc
+    (hJoin : G.JoinExists)
+    (hUnique : G.JoinUnique)
+    (A B : G.Point)
+    (hAB : A ≠ B)
+    (l : G.Line)
+    (hA : G.Inc A l)
+    (hB : G.Inc B l)
+    (P : G.Point) :
+    G.Inc P (joinLine G hJoin A B hAB) ↔ G.Inc P l := by
+  have hEq :=
+    joinLine_eq_of_inc G hJoin hUnique A B hAB l hA hB
+  constructor
+  · intro hP
+    rw [← hEq] at hP
+    exact hP
+  · intro hP
+    rw [hEq] at hP
+    exact hP
+
+/--
+Trasferimento d'incidenza dal punto canonico l ∩ m a qualunque
+punto P che appartenga a entrambe le rette distinte.
+-/
+theorem meetPoint_inc_iff_of_common
+    (hMeet : G.MeetExists)
+    (hUnique : G.MeetUnique)
+    (l m : G.Line)
+    (hlm : l ≠ m)
+    (P : G.Point)
+    (hPl : G.Inc P l)
+    (hPm : G.Inc P m)
+    (n : G.Line) :
+    G.Inc P n ↔
+      G.Inc (meetPoint G hMeet l m hlm) n := by
+  have hEq :=
+    meetPoint_eq_of_inc G hMeet hUnique l m hlm P hPl hPm
+  constructor
+  · intro hPn
+    rw [hEq] at hPn
+    exact hPn
+  · intro hPn
+    rw [← hEq] at hPn
+    exact hPn
+
+end ProjectiveIncidence
+
+/-- Dati di base della configurazione standard di Pappo. -/
+structure PappusBase (G : ProjectiveIncidence.{u, v}) where
+  A : G.Point
+  B : G.Point
+  C : G.Point
+  Aprime : G.Point
+  Bprime : G.Point
+  Cprime : G.Point
+
+  l : G.Line
+  m : G.Line
+  base_distinct : l ≠ m
+
+  A_on_l : G.Inc A l
+  B_on_l : G.Inc B l
+  C_on_l : G.Inc C l
+
+  Aprime_on_m : G.Inc Aprime m
+  Bprime_on_m : G.Inc Bprime m
+  Cprime_on_m : G.Inc Cprime m
+
+  A_ne_B : A ≠ B
+  A_ne_C : A ≠ C
+  B_ne_C : B ≠ C
+
+  Aprime_ne_Bprime : Aprime ≠ Bprime
+  Aprime_ne_Cprime : Aprime ≠ Cprime
+  Bprime_ne_Cprime : Bprime ≠ Cprime
+
+  A_ne_Aprime : A ≠ Aprime
+  A_ne_Bprime : A ≠ Bprime
+  A_ne_Cprime : A ≠ Cprime
+  B_ne_Aprime : B ≠ Aprime
+  B_ne_Bprime : B ≠ Bprime
+  B_ne_Cprime : B ≠ Cprime
+  C_ne_Aprime : C ≠ Aprime
+  C_ne_Bprime : C ≠ Bprime
+  C_ne_Cprime : C ≠ Cprime
+
+namespace PappusBase
+
+variable {G : ProjectiveIncidence.{u, v}}
+
+/-- Le sei coppie di punti sono distinte: la configurazione è genuinamente a sei punti. -/
+theorem sixPointsPairwiseDistinct (cfg : PappusBase G) :
+    cfg.A ≠ cfg.B ∧ cfg.A ≠ cfg.C ∧ cfg.A ≠ cfg.Aprime ∧
+    cfg.A ≠ cfg.Bprime ∧ cfg.A ≠ cfg.Cprime ∧
+    cfg.B ≠ cfg.C ∧ cfg.B ≠ cfg.Aprime ∧
+    cfg.B ≠ cfg.Bprime ∧ cfg.B ≠ cfg.Cprime ∧
+    cfg.C ≠ cfg.Aprime ∧ cfg.C ≠ cfg.Bprime ∧
+    cfg.C ≠ cfg.Cprime ∧
+    cfg.Aprime ≠ cfg.Bprime ∧
+    cfg.Aprime ≠ cfg.Cprime ∧
+    cfg.Bprime ≠ cfg.Cprime := by
+  exact ⟨cfg.A_ne_B, cfg.A_ne_C, cfg.A_ne_Aprime,
+    cfg.A_ne_Bprime, cfg.A_ne_Cprime,
+    cfg.B_ne_C, cfg.B_ne_Aprime, cfg.B_ne_Bprime,
+    cfg.B_ne_Cprime, cfg.C_ne_Aprime, cfg.C_ne_Bprime,
+    cfg.C_ne_Cprime, cfg.Aprime_ne_Bprime,
+    cfg.Aprime_ne_Cprime, cfg.Bprime_ne_Cprime⟩
+
+end PappusBase
+
+namespace PappusBase
+
+variable {G : ProjectiveIncidence.{u, v}}
+
+noncomputable def ABprimeLine
+    (cfg : PappusBase G)
+    (hJoin : G.JoinExists) : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin
+    cfg.A cfg.Bprime cfg.A_ne_Bprime
+
+noncomputable def AprimeBLine
+    (cfg : PappusBase G)
+    (hJoin : G.JoinExists) : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin
+    cfg.Aprime cfg.B cfg.B_ne_Aprime.symm
+
+noncomputable def ACprimeLine
+    (cfg : PappusBase G)
+    (hJoin : G.JoinExists) : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin
+    cfg.A cfg.Cprime cfg.A_ne_Cprime
+
+noncomputable def AprimeCLine
+    (cfg : PappusBase G)
+    (hJoin : G.JoinExists) : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin
+    cfg.Aprime cfg.C cfg.C_ne_Aprime.symm
+
+noncomputable def BCprimeLine
+    (cfg : PappusBase G)
+    (hJoin : G.JoinExists) : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin
+    cfg.B cfg.Cprime cfg.B_ne_Cprime
+
+noncomputable def BprimeCLine
+    (cfg : PappusBase G)
+    (hJoin : G.JoinExists) : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin
+    cfg.Bprime cfg.C cfg.C_ne_Bprime.symm
+
+theorem ABprimeLine_left
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.A (cfg.ABprimeLine hJoin) :=
+  ProjectiveIncidence.joinLine_left G hJoin
+    cfg.A cfg.Bprime cfg.A_ne_Bprime
+
+theorem ABprimeLine_right
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.Bprime (cfg.ABprimeLine hJoin) :=
+  ProjectiveIncidence.joinLine_right G hJoin
+    cfg.A cfg.Bprime cfg.A_ne_Bprime
+
+theorem AprimeBLine_left
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.Aprime (cfg.AprimeBLine hJoin) :=
+  ProjectiveIncidence.joinLine_left G hJoin
+    cfg.Aprime cfg.B cfg.B_ne_Aprime.symm
+
+theorem AprimeBLine_right
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.B (cfg.AprimeBLine hJoin) :=
+  ProjectiveIncidence.joinLine_right G hJoin
+    cfg.Aprime cfg.B cfg.B_ne_Aprime.symm
+
+theorem ACprimeLine_left
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.A (cfg.ACprimeLine hJoin) :=
+  ProjectiveIncidence.joinLine_left G hJoin
+    cfg.A cfg.Cprime cfg.A_ne_Cprime
+
+theorem ACprimeLine_right
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.Cprime (cfg.ACprimeLine hJoin) :=
+  ProjectiveIncidence.joinLine_right G hJoin
+    cfg.A cfg.Cprime cfg.A_ne_Cprime
+
+theorem AprimeCLine_left
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.Aprime (cfg.AprimeCLine hJoin) :=
+  ProjectiveIncidence.joinLine_left G hJoin
+    cfg.Aprime cfg.C cfg.C_ne_Aprime.symm
+
+theorem AprimeCLine_right
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.C (cfg.AprimeCLine hJoin) :=
+  ProjectiveIncidence.joinLine_right G hJoin
+    cfg.Aprime cfg.C cfg.C_ne_Aprime.symm
+
+theorem BCprimeLine_left
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.B (cfg.BCprimeLine hJoin) :=
+  ProjectiveIncidence.joinLine_left G hJoin
+    cfg.B cfg.Cprime cfg.B_ne_Cprime
+
+theorem BCprimeLine_right
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.Cprime (cfg.BCprimeLine hJoin) :=
+  ProjectiveIncidence.joinLine_right G hJoin
+    cfg.B cfg.Cprime cfg.B_ne_Cprime
+
+theorem BprimeCLine_left
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.Bprime (cfg.BprimeCLine hJoin) :=
+  ProjectiveIncidence.joinLine_left G hJoin
+    cfg.Bprime cfg.C cfg.C_ne_Bprime.symm
+
+theorem BprimeCLine_right
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.C (cfg.BprimeCLine hJoin) :=
+  ProjectiveIncidence.joinLine_right G hJoin
+    cfg.Bprime cfg.C cfg.C_ne_Bprime.symm
+
+end PappusBase
+
+/-! =========================================================
+    PAPPUS — CONFIGURAZIONE CANONICA E ASSIOMA AGGIUNTIVO
+========================================================= -/
+
+namespace PappusConfiguration
+
+variable {G : ProjectiveIncidence.{u, v}}
+
+/--
+Configurazione di Pappo non degenere rispetto alle sei rette
+di congiungimento.
+
+Le disuguaglianze fra rette sono ipotesi esplicite: non vengono
+dedotte automaticamente dalla sola distinzione dei sei punti.
+-/
+structure Data
+    (G : ProjectiveIncidence.{u, v})
+    (hJoin : G.JoinExists) where
+
+  base : PappusBase G
+
+  ABprime_ne_AprimeB :
+    base.ABprimeLine hJoin ≠ base.AprimeBLine hJoin
+
+  ACprime_ne_AprimeC :
+    base.ACprimeLine hJoin ≠ base.AprimeCLine hJoin
+
+  BCprime_ne_BprimeC :
+    base.BCprimeLine hJoin ≠ base.BprimeCLine hJoin
+
+variable {hJoin : G.JoinExists}
+
+/-- Primo punto canonico: AB' ∩ A'B. -/
+noncomputable def X
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) : G.Point :=
+  ProjectiveIncidence.meetPoint G hMeet
+    (cfg.base.ABprimeLine hJoin)
+    (cfg.base.AprimeBLine hJoin)
+    cfg.ABprime_ne_AprimeB
+
+/-- Secondo punto canonico: AC' ∩ A'C. -/
+noncomputable def Y
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) : G.Point :=
+  ProjectiveIncidence.meetPoint G hMeet
+    (cfg.base.ACprimeLine hJoin)
+    (cfg.base.AprimeCLine hJoin)
+    cfg.ACprime_ne_AprimeC
+
+/-- Terzo punto canonico: BC' ∩ B'C. -/
+noncomputable def Z
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) : G.Point :=
+  ProjectiveIncidence.meetPoint G hMeet
+    (cfg.base.BCprimeLine hJoin)
+    (cfg.base.BprimeCLine hJoin)
+    cfg.BCprime_ne_BprimeC
+
+/-- Incidenza di X sulla retta AB'. -/
+theorem X_on_ABprime
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) :
+    G.Inc (X cfg hMeet) (cfg.base.ABprimeLine hJoin) :=
+  ProjectiveIncidence.meetPoint_left G hMeet
+    _ _ cfg.ABprime_ne_AprimeB
+
+/-- Incidenza di X sulla retta A'B. -/
+theorem X_on_AprimeB
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) :
+    G.Inc (X cfg hMeet) (cfg.base.AprimeBLine hJoin) :=
+  ProjectiveIncidence.meetPoint_right G hMeet
+    _ _ cfg.ABprime_ne_AprimeB
+
+/-- Incidenza di Y sulla retta AC'. -/
+theorem Y_on_ACprime
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) :
+    G.Inc (Y cfg hMeet) (cfg.base.ACprimeLine hJoin) :=
+  ProjectiveIncidence.meetPoint_left G hMeet
+    _ _ cfg.ACprime_ne_AprimeC
+
+/-- Incidenza di Y sulla retta A'C. -/
+theorem Y_on_AprimeC
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) :
+    G.Inc (Y cfg hMeet) (cfg.base.AprimeCLine hJoin) :=
+  ProjectiveIncidence.meetPoint_right G hMeet
+    _ _ cfg.ACprime_ne_AprimeC
+
+/-- Incidenza di Z sulla retta BC'. -/
+theorem Z_on_BCprime
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) :
+    G.Inc (Z cfg hMeet) (cfg.base.BCprimeLine hJoin) :=
+  ProjectiveIncidence.meetPoint_left G hMeet
+    _ _ cfg.BCprime_ne_BprimeC
+
+/-- Incidenza di Z sulla retta B'C. -/
+theorem Z_on_BprimeC
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) :
+    G.Inc (Z cfg hMeet) (cfg.base.BprimeCLine hJoin) :=
+  ProjectiveIncidence.meetPoint_right G hMeet
+    _ _ cfg.BCprime_ne_BprimeC
+
+/-- I tre punti canonici sono collineari. -/
+def Collinear
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) : Prop :=
+  ∃ n : G.Line,
+    G.Inc (X cfg hMeet) n ∧
+    G.Inc (Y cfg hMeet) n ∧
+    G.Inc (Z cfg hMeet) n
+
+end PappusConfiguration
+
+namespace ProjectiveIncidence
+
+/--
+Proprietà di Pappo: è un'assunzione aggiuntiva rispetto
+agli assiomi di piano proiettivo.
+-/
+def PappusTheorem
+    (G : ProjectiveIncidence.{u, v}) : Prop :=
+  ∀ (hJoin : G.JoinExists),
+    ∀ (hMeet : G.MeetExists),
+      ∀ cfg : PappusConfiguration.Data G hJoin,
+        PappusConfiguration.Collinear cfg hMeet
+
+/--
+Un piano proiettivo pappiano: struttura di piano proiettivo
+più la proprietà di Pappo.
+-/
+structure PappianProjectivePlane
+    (G : ProjectiveIncidence.{u, v}) where
+
+  projective : G.ProjectivePlane
+
+  pappus : G.PappusTheorem
+
+/-- Pappo si applica direttamente a una configurazione valida. -/
+theorem pappus_collinearity
+    (G : ProjectiveIncidence.{u, v})
+    (P : PappianProjectivePlane G)
+    (hJoin : G.JoinExists)
+    (hMeet : G.MeetExists)
+    (cfg : PappusConfiguration.Data G hJoin) :
+    PappusConfiguration.Collinear cfg hMeet :=
+  P.pappus hJoin hMeet cfg
+
+end ProjectiveIncidence
+
+
+/-! =========================================================
+    DESARGUES — CONFIGURAZIONE SINTETICA
+========================================================= -/
+
+namespace DesarguesConfiguration
+
+variable {G : ProjectiveIncidence.{u, v}}
+variable {hJoin : G.JoinExists}
+variable {hMeet : G.MeetExists}
+
+/--
+Dati di una configurazione di Desargues.
+I triangoli (A,B,C) e (A',B',C') sono prospettivi da O:
+le tre rette AA', BB', CC' passano per O.
+Le intersezioni dei lati corrispondenti sono definite solo quando
+le rispettive rette sono distinte; tali condizioni sono esplicite.
+-/
+structure Data
+    (G : ProjectiveIncidence.{u, v})
+    (hJoin : G.JoinExists)
+    (hMeet : G.MeetExists) where
+
+  A : G.Point
+  B : G.Point
+  C : G.Point
+  Aprime : G.Point
+  Bprime : G.Point
+  Cprime : G.Point
+  O : G.Point
+
+  A_ne_B : A ≠ B
+  A_ne_C : A ≠ C
+  B_ne_C : B ≠ C
+  Aprime_ne_Bprime : Aprime ≠ Bprime
+  Aprime_ne_Cprime : Aprime ≠ Cprime
+  Bprime_ne_Cprime : Bprime ≠ Cprime
+
+  A_ne_Aprime : A ≠ Aprime
+  B_ne_Bprime : B ≠ Bprime
+  C_ne_Cprime : C ≠ Cprime
+
+  AB_ne_AprimeBprime :
+    ProjectiveIncidence.joinLine G hJoin A B A_ne_B ≠
+    ProjectiveIncidence.joinLine G hJoin Aprime Bprime Aprime_ne_Bprime
+
+  AC_ne_AprimeCprime :
+    ProjectiveIncidence.joinLine G hJoin A C A_ne_C ≠
+    ProjectiveIncidence.joinLine G hJoin Aprime Cprime Aprime_ne_Cprime
+
+  BC_ne_BprimeCprime :
+    ProjectiveIncidence.joinLine G hJoin B C B_ne_C ≠
+    ProjectiveIncidence.joinLine G hJoin Bprime Cprime Bprime_ne_Cprime
+
+  center_on_AAprime :
+    G.Inc O (ProjectiveIncidence.joinLine G hJoin A Aprime A_ne_Aprime)
+
+  center_on_BBprime :
+    G.Inc O (ProjectiveIncidence.joinLine G hJoin B Bprime B_ne_Bprime)
+
+  center_on_CCprime :
+    G.Inc O (ProjectiveIncidence.joinLine G hJoin C Cprime C_ne_Cprime)
+
+/-- Intersezione dei lati AB e A'B'. -/
+noncomputable def X
+    (cfg : Data G hJoin hMeet) : G.Point :=
+  ProjectiveIncidence.meetPoint G hMeet
+    (ProjectiveIncidence.joinLine G hJoin cfg.A cfg.B cfg.A_ne_B)
+    (ProjectiveIncidence.joinLine G hJoin cfg.Aprime cfg.Bprime cfg.Aprime_ne_Bprime)
+    cfg.AB_ne_AprimeBprime
+
+/-- Intersezione dei lati AC e A'C'. -/
+noncomputable def Y
+    (cfg : Data G hJoin hMeet) : G.Point :=
+  ProjectiveIncidence.meetPoint G hMeet
+    (ProjectiveIncidence.joinLine G hJoin cfg.A cfg.C cfg.A_ne_C)
+    (ProjectiveIncidence.joinLine G hJoin cfg.Aprime cfg.Cprime cfg.Aprime_ne_Cprime)
+    cfg.AC_ne_AprimeCprime
+
+/-- Intersezione dei lati BC e B'C'. -/
+noncomputable def Z
+    (cfg : Data G hJoin hMeet) : G.Point :=
+  ProjectiveIncidence.meetPoint G hMeet
+    (ProjectiveIncidence.joinLine G hJoin cfg.B cfg.C cfg.B_ne_C)
+    (ProjectiveIncidence.joinLine G hJoin cfg.Bprime cfg.Cprime cfg.Bprime_ne_Cprime)
+    cfg.BC_ne_BprimeCprime
+
+/-! Incidenze canoniche dei tre punti di intersezione. -/
+
+/-- X appartiene al lato AB. -/
+theorem X_on_AB (cfg : Data G hJoin hMeet) :
+    G.Inc (X cfg)
+      (ProjectiveIncidence.joinLine G hJoin cfg.A cfg.B cfg.A_ne_B) :=
+  ProjectiveIncidence.meetPoint_left G hMeet _ _
+    cfg.AB_ne_AprimeBprime
+
+/-- X appartiene al lato A'B'. -/
+theorem X_on_AprimeBprime (cfg : Data G hJoin hMeet) :
+    G.Inc (X cfg)
+      (ProjectiveIncidence.joinLine G hJoin cfg.Aprime cfg.Bprime
+        cfg.Aprime_ne_Bprime) :=
+  ProjectiveIncidence.meetPoint_right G hMeet _ _
+    cfg.AB_ne_AprimeBprime
+
+
+/--
+Ogni punto comune ai lati AB e A'B' coincide
+con il punto canonico X.
+-/
+theorem X_eq_of_inc
+    (cfg : Data G hJoin hMeet)
+    (hMeetUnique : G.MeetUnique)
+    (P : G.Point)
+    (hP_AB :
+      G.Inc P
+        (ProjectiveIncidence.joinLine G hJoin
+          cfg.A cfg.B cfg.A_ne_B))
+    (hP_AprimeBprime :
+      G.Inc P
+        (ProjectiveIncidence.joinLine G hJoin
+          cfg.Aprime cfg.Bprime cfg.Aprime_ne_Bprime)) :
+    P = X cfg := by
+  simpa [X] using
+    (ProjectiveIncidence.meetPoint_eq_of_inc
+      G hMeet hMeetUnique
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.A cfg.B cfg.A_ne_B)
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.Aprime cfg.Bprime cfg.Aprime_ne_Bprime)
+      cfg.AB_ne_AprimeBprime
+      P hP_AB hP_AprimeBprime)
+
+/-- Y appartiene al lato AC. -/
+theorem Y_on_AC (cfg : Data G hJoin hMeet) :
+    G.Inc (Y cfg)
+      (ProjectiveIncidence.joinLine G hJoin cfg.A cfg.C cfg.A_ne_C) :=
+  ProjectiveIncidence.meetPoint_left G hMeet _ _
+    cfg.AC_ne_AprimeCprime
+
+/-- Y appartiene al lato A'C'. -/
+theorem Y_on_AprimeCprime (cfg : Data G hJoin hMeet) :
+    G.Inc (Y cfg)
+      (ProjectiveIncidence.joinLine G hJoin cfg.Aprime cfg.Cprime
+        cfg.Aprime_ne_Cprime) :=
+  ProjectiveIncidence.meetPoint_right G hMeet _ _
+    cfg.AC_ne_AprimeCprime
+
+/-- Z appartiene al lato BC. -/
+theorem Z_on_BC (cfg : Data G hJoin hMeet) :
+    G.Inc (Z cfg)
+      (ProjectiveIncidence.joinLine G hJoin cfg.B cfg.C cfg.B_ne_C) :=
+  ProjectiveIncidence.meetPoint_left G hMeet _ _
+    cfg.BC_ne_BprimeCprime
+
+/-- Z appartiene al lato B'C'. -/
+theorem Z_on_BprimeCprime (cfg : Data G hJoin hMeet) :
+    G.Inc (Z cfg)
+      (ProjectiveIncidence.joinLine G hJoin cfg.Bprime cfg.Cprime
+        cfg.Bprime_ne_Cprime) :=
+  ProjectiveIncidence.meetPoint_right G hMeet _ _
+    cfg.BC_ne_BprimeCprime
+
+/-! Incidenze dei vertici e del centro sulle rette di prospettività. -/
+
+/-- A appartiene alla retta AA'. -/
+theorem A_on_Aprime (cfg : Data G hJoin hMeet) :
+    G.Inc cfg.A
+      (ProjectiveIncidence.joinLine G hJoin cfg.A cfg.Aprime cfg.A_ne_Aprime) :=
+  ProjectiveIncidence.joinLine_left G hJoin
+    cfg.A cfg.Aprime cfg.A_ne_Aprime
+
+/-- B appartiene alla retta BB'. -/
+theorem B_on_Bprime (cfg : Data G hJoin hMeet) :
+    G.Inc cfg.B
+      (ProjectiveIncidence.joinLine G hJoin cfg.B cfg.Bprime cfg.B_ne_Bprime) :=
+  ProjectiveIncidence.joinLine_left G hJoin
+    cfg.B cfg.Bprime cfg.B_ne_Bprime
+
+/-- C appartiene alla retta CC'. -/
+theorem C_on_Cprime (cfg : Data G hJoin hMeet) :
+    G.Inc cfg.C
+      (ProjectiveIncidence.joinLine G hJoin cfg.C cfg.Cprime cfg.C_ne_Cprime) :=
+  ProjectiveIncidence.joinLine_left G hJoin
+    cfg.C cfg.Cprime cfg.C_ne_Cprime
+
+/-- Il centro O appartiene alla retta AA'. -/
+theorem O_on_AAprime (cfg : Data G hJoin hMeet) :
+    G.Inc cfg.O
+      (ProjectiveIncidence.joinLine G hJoin cfg.A cfg.Aprime cfg.A_ne_Aprime) :=
+  cfg.center_on_AAprime
+
+/-- Il centro O appartiene alla retta BB'. -/
+theorem O_on_BBprime (cfg : Data G hJoin hMeet) :
+    G.Inc cfg.O
+      (ProjectiveIncidence.joinLine G hJoin cfg.B cfg.Bprime cfg.B_ne_Bprime) :=
+  cfg.center_on_BBprime
+
+/-- Il centro O appartiene alla retta CC'. -/
+theorem O_on_CCprime (cfg : Data G hJoin hMeet) :
+    G.Inc cfg.O
+      (ProjectiveIncidence.joinLine G hJoin cfg.C cfg.Cprime cfg.C_ne_Cprime) :=
+  cfg.center_on_CCprime
+
+
+/-! Unicità del centro, quando le rette di prospettività considerate
+    sono distinte. La distinzione è esplicita: non segue dai soli dati
+    della configurazione. -/
+
+/-- Ogni punto comune alle rette AA' e BB' coincide con O,
+    se tali rette sono distinte e vale l'unicità delle intersezioni. -/
+theorem center_unique_from_AA_BB
+    (cfg : Data G hJoin hMeet)
+    (hMeetUnique : G.MeetUnique)
+    (hAA_ne_BB :
+      ProjectiveIncidence.joinLine G hJoin
+        cfg.A cfg.Aprime cfg.A_ne_Aprime ≠
+      ProjectiveIncidence.joinLine G hJoin
+        cfg.B cfg.Bprime cfg.B_ne_Bprime)
+    (P : G.Point)
+    (hP_AA :
+      G.Inc P
+        (ProjectiveIncidence.joinLine G hJoin
+          cfg.A cfg.Aprime cfg.A_ne_Aprime))
+    (hP_BB :
+      G.Inc P
+        (ProjectiveIncidence.joinLine G hJoin
+          cfg.B cfg.Bprime cfg.B_ne_Bprime)) :
+    P = cfg.O := by
+  have hP :=
+    ProjectiveIncidence.meetPoint_eq_of_inc
+      G hMeet hMeetUnique
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.A cfg.Aprime cfg.A_ne_Aprime)
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.B cfg.Bprime cfg.B_ne_Bprime)
+      hAA_ne_BB P hP_AA hP_BB
+  have hO :=
+    ProjectiveIncidence.meetPoint_eq_of_inc
+      G hMeet hMeetUnique
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.A cfg.Aprime cfg.A_ne_Aprime)
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.B cfg.Bprime cfg.B_ne_Bprime)
+      hAA_ne_BB cfg.O
+      cfg.center_on_AAprime cfg.center_on_BBprime
+  exact hP.trans hO.symm
+
+/-- Versione simmetrica: le rette AA' e CC' determinano O. -/
+theorem center_unique_from_AA_CC
+    (cfg : Data G hJoin hMeet)
+    (hMeetUnique : G.MeetUnique)
+    (hAA_ne_CC :
+      ProjectiveIncidence.joinLine G hJoin
+        cfg.A cfg.Aprime cfg.A_ne_Aprime ≠
+      ProjectiveIncidence.joinLine G hJoin
+        cfg.C cfg.Cprime cfg.C_ne_Cprime)
+    (P : G.Point)
+    (hP_AA :
+      G.Inc P
+        (ProjectiveIncidence.joinLine G hJoin
+          cfg.A cfg.Aprime cfg.A_ne_Aprime))
+    (hP_CC :
+      G.Inc P
+        (ProjectiveIncidence.joinLine G hJoin
+          cfg.C cfg.Cprime cfg.C_ne_Cprime)) :
+    P = cfg.O := by
+  have hP :=
+    ProjectiveIncidence.meetPoint_eq_of_inc
+      G hMeet hMeetUnique
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.A cfg.Aprime cfg.A_ne_Aprime)
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.C cfg.Cprime cfg.C_ne_Cprime)
+      hAA_ne_CC P hP_AA hP_CC
+  have hO :=
+    ProjectiveIncidence.meetPoint_eq_of_inc
+      G hMeet hMeetUnique
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.A cfg.Aprime cfg.A_ne_Aprime)
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.C cfg.Cprime cfg.C_ne_Cprime)
+      hAA_ne_CC cfg.O
+      cfg.center_on_AAprime cfg.center_on_CCprime
+  exact hP.trans hO.symm
+
+/-- Versione simmetrica: le rette BB' e CC' determinano O. -/
+theorem center_unique_from_BB_CC
+    (cfg : Data G hJoin hMeet)
+    (hMeetUnique : G.MeetUnique)
+    (hBB_ne_CC :
+      ProjectiveIncidence.joinLine G hJoin
+        cfg.B cfg.Bprime cfg.B_ne_Bprime ≠
+      ProjectiveIncidence.joinLine G hJoin
+        cfg.C cfg.Cprime cfg.C_ne_Cprime)
+    (P : G.Point)
+    (hP_BB :
+      G.Inc P
+        (ProjectiveIncidence.joinLine G hJoin
+          cfg.B cfg.Bprime cfg.B_ne_Bprime))
+    (hP_CC :
+      G.Inc P
+        (ProjectiveIncidence.joinLine G hJoin
+          cfg.C cfg.Cprime cfg.C_ne_Cprime)) :
+    P = cfg.O := by
+  have hP :=
+    ProjectiveIncidence.meetPoint_eq_of_inc
+      G hMeet hMeetUnique
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.B cfg.Bprime cfg.B_ne_Bprime)
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.C cfg.Cprime cfg.C_ne_Cprime)
+      hBB_ne_CC P hP_BB hP_CC
+  have hO :=
+    ProjectiveIncidence.meetPoint_eq_of_inc
+      G hMeet hMeetUnique
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.B cfg.Bprime cfg.B_ne_Bprime)
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.C cfg.Cprime cfg.C_ne_Cprime)
+      hBB_ne_CC cfg.O
+      cfg.center_on_BBprime cfg.center_on_CCprime
+  exact hP.trans hO.symm
+
+/-- I tre punti d'intersezione dei lati corrispondenti sono collineari. -/
+def Collinear (cfg : Data G hJoin hMeet) : Prop :=
+  ∃ axis : G.Line,
+    G.Inc (X cfg) axis ∧
+    G.Inc (Y cfg) axis ∧
+    G.Inc (Z cfg) axis
+
+end DesarguesConfiguration
+
+namespace ProjectiveIncidence
+
+/--
+Proprietà di Desargues nella forma prospettiva-da-un-punto:
+se due triangoli sono prospettivi da O, le intersezioni dei lati
+corrispondenti sono collineari.
+-/
+def DesarguesTheorem
+    (G : ProjectiveIncidence.{u, v}) : Prop :=
+  ∀ (hJoin : G.JoinExists) (hMeet : G.MeetExists),
+    ∀ cfg : DesarguesConfiguration.Data G hJoin hMeet,
+      DesarguesConfiguration.Collinear cfg
+
+/--
+Enunciato-obiettivo di Hessenberg nella forma corretta:
+in un piano proiettivo, la proprietà di Pappo implica quella
+di Desargues. La dimostrazione sintetica resta OPEN.
+-/
+def PappusImpliesDesargues (G : ProjectiveIncidence.{u, v}) : Prop :=
+  G.ProjectivePlane → G.PappusTheorem → G.DesarguesTheorem
+
+/--
+Applicazione esplicita dell'implicazione di Hessenberg.
+Questo lemma usa l'implicazione come ipotesi: non ne dimostra
+ancora la validità, che resta OPEN.
+-/
+theorem pappus_implies_desargues_statement
+    (G : ProjectiveIncidence.{u, v})
+    (hPlane : G.ProjectivePlane)
+    (hPappus : G.PappusTheorem)
+    (hImp : G.PappusImpliesDesargues) :
+    G.DesarguesTheorem :=
+  hImp hPlane hPappus
+
+/--
+Versione packaged del passaggio di Hessenberg per una struttura
+PappianProjectivePlane. La dipendenza dall'implicazione resta
+esplicita: questa costruzione non prova da sola Hessenberg.
+-/
+theorem pappianProjectivePlane_desargues
+    (G : ProjectiveIncidence.{u, v})
+    (P : PappianProjectivePlane G)
+    (hImp : G.PappusImpliesDesargues) :
+    G.DesarguesTheorem :=
+  hImp P.projective P.pappus
+
+end ProjectiveIncidence
+
+/-!
+# Hessenberg reduction: Pappus to Desargues
+
+This module isolates the geometric construction still needed for a
+synthetic proof of Hessenberg's theorem.
+
+A reduction must turn every perspective Desargues configuration into
+a Pappus configuration, and must prove that the resulting Pappus
+collinearity yields the required Desargues collinearity.
+
+No such reduction is postulated as an axiom, and no proof of
+Hessenberg is claimed here.
+-/
+
+universe u v
+
+namespace HessenbergReduction
+
+open ProjectiveIncidence
+
+/--
+The missing geometric bridge.
+
+For each Desargues configuration, construct a Pappus configuration.
+The preservation field states that collinearity of the three Pappus
+intersection points implies collinearity of the three Desargues
+intersection points.
+
+This structure is a proof obligation, not an assumed instance.
+-/
+structure PappusReduction
+    (G : ProjectiveIncidence.{u, v})
+    (hJoin : G.JoinExists)
+    (hMeet : G.MeetExists) where
+
+  toPappus :
+    DesarguesConfiguration.Data G hJoin hMeet →
+      PappusConfiguration.Data G hJoin
+
+  collinear_of_pappus :
+    ∀ cfg : DesarguesConfiguration.Data G hJoin hMeet,
+      PappusConfiguration.Collinear (toPappus cfg) hMeet →
+        DesarguesConfiguration.Collinear cfg
+
+/--
+Conditional Hessenberg step.
+
+Once the geometric reduction is constructed, Pappus collinearity
+immediately supplies Desargues collinearity for every configuration.
+-/
+theorem desargues_of_pappus
+    (G : ProjectiveIncidence.{u, v})
+    (hJoin : G.JoinExists)
+    (hMeet : G.MeetExists)
+    (hPappus : G.PappusTheorem)
+    (R : PappusReduction G hJoin hMeet) :
+    ∀ cfg : DesarguesConfiguration.Data G hJoin hMeet,
+      DesarguesConfiguration.Collinear cfg := by
+  intro cfg
+  apply R.collinear_of_pappus cfg
+  exact hPappus hJoin hMeet (R.toPappus cfg)
+
+/--
+The remaining theorem-level obligation for Hessenberg in this
+formalization: construct PappusReduction from the projective-plane
+and Pappus hypotheses. This proposition is deliberately not proved
+in this module.
+-/
+def HessenbergReductionObligation
+    (G : ProjectiveIncidence.{u, v}) : Prop :=
+  ∀ (hJoin : G.JoinExists) (hMeet : G.MeetExists),
+    G.ProjectivePlane →
+    G.PappusTheorem →
+    Nonempty (PappusReduction G hJoin hMeet)
+
+end HessenbergReduction
