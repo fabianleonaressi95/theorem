@@ -1,5 +1,5 @@
 from scripts.audit_q6_kitaev_balanced_boundary_family import (
-    S_VALUES, audit, audit_case, boundary_sets, selected_coordinates,
+    S_VALUES, audit, audit_case, boundary_sets,
 )
 
 
@@ -48,6 +48,13 @@ def test_fiber_formula_matches_all_computed_cases():
         assert case["css"]["dX"] == case["predicted_formula"]["dX"]
         assert case["css"]["dZ"] == case["predicted_formula"]["dZ"]
         assert case["css"]["distance"] == case["predicted_formula"]["distance"]
+
+
+def test_relative_euler_characteristic_is_minus_one():
+    for s in S_VALUES:
+        counts = audit_case(s)["relative_cell_counts"]
+        euler = sum((-1) ** k * counts[str(k)] for k in range(7))
+        assert euler == -1
 
 
 def test_physical_encoding_remains_open():
