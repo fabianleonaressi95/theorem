@@ -238,40 +238,32 @@ This extension reuses the original carrier `U` and the original
 predicate `Point`. It does not introduce a second point type and
 does not assert that any line exists or that any two points are distinct.
 
-The line predicate and incidence relation are additional vocabulary.
-Geometric incidence axioms, if adopted later, must be stated separately.
+The line predicate and incidence relation are explicit parameters.
+No bundled structure is introduced, so this extension does not impose
+an additional universe level on the foundational carrier.
 -/
 
 /-- The incidence point carrier is the same nonempty point set. -/
 theorem pointCarrier_nonempty : Nonempty PointCarrier :=
   pointSet_nonempty
 
-/--
-An incidence vocabulary extending the original language.
-Both lines and points remain objects of the same original universe U.
--/
-structure IncidenceVocabulary where
-  /-- Primitive predicate selecting line-objects inside U. -/
-  Line : U → Prop
-  /-- Primitive incidence relation on objects of U. -/
-  Incident : U → U → Prop
-
 /-- Line-objects, represented as a subtype of the same universe U. -/
-abbrev LineCarrier (V : IncidenceVocabulary) : Type u :=
-  {l : U // V.Line l}
+abbrev LineCarrier (Line : U → Prop) : Type u :=
+  {l : U // Line l}
 
 /-- Incidence restricted to the point and line carriers. -/
-def Incides (V : IncidenceVocabulary)
-    (p : PointCarrier) (l : LineCarrier V) : Prop :=
-  V.Incident p.1 l.1
+def Incides (Incident : U → U → Prop)
+    (p : PointCarrier) (l : LineCarrier Line) : Prop :=
+  Incident p.1 l.1
 
 /--
-The vocabulary alone gives no line-existence theorem.
-This declaration merely records the type of the incidence relation.
+Given a line predicate and an incidence relation, this theorem records
+the typing of incidence. It asserts neither line existence nor incidence.
 -/
-theorem incidence_is_well_typed (V : IncidenceVocabulary)
-    (p : PointCarrier) (l : LineCarrier V) :
-    Incides V p l ↔ V.Incident p.1 l.1 :=
+theorem incidence_is_well_typed
+    (Line : U → Prop) (Incident : U → U → Prop)
+    (p : PointCarrier) (l : LineCarrier Line) :
+    Incides Incident p l ↔ Incident p.1 l.1 :=
   Iff.rfl
 
 /-!
