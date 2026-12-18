@@ -148,12 +148,12 @@ def ScalarCarrier {P : Plane} (A : CoordinateAxis P) :=
 /-- The chosen zero point belongs to the scalar carrier. -/
 def scalarZero {P : Plane} (A : CoordinateAxis P) :
     ScalarCarrier A :=
-  ⟨A.zero, A.zero_on_line, A.infinity_ne_zero.symm⟩
+  ⟨A.zero, ⟨A.zero_on_line, A.infinity_ne_zero.symm⟩⟩
 
 /-- The chosen unit point belongs to the scalar carrier. -/
 def scalarOne {P : Plane} (A : CoordinateAxis P) :
     ScalarCarrier A :=
-  ⟨A.one, A.one_on_line, A.infinity_ne_one.symm⟩
+  ⟨A.one, ⟨A.one_on_line, A.infinity_ne_one.symm⟩⟩
 
 /-- The zero and one coordinate points are distinct. -/
 theorem scalarZero_ne_scalarOne {P : Plane} (A : CoordinateAxis P) :
