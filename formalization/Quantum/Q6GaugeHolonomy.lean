@@ -79,4 +79,26 @@ theorem flat_gauge_invariant
   rw [hflat v i j hij]
   simp
 
+/-- A class function is invariant under conjugation. -/
+def IsConjugationInvariant
+    (G : Type*) [Group G]
+    (α : Type*)
+    (F : G → α) : Prop :=
+  ∀ a x : G, F (a * x * a⁻¹) = F x
+
+/-- Class functions of plaquette holonomy are gauge-invariant. -/
+theorem gauge_observable_invariant
+    (G : Type*) [Group G]
+    (α : Type*)
+    (F : G → α)
+    (hF : IsConjugationInvariant G α F)
+    (g : GaugeField G)
+    (U : Connection G)
+    (v : Vertex)
+    (i j : Coordinate) :
+    F (plaquetteHolonomy (gaugeTransform g U) v i j) =
+      F (plaquetteHolonomy U v i j) := by
+  rw [plaquette_gauge_covariance]
+  exact hF (g v) (plaquetteHolonomy U v i j)
+
 end Q6Gauge
