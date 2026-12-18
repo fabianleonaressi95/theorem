@@ -1,9 +1,20 @@
 import unittest
+import json
+from pathlib import Path
 from decimal import Decimal
-from audits.pellis_gsr_spectral_audit import audit, PHI, PI, ball_l0_dirichlet_fourier
+from audits.pellis_gsr_spectral_audit import audit, PHI, PI, ball_l0_dirichlet_fourier, reproducibility_manifest
 
 
 class TestPellisGSRSpectralAudit(unittest.TestCase):
+    def test_decimal_pi_and_sine_do_not_use_binary_float(self):
+        self.assertEqual(str(PI), "3.1415926535897932384626433832795028841971693993751")
+        value = ball_l0_dirichlet_fourier(PI / Decimal(2), Decimal(1))
+        self.assertTrue(value.is_finite())
+
+    def test_committed_manifest_matches_regenerated_audit(self):
+        path = Path(__file__).parents[1] / "audits" / "data" / "pellis_gsr_spectral_audit.json"
+        committed = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(committed, reproducibility_manifest(audit()))
     def test_ten_shells_require_eleven_radii(self):
         report = audit(10)
         self.assertEqual(len(report["rows"]), 10)
