@@ -2,12 +2,50 @@ import Mathlib
 
 namespace HilbertGeometry
 
-/-- Struttura geometrica di base. -/
+/-- Piano geometrico con relazione di separazione rispetto alle rette. -/
 structure HilbertPlane : Type 2 where
   Point : Type
   Line : Type
   on : Point → Line → Prop
   bet : Point → Point → Point → Prop
+
+  /-- A e B appartengono allo stesso lato della retta l. -/
+  sameSide : Line → Point → Point → Prop
+
+  /-- Punti dello stesso lato non appartengono alla retta. -/
+  sameSide_off_left :
+    ∀ (l : Line) (A B : Point),
+      sameSide l A B → ¬ on A l
+
+  sameSide_off_right :
+    ∀ (l : Line) (A B : Point),
+      sameSide l A B → ¬ on B l
+
+  /-- Riflessività sui punti esterni alla retta. -/
+  sameSide_refl :
+    ∀ (l : Line) (A : Point),
+      ¬ on A l → sameSide l A A
+
+  /-- Simmetria della relazione di stesso lato. -/
+  sameSide_symm :
+    ∀ (l : Line) (A B : Point),
+      sameSide l A B → sameSide l B A
+
+  /-- Transitività della relazione di stesso lato. -/
+  sameSide_trans :
+    ∀ (l : Line) (A B C : Point),
+      sameSide l A B →
+      sameSide l B C →
+      sameSide l A C
+
+  /-- Separazione: punti esterni su lati opposti
+      hanno un punto del segmento sulla retta. -/
+  line_separation :
+    ∀ (l : Line) (A B : Point),
+      ¬ on A l →
+      ¬ on B l →
+      ¬ sameSide l A B →
+      ∃ X : Point, bet A X B ∧ on X l
 
 /-- Tre punti sono collineari. -/
 def Col (G : HilbertPlane)
@@ -20,7 +58,7 @@ def Ray (G : HilbertPlane)
     (P Q X : G.Point) : Prop :=
   X = P ∨ X = Q ∨ G.bet P Q X
 
-/-- Assiomi di congruenza dei segmenti e degli angoli. -/
+/-- Congruenza dei segmenti e degli angoli. -/
 structure HilbertCongruence (G : HilbertPlane) : Type 2 where
 
   segCong :
@@ -37,18 +75,15 @@ structure HilbertCongruence (G : HilbertPlane) : Type 2 where
       ∃! X : G.Point,
         Ray G P Q X ∧ segCong A B P X
 
-  /-- Congruenza riflessiva dei segmenti. -/
   segment_refl :
     ∀ A B : G.Point,
       segCong A B A B
 
-  /-- Simmetria della congruenza dei segmenti. -/
   segment_symm :
     ∀ A B C D : G.Point,
       segCong A B C D →
       segCong C D A B
 
-  /-- Transitività della congruenza dei segmenti. -/
   segment_trans :
     ∀ A B C D E F : G.Point,
       segCong A B C D →
@@ -64,7 +99,7 @@ structure HilbertCongruence (G : HilbertPlane) : Type 2 where
       segCong B C E F →
       segCong A C D F
 
-  /-- SAS: congruenza dei triangoli per due lati e angolo compreso. -/
+  /-- SAS come campo assiomatico autonomo. -/
   SAS :
     ∀ A B C D E F : G.Point,
       ¬ Col G A B C →
@@ -75,12 +110,12 @@ structure HilbertCongruence (G : HilbertPlane) : Type 2 where
       angleCong A B C D E F ∧
       angleCong A C B D F E
 
-/-- Insieme dei punti della semiretta di origine O passante per Q. -/
+/-- Semiretta come insieme di punti. -/
 def raySet (G : HilbertPlane)
     (O Q : G.Point) : G.Point → Prop :=
   fun X => X = O ∨ X = Q ∨ G.bet O Q X
 
-/-- Una semiretta contenuta in una retta. -/
+/-- Semiretta contenuta in una retta. -/
 def IsRayOn (G : HilbertPlane)
     (O : G.Point) (l : G.Line)
     (r : G.Point → Prop) : Prop :=
@@ -92,20 +127,36 @@ def IsRayOn (G : HilbertPlane)
     (∀ X : G.Point,
       G.bet O Q X → G.on X l)
 
+/-- Un insieme S è uno dei due semipiani delimitati da l.
+    Il punto A determina quale dei due lati viene scelto. -/
+def sideOfLine (G : HilbertPlane)
+    (l : G.Line) (S : G.Point → Prop) : Prop :=
+  ∃ A : G.Point,
+    ¬ G.on A l ∧
+    ∀ X : G.Point,
+      S X ↔
+        (¬ G.on X l ∧ G.sameSide l A X)
+
+/-- Punti interni all'angolo convesso individuato da due semirette.
+    L'interno è l'intersezione dei due semipiani contenenti
+    ciascuna semiretta rispetto alla retta dell'altra. -/
+def angleInterior (G : HilbertPlane)
+    (O : G.Point)
+    (h k : G.Point → Prop)
+    (X : G.Point) : Prop :=
+  ∃ (l₁ l₂ : G.Line) (Q₁ Q₂ : G.Point),
+    IsRayOn G O l₁ h ∧
+    IsRayOn G O l₂ k ∧
+    G.on Q₁ l₁ ∧
+    G.on Q₂ l₂ ∧
+    ¬ G.on Q₂ l₁ ∧
+    ¬ G.on Q₁ l₂ ∧
+    G.sameSide l₁ Q₂ X ∧
+    G.sameSide l₂ Q₁ X
+
 /-- Trasporto e transitività della congruenza angolare. -/
 structure HilbertAngleTransport (G : HilbertPlane) : Type 2
     extends HilbertCongruence G where
-
-  /-- Il lato del piano delimitato da una retta. -/
-  sideOfLine :
-    G.Line → (G.Point → Prop) → Prop
-
-  /-- Punto interno all'angolo individuato dalle due semirette. -/
-  angleInterior :
-    G.Point →
-    (G.Point → Prop) →
-    (G.Point → Prop) →
-    G.Point → Prop
 
   /-- Congruenza di angoli individuati da semirette. -/
   angleCongRays :
@@ -126,15 +177,14 @@ structure HilbertAngleTransport (G : HilbertPlane) : Type 2
         l₁ ≠ l₂ ∧
         IsRayOn G O l₁ h ∧
         IsRayOn G O l₂ k) →
-      sideOfLine l S →
+      sideOfLine G l S →
       IsRayOn G O' l h' →
       ∃! k' : G.Point → Prop,
         (∃ m : G.Line,
-          m ≠ l ∧
-          IsRayOn G O' m k') ∧
+          m ≠ l ∧ IsRayOn G O' m k') ∧
         angleCongRays O h k O' h' k' ∧
         (∀ X : G.Point,
-          angleInterior O' h' k' X → S X)
+          angleInterior G O' h' k' X → S X)
 
   /-- III.5: transitività della congruenza angolare. -/
   III5_angle_transitive :
