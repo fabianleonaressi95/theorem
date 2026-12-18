@@ -553,7 +553,8 @@ theorem flipCoordinates_preserves_potential
     f (flipCoordinates v s) = f v := by
   induction s using Finset.induction_on with
   | empty =>
-      simp [flipCoordinates]
+      change f v = f v
+      rfl
   | @insert i s hi ih =>
       rw [flipCoordinates_insert v s i hi]
       rw [hedge (flipCoordinates v s) i]
