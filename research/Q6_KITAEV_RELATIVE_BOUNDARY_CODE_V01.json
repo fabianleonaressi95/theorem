@@ -1,0 +1,64 @@
+{
+  "audit": "q6-kitaev-relative-boundary-code-v0.1",
+  "status": "CODED_NOT_EXECUTED",
+  "field": "F_2",
+  "boundary_pair": {
+    "A00": "x0=0, x1=0",
+    "A11": "x0=1, x1=1",
+    "A": "A00 union A11",
+    "component_dimensions": [
+      4,
+      4
+    ],
+    "vertices_per_component": 16,
+    "interpretation": "two disjoint codimension-2 rough boundary patches"
+  },
+  "relative_cell_counts": {
+    "0": 32,
+    "1": 128,
+    "2": 192,
+    "3": 144,
+    "4": 58,
+    "5": 12,
+    "6": 1
+  },
+  "relative_boundary_ranks": {
+    "1": 32,
+    "2": 95,
+    "3": 97,
+    "4": 47,
+    "5": 11,
+    "6": 1
+  },
+  "css_code": {
+    "n": 128,
+    "k": 1,
+    "d_X": 2,
+    "d_Z": 32,
+    "d": 2,
+    "parameters": "[[128,1,2]]"
+  },
+  "logical_operators": {
+    "X": "relative path joining A00 to A11; minimum weight 2",
+    "Z": "edge cut separating A00 from A11; minimum weight 32"
+  },
+  "min_cut": 32,
+  "epistemic_status": {
+    "relative_H1_dimension": "PROVED",
+    "css_commutation": "PROVED",
+    "encoded_dimension": "PROVED",
+    "X_distance": "PROVED",
+    "Z_distance": "PROVED_BY_EDGE_CONNECTIVITY_AND_MIN_CUT",
+    "script_execution": "NOT_EXECUTED",
+    "mapping_to_C_Q6_vertex_hilbert_space": "OPEN",
+    "physical_implementation": "OPEN"
+  },
+  "limitations": [
+    "Finite-size relative code only; distance is 2 and does not give a fault-tolerant memory.",
+    "Boundary choice singles out two coordinates and breaks full GL(3,2)_L x GL(3,2)_R symmetry.",
+    "The code uses 128 relative-edge qubits, not the 64-dimensional vertex space C[Q6].",
+    "The vertex-sector selector D has no established logical action on this code.",
+    "Audit script and tests committed but not executed."
+  ],
+  "provenance": "Follow-up to Q6_KITAEV_CUBICAL_CSS_AUDIT_V01 and the existing Q6-Kitaev literature programme."
+}
