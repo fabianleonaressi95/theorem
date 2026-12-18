@@ -1438,7 +1438,7 @@ structure ThreePappusApplications where
 
 theorem three_pappus_applications
     (hPappus : G.PappusTheorem)
-    (apps : ThreePappusApplications G hJoin) :
+    (apps : ThreePappusApplications (G := G) (hJoin := hJoin)) :
     PappusConfiguration.Collinear apps.first hMeet ∧
     PappusConfiguration.Collinear apps.second hMeet ∧
     PappusConfiguration.Collinear apps.third hMeet := by
@@ -1454,7 +1454,7 @@ non-degenerazione. Il teorema precedente non assolve questo obbligo.
 -/
 def ThreePappusApplicationsObligation : Prop :=
   ∀ (cfg : DesarguesConfiguration.Data G hJoin hMeet),
-    Nonempty (ThreePappusApplications G hJoin)
+    Nonempty (ThreePappusApplications (G := G) (hJoin := hJoin))
 
 end HessenbergReduction
 
