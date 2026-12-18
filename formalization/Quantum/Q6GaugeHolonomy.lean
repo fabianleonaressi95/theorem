@@ -25,16 +25,16 @@ theorem flipVertex_comm (v : Vertex) (i j : Coordinate) :
     by_cases hij : i = j
     · subst j
       simp [flipVertex]
-    · simp [flipVertex, hij, Ne.symm hij]
+    · have hji : j ≠ i := Ne.symm hij
+      simp [flipVertex, hij, hji]
   · by_cases hkj : k = j
     · subst k
       by_cases hij : i = j
       · subst j
         simp [flipVertex]
-      · simp [flipVertex, hij, Ne.symm hij]
-    · have hik : i ≠ k := fun h => hki h.symm
-      have hjk : j ≠ k := fun h => hkj h.symm
-      simp [flipVertex, hki, hkj, hik, hjk]
+      · have hji : j ≠ i := Ne.symm hij
+        simp [flipVertex, hij, hji]
+    · simp [flipVertex, hki, hkj]
 
 abbrev Connection (G : Type*) := Vertex → Coordinate → G
 abbrev GaugeField (G : Type*) := Vertex → G
@@ -81,14 +81,16 @@ theorem flat_gauge_invariant
 
 /-- A class function is invariant under conjugation. -/
 def IsConjugationInvariant
-    (G : Type*) [Group G]
+    (G : Type*)
+    [Group G]
     (α : Type*)
     (F : G → α) : Prop :=
   ∀ a x : G, F (a * x * a⁻¹) = F x
 
 /-- Class functions of plaquette holonomy are gauge-invariant. -/
 theorem gauge_observable_invariant
-    (G : Type*) [Group G]
+    (G : Type*)
+    [Group G]
     (α : Type*)
     (F : G → α)
     (hF : IsConjugationInvariant G α F)
