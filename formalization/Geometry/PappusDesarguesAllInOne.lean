@@ -1546,3 +1546,76 @@ theorem pappus2_collinear
     exact hZ
 
 end PappusConfiguration
+
+
+/-! =========================================================
+    HESSENBERG — PRIMA APPLICAZIONE DI PAPPO
+========================================================= -/
+
+namespace HessenbergReduction
+
+variable {G : ProjectiveIncidence.{u, v}}
+variable {hJoin : G.JoinExists}
+variable {hMeet : G.MeetExists}
+
+/--
+Dati per la prima applicazione di Pappo nella costruzione AFP.
+
+La corrispondenza dei sei vertici è:
+  (A,B,C,A',B',C') = (C,C',O,Q,B,A).
+
+I tre punti di Pappo corrispondono rispettivamente a:
+  P = M = AB ∩ A'B',
+  Q = E = AC ∩ OQ,
+  R = X₀ = AC' ∩ OB.
+
+La struttura esplicita ciò che deve ancora essere costruito dalla
+configurazione di Desargues: la base di Pappo, le sue incidenze e
+le identificazioni dei punti. Non assume la collinearità cercata.
+-/
+structure FirstPappusFrame
+    (cfg : DesarguesConfiguration.Data G hJoin hMeet)
+    (hAB_BpCp : AFPFrame.ABLine cfg ≠ AFPFrame.BprimeCprimeLine cfg)
+    (hO_ne_B : cfg.O ≠ cfg.B)
+    (hA_ne_Cprime : cfg.A ≠ cfg.Cprime)
+    (hFrame : AFPFrame.Nondegenerate cfg hAB_BpCp hO_ne_B hA_ne_Cprime) where
+  pappus : PappusConfiguration.Pappus2Data (G := G) (hJoin := hJoin)
+  vertex_A : pappus.base.A = cfg.C
+  vertex_B : pappus.base.B = cfg.Cprime
+  vertex_C : pappus.base.C = cfg.O
+  vertex_Aprime : pappus.base.Aprime = AFPFrame.Q cfg hAB_BpCp
+  vertex_Bprime : pappus.base.Bprime = cfg.B
+  vertex_Cprime : pappus.base.Cprime = cfg.A
+  point_M : pappus.P = DesarguesConfiguration.X cfg
+  point_E : pappus.Q =
+    AFPFrame.E cfg hAB_BpCp hO_ne_B hA_ne_Cprime hFrame
+  point_X0 : pappus.R =
+    AFPFrame.X₀ cfg hAB_BpCp hO_ne_B hA_ne_Cprime hFrame
+
+/--
+Prima applicazione di Pappo della prova di Hessenberg:
+M, X₀ ed E sono collineari (l'ordine dei punti è irrilevante).
+La costruzione del dato FirstPappusFrame resta un obbligo geometrico
+esplicito e non viene dedotta automaticamente dalla configurazione.
+-/
+theorem first_pappus_application
+    (hMeetUnique : G.MeetUnique)
+    (hPappus : G.PappusTheorem)
+    (cfg : DesarguesConfiguration.Data G hJoin hMeet)
+    (hAB_BpCp : AFPFrame.ABLine cfg ≠ AFPFrame.BprimeCprimeLine cfg)
+    (hO_ne_B : cfg.O ≠ cfg.B)
+    (hA_ne_Cprime : cfg.A ≠ cfg.Cprime)
+    (hFrame : AFPFrame.Nondegenerate cfg hAB_BpCp hO_ne_B hA_ne_Cprime)
+    (app : FirstPappusFrame cfg hAB_BpCp hO_ne_B hA_ne_Cprime hFrame) :
+    ∃ axis : G.Line,
+      G.Inc (DesarguesConfiguration.X cfg) axis ∧
+      G.Inc (AFPFrame.X₀ cfg hAB_BpCp hO_ne_B hA_ne_Cprime hFrame) axis ∧
+      G.Inc (AFPFrame.E cfg hAB_BpCp hO_ne_B hA_ne_Cprime hFrame) axis := by
+  obtain ⟨axis, hM, hE, hX0⟩ :=
+    PappusConfiguration.pappus2_collinear hMeet hMeetUnique hPappus app.pappus
+  refine ⟨axis, ?_, ?_, ?_⟩
+  · simpa [app.point_M] using hM
+  · simpa [app.point_X0] using hX0
+  · simpa [app.point_E] using hE
+
+end HessenbergReduction
