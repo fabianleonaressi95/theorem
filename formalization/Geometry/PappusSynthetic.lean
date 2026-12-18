@@ -558,6 +558,47 @@ theorem Z_on_BprimeCprime (cfg : Data G hJoin hMeet) :
   ProjectiveIncidence.meetPoint_right G hMeet _ _
     cfg.BC_ne_BprimeCprime
 
+/-! Incidenze dei vertici e del centro sulle rette di prospettività. -/
+
+/-- A appartiene alla retta AA'. -/
+theorem A_on_Aprime (cfg : Data G hJoin hMeet) :
+    G.Inc cfg.A
+      (ProjectiveIncidence.joinLine G hJoin cfg.A cfg.Aprime cfg.A_ne_Aprime) :=
+  ProjectiveIncidence.joinLine_left G hJoin
+    cfg.A cfg.Aprime cfg.A_ne_Aprime
+
+/-- B appartiene alla retta BB'. -/
+theorem B_on_Bprime (cfg : Data G hJoin hMeet) :
+    G.Inc cfg.B
+      (ProjectiveIncidence.joinLine G hJoin cfg.B cfg.Bprime cfg.B_ne_Bprime) :=
+  ProjectiveIncidence.joinLine_left G hJoin
+    cfg.B cfg.Bprime cfg.B_ne_Bprime
+
+/-- C appartiene alla retta CC'. -/
+theorem C_on_Cprime (cfg : Data G hJoin hMeet) :
+    G.Inc cfg.C
+      (ProjectiveIncidence.joinLine G hJoin cfg.C cfg.Cprime cfg.C_ne_Cprime) :=
+  ProjectiveIncidence.joinLine_left G hJoin
+    cfg.C cfg.Cprime cfg.C_ne_Cprime
+
+/-- Il centro O appartiene alla retta AA'. -/
+theorem O_on_AAprime (cfg : Data G hJoin hMeet) :
+    G.Inc cfg.O
+      (ProjectiveIncidence.joinLine G hJoin cfg.A cfg.Aprime cfg.A_ne_Aprime) :=
+  cfg.center_on_AAprime
+
+/-- Il centro O appartiene alla retta BB'. -/
+theorem O_on_BBprime (cfg : Data G hJoin hMeet) :
+    G.Inc cfg.O
+      (ProjectiveIncidence.joinLine G hJoin cfg.B cfg.Bprime cfg.B_ne_Bprime) :=
+  cfg.center_on_BBprime
+
+/-- Il centro O appartiene alla retta CC'. -/
+theorem O_on_CCprime (cfg : Data G hJoin hMeet) :
+    G.Inc cfg.O
+      (ProjectiveIncidence.joinLine G hJoin cfg.C cfg.Cprime cfg.C_ne_Cprime) :=
+  cfg.center_on_CCprime
+
 /-- I tre punti d'intersezione dei lati corrispondenti sono collineari. -/
 def Collinear (cfg : Data G hJoin hMeet) : Prop :=
   ∃ axis : G.Line,
