@@ -62,15 +62,54 @@ def audit(levels: int = 10) -> dict:
         (x**2 for x in shrinking[1:-1]), D(0))
     R = D(1)
     C = D(1) / (D(2)*PI*R).sqrt()
+    source_phi = PHI
+    pellis_value = D(360) * source_phi**-2 - D(2) * source_phi**-3 + (D(3) * source_phi)**-5
+    coefficient_sum = D(360) - D(2) + D(3)**-5
+    source_phi_values = [D(x) for x in (
+        "137.036", "51.431", "19.284", "7.231", "2.709",
+        "1.014", "0.380", "0.142", "0.053", "0.020"
+    )]
     return {
         "status": "independent_benchmark_not_source_reconstruction",
+        "source_pdf_verification": {
+            "file": "5473588.pdf",
+            "pages": 52,
+            "verified_pdf_pages": [12, 15, 19, 21, 27, 28, 29, 30, 31, 32],
+            "source_table_Pn_sum_rounded": dec(sum(source_phi_values, D(0))),
+            "source_table_claimed_target": "137.036",
+            "eq132_energy_level_dependence": "independent_of_n_for_fixed_m",
+            "eq132_energy_per_mode": "2*rho*v^2*m^2*pi^3",
+            "infinite_level_sum": "diverges_for_each_fixed_m",
+            "operator": {
+                "definition": "Rhat_phi=sum_{n>=1} phi^(-n)|n><n|",
+                "normalized_expectation_upper_bound": dec(source_phi**-1),
+                "claimed_target": "alpha^(-1) approximately 137.036",
+                "conclusion": "EXACT_CONTRADICTION_BY_OPERATOR_NORM"
+            },
+            "coefficient_encoding": {
+                "pellis_coefficients": {"a2": 360, "a3": -2, "a5": "1/243"},
+                "normalization_N": dec(coefficient_sum),
+                "P_phi": dec(pellis_value),
+                "normalized_value": dec(pellis_value / coefficient_sum),
+                "negative_block_sum_impossible": True
+            },
+            "classifications": {
+                "source_table_sum": "EXACT_ARITHMETIC",
+                "energy_convergence": "EXACT_CONTRADICTION_WITHIN_PRINTED_EQUATIONS",
+                "operator_expectation": "EXACT_CONTRADICTION_BY_OPERATOR_NORM",
+                "coefficient_weight_map": "EXACT_CONTRADICTION_BY_POSITIVITY",
+                "source_fourier_eq25": "SOURCE_FORMULA_TRANSCRIBED_INTERPRETATION_OPEN",
+                "source_zeta_eqs26_27": "EXACT_GEOMETRIC_SERIES_CONDITIONAL_ON_s_gt_-1",
+                "alpha_physical_derivation": "OPEN"
+            }
+        },
         "source": {
             "title": "Fine-Structure Constant via the Golden Spheres Resonance",
             "author": "Stergios Pellis",
             "doi": "10.2139/ssrn.5473588",
             "ssrn": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5473588",
             "author_full_text": "https://www.researchgate.net/publication/396140582_Fine-Structure_Constant_via_the_Golden_Spheres_Resonance",
-            "access_note": "Browser-readable full text inspected; PDF binary and equation-image verification unavailable in this run."
+            "access_note": "Author-supplied 52-page PDF directly inspected; equation and page locators are recorded in the audit addendum."
         },
         "phi": dec(PHI),
         "levels": levels,
