@@ -703,4 +703,103 @@ theorem harmonic_iff_constant
     rw [hConst]
     exact laplacian_constant c v
 
+
+/-- Change of variables under a coordinate flip, including the current. -/
+theorem flip_sum_current
+    (f : Potential) (J : Current) (i : Coordinate) :
+    (∑ v : Vertex, f (flipVertex v i) * J (v, i)) =
+      ∑ v : Vertex, f v * J (flipVertex v i, i) := by
+  classical
+  calc
+    (∑ v : Vertex, f (flipVertex v i) * J (v, i)) =
+        ∑ v : Vertex,
+          (fun w : Vertex => f w * J (flipVertex w i, i))
+            (flipVertex v i) := by
+      apply Finset.sum_congr rfl
+      intro v hv
+      simp [flipVertex_involutive]
+    _ = ∑ v : Vertex, f v * J (flipVertex v i, i) := by
+      exact sum_flip_eq_sum
+        (fun w : Vertex => f w * J (flipVertex w i, i)) i
+
+/-- Coordinate-wise discrete integration by parts. -/
+theorem discrete_integration_by_parts_coordinate
+    (f : Potential) (J : Current) (i : Coordinate) :
+    (∑ v : Vertex,
+      (f (flipVertex v i) - f v) * J (v, i)) =
+    -(∑ v : Vertex,
+      f v * (J (v, i) - J (flipVertex v i, i))) := by
+  classical
+  calc
+    (∑ v : Vertex,
+      (f (flipVertex v i) - f v) * J (v, i))
+        =
+      (∑ v : Vertex,
+        f (flipVertex v i) * J (v, i)) -
+      (∑ v : Vertex, f v * J (v, i)) := by
+        rw [← Finset.sum_sub_distrib]
+        apply Finset.sum_congr rfl
+        intro v hv
+        ring
+    _ =
+      (∑ v : Vertex, f v * J (flipVertex v i, i)) -
+      (∑ v : Vertex, f v * J (v, i)) := by
+        rw [flip_sum_current]
+    _ =
+      ∑ v : Vertex,
+        (f v * J (flipVertex v i, i) -
+          f v * J (v, i)) := by
+        rw [Finset.sum_sub_distrib]
+    _ =
+      ∑ v : Vertex,
+        (-(f v * (J (v, i) - J (flipVertex v i, i)))) := by
+        apply Finset.sum_congr rfl
+        intro v hv
+        ring
+    _ =
+      -(∑ v : Vertex,
+        f v * (J (v, i) - J (flipVertex v i, i))) := by
+        rw [Finset.sum_neg_distrib]
+
+/-- Discrete integration by parts on the six-dimensional cube. -/
+theorem discrete_integration_by_parts
+    (f : Potential) (J : Current) :
+    edgeInnerProduct (gradientCurrent f) J =
+      - vertexInnerProduct f (fun v => discreteDivergence J v) := by
+  classical
+  unfold edgeInnerProduct vertexInnerProduct
+  unfold gradientCurrent gradient discreteDivergence
+  simp only [edgeTarget]
+  calc
+    (∑ v : Vertex, ∑ i : Coordinate,
+      (f (flipVertex v i) - f v) * J (v, i))
+        =
+      ∑ i : Coordinate, ∑ v : Vertex,
+        (f (flipVertex v i) - f v) * J (v, i) := by
+          exact Finset.sum_comm
+    _ =
+      ∑ i : Coordinate,
+        -(∑ v : Vertex,
+          f v * (J (v, i) - J (flipVertex v i, i))) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          exact discrete_integration_by_parts_coordinate f J i
+    _ =
+      -(∑ i : Coordinate, ∑ v : Vertex,
+        f v * (J (v, i) - J (flipVertex v i, i))) := by
+          rw [Finset.sum_neg_distrib]
+    _ =
+      -(∑ v : Vertex, ∑ i : Coordinate,
+        f v * (J (v, i) - J (flipVertex v i, i))) := by
+          congr 1
+          exact Finset.sum_comm
+    _ =
+      -(∑ v : Vertex, f v *
+        (∑ i : Coordinate,
+          (J (v, i) - J (flipVertex v i, i)))) := by
+          congr 1
+          apply Finset.sum_congr rfl
+          intro v hv
+          rw [Finset.mul_sum]
+
 end Q6Kirchhoff
