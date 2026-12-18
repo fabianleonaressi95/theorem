@@ -561,7 +561,7 @@ esplicita: questa costruzione non prova da sola Hessenberg.
 -/
 theorem pappianProjectivePlane_desargues
     (G : ProjectiveIncidence.{u, v})
-    (P : G.PappianProjectivePlane)
+    (P : PappianProjectivePlane G)
     (hImp : G.PappusImpliesDesargues) :
     G.DesarguesTheorem :=
   hImp P.projective P.pappus
