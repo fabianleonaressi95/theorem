@@ -59,7 +59,9 @@ theorem mem_zero_circle_iff (center x : Point) :
 /-- The centre belongs to a circle exactly when its radius is zero. -/
 theorem center_mem_circle_iff (center : Point) (radius : ℝ) :
     center ∈ circle center radius ↔ radius = 0 := by
-  simp [circle, distance]
+  change ‖center - center‖ = radius ↔ radius = 0
+  rw [sub_self, norm_zero]
+  exact eq_comm
 
 /-- Orthogonality of two directions based at the same point. -/
 def perpendicular (o p q : Point) : Prop :=
