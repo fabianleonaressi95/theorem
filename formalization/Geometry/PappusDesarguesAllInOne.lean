@@ -1189,3 +1189,47 @@ theorem desargues_config_not_col_1
     cfg.center_on_AAprime cfg.center_on_BBprime hAA_ne_BB
 
 end HessenbergReduction
+
+
+namespace HessenbergReduction
+
+open ProjectiveIncidence
+
+variable {G : ProjectiveIncidence.{u, v}}
+variable {hMeet : G.MeetExists}
+
+/-- Rotazione ciclica del primo lemma di non-collinearità AFP. -/
+theorem desargues_config_not_col_2
+    (hJoin : G.JoinExists)
+    (hUnique : G.JoinUnique)
+    (cfg : DesarguesConfiguration.Data G hJoin hMeet)
+    (hOC' : cfg.O ≠ cfg.Cprime)
+    (hBB_ne_CC :
+      ProjectiveIncidence.joinLine G hJoin
+        cfg.B cfg.Bprime cfg.B_ne_Bprime ≠
+      ProjectiveIncidence.joinLine G hJoin
+        cfg.C cfg.Cprime cfg.C_ne_Cprime) :
+    ¬ Collinear3 cfg.B cfg.Bprime cfg.Cprime := by
+  apply not_collinear_A_Aprime_Bprime
+    hJoin hUnique cfg.B cfg.Bprime cfg.C cfg.Cprime cfg.O
+    cfg.B_ne_Bprime hOC' cfg.C_ne_Cprime
+    cfg.center_on_BBprime cfg.center_on_CCprime hBB_ne_CC
+
+/-- Rotazione opposta del primo lemma di non-collinearità AFP. -/
+theorem desargues_config_not_col_3
+    (hJoin : G.JoinExists)
+    (hUnique : G.JoinUnique)
+    (cfg : DesarguesConfiguration.Data G hJoin hMeet)
+    (hOB' : cfg.O ≠ cfg.Bprime)
+    (hCC_ne_BB :
+      ProjectiveIncidence.joinLine G hJoin
+        cfg.C cfg.Cprime cfg.C_ne_Cprime ≠
+      ProjectiveIncidence.joinLine G hJoin
+        cfg.B cfg.Bprime cfg.B_ne_Bprime) :
+    ¬ Collinear3 cfg.C cfg.Cprime cfg.Bprime := by
+  apply not_collinear_A_Aprime_Bprime
+    hJoin hUnique cfg.C cfg.Cprime cfg.B cfg.Bprime cfg.O
+    cfg.C_ne_Cprime hOB' cfg.B_ne_Bprime
+    cfg.center_on_CCprime cfg.center_on_BBprime hCC_ne_BB
+
+end HessenbergReduction
