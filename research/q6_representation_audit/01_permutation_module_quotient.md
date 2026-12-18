@@ -1,6 +1,6 @@
 # Q6-REP-001: permutation-module and quotient audit
 
-**Status: EXACT COMPUTATIONAL OBSERVATION (user-run GAP session); independent replay and module simplicity remain OPEN.**
+**Status: EXACT COMPUTATIONAL OBSERVATION (user-run GAP session); splitting is certified, module simplicity remains OPEN.**
 
 ## Scope and action
 
@@ -115,23 +115,34 @@ Q\cong U_6^{\oplus2}\oplus V_6^{\oplus2}\oplus W_{36},
 \]
 where \(U_6\not\cong V_6\), and the 36-dimensional summand is not isomorphic to either 6-dimensional type. The one-dimensional endomorphism spaces imply that each of these five returned components is **indecomposable**: a nontrivial direct-sum decomposition would produce a non-scalar idempotent endomorphism. This does **not** prove that any component is simple/irreducible.
 
-**Important modular caveat:** the computations establish a short exact sequence, not a splitting:
-\[
-0\to\mathbf1^{\oplus4}\to R\to
-(U_6^{\oplus2}\oplus V_6^{\oplus2}\oplus W_{36})\to0.
-\]
-Because the coefficient field has characteristic 2 and \(2\mid |G|=168^2\), Maschke's theorem does not guarantee semisimplicity. It is therefore **not established** that
-\[
-R\cong\mathbf1^{\oplus4}\oplus U_6^{\oplus2}
-\oplus V_6^{\oplus2}\oplus W_{36}.
-\]
-The splitting question remains OPEN.
+**Splitting certificate (user-run GAP session):** reconstruct the inclusion matrix `inc` from the four orbit-indicator basis vectors and compute `p := TransposedMat(inc)`. The user verified:
 
-The `Decompose` routine in the inspected `reps` source is exploratory (its own documentation qualifies the outputs as “probably indecomposable”). The reported endomorphism and Hom-space calculations strengthen the classification of the returned summands, but a standalone reproducible certificate and an independent invariant-subspace search are still needed.
+```text
+DimensionsMat(inc) = [ 4, 64 ]
+DimensionsMat(p)   = [ 64, 4 ]
+p = TransposedMat(inc)                         true
+RankMat(inc) = RankMat(p) = 4
+inc * p = IdentityMat(4, GF(2))                 true
+64 - RankMat(p) = 60
+```
+
+The four orbits have sizes \(1,7,7,49\), all odd and pairwise disjoint. Thus the Gram matrix of their indicator vectors is diagonal with those orbit sizes on the diagonal; over \(\mathbb F_2\), it is exactly \(I_4\). This gives an explicit equivariant retraction \(p:R\to Inv\) with \(p\circ i=I_{Inv}\). Consequently the short exact sequence splits:
+\[
+R\cong Inv\oplus\ker(p),\qquad \ker(p)\cong Q.
+\]
+In particular,
+\[
+R\cong\mathbf1^{\oplus4}\oplus
+U_6^{\oplus2}\oplus V_6^{\oplus2}\oplus W_{36},
+\]
+where this is a decomposition into the five returned **indecomposable** quotient summands, not yet an irreducible decomposition. Maschke's theorem is not being invoked; its usual semisimplicity criterion does not apply because the characteristic is 2 and \(2\mid |G|=168^2\).
+
+The `Decompose` routine in the inspected `reps` source is exploratory (its own documentation qualifies the outputs as “probably indecomposable”). The reported endomorphism and Hom-space calculations support indecomposability of the returned summands, but do not prove simplicity/irreducibility. An independent invariant-subspace search and a pinned standalone replay remain OPEN.
 
 ## Epistemic status
 
 - **EXACT COMPUTATIONAL OBSERVATION (user-run):** dimensions, fixed-space dimensions, Hom dimensions, and ranks reported above, computed over \(\mathbb F_2\).
 - **SUPPORTED STRUCTURAL CONCLUSION:** the returned quotient components form two isomorphism pairs and one distinct 36-dimensional component; all five are indecomposable if the reported HomBasis calculations are correct.
-- **OPEN:** simplicity of the components; splitting of the short exact sequence; a pinned standalone replay with GAP version, exact `reps` source checksum, and committed executable module-audit script.
+- **EXACT COMPUTATIONAL CERTIFICATE (user-run):** the inclusion/retraction matrices satisfy \(p=i^T\), \(ip=I_4\), and \(\operatorname{rank}(p)=4\); hence the short exact sequence splits and \(Q\cong\ker p\).
+- **OPEN:** simplicity/irreducibility of the 6- and 36-dimensional indecomposable summands; a pinned standalone replay with GAP version and exact `reps` source checksum; an independent invariant-subspace search.
 - **NOT CLAIMED:** an irreducible decomposition of the original 64-dimensional module.
