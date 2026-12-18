@@ -156,6 +156,8 @@ theorem sixPointsPairwiseDistinct (cfg : PappusBase G) :
     cfg.C_ne_Cprime, cfg.Aprime_ne_Bprime,
     cfg.Aprime_ne_Cprime, cfg.Bprime_ne_Cprime⟩
 
+end PappusBase
+
 namespace PappusBase
 
 variable {G : ProjectiveIncidence.{u, v}}
