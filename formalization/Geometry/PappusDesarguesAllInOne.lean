@@ -1681,7 +1681,7 @@ theorem first_frame_point_X0
       app.pappus.base.BprimeCLine hJoin =
         AFPFrame.OBLine cfg hO_ne_B := by
     apply ProjectiveIncidence.joinLine_eq_of_inc
-      G hJoin app.joinUnique cfg.O cfg.B hO_ne_B.symm
+      G hJoin app.joinUnique cfg.O cfg.B hO_ne_B
       (app.pappus.base.BprimeCLine hJoin)
     · simpa [PappusBase.BprimeCLine, app.vertex_Bprime,
         app.vertex_C] using
