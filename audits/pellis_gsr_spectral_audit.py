@@ -191,5 +191,28 @@ def audit(levels: int = 10) -> dict:
     }
 
 
+def reproducibility_manifest(report: dict) -> dict:
+    """Compact committed manifest generated from the full independent audit."""
+    pdf = report["source_pdf_verification"]
+    return {
+        "schema_version": 2,
+        "status": report["status"],
+        "source_doi": report["source"]["doi"],
+        "levels": report["levels"],
+        "phi_decimal": report["phi"],
+        "source_table_Pn_sum_rounded": pdf["source_table_Pn_sum_rounded"],
+        "source_table_claimed_target": pdf["source_table_claimed_target"],
+        "radius_rows_outside_rounding_tolerance": pdf["source_table_radius_rows_outside_5e-4_rounding_tolerance"],
+        "energy_level_dependence": pdf["eq132_energy_level_dependence"],
+        "energy_infinite_sum": pdf["infinite_level_sum"],
+        "bounded_operator_expectation_upper_bound": pdf["operator"]["normalized_expectation_upper_bound"],
+        "negative_probability_block": pdf["coefficient_encoding"]["negative_block_sum_impossible"],
+        "physical_alpha_derivation": pdf["classifications"]["alpha_physical_derivation"],
+        "fourier_benchmark_p_zero": report["fourier_benchmark"]["p_zero_limit"],
+        "fourier_benchmark_p_first_root": report["fourier_benchmark"]["p_first_root_limit"],
+        "classification": report["classification"],
+    }
+
+
 if __name__ == "__main__":
-    print(json.dumps(audit(), indent=2))
+    print(json.dumps(reproducibility_manifest(audit()), indent=2))
