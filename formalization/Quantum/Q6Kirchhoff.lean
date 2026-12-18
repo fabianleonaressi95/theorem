@@ -403,4 +403,124 @@ theorem harmonic_weighted_laplacian_sum_zero
   simp [hH v]
 
 
+
+/-- The coordinate flip is an involutive equivalence of Q6 vertices. -/
+def flipEquiv (i : Coordinate) : Vertex ≃ Vertex where
+  toFun := fun v => flipVertex v i
+  invFun := fun v => flipVertex v i
+  left_inv := by
+    intro v
+    exact flipVertex_involutive v i
+  right_inv := by
+    intro v
+    exact flipVertex_involutive v i
+
+/-- Summing a function after a coordinate flip preserves its sum. -/
+theorem sum_flip_eq_sum
+    (g : Vertex → ℝ) (i : Coordinate) :
+    (∑ v : Vertex, g (flipVertex v i)) =
+      ∑ v : Vertex, g v := by
+  exact Equiv.sum_comp (flipEquiv i) g
+
+/-- The sum of squared potential values is invariant under a flip. -/
+theorem sum_sq_flip_eq_sum_sq
+    (f : Potential) (i : Coordinate) :
+    (∑ v : Vertex, (f (flipVertex v i)) ^ 2) =
+      ∑ v : Vertex, (f v) ^ 2 := by
+  exact sum_flip_eq_sum (fun v => (f v) ^ 2) i
+
+/-- Cancellation of squared potential values for one coordinate. -/
+theorem sum_sq_flip_difference_zero
+    (f : Potential) (i : Coordinate) :
+    (∑ v : Vertex,
+      ((f v) ^ 2 - (f (flipVertex v i)) ^ 2)) = 0 := by
+  rw [Finset.sum_sub_distrib]
+  rw [sum_sq_flip_eq_sum_sq]
+  ring
+
+/-- Cancellation of squared potential values over all coordinates. -/
+theorem total_sum_sq_flip_eq
+    (f : Potential) :
+    (∑ v : Vertex, ∑ i : Coordinate,
+      ((f v) ^ 2 - (f (flipVertex v i)) ^ 2)) = 0 := by
+  rw [Finset.sum_comm]
+  apply Finset.sum_eq_zero
+  intro i hi
+  exact sum_sq_flip_difference_zero f i
+
+/--
+The discrete integration-by-parts identity:
+the weighted Laplacian sum equals half the Dirichlet energy.
+-/
+theorem weighted_laplacian_eq_half_dirichletEnergy
+    (f : Potential) :
+    (∑ v : Vertex, f v * laplacian f v) =
+      (1 / 2 : ℝ) * dirichletEnergy f := by
+
+  have hpoint (v : Vertex) (i : Coordinate) :
+      2 * (f v * (f v - f (flipVertex v i))) =
+        (f (flipVertex v i) - f v) ^ 2 +
+          ((f v) ^ 2 - (f (flipVertex v i)) ^ 2) := by
+    ring
+
+  have hsum :
+      2 * (∑ v : Vertex, ∑ i : Coordinate,
+        f v * (f v - f (flipVertex v i))) =
+      ∑ v : Vertex, ∑ i : Coordinate,
+        ((f (flipVertex v i) - f v) ^ 2 +
+          ((f v) ^ 2 - (f (flipVertex v i)) ^ 2)) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro v hv
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    exact hpoint v i
+
+  have hcancel :
+      (∑ v : Vertex, ∑ i : Coordinate,
+        ((f v) ^ 2 - (f (flipVertex v i)) ^ 2)) = 0 :=
+    total_sum_sq_flip_eq f
+
+  have hsplit :
+      (∑ v : Vertex, ∑ i : Coordinate,
+        ((f (flipVertex v i) - f v) ^ 2 +
+          ((f v) ^ 2 - (f (flipVertex v i)) ^ 2))) =
+      dirichletEnergy f := by
+    calc
+      (∑ v : Vertex, ∑ i : Coordinate,
+          ((f (flipVertex v i) - f v) ^ 2 +
+            ((f v) ^ 2 - (f (flipVertex v i)) ^ 2)))
+          =
+        (∑ v : Vertex, ∑ i : Coordinate,
+          (f (flipVertex v i) - f v) ^ 2) +
+        (∑ v : Vertex, ∑ i : Coordinate,
+          ((f v) ^ 2 - (f (flipVertex v i)) ^ 2)) := by
+            simp_rw [Finset.sum_add_distrib]
+      _ = dirichletEnergy f := by
+            unfold dirichletEnergy
+            rw [hcancel]
+            ring
+
+  have hmain :
+      2 * (∑ v : Vertex, ∑ i : Coordinate,
+        f v * (f v - f (flipVertex v i))) =
+      dirichletEnergy f := by
+    calc
+      2 * (∑ v : Vertex, ∑ i : Coordinate,
+          f v * (f v - f (flipVertex v i)))
+          =
+        ∑ v : Vertex, ∑ i : Coordinate,
+          ((f (flipVertex v i) - f v) ^ 2 +
+            ((f v) ^ 2 - (f (flipVertex v i)) ^ 2)) := hsum
+      _ = dirichletEnergy f := hsplit
+
+  unfold laplacian
+  simp_rw [Finset.mul_sum]
+  change
+    (∑ v : Vertex, ∑ i : Coordinate,
+      f v * (f v - f (flipVertex v i))) =
+      (1 / 2 : ℝ) * dirichletEnergy f
+  nlinarith [hmain]
+
 end Q6Kirchhoff
