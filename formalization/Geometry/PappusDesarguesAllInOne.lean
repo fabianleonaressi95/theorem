@@ -1523,7 +1523,7 @@ La corrispondenza dei sei vertici è:
   (A,B,C,A',B',C') = (C,C',O,Q,B,A).
 
 I tre punti di Pappo corrispondono rispettivamente a:
-  P = M = AB ∩ A'B',
+  P = Z = BC ∩ B'C',
   Q = E = AC ∩ OQ,
   R = X₀ = AC' ∩ OB.
 
@@ -1544,7 +1544,7 @@ structure FirstPappusFrame
   vertex_Aprime : pappus.base.Aprime = AFPFrame.Q cfg hAB_BpCp
   vertex_Bprime : pappus.base.Bprime = cfg.B
   vertex_Cprime : pappus.base.Cprime = cfg.A
-  point_M : pappus.P = DesarguesConfiguration.X cfg
+  point_Z : pappus.P = DesarguesConfiguration.Z cfg
   point_E : pappus.Q =
     AFPFrame.E cfg hAB_BpCp hO_ne_B hA_ne_Cprime hFrame
   point_X0 : pappus.R =
@@ -1552,7 +1552,7 @@ structure FirstPappusFrame
 
 /--
 Prima applicazione di Pappo della prova di Hessenberg:
-M, X₀ ed E sono collineari (l'ordine dei punti è irrilevante).
+Z, X₀ ed E sono collineari (l'ordine dei punti è irrilevante).
 La costruzione del dato FirstPappusFrame resta un obbligo geometrico
 esplicito e non viene dedotta automaticamente dalla configurazione.
 -/
@@ -1566,13 +1566,13 @@ theorem first_pappus_application
     (hFrame : AFPFrame.Nondegenerate cfg hAB_BpCp hO_ne_B hA_ne_Cprime)
     (app : FirstPappusFrame cfg hAB_BpCp hO_ne_B hA_ne_Cprime hFrame) :
     ∃ axis : G.Line,
-      G.Inc (DesarguesConfiguration.X cfg) axis ∧
+      G.Inc (DesarguesConfiguration.Z cfg) axis ∧
       G.Inc (AFPFrame.X₀ cfg hAB_BpCp hO_ne_B hA_ne_Cprime hFrame) axis ∧
       G.Inc (AFPFrame.E cfg hAB_BpCp hO_ne_B hA_ne_Cprime hFrame) axis := by
   obtain ⟨axis, hM, hE, hX0⟩ :=
     PappusConfiguration.pappus2_collinear hMeet hMeetUnique hPappus app.pappus
   refine ⟨axis, ?_, ?_, ?_⟩
-  · simpa [app.point_M] using hM
+  · simpa [app.point_Z] using hM
   · simpa [app.point_X0] using hX0
   · simpa [app.point_E] using hE
 
