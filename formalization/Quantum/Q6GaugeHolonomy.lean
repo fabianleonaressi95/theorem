@@ -5,8 +5,9 @@ namespace Q6Gauge
 abbrev Vertex := Fin 6 → Bool
 abbrev Coordinate := Fin 6
 
+/-- Flip one binary coordinate of a Q6 vertex. -/
 def flipVertex (v : Vertex) (i : Coordinate) : Vertex :=
-  fun j => if j = i then !v j else v j
+  fun k => if k = i then !v k else v k
 
 theorem flipVertex_involutive (v : Vertex) (i : Coordinate) :
     flipVertex (flipVertex v i) i = v := by
@@ -79,7 +80,6 @@ theorem flat_gauge_invariant
   rw [hflat v i j hij]
   simp
 
-/-- A class function is invariant under conjugation. -/
 def IsConjugationInvariant
     (G : Type*)
     [Group G]
@@ -87,7 +87,6 @@ def IsConjugationInvariant
     (F : G → α) : Prop :=
   ∀ a x : G, F (a * x * a⁻¹) = F x
 
-/-- Class functions of plaquette holonomy are gauge-invariant. -/
 theorem gauge_observable_invariant
     (G : Type*)
     [Group G]
@@ -102,5 +101,101 @@ theorem gauge_observable_invariant
       F (plaquetteHolonomy U v i j) := by
   rw [plaquette_gauge_covariance]
   exact hF (g v) (plaquetteHolonomy U v i j)
+
+-- ============================================================
+-- I CHING: HEXAGRAMS AND TRIGRAMS
+-- ============================================================
+
+namespace IChing
+
+abbrev Line := Bool
+abbrev Trigram := Fin 3 → Line
+abbrev Hexagram := Fin 6 → Line
+
+/-- Exact identification between Q6 and six-line hexagrams. -/
+def q6ToHexagram : Vertex ≃ Hexagram :=
+  Equiv.refl _
+
+def hexagramToQ6 : Hexagram ≃ Vertex :=
+  Equiv.refl _
+
+theorem q6_hexagram_roundtrip (v : Vertex) :
+    hexagramToQ6 (q6ToHexagram v) = v := by
+  rfl
+
+theorem hexagram_q6_roundtrip (h : Hexagram) :
+    q6ToHexagram (hexagramToQ6 h) = h := by
+  rfl
+
+/-- Lower three lines, read from bottom to top. -/
+def lowerTrigram (h : Hexagram) : Trigram :=
+  fun i => h (Fin.castAdd 3 i)
+
+/-- Upper three lines, read from bottom to top. -/
+def upperTrigram (h : Hexagram) : Trigram :=
+  fun i => h (Fin.natAdd 3 i)
+
+/-- Decomposition into lower and upper trigram. -/
+def trigramDecomposition (h : Hexagram) :
+    Trigram × Trigram :=
+  (lowerTrigram h, upperTrigram h)
+
+/-- Concatenation of two trigrams. -/
+def joinTrigrams (lo hi : Trigram) : Hexagram :=
+  Fin.append lo hi
+
+/-- Reconstruct the six lines from the two trigrams. -/
+theorem join_decomposition (h : Hexagram) :
+    joinTrigrams (lowerTrigram h) (upperTrigram h) = h := by
+  funext i
+  fin_cases i <;> rfl
+
+/-- Recover both trigrams after concatenation. -/
+theorem decomposition_join (lo hi : Trigram) :
+    trigramDecomposition (joinTrigrams lo hi) = (lo, hi) := by
+  apply Prod.ext
+  · funext i
+    fin_cases i <;> rfl
+  · funext i
+    fin_cases i <;> rfl
+
+/-- Exchange yin and yang on all six lines. -/
+def complement (h : Hexagram) : Hexagram :=
+  fun i => !h i
+
+theorem complement_involutive (h : Hexagram) :
+    complement (complement h) = h := by
+  funext i
+  simp [complement]
+
+/-- Change one line of a hexagram. -/
+def changeLine (h : Hexagram) (i : Fin 6) : Hexagram :=
+  flipVertex h i
+
+theorem changeLine_involutive (h : Hexagram) (i : Fin 6) :
+    changeLine (changeLine h i) i = h := by
+  exact flipVertex_involutive h i
+
+theorem changeLine_commute (h : Hexagram) (i j : Fin 6) :
+    changeLine (changeLine h i) j =
+      changeLine (changeLine h j) i := by
+  exact flipVertex_comm h i j
+
+/-- Exactly 64 six-line hexagrams. -/
+theorem hexagram_count :
+    Fintype.card Hexagram = 64 := by
+  simp [Hexagram]
+
+/-- Exactly 8 possible trigrams. -/
+theorem trigram_count :
+    Fintype.card Trigram = 8 := by
+  simp [Trigram]
+
+/-- Exactly 64 ordered pairs of trigrams. -/
+theorem trigram_pair_count :
+    Fintype.card (Trigram × Trigram) = 64 := by
+  simp [Trigram]
+
+end IChing
 
 end Q6Gauge
