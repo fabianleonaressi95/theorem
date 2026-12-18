@@ -1280,8 +1280,8 @@ abbrev ACprimeLine : G.Line :=
 abbrev BprimeCprimeLine : G.Line :=
   ProjectiveIncidence.joinLine G hJoin cfg.Bprime cfg.Cprime cfg.Bprime_ne_Cprime
 
-abbrev OBLine : G.Line :=
-  ProjectiveIncidence.joinLine G hJoin cfg.O cfg.B cfg.B_ne_Bprime.symm
+abbrev OBLine (hO_ne_B : cfg.O ≠ cfg.B) : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin cfg.O cfg.B hO_ne_B
 
 /-- Primo punto ausiliario della costruzione AFP: Q = AB ∩ B'C'. -/
 noncomputable def Q
@@ -1302,19 +1302,21 @@ E, X₀ e F dopo aver definito Q. Non vengono dedotte dalla sola
 struttura DesarguesConfiguration.Data.
 -/
 structure Nondegenerate
-    (hAB_BpCp : ABLine cfg ≠ BprimeCprimeLine cfg) where
+    (hAB_BpCp : ABLine cfg ≠ BprimeCprimeLine cfg)
+    (hO_ne_B : cfg.O ≠ cfg.B) where
   O_ne_Q : cfg.O ≠ Q cfg hAB_BpCp
   AC_ne_OQ :
     ACLine cfg ≠ OQLine cfg hAB_BpCp O_ne_Q
   ACprime_ne_OB :
-    ACprimeLine cfg ≠ OBLine cfg
+    ACprimeLine cfg ≠ OBLine cfg hO_ne_B
   AprimeCprime_ne_OQ :
     AprimeCprimeLine cfg ≠ OQLine cfg hAB_BpCp O_ne_Q
 
 /-- E = AC ∩ OQ. -/
 noncomputable def E
     (hAB_BpCp : ABLine cfg ≠ BprimeCprimeLine cfg)
-    (hFrame : Nondegenerate cfg hAB_BpCp) : G.Point :=
+    (hO_ne_B : cfg.O ≠ cfg.B)
+    (hFrame : Nondegenerate cfg hAB_BpCp hO_ne_B) : G.Point :=
   ProjectiveIncidence.meetPoint G hMeet
     (ACLine cfg)
     (OQLine cfg hAB_BpCp hFrame.O_ne_Q)
@@ -1325,7 +1327,7 @@ noncomputable def X₀
     (hAB_BpCp : ABLine cfg ≠ BprimeCprimeLine cfg)
     (hFrame : Nondegenerate cfg hAB_BpCp) : G.Point :=
   ProjectiveIncidence.meetPoint G hMeet
-    (ACprimeLine cfg) (OBLine cfg) hFrame.ACprime_ne_OB
+    (ACprimeLine cfg) (OBLine cfg hO_ne_B) hFrame.ACprime_ne_OB
 
 /-- F = A'C' ∩ OQ. -/
 noncomputable def F
@@ -1374,7 +1376,7 @@ theorem X₀_on_ACprime
 theorem X₀_on_OB
     (hAB_BpCp : ABLine cfg ≠ BprimeCprimeLine cfg)
     (hFrame : Nondegenerate cfg hAB_BpCp) :
-    G.Inc (X₀ cfg hAB_BpCp hFrame) (OBLine cfg) :=
+    G.Inc (X₀ cfg hAB_BpCp hFrame) (OBLine cfg hO_ne_B) :=
   ProjectiveIncidence.meetPoint_right G hMeet _ _ hFrame.ACprime_ne_OB
 
 /-- F appartiene ad A'C'. -/
