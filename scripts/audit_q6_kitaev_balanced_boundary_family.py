@@ -18,7 +18,7 @@ def selected_coordinates(s):
     if s not in S_VALUES:
         raise ValueError(f"s must be one of {S_VALUES}")
     half = s // 2
-    return tuple(range(half)) + tuple(range(3, 3 + half)
+    return tuple(range(half)) + tuple(range(3, 3 + half))
 
 
 def boundary_sets(s):
