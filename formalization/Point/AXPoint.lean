@@ -61,6 +61,11 @@ axiom AX_POINT_001 : ∃ x : U, Point x
 /-- Conseguenza immediata: esiste un punto. -/
 theorem at_least_one_point : ∃ x : U, Point x := AX_POINT_001
 
+/-- The universe carrier is nonempty because it contains a point. -/
+theorem universe_nonempty : Nonempty U := by
+  obtain ⟨x, _hx⟩ := AX_POINT_001
+  exact ⟨x⟩
+
 /-!
 ## Modelli dell'interpretazione A
 
