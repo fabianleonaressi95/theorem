@@ -1416,48 +1416,6 @@ end AFPFrame
 
 end HessenbergReduction
 
-/-! =========================================================
-    HESSENBERG — TRE APPLICAZIONI DI PAPPO
-========================================================= -/
-
-/--
-Le tre applicazioni di Pappo sono rappresentate da tre configurazioni
-canoniche già costruite. Questa struttura non costruisce ancora tali
-configurazioni a partire da AFPFrame: rende esplicito il dato residuo.
--/
-namespace HessenbergReduction
-
-variable {G : ProjectiveIncidence.{u, v}}
-variable {hJoin : G.JoinExists}
-variable {hMeet : G.MeetExists}
-
-structure ThreePappusApplications where
-  first : PappusConfiguration.Data G hJoin
-  second : PappusConfiguration.Data G hJoin
-  third : PappusConfiguration.Data G hJoin
-
-theorem three_pappus_applications
-    (hPappus : G.PappusTheorem)
-    (apps : ThreePappusApplications (G := G) (hJoin := hJoin)) :
-    PappusConfiguration.Collinear apps.first hMeet ∧
-    PappusConfiguration.Collinear apps.second hMeet ∧
-    PappusConfiguration.Collinear apps.third hMeet := by
-  exact ⟨hPappus hJoin hMeet apps.first,
-    hPappus hJoin hMeet apps.second,
-    hPappus hJoin hMeet apps.third⟩
-
-/--
-Obbligo geometrico non ancora risolto: costruire le tre configurazioni
-di Pappo (e identificare i loro punti di Pappo con M,X₀,E; P,X₀,F;
-M,N,P) a partire dalla configurazione AFP e dalle ipotesi di
-non-degenerazione. Il teorema precedente non assolve questo obbligo.
--/
-def ThreePappusApplicationsObligation : Prop :=
-  ∀ (cfg : DesarguesConfiguration.Data G hJoin hMeet),
-    Nonempty (ThreePappusApplications (G := G) (hJoin := hJoin))
-
-end HessenbergReduction
-
 
 /-! =========================================================
     PAPPO — FORMULAZIONE INCIDENZIALE AFP (CASO PROPRIO)
