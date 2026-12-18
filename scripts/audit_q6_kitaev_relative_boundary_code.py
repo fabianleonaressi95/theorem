@@ -122,8 +122,10 @@ def audit(n: int = 6) -> dict:
     chain_ok = all(chain_identity_holds(cells, k) for k in range(1, n))
     n_qubits = counts[1]
     k_encoded = n_qubits - ranks[1] - ranks[2]
-    x_distance = 2  # minimum Hamming distance between A00 and A11
-    z_distance = min_cut_between_patches(n)
+    # With H_X=partial_1 and H_Z=partial_2^T, cuts are logical X
+    # representatives and relative paths are logical Z representatives.
+    x_distance = min_cut_between_patches(n)
+    z_distance = 2  # minimum Hamming distance between A00 and A11
     exact = (counts == {0: 32, 1: 128, 2: 192, 3: 144, 4: 58, 5: 12, 6: 1}
              and ranks == {1: 32, 2: 95, 3: 97, 4: 47, 5: 11, 6: 1}
              and chain_ok and k_encoded == 1 and x_distance == 2 and z_distance == 32)
@@ -137,8 +139,8 @@ def audit(n: int = 6) -> dict:
         "css_code": {"n": n_qubits, "k": k_encoded, "d_X": x_distance, "d_Z": z_distance,
                      "parameters": f"[[{n_qubits},{k_encoded},{min(x_distance, z_distance)}]]"},
         "logical_geometry": {
-            "X_logical": "a shortest relative 1-chain joining A00 to A11; weight 2",
-            "Z_logical": "a minimum edge cut separating A00 from A11; weight 32",
+            "X_logical": "a minimum edge cut separating A00 from A11; weight 32",
+            "Z_logical": "a shortest relative 1-chain joining A00 to A11; weight 2",
             "min_cut_certificate": "integral max-flow/min-cut on the Q6 graph"},
         "status": "EXACT_CERTIFICATE" if exact else "FAIL",
         "limitations": [
