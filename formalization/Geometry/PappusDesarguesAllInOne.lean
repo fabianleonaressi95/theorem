@@ -1612,6 +1612,7 @@ L'identificazione Q_P = E è dedotta dalle incidenze e
 dall'unicità delle rette AC e OQ.
 -/
 theorem first_frame_point_E
+    (hMeetUnique : G.MeetUnique)
     (app : FirstPappusFrame cfg hAB_BpCp hO_ne_B hA_ne_Cprime hFrame) :
     app.pappus.Q =
       AFPFrame.E cfg hAB_BpCp hO_ne_B hA_ne_Cprime hFrame := by
@@ -1649,7 +1650,7 @@ theorem first_frame_point_E
     rw [← hOQ_line]
     exact app.pappus.Q_on_AprimeC
   exact ProjectiveIncidence.meetPoint_eq_of_inc
-    G hMeet hFrame.AC_ne_OQ
+    G hMeet hMeetUnique
     (AFPFrame.ACLine cfg)
     (AFPFrame.OQLine cfg hAB_BpCp hFrame.O_ne_Q)
     hFrame.AC_ne_OQ
@@ -1660,6 +1661,7 @@ L'identificazione R_P = X₀ è dedotta dalle incidenze e
 dall'unicità delle rette AC' e OB.
 -/
 theorem first_frame_point_X0
+    (hMeetUnique : G.MeetUnique)
     (app : FirstPappusFrame cfg hAB_BpCp hO_ne_B hA_ne_Cprime hFrame) :
     app.pappus.R =
       AFPFrame.X₀ cfg hAB_BpCp hO_ne_B hA_ne_Cprime hFrame := by
@@ -1696,7 +1698,7 @@ theorem first_frame_point_X0
     rw [← hOB_line]
     exact app.pappus.R_on_BprimeC
   exact ProjectiveIncidence.meetPoint_eq_of_inc
-    G hMeet hFrame.ACprime_ne_OB
+    G hMeet hMeetUnique
     (AFPFrame.ACprimeLine cfg hA_ne_Cprime)
     (AFPFrame.OBLine cfg hO_ne_B)
     hFrame.ACprime_ne_OB
@@ -1726,9 +1728,9 @@ theorem first_pappus_application
   refine ⟨axis, ?_, ?_, ?_⟩
   · rw [first_frame_point_Z hMeetUnique app]
     exact hM
-  · rw [first_frame_point_X0 app]
+  · rw [first_frame_point_X0 hMeetUnique app]
     exact hX0
-  · rw [first_frame_point_E app]
+  · rw [first_frame_point_E hMeetUnique app]
     exact hE
 
 end HessenbergReduction
