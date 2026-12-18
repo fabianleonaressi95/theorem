@@ -21,8 +21,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run geometric and spectral tests
-        run: python -m unittest tests.test_gsr_shell_spectrum -v
+      - name: Install symbolic audit dependency
+        run: python -m pip install sympy
+      - name: Run geometric, spectral, and exact Pellis tests
+        run: python -m unittest tests.test_gsr_shell_spectrum tests.test_pellis_gsr_exact_audit -v
+      - name: Run exact Pellis audit
+        run: python -m audits.pellis_gsr_exact_audit > /tmp/pellis-exact-audit.json
       - name: Regenerate ten-level JSON/CSV
         run: |
           python -m research.golden_spheres_resonance_audit.gsr_shell_spectrum --output-dir /tmp/gsr-generated
