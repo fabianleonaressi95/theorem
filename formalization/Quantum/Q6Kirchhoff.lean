@@ -561,4 +561,37 @@ theorem edge_invariant_implies_constant
   rw [hs] at h
   exact h
 
+
+/--
+The kernel of the positive graph Laplacian on Q6
+consists exactly of the constant potentials.
+-/
+theorem harmonic_iff_constant
+    (f : Potential) :
+    IsHarmonic f ↔ IsConstantPotential f := by
+  constructor
+  · intro hH
+    have hWeighted :
+        (∑ v : Vertex, f v * laplacian f v) = 0 :=
+      harmonic_weighted_laplacian_sum_zero f hH
+
+    rw [weighted_laplacian_eq_half_dirichletEnergy] at hWeighted
+
+    have hEnergy : dirichletEnergy f = 0 := by
+      nlinarith [hWeighted]
+
+    have hEdges :=
+      dirichletEnergy_zero_implies_edge_equal f hEnergy
+
+    exact edge_invariant_implies_constant f hEdges
+
+  · intro hConstant
+    obtain ⟨c, hc⟩ := hConstant
+    have hConst : f = constantPotential c := by
+      funext v
+      exact hc v
+    intro v
+    rw [hConst]
+    exact laplacian_constant c v
+
 end Q6Kirchhoff
