@@ -149,11 +149,11 @@ def audit_case(s):
     selected, a0, a1 = boundary_sets(s)
     counts, ranks = relative_chain_audit(s, selected)
     n = counts[1]
-    dx = min(
+    path_distance = min(
         sum(x[i] != y[i] for i in range(N))
         for x in a0 for y in a1
     )
-    dz = min_edge_cut(a0, a1)
+    cut_distance = min_edge_cut(a0, a1)
     return {
         "s": s,
         "selected_coordinates": list(selected),
@@ -169,14 +169,16 @@ def audit_case(s):
             "rank_HX": ranks[1],
             "rank_HZ": ranks[2],
             "k": n - ranks[1] - ranks[2],
-            "dX": dx,
-            "dZ": dz,
-            "distance": min(dx, dz)
+            # With H_X=partial_1 and H_Z=partial_2^T, the cut is
+            # the logical-X representative and the relative path is Z.
+            "dX": cut_distance,
+            "dZ": path_distance,
+            "distance": min(cut_distance, path_distance)
         },
         "predicted_formula": {
             "n": 192 - (N - s) * (2 ** (N - s)),
-            "dX": s,
-            "dZ": s * (2 ** (N - s)),
+            "dX": s * (2 ** (N - s)),
+            "dZ": s,
             "distance": s
         }
     }
