@@ -797,7 +797,7 @@ theorem discrete_integration_by_parts
       -(∑ v : Vertex, f v *
         (∑ i : Coordinate,
           (J (v, i) - J (flipVertex v i, i)))) := by
-          congr 1
+          apply congrArg (fun x : ℝ => -x)
           apply Finset.sum_congr rfl
           intro v hv
           rw [Finset.mul_sum]
