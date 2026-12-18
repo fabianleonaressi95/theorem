@@ -39,17 +39,19 @@ The long exact sequence of the pair gives
 \(H_1(Q_6,A;\mathbb F_2)\cong\widetilde H_0(A;\mathbb F_2)
 \cong\mathbb F_2\), since Q6 is contractible and A has two components.
 
-## Distances
+## Distances and CSS convention
 
-A relative logical X representative is a path joining A0 to A1.
-Their graph distance is the Hamming distance between antipodes, hence
-\(d_X=6\).
+With \(H_X=\partial_1\) and \(H_Z=\partial_2^{\mathsf T}\), a relative
+path joining A0 to A1 represents a logical **Z** operator. Its length is
+the Hamming distance between antipodes, hence \(d_Z=6\).
 
-A relative logical Z representative is an edge cut separating A0 from A1.
-The edge connectivity of the six-cube is 6: the degree of either endpoint
-gives a cut of size 6, and the six-cube is 6-edge-connected. The audit
-independently computes the unit-capacity integral min-cut by Edmonds-Karp.
-Thus \(d_Z=6\) and the CSS parameters are
+A relative edge cut separating A0 from A1 represents a logical **X**
+operator. The edge connectivity of the six-cube is 6: the degree of either
+endpoint gives a cut of size 6, and the six-cube is 6-edge-connected. The
+audit independently computes the unit-capacity integral min-cut by
+Edmonds-Karp. Thus \(d_X=6\).
+
+The CSS parameters are
 \[
 \boxed{[[192,1,6]]}.
 \]
