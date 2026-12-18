@@ -47,7 +47,7 @@ def main():
     assert matrix == expected_matrix, matrix
     # The matrix consists of two 2x2 blocks with eigenvalues 5,7,
     # and two scalar 6 blocks.
-    spectrum = [5, 6, 6, 6, 6, 7]
+    spectrum = [5, 5, 6, 6, 7, 7]
     assert len(spectrum) == DIM
     assert all(value > 0 for value in spectrum)
     print({
