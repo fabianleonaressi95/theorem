@@ -73,6 +73,23 @@ theorem joinLine_right
     G.Inc B (joinLine G hJoin A B hAB) :=
   (Classical.choose_spec (hJoin A B hAB)).2
 
+
+/-- Ogni retta che contiene A e B coincide con la retta canonica AB. -/
+theorem joinLine_eq_of_inc
+    (hJoin : G.JoinExists)
+    (hUnique : G.JoinUnique)
+    (A B : G.Point)
+    (hAB : A ≠ B)
+    (l : G.Line)
+    (hA : G.Inc A l)
+    (hB : G.Inc B l) :
+    l = joinLine G hJoin A B hAB := by
+  apply hUnique A B hAB l (joinLine G hJoin A B hAB)
+  · exact hA
+  · exact hB
+  · exact joinLine_left G hJoin A B hAB
+  · exact joinLine_right G hJoin A B hAB
+
 noncomputable def meetPoint
     (hMeet : G.MeetExists)
     (l m : G.Line)
@@ -92,6 +109,23 @@ theorem meetPoint_right
     (hlm : l ≠ m) :
     G.Inc (meetPoint G hMeet l m hlm) m :=
   (Classical.choose_spec (hMeet l m hlm)).2
+
+
+/-- Ogni punto comune a due rette distinte coincide con la loro intersezione canonica. -/
+theorem meetPoint_eq_of_inc
+    (hMeet : G.MeetExists)
+    (hUnique : G.MeetUnique)
+    (l m : G.Line)
+    (hlm : l ≠ m)
+    (P : G.Point)
+    (hPl : G.Inc P l)
+    (hPm : G.Inc P m) :
+    P = meetPoint G hMeet l m hlm := by
+  apply hUnique l m hlm P (meetPoint G hMeet l m hlm)
+  · exact hPl
+  · exact hPm
+  · exact meetPoint_left G hMeet l m hlm
+  · exact meetPoint_right G hMeet l m hlm
 
 end ProjectiveIncidence
 
