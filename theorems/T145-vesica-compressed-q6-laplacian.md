@@ -51,7 +51,7 @@ Hence
 \[
 \boxed{\operatorname{Spec}(L_{\rm ves})=\{5,6,6,6,6,7\}}
 \]
-with multiplicities \(1,4,1\), respectively. The characteristic polynomial is
+with multiplicities \(2,2,2\), respectively. The characteristic polynomial is
 \[
 (\lambda-5)(\lambda-6)^4(\lambda-7).
 \]
