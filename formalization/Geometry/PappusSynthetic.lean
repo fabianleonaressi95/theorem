@@ -541,4 +541,17 @@ di Desargues. La dimostrazione sintetica resta OPEN.
 def PappusImpliesDesargues (G : ProjectiveIncidence.{u, v}) : Prop :=
   G.ProjectivePlane → G.PappusTheorem → G.DesarguesTheorem
 
+/--
+Applicazione esplicita dell'implicazione di Hessenberg.
+Questo lemma usa l'implicazione come ipotesi: non ne dimostra
+ancora la validità, che resta OPEN.
+-/
+theorem pappus_implies_desargues_statement
+    (G : ProjectiveIncidence.{u, v})
+    (hPlane : G.ProjectivePlane)
+    (hPappus : G.PappusTheorem)
+    (hImp : G.PappusImpliesDesargues) :
+    G.DesarguesTheorem :=
+  hImp hPlane hPappus
+
 end ProjectiveIncidence
