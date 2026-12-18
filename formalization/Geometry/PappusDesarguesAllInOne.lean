@@ -1457,3 +1457,92 @@ def ThreePappusApplicationsObligation : Prop :=
     Nonempty (ThreePappusApplications G hJoin)
 
 end HessenbergReduction
+
+
+/-! =========================================================
+    PAPPO — FORMULAZIONE INCIDENZIALE AFP (CASO PROPRIO)
+========================================================= -/
+
+/--
+Forma incidenziale di Pappo usata da Bordg (AFP), limitata al caso
+proprio: i sei vertici sono quelli di PappusBase e i tre punti
+P,Q,R appartengono alle rispettive coppie di rette trasversali.
+La distinzione delle rette è esplicita, così i tre punti canonici
+sono intersezioni ben definite.
+-/
+namespace PappusConfiguration
+
+variable {G : ProjectiveIncidence.{u, v}}
+variable {hJoin : G.JoinExists}
+
+structure Pappus2Data where
+  base : PappusBase G
+  P : G.Point
+  Q : G.Point
+  R : G.Point
+  ABprime_ne_AprimeB :
+    base.ABprimeLine hJoin ≠ base.AprimeBLine hJoin
+  ACprime_ne_AprimeC :
+    base.ACprimeLine hJoin ≠ base.AprimeCLine hJoin
+  BCprime_ne_BprimeC :
+    base.BCprimeLine hJoin ≠ base.BprimeCLine hJoin
+  P_on_ABprime : G.Inc P (base.ABprimeLine hJoin)
+  P_on_AprimeB : G.Inc P (base.AprimeBLine hJoin)
+  Q_on_ACprime : G.Inc Q (base.ACprimeLine hJoin)
+  Q_on_AprimeC : G.Inc Q (base.AprimeCLine hJoin)
+  R_on_BCprime : G.Inc R (base.BCprimeLine hJoin)
+  R_on_BprimeC : G.Inc R (base.BprimeCLine hJoin)
+
+/--
+Da Pappus nella formulazione canonica segue la formulazione
+incidenziale propria: i punti P,Q,R non devono essere scelti
+come meetPoint, perché l'unicità dell'intersezione li identifica
+con i tre punti canonici X,Y,Z.
+-/
+theorem pappus2_collinear
+    (hMeet : G.MeetExists)
+    (hMeetUnique : G.MeetUnique)
+    (hPappus : G.PappusTheorem)
+    (cfg : Pappus2Data (G := G) (hJoin := hJoin)) :
+    ∃ axis : G.Line,
+      G.Inc cfg.P axis ∧
+      G.Inc cfg.Q axis ∧
+      G.Inc cfg.R axis := by
+  let canonical : PappusConfiguration.Data G hJoin :=
+    ⟨cfg.base, cfg.ABprime_ne_AprimeB,
+      cfg.ACprime_ne_AprimeC, cfg.BCprime_ne_BprimeC⟩
+  have hP :
+      cfg.P = PappusConfiguration.X canonical hMeet :=
+    ProjectiveIncidence.meetPoint_eq_of_inc
+      G hMeet hMeetUnique
+      (cfg.base.ABprimeLine hJoin)
+      (cfg.base.AprimeBLine hJoin)
+      cfg.ABprime_ne_AprimeB
+      cfg.P cfg.P_on_ABprime cfg.P_on_AprimeB
+  have hQ :
+      cfg.Q = PappusConfiguration.Y canonical hMeet :=
+    ProjectiveIncidence.meetPoint_eq_of_inc
+      G hMeet hMeetUnique
+      (cfg.base.ACprimeLine hJoin)
+      (cfg.base.AprimeCLine hJoin)
+      cfg.ACprime_ne_AprimeC
+      cfg.Q cfg.Q_on_ACprime cfg.Q_on_AprimeC
+  have hR :
+      cfg.R = PappusConfiguration.Z canonical hMeet :=
+    ProjectiveIncidence.meetPoint_eq_of_inc
+      G hMeet hMeetUnique
+      (cfg.base.BCprimeLine hJoin)
+      (cfg.base.BprimeCLine hJoin)
+      cfg.BCprime_ne_BprimeC
+      cfg.R cfg.R_on_BCprime cfg.R_on_BprimeC
+  rcases hPappus hJoin hMeet canonical with
+    ⟨axis, hX, hY, hZ⟩
+  refine ⟨axis, ?_, ?_, ?_⟩
+  · rw [hP]
+    exact hX
+  · rw [hQ]
+    exact hY
+  · rw [hR]
+    exact hZ
+
+end PappusConfiguration
