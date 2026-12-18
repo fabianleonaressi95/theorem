@@ -170,3 +170,96 @@ These tests validate the declared benchmark constructions. They do not prove tha
 1. S. Pellis, *Fine-Structure Constant via the Golden Spheres Resonance* (11 September 2025), SSRN DOI [10.2139/ssrn.5473588](https://doi.org/10.2139/ssrn.5473588), 52-page preprint posted 2 October 2025. Source locations above are section/equation locators; PDF page numbers await direct inspection.
 2. Author-uploaded full-text transcription: [ResearchGate record](https://www.researchgate.net/publication/396140582_Fine-Structure_Constant_via_the_Golden_Spheres_Resonance). OCR omits displayed equation bodies in multiple locations.
 3. Existing audit: [04_pellis_functions_golden_spheres_resonance.md](../collaborations/pellis/04_pellis_functions_golden_spheres_resonance.md). This new audit does not replace or overwrite it.
+
+
+## 9. Direct-PDF verification addendum (uploaded 52-page PDF)
+
+The author-supplied PDF `5473588.pdf` is now available and has been inspected directly, including rendered page images. PDF page numbers below are 1-based.
+
+### 9.1 Radius convention: exact conflict confirmed
+
+- §4, eq. (42), PDF p. 15: `R_n=R_0 φ^{-n}`, n=0,1,2,...; eq. (43) gives `R_(n+1)/R_n=φ^{-1}` and `R_n→0`. The prose explicitly calls this a hierarchy of diminishing radii.
+- §5, PDF p. 19: the printed table lists (R_n,f_n)=(1,1),(1.6180,0.6180),(2.6180,0.3819),...,(68.0134,0.0139). This is an expanding radius sequence with decreasing frequencies. The table therefore cannot represent the diminishing-radius hierarchy of eq. (42).
+- §6, eqs. (71)–(74), PDF p. 21: the mode condition is `k_(n,m) R_n=mπ`; hence `k_(n,m)=mπ/R_n`, `ω_(n,m)=c mπ/R_n`; substituting `R_n=R_0 φ^{-n}` gives `ω_(n,m)=mπc φ^n/R_0`. This is internally consistent with shrinking radii and increasing frequencies, but opposite to the §5 table's paired trend.
+- §12, PDF p. 31, repeats smaller spheres and the same shrinking convention.
+
+### 9.2 The ten-row table does not sum to its claimed target
+
+The ten displayed P_n values on PDF p. 19 are:
+`137.036, 51.431, 19.284, 7.231, 2.709, 1.014, 0.380, 0.142, 0.053, 0.020`.
+Their arithmetic sum is **219.300**, not 137.036. The first row alone is already 137.036, and every subsequent displayed contribution is positive. Thus the printed statement that summing these ten P_n values approaches 137.036 is contradicted by the table as printed. This is an exact arithmetic check on the rounded printed entries; it does not depend on interpreting the missing equation glyphs.
+
+### 9.3 Eq. (132): energy does not decay across levels
+
+Direct inspection of PDF p. 31 confirms:
+[
+E_{n,m}=\frac12\rho v^2 A_n k_{n,m}^{2},\quad
+A_n=4\pi R_n^2,\quad
+k_{n,m}=\frac{m\pi}{R_0}\varphi^n,
+\quad R_n=R_0\varphi^{-n}.
+]
+Substitution gives
+[
+A_n k_{n,m}^2
+=4\pi R_0^2\varphi^{-2n}
+\frac{m^2\pi^2}{R_0^2}\varphi^{2n}
+=4m^2\pi^3,
+]
+and therefore
+[
+E_{n,m}=2\rho v^2m^2\pi^3,
+]
+independent of n. For each fixed m, `sum_(n=0)^∞ E_(n,m)` diverges. Moreover, `sum_(m=1)^∞ m²` diverges. This directly contradicts the sentence following eq. (134) claiming convergence due to geometric decay of A_n and φ-scaling of k_nm. Classification: **EXACT_CONTRADICTION_WITHIN_THE_PRINTED_EQUATIONS**. A finite cutoff, an additional n-dependent occupation/amplitude factor, or a different energy law is required; none is included in eqs. (132)–(134).
+
+Eq. (138), PDF p. 32, itself simplifies to a level-independent expression for each fixed m:
+[
+E_{n,m}\propto k_{n,m}^2 A_n
+=4\pi\left(\frac{m\pi}{R_0}\right)^2R_0^2,
+]
+and the accompanying prose explicitly says the φ-scaling cancels. This confirms, rather than repairs, the non-decay.
+
+### 9.4 The operator expectation cannot equal 137 under the stated normalization
+
+The operator and expectation are explicit in §10–11, PDF pp. 27–29:
+[
+\widehat R_\varphi=\sum_{n=1}^{\infty}\varphi^{-n}|n\rangle\langle n|,
+\quad
+|\Psi\rangle=\sum_{n=1}^{\infty}c_n|n\rangle,
+\quad \sum_n|c_n|^2=1,
+]
+[
+R[\Psi]=\langle\Psi|\widehat R_\varphi|\Psi\rangle
+=\sum_{n=1}^{\infty}\varphi^{-n}|c_n|^2.
+]
+Since `0 < φ^{-n} ≤ φ^{-1}`, every normalized state satisfies
+[
+0<R[\Psi]\le\varphi^{-1}\approx0.618034.
+]
+Thus eq. (130)'s identification `α^{-1}≈⟨Ψ|Rhat_φ|Ψ⟩` is impossible for the operator defined in eq. (122), because `α^{-1}≈137.036`. This is an operator-norm bound, not a numerical approximation issue.
+
+There is a second obstruction in the proposed coefficient map. Eq. (126) requires block sums `sum_(n∈B_k)|c_n|²=a_k/N`. The specific Pellis expression in eq. (128) has coefficients `a_2=360`, `a_3=-2`, `a_5=3^{-5}`. With positive `N=Σa_k=358+3^{-5}`, the k=3 block sum would be negative, impossible because it is a sum of squared moduli. Numerically `P(φ)/N≈0.382778`, but this does not solve the negative-block problem or produce the claimed 137 expectation.
+
+The text says N may instead be absorbed into the operator definition or the coefficients changed so N=1. That would define a different, rescaled operator or a different coefficient set; it does not establish eq. (130) for the operator in eq. (122). A physical derivation of the state and a positivity-compatible coefficient encoding remain OPEN. The source itself acknowledges on PDF p. 30 that the coefficients need first-principles derivation and the state needs a dynamical selection mechanism.
+
+### 9.5 Fourier and spectral definitions: exact source formulas now transcribed
+
+On PDF p. 12:
+- Eq. (25): `P_F(x)=Σ_(n=1)^N a_n cos((nπ/φ^n) x)`.
+- Eq. (26): `P_∞(x)=Σ_(n=1)^∞ 1/(φ^(n s) x^n)`, for `s∈R`.
+- Eq. (27): `P_∞(φ)=Σ_(n=1)^∞1/φ^(n(s+1))=ζ_φ(s+1)`.
+
+These are definitions/ansätze in the manuscript, not a fully specified Fourier transform theorem: no interval, measure, orthogonality statement, coefficient extraction rule, or boundary-value problem accompanies eq. (25). Eq. (27) is a geometric series in `φ^{-(s+1)}`; for real s it converges iff `s+1>0`, and its sum is `1/(φ^{s+1}-1)`. The notation `ζ_φ` is introduced by this equality but is not independently characterized as a standard zeta function in the inspected passage.
+
+### 9.6 Evidence status updates
+
+| Claim | Updated classification |
+|---|---|
+| §5 table vs shrinking-radius equations | SOURCE_CONFLICT — directly verified in PDF pp. 15, 19, 21, 31 |
+| Sum of ten printed P_n entries | EXACT_ARITHMETIC: 219.300 |
+| Eq. (132) energy scaling and claimed convergence | EXACT_CONTRADICTION_WITHIN_PRINTED_EQUATIONS |
+| Eq. (130) expectation equals α⁻¹ for eq. (122) operator | EXACT_CONTRADICTION_BY_OPERATOR_NORM |
+| Eq. (126) encodes negative Pell coefficient as squared modal weights | EXACT_CONTRADICTION_BY_POSITIVITY |
+| Pellis Fourier ansatz eq. (25) | SOURCE_FORMULA_TRANSCRIBED; mathematical interpretation OPEN |
+| Pellis zeta-like series eqs. (26)–(27) | EXACT_GEOMETRIC_SERIES_CONDITIONAL_ON s>-1 |
+| Physical derivation of α | OPEN |
+
