@@ -242,14 +242,9 @@ The line predicate and incidence relation are additional vocabulary.
 Geometric incidence axioms, if adopted later, must be stated separately.
 -/
 
-/-- The carrier of geometric points, as a subtype of the original U. -/
-abbrev PointCarrier : Type u :=
-  {x : U // Point x}
-
-/-- The original point-existence axiom makes the point carrier nonempty. -/
-theorem pointCarrier_nonempty : Nonempty PointCarrier := by
-  obtain ⟨x, hx⟩ := AX_POINT_001
-  exact ⟨⟨x, hx⟩⟩
+/-- The incidence point carrier is the same nonempty point set. -/
+theorem pointCarrier_nonempty : Nonempty PointCarrier :=
+  pointSet_nonempty
 
 /--
 An incidence vocabulary extending the original language.
