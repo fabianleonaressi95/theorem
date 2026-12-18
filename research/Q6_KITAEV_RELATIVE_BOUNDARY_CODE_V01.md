@@ -46,7 +46,7 @@ Equivalently, the long exact sequence of the pair (Q6,A), with Q6 contractible a
 
 This is a genuine one-logical-qubit relative homological CSS code.
 
-## 3. Logical X distance
+## 3. Logical Z distance
 
 A relative 1-cycle may terminate on A. The nontrivial relative class is represented by a path joining A00 to A11. Their minimum graph distance is two, since the first two coordinates differ and all remaining coordinates may agree. Therefore
 
@@ -54,7 +54,7 @@ A relative 1-cycle may terminate on A. The nontrivial relative class is represen
 
 A weight-two representative is the two-edge path which flips x_0 and then x_1 (or in the reverse order), with the other four coordinates fixed.
 
-## 4. Logical Z distance
+## 4. Logical X distance
 
 A relative 1-cocycle can be extended by zero on edges contained in A. Since the full cube is contractible, it is the coboundary of a vertex potential f. The condition that it vanish on A-edges forces f to be constant on each of A00 and A11. A nontrivial relative cohomology class requires different constants on the two components. Its support is therefore an edge cut separating A00 from A11.
 
@@ -68,7 +68,7 @@ The integral max-flow/min-cut routine in the audit independently computes the sa
 
 \[\boxed{[[n,k,d]]=[[128,1,2]]}\]
 
-The code is nontrivial but has low distance: it is an exact finite-size relative code, not a fault-tolerant memory. The asymmetry d_X=2 versus d_Z=32 is a direct consequence of the chosen boundary geometry.
+The code is nontrivial but has low distance: it is an exact finite-size relative code, not a fault-tolerant memory. The asymmetry d_X=32 versus d_Z=2 is a direct consequence of the chosen boundary geometry.
 
 Under exchange x_0<->x_1, both A00 and A11 are preserved, and the code construction is invariant. This boundary pair therefore does not select L over R. It also singles out two coordinate directions and breaks the full GL(3,2)_L x GL(3,2)_R symmetry to a subgroup.
 
@@ -78,7 +78,7 @@ Crucially, the 128 relative-edge qubits are not the 64-dimensional vertex Hilber
 
 - **PROVED (relative topology):** the pair A has two connected components and H_1(Q6,A;F_2) has dimension one.
 - **PROVED (finite CSS algebra):** the relative incidence matrices commute in the CSS sense and encode exactly one qubit.
-- **PROVED (distance):** d_X=2 from the minimum distance between the boundary patches; d_Z=32 from the edge-connectivity/min-cut argument.
+- **PROVED (distance):** d_Z=2 from the minimum distance between the boundary patches; d_X=32 from the edge-connectivity/min-cut argument.
 - **EXACT_CERTIFICATE (audit implementation):** bitset Gaussian elimination and integral max-flow are encoded in the audit script. The script/tests are committed but have not been executed in the repository environment.
 - **OPEN:** a higher-distance boundary choice, an encoding from C[Q6], a boundary selector acting on the logical qubit without destroying coherence, and a physical realization.
 
