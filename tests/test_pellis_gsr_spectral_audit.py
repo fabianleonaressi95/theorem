@@ -35,7 +35,7 @@ class TestPellisGSRSpectralAudit(unittest.TestCase):
     def test_source_table_contributions_do_not_sum_to_claimed_target(self):
         report = audit(10)
         pdf = report["source_pdf_verification"]
-        self.assertEqual(pdf["source_table_Pn_sum_rounded"], "219.3")
+        self.assertEqual(pdf["source_table_Pn_sum_rounded"], "219.300")
         self.assertNotEqual(pdf["source_table_Pn_sum_rounded"], pdf["source_table_claimed_target"])
 
     def test_source_table_late_radii_are_not_phi_powers(self):
