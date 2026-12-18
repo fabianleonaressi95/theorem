@@ -3,7 +3,7 @@ name: Q6 balanced relative-boundary family audit
 on:
   push:
     branches:
-      - research/q6-kitaev-antipodal-boundary-v01
+      - research/q6-kitaev-balanced-boundary-family-v01
     paths:
       - 'scripts/audit_q6_kitaev_balanced_boundary_family.py'
       - 'tests/test_q6_kitaev_balanced_boundary_family.py'
