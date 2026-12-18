@@ -635,6 +635,126 @@ theorem O_on_CCprime (cfg : Data G hJoin hMeet) :
       (ProjectiveIncidence.joinLine G hJoin cfg.C cfg.Cprime cfg.C_ne_Cprime) :=
   cfg.center_on_CCprime
 
+
+/-! Unicità del centro, quando le rette di prospettività considerate
+    sono distinte. La distinzione è esplicita: non segue dai soli dati
+    della configurazione. -/
+
+/-- Ogni punto comune alle rette AA' e BB' coincide con O,
+    se tali rette sono distinte e vale l'unicità delle intersezioni. -/
+theorem center_unique_from_AA_BB
+    (cfg : Data G hJoin hMeet)
+    (hMeetUnique : G.MeetUnique)
+    (hAA_ne_BB :
+      ProjectiveIncidence.joinLine G hJoin
+        cfg.A cfg.Aprime cfg.A_ne_Aprime ≠
+      ProjectiveIncidence.joinLine G hJoin
+        cfg.B cfg.Bprime cfg.B_ne_Bprime)
+    (P : G.Point)
+    (hP_AA :
+      G.Inc P
+        (ProjectiveIncidence.joinLine G hJoin
+          cfg.A cfg.Aprime cfg.A_ne_Aprime))
+    (hP_BB :
+      G.Inc P
+        (ProjectiveIncidence.joinLine G hJoin
+          cfg.B cfg.Bprime cfg.B_ne_Bprime)) :
+    P = cfg.O := by
+  have hP :=
+    ProjectiveIncidence.meetPoint_eq_of_inc
+      G hMeet hMeetUnique
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.A cfg.Aprime cfg.A_ne_Aprime)
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.B cfg.Bprime cfg.B_ne_Bprime)
+      hAA_ne_BB P hP_AA hP_BB
+  have hO :=
+    ProjectiveIncidence.meetPoint_eq_of_inc
+      G hMeet hMeetUnique
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.A cfg.Aprime cfg.A_ne_Aprime)
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.B cfg.Bprime cfg.B_ne_Bprime)
+      hAA_ne_BB cfg.O
+      cfg.center_on_AAprime cfg.center_on_BBprime
+  exact hP.trans hO.symm
+
+/-- Versione simmetrica: le rette AA' e CC' determinano O. -/
+theorem center_unique_from_AA_CC
+    (cfg : Data G hJoin hMeet)
+    (hMeetUnique : G.MeetUnique)
+    (hAA_ne_CC :
+      ProjectiveIncidence.joinLine G hJoin
+        cfg.A cfg.Aprime cfg.A_ne_Aprime ≠
+      ProjectiveIncidence.joinLine G hJoin
+        cfg.C cfg.Cprime cfg.C_ne_Cprime)
+    (P : G.Point)
+    (hP_AA :
+      G.Inc P
+        (ProjectiveIncidence.joinLine G hJoin
+          cfg.A cfg.Aprime cfg.A_ne_Aprime))
+    (hP_CC :
+      G.Inc P
+        (ProjectiveIncidence.joinLine G hJoin
+          cfg.C cfg.Cprime cfg.C_ne_Cprime)) :
+    P = cfg.O := by
+  have hP :=
+    ProjectiveIncidence.meetPoint_eq_of_inc
+      G hMeet hMeetUnique
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.A cfg.Aprime cfg.A_ne_Aprime)
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.C cfg.Cprime cfg.C_ne_Cprime)
+      hAA_ne_CC P hP_AA hP_CC
+  have hO :=
+    ProjectiveIncidence.meetPoint_eq_of_inc
+      G hMeet hMeetUnique
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.A cfg.Aprime cfg.A_ne_Aprime)
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.C cfg.Cprime cfg.C_ne_Cprime)
+      hAA_ne_CC cfg.O
+      cfg.center_on_AAprime cfg.center_on_CCprime
+  exact hP.trans hO.symm
+
+/-- Versione simmetrica: le rette BB' e CC' determinano O. -/
+theorem center_unique_from_BB_CC
+    (cfg : Data G hJoin hMeet)
+    (hMeetUnique : G.MeetUnique)
+    (hBB_ne_CC :
+      ProjectiveIncidence.joinLine G hJoin
+        cfg.B cfg.Bprime cfg.B_ne_Bprime ≠
+      ProjectiveIncidence.joinLine G hJoin
+        cfg.C cfg.Cprime cfg.C_ne_Cprime)
+    (P : G.Point)
+    (hP_BB :
+      G.Inc P
+        (ProjectiveIncidence.joinLine G hJoin
+          cfg.B cfg.Bprime cfg.B_ne_Bprime))
+    (hP_CC :
+      G.Inc P
+        (ProjectiveIncidence.joinLine G hJoin
+          cfg.C cfg.Cprime cfg.C_ne_Cprime)) :
+    P = cfg.O := by
+  have hP :=
+    ProjectiveIncidence.meetPoint_eq_of_inc
+      G hMeet hMeetUnique
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.B cfg.Bprime cfg.B_ne_Bprime)
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.C cfg.Cprime cfg.C_ne_Cprime)
+      hBB_ne_CC P hP_BB hP_CC
+  have hO :=
+    ProjectiveIncidence.meetPoint_eq_of_inc
+      G hMeet hMeetUnique
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.B cfg.Bprime cfg.B_ne_Bprime)
+      (ProjectiveIncidence.joinLine G hJoin
+        cfg.C cfg.Cprime cfg.C_ne_Cprime)
+      hBB_ne_CC cfg.O
+      cfg.center_on_BBprime cfg.center_on_CCprime
+  exact hP.trans hO.symm
+
 /-- I tre punti d'intersezione dei lati corrispondenti sono collineari. -/
 def Collinear (cfg : Data G hJoin hMeet) : Prop :=
   ∃ axis : G.Line,
