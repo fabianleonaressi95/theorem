@@ -1,6 +1,6 @@
 {
   "audit": "q6-kitaev-relative-boundary-code-v0.1",
-  "status": "CODED_NOT_EXECUTED",
+  "status": "CORRECTED_LABELS_CI_PENDING",
   "field": "F_2",
   "boundary_pair": {
     "A00": "x0=0, x1=0",
@@ -33,22 +33,22 @@
   "css_code": {
     "n": 128,
     "k": 1,
-    "d_X": 2,
-    "d_Z": 32,
+    "d_X": 32,
+    "d_Z": 2,
     "d": 2,
     "parameters": "[[128,1,2]]"
   },
   "logical_operators": {
-    "X": "relative path joining A00 to A11; minimum weight 2",
-    "Z": "edge cut separating A00 from A11; minimum weight 32"
+    "X": "edge cut separating A00 from A11; minimum weight 32",
+    "Z": "relative path joining A00 to A11; minimum weight 2"
   },
   "min_cut": 32,
   "epistemic_status": {
     "relative_H1_dimension": "PROVED",
     "css_commutation": "PROVED",
     "encoded_dimension": "PROVED",
-    "X_distance": "PROVED",
-    "Z_distance": "PROVED_BY_EDGE_CONNECTIVITY_AND_MIN_CUT",
+    "X_distance": "PROVED_BY_EDGE_CONNECTIVITY_AND_MIN_CUT",
+    "Z_distance": "PROVED",
     "script_execution": "NOT_EXECUTED",
     "mapping_to_C_Q6_vertex_hilbert_space": "OPEN",
     "physical_implementation": "OPEN"
