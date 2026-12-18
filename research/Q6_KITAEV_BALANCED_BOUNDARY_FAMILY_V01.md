@@ -41,11 +41,12 @@ H_1(Q_6,A_s;\mathbb F_2)\cong
 \]
 Thus every member encodes one logical qubit.
 
-A relative logical X path must change all s selected coordinates, and a
-path changing only those coordinates exists. Hence
+A relative logical Z representative is a path joining the two boundary
+components. It must change all s selected coordinates, and a path changing
+only those coordinates exists. Hence
 \[
-d_X(s)=s.
-\]
+d_Z(s)=s.
+]
 
 For the Z distance, fix an assignment of the \(6-s\) free coordinates.
 The vertices with that assignment form a copy of \(Q_s\), containing one
@@ -56,7 +57,7 @@ least s edges, because the edge connectivity of \(Q_s\) is s. Conversely,
 removing the s selected-coordinate edges incident to the A0 endpoint in
 each fiber separates the two boundary sets. Therefore
 \[
-d_Z(s)=s2^{6-s}.
+d_X(s)=s2^{6-s}.
 \]
 For the three balanced values s=2,4,6, this gives
 \[
@@ -87,7 +88,9 @@ This gives a controlled family of L/R-exchange-invariant relative CSS
 boundary conditions. Increasing s increases the distance in this six-cube
 family, at the cost of increasing the number of edge qubits. The s=4 member
 is the previously audited balanced four-coordinate construction; s=6 is
-the antipodal-vertex construction. With the convention H_X=∂1 and
+the antipodal-vertex construction. With H_X=∂1 and H_Z=∂2^T, logical-X
+representatives are relative cuts and logical-Z representatives are relative
+paths. With the convention H_X=∂1 and
 H_Z=∂2^T, logical-X representatives are relative cuts and logical-Z
 representatives are relative paths.
 
