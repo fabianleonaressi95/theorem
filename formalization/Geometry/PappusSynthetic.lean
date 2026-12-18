@@ -124,12 +124,37 @@ structure PappusBase (G : ProjectiveIncidence.{u, v}) where
   Aprime_ne_Cprime : Aprime ≠ Cprime
   Bprime_ne_Cprime : Bprime ≠ Cprime
 
+  A_ne_Aprime : A ≠ Aprime
   A_ne_Bprime : A ≠ Bprime
   A_ne_Cprime : A ≠ Cprime
   B_ne_Aprime : B ≠ Aprime
+  B_ne_Bprime : B ≠ Bprime
   B_ne_Cprime : B ≠ Cprime
   C_ne_Aprime : C ≠ Aprime
   C_ne_Bprime : C ≠ Bprime
+  C_ne_Cprime : C ≠ Cprime
+
+namespace PappusBase
+
+variable {G : ProjectiveIncidence.{u, v}}
+
+/-- Le sei coppie di punti sono distinte: la configurazione è genuinamente a sei punti. -/
+theorem sixPointsPairwiseDistinct (cfg : PappusBase G) :
+    cfg.A ≠ cfg.B ∧ cfg.A ≠ cfg.C ∧ cfg.A ≠ cfg.Aprime ∧
+    cfg.A ≠ cfg.Bprime ∧ cfg.A ≠ cfg.Cprime ∧
+    cfg.B ≠ cfg.C ∧ cfg.B ≠ cfg.Aprime ∧
+    cfg.B ≠ cfg.Bprime ∧ cfg.B ≠ cfg.Cprime ∧
+    cfg.C ≠ cfg.Aprime ∧ cfg.C ≠ cfg.Bprime ∧
+    cfg.C ≠ cfg.Cprime ∧
+    cfg.Aprime ≠ cfg.Bprime ∧
+    cfg.Aprime ≠ cfg.Cprime ∧
+    cfg.Bprime ≠ cfg.Cprime := by
+  exact ⟨cfg.A_ne_B, cfg.A_ne_C, cfg.A_ne_Aprime,
+    cfg.A_ne_Bprime, cfg.A_ne_Cprime,
+    cfg.B_ne_C, cfg.B_ne_Aprime, cfg.B_ne_Bprime,
+    cfg.B_ne_Cprime, cfg.C_ne_Aprime, cfg.C_ne_Bprime,
+    cfg.C_ne_Cprime, cfg.Aprime_ne_Bprime,
+    cfg.Aprime_ne_Cprime, cfg.Bprime_ne_Cprime⟩
 
 namespace PappusBase
 
