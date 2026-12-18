@@ -257,3 +257,5 @@ The OCR rendering omits the actual displayed formula (132), so this is not yet a
 
 Question to Pellis: what is the n-dependence of the mode amplitude/normalization in (132), and where is the summable decay factor introduced in the energy per level?
 
+
+The same cancellation also affects the §12 prescription at lines 2031–2039, where the rendering says the modal coefficients are chosen proportional to k_(n,m)^2 A_n. For each fixed m this prescription is constant in n under the stated radius and wavenumber laws. If these coefficients are amplitudes in an orthonormal infinite-level Hilbert basis, the resulting sequence is not in ℓ² unless the proportionality constant is zero. If they are nonnegative modal weights, their sum over infinitely many levels also diverges. A finite cutoff N can be normalized, but the normalization then depends on N and has no nonzero fixed-level limit as N tends to infinity. This is a second CONDITIONAL consistency issue; it disappears only if an additional level-dependent factor or a different coefficient meaning is specified.
