@@ -229,6 +229,16 @@ def IncidenceAxiom004 (G : IncidenceGeometry) : Prop :=
       G.Incident p.1 l ∧
       G.Incident q.1 l
 
+/-! AX-INCIDENCE-005:
+    Every line has at least one point outside it.
+-/
+
+def IncidenceAxiom005 (G : IncidenceGeometry) : Prop :=
+  ∀ l : G.Obj,
+    G.Line l →
+    ∃ p : GeometryPointCarrier G,
+      ¬ G.Incident p.1 l
+
 def finiteGeometry : IncidenceGeometry where
   Obj := IncidenceCountermodel.MCarrier
   Point := IncidenceCountermodel.MPoint
@@ -256,6 +266,25 @@ theorem finiteGeometry_refutes_004 :
     h004 l hl
   exact h_empty ⟨p, q, hpq, hpi, hqi⟩
 
+/-- Every line in the finite model has an external point.
+    For the empty line this holds vacuously at the incidence level. -/
+theorem finiteGeometry_satisfies_005 :
+    IncidenceAxiom005 finiteGeometry := by
+  intro l hl
+  change 2 < l.val at hl
+  interval_cases hval : l.val
+  · omega
+  · omega
+  · omega
+  · refine ⟨⟨2, by decide⟩, ?_⟩
+    simp [IncidenceCountermodel.MIncident, hval]
+  · refine ⟨⟨0, by decide⟩, ?_⟩
+    simp [IncidenceCountermodel.MIncident, hval]
+  · refine ⟨⟨1, by decide⟩, ?_⟩
+    simp [IncidenceCountermodel.MIncident, hval]
+  · refine ⟨⟨0, by decide⟩, ?_⟩
+    simp [IncidenceCountermodel.MIncident, hval]
+
 theorem AX_INCIDENCE_004_independent_of_001_002_003 :
     IncidenceAxiom001 finiteGeometry ∧
     IncidenceAxiom002 finiteGeometry ∧
@@ -265,7 +294,8 @@ theorem AX_INCIDENCE_004_independent_of_001_002_003 :
     ⟨finiteGeometry_satisfies_001,
      finiteGeometry_satisfies_002,
      finiteGeometry_satisfies_003,
-     finiteGeometry_refutes_004⟩
+     finiteGeometry_refutes_004,
+     finiteGeometry_satisfies_005⟩
 
 
 /-! ============================================================
@@ -499,6 +529,7 @@ structure OriginalModelCertificate : Prop where
   axiom002 : IncidenceAxiom002 finiteGeometry
   axiom003 : IncidenceAxiom003 finiteGeometry
   not_axiom004 : ¬ IncidenceAxiom004 finiteGeometry
+  axiom005 : IncidenceAxiom005 finiteGeometry
 
 /-- Audit record for the dual finite geometry. -/
 structure DualModelCertificate : Prop where
