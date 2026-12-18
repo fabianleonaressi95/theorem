@@ -1544,11 +1544,71 @@ structure FirstPappusFrame
   vertex_Aprime : pappus.base.Aprime = AFPFrame.Q cfg hAB_BpCp
   vertex_Bprime : pappus.base.Bprime = cfg.B
   vertex_Cprime : pappus.base.Cprime = cfg.A
-  point_Z : pappus.P = DesarguesConfiguration.Z cfg
+  joinUnique : G.JoinUnique
   point_E : pappus.Q =
     AFPFrame.E cfg hAB_BpCp hO_ne_B hA_ne_Cprime hFrame
   point_X0 : pappus.R =
     AFPFrame.X₀ cfg hAB_BpCp hO_ne_B hA_ne_Cprime hFrame
+
+/--
+L'identificazione P = Z è dedotta dalle incidenze:
+Q e C' appartengono alla retta B'C', quindi la retta Q C'
+coincide con B'C' per unicità della congiungente.
+-/
+theorem first_frame_point_Z
+    (hMeetUnique : G.MeetUnique)
+    (app : FirstPappusFrame cfg hAB_BpCp hO_ne_B hA_ne_Cprime hFrame) :
+    app.pappus.P = DesarguesConfiguration.Z cfg := by
+  have hQ_ne_Cprime : AFPFrame.Q cfg hAB_BpCp ≠ cfg.Cprime := by
+    simpa [app.vertex_Aprime, app.vertex_B] using
+      app.pappus.base.B_ne_Aprime.symm
+  have hQC_line :
+      ProjectiveIncidence.joinLine G hJoin
+        (AFPFrame.Q cfg hAB_BpCp) cfg.Cprime hQ_ne_Cprime =
+      AFPFrame.BprimeCprimeLine cfg := by
+    apply ProjectiveIncidence.joinLine_eq_of_inc
+      G hJoin app.joinUnique
+      (AFPFrame.Q cfg hAB_BpCp) cfg.Cprime hQ_ne_Cprime
+      (AFPFrame.BprimeCprimeLine cfg)
+    · exact AFPFrame.Q_on_BprimeCprime cfg hAB_BpCp
+    · exact ProjectiveIncidence.joinLine_right G hJoin
+        cfg.Bprime cfg.Cprime cfg.Bprime_ne_Cprime
+  have hP_BC :
+      G.Inc app.pappus.P
+        (ProjectiveIncidence.joinLine G hJoin
+          cfg.B cfg.C cfg.B_ne_C) := by
+    have hP := app.pappus.P_on_ABprime
+    have hLine :
+        app.pappus.base.ABprimeLine hJoin =
+          ProjectiveIncidence.joinLine G hJoin
+            cfg.B cfg.C cfg.B_ne_C := by
+      apply ProjectiveIncidence.joinLine_eq_of_inc
+        G hJoin app.joinUnique cfg.B cfg.C cfg.B_ne_C
+        (app.pappus.base.ABprimeLine hJoin)
+      · simpa [PappusBase.ABprimeLine, app.vertex_A,
+          app.vertex_Bprime] using
+          (PappusBase.ABprimeLine_right app.pappus.base hJoin)
+      · simpa [PappusBase.ABprimeLine, app.vertex_A,
+          app.vertex_Bprime] using
+          (PappusBase.ABprimeLine_left app.pappus.base hJoin)
+    rw [hLine] at hP
+    exact hP
+  have hP_BpCp :
+      G.Inc app.pappus.P (AFPFrame.BprimeCprimeLine cfg) := by
+    have hP := app.pappus.P_on_AprimeB
+    have hLine :
+        app.pappus.base.AprimeBLine hJoin =
+          AFPFrame.BprimeCprimeLine cfg := by
+      simpa [PappusBase.AprimeBLine, app.vertex_Aprime,
+        app.vertex_B, AFPFrame.BprimeCprimeLine] using hQC_line
+    rw [hLine] at hP
+    exact hP
+  exact ProjectiveIncidence.meetPoint_eq_of_inc
+    G hMeet hMeetUnique
+    (ProjectiveIncidence.joinLine G hJoin cfg.B cfg.C cfg.B_ne_C)
+    (AFPFrame.BprimeCprimeLine cfg)
+    cfg.BC_ne_BprimeCprime
+    app.pappus.P hP_BC hP_BpCp
 
 /--
 Prima applicazione di Pappo della prova di Hessenberg:
@@ -1572,7 +1632,8 @@ theorem first_pappus_application
   obtain ⟨axis, hM, hE, hX0⟩ :=
     PappusConfiguration.pappus2_collinear hMeet hMeetUnique hPappus app.pappus
   refine ⟨axis, ?_, ?_, ?_⟩
-  · simpa [app.point_Z] using hM
+  · rw [first_frame_point_Z hMeetUnique app]
+    exact hM
   · simpa [app.point_X0] using hX0
   · simpa [app.point_E] using hE
 
