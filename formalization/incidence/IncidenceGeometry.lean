@@ -272,18 +272,19 @@ theorem finiteGeometry_satisfies_005 :
     IncidenceAxiom005 finiteGeometry := by
   intro l hl
   change 2 < l.val at hl
+  have hlt : l.val < 7 := l.isLt
   interval_cases hval : l.val
   · omega
   · omega
   · omega
-  · refine ⟨⟨2, by decide⟩, ?_⟩
-    simp [IncidenceCountermodel.MIncident, hval]
-  · refine ⟨⟨0, by decide⟩, ?_⟩
-    simp [IncidenceCountermodel.MIncident, hval]
-  · refine ⟨⟨1, by decide⟩, ?_⟩
-    simp [IncidenceCountermodel.MIncident, hval]
-  · refine ⟨⟨0, by decide⟩, ?_⟩
-    simp [IncidenceCountermodel.MIncident, hval]
+  · exact ⟨⟨2, by decide⟩, by
+      simp [IncidenceCountermodel.MIncident, hval]⟩
+  · exact ⟨⟨0, by decide⟩, by
+      simp [IncidenceCountermodel.MIncident, hval]⟩
+  · exact ⟨⟨1, by decide⟩, by
+      simp [IncidenceCountermodel.MIncident, hval]⟩
+  · exact ⟨⟨0, by decide⟩, by
+      simp [IncidenceCountermodel.MIncident, hval]⟩
 
 theorem AX_INCIDENCE_004_independent_of_001_002_003 :
     IncidenceAxiom001 finiteGeometry ∧
@@ -294,8 +295,7 @@ theorem AX_INCIDENCE_004_independent_of_001_002_003 :
     ⟨finiteGeometry_satisfies_001,
      finiteGeometry_satisfies_002,
      finiteGeometry_satisfies_003,
-     finiteGeometry_refutes_004,
-     finiteGeometry_satisfies_005⟩
+     finiteGeometry_refutes_004⟩
 
 
 /-! ============================================================
@@ -546,7 +546,8 @@ theorem original_model_certificate :
     ⟨finiteGeometry_satisfies_001,
      finiteGeometry_satisfies_002,
      finiteGeometry_satisfies_003,
-     finiteGeometry_refutes_004⟩
+     finiteGeometry_refutes_004,
+     finiteGeometry_satisfies_005⟩
 
 /-- The dual model provides its complete certificate. -/
 theorem dual_model_certificate :
