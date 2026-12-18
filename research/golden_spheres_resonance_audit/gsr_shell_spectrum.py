@@ -64,6 +64,7 @@ def spectral_rows(r0: float = 1.0, shell_count: int = 10) -> list[dict[str, floa
             "k_surface_l1": k_surface_l1,
             "k_ball_l0_q1": k_ball_l0_q1,
             "k_shell_l0_q1": k_shell_l0_q1,
+            "A_outer_times_k_ball_l0_q1_squared": 4.0 * PI * R**2 * k_ball_l0_q1**2,
             "omega_surface_l1_c1": k_surface_l1,
             "omega_ball_l0_q1_c1": k_ball_l0_q1,
             "omega_shell_l0_q1_c1": k_shell_l0_q1,
@@ -102,6 +103,7 @@ def audit(r0: float = 1.0, shell_count: int = 10) -> dict[str, Any]:
     radii = hierarchy(r0, shell_count)
     spectra = spectral_rows(r0, shell_count)
     total_shell_volume = sum(float(x["shell_volume"]) for x in radii)
+    area_k2 = [float(x["surface_area_outer"]) * (PI / float(x["outer_radius"]))**2 for x in radii]
     telescoped_volume = (4.0 * PI / 3.0) * (
         r0**3 - (r0 * PHI ** (-shell_count))**3
     )
@@ -132,6 +134,13 @@ def audit(r0: float = 1.0, shell_count: int = 10) -> dict[str, Any]:
         },
         "geometry": radii,
         "spectrum": spectra,
+        "conditional_energy_scaling_diagnostic": {
+            "quantity": "A_n * k_(n,m)^2 with A_n=4*pi*R_n^2 and k_(n,m)=m*pi/R_n",
+            "m_equals_1_values": area_k2,
+            "constant_value": 4.0 * PI**3,
+            "interpretation": "This geometric factor is independent of n. If the source energy formula is proportional to A_n*k^2 with level-independent amplitude, geometric area decay is exactly cancelled by k^2 growth; convergence then needs an additional n-dependent amplitude/weight or a different energy formula.",
+            "status": "CONDITIONAL_ON_SOURCE_EQUATION_132_AND_LEVEL_INDEPENDENT_AMPLITUDE"
+        },
         "volume_sum_check": {
             "sum_of_shell_volumes": total_shell_volume,
             "telescoped_formula": telescoped_volume,
