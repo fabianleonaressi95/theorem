@@ -117,6 +117,24 @@ def main():
             aggregate[key] += value
     assert aggregate == {"origin": 0, "7_L": 224, "7_R": 224, "49": 1568}
 
+    # Factor-support sparsity: count active L/R blocks separately for
+    # the translation vector and its covector.  This is a declared
+    # locality criterion, not a consequence of the group action alone.
+    support_scores = {}
+    for name in names:
+        typL, typR = name[1], name[3]
+        v_support = int(typL in ("B", "D", "E")) + int(typR in ("B", "D", "E"))
+        chi_support = int(typL in ("C", "D", "E")) + int(typR in ("C", "D", "E"))
+        support_scores[name] = {
+            "v_active_factors": v_support,
+            "chi_active_factors": chi_support,
+            "total_factor_support": v_support + chi_support,
+        }
+    minimum = min(x["total_factor_support"] for x in support_scores.values())
+    minimizers = sorted(k for k, x in support_scores.items()
+                        if x["total_factor_support"] == minimum)
+    assert minimum == 2 and minimizers == ["(A,E)", "(E,A)"]
+
     return {
         "audit": "q6-dual-pair-orbits-v0.1",
         "status": "PASS",
@@ -133,6 +151,15 @@ def main():
         "global_orbits": global_sizes,
         "vertex_stratum_counts_by_orbit": strata_counts,
         "aggregate_vertex_stratum_counts": aggregate,
+        "factor_support_by_orbit": support_scores,
+        "minimum_factor_support_selection": {
+            "criterion": "minimize active L/R factor blocks in v plus active L/R factor blocks in chi",
+            "minimum_score": minimum,
+            "selected_orbits": minimizers,
+            "interpretation": "one-factor-localized qubit; two mirror branches related by L<->R",
+            "unique_branch": False,
+            "status": "CONDITIONAL_ON_LOCALITY_MINIMUM_CRITERION"
+        },
         "conclusions": {
             "E_A_and_A_E": "fully aligned left-only and right-only dual pairs; 28 each",
             "left_supported_translation_vectors": "224 pairs across (E,A) and (E,C)",
