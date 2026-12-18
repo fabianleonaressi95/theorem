@@ -41,25 +41,27 @@ H_1(Q_6,A_s;\mathbb F_2)\cong
 \]
 Thus every member encodes one logical qubit.
 
-A relative logical Z representative is a path joining the two boundary
-components. It must change all s selected coordinates, and a path changing
-only those coordinates exists. Hence
+With the stated CSS convention \(H_X=\partial_1\) and
+\(H_Z=\partial_2^{\mathsf T}\), a relative path joining the two boundary
+components represents a logical **Z** operator. It must change all \(s\)
+selected coordinates, and a path changing only those coordinates exists.
+Hence
 \[
 d_Z(s)=s.
-]
+\]
 
-For the Z distance, fix an assignment of the \(6-s\) free coordinates.
-The vertices with that assignment form a copy of \(Q_s\), containing one
-vertex of each boundary component. These \(2^{6-s}\) fibers are vertex-
-disjoint and their selected-coordinate edges are pairwise disjoint. Every
-edge cut separating \(A_0(s)\) from \(A_1(s)\) must cut each fiber at
-least s edges, because the edge connectivity of \(Q_s\) is s. Conversely,
-removing the s selected-coordinate edges incident to the A0 endpoint in
-each fiber separates the two boundary sets. Therefore
+For the logical **X** distance, fix an assignment of the \(6-s\) free
+coordinates. The vertices with that assignment form a copy of \(Q_s\),
+containing one vertex of each boundary component. These \(2^{6-s}\) fibers
+are vertex-disjoint and their selected-coordinate edges are pairwise
+disjoint. Every edge cut separating \(A_0(s)\) from \(A_1(s)\) must cut each
+fiber in at least \(s\) edges, because the edge connectivity of \(Q_s\) is
+\(s\). Conversely, removing the \(s\) selected-coordinate edges incident
+to the A0 endpoint in each fiber separates the two boundary sets. Therefore
 \[
 d_X(s)=s2^{6-s}.
 \]
-For the three balanced values s=2,4,6, this gives
+For \(s=2,4,6\), this gives
 \[
 d(s)=\min(d_X,d_Z)=s.
 \]
@@ -85,14 +87,10 @@ boundary ranks over \(\mathbb F_2\), and the integral min-cut for each case.
 ## Interpretation and limitations
 
 This gives a controlled family of L/R-exchange-invariant relative CSS
-boundary conditions. Increasing s increases the distance in this six-cube
-family, at the cost of increasing the number of edge qubits. The s=4 member
-is the previously audited balanced four-coordinate construction; s=6 is
-the antipodal-vertex construction. With H_X=∂1 and H_Z=∂2^T, logical-X
-representatives are relative cuts and logical-Z representatives are relative
-paths. With the convention H_X=∂1 and
-H_Z=∂2^T, logical-X representatives are relative cuts and logical-Z
-representatives are relative paths.
+boundary conditions. Increasing \(s\) increases the distance in this
+six-cube family, at the cost of increasing the number of edge qubits. The
+\(s=4\) member is the previously audited balanced four-coordinate
+construction; \(s=6\) is the antipodal-vertex construction.
 
 These are relative codes on edge qubits, not a construction of an encoding
 isometry from the 64-dimensional vertex Hilbert space \(\mathbb C[Q_6]\).
@@ -101,7 +99,7 @@ established.
 
 ## Epistemic status
 
-- Family formulas for n, dX, and dZ: **PROVED** by subcube counting and
+- Family formulas for \(n,d_X,d_Z\): **PROVED** by subcube counting and
   disjoint-fiber edge-connectivity.
 - Relative boundary ranks and integral min-cuts: **EXACT_CERTIFICATE** when
   the committed regression workflow passes.
