@@ -184,13 +184,13 @@ This is CONDITIONAL: the complete operator and all prefactors in equations (112)
 
 From the repository root, run:
 - python -m research.golden_spheres_resonance_audit.gsr_shell_spectrum --output-dir research/golden_spheres_resonance_audit/generated
-- python -m unittest research.golden_spheres_resonance_audit.test_gsr_shell_spectrum -v
+- python -m unittest tests.test_gsr_shell_spectrum -v
 - python -m audits.pellis_gsr_exact_audit
 - python -m unittest tests.test_pellis_gsr_exact_audit -v
 
 Files:
 - research/golden_spheres_resonance_audit/gsr_shell_spectrum.py — calculations and JSON/CSV writer;
-- research/golden_spheres_resonance_audit/test_gsr_shell_spectrum.py — unit tests;
+- tests/test_gsr_shell_spectrum.py — unit tests;
 - research/golden_spheres_resonance_audit/generated/gsr_shell_spectrum.json — generated data;
 - research/golden_spheres_resonance_audit/generated/gsr_shell_spectrum.csv — generated table.
 
