@@ -15,7 +15,19 @@ def dec(x: Decimal) -> str:
 
 
 def _sin_decimal(x: Decimal) -> Decimal:
-    return D(str(math.sin(float(x))))
+    two_pi = D(2) * PI
+    x = x % two_pi
+    if x > PI:
+        x -= two_pi
+    term = x
+    total = x
+    n = 1
+    threshold = D(1).scaleb(-46)
+    while abs(term) > threshold:
+        term *= -(x*x) / (D(2*n) * D(2*n+1))
+        total += term
+        n += 1
+    return +total
 
 
 def ball_l0_dirichlet_fourier(p: Decimal, radius: Decimal) -> Decimal:
