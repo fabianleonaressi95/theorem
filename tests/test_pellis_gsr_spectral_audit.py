@@ -43,6 +43,13 @@ class TestPellisGSRSpectralAudit(unittest.TestCase):
         self.assertAlmostEqual(float(ball_l0_dirichlet_fourier(PI/R, R)), float(Decimal(2)*C*R**2), places=12)
         self.assertTrue(ball_l0_dirichlet_fourier(PI/(Decimal(2)*R), R).is_finite())
 
+    def test_energy_level_factor_cancels_exactly(self):
+        # A_n scales as phi^(-2n), while k_(n,m)^2 scales as phi^(2n).
+        for n in range(0, 25):
+            self.assertEqual(PHI ** (-2*n) * PHI ** (2*n), Decimal(1))
+        # Therefore a fixed occupied m contributes the same positive energy
+        # at every level; its unweighted infinite level sum diverges.
+        self.assertEqual(audit(10)["source_pdf_verification"]["infinite_level_sum"], "diverges_for_each_fixed_m")
     def test_source_table_contributions_do_not_sum_to_claimed_target(self):
         report = audit(10)
         pdf = report["source_pdf_verification"]
