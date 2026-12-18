@@ -905,8 +905,6 @@ No such reduction is postulated as an axiom, and no proof of
 Hessenberg is claimed here.
 -/
 
-universe u v
-
 namespace HessenbergReduction
 
 open ProjectiveIncidence
