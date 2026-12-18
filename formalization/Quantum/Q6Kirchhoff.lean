@@ -524,3 +524,57 @@ theorem weighted_laplacian_eq_half_dirichletEnergy
   nlinarith [hmain]
 
 end Q6Kirchhoff
+
+
+-- ============================================================
+-- ZERO-ENERGY KERNEL: GLOBAL CONSTANCY ON THE CONNECTED Q6 GRAPH
+-- ============================================================
+
+/-- Flipping an inserted coordinate is the same as first flipping
+    the old finite set and then flipping the inserted coordinate. -/
+theorem flipCoordinates_insert
+    (v : Vertex) (s : Finset Coordinate)
+    (i : Coordinate) (hi : i ∉ s) :
+    flipCoordinates v (insert i s) =
+      flipVertex (flipCoordinates v s) i := by
+  funext k
+  by_cases hki : k = i
+  · subst k
+    simp [flipCoordinates, flipVertex, hi]
+  · simp [flipCoordinates, flipVertex, hki, Finset.mem_insert, hki]
+
+/-- If a potential has equal values across every Q6 edge,
+    then it is invariant under flipping any finite set of coordinates. -/
+theorem flipCoordinates_preserves_potential
+    (f : Potential)
+    (hedge : ∀ v : Vertex, ∀ i : Coordinate,
+      f (flipVertex v i) = f v)
+    (v : Vertex) (s : Finset Coordinate) :
+    f (flipCoordinates v s) = f v := by
+  induction s using Finset.induction_on with
+  | empty =>
+      simp [flipCoordinates]
+  | @insert i s hi ih =>
+      rw [flipCoordinates_insert v s i hi]
+      rw [hedge (flipCoordinates v s) i]
+      exact ih
+
+/-- Zero Dirichlet energy is equivalent to being constant on all
+    64 vertices of Q6. This is the global kernel statement, not
+    merely the vanishing of each edge difference. -/
+theorem dirichletEnergy_zero_iff_constant
+    (f : Potential) :
+    dirichletEnergy f = 0 ↔ IsConstantPotential f := by
+  constructor
+  · intro hE
+    let v₀ : Vertex := fun _ => false
+    refine ⟨f v₀, ?_⟩
+    intro w
+    have hedge :=
+      dirichletEnergy_zero_implies_edge_equal f hE
+    rw [← flipCoordinates_differing v₀ w]
+    exact flipCoordinates_preserves_potential f hedge v₀
+      (differingCoordinates v₀ w)
+  · rintro ⟨c, hc⟩
+    unfold dirichletEnergy
+    simp [hc]
