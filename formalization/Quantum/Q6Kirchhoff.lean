@@ -480,6 +480,57 @@ theorem sum_flip_eq_sum
       ∑ v : Vertex, g v := by
   exact Equiv.sum_comp (flipEquiv i) g
 
+
+/-- Reversing a coordinate incidence negates the discrete gradient. -/
+theorem gradient_flip (f : Potential) (v : Vertex) (i : Coordinate) :
+    gradient f (flipVertex v i, i) =
+      - gradient f (v, i) := by
+  simp [gradient, edgeTarget, flipVertex_involutive]
+
+/-- Vertex inner product on real-valued Q6 potentials. -/
+def vertexInnerProduct (f g : Potential) : ℝ :=
+  ∑ v : Vertex, f v * g v
+
+/-- Edge inner product on real-valued Q6 currents. -/
+def edgeInnerProduct (J K : Current) : ℝ :=
+  ∑ v : Vertex, ∑ i : Coordinate, J (v, i) * K (v, i)
+
+/-- Symmetry of the vertex inner product. -/
+theorem vertexInnerProduct_comm (f g : Potential) :
+    vertexInnerProduct f g = vertexInnerProduct g f := by
+  unfold vertexInnerProduct
+  apply Finset.sum_congr rfl
+  intro v hv
+  ring
+
+/-- Symmetry of the edge inner product. -/
+theorem edgeInnerProduct_comm (J K : Current) :
+    edgeInnerProduct J K = edgeInnerProduct K J := by
+  unfold edgeInnerProduct
+  apply Finset.sum_congr rfl
+  intro v hv
+  apply Finset.sum_congr rfl
+  intro i hi
+  ring
+
+/-- Nonnegativity of the squared vertex norm. -/
+theorem vertexInnerProduct_self_nonneg (f : Potential) :
+    0 ≤ vertexInnerProduct f f := by
+  unfold vertexInnerProduct
+  apply Finset.sum_nonneg
+  intro v hv
+  exact mul_self_nonneg (f v)
+
+/-- Nonnegativity of the squared edge norm. -/
+theorem edgeInnerProduct_self_nonneg (J : Current) :
+    0 ≤ edgeInnerProduct J J := by
+  unfold edgeInnerProduct
+  apply Finset.sum_nonneg
+  intro v hv
+  apply Finset.sum_nonneg
+  intro i hi
+  exact mul_self_nonneg (J (v, i))
+
 /-- The sum of squared potential values is invariant under a flip. -/
 theorem sum_sq_flip_eq_sum_sq
     (f : Potential) (i : Coordinate) :
