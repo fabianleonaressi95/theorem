@@ -101,3 +101,35 @@ remains an additional assumption if it is desired later.
 -/
 
 end PointAxiomModels
+
+
+/-!
+## No-go result for a field on the primitive carrier
+
+The singleton interpretation is also a countermodel to the claim that
+AX-POINT-001 forces the primitive carrier itself to be a field.
+This does not rule out constructing a *new* coordinate carrier after
+adding suitable geometric structure. It rules out obtaining a field
+structure on the original carrier from point-existence alone.
+-/
+
+/-- The singleton type cannot carry a field structure. -/
+theorem noFieldStructureOnSingleton :
+    ¬ Nonempty (Field PUnit) := by
+  rintro ⟨inst⟩
+  letI : Field PUnit := inst
+  have h01 : (0 : PUnit) = 1 := Subsingleton.elim _ _
+  exact zero_ne_one h01
+
+/-- The singleton point model's carrier cannot be made into a field. -/
+theorem singletonCarrier_not_field :
+    ¬ Nonempty (Field singletonModel.Carrier) := by
+  exact noFieldStructureOnSingleton
+
+/-!
+The theorem above is deliberately narrow: it concerns a field structure
+on the same carrier as the points. A field used to coordinatize a line
+would generally be a separate type, and its construction requires
+additional incidence, order, and algebraic structure not present in
+AX-POINT-001.
+-/
