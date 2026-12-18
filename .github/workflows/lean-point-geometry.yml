@@ -1,0 +1,26 @@
+name: Lean point-geometry formalization
+
+on:
+  pull_request:
+    paths:
+      - "formalization/lean/**"
+      - ".github/workflows/lean-point-geometry.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "formalization/lean/**"
+      - ".github/workflows/lean-point-geometry.yml"
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formalization/lean
+          use-mathlib-cache: true
+      - name: Build formalization
+        working-directory: formalization/lean
+        run: lake build
