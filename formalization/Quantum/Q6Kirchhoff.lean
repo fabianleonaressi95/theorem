@@ -523,4 +523,42 @@ theorem weighted_laplacian_eq_half_dirichletEnergy
       (1 / 2 : ℝ) * dirichletEnergy f
   nlinarith [hmain]
 
+
+/--
+A potential invariant under every coordinate flip is constant on Q6.
+-/
+theorem edge_invariant_implies_constant
+    (f : Potential)
+    (hEdge : ∀ v : Vertex, ∀ i : Coordinate,
+      f (flipVertex v i) = f v) :
+    IsConstantPotential f := by
+  let v₀ : Vertex := fun _ => false
+
+  have hPath (v : Vertex) (s : Finset Coordinate) :
+      f (flipCoordinates v s) = f v := by
+    induction s using Finset.induction_on with
+    | empty =>
+        simp [flipCoordinates]
+    | @insert i s hi ih =>
+        have hflip :
+            flipCoordinates v (insert i s) =
+              flipVertex (flipCoordinates v s) i := by
+          funext k
+          by_cases hki : k = i
+          · subst k
+            simp [flipCoordinates, flipVertex, hi]
+          · simp [flipCoordinates, flipVertex, Finset.mem_insert, hki]
+        rw [hflip]
+        calc
+          f (flipVertex (flipCoordinates v s) i) =
+              f (flipCoordinates v s) := hEdge _ _
+          _ = f v := ih
+
+  refine ⟨f v₀, ?_⟩
+  intro w
+  obtain ⟨s, hs⟩ := q6_connected_by_flips v₀ w
+  have h := hPath v₀ s
+  rw [hs] at h
+  exact h
+
 end Q6Kirchhoff
