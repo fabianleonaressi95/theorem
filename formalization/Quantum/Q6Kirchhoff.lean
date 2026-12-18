@@ -634,4 +634,72 @@ theorem q6InnerProduct_self_eq_sum_sq (f : Potential) :
   intro v hv
   ring
 
+
+/-! ## Euclidean geometry of elementary Q6 squares -/
+
+/-- Squared Euclidean distance in the standard cube embedding,
+    equal to the Hamming distance between two Q6 vertices. -/
+def q6SquaredDistance (v w : Vertex) : ℝ :=
+  (differingCoordinates v w).card
+
+/-- A single coordinate flip has squared length one. -/
+theorem q6SquaredDistance_flip (v : Vertex) (i : Coordinate) :
+    q6SquaredDistance v (flipVertex v i) = 1 := by
+  unfold q6SquaredDistance differingCoordinates
+  have hset :
+      Finset.univ.filter
+        (fun k : Coordinate => v k ≠ flipVertex v i k) = {i} := by
+    ext k
+    by_cases h : k = i
+    · subst k
+      simp [flipVertex]
+    · simp [flipVertex, h]
+  rw [hset]
+  simp
+
+/-- Two distinct coordinate flips produce a diagonal
+    whose squared length is two. -/
+theorem q6SquaredDistance_double_flip
+    (v : Vertex) (i j : Coordinate) (hij : i ≠ j) :
+    q6SquaredDistance v (flipVertex (flipVertex v i) j) = 2 := by
+  unfold q6SquaredDistance differingCoordinates
+  have hset :
+      Finset.univ.filter
+        (fun k : Coordinate =>
+          v k ≠ flipVertex (flipVertex v i) j k) = {i, j} := by
+    ext k
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+      Finset.mem_insert, Finset.mem_singleton]
+    constructor
+    · intro h
+      by_cases hki : k = i
+      · exact Or.inl hki
+      · by_cases hkj : k = j
+        · exact Or.inr hkj
+        · exfalso
+          apply h
+          simp [flipVertex, hki, hkj]
+    · intro h
+      rcases h with h | h
+      · subst k
+        simp only [flipVertex]
+        simp [hij]
+      · subst k
+        simp only [flipVertex]
+        simp [Ne.symm hij]
+  rw [hset]
+  simp [hij]
+
+/-- Pythagoras on every elementary coordinate square:
+    the squared diagonal equals the sum of the squared sides. -/
+theorem q6_square_pythagoras
+    (v : Vertex) (i j : Coordinate) (hij : i ≠ j) :
+    q6SquaredDistance v (flipVertex (flipVertex v i) j) =
+      q6SquaredDistance v (flipVertex v i) +
+      q6SquaredDistance v (flipVertex v j) := by
+  rw [q6SquaredDistance_double_flip v i j hij]
+  rw [q6SquaredDistance_flip v i]
+  rw [q6SquaredDistance_flip v j]
+  norm_num
+
 end Q6Kirchhoff
