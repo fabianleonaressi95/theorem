@@ -1,6 +1,6 @@
 {
   "audit": "q6-kitaev-relative-boundary-code-v0.1",
-  "status": "CORRECTED_LABELS_CI_PENDING",
+  "status": "VERIFIED_CI",
   "field": "F_2",
   "boundary_pair": {
     "A00": "x0=0, x1=0",
@@ -49,8 +49,11 @@
     "encoded_dimension": "PROVED",
     "X_distance": "PROVED_BY_EDGE_CONNECTIVITY_AND_MIN_CUT",
     "Z_distance": "PROVED",
-    "script_execution": "NOT_EXECUTED",
+    "script_execution": "GITHUB_ACTIONS_SUCCESS",
     "mapping_to_C_Q6_vertex_hilbert_space": "OPEN",
+    "workflow_run_id": 50409438304,
+    "workflow_run_url": "https://github.com/fabianleonaressi95/theorem/actions/runs/50409438304",
+    "artifact_id": 17276796986,
     "physical_implementation": "OPEN"
   },
   "limitations": [
