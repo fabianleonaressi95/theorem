@@ -1,3 +1,4 @@
+# CSS convention H_X=partial_1, H_Z=partial_2^T: min-cut is logical X; path is logical Z.
 from scripts.audit_q6_kitaev_antipodal_boundary import (
     A, ONE, ZERO, audit, min_edge_cut, relative_chain_audit,
     shortest_relative_path,
