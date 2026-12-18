@@ -5,8 +5,8 @@
 # irreducible constituents of the 64-dimensional permutation module.
 
 F := GF(2);
-V := VectorSpace(F, 3);
-G := GeneralLinearGroup(3, F);
+V := F^3;
+G := GeneralLinearGroup(3, 2);
 
 vectors := Elements(V);
 zero := Zero(V);
