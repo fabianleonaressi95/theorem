@@ -99,6 +99,64 @@ theorem laplacian_add (f g : Potential) (v : Vertex) :
         (∑ i : Coordinate, (g v - g (flipVertex v i))) := by
           rw [Finset.sum_add_distrib]
 
+/--
+Discrete Leibniz rule for the gradient along a directed edge.
+-/
+theorem gradient_mul
+    (f g : Potential) (e : DirectedEdge) :
+    gradient (fun v => f v * g v) e =
+      gradient f e * g e.1 +
+        f (edgeTarget e) * gradient g e := by
+  unfold gradient
+  ring
+
+/--
+Second-order discrete Leibniz identity for the positive
+graph Laplacian on Q6.
+-/
+theorem laplacian_mul
+    (f g : Potential) (v : Vertex) :
+    laplacian (fun w => f w * g w) v =
+      f v * laplacian g v +
+        g v * laplacian f v -
+          ∑ i : Coordinate,
+            (f v - f (flipVertex v i)) *
+              (g v - g (flipVertex v i)) := by
+  unfold laplacian
+  calc
+    (∑ i : Coordinate,
+        (f v * g v -
+          f (flipVertex v i) * g (flipVertex v i))) =
+      ∑ i : Coordinate,
+        (f v * (g v - g (flipVertex v i)) +
+          g v * (f v - f (flipVertex v i)) -
+          (f v - f (flipVertex v i)) *
+            (g v - g (flipVertex v i))) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+    _ =
+      (∑ i : Coordinate,
+        f v * (g v - g (flipVertex v i))) +
+      (∑ i : Coordinate,
+        g v * (f v - f (flipVertex v i))) -
+      (∑ i : Coordinate,
+        (f v - f (flipVertex v i)) *
+          (g v - g (flipVertex v i))) := by
+            simp only [
+              Finset.sum_sub_distrib,
+              Finset.sum_add_distrib
+            ]
+    _ =
+      f v * (∑ i : Coordinate,
+        (g v - g (flipVertex v i))) +
+      g v * (∑ i : Coordinate,
+        (f v - f (flipVertex v i))) -
+      (∑ i : Coordinate,
+        (f v - f (flipVertex v i)) *
+          (g v - g (flipVertex v i))) := by
+            rw [← Finset.mul_sum, ← Finset.mul_sum]
+
 theorem laplacian_smul (a : ℝ) (f : Potential) (v : Vertex) :
     laplacian (fun w => a * f w) v =
       a * laplacian f v := by
