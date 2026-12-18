@@ -3,14 +3,12 @@ name: Q6 balanced relative-boundary family audit
 on:
   push:
     branches:
-      - research/q6-kitaev-balanced-boundary-family-v01
+      - research/q6-kitaev-antipodal-boundary-v01
     paths:
-      - '.github/workflows/q6-kitaev-balanced-boundary-family.yml'
       - 'scripts/audit_q6_kitaev_balanced_boundary_family.py'
       - 'tests/test_q6_kitaev_balanced_boundary_family.py'
   pull_request:
     paths:
-      - '.github/workflows/q6-kitaev-balanced-boundary-family.yml'
       - 'scripts/audit_q6_kitaev_balanced_boundary_family.py'
       - 'tests/test_q6_kitaev_balanced_boundary_family.py'
   workflow_dispatch:
