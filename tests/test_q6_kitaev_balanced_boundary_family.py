@@ -1,3 +1,4 @@
+# CSS convention: H_X=partial_1 and H_Z=partial_2^T; cuts are logical X, paths logical Z.
 from scripts.audit_q6_kitaev_balanced_boundary_family import (
     S_VALUES, audit, audit_case, boundary_sets,
 )
