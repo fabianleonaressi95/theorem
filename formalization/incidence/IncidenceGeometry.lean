@@ -3,27 +3,36 @@ import Mathlib
 universe u v
 
 /-!
-# Incidence Geometry
-Finite countermodel, semantic non-entailment certificates, and duality.
-
-The finite model has seven objects:
-* points: 0, 1, 2;
-* lines: 3, 4, 5, 6;
-* incidences: (0,3), (1,3), (1,4), (2,4), (0,5), (2,5).
-
-Line 6 is deliberately empty. The dual model exchanges points and lines.
+# INCIDENCE GEOMETRY
+## Axiomatic system, finite countermodel and duality
 -/
 
-/-! ## Part I — Abstract incidence axioms -/
+/-! ============================================================
+    PART I — ABSTRACT GEOMETRY
+    ============================================================ -/
 
+/-- Primitive universe of geometric objects. -/
 axiom U : Type u
+
+/-- Primitive predicate identifying points. -/
 axiom Point : U → Prop
+
+/-- Carrier of geometric points. -/
 abbrev PointCarrier := {x : U // Point x}
 
-axiom AX_POINT_001 : ∃ p : U, Point p
+/-! AX-POINT-001: at least one point exists. -/
+
+axiom AX_POINT_001 :
+  ∃ p : U, Point p
+
+/-! AX-INCIDENCE-001: at least two distinct points exist. -/
 
 axiom AX_INCIDENCE_001 :
   ∃ p q : PointCarrier, p.1 ≠ q.1
+
+/-! AX-INCIDENCE-002:
+    Two distinct points determine exactly one line.
+-/
 
 axiom AX_INCIDENCE_002
     (Line : U → Prop)
@@ -40,6 +49,10 @@ axiom AX_INCIDENCE_002
            Incident q.1 m) →
           m = l
 
+/-! AX-INCIDENCE-003:
+    There exist three non-collinear points.
+-/
+
 axiom AX_INCIDENCE_003
     (Line : U → Prop)
     (Incident : U → U → Prop) :
@@ -53,6 +66,10 @@ axiom AX_INCIDENCE_003
            Incident q.1 l ∧
            Incident r.1 l)
 
+/-! AX-INCIDENCE-004:
+    Every line contains at least two distinct points.
+-/
+
 axiom AX_INCIDENCE_004
     (Line : U → Prop)
     (Incident : U → U → Prop) :
@@ -63,7 +80,10 @@ axiom AX_INCIDENCE_004
         Incident p.1 l ∧
         Incident q.1 l
 
-/-! ## Part II — Explicit finite countermodel -/
+
+/-! ============================================================
+    PART II — FINITE COUNTERMODEL
+    ============================================================ -/
 
 namespace IncidenceCountermodel
 
@@ -100,6 +120,8 @@ instance (p l : MCarrier) :
   unfold MIncident
   infer_instance
 
+/-! MODEL-001 -/
+
 theorem model_001 :
     ∃ p q : MPointCarrier,
       p.1 ≠ q.1 := by
@@ -107,6 +129,8 @@ theorem model_001 :
     ⟨⟨0, by decide⟩,
      ⟨1, by decide⟩,
      by decide⟩
+
+/-! MODEL-002 -/
 
 theorem model_002 :
     ∀ p q : MPointCarrier,
@@ -122,6 +146,8 @@ theorem model_002 :
           m = l := by
   classical
   decide
+
+/-! MODEL-003 -/
 
 theorem model_003 :
     ∃ p q r : MPointCarrier,
@@ -139,6 +165,8 @@ theorem model_003 :
      ⟨2, by decide⟩,
      by decide⟩
 
+/-! MODEL-004 fails -/
+
 theorem model_004_fails :
     ∃ l : MCarrier,
       MLine l ∧
@@ -151,7 +179,10 @@ theorem model_004_fails :
 
 end IncidenceCountermodel
 
-/-! ## Part III — Geometry structure and semantic certificate -/
+
+/-! ============================================================
+    PART III — FORMAL INDEPENDENCE CERTIFICATE
+    ============================================================ -/
 
 structure IncidenceGeometry where
   Obj : Type v
@@ -236,7 +267,10 @@ theorem AX_INCIDENCE_004_independent_of_001_002_003 :
      finiteGeometry_satisfies_003,
      finiteGeometry_refutes_004⟩
 
-/-! ## Part IV — Explicit empty line and non-entailment -/
+
+/-! ============================================================
+    PART IV — EXPLICIT COUNTEREXAMPLE
+    ============================================================ -/
 
 namespace IncidenceIndependence
 
@@ -274,7 +308,11 @@ theorem semantic_non_entailment_004 :
 
 end IncidenceIndependence
 
-/-! ## Part V — Dual incidence geometry -/
+
+
+/-! ============================================================
+    PART V — DUAL INCIDENCE GEOMETRY
+    ============================================================ -/
 
 namespace IncidenceDuality
 
@@ -289,6 +327,7 @@ def dualGeometry : IncidenceGeometry where
   Line := MPoint
   Incident := fun p l => MIncident l p
 
+/-- At least two distinct dual points exist. -/
 theorem dual_satisfies_001 :
     IncidenceAxiom001 dualGeometry := by
   change ∃ p q : DualPointCarrier, p.1 ≠ q.1
@@ -297,6 +336,7 @@ theorem dual_satisfies_001 :
      ⟨4, by decide⟩,
      by decide⟩
 
+/-- The dual geometry fails unique line determination. -/
 theorem dual_refutes_002 :
     ¬ IncidenceAxiom002 dualGeometry := by
   change ¬
@@ -319,6 +359,7 @@ theorem dual_refutes_002 :
     intro hi
     simp [MIncident] at hi
   exact hfalse hright
+
 
 theorem dual_satisfies_003 :
     IncidenceAxiom003 dualGeometry := by
@@ -347,6 +388,8 @@ theorem dual_satisfies_003 :
     simp [MIncident] at h
     omega
 
+
+/-- Every dual line contains two distinct dual points. -/
 theorem dual_satisfies_004 :
     IncidenceAxiom004 dualGeometry := by
   change
@@ -381,6 +424,7 @@ theorem dual_satisfies_004 :
     · simp [MIncident, hval]
     · simp [MIncident, hval]
 
+/-- Combined certificate for the dual geometry. -/
 theorem duality_certificate :
     IncidenceAxiom001 dualGeometry ∧
     ¬ IncidenceAxiom002 dualGeometry ∧
@@ -394,30 +438,40 @@ theorem duality_certificate :
 
 end IncidenceDuality
 
-/-! ## Part VI — Duality is an involution -/
+
+/-! ============================================================
+    PART VI — DUALITY AS AN INVOLUTION
+    ============================================================ -/
 
 namespace IncidenceDuality
 
+/-- Generic dualization: exchange points and lines,
+    and reverse the incidence relation. -/
 def dualize (G : IncidenceGeometry) : IncidenceGeometry where
   Obj := G.Obj
   Point := G.Line
   Line := G.Point
   Incident := fun p l => G.Incident l p
 
+/-- Applying duality twice restores the original geometry. -/
 theorem dualize_involutive (G : IncidenceGeometry) :
     dualize (dualize G) = G := by
   cases G
   rfl
 
+/-- The finite dual geometry is the dualization
+    of the original finite geometry. -/
 theorem finite_dual_is_dualize :
     dualGeometry = dualize finiteGeometry := by
   rfl
 
+/-- The dual of the dual finite geometry is the original. -/
 theorem finite_duality_involutive :
     dualize dualGeometry = finiteGeometry := by
   rw [finite_dual_is_dualize]
   exact dualize_involutive finiteGeometry
 
+/-- The original and dual certificates coexist. -/
 theorem original_and_dual_certificates :
     (IncidenceAxiom001 finiteGeometry ∧
      IncidenceAxiom002 finiteGeometry ∧
@@ -433,16 +487,20 @@ theorem original_and_dual_certificates :
 
 end IncidenceDuality
 
-/-! ## Part VII — Formal dependency audit -/
+/-! ============================================================
+    PART VII — FORMAL AXIOM DEPENDENCY AUDIT
+    ============================================================ -/
 
 namespace IncidenceAudit
 
+/-- Audit record for the original finite geometry. -/
 structure OriginalModelCertificate : Prop where
   axiom001 : IncidenceAxiom001 finiteGeometry
   axiom002 : IncidenceAxiom002 finiteGeometry
   axiom003 : IncidenceAxiom003 finiteGeometry
   not_axiom004 : ¬ IncidenceAxiom004 finiteGeometry
 
+/-- Audit record for the dual finite geometry. -/
 structure DualModelCertificate : Prop where
   axiom001 : IncidenceAxiom001 IncidenceDuality.dualGeometry
   not_axiom002 :
@@ -450,6 +508,7 @@ structure DualModelCertificate : Prop where
   axiom003 : IncidenceAxiom003 IncidenceDuality.dualGeometry
   axiom004 : IncidenceAxiom004 IncidenceDuality.dualGeometry
 
+/-- The original model provides its complete certificate. -/
 theorem original_model_certificate :
     OriginalModelCertificate := by
   exact
@@ -458,6 +517,7 @@ theorem original_model_certificate :
      finiteGeometry_satisfies_003,
      finiteGeometry_refutes_004⟩
 
+/-- The dual model provides its complete certificate. -/
 theorem dual_model_certificate :
     DualModelCertificate := by
   exact
@@ -466,6 +526,7 @@ theorem dual_model_certificate :
      IncidenceDuality.dual_satisfies_003,
      IncidenceDuality.dual_satisfies_004⟩
 
+/-- Axiom 004 is not implied by axioms 001, 002 and 003. -/
 theorem axiom004_not_implied :
     ¬ (IncidenceAxiom001 finiteGeometry ∧
        IncidenceAxiom002 finiteGeometry ∧
@@ -473,6 +534,7 @@ theorem axiom004_not_implied :
        IncidenceAxiom004 finiteGeometry) := by
   exact IncidenceIndependence.semantic_non_entailment_004
 
+/-- Axiom 002 is not implied by axioms 001, 003 and 004. -/
 theorem axiom002_not_implied :
     ¬ (IncidenceAxiom001 IncidenceDuality.dualGeometry ∧
        IncidenceAxiom003 IncidenceDuality.dualGeometry ∧
@@ -484,6 +546,7 @@ theorem axiom002_not_implied :
         IncidenceDuality.dual_satisfies_003,
         IncidenceDuality.dual_satisfies_004⟩)
 
+/-- The duality operation is involutive. -/
 theorem duality_is_involutive :
     ∀ G : IncidenceGeometry,
       IncidenceDuality.dualize
@@ -491,6 +554,7 @@ theorem duality_is_involutive :
   intro G
   exact IncidenceDuality.dualize_involutive G
 
+/-- Master audit: both models and both non-entailment results. -/
 theorem master_audit_certificate :
     OriginalModelCertificate ∧
     DualModelCertificate ∧
