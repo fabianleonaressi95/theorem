@@ -146,3 +146,53 @@ The `Decompose` routine in the inspected `reps` source is exploratory (its own d
 - **EXACT COMPUTATIONAL CERTIFICATE (user-run):** the inclusion/retraction matrices satisfy \(p=i^T\), \(ip=I_4\), and \(\operatorname{rank}(p)=4\); hence the short exact sequence splits and \(Q\cong\ker p\).
 - **OPEN:** simplicity/irreducibility of the 6- and 36-dimensional indecomposable summands; a pinned standalone replay with GAP version and exact `reps` source checksum; an independent invariant-subspace search.
 - **NOT CLAIMED:** an irreducible decomposition of the original 64-dimensional module.
+
+
+## Explicit retraction matrix and orbit-parity certificate
+
+The user subsequently reconstructed the inclusion from the orbit-indicator basis and obtained the retraction as its transpose:
+
+```gap
+vsInv := VectorSpace(GF(2), fp, [1..64]*Zero(GF(2)));;
+baseInv := Basis(vsInv, fp);;
+inc := BasisVectors(baseInv);;
+p := TransposedMat(inc);;
+```
+
+The same retraction was independently recovered from the previously computed Hom basis. With `hRI := HomBasis(R64, Inv)`, the restriction matrices `inc * hRI[j]` admit the identity as a linear combination. The reported coefficient vector was:
+
+```text
+[ 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 ]
+```
+
+Here `1` denotes `Z(2)^0` and `0` denotes `0*Z(2)`. Thus, for the ordering of `hRI` in that GAP session:
+
+```gap
+coeff := SolutionMat(TransposedMat(restrVectors), Flat(id4));;
+p := Sum(List([1..Length(hRI)], j -> coeff[j] * hRI[j]));;
+```
+
+The user reported the following exact checks:
+
+```text
+DimensionsMat(inc) = [ 4, 64 ]
+DimensionsMat(p)   = [ 64, 4 ]
+p = TransposedMat(inc)                         true
+RankMat(inc) = 4
+RankMat(p) = 4
+inc * p = IdentityMat(4, GF(2))                 true
+64 - RankMat(p) = 60
+```
+
+The displayed matrix `p` has one 1 in each row, selecting the orbit containing that configuration. The inclusion rows are the four disjoint orbit-indicator vectors. Therefore `inc * TransposedMat(inc)` is diagonal with entries equal to the four orbit sizes. Since those sizes are (1,7,7,49), this diagonal matrix is (I_4) over (GF(2)). The retraction is consequently explained directly by orbit parity, in addition to the Hom-space construction.
+
+A compact reproducibility check is:
+
+```gap
+Print(p = TransposedMat(inc), "\\n");
+Print(inc * p = IdentityMat(4, GF(2)), "\\n");
+Print(RankMat(p), "\\n");
+Print(64 - RankMat(p), "\\n");
+```
+
+This records the explicit matrix identity without hard-coding a 64-by-4 printout whose rows are fully determined by the four orbit indicators.
