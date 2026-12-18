@@ -215,4 +215,62 @@ theorem q6_undirected_edge_count_from_handshake :
     (64 * 6) / 2 = 192 := by
   norm_num
 
+
+-- ============================================================
+-- DISCRETE DIVERGENCE AND THE LAPLACIAN IDENTITY
+-- ============================================================
+
+/--
+The symmetrized discrete divergence of a current.
+Each coordinate direction compares the current at a vertex
+with the current on the reversed incidence.
+-/
+def discreteDivergence (J : Current) (v : Vertex) : ℝ :=
+  ∑ i : Coordinate, (J (v, i) - J (flipVertex v i, i))
+
+/-- The current obtained by taking the discrete gradient. -/
+def gradientCurrent (f : Potential) : Current :=
+  fun e => gradient f e
+
+/--
+For the doubled directed-incidence convention, divergence of
+the gradient is minus twice the positive graph Laplacian.
+The factor two occurs because every undirected edge is represented
+by its two opposite directed incidences.
+-/
+theorem divergence_gradient_eq_neg_two_laplacian
+    (f : Potential) (v : Vertex) :
+    discreteDivergence (gradientCurrent f) v =
+      -2 * laplacian f v := by
+  unfold discreteDivergence gradientCurrent laplacian
+  calc
+    (∑ i : Coordinate,
+        (gradient f (v, i) -
+          gradient f (flipVertex v i, i))) =
+      ∑ i : Coordinate,
+        (-2 * (f v - f (flipVertex v i))) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          simp [gradient, edgeTarget, flipVertex_involutive]
+          ring
+    _ = -2 * (∑ i : Coordinate,
+        (f v - f (flipVertex v i))) := by
+          rw [← Finset.mul_sum]
+
+/-- A gradient current has zero circulation on every coordinate plaquette. -/
+def IsGradientCurrent (J : Current) : Prop :=
+  ∃ f : Potential, J = gradientCurrent f
+
+/--
+The divergence-gradient identity also identifies the graph Laplacian
+as the negative half-divergence of the gradient current.
+-/
+theorem laplacian_eq_neg_half_divergence
+    (f : Potential) (v : Vertex) :
+    laplacian f v =
+      (-1 / 2 : ℝ) *
+        discreteDivergence (gradientCurrent f) v := by
+  rw [divergence_gradient_eq_neg_two_laplacian]
+  ring
+
 end Q6Kirchhoff
