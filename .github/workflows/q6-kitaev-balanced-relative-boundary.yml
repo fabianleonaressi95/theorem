@@ -14,6 +14,12 @@ on:
       - 'scripts/audit_q6_kitaev_balanced_relative_boundary.py'
       - 'tests/test_q6_kitaev_balanced_relative_boundary.py'
   workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Branch or ref containing the Q6 audit script and tests
+        required: true
+        default: research/q6-kitaev-relative-boundary-code-v01
+        type: string
 
 permissions:
   contents: read
@@ -28,8 +34,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Checkout
+      - name: Checkout requested source
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref || github.event.pull_request.head.sha || github.sha }}
+      - name: Fall back to the Q6 audit branch when this PR only changes the workflow
+        if: ${{ github.event_name == 'pull_request' }}
+        run: |
+          if [ ! -f scripts/audit_q6_kitaev_balanced_relative_boundary.py ] || [ ! -f tests/test_q6_kitaev_balanced_relative_boundary.py ]; then
+            git fetch origin research/q6-kitaev-relative-boundary-code-v01
+            git checkout FETCH_HEAD
+          fi
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
