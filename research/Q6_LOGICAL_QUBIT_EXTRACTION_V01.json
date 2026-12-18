@@ -1,0 +1,17 @@
+{
+  "audit": "q6-logical-qubit-extraction-v0.1",
+  "mathematical_claim": "For every nonzero v in F2^6 and linear functional chi with chi(v)=1, C[Q6] is exactly C[ker chi] tensor C^2 and X_v,Z_chi act as I32 tensor Pauli X,Z.",
+  "counts": {
+    "vertices": 64,
+    "nonzero_v": 63,
+    "chi_per_v": 32,
+    "admissible_pairs": 2016,
+    "fibres_per_pair": 32
+  },
+  "epistemic_status": {
+    "factorization": "PROVED",
+    "finite_exhaustive_audit": "CODED_NOT_YET_EXECUTED",
+    "unique_symmetry_selected_qubit": "OPEN",
+    "physical_encoding": "OPEN"
+  }
+}\n
