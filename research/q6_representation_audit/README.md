@@ -1,6 +1,6 @@
 # Q6 representation audit (Q6-REP-001)
 
-**Status: OPEN / computational audit scaffold.** No representation-theoretic decomposition is claimed by this directory yet.
+**Status: OPEN / computational audit with a recorded user-run GAP session.** The orbit, fixed-space, quotient, Hom-space, and rank observations are documented in [01_permutation_module_quotient.md](01_permutation_module_quotient.md). This is not yet a pinned standalone replay or an irreducible decomposition.
 
 ## Purpose
 
@@ -43,12 +43,10 @@ pinned copy of that source and record its checksum and GAP version.
 
 1. **Orbit audit (this PR):** verify the four product-action orbits and the
    cardinality 64.
-2. **Permutation module:** construct the 64-point permutation representation
-   and record its character/fixed-space data over explicitly declared fields.
+2. **Permutation module (session recorded):** the 64-point permutation module over GF(2) has a 4-dimensional fixed submodule and a 60-dimensional quotient with no fixed vectors. See [01_permutation_module_quotient.md](01_permutation_module_quotient.md).
 3. **Equivariant maps:** use `HomBasis` and `DimHom` to test intertwiner
    spaces between independently constructed modules.
-4. **Subquotients and decomposition:** test invariant subspaces before
-   applying `SubmoduleRep`, `QuotientRep`, or `Decompose`.
+4. **Subquotients and decomposition (initial session recorded):** the quotient's `Decompose` output has dimensions [6,6,6,6,36]; Hom spaces and full-rank intertwiners identify two pairs of isomorphic 6-dimensional components. Simplicity and splitting of the original short exact sequence remain OPEN.
 5. **Comparison groups:** distinguish the actions of (GL(3,2)), the
    Hamming-cube group (B_3), and their actual common subgroup; do not
    conflate groups of different orders or actions.
@@ -64,5 +62,4 @@ pinned copy of that source and record its checksum and GAP version.
 - **CONDITIONAL:** conclusion depends on stated hypotheses.
 - **OPEN:** not established.
 
-The orbit checkpoint is intended to become an EXACT_CERTIFICATE after it has
-actually been run in a recorded GAP environment. Until then it remains OPEN.
+The orbit checkpoint and module calculations have been run by the user in GAP and recorded as exact finite-field observations. A pinned GAP/reps source environment and standalone replay are still required before assigning the stronger EXACT_CERTIFICATE label.
