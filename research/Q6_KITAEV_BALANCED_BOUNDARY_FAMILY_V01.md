@@ -87,7 +87,9 @@ This gives a controlled family of L/R-exchange-invariant relative CSS
 boundary conditions. Increasing s increases the distance in this six-cube
 family, at the cost of increasing the number of edge qubits. The s=4 member
 is the previously audited balanced four-coordinate construction; s=6 is
-the antipodal-vertex construction.
+the antipodal-vertex construction. With the convention H_X=∂1 and
+H_Z=∂2^T, logical-X representatives are relative cuts and logical-Z
+representatives are relative paths.
 
 These are relative codes on edge qubits, not a construction of an encoding
 isometry from the 64-dimensional vertex Hilbert space \(\mathbb C[Q_6]\).
