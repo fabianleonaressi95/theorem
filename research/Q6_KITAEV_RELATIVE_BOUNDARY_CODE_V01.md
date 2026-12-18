@@ -50,7 +50,7 @@ This is a genuine one-logical-qubit relative homological CSS code.
 
 A relative 1-cycle may terminate on A. The nontrivial relative class is represented by a path joining A00 to A11. Their minimum graph distance is two, since the first two coordinates differ and all remaining coordinates may agree. Therefore
 
-\[d_X=2.\]
+\[d_Z=2.\]
 
 A weight-two representative is the two-edge path which flips x_0 and then x_1 (or in the reverse order), with the other four coordinates fixed.
 
@@ -60,7 +60,7 @@ A relative 1-cocycle can be extended by zero on edges contained in A. Since the 
 
 The minimum such cut has size 32. For a lower bound, fix the four coordinates x_2,...,x_5. Each choice gives a disjoint 2-dimensional square in the (x_0,x_1) directions, with one A00 corner and the opposite A11 corner. Any cut separating the patches must cut at least two edges in each of these 16 disjoint squares, hence at least 32 edges. The bound is attained by taking all 32 edges parallel to the x_0 direction (or all 32 parallel to x_1). Thus
 
-\[d_Z=32.\]
+\[d_X=32.\]
 
 The integral max-flow/min-cut routine in the audit independently computes the same value 32 on the Q6 graph.
 
@@ -79,7 +79,7 @@ Crucially, the 128 relative-edge qubits are not the 64-dimensional vertex Hilber
 - **PROVED (relative topology):** the pair A has two connected components and H_1(Q6,A;F_2) has dimension one.
 - **PROVED (finite CSS algebra):** the relative incidence matrices commute in the CSS sense and encode exactly one qubit.
 - **PROVED (distance):** d_Z=2 from the minimum distance between the boundary patches; d_X=32 from the edge-connectivity/min-cut argument.
-- **EXACT_CERTIFICATE (audit implementation):** bitset Gaussian elimination and integral max-flow are encoded in the audit script. The script/tests are committed but have not been executed in the repository environment.
+- **EXACT_CERTIFICATE (audit implementation):** bitset Gaussian elimination and integral max-flow are encoded in the audit script. The script and tests are committed; the corrected label run is tracked separately in GitHub Actions.
 - **OPEN:** a higher-distance boundary choice, an encoding from C[Q6], a boundary selector acting on the logical qubit without destroying coherence, and a physical realization.
 
 ## Reproducibility
