@@ -54,6 +54,13 @@ class TestPellisGSRSpectralAudit(unittest.TestCase):
         self.assertTrue(pdf["coefficient_encoding"]["negative_block_sum_impossible"])
         self.assertEqual(pdf["coefficient_encoding"]["pellis_coefficients"]["a3"], -2)
 
+    def test_candidate_reformulation_does_not_claim_alpha_derivation(self):
+        candidate = audit(10)["candidate_reformulation"]
+        self.assertEqual(candidate["inverse_operator"], "K_phi=diag(phi^n), positive_unbounded")
+        self.assertEqual(candidate["state_selection"], "OPEN; no alpha-dependent fitting permitted")
+        self.assertEqual(candidate["physical_alpha_derivation"], "OPEN")
+        self.assertIn("sum_{n,m}", candidate["finite_energy_modal_condition"])
+
     def test_shell_interface_double_counting(self):
         report = audit(10)
         unique = Decimal(report["interface_area"]["unique_interfaces_sum_of_R_squared_over_R0_squared"])
