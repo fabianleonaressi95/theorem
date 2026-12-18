@@ -1,0 +1,115 @@
+"""Independent, reproducible geometry/spectrum audit for the Pellis GSR proposal."""
+from __future__ import annotations
+import json
+import math
+from decimal import Decimal, getcontext
+
+getcontext().prec = 50
+D = Decimal
+PHI = (D(1) + D(5).sqrt()) / D(2)
+PI = D(str(math.pi))
+
+
+def dec(x: Decimal) -> str:
+    return format(x, ".30g")
+
+
+def ball_l0_dirichlet_fourier(p: Decimal, radius: Decimal) -> Decimal:
+    """Unnormalised 3-D radial Fourier transform of the normalized l=0 ball mode."""
+    k = PI / radius
+    C = D(1) / (D(2) * PI * radius).sqrt()
+    if p == 0:
+        return D(4) * C * radius**2
+    if p == k:
+        return D(2) * C * radius**2
+    integral = D("0.5") * (
+        ((k - p) * radius).sin() / (k - p)
+        - ((k + p) * radius).sin() / (k + p)
+    )
+    return D(4) * PI * C * integral / p
+
+
+def audit(levels: int = 10) -> dict:
+    if levels < 1:
+        raise ValueError("levels must be positive")
+    shrinking = [PHI ** (-n) for n in range(levels + 1)]
+    growing = [PHI ** n for n in range(levels)]
+    rows = []
+    for n in range(levels):
+        r, rin = shrinking[n], shrinking[n + 1]
+        delta = r - rin
+        rows.append({
+            "n": n,
+            "shrinking_radius_over_R0": dec(r),
+            "next_inner_radius_over_R0": dec(rin),
+            "shell_thickness_over_R0": dec(delta),
+            "sphere_area_over_R0_squared": dec(D(4) * PI * r**2),
+            "ball_volume_over_R0_cubed": dec(D(4) * PI * r**3 / D(3)),
+            "shell_volume_over_R0_cubed": dec(D(4) * PI * (r**3-rin**3) / D(3)),
+            "surface_l1_eigenvalue_times_R0_squared": dec(D(2) / r**2),
+            "surface_l1_degeneracy": 3,
+            "ball_dirichlet_l0_first_k_times_R0": dec(PI / r),
+            "shell_dirichlet_l0_q1_first_k_times_R0": dec(PI / delta),
+            "source_table_radius_over_R0": dec(growing[n]),
+            "source_table_frequency_over_f0": dec(PHI ** (-n)),
+        })
+    interface_unique = sum((x**2 for x in shrinking), D(0))
+    interface_double = shrinking[0]**2 + shrinking[-1]**2 + D(2)*sum(
+        (x**2 for x in shrinking[1:-1]), D(0))
+    R = D(1)
+    C = D(1) / (D(2)*PI*R).sqrt()
+    return {
+        "status": "independent_benchmark_not_source_reconstruction",
+        "source": {
+            "title": "Fine-Structure Constant via the Golden Spheres Resonance",
+            "author": "Stergios Pellis",
+            "doi": "10.2139/ssrn.5473588",
+            "ssrn": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5473588",
+            "author_full_text": "https://www.researchgate.net/publication/396140582_Fine-Structure_Constant_via_the_Golden_Spheres_Resonance",
+            "access_note": "Browser-readable full text inspected; PDF binary and equation-image verification unavailable in this run."
+        },
+        "phi": dec(PHI),
+        "levels": levels,
+        "conventions": {
+            "shrinking_nested_radii": "R_n=R_0*phi^(-n)",
+            "source_table_radii": "R_n=R_0*phi^(+n)",
+            "source_table_frequencies": "f_n=f_0*phi^(-n)",
+            "ten_shells_require": "eleven radii R_0,...,R_10",
+            "positive_laplacian": "-Delta",
+            "ordinary_frequency": "f=c*k/(2*pi)"
+        },
+        "rows": rows,
+        "interface_area": {
+            "unique_interfaces_sum_of_R_squared_over_R0_squared": dec(interface_unique),
+            "sum_of_shell_boundary_areas_factor_over_4pi_R0_squared": dec(interface_double),
+            "internal_interfaces_are_double_counted": True
+        },
+        "spectral_scaling": {
+            "surface": "lambda_l,n=l*(l+1)*phi^(2n)/R0^2; degeneracy 2l+1",
+            "ball_dirichlet": "k_lq,n=zeta_lq*phi^n/R0, j_l(zeta_lq)=0",
+            "ball_neumann": "k_lq,n=eta_lq*phi^n/R0, j_l'(eta_lq)=0",
+            "shell_dirichlet_general": "j_l(ka)y_l(kb)-y_l(ka)j_l(kb)=0",
+            "shell_dirichlet_l0": "k_q,n=q*pi*phi^(n+2)/R0 for [R_(n+1),R_n]"
+        },
+        "fourier_benchmark": {
+            "mode": "psi(r)=C*sin(pi*r/R)/r on 0<r<R; C=(2*pi*R)^(-1/2)",
+            "transform": "F(p)=4*pi*integral_0^R psi(r)*j0(p*r)*r^2 dr",
+            "closed_form": "F(p)=2*pi*C/p*[sin((pi/R-p)R)/(pi/R-p)-sin((pi/R+p)R)/(pi/R+p)]",
+            "p_zero_limit": dec(ball_l0_dirichlet_fourier(D(0), R)),
+            "p_first_root_limit": dec(ball_l0_dirichlet_fourier(PI/R, R)),
+            "parseval": "integral |psi|^2 d^3x=(2*pi)^(-3)*integral |F|^2 d^3p",
+            "scope": "Independent benchmark, not a Pellis formula."
+        },
+        "classification": {
+            "radius_scaling_in_source": "SOURCE_CONFLICT",
+            "ten_shell_geometry": "EXACT_CONSTRUCTION",
+            "three_spectral_problems": "CONDITIONAL_STANDARD_BVP",
+            "ball_fourier_normalization": "EXACT_CONSTRUCTION",
+            "source_fourier_convention": "OPEN",
+            "physical_derivation_of_alpha": "OPEN"
+        }
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(audit(), indent=2))
