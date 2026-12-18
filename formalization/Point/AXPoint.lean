@@ -204,3 +204,67 @@ theorem identity_or_distinction (x y : U) : x = y ∨ x ≠ y :=
 esclusa — ma ciò non introduce ancora una distanza. -/
 theorem distinct_points_not_equal {x y : U} (h : x ≠ y) : ¬ x = y :=
   h
+
+
+/-!
+## First extension: incidence vocabulary over the original universe
+
+This extension reuses the original carrier `U` and the original
+predicate `Point`. It does not introduce a second point type and
+does not assert that any line exists or that any two points are distinct.
+
+The line predicate and incidence relation are additional vocabulary.
+Geometric incidence axioms, if adopted later, must be stated separately.
+-/
+
+/-- The carrier of geometric points, as a subtype of the original U. -/
+abbrev PointCarrier : Type u :=
+  {x : U // Point x}
+
+/-- The original point-existence axiom makes the point carrier nonempty. -/
+theorem pointCarrier_nonempty : Nonempty PointCarrier := by
+  obtain ⟨x, hx⟩ := AX_POINT_001
+  exact ⟨⟨x, hx⟩⟩
+
+/--
+An incidence vocabulary extending the original language.
+Both lines and points remain objects of the same original universe U.
+-/
+structure IncidenceVocabulary where
+  /-- Primitive predicate selecting line-objects inside U. -/
+  Line : U → Prop
+  /-- Primitive incidence relation on objects of U. -/
+  Incident : U → U → Prop
+
+/-- Line-objects, represented as a subtype of the same universe U. -/
+abbrev LineCarrier (V : IncidenceVocabulary) : Type u :=
+  {l : U // V.Line l}
+
+/-- Incidence restricted to the point and line carriers. -/
+def Incides (V : IncidenceVocabulary)
+    (p : PointCarrier) (l : LineCarrier V) : Prop :=
+  V.Incident p.1 l.1
+
+/--
+The vocabulary alone gives no line-existence theorem.
+This declaration merely records the type of the incidence relation.
+-/
+theorem incidence_is_well_typed (V : IncidenceVocabulary)
+    (p : PointCarrier) (l : LineCarrier V) :
+    Incides V p l ↔ V.Incident p.1 l.1 :=
+  Iff.rfl
+
+/-!
+### Explicit boundary
+
+From AX-POINT-001 alone we have proved that PointCarrier is nonempty.
+We have NOT proved:
+* that LineCarrier is nonempty;
+* that two distinct points exist;
+* that a line is incident with any point;
+* that two points determine a line;
+* any affine or projective plane axiom.
+
+Those require separately stated extension axioms or independently
+constructed models. No such geometric axiom is added here.
+-/
