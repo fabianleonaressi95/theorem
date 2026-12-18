@@ -1,5 +1,5 @@
 import Mathlib
-import formalization.Geometry.PappusSynthetic
+import Formalization.Geometry.PappusSynthetic
 
 /-!
 # Hessenberg reduction: Pappus to Desargues
