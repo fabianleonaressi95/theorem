@@ -1,6 +1,6 @@
 <escape>{
   "id": "Q6_KITAEV_BALANCED_RELATIVE_BOUNDARY_V01",
-  "status": "LOGICAL_LABEL_CORRECTION_CI_PENDING",
+  "status": "VERIFIED_CI",
   "construction": {
     "ambient_complex": "cubical Q6",
     "field": "F2",
@@ -28,8 +28,11 @@
     "parent_pr": 1515,
     "audit_script": "scripts/audit_q6_kitaev_balanced_relative_boundary.py",
     "tests": "tests/test_q6_kitaev_balanced_relative_boundary.py",
-    "execution": "CORRECTED_LABELS_CI_PENDING",
-    "ci": "PENDING",
+    "execution": "GITHUB_ACTIONS_SUCCESS",
+    "workflow_run_id": 50409178247,
+    "workflow_run_url": "https://github.com/fabianleonaressi95/theorem/actions/runs/50409178247",
+    "artifact_id": 17276775882,
+    "artifact_name": "q6-balanced-relative-boundary-audit",
     "merge": "NOT_REQUESTED"
   },
   "limitations": [
