@@ -144,8 +144,10 @@ def audit():
     rank_d1 = boundary_ranks[1]
     rank_d2 = boundary_ranks[2]
     k_logical = n - rank_d1 - rank_d2
-    dx = shortest_relative_path()
-    dz = min_edge_cut()
+    # With H_X=partial_1 and H_Z=partial_2^T, cuts are logical X
+    # representatives and relative paths are logical Z representatives.
+    dx = min_edge_cut()
+    dz = shortest_relative_path()
     return {
         "dimension": N,
         "selected_coordinates": list(S),
