@@ -965,3 +965,141 @@ def HessenbergReductionObligation
     Nonempty (PappusReduction G hJoin hMeet)
 
 end HessenbergReduction
+
+
+/-! =========================================================
+    HESSENBERG — LEMMI AUSILIARI DI COLLINEARITÀ
+========================================================= -/
+
+/-
+  Trasferimento iniziale della struttura usata nella prova AFP
+  di Hessenberg: una volta fissata la retta AB, ogni punto
+  collineare con A e B appartiene alla retta canonica AB.
+
+  Questi lemmi sono dimostrati dai JoinExists/JoinUnique già
+  presenti. Non assumono Pappo e non anticipano il teorema
+  di Hessenberg.
+-/
+
+namespace HessenbergReduction
+
+open ProjectiveIncidence
+
+variable {G : ProjectiveIncidence.{u, v}}
+
+/-- Tre punti sono collineari se appartengono a una stessa retta. -/
+def Collinear3
+    (A B C : G.Point) : Prop :=
+  ∃ l : G.Line,
+    G.Inc A l ∧ G.Inc B l ∧ G.Inc C l
+
+/--
+Se A e B sono distinti, la collinearità di A,B,C trasferisce
+l'incidenza di C alla retta canonica costruita come join AB.
+-/
+theorem collinear3_point_on_join
+    (hJoin : G.JoinExists)
+    (hUnique : G.JoinUnique)
+    (A B C : G.Point)
+    (hAB : A ≠ B)
+    (hCol : Collinear3 A B C) :
+    G.Inc C (ProjectiveIncidence.joinLine G hJoin A B hAB) := by
+  rcases hCol with ⟨l, hA, hB, hC⟩
+  have hEq :=
+    ProjectiveIncidence.joinLine_eq_of_inc
+      G hJoin hUnique A B hAB l hA hB
+  rw [hEq] at hC
+  exact hC
+
+/--
+Versione simmetrica: la collinearità di A,B,C e la distinzione
+A ≠ B permettono di trasferire anche l'incidenza di A e B
+alla retta canonica AB.
+-/
+theorem collinear3_all_on_join
+    (hJoin : G.JoinExists)
+    (hUnique : G.JoinUnique)
+    (A B C : G.Point)
+    (hAB : A ≠ B)
+    (hCol : Collinear3 A B C) :
+    G.Inc A (ProjectiveIncidence.joinLine G hJoin A B hAB) ∧
+    G.Inc B (ProjectiveIncidence.joinLine G hJoin A B hAB) ∧
+    G.Inc C (ProjectiveIncidence.joinLine G hJoin A B hAB) := by
+  rcases hCol with ⟨l, hA, hB, hC⟩
+  have hEq :=
+    ProjectiveIncidence.joinLine_eq_of_inc
+      G hJoin hUnique A B hAB l hA hB
+  rw [hEq] at hA hB hC
+  exact ⟨hA, hB, hC⟩
+
+/--
+Lemma di unicità della retta: se A,B,C sono collineari,
+A ≠ B e B ≠ C, allora le rette canoniche AB e BC coincidono.
+Corrisponde ai lemmi `col_line_eq_1/2` della formalizzazione AFP.
+-/
+theorem collinear3_join_eq
+    (hJoin : G.JoinExists)
+    (hUnique : G.JoinUnique)
+    (A B C : G.Point)
+    (hAB : A ≠ B)
+    (hBC : B ≠ C)
+    (hCol : Collinear3 A B C) :
+    ProjectiveIncidence.joinLine G hJoin A B hAB =
+      ProjectiveIncidence.joinLine G hJoin B C hBC := by
+  have hC :=
+    collinear3_point_on_join
+      hJoin hUnique A B C hAB hCol
+  exact
+    (ProjectiveIncidence.joinLine_eq_of_inc
+      G hJoin hUnique B C hBC
+      (ProjectiveIncidence.joinLine G hJoin A B hAB)
+      (ProjectiveIncidence.joinLine_right G hJoin A B hAB)
+      hC)
+
+/--
+Se A,B,C e A,B,D sono collineari, con A ≠ B,
+allora B,C,D sono collineari.
+È il primo lemma di propagazione della collinearità
+impiegato nella prova di Hessenberg.
+-/
+theorem collinear3_ABC_ABD
+    (hJoin : G.JoinExists)
+    (hUnique : G.JoinUnique)
+    (A B C D : G.Point)
+    (hAB : A ≠ B)
+    (hABC : Collinear3 A B C)
+    (hABD : Collinear3 A B D) :
+    Collinear3 B C D := by
+  have hC :=
+    collinear3_point_on_join
+      hJoin hUnique A B C hAB hABC
+  have hD :=
+    collinear3_point_on_join
+      hJoin hUnique A B D hAB hABD
+  exact ⟨ProjectiveIncidence.joinLine G hJoin A B hAB,
+    ProjectiveIncidence.joinLine_right G hJoin A B hAB,
+    hC, hD⟩
+
+/--
+Se A,B,C e A,B,D sono collineari, con A ≠ B,
+allora A,C,D sono collineari.
+-/
+theorem collinear3_ABC_ABD_left
+    (hJoin : G.JoinExists)
+    (hUnique : G.JoinUnique)
+    (A B C D : G.Point)
+    (hAB : A ≠ B)
+    (hABC : Collinear3 A B C)
+    (hABD : Collinear3 A B D) :
+    Collinear3 A C D := by
+  have hC :=
+    collinear3_point_on_join
+      hJoin hUnique A B C hAB hABC
+  have hD :=
+    collinear3_point_on_join
+      hJoin hUnique A B D hAB hABD
+  exact ⟨ProjectiveIncidence.joinLine G hJoin A B hAB,
+    ProjectiveIncidence.joinLine_left G hJoin A B hAB,
+    hC, hD⟩
+
+end HessenbergReduction
