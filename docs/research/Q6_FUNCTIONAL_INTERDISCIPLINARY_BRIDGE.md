@@ -338,3 +338,93 @@ Therefore, the statements “cycle rank 129,” “the 2-skeleton has Betti numb
 The literature already contains the principal mathematical tools invoked here: discrete differential calculus, graph Dirichlet forms, Hilbert complexes, compatible finite-element discretisations, graph connections, C*-algebraic states and representations, and convergence theories. The project should not present those tools as newly invented.
 
 The defensible research question is whether a specifically defined Q6-based architecture can coordinate selected instances of these tools across different domains while preserving explicitly identified structures—for example, cochain identities, symmetry actions, positivity, holonomy classes, or spectral data. This remains a **research programme / OPEN** until the relevant maps, assumptions, and preservation theorems are provided. No priority claim is made by this focused bibliography.
+
+
+## 16. First worked bridge: finite Q6 Hilbert energy and edge transport
+
+This section fixes one concrete finite model as the first target for formalisation. It deliberately stops before Fréchet limits, GNS, or continuum reconstruction.
+
+### 16.1 Vertex Hilbert space
+
+Let \(V=\{0,1\}^6\) and choose a strictly positive weight \(\mu:V\to(0,\infty)\). Define
+\[
+H^0_{Q_6}=\{f:V\to\mathbb C\},\qquad
+\langle f,g\rangle_0
+=\sum_{v\in V}\mu(v)\overline{f(v)}g(v).
+\]
+Because \(V\) is finite and every weight is positive, this is a finite-dimensional Hilbert space. In particular, completeness is automatic; no infinite-dimensional completion is involved. The unweighted model is the special case \(\mu(v)=1\).
+
+The positivity statement is exact:
+\[
+\langle f,f\rangle_0
+=\sum_{v\in V}\mu(v)|f(v)|^2\geq0,
+\qquad
+\langle f,f\rangle_0=0\iff f=0.
+\]
+The induced norm is \(\|f\|_0=\sqrt{\langle f,f\rangle_0}\).
+
+### 16.2 Edge cochains and discrete differential
+
+Use directed coordinate incidences \(\widetilde E=V\times\{0,\ldots,5\}\), with target \(v^i\) obtained by flipping coordinate \(i\). Define
+\[
+(d_0f)(v,i)=f(v^i)-f(v).
+\]
+This is a linear map from vertex functions to directed edge cochains. Reversal is represented by the involution \((v,i)\mapsto(v^i,i)\), and
+\[
+(d_0f)(v^i,i)=-(d_0f)(v,i).
+\]
+The directed set has 384 incidences, i.e. each of the 192 undirected edges occurs twice. Therefore an undirected-edge energy can be represented by a factor \(1/2\):
+\[
+\mathcal E(f,g)
+=\frac12\sum_{v\in V}\sum_{i=0}^{5}
+w(v,i)\,
+\overline{(d_0f)(v,i)}(d_0g)(v,i),
+\]
+provided the edge weights obey the reversal symmetry \(w(v,i)=w(v^i,i)>0\). Then \(\mathcal E(f,f)\geq0\), and its kernel consists exactly of functions constant on each connected component. Since Q6 is connected, the kernel is the constant functions.
+
+This energy is a finite graph Dirichlet form. Calling its associated norm a discrete \(H^1\)-norm is appropriate after adding the vertex norm:
+\[
+\|f\|_{H^1(Q_6)}^2=\|f\|_0^2+\mathcal E(f,f).
+\]
+It is not the Sobolev space \(H^1(M)\) of a continuum manifold.
+
+### 16.3 Fibrewise Hilbert transport
+
+For the first transport model, fix a finite-dimensional Hilbert space \(K\) and place a copy \(K_v\cong K\) at each vertex. For each directed incidence \((v,i)\), choose a unitary map
+\[
+U(v,i):K_v\to K_{v^i},
+\qquad U(v^i,i)=U(v,i)^{-1}=U(v,i)^*.
+\]
+For a path \(\gamma=e_n\cdots e_1\), set
+\[
+U_\gamma=U(e_n)\cdots U(e_1).
+\]
+The transport around a square is the composition along its four oriented sides. Its conjugacy class is invariant under vertexwise changes of fibre frame (gauge transformations). Flatness means that every elementary square holonomy is the identity. Nontrivial holonomy around larger loops may remain even when local square curvature vanishes, depending on the complex and topology being considered.
+
+The finite model is therefore a graph-indexed family of Hilbert fibres with unitary edge maps. It is not yet a Hilbert bundle over a continuum base.
+
+### 16.4 Exact proof targets for the Lean development
+
+The first formalisation should be split into small declarations and checked independently:
+
+1. q6_vertex_card: exactly 64 vertices.
+2. flip_involutive and flip_commute: coordinate flips are involutions and distinct flips commute.
+3. vertexInner: weighted complex inner product on functions on vertices.
+4. vertexInner_conj_symm, vertexInner_add_left/right, vertexInner_smul_left/right, and vertexInner_posDef: inner-product axioms with the convention linear in the second argument.
+5. edgeDifferential: the map d0, its linearity, and antisymmetry under edge reversal.
+6. edgeEnergy: weighted energy, nonnegativity, and characterisation of its kernel by constancy along edges; use Q6 connectivity to obtain global constancy.
+7. unitaryEdgeTransport: edgewise unitary maps and inverse-edge compatibility.
+8. squareHolonomy: the four-step composition and its covariance under vertexwise gauge transformations.
+
+A packaged InnerProductSpace instance should be added only after the underlying inner-product axioms compile against the repository's actual Mathlib version. The current repository snapshot contains Lean source files but no visible lakefile or lean-toolchain at the root; therefore this document does not label any new Lean declaration as compiled or verified. The immediate engineering prerequisite is to identify and pin the actual Lean/Mathlib build environment before committing executable formalisation.
+
+### 16.5 Scope boundary
+
+The result of this first stage, once formalised, will be an **EXACT_CONSTRUCTION** of a finite weighted Hilbert space, a graph differential, a Dirichlet energy, and a unitary edge-transport system on Q6. It will not prove:
+- a Fréchet or projective-limit construction;
+- a continuum Sobolev or de Rham limit;
+- a GNS or KMS representation;
+- a Fock or Krein extension;
+- a Teichmüller/moduli interpretation.
+
+Those remain separate conditional or open programmes. This boundary prevents a finite-dimensional construction from being overstated as a universal bridge.
