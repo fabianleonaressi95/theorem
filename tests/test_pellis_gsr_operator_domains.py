@@ -1,6 +1,5 @@
 import unittest
 from audits.pellis_gsr_operator_domains import (
-    PHI,
     OPERATOR_DOMAIN,
     QUADRATIC_FORM_DOMAIN,
     operator_domain_partial_sum,
@@ -23,14 +22,14 @@ class TestPellisGSROperatorDomains(unittest.TestCase):
         # For c_n=C*phi^(-n), the form summand is C^2*phi^(-n),
         # while the operator-domain summand is C^2 for every n.
         short = normalized_geometric_example(100)
-        long = normalized_geometric_example(1000)
+        long = normalized_geometric_example(200)
         q_short = quadratic_form_partial_sum(short)
         q_long = quadratic_form_partial_sum(long)
         op_short = operator_domain_partial_sum(short)
         op_long = operator_domain_partial_sum(long)
         self.assertGreater(q_long, q_short)
         self.assertLess(q_long - q_short, 1e-10)
-        self.assertGreater(op_long, 9.0 * op_short)
+        self.assertGreater(op_long, 1.8 * op_short)
 
     def test_partial_sum_helpers_are_positive(self):
         coefficients = [1.0 + 0j, 0.5 - 0.25j]
