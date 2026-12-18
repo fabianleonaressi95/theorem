@@ -1114,6 +1114,7 @@ namespace HessenbergReduction
 open ProjectiveIncidence
 
 variable {G : ProjectiveIncidence.{u, v}}
+variable {hMeet : G.MeetExists}
 
 /--
 Una conseguenza strutturale della configurazione prospettiva:
@@ -1132,36 +1133,24 @@ theorem not_collinear_A_Aprime_Bprime
     (A Aprime B Bprime O : G.Point)
     (hAA' : A ≠ Aprime)
     (hOB' : O ≠ Bprime)
+    (hBB' : B ≠ Bprime)
     (hO_AA' :
       G.Inc O
         (ProjectiveIncidence.joinLine G hJoin A Aprime hAA'))
     (hO_BB' :
       G.Inc O
-        (ProjectiveIncidence.joinLine G hJoin B Bprime
-          (by
-            intro h
-            subst Bprime
-            exact hOB' rfl)))
+        (ProjectiveIncidence.joinLine G hJoin B Bprime hBB'))
     (hLines :
       ProjectiveIncidence.joinLine G hJoin A Aprime hAA' ≠
-      ProjectiveIncidence.joinLine G hJoin B Bprime
-        (by
-          intro h
-          subst Bprime
-          exact hOB' rfl))
+      ProjectiveIncidence.joinLine G hJoin B Bprime hBB')
     : ¬ Collinear3 A Aprime Bprime := by
   intro hCol
   have hBprimeAA' :=
     collinear3_point_on_join
       hJoin hUnique A Aprime Bprime hAA' hCol
-  have hBB' : B ≠ Bprime := by
-    intro h
-    subst Bprime
-    exact hOB' rfl
   let lOB := ProjectiveIncidence.joinLine G hJoin O Bprime hOB'
   have hAA_eq_lOB :
       ProjectiveIncidence.joinLine G hJoin A Aprime hAA' = lOB := by
-    symm
     exact ProjectiveIncidence.joinLine_eq_of_inc
       G hJoin hUnique O Bprime hOB'
       (ProjectiveIncidence.joinLine G hJoin A Aprime hAA')
@@ -1172,7 +1161,6 @@ theorem not_collinear_A_Aprime_Bprime
     ProjectiveIncidence.joinLine_right G hJoin B Bprime hBB'
   have hBB_eq_lOB :
       ProjectiveIncidence.joinLine G hJoin B Bprime hBB' = lOB := by
-    symm
     exact ProjectiveIncidence.joinLine_eq_of_inc
       G hJoin hUnique O Bprime hOB'
       (ProjectiveIncidence.joinLine G hJoin B Bprime hBB')
@@ -1197,7 +1185,7 @@ theorem desargues_config_not_col_1
     ¬ Collinear3 cfg.A cfg.Aprime cfg.Bprime := by
   apply not_collinear_A_Aprime_Bprime
     hJoin hUnique cfg.A cfg.Aprime cfg.B cfg.Bprime cfg.O
-    cfg.A_ne_Aprime hOB'
+    cfg.A_ne_Aprime hOB' cfg.B_ne_Bprime
     cfg.center_on_AAprime cfg.center_on_BBprime hAA_ne_BB
 
 end HessenbergReduction
