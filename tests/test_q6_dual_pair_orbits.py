@@ -9,6 +9,13 @@ class Q6DualPairOrbitTests(unittest.TestCase):
         self.assertEqual(sum(r["global_orbits"].values()),2016)
         self.assertEqual(r["aggregate_vertex_stratum_counts"],
                          {"origin":0,"7_L":224,"7_R":224,"49":1568})
+    def test_minimum_factor_support_selects_two_mirror_orbits(self):
+        r=main()
+        selection=r["minimum_factor_support_selection"]
+        self.assertEqual(selection["minimum_score"],2)
+        self.assertEqual(selection["selected_orbits"],["(A,E)","(E,A)"])
+        self.assertFalse(selection["unique_branch"])
+
     def test_local_orbit_sizes(self):
         r=main()
         self.assertEqual({k:v["size"] for k,v in r["local_pair_orbits"].items()},
