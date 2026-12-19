@@ -81,8 +81,8 @@ Epistemic status: **NUMERIC_ARCHIVE_CONDITIONAL_FEEC_M1** for the archive-derive
 
 ## CI verification and archive boundary
 
-GitHub Actions run [50483058355](https://github.com/fabianleonaressi95/theorem/actions/runs/50483058355),
-run number 41, completed successfully on 2026-12-19.
+GitHub Actions run [50483454445](https://github.com/fabianleonaressi95/theorem/actions/runs/50483454445),
+run number 51, completed successfully on 2026-12-19.
 
 - Archive-independent Q6 equator/FEEC regression tests: **5 passed**.
 - QAT regression suite: **32 passed**.
