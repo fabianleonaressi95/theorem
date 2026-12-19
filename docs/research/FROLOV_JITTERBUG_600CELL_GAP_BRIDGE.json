@@ -1,0 +1,47 @@
+{
+  "project": "Frolov-Jitterbug-600-cell-PSU-Anti-Twin",
+  "date": "2026-12-19",
+  "branch": "research/frolov-jitterbug-600cell-gap-bridge-2026-12-19",
+  "scope": "finite graph spectral audit and mathematically constrained bridge plan",
+  "finite_graph": {
+    "vertices": 120,
+    "degree": 12,
+    "undirected_edges": 720,
+    "laplacian_gap_exact": "9 - 3*sqrt(5)",
+    "laplacian_gap_numeric": 2.2917960675006306,
+    "status": "NUMERICALLY_REPRODUCED_FINITE_GRAPH"
+  },
+  "separate_continuum_problem": {
+    "space": "S^3/2I",
+    "first_nonconstant_invariant_harmonic_degree": 12,
+    "scalar_laplacian_eigenvalue_times_R_squared": 168,
+    "status": "RECOVERED_FROM_EXISTING_MOLIEN_DATA"
+  },
+  "jitterbug": {
+    "record": "T154",
+    "status": "OPEN",
+    "missing": [
+      "fully labelled support incidence",
+      "all revolute hinge axes and local frames",
+      "finite one-dimensional configuration branch",
+      "geometric invariant defining a radial profile r(l,s)"
+    ]
+  },
+  "frolov": {
+    "metric": "ds^2=-alpha(l)^2 c^2 dt^2 + dl^2 + r(l)^2 dOmega_2^2",
+    "throat_conditions": ["r(0)=b", "r'(0)=0", "r''(0)>0", "alpha(l)>0"],
+    "radial_scalar_operator": "-r(l)^(-2) d_l(r(l)^2 d_l) + j(j+1)/r(l)^2"
+  },
+  "anti_twin": {
+    "candidate_radial_exchange": "l -> -l",
+    "redshift_asymmetry": "log(alpha_plus_infinity/alpha_minus_infinity)",
+    "warning": "quaternion inverse and central antipode are different fibre maps"
+  },
+  "open_questions": [
+    "metric-consistent discretization of Frolov radial slices",
+    "Jitterbug branch to throat-radius map",
+    "internal bundle action and Anti-Twin equivariance",
+    "relation between redshift asymmetry and spectral gap",
+    "Israel stress tensor and energy conditions for selected profiles"
+  ]
+}
