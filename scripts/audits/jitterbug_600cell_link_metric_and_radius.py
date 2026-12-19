@@ -11,10 +11,15 @@ import itertools
 import json
 import math
 from pathlib import Path
+import sys
 
 import numpy as np
 
-from scripts.audits.frolov_600cell_gap_bridge import vertices
+try:
+    from scripts.audits.frolov_600cell_gap_bridge import vertices
+except ModuleNotFoundError:  # support direct execution from the repository root
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from frolov_600cell_gap_bridge import vertices
 
 
 def standard_icosahedron() -> np.ndarray:
