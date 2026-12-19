@@ -1,0 +1,30 @@
+{
+  "version": "0.1",
+  "operator": "D=P_L-P_R",
+  "spectrum": {
+    "0": 50,
+    "+1": 7,
+    "-1": 7
+  },
+  "trace": 0,
+  "order_parameter": "<psi|D|psi>=p_7L-p_7R",
+  "bias_hamiltonian": "H_b=-hD",
+  "bias_effect": "h>0 energetically favors 7_L; h<0 favors 7_R; zero sector has dimension 50",
+  "commutation": {
+    "with_character_Z": "commutes",
+    "with_local_translation_X": "does_not_commute"
+  },
+  "logical_qubit_conclusion": "not a nondemolition selector of the full candidate Pauli pair",
+  "literature_comparison": [
+    "Gottesman stabilizer/symplectic formalism",
+    "Dennis-Kitaev-Landahl-Preskill surface-code rough/smooth boundaries",
+    "standard order-parameter and explicit-vs-spontaneous symmetry-breaking framework"
+  ],
+  "epistemic_status": {
+    "spectrum_and_symmetry": "PROVED",
+    "noncommutation_with_logical_X": "PROVED",
+    "bias_selection": "CONDITIONAL",
+    "physical_realization_and_protected_qubit": "OPEN"
+  },
+  "code_status": "CODED_NOT_EXECUTED"
+}
