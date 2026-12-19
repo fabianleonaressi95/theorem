@@ -1,0 +1,37 @@
+{
+  "status": "EXACT_LOCAL_ALGEBRAIC_CONSTRUCTION_NUMERICALLY_CROSS_CHECKED",
+  "branch": "single physical g-throat; f-sector nonstationary crossing",
+  "parameters": {
+    "x_t": 0.5,
+    "x_l": 1,
+    "x_omega": 0.5,
+    "beta": [
+      1,
+      0,
+      -1,
+      -2,
+      1
+    ],
+    "b_g": 1,
+    "L_f": 1,
+    "mu_g_squared": 2,
+    "mu_f_squared": 5,
+    "R_f_prime": "1/(2 sqrt(3))"
+  },
+  "derived": {
+    "N_f_prime_over_N_f": "-2/sqrt(3)",
+    "R_g_second": "1/4",
+    "N_g_second_over_N_g": "-3/4",
+    "R_f_second": "-17/6",
+    "N_f_second_over_N_f": "-26/3"
+  },
+  "constraints": [
+    "three g-sector diagonal residuals",
+    "three f-sector diagonal residuals",
+    "g radial throat balance",
+    "nonstationary f radial equation",
+    "radial Bianchi identity"
+  ],
+  "all_pointwise_residuals_expected_zero": true,
+  "epistemic_limit": "local Taylor jet only; no global two-ended BVP solution or PSU-derived coefficients"
+}
