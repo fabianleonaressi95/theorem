@@ -90,3 +90,12 @@ python scripts/audits/q6_mobius_antitwin_antipodal_t254.py
 ```
 
 **Conclusion:** T254 certifies a connected (2)-fold cover of (Z_{12}), nontrivial sign monodromy, a 24-element lifted dihedral symmetry group, and the relation (widetilde A^2=	au). The Anti-Twin interpretation is exact at this discrete cover level; the continuum throat and Kerr correspondence remain open.
+
+## 8. Literature context
+
+Antipodal identifications and sign changes at black-hole horizons have been proposed in the literature, notably:
+- G. 't Hooft, “Black Hole Unitarity and Antipodal Entanglement,” *Foundations of Physics* 46 (2016), DOI: 10.1007/s10701-016-0014-y.
+- G. 't Hooft, “Virtual Black Holes and Space-Time Structure,” *Foundations of Physics* 48 (2018), 1134–1149, DOI: 10.1007/s10701-017-0133-0. This work discusses a timelike Möbius-strip construction and sign reversal under antipodal identification.
+- G. 't Hooft, “Black hole microstates” (2018), which discusses extending antipodal identification ideas to Kerr and Kerr–Newman backgrounds.
+
+These works motivate the comparison but do not identify the finite (Z_{24}\to Z_{12}) cover constructed here with a Kerr horizon. T254 establishes only the discrete covering and lift identities; the geometric and dynamical correspondence remains OPEN.
