@@ -59,7 +59,7 @@ def coupled_residuals(g_metric, f_metric, beta, mu_g2, mu_f2):
     f-sector dual potential uses beta_{4-n} and X^{-1}; this is the
     standard exchanged-metric convention. All constants are explicit inputs.
     """
-    xt,xl,xo=g_metric["Nf"]/g_metric["N"], f_metric["L"], f_metric["R"]/g_metric["R"]
+    xt,xl,xo=f_metric["N"]/g_metric["N"], f_metric["L"], f_metric["R"]/g_metric["R"]
     if min(xt,xl,xo)<=0:
         raise ValueError("principal real square-root eigenvalues must be positive")
     X=(xt,xl,xo,xo)
