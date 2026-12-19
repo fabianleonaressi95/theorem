@@ -1,0 +1,66 @@
+{
+  "audit": "q6-dual-pair-orbits-v0.1",
+  "status": "CODED_NOT_EXECUTED",
+  "group": "GL(3,2)_L x GL(3,2)_R",
+  "group_order": 28224,
+  "local_pair_orbits": {
+    "A": {
+      "condition": "v=0, chi=0",
+      "size": 1
+    },
+    "B": {
+      "condition": "v!=0, chi=0",
+      "size": 7
+    },
+    "C": {
+      "condition": "v=0, chi!=0",
+      "size": 7
+    },
+    "D": {
+      "condition": "v!=0, chi!=0, chi(v)=0",
+      "size": 21
+    },
+    "E": {
+      "condition": "v!=0, chi!=0, chi(v)=1",
+      "size": 28
+    }
+  },
+  "global_orbits": {
+    "(E,A)": 28,
+    "(E,B)": 196,
+    "(E,C)": 196,
+    "(E,D)": 588,
+    "(A,E)": 28,
+    "(B,E)": 196,
+    "(C,E)": 196,
+    "(D,E)": 588
+  },
+  "total_admissible_pairs": 2016,
+  "vertex_stratum_aggregate": {
+    "49": 1568,
+    "origin": 0,
+    "7_L": 224,
+    "7_R": 224
+  },
+  "interpretation": "The vertex partition classifies v, not chi; no unique pair is selected.",
+  "minimum_factor_support_selection": {
+    "criterion": "minimize active L/R factor blocks in v plus active L/R factor blocks in chi",
+    "scores": {
+      "(E,A)": 2,
+      "(E,B)": 3,
+      "(E,C)": 3,
+      "(E,D)": 4,
+      "(A,E)": 2,
+      "(B,E)": 3,
+      "(C,E)": 3,
+      "(D,E)": 4
+    },
+    "selected_orbits": [
+      "(E,A)",
+      "(A,E)"
+    ],
+    "unique_branch": false,
+    "epistemic_status": "CONDITIONAL_ON_LOCALITY_MINIMUM_CRITERION",
+    "caveat": "Q6 and GL(3,2)xGL(3,2) do not themselves require support minimization; physical justification and L/R symmetry breaking remain open."
+  }
+}
