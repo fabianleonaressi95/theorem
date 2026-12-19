@@ -48,3 +48,5 @@ def test_throat_series_targets_expose_flare_out_and_radial_compatibility():
 def test_positive_geometry_is_required():
     with pytest.raises(ValueError):
         proportional_asymptotic_potentials((0,0,0,0,0),0.0)
+
+# Regression trigger: the audit script is standalone and has no repository-package import dependency.
