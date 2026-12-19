@@ -72,7 +72,7 @@ def rotation_matrix(modes: Iterable[Mode], angle: float) -> np.ndarray:
     """Coefficient action for f(rho,theta) -> f(rho,theta-angle).
 
     Each ordered cosine/sine pair has block
-    [[cos(m a), sin(m a)], [-sin(m a), cos(m a)]].
+    [[cos(m a), -sin(m a)], [sin(m a), cos(m a)]].
     """
     modes = tuple(modes)
     index = {mode: i for i, mode in enumerate(modes)}
@@ -86,12 +86,12 @@ def rotation_matrix(modes: Iterable[Mode], angle: float) -> np.ndarray:
                 partner = Mode(mode.n, mode.m, "s")
                 if partner not in index:
                     raise ValueError(f"Missing sine partner for {mode}")
-                R[i, index[partner]] = sin(mode.m * angle)
+                R[i, index[partner]] = -sin(mode.m * angle)
         elif mode.part == "s":
             partner = Mode(mode.n, mode.m, "c")
             if partner not in index:
                 raise ValueError(f"Missing cosine partner for {mode}")
-            R[i, index[partner]] = -sin(mode.m * angle)
+            R[i, index[partner]] = sin(mode.m * angle)
             R[i, i] = cos(mode.m * angle)
         else:
             raise ValueError("part must be 'c' or 's'")
