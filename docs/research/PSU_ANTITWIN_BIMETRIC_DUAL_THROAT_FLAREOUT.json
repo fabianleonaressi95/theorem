@@ -1,5 +1,5 @@
 {
-  "status": "EXACT_ALGEBRAIC_FLAREOUT_COMPLEMENTARITY",
+  "status": "EXACT_ALGEBRAIC_FLAREOUT_COMPLEMENTARITY_CI_VERIFIED",
   "assumptions": [
     "diagonal spherical Hassan-Rosen metrics",
     "common stationary areal-radius point",
@@ -22,5 +22,17 @@
     "global solution",
     "PSU source derivation",
     "perturbative stability"
-  ]
+  ],
+  "ci": {
+    "run_id": 50483712197,
+    "run_number": 1,
+    "conclusion": "success",
+    "tested_commit": "963082c513ce042cb9113d606b77c5fa9a789d4e",
+    "pytest": "5 passed in 0.11s",
+    "audit": "success",
+    "max_abs_product_identity_residual": 1.3877787807814457e-17,
+    "artifact_id": 17307249657,
+    "artifact_sha256": "b44d2f5a2919c1653cd8c1600d5439d8aef86219056e728b92a9e0ab0b467a17"
+  },
+  "note": "The finite samples verify algebraic identities only; they are not asserted to satisfy the global field equations or constitute global bimetric solutions."
 }
