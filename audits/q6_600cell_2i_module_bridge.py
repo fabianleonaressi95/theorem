@@ -14,6 +14,8 @@ if str(_REPO_ROOT) not in sys.path:
 
 from audits.dodeca_icosa_q6_equivariance_obstruction import signed_a5_antipodal_pair_orbit_audit
 
+# Keep this as the canonical executable entrypoint for the 600-cell/Q6 audit.
+
 def mat_mul(a, b):
     return tuple(sum(a[2*r+k] * b[2*k+c] for k in range(2)) % 5
                  for r in range(2) for c in range(2))
