@@ -23,7 +23,7 @@ Each graph isomorphism induces a bijection
 \pi:\{0,\ldots,23\}_{RC}\longrightarrow
 \{0,\ldots,23\}_{S}.
 \]
-The script records the number of such maps and one deterministic representative map for each pattern.
+The enumeration finds 24 incidence isomorphisms for each pattern. One representative map (0-based source vertex index to target vertex index) is recorded by the script for each pattern. The two representative maps are distinct; their orientation/chirality interpretation is not inferred from the index lists alone.
 
 The map is a combinatorial vertex correspondence. It is not, by itself, a rigid transformation or a kinematic trajectory.
 
