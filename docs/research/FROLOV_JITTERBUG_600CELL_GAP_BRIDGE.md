@@ -258,13 +258,13 @@ This gives a concrete angular sampling map from the 600-cell to every spherical 
 
 ### 11.1 What the original Jitterbug actually supplies
 
-Robert W. Gray's kinematic treatment of the original Fuller Jitterbug gives a parameter (γ) for the rotation of a rigid triangular face and a radial displacement of its vertices:
+Robert W. Gray's kinematic treatment of the original Fuller Jitterbug gives a parameter (γ) for the rotation of a rigid triangular face and the axial displacement of the moving triangle's face centre:
 [
 V(\gamma)=\sqrt{\frac23}\,EL\cos\gamma,
 \qquad
 \cos\theta=\frac{\sqrt3\cos\gamma}{\sqrt{1+2\cos^2\gamma}}.
 ]
-The motion has four fixed rotation axes; the triangles rotate and translate radially while preserving their edge lengths. This is a genuine kinematic parameterization for the original cuboctahedron–icosahedron–octahedron Jitterbug. The icosahedral checkpoint is therefore a defensible meeting point between the Jitterbug and the 600-cell link.
+This V is not a vertex radius: vertices follow elliptical arcs on cylinders, while V locates the triangle along its rotation axis. The motion has four fixed rotation axes; the triangles rotate and translate while preserving their edge lengths. This is a genuine kinematic parameterization for the original cuboctahedron–icosahedron–octahedron Jitterbug. The icosahedral checkpoint is therefore a defensible meeting point between the Jitterbug and the 600-cell link.
 
 In2Infinity's Extended Jitterbug adds the snub cube and rhombic cuboctahedron and describes the extension in terms of progressively opening faces and polyhedral checkpoints. Its public description does not provide a complete set of rigid-body transforms, hinge axes, or closure equations for those additional stages. Therefore the original Gray parameter (γ) cannot be extrapolated to the full five-solid sequence without a new kinematic derivation.
 
