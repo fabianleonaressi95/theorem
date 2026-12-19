@@ -31,7 +31,8 @@
     "Q6_equator_counts_and_antipodal_edge_swap": "EXACT_COMBINATORIAL",
     "archived_188D_to_edge_rank_3_plus_3": "NUMERIC_ARCHIVE_CONDITIONAL",
     "equatorial_raw_edge_gram": "NUMERIC_ARCHIVE_CONDITIONAL",
-    "two_triplets_as_physical_polarizations": "OPEN"
+    "two_triplets_as_physical_polarizations": "OPEN",
+    "archive_dependent_values": "NUMERIC_ARCHIVE_CONDITIONAL_NOT_REPRODUCED_BY_THIS_CI"
   },
   "input_hashes": {
     "188D_bundle_sha256": "a2660035925a63e04e63ba2ccf15496fb2ef76be75dd3ad9c814977324b76aa2",
@@ -134,5 +135,32 @@
     "lower_upper_cross_block_max_abs": 0.16666666666666666,
     "each_side_principal_block": "(5/3) I_60",
     "antipode_congruence_max_abs_defect": 0
+  },
+  "ci": {
+    "workflow": "Q6 QAT antipodal phase-response audit",
+    "run_id": 50483058355,
+    "run_number": 41,
+    "conclusion": "success",
+    "tested_commit": "4f2764f1e761910059644d733a2f35610ceefa4c",
+    "pull_request": 1531,
+    "checks": [
+      {
+        "command": "python -m pytest -q tests/test_audit_rgs_q6_equator_triplets.py",
+        "result": "5 passed"
+      },
+      {
+        "command": "pytest -q tests/test_q6_qat_antipodal_phase_response.py tests/test_q6_qat_antipodal_robustness.py tests/test_q6_qat_response_operator.py tests/test_q6_qat_cap_coherence_selection.py tests/test_q6_qat_cap_groundstate_throat.py tests/test_q6_qat_throat_sign_reversal.py",
+        "result": "32 passed"
+      }
+    ],
+    "q6_qat_audit_scripts": "success",
+    "artifact_id": 17307343618,
+    "artifact_sha256": "6cf4713256296db64f1791d124f2dd05084d43b71a9d03b6caaceaa7b337d826",
+    "archive_dependent_full_audit": "NOT_RUN",
+    "required_inputs": [
+      "188D RGS bundle ZIP",
+      "A13 RGS bundle ZIP"
+    ],
+    "reason": "The script requires --rgs-bundle and --a13-bundle; these external ZIP inputs are not staged in this workflow."
   }
 }
