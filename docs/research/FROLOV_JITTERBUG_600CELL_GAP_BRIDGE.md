@@ -154,3 +154,27 @@ python -m pytest -q tests/test_frolov_600cell_gap_bridge.py
 \`\`\`
 
 No claim is made here that the Jitterbug mobility, the wormhole matter source, or a physical PSU realization has been established.
+
+
+## 9. Lapse-dependent wave operator (important correction)
+
+For the full static spacetime metric, the scalar d'Alembertian is
+
+\\[
+\\Box_g\\Phi=
+-\\frac{1}{\\alpha(l)^2c^2}\\partial_t^2\\Phi
++\\frac{1}{\\alpha(l)r(l)^2}\\partial_l
+  \\left(\\alpha(l)r(l)^2\\partial_l\\Phi\\right)
++\\frac{1}{r(l)^2}\\Delta_{S^2}\\Phi.
+\\]
+
+For a separated mode \\(\\Phi=e^{-i\\omega t}u(l)Y_{jm}(\\Omega)\\), the massless wave equation becomes
+
+\\[
+\\frac{1}{\\alpha r^2}\\frac{d}{dl}
+  \\left(\\alpha r^2\\frac{du}{dl}\\right)
++\\left(\\frac{\\omega^2}{\\alpha^2c^2}
+-\\frac{j(j+1)}{r^2}\\right)u=0.
+\\]
+
+This is where the lapse/redshift asymmetry enters propagation. It is not legitimate to infer a spectral-gap shift from \\(\\mathcal E_{AT}\\) without specifying \\(\\alpha(l),r(l)\\), boundary conditions at both ends, and the self-adjoint operator domain. The spatial Laplacian alone does not contain the lapse.
