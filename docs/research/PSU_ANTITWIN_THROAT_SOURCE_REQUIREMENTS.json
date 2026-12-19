@@ -1,0 +1,15 @@
+{
+  "schema": "psu-antitwin-throat-source-requirements-v1",
+  "epistemic_status": {
+    "ellis_required_effective_stress_tensor": "EXACT_ANALYTIC_INVERSE_SOURCE",
+    "radial_nec_violation": "EXACT",
+    "canonical_minimally_coupled_sector_no_go": "EXACT_CONDITIONAL_ON_NEC",
+    "phantom_scalar_reconstruction": "EXACT_KNOWN_SOURCE",
+    "psu_antitwin_source_realization": "OPEN_NO_ACTION_OR_FIELD_EQUATIONS_SPECIFIED"
+  },
+  "required_radial_null_contraction": "-b^2/(4*pi*G*(l^2+b^2)^2)",
+  "throat_value": "-1/(4*pi*G*b^2)",
+  "canonical_scalar_null_contraction": "nonnegative",
+  "anti_twin_even_odd_split": "T_even=(T_plus+J*T_minus)/2; T_odd=(T_plus-J*T_minus)/2",
+  "warning": "No PSU action or stress tensor has been derived. Do not claim a PSU-sourced wormhole."
+}
