@@ -55,3 +55,26 @@ python scripts/audit_rgs_q6_equator_triplets.py \\
 \`\`\`
 
 The unit tests use no external archives. The archive-level numerical audit requires the two original ZIP files and does not fabricate fallback data.
+
+
+## Intrinsic FEEC M1 restriction (new)
+
+The previous raw-edge Gram is now complemented by the intrinsic square-stratum FEEC edge mass. It is assembled on the 240 unit square faces of the Q6 2-skeleton, using the same lowest-order tensor-product Nedelec local Gram as `scripts/audit_q6_feec_mass_isometry.py`:
+each local directional edge block has diagonal 1/3 and same-direction off-diagonal 1/6, with orientation-signed global assembly. This is the finite-level intrinsic stratified metric already used by the repository's FEEC mass-isometry audit; it is not an ambient smooth six-dimensional Hodge star.
+
+For the 192-edge global matrix:
+- shape 192×192; minimum eigenvalue 5/6 = 0.8333333333 (positive definite);
+- the oriented Q6 antipodal pullback preserves the mass exactly in this ordering (maximum congruence defect 0);
+- on either 60-edge interface half separately, the principal block is exactly (5/3) I_60. Therefore the normalized A/B cross-block singular values on each individual side are unchanged from the raw-edge calculation;
+- the full 120-edge interface block is not block diagonal: its lower/upper cross block has 180 nonzero entries, each of magnitude 1/6.
+
+The FEEC-M1 normalized A/B cross-block singular values are:
+| Restriction | Singular values | Frobenius norm |
+|---|---:|---:|
+| Both interface halves | 0.333392, 0.170274, 0.070724 | 0.380979 |
+| Lower interface | 0.309347, 0.194202, 0.017612 | 0.365678 |
+| Upper interface | 0.389068, 0.351656, 0.140311 | 0.542884 |
+
+Thus the combined-interface metric changes the joint comparison through FEEC coupling across the equator, while each side's restricted metric is a scalar multiple of the Euclidean metric. This explains why the side-specific normalized singular values remain unchanged. The exact antipodal invariance belongs to the abstract Q6 mass matrix; it does not repair the separate failure of the archived RGS embedding/modes to intertwine with the abstract Q6 antipode.
+
+Epistemic status: **NUMERIC_ARCHIVE_CONDITIONAL_FEEC_M1** for the archive-derived Gram blocks; **EXACT_FINITE_ASSEMBLY** for the stated local-mass assembly and its Q6 antipodal congruence check. Physical polarization remains **OPEN**.
