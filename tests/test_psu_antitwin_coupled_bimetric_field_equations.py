@@ -56,3 +56,5 @@ def test_positive_principal_branch_is_enforced():
        "Rp":0.0,"Npp":0.0,"Rpp":0.0}
     with pytest.raises(ValueError):
         coupled_residuals(g,f,(0,0,0,0,0),1,1)
+
+# Regression trigger: the temporal square-root eigenvalue is read from the f-metric lapse.
