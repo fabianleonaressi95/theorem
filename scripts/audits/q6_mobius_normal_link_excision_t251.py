@@ -2,10 +2,13 @@
 """Exact local-normal-link audit for the T117 cycle in the B6 order complex.
 
 The geometric normal sphere is taken at an interior point of a selected
-boundary edge.  The simplicial link supplies its S^2 combinatorial type.
+boundary edge. The simplicial link supplies its S^2 combinatorial type.
 """
 import json
+import sys
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from scripts.audits.q6_mobius_permutohedral_bridge import audit as audit_t247
 
 N = 6
@@ -52,10 +55,11 @@ def audit():
     assert (e0 & e1) == e0
 
     # The coefficient of e in ∂C24 is the number of incident filling
-    # triangles modulo two.  The exact selected T247 filling has one.
+    # triangles modulo two. The exact selected T247 filling has one.
     incident = [tri for tri in filling if e0 in tri and e1 in tri]
     boundary_coefficient = len(incident) % 2
     assert len(filling) == 24
+    assert len(incident) == 1
     assert boundary_coefficient == 1
 
     # The simplicial link of e consists of strict supersets of {0,1}.
@@ -74,8 +78,8 @@ def audit():
     cycle_vertices = {v for edge in cycle_edges for v in edge}
     assert not (cycle_vertices & set(link_vertices))
 
-    # A small normal 3-ball B^3 to the interior point p of e has boundary
-    # D_p ≅ S^2.  It meets the cycle transversely once at p.  The local
+    # A small normal 3-ball B^3_p to the interior point p of e has boundary
+    # D_p ≅ S^2. It meets the cycle transversely once at p. The local
     # intersection of C24 with the normal slice is counted by the incident
     # 2-simplices; its parity is the boundary coefficient above.
     return {
