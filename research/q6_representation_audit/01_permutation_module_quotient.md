@@ -354,3 +354,76 @@ independently replayable certificate: the GAP version, exact `reps` source check
 and complete candidate-construction transcript still need to be archived. The
 generator-order checks and the reported candidate irreducibility tests are part of
 the recorded evidence.
+
+## Reconciliation update — full 36D tensor intertwiner (2026-12-19)
+
+This section supersedes earlier status sentences in this historical note that
+said the 36D tensor replay had not yet been performed, or that its matrix had
+not yet been archived. Those statements described the earlier checkpoint and
+are no longer current.
+
+### Tensor-product identification
+
+Let the five quotient components be the representations reconstructed from
+the `Decompose(Q)` output. The recorded factor-supported 6D components are
+`compsQ[2]` (left-supported) and `compsQ[1]` (right-supported). Set
+
+```gap
+UL := compsQ[2];;
+UR := compsQ[1];;
+W36 := compsQ[5];;
+U36 := TensorProductRep(UL, UR);;
+```
+
+In the user's GAP 4.11.1 replay, the Hom-space computation returned
+
+```text
+dim_Hom_W36_U36 = 1
+Hom_basis_ranks = [ 36 ]
+intertwiner_rank = 36
+generator_equations = [ true, true, true, true ]
+All generator equations hold = true
+```
+
+The Hom space is one-dimensional and its nonzero basis map has full rank.
+Consequently the computed map is an isomorphism of representations:
+[
+W_{36}\cong U_L\boxtimes U_R.
+]
+This is an exact finite-field computational conclusion for the supplied
+representations and generator ordering. It is not a Lean proof.
+
+### Archived matrix and provenance
+
+The resulting matrix is archived in `research/q6_representation_audit/scripts/` as
+[`Q6_REP_001_intertwiner_P.g`](scripts/Q6_REP_001_intertwiner_P.g). It defines
+`Q6_P` as a 36-by-36 matrix over GF(2), in GAP syntax.
+
+- Byte length: **11,185**
+- SHA-256: `5278ceae2dd036226f4eb6df607befa5cd5f856bbe8b4d2390d3bf014a54a21e`
+- Git blob SHA-1: `2a4a027eecaee19f7c22850f033016377e291f00`
+- GAP version reported by the successful replay: **4.11.1**
+- Webb `reps.g` SHA-256 checked by the launcher:
+  `d2f421ff61f5f9c6fe7544d762c0b2560dc2d9a5a8cc8ad6ac644ab7172647f8`
+- Replay terminal status: `PASS_FULL_36D_TENSOR_ISOMORPHISM`
+
+The archived matrix's Git blob SHA-1 was matched against the supplied local
+file; its SHA-256 was computed over the exact 11,185 archived bytes.
+
+### Reproducibility status after repository reorganization
+
+The successful GAP 4.11.1 run was executed by the user and its terminal results are recorded above. The current reorganized `main` tree contains the matrix artifact at `research/q6_representation_audit/scripts/`, but does not currently contain the earlier standalone launcher or GAP audit source. Thus this PR records the exact computational observation and archived matrix; it does not claim that the replay can be rerun from the current checkout without restoring those source files.
+
+### Updated epistemic status
+
+- **EXACT COMPUTATIONAL OBSERVATION — PASSED REPLAY:** the user-run GAP 4.11.1
+  computation gives a one-dimensional Hom space, a rank-36 intertwiner, and
+  four satisfied generator equations. Hence the computed modules
+  \(W_{36}\) and \(U_L\boxtimes U_R\) are isomorphic.
+- **ARCHIVED EXACT DATA:** the 36-by-36 matrix is present in the repository
+  root with the byte-level SHA-256 recorded above.
+- **NOT CLAIMED:** a Lean/formal proof, an independent CI replay, or
+  semisimplicity of the 64-dimensional permutation module.
+- **OPEN:** a separately implemented matrix checker and a fully self-contained
+  bundle pinning every generator/module input and the complete construction
+  transcript.
