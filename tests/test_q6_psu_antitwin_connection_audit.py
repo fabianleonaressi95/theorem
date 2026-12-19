@@ -29,8 +29,14 @@ def test_candidate_connection_and_curvature_obey_antitwin_signs():
     assert result["all_exact_checks_pass"] is True
 
 
-def test_curvature_transformation_has_minus_sign():
-    # The minus sign follows from F=d a and the Anti-Twin connection law.
+def test_audit_summary_checks_chain_map_residual_shapes():
+    result = audit()
+    assert result["antipodal_actions"]["boundary0_intertwining_max_abs"] == 0
+    assert result["antipodal_actions"]["boundary1_intertwining_max_abs"] == 0
+    assert result["all_exact_checks_pass"] is True
+
+
+def test_curvature_transformation_has_required_minus_sign():
     result = audit()
     assert result["curvature"]["anti_twin_law"] == "F_plus = -A^*F_minus"
     assert "not +A^*F_minus" in result["important_correction"]
