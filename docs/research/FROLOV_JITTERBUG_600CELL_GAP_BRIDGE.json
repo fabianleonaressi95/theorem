@@ -74,7 +74,6 @@
   },
   "jitterbug_kinematics": {
     "original_fuller_gray_motion": "PARAMETERIZED",
-    "radial_vertex_displacement": "sqrt(2/3)*EL*cos(gamma)",
     "extra_extended_stages": [
       "snub cube",
       "rhombic cuboctahedron"
@@ -109,6 +108,7 @@
         "status": "NUMERIC_STANDARD_TABLE"
       }
     ],
-    "warning": "Unit-edge checkpoint radii are not a common linkage scale or a continuous Frolov areal-radius profile."
+    "warning": "V(gamma) is the triangle face-centre position along its rotation axis, not a vertex radius and not the Frolov areal radius r(l).",
+    "triangle_face_center_axis_displacement": "sqrt(2/3)*EL*cos(gamma)"
   }
 }
