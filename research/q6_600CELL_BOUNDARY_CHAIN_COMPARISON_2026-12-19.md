@@ -76,18 +76,18 @@ For the standard cubical 2-skeleton of Q6:
 | 1 | 192 |
 | 2 | 240 |
 
-The previously established Q6 boundary maps have ranks
+The previously established Q6 incidence coboundary matrices have dimensions
+
+- δ0: 192 × 64, with rank 63;
+- δ1: 240 × 192, with rank 129;
+
+and satisfy δ1 δ0 = 0. Over a field, the cohomology dimensions are therefore
 
 \[
-\operatorname{rank}(D_0)=63,\qquad
-\operatorname{rank}(D_1)=129,
+(b^0,b^1,b^2)=(64-63,\ 192-63-129,\ 240-129)=(1,0,111).
 \]
 
-with D1 D0 = 0 (using the convention D0: C1 → C0 and D1: C2 → C1 in the chain complex). Thus
-
-\[
-(b_0,b_1,b_2)=(1,0,240-129)=(1,0,111).
-\]
+Equivalently, the homology Betti numbers are (1,0,111), since homology and cohomology have the same dimensions over a field. In standard chain-boundary convention, the corresponding boundary matrices are the transposes of these incidence coboundaries (up to orientation conventions), with the same ranks.
 
 The contrast is therefore the second homology: the 600-cell boundary has b2 = 0, while the Q6 2-skeleton has b2 = 111.
 
@@ -103,10 +103,10 @@ This does **not** rule out:
 - a two-sheet construction with additional structure;
 - a PSU–Anti-Twin interpretation.
 
-No explicit family of maps F_k has been constructed here. The desired chain-map equations remain open:
+No explicit family of maps F_k has been constructed here. The desired chain-map equations, written with standard chain-boundary operators on both complexes, remain open:
 
 \[
-D_k^{Q6}F_k=F_{k-1}B_k^{600}.
+\partial_k^{Q6}F_k=F_{k-1}B_k^{600}.
 \]
 
 For the 2-skeleton target, the degree-wise maps would have sizes F0: 64 × 120, F1: 192 × 720, and F2: 240 × 1200. A treatment of the source 3-chains must also specify the target degree-3 group (zero for the bare Q6 2-skeleton) and the compatibility equation in degree 3.
@@ -117,7 +117,7 @@ For the 2-skeleton target, the degree-wise maps would have sizes F0: 64 × 120, 
 2. Store or deterministically regenerate oriented boundary matrices B1, B2, B3.
 3. Test B1 B2 = 0 and B2 B3 = 0 over the integers.
 4. Reproduce the modular ranks over F_101 and provide nonzero-minor or equivalent rank certificates.
-5. Independently verify the Q6 boundary matrices and ranks in the same conventions.
+5. Independently verify the Q6 incidence coboundary matrices and ranks in the same conventions.
 6. Only then implement a search for non-invertible chain maps F_k, with an explicit statement of coefficient field, equivariance constraints, and normalization.
 7. Run the relevant tests and CI; update the epistemic labels based on actual results.
 
