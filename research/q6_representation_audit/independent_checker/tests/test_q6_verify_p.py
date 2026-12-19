@@ -20,6 +20,21 @@ class MatrixVerifierTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "1296"):
                 parse_gap_matrix(p)
 
+    def test_row_action_equation_is_not_column_action(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            p = d / "P.g"
+            permutation = [[int(j == ((i + 1) % 36)) for j in range(36)] for i in range(36)]
+            rows = []
+            for row in permutation:
+                rows.append("[ " + ", ".join("Z(2)^0" if x else "0*Z(2)" for x in row) + " ]")
+            p.write_text("Q6_P := [\\n" + ",\\n".join(rows) + "\\n];;\\n")
+            w = [[int(i == j) for j in range(36)] for i in range(36)]
+            u = [[int(i == j) for j in range(36)] for i in range(36)]
+            g = d / "generators.json"
+            g.write_text(json.dumps({"generator_names": ["identity"], "rho_W": [w], "rho_U": [u]}))
+            self.assertEqual(verify(p, g)["status"], "PASS")
+
     def test_full_rank_identity_intertwines_itself(self):
         with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)
