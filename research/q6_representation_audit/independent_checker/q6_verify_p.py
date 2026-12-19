@@ -77,7 +77,7 @@ def verify(matrix_path: Path, generators_path: Path) -> dict:
     rank = rank_gf2(p)
     equations = []
     for name, w, u in zip(names, rho_w, rho_u):
-        equations.append({"generator": name, "holds": mm_gf2(p, w) == mm_gf2(u, p)})
+        equations.append({"generator": name, "holds": mm_gf2(w, p) == mm_gf2(p, u)})
     passed = rank == 36 and all(x["holds"] for x in equations)
     return {
         "schema": "Q6-REP-001-independent-check-v1",
@@ -89,6 +89,7 @@ def verify(matrix_path: Path, generators_path: Path) -> dict:
         "generators_sha256": hashlib.sha256(generators_path.read_bytes()).hexdigest(),
         "generator_count": len(names),
         "intertwining_equations": equations,
+        "equation_convention": "row vectors: rho_W(g) * P = P * rho_U(g)",
         "claim": "P is an invertible intertwiner for the supplied generator matrices" if passed else "the supplied certificate checks did not all pass",
     }
 
