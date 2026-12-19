@@ -1,67 +1,29 @@
 {
   "schema": "q6-psu-antitwin-connection-audit-v1",
-  "epistemic_status": "EXACT_FINITE_INTEGER_CERTIFICATE_CI_VERIFIED",
-  "epistemic_status": "PENDING_EXECUTION",
-  "scope": "finite cubical Q6 complex; not a physical wormhole solution",
+  "epistemic_status": "PENDING_CI_FOR_CURRENT_PR_HEAD",
+  "scope": "Finite cubical Q6 complex only; not a physical wormhole solution.",
   "expected_counts": {
     "vertices": 64,
     "edges": 192,
     "square_faces": 240
   },
-  "expected_exact_results": {
-    "vertex_edge_square_involutions": true,
-    "boundary0_intertwining_residual": 0,
-    "boundary1_intertwining_residual": 0,
-    "candidate_connection_nonzero_edges": 32,
-    "connection_residual": 0,
-    "candidate_curvature_nonzero_faces": 32,
-    "curvature_anti_twin_sign": "minus",
-    "curvature_residual": 0
-  },
-  "correction": "The summary checker now compares each chain-map residual with a zero matrix of its own shape.",
-  "warning": "This certificate covers the finite cubical Q6 chain/cochain and candidate connection identities. It does not establish a physical PSU gauge field, wormhole metric, or Einstein solution.",
-  "ci": {
-    "workflow": "Q6 QAT antipodal phase-response audit",
-    "run_id": 50478775022,
-    "run_number": 24,
-    "conclusion": "success",
-    "tested_commit": "b0620963c561dd969745494f8c2308df0de5fcf3",
-    "pull_request": 1537,
-    "pytest_commands": [
-      {
-        "command": "pytest -q tests/test_q6_qat_antipodal_phase_response.py",
-        "result": "8 passed in 0.92s"
-      },
-      {
-        "command": "pytest -q tests/test_q6_psu_antitwin_connection_audit.py",
-        "result": "3 passed in 0.37s"
-      }
-    ],
-    "audit_commands": [
-      {
-        "command": "python scripts/audits/q6_psu_antitwin_connection_audit.py",
-        "result": "success"
-      },
-      {
-        "command": "python scripts/audits/q6_qat_antipodal_phase_response.py --output q6_qat_antipodal_phase_response.json",
-        "result": "success"
-      }
-    ],
-    "artifact_id": 17305269313,
-    "artifact_sha256": "330b9d20611e8d6d3e85381a8bf930589015b857bbfd01c882cc949d33e44ef2"
-  }
-  "expected_exact_results_from_definition": {
-    "vertex_antipode_involution": true,
-    "signed_edge_antipode_involution": true,
-    "square_antipode_involution": true,
+  "expected_exact_checks": {
+    "vertex_edge_square_antipodal_involutions": true,
     "boundary0_intertwining_residual": 0,
     "boundary1_intertwining_residual": 0,
     "candidate_connection_nonzero_edges": 32,
     "connection_residual_chi_zero": 0,
     "candidate_curvature_nonzero_faces": 32,
-    "curvature_pullback_is_odd": true,
+    "curvature_pullback_oddness_residual": 0,
     "anti_twin_curvature_residual": 0
   },
-  "warning": "Expected values are algebraically derived from the explicit construction but have not yet been confirmed by running the committed audit script or CI.",
-  "curvature_sign_correction": "The connection law a_plus=-A^*a_minus+d chi implies F_plus=-A^*F_minus, not the unsigned relation."
+  "curvature_sign": "The law a_plus=-A^*a_minus+d chi implies F_plus=-A^*F_minus.",
+  "ci": {
+    "status": "PENDING",
+    "tested_commit": "ee24062e7a46180e17face3dc5a3cb9ba99feb72"
+  },
+  "limitations": [
+    "No physical PSU gauge field is derived.",
+    "No wormhole metric or Einstein solution is established."
+  ]
 }
