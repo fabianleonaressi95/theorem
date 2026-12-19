@@ -63,3 +63,39 @@ pinned copy of that source and record its checksum and GAP version.
 - **OPEN:** not established.
 
 The orbit checkpoint and module calculations have been run by the user in GAP and recorded as exact finite-field observations. A pinned GAP/reps source environment and standalone replay are still required before assigning the stronger EXACT_CERTIFICATE label.
+
+
+## Full 36D tensor-product replay (new checkpoint)
+
+A second replay script now reconstructs the product action, permutation module,
+fixed submodule, quotient, its returned indecomposable summands, and the full
+36-dimensional tensor-product intertwiner:
+
+- GAP source: `scripts/audits/q6_representation_full_audit.g`
+- launcher: `scripts/audits/run_q6_representation_full_audit.sh`
+- output matrix: `research/q6_representation_audit/Q6_REP_001_intertwiner_P.g`
+
+Run from the repository root:
+
+```sh
+bash scripts/audits/run_q6_representation_full_audit.sh
+```
+
+The launcher expects the locally installed Peter Webb source at
+`$HOME/gap-local/reps.g`, or at the path specified by `Q6_REPS_GAP`.
+It checks the user-reported SHA-256
+`d2f421ff61f5f9c6fe7544d762c0b2560dc2d9a5a8cc8ad6ac644ab7172647f8`
+before starting GAP. The GAP script currently pins GAP 4.11.1 and computes
+the Hom space using an explicit right-action equation solver. It asserts
+`dim Hom(W36,U_L tensor U_R)=1`, rank 36, and all four generator equations,
+then writes the actual intertwiner matrix as executable GAP data.
+
+**Replay status: SCRIPT ADDED, NOT YET EXECUTED END-TO-END.** The script is
+designed to select the 6D modules by which direct-product factor acts
+trivially, rather than relying on fixed component indices. The decomposition
+routine itself remains the external Webb implementation and is pinned by
+the checksum above. The user must run the launcher locally and return the
+complete terminal output plus the generated matrix file before this
+checkpoint can be marked as independently replayed. Until then, the
+intertwiner remains an EXACT COMPUTATIONAL OBSERVATION from the supplied
+interactive GAP session, not a verified autonomous replay.
