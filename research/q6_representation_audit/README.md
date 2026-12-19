@@ -69,6 +69,46 @@ source, so this README does not claim an independently rerunnable checkout.
 - **CONDITIONAL:** conclusion depending on stated hypotheses.
 - **OPEN:** not established.
 
+The orbit checkpoint and module calculations have been run by the user in GAP and recorded as exact finite-field observations. A pinned GAP/reps source environment and standalone replay are still required before assigning the stronger EXACT_CERTIFICATE label.
+
+
+## Full 36D tensor-product replay (new checkpoint)
+
+A second replay script now reconstructs the product action, permutation module,
+fixed submodule, quotient, its returned indecomposable summands, and the full
+36-dimensional tensor-product intertwiner:
+
+- GAP source: `scripts/audits/q6_representation_full_audit.g`
+- launcher: `scripts/audits/run_q6_representation_full_audit.sh`
+- output matrix: `research/q6_representation_audit/Q6_REP_001_intertwiner_P.g`
+
+Run from the repository root:
+
+```sh
+bash scripts/audits/run_q6_representation_full_audit.sh
+```
+
+The launcher expects the locally installed Peter Webb source at
+`$HOME/gap-local/reps.g`, or at the path specified by `Q6_REPS_GAP`.
+It checks the user-reported SHA-256
+`d2f421ff61f5f9c6fe7544d762c0b2560dc2d9a5a8cc8ad6ac644ab7172647f8`
+before starting GAP. The GAP script currently pins GAP 4.11.1 and computes
+the Hom space using an explicit right-action equation solver. It asserts
+`dim Hom(W36,U_L tensor U_R)=1`, rank 36, and all four generator equations,
+then writes the actual intertwiner matrix as executable GAP data.
+
+**Replay status: PASSED in the user's GAP 4.11.1 environment.** The launcher
+reported `PASS_FULL_36D_TENSOR_ISOMORPHISM`, Hom dimension 1, Hom basis rank
+36, intertwiner rank 36, and all four generator equations true. The generated
+matrix was supplied and inspected as a 36×36 GF(2) matrix (11,185 bytes).
+SHA-256: `5278ceae2dd036226f4eb6df607befa5cd5f856bbe8b4d2390d3bf014a54a21e`. The serialized matrix still needs to be committed to
+the repository; until then the audit records its digest but does not claim
+the matrix file is already present on the PR branch.
+
+
+## Serialized intertwiner artifact
+
+The uploaded `Q6_REP_001_intertwiner_P.g` is 11,185 bytes and has 36 rows of 36 entries over GF(2). SHA-256: `5278ceae2dd036226f4eb6df607befa5cd5f856bbe8b4d2390d3bf014a54a21e`. The replay passed; the actual serialized file is awaiting repository commit.
 The 36D tensor isomorphism is an **EXACT COMPUTATIONAL OBSERVATION**, not yet
 an independently replayable **EXACT_CERTIFICATE**. No Lean proof,
 independent CI replay, or semisimplicity claim is made.
