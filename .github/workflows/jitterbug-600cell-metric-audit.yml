@@ -1,0 +1,21 @@
+name: Jitterbug 600-cell metric and radial audit
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audits/jitterbug_600cell_link_metric_and_radius.py"
+      - "tests/test_jitterbug_600cell_link_metric_and_radius.py"
+      - "docs/research/JITTERBUG_600CELL_LINK_METRIC_AUDIT.md"
+      - ".github/workflows/jitterbug-600cell-metric-audit.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip numpy pytest
+      - run: pytest -q tests/test_jitterbug_600cell_link_metric_and_radius.py
+      - run: python scripts/audits/jitterbug_600cell_link_metric_and_radius.py --output docs/research/JITTERBUG_600CELL_LINK_METRIC_AUDIT.json

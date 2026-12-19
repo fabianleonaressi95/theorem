@@ -67,3 +67,9 @@ jobs:
         run: |
           git -c core.whitespace=cr-at-eol diff --check
           git diff --exit-code HEAD -- docs/THEOREM_MASTER_REGISTER.csv docs/THEOREM_MASTER_REGISTER.md
+          python - <<'PY'
+          import csv
+          with open("docs/THEOREM_MASTER_REGISTER.csv", newline="", encoding="utf-8") as fh:
+              count = sum(1 for _ in csv.DictReader(fh))
+          print(f"Register reproducibility PASS: {count} records; generated outputs match HEAD")
+          PY

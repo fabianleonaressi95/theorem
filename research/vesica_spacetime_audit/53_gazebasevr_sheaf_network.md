@@ -248,6 +248,8 @@ before any curvature claim.
    transports); LOCO shows sector 1 dominates predictable mass,
    49 hardest. Restrictions and CE weights fit on fit rows only;
    temperature on validation only; paired unit = 7 held-out subjects.
+5. Full-corpus run (407 participants) — **next**, with the same
+   protocol; then per-subject paired stats at scale.
 5. ~~Full-corpus run~~ — **done**: 407 participants, participant-level
    split, per-task metrics, paired diffs, M6/M7 ablations, Weitzenböck
    diagnostics. Open: geometric interpretation of the Forman block;

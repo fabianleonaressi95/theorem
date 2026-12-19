@@ -1,0 +1,17 @@
+{
+  "schema": "jitterbug-600cell-link-metric-and-radius-audit-v1",
+  "epistemic_status": {
+    "icosahedral_metric": "NUMERICALLY_CHECKED_EXACT_FORM_FROM_ALGEBRAIC_INNER_PRODUCTS",
+    "jitterbug_radius_reduction": "EXACT_ALGEBRAIC_REDUCTION_FROM_GRAY_PARAMETERIZATION",
+    "frolov_throat_identification": "OPEN"
+  },
+  "source": "Robert W. Gray, The Jitterbug Motion (2002)",
+  "key_formulas": {
+    "tangent_projection": "u_i=(q_i-(phi/2)q_0)/sqrt(1-(phi/2)^2)",
+    "adjacent_dot": "1/sqrt(5)",
+    "unit_sphere_edge_chord": "sqrt(2-2/sqrt(5))",
+    "jitterbug_vertex_radius": "r_J(gamma)=EL*sqrt((1+2*cos(gamma)^2)/3)",
+    "second_derivative_at_ve": "-2*EL/3"
+  },
+  "frolov_warning": "The Jitterbug vertex circumradius has a strict maximum at the VE checkpoint; no direct Frolov throat identification follows."
+}\n
