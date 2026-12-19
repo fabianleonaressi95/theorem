@@ -137,3 +137,14 @@ antipodal CSS boundary condition itself remains L/R-exchange invariant.
 - Canonical selection of ((v,chi)): **OPEN**.
 - Coherent physical circuit, noise model, fault tolerance, and hardware map:
   **OPEN**.
+
+
+## CI provenance
+
+The dedicated GitHub Actions run completed successfully:
+- Run #3: https://github.com/fabianleonaressi95/theorem/actions/runs/50462926875
+- Regression tests: success.
+- Exact GF(2) audit: success.
+- JSON artifact upload: success; artifact ID `17299083000` (`q6-antipodal-qubit-isometry`).
+
+The JSON certificate records this run and artifact under `verification`.
