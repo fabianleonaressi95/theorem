@@ -7,6 +7,7 @@ def test_600_cell_and_q6_boundary_chain_audit():
     assert cell["cells_by_dimension"] == [120, 720, 1200, 600]
     assert cell["modular_ranks"] == [119, 601, 599]
     assert cell["local_incidence"] == {
+        "one_skeleton_connected": True,
         "vertex_degree": [12],
         "triangles_per_edge": [5],
         "tetrahedra_per_edge": [5],
@@ -20,4 +21,5 @@ def test_600_cell_and_q6_boundary_chain_audit():
         "induced_facet_boundary_signs": "opposite",
     }
     assert result["Q6_2_skeleton"]["cells_by_dimension"] == [64, 192, 240]
+    assert result["Q6_2_skeleton"]["one_skeleton_connected"] is True
     assert result["Q6_2_skeleton"]["modular_ranks"] == [63, 129]
