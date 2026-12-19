@@ -1,0 +1,12 @@
+{
+  "artifact":"d6-quaternionic-multiplicity-v0.1",
+  "date":"2026-12-18",
+  "status":"ALGEBRAIC_CONSTRUCTION_NUMERICALLY_AUDITED",
+  "base_representation":"D6 channel representation on C^6 with real-type irreducibles of dimensions 1,1,2,2, each multiplicity one",
+  "extension":"V_Q tensor C^2",
+  "antiunitary":"Sigma=(I_6 tensor epsilon) K",
+  "epsilon":[[0,1],[-1,0]],
+  "claims":{"Sigma_square_minus_identity":"EXACT_CONSTRUCTION","full_D6_equivariance":"EXACT_CONSTRUCTION","minimal_even_multiplicity":"PROVED_BY_DETERMINANT_ARGUMENT","Jones_fibre_on_D6_trivial_line":"EXACT_CONSTRUCTION","SU2_pseudoreality_compatibility":"EXACT_CONSTRUCTION","old_unitary_tau_intertwiner":"STILL_IMPOSSIBLE","physical_photon_ion_implementation":"OPEN","full_Q6_64_state_physical_encoding":"OPEN"},
+  "expected_commutant_complex_dimension":16,
+  "test_command":"pytest -q tests/test_d6_quaternionic_multiplicity.py"
+}
