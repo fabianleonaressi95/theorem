@@ -1,0 +1,30 @@
+name: PSU Anti-Twin bimetric throat BVP boundary audit
+on:
+  push:
+    paths:
+      - "scripts/audits/psu_antitwin_bimetric_throat_bvp_conditions.py"
+      - "tests/test_psu_antitwin_bimetric_throat_bvp_conditions.py"
+      - ".github/workflows/psu-antitwin-bimetric-throat-bvp-conditions.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/psu_antitwin_bimetric_throat_bvp_conditions.py"
+      - "tests/test_psu_antitwin_bimetric_throat_bvp_conditions.py"
+      - ".github/workflows/psu-antitwin-bimetric-throat-bvp-conditions.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip pytest
+      - run: pytest -q tests/test_psu_antitwin_bimetric_throat_bvp_conditions.py
+      - run: python scripts/audits/psu_antitwin_bimetric_throat_bvp_conditions.py --output psu_antitwin_bimetric_throat_bvp_conditions.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: psu-antitwin-bimetric-throat-bvp-conditions
+          path: psu_antitwin_bimetric_throat_bvp_conditions.json
