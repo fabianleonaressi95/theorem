@@ -141,7 +141,7 @@ def run_audit():
         })
 
     return {
-        "status": "EXACT_COMBINATORIAL_AND_METRIC_OBSTRUCTION",
+        "status": "FINITE_INCIDENCE_ENUMERATION_PLUS_EXACT_CONDITIONAL_METRIC_OBSTRUCTION",
         "assignments_in_T156": 4096,
         "T156_matching_patterns": list(PATTERNS),
         "patterns_audited": pattern_results,
@@ -152,6 +152,8 @@ def run_audit():
             "source surface has 48 unit edges and 12 sqrt(2) edges, whereas "
             "the target has 60 unit edges."
         ),
+        "metric_obstruction_basis": "EXACT_CONDITIONAL_ON_UNIT_EDGE_RCO_AND_REGULAR_UNIT_EDGE_SNUB_CUBE",
+        "coordinate_histograms": "FLOATING_POINT_REGRESSION_CHECK",
         "continuous_kinematic_path": "OPEN_NOT_TESTED",
         "chirality_of_representative_maps": "OPEN_NOT_CLASSIFIED",
     }
