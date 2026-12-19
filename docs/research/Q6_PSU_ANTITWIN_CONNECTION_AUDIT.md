@@ -20,9 +20,9 @@ Reproduce with:
 python scripts/audits/q6_psu_antitwin_connection_audit.py
 pytest -q tests/test_q6_psu_antitwin_connection_audit.py
 
-Epistemic status: EXACT_FINITE_INTEGER_CERTIFICATE_CI_VERIFIED. GitHub Actions run #50478594200 (run number 21) completed successfully; the covered pytest entrypoint reports 8 passed in 1.51s. Physical PSU realization remains OPEN.
+Epistemic status: EXACT_FINITE_INTEGER_CERTIFICATE_CI_VERIFIED. GitHub Actions run #50478775022 (run number 24) completed successfully on commit `b0620963c561dd969745494f8c2308df0de5fcf3`: the QAT test entrypoint reports 8 passed in 0.92s; the dedicated Anti-Twin test file reports 3 passed in 0.37s; the standalone Anti-Twin audit and QAT audit scripts both completed successfully; artifact 17305269313 was uploaded. The earlier run #50478594200 also passed the integrated checks. Physical PSU realization remains OPEN.
 
 
 ## CI failure correction (2026-12-19)
 
-The first Actions run found a defect only in the aggregate boolean: the boundary residuals have shapes 64×192 and 192×240, but the summary compared them to zero matrices of shapes 64×64 and 192×192. The matrix intertwining tests themselves passed. The summary now compares each residual against `np.zeros_like(residual)`, and a regression test checks the aggregate result. The correction was verified by GitHub Actions run #50478594200: all 8 tests passed, the Q6 QAT audit script completed successfully, and its artifact was uploaded. The tested commit is `64367940eb7f1562a8ff0c6faa80bcbac6c59ef7`.
+The first Actions run found a defect only in the aggregate boolean: the boundary residuals have shapes 64×192 and 192×240, but the summary compared them to zero matrices of shapes 64×64 and 192×192. The matrix intertwining tests themselves passed. The summary now compares each residual against `np.zeros_like(residual)`, and a regression test checks the aggregate result. The correction was verified by run #50478594200. The expanded standalone CI coverage was then verified by run #50478775022: 8 QAT tests and 3 dedicated Anti-Twin tests passed; both audit scripts completed and the artifact was uploaded. Tested commit: `b0620963c561dd969745494f8c2308df0de5fcf3`.
