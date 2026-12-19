@@ -140,6 +140,8 @@ def all_sector_syndromes(representatives, hx_rows):
     return syndromes
 
 
+# The 32-dimensional label factor is stored in nonzero stabilizer syndromes;
+# only the two-dimensional fiber is the zero-syndrome logical code space.
 def build_isometry_data():
     hx_rows = edge_incidence_rows()
     hz_rows = face_boundary_rows()
