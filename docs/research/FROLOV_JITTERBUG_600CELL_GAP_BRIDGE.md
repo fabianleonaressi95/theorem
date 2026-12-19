@@ -232,3 +232,50 @@ with the cuboctahedron at the centre. This is the source's geometric programme; 
 2. only if those data define rigid links and revolute joints, test whether the resulting assembly belongs to the Jitterbug-like linkage class.
 
 The source also makes claims about orbital geometry and atomic radii. Those are not used as physical premises in this audit; only the stated polyhedral sequence is treated as source geometry. Relevant public descriptions: In2Infinity, “D-orbital Geometry – Part 1” (https://in2infinity.com/d-orbital-geometry-part-1) and “Geo-Quantum Mechanics” (https://in2infinity.com/theory/geo-quantum-mechanics). This narrows rather than closes T154: the shape sequence is recovered, while its exact deformation maps and mechanical realization remain OPEN.
+
+
+## 11. Metric bridge at the icosahedral checkpoint
+
+The icosahedron in the Extended Jitterbug sequence is not merely combinatorially similar to the 600-cell vertex link. The coordinate audit now projects the twelve neighbours of a chosen unit quaternion (q_0\in S^3\) onto its tangent sphere:
+[
+u_i=\frac{q_i-cq_0}{\sqrt{1-c^2}},\qquad
+c=q_0\cdot q_i=\frac{\varphi}{2}.
+]
+For every link edge (ij), (q_i\cdot q_j=c), and hence
+[
+u_i\cdot u_j=\frac{c-c^2}{1-c^2}
+=\frac{c}{1+c}=\frac1{\sqrt5}.
+]
+Thus the link is a regular icosahedron on the unit tangent (S^2\), with angular edge angle (\arccos(1/\sqrt5)) and chord
+[
+a_{S^2}=\sqrt{2-\frac2{\sqrt5}}.
+]
+On a Frolov sphere of radius (r(l)), the corresponding chord is exactly
+[
+a_{\rm angular}(l)=r(l)\sqrt{2-\frac2{\sqrt5}}.
+]
+This gives a concrete angular sampling map from the 600-cell to every spherical section of the Frolov geometry. It does **not** yet give a convergent spherical finite-element scheme; mass and stiffness forms and refinement are still required.
+
+### 11.1 What the original Jitterbug actually supplies
+
+Robert W. Gray's kinematic treatment of the original Fuller Jitterbug gives a parameter (γ) for the rotation of a rigid triangular face and a radial displacement of its vertices:
+[
+V(\gamma)=\sqrt{\frac23}\,EL\cos\gamma,
+\qquad
+\cos\theta=\frac{\sqrt3\cos\gamma}{\sqrt{1+2\cos^2\gamma}}.
+]
+The motion has four fixed rotation axes; the triangles rotate and translate radially while preserving their edge lengths. This is a genuine kinematic parameterization for the original cuboctahedron–icosahedron–octahedron Jitterbug. The icosahedral checkpoint is therefore a defensible meeting point between the Jitterbug and the 600-cell link.
+
+In2Infinity's Extended Jitterbug adds the snub cube and rhombic cuboctahedron and describes the extension in terms of progressively opening faces and polyhedral checkpoints. Its public description does not provide a complete set of rigid-body transforms, hinge axes, or closure equations for those additional stages. Therefore the original Gray parameter (γ) cannot be extrapolated to the full five-solid sequence without a new kinematic derivation.
+
+### 11.2 Why this still does not determine the Frolov throat radius
+
+The Jitterbug displacement (V(γ)) is a vertex/face kinematic coordinate, whereas Frolov's (r(l)) is the areal radius of a spherical orbit (area (4\pi r(l)^2)). They are different geometric observables. A relation such as (r(l)=\lambda V(\gamma(l))) would require:
+1. a specified section whose area is computed from the linkage configuration;
+2. a derived map (\gamma=\gamma(l)) with the two-ended symmetry or controlled asymmetry;
+3. a scale calibration fixing (\lambda);
+4. verification of (r(0)=b), (r'(0)=0), (r''(0)>0), and the required asymptotics.
+
+No such section or map is supplied by the source. In particular, simply identifying (V) with (r) would not automatically produce a throat minimum. The Jitterbug-to-Frolov radial map therefore remains **OPEN**, even though the angular icosahedral map is now explicit.
+
+Sources: R. W. Gray, *The Jitterbug Motion* (2002), https://rwgrayprojects.com/rbfnotes/polyhed/jitterbug/paper01/jbCurve.pdf; In2Infinity, *D-orbital Geometry – Part 1*, https://in2infinity.com/d-orbital-geometry-part-1.
