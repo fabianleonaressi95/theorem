@@ -94,7 +94,7 @@ def audit():
     lifted_antipode = tuple((j + ANTIPODAL_SHIFT) % COVER_N for j in range(COVER_N))
     square = tuple(lifted_antipode[lifted_antipode[j]] for j in range(COVER_N))
     assert square == deck
-    fourth = tuple(lifted_antipode[square[j]] for j in range(COVER_N))
+    fourth = tuple(square[square[j]] for j in range(COVER_N))
     assert fourth == identity
 
     # T253 finite input: all twelve local meridian incidences remain odd.
