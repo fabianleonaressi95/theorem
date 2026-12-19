@@ -145,7 +145,7 @@ def audit():
             "exact_finite": [
                 "the complete boundary equation ∂C24=Z12 is recomputed",
                 "the selected edge link has exact f-vector (14,36,24)",
-                "the chain-link intersection C24·D consists of one point modulo two",
+                "the transverse local normal-slice intersection C24·D_p is one point modulo two",
                 "the linking parity is one"
             ],
             "topological_deductions": [
