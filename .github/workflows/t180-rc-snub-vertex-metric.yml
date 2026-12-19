@@ -1,0 +1,38 @@
+name: T180 RC-to-snub vertex metric audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/audit_t154_in2infinity_geometry.py"
+      - "scripts/audit_t156_jitterbug_incidence.py"
+      - "scripts/audit_t180_rc_snub_vertex_metric.py"
+      - "tests/test_t156_jitterbug_incidence.py"
+      - "tests/test_t157_vertex_fixed_metric_obstruction.py"
+      - "tests/test_t160_snub_twist_angle.py"
+      - "tests/test_t180_rc_snub_vertex_metric.py"
+      - ".github/workflows/t180-rc-snub-vertex-metric.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install audit dependencies
+        run: python -m pip install pytest networkx
+      - name: Run endpoint, incidence, and metric regression tests
+        run: |
+          python -m pytest -q \
+            tests/test_t156_jitterbug_incidence.py \
+            tests/test_t157_vertex_fixed_metric_obstruction.py \
+            tests/test_t160_snub_twist_angle.py \
+            tests/test_t180_rc_snub_vertex_metric.py
+      - name: Run standalone T180 audit
+        run: python scripts/audit_t180_rc_snub_vertex_metric.py
