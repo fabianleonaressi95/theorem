@@ -29,14 +29,21 @@ def binary_icosahedral_audit():
         raise AssertionError("SL(2,5) is not closed")
     if any(mat_mul(a,identity) != a or mat_mul(identity,a) != a for a in group):
         raise AssertionError("invalid identity")
+    center = tuple(a for a in group
+                   if all(mat_mul(a,b) == mat_mul(b,a) for b in group))
+    if set(center) != {identity, minus_identity}:
+        raise AssertionError("the center of SL(2,5) must be exactly {I,-I}")
+    if any(mat_mul(a, next(x for x in group if mat_mul(a,x) == identity)) != identity
+           for a in group):
+        raise AssertionError("an element has no two-sided inverse")
     cosets = {canonical_central_coset(a) for a in group}
     if len(cosets) != 60:
         raise AssertionError("central quotient must have 60 antipodal pairs")
     return {
         "group": "SL(2,5) = binary icosahedral group 2I",
         "twoI_order": len(group),
-        "center": (identity, minus_identity),
-        "center_order": 2,
+        "center": center,
+        "center_order": len(center),
         "600_cell_vertices": len(group),
         "left_action_regular": True,
         "antipodal_vertex_pairs": len(cosets),
