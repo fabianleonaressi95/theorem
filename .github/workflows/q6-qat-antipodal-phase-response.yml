@@ -13,7 +13,7 @@ on:
       - "tests/test_q6_qat_antipodal_robustness.py"
       - "docs/research/QAT_Q6_PSU_ANTIPODAL_ROBUSTNESS.md"
       - "scripts/audits/q6_qat_cap_coherence_selection.py"
-      - "tests/test_q6_qat_cap_coherence_selection.py tests/test_q6_qat_cap_groundstate_throat.py"
+      - "tests/test_q6_qat_cap_coherence_selection.py"
       - "docs/research/Q6_QAT_CAP_COHERENCE_SELECTION.md"
       - "scripts/audits/q6_qat_cap_groundstate_throat.py"
       - "tests/test_q6_qat_cap_groundstate_throat.py"
