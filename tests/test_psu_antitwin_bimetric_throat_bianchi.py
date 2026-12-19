@@ -41,3 +41,5 @@ def test_audit_marks_dynamical_solution_open():
     result = module.audit()
     assert result["status"].startswith("EXACT_ALGEBRAIC")
     assert any("does not solve" in item for item in result["limits"])
+
+# Regression: retain the x_omega' term in the factorized radial Bianchi identity.
