@@ -1,6 +1,6 @@
 # T161 — Rhombicuboctahedron-to-snub-cube vertex maps and metric obstruction
 
-**Status:** exact finite incidence-map extraction and exact edge-length-spectrum obstruction for the fixed-vertex split; continuous kinematics and chirality classification remain OPEN.
+**Status:** finite incidence-map enumeration on coordinate-derived face lattices; exact conditional metric obstruction for the fixed-vertex split; continuous kinematics and chirality classification remain OPEN. The coordinate histograms are floating-point regression checks.
 
 ## 1. Question
 
@@ -47,7 +47,7 @@ A Euclidean similarity multiplies every edge length by one common positive scala
 
 **The fixed-vertex split is not similar to the regular snub cube under any incidence-induced vertex bijection.**
 
-This conclusion is independent of which graph isomorphism is selected. It strengthens T157 by expressing the obstruction as a global edge-spectrum invariant, rather than relying only on one split triangle.
+This conclusion is independent of which graph isomorphism is selected. It strengthens T157 by expressing the obstruction as a global edge-spectrum invariant, rather than relying only on one split triangle. The metric argument itself is exact conditional on the stated unit-edge rhombicuboctahedron and regular unit-edge snub-cube endpoints; the coordinate histograms printed by the script are numerical regression checks, not interval-certified algebraic computations.
 
 ## 4. What T161 does not prove
 
