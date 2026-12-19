@@ -1,0 +1,31 @@
+name: Q6 smooth Cartan and twisted Weitzenboeck refinement
+on:
+  pull_request:
+    paths:
+      - "src/q6_smooth_cartan.py"
+      - "src/q6_smooth_weitzenboeck.py"
+      - "tests/test_q6_smooth_cartan.py"
+      - "tests/test_q6_smooth_weitzenboeck.py"
+      - ".github/workflows/q6-smooth-cartan.yml"
+  workflow_dispatch:
+jobs:
+  smooth-cartan-and-weitzenboeck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip numpy pytest
+      - run: python -m pytest -q tests/test_q6_smooth_cartan.py tests/test_q6_smooth_weitzenboeck.py
+      - name: Emit reproducible reports
+        run: |
+          python - <<'PY'
+          import json
+          from src.q6_smooth_cartan import smooth_refinement_report
+          from src.q6_smooth_weitzenboeck import smooth_weitzenboeck_report
+          print(json.dumps({
+              "cartan": smooth_refinement_report(),
+              "twisted_weitzenboeck": smooth_weitzenboeck_report(),
+          }, indent=2))
+          PY
