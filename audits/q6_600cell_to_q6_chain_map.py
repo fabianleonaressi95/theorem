@@ -86,11 +86,6 @@ def build_square_projection(target_pair=(0, 1), return_data=False):
     corners = [(0, 0), (1, 0), (1, 1), (0, 1)]
     corner_index = {corner: i for i, corner in enumerate(corners)}
 
-    def vertex_image(vertex_id):
-        v = vertices[vertex_id]
-        bits = (1 if v[0] > 0 else 0, 1 if v[1] > 0 else 0)
-        return target_vertex_index[(((), (bits[0], bits[1], 0, 0, 0, 0)),)]
-
     # cube_cells(6,0) stores each vertex as ((), full_bit_tuple).
     def target_vertex_for_corner(corner):
         bits = [0] * 6
