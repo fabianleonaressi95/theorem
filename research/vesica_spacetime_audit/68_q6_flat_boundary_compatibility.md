@@ -100,3 +100,22 @@ bulk-normalized residual over K2/K3 would not by itself establish strong
 resolvent, operator-norm, Mosco, or spectral convergence. The interior
 principal block also does not impose a continuum boundary condition; it is
 only a diagnostic restriction of the already assembled matrices.
+
+
+## Classification correction — strict bulk interior
+
+The first audit classified an edge as interior when its five transverse
+coordinates were interior, but did not check whether either endpoint touched
+the boundary in the edge direction. That criterion included normal edges
+whose endpoint lies on a boundary face. It therefore overstated the bulk
+sample (12 edges at K2 and 576 at K3).
+
+The corrected criterion requires **both endpoints** of an edge to lie in the
+open cube `(0,1)^6). In integer mesh coordinates this is
+`0 < p[k] < n and 0 < q[k] < n` for every coordinate k. The expected
+strict-interior counts are 0, 0, and 192 edges for K1, K2, and K3.
+
+Consequently, the earlier K2/K3 interior fractions and normalized residuals
+must not be interpreted as strict-bulk measurements. The corrected CI report
+supersedes those values. This remains a NUMERIC diagnostic; at these three
+levels only K3 has any strictly interior edge degrees of freedom.
