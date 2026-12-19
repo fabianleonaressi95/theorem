@@ -12,12 +12,12 @@ import re
 import sys
 from pathlib import Path
 
-TOKEN = re.compile(r"Z\\(2\\)\\s*\\^\\s*0|0\\s*\\*\\s*Z\\(2\\)")
+TOKEN = re.compile(r"Z\(2\)\s*\^\s*0|0\s*\*\s*Z\(2\)")
 
 
 def parse_gap_matrix(path: Path) -> list[list[int]]:
     raw = path.read_text(encoding="utf-8")
-    if not re.search(r"\\bQ6_P\\s*:=\\s*\\[", raw) or not re.search(r"\\]\\s*;;\\s*$", raw):
+    if not re.search(r"\bQ6_P\s*:=\s*\[", raw) or not re.search(r"\]\s*;;\s*$", raw):
         raise ValueError("input is not a complete Q6_P GAP assignment")
     tokens = TOKEN.findall(raw)
     if len(tokens) != 36 * 36:
@@ -103,7 +103,7 @@ def main() -> int:
         report = verify(args.matrix, args.generators)
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         report = {"schema": "Q6-REP-001-independent-check-v1", "status": "INCOMPLETE", "error": str(exc)}
-    rendered = json.dumps(report, indent=2, sort_keys=True) + "\\n"
+    rendered = json.dumps(report, indent=2, sort_keys=True) + "\n"
     if args.output:
         args.output.write_text(rendered, encoding="utf-8")
     else:
