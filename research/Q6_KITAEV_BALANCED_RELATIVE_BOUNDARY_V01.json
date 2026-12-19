@@ -1,0 +1,37 @@
+{
+  "id": "Q6_KITAEV_BALANCED_RELATIVE_BOUNDARY_V01",
+  "status": "DRAFT_NOT_EXECUTED",
+  "construction": {
+    "ambient_complex": "cubical Q6",
+    "field": "F2",
+    "partition": {"L": [0, 1, 2], "R": [3, 4, 5]},
+    "selected_coordinates": [0, 1, 3, 4],
+    "free_coordinates": [2, 5],
+    "A0": "selected coordinates all 0",
+    "A1": "selected coordinates all 1",
+    "relative_pair": "A=A0 union A1"
+  },
+  "predicted_css": {
+    "parameters": "[[184,1,4]]",
+    "n": 184,
+    "rank_HX": 56,
+    "rank_HZ": 127,
+    "k": 1,
+    "dX": 4,
+    "dZ": 16,
+    "distance": 4
+  },
+  "provenance": {
+    "parent_pr": 1515,
+    "audit_script": "scripts/audit_q6_kitaev_balanced_relative_boundary.py",
+    "tests": "tests/test_q6_kitaev_balanced_relative_boundary.py",
+    "execution": "NOT_RUN",
+    "ci": "NOT_VERIFIED",
+    "merge": "NOT_REQUESTED"
+  },
+  "limitations": [
+    "No encoding isometry from C[Q6] to the edge-qubit Hilbert space is supplied.",
+    "The factor-exchange symmetry is preserved; neither L nor R is selected.",
+    "No physical realization or fault-tolerance claim is made."
+  ]
+}
