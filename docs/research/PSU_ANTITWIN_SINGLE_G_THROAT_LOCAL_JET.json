@@ -1,0 +1,51 @@
+{
+  "status": "EXACT_LOCAL_ALGEBRAIC_CONSTRUCTION_CI_VERIFIED",
+  "branch": "single physical g-throat; f-sector nonstationary crossing",
+  "parameters": {
+    "x_t": 0.5,
+    "x_l": 1,
+    "x_omega": 0.5,
+    "beta": [
+      1,
+      0,
+      -1,
+      -2,
+      1
+    ],
+    "b_g": 1,
+    "L_f": 1,
+    "mu_g_squared": 2,
+    "mu_f_squared": 5,
+    "R_f_prime": "1/(2 sqrt(3))"
+  },
+  "derived": {
+    "N_f_prime_over_N_f": "-2/sqrt(3)",
+    "R_g_second": "1/4",
+    "N_g_second_over_N_g": "-3/4",
+    "R_f_second": "-17/6",
+    "N_f_second_over_N_f": "-26/3"
+  },
+  "residuals": {
+    "g_t": 0,
+    "g_l": 0,
+    "g_omega": 0,
+    "f_t": 0,
+    "f_l": 0,
+    "f_omega": 0,
+    "g_radial": 0,
+    "f_radial": 0,
+    "radial_bianchi": 0
+  },
+  "ci": {
+    "workflow": "PSU Anti-Twin single g-throat local jet audit",
+    "run_id": 50484205434,
+    "run_number": 1,
+    "conclusion": "success",
+    "tested_commit": "30c8a9dc6a9534eb33a00cf3c438f1ae19580387",
+    "pytest": "5 passed in 0.11s",
+    "standalone_audit": "success",
+    "artifact_id": 17307409624,
+    "artifact_sha256": "ddcf659738edb95a1516aec23e829cd8d061875c89be1a30cccd4deac0fa8b77"
+  },
+  "epistemic_limit": "local Taylor jet only; no global two-ended BVP solution or PSU-derived coefficients"
+}
