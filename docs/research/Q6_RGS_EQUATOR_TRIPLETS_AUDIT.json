@@ -1,0 +1,65 @@
+{
+  "antipodal_compatibility": {
+    "cochain_subspace_relative_leakage": 0.9960391081192878,
+    "geometric_embedding_central_inversion_relative_residual": 0.9328971389287498,
+    "interpretation": "Combinatorial Q6 antipode is exact, but these archived transported modes/coordinates are not shown to intertwine it with geometric central inversion."
+  },
+  "combinatorics": {
+    "antipode_edge_orientation_signs": {"-1": 192},
+    "antipode_edge_permutation_bijective": true,
+    "antipode_swaps_interface_sides": true,
+    "equator_internal_Q6_edges": 0,
+    "equator_vertices": 20,
+    "lower_interface_edges": 60,
+    "lower_vertices": 22,
+    "upper_interface_edges": 60,
+    "upper_vertices": 22,
+    "weight_level_counts": {"0": 1, "1": 6, "2": 15, "3": 20, "4": 15, "5": 6, "6": 1}
+  },
+  "epistemic_status": {
+    "FEEC_M1_equatorial_gram": "NOT_COMPUTED",
+    "Q6_equator_counts_and_antipodal_edge_swap": "EXACT_COMBINATORIAL",
+    "archived_188D_to_edge_rank_3_plus_3": "NUMERIC_ARCHIVE_CONDITIONAL",
+    "equatorial_raw_edge_gram": "NUMERIC_ARCHIVE_CONDITIONAL",
+    "two_triplets_as_physical_polarizations": "OPEN"
+  },
+  "input_hashes": {
+    "188D_bundle_sha256": "a2660035925a63e04e63ba2ccf15496fb2ef76be75dd3ad9c814977324b76aa2",
+    "A13_bundle_sha256": "7ca0cdfeadbe1d693d4f776a5e22d957630b206b842f4b822f3afb578c488922"
+  },
+  "raw_edge_gram": {
+    "all_interface": {
+      "edge_count": 120,
+      "rank_A": 3,
+      "rank_B": 3,
+      "rank_joint": 6,
+      "normalized_cross_frobenius": 0.3687551798594925,
+      "normalized_cross_singular_values": [0.31937275635358997, 0.17563926359177037, 0.05596672455359287]
+    },
+    "lower_interface": {
+      "edge_count": 60,
+      "rank_A": 3,
+      "rank_B": 3,
+      "rank_joint": 6,
+      "normalized_cross_frobenius": 0.36567777343169455,
+      "normalized_cross_singular_values": [0.3093469731389447, 0.19420224609047465, 0.017611695124247154]
+    },
+    "upper_interface": {
+      "edge_count": 60,
+      "rank_A": 3,
+      "rank_B": 3,
+      "rank_joint": 6,
+      "normalized_cross_frobenius": 0.5428843368762646,
+      "normalized_cross_singular_values": [0.38906844217183795, 0.35165603028253056, 0.14031103626405406]
+    }
+  },
+  "scope": "RGS/A13 archive-conditional; raw Euclidean edge-cochain Gram, not assembled FEEC M1; no physical polarization claim.",
+  "status": "NUMERIC_ARCHIVE_CONDITIONAL_RAW_EDGE_GRAM",
+  "transport": {
+    "Y_shape": [192, 6],
+    "line_integral": "1/2*(u_i+u_j) dot (X_j-X_i)",
+    "rank_A": 3,
+    "rank_B": 3,
+    "rank_joint": 6
+  }
+}
