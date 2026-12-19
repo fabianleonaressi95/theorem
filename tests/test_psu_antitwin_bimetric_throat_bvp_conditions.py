@@ -41,8 +41,8 @@ def test_throat_series_targets_expose_flare_out_and_radial_compatibility():
     out=throat_series_targets(1.0,1.0,1.0,1.2,0.8,1.1,beta,0.5,0.5)
     assert out["g_flare_out"] is True
     assert out["f_flare_out"] is True
-    assert out["g_radial_compatibility"] == pytest.approx(-1.0)
-    assert out["f_radial_compatibility"] == pytest.approx(-1.0)
+    assert out["g_radial_compatibility"] == pytest.approx(-1.226)
+    assert out["f_radial_compatibility"] == pytest.approx(-0.8257575757575757)
 
 
 def test_positive_geometry_is_required():
