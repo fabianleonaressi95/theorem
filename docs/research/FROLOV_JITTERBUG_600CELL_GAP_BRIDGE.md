@@ -178,3 +178,42 @@ For a separated mode \\(\\Phi=e^{-i\\omega t}u(l)Y_{jm}(\\Omega)\\), the massles
 \\]
 
 This is where the lapse/redshift asymmetry enters propagation. It is not legitimate to infer a spectral-gap shift from \\(\\mathcal E_{AT}\\) without specifying \\(\\alpha(l),r(l)\\), boundary conditions at both ends, and the self-adjoint operator domain. The spatial Laplacian alone does not contain the lapse.
+
+
+## 10. The missing geometric bridge: the 600-cell vertex link is an icosahedral S²
+
+A useful correction to the first pass is that the **120-vertex graph is not the throat cross-section**, but the link of any one vertex in the simplicial 600-cell is an icosahedral 2-sphere. The audit `scripts/audits/q6_600cell_vertex_link_s2.py` reconstructs this link from the standard 600-cell coordinates and certifies the resulting integer incidence data:
+
+- 12 link vertices, 30 link edges, 20 triangular faces;
+- every link vertex has degree 5;
+- every link edge belongs to exactly two link triangles;
+- Euler characteristic (12-30+20=2).
+
+The link adjacency characteristic polynomial is computed by integer Faddeev–LeVerrier arithmetic:
+[
+p_A(x)=(x-5)(x+1)^5(x^2-5)^3.
+]
+Consequently the unweighted icosahedral graph Laplacian has eigenvalues
+[
+0 (1),quad 5-\sqrt5 (3),quad 6 (5),quad
+5+\sqrt5 (3),
+]
+and its first graph gap is (5-\sqrt5\simeq2.7639320225).
+
+This is a **better angular candidate** for the Frolov throat than the global 600-cell vertex graph: it is a triangulated (S^2), matching the topology of the angular sections (r(l)^2d\Omega_2^2). It is still a coarse icosahedral graph, not the continuum sphere; the continuum scalar (S^2) eigenvalue is (j(j+1)=2) for (j=1), and no convergence or exact spectral identification is claimed.
+
+A controlled radial discretization can now be specified without pretending it is already built. On radial nodes (l_k), take one copy of the icosahedral link per slice and assemble a generalized operator of the form
+[
+\mathsf L_h=M_h^{-1}\left(K_{r,h}
++\operatorname{diag}(r_k^{-2})\otimes K_{\Omega,h}\right),
+]
+where (M_h), (K_{r,h}) and (K_{\Omega,h}) are derived from the Frolov volume and Dirichlet forms, not chosen to fit a desired gap. In the continuum limit the separated operator must recover
+[
+-\frac1{r^2}\frac d{dl}\left(r^2\frac d{dl}\right)
++\frac{j(j+1)}{r^2}.
+]
+The icosahedral link supplies the angular topology and a first finite angular operator; the radial metric weights and refinement/convergence proof remain OPEN.
+
+This also clarifies the role required of the Jitterbug: a verified finite-motion branch (q(s)) could deform the link geometry or define a radial section area (A(s)), after which a radius may be defined by (r(s)=\sqrt{A(s)/(4\pi)}). No such map is currently established. The 600-cell link is a geometric candidate for the (S^2) section; Jitterbug kinematics would have to provide a measured/derived family of sections; Frolov supplies the radial metric and wave operator. These are complementary roles, not an identification.
+
+The exact-integer polynomial certificate is conditional on the coordinate-derived adjacency reconstruction; the script labels this honestly. It does not upgrade the global 600-cell gap to an exact continuum or wormhole gap.
