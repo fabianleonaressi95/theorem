@@ -9,6 +9,11 @@ bridge and not a PSU--Anti-Twin identification.
 from __future__ import annotations
 
 import json
+import sys
+from pathlib import Path
+
+# Executing this file directly puts audits/ (not the repository root) on sys.path.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from audits.q6_600cell_boundary_chain import (
     cube_boundary_columns,
