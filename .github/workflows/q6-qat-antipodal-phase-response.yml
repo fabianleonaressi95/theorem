@@ -18,6 +18,9 @@ on:
       - "scripts/audits/q6_qat_cap_groundstate_throat.py"
       - "tests/test_q6_qat_cap_groundstate_throat.py"
       - "docs/research/Q6_QAT_CAP_GROUNDSTATE_THROAT.md"
+      - "scripts/audits/q6_qat_throat_sign_reversal.py"
+      - "tests/test_q6_qat_throat_sign_reversal.py"
+      - "docs/research/Q6_QAT_THROAT_SIGN_REVERSAL.md"
       - ".github/workflows/q6-qat-antipodal-phase-response.yml"
   push:
     branches: [main]
@@ -39,12 +42,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install --upgrade pip numpy scipy pytest
-      - run: pytest -q tests/test_q6_qat_antipodal_phase_response.py tests/test_q6_qat_antipodal_robustness.py tests/test_q6_qat_response_operator.py tests/test_q6_qat_cap_coherence_selection.py tests/test_q6_qat_cap_groundstate_throat.py
+      - run: pytest -q tests/test_q6_qat_antipodal_phase_response.py tests/test_q6_qat_antipodal_robustness.py tests/test_q6_qat_response_operator.py tests/test_q6_qat_cap_coherence_selection.py tests/test_q6_qat_cap_groundstate_throat.py tests/test_q6_qat_throat_sign_reversal.py
       - run: python scripts/audits/q6_qat_antipodal_phase_response.py --output q6_qat_antipodal_phase_response.json
       - run: python scripts/audits/q6_qat_antipodal_robustness.py > q6_qat_antipodal_robustness.json
       - run: python scripts/audits/q6_qat_response_operator.py --output q6_qat_response_operator.json
       - run: python scripts/audits/q6_qat_cap_coherence_selection.py --output q6_qat_cap_coherence_selection.json
       - run: python scripts/audits/q6_qat_cap_groundstate_throat.py --output q6_qat_cap_groundstate_throat.json
+      - run: python scripts/audits/q6_qat_throat_sign_reversal.py --output q6_qat_throat_sign_reversal.json
       - uses: actions/upload-artifact@v4
         with:
           name: q6-qat-antipodal-phase-response-audits
@@ -54,3 +58,4 @@ jobs:
             q6_qat_response_operator.json
             q6_qat_cap_coherence_selection.json
             q6_qat_cap_groundstate_throat.json
+            q6_qat_throat_sign_reversal.json
