@@ -181,11 +181,7 @@ def full_audit():
         "same_laplacian_spectrum_numeric": (
             spectral_fingerprint(h4_lap) == spectral_fingerprint(q6_lap)
         ),
-        "isomorphic_as_graphs": (
-            h4_adj.shape == q6_adj.shape
-            and h4_degrees == q6_degrees
-            and h4_components == q6_components
-        ),
+        "graph_isomorphism_obstructed_by_degree": h4_degrees != q6_degrees,
         "status": {
             "H4_root_set_and_edge_test": "EXACT_OVER_Q_PHI",
             "Q6_square_pair_graph": "EXACT_FINITE_COMBINATORICS",
