@@ -63,3 +63,17 @@ The exact non-isomorphism result does not depend on the eigensolver.
 The next legitimate step is to specify a geometric kernel or a chain map
 between the full cell complexes and test its commutation with boundary
 operators. No arbitrary vertex ordering or forced bijection is used here.
+
+## CI verification
+
+The dedicated Actions run [50482957993](https://github.com/fabianleonaressi95/theorem/actions/runs/50482957993)
+completed successfully on 2026-12-19. Both graph-construction scripts ran,
+and all **5 incidence-spectrum regression tests passed**. The companion
+permutation-module suite also passed all **5 tests**.
+
+The CI output reports the 600-cell Laplacian spectrum numerically as
+((0^1, 2.29179607^4, 5.52786405^9, 9^{16}, 12^{25}, 14^{36},
+14.47213595^9, 15^{16}, 15.70820393^4)), and the Q6 pair-graph spectrum as
+((0^1, 8^{15}, 12^5, 16^{60}, 20^{39})). These spectral fingerprints
+remain **NUMERIC**; the non-isomorphism proof uses only the exact degree
+mismatch (12\ne16).
