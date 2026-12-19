@@ -279,3 +279,20 @@ The Jitterbug displacement (V(γ)) is a vertex/face kinematic coordinate, wherea
 No such section or map is supplied by the source. In particular, simply identifying (V) with (r) would not automatically produce a throat minimum. The Jitterbug-to-Frolov radial map therefore remains **OPEN**, even though the angular icosahedral map is now explicit.
 
 Sources: R. W. Gray, *The Jitterbug Motion* (2002), https://rwgrayprojects.com/rbfnotes/polyhed/jitterbug/paper01/jbCurve.pdf; In2Infinity, *D-orbital Geometry – Part 1*, https://in2infinity.com/d-orbital-geometry-part-1.
+
+
+### 11.3 Discrete metric checkpoints for the five uniform solids
+
+As a metric comparison (not yet a common linkage), normalize each standard uniform solid to unit edge length and compare its circumradius (R_c):
+
+| Stage | (R_c), unit edge |
+|---|---:|
+| Octahedron | (1/\sqrt2\simeq0.707107) |
+| Icosahedron | (\sqrt{10+2\sqrt5}/4\simeq0.951057) |
+| Cuboctahedron | (1) |
+| Snub cube | (1.34371\ldots) |
+| Rhombicuboctahedron | (1.39897\ldots) |
+
+The last two numerical values and the cuboctahedral value are the standard Archimedean-solid circumradii tabulated for unit edge length. These values show that a **discrete** increasing size sequence can be assigned once a common edge scale (a) is stipulated: (r_i^{\rm candidate}=aR_{c,i}). But the common-edge hypothesis is not proved for the Extended Jitterbug linkage, and circumradius is not automatically the Frolov areal radius between checkpoints. This table is therefore a calibration dataset, not a derived wormhole profile.
+
+At the 600-cell link checkpoint, the regular icosahedron instead has unit circumradius on its tangent (S^2), and edge chord (\sqrt{2-2/\sqrt5}\). Rescaling it to unit edge gives circumradius (\sqrt{10+2\sqrt5}/4), consistent with the standard icosahedral value above. This is an independent metric cross-check of the tangent-link identification.
