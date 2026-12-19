@@ -8,6 +8,7 @@ This audit deliberately separates:
 """
 import json
 from collections import Counter
+from functools import lru_cache
 
 from scripts.audits.q6_mobius_permutohedral_bridge import audit as audit_t247
 
@@ -17,14 +18,21 @@ SIGNS = (1, 1, 1, 1, 1, -1)
 
 
 def strict_chains(vertices, length):
-    return [
-        chain for chain in __import__("itertools").product(vertices, repeat=length)
-        if all(chain[i] != chain[i + 1] and
-               (chain[i] & chain[i + 1]) == chain[i]
-               for i in range(length - 1))
-    ]
+    # Generate only valid inclusion chains; avoid scanning |V|^4 tuples.
+    result = []
+    def extend(prefix):
+        if len(prefix) == length:
+            result.append(tuple(prefix))
+            return
+        lower = prefix[-1] if prefix else 0
+        for upper in vertices:
+            if upper > lower and (lower & upper) == lower:
+                extend(prefix + [upper])
+    extend([])
+    return result
 
 
+@lru_cache(maxsize=1)
 def audit():
     # The proper Boolean order complex: vertices are nonempty proper masks.
     vertices = list(range(1, 63))
