@@ -16,10 +16,10 @@ Q6_Assert := function(condition, message)
     fi;
 end;;
 
-Q6_Assert(IsBound(Rep) and IsBound(PermutationRep) and
-          IsBound(FixedPoints) and IsBound(SubmoduleRep) and
-          IsBound(QuotientRep) and IsBound(Decompose) and
-          IsBound(TensorProductRep),
+Q6_Assert(IsBoundGlobal("Rep") and IsBoundGlobal("PermutationRep") and
+          IsBoundGlobal("FixedPoints") and IsBoundGlobal("SubmoduleRep") and
+          IsBoundGlobal("QuotientRep") and IsBoundGlobal("Decompose") and
+          IsBoundGlobal("TensorProductRep"),
           "Peter Webb reps.g was not loaded before this script");
 
 Q6_Assert(GAPInfo.Version = "4.11.1",
