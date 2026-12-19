@@ -1,0 +1,33 @@
+name: Q6 Möbius twisted Hodge audit (T255)
+
+on:
+  push:
+    branches:
+      - research/q6-mobius-twisted-hodge-t255
+  pull_request:
+    paths:
+      - 'scripts/audits/q6_mobius_twisted_hodge_t255.py'
+      - 'tests/test_q6_mobius_twisted_hodge_t255.py'
+      - 'theorems/T255-mobius-twisted-hodge-laplacian.md'
+      - '.github/workflows/q6-mobius-twisted-hodge-t255.yml'
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependency
+        run: python -m pip install pytest
+      - name: Run T255 exact tests
+        run: python -m pytest -q tests/test_q6_mobius_twisted_hodge_t255.py
+      - name: Emit machine-readable certificate
+        run: python scripts/audits/q6_mobius_twisted_hodge_t255.py > q6_mobius_twisted_hodge_t255.json
+      - name: Upload certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: Q6-MOBIUS-TWISTED-HODGE-T255
+          path: q6_mobius_twisted_hodge_t255.json
+          if-no-files-found: error
