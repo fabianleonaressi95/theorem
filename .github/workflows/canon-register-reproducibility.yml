@@ -1,0 +1,38 @@
+name: Canon register reproducibility
+
+on:
+  pull_request:
+    paths:
+      - "docs/canonical_mathematics/**"
+      - "scripts/build_canon_register.py"
+      - "tests/test_canon_register.py"
+      - "formalization/Point/**"
+      - ".github/workflows/canon-register-reproducibility.yml"
+  workflow_dispatch:
+
+jobs:
+  canon-register:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: python -m pip install pytest
+      - name: Preserve committed canon registers
+        run: |
+          cp docs/canonical_mathematics/MASTER_REGISTER.csv /tmp/canon-register.csv
+          cp docs/canonical_mathematics/MASTER_REGISTER.json /tmp/canon-register.json
+          cp docs/canonical_mathematics/MASTER_REGISTER.md /tmp/canon-register.md
+      - name: Regenerate canon register
+        run: python scripts/build_canon_register.py
+      - name: Verify generated registers are committed
+        run: |
+          git -c core.whitespace=cr-at-eol diff --check
+          cmp /tmp/canon-register.csv docs/canonical_mathematics/MASTER_REGISTER.csv
+          cmp /tmp/canon-register.json docs/canonical_mathematics/MASTER_REGISTER.json
+          cmp /tmp/canon-register.md docs/canonical_mathematics/MASTER_REGISTER.md
+      - name: Run canon consistency tests
+        run: python -m pytest tests/test_canon_register.py -q

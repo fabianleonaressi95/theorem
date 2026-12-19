@@ -1,0 +1,40 @@
+name: C60 native complex and sheaf audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/c60_cell_complex.py"
+      - "src/c60_sheaf_connection.py"
+      - "tests/test_c60_cell_complex.py"
+      - "tests/test_c60_sheaf_connection.py"
+      - ".github/workflows/c60-native-sheaf.yml"
+  push:
+    branches: ["devin/c60-sheaf-binocular"]
+    paths:
+      - "src/c60_cell_complex.py"
+      - "src/c60_sheaf_connection.py"
+      - "tests/test_c60_cell_complex.py"
+      - "tests/test_c60_sheaf_connection.py"
+      - ".github/workflows/c60-native-sheaf.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-complex-and-sheaf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install numerical dependency
+        run: python -m pip install --upgrade numpy
+      - name: Test exact C60 cell complex
+        run: python -m unittest discover -s tests -p 'test_c60_cell_complex.py' -v
+      - name: Test C60 sheaf connection
+        run: python -m unittest discover -s tests -p 'test_c60_sheaf_connection.py' -v
+      - name: Emit exact C60 inventory
+        run: python -m src.c60_cell_complex

@@ -175,17 +175,28 @@ def verify_republic_is_induced():
             )))
     assert len(gamma_edges) == 1152
     assert len(gamma_triangles) == 960
-    ambient_intersections = set()
+    # Count the actual ambient top simplices over every republic triangle.
+    # Surjectivity onto the 960 republic triangles plus a constant fibre size
+    # is the exact 46,080 = 960 * 48 incidence certificate.
+    incidence = Counter()
     for facet in S6_FACETS:
         gamma_part = tuple(sorted(set(facet) & GAMMA_VERTICES))
         assert len(gamma_part) == 3, gamma_part
         assert gamma_part in gamma_triangles, gamma_part
-        ambient_intersections.add(gamma_part)
-    assert ambient_intersections == gamma_triangles
+        incidence[gamma_part] += 1
+    assert set(incidence) == gamma_triangles
+    incidence_histogram = Counter(incidence.values())
+    assert incidence_histogram == {48: 960}, incidence_histogram
+    assert sum(incidence.values()) == 46080
     return {
         "republic_is_full_subcomplex": True,
         "ambient_top_simplex_intersection": "exactly one triangle of Gamma",
-        "distinct_republic_triangles_seen": len(ambient_intersections),
+        "distinct_republic_triangles_seen": len(incidence),
+        "ambient_facets_per_republic_triangle": {
+            str(k): v for k, v in sorted(incidence_histogram.items())
+        },
+        "minimum_facets_per_republic_triangle": min(incidence.values()),
+        "maximum_facets_per_republic_triangle": max(incidence.values()),
         "republic_edges": len(gamma_edges),
         "republic_triangles": len(gamma_triangles),
     }

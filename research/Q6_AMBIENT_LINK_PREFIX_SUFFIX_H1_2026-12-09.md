@@ -26,6 +26,13 @@ f(\Gamma)=(304,1152,960).
 
 A direct exact facet audit establishes a stronger incidence statement: **every one of the 46,080 ambient 6-simplices intersects the republic vertex set in exactly one triangle of \(\Gamma\)**, and every one of the 960 republic triangles occurs. Therefore \(\Gamma\) is a full (induced) subcomplex of \(M\).
 
+The strengthened incidence audit also counts every fibre: each of the 960 republic triangles is contained in **exactly 48** ambient 6-simplices. In symbols,
+\\[
+\\#\\{F\\in M^{(6)}:F\\cap V(\\Gamma)=\\sigma\\}=48
+\\quad(\\forall\\sigma\\in\\Gamma^{(2)}).
+\\]
+The complete incidence histogram is therefore \\(48\\mapsto960\\), with total \\(960\\cdot48=46,080\\). The regression test checks the full histogram and both extremal multiplicities.
+
 This is the needed compatibility between the ambient triangulation and the original tabula; it is not inferred merely from the f-vector.
 
 ## 3. Links of the 234 external ambient vertices

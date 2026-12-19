@@ -1,0 +1,40 @@
+name: FPS Kerr cap tetrad audit
+
+on:
+  push:
+    paths:
+      - "scripts/audit_fps_kerr_cap_tetrad.py"
+      - "scripts/audit_fps_kerr_octant_weighting.py"
+      - "tests/test_fps_kerr_cap_tetrad.py"
+      - "tests/test_fps_kerr_octant_weighting.py"
+      - "research/FPS_KERR_OCTANT_TETRAD_PSU_ANTITWIN_2026-12-13.md"
+      - ".github/workflows/fps-kerr-cap-tetrad.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_fps_kerr_cap_tetrad.py"
+      - "tests/test_fps_kerr_cap_tetrad.py"
+      - "research/FPS_KERR_OCTANT_TETRAD_PSU_ANTITWIN_2026-12-13.md"
+      - ".github/workflows/fps-kerr-cap-tetrad.yml"
+
+jobs:
+  fps-kerr-cap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install sympy
+      - name: Generate exact symbolic audit
+        run: python scripts/audit_fps_kerr_cap_tetrad.py
+      - name: Generate GF1 weighted octant benchmark
+        run: python scripts/audit_fps_kerr_octant_weighting.py
+      - name: Run regression tests
+        run: python -m unittest tests.test_fps_kerr_cap_tetrad tests.test_fps_kerr_octant_weighting -v
+      - name: Upload symbolic certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: fps-kerr-cap-tetrad
+          path: |
+            research/data/FPS_KERR_CAP_TETRAD_2026-12-13.json
+            research/data/FPS_KERR_OCTANT_WEIGHTED_2026-12-13.json

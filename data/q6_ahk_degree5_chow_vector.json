@@ -1,0 +1,2104 @@
+{
+  "schema": "q6-ahk-degree5-chow-vector/v1",
+  "status": "EXACT_CERTIFICATE",
+  "ring": "Integral degree-five Stanley–Reisner piecewise-polynomial ring of the A5 braid fan, modulo the AHK linear relations; S6-invariant orbit-sum basis.",
+  "basis_order": "chain length k increasing; exponent compositions of 5 lexicographic; ordered block-size compositions of 6 lexicographic.",
+  "coordinate_definition": "t[index-1] = orbit_size * representative_degree = T(B_{a,b}).",
+  "dimension": 126,
+  "monomial_count": 19502,
+  "checksums": {
+    "sum": -48,
+    "nonzero": 55,
+    "negative": 28,
+    "positive": 27
+  },
+  "top_self_intersection": "155520 = 5! * 6^4",
+  "coordinates": [
+    {
+      "index": 1,
+      "exponents": [
+        5
+      ],
+      "ordered_block_sizes": [
+        1,
+        5
+      ],
+      "orbit_size": 6,
+      "representative_degree": 1,
+      "degree_coordinate": 6
+    },
+    {
+      "index": 2,
+      "exponents": [
+        5
+      ],
+      "ordered_block_sizes": [
+        2,
+        4
+      ],
+      "orbit_size": 15,
+      "representative_degree": 4,
+      "degree_coordinate": 60
+    },
+    {
+      "index": 3,
+      "exponents": [
+        5
+      ],
+      "ordered_block_sizes": [
+        3,
+        3
+      ],
+      "orbit_size": 20,
+      "representative_degree": 6,
+      "degree_coordinate": 120
+    },
+    {
+      "index": 4,
+      "exponents": [
+        5
+      ],
+      "ordered_block_sizes": [
+        4,
+        2
+      ],
+      "orbit_size": 15,
+      "representative_degree": 4,
+      "degree_coordinate": 60
+    },
+    {
+      "index": 5,
+      "exponents": [
+        5
+      ],
+      "ordered_block_sizes": [
+        5,
+        1
+      ],
+      "orbit_size": 6,
+      "representative_degree": 1,
+      "degree_coordinate": 6
+    },
+    {
+      "index": 6,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        4
+      ],
+      "orbit_size": 30,
+      "representative_degree": -1,
+      "degree_coordinate": -30
+    },
+    {
+      "index": 7,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        3
+      ],
+      "orbit_size": 60,
+      "representative_degree": -3,
+      "degree_coordinate": -180
+    },
+    {
+      "index": 8,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        2
+      ],
+      "orbit_size": 60,
+      "representative_degree": -3,
+      "degree_coordinate": -180
+    },
+    {
+      "index": 9,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        1,
+        4,
+        1
+      ],
+      "orbit_size": 30,
+      "representative_degree": -1,
+      "degree_coordinate": -30
+    },
+    {
+      "index": 10,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        3
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 11,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        2
+      ],
+      "orbit_size": 90,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 12,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        2,
+        3,
+        1
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 13,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        2
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 14,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        3,
+        2,
+        1
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 15,
+      "exponents": [
+        1,
+        4
+      ],
+      "ordered_block_sizes": [
+        4,
+        1,
+        1
+      ],
+      "orbit_size": 30,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 16,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        4
+      ],
+      "orbit_size": 30,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 17,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        3
+      ],
+      "orbit_size": 60,
+      "representative_degree": -1,
+      "degree_coordinate": -60
+    },
+    {
+      "index": 18,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        2
+      ],
+      "orbit_size": 60,
+      "representative_degree": -4,
+      "degree_coordinate": -240
+    },
+    {
+      "index": 19,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        4,
+        1
+      ],
+      "orbit_size": 30,
+      "representative_degree": -3,
+      "degree_coordinate": -90
+    },
+    {
+      "index": 20,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        3
+      ],
+      "orbit_size": 60,
+      "representative_degree": -1,
+      "degree_coordinate": -60
+    },
+    {
+      "index": 21,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        2
+      ],
+      "orbit_size": 90,
+      "representative_degree": -2,
+      "degree_coordinate": -180
+    },
+    {
+      "index": 22,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        2,
+        3,
+        1
+      ],
+      "orbit_size": 60,
+      "representative_degree": -1,
+      "degree_coordinate": -60
+    },
+    {
+      "index": 23,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        2
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 24,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        3,
+        2,
+        1
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 25,
+      "exponents": [
+        2,
+        3
+      ],
+      "ordered_block_sizes": [
+        4,
+        1,
+        1
+      ],
+      "orbit_size": 30,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 26,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        4
+      ],
+      "orbit_size": 30,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 27,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        3
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 28,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        2
+      ],
+      "orbit_size": 60,
+      "representative_degree": -1,
+      "degree_coordinate": -60
+    },
+    {
+      "index": 29,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        4,
+        1
+      ],
+      "orbit_size": 30,
+      "representative_degree": -3,
+      "degree_coordinate": -90
+    },
+    {
+      "index": 30,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        3
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 31,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        2
+      ],
+      "orbit_size": 90,
+      "representative_degree": -2,
+      "degree_coordinate": -180
+    },
+    {
+      "index": 32,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        3,
+        1
+      ],
+      "orbit_size": 60,
+      "representative_degree": -4,
+      "degree_coordinate": -240
+    },
+    {
+      "index": 33,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        2
+      ],
+      "orbit_size": 60,
+      "representative_degree": -1,
+      "degree_coordinate": -60
+    },
+    {
+      "index": 34,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        3,
+        2,
+        1
+      ],
+      "orbit_size": 60,
+      "representative_degree": -1,
+      "degree_coordinate": -60
+    },
+    {
+      "index": 35,
+      "exponents": [
+        3,
+        2
+      ],
+      "ordered_block_sizes": [
+        4,
+        1,
+        1
+      ],
+      "orbit_size": 30,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 36,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        4
+      ],
+      "orbit_size": 30,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 37,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        3
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 38,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        2
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 39,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        4,
+        1
+      ],
+      "orbit_size": 30,
+      "representative_degree": -1,
+      "degree_coordinate": -30
+    },
+    {
+      "index": 40,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        3
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 41,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        2
+      ],
+      "orbit_size": 90,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 42,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        3,
+        1
+      ],
+      "orbit_size": 60,
+      "representative_degree": -3,
+      "degree_coordinate": -180
+    },
+    {
+      "index": 43,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        2
+      ],
+      "orbit_size": 60,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 44,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        3,
+        2,
+        1
+      ],
+      "orbit_size": 60,
+      "representative_degree": -3,
+      "degree_coordinate": -180
+    },
+    {
+      "index": 45,
+      "exponents": [
+        4,
+        1
+      ],
+      "ordered_block_sizes": [
+        4,
+        1,
+        1
+      ],
+      "orbit_size": 30,
+      "representative_degree": -1,
+      "degree_coordinate": -30
+    },
+    {
+      "index": 46,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "orbit_size": 120,
+      "representative_degree": 1,
+      "degree_coordinate": 120
+    },
+    {
+      "index": 47,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 2,
+      "degree_coordinate": 360
+    },
+    {
+      "index": 48,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 1,
+      "degree_coordinate": 120
+    },
+    {
+      "index": 49,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 50,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 51,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 52,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 53,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 54,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 55,
+      "exponents": [
+        1,
+        1,
+        3
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 56,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 57,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180
+    },
+    {
+      "index": 58,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 2,
+      "degree_coordinate": 240
+    },
+    {
+      "index": 59,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180
+    },
+    {
+      "index": 60,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180
+    },
+    {
+      "index": 61,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 62,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 63,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 64,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 65,
+      "exponents": [
+        1,
+        2,
+        2
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 66,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 67,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 68,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 1,
+      "degree_coordinate": 120
+    },
+    {
+      "index": 69,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 70,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 2,
+      "degree_coordinate": 360
+    },
+    {
+      "index": 71,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 1,
+      "degree_coordinate": 120
+    },
+    {
+      "index": 72,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 73,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 74,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 75,
+      "exponents": [
+        1,
+        3,
+        1
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 76,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 77,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 78,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 79,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180
+    },
+    {
+      "index": 80,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180
+    },
+    {
+      "index": 81,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 82,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180
+    },
+    {
+      "index": 83,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180
+    },
+    {
+      "index": 84,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 85,
+      "exponents": [
+        2,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 86,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 87,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 88,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 89,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 90,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180
+    },
+    {
+      "index": 91,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 2,
+      "degree_coordinate": 240
+    },
+    {
+      "index": 92,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 93,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180
+    },
+    {
+      "index": 94,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 1,
+      "degree_coordinate": 180
+    },
+    {
+      "index": 95,
+      "exponents": [
+        2,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 96,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 97,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 98,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 99,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 100,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 101,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 1,
+      "degree_coordinate": 120
+    },
+    {
+      "index": 102,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 103,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 104,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 180,
+      "representative_degree": 2,
+      "degree_coordinate": 360
+    },
+    {
+      "index": 105,
+      "exponents": [
+        3,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 120,
+      "representative_degree": 1,
+      "degree_coordinate": 120
+    },
+    {
+      "index": 106,
+      "exponents": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 360,
+      "representative_degree": -1,
+      "degree_coordinate": -360
+    },
+    {
+      "index": 107,
+      "exponents": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": -1,
+      "degree_coordinate": -360
+    },
+    {
+      "index": 108,
+      "exponents": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 109,
+      "exponents": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 110,
+      "exponents": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 111,
+      "exponents": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 112,
+      "exponents": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": -1,
+      "degree_coordinate": -360
+    },
+    {
+      "index": 113,
+      "exponents": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": -1,
+      "degree_coordinate": -360
+    },
+    {
+      "index": 114,
+      "exponents": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 115,
+      "exponents": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 116,
+      "exponents": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 117,
+      "exponents": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 118,
+      "exponents": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": -1,
+      "degree_coordinate": -360
+    },
+    {
+      "index": 119,
+      "exponents": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": -1,
+      "degree_coordinate": -360
+    },
+    {
+      "index": 120,
+      "exponents": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 121,
+      "exponents": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 122,
+      "exponents": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 123,
+      "exponents": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": 0,
+      "degree_coordinate": 0
+    },
+    {
+      "index": 124,
+      "exponents": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": -1,
+      "degree_coordinate": -360
+    },
+    {
+      "index": 125,
+      "exponents": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 360,
+      "representative_degree": -1,
+      "degree_coordinate": -360
+    },
+    {
+      "index": 126,
+      "exponents": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ordered_block_sizes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "orbit_size": 720,
+      "representative_degree": 1,
+      "degree_coordinate": 720
+    }
+  ]
+}

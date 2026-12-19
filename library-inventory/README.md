@@ -45,6 +45,7 @@ Questo registro conserva i nomi originali dei file e il loro stato di classifica
 | `Morfodinamica_Quantistica_Nota_Introduttiva.pdf` | Nota introduttiva RGS | Documento interno |
 | `Architettura_scientifica_RGS_PRISM_programma_integrato.docx` | Architettura del programma RGS–PRISM | Documento di progetto |
 | `RGS_PSU_derivazione_audit_corretta.md`, `RGS_PSU_EMS_throat_derivation.md`, `INSERTO_MONOGRAFIA_NS_GAUGE.md` | Derivazioni e inserti interni | Materiali di lavoro, non fonti indipendenti |
+| `manuscripts/external_alessandro_rizzo_2026-12-13/` | Lettera e manoscritto esterno di Alessandro Rizzo del 13 dicembre 2026 su trasporti affini, General Singularity e formulazione tetrade/connessione | Materiale esterno di discussione; non include validazione indipendente né va presentato come teorema del repository |
 
 ## Stato editoriale e file esclusi dalla sezione Papers
 - `FORMULAZIONE.pdf` e `DOC-20260719-WA0012.` non sono pubblicazioni scientifiche validate. Le sole parti recuperabili sono state riscritte in note Markdown autonome nella directory `manuscripts/`.

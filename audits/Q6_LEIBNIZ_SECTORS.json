@@ -1,0 +1,126 @@
+{
+  "anova_projectors": {
+    "reconstruction_error": 2.220446049250313e-16,
+    "sector_dims": {
+      "1": 1,
+      "note": "dims by construction: 1,7,7,49"
+    },
+    "idempotency_violations": 0,
+    "cross_terms_random_f": {
+      "1_refx7_L": 2.7755575615628914e-16,
+      "1_refx7_R": 2.220446049250313e-16,
+      "1_refx49_mixed": -6.418476861114186e-17,
+      "7_Lx7_R": 6.071532165918825e-17,
+      "49_mixedx7_L": -1.2212453270876722e-15,
+      "49_mixedx7_R": 1.5265566588595902e-16
+    }
+  },
+  "difference_operators": {
+    "twisted_leibniz": {
+      "formula": "D(fg) = (Df)g + f(Dg) + (Df)(Dg)",
+      "max_error": 1.3322676295501878e-15,
+      "status": "EXACT"
+    },
+    "sector_preservation": {
+      "1_ref|D_L0": [],
+      "1_ref|D_L1": [],
+      "1_ref|D_L2": [],
+      "1_ref|D_R0": [],
+      "1_ref|D_R1": [],
+      "1_ref|D_R2": [],
+      "7_L|D_L0": [
+        "7_L"
+      ],
+      "7_L|D_L1": [
+        "7_L"
+      ],
+      "7_L|D_L2": [
+        "7_L"
+      ],
+      "7_L|D_R0": [],
+      "7_L|D_R1": [],
+      "7_L|D_R2": [],
+      "7_R|D_L0": [],
+      "7_R|D_L1": [],
+      "7_R|D_L2": [],
+      "7_R|D_R0": [
+        "7_R"
+      ],
+      "7_R|D_R1": [
+        "7_R"
+      ],
+      "7_R|D_R2": [
+        "7_R"
+      ],
+      "49_mixed|D_L0": [
+        "49_mixed"
+      ],
+      "49_mixed|D_L1": [
+        "49_mixed"
+      ],
+      "49_mixed|D_L2": [
+        "49_mixed"
+      ],
+      "49_mixed|D_R0": [
+        "49_mixed"
+      ],
+      "49_mixed|D_R1": [
+        "49_mixed"
+      ],
+      "49_mixed|D_R2": [
+        "49_mixed"
+      ]
+    },
+    "defect_sectors": {
+      "1_refx1_ref": [],
+      "1_refx7_L": [],
+      "1_refx7_R": [],
+      "1_refx49_mixed": [],
+      "7_Lx1_ref": [],
+      "7_Lx7_L": [
+        "1_ref",
+        "7_L"
+      ],
+      "7_Lx7_R": [],
+      "7_Lx49_mixed": [
+        "49_mixed",
+        "7_R"
+      ],
+      "7_Rx1_ref": [],
+      "7_Rx7_L": [],
+      "7_Rx7_R": [
+        "1_ref",
+        "7_R"
+      ],
+      "7_Rx49_mixed": [
+        "49_mixed",
+        "7_L"
+      ],
+      "49_mixedx1_ref": [],
+      "49_mixedx7_L": [
+        "49_mixed",
+        "7_R"
+      ],
+      "49_mixedx7_R": [
+        "49_mixed",
+        "7_L"
+      ],
+      "49_mixedx49_mixed": [
+        "1_ref",
+        "49_mixed",
+        "7_L",
+        "7_R"
+      ]
+    }
+  },
+  "mixed_49_decomposition": {
+    "state_space": "D_L x D_R, |D|=7 deviants each",
+    "function_decomposition": "C[D]=1+V6 (GL(3,2)); C[D x D] = 1 + 6 + 6 + 36 = 49",
+    "relation_to_ANOVA": "the ANOVA 49-sector (mean-zero in both factors) is exactly C[D x D] restricted to the deviating states; the 1+6+6+36 refinement is the GL(3,2)-isotypic splitting of that sector"
+  },
+  "verdict": {
+    "projectors": "EXACT orthogonal ANOVA decomposition 1+7+7+49 on C[T x T]",
+    "leibniz": "twisted rule EXACT; defect term (Df)(Dg) -- sector content tabulated",
+    "49_isotypic": "1+6+6+36 under GL(3,2) as predicted"
+  }
+}

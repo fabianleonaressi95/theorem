@@ -1,0 +1,18 @@
+{
+  "faces": [
+    {"base_integral": 0.42661895129813215, "base_integral_quadrature_error_estimate": 4.852348699790541e-14, "dimension": 4, "orthant_probability": 0.006239068871549354, "orthant_quadrature_error_estimate": 7.096294628882956e-16, "status": "NUMERIC_1D_PLACKETT", "subset_1_based": "1,2,3,4"},
+    {"base_integral": 0.642672839715298, "base_integral_quadrature_error_estimate": 4.0312100642122573e-14, "dimension": 4, "orthant_probability": 0.009398738843310023, "orthant_quadrature_error_estimate": 5.895424277279257e-16, "status": "NUMERIC_1D_PLACKETT", "subset_1_based": "1,2,3,5"},
+    {"base_integral": 0.710525796855168, "base_integral_quadrature_error_estimate": 8.076008218959164e-13, "dimension": 4, "orthant_probability": 0.010391051236947911, "orthant_quadrature_error_estimate": 1.1810720393917354e-14, "status": "NUMERIC_1D_PLACKETT", "subset_1_based": "1,2,4,5"},
+    {"base_integral": 0.642672839715297, "base_integral_quadrature_error_estimate": 4.0312100642122573e-14, "dimension": 4, "orthant_probability": 0.009398738843310009, "orthant_quadrature_error_estimate": 5.895424277279257e-16, "status": "NUMERIC_1D_PLACKETT", "subset_1_based": "1,3,4,5"},
+    {"base_integral": 0.42661895129813265, "base_integral_quadrature_error_estimate": 4.851870539084518e-14, "dimension": 4, "orthant_probability": 0.006239068871549361, "orthant_quadrature_error_estimate": 7.095595344998012e-16, "status": "NUMERIC_1D_PLACKETT", "subset_1_based": "2,3,4,5"}
+  ],
+  "summary": {
+    "distinct_symmetry_representatives": 3,
+    "face_count": 5,
+    "interval_certified": false,
+    "method": "Plackett path R(t)=I+t(R-I), reducing 4D orthant probability to a 1D integral",
+    "quadrature": "scipy.integrate.quad",
+    "reflection_symmetry": "i -> 6-i",
+    "status": "EXACT_1D_REPRESENTATION_NUMERIC_QUADRATURE"
+  }
+}

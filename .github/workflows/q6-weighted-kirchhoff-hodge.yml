@@ -1,0 +1,28 @@
+name: Q6 weighted Kirchhoff and Hodge audit
+
+on:
+  push:
+    paths:
+      - "audits/q6_weighted_kirchhoff_hodge.py"
+      - "tests/test_q6_weighted_kirchhoff_hodge.py"
+      - "docs/Q6_WEIGHTED_KIRCHHOFF_HODGE.md"
+      - ".github/workflows/q6-weighted-kirchhoff-hodge.yml"
+  pull_request:
+    paths:
+      - "audits/q6_weighted_kirchhoff_hodge.py"
+      - "tests/test_q6_weighted_kirchhoff_hodge.py"
+      - "docs/Q6_WEIGHTED_KIRCHHOFF_HODGE.md"
+      - ".github/workflows/q6-weighted-kirchhoff-hodge.yml"
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy pytest
+      - run: python -m pytest -q tests/test_q6_weighted_kirchhoff_hodge.py
+      - run: python audits/q6_weighted_kirchhoff_hodge.py

@@ -1,0 +1,41 @@
+name: PSU–Anti-Twin Einstein tensor and NEC audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_smooth_rotating_throat_einstein.py"
+      - "tests/test_smooth_rotating_throat_einstein.py"
+      - ".github/workflows/psu-antitwin-einstein-nec.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  einstein-nec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install symbolic dependencies
+        run: python -m pip install "sympy>=1.12"
+      - name: Run throat Einstein tensor and NEC benchmark
+        run: |
+          mkdir -p research/data
+          python scripts/audit_smooth_rotating_throat_einstein.py \
+            --r0 1 --J0 0 0.1 0.25 0.5 \
+            --theta 1.5707963267948966 \
+            --output research/data/SMOOTH_ROTATING_THROAT_EINSTEIN_2026-12-13.json
+      - name: Run symbolic regression tests
+        run: python -m unittest tests.test_smooth_rotating_throat_einstein -v
+      - name: Upload Einstein and NEC results
+        uses: actions/upload-artifact@v4
+        with:
+          name: psu-antitwin-einstein-nec
+          path: research/data/SMOOTH_ROTATING_THROAT_EINSTEIN_2026-12-13.json
+          if-no-files-found: error

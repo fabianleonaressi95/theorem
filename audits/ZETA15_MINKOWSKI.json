@@ -1,0 +1,87 @@
+{
+  "roots": {
+    "zeta_15_order": 15,
+    "zeta_3_as_z15^5_order": 3,
+    "zeta_5_as_z15^3_order": 5,
+    "phi_15": 8,
+    "degree_check": "phi(15)=8 matches [K:Q]=8"
+  },
+  "galois": {
+    "units_mod_15": [
+      1,
+      2,
+      4,
+      7,
+      8,
+      11,
+      13,
+      14
+    ],
+    "conjugate_pairs": [
+      [
+        1,
+        14
+      ],
+      [
+        2,
+        13
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "num_complex_embeddings": 4,
+    "target_space": "C^4 (4 pairs of complex embeddings)",
+    "galois_group_structure": "(Z/15)* ~ C2 x C4, order 8"
+  },
+  "minkowski": {
+    "embedding_reps": [
+      1,
+      2,
+      4,
+      7
+    ],
+    "lattice_rank": 8,
+    "ambient_R_dim": 8,
+    "covolume_numeric": 70.31249999999962,
+    "sqrt_discriminant": 1125.0,
+    "minkowski_expected_2^-r2_sqrt_disc": 70.3125,
+    "discriminant": 1265625,
+    "match": "True"
+  },
+  "subfields": {
+    "containment": {
+      "zeta_3_in_Z_zeta15": "zeta_3 = zeta_15^5 (verified)",
+      "zeta_5_in_Z_zeta15": "zeta_5 = zeta_15^3 (verified)"
+    },
+    "degrees": {
+      "K_over_Q_zeta3": "4 (O_K rank-4 module over O_{Q(zeta_3)})",
+      "K_over_Q_zeta5": "2",
+      "K_over_Q_sqrt5": "4"
+    },
+    "Q_zeta3_covolume": {
+      "numeric": 0.8660254037844387,
+      "expected_2^-1_sqrt3": 0.8660254037844386,
+      "match": "True"
+    },
+    "Q_sqrt5_covolume": {
+      "numeric": 2.23606797749979,
+      "expected_sqrt5": 2.23606797749979,
+      "match": true
+    }
+  },
+  "verdict": {
+    "algebraic_carrier": "CERTIFIED: Q(zeta_15) degree 8, Minkowski C^4, covolume 70.3125 = 2^-4 * sqrt(1265625) matches the standard Minkowski formula",
+    "next_steps_open": [
+      "Minkowski window selection",
+      "physical/internal space split",
+      "quasiperiodic module",
+      "finite sampling -> Q6 map"
+    ]
+  }
+}

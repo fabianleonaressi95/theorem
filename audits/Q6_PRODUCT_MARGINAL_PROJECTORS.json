@@ -1,0 +1,64 @@
+{
+  "audit": "Q6_PRODUCT_MARGINAL_PROJECTORS",
+  "status": "EXACT_CERTIFICATE",
+  "model": {
+    "index_set": "T x T, T={0,...,7}",
+    "dimension": 64,
+    "coordinate_order": "lexicographic (a,b)",
+    "E_L": "I_8 tensor (J_8/8)",
+    "E_R": "(J_8/8) tensor I_8",
+    "P0": "(J_8/8) tensor (J_8/8)",
+    "interpretation_boundary": "Abstract product-space marginal operators; not physical retinal projections or a calibrated binocular camera model."
+  },
+  "ranks": {
+    "E_L": 8,
+    "E_R": 8,
+    "P0": 1,
+    "D=E_L-E_R": 14,
+    "H=D^T D": 14,
+    "M=(I-E_L)(I-E_R)": 49,
+    "A_star_A=E_L+E_R": 15
+  },
+  "spectra": {
+    "H": {
+      "0": 50,
+      "1": 14
+    },
+    "M": {
+      "0": 15,
+      "1": 49
+    },
+    "A_star_A": {
+      "0": 49,
+      "1": 14,
+      "2": 1
+    }
+  },
+  "subspace_dimensions": {
+    "constant": 1,
+    "first_factor_pure": 7,
+    "second_factor_pure": 7,
+    "mixed": 49,
+    "sum": 64
+  },
+  "residuals": {
+    "E_L_idempotence": 0,
+    "E_R_idempotence": 0,
+    "E_L_self_adjoint": 0,
+    "E_R_self_adjoint": 0,
+    "commutator": 0,
+    "product_equals_P0": 0,
+    "M_idempotence": 0,
+    "M_self_adjoint": 0,
+    "H_formula": 0
+  },
+  "assertions": {
+    "all_residuals_below_tolerance": true,
+    "H_rank_14": true,
+    "M_rank_49": true,
+    "H_spectrum_0_50_1_14": true,
+    "M_spectrum_0_15_1_49": true,
+    "A_spectrum_0_49_1_14_2_1": true
+  },
+  "conclusion": "The 1+7+7+49 decomposition is exactly realized by the product space. The mixed 49-dimensional subspace is annihilated by both marginal averaging operators and is the range of M. This is an algebraic statement, not yet an optical/physiological identification."
+}

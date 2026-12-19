@@ -1,0 +1,814 @@
+{
+  "audit": "Q6_SHEAF_GAZEBASEVR_FULL",
+  "status": "NUMERIC on full GazeBaseVR corpus -- NOT physiological validation of Q6 or of sheaves",
+  "spec": "research/vesica_spacetime_audit/52_q6_dynamic_binocular_sheaf.md",
+  "issue": 1434,
+  "phase": "B full-corpus (407 participants), streaming driver",
+  "preprocessing": "same certified pipeline as PRs #1432/#1436; per-subject streaming; train rows subsampled per subject (CH_PER_SUBJ/REST_PER_SUBJ), test change rows kept in full",
+  "design": {
+    "n_subjects": 407,
+    "seed": 20261216,
+    "unit": "unique participant (407; 85 have multiple recording rounds pooled -- split is participant-level, verified vs participant_details.xlsx)",
+    "train_subjects": 285,
+    "test_subjects": 122,
+    "ch_per_train_subject": 1500,
+    "rest_per_train_subject": 1500,
+    "gate_sample_per_test_subject": 3000,
+    "train_transitions_used": 600000,
+    "train_change_rows_pool": 60000,
+    "note": "baselines M1/M3 fitted on retained valid-prev rows (corpus-scale approximation); all models share identical rows/features/protocol"
+  },
+  "results": {
+    "change_only": {
+      "marginal_M1": {
+        "accuracy": {
+          "mean": 0.2834855413871876,
+          "ci95": [
+            0.26932995972179663,
+            0.29712100088559884
+          ],
+          "n": 122
+        },
+        "log_loss": {
+          "mean": 1.6538721569794326,
+          "ci95": [
+            1.6281976598569687,
+            1.6815806762382677
+          ],
+          "n": 122
+        }
+      },
+      "gated_markov_M3": {
+        "accuracy": {
+          "mean": 0.5212388701578455,
+          "ci95": [
+            0.5013219558803442,
+            0.5416601397093996
+          ],
+          "n": 122
+        },
+        "log_loss": {
+          "mean": 0.9412783315735298,
+          "ci95": [
+            0.9215874323248143,
+            0.9627242144058966
+          ],
+          "n": 122
+        }
+      },
+      "dynamic_sheaf_M4": {
+        "accuracy": {
+          "mean": 0.5525807486761473,
+          "ci95": [
+            0.5337974449625256,
+            0.5719026915616389
+          ],
+          "n": 122
+        },
+        "log_loss": {
+          "mean": 3.711672235001407,
+          "ci95": [
+            3.7077933274377215,
+            3.715256493819966
+          ],
+          "n": 122
+        }
+      },
+      "M4_state_only_ablation": {
+        "accuracy": {
+          "mean": 0.5206801994680117,
+          "ci95": [
+            0.5008290513799077,
+            0.5412339116722963
+          ],
+          "n": 122
+        },
+        "log_loss": {
+          "mean": 3.726146085224372,
+          "ci95": [
+            3.7229117625969548,
+            3.7294838598956486
+          ],
+          "n": 122
+        },
+        "note": "one-hot zone inputs, same architecture"
+      },
+      "M4_softmax_ce": {
+        "accuracy": {
+          "mean": 0.6371617137758713,
+          "ci95": [
+            0.6203438050764549,
+            0.6536544672956263
+          ],
+          "n": 122
+        },
+        "log_loss": {
+          "mean": 0.9207059355197796,
+          "ci95": [
+            0.898993600636577,
+            0.9444290211908477
+          ],
+          "n": 122
+        }
+      },
+      "M4_temperature_calibrated": {
+        "accuracy": {
+          "mean": 0.5525807486761473,
+          "ci95": [
+            0.5337974449625256,
+            0.5719026915616389
+          ],
+          "n": 122
+        },
+        "log_loss": {
+          "mean": 1.085075931001272,
+          "ci95": [
+            1.045928142551391,
+            1.1227613941890093
+          ],
+          "n": 122
+        },
+        "temperature": 0.08303123305627251
+      }
+    },
+    "sheaf_m5_control4": {
+      "protocol": "identical split/features/rows; M5 = base CE head + 2 sheaf-filtered disparity coords at own state block; L_F = delta^T delta for graph/spherical/learned/learned_shared; restrictions+CE on fit_rows only; temperature on val only",
+      "base_ce_valcal": {
+        "accuracy": {
+          "mean": 0.6360662034445435,
+          "ci95": [
+            0.6195405089017604,
+            0.6523913468728638
+          ],
+          "n": 122
+        },
+        "log_loss": {
+          "mean": 0.8927709119470473,
+          "ci95": [
+            0.8666999520223806,
+            0.9212970683871465
+          ],
+          "n": 122
+        }
+      },
+      "variants": {
+        "graph": {
+          "accuracy": {
+            "mean": 0.6572586431110715,
+            "ci95": [
+              0.6415530229283017,
+              0.6729908046098808
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 0.8840478802154321,
+            "ci95": [
+              0.8570604271120054,
+              0.9139215732488541
+            ],
+            "n": 122
+          }
+        },
+        "spherical": {
+          "accuracy": {
+            "mean": 0.6572586431110715,
+            "ci95": [
+              0.6415530229283017,
+              0.6729908046098808
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 0.8840478802059933,
+            "ci95": [
+              0.857060427016672,
+              0.9139215733173943
+            ],
+            "n": 122
+          }
+        },
+        "learned": {
+          "accuracy": {
+            "mean": 0.664188765933595,
+            "ci95": [
+              0.6488001973560955,
+              0.6795447604922659
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 0.880743629798518,
+            "ci95": [
+              0.853545715591247,
+              0.911180515023107
+            ],
+            "n": 122
+          }
+        },
+        "learned_shared": {
+          "accuracy": {
+            "mean": 0.6666633439015799,
+            "ci95": [
+              0.651499745957508,
+              0.6819259346592568
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 0.8790163289004488,
+            "ci95": [
+              0.8516327634643749,
+              0.9097147175459519
+            ],
+            "n": 122
+          }
+        },
+        "learned_bochner": {
+          "accuracy": {
+            "mean": 0.6583592072312783,
+            "ci95": [
+              0.6426986226555033,
+              0.6739924244732602
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 0.8839193082156208,
+            "ci95": [
+              0.8568172937105331,
+              0.9141118719257896
+            ],
+            "n": 122
+          }
+        },
+        "learned_forman": {
+          "accuracy": {
+            "mean": 0.6788545388384024,
+            "ci95": [
+              0.6639290201701156,
+              0.6934558135175696
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 0.8734202806425081,
+            "ci95": [
+              0.8451867460069797,
+              0.9051685630120169
+            ],
+            "n": 122
+          }
+        }
+      },
+      "paired_diff_learned_minus_base": {
+        "mean": 0.028122562489051477,
+        "ci95": [
+          0.025428439905029358,
+          0.030914624292195946
+        ],
+        "n": 122
+      },
+      "paired_diff_learned_shared_minus_base": {
+        "mean": 0.03059714045703633,
+        "ci95": [
+          0.02762189637506516,
+          0.03371044809811379
+        ],
+        "n": 122
+      },
+      "paired_diff_learned_bochner_minus_base": {
+        "mean": 0.022293003786734822,
+        "ci95": [
+          0.02010006272884636,
+          0.024587923235586017
+        ],
+        "n": 122
+      },
+      "paired_diff_learned_forman_minus_base": {
+        "mean": 0.04278833539385871,
+        "ci95": [
+          0.038750499081211406,
+          0.0469986647718433
+        ],
+        "n": 122
+      },
+      "model_map": "M6_connection = learned_bochner (Bochner part B of L_F = B + F); M7_connection_plus_curvature = learned (full L_F); learned_forman isolates the Forman/curvature block",
+      "loco_sector_ablation_learned": {
+        "1": {
+          "mean": 0.5744092069888688,
+          "ci95": [
+            0.5610300429449038,
+            0.5876568465580665
+          ],
+          "n": 122
+        },
+        "7_L": {
+          "mean": 0.5024647345995662,
+          "ci95": [
+            0.4898332489200533,
+            0.5163835521328214
+          ],
+          "n": 122
+        },
+        "7_R": {
+          "mean": 0.508783960520109,
+          "ci95": [
+            0.49057818751037546,
+            0.5273221217889823
+          ],
+          "n": 122
+        },
+        "49": {
+          "mean": 0.5297329361695085,
+          "ci95": [
+            0.5082477029600303,
+            0.5516616240379331
+          ],
+          "n": 122
+        }
+      },
+      "learned_tau": 0.06637243793877917,
+      "paired_unit": "held-out subjects"
+    },
+    "sector_breakdown_change_only": {
+      "1": {
+        "M3": 0.4939898978320839,
+        "M4": 0.5500103161321382,
+        "M4s": 0.4939898978320839,
+        "M3_n": 785178,
+        "M4_n": 785178,
+        "M4s_n": 785178
+      },
+      "49": {
+        "M3": 0.48176044698357945,
+        "M4": 0.5315610290683052,
+        "M4s": 0.48095499023870264,
+        "M3_n": 667944,
+        "M4_n": 667944,
+        "M4s_n": 667944
+      },
+      "7_L": {
+        "M3": 0.5387740120916191,
+        "M4": 0.5447662094505984,
+        "M4s": 0.5387740120916191,
+        "M3_n": 727446,
+        "M4_n": 727446,
+        "M4s_n": 727446
+      },
+      "7_R": {
+        "M3": 0.5385947613457187,
+        "M4": 0.5419272841729034,
+        "M4s": 0.5378011614602835,
+        "M3_n": 670363,
+        "M4_n": 670363,
+        "M4s_n": 670363
+      }
+    },
+    "coherence": {
+      "mean_JS_paired": 9.418135224146759e-05
+    },
+    "gate": {
+      "mean_squared_error_vs_change": {
+        "mean": 0.1742263348614175,
+        "ci95": [
+          0.1740499981013092,
+          0.1744115416610941
+        ],
+        "n": 122
+      }
+    },
+    "sheaf_energy": 0.002146813641875602,
+    "sheaf_weitzenbock": {
+      "learned": {
+        "bochner_forman_split": {
+          "reconstruction_error_fro": 0.0,
+          "bochner_min_eigenvalue": -4.7172061845930005e-15,
+          "operator": {
+            "lambda_min": 0.08238712589180355,
+            "lambda_max": 13.559845441117364,
+            "n_negative": 0
+          },
+          "bochner": {
+            "lambda_min": -4.7172061845930005e-15,
+            "lambda_max": 10.309848340552666,
+            "n_negative": 0
+          },
+          "forman": {
+            "lambda_min": -2.9611601276594883,
+            "lambda_max": 6.5249999999999995,
+            "n_negative": 29
+          },
+          "forman_block_fro_mean": 3.599059741414398,
+          "forman_block_fro_max": 9.227743494484445
+        },
+        "curvature": {
+          "n_faces": 240,
+          "mean_holonomy_fro_dev": 0.97113213701369,
+          "max_holonomy_fro_dev": 8.415155081889491,
+          "mean_holonomy_det_dev": 1.1317457676024427,
+          "transport_scale_mean": 2.062558580331452,
+          "transport_scale_std": 0.7077798719673225
+        },
+        "forman_lambda_min": -2.9611601276594883,
+        "forman_lambda_max": 6.5249999999999995
+      },
+      "spherical": {
+        "curvature_energy": 1.3310019466857905,
+        "bochner_forman_split": {
+          "reconstruction_error_fro": 0.0,
+          "bochner_min_eigenvalue": 0.0014481688095022115,
+          "operator": {
+            "lambda_min": 0.0014481688095091276,
+            "lambda_max": 11.998551831190513,
+            "n_negative": 0
+          },
+          "bochner": {
+            "lambda_min": 0.001448168809491307,
+            "lambda_max": 11.998551831190504,
+            "n_negative": 0
+          },
+          "forman": {
+            "lambda_min": -1.7775682233254098e-15,
+            "lambda_max": 1.79347308055659e-15,
+            "n_negative": 0
+          },
+          "forman_block_fro_mean": 4.4812785646709515e-16,
+          "forman_block_fro_max": 1.7935547542220357e-15
+        }
+      },
+      "graph": {
+        "bochner_forman_split": {
+          "reconstruction_error_fro": 0.0,
+          "bochner_min_eigenvalue": 3.674347415272428e-15,
+          "operator": {
+            "lambda_min": 3.674347415272428e-15,
+            "lambda_max": 12.000000000000007,
+            "n_negative": 0
+          },
+          "bochner": {
+            "lambda_min": 3.674347415272428e-15,
+            "lambda_max": 12.000000000000007,
+            "n_negative": 0
+          },
+          "forman": {
+            "lambda_min": 0.0,
+            "lambda_max": 0.0,
+            "n_negative": 0
+          },
+          "forman_block_fro_mean": 0.0,
+          "forman_block_fro_max": 0.0
+        }
+      }
+    },
+    "per_task_change_only": {
+      "PUR": {
+        "gated_markov_M3": {
+          "accuracy": {
+            "mean": 0.5644563287726505,
+            "ci95": [
+              0.5405896511322019,
+              0.5884931896034634
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 0.8767027101006772,
+            "ci95": [
+              0.8506044466850443,
+              0.9071195881397615
+            ],
+            "n": 122
+          },
+          "n_subjects": 122
+        },
+        "M4_softmax_ce": {
+          "accuracy": {
+            "mean": 0.6857206398785788,
+            "ci95": [
+              0.6652890396227487,
+              0.7070674827766458
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 0.8435546603487394,
+            "ci95": [
+              0.8126258537280321,
+              0.8787497608245484
+            ],
+            "n": 122
+          },
+          "n_subjects": 122
+        },
+        "base_ce_valcal": {
+          "accuracy": {
+            "mean": 0.6858578999461562,
+            "ci95": [
+              0.6656383419475447,
+              0.7073934780573772
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 0.8060602391638172,
+            "ci95": [
+              0.7688939861906637,
+              0.8487604317441279
+            ],
+            "n": 122
+          },
+          "n_subjects": 122
+        },
+        "M5_learned": {
+          "accuracy": {
+            "mean": 0.7139527728515909,
+            "ci95": [
+              0.6944975414070633,
+              0.7344504715380148
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 0.7928679864042091,
+            "ci95": [
+              0.7533221017650559,
+              0.8388096257415295
+            ],
+            "n": 122
+          },
+          "n_subjects": 122
+        },
+        "M5_learned_shared": {
+          "accuracy": {
+            "mean": 0.7164207174865304,
+            "ci95": [
+              0.6969433583217096,
+              0.7370555481812828
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 0.7909135594518336,
+            "ci95": [
+              0.751012797884765,
+              0.8373893149522096
+            ],
+            "n": 122
+          },
+          "n_subjects": 122
+        },
+        "paired_diff_learned_minus_base": {
+          "mean": 0.02809487290543471,
+          "ci95": [
+            0.025010679850755307,
+            0.03143604396469382
+          ],
+          "n": 122
+        },
+        "paired_diff_shared_minus_base": {
+          "mean": 0.030562817540374168,
+          "ci95": [
+            0.027240412101624294,
+            0.0341446653854131
+          ],
+          "n": 122
+        }
+      },
+      "RAN": {
+        "gated_markov_M3": {
+          "accuracy": {
+            "mean": 0.4944237237438218,
+            "ci95": [
+              0.47708036587568153,
+              0.5111383503226635
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 1.0869707546481917,
+            "ci95": [
+              1.0623225912433831,
+              1.1161201473082747
+            ],
+            "n": 122
+          },
+          "n_subjects": 122
+        },
+        "M4_softmax_ce": {
+          "accuracy": {
+            "mean": 0.6052317895505378,
+            "ci95": [
+              0.5916389324451892,
+              0.6181938434404302
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 1.0929951768896482,
+            "ci95": [
+              1.0661195024676213,
+              1.125134126080727
+            ],
+            "n": 122
+          },
+          "n_subjects": 122
+        },
+        "base_ce_valcal": {
+          "accuracy": {
+            "mean": 0.6032128750474965,
+            "ci95": [
+              0.5896212810000508,
+              0.616300654165085
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 1.082463164846175,
+            "ci95": [
+              1.0519875761390967,
+              1.1189906505161942
+            ],
+            "n": 122
+          },
+          "n_subjects": 122
+        },
+        "M5_learned": {
+          "accuracy": {
+            "mean": 0.6299519544899912,
+            "ci95": [
+              0.6174864734580603,
+              0.6418618295980845
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 1.0718432428241713,
+            "ci95": [
+              1.0393768605362343,
+              1.1104807730349062
+            ],
+            "n": 122
+          },
+          "n_subjects": 122
+        },
+        "M5_learned_shared": {
+          "accuracy": {
+            "mean": 0.632481598314135,
+            "ci95": [
+              0.6201361959687638,
+              0.6442134981910212
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 1.070464612522549,
+            "ci95": [
+              1.0378349288406052,
+              1.1093626315676062
+            ],
+            "n": 122
+          },
+          "n_subjects": 122
+        },
+        "paired_diff_learned_minus_base": {
+          "mean": 0.026739079442494786,
+          "ci95": [
+            0.024062751963750514,
+            0.02949028920839756
+          ],
+          "n": 122
+        },
+        "paired_diff_shared_minus_base": {
+          "mean": 0.029268723266638565,
+          "ci95": [
+            0.026308889492284968,
+            0.032323308501017806
+          ],
+          "n": 122
+        }
+      },
+      "VRG": {
+        "gated_markov_M3": {
+          "accuracy": {
+            "mean": 0.4531646802247197,
+            "ci95": [
+              0.41882727435733696,
+              0.48782778007093797
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 0.8808930970525061,
+            "ci95": [
+              0.8599245372649381,
+              0.9049835874587232
+            ],
+            "n": 122
+          },
+          "n_subjects": 122
+        },
+        "M4_softmax_ce": {
+          "accuracy": {
+            "mean": 0.5943880371689995,
+            "ci95": [
+              0.5619128835758382,
+              0.6279719496864505
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 0.8414463035799916,
+            "ci95": [
+              0.8144382914992053,
+              0.8683094605291587
+            ],
+            "n": 122
+          },
+          "n_subjects": 122
+        },
+        "base_ce_valcal": {
+          "accuracy": {
+            "mean": 0.5900292403007078,
+            "ci95": [
+              0.5574932637200645,
+              0.6240773736192252
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 0.8071288202384677,
+            "ci95": [
+              0.775370895525445,
+              0.8406262787386604
+            ],
+            "n": 122
+          },
+          "n_subjects": 122
+        },
+        "M5_learned": {
+          "accuracy": {
+            "mean": 0.622169334677877,
+            "ci95": [
+              0.5921452445821176,
+              0.6548359226751571
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 0.7931359551322104,
+            "ci95": [
+              0.7595666926726796,
+              0.8278665963175771
+            ],
+            "n": 122
+          },
+          "n_subjects": 122
+        },
+        "M5_learned_shared": {
+          "accuracy": {
+            "mean": 0.6244867237010852,
+            "ci95": [
+              0.5947335891003744,
+              0.6572242431219484
+            ],
+            "n": 122
+          },
+          "log_loss": {
+            "mean": 0.7911839127005655,
+            "ci95": [
+              0.7575055910946304,
+              0.8258074309562576
+            ],
+            "n": 122
+          },
+          "n_subjects": 122
+        },
+        "paired_diff_learned_minus_base": {
+          "mean": 0.03214009437716912,
+          "ci95": [
+            0.026378752081130653,
+            0.03798778438943284
+          ],
+          "n": 122
+        },
+        "paired_diff_shared_minus_base": {
+          "mean": 0.0344574834003774,
+          "ci95": [
+            0.02819111391134924,
+            0.04086919056487979
+          ],
+          "n": 122
+        }
+      }
+    }
+  },
+  "confound": "same as 24-subject run: feature richness resolved by M4_state_only_ablation; M5 uses true sheaf Laplacian L_F = delta*_F delta_F",
+  "limitations": [
+    "NUMERIC on full corpus; NOT physiological validation",
+    "train rows subsampled per subject for memory; test change rows complete",
+    "baselines fitted on retained valid-prev rows (approximation vs #1432 full-transition fit)",
+    "M5 learned restrictions are diagonal positive gains; non-orthogonal transports OPEN",
+    "Weitzenbock decomposition NOT derived for this operator"
+  ]
+}

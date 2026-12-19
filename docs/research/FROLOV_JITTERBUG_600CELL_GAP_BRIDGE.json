@@ -1,0 +1,114 @@
+{
+  "project": "Frolov-Jitterbug-600-cell-PSU-Anti-Twin",
+  "date": "2026-12-19",
+  "branch": "research/frolov-jitterbug-600cell-gap-bridge-2026-12-19",
+  "scope": "finite graph spectral audit and mathematically constrained bridge plan",
+  "finite_graph": {
+    "vertices": 120,
+    "degree": 12,
+    "undirected_edges": 720,
+    "laplacian_gap_exact": "9 - 3*sqrt(5)",
+    "laplacian_gap_numeric": 2.2917960675006306,
+    "status": "NUMERICALLY_REPRODUCED_FINITE_GRAPH"
+  },
+  "separate_continuum_problem": {
+    "space": "S^3/2I",
+    "first_nonconstant_invariant_harmonic_degree": 12,
+    "scalar_laplacian_eigenvalue_times_R_squared": 168,
+    "status": "RECOVERED_FROM_EXISTING_MOLIEN_DATA"
+  },
+  "jitterbug": {
+    "record": "T154",
+    "status": "OPEN",
+    "missing": [
+      "fully labelled support incidence",
+      "all revolute hinge axes and local frames",
+      "finite one-dimensional configuration branch",
+      "geometric invariant defining a radial profile r(l,s)"
+    ]
+  },
+  "frolov": {
+    "metric": "ds^2=-alpha(l)^2 c^2 dt^2 + dl^2 + r(l)^2 dOmega_2^2",
+    "throat_conditions": [
+      "r(0)=b",
+      "r'(0)=0",
+      "r''(0)>0",
+      "alpha(l)>0"
+    ],
+    "radial_scalar_operator": "-r(l)^(-2) d_l(r(l)^2 d_l) + j(j+1)/r(l)^2"
+  },
+  "anti_twin": {
+    "candidate_radial_exchange": "l -> -l",
+    "redshift_asymmetry": "log(alpha_plus_infinity/alpha_minus_infinity)",
+    "warning": "quaternion inverse and central antipode are different fibre maps"
+  },
+  "open_questions": [
+    "metric-consistent discretization of Frolov radial slices",
+    "Jitterbug branch to throat-radius map",
+    "internal bundle action and Anti-Twin equivariance",
+    "relation between redshift asymmetry and spectral gap",
+    "Israel stress tensor and energy conditions for selected profiles",
+    "radial FEEC/DEC refinement and convergence from stacked icosahedral vertex links",
+    "radial FEEC/DEC refinement and convergence from stacked icosahedral vertex links"
+  ],
+  "angular_vertex_link": {
+    "vertices": 12,
+    "edges": 30,
+    "triangles": 20,
+    "euler_characteristic": 2,
+    "graph_degree": 5,
+    "adjacency_characteristic_polynomial": "(x-5)(x+1)^5(x^2-5)^3",
+    "graph_laplacian_gap_exact": "5 - sqrt(5)",
+    "graph_laplacian_gap_numeric": 2.76393202250021,
+    "status": "NUMERIC_COORDINATE_RECONSTRUCTION_EXACT_INTEGER_LINK_CERTIFICATE",
+    "interpretation": "icosahedral triangulated S2 candidate for Frolov angular section; no continuum convergence claimed",
+    "tangent_link_embedding": {
+      "ambient": "T_q0 S3 identified with R3",
+      "projected_vertices": 12,
+      "adjacent_dot_exact": "1/sqrt(5)",
+      "angular_edge_angle": "arccos(1/sqrt(5))",
+      "unit_sphere_edge_chord": "sqrt(2-2/sqrt(5))",
+      "physical_shell_edge_chord": "r(l)*sqrt(2-2/sqrt(5))",
+      "status": "NUMERICALLY_CHECKED_EXACT_FORM_FROM_600_CELL_INNER_PRODUCTS"
+    }
+  },
+  "jitterbug_kinematics": {
+    "original_fuller_gray_motion": "PARAMETERIZED",
+    "extra_extended_stages": [
+      "snub cube",
+      "rhombic cuboctahedron"
+    ],
+    "extra_stage_hinge_axes_and_closure": "NOT PROVIDED IN RECOVERED PUBLIC DESCRIPTION",
+    "map_to_frolov_areal_radius": "OPEN",
+    "reason": "vertex radial displacement V(gamma) is not by itself the areal radius r(l)",
+    "unit_edge_circumradius_checkpoints": [
+      {
+        "stage": "octahedron",
+        "circumradius": "1/sqrt(2)",
+        "status": "EXACT_STANDARD"
+      },
+      {
+        "stage": "icosahedron",
+        "circumradius": "sqrt(10+2*sqrt(5))/4",
+        "status": "EXACT_STANDARD"
+      },
+      {
+        "stage": "cuboctahedron",
+        "circumradius": "1",
+        "status": "EXACT_STANDARD"
+      },
+      {
+        "stage": "snub_cube",
+        "circumradius": 1.34371,
+        "status": "NUMERIC_STANDARD_TABLE"
+      },
+      {
+        "stage": "rhombicuboctahedron",
+        "circumradius": 1.39897,
+        "status": "NUMERIC_STANDARD_TABLE"
+      }
+    ],
+    "warning": "V(gamma) is the triangle face-centre position along its rotation axis, not a vertex radius and not the Frolov areal radius r(l).",
+    "triangle_face_center_axis_displacement": "sqrt(2/3)*EL*cos(gamma)"
+  }
+}

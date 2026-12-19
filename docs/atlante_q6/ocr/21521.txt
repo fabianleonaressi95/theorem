@@ -1,0 +1,78 @@
+TAVOLA 1: ZERNIKE — L'OCCHIO CHE RICONOSCE LE FORME
+
+Decomposizione ortogonale di un fronte d'onda sul disco e sulla sfera: le “note elementari” della superficie
+
+La Metafora:
+
+4
+
+L'occhio come accordo musicale,
+
+Prisma/anallysi spectrale
+
+scomposizione della forma
+
+in note elementari
+
+®
+
+of model ortogonali
+
+:
+
+os
+
+=
+
+—_
+
+Zernike Polynomial pyramid / matrix on the unit disk D? (polinomi di Zernike Z’"(p, ¢)):
+
+=
+
+Pistone & 2
+
+|
+
+| vod- x ct 220.0)
+
+where cp? are coefficienti Zernike,
+
+ortogonal basis over the unit disk:
+
+|
+
+Tilt / Inclinazione © © zi
+
+n+1
+
+| [fz Po a = bn Sn
+
+=
+
+Defocus / Fuoco @: Se 2
+
+TÀ
+
+|
+
+= (4,648...
+
+Coma Oz es wax
+
+|
+
+Non si divide l'oggetto fisicamente:
+
+Modi Superiori
+
+Higher-order modes
+
+GP BG RH KM
+
+|
+
+‘si scompone matematicamente la sua
+
+forma in componenti ortogonali
+

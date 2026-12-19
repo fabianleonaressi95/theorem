@@ -164,3 +164,25 @@ This theorem establishes a PL handlebody thickening of \(Q_6\) and its double. I
 5. the full conclusion of Adiprasito Theorem 9.2 for this Q6 candidate.
 
 These statements remain OPEN until proved independently.
+
+
+## 8. Frozen simplicial input for the Adiprasito Track A railway
+
+The construction script now emits a machine-readable `frozen_input_manifest` inside `q6_global_split_port_double_certificate.json`. This manifest is the canonical input contract for the Track A railway and for any later Stanley–Reisner computation.
+
+It records:
+- the binary-reflected Gray order used to choose the st-numbering endpoints;
+- the full deterministic 448-vertex st-numbering of the subdivided Q6 core;
+- the exact 576 core edges and a canonical SHA-256 digest;
+- the unrefined doubled triangulation digest;
+- the relative ambient triangulation f-vector and the SHA-256 digest of its canonical tetrahedron set;
+- the prefix convention and the exact star-union membership rule;
+- the coefficient field and simplicial boundary orientation convention.
+
+The relative triangulation is reconstructed by the deterministic generator in `scripts/audits/q6_global_split_port_handlebody_double.py`. Its tetrahedra, sorted by vertex labels, are the canonical finite representation; all lower-dimensional simplices are recovered by downward closure. Hashes use unique sorted simplices, length-prefixed little-endian uint32 vertex labels. The ordered core filtration has a separate order-sensitive hash.
+
+**Important distinction:** the 64-vertex Gray order is used only to choose the two endpoints of the deterministic Even–Tarjan st-numbering. The actual Track A filtration is the resulting 448-vertex st-numbering of the subdivided core, not the 64-vertex Gray order and not the midpoint-product filtration in `Q6_CUBICAL_RAILWAY_NEIGHBOURHOODS.md`. These filtrations must not be conflated.
+
+The workflow runs the full construction first, then regression tests the manifest schema, simplex-hash invariance, order sensitivity, core sizes, and relative triangulation f-vector. The generated JSON is uploaded as the `q6-global-split-port-double` Actions artifact.
+
+This freezes the **combinatorial input and filtration**, not the métro proof. In particular, the relative subdivision is not claimed to be a simplicial subdivision relative to every star-union neighbourhood, and the manifest does not prove Conditions (1)–(3). The SDR, boundary-trace and terminal complementary-link homotopy obligations remain OPEN.

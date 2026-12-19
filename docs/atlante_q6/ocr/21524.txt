@@ -1,0 +1,108 @@
+TAVOLA 4: LA SINTESI UNIFICATA NEL MODELLO Q6
+
+Come Zernike, Zeckendorf e Leibniz cooperano nell'osservazione, codifica e trasformazione di una sfera
+
+UN OSSERVATORE DAVANTI ALLA SFERA
+
+(IL PALLONE)
+
+1. ZERNIKE — L'OCCHIO
+
+2. ZECKENDORF — LA MEMORIA
+
+(OSSERVARE)
+
+(CODIFICARE)
+
+Decomposizione
+
+Codifica digitale
+
+in coefficienti: ci
+
+canonica:
+
+000110
+
+—— FT bh OW
+
+= 011001
+
+©;
+
+000010
+
+Mm: DUE,
+
+Scompone la forma continua
+
+Quantizza e codifica i coefficienti
+
+in modi ortogonali (Pistone, Tilt,
+
+in combinazioni uniche di
+
+Defocus, Astigmatismo...)
+
+mattoni Fibonacci
+
+| Scherie / S?
+
+3. IL MODELLO Q6 — LA GRIGLIA BINARIA
+
+(64 STATI)
+
+(A
+
+(Q6 = 26 = 64 combinazioni), mapped onto 64 regione S?
+
+&
+
+3%
+
+&
+
+2
+
+sE
+
+L= (by, ba, b3) [Sinistro] x R = (b4, bs, be) [Destro]
+
+ae
+
+Struttura combinatoria: 64 = 1+ 7 + 7 + 49
+
+AE
+
+Il ponte tra continuo (Zernike) e discreto (Zeckendorf)
+
+28
+
+a
+
+4. LEIBNIZ — IL MOVIMENTO (TRASFORMARE E RICOSTRUIRE)
+
+dx
+
+Operatori differenziali e di cobordo discreti de f sulle transizioni tra i 64 stati
+
+|
+
+J} © Studia l'evoluzione, le variazioni locali e la ricostruzione globale della sfera
+
+Zernike: L'OCCHIO
+
+Zeckendorf: LA MEMORIA
+
+Leibniz: IL MOVIMENTO
+
+Q6: LA GRIGLIA
+
+(Forma geometrica)
+
+(Rappresentazione numerica)
+
+(Dinamica e trasformazione)
+
+(Struttura discreta di relazione)
+

@@ -1,0 +1,272 @@
+{
+  "complex": "cubical 6-cube, C0=64 vertices = T_L x T_R, C1=192 edges, C2=240 faces",
+  "nilpotence_d1d0_max": 0.0,
+  "Q1_d0_vertex_sector_x_edge": {
+    "1|dir_L0": {
+      "same_norm": 0.0,
+      "mixed_norm": 0.0,
+      "nonzero": false
+    },
+    "1|dir_L1": {
+      "same_norm": 0.0,
+      "mixed_norm": 0.0,
+      "nonzero": false
+    },
+    "1|dir_L2": {
+      "same_norm": 0.0,
+      "mixed_norm": 0.0,
+      "nonzero": false
+    },
+    "1|dir_R0": {
+      "same_norm": 0.0,
+      "mixed_norm": 0.0,
+      "nonzero": false
+    },
+    "1|dir_R1": {
+      "same_norm": 0.0,
+      "mixed_norm": 0.0,
+      "nonzero": false
+    },
+    "1|dir_R2": {
+      "same_norm": 0.0,
+      "mixed_norm": 0.0,
+      "nonzero": false
+    },
+    "7_L|dir_L0": {
+      "same_norm": 7.483314773547883,
+      "mixed_norm": 0.0,
+      "nonzero": true
+    },
+    "7_L|dir_L1": {
+      "same_norm": 7.483314773547883,
+      "mixed_norm": 0.0,
+      "nonzero": true
+    },
+    "7_L|dir_L2": {
+      "same_norm": 7.483314773547883,
+      "mixed_norm": 0.0,
+      "nonzero": true
+    },
+    "7_L|dir_R0": {
+      "same_norm": 0.0,
+      "mixed_norm": 0.0,
+      "nonzero": false
+    },
+    "7_L|dir_R1": {
+      "same_norm": 0.0,
+      "mixed_norm": 0.0,
+      "nonzero": false
+    },
+    "7_L|dir_R2": {
+      "same_norm": 0.0,
+      "mixed_norm": 0.0,
+      "nonzero": false
+    },
+    "7_R|dir_L0": {
+      "same_norm": 0.0,
+      "mixed_norm": 0.0,
+      "nonzero": false
+    },
+    "7_R|dir_L1": {
+      "same_norm": 0.0,
+      "mixed_norm": 0.0,
+      "nonzero": false
+    },
+    "7_R|dir_L2": {
+      "same_norm": 0.0,
+      "mixed_norm": 0.0,
+      "nonzero": false
+    },
+    "7_R|dir_R0": {
+      "same_norm": 7.483314773547883,
+      "mixed_norm": 0.0,
+      "nonzero": true
+    },
+    "7_R|dir_R1": {
+      "same_norm": 7.483314773547883,
+      "mixed_norm": 0.0,
+      "nonzero": true
+    },
+    "7_R|dir_R2": {
+      "same_norm": 7.483314773547883,
+      "mixed_norm": 0.0,
+      "nonzero": true
+    },
+    "49|dir_L0": {
+      "same_norm": 0.0,
+      "mixed_norm": 6.547900426854397,
+      "nonzero": true
+    },
+    "49|dir_L1": {
+      "same_norm": 0.0,
+      "mixed_norm": 6.547900426854397,
+      "nonzero": true
+    },
+    "49|dir_L2": {
+      "same_norm": 0.0,
+      "mixed_norm": 6.547900426854397,
+      "nonzero": true
+    },
+    "49|dir_R0": {
+      "same_norm": 0.0,
+      "mixed_norm": 6.547900426854397,
+      "nonzero": true
+    },
+    "49|dir_R1": {
+      "same_norm": 0.0,
+      "mixed_norm": 6.547900426854397,
+      "nonzero": true
+    },
+    "49|dir_R2": {
+      "same_norm": 0.0,
+      "mixed_norm": 6.547900426854397,
+      "nonzero": true
+    }
+  },
+  "Q2_d1_d0_images": {
+    "1": {
+      "d1_d0_max": 0.0
+    },
+    "7_L": {
+      "d1_d0_max": 0.0
+    },
+    "7_R": {
+      "d1_d0_max": 0.0
+    },
+    "49": {
+      "d1_d0_max": 0.0
+    }
+  },
+  "Q2_generic_edge_inputs": {
+    "dir_L0|same": {
+      "face_norms": {
+        "LL": 3.58910318560858,
+        "LR": 0.0,
+        "RR": 0.0
+      },
+      "nonzero_faces": [
+        "LL"
+      ]
+    },
+    "dir_L0|mixed": {
+      "face_norms": {
+        "LL": 7.6943705342147295,
+        "LR": 10.940585503474601,
+        "RR": 0.0
+      },
+      "nonzero_faces": [
+        "LL",
+        "LR"
+      ]
+    },
+    "dir_L1|same": {
+      "face_norms": {
+        "LL": 3.464027136770608,
+        "LR": 0.0,
+        "RR": 0.0
+      },
+      "nonzero_faces": [
+        "LL"
+      ]
+    },
+    "dir_L1|mixed": {
+      "face_norms": {
+        "LL": 9.200807631519753,
+        "LR": 13.165961855625932,
+        "RR": 0.0
+      },
+      "nonzero_faces": [
+        "LL",
+        "LR"
+      ]
+    },
+    "dir_L2|same": {
+      "face_norms": {
+        "LL": 2.69505087580524,
+        "LR": 0.0,
+        "RR": 0.0
+      },
+      "nonzero_faces": [
+        "LL"
+      ]
+    },
+    "dir_L2|mixed": {
+      "face_norms": {
+        "LL": 7.668060559897326,
+        "LR": 9.655863104925052,
+        "RR": 0.0
+      },
+      "nonzero_faces": [
+        "LL",
+        "LR"
+      ]
+    },
+    "dir_R0|same": {
+      "face_norms": {
+        "LL": 0.0,
+        "LR": 0.0,
+        "RR": 1.9106016167264583
+      },
+      "nonzero_faces": [
+        "RR"
+      ]
+    },
+    "dir_R0|mixed": {
+      "face_norms": {
+        "LL": 0.0,
+        "LR": 13.061872134976072,
+        "RR": 9.473071907661739
+      },
+      "nonzero_faces": [
+        "LR",
+        "RR"
+      ]
+    },
+    "dir_R1|same": {
+      "face_norms": {
+        "LL": 0.0,
+        "LR": 0.0,
+        "RR": 2.413259453403154
+      },
+      "nonzero_faces": [
+        "RR"
+      ]
+    },
+    "dir_R1|mixed": {
+      "face_norms": {
+        "LL": 0.0,
+        "LR": 10.447741037784175,
+        "RR": 9.013163757591895
+      },
+      "nonzero_faces": [
+        "LR",
+        "RR"
+      ]
+    },
+    "dir_R2|same": {
+      "face_norms": {
+        "LL": 0.0,
+        "LR": 0.0,
+        "RR": 2.245742996620714
+      },
+      "nonzero_faces": [
+        "RR"
+      ]
+    },
+    "dir_R2|mixed": {
+      "face_norms": {
+        "LL": 0.0,
+        "LR": 12.784681446380755,
+        "RR": 10.349080682066042
+      },
+      "nonzero_faces": [
+        "LR",
+        "RR"
+      ]
+    }
+  },
+  "interpretation": {
+    "Q1": "d0 grading: which (vertex sector, edge direction type, edge purity) channels are open",
+    "Q2": "d1 on generic pure/mixed edge cochains: which face types (LL/LR/RR) are reached -- tests K\u00fcnneth leakage across factors"
+  }
+}

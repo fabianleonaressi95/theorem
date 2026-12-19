@@ -1,0 +1,35 @@
+name: Q6-II9,1 Lorentzian Coxeter audit
+
+on:
+  push:
+    branches:
+      - main
+      - research/q6-ii91-lorentzian-cut-project-audit
+  pull_request:
+    paths:
+      - "scripts/audit_ii91_e10_coxeter.py"
+      - "tests/test_ii91_e10_coxeter.py"
+      - "scripts/audit_d6_e10_coxeter_obstruction.py"
+      - "scripts/audit_e10_d6_parabolic_minkowski.py"
+      - "tests/test_d6_e10_coxeter_obstruction.py"
+      - "tests/test_e10_d6_parabolic_minkowski.py"
+      - "scripts/audit_h3_d6_q6_lorentzian.py"
+      - "scripts/audit_e8_h3_minkowski.py"
+      - "scripts/audit_e8_h3_e10_intertwiner.py"
+      - "tests/test_h3_d6_q6_lorentzian.py"
+      - "tests/test_e8_h3_minkowski.py"
+      - "tests/test_e8_h3_e10_intertwiner.py"
+      - "docs/research/Q6_II91_LORENTZIAN_CUT_PROJECT_AUDIT.md"
+      - ".github/workflows/q6-ii91-lorentzian-audit.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip sympy pytest
+      - run: python scripts/audit_ii91_e10_coxeter.py && python scripts/audit_d6_e10_coxeter_obstruction.py && python scripts/audit_e10_d6_parabolic_minkowski.py && python scripts/audit_h3_d6_q6_lorentzian.py && python scripts/audit_e8_h3_minkowski.py && python scripts/audit_e8_h3_e10_intertwiner.py
+      - run: python -m pytest tests/test_ii91_e10_coxeter.py tests/test_d6_e10_coxeter_obstruction.py tests/test_e10_d6_parabolic_minkowski.py tests/test_h3_d6_q6_lorentzian.py tests/test_e8_h3_minkowski.py tests/test_e8_h3_e10_intertwiner.py -q

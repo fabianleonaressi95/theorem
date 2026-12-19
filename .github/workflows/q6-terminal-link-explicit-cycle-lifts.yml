@@ -1,0 +1,32 @@
+name: Q6 terminal-link explicit cycle lifts
+
+on:
+  push:
+    paths:
+      - "scripts/audits/q6_terminal_link_explicit_cycle_lifts.py"
+      - "scripts/audits/q6_face_centre_hereditary_republic.py"
+      - ".github/workflows/q6-terminal-link-explicit-cycle-lifts.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_terminal_link_explicit_cycle_lifts.py"
+      - "scripts/audits/q6_face_centre_hereditary_republic.py"
+      - ".github/workflows/q6-terminal-link-explicit-cycle-lifts.yml"
+  workflow_dispatch:
+
+jobs:
+  explicit-cycle-lifts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Build exact rational cycle lifts
+        run: python scripts/audits/q6_terminal_link_explicit_cycle_lifts.py
+      - name: Upload exact cycle-lift certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-terminal-link-explicit-cycle-lifts
+          path: q6_terminal_link_explicit_cycle_lifts.json

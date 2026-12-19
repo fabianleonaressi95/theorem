@@ -15,6 +15,9 @@ class Q6AmbientLinkPrefixSuffixH1Tests(unittest.TestCase):
         self.assertEqual(r["republic_vertices"], 304)
         self.assertTrue(r["republic_is_full_subcomplex"])
         self.assertEqual(r["distinct_republic_triangles_seen"], 960)
+        self.assertEqual(r["ambient_facets_per_republic_triangle"], {"48": 960})
+        self.assertEqual(r["minimum_facets_per_republic_triangle"], 48)
+        self.assertEqual(r["maximum_facets_per_republic_triangle"], 48)
         self.assertEqual(r["external_ambient_vertices"], 234)
 
     def test_all_external_link_prefix_suffix_cuts(self):

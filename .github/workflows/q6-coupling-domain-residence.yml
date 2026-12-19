@@ -1,0 +1,57 @@
+name: Q6 coupling expanded-domain residence audit
+
+on:
+  push:
+    branches:
+      - devin/q6-coupling-domain-residence-partition
+    paths:
+      - "scripts/audit_q6_coupling_domain_residence.py"
+      - "scripts/audit_q6_coupling_stability.py"
+      - "tests/test_q6_coupling_domain_residence.py"
+      - "docs/Q6_COUPLING_DOMAIN_RESIDENCE_PROTOCOL.md"
+      - ".github/workflows/q6-coupling-domain-residence.yml"
+  pull_request:
+    branches:
+      - devin/q6-coupling-seed-ablation
+    paths:
+      - "scripts/audit_q6_coupling_domain_residence.py"
+      - "scripts/audit_q6_coupling_stability.py"
+      - "tests/test_q6_coupling_domain_residence.py"
+      - "docs/Q6_COUPLING_DOMAIN_RESIDENCE_PROTOCOL.md"
+      - ".github/workflows/q6-coupling-domain-residence.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: domain x${{ matrix.factor }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        factor: [1.0, 1.25, 1.5, 2.0]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install audit dependencies
+        run: python -m pip install --upgrade numpy pytest
+      - name: Compile
+        run: |
+          python -m py_compile scripts/audit_q6_coupling_domain_residence.py
+          python -m py_compile scripts/audit_q6_coupling_stability.py
+          python -m py_compile tests/test_q6_coupling_domain_residence.py
+      - name: Unit tests
+        run: python -m pytest -q tests/test_q6_coupling_domain_residence.py
+      - name: Run expanded-domain audit
+        run: python scripts/audit_q6_coupling_domain_residence.py --factor "${{ matrix.factor }}"
+      - name: Upload audit JSON
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-coupling-domain-residence-x${{ matrix.factor }}
+          path: audits/Q6_COUPLING_DOMAIN_RESIDENCE_x${{ matrix.factor }}.json
+          if-no-files-found: error

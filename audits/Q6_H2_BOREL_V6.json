@@ -1,0 +1,76 @@
+{
+  "status": "EXACT_CERTIFICATE",
+  "model": "Borel construction of the discrete G-set X=V(Q6)",
+  "group": {
+    "order": 4608,
+    "transitive_on_64_vertices": true,
+    "orbit_size": 64,
+    "vertex_stabilizer_order": 72,
+    "orbit_stabilizer_check": true
+  },
+  "coefficient_system": "the rational 6D G-representation V6 certified in H1",
+  "borel_identification": "EG x_G X is homotopy equivalent to BH, H=Stab_G(0)",
+  "stabilizer_invariants": {
+    "dimension": 1,
+    "averaging_projector_numerator": [
+      [
+        36,
+        0,
+        0,
+        36,
+        0,
+        0
+      ],
+      [
+        -12,
+        0,
+        0,
+        -12,
+        0,
+        0
+      ],
+      [
+        -12,
+        0,
+        0,
+        -12,
+        0,
+        0
+      ],
+      [
+        36,
+        0,
+        0,
+        36,
+        0,
+        0
+      ],
+      [
+        -12,
+        0,
+        0,
+        -12,
+        0,
+        0
+      ],
+      [
+        -12,
+        0,
+        0,
+        -12,
+        0,
+        0
+      ]
+    ],
+    "averaging_projector_denominator": 72,
+    "projector_idempotent_exactly": true,
+    "projector_rank_exactly": 1
+  },
+  "rational_borel_cohomology": {
+    "H0_dimension": 1,
+    "H_positive_degree": "0 in every degree",
+    "reason": "H is finite and |H|=72 is invertible in Q; averaging makes Q[H]-invariants exact",
+    "spectral_sequence": "Leray/Serre group-cohomology page has only (p,q)=(0,0); no nonzero differentials or extension problems"
+  },
+  "scope_warning": "This is the Borel cohomology of the 64-point vertex G-set. It is not the Borel construction of T6, fixed-subtorus orbifold cohomology, or either Artinian face-ring target for Adiprasito 9.2."
+}

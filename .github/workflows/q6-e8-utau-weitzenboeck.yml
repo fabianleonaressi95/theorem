@@ -1,0 +1,26 @@
+name: Q6 E8 U_tau Weitzenboeck
+on:
+  pull_request:
+    paths:
+      - "src/q6_e8_utau_weitzenbock.py"
+      - "src/q6_e8_utau_projection.py"
+      - "scripts/audit_e8_h3_e10_intertwiner.py"
+      - "src/q6_d6_binocular.py"
+      - "src/q6_sheaf_vision.py"
+      - "src/q6_weitzenbock.py"
+      - "tests/test_q6_e8_utau_weitzenbock.py"
+      - ".github/workflows/q6-e8-utau-weitzenboeck.yml"
+  push:
+    branches:
+      - "feat/q6-e8-utau-weitzenbock"
+jobs:
+  projected-sheaf-weitzenboeck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install numpy sympy pytest
+      - run: python -m pytest -q tests/test_q6_e8_utau_weitzenbock.py

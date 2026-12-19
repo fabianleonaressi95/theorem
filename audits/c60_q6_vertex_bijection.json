@@ -1,0 +1,33 @@
+{
+  "c60": {
+    "vertices": 60,
+    "edges": 90,
+    "degree_set": [
+      3
+    ],
+    "five_cycles_raw_count": 24
+  },
+  "icosahedral_group": {
+    "rotations_generated": 60,
+    "distinct_vertex_permutations": 60,
+    "match_failures": 0,
+    "orbit_sizes": [
+      60
+    ],
+    "stabilizer_size_min": 1,
+    "stabilizer_size_max": 1
+  },
+  "q6": {
+    "vertices": 64,
+    "hypercube_edges": 192,
+    "bipartition": [
+      32,
+      32
+    ]
+  },
+  "obstruction": {
+    "q6_bipartite": true,
+    "c60_has_five_cycles": true,
+    "adjacency_preserving_injection_possible": false
+  }
+}

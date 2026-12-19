@@ -1,0 +1,167 @@
+{
+  "tetraktys_model": "T_4 triangular lattice, 10 points",
+  "line_spectrum": {
+    "2": 18,
+    "3": 3,
+    "4": 3
+  },
+  "num_distinct_lines": 24,
+  "num_collinear_triples": 15,
+  "exhaustive_7subsets": 120,
+  "fano_7subsets_found": 0,
+  "fano_examples": [],
+  "best_7subset_score": 8,
+  "best_7subset": {
+    "S": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "triples": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    ]
+  },
+  "fano_any_subset_size": [],
+  "verdict": "NO 7-subset of the Tetraktys lattice realizes the Fano plane under lattice collinearity",
+  "downstream_status": {
+    "zeckendorf": "coding layer, independent of the geometry; needs an explicit state->integer map",
+    "zernike": "optical mode basis; PR #1346 showed 7 modes is not a natural truncation",
+    "leibniz": "d(ab)=a db + b da IS the product rule underlying the tensor decomposition C[T]^2 = (2*1+V6) (x) (2*1+V6): the 49 mixed sector is literally the Leibniz cross-term structure -- this link survives independent of the Tetraktys"
+  }
+}

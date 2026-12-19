@@ -130,6 +130,68 @@ WORKFLOW
           continue
         fi
 
+        # README conflicts are documentation-only. Preserve the parent
+        # document and append every nonblank child-only line in a labelled
+        # section; this retains both sides without silently dropping entries.
+        if [[ "$conflict_path" == "README.md" ]]; then
+          child_only="$(comm -23 <(git show ":2:$conflict_path" | sed '/^[[:space:]]*$/d' | sort -u) <(git show ":3:$conflict_path" | sed '/^[[:space:]]*$/d' | sort -u))"
+          git show ":3:$conflict_path" > "$conflict_path"
+          if [[ -n "$child_only" ]]; then
+            {
+              printf '\\n\\n## Additional entries preserved from the stacked branch\\n\\n'
+              printf '%s\\n' "$child_only"
+            } >> "$conflict_path"
+          fi
+          git add -- "$conflict_path"
+          echo "Applied line-preserving documentation union for $conflict_path"
+          continue
+        fi
+
+        # The ER-EPR workflow is also independently extended across the
+        # stack. Preserve the parent workflow only when it contains every
+        # source, test, and research path declared by the child workflow.
+        if [[ "$conflict_path" == ".github/workflows/psu-er-epr-q6.yml" ]]; then
+          child_paths="$(git show ":2:$conflict_path" | grep -E '^[[:space:]]+- "(src|tests|research)/' | sed -E 's/^[[:space:]]+- "([^"]+)".*/\\1/' | sort -u)"
+          parent_paths="$(git show ":3:$conflict_path" | grep -E '^[[:space:]]+- "(src|tests|research)/' | sed -E 's/^[[:space:]]+- "([^"]+)".*/\\1/' | sort -u)"
+          missing_paths="$(comm -23 <(printf '%s\\n' "$child_paths") <(printf '%s\\n' "$parent_paths"))"
+          if [[ -n "$missing_paths" ]]; then
+            echo "::error::Parent ER-EPR workflow omits child paths: $missing_paths"
+            identical_only=false
+            break
+          fi
+          child_tests="$(git show ":2:$conflict_path" | grep -E 'python -m pytest' | grep -oE 'tests/[^[:space:]]+\\.py' | sort -u || true)"
+          parent_tests="$(git show ":3:$conflict_path" | grep -E 'python -m pytest' | grep -oE 'tests/[^[:space:]]+\\.py' | sort -u || true)"
+          missing_tests="$(comm -23 <(printf '%s\\n' "$child_tests") <(printf '%s\\n' "$parent_tests"))"
+          if [[ -n "$missing_tests" ]]; then
+            echo "::error::Parent ER-EPR workflow omits child test targets: $missing_tests"
+            identical_only=false
+            break
+          fi
+          git checkout --theirs -- "$conflict_path"
+          git add -- "$conflict_path"
+          echo "Applied verified ER-EPR workflow superset for $conflict_path"
+          continue
+        fi
+
+        # The two-sheet Dirac test file is intentionally extended on the
+        # synchronized parent: keep that version only after verifying that
+        # it contains every test/helper declaration from the child. This is
+        # a semantic superset check, not a blanket ours/theirs preference.
+        if [[ "$conflict_path" == "tests/test_q6_two_sheet_dirac.py" ]]; then
+          child_defs="$(git show ":2:$conflict_path" | grep -E '^def (test_|_)' | sort -u || true)"
+          parent_defs="$(git show ":3:$conflict_path" | grep -E '^def (test_|_)' | sort -u || true)"
+          missing_defs="$(comm -23 <(printf '%s\\n' "$child_defs") <(printf '%s\\n' "$parent_defs"))"
+          if [[ -n "$missing_defs" ]]; then
+            echo "::error::Parent Dirac test file is not a semantic superset; missing declarations: $missing_defs"
+            identical_only=false
+            break
+          fi
+          git checkout --theirs -- "$conflict_path"
+          git add -- "$conflict_path"
+          echo "Applied verified semantic superset for $conflict_path"
+          continue
+        fi
+
         ours_blob="$(git rev-parse ":2:$conflict_path" 2>/dev/null || true)"
         theirs_blob="$(git rev-parse ":3:$conflict_path" 2>/dev/null || true)"
         if [[ -z "$ours_blob" || -z "$theirs_blob" || "$ours_blob" != "$theirs_blob" ]]; then

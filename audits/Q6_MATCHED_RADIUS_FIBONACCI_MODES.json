@@ -1,0 +1,158 @@
+{
+  "metadata": {
+    "model": "synthetic calibrated pinhole binocular projection; not physiological",
+    "fixation": [
+      0,
+      0,
+      4
+    ],
+    "shell_radii": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1,
+      1.1,
+      1.2,
+      1.3
+    ],
+    "angular_orders_Fibonacci": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      13
+    ],
+    "angular_orders_non_Fibonacci": [
+      4,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12
+    ],
+    "seeds": [
+      20261215,
+      20261216,
+      20261217,
+      20261218,
+      20261219,
+      20261220
+    ],
+    "apertures_deg": [
+      15,
+      25,
+      35
+    ],
+    "baselines": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "directions_per_shell": 512,
+    "radial_frequency_grid": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+    ],
+    "same_shells_for_both_mode_groups": true,
+    "records": 702,
+    "retinal_convention": "both image planes rotated by pi; common inversion",
+    "limitations": [
+      "synthetic point-cloud stimulus, no measured retinal images or neural response",
+      "mode groups are a proposed coding contrast, not an established visual-system code",
+      "permutation exchanges mode labels and is not a population-level inferential test",
+      "linear detrending across only 13 mode orders is exploratory"
+    ]
+  },
+  "summary": {
+    "mean_mode_energy_Fibonacci": 0.00008530995960059655,
+    "mean_mode_energy_non_Fibonacci": 8.091871457321176e-11,
+    "difference_F_minus_nonF": 0.00008530987868188198,
+    "ratio_F_over_nonF": 1054267.3601594572,
+    "mode_means": {
+      "1": 0.0005117074071213536,
+      "2": 1.4324583772648613e-7,
+      "3": 9.071159137332588e-9,
+      "4": 5.661658354171428e-10,
+      "5": 3.348533863352538e-11,
+      "6": 2.615911183789133e-13,
+      "7": 3.575402567335537e-15,
+      "8": 2.3282182486741027e-17,
+      "9": 7.427860335192591e-20,
+      "10": 1.1372970631800867e-22,
+      "11": 9.67215269095372e-25,
+      "12": 3.6069896636321916e-27,
+      "13": 4.480785960636301e-30
+    },
+    "seed_level_paired_differences": [
+      0.00009261302881955823,
+      0.00008119285959291665,
+      0.00009310227847408291,
+      0.000081797423137707,
+      0.00007884306738228357,
+      0.0000843106146847435
+    ],
+    "seed_bootstrap_95pct_interval_for_difference": [
+      0.00008102998196214182,
+      0.00008965257850354136
+    ],
+    "mode_label_permutation_two_sided_tail_fraction_raw": 0.03254837258137093,
+    "log_energy_linear_order_trend_coefficients": [
+      -2.07515956,
+      -1.04624491
+    ],
+    "log_energy_residual_by_mode_after_linear_order_detrend": {
+      "1": -0.16957382935908383,
+      "2": -1.647353962945675,
+      "3": -0.7706136302175777,
+      "4": 0.0998268010863601,
+      "5": 0.946897395886392,
+      "6": 0.9148252536098962,
+      "7": 1.1256867650468774,
+      "8": 1.0145450647063825,
+      "9": 0.5935446633406158,
+      "10": -0.14628558977490158,
+      "11": -0.1414768051020623,
+      "12": -0.4946954928968026,
+      "13": -1.3253266333803282
+    },
+    "F_minus_nonF_mean_detrended_log_energy": -0.6040126842625984,
+    "detrended_mode_label_permutation_two_sided_tail_fraction": 0.24178791060446977,
+    "permutation_draws": 20000,
+    "mean_geometric_disparity_by_baseline": {
+      "0.25": 0.008654929184410732,
+      "0.5": 0.01726758393939478,
+      "0.75": 0.025796376842262502
+    }
+  },
+  "checks": {
+    "max_single_eye_retinal_parity_error": 5.594315114139762e-17,
+    "max_common_inversion_cross_spectrum_error": 1.3985787785349405e-17,
+    "retinal_parity_identity": "b_m(-x,-y)=(-1)^m b_m(x,y)",
+    "common_two_eye_cross_spectrum_identity": "((-1)^m b_L) conjugate(((-1)^m b_R)) = b_L conjugate(b_R)",
+    "passed": true
+  },
+  "verdict": {
+    "matched_radius_mode_comparison": "NUMERIC synthetic comparison",
+    "raw_group_energy": "NOT INTERPRETABLE as Fibonacci preference; dominated by the steep decay with angular order m",
+    "trend_adjusted_mode_label_test": "NO SIGNIFICANT DEVIATION DETECTED in this exploratory linear-detrend permutation test (tail fraction 0.242)",
+    "physiological_validation": "OPEN",
+    "canonical_Q6_spectral_quantizer": "OPEN"
+  }
+}
