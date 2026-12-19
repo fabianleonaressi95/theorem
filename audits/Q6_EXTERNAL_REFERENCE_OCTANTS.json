@@ -1,0 +1,69 @@
+{
+  "coordinate_frame": {
+    "origin": "external fixation point F",
+    "axes": {
+      "e_x": "left-to-right eye baseline",
+      "e_y": "e_r cross e_x",
+      "e_r": "midpoint of eyes C toward F, orthogonalized to e_x"
+    },
+    "octant_definition": "signs of ((P-F).e_x, (P-F).e_y, (P-F).e_r)",
+    "boundary_convention": "zero coordinate belongs to positive half-space"
+  },
+  "octants": {
+    "witness_count": 8,
+    "distinct_octants_witnessed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "all_eight_witnessed": true,
+    "original_scene_counts": {
+      "0": 2226,
+      "1": 2842,
+      "2": 2157,
+      "3": 2855,
+      "4": 2202,
+      "5": 2762,
+      "6": 2208,
+      "7": 2748
+    }
+  },
+  "binocular_triangulation": {
+    "method": "closest points between the two calibrated eye rays",
+    "scene_points": 20000,
+    "max_reconstruction_error": 3.3898757971736894e-13,
+    "max_ray_gap": 4.001018934245603e-14,
+    "all_rays_forward": true
+  },
+  "legacy_q6_replay": {
+    "seed": 31,
+    "scene_points": 20000,
+    "states_reached": 63,
+    "max_possible": 64,
+    "missing_states": [
+      [
+        6,
+        7
+      ]
+    ],
+    "surjective": false
+  },
+  "interpretation": {
+    "proved_by_this_audit": [
+      "the external fixation point defines a reproducible common spatial frame",
+      "the eight octants are all geometrically nonempty",
+      "the two ideal calibrated rays reconstruct every sampled synthetic point",
+      "the legacy seed-31 run misses exactly the Q6 pair(s) listed above"
+    ],
+    "not_proved": [
+      "that an octant is identical to one of the eight per-eye angular zones",
+      "that the legacy 63/64 deficit is caused by triangulation",
+      "that this synthetic geometry is a physiological model of Panum's area"
+    ]
+  }
+}

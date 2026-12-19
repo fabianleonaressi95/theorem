@@ -1,0 +1,41 @@
+From Vesica Piscis (2D) to Two Hemispheres (3D)
+Two spheres of equal radius R, centers on the x-axis
+
+      
+  
+
+ 
+
+      
+
+Z
+xy-plane
+(equatorial Pi
+Spatial triangle ABC
+Hemisphere 1 (in equatorial piene)
+——— Original circles (vesica piscis) in xy-plane (lower half of sphere A) = 46
+
+ 
+
+ 
+
+ 
+
+ 
+
+{_] Hemisphere2: upper half of sphere B
+
+With | AC] = |BC|= R
+
+The 3D lens is formed by (radii of the spheres)
+
+Hemisphere 1 (blue) and
+Hemisphere 2 (orange).
+
+Hemisphere 1: lower half of sphere A |
+lemisphere 1: lower half of sphere : v=BC i
+' '
+: !
+' '
+: :
+

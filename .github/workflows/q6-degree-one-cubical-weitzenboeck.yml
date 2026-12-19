@@ -1,0 +1,32 @@
+name: Q6 degree-one cubical Weitzenboeck audit
+
+on:
+  pull_request:
+    paths:
+      - "src/q6_degree_one_cubical_weitzenboeck.py"
+      - "src/q6_cubical_bianchi.py"
+      - "scripts/audit_q6_degree_one_cubical_weitzenboeck.py"
+      - "tests/test_q6_degree_one_cubical_weitzenboeck.py"
+      - ".github/workflows/q6-degree-one-cubical-weitzenboeck.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  degree-one-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numerical dependency
+        run: python -m pip install numpy pytest
+      - name: Compile implementation and audit
+        run: python -m py_compile src/q6_degree_one_cubical_weitzenboeck.py src/q6_cubical_bianchi.py scripts/audit_q6_degree_one_cubical_weitzenboeck.py
+      - name: Run degree-one covariant tests
+        run: python -m pytest -q tests/test_q6_degree_one_cubical_weitzenboeck.py
+      - name: Run reproducible degree-one audit
+        run: python scripts/audit_q6_degree_one_cubical_weitzenboeck.py

@@ -1,0 +1,70 @@
+{
+  "audit": "quantum_morphodynamics_q6",
+  "checks": {
+    "coupled_density_positive": true,
+    "coupled_density_trace": true,
+    "coupled_weights_positive": true,
+    "feedback_changes_geometry": true,
+    "q6_edge_count": true,
+    "q6_laplacian_rank_63": true,
+    "q6_laplacian_spectrum": true,
+    "q6_square_count": true,
+    "q6_vertex_count": true,
+    "static_density_positive": true,
+    "static_density_trace": true
+  },
+  "epistemic_status": "NUMERIC",
+  "model_class": "finite-dimensional exploratory state/edge-feedback toy model",
+  "not_claimed": [
+    "a derived constitutive law for edge geometry",
+    "a continuum limit",
+    "a discrete Weitzenboeck identity",
+    "a physical identification with PSU or binocular observations",
+    "a complete literature census for the phrase quantum morphodynamics"
+  ],
+  "q6": {
+    "edges": 192,
+    "incidence_shape": [
+      192,
+      64
+    ],
+    "laplacian_numerical_rank": 63,
+    "laplacian_spectrum_max_abs_residual": 1.0658141036401503e-14,
+    "squares": 240,
+    "vertices": 64
+  },
+  "schema_version": 1,
+  "scientific_limit": "The edge-feedback closure is stipulated, not derived or empirically validated. This is not yet a physical theory of quantum morphodynamics.",
+  "state_geometry_feedback": {
+    "dt": 0.05,
+    "edge_weight_relative_spread": 0.02462856001695457,
+    "eta": 0.5,
+    "gamma": 0.15,
+    "hermiticity_residual": 3.596017895686369e-15,
+    "log_weight_mean_residual": 0.0,
+    "maximum_edge_weight": 1.0238088113787143,
+    "minimum_density_eigenvalue": 4.5392151611128705e-06,
+    "minimum_edge_weight": 0.9991802513617597,
+    "population_entropy_nats": 3.0127249789043966,
+    "purity": 0.6737692896643358,
+    "steps": 60,
+    "trace": 1.0000000000000093,
+    "trace_error": 9.444999518078907e-15
+  },
+  "static_control": {
+    "dt": 0.05,
+    "edge_weight_relative_spread": 0.0,
+    "eta": 0.0,
+    "gamma": 0.15,
+    "hermiticity_residual": 6.0415331033549746e-15,
+    "log_weight_mean_residual": 0.0,
+    "maximum_edge_weight": 1.0,
+    "minimum_density_eigenvalue": 4.546147894789341e-06,
+    "minimum_edge_weight": 1.0,
+    "population_entropy_nats": 2.996626375952397,
+    "purity": 0.6751822980245006,
+    "steps": 60,
+    "trace": 0.9999999999999594,
+    "trace_error": 4.063428157112318e-14
+  }
+}

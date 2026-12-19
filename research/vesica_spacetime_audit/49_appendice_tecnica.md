@@ -97,6 +97,7 @@ From `13_architettura_vieth_muller.md` / `BINOCULAR_VIETH_MULLER_BRIDGE`:
   over-flexible edgewise fit but remains slightly worse than the
   ordinary graph / orthogonal sheaf — `NUMERIC`.
 - GazeBaseVR (#1413): ingestion + quality-control protocol only;
+  **no real-data benchmark exists yet**.
   the real-data benchmark now exists — see §J (PR #1432).
 - Learned non-orthogonal sheaf v2 (PR #1430): benchmark on 2,025
   stimuli, 58/64 Q6 states observed in training, ~78.4% of mass in

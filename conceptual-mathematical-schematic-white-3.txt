@@ -1,0 +1,65 @@
+Railway / Métrò geometry
+
+ 
+
+inclusion
+| deformation retraction
+
+   
+
+i boundary
+
+boundary. ,
+\ trace
+
+trace |
+
+ 
+ 
+ 
+ 
+ 
+ 
+
+prefix,
+(1-skeleton links)
+prefix,
+(2-skeleton links)
+
+ 
+ 
+ 
+  
+ 
+ 
+ 
+
+ 
+ 
+
+N required SDR
+È boundary
+i link verifications — OPEN
+
+prefix >3;
+
+global finite witness i (higher links)
+
+  
+ 
+
+   
+
+complementary
+
+complementary
+region (outside N°(U))
+
+region (outside N°(U))
+
+homology map
+
+ 
+
+Explanatory schematic, not a purported certificate
+

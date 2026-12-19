@@ -1,0 +1,149 @@
+{
+  "cases": {
+    "flat": {
+      "bochner_min_eigenvalue": -1.4210854715202004e-14,
+      "cube_face_incidence_count": 960,
+      "d0_shape": [
+        384,
+        128
+      ],
+      "d1_shape": [
+        480,
+        384
+      ],
+      "d1d0_fro": 0.0,
+      "d1d0_holonomy_match_fro": 0.0,
+      "decomposition_error_fro": 0.0,
+      "degree_one_laplacian_shape": [
+        384,
+        384
+      ],
+      "every_face_in_four_cubes": true,
+      "face_cube_incidence_count": 960,
+      "face_holonomy_defect_fro": 0.0,
+      "forman_fro": 39.191835884530846,
+      "forman_min_eigenvalue": 2.0,
+      "incidence_balance": true,
+      "interpretation": {
+        "bochner_forman": "exact block-operator decomposition of the degree-one Laplacian",
+        "cartan_identification": "NOT_ESTABLISHED",
+        "covariant_bianchi_on_3_cells": "see cubical_bianchi audit; lattice identity only",
+        "d1d0": "curvature/holonomy obstruction; zero iff this connection is flat on every square"
+      },
+      "laplacian_min_eigenvalue": 1.9999999999999898,
+      "n_cubes": 160,
+      "n_edges": 192,
+      "n_faces": 240,
+      "n_vertices": 64,
+      "scope": "rank-two orthogonal edge connection on the Q6 cubical 2-skeleton",
+      "status": "NUMERIC_COVARIANT_DEGREE_ONE_AUDIT"
+    },
+    "generic_curved": {
+      "bochner_min_eigenvalue": 1.2039809948654856,
+      "cube_face_incidence_count": 960,
+      "d0_shape": [
+        384,
+        128
+      ],
+      "d1_shape": [
+        480,
+        384
+      ],
+      "d1d0_fro": 16.909960478653595,
+      "d1d0_holonomy_match_fro": 0.0,
+      "decomposition_error_fro": 0.0,
+      "degree_one_laplacian_shape": [
+        384,
+        384
+      ],
+      "every_face_in_four_cubes": true,
+      "face_cube_incidence_count": 960,
+      "face_holonomy_defect_fro": 16.909960478653595,
+      "forman_fro": 19.55257988585561,
+      "forman_min_eigenvalue": -2.0404365167625578,
+      "incidence_balance": true,
+      "interpretation": {
+        "bochner_forman": "exact block-operator decomposition of the degree-one Laplacian",
+        "cartan_identification": "NOT_ESTABLISHED",
+        "covariant_bianchi_on_3_cells": "see cubical_bianchi audit; lattice identity only",
+        "d1d0": "curvature/holonomy obstruction; zero iff this connection is flat on every square"
+      },
+      "laplacian_min_eigenvalue": 1.5847625203072628,
+      "n_cubes": 160,
+      "n_edges": 192,
+      "n_faces": 240,
+      "n_vertices": 64,
+      "scope": "rank-two orthogonal edge connection on the Q6 cubical 2-skeleton",
+      "status": "NUMERIC_COVARIANT_DEGREE_ONE_AUDIT"
+    }
+  },
+  "cubical_bianchi": {
+    "cases": {
+      "flat_so2": {
+        "construction": "six adjacent-swap face loops of the coordinate permutohedron, each holonomy conjugated to the cube lower vertex by P^{-1} H P",
+        "cubes_over_tolerance": 0,
+        "identity_status": "lattice groupoid Bianchi identity; exact for any invertible edge links, verified numerically",
+        "max_residual": 0.0,
+        "mean_residual": 0.0,
+        "n_cubes": 160,
+        "not_identified_with": [
+          "continuum Bianchi identity D_nabla F = 0",
+          "Cartan torsion or curvature",
+          "flatness of the connection"
+        ],
+        "stalk_dimension": 2,
+        "tolerance": 1e-09,
+        "worst_cube_axes": [
+          0,
+          1,
+          2
+        ],
+        "worst_cube_base": 56
+      },
+      "generic_curved_so2": {
+        "construction": "six adjacent-swap face loops of the coordinate permutohedron, each holonomy conjugated to the cube lower vertex by P^{-1} H P",
+        "cubes_over_tolerance": 0,
+        "identity_status": "lattice groupoid Bianchi identity; exact for any invertible edge links, verified numerically",
+        "max_residual": 1.787596980229968e-15,
+        "mean_residual": 5.229090778236472e-16,
+        "n_cubes": 160,
+        "not_identified_with": [
+          "continuum Bianchi identity D_nabla F = 0",
+          "Cartan torsion or curvature",
+          "flatness of the connection"
+        ],
+        "stalk_dimension": 2,
+        "tolerance": 1e-09,
+        "worst_cube_axes": [
+          0,
+          1,
+          5
+        ],
+        "worst_cube_base": 24
+      },
+      "generic_so3": {
+        "construction": "six adjacent-swap face loops of the coordinate permutohedron, each holonomy conjugated to the cube lower vertex by P^{-1} H P",
+        "cubes_over_tolerance": 0,
+        "identity_status": "lattice groupoid Bianchi identity; exact for any invertible edge links, verified numerically",
+        "max_residual": 3.3408176689739725e-15,
+        "mean_residual": 2.0018788368220824e-15,
+        "n_cubes": 160,
+        "not_identified_with": [
+          "continuum Bianchi identity D_nabla F = 0",
+          "Cartan torsion or curvature",
+          "flatness of the connection"
+        ],
+        "stalk_dimension": 3,
+        "tolerance": 1e-09,
+        "worst_cube_axes": [
+          0,
+          3,
+          5
+        ],
+        "worst_cube_base": 0
+      }
+    },
+    "status": "NUMERIC_LATTICE_BIANCHI_ALL_160_CUBES"
+  },
+  "status": "NUMERIC_AUDIT_WITH_EXACT_INCIDENCE_COUNTS"
+}

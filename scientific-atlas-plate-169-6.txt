@@ -1,0 +1,28 @@
+ 
+
+TAVOLA 6 — Il ponte Vesica-sfera
++
+
+@ Due cerchi e la corda comune @ Sezione di una sfera con un piano
+
+ 
+
+Sezione circolare di raggio r = r,fera(d/2)
+
+Lyesica(d) = 2 ryfera(d/2)
+
+Corrispondenza geometrica: la corda comune alle due cerchi (a distanza d)
+corrisponde alla circonferenza sezione di una sfera tagliata da un piano a quota A = d/2.
+
+ 
+
+ 
+
+NOTAZIONE: cc msi
+Lyesica(d) = lunghezza della corda comune alle due cerchi separate da distanza d Sp reale ce Ceti
+r-fera(h) = raggio della sezione circolare di una sfera quando il piano di taglio è a quota (Corzisponde all'altezza =14/2
+
+d = distanza tra i centri delle due cerchi (asse di simmetria) Sezione circolare di raggio r = rsfera(d/2)
+
+ 
+

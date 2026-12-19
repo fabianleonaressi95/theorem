@@ -1,0 +1,100 @@
+TAVOLA 2: ZECKENDORF — LA SCALA DI MATTONI SPECIALI
+
+Rappresentazione unica di ogni intero positivo mediante numeri di Fibonacci non consecutivi
+
+Fu
+
+144...
+
+Fi
+
+55
+
+Fo=34
+
+Fa=21 (ZZIN
+
+re =
+
+Fe
+
+[ieee
+
+Fs=5
+
+2 ee)
+
+F423
+
+Foe
+
+F3*2_ ie
+
+a i lee
+
+a
+
+=
+
+I
+
+TEOREMA DI ZECKENDORF: Ogni intero n > 1 si scrive in modo UNICO
+
+REGOLA FONDAMENTALE:
+
+come somma di numeri di Fibonacci non consecutivi:
+
+Vietato usare due mattoni consecutivi!
+
+(No Fx + Fke1)
+
+VIETATO
+
+a conkj>2 e ki > kj +2
+
+(consecutivi)
+
+18
+
+i=l
+
+ORG 8+5-
+
+)
+
+Numero 42 = 34+8
+
+Numero 17 = 13+3+1
+
+Esempli:
+
+Numerg men 89+8+3
+
+mo
+
+&
+
+i
+
+na
+
+a x 13 e
+
+[100001010]
+
+(84+8, n021+13)
+
+META FORA DI CODIFICA: La memoria e l'indirizzamento canonico
+
+Zeckendorf converte una quantità
+
+1]0 0 0 0|1]0|1]0
+
+Nessuna coppia 11 consecutiva nel
+
+codice binario di Zeckendorf
+
+e unica di mattoni discreti
+
+arbitraria in una configurazione strutturata
+
