@@ -106,5 +106,5 @@ def audit():
 
 if __name__ == "__main__":
     report = audit()
-    Path("docs/research/Q6_PSU_ANTITWIN_CONNECTION_AUDIT.json").write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+    Path("docs/research/Q6_PSU_ANTITWIN_CONNECTION_AUDIT.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
