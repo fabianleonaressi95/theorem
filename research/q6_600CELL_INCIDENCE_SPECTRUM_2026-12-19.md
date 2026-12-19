@@ -66,7 +66,7 @@ operators. No arbitrary vertex ordering or forced bijection is used here.
 
 ## CI verification
 
-The dedicated Actions run [50482957993](https://github.com/fabianleonaressi95/theorem/actions/runs/50482957993)
+The dedicated Actions run [50483532978](https://github.com/fabianleonaressi95/theorem/actions/runs/50483532978)
 completed successfully on 2026-12-19. Both graph-construction scripts ran,
 and all **5 incidence-spectrum regression tests passed**. The companion
 permutation-module suite also passed all **5 tests**.
