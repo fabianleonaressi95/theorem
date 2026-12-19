@@ -2,14 +2,21 @@
   "schema": "q6-psu-antitwin-connection-audit-v1",
   "epistemic_status": "PENDING_CI_EXECUTION",
   "scope": "finite cubical Q6 complex; not a physical wormhole solution",
-  "expected_counts": {"vertices": 64, "edges": 192, "square_faces": 240},
+  "expected_counts": {
+    "vertices": 64,
+    "edges": 192,
+    "square_faces": 240
+  },
   "expected_exact_results": {
-    "signed_antipodal_chain_maps": true,
+    "vertex_edge_square_involutions": true,
+    "boundary0_intertwining_residual": 0,
+    "boundary1_intertwining_residual": 0,
     "candidate_connection_nonzero_edges": 32,
     "connection_residual": 0,
     "candidate_curvature_nonzero_faces": 32,
     "curvature_anti_twin_sign": "minus",
     "curvature_residual": 0
   },
-  "warning": "Expected values are pending execution in GitHub Actions."
+  "correction": "The summary checker now compares each chain-map residual with a zero matrix of its own shape.",
+  "warning": "Status remains pending until GitHub Actions executes successfully."
 }

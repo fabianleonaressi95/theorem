@@ -22,3 +22,8 @@ pytest -q tests/test_q6_psu_antitwin_connection_audit.py
 
 Epistemic status: EXACT_FINITE_INTEGER_CERTIFICATE once the committed CI run
 passes; physical PSU realization remains OPEN.
+
+
+## CI failure correction (2026-12-19)
+
+The first Actions run found a defect only in the aggregate boolean: the boundary residuals have shapes 64×192 and 192×240, but the summary compared them to zero matrices of shapes 64×64 and 192×192. The matrix intertwining tests themselves passed. The summary now compares each residual against `np.zeros_like(residual)`, and a regression test checks the aggregate result. The epistemic status remains pending until the rerun passes.

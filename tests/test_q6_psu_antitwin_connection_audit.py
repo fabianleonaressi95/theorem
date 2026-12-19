@@ -20,3 +20,10 @@ def test_candidate_connection_and_curvature():
     assert result["curvature"]["pullback_oddness_residual_max_abs"] == 0
     assert result["curvature"]["anti_twin_residual_max_abs"] == 0
     assert result["all_exact_checks_pass"]
+
+
+def test_audit_summary_checks_use_correct_chain_matrix_shapes():
+    result = audit()
+    assert result["antipodal_actions"]["boundary0_intertwining_max_abs"] == 0
+    assert result["antipodal_actions"]["boundary1_intertwining_max_abs"] == 0
+    assert result["all_exact_checks_pass"] is True

@@ -70,9 +70,6 @@ def audit():
     a_pull = p1.T @ a_minus
     f_minus, f_plus = d1 @ a_minus, d1 @ a_plus
     f_pull = p2.T @ f_minus
-    zero0 = np.zeros((64, 64), dtype=np.int64)
-    zero1 = np.zeros((192, 192), dtype=np.int64)
-    zero2 = np.zeros((240, 240), dtype=np.int64)
     chain0 = p0 @ d0 - d0 @ p1
     chain1 = p1 @ d1.T - d1.T @ p2
     conn_res = a_plus + a_pull
@@ -97,7 +94,7 @@ def audit():
             np.array_equal(p0 @ p0, np.eye(64, dtype=np.int64))
             and np.array_equal(p1 @ p1, np.eye(192, dtype=np.int64))
             and np.array_equal(p2 @ p2, np.eye(240, dtype=np.int64))
-            and np.array_equal(chain0, zero0) and np.array_equal(chain1, zero1)
+            and np.array_equal(chain0, np.zeros_like(chain0)) and np.array_equal(chain1, np.zeros_like(chain1))
             and np.array_equal(conn_res, np.zeros(192, dtype=np.int64))
             and np.array_equal(curv_res, np.zeros(240, dtype=np.int64))
             and np.array_equal(curv_odd, np.zeros(240, dtype=np.int64))
