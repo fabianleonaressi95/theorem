@@ -419,3 +419,52 @@ S_3\cong R_2^*,\quad S_4\cong R_1^*.
 ]
 Thus the factor assignment predicted by the hand-derived (U_L\boxtimes U_R) explanation is now **verified at the level of the Loewy simple factors and their tensor labels**. This does not yet prove the stronger module isomorphism (W_{36}\cong U_L\boxtimes U_R); that requires an explicit full-module intertwiner or an independent structural proof.
 
+
+
+## 10. Full 36-dimensional tensor-product isomorphism
+
+The final user-run GAP computation constructs the two 6-dimensional factor modules from the already reconstructed quotient summands. The generator-triviality tests identify `compsQ[2]` as nontrivial on the left factor and trivial on the right, and `compsQ[1]` as trivial on the left factor and nontrivial on the right. Thus the chosen modules are:
+
+```gap
+UL := compsQ[2];;
+UR := compsQ[1];;
+W36 := compsQ[5];;
+U36 := TensorProductRep(UL,UR);;
+```
+
+The dimensions printed by GAP were `UL=6`, `UR=6`, `W36=36`, and `U36=36`. The corrected intertwiner solver was then applied:
+
+```gap
+WtoU := GroupHomBasisFixed(W36,U36);;
+Print("dim Hom(W36,U36) = ", Length(WtoU), "\\n");
+Print("Ranks of Hom basis = ", List(WtoU, RankMat), "\\n");
+
+P := WtoU[1];;
+Print("Selected intertwiner rank = ", RankMat(P), "\\n");
+
+generatorChecks := List([1..4],
+    k -> W36.genimages[k] * P =
+         P * U36.genimages[k]);;
+Print("Generator equations = ", generatorChecks, "\\n");
+Print("All generator equations hold = ",
+      ForAll(generatorChecks, x -> x), "\\n");
+```
+
+User-reported output:
+
+```text
+dim Hom(W36,U36) = 1
+Ranks of Hom basis = [ 36 ]
+Invertible intertwiner indices = [ 1 ]
+Selected intertwiner rank = 36
+Generator equations = [ true, true, true, true ]
+All generator equations hold = true
+```
+
+Therefore the unique nonzero element of the one-dimensional Hom space is invertible, and it intertwines all four generators. Since the scalar field is \\(\mathbb F_2\\), its only nonzero scalar is 1; the isomorphism is consequently unique as a linear intertwiner in this fixed pair of representation bases. In particular, this establishes the full module isomorphism
+[
+\boxed{W_{36}\cong U_L\boxtimes U_R}
+]
+for the captured GAP representation records, not merely an agreement of composition factors or Loewy layers.
+
+**Epistemic status: EXACT COMPUTATIONAL OBSERVATION.** The full-rank intertwiner and all four generator equations were computed in the user's GAP 4.11.1 session with the corrected `GroupHomBasisFixed` routine. The actual 36×36 entries of `P` were not printed in the supplied transcript, so this record preserves the exact construction and rank/equivariance checks but not a serialized matrix. A clean deterministic replay script that reconstructs and asserts these results remains required for autonomous reproducibility. This computation does not, by itself, establish a formal Lean proof.
