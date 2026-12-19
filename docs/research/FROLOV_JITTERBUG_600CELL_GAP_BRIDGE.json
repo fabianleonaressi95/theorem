@@ -29,7 +29,12 @@
   },
   "frolov": {
     "metric": "ds^2=-alpha(l)^2 c^2 dt^2 + dl^2 + r(l)^2 dOmega_2^2",
-    "throat_conditions": ["r(0)=b", "r'(0)=0", "r''(0)>0", "alpha(l)>0"],
+    "throat_conditions": [
+      "r(0)=b",
+      "r'(0)=0",
+      "r''(0)>0",
+      "alpha(l)>0"
+    ],
     "radial_scalar_operator": "-r(l)^(-2) d_l(r(l)^2 d_l) + j(j+1)/r(l)^2"
   },
   "anti_twin": {
@@ -42,6 +47,19 @@
     "Jitterbug branch to throat-radius map",
     "internal bundle action and Anti-Twin equivariance",
     "relation between redshift asymmetry and spectral gap",
-    "Israel stress tensor and energy conditions for selected profiles"
-  ]
+    "Israel stress tensor and energy conditions for selected profiles",
+    "radial FEEC/DEC refinement and convergence from stacked icosahedral vertex links"
+  ],
+  "angular_vertex_link": {
+    "vertices": 12,
+    "edges": 30,
+    "triangles": 20,
+    "euler_characteristic": 2,
+    "graph_degree": 5,
+    "adjacency_characteristic_polynomial": "(x-5)(x+1)^5(x^2-5)^3",
+    "graph_laplacian_gap_exact": "5 - sqrt(5)",
+    "graph_laplacian_gap_numeric": 2.76393202250021,
+    "status": "NUMERIC_COORDINATE_RECONSTRUCTION_EXACT_INTEGER_LINK_CERTIFICATE",
+    "interpretation": "icosahedral triangulated S2 candidate for Frolov angular section; no continuum convergence claimed"
+  }
 }
