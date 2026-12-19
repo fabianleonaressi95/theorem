@@ -773,4 +773,57 @@ theorem q6_triangulation_boundary
     (flipVertex (flipVertex v i) j)
     (flipVertex v j)
 
+
+
+/-! ## Combinatorial count of Q6 squares and triangles -/
+
+/-- Number of vertices of the six-dimensional binary cube. -/
+def q6NumberOfVertices : ℕ := 2 ^ 6
+
+/-- Number of unordered pairs among six coordinates. -/
+def q6NumberOfCoordinatePairs : ℕ := 15
+
+/-- Number of square representations with a chosen initial vertex. -/
+def q6SquareRepresentations : ℕ :=
+  q6NumberOfVertices * q6NumberOfCoordinatePairs
+
+/-- Number of geometric squares, modulo the four choices
+    of initial vertex. -/
+def q6NumberOfSquares : ℕ :=
+  q6SquareRepresentations / 4
+
+/-- Each square is divided into two triangles. -/
+def q6NumberOfTriangles : ℕ :=
+  2 * q6NumberOfSquares
+
+theorem q6_number_of_vertices :
+    q6NumberOfVertices = 64 := by
+  norm_num [q6NumberOfVertices]
+
+theorem q6_number_of_coordinate_pairs :
+    q6NumberOfCoordinatePairs = 15 := by
+  rfl
+
+theorem q6_number_of_square_representations :
+    q6SquareRepresentations = 960 := by
+  norm_num [q6SquareRepresentations,
+    q6NumberOfVertices, q6NumberOfCoordinatePairs]
+
+theorem q6_number_of_squares :
+    q6NumberOfSquares = 240 := by
+  norm_num [q6NumberOfSquares,
+    q6SquareRepresentations,
+    q6NumberOfVertices, q6NumberOfCoordinatePairs]
+
+theorem q6_number_of_triangles :
+    q6NumberOfTriangles = 480 := by
+  norm_num [q6NumberOfTriangles,
+    q6NumberOfSquares,
+    q6SquareRepresentations,
+    q6NumberOfVertices, q6NumberOfCoordinatePairs]
+
+theorem q6_triangles_eq_twice_squares :
+    q6NumberOfTriangles = 2 * q6NumberOfSquares := by
+  rfl
+
 end Q6Kirchhoff
