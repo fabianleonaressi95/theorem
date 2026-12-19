@@ -363,3 +363,59 @@ The two middle factors are nonisomorphic, as already confirmed by the diagonal 2
 ### 9.4 Epistemic status
 
 **EXACT COMPUTATIONAL OBSERVATION (user-run GAP 4.11.1 / MeatAxe replay).** This closes the factor-order and duality comparison for the recorded radical/socle decompositions of (W_{36}). It does not by itself provide a standalone proof independent of the GAP implementation, a deterministic clean replay script, or a Lean formalization. The exact basis-level decomposition of the 18-dimensional middle semisimple layer is tied to the recorded `Decompose` outputs; the isomorphism types and duality pairings are independently checked by the corrected intertwiner solver.
+
+
+### 9.5 Assignment of the four simple modules to head, middle, and socle
+
+The final direct comparison was performed using the independently reconstructed tensor candidates in the fixed order
+`[natL⊗natR, natL⊗dualR, dualL⊗natR, dualL⊗dualR]`.
+The radical factors were assembled in the order `[radFactors[1], radMiddleComps[1], radMiddleComps[2], radFactors[3]]`. Their dimensions were `[9,9,9,9]`, and the MeatAxe irreducibility results were `[true,true,true,true]`.
+
+The user-run GAP output for the direct radical-to-tensor comparison was:
+
+```text
+radTensorHom = [
+  [1,0,0,0],
+  [0,0,1,0],
+  [0,1,0,0],
+  [0,0,0,1]
+]
+
+radTensorIsoChecks = [
+  [1,1,9],
+  [2,3,9],
+  [3,2,9],
+  [4,4,9]
+]
+```
+
+Every nonzero Hom space therefore supplied a rank-9 intertwiner, establishing the following isomorphisms in the recorded factor order:
+[
+R_1\cong T_L\otimes T_R,\quad
+R_2\cong T_L^*\otimes T_R,\quad
+R_3\cong T_L\otimes T_R^*,\quad
+R_4\cong T_L^*\otimes T_R^*.
+]
+
+The radical series basis dimensions were `[36,27,9,0]`, and the radical factor dimensions were `[9,18,9]`. With the standard convention that the radical factors are listed from the head (top) toward the socle (bottom), the resulting Loewy layers are therefore:
+
+[
+\operatorname{head}(W_{36})\cong T_L\otimes T_R,
+]
+[
+\operatorname{middle}(W_{36})\cong
+(T_L^*\otimes T_R)\oplus(T_L\otimes T_R^*),
+]
+[
+\operatorname{soc}(W_{36})\cong T_L^*\otimes T_R^*.
+]
+
+This assignment is independently consistent with the socle-to-tensor matrix and rank checks in Section 9.3, and with the identity socle-to-radical Hom matrix in Section 9.1. The middle summands are nonisomorphic simples; the 2×2 Hom matrix between them is diagonal with diagonal entries 1, and each has a one-dimensional endomorphism space.
+
+The reverse-order duality from Section 9.2 is also explicit:
+[
+S_1\cong R_4^*,\quad S_2\cong R_3^*,\quad
+S_3\cong R_2^*,\quad S_4\cong R_1^*.
+]
+Thus the factor assignment predicted by the hand-derived (U_L\boxtimes U_R) explanation is now **verified at the level of the Loewy simple factors and their tensor labels**. This does not yet prove the stronger module isomorphism (W_{36}\cong U_L\boxtimes U_R); that requires an explicit full-module intertwiner or an independent structural proof.
+
