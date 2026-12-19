@@ -30,3 +30,5 @@
     "sampled_radius_max_over_EL": 1
   }
 }
+  "frolov_warning": "The Jitterbug vertex circumradius has a strict maximum at the VE checkpoint; no direct Frolov throat identification follows."
+}\n

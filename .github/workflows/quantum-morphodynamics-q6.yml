@@ -1,0 +1,44 @@
+name: quantum-morphodynamics-q6
+
+on:
+  push:
+    paths:
+      - "scripts/audits/audit_quantum_morphodynamics_q6.py"
+      - "tests/test_quantum_morphodynamics_q6.py"
+      - "research/QUANTUM_MORPHODYNAMICS_Q6_AUDIT_2026-12-17.md"
+      - "audits/quantum_morphodynamics_q6.json"
+      - "research/QUANTUM_MORPHODYNAMICS_Q6_VARIATIONAL_STAGE2.md"
+      - "scripts/audits/audit_quantum_morphodynamics_q6_variational.py"
+      - "tests/test_quantum_morphodynamics_q6_variational.py"
+      - "audits/quantum_morphodynamics_q6_variational_stage2.json"
+      - ".github/workflows/quantum-morphodynamics-q6.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/audit_quantum_morphodynamics_q6.py"
+      - "tests/test_quantum_morphodynamics_q6.py"
+      - "research/QUANTUM_MORPHODYNAMICS_Q6_AUDIT_2026-12-17.md"
+      - "research/QUANTUM_MORPHODYNAMICS_Q6_VARIATIONAL_STAGE2.md"
+      - "scripts/audits/audit_quantum_morphodynamics_q6_variational.py"
+      - "tests/test_quantum_morphodynamics_q6_variational.py"
+      - "audits/quantum_morphodynamics_q6_variational_stage2.json"
+      - ".github/workflows/quantum-morphodynamics-q6.yml"
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install audit dependencies
+        run: python -m pip install --upgrade numpy pytest
+      - name: Run focused regression tests
+        run: python -m pytest -q tests/test_quantum_morphodynamics_q6.py tests/test_quantum_morphodynamics_q6_variational.py
+      - name: Generate finite audit report
+        run: python scripts/audits/audit_quantum_morphodynamics_q6.py --output /tmp/quantum_morphodynamics_q6.json
+      - name: Run variational and discrete Madelung audit
+        run: python scripts/audits/audit_quantum_morphodynamics_q6_variational.py
+      - name: Validate committed JSON artifact
+        run: python -c "import json; r=json.load(open('audits/quantum_morphodynamics_q6.json', encoding='utf-8')); assert r['epistemic_status']=='NUMERIC'; assert all(r['checks'].values()); s=json.load(open('audits/quantum_morphodynamics_q6_variational_stage2.json', encoding='utf-8')); assert s['epistemic_status']=='NUMERIC'; assert all(s['checks'].values())"
