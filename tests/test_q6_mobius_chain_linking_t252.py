@@ -5,8 +5,8 @@ def test_full_boundary_and_chain_link_intersection_are_exact():
     result = audit()
     assert result["ambient"]["full_boundary_equation_verified_over_GF2"] is True
     assert result["ambient"]["filling_chain_triangles"] == 24
-    assert result["chain_level_intersection"]["intersection_chain_support_masks_mod2"] == [7]
-    assert result["chain_level_intersection"]["intersection_number_C24_dot_D_mod2"] == 1
+    assert result["chain_level_intersection"]["normal_link_direction_support_masks_mod2"] == [7]
+    assert result["chain_level_intersection"]["transverse_normal_slice_intersection_number_mod2"] == 1
     assert result["chain_level_intersection"]["linking_number_Z12_D_mod2"] == 1
 
 
