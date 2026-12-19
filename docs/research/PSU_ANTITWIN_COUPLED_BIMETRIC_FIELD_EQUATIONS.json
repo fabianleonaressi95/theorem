@@ -1,0 +1,37 @@
+{
+  "status": "EXACT_FORMULA_REDUCTION_NUMERICALLY_CROSS_CHECKED",
+  "parent_prs": [
+    1543,
+    1544
+  ],
+  "convention": "G(g)+mu_g2*V_g=0; G(f)+mu_f2*V_f=0; beta dual beta_(4-n), X inverse",
+  "metric_ansatz": [
+    "g: -N^2 dt^2 + dl^2 + R_g^2 dOmega^2",
+    "f: -N_f^2 dt^2 + L_f^2 dl^2 + R_f^2 dOmega^2"
+  ],
+  "square_root_eigenvalues": [
+    "N_f/N",
+    "L_f",
+    "R_f/R_g",
+    "R_f/R_g"
+  ],
+  "exact_checks": [
+    "general diagonal spherical Einstein tensor formulas",
+    "HR diagonal potential via elementary symmetric polynomials",
+    "six coupled diagonal residual components"
+  ],
+  "numeric_regressions": [
+    "Schwarzschild vacuum",
+    "Ellis throat Einstein tensor",
+    "proportional X=cI isotropy",
+    "radial-temporal potential factorization",
+    "positive principal branch enforcement"
+  ],
+  "open": [
+    "coupled ODE solution",
+    "two-ended asymptotic flatness",
+    "PSU-derived beta coefficients",
+    "perturbative stability",
+    "continuum Q6 lift"
+  ]
+}
