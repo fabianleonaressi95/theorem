@@ -1,6 +1,6 @@
 # T252 — Chain-level linking certificate for the Möbius normal defect
 
-**Classification:** **EXACT_CERTIFICATE** for the finite simplicial boundary equation, the normal-link sphere, and the mod-2 chain/link intersection. **EXACT_TOPOLOGICAL_DEDUCTION** for the meridian character in the standard unknotted-sphere complement. No physical crosscap identification is claimed.
+**Classification:** **EXACT_CERTIFICATE** for the finite simplicial boundary equation, normal-link combinatorics, and local mod-2 normal-slice intersection. **EXACT_TOPOLOGICAL_DEDUCTION** for the meridian character in the standard unknotted-sphere complement. No physical crosscap identification is claimed.
 
 **Depends on:** T117, T247, T248, T250, T251.
 
@@ -13,7 +13,7 @@ T251 selected the edge
 \[
 e=(\{0\},\{0,1\})=(1,3)
 \]
-of the subdivided T117 cycle \(Z_{12}\), and identified its normal link as an \(S^2\). It also found one filling triangle incident to \(e\). T252 strengthens that local incidence check into an explicit chain/link intersection computation.
+of the subdivided T117 cycle \(Z_{12}\), and identified its normal link as an \(S^2\). It also found one filling triangle incident to \(e\). T252 strengthens that local incidence check into an explicit transverse chain/sphere intersection.
 
 Work in
 \[
@@ -21,53 +21,55 @@ X=\Delta(B_6^\circ)\cong S^4,
 \]
 and let \(C_{24}\) be the explicit 24-triangle \(\mathbb F_2\)-chain from T247, with \(\partial C_{24}=Z_{12}\).
 
-## 2. The normal sphere as a simplicial link
+## 2. The normal sphere and its combinatorial link
 
 For \(e=(\{0\},\{0,1\})\), the simplicial link is
 \[
-D=\operatorname{Lk}_X(e)
+\operatorname{Lk}_X(e)
  =\Delta\bigl((\{0,1\},[6])\bigr)
  \cong\Delta(B_4^\circ)\cong S^2.
 \]
 Its exact face vector is
 \[
-(f_0,f_1,f_2)=(14,36,24),\qquad \chi(D)=2.
+(f_0,f_1,f_2)=(14,36,24),\qquad \chi=2.
 \]
-All vertices of \(D\) are strict supersets of \(\{0,1\}\), while vertices of \(Z_{12}\) have cardinality one or two. Thus \(D\cap Z_{12}=\varnothing\).
+All vertices of this link are strict supersets of \(\{0,1\}\), while vertices of \(Z_{12}\) have cardinality one or two. The link is the combinatorial model for the small PL normal sphere \(D_p\) around an interior point \(p\) of \(e\).
 
-## 3. Exact chain/link intersection
+## 3. Exact local chain/sphere intersection
 
-The audit independently recomputes the entire boundary of \(C_{24}\) over \(\mathbb F_2\), obtaining exactly the twelve edges of \(Z_{12}\). It then intersects the filling chain with the link sphere.
+The audit independently recomputes the entire boundary of \(C_{24}\) over \(\mathbb F_2\), obtaining exactly the twelve edges of \(Z_{12}\).
 
 A 2-simplex of \(C_{24}\) containing \(e\) has the form
 \[
 \{0\}\subset\{0,1\}\subset V,
 \qquad \{0,1\}\subsetneq V\subsetneq[6].
 \]
-Its intersection with the normal link is its opposite vertex \(V\). In the selected filling there is exactly one such simplex, and its opposite vertex has bit mask \(7\), i.e. \(V=\{0,1,2\}\). Therefore
+There is exactly one such simplex in the selected filling. Its opposite vertex has bit mask \(7\), i.e. \(V=\{0,1,2\}\), recording its normal direction in the combinatorial link.
+
+Now realize \(D_p\) as a sufficiently small PL normal 2-sphere in a transverse 3-ball centered at \(p\). Only simplices containing \(e\) meet a sufficiently small such ball; each incident 2-simplex contributes one radial intersection point on \(D_p\). The selected filling has exactly one such coface. Hence
 \[
-C_{24}\cap D=\{\{0,1,2\}\}\pmod 2,
-\qquad
-C_{24}\cdot D=1\pmod 2.
+C_{24}\cdot D_p=1\pmod 2.
 \]
-Because \(\partial C_{24}=Z_{12}\) and \(D\) is disjoint from \(Z_{12}\), the mod-2 linking/intersection formula gives
+The direction of that point in the normal-link model is precisely the vertex \(\{0,1,2\}\).
+
+Since \(\partial C_{24}=Z_{12}\) and \(D_p\cap Z_{12}=\varnothing\), the mod-2 linking/intersection formula gives
 \[
-\boxed{\operatorname{lk}(Z_{12},D)
-      = C_{24}\cdot D
+\boxed{\operatorname{lk}(Z_{12},D_p)
+      = C_{24}\cdot D_p
       =1\pmod 2.}
 \]
 
-This is the chain-level certificate missing from T248: the odd linking is not inferred solely from the edge coefficient; the intersection point in the link sphere is explicitly identified.
+This is the chain-level local certificate: the odd linking is witnessed by the unique filling coface at the chosen edge. The abstract link is used as the normal-direction model; it is not incorrectly treated as a literal transverse intersection with every simplex in the unperturbed global realization.
 
 ## 4. Meridian character
 
-The link \(D\) is the standard PL normal sphere to an edge in the triangulated PL 4-sphere. Its complement is the standard unknotted \(S^2\)-complement, with
+The small normal sphere \(D_p\) is the standard unknotted PL \(S^2\subset S^4\). Its complement has
 \[
-\pi_1(S^4\setminus D)\cong\mathbb Z
+\pi_1(S^4\setminus D_p)\cong\mathbb Z
 \]
 generated by a meridian. The character sending that generator to \(-1\) evaluates on \(Z_{12}\) as
 \[
-\rho([Z_{12}])=(-1)^{\operatorname{lk}(Z_{12},D)}=-1.
+\rho([Z_{12}])=(-1)^{\operatorname{lk}(Z_{12},D_p)}=-1.
 \]
 Hence the restriction is exactly the T117 sign holonomy, and the associated double cover restricts to the connected 24-cycle already certified in T248.
 
@@ -78,15 +80,15 @@ The complement-group and meridian statements are standard PL/topological deducti
 **EXACT_CERTIFICATE**
 - Full chain equation \(\partial C_{24}=Z_{12}\) recomputed over \(\mathbb F_2\).
 - Exact normal link \(\Delta(B_4^\circ)\), face vector \((14,36,24)\).
-- Exact chain/link intersection consists of the single vertex \(\{0,1,2\}\) modulo two.
-- Linking parity equals one.
+- Exactly one filling 2-simplex contains the selected edge; its normal direction is \(\{0,1,2\}\).
+- The local transverse normal-slice intersection and linking parity equal one.
 
 **TOPOLOGICAL_DEDUCTION**
 - The standard unknotted \(S^2\) complement has fundamental group \(\mathbb Z\).
 - Its meridian sign character restricts to \(-1\) on \(Z_{12}\).
 
 **OPEN / NOT CLAIMED**
-- Localization of all T248 curvature support on \(D\).
+- Localization of all T248 curvature support on \(D_p\).
 - An \(S_6\)-invariant defect representative.
 - A world-sheet crosscap, Sagnotti mechanism, or anomaly-cancellation interpretation.
 - Any physical coupling to PSU or the continuum model.
