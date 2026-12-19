@@ -95,6 +95,23 @@ def signed_a5_pair_orbits():
     return orbit_partition(pairs, action)
 
 
+
+def signed_a5_antipodal_pair_orbit_audit():
+    """Return the orbit profile of the signed A5 action on Q6 square pairs."""
+    faces = q6_square_faces()
+    _tau, pairs = antipodal_pair_data(faces)
+    blocks = signed_a5_pair_orbits()
+    sizes = tuple(sorted(len(block) for block in blocks))
+    if sum(sizes) != len(pairs):
+        raise AssertionError("A5 pair orbits do not partition all Q6 antipodal pairs")
+    return {
+        "target_pair_count": len(pairs),
+        "target_pair_orbit_sizes": sizes,
+        "pair_stabilizer_orders": tuple(60 // size for size in sizes),
+        "orbit_partition_exact": True,
+    }
+
+
 def square_incidence_graph(faces):
     """Two Q6 squares are adjacent iff they share a 1-cell."""
     edge_to_faces = {}
