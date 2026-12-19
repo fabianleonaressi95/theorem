@@ -30,3 +30,12 @@ Reproduce:
 python -m pytest -q tests/test_q6_mobius_permutohedral_bridge.py
 python scripts/audits/q6_mobius_permutohedral_bridge.py
 ```
+
+## Boolean Möbius inversion (kept distinct from the strip cocycle)
+
+The same full Boolean lattice \(B_6\) has the incidence-algebra Möbius function
+\[
+\mu_{B_6}(A,B)=(-1)^{|B\setminus A|},\quad A\subseteq B.
+\]
+The T247 audit verifies the zeta–Möbius convolution on all \(3^6=729\) intervals. This is a third, combinatorial use of “Möbius”, distinct from both the T117 orientation holonomy and the arithmetic Möbius function on the divisibility/refinement poset.
+
