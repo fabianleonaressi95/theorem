@@ -116,7 +116,26 @@ The coordinate permutation also preserves:
 
 It therefore induces a graded automorphism of the AHK ring and fixes the standard ample class.
 
-## 5. Interpretation and exact scope
+## 5. Boolean-lattice Möbius inversion is a separate, exact layer
+
+The full Boolean lattice (B_6) also has its own incidence-algebra Möbius function:
+\[
+\mu_{B_6}(A,B)=(-1)^{|B\\setminus A|},\qquad A\subseteq B.
+\]
+For every interval (A\subseteq B), the audit checks the exact convolution identity
+\[
+\sum_{A\subseteq C\subseteq B}\mu_{B_6}(C,B)=\delta_{A,B}.
+\]
+There are (3^6=729) intervals, all checked using integer arithmetic. This inversion acts on subset-indexed data on the same Boolean poset whose proper part defines the braid fan.
+
+Keep three notions separate:
+- T117 Möbius strip: a topological orientation cocycle with holonomy (-1);
+- Boolean-lattice Möbius function: μ\(_{B_6}(A,B)=(-1)^{|B\\setminus A|}\);
+- arithmetic Möbius function μ\((n)\): the divisibility-poset function in the separate cubical-refinement audit.
+
+The shared word “Möbius” does not identify these structures. The Boolean incidence inversion is canonical for (B_6); an identification with the arithmetic refinement function requires an explicit order map, and an identification with the T117 orientation cocycle is not claimed.
+
+## 6. Interpretation and exact scope
 
 **Established (EXACT_CERTIFICATE):**
 1. the T117 dual six-cycle embeds as a subdivided cycle in the Boolean order complex;
