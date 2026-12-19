@@ -1,72 +1,70 @@
 # 600-cell boundary complex versus the Q6 2-skeleton
 
 **Date:** 2026-12-19  
-**Status:** preliminary computation record; reproducible implementation and CI certificate still pending  
-**Epistemic labels:** reported ranks: **NUMERIC (modular computation)**; rational-rank conclusions: **CONDITIONAL on the stated chain identities/connectivity and the reported modular ranks**; homology comparison: **CONDITIONAL**; explicit chain map: **OPEN**.
+**Status:** executable combinatorial audit added in PR #1538; strengthened local-incidence, orientation, and connectedness checks are awaiting the updated CI run.  
+**Epistemic labels:** cell counts and integer incidence identities: **EXACT_CERTIFICATE (programmatically asserted)**; modular ranks: **NUMERIC (over F_101)**; rational ranks and Betti numbers: **CONDITIONAL on modular rank lower bounds plus the explicit chain/connectivity upper bounds**; chain map: **OPEN**.
 
 ## 1. Scope
 
-This note records the boundary-chain comparison requested after the 600-cell / binary-icosahedral / Q6 incidence audit. It is deliberately separate from the permutation-module obstruction in PR #1534.
+This note compares two distinct complexes:
 
-The objects being compared are:
+1. the simplicial boundary complex of the 600-cell;
+2. the two-dimensional cubical skeleton of the 6-cube Q6.
 
-1. the simplicial boundary complex of the 600-cell, a triangulation of a 3-sphere;
-2. the 2-dimensional cubical skeleton of the 6-cube Q6.
+It does not identify either complex with the other and makes no PSU–Anti-Twin claim.
 
-This comparison does **not** identify either complex with the other, and it does not assert a PSU–Anti-Twin construction.
+## 2. 600-cell construction and incidence checks
 
-## 2. 600-cell boundary chain groups
+The 600-cell vertices are generated in the standard four-dimensional H4 root realization over Q(sqrt(5)). Adjacency is decided by the exact inner-product condition (v\cdot w=\varphi/2), where (\varphi=(1+\sqrt5)/2). The 1-skeleton is used to enumerate triangles and tetrahedral facets as cliques.
 
-The boundary of the 4-dimensional 600-cell has the following cell counts:
+The executable audit asserts the cell counts
 
 | Dimension | Cells |
 |---|---:|
-| 0 | 120 vertices |
-| 1 | 720 edges |
-| 2 | 1200 triangular faces |
-| 3 | 600 tetrahedral facets |
+| 0 | 120 |
+| 1 | 720 |
+| 2 | 1200 |
+| 3 | 600 |
 
-With oriented simplices, the boundary operators have dimensions
+It also checks the local incidence profile:
 
-- B1: 120 × 720,
-- B2: 720 × 1200,
-- B3: 1200 × 600.
+- every vertex has degree 12;
+- every edge belongs to 5 triangles and 5 tetrahedral facets;
+- every triangle belongs to exactly 2 tetrahedral facets;
+- every vertex belongs to 30 triangles and 20 tetrahedral facets;
+- every tetrahedral facet has 4 triangular faces.
 
-The preliminary exact-integer construction reported the chain identities
+The one-skeleton is checked for connectedness. These checks are stronger than matching only the global f-vector; they provide local regularity and connectivity checks for the generated incidence structure.
 
-\[
-B_1 B_2=0,\qquad B_2 B_3=0.
-\]
+## 3. Oriented boundary operators
 
-A modular Gaussian-elimination computation over F_101 reported ranks
+The boundary matrices have shapes
 
-\[
+- (B_1:120\times720),
+- (B_2:720\times1200),
+- (B_3:1200\times600).
+
+The vertices of each simplex are stored in increasing index order. The 3-simplex orientation is then chosen by the sign of the exact determinant of its four vertex vectors in R4, giving the orientation induced by the outward-oriented unit 3-sphere. The audit checks that each triangular face is incident to two tetrahedra with opposite induced signs.
+
+The simplicial boundary identities (B_1B_2=0) and (B_2B_3=0) are checked over the integers. The orientation check is separate from the formal ∂²=0 check and verifies cancellation across adjacent tetrahedral facets.
+
+## 4. Modular ranks and rational-rank deductions
+
+Sparse exact Gaussian elimination over F_101 reports
+
+[
 \operatorname{rank}_{\mathbb F_{101}}(B_1,B_2,B_3)=(119,601,599).
-\]
+]
 
-These are **not yet accompanied in this PR by executable code, a stored matrix certificate, or a CI run**. They must therefore be treated as reported computational results pending reproduction.
+A nonzero minor modulo 101 gives a lower bound for the corresponding rational rank. The upper bounds are now supported by executable connectivity and chain-identity checks:
 
-## 3. Rational-rank deduction, conditional on reproduction
+- connectedness of the 600-cell 1-skeleton gives (\operatorname{rank}_{\mathbb Q}(B_1)\le119);
+- (B_1B_2=0) gives (\operatorname{rank}_{\mathbb Q}(B_2)\le720-119=601);
+- (B_2B_3=0) gives (\operatorname{rank}_{\mathbb Q}(B_3)\le1200-601=599).
 
-If the reported modular ranks are reproduced, they give lower bounds on the corresponding rational ranks: a nonzero minor modulo 101 is also a nonzero integer minor.
+Thus, when the updated CI reproduces the modular ranks, the rational ranks follow exactly as ((119,601,599)). The resulting Betti numbers are ((1,0,0,1)). The modular computations remain numerical rank certificates; the rational conclusion is a theorem conditional on those lower bounds and the checked upper-bound hypotheses.
 
-The chain identities and connectedness give the matching upper bounds:
-
-- connectedness gives rank_Q(B1) ≤ 119;
-- im(B2) ⊆ ker(B1) gives rank_Q(B2) ≤ 720 − 119 = 601;
-- im(B3) ⊆ ker(B2) gives rank_Q(B3) ≤ 1200 − 601 = 599.
-
-Consequently, once the modular lower bounds and chain identities are independently reproduced, the rational ranks are exactly (119, 601, 599).
-
-The resulting Betti numbers are
-
-\[
-(b_0,b_1,b_2,b_3)=(1,0,0,1),
-\]
-
-as expected for a 3-sphere. This is a deduction from the stated ranks and chain identities, not a claim that CI has verified them.
-
-## 4. Q6 2-skeleton comparison
+## 5. Q6 2-skeleton
 
 For the standard cubical 2-skeleton of Q6:
 
@@ -76,51 +74,19 @@ For the standard cubical 2-skeleton of Q6:
 | 1 | 192 |
 | 2 | 240 |
 
-The previously established Q6 incidence coboundary matrices have dimensions
+The boundary matrices have shapes (64\times192) and (192\times240). The audit checks the Q6 1-skeleton is connected and verifies the integer chain identity (d_1d_2=0). Modular ranks over F_101 are ((63,129)).
 
-- δ0: 192 × 64, with rank 63;
-- δ1: 240 × 192, with rank 129;
+Connectedness gives (\operatorname{rank}_{\mathbb Q}(d_1)\le63); the chain identity then gives (\operatorname{rank}_{\mathbb Q}(d_2)\le192-63=129). Therefore, if the modular lower bounds are reproduced, the rational ranks are exactly ((63,129)), and the Betti numbers of the 2-skeleton are ((1,0,111)).
 
-and satisfy δ1 δ0 = 0. Over a field, the cohomology dimensions are therefore
+## 6. Comparison and limitations
 
-\[
-(b^0,b^1,b^2)=(64-63,\ 192-63-129,\ 240-129)=(1,0,111).
-\]
+The homology differs in degree two: the 600-cell boundary has (b_2=0), whereas the Q6 2-skeleton has (b_2=111). Consequently, the two complexes cannot be homotopy equivalent or chain-homotopy equivalent.
 
-Equivalently, the homology Betti numbers are (1,0,111), since homology and cohomology have the same dimensions over a field. In standard chain-boundary convention, the corresponding boundary matrices are the transposes of these incidence coboundaries (up to orientation conventions), with the same ranks.
+This does not rule out a non-invertible chain map, a weighted/equivariant linear intertwiner, an enlarged target complex, or a two-sheet construction with additional structure. No explicit family of chain maps (F_k) has been constructed; it remains **OPEN**. No PSU–Anti-Twin identification is claimed.
 
-The contrast is therefore the second homology: the 600-cell boundary has b2 = 0, while the Q6 2-skeleton has b2 = 111.
+## 7. Repository provenance
 
-## 5. What this rules out—and what it does not
-
-If the stated homology calculations are reproduced, the two complexes cannot be homotopy equivalent, and in particular cannot be related by a chain-homotopy equivalence between these exact chain complexes.
-
-This does **not** rule out:
-
-- a non-invertible chain map;
-- an incidence-preserving map after changing the target complex or adding cells;
-- a weighted or equivariant linear intertwiner that is not a chain equivalence;
-- a two-sheet construction with additional structure;
-- a PSU–Anti-Twin interpretation.
-
-No explicit family of maps F_k has been constructed here. The desired chain-map equations, written with standard chain-boundary operators on both complexes, remain open:
-
-\[
-\partial_k^{Q6}F_k=F_{k-1}B_k^{600}.
-\]
-
-For the 2-skeleton target, the degree-wise maps would have sizes F0: 64 × 120, F1: 192 × 720, and F2: 240 × 1200. A treatment of the source 3-chains must also specify the target degree-3 group (zero for the bare Q6 2-skeleton) and the compatibility equation in degree 3.
-
-## 6. Required next steps
-
-1. Add a reproducible exact construction of the 600-cell vertices, edges, triangles, and tetrahedra.
-2. Store or deterministically regenerate oriented boundary matrices B1, B2, B3.
-3. Test B1 B2 = 0 and B2 B3 = 0 over the integers.
-4. Reproduce the modular ranks over F_101 and provide nonzero-minor or equivalent rank certificates.
-5. Independently verify the Q6 incidence coboundary matrices and ranks in the same conventions.
-6. Only then implement a search for non-invertible chain maps F_k, with an explicit statement of coefficient field, equivariance constraints, and normalization.
-7. Run the relevant tests and CI; update the epistemic labels based on actual results.
-
-## 7. Relationship to PR #1534
-
-PR #1534 addresses the 600-cell / 2I / Q6 permutation-module and incidence-orbit obstruction. This note is a separate homological comparison. It does not duplicate or supersede that PR, and it does not claim that a graph-level or module-level obstruction is a chain-level obstruction.
+- PR #1536 records the initial homological comparison.
+- PR #1538 supplies the executable construction, integer boundary checks, modular elimination, local incidence checks, coherent orientation checks, and connectedness checks.
+- The updated CI run must pass before the strengthened implementation is marked CI-verified.
+- PR #1534 remains the separate permutation-module and incidence-orbit audit.

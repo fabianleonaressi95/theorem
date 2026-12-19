@@ -1,0 +1,33 @@
+name: GSR shell spectrum audit
+
+on:
+  pull_request:
+    paths:
+      - "research/golden_spheres_resonance_audit/**"
+      - "tests/test_gsr_shell_spectrum.py"
+      - ".github/workflows/gsr-shell-spectrum.yml"
+  push:
+    branches: [main]
+    paths:
+      - "research/golden_spheres_resonance_audit/**"
+      - "tests/test_gsr_shell_spectrum.py"
+      - ".github/workflows/gsr-shell-spectrum.yml"
+
+jobs:
+  gsr-shell-spectrum:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install symbolic audit dependency
+        run: python -m pip install sympy
+      - name: Run geometric, spectral, and exact Pellis tests
+        run: python -m unittest tests.test_gsr_shell_spectrum tests.test_pellis_gsr_exact_audit -v
+      - name: Run exact Pellis audit
+        run: python -m audits.pellis_gsr_exact_audit > /tmp/pellis-exact-audit.json
+      - name: Regenerate ten-level JSON/CSV
+        run: |
+          python -m research.golden_spheres_resonance_audit.gsr_shell_spectrum --output-dir /tmp/gsr-generated
+          python -m json.tool /tmp/gsr-generated/gsr_shell_spectrum.json > /dev/null

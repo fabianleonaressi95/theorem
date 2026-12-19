@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "status": "independent_benchmark_not_source_reconstruction",
+  "source_doi": "10.2139/ssrn.5473588",
+  "levels": 10,
+  "phi_decimal": "1.61803398874989484820458683437",
+  "source_table_Pn_sum_rounded": "219.300",
+  "source_table_claimed_target": "137.036",
+  "radius_rows_outside_rounding_tolerance": [
+    8,
+    9,
+    10
+  ],
+  "energy_level_dependence": "independent_of_n_for_fixed_m",
+  "energy_infinite_sum": "diverges_for_each_fixed_m",
+  "bounded_operator_expectation_upper_bound": "0.618033988749894848204586834366",
+  "negative_probability_block": true,
+  "physical_alpha_derivation": "OPEN",
+  "fourier_benchmark_p_zero": "1.59576912160573071175978423974",
+  "fourier_benchmark_p_first_root": "0.797884560802865355879892119869",
+  "classification": {
+    "radius_scaling_in_source": "SOURCE_CONFLICT",
+    "ten_shell_geometry": "EXACT_CONSTRUCTION",
+    "three_spectral_problems": "CONDITIONAL_STANDARD_BVP",
+    "ball_fourier_normalization": "EXACT_CONSTRUCTION",
+    "source_fourier_convention": "OPEN",
+    "physical_derivation_of_alpha": "OPEN"
+  }
+}
