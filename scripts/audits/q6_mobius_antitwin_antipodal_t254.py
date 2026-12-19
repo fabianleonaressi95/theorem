@@ -78,6 +78,13 @@ def audit():
     assert lifted_endpoint_after_one_loop == DECK_SHIFT
     assert lifted_endpoint_after_two_loops == 0
 
+    # Check closure under composition, so the 24 lifts really form a group.
+    lift_set = {item[1] for item in lifts}
+    for _ba1, left, _s1, _o1, _b1 in lifts:
+        for _ba2, right, _s2, _o2, _b2 in lifts:
+            composed = tuple(left[right[j]] for j in range(COVER_N))
+            assert composed in lift_set
+
     # Intrinsic antipode on Z12: opposite points are six steps apart.
     antipode = tuple((j + ANTIPODAL_SHIFT) % BASE_N for j in range(BASE_N))
     assert all(antipode[antipode[j]] == j for j in range(BASE_N))
