@@ -9,6 +9,25 @@ on:
       - "tests/test_q6_qat_antipodal_phase_response.py"
       - "tests/test_q6_psu_antitwin_connection_audit.py"
       - "docs/research/QAT_Q6_PSU_ANTIPODAL_PHASE_RESPONSE.md"
+      - "scripts/audits/q6_qat_response_operator.py"
+      - "tests/test_q6_qat_response_operator.py"
+      - "docs/research/Q6_QAT_RESPONSE_OPERATOR.md"
+      - "scripts/audits/q6_qat_antipodal_robustness.py"
+      - "tests/test_q6_qat_antipodal_robustness.py"
+      - "docs/research/QAT_Q6_PSU_ANTIPODAL_ROBUSTNESS.md"
+      - "scripts/audits/q6_qat_cap_coherence_selection.py"
+      - "tests/test_q6_qat_cap_coherence_selection.py"
+      - "docs/research/Q6_QAT_CAP_COHERENCE_SELECTION.md"
+      - "scripts/audits/q6_qat_cap_groundstate_throat.py"
+      - "tests/test_q6_qat_cap_groundstate_throat.py"
+      - "docs/research/Q6_QAT_CAP_GROUNDSTATE_THROAT.md"
+      - "scripts/audits/q6_qat_throat_sign_reversal.py"
+      - "tests/test_q6_qat_throat_sign_reversal.py"
+      - "docs/research/Q6_QAT_THROAT_SIGN_REVERSAL.md"
+      - "scripts/audit_rgs_q6_equator_triplets.py"
+      - "tests/test_audit_rgs_q6_equator_triplets.py"
+      - "docs/research/Q6_RGS_EQUATOR_TRIPLETS_AUDIT.md"
+      - "docs/research/Q6_RGS_EQUATOR_TRIPLETS_AUDIT.json"
       - "scripts/audits/q6_qat_antipodal_robustness.py"
       - "tests/test_q6_qat_antipodal_robustness.py"
       - "docs/research/QAT_Q6_PSU_ANTIPODAL_ROBUSTNESS.md"
@@ -16,10 +35,17 @@ on:
   push:
     branches: [main, research/q6-psu-antitwin-mainline-ci-2026-12-19]
     paths:
+      - "scripts/audit_rgs_q6_equator_triplets.py"
+      - "tests/test_audit_rgs_q6_equator_triplets.py"
+      - "docs/research/Q6_RGS_EQUATOR_TRIPLETS_AUDIT.md"
+      - "docs/research/Q6_RGS_EQUATOR_TRIPLETS_AUDIT.json"
       - "scripts/audits/q6_qat_antipodal_phase_response.py"
       - "tests/test_q6_qat_antipodal_phase_response.py"
       - "tests/test_q6_psu_antitwin_connection_audit.py"
       - "docs/research/QAT_Q6_PSU_ANTIPODAL_PHASE_RESPONSE.md"
+      - "scripts/audits/q6_qat_cap_coherence_selection.py"
+      - "tests/test_q6_qat_cap_coherence_selection.py"
+      - "docs/research/Q6_QAT_CAP_COHERENCE_SELECTION.md"
       - ".github/workflows/q6-qat-antipodal-phase-response.yml"
 
 jobs:
@@ -31,6 +57,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install --upgrade pip numpy scipy pytest
+      - run: python -m pytest -q tests/test_audit_rgs_q6_equator_triplets.py
+      - run: pytest -q tests/test_q6_qat_antipodal_phase_response.py tests/test_q6_qat_antipodal_robustness.py tests/test_q6_qat_response_operator.py tests/test_q6_qat_cap_coherence_selection.py tests/test_q6_qat_cap_groundstate_throat.py tests/test_q6_qat_throat_sign_reversal.py
+      - run: python scripts/audits/q6_qat_antipodal_phase_response.py --output q6_qat_antipodal_phase_response.json
+      - run: python scripts/audits/q6_qat_antipodal_robustness.py > q6_qat_antipodal_robustness.json
+      - run: python scripts/audits/q6_qat_response_operator.py --output q6_qat_response_operator.json
+      - run: python scripts/audits/q6_qat_cap_coherence_selection.py --output q6_qat_cap_coherence_selection.json
+      - run: python scripts/audits/q6_qat_cap_groundstate_throat.py --output q6_qat_cap_groundstate_throat.json
+      - run: python scripts/audits/q6_qat_throat_sign_reversal.py --output q6_qat_throat_sign_reversal.json
       - run: pytest -q tests/test_q6_qat_antipodal_phase_response.py
       - run: pytest -q tests/test_q6_psu_antitwin_connection_audit.py
       - run: python scripts/audits/q6_psu_antitwin_connection_audit.py
@@ -43,3 +77,7 @@ jobs:
           path: |
             q6_qat_antipodal_phase_response.json
             q6_qat_antipodal_robustness.json
+            q6_qat_response_operator.json
+            q6_qat_cap_coherence_selection.json
+            q6_qat_cap_groundstate_throat.json
+            q6_qat_throat_sign_reversal.json

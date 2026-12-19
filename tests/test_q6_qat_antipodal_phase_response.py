@@ -1,3 +1,4 @@
+import pytest
 import sys
 from pathlib import Path
 import numpy as np
@@ -47,6 +48,42 @@ def test_susceptibility_is_finite_and_not_assumed_nonzero():
         assert np.isfinite(model.cap_susceptibility(t))
 
 
+
+def test_q6_equator_feec_m1_is_antipodally_invariant():
+    from scripts.audit_rgs_q6_equator_triplets import (
+        assemble_intrinsic_q6_m1, build_equator_data,
+    )
+    states = np.array([[((v >> k) & 1) for k in range(6)] for v in range(64)], dtype=int)
+    edges = np.array([
+        (v, v ^ (1 << k), k)
+        for v in range(64) for k in range(6) if v < (v ^ (1 << k))
+    ], dtype=int)
+    data = build_equator_data(states, edges)
+    M1 = assemble_intrinsic_q6_m1(states, edges)
+    p, s = data["antipode_edge_permutation"], data["antipode_edge_sign"]
+    R = np.zeros((192, 192))
+    R[np.arange(192), p] = s
+    assert np.linalg.eigvalsh(M1).min() > 0
+    assert np.max(np.abs(R.T @ M1 @ R - M1)) < 1e-13
+
+
+def test_q6_equator_feec_m1_has_only_cross_side_interface_coupling():
+    from scripts.audit_rgs_q6_equator_triplets import (
+        assemble_intrinsic_q6_m1, build_equator_data,
+    )
+    states = np.array([[((v >> k) & 1) for k in range(6)] for v in range(64)], dtype=int)
+    edges = np.array([
+        (v, v ^ (1 << k), k)
+        for v in range(64) for k in range(6) if v < (v ^ (1 << k))
+    ], dtype=int)
+    data = build_equator_data(states, edges)
+    M1 = assemble_intrinsic_q6_m1(states, edges)
+    lo, hi = data["lower_edges"], data["upper_edges"]
+    assert np.max(np.abs(M1[np.ix_(lo, lo)] - (5/3)*np.eye(60))) < 1e-13
+    assert np.max(np.abs(M1[np.ix_(hi, hi)] - (5/3)*np.eye(60))) < 1e-13
+    cross = M1[np.ix_(lo, hi)]
+    assert np.count_nonzero(cross) == 180
+    assert np.max(np.abs(cross)) == pytest.approx(1/6)
 # PSU--Anti-Twin signed antipodal connection regression tests.
 import q6_psu_antitwin_connection_audit as anti_twin
 
