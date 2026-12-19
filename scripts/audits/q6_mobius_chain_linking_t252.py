@@ -121,11 +121,11 @@ def audit():
         },
         "chain_level_intersection": {
             "C24_simplices_containing_selected_edge": len(incident),
-            "opposite_link_vertices_with_multiplicity": intersection_points,
-            "intersection_chain_support_masks_mod2": intersection_support,
-            "intersection_number_C24_dot_D_mod2": intersection_number_mod2,
+            "normal_link_direction_vertices_with_multiplicity": intersection_points,
+            "normal_link_direction_support_masks_mod2": intersection_support,
+            "transverse_normal_slice_intersection_number_mod2": intersection_number_mod2,
             "linking_number_Z12_D_mod2": intersection_number_mod2,
-            "intersection_formula": "lk(Z12,D) = C24 · D mod 2, since boundary(C24)=Z12 and D is disjoint from Z12",
+            "intersection_formula": "lk(Z12,D_p) = C24 · D_p mod 2; in a sufficiently small transverse normal slice, only 2-simplices containing e meet the sphere",
             "boundary_edge_coefficient_mod2": 1
         },
         "topological_deduction": {
