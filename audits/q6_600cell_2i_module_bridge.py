@@ -1,5 +1,17 @@
-"""Exact finite-group audit of the 600-cell/2I and Q6 antipodal-pair actions."""
+"""Exact finite-group audit of the 600-cell/2I and Q6 antipodal-pair actions.
+
+Supports both module execution (python -m audits.q6_600cell_2i_module_bridge)
+and direct execution from the repository root.
+"""
+from pathlib import Path
+import sys
 from itertools import product
+
+# Direct execution sets sys.path[0] to audits/, not the repository root.
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
 from audits.dodeca_icosa_q6_equivariance_obstruction import signed_a5_antipodal_pair_orbit_audit
 
 def mat_mul(a, b):
