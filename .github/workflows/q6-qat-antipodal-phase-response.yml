@@ -4,7 +4,10 @@ on:
   pull_request:
     paths:
       - "scripts/audits/q6_qat_antipodal_phase_response.py"
+      - "scripts/audits/q6_psu_antitwin_connection_audit.py"
+      - "tests/test_q6_psu_antitwin_connection_audit.py"
       - "tests/test_q6_qat_antipodal_phase_response.py"
+      - "tests/test_q6_psu_antitwin_connection_audit.py"
       - "docs/research/QAT_Q6_PSU_ANTIPODAL_PHASE_RESPONSE.md"
       - "scripts/audits/q6_qat_response_operator.py"
       - "tests/test_q6_qat_response_operator.py"
@@ -25,9 +28,12 @@ on:
       - "tests/test_audit_rgs_q6_equator_triplets.py"
       - "docs/research/Q6_RGS_EQUATOR_TRIPLETS_AUDIT.md"
       - "docs/research/Q6_RGS_EQUATOR_TRIPLETS_AUDIT.json"
+      - "scripts/audits/q6_qat_antipodal_robustness.py"
+      - "tests/test_q6_qat_antipodal_robustness.py"
+      - "docs/research/QAT_Q6_PSU_ANTIPODAL_ROBUSTNESS.md"
       - ".github/workflows/q6-qat-antipodal-phase-response.yml"
   push:
-    branches: [main]
+    branches: [main, research/q6-psu-antitwin-mainline-ci-2026-12-19]
     paths:
       - "scripts/audit_rgs_q6_equator_triplets.py"
       - "tests/test_audit_rgs_q6_equator_triplets.py"
@@ -35,6 +41,7 @@ on:
       - "docs/research/Q6_RGS_EQUATOR_TRIPLETS_AUDIT.json"
       - "scripts/audits/q6_qat_antipodal_phase_response.py"
       - "tests/test_q6_qat_antipodal_phase_response.py"
+      - "tests/test_q6_psu_antitwin_connection_audit.py"
       - "docs/research/QAT_Q6_PSU_ANTIPODAL_PHASE_RESPONSE.md"
       - "scripts/audits/q6_qat_cap_coherence_selection.py"
       - "tests/test_q6_qat_cap_coherence_selection.py"
@@ -58,6 +65,12 @@ jobs:
       - run: python scripts/audits/q6_qat_cap_coherence_selection.py --output q6_qat_cap_coherence_selection.json
       - run: python scripts/audits/q6_qat_cap_groundstate_throat.py --output q6_qat_cap_groundstate_throat.json
       - run: python scripts/audits/q6_qat_throat_sign_reversal.py --output q6_qat_throat_sign_reversal.json
+      - run: pytest -q tests/test_q6_qat_antipodal_phase_response.py
+      - run: pytest -q tests/test_q6_psu_antitwin_connection_audit.py
+      - run: python scripts/audits/q6_psu_antitwin_connection_audit.py
+      - run: pytest -q tests/test_q6_qat_antipodal_phase_response.py tests/test_q6_qat_antipodal_robustness.py
+      - run: python scripts/audits/q6_qat_antipodal_phase_response.py --output q6_qat_antipodal_phase_response.json
+      - run: python scripts/audits/q6_qat_antipodal_robustness.py > q6_qat_antipodal_robustness.json
       - uses: actions/upload-artifact@v4
         with:
           name: q6-qat-antipodal-phase-response-audits

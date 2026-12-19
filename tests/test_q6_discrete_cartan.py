@@ -2,7 +2,8 @@ import numpy as np
 
 from src.q6_discrete_cartan import (
     cartan_bianchi_identities_report, cartan_bianchi_residuals,
-    cartan_connection)
+    cartan_connection,
+)
 
 
 def test_cartan_bianchi_residuals_machine_precision():
@@ -14,11 +15,11 @@ def test_cartan_bianchi_residuals_machine_precision():
 
 def test_cartan_connection_covers_all_directed_edges():
     data = cartan_connection()
-    assert len(data["links"]) == 384  # 192 undirected edges, both dirs
+    assert len(data["links"]) == 384
 
 
 def test_report_classification_honest():
     rep = cartan_bianchi_identities_report()
     assert rep["status"] == "NUMERIC_LATTICE_CARTAN_STRUCTURE"
-    assert "OPEN" in str(rep["open_items"])
+    assert all(item.startswith("OPEN:") for item in rep["open_items"])
     assert rep["bianchi"]["rotation_max"] < 1e-10
