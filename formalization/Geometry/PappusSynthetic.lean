@@ -1,0 +1,425 @@
+import Mathlib
+
+universe u v
+
+/-
+  PAPPUS — FONDAZIONE SINTETICA
+  Configurazione standard e costruzioni canoniche.
+  Stato del teorema: OPEN.
+-/
+
+structure ProjectiveIncidence where
+  Point : Type u
+  Line : Type v
+  Inc : Point → Line → Prop
+
+namespace ProjectiveIncidence
+
+variable (G : ProjectiveIncidence.{u, v})
+
+def JoinExists : Prop :=
+  ∀ A B : G.Point, A ≠ B →
+    ∃ l : G.Line, G.Inc A l ∧ G.Inc B l
+
+def JoinUnique : Prop :=
+  ∀ A B : G.Point, A ≠ B →
+    ∀ l m : G.Line,
+      G.Inc A l → G.Inc B l →
+      G.Inc A m → G.Inc B m →
+      l = m
+
+def MeetExists : Prop :=
+  ∀ l m : G.Line, l ≠ m →
+    ∃ P : G.Point, G.Inc P l ∧ G.Inc P m
+
+def MeetUnique : Prop :=
+  ∀ l m : G.Line, l ≠ m →
+    ∀ P Q : G.Point,
+      G.Inc P l → G.Inc P m →
+      G.Inc Q l → G.Inc Q m →
+      P = Q
+
+def Nondegenerate : Prop :=
+  ∃ A B C D : G.Point,
+    A ≠ B ∧ A ≠ C ∧ A ≠ D ∧
+    B ≠ C ∧ B ≠ D ∧ C ≠ D ∧
+    ∀ line : G.Line,
+      ¬ (G.Inc A line ∧ G.Inc B line ∧ G.Inc C line) ∧
+      ¬ (G.Inc A line ∧ G.Inc B line ∧ G.Inc D line) ∧
+      ¬ (G.Inc A line ∧ G.Inc C line ∧ G.Inc D line) ∧
+      ¬ (G.Inc B line ∧ G.Inc C line ∧ G.Inc D line)
+
+def ProjectivePlane : Prop :=
+  G.JoinExists ∧ G.JoinUnique ∧
+  G.MeetExists ∧ G.MeetUnique ∧ G.Nondegenerate
+
+noncomputable def joinLine
+    (hJoin : G.JoinExists)
+    (A B : G.Point)
+    (hAB : A ≠ B) : G.Line :=
+  Classical.choose (hJoin A B hAB)
+
+theorem joinLine_left
+    (hJoin : G.JoinExists)
+    (A B : G.Point)
+    (hAB : A ≠ B) :
+    G.Inc A (joinLine G hJoin A B hAB) :=
+  (Classical.choose_spec (hJoin A B hAB)).1
+
+theorem joinLine_right
+    (hJoin : G.JoinExists)
+    (A B : G.Point)
+    (hAB : A ≠ B) :
+    G.Inc B (joinLine G hJoin A B hAB) :=
+  (Classical.choose_spec (hJoin A B hAB)).2
+
+noncomputable def meetPoint
+    (hMeet : G.MeetExists)
+    (l m : G.Line)
+    (hlm : l ≠ m) : G.Point :=
+  Classical.choose (hMeet l m hlm)
+
+theorem meetPoint_left
+    (hMeet : G.MeetExists)
+    (l m : G.Line)
+    (hlm : l ≠ m) :
+    G.Inc (meetPoint G hMeet l m hlm) l :=
+  (Classical.choose_spec (hMeet l m hlm)).1
+
+theorem meetPoint_right
+    (hMeet : G.MeetExists)
+    (l m : G.Line)
+    (hlm : l ≠ m) :
+    G.Inc (meetPoint G hMeet l m hlm) m :=
+  (Classical.choose_spec (hMeet l m hlm)).2
+
+end ProjectiveIncidence
+
+/-- Dati di base della configurazione standard di Pappo. -/
+structure PappusBase (G : ProjectiveIncidence.{u, v}) where
+  A : G.Point
+  B : G.Point
+  C : G.Point
+  Aprime : G.Point
+  Bprime : G.Point
+  Cprime : G.Point
+
+  l : G.Line
+  m : G.Line
+  base_distinct : l ≠ m
+
+  A_on_l : G.Inc A l
+  B_on_l : G.Inc B l
+  C_on_l : G.Inc C l
+
+  Aprime_on_m : G.Inc Aprime m
+  Bprime_on_m : G.Inc Bprime m
+  Cprime_on_m : G.Inc Cprime m
+
+  A_ne_B : A ≠ B
+  A_ne_C : A ≠ C
+  B_ne_C : B ≠ C
+
+  Aprime_ne_Bprime : Aprime ≠ Bprime
+  Aprime_ne_Cprime : Aprime ≠ Cprime
+  Bprime_ne_Cprime : Bprime ≠ Cprime
+
+  A_ne_Aprime : A ≠ Aprime
+  A_ne_Bprime : A ≠ Bprime
+  A_ne_Cprime : A ≠ Cprime
+  B_ne_Aprime : B ≠ Aprime
+  B_ne_Bprime : B ≠ Bprime
+  B_ne_Cprime : B ≠ Cprime
+  C_ne_Aprime : C ≠ Aprime
+  C_ne_Bprime : C ≠ Bprime
+  C_ne_Cprime : C ≠ Cprime
+
+namespace PappusBase
+
+variable {G : ProjectiveIncidence.{u, v}}
+
+/-- Le sei coppie di punti sono distinte: la configurazione è genuinamente a sei punti. -/
+theorem sixPointsPairwiseDistinct (cfg : PappusBase G) :
+    cfg.A ≠ cfg.B ∧ cfg.A ≠ cfg.C ∧ cfg.A ≠ cfg.Aprime ∧
+    cfg.A ≠ cfg.Bprime ∧ cfg.A ≠ cfg.Cprime ∧
+    cfg.B ≠ cfg.C ∧ cfg.B ≠ cfg.Aprime ∧
+    cfg.B ≠ cfg.Bprime ∧ cfg.B ≠ cfg.Cprime ∧
+    cfg.C ≠ cfg.Aprime ∧ cfg.C ≠ cfg.Bprime ∧
+    cfg.C ≠ cfg.Cprime ∧
+    cfg.Aprime ≠ cfg.Bprime ∧
+    cfg.Aprime ≠ cfg.Cprime ∧
+    cfg.Bprime ≠ cfg.Cprime := by
+  exact ⟨cfg.A_ne_B, cfg.A_ne_C, cfg.A_ne_Aprime,
+    cfg.A_ne_Bprime, cfg.A_ne_Cprime,
+    cfg.B_ne_C, cfg.B_ne_Aprime, cfg.B_ne_Bprime,
+    cfg.B_ne_Cprime, cfg.C_ne_Aprime, cfg.C_ne_Bprime,
+    cfg.C_ne_Cprime, cfg.Aprime_ne_Bprime,
+    cfg.Aprime_ne_Cprime, cfg.Bprime_ne_Cprime⟩
+
+namespace PappusBase
+
+variable {G : ProjectiveIncidence.{u, v}}
+
+noncomputable def ABprimeLine
+    (cfg : PappusBase G)
+    (hJoin : G.JoinExists) : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin
+    cfg.A cfg.Bprime cfg.A_ne_Bprime
+
+noncomputable def AprimeBLine
+    (cfg : PappusBase G)
+    (hJoin : G.JoinExists) : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin
+    cfg.Aprime cfg.B cfg.B_ne_Aprime.symm
+
+noncomputable def ACprimeLine
+    (cfg : PappusBase G)
+    (hJoin : G.JoinExists) : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin
+    cfg.A cfg.Cprime cfg.A_ne_Cprime
+
+noncomputable def AprimeCLine
+    (cfg : PappusBase G)
+    (hJoin : G.JoinExists) : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin
+    cfg.Aprime cfg.C cfg.C_ne_Aprime.symm
+
+noncomputable def BCprimeLine
+    (cfg : PappusBase G)
+    (hJoin : G.JoinExists) : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin
+    cfg.B cfg.Cprime cfg.B_ne_Cprime
+
+noncomputable def BprimeCLine
+    (cfg : PappusBase G)
+    (hJoin : G.JoinExists) : G.Line :=
+  ProjectiveIncidence.joinLine G hJoin
+    cfg.Bprime cfg.C cfg.C_ne_Bprime.symm
+
+theorem ABprimeLine_left
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.A (cfg.ABprimeLine hJoin) :=
+  ProjectiveIncidence.joinLine_left G hJoin
+    cfg.A cfg.Bprime cfg.A_ne_Bprime
+
+theorem ABprimeLine_right
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.Bprime (cfg.ABprimeLine hJoin) :=
+  ProjectiveIncidence.joinLine_right G hJoin
+    cfg.A cfg.Bprime cfg.A_ne_Bprime
+
+theorem AprimeBLine_left
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.Aprime (cfg.AprimeBLine hJoin) :=
+  ProjectiveIncidence.joinLine_left G hJoin
+    cfg.Aprime cfg.B cfg.B_ne_Aprime.symm
+
+theorem AprimeBLine_right
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.B (cfg.AprimeBLine hJoin) :=
+  ProjectiveIncidence.joinLine_right G hJoin
+    cfg.Aprime cfg.B cfg.B_ne_Aprime.symm
+
+theorem ACprimeLine_left
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.A (cfg.ACprimeLine hJoin) :=
+  ProjectiveIncidence.joinLine_left G hJoin
+    cfg.A cfg.Cprime cfg.A_ne_Cprime
+
+theorem ACprimeLine_right
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.Cprime (cfg.ACprimeLine hJoin) :=
+  ProjectiveIncidence.joinLine_right G hJoin
+    cfg.A cfg.Cprime cfg.A_ne_Cprime
+
+theorem AprimeCLine_left
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.Aprime (cfg.AprimeCLine hJoin) :=
+  ProjectiveIncidence.joinLine_left G hJoin
+    cfg.Aprime cfg.C cfg.C_ne_Aprime.symm
+
+theorem AprimeCLine_right
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.C (cfg.AprimeCLine hJoin) :=
+  ProjectiveIncidence.joinLine_right G hJoin
+    cfg.Aprime cfg.C cfg.C_ne_Aprime.symm
+
+theorem BCprimeLine_left
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.B (cfg.BCprimeLine hJoin) :=
+  ProjectiveIncidence.joinLine_left G hJoin
+    cfg.B cfg.Cprime cfg.B_ne_Cprime
+
+theorem BCprimeLine_right
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.Cprime (cfg.BCprimeLine hJoin) :=
+  ProjectiveIncidence.joinLine_right G hJoin
+    cfg.B cfg.Cprime cfg.B_ne_Cprime
+
+theorem BprimeCLine_left
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.Bprime (cfg.BprimeCLine hJoin) :=
+  ProjectiveIncidence.joinLine_left G hJoin
+    cfg.Bprime cfg.C cfg.C_ne_Bprime.symm
+
+theorem BprimeCLine_right
+    (cfg : PappusBase G) (hJoin : G.JoinExists) :
+    G.Inc cfg.C (cfg.BprimeCLine hJoin) :=
+  ProjectiveIncidence.joinLine_right G hJoin
+    cfg.Bprime cfg.C cfg.C_ne_Bprime.symm
+
+end PappusBase
+
+/-! =========================================================
+    PAPPUS — CONFIGURAZIONE CANONICA E ASSIOMA AGGIUNTIVO
+========================================================= -/
+
+namespace PappusConfiguration
+
+variable {G : ProjectiveIncidence.{u, v}}
+
+/--
+Configurazione di Pappo non degenere rispetto alle sei rette
+di congiungimento.
+
+Le disuguaglianze fra rette sono ipotesi esplicite: non vengono
+dedotte automaticamente dalla sola distinzione dei sei punti.
+-/
+structure Data
+    (G : ProjectiveIncidence.{u, v})
+    (hJoin : G.JoinExists) where
+
+  base : PappusBase G
+
+  ABprime_ne_AprimeB :
+    base.ABprimeLine hJoin ≠ base.AprimeBLine hJoin
+
+  ACprime_ne_AprimeC :
+    base.ACprimeLine hJoin ≠ base.AprimeCLine hJoin
+
+  BCprime_ne_BprimeC :
+    base.BCprimeLine hJoin ≠ base.BprimeCLine hJoin
+
+variable {hJoin : G.JoinExists}
+
+/-- Primo punto canonico: AB' ∩ A'B. -/
+noncomputable def X
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) : G.Point :=
+  ProjectiveIncidence.meetPoint G hMeet
+    (cfg.base.ABprimeLine hJoin)
+    (cfg.base.AprimeBLine hJoin)
+    cfg.ABprime_ne_AprimeB
+
+/-- Secondo punto canonico: AC' ∩ A'C. -/
+noncomputable def Y
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) : G.Point :=
+  ProjectiveIncidence.meetPoint G hMeet
+    (cfg.base.ACprimeLine hJoin)
+    (cfg.base.AprimeCLine hJoin)
+    cfg.ACprime_ne_AprimeC
+
+/-- Terzo punto canonico: BC' ∩ B'C. -/
+noncomputable def Z
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) : G.Point :=
+  ProjectiveIncidence.meetPoint G hMeet
+    (cfg.base.BCprimeLine hJoin)
+    (cfg.base.BprimeCLine hJoin)
+    cfg.BCprime_ne_BprimeC
+
+/-- Incidenza di X sulla retta AB'. -/
+theorem X_on_ABprime
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) :
+    G.Inc (X cfg hMeet) (cfg.base.ABprimeLine hJoin) :=
+  ProjectiveIncidence.meetPoint_left G hMeet
+    _ _ cfg.ABprime_ne_AprimeB
+
+/-- Incidenza di X sulla retta A'B. -/
+theorem X_on_AprimeB
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) :
+    G.Inc (X cfg hMeet) (cfg.base.AprimeBLine hJoin) :=
+  ProjectiveIncidence.meetPoint_right G hMeet
+    _ _ cfg.ABprime_ne_AprimeB
+
+/-- Incidenza di Y sulla retta AC'. -/
+theorem Y_on_ACprime
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) :
+    G.Inc (Y cfg hMeet) (cfg.base.ACprimeLine hJoin) :=
+  ProjectiveIncidence.meetPoint_left G hMeet
+    _ _ cfg.ACprime_ne_AprimeC
+
+/-- Incidenza di Y sulla retta A'C. -/
+theorem Y_on_AprimeC
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) :
+    G.Inc (Y cfg hMeet) (cfg.base.AprimeCLine hJoin) :=
+  ProjectiveIncidence.meetPoint_right G hMeet
+    _ _ cfg.ACprime_ne_AprimeC
+
+/-- Incidenza di Z sulla retta BC'. -/
+theorem Z_on_BCprime
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) :
+    G.Inc (Z cfg hMeet) (cfg.base.BCprimeLine hJoin) :=
+  ProjectiveIncidence.meetPoint_left G hMeet
+    _ _ cfg.BCprime_ne_BprimeC
+
+/-- Incidenza di Z sulla retta B'C. -/
+theorem Z_on_BprimeC
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) :
+    G.Inc (Z cfg hMeet) (cfg.base.BprimeCLine hJoin) :=
+  ProjectiveIncidence.meetPoint_right G hMeet
+    _ _ cfg.BCprime_ne_BprimeC
+
+/-- I tre punti canonici sono collineari. -/
+def Collinear
+    (cfg : Data G hJoin)
+    (hMeet : G.MeetExists) : Prop :=
+  ∃ n : G.Line,
+    G.Inc (X cfg hMeet) n ∧
+    G.Inc (Y cfg hMeet) n ∧
+    G.Inc (Z cfg hMeet) n
+
+end PappusConfiguration
+
+namespace ProjectiveIncidence
+
+/--
+Proprietà di Pappo: è un'assunzione aggiuntiva rispetto
+agli assiomi di piano proiettivo.
+-/
+def PappusTheorem
+    (G : ProjectiveIncidence.{u, v}) : Prop :=
+  ∀ (hJoin : G.JoinExists),
+    ∀ (hMeet : G.MeetExists),
+      ∀ cfg : PappusConfiguration.Data G hJoin,
+        PappusConfiguration.Collinear cfg hMeet
+
+/--
+Un piano proiettivo pappiano: struttura di piano proiettivo
+più la proprietà di Pappo.
+-/
+structure PappianProjectivePlane
+    (G : ProjectiveIncidence.{u, v}) where
+
+  projective : G.ProjectivePlane
+
+  pappus : G.PappusTheorem
+
+/-- Pappo si applica direttamente a una configurazione valida. -/
+theorem pappus_collinearity
+    (G : ProjectiveIncidence.{u, v})
+    (P : PappianProjectivePlane G)
+    (hJoin : G.JoinExists)
+    (hMeet : G.MeetExists)
+    (cfg : PappusConfiguration.Data G hJoin) :
+    PappusConfiguration.Collinear cfg hMeet :=
+  P.pappus hJoin hMeet cfg
+
+end ProjectiveIncidence
