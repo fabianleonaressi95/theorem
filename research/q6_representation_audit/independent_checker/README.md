@@ -10,8 +10,8 @@ Webb's `reps.g`, MeatAxe, or the original Hom-space construction.
 2. Computes its rank using standalone Gaussian elimination over GF(2).
 3. Reads independently supplied generator matrices for the source module
    `W36` and target module `U_L tensor U_R`.
-4. Checks, generator by generator, the exact identity
-   `P * rho_W(g) = rho_U(g) * P` over GF(2).
+4. Checks, generator by generator, the exact row-action identity
+   `rho_W(g) * P = P * rho_U(g)` over GF(2).
 5. Emits a JSON report with hashes of both inputs and per-generator results.
 
 The checker verifies a supplied certificate. It does not construct either
@@ -57,8 +57,10 @@ independent of GAP and Webb's representation routines. The archived matrix
 has been parsed independently: 1,296 GF(2) entries and rank 36. Unit tests
 cover parsing/matrix arithmetic and a synthetic identity-intertwiner case.
 
-The repository does not yet archive the four 36 x 36 source/target generator
-matrix pairs used in the original GAP check, reconstructed independently.
-Until those pinned inputs are supplied and the actual four equations pass,
-this project must not report an independent PASS for the Q6 tensor
-isomorphism.
+The pinned input bundle `data/Q6_REP_001_generators.json` transcribes the
+four `W36`, `UL`, and `UR` generator matrices printed in `gen.g.txt` on
+`main` (Git blob SHA `d94c7b53fbe87efd20369c27ebb1914f87e5cfc8`). The target matrices are formed as
+`UL[i] tensor UR[i]`. This is a separate Python arithmetic replay of the
+archived GAP data, **not** an independent reconstruction of the underlying
+representations. The exact row-action equations are checked using the
+archived intertwiner `P`; the provenance limitation remains explicit.
