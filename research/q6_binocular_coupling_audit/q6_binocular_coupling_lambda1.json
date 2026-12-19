@@ -1,0 +1,59 @@
+{
+  "status": "NUMERIC",
+  "model": "H_lambda = L_hamming(Q6) + lambda * P_eq; lambda=1",
+  "state_encoding": "index(l,r)=l+8*r; l,r in F_2^3",
+  "diagonal_indices": [0,9,18,27,36,45,54,63],
+  "partition_cardinalities": {"reference":1,"left_only":7,"right_only":7,"mixed":49},
+  "matrix_dimension": [64,64],
+  "matrix_sha256_canonical_integer_json": "c26582a7ad0df55544aac211c4d87519b2c40c9435768242bd485a9dc0ee079b",
+  "full_spectrum": [
+    {"eigenvalue":0.108282468,"multiplicity":1},
+    {"eigenvalue":2.0,"multiplicity":3},
+    {"eigenvalue":2.214739135,"multiplicity":3},
+    {"eigenvalue":4.0,"multiplicity":11},
+    {"eigenvalue":4.343997948,"multiplicity":1},
+    {"eigenvalue":4.438447187,"multiplicity":3},
+    {"eigenvalue":6.0,"multiplicity":16},
+    {"eigenvalue":6.492309484,"multiplicity":3},
+    {"eigenvalue":7.0,"multiplicity":1},
+    {"eigenvalue":8.0,"multiplicity":11},
+    {"eigenvalue":8.401219053,"multiplicity":1},
+    {"eigenvalue":8.561552813,"multiplicity":3},
+    {"eigenvalue":10.0,"multiplicity":3},
+    {"eigenvalue":10.292951381,"multiplicity":3},
+    {"eigenvalue":12.146500531,"multiplicity":1}
+  ],
+  "swap_even_dimension": 36,
+  "swap_odd_dimension": 28,
+  "swap_even_spectrum": [
+    {"eigenvalue":0.108282468,"multiplicity":1},
+    {"eigenvalue":2.214739135,"multiplicity":3},
+    {"eigenvalue":4.0,"multiplicity":5},
+    {"eigenvalue":4.343997948,"multiplicity":1},
+    {"eigenvalue":4.438447187,"multiplicity":3},
+    {"eigenvalue":6.0,"multiplicity":6},
+    {"eigenvalue":6.492309484,"multiplicity":3},
+    {"eigenvalue":7.0,"multiplicity":1},
+    {"eigenvalue":8.0,"multiplicity":5},
+    {"eigenvalue":8.401219053,"multiplicity":1},
+    {"eigenvalue":8.561552813,"multiplicity":3},
+    {"eigenvalue":10.292951381,"multiplicity":3},
+    {"eigenvalue":12.146500531,"multiplicity":1}
+  ],
+  "swap_odd_spectrum": [
+    {"eigenvalue":2.0,"multiplicity":3},
+    {"eigenvalue":4.0,"multiplicity":6},
+    {"eigenvalue":6.0,"multiplicity":10},
+    {"eigenvalue":8.0,"multiplicity":6},
+    {"eigenvalue":10.0,"multiplicity":3}
+  ],
+  "minimum_eigenvalue":0.10828246751266898,
+  "maximum_eigenvalue":12.146500531060408,
+  "rank":64,
+  "claims": {
+    "swap_invariance":true,
+    "positive_definite_for_lambda_1":true,
+    "full_diagonal_GL3_2_invariance_of_cube_laplacian":false,
+    "perceptual_interpretation_established":false
+  }
+}
