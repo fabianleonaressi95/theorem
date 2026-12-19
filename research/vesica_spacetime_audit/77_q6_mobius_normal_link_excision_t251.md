@@ -15,9 +15,9 @@ The normal sphere is standard and unknotted. Therefore \(S^4\setminus D\) has fu
 This completes the specific excision construction that T248 had left conditional. It does not identify the defect with a crosscap, does not localize all T248 curvature on \(D\), and does not restore \(S_6\)-symmetry.
 
 Reproduce:
-\`\`\`bash
+```bash
 python -m pytest -q tests/test_q6_mobius_normal_link_excision_t251.py
 python scripts/audits/q6_mobius_normal_link_excision_t251.py
-\`\`\`
+```
 
 **Status:** exact finite incidence certificate plus explicit standard PL normal-defect model; physical crosscap correspondence remains OPEN.
