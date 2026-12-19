@@ -54,9 +54,21 @@ T249 does not identify these polyhedra with the Boolean order complex, nor does 
 
 A coordinate realization, induced group homomorphisms, and compatibility with the 14-triangle support remain OPEN.
 
-## 5. Status
+## 5. References added by the T250 bibliography audit
 
-- **EXACT_CERTIFICATE:** full-(S_6) invariant-pairing obstruction and the three stabilizer orders.
+The following sources contextualize the Möbius terminology but do not prove the T249 orbit-counting result:
+
+- G. Pradisi and A. Sagnotti, “Open string orbifolds,” *Physics Letters B* 216 (1989), 59–67, DOI: [10.1016/0370-2693(89)91369-5](https://doi.org/10.1016/0370-2693(89)91369-5).
+- M. Bianchi and A. Sagnotti, “On the systematics of open-string theories,” *Physics Letters B* 247 (1990), 517–524, DOI: [10.1016/0370-2693(90)91894-H](https://doi.org/10.1016/0370-2693(90)91894-H).
+- M. Bianchi and A. Sagnotti, “Twist symmetry and open-string Wilson lines,” *Nuclear Physics B* 361 (1991), 519–538, DOI: [10.1016/0550-3213(91)90271-X](https://doi.org/10.1016/0550-3213(91)90271-X).
+- A. Sagnotti, “Anomaly Cancellations and Open-String Theories,” arXiv:hep-th/9302099 (1993).
+- C. Angelantonj and A. Sagnotti, “Open strings,” *Physics Reports* 371 (2002), 1–150, DOI: [10.1016/S0370-1573(02)00273-9](https://doi.org/10.1016/S0370-1573(02)00273-9).
+
+See `references/q6_mobius_defect.bib` and T250 for the precise scope distinction between cycle holonomy, simplicial curvature, and world-sheet Möbius/crosscap data.
+
+## 6. Status
+
+- **EXACT_CERTIFICATE:** full-(S6) invariant-pairing obstruction and the three stabilizer orders.
 - **OPEN:** equivariant family of fillings/curvatures, subgroup-constrained support minimization, and Extended Jitterbug coordinate realization.
 
 This result preserves the T247 obstruction and T248 curvature construction. It does not erase the Möbius monodromy or force a polyhedral identification.
