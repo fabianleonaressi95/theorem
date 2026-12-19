@@ -98,16 +98,30 @@ def build_square_projection():
     # Each source edge maps to the deterministic shortest path in the
     # square's perimeter graph; ties are resolved in the positive direction.
     def oriented_cycle_step(start_corner, end_corner):
-        differing = [i for i in range(2) if start_corner[i] != end_corner[i]]
-        assert len(differing) == 1
+        """Return the oriented Q6 edge for one directed perimeter step."""
+        differing = [
+            coordinate
+            for coordinate in range(2)
+            if start_corner[coordinate] != end_corner[coordinate]
+        ]
+        if len(differing) != 1:
+            raise ValueError(
+                f"not a perimeter edge: {start_corner} -> {end_corner}"
+            )
         coordinate = differing[0]
-        fixed = [0] * 6
-        fixed[0], fixed[1] = start_corner
-        free = (coordinate,)
-        fixed[coordinate] = 0  # canonical base value on a free coordinate
-        edge_cell = (free, tuple(fixed))
-        edge_id = target_edge_index[edge_cell]
-        coefficient = 1 if start_corner[coordinate] == 0 else -1
+        base = [0] * 6
+        base[0], base[1] = start_corner
+        # A cubical edge is indexed by its free coordinate and the base
+        # vertex with that coordinate set to zero.
+        base[coordinate] = 0
+        edge_key = ((coordinate,), tuple(base))
+        try:
+            edge_id = target_edge_index[edge_key]
+        except KeyError as exc:
+            raise AssertionError(f"missing target edge {edge_key}") from exc
+        coefficient = (
+            1 if start_corner[coordinate] == 0 else -1
+        )
         return edge_id, coefficient
 
     def path_chain(start_corner, end_corner):
