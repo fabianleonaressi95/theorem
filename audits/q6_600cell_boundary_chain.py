@@ -2,11 +2,12 @@
 """Exact combinatorial audit of the 600-cell boundary and the Q6 2-skeleton.
 
 The 600-cell coordinates live in Q(sqrt(5)); incidence is decided exactly.
-Ranks are computed over F_101 by sparse column elimination.  The chain
-identities are checked over Z before the modular ranks are used.
+Ranks are computed over F_101 by sparse column elimination.  Chain
+identities and local incidence/orientation checks are performed over Z.
 """
 from __future__ import annotations
 
+from collections import Counter
 from itertools import combinations, permutations, product
 import json
 
@@ -57,6 +58,9 @@ def six_hundred_cell_facets():
         if sp.simplify(dot - threshold) == 0:
             adjacency[i].add(j)
             adjacency[j].add(i)
+    assert {len(neighbors) for neighbors in adjacency} == {12}, (
+        "every 600-cell vertex must have degree 12"
+    )
     edges = [(i, j) for i in range(120) for j in sorted(adjacency[i]) if i < j]
     assert len(edges) == 720, f"expected 720 edges, got {len(edges)}"
 
@@ -73,17 +77,78 @@ def six_hundred_cell_facets():
             if ell > k:
                 tetrahedra.append((i, j, k, ell))
     assert len(tetrahedra) == 600, f"expected 600 tetrahedra, got {len(tetrahedra)}"
-    return vertices, edges, triangles, tetrahedra
+    return vertices, edges, triangles, tetrahedra, adjacency
 
 
-def simplicial_boundary_columns(k_simplices, lower_simplices):
+def verify_local_incidence(vertices, edges, triangles, tetrahedra, adjacency):
+    """Check the standard local incidence data of the regular 600-cell."""
+    edge_triangle = Counter()
+    edge_tetrahedron = Counter()
+    triangle_tetrahedron = Counter()
+    vertex_triangle = Counter()
+    vertex_tetrahedron = Counter()
+
+    for triangle in triangles:
+        for edge in combinations(triangle, 2):
+            edge_triangle[tuple(edge)] += 1
+        for vertex in triangle:
+            vertex_triangle[vertex] += 1
+
+    for tetrahedron in tetrahedra:
+        for edge in combinations(tetrahedron, 2):
+            edge_tetrahedron[tuple(edge)] += 1
+        for triangle in combinations(tetrahedron, 3):
+            triangle_tetrahedron[tuple(triangle)] += 1
+        for vertex in tetrahedron:
+            vertex_tetrahedron[vertex] += 1
+
+    edge_set = set(edges)
+    triangle_set = set(triangles)
+    assert set(edge_triangle) == edge_set
+    assert set(edge_tetrahedron) == edge_set
+    assert set(triangle_tetrahedron) == triangle_set
+    assert set(triangle_tetrahedron.values()) == {2}, (
+        "each triangular face must belong to exactly two tetrahedral facets"
+    )
+    assert set(edge_triangle.values()) == {5}, (
+        "each edge must belong to exactly five triangular faces"
+    )
+    assert set(edge_tetrahedron.values()) == {5}, (
+        "each edge must belong to exactly five tetrahedral facets"
+    )
+    assert set(vertex_triangle.values()) == {30}
+    assert set(vertex_tetrahedron.values()) == {20}
+    assert all(len(tetrahedron) == 4 for tetrahedron in tetrahedra)
+    assert all(len(tuple(combinations(tetrahedron, 3))) == 4 for tetrahedron in tetrahedra)
+
+    return {
+        "vertex_degree": sorted({len(neighbors) for neighbors in adjacency}),
+        "triangles_per_edge": sorted(set(edge_triangle.values())),
+        "tetrahedra_per_edge": sorted(set(edge_tetrahedron.values())),
+        "tetrahedra_per_triangle": sorted(set(triangle_tetrahedron.values())),
+        "triangles_per_vertex": sorted(set(vertex_triangle.values())),
+        "tetrahedra_per_vertex": sorted(set(vertex_tetrahedron.values())),
+        "triangular_faces_per_tetrahedron": [4],
+    }
+
+
+def tetrahedron_orientation_sign(vertices, tetrahedron):
+    """Orientation induced from the outward-oriented unit 3-sphere in R^4."""
+    matrix = sp.Matrix.hstack(*(sp.Matrix(vertices[i]) for i in tetrahedron))
+    determinant = sp.simplify(matrix.det())
+    assert determinant != 0, f"degenerate tetrahedron: {tetrahedron}"
+    return 1 if determinant > 0 else -1
+
+
+def simplicial_boundary_columns(k_simplices, lower_simplices, orientations=None):
     lower_index = {simplex: i for i, simplex in enumerate(lower_simplices)}
     columns = []
     for simplex in k_simplices:
+        orientation = 1 if orientations is None else orientations[simplex]
         col = {}
         for i in range(len(simplex)):
             face = simplex[:i] + simplex[i + 1 :]
-            col[lower_index[face]] = 1 if i % 2 == 0 else -1
+            col[lower_index[face]] = orientation * (1 if i % 2 == 0 else -1)
         columns.append(col)
     return columns
 
@@ -101,6 +166,22 @@ def boundary_squared_is_zero(k_simplices, lower_simplices, lower_boundary_column
         if any(total.values()):
             return False
     return True
+
+
+def verify_coherent_boundary_orientation(triangles, tetrahedra, b3_columns):
+    """Every boundary triangle receives opposite signs from its two 3-facets."""
+    triangle_index = {triangle: i for i, triangle in enumerate(triangles)}
+    coefficients = [[] for _ in triangles]
+    for column in b3_columns:
+        for row, value in column.items():
+            coefficients[row].append(value)
+    assert all(sorted(values) == [-1, 1] for values in coefficients), (
+        "each triangle must occur twice with opposite induced orientations"
+    )
+    return {
+        "every_triangle_has_two_incident_facets": True,
+        "induced_facet_boundary_signs": "opposite",
+    }
 
 
 def rank_mod_p(columns, p=PRIME):
@@ -171,10 +252,22 @@ def columns_compose_to_zero(upper_columns, lower_columns):
 
 
 def audit():
-    vertices, edges, triangles, tetrahedra = six_hundred_cell_facets()
+    vertices, edges, triangles, tetrahedra, adjacency = six_hundred_cell_facets()
+    local_incidence = verify_local_incidence(
+        vertices, edges, triangles, tetrahedra, adjacency
+    )
     b1 = simplicial_boundary_columns(edges, [(i,) for i in range(120)])
     b2 = simplicial_boundary_columns(triangles, edges)
-    b3 = simplicial_boundary_columns(tetrahedra, triangles)
+    tetrahedron_orientations = {
+        tetrahedron: tetrahedron_orientation_sign(vertices, tetrahedron)
+        for tetrahedron in tetrahedra
+    }
+    b3 = simplicial_boundary_columns(
+        tetrahedra, triangles, orientations=tetrahedron_orientations
+    )
+    orientation_check = verify_coherent_boundary_orientation(
+        triangles, tetrahedra, b3
+    )
     assert boundary_squared_is_zero(triangles, edges, b1)
     assert boundary_squared_is_zero(tetrahedra, triangles, b2)
 
@@ -191,6 +284,8 @@ def audit():
             "cells_by_dimension": [len(vertices), len(edges), len(triangles), len(tetrahedra)],
             "boundary_matrix_shapes": [[120, 720], [720, 1200], [1200, 600]],
             "chain_identities_over_Z": ["B1*B2=0", "B2*B3=0"],
+            "local_incidence": local_incidence,
+            "coherent_outward_orientation": orientation_check,
             "modular_ranks": [rank for rank, _ in ranks_600],
             "pivot_rows": [pivots for _, pivots in ranks_600],
             "betti_numbers_if_ranks_lift_to_Q": [1, 0, 0, 1],
