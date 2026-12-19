@@ -1,7 +1,11 @@
 import json
 import tempfile
 import unittest
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from q6_verify_p import parse_gap_matrix, rank_gf2, mm_gf2, verify
 
 
@@ -53,6 +57,20 @@ class MatrixVerifierTests(unittest.TestCase):
             report = verify(p, g)
             self.assertEqual(report["status"], "PASS")
             self.assertEqual(report["matrix_rank"], 36)
+
+    def test_committed_q6_rep001_certificate(self):
+        audit_root = Path(__file__).resolve().parents[2]
+        matrix = audit_root / "scripts" / "Q6_REP_001_intertwiner_P.g"
+        generators = audit_root / "independent_checker" / "data" / "Q6_REP_001_generators.json"
+        report = verify(matrix, generators)
+
+        self.assertEqual(report["status"], "PASS")
+        self.assertEqual(report["matrix_shape"], [36, 36])
+        self.assertEqual(report["matrix_rank"], 36)
+        self.assertEqual(report["matrix_sha256"],
+                         "5278ceae2dd036226f4eb6df607befa5cd5f856bbe8b4d2390d3bf014a54a21e")
+        self.assertEqual(report["generator_count"], 4)
+        self.assertTrue(all(item["holds"] for item in report["intertwining_equations"]))
 
 
 if __name__ == "__main__":

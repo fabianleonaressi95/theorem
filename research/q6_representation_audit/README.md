@@ -1,6 +1,8 @@
 # Q6 representation audit (Q6-REP-001)
 
-**Current status (2026-12-19):** the user-run GAP 4.11.1 full 36D tensor-intertwiner replay passed. This is an exact finite computation over GF(2), not a Lean/formal proof and not a claim that the 64-dimensional permutation module is semisimple.
+**Repository status (2026-12-19):** the serialized 36×36 intertwiner is present in `main`. Its canonical path is
+`research/q6_representation_audit/scripts/Q6_REP_001_intertwiner_P.g`.
+The matrix is over GF(2). This audit distinguishes the exact arithmetic certificate for the supplied generator matrices from the GAP observations about the construction and uniqueness of the Hom space.
 
 ## Scope
 
@@ -19,96 +21,91 @@ The four orbits have sizes \(1,7,7,49\). For the permutation module
 The detailed module and composition-factor audit is in
 [01_permutation_module_quotient.md](01_permutation_module_quotient.md).
 
-## Current exact computational results
+## Recorded GAP results
+
+The user-run GAP 4.11.1 computation records:
 
 - \(\dim R=64\), \(\dim Inv=4\), and \(\dim Q=60\).
 - The explicit inclusion/retraction calculation gives \(p=i^T\) and
-  \(ip=I_4\) over GF(2), so
+  \(ip=I_4\) over GF(2), hence
   \[
   R\cong Inv\oplus Q\cong\mathbf1^{\oplus4}\oplus Q.
   \]
   This is an explicit splitting, not an application of Maschke's theorem.
 - The five returned quotient summands have dimensions \([6,6,6,6,36]\).
-  The four 6D summands form two isomorphism pairs; together they contribute
-  eight 3D composition factors (four isomorphism classes, each with
-  multiplicity 2). The 36D summand contributes four pairwise non-isomorphic
-  9D composition factors. Thus the full 60D quotient has composition-factor
-  dimension profile \(3^8+9^4\), not the 36D summand by itself.
+  The full 60D quotient has recorded composition-factor dimension profile
+  \(3^8+9^4\); this profile must not be attributed to the 36D summand alone.
 - For \(U_L=\texttt{compsQ[2]}\), \(U_R=\texttt{compsQ[1]}\), and
-  \(W_{36}=\texttt{compsQ[5]}\), the user-run GAP computation reports
+  \(W_{36}=\texttt{compsQ[5]}\), the GAP run reports
   \[
   \dim\operatorname{Hom}_G(W_{36},U_L\boxtimes U_R)=1,
   \qquad \operatorname{rank}(P)=36.
   \]
-  All four generator intertwining equations evaluate to `true`.
-  Hence the computed modules are isomorphic.
+  The four generator intertwining equations were reported true.
 
-## Archived matrix
+The Hom-dimension-one result and the construction of the representations remain
+**EXACT COMPUTATIONAL OBSERVATIONS** from the user-run GAP session. The Python
+checker below does not recompute the Hom space or independently reconstruct
+the representations from the original permutation action.
 
-The 36-by-36 matrix over GF(2) is archived at
-[`scripts/Q6_REP_001_intertwiner_P.g`](scripts/Q6_REP_001_intertwiner_P.g)
-within this audit directory. It defines `Q6_P` in GAP syntax.
+## Archived intertwiner
 
+The matrix is already committed at:
+
+`scripts/Q6_REP_001_intertwiner_P.g`
+
+(relative to this directory). It defines `Q6_P` in GAP syntax.
+
+- Shape: **36 × 36**
+- Field: **GF(2)**
 - File size: **11,185 bytes**
 - SHA-256: `5278ceae2dd036226f4eb6df607befa5cd5f856bbe8b4d2390d3bf014a54a21e`
 - Git blob SHA-1: `2a4a027eecaee19f7c22850f033016377e291f00`
-- Reported GAP version: **4.11.1**
-- Webb `reps.g` SHA-256 reported by the successful replay:
+- GAP version reported for the originating run: **4.11.1**
+- Peter Webb `reps.g` SHA-256 reported for that run:
   `d2f421ff61f5f9c6fe7544d762c0b2560dc2d9a5a8cc8ad6ac644ab7172647f8`
 
-The successful replay was user-executed. The current reorganized repository tree
-contains the matrix artifact but not the standalone launcher or GAP audit
-source, so this README does not claim an independently rerunnable checkout.
+## Independent arithmetic checker
 
-## Epistemic policy
-
-- **PROVED:** mathematical proof independent of a particular run.
-- **EXACT COMPUTATIONAL OBSERVATION:** exact finite computation reported from a specified run.
-- **EXACT_CERTIFICATE:** finite exact artifact independently replayable/checkable from pinned inputs.
-- **NUMERIC:** floating-point or heuristic output.
-- **CONDITIONAL:** conclusion depending on stated hypotheses.
-- **OPEN:** not established.
-
-The orbit checkpoint and module calculations have been run by the user in GAP and recorded as exact finite-field observations. A pinned GAP/reps source environment and standalone replay are still required before assigning the stronger EXACT_CERTIFICATE label.
-
-
-## Full 36D tensor-product replay (new checkpoint)
-
-A second replay script now reconstructs the product action, permutation module,
-fixed submodule, quotient, its returned indecomposable summands, and the full
-36-dimensional tensor-product intertwiner:
-
-- GAP source: `scripts/audits/q6_representation_full_audit.g`
-- launcher: `scripts/audits/run_q6_representation_full_audit.sh`
-- output matrix: `research/q6_representation_audit/Q6_REP_001_intertwiner_P.g`
+The checker is in `independent_checker/q6_verify_p.py`; its pinned generator
+input is `independent_checker/data/Q6_REP_001_generators.json`.
 
 Run from the repository root:
 
 ```sh
-bash scripts/audits/run_q6_representation_full_audit.sh
+python -m unittest discover -s research/q6_representation_audit/independent_checker/tests -v
 ```
 
-The launcher expects the locally installed Peter Webb source at
-`$HOME/gap-local/reps.g`, or at the path specified by `Q6_REPS_GAP`.
-It checks the user-reported SHA-256
-`d2f421ff61f5f9c6fe7544d762c0b2560dc2d9a5a8cc8ad6ac644ab7172647f8`
-before starting GAP. The GAP script currently pins GAP 4.11.1 and computes
-the Hom space using an explicit right-action equation solver. It asserts
-`dim Hom(W36,U_L tensor U_R)=1`, rank 36, and all four generator equations,
-then writes the actual intertwiner matrix as executable GAP data.
+The integration test loads the committed matrix and generator JSON, then checks:
 
-**Replay status: PASSED in the user's GAP 4.11.1 environment.** The launcher
-reported `PASS_FULL_36D_TENSOR_ISOMORPHISM`, Hom dimension 1, Hom basis rank
-36, intertwiner rank 36, and all four generator equations true. The generated
-matrix was supplied and inspected as a 36×36 GF(2) matrix (11,185 bytes).
-SHA-256: `5278ceae2dd036226f4eb6df607befa5cd5f856bbe8b4d2390d3bf014a54a21e`. The serialized matrix still needs to be committed to
-the repository; until then the audit records its digest but does not claim
-the matrix file is already present on the PR branch.
+1. the matrix parses as exactly 1,296 GF(2) entries;
+2. its rank is 36;
+3. the SHA-256 matches the archived matrix digest above;
+4. all four row-action equations hold:
+   \[
+   \rho_W(g_i)P=P\rho_U(g_i),\qquad i=1,2,3,4.
+   \]
 
+The generator JSON records that its matrices were transcribed from the archived
+GAP record. Therefore this is an independent replay of the finite-field
+arithmetic **conditional on those pinned generator matrices**, not an
+independent derivation of the representations or a full reconstruction of
+the GAP decomposition. A GitHub Actions workflow runs these tests on pushes
+and pull requests.
 
-## Serialized intertwiner artifact
+## Epistemic status
 
-The uploaded `Q6_REP_001_intertwiner_P.g` is 11,185 bytes and has 36 rows of 36 entries over GF(2). SHA-256: `5278ceae2dd036226f4eb6df607befa5cd5f856bbe8b4d2390d3bf014a54a21e`. The replay passed; the actual serialized file is awaiting repository commit.
-The 36D tensor isomorphism is an **EXACT COMPUTATIONAL OBSERVATION**, not yet
-an independently replayable **EXACT_CERTIFICATE**. No Lean proof,
-independent CI replay, or semisimplicity claim is made.
+- **PROVED:** mathematical proof independent of a particular run.
+- **EXACT COMPUTATIONAL OBSERVATION:** exact finite computation reported from a specified run.
+- **EXACT_CERTIFICATE (relative):** a finite artifact whose stated arithmetic claims are independently checkable from pinned inputs.
+- **NUMERIC:** floating-point or heuristic output.
+- **CONDITIONAL:** conclusion depending on stated hypotheses.
+- **OPEN:** not established.
+
+The intertwiner's invertibility and four intertwining identities are suitable
+for **EXACT_CERTIFICATE relative to the archived generator matrices** once the
+repository test run passes. The GAP Hom-space dimension, the provenance of the
+generator matrices from the original module construction, and a Lean proof
+remain separate claims; they are not certified by the Python checker.
+
+No semisimplicity claim for the 64-dimensional permutation module is made.
