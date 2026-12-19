@@ -69,9 +69,7 @@ def audit():
     # whose union with e is a simplex. For this chain in B6 it is Δ(B4°).
     link_vertices = [
         mask for mask in range(1, 63)
-        if mask not in SELECTED_EDGE
-        and (mask & a) != a and (mask & b) != b
-        and (mask & (a | b)) == (a | b)
+        if mask != b and (mask & b) == b
     ]
     # The condition above is exactly the strict upper interval (b, [6]).
     link_edges = strict_chains(link_vertices, 2)
