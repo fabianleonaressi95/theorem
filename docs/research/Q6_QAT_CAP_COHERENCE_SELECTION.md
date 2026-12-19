@@ -43,5 +43,5 @@ A physical proposal must derive the coherence parameter or density matrix indepe
 
 ## Reproduction
 
-    python -m unittest tests.test_q6_qat_cap_coherence_selection -v
+    pytest -q tests/test_q6_qat_cap_coherence_selection.py
     python scripts/audits/q6_qat_cap_coherence_selection.py --output q6_qat_cap_coherence_selection.json
