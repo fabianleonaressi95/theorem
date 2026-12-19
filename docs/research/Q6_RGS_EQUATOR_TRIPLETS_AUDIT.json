@@ -5,7 +5,9 @@
     "interpretation": "Combinatorial Q6 antipode is exact, but these archived transported modes/coordinates are not shown to intertwine it with geometric central inversion."
   },
   "combinatorics": {
-    "antipode_edge_orientation_signs": {"-1": 192},
+    "antipode_edge_orientation_signs": {
+      "-1": 192
+    },
     "antipode_edge_permutation_bijective": true,
     "antipode_swaps_interface_sides": true,
     "equator_internal_Q6_edges": 0,
@@ -14,10 +16,18 @@
     "lower_vertices": 22,
     "upper_interface_edges": 60,
     "upper_vertices": 22,
-    "weight_level_counts": {"0": 1, "1": 6, "2": 15, "3": 20, "4": 15, "5": 6, "6": 1}
+    "weight_level_counts": {
+      "0": 1,
+      "1": 6,
+      "2": 15,
+      "3": 20,
+      "4": 15,
+      "5": 6,
+      "6": 1
+    }
   },
   "epistemic_status": {
-    "FEEC_M1_equatorial_gram": "NOT_COMPUTED",
+    "FEEC_M1_equatorial_gram": "NUMERIC_ARCHIVE_CONDITIONAL_INTRINSIC_SQUARE_STRATUM",
     "Q6_equator_counts_and_antipodal_edge_swap": "EXACT_COMBINATORIAL",
     "archived_188D_to_edge_rank_3_plus_3": "NUMERIC_ARCHIVE_CONDITIONAL",
     "equatorial_raw_edge_gram": "NUMERIC_ARCHIVE_CONDITIONAL",
@@ -34,7 +44,11 @@
       "rank_B": 3,
       "rank_joint": 6,
       "normalized_cross_frobenius": 0.3687551798594925,
-      "normalized_cross_singular_values": [0.31937275635358997, 0.17563926359177037, 0.05596672455359287]
+      "normalized_cross_singular_values": [
+        0.31937275635358997,
+        0.17563926359177037,
+        0.05596672455359287
+      ]
     },
     "lower_interface": {
       "edge_count": 60,
@@ -42,7 +56,11 @@
       "rank_B": 3,
       "rank_joint": 6,
       "normalized_cross_frobenius": 0.36567777343169455,
-      "normalized_cross_singular_values": [0.3093469731389447, 0.19420224609047465, 0.017611695124247154]
+      "normalized_cross_singular_values": [
+        0.3093469731389447,
+        0.19420224609047465,
+        0.017611695124247154
+      ]
     },
     "upper_interface": {
       "edge_count": 60,
@@ -50,16 +68,71 @@
       "rank_B": 3,
       "rank_joint": 6,
       "normalized_cross_frobenius": 0.5428843368762646,
-      "normalized_cross_singular_values": [0.38906844217183795, 0.35165603028253056, 0.14031103626405406]
+      "normalized_cross_singular_values": [
+        0.38906844217183795,
+        0.35165603028253056,
+        0.14031103626405406
+      ]
     }
   },
-  "scope": "RGS/A13 archive-conditional; raw Euclidean edge-cochain Gram, not assembled FEEC M1; no physical polarization claim.",
-  "status": "NUMERIC_ARCHIVE_CONDITIONAL_RAW_EDGE_GRAM",
+  "scope": "RGS/A13 archive-conditional; includes intrinsic square-stratum FEEC M1 at h=1 and raw Euclidean diagnostic; no physical polarization claim.",
+  "status": "NUMERIC_ARCHIVE_CONDITIONAL_FEEC_M1",
   "transport": {
-    "Y_shape": [192, 6],
+    "Y_shape": [
+      192,
+      6
+    ],
     "line_integral": "1/2*(u_i+u_j) dot (X_j-X_i)",
     "rank_A": 3,
     "rank_B": 3,
     "rank_joint": 6
+  },
+  "feec_intrinsic_m1": {
+    "definition": "240 square-stratum assembly; h=1; local tensor-product Nedelec edge Gram with 1/3 diagonal and 1/6 same-direction coupling; orientation-signed assembly.",
+    "shape": [
+      192,
+      192
+    ],
+    "global_min_eigenvalue": 0.8333333333333333,
+    "all_interface": {
+      "edge_count": 120,
+      "rank_A": 3,
+      "rank_B": 3,
+      "rank_joint": 6,
+      "normalized_cross_singular_values": [
+        0.33339171712915616,
+        0.17027406249551566,
+        0.07072410075440422
+      ],
+      "normalized_cross_frobenius": 0.38097925381387004
+    },
+    "lower_interface": {
+      "edge_count": 60,
+      "rank_A": 3,
+      "rank_B": 3,
+      "rank_joint": 6,
+      "normalized_cross_singular_values": [
+        0.30934697313894516,
+        0.19420224609047498,
+        0.017611695124247196
+      ],
+      "normalized_cross_frobenius": 0.36567777343169505
+    },
+    "upper_interface": {
+      "edge_count": 60,
+      "rank_A": 3,
+      "rank_B": 3,
+      "rank_joint": 6,
+      "normalized_cross_singular_values": [
+        0.38906844217183784,
+        0.35165603028252995,
+        0.14031103626405392
+      ],
+      "normalized_cross_frobenius": 0.542884336876264
+    },
+    "lower_upper_cross_block_nonzero_entries": 180,
+    "lower_upper_cross_block_max_abs": 0.16666666666666666,
+    "each_side_principal_block": "(5/3) I_60",
+    "antipode_congruence_max_abs_defect": 0
   }
 }
