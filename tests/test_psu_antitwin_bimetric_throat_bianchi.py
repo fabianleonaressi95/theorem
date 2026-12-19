@@ -25,8 +25,8 @@ def test_throat_constraint_when_evenness_is_not_assumed():
     out = module.radial_bianchi_residual(
         1.4, 0.9, 1.2, 1.1, 0.5, 0.17, -0.11, 0.06, 0.0,
         (0.13, -0.7, 0.21, 0.08))
-    p, _ = module.bianchi_terms(1.4, 0.9, 1.2, (0.13, -0.7, 0.21, 0.08))
-    expected = p * (0.17 + (1.4-0.9)*0.06/1.1)
+    p, q = module.bianchi_terms(1.4, 0.9, 1.2, (0.13, -0.7, 0.21, 0.08))
+    expected = p * (0.17 + (1.4-0.9)*0.06/1.1) + 2*q*(-0.11)
     assert abs(out["direct"] - expected) < 1e-12
 
 
