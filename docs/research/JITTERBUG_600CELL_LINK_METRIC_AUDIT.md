@@ -100,3 +100,10 @@ python -m pytest -q tests/test_jitterbug_600cell_link_metric_and_radius.py
 ```
 
 Source for the original motion equations: Robert W. Gray, *The Jitterbug Motion* (2002), https://rwgrayprojects.com/rbfnotes/polyhed/jitterbug/paper01/jbCurve.pdf.
+
+
+## 6. CI verification
+
+GitHub Actions run #50479149811 completed successfully on commit `23259176765fb5b9899929b543cf8078dda70092`. The dedicated test suite reports **3 passed in 0.14s**, and the standalone audit script completed successfully. The full Gram-matrix maximum absolute residual was (2.220446049250313\times10^{-16}); the icosahedral checkpoint is recovered at (22.238756092964977^\circ). This verifies the numerical implementation of the stated exact-form comparison and the radial-profile obstruction. It does not promote the Frolov throat identification beyond OPEN.
+
+An earlier run failed at direct script execution because the import assumed package-style invocation. The audit now supports both repository-root direct execution and package import; the successful run above tests the corrected commit.
