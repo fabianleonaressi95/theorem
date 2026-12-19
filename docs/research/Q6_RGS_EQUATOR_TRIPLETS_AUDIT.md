@@ -78,3 +78,26 @@ The FEEC-M1 normalized A/B cross-block singular values are:
 Thus the combined-interface metric changes the joint comparison through FEEC coupling across the equator, while each side's restricted metric is a scalar multiple of the Euclidean metric. This explains why the side-specific normalized singular values remain unchanged. The exact antipodal invariance belongs to the abstract Q6 mass matrix; it does not repair the separate failure of the archived RGS embedding/modes to intertwine with the abstract Q6 antipode.
 
 Epistemic status: **NUMERIC_ARCHIVE_CONDITIONAL_FEEC_M1** for the archive-derived Gram blocks; **EXACT_FINITE_ASSEMBLY** for the stated local-mass assembly and its Q6 antipodal congruence check. Physical polarization remains **OPEN**.
+
+## CI verification and archive boundary
+
+GitHub Actions run [50483058355](https://github.com/fabianleonaressi95/theorem/actions/runs/50483058355),
+run number 41, completed successfully on 2026-12-19.
+
+- Archive-independent Q6 equator/FEEC regression tests: **5 passed**.
+- QAT regression suite: **32 passed**.
+- QAT phase-response, robustness, response-operator, cap-coherence,
+  cap-groundstate, and throat-sign-reversal scripts: **all completed**.
+- Audit artifacts uploaded successfully.
+
+**Important limitation:** this workflow did not execute the archive-dependent
+`audit(rgs_bundle, a13_bundle)` calculation. The script requires two external
+ZIP inputs (`--rgs-bundle` and `--a13-bundle`), which are not staged by this
+workflow. Therefore the stored archive hashes, 188D transport ranks, raw Gram
+blocks, FEEC Gram diagnostics, and 0.996039 / 0.932897 leakage figures remain
+**NUMERIC_ARCHIVE_CONDITIONAL**, not independently reproduced by this CI run.
+
+The exact Q6 equator counts, 60+60 interface partition, antipodal edge
+permutation, and side swap are covered by the passing archive-independent
+tests. The interpretation of the transported triplets as physical
+polarizations remains **OPEN**.
