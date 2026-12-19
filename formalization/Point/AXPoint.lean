@@ -61,6 +61,11 @@ axiom AX_POINT_001 : ∃ x : U, Point x
 /-- Conseguenza immediata: esiste un punto. -/
 theorem at_least_one_point : ∃ x : U, Point x := AX_POINT_001
 
+/-- The universe carrier is nonempty because it contains a point. -/
+theorem universe_nonempty : Nonempty U := by
+  obtain ⟨x, _hx⟩ := AX_POINT_001
+  exact ⟨x⟩
+
 /-!
 ## Modelli dell'interpretazione A
 
@@ -199,3 +204,159 @@ theorem identity_or_distinction (x y : U) : x = y ∨ x ≠ y :=
 esclusa — ma ciò non introduce ancora una distanza. -/
 theorem distinct_points_not_equal {x y : U} (h : x ≠ y) : ¬ x = y :=
   h
+
+
+/-!
+## Explicit nonempty point set
+
+The point set is represented as the subtype of the original universe
+whose elements satisfy the primitive predicate Point. This is not a
+new universe or a new geometric axiom.
+-/
+
+/-- The set/type of all points selected by the primitive predicate. -/
+abbrev PointSet : Type u :=
+  {x : U // Point x}
+
+/-- Compatibility name for the point carrier used by incidence extensions. -/
+abbrev PointCarrier : Type u := PointSet
+
+/-- AX-POINT-001 implies that the point set is nonempty. -/
+theorem pointSet_nonempty : Nonempty PointSet := by
+  obtain ⟨x, hx⟩ := AX_POINT_001
+  exact ⟨⟨x, hx⟩⟩
+
+/-- Existential formulation: the point set has at least one element. -/
+theorem pointSet_has_element : ∃ p : PointSet, True := by
+  obtain ⟨p⟩ := pointSet_nonempty
+  exact ⟨p, True.intro⟩
+
+/-!
+## First extension: incidence vocabulary over the original universe
+
+This extension reuses the original carrier `U` and the original
+predicate `Point`. It does not introduce a second point type and
+does not assert that any line exists or that any two points are distinct.
+
+The line predicate and incidence relation are explicit parameters.
+No bundled structure is introduced, so this extension does not impose
+an additional universe level on the foundational carrier.
+-/
+
+/-- The incidence point carrier is the same nonempty point set. -/
+theorem pointCarrier_nonempty : Nonempty PointCarrier :=
+  pointSet_nonempty
+
+/-- Line-objects, represented as a subtype of the same universe U. -/
+abbrev LineCarrier (Line : U → Prop) : Type u :=
+  {l : U // Line l}
+
+/-- Incidence restricted to the point and line carriers. -/
+def Incides (Incident : U → U → Prop)
+    (p : PointCarrier) (l : LineCarrier Line) : Prop :=
+  Incident p.1 l.1
+
+/--
+Given a line predicate and an incidence relation, this theorem records
+the typing of incidence. It asserts neither line existence nor incidence.
+-/
+theorem incidence_is_well_typed
+    (Line : U → Prop) (Incident : U → U → Prop)
+    (p : PointCarrier) (l : LineCarrier Line) :
+    Incides Incident p l ↔ Incident p.1 l.1 :=
+  Iff.rfl
+
+/-!
+### Explicit boundary
+
+From AX-POINT-001 alone we have proved that PointCarrier is nonempty.
+We have NOT proved:
+* that LineCarrier is nonempty;
+* that two distinct points exist;
+* that a line is incident with any point;
+* that two points determine a line;
+* any affine or projective plane axiom.
+
+Those require separately stated extension axioms or independently
+constructed models. No such geometric axiom is added here.
+-/
+
+
+/-!
+## Model-theoretic independence checks for incidence
+
+The following structures are *interpretations* of the language, not
+new primitive carriers in the foundational theory above. They are
+used to test which sentences follow from the sole point-existence
+sentence. Each interpretation has its own carrier, point predicate,
+line predicate, and incidence relation.
+-/
+
+/-- A concrete interpretation of the point/line/incidence language. -/
+structure IncidenceModel where
+  Carrier : Type
+  IsPoint : Carrier → Prop
+  IsLine : Carrier → Prop
+  Incident : Carrier → Carrier → Prop
+  point_exists : ∃ x : Carrier, IsPoint x
+
+/-- A model with three points but no line-objects at all. -/
+def modelNoLines : IncidenceModel where
+  Carrier := Obj4
+  IsPoint := pointPred3
+  IsLine := fun _ => False
+  Incident := fun _ _ => False
+  point_exists := model3_point_exists
+
+/-- The point-existence sentence holds in the no-lines model. -/
+theorem modelNoLines_has_point :
+    ∃ x : modelNoLines.Carrier, modelNoLines.IsPoint x :=
+  modelNoLines.point_exists
+
+/-- The no-lines model has no line-object. -/
+theorem modelNoLines_no_line :
+    ¬ ∃ l : modelNoLines.Carrier, modelNoLines.IsLine l := by
+  rintro ⟨l, hl⟩
+  exact hl
+
+/--
+A model with points and a line-object, but with empty incidence.
+Thus line existence alone does not force any incidence.
+-/
+def modelLineWithoutIncidence : IncidenceModel where
+  Carrier := Obj4
+  IsPoint := pointPred3
+  IsLine := fun x => x = Obj4.d
+  Incident := fun _ _ => False
+  point_exists := model3_point_exists
+
+/-- A line-object exists in the second model. -/
+theorem modelLineWithoutIncidence_has_line :
+    ∃ l : modelLineWithoutIncidence.Carrier,
+      modelLineWithoutIncidence.IsLine l :=
+  ⟨Obj4.d, rfl⟩
+
+/-- No point is incident with any line in the second model. -/
+theorem modelLineWithoutIncidence_no_incidence
+    (p l : modelLineWithoutIncidence.Carrier) :
+    ¬ modelLineWithoutIncidence.Incident p l :=
+  fun h => h
+
+/-- The three point-objects in the second model are pairwise distinct. -/
+theorem modelLineWithoutIncidence_three_distinct_points :
+    modelLineWithoutIncidence.IsPoint Obj4.a ∧
+    modelLineWithoutIncidence.IsPoint Obj4.b ∧
+    Obj4.a ≠ Obj4.b := by
+  exact ⟨Or.inl rfl, Or.inr (Or.inl rfl), by decide⟩
+
+/-!
+### Independence conclusions
+
+* Point existence does not imply line existence: `modelNoLines`.
+* Point existence plus line existence does not imply incidence:
+  `modelLineWithoutIncidence`.
+* Point existence does not imply uniqueness of points: the models
+  above contain three distinct points.
+* These are countermodels to logical implication, not assertions
+  that the foundational universe U has any of these particular forms.
+-/

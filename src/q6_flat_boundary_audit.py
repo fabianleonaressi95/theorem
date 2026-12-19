@@ -54,6 +54,9 @@ def flat_boundary_compatibility_report(levels=(1, 2, 3)):
             # Transverse-only testing incorrectly includes edges touching a face.
             is_interior = all(
                 0 < p[k] < n and 0 < q[k] < n for k in range(6)
+        for edge_index, (p, _q, direction) in enumerate(complex_.edges):
+            is_interior = all(
+                0 < p[k] < n for k in range(6) if k != direction
             )
             (interior_edges if is_interior else boundary_edges).append(edge_index)
 
@@ -128,6 +131,8 @@ def flat_boundary_compatibility_report(levels=(1, 2, 3)):
         "classification": (
             "an edge is interior only when both endpoints are strictly inside "
             "the open cube in all six coordinates"
+            "an edge is interior only when every transverse fixed coordinate "
+            "is strictly between boundary layers"
         ),
         "rows": rows,
         "interpretation": [

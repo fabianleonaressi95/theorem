@@ -450,6 +450,9 @@ def run(zip_path, n_subjects, seed, out_path):
                 acc_l = acc_v
             elif nm == "learned_shared":
                 acc_ls = acc_v
+        # paired per-subject differences vs base CE
+        m5_diff.append(acc_l - acc_b2)
+        m5_diff_shared.append(acc_ls - acc_b2)
             elif nm == "learned_bochner":
                 acc_b = acc_v
             elif nm == "learned_forman":
@@ -613,6 +616,7 @@ def run(zip_path, n_subjects, seed, out_path):
                             "base CE head + 2 sheaf-filtered disparity "
                             "coords at own state block; L_F = "
                             "delta^T delta for graph/spherical/"
+                            "learned/learned_shared transports; "
                             "learned/learned_shared/"
                             "learned_bochner(M6)/learned_forman "
                             "transports; "
@@ -688,6 +692,9 @@ def run(zip_path, n_subjects, seed, out_path):
             "(PR #1430 machinery); full non-orthogonal transports "
             "remain OPEN",
             "Weitzenbock decomposition NOT derived for this operator",
+            "24-subject seeded ensemble; paired statistics have n=7 "
+            "held-out subjects; generalization to all 407 "
+            "participants and other tasks remains OPEN",
             f"{n_subjects}-subject seeded ensemble; paired "
             "statistics are per held-out subject; results are "
             "NUMERIC, generalization beyond this corpus OPEN",

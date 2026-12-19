@@ -43,6 +43,9 @@ def smooth_so3_connection(x: np.ndarray, scale: float = 1.0) -> np.ndarray:
     x = np.asarray(x, dtype=float)
     if not np.isfinite(scale):
         raise ValueError("connection scale must be finite")
+def smooth_so3_connection(x: np.ndarray) -> np.ndarray:
+    """Six so(3)-valued components with genuine noncommuting variation."""
+    x = np.asarray(x, dtype=float)
     if x.shape != (6,):
         raise ValueError("x must have six coordinates")
     out = []
@@ -54,6 +57,7 @@ def smooth_so3_connection(x: np.ndarray, scale: float = 1.0) -> np.ndarray:
             + 0.055*np.cos(2*pi*x[(mu + 2) % 6]) * _J[c]
         )
     return float(scale) * np.asarray(out)
+    return np.asarray(out)
 
 
 def _vertices(n: int):
@@ -92,6 +96,10 @@ def _edge_transport(p, mu, h, connection_scale=1.0):
     midpoint = np.asarray(p, dtype=float) * h
     midpoint[mu] += 0.5*h
     return expm(h * smooth_so3_connection(midpoint, connection_scale)[mu])
+def _edge_transport(p, mu, h):
+    midpoint = np.asarray(p, dtype=float) * h
+    midpoint[mu] += 0.5*h
+    return expm(h * smooth_so3_connection(midpoint)[mu])
 
 
 @dataclass
@@ -148,6 +156,10 @@ def build_covariant_complex(
         raise ValueError("n must be a positive integer")
     if not np.isfinite(connection_scale):
         raise ValueError("connection_scale must be finite")
+def build_covariant_complex(n: int, *, flat: bool = False) -> CovariantCubicalComplex:
+    """Build K_n and its rank-three covariant cellular coboundaries."""
+    if int(n) != n or n < 1:
+        raise ValueError("n must be a positive integer")
     n = int(n)
     coords, vertex_index = _vertices(n)
     edges, edge_index = _edge_cells(n, coords, vertex_index)
@@ -156,6 +168,7 @@ def build_covariant_complex(
     links = {}
     for p, _q, mu in edges:
         links[(p, mu)] = _I3.copy() if flat else _edge_transport(p, mu, 1.0/n, connection_scale)
+        links[(p, mu)] = _I3.copy() if flat else _edge_transport(p, mu, 1.0/n)
 
     # Block sparse D0: edge cochain at its positive endpoint q.
     r0, c0, v0 = [], [], []

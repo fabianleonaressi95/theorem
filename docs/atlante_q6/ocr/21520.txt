@@ -1,0 +1,84 @@
+TAVOLA E: Proiezione sulla Sfera S° e Discretizzazione 06
+
+TAVOLA E: LA PROIEZIONE SULLA SFERA S?
+
+Suddivisione superficiale del pallone in 64 regioni discrete basate sugli esagrammi Q6
+
+2. Suddivisione Zodiacale
+
+3. Discretizzazione Q6
+
+1. Griglia Tradizionale
+
+12 settori equatoriali/longitudinali di 30°
+
+(64 Regioni)
+
+/N
+
+o 9)
+
+in
+
+ion
+
+IE
+
+tini
+
+=
+
+enon \ dior
+
+inn
+
+Soy
+
+ranged)
+
+NY
+
+von —
+
+7S
+
+JZ
+
+tal
+
+(Plate C)
+
+Partizione in
+
+64 regioni Q6
+
+Proiezione e
+
+discretizzazione:
+
+Nota scientifica: Le 64 celle non hanno
+
+CD
+
+O: R89 S
+
+necessariamente uguale area o tassellazione
+
+(pallone da calcio)
+
+geometrica regolare esatta, ma costituiscono
+
+una discretizzazione combinatoria ad alta
+
+nt RS + S? (curvatura sferica)
+
+risoluzione della sfera S?
+
+STRUTTURA DELLA SUDDIVISIONE S?
+
+* 64 celle associate ai 64 esagrammi della matrice Q6
+
+* Confronto con la griglia sferica continua e i 12 settori classici
+
+* Rappresentazione della superficie del pallone tramite coordinate binoculari discretizzate
+

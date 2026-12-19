@@ -1,0 +1,15 @@
+{
+  "artifact":"quaternion-jones-stokes-q6-bridge-v0.1",
+  "date":"2026-12-18",
+  "status":"NUMERIC_CROSS_AUDIT",
+  "depends_on":["models/quaternion_photon_ion.py","scripts/audit_jones_stokes_q6_intertwiner.py","research/JONES_STOKES_Q6_INTERTWINER_AUDIT_2026-12-06.md"],
+  "claims":{
+    "su2_to_so3_stokes_adjoint":"NUMERICALLY_VERIFIED_STANDARD_REPRESENTATION",
+    "quaternion_double_cover":"NUMERICALLY_VERIFIED",
+    "direct_jones_to_q6_tau_intertwiner":"PROVED_IMPOSSIBLE_IN_EXISTING_AUDIT",
+    "restricted_sigma0_intertwiner":"PROVED_IN_EXISTING_AUDIT",
+    "full_d6_antiunitary_square_minus_one":"EXACT_CERTIFICATE_IN_EXISTING_AUDIT",
+    "physical_q6_encoding_of_photon_states":"OPEN_NOT_DEFINED"},
+  "test_command":"pytest -q tests/test_quaternion_jones_stokes_q6_bridge.py",
+  "experimental_fit":false
+}

@@ -1,0 +1,45 @@
+name: Q6 QAT antipodal phase-response audit
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audits/q6_qat_antipodal_phase_response.py"
+      - "scripts/audits/q6_psu_antitwin_connection_audit.py"
+      - "tests/test_q6_psu_antitwin_connection_audit.py"
+      - "tests/test_q6_qat_antipodal_phase_response.py"
+      - "tests/test_q6_psu_antitwin_connection_audit.py"
+      - "docs/research/QAT_Q6_PSU_ANTIPODAL_PHASE_RESPONSE.md"
+      - "scripts/audits/q6_qat_antipodal_robustness.py"
+      - "tests/test_q6_qat_antipodal_robustness.py"
+      - "docs/research/QAT_Q6_PSU_ANTIPODAL_ROBUSTNESS.md"
+      - ".github/workflows/q6-qat-antipodal-phase-response.yml"
+  push:
+    branches: [main, research/q6-psu-antitwin-mainline-ci-2026-12-19]
+    paths:
+      - "scripts/audits/q6_qat_antipodal_phase_response.py"
+      - "tests/test_q6_qat_antipodal_phase_response.py"
+      - "tests/test_q6_psu_antitwin_connection_audit.py"
+      - "docs/research/QAT_Q6_PSU_ANTIPODAL_PHASE_RESPONSE.md"
+      - ".github/workflows/q6-qat-antipodal-phase-response.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip numpy scipy pytest
+      - run: pytest -q tests/test_q6_qat_antipodal_phase_response.py
+      - run: pytest -q tests/test_q6_psu_antitwin_connection_audit.py
+      - run: python scripts/audits/q6_psu_antitwin_connection_audit.py
+      - run: pytest -q tests/test_q6_qat_antipodal_phase_response.py tests/test_q6_qat_antipodal_robustness.py
+      - run: python scripts/audits/q6_qat_antipodal_phase_response.py --output q6_qat_antipodal_phase_response.json
+      - run: python scripts/audits/q6_qat_antipodal_robustness.py > q6_qat_antipodal_robustness.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q6-qat-antipodal-phase-response-audits
+          path: |
+            q6_qat_antipodal_phase_response.json
+            q6_qat_antipodal_robustness.json

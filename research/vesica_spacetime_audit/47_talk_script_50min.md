@@ -1218,6 +1218,9 @@ result strip: graph 12.1391% · spherical sheaf 12.1393% · **learned
 sheaf 12.3406%** — worse. Then the Bochner–Weitzenböck box:
 A = B + F, with F = 0, B = A for LC orthogonal transports. Status tags:
 `NUMERIC negative result` / `EXACT for this operator class`.
+New strip: degree-one covariant audit — D0/D1 on the 240 faces,
+‖D1D0‖_F = face-holonomy defect; cube Bianchi product = identity on
+all 160 cubes for SO(2) and SO(3) links.
 
 **Script (~500 words):**
 > Per capire perché la codifica congiunta contiene informazione, serve
@@ -1268,6 +1271,25 @@ A = B + F, with F = 0, B = A for LC orthogonal transports. Status tags:
 > strutturale esatta, e il punto in cui la nostra matematica incontra
 > il linguaggio del vostro programma.
 >
+> E c'è un quarto risultato, piccolissimo e rigoroso. Sulla stessa
+> struttura a cubi abbiamo costruito il **curl covariante di grado
+> uno**: ogni faccia quadrata misura il difetto di olonomia dei
+> trasporti lungo il suo bordo — ed è esattamente lì che vive la
+> curvatura discreta. Poi abbiamo dimostrato la **identità di
+> Bianchi cubica**: su ciascuno dei centosessanta cubi tridimensionali,
+> i sei olonomi delle facce, riportati a un vertice comune con le
+> coniugazioni giuste e moltiplicati nell'ordine del permutoedro,
+> danno esattamente l'identità. Verificata su connessioni piatte,
+> generiche e — il controllo che conta — su trasporti **SO(3)** non
+> abeliani, dove l'ordine dei fattori è essenziale: invertito,
+> l'identità fallisce su tutti i centosessanta cubi. Attenzione al
+> confine: questa è un'identità di reticolo esatta, **non** la
+> Bianchi del continuo, e non identifica nulla con la curvatura di
+> Cartan. Ma è la prima volta che la nostra struttura discreta
+> soddisfa un'identità esatta di olonomia — il precursore discreto
+> delle identità covarianti del continuo, non l'identità differenziale
+> vera e propria.
+>
 > E il recinto delle branche parallele resta: Fibonacci, C60,
 > l'aritmetica di Vesica, le ipotesi fisiche — sono direzioni di
 > ricerca che condividono vocabolario con Q6, non conseguenze di ciò
@@ -1279,8 +1301,9 @@ stato."*
 
 **Evidence note:** D0–D6 `ARCHITECTURE` (#1429); sheaf benchmark
 `NUMERIC` negative — learned sheaf worse (#1430); Bochner–Weitzenböck
-F=0, B=A `EXACT for LC orthogonal transports on Q6` (#1431); parallel
-branches fenced.
+F=0, B=A `EXACT for LC orthogonal transports on Q6` (#1431); degree-one
+covariant curl + cubical Bianchi on all 160 cubes `NUMERIC` lattice
+identity, SO(3) order control (#1448); parallel branches fenced.
 
 ---
 

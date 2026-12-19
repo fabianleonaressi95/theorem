@@ -1,161 +1,131 @@
 # AX-POINT-001 — Esiste almeno un punto
 
 - **ID**: `AX-POINT-001`
-- **Tipo**: assioma primitivo (non dimostrabile, non falsificabile nel sistema)
-- **Fonte**: conferma esplicita dell'autore in conversazione del 13-12-2026;
-  precisazioni successive dello stesso giorno; issue #1332
+- **Tipo**: assioma geometrico primitivo
 - **Stato**: ATTIVO — fondamento del programma deduttivo
-- **Formalizzazione**: `formalization/Point/AXPoint.lean` (kernel-checked,
-  senza Mathlib)
+- **Formalizzazione**: `formalization/Point/AXPoint.lean`
 
-## Formulazione
+## 1. Linguaggio e dominio
 
-```
-∃ x ∈ U : Point(x)
-```
-
- dove `U` è l'universo degli oggetti (non identificato a priori con i
-punti) e `Point : U → Prop` è un predicato primitivo che seleziona i
-punti. In forma tipata minima:
+Il linguaggio fondazionale adottato è:
 
 ```
-axiom U : Type            -- universo degli oggetti (infrastruttura)
-axiom Point : U → Prop    -- predicato primitivo
+ℒ₀ = { Point }
+```
+
+La formalizzazione Lean usa un dominio generale `U` e un predicato primitivo `Point`:
+
+```lean
+universe u
+
+axiom U : Type u
+axiom Point : U → Prop
 axiom AX_POINT_001 : ∃ x : U, Point x
 ```
 
-`U`, `Point` e il linguaggio `ℒ₀ = {Point}` sono **infrastruttura
-formale**; `AX_POINT_001` è l'unico **assioma geometrico**.
+Interpretazione:
 
-L'assioma afferma **solo** che esiste almeno un punto. Non è
-`∀ x y, Point x → Point y → x = y` (unicità), non fissa cardinalità
-dell'estensione di `Point`, non privilegia alcun punto.
+- `U : Type u` dichiara il carrier degli oggetti del discorso. Il livello Lean `u` è un livello di universo dei tipi, non una dimensione geometrica.
+- `Point : U → Prop` è il simbolo predicativo primitivo del linguaggio.
+- `AX_POINT_001` è l'unico assioma geometrico iniziale: almeno un oggetto del dominio soddisfa il predicato `Point`.
 
-## Tre piani distinti
+La dichiarazione di `U` e quella di `Point` fissano la firma tipata del linguaggio; non affermano da sole che `U` sia non vuoto né che esista un punto. L'esistenza è affermata da `AX_POINT_001`.
 
-- **Linguaggio**: `ℒ₀ = {Point}` — un solo simbolo non logico. Non si
-  usa il linguaggio di Hilbert (contiene già rette, piani, incidenza)
-  né quello di Tarski (incorpora interposizione ed equidistanza).
-- **Logica**: nucleo = logica del primo ordine classica con
-  uguaglianza. Estensioni dichiarate, non invisibili: primo ordine
-  intuizionista (prove costruttive), seconda ordine (quantificazione
-  su proprietà/relazioni), logica libera (termini non denotanti).
-- **Ontologia**: universo `U` + predicato `Point`.
+## 2. Universo non vuoto: teorema, non assioma geometrico
 
-## Interpretazione A (adottata) vs B (alternativa)
+Da `AX_POINT_001` si ricava:
 
-| | A — predicato su universo | B — tipo matematico |
-|---|---|---|
-| Formale | `U : Type`, `Point : U → Prop`, `∃ x, Point x` | `Point : Type`, `Nonempty Point` |
-| Punto | categoria di oggetti dentro `U` | coincide con l'intero tipo |
-| Apertura | `Point` non esaurisce `U`: rette, sfere, numeri, operatori possono comparire senza essere "punti" | ogni oggetto del tipo è un punto |
-| Adozione | **sì** — preserva l'apertura ontologica | mantenuta nel file Lean per confronto |
-
-## Cosa NON è imposto
-
-- **unicità**: sono ammessi un punto solo, due o più punti;
-- **cardinalità**: insiemi finiti, numerabili, non numerabili,
-  strutture continue/discrete/miste restano tutti possibili;
-- **relazioni**: incidenza, ordine, adiacenza non sono postulate;
-- **metrica**: distanza, norma, raggio non esistono ancora;
-- **struttura**: coordinate, dimensione, topologia, orientazione,
-  campo scalare, spazio ambiente — tutto da costruire;
-- **numeri**: nessun sistema numerico è presupposto.
-
-La distinzione da preservare:
-
-```
-esistenza  ⇏  unicità  ⇏  limite di cardinalità
+```lean
+theorem universe_nonempty : Nonempty U := by
+  obtain ⟨x, _hx⟩ := AX_POINT_001
+  exact ⟨x⟩
 ```
 
-## Presupposto logico
+L'universo è non vuoto perché contiene almeno un punto. Non viene introdotto un secondo assioma di non-vuotezza.
 
-L'assioma non vive nel vuoto: presuppone un linguaggio
-`ℒ₀ = {Point}`, un universo `U` e una logica per interpretare
-l'esistenza. La logica è il sistema di deduzione, non un secondo
-assioma geometrico nascosto. Riferimento sulla distinzione
-linguaggio/assomi: M. Beeson, *Foundations of Geometry*.
+## 3. Insieme dei punti non vuoto: definizione e teorema
 
-## Precedenti fondazionali (priorità bibliografica)
+L'insieme dei punti è rappresentato dal sottotipo:
 
-Il punto come nozione primitiva **non è nuovo**; la formulazione
-"unico assioma geometrico iniziale" va confrontata con:
+```lean
+abbrev PointSet : Type u :=
+  {x : U // Point x}
+```
 
-| Tradizione | Cosa postula | Differenza da AX-POINT-001 |
+Un elemento di `PointSet` è una coppia costituita da un oggetto `x : U` e da una prova `Point x`. La non-vuotezza è un teorema:
+
+```lean
+theorem pointSet_nonempty : Nonempty PointSet := by
+  obtain ⟨x, hx⟩ := AX_POINT_001
+  exact ⟨⟨x, hx⟩⟩
+
+theorem pointSet_has_element : ∃ p : PointSet, True := by
+  obtain ⟨p⟩ := pointSet_nonempty
+  exact ⟨p, True.intro⟩
+```
+
+Per compatibilità con il vocabolario d'incidenza, `PointCarrier` è un alias di `PointSet`; non è un secondo tipo primitivo e non introduce un secondo universo.
+
+## 4. Registro formale: assiomi, definizioni, teoremi
+
+| Nome Lean | Categoria | Contenuto |
 |---|---|---|
-| Hilbert, *Grundlagen der Geometrie* (1899) | Punti, rette, piani primitivi + assiomi di incidenza, ordine, congruenza, parallelismo, continuità | Hilbert aggiunge subito strutture relazionali; AX-POINT-001 si ferma all'esistenza |
-| Tarski, geometria elementare | Solo punti come oggetti primitivi, ma con interposizione ed equidistanza come relazioni primitive + assiomi | Un solo tipo di oggetto ≠ un solo assioma |
-| Peano (1889) | Zero, successore, induzione | L'esistenza di un elemento non costruisce l'aritmetica; `P` non è uno "zero" |
-| ZFC | Insieme vuoto assiomatico + assiomi di costruzione | Analogo nello spirito minimalista, ma l'oggetto è un punto geometrico, non un insieme |
-| Teoria dei tipi (Lawvere, ETCS) | Tipo `Point` con operazioni | Formalizzazione alternativa, non identica a quella in logica del primo ordine |
+| `U` | dichiarazione del carrier | dominio degli oggetti |
+| `Point` | dichiarazione del predicato primitivo | selezione dei punti in `U` |
+| `AX_POINT_001` | assioma geometrico | esiste almeno un punto |
+| `PointSet` | definizione | sottotipo degli oggetti che sono punti |
+| `PointCarrier` | alias definitorio | nome compatibile per `PointSet` |
+| `universe_nonempty` | teorema | `U` è non vuoto |
+| `pointSet_nonempty` | teorema | il sottotipo dei punti è non vuoto |
+| `pointSet_has_element` | teorema | esiste un elemento di `PointSet` |
 
-**Valutazione**: l'idea di punto primitivo è nota; l'impostazione
-"esistenza di almeno un punto come unico nucleo, da cui costruire
-strutture per livelli" è una domanda di ricerca distinta e va trattata
-come possibile contributo originale — senza attribuire priorità storica
-non verificata.
+Quindi la catena deduttiva è:
 
-## Argomento dei modelli (kernel-checked in Lean)
+```
+AX_POINT_001
+    ├── universe_nonempty
+    └── PointSet := {x : U // Point x}
+            └── pointSet_nonempty
+                    └── pointSet_has_element
+```
 
-Il file `formalization/Point/AXPoint.lean` dimostra per l'interpretazione
-A (predicato su universo):
+Le dichiarazioni `U` e `Point` fanno parte della firma tipata del sistema; la sola ipotesi geometrica di esistenza è `AX_POINT_001`.
 
-- modello `M₃`: `U = {a,b,c,d}`, `Point^M = {a,b,c}` — assioma
-  soddisfatto, `Point` **non** esaurisce `U` (`d` non è un punto);
-- modello `M₁`: un solo punto in un universo più ampio — l'unicità
-  *può* valere ma non è imposta;
-- modello `M_ℕ`: punti sui pari di `ℕ` — nessuna cardinalità finita
-  massima è imposta.
+## 5. Cosa non segue
 
-Per l'interpretazione B (tipo): `PUnit` è `Subsingleton`, un tipo a
-tre costruttori è **non** `Subsingleton` (dimostrato
-`¬ Subsingleton PointModel3T`).
+Dal solo `AX_POINT_001` non seguono:
 
-Conseguenza: da AX-POINT-001 **non** si dimostrano l'unicità del punto,
-l'esistenza di un secondo punto, una retta, una metrica, coordinate o
-numeri.
+- unicità del punto o esistenza di due punti distinti;
+- esistenza di rette, piani o sfere;
+- incidenza, ordine, adiacenza o parallelismo;
+- distanza, metrica, norma o raggio;
+- coordinate, dimensione, topologia o orientazione;
+- un campo numerico o operazioni aritmetiche.
 
-## Architettura a livelli
+Ogni struttura successiva deve essere introdotta come definizione costruita su dati già disponibili oppure come estensione assiomatica esplicita. In particolare, nessun assioma d'incidenza o di distanza è incluso in AX-POINT-001.
 
-| Livello | Contenuto | Estensioni |
-|---|---|---|
-| 0 — Fondazione | `∃ x ∈ U : Point(x)` | AX-POINT-001 (fatto) |
-| 1 — Geometria | assi, incidenza, coordinate, metrica | EXT-GEOM-* (`axioms/EXTENSIONS.md`) |
-| 2 — Relatività | evento spazio-temporale, metrica di Minkowski, Lorentz | EXT-REL-* |
-| 3 — Multiscala | sfere, sezioni, proiezioni, frattali, POM-001 | EXT-SCALE-* |
-| 4 — Domini numerici | `ℕ,ℤ,ℚ,ℝ,ℂ`, p-adici, iperreali, surreali, quaternioni, … | `NUMERIC_DOMAINS.md` |
+## 6. Stato epistemico e verifica
 
-Il continuo di eventi non è una conseguenza del solo assioma: derivadalla struttura continua aggiunta a livello 1–2. Allo stesso modo la sfera`S(P,r)={Q:d(P,Q)=r}` richiede la metrica. La domanda "struttura frattale locale compatibile con l'invarianza di Lorentz?" è un problema **aperto** registrato in `axioms/EXTENSIONS.md`.
+Le dimostrazioni Lean di `universe_nonempty`, `pointSet_nonempty` e `pointSet_has_element` sono prove formali condizionate al solo assioma `AX_POINT_001` e alle dichiarazioni della firma.
 
-Non tutti i livelli sono costruibili allo stesso modo: una metrica
-euclidea richiede un dominio numerico adatto; una geometria su campo
-finito ha proprietà differenti. Le voci del canone
-(`docs/canonical_mathematics/`) dichiarano i prerequisiti strutturali
-necessari (`requires`) e le dipendenze (`depends`).
+La modifica documentale non costituisce di per sé un'esecuzione del kernel Lean. Lo stato di compilazione deve essere registrato solo dopo un'esecuzione verificabile con il toolchain del progetto.
+## 7. Vocabolario d'incidenza: estensione parametrica
 
-## Regole del programma
+Il file Lean definisce il carrier delle rette come sottotipo di `U`, parametrizzato da un predicato esplicito:
 
-1. Ogni struttura ulteriore è una **definizione derivata** dalle
-   assunzioni precedenti oppure una **estensione** con nuovi assiomi
-   dichiarati esplicitamente.
-2. La mappa `Q : ℝ⁶ → ℝ³` e `n_G = Qx_G/‖Qx_G‖` del progetto sfera
-   **non** sono conseguenze di AX-POINT-001.
-3. Nessun assioma sostitutivo: nessuna riformulazione che nasconda
-   ipotesi in "punto".
-4. Il software non fissa il numero di punti: nuovi punti, relazioni e
-   strutture possono essere aggiunti senza contraddire l'assioma.
-5. La priorità va alla coerenza, minimalità e separazione del livello
-   fondazionale **prima** di qualsiasi motore geometrico.
+```lean
+abbrev LineCarrier (Line : U → Prop) : Type u :=
+  {l : U // Line l}
+```
 
-## Stato di verifica
+L'incidenza è parametrizzata separatamente:
 
-- `formalization/Point/AXPoint.lean`: **proved** (kernel Lean 4,
-  toolchain v4.35.0, nessun `sorry`, nessuna dipendenza Mathlib).
-- Voci del canone: `docs/canonical_mathematics/MASTER_REGISTER.md`.
-- Catalogo domini numerici: `docs/canonical_mathematics/NUMERIC_DOMAINS.md`.
+```lean
+def Incides (Incident : U → U → Prop)
+    (p : PointCarrier) (l : LineCarrier Line) : Prop :=
+  Incident p.1 l.1
+```
 
-## Collegamenti
+Non viene introdotta una struttura aggregata `IncidenceVocabulary`: predicato delle rette e relazione d'incidenza restano parametri espliciti. Questa scelta evita di imporre al carrier fondazionale un ulteriore livello di universo per il solo raggruppamento dei predicati. La definizione non afferma che esistano rette né che vi sia alcuna incidenza.
 
-- Issue: https://github.com/fabianleonaressi95/theorem/issues/1332
-- Canone matematico incrociato: `docs/canonical_mathematics/`
-- Registro teoremi del repository: `theorems/`, `docs/THEOREM_MASTER_REGISTER.md`
+`incidence_is_well_typed` è una riscrittura definizionale (`Iff.rfl`), non un assioma geometrico.
