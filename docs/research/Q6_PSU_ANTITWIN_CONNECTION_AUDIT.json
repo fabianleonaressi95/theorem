@@ -21,15 +21,32 @@
   "warning": "This certificate covers the finite cubical Q6 chain/cochain and candidate connection identities. It does not establish a physical PSU gauge field, wormhole metric, or Einstein solution.",
   "ci": {
     "workflow": "Q6 QAT antipodal phase-response audit",
-    "run_id": 50478594200,
-    "run_number": 21,
+    "run_id": 50478775022,
+    "run_number": 24,
     "conclusion": "success",
-    "tested_commit": "64367940eb7f1562a8ff0c6faa80bcbac6c59ef7",
+    "tested_commit": "b0620963c561dd969745494f8c2308df0de5fcf3",
     "pull_request": 1537,
-    "pytest_command": "pytest -q tests/test_q6_qat_antipodal_phase_response.py",
-    "pytest_result": "8 passed in 1.51s",
-    "audit_command": "python scripts/audits/q6_qat_antipodal_phase_response.py --output q6_qat_antipodal_phase_response.json",
-    "audit_result": "success",
-    "artifact_id": 17306515030
+    "pytest_commands": [
+      {
+        "command": "pytest -q tests/test_q6_qat_antipodal_phase_response.py",
+        "result": "8 passed in 0.92s"
+      },
+      {
+        "command": "pytest -q tests/test_q6_psu_antitwin_connection_audit.py",
+        "result": "3 passed in 0.37s"
+      }
+    ],
+    "audit_commands": [
+      {
+        "command": "python scripts/audits/q6_psu_antitwin_connection_audit.py",
+        "result": "success"
+      },
+      {
+        "command": "python scripts/audits/q6_qat_antipodal_phase_response.py --output q6_qat_antipodal_phase_response.json",
+        "result": "success"
+      }
+    ],
+    "artifact_id": 17305269313,
+    "artifact_sha256": "330b9d20611e8d6d3e85381a8bf930589015b857bbfd01c882cc949d33e44ef2"
   }
 }
