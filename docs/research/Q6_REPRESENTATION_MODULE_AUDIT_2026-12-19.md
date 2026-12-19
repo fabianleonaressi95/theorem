@@ -468,3 +468,40 @@ Therefore the unique nonzero element of the one-dimensional Hom space is inverti
 for the captured GAP representation records, not merely an agreement of composition factors or Loewy layers.
 
 **Epistemic status: EXACT COMPUTATIONAL OBSERVATION.** The full-rank intertwiner and all four generator equations were computed in the user's GAP 4.11.1 session with the corrected `GroupHomBasisFixed` routine. The actual 36×36 entries of `P` were not printed in the supplied transcript, so this record preserves the exact construction and rank/equivariance checks but not a serialized matrix. A clean deterministic replay script that reconstructs and asserts these results remains required for autonomous reproducibility. This computation does not, by itself, establish a formal Lean proof.
+
+
+## 11. Autonomous replay script added (execution pending)
+
+The repository now contains a full replay path for the 36-dimensional tensor
+isomorphism:
+
+- `scripts/audits/q6_representation_full_audit.g` reconstructs the
+  (GL(3,2)\times GL(3,2)) Cartesian action, the 64-dimensional permutation
+  module, its 4-dimensional fixed submodule and 60-dimensional quotient,
+  selects the factor-supported 6-dimensional modules by their generator
+  actions, reconstructs the 36-dimensional tensor product, and solves the
+  intertwining equations directly.
+- `scripts/audits/run_q6_representation_full_audit.sh` checks the
+  user-reported SHA-256 of the external Peter Webb source before launching
+  GAP 4.11.1.
+- The GAP script performs small-module Hom sanity checks, asserts
+  (dim\operatorname{Hom}_G(W_{36},U_L\boxtimes U_R)=1), asserts rank 36,
+  checks all four generator equations, and writes the actual matrix to
+  `research/q6_representation_audit/Q6_REP_001_intertwiner_P.g`.
+
+Run from the repository root:
+
+```sh
+bash scripts/audits/run_q6_representation_full_audit.sh
+```
+
+The launcher defaults to `$HOME/gap-local/reps.g`; set `Q6_REPS_GAP` to
+override the path. It currently pins the supplied digest
+`d2f421ff61f5f9c6fe7544d762c0b2560dc2d9a5a8cc8ad6ac644ab7172647f8`.
+
+**Important status distinction:** the scripts have been added and statically
+reviewed, but have not been executed in the user's GAP environment from this
+conversation. The previous interactive result remains an EXACT COMPUTATIONAL
+OBSERVATION. The autonomous replay becomes verified only after the user runs
+the launcher successfully and supplies the output and generated matrix file.
+The 36×36 matrix has not yet been archived in the repository.
