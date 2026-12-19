@@ -7,9 +7,12 @@ This audit deliberately separates:
   (iii) the connected double cover of the T117 cycle (not of S^4).
 """
 import json
+import sys
+from pathlib import Path
 from collections import Counter
 from functools import lru_cache
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from scripts.audits.q6_mobius_permutohedral_bridge import audit as audit_t247
 
 N = 6
