@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "scripts/audits/q6_qat_antipodal_phase_response.py"
+      - "scripts/audits/q6_psu_antitwin_connection_audit.py"
+      - "tests/test_q6_psu_antitwin_connection_audit.py"
       - "tests/test_q6_qat_antipodal_phase_response.py"
       - "docs/research/QAT_Q6_PSU_ANTIPODAL_PHASE_RESPONSE.md"
       - ".github/workflows/q6-qat-antipodal-phase-response.yml"
@@ -25,6 +27,8 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install --upgrade pip numpy scipy pytest
       - run: pytest -q tests/test_q6_qat_antipodal_phase_response.py
+      - run: pytest -q tests/test_q6_psu_antitwin_connection_audit.py
+      - run: python scripts/audits/q6_psu_antitwin_connection_audit.py
       - run: python scripts/audits/q6_qat_antipodal_phase_response.py --output q6_qat_antipodal_phase_response.json
       - uses: actions/upload-artifact@v4
         with:
