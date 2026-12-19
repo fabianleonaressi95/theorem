@@ -65,6 +65,14 @@ The audit returns all three independent diagonal residuals in both sectors. A ca
 - Proportional square-root branch \(X=cI\): the interaction potential is isotropic.
 - Radial-temporal potential difference reproduces \((x_t-x_l)(-\beta_1+2\beta_2x_\Omega-\beta_3x_\Omega^2)\).
 
+## CI verification
+
+- GitHub Actions run: https://github.com/fabianleonaressi95/theorem/actions/runs/50482783424
+- Tested merge ref: `d96e9c304ff1a97eba898931bc21895247c942a8` (PR #1550 head `8fcf5f3be856cda2a2899d70dec2551a6e3d492b`).
+- Dedicated suite: **6 passed in 0.12 s**.
+- Standalone audit completed; Schwarzschild residuals are at most `1.74e-18`, Ellis throat components match `(0.25, -0.25, 0.25)` for `b=2`, proportional-branch isotropy spread is `0.0`.
+- Artifact ID: `17307623270`; SHA256 zip digest `b8f7d09bad4879ecd8ee96fbf680443a32e7e6b060bf8509d106bd6c9376e3e2`.
+
 ## Epistemic status
 
 - **EXACT_FORMULA:** diagonal Einstein tensor and finite-dimensional interaction component evaluator under the declared ansatz/convention.
