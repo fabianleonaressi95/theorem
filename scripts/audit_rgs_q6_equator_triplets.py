@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Equatorial restriction audit for the archived RGS A/B triplets on Q6.
+The dedicated Q6 Actions workflow exercises this script and its archive-independent tests.
 
 The archive-derived edge Gram matrices below use the raw Euclidean cochain
 inner product. They are diagnostics, NOT the assembled FEEC M1 metric and NOT
