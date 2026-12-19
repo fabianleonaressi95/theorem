@@ -123,8 +123,7 @@ def audit():
                 "its simplicial link has the exact S2 f-vector (14,36,24)",
                 "the local normal sphere is disjoint from the T117 cycle",
                 "the local normal 3-ball meets the cycle once",
-                "the chosen T247 filling has odd local incidence at the selected edge",
-                "the selected edge has odd local incidence in the exact T247 filling"
+                "the chosen T247 filling has odd local incidence at the selected edge"
             ],
             "topological_deductions": [
                 "the standard unknotted S2 complement has fundamental group Z",
