@@ -16,7 +16,7 @@ class MatrixVerifierTests(unittest.TestCase):
     def test_parser_rejects_wrong_entry_count(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "bad.g"
-            p.write_text("Q6_P := [ [ Z(2)^0 ] ];;\\n")
+            p.write_text("Q6_P := [ [ Z(2)^0 ] ];;\n")
             with self.assertRaisesRegex(ValueError, "1296"):
                 parse_gap_matrix(p)
 
@@ -28,7 +28,7 @@ class MatrixVerifierTests(unittest.TestCase):
             rows = []
             for row in permutation:
                 rows.append("[ " + ", ".join("Z(2)^0" if x else "0*Z(2)" for x in row) + " ]")
-            p.write_text("Q6_P := [\\n" + ",\\n".join(rows) + "\\n];;\\n")
+            p.write_text("Q6_P := [\n" + ",\n".join(rows) + "\n];;\n")
             transpose = list(map(list, zip(*permutation)))
             w = [[int((i, j) in {(0, 1), (1, 0)} or (i == j and i > 1)) for j in range(36)] for i in range(36)]
             u = mm_gf2(mm_gf2(transpose, w), permutation)
@@ -46,7 +46,7 @@ class MatrixVerifierTests(unittest.TestCase):
                 vals = ["0*Z(2)"] * 36
                 vals[i] = "Z(2)^0"
                 rows.append("[ " + ", ".join(vals) + " ]")
-            p.write_text("Q6_P := [\\n" + ",\\n".join(rows) + "\\n];;\\n")
+            p.write_text("Q6_P := [\n" + ",\n".join(rows) + "\n];;\n")
             identity = [[int(i == j) for j in range(36)] for i in range(36)]
             g = d / "generators.json"
             g.write_text(json.dumps({"generator_names": ["test-id"], "rho_W": [identity], "rho_U": [identity]}))
