@@ -28,7 +28,7 @@ class MatrixVerifierTests(unittest.TestCase):
             rows = []
             for row in permutation:
                 rows.append("[ " + ", ".join("Z(2)^0" if x else "0*Z(2)" for x in row) + " ]")
-            p.write_text("Q6_P := [\\n" + ",\\n".join(rows) + "\\n];;\\n")
+            p.write_text("Q6_P := [\n" + ",\n".join(rows) + "\n];;\n")
             transpose = list(map(list, zip(*permutation)))
             w = [[int((i, j) in {(0, 1), (1, 0)} or (i == j and i > 1)) for j in range(36)] for i in range(36)]
             u = mm_gf2(mm_gf2(transpose, w), permutation)
