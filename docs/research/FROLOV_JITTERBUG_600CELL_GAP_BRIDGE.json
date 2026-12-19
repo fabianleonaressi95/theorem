@@ -81,6 +81,34 @@
     ],
     "extra_stage_hinge_axes_and_closure": "NOT PROVIDED IN RECOVERED PUBLIC DESCRIPTION",
     "map_to_frolov_areal_radius": "OPEN",
-    "reason": "vertex radial displacement V(gamma) is not by itself the areal radius r(l)"
+    "reason": "vertex radial displacement V(gamma) is not by itself the areal radius r(l)",
+    "unit_edge_circumradius_checkpoints": [
+      {
+        "stage": "octahedron",
+        "circumradius": "1/sqrt(2)",
+        "status": "EXACT_STANDARD"
+      },
+      {
+        "stage": "icosahedron",
+        "circumradius": "sqrt(10+2*sqrt(5))/4",
+        "status": "EXACT_STANDARD"
+      },
+      {
+        "stage": "cuboctahedron",
+        "circumradius": "1",
+        "status": "EXACT_STANDARD"
+      },
+      {
+        "stage": "snub_cube",
+        "circumradius": 1.34371,
+        "status": "NUMERIC_STANDARD_TABLE"
+      },
+      {
+        "stage": "rhombicuboctahedron",
+        "circumradius": 1.39897,
+        "status": "NUMERIC_STANDARD_TABLE"
+      }
+    ],
+    "warning": "Unit-edge checkpoint radii are not a common linkage scale or a continuous Frolov areal-radius profile."
   }
 }
