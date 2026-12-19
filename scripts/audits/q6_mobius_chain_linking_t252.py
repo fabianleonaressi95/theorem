@@ -79,8 +79,12 @@ def audit():
     euler = f_vector[0] - f_vector[1] + f_vector[2]
     assert f_vector == (14, 36, 24) and euler == 2
 
-    # Each 2-simplex of C24 containing e meets the normal link in its
-    # opposite vertex. This is the simplicial chain-link intersection.
+    # Each 2-simplex of C24 containing e meets a sufficiently small
+    # transverse normal sphere once. Its opposite vertex records the
+    # corresponding direction in the abstract simplicial link. Simplices
+    # not containing e miss a sufficiently small ball around an interior
+    # point of e; the link vertices are direction labels, not literal
+    # intersection points in the unperturbed global realization.
     incident = [tri for tri in filling if a in tri and b in tri]
     intersection_points = [next(v for v in tri if v not in (a, b))
                            for tri in incident]
