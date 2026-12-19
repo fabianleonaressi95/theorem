@@ -101,6 +101,66 @@ def gram_report(Y: np.ndarray, ids: np.ndarray):
     }
 
 
+def assemble_intrinsic_q6_m1(states: np.ndarray, edges: np.ndarray):
+    """Assemble the intrinsic square-stratum lowest-order Nedelec M1."""
+    from itertools import combinations
+    states = np.asarray(states, dtype=int)
+    edges = np.asarray(edges, dtype=int)
+    if states.shape != (64, 6) or edges.shape != (192, 3):
+        raise ValueError("expected Q6 states (64,6) and edges (192,3)")
+    vertex_index = {tuple(row.tolist()): i for i, row in enumerate(states)}
+    edge_index = {tuple(sorted((int(a), int(b)))): k
+                  for k, (a, b, _axis) in enumerate(edges)}
+    if len(vertex_index) != 64 or len(edge_index) != 192:
+        raise ValueError("Q6 state or edge ordering is not bijective")
+    local = np.array([
+        [1/3, 1/6, 0, 0], [1/6, 1/3, 0, 0],
+        [0, 0, 1/3, 1/6], [0, 0, 1/6, 1/3],
+    ], dtype=float)
+    M1 = np.zeros((192, 192), dtype=float)
+    for p, q in combinations(range(6), 2):
+        rest = [k for k in range(6) if k not in (p, q)]
+        for mask in range(16):
+            bits = [0] * 6
+            for j, axis in enumerate(rest):
+                bits[axis] = (mask >> j) & 1
+            v00 = vertex_index[tuple(bits)]
+            b10 = bits.copy(); b10[p] = 1
+            b01 = bits.copy(); b01[q] = 1
+            b11 = bits.copy(); b11[p] = b11[q] = 1
+            v10, v01, v11 = (vertex_index[tuple(x)] for x in (b10, b01, b11))
+            pairs = [(v00, v10), (v01, v11), (v00, v01), (v10, v11)]
+            ids, signs = [], []
+            for a, b in pairs:
+                ids.append(edge_index[tuple(sorted((a, b)))])
+                signs.append(1.0 if a < b else -1.0)
+            s = np.asarray(signs)
+            M1[np.ix_(ids, ids)] += local * s[:, None] * s[None, :]
+    return M1
+
+
+def feec_gram_report(Y: np.ndarray, ids: np.ndarray, M1: np.ndarray):
+    ids = np.asarray(ids, dtype=int)
+    Z = Y[ids]
+    G = M1[np.ix_(ids, ids)]
+    YA, YB = Z[:, :3], Z[:, 3:]
+    GAA, GBB, GAB = YA.T @ G @ YA, YB.T @ G @ YB, YA.T @ G @ YB
+    def invsqrt(A):
+        w, V = np.linalg.eigh((A + A.T) / 2)
+        if w.min() <= 1e-12:
+            raise ValueError("FEEC restricted triplet Gram is not positive definite")
+        return (V / np.sqrt(w)[None, :]) @ V.T
+    C = invsqrt(GAA) @ GAB @ invsqrt(GBB)
+    return {
+        "edge_count": int(len(ids)), "rank_A": _rank(YA),
+        "rank_B": _rank(YB), "rank_joint": _rank(Z),
+        "M1_restricted_min_eigenvalue": float(np.linalg.eigvalsh(G).min()),
+        "G_AA": GAA.tolist(), "G_BB": GBB.tolist(), "G_AB": GAB.tolist(),
+        "normalized_cross_singular_values": np.linalg.svd(C, compute_uv=False).tolist(),
+        "normalized_cross_frobenius": float(np.linalg.norm(C, "fro")),
+    }
+
+
 def audit(rgs_bundle: str, a13_bundle: str):
     A, hashes = load_inputs(rgs_bundle, a13_bundle)
     if not np.allclose(A["J"], np.column_stack((A["J_A"], A["J_B"])), atol=1e-12, rtol=1e-12):
@@ -123,9 +183,19 @@ def audit(rgs_bundle: str, a13_bundle: str):
     X = A["X_Oh_reconstructed"]; anti = eq["antipode_vertices"]
     geom_anti_residual = float(np.linalg.norm(X[anti] + X) /
                                max(np.linalg.norm(X), 1e-30))
+    M1 = assemble_intrinsic_q6_m1(A["Q6_states"], A["edges"])
+    R = np.zeros((192, 192), dtype=float)
+    R[np.arange(192), perm] = sign
+    m1_antipode_defect = float(np.max(np.abs(R.T @ M1 @ R - M1)))
+    feec_blocks = {
+        "all_interface": feec_gram_report(Y, interface_ids, M1),
+        "lower_interface": feec_gram_report(Y, low_ids, M1),
+        "upper_interface": feec_gram_report(Y, high_ids, M1),
+    }
+    cross_m1 = M1[np.ix_(low_ids, high_ids)]
     return {
-        "status": "NUMERIC_ARCHIVE_CONDITIONAL_RAW_EDGE_GRAM",
-        "scope": "RGS/A13 archive-conditional; raw Euclidean edge-cochain Gram, not assembled FEEC M1; no physical polarization claim.",
+        "status": "NUMERIC_ARCHIVE_CONDITIONAL_FEEC_M1",
+        "scope": "RGS/A13 archive-conditional; includes intrinsic square-stratum FEEC M1 at h=1 and raw Euclidean diagnostic; no physical polarization claim.",
         "input_hashes": hashes,
         "combinatorics": {
             "weight_level_counts": {str(k): int(np.sum(eq["weights"] == k)) for k in range(7)},
@@ -147,6 +217,17 @@ def audit(rgs_bundle: str, a13_bundle: str):
             "lower_interface": gram_report(Y, low_ids),
             "upper_interface": gram_report(Y, high_ids),
         },
+        "feec_intrinsic_m1": {
+            "definition": "240 square-stratum assembly; h=1; local tensor-product Nedelec edge Gram with 1/3 diagonal and 1/6 same-direction coupling; orientation-signed assembly.",
+            "shape": list(M1.shape),
+            "global_min_eigenvalue": float(np.linalg.eigvalsh(M1).min()),
+            "all_interface": feec_blocks["all_interface"],
+            "lower_interface": feec_blocks["lower_interface"],
+            "upper_interface": feec_blocks["upper_interface"],
+            "lower_upper_cross_block_nonzero_entries": int(np.count_nonzero(cross_m1)),
+            "lower_upper_cross_block_max_abs": float(np.max(np.abs(cross_m1))),
+            "antipode_congruence_max_abs_defect": m1_antipode_defect,
+        },
         "antipodal_compatibility": {
             "cochain_subspace_relative_leakage": leakage,
             "fitted_6x6_coefficient_action": coeff.tolist(),
@@ -157,7 +238,7 @@ def audit(rgs_bundle: str, a13_bundle: str):
             "Q6_equator_counts_and_antipodal_edge_swap": "EXACT_COMBINATORIAL",
             "archived_188D_to_edge_rank_3_plus_3": "NUMERIC_ARCHIVE_CONDITIONAL",
             "equatorial_raw_edge_gram": "NUMERIC_ARCHIVE_CONDITIONAL",
-            "FEEC_M1_equatorial_gram": "NOT_COMPUTED",
+            "FEEC_M1_equatorial_gram": "NUMERIC_ARCHIVE_CONDITIONAL_INTRINSIC_SQUARE_STRATUM",
             "two_triplets_as_physical_polarizations": "OPEN",
         },
     }
