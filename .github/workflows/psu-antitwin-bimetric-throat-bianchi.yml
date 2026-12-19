@@ -1,0 +1,25 @@
+name: PSU Anti-Twin throat Bianchi audit
+on:
+  push:
+    paths:
+      - "scripts/audits/psu_antitwin_bimetric_throat_bianchi.py"
+      - "tests/test_psu_antitwin_bimetric_throat_bianchi.py"
+      - ".github/workflows/psu-antitwin-bimetric-throat-bianchi.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/psu_antitwin_bimetric_throat_bianchi.py"
+      - "tests/test_psu_antitwin_bimetric_throat_bianchi.py"
+      - ".github/workflows/psu-antitwin-bimetric-throat-bianchi.yml"
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip pytest
+      - run: python -m pytest -q tests/test_psu_antitwin_bimetric_throat_bianchi.py
+      - run: python scripts/audits/psu_antitwin_bimetric_throat_bianchi.py --output docs/research/PSU_ANTITWIN_BIMETRIC_THROAT_BIANCHI.json
+
+# Regression run includes the complete x_omega' contribution.

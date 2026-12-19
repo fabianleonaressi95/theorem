@@ -1,0 +1,23 @@
+{
+  "status": "EXACT_ALGEBRAIC_BIANCHI_FACTORISATION_NUMERICALLY_CROSS_CHECKED",
+  "convention": "V^mu_nu = sum_{n=0}^3 (-1)^n beta_n Y_(n)(X)^mu_nu",
+  "ansatz": "g=-N(l)^2 dt^2+dl^2+r(l)^2 dOmega_2^2; f=-N_f(l)^2 dt^2+L_f(l)^2 dl^2+R_f(l)^2 dOmega_2^2",
+  "square_root_eigenvalues": [
+    "x_t=N_f/N",
+    "x_l=L_f",
+    "x_omega=R_f/r",
+    "x_omega"
+  ],
+  "P": "-beta_1+2 beta_2 x_omega-beta_3 x_omega^2",
+  "Q": "-beta_1+beta_2(x_t+x_omega)-beta_3 x_t x_omega",
+  "radial_bianchi": "P*(x_t'+(x_t-x_l)*N'/N)+2*Q*(x_omega'+(x_omega-x_l)*r'/r)=0",
+  "throat": "r'(0)=0 => P*(x_t'+(x_t-x_l)*N'/N)+2*Q*x_omega'=0",
+  "conclusion": "For reflection-symmetric smooth data with N, x_t and x_omega even, their first derivatives vanish at the throat; the radial Bianchi identity is automatic there and does not determine the sign of T_kk.",
+  "open": [
+    "both bimetric metric equations",
+    "global two-ended regularity",
+    "PSU derivation of beta coefficients",
+    "stability",
+    "continuum Q6-to-bimetric lift"
+  ]
+}
