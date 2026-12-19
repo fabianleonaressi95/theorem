@@ -4,8 +4,8 @@
 
 **Depends on:** T117, T247, T248, T250.
 
-**Audit:** \`scripts/audits/q6_mobius_normal_link_excision_t251.py\`  
-**Tests:** \`tests/test_q6_mobius_normal_link_excision_t251.py\`
+**Audit:** `scripts/audits/q6_mobius_normal_link_excision_t251.py`  
+**Tests:** `tests/test_q6_mobius_normal_link_excision_t251.py`
 
 ## 1. Select an explicit boundary edge
 
