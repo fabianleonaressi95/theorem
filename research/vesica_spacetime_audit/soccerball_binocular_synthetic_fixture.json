@@ -1,0 +1,172 @@
+{
+  "schema_version": "soccerball-binocular-landmarks-v1",
+  "units": "metres",
+  "camera_projection_matrices": {
+    "left": [
+      [
+        1400,
+        0,
+        960,
+        0
+      ],
+      [
+        0,
+        1400,
+        540,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "right": [
+      [
+        1400,
+        0,
+        960,
+        -483.28
+      ],
+      [
+        0,
+        1400,
+        540,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ]
+    ]
+  },
+  "reference_landmarks": {
+    "V_01": [
+      0,
+      0.08,
+      1.5
+    ],
+    "V_02": [
+      -0.07,
+      0.02,
+      1.5
+    ],
+    "P_03": [
+      0.07,
+      -0.03,
+      1.5
+    ],
+    "S_12": [
+      -0.05,
+      -0.07,
+      1.5
+    ],
+    "H_08": [
+      0.09,
+      0.05,
+      1.5
+    ],
+    "C_00": [
+      0.008,
+      0.01,
+      1.5
+    ]
+  },
+  "observations": {
+    "V_01": {
+      "left": [
+        960,
+        614.67
+      ],
+      "right": [
+        637.85,
+        614.67
+      ]
+    },
+    "V_02": {
+      "left": [
+        894.67,
+        558.67
+      ],
+      "right": [
+        572.52,
+        558.67
+      ]
+    },
+    "P_03": {
+      "left": [
+        1025.33,
+        512
+      ],
+      "right": [
+        703.18,
+        512
+      ]
+    },
+    "S_12": {
+      "left": [
+        913.33,
+        474.67
+      ],
+      "right": [
+        591.18,
+        474.67
+      ]
+    },
+    "H_08": {
+      "left": [
+        1044,
+        586.67
+      ],
+      "right": [
+        721.85,
+        586.67
+      ]
+    },
+    "C_00": {
+      "left": [
+        967.4666666667,
+        549.3333333333
+      ],
+      "right": [
+        645.3166666667,
+        549.3333333333
+      ]
+    }
+  },
+  "panels": [
+    {
+      "boundary_landmark_ids": [
+        "S_12",
+        "P_03",
+        "H_08",
+        "V_01",
+        "V_02"
+      ],
+      "centre_landmark_id": "C_00"
+    }
+  ],
+  "source_note": {
+    "description": "Synthetic stereo fixture transcribed from the user's supplied camera matrices and five landmark table.",
+    "resolution_px": [
+      1920,
+      1080
+    ],
+    "focal_px": [
+      1400,
+      1400
+    ],
+    "principal_point_px": [
+      960,
+      540
+    ],
+    "stated_baseline_m": 0.3452,
+    "table_disparity_px": 322.15,
+    "matrix_implied_disparity_px": 322.1866666667,
+    "derived_centre_landmark": "C_00 is the arithmetic centroid of the five supplied reference landmarks; its right observation uses the table-consistent disparity 322.15 px.",
+    "epistemic_status": "SYNTHETIC_INPUT_FIXTURE_NOT_EMPIRICAL_CAMERA_CALIBRATION"
+  }
+}
