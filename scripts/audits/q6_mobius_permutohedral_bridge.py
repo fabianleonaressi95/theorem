@@ -168,7 +168,7 @@ def audit():
         },
         "boolean_lattice_mobius_inversion": {
             "intervals_checked": interval_count,
-            "mobius_function": "mu(A,B)=(-1)^|B\\A| for A subseteq B",
+            "mobius_function": "mu(A,B)=(-1)^card(B minus A) for A subseteq B",
             "zeta_mobius_convolution_verified": True
         },
         "A5_braid_fan_action": {
