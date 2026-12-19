@@ -1,6 +1,6 @@
 # T246 — Four-channel coupling operator on Q6
 
-**Status:** EXACT_CERTIFICATE for the finite Fibonacci, Fano-line-fibre, and complement constructions below; OPEN for the Kristall graph input and therefore for the full four-channel spectrum. No physical interpretation is asserted.
+**Status:** OPEN for the full four-channel coupling operator and its spectrum. The finite Fibonacci, Fano-line-fibre, and complement subclaims are separately certified below. No physical interpretation is asserted.
 
 ## 1. State space and conventions
 
