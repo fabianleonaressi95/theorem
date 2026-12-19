@@ -82,3 +82,20 @@ incidence defect. No arbitrary basis ordering or vertex pairing is admissible.
   for the two-regular-orbit H3 source and the 120-point Q6 target.
 - **OPEN:** any canonical incidence-preserving or geometrically defined
   linear bridge; any connection to PSU–Anti-Twin.
+
+## CI verification
+
+The exact finite-group workflow completed successfully on 2026-12-19:
+[run 50482957993](https://github.com/fabianleonaressi95/theorem/actions/runs/50482957993),
+run number 20, PR head `89b12ce8b1ab87933ea71c0f1bfa9271acc681d7).
+
+- Standalone SL(2,5)/2I and Q6 orbit audit: **success**.
+- 2I/Q6 permutation-module tests: **5 passed**.
+- 600-cell/Q6 incidence graph tests: **5 passed**.
+- Existing Q6 QAT regression workflow: [run 50482957969](https://github.com/fabianleonaressi95/theorem/actions/runs/50482957969), **13 passed**; this includes the two new bridge integration tests.
+
+The computed orbit profile is ((15,15,30,30,30)), with stabilizers
+((4,4,2,2,2)). The intertwiner-space dimension is 240. The 600-cell
+1-skeleton has 720 edges and degree 12; the specified Q6 antipodal-square
+pair graph has 960 edges and degree 16. The Laplacian spectra are numerical
+eigensolver outputs, while the degree obstruction is exact.
