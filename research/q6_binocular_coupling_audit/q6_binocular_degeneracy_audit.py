@@ -90,6 +90,13 @@ def exact_degeneracy_polynomial():
     denominator = sp.factor(denominator)
 
     generic_factorization = sp.factor_list(p_frac.as_expr(), T)
+    # The odd-sector eigenvalues are fixed. These specialization polynomials
+    # detect possible even/odd coincidences in the full 64-dimensional spectrum.
+    odd_values = (2, 4, 6, 8, 10)
+    even_odd_coincidences = {
+        str(value): sp.factor(p.as_expr().subs(T, value))
+        for value in odd_values
+    }
     return {
         "dimension": 36,
         "determinant_degree_t": int(p.degree()),
@@ -97,12 +104,20 @@ def exact_degeneracy_polynomial():
         "generic_factorization": generic_factorization,
         "square_free_discriminant_numerator": numerator,
         "square_free_discriminant_denominator": denominator,
+        "odd_sector_eigenvalues": {
+            "2": 3, "4": 6, "6": 10, "8": 6, "10": 3
+        },
+        "even_odd_coincidence_polynomials": even_odd_coincidences,
     }
 
 
 def main():
     result = exact_degeneracy_polynomial()
     factors = sp.factor_list(result["square_free_discriminant_numerator"], LAMBDAS)
+    mixed = {
+        value: str(sp.factor(poly))
+        for value, poly in result["even_odd_coincidence_polynomials"].items()
+    }
     payload = {
         "status": "SYMBOLIC_AUDIT_PENDING_EXECUTION",
         "operator": "L_hamming(Q6) + lambda * P_eq",
@@ -114,12 +129,16 @@ def main():
         "discriminant_numerator": str(result["square_free_discriminant_numerator"]),
         "discriminant_denominator": str(result["square_free_discriminant_denominator"]),
         "discriminant_factorization": str(factors),
+        "even_odd_coincidence_polynomials": mixed,
         "interpretation": [
             "The 28-dimensional swap-odd spectrum is independent of lambda.",
             "Zeros of the square-free discriminant numerator are candidate "
             "parameter values for collisions of distinct even-sector branches.",
             "A candidate is not an isolated real crossing until its real roots "
             "and the corresponding spectral multiplicities are certified.",
+            "The specialization polynomials detect possible even/odd coincidences "
+            "with the fixed odd-sector eigenvalues; their real roots also require "
+            "isolation and multiplicity certification.",
             "This exact symbolic computation has not been executed by the authoring "
             "workflow; run the script before promoting any output to a result."
         ],
