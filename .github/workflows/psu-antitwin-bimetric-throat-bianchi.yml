@@ -21,3 +21,5 @@ jobs:
       - run: python -m pip install --upgrade pip pytest
       - run: python -m pytest -q tests/test_psu_antitwin_bimetric_throat_bianchi.py
       - run: python scripts/audits/psu_antitwin_bimetric_throat_bianchi.py --output docs/research/PSU_ANTITWIN_BIMETRIC_THROAT_BIANCHI.json
+
+# Regression run includes the complete x_omega' contribution.
