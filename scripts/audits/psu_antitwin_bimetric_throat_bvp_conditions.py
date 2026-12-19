@@ -7,9 +7,26 @@ This is a local boundary-condition audit, not a global BVP solver.
 from __future__ import annotations
 import argparse, json
 from pathlib import Path
-from scripts.audits.psu_antitwin_coupled_bimetric_field_equations import (
-    hr_potential_diagonal,
-)
+from itertools import combinations
+
+
+def elementary_symmetric(values, degree):
+    if degree == 0:
+        return 1.0
+    if degree < 0 or degree > len(values):
+        return 0.0
+    return sum(__import__("math").prod(items) for items in combinations(values, degree))
+
+
+def hr_potential_diagonal(eigenvalues, beta):
+    """Same signed elementary-symmetric component convention as PR #1543."""
+    result=[]
+    for i in range(4):
+        others=[x for j,x in enumerate(eigenvalues) if j!=i]
+        result.append(sum(((-1)**n)*beta[n]*elementary_symmetric(others,n)
+                          for n in range(4)))
+    return {"t":result[0],"l":result[1],
+            "omega":0.5*(result[2]+result[3])}
 
 
 def proportional_asymptotic_potentials(beta, c):
