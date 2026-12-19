@@ -1,6 +1,6 @@
 {
   "schema": "q6-psu-antitwin-connection-audit-v1",
-  "epistemic_status": "PENDING_CI_EXECUTION",
+  "epistemic_status": "EXACT_FINITE_INTEGER_CERTIFICATE_CI_VERIFIED",
   "scope": "finite cubical Q6 complex; not a physical wormhole solution",
   "expected_counts": {
     "vertices": 64,
@@ -18,5 +18,18 @@
     "curvature_residual": 0
   },
   "correction": "The summary checker now compares each chain-map residual with a zero matrix of its own shape.",
-  "warning": "Status remains pending until GitHub Actions executes successfully."
+  "warning": "This certificate covers the finite cubical Q6 chain/cochain and candidate connection identities. It does not establish a physical PSU gauge field, wormhole metric, or Einstein solution.",
+  "ci": {
+    "workflow": "Q6 QAT antipodal phase-response audit",
+    "run_id": 50478594200,
+    "run_number": 21,
+    "conclusion": "success",
+    "tested_commit": "64367940eb7f1562a8ff0c6faa80bcbac6c59ef7",
+    "pull_request": 1537,
+    "pytest_command": "pytest -q tests/test_q6_qat_antipodal_phase_response.py",
+    "pytest_result": "8 passed in 1.51s",
+    "audit_command": "python scripts/audits/q6_qat_antipodal_phase_response.py --output q6_qat_antipodal_phase_response.json",
+    "audit_result": "success",
+    "artifact_id": 17306515030
+  }
 }
