@@ -116,6 +116,20 @@ def audit():
     assert all(s.bit_count() * (6 - s.bit_count()) ==
                rotate(s).bit_count() * (6 - rotate(s).bit_count()) for s in vertices)
 
+    # Exact incidence-algebra Möbius inversion on the full Boolean lattice B6.
+    interval_count = 0
+    for lower in range(64):
+        for upper in range(64):
+            if (lower & upper) == lower:
+                interval_count += 1
+                convolution = sum(
+                    (-1) ** ((upper ^ middle).bit_count())
+                    for middle in range(64)
+                    if (lower & middle) == lower and (middle & upper) == middle
+                )
+                assert convolution == (1 if lower == upper else 0)
+    assert interval_count == 3 ** 6
+
     # Maximal chains of B6 are indexed by S6; c acts freely in 6-cycles.
     perms = list(itertools.permutations(range(6)))
     unseen, orbit_lengths = set(perms), []
@@ -151,6 +165,11 @@ def audit():
             "holonomy": holonomy,
             "flat_Z2_extension_to_full_fan": False,
             "forced_curvature_parity_on_filling": "odd"
+        },
+        "boolean_lattice_mobius_inversion": {
+            "intervals_checked": interval_count,
+            "mobius_function": "mu(A,B)=(-1)^|B\\A| for A subseteq B",
+            "zeta_mobius_convolution_verified": True
         },
         "A5_braid_fan_action": {
             "Weyl_group_element": "(0 1 2 3 4 5)",
