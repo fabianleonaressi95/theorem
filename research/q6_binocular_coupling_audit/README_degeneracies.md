@@ -58,6 +58,12 @@ A complete classification still requires:
 5. compare the even-sector roots with the fixed odd-sector eigenvalues
    \(2,4,6,8,10\), whose multiplicities are \(3,6,10,6,3\).
 
+The script also evaluates the even-sector characteristic polynomial at the
+fixed odd-sector eigenvalues (2,4,6,8,10). The resulting exact polynomials in
+(lambda) detect possible even/odd coincidences in the full 64-dimensional
+spectrum. Their real roots and specialized multiplicities still require
+certification.
+
 The discriminant alone gives candidate parameter values; it does not by itself
 distinguish a real crossing from a complex collision, nor does it supply the
 multiplicity certificate at a specialized parameter.
