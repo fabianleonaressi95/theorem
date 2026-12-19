@@ -62,6 +62,14 @@ T_{kk}^{\rm int}=-m^2M_{\rm eff}^2(x_t-x_l)P.
 \]
 The Bianchi identity and null sign share a polynomial factor, but throat regularity alone does not determine the eigenvalue difference or the sign.
 
+## CI verification
+
+- GitHub Actions run: https://github.com/fabianleonaressi95/theorem/actions/runs/50481226816
+- Tested commit: `b2459e1d00d437d55cb365e1b1234c3d3e4aba81`.
+- Dedicated tests: **5 passed in 0.13 s**.
+- Standalone audit completed successfully.
+- Maximum direct-versus-factorized residual: `8.326672684688674e-17`.
+
 ## CI and epistemic status
 
 The executable audit checks the direct covariant divergence against the complete factorized expression. Its finite tests are an algebraic consistency check, not a numerical solution of the coupled radial ODEs.
