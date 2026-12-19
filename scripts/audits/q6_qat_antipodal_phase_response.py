@@ -82,10 +82,19 @@ def cap_susceptibility(time: float, epsilon_step: float = 1.0e-4,
 
 def gauge_transformed_hamiltonian(epsilon: float, alpha: np.ndarray,
                                   coupling: float = 1.0) -> np.ndarray:
+    """Rebuild H from a_vw + alpha_v - alpha_w (not by conjugation)."""
     if alpha.shape != (N_VERTICES,):
         raise ValueError("alpha must have 64 entries")
-    d = np.diag(np.exp(1j * alpha))
-    return d @ hamiltonian(epsilon, coupling) @ d.conjugate().T
+    h = np.zeros((N_VERTICES, N_VERTICES), dtype=np.complex128)
+    for v in range(N_VERTICES):
+        for bit in range(N_BITS):
+            if (v >> bit) & 1:
+                continue
+            w = v | (1 << bit)
+            a = edge_phase(v, bit, epsilon) + alpha[v] - alpha[w]
+            h[v, w] = -coupling * np.exp(1j * a)
+            h[w, v] = np.conjugate(h[v, w])
+    return h
 
 def audit(times: list[float], epsilon_step: float = 1.0e-4) -> dict:
     s = antipode_permutation_matrix()
