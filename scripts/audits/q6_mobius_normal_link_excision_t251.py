@@ -108,15 +108,14 @@ def audit():
             "normal_slice_intersection_parity": boundary_coefficient,
             "odd_linking_parity": True
         },
-        "complement": {
-            "space": "S4 minus the standard unknotted S2 defect",
-            "fundamental_group": "Z",
-            "first_homology": "Z",
+        "topological_deduction": {
+            "model_hypothesis": "D is the standard unknotted S2 in S4",
+            "complement_fundamental_group": "Z",
             "meridian_generator_sign_monodromy": -1,
-            "T117_cycle_linking_number_mod2": 1,
+            "cycle_linking_number_mod2": 1,
             "restricted_sign_holonomy_on_T117_cycle": -1,
             "associated_double_cover_restriction": "connected 24-cycle",
-            "ambient_flat_sign_local_system_exists": True
+            "deduction_basis": "standard unknot-complement theorem plus the computed odd normal intersection"
         },
         "scope": {
             "proved": [
@@ -125,7 +124,10 @@ def audit():
                 "the local normal sphere is disjoint from the T117 cycle",
                 "the local normal 3-ball meets the cycle once",
                 "the chosen T247 filling has odd local incidence at the selected edge",
-                "the unknotted defect complement has fundamental group Z",
+                "the selected edge has odd local incidence in the exact T247 filling"
+            ],
+            "topological_deductions": [
+                "the standard unknotted S2 complement has fundamental group Z",
                 "the meridian sign character restricts to the T117 sign holonomy"
             ],
             "not_claimed": [
