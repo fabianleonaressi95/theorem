@@ -1,0 +1,23 @@
+{
+  "status": "EXACT_LOCAL_THROAT_AND_ASYMPTOTIC_CONSTRAINTS",
+  "parent_pr": 1550,
+  "asymptotic_X_cI": {
+    "g": "beta_0 - 3 beta_1 c + 3 beta_2 c^2 - beta_3 c^3 = 0",
+    "f": "beta_4 - 3 beta_3/c + 3 beta_2/c^2 - beta_1/c^3 = 0"
+  },
+  "throat_radial_compatibility": [
+    "mu_g^2 V_g^l_l = 1/b_g^2",
+    "mu_f^2 Vtilde_f^l_l = 1/b_f^2"
+  ],
+  "flare_out": [
+    "R_g'' > 0",
+    "R_f'' > 0"
+  ],
+  "conditional_no_go": "X=I at finite throat plus both X->I asymptotic flat vacuum conditions and no extra source implies vanishing interaction radial components, incompatible with finite positive throat radii.",
+  "open": [
+    "global BVP existence",
+    "non-proportional two-ended branch",
+    "PSU-derived beta coefficients",
+    "perturbative stability"
+  ]
+}
