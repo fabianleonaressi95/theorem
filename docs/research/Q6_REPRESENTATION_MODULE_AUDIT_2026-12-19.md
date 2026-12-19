@@ -224,7 +224,7 @@ The epistemic status remains **EXACT COMPUTATIONAL OBSERVATION**, based on user-
 
 **Still open:**
 
-1. **Order of the four 9-dimensional factors in a radical series of (W_{36}).** The four factors and their isomorphism types are identified, but the order in a canonical radical filtration has not yet been established. The proposed next calculation is `DimHom` of each of the four tensor factors against the successive radical-series layers of dimensions 9, 18, and 9. Preserve the actual `RadicalSeries` and `DimHom` outputs before asserting an order.
+1. **Order and duality of the four 9-dimensional factors in the radical/socle series of \\(W_{36}\\). CLOSED for the captured GAP filtration.** The current replay identifies the radical layers in order and matches them with the socle factors by full-rank intertwiners; it also verifies the reverse-order duality. See Section 9. This closes the order/duality comparison for this run, not the separate autonomous-reproducibility item.
 2. **Autonomous reproducibility script.** A single clean `.g` script is still needed, with deterministic basis choices, the corrected `GroupHomBasisFixed` implementation, explicit assertions, and version/hash provenance. In particular, do not hard-code run-dependent `ProperSubmodule` choices as if canonical.
 3. **600-cell / binary icosahedral calculation.** The status and contents of `binary_icosahedral_600_cell.g` have not yet been inspected in this audit.
 
@@ -232,4 +232,134 @@ The earlier proposed final-step check of `IsIrreducibleRep` and `IsAbsolutelyIrr
 
 ## 8. Next requested output
 
-To close open item 1, capture from GAP the `RadicalSeries` of (W_{36}), together with `DimHom` for each of the four identified 9-dimensional tensor factors against the successive layers of dimensions 9, 18, and 9. That output will determine the order in the chosen radical filtration.
+The requested radical/socle comparison and duality checks have now been supplied in the 2026-12-19 GAP replay. Their outputs and interpretation are recorded in Section 9. Remaining work is the autonomous reproducibility script and inspection of `binary_icosahedral_600_cell.g`.
+
+
+## 9. Radical–socle order and duality: completed GAP replay (2026-12-19)
+
+The current GAP session retained the representation records for the radical and socle series of the 36-dimensional indecomposable block (W_{36}=C_5). The radical-series factor records were obtained as `radFactors := radW36[2]`; their dimensions were `[9,18,9]`. The middle 18-dimensional radical layer decomposed under `Decompose` into two 9-dimensional direct summands, reconstructed as `radMiddleComps`. Thus the four simple radical factors, in the order used for this comparison, were:
+
+```gap
+radSimpleFactors := [
+    radFactors[1],
+    radMiddleComps[1],
+    radMiddleComps[2],
+    radFactors[3]
+];;
+```
+
+Their dimensions were `[9,9,9,9]`, and the four MeatAxe irreducibility checks returned:
+
+```text
+radSimpleIrred = [ true, true, true, true ]
+```
+
+The socle factors were ordered as the first, two middle direct summands, and last factor:
+
+```gap
+socleFactors := [
+    socW36[2][1],
+    middleComps[1],
+    middleComps[2],
+    socW36[2][3]
+];;
+```
+
+They also had dimensions `[9,9,9,9]` and all four MeatAxe irreducibility checks returned true.
+
+### 9.1 Socle-to-radical matching
+
+Using the corrected `GroupHomBasisFixed` routine, the Hom-dimension matrix (rows: socle factors; columns: radical factors in the order above) was:
+
+```text
+socRadHom = [
+  [1,0,0,0],
+  [0,1,0,0],
+  [0,0,1,0],
+  [0,0,0,1]
+]
+```
+
+The nonzero intertwiners had ranks:
+
+```text
+socRadIsoChecks = [
+  [1,1,9],
+  [2,2,9],
+  [3,3,9],
+  [4,4,9]
+]
+```
+
+Therefore the socle and radical simple factors match in the same captured order: (S_i\cong R_i) for (i=1,2,3,4). In particular, the middle semisimple layer has the same two nonisomorphic simple summands in both decompositions; their ordering is the ordering returned by the corresponding `Decompose` calls.
+
+### 9.2 Explicit duality matching
+
+The duals of the four radical simple factors were constructed with `List(radSimpleFactors, DualRep)`. The Hom-dimension matrix (rows: socle factors; columns: dual radical factors in radical order) was:
+
+```text
+socDualRadHom = [
+  [0,0,0,1],
+  [0,0,1,0],
+  [0,1,0,0],
+  [1,0,0,0]
+]
+```
+
+The nonzero intertwiners had full rank:
+
+```text
+socDualRadIsoChecks = [
+  [1,4,9],
+  [2,3,9],
+  [3,2,9],
+  [4,1,9]
+]
+```
+
+Consequently, the verified duality correspondence is:
+[
+S_1\cong R_4^*,\qquad
+S_2\cong R_3^*,\qquad
+S_3\cong R_2^*,\qquad
+S_4\cong R_1^*.
+]
+Equivalently, the dual of the radical factor sequence is identified with the socle factor sequence in reverse order. These are actual module isomorphisms, not merely equalities of dimensions: every displayed nonzero Hom space has a computed rank-9 intertwiner.
+
+### 9.3 Tensor labels of the ordered socle/radical factors
+
+The independently reconstructed tensor candidates were ordered as
+[
+(T_L\otimes T_R,\ T_L\otimes T_R^*,\ T_L^*\otimes T_R,\ T_L^*\otimes T_R^*).
+]
+The socle-to-tensor Hom matrix was:
+```text
+[
+  [1,0,0,0],
+  [0,0,1,0],
+  [0,1,0,0],
+  [0,0,0,1]
+]
+```
+with full-rank checks:
+```text
+socleTensorIsoChecks = [
+  [1,1,9],
+  [2,3,9],
+  [3,2,9],
+  [4,4,9]
+]
+```
+Since the socle and radical factors match in the same order, this also labels the ordered radical factors:
+[
+(R_1,R_2,R_3,R_4)\cong
+(T_L\otimes T_R,\
+ T_L^*\otimes T_R,\
+ T_L\otimes T_R^*,\
+ T_L^*\otimes T_R^*).
+]
+The two middle factors are nonisomorphic, as already confirmed by the diagonal 2×2 Hom matrix for the two middle socle summands and their one-dimensional endomorphism spaces.
+
+### 9.4 Epistemic status
+
+**EXACT COMPUTATIONAL OBSERVATION (user-run GAP 4.11.1 / MeatAxe replay).** This closes the factor-order and duality comparison for the recorded radical/socle decompositions of (W_{36}). It does not by itself provide a standalone proof independent of the GAP implementation, a deterministic clean replay script, or a Lean formalization. The exact basis-level decomposition of the 18-dimensional middle semisimple layer is tied to the recorded `Decompose` outputs; the isomorphism types and duality pairings are independently checked by the corrected intertwiner solver.
