@@ -217,3 +217,18 @@ The icosahedral link supplies the angular topology and a first finite angular op
 This also clarifies the role required of the Jitterbug: a verified finite-motion branch (q(s)) could deform the link geometry or define a radial section area (A(s)), after which a radius may be defined by (r(s)=\sqrt{A(s)/(4\pi)}). No such map is currently established. The 600-cell link is a geometric candidate for the (S^2) section; Jitterbug kinematics would have to provide a measured/derived family of sections; Frolov supplies the radial metric and wave operator. These are complementary roles, not an identification.
 
 The exact-integer polynomial certificate is conditional on the coordinate-derived adjacency reconstruction; the script labels this honestly. It does not upgrade the global 600-cell gap to an exact continuum or wormhole gap.
+
+
+### 10.1 Source-level correction: In2Infinity's “Extended Jitterbug” is a polyhedral sequence
+
+The public In2Infinity description names the five-form sequence
+[
+\text{Octahedron}\to\text{Icosahedron}\to\text{Cuboctahedron}
+\to\text{Snub Cube}\to\text{Rhombic Cuboctahedron},
+]
+with the cuboctahedron at the centre. This is the source's geometric programme; it is **not**, by itself, a fully specified Kiper-type rigid linkage. The public descriptions do not supply a complete body/joint incidence table, all hinge-axis placements, or a certified finite-motion branch. Therefore the T154 kinematic reconstruction must keep two questions separate:
+
+1. reconstruct the source's exact vertex/edge/face correspondences and metric deformation rules between the five solids;
+2. only if those data define rigid links and revolute joints, test whether the resulting assembly belongs to the Jitterbug-like linkage class.
+
+The source also makes claims about orbital geometry and atomic radii. Those are not used as physical premises in this audit; only the stated polyhedral sequence is treated as source geometry. Relevant public descriptions: In2Infinity, “D-orbital Geometry – Part 1” (https://in2infinity.com/d-orbital-geometry-part-1) and “Geo-Quantum Mechanics” (https://in2infinity.com/theory/geo-quantum-mechanics). This narrows rather than closes T154: the shape sequence is recovered, while its exact deformation maps and mechanical realization remain OPEN.
