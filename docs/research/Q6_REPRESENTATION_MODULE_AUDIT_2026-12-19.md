@@ -128,152 +128,108 @@ Q\cong C_1\oplus C_2\oplus C_3\oplus C_4\oplus C_5,
 \\]
 with dimensions `[6,6,6,6,36]`. The one-dimensional endomorphism spaces certify that each of these five reconstructed blocks is indecomposable: a nontrivial direct-sum decomposition would yield a non-scalar idempotent endomorphism. They do **not** certify simplicity.
 
-## 5. Proper-submodule descent and composition-factor candidates
+## 5. Composition factors: corrected log-based classification
 
-The MeatAxe helper `ProperSubmodule` was applied to the five indecomposable blocks:
+### 5.1 Run-dependent MeatAxe submodule choices
 
-```gap
-properQ := List(compsQ, ProperSubmodule);;
-List(properQ, Length);
-```
+The helper `ProperSubmodule` is not deterministic at the level of the selected proper submodule. In separate user-run sessions, applying it to the 36-dimensional indecomposable block `compsQ[5]` returned a proper submodule of dimension 9 in one run and dimension 18 in another. Both choices can occur and lead to different filtrations of the same block.
 
-Output:
+Consequently, names such as `subQ[5]`, `sub27`, or a list called `simple9` assembled from one particular descent must not be treated as canonical composition factors. A reported candidate list with dimensions `[18,9,0,9]` was an invalid assembly and is superseded by the four independently constructed `qFactors` of dimensions 9.
 
-```text
-[ 3, 3, 3, 3, 18 ]
-```
+The dimension-18 descent in the current replay remains a valid filtration choice:
+- the 36-dimensional block has a selected 18-dimensional submodule and an 18-dimensional quotient;
+- each of those two 18-dimensional modules has a selected 9-dimensional submodule;
+- this yields four 9-dimensional composition-factor candidates.
 
-These are dimensions of bases returned for one proper submodule in each block (not counts of submodules). The corresponding submodules and quotients were reconstructed:
+But this does **not** establish a unique order of the four simple factors in a radical series.
 
-```gap
-properMods := List([1..5], i ->
-    SubmoduleRep(compsQ[i], properQ[i])
-);;
-quotQ := List([1..5], i ->
-    QuotientRep(compsQ[i], properQ[i])
-);;
-List(properMods, r -> r.dimension);
-List(quotQ, r -> r.dimension);
-```
+### 5.2 Corrected 9-dimensional factor identification
 
-Both outputs:
+The earlier log already contains the corrected `GroupHomBasisFixed` computation. The first implementation error was traced to the fact that GAP's `NullspaceMat` returns a left kernel; the corrected construction uses `NullspaceMat(TransposedMat(v))` when solving the intertwining equations. The corrected routine independently reproduces the relevant Hom data.
+
+For the four 9-dimensional `qFactors`, the reported Hom-dimension matrix against the four tensor candidates is:
 
 ```text
-[ 3, 3, 3, 3, 18 ]
+homDims = [
+  [0,0,0,1],
+  [0,1,0,0],
+  [0,0,1,0],
+  [1,0,0,0]
+]
 ```
 
-The quotient decomposition check:
-
-```gap
-decQuotQ := List(quotQ, Decompose);;
-List(decQuotQ, d -> List(d, Length));
-```
-
-Output:
+The full-rank intertwiner checks are:
 
 ```text
-[ [ 3 ], [ 3 ], [ 3 ], [ 3 ], [ 18 ] ]
+isoChecks = [
+  [1,4,9,true],
+  [2,2,9,true],
+  [3,3,9,true],
+  [4,1,9,true]
+]
 ```
 
-The next descent found:
+With
+`tensorCandidates = [natL⊗natR, natL⊗dualR, dualL⊗natR, dualL⊗dualR]`,
+the identification is:
 
-```gap
-properNestedMods := List(properMods, ProperSubmodule);;
-properNestedQuot := List(quotQ, ProperSubmodule);;
-List(properNestedMods, Length);
-List(properNestedQuot, Length);
-```
+| Factor | Isomorphic tensor candidate |
+|---|---|
+| `qFactors[1]` | `dualL ⊗ dualR` |
+| `qFactors[2]` | `natL ⊗ dualR` |
+| `qFactors[3]` | `dualL ⊗ natR` |
+| `qFactors[4]` | `natL ⊗ natR` |
 
-Both outputs:
+The four tensor candidates are reported absolutely irreducible. Therefore each nonzero intertwiner of rank 9 gives an isomorphism, and the reported checks identify all four 9-dimensional factors. The corrected `GroupHomBasisFixed` calculation is an independent intertwiner computation from the `HomBasis` method used in the representation audit.
 
-```text
-[ 0, 0, 0, 0, 9 ]
-```
+### 5.3 The 3-dimensional factors and tensor-square consistency check
 
-Here `0` means the returned basis list was empty. For the fifth 18-dimensional submodule and fifth 18-dimensional quotient, a proper submodule of dimension 9 was returned.
+The corrected `GroupHomBasisFixed` routine also reproduces the 8×8 Hom-dimension matrix for the eight 3-dimensional composition factors, with 16 nonzero intertwiner checks of rank 3. This corroborates the pairing and identifications recorded in the earlier log.
 
-The four 9-dimensional factors were then reconstructed:
+As an independent consistency check, the natural 3-dimensional module for each `GL(3,2)` factor has composition factors (1,T,T^*,1). Tensoring the two four-factor series predicts:
+- four trivial factors;
+- each of (T_L,T_L^*,T_R,T_R^*) with multiplicity two;
+- each of the four products (T_L^{(!*,)}\otimes T_R^{(!*,)}) once.
 
-```gap
-M18 := SubmoduleRep(properMods[5],
-    properNestedMods[5]);;
-M18quot := QuotientRep(properMods[5],
-    properNestedMods[5]);;
-N18 := SubmoduleRep(quotQ[5],
-    properNestedQuot[5]);;
-N18quot := QuotientRep(quotQ[5],
-    properNestedQuot[5]);;
+The total dimension is
+[
+4+4(2cdot3)+4(3cdot3)=4+24+36=64,
+]
+in agreement with the reported composition-factor profile of the 64-dimensional permutation module. This is a consistency check on multiplicities and dimensions, not a substitute for the explicit intertwiner certificates.
 
-factors9 := [M18, M18quot, N18, N18quot];;
-List(factors9, r -> r.dimension);
-```
+## 6. Equivariant splitting and provenance corrections
 
-Output:
+The splitting calculation has two reported equivalent checks:
+- `eqChecks = [true,true,true,true]` for the four generator-wise equations
+  `R64.genimages[k] * p = p * Inv.genimages[k]`;
+- `ForAll(R64.genimages, g -> g*p = p)` is also reported `true`, since the action on the invariant orbit-indicator module is trivial.
 
-```text
-[ 9, 9, 9, 9 ]
-```
+The left inverse check `inc*p = IdentityMat(4,F)` is `true`.
 
-Finally:
+The user reports the environment as GAP 4.11.1 and the SHA-256 of the local `reps.g` as `d2f421ff…47f8`. The abbreviated hash is preserved as supplied; the complete digest should be added when recovered. The definition of `ctG1` was also recovered in the earlier log.
 
-```gap
-proper9 := List(factors9, ProperSubmodule);;
-List(proper9, Length);
-```
+## 7. Current status and remaining open items
 
-Output:
+**Established by the combined user-run logs and current replay:**
+- the 64-point action, orbit sizes `[1,7,7,49]`, and the 64-dimensional permutation module;
+- the 4-dimensional invariant submodule and 60-dimensional quotient;
+- the explicit equivariant splitting checks;
+- the quotient's `[6,6,6,6,36]` indecomposable-block dimensions, endomorphism dimensions, pairwise Hom matrix, and two full-rank 6-dimensional isomorphisms;
+- the composition-factor dimension profile of eight 3-dimensional and four 9-dimensional factors;
+- the corrected 9-dimensional factor-to-tensor-candidate identification via full-rank intertwiner checks;
+- the corrected 8×8 Hom computation for the 3-dimensional factors, with 16 rank-3 intertwiner checks;
+- the tensor-square dimension/multiplicity consistency check.
 
-```text
-[ 0, 0, 0, 0 ]
-```
+The epistemic status remains **EXACT COMPUTATIONAL OBSERVATION**, based on user-run GAP/MeatAxe computations and the recovered log. This is not yet a standalone reproducibility certificate because the complete clean script and all pinned inputs are not yet in the repository.
 
-Thus the current replay found no nonzero proper submodule in any of these four 9-dimensional modules. The same empty-basis observation occurred for the eight 3-dimensional submodule/quotient candidates arising from the first four 6-dimensional blocks (four submodules and four quotients).
+**Still open:**
 
-## 6. Current structural picture and epistemic limits
+1. **Order of the four 9-dimensional factors in a radical series of (W_{36}).** The four factors and their isomorphism types are identified, but the order in a canonical radical filtration has not yet been established. The proposed next calculation is `DimHom` of each of the four tensor factors against the successive radical-series layers of dimensions 9, 18, and 9. Preserve the actual `RadicalSeries` and `DimHom` outputs before asserting an order.
+2. **Autonomous reproducibility script.** A single clean `.g` script is still needed, with deterministic basis choices, the corrected `GroupHomBasisFixed` implementation, explicit assertions, and version/hash provenance. In particular, do not hard-code run-dependent `ProperSubmodule` choices as if canonical.
+3. **600-cell / binary icosahedral calculation.** The status and contents of `binary_icosahedral_600_cell.g` have not yet been inspected in this audit.
 
-The observed composition-series dimension count is:
+The earlier proposed final-step check of `IsIrreducibleRep` and `IsAbsolutelyIrreducibleRep` should be understood in light of the corrected historical log: the user reports that the four 9D tensor candidates are already absolutely irreducible and that the corrected intertwiner checks identify the `qFactors`. The autonomous script should reproduce these predicates and intertwiner certificates rather than treating them as wholly unverified.
 
-\\[
-\underbrace{3+3}_{C_1}
-+\underbrace{3+3}_{C_2}
-+\underbrace{3+3}_{C_3}
-+\underbrace{3+3}_{C_4}
-+\underbrace{9+9+9+9}_{C_5}
-=24+36=60.
-\\]
+## 8. Next requested output
 
-Equivalently, the quotient has eight 3-dimensional factors and four 9-dimensional factors in the constructed filtrations:
-\\[
-60=8\cdot3+4\cdot9.
-\\]
-
-**What is established by this replay:** dimensions, explicit splitting and generator-wise equivariance, the five-block decomposition returned by `Decompose`, endomorphism dimensions, the two full-rank isomorphisms, the displayed Hom-dimension matrix, and the nested submodule/quotient dimensions.
-
-**What is not yet upgraded to a formal certificate:** the current transcript used `ProperSubmodule` returning an empty basis as the irreducibility test for the 3D and 9D candidates. Before labelling all twelve factors as simple in the final register, run the direct predicates `IsIrreducibleRep` (and, if required, `IsAbsolutelyIrreducibleRep`) on the reconstructed factors and preserve their outputs. The current replay also does not repeat the historical pairwise isomorphism classification of the twelve composition factors.
-
-No claim of absolute irreducibility, uniqueness of the chosen filtrations, or a complete module classification is made by this file. The result remains an exact computational observation tied to the reported GAP/MeatAxe session and the local `reps.g` implementation.
-
-## 7. Immediate next verification
-
-Run in the same GAP session:
-
-```gap
-simple3Candidates := Concatenation(
-    List([1..4], i -> [
-        SubmoduleRep(compsQ[i], properQ[i]),
-        QuotientRep(compsQ[i], properQ[i])
-    ])
-);;
-
-Print("3D irreducibility = ",
-    List(simple3Candidates, IsIrreducibleRep), "\\n");
-Print("3D absolute irreducibility = ",
-    List(simple3Candidates, IsAbsolutelyIrreducibleRep), "\\n");
-
-Print("9D irreducibility = ",
-    List(factors9, IsIrreducibleRep), "\\n");
-Print("9D absolute irreducibility = ",
-    List(factors9, IsAbsolutelyIrreducibleRep), "\\n");
-```
-
-Preserve the complete output before upgrading the epistemic status of the twelve factors.
+To close open item 1, capture from GAP the `RadicalSeries` of (W_{36}), together with `DimHom` for each of the four identified 9-dimensional tensor factors against the successive layers of dimensions 9, 18, and 9. That output will determine the order in the chosen radical filtration.
