@@ -1,3 +1,4 @@
+import pytest
 import numpy as np
 from scripts.audit_rgs_q6_equator_triplets import build_equator_data, gram_report
 
@@ -37,3 +38,32 @@ def test_raw_gram_reports_cross_sector_mixing_without_claiming_orthogonality():
     assert result["rank_A"] == result["rank_B"] == 3
     assert result["rank_joint"] == 6
     assert len(result["normalized_cross_singular_values"]) == 3
+
+
+
+def test_intrinsic_feec_m1_is_spd_and_antipodally_invariant():
+    from scripts.audit_rgs_q6_equator_triplets import assemble_intrinsic_q6_m1
+    states, edges = q6_data()
+    d = build_equator_data(states, edges)
+    M1 = assemble_intrinsic_q6_m1(states, edges)
+    assert M1.shape == (192, 192)
+    assert np.max(np.abs(M1 - M1.T)) < 1e-13
+    assert np.linalg.eigvalsh(M1).min() > 0
+    p, s = d["antipode_edge_permutation"], d["antipode_edge_sign"]
+    R = np.zeros((192, 192))
+    R[np.arange(192), p] = s
+    assert np.max(np.abs(R.T @ M1 @ R - M1)) < 1e-13
+
+
+def test_feec_m1_interface_has_cross_side_coupling_but_not_within_side():
+    from scripts.audit_rgs_q6_equator_triplets import assemble_intrinsic_q6_m1
+    states, edges = q6_data()
+    d = build_equator_data(states, edges)
+    M1 = assemble_intrinsic_q6_m1(states, edges)
+    lo, hi = d["lower_edges"], d["upper_edges"]
+    Mlo, Mhi = M1[np.ix_(lo, lo)], M1[np.ix_(hi, hi)]
+    cross = M1[np.ix_(lo, hi)]
+    assert np.max(np.abs(Mlo - (5/3) * np.eye(60))) < 1e-13
+    assert np.max(np.abs(Mhi - (5/3) * np.eye(60))) < 1e-13
+    assert np.count_nonzero(cross) == 180
+    assert np.max(np.abs(cross)) == pytest.approx(1/6)
