@@ -29,11 +29,13 @@ class MatrixVerifierTests(unittest.TestCase):
             for row in permutation:
                 rows.append("[ " + ", ".join("Z(2)^0" if x else "0*Z(2)" for x in row) + " ]")
             p.write_text("Q6_P := [\\n" + ",\\n".join(rows) + "\\n];;\\n")
-            w = [[int(i == j) for j in range(36)] for i in range(36)]
-            u = [[int(i == j) for j in range(36)] for i in range(36)]
+            transpose = list(map(list, zip(*permutation)))
+            w = [[int((i, j) in {(0, 1), (1, 0)} or (i == j and i > 1)) for j in range(36)] for i in range(36)]
+            u = mm_gf2(mm_gf2(transpose, w), permutation)
             g = d / "generators.json"
-            g.write_text(json.dumps({"generator_names": ["identity"], "rho_W": [w], "rho_U": [u]}))
+            g.write_text(json.dumps({"generator_names": ["noncommuting"], "rho_W": [w], "rho_U": [u]}))
             self.assertEqual(verify(p, g)["status"], "PASS")
+            self.assertNotEqual(mm_gf2(permutation, w), mm_gf2(u, permutation))
 
     def test_full_rank_identity_intertwines_itself(self):
         with tempfile.TemporaryDirectory() as tmp:
