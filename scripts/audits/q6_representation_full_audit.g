@@ -186,6 +186,18 @@ Q6_GroupHomBasisFixed := function(Q6_M, Q6_N)
             Q6_v{[(Q6_i-1)*Q6_n+1..Q6_i*Q6_n]}));
 end;;
 
+# Small-module sanity checks: the identity maps must span each
+# endomorphism space, while the two factor-supported modules are distinct.
+Q6_ULend := Q6_GroupHomBasisFixed(Q6_UL, Q6_UL);;
+Q6_URend := Q6_GroupHomBasisFixed(Q6_UR, Q6_UR);;
+Q6_crossHom := Q6_GroupHomBasisFixed(Q6_UL, Q6_UR);;
+Q6_Assert(Length(Q6_ULend) = 1 and RankMat(Q6_ULend[1]) = 6,
+          "Left 6D module endomorphism-space sanity check failed");
+Q6_Assert(Length(Q6_URend) = 1 and RankMat(Q6_URend[1]) = 6,
+          "Right 6D module endomorphism-space sanity check failed");
+Q6_Assert(Length(Q6_crossHom) = 0,
+          "Left and right 6D modules unexpectedly have a nonzero Hom");
+
 Q6_HomBasis := Q6_GroupHomBasisFixed(Q6_W36, Q6_U36);;
 Q6_homDim := Length(Q6_HomBasis);;
 Q6_homRanks := List(Q6_HomBasis, RankMat);;
