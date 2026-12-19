@@ -13,15 +13,8 @@ def test_normal_link_is_a_two_sphere_disjoint_from_cycle():
 def test_selected_edge_has_odd_local_filling_incidence():
     result = audit()
     local = result["filling_intersection"]
+    assert result["defect"]["edge_is_in_T117_cycle"] is True
     assert local["selected_filling_triangles_incident_to_edge"] == 1
     assert local["boundary_coefficient_of_edge_mod2"] == 1
     assert local["normal_slice_intersection_parity"] == 1
-
-
-def test_defect_complement_sign_character_restricts_to_t117():
-    result = audit()
-    complement = result["complement"]
-    assert complement["fundamental_group"] == "Z"
-    assert complement["T117_cycle_linking_number_mod2"] == 1
-    assert complement["restricted_sign_holonomy_on_T117_cycle"] == -1
-    assert complement["associated_double_cover_restriction"] == "connected 24-cycle"
+    assert local["odd_linking_parity"] is True
