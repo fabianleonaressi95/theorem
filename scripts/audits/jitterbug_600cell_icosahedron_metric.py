@@ -52,7 +52,7 @@ def _graph_isomorphism(source: np.ndarray, target: np.ndarray) -> list[int]:
             return [int(x) for x in mapping]
         unassigned = [i for i in range(n) if mapping[i] is None]
         # Maximise constraints from already assigned vertices.
-        i = max(unassigned, key=lambda x: sum(mapping[j] is not None for j in range(n)))
+        i = max(unassigned, key=lambda x: sum(\n            mapping[h] is not None and bool(source[x, h])\n            for h in range(n)\n        ))
         for j in range(n):
             if j in used:
                 continue
