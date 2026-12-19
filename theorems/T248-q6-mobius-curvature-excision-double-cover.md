@@ -35,7 +35,7 @@ Let (C_{24}) be the explicit 24-triangle filling from T247. The audit verifies
 =\langle\omega,\partial C_{24}\rangle
 =1\pmod2.
 \]
-Thus the odd curvature parity is realized by a concrete extension, not merely asserted as an obstruction. The number of negative-curvature triangles for this particular extension is reported in the JSON certificate. It is not claimed to be minimal.
+Thus the odd curvature parity is realized by a concrete extension, not merely asserted as an obstruction. For the specified extension, the exact audit gives **14 negative-curvature triangles**. This is the support size of this explicit representative, not a proven minimum over all extensions.
 
 A defect on exactly one triangle of the full order complex is not an admissible global curvature: every triangle lies in a tetrahedron, and a 2-cochain supported on one triangle has nonzero coboundary on a tetrahedron containing it. Any global curvature must obey Bianchi. In particular, the phrase “put curvature on one triangle” can only mean a relative/local model with a boundary or singularity, not a globally defined curvature 2-cocycle on the closed (S^4).
 
