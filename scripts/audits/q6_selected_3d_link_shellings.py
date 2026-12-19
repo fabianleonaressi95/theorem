@@ -11,7 +11,6 @@ This is a sufficient certificate only: failure of this fixed order is not
 evidence that a selected complex is not a ball.
 """
 from collections import defaultdict
-from functools import lru_cache
 from itertools import combinations
 from pathlib import Path
 import sys
@@ -219,7 +218,6 @@ def find_shelling(tetrahedra, max_states=20):
     }
 
 
-@lru_cache(maxsize=1)
 def build_link_families():
     links = defaultdict(list)
     for ambient_facet in S6_FACETS:
