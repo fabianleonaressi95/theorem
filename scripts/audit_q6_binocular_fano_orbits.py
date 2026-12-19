@@ -78,8 +78,8 @@ def build_audit():
     def product_orbit(rep):
         return {product_action(g, rep) for g in product_group}
 
-    rep_a = (OUTSIDE[0], LINE[0])
-    rep_b = (LINE[0], OUTSIDE[0])
+    rep_a = ((0, 0, 1), (1, 0, 0))
+    rep_b = ((1, 0, 0), (0, 0, 1))
     orbit_a = product_orbit(rep_a)
     orbit_b = product_orbit(rep_b)
     assert orbit_a == set(family_a)
