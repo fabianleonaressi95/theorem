@@ -22,7 +22,7 @@ class MatrixVerifierTests(unittest.TestCase):
                 vals = ["0*Z(2)"] * 36
                 vals[i] = "Z(2)^0"
                 rows.append("[ " + ", ".join(vals) + " ]")
-            p.write_text("Q6_P := [\\n" + ",\\n".join(rows) + "\\n];;\\n")
+            p.write_text("Q6_P := [\n" + ",\n".join(rows) + "\n];;\n")
             identity = [[int(i == j) for j in range(36)] for i in range(36)]
             g = d / "generators.json"
             g.write_text(json.dumps({"generator_names": ["test-id"], "rho_W": [identity], "rho_U": [identity]}))
