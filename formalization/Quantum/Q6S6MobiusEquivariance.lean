@@ -46,7 +46,11 @@ def permuteSet (σ : Equiv.Perm Coordinate)
 theorem card_permuteSet
     (σ : Equiv.Perm Coordinate) (A : Finset Coordinate) :
     (permuteSet σ A).card = A.card := by
-  exact Finset.card_image_iff.mpr σ.injective
+  unfold permuteSet
+  exact Finset.card_image_iff.mpr
+    (by
+      intro a ha b hb hab
+      exact σ.injective hab)
 
 theorem subset_permuteSet
     (σ : Equiv.Perm Coordinate) (A B : Finset Coordinate) :
@@ -99,7 +103,8 @@ theorem chamber_action_composition
 
 theorem permutohedron_chamber_count :
     Fintype.card Chamber = 720 := by
-  norm_num [Chamber]
+  rw [Fintype.card_perm]
+  norm_num [Coordinate]
 
 /-- The action on chambers is transitive: σ sends c to d via d * c⁻¹. -/
 theorem chamber_action_transitive (c d : Chamber) :
