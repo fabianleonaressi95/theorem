@@ -1,0 +1,20 @@
+{
+  "schema_version": "soccerball-binocular-landmarks-v1",
+  "units": "metres",
+  "camera_projection_matrices": {
+    "left": [[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "right": [[0,0,0,0],[0,0,0,0],[0,0,0,0]]
+  },
+  "reference_landmarks": {
+    "v0": [0.0,0.0,0.0],
+    "p0": [0.0,0.0,0.0]
+  },
+  "observations": {
+    "v0": {"left":[0.0,0.0],"right":[0.0,0.0]},
+    "p0": {"left":[0.0,0.0],"right":[0.0,0.0]}
+  },
+  "panels": [
+    {"boundary_landmark_ids":["v0","v1","v2","v3","v4"],
+     "centre_landmark_id":"p0"}
+  ]
+}
