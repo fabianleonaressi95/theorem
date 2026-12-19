@@ -78,4 +78,4 @@ Files:
 - \`scripts/audit_t241_rc_snub_vertex_metric.py\`
 - \`tests/test_t241_rc_snub_vertex_metric.py\`
 
-**Validation status:** code and regression tests are added in this change. No local or CI execution is claimed until the workflow result is available.
+**Validation:** GitHub Actions workflow `T241 RC-to-snub vertex metric audit` passed on commit `8118ba5530ff23105f71978dfc80187d99a81216`. The endpoint/incidence/metric regression suite reports 7 passed in 3.57 s, and the standalone audit exits successfully with `T241 RC-to-snub vertex-map/metric audit: PASS`. The explicit-dependency audit and T155 geometric/theorem-register audit also passed on this revision. The theorem master register was regenerated and contains this card as CONDITIONAL.
