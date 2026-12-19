@@ -127,6 +127,13 @@
       }
     },
     "sheaf_m5_control4": {
+      "protocol": "identical split/features/rows; M5 = base CE head + 2 sheaf-filtered disparity coords at own state block; L_F = delta^T delta for graph/spherical/learned/learned_shared transports; restrictions and CE weights fit on fit_rows only; temperature fitted on internal validation rows only; paired unit = held-out subjects",
+      "base_ce_valcal": {
+        "accuracy": {
+          "mean": 0.6270239489628227,
+          "ci95": [
+            0.5836073541146355,
+            0.6758202605401815
       "protocol": "identical split/features/rows; M5 = base CE head + 2 sheaf-filtered disparity coords at own state block; L_F = delta^T delta for graph/spherical/learned/learned_shared/learned_bochner(M6)/learned_forman transports; restrictions and CE weights fit on fit_rows only; temperature fitted on internal validation rows only; paired unit = held-out subjects",
       "base_ce_valcal": {
         "accuracy": {
@@ -138,6 +145,10 @@
           "n": 7
         },
         "log_loss": {
+          "mean": 0.8503323451401953,
+          "ci95": [
+            0.8302433707473506,
+            0.8694548759956151
           "mean": 0.8484895200496076,
           "ci95": [
             0.8274766935567969,
@@ -149,6 +160,10 @@
       "variants": {
         "graph": {
           "accuracy": {
+            "mean": 0.6526752394309286,
+            "ci95": [
+              0.6137403031778669,
+              0.6947810757313315
             "mean": 0.6632950811511258,
             "ci95": [
               0.6250935931812001,
@@ -157,6 +172,10 @@
             "n": 7
           },
           "log_loss": {
+            "mean": 0.8396096334032669,
+            "ci95": [
+              0.8180161564956154,
+              0.8604446556139332
             "mean": 0.8370689031892684,
             "ci95": [
               0.8145970630566158,
@@ -167,6 +186,10 @@
         },
         "spherical": {
           "accuracy": {
+            "mean": 0.6526752394309286,
+            "ci95": [
+              0.6137403031778669,
+              0.6947810757313315
             "mean": 0.6632950811511258,
             "ci95": [
               0.6250935931812001,
@@ -175,6 +198,10 @@
             "n": 7
           },
           "log_loss": {
+            "mean": 0.8396096333002355,
+            "ci95": [
+              0.8180161563586422,
+              0.8604446555476845
             "mean": 0.8370689032080233,
             "ci95": [
               0.814597063081045,
@@ -185,6 +212,10 @@
         },
         "learned": {
           "accuracy": {
+            "mean": 0.6655354604631695,
+            "ci95": [
+              0.6283991794464105,
+              0.70615975192918
             "mean": 0.6726231676510742,
             "ci95": [
               0.6342046984832839,
@@ -193,6 +224,10 @@
             "n": 7
           },
           "log_loss": {
+            "mean": 0.8329907851912344,
+            "ci95": [
+              0.8103102780430367,
+              0.855030599859863
             "mean": 0.8314581918401461,
             "ci95": [
               0.8079913616854137,
@@ -203,6 +238,10 @@
         },
         "learned_shared": {
           "accuracy": {
+            "mean": 0.6636132492581656,
+            "ci95": [
+              0.6258966989142827,
+              0.7044767548942089
             "mean": 0.6734720298716954,
             "ci95": [
               0.6349406432593169,
@@ -211,6 +250,10 @@
             "n": 7
           },
           "log_loss": {
+            "mean": 0.8342421527252907,
+            "ci95": [
+              0.811762232470265,
+              0.8560681732641944
             "mean": 0.8309484597957544,
             "ci95": [
               0.8076660669302641,
@@ -256,6 +299,11 @@
           }
         }
       },
+      "paired_diff_learned_minus_base": {
+        "mean": 0.03851151150034677,
+        "ci95": [
+          0.02434120998401838,
+          0.05436780202994968
       "model_map": "M6_connection = learned_bochner (Bochner part B of L_F = B + F); M7_connection_plus_curvature = learned (full L_F = B + F, identical to M5); learned_forman isolates the block-diagonal Forman/curvature part",
       "paired_diff_learned_minus_base": {
         "mean": 0.032215305579155674,
@@ -266,6 +314,10 @@
         "n": 7
       },
       "paired_diff_learned_shared_minus_base": {
+        "mean": 0.036589300295342894,
+        "ci95": [
+          0.023080931389793464,
+          0.05154112857927861
         "mean": 0.03306416779977682,
         "ci95": [
           0.019864713566134465,
@@ -291,6 +343,10 @@
       },
       "loco_sector_ablation_learned": {
         "1": {
+          "mean": 0.4801144262441248,
+          "ci95": [
+            0.46018009980898145,
+            0.5013180838392702
           "mean": 0.4811710375410199,
           "ci95": [
             0.45829462548067845,
@@ -299,6 +355,10 @@
           "n": 7
         },
         "7_L": {
+          "mean": 0.4989647971237004,
+          "ci95": [
+            0.45986490619629233,
+            0.5368237525323744
           "mean": 0.4979247870079612,
           "ci95": [
             0.4600245279824026,
@@ -307,6 +367,10 @@
           "n": 7
         },
         "7_R": {
+          "mean": 0.5188553693009836,
+          "ci95": [
+            0.4497352543517033,
+            0.588244615516636
           "mean": 0.5250005387469486,
           "ci95": [
             0.45771536998608475,
@@ -315,6 +379,10 @@
           "n": 7
         },
         "49": {
+          "mean": 0.5234484535514335,
+          "ci95": [
+            0.4576281002278824,
+            0.5974487692951428
           "mean": 0.5207298044184788,
           "ci95": [
             0.4509592047723901,
@@ -323,6 +391,7 @@
           "n": 7
         }
       },
+      "learned_tau": 0.06534525981360509,
       "learned_tau": 0.0645303037497273,
       "paired_unit": "7 held-out subjects (paired per-subject differences, not 24 independent observations)"
     },
@@ -804,6 +873,7 @@
     "ridge heads are least-squares approximations; M4 log-loss is uncalibrated (same caveat as synthetic run)",
     "M5 learned restrictions are diagonal positive gains (PR #1430 machinery); full non-orthogonal transports remain OPEN",
     "Weitzenbock decomposition NOT derived for this operator",
+    "24-subject seeded ensemble; paired statistics have n=7 held-out subjects; generalization to all 407 participants and other tasks remains OPEN"
     "24-subject seeded ensemble; paired statistics are per held-out subject; results are NUMERIC, generalization beyond this corpus OPEN"
   ]
 }
