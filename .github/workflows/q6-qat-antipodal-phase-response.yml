@@ -1,0 +1,32 @@
+name: Q6 QAT antipodal phase-response audit
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audits/q6_qat_antipodal_phase_response.py"
+      - "tests/test_q6_qat_antipodal_phase_response.py"
+      - "docs/research/QAT_Q6_PSU_ANTIPODAL_PHASE_RESPONSE.md"
+      - ".github/workflows/q6-qat-antipodal-phase-response.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audits/q6_qat_antipodal_phase_response.py"
+      - "tests/test_q6_qat_antipodal_phase_response.py"
+      - "docs/research/QAT_Q6_PSU_ANTIPODAL_PHASE_RESPONSE.md"
+      - ".github/workflows/q6-qat-antipodal-phase-response.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip numpy scipy pytest
+      - run: pytest -q tests/test_q6_qat_antipodal_phase_response.py
+      - run: python scripts/audits/q6_qat_antipodal_phase_response.py --output q6_qat_antipodal_phase_response.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q6-qat-antipodal-phase-response
+          path: q6_qat_antipodal_phase_response.json
