@@ -30,3 +30,9 @@ def test_a5_six_cycle_has_matching_orientation_character():
     assert action["permutation_sign_on_chamber_basis"] == 1
     assert action["AHK_presentation_preserved"] is True
     assert action["standard_ample_class_preserved"] is True
+
+
+def test_boolean_lattice_mobius_inversion_is_exact():
+    result = audit()["boolean_lattice_mobius_inversion"]
+    assert result["intervals_checked"] == 729
+    assert result["zeta_mobius_convolution_verified"] is True
