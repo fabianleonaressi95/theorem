@@ -45,3 +45,29 @@ def test_polarization_is_odd_under_epsilon_reversal():
 def test_susceptibility_is_finite_and_not_assumed_nonzero():
     for t in (0.1, 0.3, 0.7):
         assert np.isfinite(model.cap_susceptibility(t))
+
+# Exercise the 600-cell--2I--Q6 module bridge from the established Q6 Actions
+# workflow, because a workflow newly introduced inside this PR is not yet
+# available to pull_request runs from the base branch.
+def test_600cell_2i_q6_permutation_module_obstruction():
+    from audits.q6_600cell_2i_module_bridge import full_audit
+
+    result = full_audit()
+    assert result["twoI_and_600_cell"]["twoI_order"] == 120
+    assert result["a5_target_q6_antipodal_pair_orbits"] == (15, 15, 30, 30, 30)
+    assert result["q6_pair_stabilizer_orders"] == (4, 4, 2, 2, 2)
+    assert result["600_cell_antipodal_pairs_A5_equivariant_bijection_to_q6_pairs"] is False
+    assert result["complex_intertwiner_space_dimension"] == 240
+
+
+def test_600cell_and_q6_incidence_graph_degree_obstruction():
+    from audits.q6_600cell_incidence_spectrum import full_audit
+
+    result = full_audit()
+    assert result["600_cell_vertices"] == 120
+    assert result["600_cell_edges"] == 720
+    assert result["q6_antipodal_square_pairs"] == 120
+    assert result["q6_pair_graph_edges"] == 960
+    assert result["600_cell_degree_set"] == (12,)
+    assert result["q6_pair_graph_degree_set"] == (16,)
+    assert result["graph_isomorphism_obstructed_by_degree"] is True
