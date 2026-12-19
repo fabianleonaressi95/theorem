@@ -61,6 +61,26 @@
     "graph_laplacian_gap_exact": "5 - sqrt(5)",
     "graph_laplacian_gap_numeric": 2.76393202250021,
     "status": "NUMERIC_COORDINATE_RECONSTRUCTION_EXACT_INTEGER_LINK_CERTIFICATE",
-    "interpretation": "icosahedral triangulated S2 candidate for Frolov angular section; no continuum convergence claimed"
+    "interpretation": "icosahedral triangulated S2 candidate for Frolov angular section; no continuum convergence claimed",
+    "tangent_link_embedding": {
+      "ambient": "T_q0 S3 identified with R3",
+      "projected_vertices": 12,
+      "adjacent_dot_exact": "1/sqrt(5)",
+      "angular_edge_angle": "arccos(1/sqrt(5))",
+      "unit_sphere_edge_chord": "sqrt(2-2/sqrt(5))",
+      "physical_shell_edge_chord": "r(l)*sqrt(2-2/sqrt(5))",
+      "status": "NUMERICALLY_CHECKED_EXACT_FORM_FROM_600_CELL_INNER_PRODUCTS"
+    }
+  },
+  "jitterbug_kinematics": {
+    "original_fuller_gray_motion": "PARAMETERIZED",
+    "radial_vertex_displacement": "sqrt(2/3)*EL*cos(gamma)",
+    "extra_extended_stages": [
+      "snub cube",
+      "rhombic cuboctahedron"
+    ],
+    "extra_stage_hinge_axes_and_closure": "NOT PROVIDED IN RECOVERED PUBLIC DESCRIPTION",
+    "map_to_frolov_areal_radius": "OPEN",
+    "reason": "vertex radial displacement V(gamma) is not by itself the areal radius r(l)"
   }
 }
