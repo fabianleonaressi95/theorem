@@ -89,6 +89,15 @@ This obstruction is independent of the asymptotic vacuum polynomial conditions. 
 
 Thus the result is not a no-go for all PSU–Anti-Twin constructions. It tells us that the simple picture of two coincident, simultaneously flaring metric sheets is incompatible with this interaction-only Hassan–Rosen ansatz.
 
+## CI verification
+
+- GitHub Actions run: https://github.com/fabianleonaressi95/theorem/actions/runs/50483712197
+- Tested commit: `963082c513ce042cb9113d606b77c5fa9a789d4e`.
+- Dedicated suite: **5 passed in 0.11 s**.
+- Standalone audit completed; all three deterministic samples satisfy the potential-difference identities and the non-positive product identity to floating-point precision.
+- Maximum absolute product-identity residual in the three samples: `1.3877787807814457e-17`.
+- Artifact ID: `17307249657`; SHA256 zip digest `b44d2f5a2919c1653cd8c1600d5439d8aef86219056e728b92a9e0ab0b467a17`.
+
 ## Verification and epistemic status
 
 The accompanying script evaluates the two potential differences independently from elementary symmetric polynomials, checks \(\widetilde P=P/x_\Omega^2\), and verifies the non-positive product identity on deterministic parameter samples.
