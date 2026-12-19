@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Exact chain-level linking audit for the T251 normal-link sphere.
+"""Exact local normal-slice linking audit for the T251 defect.
 
-The finite certificate computes C24 intersect link(e) over GF(2), then
-separates that combinatorial pairing from the standard PL/topological
-meridian interpretation.
+The simplicial link models the normal sphere. The chain intersection is
+taken with a sufficiently small PL normal sphere at an interior point of e,
+so only cofaces of e contribute. Topological meridian consequences are
+reported separately from the finite incidence certificate.
 """
 import json
 import sys
