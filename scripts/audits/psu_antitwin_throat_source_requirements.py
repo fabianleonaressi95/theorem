@@ -40,9 +40,9 @@ def canonical_scalar_null_contraction(phi_dot_along_null: float) -> float:
     return phi_dot_along_null * phi_dot_along_null
 
 
-def phantom_scalar_null_contraction(phi_dot_along_null: float) -> float:
-    """Same scalar with reversed kinetic sign."""
-    return -(phi_dot_along_null * phi_dot_along_null)
+def phantom_scalar_null_contraction(phi_dot_along_null: float, G_newton: float = 1.0) -> float:
+    """Reversed-kinetic scalar in the 1/(16*pi*G) action convention."""
+    return -(phi_dot_along_null * phi_dot_along_null) / (4.0 * math.pi * G_newton)
 
 
 def audit() -> dict:
