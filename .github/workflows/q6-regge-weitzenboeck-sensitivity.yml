@@ -1,0 +1,45 @@
+name: Q6 controlled curvature sensitivity
+
+on:
+  push:
+    paths:
+      - "src/q6_six_dimensional_covariant.py"
+      - "src/q6_regge_weitzenboeck_sensitivity.py"
+      - "tests/test_q6_regge_weitzenboeck_sensitivity.py"
+      - "research/vesica_spacetime_audit/71_regge_weitzenboeck_sensitivity.md"
+      - ".github/workflows/q6-regge-weitzenboeck-sensitivity.yml"
+  pull_request:
+    paths:
+      - "src/q6_six_dimensional_covariant.py"
+      - "src/q6_regge_weitzenboeck_sensitivity.py"
+      - "tests/test_q6_regge_weitzenboeck_sensitivity.py"
+      - "research/vesica_spacetime_audit/71_regge_weitzenboeck_sensitivity.md"
+      - ".github/workflows/q6-regge-weitzenboeck-sensitivity.yml"
+  workflow_dispatch:
+
+jobs:
+  curvature-sensitivity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip numpy scipy pytest
+      - run: python -m pytest -q tests/test_q6_regge_weitzenboeck_sensitivity.py
+      - name: Emit machine-readable sensitivity report
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from src.q6_regge_weitzenboeck_sensitivity import regge_weitzenboeck_sensitivity_report
+          report = regge_weitzenboeck_sensitivity_report()
+          Path("q6_regge_weitzenboeck_sensitivity.json").write_text(
+              json.dumps(report, indent=2) + "\\n", encoding="utf-8"
+          )
+          print(json.dumps(report, indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q6-regge-weitzenboeck-sensitivity
+          path: q6_regge_weitzenboeck_sensitivity.json
