@@ -64,7 +64,7 @@ def audit():
                   "does not prove existence of a regular two-ended solution",
                   "does not determine beta coefficients from PSU",
                   "does not establish perturbative stability",
-                  "does not identify the finite Q6 cochain with a continuum bimetric connection"]}
+                  "does not identify the finite Q6 cochain with a continuum bimetric connection"]
     }
 
 
