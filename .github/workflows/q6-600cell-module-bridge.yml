@@ -1,0 +1,39 @@
+name: Q6 600-cell binary-icosahedral module bridge audit
+on:
+  pull_request:
+    paths:
+      - "audits/q6_600cell_2i_module_bridge.py"
+      - "audits/dodeca_icosa_q6_equivariance_obstruction.py"
+      - "audits/dodeca_icosa_q6_count_bridge.py"
+      - "audits/q6_600cell_incidence_spectrum.py"
+      - "tests/test_q6_600cell_2i_module_bridge.py"
+      - "tests/test_q6_600cell_incidence_spectrum.py"
+      - "audits/dodeca_icosa_q6_equivariance_obstruction.py"
+      - "audits/dodeca_icosa_q6_count_bridge.py"
+      - ".github/workflows/q6-600cell-module-bridge.yml"
+  push:
+    branches:
+      - "research/q6-600cell-module-bridge"
+    paths:
+      - "audits/q6_600cell_2i_module_bridge.py"
+      - "audits/q6_600cell_incidence_spectrum.py"
+      - "tests/test_q6_600cell_2i_module_bridge.py"
+      - "tests/test_q6_600cell_incidence_spectrum.py"
+      - ".github/workflows/q6-600cell-module-bridge.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-finite-group-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --disable-pip-version-check numpy
+      - run: python audits/q6_600cell_2i_module_bridge.py
+      - run: python audits/q6_600cell_incidence_spectrum.py
+      - run: PYTHONPATH=. python -m unittest discover -s tests -p 'test_q6_600cell_2i_module_bridge.py' -v
+      - run: PYTHONPATH=. python -m unittest discover -s tests -p 'test_q6_600cell_incidence_spectrum.py' -v
