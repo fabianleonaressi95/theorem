@@ -11,7 +11,7 @@ def test_both_alternating_patterns_have_vertex_bijections():
         "101010101010",
     ]
     for item in report["patterns_audited"]:
-        assert item["incidence_isomorphisms"] > 0
+        assert item["incidence_isomorphisms"] == 24
         assert item["vertex_map_is_bijection"] is True
         assert sorted(item["representative_rc_to_snub_vertex_map"]) == list(range(24))
 
