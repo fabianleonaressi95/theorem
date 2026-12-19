@@ -1,5 +1,5 @@
 {
-  "status": "EXACT_LOCAL_THROAT_AND_ASYMPTOTIC_CONSTRAINTS",
+  "status": "EXACT_LOCAL_THROAT_AND_ASYMPTOTIC_CONSTRAINTS_CI_VERIFIED",
   "parent_pr": 1550,
   "asymptotic_X_cI": {
     "g": "beta_0 - 3 beta_1 c + 3 beta_2 c^2 - beta_3 c^3 = 0",
@@ -19,5 +19,17 @@
     "non-proportional two-ended branch",
     "PSU-derived beta coefficients",
     "perturbative stability"
-  ]
+  ],
+  "ci": {
+    "run_id": 50483159371,
+    "run_number": 7,
+    "conclusion": "success",
+    "tested_merge_ref": "5e491656c360be0e2aa707806c67ee7f28f50e67",
+    "tested_head_sha": "503429421b95efacbe08742347b87cc373a35499",
+    "pytest": "6 passed in 0.11s",
+    "audit": "success",
+    "artifact_id": 17307688397,
+    "artifact_sha256": "8ed310aa7e8799c5373580a4f78314bbfa0ca52ad20d24b9dea955626db0fdf1"
+  },
+  "correction": "Initial run caught a script import-path issue after the six tests passed; the audit was made standalone and the successful CI run verifies the corrected implementation."
 }
