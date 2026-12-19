@@ -90,12 +90,15 @@ the Hom space using an explicit right-action equation solver. It asserts
 `dim Hom(W36,U_L tensor U_R)=1`, rank 36, and all four generator equations,
 then writes the actual intertwiner matrix as executable GAP data.
 
-**Replay status: SCRIPT ADDED, NOT YET EXECUTED END-TO-END.** The script is
-designed to select the 6D modules by which direct-product factor acts
-trivially, rather than relying on fixed component indices. The decomposition
-routine itself remains the external Webb implementation and is pinned by
-the checksum above. The user must run the launcher locally and return the
-complete terminal output plus the generated matrix file before this
-checkpoint can be marked as independently replayed. Until then, the
-intertwiner remains an EXACT COMPUTATIONAL OBSERVATION from the supplied
-interactive GAP session, not a verified autonomous replay.
+**Replay status: PASSED in the user's GAP 4.11.1 environment.** The launcher
+reported `PASS_FULL_36D_TENSOR_ISOMORPHISM`, Hom dimension 1, Hom basis rank
+36, intertwiner rank 36, and all four generator equations true. The generated
+matrix was supplied and inspected as a 36×36 GF(2) matrix (11,185 bytes).
+SHA-256: `5278ceae2dd036226f4eb6df607befa5cd5f856bbe8b4d2390d3bf014a54a21e`. The serialized matrix still needs to be committed to
+the repository; until then the audit records its digest but does not claim
+the matrix file is already present on the PR branch.
+
+
+## Serialized intertwiner artifact
+
+The uploaded `Q6_REP_001_intertwiner_P.g` is 11,185 bytes and has 36 rows of 36 entries over GF(2). SHA-256: `5278ceae2dd036226f4eb6df607befa5cd5f856bbe8b4d2390d3bf014a54a21e`. The replay passed; the actual serialized file is awaiting repository commit.
