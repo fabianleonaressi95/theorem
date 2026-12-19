@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - "audits/q6_600cell_2i_module_bridge.py"
+      - "audits/dodeca_icosa_q6_equivariance_obstruction.py"
+      - "audits/dodeca_icosa_q6_count_bridge.py"
       - "audits/q6_600cell_incidence_spectrum.py"
       - "tests/test_q6_600cell_2i_module_bridge.py"
       - "tests/test_q6_600cell_incidence_spectrum.py"
