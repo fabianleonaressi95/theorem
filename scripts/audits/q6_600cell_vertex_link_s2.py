@@ -70,6 +70,24 @@ def audit_vertex_link(vertex_index: int = 0) -> dict:
     if n - len(edges) + len(triangles) != 2:
         raise AssertionError("link Euler characteristic is not 2")
 
+    # Project the 12 neighbours to the tangent S^2 at the chosen S^3 vertex.
+    # For adjacent 600-cell vertices q_i,q_j, q_0.q_i=q_0.q_j=c=phi/2
+    # and q_i.q_j=c. Their normalized tangent projections therefore have
+    # dot product (c-c^2)/(1-c^2)=c/(1+c)=1/sqrt(5).
+    q0 = points[vertex_index]
+    c = phi / 2.0
+    tangent_scale = np.sqrt(1.0 - c * c)
+    tangent_vertices = (points[neighbours] - c * q0[None, :]) / tangent_scale
+    tangent_gram = tangent_vertices @ tangent_vertices.T
+    edge_dots = np.array([tangent_gram[i, j] for i, j in edges])
+    expected_edge_dot = 1.0 / np.sqrt(5.0)
+    if not np.allclose(edge_dots, expected_edge_dot, atol=3e-12, rtol=0.0):
+        raise AssertionError("link edges do not project to regular icosahedral S2 edges")
+    if not np.allclose(np.linalg.norm(tangent_vertices, axis=1), 1.0, atol=3e-12):
+        raise AssertionError("tangent projections are not unit S2 vectors")
+    angular_edge_chord = np.sqrt(2.0 - 2.0 / np.sqrt(5.0))
+    angular_edge_angle = np.arccos(1.0 / np.sqrt(5.0))
+
     charpoly = integer_characteristic_polynomial(link)
     expected_charpoly = [
         1, 0, -30, -40, 255, 576, -580,
@@ -98,6 +116,16 @@ def audit_vertex_link(vertex_index: int = 0) -> dict:
         "combinatorial_laplacian_gap": "5 - sqrt(5)",
         "combinatorial_laplacian_gap_numeric": 5.0 - 5.0**0.5,
         "continuum_s2_first_scalar_eigenvalue": 2,
+        "tangent_link_embedding": {
+            "ambient_tangent_space": "T_q0 S3, identified with R3",
+            "all_12_projected_vertices_unit_norm": True,
+            "adjacent_projected_vertex_dot_product": "1/sqrt(5)",
+            "angular_edge_angle_radians": float(angular_edge_angle),
+            "unit_sphere_edge_chord": "sqrt(2 - 2/sqrt(5))",
+            "unit_sphere_edge_chord_numeric": float(angular_edge_chord),
+            "physical_shell_edge_chord": "r(l)*sqrt(2 - 2/sqrt(5))",
+            "status": "NUMERICALLY_CHECKED_EXACT_FORM_FROM_600_CELL_INNER_PRODUCTS"
+        },
         "warning": (
             "This is a coarse icosahedral graph on a vertex link, not a "
             "convergent S2 discretization and not the full Frolov radial spectrum."
