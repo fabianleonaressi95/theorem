@@ -71,3 +71,25 @@ The script writes
   implementation and its regression tests pass in CI.
 - **OPEN**: physical derivation from PSU dynamics, metric compatibility of
   a spacetime bundle connection, and any Einstein-equation realization.
+
+## CI verification
+
+Verified on 2026-12-19 by GitHub Actions run
+[50482918742](https://github.com/fabianleonaressi95/theorem/actions/runs/50482918742),
+run number 39, tested commit
+`09e0141020f52765fa8ac42763f516f60bbbff67`.
+
+- QAT phase-response tests: **8 passed**.
+- Dedicated Anti-Twin tests: **4 passed**.
+- Combined QAT and robustness regression tests: **13 passed**.
+- Standalone Anti-Twin connection audit: **success**.
+- QAT phase-response and robustness audit scripts: **success**.
+- Audit artifact uploaded successfully.
+
+The finite certificate reports zero residual for all three antipodal involutions,
+both chain/cochain intertwining identities, the zero-gauge connection law, and
+the curvature Anti-Twin law. The candidate has 32 nonzero edges and 32
+nonzero square curvatures, with curvature values \([-2,0,2]\).
+
+This CI result certifies only the finite cubical construction above. Physical
+PSU realization and its spacetime/Einstein interpretation remain **OPEN**.
