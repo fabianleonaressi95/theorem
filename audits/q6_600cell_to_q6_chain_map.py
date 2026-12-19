@@ -104,7 +104,8 @@ def build_square_projection():
         fixed = [0] * 6
         fixed[0], fixed[1] = start_corner
         free = (coordinate,)
-        fixed[coordinate] = 0  # canonical base value on a free coordinate\n        edge_cell = (free, tuple(fixed))
+        fixed[coordinate] = 0  # canonical base value on a free coordinate
+        edge_cell = (free, tuple(fixed))
         edge_id = target_edge_index[edge_cell]
         coefficient = 1 if start_corner[coordinate] == 0 else -1
         return edge_id, coefficient
