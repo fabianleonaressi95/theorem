@@ -16,6 +16,8 @@ N_VERTICES = 64
 N_EDGES = 192
 N_SQUARES = 240
 
+# Keep this module as the canonical standalone entrypoint for the Q6 Actions audit.
+
 
 def antipode(vertex: int) -> int:
     return 63 - vertex
