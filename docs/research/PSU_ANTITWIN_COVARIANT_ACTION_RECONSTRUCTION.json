@@ -1,0 +1,34 @@
+{
+  "status": "STRUCTURAL_CLASSIFICATION_CONDITIONAL_NO_GO",
+  "parent_pr": 1541,
+  "candidate_class": "Hassan-Rosen ghost-free bimetric action, conditional on two Lorentzian metrics on a common identified manifold",
+  "input_variables": [
+    "g_plus = g_c + g_r",
+    "g_minus = g_c - g_r",
+    "finite Q6 edge 1-cochain with signed antipodal pullback"
+  ],
+  "missing_definitions": [
+    "common manifold or sheet identification",
+    "physical metric seen by matter",
+    "continuum bundle and gauge group for Q6 cochain",
+    "cochain-to-continuum reconstruction map",
+    "field transformation laws and constraints"
+  ],
+  "exact_conditional_result": "On the proportional branch g_plus = g_minus = g, the algebraic bimetric interaction is metric-proportional; its null contraction vanishes and it cannot supply the negative Ellis radial T_kk.",
+  "action_derived": false,
+  "psu_source_derived": false,
+  "continuum_connection_derived": false,
+  "nonproportional_throat_solved": false,
+  "stability_analyzed": false,
+  "epistemic_labels": {
+    "input": "EXACT_INPUT",
+    "bimetric_form": "CONDITIONAL_STANDARD_ANSATZ",
+    "proportional_branch_obstruction": "EXACT_CONDITIONAL_NO_GO",
+    "physical_psu_realization": "OPEN"
+  },
+  "validation": {
+    "script": "scripts/audits/psu_antitwin_covariant_action_reconstruction.py",
+    "test": "tests/test_psu_antitwin_covariant_action_reconstruction.py",
+    "workflow": "PSU Anti-Twin covariant action reconstruction audit"
+  }
+}\n
