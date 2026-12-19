@@ -66,6 +66,14 @@ If \(X=I\) at a finite throat and the same coefficients satisfy both asymptotica
 
 Thus any finite throat in this vacuum interaction-only model must leave the identity branch at the throat (or introduce additional source terms / modify the assumptions). This is a conditional algebraic obstruction, not a no-go for all bimetric or PSU models.
 
+## CI verification
+
+- GitHub Actions run: https://github.com/fabianleonaressi95/theorem/actions/runs/50483159371
+- Tested merge ref: `5e491656c360be0e2aa707806c67ee7f28f50e67` (PR head `503429421b95efacbe08742347b87cc373a35499`).
+- Dedicated suite: **6 passed in 0.11 s**.
+- Standalone audit completed; both identity-asymptotic vacuum polynomials evaluate to zero for the regression coefficients; identity-branch throat radial residuals are `-1` in both sectors for `b_g=b_f=1`, `mu_g^2=mu_f^2=1`.
+- Artifact ID: `17307688397`; SHA256 zip digest `8ed310aa7e8799c5373580a4f78314bbfa0ca52ad20d24b9dea955626db0fdf1`.
+
 ## CI and epistemic status
 
 The tests verify the asymptotic polynomials, throat Einstein components, radial compatibility, and flare-out formulas. They do not solve the global ODE system.
