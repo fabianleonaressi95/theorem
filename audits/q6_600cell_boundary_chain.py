@@ -80,6 +80,21 @@ def six_hundred_cell_facets():
     return vertices, edges, triangles, tetrahedra, adjacency
 
 
+def graph_is_connected(vertex_count, edges):
+    adjacency = [set() for _ in range(vertex_count)]
+    for left, right in edges:
+        adjacency[left].add(right)
+        adjacency[right].add(left)
+    reached = {0}
+    frontier = [0]
+    while frontier:
+        vertex = frontier.pop()
+        for neighbor in adjacency[vertex] - reached:
+            reached.add(neighbor)
+            frontier.append(neighbor)
+    return len(reached) == vertex_count
+
+
 def verify_local_incidence(vertices, edges, triangles, tetrahedra, adjacency):
     """Check the standard local incidence data of the regular 600-cell."""
     edge_triangle = Counter()
@@ -107,6 +122,9 @@ def verify_local_incidence(vertices, edges, triangles, tetrahedra, adjacency):
     assert set(edge_triangle) == edge_set
     assert set(edge_tetrahedron) == edge_set
     assert set(triangle_tetrahedron) == triangle_set
+    assert len(vertex_triangle) == len(vertices)
+    assert len(vertex_tetrahedron) == len(vertices)
+    assert graph_is_connected(len(vertices), edges), "600-cell 1-skeleton must be connected"
     assert set(triangle_tetrahedron.values()) == {2}, (
         "each triangular face must belong to exactly two tetrahedral facets"
     )
@@ -122,6 +140,7 @@ def verify_local_incidence(vertices, edges, triangles, tetrahedra, adjacency):
     assert all(len(tuple(combinations(tetrahedron, 3))) == 4 for tetrahedron in tetrahedra)
 
     return {
+        "one_skeleton_connected": True,
         "vertex_degree": sorted({len(neighbors) for neighbors in adjacency}),
         "triangles_per_edge": sorted(set(edge_triangle.values())),
         "tetrahedra_per_edge": sorted(set(edge_tetrahedron.values())),
@@ -275,6 +294,8 @@ def audit():
 
     q_edges = cube_boundary_columns(6, 1)
     q_squares = cube_boundary_columns(6, 2)
+    q_edge_pairs = [tuple(sorted(column)) for column in q_edges]
+    assert graph_is_connected(64, q_edge_pairs), "Q6 1-skeleton must be connected"
     assert columns_compose_to_zero(q_squares, q_edges)
     q_ranks = [rank_mod_p(q_edges)[0], rank_mod_p(q_squares)[0]]
 
@@ -292,6 +313,7 @@ def audit():
         },
         "Q6_2_skeleton": {
             "cells_by_dimension": [64, 192, 240],
+            "one_skeleton_connected": True,
             "boundary_matrix_shapes": [[64, 192], [192, 240]],
             "chain_identity_over_Z": "d1*d2=0",
             "modular_ranks": q_ranks,
