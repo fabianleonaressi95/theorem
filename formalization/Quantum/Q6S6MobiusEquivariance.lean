@@ -38,28 +38,6 @@ theorem permute_complement_equivariant
   funext i
   rfl
 
-/-- The action preserves the Hamming weight (number of true coordinates). -/
-def support (x : Vertex) : Finset Coordinate :=
-  Finset.univ.filter (fun i => x i)
-
-theorem support_permuteVertex
-    (σ : Equiv.Perm Coordinate) (x : Vertex) :
-    support (permuteVertex σ x) =
-      (support x).image σ := by
-  ext i
-  simp [support, permuteVertex, Finset.mem_image]
-  constructor
-  · intro hi
-    exact ⟨σ.symm i, by simpa using hi, by simp⟩
-  · rintro ⟨j, hj, rfl⟩
-    simpa [permuteVertex] using hj
-
-theorem hamming_weight_permutation_invariant
-    (σ : Equiv.Perm Coordinate) (x : Vertex) :
-    (support (permuteVertex σ x)).card = (support x).card := by
-  rw [support_permuteVertex]
-  exact Finset.card_image_iff.mpr σ.injective
-
 /-- The induced action on subsets of the six coordinate labels. -/
 def permuteSet (σ : Equiv.Perm Coordinate)
     (A : Finset Coordinate) : Finset Coordinate :=
@@ -82,8 +60,8 @@ theorem subset_permuteSet
       Finset.mem_image.mpr ⟨x, hx, rfl⟩
     have hmem := h hx'
     rcases Finset.mem_image.mp hmem with ⟨b, hb, hbx⟩
-    have : b = x := σ.injective hbx
-    simpa [this] using hb
+    have hbx' : b = x := σ.injective hbx
+    simpa [hbx'] using hb
 
 /--
 Boolean-lattice Möbius function on B₆:
