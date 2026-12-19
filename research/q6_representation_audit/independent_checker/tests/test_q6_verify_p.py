@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from q6_verify_p import rank_gf2, mm_gf2, verify
+from q6_verify_p import parse_gap_matrix, rank_gf2, mm_gf2, verify
 
 
 class MatrixVerifierTests(unittest.TestCase):
@@ -12,6 +12,13 @@ class MatrixVerifierTests(unittest.TestCase):
 
     def test_multiplication_gf2(self):
         self.assertEqual(mm_gf2([[1, 1], [0, 1]], [[1, 0], [1, 1]]), [[0, 1], [1, 1]])
+
+    def test_parser_rejects_wrong_entry_count(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "bad.g"
+            p.write_text("Q6_P := [ [ Z(2)^0 ] ];;\n")
+            with self.assertRaisesRegex(ValueError, "1296"):
+                parse_gap_matrix(p)
 
     def test_full_rank_identity_intertwines_itself(self):
         with tempfile.TemporaryDirectory() as tmp:
