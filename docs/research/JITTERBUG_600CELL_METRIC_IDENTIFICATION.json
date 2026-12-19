@@ -1,0 +1,17 @@
+{
+  "status": "NUMERIC_GRAM_CONGRUENCE_CERTIFICATE",
+  "independent_models": [
+    "unit-circumradius regular icosahedron (Jitterbug ideal checkpoint)",
+    "tangent projection of 12 neighbours of a 600-cell vertex"
+  ],
+  "vertices": 12,
+  "edges": 30,
+  "edge_inner_product": "1/sqrt(5)",
+  "unit_sphere_edge_chord": "sqrt(2 - 2/sqrt(5))",
+  "criterion": "graph isomorphism followed by full 12x12 Gram-matrix comparison",
+  "epistemic_limits": [
+    "does not certify Jitterbug hinge transforms or trajectory",
+    "does not define gamma-to-l radial map",
+    "does not derive Minkowski/Frolov or PSU physics"
+  ]
+}

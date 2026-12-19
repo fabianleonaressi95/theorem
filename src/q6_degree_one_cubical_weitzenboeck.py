@@ -7,7 +7,9 @@ D1 D0 is the square holonomy defect, not zero for a curved connection.
 
 This is a finite-dimensional discrete connection construction (Q6 degree-one audit: corrected face-base transport, generic curvature, norm identity, and corrected tests). Its
 Bochner--Forman block split is an operator identity; it is not by itself
-Cartan curvature or a continuum Weitzenboeck theorem.
+Cartan curvature or a continuum Weitzenboeck theorem. The companion module
+``src.q6_cubical_bianchi`` evaluates the exact six-face lattice Bianchi
+identity on the 160 Q6 3-cubes for the same edge transports.
 """
 from __future__ import annotations
 
@@ -17,6 +19,11 @@ import numpy as np
 
 from src.q6_sheaf_vision import Q6BinocularSheaf, q6_edges, q6_squares, rot
 from src.q6_weitzenbock import block_bochner_weitzenboeck
+from src.q6_cubical_bianchi import (
+    audit_cubical_bianchi,
+    links_from_sheaf,
+    random_so3_links,
+)
 
 
 @dataclass(frozen=True)
@@ -172,7 +179,7 @@ def degree_one_bochner_report(
             "d1d0": "curvature/holonomy obstruction; zero iff this connection is flat on every square",
             "bochner_forman": "exact block-operator decomposition of the degree-one Laplacian",
             "cartan_identification": "NOT_ESTABLISHED",
-            "covariant_bianchi_on_3_cells": "NOT_IMPLEMENTED; incidence balance is topological only",
+            "covariant_bianchi_on_3_cells": "see cubical_bianchi audit; lattice identity only",
         },
     }
     return report, d0, d1
@@ -208,7 +215,26 @@ def audit_standard_connections() -> dict:
             raise AssertionError("D1 D0 norm does not match the face-holonomy defect")
         if d1.shape != (480, 384) or d0.shape != (384, 128):
             raise AssertionError("unexpected covariant coboundary dimensions")
+
+    # Degree-three check: the exact cubical Bianchi identity on all 160
+    # 3-cubes. The SO(2) cases reuse the audited sheaf connections; the
+    # SO(3) case is a non-abelian order/conjugation control on the same
+    # cubical complex.
+    bianchi_cases = {
+        "flat_so2": audit_cubical_bianchi(links_from_sheaf(flat)),
+        "generic_curved_so2": audit_cubical_bianchi(links_from_sheaf(curved)),
+        "generic_so3": audit_cubical_bianchi(random_so3_links()),
+    }
+    for name, bianchi in bianchi_cases.items():
+        if bianchi["cubes_over_tolerance"] != 0:
+            raise AssertionError(
+                f"{name}: cubical Bianchi identity failed on "
+                f"{bianchi['cubes_over_tolerance']} cubes")
     return {
         "status": "NUMERIC_AUDIT_WITH_EXACT_INCIDENCE_COUNTS",
         "cases": reports,
+        "cubical_bianchi": {
+            "status": "NUMERIC_LATTICE_BIANCHI_ALL_160_CUBES",
+            "cases": bianchi_cases,
+        },
     }
