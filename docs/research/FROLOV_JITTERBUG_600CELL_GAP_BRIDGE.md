@@ -296,3 +296,13 @@ As a metric comparison (not yet a common linkage), normalize each standard unifo
 The last two numerical values and the cuboctahedral value are the standard Archimedean-solid circumradii tabulated for unit edge length. These values show that a **discrete** increasing size sequence can be assigned once a common edge scale (a) is stipulated: (r_i^{\rm candidate}=aR_{c,i}). But the common-edge hypothesis is not proved for the Extended Jitterbug linkage, and circumradius is not automatically the Frolov areal radius between checkpoints. This table is therefore a calibration dataset, not a derived wormhole profile.
 
 At the 600-cell link checkpoint, the regular icosahedron instead has unit circumradius on its tangent (S^2), and edge chord (\sqrt{2-2/\sqrt5}\). Rescaling it to unit edge gives circumradius (\sqrt{10+2\sqrt5}/4), consistent with the standard icosahedral value above. This is an independent metric cross-check of the tangent-link identification.
+
+
+### 11.4 The five checkpoints are not yet one kinematic family
+
+The construction taxonomy matters. The standard polyhedral references classify:
+- the cuboctahedron as a truncation/rectification product of cube/octahedron geometry;
+- the small rhombicuboctahedron as an **expansion** of a Platonic solid;
+- the snub cube as a **snubification**, moving cube faces outward with a twist and filling the gaps with triangular ribbons.
+
+These are distinct geometric construction operations. They may be connected by a specially designed mechanism, but their occurrence in one ordered list does not supply that mechanism or a shared hinge graph. In particular, the original Fuller/Gray Jitterbug parameter is justified for the octahedron–icosahedron–cuboctahedron portion only; the two later stages require additional linkage constraints. This is the precise mechanical gap to close, not merely a missing numerical parameter.
