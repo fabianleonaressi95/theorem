@@ -1,5 +1,5 @@
 {
-  "status": "EXACT_FORMULA_REDUCTION_NUMERICALLY_CROSS_CHECKED",
+  "status": "EXACT_FORMULA_REDUCTION_CI_VERIFIED",
   "parent_prs": [
     1543,
     1544
@@ -33,5 +33,17 @@
     "PSU-derived beta coefficients",
     "perturbative stability",
     "continuum Q6 lift"
-  ]
+  ],
+  "ci": {
+    "run_id": 50482783424,
+    "run_number": 6,
+    "conclusion": "success",
+    "tested_merge_ref": "d96e9c304ff1a97eba898931bc21895247c942a8",
+    "tested_head_sha": "8fcf5f3be856cda2a2899d70dec2551a6e3d492b",
+    "pytest": "6 passed in 0.12s",
+    "audit": "success",
+    "artifact_id": 17307623270,
+    "artifact_sha256": "b8f7d09bad4879ecd8ee96fbf680443a32e7e6b060bf8509d106bd6c9376e3e2"
+  },
+  "correction": "Initial CI exposed a temporal eigenvalue lookup bug (N_f read from g_metric); corrected to f_metric[N]/g_metric[N] and reverified on PR merge ref."
 }
