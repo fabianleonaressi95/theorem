@@ -1,0 +1,24 @@
+# Q6 PSU--Anti-Twin connection intertwiner audit
+
+Finite cubical complex: 64 vertices, 192 canonically oriented edges, 240
+oriented square faces. The antipode is A(v)=63-v. It reverses every canonical
+edge, so P1 is a signed permutation; it reverses both axes of a square, so
+P2 preserves square orientation.
+
+The exact chain identities are P0 D0 = D0 P1 and P1 D1^T = D1^T P2.
+Cochain pullback is A*a = P1^T a.
+
+The candidate connection is a(v,0)=(-1)^(v_1+v_2), zero for directions i!=0.
+The two sheet coefficient arrays are tested in the zero-gauge representative.
+The Anti-Twin connection law a_+ = -A*a_- + d chi implies, after applying d,
+F_+ = -A*F_- (not +A*F_-). The minus sign is necessary.
+
+This is an exact finite-integer test, not a derivation of a physical PSU gauge
+field, a Lorentzian wormhole metric, or an Einstein solution.
+
+Reproduce with:
+python scripts/audits/q6_psu_antitwin_connection_audit.py
+pytest -q tests/test_q6_psu_antitwin_connection_audit.py
+
+Epistemic status: EXACT_FINITE_INTEGER_CERTIFICATE once the committed CI run
+passes; physical PSU realization remains OPEN.
