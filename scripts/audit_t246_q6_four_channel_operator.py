@@ -215,8 +215,7 @@ def audit() -> dict:
 
     complement = complement_permutation()
     for i in range(N):
-        target = COMPLEMENT_MASK ^ i
-        if sum(complement[i][k] * complement[k][target]
+        if sum(complement[i][k] * complement[k][i]
                for k in range(N)) != 1:
             raise AssertionError("Complement operator is not an involution")
 
