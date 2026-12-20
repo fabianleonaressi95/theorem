@@ -241,3 +241,52 @@ remains conditional. The two PSU/Anti-Twin sheet labels are not a
 - The Q6 finite-field baseline:
   \texttt{research/q6\_representation\_audit/README.md} and
   \texttt{research/q6\_representation\_audit/01\_permutation\_module\_quotient.md}.
+
+
+## 8. Restriction to embedded subgroups: next branching audit
+
+The full group \(PSL(2,7)\) has no irreducible representation of degree
+2: its ordinary irreducible degree list is \(1,3,3,6,7,8\).
+A two-dimensional representation can nevertheless occur after restricting
+an irreducible representation to a proper subgroup. This is the correct
+place to test whether a doublet-like sector appears; it must not be
+described as a 2D irrep of the full group.
+
+The new script
+\texttt{scripts/audits/q6\_psl27\_subgroup\_restrictions.g}
+selects actual embedded subgroup representatives of orders 24, 6, and
+21 inside \(GL(3,2)\), corresponding to the subgroup types
+\(S_4\), \(S_3\), and \(7{:}3\). It computes the class fusion from
+each embedded subgroup into the ambient matrix group and restricts all
+six ordinary irreducible characters. Multiplicities are obtained from
+exact character inner products against the subgroup's irreducible
+characters, followed by integrality, nonnegativity, and dimension checks.
+
+Run:
+
+\`\`\`sh
+gap -q scripts/audits/q6_psl27_subgroup_restrictions.g
+\`\`\`
+
+This is deliberately an embedded-subgroup calculation rather than a
+dimension-only branching guess. The subgroup representatives are found
+by order among conjugacy classes of subgroups; the script checks their
+orders and containment before restricting characters. If GAP cannot
+resolve a class fusion or a subgroup type, it stops with an error rather
+than silently substituting an abstract isomorphic table.
+
+**Interpretive boundary:** a 2D constituent in an \(S_3\) or \(S_4\)
+restriction would be a representation of that subgroup, not of
+\(PSL(2,7)\). It becomes a candidate Q6/PSU sector only after an
+explicit subgroup action on the relevant state space and compatible
+intertwiner are constructed. It is not, by itself, evidence for a
+particle doublet.
+
+## 9. Updated epistemic register
+
+| Statement | Status |
+|---|---|
+| Full-group ordinary irreducible degrees contain no 2D irrep | EXACT CHARACTER-THEORY FACT |
+| Restrictions to embedded \(S_4,S_3,7{:}3\) | SCRIPTED; GAP EXECUTION PENDING |
+| A 2D constituent in a subgroup restriction | TO BE READ FROM GAP OUTPUT; NOT ASSUMED |
+| Identification of a subgroup constituent with a PSU/Anti-Twin sheet label | OPEN; distinct structures until an intertwiner is proved |
