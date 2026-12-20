@@ -86,7 +86,7 @@ W=
 \end{pmatrix}
 =3I-J.
 \]
-For the second orbit this Gram matrix is multiplied by \(7/2\), so its eigenspaces are the same.
+For the second orbit this Gram matrix is multiplied by \(7/3\), so its eigenspaces are the same.
 
 The common-mode vector \((1,1,1)\) has eigenvalue 0; the two-dimensional balanced/differential subspace \(x_1+x_2+x_3=0\) has eigenvalue 3. Thus
 \[
