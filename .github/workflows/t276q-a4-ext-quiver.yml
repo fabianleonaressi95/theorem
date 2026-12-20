@@ -1,0 +1,30 @@
+name: T276-Q A4 Ext1 quiver
+
+on:
+  push:
+    branches:
+      - research/t276q-a4-ext-quiver
+    paths:
+      - "scripts/audits/t276q_a4_ext_quiver.py"
+      - "tests/test_t276q_a4_ext_quiver.py"
+      - "research/T276Q_A4_EXT1_QUIVER.md"
+      - ".github/workflows/t276q-a4-ext-quiver.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t276q_a4_ext_quiver.py"
+      - "tests/test_t276q_a4_ext_quiver.py"
+      - "research/T276Q_A4_EXT1_QUIVER.md"
+      - ".github/workflows/t276q-a4-ext-quiver.yml"
+
+jobs:
+  exact-a4-ext1-quiver:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact Ext1 audit
+        run: python3 scripts/audits/t276q_a4_ext_quiver.py
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -p 'test_t276q_a4_ext_quiver.py' -v
