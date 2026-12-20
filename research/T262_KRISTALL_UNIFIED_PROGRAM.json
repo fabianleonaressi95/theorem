@@ -117,5 +117,32 @@
     "explicit maps and commuting diagrams",
     "no sorry",
     "no merge without explicit authorization"
+  ],
+  "t261_execution": {
+    "pr": 1599,
+    "branch": "research/devin-t261-kristall-arithmetic",
+    "head": "ab666976",
+    "certificate": "research/T261_CONSUMED_DEPENDENCIES.json",
+    "result": "PASS",
+    "executed_audits": 55,
+    "known_blockers": 7,
+    "tests": "python3 -m unittest tests.test_t261_kristall_arithmetic tests.test_t261_consumed_dependencies -v -> 8 OK"
+  },
+  "bibliography": [
+    {"id": "ADIPRASITO2020", "authors": "Karim Adiprasito", "title": "Combinatorial Lefschetz Theorems Beyond Positivity", "venue": "arXiv:2005.02299", "year": 2020, "role": "generic Lefschetz for graded rings of triangulated complexes", "status": "VERIFIED"},
+    {"id": "PRADISI1989", "authors": "G. Pradisi, A. Sagnotti", "title": "Open String Orbifolds", "venue": "Physics Letters B 216", "year": 1989, "doi": "10.1016/0370-2693(89)91369-5", "role": "Z2 involutions, nonorientable surfaces, signed transport", "status": "VERIFIED"},
+    {"id": "MACHON2016", "authors": "T. Machon, G. P. Alexander, R. E. Goldstein, A. I. Pesci", "title": "Instabilities and Solitons in Minimal Strips", "venue": "Physical Review Letters 117, 017801", "year": 2016, "doi": "10.1103/PhysRevLett.117.017801", "role": "topological defects in nonorientable strips", "status": "VERIFIED"},
+    {"id": "VERHEYEN1989", "authors": "H. F. Verheyen", "title": "The Complete Set of Jitterbug Transformers and the Analysis of Their Motion", "venue": "Computers & Mathematics with Applications 17", "year": 1989, "doi": "10.1016/0898-1221(89)90160-0", "role": "mathematical classification of Jitterbug transformers", "status": "VERIFIED"},
+    {"id": "GIELIS2021", "authors": "J. Gielis, I. Tavkhelidze", "title": "The Möbius Phenomenon in Generalized Möbius-Listing Bodies with Cross Sections of Odd and Even Polygons", "venue": "Growth and Form", "year": 2021, "doi": "10.2991/gaf.k.201210.001", "role": "Möbius phenomenon in polygonal sections", "status": "VERIFIED"},
+    {"id": "ZECKENDORF1972", "authors": "E. Zeckendorf", "title": "Représentation des nombres naturels par une somme de nombres de Fibonacci ou de nombres de Lucas", "venue": "Bulletin de la Société Royale des Sciences de Liège 41", "year": 1972, "role": "Zeckendorf/Fibonacci representation", "status": "PRIMARY"},
+    {"id": "DAVENPORT1936", "authors": "H. Davenport, H. Heilbronn", "title": "On the zeros of certain Dirichlet series", "venue": "Journal of the London Mathematical Society 11", "year": 1936, "role": "Davenport-Heilbronn function and off-line zeros", "status": "PRIMARY"},
+    {"id": "DIRICHLET1837", "authors": "P. G. L. Dirichlet", "title": "Beweis des Satzes, dass jede unbegrenzte arithmetische Progression...", "venue": "Abhandlungen der Königlichen Preußischen Akademie der Wissenschaften", "year": 1837, "role": "primes in arithmetic progressions and characters", "status": "PRIMARY"},
+    {"id": "HECKE1936", "authors": "E. Hecke", "title": "Über die Bestimmung Dirichletscher Reihen durch ihre Funktionalgleichung", "venue": "Mathematische Annalen 112", "year": 1936, "role": "functional equations and Hecke series", "status": "PRIMARY"},
+    {"id": "EPSTEIN1903", "authors": "P. Epstein", "title": "Zur Theorie allgemeiner Zetafunctionen", "venue": "Mathematische Annalen 56", "year": 1903, "role": "Epstein zeta of quadratic forms", "status": "PRIMARY"},
+    {"id": "IRELANDROSEN", "authors": "K. Ireland, M. Rosen", "title": "A Classical Introduction to Modern Number Theory", "venue": "Springer GTM 84", "role": "Gaussian/Eisenstein integers and norms", "status": "STANDARD_REFERENCE"}
+  ],
+  "unresolved_references": [
+    {"name": "Julius Giesler", "note": "no verifiable publication matching the Möbius note; do not conflate with J. Gielis", "status": "UNRESOLVED"},
+    {"name": "Dennis Brolinov", "note": "spelling unverified; possible unconfirmed candidate Hans Brolin, Ark. Mat. 6 (1970) 103-144", "status": "UNRESOLVED_CANDIDATE"}
   ]
 }

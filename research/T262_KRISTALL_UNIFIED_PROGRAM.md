@@ -174,3 +174,35 @@ Ogni claim deve avere enunciato, definizioni, sorgente, prova/certificato riprod
 6. Bibliografia primaria per Davenport–Heilbronn, Dirichlet, Hecke, Epstein, Eisenstein e teoria spettrale.
 
 **Primo traguardo:** mappa certificata di ciò che è già dimostrato, riproducibile e ancora da dimostrare; non una grande unificazione dichiarata in anticipo.
+
+## 12. Bibliografia e fonti primarie
+
+### 12.1 Riferimenti verificati e utilizzabili
+
+| ID | Riferimento | Ruolo nel programma | Limite |
+|---|---|---|---|
+| ADIPRASITO2020 | Karim Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, arXiv:2005.02299 (2020) | Lefschetz generico per ring graduati di complessi triangolati | non dimostra la legge gradiente-baricentro né l'equivalenza Q6–Vesica–Möbius |
+| PRADISI1989 | G. Pradisi, A. Sagnotti, *Open String Orbifolds*, Phys. Lett. B 216 (1989) 59–62, doi:10.1016/0370-2693(89)91369-5 | involuzioni Z2, superfici non orientabili, trasporto con segno | teoria delle stringhe; non prova l'ostruzione coomologica Q6 |
+| MACHON2016 | T. Machon, G. P. Alexander, R. E. Goldstein, A. I. Pesci, *Instabilities and Solitons in Minimal Strips*, Phys. Rev. Lett. 117, 017801 (2016), doi:10.1103/PhysRevLett.117.017801 | difetti topologici in strisce non orientabili | confronto programmatico; non prova identità del nostro difetto |
+| VERHEYEN1989 | H. F. Verheyen, *The Complete Set of Jitterbug Transformers and the Analysis of Their Motion*, Computers & Mathematics with Applications 17 (1989) 203–250, doi:10.1016/0898-1221(89)90160-0 | classificazione matematica dei Jitterbug | non attribuire automaticamente la nostra sequenza O→I→C→S→RC |
+| GIELIS2021 | J. Gielis, I. Tavkhelidze, *The Möbius Phenomenon in Generalized Möbius-Listing Bodies with Cross Sections of Odd and Even Polygons*, Growth and Form (2021), doi:10.2991/gaf.k.201210.001 | fenomeno Möbius in sezioni poligonali | non confondere con Julius Giesler |
+
+### 12.2 Fonti primarie aritmetiche e analitiche
+
+| ID | Riferimento | Uso |
+|---|---|---|
+| ZECKENDORF1972 | E. Zeckendorf, *Représentation des nombres naturels par une somme de nombres de Fibonacci ou de nombres de Lucas*, Bull. Soc. Roy. Sci. Liège 41 (1972) 179–182 | codifica Fibonacci/Zeckendorf |
+| DAVENPORT1936 | H. Davenport, H. Heilbronn, *On the zeros of certain Dirichlet series*, J. London Math. Soc. 11 (1936) 181–185 | funzione Davenport–Heilbronn e zeri fuori retta critica |
+| DIRICHLET1837 | P. G. L. Dirichlet, *Beweis des Satzes, dass jede unbegrenzte arithmetische Progression…*, Abh. Kgl. Preuss. Akad. Wiss. (1837) | teorema dei primi in progressione aritmetica e caratteri |
+| HECKE1936 | E. Hecke, *Über die Bestimmung Dirichletscher Reihen durch ihre Funktionalgleichung*, Math. Ann. 112 (1936) 664–699 | equazioni funzionali e serie di Hecke |
+| EPSTEIN1903 | P. Epstein, *Zur Theorie allgemeiner Zetafunctionen*, Math. Ann. 56 (1903) 615–644 | zeta di Epstein delle forme quadratiche |
+| IRELANDROSEN | K. Ireland, M. Rosen, *A Classical Introduction to Modern Number Theory* | interi di Gauss/Eisenstein, norme e fattorizzazioni |
+
+### 12.3 Riferimenti non risolti
+
+- **Julius Giesler** — nessuna pubblicazione verificabile trovata per la nota «nuovo termine su Möbius». Non sostituire con J. Gielis senza conferma. Stato: `UNRESOLVED`.
+- **Dennis Brolinov** — grafia non verificata. Possibile candidato non confermato: Hans Brolin, *Invariant sets under iteration of rational functions*, Ark. Mat. 6 (1970) 103–144. Stato: `UNRESOLVED_CANDIDATE`.
+
+### 12.4 Catena programmatica
+
+Lefschetz/complessi triangolati → trasporto e involuzioni → difetti topologici → trasformazioni poliedrali. È una connessione di programma, non un teorema già dimostrato.
