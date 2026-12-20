@@ -22,7 +22,13 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install numpy scipy
-      - name: Run T290 audit
-        run: python -m audits.t290_q6_d5iv_heat_trace_crosswalk
+      - name: Run T290 audit and save numerical report
+        run: python -m audits.t290_q6_d5iv_heat_trace_crosswalk > t290_heat_trace_report.json
       - name: Run regression tests
         run: python -m unittest tests.test_t290_q6_d5iv_heat_trace_crosswalk -v
+      - name: Upload numerical report
+        uses: actions/upload-artifact@v4
+        with:
+          name: t290-heat-trace-report
+          path: t290_heat_trace_report.json
+          if-no-files-found: error
