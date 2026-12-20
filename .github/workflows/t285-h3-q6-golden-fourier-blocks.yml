@@ -1,0 +1,21 @@
+name: T285 H3-Q6 golden-field Fourier blocks
+on:
+  push:
+    paths:
+      - "audits/t285_h3_q6_golden_fourier_blocks.py"
+      - "tests/test_t285_h3_q6_golden_fourier_blocks.py"
+      - ".github/workflows/t285-h3-q6-golden-fourier-blocks.yml"
+  pull_request:
+    paths:
+      - "audits/t285_h3_q6_golden_fourier_blocks.py"
+      - "tests/test_t285_h3_q6_golden_fourier_blocks.py"
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m audits.t285_h3_q6_golden_fourier_blocks
+      - run: python -m unittest tests.test_t285_h3_q6_golden_fourier_blocks -v
