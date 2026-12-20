@@ -1,0 +1,213 @@
+{
+  "atlas": "T275",
+  "plates": [
+    {
+      "plate": "T275-01",
+      "title": "Q6 binary hypercube",
+      "svg": "svg/T275_01.svg",
+      "png": "png/T275_01.png",
+      "status": "EXACT_CERTIFICATE",
+      "source": "scripts/audits (Q6 6-cube)"
+    },
+    {
+      "plate": "T275-02",
+      "title": "Q6 hexagram atlas",
+      "svg": "svg/T275_02.svg",
+      "png": "png/T275_02.png",
+      "status": "EXACT_CERTIFICATE",
+      "source": "scripts/audits (Q6 state encoding)"
+    },
+    {
+      "plate": "T275-03",
+      "title": "Q6 sector partition",
+      "svg": "svg/T275_03.svg",
+      "png": "png/T275_03.png",
+      "status": "CONDITIONAL (reference-dependent)",
+      "source": "scripts/audit_t246_q6_four_channel_operator.py"
+    },
+    {
+      "plate": "T275-04",
+      "title": "Q6 Hodge structure",
+      "svg": "svg/T275_04.svg",
+      "png": "png/T275_04.png",
+      "status": "NUMERIC_CERTIFICATE",
+      "source": "combinatorial computation in this script"
+    },
+    {
+      "plate": "T275-05",
+      "title": "Q6 antipodal and Anti-Twin",
+      "svg": "svg/T275_05.svg",
+      "png": "png/T275_05.png",
+      "status": "CONDITIONAL / OPEN",
+      "source": "research Q6 duality channel"
+    },
+    {
+      "plate": "T275-06",
+      "title": "Fano plane PG(2,2)",
+      "svg": "svg/T275_06.svg",
+      "png": "png/T275_06.png",
+      "status": "EXACT_CERTIFICATE",
+      "source": "scripts/audit_q6_mixed_fano_structure.py::fano_lines"
+    },
+    {
+      "plate": "T275-07",
+      "title": "Heawood incidence graph",
+      "svg": "svg/T275_07.svg",
+      "png": "png/T275_07.png",
+      "status": "EXACT_CERTIFICATE",
+      "source": "T267 audit"
+    },
+    {
+      "plate": "T275-08",
+      "title": "Heawood-C60-A4 bridge",
+      "svg": "svg/T275_08.svg",
+      "png": "png/T275_08.png",
+      "status": "PROVED obstruction / EXACT_CERTIFICATE",
+      "source": "T267/T268 audits"
+    },
+    {
+      "plate": "T275-09",
+      "title": "Classic Jitterbug configurations",
+      "svg": "svg/T275_09.svg",
+      "png": "png/T275_09.png",
+      "status": "NUMERIC + OPEN(Jessen)",
+      "source": "T263/T264 audits"
+    },
+    {
+      "plate": "T275-10",
+      "title": "Extended Jitterbug atlas",
+      "svg": "svg/T275_10.svg",
+      "png": "png/T275_10.png",
+      "status": "NUMERIC_CERTIFICATE",
+      "source": "T264/T271 audits"
+    },
+    {
+      "plate": "T275-11",
+      "title": "Octahedron and icosahedron defects",
+      "svg": "svg/T275_11.svg",
+      "png": "png/T275_11.png",
+      "status": "NUMERIC_CERTIFICATE",
+      "source": "T271 audit"
+    },
+    {
+      "plate": "T275-12",
+      "title": "Cuboctahedron and rhombicuboctahedron",
+      "svg": "svg/T275_12.svg",
+      "png": "png/T275_12.png",
+      "status": "NUMERIC_CERTIFICATE",
+      "source": "T271 audit"
+    },
+    {
+      "plate": "T275-13",
+      "title": "Snub cube and Jessen",
+      "svg": "svg/T275_13.svg",
+      "png": "png/T275_13.png",
+      "status": "NUMERIC_CERTIFICATE + OPEN",
+      "source": "T271 audit"
+    },
+    {
+      "plate": "T275-14",
+      "title": "Jitterbug frame transport",
+      "svg": "svg/T275_14.svg",
+      "png": "png/T275_14.png",
+      "status": "NUMERIC_CERTIFICATE",
+      "source": "T263 audit"
+    },
+    {
+      "plate": "T275-15",
+      "title": "C60 molecular graph",
+      "svg": "svg/T275_15.svg",
+      "png": "png/T275_15.png",
+      "status": "EXACT_CERTIFICATE",
+      "source": "T266 audit"
+    },
+    {
+      "plate": "T275-16",
+      "title": "C60 rotational symmetry",
+      "svg": "svg/T275_16.svg",
+      "png": "png/T275_16.png",
+      "status": "EXACT_CERTIFICATE",
+      "source": "T266 audit"
+    },
+    {
+      "plate": "T275-17",
+      "title": "C60 truncation map",
+      "svg": "svg/T275_17.svg",
+      "png": "png/T275_17.png",
+      "status": "EXACT_CERTIFICATE",
+      "source": "T265/T266 audits"
+    },
+    {
+      "plate": "T275-18",
+      "title": "C60 invariant subdivision",
+      "svg": "svg/T275_18.svg",
+      "png": "png/T275_18.png",
+      "status": "PROVED + NUMERIC_CERTIFICATE",
+      "source": "T269/T271 audits"
+    },
+    {
+      "plate": "T275-19",
+      "title": "Curvature redistribution",
+      "svg": "svg/T275_19.svg",
+      "png": "png/T275_19.png",
+      "status": "NUMERIC_CERTIFICATE",
+      "source": "T271 audit"
+    },
+    {
+      "plate": "T275-20",
+      "title": "SO(3) and SU(2) double cover",
+      "svg": "svg/T275_20.svg",
+      "png": "png/T275_20.png",
+      "status": "NUMERIC_CERTIFICATE",
+      "source": "T272/T272-R audits"
+    },
+    {
+      "plate": "T275-21",
+      "title": "Framing and holonomy",
+      "svg": "svg/T275_21.svg",
+      "png": "png/T275_21.png",
+      "status": "NUMERIC_CERTIFICATE",
+      "source": "T272/T272-R audits"
+    },
+    {
+      "plate": "T275-22",
+      "title": "Binary polyhedral groups",
+      "svg": "svg/T275_22.svg",
+      "png": "png/T275_22.png",
+      "status": "NUMERIC_CERTIFICATE",
+      "source": "T273 audit"
+    },
+    {
+      "plate": "T275-23",
+      "title": "600-cell and H4",
+      "svg": "svg/T275_23.svg",
+      "png": "png/T275_23.png",
+      "status": "NUMERIC_CERTIFICATE",
+      "source": "T273 audit"
+    },
+    {
+      "plate": "T275-24",
+      "title": "Mobius double cover",
+      "svg": "svg/T275_24.svg",
+      "png": "png/T275_24.png",
+      "status": "CONDITIONAL",
+      "source": "Q6 duality channel + T272 Z2 analysis"
+    },
+    {
+      "plate": "T275-25",
+      "title": "Weitzenbock-Hodge-Dirac bridge",
+      "svg": "svg/T275_25.svg",
+      "png": "png/T275_25.png",
+      "status": "OPEN (partially certified)",
+      "source": "T271 plate 04 + literature"
+    },
+    {
+      "plate": "T275-26",
+      "title": "Unified Q6-Jitterbug-C60 atlas",
+      "svg": "svg/T275_26.svg",
+      "png": "png/T275_26.png",
+      "status": "MIXED (see labels)",
+      "source": "all T-series audits"
+    }
+  ]
+}

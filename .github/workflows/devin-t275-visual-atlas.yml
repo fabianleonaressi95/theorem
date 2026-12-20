@@ -1,0 +1,28 @@
+name: T275 visual atlas
+
+on:
+  push:
+    paths:
+      - 'scripts/visualization/t275_atlas.py'
+      - 'tests/test_t275_visual_atlas.py'
+      - 'research/T275_visual_atlas/**'
+      - '.github/workflows/devin-t275-visual-atlas.yml'
+  pull_request:
+    paths:
+      - 'scripts/visualization/t275_atlas.py'
+      - 'tests/test_t275_visual_atlas.py'
+      - 'research/T275_visual_atlas/**'
+      - '.github/workflows/devin-t275-visual-atlas.yml'
+
+jobs:
+  atlas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy matplotlib networkx pytest
+      - run: PYTHONPATH=. python3 scripts/visualization/t275_atlas.py
+      - run: PYTHONPATH=. python3 -m unittest tests.test_t275_visual_atlas -v
