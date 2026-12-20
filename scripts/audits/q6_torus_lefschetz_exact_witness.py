@@ -73,8 +73,11 @@ def main():
         [i * i for i in range(7)],
     ])
     eliminated = -(theta[:, 4:7].inv() * theta[:, 0:4]) * sp.Matrix(Y)
-    substitutions = {sp.Symbol(f"x{i}"): eliminated[i - 4]
-                     for i in range(4, 7)}
+    substitutions = {x_symbol: Y[i] for i, x_symbol in enumerate(
+        [sp.Symbol(f"x{j}") for j in range(4)]
+    )}
+    substitutions.update({sp.Symbol(f"x{i}"): eliminated[i - 4]
+                           for i in range(4, 7)})
     x = [sp.Symbol(f"x{i}") for i in range(7)]
 
     facet_determinants = []
