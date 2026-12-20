@@ -1,46 +1,48 @@
 {
-  "schema": "VESICA_TETRAKTYS_FANO_Q6_COMMUTATIVE_AUDIT_v1",
-  "status": {
-    "vesica_to_binary_completion": "CONDITIONAL",
-    "classical_tetraktys_to_fano": "OBSTRUCTED",
-    "fano_incidence": "EXACT",
-    "fano_to_q6_product": "EXACT",
-    "global_geometric_commutativity": "OPEN"
-  },
-  "vesica_control": {
-    "vertices": 4,
-    "edges": 5,
-    "graph": "K4-e",
-    "status": "ABSTRACT_GRAPH_CONTROL"
-  },
-  "tetraktys": {
-    "points": 10,
-    "collinear_triples": 15,
-    "seven_subsets_checked": 120,
-    "fano_subsets_found": 0
-  },
-  "fano": {
-    "points": 7,
-    "lines": 7,
-    "pairs_on_exactly_one_line": true,
-    "three_lines_through_each_point": true
-  },
-  "q6": {
-    "states": 64,
-    "partition": [1, 7, 7, 49],
-    "orbit_profile": {
-      "zero_zero": 1,
-      "left_only": 7,
-      "right_only": 7,
-      "mixed": 49
-    }
-  },
   "claims_not_made": [
     "The Vesica canonically generates F_2^3.",
     "The classical Euclidean Tetraktys is a Fano plane.",
     "A geometric Vesica-to-Tetraktys map is established.",
     "The PSU/Anti-Twin physical interpretation is proved."
   ],
-  "reproduction": "python3 scripts/audits/vesica_tetraktys_fano_q6_commutative_audit.py",
-  "execution_status": "COMBINATORIAL_ASSERTIONS_REPRODUCED_INDEPENDENTLY; repository_script_not_yet_run"
+  "fano": {
+    "lines": 7,
+    "pairs_on_exactly_one_line": true,
+    "points": 7,
+    "three_lines_through_each_point": true
+  },
+  "q6": {
+    "orbit_profile": {
+      "left_only": 7,
+      "mixed": 49,
+      "right_only": 7,
+      "zero_zero": 1
+    },
+    "partition": [
+      1,
+      7,
+      7,
+      49
+    ],
+    "states": 64
+  },
+  "schema": "VESICA_TETRAKTYS_FANO_Q6_COMMUTATIVE_AUDIT_v1",
+  "status": {
+    "classical_tetraktys_to_fano": "OBSTRUCTED",
+    "fano_incidence": "EXACT",
+    "fano_to_q6_product": "EXACT",
+    "global_geometric_commutativity": "OPEN",
+    "vesica_to_binary_completion": "CONDITIONAL"
+  },
+  "tetraktys": {
+    "collinear_triples": 15,
+    "fano_subsets_found": 0,
+    "points": 10,
+    "seven_subsets_checked": 120
+  },
+  "vesica_control": {
+    "edges": 5,
+    "graph": "K4-e",
+    "vertices": 4
+  }
 }
