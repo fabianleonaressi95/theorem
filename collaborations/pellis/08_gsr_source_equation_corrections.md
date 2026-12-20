@@ -118,24 +118,24 @@ The Fibonacci finite-volume crown model in collaborations/pellis/07_fibonacci_co
 
 ## 8. Source locators recovered from the previously supplied author manuscript
 
-This ledger is tied to the 52-page author manuscript already reviewed and archived at source level in the repository's Pellis dossier. The full-text source sheet is `collaborations/pellis/14_FULL_TEXT_AUDIT_AND_THEOREM_CROSSWALK.md`, §2, “Pellis source sheet A”; the detailed mathematical cross-check is `collaborations/pellis/04_pellis_functions_golden_spheres_resonance.md`, §§C.5–C.7. The source PDF is identified there as the author-uploaded ResearchGate rendering of SSRN 5473588. The earlier source audit records direct inspection of PDF pages 12, 15, 19, 21, and 27–32. Those page numbers are a verification set, not a claim that every equation below occurs on every listed page.
+This ledger is tied to the 52-page author manuscript already reviewed and archived at source level in the repository's Pellis dossier. The full-text source sheet is \`collaborations/pellis/14_FULL_TEXT_AUDIT_AND_THEOREM_CROSSWALK.md\`, §2, “Pellis source sheet A”; the detailed mathematical cross-check is \`collaborations/pellis/04_pellis_functions_golden_spheres_resonance.md\`, §§C.5–C.7. The source PDF is identified there as the author-uploaded ResearchGate rendering of SSRN 5473588. The earlier source audit records direct inspection of PDF pages 12, 15, 19, 21, and 27–32. Those page numbers are a verification set, not a claim that every equation below occurs on every listed page.
 
 | Source location in Pellis manuscript | What is being checked | Correction / mathematical reading |
 |---|---|---|
-| §§8–9, equations 99–111 | Nested radii and wave-number/frequency scaling | The text's shrinking hierarchy is (R_n=R_0\varphi^{-n}). For a fixed dimensionless mode and fixed wave speed, inverse-radius scaling gives (f_n\propto\varphi^n). The source radius table instead lists increasing powers while the frequency table lists decreasing powers. Those tables cannot both use the same (n\)-index as the shrinking hierarchy; reverse one index or correct one table. |
-| Radius table, rows 8–10 (one-based table rows; powers (\varphi^7,\varphi^8,\varphi^9)) | Printed values 28.0345, 43.9789, 68.0134 | Correct powers are 29.0344, 46.9787, 76.0132 to four decimals. The audit script stores the full high-precision differences. |
+| §§8–9, equations 99–111 | Nested radii and wave-number/frequency scaling | The prose's shrinking hierarchy is \(R_n=R_0\varphi^{-n}\). For a fixed dimensionless mode and fixed wave speed, inverse-radius scaling gives \(f_n\propto\varphi^n\). The radius and frequency tables instead form a mutually consistent outward-indexed pair (increasing radii, decreasing frequencies). Reverse the table index, or rewrite the prose hierarchy, so that one index convention is used throughout. |
+| Radius table, rows 8–10 (one-based table rows; powers \(\varphi^7,\varphi^8,\varphi^9\)) | Printed values 28.0345, 43.9789, 68.0134 | Correct powers are 29.0344, 46.9787, 76.0132 to four decimals. The audit script stores the full high-precision differences. |
 | §10, equations 112–121 | Golden Resonance Operator | Specify the Hilbert space, basis, operator domain and spectrum. A formal weighted sum alone does not determine a self-adjoint physical operator. |
 | §11, equations 122–130 (the source sheet also summarizes the argument around 122–131) | Collective-state expectation and coefficient-to-weight map | A freely selected normalized state can encode a target series as an expectation; this is representability, not an independently selected eigenvalue or prediction. Nonnegative modal probabilities cannot encode a negative coefficient block. |
-| Equation 132 | Energy contribution per mode | The audit transcribes the fixed-(m) contribution as independent of level (n), (2\rho v^2m^2\pi^3). Summing that same positive contribution over infinitely many levels diverges. This conclusion is conditional on the equation's transcription and on an untruncated infinite level sum. |
+| Equation 132 | Energy contribution per mode | The audit transcribes the fixed-\(m\) contribution as independent of level \(n\), \(2\rho v^2m^2\pi^3\). Summing that same positive contribution over infinitely many levels diverges. This conclusion is conditional on the equation's transcription and on an untruncated infinite level sum. |
 
 ### 8.1 Exact arithmetic correction in the Pellis Function (separate from the shell geometry)
 
 The same already supplied source and Document C contain a separate arithmetic audit of
-[
+\[
 P_{\rm core}(\varphi)=360\varphi^{-2}-2\varphi^{-3}+(3\varphi)^{-5}
 =\frac{264373-88447\sqrt5}{486}.
-]
-The exact expression evaluates to (137.0359991647656393\ldots). Two printed numerical statements also require correction: the source's stated CODATA absolute/relative differences do not match subtraction of its displayed central value (137.035999177), and ((3\varphi)^5) is (2694.9112963\ldots), not (6158.64). The reciprocal ((3\varphi)^{-5}) is (0.00037106972736\ldots). These are arithmetic corrections; they do not prove a physical derivation of \(\alpha\).
+\]
+The exact expression evaluates to \(137.0359991647656393\ldots\). Two printed numerical statements also require correction: the source's stated CODATA absolute/relative differences do not match subtraction of its displayed central value \(137.035999177\), and \((3\varphi)^5\) is \(2694.9112963\ldots\), not \(6158.64\). The reciprocal \((3\varphi)^{-5}\) is \(0.00037106972736\ldots\). These are arithmetic corrections; they do not prove a physical derivation of \(\alpha\).
 
 ### 8.2 Scope safeguard
 
