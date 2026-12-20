@@ -73,6 +73,26 @@ Reference: H. Stachel, “The HEUREKA-Polyhedron” (1991), https://www.geometri
 
 Keep it separate from J0: it supplies a mathematically explicit extended branch, but the parameter (t), Gray pseudo-arclength (s), hinge angles, and physical time are not interchangeable without a derived calibration.
 
+## Golden-ratio cosine and the Jessen landmark
+
+The Gray–Stachel/Coxeter–Stott branch has two different kinds of distinguished parameter values, which must be shown separately in any synthesis:
+
+- **Regular-icosahedral golden landmarks:** for \(\Phi=(1+\sqrt5)/2\), the complementary parameters \(t=\Phi^{-1}\) and \(t=\Phi^{-2}\) both have Coxeter–Stott shape ratio \(\Phi\). With
+  \[
+  \ell(t)^2=3t^2-3t+1,\qquad
+  \cos\tau(t)=\frac{2-3t}{2\ell(t)},
+  \]
+  the exact values are
+  \[
+  \cos^2\tau(\Phi^{-1})=\frac{7-3\sqrt5}{16},\qquad
+  \cos^2\tau(\Phi^{-2})=\frac58.
+  \]
+  Both cosines are positive on this branch. The two values are not equal: the complementary parameters share the golden shape ratio but not the same transformation angle.
+- **Jessen landmarks:** the Coxeter–Stott vertex realization is at \(t=1/3\), with the reflected orientation at \(t=2/3\). Here \(\tau=\pi/6\) and \(\tau=\pi/2\), respectively; the shape ratio is \(2\), not \(\Phi\).
+- **Jessen dihedral:** the orthogonal Jessen icosahedron has right/reflex interior dihedrals (90°/270°), so their cosine is zero. This dihedral quantity is not the transformation cosine \(\cos\tau(t)\).
+
+The exact algebraic substitutions are independently tested in tests/test_jessen_golden_cosine.py and documented in research/issue_398/jessen_golden_cosine_audit.md. This separation prevents the golden-ratio signature of the regular-icosahedral landmarks from being misattributed to the Jessen dihedral angle.
+
 ## First comparison table
 
 | Family | Moving units / constraint | Natural state data | Candidate Vesica link |
