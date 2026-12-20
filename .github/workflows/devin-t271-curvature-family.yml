@@ -1,0 +1,30 @@
+name: T271 polyhedral curvature family
+
+on:
+  push:
+    paths:
+      - 'scripts/audits/t271_polyhedral_curvature_family.py'
+      - 'tests/test_t271_polyhedral_curvature_family.py'
+      - 'research/T271_CURVATURE_FAMILY.md'
+      - 'research/T271_CURVATURE_FAMILY.json'
+      - '.github/workflows/devin-t271-curvature-family.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/t271_polyhedral_curvature_family.py'
+      - 'tests/test_t271_polyhedral_curvature_family.py'
+      - 'research/T271_CURVATURE_FAMILY.md'
+      - 'research/T271_CURVATURE_FAMILY.json'
+      - '.github/workflows/devin-t271-curvature-family.yml'
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy pytest
+      - run: PYTHONPATH=. python3 scripts/audits/t271_polyhedral_curvature_family.py --output research/T271_CURVATURE_FAMILY.json
+      - run: PYTHONPATH=. python3 -m unittest tests.test_t271_polyhedral_curvature_family -v
