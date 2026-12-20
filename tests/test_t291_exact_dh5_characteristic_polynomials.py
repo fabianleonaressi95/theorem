@@ -24,7 +24,12 @@ class T291Tests(unittest.TestCase):
             self.assertEqual(block["self_adjointness"], "EXACT: G B = (G B)^T")
             intervals = block["exact_real_root_isolating_intervals"]
             self.assertEqual(sum(x["multiplicity"] for x in intervals), 5)
-            self.assertTrue(all(x["lower"] != x["upper"] for x in intervals))
+            # A rational eigenvalue is represented by a degenerate exact
+            # interval [r,r]; irrational roots have strict rational bounds.
+            self.assertTrue(all(
+                sp.Rational(x["lower"]) <= sp.Rational(x["upper"])
+                for x in intervals
+            ))
 
     def test_normalized_polynomial_is_exact_rational(self):
         x = sp.Symbol("x")
