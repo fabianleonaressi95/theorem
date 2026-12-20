@@ -174,3 +174,100 @@ Ogni claim deve avere enunciato, definizioni, sorgente, prova/certificato riprod
 6. Bibliografia primaria per Davenport–Heilbronn, Dirichlet, Hecke, Epstein, Eisenstein e teoria spettrale.
 
 **Primo traguardo:** mappa certificata di ciò che è già dimostrato, riproducibile e ancora da dimostrare; non una grande unificazione dichiarata in anticipo.
+
+
+## 12. Bibliografia annotata: fonti primarie e limiti d'uso
+
+**Criterio editoriale.** Questa sezione separa fonti primarie, ricostruzioni storiche e collegamenti ancora da dimostrare. Un riferimento documenta soltanto ciò che effettivamente tratta. La presenza di un articolo in bibliografia non certifica un'identità Q6, una corrispondenza fisica o una derivazione che l'articolo non contiene. Per ogni risultato interno, associare inoltre il percorso del file, il commit/hash, il comando di riproduzione e il test.
+
+### 12.1 Wormhole, non-orientabilità e Möbius nello spazio-tempo
+
+1. **A. Einstein e N. Rosen**, “The Particle Problem in the General Theory of Relativity”, *Physical Review* 48 (1935), 73–77. DOI: https://doi.org/10.1103/PhysRev.48.73.  
+   **Uso:** fonte primaria del ponte Einstein–Rosen. **Limite:** non è una costruzione di wormhole attraversabile; non attribuirle proprietà di traversabilità.
+
+2. **H. G. Ellis**, “Ether Flow Through a Drainhole: A Particle Model in General Relativity”, *Journal of Mathematical Physics* 14 (1973), 104–118. DOI: https://doi.org/10.1063/1.1666161.  
+   **Uso:** soluzione regolare di tipo drainhole in relatività generale. **Limite:** la geometria e le condizioni del modello vanno mantenute esplicite; non è una prova osservativa di wormhole.
+
+3. **K. A. Bronnikov**, “Scalar-Tensor Theory and Scalar Charge”, *Acta Physica Polonica B* 4 (1973), 251–266.  
+   **Uso:** soluzione wormhole in una teoria scalare-tensoriale. **Limite:** non confondere la soluzione di Bronnikov con quella di Ellis, pur essendo risultati indipendenti e correlati.
+
+4. **M. S. Morris e K. S. Thorne**, “Wormholes in Spacetime and Their Use for Interstellar Travel”, *American Journal of Physics* 56 (1988), 395–412. DOI: https://doi.org/10.1119/1.15620.  
+   **Uso:** formulazione standard dei wormhole attraversabili e delle condizioni geometriche/energetiche. **Limite:** analisi teorica, non evidenza di wormhole reali.
+
+5. **T. Diemer e M. J. Hadley**, “Charge and the Topology of Spacetime”, arXiv:gr-qc/9905069 (versione 2, 1999). https://arxiv.org/abs/gr-qc/9905069.  
+   **Uso:** costruzioni di wormhole con differenti proprietà di orientabilità spaziale e temporale; collega ostruzioni di co-orientabilità, teoremi integrali e cariche apparenti nelle equazioni di Maxwell senza sorgenti. Il testo tratta esplicitamente il nastro di Möbius come esempio di sottovarietà orientabile ma non co-orientabile. **Pertinenza alta** per il confronto con trasporto firmato e ostruzioni di orientazione. **Limite:** il risultato riguarda la topologia differenziale e le ipotesi sulle forme/densità; non identifica automaticamente il cociclo discreto di #1591 con una connessione fisica.
+
+6. **M. J. Hadley**, “Electrodynamics and Time Orientability”, *International Journal of Theoretical Physics* 56 (2017), 2007–2018. DOI: https://doi.org/10.1007/s10773-017-3344-4.  
+   **Uso:** costruisce un fibrato U(1) associato alla non-orientabilità temporale e deriva equazioni di Maxwell, forza di Lorentz ed equazioni di Einstein–Maxwell nel quadro proposto. Discute un wormhole attraverso il quale il verso temporale si inverte. **Limite:** il lavoro è dichiaratamente classico e teorico; non dimostra l'esistenza fisica di wormhole né una derivazione dal modello Q6.
+
+7. **N. A. Lemos, D. Müller e M. J. Rebouças**, “Probing Time Orientability of Spacetime”, *European Physical Journal C* 83 (2023), article 461. DOI: https://doi.org/10.1140/epjc/s10052-023-11642-4.  
+   **Uso:** analizza un indicatore statistico di orientabilità temporale in uno specifico modello di Minkowski con topologia non temporalmente orientabile. **Limite:** è una proposta teorica di discriminante, non una misura sperimentale già osservata.
+
+**Nota sull'attribuzione Julius Giesler.** La ricerca bibliografica svolta per questa revisione non ha permesso di identificare una pubblicazione primaria di un autore con questo nome che corrisponda al riferimento sui wormhole ricordato nella conversazione. Non assegnare a Julius Giesler i risultati di Hadley o Diemer–Hadley e non inventare titolo, DOI o anno. La voce resta **UNRESOLVED / NEEDS IDENTIFIER** fino a quando non si recuperano titolo, DOI, preprint o pagina dell'autore. Questa nota non afferma che la pubblicazione non esista: registra soltanto che non è stata identificata con sufficiente certezza.
+
+### 12.2 Möbius, orbifold e difetti: riferimenti da non sovrapporre
+
+8. **G. Pradisi e A. Sagnotti**, “Open String Orbifolds”, *Physics Letters B* 216 (1989), 59–67. DOI: https://doi.org/10.1016/0370-2693(89)91369-5.  
+   **Uso:** twist delle stringhe aperte e soluzioni orbifold con gruppo Z2 nello spazio bersaglio. **Limite:** è una fonte di teoria delle stringhe/orbifold; non è la fonte primaria della costruzione di wormhole non temporalmente orientabili. Per quest'ultima usare Diemer–Hadley e Hadley.
+
+9. **T. Machon, G. P. Alexander, R. D. Goldstein e A. I. Pesci**, “Instabilities and Solitons in Minimal Strips”, *Physical Review Letters* 117 (2016), 017801. DOI: https://doi.org/10.1103/PhysRevLett.117.017801.  
+   **Uso:** difetti e solitoni in strisce minimali, utile come confronto per difetti geometrici e topologici. **Limite:** non è un modello relativistico di wormhole.
+
+### 12.3 Jitterbug e trasformazioni poliedrali
+
+10. **H. F. Verheyen**, “The Complete Set of Jitterbug Transformers and the Analysis of Their Motion”, *Computers & Mathematics with Applications* 17 (1989), 203–250. DOI: https://doi.org/10.1016/0898-1221(89)90160-0.  
+    **Uso:** riferimento matematico centrale per classificare trasformatori Jitterbug e analizzarne il moto. **Limite:** confrontare le definizioni e le convenzioni geometriche prima di identificare la sequenza Extended O→I→C→S→RC di #1597 con una famiglia specifica dell'articolo. Registrare separatamente il Jitterbug classico e l'estensione interna.
+
+### 12.4 Lefschetz, complessi e coomologia combinatoria
+
+11. **K. Adiprasito**, “Combinatorial Lefschetz Theorems Beyond Positivity”, arXiv:1812.10454 (2018; versione dell'autore datata 2020). https://arxiv.org/abs/1812.10454 e https://webusers.imj-prg.fr/~karim.adiprasito/bpa.pdf.  
+    **Uso:** teoria di Lefschetz combinatoria, face rings e strutture coomologiche di complessi simpliciali/varietà triangolate. **Uso del Teorema 9.2:** prima di citare una conseguenza, riportare l'enunciato esatto dalla versione fissata del PDF, incluse ipotesi, oggetto graduato e nozione di classe generica. **Limite:** non affermare che il teorema dimostri direttamente la legge gradiente–baricentro, la costruzione Q6 o un'immersione della Vesica.
+
+### 12.5 Teoria dei numeri: Dirichlet e Davenport–Heilbronn
+
+12. **P. G. L. Dirichlet**, “Beweis des Satzes, dass jede unbegrenzte arithmetische Progression, deren erstes Glied und Differenz ganze Zahlen ohne gemeinschaftlichen Factor sind, unendlich viele Primzahlen enthält”, *Abhandlungen der Königlichen Preußischen Akademie der Wissenschaften zu Berlin* (1837).  
+    **Uso:** fonte primaria del teorema sui primi nelle progressioni aritmetiche. **Limite:** non attribuire a questo articolo risultati successivi sulle funzioni L di Hecke o sulle funzioni zeta spettrali.
+
+13. **H. Davenport e H. Heilbronn**, “On the Zeros of Certain Dirichlet Series”, *Journal of the London Mathematical Society*, serie 1, 11 (1936), 181–185. DOI: https://doi.org/10.1112/jlms/s1-11.3.181.
+
+14. **H. Davenport e H. Heilbronn**, “On the Zeros of Certain Dirichlet Series”, *Journal of the London Mathematical Society*, serie 1, 11 (1936), 307–312. DOI: https://doi.org/10.1112/jlms/s1-11.4.307.  
+    **Uso congiunto delle voci 13–14:** fonti originali per il problema degli zeri delle serie di Dirichlet considerate dagli autori. **Limite:** la funzione Davenport–Heilbronn va definita con la normalizzazione esatta e non va confusa con una singola funzione L di Dirichlet; non trasferire automaticamente prodotto di Eulero o proprietà degli zeri da una funzione all'altra. Ogni affermazione sull'equazione funzionale e sugli zeri deve citare l'enunciato pertinente.
+
+### 12.6 Fibonacci, Zeckendorf, Zernike e Leibniz
+
+15. **C. G. Lekkerkerker**, “Voorstelling van natuurlijke getallen door een som van getallen van Fibonacci”, *Simon Stevin* 29 (1952), 190–195.  
+    **Uso:** fonte storica per la rappresentazione dei numeri naturali tramite numeri di Fibonacci e per il risultato di unicità. 
+
+16. **E. Zeckendorf**, “Représentation des nombres naturels par une somme de nombres de Fibonacci ou de nombres de Lucas”, *Bulletin de la Société Royale des Sciences de Liège* 41 (1972), 179–182.  
+    **Uso:** riferimento originale associato alla rappresentazione di Zeckendorf. **Nota storica:** non cancellare la precedenza del lavoro di Lekkerkerker del 1952; specificare quale formulazione e quale dimostrazione vengono effettivamente usate nell'audit Q6.
+
+17. **F. Zernike**, “Diffraction Theory of the Knife-Edge Test and its Improved Form, the Phase-Contrast Method”, *Monthly Notices of the Royal Astronomical Society* 94 (1934), 377–384. DOI: https://doi.org/10.1093/mnras/94.5.377.  
+    **Uso:** fonte primaria per il metodo del contrasto di fase. **Limite:** non è, da sola, la fonte primaria della successiva famiglia dei polinomi/momenti di Zernike sul disco unitario; per questi recuperare e citare il lavoro specifico di Zernike sui polinomi radiali e la relativa convenzione di normalizzazione.
+
+18. **G. W. Leibniz**, “De vera proportione circuli ad quadratum circumscriptum in numeris rationalibus expressa” (1682), *Acta Eruditorum*.  
+    **Uso:** fonte storica della formula di Leibniz per π. **Limite:** la successione positiva c_k e le scale r_N, ρ_N, d_N riportate nel programma devono essere derivate e confrontate esplicitamente con la serie classica; non chiamarle “serie di Leibniz” senza fornire la trasformazione o l'identità che le collega.
+
+### 12.7 Registro claim → fonte → evidenza interna → stato
+
+| Claim del programma | Fonte primaria pertinente | Evidenza interna richiesta | Stato da usare |
+|---|---|---|---|
+| Non-orientabilità temporale e wormhole con inversione di orientazione | Diemer–Hadley; Hadley | Modello di varietà, identificazione, orientabilità e trasporto verificati separatamente | SOURCE-SUPPORTED; applicazione Q6 OPEN |
+| Effetti della non-orientabilità su elettrodinamica | Hadley (2017) | Ricostruzione delle ipotesi del fibrato U(1) e delle equazioni derivate | SOURCE-SUPPORTED; interpretazione fisica ulteriore CONDITIONAL |
+| Indicatore di orientabilità temporale | Lemos–Müller–Rebouças (2023) | Riproduzione delle formule e dei parametri del modello | SOURCE-SUPPORTED; nessuna osservazione sperimentale implicata |
+| Teoria combinatoria di Lefschetz | Adiprasito | Enunciato/versione fissata, ipotesi e mappa verso il complesso considerato | SOURCE-SUPPORTED; applicazione Q6 OPEN |
+| Trasformatori Jitterbug | Verheyen | Corrispondenza di vertici, facce, assi, parametri e chiralità con #1597 | SOURCE-SUPPORTED; identificazione Extended Jitterbug OPEN |
+| Zeri Davenport–Heilbronn | Davenport–Heilbronn (entrambi i contributi 1936) | Definizione esatta della serie, equazione funzionale e localizzazione degli zeri | SOURCE-SUPPORTED; collegamento a κ7 OPEN |
+| Rappresentazione di Zeckendorf | Lekkerkerker; Zeckendorf | Riproduzione della normalizzazione e dei 64 input Q6 | CLASSICAL RESULT; codifica Q6 da verificare |
+| Zernike | Zernike 1934 e fonte specifica sui polinomi radiali | Convenzioni, base, ortogonalità e trasformazione verso i dati Q6 | CLASSICAL BASIS; mappa Q6 OPEN |
+| Successione Leibniz e scale interne | Leibniz 1682 più derivazione interna | Prova di positività, convergenza, asintotica, dominio e unità | CLASSICAL SOURCE + INTERNAL PROOF REQUIRED |
+| Julius Giesler / wormhole | Nessuna fonte primaria identificata con certezza | Titolo, DOI, preprint o pagina autore da recuperare | UNRESOLVED; non citare come verificato |
+
+### 12.8 Regole di citazione e riproducibilità per T261/T262
+
+- I 55 audit T261 e il campo all_exit_zero attestano l'esito del processo software secondo i controlli implementati; non sostituiscono le fonti primarie e non dimostrano automaticamente ogni proposizione matematica.
+- Per ciascuno dei 55 audit, mantenere una riga separata con: claim preciso; riferimento primario; versione/DOI/arXiv; percorso sorgente; SHA del file e del commit; comando completo; codice di uscita; test; output JSON; etichetta epistemica.
+- I sette blocker noti restano BLOCKED/OPEN e non devono essere trasformati in PASS per il solo fatto che il runner complessivo termina con exit code zero.
+- Dove il riferimento primario non è stato recuperato, usare SOURCE-MISSING; dove il teorema è citato ma l'applicazione al modello non è dimostrata, usare APPLICATION-OPEN.
+- Correggere ogni occorrenza di “Dennis Brolinov”: nome ritirato, nessuna fonte primaria identificata. Non creare una voce bibliografica per esso.
+- Non attribuire a Julius Giesler i risultati di Mark J. Hadley o di Tammo Diemer–Mark J. Hadley. La ricerca di Giesler resta aperta e richiede un identificatore bibliografico verificabile.
+- Questa bibliografia è una base annotata verificabile, non una bibliografia esaustiva: le fonti specifiche su Hecke, zeta di Epstein, teoria spettrale, reticoli di Eisenstein e polinomi radiali di Zernike devono essere aggiunte solo dopo il controllo della pubblicazione primaria e della formula effettivamente usata.
