@@ -1,0 +1,36 @@
+name: Q6 S6-equivariant curvature audit (T249)
+
+on:
+  push:
+    branches:
+      - research/q6-s6-equivariant-curvature-t249
+  pull_request:
+    branches:
+      - research/q6-mobius-permutohedral-bridge-t247
+    paths:
+      - 'scripts/audits/q6_s6_equivariant_curvature_t249.py'
+      - 'tests/test_q6_s6_equivariant_curvature_t249.py'
+      - 'scripts/audits/q6_mobius_curvature_cover_t248.py'
+      - 'scripts/audits/q6_mobius_permutohedral_bridge.py'
+      - '.github/workflows/q6-s6-equivariant-curvature-t249.yml'
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pytest
+        run: python -m pip install pytest
+      - name: Run T249 tests
+        run: python -m pytest -q tests/test_q6_s6_equivariant_curvature_t249.py
+      - name: Emit JSON certificate
+        run: python scripts/audits/q6_s6_equivariant_curvature_t249.py > q6_s6_equivariant_curvature_t249.json
+      - name: Upload certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: Q6-S6-EQUIVARIANT-CURVATURE-T249
+          path: q6_s6_equivariant_curvature_t249.json
+          if-no-files-found: error
