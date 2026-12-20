@@ -5,12 +5,29 @@ K(alpha, delta), where f(alpha)=0 and delta^2=disc(f). A primitive
 element alpha+c*delta is found by an exact resultant search and its
 degree-six minimal polynomial is certified irreducible over K.
 """
-from sympy import Poly, Symbol, resultant, simplify, sqrt, sympify
+from sympy import Poly, QQ, Symbol, expand, resultant, simplify, sqrt, sympify
 
 X = Symbol("x")
 Y = Symbol("y")
 Z = Symbol("z")
 K_GENERATOR = sqrt(5)
+K_DOMAIN = QQ.algebraic_field(K_GENERATOR)
+
+
+def exact_quadratic_field_poly(expression, variable):
+    """Build a polynomial over Q(sqrt(5)) without numerical field-isomorphism."""
+    expression_poly = Poly(expand(expression), variable)
+    terms = {}
+    for (power,), coefficient in expression_poly.terms():
+        coefficient = expand(coefficient)
+        rational_part = coefficient.subs(K_GENERATOR, 0)
+        radical_part = coefficient.coeff(K_GENERATOR)
+        if simplify(coefficient - rational_part - radical_part * K_GENERATOR) != 0:
+            raise AssertionError("resultant coefficient escaped Q(sqrt(5))")
+        # AlgebraicField elements use descending power-basis coefficients:
+        # b*sqrt(5)+a is represented by [b,a].
+        terms[(power,)] = K_DOMAIN([radical_part, rational_part])
+    return Poly.from_dict(terms, (variable,), domain=K_DOMAIN)
 
 
 def primitive_element_record(cubic):
@@ -32,12 +49,12 @@ def primitive_element_record(cubic):
             (Z - Y) ** 2 - coefficient ** 2 * discriminant,
             Y,
         )
-        candidate = Poly(
-            simplify(expression_resultant), Z, extension=K_GENERATOR
+        candidate = exact_quadratic_field_poly(
+            simplify(expression_resultant), Z
         )
         if candidate.degree() != 6:
             continue
-        if candidate.LC() != 1:
+        if candidate.LC() != K_DOMAIN.one:
             candidate = candidate.monic()
         if candidate.is_irreducible:
             return {
