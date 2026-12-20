@@ -1,0 +1,163 @@
+{
+  "dependencies": [
+    "#1608 T269",
+    "#1610 T271",
+    "#1605 T266"
+  ],
+  "epistemic_status": {
+    "burgers_circuits": "OPEN (T273+)",
+    "edge_transport_model": "NUMERIC_MODEL (standard polyhedral parallel transport across edges)",
+    "holonomy_axes": "NUMERIC (framing-dependent, reported only)",
+    "intrinsic_mobius_structure": "no nontrivial Z2 lift on tested local circuits (narrow result)",
+    "pentagon_holonomy_angle": "NUMERIC_CERTIFICATE (= pi/3 enclosed)",
+    "su2_lift_signs": "NUMERIC_CERTIFICATE",
+    "vertex_holonomy_angle": "NUMERIC_CERTIFICATE (= pi/15 deficit)",
+    "z2_monodromy_absent_locally": "NUMERIC_CERTIFICATE"
+  },
+  "pentagon_circuits": {
+    "construction": "loop through the ring of 5 hexagons adjacent to the pentagon, crossing the 5 spoke edges; encloses exactly the 5 pentagon vertices",
+    "count": 12,
+    "enclosed_curvature_deg": 60.0,
+    "enclosed_curvature_sr": 1.0471975511965976,
+    "max_angle_error_rad": 2.220446049250313e-16,
+    "max_axis_vs_pentagon_normal_err": 0.640851820170988,
+    "sample": [
+      {
+        "axis": [
+          -3.2049378106392736e-17,
+          0.9341723589627159,
+          0.35682208977308927
+        ],
+        "axis_vs_pentagon_normal_err": 0.640851820170988,
+        "crossings": 5,
+        "hexagon_ring": [
+          16,
+          13,
+          12,
+          15,
+          14
+        ],
+        "holonomy_deg": 60.00000000000001,
+        "pentagon_face": 0,
+        "su2_rotation_deg": 59.999999999999986,
+        "su2_sign": 1.0
+      },
+      {
+        "axis": [
+          3.2049378106392736e-17,
+          0.9341723589627159,
+          -0.35682208977308927
+        ],
+        "axis_vs_pentagon_normal_err": 0.640851820170988,
+        "crossings": 5,
+        "hexagon_ring": [
+          20,
+          17,
+          18,
+          21,
+          19
+        ],
+        "holonomy_deg": 60.00000000000001,
+        "pentagon_face": 1,
+        "su2_rotation_deg": 59.999999999999986,
+        "su2_sign": 1.0
+      }
+    ],
+    "su2_rotation_deg_range": [
+      59.99999999999996,
+      60.00000000000001
+    ],
+    "z2_signs_all_positive": true
+  },
+  "status": "PASS_C60_TRANSPORT_HOLONOMY",
+  "su2_lift_notes": {
+    "global_spinor_sign": "loop enclosing 2*pi curvature -> SU(2) -1; loop enclosing 4*pi (e.g. the whole C60 sphere) -> SU(2) +1; total C60 curvature 4*pi is therefore NOT a -I holonomy",
+    "mobius_on_c60": "no nontrivial Z2 lift detected on the tested local circuits under the chosen discrete transport; global circuits and nonorientable extensions remain OPEN",
+    "so3_holonomy_pentagon": "rotation by pi/3 about pentagon normal",
+    "su2_lift": "unit-quaternion product of edge lifts; projects to the SO(3) holonomy; quaternion angle = half the SO(3) rotation angle",
+    "z2_monodromy_rule": "nontrivial iff enclosed curvature = 2*pi mod 4*pi; local C60 circuits enclose pi/15 or pi/3 -> sign +1 everywhere; corrected: 4*pi curvature gives SU(2) +1 (spinor returns), -1 requires 2*pi mod 4*pi enclosed"
+  },
+  "t272r_revision": {
+    "gauge_covariance": {
+      "max_angle_drift_under_basepoint_shift": 0.0,
+      "max_z2_sign_drift": 0.0
+    },
+    "intrinsic_u1_note": "naive dihedral-angle sums do NOT give the deficit; the abelian Spin(2) connection lives in per-face tangent frames. Canonical invariant certified: SO(3) conjugacy-class angle",
+    "inverse_circuit": {
+      "so3_inverse_err": 1.1102230246251565e-16,
+      "su2_inverse_err": 4.1633363423443376e-17
+    },
+    "spinor_identities": {
+      "q_2pi": [
+        -1.0,
+        3.7112402410092567e-17,
+        6.185400401682094e-17,
+        9.896640642691352e-17
+      ],
+      "q_2pi_is_minus_identity": true,
+      "q_4pi": [
+        1.0,
+        -7.422480482018513e-17,
+        -1.2370800803364188e-16,
+        -1.9793281285382705e-16
+      ],
+      "q_4pi_is_identity": true
+    },
+    "u1_turn_angle_sums_exploratory": {
+      "pentagon_range": [
+        -0.7297276562269668,
+        0.7297276562269666
+      ],
+      "vertex_range": [
+        -0.7297276562269666,
+        2.0344439357957027
+      ]
+    }
+  },
+  "vertex_circuits": {
+    "axis_note": "holonomy axis is framing-dependent at cone points (trivial vertex stabilizer); only the angle is the canonical curvature invariant",
+    "count": 60,
+    "expected_holonomy": "rotation by pi/15 (12 deg); axis framing-dependent",
+    "max_angle_error_rad": 8.326672684688674e-16,
+    "max_axis_vs_radial_err": 0.34861548882033955,
+    "sample": [
+      {
+        "axis": [
+          -2.66993890593266e-16,
+          0.5257311121191333,
+          0.8506508083520402
+        ],
+        "axis_vs_radial_err": 0.3486154888203376,
+        "crossings": 3,
+        "holonomy_deg": 11.999999999999988,
+        "note": "axis is framing-dependent; angle is canonical",
+        "vertex": 0
+      },
+      {
+        "axis": [
+          2.66993890593266e-16,
+          -0.5257311121191333,
+          0.8506508083520402
+        ],
+        "axis_vs_radial_err": 0.3486154888203376,
+        "crossings": 3,
+        "holonomy_deg": 11.999999999999988,
+        "note": "axis is framing-dependent; angle is canonical",
+        "vertex": 1
+      },
+      {
+        "axis": [
+          -1.2014725076696975e-15,
+          0.5257311121191339,
+          0.8506508083520398
+        ],
+        "axis_vs_radial_err": 0.3486154888203384,
+        "crossings": 3,
+        "holonomy_deg": 11.999999999999988,
+        "note": "axis is framing-dependent; angle is canonical",
+        "vertex": 2
+      }
+    ],
+    "z2_signs_all_positive": true
+  }
+}
