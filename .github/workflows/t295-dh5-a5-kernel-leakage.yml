@@ -1,0 +1,29 @@
+name: T295 exact A5 DH5 kernel leakage
+on:
+  push:
+    branches:
+      - research/t295-dh5-a5-kernel-leakage
+  pull_request:
+    branches:
+      - research/t294b-dh5-kernel-stabilizer-ci
+    paths:
+      - audits/t295_dh5_a5_kernel_leakage.py
+      - tests/test_t295_dh5_a5_kernel_leakage.py
+      - research/T295_DH5_A5_KERNEL_LEAKAGE.md
+      - .github/workflows/t295-dh5-a5-kernel-leakage.yml
+jobs:
+  exact-a5-leakage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy scipy sympy
+      - run: python -m audits.t295_dh5_a5_kernel_leakage > t295_dh5_a5_kernel_leakage.json
+      - run: python -m unittest tests.test_t295_dh5_a5_kernel_leakage -v
+      - run: python -m json.tool t295_dh5_a5_kernel_leakage.json > /dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: t295-dh5-a5-kernel-leakage
+          path: t295_dh5_a5_kernel_leakage.json
