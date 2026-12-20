@@ -1,0 +1,163 @@
+# Q6-REP-002 — PSL(2,7) representation atlas and Q6 comparison
+
+**Status: EXACT CHARACTER-TABLE CHECK (scripted GAP audit) + CONDITIONAL INTERPRETATION.**
+This is an additive research note. It does not alter the characteristic-two
+Q6 certificate, does not claim a characteristic-zero lift of its modules,
+and does not identify representation dimensions with observed particle species.
+
+## 1. Ordinary complex irreducible representations
+
+The group
+\[
+GL(3,2)\cong PSL(3,2)\cong PSL(2,7)
+\]
+has order 168 and six ordinary irreducible complex representations, with
+degree multiset
+\[
+1,\;3,\;3,\;6,\;7,\;8,
+\qquad
+1^2+3^2+3^2+6^2+7^2+8^2=168.
+\]
+The two inequivalent 3-dimensional representations are complex conjugates
+(often denoted \(3\) and \(\bar 3\)); the 6, 7 and 8 dimensional
+representations are real. This is the characteristic-zero character
+theory, not the characteristic-two MeatAxe output.
+
+The GAP script
+\texttt{scripts/audits/q6\_psl27\_character\_atlas.g}
+loads the library character table \texttt{L3(2)}, checks the degree
+multiset and sum-of-squares identity, and decomposes every unordered
+irreducible tensor product by exact character inner products. It then
+checks the direct-product degree-square identity.
+
+Run:
+\`\`\`sh
+gap -q scripts/audits/q6_psl27_character_atlas.g
+\`\`\`
+
+## 2. The left-right product group
+
+For
+\[
+G=PSL(2,7)_L\times PSL(2,7)_R,
+\qquad |G|=28224,
+\]
+every irreducible complex representation is an outer tensor product
+\[
+\rho_i\boxtimes\rho_j,
+\qquad
+\dim(\rho_i\boxtimes\rho_j)=d_i d_j.
+\]
+There are 36 irreducibles and the sum of their squared dimensions is
+\(168^2=28224\). The dimension grid includes
+\[
+3\times3=9,\quad 3\times6=18,\quad
+6\times6=36,\quad 7\times7=49.
+\]
+These dimensions provide a useful comparison atlas for the Q6 orbit
+sizes \(1,7,7,49\), and for the recorded 9D and 36D objects. A dimension
+coincidence is only a candidate for an intertwiner test; it is not an
+isomorphism statement.
+
+## 3. Critical distinction: seven points versus the 7-dimensional irrep
+
+The natural action of \(GL(3,2)\) on the seven nonzero vectors of
+\(\mathbb F_2^3\) is a 7-point permutation representation. Over
+characteristic zero it decomposes as
+\[
+\mathbb C^7\cong\mathbf1\oplus V_6.
+\]
+It is therefore not the irreducible 7-dimensional representation of
+\(PSL(2,7)\). This distinction matters when interpreting the two
+7-element Q6 coordinate orbits. The 49 mixed orbit is the product of
+the two 7-point sets, so its permutation module is structurally
+\((\mathbf1\oplus V_{6,L})\boxtimes
+(\mathbf1\oplus V_{6,R})\), not automatically the irreducible
+\(7_L\boxtimes7_R\) of dimension 49.
+
+The 49-dimensional irreducible \(7_L\boxtimes7_R\) is a separate
+representation candidate. The existing Q6 permutation action should be
+decomposed by its actual characters before matching these two objects.
+
+## 4. Bridge to the recorded characteristic-two audit
+
+The existing Q6 audit is over \(\mathbb F_2\). It records a 60D quotient
+with composition-factor profile \(3^8+9^4\), four 3D simple isomorphism
+classes \(T_L,T_L^*,T_R,T_R^*\) each occurring twice, and a 36D
+indecomposable component with a full-rank tensor-product intertwiner
+between specified 6D left- and right-supported modules.
+
+Do not identify those finite-field composition factors with the ordinary
+complex irreducibles solely from their dimensions. In particular:
+
+- characteristic 2 divides \(|PSL(2,7)|=168\), so Maschke's theorem
+  does not imply semisimplicity;
+- duality and absolute irreducibility over \(\mathbb F_2\) do not by
+  themselves supply a complex unitary realization;
+- the 36D finite-field tensor intertwiner is not yet a characteristic-zero
+  unitary intertwiner;
+- the four 9D factors must be compared with the four possible
+  \(3_L^{(\ast)}\boxtimes3_R^{(\ast)}\) types by explicit character,
+  generator and intertwiner calculations.
+
+## 5. Particle-physics interpretation: what is and is not licensed
+
+A finite flavour group can organize families or multiplets. The
+dimensions \(1,3,\bar3,6,7,8\) are therefore useful candidate
+representation labels for a flavour-sector model. But they are not
+particle assignments:
+
+- a flavour triplet can describe three components of a family multiplet;
+  it does not imply three new neutrino species;
+- a singlet is invariant under the flavour group, not automatically a
+  sterile neutrino;
+- a sextet, septet or octet needs a specified field content, gauge
+  quantum numbers, Lorentz representation and invariant Lagrangian;
+- Standard Model gauge charges and anomaly constraints remain
+  independent requirements.
+
+The neutrino-sector ansatz in
+\texttt{docs/research/PSU\_ANTI\_TWIN\_NEUTRINO\_GAP\_SECTORS.md}
+remains conditional. The two PSU/Anti-Twin sheet labels are not a
+2-dimensional irreducible of \(PSL(2,7)\).
+
+## 6. Next exact computational checkpoints
+
+1. Reconstruct the 7-point permutation character from the pinned
+   \(GL(3,2)\) generators and verify \(1+6\) by character inner
+   products.
+2. Construct the actual \(S_4\), \(S_3\), and \(7{:}3\) subgroups
+   and compute restrictions of all six ordinary irreducibles.
+3. Compute the complex character of the 64-point Q6 action and its
+   decomposition under \(G_L\times G_R\); compare with the orbit
+   decomposition and the \(3\times3\), \(6\times6\), and
+   \(7\times7\) candidate channels.
+4. Only after a pinned integral/characteristic-zero lift is constructed,
+   compare the GAP 3D/9D/36D modules with the ordinary complex atlas.
+5. For a particle model, construct invariant Yukawa/Majorana operators
+   and verify gauge invariance, Hermiticity and the required PMNS limit.
+
+## 7. Epistemic register
+
+| Statement | Status |
+|---|---|
+| Ordinary degree multiset \(1,3,3,6,7,8\) | STANDARD CHARACTER-THEORY DATA; checked by GAP script |
+| Tensor-product multiplicities from character inner products | EXACT COMPUTATION when script passes |
+| 36 irreducibles of the product group and degree-square sum | EXACT ALGEBRAIC CONSEQUENCE |
+| Q6 orbit module equals the irreducible 49D outer tensor product | NOT CLAIMED |
+| Characteristic-zero lift of the recorded GF(2) modules | OPEN |
+| Identification of any irrep with a specific particle | OPEN / MODEL-DEPENDENT |
+| New neutrino coupling or experimental prediction | OPEN |
+
+## References
+
+- Character table and tensor-product decomposition framework:
+  GAP character table library, table \texttt{L3(2)}; J. Adams,
+  *Character tables for GL(2), SL(2), PGL(2), and PSL(2) over a finite
+  field* (for the general character-table method).
+- A worked PSL(2,7) representation and SU(3) branching discussion:
+  \texttt{UFIFT-HEP-07-13}, section 4 (explicit PSL(2,7) irreducibles
+  and branching data).
+- The Q6 finite-field baseline:
+  \texttt{research/q6\_representation\_audit/README.md} and
+  \texttt{research/q6\_representation\_audit/01\_permutation\_module\_quotient.md}.
