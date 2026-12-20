@@ -149,3 +149,12 @@ Do not present all five as one universal mechanism. Present them as five distinc
 - **PRIMARY_SOURCE_TEXT:** Clinton 2004 double-face construction and ellipse equation; MaRDI formal definition reproducing Verheyen's construction.
 - **SECONDARY_SOURCE_RECONSTRUCTION:** Stuart's example transformation chain and connectivity-changing mosaic operation.
 - **OPEN:** complete Stuart scan transcription; all twenty Verheyen dipolygonid entries; exact constraint equations for each Stuart transition; a common stratified configuration-space construction.
+
+
+## 8. Provenance correction added 2026-12-20
+
+The searchable excerpt used for the detailed Stuart transformation sequence and the reconnection example is **Robert E. Williams, _The Geometrical Foundation of Natural Structure: A Source Book of Design_**, Chapter 6, §6-5, pp. 216–220—not Arthur Loeb's _Space Structures_. Williams explicitly cites Stuart (1963) in the footnote to the two-dimensional reconnection example and again attributes the broader polyhedral rotation-translation theory to Stuart.
+
+Accordingly, the earlier wording in §1 that attributed this particular passage to Loeb is withdrawn. The source-grounded transcription is now recorded separately in `research/stuart_1963_source_transcription.md`. It includes the `{6,3} → 3.6.3.6` tessellation reconnection example, the four three-dimensional rotation-translation rules, and the reported octahedron → icosahedron → cuboctahedron → cube sequence. These remain secondary-source transcriptions pending direct inspection of Stuart's 1963 scan.
+
+**Correction status:** the source attribution is corrected; no claim is made that the primary Stuart scan or exact incidence matrices have been recovered.
