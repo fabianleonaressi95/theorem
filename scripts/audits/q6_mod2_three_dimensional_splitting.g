@@ -9,9 +9,8 @@
 BindGlobal("Q6REP006_Run", function()
   local g, subgroupReps, FindSubgroupOfOrder, targets, target, h, V,
         subspaceDomain, IsInvariant, AuditModule, matrices, gens,
-        invariantSpaces, properSpaces, U, complements, hasComplement,
-        lineSpaces, planeSpaces, line, plane, lineInPlane, splitPair,
-        dualMatrices, label, totalSubspaces;
+        invariantSpaces, lineSpaces, planeSpaces, line, plane,
+        lineInPlane, splitPair, dualMatrices, totalSubspaces;
 
   g := GL(3,2);
   if Size(g) <> 168 then
@@ -43,7 +42,7 @@ BindGlobal("Q6REP006_Run", function()
   end;
 
   AuditModule := function(moduleLabel, mats)
-    local inv, proper, W, comp, countByDim;
+    local inv, proper, W, comp, countByDim, basisW, basisZ;
     inv := Filtered(AsList(subspaceDomain),
       W -> IsInvariant(W, mats));
     proper := Filtered(inv, W -> Dimension(W) > 0 and Dimension(W) < 3);
@@ -54,10 +53,11 @@ BindGlobal("Q6REP006_Run", function()
           countByDim, "\n");
 
     for W in proper do
+      basisW := BasisVectors(Basis(W));
       comp := Filtered(inv, Z ->
         Dimension(Z) = 3 - Dimension(W) and
         Dimension(Intersection(W, Z)) = 0 and
-        Dimension(Sum(W, Z)) = 3);
+        RankMat(Concatenation(basisW, BasisVectors(Basis(Z)))) = 3);
       Print("    invariant submodule dimension ", Dimension(W),
             ": invariant complements = ", Length(comp), "\n");
     od;
@@ -111,7 +111,8 @@ BindGlobal("Q6REP006_Run", function()
       plane := planeSpaces[1];
       lineInPlane := ForAll(BasisVectors(Basis(line)), v -> v in plane);
       splitPair := Dimension(Intersection(line, plane)) = 0 and
-                   Dimension(Sum(line, plane)) = 3;
+        RankMat(Concatenation(BasisVectors(Basis(line)),
+                              BasisVectors(Basis(plane)))) = 3;
       Print("  natural S3: unique invariant line contained in unique plane = ",
             lineInPlane, "; line+plane is direct and full = ", splitPair, "\n");
 
@@ -128,7 +129,8 @@ BindGlobal("Q6REP006_Run", function()
       plane := planeSpaces[1];
       lineInPlane := ForAll(BasisVectors(Basis(line)), v -> v in plane);
       splitPair := Dimension(Intersection(line, plane)) = 0 and
-                   Dimension(Sum(line, plane)) = 3;
+        RankMat(Concatenation(BasisVectors(Basis(line)),
+                              BasisVectors(Basis(plane)))) = 3;
       Print("  dual S3: unique invariant line contained in unique plane = ",
             lineInPlane, "; line+plane is direct and full = ", splitPair, "\n");
     fi;
