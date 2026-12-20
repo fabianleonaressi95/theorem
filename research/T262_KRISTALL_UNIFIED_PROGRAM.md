@@ -206,3 +206,11 @@ Ogni claim deve avere enunciato, definizioni, sorgente, prova/certificato riprod
 ### 12.4 Catena programmatica
 
 Lefschetz/complessi triangolati → trasporto e involuzioni → difetti topologici → trasformazioni poliedrali. È una connessione di programma, non un teorema già dimostrato.
+
+### 12.5 Asset verificato esterno: PR #1592 (merged)
+
+`Q6 Vesica eight-panel frame incidence checkpoint` — branch `research/q6-vesica-eight-panel-frame-map`, HEAD `2f6b8a45`, stato GitHub `MERGED`, CI `SUCCESS` (due run audit verdi). Verifica locale: `tests.test_q6_vesica_eight_panel_frame_map` → 5 test OK; audit → `PASS_EXACT_INCIDENCE_NUMERIC_FRAMES_PHASE_TRANSPORT_OPEN` con `panels=8`, `binary_DAP_hinges=12`, `distinct_panel_pairs=12`.
+
+Contributo al programma: otto pannelli indicizzati da triple di segni `(±1,±1,±1)`, otto frame omogenei destrorsi, 12 giunti DAP e 12 trasformazioni relative `F_a^{-1}F_b`; crosswalk esplicito 8 trigrammi T101 ↔ 8 pannelli come convenzione combinatoria dichiarata.
+
+Limiti registrati (non promossi): trasporto fisico delle fasi T098/T101 `OPEN`; continuazione dei frame lungo la traiettoria di Gray `OPEN`; relazione di incidenza fra i sei settori planari e gli otto pannelli `OPEN` (niente biiezione imposta).

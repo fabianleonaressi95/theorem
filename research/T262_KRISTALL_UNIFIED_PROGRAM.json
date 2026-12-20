@@ -68,6 +68,7 @@
         "T145",
         "T146",
         "T162",
+        "#1592",
         "#1597"
       ]
     },
@@ -140,6 +141,9 @@
     {"id": "HECKE1936", "authors": "E. Hecke", "title": "Über die Bestimmung Dirichletscher Reihen durch ihre Funktionalgleichung", "venue": "Mathematische Annalen 112", "year": 1936, "role": "functional equations and Hecke series", "status": "PRIMARY"},
     {"id": "EPSTEIN1903", "authors": "P. Epstein", "title": "Zur Theorie allgemeiner Zetafunctionen", "venue": "Mathematische Annalen 56", "year": 1903, "role": "Epstein zeta of quadratic forms", "status": "PRIMARY"},
     {"id": "IRELANDROSEN", "authors": "K. Ireland, M. Rosen", "title": "A Classical Introduction to Modern Number Theory", "venue": "Springer GTM 84", "role": "Gaussian/Eisenstein integers and norms", "status": "STANDARD_REFERENCE"}
+  ],
+  "verified_merged_assets": [
+    {"pr": 1592, "title": "Q6 Vesica eight-panel frame incidence checkpoint", "branch": "research/q6-vesica-eight-panel-frame-map", "head": "2f6b8a45f5ea5fca591bc3dc2fec531d652a1731", "state": "MERGED", "ci": "SUCCESS", "status": "PASS_EXACT_INCIDENCE_NUMERIC_FRAMES_PHASE_TRANSPORT_OPEN", "counts": {"panels": 8, "binary_DAP_hinges": 12, "distinct_panel_pairs": 12}, "tests": "5 unittest OK; local audit PASS", "open": ["physical phase transport T098/T101", "Gray-path frame continuation", "six-sector to eight-panel incidence"], "role": "P4/P5 geometry-transport checkpoint"}
   ],
   "unresolved_references": [
     {"name": "Julius Giesler", "note": "no verifiable publication matching the Möbius note; do not conflate with J. Gielis", "status": "UNRESOLVED"},
