@@ -152,7 +152,20 @@ def swap_module_audit() -> dict:
             {"size": len(orbit), "representative": list(orbit[0])}
             for orbit in orbits
         ],
-        "fano_compatible_contragredient_action": {\n            "action": "(a,b) -> (g*a, g^{-T}*b)",\n            "orbit_sizes": sorted(len(orbit) for orbit in fano_orbits),\n            "nonzero_incident_pairs_orbit_size": sum(1 for orbit in fano_orbits if len(orbit) == 21),\n            "dot_product_incidence_preserved": all(\n                dot3(a, b) == dot3(act_vec(g, a), act_vec(transpose_columns(inverse_gl3_element(g, gl3_2_elements())), b))\n                for g in gl3_2_elements() for a, b in states\n            ),\n            "factor_exchange_twist": "S conjugates the GL action g to g^{-T}",\n            "fixed_subgroup_order": orthogonal_subgroup_order(),\n            "fixed_subgroup_identification": "O(3,2) ~= S3 (the GL(3,2) / Hamming B3 intersection)",\n            "warning": "Unlike the untwisted diagonal action, this contragredient action preserves the Fano pairing.",\n        },\n        "swap_on_diagonal_orbits": {
+        "fano_compatible_contragredient_action": {
+            "action": "(a,b) -> (g*a, g^{-T}*b)",
+            "orbit_sizes": sorted(len(orbit) for orbit in fano_orbits),
+            "nonzero_incident_pairs_orbit_size": sum(1 for orbit in fano_orbits if len(orbit) == 21),
+            "dot_product_incidence_preserved": all(
+                dot3(a, b) == dot3(act_vec(g, a), act_vec(transpose_columns(inverse_gl3_element(g, gl3_2_elements())), b))
+                for g in gl3_2_elements() for a, b in states
+            ),
+            "factor_exchange_twist": "S conjugates the GL action g to g^{-T}",
+            "fixed_subgroup_order": orthogonal_subgroup_order(),
+            "fixed_subgroup_identification": "O(3,2) ~= S3 (the GL(3,2) / Hamming B3 intersection)",
+            "warning": "Unlike the untwisted diagonal action, this contragredient action preserves the Fano pairing.",
+        },
+        "swap_on_diagonal_orbits": {
             "fixed_orbits": fixed_orbits,
             "transposed_orbit_pairs": paired_orbits,
             "invariants_in_plus_module": fixed_orbits + paired_orbits,
@@ -337,7 +350,9 @@ if __name__ == "__main__":
     assert result["fano"]["NNt_equals_2I_plus_J"]
     assert result["q6"]["vertices"] == 64 and result["q6"]["edges"] == 192
     assert result["convergence_operator"]["overlay_edges"] == 21
-    assert result["swap_representation"]["GL3_2_order"] == 168\n    assert result["swap_representation"]["fano_compatible_contragredient_action"]["orbit_sizes"] == [1, 7, 7, 21, 28]\n    assert result["swap_representation"]["fano_compatible_contragredient_action"]["fixed_subgroup_order"] == 6
+    assert result["swap_representation"]["GL3_2_order"] == 168
+    assert result["swap_representation"]["fano_compatible_contragredient_action"]["orbit_sizes"] == [1, 7, 7, 21, 28]
+    assert result["swap_representation"]["fano_compatible_contragredient_action"]["fixed_subgroup_order"] == 6
     assert result["swap_representation"]["diagonal_orbit_sizes"] == [1, 7, 7, 7, 42]
     assert result["swap_representation"]["swap_on_64_states"]["characteristic_two_kernel_dimension"] == 36
     print(json.dumps(result, indent=2, sort_keys=True))
