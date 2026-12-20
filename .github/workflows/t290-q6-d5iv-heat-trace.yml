@@ -1,0 +1,28 @@
+name: T290 Q6-D5IV normalized partial heat-trace crosswalk
+on:
+  push:
+    paths:
+      - "audits/t290_q6_d5iv_heat_trace_crosswalk.py"
+      - "tests/test_t290_q6_d5iv_heat_trace_crosswalk.py"
+      - "research/T290_Q6_D5IV_HEAT_TRACE_CROSSWALK.md"
+      - ".github/workflows/t290-q6-d5iv-heat-trace.yml"
+  pull_request:
+    paths:
+      - "audits/t290_q6_d5iv_heat_trace_crosswalk.py"
+      - "tests/test_t290_q6_d5iv_heat_trace_crosswalk.py"
+      - "research/T290_Q6_D5IV_HEAT_TRACE_CROSSWALK.md"
+      - ".github/workflows/t290-q6-d5iv-heat-trace.yml"
+  workflow_dispatch:
+jobs:
+  heat-trace-crosswalk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy scipy
+      - name: Run T290 audit
+        run: python -m audits.t290_q6_d5iv_heat_trace_crosswalk
+      - name: Run regression tests
+        run: python -m unittest tests.test_t290_q6_d5iv_heat_trace_crosswalk -v
