@@ -1,0 +1,30 @@
+name: T276-L A4 composition-factor comparison
+
+on:
+  push:
+    paths:
+      - "scripts/audits/t276l_a4_composition_factors.py"
+      - "scripts/audits/t276j_a4_restricted_quotient.py"
+      - "tests/test_t276l_a4_composition_factors.py"
+      - ".github/workflows/t276l-a4-composition-factors.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t276l_a4_composition_factors.py"
+      - "scripts/audits/t276j_a4_restricted_quotient.py"
+      - "tests/test_t276l_a4_composition_factors.py"
+      - ".github/workflows/t276l-a4-composition-factors.yml"
+
+jobs:
+  exact-a4-composition-factors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact composition-factor audit
+        run: PYTHONPATH=. python3 scripts/audits/t276l_a4_composition_factors.py
+      - name: Run regression tests
+        run: PYTHONPATH=. python3 -m unittest tests.test_t276l_a4_composition_factors -v
+      - name: Re-run T276-K decomposition tests
+        run: PYTHONPATH=. python3 -m unittest tests.test_t276k_a4_module_decomposition -v
