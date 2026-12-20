@@ -113,7 +113,7 @@ Thus the 120/240 normalization is an established arithmetic/combinatorial corres
 
 The next exact question is whether a naturally defined path coordinate (x=x(t)), a flag observable, or a weighted incidence operator connects the quadratic response to the Stachel/Jessen motion. Do not fit (x(t)) merely to reproduce the polynomial. Test candidate observables from the actual 120 dodecahedral flags, 240 Q6 squares, the twelve moving vertices, and the eight-panel/12-sector linkage; require invariance under the relevant symmetry group and derive the recurrence from the operator.
 
-The attached script/tests certify only rational finite arithmetic and the vertex-set similarity. They do **not** claim a geometric derivation of (f) or complete Jessen linkage reachability.
+The attached script/tests certify rational finite arithmetic and the direct/reflected vertex-set similarity. They do **not** claim a geometric derivation of (f) or complete Jessen linkage reachability.
 
 ## 6. Reproduction
 
@@ -124,7 +124,7 @@ python3 audits/t276e_stachel_quadratic_audit.py
 
 Epistemic labels:
 - Stachel parameter values and formulae: source-reported exact algebraic identities.
-- Jessen vertex-set similarity at (t=1/3,2/3): EXACT_CERTIFICATE (up to global similarity).
+- Jessen vertex-set similarity at (t=1/3,2/3): EXACT_CERTIFICATE (up to global similarity; direct at 1/3, reflected at 2/3).
 - Full 20-face/linkage constraint identity: OPEN.
 - (120/240) counts and polynomial finite differences: EXACT_CERTIFICATE.
 - Geometric origin of the quadratic response: CONDITIONAL / OPEN.
