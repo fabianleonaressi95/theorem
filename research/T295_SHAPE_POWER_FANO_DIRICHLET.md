@@ -98,6 +98,43 @@ python3 -m unittest tests.test_t295_shape_power_fano_dirichlet -v
 ```
 The audit uses only the Python standard library. The test suite checks the exact incidence and graph counts plus the analytic angle-scaling formula.
 
+
+## 7. Angle-dependent Q6 operator and exchange symmetry
+
+To make the proposed bridge explicit, define an additional weighted incidence operator on the 64 states. Let \(L_{Q6}\) be the ordinary cube Laplacian. Embed the 21 Fano incidences between the two seven-state sectors:
+\[
+(a,0)\longleftrightarrow(0,b)
+\quad\text{when }a\cdot b=0.
+\]
+Let \(L_F\) be the graph Laplacian of this 21-edge overlay, extended by zero on the other 50 Q6 states, and define
+\[
+H(\theta)=L_{Q6}+\gamma(\theta)L_F,
+\qquad \gamma(\theta)=\gamma_0/\theta,\quad \gamma_0\geq0.
+\]
+
+This is an explicit **coupling ansatz** inspired by the fixed-voltage wedge law. It is not claimed to be the unique discretization of the wedge PDE.
+
+### Exact consequences
+
+- \(L_F\succeq0\), since it is a graph Laplacian.
+- The Fano overlay has 21 edges, trace \(\operatorname{tr}L_F=42\), and maximum degree 3.
+- \(\operatorname{tr}L_{Q6}=384\), hence
+  \[
+  \operatorname{tr}H(\theta)=384+42\gamma_0/\theta.
+  \]
+- Coordinate exchange \(S(a,b)=(b,a)\) preserves both the cube edges and the Fano incidence overlay, so \([H,S]=0\).
+- The exchange has 8 fixed states \((a,a)\); consequently its even and odd eigenspaces have dimensions 36 and 28. The operator splits into these two invariant blocks.
+- By the min–max principle, every ordered eigenvalue of \(L_{Q6}+\gamma L_F\) is nondecreasing in \(\gamma\geq0\). This also holds separately in each exchange-parity block.
+- Since \(\|L_F\|\leq2\Delta=6\), Weyl's inequality gives
+  \[
+  \lambda_k(L_{Q6})\leq\lambda_k(H)
+  \leq\lambda_k(L_{Q6})+6\gamma.
+  \]
+
+Thus, under this declared ansatz, decreasing the wedge angle increases the coupling coefficient and cannot decrease any ordered eigenvalue. This is a rigorous spectral monotonicity statement for the constructed matrix family, not evidence that physical ink lines modify energy or that the continuum PDE forces this exact matrix family.
+
+The script reports trace and Weyl data for sample angles and tests the exchange symmetry, overlay edge count, parity dimensions, and exact trace identities.
+
 ## References
 
 1. Dan A. Davidson, *Shape Power*, §1.4.4, “Shape Power of Two Intersecting Lines” (source copy and table of contents: https://www.rexresearch.com/davidson/DavidsonShapePower.pdf).
