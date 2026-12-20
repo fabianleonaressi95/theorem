@@ -4,7 +4,10 @@ The new Python audit builds the four adjacent transpositions generating
 S3 x S3, acts on relative cells C0,C1,C2 with orientation signs, checks
 P0*d1=d1*P1 and P1*d2=d2*P2 over Z, constructs an integral basis of
 ker(d2) from the existing unimodular pivot minor, induces the four
-91-dimensional matrices, and checks the S3 x S3 relations.
+91-dimensional matrices, and checks the S3 x S3 relations. The chain action is
+built on the cubical representative (K_6,A) underlying the T225 chain groups;
+T225's chain-homotopy equivalence to the subdivision (D,A_0) has not yet been
+shown equivariant in this implementation.
 
 Run from repository root:
 
