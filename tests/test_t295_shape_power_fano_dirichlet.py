@@ -165,3 +165,24 @@ class T295JitterbugTests(unittest.TestCase):
         self.assertEqual(result["mirror_correspondences_preserving_all_hamming_distances"], 0)
         self.assertGreater(result["hamming_mismatch_pairs_min"], 0)
         self.assertFalse(result["q6_extension_exists_within_signed_coordinate_symmetry_class"])
+
+
+    def test_jitterbug_has_mirror_equivariant_q6_lift_preserving_fano(self):
+        from audits.t295_fuller_q6_synergetics import jitterbug_equivariant_q6_lift_audit
+        result = jitterbug_equivariant_q6_lift_audit()
+        self.assertEqual(result["source"]["cuboctahedron_vertices"], 12)
+        self.assertEqual(result["source"]["cuboctahedron_bars"], 24)
+        self.assertTrue(result["source"]["isomorphic_to_line_graph_of_Q3"])
+        self.assertTrue(result["q6_code"]["injective"])
+        self.assertTrue(result["q6_code"]["all_even_parity"])
+        self.assertTrue(result["q6_code"]["all_24_bars_are_square_diagonals"])
+        self.assertEqual(result["q6_code"]["distinct_square_faces"], 24)
+        self.assertTrue(result["mirror"]["framework_label_bijection"])
+        self.assertTrue(result["mirror"]["cube_edge_equivariance"])
+        self.assertTrue(result["mirror"]["q6_automorphism_bijective"])
+        self.assertTrue(result["mirror"]["q6_equivariance_on_12_labels"])
+        self.assertTrue(result["mirror"]["q6_action_is_involution"])
+        self.assertEqual(result["fano_overlay"]["incidence_pairs"], 21)
+        self.assertTrue(result["fano_overlay"]["dot_product_incidence_preserved"])
+        self.assertTrue(result["fano_overlay"]["left_right_sectors_exchanged"])
+        self.assertTrue(result["conclusion"]["mirror_exchange_realized_by_q6_automorphism"])
