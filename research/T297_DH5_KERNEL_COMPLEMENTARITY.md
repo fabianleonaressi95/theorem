@@ -8,7 +8,12 @@ T297 asks whether, after identifying the two degree-five augmentation spaces thr
 
 ## Exact certificate
 
-Let K+ = ker B+ and K- = ker B-. Their rational dimensions are 2 and 3. T297 concatenates their exact rational kernel bases into a 5x5 matrix C = [K+ K-] and certifies rank_Q(C)=5, det(C) nonzero, dim(K+ intersect K-)=0, and an exact rational inverse coordinate map C^-1.
+Let K+ = ker B+ and K- = ker B-. Their rational dimensions are 2 and 3. T297 concatenates their exact rational kernel bases into a 5x5 matrix C = [K+ K-] and certifies:
+
+- rank_Q(C) = 5;
+- det(C) = 250073579070217319 / 43701795238370850, hence nonzero;
+- dim(K+ intersect K-) = 0;
+- C^-1 is an exact rational coordinate map.
 
 Therefore Q^5 = K+ direct_sum K- as vector spaces under the specified common-basis identification.
 
