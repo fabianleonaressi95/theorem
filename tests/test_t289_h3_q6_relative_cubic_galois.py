@@ -13,7 +13,8 @@ class T289Tests(unittest.TestCase):
 
     def test_exact_square_decision_in_quadratic_field(self):
         self.assertTrue(is_square_in_qsqrt5(Rational(5)))
-        self.assertTrue(is_square_in_qsqrt5((1 + sqrt(5)) / 2))
+        self.assertTrue(is_square_in_qsqrt5((3 + sqrt(5)) / 2))
+        self.assertFalse(is_square_in_qsqrt5((1 + sqrt(5)) / 2))
         self.assertFalse(is_square_in_qsqrt5(Rational(2)))
         self.assertEqual(rational_square_root(Rational(49, 64)), Rational(7, 8))
         self.assertIsNone(rational_square_root(Rational(2)))
