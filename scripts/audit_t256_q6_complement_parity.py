@@ -2,8 +2,12 @@
 """T256: exact complement-parity decomposition of the known Q6 channels."""
 from __future__ import annotations
 import json
+import sys
 from fractions import Fraction
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from scripts.audit_t246_q6_four_channel_operator import (
     N, complement_permutation, fano_operators, fibonacci_weight
 )
