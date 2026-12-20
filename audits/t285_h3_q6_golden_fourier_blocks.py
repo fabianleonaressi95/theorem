@@ -57,6 +57,19 @@ def qzero(x):
     return x == ZERO
 
 
+
+def qmatmul(a, b):
+    rows, inner, cols = len(a), len(b), len(b[0])
+    result = [[ZERO for _ in range(cols)] for _ in range(rows)]
+    for i in range(rows):
+        for j in range(cols):
+            value = ZERO
+            for k in range(inner):
+                value = qadd(value, qmul(a[i][k], b[k][j]))
+            result[i][j] = value
+    return result
+
+
 def matrix_rank(matrix):
     if not matrix:
         return 0
@@ -215,7 +228,7 @@ def verify_representation(elements, matrices):
     for i, g in enumerate(elements):
         for j, h in enumerate(elements):
             k = index[multiply(g, h)]
-            product = matmul(matrices[i], matrices[j])
+            product = qmatmul(matrices[i], matrices[j])
             if product != matrices[k]:
                 raise AssertionError(f"3D representation law failed at {(i, j, k)}")
 
@@ -275,9 +288,7 @@ def audit():
     for name, character in characters.items():
         projector = character_projector(a5_actions, labels, character, 3)
         # Exact idempotence and rank are checked before extracting a basis.
-        square = [[sum((qmul(projector[i][k], projector[k][j])
-                        for k in range(12)), ZERO)
-                   for j in range(12)] for i in range(12)]
+        square = qmatmul(projector, projector)
         if square != projector:
             raise AssertionError(f"{name} character projector is not idempotent")
         if matrix_rank(projector) != 3:
@@ -291,8 +302,7 @@ def audit():
 
     # Distinct Galois projectors must be orthogonal and sum to a rank-six projector.
     p3, p3g = projectors["3"], projectors["3_galois"]
-    product = [[sum((qmul(p3[i][k], p3g[k][j]) for k in range(12)), ZERO)
-                for j in range(12)] for i in range(12)]
+    product = qmatmul(p3, p3g)
     if any(not qzero(x) for row in product for x in row):
         raise AssertionError("Galois-conjugate character projectors are not orthogonal")
 
