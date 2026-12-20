@@ -87,7 +87,7 @@ def audit() -> dict:
         "3-sqrt(2)": 6,
         "3+sqrt(2)": 6,
     }
-    q6_spectrum = {str(2 * k): comb(6, k) for k in range(7)}
+    q6_spectrum = {str(2 * k): comb(6, k) for k in range(7)}\n    convergence = convergence_operator_audit()
 
     return {
         "audit": "T295",
@@ -121,7 +121,7 @@ def audit() -> dict:
                 "warning": "Fano/Heawood incidence overlay, not Q6 cube adjacency",
             },
         },
-        "continuum_wedge": {
+        "convergence_operator": convergence,\n        "continuum_wedge": {
             "domain": "a < r < R, 0 < phi < theta",
             "harmonic_potential": "u(r,phi) = V*phi/theta",
             "field_magnitude": "abs(grad u) = abs(V)/(r*theta)",
@@ -144,11 +144,11 @@ def audit() -> dict:
                 "Heawood Laplacian spectrum follows from the incidence Gram identity",
                 "Q6 has 64 vertices, 192 edges and Laplacian eigenvalues 2k with multiplicity binomial(6,k)",
                 "left/right coordinate exchange is an involution commuting with Q6 Laplacian",
-                "wedge harmonic solution and its Dirichlet energy for the stated boundary data",
+                "wedge harmonic solution and its Dirichlet energy for the stated boundary data",\n                "Fano overlay Laplacian is positive semidefinite and commutes with left/right exchange",\n                "ordered eigenvalues of H(gamma)=L_Q6+gamma*L_Fano are nondecreasing in gamma by min-max",\n                "the even/odd exchange blocks have dimensions 36 and 28",
             ],
             "MODEL_DEPENDENT": [
                 "interpreting the wedge potential gradient as a physical energy/flux density",
-                "the 1/theta scaling assumes fixed voltage and constant isotropic conductivity",
+                "the 1/theta scaling assumes fixed voltage and constant isotropic conductivity",\n                "the discrete coupling ansatz gamma(theta)=gamma0/theta is a modelling choice, not a unique PDE discretization",
             ],
             "OPEN": [
                 "a physically measured effect from ink lines on paper",
@@ -165,5 +165,5 @@ if __name__ == "__main__":
     assert result["fano"]["NNt_equals_2I_plus_J"]
     assert result["q6"]["vertices"] == 64
     assert result["q6"]["edges"] == 192
-    assert result["q6"]["left_right_exchange_is_involution"]
+    assert result["q6"]["left_right_exchange_is_involution"]\n    assert result["convergence_operator"]["combined_operator_swap_invariant"]\n    assert result["convergence_operator"]["overlay_edges"] == 21
     print(json.dumps(result, indent=2, sort_keys=True))
