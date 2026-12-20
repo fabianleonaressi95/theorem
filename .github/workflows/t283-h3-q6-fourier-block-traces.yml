@@ -8,7 +8,7 @@ on:
   pull_request:
     paths:
       - "audits/t283_h3_q6_fourier_block_traces.py"
-      - "tests/test_t283_h3_q6_fourier_block-traces.yml"
+      - "tests/test_t283_h3_q6_fourier_block_traces.py"
 jobs:
   exact-audit:
     runs-on: ubuntu-latest
