@@ -6,27 +6,25 @@ the 3 and 3' sectors are coefficient-conjugate, with matching primitive
 element choices. That gives explicit involutive lifts of sqrt(5)->-sqrt(5)
 which swap the corresponding splitting fields.
 """
-from sympy import Poly, Symbol, simplify, sqrt, sympify
+from sympy import Symbol, simplify, sqrt, sympify
 
 X = Symbol("z")
 K_GENERATOR = sqrt(5)
 
 
-def parse_polynomial(expression):
-    return Poly(
-        sympify(expression, locals={"z": X, "sqrt": sqrt}),
-        X,
-        extension=K_GENERATOR,
+def parse_expression(expression):
+    return sympify(
+        expression,
+        locals={"x": X, "z": X, "sqrt": sqrt},
     )
 
 
-def conjugate_coefficients(poly):
-    expression = simplify(poly.as_expr().subs(K_GENERATOR, -K_GENERATOR))
-    return Poly(expression, poly.gens[0], extension=K_GENERATOR)
+def conjugate_coefficients(expression):
+    return simplify(expression.subs(K_GENERATOR, -K_GENERATOR))
 
 
 def equal_polynomials(left, right):
-    return simplify(left.as_expr() - right.as_expr()) == 0
+    return simplify(left - right) == 0
 
 
 def audit():
@@ -51,12 +49,12 @@ def audit():
         left_field = explicit_by_label[left_label]
         right_field = explicit_by_label[right_label]
 
-        left_cubic_poly = parse_polynomial(left_cubic["polynomial"].replace("x", "z"))
-        right_cubic_poly = parse_polynomial(right_cubic["polynomial"].replace("x", "z"))
+        left_cubic_poly = parse_expression(left_cubic["polynomial"])
+        right_cubic_poly = parse_expression(right_cubic["polynomial"])
         cubic_conjugate = conjugate_coefficients(left_cubic_poly)
 
-        left_minpoly = parse_polynomial(left_field["primitive_minimal_polynomial"])
-        right_minpoly = parse_polynomial(right_field["primitive_minimal_polynomial"])
+        left_minpoly = parse_expression(left_field["primitive_minimal_polynomial"])
+        right_minpoly = parse_expression(right_field["primitive_minimal_polynomial"])
         minpoly_conjugate = conjugate_coefficients(left_minpoly)
 
         checks = {
