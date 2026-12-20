@@ -6,6 +6,12 @@ q6_quaternionic_sp1_connection.py; no second quaternion convention is defined.
 The finite operator acts on spin(8) x active-square(4) x H-fibre(4).
 The remaining four Q6 bits are an explicit spectator factor of dimension 16.
 """
+import sys
+from pathlib import Path
+
+# Make the repository root importable both for direct script execution and pytest.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from audits.q6_quaternionic_sp1_connection import (
     link_quaternions,
     right_matrix,
