@@ -1,0 +1,30 @@
+name: T270 Fano Q6 representation
+
+on:
+  push:
+    paths:
+      - 'scripts/audits/t270_fano_q6_representation.py'
+      - 'tests/test_t270_fano_q6_representation.py'
+      - 'research/T270_FANO_Q6_REPRESENTATION.md'
+      - 'research/T270_FANO_Q6_REPRESENTATION.json'
+      - '.github/workflows/devin-t270-fano-q6-representation.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/t270_fano_q6_representation.py'
+      - 'tests/test_t270_fano_q6_representation.py'
+      - 'research/T270_FANO_Q6_REPRESENTATION.md'
+      - 'research/T270_FANO_Q6_REPRESENTATION.json'
+      - '.github/workflows/devin-t270-fano-q6-representation.yml'
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pytest
+      - run: PYTHONPATH=. python3 scripts/audits/t270_fano_q6_representation.py --output research/T270_FANO_Q6_REPRESENTATION.json
+      - run: PYTHONPATH=. python3 -m unittest tests.test_t270_fano_q6_representation -v
