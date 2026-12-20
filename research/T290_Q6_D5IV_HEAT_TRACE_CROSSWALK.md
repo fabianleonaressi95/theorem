@@ -70,3 +70,23 @@ python -m pip install numpy scipy
 python -m audits.t290_q6_d5iv_heat_trace_crosswalk
 python -m unittest tests.test_t290_q6_d5iv_heat_trace_crosswalk -v
 ```
+
+
+## Numerical outcome (CI artifact, 2026-12-20)
+
+The T290 GitHub Actions run generated the machine-readable report artifact `t290-heat-trace-report`. At the finest T289 mesh (72x48), the maximum absolute difference over the five sampled values of \(\tau\) is:
+
+| Q6 block | Maximum normalized partial-trace gap |
+|---|---:|
+| Davenport–Heilbronn, \(C_2=+\) | **0.032131** |
+| Davenport–Heilbronn, \(C_2=-\) | 0.139589 |
+| T280 face energy, \(C_2=+\) | 0.074133 |
+| T280 face energy, \(C_2=-\) | 0.191086 |
+
+The finest-mesh normalized traces, in the order \(\tau=(0.25,0.5,1,2,4)\), are:
+
+- D5-IV: \((0.884322,0.787824,0.639019,0.456004,0.299977)\).
+- DH \(C_2=+\): \((0.893660,0.804229,0.664564,0.488135,0.329145)\).
+- Face energy \(C_2=+\): \((0.894223,0.806796,0.673632,0.512685,0.374111)\).
+
+The DH-positive block is the closest of these four affine-normalized five-mode comparisons. The gap is stable across the three D5 meshes (0.032526, 0.032296, 0.032131), but it is not zero. This is a **NUMERIC shape resemblance only**, not a spectral identity or an operator intertwiner. The other three sectors remain visibly farther away under this fixed comparison.
