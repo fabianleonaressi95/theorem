@@ -30,8 +30,9 @@ class T279H3Q6PlaquetteIntertwinerTests(unittest.TestCase):
         item = self.result["operator_comparison"]
         self.assertEqual(item["trace_F_Q6"], 4)
         self.assertEqual(item["trace_LH3_squared_over_240"], 6)
-        self.assertEqual(item["LH3_squared_entry_0_1"], 0)
-        self.assertNotEqual(item["direct_unormalized_pullback_entry_TtD2tD2T_0_1"], 0)
+        witness = item["first_exact_entry_mismatch"]
+        self.assertIsNotNone(witness)
+        self.assertNotEqual(witness["pullback_entry"], witness["H3_laplacian_square_entry"])
         self.assertEqual(item["direct_operator_identity"], "REFUTED")
         self.assertEqual(item["isometric_compression_identity"], "REFUTED")
 
