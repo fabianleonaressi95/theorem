@@ -55,9 +55,12 @@ def factor_action(p, dimension):
     action = []
     for cell in cells:
         if dimension == 0:
-            mapped, sign = (p[cell[0]],), 1
+            mapped_vertex = POINT_INDEX[mapped_point(POINTS[cell[0]], p)]
+            mapped, sign = (mapped_vertex,), 1
         else:
-            image = [p[v] for v in cell]
+            image = [
+                POINT_INDEX[mapped_point(POINTS[v], p)] for v in cell
+            ]
             mapped = tuple(sorted(image))
             inversions = sum(image[i] > image[j]
                              for i in range(len(image))
