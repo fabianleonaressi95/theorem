@@ -1,0 +1,35 @@
+name: T276-D0/F consolidation and arithmetic module
+
+on:
+  push:
+    paths:
+      - 'scripts/audits/t276d0_consolidation.py'
+      - 'scripts/audits/t276f_arithmetic_module.py'
+      - 'tests/test_t276d0_consolidation.py'
+      - 'tests/test_t276f_arithmetic_module.py'
+      - 'research/T276D0_CONSOLIDATION.json'
+      - 'research/T276F_ARITHMETIC_MODULE.json'
+      - '.github/workflows/devin-t276d0-f.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/t276d0_consolidation.py'
+      - 'scripts/audits/t276f_arithmetic_module.py'
+      - 'tests/test_t276d0_consolidation.py'
+      - 'tests/test_t276f_arithmetic_module.py'
+      - 'research/T276D0_CONSOLIDATION.json'
+      - 'research/T276F_ARITHMETIC_MODULE.json'
+      - '.github/workflows/devin-t276d0-f.yml'
+
+jobs:
+  consolidation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy scipy sympy mpmath pytest
+      - run: PYTHONPATH=. python3 scripts/audits/t276d0_consolidation.py --output /tmp/T276D0_CONSOLIDATION.json
+      - run: PYTHONPATH=. python3 scripts/audits/t276f_arithmetic_module.py --output /tmp/T276F_ARITHMETIC_MODULE.json
+      - run: PYTHONPATH=. python3 -m unittest tests.test_t276d0_consolidation tests.test_t276f_arithmetic_module -v
