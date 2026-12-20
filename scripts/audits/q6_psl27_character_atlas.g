@@ -31,7 +31,7 @@ for i in [1..Length(irr)] do
     if not ForAll(mults, m -> m >= 0 and IsInt(m)) then
       Error("Invalid tensor multiplicity for pair ", i, ", ", j);
     fi;
-    reconstructed := Zero(tbl);
+    reconstructed := 0 * irr[1];
     for k in [1..Length(irr)] do
       reconstructed := reconstructed + mults[k] * irr[k];
     od;
