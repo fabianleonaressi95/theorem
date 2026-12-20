@@ -1,0 +1,121 @@
+{
+  "program": "T262",
+  "title": "Kristall Unified Arithmetic-Geometric-Spectral Program",
+  "status": "SPECIFICATION_OPEN",
+  "branch": "research/t262-kristall-unified-program",
+  "base_commit": "90e12d371f660202166fe82c8e2ec090166fe82c",
+  "merge": false,
+  "protected_prs": [
+    1591,
+    1593,
+    1594,
+    1596,
+    1597,
+    1598
+  ],
+  "phases": [
+    {
+      "id": "P0",
+      "name": "Inventory and recovery",
+      "status": "OPEN",
+      "dependencies": [
+        "T077",
+        "T078",
+        "Zeckendorf",
+        "Leibniz",
+        "T257 registry"
+      ]
+    },
+    {
+      "id": "P1",
+      "name": "Exact radical and lattice geometry",
+      "status": "OPEN",
+      "topics": [
+        "sqrt2 square diagonal",
+        "sqrt3 Vesica/equilateral triangle",
+        "sqrt5 pentagon/golden ratio",
+        "sqrt7 Eisenstein norm N(2-omega)"
+      ]
+    },
+    {
+      "id": "P2",
+      "name": "Zeckendorf and Leibniz",
+      "status": "RECOVERY_REQUIRED"
+    },
+    {
+      "id": "P3",
+      "name": "Zeta and L-functions",
+      "status": "RECOVERY_REQUIRED",
+      "topics": [
+        "Gamma/Beta/Hurwitz/Riemann zeta",
+        "Dirichlet eta",
+        "Dedekind eta",
+        "theta",
+        "zeta determinants",
+        "Davenport-Heilbronn",
+        "Dedekind/Epstein/Hecke L-functions"
+      ]
+    },
+    {
+      "id": "P4",
+      "name": "Kristall and polyhedral geometry",
+      "status": "OPEN",
+      "dependencies": [
+        "T098",
+        "T097",
+        "T070",
+        "T144",
+        "T145",
+        "T146",
+        "T162",
+        "#1597"
+      ]
+    },
+    {
+      "id": "P5",
+      "name": "Quaternionic and Lorentzian transport",
+      "status": "CONDITIONAL_OPEN",
+      "dependencies": [
+        "T026",
+        "T034-T036",
+        "T114-T115",
+        "T121",
+        "T123",
+        "T164-T165",
+        "#1591",
+        "#1593",
+        "#1598"
+      ]
+    },
+    {
+      "id": "P6",
+      "name": "Synthesis and presentation",
+      "status": "OPEN"
+    }
+  ],
+  "guardrails": [
+    "D channel parity is not Minkowski eta.",
+    "sqrt7 is an Eisenstein norm; its occurrence as a specific hexagram segment requires an explicit construction.",
+    "Davenport-Heilbronn off-critical-line zeros lie in the critical strip, not Re(s)>1.",
+    "Distinguish Dirichlet eta from Dedekind eta.",
+    "Distinguish classic Fuller Jitterbug from Extended Jitterbug O->I->C->S->RC.",
+    "No global Q6 immersion follows from matching lengths, dimensions, or cardinalities.",
+    "SU(2) holonomy and Z2 cocycle remain distinct until an explicit gauge-fixed chain map is proved.",
+    "Recover T077/T078 source artifacts before asserting their exact formulas or verification status."
+  ],
+  "epistemic_labels": [
+    "PROVED",
+    "EXACT_CERTIFICATE",
+    "NUMERIC",
+    "CONDITIONAL",
+    "OPEN"
+  ],
+  "acceptance": [
+    "recover source artifacts and hashes",
+    "exact algebraic certificates",
+    "reproducible tests",
+    "explicit maps and commuting diagrams",
+    "no sorry",
+    "no merge without explicit authorization"
+  ]
+}
