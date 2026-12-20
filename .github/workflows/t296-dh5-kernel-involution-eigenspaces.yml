@@ -16,6 +16,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python -m pip install sympy
+      - run: python -m pip install sympy numpy
       - run: python -m audits.t296_dh5_kernel_involution_eigenspaces
       - run: python -m unittest tests.test_t296_dh5_kernel_involution_eigenspaces -v
