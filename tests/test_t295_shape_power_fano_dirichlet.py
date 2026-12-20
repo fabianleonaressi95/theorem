@@ -95,3 +95,23 @@ class T295ShapePowerAuditTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class T295FullerQ6Tests(unittest.TestCase):
+    def test_exact_gram_rank_obstruction(self):
+        from audits.t295_fuller_q6_synergetics import fuller_q6_audit
+        result = fuller_q6_audit()
+        self.assertEqual(result["ivm_candidate"]["gram_rank_over_Q"], 3)
+        self.assertEqual(result["q6_coordinate_axes"]["gram_rank_over_Q"], 6)
+        self.assertFalse(result["comparison"]["gram_preserving_linear_identification_exists"])
+
+    def test_fuller_research_map_keeps_open_claims_open(self):
+        from audits.t295_fuller_q6_synergetics import fuller_q6_audit
+        result = fuller_q6_audit()
+        self.assertEqual(
+            result["research_map"]["tensegrity"]["status"],
+            "OPEN; no geometry, constitutive law, or nonzero equilibrium stress fixed",
+        )
+        self.assertIn("OPEN", result["research_map"]["jitterbug"]["status"])
+        self.assertIn("not treated as an established physical anti-entropy law",
+                      result["epistemic_status"]["OPEN"][4])
