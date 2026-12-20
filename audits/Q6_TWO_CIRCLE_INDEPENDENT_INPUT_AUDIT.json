@@ -1,0 +1,33 @@
+{
+  "schema": "Q6_TWO_CIRCLE_INDEPENDENT_INPUT_AUDIT_v1",
+  "geometry": {
+    "left": "C_L(theta_L)=(cos(theta_L), sin(theta_L))",
+    "right": "C_R(theta_R)=(cos(theta_R), sin(theta_R))",
+    "domain": "S1 x S1 (product torus)",
+    "independent_parameters": [
+      "theta_L",
+      "theta_R"
+    ],
+    "sector_partition": "8 half-open arcs per circle",
+    "sector_label": "3-bit binary expansion of k in {0,...,7}"
+  },
+  "exact_counts": {
+    "left_labels": 8,
+    "right_labels": 8,
+    "product_cells": 64,
+    "distinct_Q6_states": 64,
+    "status": "EXACT_CONSTRUCTION"
+  },
+  "limitations": [
+    "The eight-sector code is an explicit abstract encoding, not a derived neural code.",
+    "No identification of these circles with the original Vesica/Vieth-Muller geometry is proved.",
+    "No physiological independence of the two channels is established.",
+    "This does not change the C1 common-input grid result (12 of 64 observed pairs)."
+  ],
+  "epistemic_status": {
+    "abstract_product_circle_partition": "EXACT_CONSTRUCTION",
+    "physical_optical_realization": "OPEN",
+    "physiological_independence": "OPEN",
+    "common_input_vesica_surjectivity": "OPEN"
+  }
+}
