@@ -290,3 +290,56 @@ particle doublet.
 | Restrictions to embedded \(S_4,S_3,7{:}3\) | SCRIPTED; GAP EXECUTION PENDING |
 | A 2D constituent in a subgroup restriction | TO BE READ FROM GAP OUTPUT; NOT ASSUMED |
 | Identification of a subgroup constituent with a PSU/Anti-Twin sheet label | OPEN; distinct structures until an intertwiner is proved |
+
+
+## 10. Branching of the 6D factors and the 36D mixed constituent
+
+The subgroup script now reports the restriction of the ordinary
+six-dimensional irreducible \(V_6\) to each embedded subgroup. If
+\[
+V_6\!\downarrow_H\cong\bigoplus_i m_i\,W_i
+\]
+for irreducible complex \(H\)-modules \(W_i\), then the restriction
+of the 36-dimensional Q6 constituent is forced by the external tensor
+product:
+\[
+(V_{6,L}\boxtimes V_{6,R})\!\downarrow_{H_L\times H_R}
+\cong\bigoplus_{i,j}m_i^{(L)}m_j^{(R)}
+(W_i\boxtimes W_j).
+\]
+For the same subgroup type on both sides, the multiplicity matrix is
+the outer product \((m_i m_j)_{i,j}\). The updated GAP script prints
+this matrix for \(S_4\), \(S_3\), and \(7{:}3\), in addition to
+the restrictions of all six full-group irreducibles.
+
+This gives a direct and reproducible branching prediction for the
+36D characteristic-zero constituent without pretending that it is
+already the modular \(W_{36}\) module. The archived GF(2) intertwiner
+proves an isomorphism between the recorded finite-field 36D component
+and its specified tensor product over GF(2); it does not identify that
+module with the complex 36D constituent. A characteristic-zero lift
+and a compatible lattice/intertwiner are still required.
+
+### What the branching can and cannot say about the 3D sectors
+
+The four 3D composition-factor types recorded by the modular audit
+are modules over \(\mathbb F_2\), supported on the left/right factors
+and their duals. The complex branching table of \(V_6\) is a
+characteristic-zero object. Comparing their dimensions after
+restriction is not a valid identification: one must first construct
+the subgroup matrices on the modular 3D factors and then compute
+intertwiner spaces over a common field, or supply an explicit integral
+model permitting base change.
+
+Accordingly, this checkpoint is divided into two separate outcomes:
+
+- **EXACT CHARACTER-THEORY CONSEQUENCE:** the branching of the complex
+  36D constituent is the outer product of the two 6D branching
+  multiplicity vectors.
+- **OPEN:** matching any resulting subgroup constituent to the
+  modular \(T_L,T_L^*,T_R,T_R^*\) modules, to a PSU sheet degree of
+  freedom, or to a particle multiplet.
+
+No 2D constituent is presumed. Its presence and multiplicity must be
+read from the GAP output for the relevant subgroup, and even then it
+belongs to that subgroup, not to the full \(PSL(2,7)\).
