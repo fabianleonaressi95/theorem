@@ -252,7 +252,11 @@ def audit():
     subgroup = sylow5_subgroup(a5)
     cosets = left_cosets(a5, subgroup)
     actions = permutation_actions(elements, cosets)
-    labels = [class_label[p] for p, _ in elements]
+    # The projector is an A5 sum over 60 elements, not the duplicated
+    # 120-element H3 list. Keep the full action list for later H3 blocks.
+    a5_indices = [i for i, (p, bit) in enumerate(elements) if bit == 0]
+    a5_actions = [actions[i] for i in a5_indices]
+    labels = [class_label[elements[i][0]] for i in a5_indices]
 
     characters = {
         "3": {
@@ -269,7 +273,7 @@ def audit():
     bases = {}
     matrices_by_irrep = {}
     for name, character in characters.items():
-        projector = character_projector(actions, labels, character, 3)
+        projector = character_projector(a5_actions, labels, character, 3)
         # Exact idempotence and rank are checked before extracting a basis.
         square = [[sum((qmul(projector[i][k], projector[k][j])
                         for k in range(12)), ZERO)
