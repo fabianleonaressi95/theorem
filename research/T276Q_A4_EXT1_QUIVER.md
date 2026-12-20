@@ -42,7 +42,7 @@ Gaussian elimination over GF(2), without floating-point arithmetic.
 | (S_2) | (S_1) | 4 | 2 | **2** |
 | (S_2) | (S_2) | 4 | 2 | **2** |
 
-The rank of the cocycle-equation matrix is respectively (0,20,20,40);
+The rank of the cocycle-equation matrix is respectively (12,20,20,44);
 the total number of cocycle variables is (12,24,24,48). These ranks,
 together with the coboundary ranks, are asserted by the executable audit.
 
