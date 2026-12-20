@@ -67,7 +67,7 @@ The figure labels and Williams's prose support the following standard stage inve
 | Stage | Panels identified in text/caption | \\(V,E,F\\) | Face inventory | Vertex degree | \\(V-E+F\\) |
 |---|---|---:|---|---:|---:|
 | Octahedron \\(\\{3,4\\}\\) | a | (6,12,8) | 8 triangles | 4 | 2 |
-| Icosahedron \\(\\{3,5\\}\\) | e | (12,30,20) | 20 triangles | 5 | 2 |
+| Icosahedron \\(\\{3,5\\}\\) | d,e | (12,30,20) | 20 triangles | 5 | 2 |
 | Cuboctahedron \\((3.4)^2\\) | g,h | (12,24,14) | 8 triangles, 6 squares | 4 | 2 |
 | Cube \\(\\{4,3\\}\\) | l | (8,12,6) | 6 squares | 3 | 2 |
 
@@ -83,7 +83,7 @@ A closer reading of the Figure 6-18 caption and the following paragraph gives a 
 | Panel | Source-supported interpretation | What is not inferred |
 |---|---|---|
 | a | octahedron \\(\\{3,4\\}\\) | moving-face coordinates |
-| d | intermediate drawing pose | no regular-solid label assigned from OCR alone |
+| d | icosahedral mid-phase pose, grouped with e in the prose | no separate geometric meaning assigned to the d/e distinction |
 | e | icosahedron \\(\\{3,5\\}\\), mid-phase | no vertex/face bijection to the octahedron |
 | g | cuboctahedral phase \\((3.4)^2\\); triangular faces are removed | no identities for the eight individual triangles |
 | h | square faces are positioned in the polyhedron | no face-by-face correspondence is claimed |
