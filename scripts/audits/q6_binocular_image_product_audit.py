@@ -64,5 +64,5 @@ result = {
         "Independent left/right inputs are physiologically established.",
     ],
 }
-OUTPUT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\\n")
+OUTPUT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
 print(json.dumps(result, indent=2, sort_keys=True))
