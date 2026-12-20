@@ -7,24 +7,16 @@
 
 ## 1. The first correction: fix the radius convention
 
-The source radius table is transcribed in the audit as an **increasing** sequence
-\[
-R_n=R_0\varphi^n,
-\]
-while its frequency table is transcribed as
-\[
-f_n=f_0\varphi^{-n}.
-\]
-These two scalings are mutually consistent for a fixed dimensionless mode in geometrically similar cavities, because \(f\propto R^{-1}\). The problem is not the opposite signs by themselves; the problem is mixing this outward-growing convention with an inward-shrinking shell convention in later equations or prose.
+The source's prose in §§8–9 is transcribed as an **inward/shrinking** hierarchy, \(R_n=R_0\varphi^{-n}\). The radius table, however, lists increasing powers, while the frequency table lists decreasing powers. Those two tables are mutually consistent with each other under an **outward** index, because a fixed dimensionless mode obeys \(f\propto R^{-1}\). The discrepancy is therefore an index-orientation mismatch between the prose hierarchy and the tabulated sequence; it is not evidence that inverse-radius scaling fails.
 
-Choose and state one convention throughout:
+Choose one convention throughout, and state explicitly whether the table index is reversed relative to the prose:
 
 - **Outward indexing:** \(R_n=R_0\varphi^n\), \(f_n=f_0\varphi^{-n}\).
 - **Inward indexing:** \(r_n=R_0\varphi^{-n}\), \(f_n=f_0\varphi^n\).
 
-They describe the same geometric scale family with reversed indexing. For concentric shells bounded by \(R_n\) and \(R_{n+1}\), the shell is \(R_n<r<R_{n+1}\) in the outward convention, or \(r_{n+1}<r<r_n\) in the inward convention.
+These are the same geometric scale family with reversed indices. For concentric shells, the outward shell is \(R_n<r<R_{n+1}\); the inward shell is \(r_{n+1}<r<r_n\). If the manuscript retains its shrinking-radius prose, the corresponding fixed-mode frequency must increase as \(\varphi^n\). If it retains the tabulated decreasing frequency, the radius table must be read as outward-indexed.
 
-**Correction rule:** never write shrinking radii and decreasing frequencies for the same fixed mode. That violates inverse-length scaling.
+**Correction rule:** never pair shrinking radii with decreasing frequencies for the same fixed mode. That violates inverse-length scaling.
 
 ## 2. Radius-table arithmetic
 
