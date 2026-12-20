@@ -55,6 +55,7 @@ Important scope distinction: the Python source constructs the action on the cubi
 The scripts and tests have been committed, but have not yet been executed in this session. Their status remains OPEN / NOT YET RUN.
 
 ## 6. What this does not claim
+## 5. What this does not claim
 
 - No identification H_2 ≅ Q_GAP is asserted.
 - The full group GL(3,2) × GL(3,2) is not asserted to act on the cubical pair.
@@ -62,6 +63,7 @@ The scripts and tests have been committed, but have not yet been executed in thi
 - No new numerical Hom dimensions, composition factors, or GAP test results are reported here.
 
 ## 7. Reproducibility targets
+## 6. Reproducibility targets
 
 Proposed artifacts for the implementation stage:
 - scripts/audits/t276s_q6_cellular_action.g
