@@ -5,61 +5,92 @@
     "work": "The Geometrical Foundation of Natural Structure: A Source Book of Design",
     "edition": "Dover, 1979",
     "chapter_section": "Chapter 6, section 6-5",
-    "pages": [218, 219, 220],
+    "pages": [
+      218,
+      219,
+      220
+    ],
     "figure": "6-18",
     "url": "https://www.scribd.com/document/486455209/The_Geometrical_Foundation_of_Natural_Structure-a-Source-Book-o-pdf",
     "secondary_source": true,
-    "primary_source_cited": "Duncan R. Stuart, Polyhedral and Mosaic Transformations, Student Publications of the School of Design 12(1) (1963), 2-28"
+    "primary_source_cited": "Duncan R. Stuart, Polyhedral and Mosaic Transformations, Student Publications of the School of Design 12(1) (1963), 2-28",
+    "figure_page": 219,
+    "text_pages": [
+      218,
+      219,
+      220
+    ]
   },
   "epistemic_status": "SOURCE_SUPPORTED_STAGE_COUNTS__TRANSITION_INCIDENCES_OPEN",
   "stages": [
     {
       "id": "octahedron",
       "source_label": "{3,4}",
-      "figure_panels": ["a"],
+      "figure_panels": [
+        "a"
+      ],
       "solid": "octahedron",
       "vertices": 6,
       "edges": 12,
       "faces": 8,
-      "face_size_counts": {"3": 8},
+      "face_size_counts": {
+        "3": 8
+      },
       "vertex_degree": 4,
       "role": "initial regular polyhedron"
     },
     {
       "id": "icosahedron",
       "source_label": "{3,5}",
-      "figure_panels": ["d", "e"],
+      "figure_panels": [
+        "e"
+      ],
       "solid": "icosahedron",
       "vertices": 12,
       "edges": 30,
       "faces": 20,
-      "face_size_counts": {"3": 20},
+      "face_size_counts": {
+        "3": 20
+      },
       "vertex_degree": 5,
-      "role": "intermediate phase"
+      "role": "intermediate phase",
+      "panel_note": "Panel d is part of the depicted approach/transition but is not separately classified as an exact regular-solid endpoint by the caption; panel e is explicitly identified as {3,5}."
     },
     {
       "id": "cuboctahedron",
       "source_label": "(3.4)^2",
-      "figure_panels": ["g", "h"],
+      "figure_panels": [
+        "g",
+        "h"
+      ],
       "solid": "cuboctahedron",
       "vertices": 12,
       "edges": 24,
       "faces": 14,
-      "face_size_counts": {"3": 8, "4": 6},
+      "face_size_counts": {
+        "3": 8,
+        "4": 6
+      },
       "vertex_degree": 4,
-      "role": "intermediate phase; triangular faces removed and square faces repositioned"
+      "role": "intermediate phase; triangular faces removed and square faces repositioned",
+      "panel_note": "Panels g and h are both captioned as the (3.4)^2 phase; the accompanying prose distinguishes triangle-face removal at g from positioning the square faces at h."
     },
     {
       "id": "cube",
       "source_label": "{4,3}",
-      "figure_panels": ["l"],
+      "figure_panels": [
+        "l"
+      ],
       "solid": "cube",
       "vertices": 8,
       "edges": 12,
       "faces": 6,
-      "face_size_counts": {"4": 6},
+      "face_size_counts": {
+        "4": 6
+      },
       "vertex_degree": 3,
-      "role": "final regular polyhedron"
+      "role": "final regular polyhedron",
+      "panel_note": "Panel l is the cube endpoint."
     }
   ],
   "reported_transitions": [
@@ -96,5 +127,90 @@
     "retained/released/reconnected incidence correspondence",
     "chain maps between stage complexes"
   ],
-  "interpretation_warning": "This dataset certifies standard f-vector and face-size inventories for the named solids, cross-checked against the stage sequence reported in a secondary source. It does not digitise the geometric drawing or reconstruct Stuart's exact mechanism."
+  "interpretation_warning": "This dataset certifies standard f-vector and face-size inventories for the named solids, cross-checked against the stage sequence reported in a secondary source. It does not digitise the geometric drawing or reconstruct Stuart's exact mechanism.",
+  "figure_phase_events": [
+    {
+      "id": "a-octahedron",
+      "panel": "a",
+      "kind": "regular_polyhedron_endpoint",
+      "solid": "octahedron",
+      "source_status": "EXPLICITLY_CAPTIONED",
+      "cells": [
+        6,
+        12,
+        8
+      ]
+    },
+    {
+      "id": "d-transition-pose",
+      "panel": "d",
+      "kind": "intermediate_pose",
+      "solid": null,
+      "source_status": "FIGURE_PANEL_NOT_SEPARATELY_CLASSIFIED",
+      "cells": null,
+      "note": "Do not assign a combinatorial type from the OCR alone."
+    },
+    {
+      "id": "e-icosahedron",
+      "panel": "e",
+      "kind": "mid_phase",
+      "solid": "icosahedron",
+      "source_status": "EXPLICITLY_CAPTIONED",
+      "cells": [
+        12,
+        30,
+        20
+      ]
+    },
+    {
+      "id": "g-cuboctahedron-face-removal",
+      "panel": "g",
+      "kind": "incidence_change_event",
+      "solid": "cuboctahedron",
+      "source_status": "PROSE_EXPLICIT",
+      "face_event": {
+        "remove_face_size": 3,
+        "count": 8
+      },
+      "note": "The source says the triangular faces are removed at the (3.4)^2 phase. The count eight is the standard cuboctahedral face inventory, not a separately enumerated list of faces in the drawing."
+    },
+    {
+      "id": "h-square-face-placement",
+      "panel": "h",
+      "kind": "incidence_reconfiguration_event",
+      "solid": "cuboctahedron_to_cube_transition",
+      "source_status": "PROSE_EXPLICIT",
+      "face_event": {
+        "position_face_size": 4,
+        "count": 6
+      },
+      "note": "Six is the standard number of square faces in the cuboctahedron and cube. The source does not identify a face-by-face correspondence."
+    },
+    {
+      "id": "l-cube",
+      "panel": "l",
+      "kind": "regular_polyhedron_endpoint",
+      "solid": "cube",
+      "source_status": "EXPLICITLY_CAPTIONED",
+      "cells": [
+        8,
+        12,
+        6
+      ]
+    }
+  ],
+  "transition_model": {
+    "type": "stratified_incidence_surgery",
+    "ordinary_chain_map_claimed": false,
+    "reason": "The text explicitly describes deletion and repositioning of faces; no cell-by-cell correspondence is supplied.",
+    "required_future_data": [
+      "coordinates or face-axis trajectories for each panel",
+      "oriented boundary lists for each stage",
+      "identity of each removed triangular face",
+      "identity and cyclic vertex order of each repositioned square face",
+      "whether square faces persist as cells or are recreated",
+      "incidence relation before and after the g-to-h surgery"
+    ],
+    "candidate_formalism": "A span/correspondence or relative chain-complex surgery may be more faithful than a single chain map, pending reconstruction of the actual face identifications."
+  }
 }
