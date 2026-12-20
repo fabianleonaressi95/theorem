@@ -287,7 +287,7 @@ particle doublet.
 | Statement | Status |
 |---|---|
 | Full-group ordinary irreducible degrees contain no 2D irrep | EXACT CHARACTER-THEORY FACT |
-| Restrictions to embedded \(S_4,S_3,7{:}3\) | SCRIPTED; GAP EXECUTION PENDING |
+| Ordinary complex restrictions to embedded \(S_4,S_3,7{:}3\) | EXACT GAP AUDIT; user-executed PASS (Q6-REP-004) |
 | A 2D constituent in a subgroup restriction | TO BE READ FROM GAP OUTPUT; NOT ASSUMED |
 | Identification of a subgroup constituent with a PSU/Anti-Twin sheet label | OPEN; distinct structures until an intertwiner is proved |
 
