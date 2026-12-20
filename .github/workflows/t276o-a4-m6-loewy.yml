@@ -1,0 +1,30 @@
+name: T276-O A4 M6 Loewy layers
+
+on:
+  push:
+    paths:
+      - "scripts/audits/t276o_a4_m6_loewy.py"
+      - "tests/test_t276o_a4_m6_loewy.py"
+      - ".github/workflows/t276o-a4-m6-loewy.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t276o_a4_m6_loewy.py"
+      - "tests/test_t276o_a4_m6_loewy.py"
+      - ".github/workflows/t276o-a4-m6-loewy.yml"
+
+jobs:
+  exact-a4-m6-loewy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact Loewy audit
+        run: PYTHONPATH=. python3 scripts/audits/t276o_a4_m6_loewy.py
+      - name: Run regression tests
+        run: PYTHONPATH=. python3 -m unittest tests.test_t276o_a4_m6_loewy -v
+      - name: Re-run indecomposable and Ext1 regression tests
+        run: |
+          PYTHONPATH=. python3 -m unittest tests.test_t276m_a4_indecomposables -v
+          PYTHONPATH=. python3 -m unittest tests.test_t276n_a4_ext1 -v
