@@ -1,4 +1,4 @@
-name: T276-S T225 equivariant homology
+name: T276-S T225 equivariant homology and GAP Hom comparison
 on:
   push:
     branches:
@@ -7,10 +7,11 @@ on:
     paths:
       - "audits/q6_t225_relative_homology.py"
       - "scripts/audits/t276s_t225_h2_module.py"
+      - "scripts/audits/t276s_gap_hom_compare.g"
       - "tests/test_t276s_t225_h2_module.py"
       - ".github/workflows/t276s-gap-t225-equivariant-homology.yml"
 jobs:
-  exact-python-audit:
+  exact-cellular-and-gap-audit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,4 +21,10 @@ jobs:
       - name: Run exact cellular and H2 module tests
         run: |
           python -m unittest tests.test_t276s_t225_h2_module -v
-          python scripts/audits/t276s_t225_h2_module.py
+          python scripts/audits/t276s_t225_h2_module.py --gap scripts/audits/t276s_h2_generated.g
+      - name: Install GAP
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gap-core
+      - name: Compute exact intertwiner nullspaces over GF(2)
+        run: gap -q scripts/audits/t276s_gap_hom_compare.g
