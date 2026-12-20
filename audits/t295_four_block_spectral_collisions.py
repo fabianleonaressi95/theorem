@@ -11,9 +11,15 @@ from __future__ import annotations
 import json
 import sympy as sp
 
-from audits.t295_four_block_charpoly import (
-    STATES, INDEX, N, graph_laplacian, symmetry_basis, restricted_matrix,
-)
+try:
+    from audits.t295_four_block_charpoly import (
+        STATES, INDEX, N, graph_laplacian, symmetry_basis, restricted_matrix,
+    )
+except ModuleNotFoundError:
+    # Direct execution as python audits/<script>.py places audits/ first.
+    from t295_four_block_charpoly import (
+        STATES, INDEX, N, graph_laplacian, symmetry_basis, restricted_matrix,
+    )
 
 T, LAM = sp.symbols("t lambda")
 BLOCKS = [
