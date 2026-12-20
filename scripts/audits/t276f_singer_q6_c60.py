@@ -84,18 +84,22 @@ def audit():
     orbit = {(p[0], p[1]) for p in perms}
     assert orbit == ordered_pairs and len(orbit) == 42
 
-    # Independent Singer cycles on Q6 = F2^3 x F2^3.
+    # Independent Singer generators (S,I) and (I,S) on Q6.
     states = list(product(range(8), repeat=2))
-    def act(state):
+    def generators(state):
         a, b = state
-        return (mat_vec(alpha_matrix, a), mat_vec(alpha_matrix, b))
+        return ((mat_vec(alpha_matrix, a), b),
+                (a, mat_vec(alpha_matrix, b)))
     seen, orbit_sizes = set(), []
     while len(seen) < 64:
         seed = next(s for s in states if s not in seen)
-        orb, cur = set(), seed
-        while cur not in orb:
-            orb.add(cur)
-            cur = act(cur)
+        orb, frontier = {seed}, [seed]
+        while frontier:
+            current = frontier.pop()
+            for nxt in generators(current):
+                if nxt not in orb:
+                    orb.add(nxt)
+                    frontier.append(nxt)
         seen |= orb
         orbit_sizes.append(len(orb))
     assert sorted(orbit_sizes) == [1, 7, 7, 49]
