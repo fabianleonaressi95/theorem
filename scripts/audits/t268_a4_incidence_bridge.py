@@ -66,6 +66,81 @@ def _edge_orbit_pairs(n, edges, perms):
     return counts, orb_of
 
 
+def _find_group_iso(perms_src, perms_dst):
+    """Isomorphism between two order-12 permutation groups (A4).
+    Returns dict src_perm_tuple -> dst_perm_tuple or None."""
+    def order(p):
+        return _perm_order(p)
+
+    def closure(gens, n):
+        e = tuple(range(n)); G = {e}; F = [e]
+        gens = [tuple(g) for g in gens]
+        while F:
+            g = F.pop()
+            for h in gens:
+                for c in (_compose(g, h), _compose(h, g)):
+                    if c not in G:
+                        G.add(c); F.append(c)
+        return G
+
+    src = [tuple(p) for p in perms_src]
+    dst = [tuple(p) for p in perms_dst]
+    ns, nd = len(src[0]), len(dst[0])
+
+    def gen_pairs(perms, n):
+        for x in perms:
+            if order(x) != 2:
+                continue
+            for y in perms:
+                if order(y) == 3 and len(closure([x, y], n)) == 12:
+                    return (x, y)
+        return None
+
+    gs, gd = gen_pairs(src, ns), gen_pairs(dst, nd)
+    if not gs or not gd:
+        return None
+    # BFS words over src gens
+    es = tuple(range(ns))
+    word = {es: ()}
+    frontier = [es]
+    while frontier:
+        g = frontier.pop()
+        for gi, h in enumerate(gs):
+            c = _compose(g, h)
+            if c not in word:
+                word[c] = word[g] + (gi,)
+                frontier.append(c)
+    if len(word) != 12:
+        return None
+    ed = tuple(range(nd))
+    ord2d = [p for p in dst if order(p) == 2]
+    ord3d = [p for p in dst if order(p) == 3]
+    for xd in ord2d:
+        for yd in ord3d:
+            gd2 = (xd, yd)
+            if len(closure(list(gd2), nd)) != 12:
+                continue
+            phi = {}
+            for elem, w in word.items():
+                acc = ed
+                for gi in w:
+                    acc = _compose(acc, gd2[gi])
+                phi[elem] = acc
+            if len(set(phi.values())) != 12:
+                continue
+            good = True
+            for g in phi:
+                for h in phi:
+                    if phi.get(_compose(g, h)) != _compose(phi[g], phi[h]):
+                        good = False
+                        break
+                if not good:
+                    break
+            if good:
+                return phi
+    return None
+
+
 def _a4_data():
     """Return (a4_c60_perms, a4_axes_perms, a4_heawood_perms)."""
     _, _, _, _, _, cedges, cfaces, ops, c5 = _icosa_ops()
@@ -162,8 +237,15 @@ def audit() -> dict:
     def align(perms_side):
         return [perms_side[pos_in_side[p]] for p in a4_group]
 
+    # The Heawood A4 and the C60 A4 are different permutation
+    # representations of the same abstract group; an explicit
+    # isomorphism (word-based, homomorphism-verified) aligns them.
+    phi_ch = _find_group_iso(a4_c60, a4_h)
+    if phi_ch is None:
+        raise RuntimeError("no A4 isomorphism C60->Heawood found")
     c60_al = align(a4_c60)
-    h_al = align(a4_h)
+    # c60_al is aligned to a4_group order; pull Heawood perms through phi
+    h_al = [phi_ch[tuple(c)] for c in c60_al]
     q6_al = align(a4_q6)
 
     def equivariant_map_exists(src_orb_idx, dst_orbs, dst_al, dst_n):
