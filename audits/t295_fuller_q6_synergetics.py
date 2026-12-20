@@ -169,7 +169,7 @@ def jitterbug_audit(samples: int = 101) -> dict:
     for s, t, w in itertools.product(signs, repeat=3):
         rods.append((("A", s, t), ("C", w, s)))
     for u, v, q in itertools.product(signs, repeat=3):
-        rods.append((("B", u, v), ("C", u, q)))
+        rods.append((("B", u, v), ("C", v, q)))
 
     def distance2(p, q) -> float:
         return sum((x - y) ** 2 for x, y in zip(p, q))
