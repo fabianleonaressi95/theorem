@@ -117,3 +117,29 @@ class T295FullerQ6Tests(unittest.TestCase):
             "not treated as an established physical anti-entropy law",
             result["research_map"]["syntropy"]["status"],
         )
+
+
+class T295JitterbugTests(unittest.TestCase):
+    def test_constant_length_jitterbug_and_polyhedral_checkpoints(self):
+        from audits.t295_fuller_q6_synergetics import jitterbug_audit
+        result = jitterbug_audit(samples=41)
+        self.assertEqual(result["framework_bars"]["count"], 24)
+        self.assertLess(result["framework_bars"]["maximum_sampled_squared_length_error"], 1e-10)
+        self.assertTrue(result["conclusion"]["icosahedron_checkpoint_has_30_unit_pairs"])
+        self.assertEqual(result["phases"]["vector_equilibrium"]["geometric_vertices"], 12)
+        self.assertEqual(result["phases"]["icosahedral"]["geometric_vertices"], 12)
+        self.assertEqual(result["phases"]["octahedral"]["geometric_vertices"], 6)
+        self.assertTrue(result["conclusion"]["octahedron_edges_are_doubled"])
+
+    def test_q6_lift_uses_distinct_square_diagonals_not_cube_edges(self):
+        from audits.t295_fuller_q6_synergetics import q6_jitterbug_lift_audit
+        result = q6_jitterbug_lift_audit()
+        self.assertEqual(result["source_graph"]["vertices"], 12)
+        self.assertEqual(result["source_graph"]["edges"], 24)
+        self.assertEqual(result["source_graph"]["degree_set"], [4])
+        self.assertTrue(result["q6_labeling"]["injective"])
+        self.assertTrue(result["q6_labeling"]["all_even_parity"])
+        self.assertEqual(result["q6_labeling"]["mapped_bar_count"], 24)
+        self.assertEqual(result["q6_labeling"]["distinct_q6_square_faces"], 24)
+        self.assertTrue(result["obstruction_and_resolution"]["direct_1_skeleton_embedding_impossible"])
+        self.assertTrue(result["obstruction_and_resolution"]["2_skeleton_diagonal_embedding_exists"])
