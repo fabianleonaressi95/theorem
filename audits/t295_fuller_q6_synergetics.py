@@ -389,6 +389,131 @@ def q6_jitterbug_lift_audit() -> dict:
     }
 
 
+def jitterbug_mirror_q6_automorphism_audit() -> dict:
+    """Test whether octahedral signed-coordinate mirror maps extend to Q6 automorphisms.
+
+    The two mirror branches exchange the generic parameters a and b.  We
+    enumerate the 48 signed coordinate permutations of R^3, retain those
+    carrying every minus-branch framework label to a plus-branch label,
+    and test the induced permutations against the Hamming metric of the
+    existing 12-word Q6 lift.  Every Q6 automorphism preserves Hamming
+    distance, so one failed pair is an exact obstruction to extension.
+    """
+    import itertools
+
+    signs = (-1, 1)
+    nodes = (
+        [( "A", s, t) for s, t in itertools.product(signs, repeat=2)]
+        + [( "B", s, t) for s, t in itertools.product(signs, repeat=2)]
+        + [( "C", s, t) for s, t in itertools.product(signs, repeat=2)]
+    )
+    code = {
+        ("A", -1, -1): 0b000000,
+        ("B", -1, -1): 0b000011,
+        ("C", -1, -1): 0b000101,
+        ("A", -1,  1): 0b000110,
+        ("B",  1, -1): 0b001100,
+        ("C", -1,  1): 0b001001,
+        ("C",  1, -1): 0b001010,
+        ("B", -1,  1): 0b010010,
+        ("A",  1, -1): 0b010001,
+        ("B",  1,  1): 0b001111,
+        ("A",  1,  1): 0b011101,
+        ("C",  1,  1): 0b010111,
+    }
+
+    # Use distinct exact integer placeholders a=3,b=1.  Only the ordering
+    # and signs of the two coordinate magnitudes matter for the label map.
+    def branch_vertex(branch: str, node: tuple) -> tuple[int, int, int]:
+        kind, s, t = node
+        a, b = (3, 1) if branch == "plus" else (1, 3)
+        if kind == "A":
+            return (0, s * a, t * b)
+        if kind == "B":
+            return (t * b, 0, s * a)
+        return (s * a, t * b, 0)
+
+    def apply_signed_permutation(matrix, vector):
+        return tuple(sum(matrix[i][j] * vector[j] for j in range(3))
+                     for i in range(3))
+
+    def hamming(x: int, y: int) -> int:
+        return (x ^ y).bit_count()
+
+    signed_permutations = []
+    for permutation in itertools.permutations(range(3)):
+        for row_signs in itertools.product(signs, repeat=3):
+            matrix = tuple(
+                tuple(row_signs[i] if j == permutation[i] else 0
+                      for j in range(3))
+                for i in range(3)
+            )
+            signed_permutations.append(matrix)
+
+    branch_maps = []
+    for matrix in signed_permutations:
+        induced = {}
+        for node in nodes:
+            image = apply_signed_permutation(
+                matrix, branch_vertex("minus", node)
+            )
+            matches = [
+                target for target in nodes
+                if branch_vertex("plus", target) == image
+            ]
+            if len(matches) != 1:
+                break
+            induced[node] = matches[0]
+        if len(induced) == len(nodes):
+            mismatches = []
+            for x, y in itertools.combinations(nodes, 2):
+                before = hamming(code[x], code[y])
+                after = hamming(code[induced[x]], code[induced[y]])
+                if before != after:
+                    mismatches.append({
+                        "source_pair": [str(x), str(y)],
+                        "source_hamming": before,
+                        "image_pair": [str(induced[x]), str(induced[y])],
+                        "image_hamming": after,
+                    })
+            branch_maps.append({
+                "matrix": [list(row) for row in matrix],
+                "hamming_mismatch_pairs": len(mismatches),
+                "first_mismatch": mismatches[0] if mismatches else None,
+            })
+
+    mismatch_counts = [item["hamming_mismatch_pairs"] for item in branch_maps]
+    return {
+        "audit": "T295-JITTERBUG-MIRROR-Q6-AUTOMORPHISM",
+        "q6_codewords": len(code),
+        "enumerated_signed_coordinate_permutations": len(signed_permutations),
+        "mirror_branch_correspondences_found": len(branch_maps),
+        "mirror_correspondences_preserving_all_hamming_distances": sum(
+            count == 0 for count in mismatch_counts
+        ),
+        "hamming_mismatch_pairs_min": min(mismatch_counts) if mismatch_counts else None,
+        "hamming_mismatch_pairs_max": max(mismatch_counts) if mismatch_counts else None,
+        "total_unordered_pairs_tested_per_correspondence": len(nodes) * (len(nodes) - 1) // 2,
+        "q6_extension_exists_within_signed_coordinate_symmetry_class": (
+            bool(branch_maps) and all(count == 0 for count in mismatch_counts)
+        ),
+        "conclusion": (
+            "No audited octahedral signed-coordinate correspondence between the two "
+            "Euclidean mirror branches extends to an automorphism of the chosen Q6 "
+            "codeword set: every Q6 automorphism preserves all pairwise Hamming distances."
+        ),
+        "scope_warning": (
+            "This is an exact obstruction for the current 12-word Q6 labeling and the "
+            "enumerated signed-coordinate mirror correspondences. It does not rule out "
+            "a redesigned Q6 labeling, a different combinatorial lift, or a more general "
+            "relation that is not induced by these geometric correspondences. Since no "
+            "Q6 automorphism extends even the vertex correspondence, preservation of "
+            "the Fano overlay cannot hold for this proposed direct identification."
+        ),
+        "correspondences": branch_maps,
+    }
+
+
 if __name__ == "__main__":
     result = fuller_q6_audit()
     assert result["ivm_candidate"]["gram_rank_over_Q"] == 3
@@ -396,6 +521,7 @@ if __name__ == "__main__":
     assert not result["comparison"]["gram_preserving_linear_identification_exists"]
     jitterbug = jitterbug_audit()
     q6_lift = q6_jitterbug_lift_audit()
+    mirror_q6 = jitterbug_mirror_q6_automorphism_audit()
     assert jitterbug["framework_bars"]["count"] == 24
     assert jitterbug["conclusion"]["constant_bar_length_along_analytic_family"]
     assert jitterbug["conclusion"]["icosahedron_checkpoint_has_30_unit_pairs"]
@@ -403,4 +529,8 @@ if __name__ == "__main__":
     assert jitterbug["conclusion"]["octahedron_edges_are_doubled"]
     assert q6_lift["obstruction_and_resolution"]["direct_1_skeleton_embedding_impossible"]
     assert q6_lift["obstruction_and_resolution"]["2_skeleton_diagonal_embedding_exists"]
-    print(json.dumps({"ivm": result, "jitterbug": jitterbug, "q6_lift": q6_lift}, indent=2, sort_keys=True))
+    assert mirror_q6["enumerated_signed_coordinate_permutations"] == 48
+    assert mirror_q6["mirror_branch_correspondences_found"] == 24
+    assert mirror_q6["mirror_correspondences_preserving_all_hamming_distances"] == 0
+    assert mirror_q6["hamming_mismatch_pairs_min"] > 0
+    print(json.dumps({"ivm": result, "jitterbug": jitterbug, "q6_lift": q6_lift, "mirror_q6": mirror_q6}, indent=2, sort_keys=True))
