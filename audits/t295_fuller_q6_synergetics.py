@@ -398,7 +398,8 @@ if __name__ == "__main__":
     q6_lift = q6_jitterbug_lift_audit()
     assert jitterbug["framework_bars"]["count"] == 24
     assert jitterbug["conclusion"]["constant_bar_length_along_analytic_family"]
-    assert jitterbug["conclusion"]["icosahedron_checkpoint_has_30_unit_pairs"]\n    assert jitterbug["conclusion"]["icosahedron_exact_Qsqrt5_edge_count_is_30"]
+    assert jitterbug["conclusion"]["icosahedron_checkpoint_has_30_unit_pairs"]
+    assert jitterbug["conclusion"]["icosahedron_exact_Qsqrt5_edge_count_is_30"]
     assert jitterbug["conclusion"]["octahedron_edges_are_doubled"]
     assert q6_lift["obstruction_and_resolution"]["direct_1_skeleton_embedding_impossible"]
     assert q6_lift["obstruction_and_resolution"]["2_skeleton_diagonal_embedding_exists"]
