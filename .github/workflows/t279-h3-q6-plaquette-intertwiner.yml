@@ -6,7 +6,9 @@ on:
       - "tests/test_t279_h3_q6_plaquette_intertwiner.py"
       - "research/T279_H3_Q6_REGULAR_PLAQUETTE_INTERTWINER.md"
       - "audits/t279bis_dh5_cartan_restriction.py"
+      - "research/T279BIS_DH5_CARTAN_RESTRICTION.md"
       - "tests/test_t279bis_dh5_cartan_restriction.py"
+      - "research/T279BIS_DH5_CARTAN_RESTRICTION.md"
       - ".github/workflows/t279-h3-q6-plaquette-intertwiner.yml"
   pull_request:
     paths:
