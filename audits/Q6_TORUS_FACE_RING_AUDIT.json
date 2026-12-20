@@ -34,6 +34,11 @@
     "graded dimensions of B",
     "generic Lefschetz multiplication ranks",
     "rational geometric realization hypothesis",
+    "status": "FRAMEWORK_ONLY"
+  },
+  "open": [
+    "explicit Artinian/socle reduction",
+    "Lefschetz element and ranks",
     "comparison with Q6 quotient 6+6+6+6+36"
   ],
   "not_claimed": [
@@ -51,4 +56,5 @@
     "facet_restrictions": "Vandermonde determinant (j-i)(k-i)(k-j), nonzero on each facet",
     "status": "EXACT_ARGUMENT_SCRIPT_ADDED_NOT_YET_EXECUTED"
   }
+  ]
 }

@@ -46,6 +46,9 @@ Actions workflow has been added but has not yet produced a verified
 run. No witness or determinant value is claimed until CI completes.
 
 ## 6. Comparison with Q6
+For a 2-dimensional rational triangulated manifold, the theorem's dimension parameter is d=3, with relevant indices k=0,1. This identifies a framework to investigate generic Lefschetz maps after the required reduction data are specified. This audit does not choose an Artinian/socle reduction or a Lefschetz element, and computes no Lefschetz isomorphism.
+
+## 4. Comparison with Q6
 
 The 7-vertex triangulation has 7 vertices, 21 edges and 14 triangles. The separate 8-by-8 product cellulation has 64 vertices, 128 edges and 64 square faces. Q6 has 64 binary states and 192 hypercube edges. These are different complexes and different levels of description.
 
@@ -60,6 +63,12 @@ The Q6 quotient decomposition 60=6+6+6+6+36 is a representation-theoretic result
 - Exact quotient/socle/Lefschetz computation script and CI workflow: **ADDED; EXECUTION PENDING**.
 - Explicit interior-socle basis, matrix and determinant values: **OPEN UNTIL CI CERTIFICATE**
 - Generic theorem predicts full ranks 1 and 4 on its open-dense locus; an explicit rank certificate for this reduction remains **OPEN**.
+## 5. Status
+
+- Triangulation, face counts, links, minimal nonfaces, and face-ring presentation: **EXACT_COMBINATORIAL** (scripted certificate).
+- Face-ring h-vector: **EXACT_COMBINATORIAL**.
+- Concrete Artinian/socle reduction: **OPEN**.
+- Lefschetz element and ranks/isomorphisms: **OPEN**.
 - Comparison with the Q6 60-dimensional quotient: **OPEN**.
 - Optical/physiological interpretation: **OPEN**.
 
