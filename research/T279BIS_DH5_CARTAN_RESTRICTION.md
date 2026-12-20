@@ -41,7 +41,7 @@ All (120^2) entries are checked exactly.
 
 ## The five-dimensional A5 sector
 
-The degree-five irreducible representation is realized as the augmentation subspace of the permutation action of A5 by conjugation on its six Sylow-5 subgroups. The two central (C_2) characters give the (+) and (-) blocks:
+The degree-five irreducible representation is realized as the augmentation subspace of the permutation action of A5 by conjugation on its six Sylow-5 subgroups. The two central \(C_2\) characters give the (+) and (-) blocks:
 [
 B^{m DH}_{5,arepsilon}
 =sum_{(p,b)in A_5	imes C_2}
@@ -60,14 +60,14 @@ The five-dimensional irreducible representation and its (5	imes5) Fourier/multip
 
 ## Computed result
 
-The exact audit and regression tests pass. In the unnormalized integer convention for (S_2), the degree-five blocks have:
+The exact audit and regression tests pass. In the unnormalized integer convention for \(S_2\), the degree-five blocks have:
 
-| C2 sector | \\(\operatorname{tr} B_{5,\varepsilon}\\) | Central scalar of (S_2/90) | Scalar block? | Rank of (5B-(\operatorname{tr}B)I) mod 1,000,003 | Commutator rank mod 1,000,003 | Span dim \\(\langle I,B_{\rm face},B_{\rm DH}\rangle\\) mod 1,000,003 |
+| C2 sector | \(\operatorname{tr} B_{5,\varepsilon}\) | Central scalar of (S_2/90) | Scalar block? | Rank of (5B-(\operatorname{tr}B)I) mod 1,000,003 | Commutator rank mod 1,000,003 | Span dim \(\langle I,B_{\rm face},B_{\rm DH}\rangle\) mod 1,000,003 |
 |---|---:|---:|---:|---:|---:|---:|
-| (+) | (-801086) | (-400543/225) | no | 5 | 4 | 3 |
-| (-) | (-1343278) | (-671639/225) | no | 5 | 4 | 3 |
+| + | -801086 | -400543/225 | no | 5 | 4 | 3 |
+| - | -1343278 | -671639/225 | no | 5 | 4 | 3 |
 
-The residual rank is full (5) modulo the prime, hence the corresponding rational (5\times5) block is rigorously non-scalar. The commutator has modular rank 4, so it is nonzero over \\(\mathbb Q\\); its exact rational rank is at least 4 (not asserted to equal 4). The three matrices (I,B_{\rm face},B_{\rm DH}) are linearly independent over \\(\mathbb Q\\), because their vectorized matrix rank is 3 modulo the prime.
+The residual rank is full (5) modulo the prime, hence the corresponding rational \(5\times5\) block is rigorously non-scalar. The commutator has modular rank 4, so it is nonzero over \(\mathbb Q\); its exact rational rank is at least 4 (not asserted to equal 4). The three matrices \(I,B_{\rm face},B_{\rm DH}\) are linearly independent over \(\mathbb Q\), because their vectorized matrix rank is 3 modulo the prime.
 
 **Interpretation:** the period-5 class-sum compression does not act as a scalar on either degree-five Fourier multiplicity block. Moreover, it does not commute with the T280 face-energy block in either (C_2) sector. The two operators therefore contribute independent directions in the three-dimensional span with the identity. This is the precise algebraic result; it is not yet a Cartan radial eigenvalue or a physical coupling.
 
