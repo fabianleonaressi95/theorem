@@ -38,6 +38,13 @@ class T291Tests(unittest.TestCase):
             self.assertEqual(sp.Poly(p, x).degree(), 5)
             self.assertEqual(sp.Poly(p, x).LC(), 1)
 
+    def test_exact_kernel_and_inertia(self):
+        plus, minus = self.result["blocks"]
+        self.assertEqual((plus["exact_rank"], plus["exact_nullity"]), (3, 2))
+        self.assertEqual(plus["inertia"], {"negative": 2, "zero": 2, "positive": 1})
+        self.assertEqual((minus["exact_rank"], minus["exact_nullity"]), (2, 3))
+        self.assertEqual(minus["inertia"], {"negative": 2, "zero": 3, "positive": 0})
+
     def test_square_free_status_is_explicit(self):
         for block in self.result["blocks"]:
             self.assertIsInstance(block["square_free"], bool)
