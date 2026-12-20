@@ -315,10 +315,78 @@
     },
     "interpretation": "The Pauli-character permutation module over C, reduced modulo 2 at the level of its permutation matrices, is the GAP permutation module R64. The 36D tensor block is the tensor product of the two 6D augmentation modules.",
     "limitations": [
-      "This finite audit does not rerun MeatAxe or verify the archived 36x36 intertwiner matrix equations.",
-      "The explicit Hom identification of each 9D composition factor with one of the four natural/dual tensor products remains open.",
+      "This finite audit script does not rerun MeatAxe or verify the archived 36x36 intertwiner matrix equations.",
+      "A fully self-contained, pinned GAP/MeatAxe replay bundle with all module constructors and source checksums remains open.",
       "No derivation from classical Vesica/Tetraktys geometry and no physical PSU/Anti-Twin claim is established."
     ],
-    "replay": "python3 scripts/audits/q6_fano_pauli_gap_bridge.py"
+    "replay": "python3 scripts/audits/q6_fano_pauli_gap_bridge.py",
+    "nine_dimensional_tensor_identification": {
+      "status": "RECORDED_GAP_HOM_ISOMORPHISM_CHECKS",
+      "candidate_order": [
+        "natL tensor natR",
+        "natL tensor dualR",
+        "dualL tensor natR",
+        "dualL tensor dualR"
+      ],
+      "hom_dimension_matrix": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "isomorphism_checks": [
+        [
+          1,
+          4,
+          9,
+          true
+        ],
+        [
+          2,
+          2,
+          9,
+          true
+        ],
+        [
+          3,
+          3,
+          9,
+          true
+        ],
+        [
+          4,
+          1,
+          9,
+          true
+        ]
+      ],
+      "factor_identifications": [
+        "dualL tensor dualR",
+        "natL tensor dualR",
+        "dualL tensor natR",
+        "natL tensor natR"
+      ],
+      "interpretation": "All four 9D composition factors are absolutely irreducible and are matched to the four natural/dual tensor products. These are composition factors, not a semisimple direct-sum decomposition."
+    }
   }
 }
