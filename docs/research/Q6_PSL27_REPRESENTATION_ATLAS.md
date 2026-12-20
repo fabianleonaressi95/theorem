@@ -169,6 +169,17 @@ field has changed, and characteristic 2 divides the group order 168.
 There is no canonical dimension-by-dimension identification between
 these two lists. A lift or integral lattice comparison remains OPEN.
 
+This comparison has a further consequence: the characteristic-zero
+64-state permutation module contains no 9-dimensional irreducible
+constituent. Therefore the four 9D factors in the characteristic-two
+quotient cannot be read as ordinary complex \(3_L\boxtimes3_R\)
+constituents of this same permutation module. Any characteristic-zero
+interpretation of those modular factors would require a separate lift
+and a proof that the relevant module structure survives it. The
+36-dimensional constituent is dimension-compatible with the recorded
+finite-field \(W_{36}\), but dimension compatibility alone does not
+identify the representations.
+
 ## 5. Particle-physics interpretation: what is and is not licensed
 
 A finite flavour group can organize families or multiplets. The
