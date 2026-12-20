@@ -32,3 +32,4 @@ jobs:
           name: t291-dh5-characteristic-polynomials
           path: t291_dh5_characteristic_polynomials.json
           if-no-files-found: error
+        if: always()
