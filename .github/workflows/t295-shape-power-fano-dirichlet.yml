@@ -20,4 +20,4 @@ jobs:
       - name: Run exact audit
         run: python3 audits/t295_shape_power_fano_dirichlet.py
       - name: Run unit tests
-        run: python3 -m unittest tests.test_t295_shape_power_fano_dirichlet -v
+        run: python3 -m unittest discover -s tests -p "test_t295_shape_power_fano_dirichlet.py" -v
