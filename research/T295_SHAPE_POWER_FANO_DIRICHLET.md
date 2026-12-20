@@ -155,6 +155,46 @@ They are represented by \((0,0)\), \((a,0)\), \((0,b)\), \((a,a)\), and an indep
 \]
 For the full product action \(GL(3,2)\times GL(3,2)\), the four orbits have sizes \(1,7,7,49\), giving a 4-dimensional fixed space, consistent with the previously recorded four invariant vectors in the 64-state permutation module.
 
+
+### Fano-compatible action and the (S_3) fixed subgroup
+
+There are two different actions on (V\times V\), and they must not be conflated.
+
+1. The **untwisted diagonal action** \((a,b)\mapsto(ga,gb)\) commutes with coordinate exchange, but a general \(g\in GL(3,2)\) does not preserve the dot-product Fano incidence relation. It is useful for the abstract swap-orbit calculation, not as an automorphism of the Fano overlay.
+2. The **Fano-compatible contragredient action** is
+   \[
+   g\cdot(a,b)=(ga,g^{-T}b),
+   \]
+   where the second coordinate is a covector. It preserves \(a^Tb\), hence preserves the Fano incidence relation.
+
+Under this contragredient action the five orbit sizes are
+\[
+1,\ 7,\ 7,\ 21,\ 28,
+\]
+corresponding to the zero pair, the two one-zero sectors, nonzero incident pairs, and nonzero nonincident pairs. In particular, the 21 Fano incidences form one orbit.
+
+The exchange \(S(a,b)=(b,a)\), after identifying vectors and covectors by the chosen dot product, twists the group action by
+\[
+g\longmapsto g^{-T}.
+\]
+The fixed subgroup is
+\[
+\{g\in GL(3,2):g=g^{-T}\}=O(3,2)\cong S_3,
+\]
+of order 6. This is precisely the small symmetry intersection already familiar from the linear and Hamming-cube symmetry descriptions. The full \(GL(3,2)\) preserves the Fano pairing only in the contragredient action; the swap commutes with the group only on the fixed subgroup \(S_3\), while it normalizes the full action by the inverse-transpose twist.
+
+This gives a more precise bridge:
+\[
+GL(3,2)\text{ on }V\oplus V^*
+\quad\xrightarrow{\text{Fano pairing}}\quad
+a^Tb=0,
+\qquad
+S:g\mapsto g^{-T},
+\qquad
+G^S\cong S_3.
+\]
+It is a finite symmetric-pair structure compatible with Fano incidence. It still does not turn the finite group into a Lie algebra or prove a Cartan decomposition.
+
 ### Crucial distinction: characteristic zero versus characteristic two
 
 The dimensions \(36+28\) are a direct-sum eigenspace decomposition over a field where 2 is invertible (for example \(\mathbb Q\) or \(\mathbb R\)). They cannot be transferred unchanged as a plus/minus decomposition to the GAP module over \(\mathbb F_2\).
