@@ -28,3 +28,5 @@ jobs:
           sudo apt-get install -y gap-core
       - name: Compute exact intertwiner nullspaces over GF(2)
         run: gap -q -b scripts/audits/t276s_gap_hom_compare.g
+
+# GAP batch mode: fail the job on script errors rather than entering an interactive break loop.
