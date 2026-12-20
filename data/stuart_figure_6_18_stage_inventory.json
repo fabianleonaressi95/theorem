@@ -1,0 +1,100 @@
+{
+  "title": "Stuart/Williams Figure 6-18: polyhedral rotation-translation stages",
+  "source": {
+    "author": "Robert E. Williams",
+    "work": "The Geometrical Foundation of Natural Structure: A Source Book of Design",
+    "edition": "Dover, 1979",
+    "chapter_section": "Chapter 6, section 6-5",
+    "pages": [218, 219, 220],
+    "figure": "6-18",
+    "url": "https://www.scribd.com/document/486455209/The_Geometrical_Foundation_of_Natural_Structure-a-Source-Book-o-pdf",
+    "secondary_source": true,
+    "primary_source_cited": "Duncan R. Stuart, Polyhedral and Mosaic Transformations, Student Publications of the School of Design 12(1) (1963), 2-28"
+  },
+  "epistemic_status": "SOURCE_SUPPORTED_STAGE_COUNTS__TRANSITION_INCIDENCES_OPEN",
+  "stages": [
+    {
+      "id": "octahedron",
+      "source_label": "{3,4}",
+      "figure_panels": ["a"],
+      "solid": "octahedron",
+      "vertices": 6,
+      "edges": 12,
+      "faces": 8,
+      "face_size_counts": {"3": 8},
+      "vertex_degree": 4,
+      "role": "initial regular polyhedron"
+    },
+    {
+      "id": "icosahedron",
+      "source_label": "{3,5}",
+      "figure_panels": ["d", "e"],
+      "solid": "icosahedron",
+      "vertices": 12,
+      "edges": 30,
+      "faces": 20,
+      "face_size_counts": {"3": 20},
+      "vertex_degree": 5,
+      "role": "intermediate phase"
+    },
+    {
+      "id": "cuboctahedron",
+      "source_label": "(3.4)^2",
+      "figure_panels": ["g", "h"],
+      "solid": "cuboctahedron",
+      "vertices": 12,
+      "edges": 24,
+      "faces": 14,
+      "face_size_counts": {"3": 8, "4": 6},
+      "vertex_degree": 4,
+      "role": "intermediate phase; triangular faces removed and square faces repositioned"
+    },
+    {
+      "id": "cube",
+      "source_label": "{4,3}",
+      "figure_panels": ["l"],
+      "solid": "cube",
+      "vertices": 8,
+      "edges": 12,
+      "faces": 6,
+      "face_size_counts": {"4": 6},
+      "vertex_degree": 3,
+      "role": "final regular polyhedron"
+    }
+  ],
+  "reported_transitions": [
+    {
+      "from": "octahedron",
+      "to": "icosahedron",
+      "status": "SOURCE_REPORTED",
+      "operation_detail": "face rotation about radial face axes combined with axial translation; exact trajectory and cell correspondence not tabulated"
+    },
+    {
+      "from": "icosahedron",
+      "to": "cuboctahedron",
+      "status": "SOURCE_REPORTED",
+      "operation_detail": "icosahedron is described as a mid-phase; exact face/edge correspondence not tabulated"
+    },
+    {
+      "from": "cuboctahedron",
+      "to": "cube",
+      "status": "SOURCE_REPORTED",
+      "operation_detail": "triangular faces are removed at the cuboctahedral phase and square faces are positioned to obtain the cube; no explicit bijection or transition matrix is supplied"
+    }
+  ],
+  "four_rules_reported_by_williams": [
+    "Rotate each face about an axis radiating from the polyhedron centre through the face centre.",
+    "Translate each face along its axis while keeping it perpendicular to that axis.",
+    "Maintain one connection between two faces, either a vertex or a newly created edge.",
+    "Create new faces from voids appearing as faces rotate and translate."
+  ],
+  "not_encoded": [
+    "vertex coordinates",
+    "face boundary vertex lists",
+    "edge-to-face incidence matrix",
+    "face-axis trajectories",
+    "retained/released/reconnected incidence correspondence",
+    "chain maps between stage complexes"
+  ],
+  "interpretation_warning": "This dataset certifies standard f-vector and face-size inventories for the named solids, cross-checked against the stage sequence reported in a secondary source. It does not digitise the geometric drawing or reconstruct Stuart's exact mechanism."
+}
