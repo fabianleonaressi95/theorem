@@ -41,14 +41,27 @@ The first tests should be:
 
 A nonzero Hom space would establish an equivariant map; only a full-rank map (or a separate dimension-compatible argument) could establish an isomorphism. The dimensions 91 and 60 already rule out an isomorphism of the full modules. The useful outcomes are instead a submodule, quotient, common factor, or explicit exact sequence.
 
-## 5. What this does not claim
+## 5. Implementation artifacts added
+
+The branch now contains:
+- `scripts/audits/t276s_t225_h2_module.py`: signed coordinate-permutation action on the cubical representative (K_6,A), exact boundary-equivariance checks, an integral kernel basis, and induced H2 matrices;
+- `tests/test_t276s_t225_h2_module.py`: regression tests for the chain action and group relations;
+- `scripts/audits/t276s_gap_hom_compare.g`: GAP adapter for the H2 module and the 60-dimensional orbit-quotient restriction;
+- `.github/workflows/t276s-gap-t225-equivariant-homology.yml`: CI entry point;
+- `research/T276S_IMPLEMENTATION.md`: implementation and epistemic-status notes.
+
+Important scope distinction: the Python source constructs the action on the cubical pair (K_6,A) used to present the T225 chain groups. T225 records a chain-homotopy equivalence with the subdivided pair (D,A_0); an equivariant chain-homotopy equivalence to the subdivision has not yet been constructed here.
+
+The scripts and tests have been committed, but have not yet been executed in this session. Their status remains OPEN / NOT YET RUN.
+
+## 6. What this does not claim
 
 - No identification H_2 ≅ Q_GAP is asserted.
 - The full group GL(3,2) × GL(3,2) is not asserted to act on the cubical pair.
 - The 60-dimensional quotient is not identified with a 60-dimensional summand of the 91-dimensional homology.
 - No new numerical Hom dimensions, composition factors, or GAP test results are reported here.
 
-## 6. Reproducibility targets
+## 7. Reproducibility targets
 
 Proposed artifacts for the implementation stage:
 - scripts/audits/t276s_q6_cellular_action.g
