@@ -22,8 +22,9 @@ def witness(samples, c=1e-4, steps=10000):
 
     values_f = [f(x) for x in samples]
     values_g = [g(x) for x in samples]
-    # Use cell midpoints, not the interpolation nodes themselves: the
-    # perturbation is constructed to vanish exactly at every sample.
+    # Use cell midpoints, not interpolation nodes. For dense samples the
+    # product polynomial is extremely small, so c must compensate for
+    # floating-point subtraction while keeping g increasing.
     grid = [(i + 0.5) / steps for i in range(steps)]
     increments = [g(grid[i + 1]) - g(grid[i]) for i in range(steps - 1)]
     separation = max(abs(f(x) - g(x)) for x in grid)
@@ -40,7 +41,10 @@ class PhaseCalibrationIdentifiabilityTests(unittest.TestCase):
 
     def test_more_samples_still_leave_unrestricted_smooth_ambiguity(self):
         samples = [i / 20 for i in range(21)]
-        vf, vg, min_increment, separation = witness(samples, c=1e-3)
+        # The perturbation polynomial is tiny at this sample density.
+        # This scale keeps the numerical witness distinguishable from f(x)=x
+        # while its sampled increments remain strictly positive.
+        vf, vg, min_increment, separation = witness(samples, c=1e10)
         self.assertEqual(vf, vg)
         self.assertGreater(min_increment, 0.0)
         self.assertGreater(separation, 0.0)
