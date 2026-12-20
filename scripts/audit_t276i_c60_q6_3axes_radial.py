@@ -124,7 +124,7 @@ def golden_section_cosine_audit():
     # Shape ratios: t/(1-t)=Phi at t=1/Phi, and reciprocal at 1/Phi^2.
     ratio_phi = q5_div(t_phi, q5_sub(one, t_phi))
     ratio_phi2 = q5_div(q5_sub(one, t_phi2), t_phi2)
-    expected_phi = (Fraction(-1, 2), Fraction(1, 2))
+    expected_phi = (Fraction(1, 2), Fraction(1, 2))
     assert ratio_phi == expected_phi
     assert ratio_phi2 == expected_phi
 
