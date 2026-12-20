@@ -1,0 +1,30 @@
+name: T267 Heawood C60 Q6 incidence
+
+on:
+  push:
+    paths:
+      - 'scripts/audits/t267_heawood_c60_incidence.py'
+      - 'tests/test_t267_heawood_c60_incidence.py'
+      - 'research/T267_HEAWOOD_C60_Q6.md'
+      - 'research/T267_HEAWOOD_C60_Q6.json'
+      - '.github/workflows/devin-t267-heawood-c60-incidence.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/t267_heawood_c60_incidence.py'
+      - 'tests/test_t267_heawood_c60_incidence.py'
+      - 'research/T267_HEAWOOD_C60_Q6.md'
+      - 'research/T267_HEAWOOD_C60_Q6.json'
+      - '.github/workflows/devin-t267-heawood-c60-incidence.yml'
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pytest
+      - run: PYTHONPATH=. python3 scripts/audits/t267_heawood_c60_incidence.py --output research/T267_HEAWOOD_C60_Q6.json
+      - run: PYTHONPATH=. python3 -m unittest tests.test_t267_heawood_c60_incidence -v

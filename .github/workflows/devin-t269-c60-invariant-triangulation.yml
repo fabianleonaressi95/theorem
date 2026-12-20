@@ -1,0 +1,30 @@
+name: T269 C60 invariant triangulation
+
+on:
+  push:
+    paths:
+      - 'scripts/audits/t269_c60_invariant_triangulation.py'
+      - 'tests/test_t269_c60_invariant_triangulation.py'
+      - 'research/T269_C60_INVARIANT_TRIANGULATION.md'
+      - 'research/T269_C60_INVARIANT_TRIANGULATION.json'
+      - '.github/workflows/devin-t269-c60-invariant-triangulation.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/t269_c60_invariant_triangulation.py'
+      - 'tests/test_t269_c60_invariant_triangulation.py'
+      - 'research/T269_C60_INVARIANT_TRIANGULATION.md'
+      - 'research/T269_C60_INVARIANT_TRIANGULATION.json'
+      - '.github/workflows/devin-t269-c60-invariant-triangulation.yml'
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pytest
+      - run: PYTHONPATH=. python3 scripts/audits/t269_c60_invariant_triangulation.py --output research/T269_C60_INVARIANT_TRIANGULATION.json
+      - run: PYTHONPATH=. python3 -m unittest tests.test_t269_c60_invariant_triangulation -v

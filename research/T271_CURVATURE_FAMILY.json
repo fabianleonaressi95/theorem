@@ -1,0 +1,246 @@
+{
+  "c60_barycentric_curvature": {
+    "edge_midpoints": {
+      "count": 90,
+      "max_abs_deficit_deg": 5.088887490341627e-14
+    },
+    "face_centroids": {
+      "count": 32,
+      "max_abs_deficit_deg": 1.0177774980683254e-13
+    },
+    "gauss_bonnet_residual": 7.105427357601002e-15,
+    "interpretation": "curvature stays on the 60 original vertices; Steiner points are intrinsically flat (NUMERIC certificate on the T269 complex)",
+    "original_vertices": {
+      "count": 60,
+      "deficit_deg_max": 12.000000000000018,
+      "deficit_deg_min": 11.999999999999966,
+      "expected_deg": 12.0,
+      "max_abs_err_deg": 3.375077994860476e-14
+    },
+    "total_deficit_deg": 720.0000000000005
+  },
+  "curvature_redistribution": {
+    "identity": "6*120 = 12*60 = 24*30 = 60*12 = 720 deg",
+    "identity_verified": true,
+    "note": "equality of totals is a Gauss-Bonnet bookkeeping fact; it does NOT by itself define a geometric map between solids (see T265 incidence certificates)",
+    "table": [
+      {
+        "deficit_deg": 120.0,
+        "product_deg": 720.0,
+        "product_residual_deg": 0.0,
+        "solid": "octahedron",
+        "vertices": 6
+      },
+      {
+        "deficit_deg": 60.0,
+        "product_deg": 720.0,
+        "product_residual_deg": 0.0,
+        "solid": "icosahedron",
+        "vertices": 12
+      },
+      {
+        "deficit_deg": 60.0,
+        "product_deg": 720.0,
+        "product_residual_deg": 0.0,
+        "solid": "cuboctahedron",
+        "vertices": 12
+      },
+      {
+        "deficit_deg": 30.0,
+        "product_deg": 720.0,
+        "product_residual_deg": 0.0,
+        "solid": "rhombicuboctahedron",
+        "vertices": 24
+      },
+      {
+        "deficit_deg": 30.0,
+        "product_deg": 720.0,
+        "product_residual_deg": 0.0,
+        "solid": "snub_cube",
+        "vertices": 24
+      },
+      {
+        "deficit_deg": 12.0,
+        "product_deg": 720.0,
+        "product_residual_deg": 0.0,
+        "solid": "c60",
+        "vertices": 60
+      }
+    ]
+  },
+  "dependencies": [
+    "#1608 T269 barycentric subdivision",
+    "#1605 T266 C60 rotational structure",
+    "#1603 T264 atlas counts"
+  ],
+  "epistemic_status": {
+    "barycentric_curvature_conservation": "NUMERIC_CERTIFICATE",
+    "curvature_redistribution_identity": "EXACT_CERTIFICATE",
+    "gauss_bonnet_totals": "EXACT_CERTIFICATE",
+    "holonomy_and_transport": "see T272 (separate PR)",
+    "jessen_icosahedron_deficits": "OPEN",
+    "vertex_deficits_O_I_CO_RCO_SC_C60": "NUMERIC_CERTIFICATE"
+  },
+  "solids": {
+    "c60": {
+      "E": 90,
+      "F": 32,
+      "V": 60,
+      "deficit_per_vertex_deg": [
+        12.0
+      ],
+      "deficit_total_deg": 719.999999999998,
+      "deficit_total_sr": 12.566370614359137,
+      "dihedral_count": 90,
+      "dihedral_deg_max": 142.62263185935032,
+      "dihedral_deg_min": 138.18968510422138,
+      "euler": 2,
+      "face_size_histogram": {
+        "5": 12,
+        "6": 20
+      },
+      "gauss_bonnet_residual": 3.552713678800501e-14,
+      "max_deficit_abs_residual_deg": 11.999999999999966,
+      "name": "c60_truncated_icosahedron",
+      "role": "fullerene C60",
+      "symmetry_orbits_of_defect_vertices": "single orbit (vertex-transitive uniform solid)",
+      "vertex_configurations": {
+        "5,6,6": 60
+      }
+    },
+    "cuboctahedron": {
+      "E": 24,
+      "F": 14,
+      "V": 12,
+      "deficit_per_vertex_deg": [
+        60.0
+      ],
+      "deficit_total_deg": 719.9999999999995,
+      "deficit_total_sr": 12.566370614359165,
+      "dihedral_count": 24,
+      "dihedral_deg_max": 125.26438968275465,
+      "dihedral_deg_min": 125.26438968275465,
+      "euler": 2,
+      "face_size_histogram": {
+        "3": 8,
+        "4": 6
+      },
+      "gauss_bonnet_residual": 7.105427357601002e-15,
+      "max_deficit_abs_residual_deg": 59.999999999999986,
+      "name": "cuboctahedron",
+      "role": "central CO / Jitterbug reference",
+      "symmetry_orbits_of_defect_vertices": "single orbit (vertex-transitive uniform solid)",
+      "vertex_configurations": {
+        "3,3,4,4": 12
+      }
+    },
+    "icosahedron": {
+      "E": 30,
+      "F": 20,
+      "V": 12,
+      "deficit_per_vertex_deg": [
+        60.0
+      ],
+      "deficit_total_deg": 719.9999999999992,
+      "deficit_total_sr": 12.566370614359158,
+      "dihedral_count": 30,
+      "dihedral_deg_max": 138.1896851042214,
+      "dihedral_deg_min": 138.18968510422138,
+      "euler": 2,
+      "face_size_histogram": {
+        "3": 20
+      },
+      "gauss_bonnet_residual": 1.4210854715202004e-14,
+      "max_deficit_abs_residual_deg": 59.99999999999993,
+      "name": "icosahedron",
+      "role": "convex icosahedron I",
+      "symmetry_orbits_of_defect_vertices": "single orbit (vertex-transitive uniform solid)",
+      "vertex_configurations": {
+        "3,3,3,3,3": 12
+      }
+    },
+    "jessen_icosahedron": {
+      "name": "jessen_icosahedron",
+      "reason": "nonconvex icosahedron; no certified face-incidence complex with planar-face angles available in this audit; deficits not inferred from the convex icosahedron",
+      "status": "OPEN"
+    },
+    "octahedron": {
+      "E": 12,
+      "F": 8,
+      "V": 6,
+      "deficit_per_vertex_deg": [
+        120.0
+      ],
+      "deficit_total_deg": 719.9999999999998,
+      "deficit_total_sr": 12.566370614359169,
+      "dihedral_count": 12,
+      "dihedral_deg_max": 109.47122063449069,
+      "dihedral_deg_min": 109.47122063449069,
+      "euler": 2,
+      "face_size_histogram": {
+        "3": 8
+      },
+      "gauss_bonnet_residual": 3.552713678800501e-15,
+      "max_deficit_abs_residual_deg": 119.99999999999997,
+      "name": "octahedron",
+      "role": "classic Jitterbug endpoint O",
+      "symmetry_orbits_of_defect_vertices": "single orbit (vertex-transitive uniform solid)",
+      "vertex_configurations": {
+        "3,3,3,3": 6
+      }
+    },
+    "rhombicuboctahedron": {
+      "E": 48,
+      "F": 26,
+      "V": 24,
+      "deficit_per_vertex_deg": [
+        30.0
+      ],
+      "deficit_total_deg": 719.9999999999992,
+      "deficit_total_sr": 12.566370614359158,
+      "dihedral_count": 48,
+      "dihedral_deg_max": 144.73561031724535,
+      "dihedral_deg_min": 135.0,
+      "euler": 2,
+      "face_size_histogram": {
+        "3": 8,
+        "4": 18
+      },
+      "gauss_bonnet_residual": 1.4210854715202004e-14,
+      "max_deficit_abs_residual_deg": 29.999999999999964,
+      "name": "rhombicuboctahedron",
+      "role": "extended Jitterbug endpoint RCO",
+      "symmetry_orbits_of_defect_vertices": "single orbit (vertex-transitive uniform solid)",
+      "vertex_configurations": {
+        "3,4,4,4": 24
+      }
+    },
+    "snub_cube": {
+      "E": 60,
+      "F": 38,
+      "V": 24,
+      "deficit_per_vertex_deg": [
+        30.0
+      ],
+      "deficit_total_deg": 719.9999999999995,
+      "deficit_total_sr": 12.566370614359165,
+      "dihedral_count": 60,
+      "dihedral_deg_max": 153.23458771342004,
+      "dihedral_deg_min": 142.98343007350462,
+      "euler": 2,
+      "face_size_histogram": {
+        "3": 32,
+        "4": 6
+      },
+      "gauss_bonnet_residual": 7.105427357601002e-15,
+      "max_deficit_abs_residual_deg": 30.000000000000018,
+      "name": "snub_cube",
+      "role": "SC chiral pair member (tribonacci coords)",
+      "symmetry_orbits_of_defect_vertices": "single orbit (vertex-transitive uniform solid)",
+      "vertex_configurations": {
+        "3,3,3,3,4": 24
+      }
+    }
+  },
+  "status": "PASS_CURVATURE_FAMILY_AUDIT"
+}
