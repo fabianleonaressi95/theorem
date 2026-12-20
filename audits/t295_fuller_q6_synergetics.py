@@ -293,7 +293,8 @@ def jitterbug_audit(samples: int = 101) -> dict:
         },
         "conclusion": {
             "constant_bar_length_along_analytic_family": True,
-            "icosahedron_checkpoint_has_30_unit_pairs": all_ico_unit_pairs == 30,\n            "icosahedron_exact_Qsqrt5_edge_count_is_30": exact_ico_unit_pairs == 30,
+            "icosahedron_checkpoint_has_30_unit_pairs": all_ico_unit_pairs == 30,
+            "icosahedron_exact_Qsqrt5_edge_count_is_30": exact_ico_unit_pairs == 30,
             "octahedron_endpoint_has_6_geometric_vertices": end["geometric_vertices"] == 6,
             "octahedron_edges_are_doubled": end["unique_bar_pairs"] == 12
                 and end["bar_pair_multiplicities"] == [(2, 12)],
