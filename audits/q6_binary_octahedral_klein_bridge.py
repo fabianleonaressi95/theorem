@@ -243,7 +243,7 @@ def check_augmentation_restriction(s4_perms, six_points):
 
     for p in s4_perms:
         p6 = (0,) + tuple(1 + six_points.index(
-            permute_four_vector(v, p)[:3]
+            permute_four_vector(v, p)
         ) for v in six_points)
         assert sorted(p6) == list(range(7))
         for x in product((0, 1), repeat=6):
@@ -334,7 +334,7 @@ def run_audit():
     # The 7D nonzero-point permutation module splits as 1 + A_6:
     # the constant vector has augmentation 7=1 in GF(2), so it complements
     # the 6D augmentation kernel. Restriction to S4 is the 6-point module.
-    assert check_augmentation_restriction(s4_perms, six_points)
+    six_even_points = tuple(v for v in product((0, 1), repeat=4) if sum(v) == 2)\n    assert len(six_even_points) == 6\n    assert check_augmentation_restriction(s4_perms, six_even_points)
 
     # Each 8D point module F_2[F_2^3] is 1 + 1 + A_6.
     # Tensoring left and right gives 1^4 + A_L^2 + A_R^2 + A_L tensor A_R.
