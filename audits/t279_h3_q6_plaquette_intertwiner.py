@@ -318,11 +318,24 @@ def audit():
         raise AssertionError("unexpected H3 Laplacian-square trace")
 
     C = boundary_times_intertwiner(faces, face_lookup, edges, T)
-    # This single exact entry disproves equality of the unnormalised pullback
-    # T^T D2^T D2 T with L_H3^2: L^2[0,1]=0 but the pullback entry is nonzero.
-    pullback_01 = sum(C[e][0] * C[e][1] for e in range(192))
-    if laplacian_squared[0][1] != 0 or pullback_01 == 0:
-        raise AssertionError("expected exact witness against direct operator equality")
+    # Find an exact matrix-entry witness against equality of the unnormalised
+    # pullback T^T D2^T D2 T and L_H3^2. The group enumeration order fixes
+    # the witness indices, so discover them rather than hard-coding indices.
+    direct_mismatch = None
+    for i in range(120):
+        for j in range(120):
+            pullback_ij = sum(C[e][i] * C[e][j] for e in range(192))
+            if pullback_ij != laplacian_squared[i][j]:
+                direct_mismatch = {
+                    "row": i, "column": j,
+                    "pullback_entry": pullback_ij,
+                    "H3_laplacian_square_entry": laplacian_squared[i][j],
+                }
+                break
+        if direct_mismatch is not None:
+            break
+    if direct_mismatch is None:
+        raise AssertionError("unexpected equality of direct operators")
 
     # tr(D2^T D2 / 240) = (240 square boundaries * 4 edges)/240 = 4.
     plaquette_frame_trace = 4
@@ -357,8 +370,7 @@ def audit():
             "face_operator": "F_Q6 = D2^T D2 / 240",
             "trace_F_Q6": plaquette_frame_trace,
             "trace_LH3_squared_over_240": h3_quadratic_trace,
-            "direct_unormalized_pullback_entry_TtD2tD2T_0_1": pullback_01,
-            "LH3_squared_entry_0_1": laplacian_squared[0][1],
+            "first_exact_entry_mismatch": direct_mismatch,
             "direct_operator_identity": "REFUTED",
             "isometric_compression_identity": "REFUTED",
             "isometric_trace_bound": "tr(U^T F_Q6 U) <= 4 < 6 = tr(L_H3^2/240)",
