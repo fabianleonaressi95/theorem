@@ -86,6 +86,45 @@ def diagonal_gl3_orbits(states: list[tuple[int, int]]) -> list[list[tuple[int, i
     return sorted(orbits, key=lambda orbit: (len(orbit), orbit[0]))
 
 
+
+def transpose_columns(g: tuple[int, int, int]) -> tuple[int, int, int]:
+    return tuple(sum(((g[j] >> i) & 1) << j for j in range(3)) for i in range(3))
+
+
+def inverse_gl3_element(g: tuple[int, int, int],
+                        group: list[tuple[int, int, int]]) -> tuple[int, int, int]:
+    for h in group:
+        if all(act_vec(g, act_vec(h, v)) == v for v in range(8)):
+            return h
+    raise ValueError("matrix has no inverse in enumerated GL(3,2)")
+
+
+def fano_compatible_gl3_orbits(states: list[tuple[int, int]]) -> list[list[tuple[int, int]]]:
+    """Action on V x V*: (a,b) -> (g*a, g^{-T}*b), preserving a dot b."""
+    group = gl3_2_elements()
+    dual_actions = {g: transpose_columns(inverse_gl3_element(g, group)) for g in group}
+    unseen = set(states)
+    orbits = []
+    while unseen:
+        seed = min(unseen)
+        orbit = {
+            (act_vec(g, seed[0]), act_vec(dual_actions[g], seed[1]))
+            for g in group
+        }
+        orbits.append(sorted(orbit))
+        unseen.difference_update(orbit)
+    return sorted(orbits, key=lambda orbit: (len(orbit), orbit[0]))
+
+
+def orthogonal_subgroup_order() -> int:
+    """Order of {g in GL(3,2): g^T g=I}, the fixed subgroup of g -> g^{-T}."""
+    count = 0
+    for g in gl3_2_elements():
+        if all(dot3(g[i], g[j]) == int(i == j) for i in range(3) for j in range(3)):
+            count += 1
+    return count
+
+
 def swap_module_audit() -> dict:
     states = q6_states()
     state_set = set(states)
@@ -113,7 +152,7 @@ def swap_module_audit() -> dict:
             {"size": len(orbit), "representative": list(orbit[0])}
             for orbit in orbits
         ],
-        "swap_on_diagonal_orbits": {
+        "fano_compatible_contragredient_action": {\n            "action": "(a,b) -> (g*a, g^{-T}*b)",\n            "orbit_sizes": sorted(len(orbit) for orbit in fano_orbits),\n            "nonzero_incident_pairs_orbit_size": sum(1 for orbit in fano_orbits if len(orbit) == 21),\n            "dot_product_incidence_preserved": all(\n                dot3(a, b) == dot3(act_vec(g, a), act_vec(transpose_columns(inverse_gl3_element(g, gl3_2_elements())), b))\n                for g in gl3_2_elements() for a, b in states\n            ),\n            "factor_exchange_twist": "S conjugates the GL action g to g^{-T}",\n            "fixed_subgroup_order": orthogonal_subgroup_order(),\n            "fixed_subgroup_identification": "O(3,2) ~= S3 (the GL(3,2) / Hamming B3 intersection)",\n            "warning": "Unlike the untwisted diagonal action, this contragredient action preserves the Fano pairing.",\n        },\n        "swap_on_diagonal_orbits": {
             "fixed_orbits": fixed_orbits,
             "transposed_orbit_pairs": paired_orbits,
             "invariants_in_plus_module": fixed_orbits + paired_orbits,
@@ -298,7 +337,7 @@ if __name__ == "__main__":
     assert result["fano"]["NNt_equals_2I_plus_J"]
     assert result["q6"]["vertices"] == 64 and result["q6"]["edges"] == 192
     assert result["convergence_operator"]["overlay_edges"] == 21
-    assert result["swap_representation"]["GL3_2_order"] == 168
+    assert result["swap_representation"]["GL3_2_order"] == 168\n    assert result["swap_representation"]["fano_compatible_contragredient_action"]["orbit_sizes"] == [1, 7, 7, 21, 28]\n    assert result["swap_representation"]["fano_compatible_contragredient_action"]["fixed_subgroup_order"] == 6
     assert result["swap_representation"]["diagonal_orbit_sizes"] == [1, 7, 7, 7, 42]
     assert result["swap_representation"]["swap_on_64_states"]["characteristic_two_kernel_dimension"] == 36
     print(json.dumps(result, indent=2, sort_keys=True))
