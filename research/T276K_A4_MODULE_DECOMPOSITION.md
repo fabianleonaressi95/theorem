@@ -14,9 +14,8 @@ For the diagonal subgroup (A_4\le GL(3,2)), acting by
 [
 1^4\,6^6\,12^2.
 ]
-The four singleton orbits are one in each product-orbit block. They split
-off the four-dimensional invariant submodule. The remaining six orbits
-have size 6 and the remaining two have size 12. Therefore
+There is one singleton A4-orbit in each product-orbit block. The six
+remaining size-6 orbits and two size-12 orbits give
 [
 \boxed{
 Q_{\mathrm{GAP}}\!\downarrow_{A_4}
@@ -29,30 +28,39 @@ Q_{\mathrm{GAP}}\!\downarrow_{A_4}
 The dimensions are (6\cdot6+2\cdot12=60).
 
 Here (A_4/C_2) denotes the six left cosets of a subgroup of order 2.
-The six-point permutation module is the induced module
+The six-point permutation module is
 (\operatorname{Ind}_{C_2}^{A_4}\mathbf1). Each 12-point orbit is
 free and hence gives the regular module.
 
-## Proof
+## Proof of the quotient decomposition
 
-1. The diagonal (A_4) action preserves each of the four product-orbit
-   blocks, since it preserves whether each coordinate is zero.
-2. The exact orbit enumeration gives four singleton orbits, six orbits
-   of size 6, and two orbits of size 12.
-3. By orbit-stabilizer, the stabilizer orders are respectively 12, 2,
-   and 1. Thus the nontrivial orbits give six copies of
-   (\mathbb F_2[A_4/C_2]) and two regular copies.
-4. The quotient map to the four block-parity coordinates is an
-   (A_4)-equivariant retraction onto (Inv). Each singleton orbit is
-   one in a different block, so these four singleton basis vectors map
-   to the four coordinate vectors. Every other (A_4)-orbit has even
-   size and its orbit-constant vector has zero block parity. Thus the
-   quotient removes exactly the four singleton summands and leaves
-   precisely the 60-dimensional sum displayed above.
+Write (B) for one of the four product-orbit blocks, and let (s_B)
+be its unique A4-fixed singleton. Let (W_B) be the span of all
+standard basis vectors indexed by (B\setminus\{s_B\}).
 
-The orbit sizes and stabilizers are recomputed by the standard-library
-Python audit; the script asserts the group order, orbit profile,
-stabilizer orders, and dimension identity.
+- (W_B) is A4-stable: the action preserves the block and fixes (s_B).
+- The block indicator (\mathbf1_B) is A4-invariant and has coefficient
+  1 at (s_B), so (\mathbf1_B\notin W_B).
+- Since (\dim W_B=|B|-1), we have the direct sum of A4-modules
+  [
+  \mathbb F_2[B]=\mathbb F_2\mathbf1_B\oplus W_B.
+  ]
+
+Summing over the four blocks gives
+(R=Inv\oplus W), where (W=\bigoplus_B W_B). Therefore the quotient
+(R/Inv) is A4-isomorphic to (W).
+
+The complement (W) is exactly the direct sum of the six size-6
+A4-orbit permutation modules and the two size-12 regular orbit modules.
+Orbit-stabilizer gives stabilizer orders (2) and (1), respectively.
+Thus
+[
+Q_{\mathrm{GAP}}\!\downarrow_{A_4}
+\cong
+6\,\operatorname{Ind}_{C_2}^{A_4}\mathbf1
+\oplus
+2\,\mathbb F_2[A_4].
+]
 
 ## Comparison with the C60 vertex module
 
@@ -62,9 +70,8 @@ to a point-stabilizer (A_4\le A_5) gives five regular (A_4)-orbits:
 \mathbb F_2[C_{60}]\!\downarrow_{A_4}
 \cong 5\,\mathbb F_2[A_4].
 ]
-This differs from the Q6 restriction: Q6 has six induced six-point
-modules and two regular modules, not five regular modules. In particular,
-the fixed-space dimensions are 8 and 5, respectively (T276-J).
+This differs from the Q6 restriction. In particular, the fixed-space
+dimensions are 8 and 5, respectively (T276-J).
 
 ## Reproduction
 
@@ -76,9 +83,9 @@ PYTHONPATH=. python3 -m unittest tests.test_t276j_a4_restricted_quotient -v
 
 ## Epistemic ledger
 
-- **EXACT_COMBINATORIAL:** diagonal (A_4) orbit partition (1^4 6^6 12^2).
-- **EXACT_CERTIFICATE:** stabilizer orders (12,2,1) and orbit-parity splitting.
+- **EXACT_COMBINATORIAL:** diagonal A4 orbit partition (1^4 6^6 12^2).
+- **EXACT_CERTIFICATE:** one fixed singleton in each product-orbit block and the A4-stable complements (W_B).
 - **EXACT_PERMUTATION_MODULE_DECOMPOSITION:** six induced (C_2)-modules plus two regular modules.
-- **EXACT_COMPARISON:** C60 vertex module restricts to five regular (A_4)-modules.
+- **EXACT_COMPARISON:** C60 vertex module restricts to five regular A4-modules.
 - **OPEN:** geometric map, Q6 cubical/Hamming chain-map compatibility, and any alternative module correspondence.
-- **NOT CLAIMED:** this permutation-module decomposition is not a decomposition into simple or indecomposable modules over GF(2).
+- **NOT CLAIMED:** this is not yet a decomposition into simple or indecomposable modules over GF(2).
