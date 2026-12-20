@@ -155,3 +155,13 @@ class T295JitterbugTests(unittest.TestCase):
         self.assertEqual(result["q6_labeling"]["distinct_q6_square_faces"], 24)
         self.assertTrue(result["obstruction_and_resolution"]["direct_1_skeleton_embedding_impossible"])
         self.assertTrue(result["obstruction_and_resolution"]["2_skeleton_diagonal_embedding_exists"])
+
+
+    def test_jitterbug_mirror_branches_do_not_extend_to_q6_automorphism(self):
+        from audits.t295_fuller_q6_synergetics import jitterbug_mirror_q6_automorphism_audit
+        result = jitterbug_mirror_q6_automorphism_audit()
+        self.assertEqual(result["enumerated_signed_coordinate_permutations"], 48)
+        self.assertEqual(result["mirror_branch_correspondences_found"], 24)
+        self.assertEqual(result["mirror_correspondences_preserving_all_hamming_distances"], 0)
+        self.assertGreater(result["hamming_mismatch_pairs_min"], 0)
+        self.assertFalse(result["q6_extension_exists_within_signed_coordinate_symmetry_class"])
