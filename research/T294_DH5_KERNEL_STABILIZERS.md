@@ -33,3 +33,8 @@ python -m unittest tests.test_t294_dh5_kernel_stabilizer -v
 | Stabilizer is cyclic of order two | EXACT_CERTIFICATE if CI passes |
 | Geometric interpretation | OPEN |
 | D5-IV identification | OPEN |
+
+
+## Correction after first CI attempt
+
+The first run exposed a coordinate-model mismatch in the identity check: the ambient group is stored as a permutation of five coordinates together with a complement bit, whereas the six-point permutation occurs only in the induced Sylow-5 action. The identity is therefore \(((0,1,2,3,4),0)\), not a six-coordinate identity. The audit now uses the correct ambient identity and reruns the exact subgroup checks.
