@@ -1,0 +1,22 @@
+name: T287 H3-Q6 exact Sturm and Galois audit
+on:
+  push:
+    paths:
+      - "audits/t287_h3_q6_sturm_galois_audit.py"
+      - "tests/test_t287_h3_q6_sturm_galois_audit.py"
+      - ".github/workflows/t287-h3-q6-sturm-galois-audit.yml"
+  pull_request:
+    paths:
+      - "audits/t287_h3_q6_sturm_galois_audit.py"
+      - "tests/test_t287_h3_q6_sturm_galois_audit.py"
+jobs:
+  exact-sturm-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy
+      - run: python -m audits.t287_h3_q6_sturm_galois_audit
+      - run: python -m unittest tests.test_t287_h3_q6_sturm_galois_audit -v
