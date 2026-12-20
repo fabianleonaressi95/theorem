@@ -27,8 +27,8 @@ class TestComparativeJitterbugMilestones(unittest.TestCase):
 
     def test_dodecahedral_five_jitterbug_cover_count(self):
         # Gray's symmetric construction: five 12-vertex Jitterbugs.
+        # This verifies the count 60, not an identification with the C60 graph.
         self.assertEqual(5 * 12, 60)
-        self.assertNotEqual(5 * 12, 60 + 0)  # kept explicit as incidence count, not C60 graph identity
 
     def test_truncated_icosahedron_combinatorics(self):
         vertices, edges = 60, 90
