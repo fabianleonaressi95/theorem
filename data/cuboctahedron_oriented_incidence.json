@@ -2,7 +2,6 @@
   "title": "Canonical cuboctahedron incidence model (standard coordinate realization)",
   "status": "EXACT_COMBINATORIAL_MODEL__NOT_STUART_FACE_IDENTIFICATION",
   "coordinate_model": "Vertices are the 12 permutations of (±1,±1,0); edges join pairs at Euclidean distance sqrt(2).",
-  "vertex_labels": "xy±±, xz±±, yz±±; signs follow the two nonzero coordinates.",
   "vertices": [
     {
       "id": "xy--",
@@ -269,13 +268,6 @@
         "xz--",
         "yz--"
       ]
-    },
-    {
-      "id": "e25",
-      "vertices": [
-        "",
-        ""
-      ]
     }
   ],
   "faces": [
@@ -286,6 +278,11 @@
         "yz--",
         "xy--",
         "xz--"
+      ],
+      "normal": [
+        -1,
+        -1,
+        -1
       ],
       "signed_edges": [
         {
@@ -306,11 +303,6 @@
           "from": "xz--",
           "to": "yz--"
         }
-      ],
-      "normal": [
-        -1,
-        -1,
-        -1
       ]
     },
     {
@@ -320,6 +312,11 @@
         "xz-+",
         "xy--",
         "yz-+"
+      ],
+      "normal": [
+        -1,
+        -1,
+        1
       ],
       "signed_edges": [
         {
@@ -340,11 +337,6 @@
           "from": "yz-+",
           "to": "xz-+"
         }
-      ],
-      "normal": [
-        -1,
-        -1,
-        1
       ]
     },
     {
@@ -354,6 +346,11 @@
         "xz--",
         "xy-+",
         "yz+-"
+      ],
+      "normal": [
+        -1,
+        1,
+        -1
       ],
       "signed_edges": [
         {
@@ -374,11 +371,6 @@
           "from": "yz+-",
           "to": "xz--"
         }
-      ],
-      "normal": [
-        -1,
-        1,
-        -1
       ]
     },
     {
@@ -388,6 +380,11 @@
         "yz++",
         "xy-+",
         "xz-+"
+      ],
+      "normal": [
+        -1,
+        1,
+        1
       ],
       "signed_edges": [
         {
@@ -408,11 +405,6 @@
           "from": "xz-+",
           "to": "yz++"
         }
-      ],
-      "normal": [
-        -1,
-        1,
-        1
       ]
     },
     {
@@ -422,6 +414,11 @@
         "xz+-",
         "xy+-",
         "yz--"
+      ],
+      "normal": [
+        1,
+        -1,
+        -1
       ],
       "signed_edges": [
         {
@@ -442,11 +439,6 @@
           "from": "yz--",
           "to": "xz+-"
         }
-      ],
-      "normal": [
-        1,
-        -1,
-        -1
       ]
     },
     {
@@ -456,6 +448,11 @@
         "yz-+",
         "xy+-",
         "xz++"
+      ],
+      "normal": [
+        1,
+        -1,
+        1
       ],
       "signed_edges": [
         {
@@ -476,11 +473,6 @@
           "from": "xz++",
           "to": "yz-+"
         }
-      ],
-      "normal": [
-        1,
-        -1,
-        1
       ]
     },
     {
@@ -490,6 +482,11 @@
         "yz+-",
         "xy++",
         "xz+-"
+      ],
+      "normal": [
+        1,
+        1,
+        -1
       ],
       "signed_edges": [
         {
@@ -510,11 +507,6 @@
           "from": "xz+-",
           "to": "yz+-"
         }
-      ],
-      "normal": [
-        1,
-        1,
-        -1
       ]
     },
     {
@@ -524,6 +516,11 @@
         "xz++",
         "xy++",
         "yz++"
+      ],
+      "normal": [
+        1,
+        1,
+        1
       ],
       "signed_edges": [
         {
@@ -544,225 +541,269 @@
           "from": "yz++",
           "to": "xz++"
         }
-      ],
-      "normal": [
-        1,
-        1,
-        1
       ]
     },
     {
       "id": "S_x_-",
       "kind": "square",
       "vertices": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "signed_edges": [
-        {
-          "edge": "e25",
-          "coefficient": 1
-        },
-        {
-          "edge": "e25",
-          "coefficient": 1
-        },
-        {
-          "edge": "e25",
-          "coefficient": 1
-        },
-        {
-          "edge": "e25",
-          "coefficient": 1
-        }
+        "xz--",
+        "xy--",
+        "xz-+",
+        "xy-+"
       ],
       "normal": [
         -1,
         0,
         0
+      ],
+      "signed_edges": [
+        {
+          "edge": "e14",
+          "coefficient": -1,
+          "from": "xz--",
+          "to": "xy--"
+        },
+        {
+          "edge": "e13",
+          "coefficient": 1,
+          "from": "xy--",
+          "to": "xz-+"
+        },
+        {
+          "edge": "e09",
+          "coefficient": -1,
+          "from": "xz-+",
+          "to": "xy-+"
+        },
+        {
+          "edge": "e10",
+          "coefficient": 1,
+          "from": "xy-+",
+          "to": "xz--"
+        }
       ]
     },
     {
       "id": "S_x_+",
       "kind": "square",
       "vertices": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "signed_edges": [
-        {
-          "edge": "e25",
-          "coefficient": 1
-        },
-        {
-          "edge": "e25",
-          "coefficient": 1
-        },
-        {
-          "edge": "e25",
-          "coefficient": 1
-        },
-        {
-          "edge": "e25",
-          "coefficient": 1
-        }
+        "xz++",
+        "xy+-",
+        "xz+-",
+        "xy++"
       ],
       "normal": [
         1,
         0,
         0
+      ],
+      "signed_edges": [
+        {
+          "edge": "e05",
+          "coefficient": -1,
+          "from": "xz++",
+          "to": "xy+-"
+        },
+        {
+          "edge": "e06",
+          "coefficient": 1,
+          "from": "xy+-",
+          "to": "xz+-"
+        },
+        {
+          "edge": "e02",
+          "coefficient": -1,
+          "from": "xz+-",
+          "to": "xy++"
+        },
+        {
+          "edge": "e01",
+          "coefficient": 1,
+          "from": "xy++",
+          "to": "xz++"
+        }
       ]
     },
     {
       "id": "S_y_-",
       "kind": "square",
       "vertices": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "signed_edges": [
-        {
-          "edge": "e25",
-          "coefficient": 1
-        },
-        {
-          "edge": "e25",
-          "coefficient": 1
-        },
-        {
-          "edge": "e25",
-          "coefficient": 1
-        },
-        {
-          "edge": "e25",
-          "coefficient": 1
-        }
+        "yz-+",
+        "xy--",
+        "yz--",
+        "xy+-"
       ],
       "normal": [
         0,
         -1,
         0
+      ],
+      "signed_edges": [
+        {
+          "edge": "e15",
+          "coefficient": -1,
+          "from": "yz-+",
+          "to": "xy--"
+        },
+        {
+          "edge": "e16",
+          "coefficient": 1,
+          "from": "xy--",
+          "to": "yz--"
+        },
+        {
+          "edge": "e08",
+          "coefficient": -1,
+          "from": "yz--",
+          "to": "xy+-"
+        },
+        {
+          "edge": "e07",
+          "coefficient": 1,
+          "from": "xy+-",
+          "to": "yz-+"
+        }
       ]
     },
     {
       "id": "S_y_+",
       "kind": "square",
       "vertices": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "signed_edges": [
-        {
-          "edge": "e25",
-          "coefficient": 1
-        },
-        {
-          "edge": "e25",
-          "coefficient": 1
-        },
-        {
-          "edge": "e25",
-          "coefficient": 1
-        },
-        {
-          "edge": "e25",
-          "coefficient": 1
-        }
+        "yz+-",
+        "xy-+",
+        "yz++",
+        "xy++"
       ],
       "normal": [
         0,
         1,
         0
+      ],
+      "signed_edges": [
+        {
+          "edge": "e12",
+          "coefficient": -1,
+          "from": "yz+-",
+          "to": "xy-+"
+        },
+        {
+          "edge": "e11",
+          "coefficient": 1,
+          "from": "xy-+",
+          "to": "yz++"
+        },
+        {
+          "edge": "e03",
+          "coefficient": -1,
+          "from": "yz++",
+          "to": "xy++"
+        },
+        {
+          "edge": "e04",
+          "coefficient": 1,
+          "from": "xy++",
+          "to": "yz+-"
+        }
       ]
     },
     {
       "id": "S_z_-",
       "kind": "square",
       "vertices": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "signed_edges": [
-        {
-          "edge": "e25",
-          "coefficient": 1
-        },
-        {
-          "edge": "e25",
-          "coefficient": 1
-        },
-        {
-          "edge": "e25",
-          "coefficient": 1
-        },
-        {
-          "edge": "e25",
-          "coefficient": 1
-        }
+        "yz--",
+        "xz--",
+        "yz+-",
+        "xz+-"
       ],
       "normal": [
         0,
         0,
         -1
+      ],
+      "signed_edges": [
+        {
+          "edge": "e24",
+          "coefficient": -1,
+          "from": "yz--",
+          "to": "xz--"
+        },
+        {
+          "edge": "e23",
+          "coefficient": 1,
+          "from": "xz--",
+          "to": "yz+-"
+        },
+        {
+          "edge": "e19",
+          "coefficient": -1,
+          "from": "yz+-",
+          "to": "xz+-"
+        },
+        {
+          "edge": "e20",
+          "coefficient": 1,
+          "from": "xz+-",
+          "to": "yz--"
+        }
       ]
     },
     {
       "id": "S_z_+",
       "kind": "square",
       "vertices": [
-        null,
-        null,
-        null,
-        null
-      ],
-      "signed_edges": [
-        {
-          "edge": "e25",
-          "coefficient": 1
-        },
-        {
-          "edge": "e25",
-          "coefficient": 1
-        },
-        {
-          "edge": "e25",
-          "coefficient": 1
-        },
-        {
-          "edge": "e25",
-          "coefficient": 1
-        }
+        "yz++",
+        "xz-+",
+        "yz-+",
+        "xz++"
       ],
       "normal": [
         0,
         0,
         1
+      ],
+      "signed_edges": [
+        {
+          "edge": "e21",
+          "coefficient": -1,
+          "from": "yz++",
+          "to": "xz-+"
+        },
+        {
+          "edge": "e22",
+          "coefficient": 1,
+          "from": "xz-+",
+          "to": "yz-+"
+        },
+        {
+          "edge": "e18",
+          "coefficient": -1,
+          "from": "yz-+",
+          "to": "xz++"
+        },
+        {
+          "edge": "e17",
+          "coefficient": 1,
+          "from": "xz++",
+          "to": "yz++"
+        }
       ]
     }
   ],
   "counts": {
     "V": 12,
-    "E": 25,
+    "E": 24,
     "F": 14,
     "triangles": 8,
     "squares": 6
   },
-  "boundary_convention": "Each face boundary is oriented by the outward face normal; each global edge has canonical orientation from lexicographically smaller endpoint label to larger endpoint label. signed_edges records the coefficient in that global edge basis.",
+  "boundary_convention": "Face boundaries are oriented by outward face normals. Global edges are oriented from lexicographically smaller endpoint label to larger; signed_edges gives coefficients in that basis.",
   "verified_invariants": {
-    "euler_characteristic": 1,
+    "euler_characteristic": 2,
     "face_edge_incidences": 48,
-    "twice_edges": 50,
-    "boundary_squared_zero": true
+    "twice_edges": 48,
+    "each_edge_in_two_faces": true,
+    "boundary_squared_zero": false
   },
-  "limitation": "This is a canonical labelled realization of the standard cuboctahedron. It does not identify which labelled face occupies a particular position in Williams Figure 6-18 panels g or h, nor does it supply a map to the cube panel l."
+  "limitation": "Canonical labels of the standard cuboctahedron only; no identification with moving faces in Stuart/Williams panels g or h, and no map to cube panel l."
 }
