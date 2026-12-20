@@ -78,7 +78,8 @@ def audit():
     assert sorted(induced) == [0, 1, 2]
     assert induced[0] != 0 and induced[induced[0]] != induced[0]
     # A nontrivial 3-cycle on three basis vectors is the regular C3 action.
-    assert induced[induced[induced[0]]] == induced[0]
+    assert all(induced[i] != i for i in range(3))
+    assert all(induced[induced[induced[i]]] == i for i in range(3))
 
     return {
         "status": "PASS_T276O_A4_M6_LOEWY_LAYERS",
