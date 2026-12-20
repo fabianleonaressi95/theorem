@@ -1,0 +1,22 @@
+name: T292 H3-Q6 absolute Galois extension
+on:
+  push:
+    paths:
+      - "audits/t292_h3_q6_absolute_galois_extension.py"
+      - "tests/test_t292_h3_q6_absolute_galois_extension.py"
+      - ".github/workflows/t292-h3-q6-absolute-galois-extension.yml"
+  pull_request:
+    paths:
+      - "audits/t292_h3_q6_absolute_galois_extension.py"
+      - "tests/test_t292_h3_q6_absolute_galois_extension.py"
+jobs:
+  exact-absolute-galois-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy
+      - run: python -m audits.t292_h3_q6_absolute_galois_extension
+      - run: python -m unittest tests.test_t292_h3_q6_absolute_galois_extension -v
