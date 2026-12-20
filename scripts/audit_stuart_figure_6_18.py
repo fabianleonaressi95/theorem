@@ -45,6 +45,13 @@ def audit():
             "average_vertex_degree": 2 * e / v,
         })
 
+    events = payload["figure_phase_events"]
+    assert [event["panel"] for event in events] == ["a", "d", "e", "g", "h", "l"]
+    assert events[1]["solid"] is None
+    assert events[3]["face_event"]["count"] == 8
+    assert events[4]["face_event"]["count"] == 6
+    assert payload["transition_model"]["ordinary_chain_map_claimed"] is False
+
     transitions = payload["reported_transitions"]
     assert [(t["from"], t["to"]) for t in transitions] == [
         ("octahedron", "icosahedron"),
@@ -58,6 +65,8 @@ def audit():
         "epistemic_status": payload["epistemic_status"],
         "stage_count": len(checked),
         "transition_count": len(transitions),
+        "figure_panel_event_count": len(events),
+        "incidence_surgery_model": payload["transition_model"]["type"],
         "stages": checked,
         "transition_matrices_constructed": False,
         "reason": "The source does not supply explicit cell correspondences or boundary lists.",
