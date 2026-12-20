@@ -1,20 +1,22 @@
 # Exact intertwiner dimensions for the T276-S H2 and Q6 modules.
-# GAP's MeatAxe convention is row vectors acted on from the right.
+# Matrices are converted to GAP's row-action convention.
 Read("scripts/audits/t276s_h2_generated.g");
 if not IsBound(T276S_H2_MATRICES_Z) then Error("H2 matrices not found"); fi;
 
 F := GF(2);
+AsGF2 := function(x)
+  if x = 0 then return Zero(F); else return One(F); fi;
+end;
 h2ColumnMats := List(T276S_H2_MATRICES_Z,
-  m -> List(m, row -> List(row, x -> F*x)));
+  m -> List(m, row -> List(row, AsGF2)));
 if Length(h2ColumnMats) <> 4 or Length(h2ColumnMats[1]) <> 91 then
   Error("Expected four 91x91 H2 generator matrices");
 fi;
-# Convert column-coordinate actions to GAP's row-action convention.
 h2Mats := List(h2ColumnMats, TransposedMat);
 
-# Q = F_2^64 / (four orbit-constant vectors), represented by omitting
-# one coordinate in each orbit. The omitted-coordinate relation is the
-# sum of the remaining coordinates in that orbit (characteristic two).
+# Q = F_2^64 / orbit-constant vectors. Representatives omit one
+# coordinate in each orbit; the omitted coordinate is the sum of the
+# other coordinates in that orbit because the orbit-constant vector is 0.
 points := [0..63]; omitted := [0,1,8,9];
 basisPoints := Filtered(points, x -> not x in omitted);
 orbit := function(x)
@@ -58,12 +60,9 @@ for p in perms do
   Add(qColumnMats,m);
 od;
 qMats := List(qColumnMats, TransposedMat);
-
 if Length(qMats[1]) <> 60 then Error("Expected 60-dimensional Q module"); fi;
 
-# Return dim Hom_G(source,target) by solving A_g X = X B_g
-# simultaneously for all four generators. Unknowns are the entries of
-# the source-dimension by target-dimension matrix X, row-major.
+# Exact nullity of the stacked equations A_g X = X B_g.
 HomDimensionByIntertwiners := function(sourceMats,targetMats)
   local m,n,eqs,g,A,B,i,j,k,l,row,idx,ns;
   m := Length(sourceMats[1]); n := Length(targetMats[1]);
@@ -98,4 +97,4 @@ Print("H2_dimension=91\n");
 Print("Q_GAP_dimension=60\n");
 Print("Hom_H2_to_Q_dimension=",homH2Q,"\n");
 Print("Hom_Q_to_H2_dimension=",homQH2,"\n");
-Print("status=EXACT_INTERTWINER_NULLSPACE\n");
+Print("status=EXACT_GF2_INTERTWINER_NULLSPACE\n");
