@@ -285,7 +285,8 @@ def jitterbug_audit(samples: int = 101) -> dict:
             "vector_equilibrium": start,
             "icosahedral": {
                 **middle,
-                "all_pairs_at_unit_distance": all_ico_unit_pairs,\n                "all_pairs_at_unit_distance_exact_Qsqrt5": exact_ico_unit_pairs,
+                "all_pairs_at_unit_distance": all_ico_unit_pairs,
+                "all_pairs_at_unit_distance_exact_Qsqrt5": exact_ico_unit_pairs,
                 "expected_icosahedron_edges": 30,
             },
             "octahedral": end,
