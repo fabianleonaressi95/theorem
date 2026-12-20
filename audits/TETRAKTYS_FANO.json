@@ -267,5 +267,58 @@
       "scope_warning": "The 64 operators span the diagonal algebra on C^64, not the full 4096-dimensional matrix algebra M_64(C). The 49 mixed labels are tensor-product/cross-sector labels, not a third Fano plane."
     },
     "interpretation_boundary": "T1-T3 prove finite algebraic/operator representations. They do not prove that Vesica geometry generates the Tetraktys, that the classical Tetraktys lattice contains Fano incidence, or that the construction is a physical model."
+  },
+  "fano_q6_gap_representation_bridge": {
+    "status": "EXACT_FINITE_CHECKS_PASS",
+    "GL3_2_order": 168,
+    "direct_product_order": 28224,
+    "fano_line_preservation_checks": 1176,
+    "pauli_conjugation_identity": "U_A P_x U_A^-1 = P_(A^-T x)",
+    "pauli_conjugation_exponent_checks": 10752,
+    "q6_label_orbits": [
+      1,
+      7,
+      7,
+      49
+    ],
+    "mixed_sector_tensor_expansion": "(1 + A6_L) tensor (1 + A6_R) = 1 + A6_L + A6_R + (A6_L tensor A6_R)",
+    "mixed_sector_dimensions": [
+      1,
+      6,
+      6,
+      36
+    ],
+    "full_permutation_module_profile": [
+      1,
+      1,
+      1,
+      1,
+      6,
+      6,
+      6,
+      6,
+      36
+    ],
+    "orbit_constant_submodule_dimension": 4,
+    "quotient_profile": [
+      6,
+      6,
+      6,
+      6,
+      36
+    ],
+    "quotient_dimension": 60,
+    "prior_gap_composition_factor_profile": {
+      "dimension_3_absolute_simple_factors": 8,
+      "dimension_9_absolute_simple_factors": 4,
+      "total": 60
+    },
+    "interpretation": "The Pauli-character permutation module over C, reduced modulo 2 at the level of its permutation matrices, is the GAP permutation module R64. The 36D tensor block is the tensor product of the two 6D augmentation modules.",
+    "limitations": [
+      "This finite audit does not rerun MeatAxe or verify the archived 36x36 intertwiner matrix equations.",
+      "The explicit Hom identification of each 9D composition factor with one of the four natural/dual tensor products remains open.",
+      "No derivation from classical Vesica/Tetraktys geometry and no physical PSU/Anti-Twin claim is established."
+    ],
+    "replay": "python3 scripts/audits/q6_fano_pauli_gap_bridge.py"
   }
 }
