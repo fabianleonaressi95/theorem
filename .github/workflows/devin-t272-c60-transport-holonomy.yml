@@ -1,0 +1,30 @@
+name: T272 C60 transport holonomy
+
+on:
+  push:
+    paths:
+      - 'scripts/audits/t272_c60_transport_holonomy.py'
+      - 'tests/test_t272_c60_transport_holonomy.py'
+      - 'research/T272_C60_TRANSPORT_HOLONOMY.md'
+      - 'research/T272_C60_TRANSPORT_HOLONOMY.json'
+      - '.github/workflows/devin-t272-c60-transport-holonomy.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/t272_c60_transport_holonomy.py'
+      - 'tests/test_t272_c60_transport_holonomy.py'
+      - 'research/T272_C60_TRANSPORT_HOLONOMY.md'
+      - 'research/T272_C60_TRANSPORT_HOLONOMY.json'
+      - '.github/workflows/devin-t272-c60-transport-holonomy.yml'
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pytest
+      - run: PYTHONPATH=. python3 scripts/audits/t272_c60_transport_holonomy.py --output research/T272_C60_TRANSPORT_HOLONOMY.json
+      - run: PYTHONPATH=. python3 -m unittest tests.test_t272_c60_transport_holonomy -v
