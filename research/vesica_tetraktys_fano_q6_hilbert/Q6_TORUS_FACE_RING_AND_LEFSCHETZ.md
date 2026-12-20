@@ -25,19 +25,28 @@ The negative final entry matters: do not silently treat this torus face ring as 
 
 For a 2-dimensional rational triangulated manifold, the theorem's dimension parameter is d=3, with relevant indices k=0,1. This identifies a framework to investigate generic Lefschetz maps after the required reduction data are specified. This audit does not choose an Artinian/socle reduction or a Lefschetz element, and computes no Lefschetz isomorphism.
 
-## 4. Comparison with Q6
+## 4. Interior socle and quotient B
+
+For the torus, \(\widetilde\beta_0=0\), \(\widetilde\beta_1=2\), \(\widetilde\beta_2=1\). Schenzel's formula gives \(\operatorname{Hilb}(A;t)=1+4t+10t^2+t^3\). Adiprasito Proposition 3.9 gives interior-socle dimensions 0 in degree 1 and 6 in degree 2; the degree-3 fundamental class is retained. Hence
+\[
+\boxed{\operatorname{Hilb}(B;t)=1+4t+4t^2+t^3.}
+\]
+The Lefschetz maps have dimensions 1x1 and 4x4. Their actual matrices/ranks for the displayed fixed l.s.o.p. have not been computed; the generic theorem applies on an open-dense set of reductions, and membership of this particular l.s.o.p. in that set is not proved.
+
+## 5. Comparison with Q6
 
 The 7-vertex triangulation has 7 vertices, 21 edges and 14 triangles. The separate 8-by-8 product cellulation has 64 vertices, 128 edges and 64 square faces. Q6 has 64 binary states and 192 hypercube edges. These are different complexes and different levels of description.
 
 The Q6 quotient decomposition 60=6+6+6+6+36 is a representation-theoretic result from the separate GAP audit. No isomorphism between that quotient and a graded component, quotient, or Lefschetz module of k[Delta] is asserted. A meaningful comparison first requires specifying the coefficient field, reduction, grading, and maps on both sides.
 
-## 5. Status
+## 6. Status
 
 - Triangulation, face counts, links, minimal nonfaces, and face-ring presentation: **EXACT_COMBINATORIAL** (scripted certificate).
 - Face-ring h-vector: **EXACT_COMBINATORIAL**.
 - Explicit l.s.o.p. specified and facet restrictions algebraically certified by a Vandermonde argument; execution script added but not yet run.
-- Interior-socle quotient B, its graded dimensions, and Lefschetz ranks: **OPEN**.
-- Lefschetz element and ranks/isomorphisms: **OPEN**.
+- Hilbert function of A and graded dimensions of B from Schenzel/Novik–Swartz homology formulas: **EXACT_THEORETICAL_DERIVATION**.
+- Explicit interior-socle basis for the fixed l.s.o.p. and multiplication matrices/ranks: **OPEN**
+- Generic theorem predicts full ranks 1 and 4 on its open-dense locus; an explicit rank certificate for this reduction remains **OPEN**.
 - Comparison with the Q6 60-dimensional quotient: **OPEN**.
 - Optical/physiological interpretation: **OPEN**.
 
