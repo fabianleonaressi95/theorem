@@ -139,3 +139,110 @@ Epistemic labels:
 - Full 20-face/linkage constraint identity: OPEN.
 - (120/240) counts and polynomial finite differences: EXACT_CERTIFICATE.
 - Geometric origin of the quadratic response: CONDITIONAL / OPEN.
+
+
+## 7. Recovered H3 spectral thread: the quadratic is already an operator
+
+The earlier repository work contains a second, more developed realization of the same polynomial. It must be kept distinct from the count identity (240=2\cdot120).
+
+The exact source is:
+- `research/H3_FLAG_LAPLACIAN_QUADRATIC_POLYNOMIAL_FOLLOWUP_2026-12-06.md`;
+- `audits/h3_flag_exact_spectrum.py`;
+- `tests/test_h3_flag_exact_spectrum.py`.
+
+The construction identifies the abstract Coxeter group
+\[
+H_3\cong A_5\times C_2
+\]
+using three exact permutation generators (r_i=(a_i,1)), with pair-product orders (5,3,2). They generate all 120 elements. Right multiplication gives the exact 120-vertex, 3-regular, bipartite flag Cayley graph. Its integer Laplacian is
+\[
+L_{\rm flag}=3I-A_0-A_1-A_2.
+\]
+
+The existing audit computes the exact characteristic polynomial:
+\[
+\begin{aligned}
+\chi_L(z)={}&z(z-6)(z-4)^6(z-2)^6\\
+&\cdot(z^4-16z^3+91z^2-216z+181)^3\\
+&\cdot(z^4-12z^3+48z^2-74z+35)^4\\
+&\cdot(z^4-12z^3+48z^2-70z+23)^4\\
+&\cdot(z^4-8z^3+19z^2-12z+1)^3\\
+&\cdot(z^5-18z^4+123z^3-394z^2+581z-306)^5\\
+&\cdot(z^5-12z^4+51z^3-92z^2+65z-12)^5.
+\end{aligned}
+\]
+There are 30 distinct real eigenvalues; the multiplicities sum to 120. The exact factors, rather than the rounded eigenvalue table, are the certificate.
+
+The polynomial
+\[
+q(z)=\frac12+\frac{z}{120}+\frac{z^2}{240}
+\]
+therefore defines the already-studied exact operator
+\[
+Q_{\rm flag}=q(L_{\rm flag}).
+\]
+Because (q'(z)=(1+z)/120>0) on ([0,6]), its 30 distinct eigenvalues remain distinct and retain the Laplacian multiplicities. Exact consequences already recorded include
+\[
+\frac12 I\preceq Q_{\rm flag}\preceq\frac7{10}I,
+\qquad \operatorname{tr}Q_{\rm flag}=69,
+\qquad \text{mean eigenvalue}=\frac{23}{40}.
+\]
+The exact matrix entries also give diagonal (23/40), edge entries (-1/30), and row sum (1/2). Thus (Q_{\rm flag}) is positive definite but not entrywise nonnegative and is not a Markov/positive-averaging kernel.
+
+**Crucial variable distinction:** in this functional calculus, the input (z) is a Laplacian eigenvalue. In the original scalar response statement (f(x)), the meaning of (x) was not established. The operator (q(L_{\rm flag})) is a valid, exactly audited spectral construction; it does not prove that the physical/geometric response variable is a Laplacian eigenvalue, nor why the coefficients (1/120) and (1/240) are selected. That coefficient-origin question remains OPEN. The exact flag count, exact H3 spectrum, and exact Q6-square count are three established ingredients, but no canonical flag-to-square bijection or coefficient-selection intertwiner follows from their cardinalities.
+
+## 8. Exact parameter dictionary and the explicit Stachel trajectory
+
+For the edge-division vertex family, the two nonzero coordinate magnitudes are (t) and (1-t). The positive Coxeter–Stott shape parameter is therefore
+\[
+s_{\rm shape}(t)=\frac{\max(t,1-t)}{\min(t,1-t)}.
+\]
+If an oriented ratio is desired, one may instead use
+\[
+s_{\rm or}(t)=\frac{t}{1-t};
+\]
+the reflection/orientation label must then be carried separately. The two conventions are reciprocal. This is why a table that writes (s=t/(1-t)) **or** ((1-t)/t) is acceptable only if it explicitly records the orientation convention.
+
+Landmarks:
+- (t=1/2\): (s_{\rm shape}=1), cuboctahedral ratio;
+- (t=1/\Phi\) and (1/\Phi^2\): (s_{\rm shape}=\Phi), regular-icosahedral ratio;
+- (t=1/3\) and (2/3\): (s_{\rm shape}=2), Jessen vertex ratio.
+
+In the chosen cyclic coordinate convention the exact vertex-set comparison in the audit is direct at (t=1/3), and reflected at (t=2/3). Both are similar to the Jessen set. Do not silently call these two oriented configurations identical.
+
+The repository's Stachel source transcription also gives
+\[
+\ell(t)=\sqrt{3t^2-3t+1},\quad
+\sin\tau=\frac{t\sqrt3}{2\ell(t)},\quad
+\cos\tau=\frac{2-3t}{2\ell(t)},
+\]
+and the explicit local trajectory
+\[
+a_{13}(\tau)=\left(
+\frac23\sin2\tau,\;
+\frac13+\frac23\cos2\tau,\;
+\frac{2\sqrt2}{3}\sin\tau
+\right).
+\]
+Substitution at the two Jessen-ratio parameters gives exact landmarks:
+\[
+t=\frac13:\quad \tau=\frac\pi6,\quad
+a_{13}=\left(\frac{\sqrt3}{3},\frac23,\frac{\sqrt2}{3}\right);
+\]
+\[
+t=\frac23:\quad \tau=\frac\pi2,\quad
+a_{13}=\left(0,-\frac13,\frac{2\sqrt2}{3}\right).
+\]
+Both points have exact squared norm 1. The audit now tests these values and the parameter dictionary.
+
+**Boundary:** these are exact evaluations of one explicitly parameterized trajectory point at each landmark. They do not yet generate the full twelve-point Stachel orbit in one common frame, nor prove that the orbit's pairwise-distance matrix equals that of the completed Jessen polyhedron. The next reachability certificate must construct all twelve trajectory vertices from Stachel's symmetry/edge incidence, then compare their complete distance matrix and panel/joint constraints with Jessen's 20-face structure. The vertex-set ratio test and a single (a_{13}) trajectory point are complementary checks, not interchangeable proofs.
+
+## 9. Next audit: T276-D0.7 / exact M_O-to-Jessen reachability
+
+1. Derive the exact map between Stachel's edge parameter (t), the Coxeter–Stott shape parameter (s), and the orientation/reflection label.
+2. Generate all twelve moving vertices from (a_{13}(\tau(t))) and the correct HEUREKA symmetry action, not from an independently guessed coordinate orbit.
+3. Compare the full pairwise squared-distance multiset and incidence graph with the twelve Jessen vertices at (t=1/3,2/3).
+4. Compare all eight equilateral panels and twelve special sectors/hinges; distinguish Stachel's moving-panel complex from Jessen's completed 20-face polyhedron.
+5. Keep the 48-by-42 M_O screw-constraint Jacobian result at its existing epistemic status (NUMERICALLY VERIFIED for the stated joint model); do not upgrade it to an exact global mobility proof.
+6. In parallel, retain the exact H3 (q(L_{\rm flag})) spectrum as a separate recognized thread. Any proposed coupling to the Stachel parameter must define an operator/intertwiner and derive the variable identification; do not set (x=t) by convenience.
+
