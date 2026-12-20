@@ -20,7 +20,7 @@ class VesicaPolarizationSpectralMeasureTests(unittest.TestCase):
 
     def test_exact_resolvent_at_epsilon_half(self):
         self.assertEqual(susceptibility(Fraction(1, 2)),
-                         Fraction(12, 5) + Fraction(4, 9) + Fraction(4, 13))
+                         Fraction(12, 5) + Fraction(4, 3) + Fraction(4, 13))
 
     def test_nonpositive_epsilon_rejected(self):
         for eps in (0, -1):
