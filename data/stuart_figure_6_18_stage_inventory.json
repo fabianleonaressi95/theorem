@@ -43,6 +43,7 @@
       "id": "icosahedron",
       "source_label": "{3,5}",
       "figure_panels": [
+        "d",
         "e"
       ],
       "solid": "icosahedron",
@@ -54,7 +55,7 @@
       },
       "vertex_degree": 5,
       "role": "intermediate phase",
-      "panel_note": "Panel d is part of the depicted approach/transition but is not separately classified as an exact regular-solid endpoint by the caption; panel e is explicitly identified as {3,5}."
+      "panel_note": "The prose identifies panels d and e with the {3,5} mid-phase; the figure caption explicitly labels e as {3,5}. The distinction between the two poses is not specified in the OCR."
     },
     {
       "id": "cuboctahedron",
@@ -144,11 +145,15 @@
     {
       "id": "d-transition-pose",
       "panel": "d",
-      "kind": "intermediate_pose",
-      "solid": null,
-      "source_status": "FIGURE_PANEL_NOT_SEPARATELY_CLASSIFIED",
-      "cells": null,
-      "note": "Do not assign a combinatorial type from the OCR alone."
+      "kind": "icosahedral_mid_phase_pose",
+      "solid": "icosahedron",
+      "source_status": "PROSE_IDENTIFIES_AS_3_5",
+      "cells": [
+        12,
+        30,
+        20
+      ],
+      "note": "The prose explicitly groups panels d and e as the {3,5} mid-phase; the caption singles out e. No separate geometric meaning for the d/e pose difference is inferred."
     },
     {
       "id": "e-icosahedron",
