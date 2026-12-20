@@ -1,0 +1,32 @@
+name: Q6 Möbius antipodal Anti-Twin audit (T254)
+
+on:
+  push:
+    branches:
+      - research/q6-mobius-antitwin-antipodal-t254
+  pull_request:
+    paths:
+      - 'scripts/audits/q6_mobius_antitwin_antipodal_t254.py'
+      - 'tests/test_q6_mobius_antitwin_antipodal_t254.py'
+      - '.github/workflows/q6-mobius-antitwin-antipodal-t254.yml'
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependency
+        run: python -m pip install pytest
+      - name: Run T254 exact tests
+        run: python -m pytest -q tests/test_q6_mobius_antitwin_antipodal_t254.py
+      - name: Emit machine-readable certificate
+        run: python scripts/audits/q6_mobius_antitwin_antipodal_t254.py > q6_mobius_antitwin_antipodal_t254.json
+      - name: Upload certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: Q6-MOBIUS-ANTITWIN-ANTIPODAL-T254
+          path: q6_mobius_antitwin_antipodal_t254.json
+          if-no-files-found: error
