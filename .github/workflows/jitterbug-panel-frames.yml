@@ -20,9 +20,11 @@ on:
       - "research/issue_398/jitterbug_family_comparison.md"
       - "research/issue_398/jessen_golden_cosine_audit.md"
       - "research/issue_398/vesica_phase_shape_ratio_identifiability.md"
+      - "research/issue_398/vesica_pentagon_hexagon_jessen_bridge.md"
       - "tests/test_issue398_phase_identifiability.py"
       - "tests/test_jessen_golden_cosine.py"
       - "tests/test_issue398_phase_shape_ratio.py"
+      - "tests/test_vesica_pentagon_hexagon_jessen.py"
       - ".github/workflows/jitterbug-panel-frames.yml"
   pull_request:
     paths:
@@ -78,3 +80,5 @@ jobs:
         run: python -m unittest tests.test_jessen_golden_cosine -v
       - name: Test Vesica phase invariants and shape-ratio identifiability
         run: python -m unittest tests.test_issue398_phase_shape_ratio -v
+      - name: Test Vesica pentagon hexagon and Jessen chord bridge
+        run: python -m unittest tests.test_vesica_pentagon_hexagon_jessen -v
