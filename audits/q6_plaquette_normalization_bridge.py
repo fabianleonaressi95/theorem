@@ -114,14 +114,8 @@ def q6_plaquette_audit():
 
     if not boundary_squared_zero:
         raise AssertionError("partial_1 partial_2 != 0")
-    if set(edge_incidence) != set(range(192)) or set(edge_incidence) != {
-        i for i, count in enumerate(edge_incidence) if count
-    }:
-        raise AssertionError("unexpected edge incidence support")
-    if set(edge_incidence) != set(range(192)) or set(edge_incidence) and set(edge_incidence) != set(range(192)):
-        raise AssertionError("not every edge is represented")
-    if set(edge_incidence) and any(x != 5 for x in edge_incidence):
-        raise AssertionError("each Q6 edge must lie in exactly five squares")
+    if len(edge_incidence) != 192 or any(x != 5 for x in edge_incidence):
+        raise AssertionError("each of the 192 Q6 edges must lie in exactly five squares")
 
     # Each face boundary has squared norm 4, so tr(D2 D2^T)=240*4=960.
     frame_trace = sum(sum(value * value for value in face.values()) for face in faces)
