@@ -1,0 +1,273 @@
+{
+  "certificate": {
+    "M_O_samples": [
+      {
+        "branch_tangent_alignment_with_unique_internal_kernel": 1.0,
+        "branch_tangent_constraint_residual": 3.267713709233583e-11,
+        "branch_tangent_norm_after_SE3_quotient": 8.331331149244972,
+        "full_jacobian_shape": [
+          120,
+          120
+        ],
+        "full_nullity": 7,
+        "full_rank": 113,
+        "global_SE3_rank": 6,
+        "internal_nullity_after_SE3_quotient": 1,
+        "nearest_nonzero_quotient_singular_value": 0.2364906241338105,
+        "one_internal_dof": true,
+        "quotient_coordinate_dimension": 114,
+        "quotient_jacobian_rank": 113,
+        "quotient_rank_tolerance": 6.017963523792219e-12,
+        "second_independent_direction_constraint_residual": 0.23649062413381045,
+        "smallest_quotient_singular_value": 1.0191523992570723e-16,
+        "t": 0.25
+      },
+      {
+        "branch_tangent_alignment_with_unique_internal_kernel": 1.0,
+        "branch_tangent_constraint_residual": 2.904535295606597e-11,
+        "branch_tangent_norm_after_SE3_quotient": 11.069094853871102,
+        "full_jacobian_shape": [
+          120,
+          120
+        ],
+        "full_nullity": 7,
+        "full_rank": 113,
+        "global_SE3_rank": 6,
+        "internal_nullity_after_SE3_quotient": 1,
+        "nearest_nonzero_quotient_singular_value": 0.2364906241338103,
+        "one_internal_dof": true,
+        "quotient_coordinate_dimension": 114,
+        "quotient_jacobian_rank": 113,
+        "quotient_rank_tolerance": 6.0161614458784245e-12,
+        "second_independent_direction_constraint_residual": 0.23649062413381042,
+        "smallest_quotient_singular_value": 8.31058391517983e-17,
+        "t": 0.3819660112501051
+      },
+      {
+        "branch_tangent_alignment_with_unique_internal_kernel": 1.0000000000000002,
+        "branch_tangent_constraint_residual": 9.032102037589997e-12,
+        "branch_tangent_norm_after_SE3_quotient": 11.99999999982157,
+        "full_jacobian_shape": [
+          120,
+          120
+        ],
+        "full_nullity": 7,
+        "full_rank": 113,
+        "global_SE3_rank": 6,
+        "internal_nullity_after_SE3_quotient": 1,
+        "nearest_nonzero_quotient_singular_value": 0.2364906241338105,
+        "one_internal_dof": true,
+        "quotient_coordinate_dimension": 114,
+        "quotient_jacobian_rank": 113,
+        "quotient_rank_tolerance": 6.015292530734373e-12,
+        "second_independent_direction_constraint_residual": 0.23649062413381042,
+        "smallest_quotient_singular_value": 6.055261407026371e-17,
+        "t": 0.5
+      },
+      {
+        "branch_tangent_alignment_with_unique_internal_kernel": 1.0,
+        "branch_tangent_constraint_residual": 3.5535657483045116e-11,
+        "branch_tangent_norm_after_SE3_quotient": 11.06909485336983,
+        "full_jacobian_shape": [
+          120,
+          120
+        ],
+        "full_nullity": 7,
+        "full_rank": 113,
+        "global_SE3_rank": 6,
+        "internal_nullity_after_SE3_quotient": 1,
+        "nearest_nonzero_quotient_singular_value": 0.23649062413381025,
+        "one_internal_dof": true,
+        "quotient_coordinate_dimension": 114,
+        "quotient_jacobian_rank": 113,
+        "quotient_rank_tolerance": 6.016161445878425e-12,
+        "second_independent_direction_constraint_residual": 0.23649062413381045,
+        "smallest_quotient_singular_value": 1.3132910573283427e-16,
+        "t": 0.6180339887498949
+      },
+      {
+        "branch_tangent_alignment_with_unique_internal_kernel": 0.9999999999999998,
+        "branch_tangent_constraint_residual": 3.610995537422271e-11,
+        "branch_tangent_norm_after_SE3_quotient": 8.331331148902814,
+        "full_jacobian_shape": [
+          120,
+          120
+        ],
+        "full_nullity": 7,
+        "full_rank": 113,
+        "global_SE3_rank": 6,
+        "internal_nullity_after_SE3_quotient": 1,
+        "nearest_nonzero_quotient_singular_value": 0.2364906241338102,
+        "one_internal_dof": true,
+        "quotient_coordinate_dimension": 114,
+        "quotient_jacobian_rank": 113,
+        "quotient_rank_tolerance": 6.0179635237922205e-12,
+        "second_independent_direction_constraint_residual": 0.23649062413381047,
+        "smallest_quotient_singular_value": 1.0192678908861059e-16,
+        "t": 0.75
+      }
+    ],
+    "M_T_endpoint_approach_samples": [
+      {
+        "branch_tangent_alignment_with_unique_internal_kernel": 1.0,
+        "branch_tangent_constraint_residual": 2.1130927924583105e-11,
+        "full_nullity": 7,
+        "full_rank": 113,
+        "global_SE3_rank": 6,
+        "internal_nullity_after_SE3_quotient": 1,
+        "lambda": 0.499,
+        "nearest_nonzero_quotient_singular_value": 0.0007423037028546578,
+        "one_internal_dof": true,
+        "quotient_coordinate_dimension": 114,
+        "quotient_jacobian_rank": 113,
+        "second_independent_direction_constraint_residual": 0.0007423037028547702
+      },
+      {
+        "branch_tangent_alignment_with_unique_internal_kernel": 1.0000000000000002,
+        "branch_tangent_constraint_residual": 2.3094801588887517e-11,
+        "full_nullity": 7,
+        "full_rank": 113,
+        "global_SE3_rank": 6,
+        "internal_nullity_after_SE3_quotient": 1,
+        "lambda": 0.4999,
+        "nearest_nonzero_quotient_singular_value": 7.423074510943398e-05,
+        "one_internal_dof": true,
+        "quotient_coordinate_dimension": 114,
+        "quotient_jacobian_rank": 113,
+        "second_independent_direction_constraint_residual": 7.42307451096752e-05
+      },
+      {
+        "branch_tangent_alignment_with_unique_internal_kernel": 0.9999999999999999,
+        "branch_tangent_constraint_residual": 2.3460939141162195e-11,
+        "full_nullity": 7,
+        "full_rank": 113,
+        "global_SE3_rank": 6,
+        "internal_nullity_after_SE3_quotient": 1,
+        "lambda": 0.49999,
+        "nearest_nonzero_quotient_singular_value": 7.423074885727867e-06,
+        "one_internal_dof": true,
+        "quotient_coordinate_dimension": 114,
+        "quotient_jacobian_rank": 113,
+        "second_independent_direction_constraint_residual": 7.423074885823607e-06
+      }
+    ],
+    "M_T_endpoint_singular_gap": [
+      0.0007423037028546578,
+      7.423074510943398e-05,
+      7.423074885727867e-06
+    ],
+    "M_T_samples": [
+      {
+        "branch_tangent_alignment_with_unique_internal_kernel": 1.0000000000000002,
+        "branch_tangent_constraint_residual": 4.2237022746905475e-11,
+        "full_nullity": 7,
+        "full_rank": 113,
+        "global_SE3_rank": 6,
+        "internal_nullity_after_SE3_quotient": 1,
+        "lambda": 0.1,
+        "nearest_nonzero_quotient_singular_value": 0.18412386360856042,
+        "one_internal_dof": true,
+        "quotient_coordinate_dimension": 114,
+        "quotient_jacobian_rank": 113,
+        "second_independent_direction_constraint_residual": 0.18412386360856062
+      },
+      {
+        "branch_tangent_alignment_with_unique_internal_kernel": 1.0000000000000002,
+        "branch_tangent_constraint_residual": 2.7543605931322638e-11,
+        "full_nullity": 7,
+        "full_rank": 113,
+        "global_SE3_rank": 6,
+        "internal_nullity_after_SE3_quotient": 1,
+        "lambda": 0.2,
+        "nearest_nonzero_quotient_singular_value": 0.16135616969538116,
+        "one_internal_dof": true,
+        "quotient_coordinate_dimension": 114,
+        "quotient_jacobian_rank": 113,
+        "second_independent_direction_constraint_residual": 0.16135616969538114
+      },
+      {
+        "branch_tangent_alignment_with_unique_internal_kernel": 0.9999999999999999,
+        "branch_tangent_constraint_residual": 2.3897008852476844e-11,
+        "full_nullity": 7,
+        "full_rank": 113,
+        "global_SE3_rank": 6,
+        "internal_nullity_after_SE3_quotient": 1,
+        "lambda": 0.3333333333333333,
+        "nearest_nonzero_quotient_singular_value": 0.1092861629621616,
+        "one_internal_dof": true,
+        "quotient_coordinate_dimension": 114,
+        "quotient_jacobian_rank": 113,
+        "second_independent_direction_constraint_residual": 0.10928616296216165
+      },
+      {
+        "branch_tangent_alignment_with_unique_internal_kernel": 1.0000000000000002,
+        "branch_tangent_constraint_residual": 2.0324901688812492e-11,
+        "full_nullity": 7,
+        "full_rank": 113,
+        "global_SE3_rank": 6,
+        "internal_nullity_after_SE3_quotient": 1,
+        "lambda": 0.4,
+        "nearest_nonzero_quotient_singular_value": 0.07072027228360697,
+        "one_internal_dof": true,
+        "quotient_coordinate_dimension": 114,
+        "quotient_jacobian_rank": 113,
+        "second_independent_direction_constraint_residual": 0.07072027228360699
+      },
+      {
+        "branch_tangent_alignment_with_unique_internal_kernel": 0.9999999999999998,
+        "branch_tangent_constraint_residual": 9.304732629962553e-12,
+        "full_nullity": 7,
+        "full_rank": 113,
+        "global_SE3_rank": 6,
+        "internal_nullity_after_SE3_quotient": 1,
+        "lambda": 0.49,
+        "nearest_nonzero_quotient_singular_value": 0.007419291758229968,
+        "one_internal_dof": true,
+        "quotient_coordinate_dimension": 114,
+        "quotient_jacobian_rank": 113,
+        "second_independent_direction_constraint_residual": 0.007419291758229981
+      }
+    ],
+    "SE3_rank": 6,
+    "full_nullity": 7,
+    "internal_nullity_after_SE3_quotient": 1,
+    "method": "QR quotient by the six global SE(3) twist modes; SVD of J restricted to the orthogonal complement; compare its unique null vector with the independently finite-differenced M_O branch tangent",
+    "second_independent_internal_direction": "absent at all audited regular samples"
+  },
+  "configuration_space": {
+    "ambient_twist_dimension": 120,
+    "bodies": "8 triangular face-links + 12 binary DAP links",
+    "constraint_type": "per revolute joint: 3 point-velocity coincidence equations and 2 relative-angular-velocity equations transverse to the joint axis",
+    "revolute_joints": 24,
+    "scalar_constraints": 120,
+    "zero_set": "C(q)=0 in body-twist coordinates; local mobility is nullity(J)-6 after SE(3) quotient"
+  },
+  "epistemic_status": "NUMERIC_INFINITESIMAL_MOBILITY_CERTIFICATE; EXPLICIT_CONSTRAINT_MODEL_PRESENT; GLOBAL_FINITE_MOBILITY_AND_COMPONENTS_OPEN",
+  "explicit_path": {
+    "name": "Stachel HEUREKA M_O branch",
+    "named_configurations": {
+      "cuboctahedron": "t = 1/2",
+      "icosahedral_positions": [
+        "t = (3 - sqrt(5))/2",
+        "t = (sqrt(5) - 1)/2"
+      ]
+    },
+    "parameter": "t in (0,1)",
+    "reconstruction": "scripts/audit_vesica_jitterbug_stachel_reconstruction.py::reconstruct",
+    "second_branch": "Stachel tetrahedral M_T branch, parameter lambda in (0,1/2)"
+  },
+  "interpretation": "At the audited regular configurations the constrained configuration space is locally one-dimensional modulo global SE(3): rank(J)=113, nullity(J)=7, and the unique non-rigid kernel direction is the finite-difference tangent of the explicit M_O/M_T branch.  The M_T endpoint samples show the nearest independent direction closing toward the excluded singular limit lambda -> 1/2.",
+  "problem": "issue_1581_P1_jitterbug_continuous_kinematics",
+  "reproduction": [
+    "PYTHONPATH=. python3 scripts/audits/devin1581_jitterbug_configuration_space.py",
+    "PYTHONPATH=. python3 -m unittest tests.test_devin1581_jitterbug_configuration_space -v"
+  ],
+  "status": "NUMERIC_CONFIGURATION_SPACE_CERTIFICATE",
+  "what_is_not_proved": [
+    "global finite continuation of the one-DOF branch over a nontrivial interval",
+    "connected-component decomposition of the full constraint zero set",
+    "collision/clearance freedom for all intermediate bodies",
+    "physical realization, tolerances, or actuator constraints",
+    "a two-dimensional admissible configuration family or nonzero curvature"
+  ]
+}
