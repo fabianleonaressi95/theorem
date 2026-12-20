@@ -1,0 +1,28 @@
+name: T289 D5-IV compact radial FEM crosswalk
+on:
+  push:
+    paths:
+      - "audits/t289_d5iv_compact_fem_crosswalk.py"
+      - "tests/test_t289_d5iv_compact_fem_crosswalk.py"
+      - "research/T289_D5IV_COMPACT_RADIAL_FEM.md"
+      - ".github/workflows/t289-d5iv-compact-radial-fem.yml"
+  pull_request:
+    paths:
+      - "audits/t289_d5iv_compact_fem_crosswalk.py"
+      - "tests/test_t289_d5iv_compact_fem_crosswalk.py"
+      - "research/T289_D5IV_COMPACT_RADIAL_FEM.md"
+      - ".github/workflows/t289-d5iv-compact-radial-fem.yml"
+  workflow_dispatch:
+jobs:
+  weighted-fem:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy scipy
+      - name: Run weighted D5-IV FEM audit
+        run: python -m audits.t289_d5iv_compact_fem_crosswalk
+      - name: Run regression tests
+        run: python -m unittest tests.test_t289_d5iv_compact_fem_crosswalk -v
