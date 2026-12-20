@@ -99,7 +99,7 @@ def run_audit():
     assert matmul(sigma1, sigma1) == eye(2)
     sigma1_sigma2 = [[(0, 1), (0, 0)], [(0, 0), (0, -1)]]
     sigma2_sigma1 = [[(0, -1), (0, 0)], [(0, 0), (0, 1)]]
-    assert sigma1_sigma2 == [[-x[0], -x[1]] for x in sigma2_sigma1]
+    assert sigma1_sigma2 == [[(-x[0], -x[1]) for x in row] for row in sigma2_sigma1]
     # sigma_1 sigma_2 = i sigma_3, square -I, and trace zero.
     assert sigma1_sigma2[0][0] == (0, 1)
     assert sigma1_sigma2[1][1] == (0, -1)
