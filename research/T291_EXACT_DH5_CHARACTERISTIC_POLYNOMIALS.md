@@ -51,3 +51,66 @@ python -m pip install numpy scipy sympy
 python -m audits.t291_exact_dh5_characteristic_polynomials
 python -m unittest tests.test_t291_exact_dh5_characteristic_polynomials -v
 ```
+
+
+## Computed exact result
+
+The CI-generated exact certificate gives the following factorizations in the raw integer convention:
+
+For (C_2=+\),
+[
+\boxed{
+p_+(x)=x^2\left(
+x^3+801086x^2-834195764048x
+-587884939267300992
+\right).
+}
+]
+For the normalized class average (B_+/90),
+[
+p_{+,\mathrm{avg}}(x)=
+x^5+\frac{400543}{45}x^4
+-\frac{208548941012}{2025}x^3
+-\frac{302409948182768}{375}x^2.
+]
+
+For (C_2=-\),
+[
+\boxed{
+p_-(x)=x^3\left(
+x^2+1343278x+185403709232
+\right).
+}
+]
+For (B_-/90),
+[
+p_{-,\mathrm{avg}}(x)=
+x^5+\frac{671639}{45}x^4
++\frac{46350927308}{2025}x^3.
+]
+
+These are exact polynomial identities over (mathbb Z) and (mathbb Q), not numerical fits.
+
+### Exact kernel and inertia
+
+Because (GB) is exactly symmetric and (G) is positive definite, each block is self-adjoint in the invariant augmentation inner product and has real spectrum. The exact ranks and inertias are:
+
+| Sector | Exact rank | Nullity | Negative | Zero | Positive |
+|---|---:|---:|---:|---:|---:|
+| (C_2=+\) | 3 | 2 | 2 | 2 | 1 |
+| (C_2=-\) | 2 | 3 | 2 | 3 | 0 |
+
+Thus the positive-sign block is **indefinite**, while the negative-sign block is negative semidefinite. Both have a nontrivial exact kernel. Their discriminants vanish because zero is a repeated eigenvalue; this is not a failure of the audit but an exact degeneracy.
+
+Approximate roots of the raw integer blocks, for orientation only:
+
+- (C_2=+\): (-1066381.544735, -621596.831695, 0, 0, 886892.376429).
+- (C_2=-\): (-1187095.338684, -156182.661316, 0, 0, 0).
+
+For the class-average operators (B/90), divide these numbers by 90.
+
+### Consequence for the D5 comparison
+
+The compact D5-IV Dirichlet operator in T289 is positive. Therefore neither unshifted DH block can be identified with it by a positive scalar rescaling or an isometric conjugacy: the positive-sign block is indefinite and the negative-sign block has no positive eigenvalues. This is an exact signature obstruction to a **direct, unshifted** identification.
+
+It does not exclude a shifted operator (B+cI), a different Q6 sector, or a separately justified transform. But an additive shift would have to be derived from the operator construction, not chosen merely to force agreement. T290's affine-normalized heat-trace resemblance deliberately erased that shift information, so it remains only a shape comparison.
