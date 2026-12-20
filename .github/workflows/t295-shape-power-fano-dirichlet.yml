@@ -8,8 +8,10 @@ on:
       - "audits/t295_shape_power_fano_dirichlet.py"
       - "audits/t295_fuller_q6_synergetics.py"
       - "audits/t295_mirror_spectral_commutant.py"
+      - "audits/t295_four_block_charpoly.py"
       - "tests/test_t295_shape_power_fano_dirichlet.py"
       - "tests/test_t295_mirror_spectral_commutant.py"
+      - "tests/test_t295_four_block_charpoly.py"
       - ".github/workflows/t295-shape-power-fano-dirichlet.yml"
 
 jobs:
@@ -20,6 +22,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install symbolic algebra dependency
+        run: python3 -m pip install 'sympy>=1.12'
       - name: Run exact audit
         run: python3 audits/t295_shape_power_fano_dirichlet.py
       - name: Run Fuller–Q6 exact audit
