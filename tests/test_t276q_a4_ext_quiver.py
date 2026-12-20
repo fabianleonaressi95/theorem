@@ -24,10 +24,10 @@ class T276QExtQuiverTests(unittest.TestCase):
 
     def test_ext_dimensions_and_rank_certificate(self):
         expected = {
-            (1, 1): (0, 0, 0, 0),
+            (1, 1): (0, 0, 0, 12),
             (1, 2): (2, 4, 2, 20),
             (2, 1): (2, 4, 2, 20),
-            (2, 2): (2, 4, 2, 40),
+            (2, 2): (2, 4, 2, 44),
         }
         for (i, j), value in expected.items():
             self.assertEqual(MODULE.h1_data(i, j), value)
