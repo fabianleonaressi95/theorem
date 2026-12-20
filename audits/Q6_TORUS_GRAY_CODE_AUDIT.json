@@ -1,0 +1,80 @@
+{
+  "schema": "Q6_TORUS_GRAY_CODE_AUDIT_v1",
+  "gray_code_cycle": [
+    "000",
+    "001",
+    "011",
+    "010",
+    "110",
+    "111",
+    "101",
+    "100"
+  ],
+  "gray_cycle": {
+    "labels": 8,
+    "distinct_labels": 8,
+    "cyclic_neighbor_hamming_distance": 1,
+    "status": "EXACT"
+  },
+  "toroidal_1_skeleton": {
+    "graph": "C8 square C8",
+    "vertices": 64,
+    "undirected_edges": 128,
+    "degree_each_vertex": 4,
+    "status": "EXACT"
+  },
+  "q6_hypercube": {
+    "vertices": 64,
+    "undirected_edges": 192,
+    "degree_each_vertex": 6,
+    "toroidal_edges_embedded": 128,
+    "q6_edges_not_in_toroidal_grid": 64,
+    "toroidal_grid_is_spanning_subgraph": true,
+    "status": "EXACT"
+  },
+  "product_CW_structure": {
+    "space": "S1 x S1",
+    "vertices": 64,
+    "edges": 128,
+    "faces": 64,
+    "euler_characteristic": 0,
+    "betti_numbers": [
+      1,
+      2,
+      1
+    ],
+    "status": "EXACT"
+  },
+  "interpretive_guardrails": [
+    "The 64 torus vertices, 128 edges, and 64 square faces are different cell dimensions; the 64 face labels must not be conflated with the 64 vertices.",
+    "The toroidal 1-skeleton C8 square C8 is a 128-edge spanning subgraph of the 192-edge Q6 hypercube, not the full Q6 graph.",
+    "The Gray code preserves cyclic adjacency of the eight sectors; ordinary binary order does not preserve the 7-to-0 wraparound edge.",
+    "This is an abstract combinatorial embedding, not a derivation from Vesica/Vieth-Muller optics or a neural code.",
+    "The common-input C1 grid result remains 12 of 64 observed pairs on 10,625 samples; no continuous surjectivity is inferred."
+  ],
+  "literature_bridge": {
+    "adiprasito": {
+      "work": "Combinatorial Lefschetz Theorems Beyond Positivity",
+      "arxiv": "1812.10454",
+      "theorem": "9.2",
+      "potential_dimension_specialization": "For a triangulated 2-manifold, d-1=2 so d=3; the theorem's k-range is k=0,1.",
+      "status": "CONCEPTUAL_TOOL_ONLY_NOT_APPLIED_TO_Q6"
+    },
+    "giesler": {
+      "work": "Jacobian rings and the infinitesimal Torelli Theorem",
+      "arxiv": "2601.17765",
+      "potential_bridge": "Complexify S1 x S1 inside (C*)^2; a Giesler-style application would require specifying a Laurent polynomial and studying its hypersurface/Jacobian and Hodge-period data.",
+      "status": "CONDITIONAL_RESEARCH_BRIDGE_NOT_A_RESULT_ABOUT_THIS_TORUS"
+    }
+  },
+  "epistemic_status": {
+    "gray_cycle_and_graph_counts": "EXACT",
+    "toroidal_graph_as_spanning_subgraph_of_q6": "EXACT",
+    "CW_counts_and_euler_characteristic": "EXACT",
+    "betti_numbers_of_torus": "EXACT_TOPOLOGICAL_FACT",
+    "adiprasito_application_to_a_chosen_triangulation": "OPEN",
+    "giesler_style_laurent_hypersurface_application": "OPEN",
+    "physical_optical_realization": "OPEN",
+    "physiological_independence": "OPEN"
+  }
+}
