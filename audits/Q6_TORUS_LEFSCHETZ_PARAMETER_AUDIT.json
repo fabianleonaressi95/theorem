@@ -1,0 +1,21 @@
+{
+  "object": "Csaszar torus explicit l.s.o.p.",
+  "status": "EXACT_PARAMETER_SYSTEM_SCRIPT_ADDED_NOT_YET_EXECUTED",
+  "field": "QQ",
+  "parameters": [
+    "sum x_i",
+    "sum i*x_i",
+    "sum i^2*x_i"
+  ],
+  "facet_restriction_determinant": "(j-i)(k-i)(k-j)",
+  "facet_count": 14,
+  "expected_nonzero_determinants": 14,
+  "Artinian_reduction": "A=QQ[Delta]/(theta_0,theta_1,theta_2)",
+  "next": "compute interior socle then B; compute generic Lefschetz ranks",
+  "open": [
+    "interior socle basis",
+    "B graded dimensions",
+    "Lefschetz multiplication ranks",
+    "rational geometric realization hypothesis"
+  ]
+}
