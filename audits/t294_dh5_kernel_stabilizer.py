@@ -40,7 +40,6 @@ def stabilizer_certificate(block, elements, rho5, sign):
 
     group_set = set(elements)
     stabilizer_set = set(preserving)
-    identity = next((p, 0) for p, bit in elements if p == tuple(range(5)) and bit == 0)
     # The A5 action is on six Sylow-5 subgroups, hence permutations have degree 6.
     identity = (tuple(range(6)), 0)
     if identity not in group_set or identity not in stabilizer_set:
