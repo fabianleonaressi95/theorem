@@ -13,6 +13,17 @@ Thus the boundary admits dihedral symmetry, while this particular filling breaks
 
 The Extended Jitterbug sequence (Octahedron → Icosahedron → Cuboctahedron → Snub Cube → Rhombic Cuboctahedron) is a possible geometric comparison, not yet a realization. A future model must provide explicit coordinate maps and induced group actions. It must not identify the polyhedral sequence with the Boolean order complex by visual analogy.
 
+## Bibliography scope
+
+The T250 audit adds the following literature:
+- Pradisi–Sagnotti (1989), on open-string Z2 orbifolds.
+- Bianchi–Sagnotti (1990), on the systematics of open-string theories.
+- Bianchi–Sagnotti (1991), on Möbius twist symmetry and discrete Wilson-line choices.
+- Sagnotti (1993), on anomaly cancellation in unoriented/open-string models and the interplay of Klein-bottle, annulus, and Möbius amplitudes.
+- Angelantonj–Sagnotti (2002), review of open strings and orientifolds.
+
+These are comparison references, not proofs of the T249 combinatorial obstruction. T250 makes the distinction explicit: the T117 sign holonomy cannot extend as a flat local system over the simply connected S4 ambient complex; T248 realizes a non-flat extension. This is not an identification of the simplicial curvature pairing with a string-theory crosscap or anomaly-cancellation condition.
+
 Reproduce:
 ```bash
 python -m pytest -q tests/test_q6_s6_equivariant_curvature_t249.py

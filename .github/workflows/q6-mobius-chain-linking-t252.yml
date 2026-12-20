@@ -1,0 +1,33 @@
+name: Q6 Möbius chain-level linking audit (T252)
+
+on:
+  push:
+    branches:
+      - research/q6-mobius-chain-linking-t252
+  pull_request:
+    paths:
+      - 'scripts/audits/q6_mobius_chain_linking_t252.py'
+      - 'tests/test_q6_mobius_chain_linking_t252.py'
+      - 'scripts/audits/q6_mobius_permutohedral_bridge.py'
+      - '.github/workflows/q6-mobius-chain-linking-t252.yml'
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependency
+        run: python -m pip install pytest
+      - name: Run T252 exact tests
+        run: python -m pytest -q tests/test_q6_mobius_chain_linking_t252.py
+      - name: Emit machine-readable certificate
+        run: python scripts/audits/q6_mobius_chain_linking_t252.py > q6_mobius_chain_linking_t252.json
+      - name: Upload certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: Q6-MOBIUS-CHAIN-LINKING-T252
+          path: q6_mobius_chain_linking_t252.json
+          if-no-files-found: error

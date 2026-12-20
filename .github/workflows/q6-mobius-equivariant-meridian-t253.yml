@@ -1,0 +1,32 @@
+name: Q6 Möbius equivariant meridian audit (T253)
+
+on:
+  push:
+    branches:
+      - research/q6-mobius-equivariant-meridian-t253
+  pull_request:
+    paths:
+      - 'scripts/audits/q6_mobius_equivariant_meridian_t253.py'
+      - 'tests/test_q6_mobius_equivariant_meridian_t253.py'
+      - '.github/workflows/q6-mobius-equivariant-meridian-t253.yml'
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependency
+        run: python -m pip install pytest
+      - name: Run T253 exact tests
+        run: python -m pytest -q tests/test_q6_mobius_equivariant_meridian_t253.py
+      - name: Emit machine-readable certificate
+        run: python scripts/audits/q6_mobius_equivariant_meridian_t253.py > q6_mobius_equivariant_meridian_t253.json
+      - name: Upload certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: Q6-MOBIUS-EQUIVARIANT-MERIDIAN-T253
+          path: q6_mobius_equivariant_meridian_t253.json
+          if-no-files-found: error
