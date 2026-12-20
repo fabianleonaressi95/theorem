@@ -9,9 +9,11 @@ on:
       - "audits/t295_fuller_q6_synergetics.py"
       - "audits/t295_mirror_spectral_commutant.py"
       - "audits/t295_four_block_charpoly.py"
+      - "audits/t295_four_block_spectral_collisions.py"
       - "tests/test_t295_shape_power_fano_dirichlet.py"
       - "tests/test_t295_mirror_spectral_commutant.py"
       - "tests/test_t295_four_block_charpoly.py"
+      - "tests/test_t295_four_block_spectral_collisions.py"
       - ".github/workflows/t295-shape-power-fano-dirichlet.yml"
 
 jobs:
@@ -30,5 +32,7 @@ jobs:
         run: python3 audits/t295_fuller_q6_synergetics.py
       - name: Run mirror spectral commutant audit
         run: python3 audits/t295_mirror_spectral_commutant.py
+      - name: Run exact spectral collision audit
+        run: python3 audits/t295_four_block_spectral_collisions.py
       - name: Run unit tests
         run: python3 -m unittest discover -s tests -p "test_t295*.py" -v
