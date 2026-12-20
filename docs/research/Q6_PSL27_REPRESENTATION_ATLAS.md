@@ -343,3 +343,41 @@ Accordingly, this checkpoint is divided into two separate outcomes:
 No 2D constituent is presumed. Its presence and multiplicity must be
 read from the GAP output for the relevant subgroup, and even then it
 belongs to that subgroup, not to the full \(PSL(2,7)\).
+
+
+## 11. Characteristic-two restriction audit for the four 3D simple types
+
+The modular Q6 audit identifies four absolutely irreducible 3D types over
+\(\mathbb F_2\): the natural and contragredient modules on the left and
+right factors, denoted \(T_L,T_L^*,T_R,T_R^*\). The new script
+\texttt{scripts/audits/q6\_mod2\_three\_dimensional\_restrictions.g}
+takes the defining 3D matrix representation and restricts it to the same
+embedded subgroup types \(S_4,S_3,7{:}3\).
+
+For each subgroup, it enumerates all 16 vector subspaces of
+\(\mathbb F_2^3\), tests invariance under the subgroup generators, and
+prints the dimensions and counts of invariant subspaces for the natural
+and dual modules. The left/right copies are printed separately to make
+the factor support explicit. The dual action uses the inverse-transpose
+matrices.
+
+Run:
+
+\`\`\`sh
+gap -q scripts/audits/q6_mod2_three_dimensional_restrictions.g
+\`\`\`
+
+This audit is deliberately performed over \(\mathbb F_2\). It can
+determine whether each 3D simple module remains irreducible on restriction
+or acquires invariant lines/planes, and it can expose subgroup doublet
+quotients or submodules. It does **not** compare those modules with the
+ordinary complex branching constituents: the coefficient fields differ.
+A common integral model, or an explicit representation over a common
+field together with intertwiner checks, is still required for such an
+identification.
+
+**Validation status:** script added to the PR branch; execution under the
+user's GAP installation is pending. No PASS is claimed yet. The earlier
+characteristic-zero restriction audit is separately user-executed and
+passed. The characteristic-two 3D restriction audit remains an
+independent checkpoint.
