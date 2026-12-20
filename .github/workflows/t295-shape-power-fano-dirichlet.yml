@@ -1,0 +1,23 @@
+name: T295 Shape Power Fano Dirichlet audit
+
+on:
+  push:
+    branches: [research/T295-shape-power-fano-dirichlet]
+  pull_request:
+    paths:
+      - "audits/t295_shape_power_fano_dirichlet.py"
+      - "tests/test_t295_shape_power_fano_dirichlet.py"
+      - ".github/workflows/t295-shape-power-fano-dirichlet.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact audit
+        run: python3 audits/t295_shape_power_fano_dirichlet.py
+      - name: Run unit tests
+        run: python3 -m unittest tests.test_t295_shape_power_fano_dirichlet -v
