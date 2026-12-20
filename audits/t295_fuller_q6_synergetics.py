@@ -137,9 +137,133 @@ def fuller_q6_audit() -> dict:
     }
 
 
+def jitterbug_audit(samples: int = 101) -> dict:
+    """Audit the Fuller 24-bar flex from vector equilibrium through icosahedron to octahedron."""
+    import itertools
+    import math
+    from collections import Counter
+
+    phi = (1.0 + math.sqrt(5.0)) / 2.0
+
+    # Ellipse U^2+3V^2=2, with U=a+b and V=a-b.
+    # This rational-circle parameterization gives
+    # a^2+b^2+(a-b)^2 == 1 identically.
+    def parameters(t: float) -> tuple[float, float]:
+        u = math.sqrt(2.0) * (1.0 - t * t) / (1.0 + t * t)
+        v = math.sqrt(2.0 / 3.0) * (2.0 * t) / (1.0 + t * t)
+        return (u + v) / 2.0, (u - v) / 2.0
+
+    def vertices(t: float) -> dict[tuple, tuple[float, float, float]]:
+        a, b = parameters(t)
+        out = {}
+        for s, q in itertools.product((-1, 1), repeat=2):
+            out[("A", s, q)] = (0.0, s * a, q * b)
+            out[("B", s, q)] = (q * b, 0.0, s * a)
+            out[("C", s, q)] = (s * a, q * b, 0.0)
+        return out
+
+    signs = (-1, 1)
+    rods = []
+    for s, t, u in itertools.product(signs, repeat=3):
+        rods.append((("A", s, t), ("B", u, t)))
+    for s, t, w in itertools.product(signs, repeat=3):
+        rods.append((("A", s, t), ("C", w, s)))
+    for u, v, q in itertools.product(signs, repeat=3):
+        rods.append((("B", u, v), ("C", u, q)))
+
+    def distance2(p, q) -> float:
+        return sum((x - y) ** 2 for x, y in zip(p, q))
+
+    def endpoint_data(t: float) -> dict:
+        points = vertices(t)
+        unique = {tuple(round(x, 10) for x in p) for p in points.values()}
+        multiplicities = Counter()
+        for x, y in rods:
+            px = tuple(round(z, 10) for z in points[x])
+            py = tuple(round(z, 10) for z in points[y])
+            multiplicities[tuple(sorted((px, py)))] += 1
+        lengths2 = [distance2(points[x], points[y]) for x, y in rods]
+        return {
+            "indexed_vertices": len(points),
+            "geometric_vertices": len(unique),
+            "bars": len(rods),
+            "max_abs_bar_length_error": max(abs(x - 1.0) for x in lengths2),
+            "unique_bar_pairs": len(multiplicities),
+            "bar_pair_multiplicities": sorted(Counter(multiplicities.values()).items()),
+        }
+
+    # Icosahedral checkpoint: a=1/2, b=phi/2.
+    target_u = (1.0 + phi) / 2.0
+    target_v = (1.0 - phi) / 2.0
+    circle_x = target_u / math.sqrt(2.0)
+    circle_y = math.sqrt(3.0 / 2.0) * target_v
+    t_ico = circle_y / (1.0 + circle_x)
+    t_oct = -1.0 / math.sqrt(3.0)
+
+    max_error = 0.0
+    for i in range(samples + 1):
+        t = t_oct * i / samples
+        points = vertices(t)
+        max_error = max(max_error, *(abs(distance2(points[x], points[y]) - 1.0)
+                                     for x, y in rods))
+
+    ico_values = list(vertices(t_ico).values())
+    all_ico_unit_pairs = sum(
+        1 for i, p in enumerate(ico_values)
+        for q in ico_values[i + 1:]
+        if abs(distance2(p, q) - 1.0) < 1e-9
+    )
+    a_ico, b_ico = parameters(t_ico)
+    start, middle, end = endpoint_data(0.0), endpoint_data(t_ico), endpoint_data(t_oct)
+
+    return {
+        "audit": "T295-FULLER-JITTERBUG",
+        "model": "24 fixed bars on 12 indexed vertices A(s,t), B(u,v), C(w,q)",
+        "parameter": {
+            "range": [0.0, t_oct],
+            "formula": {
+                "U=a+b": "sqrt(2)*(1-t^2)/(1+t^2)",
+                "V=a-b": "sqrt(2/3)*2*t/(1+t^2)",
+                "a": "(U+V)/2",
+                "b": "(U-V)/2",
+                "identity": "a^2+b^2+(a-b)^2 = 1",
+            },
+            "icosahedral_parameter": t_ico,
+            "icosahedral_a_b": [a_ico, b_ico],
+            "golden_ratio": phi,
+            "octahedral_parameter": t_oct,
+            "mirror_branches": ["t", "-t"],
+        },
+        "framework_bars": {
+            "count": len(rods),
+            "edge_families": ["A(s,t)-B(u,t)", "A(s,t)-C(w,s)", "B(u,v)-C(u,q)"],
+            "squared_length_identity": "Each bar has squared length a^2+b^2+(a-b)^2=1.",
+            "sample_count": samples + 1,
+            "maximum_sampled_squared_length_error": max_error,
+        },
+        "phases": {
+            "vector_equilibrium": start,
+            "icosahedral": {
+                **middle,
+                "all_pairs_at_unit_distance": all_ico_unit_pairs,
+                "expected_icosahedron_edges": 30,
+            },
+            "octahedral": end,
+        },
+        "conclusion": {
+            "constant_bar_length_along_analytic_family": True,
+            "icosahedron_checkpoint_has_30_unit_pairs": all_ico_unit_pairs == 30,
+            "octahedron_endpoint_has_6_geometric_vertices": end["geometric_vertices"] == 6,
+            "octahedron_edges_are_doubled": end["unique_bar_pairs"] == 12
+                and end["bar_pair_multiplicities"] == [[2, 12]],
+            "scope_warning": "This certifies a Euclidean 24-bar flex family and its three checkpoints. It is not yet a realization inside the Q6 graph, nor a proof that Q6 left/right sectors are the two mirror branches.",
+        },
+    }
+
+
 if __name__ == "__main__":
     result = fuller_q6_audit()
     assert result["ivm_candidate"]["gram_rank_over_Q"] == 3
     assert result["q6_coordinate_axes"]["gram_rank_over_Q"] == 6
     assert not result["comparison"]["gram_preserving_linear_identification_exists"]
-    print(json.dumps(result, indent=2, sort_keys=True))
+    jitterbug = jitterbug_audit()\n    assert jitterbug["framework_bars"]["count"] == 24\n    assert jitterbug["conclusion"]["icosahedron_checkpoint_has_30_unit_pairs"]\n    assert jitterbug["conclusion"]["octahedron_edges_are_doubled"]\n    print(json.dumps({"ivm": result, "jitterbug": jitterbug}, indent=2, sort_keys=True))
