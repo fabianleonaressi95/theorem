@@ -225,3 +225,63 @@ This is why the 36-dimensional characteristic-zero swap-plus space must **not** 
 2. J. A. Bondy and U. S. R. Murty, *Graph Theory*, Graduate Texts in Mathematics 244, Springer (2008), discussion of incidence graphs and the Fano/Heawood construction.
 3. The Heawood graph is the Levi graph of the Fano plane; its spectral structure is also discussed in the literature on spectra of token graphs.
 
+
+
+## 9. Fuller–Q6: Synergetics, tensegrity, IVM and Jitterbug
+
+This section translates Fuller's vocabulary into candidate mathematical objects without treating the vocabulary as proof of a physical mechanism. Fuller’s *Synergetics* describes a geometric system centered on tetrahedral coordination, 60-degree vector relations and nested polyhedra; the Buckminster Fuller Institute summarizes the concentric hierarchy and the role of the tetrahedron as a volume unit. The Institute describes tensegrity as the structural separation of discontinuous compression members and a continuous tension network. See the references below and the original *Synergetics* text.
+
+### 9.1 Concept-to-Q6 map
+
+| Fuller concept | Candidate Q6 object | Required test | Status |
+|---|---|---|---|
+| Synergy / Synergetics | Coupled operator (H(\theta)=L_{Q6}+(\gamma_0/\theta)L_F) from §7 | Compare coupled and uncoupled spectra and eigenvectors | MODEL-DEPENDENT |
+| Tensegrity | Bar-and-cable framework with rigidity matrix (R(p)) and signed member stresses (sigma) | Solve nodal equilibrium (R(p)^T\sigma=0), with cable/strut sign constraints | OPEN |
+| Isotropic vector matrix (IVM) | Six selected 3D cube face-diagonal axes versus six orthonormal Q6 coordinate axes | Compare Gram matrices exactly | EXACT_OBSTRUCTION for the naive identification |
+| Jitterbug | Parameterized family of geometric realizations with changing symmetry and tracked edge lengths | Construct a continuous path and verify endpoint polyhedra | OPEN |
+| Concentric hierarchy | Nested polyhedra/subcomplexes compared with (1+7_L+7_R+49_{LR}) | Define actual inclusions and compute induced homology/spectra | ANALOGY_ONLY |
+| Ephemeralization | Resource-cost functional for a specified implementation | Compare performance per edge, degree of freedom, material or energy | OPEN |
+| Syntropy | Candidate concentration or entropy-production functional on a specified dynamics | Derive it from a stated stochastic/thermodynamic model | OPEN |
+
+The synergy row is the one already connected to an exact Q6 construction: the Fano overlay is a model-dependent coupling ansatz, and the min–max monotonicity result applies to that matrix family. It does **not** establish that a physical whole always has more energy or capability than the sum of its parts.
+
+### 9.2 Exact obstruction: six Q6 axes are not the six 3D IVM axes
+
+A naive identification would map the six orthonormal coordinate axes of \\(\mathbb R^6\\) to six selected antipodal axes of the cube's face diagonals in \\(\mathbb R^3\\). The audit chooses the representatives
+\[
+(1,1,0),\ (1,-1,0),\ (1,0,1),\ (1,0,-1),\ (0,1,1),\ (0,1,-1).
+\]
+The Gram matrix of these six vectors has rational rank 3, while the Gram matrix of the six Q6 coordinate axes is (I_6), of rank 6. Since a Gram-preserving linear identification must preserve Gram rank, **no such identification exists**.
+
+This is an EXACT_CERTIFICATE of failure for this particular six-vector identification. It does not rule out a higher-dimensional embedding, a nonlinear map, a quotient, or a different choice of Fuller vectors. The IVM is a three-dimensional closest-packing vector system; the six Q6 axes are an orthonormal basis in six dimensions. The distinction must remain explicit.
+
+### 9.3 Tensegrity is a rigidity problem, not merely a graph Laplacian
+
+For a framework with vertex positions (p_i\in\mathbb R^d), the rigidity matrix (R(p)) linearizes edge-length constraints. A self-stress is a vector of member stresses \\(\sigma\\) satisfying
+\[
+R(p)^T\sigma=0.
+\]
+To model tensegrity rather than an arbitrary self-stress, one must also specify which members are cables and which are struts, their sign conventions, and admissible inequalities. The Q6 cube graph alone supplies incidence but not a spatial realization, cable/strut partition, or constitutive law. Therefore a Q6 tensegrity realization remains OPEN.
+
+### 9.4 Jitterbug and concentric hierarchy
+
+Fuller's Jitterbug is a geometric transformation of a vector-equilibrium assembly; a Q6 connection requires an explicit path of realizations, not a visual resemblance. Along such a path we should record edge lengths, face incidences, symmetry groups, degeneracies and endpoint polyhedra. Likewise, the Q6 sector sizes (1,7,7,49) are not automatically a concentric hierarchy: nested inclusions must first be constructed, then their homology and spectra computed.
+
+### 9.5 Ephemeralization and syntropy
+
+“Doing more with less” can become a mathematical optimization only after a cost model is fixed. A possible functional is performance divided by a declared resource cost, but no universal Q6 cost is assumed here. Similarly, Fuller's use of “syntropy” is not treated as an established physical law opposite to entropy. A legitimate test would require a specified dynamics and a derived entropy-production or concentration functional.
+
+### 9.6 Reproduction
+
+Run:
+```bash
+python3 audits/t295_fuller_q6_synergetics.py
+python3 -m unittest discover -s tests -p "test_t295_shape_power_fano_dirichlet.py" -v
+```
+The new audit uses exact rational Gaussian elimination and the Python standard library. The test suite checks the Gram-rank obstruction and guards against promoting the open physical/geometric claims to proved results.
+
+### Fuller references
+
+4. R. Buckminster Fuller and E. J. Applewhite, *Synergetics: Explorations in the Geometry of Thinking* (1975), especially the discussions of the isotropic vector matrix and 60-degree coordination. Online text: https://www.rwgrayprojects.com/synergetics/intro/explicit.html
+5. Buckminster Fuller Institute, [Synergetics](https://www.bfi.org/about-fuller/big-ideas/synergetics/) and [Tensegrity](https://www.bfi.org/about-fuller/big-ideas/tensegrity/).
+6. *A Fuller Explanation*, chapter 11, [Jitterbug](https://future.buckyverse.org/read/a_fuller_explanation/a_fuller_explanationch11/).
