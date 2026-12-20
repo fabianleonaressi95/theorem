@@ -113,5 +113,7 @@ class T295FullerQ6Tests(unittest.TestCase):
             "OPEN; no geometry, constitutive law, or nonzero equilibrium stress fixed",
         )
         self.assertIn("OPEN", result["research_map"]["jitterbug"]["status"])
-        self.assertIn("not treated as an established physical anti-entropy law",
-                      result["epistemic_status"]["OPEN"][4])
+        self.assertIn(
+            "not treated as an established physical anti-entropy law",
+            result["research_map"]["syntropy"]["status"],
+        )
