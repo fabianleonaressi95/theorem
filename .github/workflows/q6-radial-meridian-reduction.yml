@@ -1,0 +1,25 @@
+name: Q6 exact radial meridian reduction
+on:
+  push:
+    branches: [research/q6-radial-meridian-reduction]
+    paths:
+      - "research/q6_radial_meridian_reduction/**"
+      - ".github/workflows/q6-radial-meridian-reduction.yml"
+  pull_request:
+    paths:
+      - "research/q6_radial_meridian_reduction/**"
+      - ".github/workflows/q6-radial-meridian-reduction.yml"
+jobs:
+  exact-radial-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact audit
+        working-directory: research/q6_radial_meridian_reduction
+        run: python q6_radial_meridian_reduction.py
+      - name: Run tests
+        working-directory: research/q6_radial_meridian_reduction
+        run: python -m unittest -v
