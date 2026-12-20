@@ -16,6 +16,8 @@ on:
       - "scripts/audit_t142_gray_panel_frame_transport.py"
       - "tests/test_t142_gray_panel_frame_transport.py"
       - "research/issue_398/t142_gray_full_panel_frame_transport.md"
+      - "research/issue_398/phase_to_gray_identifiability_and_calibration_protocol.md"
+      - "tests/test_issue398_phase_identifiability.py"
       - ".github/workflows/jitterbug-panel-frames.yml"
   pull_request:
     paths:
@@ -57,3 +59,5 @@ jobs:
         run: python scripts/audit_t142_gray_panel_frame_transport.py --ds 0.05
       - name: Run T142 Gray transport tests
         run: python -m unittest tests.test_t142_gray_panel_frame_transport -v
+      - name: Test phase-to-Gray identifiability boundary
+        run: python -m unittest tests.test_issue398_phase_identifiability -v
