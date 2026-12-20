@@ -11,7 +11,7 @@ BindGlobal("Q6REP007_Run", function()
   local g, elements, vectors, s, r, candidate, found, i, j,
         pointPermList, singerPerm, singerOrbit, pairPermLeftList,
         pairPermRightList, pairPermLeft, pairPermRight, productGroup,
-        mixedOrbit, pairIndex, decodePair, pS, pR, subgroup;
+        mixedOrbit, pairIndex, pS, pR, subgroup;
 
   g := GL(3,2);
   if Size(g) <> 168 then
@@ -74,14 +74,14 @@ BindGlobal("Q6REP007_Run", function()
     return (a - 1) * 7 + b;
   end;
 
-  decodePair := function(k)
-    return [QuoInt(k - 1, 7) + 1, ((k - 1) mod 7) + 1];
-  end;
-
-  pairPermLeftList := List([1..49], k ->
-    pairIndex(pS[decodePair(k)[1]], decodePair(k)[2]));
-  pairPermRightList := List([1..49], k ->
-    pairIndex(decodePair(k)[1], pR[decodePair(k)[2]]));
+  pairPermLeftList := [];
+  pairPermRightList := [];
+  for i in [1..7] do
+    for j in [1..7] do
+      Add(pairPermLeftList, pairIndex(pS[i], j));
+      Add(pairPermRightList, pairIndex(i, pR[j]));
+    od;
+  od;
   pairPermLeft := PermList(pairPermLeftList);
   pairPermRight := PermList(pairPermRightList);
 
