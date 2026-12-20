@@ -192,6 +192,46 @@ def jitterbug_audit(samples: int = 101) -> dict:
             "bar_pair_multiplicities": sorted(Counter(multiplicities.values()).items()),
         }
 
+    # Exact Q(sqrt(5)) arithmetic for the icosahedral checkpoint.
+    from fractions import Fraction
+
+    def q5_add(x, y):
+        return (x[0] + y[0], x[1] + y[1])
+
+    def q5_sub(x, y):
+        return (x[0] - y[0], x[1] - y[1])
+
+    def q5_mul(x, y):
+        return (x[0] * y[0] + 5 * x[1] * y[1],
+                x[0] * y[1] + x[1] * y[0])
+
+    def q5_square(x):
+        return q5_mul(x, x)
+
+    zero = (Fraction(0), Fraction(0))
+    one = (Fraction(1), Fraction(0))
+    half = (Fraction(1, 2), Fraction(0))
+    phi_half = (Fraction(1, 4), Fraction(1, 4))
+
+    ico_exact = []
+    for s, q in itertools.product((-1, 1), repeat=2):
+        ico_exact.append((zero, (s * half[0], s * half[1]),
+                          (q * phi_half[0], q * phi_half[1])))
+        ico_exact.append(((q * phi_half[0], q * phi_half[1]), zero,
+                          (s * half[0], s * half[1])))
+        ico_exact.append(((s * half[0], s * half[1]),
+                          (q * phi_half[0], q * phi_half[1]), zero))
+
+    exact_ico_unit_pairs = 0
+    for i, p in enumerate(ico_exact):
+        for q in ico_exact[i + 1:]:
+            d2 = zero
+            for x, y in zip(p, q):
+                d = q5_sub(x, y)
+                d2 = q5_add(d2, q5_square(d))
+            if d2 == one:
+                exact_ico_unit_pairs += 1
+
     # Icosahedral checkpoint: a=1/2, b=phi/2.
     target_u = (1.0 + phi) / 2.0
     target_v = (1.0 - phi) / 2.0
@@ -245,14 +285,14 @@ def jitterbug_audit(samples: int = 101) -> dict:
             "vector_equilibrium": start,
             "icosahedral": {
                 **middle,
-                "all_pairs_at_unit_distance": all_ico_unit_pairs,
+                "all_pairs_at_unit_distance": all_ico_unit_pairs,\n                "all_pairs_at_unit_distance_exact_Qsqrt5": exact_ico_unit_pairs,
                 "expected_icosahedron_edges": 30,
             },
             "octahedral": end,
         },
         "conclusion": {
             "constant_bar_length_along_analytic_family": True,
-            "icosahedron_checkpoint_has_30_unit_pairs": all_ico_unit_pairs == 30,
+            "icosahedron_checkpoint_has_30_unit_pairs": all_ico_unit_pairs == 30,\n            "icosahedron_exact_Qsqrt5_edge_count_is_30": exact_ico_unit_pairs == 30,
             "octahedron_endpoint_has_6_geometric_vertices": end["geometric_vertices"] == 6,
             "octahedron_edges_are_doubled": end["unique_bar_pairs"] == 12
                 and end["bar_pair_multiplicities"] == [(2, 12)],
@@ -356,7 +396,7 @@ if __name__ == "__main__":
     q6_lift = q6_jitterbug_lift_audit()
     assert jitterbug["framework_bars"]["count"] == 24
     assert jitterbug["conclusion"]["constant_bar_length_along_analytic_family"]
-    assert jitterbug["conclusion"]["icosahedron_checkpoint_has_30_unit_pairs"]
+    assert jitterbug["conclusion"]["icosahedron_checkpoint_has_30_unit_pairs"]\n    assert jitterbug["conclusion"]["icosahedron_exact_Qsqrt5_edge_count_is_30"]
     assert jitterbug["conclusion"]["octahedron_edges_are_doubled"]
     assert q6_lift["obstruction_and_resolution"]["direct_1_skeleton_embedding_impossible"]
     assert q6_lift["obstruction_and_resolution"]["2_skeleton_diagonal_embedding_exists"]
