@@ -55,6 +55,29 @@ basis of the six-dimensional interior socle or explicit multiplication
 matrices. The displayed Vandermonde l.s.o.p. is exact, but its membership
 in the open-dense set of reductions in Theorem 9.2 is not established.
 
+
+## Exact computation added (execution pending)
+
+The repository now contains
+`scripts/audits/q6_torus_lefschetz_exact_witness.py`. It builds the
+degree-1, degree-2 and degree-3 face-monomial bases, forms the exact
+relation matrices for the fixed Vandermonde l.s.o.p., computes the
+pairing \(A^1\times A^2\to A^3\), identifies the degree-2 interior
+socle as its right kernel, and searches for a rational linear form
+\(\ell\) with both \(\det Q_\ell\ne0\) and
+\(\deg(\ell^3)\ne0\). Here \(Q_\ell=(\deg(x_i x_j\ell))\)
+is the 4-by-4 matrix representing \(\ell:B^1\to B^2\) under the
+perfect pairing.
+
+The script writes
+`audits/Q6_TORUS_LEFSCHETZ_EXACT_WITNESS.json` with the exact socle
+basis, witness coefficients, matrix and determinants. A dedicated
+GitHub Actions workflow installs SymPy and runs the script. At this
+revision the workflow execution has not yet been observed; therefore
+the matrix, witness and determinant are **NOT YET CERTIFIED**. The
+script's assertions encode the expected dimensions as checks, not as
+already obtained results.
+
 A candidate Lefschetz class is a generic linear form
 \[
 \ell=\sum_{i=0}^6 t_i x_i.
@@ -65,7 +88,7 @@ arbitrary coefficient choice works. For d=3 the maps to investigate are
 \ell^3:B^0(\Delta)\longrightarrow B^3(\Delta),\qquad
 \ell:B^1(\Delta)\longrightarrow B^2(\Delta).
 \]
-The source/target dimensions are 1→1 and 4→4. Explicit multiplication matrices and ranks for the displayed fixed l.s.o.p. remain uncomputed.
+The source/target dimensions are 1→1 and 4→4. An exact-rational computation script and CI workflow have now been added; their execution result is pending.
 
 **Geometric hypothesis caveat.** The combinatorial triangulation and
 the l.s.o.p. check do not by themselves certify every realization
