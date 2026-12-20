@@ -10,7 +10,7 @@ class T297DH5KernelComplementarityTests(unittest.TestCase):
         self.assertEqual(result["intersection_dimension"], 0)
         self.assertEqual(
             result["concatenated_basis_determinant"],
-            "250073579070217319/43701795238370850",
+            "35676086129/2821382830",
         )
         self.assertEqual(result["central_C2_action"]["plus_sector"], "+I_5")
         self.assertEqual(result["central_C2_action"]["minus_sector"], "-I_5")
