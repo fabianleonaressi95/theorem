@@ -1,0 +1,22 @@
+name: T281 H3-Q6 full commutant and center
+on:
+  push:
+    paths:
+      - "audits/t281_h3_q6_full_commutant_center.py"
+      - "tests/test_t281_h3_q6_full_commutant_center.py"
+      - ".github/workflows/t281-h3-q6-full-commutant-center.yml"
+  pull_request:
+    paths:
+      - "audits/t281_h3_q6_full_commutant_center.py"
+      - "tests/test_t281_h3_q6_full_commutant_center.py"
+      - ".github/workflows/t281-h3-q6-full-commutant-center.yml"
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m audits.t281_h3_q6_full_commutant_center
+      - run: python -m unittest tests.test_t281_h3_q6_full_commutant_center -v
