@@ -19,7 +19,18 @@ The angle between adjacent moving triangular panels is constant:
 \sin(\varphi/2)=\sqrt{2/3},\qquad
 \cos\varphi=-1/3.
 ]
-This is **not** a golden-ratio cosine.
+This constant panel-to-panel dihedral cosine is rational and does **not** contain the golden ratio. But Stachel also defines a different angle, the rotation \\(\\tau(t)\\) of each inscribed triangle relative to its original octahedral face:
+\\[
+\\sin\\tau=\\frac{t\\sqrt3}{2\\sqrt{3t^2-3t+1}},\\qquad
+\\cos\\tau=\\frac{2-3t}{2\\sqrt{3t^2-3t+1}}.
+\\]
+At the golden-section parameters, this second cosine does contain the golden-field data:
+\\[
+t=1/\\Phi:\quad \\cos^2\\tau=\\frac{7-3\\sqrt5}{16},
+\\qquad
+t=1/\\Phi^2:\quad \\cos\\tau=\\frac{\\sqrt{10}}4.
+\\]
+So the precise distinction is: \\(\\cos\\varphi=-1/3\\) is the fixed hinge-panel dihedral; \\(\\cos\\tau(t)\\) is the golden-parameter-dependent face-rotation cosine. This is the cosine/section-golden link that must be retained in the synthesis.
 
 The golden-section values
 [
