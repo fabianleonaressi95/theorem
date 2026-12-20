@@ -1,32 +1,37 @@
 """T290: normalized partial heat-trace shape comparison, Q6 vs compact D5-IV.
 
-This deliberately compares four five-dimensional finite blocks separately
-with the first five radial D5-IV modes. Spectra are affinely normalized
-(min -> 0, max -> 1), so the resulting heat traces compare shape only.
-No operator identification, common physical scale, or full heat trace is
-claimed. D5 values are finite-mesh FEM approximations.
+The Q6 degree-five blocks use the augmentation basis e_i-e_6, which is
+not Euclidean-orthonormal. Their invariant Gram matrix is G=I+11^T.
+We therefore solve (G B)v=lambda Gv, after checking G B is symmetric.
 """
 from __future__ import annotations
 
 import json
-import math
 import numpy as np
+from scipy.linalg import eigvalsh
 
 from audits.t279bis_dh5_cartan_restriction import audit as t279bis_audit
 from audits.t284_h3_q6_noncentral_fourier_blocks import audit as t284_audit
 from audits.t289_d5iv_compact_fem_crosswalk import audit as t289_audit
 
-
 TAUS = (0.25, 0.5, 1.0, 2.0, 4.0)
 
 
-def symmetric_eigenvalues(matrix, label):
-    a = np.asarray(matrix, dtype=float)
-    if a.ndim != 2 or a.shape[0] != a.shape[1]:
-        raise AssertionError(f"{label}: expected a square matrix")
-    if not np.allclose(a, a.T, rtol=0.0, atol=1e-10):
-        raise AssertionError(f"{label}: matrix is not symmetric")
-    return np.linalg.eigvalsh(a)
+def augmentation_gram(degree=5):
+    # Basis vectors e_i-e_(degree+1) in the sum-zero subspace.
+    return np.eye(degree) + np.ones((degree, degree))
+
+
+def q6_selfadjoint_eigenvalues(matrix, label):
+    b = np.asarray(matrix, dtype=float)
+    if b.shape != (5, 5):
+        raise AssertionError(f"{label}: expected a 5x5 matrix")
+    gram = augmentation_gram(5)
+    weighted = gram @ b
+    if not np.allclose(weighted, weighted.T, rtol=0.0, atol=1e-8):
+        raise AssertionError(f"{label}: G B is not symmetric in the augmentation metric")
+    values = eigvalsh(weighted, gram, check_finite=True)
+    return values, gram
 
 
 def normalize_spectrum(values, label):
@@ -46,7 +51,7 @@ def normalize_spectrum(values, label):
     }
 
 
-def partial_heat_trace(normalized, taus=TAUS):
+def partial_heat_trace(normalized):
     lam = np.asarray(normalized, dtype=float)
     return [
         {
@@ -54,16 +59,32 @@ def partial_heat_trace(normalized, taus=TAUS):
             "trace": float(np.exp(-t * lam).sum()),
             "normalized_trace": float(np.exp(-t * lam).mean()),
         }
-        for t in taus
+        for t in TAUS
     ]
 
 
-def block_record(matrix, label, provenance):
-    vals = symmetric_eigenvalues(matrix, label)
-    spec = normalize_spectrum(vals, label)
-    spec["label"] = label
-    spec["provenance"] = provenance
-    spec["partial_heat_trace"] = partial_heat_trace(spec["normalized_eigenvalues"])
+def q6_block_record(matrix, label, provenance):
+    values, gram = q6_selfadjoint_eigenvalues(matrix, label)
+    spec = normalize_spectrum(values, label)
+    spec.update({
+        "label": label,
+        "provenance": provenance,
+        "inner_product": "augmentation Gram matrix G=I_5+11^T",
+        "eigenproblem": "(G B)v=lambda Gv",
+        "gram_matrix": gram.astype(int).tolist(),
+        "partial_heat_trace": partial_heat_trace(spec["normalized_eigenvalues"]),
+    })
+    return spec
+
+
+def d5_values_record(values, label, provenance):
+    spec = normalize_spectrum(values, label)
+    spec.update({
+        "label": label,
+        "provenance": provenance,
+        "inner_product": "weighted FEM mass matrix already incorporated in T289 generalized eigenproblem",
+        "partial_heat_trace": partial_heat_trace(spec["normalized_eigenvalues"]),
+    })
     return spec
 
 
@@ -83,24 +104,21 @@ def audit():
 
     records = {}
     for sign in ("+", "-"):
-        records[f"Q6_DH_C2_{sign}"] = block_record(
+        records[f"Q6_DH_C2_{sign}"] = q6_block_record(
             dh_blocks[sign], f"Q6 Davenport-Heilbronn, C2={sign}",
             "T279-bis exact 5x5 Fourier block; raw integer convention, class-average denominator 90",
         )
-        records[f"Q6_T280_face_C2_{sign}"] = block_record(
+        records[f"Q6_T280_face_C2_{sign}"] = q6_block_record(
             face_blocks[sign], f"Q6 T280 face energy, C2={sign}",
             "T284 exact 5x5 Fourier block of T=T^T D2^T D2 T",
         )
 
     for row in d5["refinement_T1"]:
-        records[f"D5IV_T1_{row['nr']}x{row['ntheta']}"] = block_record(
+        records[f"D5IV_T1_{row['nr']}x{row['ntheta']}"] = d5_values_record(
             row["eigenvalues"], f"D5-IV radial FEM {row['nr']}x{row['ntheta']}",
             "T289 first five numerical eigenvalues at truncation radius T=1",
         )
 
-    # Compare heat-trace curves only at matching tau values. Report max
-    # absolute discrepancy from each Q6 block to each D5 mesh; do not rank
-    # or fit sectors and do not infer an operator map.
     comparisons = []
     for qname in ("Q6_DH_C2_+", "Q6_DH_C2_-",
                   "Q6_T280_face_C2_+", "Q6_T280_face_C2_-"):
@@ -118,7 +136,6 @@ def audit():
                 "gaps_by_tau": [float(x) for x in diffs],
             })
 
-    # The finite-dimensional T279-bis noncommutation is retained explicitly.
     noncommuting = {
         row["C2_sign"]: row["commutator_first_nonzero"]
         for row in dh["fourier_blocks"]
@@ -131,6 +148,7 @@ def audit():
         "tau_grid": list(TAUS),
         "normalization": "For each five-value spectrum independently: (lambda-min)/(max-min); shape comparison only",
         "heat_trace": "Tr_5(exp(-tau * Lambda_normalized)); partial D5 trace uses only first five computed radial modes",
+        "q6_basis_metric": "G=I_5+11^T for the e_i-e_6 augmentation basis; generalized self-adjoint eigenproblem (G B)v=lambda Gv",
         "spectra": records,
         "comparisons": comparisons,
         "preserved_noncommutation": {
@@ -145,6 +163,7 @@ def audit():
         ],
         "epistemic_status": {
             "Q6_finite_block_matrices": "EXACT_CERTIFICATE inherited from T279-bis/T284",
+            "Q6_block_spectrum": "NUMERIC generalized self-adjoint diagonalization in the exact invariant Gram metric",
             "D5_radial_spectrum": "NUMERIC inherited from T289",
             "normalized_partial_heat_traces": "NUMERIC",
             "spectral_equivalence": "OPEN",
