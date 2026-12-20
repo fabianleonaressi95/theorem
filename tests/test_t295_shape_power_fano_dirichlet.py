@@ -3,10 +3,13 @@ import unittest
 from audits.t295_shape_power_fano_dirichlet import (
     audit,
     convergence_operator_audit,
+    diagonal_gl3_orbits,
     fano_incidence,
+    gl3_2_elements,
     matmul,
     q6_edges,
     q6_states,
+    swap_module_audit,
     wedge_dirichlet_energy,
 )
 
@@ -17,9 +20,7 @@ class T295ShapePowerAuditTests(unittest.TestCase):
         self.assertEqual([sum(row) for row in n], [3] * 7)
         nt = [list(col) for col in zip(*n)]
         self.assertEqual([sum(nt[i]) for i in range(7)], [3] * 7)
-        gram = matmul(n, nt)
-        expected = [[2 + int(i == j) for j in range(7)] for i in range(7)]
-        self.assertEqual(gram, expected)
+        self.assertEqual(matmul(n, nt), [[2 + int(i == j) for j in range(7)] for i in range(7)])
 
     def test_heawood_counts(self):
         n = fano_incidence()
@@ -30,11 +31,13 @@ class T295ShapePowerAuditTests(unittest.TestCase):
         states = q6_states()
         self.assertEqual(len(states), 64)
         self.assertEqual(len(q6_edges(states)), 192)
-        left = sum(1 for a, b in states if a != 0 and b == 0)
-        right = sum(1 for a, b in states if a == 0 and b != 0)
-        mixed = sum(1 for a, b in states if a != 0 and b != 0)
-        origin = sum(1 for a, b in states if a == 0 and b == 0)
-        self.assertEqual([origin, left, right, mixed], [1, 7, 7, 49])
+        sizes = [
+            sum(1 for a, b in states if a == 0 and b == 0),
+            sum(1 for a, b in states if a != 0 and b == 0),
+            sum(1 for a, b in states if a == 0 and b != 0),
+            sum(1 for a, b in states if a != 0 and b != 0),
+        ]
+        self.assertEqual(sizes, [1, 7, 7, 49])
 
     def test_wedge_energy_angle_scaling(self):
         e1 = wedge_dirichlet_energy(2.0, 3.0, 0.5, 0.1, 1.0)
@@ -56,15 +59,34 @@ class T295ShapePowerAuditTests(unittest.TestCase):
         self.assertTrue(result["Q6_laplacian_swap_invariant"])
         self.assertTrue(result["Fano_overlay_swap_invariant"])
         self.assertTrue(result["combined_operator_swap_invariant"])
-        self.assertEqual(result["swap_even_dimension"], 36)
-        self.assertEqual(result["swap_odd_dimension"], 28)
 
-    def test_integrated_audit_labels_open_claims(self):
+    def test_gl3_2_and_diagonal_orbits(self):
+        self.assertEqual(len(gl3_2_elements()), 168)
+        self.assertEqual(
+            sorted(len(orbit) for orbit in diagonal_gl3_orbits(q6_states())),
+            [1, 7, 7, 7, 42],
+        )
+
+    def test_swap_module_characteristic_zero_and_two(self):
+        result = swap_module_audit()
+        self.assertEqual(result["swap_on_64_states"]["fixed_basis_states"], 8)
+        self.assertEqual(result["swap_on_64_states"]["transposition_pairs"], 28)
+        self.assertEqual(result["swap_on_64_states"]["characteristic_zero_plus_dimension"], 36)
+        self.assertEqual(result["swap_on_64_states"]["characteristic_zero_minus_dimension"], 28)
+        self.assertEqual(result["swap_on_64_states"]["characteristic_two_kernel_dimension"], 36)
+        self.assertEqual(result["swap_on_64_states"]["characteristic_two_image_dimension"], 28)
+        self.assertEqual(result["swap_on_diagonal_orbits"]["invariants_in_plus_module"], 4)
+        self.assertEqual(result["swap_on_diagonal_orbits"]["invariants_in_minus_module"], 1)
+        self.assertEqual(result["product_group_orbits"]["sizes"], [1, 7, 7, 49])
+        self.assertFalse(result["relation_to_existing_GAP_module"]["same_36_as_characteristic_zero_swap_plus"])
+
+    def test_integrated_audit_epistemic_labels(self):
         result = audit()
         self.assertTrue(result["fano"]["NNt_equals_2I_plus_J"])
-        self.assertTrue(result["q6"]["left_right_exchange_is_involution"])
+        self.assertEqual(result["swap_representation"]["GL3_2_order"], 168)
         self.assertIn("any ether/vortex interpretation", result["epistemic_status"]["OPEN"])
-        self.assertIn("gamma=gamma0/theta", " ".join(result["epistemic_status"]["MODEL_DEPENDENT"]))
+        self.assertIn("a Cartan Lie-algebra interpretation for the finite GL(3,2) action",
+                      result["epistemic_status"]["OPEN"])
 
 
 if __name__ == "__main__":
