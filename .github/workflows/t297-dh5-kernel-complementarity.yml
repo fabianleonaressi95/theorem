@@ -18,5 +18,10 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install sympy numpy
-      - run: python -m audits.t297_dh5_kernel_complementarity
+      - run: python -m audits.t297_dh5_kernel_complementarity > t297_dh5_kernel_complementarity.json
       - run: python -m unittest tests.test_t297_dh5_kernel_complementarity -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: t297-exact-complementarity-report
+          path: t297_dh5_kernel_complementarity.json
+          if-no-files-found: error
