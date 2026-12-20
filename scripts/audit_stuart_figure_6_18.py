@@ -47,7 +47,8 @@ def audit():
 
     events = payload["figure_phase_events"]
     assert [event["panel"] for event in events] == ["a", "d", "e", "g", "h", "l"]
-    assert events[1]["solid"] is None
+    assert events[1]["solid"] == "icosahedron"
+    assert events[1]["source_status"] == "PROSE_IDENTIFIES_AS_3_5"
     assert events[3]["face_event"]["count"] == 8
     assert events[4]["face_event"]["count"] == 6
     assert payload["transition_model"]["ordinary_chain_map_claimed"] is False
