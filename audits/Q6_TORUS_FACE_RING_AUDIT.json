@@ -1,0 +1,42 @@
+{
+  "object": "Csaszar 7-vertex torus triangulation",
+  "status": "EXACT_COMBINATORIAL_SCRIPT_ADDED_NOT_YET_EXECUTED",
+  "counts": {
+    "vertices": 7,
+    "edges": 21,
+    "triangles": 14,
+    "vertex_links": "7 connected 6-cycles",
+    "minimal_nonface_triples": 21,
+    "euler_characteristic": 0
+  },
+  "face_ring": {
+    "presentation": "k[x0,...,x6]/I_Delta",
+    "minimal_generators": "21 squarefree cubic monomials",
+    "krull_dimension": 3,
+    "h_vector": [
+      1,
+      4,
+      10,
+      -1
+    ]
+  },
+  "adiprasito": {
+    "theorem": "9.2",
+    "d": 3,
+    "k": [
+      0,
+      1
+    ],
+    "status": "FRAMEWORK_ONLY"
+  },
+  "open": [
+    "explicit Artinian/socle reduction",
+    "Lefschetz element and ranks",
+    "comparison with Q6 quotient 6+6+6+6+36"
+  ],
+  "not_claimed": [
+    "Lefschetz isomorphism computed",
+    "face ring isomorphic to Q6 quotient",
+    "optical realization"
+  ]
+}
