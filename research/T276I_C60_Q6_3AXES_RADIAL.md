@@ -1,6 +1,6 @@
-# T276-I — C60/Q6: three diagonal axes and one radial zero label
+# T276-I — C60/Q6: three diagonal axes, radial zero label, and golden-section cosine
 
-**Status:** exact combinatorial audit of the label partition; geometric interpretation conditional on a chosen spherical frame; C60/Q6 graph and operator intertwiners remain open/obstructed as stated below.
+**Status:** exact combinatorial audit of the label partition; exact Stachel golden-parameter identities recovered from T276-E; geometric interpretation conditional on a chosen spherical frame; C60/Q6 graph and operator intertwiners remain open/obstructed as stated below.
 
 ## 1. Recovering the actual prior construction
 
@@ -83,7 +83,96 @@ The rotational icosahedral group \(I\cong A_5\) acts regularly on the 60 C60 ver
 
 It cannot preserve graph adjacency when the target is the raw Q6 Hamming graph: C60 contains pentagonal 5-cycles, while Q6 is bipartite. This is a graph-theoretic obstruction, not an obstruction to a set bijection or to a different weighted/incidence operator.
 
-## 6. Reproducibility
+## 6. Recovered golden-section factor in Stachel's cosine
+
+This is the exact cosine observation already audited in T276-E / PR #1617. The key distinction is between two different angles in Stachel's Jitterbug motion.
+
+For the edge-division parameter \(t\), put
+
+\[
+\ell(t)=\sqrt{3t^2-3t+1}.
+\]
+
+Stachel's face-rotation angle \(\tau(t)\), measured between a moving equilateral panel and its original octahedral face, satisfies
+
+\[
+\sin\tau(t)=\frac{t\sqrt3}{2\ell(t)},\qquad
+\boxed{\cos\tau(t)=\frac{2-3t}{2\ell(t)}}.
+\]
+
+At the two golden-section parameters
+
+\[
+t=\frac1\Phi=\frac{\sqrt5-1}{2},
+\qquad
+t=\frac1{\Phi^2}=\frac{3-\sqrt5}{2},
+\qquad
+\Phi=\frac{1+\sqrt5}{2},
+\]
+
+the exact evaluations are
+
+\[
+\boxed{
+t=\frac1\Phi:
+\quad \cos^2\tau=\frac{7-3\sqrt5}{16}
+}
+\]
+
+and
+
+\[
+\boxed{
+t=\frac1{\Phi^2}:
+\quad \cos\tau=\frac{\sqrt{10}}4.
+}
+\]
+
+The first identity is deliberately stated for \(\cos^2\tau\), avoiding an unnecessary sign ambiguity. With Stachel's parameter convention \(0<t<1\), the cosine itself is positive at both displayed golden landmarks.
+
+**Do not confuse this with the fixed dihedral angle** \(\varphi\) between adjacent moving triangular panels:
+
+\[
+\tan(\varphi/2)=\sqrt2,\qquad
+\sin(\varphi/2)=\sqrt{2/3},\qquad
+\boxed{\cos\varphi=-\frac13}.
+\]
+
+Thus the golden field enters the *parameter-dependent face-rotation cosine* \(\cos\tau(t)\), while the panel-to-panel dihedral cosine remains the rational constant \(-1/3\). These angles have different geometric definitions.
+
+There is a second, independent golden-ratio identity in the Coxeter–Stott vertex family. The nonzero coordinate magnitudes are \(t\) and \(1-t\), so the positive shape ratio is
+
+\[
+s_{\rm shape}(t)=\frac{\max(t,1-t)}{\min(t,1-t)}.
+\]
+
+At \(t=1/\Phi\) or \(1/\Phi^2\),
+
+\[
+\boxed{s_{\rm shape}=\Phi.}
+\]
+
+At \(t=1/2\), this ratio is 1 (cuboctahedral landmark); at \(t=1/3\) or \(2/3\), it is 2 (Jessen vertex-shape landmark). The two golden parameters therefore select the regular-icosahedral shape in this family.
+
+A familiar pentagonal chord identity expresses the same number in angular form:
+
+\[
+\boxed{\Phi=2\cos(\pi/5)}.
+\]
+
+This follows from the regular-pentagon diagonal/side ratio. It is a useful bridge between the pentagonal geometry and the golden field, but it is not by itself a derivation of Stachel's \(\tau\)-formula; that derivation comes from the moving-panel coordinates above.
+
+### What this does and does not establish
+
+- **EXACT:** the Stachel cosine formula and its two golden-parameter evaluations.
+- **EXACT:** the Coxeter–Stott shape ratio equals \(\Phi\) at the same two parameter values.
+- **EXACT:** the fixed panel dihedral has cosine \(-1/3\), independent of \(t\).
+- **OPEN:** a direct operator intertwiner connecting this angle/cosine to the Q6 60-state residual representation.
+- **OPEN:** a proof that the full completed Jessen polyhedron is reached by the same rigid-panel mechanism; the exact vertex-set match is not a complete mechanism proof.
+
+Primary source: H. Stachel, “The HEUREKA-Polyhedron” (1991), pp. 448–450, [author's PDF](https://www.geometrie.tuwien.ac.at/stachel/060_Heureka.pdf). The exact parameter and vertex-set checks are recorded in [PR #1617](https://github.com/fabianleonaressi95/theorem/pull/1617).
+
+## 7. Reproducibility
 
 Run:
 
@@ -94,7 +183,7 @@ python -m unittest tests.test_t276i_c60_q6_3axes_radial -v
 
 The audit writes `research/T276I_C60_Q6_3AXES_RADIAL_AUDIT.json`.
 
-## 7. Epistemic ledger
+## 8. Epistemic ledger
 
 | Claim | Status |
 |---|---|
@@ -106,11 +195,14 @@ The audit writes `research/T276I_C60_Q6_3AXES_RADIAL_AUDIT.json`.
 | Zero label equals Laplacian null eigenvector | **FALSE CATEGORY IDENTIFICATION** |
 | C60-to-residual-label graph embedding preserving Hamming adjacency | **IMPOSSIBLE** |
 | C60-to-residual-label set bijection/intertwiner | **OPEN** |
+| Stachel golden-parameter cosine identities | **EXACT** |
+| Golden cosine to Q6 operator intertwiner | **OPEN** |
 | Full A5 or complement equivariance of this 3+1 partition | **NOT ESTABLISHED**; complement does not preserve it |
 
 ## References
 
 - Internal primary source: `research/C60-Q6-KINEMATIC-001.md`, connected to issue #1332.
+- H. Stachel, “The HEUREKA-Polyhedron” (1991), pp. 448–450, [author's PDF](https://www.geometrie.tuwien.ac.at/stachel/060_Heureka.pdf).
 - H. S. M. Coxeter, *Regular Polytopes*, Dover.
 - M. S. Dresselhaus, G. Dresselhaus, P. C. Eklund, *Science of Fullerenes and Carbon Nanotubes*, Academic Press (1996).
 - H. H. Abu Bakar, *Icosahedral symmetry and its application to possible models of the fullerene molecule C60* (1993).
