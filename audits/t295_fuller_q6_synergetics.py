@@ -236,7 +236,7 @@ def jitterbug_audit(samples: int = 101) -> dict:
         },
         "framework_bars": {
             "count": len(rods),
-            "edge_families": ["A(s,t)-B(u,t)", "A(s,t)-C(w,s)", "B(u,v)-C(u,q)"],
+            "edge_families": ["A(s,t)-B(t,u)", "A(s,t)-C(w,s)", "B(u,v)-C(v,q)"],
             "squared_length_identity": "Each bar has squared length a^2+b^2+(a-b)^2=1.",
             "sample_count": samples + 1,
             "maximum_sampled_squared_length_error": max_error,
@@ -277,7 +277,7 @@ def q6_jitterbug_lift_audit() -> dict:
     for s, t, w in itertools.product(signs, repeat=3):
         edges.add(tuple(sorted((("A", s, t), ("C", w, s)))))
     for u, v, q in itertools.product(signs, repeat=3):
-        edges.add(tuple(sorted((("B", u, v), ("C", v, q))))
+        edges.add(tuple(sorted((("B", u, v), ("C", v, q)))))
 
     # Deterministic injective placement into the 32 even-parity vertices of Q6.
     code = {
