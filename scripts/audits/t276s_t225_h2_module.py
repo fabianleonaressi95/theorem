@@ -3,6 +3,8 @@ from __future__ import annotations
 import argparse, json
 from fractions import Fraction
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from audits.q6_t225_relative_homology import build_relative_boundaries
 
 N = 6
@@ -151,13 +153,13 @@ def write_gap(path,result):
             lines.append("    ["+",".join(str(int(x)%2) for x in row)+"],")
         lines.append("  ]"+("," if i<len(GENERATORS)-1 else ""))
     lines.append("];")
-    Path(path).write_text("\\n".join(lines)+"\\n",encoding="utf-8")
+    Path(path).write_text("\n".join(lines)+"\n",encoding="utf-8")
 
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--json",dest="json_path"); p.add_argument("--gap",dest="gap_path")
     a=p.parse_args(); result=audit()
-    if a.json_path: Path(a.json_path).write_text(json.dumps(result,indent=2)+"\\n",encoding="utf-8")
+    if a.json_path: Path(a.json_path).write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
     if a.gap_path: write_gap(a.gap_path,result)
     if not a.json_path and not a.gap_path:
         print(json.dumps({k:v for k,v in result.items() if k!="H2_generators"},indent=2))
