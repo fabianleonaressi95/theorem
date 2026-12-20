@@ -60,6 +60,21 @@ Williams further describes a second sequence beginning at the cube:
 \]
 with the vertices of six square faces connected by edges that themselves rotate and translate along their axes. Because the OCR is imperfect, the endpoint notation and diagrams should be checked visually before this second sequence is promoted to a formal test case.
 
+## 4a. Combinatorial stage inventory for Figure 6-18
+
+The figure labels and Williams's prose support the following standard stage inventories. These are exact combinatorial invariants of the named solids, not a reconstruction of the moving face correspondences:
+
+| Stage | Panels identified in text/caption | \\(V,E,F\\) | Face inventory | Vertex degree | \\(V-E+F\\) |
+|---|---|---:|---|---:|---:|
+| Octahedron \\(\\{3,4\\}\\) | a | (6,12,8) | 8 triangles | 4 | 2 |
+| Icosahedron \\(\\{3,5\\}\\) | d,e | (12,30,20) | 20 triangles | 5 | 2 |
+| Cuboctahedron \\((3.4)^2\\) | g,h | (12,24,14) | 8 triangles, 6 squares | 4 | 2 |
+| Cube \\(\\{4,3\\}\\) | l | (8,12,6) | 6 squares | 3 | 2 |
+
+For every stage, the face-edge incidence count equals \\(2E\\): respectively 24, 60, 48, and 24. This is a consistency check on the standard closed polyhedral surfaces. The machine-readable inventory and its regression checks are in data/stuart_figure_6_18_stage_inventory.json, scripts/audit_stuart_figure_6_18.py, and tests/test_stuart_figure_6_18.py.
+
+**Limit:** the f-vectors and face-size inventories do not encode which face is connected to which vertex or edge. They therefore do not determine the transition maps.
+
 ## 5. What can and cannot be formalised now
 
 For each fixed stage \(X_j\), define its incidence complex
