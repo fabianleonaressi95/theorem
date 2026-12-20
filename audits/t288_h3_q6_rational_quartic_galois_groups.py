@@ -56,8 +56,14 @@ def audit():
 
     records = []
     for block in spectral["blocks"]:
-        if block["coefficient_field"] != "Q":
+        # T286 labels coefficient fields implicitly by construction: its
+        # four rational blocks have dimensions 4 and 5, while the four
+        # Q(sqrt(5)) blocks have dimension 3. Do not expect a field key
+        # that T286 does not serialize.
+        if block["dimension"] == 3:
             continue
+        if block["dimension"] not in (4, 5):
+            raise AssertionError(f"unexpected T286 block dimension: {block['dimension']}")
         sturm_record = sturm_by_label[block["label"]]
         if not sturm_record["squarefree"]:
             raise AssertionError(f"{block['label']}: T287 did not certify square-freeness")
