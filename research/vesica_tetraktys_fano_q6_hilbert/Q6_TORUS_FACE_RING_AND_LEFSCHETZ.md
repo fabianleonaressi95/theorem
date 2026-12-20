@@ -23,7 +23,7 @@ The negative final entry matters: do not silently treat this torus face ring as 
 
 ## 3. Adiprasito Theorem 9.2: scope
 
-For a 2-dimensional rational triangulated manifold, the theorem's dimension parameter is d=3, with relevant indices k=0,1. This identifies a framework to investigate generic Lefschetz maps after the required reduction data are specified. This audit does not choose an Artinian/socle reduction or a Lefschetz element, and computes no Lefschetz isomorphism.
+For a 2-dimensional rational triangulated manifold, the theorem's dimension parameter is d=3, with relevant indices k=0,1. The Artinian reduction and interior-socle quotient have graded dimensions derived in Section 4. The generic Lefschetz theorem concerns an open-dense set of reductions and linear forms; it does not by itself certify the displayed fixed parameter matrix or a specific Lefschetz element.
 
 ## 4. Interior socle and quotient B
 
