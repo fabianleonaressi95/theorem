@@ -177,7 +177,7 @@ The exchange \(S(a,b)=(b,a)\), after identifying vectors and covectors by the ch
 \[
 g\longmapsto g^{-T}.
 \]
-The fixed subgroup is
+Thus the swap eigenspaces are invariant under the fixed subgroup, but not generally under the full contragredient \(GL(3,2)\) action. The fixed subgroup is
 \[
 \{g\in GL(3,2):g=g^{-T}\}=O(3,2)\cong S_3,
 \]
