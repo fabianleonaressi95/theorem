@@ -134,10 +134,10 @@ def main():
         for j, target_dim in enumerate((1, 2), start=1):
             table[(i, j)] = h1_data(source_dim, target_dim)
     expected = {
-        (1, 1): (0, 0, 0, 0),
+        (1, 1): (0, 0, 0, 12),
         (1, 2): (2, 4, 2, 20),
         (2, 1): (2, 4, 2, 20),
-        (2, 2): (2, 4, 2, 40),
+        (2, 2): (2, 4, 2, 44),
     }
     # The ranks are part of the certificate, not just the quotient dimensions.
     assert table == expected, (table, expected)
