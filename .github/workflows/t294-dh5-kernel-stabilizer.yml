@@ -5,7 +5,7 @@ on:
       - research/t294-dh5-kernel-stabilizer
   pull_request:
     branches:
-      - research/t291-exact-dh5-characteristic-polynomials
+      - research/t293-dh5-kernel-a5-invariance
     paths:
       - audits/t294_dh5_kernel_stabilizer.py
       - tests/test_t294_dh5_kernel_stabilizer.py
