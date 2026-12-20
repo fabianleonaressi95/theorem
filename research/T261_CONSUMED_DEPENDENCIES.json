@@ -1,0 +1,224 @@
+{
+  "all_exit_zero": true,
+  "certificate": "t261_consumed_dependencies",
+  "results": [
+    {
+      "exit_code": 0,
+      "markers_found": [
+        "EXACT_EMBEDDING_INTERTWINER=PASS",
+        "T_hex=E*M_kappa*E^{-1}"
+      ],
+      "markers_missing": [],
+      "name": "vesica_eisenstein_c6_kappa7",
+      "path": "audits/vesica_eisenstein_c6_kappa7_bridge.py",
+      "tail": [
+        "trace_metric_det=4148928; positive_definite=True",
+        "Q[C6]_isotypic_dimensions=1+1+2(Phi6)+2(Phi3)",
+        "Eisenstein_Phi6_action=rotation_60_degrees; ROT^3=-I",
+        "kappa_self_adjoint=True; S*M_kappa*S=-M_kappa",
+        "parity_blocks_rank=3,3; Vesica_to_opposite_sector_rank=2",
+        "EXACT_EMBEDDING_INTERTWINER=PASS",
+        "T_hex=E*M_kappa*E^{-1}=diag(sigma^j(kappa)), j=0..5",
+        "embedding_eigenvalues=0.665181890014943623, 0.495727255167483870, -15.7579119029673554, -0.665181890014943623, -0.495727255167483870, 15.7579119029673554"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "markers_found": [
+        "Q6 edges: 3 + 3 + 9 + 9 + 21 + 21 + 126 = 192",
+        "LIMIT: no q=7 Davenport"
+      ],
+      "markers_missing": [],
+      "name": "q6_49_davenport_heilbronn_sqrt7",
+      "path": "scripts/audit_q6_49_davenport_heilbronn_sqrt7.py",
+      "tail": [
+        "Q6 partition: 1 + 7 + 7 + 49 = 64 [PASS]",
+        "Q6 edges: 3 + 3 + 9 + 9 + 21 + 21 + 126 = 192 [PASS]",
+        "Q6 faces: 48 + 48 + 144 = 240 [PASS]",
+        "||1_7||_2 = sqrt(7) = 2.645751311064591 [PASS]",
+        "kappa_5 (classical DH parameter) = 0.284079043840412",
+        "kappa_7 (recorded q=7 trigonometric parameter) = 0.665181890014944",
+        "LIMIT: no q=7 Davenport\u2013Heilbronn functional equation is proved."
+      ]
+    },
+    {
+      "exit_code": 0,
+      "markers_found": [
+        "All period-7 Davenport-Heilbronn numerical audits passed"
+      ],
+      "markers_missing": [],
+      "name": "davenport_heilbronn_mod7_characters",
+      "path": "scripts/audit_davenport_heilbronn_mod7_characters.py",
+      "tail": [
+        "PASS Gauss sum modulus squared: error=2.665e-15",
+        "PASS root number modulus: error=2.220e-16",
+        "PASS coefficient/root-number phase: error=2.458e-15",
+        "alpha = 0.801937735804838",
+        "t_7 = 1.503348204470110",
+        "tau(chi) = -2.440133358345538 +1.022618791871796i",
+        "epsilon(chi) = 0.386513572759156 +0.922283718859307i",
+        "All period-7 Davenport-Heilbronn numerical audits passed."
+      ]
+    },
+    {
+      "exit_code": 0,
+      "markers_found": [
+        "non-tautological injective coding EXISTS",
+        "remains OPEN"
+      ],
+      "markers_missing": [],
+      "name": "zeckendorf_nontautological",
+      "path": "scripts/audit_zeckendorf_nontautological.py",
+      "tail": [
+        "Zeckendorf strings 0..7: {0: '0', 1: '1000000', 2: '100000', 3: '10000', 4: '1010000', 5: '1000', 6: '1001000', 7: '101000'}",
+        "{",
+        "  \"injective\": \"YES by construction (unique Zeckendorf rep)\",",
+        "  \"non_tautological\": \"the code is NOT positional phi=8a+b -- bit structure differs\",",
+        "  \"sector_respecting\": \"NO -- code lengths overlap across sectors; Zeckendorf weight not a sector invariant (PR #1360)\",",
+        "  \"group_law\": \"XOR on code strings != Q6 addition (exponent obstruction stands)\",",
+        "  \"status\": \"non-tautological injective coding EXISTS; sector/group-law-respecting one remains OPEN\"",
+        "}"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "markers_found": [
+        "49_isotypic",
+        "EXACT orthogonal ANOVA decomposition"
+      ],
+      "markers_missing": [],
+      "name": "q6_leibniz_sectors",
+      "path": "scripts/audit_q6_leibniz_sectors.py",
+      "tail": [
+        "    \"relation_to_ANOVA\": \"the ANOVA 49-sector (mean-zero in both factors) is exactly C[D x D] restricted to the deviating states; the 1+6+6+36 refinement is the GL(3,2)-isotypic splitting of that sector\"",
+        "  },",
+        "  \"verdict\": {",
+        "    \"projectors\": \"EXACT orthogonal ANOVA decomposition 1+7+7+49 on C[T x T]\",",
+        "    \"leibniz\": \"twisted rule EXACT; defect term (Df)(Dg) -- sector content tabulated\",",
+        "    \"49_isotypic\": \"1+6+6+36 under GL(3,2) as predicted\"",
+        "  }",
+        "}"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "markers_found": [
+        "M8: explicit injective map EXISTS",
+        "remains OPEN"
+      ],
+      "markers_missing": [],
+      "name": "q6_zeckendorf_map",
+      "path": "scripts/audit_q6_zeckendorf_map.py",
+      "tail": [
+        "    \"counting_match\": \"F_6 = 8 = |T| is EXACT (strings of length 4 without consecutive 1s); no Fibonacci number equals 64 so T x T admits no single-string Zeckendorf code\",",
+        "    \"explicit_map\": \"injective maps T x T -> {0..63} exist trivially; the Zeckendorf-value labeling collapses to binary positional encoding (tautology)\",",
+        "    \"real_finding\": \"positional sector shadow: under n=8a+b the deviation partition reads arithmetically -- b=0 iff 8|n, a=0 iff n<8. Exact but encoding-generic\",",
+        "    \"zeckendorf_weight\": \"NOT a sector invariant (weights 1-4 spread across all sectors)\",",
+        "    \"xor_obstruction\": \"F_2^3 XOR vs integer addition incompatible (partial hits only, no homomorphism possible: F_2^3 exponent 2 vs Z_64 exponent 64)\",",
+        "    \"status\": \"M8: explicit injective map EXISTS (positional); a CANONICAL Zeckendorf-based coding respecting the group law or the sector partition non-trivially remains OPEN\"",
+        "  }",
+        "}"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "markers_found": [
+        "NO-GO proven",
+        "alternative codings remain OPEN"
+      ],
+      "markers_missing": [],
+      "name": "zeckendorf_automaton",
+      "path": "scripts/audit_zeckendorf_automaton.py",
+      "tail": [
+        "Zeckendorf 0..7: {0: '0', 1: '100000', 2: '10000', 3: '1000', 4: '101000', 5: '100', 6: '100100', 7: '10100'}",
+        "{",
+        "  \"zeckendorf_preserves_group_law\": false,",
+        "  \"reason\": \"unbounded carry propagation; non-automatic (consistent with #1365 exponent obstruction)\",",
+        "  \"status\": \"Zeckendorf-automaton for Q6 group law: NO-GO proven for value-string coding; alternative codings remain OPEN\"",
+        "}",
+        "max influence: 6 worst: (0, 1, 0, '0', '100000')"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "markers_found": [
+        "bridge_reformulation",
+        "crystallographic restriction"
+      ],
+      "markers_missing": [],
+      "name": "eisenstein_pentagon_obstruction",
+      "path": "scripts/audit_eisenstein_pentagon_obstruction.py",
+      "tail": [
+        "    \"correct_branches\": [",
+        "      \"Eisenstein Z[omega] <-> hexagonal/triangular lattice, C6 symmetry, norm a^2+ab+b^2\",",
+        "      \"pentagon <-> golden ratio Z[phi], Penrose/icosahedral A5, aperiodic/quasicrystalline -- different category\"",
+        "    ],",
+        "    \"bridge_reformulation\": \"any Eisenstein-pentagon connection must be a NON-symmetry map (e.g., arithmetic coincidence site overlaps) or must be split into the two correct branches\",",
+        "    \"literature\": \"crystallographic restriction theorem (e.g., Joyce-Monaghan symmetry notes; Senechal, Quasicrystals and Geometry); Eisenstein integers = Z[zeta_3] ring of integers of Q(zeta_3)\"",
+        "  }",
+        "}"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "markers_found": [
+        "Q(kappa_7)",
+        "sqrt(3)"
+      ],
+      "markers_missing": [],
+      "name": "davenport_heilbronn_kappa_fields",
+      "path": "audits/davenport_heilbronn_kappa_fields.py",
+      "tail": [
+        "The sine factors are real and require the conductor 4q; the character",
+        "values are included by taking the lcm with the character order.",
+        "Observed degrees are 4, 6, 4, respectively; these are degrees of the",
+        "fields generated by the selected parameters, not automatic full-field",
+        "equalities. For q=7 specifically the generated field is exactly",
+        "Q(kappa_7) = Q(zeta_7)^+(sqrt(3)): kappa_7/sqrt(3) has minimal",
+        "polynomial x^3+9x^2-x-1 (same field as 2cos(2pi/7)), and sqrt(3) is",
+        "its unique quadratic subfield."
+      ]
+    },
+    {
+      "exit_code": 0,
+      "markers_found": [
+        "common_operator_status",
+        "OPEN"
+      ],
+      "markers_missing": [],
+      "name": "davenport_heilbronn_de_aquino_bridge",
+      "path": "audits/davenport_heilbronn_de_aquino_bridge.py",
+      "tail": [
+        "kappa_radical: 0.28407904384041227",
+        "kappa_golden: 0.28407904384041216",
+        "kappa_polynomial_residual: 1.1102230246251565e-16",
+        "root_number_modulus: 1.0",
+        "cayley_roundtrip_error: 0.0",
+        "de_aquino_convention: psi = alpha; alpha_inverse is approximately 137",
+        "common_operator_status: OPEN: no shared operator or derived map established"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "markers_found": [
+        "CONFIRMED nonzero affine-translation defects",
+        "not a cubical graph isomorphism"
+      ],
+      "markers_missing": [],
+      "name": "q6_projective_f7_singer_cycle",
+      "path": "scripts/audit_q6_projective_f7_singer_cycle.py",
+      "tail": [
+        "PASS Singer orbit: seven distinct nonzero F_2^3 vectors",
+        "PASS chart: A acts as k -> k+1 mod 7",
+        "PASS induced Q3 edges on S: 9; degree multiset=[2, 2, 2, 3, 3, 3, 3]",
+        "PASS internal Q6 mixed-block edges: 126",
+        "CONFIRMED nonzero affine-translation defects: x=1, y=1",
+        "The bijection to F_7^2 is exact; it is not a cubical graph isomorphism."
+      ]
+    }
+  ],
+  "scope": "executes recovered dependency audits; does not modify their certificates or promote OPEN items",
+  "verification": {
+    "result": "PASS"
+  }
+}

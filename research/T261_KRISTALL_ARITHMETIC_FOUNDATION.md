@@ -26,7 +26,8 @@ Epstein zeta family, Hecke characters for `Q(sqrt(-3))`, Davenport–Heilbronn f
 
 ```bash
 python3 scripts/audit_t261_kristall_arithmetic.py
-python3 -m unittest tests.test_t261_kristall_arithmetic -v
+python3 scripts/audit_t261_consumed_dependencies.py
+python3 -m unittest tests.test_t261_kristall_arithmetic tests.test_t261_consumed_dependencies -v
 ```
 
-Output: `research/T261_KRISTALL_ARITHMETIC_FOUNDATION.json`.
+Outputs: `research/T261_KRISTALL_ARITHMETIC_FOUNDATION.json` and `research/T261_CONSUMED_DEPENDENCIES.json`.
