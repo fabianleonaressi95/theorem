@@ -21,11 +21,10 @@ all 14 facets. This is an explicit linear system of parameters (l.s.o.p.)
 for the 3-dimensional face ring.
 
 Set A=R/(theta_0,theta_1,theta_2). Adiprasito's manifold theorem uses
-the Artinian reduction modulo the interior socle, denoted B in the paper;
-it is not enough to stop at A. The next computation must determine the
-interior socle in the precise convention of Section 3, form B, and then
-compute the multiplication maps. We do not identify B with A or infer
-its Hilbert function from the h-vector.
+the Artinian reduction modulo the interior socle, denoted B in the paper.
+The homological formulas now determine the graded dimensions of A and B;
+the explicit socle subspace and multiplication matrices for this fixed
+parameter matrix remain to be computed.
 
 
 ## Interior socle and graded dimensions
@@ -73,6 +72,8 @@ the l.s.o.p. check do not by themselves certify every realization
 hypothesis in Adiprasito's rational-manifold theorem. A rational
 realization of the Csaszar torus in the required ambient setting must
 be supplied or separately verified before claiming a direct application.
+
+References: Adiprasito, *Combinatorial Lefschetz Theorems Beyond Positivity*, Sections 3.7–3.8, Propositions 3.8–3.9 and Theorem 9.2, https://arxiv.org/abs/1812.10454; Schenzel's formula for the Hilbert function of Buchsbaum face-ring Artinian reductions.
 
 The script at scripts/audits/q6_torus_lefschetz_parameter_audit.py
 checks all 14 Vandermonde determinants exactly using the Python
