@@ -55,8 +55,15 @@ for target in targets do
   fi;
 
   restricted := RestrictedClassFunctions(irrG, h);
+  chi6 := First(irrG, chi -> chi[1] = 6);
+  restricted6 := RestrictedClassFunction(chi6, h);
+  multiplicities6 := List(irrH, psi -> ScalarProduct(tblH, restricted6, psi));
   Print("\nRestriction to embedded subgroup ", target.label,
         " (order ", target.order, "):\n");
+  Print("  V6 restriction multiplicities: ", multiplicities6, "\n");
+  Print("  V6 x V6 restriction to ", target.label, " x ", target.label,
+        " has outer-product multiplicity matrix: ",
+        List(multiplicities6, a -> List(multiplicities6, b -> a*b)), "\n");
   for i in [1..Length(irrG)] do
     multiplicities := List(irrH, psi ->
       ScalarProduct(tblH, restricted[i], psi));
