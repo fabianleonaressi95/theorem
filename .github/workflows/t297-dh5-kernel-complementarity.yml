@@ -1,0 +1,22 @@
+name: T297 DH5 kernel complementarity
+on:
+  pull_request:
+    paths:
+      - "audits/t297_dh5_kernel_complementarity.py"
+      - "audits/t296_dh5_kernel_involution_eigenspaces.py"
+      - "audits/t294_dh5_kernel_stabilizer.py"
+      - "audits/t279bis_dh5_cartan_restriction.py"
+      - "tests/test_t297_dh5_kernel_complementarity.py"
+      - ".github/workflows/t297-dh5-kernel-complementarity.yml"
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy numpy
+      - run: python -m audits.t297_dh5_kernel_complementarity
+      - run: python -m unittest tests.test_t297_dh5_kernel_complementarity -v
