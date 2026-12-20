@@ -75,11 +75,30 @@
     "explicit multiplication matrices",
     "nonzero determinant witnesses",
     "geometric realization hypotheses",
-    "comparison with Q6 quotient 6+6+6+6+36"
+    "comparison with Q6 quotient 6+6+6+6+36",
+    "execution of exact rational witness script and review of its CI artifact"
   ],
   "not_claimed": [
     "fixed l.s.o.p. lies in open-dense Lefschetz locus",
     "explicit Lefschetz matrices computed",
-    "isomorphism with Q6 60-dimensional quotient"
-  ]
+    "isomorphism with Q6 60-dimensional quotient",
+    "exact Lefschetz witness has passed CI"
+  ],
+  "exact_computation": {
+    "script": "scripts/audits/q6_torus_lefschetz_exact_witness.py",
+    "workflow": ".github/workflows/q6-torus-lefschetz-exact-witness.yml",
+    "status": "ADDED_EXECUTION_NOT_YET_OBSERVED",
+    "outputs": "audits/Q6_TORUS_LEFSCHETZ_EXACT_WITNESS.json",
+    "computes": [
+      "degree 1/2/3 Artinian quotient relation matrices over QQ",
+      "degree-2 interior socle as right kernel of A1 x A2 -> A3",
+      "rational ell witness with det(Q_ell) != 0 and deg(ell^3) != 0"
+    ],
+    "not_yet_certified": [
+      "actual socle basis",
+      "actual rational witness coefficients",
+      "actual 4x4 matrix and determinant",
+      "ell^3 scalar"
+    ]
+  }
 }
