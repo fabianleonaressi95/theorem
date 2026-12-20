@@ -1,0 +1,80 @@
+# Q6-REP-004: restrictions of the six ordinary PSL(2,7) irreducibles
+# Run from repository root:
+#   gap -q scripts/audits/q6_psl27_subgroup_restrictions.g
+#
+# Uses concrete subgroup embeddings in GL(3,2), so restrictions are not
+# inferred from dimension coincidences or from an arbitrary table fusion.
+
+g := GL(3,2);
+if Size(g) <> 168 then
+  Error("GL(3,2) does not have order 168");
+fi;
+
+tblG := CharacterTable(g);
+irrG := Irr(tblG);
+degreesG := SortedList(List(irrG, chi -> chi[1]));
+if degreesG <> [1,3,3,6,7,8] then
+  Error("Unexpected ordinary irreducible degrees for GL(3,2): ", degreesG);
+fi;
+
+# Locate actual embedded representatives of the subgroup orders.
+# In GL(3,2), maximal subgroups include S4 (order 24) and 7:3 (order 21);
+# S3 (order 6) is located among conjugacy classes of subgroups.
+allSubgroupClasses := ConjugacyClassesSubgroups(g);
+subgroupReps := List(allSubgroupClasses, Representative);
+
+FindSubgroupOfOrder := function(n)
+  local candidates, h;
+  candidates := Filtered(subgroupReps, h -> Size(h) = n);
+  if Length(candidates) = 0 then
+    Error("No subgroup representative of order ", n, " found");
+  fi;
+  return candidates[1];
+end;
+
+targets := [
+  rec(label := "S4", order := 24),
+  rec(label := "S3", order := 6),
+  rec(label := "7:3", order := 21)
+];
+
+for target in targets do
+  h := FindSubgroupOfOrder(target.order);
+  if not IsSubgroup(g, h) then
+    Error("Selected subgroup is not embedded in GL(3,2)");
+  fi;
+  if Size(h) <> target.order then
+    Error("Subgroup order mismatch for ", target.label);
+  fi;
+
+  tblH := CharacterTable(h);
+  irrH := Irr(tblH);
+  fusion := FusionConjugacyClasses(h, g);
+  if fusion = fail then
+    Error("Could not compute embedded class fusion for ", target.label);
+  fi;
+
+  restricted := RestrictedClassFunctions(irrG, h);
+  Print("\nRestriction to embedded subgroup ", target.label,
+        " (order ", target.order, "):\n");
+  for i in [1..Length(irrG)] do
+    multiplicities := List(irrH, psi ->
+      ScalarProduct(tblH, restricted[i], psi));
+    if ForAny(multiplicities, m -> not (m in Integers)) then
+      Error("Nonintegral restriction multiplicity for ", target.label);
+    fi;
+    if ForAny(multiplicities, m -> m < 0) then
+      Error("Negative restriction multiplicity for ", target.label);
+    fi;
+    reconstructedDegree := Sum([1..Length(irrH)],
+      j -> multiplicities[j] * irrH[j][1]);
+    if reconstructedDegree <> irrG[i][1] then
+      Error("Restriction dimension check failed for ", target.label);
+    fi;
+    Print("  PSL(2,7) irrep degree ", irrG[i][1],
+          " -> multiplicities ", multiplicities, "\n");
+  od;
+od;
+
+Print("\nPASS: subgroup restrictions decomposed by exact character inner products.\n");
+QUIT;
