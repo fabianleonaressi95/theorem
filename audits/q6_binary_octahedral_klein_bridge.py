@@ -204,7 +204,6 @@ def rank2(matrix):
     rank = 0
     for col in range(cols):
         pivot = next((r for r in range(rank, rows) if a[r][col]), None)
-                     )
         if pivot is None:
             continue
         a[rank], a[pivot] = a[pivot], a[rank]
