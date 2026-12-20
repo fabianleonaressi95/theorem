@@ -1,0 +1,37 @@
+{
+  "barycentric_subdivision": {
+    "counts_check": {
+      "edge_midpoints": 90,
+      "face_centroids": 32,
+      "original": 60
+    },
+    "edges": 540,
+    "euler": 2,
+    "i_invariant_verified_on_all_60_ops": true,
+    "method": "canonical barycentric subdivision (edge midpoints + face centroids)",
+    "note": "adds 122 Steiner points; invariant by construction, verified numerically",
+    "triangles": 360,
+    "vertices": 182
+  },
+  "epistemic_status": {
+    "barycentric_i_invariance": "NUMERIC_CERTIFICATE",
+    "barycentric_subdivision_counts": "EXACT_CERTIFICATE",
+    "invariant_refinement_with_fewer_steiner_points": "OPEN",
+    "no_invariant_triangulation_original_vertices": "PROVED",
+    "pentagon_c5_obstruction": "PROVED"
+  },
+  "pentagon_obstruction": {
+    "conclusion": "REFUTED: no I-invariant triangulation of C60 on the original 60 vertices; C5 forces empty-or-all-5 diagonals per pentagon, and all 5 cross",
+    "diagonal_orbits_under_stabilizer": 1,
+    "invariant_diagonal_subsets": [
+      "empty",
+      "all_5"
+    ],
+    "pentagon_diagonals": 5,
+    "pentagon_stabilizer_order": 5,
+    "required_diagonals_per_pentagon": 2,
+    "stabilizer_is_C5": true,
+    "transitive_on_5_diagonals": true
+  },
+  "status": "PASS_INVARIANT_TRIANGULATION_AUDIT"
+}
