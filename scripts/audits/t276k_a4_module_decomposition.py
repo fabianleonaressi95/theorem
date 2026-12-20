@@ -15,9 +15,7 @@ from scripts.audits.t276j_a4_restricted_quotient import (
 def audit():
     _, _, subgroup = find_a4()
     orbits = a4_orbits(subgroup)
-    profile = Counter()
     by_block = {}
-    stabilizers = []
 
     for orbit in orbits:
         block_names = {product_orbit_block(state) for state in orbit}
@@ -26,37 +24,44 @@ def audit():
         size = len(orbit)
         stabilizer_order = len(subgroup) // size
         assert size * stabilizer_order == 12
-        profile[(block, size, stabilizer_order)] += 1
         by_block.setdefault(block, Counter())[str(size)] += 1
-        stabilizers.append(stabilizer_order)
 
-    # The four singleton A4-orbits are precisely one in each G-orbit block.
-    # Their indicator vectors split off the four-dimensional invariant
-    # submodule. Every remaining A4-orbit has even size, so its orbit
-    # indicator lies in the kernel of the four block-parity coordinates.
-    singleton_count = sum(1 for orbit in orbits if len(orbit) == 1)
+    singleton_orbits = [orbit for orbit in orbits if len(orbit) == 1]
     nontrivial = [orbit for orbit in orbits if len(orbit) > 1]
+    singleton_blocks = {
+        product_orbit_block(orbit[0]) for orbit in singleton_orbits
+    }
+    assert len(singleton_orbits) == 4
+    assert singleton_blocks == {"00", "L", "R", "mixed"}
+    assert all(by_block[b]["1"] == 1 for b in singleton_blocks)
+
     six_orbits = sum(1 for orbit in nontrivial if len(orbit) == 6)
     twelve_orbits = sum(1 for orbit in nontrivial if len(orbit) == 12)
-
-    assert singleton_count == 4
     assert six_orbits == 6
     assert twelve_orbits == 2
     assert sum(len(orbit) for orbit in nontrivial) == 60
 
+    # In each product-orbit block B there is one A4-fixed singleton s.
+    # Let W_B be the span of all basis states in B except s. Since A4 fixes
+    # s and preserves B, W_B is A4-stable. The block indicator 1_B has
+    # coefficient 1 at s, so 1_B is not in W_B; hence
+    # F2[B] = F2*1_B direct_sum W_B as A4-modules. The quotient by the
+    # four-dimensional span of the 1_B is therefore isomorphic to the
+    # direct sum of the six size-6 and two size-12 orbit modules.
     decomposition = {
         "induced_from_C2_permutation_module_dimension_6": six_orbits,
         "regular_A4_module_dimension_12": twelve_orbits,
     }
-    assert 6 * 6 + 2 * 12 == 60
+    dimension = 6 * six_orbits + 12 * twelve_orbits
+    assert dimension == 60
 
     return {
         "status": "PASS_T276K_EXACT_A4_PERMUTATION_DECOMPOSITION",
         "field": "GF(2)",
         "A4_order": 12,
-        "full_Q6_orbit_profile": {"1": singleton_count, "6": six_orbits, "12": twelve_orbits},
+        "full_Q6_orbit_profile": {"1": 4, "6": six_orbits, "12": twelve_orbits},
         "orbit_stabilizers": {
-            "size_1_stabilizer_order_12": singleton_count,
+            "size_1_stabilizer_order_12": 4,
             "size_6_stabilizer_order_2": six_orbits,
             "size_12_stabilizer_order_1": twelve_orbits,
         },
@@ -64,8 +69,9 @@ def audit():
             block: dict(sorted(counts.items()))
             for block, counts in sorted(by_block.items())
         },
+        "singleton_blocks": sorted(singleton_blocks),
         "quotient_decomposition": decomposition,
-        "dimension_check": 6 * six_orbits + 12 * twelve_orbits,
+        "dimension_check": dimension,
         "module_statement": (
             "Q_GAP restricted to diagonal A4 is isomorphic to "
             "6*F2[A4/C2] direct_sum 2*F2[A4]"
@@ -75,8 +81,8 @@ def audit():
             "the modules are not isomorphic"
         ),
         "proof_scope": (
-            "Exact permutation-module decomposition from the A4 orbit partition "
-            "and the orbit-parity splitting; no claim of geometric equivalence."
+            "Exact decomposition using an A4-stable complement to Inv "
+            "in each product-orbit block; no geometric equivalence claimed."
         ),
     }
 
