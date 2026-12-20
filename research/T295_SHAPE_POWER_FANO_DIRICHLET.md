@@ -386,3 +386,44 @@ pairwise Hamming distances between the assigned six-bit words. Every automorphis
 Therefore none of the audited Euclidean mirror correspondences extends to an automorphism of the current Q6 codeword assignment. In particular, it cannot preserve the Fano overlay through such a direct Q6 automorphism.
 
 This is a genuine negative result, but its scope is precise: it excludes the current twelve-word lift together with the enumerated octahedral signed-coordinate correspondences. It does **not** exclude a redesigned twelve-word assignment, a different lift into the Q6 2-skeleton, or a more indirect relation between mirror handedness and the \(7_L,7_R\) sectors. The mirror-channel identification remains OPEN; the present direct identification is now marked **EXACT_OBSTRUCTION**.
+
+
+### 10.6 Equivariant lift: mirror exchange becomes a Q6/Fano symmetry
+
+The obstruction in §10.5 concerned the first, arbitrary twelve-word assignment. It is not an obstruction to every possible lift. We now replace that assignment by a canonical construction using the fact that the cuboctahedron graph is the line graph of the 3-cube.
+
+**Step 1 — cuboctahedron as a line graph.** Identify its 12 framework vertices with the 12 edges of \(Q_3\), by the explicit endpoint table returned by the audit. Two framework vertices are adjacent exactly when their corresponding cube edges share an endpoint. This identifies the 24 cuboctahedron bars with the 24 adjacent edge-pairs of \(Q_3\).
+
+**Step 2 — six-bit code.** For a cube edge, write its endpoints uniquely as \(x\) (even Hamming parity) and \(y\) (odd parity). Assign
+\[
+\boxed{\quad c(e)=(x,\,y+\mathbf 1)\in\mathbb F_2^3\times\mathbb F_2^3,\quad}
+\]
+where \(\mathbf 1=(1,1,1)\), and addition is mod 2. Both blocks have even parity, so all 12 words lie in the even-parity half of \(Q_6\). The encoding is injective. If two cube edges share their even endpoint, their codes differ in exactly two positions in the second block; if they share their odd endpoint, they differ in exactly two positions in the first block. Hence all 24 bars are diagonals of 24 distinct square faces in the Q6 2-skeleton.
+
+**Step 3 — mirror symmetry.** The signed Euclidean coordinate transformation
+\[
+(x,y,z)\longmapsto(-x,-z,-y)
+\]
+exchanges the Jitterbug parameters \(a\) and \(b\) and induces the following automorphism on cube vertices:
+\[
+h(x_0,x_1,x_2)=(1-x_0,1-x_2,1-x_1).
+\]
+It exchanges the even and odd cube bipartition classes. On the six-bit code, the induced Q6 automorphism is
+\[
+\boxed{\quad g(u,v)=(P v,P u),\qquad P(u_0,u_1,u_2)=(u_0,u_2,u_1).\quad}
+\]
+It is an involution, and the audit verifies equivariance on all twelve framework labels:
+\[
+g(c(w))=c(\mu(w)),
+\]
+where \(\mu\) is the induced mirror-label permutation.
+
+**Step 4 — Fano overlay.** The Q6 left/right Fano overlay consists of the 21 ordered pairs of nonzero vectors \((a,b)\in\mathbb F_2^3\times\mathbb F_2^3\) with \(a\cdot b=0\). Since \(P\) is a coordinate permutation,
+\[
+(Pb)\cdot(Pa)=b\cdot a=a\cdot b.
+\]
+Thus \(g\) exchanges the two seven-point sectors and preserves the 21 Fano incidence pairs exactly.
+
+This closes the **combinatorial mirror-channel identification** for the new lift: **EXACT_CERTIFICATE** for the line-graph isomorphism, 12-word injection, 24 square diagonals, mirror equivariance, and Fano overlay invariance. It does not assert an isometric embedding of the continuously moving Euclidean Jitterbug in the unit 6-cube. That metric/continuous realization remains **OPEN**.
+
+The earlier §10.5 negative result remains correct for its original arbitrary code assignment only; it is superseded as a general conclusion by this redesigned equivariant lift.
