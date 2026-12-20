@@ -7,7 +7,13 @@
     "Do not modify certified artifacts (#1522, #1591, #1592, #1552, #1593).",
     "Every claimed correspondence must become an explicit testable object."
   ],
-  "epistemic_labels": ["PROVED", "EXACT_CERTIFICATE", "NUMERIC", "CONDITIONAL", "OPEN"],
+  "epistemic_labels": [
+    "PROVED",
+    "EXACT_CERTIFICATE",
+    "NUMERIC",
+    "CONDITIONAL",
+    "OPEN"
+  ],
   "modules": {
     "BG": {
       "title": "Gradient-Barycentre Law Integration",
@@ -128,18 +134,45 @@
           "epistemic": "NUMERIC"
         },
         {
-          "key": "T144-dirichlet-laplacian-commutator-ANCHOR-OPEN",
+          "key": "T144-vesica-q6-dirichlet-commutator",
           "t_number": "T144",
-          "status": "ASSET_ANCHOR_OPEN",
-          "epistemic": "OPEN",
-          "note": "Must resolve exact Vesica-Q6 Dirichlet energy / Laplacian commutator artifact by filename/PR before K2/BG integration; T144-2i-molien-cumulative-hilbert-odd-degree-correspondence.md appears to be a different record.",
-          "candidate_assets": [
-            "formalization/Quantum/Q6Kirchhoff.lean",
-            "audits/q6_weighted_kirchhoff_hodge.py",
-            "docs/Q6_WEIGHTED_KIRCHHOFF_HODGE.md",
-            "theorems/T205-kirchhoff-maxwell-bulk.md",
-            "theorems/T099-shao-yong-q6-kirchhoff-network.md"
-          ]
+          "status": "EXTERNAL_BRANCH_ARTIFACT",
+          "epistemic": "TO_RECOVER",
+          "external_branch": "origin/research/t146-vesica-cycle-connection-laplacian",
+          "external_paths": {
+            "theorem": "theorems/T144-vesica-q6-dirichlet-commutator.md",
+            "script": "scripts/audit_t144_vesica_q6_kirchhoff_compatibility.py",
+            "test": "tests/test_t144_vesica_q6_kirchhoff_compatibility.py"
+          },
+          "role": "Vesica-Q6 Dirichlet energy and Laplacian commutator; exact artifact found on external branch, not yet stacked locally",
+          "note": "Distinct from theorems/T144-2i-molien-cumulative-hilbert-odd-degree-correspondence.md (different record)."
+        },
+        {
+          "key": "T145-vesica-compressed-q6-laplacian",
+          "t_number": "T145",
+          "status": "EXTERNAL_BRANCH_ARTIFACT",
+          "epistemic": "TO_RECOVER",
+          "external_branch": "origin/research/t146-vesica-cycle-connection-laplacian",
+          "external_paths": {
+            "theorem": "theorems/T145-vesica-compressed-q6-laplacian.md",
+            "script": "scripts/audit_t145_vesica_compressed_q6_laplacian.py",
+            "test": "tests/test_t145_vesica_compressed_q6_laplacian.py"
+          },
+          "role": "Vesica compression of the Q6 Laplacian; part of T144->T145->T146 sequence"
+        },
+        {
+          "key": "T146-vesica-cycle-connection-laplacian",
+          "t_number": "T146",
+          "status": "EXTERNAL_BRANCH_ARTIFACT",
+          "epistemic": "TO_RECOVER",
+          "external_branch": "origin/research/t146-vesica-cycle-connection-laplacian",
+          "external_paths": {
+            "theorem": "theorems/T146-vesica-cycle-connection-laplacian.md",
+            "script": "scripts/audit_t146_vesica_cycle_connection.py",
+            "test": "tests/test_t146_vesica_cycle_connection.py"
+          },
+          "role": "Vesica cycle and connection Laplacian; part of T144->T145->T146 sequence",
+          "collision_note": "Distinct from theorems/T146-dodecahedral-dual-q6-barycentre-spectral-audit.md already registered under BG; do not merge the two T146 records."
         }
       ]
     },
@@ -147,26 +180,78 @@
       "title": "Fourth Moment / Four-Vector / Energy-Momentum / Coframe Integration",
       "status": "PENDING_RECOVERY",
       "mandatory_assets": [
-        {"key": "S004-rgs-seed-fourth-moment-anisotropy", "path": "theorems/S004-rgs-seed-fourth-moment-anisotropy.md", "role": "RGS fourth moment M2=80 I3 and M4 tensor", "status": "SOURCE_ARTIFACT", "epistemic": "TO_REPRODUCE"},
-        {"key": "S005-S009-constitutive-connection-ferraris", "status": "PENDING_RECOVERY", "role": "S005-S009 constitutive operator, SO(3) connection current, Maxwell obstruction, A4 intertwiner, coframe variation, Ferraris rotating fields", "epistemic": "TO_RECOVER"}
+        {
+          "key": "S004-rgs-seed-fourth-moment-anisotropy",
+          "path": "theorems/S004-rgs-seed-fourth-moment-anisotropy.md",
+          "role": "RGS fourth moment M2=80 I3 and M4 tensor",
+          "status": "SOURCE_ARTIFACT",
+          "epistemic": "TO_REPRODUCE"
+        },
+        {
+          "key": "S005-S009-constitutive-connection-ferraris",
+          "status": "PENDING_RECOVERY",
+          "role": "S005-S009 constitutive operator, SO(3) connection current, Maxwell obstruction, A4 intertwiner, coframe variation, Ferraris rotating fields",
+          "epistemic": "TO_RECOVER"
+        }
       ]
     },
     "QH": {
       "title": "Quaternionic / Icosahedral / Spinorial Bridge",
       "status": "PENDING_RECOVERY",
       "mandatory_assets": [
-        {"key": "T035-T036-binary-icosahedral-2I", "status": "PENDING_RECOVERY", "role": "120 unit quaternions 2I, generators, quotient 2I/{±1}=A5", "epistemic": "TO_RECOVER"},
-        {"key": "T026-T034-2I-irreducibles", "status": "PENDING_RECOVERY", "role": "Nine irreducible dimensions 1,2,2,3,3,4,4,5,6 and character data", "epistemic": "TO_RECOVER"},
-        {"key": "T121-T123-T164-A5-Q6", "status": "PENDING_RECOVERY", "role": "A5 action on Q6/exterior module, quaternionic three-branch resolution, central-character obstruction", "epistemic": "TO_RECOVER"},
-        {"key": "T063-T165-spinorial-lorentzian-lift", "status": "PENDING_RECOVERY", "role": "H≈R4, SU(2), SL(2,C), Spin(1,3), biquaternionic construction", "epistemic": "TO_RECOVER"}
+        {
+          "key": "T035-T036-binary-icosahedral-2I",
+          "status": "PENDING_RECOVERY",
+          "role": "120 unit quaternions 2I, generators, quotient 2I/{\u00b11}=A5",
+          "epistemic": "TO_RECOVER"
+        },
+        {
+          "key": "T026-T034-2I-irreducibles",
+          "status": "PENDING_RECOVERY",
+          "role": "Nine irreducible dimensions 1,2,2,3,3,4,4,5,6 and character data",
+          "epistemic": "TO_RECOVER"
+        },
+        {
+          "key": "T121-T123-T164-A5-Q6",
+          "status": "PENDING_RECOVERY",
+          "role": "A5 action on Q6/exterior module, quaternionic three-branch resolution, central-character obstruction",
+          "epistemic": "TO_RECOVER"
+        },
+        {
+          "key": "T063-T165-spinorial-lorentzian-lift",
+          "status": "PENDING_RECOVERY",
+          "role": "H\u2248R4, SU(2), SL(2,C), Spin(1,3), biquaternionic construction",
+          "epistemic": "TO_RECOVER"
+        }
       ]
     }
   },
   "external_certified_inputs": {
-    "PR_1522": {"role": "Antipodal relative CSS [[192,1,6]] and 64->32x2 isometry", "status": "MERGED_ON_BASE_BRANCH", "do_not_modify": true},
-    "PR_1591": {"role": "Signed cocycle sigma with Hol=-1 and deck-invariant realization", "status": "OPEN_DRAFT_CERTIFIED_LOCALLY", "do_not_modify": true},
-    "PR_1592": {"role": "Vesica eight-panel frame incidence checkpoint", "status": "DRAFT_CI_UNVERIFIED", "consume_only": true},
-    "PR_1593": {"role": "T257 coframe SU(2) vs Z2 sigma comparison", "status": "DRAFT", "result": "CENTER_SIGN_MISMATCH_OR_GAUGE_DEPENDENT", "do_not_modify": true},
-    "PR_1552": {"role": "600-cell to Q6 chain map prerequisite", "status": "OPEN_PENDING_EXACT_BOUNDARY_AUDIT", "do_not_modify": true}
+    "PR_1522": {
+      "role": "Antipodal relative CSS [[192,1,6]] and 64->32x2 isometry",
+      "status": "MERGED_ON_BASE_BRANCH",
+      "do_not_modify": true
+    },
+    "PR_1591": {
+      "role": "Signed cocycle sigma with Hol=-1 and deck-invariant realization",
+      "status": "OPEN_DRAFT_CERTIFIED_LOCALLY",
+      "do_not_modify": true
+    },
+    "PR_1592": {
+      "role": "Vesica eight-panel frame incidence checkpoint",
+      "status": "DRAFT_CI_UNVERIFIED",
+      "consume_only": true
+    },
+    "PR_1593": {
+      "role": "T257 coframe SU(2) vs Z2 sigma comparison",
+      "status": "DRAFT",
+      "result": "CENTER_SIGN_MISMATCH_OR_GAUGE_DEPENDENT",
+      "do_not_modify": true
+    },
+    "PR_1552": {
+      "role": "600-cell to Q6 chain map prerequisite",
+      "status": "OPEN_PENDING_EXACT_BOUNDARY_AUDIT",
+      "do_not_modify": true
+    }
   }
 }

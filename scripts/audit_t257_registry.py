@@ -27,6 +27,7 @@ def audit_registry(path=REGISTRY):
     seen = {}
     counts = {"BG": 0, "M4": 0, "QH": 0}
     pending = []
+    external = []
     for module, asset in iter_assets(registry):
         counts[module] = counts.get(module, 0) + 1
         key = asset.get("key")
@@ -39,6 +40,11 @@ def audit_registry(path=REGISTRY):
         status = asset.get("status")
         if status in {"PENDING_RECOVERY", "ASSET_ANCHOR_OPEN"}:
             pending.append(key)
+        if asset.get("external_branch"):
+            external.append(key)
+            paths = asset.get("external_paths") or {}
+            if not all(paths.get(k) for k in ("theorem", "script", "test")):
+                problems.append(f"missing external_paths for {key}")
         for field in FILE_FIELDS:
             rel = asset.get(field)
             if rel and not (ROOT / rel).exists():
@@ -69,6 +75,7 @@ def audit_registry(path=REGISTRY):
         "modules": counts,
         "unique_asset_keys": len(seen),
         "pending_or_anchor_open": pending,
+        "external_branch_assets": external,
         "external_inputs": registry.get("external_certified_inputs", {}),
         "problems": problems,
         "verification": {"result": "PASS" if not problems else "FAIL"},

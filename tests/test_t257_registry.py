@@ -36,7 +36,12 @@ class T257RegistryTest(unittest.TestCase):
     def test_pending_modules_are_explicit(self):
         self.assertEqual(self.registry["modules"]["M4"]["status"], "PENDING_RECOVERY")
         self.assertEqual(self.registry["modules"]["QH"]["status"], "PENDING_RECOVERY")
-        self.assertIn("T144-dirichlet-laplacian-commutator-ANCHOR-OPEN", self.data["pending_or_anchor_open"])
+        for key in (
+            "T144-vesica-q6-dirichlet-commutator",
+            "T145-vesica-compressed-q6-laplacian",
+            "T146-vesica-cycle-connection-laplacian",
+        ):
+            self.assertIn(key, self.data["external_branch_assets"])
 
     def test_external_certified_inputs_preserved(self):
         ext = self.registry["external_certified_inputs"]
