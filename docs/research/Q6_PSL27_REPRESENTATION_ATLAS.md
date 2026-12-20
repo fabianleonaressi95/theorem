@@ -348,36 +348,88 @@ belongs to that subgroup, not to the full \(PSL(2,7)\).
 ## 11. Characteristic-two restriction audit for the four 3D simple types
 
 The modular Q6 audit identifies four absolutely irreducible 3D types over
-\(\mathbb F_2\): the natural and contragredient modules on the left and
-right factors, denoted \(T_L,T_L^*,T_R,T_R^*\). The new script
-\texttt{scripts/audits/q6\_mod2\_three\_dimensional\_restrictions.g}
-takes the defining 3D matrix representation and restricts it to the same
-embedded subgroup types \(S_4,S_3,7{:}3\).
+\\(\\mathbb F_2\\): natural and contragredient modules supported on the
+left and right factors, denoted \\(T_L,T_L^*,T_R,T_R^*\\). The script
+\\texttt{scripts/audits/q6\\_mod2\\_three\\_dimensional\\_restrictions.g}
+enumerates all 16 subspaces of \\(\\mathbb F_2^3\\) and tests invariance
+under generators of embedded subgroup representatives of types
+\\(S_4,S_3,7{:}3\\).
 
-For each subgroup, it enumerates all 16 vector subspaces of
-\(\mathbb F_2^3\), tests invariance under the subgroup generators, and
-prints the dimensions and counts of invariant subspaces for the natural
-and dual modules. The left/right copies are printed separately to make
-the factor support explicit. The dual action uses the inverse-transpose
-matrices.
+**User-executed GAP result: PASS.** The exact invariant-subspace counts,
+listed in dimension order \\(0,1,2,3\\), are:
+
+| Restriction | Natural | Dual |
+|---|---:|---:|
+| \\(S_4\\) | \\(1,1,0,1\\) | \\(1,0,1,1\\) |
+| \\(S_3\\) | \\(1,1,1,1\\) | \\(1,1,1,1\\) |
+| \\(7{:}3\\) | \\(1,0,0,1\\) | \\(1,0,0,1\\) |
+
+Thus the natural restriction to the selected \\(S_4\\) has one invariant
+line and no invariant plane; the dual has one invariant plane and no
+invariant line. Both restrictions to the selected \\(S_3\\) have one
+invariant line and one invariant plane. All four restrictions to
+\\(7{:}3\\) have no proper nonzero invariant subspace and are therefore
+irreducible over \\(\\mathbb F_2\\).
+
+**Factor-support clarification.** The output labels \\(T_L/T_R\\) and
+\\(T_L^*/T_R^*\\) in Q6-REP-005 are duplicate computations of the same
+one-factor matrix action. They do not independently test two different
+representations of the product group. The mathematical distinction is
+the support convention:
+\\[
+T_L(h_L,h_R)=h_L,\\qquad T_R(h_L,h_R)=h_R,
+\\]
+with the dual actions given by inverse transpose. The same subgroup
+calculation applies to the corresponding left and right copies by
+factor symmetry; Q6-REP-005's duplicated print labels must not be read
+as four independent matrix constructions.
+
+The coefficient field remains \\(\\mathbb F_2\\). These restrictions
+do not identify modular modules with ordinary complex branching
+constituents, PSU sheet states, or physical particle multiplets.
+
+## 12. Invariant complements and splitting: Q6-REP-006
+
+Q6-REP-005 establishes the invariant-subspace profiles but does not
+determine whether the resulting submodules have invariant complements.
+The follow-up script
+\\texttt{scripts/audits/q6\\_mod2\\_three\\_dimensional\\_splitting.g}
+tests every possible complementary subspace among the 16 subspaces of
+\\(\\mathbb F_2^3\\), using exact intersection and sum dimensions.
+
+For an invariant subspace \\(U\\), an invariant complement is a
+submodule \\(W\\) satisfying
+\\[
+V=U\\oplus W,\\qquad U\\cap W=0,\\quad U+W=V.
+\\]
+This is the finite-dimensional splitting test; it does not assume
+Maschke semisimplicity (which is unavailable because the characteristic
+2 divides the subgroup orders).
 
 Run:
 
-\`\`\`sh
-gap -q scripts/audits/q6_mod2_three_dimensional_restrictions.g
-\`\`\`
+\\`\\`\\`sh
+gap -q scripts/audits/q6_mod2_three_dimensional_splitting.g
+\\`\\`\\`
 
-This audit is deliberately performed over \(\mathbb F_2\). It can
-determine whether each 3D simple module remains irreducible on restriction
-or acquires invariant lines/planes, and it can expose subgroup doublet
-quotients or submodules. It does **not** compare those modules with the
-ordinary complex branching constituents: the coefficient fields differ.
-A common integral model, or an explicit representation over a common
-field together with intertwiner checks, is still required for such an
-identification.
+**Status: SCRIPT COMMITTED; GAP EXECUTION PENDING.** In particular,
+Q6-REP-006 must determine whether the unique invariant line and plane
+for each selected \\(S_3\\) restriction are complementary or nested,
+and whether the \\(S_4\\) invariant line/plane admit complements.
+No splitting or nonsplitting claim is made until that script passes.
 
-**Validation status:** script added to the PR branch; execution under the
-user's GAP installation is pending. No PASS is claimed yet. The earlier
-characteristic-zero restriction audit is separately user-executed and
-passed. The characteristic-two 3D restriction audit remains an
-independent checkpoint.
+The expected interpretation, conditional on its output, is:
+- for \\(S_4\\), absence of a complementary invariant plane to the
+  natural invariant line would give a nonsplit extension
+  \\(0\\to 1\\to T\\to 2\\to0\\); dually, absence of an
+  invariant line complementing the dual invariant plane gives
+  \\(0\\to 2\\to T^*\\to1\\to0\\);
+- for \\(S_3\\), a line and plane that intersect trivially and sum to
+  the full module give a direct sum \\(1\\oplus2\\); if the line is
+  contained in the plane, they instead form a composition series and
+  the extension is nonsplit precisely when no invariant complement
+  exists.
+
+The labels \\(1\\) and \\(2\\) here denote dimensions of
+\\(\\mathbb F_2\\)-modules, not ordinary complex irreducible
+representations of \\(PSL(2,7)\\).
