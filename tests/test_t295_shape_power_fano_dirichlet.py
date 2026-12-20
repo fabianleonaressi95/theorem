@@ -20,7 +20,7 @@ class T295ShapePowerAuditTests(unittest.TestCase):
         self.assertEqual([sum(row) for row in n], [3] * 7)
         nt = [list(col) for col in zip(*n)]
         self.assertEqual([sum(nt[i]) for i in range(7)], [3] * 7)
-        self.assertEqual(matmul(n, nt), [[2 + int(i == j) for j in range(7)] for i in range(7)])
+        self.assertEqual(matmul(n, nt), [[1 + 2 * int(i == j) for j in range(7)] for i in range(7)])
 
     def test_heawood_counts(self):
         n = fano_incidence()
