@@ -1,0 +1,39 @@
+name: Devin T257 coframe SU2 vs Z2 sigma audit
+
+on:
+  push:
+    paths:
+      - 'scripts/audit_t257_coframe_su2_sigma.py'
+      - 'tests/test_t257_coframe_su2_sigma.py'
+      - '.github/workflows/devin-t257-coframe-su2-sigma.yml'
+  pull_request:
+    paths:
+      - 'scripts/audit_t257_coframe_su2_sigma.py'
+      - 'tests/test_t257_coframe_su2_sigma.py'
+      - '.github/workflows/devin-t257-coframe-su2-sigma.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coframe-su2-sigma:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: python -m pip install numpy scipy pytest
+
+      - name: Run regression tests
+        run: python -m unittest tests.test_t257_coframe_su2_sigma -v
+
+      - name: Run comparison audit
+        run: python scripts/audit_t257_coframe_su2_sigma.py > /tmp/t257-coframe-su2-sigma.json
