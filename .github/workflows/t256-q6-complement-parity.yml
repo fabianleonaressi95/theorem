@@ -1,0 +1,36 @@
+name: T256 Q6 complement-parity audit
+
+on:
+  push:
+    paths:
+      - "scripts/audit_t256_q6_complement_parity.py"
+      - "tests/test_t256_q6_complement_parity.py"
+      - "theorems/T256-q6-complement-parity.md"
+      - "research/vesica_spacetime_audit/73_q6_complement_parity.md"
+      - ".github/workflows/t256-q6-complement-parity.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_t256_q6_complement_parity.py"
+      - "tests/test_t256_q6_complement_parity.py"
+      - "theorems/T256-q6-complement-parity.md"
+      - "research/vesica_spacetime_audit/73_q6_complement_parity.md"
+      - ".github/workflows/t256-q6-complement-parity.yml"
+  workflow_dispatch:
+
+jobs:
+  t256:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m unittest tests.test_t256_q6_complement_parity
+      - name: Emit exact audit
+        run: |
+          python scripts/audit_t256_q6_complement_parity.py --output reports/T256_Q6_COMPLEMENT_PARITY.json
+          cat reports/T256_Q6_COMPLEMENT_PARITY.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: T256-Q6-complement-parity
+          path: reports/T256_Q6_COMPLEMENT_PARITY.json
