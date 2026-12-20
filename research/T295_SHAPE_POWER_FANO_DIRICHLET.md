@@ -285,3 +285,84 @@ The new audit uses exact rational Gaussian elimination and the Python standard l
 4. R. Buckminster Fuller and E. J. Applewhite, *Synergetics: Explorations in the Geometry of Thinking* (1975), especially the discussions of the isotropic vector matrix and 60-degree coordination. Online text: https://www.rwgrayprojects.com/synergetics/intro/explicit.html
 5. Buckminster Fuller Institute, [Synergetics](https://www.bfi.org/about-fuller/big-ideas/synergetics/) and [Tensegrity](https://www.bfi.org/about-fuller/big-ideas/tensegrity/).
 6. *A Fuller Explanation*, chapter 11, [Jitterbug](https://future.buckyverse.org/read/a_fuller_explanation/a_fuller_explanationch11/).
+
+
+## 10. Fuller Jitterbug: an explicit 24-bar flex and its Q6 2-skeleton lift
+
+The Jitterbug is no longer left as a visual analogy. We now audit an explicit one-parameter Euclidean framework with 12 indexed vertices and 24 fixed bars. This matches the classical description of the vector-equilibrium framework contracting through an icosahedral checkpoint to a doubled-edge octahedron. The primary geometric account describes the flexible 24-dowel/12-connector model and its continuous contraction; Fuller's Synergetics also records the vector-equilibrium, icosahedron and octahedron phases. See references [7–9].
+
+### 10.1 Exact coordinate family
+
+Let a,b >= 0, and index the twelve vertices by signs s,t,u,v,w,q in {-1,+1}:
+\[
+\begin{aligned}
+A_{s,t}&=(0,sa,tb),\\
+B_{u,v}&=(vb,0,ua),\\
+C_{w,q}&=(wa,qb,0).
+\end{aligned}
+\]
+The 24 bars are
+\[
+\begin{aligned}
+&A_{s,t}B_{t,u}, && A_{s,t}C_{w,s}, && B_{u,v}C_{v,q},
+\end{aligned}
+\]
+for all independent choices of the three free signs in each family. Each family contributes eight bars.
+
+The bar-length identity is
+\[
+|A_{s,t}-B_{t,u}|^2
+=|A_{s,t}-C_{w,s}|^2
+=|B_{u,v}-C_{v,q}|^2
+=a^2+b^2+(a-b)^2.
+\]
+Thus all 24 bars have unit length precisely on the ellipse
+\[
+a^2+b^2+(a-b)^2=1.
+\]
+Put U=a+b and V=a-b. Then U^2+3V^2=2, and a rational-circle parameter tau gives
+\[
+U=\sqrt2\frac{1-\tau^2}{1+\tau^2},\qquad
+V=\sqrt{\frac23}\frac{2\tau}{1+\tau^2},\qquad
+a=\frac{U+V}{2},\quad b=\frac{U-V}{2}.
+\]
+This identity proves constant bar length throughout the analytic family; the Python audit additionally samples the path as a numerical regression check.
+
+### 10.2 Three geometric checkpoints
+
+- **Vector equilibrium / cuboctahedron:** tau=0, a=b=1/sqrt(2). The 12 indexed vertices are distinct and the 24 bars are the 24 cuboctahedron edges.
+- **Icosahedron:** a=1/2, b=phi/2, where phi=(1+sqrt(5))/2. This occurs at tau approximately -0.1965434522. The 12 points have exactly 30 unit-distance pairs, the 30 edges of the regular icosahedron; the 24 framework bars are a fixed subset of those pairs.
+- **Doubled-edge octahedron:** tau=-1/sqrt(3), a=0, b=1/sqrt(2). The 12 indexed vertices collapse pairwise to the six vertices of an octahedron. The 24 bars collapse pairwise to its 12 edges, each represented twice.
+
+The two signs +tau and -tau define mirror-related coordinate branches. This is a geometric handedness pair; it is **not** yet identified with Q6's left/right Fano channels.
+
+### 10.3 Exact combinatorial lift into Q6
+
+A direct graph embedding of the cuboctahedron 1-skeleton into the Q6 1-skeleton is impossible: the cuboctahedron graph contains triangles, whereas the six-cube graph is bipartite. The correct lift uses the **2-skeleton**.
+
+The audit gives an explicit injective assignment of the twelve framework vertices to twelve even-parity Q6 words:
+| Framework vertex | Q6 word | Framework vertex | Q6 word |
+|---|---|---|---|
+| A(-,-) | 000000 | B(-,-) | 000011 |
+| A(-,+) | 000110 | B(-,+) | 010010 |
+| A(+,-) | 010001 | B(+,-) | 001100 |
+| A(+,+) | 011101 | B(+,+) | 001111 |
+| C(-,-) | 000101 | C(-,+) | 001001 |
+| C(+,-) | 001010 | C(+,+) | 010111 |
+
+For each of the 24 cuboctahedron bars, the assigned Q6 words differ in exactly two bit positions. They are therefore opposite vertices of a unique square 2-face of the six-cube. The audit verifies 12 distinct even vertices, 24 bars, Hamming distance two for every bar, and 24 distinct square faces. In this precise sense, the cuboctahedron framework graph is represented by square diagonals in the Q6 2-skeleton.
+
+**Important boundary:** this is a combinatorial lift of the framework labels and bars. The moving Euclidean coordinates above are attached to those labels, but no isometric embedding of the entire moving 3D polyhedron into the unit 6-cube is claimed. Nor does the present code assignment identify the two mirror branches with the previously defined 7L and 7R sectors. Those are separate compatibility problems.
+
+### 10.4 Reproduction
+
+    python3 audits/t295_fuller_q6_synergetics.py
+    python3 -m unittest discover -s tests -p "test_t295_shape_power_fano_dirichlet.py" -v
+
+The new tests check the constant-length family, the 12/24/30/6/12 checkpoint counts, and the 24 distinct Q6 square-diagonal assignments. The Euclidean length identity is algebraic; the finite codeword assignment and all graph counts are exact integer checks.
+
+### Jitterbug references
+
+7. *A Fuller Explanation*, chapter 11, [Jitterbug](https://future.buckyverse.org/read/a_fuller_explanation/a_fuller_explanationch11/), especially the 24 dowels, 12 connectors and three significant geometric checkpoints.
+8. R. Buckminster Fuller, *Synergetics: Explorations in the Geometry of Thinking*, Fig. 460.08, [Symmetrical Contraction of Vector Equilibrium](https://synergetics.pages.dev/corpus).
+9. R. Buckminster Fuller, *Synergetics 2*, Fig. 470.02C, [space-filling Jitterbug transformation](https://rwgrayprojects.com/synergetics/print/p400.pdf#page=174).
