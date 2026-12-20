@@ -1,0 +1,172 @@
+{
+  "registry": "T257 unified geometric correspondence atlas",
+  "version": "0.1",
+  "principles": [
+    "Resolve assets by filename/record_key, never by T-number alone.",
+    "Preserve negative results and non-central holonomies.",
+    "Do not modify certified artifacts (#1522, #1591, #1592, #1552, #1593).",
+    "Every claimed correspondence must become an explicit testable object."
+  ],
+  "epistemic_labels": ["PROVED", "EXACT_CERTIFICATE", "NUMERIC", "CONDITIONAL", "OPEN"],
+  "modules": {
+    "BG": {
+      "title": "Gradient-Barycentre Law Integration",
+      "status": "IN_PROGRESS",
+      "mandatory_assets": [
+        {
+          "key": "T097-barycentric-kinematic-frank-burgers-law",
+          "t_number": "T097",
+          "path": "theorems/T097-barycentric-kinematic-frank-burgers-law.md",
+          "test": "tests/test_t097_barycentric_kinematic_law.py",
+          "workflow": ".github/workflows/t097-barycentric-kinematic-law.yml",
+          "role": "Barycentric-kinematic reconstruction law for Frank-Burgers defect closure",
+          "status": "SOURCE_ARTIFACT",
+          "epistemic": "TO_REPRODUCE"
+        },
+        {
+          "key": "T098-two-circle-positive-gradient-negative-barycentre-duality",
+          "t_number": "T098",
+          "path": "theorems/T098-two-circle-positive-gradient-negative-barycentre-duality.md",
+          "script": "scripts/audit_64tg_t098_gradient_barycentre_bridge.py",
+          "test": "tests/test_64tg_t098_gradient_barycentre_bridge.py",
+          "doc": "docs/research/64tg_t098_gradient_barycentre_bridge.md",
+          "role": "Positive-gradient / negative-barycentre triangle duality",
+          "status": "SOURCE_ARTIFACT",
+          "epistemic": "TO_REPRODUCE"
+        },
+        {
+          "key": "T070-dirichlet-barycentric-phase-moments",
+          "t_number": "T070",
+          "collision_note": "Distinct from T070-oriented-circumcentric-dual-spherical-icosphere.md",
+          "path": "theorems/T070-dirichlet-barycentric-phase-moments.md",
+          "role": "Dirichlet barycentres, covariance and phase moments on triangular cells",
+          "status": "SOURCE_ARTIFACT",
+          "epistemic": "TO_REPRODUCE"
+        },
+        {
+          "key": "T070-oriented-circumcentric-dual-spherical-icosphere",
+          "t_number": "T070",
+          "collision_note": "Distinct from T070-dirichlet-barycentric-phase-moments.md",
+          "path": "theorems/T070-oriented-circumcentric-dual-spherical-icosphere.md",
+          "role": "Separate T070 record; do not merge with Dirichlet barycentric moments",
+          "status": "SOURCE_ARTIFACT",
+          "epistemic": "REFERENCE_ONLY"
+        },
+        {
+          "key": "T162-q6-barycentric-gradient-lorentzian-lift",
+          "t_number": "T162",
+          "collision_note": "Distinct from T162-refined-covariant-whitney-commuting-defect.md",
+          "path": "theorems/T162-q6-barycentric-gradient-lorentzian-lift.md",
+          "role": "Q6 six-neighbour gradient, barycentric P1 projection and Lorentzian tangent lift",
+          "status": "SOURCE_ARTIFACT",
+          "epistemic": "TO_REPRODUCE"
+        },
+        {
+          "key": "T162-refined-covariant-whitney-commuting-defect",
+          "t_number": "T162",
+          "collision_note": "Distinct from T162-q6-barycentric-gradient-lorentzian-lift.md",
+          "path": "theorems/T162-refined-covariant-whitney-commuting-defect.md",
+          "script": "scripts/audit_t162_refined_covariant_whitney_commuting_defect.py",
+          "test": "tests/test_t162_refined_covariant_whitney_commuting_defect.py",
+          "workflow": ".github/workflows/t162-refined-covariant-whitney-commuting-defect.yml",
+          "role": "Separate T162 record; covariant Whitney commuting defect",
+          "status": "SOURCE_ARTIFACT",
+          "epistemic": "REFERENCE_ONLY"
+        },
+        {
+          "key": "T146-dodecahedral-dual-q6-barycentre-spectral-audit",
+          "t_number": "T146",
+          "path": "theorems/T146-dodecahedral-dual-q6-barycentre-spectral-audit.md",
+          "script": "scripts/audit_t146_dodecahedron_q6_dual_barycentre.py",
+          "test": "tests/test_t146_dodecahedron_q6_dual_barycentre.py",
+          "role": "Dodecahedral dual-face barycentres lifted into Q6",
+          "status": "SOURCE_ARTIFACT",
+          "epistemic": "TO_REPRODUCE"
+        },
+        {
+          "key": "q6-barycentric-gradient-bridge",
+          "path": "audits/q6_barycentric_gradient_bridge.py",
+          "role": "Q6 barycentric gradient bridge implementation",
+          "status": "SOURCE_ARTIFACT",
+          "epistemic": "NUMERIC"
+        },
+        {
+          "key": "q6-barycentric-link-lefschetz",
+          "path": "src/q6_barycentric_link_lefschetz.py",
+          "test": "tests/test_q6_barycentric_link_lefschetz.py",
+          "role": "Barycentric link / Lefschetz implementation",
+          "status": "SOURCE_ARTIFACT",
+          "epistemic": "NUMERIC"
+        },
+        {
+          "key": "q6-t218-gradient-barycenter-dual-susceptibility",
+          "t_number": "T218",
+          "path": "theorems/T218-q6-gradient-barycenter-dual-susceptibility.md",
+          "script": "scripts/audit_q6_t218_gradient_barycenter.py",
+          "audit": "audits/Q6_T218_GRADIENT_BARYCENTER.json",
+          "role": "Q6 gradient-barycenter dual susceptibility",
+          "status": "SOURCE_ARTIFACT",
+          "epistemic": "NUMERIC"
+        },
+        {
+          "key": "q6-t219-relative-dual-gradient-blocks",
+          "t_number": "T219",
+          "path": "theorems/T219-q6-relative-dual-gradient-blocks.md",
+          "script": "scripts/audit_q6_t219_relative_dual_gradient.py",
+          "audit": "audits/Q6_T219_RELATIVE_DUAL_GRADIENT.json",
+          "role": "Q6 relative dual gradient blocks",
+          "status": "SOURCE_ARTIFACT",
+          "epistemic": "NUMERIC"
+        },
+        {
+          "key": "vesica-p1-gradient-operator",
+          "path": "scripts/audit_vesica_p1_gradient_operator.py",
+          "doc": "docs/research/vesica-p1-gradient-operator.md",
+          "workflow": ".github/workflows/vesica-p1-gradient-operator.yml",
+          "role": "Vesica P1 gradient operator",
+          "status": "SOURCE_ARTIFACT",
+          "epistemic": "NUMERIC"
+        },
+        {
+          "key": "T144-dirichlet-laplacian-commutator-ANCHOR-OPEN",
+          "t_number": "T144",
+          "status": "ASSET_ANCHOR_OPEN",
+          "epistemic": "OPEN",
+          "note": "Must resolve exact Vesica-Q6 Dirichlet energy / Laplacian commutator artifact by filename/PR before K2/BG integration; T144-2i-molien-cumulative-hilbert-odd-degree-correspondence.md appears to be a different record.",
+          "candidate_assets": [
+            "formalization/Quantum/Q6Kirchhoff.lean",
+            "audits/q6_weighted_kirchhoff_hodge.py",
+            "docs/Q6_WEIGHTED_KIRCHHOFF_HODGE.md",
+            "theorems/T205-kirchhoff-maxwell-bulk.md",
+            "theorems/T099-shao-yong-q6-kirchhoff-network.md"
+          ]
+        }
+      ]
+    },
+    "M4": {
+      "title": "Fourth Moment / Four-Vector / Energy-Momentum / Coframe Integration",
+      "status": "PENDING_RECOVERY",
+      "mandatory_assets": [
+        {"key": "S004-rgs-seed-fourth-moment-anisotropy", "path": "theorems/S004-rgs-seed-fourth-moment-anisotropy.md", "role": "RGS fourth moment M2=80 I3 and M4 tensor", "status": "SOURCE_ARTIFACT", "epistemic": "TO_REPRODUCE"},
+        {"key": "S005-S009-constitutive-connection-ferraris", "status": "PENDING_RECOVERY", "role": "S005-S009 constitutive operator, SO(3) connection current, Maxwell obstruction, A4 intertwiner, coframe variation, Ferraris rotating fields", "epistemic": "TO_RECOVER"}
+      ]
+    },
+    "QH": {
+      "title": "Quaternionic / Icosahedral / Spinorial Bridge",
+      "status": "PENDING_RECOVERY",
+      "mandatory_assets": [
+        {"key": "T035-T036-binary-icosahedral-2I", "status": "PENDING_RECOVERY", "role": "120 unit quaternions 2I, generators, quotient 2I/{±1}=A5", "epistemic": "TO_RECOVER"},
+        {"key": "T026-T034-2I-irreducibles", "status": "PENDING_RECOVERY", "role": "Nine irreducible dimensions 1,2,2,3,3,4,4,5,6 and character data", "epistemic": "TO_RECOVER"},
+        {"key": "T121-T123-T164-A5-Q6", "status": "PENDING_RECOVERY", "role": "A5 action on Q6/exterior module, quaternionic three-branch resolution, central-character obstruction", "epistemic": "TO_RECOVER"},
+        {"key": "T063-T165-spinorial-lorentzian-lift", "status": "PENDING_RECOVERY", "role": "H≈R4, SU(2), SL(2,C), Spin(1,3), biquaternionic construction", "epistemic": "TO_RECOVER"}
+      ]
+    }
+  },
+  "external_certified_inputs": {
+    "PR_1522": {"role": "Antipodal relative CSS [[192,1,6]] and 64->32x2 isometry", "status": "MERGED_ON_BASE_BRANCH", "do_not_modify": true},
+    "PR_1591": {"role": "Signed cocycle sigma with Hol=-1 and deck-invariant realization", "status": "OPEN_DRAFT_CERTIFIED_LOCALLY", "do_not_modify": true},
+    "PR_1592": {"role": "Vesica eight-panel frame incidence checkpoint", "status": "DRAFT_CI_UNVERIFIED", "consume_only": true},
+    "PR_1593": {"role": "T257 coframe SU(2) vs Z2 sigma comparison", "status": "DRAFT", "result": "CENTER_SIGN_MISMATCH_OR_GAUGE_DEPENDENT", "do_not_modify": true},
+    "PR_1552": {"role": "600-cell to Q6 chain map prerequisite", "status": "OPEN_PENDING_EXACT_BOUNDARY_AUDIT", "do_not_modify": true}
+  }
+}
