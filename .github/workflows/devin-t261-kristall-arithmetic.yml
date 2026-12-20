@@ -1,0 +1,33 @@
+name: Devin T261 Kristall arithmetic audit
+
+on:
+  push:
+    paths:
+      - 'scripts/audit_t261_kristall_arithmetic.py'
+      - 'tests/test_t261_kristall_arithmetic.py'
+      - 'research/T261_KRISTALL_ARITHMETIC_FOUNDATION.json'
+      - 'research/T261_KRISTALL_ARITHMETIC_FOUNDATION.md'
+      - '.github/workflows/devin-t261-kristall-arithmetic.yml'
+  pull_request:
+    paths:
+      - 'scripts/audit_t261_kristall_arithmetic.py'
+      - 'tests/test_t261_kristall_arithmetic.py'
+      - 'research/T261_KRISTALL_ARITHMETIC_FOUNDATION.json'
+      - 'research/T261_KRISTALL_ARITHMETIC_FOUNDATION.md'
+      - '.github/workflows/devin-t261-kristall-arithmetic.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  t261-kristall:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pytest
+      - run: python -m unittest tests.test_t261_kristall_arithmetic -v
