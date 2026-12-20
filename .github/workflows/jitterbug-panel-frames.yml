@@ -17,7 +17,10 @@ on:
       - "tests/test_t142_gray_panel_frame_transport.py"
       - "research/issue_398/t142_gray_full_panel_frame_transport.md"
       - "research/issue_398/phase_to_gray_identifiability_and_calibration_protocol.md"
+      - "research/issue_398/jitterbug_family_comparison.md"
+      - "research/issue_398/jessen_golden_cosine_audit.md"
       - "tests/test_issue398_phase_identifiability.py"
+      - "tests/test_jessen_golden_cosine.py"
       - ".github/workflows/jitterbug-panel-frames.yml"
   pull_request:
     paths:
@@ -31,6 +34,14 @@ on:
       - "scripts/audit_t101_trigram_to_jitterbug_panel_frames.py"
       - "tests/test_t101_trigram_to_jitterbug_panel_frames.py"
       - "research/T101_TRIGRAM_EIGHT_JITTERBUG_PANEL_FRAME_MAP_2026-12-04.md"
+      - "scripts/audit_t142_gray_panel_frame_transport.py"
+      - "tests/test_t142_gray_panel_frame_transport.py"
+      - "research/issue_398/t142_gray_full_panel_frame_transport.md"
+      - "research/issue_398/phase_to_gray_identifiability_and_calibration_protocol.md"
+      - "research/issue_398/jitterbug_family_comparison.md"
+      - "research/issue_398/jessen_golden_cosine_audit.md"
+      - "tests/test_issue398_phase_identifiability.py"
+      - "tests/test_jessen_golden_cosine.py"
       - ".github/workflows/jitterbug-panel-frames.yml"
 
 jobs:
@@ -61,3 +72,5 @@ jobs:
         run: python -m unittest tests.test_t142_gray_panel_frame_transport -v
       - name: Test phase-to-Gray identifiability boundary
         run: python -m unittest tests.test_issue398_phase_identifiability -v
+      - name: Test exact Jessen and golden-ratio cosine identities
+        run: python -m unittest tests.test_jessen_golden_cosine -v
