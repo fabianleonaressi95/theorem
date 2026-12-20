@@ -77,7 +77,11 @@ class T295ShapePowerAuditTests(unittest.TestCase):
         self.assertEqual(result["swap_on_64_states"]["characteristic_two_image_dimension"], 28)
         self.assertEqual(result["swap_on_diagonal_orbits"]["invariants_in_plus_module"], 4)
         self.assertEqual(result["swap_on_diagonal_orbits"]["invariants_in_minus_module"], 1)
-        self.assertEqual(result["product_group_orbits"]["sizes"], [1, 7, 7, 49])\n        fano = result["fano_compatible_contragredient_action"]\n        self.assertEqual(fano["orbit_sizes"], [1, 7, 7, 21, 28])\n        self.assertTrue(fano["dot_product_incidence_preserved"])\n        self.assertEqual(fano["fixed_subgroup_order"], 6)
+        self.assertEqual(result["product_group_orbits"]["sizes"], [1, 7, 7, 49])
+        fano = result["fano_compatible_contragredient_action"]
+        self.assertEqual(fano["orbit_sizes"], [1, 7, 7, 21, 28])
+        self.assertTrue(fano["dot_product_incidence_preserved"])
+        self.assertEqual(fano["fixed_subgroup_order"], 6)
         self.assertFalse(result["relation_to_existing_GAP_module"]["same_36_as_characteristic_zero_swap_plus"])
 
     def test_integrated_audit_epistemic_labels(self):
