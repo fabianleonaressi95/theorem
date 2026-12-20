@@ -35,7 +35,8 @@ The Q6 quotient decomposition 60=6+6+6+6+36 is a representation-theoretic result
 
 - Triangulation, face counts, links, minimal nonfaces, and face-ring presentation: **EXACT_COMBINATORIAL** (scripted certificate).
 - Face-ring h-vector: **EXACT_COMBINATORIAL**.
-- Concrete Artinian/socle reduction: **OPEN**.
+- Explicit l.s.o.p. specified and facet restrictions algebraically certified by a Vandermonde argument; execution script added but not yet run.
+- Interior-socle quotient B, its graded dimensions, and Lefschetz ranks: **OPEN**.
 - Lefschetz element and ranks/isomorphisms: **OPEN**.
 - Comparison with the Q6 60-dimensional quotient: **OPEN**.
 - Optical/physiological interpretation: **OPEN**.
