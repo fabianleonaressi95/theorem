@@ -75,6 +75,26 @@ For every stage, the face-edge incidence count equals \\(2E\\): respectively 24,
 
 **Limit:** the f-vectors and face-size inventories do not encode which face is connected to which vertex or edge. They therefore do not determine the transition maps.
 
+
+## 4b. Panel-level event ledger and incidence surgery
+
+A closer reading of the Figure 6-18 caption and the following paragraph gives a finer event sequence:
+
+| Panel | Source-supported interpretation | What is not inferred |
+|---|---|---|
+| a | octahedron \\(\\{3,4\\}\\) | moving-face coordinates |
+| d | intermediate drawing pose | no regular-solid label assigned from OCR alone |
+| e | icosahedron \\(\\{3,5\\}\\), mid-phase | no vertex/face bijection to the octahedron |
+| g | cuboctahedral phase \\((3.4)^2\\); triangular faces are removed | no identities for the eight individual triangles |
+| h | square faces are positioned in the polyhedron | no face-by-face correspondence is claimed |
+| l | cube \\(\\{4,3\\}\\) | no vertex/edge map from the preceding panel |
+
+The caption identifies the named configurations, while the prose specifically says that the triangular faces are removed at g and the square faces are positioned at h. Since the cuboctahedron has eight triangular and six square faces, the event ledger records eight triangle deletions and six square-face placements as **counts inferred from the standard solid inventories**, not as face identities.
+
+This changes the appropriate formal target. A single cellular chain map across the whole g-to-h operation is not justified by the source: the operation explicitly includes deletion and repositioning. A better candidate is a stratified incidence-surgery model, represented by a span/correspondence or a relative chain-complex construction. Which one is correct depends on the missing face identifications and boundary orientations.
+
+The panel/event ledger is machine-readable in `data/stuart_figure_6_18_stage_inventory.json`. The status is **SOURCE_SUPPORTED_EVENT_ORDER / INCIDENCE_SURGERY_OPEN**. No exact transition matrix is claimed.
+
 ## 5. What can and cannot be formalised now
 
 For each fixed stage \(X_j\), define its incidence complex
