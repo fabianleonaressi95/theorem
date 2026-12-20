@@ -1,0 +1,60 @@
+{
+  "angle_16_4675604": {
+    "formula": "theta_snub = atan((t-1)/(t+1)), t^3-t^2-t-1=0, t>1",
+    "name": "standard uniform snub-cube twist angle",
+    "provenance": [
+      "NASA technical polyhedron data report 19960054372",
+      "Sandoval-Salazar et al., Mundo Nano 15(29), 2022",
+      "Wolfram MathWorld, Snub Cube"
+    ],
+    "reported_value_degrees": 16.46756040038636,
+    "theta_degrees_numeric": 16.467560400386358,
+    "theta_radians_numeric": 0.2874131487577776,
+    "tribonacci_root_numeric": 1.839286755214161
+  },
+  "angle_22_5": {
+    "formula": "pi/8 = 22.5 degrees under the source's stated convention",
+    "missing_data": [
+      "rotation axis",
+      "moving panel set",
+      "fixed reference frame",
+      "local versus global/octagonal-frame angle"
+    ],
+    "name": "In2Infinity reported square-face rotation",
+    "provenance": [
+      "In2Infinity, Brillouin Zones and the Geometry of Ferromagnetic and Electrically Conductive Waves",
+      "In2Infinity, D-orbital Geometry - Part 1"
+    ],
+    "theta_degrees_numeric": 22.5
+  },
+  "distinct_third_value": {
+    "name": "Gray Jitterbug VE-icosahedron angle",
+    "note": "Different Jitterbug configuration; included to prevent conflation with pi/8.",
+    "reported_degrees": 22.23875609
+  },
+  "relation_test": {
+    "conclusion": "Under the standard snub-cube convention, theta_snub is not pi/8: the equality would force the Tribonacci root to be 1+sqrt(2), which does not satisfy its cubic.",
+    "cubic_at_1_plus_sqrt2_in_Q_sqrt2": {
+      "coefficients_a_b_for_a_plus_b_sqrt2": [
+        2,
+        2
+      ],
+      "is_zero": false
+    },
+    "difference_degrees": 6.032439599613642,
+    "theta_snub_equals_pi8_iff": "t = 1+sqrt(2)"
+  },
+  "scope": {
+    "not_proved": [
+      "the precise geometric meaning of the source's 22.5-degree claim",
+      "a common parametric family containing both angles",
+      "any kinematic path realizing either angle"
+    ],
+    "proved": [
+      "exact formulas and numerical values for both stated angles",
+      "the two values differ under the standard snub-cube convention",
+      "theta_snub=pi/8 would imply an algebraic contradiction"
+    ]
+  },
+  "status": "EXACT_CERTIFICATE"
+}

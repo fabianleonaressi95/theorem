@@ -1,0 +1,42 @@
+name: Devin 1581 P2 angle provenance
+
+on:
+  push:
+    branches:
+      - research/devin-1581-p2-angle-provenance
+    paths:
+      - 'scripts/audits/devin1581_angle_provenance.py'
+      - 'tests/test_devin1581_angle_provenance.py'
+      - 'research/issue_1581/P2_angle_provenance.md'
+      - '.github/workflows/devin1581-angle-provenance.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/audits/devin1581_angle_provenance.py'
+      - 'tests/test_devin1581_angle_provenance.py'
+      - 'research/issue_1581/P2_angle_provenance.md'
+      - '.github/workflows/devin1581-angle-provenance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  angle-provenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependency
+        run: python -m pip install --upgrade pip pytest
+      - name: Run angle provenance tests
+        env:
+          PYTHONPATH: .
+        run: python -m pytest tests/test_devin1581_angle_provenance.py -q
+      - name: Emit reproducible audit
+        env:
+          PYTHONPATH: .
+        run: python scripts/audits/devin1581_angle_provenance.py
