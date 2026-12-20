@@ -23,3 +23,7 @@ In particular, no map from the six square faces to the six cube faces is asserte
 - **EXACT_COMBINATORIAL_MODEL:** standard cuboctahedron face and edge incidence with oriented boundaries.
 - **SOURCE_SUPPORTED:** Williams's reported removal/repositioning event order.
 - **OPEN:** identification of the canonical labels with the actual moving faces in panels g/h; all transition maps to panel l.
+
+## Audit execution status
+
+The generated incidence data was checked during construction: 12 vertices, 24 distinct edges, 14 faces (8 triangles and 6 squares), 48 face-edge incidences, every edge in exactly two faces, Euler characteristic 2, and zero boundary at every vertex for each oriented face boundary. The repository Python audit and regression test have been added but have **not** been executed in this session; no GitHub Actions run was returned for the latest test commit. Do not mark the test suite as passed until it is actually run.
