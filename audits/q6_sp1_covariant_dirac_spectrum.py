@@ -83,7 +83,7 @@ def scale_g(c, a):
 def kron_g(a, b):
     return [[gmul(a[i][j], b[p][q])
              for j in range(len(a[0])) for q in range(len(b[0]))]
-            for i in range(len(a)) for p in range(len(a))]
+            for i in range(len(a)) for p in range(len(b))]
 
 
 def adjoint_g(a):
