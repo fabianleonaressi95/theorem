@@ -1,8 +1,53 @@
 {
   "all_exit_zero": true,
   "certificate": "t261_consumed_dependencies",
+  "known_blockers": [
+    {
+      "detail": "manual run exceeded 120s; not promoted",
+      "name": "t162_refined_covariant_whitney_commuting_defect",
+      "path": "scripts/audit_t162_refined_covariant_whitney_commuting_defect.py",
+      "state": "EXECUTED_TIMEOUT"
+    },
+    {
+      "detail": "script path absent in this checkout",
+      "name": "q6_boundary_operators",
+      "path": "scripts/audit_q6_boundary_operators.py",
+      "state": "REGISTERED_ONLY"
+    },
+    {
+      "detail": "script path absent in this checkout",
+      "name": "q6_cubical_betti_exact",
+      "path": "scripts/audit_q6_cubical_betti_exact.py",
+      "state": "REGISTERED_ONLY"
+    },
+    {
+      "detail": "script path absent in this checkout",
+      "name": "q6_divisor_incidence",
+      "path": "scripts/audit_q6_divisor_incidence.py",
+      "state": "REGISTERED_ONLY"
+    },
+    {
+      "detail": "script path absent in this checkout",
+      "name": "q6_delta_complex_orientation",
+      "path": "scripts/audit_q6_delta_complex_orientation.py",
+      "state": "REGISTERED_ONLY"
+    },
+    {
+      "detail": "script path absent in this checkout",
+      "name": "q6_cubical_refinement_poset",
+      "path": "scripts/audit_q6_cubical_refinement_poset.py",
+      "state": "REGISTERED_ONLY"
+    },
+    {
+      "detail": "requires --input/--output arguments; not executed without certified inputs",
+      "name": "rgs_q6_hodge_scaling",
+      "path": "scripts/audit_rgs_q6_hodge_scaling.py",
+      "state": "REGISTERED_ONLY"
+    }
+  ],
   "results": [
     {
+      "command": "PYTHONPATH=. python3 audits/vesica_eisenstein_c6_kappa7_bridge.py",
       "exit_code": 0,
       "markers_found": [
         "EXACT_EMBEDDING_INTERTWINER=PASS",
@@ -20,9 +65,11 @@
         "EXACT_EMBEDDING_INTERTWINER=PASS",
         "T_hex=E*M_kappa*E^{-1}=diag(sigma^j(kappa)), j=0..5",
         "embedding_eigenvalues=0.665181890014943623, 0.495727255167483870, -15.7579119029673554, -0.665181890014943623, -0.495727255167483870, 15.7579119029673554"
-      ]
+      ],
+      "timed_out": false
     },
     {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_49_davenport_heilbronn_sqrt7.py",
       "exit_code": 0,
       "markers_found": [
         "Q6 edges: 3 + 3 + 9 + 9 + 21 + 21 + 126 = 192",
@@ -39,9 +86,11 @@
         "kappa_5 (classical DH parameter) = 0.284079043840412",
         "kappa_7 (recorded q=7 trigonometric parameter) = 0.665181890014944",
         "LIMIT: no q=7 Davenport\u2013Heilbronn functional equation is proved."
-      ]
+      ],
+      "timed_out": false
     },
     {
+      "command": "PYTHONPATH=. python3 scripts/audit_davenport_heilbronn_mod7_characters.py",
       "exit_code": 0,
       "markers_found": [
         "All period-7 Davenport-Heilbronn numerical audits passed"
@@ -58,9 +107,11 @@
         "tau(chi) = -2.440133358345538 +1.022618791871796i",
         "epsilon(chi) = 0.386513572759156 +0.922283718859307i",
         "All period-7 Davenport-Heilbronn numerical audits passed."
-      ]
+      ],
+      "timed_out": false
     },
     {
+      "command": "PYTHONPATH=. python3 scripts/audit_zeckendorf_nontautological.py",
       "exit_code": 0,
       "markers_found": [
         "non-tautological injective coding EXISTS",
@@ -78,9 +129,11 @@
         "  \"group_law\": \"XOR on code strings != Q6 addition (exponent obstruction stands)\",",
         "  \"status\": \"non-tautological injective coding EXISTS; sector/group-law-respecting one remains OPEN\"",
         "}"
-      ]
+      ],
+      "timed_out": false
     },
     {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_leibniz_sectors.py",
       "exit_code": 0,
       "markers_found": [
         "49_isotypic",
@@ -98,9 +151,11 @@
         "    \"49_isotypic\": \"1+6+6+36 under GL(3,2) as predicted\"",
         "  }",
         "}"
-      ]
+      ],
+      "timed_out": false
     },
     {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_zeckendorf_map.py",
       "exit_code": 0,
       "markers_found": [
         "M8: explicit injective map EXISTS",
@@ -118,9 +173,11 @@
         "    \"status\": \"M8: explicit injective map EXISTS (positional); a CANONICAL Zeckendorf-based coding respecting the group law or the sector partition non-trivially remains OPEN\"",
         "  }",
         "}"
-      ]
+      ],
+      "timed_out": false
     },
     {
+      "command": "PYTHONPATH=. python3 scripts/audit_zeckendorf_automaton.py",
       "exit_code": 0,
       "markers_found": [
         "NO-GO proven",
@@ -137,9 +194,11 @@
         "  \"status\": \"Zeckendorf-automaton for Q6 group law: NO-GO proven for value-string coding; alternative codings remain OPEN\"",
         "}",
         "max influence: 6 worst: (0, 1, 0, '0', '100000')"
-      ]
+      ],
+      "timed_out": false
     },
     {
+      "command": "PYTHONPATH=. python3 scripts/audit_eisenstein_pentagon_obstruction.py",
       "exit_code": 0,
       "markers_found": [
         "bridge_reformulation",
@@ -157,9 +216,11 @@
         "    \"literature\": \"crystallographic restriction theorem (e.g., Joyce-Monaghan symmetry notes; Senechal, Quasicrystals and Geometry); Eisenstein integers = Z[zeta_3] ring of integers of Q(zeta_3)\"",
         "  }",
         "}"
-      ]
+      ],
+      "timed_out": false
     },
     {
+      "command": "PYTHONPATH=. python3 audits/davenport_heilbronn_kappa_fields.py",
       "exit_code": 0,
       "markers_found": [
         "Q(kappa_7)",
@@ -177,9 +238,11 @@
         "Q(kappa_7) = Q(zeta_7)^+(sqrt(3)): kappa_7/sqrt(3) has minimal",
         "polynomial x^3+9x^2-x-1 (same field as 2cos(2pi/7)), and sqrt(3) is",
         "its unique quadratic subfield."
-      ]
+      ],
+      "timed_out": false
     },
     {
+      "command": "PYTHONPATH=. python3 audits/davenport_heilbronn_de_aquino_bridge.py",
       "exit_code": 0,
       "markers_found": [
         "common_operator_status",
@@ -196,9 +259,11 @@
         "cayley_roundtrip_error: 0.0",
         "de_aquino_convention: psi = alpha; alpha_inverse is approximately 137",
         "common_operator_status: OPEN: no shared operator or derived map established"
-      ]
+      ],
+      "timed_out": false
     },
     {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_projective_f7_singer_cycle.py",
       "exit_code": 0,
       "markers_found": [
         "CONFIRMED nonzero affine-translation defects",
@@ -214,7 +279,860 @@
         "PASS internal Q6 mixed-block edges: 126",
         "CONFIRMED nonzero affine-translation defects: x=1, y=1",
         "The bijection to F_7^2 is exact; it is not a cubical graph isomorphism."
-      ]
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 research/audits/audit_zeckendorf_zernike_leibniz_hodge.py",
+      "exit_code": 0,
+      "markers_found": [
+        "PASS exact polynomial Leibniz identities",
+        "LIMIT"
+      ],
+      "markers_missing": [],
+      "name": "zeckendorf_zernike_leibniz_hodge",
+      "path": "research/audits/audit_zeckendorf_zernike_leibniz_hodge.py",
+      "tail": [
+        "PASS Zeckendorf round-trips: 2000",
+        "PASS Zeckendorf <-> admissible Zernike modes: 861",
+        "PASS exact radial orthogonality integrals: 489",
+        "PASS exact polynomial Leibniz identities: 48",
+        "PASS filled-triangle cochain/Hodge sanity: (2, 1, 1)",
+        "LIMIT: no Q6 operator intertwiner, spherical transform, or physical claim tested."
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_t245_fibonacci_q6_triplets.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "t245_fibonacci_q6_triplets",
+      "path": "scripts/audit_t245_fibonacci_q6_triplets.py",
+      "tail": [
+        "        \"111111\",",
+        "        \"111111\"",
+        "      ]",
+        "    ],",
+        "    \"tensor_equivariance\": \"PASS: DA(rev)=P DB P^T; DB(rev)=P DA P^T; C(rev)=P C^T P^T\"",
+        "  },",
+        "  \"title\": \"T245 Fibonacci--hexagram--anisotropic triplet audit\"",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_spacetime_fibonacci_q6.py",
+      "exit_code": 0,
+      "markers_found": [
+        "CONDITIONAL"
+      ],
+      "markers_missing": [],
+      "name": "spacetime_fibonacci_q6",
+      "path": "scripts/audit_spacetime_fibonacci_q6.py",
+      "tail": [
+        "    \"valid_nonconsecutive_subsets\": 21,",
+        "    \"distinct_sums\": 21,",
+        "    \"max_sum\": 20,",
+        "    \"needed_to_index_8_trigrams\": 8,",
+        "    \"verdict\": \"G_F supports only 21 distinct Zeckendorf sums (max 20) \\u2014 cannot index 8 trigram states plus a distinguished reference\"",
+        "  },",
+        "  \"overall\": \"M8 Fibonacci-Q6: the G_F/G_Z partition is EXACTLY the single/multi-term Zeckendorf split of [1,13]. The link to Q6 sectors rests on count coincidences (6=dim, 7=sector) with no canonical map: T3 shows G_F cannot even index the 8 trigram states under Zeckendorf constraints. Status: CONDITIONAL \\u2014 requires an explicit proposed map before any further claim.\"",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_matched_radius_fibonacci_modes.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "q6_matched_radius_fibonacci_modes",
+      "path": "scripts/audit_q6_matched_radius_fibonacci_modes.py",
+      "tail": [
+        "  \"verdict\": {",
+        "    \"matched_radius_mode_comparison\": \"NUMERIC synthetic comparison\",",
+        "    \"Fibonacci_spectral_preference\": \"NOT ESTABLISHED; raw energy is strongly order-dependent and the exploratory linear log-energy detrend must be interpreted cautiously\",",
+        "    \"physiological_validation\": \"OPEN\",",
+        "    \"canonical_Q6_spectral_quantizer\": \"OPEN\"",
+        "  }",
+        "}",
+        "records=702; output=/home/fabianleo/theorem-devin-1581/main/audits/Q6_MATCHED_RADIUS_FIBONACCI_MODES.json"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_t112_golden_kthny.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "t112_golden_kthny",
+      "path": "scripts/audit_t112_golden_kthny.py",
+      "tail": [
+        "      \"det\": 1",
+        "    }",
+        "  ],",
+        "  \"coordinate_energy_before\": 8.5,",
+        "  \"coordinate_energy_after\": 8.5,",
+        "  \"coordinate_covariance_residual\": 0.0,",
+        "  \"scope\": \"algebraic audit only; no KTHNY dynamics or critical scaling\"",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_t139_supergolden_icosahedron.py",
+      "exit_code": 0,
+      "markers_found": [
+        "||[L,J]||_F=0.000e+00"
+      ],
+      "markers_missing": [],
+      "name": "t139_supergolden_icosahedron",
+      "path": "scripts/audit_t139_supergolden_icosahedron.py",
+      "tail": [
+        "V=12 E=30 F=20 Euler=2",
+        "edge classes (length: count): {2.0: 30}",
+        "face classes (sorted side lengths: count): {(2.0, 2.0, 2.0): 20}",
+        "area=34.641016151378 volume=17.453559924999",
+        "spectrum=[-4.440892099e-16  6.909830056e-01  6.909830056e-01  6.909830056e-01",
+        "  1.500000000e+00  1.500000000e+00  1.500000000e+00  1.500000000e+00",
+        "  1.500000000e+00  1.809016994e+00  1.809016994e+00  1.809016994e+00]",
+        "||[L,J]||_F=0.000e+00"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_golden_zonotope_t161.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "q6_golden_zonotope_t161",
+      "path": "scripts/audit_q6_golden_zonotope_t161.py",
+      "tail": [
+        "  \"minkowski_sum_reconstruction_max_residual\": 1.5700924586837752e-16,",
+        "  \"q6_state_count\": 64,",
+        "  \"zonotope_combinatorics_if_general_position\": {",
+        "    \"edges\": 60,",
+        "    \"rhombic_facets\": 30,",
+        "    \"vertices\": 32",
+        "  }",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_zeta15_minkowski.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "zeta15_minkowski",
+      "path": "scripts/audit_zeta15_minkowski.py",
+      "tail": [
+        "    \"next_steps_open\": [",
+        "      \"Minkowski window selection\",",
+        "      \"physical/internal space split\",",
+        "      \"quasiperiodic module\",",
+        "      \"finite sampling -> Q6 map\"",
+        "    ]",
+        "  }",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 experiments/q6_golden_superaurea_cuboid_sphere_audit.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "golden_superaurea_cuboid_sphere",
+      "path": "experiments/q6_golden_superaurea_cuboid_sphere_audit.py",
+      "tail": [
+        "      0.5,",
+        "      0.8090169943749475",
+        "    ],",
+        "    \"golden_section_radius\": 0.7861513777574234,",
+        "    \"golden_section_height\": 0.6180339887498947",
+        "  },",
+        "  \"classification\": \"NUMERIC regression checks; symbolic proofs are in the companion note\"",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_64tg_t098_gradient_barycentre_bridge.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "t098_gradient_barycentre_bridge",
+      "path": "scripts/audit_64tg_t098_gradient_barycentre_bridge.py",
+      "tail": [
+        "  },",
+        "  \"tetrahedral_moments\": {",
+        "    \"diameter_over_a\": 0.5,",
+        "    \"max_abs_covariance_error_at_a_1\": 1.734723475976807e-18,",
+        "    \"quadratic_barycentric_rule\": \"E_T[rho] = rho(b_T) + (a^2/320)*Delta(rho)(b_T), exact for quadratic rho\",",
+        "    \"uniform_covariance_over_a2\": \"I_3/160\"",
+        "  }",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 audits/q6_barycentric_gradient_bridge.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "q6_barycentric_gradient_bridge",
+      "path": "audits/q6_barycentric_gradient_bridge.py",
+      "tail": [],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_t257_bg_gradient_barycentre.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "t257_bg_gradient_barycentre",
+      "path": "scripts/audit_t257_bg_gradient_barycentre.py",
+      "tail": [
+        "{",
+        "  \"result\": \"PASS\",",
+        "  \"json\": \"/home/fabianleo/theorem-devin-1581/main/audits/T257_BG_GRADIENT_BARYCENTRE.json\",",
+        "  \"npy\": \"/home/fabianleo/theorem-devin-1581/main/audits/T257_BG_P1_PROJECTION_MATRIX.npy\"",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_t170_extended_jitterbug_barycentric_gradient.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "t170_extended_jitterbug_barycentric_gradient",
+      "path": "scripts/audit_t170_extended_jitterbug_barycentric_gradient.py",
+      "tail": [
+        "    \"anisotropic_negative_control\": {",
+        "      \"scale\": 1.2872455692317695,",
+        "      \"rms_relative\": 0.3231172883760934,",
+        "      \"max_relative\": 0.5537050954415821",
+        "    }",
+        "  },",
+        "  \"epistemic_status\": \"EXACT_REFERENCE_GEOMETRY_AND_MOMENT_IDENTITIES; FINITE_BRANCH_HOMOTHETY_OPEN\"",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_t146_dodecahedron_q6_dual_barycentre.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "t146_dodecahedron_q6_dual_barycentre",
+      "path": "scripts/audit_t146_dodecahedron_q6_dual_barycentre.py",
+      "tail": [
+        "nearest_induced_eigenvalue_to_4: 1.9999999999999978",
+        "nearest_induced_eigenvalue_to_6: 0.3147573033330513",
+        "nearest_geometric_eigenvalue_to_4: 1.036602442664536",
+        "nearest_geometric_eigenvalue_to_6: 1.2269405351631004",
+        "checks: {'icosahedron_20_faces': True, 'dodecahedron_30_edges': True, 'cubic_dual_graph': True, 'antipodal_face_involution': True, 'antipodal_dual_graph_automorphism': True, 'barycentre_rows_normalized': True, 'barycentre_antipodal_equivariance': True, 'selected_q6_sector_is_correct': True, 'selected_q6_map_has_rank_3': True, 'induced_energy_is_psd': True, 'chain_induced_energy_is_psd': True, 'dodecahedron_edge_chain_boundary_commutes': True, 'dodecahedron_edge_chain_antipodal_equivariance': True, 'dodecahedron_2_boundary_squared_zero': True, 'q6_2_boundary_squared_zero': True, 'dodecahedron_pentagons_fill_in_q6': True, 'pentagon_fill_antipodal_equivariance': True, 'q6_square_boundary_antipodal_equivariance': True, 'polar_metric_energy_is_psd': True}",
+        "all_structural_checks_pass: True",
+        "interpretation: The dual incidence, antipodal barycentre lift, and antipodal-equivariant Q6 chain map through dodecahedral 2-cells are valid. However, the canonical barycentre pullback, the Q6 path-chain energy, and the polar-dual inverse-square metric Laplacian do not produce the selected spectrum (0,4,6); the selected-sector intertwining tests fail. Thus these canonical constructions do not derive f.",
+        "wrote results/json/dodecahedron_q6_dual_barycentre_audit_2026-11-24.json"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_t218_gradient_barycenter.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "q6_t218_gradient_barycenter",
+      "path": "scripts/audit_q6_t218_gradient_barycenter.py",
+      "tail": [
+        "  \"status\": \"PASS_LOCAL_SUSCEPTIBILITY_ONLY\",",
+        "  \"limitations\": [",
+        "    \"No primal-dual incidence map is constructed by this audit.\",",
+        "    \"No absolute/relative boundary chain certificate is claimed.\",",
+        "    \"No discrete Hodge star or double-star identity is claimed.\",",
+        "    \"PSU anisotropy must be supplied by the independent T209 metric.\"",
+        "  ]",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_t219_relative_dual_gradient.py",
+      "exit_code": 0,
+      "markers_found": [
+        "PASS_EXACT_INCIDENCE_AND_LOCAL_COVARIANCE"
+      ],
+      "markers_missing": [],
+      "name": "q6_t219_relative_dual_gradient",
+      "path": "scripts/audit_q6_t219_relative_dual_gradient.py",
+      "tail": [
+        "    0,",
+        "    0,",
+        "    0,",
+        "    1",
+        "  ],",
+        "  \"status\": \"PASS_EXACT_INCIDENCE_AND_LOCAL_COVARIANCE\",",
+        "  \"scope_note\": \"No metric-normalized Hodge star or PSU throat coupling is certified.\"",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_cell_hodge.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "q6_cell_hodge",
+      "path": "scripts/audit_q6_cell_hodge.py",
+      "tail": [
+        "    \"6\": 20,",
+        "    \"8\": 15,",
+        "    \"10\": 6,",
+        "    \"12\": 1",
+        "  },",
+        "  \"L0_matches\": true,",
+        "  \"flag_complex_note\": \"max clique in Q6 graph = 2, so the clique/flag complex IS the graph; the cubical complex is the correct cellular structure\"",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_cubical_hodge.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "q6_cubical_hodge",
+      "path": "scripts/audit_q6_cubical_hodge.py",
+      "tail": [
+        "    \"10\": 6,",
+        "    \"12\": 1,",
+        "    \"2\": 6,",
+        "    \"4\": 15,",
+        "    \"6\": 20,",
+        "    \"8\": 15",
+        "  }",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_full_cubical_hodge.py",
+      "exit_code": 0,
+      "markers_found": [
+        "gauge_covariant_C2_C3_extension",
+        "OPEN"
+      ],
+      "markers_missing": [],
+      "name": "q6_full_cubical_hodge",
+      "path": "scripts/audit_q6_full_cubical_hodge.py",
+      "tail": [
+        "    \"incidence_and_ranks\": \"EXACT\",",
+        "    \"unit_weight_hodge_spectra\": \"EXACT (product formula)\",",
+        "    \"PSU_geometric_identification\": \"OPEN\",",
+        "    \"Lorentzian_or_physical_Hodge_star\": \"OPEN\",",
+        "    \"gauge_covariant_C2_C3_extension\": \"OPEN\",",
+        "    \"PSU_AntiTwin_throat_matching\": \"OPEN\"",
+        "  }",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_cubical_chain_complex.py",
+      "exit_code": 0,
+      "markers_found": [
+        "euler_characteristic"
+      ],
+      "markers_missing": [],
+      "name": "q6_cubical_chain_complex",
+      "path": "scripts/audit_q6_cubical_chain_complex.py",
+      "tail": [
+        "  \"boundary_ranks_k1_to_k3\": [",
+        "    63,",
+        "    129,",
+        "    111",
+        "  ],",
+        "  \"euler_characteristic\": 1,",
+        "  \"interpretation\": \"Q6 graph cycle rank 129 belongs to the 1-skeleton; the full cubical 6-cube is contractible with Euler characteristic 1.\"",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_cup_product.py",
+      "exit_code": 0,
+      "markers_found": [
+        "zero_in_cohomology"
+      ],
+      "markers_missing": [],
+      "name": "q6_cup_product",
+      "path": "scripts/audit_q6_cup_product.py",
+      "tail": [
+        "  \"cup_algebra_skeleton\": {",
+        "    \"b1\": 0,",
+        "    \"nontrivial_products\": \"none -- H^1 = 0, so the only nonzero cup products are unital; H^2 cup H^2 = 0 (no 4-cells in skeleton)\",",
+        "    \"cup_of_ker_d1_lands_in_im_d1_max_residual\": 3.1086244689504383e-15,",
+        "    \"zero_in_cohomology\": true",
+        "  },",
+        "  \"structural_reason\": \"For skeleton cocycles a,b in ker d1: d2(a^b) = da^b - a^db = 0 in the FULL complex, so a^b in ker d2 = im d1 (H^2 of ambient cube = 0, contractible).  Hence every cup product of skeleton 1-classes is already exact -- the cup algebra of K^(2) is trivial.  The T201 six-dim channel therefore CANNOT appear as a cup-product constituent on the skeleton; multiplicative structure must live in the bulk (relative cohomology or ker d3 with intersection pairing).\"",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_hodge_dirac.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "q6_hodge_dirac",
+      "path": "scripts/audit_q6_hodge_dirac.py",
+      "tail": [
+        "  \"cold\": {",
+        "    \"A_Mselfadj\": 5.5021957449683823e-17,",
+        "    \"comm_JD\": 0.15111903374164184,",
+        "    \"anti_JD\": 1.9942825872079886,",
+        "    \"intertwine_conj\": 0.14139597567931814",
+        "  },",
+        "  \"B_gauge_cov\": 2.463170423995368e-16",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_covariant_hodge.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "q6_covariant_hodge",
+      "path": "scripts/audit_q6_covariant_hodge.py",
+      "tail": [
+        "  \"c3_antipode\": {",
+        "    \"conj\": 0.6950198163846689,",
+        "    \"plain\": 0.7013064247464375",
+        "  },",
+        "  \"c4_sym_comm\": 0.6858247879341739,",
+        "  \"c4_sym_phase_diff\": 0.0,",
+        "  \"c4_sym_anti_cov\": 0.6858247879341741",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_curvature_hodge_dirac.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "q6_curvature_hodge_dirac",
+      "path": "scripts/audit_q6_curvature_hodge_dirac.py",
+      "tail": [
+        "    \"0\": 0.08352077695670973,",
+        "    \"1\": 0.23052633307287046,",
+        "    \"2\": 0.4014962534512504,",
+        "    \"3\": 0.22713738387346,",
+        "    \"4\": 0.05731925264570938",
+        "  },",
+        "  \"note\": \"w_k normalized spectral measure of curvature field; sectors are face axis-pair and base Hamming weight, not the certified vertex V_k sectors\"",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_whitney_hodge_transport.py",
+      "exit_code": 0,
+      "markers_found": [
+        "MOSCO_AND_CONTINUUM_SPECTRAL_CONVERGENCE_OPEN"
+      ],
+      "markers_missing": [],
+      "name": "q6_whitney_hodge_transport",
+      "path": "scripts/audit_q6_whitney_hodge_transport.py",
+      "tail": [
+        "  \"codifferential_defect_R_frobenius\": 45.01802543407824,",
+        "  \"codifferential_defect_R_M0_weighted_frobenius\": 17.25637288378825,",
+        "  \"projected_codifferential_identity_frobenius\": 1.6401013764543424e-14,",
+        "  \"codifferential_remainder_orthogonality_frobenius\": 2.03956342371741e-14,",
+        "  \"hodge_energy_identity_frobenius\": 8.15536783002576e-14,",
+        "  \"R_is_nonzero\": true,",
+        "  \"epistemic_status\": \"FINITE_NESTED_FEEC_INJECTION_NUMERICALLY_VERIFIED; COMMUTING_AND_MASS_ISOMETRY_IDENTITIES_EXACT_BY_CONSTRUCTION; MOSCO_AND_CONTINUUM_SPECTRAL_CONVERGENCE_OPEN\"",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_feec_pullback_hodge_energy.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "q6_feec_pullback_hodge_energy",
+      "path": "scripts/audit_q6_feec_pullback_hodge_energy.py",
+      "tail": [
+        "      \"projected_codifferential_intertwining_relative_defect\": 9.456808889537974e-15,",
+        "      \"exact_energy_excess_factorization_relative_defect\": 1.1480639564231605e-14,",
+        "      \"exact_energy_excess_frobenius\": 148.3073142251173,",
+        "      \"coarse_exact_energy_frobenius\": 106.29720642245738,",
+        "      \"coarse_coexact_energy_frobenius\": 87.63560920082658",
+        "    }",
+        "  ]",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_hodge_anisotropic_mass.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "q6_hodge_anisotropic_mass",
+      "path": "scripts/audit_q6_hodge_anisotropic_mass.py",
+      "tail": [
+        "  \"factor_preserves\": true,",
+        "  \"generic_leaks\": true,",
+        "  \"status\": \"anisotropic Hodge mass: factorized weights transport sectors exactly; generic weights leak -- consistent with PR #1363 theorem\",",
+        "  \"open\": \"full k-form Hodge (k>=1) and mass matrices beyond diagonal edge weights remain CONDITIONAL; convergence to continuum unproven\"",
+        "}",
+        "leak unit: {'1': 0.0, '7_L': 0.0, '7_R': 0.0, '49': 0.0}",
+        "leak factor: {'1': 0.0, '7_L': 0.0, '7_R': 0.0, '49': 0.0}",
+        "leak generic: {'1': 0.0, '7_L': 0.0221, '7_R': 0.0214, '49': 0.0308}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_su2_link_laplacian.py",
+      "exit_code": 0,
+      "markers_found": [
+        "NUMERIC"
+      ],
+      "markers_missing": [],
+      "name": "q6_su2_link_laplacian",
+      "path": "scripts/audit_q6_su2_link_laplacian.py",
+      "tail": [
+        "  \"square_holonomy_nontrivial_count\": 228,",
+        "  \"max_square_holonomy_distance_from_identity\": 2.6666666666666665,",
+        "  \"covariant_laplacian_hermitian_error\": 0.0,",
+        "  \"covariant_laplacian_min_eigenvalue\": 1.101020514433639,",
+        "  \"covariant_laplacian_max_eigenvalue\": 10.898979485566349,",
+        "  \"covariant_laplacian_nonnegative_within_tolerance\": true,",
+        "  \"status\": \"NUMERIC for this explicit discrete connection and spectrum; not a continuum FPS-derived Dirac operator or a physical PSU-Anti-Twin solution\"",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_t208_psu_hodge.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "q6_t208_psu_hodge",
+      "path": "scripts/audit_q6_t208_psu_hodge.py",
+      "tail": [
+        "      -6.330877449797711e-18,",
+        "      1.2003105137340831e-17",
+        "    ],",
+        "    \"throat_flux_norm\": 4.57388604571985e-17,",
+        "    \"degree_note\": \"alpha_W is H^2 class; star_3(chan) is C^3 cochain -- pairing tested only against 3-dim throat functional w, NOT against the relative class.  No V6->H^2 claim made.\"",
+        "  },",
+        "  \"missing_data\": \"Barycentric dual cells of cubical faces are not cubical cells -- used algebraic Poincare dual instead. Pullback of Ellis metric to I^6 degenerate (rank<=3); PSU metric enters only at throat interface.  Geometric normalization of period (F: S^2 -> |K|) still open. star^2 involution verified numerically per degree.\"",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_t086_hodge_projection.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "t086_hodge_projection",
+      "path": "scripts/audit_t086_hodge_projection.py",
+      "tail": [
+        "    \"energy_schur\": 0.8277381346948021,",
+        "    \"hodge_residual\": 2.0472610065510606e-15",
+        "  },",
+        "  \"weighted_projector\": {",
+        "    \"M_self_adjoint_residual\": 7.276369973505896e-14,",
+        "    \"idempotence_residual\": 2.3516576337079818e-14",
+        "  }",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_t087_covariant_hodge.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "t087_covariant_hodge",
+      "path": "scripts/audit_t087_covariant_hodge.py",
+      "tail": [
+        "  \"seam_frame_covariance\": {",
+        "    \"jump_norm_difference\": 0.0",
+        "  },",
+        "  \"single_edge_twist\": {",
+        "    \"max_curvature_identity_residual\": 2.8720765497694386e-15,",
+        "    \"max_curvature_source_norm\": 4.5257728451420185",
+        "  }",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_qat_rgs_kirchhoff_fluid_gauge.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "qat_rgs_kirchhoff_fluid_gauge",
+      "path": "scripts/audit_qat_rgs_kirchhoff_fluid_gauge.py",
+      "tail": [
+        "    },",
+        "    {",
+        "      \"detail\": \"Need both chirality operators, mirror_site_perm and an explicit unitary spin map or mirror_spin_identity=true\",",
+        "      \"status\": \"NOT TESTED\",",
+        "      \"test\": \"specular unitary/antiunitary intertwining\"",
+        "    }",
+        "  ]",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_barycenter_duality.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "q6_barycenter_duality",
+      "path": "scripts/audit_q6_barycenter_duality.py",
+      "tail": [
+        "        -2.25,",
+        "        2.2",
+        "      ],",
+        "      \"ratio_at_tau0\": 1.0000000000000002,",
+        "      \"ratio_max\": 2.103726183728215",
+        "    }",
+        "  ]",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_vesica_p1_gradient_operator.py",
+      "exit_code": 0,
+      "markers_found": [
+        "OK"
+      ],
+      "markers_missing": [],
+      "name": "vesica_p1_gradient_operator",
+      "path": "scripts/audit_vesica_p1_gradient_operator.py",
+      "tail": [
+        "test_constant_and_zero_sum_eigenspaces (__main__.PairedVesicaP1Audit) ... ok",
+        "test_dimensionless_spectrum_and_missing_six (__main__.PairedVesicaP1Audit) ... ok",
+        "test_integer_matrix_identities (__main__.PairedVesicaP1Audit) ... ok",
+        "test_mass_inverse_times_stiffness (__main__.PairedVesicaP1Audit) ... ok",
+        "test_paired_sheet_swap_commutes_with_block_operator (__main__.PairedVesicaP1Audit) ... ok",
+        "----------------------------------------------------------------------",
+        "Ran 5 tests in 0.002s",
+        "OK"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_cmr_barycentric.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "q6_cmr_barycentric",
+      "path": "scripts/audit_q6_cmr_barycentric.py",
+      "tail": [
+        "  \"U1_reduction\": 0.0,",
+        "  \"flat_nilpotence\": 0.0,",
+        "  \"sparsity_same\": true,",
+        "  \"gauge_cov_bary\": 1.3651919860806228,",
+        "  \"gauge_cov_vertexface\": 1.472014262676289,",
+        "  \"monomial_S2\": false,",
+        "  \"match_residual\": null",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_cmr_incidence.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "q6_cmr_incidence",
+      "path": "scripts/audit_q6_cmr_incidence.py",
+      "tail": [
+        "  \"U1_reduction\": 0.0,",
+        "  \"flat_nilpotence\": 0.0,",
+        "  \"curved_defect_d1d0\": 43.638502478229306,",
+        "  \"sparsity_same\": true,",
+        "  \"gauge_cov_d1\": 1.3547828797426182,",
+        "  \"monomial_S2\": false,",
+        "  \"match_residual\": null",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_q6_deviation_partition.py",
+      "exit_code": 0,
+      "markers_found": [
+        "EXACT (combinatorial partition); CONDITIONAL (irrep reading)"
+      ],
+      "markers_missing": [],
+      "name": "q6_deviation_partition",
+      "path": "scripts/audit_q6_deviation_partition.py",
+      "tail": [
+        "    \"(True, False)\": 7,",
+        "    \"(True, True)\": 49",
+        "  },",
+        "  \"sum\": 64,",
+        "  \"identity\": \"64 = 1 + 7 + 7 + 49\",",
+        "  \"swap_symmetric\": true,",
+        "  \"status\": \"EXACT (combinatorial partition); CONDITIONAL (irrep reading)\"",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_dodecahedron_q6_chain_map.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "dodecahedron_q6_chain_map",
+      "path": "scripts/audit_dodecahedron_q6_chain_map.py",
+      "tail": [
+        "    4",
+        "  ],",
+        "  \"path_count_range\": [",
+        "    2,",
+        "    24",
+        "  ],",
+        "  \"antipodal_all_pass\": true",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_c60_q6_bridge.py",
+      "exit_code": 0,
+      "markers_found": [
+        "open"
+      ],
+      "markers_missing": [],
+      "name": "c60_q6_bridge",
+      "path": "scripts/audit_c60_q6_bridge.py",
+      "tail": [
+        "    \"identities\": [",
+        "      \"B1_K P1 = P0 B1_C60\",",
+        "      \"B2_K P2 = P1 B2_C60\"",
+        "    ],",
+        "    \"status\": \"open; no canonical cell assignment or map constructed\"",
+        "  },",
+        "  \"sw_intertwiner_status\": \"open; requires an explicit action on the Kathara/Q6 side and a commuting square.\"",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_c60_q6_vertex_bijection.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "c60_q6_vertex_bijection",
+      "path": "scripts/audit_c60_q6_vertex_bijection.py",
+      "tail": [
+        "  },",
+        "  \"obstruction\": {",
+        "    \"q6_bipartite\": true,",
+        "    \"c60_has_five_cycles\": true,",
+        "    \"adjacency_preserving_injection_possible\": false",
+        "  }",
+        "}",
+        "scritto: /home/fabianleo/theorem-devin-1581/main/audits/c60_q6_vertex_bijection.json"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_icosahedral_q6_mixed_representation.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "icosahedral_q6_mixed_representation",
+      "path": "scripts/audit_icosahedral_q6_mixed_representation.py",
+      "tail": [
+        "spatial_equivariance_residual: 4.0511959858349854e-14",
+        "internal_equivariance_residual: 3.5096771900504013e-14",
+        "degree_2_map: zero map (not a Hodge transfer)",
+        "source_boundary_ranks: [63, 129]",
+        "source_cycle_space_dimension: 129",
+        "source_betti_1: 0",
+        "source_betti_2: 111",
+        "transferred_source_cycle_rank: 0"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_h3_d6_q6_lorentzian.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [],
+      "name": "h3_d6_q6_lorentzian",
+      "path": "scripts/audit_h3_d6_q6_lorentzian.py",
+      "tail": [
+        "  \"Lorentz_metric\": \"diag(1,1,1,-1)\",",
+        "  \"interpretation\": {",
+        "    \"exact\": \"H3 of order 120 embeds in W(D6); the golden and Galois-conjugate 3D representations are exact intertwiners; the 64 Q6 sign-corners embed equivariantly in the E10 D6 parabolic and split into H3 orbits 12+12+20+20.\",",
+        "    \"Lorentzian\": \"A5 acts faithfully in SO+(3,1) by adjoining a fixed timelike coordinate to the golden 3D rotation representation; this induces the icosahedral action on S2.\",",
+        "    \"scope\": \"The specific parabolic W(D6) inside W(E10) fixes the Lorentzian complement pointwise. Thus this nontrivial A5 Lorentz representation is an abstract/induced representation, not the action inherited from that parabolic subgroup. The common fixed space of the golden 3D H3 representation is zero, so no nonzero spatial intertwiner to the trivial parabolic action exists.\",",
+        "    \"Q6_decomposition\": \"The orbit split 12+12+20+20 is distinct from the separate 1+7+7+49 graded decomposition.\"",
+        "  }",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_mathieu_kernel64_q6.py",
+      "exit_code": 0,
+      "markers_found": [
+        "EXACT_CERTIFICATE"
+      ],
+      "markers_missing": [],
+      "name": "mathieu_kernel64_q6",
+      "path": "scripts/audit_mathieu_kernel64_q6.py",
+      "tail": [
+        "    7,",
+        "    49",
+        "  ],",
+        "  \"scope\": \"standard six-cube target; no source identification\",",
+        "  \"square_count\": 240,",
+        "  \"status\": \"EXACT_CERTIFICATE\",",
+        "  \"vertex_count\": 64",
+        "}"
+      ],
+      "timed_out": false
+    },
+    {
+      "command": "PYTHONPATH=. python3 scripts/audit_t160_covariant_gradient_energy.py",
+      "exit_code": 0,
+      "markers_found": [],
+      "markers_missing": [
+        "NUMERIC"
+      ],
+      "name": "t160_covariant_gradient_energy",
+      "path": "scripts/audit_t160_covariant_gradient_energy.py",
+      "tail": [
+        "  ],",
+        "  \"first_eigenvalue_absolute_increments\": [",
+        "    0.08936125981207432,",
+        "    0.0199390021828445,",
+        "    0.007436989555772655",
+        "  ],",
+        "  \"status\": \"A covariant-gradient Galerkin discretization of the specified piecewise-smooth pullback connection. Numerical evidence only; no asymptotic error bound or spectral convergence theorem is claimed.\"",
+        "}"
+      ],
+      "timed_out": false
     }
   ],
   "scope": "executes recovered dependency audits; does not modify their certificates or promote OPEN items",

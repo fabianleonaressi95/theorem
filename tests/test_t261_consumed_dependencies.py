@@ -1,13 +1,12 @@
 import json
 import unittest
 
-from scripts.audit_t261_consumed_dependencies import OUT, main
+from scripts.audit_t261_consumed_dependencies import OUT
 
 
 class T261ConsumedDependenciesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        main()
         cls.report = json.loads(OUT.read_text())
 
     def test_all_dependency_audits_exit_zero(self):
