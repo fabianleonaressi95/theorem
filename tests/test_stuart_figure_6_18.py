@@ -49,7 +49,7 @@ def test_panel_event_ledger_preserves_source_uncertainty():
     data = load_data()
     events = data["figure_phase_events"]
     assert [event["panel"] for event in events] == ["a", "d", "e", "g", "h", "l"]
-    assert events[1]["source_status"] == "FIGURE_PANEL_NOT_SEPARATELY_CLASSIFIED"
+    assert events[1]["source_status"] == "PROSE_IDENTIFIES_AS_3_5"
     assert events[3]["face_event"] == {"remove_face_size": 3, "count": 8}
     assert events[4]["face_event"] == {"position_face_size": 4, "count": 6}
     assert data["transition_model"]["ordinary_chain_map_claimed"] is False
