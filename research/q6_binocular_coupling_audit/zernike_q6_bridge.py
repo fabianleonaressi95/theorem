@@ -153,3 +153,130 @@ def proportionality_residual(A: np.ndarray, B: np.ndarray) -> tuple[float, float
     norm = float(np.linalg.norm(A))
     residual = float(np.linalg.norm(A - c * B) / norm) if norm else 0.0
     return residual, c
+
+
+# --- Zeckendorf indexing and discrete Q6 Leibniz calculus -----------------
+
+def fibonacci_value(index: int) -> int:
+    """Fibonacci convention F_0=0, F_1=1; Zeckendorf uses indices >= 2."""
+    if index < 0:
+        raise ValueError("Fibonacci index must be nonnegative")
+    a, b = 0, 1
+    for _ in range(index):
+        a, b = b, a + b
+    return a
+
+
+def zeckendorf_indices(value: int) -> tuple[int, ...]:
+    """Canonical Zeckendorf indices for value >= 0, with F_2=1,F_3=2.
+
+    Zero is represented by the empty tuple. Returned indices are increasing
+    and no two are consecutive.
+    """
+    if value < 0:
+        raise ValueError("Zeckendorf coding requires a nonnegative integer")
+    if value == 0:
+        return ()
+    fibs = [1, 2]
+    while fibs[-1] <= value:
+        fibs.append(fibs[-1] + fibs[-2])
+    remainder = value
+    chosen = []
+    for pos in range(len(fibs) - 1, -1, -1):
+        if fibs[pos] <= remainder:
+            chosen.append(pos + 2)
+            remainder -= fibs[pos]
+    if remainder:
+        raise AssertionError("Zeckendorf greedy expansion left a remainder")
+    return tuple(sorted(chosen))
+
+
+def decode_zeckendorf(indices: Iterable[int]) -> int:
+    """Decode a nonconsecutive set of Fibonacci indices (F_2=1,F_3=2)."""
+    indices = tuple(sorted(indices))
+    if len(set(indices)) != len(indices):
+        raise ValueError("Duplicate Fibonacci indices")
+    if any(i < 2 for i in indices):
+        raise ValueError("Zeckendorf indices must be at least 2")
+    if any(b - a == 1 for a, b in zip(indices, indices[1:])):
+        raise ValueError("Consecutive Fibonacci indices are forbidden")
+    return sum(fibonacci_value(i) for i in indices)
+
+
+def zernike_mode_from_rank(rank: int) -> Mode:
+    """Map a 1-based shell rank to a real Zernike mode.
+
+    Shell n contains signed angular labels m=-n,-n+2,...,n.
+    Negative m denotes the sine mode; positive m denotes cosine; m=0
+    denotes the axisymmetric mode. This is the canonical enumeration used
+    in the Zeckendorf-Zernike audit.
+    """
+    if rank < 1:
+        raise ValueError("Zernike rank must be positive")
+    n = 0
+    while rank > (n + 1) * (n + 2) // 2:
+        n += 1
+    offset = rank - n * (n + 1) // 2 - 1
+    signed_m = -n + 2 * offset
+    if signed_m == 0:
+        return Mode(n, 0, "c")
+    return Mode(n, abs(signed_m), "s" if signed_m < 0 else "c")
+
+
+def q6_state_index(left: int, right: int) -> int:
+    """Index (l,r) in F_2^3 x F_2^3 as l+8r; each input is in [0,7]."""
+    if not (0 <= left < 8 and 0 <= right < 8):
+        raise ValueError("left and right labels must lie in 0..7")
+    return left + 8 * right
+
+
+def q6_zeckendorf_zernike_label(left: int, right: int):
+    """Return (Q6 positional index, Zeckendorf(rank), Zernike mode).
+
+    The mode rank is index+1 so that the 64 states label the first 64
+    admissible modes. This is a canonical indexing bijection only: it does
+    not preserve XOR, Hamming adjacency, Fano incidence, or Q6 sectors.
+    """
+    index = q6_state_index(left, right)
+    rank = index + 1
+    return index, zeckendorf_indices(rank), zernike_mode_from_rank(rank)
+
+
+def q6_forward_difference(values: np.ndarray, factor: str, bit: int) -> np.ndarray:
+    """Forward difference D_i f(q)=f(q with bit flipped)-f(q).
+
+    State order is q=l+8r, with l,r in 0..7. factor is 'L' or 'R';
+    bit is 0,1,2. This matches the convention in audit_q6_leibniz_sectors.py.
+    """
+    values = np.asarray(values)
+    if values.shape != (64,):
+        raise ValueError("Q6 function must be a vector of length 64")
+    if factor not in ("L", "R") or bit not in (0, 1, 2):
+        raise ValueError("factor must be 'L'/'R' and bit must be 0,1,2")
+    mask = 1 << bit
+    out = np.empty_like(values)
+    for right in range(8):
+        for left in range(8):
+            q = left + 8 * right
+            flipped = ((left ^ mask) + 8 * right) if factor == "L" else (left + 8 * (right ^ mask))
+            out[q] = values[flipped] - values[q]
+    return out
+
+
+def q6_leibniz_residual(f: np.ndarray, g: np.ndarray, factor: str, bit: int) -> float:
+    """Residual for D(fg)=g Df + f Dg + (Df)(Dg), forward-difference convention."""
+    f = np.asarray(f)
+    g = np.asarray(g)
+    if f.shape != (64,) or g.shape != (64,):
+        raise ValueError("f and g must be Q6 functions of length 64")
+    df = q6_forward_difference(f, factor, bit)
+    dg = q6_forward_difference(g, factor, bit)
+    lhs = q6_forward_difference(f * g, factor, bit)
+    rhs = g * df + f * dg + df * dg
+    return float(np.max(np.abs(lhs - rhs)))
+
+
+def q6_leibniz_defect(f: np.ndarray, g: np.ndarray, factor: str, bit: int) -> np.ndarray:
+    """Return the twisted Leibniz defect (Df)(Dg) in the Q6 state basis."""
+    return (q6_forward_difference(f, factor, bit)
+            * q6_forward_difference(g, factor, bit))
