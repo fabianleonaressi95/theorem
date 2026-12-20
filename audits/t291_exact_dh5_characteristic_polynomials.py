@@ -76,6 +76,27 @@ def block_certificate(raw_matrix, sign):
         {"real": float(sp.re(root)), "imag": float(sp.im(root))}
         for root in sp.nroots(p, n=40, maxsteps=200)
     ]
+    normalized_numeric_roots = [
+        {"real": float(sp.re(root) / 90), "imag": float(sp.im(root) / 90)}
+        for root in sp.nroots(p, n=40, maxsteps=200)
+    ]
+    exact_rank = int(B.rank())
+    exact_nullity = 5 - exact_rank
+    inertia = {"negative": 0, "zero": 0, "positive": 0}
+    for interval in intervals:
+        lo = sp.Rational(interval["lower"])
+        hi = sp.Rational(interval["upper"])
+        multiplicity = interval["multiplicity"]
+        if lo == hi == 0:
+            inertia["zero"] += multiplicity
+        elif hi < 0:
+            inertia["negative"] += multiplicity
+        elif lo > 0:
+            inertia["positive"] += multiplicity
+        else:
+            raise AssertionError(f"C2={sign}: root interval crosses zero")
+    if inertia["zero"] != exact_nullity:
+        raise AssertionError(f"C2={sign}: spectral zero multiplicity disagrees with exact nullity")
     return {
         "C2_sign": sign,
         "matrix": [[int(B[i, j]) for j in range(5)] for i in range(5)],
@@ -93,6 +114,10 @@ def block_certificate(raw_matrix, sign):
         "numerical_roots_for_display_only": numeric_roots,
         "trace": int(sp.trace(B)),
         "determinant": int(B.det()),
+        "exact_rank": exact_rank,
+        "exact_nullity": exact_nullity,
+        "inertia": inertia,
+        "normalized_class_average_numerical_roots_for_display_only": normalized_numeric_roots,
         "status": "EXACT_CHARACTERISTIC_POLYNOMIAL_AND_STURM_ISOLATION",
     }
 
