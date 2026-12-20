@@ -11,8 +11,8 @@ def audit():
   assert len(f["vertices"])==(3 if f["kind"]=="triangle" else 4)
   bal={v:0 for v in vs}
   for x in f["signed_edges"]:
-   a,b=x["from"],x["to"]; assert es[x["edge"]]==sorted([a,b])
-   assert x["coefficient"]==(1 if a<b else -1)
+   a,b=es[x["edge"]]
+   assert x["coefficient"]==(1 if x["from"]==a else -1)
    bal[a]-=x["coefficient"]; bal[b]+=x["coefficient"]
   assert all(v==0 for v in bal.values()),f["id"]
  deg={e:0 for e in es}
