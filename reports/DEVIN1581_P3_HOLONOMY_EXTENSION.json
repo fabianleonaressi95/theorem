@@ -1,0 +1,145 @@
+{
+  "B6_order_complex": {
+    "H1_mod2_dimension": 0,
+    "edges": 540,
+    "rank_boundary_1": 61,
+    "rank_boundary_2_on_triangles": 479,
+    "triangles": 1560,
+    "vertices": 62
+  },
+  "T117_embedded_cycle": {
+    "edge_entries": [
+      {
+        "path": [
+          1,
+          3
+        ],
+        "sign": 1
+      },
+      {
+        "path": [
+          2,
+          3
+        ],
+        "sign": 1
+      },
+      {
+        "path": [
+          2,
+          6
+        ],
+        "sign": 1
+      },
+      {
+        "path": [
+          4,
+          6
+        ],
+        "sign": 1
+      },
+      {
+        "path": [
+          4,
+          12
+        ],
+        "sign": 1
+      },
+      {
+        "path": [
+          8,
+          12
+        ],
+        "sign": 1
+      },
+      {
+        "path": [
+          8,
+          24
+        ],
+        "sign": 1
+      },
+      {
+        "path": [
+          16,
+          24
+        ],
+        "sign": 1
+      },
+      {
+        "path": [
+          16,
+          48
+        ],
+        "sign": 1
+      },
+      {
+        "path": [
+          32,
+          48
+        ],
+        "sign": 1
+      },
+      {
+        "path": [
+          32,
+          33
+        ],
+        "sign": -1
+      },
+      {
+        "path": [
+          1,
+          33
+        ],
+        "sign": 1
+      }
+    ],
+    "sign_product": -1,
+    "subdivided_edges": 12
+  },
+  "T247_filling_certificate": {
+    "boundary_verified_over_GF2": true,
+    "filling_triangles": 24,
+    "forced_curvature_parity_on_filling": "odd"
+  },
+  "conclusion": {
+    "embedded_cycle_class_nonzero": true,
+    "flat_extension_possible": false,
+    "minimal_counterexample_type": "odd-sign cycle bounding a disk/order-complex filling",
+    "restriction_map_image_dimension": 0
+  },
+  "criterion": {
+    "proof_sketch": "Necessity is restriction of cohomology classes. Sufficiency: if [x_A]=r[y], then x_A-r[y]=delta_A z; extend z by zero to X and replace y by y+delta_X z-tilde, whose restriction is x_A.",
+    "separation": {
+      "connection_dependent_data": "the chosen edge signs inside a fixed gauge class",
+      "topological_obstruction": "nonzero monodromy class killed only after passing to X"
+    },
+    "statement": "Let A subset X be a subcomplex and let x_A be a flat Z/2 sign system on A. A flat extension to X exists iff [x_A] lies in im(H^1(X;Z/2) -> H^1(A;Z/2))."
+  },
+  "minimal_examples": {
+    "criterion": "im(H^1(disk)->H^1(circle)) = 0, so only the trivial boundary class extends.",
+    "even_minus_one_edges": {
+      "boundary_class_in_H1": 0,
+      "example": "C4 boundary with two -1 edges",
+      "flat_extension_to_disk": true
+    },
+    "odd_minus_one_edges": {
+      "boundary_class_in_H1": 1,
+      "example": "C4 boundary with one -1 edge",
+      "flat_extension_to_disk": false
+    }
+  },
+  "scope": {
+    "not_proved": [
+      "a canonical geometric embedding of the T117 surface in the permutohedral fan",
+      "a physical or continuum interpretation of the obstruction"
+    ],
+    "proved": [
+      "cohomological necessary-and-sufficient criterion for flat Z/2 extension",
+      "H^1(B6;Z/2)=0 by exact GF(2) ranks",
+      "T117 embedded cycle has sign product -1 and bounds the T247 filling",
+      "therefore no flat extension of that sign data exists on B6"
+    ]
+  },
+  "status": "EXACT_CERTIFICATE"
+}
