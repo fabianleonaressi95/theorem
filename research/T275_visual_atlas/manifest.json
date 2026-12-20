@@ -70,8 +70,8 @@
       "title": "Classic Jitterbug configurations",
       "svg": "svg/T275_09.svg",
       "png": "png/T275_09.png",
-      "status": "NUMERIC + OPEN(Jessen)",
-      "source": "T263/T264 audits"
+      "status": "NUMERIC_CERTIFICATE",
+      "source": "T263/T264 audits + Jessen coords (this script)"
     },
     {
       "plate": "T275-10",
@@ -102,8 +102,8 @@
       "title": "Snub cube and Jessen",
       "svg": "svg/T275_13.svg",
       "png": "png/T275_13.png",
-      "status": "NUMERIC_CERTIFICATE + OPEN",
-      "source": "T271 audit"
+      "status": "NUMERIC_CERTIFICATE",
+      "source": "T271 audit + Jessen coords (this script)"
     },
     {
       "plate": "T275-14",

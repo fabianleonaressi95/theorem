@@ -75,6 +75,25 @@ class T275AtlasTest(unittest.TestCase):
                     es.add(tuple(sorted((fc[i], fc[(i + 1) % len(fc)]))))
             self.assertEqual((len(verts), len(es), len(faces)), (v, e, f))
 
+    def test_jessen(self):
+        import sys
+        sys.path.insert(0, str(ROOT))
+        from scripts.visualization.t275_atlas import _jessen
+        import itertools, math
+        import numpy as np
+        V, tris = _jessen()
+        self.assertEqual(len(V), 12)
+        self.assertEqual(len(tris), 20)
+        # edge lengths: 24 short sqrt6 + 6 long 4
+        lens = []
+        for t in tris:
+            for e in itertools.combinations(t, 2):
+                lens.append(round(float(np.linalg.norm(
+                    np.array(V[e[0]]) - np.array(V[e[1]]))), 6))
+        uniq = sorted(set(lens))
+        self.assertAlmostEqual(uniq[0], math.sqrt(6), places=5)
+        self.assertAlmostEqual(uniq[-1], 4.0, places=5)
+
     def test_binary_groups(self):
         import sys
         sys.path.insert(0, str(ROOT))

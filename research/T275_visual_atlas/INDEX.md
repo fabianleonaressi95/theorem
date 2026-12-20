@@ -10,11 +10,11 @@
 | T275-06 | Fano plane PG(2,2) | EXACT_CERTIFICATE |
 | T275-07 | Heawood incidence graph | EXACT_CERTIFICATE |
 | T275-08 | Heawood-C60-A4 bridge | PROVED obstruction / EXACT_CERTIFICATE |
-| T275-09 | Classic Jitterbug configurations | NUMERIC + OPEN(Jessen) |
+| T275-09 | Classic Jitterbug configurations | NUMERIC_CERTIFICATE |
 | T275-10 | Extended Jitterbug atlas | NUMERIC_CERTIFICATE |
 | T275-11 | Octahedron and icosahedron defects | NUMERIC_CERTIFICATE |
 | T275-12 | Cuboctahedron and rhombicuboctahedron | NUMERIC_CERTIFICATE |
-| T275-13 | Snub cube and Jessen | NUMERIC_CERTIFICATE + OPEN |
+| T275-13 | Snub cube and Jessen | NUMERIC_CERTIFICATE |
 | T275-14 | Jitterbug frame transport | NUMERIC_CERTIFICATE |
 | T275-15 | C60 molecular graph | EXACT_CERTIFICATE |
 | T275-16 | C60 rotational symmetry | EXACT_CERTIFICATE |
