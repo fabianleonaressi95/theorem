@@ -135,6 +135,50 @@ Thus, under this declared ansatz, decreasing the wedge angle increases the coupl
 
 The script reports trace and Weyl data for sample angles and tests the exchange symmetry, overlay edge count, parity dimensions, and exact trace identities.
 
+
+## 8. Exchange symmetry, diagonal GL(3,2), and the GAP characteristic issue
+
+Let \(S(a,b)=(b,a)\). The diagonal subgroup
+\[
+\Delta GL(3,2)=\{(g,g):g\in GL(3,2)\}
+\]
+commutes with \(S\). This is the finite-group analogue of the fixed-subgroup picture for the factor-exchange involution on \(G\times G\). It is a **symmetric-pair pattern**, not a Cartan decomposition of a Lie algebra: \(GL(3,2)\) is finite and has no underlying real Lie algebra in this construction.
+
+The diagonal action on ordered pairs has five orbits, with sizes
+\[
+1,\ 7,\ 7,\ 7,\ 42.
+\]
+They are represented by \((0,0)\), \((a,0)\), \((0,b)\), \((a,a)\), and an independent nonzero pair \((a,b)\). The swap interchanges the two one-zero orbits and fixes the other three. Therefore the diagonal-group invariant subspaces inside the characteristic-zero swap sectors have dimensions
+\[
+\dim (V^+)^{\Delta GL(3,2)}=4,\qquad
+\dim (V^-)^{\Delta GL(3,2)}=1.
+\]
+For the full product action \(GL(3,2)\times GL(3,2)\), the four orbits have sizes \(1,7,7,49\), giving a 4-dimensional fixed space, consistent with the previously recorded four invariant vectors in the 64-state permutation module.
+
+### Crucial distinction: characteristic zero versus characteristic two
+
+The dimensions \(36+28\) are a direct-sum eigenspace decomposition over a field where 2 is invertible (for example \(\mathbb Q\) or \(\mathbb R\)). They cannot be transferred unchanged as a plus/minus decomposition to the GAP module over \(\mathbb F_2\).
+
+In characteristic two, \(+1=-1\), and
+\[
+(S-I)^2=0.
+\]
+The permutation of the 64 basis states consists of 8 fixed states and 28 transposed pairs. Consequently
+\[
+\operatorname{rank}(S-I)=28,\quad
+\dim\ker(S-I)=36,\quad
+\operatorname{im}(S-I)\subseteq\ker(S-I).
+\]
+The Jordan form has eight blocks of size 1 and 28 blocks of size 2. Thus the 36-dimensional kernel and 28-dimensional image form a **nested modular structure**, not a direct sum of plus and minus eigenspaces.
+
+This is why the 36-dimensional characteristic-zero swap-plus space must **not** be identified with the 36-dimensional composition factor in the earlier GAP quotient. The latter belongs to a 60-dimensional \(\mathbb F_2[GL(3,2)\times GL(3,2)]\)-module after quotienting a 4-dimensional invariant submodule; the former belongs to the characteristic-zero 64-dimensional permutation representation. Equal dimensions do not establish an isomorphism.
+
+### Exact status
+
+- **PROVED by the audit:** \(|GL(3,2)|=168\), the five diagonal orbit sizes, the 36/28 characteristic-zero split, and the rank/kernel/image/Jordan data in characteristic two.
+- **PROVED from the orbit action:** the diagonal fixed-space dimensions 4 and 1 in the two characteristic-zero swap sectors.
+- **OPEN:** a Cartan/Lie-algebra interpretation, or an explicit intertwiner identifying any swap sector with the 36-dimensional GAP composition factor.
+
 ## References
 
 1. Dan A. Davidson, *Shape Power*, §1.4.4, “Shape Power of Two Intersecting Lines” (source copy and table of contents: https://www.rexresearch.com/davidson/DavidsonShapePower.pdf).
