@@ -99,3 +99,36 @@ and is not a commutative diagram.
   eye inputs, provided the independent-input model is physically justified.
 - **OPEN:** surjectivity of the common-input Vesica map on a realistic
   admissible stimulus domain; physiological interpretation of C1.
+
+## 6. Two-circle independent-input model (new geometric construction)
+
+A minimal explicit model for independently selectable binocular inputs uses two
+separate unit circles:
+
+\[
+C_L:S^1\ni\theta_L\mapsto(\cos\theta_L,\sin\theta_L),\qquad
+C_R:S^1\ni\theta_R\mapsto(\cos\theta_R,\sin\theta_R).
+\]
+
+The input space is the product torus \(C_L\times C_R\cong S^1\times S^1\).
+The angles are independent variables; there is no diagonal constraint
+\(\theta_L=\theta_R\). Divide each circle into eight half-open arcs
+\(I_k=[2\pi k/8,2\pi(k+1)/8)\), for \(k=0,\ldots,7\), and encode arc
+\(I_k\) by the three-bit binary expansion of \(k\). Then the product
+partition has exactly \(8\cdot8=64\) cells, naturally labelled by
+\(\mathbb F_2^3\times\mathbb F_2^3=Q_6\).
+
+**Status:** EXACT_CONSTRUCTION for the abstract product-circle partition.
+This proves that two independently controlled circular parameters can carry
+all 64 labels under the stated eight-sector encoding. It does **not** show
+that the original common-target Vesica map has 64 states, that C1 sphere
+membership is constant or varying in the required way on these circles, or
+that the visual system physiologically supplies two independent inputs.
+The 8-sector coding is an explicit coordinate construction, not a derived
+neural code. The earlier C1 common-input result remains NUMERIC (12/64 on
+the sampled grid), and its continuous reachability remains OPEN.
+
+The next geometric identification still needed is to place \(C_L,C_R\) in
+the original Vesica/Vieth–Müller configuration with centers and radii fixed
+by the existing optical definitions, then test whether the induced eye maps
+really realize the eight labels without inserting an arbitrary coding rule.
