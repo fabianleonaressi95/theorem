@@ -46,6 +46,16 @@ for target in targets do
   if Size(h) <> target.order then
     Error("Subgroup order mismatch for ", target.label);
   fi;
+  if target.label = "S4" and IsomorphismGroups(h, SymmetricGroup(4)) = fail then
+    Error("Order-24 subgroup is not isomorphic to S4");
+  fi;
+  if target.label = "S3" and IsomorphismGroups(h, SymmetricGroup(3)) = fail then
+    Error("Order-6 subgroup is not isomorphic to S3");
+  fi;
+  if target.label = "7:3" and
+     (IsAbelian(h) or Size(DerivedSubgroup(h)) <> 7) then
+    Error("Order-21 subgroup does not have the expected nonabelian 7:3 structure");
+  fi;
 
   tblH := CharacterTable(h);
   irrH := Irr(tblH);
