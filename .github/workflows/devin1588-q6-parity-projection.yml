@@ -1,0 +1,49 @@
+name: Devin 1588 Q6 parity projection
+
+on:
+  push:
+    branches:
+      - research/devin-1588-q6-parity-projection
+    paths:
+      - 'scripts/audit_devin1588_q6_parity_projection.py'
+      - 'tests/test_devin1588_q6_parity_projection.py'
+      - 'research/issue_1588/Q6_parity_projection_criterion.md'
+      - '.github/workflows/devin1588-q6-parity-projection.yml'
+  pull_request:
+    branches:
+      - research/q6-complement-parity-t256
+      - research/q6-four-channel-coupling-t246
+      - main
+    paths:
+      - 'scripts/audit_devin1588_q6_parity_projection.py'
+      - 'tests/test_devin1588_q6_parity_projection.py'
+      - 'research/issue_1588/Q6_parity_projection_criterion.md'
+      - '.github/workflows/devin1588-q6-parity-projection.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  parity-projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run parity projection tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest tests.test_devin1588_q6_parity_projection -v
+      - name: Emit exact audit
+        env:
+          PYTHONPATH: .
+        run: python scripts/audit_devin1588_q6_parity_projection.py --output reports/DEVIN1588_Q6_PARITY_PROJECTION.json
+      - name: Upload audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: DEVIN1588-Q6-PARITY-PROJECTION
+          path: reports/DEVIN1588_Q6_PARITY_PROJECTION.json
+          if-no-files-found: error

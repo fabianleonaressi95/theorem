@@ -1,0 +1,70 @@
+{
+  "channels": {
+    "complement_C": {
+      "commutator_nonzero_entries": 0,
+      "commutes_with_complement": true,
+      "definition": "complement_C",
+      "even_part_nonzero_entries": 64,
+      "odd_part_nonzero_entries": 0
+    },
+    "fano_L": {
+      "commutator_nonzero_entries": 384,
+      "commutes_with_complement": false,
+      "definition": "fano_L",
+      "even_part_nonzero_entries": 444,
+      "odd_part_nonzero_entries": 384
+    },
+    "fibonacci_D_F": {
+      "commutator_nonzero_entries": 60,
+      "commutes_with_complement": false,
+      "definition": "fibonacci_D_F",
+      "even_part_nonzero_entries": 64,
+      "odd_part_nonzero_entries": 60
+    }
+  },
+  "coefficient_criterion": {
+    "generic_four_channel_parity_reduction": "FAILS for nonzero Fibonacci/Fano coupling unless Kristall contributes an exact cancelling odd part.",
+    "known_channels_only": {
+      "parity_preserving_coefficients_for_alpha_beta": [
+        0,
+        0
+      ],
+      "reason": "D_F^odd = D_F - 10I and L_F^odd are linearly independent over Q; C has zero odd part."
+    },
+    "with_unknown_kristall": "gamma*L_K^odd may in principle cancel the known odd part, but no provenance-identified Kristall adjacency is available; the criterion remains OPEN_INPUT_REQUIRED."
+  },
+  "conjecture_tested": "P A = A_W P for W = complement-parity subspace",
+  "criterion": "For self-adjoint channels, full parity reduction is equivalent to [A,C]=0.  The one-sided intertwining P A = A_W P requires the Q->P block PAQ to vanish; on this symmetric model that is the same as preservation of the parity splitting.",
+  "epistemic_status": "EXACT_FINITE_MATRIX_IDENTITIES_OVER_Q",
+  "explicit_controls": {
+    "10I_plus_complement_is_parity_preserving": true,
+    "fano_L_alone_commutes": false,
+    "fibonacci_D_F_alone_commutes": false
+  },
+  "full_four_channel_spectrum": "OPEN",
+  "kristall_channel": {
+    "status": "OPEN_INPUT_REQUIRED"
+  },
+  "linear_independence": {
+    "fibonacci_odd_vs_fano_odd": true,
+    "scalar_multiple_detected": false
+  },
+  "parity_parts": {
+    "complement_C": {
+      "even_part_nonzero_entries": 64,
+      "odd_part_nonzero_entries": 0
+    },
+    "fano_L": {
+      "even_part_nonzero_entries": 444,
+      "odd_part_nonzero_entries": 384
+    },
+    "fibonacci_D_F": {
+      "even_part_nonzero_entries": 64,
+      "odd_part_is_centered_fibonacci": true,
+      "odd_part_nonzero_entries": 60
+    }
+  },
+  "parity_projector": "P = (I + C)/2 onto C=+1; Q = (I - C)/2 onto C=-1",
+  "state_count": 64,
+  "status": "EXACT_CERTIFICATE"
+}
