@@ -1,0 +1,22 @@
+name: T289 H3-Q6 relative cubic Galois groups
+on:
+  push:
+    paths:
+      - "audits/t289_h3_q6_relative_cubic_galois.py"
+      - "tests/test_t289_h3_q6_relative_cubic_galois.py"
+      - ".github/workflows/t289-h3-q6-relative-cubic-galois.yml"
+  pull_request:
+    paths:
+      - "audits/t289_h3_q6_relative_cubic_galois.py"
+      - "tests/test_t289_h3_q6_relative_cubic_galois.py"
+jobs:
+  exact-relative-cubic-galois-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy
+      - run: python -m audits.t289_h3_q6_relative_cubic_galois
+      - run: python -m unittest tests.test_t289_h3_q6_relative_cubic_galois -v
