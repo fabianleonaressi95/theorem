@@ -1,0 +1,126 @@
+{
+  "dependencies": [
+    "#1608 T269",
+    "#1610 T271",
+    "#1605 T266"
+  ],
+  "epistemic_status": {
+    "burgers_circuits": "OPEN (T273+)",
+    "edge_transport_model": "NUMERIC_MODEL (standard polyhedral parallel transport across edges)",
+    "holonomy_axes": "NUMERIC (framing-dependent, reported only)",
+    "intrinsic_mobius_structure": "REFUTED",
+    "pentagon_holonomy_angle": "NUMERIC_CERTIFICATE (= pi/3 enclosed)",
+    "su2_lift_signs": "NUMERIC_CERTIFICATE",
+    "vertex_holonomy_angle": "NUMERIC_CERTIFICATE (= pi/15 deficit)",
+    "z2_monodromy_absent_locally": "NUMERIC_CERTIFICATE"
+  },
+  "pentagon_circuits": {
+    "construction": "loop through the ring of 5 hexagons adjacent to the pentagon, crossing the 5 spoke edges; encloses exactly the 5 pentagon vertices",
+    "count": 12,
+    "enclosed_curvature_deg": 60.0,
+    "enclosed_curvature_sr": 1.0471975511965976,
+    "max_angle_error_rad": 2.220446049250313e-16,
+    "max_axis_vs_pentagon_normal_err": 0.640851820170988,
+    "sample": [
+      {
+        "axis": [
+          -3.2049378106392736e-17,
+          0.9341723589627159,
+          0.35682208977308927
+        ],
+        "axis_vs_pentagon_normal_err": 0.640851820170988,
+        "crossings": 5,
+        "hexagon_ring": [
+          16,
+          13,
+          12,
+          15,
+          14
+        ],
+        "holonomy_deg": 60.00000000000001,
+        "pentagon_face": 0,
+        "su2_rotation_deg": 59.999999999999986,
+        "su2_sign": 1.0
+      },
+      {
+        "axis": [
+          3.2049378106392736e-17,
+          0.9341723589627159,
+          -0.35682208977308927
+        ],
+        "axis_vs_pentagon_normal_err": 0.640851820170988,
+        "crossings": 5,
+        "hexagon_ring": [
+          20,
+          17,
+          18,
+          21,
+          19
+        ],
+        "holonomy_deg": 60.00000000000001,
+        "pentagon_face": 1,
+        "su2_rotation_deg": 59.999999999999986,
+        "su2_sign": 1.0
+      }
+    ],
+    "su2_rotation_deg_range": [
+      59.99999999999996,
+      60.00000000000001
+    ],
+    "z2_signs_all_positive": true
+  },
+  "status": "PASS_C60_TRANSPORT_HOLONOMY",
+  "su2_lift_notes": {
+    "global_spinor_sign_4pi": "a contractible loop enclosing the full 4*pi curvature would give SU(2) element -I (the 720-degree sign); no such circuit is built here",
+    "mobius_on_c60": "REFUTED as intrinsic local property",
+    "so3_holonomy_pentagon": "rotation by pi/3 about pentagon normal",
+    "su2_lift": "unit-quaternion product of edge lifts; projects to the SO(3) holonomy; quaternion angle = half the SO(3) rotation angle",
+    "z2_monodromy_rule": "nontrivial iff enclosed curvature = 2*pi mod 4*pi; local C60 circuits enclose pi/15 or pi/3 -> sign +1 everywhere"
+  },
+  "vertex_circuits": {
+    "axis_note": "holonomy axis is framing-dependent at cone points (trivial vertex stabilizer); only the angle is the canonical curvature invariant",
+    "count": 60,
+    "expected_holonomy": "rotation by pi/15 (12 deg); axis framing-dependent",
+    "max_angle_error_rad": 8.326672684688674e-16,
+    "max_axis_vs_radial_err": 0.34861548882033955,
+    "sample": [
+      {
+        "axis": [
+          -2.66993890593266e-16,
+          0.5257311121191333,
+          0.8506508083520402
+        ],
+        "axis_vs_radial_err": 0.3486154888203376,
+        "crossings": 3,
+        "holonomy_deg": 11.999999999999988,
+        "note": "axis is framing-dependent; angle is canonical",
+        "vertex": 0
+      },
+      {
+        "axis": [
+          2.66993890593266e-16,
+          -0.5257311121191333,
+          0.8506508083520402
+        ],
+        "axis_vs_radial_err": 0.3486154888203376,
+        "crossings": 3,
+        "holonomy_deg": 11.999999999999988,
+        "note": "axis is framing-dependent; angle is canonical",
+        "vertex": 1
+      },
+      {
+        "axis": [
+          -1.2014725076696975e-15,
+          0.5257311121191339,
+          0.8506508083520398
+        ],
+        "axis_vs_radial_err": 0.3486154888203384,
+        "crossings": 3,
+        "holonomy_deg": 11.999999999999988,
+        "note": "axis is framing-dependent; angle is canonical",
+        "vertex": 2
+      }
+    ],
+    "z2_signs_all_positive": true
+  }
+}
