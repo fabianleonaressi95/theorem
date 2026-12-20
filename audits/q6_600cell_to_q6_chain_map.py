@@ -126,7 +126,7 @@ def build_square_projection(target_pair=(0, 1), return_data=False):
         except KeyError as exc:
             raise AssertionError(f"missing target edge {edge_key}") from exc
         coefficient = (
-            1 if start_corner[coordinate] == 0 else -1
+            1 if start_corner[local_coordinate] == 0 else -1
         )
         return edge_id, coefficient
 
