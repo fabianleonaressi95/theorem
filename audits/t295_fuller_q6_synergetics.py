@@ -99,7 +99,7 @@ def fuller_q6_audit() -> dict:
             "jitterbug": {
                 "q6_object": "continuous family of embeddings with tracked edge lengths and symmetry changes",
                 "test": "construct a parameterized realization and audit its endpoint polyhedra",
-                "status": "OPEN; no Q6 realization path supplied",
+                "status": "PARTIAL: Euclidean 24-bar flex and combinatorial Q6 2-skeleton lift audited; metric realization and mirror-channel identification remain OPEN",
             },
             "concentric_hierarchy": {
                 "q6_object": "nested subsets or subcomplexes compared with sectors 1+7+7+49",
@@ -128,7 +128,7 @@ def fuller_q6_audit() -> dict:
             ],
             "OPEN": [
                 "a tensegrity realization on Q6",
-                "a jitterbug path compatible with Q6",
+                "an isometric Q6 realization of the moving Jitterbug and identification of its mirror branches with Q6 left/right channels",
                 "a nested-polyhedra realization of the Q6 sector partition",
                 "an ephemeralization cost functional",
                 "a thermodynamically grounded syntropy functional",
