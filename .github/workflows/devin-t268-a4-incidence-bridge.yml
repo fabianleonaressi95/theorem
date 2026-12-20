@@ -1,0 +1,30 @@
+name: T268 A4 incidence bridge
+
+on:
+  push:
+    paths:
+      - 'scripts/audits/t268_a4_incidence_bridge.py'
+      - 'tests/test_t268_a4_incidence_bridge.py'
+      - 'research/T268_A4_INCIDENCE_BRIDGE.md'
+      - 'research/T268_A4_INCIDENCE_BRIDGE.json'
+      - '.github/workflows/devin-t268-a4-incidence-bridge.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/t268_a4_incidence_bridge.py'
+      - 'tests/test_t268_a4_incidence_bridge.py'
+      - 'research/T268_A4_INCIDENCE_BRIDGE.md'
+      - 'research/T268_A4_INCIDENCE_BRIDGE.json'
+      - '.github/workflows/devin-t268-a4-incidence-bridge.yml'
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pytest
+      - run: PYTHONPATH=. python3 scripts/audits/t268_a4_incidence_bridge.py --output research/T268_A4_INCIDENCE_BRIDGE.json
+      - run: PYTHONPATH=. python3 -m unittest tests.test_t268_a4_incidence_bridge -v

@@ -1,0 +1,174 @@
+{
+  "a4_orbits": {
+    "c60_vertices": {
+      "action": "free (regular on each orbit)",
+      "count": 5,
+      "sizes": [
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "stabilizer_orders": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "heawood_14": {
+      "count": 4,
+      "sizes": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "stabilizer_orders": [
+        12,
+        2,
+        4,
+        3
+      ]
+    },
+    "q6_64": {
+      "count": 12,
+      "sizes": [
+        1,
+        1,
+        3,
+        3,
+        4,
+        4,
+        6,
+        6,
+        6,
+        6,
+        12,
+        12
+      ],
+      "stabilizer_orders": [
+        12,
+        2,
+        1,
+        4,
+        2,
+        3,
+        2,
+        3,
+        1,
+        4,
+        2,
+        12
+      ]
+    }
+  },
+  "adjacency_preservation": {
+    "c60_has_5cycle_pentagon": true,
+    "graph_homomorphism_c60_to_heawood": "REFUTED (odd cycle into bipartite graph)",
+    "graph_homomorphism_c60_to_q6": "REFUTED (odd cycle into bipartite graph)",
+    "heawood_bipartite": true,
+    "q6_bipartite": true,
+    "q6_to_heawood_homomorphism": "OPEN (bipartite-to-bipartite not obstructed)"
+  },
+  "epistemic_status": {
+    "adjacency_preserving_maps": "REFUTED",
+    "equivariant_map_existence_and_verification": "EXACT_CERTIFICATE",
+    "orbit_and_stabilizer_data": "EXACT_CERTIFICATE",
+    "orbit_incidence_tables": "EXACT_CERTIFICATE",
+    "q6_to_heawood_homomorphism": "OPEN"
+  },
+  "equivariant_maps": {
+    "c60_to_heawood_choices_per_orbit": [
+      14,
+      14,
+      14,
+      14,
+      14
+    ],
+    "c60_to_q6_choices_per_orbit": [
+      64,
+      64,
+      64,
+      64,
+      64
+    ],
+    "explicit_verifications": [
+      {
+        "equivariance_verified": true,
+        "image": 0,
+        "orbit": 0,
+        "size": 12,
+        "target_orbit": 0
+      },
+      {
+        "equivariance_verified": true,
+        "image": 0,
+        "orbit": 1,
+        "size": 12,
+        "target_orbit": 0
+      },
+      {
+        "equivariance_verified": true,
+        "image": 0,
+        "orbit": 2,
+        "size": 12,
+        "target_orbit": 0
+      },
+      {
+        "equivariance_verified": true,
+        "image": 0,
+        "orbit": 3,
+        "size": 12,
+        "target_orbit": 0
+      },
+      {
+        "equivariance_verified": true,
+        "image": 0,
+        "orbit": 4,
+        "size": 12,
+        "target_orbit": 0
+      }
+    ],
+    "note": "choices counted per source orbit = number of admissible target basepoints y",
+    "total_c60_to_heawood_maps": 537824
+  },
+  "orbit_edge_incidence": {
+    "c60_edge_orbit_pairs": {
+      "0-1": 24,
+      "0-4": 12,
+      "1-2": 12,
+      "2-2": 6,
+      "2-3": 12,
+      "3-4": 24
+    },
+    "heawood_edge_orbit_pairs": {
+      "0-2": 3,
+      "1-2": 6,
+      "1-3": 12
+    },
+    "q6_edge_orbit_pairs": {
+      "0-1": 6,
+      "1-2": 24,
+      "1-3": 6,
+      "10-11": 6,
+      "2-4": 12,
+      "2-5": 12,
+      "2-6": 12,
+      "2-7": 12,
+      "3-4": 6,
+      "3-6": 6,
+      "4-8": 12,
+      "4-9": 6,
+      "5-8": 12,
+      "6-8": 12,
+      "6-9": 6,
+      "7-8": 12,
+      "8-10": 24,
+      "9-10": 6
+    }
+  },
+  "status": "PASS_A4_INCIDENCE_BRIDGE"
+}
