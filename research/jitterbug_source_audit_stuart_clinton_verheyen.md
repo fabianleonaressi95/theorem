@@ -8,11 +8,13 @@ Bibliographic identification:
 - Duncan R. Stuart, “Polyhedral and Mosaic Transformations,” *The Student Publications of the School of Design*, vol. 12, no. 1 (1963), pp. 2–28.
 - The item is catalogued by NC State University Libraries. Clinton's 2004 paper independently cites this publication and states that Stuart extended the Jitterbug concept to face-, edge-, and vertex-connected transformations of regular and semi-regular polyhedra.
 
-A later source reproducing and discussing Stuart's ideas (Arthur Loeb, *Space Structures*, in a searchable digitized excerpt) describes two distinct transformation mechanisms:
+ The source reproducing and discussing Stuart's ideas used for the detailed transcription is Robert E. Williams, *The Geometrical Foundation of Natural Structure: A Source Book of Design*, Chapter 6, §6-5, pp. 216–220. It describes two distinct transformation mechanisms:
 1. a rotation-translation operation in which a face rotates about its axis and translates along it;
 2. a connectivity-changing operation in which some vertices remain connected while others disengage and reconnect later.
 
-The same excerpt gives a concrete polyhedral sequence:
+Williams explicitly cites Stuart (1963) at the two-dimensional reconnection example and attributes the broader polyhedral rotation-translation theory to Stuart. The earlier attribution of this passage to Arthur Loeb is withdrawn.
+
+The same Williams passage gives a concrete polyhedral sequence:
 \[
 \{3,4\}\longrightarrow\{3,5\}
 \longrightarrow (3,4)^2
@@ -140,7 +142,7 @@ Do not present all five as one universal mechanism. Present them as five distinc
 3. Joseph D. Clinton, *Advanced Structural Geometry Studies, Part II*, NASA CR-1735 (1971), NASA NTRS record: https://ntrs.nasa.gov/citations/19710028061
 4. Joseph D. Clinton, “Intersecting Cylinders and the Jitterbug,” *Bridges* (2004), pp. 345–346: https://archive.bridgesmathart.org/2004/bridges2004-345.pdf
 5. Duncan R. Stuart, “Polyhedral and Mosaic Transformations,” *The Student Publications of the School of Design* 12(1) (1963), pp. 2–28, NC State Libraries catalogue: https://d.lib.ncsu.edu/collections/catalog/ua110_200-003-cn0027-v12n1
-6. Arthur L. Loeb, *Space Structures*, searchable digitized excerpt discussing Stuart's rotation-translation and connectivity-changing transformations: https://becomingborealis.com/wp-content/uploads/2018/01/320426050-Arthur-L-loeb-Space-Structures.pdf
+6. Robert E. Williams, *The Geometrical Foundation of Natural Structure: A Source Book of Design*, Dover, 1979, Chapter 6, §6-5, pp. 216–220. Searchable excerpt: https://www.scribd.com/document/486455209/The_Geometrical_Foundation_of_Natural_Structure-a-Source-Book-o-pdf
 7. NASA literature index excerpt summarising CR-1735's five expandable-structure concepts: NASA SP-7046, https://ntrs.nasa.gov/api/citations/19790021030/downloads/19790021030.pdf
 
 ## Epistemic labels
@@ -157,4 +159,4 @@ The searchable excerpt used for the detailed Stuart transformation sequence and 
 
 Accordingly, the earlier wording in §1 that attributed this particular passage to Loeb is withdrawn. The source-grounded transcription is now recorded separately in `research/stuart_1963_source_transcription.md`. It includes the `{6,3} → 3.6.3.6` tessellation reconnection example, the four three-dimensional rotation-translation rules, and the reported octahedron → icosahedron → cuboctahedron → cube sequence. These remain secondary-source transcriptions pending direct inspection of Stuart's 1963 scan.
 
-**Correction status:** the source attribution is corrected; no claim is made that the primary Stuart scan or exact incidence matrices have been recovered.
+**Correction status:** the source attribution is corrected; no claim is made that the primary Stuart scan or exact incidence matrices have been recovered. A separate Figure 6-18 stage inventory now records the standard f-vectors and face-size counts, with executable combinatorial checks; it does not claim to reconstruct the figure's face correspondences.
