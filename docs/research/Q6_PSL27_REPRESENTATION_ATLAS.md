@@ -426,17 +426,16 @@ have no proper nonzero invariant subspaces and remain irreducible.
 The script terminates with `PASS: invariant complements tested by exact
 GF(2) subspace operations.`
 
-The expected interpretation, conditional on its output, is:
-- for \(S_4\), absence of a complementary invariant plane to the
-  natural invariant line would give a nonsplit extension
-  \(0\to 1\to T\to 2\to0\); dually, absence of an
-  invariant line complementing the dual invariant plane gives
-  \(0\to 2\to T^*\to1\to0\);
-- for \(S_3\), a line and plane that intersect trivially and sum to
-  the full module give a direct sum \(1\oplus2\); if the line is
-  contained in the plane, they instead form a composition series and
-  the extension is nonsplit precisely when no invariant complement
-  exists.
+The observed interpretation is:
+- for the selected \(S_4\), the natural module has a nonsplit
+  extension with invariant line, and the dual module has a nonsplit
+  extension with invariant plane. Their composition-factor dimensions
+  are \(1\) and \(2\), in the corresponding order;
+- for the selected \(S_3\), both natural and dual modules split as
+  \(1\oplus2\), because the unique invariant line and plane are
+  complementary;
+- for the selected \(7{:}3\), both natural and dual restrictions are
+  irreducible.
 
 The labels \(1\) and \(2\) here denote dimensions of
 \(\mathbb F_2\)-modules, not ordinary complex irreducible
