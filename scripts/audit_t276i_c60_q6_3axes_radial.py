@@ -9,7 +9,8 @@ Only the Python standard library is used.
 """
 from __future__ import annotations
 
-from itertools import permutations, product
+from fractions import Fraction
+from itertools import product
 import json
 from pathlib import Path
 
