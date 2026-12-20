@@ -100,6 +100,75 @@ complex irreducibles solely from their dimensions. In particular:
   \(3_L^{(\ast)}\boxtimes3_R^{(\ast)}\) types by explicit character,
   generator and intertwiner calculations.
 
+
+## 4A. Exact complex decomposition of the 64-state Q6 permutation module
+
+For one factor, the eight vectors of \\(\mathbb F_2^3\\) split into the
+fixed zero vector and the seven nonzero vectors. The latter form a
+transitive 7-point action. For an element of order 1, 2, 3, 4, or 7,
+the number of fixed nonzero vectors is respectively 7, 3, 1, 1, or 0.
+The resulting permutation character is
+\\[
+\\chi_{7\\text{-perm}}=\\mathbf1+\\chi_6,
+\\]
+where \\(\\chi_6\\) is the degree-six irreducible character of
+\\(PSL(2,7)\\). Thus the full 8-point permutation module is
+\\[
+\\mathbb C[\\mathbb F_2^3]\\cong
+2\\mathbf1\\oplus V_6.
+\\]
+
+The 64-point action is the external product of the two 8-point actions:
+\\[
+\\mathbb C[X]\\cong
+(2\\mathbf1_L\\oplus V_{6,L})\\boxtimes
+(2\\mathbf1_R\\oplus V_{6,R}).
+\\]
+Expanding gives the exact semisimple complex decomposition
+\\[
+\\boxed{\\mathbb C^{64}\\cong
+4(\\mathbf1_L\\boxtimes\\mathbf1_R)
+\\oplus2(V_{6,L}\\boxtimes\\mathbf1_R)
+\\oplus2(\\mathbf1_L\\boxtimes V_{6,R})
+\\oplus(V_{6,L}\\boxtimes V_{6,R}).}
+\\]
+The dimensions are \\(4+12+12+36=64\\).
+
+Equivalently, splitting by the four product orbits gives:
+- the singleton orbit: \\(\\mathbf1\\);
+- the left 7-point orbit: \\(\\mathbf1\\oplus V_{6,L}\\);
+- the right 7-point orbit: \\(\\mathbf1\\oplus V_{6,R}\\);
+- the mixed 49-point orbit:
+  \\(\\mathbf1\\oplus V_{6,L}\\oplus V_{6,R}
+  \\oplus(V_{6,L}\\boxtimes V_{6,R})\\).
+
+The four orbit-constant vectors form the full four-dimensional
+trivial-isotypic subspace. Therefore the complex quotient by this
+subspace is
+\\[
+\\boxed{Q_{\\mathbb C}\cong
+2(V_{6,L}\\boxtimes\\mathbf1_R)
+\\oplus2(\\mathbf1_L\\boxtimes V_{6,R})
+\\oplus(V_{6,L}\\boxtimes V_{6,R}),}
+\\]
+of dimension \\(12+12+36=60\\).
+
+The script
+\\texttt{scripts/audits/q6\_q64\_complex\_permutation\_decomposition.g}
+checks the seven-point character identity from fixed-vector counts using
+the GAP \\texttt{L3(2)} character table, then checks the 64- and 60-
+dimensional expansions. This is a characteristic-zero calculation. It
+does **not** replace or reinterpret the separate characteristic-two
+MeatAxe profile \\(3^8+9^4\\).
+
+**Important comparison:** the characteristic-zero quotient has
+composition as a direct sum of dimensions \\(6,6,6,6,36\\), while
+the modular characteristic-two quotient has recorded composition
+factors \\(3^8+9^4\\). These are not contradictory: the coefficient
+field has changed, and characteristic 2 divides the group order 168.
+There is no canonical dimension-by-dimension identification between
+these two lists. A lift or integral lattice comparison remains OPEN.
+
 ## 5. Particle-physics interpretation: what is and is not licensed
 
 A finite flavour group can organize families or multiplets. The
