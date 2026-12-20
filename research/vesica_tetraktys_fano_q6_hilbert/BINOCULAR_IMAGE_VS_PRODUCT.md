@@ -1,0 +1,101 @@
+# Binocular Q6: ambient product versus geometric image
+
+**Status:** exact finite product-space identity; numerical common-stimulus image audit.
+**Epistemic labels:** `EXACT`, `NUMERIC`, `CONDITIONAL`, `OPEN`.
+
+## 1. The distinction that must not be suppressed
+
+Let (X) be a common target-point domain and let the two eye encoders be
+(T_L:X\to\mathbb F_2^3) and (T_R:X\to\mathbb F_2^3). The binocular
+encoding under one and the same target point is the diagonal/common-input map
+
+[
+D:X\to\mathbb F_2^3\times\mathbb F_2^3,
+\qquad D(P)=(T_L(P),T_R(P)).
+]
+
+Its image is (D(X)). It is not automatically the Cartesian product of the
+marginal images (T_L(X)\times T_R(X)).
+
+The previous Vesica binary-completion audit reports, for C1 sphere membership:
+
+- 8 distinct 3-bit patterns for the left channel on the sampled grid;
+- 8 distinct 3-bit patterns for the right channel on the sampled grid;
+- only 12 distinct paired patterns ((T_L(P),T_R(P))) when both channels
+  are evaluated at the **same** sampled point (P).
+
+Thus the marginal product has 8×8=64 possible pairs, but the measured
+common-stimulus image contains 12 of them. The 12/64 figure is **NUMERIC**:
+it belongs to the specified 10,625-point grid, not a theorem about every
+continuous target domain or every experimental ensemble.
+
+## 2. What is exactly true
+
+If instead the model has two independently selectable inputs (P_L\in X_L)
+and (P_R\in X_R), define
+
+[
+(T_L\times T_R)(P_L,P_R)=(T_L(P_L),T_R(P_R)).
+]
+
+If each component map is surjective onto (mathbb F_2^3), then the product
+map is surjective onto (mathbb F_2^6). This is the ordinary product-map
+theorem. It requires the product input domain (X_L\times X_R), not the
+diagonal restriction (P_L=P_R=P).
+
+The finite audit checks the 64-element codomain and its 8×8 product
+enumeration exactly. The source grid's per-eye pattern counts and 12 paired
+states are imported as reported finite numerical data and are not upgraded
+to a continuous surjectivity theorem.
+
+## 3. Consequence for the Vesica–Fano–Q6 diagram
+
+The algebraic identity
+[
+\mathbb F_2^3\times\mathbb F_2^3=\mathbb F_2^6
+]
+and the partition (1+7+7+49=64) remain **EXACT**.
+
+The claim that the common-stimulus Vesica geometry reaches every one of
+those 64 states remains **OPEN**. In the existing grid audit, only 12 paired
+states were observed for C1. Eye-specificity witnesses prove that the two
+C1 predicates are not identical as functions, but do not prove joint
+surjectivity.
+
+A physically meaningful route to all 64 states would need either:
+1. a justified independent-input protocol for the two channels, with
+   independent control of (P_L) and (P_R); or
+2. a proof that the common-input map (D) is surjective on the actual
+   admissible stimulus domain.
+
+Neither follows from (8\times8) alone.
+
+## 4. Commutative-square criterion
+
+For independent inputs, the square is
+
+[
+\begin{array}{ccc}
+X_L\times X_R & \xrightarrow{\ T_L\times T_R\ } &
+\mathbb F_2^3\times\mathbb F_2^3\\
+\downarrow && \downarrow\\
+\text{independent channel data} && Q_6
+\end{array}
+]
+
+and surjectivity follows only if both channel maps are surjective.
+
+For a common target, the map is instead (D(P)=(T_L(P),T_R(P))).
+Replacing (D(X)) by (T_L(X)\times T_R(X)) silently changes the domain
+and is not a commutative diagram.
+
+## 5. Epistemic ledger
+
+- **EXACT:** the ambient product has 64 states; the product of two
+  surjective maps is surjective on the product domain.
+- **NUMERIC:** the cited C1 grid has 8 marginal patterns per eye and 12
+  observed common-input pairs out of 64.
+- **CONDITIONAL:** 64-state reachability under independently controllable
+  eye inputs, provided the independent-input model is physically justified.
+- **OPEN:** surjectivity of the common-input Vesica map on a realistic
+  admissible stimulus domain; physiological interpretation of C1.
