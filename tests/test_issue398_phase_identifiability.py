@@ -22,8 +22,10 @@ def witness(samples, c=1e-4, steps=10000):
 
     values_f = [f(x) for x in samples]
     values_g = [g(x) for x in samples]
-    grid = [i / steps for i in range(steps + 1)]
-    increments = [g(grid[i + 1]) - g(grid[i]) for i in range(steps)]
+    # Use cell midpoints, not the interpolation nodes themselves: the
+    # perturbation is constructed to vanish exactly at every sample.
+    grid = [(i + 0.5) / steps for i in range(steps)]
+    increments = [g(grid[i + 1]) - g(grid[i]) for i in range(steps - 1)]
     separation = max(abs(f(x) - g(x)) for x in grid)
     return values_f, values_g, min(increments), separation
 
