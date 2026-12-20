@@ -331,7 +331,7 @@ This identity proves constant bar length throughout the analytic family; the Pyt
 ### 10.2 Three geometric checkpoints
 
 - **Vector equilibrium / cuboctahedron:** tau=0, a=b=1/sqrt(2). The 12 indexed vertices are distinct and the 24 bars are the 24 cuboctahedron edges.
-- **Icosahedron:** a=1/2, b=phi/2, where phi=(1+sqrt(5))/2. This occurs at tau approximately -0.1965434522. The 12 points have exactly 30 unit-distance pairs, the 30 edges of the regular icosahedron; the 24 framework bars are a fixed subset of those pairs.
+- **Icosahedron:** a=1/2, b=phi/2, where phi=(1+sqrt(5))/2. This occurs at tau approximately -0.1965434522. The audit verifies the 30 unit-distance pairs exactly in Q(sqrt(5)) arithmetic, giving the 30 edges of the regular icosahedron; the 24 framework bars are a fixed subset of those pairs. A floating-point pass is retained only as a regression check.
 - **Doubled-edge octahedron:** tau=-1/sqrt(3), a=0, b=1/sqrt(2). The 12 indexed vertices collapse pairwise to the six vertices of an octahedron. The 24 bars collapse pairwise to its 12 edges, each represented twice.
 
 The two signs +tau and -tau define mirror-related coordinate branches. This is a geometric handedness pair; it is **not** yet identified with Q6's left/right Fano channels.
