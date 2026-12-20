@@ -1,0 +1,31 @@
+name: Q6 plaquette 240 normalization bridge
+
+on:
+  push:
+    paths:
+      - "audits/q6_plaquette_normalization_bridge.py"
+      - "audits/h3_flag_exact_spectrum.py"
+      - "tests/test_q6_plaquette_normalization_bridge.py"
+      - "research/T278_Q6_PLAQUETTE_240_NORMALIZATION.md"
+      - ".github/workflows/q6-plaquette-240-normalization.yml"
+  pull_request:
+    paths:
+      - "audits/q6_plaquette_normalization_bridge.py"
+      - "audits/h3_flag_exact_spectrum.py"
+      - "tests/test_q6_plaquette_normalization_bridge.py"
+      - "research/T278_Q6_PLAQUETTE_240_NORMALIZATION.md"
+      - ".github/workflows/q6-plaquette-240-normalization.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact Q6 and H3 audit
+        run: python -m audits.q6_plaquette_normalization_bridge
+      - name: Run regression tests
+        run: python -m unittest tests.test_q6_plaquette_normalization_bridge -v
