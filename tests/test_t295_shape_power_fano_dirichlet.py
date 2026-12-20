@@ -138,6 +138,10 @@ class T295JitterbugTests(unittest.TestCase):
             result["phases"]["icosahedral"]["all_pairs_at_unit_distance"],
             30,
         )
+        self.assertEqual(
+            result["phases"]["icosahedral"]["all_pairs_at_unit_distance_exact_Qsqrt5"],
+            30,
+        )
 
     def test_q6_lift_uses_distinct_square_diagonals_not_cube_edges(self):
         from audits.t295_fuller_q6_synergetics import q6_jitterbug_lift_audit
