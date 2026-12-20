@@ -1,21 +1,85 @@
 {
-  "object": "Csaszar torus explicit l.s.o.p.",
-  "status": "EXACT_PARAMETER_SYSTEM_SCRIPT_ADDED_NOT_YET_EXECUTED",
+  "object": "Csaszar torus Artinian and interior-socle dimensions",
+  "status": "EXACT_THEORETICAL_DIMENSION_DERIVATION_MATRIX_RANKS_OPEN",
   "field": "QQ",
-  "parameters": [
-    "sum x_i",
-    "sum i*x_i",
-    "sum i^2*x_i"
+  "reduced_betti_numbers": {
+    "beta_tilde_0": 0,
+    "beta_tilde_1": 2,
+    "beta_tilde_2": 1
+  },
+  "face_ring_h_vector": [
+    1,
+    4,
+    10,
+    -1
   ],
-  "facet_restriction_determinant": "(j-i)(k-i)(k-j)",
-  "facet_count": 14,
-  "expected_nonzero_determinants": 14,
-  "Artinian_reduction": "A=QQ[Delta]/(theta_0,theta_1,theta_2)",
-  "next": "compute interior socle then B; compute generic Lefschetz ranks",
+  "schenzel_formula": "dim A_j = h_j + binom(3,j) sum (-1)^(j-i-1) beta_tilde_(i-1), beta_tilde_-1=0",
+  "artinian_reduction_hilbert_function": [
+    1,
+    4,
+    10,
+    1
+  ],
+  "interior_socle_dimensions_by_degree": [
+    0,
+    0,
+    6,
+    0
+  ],
+  "interior_socle_basis_computed": false,
+  "B_quotient_hilbert_function": [
+    1,
+    4,
+    4,
+    1
+  ],
+  "lefschetz_maps": {
+    "ell^3:B^0->B^3": {
+      "matrix_shape": [
+        1,
+        1
+      ],
+      "generic_theorem_full_rank": 1,
+      "explicit_rank_certificate": "OPEN"
+    },
+    "ell:B^1->B^2": {
+      "matrix_shape": [
+        4,
+        4
+      ],
+      "generic_theorem_full_rank": 4,
+      "explicit_rank_certificate": "OPEN"
+    }
+  },
+  "parameter_system": {
+    "field": "QQ",
+    "forms": [
+      "sum_i x_i",
+      "sum_i i*x_i",
+      "sum_i i^2*x_i"
+    ],
+    "l_s_o_p": "EXACT_BY_VANDERMONDE",
+    "generic_open_dense_membership": "NOT_ESTABLISHED"
+  },
+  "theorem_scope": {
+    "source": "Adiprasito, Combinatorial Lefschetz Theorems Beyond Positivity",
+    "propositions": [
+      "3.9",
+      "3.8"
+    ],
+    "theorem": "9.2",
+    "realization_hypothesis": "MUST_BE_VERIFIED_FOR_DIRECT_APPLICATION"
+  },
   "open": [
-    "interior socle basis",
-    "B graded dimensions",
-    "Lefschetz multiplication ranks",
-    "rational geometric realization hypothesis"
+    "basis of degree-2 interior socle for fixed parameters",
+    "explicit multiplication matrices",
+    "nonzero determinant witnesses",
+    "geometric realization hypotheses",
+    "comparison with Q6 quotient 6+6+6+6+36"
+  ],
+  "not_claimed": [
+    "fixed l.s.o.p. lies in open-dense Lefschetz locus",
+    "explicit Lefschetz matrices computed",
+    "isomorphism with Q6 60-dimensional quotient"
   ]
 }
