@@ -25,8 +25,12 @@ class T279BisTests(unittest.TestCase):
             self.assertEqual(len(block["T280_face_energy_block"]), 5)
             self.assertEqual(block["DH_operator_normalization_denominator"], 90)
 
-    def test_comparison_data_is_exact_and_complete(self):
-        for block in self.result["fourier_blocks"]:
-            self.assertIn("commutator_rank_mod_prime", block)
-            self.assertIn("span_dimension_of_I_face_DH_mod_prime", block)
-            self.assertIn("DH_central_projection_scalar_raw", block)
+    def test_exact_degree_five_block_obstructions(self):
+        plus, minus = self.result["fourier_blocks"]
+        self.assertEqual(plus["DH_central_projection_scalar_raw"], "-801086/5")
+        self.assertEqual(minus["DH_central_projection_scalar_raw"], "-1343278/5")
+        for block in (plus, minus):
+            self.assertFalse(block["DH_block_is_scalar"])
+            self.assertEqual(block["DH_noncentral_residual_rank_mod_prime"], 5)
+            self.assertEqual(block["commutator_rank_mod_prime"], 4)
+            self.assertEqual(block["span_dimension_of_I_face_DH_mod_prime"], 3)
