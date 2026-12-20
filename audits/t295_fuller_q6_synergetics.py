@@ -514,6 +514,204 @@ def jitterbug_mirror_q6_automorphism_audit() -> dict:
     }
 
 
+def jitterbug_equivariant_q6_lift_audit() -> dict:
+    """Construct a mirror-equivariant cuboctahedron lift into Q6.
+
+    The cuboctahedron graph is the line graph of the 3-cube. Encode each
+    cube edge by (even endpoint x, complement of odd endpoint y). The
+    resulting six-bit word has even parity. A specific signed-coordinate
+    mirror correspondence induces the cube automorphism
+        h(x0,x1,x2) = (1-x0, 1-x2, 1-x1).
+    Since h exchanges cube bipartition classes, its induced Q6 action is
+        g(u,v) = (P(v), P(u)), P=(0 2 1).
+    This swaps the two 3-bit sectors and preserves the Fano dot pairing.
+    """
+    import itertools
+
+    signs = (-1, 1)
+    nodes = [(k, s, t) for k in "ABC"
+             for s, t in itertools.product(signs, repeat=2)]
+    bars = set()
+    for s, t, u in itertools.product(signs, repeat=3):
+        bars.add(tuple(sorted((("A", s, t), ("B", t, u)))))
+    for s, t, w in itertools.product(signs, repeat=3):
+        bars.add(tuple(sorted((("A", s, t), ("C", w, s)))))
+    for u, v, q in itertools.product(signs, repeat=3):
+        bars.add(tuple(sorted((("B", u, v), ("C", v, q)))))
+
+    # Explicit graph isomorphism: each framework vertex is an edge of Q3.
+    cube_edge = {
+        ("A", -1, -1): ((0, 1, 1), (1, 1, 1)),
+        ("A", -1,  1): ((0, 1, 0), (1, 1, 0)),
+        ("A",  1, -1): ((0, 0, 1), (1, 0, 1)),
+        ("A",  1,  1): ((0, 0, 0), (1, 0, 0)),
+        ("B", -1, -1): ((0, 0, 1), (0, 1, 1)),
+        ("B", -1,  1): ((1, 0, 1), (1, 1, 1)),
+        ("B",  1, -1): ((0, 0, 0), (0, 1, 0)),
+        ("B",  1,  1): ((1, 0, 0), (1, 1, 0)),
+        ("C", -1, -1): ((0, 1, 0), (0, 1, 1)),
+        ("C", -1,  1): ((0, 0, 0), (0, 0, 1)),
+        ("C",  1, -1): ((1, 1, 0), (1, 1, 1)),
+        ("C",  1,  1): ((1, 0, 0), (1, 0, 1)),
+    }
+
+    def parity(x):
+        return sum(x) % 2
+
+    def bits3(x):
+        return sum((x[i] & 1) << i for i in range(3))
+
+    def codeword(node):
+        x, y = cube_edge[node]
+        if parity(x) == 1:
+            x, y = y, x
+        assert parity(x) == 0 and parity(y) == 1
+        y_bar = tuple(bit ^ 1 for bit in y)
+        return bits3(x) | (bits3(y_bar) << 3)
+
+    code = {node: codeword(node) for node in nodes}
+
+    # Mirror correspondence from the signed permutation
+    # (x,y,z) -> (-x,-z,-y), exchanging the branch parameters a,b.
+    def branch_vertex(branch, node):
+        kind, s, t = node
+        a, b = (3, 1) if branch == "plus" else (1, 3)
+        if kind == "A":
+            return (0, s * a, t * b)
+        if kind == "B":
+            return (t * b, 0, s * a)
+        return (s * a, t * b, 0)
+
+    def mirror_target(node):
+        x, y, z = branch_vertex("minus", node)
+        image = (-x, -z, -y)
+        matches = [target for target in nodes
+                   if branch_vertex("plus", target) == image]
+        if len(matches) != 1:
+            raise AssertionError("mirror map is not a labelled bijection")
+        return matches[0]
+
+    mirror = {node: mirror_target(node) for node in nodes}
+
+    def cube_h(x):
+        return (x[0] ^ 1, x[2] ^ 1, x[1] ^ 1)
+
+    def cube_edge_image(edge):
+        return {cube_h(x) for x in edge}
+
+    cube_equivariance = all(
+        cube_edge_image(cube_edge[node]) == set(cube_edge[mirror[node]])
+        for node in nodes
+    )
+
+    # Q6 automorphism g(u,v)=(P(v),P(u)), P swaps coordinates 1 and 2.
+    def q6_action(word):
+        u = tuple((word >> i) & 1 for i in range(3))
+        v = tuple((word >> (i + 3)) & 1 for i in range(3))
+        p_u = (u[0], u[2], u[1])
+        p_v = (v[0], v[2], v[1])
+        return bits3(p_v) | (bits3(p_u) << 3)
+
+    q6_equivariance = all(
+        q6_action(code[node]) == code[mirror[node]]
+        for node in nodes
+    )
+
+    # Distinct square faces for all cuboctahedron bars.
+    square_faces = set()
+    hamming_two = True
+    for x, y in bars:
+        a, b = code[x], code[y]
+        differing = tuple(i for i in range(6)
+                          if ((a >> i) & 1) != ((b >> i) & 1))
+        if len(differing) != 2:
+            hamming_two = False
+            continue
+        free_mask = sum(1 << i for i in differing)
+        square_faces.add((differing, a & ~free_mask))
+
+    # Fano overlay on Q6: nonzero a,b in F_2^3 with a dot b = 0.
+    fano_pairs = {
+        (a, b) for a in range(1, 8) for b in range(1, 8)
+        if ((a & b).bit_count() % 2) == 0
+    }
+
+    def split(word):
+        return word & 0b111, (word >> 3) & 0b111
+
+    fano_image = {
+        (split(q6_action((a | (b << 3))))[0],
+         split(q6_action((a | (b << 3))))[1])
+        for a, b in fano_pairs
+    }
+    # The induced block action is (a,b)->(P b,P a).
+    def p3(x):
+        return (x & 1) | ((x & 4) >> 1) | ((x & 2) << 1)
+
+    expected_fano_image = {(p3(b), p3(a)) for a, b in fano_pairs}
+    fano_invariant = fano_image == expected_fano_image == fano_pairs
+
+    states = range(64)
+    bijective = len({q6_action(x) for x in states}) == 64
+    even_parity = all(code[x].bit_count() % 2 == 0 for x in nodes)
+
+    return {
+        "audit": "T295-JITTERBUG-EQUIVARIANT-Q6-FANO-LIFT",
+        "source": {
+            "cuboctahedron_vertices": len(nodes),
+            "cuboctahedron_bars": len(bars),
+            "isomorphic_to_line_graph_of_Q3": (
+                len(set(tuple(sorted(edge)) for edge in cube_edge.values())) == 12
+                and all(
+                    bool(set(cube_edge[x]) & set(cube_edge[y]))
+                    for x, y in bars
+                )
+                and all(
+                    not bool(set(cube_edge[x]) & set(cube_edge[y]))
+                    for x, y in itertools.combinations(nodes, 2)
+                    if tuple(sorted((x, y))) not in bars
+                )
+            ),
+        },
+        "q6_code": {
+            "injective": len(set(code.values())) == 12,
+            "all_even_parity": even_parity,
+            "words": {str(node): format(code[node], "06b") for node in nodes},
+            "all_24_bars_are_square_diagonals": hamming_two and len(square_faces) == 24,
+            "distinct_square_faces": len(square_faces),
+        },
+        "mirror": {
+            "signed_coordinate_map": "(x,y,z) -> (-x,-z,-y)",
+            "induced_cube_map": "(x0,x1,x2) -> (1-x0,1-x2,1-x1)",
+            "framework_label_bijection": len(set(mirror.values())) == 12,
+            "cube_edge_equivariance": cube_equivariance,
+            "q6_action": "(u,v) -> (P(v),P(u)), P swaps coordinates 1 and 2",
+            "q6_automorphism_bijective": bijective,
+            "q6_equivariance_on_12_labels": q6_equivariance,
+            "q6_action_is_involution": all(q6_action(q6_action(x)) == x for x in states),
+        },
+        "fano_overlay": {
+            "incidence_pairs": len(fano_pairs),
+            "action": "(a,b) -> (P(b),P(a))",
+            "dot_product_incidence_preserved": fano_invariant,
+            "left_right_sectors_exchanged": True,
+        },
+        "conclusion": {
+            "mirror_exchange_realized_by_q6_automorphism": (
+                cube_equivariance and q6_equivariance and bijective
+            ),
+            "fano_overlay_preserved": fano_invariant,
+            "status": "EXACT_CERTIFICATE for the combinatorial lift and finite symmetry",
+            "scope_warning": (
+                "This identifies the mirror exchange with a Q6 automorphism and "
+                "preserves the Fano dot-product overlay. It does not give an isometric "
+                "embedding of the continuously moving Euclidean Jitterbug into the "
+                "unit 6-cube, nor does it identify a physical mechanism."
+            ),
+        },
+    }
+
+
 if __name__ == "__main__":
     result = fuller_q6_audit()
     assert result["ivm_candidate"]["gram_rank_over_Q"] == 3
@@ -522,6 +720,7 @@ if __name__ == "__main__":
     jitterbug = jitterbug_audit()
     q6_lift = q6_jitterbug_lift_audit()
     mirror_q6 = jitterbug_mirror_q6_automorphism_audit()
+    equivariant_q6 = jitterbug_equivariant_q6_lift_audit()
     assert jitterbug["framework_bars"]["count"] == 24
     assert jitterbug["conclusion"]["constant_bar_length_along_analytic_family"]
     assert jitterbug["conclusion"]["icosahedron_checkpoint_has_30_unit_pairs"]
@@ -533,4 +732,8 @@ if __name__ == "__main__":
     assert mirror_q6["mirror_branch_correspondences_found"] == 24
     assert mirror_q6["mirror_correspondences_preserving_all_hamming_distances"] == 0
     assert mirror_q6["hamming_mismatch_pairs_min"] > 0
-    print(json.dumps({"ivm": result, "jitterbug": jitterbug, "q6_lift": q6_lift, "mirror_q6": mirror_q6}, indent=2, sort_keys=True))
+    assert equivariant_q6["source"]["isomorphic_to_line_graph_of_Q3"]
+    assert equivariant_q6["q6_code"]["all_24_bars_are_square_diagonals"]
+    assert equivariant_q6["mirror"]["q6_equivariance_on_12_labels"]
+    assert equivariant_q6["fano_overlay"]["dot_product_incidence_preserved"]
+    print(json.dumps({"ivm": result, "jitterbug": jitterbug, "q6_lift": q6_lift, "mirror_q6_old_labeling": mirror_q6, "equivariant_q6": equivariant_q6}, indent=2, sort_keys=True))
