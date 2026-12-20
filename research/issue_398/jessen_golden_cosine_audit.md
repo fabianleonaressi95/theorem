@@ -69,7 +69,7 @@ with
 \]
 The Coxeter–Stott shape ratio is \(2\), not \(\Phi\). Thus the golden-icosahedral landmarks and the Jessen landmarks must not be conflated.
 
-For the Jessen orthogonal icosahedron, the panel dihedral angle is a separate quantity: the interior dihedral convention gives right/reflex angles (90°/270°), with \(\cos\varphi=-1/3\) under the signed external-angle convention used in the existing audit. This constant is **not** \(\cos\tau(t)\). Any diagram must label \(\tau\) (transformation parameter) and \(\varphi\) (panel dihedral) separately.
+For the Jessen orthogonal icosahedron, the panel dihedral angle is a separate quantity: the interior dihedral convention gives right/reflex angles (90°/270°), hence \\(\\cos\\varphi=0\\). This is **not** \\(\\cos\\tau(t)\\). Any diagram must label \\(\\tau\\) (transformation parameter) and \\(\\varphi\\) (panel dihedral) separately.
 
 ## 4. Exact identities versus mechanism claims
 
