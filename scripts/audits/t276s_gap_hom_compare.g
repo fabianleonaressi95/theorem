@@ -1,5 +1,9 @@
-if LoadPackage("reps") <> true then
-  Print("status=OPEN_REPS_PACKAGE_UNAVAILABLE\n"); QUIT;
+if not IsBound(GModuleByMats) then
+  LoadPackage("reps");
+fi;
+if not IsBound(GModuleByMats) then
+  repsFile := Concatenation(GetEnv("HOME"), "/gap-local/reps.g");
+  if IsExistingFile(repsFile) then Read(repsFile); fi;
 fi;
 # Run from repository root after generating scripts/audits/t276s_h2_generated.g.
 Read("scripts/audits/t276s_h2_generated.g");
@@ -27,7 +31,7 @@ end;
 permute3:=function(x,p)
   local y,i; y:=0;
   for i in [0..2] do
-    if QuoInt(x,2^i) mod 2=1 then y:=y+2^p[i+1]; fi;
+    if QuoInt(x,2^i) mod 2=1 then y:=y+2^(p[i+1]-1); fi;
   od; return y;
 end;
 permute6:=function(x,p)
