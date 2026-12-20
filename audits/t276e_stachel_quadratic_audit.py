@@ -93,6 +93,40 @@ def jessen_vertex_similarity_certificate(t):
     return jessen_vertex_orientation_certificate(t) in ("direct", "reflected")
 
 
+
+def stachel_tau_landmark(t):
+    """Exact (sin(tau), cos(tau)) at the Jessen-ratio landmarks."""
+    t = Fraction(t)
+    if t == Fraction(1, 3):
+        return ("1/2", "sqrt(3)/2", "pi/6")
+    if t == Fraction(2, 3):
+        return ("1", "0", "pi/2")
+    raise ValueError("exact landmark currently implemented only for t=1/3,2/3")
+
+
+def stachel_a13_landmark(t):
+    """Exact Stachel trajectory point; not the full 12-point orbit."""
+    t = Fraction(t)
+    if t == Fraction(1, 3):
+        return (("sqrt(3)/3", "2/3", "sqrt(2)/3"), Fraction(1))
+    if t == Fraction(2, 3):
+        return (("0", "-1/3", "2*sqrt(2)/3"), Fraction(1))
+    raise ValueError("exact trajectory landmark currently implemented only for t=1/3,2/3")
+
+
+def coxeter_stott_ratio_from_stachel_t(t):
+    """Positive shape parameter s=max(t,1-t)/min(t,1-t)."""
+    return stachel_shape_ratio(t)
+
+
+def coxeter_stott_oriented_ratio_from_stachel_t(t):
+    """Oriented ratio t/(1-t); reflection data must be tracked separately."""
+    t = Fraction(t)
+    if not 0 < t < 1:
+        raise ValueError("t must lie in (0,1)")
+    return t / (1 - t)
+
+
 def exact_summary():
     return {
         "flag_count": 120,
@@ -115,6 +149,14 @@ def exact_summary():
         "jessen_similarity_t_two_thirds": jessen_vertex_similarity_certificate(Fraction(2, 3)),
         "jessen_orientation_t_third": jessen_vertex_orientation_certificate(Fraction(1, 3)),
         "jessen_orientation_t_two_thirds": jessen_vertex_orientation_certificate(Fraction(2, 3)),
+        "tau_t_third": stachel_tau_landmark(Fraction(1, 3)),
+        "tau_t_two_thirds": stachel_tau_landmark(Fraction(2, 3)),
+        "a13_t_third": stachel_a13_landmark(Fraction(1, 3)),
+        "a13_t_two_thirds": stachel_a13_landmark(Fraction(2, 3)),
+        "coxeter_stott_s_t_third": coxeter_stott_ratio_from_stachel_t(Fraction(1, 3)),
+        "coxeter_stott_s_t_two_thirds": coxeter_stott_ratio_from_stachel_t(Fraction(2, 3)),
+        "oriented_ratio_t_third": coxeter_stott_oriented_ratio_from_stachel_t(Fraction(1, 3)),
+        "oriented_ratio_t_two_thirds": coxeter_stott_oriented_ratio_from_stachel_t(Fraction(2, 3)),
         "full_jessen_mechanism_identity": "OPEN",
         "quadratic_geometric_origin": "CONDITIONAL",
     }
