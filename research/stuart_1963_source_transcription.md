@@ -67,7 +67,7 @@ The figure labels and Williams's prose support the following standard stage inve
 | Stage | Panels identified in text/caption | \\(V,E,F\\) | Face inventory | Vertex degree | \\(V-E+F\\) |
 |---|---|---:|---|---:|---:|
 | Octahedron \\(\\{3,4\\}\\) | a | (6,12,8) | 8 triangles | 4 | 2 |
-| Icosahedron \\(\\{3,5\\}\\) | d,e | (12,30,20) | 20 triangles | 5 | 2 |
+| Icosahedron \\(\\{3,5\\}\\) | e | (12,30,20) | 20 triangles | 5 | 2 |
 | Cuboctahedron \\((3.4)^2\\) | g,h | (12,24,14) | 8 triangles, 6 squares | 4 | 2 |
 | Cube \\(\\{4,3\\}\\) | l | (8,12,6) | 6 squares | 3 | 2 |
 
