@@ -42,3 +42,21 @@ python -m unittest tests.test_t293_dh5_kernel_a5_invariance -v
 | Restricted action law | EXACT_CERTIFICATE if kernel is stable |
 | Cartan / geometric interpretation | OPEN |
 | D5-IV spectral identification | OPEN |
+
+
+## CI result — exact outcome
+
+GitHub Actions completed successfully: all eight workflow steps passed, including the exact audit, three regression tests, JSON validation, and artifact upload.
+
+The machine-readable certificate checks all 120 elements in each signed sector and gives:
+
+| Sector | Kernel dimension | Elements preserving kernel | Elements not preserving kernel | Residual-rank histogram |
+|---|---:|---:|---:|---|
+| \(C_2=+\) | 2 | 2 | 118 | rank 0: 2; rank 2: 118 |
+| \(C_2=-\) | 3 | 2 | 118 | rank 0: 2; rank 2: 118 |
+
+Both kernels are therefore **not invariant under the full \(A_5\times C_2\) action**. Their nullities are exact operator degeneracies, not dimensions of invariant subrepresentations of this specified group action.
+
+The rational kernel bases are recorded in the JSON artifact. Since neither kernel is invariant, no restricted representation matrices are defined. The identity of the two kernel-preserving group elements, their subgroup structure, and any geometric interpretation remain OPEN.
+
+**Status:** exact kernel and non-invariance certificate; CI PASS. This does not establish a Cartan mode or a \(D_5^{IV}\) identification.
