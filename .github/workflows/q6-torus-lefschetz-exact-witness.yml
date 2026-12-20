@@ -2,12 +2,12 @@ name: Csaszar torus exact Lefschetz witness
 
 on:
   pull_request:
-    branches: [main, "research/**"]
+    branches: [main]
     paths:
       - "scripts/audits/q6_torus_lefschetz_exact_witness.py"
       - ".github/workflows/q6-torus-lefschetz-exact-witness.yml"
   push:
-    branches: [main]
+    branches: [main, "research/**"]
     paths:
       - "scripts/audits/q6_torus_lefschetz_exact_witness.py"
       - ".github/workflows/q6-torus-lefschetz-exact-witness.yml"
