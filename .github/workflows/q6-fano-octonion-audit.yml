@@ -8,6 +8,8 @@ on:
     paths:
       - "scripts/audits/q6_fano_octonion_exact_audit.py"
       - "tests/test_q6_fano_octonion_exact_audit.py"
+      - "scripts/audits/q6_octonion_tensor_basis_audit.py"
+      - "tests/test_q6_octonion_tensor_basis_audit.py"
       - ".github/workflows/q6-fano-octonion-audit.yml"
 
 jobs:
@@ -18,7 +20,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run exact audit
+      - name: Run exact octonion and Fano audit
         run: PYTHONPATH=. python3 scripts/audits/q6_fano_octonion_exact_audit.py
+      - name: Run exact Q6 tensor-basis audit
+        run: PYTHONPATH=. python3 scripts/audits/q6_octonion_tensor_basis_audit.py
       - name: Run unit tests
-        run: PYTHONPATH=. python3 -m unittest tests.test_q6_fano_octonion_exact_audit -v
+        run: |
+          PYTHONPATH=. python3 -m unittest tests.test_q6_fano_octonion_exact_audit -v
+          PYTHONPATH=. python3 -m unittest tests.test_q6_octonion_tensor_basis_audit -v
