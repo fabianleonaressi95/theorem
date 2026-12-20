@@ -1,0 +1,22 @@
+name: T296 H3-Q6 Galois eigenspace transport
+on:
+  push:
+    paths:
+      - "audits/t296_h3_q6_galois_eigenspace_transport.py"
+      - "tests/test_t296_h3_q6_galois_eigenspace_transport.py"
+      - ".github/workflows/t296-h3-q6-galois-eigenspace-transport.yml"
+  pull_request:
+    paths:
+      - "audits/t296_h3_q6_galois_eigenspace_transport.py"
+      - "tests/test_t296_h3_q6_galois_eigenspace_transport.py"
+jobs:
+  exact-galois-transport:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy
+      - run: python -m audits.t296_h3_q6_galois_eigenspace_transport
+      - run: python -m unittest tests.test_t296_h3_q6_galois_eigenspace_transport -v
