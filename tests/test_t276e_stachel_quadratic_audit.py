@@ -26,6 +26,15 @@ class StachelQuadraticAuditTests(unittest.TestCase):
         self.assertEqual(stachel_shape_ratio(Fraction(1, 2)), 1)
         self.assertEqual(stachel_shape_ratio(Fraction(1, 3)), 2)
         self.assertEqual(stachel_shape_ratio(Fraction(2, 3)), 2)
+        # Exact algebraic data: cos(tau)^2 at t=1/Phi is
+        # (7 - 3*sqrt(5))/16; at t=1/Phi^2, cos(tau)=sqrt(10)/4.
+        summary = exact_summary()
+        self.assertEqual(
+            summary["cos_tau_squared_at_1_over_phi"],
+            (Fraction(7, 16), Fraction(-3, 16)),
+        )
+        self.assertEqual(summary["cos_tau_at_1_over_phi_squared"], "sqrt(10)/4")
+        self.assertEqual(summary["panel_dihedral_cosine"], Fraction(-1, 3))
 
     def test_jessen_vertex_set_and_orientation(self):
         self.assertTrue(jessen_vertex_similarity_certificate(Fraction(1, 3)))
