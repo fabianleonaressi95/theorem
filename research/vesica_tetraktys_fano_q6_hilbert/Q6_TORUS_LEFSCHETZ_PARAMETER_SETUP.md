@@ -27,6 +27,35 @@ interior socle in the precise convention of Section 3, form B, and then
 compute the multiplication maps. We do not identify B with A or infer
 its Hilbert function from the h-vector.
 
+
+## Interior socle and graded dimensions
+
+For the Csaszar torus over Q, the reduced Betti numbers are
+\(\widetilde\beta_0=0\), \(\widetilde\beta_1=2\), and
+\(\widetilde\beta_2=1\). Schenzel's formula for a Buchsbaum
+complex and any l.s.o.p. gives
+\[
+\dim A_j=h_j+\binom{3}{j}\sum_{i=0}^{j-1}(-1)^{j-i-1}
+\widetilde\beta_{i-1},\qquad \widetilde\beta_{-1}=0.
+\]
+With \(h=(1,4,10,-1)\), this yields
+\(\operatorname{Hilb}(A;t)=1+4t+10t^2+t^3\).
+
+Adiprasito Proposition 3.9 identifies the degree-k interior-socle
+piece below the top degree with \(\binom{3}{k}\) copies of reduced
+homology in degree k-1. Thus its degree-1 dimension is 0 and its
+degree-2 dimension is \(\binom32\cdot2=6\). The degree-3
+fundamental class is retained. Therefore
+\[
+\boxed{\operatorname{Hilb}(B;t)=1+4t+4t^2+t^3.}
+\]
+The two Lefschetz maps consequently have shapes 1x1 and 4x4.
+
+These are theoretical graded-dimension consequences, not a computed
+basis of the six-dimensional interior socle or explicit multiplication
+matrices. The displayed Vandermonde l.s.o.p. is exact, but its membership
+in the open-dense set of reductions in Theorem 9.2 is not established.
+
 A candidate Lefschetz class is a generic linear form
 \[
 \ell=\sum_{i=0}^6 t_i x_i.
@@ -37,7 +66,7 @@ arbitrary coefficient choice works. For d=3 the maps to investigate are
 \ell^3:B^0(\Delta)\longrightarrow B^3(\Delta),\qquad
 \ell:B^1(\Delta)\longrightarrow B^2(\Delta).
 \]
-Their dimensions and ranks have not yet been computed here.
+The source/target dimensions are 1→1 and 4→4. Explicit multiplication matrices and ranks for the displayed fixed l.s.o.p. remain uncomputed.
 
 **Geometric hypothesis caveat.** The combinatorial triangulation and
 the l.s.o.p. check do not by themselves certify every realization
