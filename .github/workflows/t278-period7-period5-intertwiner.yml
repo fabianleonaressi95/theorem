@@ -1,0 +1,28 @@
+name: T278 period-7 period-5 intertwiner audit
+on:
+  push:
+    paths:
+      - "audits/t278_period7_period5_intertwiner.py"
+      - "audits/dh_q6_central_phase_operator.py"
+      - "tests/test_t278_period7_period5_intertwiner.py"
+      - ".github/workflows/t278-period7-period5-intertwiner.yml"
+  pull_request:
+    paths:
+      - "audits/t278_period7_period5_intertwiner.py"
+      - "audits/dh_q6_central_phase_operator.py"
+      - "tests/test_t278_period7_period5_intertwiner.py"
+      - ".github/workflows/t278-period7-period5-intertwiner.yml"
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy
+      - name: Run T278 audit
+        run: python -m audits.t278_period7_period5_intertwiner
+      - name: Run T278 tests
+        run: python -m unittest tests.test_t278_period7_period5_intertwiner -v
