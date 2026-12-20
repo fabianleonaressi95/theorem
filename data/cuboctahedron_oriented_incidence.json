@@ -803,7 +803,7 @@
     "face_edge_incidences": 48,
     "twice_edges": 48,
     "each_edge_in_two_faces": true,
-    "boundary_squared_zero": false
+    "boundary_squared_zero": true
   },
   "limitation": "Canonical labels of the standard cuboctahedron only; no identification with moving faces in Stuart/Williams panels g or h, and no map to cube panel l."
 }
