@@ -366,3 +366,23 @@ The new tests check the constant-length family, the 12/24/30/6/12 checkpoint cou
 7. *A Fuller Explanation*, chapter 11, [Jitterbug](https://future.buckyverse.org/read/a_fuller_explanation/a_fuller_explanationch11/), especially the 24 dowels, 12 connectors and three significant geometric checkpoints.
 8. R. Buckminster Fuller, *Synergetics: Explorations in the Geometry of Thinking*, Fig. 460.08, [Symmetrical Contraction of Vector Equilibrium](https://synergetics.pages.dev/corpus).
 9. R. Buckminster Fuller, *Synergetics 2*, Fig. 470.02C, [space-filling Jitterbug transformation](https://rwgrayprojects.com/synergetics/print/p400.pdf#page=174).
+
+
+### 10.5 Mirror exchange versus Q6 automorphisms: an exact obstruction
+
+The two Euclidean branches are obtained by exchanging the generic parameters \(a\) and \(b\). To test whether their handedness exchange is already a symmetry of the chosen Q6 lift, the audit enumerates all 48 signed coordinate permutations of \(\mathbb R^3\), retaining the 24 that carry every labelled vertex of the minus branch to a labelled vertex of the plus branch.
+
+For each induced permutation of the twelve framework labels, it compares all
+\[
+\binom{12}{2}=66
+\]
+pairwise Hamming distances between the assigned six-bit words. Every automorphism of the six-cube preserves Hamming distance. The exact integer audit finds:
+
+- 48 signed coordinate permutations enumerated;
+- 24 branch-to-branch labelled correspondences;
+- **zero** correspondences preserving all 66 Hamming distances;
+- each of the 24 correspondences changes at least 18 pairwise Hamming distances (the maximum in this enumeration is 30).
+
+Therefore none of the audited Euclidean mirror correspondences extends to an automorphism of the current Q6 codeword assignment. In particular, it cannot preserve the Fano overlay through such a direct Q6 automorphism.
+
+This is a genuine negative result, but its scope is precise: it excludes the current twelve-word lift together with the enumerated octahedral signed-coordinate correspondences. It does **not** exclude a redesigned twelve-word assignment, a different lift into the Q6 2-skeleton, or a more indirect relation between mirror handedness and the \(7_L,7_R\) sectors. The mirror-channel identification remains OPEN; the present direct identification is now marked **EXACT_OBSTRUCTION**.
