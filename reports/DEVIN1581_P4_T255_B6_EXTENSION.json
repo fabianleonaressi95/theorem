@@ -1,0 +1,55 @@
+{
+  "B6_order_complex": {
+    "H1_mod2": 0,
+    "edges": 540,
+    "euler_characteristic": 2,
+    "f_vector": [
+      62,
+      540,
+      1560,
+      1800,
+      720
+    ],
+    "homotopy_type": "barycentric subdivision of boundary of Delta^5 = S^4",
+    "ordinary_cohomology_dimensions": {
+      "H0": 1,
+      "H1": 0,
+      "H2": 0,
+      "H3": 0,
+      "H4": 1
+    },
+    "rank_d1": 61,
+    "rank_d2": 479,
+    "triangles": 1560,
+    "vertices": 62
+  },
+  "T255_cycle_certificate": {
+    "base": "C12 with one -1 transport edge",
+    "cover_deck_dimensions": {
+      "even": 12,
+      "odd": 12
+    },
+    "det_delta_0": 4,
+    "twisted_H0": 0,
+    "twisted_H1": 0
+  },
+  "extension_theorem": {
+    "consequence_for_T117": "The T117 -1 holonomy cannot be represented by a flat sign local system on B6; any discrete M\u00f6bius twist must keep curvature or restrict to a proper subcomplex.",
+    "deck_cover_consequence": "There is no connected M\u00f6bius double cover of B6 from a flat Z/2 sign system; the 12+12 deck splitting of C24 does not extrapolate to B6.",
+    "statement": "Every flat Z/2 sign local system on B6 is gauge-trivial because H^1(B6;Z/2)=0. Hence a twisted Z/2 cochain complex on B6 is gauge-equivalent to the untwisted one, and its cohomology is the ordinary S4 cohomology."
+  },
+  "scope": {
+    "not_computed": [
+      "full twisted Laplacian spectrum on all B6 cochain degrees",
+      "mass-matrix or anisotropic Weitzenboeck operator",
+      "continuum mobiuson/Kerr identification"
+    ],
+    "proved": [
+      "B6 f-vector and Euler characteristic",
+      "H^1(B6;Z/2)=0 by exact GF(2) ranks",
+      "flat Z/2 systems on B6 are gauge-trivial",
+      "T255 cycle certificate remains exact on C12"
+    ]
+  },
+  "status": "EXACT_CERTIFICATE"
+}
