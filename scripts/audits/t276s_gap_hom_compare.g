@@ -1,3 +1,6 @@
+if LoadPackage("reps") <> true then
+  Print("status=OPEN_REPS_PACKAGE_UNAVAILABLE\n"); QUIT;
+fi;
 # Run from repository root after generating scripts/audits/t276s_h2_generated.g.
 Read("scripts/audits/t276s_h2_generated.g");
 if not IsBound(T276S_H2_MATRICES_Z) then Error("H2 matrices not found"); fi;
