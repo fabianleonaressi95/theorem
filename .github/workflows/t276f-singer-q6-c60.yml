@@ -1,4 +1,5 @@
 name: T276F Singer Fano Q6 C60 exact audit
+# Product action uses independent left/right Singer generators.
 
 on:
   push:
