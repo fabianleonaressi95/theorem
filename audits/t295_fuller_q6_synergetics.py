@@ -255,7 +255,7 @@ def jitterbug_audit(samples: int = 101) -> dict:
             "icosahedron_checkpoint_has_30_unit_pairs": all_ico_unit_pairs == 30,
             "octahedron_endpoint_has_6_geometric_vertices": end["geometric_vertices"] == 6,
             "octahedron_edges_are_doubled": end["unique_bar_pairs"] == 12
-                and end["bar_pair_multiplicities"] == [[2, 12]],
+                and end["bar_pair_multiplicities"] == [(2, 12)],
             "scope_warning": "This certifies a Euclidean 24-bar flex family and its three checkpoints. It is not yet a realization inside the Q6 graph, nor a proof that Q6 left/right sectors are the two mirror branches.",
         },
     }
