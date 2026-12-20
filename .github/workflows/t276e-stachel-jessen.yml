@@ -1,0 +1,26 @@
+name: T276E Stachel Jessen quadratic audit
+
+on:
+  push:
+    branches:
+      - research/t276e-jessen-stachel-quadratic-audit
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "audits/t276e_stachel_quadratic_audit.py"
+      - "tests/test_t276e_stachel_quadratic_audit.py"
+      - ".github/workflows/t276e-stachel-jessen.yml"
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact arithmetic and vertex-set tests
+        run: PYTHONPATH=. python3 -m unittest tests.test_t276e_stachel_quadratic_audit
+      - name: Print audit summary
+        run: PYTHONPATH=. python3 audits/t276e_stachel_quadratic_audit.py
