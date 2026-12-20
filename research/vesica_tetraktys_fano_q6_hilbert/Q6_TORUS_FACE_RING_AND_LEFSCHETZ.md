@@ -33,19 +33,32 @@ For the torus, \(\widetilde\beta_0=0\), \(\widetilde\beta_1=2\), \(\widetilde\be
 \]
 The Lefschetz maps have dimensions 1x1 and 4x4. Their actual matrices/ranks for the displayed fixed l.s.o.p. have not been computed; the generic theorem applies on an open-dense set of reductions, and membership of this particular l.s.o.p. in that set is not proved.
 
-## 5. Comparison with Q6
+## 5. Exact computation script (execution pending)
+
+A SymPy script, `scripts/audits/q6_torus_lefschetz_exact_witness.py`,
+now constructs the quotient relation matrices over Q, computes the
+right kernel of the degree-three multiplication pairing as the
+degree-two interior socle, and searches for a rational \(\ell\) with
+nonzero determinant of \(Q_\ell=(\deg(x_i x_j\ell))\) and nonzero
+\(\deg(\ell^3)\). It writes an exact JSON certificate containing the
+socle basis, 4-by-4 matrix and rational determinants. The dedicated
+Actions workflow has been added but has not yet produced a verified
+run. No witness or determinant value is claimed until CI completes.
+
+## 6. Comparison with Q6
 
 The 7-vertex triangulation has 7 vertices, 21 edges and 14 triangles. The separate 8-by-8 product cellulation has 64 vertices, 128 edges and 64 square faces. Q6 has 64 binary states and 192 hypercube edges. These are different complexes and different levels of description.
 
 The Q6 quotient decomposition 60=6+6+6+6+36 is a representation-theoretic result from the separate GAP audit. No isomorphism between that quotient and a graded component, quotient, or Lefschetz module of k[Delta] is asserted. A meaningful comparison first requires specifying the coefficient field, reduction, grading, and maps on both sides.
 
-## 6. Status
+## 7. Status
 
 - Triangulation, face counts, links, minimal nonfaces, and face-ring presentation: **EXACT_COMBINATORIAL** (scripted certificate).
 - Face-ring h-vector: **EXACT_COMBINATORIAL**.
 - Explicit l.s.o.p. specified and facet restrictions algebraically certified by a Vandermonde argument; execution script added but not yet run.
 - Hilbert function of A and graded dimensions of B from Schenzel/Novik–Swartz homology formulas: **EXACT_THEORETICAL_DERIVATION**.
-- Explicit interior-socle basis for the fixed l.s.o.p. and multiplication matrices/ranks: **OPEN**
+- Exact quotient/socle/Lefschetz computation script and CI workflow: **ADDED; EXECUTION PENDING**.
+- Explicit interior-socle basis, matrix and determinant values: **OPEN UNTIL CI CERTIFICATE**
 - Generic theorem predicts full ranks 1 and 4 on its open-dense locus; an explicit rank certificate for this reduction remains **OPEN**.
 - Comparison with the Q6 60-dimensional quotient: **OPEN**.
 - Optical/physiological interpretation: **OPEN**.
