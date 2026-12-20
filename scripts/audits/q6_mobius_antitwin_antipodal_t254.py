@@ -9,6 +9,10 @@ combinatorial model of a Möbius sign transport, not a Kerr spacetime
 construction or a metric throat.
 """
 import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 BASE_N = 12
 COVER_N = 24
