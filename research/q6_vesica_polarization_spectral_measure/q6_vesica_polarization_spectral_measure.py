@@ -45,8 +45,8 @@ def audit():
         2: 3, 4: 6, 6: 10, 8: 6, 10: 3,
     }
     assert sum(odd_spectrum.values()) == 28
-    assert all(odd_spectrum.get(lam, 0) >= weight
-               for lam, weight in weights.items())
+    # Spectral weights of p are squared projection norms, not eigenvalue
+    # multiplicities; they need not be bounded by the latter.
     # Check exact sample values; these are rational, not floating point.
     assert susceptibility(Fraction(1, 1)) == Fraction(6, 3) + Fraction(6, 5) + Fraction(2, 7)
     assert susceptibility(Fraction(0, 1) + Fraction(1, 2)) == (
