@@ -132,7 +132,7 @@ class T295JitterbugTests(unittest.TestCase):
         self.assertTrue(result["conclusion"]["octahedron_edges_are_doubled"])
         self.assertEqual(
             result["phases"]["octahedral"]["bar_pair_multiplicities"],
-            [[2, 12]],
+            [(2, 12)],
         )
         self.assertEqual(
             result["phases"]["icosahedral"]["all_pairs_at_unit_distance"],
