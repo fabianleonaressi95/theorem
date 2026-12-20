@@ -4,8 +4,10 @@ from fractions import Fraction
 from audits.t276e_stachel_quadratic_audit import (
     quadratic_response, first_forward_difference, second_forward_difference,
     continuous_derivative, stachel_shape_ratio,
-    jessen_vertex_similarity_certificate, exact_summary,
+    jessen_vertex_similarity_certificate, jessen_vertex_orientation_certificate,
+    exact_summary,
 )
+
 
 class StachelQuadraticAuditTests(unittest.TestCase):
     def test_quadratic_values(self):
@@ -25,14 +27,17 @@ class StachelQuadraticAuditTests(unittest.TestCase):
         self.assertEqual(stachel_shape_ratio(Fraction(1, 3)), 2)
         self.assertEqual(stachel_shape_ratio(Fraction(2, 3)), 2)
 
-    def test_jessen_vertex_set_up_to_global_scale(self):
+    def test_jessen_vertex_set_and_orientation(self):
         self.assertTrue(jessen_vertex_similarity_certificate(Fraction(1, 3)))
         self.assertTrue(jessen_vertex_similarity_certificate(Fraction(2, 3)))
+        self.assertEqual(jessen_vertex_orientation_certificate(Fraction(1, 3)), "direct")
+        self.assertEqual(jessen_vertex_orientation_certificate(Fraction(2, 3)), "reflected")
 
     def test_epistemic_boundaries_remain_explicit(self):
         summary = exact_summary()
         self.assertEqual(summary["full_jessen_mechanism_identity"], "OPEN")
         self.assertEqual(summary["quadratic_geometric_origin"], "CONDITIONAL")
+
 
 if __name__ == "__main__":
     unittest.main()
