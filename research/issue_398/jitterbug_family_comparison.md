@@ -93,6 +93,24 @@ The Gray–Stachel/Coxeter–Stott branch has two different kinds of distinguish
 
 The exact algebraic substitutions are independently tested in tests/test_jessen_golden_cosine.py and documented in research/issue_398/jessen_golden_cosine_audit.md. This separation prevents the golden-ratio signature of the regular-icosahedral landmarks from being misattributed to the Jessen dihedral angle.
 
+### A common shape-ratio coordinate for the golden and Jessen points
+
+The Coxeter–Stott shape ratio
+\[
+\rho=\frac{\max(t,1-t)}{\min(t,1-t)}
+\]
+puts the regular-icosahedral and Jessen landmarks on one axis. Its two parameter branches are
+\[
+t_{\rm low}=\frac1{1+\rho},\qquad t_{\rm high}=\frac{\rho}{1+\rho}.
+\]
+The transformation cosines are
+\[
+\cos\tau_{\rm low}(\rho)=\frac{2\rho-1}{2\sqrt{\rho^2-\rho+1}},
+\qquad
+\cos\tau_{\rm high}(\rho)=\frac{2-\rho}{2\sqrt{\rho^2-\rho+1}}.
+\]
+At \(\rho=\Phi\) these give the two golden regular-icosahedral parameters; at \(\rho=2\) they give \(t=1/3,2/3\), the two Jessen vertex parameters. Hence the golden and Jessen landmarks are linked by the same shape-ratio coordinate, but remain distinct angle values and distinct geometric configurations. The identities and exact endpoint checks are in research/issue_398/jessen_golden_cosine_audit.md and tests/test_jessen_golden_cosine.py.
+
 ## First comparison table
 
 | Family | Moving units / constraint | Natural state data | Candidate Vesica link |
