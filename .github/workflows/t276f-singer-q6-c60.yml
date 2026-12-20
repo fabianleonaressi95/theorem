@@ -1,0 +1,27 @@
+name: T276F Singer Fano Q6 C60 exact audit
+
+on:
+  push:
+    paths:
+      - 'scripts/audits/t276f_singer_q6_c60.py'
+      - 'tests/test_t276f_singer_q6_c60.py'
+      - 'research/T276F_SINGER_FANO_Q6_C60.md'
+      - '.github/workflows/t276f-singer-q6-c60.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/t276f_singer_q6_c60.py'
+      - 'tests/test_t276f_singer_q6_c60.py'
+      - 'research/T276F_SINGER_FANO_Q6_C60.md'
+      - '.github/workflows/t276f-singer-q6-c60.yml'
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: PYTHONPATH=. python3 scripts/audits/t276f_singer_q6_c60.py
+      - run: PYTHONPATH=. python3 -m unittest tests.test_t276f_singer_q6_c60 -v
