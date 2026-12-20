@@ -163,5 +163,109 @@
     "zeckendorf": "coding layer, independent of the geometry; needs an explicit state->integer map",
     "zernike": "optical mode basis; PR #1346 showed 7 modes is not a natural truncation",
     "leibniz": "d(ab)=a db + b da IS the product rule underlying the tensor decomposition C[T]^2 = (2*1+V6) (x) (2*1+V6): the 49 mixed sector is literally the Leibniz cross-term structure -- this link survives independent of the Tetraktys"
+  },
+  "fano_q6_hilbert_extension": {
+    "audit_name": "Vesica-Tetraktys-Fano-Q6 Hilbert representation audit",
+    "epistemic_status": {
+      "T1_fano_incidence": "EXACT",
+      "T2_three_qubit_operator_representation": "EXACT",
+      "T3_two_fano_sectors_in_Q6": "EXACT",
+      "vesica_to_tetraktys_geometric_derivation": "OPEN",
+      "classical_T4_tetraktys_lattice_contains_fano": "REFUTED by existing exhaustive audit",
+      "physical_interpretation_PSU_AntiTwin": "CONDITIONAL / OPEN"
+    },
+    "T1": {
+      "status": "EXACT",
+      "field": "F_2",
+      "points_nonzero_vectors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "lines_as_xor_triples": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          4,
+          5
+        ],
+        [
+          1,
+          6,
+          7
+        ],
+        [
+          2,
+          4,
+          6
+        ],
+        [
+          2,
+          5,
+          7
+        ],
+        [
+          3,
+          4,
+          7
+        ],
+        [
+          3,
+          5,
+          6
+        ]
+      ],
+      "point_count": 7,
+      "line_count": 7,
+      "points_per_line": 3,
+      "lines_per_point": 3,
+      "each_pair_on_exactly_one_line": true
+    },
+    "T2": {
+      "status": "EXACT",
+      "hilbert_space": "C^8 = (C^2) tensor 3",
+      "operator_family": "P_x = tensor_j Z^(x_j), x in F_2^3",
+      "operator_properties": [
+        "Hermitian",
+        "unitary",
+        "pairwise commuting"
+      ],
+      "multiplication_law": "P_x P_y = P_(x+y)",
+      "fano_line_identity": "P_a P_b P_(a+b) = I",
+      "multiplication_checks": 64,
+      "fano_line_product_checks": 7,
+      "hilbert_schmidt_orthogonality_checks": 64,
+      "hilbert_schmidt_rule": "Tr(P_x^* P_y) = 8 delta_(x,y)",
+      "warning": "This is a commuting diagonal operator representation of the F_2^3 group law and Fano line triples; it is not ordinary complex projective collinearity."
+    },
+    "T3": {
+      "status": "EXACT",
+      "binary_label_space": "F_2^3 direct_sum F_2^3",
+      "hilbert_space": "C^64 = (C^2) tensor 6",
+      "partition": {
+        "zero": 1,
+        "left_fano_nonzero": 7,
+        "right_fano_nonzero": 7,
+        "mixed": 49
+      },
+      "partition_total": 64,
+      "left_family": "P_(x,0) = Z^x tensor I^tensor3",
+      "right_family": "P_(0,y) = I^tensor3 tensor Z^y",
+      "cross_commutation_checks": 64,
+      "left_fano_line_product_checks": 7,
+      "right_fano_line_product_checks": 7,
+      "full_diagonal_character_hs_checks": 4096,
+      "full_family_hilbert_schmidt_rule": "Tr(P_(x,y)^* P_(x',y')) = 64 delta_(x,x') delta_(y,y')",
+      "scope_warning": "The 64 operators span the diagonal algebra on C^64, not the full 4096-dimensional matrix algebra M_64(C). The 49 mixed labels are tensor-product/cross-sector labels, not a third Fano plane."
+    },
+    "interpretation_boundary": "T1-T3 prove finite algebraic/operator representations. They do not prove that Vesica geometry generates the Tetraktys, that the classical Tetraktys lattice contains Fano incidence, or that the construction is a physical model."
   }
 }
