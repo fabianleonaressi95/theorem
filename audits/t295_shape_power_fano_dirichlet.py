@@ -58,8 +58,6 @@ def gl3_2_elements() -> list[tuple[int, int, int]]:
     """GL(3,2), encoded by the images of the three standard basis vectors."""
     result = []
     for e1, e2, e3 in product(range(1, 8), repeat=3):
-        if len({e1, e2, e3}) != 3 and False:
-            continue
         if e1 != e2 and e1 != e3 and e2 != e3 and e3 != (e1 ^ e2):
             result.append((e1, e2, e3))
     return result
@@ -127,26 +125,29 @@ def orthogonal_subgroup_order() -> int:
 
 def swap_module_audit() -> dict:
     states = q6_states()
-    state_set = set(states)
     swap = lambda state: (state[1], state[0])
     fixed_states = [state for state in states if swap(state) == state]
     transposition_pairs = [
         tuple(sorted((state, swap(state))))
         for state in states if swap(state) != state and state < swap(state)
     ]
+    group = gl3_2_elements()
     orbits = diagonal_gl3_orbits(states)
     orbit_of = {state: i for i, orbit in enumerate(orbits) for state in orbit}
     swap_on_orbits = [orbit_of[swap(orbit[0])] for orbit in orbits]
     fixed_orbits = sum(1 for i, j in enumerate(swap_on_orbits) if i == j)
     paired_orbits = sum(1 for i, j in enumerate(swap_on_orbits) if i < j)
 
-    # In characteristic zero, the permutation involution is diagonalizable:
-    # dim(V+)=(64+8)/2=36 and dim(V-)=(64-8)/2=28.
-    # In characteristic two, (S-I)^2=0 and rank(S-I)=number of 2-cycles=28.
-    # Thus im(S-I) is contained in ker(S-I), not a complementary eigenspace.
+    dual_actions = {g: transpose_columns(inverse_gl3_element(g, group)) for g in group}
+    fano_orbits = fano_compatible_gl3_orbits(states)
+    incidence_preserved = all(
+        dot3(a, b) == dot3(act_vec(g, a), act_vec(dual_actions[g], b))
+        for g in group for a, b in states
+    )
+
     return {
         "group": "diagonal GL(3,2) acting simultaneously on F_2^3 x F_2^3",
-        "GL3_2_order": len(gl3_2_elements()),
+        "GL3_2_order": len(group),
         "diagonal_orbit_sizes": sorted(len(orbit) for orbit in orbits),
         "diagonal_orbits": [
             {"size": len(orbit), "representative": list(orbit[0])}
@@ -156,10 +157,7 @@ def swap_module_audit() -> dict:
             "action": "(a,b) -> (g*a, g^{-T}*b)",
             "orbit_sizes": sorted(len(orbit) for orbit in fano_orbits),
             "nonzero_incident_pairs_orbit_size": sum(1 for orbit in fano_orbits if len(orbit) == 21),
-            "dot_product_incidence_preserved": all(
-                dot3(a, b) == dot3(act_vec(g, a), act_vec(transpose_columns(inverse_gl3_element(g, gl3_2_elements())), b))
-                for g in gl3_2_elements() for a, b in states
-            ),
+            "dot_product_incidence_preserved": incidence_preserved,
             "factor_exchange_twist": "S conjugates the GL action g to g^{-T}",
             "fixed_subgroup_order": orthogonal_subgroup_order(),
             "fixed_subgroup_identification": "O(3,2) ~= S3 (the GL(3,2) / Hamming B3 intersection)",
