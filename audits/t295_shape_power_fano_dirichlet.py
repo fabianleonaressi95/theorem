@@ -268,7 +268,7 @@ def audit() -> dict:
     row_sums = [sum(row) for row in incidence]
     col_sums = [sum(incidence[i][j] for i in range(7)) for j in range(7)]
     gram = matmul(incidence, [list(col) for col in zip(*incidence)])
-    gram_expected = [[2 + int(i == j) for j in range(7)] for i in range(7)]
+    gram_expected = [[1 + 2 * int(i == j) for j in range(7)] for i in range(7)]
     states = q6_states()
     edges = q6_edges(states)
     state_index = {state: i for i, state in enumerate(states)}
