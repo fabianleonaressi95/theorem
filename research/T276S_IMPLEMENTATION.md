@@ -15,24 +15,25 @@ T225 chain groups. T225's chain-homotopy equivalence to the subdivision
 The GAP adapter uses the four induced 91x91 H2 matrices and constructs
 the 60-dimensional quotient of the 64-point permutation module by the
 four orbit-constant vectors. Both are converted from column-coordinate
-matrices to GAP MeatAxe's row-action convention.
+matrices to GAP's row-action convention. Integer coefficients are mapped
+explicitly to Zero(GF(2)) or One(GF(2)).
 
 It computes both Hom dimensions directly as exact nullities over GF(2).
-For a source module with generator matrices A_g and target matrices B_g,
+For source generator matrices A_g and target generator matrices B_g,
 a linear map X is equivariant exactly when A_g X = X B_g for every
 generator. The adapter stacks these linear equations and obtains the
-dimension of their common nullspace. It does not call the ordinary
-two-argument GAP Hom operation on MeatAxe module records.
+dimension of their common nullspace; it does not call GAP's ordinary
+two-argument Hom operation on MeatAxe module records.
 
 Run from repository root:
 
     python -m unittest tests.test_t276s_t225_h2_module -v
     python scripts/audits/t276s_t225_h2_module.py --gap scripts/audits/t276s_h2_generated.g
-    gap -q scripts/audits/t276s_gap_hom_compare.g
+    gap -q -b scripts/audits/t276s_gap_hom_compare.g
 
-The GitHub Actions workflow runs the exact integer tests, installs GAP,
-and executes the nullspace calculation. Hom dimensions are not certified
-until that workflow completes successfully.
+The GAP invocation disables the interactive break loop so a runtime error
+fails CI rather than leaving a false-success process exit. Hom dimensions
+are certified only after the workflow completes with the printed values.
 
 ## Lefschetz: correct degree bookkeeping
 
