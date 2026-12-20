@@ -2,6 +2,7 @@ import unittest
 
 from audits.t295_shape_power_fano_dirichlet import (
     audit,
+    convergence_operator_audit,
     fano_incidence,
     matmul,
     q6_edges,
@@ -47,11 +48,23 @@ class T295ShapePowerAuditTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             wedge_dirichlet_energy(1.0, 1.0, 1.0, 1.0, 0.5)
 
+    def test_fano_q6_coupling_respects_exchange_symmetry(self):
+        result = convergence_operator_audit()
+        self.assertEqual(result["overlay_edges"], 21)
+        self.assertEqual(result["trace_L_Q6"], 384.0)
+        self.assertEqual(result["trace_L_Fano_overlay"], 42.0)
+        self.assertTrue(result["Q6_laplacian_swap_invariant"])
+        self.assertTrue(result["Fano_overlay_swap_invariant"])
+        self.assertTrue(result["combined_operator_swap_invariant"])
+        self.assertEqual(result["swap_even_dimension"], 36)
+        self.assertEqual(result["swap_odd_dimension"], 28)
+
     def test_integrated_audit_labels_open_claims(self):
         result = audit()
         self.assertTrue(result["fano"]["NNt_equals_2I_plus_J"])
         self.assertTrue(result["q6"]["left_right_exchange_is_involution"])
         self.assertIn("any ether/vortex interpretation", result["epistemic_status"]["OPEN"])
+        self.assertIn("gamma=gamma0/theta", " ".join(result["epistemic_status"]["MODEL_DEPENDENT"]))
 
 
 if __name__ == "__main__":
