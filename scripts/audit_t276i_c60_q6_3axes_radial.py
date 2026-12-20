@@ -65,6 +65,80 @@ def act_diagonally(g, state):
     return apply_matrix(g, u), apply_matrix(g, v)
 
 
+
+def q5_add(a, b):
+    """Add elements a+b*sqrt(5) represented by Fraction pairs."""
+    return (a[0] + b[0], a[1] + b[1])
+
+
+def q5_sub(a, b):
+    return (a[0] - b[0], a[1] - b[1])
+
+
+def q5_mul(a, b):
+    return (a[0] * b[0] + 5 * a[1] * b[1],
+            a[0] * b[1] + a[1] * b[0])
+
+
+def q5_div(a, b):
+    denominator = b[0] * b[0] - 5 * b[1] * b[1]
+    if denominator == 0:
+        raise ZeroDivisionError("zero divisor in Q(sqrt(5))")
+    numerator = q5_mul(a, (b[0], -b[1]))
+    return (numerator[0] / denominator, numerator[1] / denominator)
+
+
+def golden_section_cosine_audit():
+    """Exact Stachel tau-cosine identities in Q(sqrt(5))."""
+    half = Fraction(1, 2)
+    one = (Fraction(1), Fraction(0))
+    two = (Fraction(2), Fraction(0))
+    three = (Fraction(3), Fraction(0))
+    seven = (Fraction(7), Fraction(0))
+    sqrt5 = (Fraction(0), Fraction(1))
+
+    t_phi = q5_mul(q5_sub(sqrt5, one), (half, Fraction(0)))
+    t_phi2 = q5_mul(q5_sub(three, sqrt5), (half, Fraction(0)))
+    ell_sq_phi = q5_add(
+        q5_sub(q5_mul(three, q5_mul(t_phi, t_phi)),
+               q5_mul(three, t_phi)), one)
+    ell_sq_phi2 = q5_add(
+        q5_sub(q5_mul(three, q5_mul(t_phi2, t_phi2)),
+               q5_mul(three, t_phi2)), one)
+    expected_ell_sq = (Fraction(7), Fraction(-3))
+    assert ell_sq_phi == expected_ell_sq
+    assert ell_sq_phi2 == expected_ell_sq
+
+    n_phi = q5_sub(two, q5_mul(three, t_phi))
+    n_phi2 = q5_sub(two, q5_mul(three, t_phi2))
+    denominator = (Fraction(4), Fraction(0))
+    cos_sq_phi = q5_div(q5_mul(n_phi, n_phi),
+                        q5_mul(denominator, ell_sq_phi))
+    cos_sq_phi2 = q5_div(q5_mul(n_phi2, n_phi2),
+                         q5_mul(denominator, ell_sq_phi2))
+    expected_cos_sq_phi = (Fraction(7, 16), Fraction(-3, 16))
+    expected_cos_sq_phi2 = (Fraction(5, 8), Fraction(0))
+    assert cos_sq_phi == expected_cos_sq_phi
+    assert cos_sq_phi2 == expected_cos_sq_phi2
+
+    # Shape ratios: t/(1-t)=Phi at t=1/Phi, and reciprocal at 1/Phi^2.
+    ratio_phi = q5_div(t_phi, q5_sub(one, t_phi))
+    ratio_phi2 = q5_div(q5_sub(one, t_phi2), t_phi2)
+    expected_phi = (Fraction(-1, 2), Fraction(1, 2))
+    assert ratio_phi == expected_phi
+    assert ratio_phi2 == expected_phi
+
+    return {
+        "ell_squared_at_both_golden_parameters": "7 - 3*sqrt(5)",
+        "cos_tau_squared_at_t_1_over_phi": "(7 - 3*sqrt(5))/16",
+        "cos_tau_squared_at_t_1_over_phi_squared": "5/8",
+        "positive_cos_tau_at_t_1_over_phi_squared": "sqrt(10)/4",
+        "shape_ratio_at_both_golden_parameters": "(1 + sqrt(5))/2",
+        "fixed_panel_dihedral_cosine": "-1/3",
+        "status": "EXACT_Q_SQRT5_IDENTITIES",
+    }
+
+
 def audit() -> dict:
     assert len(Q6) == 64
     assert len(set(Q6)) == 64
@@ -143,6 +217,7 @@ def audit() -> dict:
             "bitwise_complement_preserves_exceptional_set": complement_preserves_exceptional,
         },
         "geometry": geometry,
+        "golden_section_cosine": golden_section_cosine_audit(),
         "scope": {
             "is_label_partition": True,
             "is_C60_graph_embedding": False,
