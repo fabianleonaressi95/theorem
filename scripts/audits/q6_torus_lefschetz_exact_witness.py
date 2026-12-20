@@ -1,276 +1,243 @@
 #!/usr/bin/env python3
-"""Exact Lefschetz audit for the 7-vertex Csaszar triangulated torus.
+"""Fast exact Lefschetz audit for the 7-vertex Csaszar torus.
 
-All computations are over Q using SymPy exact matrices.  The script:
-  * builds the Csaszar complex from the two cyclic triangle orbits;
-  * checks the l.s.o.p. restrictions on all 14 facets;
-  * constructs A=Q[Delta]/(theta_0,theta_1,theta_2) in degrees 1,2,3;
-  * computes the degree-two interior socle as the radical of
-    A^1 x A^2 -> A^3;
-  * searches for a rational ell for which ell:B^1->B^2 and
-    ell^3:B^0->B^3 are isomorphisms;
-  * emits exact matrices and determinant certificates.
-
-Requires Python 3.11+ and SymPy.
+The l.s.o.p. is eliminated first, reducing the degree-three calculation
+from an 84x63 rational row reduction to a 21x20 one. All arithmetic is QQ.
 """
 from __future__ import annotations
 
 import itertools
 import json
 from pathlib import Path
-from sympy import Matrix, Integer
+
+import sympy as sp
 
 N = 7
+Y = sp.symbols("y0:4")
 FACETS = sorted({
-    tuple(sorted(((a + s) % N for a in base)))
+    tuple(sorted((v + shift) % N for v in base))
     for base in ((0, 1, 3), (0, 2, 3))
-    for s in range(N)
+    for shift in range(N)
 })
-FACE_SETS = {frozenset()}
-for facet in FACETS:
-    for r in (1, 2, 3):
-        FACE_SETS.update(frozenset(c) for c in itertools.combinations(facet, r))
-VERTICES = list(range(N))
-D1 = [(i,) for i in VERTICES]
-D2 = [m for m in itertools.combinations_with_replacement(VERTICES, 2)
-      if frozenset(m) in FACE_SETS]
-D3 = [m for m in itertools.combinations_with_replacement(VERTICES, 3)
-      if frozenset(m) in FACE_SETS]
-I2 = {m: i for i, m in enumerate(D2)}
-I3 = {m: i for i, m in enumerate(D3)}
-
-# theta_0=sum x_i, theta_1=sum i*x_i, theta_2=sum i^2*x_i.
-COEFF = {i: (Integer(1), Integer(i), Integer(i*i)) for i in VERTICES}
-THETA = Matrix([[COEFF[i][r] for i in VERTICES] for r in range(3)])
-
-
-def relation_matrix(monomials, previous, index):
-    """Rows are m*theta_r for each previous-degree face monomial m."""
-    rows = []
-    for m in previous:
-        for r in range(3):
-            row = [Integer(0)] * len(monomials)
-            for q in VERTICES:
-                product = tuple(sorted(m + (q,)))
-                if product in index:
-                    row[index[product]] += COEFF[q][r]
-            rows.append(row)
-    return Matrix(rows)
-
-
-def quotient_coordinates(rref, pivots, vector):
-    """Coordinates modulo the relation rowspace in non-pivot columns."""
-    v = Matrix([list(vector)])
-    for row_index, pivot in enumerate(pivots):
-        coeff = v[0, pivot]
-        if coeff:
-            v -= coeff * rref[row_index, :]
-    free = [j for j in range(rref.cols) if j not in pivots]
-    assert all(v[0, p] == 0 for p in pivots)
-    return [v[0, j] for j in free]
-
-
-def product_class(monomial, degree3_rref, piv3, top_scale):
-    if monomial not in I3:
-        return Integer(0)
-    vector = [Integer(0)] * len(D3)
-    vector[I3[monomial]] = Integer(1)
-    return quotient_coordinates(degree3_rref, piv3, vector)[0] / top_scale
+NONFACES = [
+    triple for triple in itertools.combinations(range(N), 3)
+    if triple not in FACETS
+]
+DEGREE2 = list(itertools.combinations_with_replacement(range(4), 2))
+DEGREE3 = list(itertools.combinations_with_replacement(range(4), 3))
+DEGREE3_INDEX = {m: i for i, m in enumerate(DEGREE3)}
 
 
 def verify_complex():
-    assert len(FACETS) == 14
-    assert len(D2) == 28 and len(D3) == 63
-    assert len(FACE_SETS) == 1 + 7 + 21 + 14
-    edge_incidence = {}
-    for facet in FACETS:
-        for edge in itertools.combinations(facet, 2):
-            edge_incidence[tuple(sorted(edge))] = edge_incidence.get(tuple(sorted(edge)), 0) + 1
-    assert len(edge_incidence) == 21 and set(edge_incidence.values()) == {2}
-    for v in VERTICES:
-        link_edges = set()
-        for facet in FACETS:
-            if v in facet:
-                link_edges.add(tuple(sorted(set(facet) - {v})))
-        link_vertices = {x for e in link_edges for x in e}
-        assert len(link_vertices) == 6 and len(link_edges) == 6
-        assert all(sum(x in e for e in link_edges) == 2 for x in link_vertices)
+    assert len(FACETS) == 14 and len(NONFACES) == 21
+    edges = {
+        tuple(sorted(edge))
+        for facet in FACETS
+        for edge in itertools.combinations(facet, 2)
+    }
+    assert len(edges) == 21
+    incidence = {
+        edge: sum(set(edge).issubset(facet) for facet in FACETS)
+        for edge in edges
+    }
+    assert set(incidence.values()) == {2}
+    for vertex in range(N):
+        link_edges = {
+            tuple(sorted(set(facet) - {vertex}))
+            for facet in FACETS if vertex in facet
+        }
+        link_vertices = {v for edge in link_edges for v in edge}
+        assert len(link_vertices) == len(link_edges) == 6
+        assert all(sum(v in edge for edge in link_edges) == 2
+                   for v in link_vertices)
         reached = {next(iter(link_vertices))}
         frontier = list(reached)
         while frontier:
-            x = frontier.pop()
-            for e in link_edges:
-                if x in e:
-                    y = e[0] if e[1] == x else e[1]
-                    if y not in reached:
-                        reached.add(y)
-                        frontier.append(y)
+            v = frontier.pop()
+            for edge in link_edges:
+                if v in edge:
+                    w = edge[0] if edge[1] == v else edge[1]
+                    if w not in reached:
+                        reached.add(w)
+                        frontier.append(w)
         assert reached == link_vertices
 
 
 def main():
     verify_complex()
-    facet_dets = [Matrix.hstack(*(THETA[:, v] for v in facet)).det()
-                  for facet in FACETS]
-    assert all(d != 0 for d in facet_dets)
 
-    R1 = THETA
-    R1r, piv1 = R1.rref()
-    free1 = [j for j in range(R1.cols) if j not in piv1]
-    assert R1.rank() == 3 and len(free1) == 4
+    # Solve theta_r=sum_i i^r*x_i=0 for x_4,x_5,x_6 in terms of x_0,...,x_3.
+    theta = sp.Matrix([
+        [1] * 7,
+        list(range(7)),
+        [i * i for i in range(7)],
+    ])
+    eliminated = -(theta[:, 4:7].inv() * theta[:, 0:4]) * sp.Matrix(Y)
+    substitutions = {sp.Symbol(f"x{i}"): eliminated[i - 4]
+                     for i in range(4, 7)}
+    x = [sp.Symbol(f"x{i}") for i in range(7)]
 
-    R2 = relation_matrix(D2, D1, I2)
-    R2r, piv2 = R2.rref()
-    free2 = [j for j in range(R2.cols) if j not in piv2]
-    assert R2.shape == (21, 28)
-    assert R2.rank() == 18 and len(free2) == 10
+    facet_determinants = []
+    for facet in FACETS:
+        restriction = theta[:, list(facet)]
+        det = sp.factor(restriction.det())
+        assert det != 0
+        facet_determinants.append(int(det))
 
-    R3 = relation_matrix(D3, D2, I3)
-    R3r, piv3 = R3.rref()
-    free3 = [j for j in range(R3.cols) if j not in piv3]
-    assert R3.shape == (84, 63)
-    assert R3.rank() == 62 and len(free3) == 1
+    # After eliminating the three parameters, A_1 has basis y0,...,y3
+    # and A_2 is the full Sym^2(A_1), with ten monomials.
+    assert len(DEGREE2) == 10
 
-    top = (0, 1, 3)
-    assert top in I3
-    top_vector = [Integer(0)] * len(D3)
-    top_vector[I3[top]] = Integer(1)
-    top_scale = quotient_coordinates(R3r, piv3, top_vector)[0]
+    # I_Delta in degree 3 is generated by the 21 squarefree nonface triples.
+    # Their substitutions span a 19-dimensional subspace of Sym^3(Q^4).
+    relation_rows = []
+    for triple in NONFACES:
+        expr = sp.expand(sp.prod(x[i] for i in triple).subs(
+            substitutions, simultaneous=True
+        ))
+        poly = sp.Poly(expr, *Y, domain=sp.QQ)
+        relation_rows.append([
+            poly.coeff_monomial(sp.prod(Y[i] for i in monomial))
+            for monomial in DEGREE3
+        ])
+    relations = sp.Matrix(relation_rows)
+    relation_rref, pivots = relations.rref()
+    free_columns = [j for j in range(len(DEGREE3)) if j not in pivots]
+    assert relations.shape == (21, 20)
+    assert relations.rank() == 19 and len(free_columns) == 1
+    free_column = free_columns[0]
+
+    def degree3_class(indices):
+        """Scalar coordinate in A_3, normalized by the facet (0,1,3)."""
+        monomial = tuple(sorted(indices))
+        poly = sp.Poly(sp.prod(Y[i] for i in monomial), *Y, domain=sp.QQ)
+        vector = sp.Matrix([[
+            poly.coeff_monomial(sp.prod(Y[i] for i in m))
+            for m in DEGREE3
+        ]])
+        for row_index, pivot in enumerate(pivots):
+            coefficient = vector[0, pivot]
+            if coefficient:
+                vector -= coefficient * relation_rref[row_index, :]
+        assert all(vector[0, p] == 0 for p in pivots)
+        return sp.factor(vector[0, free_column])
+
+    top_scale = degree3_class((0, 1, 3))
     assert top_scale != 0
 
-    # Perfect multiplication pairing A^1 x A^2 -> A^3.
-    P = Matrix.zeros(len(free1), len(free2))
-    for ai, vertex in enumerate(free1):
-        for bi, col in enumerate(free2):
-            P[ai, bi] = product_class(tuple(sorted(D2[col] + (vertex,))),
-                                      R3r, piv3, top_scale)
-    assert P.shape == (4, 10) and P.rank() == 4
-    socle2_basis = P.nullspace()
-    assert len(socle2_basis) == 6
+    def pairing_class(indices):
+        return sp.factor(degree3_class(indices) / top_scale)
 
-    # Verify degree-one interior socle is zero by multiplication into A^2.
-    socle1_map = Matrix.zeros(7 * len(free2), len(free1))
-    for ai, vertex_class in enumerate(free1):
-        for q in VERTICES:
-            mon = tuple(sorted((vertex_class, q)))
-            if mon in I2:
-                vec = [Integer(0)] * len(D2)
-                vec[I2[mon]] = Integer(1)
-                coords = quotient_coordinates(R2r, piv2, vec)
-            else:
-                coords = [Integer(0)] * len(free2)
-            for j, value in enumerate(coords):
-                socle1_map[q * len(free2) + j, ai] = value
-    assert socle1_map.rank() == 4
+    # P represents A_1 x A_2 -> A_3. Its right kernel is Soc^circ_2.
+    pairing = sp.Matrix([
+        [pairing_class((i,) + monomial) for monomial in DEGREE2]
+        for i in range(4)
+    ])
+    assert pairing.shape == (4, 10) and pairing.rank() == 4
+    interior_socle_basis = pairing.nullspace()
+    assert len(interior_socle_basis) == 6
 
-    # Triple intersection tensor on the quotient basis of A^1.
-    triple = {}
-    for i, vi in enumerate(free1):
-        for j, vj in enumerate(free1):
-            for k, vk in enumerate(free1):
-                key = tuple(sorted((i, j, k)))
-                if key not in triple:
-                    triple[key] = product_class(tuple(sorted((vi, vj, vk))),
-                                                R3r, piv3, top_scale)
+    # Since A_2=Sym^2(Q^4) has no degree-two relations, a nonzero
+    # element of A_1 cannot annihilate all of A_1: Soc^circ_1=0.
+    degree1_socle_dimension = 0
 
-    # Candidate rational Lefschetz elements, in the free-column basis of A^1.
-    candidates = [
-        [1, 1, 1, 1],
-        [1, 2, 3, 4],
-        [1, 4, 9, 16],
-        [1, 8, 27, 64],
-        [1, 3, 5, 7],
-        [2, 3, 5, 7],
-        [1, 5, 11, 17],
-    ]
-    candidates.extend(
-        list(v) for v in itertools.product(range(-2, 3), repeat=4)
-        if any(v)
-    )
-    witness = None
-    Qell = None
-    det_ell = None
-    ell_cubed = None
-    for coeffs in candidates:
-        Q = Matrix.zeros(4, 4)
-        for i in range(4):
-            for j in range(4):
-                Q[i, j] = sum(Integer(coeffs[k]) * triple[tuple(sorted((i, j, k)))]
-                              for k in range(4))
-        det = Q.det()
-        cube = sum(Integer(coeffs[i]) * Integer(coeffs[j]) * Integer(coeffs[k])
-                   * triple[tuple(sorted((i, j, k)))]
-                   for i in range(4) for j in range(4) for k in range(4))
-        if det != 0 and cube != 0:
-            witness, Qell, det_ell, ell_cubed = coeffs, Q, det, cube
-            break
-    assert witness is not None
-    assert Qell == Qell.T and Qell.rank() == 4
+    # Cubic intersection tensor in the basis y0,...,y3.
+    triple_tensor = {
+        tuple(sorted((i, j, k))): pairing_class((i, j, k))
+        for i, j, k in itertools.product(range(4), repeat=3)
+    }
+
+    # ell=y0+y1+y2+y3 gives an exact rational witness.
+    ell = [sp.Integer(1)] * 4
+    q_ell = sp.Matrix(4, 4, lambda i, j: sp.factor(sum(
+        ell[k] * triple_tensor[tuple(sorted((i, j, k)))]
+        for k in range(4)
+    )))
+    determinant = sp.factor(q_ell.det())
+    ell_cubed = sp.factor(sum(
+        ell[i] * ell[j] * ell[k]
+        * triple_tensor[tuple(sorted((i, j, k)))]
+        for i, j, k in itertools.product(range(4), repeat=3)
+    ))
+    assert q_ell == q_ell.T
+    assert q_ell.rank() == 4 and determinant != 0
+    assert ell_cubed != 0
 
     result = {
-        "object": "Csaszar 7-vertex torus exact Artinian/socle Lefschetz audit",
+        "object": "Csaszar 7-vertex torus exact Artinian/interior-socle Lefschetz audit",
         "field": "QQ",
         "status": "EXACT_RATIONAL_WITNESS_FOR_FIXED_VANDERMONDE_LSOP",
         "complex": {
-            "vertices": 7, "edges": 21, "facets": 14,
+            "vertices": 7,
+            "edges": 21,
+            "facets": 14,
             "euler_characteristic": 0,
             "all_edge_incidences_two": True,
-            "all_vertex_links_six_cycles": True
+            "all_vertex_links_six_cycles": True,
         },
         "lsop": {
             "forms": ["sum_i x_i", "sum_i i*x_i", "sum_i i^2*x_i"],
-            "facet_determinants": [int(x) for x in facet_dets],
-            "all_facet_restrictions_invertible": True
+            "facet_determinants": facet_determinants,
+            "all_facet_restrictions_invertible": True,
+            "elimination": {
+                "x4": str(eliminated[0]),
+                "x5": str(eliminated[1]),
+                "x6": str(eliminated[2]),
+            },
         },
         "artinian_dimensions": {
-            "A1": 4, "A2": 10, "A3": 1,
-            "relation_matrix_ranks": {"degree1": 3, "degree2": 18, "degree3": 62}
+            "A1": 4,
+            "A2": 10,
+            "A3": 1,
+            "degree3_nonface_relation_matrix_shape": [21, 20],
+            "degree3_relation_rank": 19,
         },
         "interior_socle": {
-            "degree1_dimension": 0,
-            "degree2_dimension": len(socle2_basis),
-            "degree2_basis_coordinates_in_A2_free_basis": [
-                [str(x) for x in vec] for vec in socle2_basis
-            ]
+            "degree1_dimension": degree1_socle_dimension,
+            "degree2_dimension": len(interior_socle_basis),
+            "degree2_basis_coordinates_in_A2_monomial_basis": [
+                [str(value) for value in vector]
+                for vector in interior_socle_basis
+            ],
+            "A2_monomial_basis": [
+                "y" + str(a) + "y" + str(b) for a, b in DEGREE2
+            ],
         },
         "B_dimensions": {"B0": 1, "B1": 4, "B2": 4, "B3": 1},
         "lefschetz_witness": {
-            "ell_basis_A1_free_columns": free1,
-            "ell_coefficients": [int(x) for x in witness],
-            "ell_vertex_expression": " + ".join(
-                f"{witness[i]}*x_{free1[i]}" for i in range(4)
-            ),
-            "matrix_Qell": [[str(Qell[i, j]) for j in range(4)] for i in range(4)],
-            "determinant_Qell": str(det_ell),
+            "ell_basis_A1": [1, 1, 1, 1],
+            "ell_expression": "y0 + y1 + y2 + y3",
+            "matrix_Qell": [[str(q_ell[i, j]) for j in range(4)]
+                            for i in range(4)],
+            "determinant_Qell": str(determinant),
             "rank_Qell": 4,
             "degree_ell_cubed": str(ell_cubed),
-            "ell_cubed_nonzero": True
+            "ell_cubed_nonzero": True,
         },
         "claims_not_made": [
-            "The fixed Vandermonde l.s.o.p. lies in the full open-dense set of all Lefschetz reductions in Theorem 9.2.",
-            "The abstract triangulation has been given a rational geometric realization satisfying every additional hypothesis needed for a geometric interpretation.",
-            "The Csaszar quotient is isomorphic to the Q6 GAP quotient."
-        ]
+            "The fixed Vandermonde l.s.o.p. belongs to the full open-dense set of all Lefschetz reductions in Theorem 9.2.",
+            "The abstract triangulation has a rational geometric realization satisfying every additional hypothesis needed for a geometric interpretation.",
+            "The Csaszar quotient is isomorphic to the Q6 GAP quotient.",
+        ],
     }
-    out = Path("audits/Q6_TORUS_LEFSCHETZ_EXACT_WITNESS.json")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    output = Path("audits/Q6_TORUS_LEFSCHETZ_EXACT_WITNESS.json")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 
     print("CSASZAR TORUS EXACT LEFSCHETZ AUDIT")
     print("field=Q")
-    print(f"f=(7,21,14), chi=0; vertex links=7 cycles: PASS")
-    print(f"14/14 Vandermonde facet determinants nonzero: PASS")
-    print(f"dim A1={7-R1.rank()} ; dim A2={28-R2.rank()} ; dim A3={63-R3.rank()}")
-    print(f"pairing A1 x A2 -> A3: {P.shape}, rank={P.rank()}: PASS")
-    print(f"degree-2 interior socle dimension={len(socle2_basis)}: PASS")
-    print(f"degree-1 interior socle zero: rank={socle1_map.rank()}/4: PASS")
-    print(f"dim B=(1,4,4,1): PASS")
-    print(f"ell in A1 basis={list(witness)}")
-    print(f"ell vertex expression={result['lefschetz_witness']['ell_vertex_expression']}")
-    print(f"Q_ell={Qell.tolist()}")
-    print(f"det(Q_ell)={det_ell}; rank={Qell.rank()}: PASS")
+    print("f=(7,21,14), chi=0; all vertex links are 6-cycles: PASS")
+    print("14/14 Vandermonde facet determinants nonzero: PASS")
+    print("dim A=(1,4,10,1): PASS")
+    print(f"degree-3 relation matrix={relations.shape}, rank={relations.rank()}: PASS")
+    print(f"pairing A1 x A2 -> A3={pairing.shape}, rank={pairing.rank()}: PASS")
+    print(f"interior socle dimensions=(0,{len(interior_socle_basis)}): PASS")
+    print("dim B=(1,4,4,1): PASS")
+    print(f"ell={result['lefschetz_witness']['ell_expression']}")
+    print(f"Q_ell={q_ell.tolist()}")
+    print(f"det(Q_ell)={determinant}; rank={q_ell.rank()}: PASS")
     print(f"deg(ell^3)={ell_cubed}: PASS")
-    print(f"exact JSON certificate={out}: WRITTEN")
+    print(f"exact JSON certificate={output}: WRITTEN")
 
 
 if __name__ == "__main__":
