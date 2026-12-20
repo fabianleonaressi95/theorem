@@ -7,8 +7,9 @@ Three autonomous audits on branch `research/devin-t276-geometric-permutation-cha
 | T276 core | `scripts/audits/t276_geometric_permutation_chain.py` | `T276_GEOMETRIC_PERMUTATION_CHAIN.json` | PASS |
 | T276-A2 arithmetic | `scripts/audits/t276a_arithmetic_bridge.py` | `T276A_ARITHMETIC_BRIDGE.json` | PASS |
 | T276-B Jessen rigidity | `scripts/audits/t276b_jessen_rigidity.py` | `T276B_JESSEN_RIGIDITY_DEHN_STOTT.json` | PASS |
+| T276-C functional-arithmetic | `scripts/audits/t276c_functional_arithmetic.py` | `T276C_FUNCTIONAL_ARITHMETIC.json` | PASS |
 
-Tests: `tests/test_t276_geometric_permutation_chain.py` — 20 tests, all PASS.
+Tests: `tests/test_t276_geometric_permutation_chain.py` — 27 tests, all PASS.
 
 ## 1. Geometric permutation chain (O ↔ CO ↔ I ↔ J ↔ O)
 
@@ -130,6 +131,37 @@ vertex position.
   **Commutators with the Q6 hypercube Laplacian and with the
   complement involution are NONZERO** — this particular embedding is
   certified incompatible; a compatible operator remains OPEN (T277).
+
+## 7. T276-C: functional-arithmetic intertwining
+
+- **Th action on Jessen mechanism/stress**: the unique self-stress is
+  invariant under all 24 pyritohedral operations; the infinitesimal
+  mechanism transforms as the **trivial 1-dimensional representation**
+  (overlap +1 with itself under every op).
+- **Period-7 DH coefficients**: additive DFT on Z/7 computed; the
+  coefficient vector restricted to F_7^× decomposes **purely into the
+  order-6 character pair (m1, m5)** — the series genuinely needs the
+  C6 character structure, not just the additive group.
+- **Incidence spectra**: Fano point-line NN^T has eigenvalues {9, 2×6}
+  — √7 does NOT appear there (honest negative); the √2 lives in the
+  **Heawood adjacency spectrum** {±3, ±√2}. So √14 = √2·√7 combines
+  factors from *different* spectral sides — no single incidence operator
+  produces it.
+- **Q6 sectors**: the hypercube Laplacian does NOT preserve the
+  1+7+7+49 trigram split (block norm > 0 certified); only 36/720 S6
+  elements preserve the two-trigram partition, so a generic A5→S6
+  action mixes sectors.
+- **Fourth-order invariants**: M2 frame potential is 1/3 for ALL
+  solids (isotropic); the 4th-order frame potential distinguishes them:
+  I = 0.2, Jessen = 0.20533, CO = 0.20833, C60 = 0.2 — **first
+  certified discriminator between icosahedron and Jessen**.
+- **Chord operator law** (repo result, numeric recheck):
+  Δ_θ^TΔ_θ = 4sin²(θ/2)I verified at 120°/144°; pentagon
+  diagonal/side ratio = φ exactly.
+- **Common intertwiner: OPEN.** No exact intertwiner between the
+  Jessen mechanism space, the mod-7 function space and the Q6 operators
+  was found; the certified obstructions (sector mixing, distinct
+  spectra, √7 absent from Fano incidence) are themselves results.
 
 ## Epistemic summary
 

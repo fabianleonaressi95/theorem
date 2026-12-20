@@ -155,5 +155,54 @@ class TestT276B(unittest.TestCase):
             all(r["num_vertices"] == 12 for r in s["sample_scan"]))
 
 
+class TestT276C(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from scripts.audits.t276c_functional_arithmetic import audit
+        cls.d = audit()
+
+    def test_status(self):
+        self.assertEqual(self.d["status"], "PASS_T276C_FUNCTIONAL_ARITHMETIC")
+
+    def test_th_action(self):
+        a = self.d["A_jessen_th_action"]
+        self.assertEqual(a["th_order"], 24)
+        self.assertTrue(a["stress_invariant"])
+        self.assertTrue(a["mechanism_is_1dim_rep"])
+
+    def test_period7_characters(self):
+        b = self.d["B_period7_decomposition"]
+        # DH period-7 coefficients live purely in the order-6 character
+        # sector (m1, m5 conjugate pair)
+        self.assertEqual(sorted(b["nonzero_character_components"]),
+                         ["m1", "m5"])
+
+    def test_incidence_spectra(self):
+        c = self.d["C_incidence_spectra"]
+        self.assertEqual(c["fano_incidence_unique"], [2.0, 9.0])
+        self.assertTrue(c["heawood_sqrt2_present"])
+
+    def test_q6_sector_mixing(self):
+        d = self.d["D_q6_operators"]
+        self.assertFalse(d["laplacian_preserves_sectors"])
+        self.assertGreater(d["laplacian_boundary_mixed_block_norm"], 0)
+
+    def test_fourth_order_discriminates(self):
+        e = self.d["E_fourth_order_invariants"]
+        self.assertNotAlmostEqual(e["J"]["frame_potential_4"],
+                                  e["I"]["frame_potential_4"])
+        # all solids share the same second-order frame potential
+        for k in ("O", "CO", "I", "J", "C60"):
+            self.assertAlmostEqual(e[k]["frame_potential_2"], 1/3,
+                                   places=9)
+
+    def test_chord_law(self):
+        f = self.d["F_chord_operator"]
+        self.assertTrue(f["equals_phi"])
+        for k, v in f.items():
+            if k.startswith("theta_"):
+                self.assertLess(v["DeltaTD_minus_scalarI_max"], 1e-12)
+
+
 if __name__ == "__main__":
     unittest.main()
