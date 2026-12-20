@@ -1,0 +1,262 @@
+{
+  "certificate": "t257_geo_extended_jitterbug",
+  "checks": {
+    "cuboctahedron_count": true,
+    "five_solid_counts_and_euler": true,
+    "rhombic_cuboctahedron_count": true,
+    "rhombic_dodeca_dual_counts": true,
+    "sequence_order_is_source_order": true,
+    "snub_cube_count": true,
+    "t156_two_chiral_incidence_isomorphisms": true,
+    "t170_reference_geometry_passes": true,
+    "twist_angle_standard_value": true
+  },
+  "controls": {
+    "angle_22_5_vs_standard": {
+      "claimed_in2infinity_deg": 22.5,
+      "difference_deg": 6.032439599613642,
+      "finding": "22.5 deg is not the standard uniform snub-cube twist angle under the T160 convention; it may be a different frame/symmetry half-step",
+      "standard_snub_twist_deg": 16.467560400386358,
+      "status": "CONDITIONAL"
+    },
+    "chiralities": {
+      "finding": "Two complementary incidence-isomorphism patterns are the chiral assignments for the RC->S split",
+      "status": "EXACT_CERTIFICATE",
+      "t156": {
+        "assignments_tested": 4096,
+        "incidence_isomorphism_count": 2,
+        "patterns": [
+          "010101010101",
+          "101010101010"
+        ],
+        "retained_square_count": 6,
+        "split_square_count": 12,
+        "status": "EXACT_CERTIFICATE"
+      }
+    },
+    "edge_conservation_planarity_intersections": {
+      "continuous_motion_and_unwanted_intersections": "OPEN",
+      "static_faces_are_supporting_planes": true,
+      "status": "CONDITIONAL"
+    },
+    "rotation_axes": {
+      "note": "moving-panel axes and reference frames are not reconstructed from the source text",
+      "status": "OPEN"
+    },
+    "vertex_correspondence": {
+      "counts": {
+        "cuboctahedron": 12,
+        "icosahedron": 12,
+        "octahedron": 6,
+        "rhombic_cuboctahedron": 24,
+        "snub_cube": 24
+      },
+      "finding": "No direct vertex bijection is asserted for O->I->C; C(12)->S(24) and RC(24)->S(24) are incidence problems, not vertex-preserving maps",
+      "status": "CONDITIONAL"
+    }
+  },
+  "duals": {
+    "cuboctahedron_dual_rhombic_dodecahedron": {
+      "face_sizes": [
+        4
+      ],
+      "note": "T154 section 3 vertex set reused; distinct from rhombic cuboctahedron",
+      "polar_convention": "P^o = {x : x.v <= 1 for all v in P}",
+      "rhombic_dodecahedron": {
+        "E": 24,
+        "Euler": 2,
+        "F": 12,
+        "V": 14
+      },
+      "status": "EXACT_CERTIFICATE"
+    },
+    "icosahedron_dual_dodecahedron": {
+      "note": "classical polar dual; vertex coordinates not re-audited in this module",
+      "status": "EXACT_CERTIFICATE"
+    },
+    "octahedron_dual_cube": {
+      "note": "polar dual of regular octahedron is the cube",
+      "status": "EXACT_CERTIFICATE"
+    },
+    "rhombic_cuboctahedron_dual": {
+      "note": "deltoidal icositetrahedron candidate not certified here",
+      "status": "OPEN"
+    },
+    "snub_cube_dual": {
+      "note": "Catalan dual not reconstructed here",
+      "status": "OPEN"
+    }
+  },
+  "epistemic_labels": {
+    "CONDITIONAL": [
+      "vertex_correspondence",
+      "angle_22_5_vs_standard",
+      "edge_conservation_planarity_intersections",
+      "q6_vesica_bridge"
+    ],
+    "EXACT_CERTIFICATE": [
+      "five_solid_counts_and_euler",
+      "rhombic_dodeca_dual_counts",
+      "t156_two_chiral_incidence_isomorphisms",
+      "twist_angle_standard_value",
+      "t170_reference_geometry"
+    ],
+    "NUMERIC": [
+      "theta_deg",
+      "t156 incidence search"
+    ],
+    "OPEN": [
+      "rotation_axes",
+      "continuous_extended_jitterbug_motion",
+      "snub_cube_dual",
+      "rhombic_cuboctahedron_dual",
+      "antipodal_pair_selection_criterion",
+      "600_cell_global_equivariance"
+    ],
+    "PROVED": []
+  },
+  "five_solids": [
+    {
+      "E": 12,
+      "F": 8,
+      "V": 6,
+      "edge": 1.0,
+      "face_plane_radii": [
+        0.40824829
+      ],
+      "face_sizes": [
+        3
+      ],
+      "mid_radii": [
+        0.5
+      ],
+      "name": "octahedron",
+      "out_radius": 0.707106781
+    },
+    {
+      "E": 30,
+      "F": 20,
+      "V": 12,
+      "edge": 1.0,
+      "face_plane_radii": [
+        0.755761314
+      ],
+      "face_sizes": [
+        3
+      ],
+      "mid_radii": [
+        0.809016994
+      ],
+      "name": "icosahedron",
+      "out_radius": 0.951056516
+    },
+    {
+      "E": 24,
+      "F": 14,
+      "V": 12,
+      "edge": 1.0,
+      "face_plane_radii": [
+        0.707106781,
+        0.816496581
+      ],
+      "face_sizes": [
+        3,
+        4
+      ],
+      "mid_radii": [
+        0.866025404
+      ],
+      "name": "cuboctahedron",
+      "out_radius": 1.0
+    },
+    {
+      "E": 60,
+      "F": 38,
+      "V": 24,
+      "edge": 1.0,
+      "face_plane_radii": [
+        1.142613509,
+        1.2133558
+      ],
+      "face_sizes": [
+        3,
+        4
+      ],
+      "mid_radii": [
+        1.247223168
+      ],
+      "name": "snub_cube",
+      "out_radius": 1.343713374
+    },
+    {
+      "E": 48,
+      "F": 26,
+      "V": 24,
+      "edge": 1.0,
+      "face_plane_radii": [
+        1.207106781,
+        1.274273694
+      ],
+      "face_sizes": [
+        3,
+        4
+      ],
+      "mid_radii": [
+        1.306562965
+      ],
+      "name": "rhombic_cuboctahedron",
+      "out_radius": 1.398966326
+    }
+  ],
+  "q6_vesica_bridge": {
+    "pass_1_q6_c6_lift_and_involutions": {
+      "inputs": [
+        "research/Q6_CSS_COMPLEMENT_TRANSPORT_V01.md",
+        "scripts/audit_t257_coframe_su2_sigma.py"
+      ],
+      "status": "CONDITIONAL"
+    },
+    "pass_2_so3_frames_six_panels_twelve_contacts": {
+      "inputs": [
+        "PR #1592 eight-panel frame data",
+        "T101 trigram-to-Jitterbug panel frames"
+      ],
+      "status": "CONDITIONAL"
+    },
+    "pass_3_antipodal_pair_selection_criterion": {
+      "note": "No geometric criterion from Vesica phases / Gray-Jitterbug kinematics is proved; T257 #1593 sign matching remains gauge-dependent",
+      "status": "OPEN"
+    },
+    "status": "CONDITIONAL_OPEN",
+    "t170_consumed": {
+      "cardan_hexagon": {
+        "face_count": 8,
+        "max_planarity_error": 1.7763568394002505e-15,
+        "max_radius_error": 3.552713678800501e-15,
+        "max_side_error": 3.552713678800501e-15
+      },
+      "epistemic_status": "EXACT_REFERENCE_GEOMETRY_AND_MOMENT_IDENTITIES; FINITE_BRANCH_HOMOTHETY_OPEN",
+      "kiper_edge_symmetry": {
+        "count": 12,
+        "max_edge_fix_residual": 0.0,
+        "max_equal_radius_residual": 0.0,
+        "max_reflection_residual": 0.0
+      },
+      "t098": {
+        "face_edge_pairs": 24,
+        "max_centroid_separation_error": 8.702335715267317e-15,
+        "max_mean_gradient_error": 4.079219866531555e-16,
+        "max_positive_centroid_error": 0.0
+      }
+    }
+  },
+  "scope": "static endpoint solids, source-order sequence, dual counts, incidence and angle-convention controls; continuous motion and physical claims remain open",
+  "source_sequence": "O -> I -> C -> S -> RC (In2Infinity Extended Jitterbug; S = snub cube)",
+  "t189_jitterbug_q6": {
+    "note": "T189 negative/no-resonance findings preserved; not re-run in this module",
+    "status": "CONSUMED_EXTERNAL"
+  },
+  "verification": {
+    "result": "PASS"
+  }
+}
