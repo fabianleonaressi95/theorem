@@ -20,6 +20,7 @@ from audits.t280_h3_q6_induced_operator_algebra import (
 
 def conjugacy_classes(elements, index):
     unseen = set(elements)
+    assigned = set()
     classes = []
     while unseen:
         representative = min(unseen, key=index.__getitem__)
@@ -27,9 +28,11 @@ def conjugacy_classes(elements, index):
             multiply(multiply(h, representative), inverse_group(h))
             for h in elements
         }
-        if not cls <= unseen | set().union(*classes) if classes else not cls <= unseen:
+        if cls & assigned:
             raise AssertionError("conjugacy classes overlap")
-        classes.append(tuple(sorted(cls, key=index.__getitem__)))
+        ordered = tuple(sorted(cls, key=index.__getitem__))
+        classes.append(ordered)
+        assigned.update(cls)
         unseen -= cls
     if sum(map(len, classes)) != len(elements):
         raise AssertionError("conjugacy classes do not partition H3")
@@ -101,13 +104,8 @@ def audit():
 
     # The central projection must commute with every right-convolution element,
     # hence with this particular right-Cayley Laplacian.
-    comm_BL = subtract(
-        matmul([[int(x) for x in row] for row in B], L),
-        matmul(L, [[int(x) for x in row] for row in B]),
-    ) if all(x.denominator == 1 for row in B for x in row) else None
-    central_commutes_L = None
-    if comm_BL is not None:
-        central_commutes_L = not any(x for row in comm_BL for x in row)
+    comm_BL = subtract(matmul(B, L), matmul(L, B))
+    central_commutes_L = not any(x for row in comm_BL for x in row)
 
     # Rank of {I,L,L^2,B}: B may be rational, so reduce entries mod PRIME.
     I = [[Fraction(int(i == j)) for j in range(n)] for i in range(n)]
