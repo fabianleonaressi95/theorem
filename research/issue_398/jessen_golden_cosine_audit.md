@@ -53,6 +53,37 @@ The Coxeter–Stott shape ratio is
 \]
 It equals \(\Phi\) at both complementary parameters. This is the geometric golden-ratio landmark associated with the regular-icosahedral shape in this parametrization.
 
+## 3. One shape-ratio coordinate links the golden and Jessen landmarks
+
+There is a useful exact way to place the two landmarks on the same one-parameter family without identifying their angles. Define the unoriented Coxeter–Stott shape ratio
+\[
+\rho=\frac{\max(t,1-t)}{\min(t,1-t)}\geq1.
+\]
+For a fixed \(\rho\), the two complementary parameter branches are
+\[
+t_{\rm low}=\frac1{1+\rho},\qquad
+t_{\rm high}=\frac{\rho}{1+\rho}=1-t_{\rm low}.
+\]
+Substitution into Stachel's formula gives
+\[
+\ell(t)^2=\frac{\rho^2-\rho+1}{(1+\rho)^2},
+\]
+and the two branch cosines become
+\[
+\boxed{\cos\tau_{\rm low}(\rho)=
+\frac{2\rho-1}{2\sqrt{\rho^2-\rho+1}}},
+\qquad
+\boxed{\cos\tau_{\rm high}(\rho)=
+\frac{2-\rho}{2\sqrt{\rho^2-\rho+1}}}.
+\]
+These formulas retain the branch sign; the high branch has zero cosine at \(\rho=2\).
+
+Now the relation is transparent:
+- At \(\rho=\Phi\), the two parameters are \(t_{\rm low}=\Phi^{-2}\) and \(t_{\rm high}=\Phi^{-1}\): the regular-icosahedral golden landmark.
+- At \(\rho=2\), the two parameters are \(t_{\rm low}=1/3\) and \(t_{\rm high}=2/3\): the Jessen vertex landmark and its reflected parameter branch.
+
+Thus the golden and Jessen configurations sit on the same shape-ratio axis \(\rho\in[\Phi,2]\), with two complementary transformation-angle branches. This is a genuine algebraic bridge between the landmarks, but it does **not** make the Jessen dihedral angle golden, nor does it establish that the whole interval is a physically traversable rigid-panel mechanism. The existing Gray–Stachel continuation and the exact vertex-coordinate identification remain separate evidence.
+
 ## 3. Jessen landmarks are different
 
 The Jessen vertex realization occurs at \(t=1/3\), and the complementary parameter \(t=2/3\) gives the reflected orientation. At these values,
