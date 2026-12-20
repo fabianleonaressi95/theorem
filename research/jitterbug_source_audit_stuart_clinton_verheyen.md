@@ -8,7 +8,7 @@ Bibliographic identification:
 - Duncan R. Stuart, “Polyhedral and Mosaic Transformations,” *The Student Publications of the School of Design*, vol. 12, no. 1 (1963), pp. 2–28.
 - The item is catalogued by NC State University Libraries. Clinton's 2004 paper independently cites this publication and states that Stuart extended the Jitterbug concept to face-, edge-, and vertex-connected transformations of regular and semi-regular polyhedra.
 
- The source reproducing and discussing Stuart's ideas used for the detailed transcription is Robert E. Williams, *The Geometrical Foundation of Natural Structure: A Source Book of Design*, Chapter 6, §6-5, pp. 216–220. It describes two distinct transformation mechanisms:
+The source reproducing and discussing Stuart's ideas used for the detailed transcription is Robert E. Williams, *The Geometrical Foundation of Natural Structure: A Source Book of Design*, Chapter 6, §6-5, pp. 216–220. It describes two distinct transformation mechanisms:
 1. a rotation-translation operation in which a face rotates about its axis and translates along it;
 2. a connectivity-changing operation in which some vertices remain connected while others disengage and reconnect later.
 
