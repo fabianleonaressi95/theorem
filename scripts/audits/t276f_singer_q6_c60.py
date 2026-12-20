@@ -33,8 +33,12 @@ def rank_gf2(rows):
 
 
 def mat_vec(M, v):
-    return sum((((row & v).bit_count() & 1) << i)
-               for i, row in enumerate(M))
+    out = 0
+    for i, row in enumerate(M):
+        row_mask = row if isinstance(row, int) else sum(
+            (entry & 1) << j for j, entry in enumerate(row))
+        out |= ((row_mask & v).bit_count() & 1) << i
+    return out
 
 
 def all_gl32():
