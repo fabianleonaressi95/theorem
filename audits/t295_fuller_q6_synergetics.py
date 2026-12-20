@@ -165,7 +165,7 @@ def jitterbug_audit(samples: int = 101) -> dict:
     signs = (-1, 1)
     rods = []
     for s, t, u in itertools.product(signs, repeat=3):
-        rods.append((("A", s, t), ("B", u, t)))
+        rods.append((("A", s, t), ("B", t, u)))
     for s, t, w in itertools.product(signs, repeat=3):
         rods.append((("A", s, t), ("C", w, s)))
     for u, v, q in itertools.product(signs, repeat=3):
@@ -261,9 +261,103 @@ def jitterbug_audit(samples: int = 101) -> dict:
     }
 
 
+def q6_jitterbug_lift_audit() -> dict:
+    """Embed the cuboctahedron graph as 24 square diagonals in the Q6 2-skeleton."""
+    import itertools
+
+    signs = (-1, 1)
+    nodes = (
+        [("A", s, t) for s, t in itertools.product(signs, repeat=2)]
+        + [("B", s, t) for s, t in itertools.product(signs, repeat=2)]
+        + [("C", s, t) for s, t in itertools.product(signs, repeat=2)]
+    )
+    edges = set()
+    for s, t, u in itertools.product(signs, repeat=3):
+        edges.add(tuple(sorted((("A", s, t), ("B", t, u)))))
+    for s, t, w in itertools.product(signs, repeat=3):
+        edges.add(tuple(sorted((("A", s, t), ("C", w, s)))))
+    for u, v, q in itertools.product(signs, repeat=3):
+        edges.add(tuple(sorted((("B", u, v), ("C", v, q))))
+
+    # Deterministic injective placement into the 32 even-parity vertices of Q6.
+    code = {
+        ("A", -1, -1): 0b000000,
+        ("B", -1, -1): 0b000011,
+        ("C", -1, -1): 0b000101,
+        ("A", -1,  1): 0b000110,
+        ("B",  1, -1): 0b001100,
+        ("C", -1,  1): 0b001001,
+        ("C",  1, -1): 0b001010,
+        ("B", -1,  1): 0b010010,
+        ("A",  1, -1): 0b010001,
+        ("B",  1,  1): 0b001111,
+        ("A",  1,  1): 0b011101,
+        ("C",  1,  1): 0b010111,
+    }
+    mapped_edges = []
+    square_faces = set()
+    for x, y in sorted(edges):
+        a, b = code[x], code[y]
+        differing = tuple(i for i in range(6) if ((a >> i) & 1) != ((b >> i) & 1))
+        if len(differing) != 2:
+            continue
+        free_mask = sum(1 << i for i in differing)
+        fixed_bits = a & ~free_mask
+        square_faces.add((differing, fixed_bits))
+        mapped_edges.append((x, y, a, b, differing, fixed_bits))
+
+    triangles = []
+    adjacency = {v: set() for v in nodes}
+    for x, y in edges:
+        adjacency[x].add(y)
+        adjacency[y].add(x)
+    for x in nodes:
+        for y in adjacency[x]:
+            for z in adjacency[y]:
+                if z in adjacency[x] and repr(x) < repr(y) < repr(z):
+                    triangles.append((x, y, z))
+
+    return {
+        "audit": "T295-Q6-JITTERBUG-LIFT",
+        "source_graph": {
+            "vertices": len(nodes),
+            "edges": len(edges),
+            "degree_set": sorted({len(adjacency[v]) for v in nodes}),
+            "triangle_count": len(triangles),
+        },
+        "q6_labeling": {
+            "injective": len(set(code.values())) == 12,
+            "all_even_parity": all(x.bit_count() % 2 == 0 for x in code.values()),
+            "labels_as_six_bit_words": {str(k): format(v, "06b") for k, v in code.items()},
+            "all_bar_endpoints_at_hamming_distance_2": len(mapped_edges) == 24,
+            "mapped_bar_count": len(mapped_edges),
+            "distinct_q6_square_faces": len(square_faces),
+            "all_bar_diagonals_use_distinct_q6_squares": len(square_faces) == 24,
+        },
+        "obstruction_and_resolution": {
+            "direct_1_skeleton_embedding_impossible": len(triangles) > 0,
+            "reason": "The cuboctahedron graph contains triangles, while the Q6 1-skeleton is bipartite.",
+            "2_skeleton_diagonal_embedding_exists": (
+                len(mapped_edges) == 24 and len(square_faces) == 24
+                and len(set(code.values())) == 12
+            ),
+            "interpretation": "Each cuboctahedron bar is represented by the diagonal of a distinct 2-dimensional square face of Q6; it is not represented by a Q6 edge.",
+            "scope_warning": "This is a combinatorial lift of the 12 framework labels and 24 bars. The Euclidean Jitterbug coordinates remain a separate continuous realization attached to those labels; no isometric embedding of the moving 3D polyhedra into the unit 6-cube is claimed.",
+        },
+    }
+
+
 if __name__ == "__main__":
     result = fuller_q6_audit()
     assert result["ivm_candidate"]["gram_rank_over_Q"] == 3
     assert result["q6_coordinate_axes"]["gram_rank_over_Q"] == 6
     assert not result["comparison"]["gram_preserving_linear_identification_exists"]
-    jitterbug = jitterbug_audit()\n    assert jitterbug["framework_bars"]["count"] == 24\n    assert jitterbug["conclusion"]["icosahedron_checkpoint_has_30_unit_pairs"]\n    assert jitterbug["conclusion"]["octahedron_edges_are_doubled"]\n    print(json.dumps({"ivm": result, "jitterbug": jitterbug}, indent=2, sort_keys=True))
+    jitterbug = jitterbug_audit()
+    q6_lift = q6_jitterbug_lift_audit()
+    assert jitterbug["framework_bars"]["count"] == 24
+    assert jitterbug["conclusion"]["constant_bar_length_along_analytic_family"]
+    assert jitterbug["conclusion"]["icosahedron_checkpoint_has_30_unit_pairs"]
+    assert jitterbug["conclusion"]["octahedron_edges_are_doubled"]
+    assert q6_lift["obstruction_and_resolution"]["direct_1_skeleton_embedding_impossible"]
+    assert q6_lift["obstruction_and_resolution"]["2_skeleton_diagonal_embedding_exists"]
+    print(json.dumps({"ivm": result, "jitterbug": jitterbug, "q6_lift": q6_lift}, indent=2, sort_keys=True))
