@@ -22,11 +22,13 @@ on:
       - "research/issue_398/vesica_phase_shape_ratio_identifiability.md"
       - "research/issue_398/vesica_pentagon_hexagon_jessen_bridge.md"
       - "research/issue_398/t142_c5_c6_t101_incidence_bridge.md"
+      - "research/issue_398/jessen_double_hexagon_projection.md"
       - "tests/test_issue398_phase_identifiability.py"
       - "tests/test_jessen_golden_cosine.py"
       - "tests/test_issue398_phase_shape_ratio.py"
       - "tests/test_vesica_pentagon_hexagon_jessen.py"
       - "tests/test_issue398_c5_c6_t101_incidence.py"
+      - "tests/test_jessen_double_hexagon_projection.py"
       - ".github/workflows/jitterbug-panel-frames.yml"
   pull_request:
     paths:
@@ -86,3 +88,5 @@ jobs:
         run: python -m unittest tests.test_vesica_pentagon_hexagon_jessen -v
       - name: Test T142 C5 C6 T101 incidence bridge
         run: python -m unittest tests.test_issue398_c5_c6_t101_incidence -v
+      - name: Test Jessen double hexagon projection
+        run: python -m unittest tests.test_jessen_double_hexagon_projection -v
