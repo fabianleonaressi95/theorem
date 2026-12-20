@@ -24,13 +24,21 @@ L'angolo è l'invariante canonico (= curvatura racchiusa, Gauss–Bonnet). L'ass
 ## Interpretazione
 
 - La rete pentagonale di C60 è una rete di difetti Frank con carica elementare π/15 per vertice e π/3 per pentagono; l'olonomia misura esattamente la curvatura racchiusa.
-- **Monodromia Möbius locale: REFUTED** — tutti i circuiti locali (vertice, pentagono) danno segno Z2 banale. La regola è: segno non banale solo se la curvatura racchiusa ≡ 2π (mod 4π); i circuiti C60 racchiudono π/15 o π/3.
-- Il segno spinoriale globale −I richiederebbe un circuito racchiudente 4π: non costruito qui, dichiarato OPEN.
+- **Monodromia Z2 non banale: non rilevata** sui circuiti locali testati (vertici, pentagoni) sotto il trasporto discreto scelto. Regola: segno non banale solo se la curvatura racchiusa ≡ 2π (mod 4π); i circuiti C60 racchiudono π/15 o π/3.
+- **Correzione T272-R**: la curvatura totale 4π **non** produce olonomia −I. Identità spinoriali verificata: `q(2π)=−1`, `q(4π)=+1`; un circuito che racchiude 2π darebbe −1, uno che racchiude 4π (tutta la sfera C60) darebbe +1. La monodromia globale e le estensioni non orientabili restano OPEN.
 - I 12° non sono una torsione Möbius: sono curvatura angolare intrinseca.
+
+## Revisione T272-R
+
+- Identità spinoriali `q(2π)=−1`, `q(4π)=+1` certificate numerico.
+- Olonomia canonica = classe di coniugio SO(3) + angolo; asse dipendente dal framing (report-only).
+- Covarianza di gauge: spostamento del punto base nel circuito → deriva angolo 0.0, deriva segno Z2 0.0.
+- Circuito inverso: errore SO(3) ~1e-16, errore SU(2) ~4e-17.
+- Nota onesta: la somma naïve degli angoli diedrali firmati **non** telescopica al deficit (il gruppo strutturale U(1) agisce nei piani tangenti delle singole facce); dati registrati come esplorativi.
 
 ## Etichette
 
-`NUMERIC_MODEL` trasporto ai spigoli; `NUMERIC_CERTIFICATE` angoli di olonomia e segni Z2; `REFUTED` struttura Möbius intrinseca locale; `OPEN` circuiti Burgers e circuito globale 4π.
+`NUMERIC_MODEL` trasporto ai spigoli; `NUMERIC_CERTIFICATE` angoli di olonomia e segni Z2; `NUMERIC_CERTIFICATE` identità spinoriali, covarianza di gauge, circuito inverso; `OPEN` monodromia Z2 globale e circuiti Burgers; nessuna pretesa di struttura Möbius intrinseca.
 
 ## Riproduzione
 
