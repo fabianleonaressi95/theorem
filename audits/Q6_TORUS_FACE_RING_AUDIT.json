@@ -27,16 +27,28 @@
       0,
       1
     ],
-    "status": "FRAMEWORK_ONLY"
+    "status": "FRAMEWORK_ONLY_UNTIL_INTERIOR_SOCLE_QUOTIENT_AND_RATIONAL_REALIZATION_ARE_VERIFIED"
   },
   "open": [
-    "explicit Artinian/socle reduction",
-    "Lefschetz element and ranks",
+    "interior socle basis and B quotient",
+    "graded dimensions of B",
+    "generic Lefschetz multiplication ranks",
+    "rational geometric realization hypothesis",
     "comparison with Q6 quotient 6+6+6+6+36"
   ],
   "not_claimed": [
     "Lefschetz isomorphism computed",
     "face ring isomorphic to Q6 quotient",
     "optical realization"
-  ]
+  ],
+  "parameter_system": {
+    "field": "QQ",
+    "forms": [
+      "theta_0=sum x_i",
+      "theta_1=sum i*x_i",
+      "theta_2=sum i^2*x_i"
+    ],
+    "facet_restrictions": "Vandermonde determinant (j-i)(k-i)(k-j), nonzero on each facet",
+    "status": "EXACT_ARGUMENT_SCRIPT_ADDED_NOT_YET_EXECUTED"
+  }
 }
