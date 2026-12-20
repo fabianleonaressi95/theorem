@@ -101,6 +101,11 @@ def exact_summary():
         # Exact values represented as a+b*sqrt(5).
         "f_at_1_over_phi": (Fraction(241, 480), Fraction(1, 480)),
         "f_at_1_over_phi_squared": (Fraction(253, 480), Fraction(-1, 96)),
+        # Stachel's cos(tau) at the golden-section configurations.
+        # The first pair encodes (7 - 3*sqrt(5))/16 = cos(tau)^2.
+        "cos_tau_squared_at_1_over_phi": (Fraction(7, 16), Fraction(-3, 16)),
+        "cos_tau_at_1_over_phi_squared": "sqrt(10)/4",
+        "panel_dihedral_cosine": Fraction(-1, 3),
         "second_forward_difference": second_forward_difference(),
         "first_forward_difference_at_0": first_forward_difference(0),
         "stachel_ratio_t_half": stachel_shape_ratio(Fraction(1, 2)),
