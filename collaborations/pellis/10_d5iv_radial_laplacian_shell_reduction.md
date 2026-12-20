@@ -148,7 +148,7 @@ Only after the Cartan truncation and the Q6 operator are fixed should one compar
 ## 8. Literature anchors
 
 1. M. Xiao, “Bergman-Harmonic Functions on Classical Domains,” *International Mathematics Research Notices* (2021), 17220 ff. Defines \(D_m^{IV}\), its rank-two boundary stratification, Bergman/Hua operators and their relation to the Bergman metric.
-2. O. Biquard and T. Delcroix, “Ricci flat Kähler metrics on rank two complex symmetric spaces,” *Journal de l'École polytechnique — Mathématiques* **6** (2019),  सार. The table of rank-two symmetric spaces records the \(BDI\) family \(SO_r/S(O_2\times O_{r-2})\) and its restricted-root data.
+2. O. Biquard and T. Delcroix, “Ricci flat Kähler metrics on rank two complex symmetric spaces,” *Journal de l'École polytechnique — Mathématiques* **6** (2019), 169–198. The table of rank-two symmetric spaces records the \(BDI\) family \(SO_r/S(O_2\times O_{r-2})\) and its restricted-root data.
 3. S. Helgason, *Differential Geometry, Lie Groups, and Symmetric Spaces*, Academic Press (1978). General Cartan decomposition, restricted roots, polar density and radial Laplacian.
 4. S. Helgason, *Groups and Geometric Analysis*, Academic Press (1984). Spherical functions and invariant differential operators on noncompact symmetric spaces.
 5. S. Pellis, “Fine-Structure Constant via the Golden Spheres Resonance,” SSRN 5473588 (2025), DOI 10.2139/ssrn.5473588; the source-level corrections and shell boundary-value audit are recorded in the parent Pellis files in this repository.
