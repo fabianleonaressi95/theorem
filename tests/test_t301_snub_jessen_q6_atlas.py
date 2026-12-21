@@ -48,6 +48,19 @@ class T301SnubJessenQ6AtlasTests(unittest.TestCase):
         self.assertEqual(self.result["jessen"]["jessen_monodromy"], "OPEN")
         self.assertEqual(self.result["epistemic"]["PROVED"], [])
 
+    def test_snub_twist_and_octagonal_half_step_are_distinct(self):
+        a = self.result["angle_convention_audit"]
+        self.assertAlmostEqual(a["tribonacci_root"], 1.839286755214161, places=14)
+        self.assertAlmostEqual(a["standard_uniform_snub_twist_degrees"],
+                               16.46756040038636, places=12)
+        self.assertAlmostEqual(a["difference_degrees"],
+                               6.03243959961364, places=12)
+        self.assertAlmostEqual(a["tan_octagonal_half_step"],
+                               2 ** 0.5 - 1, places=14)
+        self.assertFalse(a["same_angle_under_same_convention"])
+        self.assertEqual(a["22_5_degree_kinematic_role"],
+                         "POSSIBLE_GLOBAL_OCTAGONAL_FRAME_HALF_STEP_NOT_YET_PROVED")
+
     def test_euler_helper(self):
         self.assertEqual(euler_characteristic((12, 30, 20)), 2)
 
