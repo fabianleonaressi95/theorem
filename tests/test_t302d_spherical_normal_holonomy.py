@@ -37,6 +37,13 @@ class T302DSphericalHolonomyTests(unittest.TestCase):
         self.assertEqual(g["spherical_triangle_excess_and_C3_holonomy_degrees"],180)
         self.assertEqual(g["doubled_C6_SO3_holonomy_degrees"],0)
 
+    def test_three_over_two_is_face_vertices_over_antipodal_panel_multiplicity(self):
+        g=self.r["exact_normal_geometry"]
+        self.assertTrue(g["all_eight_panels_have_four_normal_directions_each_multiplicity_2"])
+        self.assertEqual(g["C6_selected_normal_directions"],3)
+        self.assertTrue(g["each_selected_C3_direction_occurs_twice_in_C6"])
+        self.assertTrue(g["ratio_3_over_2_is_combinatorial_not_an_angle_identity"])
+
     def test_pi_over_eight_is_measured_not_assumed(self):
         self.assertEqual(self.r["pi_over_8"]["target_degrees"],22.5)
         self.assertIn("observed_at_any_checkpoint_within_1e-6",self.r["pi_over_8"])
