@@ -24,8 +24,8 @@ class T301SnubJessenQ6AtlasTests(unittest.TestCase):
 
     def test_stachel_trajectory_landmarks_are_unit_norm(self):
         j = self.result["jessen"]["landmarks"]
-        self.assertEqual(j["t_1_3"]["a13"][1], Fraction(1))
-        self.assertEqual(j["t_2_3"]["a13"][1], Fraction(1))
+        self.assertEqual(j["t_1_3"]["a13_squared_norm"], "1")
+        self.assertEqual(j["t_2_3"]["a13_squared_norm"], "1")
         self.assertEqual(j["t_1_3"]["tau"], ("1/2", "sqrt(3)/2", "pi/6"))
         self.assertEqual(j["t_2_3"]["tau"], ("1", "0", "pi/2"))
 
