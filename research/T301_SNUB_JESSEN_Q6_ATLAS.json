@@ -1,15 +1,36 @@
 {
   "certificate": "T301_SNUB_JESSEN_Q6_ATLAS",
   "status": "PASS_EXACT_LANDMARKS_WITH_GLOBAL_BRIDGES_OPEN",
-  "dependencies": ["T156", "T241", "T257-GEO", "T264", "T276E"],
+  "dependencies": [
+    "T156",
+    "T241",
+    "T257-GEO",
+    "T264",
+    "T276E"
+  ],
   "snub_cube": {
-    "f_vector": [24, 60, 38],
+    "f_vector": [
+      24,
+      60,
+      38
+    ],
     "euler": 2,
-    "face_types": {"squares": 6, "triangles": 32},
+    "face_types": {
+      "squares": 6,
+      "triangles": 32
+    },
     "T156_assignments_tested": 4096,
-    "T156_patterns": ["010101010101", "101010101010"],
-    "T241_fixed_split_edge_lengths": {"unit": 48, "sqrt2": 12},
-    "regular_unit_snub_edge_lengths": {"unit": 60},
+    "T156_patterns": [
+      "010101010101",
+      "101010101010"
+    ],
+    "T241_fixed_split_edge_lengths": {
+      "unit": 48,
+      "sqrt2": 12
+    },
+    "regular_unit_snub_edge_lengths": {
+      "unit": 60
+    },
     "incidence": "EXACT_CERTIFICATE",
     "metric_similarity_of_fixed_split": "OBSTRUCTED",
     "geometric_enantiomorph_classification": "OPEN",
@@ -17,25 +38,50 @@
   },
   "jessen": {
     "convex_icosahedron_is_distinct": true,
-    "branch": ["cuboctahedron", "jessen_icosahedron", "octahedron"],
+    "branch": [
+      "cuboctahedron",
+      "jessen_icosahedron",
+      "octahedron"
+    ],
     "coordinate_shape": "(+/-2,+/-1,0) cyclic permutations",
     "t_1_3": {
-      "shape_ratio": 2, "orientation": "direct",
-      "tau": ["1/2", "sqrt(3)/2", "pi/6"],
-      "a13": ["sqrt(3)/3", "2/3", "sqrt(2)/3"],
-      "a13_squared_norm": 1, "vertex_similarity": "EXACT_CERTIFICATE"
+      "shape_ratio": 2,
+      "orientation": "direct",
+      "tau": [
+        "1/2",
+        "sqrt(3)/2",
+        "pi/6"
+      ],
+      "a13": [
+        "sqrt(3)/3",
+        "2/3",
+        "sqrt(2)/3"
+      ],
+      "a13_squared_norm": 1,
+      "vertex_similarity": "EXACT_CERTIFICATE"
     },
     "t_2_3": {
-      "shape_ratio": 2, "orientation": "reflected",
-      "tau": ["1", "0", "pi/2"],
-      "a13": ["0", "-1/3", "2*sqrt(2)/3"],
-      "a13_squared_norm": 1, "vertex_similarity": "EXACT_CERTIFICATE"
+      "shape_ratio": 2,
+      "orientation": "reflected",
+      "tau": [
+        "1",
+        "0",
+        "pi/2"
+      ],
+      "a13": [
+        "0",
+        "-1/3",
+        "2*sqrt(2)/3"
+      ],
+      "a13_squared_norm": 1,
+      "vertex_similarity": "EXACT_CERTIFICATE"
     },
     "full_20_face_rigid_linkage_identity": "OPEN",
     "jessen_monodromy": "OPEN"
   },
   "q6": {
-    "carrier": "F2^3 x F2^3", "states": 64,
+    "carrier": "F2^3 x F2^3",
+    "states": 64,
     "partition": "1 + 7_L + 7_R + 49",
     "left_right_exchange": "ABSTRACT_INVOLUTION",
     "snub_chirality_realization": "OPEN",
@@ -43,20 +89,36 @@
   },
   "epistemic_status": {
     "EXACT_CERTIFICATE": [
-      "solid_f_vectors_and_euler", "T156_two_alternating_incidence_patterns",
+      "solid_f_vectors_and_euler",
+      "T156_two_alternating_incidence_patterns",
       "T241_fixed_vertex_metric_obstruction",
       "T276E_direct_and_reflected_Jessen_vertex_landmarks",
-      "Stachel_tau_and_a13_landmarks"
+      "Stachel_tau_and_a13_landmarks",
+      "numerical_distinction_of_T158_standard_snub_twist_and_22_5_degree_claim"
     ],
     "CONDITIONAL": [
       "geometric_enantiomorph_interpretation_of_incidence_patterns",
       "Stachel_sector_to_Jessen_face_identification"
     ],
     "OPEN": [
-      "full_Jessen_rigid_linkage_identity", "Jessen_monodromy",
-      "snub_geometric_enantiomorph_classification", "Q6_chirality_intertwiner",
-      "continuous_extended_Jitterbug", "Vesica_Mobius_torus_600cell_global_bridge"
+      "full_Jessen_rigid_linkage_identity",
+      "Jessen_monodromy",
+      "snub_geometric_enantiomorph_classification",
+      "Q6_chirality_intertwiner",
+      "continuous_extended_Jitterbug",
+      "Vesica_Mobius_torus_600cell_global_bridge",
+      "geometric_reference_frame_identification_for_22_5_degree_claim"
     ],
     "PROVED": []
+  },
+  "angle_convention_audit": {
+    "standard_uniform_snub_twist_degrees": 16.46756040038636,
+    "octagonal_half_step_degrees": 22.5,
+    "difference_degrees": 6.03243959961364,
+    "tribonacci_root": 1.839286755214161,
+    "tan_standard_snub_twist": 0.29559774252208476,
+    "tan_octagonal_half_step": "sqrt(2)-1",
+    "interpretation": "DISTINCT_ANGLE_CONVENTIONS_UNLESS_SOURCE_COORDINATES_PROVE_OTHERWISE",
+    "possible_22_5_role": "GLOBAL_OCTAGONAL_FRAME_HALF_STEP_NOT_YET_PROVED"
   }
 }
