@@ -16,9 +16,10 @@ class T302DSphericalHolonomyTests(unittest.TestCase):
     def test_six_edge_spherical_holonomy_is_so3_and_fixes_base_normal(self):
         self.assertEqual(self.r["status"],"PASS")
         for h in self.r["spherical_holonomy_samples"]:
-            self.assertLess(h["SO3_orthogonality_residual"],1e-8)
-            self.assertLess(h["SO3_determinant_residual"],1e-8)
-            self.assertLess(h["base_normal_fixed_residual"],1e-8)
+            q=h["doubled_C6_spherical_cycle"]
+            self.assertLess(q["SO3_orthogonality_residual"],1e-8)
+            self.assertLess(q["SO3_determinant_residual"],1e-8)
+            self.assertLess(q["base_normal_fixed_residual"],1e-8)
 
     def test_six_edges_preserve_minus_one_third_normal_dot(self):
         q=self.r["normal_contact_invariant"]
