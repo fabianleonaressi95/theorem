@@ -1,0 +1,55 @@
+import unittest
+from fractions import Fraction
+from scripts.audit_t301_snub_jessen_q6_atlas import audit, euler_characteristic
+
+class T301SnubJessenQ6AtlasTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.result = audit()
+
+    def test_all_registered_solid_f_vectors_are_spherical(self):
+        for name, row in self.result["solid_counts"].items():
+            self.assertEqual(row["euler"], 2, name)
+        self.assertEqual(self.result["solid_counts"]["snub_cube"],
+                         {"V": 24, "E": 60, "F": 38, "euler": 2})
+
+    def test_jessen_direct_and_reflected_landmarks(self):
+        j = self.result["jessen"]["landmarks"]
+        self.assertEqual(j["t_1_3"]["orientation"], "direct")
+        self.assertEqual(j["t_2_3"]["orientation"], "reflected")
+        self.assertTrue(j["t_1_3"]["vertex_similarity"])
+        self.assertTrue(j["t_2_3"]["vertex_similarity"])
+        self.assertEqual(j["t_1_3"]["shape_ratio"], "2")
+        self.assertEqual(j["t_2_3"]["shape_ratio"], "2")
+
+    def test_stachel_trajectory_landmarks_are_unit_norm(self):
+        j = self.result["jessen"]["landmarks"]
+        self.assertEqual(j["t_1_3"]["a13"][1], Fraction(1))
+        self.assertEqual(j["t_2_3"]["a13"][1], Fraction(1))
+        self.assertEqual(j["t_1_3"]["tau"], ("1/2", "sqrt(3)/2", "pi/6"))
+        self.assertEqual(j["t_2_3"]["tau"], ("1", "0", "pi/2"))
+
+    def test_snub_patterns_remain_two_distinct_incidence_certificates(self):
+        s = self.result["snub_cube"]
+        self.assertEqual(s["pattern_count"], 2)
+        self.assertEqual(s["chiral_incidence_patterns_from_T156"],
+                         ["010101010101", "101010101010"])
+        self.assertEqual(s["incidence_status"], "EXACT_CERTIFICATE")
+
+    def test_q6_chirality_bridge_is_not_promoted(self):
+        q6 = self.result["q6"]
+        self.assertEqual(q6["state_count"], 64)
+        self.assertEqual(q6["fano_partition"], "1 + 7_L + 7_R + 49")
+        self.assertTrue(q6["left_right_exchange_is_an_abstract_involution"])
+        self.assertEqual(q6["snub_chirality_realization_by_that_exchange"], "OPEN")
+
+    def test_full_linkage_and_continuous_motion_remain_open(self):
+        self.assertEqual(self.result["jessen"]["full_20_face_rigid_linkage_identity"], "OPEN")
+        self.assertEqual(self.result["jessen"]["jessen_monodromy"], "OPEN")
+        self.assertEqual(self.result["epistemic"]["PROVED"], [])
+
+    def test_euler_helper(self):
+        self.assertEqual(euler_characteristic((12, 30, 20)), 2)
+
+if __name__ == "__main__":
+    unittest.main()
