@@ -34,7 +34,7 @@ class T301SnubJessenQ6AtlasTests(unittest.TestCase):
         self.assertEqual(s["pattern_count"], 2)
         self.assertEqual(s["chiral_incidence_patterns_from_T156"],
                          ["010101010101", "101010101010"])
-        self.assertEqual(s["incidence_status"], "EXACT_CERTIFICATE")
+        self.assertEqual(s["incidence_status"], "EXACT_CERTIFICATE_IN_T156")
 
     def test_q6_chirality_bridge_is_not_promoted(self):
         q6 = self.result["q6"]
