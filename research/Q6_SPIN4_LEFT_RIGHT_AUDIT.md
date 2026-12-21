@@ -1,19 +1,15 @@
 # Q6–Spin(4): left/right quaternionic audit
 
-**Status:** research audit; exact finite-group certificate plus an analytic rotation identity.  
-**Scope:** reuses the quaternionic fibre and Sp(1) link construction merged in PR #676 and the active-plane Dirac audit in PR #1679. It does not redefine either construction.
+**Status:** exact finite-group certificate plus an analytic rotation identity.  
+**Scope:** reuses the quaternionic fibre and Sp(1) link construction merged in PR #676 and the active-plane Dirac audit in PR #1679. The natural Q6 permutation representation is further audited in [the companion no-go note](Q6_SPIN4_PERMUTATION_MODULE_NO_GO.md).
 
-## 1. The mathematical question
+## 1. Spin(4) action
 
-The real quaternion algebra is
+The real quaternion algebra is \(\mathbb H\cong\mathbb R^4\). Unit quaternions act from the left and right:
 \[
-\mathbb H\cong\mathbb R^4.
+q\mapsto u_L q u_R^{-1},\qquad (u_L,u_R)\in SU(2)_L\times SU(2)_R.
 \]
-Unit quaternions act from the left and right. The standard Spin(4) action is
-\[
-q\mapsto u_L q u_R^{-1},\qquad (u_L,u_R)\in SU(2)_L\times SU(2)_R,
-\]
-with kernel \(\{(1,1),(-1,-1)\}\). Hence
+The kernel is \(\{(1,1),(-1,-1)\}\), hence
 \[
 SO(4)\cong (SU(2)_L\times SU(2)_R)/\mathbb Z_2.
 \]
@@ -21,11 +17,11 @@ The two factors commute as actions on \(\mathbb H\).
 
 ## 2. Exact finite certificate
 
-The accompanying standard-library audit restricts both factors to
+The standard-library audit restricts both factors to
 \[
 Q_8=\{\pm1,\pm i,\pm j,\pm k\}.
 \]
-It constructs 4-by-4 integer matrices for left and right multiplication and checks orthogonality, determinant +1, left/right commutation, the diagonal central kernel, closure, and the image order \(64/2=32\). These are exact integer-matrix checks, not numerical approximations.
+It constructs 4-by-4 integer matrices for left and right multiplication and checks orthogonality, determinant +1, left/right commutation, the diagonal central kernel, closure, and image order \(64/2=32\). These are exact integer-matrix checks.
 
 ## 3. Where 22.5 degrees enters
 
@@ -34,45 +30,54 @@ Write
 u_L=\cos\alpha+i\sin\alpha,\qquad
 u_R=\cos\beta+i\sin\beta.
 \]
-For \(q=a+bi+cj+dk\), the action \(q\mapsto u_Lq u_R^{-1}\) rotates the two orthogonal coordinate planes by
+For \(q=a+bi+cj+dk\), the action rotates the two orthogonal coordinate planes by
 \[
 (a,b):\ \alpha-\beta,\qquad
 (c,d):\ \alpha+\beta.
 \]
-The signs follow the stated basis convention \((1,i,j,k)\).
+The signs follow the basis convention \((1,i,j,k)\).
 
 Taking \(\alpha=\beta=\pi/16\) gives plane angles \(0\) and \(\pi/8\). Taking \(\alpha=-\beta=\pi/16\) gives \(\pi/8\) and \(0\). Thus 22.5 degrees can arise as a sum or difference of two Spin(4) parameters of 11.25 degrees. This is an exact analytic identity; it does not show that Q6, the Vesica, or the Jitterbug dynamically selects these parameters.
 
-## 4. Relation to Q6: known and unknown
+## 4. Relation to Q6
 
-The Q6 state space is
+The state set is
 \[
 Q_6=\mathbb F_2^3\times\mathbb F_2^3,\qquad |Q_6|=64.
 \]
-Its two three-bit factors provide discrete left/right labels. The existing quaternionic construction from PR #676 instead uses a real module decomposed blockwise as \(\mathbb H^{16}\). The Sp(1) link connection acts by right quaternionic multiplication and commutes with the left quaternionic fibre action. PR #1679 studies a further active-plane covariant Dirac-type matrix.
+Its natural product action is by \(G=GL(3,2)_L\times GL(3,2)_R\). The four state orbits have sizes \(1,7,7,49\). This orbit partition must not be confused with the irreducible decomposition of the 64-dimensional real permutation module.
 
-These results make Spin(4) a natural comparison framework, but do not identify the Q6 left/right factors with the two Spin(4) factors. In particular, Q6 is a 64-point finite set, while \(\mathbb H\) is a four-dimensional real vector space and \(\mathbb H^{16}\) is a 64-dimensional real module. No canonical map \(\Phi:Q_6\to\mathbb H\), nor an equivariant linear identification, is asserted.
+The merged PR #676 uses a blockwise real module \(\mathbb H^{16}\); its right Sp(1) link action commutes with the left quaternionic fibre action. PR #1679 audits the associated active-plane covariant Dirac-type matrix.
 
-## 5. The next equivariance problem
-
-The appropriate next object is a representation-level map between explicitly specified modules. One must specify (i) the acting group on the Q6 left/right factors, (ii) the precise real or complex Q6 module, (iii) the Spin(4) representation on the target, and then test
+The companion representation audit proves that the natural \(\mathbb R[Q_6]\) permutation module has decomposition
 \[
-\Phi\rho_{Q6}(g)=\rho_{Spin(4)}(g)\Phi.
+4\cdot\mathbf1\oplus2W_{6,L}\oplus2W_{6,R}\oplus(W_{6,L}\otimes W_{6,R}),
 \]
-Only then can existence, rank, kernel, image, and equivariance be certified. The known obstruction to a graph-factor-only quaternionic triple commuting with the full six-bit Dirac operator remains in force; an internal-fibre extension is a different representation.
+and admits no complex or quaternionic structure commuting with the full natural \(G\)-action. Thus there is no invertible full-\(G\)-equivariant identification of this natural permutation module with a quaternionic module carrying a commuting quaternionic structure.
+
+This obstruction does not invalidate the enlarged \(\mathbb H^{16}\) construction in PR #676. It distinguishes that internal-fibre extension from an equivariant quaternionic realization of the natural permutation action.
+
+## 5. Remaining intertwiner problem
+
+A valid next step must change or restrict at least one of the structures: use a proper subgroup of \(G\), select a submodule, permit a non-invertible intertwiner, or enlarge the module with a specified internal fibre. For chosen representations, test
+\[
+\Phi\rho_{Q6}(g)=\rho_{\mathrm{target}}(g)\Phi
+\]
+and compute the exact rank, kernel, image, and commutant. The natural full-\(G\) quaternionic identification is obstructed; a restricted-subgroup or enlarged-fibre intertwiner remains open.
 
 ## 6. Epistemic ledger
 
 | Claim | Status |
 |---|---|
-| Left and right quaternionic multiplications commute | **EXACT_CERTIFICATE** |
+| Left/right quaternionic multiplications commute | **EXACT_CERTIFICATE** |
 | Finite Q8 × Q8 image in SO(4) has order 32 | **EXACT_CERTIFICATE** |
 | Spin(4) plane angles are alpha minus beta and alpha plus beta | **ANALYTIC_EXACT** |
 | pi/8 arises from two pi/16 parameters | **ANALYTIC_EXACT** |
-| Q6 left/right channels are identified with Spin(4) factors | **OPEN** |
-| Q6 twist is physically selected or dynamically generated | **OPEN** |
-| A 4D portal or physical extra dimension follows | **NOT ESTABLISHED** |
+| Natural Q6 permutation module has no full-G-equivariant complex/quaternionic structure | **PROVED** |
+| A restricted-subgroup or enlarged-fibre intertwiner exists | **OPEN** |
+| Q6 dynamically selects the 22.5-degree twist | **OPEN** |
+| A physical extra dimension or portal follows | **NOT ESTABLISHED** |
 
 ## 7. Reproducibility
 
-Run the script at audits/q6_spin4_left_right_audit.py and the focused test at tests/test_q6_spin4_left_right_audit.py. The finite-group certificate uses only the Python standard library and no floating-point arithmetic.
+Run `python audits/q6_spin4_left_right_audit.py` and `python -m unittest discover -s tests -p "test_q6_spin4_left_right_audit.py" -v`. The finite-group certificate uses only the Python standard library and no floating-point arithmetic.
