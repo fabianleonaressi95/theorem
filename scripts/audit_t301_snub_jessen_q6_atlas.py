@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """T301 exact bridge audit: snub-cube records and Stachel/Jessen landmarks."""
 from fractions import Fraction
+from math import atan, degrees, sqrt
 from audits.t276e_stachel_quadratic_audit import (
     jessen_vertex_orientation_certificate, jessen_vertex_similarity_certificate,
     stachel_shape_ratio, stachel_tau_landmark, stachel_a13_landmark,
@@ -16,6 +17,34 @@ SOLIDS = {
 def euler_characteristic(f_vector):
     v, e, f = f_vector
     return v - e + f
+
+def tribonacci_root():
+    """Unique real root of x^3-x^2-x-1=0, by Newton iteration."""
+    x = 1.8
+    for _ in range(30):
+        f = x**3 - x**2 - x - 1
+        df = 3*x**2 - 2*x - 1
+        x -= f / df
+    return x
+
+
+def angle_convention_audit():
+    """Compare local uniform snub twist with the octagonal half-step."""
+    tau = tribonacci_root()
+    snub = degrees(atan((tau - 1) / (tau + 1)))
+    octagonal_half_step = 22.5
+    return {
+        "tribonacci_root": tau,
+        "standard_uniform_snub_twist_degrees": snub,
+        "octagonal_half_step_degrees": octagonal_half_step,
+        "difference_degrees": octagonal_half_step - snub,
+        "tan_standard_snub_twist": (tau - 1) / (tau + 1),
+        "tan_octagonal_half_step": sqrt(2) - 1,
+        "same_angle_under_same_convention": abs(octagonal_half_step - snub) < 1e-10,
+        "interpretation": "DISTINCT_ANGLE_CONVENTIONS_UNLESS_SOURCE_COORDINATES_PROVE_OTHERWISE",
+        "22_5_degree_kinematic_role": "POSSIBLE_GLOBAL_OCTAGONAL_FRAME_HALF_STEP_NOT_YET_PROVED",
+    }
+
 
 def audit():
     jessen = {
@@ -49,6 +78,7 @@ def audit():
         "certificate": "T301_SNUB_JESSEN_Q6_ATLAS",
         "status": "PASS_EXACT_LANDMARKS_WITH_GLOBAL_BRIDGES_OPEN",
         "solid_counts": counts,
+        "angle_convention_audit": angle_convention_audit(),
         "snub_cube": {
             "chiral_incidence_patterns_from_T156": list(SNUB_PATTERNS),
             "pattern_count": 2, "incidence_status": "EXACT_CERTIFICATE_IN_T156",
@@ -85,7 +115,7 @@ def audit():
             ],
             "PROVED": [],
         },
-        "scope": "finite exact vertex/parameter and f-vector checks; no continuous motion or physical identification claimed",
+        "scope": "finite exact vertex/parameter and f-vector checks plus floating-point angle-convention comparison; no continuous motion or physical identification claimed",
     }
 
 if __name__ == "__main__":
