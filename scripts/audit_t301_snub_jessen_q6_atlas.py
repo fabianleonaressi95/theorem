@@ -55,7 +55,8 @@ def angle_convention_audit():
         "tan_octagonal_half_step": sqrt(2) - 1,
         "same_angle_under_same_convention": abs(octagonal_half_step - snub) < 1e-10,
         "interpretation": "DISTINCT_ANGLE_CONVENTIONS_UNLESS_SOURCE_COORDINATES_PROVE_OTHERWISE",
-        "22_5_degree_kinematic_role": "SOURCE_REPORTED_ROTATION_AXIS_AND_FRAME_UNSPECIFIED",\n        "octagonal_half_step_interpretation": "HYPOTHESIS_NOT_ESTABLISHED",
+        "22_5_degree_kinematic_role": "SOURCE_REPORTED_ROTATION_AXIS_AND_FRAME_UNSPECIFIED",
+        "octagonal_half_step_interpretation": "HYPOTHESIS_NOT_ESTABLISHED",
     }
 
 
