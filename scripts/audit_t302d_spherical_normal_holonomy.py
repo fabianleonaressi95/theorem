@@ -79,7 +79,7 @@ def audit(ds=0.03):
           "C6_holonomy_abs_degrees":h6["absolute_angle_degrees"],
         }
         rows.append(h)
-    angles=[x["signed_angle_degrees"] for x in rows]
+    angles=[x["doubled_C6_spherical_cycle"]["signed_angle_degrees"] for x in rows]
     # Adjacent-normal dot products should reproduce the T302 Stachel contact invariant.
     overlaps=[]
     for k in range(len(R)):
@@ -89,7 +89,7 @@ def audit(ds=0.03):
     diffs=[abs(abs(a)-target) for a in angles]
     return {
       "audit":"T302D_SPHERICAL_NORMAL_CONNECTION_HOLONOMY",
-      "status":"PASS" if max(x["SO3_orthogonality_residual"] for x in rows)<1e-8 and max(x["SO3_determinant_residual"] for x in rows)<1e-8 and max(x["base_normal_fixed_residual"] for x in rows)<1e-8 else "FAIL",
+      "status":"PASS" if max(x["doubled_C6_spherical_cycle"]["SO3_orthogonality_residual"] for x in rows)<1e-8 and max(x["doubled_C6_spherical_cycle"]["SO3_determinant_residual"] for x in rows)<1e-8 and max(x["doubled_C6_spherical_cycle"]["base_normal_fixed_residual"] for x in rows)<1e-8 else "FAIL",
       "connection":"Levi-Civita parallel transport on the unit sphere; each edge is the unique shortest great-circle arc between consecutive oriented panel normals",
       "cycle_panel_labels":[list(x) for x in cycle],
       "path":{"samples":int(len(R)),"parameter":"Gray pseudo-arclength, not physical time","closed_base_loop":False,"closed_fiber_loop":True},
