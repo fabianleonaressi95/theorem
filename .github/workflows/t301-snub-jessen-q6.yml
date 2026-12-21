@@ -1,4 +1,7 @@
 name: T301 snub Jessen Q6 atlas audit
+# Includes exact algebraic non-equality regression for the 22.5-degree claim.
+# Run after the syntax correction in the audit dictionary.
+# Includes explicit forced-root residual evaluation.
 
 on:
   push:
