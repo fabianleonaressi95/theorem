@@ -69,8 +69,15 @@ def audit(ds=0.03):
     rows=[]
     for k in samples:
         normals=[R[k,index[e],:,2] for e in cycle]
-        h=spherical_holonomy(normals)
-        h.update({"path_index":int(k),"path_fraction":float(k/(len(R)-1))})
+        h6=spherical_holonomy(normals)
+        h3=spherical_holonomy(normals[:3])
+        h={
+          "path_index":int(k),"path_fraction":float(k/(len(R)-1)),
+          "fundamental_C3_spherical_triangle":h3,
+          "doubled_C6_spherical_cycle":h6,
+          "C3_holonomy_abs_degrees":h3["absolute_angle_degrees"],
+          "C6_holonomy_abs_degrees":h6["absolute_angle_degrees"],
+        }
         rows.append(h)
     angles=[x["signed_angle_degrees"] for x in rows]
     # Adjacent-normal dot products should reproduce the T302 Stachel contact invariant.
@@ -88,10 +95,23 @@ def audit(ds=0.03):
       "path":{"samples":int(len(R)),"parameter":"Gray pseudo-arclength, not physical time","closed_base_loop":False,"closed_fiber_loop":True},
       "normal_contact_invariant":{"target_dot":-1/3,"min_dot":min(overlaps),"max_dot":max(overlaps),"max_abs_residual":max(abs(x+1/3) for x in overlaps)},
       "spherical_holonomy_samples":rows,
-      "angle_summary":{"min_signed_degrees":min(angles),"max_signed_degrees":max(angles),"mean_signed_degrees":float(np.mean(angles)),"min_abs_difference_from_22_5_degrees":min(diffs)},
-      "pi_over_8":{"target_degrees":22.5,"observed_at_any_checkpoint_within_1e-6":any(x<1e-6 for x in diffs),"interpretation":"A spherical normal-bundle holonomy is geometrically meaningful; it is not the same as the telescoping full-frame product. It is not a closed Jitterbug configuration-space loop because the base path remains open."},
+      "angle_summary":{"min_signed_degrees":min(angles),"max_signed_degrees":max(angles),"mean_signed_degrees":float(np.mean(angles)),"min_abs_difference_from_22_5_degrees":min(diffs),
+        "fundamental_C3_holonomy_degrees":[x["C3_holonomy_abs_degrees"] for x in rows],
+        "doubled_C6_holonomy_degrees":[x["C6_holonomy_abs_degrees"] for x in rows]},
+      "exact_normal_geometry":{
+        "oriented_panel_normal_formula":"n_(a,b,c)=(-bc,-ac,-ab)/sqrt(3)",
+        "antipodal_complement":"n_(-a,-b,-c)=n_(a,b,c)",
+        "six_cycle_normal_pattern":"n0,n1,n2,n0,n1,n2",
+        "adjacent_dot":"-1/3",
+        "spherical_triangle_interior_angle_degrees":120,
+        "spherical_triangle_excess_and_C3_holonomy_degrees":180,
+        "doubled_C6_area_degrees":360,
+        "doubled_C6_SO3_holonomy_degrees":0,
+        "classification":"EXACT_FROM_NORMAL_FORMULA_AND_SPHERICAL_GAUSS_BONNET; numerical transport checks it"
+      },
+      "pi_over_8":{"target_degrees":22.5,"observed_at_any_checkpoint_within_1e-6":any(x<1e-6 for x in diffs),"interpretation":"The C3 spherical triangle gives pi holonomy and its doubled C6 traversal gives 2pi, identity in SO(3); neither yields pi/8. The six-cycle is not a closed Jitterbug configuration-space loop because the base path remains open."},
       "tribonacci":{"root_polynomial":"x^3-x^2-x-1","root_approx":1.8392867552141612,"relation_to_holonomy":"not assumed; compare only after holonomy is computed","status":"OPEN"},
-      "epistemic":{"Levi_Civita_edge_transport":"EXACT_FORMULA","sampled_spherical_holonomy":"NUMERIC","pi_over_8_identification":"OPEN_UNLESS_NUMERICALLY_MATCHED_AND_GEOMETRICALLY_EXPLAINED","physical_actuator_twist":"OPEN","Tribonacci_coupling":"OPEN"}
+      "epistemic":{"Levi_Civita_edge_transport":"EXACT_FORMULA","C3_spherical_triangle_holonomy_pi":"EXACT_FROM_NORMAL_FORMULA_AND_GAUSS_BONNET","C6_doubled_holonomy_identity":"EXACT_MOD_2PI","sampled_spherical_holonomy":"NUMERIC_CROSS_CHECK","pi_over_8_identification":"OPEN_UNLESS_NUMERICALLY_MATCHED_AND_GEOMETRICALLY_EXPLAINED","physical_actuator_twist":"OPEN","Tribonacci_coupling":"OPEN"}
     }
 
 def main():
