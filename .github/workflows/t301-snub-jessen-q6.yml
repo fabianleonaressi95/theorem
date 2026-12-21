@@ -1,4 +1,5 @@
 name: T301 snub Jessen Q6 atlas audit
+# Includes exact algebraic non-equality regression for the 22.5-degree claim.
 
 on:
   push:
