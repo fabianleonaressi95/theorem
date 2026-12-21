@@ -42,6 +42,9 @@ def angle_convention_audit():
     tau = tribonacci_root()
     snub = degrees(atan((tau - 1) / (tau + 1)))
     octagonal_half_step = 22.5
+    # Equality with pi/8 forces tau=1+sqrt(2); evaluate its cubic residual.
+    forced_tau_if_equal = 1 + sqrt(2)
+    forced_cubic_residual = forced_tau_if_equal**3 - forced_tau_if_equal**2 - forced_tau_if_equal - 1
     return {
         "tribonacci_root": tau,
         "standard_uniform_snub_twist_degrees": snub,
