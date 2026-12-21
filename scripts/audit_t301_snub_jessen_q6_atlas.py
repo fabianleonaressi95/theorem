@@ -46,12 +46,12 @@ def angle_convention_audit():
         "tribonacci_root": tau,
         "standard_uniform_snub_twist_degrees": snub,
         "octagonal_half_step_degrees": octagonal_half_step,
-        "difference_degrees": octagonal_half_step - snub,
+        "difference_degrees": octagonal_half_step - snub,\n        "exact_non_equality_argument": "tan(pi/8)=sqrt(2)-1 forces tau=1+sqrt(2); Tribonacci cubic residual is 2+2*sqrt(2) != 0",\n        "forced_tau_if_angles_equal": forced_tau_if_equal,\n        "forced_tribonacci_cubic_residual": forced_cubic_residual,\n        "jitterbug_ve_icosahedron_angle_degrees_reported_separately": 22.23875609,
         "tan_standard_snub_twist": (tau - 1) / (tau + 1),
         "tan_octagonal_half_step": sqrt(2) - 1,
         "same_angle_under_same_convention": abs(octagonal_half_step - snub) < 1e-10,
         "interpretation": "DISTINCT_ANGLE_CONVENTIONS_UNLESS_SOURCE_COORDINATES_PROVE_OTHERWISE",
-        "22_5_degree_kinematic_role": "POSSIBLE_GLOBAL_OCTAGONAL_FRAME_HALF_STEP_NOT_YET_PROVED",
+        "22_5_degree_kinematic_role": "SOURCE_REPORTED_ROTATION_AXIS_AND_FRAME_UNSPECIFIED",\n        "octagonal_half_step_interpretation": "HYPOTHESIS_NOT_ESTABLISHED",
     }
 
 
