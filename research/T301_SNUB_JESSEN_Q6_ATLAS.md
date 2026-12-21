@@ -94,3 +94,34 @@ The audit uses the Python standard library and reuses the exact T276E vertex-set
 | Continuous extended Jitterbug and global Q6/Möbius/toroidal/600-cell bridge | OPEN |
 
 No item is promoted to PROVED by this module.
+
+
+## 6. Angle discrepancy: local snub twist is not the octagonal half-step
+
+The inherited T158/T160 result compares two different numerical statements:
+
+1. The standard *uniform snub-cube twist parameter* is
+   \\[
+   \\theta_{\\rm snub}=\\arctan\\!\\left(\\frac{\\tau-1}{\\tau+1}\\right),
+   \\qquad \\tau^3-\\tau^2-\\tau-1=0,\\quad \\tau>1.
+   \\]
+   The real Tribonacci root is \\(\\tau=1.839286755214161\\ldots\\), giving
+   \\(\\theta_{\\rm snub}=16.46756040038636\\ldots^\\circ\\).
+
+2. The reported \\(22.5^\\circ=45^\\circ/2=\\pi/8\\) is exactly the half-step of an octagonal (45-degree) frame symmetry. Its tangent is \\(\\sqrt2-1\\), whereas the standard snub twist tangent is \\(0.2955977425\\ldots\\).
+
+Thus, **if both numbers are asserted to be the same local panel-twist angle in the same frame, they are incompatible**:
+\\[
+22.5^\\circ-16.46756040038636^\\circ
+=6.03243959961364^\\circ.
+\\]
+
+The present evidence does not establish that they are intended to be the same angle. The defensible interpretation is:
+- \\(16.46756^\\circ\\): local parameter of the standard uniform snubification;
+- \\(22.5^\\circ\\): possible global rotation/phase half-step in an octagonal reference frame, **not yet proved**.
+
+To resolve the discrepancy geometrically, the kinematic model must specify (i) the rotation axis, (ii) which rigid panel/body is rotated, (iii) the fixed reference frame, (iv) whether the angle is absolute or relative between adjacent panels, and (v) the initial and final panel orientations. Then compute the signed relative rotation from coordinates or hinge frames, rather than comparing labels called “twist”.
+
+Do not mix this snub angle with Stachel's \\(\\tau(t)\\) triangle-to-octahedral-face rotation or the constant hinge-panel angle \\(\\varphi\\) satisfying \\(\\cos\\varphi=-1/3\\). Those are separate observables. The Jessen right/reflex-right dihedrals are another separate family of angles.
+
+The new T301 regression records the two values and verifies their numerical separation. It does not choose a physical interpretation for the 22.5-degree source claim.
