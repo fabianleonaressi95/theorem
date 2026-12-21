@@ -21,3 +21,21 @@ The six-label normal polygon is closed: (n_6=n_0). The Gray pseudo-arclength pat
 ## Epistemic status
 
 The transport formula is exact. The holonomy values are numerical evaluations on the sampled Gray path. A match with (\pi/8), if any, requires an independent geometric explanation and a stability/analytic certificate. Physical time, actuator calibration, and Tribonacci coupling remain open.
+
+## Exact symmetry reduction discovered in T302d
+
+With the ordered panel vertices used by the Jitterbug frame field, the oriented unit normal of the panel labelled \((a,b,c)\in\{\pm1\}^3\) is
+\[
+n_{(a,b,c)}=\frac{1}{\sqrt3}(-bc,-ac,-ab).
+\]
+Consequently \(n_{(-a,-b,-c)}=n_{(a,b,c)}\): antipodal panel labels have the same oriented normal. Along the six Vesica labels the normal sequence is therefore
+\[
+n_0,n_1,n_2,n_0,n_1,n_2.
+\]
+The three distinct normals have pairwise dot product \(-1/3\). They form an equilateral spherical triangle with side length \(\arccos(-1/3)\). By the spherical cosine rule its interior angles are all \(120^\circ\), so its spherical excess is
+\[
+3(120^\circ)-180^\circ=180^\circ=\pi.
+\]
+Thus the fundamental C3 normal triangle has Levi-Civita holonomy \(\pi\); the six-step C6 cycle traverses it twice and has holonomy \(2\pi=0\pmod{2\pi}\) in SO(3). This is an exact geometric explanation for why the doubled six-cycle does not produce \(\pi/8\).
+
+The \(\pi\) holonomy of the C3 triangle lifts to the nontrivial central element in Spin(2) for one traversal; the doubled C6 traversal lifts to a full \(2\pi\) turn, which is still the nontrivial spin sign relative to a zero-angle lift, while a second doubled traversal is needed for a \(4\pi\) return. This spin-lift interpretation is a statement about the double cover of the tangent-plane rotation group, not yet a physical spinor attached to the Jitterbug mechanism.
