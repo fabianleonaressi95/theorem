@@ -119,6 +119,6 @@
     "tan_standard_snub_twist": 0.29559774252208476,
     "tan_octagonal_half_step": "sqrt(2)-1",
     "interpretation": "DISTINCT_ANGLE_CONVENTIONS_UNLESS_SOURCE_COORDINATES_PROVE_OTHERWISE",
-    "possible_22_5_role": "GLOBAL_OCTAGONAL_FRAME_HALF_STEP_NOT_YET_PROVED"
+    "exact_non_equality_argument": "tan(pi/8)=sqrt(2)-1 forces tau=1+sqrt(2); Tribonacci cubic residual is 2+2*sqrt(2) != 0",\n    "forced_tau_if_angles_equal": 2.414213562373095,\n    "forced_tribonacci_cubic_residual": 4.82842712474619,\n    "jitterbug_ve_icosahedron_angle_degrees_reported_separately": 22.23875609,\n    "22_5_degree_kinematic_role": "SOURCE_REPORTED_ROTATION_AXIS_AND_FRAME_UNSPECIFIED",\n    "octagonal_half_step_interpretation": "HYPOTHESIS_NOT_ESTABLISHED"
   }
 }
