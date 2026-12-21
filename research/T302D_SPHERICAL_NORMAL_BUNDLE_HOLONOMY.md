@@ -39,3 +39,15 @@ The three distinct normals have pairwise dot product \(-1/3\). They form an equi
 Thus the fundamental C3 normal triangle has Levi-Civita holonomy \(\pi\); the six-step C6 cycle traverses it twice and has holonomy \(2\pi=0\pmod{2\pi}\) in SO(3). This is an exact geometric explanation for why the doubled six-cycle does not produce \(\pi/8\).
 
 The \\(\\pi\\) holonomy of the C3 triangle lifts to a Spin(2) element with half-angle \\(\\pi/2\\), not to the kernel. The doubled C6 traversal has SO(2) angle \\(2\\pi\\), whose Spin(2) lift is the nontrivial kernel element \\(-1\\); a second doubled traversal gives \\(4\\pi\\) and returns to \\(+1\\). This spin-lift interpretation is a statement about the double cover of the tangent-plane rotation group, not yet a physical spinor attached to the Jitterbug mechanism.
+
+## The exact meaning of the 3/2 count
+
+The normal formula gives four distinct oriented normal directions among all eight panel labels; each direction is represented by exactly two complementary labels. The six Vesica-labelled panels select three of those four directions, and each selected direction occurs twice. Therefore
+\[
+\frac32=
+\frac{\text{three distinct normal vertices of the selected C3 spherical face}}
+{\text{two complementary panel labels per normal direction}}.
+\]
+This is now an exact combinatorial ratio in the panel-normal map. It is not a ratio of “three phases to two antipodal pairs,” and it is not by itself an angle identity.
+
+The numerical value \(\pi/8\) is one eighth of the exact C3 spherical holonomy \(\pi\), and the mechanism has eight labelled panels. This makes an equal-share interpretation worth testing, but no geometric connection currently distributes the C3 holonomy equally among all eight panels. Hence \(\pi/8\) remains a **candidate subdivision**, not a derived panel twist.
