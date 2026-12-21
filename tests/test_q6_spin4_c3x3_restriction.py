@@ -16,7 +16,7 @@ class Q6Spin4C3x3RestrictionTests(unittest.TestCase):
         self.assertEqual(self.result["complex_character_multiplicities"][(1, 1)], 4)
 
     def test_four_spin4_fundamental_submodules(self):
-        self.assertEqual(self.result["Spin4_H_character_multiplicities"], [4, 4, 4, 4])
+        self.assertEqual(self.result["Spin4_H_character_multiplicities_in_Q6"], [4, 4, 4, 4])
         self.assertEqual(self.result["Spin4_H_submodule_multiplicity"], 4)
         self.assertTrue(self.result["restricted_quaternionic_structure_exists"])
 
