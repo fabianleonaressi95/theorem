@@ -66,6 +66,17 @@ def audit(ds=0.03):
     index={x:i for i,x in enumerate(labels)}
     cycle=[tuple(x) for x in vesica_phase_panel_map()["panel_sign_cycle"]]
     samples=sorted(set([0,len(R)//4,len(R)//2,3*len(R)//4,len(R)-1]))
+    def exact_normal_key(e):
+        a,b,d=e
+        return (-b*d,-a*d,-a*b)
+    all_panel_keys={e:exact_normal_key(e) for e in labels}
+    multiplicities={}
+    for key in all_panel_keys.values():
+        multiplicities[key]=multiplicities.get(key,0)+1
+    cycle_keys=[exact_normal_key(e) for e in cycle]
+    cycle_multiplicities={}
+    for key in cycle_keys:
+        cycle_multiplicities[key]=cycle_multiplicities.get(key,0)+1
     rows=[]
     for k in samples:
         normals=[R[k,index[e],:,2] for e in cycle]
@@ -102,6 +113,12 @@ def audit(ds=0.03):
         "oriented_panel_normal_formula":"n_(a,b,c)=(-bc,-ac,-ab)/sqrt(3)",
         "antipodal_complement":"n_(-a,-b,-c)=n_(a,b,c)",
         "six_cycle_normal_pattern":"n0,n1,n2,n0,n1,n2",
+        "all_eight_panel_normal_directions":[list(k) for k in sorted(multiplicities)],
+        "all_eight_panels_have_four_normal_directions_each_multiplicity_2":len(multiplicities)==4 and sorted(multiplicities.values())==[2,2,2,2],
+        "C6_selected_normal_directions":len(cycle_multiplicities),
+        "each_selected_C3_direction_occurs_twice_in_C6":sorted(cycle_multiplicities.values())==[2,2,2],
+        "exact_cardinality_ratio_3_over_2":"3 distinct normal vertices in one C3 spherical face / 2 antipodal panel labels per normal direction",
+        "ratio_3_over_2_is_combinatorial_not_an_angle_identity":True,
         "adjacent_dot":"-1/3",
         "spherical_triangle_interior_angle_degrees":120,
         "spherical_triangle_excess_and_C3_holonomy_degrees":180,
