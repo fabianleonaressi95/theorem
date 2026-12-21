@@ -24,14 +24,16 @@ def audit():
             "orientation": jessen_vertex_orientation_certificate(Fraction(1, 3)),
             "vertex_similarity": jessen_vertex_similarity_certificate(Fraction(1, 3)),
             "tau": stachel_tau_landmark(Fraction(1, 3)),
-            "a13": stachel_a13_landmark(Fraction(1, 3)),
+            "a13": list(stachel_a13_landmark(Fraction(1, 3))[0]),
+            "a13_squared_norm": str(stachel_a13_landmark(Fraction(1, 3))[1]),
         },
         "t_2_3": {
             "shape_ratio": str(stachel_shape_ratio(Fraction(2, 3))),
             "orientation": jessen_vertex_orientation_certificate(Fraction(2, 3)),
             "vertex_similarity": jessen_vertex_similarity_certificate(Fraction(2, 3)),
             "tau": stachel_tau_landmark(Fraction(2, 3)),
-            "a13": stachel_a13_landmark(Fraction(2, 3)),
+            "a13": list(stachel_a13_landmark(Fraction(2, 3))[0]),
+            "a13_squared_norm": str(stachel_a13_landmark(Fraction(2, 3))[1]),
         },
     }
     assert jessen["t_1_3"]["orientation"] == "direct"
