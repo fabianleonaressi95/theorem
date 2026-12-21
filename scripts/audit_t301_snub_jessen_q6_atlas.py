@@ -42,16 +42,24 @@ def angle_convention_audit():
     tau = tribonacci_root()
     snub = degrees(atan((tau - 1) / (tau + 1)))
     octagonal_half_step = 22.5
+    # Equality with pi/8 forces tau=1+sqrt(2); evaluate its cubic residual.
+    forced_tau_if_equal = 1 + sqrt(2)
+    forced_cubic_residual = forced_tau_if_equal**3 - forced_tau_if_equal**2 - forced_tau_if_equal - 1
     return {
         "tribonacci_root": tau,
         "standard_uniform_snub_twist_degrees": snub,
         "octagonal_half_step_degrees": octagonal_half_step,
         "difference_degrees": octagonal_half_step - snub,
+        "exact_non_equality_argument": "tan(pi/8)=sqrt(2)-1 forces tau=1+sqrt(2); Tribonacci cubic residual is 2+2*sqrt(2) != 0",
+        "forced_tau_if_angles_equal": forced_tau_if_equal,
+        "forced_tribonacci_cubic_residual": forced_cubic_residual,
+        "jitterbug_ve_icosahedron_angle_degrees_reported_separately": 22.23875609,
         "tan_standard_snub_twist": (tau - 1) / (tau + 1),
         "tan_octagonal_half_step": sqrt(2) - 1,
         "same_angle_under_same_convention": abs(octagonal_half_step - snub) < 1e-10,
         "interpretation": "DISTINCT_ANGLE_CONVENTIONS_UNLESS_SOURCE_COORDINATES_PROVE_OTHERWISE",
-        "22_5_degree_kinematic_role": "POSSIBLE_GLOBAL_OCTAGONAL_FRAME_HALF_STEP_NOT_YET_PROVED",
+        "22_5_degree_kinematic_role": "SOURCE_REPORTED_ROTATION_AXIS_AND_FRAME_UNSPECIFIED",
+        "octagonal_half_step_interpretation": "HYPOTHESIS_NOT_ESTABLISHED",
     }
 
 
