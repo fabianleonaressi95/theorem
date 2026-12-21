@@ -46,7 +46,7 @@ Choose one copy of each real 2D conjugate pair \((1,1)\sim(2,2)\) and \((1,2)\si
 \Phi\,\rho_{Q6}(a,b)=
 (u_L^a)\,\Phi(\cdot)\,(u_R^b)^{-1}.
 \]
-This map exists by equality of the two real representation characters; it is noncanonical because the choice of copies and plane bases is not canonical.
+This map exists by equality of the two real representation characters; it is noncanonical because the choice of copies and plane bases is not canonical. The current audit certifies the multiplicities and therefore the existence of \(W\) and \(\Phi\); it does not yet print the four basis vectors of \(W\) in the standard 64-state basis or a numerical 4-by-64 coordinate matrix for \(\Phi\). That explicit basis extraction remains the next implementation step.
 
 ## 4. What this establishes — and what it does not
 
