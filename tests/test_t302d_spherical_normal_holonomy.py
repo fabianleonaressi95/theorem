@@ -28,6 +28,15 @@ class T302DSphericalHolonomyTests(unittest.TestCase):
         self.assertFalse(self.r["path"]["closed_base_loop"])
         self.assertTrue(self.r["path"]["closed_fiber_loop"])
 
+    def test_C3_triangle_has_pi_holonomy_and_C6_double_is_identity(self):
+        for row in self.r["spherical_holonomy_samples"]:
+            self.assertAlmostEqual(row["C3_holonomy_abs_degrees"],180.0,places=6)
+            self.assertAlmostEqual(row["C6_holonomy_abs_degrees"],0.0,places=6)
+        g=self.r["exact_normal_geometry"]
+        self.assertEqual(g["spherical_triangle_interior_angle_degrees"],120)
+        self.assertEqual(g["spherical_triangle_excess_and_C3_holonomy_degrees"],180)
+        self.assertEqual(g["doubled_C6_SO3_holonomy_degrees"],0)
+
     def test_pi_over_eight_is_measured_not_assumed(self):
         self.assertEqual(self.r["pi_over_8"]["target_degrees"],22.5)
         self.assertIn("observed_at_any_checkpoint_within_1e-6",self.r["pi_over_8"])
