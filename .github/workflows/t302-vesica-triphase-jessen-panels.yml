@@ -22,9 +22,12 @@ on:
       - "scripts/audit_t101_trigram_to_jitterbug_panel_frames.py"
       - "scripts/audit_t302_vesica_triphase_jessen_panels.py"
       - "scripts/audit_t302b_octagon_pi8_tribonacci.py"
+      - "scripts/audit_t302c_ordered_transport_tribonacci.py"
       - "research/T302B_OCTAGON_PI8_TRIBONACCI_TWIST_AUDIT.md"
+      - "research/T302C_ORDERED_PANEL_TRANSPORT_TRIBONACCI_INTERTWINER.md"
       - "tests/test_t302_vesica_triphase_jessen_panels.py"
       - "tests/test_t302b_octagon_pi8_tribonacci.py"
+      - "tests/test_t302c_ordered_transport_tribonacci.py"
       - ".github/workflows/t302-vesica-triphase-jessen-panels.yml"
   workflow_dispatch:
 jobs:
