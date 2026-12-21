@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 """T301 exact bridge audit: snub-cube records and Stachel/Jessen landmarks."""
+from pathlib import Path
+import sys
+
+# Running this file directly sets sys.path[0] to scripts/, not the repository
+# root. Add the root explicitly so the shared audits namespace is importable.
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 from fractions import Fraction
 from math import atan, degrees, sqrt
 from audits.t276e_stachel_quadratic_audit import (
