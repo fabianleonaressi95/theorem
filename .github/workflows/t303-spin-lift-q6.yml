@@ -1,0 +1,30 @@
+name: T303 Spin lift Q6 audit
+
+on:
+  push:
+    branches:
+      - research/t303-spin-lift-q6
+    paths:
+      - 'scripts/audit_t303_spin_lift_q6.py'
+      - 'tests/test_t303_spin_lift_q6.py'
+      - 'research/T303_SPIN_LIFT_Q6.md'
+      - '.github/workflows/t303-spin-lift-q6.yml'
+  pull_request:
+    paths:
+      - 'scripts/audit_t303_spin_lift_q6.py'
+      - 'tests/test_t303_spin_lift_q6.py'
+      - 'research/T303_SPIN_LIFT_Q6.md'
+      - '.github/workflows/t303-spin-lift-q6.yml'
+
+jobs:
+  spin-lift-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run unit tests
+        run: python -m unittest tests.test_t303_spin_lift_q6 -v
+      - name: Run algebraic audit
+        run: python scripts/audit_t303_spin_lift_q6.py
