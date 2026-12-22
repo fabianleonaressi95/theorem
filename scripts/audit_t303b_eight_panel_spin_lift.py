@@ -95,10 +95,13 @@ def lift_cycle(rotations,index,cycle):
         so3_product=so3_product@U
     # product must be central because SO(3) cycle product telescopes to I.
     sign=1 if product[0]>=0 else -1
+    branch_ambiguous = pi_edges > 0
     return {
       "labels":[list(x) for x in cycle],
       "spin_product":[float(x) for x in product],
-      "spin_central_sign":sign,
+      "spin_central_sign":None if branch_ambiguous else sign,
+      "principal_lift_status":"AMBIGUOUS_PI_EDGE" if branch_ambiguous else "CANONICAL_PRINCIPAL_LIFT",
+      "convention_dependent_product_if_pi_edge":[float(x) for x in product] if branch_ambiguous else None,
       "edge_rotation_degrees":angles,
       "min_distance_to_pi_degrees":min(abs(180-x) for x in angles),
       "exact_pi_branch_edges":pi_edges,
@@ -147,22 +150,40 @@ def audit(ds=0.03):
                      "four_panel_channel_cycles":channels,
                      "complementary_label_frame_differences":complement})
     full_signs={x["spin_central_sign"] for row in rows for x in row["all_six_Q3_gray_cycles"]}
-    plus_signs={x["spin_central_sign"] for row in rows for x in row["four_panel_channel_cycles"]["right_product_plus"]}
-    minus_signs={x["spin_central_sign"] for row in rows for x in row["four_panel_channel_cycles"]["left_product_minus"]}
+    plus_cycles=[x for row in rows for x in row["four_panel_channel_cycles"]["right_product_plus"]]
+    minus_cycles=[x for row in rows for x in row["four_panel_channel_cycles"]["left_product_minus"]]
+    plus_signs={x["spin_central_sign"] for x in plus_cycles if x["spin_central_sign"] is not None}
+    minus_signs={x["spin_central_sign"] for x in minus_cycles if x["spin_central_sign"] is not None}
+    plus_ambiguous=sum(x["principal_lift_status"]=="AMBIGUOUS_PI_EDGE" for x in plus_cycles)
+    minus_ambiguous=sum(x["principal_lift_status"]=="AMBIGUOUS_PI_EDGE" for x in minus_cycles)
     max_res=max(x["SO3_cycle_product_residual"] for row in rows
                 for x in row["all_six_Q3_gray_cycles"])
     max_spin_res=max(x["spin_central_residual"] for row in rows
                      for x in row["all_six_Q3_gray_cycles"])
+    target_angle=math.degrees(math.acos(-1.0/3.0))
+    max_edge_angle_res=max(abs(angle-target_angle)
+        for row in rows for cyc in row["all_six_Q3_gray_cycles"]
+        for angle in cyc["edge_rotation_degrees"])
+    channel_edge_angles=[angle for x in plus_cycles+minus_cycles
+                         for angle in x["edge_rotation_degrees"]]
     return {
       "audit":"T303B_EIGHT_PANEL_FRAME_SPIN_LIFT",
       "status":"PASS" if max_res<1e-8 and max_spin_res<1e-8 else "FAIL",
       "construction":"At each sampled Jitterbug configuration, connect consecutive full panel frames by the principal shortest SO(3) relative rotation; lift each edge to the principal unit quaternion and multiply around the closed label cycle.",
       "path":{"samples":int(len(R)),"parameter":"Gray pseudo-arclength; not physical time","checkpoints":checkpoints},
       "eight_panel_cube_cycle":{"undirected_Hamilton_cycles":len(cycles),"spin_signs_across_all_cycles_and_checkpoints":sorted(full_signs),"invariant_across_all_six_cycles":len(full_signs)==1},
-      "two_parity_channels":{"plus_product_channel_spin_signs":sorted(plus_signs),"minus_product_channel_spin_signs":sorted(minus_signs),"note":"These are geometric parity classes of four sign-triple panels, not yet identified with the user's 7-state left/right Fano circles."},
-      "max_SO3_cycle_residual":max_res,"max_spin_central_residual":max_spin_res,
+      "eight_panel_edge_angle":{"target_degrees":target_angle,"max_abs_residual_degrees":max_edge_angle_res,"meaning":"Every Gray edge is a panel contact; its relative-frame angle numerically matches arccos(-1/3), the T302 Stachel normal angle."},
+      "two_parity_channels":{
+        "plus_product_channel_defined_spin_signs":sorted(plus_signs),
+        "minus_product_channel_defined_spin_signs":sorted(minus_signs),
+        "plus_product_ambiguous_cycle_count":plus_ambiguous,
+        "minus_product_ambiguous_cycle_count":minus_ambiguous,
+        "all_parity_edges_are_pi_rotations":max(abs(a-180.0) for a in channel_edge_angles)<1e-7,
+        "interpretation":"Every edge in these four-label parity cycles is a pi rotation. The shortest SO(3) geodesic is not unique, so no canonical principal Spin lift/sign is assigned. These parity classes are not yet identified with the user's 7-state left/right Fano circles."
+      },
+      "max_SO3_cycle_residual":max_res,"max_spin_central_residual":max_spin_res,"max_eight_panel_edge_angle_residual_degrees":max_edge_angle_res,
       "checkpoints":rows,
-      "epistemic":{"SO3_product_identity":"EXACT_TELESCOPING","principal_edge_spin_lift":"EXACT_FOR_NON_PI_EDGE_ROTATIONS","closed_cycle_spin_sign":"NUMERICALLY_AUDITED_AND_STABLE_IF_NO_PI_EDGE","physical_spinor_assignment":"OPEN","identification_of_parity_classes_with_Q6_left_right_FANO_channels":"OPEN","pi_over_8_panel_increment":"NOT_ASSUMED_AND_NOT_DERIVED","Tribonacci_coupling":"OPEN"}
+      "epistemic":{"SO3_product_identity":"EXACT_TELESCOPING","principal_edge_spin_lift":"EXACT_FOR_NON_PI_EDGE_ROTATIONS","eight_panel_gray_cycle_spin_sign":"NUMERICALLY_AUDITED_AS_MINUS_ONE_WITH_NO_PI_BRANCH_ON_SAMPLED_PATH","four_panel_parity_cycle_spin_sign":"UNDEFINED_CANONICALLY_BECAUSE_ALL_EDGES_ARE_PI_ROTATIONS","physical_spinor_assignment":"OPEN","identification_of_parity_classes_with_Q6_left_right_FANO_channels":"OPEN","pi_over_8_panel_increment":"NOT_ASSUMED_AND_NOT_DERIVED","Tribonacci_coupling":"OPEN"}
     }
 
 def main():
