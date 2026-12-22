@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """T301-F: exact Fourier form of the Fano point-line intertwiner.
 
-Standard-library only. The calculation is exact in Q(zeta_42), with
+Standard-library only; exact rational arithmetic in Q(zeta_42), where
 Phi_42(X)=X^12+X^11-X^9-X^8+X^6-X^4-X^3+X+1.
-It separates the additive Singer C7 transform from the multiplicative C6 transform.
 """
 from fractions import Fraction
 from itertools import product
@@ -18,8 +17,7 @@ def add(a, b):
 
 
 def scale(a, c):
-    c = Fraction(c)
-    return tuple(c * x for x in a)
+    return tuple(Fraction(c) * x for x in a)
 
 
 def mul(a, b):
@@ -27,8 +25,7 @@ def mul(a, b):
     for i, x in enumerate(a):
         for j, y in enumerate(b):
             tmp[i + j] += x * y
-    # Phi_42 = X^12+X^11-X^9-X^8+X^6-X^4-X^3+X+1.
-    # Therefore X^12 = -X^11+X^9+X^8-X^6+X^4+X^3-X-1.
+    # X^12 = -X^11+X^9+X^8-X^6+X^4+X^3-X-1.
     replacement = {11: -1, 9: 1, 8: 1, 6: -1,
                    4: 1, 3: 1, 1: -1, 0: -1}
     for k in range(len(tmp) - 1, N - 1, -1):
@@ -97,12 +94,14 @@ def dot(x, y):
 
 
 def main():
-    # Build the Singer C7 point orbit and the contragredient line orbit.
     gl = [
         tuple(rows)
         for rows in product(range(8), repeat=3)
         if len({apply(tuple(rows), v) for v in range(8)}) == 8
     ]
+    assert len(gl) == 168
+
+    # Singer C7 point orbit and contragredient line orbit.
     A = (4, 5, 2)  # multiplication by u, u^3=u+1, on F_8
     Ait = transpose(inverse(A, gl))
     points, lines = [1], [1]
@@ -121,11 +120,11 @@ def main():
     assert all(sum(row) == 3 for row in M)
     assert all(sum(M[i][j] for i in range(7)) == 3 for j in range(7))
 
-    # Exact design identity M M^T = 2I + J.
+    # Fano design identity M M^T = 2I + J (diagonal 3, off-diagonal 1).
     for i in range(7):
         for j in range(7):
             lhs = sum(M[i][k] * M[j][k] for k in range(7))
-            assert lhs == (9 if i == j else 1)
+            assert lhs == (3 if i == j else 1)
 
     # Quadratic Gauss sum G(chi_7)=sum chi_7(a) zeta_7^a.
     squares = {1, 2, 4}
@@ -135,9 +134,7 @@ def main():
         G = add(G, scale(zpow(ZETA7, a), chi(a)))
     assert equal(mul(G, G), scale(ONE, -7))
 
-    # Additive Fourier eigenvalues:
-    # lambda_m = sum_{d in D} zeta_7^(m d)
-    #          = (-1 - chi_7(m) G(chi_7))/2, m != 0.
+    # Additive Fourier eigenvalues lambda_m=(-1-chi_7(m)G)/2.
     lam = {}
     for m in range(1, 7):
         value = ZERO
@@ -147,16 +144,13 @@ def main():
         assert equal(value, expected)
         lam[m] = value
 
-    # Multiplicative C6 Fourier basis. 3 generates F_7^*:
-    # 1,3,2,6,4,5. Character index a is
-    # v_a = sum_j zeta_6^(a j) e_(3^j).
-    # In this basis M v_a = -1/2 v_a - G/2 v_(a+3).
-    generator_orbit = [pow(3, j, 7) for j in range(6)]
-    assert generator_orbit == [1, 3, 2, 6, 4, 5]
+    # Multiplicative C6 Fourier transform; 3 generates F_7^*.
+    orbit = [pow(3, j, 7) for j in range(6)]
+    assert orbit == [1, 3, 2, 6, 4, 5]
     for a in range(6):
         for b in range(6):
             coefficient = ZERO
-            for j, m in enumerate(generator_orbit):
+            for j, m in enumerate(orbit):
                 coefficient = add(
                     coefficient,
                     mul(lam[m], zpow(ZETA6, (b - a) * j)),
@@ -168,12 +162,12 @@ def main():
             assert equal(coefficient, target), (a, b)
 
     print("T301-F exact Fourier intertwiner: PASS")
-    print("Fano difference set D = {3,5,6} in Singer coordinates")
-    print("G(chi_7)^2 = -7; lambda_m = (-1-chi_7(m)G)/2 for m != 0")
-    print("C6-character matrix: C[a,b] = -1/2 delta(a,b) - G/2 delta(b,a+3)")
-    print("Primitive order-6 labels a=1,5 couple respectively to a=4,2")
-    print("Normalized augmentation intertwiner: U = (M-(3/7)J)/sqrt(2)")
-    print("The order-6 Davenport-Heilbronn phase t_7 is not identified with G(chi_7).")
+    print("GL(3,2) order 168; Singer point/line coordinates and Fano design PASS")
+    print("G(chi_7)^2 = -7; all six additive Fourier eigenvalues PASS")
+    print("All 36 multiplicative C6 Fourier matrix entries PASS")
+    print("C[a,b] = -1/2 delta(a,b) - G/2 delta(b,a+3)")
+    print("Primitive order-6 labels a=1,5 couple to a=4,2 respectively")
+    print("t_7 remains distinct from the quadratic Gauss sum G(chi_7)")
 
 
 if __name__ == "__main__":
