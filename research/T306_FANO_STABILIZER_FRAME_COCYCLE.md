@@ -77,7 +77,8 @@ group action, here made completely explicit and finite.
 ## 4. Two channels and complementary frames
 
 Use an independent copy of the same construction on the second Fano
-factor. The lifted Q6 action on paired frame fibres is
+factor. The two base factors include zero, so their product is the full
+64-state Q6 base. The lifted action on paired frame fibres is
 \[
 (g_L,g_R):(u,v;R_L,R_R)\mapsto
 (g_Lu,g_Rv;\
