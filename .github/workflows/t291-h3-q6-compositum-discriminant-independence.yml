@@ -1,0 +1,22 @@
+name: T291 H3-Q6 discriminant class independence
+on:
+  push:
+    paths:
+      - "audits/t291_h3_q6_compositum_discriminant_independence.py"
+      - "tests/test_t291_h3_q6_compositum_discriminant_independence.py"
+      - ".github/workflows/t291-h3-q6-compositum-discriminant-independence.yml"
+  pull_request:
+    paths:
+      - "audits/t291_h3_q6_compositum_discriminant_independence.py"
+      - "tests/test_t291_h3_q6_compositum_discriminant_independence.py"
+jobs:
+  exact-compositum-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy
+      - run: python -m audits.t291_h3_q6_compositum_discriminant_independence
+      - run: python -m unittest tests.test_t291_h3_q6_compositum_discriminant_independence -v
