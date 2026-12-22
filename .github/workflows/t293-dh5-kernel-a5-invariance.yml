@@ -1,0 +1,29 @@
+name: T293 DH5 kernel A5-C2 invariance
+on:
+  push:
+    branches:
+      - research/t293-dh5-kernel-a5-invariance
+  pull_request:
+    branches:
+      - research/t291-exact-dh5-characteristic-polynomials
+    paths:
+      - audits/t293_dh5_kernel_a5_invariance.py
+      - tests/test_t293_dh5_kernel_a5_invariance.py
+      - research/T293_DH5_KERNEL_A5_C2_INVARIANCE.md
+      - .github/workflows/t293-dh5-kernel-a5-invariance.yml
+jobs:
+  exact-kernel-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy scipy sympy
+      - run: python -m audits.t293_dh5_kernel_a5_invariance > t293_dh5_kernel_a5_invariance.json
+      - run: python -m unittest tests.test_t293_dh5_kernel_a5_invariance -v
+      - run: python -m json.tool t293_dh5_kernel_a5_invariance.json > /dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: t293-dh5-kernel-a5-invariance
+          path: t293_dh5_kernel_a5_invariance.json
