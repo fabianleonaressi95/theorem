@@ -16,7 +16,9 @@ I2 = ((1, 0), (0, 1))
 I3 = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
 E1 = (1, 0, 0)
 BITS = (0, 1)
-POINTS = tuple(v for v in product(BITS, repeat=3) if v != (0, 0, 0))
+ZERO = (0, 0, 0)
+POINTS = tuple(v for v in product(BITS, repeat=3) if v != ZERO)
+ALL_POINTS = (ZERO,) + POINTS
 AFFINE_POINTS = tuple(product(BITS, repeat=2))
 TETRA_VERTICES = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
 HALF_TURN = (
@@ -171,18 +173,21 @@ def audit():
     # c(g,u)=rho(s(g.u)^(-1) g s(u)) is a normalized, state-dependent cocycle.
     cocycle = {}
     for g in group:
-        for u in POINTS:
-            gu = act(g, u)
-            h = mm2(mm2(section_inverse[gu], g), section[u])
-            assert h in hgroup
-            cocycle[(g, u)] = rho[h]
+        for u in ALL_POINTS:
+            if u == ZERO:
+                cocycle[(g, u)] = tuple(tuple(F(int(r == c)) for c in range(3)) for r in range(3))
+            else:
+                gu = act(g, u)
+                h = mm2(mm2(section_inverse[gu], g), section[u])
+                assert h in hgroup
+                cocycle[(g, u)] = rho[h]
 
     # Exhaustive cocycle identity for all 168^2 * 7 triples.
     cocycle_checks = 0
     for g1 in group:
         for g2 in group:
             g12 = mm2(g1, g2)
-            for u in POINTS:
+            for u in ALL_POINTS:
                 lhs = cocycle[(g12, u)]
                 rhs = matmul(cocycle[(g1, act(g2, u))],
                              cocycle[(g2, u)])
@@ -213,14 +218,14 @@ def audit():
     # Check tau A_(g,h) = A_(h,g) tau on all base states and identity frames.
     swap_checks = 0
     left_frames = {(g, u): matmul(cocycle[(g, u)], I3)
-                   for g in group for u in POINTS}
+                   for g in group for u in ALL_POINTS}
     right_frames = {(g, u): matmul(cocycle[(g, u)], HALF_TURN)
-                    for g in group for u in POINTS}
-    state_images = {(g, u): act(g, u) for g in group for u in POINTS}
+                    for g in group for u in ALL_POINTS}
+    state_images = {(g, u): act(g, u) for g in group for u in ALL_POINTS}
     for g in group:
         for h in group:
-            for u in POINTS:
-                for v in POINTS:
+            for u in ALL_POINTS:
+                for v in ALL_POINTS:
                     acted = (state_images[(g, u)], state_images[(h, v)],
                              left_frames[(g, u)], right_frames[(h, v)])
                     left = (acted[1], acted[0], acted[3], acted[2])
@@ -236,6 +241,8 @@ def audit():
         "exact": {
             "GL3_2_order": len(group),
             "nonzero_F2_3_points": len(POINTS),
+            "all_F2_3_points_including_origin": len(ALL_POINTS),
+            "origin_cocycle_extension": "trivial identity rotation",
             "point_stabilizer_order": len(hgroup),
             "point_stabilizer_isomorphic_to": "AGL(2,2) ~= S4",
             "local_SO3_image_order": len(set(rho.values())),
@@ -251,7 +258,7 @@ def audit():
             "isotropy_element": "h(g,u)=s(g.u)^(-1) g s(u) in Stab(e1)",
             "cocycle": "c(g,u)=rho(h(g,u)) in SO(3)",
             "law": "c(g1*g2,u)=c(g1,g2*u)c(g2,u)",
-            "two_channel_space": "Q6_nonzero x Q6_nonzero with independent cocycles",
+            "two_channel_space": "F2^3 x F2^3 = Q6 (64 states); origin fibres trivial, nonzero fibres use induced cocycle",
             "channel_swap_equivariance_checks": swap_checks,
             "channel_swap": "equivariant by using identical section and local representation",
             "complement": "R_minus=R_plus*diag(-1,-1,1), preserved by left cocycle transport"
