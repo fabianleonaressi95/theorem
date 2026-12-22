@@ -134,6 +134,7 @@ def soccerball_frank_burgers_se2_report(q=1.0, bulge_fraction=0.08,
     return {
         "status": "NUMERIC_SE2_DUAL_LOOP_AUDIT",
         "mesh": {"vertices": len(points), "triangles": len(triangles), "dual_links": len(rotations)//2},
+        "vertex_loop_count": len(loops),
         "convention": {
             "group_law": "(R2,b2)(R1,b1)=(R2 R1,b2+R2 b1)",
             "link_map": "source tangent coordinates to destination tangent coordinates",
