@@ -90,7 +90,9 @@ def lift_cycle(rotations,index,cycle):
         c=float(np.clip((np.trace(U)-1)/2,-1,1))
         angle=math.acos(c)
         angles.append(math.degrees(angle))
-        if abs(math.pi-angle)<1e-8: pi_edges+=1
+        # A 1e-6 rad tolerance absorbs ~1e-6 degree SO(3) trace noise near pi.
+        # At pi the shortest geodesic axis is genuinely non-unique.
+        if abs(math.pi-angle)<1e-6: pi_edges+=1
         product=qmul(product,q)
         so3_product=so3_product@U
     # product must be central because SO(3) cycle product telescopes to I.
