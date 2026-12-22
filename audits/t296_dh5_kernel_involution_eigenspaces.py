@@ -18,13 +18,32 @@ def audit():
     cert = t294_audit()
     elements, _index, _generators = exact_h3_group()
     _sylow, _perms, rho5 = sylow5_representation(elements)
+    induced_perm_by_element = {
+        g: tuple(p) for g, p in zip(elements, _perms)
+    }
     source = t279bis_audit()
     blocks = {row["C2_sign"]: sp.Matrix(row["DH_block_raw_integer_matrix"])
               for row in source["fourier_blocks"]}
 
     common = cert["blocks"][0]["nonidentity_generator"]
-    target = (tuple(common["A5_permutation_on_six_Sylow5_subgroups"]),
-              int(common["C2_bit"]))
+    c2_bit = int(common["C2_bit"])
+    if "A5_permutation_on_six_Sylow5_subgroups" in common:
+        # Newer T294 certificate records the induced six-point permutation.
+        target = (
+            tuple(common["A5_permutation_on_six_Sylow5_subgroups"]),
+            c2_bit,
+        )
+    else:
+        # Backward-compatible reconstruction from the ambient five-coordinate
+        # permutation. The six-point action is induced by conjugation on the
+        # six Sylow-5 subgroups and must not be confused with the 5-point input.
+        ambient = tuple(common["ambient_permutation_on_five_coordinates"])
+        ambient_element = (ambient, c2_bit)
+        if ambient_element not in induced_perm_by_element:
+            raise AssertionError(
+                "T294 ambient generator is absent from the H3 group enumeration"
+            )
+        target = (induced_perm_by_element[ambient_element], c2_bit)
     if target not in elements:
         raise AssertionError("T294 stabilizer generator not found in ambient group")
     idx = elements.index(target)
