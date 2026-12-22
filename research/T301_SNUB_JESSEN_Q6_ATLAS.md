@@ -116,12 +116,23 @@ Thus, **if both numbers are asserted to be the same local panel-twist angle in t
 =6.03243959961364^\\circ.
 \\]
 
-The present evidence does not establish that they are intended to be the same angle. The defensible interpretation is:
+The exact non-equality can be shown without relying on decimal rounding. If the two angles were equal, then
+\\[
+\\frac{\\tau-1}{\\tau+1}=\\tan(\\pi/8)=\\sqrt2-1
+\\quad\\Longrightarrow\\quad \\tau=1+\\sqrt2.
+\\]
+But substitution into the Tribonacci polynomial gives
+\\[
+(1+\\sqrt2)^3-(1+\\sqrt2)^2-(1+\\sqrt2)-1=2+2\\sqrt2\\ne0.
+\\]
+Hence \\(\\theta_{\\rm snub}\\ne\\pi/8\\) exactly, not merely numerically. A separate Jitterbug VE–icosahedron angle reported in the source audit is approximately \\(22.23875609^\\circ\\); it too must not be conflated with either value.
+
+The present evidence does not establish that the 22.5-degree source statement is intended to be the same angle. The defensible interpretation is:
 - \\(16.46756^\\circ\\): local parameter of the standard uniform snubification;
-- \\(22.5^\\circ\\): possible global rotation/phase half-step in an octagonal reference frame, **not yet proved**.
+- \\(22.5^\\circ\\): source-reported rotation whose axis and frame remain unspecified; interpreting it as an octagonal-frame half-step is a **hypothesis**, not a result.
 
 To resolve the discrepancy geometrically, the kinematic model must specify (i) the rotation axis, (ii) which rigid panel/body is rotated, (iii) the fixed reference frame, (iv) whether the angle is absolute or relative between adjacent panels, and (v) the initial and final panel orientations. Then compute the signed relative rotation from coordinates or hinge frames, rather than comparing labels called “twist”.
 
 Do not mix this snub angle with Stachel's \\(\\tau(t)\\) triangle-to-octahedral-face rotation or the constant hinge-panel angle \\(\\varphi\\) satisfying \\(\\cos\\varphi=-1/3\\). Those are separate observables. The Jessen right/reflex-right dihedrals are another separate family of angles.
 
-The new T301 regression records the two values and verifies their numerical separation. It does not choose a physical interpretation for the 22.5-degree source claim.
+The new T301 regression records the values and the exact algebraic obstruction to equality. It does not choose a physical interpretation for the 22.5-degree source claim.

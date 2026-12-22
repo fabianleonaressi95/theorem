@@ -59,7 +59,15 @@ class T301SnubJessenQ6AtlasTests(unittest.TestCase):
                                2 ** 0.5 - 1, places=14)
         self.assertFalse(a["same_angle_under_same_convention"])
         self.assertEqual(a["22_5_degree_kinematic_role"],
-                         "POSSIBLE_GLOBAL_OCTAGONAL_FRAME_HALF_STEP_NOT_YET_PROVED")
+                         "SOURCE_REPORTED_ROTATION_AXIS_AND_FRAME_UNSPECIFIED")
+        self.assertEqual(a["octagonal_half_step_interpretation"],
+                         "HYPOTHESIS_NOT_ESTABLISHED")
+        self.assertAlmostEqual(a["forced_tribonacci_cubic_residual"],
+                               2 + 2 * (2 ** 0.5), places=14)
+        self.assertAlmostEqual(a["forced_tau_if_angles_equal"],
+                               1 + 2 ** 0.5, places=14)
+        self.assertEqual(a["jitterbug_ve_icosahedron_angle_degrees_reported_separately"],
+                         22.23875609)
 
     def test_euler_helper(self):
         self.assertEqual(euler_characteristic((12, 30, 20)), 2)
