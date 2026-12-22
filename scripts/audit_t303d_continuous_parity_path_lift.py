@@ -8,8 +8,12 @@ signs are fixed by path lifting. This resolves branch flips along the sampled
 path, but does not create an intrinsic sign independent of the initial gauge.
 """
 from __future__ import annotations
-import itertools, json, math
+import itertools, json, math, sys
+from pathlib import Path
 import numpy as np
+ROOT=Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0,str(ROOT))
 from audits.jitterbug_panel_frames import build_panel_frame_field
 
 LABELS=list(itertools.product((1,-1),repeat=3))
