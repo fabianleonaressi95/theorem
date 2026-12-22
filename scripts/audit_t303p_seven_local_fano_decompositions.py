@@ -64,8 +64,6 @@ def audit():
                   for x in POINTS for y in POINTS if x!=y})
     # Each line is a 3-point projective line; there are exactly seven.
     assert len(lines)==7 and all(len(L)==3 for L in lines)
-    assert all(tuple(sorted(L))==tuple(sorted(image_line(g,BASE_LINE)))
-               for g in [] )  # empty structural guard; orbit checked below
     orbit={image_line(g,BASE_LINE) for g in G}
     assert orbit==set(lines)
 
