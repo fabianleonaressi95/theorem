@@ -28,6 +28,9 @@ class T303gTwoFanoCopiesTests(unittest.TestCase):
         self.assertTrue(self.e["exchange_conjugates_factors"])
         self.assertTrue(self.e["frame_complement_relation_exact"])
         self.assertEqual(self.e["frame_complement_half_turn"],"diag(-1,-1,1)")
+        self.assertEqual(self.e["frame_complement_spin_preimage_order"],4)
+        self.assertTrue(self.e["two_complements_lift_to_spin_minus_one"])
+        self.assertTrue(self.e["four_complements_lift_to_spin_plus_one"])
         self.assertEqual(self.report["epistemic"]["geometric_realization_of_arbitrary_independent_actions_by_continuous_panel_frames"],"OPEN")
 
 if __name__=="__main__":
