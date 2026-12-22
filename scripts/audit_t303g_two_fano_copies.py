@@ -71,6 +71,13 @@ def channel_incidence(p):
     return {"vertices":verts,"vertex_to_point":vertex_to_point,
             "edge_completion":edge_completion,"lines":local_lines}
 
+def quaternion_mul(a,b):
+    aw,ax,ay,az=a; bw,bx,by,bz=b
+    return (aw*bw-ax*bx-ay*by-az*bz,
+            aw*bx+ax*bw+ay*bz-az*by,
+            aw*by-ax*bz+ay*bw+az*bx,
+            aw*bz+ax*by-ay*bx+az*bw)
+
 def panel_frame_complement_certificate():
     """Exact ordered-triangle identity for epsilon and -epsilon panels.
 
@@ -98,7 +105,20 @@ def panel_frame_complement_certificate():
         y=cross(n,e); ym=cross(nm,em)
         assert ym==neg(y)
         checked.append((a,b,c))
+    # H=diag(-1,-1,1) is a pi rotation about the local z axis.
+    # q=(0,0,0,1) is one of its Spin(3) preimages.
+    q=(0,0,0,1)
+    q2=quaternion_mul(q,q)
+    q4=quaternion_mul(q2,q2)
+    assert q2==(-1,0,0,0) and q4==(1,0,0,0)
     return {"labels_checked":len(checked),
+            "spin_lift_quaternion":q,
+            "spin_lift_squared":q2,
+            "spin_lift_fourth_power":q4,
+            "half_turn_preimage_order":4,
+            "two_half_turns_give_spin_minus_one":True,
+            "four_half_turns_give_spin_plus_one":True,
+            "preimage_of_frame_complement_C2_is_C4":True,
             "opposite_panel_vertices_are_negated":True,
             "ordered_normal_is_complement_even":True,
             "first_and_second_frame_axes_reverse":True,
@@ -190,7 +210,10 @@ def audit():
         "channel_exchange_is_involution":True,
         "exchange_conjugates_factors":True,
         "frame_complement_relation_exact":True,
-        "frame_complement_half_turn":frame_relation["relative_frame_half_turn"]
+        "frame_complement_half_turn":frame_relation["relative_frame_half_turn"],
+        "frame_complement_spin_preimage_order":frame_relation["half_turn_preimage_order"],
+        "two_complements_lift_to_spin_minus_one":frame_relation["two_half_turns_give_spin_minus_one"],
+        "four_complements_lift_to_spin_plus_one":frame_relation["four_half_turns_give_spin_plus_one"]
       },
       "interpretation":{
         "intrinsic_incidence_model":"two tagged Fano planes; automorphism group GL(3,2)_plus x GL(3,2)_minus",
@@ -198,11 +221,13 @@ def audit():
         "coupling_stabilizer":"diagonal GL(3,2); diagonal S4 when the selected diagonal line is fixed",
         "independent_actions":"valid on the disjoint two-copy incidence structure, but they do not preserve the pointwise normal matching unless the two transformations agree",
         "channel_exchange":"the complement involution swaps the two copies and conjugates (g_plus,g_minus) to (g_minus,g_plus)",
-        "full_panel_frame_information":"complementary ordered panel frames differ by an exact pi half-turn about their common normal; the normal quotient forgets this in-plane orientation"
+        "full_panel_frame_information":"complementary ordered panel frames differ by an exact pi half-turn about their common normal; the normal quotient forgets this in-plane orientation",
+        "spin_cover_information":"a lift of this pi half-turn has order four: its square is the central -1 (360 degrees), and its fourth power is +1 (720 degrees)"
       },
       "epistemic":{
         "two_copy_Fano_incidence_from_parity_tetrahedra":"EXACT_FINITE_CERTIFICATE",
         "complementary_full_panel_frame_half_turn":"EXACT_SIGN_AND_CROSS_PRODUCT_CERTIFICATE",
+        "spin_lift_of_complement_half_turn":"EXACT_QUATERNION_CERTIFICATE",
         "independent_product_automorphism_action":"EXACT_FINITE_CERTIFICATE",
         "normal_matching_stabilizer":"EXACT_FINITE_CERTIFICATE",
         "geometric_realization_of_arbitrary_independent_actions_by_continuous_panel_frames":"OPEN",
