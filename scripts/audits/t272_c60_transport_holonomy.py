@@ -389,8 +389,6 @@ def audit() -> dict:
                and len(pent_results) == 12
                and all(s == 1.0 for s in z2_pent))
 
-    return {
-        "status": "PASS_C60_TRANSPORT_HOLONOMY" if (vertex_ok and pent_ok) else "FAIL",
     extra_ok = (spinor_ids["q_2pi_is_minus_identity"]
                 and spinor_ids["q_4pi_is_identity"]
                 and gauge_err_angle < 1e-9 and gauge_err_sign < 1e-9
