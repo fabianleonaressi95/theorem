@@ -134,6 +134,7 @@ Keep the existing distinctions:
 3. The first weighted coefficients are \(6\pi^6\) and \(6\bar\pi^6\).
 4. Their difference is exactly \(-2160i\sqrt3\ne0\).
 5. The included standard-library audit verifies all ring arithmetic and the norm-one shell exactly.
+6. The companion cyclotomic audit verifies the period-7 Fourier coefficients and Gauss-phase identity exactly in \\(\\mathbb Q(\\zeta_{42})\\).
 
 **STANDARD THEOREM**
 - Harmonic theta modularity gives weight 7, level 21, character \(\chi_{-3}\), and cuspidality for this degree-6 weight.
