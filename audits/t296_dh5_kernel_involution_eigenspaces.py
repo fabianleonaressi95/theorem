@@ -95,6 +95,7 @@ def audit():
         "task": "T296_DH5_KERNEL_INVOLUTION_EIGENSPACES",
         "ambient_group_order": len(elements),
         "common_stabilizer_generator": {
+            "A5_coordinate_permutation": list(target[0]),
             "ambient_permutation_on_five_coordinates": list(target[0]),
             "A5_permutation_on_six_Sylow5_subgroups": list(induced_perm_by_element[target]),
             "C2_bit": target[1],
