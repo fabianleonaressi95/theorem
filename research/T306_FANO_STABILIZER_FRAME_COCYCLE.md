@@ -5,7 +5,8 @@
 T305 established that the full group \(GL(3,2)\), of order 168, cannot
 embed faithfully in \(SO(3)\). T306 does not weaken that obstruction.
 Instead it constructs an exact state-dependent \(SO(3)\)-valued cocycle
-over the seven nonzero vectors of \(\mathbb F_2^3\).
+over all eight vectors of \(\mathbb F_2^3\): the origin has a trivial fibre,
+and the seven nonzero vectors carry the induced local cocycle.
 
 ## 1. The local stabilizer
 
@@ -49,7 +50,7 @@ point stabilizer, not a representation of all of \(GL(3,2)\).
 
 ## 3. Induced cocycle on the seven Fano points
 
-Choose a section \(s:\mathbb F_2^3\setminus\{0\}\to G\) such that
+Set \(c(g,0)=I\). On the seven-point orbit, choose a section \(s:\mathbb F_2^3\setminus\{0\}\to G\) such that
 \(s(u)e_1=u\), with \(s(e_1)=I\). For \(g\in G\) and \(u\ne0\), define
 \[
 h(g,u)=s(gu)^{-1}g\,s(u)\in H,
@@ -69,7 +70,7 @@ and hence
 \boxed{c(g_1g_2,u)=c(g_1,g_2u)c(g_2,u).}
 \]
 The audit checks this identity exhaustively for
-\(168^2\cdot7=197,568\) triples.
+\(168^2\cdot8=225,792\) triples.
 
 This is the standard section/isotropy construction for a transitive
 group action, here made completely explicit and finite.
@@ -110,7 +111,7 @@ rotation image.
 - **EXACT_FINITE_CERTIFICATE:** a faithful \(S_4\to SO(3)\) representation
   is explicitly constructed and verified.
 - **EXACT_FINITE_CERTIFICATE:** the induced cocycle identity holds for
-  all \(197,568\) group-pair/state triples.
+  all \(225,792\) group-pair/state triples.
 - **EXACT_FINITE_CERTIFICATE:** the complementary half-turn relation is
   compatible with left cocycle transport.
 - **NOT CLAIMED:** a faithful global homomorphism \(GL(3,2)\to SO(3)\);
