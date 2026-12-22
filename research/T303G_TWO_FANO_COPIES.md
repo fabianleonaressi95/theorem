@@ -37,6 +37,12 @@ Thus the oriented normal is unchanged, while the first in-plane axis and its rig
 \]
 This is an exact sign/cross-product identity for the ordered panel construction, not a sampled numerical observation. The normal quotient forgets this in-plane half-turn; the full frame retains it as the channel's relative orientation datum.
 
+The half-turn matrix is \(H=\operatorname{diag}(-1,-1,1)\). A unit-quaternion lift is \(q=(0,0,0,1)\), with scalar-first convention. Exact multiplication gives
+\[
+q^2=(-1,0,0,0),\qquad q^4=(1,0,0,0).
+\]
+Thus the complement half-turn has order two in \(SO(3)\), but either Spin lift has order four: two successive half-turns give the central Spin element \(-1\) (a 360-degree turn), and four give \(+1\) (720 degrees). Equivalently, the preimage of this \(C_2\) subgroup under \(Spin(3)\to SO(3)\) is \(C_4\), not \(C_2\times C_2\). This is an exact quaternion certificate for the frame-level involution; it is not a claim that the Jitterbug mechanism physically performs a spinor rotation.
+
 ## Independent automorphisms
 
 Each Fano plane has automorphism group \(GL(3,2)\), order 168. Since the two copies are separately tagged and no cross-channel identification is imposed in the incidence sum, the intrinsic automorphism group is
@@ -76,12 +82,13 @@ of order 56,448. The extra normal matching reduces the product subgroup to its d
 
 This gives an exact finite two-copy Fano incidence model and its independent product automorphism action. It resolves the apparent contradiction in T303f: the independent product is the automorphism group when the channels are treated as separate tagged incidence copies; the diagonal subgroup is what remains when one additionally requires preservation of the shared normal correspondence.
 
-It does **not** yet prove that every element of the independent product is realized by a continuous physical deformation or frame transformation of the actual Jitterbug mechanism. The present panel-frame field supplies the two tetrahedral sections, their normal matching, and an exact relative in-plane half-turn. This distinguishes the full frames even though the normals coincide; arbitrary independent continuous realizability remains open.
+It does **not** yet prove that every element of the independent product is realized by a continuous physical deformation or frame transformation of the actual Jitterbug mechanism. The present panel-frame field supplies the two tetrahedral sections, their normal matching, and an exact relative in-plane half-turn whose Spin lift has order four. This distinguishes the full frames even though the normals coincide; arbitrary independent continuous realizability remains open.
 
 ## Epistemic status
 
 - **EXACT_FINITE_CERTIFICATE:** each parity tetrahedron plus its opposite-edge completion gives one full Fano plane.
 - **EXACT_SIGN_AND_CROSS_PRODUCT_CERTIFICATE:** complementary ordered panel frames differ by the exact half-turn diag(-1,-1,1) about their common normal.
+- **EXACT_QUATERNION_CERTIFICATE:** a Spin lift of that half-turn squares to -1 and has fourth power +1; the lifted complement has order four.
 - **EXACT_FINITE_CERTIFICATE:** the tagged two-copy incidence sum has 14 points and 14 lines.
 - **EXACT_FINITE_CERTIFICATE:** independent \(GL(3,2)_+\times GL(3,2)_-\) action, order 28,224.
 - **EXACT_FINITE_CERTIFICATE:** the shared normal matching has diagonal stabilizer, order 168 (or diagonal \(S_4\), order 24, in the fixed-line chart).
