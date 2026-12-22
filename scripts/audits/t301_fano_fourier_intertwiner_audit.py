@@ -9,7 +9,7 @@ from itertools import product
 
 N = 12
 ZERO = tuple(Fraction(0) for _ in range(N))
-ONE = (Fraction(1),) + tuple(Fraction(0) for _ in range(N))
+ONE = (Fraction(1),) + tuple(Fraction(0) for _ in range(N - 1))
 
 
 def add(a, b):
@@ -25,7 +25,6 @@ def mul(a, b):
     for i, x in enumerate(a):
         for j, y in enumerate(b):
             tmp[i + j] += x * y
-    # X^12 = -X^11+X^9+X^8-X^6+X^4+X^3-X-1.
     replacement = {11: -1, 9: 1, 8: 1, 6: -1,
                    4: 1, 3: 1, 1: -1, 0: -1}
     for k in range(len(tmp) - 1, N - 1, -1):
@@ -101,8 +100,7 @@ def main():
     ]
     assert len(gl) == 168
 
-    # Singer C7 point orbit and contragredient line orbit.
-    A = (4, 5, 2)  # multiplication by u, u^3=u+1, on F_8
+    A = (4, 5, 2)
     Ait = transpose(inverse(A, gl))
     points, lines = [1], [1]
     for _ in range(6):
@@ -120,13 +118,11 @@ def main():
     assert all(sum(row) == 3 for row in M)
     assert all(sum(M[i][j] for i in range(7)) == 3 for j in range(7))
 
-    # Fano design identity M M^T = 2I + J (diagonal 3, off-diagonal 1).
     for i in range(7):
         for j in range(7):
             lhs = sum(M[i][k] * M[j][k] for k in range(7))
             assert lhs == (3 if i == j else 1)
 
-    # Quadratic Gauss sum G(chi_7)=sum chi_7(a) zeta_7^a.
     squares = {1, 2, 4}
     chi = lambda a: 1 if a in squares else -1
     G = ZERO
@@ -134,7 +130,6 @@ def main():
         G = add(G, scale(zpow(ZETA7, a), chi(a)))
     assert equal(mul(G, G), scale(ONE, -7))
 
-    # Additive Fourier eigenvalues lambda_m=(-1-chi_7(m)G)/2.
     lam = {}
     for m in range(1, 7):
         value = ZERO
@@ -144,7 +139,6 @@ def main():
         assert equal(value, expected)
         lam[m] = value
 
-    # Multiplicative C6 Fourier transform; 3 generates F_7^*.
     orbit = [pow(3, j, 7) for j in range(6)]
     assert orbit == [1, 3, 2, 6, 4, 5]
     for a in range(6):
