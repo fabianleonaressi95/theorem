@@ -63,3 +63,11 @@ The audit uses only the Python standard library. It enumerates the 168 elements 
 ## Literature context
 
 The standard vector model of the Fano plane uses the seven nonzero vectors of F2^3, with the line through distinct u,v equal to {u,v,u+v}. The line stabilizer is an order-24 subgroup isomorphic to S4. These classical facts support the ambient incidence/group model; the explicit parity-tetrahedron charts and the finite intertwiner audit above are project-specific computations, not claims attributed to the literature.
+
+
+## References
+
+- The Fano plane vector model, with points the seven nonzero vectors of F2^3 and lines {u,v,u+v}, is standard; see Jeremy L. Martin, *Lecture Notes on Algebraic Combinatorics*, section on finite projective planes: https://jlmartin.ku.edu/CombinatoricsNotes.pdf
+- The order-24 line stabilizer isomorphic to S4 is also described in the Cambridge finite-group/Fano-plane exercise solution: https://ourbigbook.com/codex/past-exam-of-the-mathematics-course-of-the-university-of-cambridge/2010/iii/paper-4/3/ii/solution/-/source
+
+These references support the classical Fano model and stabilizer fact. The chart, edge-pairing, and equivariance certificate in T303e are independently enumerated in the repository audit.
