@@ -115,12 +115,23 @@ def audit():
 
     # Channel exchange swaps the two factors and preserves the normal match.
     # Algebraically tau (g+,g-) tau = (g-,g+).
+    def act_pair(pair, tagged_point):
+        gl,gr=pair
+        channel,x=tagged_point
+        return (channel,mat_vec(gl if channel=="plus" else gr,x))
+    def swap(tagged_point):
+        channel,x=tagged_point
+        return ("minus" if channel=="plus" else "plus",x)
     exchange_checks=0
     for a in G:
         for b in G:
-            lhs=(b,a)  # conjugation by the copy-swap involution
-            rhs=(b,a)
-            assert lhs==rhs
+            pair=(a,b)
+            swapped_pair=(b,a)
+            for point in tagged_points:
+                # tau o rho(a,b) o tau = rho(b,a), checked on all 14 points.
+                lhs=swap(act_pair(pair,swap(point)))
+                rhs=act_pair(swapped_pair,point)
+                assert lhs==rhs
             exchange_checks+=1
     assert exchange_checks==28224
 
