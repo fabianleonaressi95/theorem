@@ -51,12 +51,9 @@ def flat_boundary_compatibility_report(levels=(1, 2, 3)):
         interior_edges = []
         for edge_index, (p, q, _direction) in enumerate(complex_.edges):
             # Both endpoints must lie strictly inside the open cube.
-            # Transverse-only testing incorrectly includes edges touching a face.
+            # This excludes every edge incident to the boundary.
             is_interior = all(
                 0 < p[k] < n and 0 < q[k] < n for k in range(6)
-        for edge_index, (p, _q, direction) in enumerate(complex_.edges):
-            is_interior = all(
-                0 < p[k] < n for k in range(6) if k != direction
             )
             (interior_edges if is_interior else boundary_edges).append(edge_index)
 
