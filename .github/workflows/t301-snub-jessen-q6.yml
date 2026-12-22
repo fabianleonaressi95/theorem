@@ -1,0 +1,39 @@
+name: T301 snub Jessen Q6 atlas audit
+# Includes exact algebraic non-equality regression for the 22.5-degree claim.
+# Run after the syntax correction in the audit dictionary.
+# Includes explicit forced-root residual evaluation.
+# Regression semantics synchronized with source-frame uncertainty.
+
+on:
+  push:
+    paths:
+      - 'audits/t276e_stachel_quadratic_audit.py'
+      - 'scripts/audit_t301_snub_jessen_q6_atlas.py'
+      - 'tests/test_t301_snub_jessen_q6_atlas.py'
+      - 'research/T301_SNUB_JESSEN_Q6_ATLAS.json'
+      - 'research/T301_SNUB_JESSEN_Q6_ATLAS.md'
+      - '.github/workflows/t301-snub-jessen-q6.yml'
+  pull_request:
+    paths:
+      - 'audits/t276e_stachel_quadratic_audit.py'
+      - 'scripts/audit_t301_snub_jessen_q6_atlas.py'
+      - 'tests/test_t301_snub_jessen_q6_atlas.py'
+      - 'research/T301_SNUB_JESSEN_Q6_ATLAS.json'
+      - 'research/T301_SNUB_JESSEN_Q6_ATLAS.md'
+      - '.github/workflows/t301-snub-jessen-q6.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  t301:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest tests.test_t301_snub_jessen_q6_atlas -v
+      - run: python scripts/audit_t301_snub_jessen_q6_atlas.py

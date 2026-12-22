@@ -1,0 +1,22 @@
+name: T212 exact torus Lefschetz
+on:
+  push:
+    branches:
+      - research/t276s-gap-t225-equivariant-homology
+  pull_request:
+    paths:
+      - "scripts/audits/t212_exact_torus_lefschetz.py"
+      - "tests/test_t212_exact_torus_lefschetz.py"
+      - ".github/workflows/t212-exact-torus-lefschetz.yml"
+jobs:
+  exact-torus-lefschetz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact integer Lefschetz certificates
+        run: |
+          python -m unittest tests.test_t212_exact_torus_lefschetz -v
+          python scripts/audits/t212_exact_torus_lefschetz.py

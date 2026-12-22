@@ -38,6 +38,22 @@ class T272TransportHolonomyTest(unittest.TestCase):
         self.assertTrue(ep["z2_monodromy_absent_locally"].startswith("NUMERIC"))
         self.assertEqual(ep["burgers_circuits"], "OPEN (T273+)")
 
+        self.assertIn("no nontrivial Z2", ep["intrinsic_mobius_structure"])
+        self.assertTrue(ep["z2_monodromy_absent_locally"].startswith("NUMERIC"))
+        self.assertEqual(ep["burgers_circuits"], "OPEN (T273+)")
+
+    def test_t272r_spinor_identities(self):
+        s = self.result["t272r_revision"]["spinor_identities"]
+        self.assertTrue(s["q_2pi_is_minus_identity"])
+        self.assertTrue(s["q_4pi_is_identity"])
+
+    def test_t272r_gauge_and_inverse(self):
+        r = self.result["t272r_revision"]
+        self.assertEqual(r["gauge_covariance"]["max_angle_drift_under_basepoint_shift"], 0.0)
+        self.assertEqual(r["gauge_covariance"]["max_z2_sign_drift"], 0.0)
+        self.assertLess(r["inverse_circuit"]["so3_inverse_err"], 1e-9)
+        self.assertLess(r["inverse_circuit"]["su2_inverse_err"], 1e-9)
+
 
 if __name__ == "__main__":
     unittest.main()

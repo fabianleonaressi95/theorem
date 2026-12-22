@@ -1,0 +1,24 @@
+name: Q6 Spin(4) C3xC3 restriction audit
+
+on:
+  push:
+    paths:
+      - "audits/q6_spin4_c3x3_restriction.py"
+      - "tests/test_q6_spin4_c3x3_restriction.py"
+      - ".github/workflows/q6-spin4-c3x3-restriction.yml"
+  pull_request:
+    paths:
+      - "audits/q6_spin4_c3x3_restriction.py"
+      - "tests/test_q6_spin4_c3x3_restriction.py"
+      - ".github/workflows/q6-spin4-c3x3-restriction.yml"
+
+jobs:
+  exact-restriction-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python audits/q6_spin4_c3x3_restriction.py
+      - run: python -m unittest discover -s tests -p "test_q6_spin4_c3x3_restriction.py" -v

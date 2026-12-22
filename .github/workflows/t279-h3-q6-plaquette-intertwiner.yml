@@ -1,0 +1,29 @@
+name: T279 H3 Q6 regular plaquette intertwiner
+
+on:
+  push:
+    paths:
+      - "audits/t279_h3_q6_plaquette_intertwiner.py"
+      - "tests/test_t279_h3_q6_plaquette_intertwiner.py"
+      - "research/T279_H3_Q6_REGULAR_PLAQUETTE_INTERTWINER.md"
+      - ".github/workflows/t279-h3-q6-plaquette-intertwiner.yml"
+  pull_request:
+    paths:
+      - "audits/t279_h3_q6_plaquette_intertwiner.py"
+      - "tests/test_t279_h3_q6_plaquette_intertwiner.py"
+      - "research/T279_H3_Q6_REGULAR_PLAQUETTE_INTERTWINER.md"
+      - ".github/workflows/t279-h3-q6-plaquette-intertwiner.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact H3-Q6 intertwiner audit
+        run: python -m audits.t279_h3_q6_plaquette_intertwiner
+      - name: Run regression tests
+        run: python -m unittest tests.test_t279_h3_q6_plaquette_intertwiner -v

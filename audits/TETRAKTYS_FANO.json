@@ -163,5 +163,230 @@
     "zeckendorf": "coding layer, independent of the geometry; needs an explicit state->integer map",
     "zernike": "optical mode basis; PR #1346 showed 7 modes is not a natural truncation",
     "leibniz": "d(ab)=a db + b da IS the product rule underlying the tensor decomposition C[T]^2 = (2*1+V6) (x) (2*1+V6): the 49 mixed sector is literally the Leibniz cross-term structure -- this link survives independent of the Tetraktys"
+  },
+  "fano_q6_hilbert_extension": {
+    "audit_name": "Vesica-Tetraktys-Fano-Q6 Hilbert representation audit",
+    "epistemic_status": {
+      "T1_fano_incidence": "EXACT",
+      "T2_three_qubit_operator_representation": "EXACT",
+      "T3_two_fano_sectors_in_Q6": "EXACT",
+      "vesica_to_tetraktys_geometric_derivation": "OPEN",
+      "classical_T4_tetraktys_lattice_contains_fano": "REFUTED by existing exhaustive audit",
+      "physical_interpretation_PSU_AntiTwin": "CONDITIONAL / OPEN"
+    },
+    "T1": {
+      "status": "EXACT",
+      "field": "F_2",
+      "points_nonzero_vectors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "lines_as_xor_triples": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          4,
+          5
+        ],
+        [
+          1,
+          6,
+          7
+        ],
+        [
+          2,
+          4,
+          6
+        ],
+        [
+          2,
+          5,
+          7
+        ],
+        [
+          3,
+          4,
+          7
+        ],
+        [
+          3,
+          5,
+          6
+        ]
+      ],
+      "point_count": 7,
+      "line_count": 7,
+      "points_per_line": 3,
+      "lines_per_point": 3,
+      "each_pair_on_exactly_one_line": true
+    },
+    "T2": {
+      "status": "EXACT",
+      "hilbert_space": "C^8 = (C^2) tensor 3",
+      "operator_family": "P_x = tensor_j Z^(x_j), x in F_2^3",
+      "operator_properties": [
+        "Hermitian",
+        "unitary",
+        "pairwise commuting"
+      ],
+      "multiplication_law": "P_x P_y = P_(x+y)",
+      "fano_line_identity": "P_a P_b P_(a+b) = I",
+      "multiplication_checks": 64,
+      "fano_line_product_checks": 7,
+      "hilbert_schmidt_orthogonality_checks": 64,
+      "hilbert_schmidt_rule": "Tr(P_x^* P_y) = 8 delta_(x,y)",
+      "warning": "This is a commuting diagonal operator representation of the F_2^3 group law and Fano line triples; it is not ordinary complex projective collinearity."
+    },
+    "T3": {
+      "status": "EXACT",
+      "binary_label_space": "F_2^3 direct_sum F_2^3",
+      "hilbert_space": "C^64 = (C^2) tensor 6",
+      "partition": {
+        "zero": 1,
+        "left_fano_nonzero": 7,
+        "right_fano_nonzero": 7,
+        "mixed": 49
+      },
+      "partition_total": 64,
+      "left_family": "P_(x,0) = Z^x tensor I^tensor3",
+      "right_family": "P_(0,y) = I^tensor3 tensor Z^y",
+      "cross_commutation_checks": 64,
+      "left_fano_line_product_checks": 7,
+      "right_fano_line_product_checks": 7,
+      "full_diagonal_character_hs_checks": 4096,
+      "full_family_hilbert_schmidt_rule": "Tr(P_(x,y)^* P_(x',y')) = 64 delta_(x,x') delta_(y,y')",
+      "scope_warning": "The 64 operators span the diagonal algebra on C^64, not the full 4096-dimensional matrix algebra M_64(C). The 49 mixed labels are tensor-product/cross-sector labels, not a third Fano plane."
+    },
+    "interpretation_boundary": "T1-T3 prove finite algebraic/operator representations. They do not prove that Vesica geometry generates the Tetraktys, that the classical Tetraktys lattice contains Fano incidence, or that the construction is a physical model."
+  },
+  "fano_q6_gap_representation_bridge": {
+    "status": "EXACT_FINITE_CHECKS_PASS",
+    "GL3_2_order": 168,
+    "direct_product_order": 28224,
+    "fano_line_preservation_checks": 1176,
+    "pauli_conjugation_identity": "U_A P_x U_A^-1 = P_(A^-T x)",
+    "pauli_conjugation_exponent_checks": 10752,
+    "q6_label_orbits": [
+      1,
+      7,
+      7,
+      49
+    ],
+    "mixed_sector_tensor_expansion": "(1 + A6_L) tensor (1 + A6_R) = 1 + A6_L + A6_R + (A6_L tensor A6_R)",
+    "mixed_sector_dimensions": [
+      1,
+      6,
+      6,
+      36
+    ],
+    "full_permutation_module_profile": [
+      1,
+      1,
+      1,
+      1,
+      6,
+      6,
+      6,
+      6,
+      36
+    ],
+    "orbit_constant_submodule_dimension": 4,
+    "quotient_profile": [
+      6,
+      6,
+      6,
+      6,
+      36
+    ],
+    "quotient_dimension": 60,
+    "prior_gap_composition_factor_profile": {
+      "dimension_3_absolute_simple_factors": 8,
+      "dimension_9_absolute_simple_factors": 4,
+      "total": 60
+    },
+    "interpretation": "The Pauli-character permutation module over C, reduced modulo 2 at the level of its permutation matrices, is the GAP permutation module R64. The 36D tensor block is the tensor product of the two 6D augmentation modules.",
+    "limitations": [
+      "This finite audit script does not rerun MeatAxe or verify the archived 36x36 intertwiner matrix equations.",
+      "A fully self-contained, pinned GAP/MeatAxe replay bundle with all module constructors and source checksums remains open.",
+      "No derivation from classical Vesica/Tetraktys geometry and no physical PSU/Anti-Twin claim is established."
+    ],
+    "replay": "python3 scripts/audits/q6_fano_pauli_gap_bridge.py",
+    "nine_dimensional_tensor_identification": {
+      "status": "RECORDED_GAP_HOM_ISOMORPHISM_CHECKS",
+      "candidate_order": [
+        "natL tensor natR",
+        "natL tensor dualR",
+        "dualL tensor natR",
+        "dualL tensor dualR"
+      ],
+      "hom_dimension_matrix": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "isomorphism_checks": [
+        [
+          1,
+          4,
+          9,
+          true
+        ],
+        [
+          2,
+          2,
+          9,
+          true
+        ],
+        [
+          3,
+          3,
+          9,
+          true
+        ],
+        [
+          4,
+          1,
+          9,
+          true
+        ]
+      ],
+      "factor_identifications": [
+        "dualL tensor dualR",
+        "natL tensor dualR",
+        "dualL tensor natR",
+        "natL tensor natR"
+      ],
+      "interpretation": "All four 9D composition factors are absolutely irreducible and are matched to the four natural/dual tensor products. These are composition factors, not a semisimple direct-sum decomposition."
+    }
   }
 }

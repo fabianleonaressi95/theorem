@@ -1,0 +1,28 @@
+name: Fibonacci radial crowns
+
+on:
+  pull_request:
+    paths:
+      - "research/fibonacci_radial_crowns/**"
+      - "collaborations/pellis/07_fibonacci_concentric_spherical_crowns.md"
+      - "tests/test_fibonacci_radial_operator.py"
+      - ".github/workflows/fibonacci-radial-crowns.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fibonacci-radial-crowns:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run focused unit tests
+        run: python -m unittest tests.test_fibonacci_radial_operator -v
+      - name: Generate and validate finite audit
+        run: |
+          python -m research.fibonacci_radial_crowns.fibonacci_radial_operator --count 8 > /tmp/fibonacci-crowns.json
+          python -m json.tool /tmp/fibonacci-crowns.json > /dev/null

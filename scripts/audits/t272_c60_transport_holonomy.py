@@ -223,6 +223,18 @@ def _pentagon_circuit(P, faces, face_kind, edge_faces, coords, normals):
     return crossings, H
 
 
+def _q_exp(axis, angle):
+    """Unit quaternion for rotation by `angle` about unit `axis`.
+
+    Convention: q(theta) = cos(theta/2) + n sin(theta/2); its SO(3)
+    projection is rotation by theta. Hence q(2pi) = -1, q(4pi) = +1.
+    """
+    axis = np.asarray(axis, float)
+    axis = axis / np.linalg.norm(axis)
+    return np.array([math.cos(angle / 2),
+                     *(axis * math.sin(angle / 2))])
+
+
 def _canonical_lift_sign(H, qprod):
     """Sign of qprod relative to canonical SU(2) lift of SO(3) element H.
 
@@ -295,6 +307,82 @@ def audit() -> dict:
                              "su2_sign": sgn,
                              "su2_rotation_deg": math.degrees(su2_ang)})
 
+    # ---- T272-R: spinor identities, intrinsic U(1) holonomy, inverse ----
+    ax = np.array([0.3, 0.5, 0.8]); ax /= np.linalg.norm(ax)
+    q2pi = _q_exp(ax, 2 * math.pi)
+    q4pi = _q_exp(ax, 4 * math.pi)
+    spinor_ids = {
+        "q_2pi": [float(x) for x in q2pi],
+        "q_2pi_is_minus_identity": bool(np.allclose(q2pi, [-1, 0, 0, 0], atol=1e-12)),
+        "q_4pi": [float(x) for x in q4pi],
+        "q_4pi_is_identity": bool(np.allclose(q4pi, [1, 0, 0, 0], atol=1e-12)),
+    }
+
+    def _u1_sum(crossings):
+        """Intrinsic Spin(2)/U(1) holonomy: sum of signed dihedral turn
+        angles (framing-independent abelian connection)."""
+        tot = 0.0
+        for e, fa, fb in crossings:
+            # orient the edge by the boundary direction of face fa
+            f = faces[fa]
+            axis = None
+            for i in range(len(f)):
+                if tuple(sorted((f[i], f[(i + 1) % len(f)]))) == e:
+                    axis = coords[f[(i + 1) % len(f)]] - coords[f[i]]
+                    break
+            axis = axis / np.linalg.norm(axis)
+            na, nb = normals[fa], normals[fb]
+            tot += math.atan2(float(np.dot(np.cross(na, nb), axis)),
+                              float(np.clip(na @ nb, -1, 1)))
+        return tot
+
+    # NOTE: a naive sum of signed dihedral angles does NOT telescope to
+    # the deficit (the SO(2) structure group acts in each face's own
+    # tangent frame; transition angles are not commensurable scalars).
+    # The framing-independent certified invariant is the SO(3)
+    # conjugacy class angle = enclosed curvature. Recorded below as
+    # exploratory data only.
+    u1_vertex_sums = []
+    u1_pent_sums = []
+    for v in range(60):
+        cr = _vertex_circuit(v, faces, edge_faces, coords, normals)
+        u1_vertex_sums.append(_u1_sum(cr))
+    for fi, f in enumerate(faces):
+        if face_kind[fi] != "pentagon":
+            continue
+        cr, _ = _pentagon_circuit(f, faces, face_kind, edge_faces,
+                                  coords, normals)
+        u1_pent_sums.append(_u1_sum(cr))
+
+    # gauge covariance: cyclic shift of the basepoint inside the circuit
+    # must give a conjugate SO(3) element -> same angle, same Z2 sign
+    gauge_err_angle = 0.0
+    gauge_err_sign = 0.0
+    for v in (0, 1, 2):
+        cr = _vertex_circuit(v, faces, edge_faces, coords, normals)
+        H0, q0, _ = _transport(coords, edge_faces, normals, cr)
+        a0, _ = _rot_angle_axis(H0)
+        s0, _, _ = _canonical_lift_sign(H0, q0)
+        for shift in range(1, len(cr)):
+            cr2 = cr[shift:] + cr[:shift]
+            H2, q2, _ = _transport(coords, edge_faces, normals, cr2)
+            a2, _ = _rot_angle_axis(H2)
+            s2, _, _ = _canonical_lift_sign(H2, q2)
+            gauge_err_angle = max(gauge_err_angle, abs(a0 - a2))
+            gauge_err_sign = max(gauge_err_sign, abs(s0 - s2))
+
+    # inverse-circuit consistency: reversed crossings -> inverse holonomy
+    v0_cross = _vertex_circuit(0, faces, edge_faces, coords, normals)
+    inv_cross = [(e, fb, fa) for e, fa, fb in v0_cross[::-1]]
+    Hf, qf, _ = _transport(coords, edge_faces, normals, v0_cross)
+    Hi, qi, _ = _transport(coords, edge_faces, normals, inv_cross)
+    inv_err = float(np.abs(Hi - Hf.T).max())
+    qf_n = qf / np.linalg.norm(qf)
+    qi_n = qi / np.linalg.norm(qi)
+    qinv = np.array([qf_n[0], -qf_n[1], -qf_n[2], -qf_n[3]])
+    inv_q_err = min(float(np.linalg.norm(qi_n - qinv)),
+                    float(np.linalg.norm(qi_n + qinv)))
+
     vertex_ok = (max_ang_err < 1e-6
                  and all(s == 1.0 for s in z2_vertex))
     pent_ok = (max_p_ang < 1e-6
@@ -303,6 +391,34 @@ def audit() -> dict:
 
     return {
         "status": "PASS_C60_TRANSPORT_HOLONOMY" if (vertex_ok and pent_ok) else "FAIL",
+    extra_ok = (spinor_ids["q_2pi_is_minus_identity"]
+                and spinor_ids["q_4pi_is_identity"]
+                and gauge_err_angle < 1e-9 and gauge_err_sign < 1e-9
+                and inv_err < 1e-9 and inv_q_err < 1e-9)
+
+    return {
+        "status": ("PASS_C60_TRANSPORT_HOLONOMY"
+                   if (vertex_ok and pent_ok and extra_ok) else "FAIL"),
+        "t272r_revision": {
+            "spinor_identities": spinor_ids,
+            "intrinsic_u1_note": ("naive dihedral-angle sums do NOT give "
+                                  "the deficit; the abelian Spin(2) "
+                                  "connection lives in per-face tangent "
+                                  "frames. Canonical invariant certified: "
+                                  "SO(3) conjugacy-class angle"),
+            "u1_turn_angle_sums_exploratory": {
+                "vertex_range": [min(u1_vertex_sums), max(u1_vertex_sums)],
+                "pentagon_range": [min(u1_pent_sums), max(u1_pent_sums)],
+            },
+            "gauge_covariance": {
+                "max_angle_drift_under_basepoint_shift": gauge_err_angle,
+                "max_z2_sign_drift": gauge_err_sign,
+            },
+            "inverse_circuit": {
+                "so3_inverse_err": inv_err,
+                "su2_inverse_err": inv_q_err,
+            },
+        },
         "vertex_circuits": {
             "count": 60,
             "expected_holonomy": "rotation by pi/15 (12 deg); axis framing-dependent",
@@ -340,6 +456,19 @@ def audit() -> dict:
                                        "full 4*pi curvature would give SU(2) "
                                        "element -I (the 720-degree sign); no "
                                        "such circuit is built here"),
+                                  "pi/15 or pi/3 -> sign +1 everywhere; "
+                                  "corrected: 4*pi curvature gives SU(2) "
+                                  "+1 (spinor returns), -1 requires "
+                                  "2*pi mod 4*pi enclosed"),
+            "mobius_on_c60": ("no nontrivial Z2 lift detected on the tested "
+                              "local circuits under the chosen discrete "
+                              "transport; global circuits and nonorientable "
+                              "extensions remain OPEN"),
+            "global_spinor_sign": ("loop enclosing 2*pi curvature -> SU(2) "
+                                   "-1; loop enclosing 4*pi (e.g. the whole "
+                                   "C60 sphere) -> SU(2) +1; total C60 "
+                                   "curvature 4*pi is therefore NOT a -I "
+                                   "holonomy"),
         },
         "epistemic_status": {
             "edge_transport_model": "NUMERIC_MODEL (standard polyhedral "
@@ -350,6 +479,8 @@ def audit() -> dict:
             "su2_lift_signs": "NUMERIC_CERTIFICATE",
             "z2_monodromy_absent_locally": "NUMERIC_CERTIFICATE",
             "intrinsic_mobius_structure": "REFUTED",
+            "intrinsic_mobius_structure": ("no nontrivial Z2 lift on tested "
+                                           "local circuits (narrow result)"),
             "burgers_circuits": "OPEN (T273+)",
         },
         "dependencies": ["#1608 T269", "#1610 T271", "#1605 T266"],
