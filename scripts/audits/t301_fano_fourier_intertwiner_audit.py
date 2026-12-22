@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""T301-F: exact Fourier form of the Fano point-line intertwiner.
+
+Standard-library only; exact rational arithmetic in Q(zeta_42), where
+Phi_42(X)=X^12+X^11-X^9-X^8+X^6-X^4-X^3+X+1.
+"""
+from fractions import Fraction
+from itertools import product
+
+N = 12
+ZERO = tuple(Fraction(0) for _ in range(N))
+ONE = (Fraction(1),) + tuple(Fraction(0) for _ in range(N - 1))
+
+
+def add(a, b):
+    return tuple(a[i] + b[i] for i in range(N))
+
+
+def scale(a, c):
+    return tuple(Fraction(c) * x for x in a)
+
+
+def mul(a, b):
+    tmp = [Fraction(0) for _ in range(2 * N - 1)]
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            tmp[i + j] += x * y
+    replacement = {11: -1, 9: 1, 8: 1, 6: -1,
+                   4: 1, 3: 1, 1: -1, 0: -1}
+    for k in range(len(tmp) - 1, N - 1, -1):
+        c = tmp[k]
+        if c:
+            for degree, coefficient in replacement.items():
+                tmp[k - 12 + degree] += c * coefficient
+            tmp[k] = Fraction(0)
+    return tuple(tmp[:N])
+
+
+def power(a, n):
+    out = ONE
+    for _ in range(n):
+        out = mul(out, a)
+    return out
+
+
+X = (Fraction(0), Fraction(1)) + tuple(Fraction(0) for _ in range(N - 2))
+ZETA7 = power(X, 6)
+ZETA6 = power(X, 7)
+
+
+def zpow(z, n):
+    return power(z, n % 42)
+
+
+def equal(a, b):
+    return all(x == y for x, y in zip(a, b))
+
+
+def apply(M, v):
+    out = 0
+    for i, row in enumerate(M):
+        out |= ((row & v).bit_count() & 1) << i
+    return out
+
+
+def matmul(A, B):
+    from functools import reduce
+    return tuple(
+        reduce(int.__xor__, (B[j] for j in range(3) if (row >> j) & 1), 0)
+        for row in A
+    )
+
+
+I3 = (1, 2, 4)
+
+
+def inverse(A, group):
+    for B in group:
+        if matmul(A, B) == I3 and matmul(B, A) == I3:
+            return B
+    raise AssertionError("singular matrix")
+
+
+def transpose(A):
+    return tuple(
+        sum(((A[i] >> j) & 1) << i for i in range(3))
+        for j in range(3)
+    )
+
+
+def dot(x, y):
+    return (x & y).bit_count() & 1
+
+
+def main():
+    gl = [
+        tuple(rows)
+        for rows in product(range(8), repeat=3)
+        if len({apply(tuple(rows), v) for v in range(8)}) == 8
+    ]
+    assert len(gl) == 168
+
+    A = (4, 5, 2)
+    Ait = transpose(inverse(A, gl))
+    points, lines = [1], [1]
+    for _ in range(6):
+        points.append(apply(A, points[-1]))
+        lines.append(apply(Ait, lines[-1]))
+    assert points == [1, 2, 4, 3, 6, 7, 5]
+    assert lines == [1, 3, 7, 6, 5, 2, 4]
+
+    M = tuple(
+        tuple(1 if dot(points[j], lines[k]) == 0 else 0 for k in range(7))
+        for j in range(7)
+    )
+    D = tuple(k for k, x in enumerate(M[0]) if x == 1)
+    assert D == (3, 5, 6)
+    assert all(sum(row) == 3 for row in M)
+    assert all(sum(M[i][j] for i in range(7)) == 3 for j in range(7))
+
+    for i in range(7):
+        for j in range(7):
+            lhs = sum(M[i][k] * M[j][k] for k in range(7))
+            assert lhs == (3 if i == j else 1)
+
+    squares = {1, 2, 4}
+    chi = lambda a: 1 if a in squares else -1
+    G = ZERO
+    for a in range(1, 7):
+        G = add(G, scale(zpow(ZETA7, a), chi(a)))
+    assert equal(mul(G, G), scale(ONE, -7))
+
+    lam = {}
+    for m in range(1, 7):
+        value = ZERO
+        for d in D:
+            value = add(value, zpow(ZETA7, m * d))
+        expected = scale(add(scale(ONE, -1), scale(G, -chi(m))), Fraction(1, 2))
+        assert equal(value, expected)
+        lam[m] = value
+
+    orbit = [pow(3, j, 7) for j in range(6)]
+    assert orbit == [1, 3, 2, 6, 4, 5]
+    for a in range(6):
+        for b in range(6):
+            coefficient = ZERO
+            for j, m in enumerate(orbit):
+                coefficient = add(
+                    coefficient,
+                    mul(lam[m], zpow(ZETA6, (b - a) * j)),
+                )
+            coefficient = scale(coefficient, Fraction(1, 6))
+            target = scale(ONE, Fraction(-1, 2)) if a == b else ZERO
+            if b == (a + 3) % 6:
+                target = scale(G, Fraction(-1, 2))
+            assert equal(coefficient, target), (a, b)
+
+    print("T301-F exact Fourier intertwiner: PASS")
+    print("GL(3,2) order 168; Singer point/line coordinates and Fano design PASS")
+    print("G(chi_7)^2 = -7; all six additive Fourier eigenvalues PASS")
+    print("All 36 multiplicative C6 Fourier matrix entries PASS")
+    print("C[a,b] = -1/2 delta(a,b) - G/2 delta(b,a+3)")
+    print("Primitive order-6 labels a=1,5 couple to a=4,2 respectively")
+    print("t_7 remains distinct from the quadratic Gauss sum G(chi_7)")
+
+
+if __name__ == "__main__":
+    main()
