@@ -1,0 +1,21 @@
+name: T305 Q6 frame-cocycle obstruction audit
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_t305_q6_jitterbug_frame_cocycle.py"
+      - "tests/test_t305_q6_jitterbug_frame_cocycle.py"
+      - "research/T305_Q6_JITTERBUG_FRAME_COCYCLE.md"
+      - ".github/workflows/t305-q6-jitterbug-frame-cocycle.yml"
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact finite-group obstruction audit
+        run: python scripts/audit_t305_q6_jitterbug_frame_cocycle.py
+      - name: Unit tests
+        run: python -m unittest tests.test_t305_q6_jitterbug_frame_cocycle -v
