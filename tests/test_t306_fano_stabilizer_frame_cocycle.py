@@ -13,6 +13,7 @@ class T306FanoStabilizerCocycleTests(unittest.TestCase):
     def test_group_and_orbit_sizes(self):
         self.assertEqual(len(gl32()), 168)
         self.assertEqual(self.result["exact"]["nonzero_F2_3_points"], 7)
+        self.assertEqual(self.result["exact"]["all_F2_3_points_including_origin"], 8)
 
     def test_local_stabilizer_is_s4_and_rotates_properly(self):
         exact = self.result["exact"]
@@ -22,12 +23,12 @@ class T306FanoStabilizerCocycleTests(unittest.TestCase):
 
     def test_induced_cocycle_exhaustive_identity(self):
         self.assertEqual(self.result["exact"]["cocycle_identity_checks"],
-                         168 * 168 * 7)
+                         168 * 168 * 8)
 
     def test_two_channel_swap_is_equivariant(self):
         self.assertEqual(
             self.result["construction"]["channel_swap_equivariance_checks"],
-            168 * 168 * 7 * 7
+            168 * 168 * 8 * 8
         )
 
     def test_complementary_half_turn_is_compatible(self):
