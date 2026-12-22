@@ -14,6 +14,7 @@ class T294Tests(unittest.TestCase):
             self.assertEqual(block["stabilizer_order"], 2)
             self.assertTrue(block["is_cyclic_order_two"])
             self.assertTrue(block["identity_present"])\n            self.assertEqual(block["nonidentity_generator"]["ambient_permutation_on_five_coordinates"], [0, 1, 2, 3, 4])\n            self.assertEqual(block["nonidentity_generator"]["C2_bit"], 1)
+            self.assertTrue(block["identity_present"])
 
     def test_same_stabilizer_in_both_sign_sectors(self):
         plus, minus = self.result["blocks"]

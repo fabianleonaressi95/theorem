@@ -74,6 +74,11 @@ def stabilizer_certificate(block, elements, rho5, sign):
         ],
         "nonidentity_generator": {
             "ambient_permutation_on_five_coordinates": list(nonidentity[0][0]),
+            {"A5_permutation_on_six_Sylow5_subgroups": list(p), "C2_bit": int(bit)}
+            for p, bit in preserving
+        ],
+        "nonidentity_generator": {
+            "A5_permutation_on_six_Sylow5_subgroups": list(nonidentity[0][0]),
             "C2_bit": int(nonidentity[0][1]),
         },
         "is_cyclic_order_two": True,
