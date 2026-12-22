@@ -9,8 +9,11 @@ on:
       - 'scripts/audit_t303b_eight_panel_spin_lift.py'
       - 'tests/test_t303_spin_lift_q6.py'
       - 'tests/test_t303b_eight_panel_spin_lift.py'
+      - 'scripts/audit_t303c_pi_axis_equivariance_obstruction.py'
+      - 'tests/test_t303c_pi_axis_equivariance_obstruction.py'
       - 'research/T303_SPIN_LIFT_Q6.md'
       - 'research/T303B_EIGHT_PANEL_SPIN_LIFT.md'
+      - 'research/T303C_PI_AXIS_EQUIVARIANCE_OBSTRUCTION.md'
       - '.github/workflows/t303-spin-lift-q6.yml'
   pull_request:
     paths:
@@ -36,7 +39,9 @@ jobs:
         run: |
           python -m unittest tests.test_t303_spin_lift_q6 -v
           python -m unittest tests.test_t303b_eight_panel_spin_lift -v
+          python -m unittest tests.test_t303c_pi_axis_equivariance_obstruction -v
       - name: Run algebraic audits
         run: |
           python scripts/audit_t303_spin_lift_q6.py
           python scripts/audit_t303b_eight_panel_spin_lift.py
+          python scripts/audit_t303c_pi_axis_equivariance_obstruction.py
