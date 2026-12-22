@@ -212,18 +212,21 @@ def audit():
     # Two independent channels use independent copies of the same cocycle.
     # Check tau A_(g,h) = A_(h,g) tau on all base states and identity frames.
     swap_checks = 0
+    left_frames = {(g, u): matmul(cocycle[(g, u)], I3)
+                   for g in group for u in POINTS}
+    right_frames = {(g, u): matmul(cocycle[(g, u)], HALF_TURN)
+                    for g in group for u in POINTS}
+    state_images = {(g, u): act(g, u) for g in group for u in POINTS}
     for g in group:
         for h in group:
             for u in POINTS:
                 for v in POINTS:
-                    acted = (act(g, u), act(h, v),
-                             matmul(cocycle[(g, u)], I3),
-                             matmul(cocycle[(h, v)], HALF_TURN))
+                    acted = (state_images[(g, u)], state_images[(h, v)],
+                             left_frames[(g, u)], right_frames[(h, v)])
                     left = (acted[1], acted[0], acted[3], acted[2])
                     swapped_input_then_acted = (
-                        act(h, v), act(g, u),
-                        matmul(cocycle[(h, v)], HALF_TURN),
-                        matmul(cocycle[(g, u)], I3))
+                        state_images[(h, v)], state_images[(g, u)],
+                        right_frames[(h, v)], left_frames[(g, u)])
                     assert left == swapped_input_then_acted
                     swap_checks += 1
 
