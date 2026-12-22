@@ -182,7 +182,7 @@ def audit():
                 assert h in hgroup
                 cocycle[(g, u)] = rho[h]
 
-    # Exhaustive cocycle identity for all 168^2 * 7 triples.
+    # Exhaustive cocycle identity for all 168^2 * 8 triples, including zero.
     cocycle_checks = 0
     for g1 in group:
         for g2 in group:
@@ -215,7 +215,7 @@ def audit():
             complement_checks += 1
 
     # Two independent channels use independent copies of the same cocycle.
-    # Check tau A_(g,h) = A_(h,g) tau on all base states and identity frames.
+    # Check tau A_(g,h) = A_(h,g) tau on all 64 base pairs and a complementary frame pair.
     swap_checks = 0
     left_frames = {(g, u): matmul(cocycle[(g, u)], I3)
                    for g in group for u in ALL_POINTS}
