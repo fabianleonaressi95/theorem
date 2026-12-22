@@ -40,6 +40,10 @@ def _log_translation(theta, t):
         V = np.array([[a, -b], [b, a]])
     return np.linalg.solve(V, t)
 
+def _rotation_angle(R):
+    return float(np.arctan2(R[1, 0] - R[0, 1], R[0, 0] + R[1, 1]))
+
+
 def _prepare_mismatch(data):
     out = {}
     for key, value in (data or {}).items():
@@ -61,7 +65,7 @@ def soccerball_frank_burgers_se2_report(q=1.0, bulge_fraction=0.08,
     exact SE(2) inverses: (U,b)^-1=(U.T,-U.T b).
     """
     points, triangles = _mesh(q, bulge_fraction)
-    normals, frames, _ = _triangle_geometry(points, triangles)
+    normals, frames, centroids = _triangle_geometry(points, triangles)
     edge_to_triangles, vertex_to_triangles = defaultdict(list), defaultdict(list)
     for tid, tri in enumerate(triangles):
         for v in tri:
@@ -76,19 +80,15 @@ def soccerball_frank_burgers_se2_report(q=1.0, bulge_fraction=0.08,
             U, _ = _link_transport(f, g, edge, normals, frames, points)
             rotations[(f, g)], rotations[(g, f)] = U, U.T
 
+    mismatch = _prepare_mismatch(mismatch_edge_integrals)
     translations = {}
-    supplied = mismatch_links is not None
-    if mismatch_links is not None:
-        for key, value in mismatch_links.items():
-            f, g = tuple(key)
-            b = np.asarray(value, dtype=float)
-            if b.shape != (2,) or not np.isfinite(b).all():
-                raise ValueError("each mismatch link must be a finite 2-vector")
-            if (f, g) not in rotations:
-                raise ValueError(f"mismatch link {(f, g)} is not an adjacent dual link")
-            translations[(f, g)] = b
-            U = rotations[(f, g)]
-            translations[(g, f)] = -U.T @ b
+    supplied = mismatch_edge_integrals is not None
+    for (f, g), b in mismatch.items():
+        if (f, g) not in rotations:
+            raise ValueError(f"mismatch link {(f, g)} is not an adjacent dual link")
+        translations[(f, g)] = b
+        U = rotations[(f, g)]
+        translations[(g, f)] = -U.T @ b
 
     mismatch_cochain_complete = supplied and len(translations) == len(rotations)
     loops, max_rotation_error, max_defect_error = [], 0.0, 0.0
@@ -159,9 +159,6 @@ def soccerball_frank_burgers_se2_report(q=1.0, bulge_fraction=0.08,
             "The prescribed Morandotti two-core fixture is a convention benchmark, not an observation of this ball.",
         ],
     }
-
-if __name__ == "__main__":
-    print(json.dumps(frank_burgers_report(), indent=2, sort_keys=True))
 
 def frank_burgers_report(q=1.0, bulge_fraction=0.08, mismatch_links=None):
     """Compatibility interface using directed tuple keys for mismatch links."""
