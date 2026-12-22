@@ -1,0 +1,22 @@
+name: T282 H3-Q6 rational Wedderburn audit
+on:
+  push:
+    paths:
+      - "audits/t282_h3_q6_rational_wedderburn.py"
+      - "tests/test_t282_h3_q6_rational_wedderburn.py"
+      - ".github/workflows/t282-h3-q6-rational-wedderburn.yml"
+  pull_request:
+    paths:
+      - "audits/t282_h3_q6_rational_wedderburn.py"
+      - "tests/test_t282_h3_q6_rational_wedderburn.py"
+      - ".github/workflows/t282-h3-q6-rational-wedderburn.yml"
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m audits.t282_h3_q6_rational_wedderburn
+      - run: python -m unittest tests.test_t282_h3_q6_rational_wedderburn -v
