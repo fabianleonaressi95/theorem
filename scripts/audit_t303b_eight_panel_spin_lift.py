@@ -99,6 +99,7 @@ def lift_cycle(rotations,index,cycle):
     return {
       "labels":[list(x) for x in cycle],
       "spin_product":[float(x) for x in product],
+      "edge_spin_quaternions":[[float(y) for y in q] for q in qs],
       "spin_central_sign":None if branch_ambiguous else sign,
       "principal_lift_status":"AMBIGUOUS_PI_EDGE" if branch_ambiguous else "CANONICAL_PRINCIPAL_LIFT",
       "convention_dependent_product_if_pi_edge":[float(x) for x in product] if branch_ambiguous else None,
@@ -164,6 +165,10 @@ def audit(ds=0.03):
     max_edge_angle_res=max(abs(angle-target_angle)
         for row in rows for cyc in row["all_six_Q3_gray_cycles"]
         for angle in cyc["edge_rotation_degrees"])
+    target_quaternion_scalar=1.0/math.sqrt(3.0)
+    max_edge_scalar_res=max(abs(q[0]-target_quaternion_scalar)
+        for row in rows for cyc in row["all_six_Q3_gray_cycles"]
+        for q in cyc["edge_spin_quaternions"])
     channel_edge_angles=[angle for x in plus_cycles+minus_cycles
                          for angle in x["edge_rotation_degrees"]]
     return {
@@ -172,7 +177,7 @@ def audit(ds=0.03):
       "construction":"At each sampled Jitterbug configuration, connect consecutive full panel frames by the principal shortest SO(3) relative rotation; lift each edge to the principal unit quaternion and multiply around the closed label cycle.",
       "path":{"samples":int(len(R)),"parameter":"Gray pseudo-arclength; not physical time","checkpoints":checkpoints},
       "eight_panel_cube_cycle":{"undirected_Hamilton_cycles":len(cycles),"spin_signs_across_all_cycles_and_checkpoints":sorted(full_signs),"invariant_across_all_six_cycles":len(full_signs)==1},
-      "eight_panel_edge_angle":{"target_degrees":target_angle,"max_abs_residual_degrees":max_edge_angle_res,"meaning":"Every Gray edge is a panel contact; its relative-frame angle numerically matches arccos(-1/3), the T302 Stachel normal angle."},
+      "eight_panel_edge_angle":{"target_degrees":target_angle,"max_abs_residual_degrees":max_edge_angle_res,"quaternion_scalar_target":"1/sqrt(3) = cos(phi/2)","quaternion_scalar_max_abs_residual":max_edge_scalar_res,"meaning":"Every Gray edge is a panel contact; its relative-frame angle numerically matches arccos(-1/3), the T302 Stachel normal angle. The principal spin lift therefore has scalar part 1/sqrt(3)."},
       "two_parity_channels":{
         "plus_product_channel_defined_spin_signs":sorted(plus_signs),
         "minus_product_channel_defined_spin_signs":sorted(minus_signs),
@@ -185,7 +190,7 @@ def audit(ds=0.03):
         "parity_edge_angle_degrees_rounded":sorted(set(round(a,6) for a in channel_edge_angles)),
         "interpretation":"Any four-cycle containing a pi relative-frame edge has a non-unique shortest SO(3) geodesic; its principal Spin sign is withheld. Cycles without pi edges retain a canonical principal lift. These parity classes are not yet identified with the user's 7-state left/right Fano circles."
       },
-      "max_SO3_cycle_residual":max_res,"max_spin_central_residual":max_spin_res,"max_eight_panel_edge_angle_residual_degrees":max_edge_angle_res,
+      "max_SO3_cycle_residual":max_res,"max_spin_central_residual":max_spin_res,"max_eight_panel_edge_angle_residual_degrees":max_edge_angle_res,"max_eight_panel_quaternion_scalar_residual":max_edge_scalar_res,
       "checkpoints":rows,
       "epistemic":{"SO3_product_identity":"EXACT_TELESCOPING","principal_edge_spin_lift":"EXACT_FOR_NON_PI_EDGE_ROTATIONS","eight_panel_gray_cycle_spin_sign":"NUMERICALLY_AUDITED_AS_MINUS_ONE_WITH_NO_PI_BRANCH_ON_SAMPLED_PATH","four_panel_parity_cycle_spin_sign":"BRANCH_AMBIGUOUS_FOR_CYCLES_WITH_PI_EDGES; OTHERS_CAN_HAVE_CANONICAL_PRINCIPAL_LIFTS","physical_spinor_assignment":"OPEN","identification_of_parity_classes_with_Q6_left_right_FANO_channels":"OPEN","pi_over_8_panel_increment":"NOT_ASSUMED_AND_NOT_DERIVED","Tribonacci_coupling":"OPEN"}
     }
