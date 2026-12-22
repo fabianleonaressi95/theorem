@@ -118,7 +118,7 @@ t_7=\frac{\sqrt3(2\alpha+1)}3.
 \]
 The existence and coefficient formula for \(f_3\) are in Balanzario–Sánchez-Ortiz, *Zeros of the Davenport–Heilbronn counterexample*, Math. Comp. 76 (2007), §4, formula (9). The finite Fourier expansion is reproduced in the repository note `docs/research/davenport_heilbronn_mod7_dirichlet_characters.md`.
 
-Important boundary: the numerical phase relation between \(t_7\) and the Gauss root number is not yet a complete symbolic proof in the repository. The exact weighted-theta separation of \(\mathfrak p\) and \(\bar{\mathfrak p}\) does not by itself identify either theta series with \(f_3\), nor does it produce a map from the order-6 character space to Q6.
+Exact phase update: the relation between \\(t_7\\) and the order-6 Gauss root number is now certified in \\(\\mathbb Q(\\zeta_{42})\\) by `scripts/audits/t301_mod7_gauss_phase_exact.py`. This finite cyclotomic certificate still does not identify either weighted ideal theta series with \\(f_3\\), nor does it produce a map from the order-6 character space to Q6.
 
 ## 6. Q6 interface: what is proved and what remains open
 
@@ -134,6 +134,7 @@ Keep the existing distinctions:
 3. The first weighted coefficients are \(6\pi^6\) and \(6\bar\pi^6\).
 4. Their difference is exactly \(-2160i\sqrt3\ne0\).
 5. The included standard-library audit verifies all ring arithmetic and the norm-one shell exactly.
+6. The companion cyclotomic audit verifies the period-7 Fourier coefficients and Gauss-phase identity exactly in \\(\\mathbb Q(\\zeta_{42})\\).
 6. The companion cyclotomic audit verifies the period-7 Fourier coefficients and Gauss-phase identity exactly in \\(\\mathbb Q(\\zeta_{42})\\).
 6. The companion cyclotomic audit verifies the period-7 Fourier coefficients and Gauss-phase identity exactly in \\(\\mathbb Q(\\zeta_{42})\\).
 
