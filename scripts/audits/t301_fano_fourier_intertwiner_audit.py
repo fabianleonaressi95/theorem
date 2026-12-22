@@ -2,7 +2,7 @@
 """T301-F: exact Fourier form of the Fano point-line intertwiner.
 
 Standard-library only. The calculation is exact in Q(zeta_42), with
-Phi_42(X)=X^12-X^11+X^9-X^8+X^6-X^4+X^3-X+1.
+Phi_42(X)=X^12+X^11-X^9-X^8+X^6-X^4-X^3+X+1.
 It separates the additive Singer C7 transform from the multiplicative C6 transform.
 """
 from fractions import Fraction
@@ -27,10 +27,10 @@ def mul(a, b):
     for i, x in enumerate(a):
         for j, y in enumerate(b):
             tmp[i + j] += x * y
-    # Phi_42 = X^12-X^11+X^9-X^8+X^6-X^4+X^3-X+1.
-    # Therefore X^12 = X^11-X^9+X^8-X^6+X^4-X^3+X-1.
-    replacement = {11: 1, 9: -1, 8: 1, 6: -1,
-                   4: 1, 3: -1, 1: 1, 0: -1}
+    # Phi_42 = X^12+X^11-X^9-X^8+X^6-X^4-X^3+X+1.
+    # Therefore X^12 = -X^11+X^9+X^8-X^6+X^4+X^3-X-1.
+    replacement = {11: -1, 9: 1, 8: 1, 6: -1,
+                   4: 1, 3: 1, 1: -1, 0: -1}
     for k in range(len(tmp) - 1, N - 1, -1):
         c = tmp[k]
         if c:
@@ -48,7 +48,6 @@ def power(a, n):
 
 
 X = (Fraction(0), Fraction(1)) + tuple(Fraction(0) for _ in range(N - 2))
-ZETA42 = X
 ZETA7 = power(X, 6)
 ZETA6 = power(X, 7)
 
