@@ -1,4 +1,5 @@
 name: T279 H3 Q6 regular plaquette intertwiner
+
 on:
   push:
     paths:
@@ -38,3 +39,7 @@ jobs:
         run: python -m unittest tests.test_t279_h3_q6_plaquette_intertwiner -v
       - name: Run T279-bis regression tests
         run: python -m unittest tests.test_t279bis_dh5_cartan_restriction -v
+      - name: Run exact H3-Q6 intertwiner audit
+        run: python -m audits.t279_h3_q6_plaquette_intertwiner
+      - name: Run regression tests
+        run: python -m unittest tests.test_t279_h3_q6_plaquette_intertwiner -v

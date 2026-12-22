@@ -1,0 +1,33 @@
+{
+  "version": "0.1",
+  "candidate_branches": [
+    "(E,A)",
+    "(A,E)"
+  ],
+  "exchange_action": {
+    "(E,A)": "(A,E)",
+    "(A,E)": "(E,A)"
+  },
+  "exact_obstruction": {
+    "statement": "No equivariant unique selector exists on exchange-invariant input because the two-element output set has no fixed point.",
+    "status": "PROVED"
+  },
+  "conditional_external_selector": {
+    "datum": "Delta = g_L - g_R",
+    "transformation_under_LR_exchange": "Delta -> -Delta",
+    "rule": {
+      "positive": "L",
+      "negative": "R",
+      "zero": "unresolved"
+    },
+    "status": "CONDITIONAL"
+  },
+  "open_items": [
+    "Operationally define g_L and g_R independently of the desired branch.",
+    "Specify a symmetric calibration and measurement protocol.",
+    "Establish a statistically nonzero contrast.",
+    "Show that the measured asymmetry couples to the Q6 logical factor."
+  ],
+  "code_status": "CODED_NOT_EXECUTED",
+  "physical_realization_claimed": false
+}

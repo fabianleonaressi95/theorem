@@ -1,0 +1,25 @@
+name: Q6 continuum meridian spectral comparison
+on:
+  push:
+    branches: [research/q6-continuum-meridian-spectral-limit]
+    paths:
+      - "research/q6_continuum_meridian_spectral_limit/**"
+      - ".github/workflows/q6-continuum-meridian-spectral-limit.yml"
+  pull_request:
+    paths:
+      - "research/q6_continuum_meridian_spectral_limit/**"
+      - ".github/workflows/q6-continuum-meridian-spectral-limit.yml"
+jobs:
+  exact-counts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run structural audit
+        working-directory: research/q6_continuum_meridian_spectral_limit
+        run: python q6_continuum_meridian_spectral_limit.py
+      - name: Run tests
+        working-directory: research/q6_continuum_meridian_spectral_limit
+        run: python -m unittest -v

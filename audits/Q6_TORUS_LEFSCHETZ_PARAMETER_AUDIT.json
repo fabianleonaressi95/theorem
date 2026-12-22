@@ -1,0 +1,82 @@
+{
+  "object": "Csaszar torus Artinian and interior-socle Lefschetz certificate",
+  "status": "EXACT_RATIONAL_WITNESS_CI_SUCCESS",
+  "field": "QQ",
+  "reduced_betti_numbers": {"beta_tilde_0": 0, "beta_tilde_1": 2, "beta_tilde_2": 1},
+  "face_ring_h_vector": [1, 4, 10, -1],
+  "schenzel_artinian_reduction_hilbert_function": [1, 4, 10, 1],
+  "interior_socle_dimensions_by_degree": [0, 0, 6, 0],
+  "interior_socle_basis_computed": true,
+  "B_quotient_hilbert_function": [1, 4, 4, 1],
+  "parameter_system": {
+    "field": "QQ",
+    "forms": ["theta_0=sum_i x_i", "theta_1=sum_i i*x_i", "theta_2=sum_i i^2*x_i"],
+    "l_s_o_p": "EXACT_BY_VANDERMONDE",
+    "facet_restrictions_checked": 14,
+    "all_facet_restrictions_invertible": true
+  },
+  "exact_algebra": {
+    "elimination": {
+      "x4": "-15*y0-10*y1-6*y2-3*y3",
+      "x5": "24*y0+15*y1+8*y2+3*y3",
+      "x6": "-10*y0-6*y1-3*y2-y3"
+    },
+    "A1_basis": ["y0", "y1", "y2", "y3"],
+    "A2_basis": ["y0y0", "y0y1", "y0y2", "y0y3", "y1y1", "y1y2", "y1y3", "y2y2", "y2y3", "y3y3"],
+    "degree3_nonface_relation_matrix_shape": [21, 20],
+    "degree3_relation_rank": 19,
+    "A_dimensions": [1, 4, 10, 1]
+  },
+  "interior_socle": {
+    "degree1_dimension": 0,
+    "degree2_dimension": 6,
+    "basis_coordinates_in_A2_basis": [
+      ["80/3", "35/2", "1676/225", "377/150", "1", "0", "0", "0", "0", "0"],
+      ["-80", "-48", "-364/15", "-44/5", "0", "1", "0", "0", "0", "0"],
+      ["80", "48", "80/3", "10", "0", "0", "1", "0", "0", "0"],
+      ["160", "854/9", "311/6", "95/6", "0", "0", "0", "1", "0", "0"],
+      ["0", "10/3", "0", "5", "0", "0", "0", "0", "1", "0"],
+      ["-400", "-740/3", "-392/3", "-52", "0", "0", "0", "0", "0", "1"]
+    ]
+  },
+  "B_dimensions": {"B0": 1, "B1": 4, "B2": 4, "B3": 1},
+  "lefschetz_witness": {
+    "ell_A1_coefficients": [1, 1, 1, 1],
+    "ell_expression": "y0+y1+y2+y3",
+    "matrix_Qell": [
+      ["-181/1200", "3/10", "-1/8", "0"],
+      ["3/10", "-89/300", "-7/10", "1"],
+      ["-1/8", "-7/10", "103/48", "-1"],
+      ["0", "1", "-1", "-8/3"]
+    ],
+    "determinant_Qell": "20401/2592000",
+    "rank_Qell": 4,
+    "degree_ell_cubed": "-1211/600",
+    "ell_cubed_nonzero": true
+  },
+  "theorem_scope": {
+    "source": "Adiprasito, Combinatorial Lefschetz Theorems Beyond Positivity",
+    "propositions": ["3.8", "3.9"],
+    "theorem": "9.2",
+    "generic_open_dense_membership_of_fixed_parameter": "NOT_SEPARATELY_ESTABLISHED",
+    "rational_geometric_realization_hypotheses": "OPEN",
+    "interpretation": "The fixed-parameter Lefschetz isomorphisms are certified directly by exact rational computation; this does not by itself settle every geometric hypothesis for a direct application of Theorem 9.2."
+  },
+  "exact_computation": {
+    "script": "scripts/audits/q6_torus_lefschetz_exact_witness.py",
+    "workflow": ".github/workflows/q6-torus-lefschetz-exact-witness.yml",
+    "status": "CI_SUCCESS",
+    "commit": "b00c73156e9dc629d93181beaaa5c5dabf4c7fc8",
+    "push_run_id": 50683703043,
+    "pull_request_run_id": 50683709471,
+    "artifact_id": 17389556017,
+    "artifact_name": "q6-torus-lefschetz-exact-rational-witness",
+    "artifact_sha256": "f2b405f52d191f1e2d96629ff8c55f85995cda88d3bbabd9a24997432f9602eb"
+  },
+  "comparison_open": ["comparison with Q6 representation quotient 6+6+6+6+36", "optical or physical interpretation"],
+  "not_claimed": [
+    "isomorphism with Q6 60-dimensional quotient",
+    "direct geometric realization satisfying every additional hypothesis",
+    "identification of the fixed l.s.o.p. as a point of the generic open-dense locus by a separate argument"
+  ]
+}
