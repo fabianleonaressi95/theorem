@@ -176,14 +176,18 @@ def audit(ds=0.03):
       "two_parity_channels":{
         "plus_product_channel_defined_spin_signs":sorted(plus_signs),
         "minus_product_channel_defined_spin_signs":sorted(minus_signs),
+        "plus_product_total_cycle_count":len(plus_cycles),
+        "minus_product_total_cycle_count":len(minus_cycles),
         "plus_product_ambiguous_cycle_count":plus_ambiguous,
         "minus_product_ambiguous_cycle_count":minus_ambiguous,
-        "all_parity_edges_are_pi_rotations":max(abs(a-180.0) for a in channel_edge_angles)<1e-7,
-        "interpretation":"Every edge in these four-label parity cycles is a pi rotation. The shortest SO(3) geodesic is not unique, so no canonical principal Spin lift/sign is assigned. These parity classes are not yet identified with the user's 7-state left/right Fano circles."
+        "plus_product_defined_spin_signs":sorted(plus_signs),
+        "minus_product_defined_spin_signs":sorted(minus_signs),
+        "parity_edge_angle_degrees_rounded":sorted(set(round(a,6) for a in channel_edge_angles)),
+        "interpretation":"Any four-cycle containing a pi relative-frame edge has a non-unique shortest SO(3) geodesic; its principal Spin sign is withheld. Cycles without pi edges retain a canonical principal lift. These parity classes are not yet identified with the user's 7-state left/right Fano circles."
       },
       "max_SO3_cycle_residual":max_res,"max_spin_central_residual":max_spin_res,"max_eight_panel_edge_angle_residual_degrees":max_edge_angle_res,
       "checkpoints":rows,
-      "epistemic":{"SO3_product_identity":"EXACT_TELESCOPING","principal_edge_spin_lift":"EXACT_FOR_NON_PI_EDGE_ROTATIONS","eight_panel_gray_cycle_spin_sign":"NUMERICALLY_AUDITED_AS_MINUS_ONE_WITH_NO_PI_BRANCH_ON_SAMPLED_PATH","four_panel_parity_cycle_spin_sign":"UNDEFINED_CANONICALLY_BECAUSE_ALL_EDGES_ARE_PI_ROTATIONS","physical_spinor_assignment":"OPEN","identification_of_parity_classes_with_Q6_left_right_FANO_channels":"OPEN","pi_over_8_panel_increment":"NOT_ASSUMED_AND_NOT_DERIVED","Tribonacci_coupling":"OPEN"}
+      "epistemic":{"SO3_product_identity":"EXACT_TELESCOPING","principal_edge_spin_lift":"EXACT_FOR_NON_PI_EDGE_ROTATIONS","eight_panel_gray_cycle_spin_sign":"NUMERICALLY_AUDITED_AS_MINUS_ONE_WITH_NO_PI_BRANCH_ON_SAMPLED_PATH","four_panel_parity_cycle_spin_sign":"BRANCH_AMBIGUOUS_FOR_CYCLES_WITH_PI_EDGES; OTHERS_CAN_HAVE_CANONICAL_PRINCIPAL_LIFTS","physical_spinor_assignment":"OPEN","identification_of_parity_classes_with_Q6_left_right_FANO_channels":"OPEN","pi_over_8_panel_increment":"NOT_ASSUMED_AND_NOT_DERIVED","Tribonacci_coupling":"OPEN"}
     }
 
 def main():
