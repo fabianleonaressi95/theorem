@@ -35,6 +35,14 @@ def gl32():
 def mv(m,x):
     return tuple(sum(m[i][j]*x[j] for j in range(3))%2 for i in range(3))
 
+def act(gl,gr,state):
+    u,v=state
+    return (mv(gl,u),mv(gr,v))
+
+def swap(state):
+    u,v=state
+    return (v,u)
+
 def mm(a,b):
     return tuple(tuple(sum(a[i][k]*b[k][j] for k in range(3)) for j in range(3)) for i in range(3))
 
@@ -80,8 +88,8 @@ def audit():
         for gr in G:
             for u in V:
                 for v in V:
-                    lhs=(mv(gr,v),mv(gl,u))
-                    rhs=(mv(gr,v),mv(gl,u))
+                    lhs=swap(act(gl,gr,swap((u,v))))
+                    rhs=act(gr,gl,(u,v))
                     assert lhs==rhs
                     exchange_checks+=1
     return {
