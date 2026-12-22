@@ -25,4 +25,4 @@ jobs:
         with:
           use-mathlib-cache: true
       - name: Build formalization library
-        run: lake build Geometry.HessenbergReduction
+        run: lake build Geometry.FanoFromF2 Geometry.HessenbergReduction
