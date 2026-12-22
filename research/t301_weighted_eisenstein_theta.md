@@ -142,7 +142,7 @@ Keep the existing distinctions:
 - Harmonic theta modularity gives weight 7, level 21, character \(\chi_{-3}\), and cuspidality for this degree-6 weight.
 
 **OPEN**
-1. Prove the complete symbolic Gauss-phase identity for the period-7 \(f_3\) coefficients.
+1. Derive the completed analytic functional equation, including the gamma factors and all normalizations, directly from the two completed Dirichlet L-functions; the finite Gauss-phase identity is already exact.
 2. Construct a natural intertwiner from the order-6 character module / weighted theta coefficients to the Q6 7-state sectors.
 3. Test whether the resulting operator respects the two-channel exchange and the Fano incidence maps.
 4. Only after such a map is defined, compare the 49-dimensional mixed sector with a two-variable Fourier or theta construction.
@@ -152,4 +152,4 @@ Keep the existing distinctions:
 Run:
 \`python scripts/audits/t301_weighted_eisenstein_theta_audit.py\`
 
-The script uses only the Python standard library and exact integer pairs for \(\mathbb Z[\omega]\). It does not use floating-point arithmetic and does not claim to verify the analytic continuation or functional equation of \(f_3\).
+The weighted-theta script uses only the Python standard library and exact integer pairs for \\(\\mathbb Z[\\omega]\\). The companion `t301_mod7_gauss_phase_exact.py` also uses only the standard library and exact rational arithmetic in \\(\\mathbb Q(\\zeta_{42})\\). Neither script claims to verify analytic continuation or the completed functional equation of \\(f_3\\).
