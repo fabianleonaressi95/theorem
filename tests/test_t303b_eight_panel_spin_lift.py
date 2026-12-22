@@ -7,16 +7,26 @@ class T303EightPanelSpinLiftTests(unittest.TestCase):
     def test_cube_has_six_undirected_gray_hamilton_cycles(self):
         self.assertEqual(len(gray_hamilton_cycles()), 6)
 
-    def test_full_frame_spin_lifts_are_central(self):
+    def test_full_frame_gray_cycles_have_nontrivial_spin_lift(self):
         report = audit(ds=0.03)
         self.assertEqual(report["status"], "PASS")
         self.assertLess(report["max_SO3_cycle_residual"], 1e-8)
         self.assertLess(report["max_spin_central_residual"], 1e-8)
+        self.assertEqual(report["eight_panel_cube_cycle"]["spin_signs_across_all_cycles_and_checkpoints"], [-1])
+        self.assertTrue(report["eight_panel_cube_cycle"]["invariant_across_all_six_cycles"])
+        self.assertLess(report["max_eight_panel_edge_angle_residual_degrees"], 1e-7)
 
-    def test_reports_both_parity_channels_without_identifying_them_with_fano(self):
+    def test_parity_channel_cycles_are_pi_branch_ambiguous(self):
         report = audit(ds=0.03)
-        self.assertIn("plus_product_channel_spin_signs", report["two_parity_channels"])
-        self.assertIn("minus_product_channel_spin_signs", report["two_parity_channels"])
+        channels = report["two_parity_channels"]
+        self.assertEqual(channels["plus_product_ambiguous_cycle_count"], 15)
+        self.assertEqual(channels["minus_product_ambiguous_cycle_count"], 15)
+        self.assertTrue(channels["all_parity_edges_are_pi_rotations"])
+        self.assertEqual(channels["plus_product_channel_defined_spin_signs"], [])
+        self.assertEqual(channels["minus_product_channel_defined_spin_signs"], [])
+
+    def test_parity_classes_are_not_identified_with_fano_channels(self):
+        report = audit(ds=0.03)
         self.assertEqual(
             report["epistemic"]["identification_of_parity_classes_with_Q6_left_right_FANO_channels"],
             "OPEN",
