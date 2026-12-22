@@ -96,7 +96,14 @@ def audit():
             B[i][j] = central_coefficients[index[g]]
     N = [[Fraction(A[i][j]) - B[i][j] for j in range(n)] for i in range(n)]
 
-    central = all(
+    # A is central iff its original right-convolution coefficients are
+    # constant on conjugacy classes. The averaged projection B is central by
+    # construction; do not use that tautology to classify A itself.
+    A_is_central = all(
+        coefficients[index[g]] == coefficients[index[h]]
+        for cls in classes for g in cls for h in cls
+    )
+    central_projection_is_central = all(
         central_coefficients[index[g]] == central_coefficients[index[h]]
         for cls in classes for g in cls for h in cls
     )
@@ -133,7 +140,8 @@ def audit():
             "class_count": len(classes),
             "class_sizes": class_sizes,
             "central_projection": "B = sum_C average(c_g:g in C) sum_{g in C} R_g",
-            "A_is_central": central,
+            "A_is_central": A_is_central,
+            "central_projection_is_central": central_projection_is_central,
             "noncentral_residual_nonzero": noncentral_nonzero,
             "classes": class_data,
         },
