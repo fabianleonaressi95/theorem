@@ -129,6 +129,7 @@ def soccerball_frank_burgers_se2_report(q=1.0, bulge_fraction=0.08,
             "translation_is_t097_burgers": bool(mismatch_cochain_complete),
             "solder_development_separate": solder.tolist(),
             "solder_development_is_not_burgers": True,
+            "centroid_development_used_as_burgers": False,
         })
 
     return {
