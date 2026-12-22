@@ -1,0 +1,26 @@
+name: T276-J A4 restricted quotient obstruction
+
+on:
+  push:
+    paths:
+      - "scripts/audits/t276j_a4_restricted_quotient.py"
+      - "tests/test_t276j_a4_restricted_quotient.py"
+      - ".github/workflows/t276j-a4-restricted-quotient.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t276j_a4_restricted_quotient.py"
+      - "tests/test_t276j_a4_restricted_quotient.py"
+      - ".github/workflows/t276j-a4-restricted-quotient.yml"
+
+jobs:
+  exact-a4-fixed-space-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact audit
+        run: PYTHONPATH=. python3 scripts/audits/t276j_a4_restricted_quotient.py
+      - name: Run regression tests
+        run: PYTHONPATH=. python3 -m unittest tests.test_t276j_a4_restricted_quotient -v

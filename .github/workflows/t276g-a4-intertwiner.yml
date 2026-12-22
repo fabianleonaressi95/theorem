@@ -1,0 +1,27 @@
+name: T276-G common A4 C60-Q6 intertwiners
+
+on:
+  push:
+    paths:
+      - 'scripts/audits/t276g_a4_intertwiner.py'
+      - 'tests/test_t276g_a4_intertwiner.py'
+      - 'research/T276G_A4_INTERTWINER_C60_Q6.md'
+      - '.github/workflows/t276g-a4-intertwiner.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/t276g_a4_intertwiner.py'
+      - 'tests/test_t276g_a4_intertwiner.py'
+      - 'research/T276G_A4_INTERTWINER_C60_Q6.md'
+      - '.github/workflows/t276g-a4-intertwiner.yml'
+
+jobs:
+  exact-a4-intertwiner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: PYTHONPATH=. python3 scripts/audits/t276g_a4_intertwiner.py --output /tmp/T276G_A4_INTERTWINER.json
+      - run: PYTHONPATH=. python3 -m unittest tests.test_t276g_a4_intertwiner -v

@@ -1,0 +1,27 @@
+name: T276-H Q6 operator compatibility obstruction
+
+on:
+  push:
+    paths:
+      - 'scripts/audits/t276h_q6_operator_compatibility.py'
+      - 'tests/test_t276h_q6_operator_compatibility.py'
+      - 'research/T276H_Q6_OPERATOR_COMPATIBILITY.md'
+      - '.github/workflows/t276h-q6-operator-compatibility.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/t276h_q6_operator_compatibility.py'
+      - 'tests/test_t276h_q6_operator_compatibility.py'
+      - 'research/T276H_Q6_OPERATOR_COMPATIBILITY.md'
+      - '.github/workflows/t276h-q6-operator-compatibility.yml'
+
+jobs:
+  exact-operator-obstruction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: PYTHONPATH=. python3 scripts/audits/t276h_q6_operator_compatibility.py
+      - run: PYTHONPATH=. python3 -m unittest tests.test_t276h_q6_operator_compatibility -v
