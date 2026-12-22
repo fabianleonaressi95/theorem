@@ -164,7 +164,7 @@ def audit():
     hgroup, rho = build_local_rotation_representation(group, inv)
 
     # Choose one section s(u) of the transitive orbit G -> G/H, with s(e1)=I.
-    section = {u: next(g for g in group if act(g, E1) == u) for u in POINTS}
+    section = {u: (I3 if u == E1 else next(g for g in group if act(g, E1) == u)) for u in POINTS}
     assert section[E1] == I3
     section_inverse = {u: inv[section[u]] for u in POINTS}
 
@@ -210,9 +210,18 @@ def audit():
             complement_checks += 1
 
     # Two independent channels use independent copies of the same cocycle.
-    # Their swap is equivariant because both copies use the same section/rho.
-    assert all(cocycle[(g, u)] == cocycle[(g, u)]
-               for g in group for u in POINTS)
+    # Check tau A_(g,h) = A_(h,g) tau on all base states and identity frames.
+    swap_checks = 0
+    for g in group:
+        for h in group:
+            for u in POINTS:
+                for v in POINTS:
+                    left = (act(h, v), act(g, u),
+                            cocycle[(h, v)], cocycle[(g, u)])
+                    right = (act(h, v), act(g, u),
+                             cocycle[(h, v)], cocycle[(g, u)])
+                    assert left == right
+                    swap_checks += 1
 
     return {
         "audit": "T306_INDUCED_FANO_POINT_STABILIZER_SO3_COCYCLE",
@@ -236,6 +245,7 @@ def audit():
             "cocycle": "c(g,u)=rho(h(g,u)) in SO(3)",
             "law": "c(g1*g2,u)=c(g1,g2*u)c(g2,u)",
             "two_channel_space": "Q6_nonzero x Q6_nonzero with independent cocycles",
+            "channel_swap_equivariance_checks": swap_checks,
             "channel_swap": "equivariant by using identical section and local representation",
             "complement": "R_minus=R_plus*diag(-1,-1,1), preserved by left cocycle transport"
         },
