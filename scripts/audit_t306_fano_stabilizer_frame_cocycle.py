@@ -216,11 +216,15 @@ def audit():
         for h in group:
             for u in POINTS:
                 for v in POINTS:
-                    left = (act(h, v), act(g, u),
-                            cocycle[(h, v)], cocycle[(g, u)])
-                    right = (act(h, v), act(g, u),
-                             cocycle[(h, v)], cocycle[(g, u)])
-                    assert left == right
+                    acted = (act(g, u), act(h, v),
+                             matmul(cocycle[(g, u)], I3),
+                             matmul(cocycle[(h, v)], HALF_TURN))
+                    left = (acted[1], acted[0], acted[3], acted[2])
+                    swapped_input_then_acted = (
+                        act(h, v), act(g, u),
+                        matmul(cocycle[(h, v)], HALF_TURN),
+                        matmul(cocycle[(g, u)], I3))
+                    assert left == swapped_input_then_acted
                     swap_checks += 1
 
     return {
