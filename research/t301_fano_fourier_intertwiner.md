@@ -105,7 +105,7 @@ python scripts/audits/t301_fano_fourier_intertwiner_audit.py
 \`\`\`
 The script uses only the Python standard library and exact rational arithmetic in
 \[
-\mathbb Q(\zeta_{42})=\mathbb Q[X]/(X^{12}-X^{11}+X^9-X^8+X^6-X^4+X^3-X+1).
+\mathbb Q(\zeta_{42})=\mathbb Q[X]/(X^{12}+X^{11}-X^9-X^8+X^6-X^4-X^3+X+1).
 \]
 It verifies the Singer labels, the Fano incidence design identity, \(G_7^2=-7\), every additive Fourier eigenvalue, and all 36 entries of the multiplicative \(C_6\) Fourier matrix. No floating-point approximation is used.
 
