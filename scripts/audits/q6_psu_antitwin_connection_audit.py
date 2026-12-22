@@ -114,36 +114,6 @@ def audit():
     a_minus = build_candidate_connection(edges)
     a_plus = a_minus.copy()
 
-    # Cochain pullbacks are represented by transpose actions.
-    a_minus_pullback = p1.T @ a_minus
-    f_minus = d1 @ a_minus
-    f_minus_pullback = p2.T @ f_minus
-    f_plus = d1 @ a_plus
-
-    # Chain-map identities and involutions.
-    chain0 = p0 @ d0 - d0 @ p1
-    chain1 = p1 @ d1.T - d1.T @ p2
-    inv0 = p0 @ p0 - np.eye(64, dtype=np.int64)
-    inv1 = p1 @ p1 - np.eye(192, dtype=np.int64)
-    inv2 = p2 @ p2 - np.eye(240, dtype=np.int64)
-
-    # Anti-Twin connection law: a_+ = -A^*a_- + d chi.
-    # This candidate is checked in the zero-gauge representative chi=0.
-    connection_residual = a_plus + a_minus_pullback
-
-    # Since F=d a and d commutes with pullback, the minus sign in the
-    # connection law MUST also appear in curvature: F_+ = -A^*F_-.
-    curvature_residual = f_plus + f_minus_pullback
-
-    # A direct identity check: A^*F_- = -F_- for this candidate.
-    curvature_parity_residual = f_minus_pullback + f_minus
-
-    result = {
-        "schema": "q6-psu-antitwin-connection-audit-v1",
-        "epistemic_status": "EXACT_FINITE_INTEGER_CERTIFICATE",
-        "scope": "finite cubical Q6 complex; not a physical wormhole solution",
-        "counts": {"vertices": 64, "edges": 192, "square_faces": 240},
-
     a_minus = build_candidate_connection(edges)
     # The candidate is tested in the zero-gauge representative chi=0.
     a_plus = a_minus.copy()
