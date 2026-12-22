@@ -451,15 +451,10 @@ def audit() -> dict:
             "z2_monodromy_rule": ("nontrivial iff enclosed curvature = "
                                   "2*pi mod 4*pi; local C60 circuits enclose "
                                   "pi/15 or pi/3 -> sign +1 everywhere"),
-            "mobius_on_c60": "REFUTED as intrinsic local property",
-            "global_spinor_sign_4pi": ("a contractible loop enclosing the "
-                                       "full 4*pi curvature would give SU(2) "
-                                       "element -I (the 720-degree sign); no "
-                                       "such circuit is built here"),
-                                  "pi/15 or pi/3 -> sign +1 everywhere; "
-                                  "corrected: 4*pi curvature gives SU(2) "
-                                  "+1 (spinor returns), -1 requires "
-                                  "2*pi mod 4*pi enclosed"),
+            "global_spinor_sign_4pi": (
+                "a loop enclosing 4*pi curvature lifts to +I; the nontrivial "
+                "central sign -I occurs for 2*pi mod 4*pi"
+            ),
             "mobius_on_c60": ("no nontrivial Z2 lift detected on the tested "
                               "local circuits under the chosen discrete "
                               "transport; global circuits and nonorientable "
