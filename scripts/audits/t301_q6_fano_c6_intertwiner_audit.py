@@ -119,6 +119,81 @@ def main():
         for r in covectors:
             assert dot(v, r) == dot(r, v)
 
+    # Permutation characters of the two GL(3,2)-orbits on point-line pairs.
+    # A covector is fixed by g precisely when it is fixed by g^{-T}.
+    def element_order(g):
+        for n in range(1, 8):
+            if power(g, n) == I3:
+                return n
+        raise AssertionError("unexpected element order")
+
+    orbit_representatives = {}
+    for n in (1, 2, 4, 3, 7):
+        orbit_representatives[n] = next(g for g in gl if element_order(g) == n)
+
+    fixed_pair_counts = {}
+    for n, g in orbit_representatives.items():
+        g_cov = transpose(inverse(g, gl))
+        fixed_points = [v for v in points if apply(g, v) == v]
+        fixed_covectors = [r for r in covectors if apply(g_cov, r) == r]
+        fixed_flags = sum(dot(v, r) == 0
+                          for v in fixed_points for r in fixed_covectors)
+        fixed_nonflags = sum(dot(v, r) == 1
+                             for v in fixed_points for r in fixed_covectors)
+        fixed_pair_counts[n] = (fixed_flags, fixed_nonflags)
+
+    assert fixed_pair_counts == {
+        1: (21, 28), 2: (5, 4), 4: (1, 0), 3: (0, 1), 7: (0, 0)
+    }
+
+    # Character inner products, using the ordinary irreducible character
+    # table of PSL(3,2) ~= PSL(2,7). Class order is 1,2,4,3,7a,7b.
+    # The two degree-3 characters are conjugate; their order-7 values do
+    # not contribute because both orbit characters vanish on order 7.
+    class_sizes = (1, 21, 42, 56, 24, 24)
+    flag_character = (21, 5, 1, 0, 0, 0)
+    nonflag_character = (28, 4, 0, 1, 0, 0)
+    irreducibles = {
+        "1":  (1, 1, 1, 1, 1, 1),
+        "3a": (3, -1, 1, 0, 0, 0),
+        "3b": (3, -1, 1, 0, 0, 0),
+        "6":  (6, 2, 0, 0, -1, -1),
+        "7":  (7, -1, -1, 1, 0, 0),
+        "8":  (8, 0, 0, -1, 1, 1),
+    }
+
+    def multiplicity(perm_character, irreducible):
+        numerator = sum(class_sizes[i] * perm_character[i] * irreducible[i]
+                        for i in range(6))
+        assert numerator % 168 == 0
+        return numerator // 168
+
+    flag_decomposition = {
+        name: multiplicity(flag_character, chi)
+        for name, chi in irreducibles.items()
+    }
+    nonflag_decomposition = {
+        name: multiplicity(nonflag_character, chi)
+        for name, chi in irreducibles.items()
+    }
+    assert flag_decomposition == {
+        "1": 1, "3a": 0, "3b": 0, "6": 2, "7": 0, "8": 1
+    }
+    assert nonflag_decomposition == {
+        "1": 1, "3a": 0, "3b": 0, "6": 2, "7": 1, "8": 1
+    }
+
+    # The point permutation character is 1 + chi_6; hence the full
+    # 49-state point-line module has decomposition 2*1 + 4*6 + 7 + 2*8.
+    point_character = (7, 3, 1, 1, 0, 0)
+    point_decomposition = {
+        name: multiplicity(point_character, chi)
+        for name, chi in irreducibles.items()
+    }
+    assert point_decomposition == {
+        "1": 1, "3a": 0, "3b": 0, "6": 1, "7": 0, "8": 0
+    }
+
     # Singer cycle: multiplication by u in F_8, u^3=u+1.
     A = (4, 5, 2)
     assert power(A, 7) == I3
@@ -171,6 +246,13 @@ def main():
     print("GL(3,2) order: 168; element-order counts: {1:1,2:21,3:56,4:42,7:48}")
     print("Q6 split: 1 + 7 points + 7 lines + 49 ordered point-line pairs")
     print("Fano mixed sector: 21 incident + 28 nonincident pairs")
+    print("Fixed pair characters by element order (flags, nonflags):")
+    print("  order 1:(21,28), 2:(5,4), 4:(1,0), 3:(0,1), 7:(0,0)")
+    print("Complex permutation modules:")
+    print("  points/lines: 1 + 6")
+    print("  incident flags: 1 + 2*6 + 8")
+    print("  nonincident pairs: 1 + 2*6 + 7 + 8")
+    print("  all 49 pairs: 2*1 + 4*6 + 7 + 2*8")
     print("Incidence degrees: 3 on each 7-state channel")
     print("Singer orbit: 1,2,4,3,6,7,5 (all seven nonzero F_8 vectors)")
     print("Singer normalizer in collineations: 21 = 7*3")
