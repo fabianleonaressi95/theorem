@@ -6,14 +6,20 @@ on:
       - research/t303-spin-lift-q6
     paths:
       - 'scripts/audit_t303_spin_lift_q6.py'
+      - 'scripts/audit_t303b_eight_panel_spin_lift.py'
       - 'tests/test_t303_spin_lift_q6.py'
+      - 'tests/test_t303b_eight_panel_spin_lift.py'
       - 'research/T303_SPIN_LIFT_Q6.md'
+      - 'research/T303B_EIGHT_PANEL_SPIN_LIFT.md'
       - '.github/workflows/t303-spin-lift-q6.yml'
   pull_request:
     paths:
       - 'scripts/audit_t303_spin_lift_q6.py'
+      - 'scripts/audit_t303b_eight_panel_spin_lift.py'
       - 'tests/test_t303_spin_lift_q6.py'
+      - 'tests/test_t303b_eight_panel_spin_lift.py'
       - 'research/T303_SPIN_LIFT_Q6.md'
+      - 'research/T303B_EIGHT_PANEL_SPIN_LIFT.md'
       - '.github/workflows/t303-spin-lift-q6.yml'
 
 jobs:
@@ -24,7 +30,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Install numerical dependency
+        run: python -m pip install numpy
       - name: Run unit tests
-        run: python -m unittest tests.test_t303_spin_lift_q6 -v
-      - name: Run algebraic audit
-        run: python scripts/audit_t303_spin_lift_q6.py
+        run: |
+          python -m unittest tests.test_t303_spin_lift_q6 -v
+          python -m unittest tests.test_t303b_eight_panel_spin_lift -v
+      - name: Run algebraic audits
+        run: |
+          python scripts/audit_t303_spin_lift_q6.py
+          python scripts/audit_t303b_eight_panel_spin_lift.py
