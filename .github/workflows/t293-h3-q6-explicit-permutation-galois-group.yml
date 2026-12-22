@@ -1,0 +1,22 @@
+name: T293 H3-Q6 explicit permutation Galois group
+on:
+  push:
+    paths:
+      - "audits/t293_h3_q6_explicit_permutation_galois_group.py"
+      - "tests/test_t293_h3_q6_explicit_permutation_galois_group.py"
+      - ".github/workflows/t293-h3-q6-explicit-permutation-galois-group.yml"
+  pull_request:
+    paths:
+      - "audits/t293_h3_q6_explicit_permutation_galois_group.py"
+      - "tests/test_t293_h3_q6_explicit_permutation_galois_group.py"
+jobs:
+  exact-permutation-group:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy
+      - run: python -m audits.t293_h3_q6_explicit_permutation_galois_group
+      - run: python -m unittest tests.test_t293_h3_q6_explicit_permutation_galois_group -v
