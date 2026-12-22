@@ -128,10 +128,8 @@ def flat_boundary_compatibility_report(levels=(1, 2, 3)):
             "transported graph rough operator"
         ),
         "classification": (
-            "an edge is interior only when both endpoints are strictly inside "
-            "the open cube in all six coordinates"
-            "an edge is interior only when every transverse fixed coordinate "
-            "is strictly between boundary layers"
+            "an open edge is interior when every coordinate transverse to "
+            "its direction is strictly between the boundary layers"
         ),
         "rows": rows,
         "interpretation": [
