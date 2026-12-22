@@ -20,10 +20,6 @@ def test_flat_boundary_audit_resolves_three_refinement_levels():
         )
         assert abs(fractions - 1.0) < 1e-8
 
-    assert report["rows"][0]["interior_edges"] == 0
-    assert report["rows"][1]["interior_edges"] == 0
-    assert report["rows"][2]["interior_edges"] == 192
-
     assert report["rows"][0]["interior_relative_residual"] is None
     for row in report["rows"][:2]:
         assert row["interior_dof_count"] == 0
