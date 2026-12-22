@@ -1,95 +1,19 @@
 #!/usr/bin/env python3
 """Exact finite Q6 antipodal chain/cochain and PSU--Anti-Twin audit.
 
-All matrices have integer entries.  Edge and square orientations are fixed
-canonically by increasing bit directions.  No physical interpretation is
-assumed by this finite-complex certificate.
-This is a finite cubical-complex certificate only. It makes no claim that the
-candidate cochain is a physical PSU connection or a wormhole solution.
+All matrices have integer entries. Edge and square orientations are fixed
+canonically by increasing bit directions. This is a finite-complex certificate,
+not a physical PSU connection or wormhole solution.
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
-
 import numpy as np
-
 
 N_VERTICES = 64
 N_EDGES = 192
 N_SQUARES = 240
-
-
-def antipode(v: int) -> int:
-    return 63 - v
-
-
-def build_complex():
-    edges = []
-    edge_index = {}
-    for v in range(64):
-        for i in range(6):
-            if ((v >> i) & 1) == 0:
-                edge_index[(v, v ^ (1 << i))] = len(edges)
-                edges.append((v, v ^ (1 << i), i))
-
-    boundary0 = np.zeros((64, 192), dtype=np.int64)
-    for k, (tail, head, _direction) in enumerate(edges):
-        boundary0[tail, k] = -1
-        boundary0[head, k] = 1
-
-    squares = []
-    square_index = {}
-    for v in range(64):
-        for i in range(6):
-            if (v >> i) & 1:
-                continue
-            for j in range(i + 1, 6):
-                if (v >> j) & 1:
-                    continue
-                vertices = frozenset((v, v ^ (1 << i),
-                                      v ^ (1 << i) ^ (1 << j),
-                                      v ^ (1 << j)))
-                square_index[vertices] = len(squares)
-                # Boundary orientation: +i, +j, -i, -j.
-                walk = (v, v ^ (1 << i),
-                        v ^ (1 << i) ^ (1 << j), v ^ (1 << j), v)
-                terms = []
-                for x, y in zip(walk[:-1], walk[1:]):
-                    if (x, y) in edge_index:
-                        terms.append((edge_index[(x, y)], 1))
-                    else:
-                        terms.append((edge_index[(y, x)], -1))
-                squares.append((vertices, terms))
-
-    boundary1 = np.zeros((240, 192), dtype=np.int64)
-    for row, (_vertices, terms) in enumerate(squares):
-        for edge_id, sign in terms:
-            boundary1[row, edge_id] += sign
-
-    assert len(edges) == N_EDGES
-    assert len(squares) == N_SQUARES
-    return edges, edge_index, squares, square_index, boundary0, boundary1
-
-
-def build_antipodal_actions(edges, edge_index, squares, square_index):
-    p0 = np.zeros((64, 64), dtype=np.int64)
-    for v in range(64):
-        p0[antipode(v), v] = 1
-
-    # Signed edge push-forward: A reverses every canonically oriented edge.
-    p1 = np.zeros((192, 192), dtype=np.int64)
-    for k, (tail, head, _direction) in enumerate(edges):
-        image_id = edge_index[(antipode(head), antipode(tail))]
-        p1[image_id, k] = -1
-
-    # A reverses both axes of a square, hence preserves its 2D orientation.
-    p2 = np.zeros((240, 240), dtype=np.int64)
-    for row, (vertices, _terms) in enumerate(squares):
-        image_vertices = frozenset(antipode(v) for v in vertices)
-        p2[square_index[image_vertices], row] = 1
-# Keep this module as the canonical standalone entrypoint for the Q6 Actions audit.
-
 
 def antipode(vertex: int) -> int:
     return 63 - vertex
@@ -180,13 +104,6 @@ def build_candidate_connection(edges):
             parity = ((tail >> 1) & 1) + ((tail >> 2) & 1)
             a[k] = -1 if parity % 2 else 1
     return a
-    """Set a(v,0)=(-1)^(v_1+v_2), with zero on all other directions."""
-    connection = np.zeros(N_EDGES, dtype=np.int64)
-    for edge_id, (tail, _head, direction) in enumerate(edges):
-        if direction == 0:
-            parity = ((tail >> 1) & 1) + ((tail >> 2) & 1)
-            connection[edge_id] = -1 if parity % 2 else 1
-    return connection
 
 
 def audit():
@@ -285,7 +202,6 @@ def audit():
         "connection": {
             "pullback_definition": "A^*a = P1.T @ a",
             "anti_twin_law": "a_plus = -A^*a_minus + d chi",
-            "zero_gauge_residual_max_abs": int(np.max(np.abs(connection_residual))),
             "zero_gauge_residual_max_abs": int(
                 np.max(np.abs(connection_residual))
             ),
@@ -302,17 +218,6 @@ def audit():
                 np.max(np.abs(curvature_residual))
             ),
         },
-        "all_exact_checks_pass": bool(
-            np.array_equal(inv0, np.zeros_like(inv0))
-            and np.array_equal(inv1, np.zeros_like(inv1))
-            and np.array_equal(inv2, np.zeros_like(inv2))
-            and np.array_equal(chain0, np.zeros_like(chain0))
-            and np.array_equal(chain1, np.zeros_like(chain1))
-            and np.array_equal(connection_residual, np.zeros_like(connection_residual))
-            and np.array_equal(curvature_residual, np.zeros_like(curvature_residual))
-            and np.array_equal(curvature_parity_residual,
-                               np.zeros_like(curvature_parity_residual))
-        ),
         "all_exact_checks_pass": bool(exact_checks),
         "important_correction": (
             "Given a_plus=-A^*a_minus+d chi, exterior differentiation gives "
