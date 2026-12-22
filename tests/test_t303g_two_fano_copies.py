@@ -26,6 +26,8 @@ class T303gTwoFanoCopiesTests(unittest.TestCase):
     def test_exchange_and_epistemic_boundary(self):
         self.assertTrue(self.e["channel_exchange_is_involution"])
         self.assertTrue(self.e["exchange_conjugates_factors"])
+        self.assertTrue(self.e["frame_complement_relation_exact"])
+        self.assertEqual(self.e["frame_complement_half_turn"],"diag(-1,-1,1)")
         self.assertEqual(self.report["epistemic"]["geometric_realization_of_arbitrary_independent_actions_by_continuous_panel_frames"],"OPEN")
 
 if __name__=="__main__":
