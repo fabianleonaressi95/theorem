@@ -21,10 +21,6 @@ except ModuleNotFoundError:  # support direct execution from the repository root
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from frolov_600cell_gap_bridge import vertices
 
-import numpy as np
-
-from scripts.audits.frolov_600cell_gap_bridge import vertices
-
 
 def standard_icosahedron() -> np.ndarray:
     phi = (1.0 + math.sqrt(5.0)) / 2.0
