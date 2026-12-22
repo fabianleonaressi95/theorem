@@ -20,8 +20,10 @@ class T303EightPanelSpinLiftTests(unittest.TestCase):
     def test_parity_channel_pi_edges_are_marked_ambiguous(self):
         report = audit(ds=0.03)
         channels = report["two_parity_channels"]
-        self.assertGreater(channels["plus_product_ambiguous_cycle_count"], 0)
-        self.assertGreater(channels["minus_product_ambiguous_cycle_count"], 0)
+        self.assertEqual(channels["plus_product_ambiguous_cycle_count"], 15)
+        self.assertEqual(channels["minus_product_ambiguous_cycle_count"], 15)
+        self.assertEqual(channels["plus_product_defined_spin_signs"], [])
+        self.assertEqual(channels["minus_product_defined_spin_signs"], [])
         for row in report["checkpoints"]:
             for key in ("right_product_plus", "left_product_minus"):
                 for cycle in row["four_panel_channel_cycles"][key]:
