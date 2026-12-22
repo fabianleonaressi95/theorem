@@ -34,7 +34,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install test dependencies
-        run: python -m pip install numpy pytest
+        run: python -m pip install numpy scipy pytest
 
       - name: Run BG audit and regression tests
         run: python -m unittest tests.test_t257_bg_gradient_barycentre -v
