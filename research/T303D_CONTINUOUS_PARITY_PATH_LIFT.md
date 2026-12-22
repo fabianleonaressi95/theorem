@@ -33,6 +33,10 @@ For each four-cycle, multiply the four lifted edge quaternions at every path sam
     python -m unittest tests.test_t303d_continuous_parity_path_lift -v
     python scripts/audit_t303d_continuous_parity_path_lift.py
 
+## Latest CI result (2026-12-22)
+
+GitHub Actions run [51043066920](https://github.com/fabianleonaressi95/theorem/actions/runs/51043066920) completed successfully. The sampled path has 26 pseudo-arclength frames. All six four-cycles (three in each parity tetrahedron) have a constant transported Spin sign \(-1\) under the declared initial gauge. The maximum cycle-product noncentral residual is \(5.91\times10^{-16}\); the maximum adjacent lifted-quaternion step is about \(4.864^\circ\), and the minimum absolute adjacent quaternion dot product is \(0.999099\). These values support numerical continuity at the chosen sampling resolution; they are not an exact symbolic certificate for the underlying continuous Jitterbug path.
+
 ## Epistemic status
 
 - **EXACT:** uniqueness/existence of the continuous lift from a chosen initial quaternion.
