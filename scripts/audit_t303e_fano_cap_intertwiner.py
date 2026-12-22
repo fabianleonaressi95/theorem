@@ -180,6 +180,7 @@ def audit():
             "panel_normal_formula": "(-epsilon_2 epsilon_3,-epsilon_1 epsilon_3,-epsilon_1 epsilon_2)",
             "normal_sign_bit_parity": 1,
             "normal_map_is_complement_invariant": True,
+            "two_channel_exchange_under_sign_complement": True,
             "both_parity_tetrahedra_map_bijectively_to_same_normal_cap": True,
             "parity_preserving_signed_coordinate_group_order": len(group),
             "induced_GL3_2_image_order": len(set(representation.values())),
