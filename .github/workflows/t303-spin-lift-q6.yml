@@ -12,6 +12,7 @@ on:
       - 'scripts/audit_t303e_fano_cap_intertwiner.py'
       - 'scripts/audit_t303f_full_fano_channel_action.py'
       - 'scripts/audit_t303g_two_fano_copies.py'
+      - 'scripts/audit_t303h_q6_product_action.py'
       - 'tests/test_t303_spin_lift_q6.py'
       - 'tests/test_t303b_eight_panel_spin_lift.py'
       - 'tests/test_t303c_pi_axis_equivariance_obstruction.py'
@@ -19,6 +20,7 @@ on:
       - 'tests/test_t303e_fano_cap_intertwiner.py'
       - 'tests/test_t303f_full_fano_channel_action.py'
       - 'tests/test_t303g_two_fano_copies.py'
+      - 'tests/test_t303h_q6_product_action.py'
       - 'research/T303_SPIN_LIFT_Q6.md'
       - 'research/T303B_EIGHT_PANEL_SPIN_LIFT.md'
       - 'research/T303C_PI_AXIS_EQUIVARIANCE_OBSTRUCTION.md'
@@ -26,6 +28,7 @@ on:
       - 'research/T303E_FANO_CAP_INTERTWINER.md'
       - 'research/T303F_FULL_FANO_CHANNEL_ACTION.md'
       - 'research/T303G_TWO_FANO_COPIES.md'
+      - 'research/T303H_Q6_PRODUCT_ACTION.md'
       - 'research/T303_LITERATURE_REVIEW_SPIN_PATH_LIFT_JITTERBUG.md'
       - '.github/workflows/t303-spin-lift-q6.yml'
   pull_request:
@@ -50,6 +53,7 @@ jobs:
           python -m unittest tests.test_t303e_fano_cap_intertwiner -v
           python -m unittest tests.test_t303f_full_fano_channel_action -v
           python -m unittest tests.test_t303g_two_fano_copies -v
+          python -m unittest tests.test_t303h_q6_product_action -v
       - name: Run algebraic audits
         run: |
           python scripts/audit_t303_spin_lift_q6.py
@@ -59,3 +63,4 @@ jobs:
           python scripts/audit_t303e_fano_cap_intertwiner.py
           python scripts/audit_t303f_full_fano_channel_action.py
           python scripts/audit_t303g_two_fano_copies.py
+          python scripts/audit_t303h_q6_product_action.py
