@@ -70,7 +70,9 @@ and hence
 \boxed{c(g_1g_2,u)=c(g_1,g_2u)c(g_2,u).}
 \]
 The audit checks this identity exhaustively for
-\(168^2\cdot8=225,792\) triples.
+\(168^2\cdot8=225,792\) triples, including the trivial fibre at the origin.
+The two-channel exchange test also covers \(168^2\cdot8^2=1,806,336\)
+base-state/group-pair cases.
 
 This is the standard section/isotropy construction for a transitive
 group action, here made completely explicit and finite.
