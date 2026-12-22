@@ -15,6 +15,7 @@ class T303EightPanelSpinLiftTests(unittest.TestCase):
         self.assertEqual(report["eight_panel_cube_cycle"]["spin_signs_across_all_cycles_and_checkpoints"], [-1])
         self.assertTrue(report["eight_panel_cube_cycle"]["invariant_across_all_six_cycles"])
         self.assertLess(report["max_eight_panel_edge_angle_residual_degrees"], 1e-7)
+        self.assertLess(report["max_eight_panel_quaternion_scalar_residual"], 1e-7)
 
     def test_parity_channel_pi_edges_are_marked_ambiguous(self):
         report = audit(ds=0.03)
