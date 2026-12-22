@@ -24,6 +24,12 @@ class T306FanoStabilizerCocycleTests(unittest.TestCase):
         self.assertEqual(self.result["exact"]["cocycle_identity_checks"],
                          168 * 168 * 7)
 
+    def test_two_channel_swap_is_equivariant(self):
+        self.assertEqual(
+            self.result["construction"]["channel_swap_equivariance_checks"],
+            168 * 168 * 7 * 7
+        )
+
     def test_complementary_half_turn_is_compatible(self):
         self.assertTrue(
             self.result["exact"]["local_SO3_image_contains_complementary_half_turn"]
