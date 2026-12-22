@@ -1,0 +1,29 @@
+name: T294 DH5 kernel stabilizers
+on:
+  push:
+    branches:
+      - research/t294-dh5-kernel-stabilizer
+  pull_request:
+    branches:
+      - research/t293-dh5-kernel-a5-invariance
+    paths:
+      - audits/t294_dh5_kernel_stabilizer.py
+      - tests/test_t294_dh5_kernel_stabilizer.py
+      - research/T294_DH5_KERNEL_STABILIZERS.md
+      - .github/workflows/t294-dh5-kernel-stabilizer.yml
+jobs:
+  exact-stabilizer-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy scipy sympy
+      - run: python -m audits.t294_dh5_kernel_stabilizer > t294_dh5_kernel_stabilizer.json
+      - run: python -m unittest tests.test_t294_dh5_kernel_stabilizer -v
+      - run: python -m json.tool t294_dh5_kernel_stabilizer.json > /dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: t294-dh5-kernel-stabilizers
+          path: t294_dh5_kernel_stabilizer.json
