@@ -21,19 +21,6 @@ def test_flat_boundary_audit_resolves_three_refinement_levels():
         assert abs(fractions - 1.0) < 1e-8
 
     assert report["rows"][0]["interior_relative_residual"] is None
-    for row in report["rows"][:2]:
-        assert row["interior_dof_count"] == 0
-        assert row["interior_relative_residual"] is None
-    row = report["rows"][2]
-    assert row["interior_dof_count"] == 3 * row["interior_edges"]
-    assert row["interior_hodge_fro"] > 0
-    assert row["interior_rough_fro"] >= 0
-    assert np.isfinite(row["interior_relative_residual"])
-    assert row["interior_relative_residual"] > 0
-    assert report["rows"][1]["interior_edges"] == 12
-    assert report["rows"][2]["interior_edges"] == 576
-
-    assert report["rows"][0]["interior_relative_residual"] is None
     for row in report["rows"][1:]:
         assert row["interior_dof_count"] == 3 * row["interior_edges"]
         assert row["interior_hodge_fro"] > 0
