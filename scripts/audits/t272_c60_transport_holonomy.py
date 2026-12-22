@@ -473,7 +473,6 @@ def audit() -> dict:
             "holonomy_axes": "NUMERIC (framing-dependent, reported only)",
             "su2_lift_signs": "NUMERIC_CERTIFICATE",
             "z2_monodromy_absent_locally": "NUMERIC_CERTIFICATE",
-            "intrinsic_mobius_structure": "REFUTED",
             "intrinsic_mobius_structure": ("no nontrivial Z2 lift on tested "
                                            "local circuits (narrow result)"),
             "burgers_circuits": "OPEN (T273+)",
