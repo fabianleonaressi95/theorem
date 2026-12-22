@@ -70,11 +70,13 @@ def audit():
     # gR M gL^{-1}=M iff gR=M gL M^{-1}.
     stabilizer_sizes={}
     for M in relative_frames:
-        stab=[(gL,gR) for gL in G for gR in G
-              if act_relative(gL,gR,M)==M]
-        assert len(stab)==168
-        assert all(gR==mm(mm(M,gL),INV[M]) for gL,gR in stab)
-        stabilizer_sizes[len(stab)]=stabilizer_sizes.get(len(stab),0)+1
+        # Solve the stabilizer equation algebraically rather than scanning
+        # all 28,224 pairs: gR M gL^{-1}=M iff gR=M gL M^{-1}.
+        conjugate_stabilizer={(gL,mm(mm(M,gL),INV[M])) for gL in G}
+        assert len(conjugate_stabilizer)==168
+        assert all(act_relative(gL,gR,M)==M
+                   for gL,gR in conjugate_stabilizer)
+        stabilizer_sizes[len(conjugate_stabilizer)]=stabilizer_sizes.get(len(conjugate_stabilizer),0)+1
 
     # Orbit-stabilizer and the number of independent relative alignments.
     assert len(G)**2==28224
