@@ -17,7 +17,7 @@ class T303pSevenLocalFanoTests(unittest.TestCase):
         r=self.report["relations_between_local_planes"]
         self.assertEqual(r["unordered_line_pairs"],21)
         self.assertEqual(r["intersection_dimension"],0)
-        self.assertEqual(r["trace_of_projector_product"],"4/9")
+        self.assertEqual(r["trace_of_projector_product"],"4/9 for every distinct line pair")
 
     def test_two_independent_channels(self):
         r=self.report["two_channel_product"]
