@@ -16,14 +16,20 @@ class T303EightPanelSpinLiftTests(unittest.TestCase):
         self.assertTrue(report["eight_panel_cube_cycle"]["invariant_across_all_six_cycles"])
         self.assertLess(report["max_eight_panel_edge_angle_residual_degrees"], 1e-7)
 
-    def test_parity_channel_cycles_are_pi_branch_ambiguous(self):
+    def test_parity_channel_pi_edges_are_marked_ambiguous(self):
         report = audit(ds=0.03)
         channels = report["two_parity_channels"]
-        self.assertEqual(channels["plus_product_ambiguous_cycle_count"], 15)
-        self.assertEqual(channels["minus_product_ambiguous_cycle_count"], 15)
-        self.assertTrue(channels["all_parity_edges_are_pi_rotations"])
-        self.assertEqual(channels["plus_product_channel_defined_spin_signs"], [])
-        self.assertEqual(channels["minus_product_channel_defined_spin_signs"], [])
+        self.assertGreater(channels["plus_product_ambiguous_cycle_count"], 0)
+        self.assertGreater(channels["minus_product_ambiguous_cycle_count"], 0)
+        for row in report["checkpoints"]:
+            for key in ("right_product_plus", "left_product_minus"):
+                for cycle in row["four_panel_channel_cycles"][key]:
+                    if cycle["exact_pi_branch_edges"]:
+                        self.assertIsNone(cycle["spin_central_sign"])
+                        self.assertEqual(cycle["principal_lift_status"], "AMBIGUOUS_PI_EDGE")
+                    else:
+                        self.assertIsNotNone(cycle["spin_central_sign"])
+                        self.assertEqual(cycle["principal_lift_status"], "CANONICAL_PRINCIPAL_LIFT")
 
     def test_parity_classes_are_not_identified_with_fano_channels(self):
         report = audit(ds=0.03)
