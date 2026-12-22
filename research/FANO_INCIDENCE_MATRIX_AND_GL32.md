@@ -92,46 +92,46 @@ This is an exact finite combinatorial identification. It does **not** by itself 
 
 ## 6. The complex permutation modules of the 7, 21, 28 and 49 states
 
-Let (G=\mathrm{GL}(3,2)\cong\mathrm{PSL}(2,7)). It acts on point-line pairs by
-[
+Let $G=\mathrm{GL}(3,2)\cong\mathrm{PSL}(2,7)$. It acts on point-line pairs by
+$$
 g\cdot(x,r)=(gx,g^{-T}r).
-]
-There are exactly two orbits on the 49 pairs: the 21 flags (r^Tx=0), and the 28 nonflags (r^Tx=1). Transitivity follows by extending a point and a compatible covector to a basis: for a flag choose a basis (x,y,z) with (r(x)=r(y)=0,r(z)=1); for a nonflag choose (x) with (r(x)=1) and complete it by a basis of \(\ker r\). Thus the stabilizer orders are respectively (168/21=8) and (168/28=6).
+$$
+There are exactly two orbits on the 49 pairs: the 21 flags $r^Tx=0$, and the 28 nonflags $r^Tx=1$. Transitivity follows by extending a point and a compatible covector to a basis: for a flag choose a basis $x,y,z$ with $r(x)=r(y)=0$ and $r(z)=1$; for a nonflag choose $x$ with $r(x)=1$ and complete it by a basis of $\ker r$. Thus the stabilizer orders are respectively $168/21=8$ and $168/28=6$.
 
-For a group element (g), a fixed pair must have (x\in\ker(g-I)) and (r\in\ker(g^{-T}-I)). Exhaustive enumeration gives the two permutation characters, in class order (1A,2A,4A,3A,7A,7B):
-[
+For a group element $g$, a fixed pair must have $x\in\ker(g-I)$ and $r\in\ker(g^{-T}-I)$. Exhaustive enumeration gives the two permutation characters, in class order $1A,2A,4A,3A,7A,7B$:
+$$
 \chi_{\mathrm{flag}}=(21,5,1,0,0,0),\qquad
 \chi_{\mathrm{nonflag}}=(28,4,0,1,0,0).
-]
-The corresponding class sizes are (1,21,42,56,24,24). The fixed-pair counts are constant on the classes and are also independently checked element-by-element by the audit script.
+$$
+The corresponding class sizes are $1,21,42,56,24,24$. The fixed-pair counts are constant on the classes and are also independently checked element-by-element by the audit script.
 
-For the complex decomposition, use the ordinary irreducible character table of \(\mathrm{PSL}(3,2)\cong\mathrm{PSL}(2,7)\). In the same class order its irreducible degrees are (1,3,3,6,7,8); the degree-3 characters are conjugate and have order-7 values (A,\bar A), where (A=(-1-\sqrt{-7})/2). The character inner product
-[
+For the complex decomposition, use the ordinary irreducible character table of $\mathrm{PSL}(3,2)\cong\mathrm{PSL}(2,7)$. In the same class order its irreducible degrees are $1,3,3,6,7,8$; the degree-3 characters are conjugate and have order-7 values $A,\bar A$, where $A=(-1-\sqrt{-7})/2$. The character inner product
+$$
 \langle\alpha,\chi\rangle_G=\frac1{168}\sum_C |C|\,\alpha(C)\overline{\chi(C)}
-]
+$$
 then gives:
-[
+$$
 \boxed{\mathbb C[\mathrm{Flags}]=\mathbf1\oplus 2\,W_6\oplus W_8,}
-]
-[
+$$
+$$
 \boxed{\mathbb C[\mathrm{Nonflags}]=\mathbf1\oplus 2\,W_6\oplus W_7\oplus W_8.}
-]
-Here (W_d) denotes the irreducible complex representation of dimension (d). In particular, neither degree-3 irreducible occurs. Adding the two orbits gives the full mixed sector:
-[
+$$
+Here $W_d$ denotes the irreducible complex representation of dimension $d$. In particular, neither degree-3 irreducible occurs. Adding the two orbits gives the full mixed sector:
+$$
 \boxed{\mathbb C[\mathrm{Points}\times\mathrm{Lines}]
 =2\,\mathbf1\oplus4\,W_6\oplus W_7\oplus2\,W_8,}
-]
-with dimension check (2+24+7+16=49).
+$$
+with dimension check $2+24+7+16=49$.
 
 The point permutation module itself is
-[
+$$
 \mathbb C[\mathrm{Points}]=\mathbf1\oplus W_6,
-]
-and the line module is its contragredient copy, also isomorphic to \(\mathbf1\oplus W_6\). Consequently
-[
+$$
+and the line module is its contragredient copy, also isomorphic to $\mathbf1\oplus W_6$. Consequently
+$$
 W_6\otimes W_6\cong\mathbf1\oplus2W_6\oplus W_7\oplus2W_8.
-]
-This is the representation-theoretic refinement of the (7\times7=49) Q6 mixed sector. The extra (W_7) occurs in the nonincident-pair orbit and not in the flag orbit. This statement concerns the ordinary complex permutation representation; it is not a decomposition over \(\mathbb F_2\), nor does it identify a physical or theta-series operator.
+$$
+This is the representation-theoretic refinement of the $7\times7=49$ Q6 mixed sector. The extra $W_7$ occurs in the nonincident-pair orbit and not in the flag orbit. This statement concerns the ordinary complex permutation representation; it is not a decomposition over $\mathbb F_2$, nor does it identify a physical or theta-series operator.
 
 ## 7. Reproducibility and epistemic status
 
@@ -139,7 +139,7 @@ Run:
 ```bash
 python3 scripts/audits/t301_q6_fano_c6_intertwiner_audit.py
 ```
-The script enumerates all $3\times3$ matrices over $\mathbb F_2$, retains the invertible ones, checks the group order and element-order distribution, enumerates Q6's $1+7+7+49$ partition, checks the incidence degrees and pair uniqueness, and tests contragredient incidence preservation.
+The script enumerates all $3\times3$ matrices over $\mathbb F_2$, retains the invertible ones, checks the group order and element-order distribution, enumerates Q6's $1+7+7+49$ partition, checks the incidence degrees and pair uniqueness, tests contragredient incidence preservation, and computes the two pair characters and their irreducible multiplicities using the cited ordinary character table.
 
 - **PROVED:** matrix/design identities and the group-order formula above.
 - **EXACT_CERTIFICATE:** the finite enumeration and assertions in the accompanying Python audit, once executed successfully.
