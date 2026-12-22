@@ -27,23 +27,25 @@ def audit():
 
     common = cert["blocks"][0]["nonidentity_generator"]
     c2_bit = int(common["C2_bit"])
-    if "A5_permutation_on_six_Sylow5_subgroups" in common:
-        # Newer T294 certificate records the induced six-point permutation.
+    if "ambient_permutation_on_five_coordinates" in common:
+        # The group enumeration uses the ambient five-coordinate permutation.
         target = (
-            tuple(common["A5_permutation_on_six_Sylow5_subgroups"]),
+            tuple(common["ambient_permutation_on_five_coordinates"]),
             c2_bit,
         )
     else:
-        # Backward-compatible reconstruction from the ambient five-coordinate
-        # permutation. The six-point action is induced by conjugation on the
-        # six Sylow-5 subgroups and must not be confused with the 5-point input.
-        ambient = tuple(common["ambient_permutation_on_five_coordinates"])
-        ambient_element = (ambient, c2_bit)
-        if ambient_element not in induced_perm_by_element:
+        # Recover the ambient group element from its faithful induced action
+        # on the six Sylow-5 subgroups.
+        six_perm = tuple(common["A5_permutation_on_six_Sylow5_subgroups"])
+        candidates = [
+            g for g in elements
+            if g[1] == c2_bit and induced_perm_by_element[g] == six_perm
+        ]
+        if len(candidates) != 1:
             raise AssertionError(
-                "T294 ambient generator is absent from the H3 group enumeration"
+                "T294 six-point generator does not identify a unique ambient element"
             )
-        target = (induced_perm_by_element[ambient_element], c2_bit)
+        target = candidates[0]
     if target not in elements:
         raise AssertionError("T294 stabilizer generator not found in ambient group")
     idx = elements.index(target)
@@ -93,7 +95,9 @@ def audit():
         "task": "T296_DH5_KERNEL_INVOLUTION_EIGENSPACES",
         "ambient_group_order": len(elements),
         "common_stabilizer_generator": {
-            "A5_coordinate_permutation": list(target[0]), "C2_bit": target[1]
+            "ambient_permutation_on_five_coordinates": list(target[0]),
+            "A5_permutation_on_six_Sylow5_subgroups": list(induced_perm_by_element[target]),
+            "C2_bit": target[1],
         },
         "blocks": results,
         "interpretation": (
