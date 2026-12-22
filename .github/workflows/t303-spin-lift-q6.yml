@@ -21,6 +21,7 @@ on:
       - 'scripts/audit_t303n_residual_fano_two_dimensional_module.py'
       - 'scripts/audit_t303o_full_fano_symmetry_breaks_s4_residual_plane.py'
       - 'scripts/audit_t303p_seven_local_fano_decompositions.py'
+      - 'scripts/audit_t303q_fano_local_transport_cocycle.py'
       - 'tests/test_t303_spin_lift_q6.py'
       - 'tests/test_t303b_eight_panel_spin_lift.py'
       - 'tests/test_t303c_pi_axis_equivariance_obstruction.py'
@@ -37,6 +38,7 @@ on:
       - 'tests/test_t303n_residual_fano_two_dimensional_module.py'
       - 'tests/test_t303o_full_fano_symmetry_breaks_s4_residual_plane.py'
       - 'tests/test_t303p_seven_local_fano_decompositions.py'
+      - 'tests/test_t303q_fano_local_transport_cocycle.py'
       - 'research/T303_SPIN_LIFT_Q6.md'
       - 'research/T303B_EIGHT_PANEL_SPIN_LIFT.md'
       - 'research/T303C_PI_AXIS_EQUIVARIANCE_OBSTRUCTION.md'
@@ -53,6 +55,7 @@ on:
       - 'research/T303N_RESIDUAL_FANO_TWO_DIMENSIONAL_MODULE.md'
       - 'research/T303O_FULL_FANO_SYMMETRY_BREAKS_S4_RESIDUAL_PLANE.md'
       - 'research/T303P_SEVEN_LOCAL_FANO_DECOMPOSITIONS.md'
+      - 'research/T303Q_FANO_LOCAL_TRANSPORT_COCYCLE.md'
       - 'research/T303_LITERATURE_REVIEW_SPIN_PATH_LIFT_JITTERBUG.md'
       - '.github/workflows/t303-spin-lift-q6.yml'
   pull_request:
@@ -86,6 +89,7 @@ jobs:
           python -m unittest tests.test_t303n_residual_fano_two_dimensional_module -v
           python -m unittest tests.test_t303o_full_fano_symmetry_breaks_s4_residual_plane -v
           python -m unittest tests.test_t303p_seven_local_fano_decompositions -v
+          python -m unittest tests.test_t303q_fano_local_transport_cocycle -v
       - name: Run algebraic audits
         run: |
           python scripts/audit_t303_spin_lift_q6.py
@@ -104,3 +108,4 @@ jobs:
           python scripts/audit_t303n_residual_fano_two_dimensional_module.py
           python scripts/audit_t303o_full_fano_symmetry_breaks_s4_residual_plane.py
           python scripts/audit_t303p_seven_local_fano_decompositions.py
+          python scripts/audit_t303q_fano_local_transport_cocycle.py
