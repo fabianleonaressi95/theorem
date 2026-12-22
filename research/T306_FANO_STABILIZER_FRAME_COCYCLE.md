@@ -21,7 +21,7 @@ It has order \(4\cdot6=24\) and is
 This identification and the transitive seven-point action are explicitly
 recorded in Barbara Ilse Mahler, *Bismash Products and Group Algebras*,
 University of Oxford MSc dissertation (2013), Chapter 9, pp. 47–48.
-See the source linked in the literature note.
+Source: https://ora.ox.ac.uk/objects/uuid:88cc35c1-4177-4269-b62f-20151ccc5b48/files/d37720d28k (PDF, Chapter 9).
 
 ## 2. A faithful proper-rotation representation of the local S4
 
