@@ -114,8 +114,13 @@ def soccerball_frank_burgers_se2_report(q=1.0, bulge_fraction=0.08,
         max_defect_error = max(max_defect_error, float(angle_error))
         burgers_norms.append(float(np.linalg.norm(H_b)))
         solder_norms.append(float(np.linalg.norm(solder)))
+        log_q = _log_translation(angle, H_b)
         loops.append({
             "vertex_id": int(vertex), "dual_cycle": [int(x) for x in cycle],
+            "log_rotation_theta": angle,
+            "log_translation_q": log_q.tolist(),
+            "T093_frank_component": -angle,
+            "T093_burgers_component": (-log_q).tolist(),
             "regge_defect_radians": float(defect),
             "frank_holonomy_angle_radians": angle,
             "frank_matches_regge_up_to_orientation": float(angle_error),
