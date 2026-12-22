@@ -11,12 +11,14 @@ on:
       - 'tests/test_t303b_eight_panel_spin_lift.py'
       - 'scripts/audit_t303c_pi_axis_equivariance_obstruction.py'
       - 'scripts/audit_t303d_continuous_parity_path_lift.py'
+      - 'research/T303_LITERATURE_REVIEW_SPIN_PATH_LIFT_JITTERBUG.md'
       - 'tests/test_t303c_pi_axis_equivariance_obstruction.py'
       - 'tests/test_t303d_continuous_parity_path_lift.py'
       - 'research/T303_SPIN_LIFT_Q6.md'
       - 'research/T303B_EIGHT_PANEL_SPIN_LIFT.md'
       - 'research/T303C_PI_AXIS_EQUIVARIANCE_OBSTRUCTION.md'
       - 'research/T303D_CONTINUOUS_PARITY_PATH_LIFT.md'
+      - 'research/T303_LITERATURE_REVIEW_SPIN_PATH_LIFT_JITTERBUG.md'
       - '.github/workflows/t303-spin-lift-q6.yml'
   pull_request:
     paths:
