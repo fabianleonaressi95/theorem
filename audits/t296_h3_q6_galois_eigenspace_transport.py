@@ -156,6 +156,9 @@ def audit():
         "scope": {
             "entrywise_conjugacy_of_3_and_3prime_fourier_matrices": "EXACT_CERTIFICATE",
             "forward_and_reverse_transport_of_certified_base_field_eigenspaces": "EXACT_CERTIFICATE",
+            "base_field_eigenvectors_in_the_3_and_3prime_blocks": (
+                "NONE_CERTIFIED; zero vectors are transported in this run"
+            ),
             "transport_of_higher_degree_roots_and_eigenspaces": "OPEN",
             "canonical_physical_identification_of_conjugate_sectors": "OPEN",
             "PSU_Anti_Twin_selection_rule": "OPEN",
