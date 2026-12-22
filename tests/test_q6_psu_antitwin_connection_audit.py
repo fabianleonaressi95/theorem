@@ -1,3 +1,12 @@
+import sys
+from pathlib import Path
+
+# Ensure repository root is importable when pytest/unittest is launched from
+# a workflow runner or a nested working directory.
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 import numpy as np
 
 from scripts.audits.q6_psu_antitwin_connection_audit import (
@@ -29,8 +38,6 @@ def test_candidate_connection_and_curvature_obey_antitwin_signs():
     assert result["all_exact_checks_pass"] is True
 
 
-def test_curvature_transformation_has_minus_sign():
-    # The minus sign follows from F=d a and the Anti-Twin connection law.
 def test_audit_summary_checks_chain_map_residual_shapes():
     result = audit()
     assert result["antipodal_actions"]["boundary0_intertwining_max_abs"] == 0
