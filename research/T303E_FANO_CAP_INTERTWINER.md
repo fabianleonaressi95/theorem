@@ -1,73 +1,63 @@
-# T303e — Fano-cap incidence intertwiner for the two parity tetrahedra
+# T303e — Frame-derived canonical Fano cap for the two parity tetrahedra
 
-## Result
+## New result: the diagonal line is selected by the panel normal
 
-T303e gives an exact finite combinatorial model for each four-vertex sign-parity tetrahedron. It does **not** identify four vertices bijectively with all seven points of a Fano plane. Instead, it identifies the four vertices with a four-point cap (a quadrangle) in the Fano plane, namely the complement of a distinguished three-point line.
-
-Use the Fano model
+The earlier T303e chart selected a Fano diagonal line by fixing a coordinate axis. This revision removes that arbitrary choice. The eight Jitterbug panel labels are sign triples \(\epsilon=(a,b,c)\in\{\pm1\}^3\), and the ordered triangular panel frame has exact oriented normal sign formula
 \[
-P=\mathbb F_2^3\setminus\{0\},\qquad
-\mathcal L=\bigl\{\{u,v,u+v\}:u\ne v\bigr\}.
+n_\epsilon\sim(-bc,-ac,-ab).
 \]
-The selected diagonal line and cap are
+This is the sign-level normal formula induced by the panel frame convention in `audits/jitterbug_panel_frames.py`. Convert each normal component to a bit by \(+1\mapsto0\), \(-1\mapsto1\). The resulting vector \(x_\epsilon\in\mathbb F_2^3\) always has odd coordinate sum:
 \[
-L_0=\{(0,1,0),(0,0,1),(0,1,1)\},\qquad
-C=\{(1,x,y):x,y\in\mathbb F_2\}.
+x_1+x_2+x_3=1.
 \]
-No three points of C are collinear. Every pair u,v in C completes to the third point u+v in L0. The six edges of the tetrahedron are therefore grouped into three opposite-edge pairs, one pair for each point of L0.
-
-## Two parity charts
-
-For a sign triple epsilon, let
+Therefore the four possible normal-bit vectors form the affine plane
 \[
-\chi(\epsilon)=\left(1,\frac{1-\epsilon_1}{2},
-                         \frac{1-\epsilon_2}{2}\right)\in C.
+C=\{x\in\mathbb F_2^3:x_1+x_2+x_3=1\},
 \]
-For the positive-parity tetrahedron use chi-plus(epsilon)=chi(epsilon). For the negative-parity tetrahedron use the complement-normalized chart
+while the three nonzero even-parity vectors form the linear plane with zero removed:
 \[
-\chi_-(\epsilon)=\chi(-\epsilon).
+L_0=\{x\ne0:x_1+x_2+x_3=0\}.
 \]
-Each chart is a bijection from its four vertices to C. This is a declared coordinate convention, not a canonical choice of a diagonal line in the original geometry.
+In the standard vector model of the Fano plane, \(L_0\) is a Fano line and \(C\) is its complementary four-point cap. Thus the panel-normal sign relation itself selects the diagonal Fano line; no coordinate-axis choice is needed.
 
-Under global sign complement epsilon -> -epsilon, parity is exchanged and the normalized Fano cap coordinate is unchanged. Thus, after assigning positive parity to the left channel and negative parity to the right channel, complement exchanges the two channel copies and acts as the identity on the four cap coordinates.
+## Two tetrahedra, one normal cap
 
-## Exact equivariance certificate
+For either sign-parity class \(abc=+1\) or \(abc=-1\), the four vertices map bijectively to \(C\). Also
+\[
+n_{-\epsilon}=n_\epsilon,
+\]
+so global sign complement exchanges the two parity tetrahedra while preserving the Fano point. The two parity tetrahedra are two complementary sections of the same four-normal quotient.
 
-Consider all signed coordinate permutations
+Every pair of distinct cap points \(u,v\in C\) has \(u+v\in L_0\). For each of the three points in \(L_0\), exactly two tetrahedron edges complete to that point; those two edges are opposite. Hence the six tetrahedron edges are grouped into three opposite-edge pairs by the three diagonal Fano points.
+
+## Exact equivariance
+
+The 24 parity-preserving signed coordinate permutations are
 \[
 (g\epsilon)_i=s_i\epsilon_{\pi(i)},\qquad
 \pi\in S_3,\quad s_i\in\{\pm1\},\quad s_1s_2s_3=+1.
 \]
-There are exactly 3! times 4 = 24 such transformations. They preserve each parity tetrahedron. The audit constructs the induced permutation of C and finds its unique linear extension in GL(3,2).
+On normal signs they act by the same signed permutation. In bit coordinates, with \(t_i=0\) for \(s_i=+1\) and \(t_i=1\) for \(s_i=-1\), the induced action on the odd affine plane extends linearly to all of \(\mathbb F_2^3\):
+\[
+T_g(x)_i=x_{\pi(i)}+t_i(x_1+x_2+x_3).
+\]
+This is an invertible linear map. It preserves the even-parity plane and hence \(L_0\), and it preserves all seven Fano lines. The audit checks the direct normal-map identity, all 24 distinct matrices, and all \(24^2\) group-composition pairs. Its image is the order-24 stabilizer of \(L_0\), isomorphic to \(S_4\).
 
-The resulting image has order 24, hence is the full stabilizer of L0 in GL(3,2), and is isomorphic to S4. Both parity actions agree after the complement-normalized chart. Every induced matrix preserves all seven Fano lines, not merely the selected cap. The group law is checked for all 24 squared pairs.
+## Epistemic status
 
-This is an exact finite certificate for an S4-equivariant Fano-cap intertwiner. It is stronger than a point-count coincidence: it preserves the full Fano incidence relation and the tetrahedral edge-completion map.
+- **EXACT_COMBINATORIAL:** the normal sign formula forces the odd-parity cap and its complementary even-parity Fano line.
+- **EXACT_COMBINATORIAL:** each parity tetrahedron maps bijectively to the same four normal points; complement exchanges the channels and fixes the Fano point.
+- **EXACT_FINITE_CERTIFICATE:** the 24-element parity-preserving signed-coordinate group acts faithfully through the Fano-line stabilizer in \(GL(3,2)\).
+- **EXACT_EDGE_COMPLETION:** the six tetrahedron edges form three opposite-edge pairs indexed by the three points on the normal-selected Fano line.
+- **OPEN:** extension to the full independent \(GL(3,2)_L\times GL(3,2)_R\) action of Q6; a physical spinor or dynamical interpretation.
 
-## What this establishes — and what it does not
-
-- **EXACT_COMBINATORIAL:** each parity tetrahedron is a four-point Fano quadrangle; its six edges are completed by the three points on the diagonal line, two opposite edges per point.
-- **EXACT_FINITE_CERTIFICATE:** the 24-element parity-preserving signed-coordinate group acts faithfully through the line stabilizer in GL(3,2), with identical representations on the two normalized parity charts.
-- **EXACT_AFTER_DECLARED_CHART:** sign complement swaps the two channel copies and leaves the cap coordinate fixed.
-- **PARTIAL_SUBGROUP_ONLY:** this realizes an S4 subgroup inside each GL(3,2) channel. It does not intertwine the full independent GL(3,2)_L times GL(3,2)_R action of Q6.
-- **NOT_CLAIMED:** the distinguished diagonal Fano line is canonical in the Jitterbug geometry; it is selected by the coordinate chart.
-- **OPEN:** a canonical geometric selection of the diagonal line, an extension to the full Q6 group action, and any physical spinor/dynamical interpretation.
+The exact sign formula comes from the ordered triangle normal used by the existing Jitterbug frame reconstruction. It is an exact combinatorial consequence of that frame convention, not a claim that the Fano plane is physically embedded in three-dimensional space.
 
 ## Reproduction
 
-Run: python -m unittest tests.test_t303e_fano_cap_intertwiner -v
-Run: python scripts/audit_t303e_fano_cap_intertwiner.py
+```bash
+python -m unittest tests.test_t303e_fano_cap_intertwiner -v
+python scripts/audit_t303e_fano_cap_intertwiner.py
+```
 
-The audit uses only the Python standard library. It enumerates the 168 elements of GL(3,2), all 24 signed-coordinate transformations, the two parity charts, and all 576 group-composition pairs.
-
-## Literature context
-
-The standard vector model of the Fano plane uses the seven nonzero vectors of F2^3, with the line through distinct u,v equal to {u,v,u+v}. The line stabilizer is an order-24 subgroup isomorphic to S4. These classical facts support the ambient incidence/group model; the explicit parity-tetrahedron charts and the finite intertwiner audit above are project-specific computations, not claims attributed to the literature.
-
-
-## References
-
-- The Fano plane vector model, with points the seven nonzero vectors of F2^3 and lines {u,v,u+v}, is standard; see Jeremy L. Martin, *Lecture Notes on Algebraic Combinatorics*, section on finite projective planes: https://jlmartin.ku.edu/CombinatoricsNotes.pdf
-- The order-24 line stabilizer isomorphic to S4 is also described in the Cambridge finite-group/Fano-plane exercise solution: https://ourbigbook.com/codex/past-exam-of-the-mathematics-course-of-the-university-of-cambridge/2010/iii/paper-4/3/ii/solution/-/source
-
-These references support the classical Fano model and stabilizer fact. The chart, edge-pairing, and equivariance certificate in T303e are independently enumerated in the repository audit.
+The audit uses only the Python standard library. It enumerates the 168 elements of \(GL(3,2)\), the 24 signed-coordinate transformations, all seven Fano lines, and all 576 group-composition pairs.
