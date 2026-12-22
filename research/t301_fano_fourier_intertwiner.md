@@ -112,3 +112,25 @@ It verifies the Singer labels, the Fano incidence design identity, \(G_7^2=-7\),
 **Epistemic labels**
 - **EXACT_CERTIFICATE:** finite incidence matrix, additive Fourier eigenvalues, quadratic Gauss-sum identity, multiplicative-character selection rule, and normalized augmentation intertwiner.
 - **OPEN:** identification of the order-6 Davenport–Heilbronn phase \(t_7\) with a Q6 spectral vector/projector; theta-to-49-state identification; commutation with Q6 Kirchhoff/Hodge operators.
+
+
+## 6. Applying the operator to the Davenport–Heilbronn coefficient pair
+
+In the T301-B convention, the (f_3) coefficient vector is supported on the two primitive order-6 labels:
+[
+c=c_1v_1+c_5v_5,qquad
+c_1=\frac{1+it_7}{2},quad c_5=\frac{1-it_7}{2}.
+]
+Applying the normalized Fano intertwiner gives the exact four-component expression
+[
+oxed{
+Uc=-\frac{1}{4\sqrt2}
+\left[
+(1+it_7)(v_1+G_7v_4)
++(1-it_7)(v_5+G_7v_2)
+\right].
+}
+]
+Thus the primitive order-6 pair is not an invariant two-dimensional subspace for this Fano incidence operator: its image also occupies the quadratic-twist labels (4,2). The coefficient (t_7) is carried into these two additional components, multiplied by the independent quadratic Gauss sum (G_7).
+
+This is an exact algebraic consequence of the finite intertwiner **conditional on the T301-B coefficient convention**. It is not a claim that (t_7=G_7), nor that the four-dimensional character support is already a physical Q6 amplitude. The next test is to compare the resulting four-component vector with the T301-B functional-equation/root-number normalization and then with the independent 49-state mixed Q6 module.
