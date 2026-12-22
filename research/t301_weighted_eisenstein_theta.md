@@ -135,17 +135,18 @@ Keep the existing distinctions:
 4. Their difference is exactly \(-2160i\sqrt3\ne0\).
 5. The included standard-library audit verifies all ring arithmetic and the norm-one shell exactly.
 6. The companion cyclotomic audit verifies the period-7 Fourier coefficients and Gauss-phase identity exactly in \\(\\mathbb Q(\\zeta_{42})\\).
-6. The companion cyclotomic audit verifies the period-7 Fourier coefficients and Gauss-phase identity exactly in \\(\\mathbb Q(\\zeta_{42})\\).
-6. The companion cyclotomic audit verifies the period-7 Fourier coefficients and Gauss-phase identity exactly in \\(\\mathbb Q(\\zeta_{42})\\).
+7. T301-E supplies an exact Q6/Fano point-line incidence model and the Singer-normalizer quotient \\(C_6\\), with the nonsquare multipliers realized by dualities.
 
 **STANDARD THEOREM**
 - Harmonic theta modularity gives weight 7, level 21, character \(\chi_{-3}\), and cuspidality for this degree-6 weight.
 
 **OPEN**
 1. Derive the completed analytic functional equation, including the gamma factors and all normalizations, directly from the two completed Dirichlet L-functions; the finite Gauss-phase identity is already exact.
-2. Construct a natural intertwiner from the order-6 character module / weighted theta coefficients to the Q6 7-state sectors.
-3. Test whether the resulting operator respects the two-channel exchange and the Fano incidence maps.
-4. Only after such a map is defined, compare the 49-dimensional mixed sector with a two-variable Fourier or theta construction.
+2. Construct the normalized Fourier intertwiner from the two primitive order-6 Dirichlet character spaces to the point/line channel coefficient spaces.
+3. Insert the exact Gauss-phase coefficient into the 7-by-7 incidence coupling or its spectral projectors.
+4. Compare the weighted Eisenstein theta coefficients with the 49-state mixed Q6 module; T301-E defines the incidence geometry but not this theta identification.
+
+**Finite Q6/Fano bridge:** the exact point-line interpretation and the (C_6) Singer-normalizer quotient are now developed in `research/t301_q6_fano_c6_intertwiner.md` and checked by `scripts/audits/t301_q6_fano_c6_intertwiner_audit.py`.
 
 ## 7. Reproducibility
 
