@@ -1,0 +1,22 @@
+name: T290 H3-Q6 explicit cubic splitting fields
+on:
+  push:
+    paths:
+      - "audits/t290_h3_q6_explicit_cubic_splitting_fields.py"
+      - "tests/test_t290_h3_q6_explicit_cubic_splitting_fields.py"
+      - ".github/workflows/t290-h3-q6-explicit-cubic-splitting-fields.yml"
+  pull_request:
+    paths:
+      - "audits/t290_h3_q6_explicit_cubic_splitting_fields.py"
+      - "tests/test_t290_h3_q6_explicit_cubic_splitting_fields.py"
+jobs:
+  exact-cubic-splitting-fields:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy
+      - run: python -m audits.t290_h3_q6_explicit_cubic_splitting_fields
+      - run: python -m unittest tests.test_t290_h3_q6_explicit_cubic_splitting_fields -v
