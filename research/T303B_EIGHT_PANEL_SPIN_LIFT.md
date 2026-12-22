@@ -44,7 +44,7 @@ The cube of sign triples has six undirected Hamilton cycles using only Hamming-d
 
 The CI audit finds the same central sign \(-1\) for all six cycles at all five sampled checkpoints. Every one of the eight relative-frame edge angles is numerically \(\phi=\arccos(-1/3)=109.4712206\ldots^\circ\), matching the T302 Stachel panel angle. Consequently, the scalar part of each principal edge quaternion is \(\cos(\phi/2)=1/\sqrt3\); the audit records the individual edge quaternions so the ordered product can be inspected. No edge is at the \(\pi\)-branch, so the principal lift is unambiguous for these eight-panel Gray cycles. This is a robust numerical result for the chosen discrete connection; an exact symbolic product certificate is still open.
 
-The two four-panel parity classes behave differently: some of their cycle edges reach relative-frame angle \(180^\circ\). A shortest SO(3) geodesic at angle \(\pi\) has no unique axis, so any cycle containing such an edge has a branch-ambiguous principal Spin lift. The script withholds a canonical sign for those cycles, while retaining the principal sign for cycles with no \(\pi\)-edge. A continuous path or additional axis convention is required to resolve the ambiguous cases.
+The two four-panel parity classes behave differently: at the five sampled checkpoints, all 15 cycles in each parity class contain relative-frame edges at angle \(180^\circ\) (up to trace-rounding noise). A shortest SO(3) geodesic at angle \(\pi\) has no unique axis, so these cycles have branch-ambiguous principal Spin lifts. The script withholds a canonical sign for all of them. A continuous path or additional axis convention is required to resolve the ambiguity.
 
 ## 4. Two four-panel parity classes
 
@@ -72,5 +72,5 @@ The frame field is sampled along Gray pseudo-arclength, not physical time.
 - **EXACT_TELESCOPING:** the SO(3) product around any closed frame-label cycle is the identity by cancellation.
 - **EXACT_FOR_NON_PI_EDGE_ROTATIONS:** the principal quaternion lift of each individual edge, once the relative rotation is fixed.
 - **NUMERICALLY_AUDITED:** all six eight-panel Gray cycles have Spin(3) sign \(-1\) at five path checkpoints, with every edge angle matching \(\arccos(-1/3)\) and no \(\pi\)-branch edge.
-- **BRANCH-AMBIGUOUS:** a four-panel parity cycle containing a \(\pi\)-rotation edge has no canonical shortest-edge Spin lift; the audit records the ambiguous cycles separately.
+- **BRANCH-AMBIGUOUS:** all 30 sampled four-panel parity cycles (15 in each class across five checkpoints) contain a \(\pi\)-rotation edge; no canonical shortest-edge Spin sign is assigned.
 - **OPEN:** physical spinor interpretation, identification of parity classes with Q6 left/right Fano channels, \(\pi/8\) actuator twist, and Tribonacci coupling.
