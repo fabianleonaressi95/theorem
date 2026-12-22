@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """T301-F: exact Fourier form of the Fano point-line intertwiner.
 
-Standard-library only.  The calculation is exact in Q(zeta_42), with
-Phi_42(X)=X^12-X^6+1.  It separates the additive Singer C7 transform
-from the multiplicative C6 character transform.
+Standard-library only. The calculation is exact in Q(zeta_42), with
+Phi_42(X)=X^12-X^11+X^9-X^8+X^6-X^4+X^3-X+1.
+It separates the additive Singer C7 transform from the multiplicative C6 transform.
 """
 from fractions import Fraction
 from itertools import product
@@ -27,12 +27,15 @@ def mul(a, b):
     for i, x in enumerate(a):
         for j, y in enumerate(b):
             tmp[i + j] += x * y
-    # Phi_42(X)=X^12-X^6+1, hence X^k=X^(k-6)-X^(k-12).
+    # Phi_42 = X^12-X^11+X^9-X^8+X^6-X^4+X^3-X+1.
+    # Therefore X^12 = X^11-X^9+X^8-X^6+X^4-X^3+X-1.
+    replacement = {11: 1, 9: -1, 8: 1, 6: -1,
+                   4: 1, 3: -1, 1: 1, 0: -1}
     for k in range(len(tmp) - 1, N - 1, -1):
         c = tmp[k]
         if c:
-            tmp[k - 6] += c
-            tmp[k - 12] -= c
+            for degree, coefficient in replacement.items():
+                tmp[k - 12 + degree] += c * coefficient
             tmp[k] = Fraction(0)
     return tuple(tmp[:N])
 
@@ -66,10 +69,9 @@ def apply(M, v):
 
 
 def matmul(A, B):
+    from functools import reduce
     return tuple(
-        __import__("functools").reduce(
-            int.__xor__, (B[j] for j in range(3) if (row >> j) & 1), 0
-        )
+        reduce(int.__xor__, (B[j] for j in range(3) if (row >> j) & 1), 0)
         for row in A
     )
 
@@ -134,7 +136,7 @@ def main():
         G = add(G, scale(zpow(ZETA7, a), chi(a)))
     assert equal(mul(G, G), scale(ONE, -7))
 
-    # Additive Fourier eigenvalues of the circulant incidence matrix:
+    # Additive Fourier eigenvalues:
     # lambda_m = sum_{d in D} zeta_7^(m d)
     #          = (-1 - chi_7(m) G(chi_7))/2, m != 0.
     lam = {}
@@ -146,16 +148,13 @@ def main():
         assert equal(value, expected)
         lam[m] = value
 
-    # Multiplicative C6 Fourier basis.  3 generates F_7^*:
-    # 1,3,2,6,4,5.  Character index a is the vector
+    # Multiplicative C6 Fourier basis. 3 generates F_7^*:
+    # 1,3,2,6,4,5. Character index a is
     # v_a = sum_j zeta_6^(a j) e_(3^j).
-    # In this basis M acts by
-    # M v_a = -1/2 v_a - G/2 v_(a+3).
+    # In this basis M v_a = -1/2 v_a - G/2 v_(a+3).
     generator_orbit = [pow(3, j, 7) for j in range(6)]
     assert generator_orbit == [1, 3, 2, 6, 4, 5]
-    C = []
     for a in range(6):
-        row = []
         for b in range(6):
             coefficient = ZERO
             for j, m in enumerate(generator_orbit):
@@ -167,13 +166,8 @@ def main():
             target = scale(ONE, Fraction(-1, 2)) if a == b else ZERO
             if b == (a + 3) % 6:
                 target = scale(G, Fraction(-1, 2))
-            assert equal(coefficient, target)
-            row.append(coefficient)
-        C.append(row)
+            assert equal(coefficient, target), (a, b)
 
-    # The zero mode is the constant vector, eigenvalue 3.  Centering
-    # M by (3/7)J kills it; on the augmentation module the singular
-    # values are all sqrt(2), so U=(M-(3/7)J)/sqrt(2) is unitary.
     print("T301-F exact Fourier intertwiner: PASS")
     print("Fano difference set D = {3,5,6} in Singer coordinates")
     print("G(chi_7)^2 = -7; lambda_m = (-1-chi_7(m)G)/2 for m != 0")
