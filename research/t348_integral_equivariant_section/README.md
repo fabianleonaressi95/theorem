@@ -1,29 +1,28 @@
 # T348 — Exact integer feasibility of a D12-equivariant section
 
-T347 proved that the Reynolds-averaged rational right inverse is equivariant,
-but its denominator is 12. That fact alone does not exclude a different
-integral equivariant section.
+T347 certified the integral D12 actions and equivariance of the degree-one /
+degree-two pairing. The Reynolds-averaged rational right inverse has
+denominator 12, but that alone does not exclude another integral equivariant
+section.
 
-T348 encodes the full unknown matrix R in Z^(15 x 9) as 135 integer variables.
-It imposes both:
+T348 first computes an exact Smith decomposition of the integral surjection
+\(P:\mathbb Z^{15}\to\mathbb Z^9\). Since all nine Smith invariants are
+units, it obtains:
 
-- P R = I_9;
-- T_2(g) R = R S(g) for every one of the 24 simplicial automorphisms,
-  where S(g) = chi_3(g) T_1(g)^(-T).
+- an integral right inverse \(R_0\in\mathbb Z^{15\times9}\);
+- an integral kernel basis \(K\in\mathbb Z^{15\times6}\).
 
-The system has 81 right-inverse equations and 24*15*9 equivariance equations,
-for 3321 equations in 135 integer unknowns.
+Every integral right inverse is therefore uniquely parameterized as
+\(R=R_0+KC\), with \(C\in\mathbb Z^{6\times9}\): 54 integer unknowns.
+The D12-equivariance conditions give 3240 exact integer equations.
 
-## Exact decision
+The audit decides whether this system is feasible by comparing the canonical
+column-Hermite-normal forms of its coefficient matrix and its augmentation.
+Equality is equivalent to integer column-lattice membership. No rational-rank
+surrogate or inference from the Reynolds denominator is used.
 
-Let A x = b be this integer system. The audit computes the canonical
-column-Hermite-normal-form of A and of [A | b]. Equality holds exactly when
-b belongs to the integer column lattice of A. This is an integer-lattice
-membership test, not a rational rank test and not an inference from the
-Reynolds denominator.
+The mathematical outcome remains unclassified until the computation and CI
+complete successfully.
 
-The script reports the exact feasibility decision. It deliberately does not
-claim a particular outcome until the computation and CI complete.
-
-Labels: **EXACT_CERTIFICATE** for the deterministic integer-lattice decision.
-No Lean changes. No merge.
+Labels: **EXACT_CERTIFICATE** for the deterministic Smith and integer-lattice
+certificates. No Lean changes. No merge.
