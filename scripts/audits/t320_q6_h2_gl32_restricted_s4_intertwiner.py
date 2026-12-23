@@ -246,8 +246,8 @@ def build_audit():
     intertwiners=[]
     seed_used=[]
     for block_index,(_,_,size) in enumerate(specs):
-        hb=[a[block_index] for a in H_blocks]
-        db=[a[block_index] for a in D_blocks]
+        hb=H_blocks[block_index]
+        db=D_blocks[block_index]
         found=None
         for seed in range(1,81):
             X=[[F(((i*17+j*31+seed*13+(i*j)%11)%7)-3)
