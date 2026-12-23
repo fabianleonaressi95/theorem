@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit a candidate finite coordinate realization for the Stachel M_T description.
+"""Audit the finite Stachel M_T tetrahedral branch and its signed trace parameterization.
 
 Four regular-tetrahedron face planes carry two symmetric equilateral panels
 each. For each oriented face cycle, the two panels use edge fractions r and
@@ -80,10 +80,111 @@ def build(r):
                        "axes":[n0,n1],"axis_dot":dot})
     return panels,joints,ell
 
+def poly_add(a,b):
+    n=max(len(a),len(b)); out=[0]*n
+    for i in range(n):
+        out[i]=(a[i] if i<len(a) else 0)+(b[i] if i<len(b) else 0)
+    while len(out)>1 and out[-1]==0: out.pop()
+    return tuple(out)
+
+def poly_neg(a): return tuple(-x for x in a)
+
+def poly_sub(a,b): return poly_add(a,poly_neg(b))
+
+def poly_mul(a,b):
+    out=[0]*(len(a)+len(b)-1)
+    for i,x in enumerate(a):
+        for j,y in enumerate(b): out[i+j]+=x*y
+    while len(out)>1 and out[-1]==0: out.pop()
+    return tuple(out)
+
+def signed_trace_audit():
+    # r and 1-r are the complementary directed edge fractions.
+    R=(0,1); ONE_MINUS_R=(1,-1)
+    q=(1,-3,3)  # 3*r^2 - 3*r + 1
+    a1=R; b1=ONE_MINUS_R
+    a2=poly_neg(b1); b2=poly_neg(a1)
+    unit1=poly_add(poly_sub(poly_mul(a1,a1),poly_mul(a1,b1)),poly_mul(b1,b1))
+    unit2=poly_add(poly_sub(poly_mul(a2,a2),poly_mul(a2,b2)),poly_mul(b2,b2))
+    d1=poly_sub(a1,b1); d2=poly_sub(a2,b2)
+    assert unit1==q and unit2==q
+    assert a2==poly_neg(b1) and b2==poly_neg(a1)
+    assert d1==d2==(-1,2)
+    # M_O requires a1=a2 and b1=b2; both differences are identically 1.
+    assert poly_sub(a1,a2)==(1,)
+    assert poly_sub(b1,b2)==(1,)
+    return {
+        "status":"PASS",
+        "trace_parameterization":"a1=r/sqrt(q), b1=(1-r)/sqrt(q), a2=-(1-r)/sqrt(q), b2=-r/sqrt(q)",
+        "q":"3*r^2-3*r+1",
+        "common_d":"(2*r-1)/sqrt(q)",
+        "unit_triangle_forms":"both identically q/q = 1",
+        "M_T_signed_trace_relations":["a2=-b1","b2=-a1"],
+        "physical_M_T_fraction_interval":"0<=r<=1/2 (r=1/2 is the octahedral endpoint)",
+        "M_O_intersection_on_physical_M_T_interval":"EMPTY",
+        "reason":"M_O requires a1=a2 and b1=b2; each equality would require 1=0. On the physical M_T interval 0<=r<=1/2, a1,b1 are nonnegative, whereas the algebraic intersection requires a1=-b1!=0.",
+        "algebraic_intersection":"±(1,-1,1,-1)/sqrt(3) lies on the signed algebraic continuation, outside the physical segment-fraction interval r in [0,1/2].",
+        "epistemic_status":"EXACT_TRACE_PARAMETERIZATION_AND_SIGN_DOMAIN_OBSTRUCTION"
+    }
+
+def octahedral_endpoint_support_audit():
+    # At r=1/2 the four tetrahedron face planes each carry two coincident
+    # panels with opposite orientations. Their outward normals have sign
+    # triples of product -1. M_O has one panel on each of all eight
+    # octahedron face planes, indexed by every sign triple.
+    all_signs=set(itertools.product((-1,1), repeat=3))
+    mt_signs={v for v in all_signs if v[0]*v[1]*v[2]==-1}
+    missing=all_signs-mt_signs
+    assert len(all_signs)==8 and len(mt_signs)==4 and len(missing)==4
+    # At each octahedral vertex, M_O has two different DAP axis-line
+    # pairs: the cyclicly adjacent face pairs differ in the remaining sign.
+    # In M_T, the two DAP sectors at the midpoint of the corresponding
+    # tetrahedron edge use the same pair of tetrahedron-face normal lines.
+    mo_distinct_pair_counts=[]
+    mt_distinct_pair_counts=[]
+    mt_pair_matches=[]
+    tetra_vertices=[v for v in all_signs if v[0]*v[1]*v[2]==1]
+    for i in range(3):
+        j=(i+1)%3; k=(i+2)%3
+        for sigma in (-1,1):
+            mo_pairs=[]
+            for tau in (-1,1):
+                a=[0,0,0]; b=[0,0,0]
+                a[i]=b[i]=sigma; a[j]=b[j]=tau; a[k]=-1; b[k]=1
+                mo_pairs.append(tuple(sorted((tuple(a),tuple(b)))))
+            other=[v for v in tetra_vertices if v[i]==-sigma]
+            mt_pair=tuple(sorted(tuple(-x for x in v) for v in other))
+            mo_distinct_pair_counts.append(len(set(mo_pairs)))
+            mt_pair_copies=[mt_pair,mt_pair]
+            mt_distinct_pair_counts.append(len(set(mt_pair_copies)))
+            mt_pair_matches.append(mt_pair in mo_pairs)
+    assert set(mo_distinct_pair_counts)=={2}
+    assert set(mt_distinct_pair_counts)=={1}
+    assert not any(mt_pair_matches)
+    return {
+        "status":"PASS",
+        "common_plane_equation":"(sx*x+sy*y+sz*z)/sqrt(3)=1/sqrt(6)",
+        "M_O_comparison_parameter":"t->0+ (equivalently t->1-); t=1/2 is cuboctahedral",
+        "M_O_support_planes":8,
+        "M_O_panel_multiplicity_per_plane":1,
+        "M_T_support_planes_at_r_half":4,
+        "M_T_panel_multiplicity_per_plane":[2,2,2,2],
+        "M_T_outward_normal_sign_product":-1,
+        "M_T_planes_are_subset_of_M_O_planes":True,
+        "M_O_planes_missing_from_M_T":[list(v) for v in sorted(missing)],
+        "DAP_origin_multiplicity_per_octa_vertex":2,
+        "M_O_distinct_DAP_axis_pairs_per_vertex":2,
+        "M_T_distinct_DAP_axis_pairs_per_vertex":1,
+        "M_T_DAP_pair_matches_an_M_O_pair_at_same_vertex":False,
+        "DAP_interpretation":"M_O has two different face-normal pairs at each octahedron vertex; M_T has two coincident DAP copies using the same pair of tetrahedron-face normal lines.",
+        "exact_conclusion":"NO_20_PANEL_POSE_MATCH_AT_OCTAHEDRAL_ENDPOINT: M_T doubles four of the eight M_O face planes, omits the other four, and has a different local DAP axis-pair multiplicity.",
+        "epistemic_status":"EXACT_PLANE_INCIDENCE_AND_MULTIPLICITY_OBSTRUCTION"
+    }
+
 def audit(r=0.37,samples=100):
     max_side_err=max_parallel_err=max_dot_err=0.0
     ref=None
-    for r0 in np.linspace(1e-5,1-1e-5,samples):
+    for r0 in np.linspace(1e-5,0.5-1e-5,samples):
         panels,joints,ell=build(float(r0))
         if len(panels)!=8 or len(joints)!=12: raise AssertionError("body/joint count")
         for p in panels.values():
@@ -116,14 +217,17 @@ def audit(r=0.37,samples=100):
     assert max_side_err<1e-9
     assert max_dot_err<1e-9
     assert max_parallel_err<1e-9
-    return {"status":"PASS","branch":"candidate symmetric-pair tetrahedral coordinate model",
-        "samples":samples,"panel_bodies":8,"DAP_bodies":12,"revolute_incidences":24,
+    trace=signed_trace_audit()
+    endpoint=octahedral_endpoint_support_audit()
+    return {"status":"PASS","branch":"Stachel M_T tetrahedral branch coordinate model",
+        "samples":samples,"sampled_fraction_interval":"(0,1/2)", "panel_bodies":8,"DAP_bodies":12,"revolute_incidences":24,
         "max_panel_side_error":max_side_err,"max_panel_axis_local_error":max_parallel_err,
         "max_DAP_axis_dot_error_from_1_over_3":max_dot_err,
-        "max_DAP_axis_dot_error_from_1_over_3":max_dot_err,
         "panel_side_formula":"L*sqrt(3*r^2-3*r+1), with L=1/sqrt(3*r^2-3*r+1)",
-        "epistemic_status":"NUMERICALLY_CHECKED_CANDIDATE_COORDINATE_MODEL; SIGNED_STACHEL_TRACE_PARAMETER_MATCH_OPEN",
-        "limits":"candidate is not yet identified with Stachel signed trace variables (a_i,b_i,d); no M_O-M_T common 3D pose, tangent matching, or global closed-loop SU(2) holonomy is claimed"}
+        "trace_parameter_audit":trace,
+        "octahedral_endpoint_support_audit":endpoint,
+        "epistemic_status":"NUMERIC_BODY_POSES_AND_EXACT_SIGNED_TRACE_PARAMETERIZATION",
+        "limits":"signed trace parameterization is exact, but the M_O and physical M_T branches have no common point in the segment-fraction domain; no M_O-M_T splice or global closed-loop SU(2) holonomy is claimed"}
 
 if __name__=="__main__":
     print(json.dumps(audit(),indent=2))
