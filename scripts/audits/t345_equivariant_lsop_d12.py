@@ -73,8 +73,6 @@ def action_matrix(epsilon, c):
 
 def audit():
     graph_autos, autos = simplicial_automorphisms()
-    order12 = [p for p in autos if len({p[i] for i in range(12)}) == 12
-               and next((lambda cyc: cyc)(p), None) is not None]
     # A permutation is a 12-cycle iff its orbit from vertex 0 has length 12.
     order12 = []
     for p in autos:
@@ -124,7 +122,7 @@ def audit():
         "all_induced_matrices_in_GL3Z": True,
         "facet_count": len(FACES),
         "facet_minor_values": sorted(set(facet_determinants)),
-        "kind_kleinschmidt_l sop": "CERTIFIED",
+        "kind_kleinschmidt_l_sop": "CERTIFIED",
         "old_T341_pairing_transfers_unchanged": False,
         "next_step": "recompute T341/T343 over this equivariant l.s.o.p.",
     }, C, orbit
