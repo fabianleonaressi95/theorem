@@ -1434,7 +1434,7 @@ in this ordered basis. For every facet \(\sigma=[w_1,\ldots,w_d]\) of \(\Sigma\)
 \[
 \det_{(n,e_1,\ldots,e_d)}(n,w_1,\ldots,w_d)
 =
-\det(e_1,\ldots,e_d)(\bar w_1,\ldots,\bar w_d),
+\det_{(e_1,\ldots,e_d)}(\bar w_1,\ldots,\bar w_d),
 \tag{25.7}
 \]
 where the right-hand determinant is the projected coordinate determinant. Equivalently, if one insists on the standard ambient order \((e_1,\ldots,e_d,n)\), a fixed factor \((-1)^d\) appears; it is absorbed by the same global orientation convention, not by a face-dependent Jacobian.
