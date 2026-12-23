@@ -1,0 +1,30 @@
+name: PSU Anti-Twin coupled bimetric field-equation reduction
+on:
+  push:
+    paths:
+      - "scripts/audits/psu_antitwin_coupled_bimetric_field_equations.py"
+      - "tests/test_psu_antitwin_coupled_bimetric_field_equations.py"
+      - ".github/workflows/psu-antitwin-coupled-bimetric-field-equations.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/psu_antitwin_coupled_bimetric_field_equations.py"
+      - "tests/test_psu_antitwin_coupled_bimetric_field_equations.py"
+      - ".github/workflows/psu-antitwin-coupled-bimetric-field-equations.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip pytest
+      - run: pytest -q tests/test_psu_antitwin_coupled_bimetric_field_equations.py
+      - run: python scripts/audits/psu_antitwin_coupled_bimetric_field_equations.py --output psu_antitwin_coupled_bimetric_field_equations.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: psu-antitwin-coupled-bimetric-field-equations
+          path: psu_antitwin_coupled_bimetric_field_equations.json

@@ -1,3 +1,12 @@
+import sys
+from pathlib import Path
+
+# Ensure repository root is importable when pytest/unittest is launched from
+# a workflow runner or a nested working directory.
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 import numpy as np
 
 from scripts.audits.q6_psu_antitwin_connection_audit import (

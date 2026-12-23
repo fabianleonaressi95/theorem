@@ -1,0 +1,28 @@
+name: Ellis Anti-Twin icosahedral throat audit
+
+on:
+  push:
+    branches:
+      - "research/ellis-antitwin-icosahedral-throat-2026-12-19"
+    paths:
+      - "scripts/audits/ellis_antitwin_icosahedral_throat.py"
+      - "tests/test_ellis_antitwin_icosahedral_throat.py"
+      - ".github/workflows/ellis-antitwin-icosahedral-throat.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/ellis_antitwin_icosahedral_throat.py"
+      - "tests/test_ellis_antitwin_icosahedral_throat.py"
+      - "docs/research/ELLIS_ANTITWIN_ICOSAHEDRAL_THROAT.md"
+      - ".github/workflows/ellis-antitwin-icosahedral-throat.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip numpy pytest
+      - run: pytest -q tests/test_ellis_antitwin_icosahedral_throat.py
+      - run: python scripts/audits/ellis_antitwin_icosahedral_throat.py --output docs/research/ELLIS_ANTITWIN_ICOSAHEDRAL_THROAT.json

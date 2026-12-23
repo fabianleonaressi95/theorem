@@ -13,5 +13,22 @@
     "jitterbug_vertex_radius": "r_J(gamma)=EL*sqrt((1+2*cos(gamma)^2)/3)",
     "second_derivative_at_ve": "-2*EL/3"
   },
+  "frolov_warning": "The Jitterbug vertex circumradius has a strict maximum at the VE checkpoint; no direct Frolov throat identification follows.",
+  "ci": {
+    "workflow": "Jitterbug 600-cell metric and radial audit",
+    "run_id": 50479149811,
+    "event": "push",
+    "conclusion": "success",
+    "tested_commit": "23259176765fb5b9899929b543cf8078dda70092",
+    "test_command": "pytest -q tests/test_jitterbug_600cell_link_metric_and_radius.py",
+    "test_result": "3 passed in 0.14s",
+    "audit_command": "python scripts/audits/jitterbug_600cell_link_metric_and_radius.py --output docs/research/JITTERBUG_600CELL_LINK_METRIC_AUDIT.json",
+    "audit_result": "success",
+    "gram_matrix_max_abs_residual": 2.220446049250313e-16,
+    "icosahedron_checkpoint_gamma_degrees": 22.238756092964977,
+    "sampled_radius_min_over_EL": 0.7071067811865476,
+    "sampled_radius_max_over_EL": 1
+  }
+}
   "frolov_warning": "The Jitterbug vertex circumradius has a strict maximum at the VE checkpoint; no direct Frolov throat identification follows."
 }\n
