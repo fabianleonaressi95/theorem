@@ -31,5 +31,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: t321-q6-h2-abstract-module-cubical-cycles
-          path: artifacts/t321_q6_h2_abstract_module_cubical_cycles.json
+          path: artifacts/t321_q6_h2_abstract_module_in_cubical_cycles.json
           if-no-files-found: error
