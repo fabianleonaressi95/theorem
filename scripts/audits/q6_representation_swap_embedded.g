@@ -90,9 +90,6 @@ end;;
 # Python checker receives strict JSON on every GAP version.
 Q6_JSONEncode := function(Q6_obj)
     local Q6_parts, Q6_out, Q6_i;
-    if IsString(Q6_obj) then
-        return Concatenation("\"", Q6_obj, "\"");
-    fi;
     if IsInt(Q6_obj) then
         return String(Q6_obj);
     fi;
