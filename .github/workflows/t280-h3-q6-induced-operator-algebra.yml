@@ -1,0 +1,29 @@
+name: T280 H3 Q6 induced operator algebra
+
+on:
+  push:
+    paths:
+      - "audits/t280_h3_q6_induced_operator_algebra.py"
+      - "tests/test_t280_h3_q6_induced_operator_algebra.py"
+      - "research/T280_H3_Q6_INDUCED_OPERATOR_ALGEBRA.md"
+      - ".github/workflows/t280-h3-q6-induced-operator-algebra.yml"
+  pull_request:
+    paths:
+      - "audits/t280_h3_q6_induced_operator_algebra.py"
+      - "tests/test_t280_h3_q6_induced_operator_algebra.py"
+      - "research/T280_H3_Q6_INDUCED_OPERATOR_ALGEBRA.md"
+      - ".github/workflows/t280-h3-q6-induced-operator-algebra.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact induced operator algebra audit
+        run: python -m audits.t280_h3_q6_induced_operator_algebra
+      - name: Run regression tests
+        run: python -m unittest tests.test_t280_h3_q6_induced_operator_algebra -v

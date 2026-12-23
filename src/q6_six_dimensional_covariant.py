@@ -38,20 +38,22 @@ _J = (
 _I3 = np.eye(3)
 
 
-def smooth_so3_connection(x: np.ndarray) -> np.ndarray:
+def smooth_so3_connection(x: np.ndarray, scale: float = 1.0) -> np.ndarray:
     """Six so(3)-valued components with genuine noncommuting variation."""
     x = np.asarray(x, dtype=float)
     if x.shape != (6,):
         raise ValueError("x must have six coordinates")
+    if not np.isfinite(scale):
+        raise ValueError("connection scale must be finite")
     out = []
     for mu in range(6):
-        a, b, c = mu % 3, (mu + 1) % 3, (mu + 2) % 3
+        a, b, d = mu % 3, (mu + 1) % 3, (mu + 2) % 3
         out.append(
             (0.18 + 0.045*np.sin(2*pi*x[(mu + 3) % 6])) * _J[a]
             + 0.075*np.sin(2*pi*x[(mu + 1) % 6]) * _J[b]
-            + 0.055*np.cos(2*pi*x[(mu + 2) % 6]) * _J[c]
+            + 0.055*np.cos(2*pi*x[(mu + 2) % 6]) * _J[d]
         )
-    return np.asarray(out)
+    return float(scale) * np.asarray(out)
 
 
 def _vertices(n: int):
@@ -86,10 +88,10 @@ def _face_cells(n: int, coords, index):
     return tuple(faces)
 
 
-def _edge_transport(p, mu, h):
+def _edge_transport(p, mu, h, connection_scale=1.0):
     midpoint = np.asarray(p, dtype=float) * h
     midpoint[mu] += 0.5*h
-    return expm(h * smooth_so3_connection(midpoint)[mu])
+    return expm(h * smooth_so3_connection(midpoint, connection_scale)[mu])
 
 
 @dataclass
@@ -138,10 +140,14 @@ class CovariantCubicalComplex:
         return float(np.linalg.norm((self.d1 @ self.d0).data))
 
 
-def build_covariant_complex(n: int, *, flat: bool = False) -> CovariantCubicalComplex:
-    """Build K_n and its rank-three covariant cellular coboundaries."""
+def build_covariant_complex(
+    n: int, *, flat: bool = False, connection_scale: float = 1.0
+) -> CovariantCubicalComplex:
+    """Build K_n and rank-three coboundaries; scale=0 is the flat limit."""
     if int(n) != n or n < 1:
         raise ValueError("n must be a positive integer")
+    if not np.isfinite(connection_scale):
+        raise ValueError("connection_scale must be finite")
     n = int(n)
     coords, vertex_index = _vertices(n)
     edges, edge_index = _edge_cells(n, coords, vertex_index)
@@ -149,7 +155,10 @@ def build_covariant_complex(n: int, *, flat: bool = False) -> CovariantCubicalCo
 
     links = {}
     for p, _q, mu in edges:
-        links[(p, mu)] = _I3.copy() if flat else _edge_transport(p, mu, 1.0/n)
+        links[(p, mu)] = (
+            _I3.copy() if flat
+            else _edge_transport(p, mu, 1.0/n, connection_scale)
+        )
 
     # Block sparse D0: edge cochain at its positive endpoint q.
     r0, c0, v0 = [], [], []
