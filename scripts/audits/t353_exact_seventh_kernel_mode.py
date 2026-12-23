@@ -159,13 +159,15 @@ def verify_exact_jacobian_annihilation(v):
                     residuals.append(value)
                     row += 1
 
-                # Two angular rows. q1=(0,sz,-sy)/sqrt(2).
-                q1 = (ZERO,fscale(SQRT2,Fraction(sk,2)),
-                      fscale(SQRT2,Fraction(-sj,2)))
+                # Axis frame uses the signed face coordinates, not edge-loop order.
+                sx,sy,sz = face
+                # q1=(0,sz,-sy)/sqrt(2).
+                q1 = (ZERO,fscale(SQRT2,Fraction(sz,2)),
+                      fscale(SQRT2,Fraction(-sy,2)))
                 # q2=(-2,sx*sy,sx*sz)/sqrt(6).
                 q2 = (fscale(SQRT6,Fraction(-1,3)),
-                      fscale(SQRT6,Fraction(si*sj,6)),
-                      fscale(SQRT6,Fraction(si*sk,6)))
+                      fscale(SQRT6,Fraction(sx*sy,6)),
+                      fscale(SQRT6,Fraction(sx*sz,6)))
                 for q in (q1,q2):
                     value = ZERO
                     for c in range(3):
