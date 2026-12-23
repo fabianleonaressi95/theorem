@@ -1703,6 +1703,7 @@ X\setminus E_-=
 \tag{26.10}
 \]
 This is not the north-cone-only family in (26.7). Its partitioned stress-space image must be checked using the source's barred module and the actual star maps for this complementary indexing set. The §21 north-cone star calculation does not prove that second equality.
+
 ### 26.4. The exact quotient/naturality obligations
 
 The one-step argument now has four distinct algebraic checks:
@@ -1730,7 +1731,7 @@ The trace normalization in §25 supplies the ambient nonzero pairing scalar. It 
 
 This section isolates the precise gluing statement needed in §21.3. It is a finite-dimensional criterion; it does not assume the relative restriction theorem that remains to be proved.
 
-Let \(F\) be the selected external-face family in a simplicial complex \(M\). For a nonempty finite index set \(I=\{\sigma_0,\ldots,\sigma_q\}\subseteq F\), put
+Let \(F\) be the selected external-face family in a simplicial complex \(M\), equipped with a fixed total order. For a nonempty finite index set \(I=\{\sigma_0,\ldots,\sigma_q\}\subseteq F\), put
 \[
 \eta_I=\bigcup_{\sigma\in I}\sigma.
 \]
@@ -1753,7 +1754,7 @@ In degree zero,
 C^0_F(M)=\bigoplus_{\sigma\in F}\mathcal A_*(\operatorname{st}_\sigma M),
 \qquad
 C^1_F(M)=
-\bigoplus_{\substack{\{\sigma,\tau\}\subseteq F\\
+\bigoplus_{\substack{\sigma,\tau\in F,\ \sigma<\tau\\
 \sigma\cup\tau\in M}}
 \mathcal A_*(\operatorname{st}_{\sigma\cup\tau}M).
 \]
