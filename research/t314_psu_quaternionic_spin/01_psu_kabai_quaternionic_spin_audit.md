@@ -230,6 +230,24 @@ This is stronger than a bare cardinality coincidence: it is an explicit group ac
 preserving the four Q6 sectors. It is not yet a geometric PSU-to-Q6 identification,
 and it does not show that the 11 orbits correspond to physical PSU cells.
 
+### 11.3 Relation to the binary-octahedral lift
+
+The subgroup H is an octahedral S4. From the quaternionic construction in §5,
+the binary octahedral group 2O fits into the central extension
+
+    1 -> {+1,-1} -> 2O -> O ~= S4 -> 1.
+
+Compose this quotient map with the faithful S4 action on Q6 above. This gives
+an exact 2O action on the 64 Q6 states, but its kernel is precisely the central
+{+1,-1}. Consequently the 2O-orbits are the same 11 orbits listed above.
+
+This is the key spinorial limitation: in this induced action, q and -q produce
+the same permutation of Q6 states. The Q6 action captures the octahedral
+rotation but forgets the sign distinguishing the two spin lifts. A
+spin-sensitive extension of the state space or a different representation
+would be needed to make the central element act nontrivially; such a
+construction is OPEN and is not asserted here.
+
 ### 11.3 Reproducibility
 
 Run:
@@ -260,3 +278,4 @@ coverage of the orbit partition, and the exact orbit sizes above.
 3. John Voight, *Quaternion Algebras*, section on finite quaternionic unit groups / binary octahedral group: https://jvoight.github.io/quat/quat-book-v0.9.15.pdf
 4. T313, PR #1718: https://github.com/fabianleonaressi95/theorem/pull/1718
 5. T308, PR #1713: https://github.com/fabianleonaressi95/theorem/pull/1713
+6. Daniel A. Ramras, *Connectivity of the Coset Poset* (2002), Lemma 4.3.27 and Facts 4.3.26–4.3.28: https://arxiv.org/abs/math/0208176
