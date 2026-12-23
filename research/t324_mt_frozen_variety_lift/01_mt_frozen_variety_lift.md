@@ -44,13 +44,28 @@ For each sampled M_T configuration, T324:
 
 The five samples are \(r=0.05,0.125,1/3,0.375,0.49\).
 
+## Numerical result
+
+CI run 51369313889 passed. Across the five M_T samples:
+- maximum nonlinear constraint residual: 3.45e-16;
+- maximum local-frame alignment residual: 4.46e-16;
+- scale-relative finite-difference Jacobian rank: 113 at every sample
+  (nullity 7).
+
+A central-difference tangent at r=0.25 has norm 7.2538 after quotienting
+global SE(3), with relative constraint residual 2.67e-8. This independently
+exhibits the non-rigid tangent direction on M_T. The scale-relative rank
+threshold is used because a machine-epsilon-only cutoff promoted numerical
+roundoff singular values to spurious rank.
+
 ## What a successful audit establishes
 
-A passing run establishes that the sampled M_T poses, after body relabelling
-and proper local-frame changes, satisfy the **same fixed nonlinear
-\(SE(3)^{20}\) constraint system** as M_O. Combined with the exact M_T
-parameterization and the exact M_O certificate, this gives two explicit
-finite-motion families in one abstract linkage configuration variety.
+The sampled M_T poses, after body relabelling and proper local-frame changes,
+satisfy the **same fixed nonlinear \(SE(3)^{20}\) constraint system** as
+M_O. Combined with the exact M_T parameterization and the exact M_O
+certificate, this gives two explicit finite-motion families in one abstract
+linkage configuration variety, with one internal infinitesimal motion along
+each sampled branch.
 
 ## What it does not establish
 
