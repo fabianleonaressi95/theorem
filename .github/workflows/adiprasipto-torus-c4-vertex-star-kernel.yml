@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "scripts/audits/adiprasipto_torus_c4_vertex_star_kernel.py"
+      - "scripts/audits/adiprasipto_torus_c4_vertex_star_kernel_degree2.py"
+      - "scripts/audits/adiprasipto_torus_c4_vertex_star_kernel_degree3.py"
       - ".github/workflows/adiprasipto-torus-c4-vertex-star-kernel.yml"
   push:
     branches: [main]
@@ -33,3 +35,5 @@ jobs:
         run: python scripts/audits/adiprasipto_torus_c4_vertex_star_kernel.py
       - name: Run exact rational degree-two vertex-star audit
         run: python scripts/audits/adiprasipto_torus_c4_vertex_star_kernel_degree2.py
+      - name: Run exact rational degree-three vertex-star audit
+        run: python scripts/audits/adiprasipto_torus_c4_vertex_star_kernel_degree3.py
