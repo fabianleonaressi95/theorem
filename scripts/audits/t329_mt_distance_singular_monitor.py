@@ -23,9 +23,9 @@ if str(ROOT) not in sys.path:
 
 from scripts.audit_vesica_jitterbug_revolute_jacobian import configuration
 from scripts.audits.t323_nonlinear_se20_constraint_map import body_local_joint_data
-from scripts.audits.t324_mt_frozen_variety_lift import audit_one_r, graph_data, pack, unpack, so3_log
+from scripts.audits.t324_mt_frozen_variety_lift import audit_one_r, graph_data, so3_log
 from scripts.audits.t327_pseudo_arclength_frozen_variety import (
-    make_chart, residual_y, central_jacobian, null_tangent, corrector,
+    make_chart, residual_y, central_jacobian, null_tangent, corrector, pack, unpack,
 )
 
 INITIAL_STEP = 0.01
@@ -128,7 +128,6 @@ def trace_with_diagnostics(y0, tangent0, direction, expand, body_ids, records):
 def lift_mt_samples(body_ids, records, seed, trace_points):
     mt_nodes, mt_edges, cube_nodes, cube_edges, mapping, iso_count = graph_data()
     anchor = seed[body_ids[0]]
-    path_poses = [(point, unpack(point["x"], body_ids)) for point in []]
     reports = []
     for r in MT_SAMPLES:
         report = audit_one_r(
