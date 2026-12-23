@@ -152,7 +152,7 @@ These stabilizers have different group structure, so the two transitive S4-sets 
 \qquad
 \dim_{\mathbb F_2} V_{\mathrm{2-subsets}}^{\sigma}=2.
 \]
-The matrices are explicitly constructed and checked in scripts/audits/t316_s4_permutation_module_comparison.py, which is included in the T316 CI workflow.
+The matrices are explicitly constructed and checked in scripts/audits/t316_s4_permutation_module_comparison.py, which is included in the T316 CI workflow. The same script enumerates all invariant subspaces over GF(2): it finds 7 for the face-normal module and 9 for the 2-subset module. Every composition series in both modules has factor-dimension profile 1,1,2,2. Thus the two modules have the same simple-factor dimensions but different extension structures; the 4-cycle fixed-space dimensions distinguish them.
 
 The existing [Q6 binary-octahedral bridge, PR #1681](https://github.com/fabianleonaressi95/theorem/pull/1681), identifies the 6D augmentation restriction with the **2-subset action**. Thus it is not the same 6D permutation module as the six directed cube-face normals. The common dimension six is insufficient to identify them.
 

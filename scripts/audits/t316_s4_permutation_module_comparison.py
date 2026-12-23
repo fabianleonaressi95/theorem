@@ -89,6 +89,91 @@ def fixed_space_dimension(p):
     return len(cycle_type(p))
 
 
+
+def permute_mask(mask, p):
+    out = 0
+    for source, target in enumerate(p):
+        if (mask >> source) & 1:
+            out |= 1 << target
+    return out
+
+
+def span_gf2(vectors):
+    sub = {0}
+    for v in vectors:
+        sub |= {x ^ v for x in tuple(sub)}
+    return frozenset(sub)
+
+
+def invariant_closure(seed, perms):
+    sub = set(span_gf2(seed))
+    changed = True
+    while changed:
+        changed = False
+        for vector in tuple(sub):
+            for p in perms:
+                image = permute_mask(vector, p)
+                if image not in sub:
+                    sub = set(span_gf2(tuple(sub) + (image,)))
+                    changed = True
+    return frozenset(sub)
+
+
+def all_invariant_subspaces(perms, dimension):
+    zero = frozenset({0})
+    seen = {zero}
+    queue = [zero]
+    while queue:
+        sub = queue.pop()
+        for vector in range(1 << dimension):
+            if vector not in sub:
+                larger = invariant_closure(tuple(sub) + (vector,), perms)
+                if larger not in seen:
+                    seen.add(larger)
+                    queue.append(larger)
+    return seen
+
+
+def subspace_dimension(sub):
+    size = len(sub)
+    assert size and size & (size - 1) == 0
+    return size.bit_length() - 1
+
+
+def composition_factor_profiles(subspaces):
+    ordered = tuple(subspaces)
+    bottom = min(ordered, key=len)
+    top = max(ordered, key=len)
+    dimensions = {sub: subspace_dimension(sub) for sub in ordered}
+
+    def covers(sub):
+        for larger in ordered:
+            if len(larger) <= len(sub) or not sub.issubset(larger):
+                continue
+            if not any(
+                sub.issubset(middle) and middle.issubset(larger)
+                and middle not in (sub, larger)
+                for middle in ordered
+            ):
+                yield larger
+
+    memo = {}
+
+    def paths(sub):
+        if sub == top:
+            return [()]
+        if sub in memo:
+            return memo[sub]
+        out = []
+        for larger in covers(sub):
+            increment = dimensions[larger] - dimensions[sub]
+            out.extend((increment,) + tail for tail in paths(larger))
+        memo[sub] = out
+        return out
+
+    return paths(bottom)
+
+
 def main():
     rotations = signed_cube_rotations()
     diagonals = ((1, 1, 1), (1, 1, -1), (1, -1, 1), (1, -1, -1))
@@ -150,6 +235,21 @@ def main():
     assert len(face_matrix_4) == len(pair_matrix_4) == 6
     assert all(sum(row) == 1 for row in face_matrix_4 + pair_matrix_4)
 
+
+    # Enumerate every invariant GF(2)-subspace of both 6D permutation modules.
+    # This gives their composition-factor dimensions independently of GAP.
+    face_subspaces = all_invariant_subspaces(face_perms, 6)
+    pair_subspaces = all_invariant_subspaces(pair_perms, 6)
+    assert len(face_subspaces) == 7
+    assert len(pair_subspaces) == 9
+    face_profiles = composition_factor_profiles(face_subspaces)
+    pair_profiles = composition_factor_profiles(pair_subspaces)
+    assert face_profiles and pair_profiles
+    assert all(tuple(sorted(profile)) == (1, 1, 2, 2)
+               for profile in face_profiles)
+    assert all(tuple(sorted(profile)) == (1, 1, 2, 2)
+               for profile in pair_profiles)
+
     # Orbit/stabilizer checks for the four S4-sets.
     def stabilizer(predicate):
         return [a for a in rotations if predicate(a)]
@@ -187,6 +287,8 @@ def main():
     print("proper cube rotations / S4 elements:", len(rotations))
     print("directed face normals: 6 points; stabilizer C4; fixed dimension for 4-cycle = 3")
     print("Q6 two-subsets: 6 points; stabilizer V4; fixed dimension for 4-cycle = 2")
+    print("both 6D modules have GF(2) composition-factor dimensions 1,1,2,2")
+    print("invariant subspaces: face module 7; Q6 two-subset module 9")
     print("8 cube vertices: transitive orbit; stabilizer C3 (not S3)")
     print("24 face-vertex incidences: regular S4-set")
     print("4-cycle face permutation:", f4)
