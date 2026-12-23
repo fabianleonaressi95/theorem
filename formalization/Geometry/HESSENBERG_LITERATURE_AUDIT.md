@@ -89,3 +89,14 @@ Accordingly:
 ## Conclusion
 
 The project now has a clean separation: the Fano plane is constructed directly as \(PG(2,2)\) and its finite Desargues configurations are exhaustively audited; the general Pappus-to-Desargues implication remains a separate Hessenberg proof obligation. This prevents a finite example, a conditional wrapper, or an external formalization from being misreported as a proof in this repository.
+
+
+## Case-by-case transfer added
+
+The detailed transfer specification is now tracked separately:
+
+- formalization/Geometry/HESSENBERG_PROOF_TRANSFER.md gives the incidence adapters, the explicit Desargues configuration class, the three exceptional proof stages H1/H2/H3, the cyclic and reversed cases, and the global perspective conversion.
+- formalization/Geometry/HESSENBERG_PAPPUS_CALL_LEDGER.md fixes the exact carrier triples and output intersections for all six Pappus invocations.
+- formalization/Geometry/HESSENBERG_PROOF_TRANSFER.json records the dependency outline in machine-readable form.
+
+This is still a transfer specification, not a local proof certificate. The general theorem remains OPEN until the adapter lemmas, forbidden-collinearity lemmas, eight-branch classification, and all six concrete Pappus configurations are proved in this repository.
