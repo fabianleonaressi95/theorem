@@ -1,0 +1,27 @@
+name: T341 integral perfect pairing and splitting
+on:
+  push:
+    branches:
+      - research/t341-integral-perfect-pairing-splitting
+  pull_request:
+    paths:
+      - "scripts/audits/t341_integral_perfect_pairing.py"
+      - "tests/test_t341_*.py"
+      - "research/t341_integral_perfect_pairing/**"
+      - ".github/workflows/t341-integral-perfect-pairing.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-perfect-pairing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact arithmetic dependency
+        run: python -m pip install sympy
+      - name: Run T341 exact perfect-pairing audit
+        run: python scripts/audits/t341_integral_perfect_pairing.py
