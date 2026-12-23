@@ -155,7 +155,8 @@ def octahedral_endpoint_support_audit():
             other=[v for v in tetra_vertices if v[i]==-sigma]
             mt_pair=tuple(sorted(tuple(-x for x in v) for v in other))
             mo_distinct_pair_counts.append(len(set(mo_pairs)))
-            mt_pair_copies=[mt_pair,mt_pair]\n            mt_distinct_pair_counts.append(len(set(mt_pair_copies)))
+            mt_pair_copies=[mt_pair,mt_pair]
+            mt_distinct_pair_counts.append(len(set(mt_pair_copies)))
             mt_pair_matches.append(mt_pair in mo_pairs)
     assert set(mo_distinct_pair_counts)=={2}
     assert set(mt_distinct_pair_counts)=={1}
