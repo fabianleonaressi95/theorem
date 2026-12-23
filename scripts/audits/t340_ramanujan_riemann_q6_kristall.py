@@ -6,7 +6,7 @@ The executable certificate checks the finite combinatorics only; it does not
 numerically approximate zeta zeros or claim a zeta/Q6 spectral correspondence.
 """
 import json
-from collections import Counter
+from collections import Counter, deque
 from math import comb
 
 
@@ -81,13 +81,33 @@ def kristall_graph_audit():
         degree[u] += 1
         degree[v] += 1
     histogram = dict(sorted(Counter(degree).items()))
+    adjacency = [[] for _ in range(14)]
+    for u, v in edges:
+        adjacency[u].append(v)
+        adjacency[v].append(u)
+    colors = [None] * 14
+    bipartite = True
+    for root in range(14):
+        if colors[root] is not None:
+            continue
+        colors[root] = 0
+        queue = deque([root])
+        while queue:
+            u = queue.popleft()
+            for v in adjacency[u]:
+                if colors[v] is None:
+                    colors[v] = 1 - colors[u]
+                    queue.append(v)
+                elif colors[v] == colors[u]:
+                    bipartite = False
     assert len(edges) == 48
     assert histogram == {6: 8, 8: 6}
+    assert not bipartite
     return {
         "vertices": 14,
         "edges": len(edges),
         "degree_histogram": histogram,
-        "bipartite": False,
+        "bipartite": bipartite,
         "reason": "the full graph includes octahedron triangles",
     }
 
