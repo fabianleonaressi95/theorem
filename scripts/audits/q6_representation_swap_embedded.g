@@ -81,41 +81,47 @@ Q6_factorSwapChecks := [
 Q6_Assert(ForAll(Q6_factorSwapChecks, Q6_ok -> Q6_ok),
           "The quotient swap does not exchange the two GL(3,2) factors");
 
-Q6_ToBits := function(Q6_matrix)
-    return List(Q6_matrix, Q6_row -> List(Q6_row, IntFFE));
+Q6_ToBitRows := function(Q6_matrix)
+    return List(Q6_matrix, Q6_row ->
+        Concatenation(List(Q6_row, Q6_entry -> String(IntFFE(Q6_entry)))));
 end;;
 
-# GAP's generic String(list) is a display representation, not a JSON
-# contract. Serialize nested integer lists recursively so the independent
-# Python checker receives strict JSON on every GAP version.
-Q6_JSONEncode := function(Q6_obj)
+# Export matrices as JSON arrays of binary strings. This avoids GAP's
+# ambiguous display formatting for nested lists and is decoded independently
+# by Python's _decode_bit_rows routine.
+Q6_JSONBitMatrix := function(Q6_matrix)
+    local Q6_rows, Q6_out, Q6_i;
+    Q6_rows := Q6_ToBitRows(Q6_matrix);
+    Q6_out := "[";
+    for Q6_i in [1..Length(Q6_rows)] do
+        if Q6_i > 1 then
+            Q6_out := Concatenation(Q6_out, ",");
+        fi;
+        Q6_out := Concatenation(Q6_out, "\"", Q6_rows[Q6_i], "\"");
+    od;
+    return Concatenation(Q6_out, "]");
+end;;
+
+Q6_JSONBitMatrixList := function(Q6_matrices)
     local Q6_parts, Q6_out, Q6_i;
-    if IsInt(Q6_obj) then
-        return String(Q6_obj);
-    fi;
-    if IsList(Q6_obj) then
-        Q6_parts := List(Q6_obj, Q6_JSONEncode);
-        Q6_out := "[";
-        for Q6_i in [1..Length(Q6_parts)] do
-            if Q6_i > 1 then
-                Q6_out := Concatenation(Q6_out, ",");
-            fi;
-            Q6_out := Concatenation(Q6_out, Q6_parts[Q6_i]);
-        od;
-        return Concatenation(Q6_out, "]");
-    fi;
-    Error("Q6_JSONEncode only supports integer lists");
+    Q6_parts := List(Q6_matrices, Q6_JSONBitMatrix);
+    Q6_out := "[";
+    for Q6_i in [1..Length(Q6_parts)] do
+        if Q6_i > 1 then
+            Q6_out := Concatenation(Q6_out, ",");
+        fi;
+        Q6_out := Concatenation(Q6_out, Q6_parts[Q6_i]);
+    od;
+    return Concatenation(Q6_out, "]");
 end;;
-
-
 
 PrintTo(
     "research/q6_representation_audit/independent_checker/data/Q6_REP_001_embedded_swap.json",
     Concatenation(
-        "{\"B36\":", Q6_JSONEncode(Q6_ToBits(Q6_B36)),
-        ",\"S_Q\":", Q6_JSONEncode(Q6_ToBits(Q6_SQ)),
-        ",\"T_actual\":", Q6_JSONEncode(Q6_ToBits(Q6_Tactual)),
-        ",\"rho_Q\":", Q6_JSONEncode(List(Q6_Q.genimages, Q6_ToBits)),
+        "{\"B36\":", Q6_JSONBitMatrix(Q6_B36),
+        ",\"S_Q\":", Q6_JSONBitMatrix(Q6_SQ),
+        ",\"T_actual\":", Q6_JSONBitMatrix(Q6_Tactual),
+        ",\"rho_Q\":", Q6_JSONBitMatrixList(Q6_Q.genimages),
         "}\n"
     )
 );;
