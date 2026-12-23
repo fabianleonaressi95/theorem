@@ -144,6 +144,70 @@ Reproduce with:
 
 The script uses integer matrices and exact finite enumeration only; it checks group closure, the induced S4 permutation action, regularity on all 24 Jessen vertices, transitivity on the eight Kabai circles, preservation of \(K_{2,2,2,2}\), and the eight 24-element diagonal orbits.
 
+
+## 7. Exact S4 phase cocycle on the eight Jitterbug panels and 24 edge states
+
+T307's panel frame is intrinsic once the oriented tetrahedral axis is fixed. Write
+\[
+n=\frac{u}{\sqrt3},\quad
+e_1=\frac{(-u_2,u_1,0)}{\sqrt2},\quad
+e_2=\frac{(-u_3u_1,-u_3u_2,2)}{\sqrt6},
+\qquad u_i\in\{\pm1\}.
+\]
+This is exactly T307's choice \(e_1=\operatorname{unit}(e_z\times n)\), \(e_2=n\times e_1\), because every tetrahedral axis has \(|n_3|=1/\sqrt3<0.9\).
+
+For a proper cube rotation \(g\in S_4\), the target oriented axis is \(u'=gu\). The transformed in-plane frame differs from the target frame by a rotation \(\phi(g,u)\). Integer dot products give
+\[
+\cos\phi=\frac C2,\qquad
+\sin\phi=\frac S{2\sqrt3},
+\]
+where
+\[
+C=(-u_2',u_1',0)\cdot g(-u_2,u_1,0),\quad
+S=(-u_3'u_1',-u_3'u_2',2)\cdot g(-u_2,u_1,0).
+\]
+The only possible pairs \((C,S)\) are
+\[
+(2,0),(1,3),(-1,3),(-2,0),(-1,-3),(1,-3),
+\]
+so \(\phi(g,u)=t(g,u)\pi/3\) with \(t\in\mathbb Z/6\mathbb Z\). This is an exact phase cocycle:
+\[
+\boxed{t(gh,u)=t(g,hu)+t(h,u)\pmod 6.}
+\]
+It was checked for every pair of the 24 rotations and all eight oriented axes.
+
+The T307 triangle has vertices at in-plane phases \(\gamma+2\pi j/3\), \(j=0,1,2\). Therefore
+\[
+g:P(u,\gamma)\mapsto P(gu,\gamma+\phi(g,u)).
+\]
+The panel as an *unlabelled triangle* has period \(2\pi/3\). For a fixed panel configuration, the S4 stabilizer has order 3 (the phases 0, 120, 240 degrees about its oriented axis), hence its orbit has size
+\[
+|S_4|/3=8.
+\]
+Thus S4 is transitive on the eight panel configurations, but it does **not** preserve a fixed-time slice: a rotation generally shifts \(\gamma\) by a multiple of 60 degrees. This is an equivariance of the continuous panel family, not a claim that all eight panels at one common \(\gamma\) form a static S4-invariant configuration.
+
+An individual edge remembers which of the three sides of the triangle is selected. Its phase is therefore the lifted coordinate
+\[
+\alpha=\gamma+\frac{2\pi j}{3}\pmod{2\pi}.
+\]
+The edge-state space is a three-fold cover of the unlabelled panel phase circle. The three nonidentity rotations in the oriented-axis stabilizer shift \(\alpha\) by 120 or 240 degrees and cycle the three edges; no nonidentity element fixes an individual edge state. Hence
+\[
+\boxed{|\operatorname{Orb}_{S_4}(\text{one edge state})|=24,\quad
+|\operatorname{Stab}_{S_4}(\text{one edge state})|=1.}
+\]
+The 24 edge states in this orbit are the three edge choices on each of the eight oriented panels, reached at the phase shifts prescribed by the cocycle.
+
+### Exact audit and epistemic status
+
+Reproduce with:
+`python3 scripts/audits/t312_s4_jitterbug_panel_edge_cocycle.py`
+
+The integer-only audit verifies group closure, all six phase values, the cocycle identity for all \(24^2\times8\) cases, the eight-element panel orbit/stabilizer 3, and the 24-element edge-state orbit/stabilizer 1.
+
+- **EXACT_CERTIFICATE:** S4 phase cocycle, panel orbit and edge-state orbit for the T307 parametrized panel family.
+- **PROVED_FROM_PARAMETRIZATION:** the phase action on panel vertices and edges follows from the displayed moving-frame equations.
+- **OPEN:** identification of this panel family with the full mechanical linkage including all bars/hinges, and a direct panel-to-Kabai-circle correspondence. The phase cocycle alone does not establish such an identification.
+
 ## 6. Epistemic labels
 
 | Statement | Status |
