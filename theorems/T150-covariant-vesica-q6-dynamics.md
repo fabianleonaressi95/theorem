@@ -157,12 +157,23 @@ The statements in this document are finite-dimensional algebra and calculus. The
 
 ## 10. Archived-link equivariance checkpoint
 
-A reproducible archive-level audit now compares the two distinct vertex involutions
+A reproducible archive-level audit compares the two distinct vertex involutions
 \[
 p(g)=g\oplus7,\qquad c(g)=g\oplus63
 \]
-on all 192 archived oriented-edge link matrices. The first checkpoint fixes the fibre identification to \(K_g=I\) at every vertex and checks SO(3) equality, SU(2) direct equality, and SU(2) equality modulo the centre, correcting for reversal of the stored edge orientation.
+on all 192 archived Q6 edge-link matrices. The first checkpoint fixes the fibre identification to \(K_g=I\) at every vertex and checks SO(3) equality, SU(2) direct equality, and SU(2) equality modulo the centre, correcting for reversal of the stored edge orientation.
 
-This is deliberately **not** a test of arbitrary \(K_g\). If the identity-fibre test fails for an involution, that failure does not rule out equivariance with a nontrivial family \(K_g\); it means that such a family must be specified and solved for separately.
+**NUMERIC — original archived data, identity fibre maps.** The T148/T150 GitHub Actions run #12 completed successfully and published artifact \`T148-T150-original-q6-audits\` (artifact ID \`17677812183\`). The T150 report gives:
 
-The audit is run against the original tracked NPZ archive by the T148 workflow and publishes a JSON artifact. Its output, not an assumption based on the vertex permutation, determines whether complement equivariance holds. The p-map is retained as a regression control. The complement result is not pre-classified as passing.
+| Involution | SO(3) max Frobenius residual | SU(2) direct max Frobenius residual | SU(2) projective max residual |
+|---|---:|---:|---:|
+| \(p(g)=g\oplus7\) | 0 | 0 | 0 |
+| \(c(g)=g\oplus63\) | 2.387820669823522 | 1.3623604186294438 | 1.3623604186294438 |
+
+For \(p\), the comparison covers all 192 edges (96 mapped edges reverse the stored orientation); all three residuals are exactly zero in the archived floating-point arrays. Thus the archived links are equivariant under \(p\) with the identity fibre identification, in both SO(3) and SU(2).
+
+For \(c\), all 192 mapped edges reverse the stored orientation, but the residuals are nonzero and far above the \(10^{-10}\) threshold. Hence the complement is **not** equivariant with the identity fibre identification, either in SO(3) or in SU(2), including modulo the SU(2) centre. This is a genuine distinction between the two vertex involutions for the archived connection data.
+
+The companion T148 face report independently confirms 240 coordinate faces, 24 flat faces at tolerance \(10^{-10}\), and exact numerical equality of paired face holonomies under \(p\) (SO(3) and SU(2) matrix residuals both zero). Its SO(3)/SU(2) double-cover angle relation has maximum residual \(8.881784197001252\times10^{-16}\).
+
+**Scope limitation.** This is a numerical audit of the tracked floating-point archive, not a symbolic proof for arbitrary exact-valued links. The identity-fibre failure for \(c\) does **not** rule out equivariance with a nontrivial vertex-dependent family \(K_g\); solving for such a family is a separate open problem. The result also does not identify a physical Anti-Twin law or derive the archived connection from Vesica/PSU geometry.
