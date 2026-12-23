@@ -1,0 +1,33 @@
+name: T344 primitive unit-pairing class
+on:
+  push:
+    branches:
+      - research/t344-primitive-unit-pairing-class
+  pull_request:
+    paths:
+      - "scripts/audits/t344_primitive_unit_pairing_class.py"
+      - "scripts/audits/t342_pairing_cokernel_discriminant.py"
+      - "scripts/audits/t341_integral_perfect_pairing.py"
+      - "scripts/audits/t340_integral_carrier_lattice.py"
+      - "scripts/audits/t326_rank_one_paired_subquotient.py"
+      - "scripts/audits/adiprasito_torus_c4_degree3_pairing.py"
+      - "tests/test_t344_*.py"
+      - "research/t344_primitive_unit_pairing_class/**"
+      - ".github/workflows/t344-primitive-unit-pairing-class.yml"
+permissions:
+  contents: read
+jobs:
+  exact-primitive-unit-pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact arithmetic dependency
+        run: python -m pip install sympy
+      - name: Run T344 exact construction
+        run: python scripts/audits/t344_primitive_unit_pairing_class.py
+      - name: Run T344 regression test
+        run: python -m unittest discover -s tests -p 'test_t344_*.py'
