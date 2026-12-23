@@ -1,0 +1,19 @@
+name: T316 product Koszul duality
+on:
+  pull_request:
+    branches: [main, research/t316-cube-octa-boundary-operator-duality]
+  push:
+    branches: [research/t316-q6-product-koszul-duality]
+  workflow_dispatch:
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run product duality audit
+        run: python scripts/audits/t316_q6_product_koszul_duality.py
+      - name: Run unit tests
+        run: python -m unittest tests.test_t316_q6_product_koszul_duality -v
