@@ -1,9 +1,12 @@
 import numpy as np
 
 from src.q6_guadagnuolo_audit import (
+    anisotropic_gremban_walk_audit,
     bochner_forman_q6_audit,
+    cheeger_frustration_audit,
     harmonic_morphism_audit,
     random_partition_conformality_residual,
+    train_q6_sheaf_mpnn_conviction_audit,
 )
 from src.q6_sheaf_vision import q6_edges
 from src.q6_vector_sheaf import Q6VectorSheaf
@@ -42,3 +45,38 @@ def test_q6_hypercube_projections_are_exact_harmonic_morphisms():
 
     # Random balanced partition is NOT horizontally conformal
     assert random_partition_conformality_residual() > 0.1
+
+
+def test_cheeger_frustration_and_gremban_walk_on_q6():
+    rng = np.random.default_rng(26101)
+    flat = Q6VectorSheaf.constant(rank=2)
+    ch_flat = cheeger_frustration_audit(flat)
+    assert ch_flat["spectrum_in_0_2"] is True
+    assert ch_flat["rayleigh_bound_satisfied"] is True
+    assert ch_flat["lambda_min_normalized_B"] < 1e-10
+
+    transports = {
+        (u, v): np.linalg.qr(rng.normal(size=(2, 2)))[0]
+        for u, v, _ in q6_edges()
+    }
+    curved = Q6VectorSheaf.from_edge_transports(transports, rank=2)
+    ch_curved = cheeger_frustration_audit(curved)
+    assert ch_curved["spectrum_in_0_2"] is True
+    assert ch_curved["rayleigh_bound_satisfied"] is True
+    assert ch_curved["lambda_min_normalized_B"] > 0.05
+
+    walk = anisotropic_gremban_walk_audit(curved, n_steps=30)
+    assert walk["max_transition_prob_sum_error"] < 1e-13
+    assert walk["max_orientation_norm_drift"] < 1e-13
+    assert walk["isotropic_expectation_match_error"] < 1e-13
+
+
+def test_trained_sheaf_mpnn_conviction_score_interventions():
+    res = train_q6_sheaf_mpnn_conviction_audit()
+    assert res["trained_accuracy"] >= 0.90
+    top_inc = res["remove_top_k_conviction"]["loss_increase"]
+    rand_inc = res["remove_random_k"]["loss_increase"]
+    bot_inc = res["remove_bottom_k_conviction"]["loss_increase"]
+    # Removing highest-conviction nodes must degrade the model more than bottom-k
+    assert top_inc > bot_inc
+    assert top_inc >= rand_inc - 1e-6

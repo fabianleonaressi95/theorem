@@ -12,9 +12,12 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 from src.q6_guadagnuolo_audit import (
+    anisotropic_gremban_walk_audit,
     bochner_forman_q6_audit,
+    cheeger_frustration_audit,
     harmonic_morphism_audit,
     random_partition_conformality_residual,
+    train_q6_sheaf_mpnn_conviction_audit,
 )
 from src.q6_sheaf_vision import q6_edges
 from src.q6_vector_sheaf import Q6VectorSheaf
@@ -46,6 +49,15 @@ def main() -> None:
             "Q6_to_Q4": harmonic_morphism_audit((0, 1, 2, 3)),
             "random_8part_exit_variance": random_partition_conformality_residual(),
         },
+        "cheeger_and_frustration_q6": {
+            "flat_r2": cheeger_frustration_audit(flat),
+            "curved_r2": cheeger_frustration_audit(curved),
+        },
+        "gremban_random_walk_q6": {
+            "flat_r2": anisotropic_gremban_walk_audit(flat, n_steps=50),
+            "curved_r2": anisotropic_gremban_walk_audit(curved, n_steps=50),
+        },
+        "conviction_score_sheaf_mpnn_q6": train_q6_sheaf_mpnn_conviction_audit(),
     }
     out_path = REPO / "audits" / "Q6_GUADAGNUOLO_AUDIT.json"
     out_path.write_text(json.dumps(out, indent=2) + "\n")
