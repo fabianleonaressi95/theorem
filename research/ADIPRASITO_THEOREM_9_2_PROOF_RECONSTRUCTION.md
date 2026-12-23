@@ -1460,111 +1460,149 @@ Thus the oriented top-face coefficient in the relative north cone is the same as
 
 
 
-## 26. Exact restriction quotient and the two sides of Lemma 7.6
 
-This section makes the quotient in §4.7 explicit and separates the ordinary restriction-kernel module from its Weil-dual/annihilator partner. It is a source-definition and linear-algebra step; it does **not** claim that the cone maps have already been shown to preserve these quotients.
+## 26. Source-exact restriction targets and the two Hall–Laman modules
 
-### 26.1. The \(\ker^\circ\) term is a specific interior-socle subspace
+This section replaces the previous §26 in full. The earlier attempt incorrectly replaced the source's \(\ker^\circ\)-denominator by the image of that kernel under an assumed restriction map. The source does **not** make that replacement. It also incorrectly stated that the auxiliary pair \(n*\Delta\cup s*\Sigma\) was neither of the pairs in the suspension lemma: it is exactly the first pair.
 
-For a rational manifold \(M\), write
+### 26.1. Exact source definitions
+
+For a rational manifold \(M\), the source defines
 \[
-K_M^\circ:=
-\ker^\circ\!\left[
-\mathcal A^*(M)\longrightarrow
-\bigoplus_{v\in M^{(0)}}\mathcal A^*(\operatorname{st}_vM)
-\right].
+\mathcal K^*(M,\Delta)
+:=
+\ker\!\left[
+\mathcal B^*(M)\longrightarrow
+\mathcal B^*(\Delta\subset M)
+\right],
 \tag{26.1}
 \]
-In §3, the source identifies this subspace with
+where the target is written in the source as
 \[
-K_M^\circ=(H_d)^\circ(P_\bullet(M)),
+\boxed{
+\mathcal B^*(\Delta\subset M)
+:=
+\frac{\mathcal A^*(\Delta)}
+{\ker^\circ\!\left[
+\mathcal A^*(M)\longrightarrow
+\displaystyle\bigoplus_{v\in M^{(0)}}
+\mathcal A^*(\operatorname{st}_vM)
+\right]}.
+}
 \tag{26.2}
 \]
-namely the degree-at-most-\(\dim M\) part of the top homology of the partition complex. Thus \(K_M^\circ\) is not an arbitrary kernel chosen to make a restriction diagram commute. It is the source's canonical interior-socle subspace. The absolute quotient is
+Here \(\mathcal B^*(M)\) is the face ring modulo the Artinian reduction and the interior socle. Formula (26.2) is reproduced in the source's own quotient notation. In particular, this reconstruction does **not** replace its denominator by
+\(\rho_{M,\Delta}(\ker^\circ(\cdots))\), nor does it posit a new map \(\rho_{M,\Delta}\) to manufacture such an image. Any concrete realization of (26.2) as a quotient of a subspace of \(\mathcal A^*(\Delta)\) must respect the source's definition and be proved separately.
+
+The source's partitioned (Weil-dual) subspace is
 \[
-\mathcal B^*(M)=\mathcal A^*(M)/K_M^\circ.
+\boxed{
+\mathcal B^*(M)|_\Delta
+:=
+\left\langle
+\mathcal A^*(\operatorname{st}_\sigma M):
+\sigma\in M,\ \sigma\notin\Delta
+\right\rangle
+\subseteq\mathcal B^*(M).
+}
 \tag{26.3}
 \]
-
-For an inclusion \(j:E\hookrightarrow M\), let
+It is the image of the natural map
 \[
-\rho_{M,E}:\mathcal A^*(M)\longrightarrow\mathcal A^*(E)
-\]
-be the face-ring/stress restriction. Spelling out the restriction implicit in the quotient notation of §4.7, put
-\[
-J_{M,E}:=\rho_{M,E}(K_M^\circ)\subseteq\mathcal A^*(E),
-\qquad
-\mathcal B^*(E\subset M):=
-\mathcal A^*(E)/J_{M,E}.
+\mathcal B^*(M)\longrightarrow
+\bigoplus_{\substack{\sigma\in M\\\sigma\notin\Delta}}
+\mathcal A^*(\operatorname{st}_\sigma M).
 \tag{26.4}
 \]
-The induced map is
-\[
-r_{M,E}:\mathcal B^*(M)\longrightarrow
-\mathcal B^*(E\subset M),\qquad
-[a]\longmapsto[\rho_{M,E}(a)].
-\tag{26.5}
-\]
-It is well-defined: if \(a-a'\in K_M^\circ\), then
-\(\rho_{M,E}(a-a')\in J_{M,E}\). Its kernel is, by the source definition,
-\[
-\mathcal K^*(M,E)=\ker r_{M,E}.
-\tag{26.6}
-\]
-This is the exact quotient-level statement; it does not identify \(\mathcal K\) with a face-monomial ideal.
+The source explicitly describes (26.3) as the partitioned subspace and as the Poincaré-dual partner of the \(\mathcal K\)-module in the relevant setting. Thus it is a generated image/subspace, not a direct sum of independently chosen polynomial restrictions.
 
-### 26.2. The actual indices in the suspension comparison
+### 26.2. The two pairs in the suspension lemma
 
-For \(X=\operatorname{susp}\Sigma=n*\Sigma\cup s*\Sigma\), the v4 Lemma 7.6 compares the following two *different sides*:
+Put
 \[
-E_+:=\operatorname{susp}(\Delta)\cup s*\Sigma,
+X=\operatorname{susp}\Sigma=n*\Sigma\cup s*\Sigma.
+\]
+The source's two statements are, respectively, for
+\[
+E_+:=\operatorname{susp}\Delta\cup s*\Sigma,
 \qquad
 E_-:=n*\Delta.
+\tag{26.5}
+\]
+The first is the unbarred module
+\[
+\mathcal K^{k+1}(X,E_+),
+\]
+and the second is its barred/Weil-dual counterpart
+\[
+\overline{\mathcal K}^{\,k+1}(X,E_-).
+\]
+On the projected base, the corresponding pair is \((\pi\Sigma,\pi\Delta)\), with the unbarred and barred modules matched in the same order. This distinction is visible in the original statement: the first pair carries \(\mathcal K\), the second carries \(\overline{\mathcal K}\).
+
+A useful set identity, which corrects the previous §26, is
+\[
+\operatorname{susp}\Delta\cup s*\Sigma
+=(n*\Delta\cup s*\Delta)\cup s*\Sigma
+=n*\Delta\cup s*\Sigma.
+\tag{26.6}
+\]
+Therefore the auxiliary pair \(Y=n*\Delta\cup s*\Sigma\) used in §§20–23 is **exactly \(E_+\)**, not a third pair. The other pair \(E_-=n*\Delta\) is distinct. The external-face calculation in §20 is consequently the correct indexing calculation for the unbarred \(E_+\)-side.
+
+### 26.3. What the existing cone calculations establish
+
+For \(E_+\), the face calculation in §20 gives
+\[
+X\setminus E_+
+=\{n*\sigma:\sigma\in\Sigma\setminus\Delta\},
+\qquad
+\operatorname{st}_{n*\sigma}X
+=n*(\operatorname{st}_\sigma\Sigma).
 \tag{26.7}
 \]
-The first is the ordinary restriction-kernel side:
+Thus the indexing faces for the partitioned subspace correspond bijectively under
+\(\sigma\mapsto n*\sigma\). The absolute cone-I star calculation in §21 verifies the corresponding local coordinate map and its restriction square on the absolute star algebras. This is genuine progress for the partitioned family on the \(E_+\)-side.
+
+It does **not** by itself prove the full source-defined statement (26.4): one must still show that the induced map descends through the interior-socle quotient defining \(\mathcal B^*(M)\), and that the image of the map to the direct sum of star algebras is carried onto the corresponding image. In symbols, for the relevant cone map \(T\), the remaining assertion is
 \[
-\mathcal K^{k+1}(X,E_+)=\ker r_{X,E_+}.
+T\!\left(\operatorname{im}
+\left[\mathcal B^*(\pi\Sigma)\to
+\bigoplus_{\sigma\notin\pi\Delta}
+\mathcal A^*(\operatorname{st}_\sigma\pi\Sigma)\right]\right)
+=
+\operatorname{im}
+\left[\mathcal B^*(X)\to
+\bigoplus_{\tau\notin E_+}
+\mathcal A^*(\operatorname{st}_\tau X)\right].
 \tag{26.8}
 \]
-The second is the source's Weil-dual/annihilator side, denoted by the barred \(\mathcal K\)-notation in Lemma 7.6. It must be read through the partitioned star construction of §4.7, not silently replaced by the ordinary kernel \(\ker r_{X,E_-}\). On the projected base, the corresponding pair is \((\pi\Sigma,\pi\Delta)\). Thus the lemma's “respectively” matches the ordinary \(\mathcal K\)-side with its Weil-dual partner on both the suspended and projected objects.
+The star-by-star coordinate identity is the local component of (26.8), not a substitute for checking the quotient and the image.
 
-In particular, the auxiliary pair
+For the \(E_-\)-side, the external faces and their star algebras are indexed by
 \[
-Y=n*\Delta\cup s*\Sigma
-\]
-used in the raw polynomial calculation of §23 is neither \(E_+\) nor \(E_-\). The calculation in §23 remains a raw relative polynomial identity only; it is not the restriction diagram in Lemma 7.6.
-
-### 26.3. What now follows formally, and the exact cone tests still needed
-
-For the ordinary side, the restriction target and kernel are now explicit. If \(F\) denotes the left cone composite
-\[
-F:\mathcal A^k(\pi\Sigma)\longrightarrow
-\mathcal A^{k+1}(X,s*\Sigma),
-\]
-the missing source-level step is to construct its relative restriction target over \(E_+\) and prove a commutative square whose vertical maps are the actual quotient maps induced by (26.5). In particular, one must verify both:
-\[
-\rho_{X,E_+}^{\rm rel}\circ F
-=F_{E_+}\circ\rho_{\pi\Sigma,\pi\Delta},
+X\setminus E_-=
+\{\text{faces of }X\text{ not contained in }n*\Delta\}.
 \tag{26.9}
 \]
-and preservation of the corresponding interior-socle subspaces, so that \(F\) descends to the quotient. A polynomial identity involving only the retained variable \(x_n\) does not establish (26.9) on the partition-complex quotient.
+This is not the north-cone-only family in (26.7). Its partitioned-space transport must be checked using the source's barred module and the actual star maps for this complementary indexing set. The §21 north-cone star calculation does not prove that second equality.
 
-For the right cone-I map \(C\), the corresponding test is the absolute restriction square for \(E_+\), together with preservation of \(K^\circ\). For the barred side, the test is instead equality of the images of the source-defined partitioned star maps:
-\[
-C\bigl(\operatorname{im}\,\mathrm{part}_{\pi\Sigma,\pi\Delta}\bigr)
-=
-\operatorname{im}\,\mathrm{part}_{X,E_-},
-\tag{26.10}
-\]
-with the maps and star indices taken exactly as in §4.7. The absolute star calculation in §21 verifies only the cone-I star correspondence for its stated external-face indexing; it does not yet prove the full equality (26.10) for the barred module in Lemma 7.6.
+### 26.4. The exact quotient/naturality obligations
 
-**Status after §26**
-- **SOURCE-VERIFIED:** the precise meaning of \(K_M^\circ\), its partition-complex interpretation, the quotient \(\mathcal B^*(E\subset M)\), and the definition of \(\mathcal K^*(M,E)\).
-- **PROVED FORMALLY:** (26.5) is well-defined and has kernel (26.6), once the restriction \(\rho_{M,E}\) is fixed.
-- **OPEN:** the relative restriction map and socle-preservation identity (26.9) for the left Cone-II composite.
-- **OPEN:** the full absolute restriction square for the right Cone-I map on the exact \(E_+\) target.
-- **OPEN:** the partitioned-star image equality (26.10) for the barred/Weil-dual side indexed by \(E_-\).
-- **OPEN:** iteration through the actual \(\Delta_i\), radial railway injections, and the §8 induction. Theorem 9.2 is still not claimed independently proved.
+The one-step argument now has four distinct algebraic checks:
 
-**Source locations (arXiv v4, 2 July 2019):** §3 definition of \(\mathcal B^*(M)\) and the partition-complex description of \(K_M^\circ\), PDF lines 748–774; §4.7 restriction quotient and partitioned subspaces, lines 1036–1064; Lemma 7.6, lines 2112–2147; Lemma 9.3, lines 3140–3169.
+1. **Interior-socle descent.** Show that the cone maps preserve the source-defined interior-socle subspaces, so they induce maps on \(\mathcal B^*(M)\) and on the target (26.2).
+2. **Unbarred restriction kernel.** Show that the induced maps make the restriction square for (26.1) commute. If both vertical maps are isomorphisms, the formal kernel argument in §19 then gives transport of \(\mathcal K^*(X,E_+)\).
+3. **Unbarred partitioned image.** Complete (26.8), including the quotient by interior socle. The star-index bijection and local cone-I calculation are already established in §§20–21, but the image equality is not yet established.
+4. **Barred partner.** Independently prove the corresponding image/orthogonal-complement transport for \(\overline{\mathcal K}^{\,*}(X,E_-)\). It cannot be inferred by replacing \(E_-\) with \(E_+\), or by using the north-cone-only indexing from (26.7).
+
+The trace normalization in §25 supplies the ambient nonzero pairing scalar. It does not imply any of these quotient or image equalities.
+
+**Status after corrected §26**
+- **SOURCE-VERIFIED:** (26.1)–(26.4), including the exact \(\ker^\circ\)-denominator and the partitioned image definition.
+- **PROVED COMBINATORIALLY:** (26.6)–(26.7), including that \(Y=E_+\) and the north-cone external-face bijection.
+- **PROVED LOCALLY:** absolute cone-I coordinate naturality on each star in the \(E_+\)-partitioned family, as in §21.
+- **OPEN:** descent through the interior-socle quotient and the global image equality (26.8).
+- **OPEN:** the restriction square inducing the exact unbarred \(\mathcal K\)-kernel map.
+- **OPEN:** the independent barred/Weil-dual transport for \(E_-=n*\Delta\).
+- **OPEN:** iteration through the actual \(\Delta_i\), the radial railway injections (5′)–(6′), and the §8 induction. Theorem 9.2 is not claimed independently proved.
+
+**Source check:** Adiprasito, *Combinatorial Lefschetz theorems beyond positivity*, §4.8, PDF pp. 32–33 (definitions of \(\mathcal K\), \(\mathcal B^*(\Delta\subset M)\), and partitioned spaces), and Lemma 7.5, PDF p. 63. In the earlier v4 draft used elsewhere in this audit, numbering may differ; the mathematical pairs and symbols must be matched by statement, not by lemma number alone.
