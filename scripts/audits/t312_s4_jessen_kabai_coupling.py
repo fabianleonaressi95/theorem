@@ -102,7 +102,9 @@ def audit():
     images = {mat_apply(g, BASE_JESSEN) for g in group}
     assert images == set(jessen)
     assert len(images) == 24  # trivial stabilizer: the action is regular.
-    assert all({mat_apply(g, v) for g in jessen} == set(jessen) for g in group)
+    for rotation in group:
+        transformed_vertices = {mat_apply(rotation, vertex) for vertex in jessen}
+        assert transformed_vertices == set(jessen)
 
     # Diagonal S4 action on Jessen vertices x Kabai circles.
     # The first factor is a regular S4 torsor; the product has 8 orbits,
