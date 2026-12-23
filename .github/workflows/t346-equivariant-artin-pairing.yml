@@ -1,0 +1,30 @@
+name: T346 D12-equivariant Artinian pairing
+on:
+  push:
+    branches:
+      - research/t346-equivariant-artin-pairing
+  pull_request:
+    paths:
+      - "scripts/audits/t346_equivariant_artin_pairing.py"
+      - "tests/test_t346_*.py"
+      - "scripts/audits/t345_equivariant_lsop_d12.py"
+      - "scripts/audits/adiprasito_torus_c4_degree3_pairing.py"
+      - "research/t346_equivariant_artin_pairing/**"
+      - ".github/workflows/t346-equivariant-artin-pairing.yml"
+permissions:
+  contents: read
+jobs:
+  exact-equivariant-artin-pairing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact arithmetic and graph dependencies
+        run: python -m pip install sympy networkx
+      - name: Run T346 exact audit
+        run: python scripts/audits/t346_equivariant_artin_pairing.py
+      - name: Run T346 tests
+        run: python -m unittest discover -s tests -p 'test_t346_*.py'
