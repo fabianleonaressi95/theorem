@@ -1,0 +1,27 @@
+name: T-Q6-SHEAF-003 exact S6 character decomposition
+
+on:
+  pull_request:
+    paths:
+      - "src/q6_s6_character_decomposition.py"
+      - "tests/test_q6_s6_character_decomposition.py"
+      - "research/T_Q6_SHEAF_003_S6_CHARACTER_DECOMPOSITION.md"
+      - ".github/workflows/t-q6-sheaf-003.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-character-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile
+        run: python -m py_compile src/q6_s6_character_decomposition.py tests/test_q6_s6_character_decomposition.py
+      - name: Run exact character tests
+        run: python -m pytest -q tests/test_q6_s6_character_decomposition.py
