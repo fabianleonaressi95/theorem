@@ -98,7 +98,7 @@ def graph_data():
     isomorphisms = []
     for image in itertools.permutations(cube_nodes):
         mapping = dict(zip(mt_nodes, image))
-        if all({mapping[w] for w in mt_adj[v]} == cube_adj[mapping[v]}
+        if all({mapping[w] for w in mt_adj[v]} == cube_adj[mapping[v]]
                for v in mt_nodes):
             isomorphisms.append(mapping)
     if len(mt_edges) != 12 or any(len(mt_adj[v]) != 3 for v in mt_nodes):
