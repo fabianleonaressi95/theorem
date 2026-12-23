@@ -70,6 +70,6 @@ jobs:
         run: python3 scripts/audits/t312_stachel_mo_mt_branch_intersection.py
       - name: Verify Stachel M_O endpoint body matching modulo octahedral C3
         run: python3 scripts/audits/t312_stachel_mo_endpoint_matching.py
-      - name: Reconstruct finite Stachel tetrahedral M_T branch and its 24 revolute incidences
+      - name: Audit candidate tetrahedral M_T coordinate realization (signed trace match remains open)
         run: python3 scripts/audits/t312_stachel_mt_finite_pose.py
 # Run all eleven T306–T312 exact/algebraic and numerical audits.
