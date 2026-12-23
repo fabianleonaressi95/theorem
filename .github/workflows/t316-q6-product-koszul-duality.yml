@@ -1,9 +1,10 @@
 name: T316 product Koszul duality
 on:
   pull_request:
-    branches: [main]
+    branches: [main, research/t316-cube-octa-boundary-operator-duality]
   push:
     branches: [research/t316-q6-product-koszul-duality]
+  workflow_dispatch:
 jobs:
   exact-audit:
     runs-on: ubuntu-latest
