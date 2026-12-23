@@ -1404,21 +1404,25 @@ The left vertical map of Lemma 7.5 is
 F=x_n\circ C:
 A^k(\pi\Sigma)\longrightarrow A^{k+1}(M^\circ),
 \]
-and the right vertical map is \(G=C\) in degree \(d-k\). Combining (25.3) and (25.4), the relative pairing transported by \(F\) and the dual of \(G\) is exactly the base pairing:
+and the right vertical map is the multiplicative Cone-I isomorphism
+\[
+G=C:A^{d-k}(\pi\Sigma)\longrightarrow A^{d-k}(M).
+\]
+For \(a\in A^k(\pi\Sigma)\) and \(b\in A^{d-k}(\pi\Sigma)\), multiplicativity of \(C\) gives
+\[
+F(a)G(b)=x_n C(a)C(b)=x_n C(ab).
+\]
+The product \(ab\) is in the top degree \(d\) of the projected sphere algebra. It is enough to compare the two trace functionals on its facet-monomial generators. For each facet \(\sigma\) of \(\Sigma\), the corresponding relative top generator is \(x_nx_\sigma\), supported on the north-cone facet \(n*\sigma\). With the cone orientation \(\partial[n*\Sigma]=[\Sigma]\), its oriented coefficient agrees with that of \(x_\sigma\) on the base. The coordinate determinant identity (25.7) shows that the geometric normalization contributes no additional factor. By linearity,
 \[
 \boxed{
-\langle F(a),\tau\rangle_{M^\circ}
+\deg_{M^\circ}\!\big(F(a)G(b)\big)
 =
-\langle a,C^\vee(\partial_n\tau)\rangle_{\pi\Sigma}.
+\deg_{\pi\Sigma}(ab).
 }
 \tag{25.5}
 \]
-Equivalently, after identifying the opposite factor by the dual cone-I map, the trace scalar is
-\[
-c=+1.
-\tag{25.6}
-\]
-If one reverses the chosen orientation of the relative fundamental class, both sides of the relative trace change by the same global sign; the nonzero scalar becomes \(-1\). No element-dependent or degree-dependent factor occurs.
+Thus the trace scalar is exactly \(+1\) for coherent orientations. Reversing the relative fundamental class changes it to \(-1\), still a nonzero scalar. The factor is independent of \(a\), \(b\), and the degree.
+
 
 ### 25.3. Independent top-dimensional orientation check
 
