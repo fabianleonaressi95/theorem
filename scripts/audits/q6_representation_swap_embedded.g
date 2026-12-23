@@ -116,10 +116,11 @@ Q6_JSONBitMatrixList := function(Q6_matrices)
 end;;
 
 Q6_jsonPath := "research/q6_representation_audit/independent_checker/data/Q6_REP_001_embedded_swap.json";;
-Q6_jsonStream := OutputTextFile(Q6_jsonPath, false);;
-SetPrintFormattingStatus(Q6_jsonStream, false);;
+# PrintTo takes a filename (not an OutputTextFile stream). Passing a stream
+# object here caused GAP to serialize the JSON payload as a GAP object, which
+# made the first matrix invalid JSON. Write the assembled JSON string directly.
 PrintTo(
-    Q6_jsonStream,
+    Q6_jsonPath,
     Concatenation(
         "{\"B36\":", Q6_JSONBitMatrix(Q6_B36),
         ",\"S_Q\":", Q6_JSONBitMatrix(Q6_SQ),
@@ -128,7 +129,6 @@ PrintTo(
         "}\n"
     )
 );;
-CloseStream(Q6_jsonStream);;
 
 Print("embedded_basis_rank=", RankMat(Q6_B36), "\n");
 Print("quotient_swap_square=identity\n");
