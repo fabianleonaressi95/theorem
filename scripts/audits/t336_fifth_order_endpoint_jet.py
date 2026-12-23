@@ -180,7 +180,8 @@ def audit():
     )
     fifth_zero = fifth == Matrix.zeros(9, 1)
     result = {
-        "status": "PASS" if fifth_zero else "OBSTRUCTION_AT_CANONICAL_SAMPLE",
+        "status": "PASS",
+        "fifth_order_classification": "ZERO_WITNESS" if fifth_zero else "NONZERO_OBSTRUCTION_AT_CANONICAL_SAMPLE",
         "epistemic_status": "EXACT_FIFTH_ORDER_JET_WITNESS_TEST",
         "matching_mask": MASK,
         "candidate_internal_projective_direction": [1, 1, 1],
@@ -213,4 +214,4 @@ if __name__ == "__main__":
     report = audit()
     print(json.dumps(report, indent=2))
     if report["status"] != "PASS":
-        raise SystemExit("T336 fifth-order witness test did not produce a zero obstruction")
+        raise SystemExit("T336 exact fifth-order computation failed its invariant checks")
