@@ -1160,44 +1160,68 @@ Because every \(T_{n,\eta}\) is the restriction of the same global coordinate su
 
 This is precisely where the source's Ishida result is useful. In §3.9 Adiprasito identifies the Čech complex underlying the partition-complex map to homology with the Čech complex associated to the simplicial homology represented by the combinatorial Ishida complex. Proposition 3.9 identifies the ambient vertex-star restriction kernel with the corresponding partition-complex homology. We therefore reuse that established comparison: the task is to verify that the external-star subdiagram above is the restriction of the same partition/Ishida diagram, rather than to construct a second Ishida theory.
 
-### 21.3. Exact remaining kernel statement
+### 21.3. Correct source direction: partitioned spaces are restriction images
 
-The termwise chain isomorphism just described proves equality of the local intersection data and of the differentials. To conclude equality of the global partitioned images, one must still identify the kernel of the external-star sum map with the relation space computed by this restricted partition/Čech complex. In symbols, for
+The map defining the partitioned Weil-dual space has the **restriction direction**, not the sum direction. In the source's §4.8 notation,
 \[
-\Phi_M:\bigoplus_{\tau\in F_M}
-\mathcal A^*(\operatorname{st}_\tau M)
-\longrightarrow\mathcal B^*(M)|_{E_M},
+\rho_M^{F_M}:
+\mathcal B^*(M)\longrightarrow
+\bigoplus_{\tau\in F_M}\mathcal A_*(\operatorname{st}_\tau M),
 \qquad
-(a_\tau)_\tau\longmapsto\sum_\tau a_\tau,
-\]
-where \((M,E_M)=(\pi\Sigma,\pi\Delta)\) or \((X,E_+)\), the missing assertion is the exact identification
-\[
-\ker\Phi_M
-=
-\operatorname{Rel}^*_{\check C}(M;F_M),
+F_M=M\setminus E_M,
 \tag{21.10}
 \]
-with \(\operatorname{Rel}^*_{\check C}\) the degreewise relation subspace supplied by the restricted partition/Čech resolution. The source's full partition complex gives this identification for the full vertex-star system; its restriction to the external-face family must be checked, not assumed automatically exact after truncation to a subfamily.
-
-If (21.10) holds on both sides, the chain isomorphism induced by (21.9) identifies the two kernels. The first isomorphism theorem then gives the desired isomorphism of images:
+and the partitioned subspace is
 \[
-\mathcal B^*(\pi\Sigma)|_{\pi\Delta}
-\xrightarrow{\sim}
-\mathcal B^*(X)|_{E_+}.
+\mathcal B^*(M)|_{E_M}
+=\operatorname{im}\rho_M^{F_M}.
 \tag{21.11}
 \]
-This is an isomorphism of the partitioned images, not a claim that there is a global algebra map
-\(\mathcal B^*(\pi\Sigma)\to\mathcal B^*(X)\). The ambient quotients remain distinct; their image subspaces are compared through the common external-star relation complex.
+This is explicit in the source: the Weil-dual partitioned subspace is the image of the ambient \(\mathcal B^*(M)\) in the direct sum of the external-star stress spaces. The earlier formulation in terms of a sum map from the direct sum of star algebras is withdrawn; it has the arrow reversed and is not the definition of the partitioned space.
 
-**Updated status:**
-- **PROVED (reused from §§11–14):** cone-I quotient/socle naturality; relative cone-II identification with the north-star summand; the Proposition 3.9/Ishida/partition-complex comparison at the full ambient level.
-- **PROVED (this section):** external-face bijection; open-star intersection pattern (21.8); termwise cone-I algebra isomorphisms (21.9); commutation with the restriction differentials, hence an isomorphism of the external Čech diagrams.
-- **OPEN (single precise gap):** prove that the kernel of the external-star sum map is computed by the restricted partition/Čech relation complex, i.e. (21.10), for these two external families. The full partition-complex exactness in the source does not automatically imply exactness after restricting to a subfamily.
-- **OPEN:** after the unbarred image identification, verify the trace scalar on these restricted image spaces to transport the barred/Weil-dual partner; then carry the exact module comparison through the iterated \(\Delta_i\), radial railway injections (5′)–(6′), and §8 induction.
+The termwise coordinate isomorphisms (21.9) induce, by the face-ring/stress duality, maps
+\[
+T_{n,\eta,*}:
+\mathcal A_*(\operatorname{st}_{\eta}\pi\Sigma)
+\xrightarrow{\sim}
+\mathcal A_*(\operatorname{st}_{n*\eta}X).
+\]
+Their direct sum is an isomorphism between the two external-star target spaces. To prove equality of the partitioned images, it remains to show that this direct-sum map carries
+\[
+\operatorname{im}\rho_{\pi\Sigma}^{F}
+\quad\text{onto}\quad
+\operatorname{im}\rho_X^{F_X}.
+\tag{21.12}
+\]
+Equivalently, one must identify the kernels of the two ambient restriction maps under the relative cone-II/suspension comparison, or prove directly that the following diagram commutes with the indicated vertical map an isomorphism on the relevant image:
+\[
+\begin{array}{ccc}
+\mathcal B^*(\pi\Sigma)&\xrightarrow{\ \overline C_{\mathrm{II}}\ }&
+\mathcal B^{*+1}(X,s*\Sigma)\\
+\downarrow\rho_{\pi\Sigma}^{F}&&
+\downarrow\rho_{X,\mathrm{rel}}^{F_X}\\
+\displaystyle\bigoplus_{\sigma\in F}
+\mathcal A_*(\operatorname{st}_{\sigma}\pi\Sigma)&
+\xrightarrow{\ \oplus T_{n,\sigma,*}\ }&
+\displaystyle\bigoplus_{\sigma\in F}
+\mathcal A_*(\operatorname{st}_{n*\sigma}X).
+\end{array}
+\tag{21.13}
+\]
+Here \(\overline C_{\mathrm{II}}\) denotes the relative cone-II map on the quotient summand identified in §14, and \(\rho_{X,\mathrm{rel}}^{F_X}\) is the restriction map induced by the relative/absolute Poincaré pairing. The exact construction of this relative restriction map, and its identification with the source's absolute partitioned space for \(E_+\), is part of the remaining proof—not a new definition to be assumed.
 
-Theorem 9.2 remains OPEN. This replaces the previous suggestion that the Ishida/partition-complex route was new work: it is existing source-level machinery, and the present contribution is the explicit external-family chain comparison and isolation of its one remaining exactness hypothesis.
+The Ishida/partition-complex work now has a precise role. Proposition 3.9 and §3.9 identify the kernel of the full ambient vertex-star restriction map with the corresponding partition-complex/Ishida homology. The open-star Čech comparison in §21.2 gives an explicit chain isomorphism on the external family and all its intersections. What remains is the **relative restriction theorem for this external family**: prove that the kernel of \(\rho_M^{F_M}\) is the cohomology group represented by the corresponding external subdiagram, with the correct relative boundary condition. The full ambient Proposition 3.9 is not enough by itself, because \(F_M\) is a selected external-face family, not the full vertex set.
 
-**Source check:** Adiprasito, Proposition 3.9 and §3.9, especially the identification of the partition-complex Čech map with the Ishida-complex homology map (PDF pp. 22–23); the definition of the partition complex and its star intersections in §3.7 (PDF pp. 18–20); Lemma 7.5 (PDF p. 63).
+Once (21.13) is constructed and shown to commute, (21.12) follows immediately by taking images. This is the exact image statement required by the source's definition of the partitioned Weil-dual space. No nonexistent global map \(\mathcal B^*(\pi\Sigma)\to\mathcal B^*(X)\) is asserted; the comparison passes through the relative suspension summand from §14 and its Poincaré-dual restriction map.
+
+**Corrected status:**
+- **PROVED (reused):** the source-exact definition of the partitioned subspace as an image of ambient restriction; the ambient Ishida/partition-complex kernel identification; cone-I quotient/socle naturality; relative cone-II summand identification; open-star external Čech diagram and its termwise maps.
+- **OPEN:** construct the relative restriction map in (21.13) and prove its compatibility with the source target \(\mathcal B^*(E_+\subset X)\); establish the external-family kernel/cohomology identification with the correct relative boundary condition; then deduce the image equality (21.12).
+- **OPEN:** transport the barred \(E_-\) module and complete the iterated \(\Delta_i\), radial railway (5′)–(6′), and §8 induction.
+
+Theorem 9.2 remains OPEN. This corrects the direction of the partitioned-space map and makes the Ishida reuse exact: the remaining task is a relative restriction theorem for the external family, not a reconstruction of the Ishida complex.
+
+**Source check:** Adiprasito §4.8, especially the displayed image map for \(\mathcal B^*(M)|_\Delta\) (PDF pp. 33–34); Proposition 3.9 and §3.9 (PDF pp. 22–23); Lemma 7.5 (PDF p. 63).
 
 ## 22. Repository PR audit and index reconciliation
 
