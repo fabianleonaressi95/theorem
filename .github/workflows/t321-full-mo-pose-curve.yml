@@ -1,0 +1,21 @@
+name: T321 full M_O finite-pose curve
+on:
+  push:
+    branches:
+      - research/t321-full-mo-pose-curve
+  pull_request:
+    branches:
+      - main
+jobs:
+  pose-curve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install numerical regression dependency
+        run: python -m pip install numpy==2.2.6
+      - name: Audit full 20-body pose curve and revolute incidences
+        run: python scripts/audits/t321_full_mo_pose_curve.py
