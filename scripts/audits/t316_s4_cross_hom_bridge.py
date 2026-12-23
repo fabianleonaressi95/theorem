@@ -100,8 +100,8 @@ def main():
     for u in pair_3d:
         _, sub_rep = audit.restrict_to_subspace(pair_actions, u, 6)
         _, quotient_rep = audit.quotient_by_subspace(pair_actions, u, 6)
-        if (audit.module_dimensions(sub_rep, 3) == [0, 1, 3]
-                and audit.module_dimensions(quotient_rep, 3) == [0, 1, 3]):
+        if (audit.module_dimensions(sub_rep, 3) == [0, 1, 2, 3]
+                and audit.module_dimensions(quotient_rep, 3) == [0, 1, 2, 3]):
             t_pair.append(u)
     assert len(t_pair) == 1
     u_pair = t_pair[0]
