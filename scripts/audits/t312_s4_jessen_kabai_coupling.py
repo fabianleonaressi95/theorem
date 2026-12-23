@@ -113,9 +113,9 @@ def audit():
     while remaining:
         seed = min(remaining)
         orbit = set()
-        v, (i, eps) = seed
+        seed_vertex, (i, eps) = seed
         for g in group:
-            gv = mat_apply(g, v)
+            gv = mat_apply(g, seed_vertex)
             j, delta = normal_label(mat_apply(g, TETRA[i]))
             orbit.add((gv, (j, delta * eps)))
         assert orbit <= pairs
