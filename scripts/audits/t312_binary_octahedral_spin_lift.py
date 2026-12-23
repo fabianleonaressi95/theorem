@@ -158,6 +158,19 @@ def audit():
             else: raise AssertionError("lift product left the double-cover fibre")
             epsilon[p,q]=eps
 
+    # A transposition in S4 maps to a pi-rotation in SO(3).
+    # Both Spin preimages therefore square to the central element -1;
+    # this proves the double cover has no homomorphic section.
+    minus_one=(neg(ONE),ZERO,ZERO,ZERO)
+    transpositions=[]
+    for i in range(4):
+        for j in range(i+1,4):
+            p=list(range(4)); p[i],p[j]=p[j],p[i]; p=tuple(p)
+            transpositions.append(p)
+            assert matmul(rotations[p],rotations[p]) == ((1,0,0),(0,1,0),(0,0,1))
+            assert qmul(lift[p],lift[p]) == minus_one
+    assert len(transpositions)==6
+
     # Associativity is the normalized group 2-cocycle identity.
     cocycle_checks=0
     for p in perms:
@@ -183,7 +196,6 @@ def audit():
 
     # Central element -1 projects to the identity rotation, but a 2*pi
     # path in Spin(3) ends at -1, whereas a 4*pi path returns to +1.
-    minus_one=tuple(neg(x) for x in (ONE,ZERO,ZERO,ZERO))
     assert q_matrix((ONE,ZERO,ZERO,ZERO))==q_matrix(minus_one)
     return {
       "status":"PASS",
@@ -193,7 +205,7 @@ def audit():
       "kernel":["+1","-1"],
       "same_T306_T312_SO3_image":True,
       "deterministic_section_defined":len(lift)==24,
-      "central_sign_2_cocycle_checks":cocycle_checks,
+      "central_sign_2_cocycle_checks":cocycle_checks,\n      "transposition_lifts_square_to_minus_one":len(transpositions),\n      "double_cover_is_nonsplit":True,
       "Fano_Jitterbug_phase_cocycle_checks":phase_checks,
       "phase_modulus":6,
       "interpretation":"The local S4 rotation action lifts to the binary octahedral group 2O in Spin(3). The Z/6 frame-phase cocycle is preserved under projection; the additional Spin datum is the central sign 2-cocycle epsilon.",
