@@ -100,7 +100,8 @@ The implementation uses only the Python standard library and exact Fraction arit
 | Tetrahedron Gram matrix and four antipodal vertices | EXACT_CERTIFICATE |
 | Eight exact plane/sphere sections and r^2=8/3 | EXACT_CERTIFICATE |
 | Similarity factor 2 Sqrt[2] from the supplied Kabai face construction to T308 scale | EXACT_CERTIFICATE |
-| Three-circle incidence at each tetra vertex and antipode | EXACT_CERTIFICATE |\n| Circle-intersection graph K_{2,2,2,2} and two intersection points per adjacent pair | EXACT_CERTIFICATE |
+| Three-circle incidence at each tetra vertex and antipode | EXACT_CERTIFICATE |
+| Circle-intersection graph K_{2,2,2,2} and two intersection points per adjacent pair | EXACT_CERTIFICATE |
 | All 24 S4 actions and 576 representation products | EXACT_CERTIFICATE |
 | Exact similarity of the supplied Wolfram face construction with the T308 equations | EXACT_CERTIFICATE from supplied extract |\n| Independent identity of the complete Cloud notebook's final eight-object assembly | CONDITIONAL / OPEN pending full source |
 | Identification with the actual T306 moving frames | CONDITIONAL |
