@@ -3,7 +3,7 @@
 from itertools import product
 import json
 
-from scripts.audits.t316_relative_class_representatives import (
+from t316_relative_class_representatives import (
     ZERO, cells, boundary, relative_boundary, chain_record,
 )
 
