@@ -1,0 +1,30 @@
+name: T336 Adiprasito hyperbolic rank-two carrier
+
+on:
+  push:
+    branches:
+      - research/t336-adiprasito-hyperbolic-rank-two-carrier
+  pull_request:
+    paths:
+      - "scripts/audits/t336_adiprasito_hyperbolic_rank_two_carrier.py"
+      - "tests/test_t336_adiprasipto_hyperbolic_rank_two_carrier.py"
+      - "research/t336_adiprasito_hyperbolic_rank_two_carrier/**"
+      - ".github/workflows/t336-adiprasipto-hyperbolic-rank-two-carrier.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-carrier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact rank-two carrier audit
+        run: python scripts/audits/t336_adiprasito_hyperbolic_rank_two_carrier.py
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -p 'test_t336_*.py' -v
