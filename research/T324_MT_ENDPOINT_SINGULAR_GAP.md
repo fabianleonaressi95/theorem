@@ -22,8 +22,8 @@ This is evidence that the continuous labelled Jacobian limit at \(\lambda=1/2\) 
 
 ## What this does — and does not — establish
 
-- **NUMERIC:** one nonzero quotient singular value collapses linearly toward the M_T endpoint.
-- **NUMERIC INFERENCE:** the limiting labelled Jacobian has at least one extra infinitesimal null direction.
+- **NUMERIC:** two nearly equal nonzero quotient singular values collapse linearly toward the M_T endpoint.
+- **NUMERIC INFERENCE:** the limiting labelled Jacobian has at least two extra infinitesimal null directions.
 - **OPEN:** exact endpoint Jacobian rank.
 - **OPEN:** whether the extra infinitesimal direction integrates to a finite motion.
 - **OPEN:** whether such a motion can satisfy the endpoint panel-plane coincidences and cross-DAP axis identifications and continue onto the M_O branch.
