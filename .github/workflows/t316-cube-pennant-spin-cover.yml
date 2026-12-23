@@ -1,0 +1,25 @@
+name: T316 cube-pennant spin-cover audits
+
+on:
+  push:
+    branches:
+      - research/t316-cube-pennant-spin-cover
+  pull_request:
+    branches:
+      - research/t314-psu-kabai-quaternionic-spin
+
+jobs:
+  exact-python-audits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Audit binary-octahedral 64-state lift
+        run: python scripts/audits/t315_binary_octahedral_64_state.py
+      - name: Audit cube face-vertex incidence
+        run: python scripts/audits/t316_cube_face_vertex_incidence.py
