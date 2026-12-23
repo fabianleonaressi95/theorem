@@ -1,0 +1,32 @@
+name: T337 torus automorphism monodromy obstruction
+
+on:
+  push:
+    branches:
+      - research/t337-torus-automorphism-monodromy-obstruction
+  pull_request:
+    paths:
+      - "scripts/audits/t337_torus_automorphism_monodromy_obstruction.py"
+      - "tests/test_t337_torus_automorphism_monodromy_obstruction.py"
+      - "research/t337_torus_automorphism_monodromy_obstruction/**"
+      - ".github/workflows/t337-torus-automorphism-monodromy-obstruction.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-obstruction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Run exact automorphism audit
+        run: python scripts/audits/t337_torus_automorphism_monodromy_obstruction.py
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -p 'test_t337_*.py' -v
