@@ -1,0 +1,25 @@
+name: T316 cubical GL3(2) realization obstruction
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audits/t316_cubical_gl32_obstruction.py"
+      - "tests/test_t316_cubical_gl32_obstruction.py"
+      - "research/T316_CUBICAL_GL32_REALIZATION_OBSTRUCTION.md"
+      - ".github/workflows/t316-cubical-gl32-obstruction.yml"
+  push:
+    branches:
+      - research/t316-cubical-realization-obstruction
+
+jobs:
+  exact-order-obstruction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact obstruction audit
+        run: python3 scripts/audits/t316_cubical_gl32_obstruction.py
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -p "test_t316_cubical_gl32_obstruction.py" -v
