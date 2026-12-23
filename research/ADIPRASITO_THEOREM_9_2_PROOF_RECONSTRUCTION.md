@@ -1287,3 +1287,114 @@ Consequently, equations (22.1)–(22.5) establish only a **raw relative polynomi
 This correction supersedes the module-level PROVED labels in §22.3–§22.4. No part of the source-defined \(\mathcal K\)-module transport or Theorem 9.2 is claimed proved by §22.
 
 **Source check:** Adiprasito v4, §3.2 (relative face modules and relative stress spaces), §§3.5–3.6 (cone maps and partition of unity), §4.7 (the exact \(\mathcal B^*(\Delta\subset M)\) quotient and \(\mathcal K\)-kernel), and Lemma 7.6 (the two distinct suspension pairs).
+
+
+## 24. Trace normalization from the relative face-ring/stress duality
+
+This section replaces the unsupported orientation-only argument in the historical PR #1819 trace note. The relevant pairing is not an arbitrary product pairing on two copies of the Artinian reduction. It is the canonical perfect pairing between the absolute and relative reductions of the north cone, as in Proposition 3.12, induced by the face-module/stress-space duality of §3.2.
+
+### 24.1. The actual Poincaré pair
+
+Put
+\[
+M=n*\Sigma,\qquad \partial M=\Sigma,\qquad
+M^\circ=(M,\Sigma).
+\]
+Here \(\dim M=d\) and the realization is in \(\mathbb R^{d+1}\). Proposition 3.12, with its dimension parameter shifted from \(d\) to \(d+1\), gives the perfect pairing
+\[
+\mathcal B^q(M)\times
+\mathcal B^{d+1-q}(M^\circ)
+\longrightarrow
+\mathcal B^{d+1}(M^\circ)\cong\mathbb R.
+\tag{24.1}
+\]
+For the degrees in Lemma 7.5, this is the pairing
+\[
+\mathcal B^{d-k}(M)\times
+\mathcal B^{k+1}(M^\circ)
+\longrightarrow\mathbb R.
+\tag{24.2}
+\]
+Thus the lower-right absolute cone term and lower-left relative cone term in the source diagram are precisely the two sides of the manifold-with-boundary Poincaré pairing. They are not two copies of one absolute Poincaré algebra.
+
+### 24.2. Exact adjointness of multiplication and the Cone-II differential
+
+The relative face module and relative stress module are paired by the differential action. In the notation of §3.2, this pairing is perfect after Artinian reduction:
+\[
+\mathcal A^{r}(M^\circ)\times
+\mathcal A_{r}(M^\circ)\longrightarrow\mathbb R.
+\]
+The action of the variable \(x_n\) on stresses is, by definition, the partial differential \(\partial_n=\partial/\partial x_n\). Consequently, for every relative face class \(f\) and relative stress \(\tau\) in complementary dual degrees,
+\[
+\boxed{
+\langle x_n f,\tau\rangle_{M^\circ}
+=
+\langle f,\partial_n\tau\rangle_{M^\circ}.
+}
+\tag{24.3}
+\]
+This is an exact identity, with scalar \(+1\): it is the defining adjointness of multiplication and the dual differential action, not an orientation guess. It is the pairing-level content of Cone lemma II.
+
+Let
+\[
+C:A^*(\pi\Sigma)\xrightarrow{\sim}A^*(M)
+\]
+be the absolute Cone-I coordinate isomorphism in Lemma 7.5, and let \(C^\vee\) be its induced dual map on stress spaces. Since \(C\) is induced by the same projected coordinate system, the dual map is its transpose under the canonical face-ring/stress pairing. Therefore
+\[
+\langle C(b),\eta\rangle_M
+=
+\langle b,C^\vee(\eta)\rangle_{\pi\Sigma}.
+\tag{24.4}
+\]
+The left vertical map of Lemma 7.5 is
+\[
+F=x_n\circ C:
+A^k(\pi\Sigma)\longrightarrow A^{k+1}(M^\circ),
+\]
+and the right vertical map is \(G=C\) in degree \(d-k\). Combining (24.3) and (24.4), the relative pairing transported by \(F\) and the dual of \(G\) is exactly the base pairing:
+\[
+\boxed{
+\langle F(a),\tau\rangle_{M^\circ}
+=
+\langle a,C^\vee(\partial_n\tau)\rangle_{\pi\Sigma}.
+}
+\tag{24.5}
+\]
+Equivalently, after identifying the opposite factor by the dual cone-I map, the trace scalar is
+\[
+c=+1.
+\tag{24.6}
+\]
+If one reverses the chosen orientation of the relative fundamental class, both sides of the relative trace change by the same global sign; the nonzero scalar becomes \(-1\). No element-dependent or degree-dependent factor occurs.
+
+### 24.3. Independent top-dimensional orientation check
+
+The same normalization can be checked on the top-dimensional generators. Choose the north direction as the positive last coordinate, so \(n=e_{d+1}\), and write each base vertex as
+\[
+w_j=(\bar w_j,a_j).
+\]
+For every facet \(\sigma=[w_1,\ldots,w_d]\) of \(\Sigma\),
+\[
+\det(n,w_1,\ldots,w_d)
+=
+\det(\bar w_1,\ldots,\bar w_d).
+\tag{24.7}
+\]
+The cone orientation is chosen so that
+\[
+\partial[n*\Sigma]=[\Sigma].
+\]
+Thus the oriented top-face coefficient in the relative north cone is the same as the corresponding coefficient in the projected base. Equation (24.7) confirms that the coordinate realization introduces no additional Jacobian factor. This is consistent with the canonical adjointness calculation (24.3), which is the primary proof of the trace scalar.
+
+### 24.4. What this proves for Hall–Laman, and what it does not
+
+- **PROVED (ambient pairing normalization):** the relative Cone-II map and the dual absolute Cone-I map are compatible with the canonical relative/absolute Poincaré pairing; the scalar is \(+1\) for coherent orientations, and in any orientation convention it is nonzero.
+- **PROVED (formal orthogonal transport):** once a subspace \(I\) is actually carried to the designated target subspace by the source-defined module maps, (24.5) implies that its orthogonal complement is carried to the corresponding orthogonal complement. This follows from perfectness of (24.1), not from a dimension count.
+- **OPEN (restriction targets):** identify the vertical maps on the exact source-defined targets \(\mathcal B^*(\Delta\subset M)\) for both distinct pairs in Lemma 7.5, including the \(\ker^\circ\) quotient, as required by §23.
+- **OPEN (the \(\mathcal K\)-subspaces):** prove that those target maps carry the exact restriction kernels to the corresponding \(\mathcal K\)-modules. The trace identity does not supply this missing module naturality.
+- **OPEN (barred spaces):** identify the partitioned star subspaces as the actual Weil-dual/orthogonal partners under the same restriction maps. The face-index bijection in §19 and the absolute star calculation in §20 do not alone prove this.
+- **OPEN:** iterate these identifications through the actual \(\Delta_i\) of Lemma 9.3, then prove the radial railway injections and §8 induction.
+
+**Correction to historical work:** the trace assertion in PR #1819, which inferred the scalar solely from an oriented north-cone fundamental class and a guessed product representative, is not used as a proof. Equations (24.3)–(24.6) give the correct source-based normalization through the relative face-ring/stress duality. This closes the ambient pairing normalization only; it does not retroactively close the source-defined \(\mathcal K\)-restriction squares.
+
+**Source locations:** Adiprasito v4, §3.2, relative face-module/stress pairing, PDF lines 516–540; Cone lemmas I–II, lines 614–634; Proposition 3.12, lines 986–1017; Lemma 7.5, lines 2537–2571.
