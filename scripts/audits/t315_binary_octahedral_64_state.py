@@ -90,8 +90,14 @@ def main():
     assert sorted(map(len,face_fibres.values()))==[8]*6
     axis_stabilizer=face_fibres[ex]
     assert len(axis_stabilizer)==8
-    assert all(qmul(g,g)==z for g in axis_stabilizer if g!=one)
-    assert len({qmul(g,k) for g in axis_stabilizer for k in axis_stabilizer})==8
+    axis_generator=((0,1),(0,1),ZERO,ZERO)  # (1+i)/sqrt(2)
+    axis_powers=[]; current=one
+    for _ in range(8):
+        axis_powers.append(current); current=qmul(current,axis_generator)
+    assert current==one and len(set(axis_powers))==8
+    assert set(axis_powers)==set(axis_stabilizer)
+    assert qmul(qmul(qmul(axis_generator,axis_generator),
+                     qmul(axis_generator,axis_generator)),one)==z
 
     # H fixes the body-diagonal vertex v0=(1,1,1); its full stabilizer
     # is <H,z>, of order six. Therefore G/H is a 2-fold lift of 8 vertices.
@@ -165,7 +171,7 @@ def main():
     print("|2O|=48; |H|=3; |2O/H|=16; |Omega|=64")
     print("six directed face normals: 6 fibres x 8 quaternion frames")
     print("eight cube vertices: 8 fibres x 2 coset lifts")
-    print("axis stabilizer: order 8, quaternion group Q8")
+    print("axis stabilizer: cyclic group C8; quotient by {+1,-1} is C4")
     print("vertex stabilizer: order 6, <H,-1> = C6")
     print("both geometric projections are 2O-equivariant")
     print("central -1: 32 pairs = 24 frame pairs + 8 vertex-lift pairs")
