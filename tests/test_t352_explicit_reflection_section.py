@@ -10,12 +10,16 @@ class T352ExplicitReflectionSectionTests(unittest.TestCase):
             check=False, capture_output=True, text=True, timeout=3600,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn('"subgroup_order":2', result.stdout)
-        self.assertIn('"right_inverse_identity_PR_equals_I9":true', result.stdout)
-        self.assertIn('"equivariance_equations_Mx_equals_b":true', result.stdout)
-        self.assertIn('"all_entries_integral":true', result.stdout)
-        self.assertIn("classification=\"EXACT_CERTIFICATE\"", result.stdout)
-        self.assertIn("PASS", result.stdout)
+        expected = [
+            "subgroup_order=2",
+            "right_inverse_identity_PR_equals_I9=true",
+            "equivariance_equations_Mx_equals_b=true",
+            "all_entries_integral=true",
+            'classification="EXACT_CERTIFICATE"',
+            "PASS",
+        ]
+        for item in expected:
+            self.assertIn(item, result.stdout)
 
 
 if __name__ == "__main__":
