@@ -1,0 +1,16 @@
+name: T336 fifth-order endpoint jet witness
+on:
+  push:
+    branches: [research/t336-fifth-order-endpoint-jet]
+  pull_request:
+    branches: [research/t336-fifth-order-endpoint-jet]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy
+      - run: python -m scripts.audits.t336_fifth_order_endpoint_jet
