@@ -12,7 +12,7 @@ Each factor has primal cell counts (8, 12, 6) in dimensions 0, 1, 2. The product
 (8,12,6)*(8,12,6)=(64,192,240,160,36).
 \]
 
-The dual product has reversed counts (36,160,240,192,64). In particular, its 64 dual 4-cells correspond to the 64 primal product 0-cells.
+The dual product has reversed counts (36,144,240,192,64). In particular, its 64 dual 4-cells correspond to the 64 primal product 0-cells.
 
 ## Orientation and Koszul signs
 
