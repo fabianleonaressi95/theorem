@@ -16,14 +16,14 @@ from sympy import Matrix, ZZ, factorint
 from sympy.matrices.normalforms import hermite_normal_form, smith_normal_form
 
 from t341_integral_perfect_pairing import integral_image, quotient_map
-from adiprasprito_torus_c4_degree3_pairing import (
+from adiprasito_torus_c4_degree3_pairing import (
     D3, VID, degree2_relations, degree3_relations, theta_matrix,
 )
-from t326_rank_one_paired_subquotient import build_adiprasprito_pairing
+from t326_rank_one_paired_subquotient import build_adiprasito_pairing
 
 
 def pairing_matrix():
-    _, _, B = build_adiprasprito_pairing()
+    _, _, B = build_adiprasito_pairing()
     R1, R2, R3 = theta_matrix(), degree2_relations(), degree3_relations()
     Q1, Q2, Q3 = quotient_map(R1), quotient_map(R2), quotient_map(R3)
     d1, H1 = integral_image(Q1)
@@ -70,10 +70,12 @@ def audit():
     assert invariants == expected
     assert factorization == {2: 13, 3: 13, 5: 12, 7: 8, 13: 7}
 
+    nontrivial = [d for d in invariants if d > 1]
+    group = " + ".join(f"Z/{d}Z" for d in nontrivial)
     print("T342 EXACT PAIRING COKERNEL / DISCRIMINANT AUDIT")
     print(f"pairing_matrix_shape={P.shape}; rank={P.rank()}")
     print(f"smith_invariant_factors={invariants}")
-    print(f"cokernel_group=direct_sum(Z/{'Z} + Z/'.join(map(str, invariants))}Z)")
+    print(f"cokernel_group={group}")
     print(f"cokernel_order={cokernel_order}")
     print(f"cokernel_order_prime_factorization={factorization}")
     print(f"prime_primary_elementary_divisors={primary}")
