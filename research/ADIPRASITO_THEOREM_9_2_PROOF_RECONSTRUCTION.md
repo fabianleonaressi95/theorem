@@ -1457,3 +1457,113 @@ Thus the oriented top-face coefficient in the relative north cone is the same as
 **Correction to historical work:** the trace assertion in PR #1819, which inferred the scalar solely from an oriented north-cone fundamental class and a guessed product representative, is not used as a proof. Equations (25.1)–(25.5) give the correct source-based normalization through the relative face-ring/stress duality. This closes the ambient pairing normalization only; it does not retroactively close the source-defined \(\mathcal K\)-restriction squares.
 
 **Source locations:** Adiprasito v4, §3.2, relative face-module/stress pairing, PDF lines 516–540; Cone lemmas I–II, lines 614–634; Proposition 3.12, lines 986–1017; Lemma 7.5, lines 2537–2571.
+
+
+## 26. Exact restriction quotient and the two sides of Lemma 7.6
+
+This section makes the quotient in §4.7 explicit and separates the ordinary restriction-kernel module from its Weil-dual/annihilator partner. It is a source-definition and linear-algebra step; it does **not** claim that the cone maps have already been shown to preserve these quotients.
+
+### 26.1. The \\(\\ker^\\circ\\) term is a specific interior-socle subspace
+
+For a rational manifold (M), write
+[
+K_M^\circ:=
+\ker^\circ\!\left[
+\mathcal A^*(M)\longrightarrow
+\bigoplus_{v\in M^{(0)}}\mathcal A^*(\operatorname{st}_vM)
+\right].
+\tag{26.1}
+]
+In §3, the source identifies this subspace with
+[
+K_M^\circ=(H_d)^\circ(P_\bullet(M)),
+\tag{26.2}
+]
+namely the degree-at-most-(\dim M) part of the top homology of the partition complex. Thus (K_M^\circ) is not an arbitrary kernel chosen to make a restriction diagram commute. It is the source's canonical interior-socle subspace. The absolute quotient is
+[
+\mathcal B^*(M)=\mathcal A^*(M)/K_M^\circ.
+\tag{26.3}
+]
+
+For an inclusion (j:E\hookrightarrow M), let
+[
+\rho_{M,E}:\mathcal A^*(M)\longrightarrow\mathcal A^*(E)
+]
+be the face-ring/stress restriction. Spelling out the restriction implicit in the quotient notation of §4.7, put
+[
+J_{M,E}:=\rho_{M,E}(K_M^\circ)\subseteq\mathcal A^*(E),
+\qquad
+\mathcal B^*(E\subset M):=
+\mathcal A^*(E)/J_{M,E}.
+\tag{26.4}
+]
+The induced map is
+[
+r_{M,E}:\mathcal B^*(M)\longrightarrow
+\mathcal B^*(E\subset M),\qquad
+[a]\longmapsto[\rho_{M,E}(a)].
+\tag{26.5}
+]
+It is well-defined: if (a-a'\in K_M^\circ), then
+(ho_{M,E}(a-a')\in J_{M,E}). Its kernel is, by the source definition,
+[
+\mathcal K^*(M,E)=\ker r_{M,E}.
+\tag{26.6}
+]
+This is the exact quotient-level statement; it does not identify (mathcal K) with a face-monomial ideal.
+
+### 26.2. The actual indices in the suspension comparison
+
+For (X=\operatorname{susp}\Sigma=n*\Sigma\cup s*\Sigma), the v4 Lemma 7.6 compares the following two *different sides*:
+[
+E_+:=\operatorname{susp}(\Delta)\cup s*\Sigma,
+\qquad
+E_-:=n*\Delta.
+\tag{26.7}
+]
+The first is the ordinary restriction-kernel side:
+[
+\mathcal K^{k+1}(X,E_+)=\ker r_{X,E_+}.
+\tag{26.8}
+]
+The second is the source's Weil-dual/annihilator side, denoted by the barred \\(\mathcal K\\)-notation in Lemma 7.6. It must be read through the partitioned star construction of §4.7, not silently replaced by the ordinary kernel \\(\ker r_{X,E_-}\\). On the projected base, the corresponding pair is ((\pi\Sigma,\pi\Delta)). Thus the lemma's “respectively” matches the ordinary \\(\mathcal K\\)-side with its Weil-dual partner on both the suspended and projected objects.
+
+In particular, the auxiliary pair
+[
+Y=n*\Delta\cup s*\Sigma
+]
+used in the raw polynomial calculation of §23 is neither (E_+) nor (E_-). The calculation in §23 remains a raw relative polynomial identity only; it is not the restriction diagram in Lemma 7.6.
+
+### 26.3. What now follows formally, and the exact cone tests still needed
+
+For the ordinary side, the restriction target and kernel are now explicit. If (F) denotes the left cone composite
+[
+F:\mathcal A^k(\pi\Sigma)\longrightarrow
+\mathcal A^{k+1}(X,s*\Sigma),
+]
+the missing source-level step is to construct its relative restriction target over (E_+) and prove a commutative square whose vertical maps are the actual quotient maps induced by (26.5). In particular, one must verify both:
+[
+\rho_{X,E_+}^{\rm rel}\circ F
+=F_{E_+}\circ\rho_{\pi\Sigma,\pi\Delta},
+\tag{26.9}
+]
+and preservation of the corresponding interior-socle subspaces, so that (F) descends to the quotient. A polynomial identity involving only the retained variable (x_n) does not establish (26.9) on the partition-complex quotient.
+
+For the right cone-I map (C), the corresponding test is the absolute restriction square for (E_+), together with preservation of (K^\circ). For the barred side, the test is instead equality of the images of the source-defined partitioned star maps:
+[
+C\bigl(\operatorname{im}\,\mathrm{part}_{\pi\Sigma,\pi\Delta}\bigr)
+=
+\operatorname{im}\,\mathrm{part}_{X,E_-},
+\tag{26.10}
+]
+with the maps and star indices taken exactly as in §4.7. The absolute star calculation in §21 verifies only the cone-I star correspondence for its stated external-face indexing; it does not yet prove the full equality (26.10) for the barred module in Lemma 7.6.
+
+**Status after §26**
+- **SOURCE-VERIFIED:** the precise meaning of (K_M^\circ), its partition-complex interpretation, the quotient (\mathcal B^*(E\subset M)), and the definition of (\mathcal K^*(M,E)).
+- **PROVED FORMALLY:** (26.5) is well-defined and has kernel (26.6), once the restriction (\rho_{M,E}) is fixed.
+- **OPEN:** the relative restriction map and socle-preservation identity (26.9) for the left Cone-II composite.
+- **OPEN:** the full absolute restriction square for the right Cone-I map on the exact (E_+) target.
+- **OPEN:** the partitioned-star image equality (26.10) for the barred/Weil-dual side indexed by (E_-).
+- **OPEN:** iteration through the actual (\Delta_i), radial railway injections, and the §8 induction. Theorem 9.2 is still not claimed independently proved.
+
+**Source locations (arXiv v4, 2 July 2019):** §3 definition of (\mathcal B^*(M)) and the partition-complex description of (K_M^\circ), PDF lines 748–774; §4.7 restriction quotient and partitioned subspaces, lines 1036–1064; Lemma 7.6, lines 2112–2147; Lemma 9.3, lines 3140–3169.
