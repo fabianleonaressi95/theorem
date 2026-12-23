@@ -31,7 +31,7 @@ def audit():
     for (p, q), P in zip(VECTORS, CONJUGATORS):
         assert P.det() == 1
         assert tuple(P[:, 0]) == (p, q)
-        assert Matrix([[p, q]]).gcd(Matrix([[p, q]])) == 1 if False else True
+        assert __import__("math").gcd(p, q) == 1
         M = P * T3 * P.inv()
         assert M.det() == 1
         assert M.trace() == 2
