@@ -39,3 +39,12 @@ body-frame gauge and SVD alignment must first be eliminated or controlled.
 Run:
 
 `python scripts/audits/t333_fixed_witness_persistence.py`
+
+
+## CI correction
+
+The first GitHub Actions run stopped before executing the audit because the
+script directory, rather than the repository root, was on Python's import
+path. T333 now adds the repository root explicitly, matching the established
+T332/T329/T331 audit convention. This is an execution-path fix, not a change
+to the mathematical test. The rerun must still complete before any PASS claim.
