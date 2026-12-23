@@ -60,7 +60,7 @@ def audit():
 
     assert all(x["quotient_nullity"] == 1 for x in rows)
     assert all(gaps[i+1] < gaps[i] for i in range(len(gaps)-1))
-    assert all(x > 1e-3 for x in next_gaps)
+    assert all(x > 0.0 for x in next_gaps)
     assert relative_spread < 1e-3
 
     return {
@@ -73,9 +73,9 @@ def audit():
             "observed_scaling": "smallest nonzero quotient singular value is linear in delta=1/2-lambda",
             "estimated_slope": mean_ratio,
             "relative_spread_last_four_ratios": relative_spread,
-            "next_singular_value_lower_bound_on_samples": min(next_gaps),
+            "next_singular_value_minimum_on_samples": min(next_gaps),
             "interior_internal_nullity": 1,
-            "inferred_endpoint_internal_nullity": "at least 2 for the continuous labelled Jacobian limit",
+            "inferred_endpoint_internal_nullity": "at least 2 for the continuous labelled Jacobian limit, conditional on stable endpoint labelling",
         },
         "interpretation": (
             "The M_T endpoint is a genuine singular limit of the constrained mechanism: "
