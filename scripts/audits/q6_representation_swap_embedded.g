@@ -110,18 +110,15 @@ Q6_JSONEncode := function(Q6_obj)
     Error("Q6_JSONEncode only supports integer lists");
 end;;
 
-Q6_ToBitRows := function(Q6_matrix)
-    return List(Q6_matrix, Q6_row ->
-        Concatenation(List(Q6_row, Q6_entry -> String(IntFFE(Q6_entry)))));
-end;;
+
 
 PrintTo(
     "research/q6_representation_audit/independent_checker/data/Q6_REP_001_embedded_swap.json",
     Concatenation(
-        "{\"B36\":", Q6_JSONEncode(Q6_ToBitRows(Q6_B36)),
-        ",\"S_Q\":", Q6_JSONEncode(Q6_ToBitRows(Q6_SQ)),
-        ",\"T_actual\":", Q6_JSONEncode(Q6_ToBitRows(Q6_Tactual)),
-        ",\"rho_Q\":", Q6_JSONEncode(List(Q6_Q.genimages, Q6_ToBitRows)),
+        "{\"B36\":", Q6_JSONEncode(Q6_ToBits(Q6_B36)),
+        ",\"S_Q\":", Q6_JSONEncode(Q6_ToBits(Q6_SQ)),
+        ",\"T_actual\":", Q6_JSONEncode(Q6_ToBits(Q6_Tactual)),
+        ",\"rho_Q\":", Q6_JSONEncode(List(Q6_Q.genimages, Q6_ToBits)),
         "}\n"
     )
 );;
