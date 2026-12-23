@@ -153,11 +153,17 @@ def audit():
     if len(free4) != 14:
         raise AssertionError('expected 14 parameters on T335 locus, got ' + str(len(free4)))
     substitutions = {x: e for x, e in zip(jerk_params, solution4)}
-    acceleration_locus = acceleration.subs({x: substitutions[x] for x in accel_symbols}, simultaneous=False)
-    jerk_locus = jerk_general.subs(substitutions, simultaneous=False)
+    # Substitute simultaneously: free coordinates must remain independent,
+    # not be recursively replaced by other coordinates' expressions.
+    acceleration_locus = acceleration.subs(substitutions, simultaneous=True)
+    jerk_locus = jerk_general.subs(substitutions, simultaneous=True)
+    fourth_projected_locus = fourth.subs(substitutions, simultaneous=True)
+    if fourth_projected_locus != Matrix.zeros(9, 1):
+        residual = [str(x) for x in fourth_projected_locus if x != 0]
+        raise AssertionError('T335 parameterization leaves projected residual: ' + repr(residual[:3]))
     fourth_locus = fourth_order_forcing(velocity, acceleration_locus, jerk_locus, poses, records, body_index)
-    if L * fourth_locus != Matrix.zeros(9, 1):
-        raise AssertionError('parameterization does not lie on full T335 locus')
+    if L * fourth_locus != fourth_projected_locus:
+        raise AssertionError('full forcing and projected T335 equations disagree after substitution')
     snap_general, snap_parameters = J.gauss_jordan_solve(-fourth_locus)
     snap_locus = snap_general.xreplace({x: Rational(0) for x in snap_parameters})
     if J*snap_locus + fourth_locus != Matrix.zeros(120, 1):
@@ -191,7 +197,8 @@ def audit():
             "candidate_velocity_in_kernel": J*velocity == Matrix.zeros(120, 1),
             "T334_seven_plane_reconstructed": len(accel_free) == 7,
             "T335_fourth_order_locus_proper": not any(p.as_expr() == 1 for p in gb4.polys),
-            "full_T335_parameterization_satisfies_fourth_order": L*fourth_locus == Matrix.zeros(9, 1),
+            "full_T335_parameterization_satisfies_fourth_order": fourth_projected_locus == Matrix.zeros(9, 1),
+            "projected_full_forcing_consistency": L*fourth_locus == fourth_projected_locus,
             "symbolic_snap_solves_fourth_order_equations": J*snap_locus + fourth_locus == Matrix.zeros(120, 1),
             "fifth_order_equations_exact_over_QQ": all(__import__("sympy").Poly(e, *free4, domain=QQ).domain == QQ for e in fifth_eqs),
             "all_24_hinges_used": len(records) == 24,
