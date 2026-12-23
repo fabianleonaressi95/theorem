@@ -95,13 +95,12 @@ Q6_JSONBitMatrix := function(Q6_matrix)
     Q6_out := "[";
     for Q6_i in [1..Length(Q6_rows)] do
         if Q6_i > 1 then
-            Q6_out := Concatenation(Q6_out, ",");
+            Q6_out := Concatenation(Q6_out, ",\n");
         fi;
         Q6_out := Concatenation(Q6_out, "\"", Q6_rows[Q6_i], "\"");
     od;
     return Concatenation(Q6_out, "]");
 end;;
-
 Q6_JSONBitMatrixList := function(Q6_matrices)
     local Q6_parts, Q6_out, Q6_i;
     Q6_parts := List(Q6_matrices, Q6_JSONBitMatrix);
@@ -122,11 +121,11 @@ Q6_jsonPath := "research/q6_representation_audit/independent_checker/data/Q6_REP
 PrintTo(
     Q6_jsonPath,
     Concatenation(
-        "{\"B36\":", Q6_JSONBitMatrix(Q6_B36),
-        ",\"S_Q\":", Q6_JSONBitMatrix(Q6_SQ),
-        ",\"T_actual\":", Q6_JSONBitMatrix(Q6_Tactual),
-        ",\"rho_Q\":", Q6_JSONBitMatrixList(Q6_Q.genimages),
-        "}\n"
+        "{\n\"B36\":", Q6_JSONBitMatrix(Q6_B36),
+        ",\n\"S_Q\":", Q6_JSONBitMatrix(Q6_SQ),
+        ",\n\"T_actual\":", Q6_JSONBitMatrix(Q6_Tactual),
+        ",\n\"rho_Q\":", Q6_JSONBitMatrixList(Q6_Q.genimages),
+        "\n}\n"
     )
 );;
 
