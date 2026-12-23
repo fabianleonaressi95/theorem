@@ -6,9 +6,11 @@ on:
       - research/t316-cube-pennant-spin-cover
       - research/t316-s4-module-extension-audit
       - research/t316-face-q6-hom-bridge-v2
+      - research/t316-ext-transport-face-q6
   pull_request:
     branches:
       - research/t314-psu-kabai-quaternionic-spin
+      - research/t316-face-q6-hom-bridge-v2
 
 jobs:
   exact-python-audits:
@@ -37,3 +39,7 @@ jobs:
         run: python scripts/audits/t316_s4_face_extension_class.py
       - name: Compute cross-Hom bridge between face and Q6 modules
         run: python scripts/audits/t316_s4_cross_hom_bridge.py
+      - name: Compare transported face and Q6 T/T extension classes
+        run: python scripts/audits/t316_s4_ext_transport_face_q6.py
+      - name: Identify Hom(1,1) obstruction with S4 sign character
+        run: python scripts/audits/t316_s4_hom11_sign_character.py
