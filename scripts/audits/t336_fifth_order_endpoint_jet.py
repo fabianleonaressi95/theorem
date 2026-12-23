@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""T336: exact fifth-order endpoint jet witness test.
+
+Starting from the real internal tangent [1:1:1], choose the canonical
+zero-free-parameter point on the T335 fourth-order compatibility locus,
+solve for a compatible fourth pose derivative (snap), and project the
+fifth-order forcing to ker(J.T). A zero projection is an exact fifth-order
+jet witness for this selected fourth-order point. A nonzero projection only
+rejects this selected point; it does not reject the whole T335 locus.
+"""
+from __future__ import annotations
+
+import json
+from sympy import Matrix, Rational, symbols, groebner, linear_eq_to_matrix, linsolve
+from sympy.polys.domains import QQ
+
+from scripts.audits.t330_exact_endpoint_jacobian_rank import (
+    cross, sub, dot, unit_basis_perp, endpoint_jacobian,
+)
+from scripts.audits.t331_second_order_endpoint_obstruction import (
+    MASK, geometry_and_records, forcing,
+)
+from scripts.audits.t332_reduced_quadratic_obstruction_locus import quotient_kernel_basis
+from scripts.audits.t333_third_order_endpoint_compatibility import third_order_forcing
+from scripts.audits.t335_fourth_order_endpoint_compatibility import fourth_order_forcing
+
+
+def rotational_derivative_five(w, alpha, beta, gamma, r):
+    """Compute d^5(R(t)r)/dt^5 at 0 by exact Taylor recurrence.
+
+    Spatial angular velocity has Taylor coefficients
+    w, alpha, beta/2!, gamma/3!. The omitted fourth coefficient is the
+    unknown fifth-pose-jet angular component; its contribution is linear
+    in the original Jacobian and disappears after left-kernel projection.
+    """
+    wc = [w, alpha, tuple(x / 2 for x in beta),
+          tuple(x / 6 for x in gamma)]
+    u = [r]
+    zero = (0, 0, 0)
+    for n in range(5):
+        total = [0, 0, 0]
+        for i in range(min(n, 3) + 1):
+            term = cross(wc[i], u[n-i])
+            total = [total[k] + term[k] for k in range(3)]
+        u.append(tuple(x / Rational(n+1) for x in total))
+    return tuple(Rational(120) * x for x in u[5])
+
+
+def fifth_order_forcing(velocity, acceleration, jerk, snap,
+                        poses, records, body_index):
+    """Fifth derivative forcing with unknown fifth pose jet removed."""
+    out = []
+    for rec in records:
+        ip = 6 * body_index[rec["panel"]]
+        idp = 6 * body_index[rec["dap"]]
+        op, od, point = poses[rec["panel"]], poses[rec["dap"]], rec["point"]
+        rp, rd = sub(point, op), sub(point, od)
+        wp = tuple(velocity[ip+3+k] for k in range(3))
+        wd = tuple(velocity[idp+3+k] for k in range(3))
+        ap = tuple(acceleration[ip+3+k] for k in range(3))
+        ad = tuple(acceleration[idp+3+k] for k in range(3))
+        bp = tuple(jerk[ip+3+k] for k in range(3))
+        bd = tuple(jerk[idp+3+k] for k in range(3))
+        cp = tuple(snap[ip+3+k] for k in range(3))
+        cd = tuple(snap[idp+3+k] for k in range(3))
+        fp = rotational_derivative_five(wp, ap, bp, cp, rp)
+        fd = rotational_derivative_five(wd, ad, bd, cd, rd)
+        out.extend(fp[k] - fd[k] for k in range(3))
+
+        # q(t) is the panel's transported hinge-axis direction:
+        # q' = omega_panel x q. The fifth derivative of
+        # q(t).(omega_panel-omega_DAP) is computed from Taylor coefficients.
+        wc = [wp, ap, tuple(x/2 for x in bp), tuple(x/6 for x in cp)]
+        wdiff_coeff = [
+            sub(wp, wd), sub(ap, ad),
+            tuple((bp[k]-bd[k])/2 for k in range(3)),
+            tuple((cp[k]-cd[k])/6 for k in range(3)),
+            (0, 0, 0), (0, 0, 0),
+        ]
+        # The two angular rows use exactly the perpendicular frame from T330.
+        for q0 in unit_basis_perp(rec["axis"]):
+            qcoeff = [q0]
+            for n in range(5):
+                total = [0, 0, 0]
+                for i in range(min(n, 3) + 1):
+                    term = cross(wc[i], qcoeff[n-i])
+                    total = [total[k] + term[k] for k in range(3)]
+                qcoeff.append(tuple(x/Rational(n+1) for x in total))
+            coefficient = sum(
+                dot(qcoeff[i], wdiff_coeff[5-i]) for i in range(6)
+            )
+            out.append(Rational(120) * coefficient)
+    return Matrix(out)
+
+
+def audit():
+    J, G = endpoint_jacobian(MASK)
+    poses, records, body_index = geometry_and_records(MASK)
+    _, internal = quotient_kernel_basis(J, G)
+    velocity = internal[0] + internal[1] + internal[2]
+    left = J.T.nullspace()
+    L = Matrix.hstack(*left).T
+    if J.shape != (120, 120) or len(records) != 24 or len(left) != 9:
+        raise AssertionError("unexpected endpoint model dimensions")
+    if J*velocity != Matrix.zeros(120, 1):
+        raise AssertionError("candidate velocity is not in ker(J)")
+
+    # Rebuild the T334 seven-plane and complete T335 jerk family.
+    accel_general, _ = J.gauss_jordan_solve(
+        -forcing(velocity, poses, records, body_index)
+    )
+    accel_params = sorted(
+        set().union(*(e.free_symbols for e in accel_general)), key=str
+    )
+    cubic = L * third_order_forcing(
+        velocity, accel_general, poses, records, body_index
+    )
+    cubic_eqs = [e.expand() for e in cubic if e != 0]
+    gb3 = groebner(cubic_eqs, *accel_params, order="grevlex", domain=QQ)
+    A, b = linear_eq_to_matrix([p.as_expr() for p in gb3.polys], accel_params)
+    if A.rank() != 2 or A.row_join(b).rank() != 2:
+        raise AssertionError("T334 affine acceleration plane changed")
+    accel_solution = next(iter(linsolve((A, b), *accel_params)))
+    accel_free = sorted(
+        set().union(*(e.free_symbols for e in accel_solution)) & set(accel_params),
+        key=str,
+    )
+    accel_symbols = symbols("a0:7")
+    acceleration = accel_general.xreplace(
+        dict(zip(accel_params, accel_solution))
+    ).xreplace(dict(zip(accel_free, accel_symbols)))
+    cubic_rhs = third_order_forcing(
+        velocity, acceleration, poses, records, body_index
+    )
+    jerk_general, _ = J.gauss_jordan_solve(-cubic_rhs)
+    jerk_params = sorted(
+        set(accel_symbols)
+        | set().union(*(e.free_symbols for e in jerk_general)),
+        key=str,
+    )
+    fourth = L * fourth_order_forcing(
+        velocity, acceleration, jerk_general, poses, records, body_index
+    )
+    fourth_eqs = [e.expand() for e in fourth if e != 0]
+    gb4 = groebner(fourth_eqs, *jerk_params, order="grevlex", domain=QQ)
+    if any(p.as_expr() == 1 for p in gb4.polys):
+        raise AssertionError("T335 fourth-order ideal unexpectedly became unit")
+
+    # Select the canonical point obtained by setting every free coordinate
+    # in the linear T335 ideal to zero. This is a witness test, not a
+    # classification of the full fourth-order locus.
+    A4, b4 = linear_eq_to_matrix([p.as_expr() for p in gb4.polys], jerk_params)
+    solution4 = next(iter(linsolve((A4, b4), *jerk_params)))
+    free4 = sorted(
+        set().union(*(e.free_symbols for e in solution4)) & set(jerk_params),
+        key=str,
+    )
+    sample4 = {x: Rational(0) for x in free4}
+    substitutions = {x: e.subs(sample4) for x, e in zip(jerk_params, solution4)}
+    acceleration_sample = acceleration.xreplace(
+        {x: substitutions[x] for x in accel_symbols}
+    )
+    jerk_sample = jerk_general.xreplace(substitutions)
+    fourth_sample = fourth_order_forcing(
+        velocity, acceleration_sample, jerk_sample, poses, records, body_index
+    )
+    if L * fourth_sample != Matrix.zeros(9, 1):
+        raise AssertionError("selected point does not satisfy fourth-order projection")
+
+    snap_general, snap_parameters = J.gauss_jordan_solve(-fourth_sample)
+    # Choose zero for the free snap-kernel coordinates reported by SymPy.
+    snap_free = list(snap_parameters)
+    snap_sample = snap_general.xreplace({x: Rational(0) for x in snap_free})
+    if J*snap_sample + fourth_sample != Matrix.zeros(120, 1):
+        raise AssertionError("snap does not solve the fourth-order equations")
+
+    fifth = L * fifth_order_forcing(
+        velocity, acceleration_sample, jerk_sample, snap_sample,
+        poses, records, body_index
+    )
+    fifth_zero = fifth == Matrix.zeros(9, 1)
+    result = {
+        "status": "PASS",
+        "fifth_order_classification": "ZERO_WITNESS" if fifth_zero else "NONZERO_OBSTRUCTION_AT_CANONICAL_SAMPLE",
+        "epistemic_status": "EXACT_FIFTH_ORDER_JET_WITNESS_TEST",
+        "matching_mask": MASK,
+        "candidate_internal_projective_direction": [1, 1, 1],
+        "fourth_order_ideal_basis_size": len(gb4.polys),
+        "fourth_order_locus_free_parameters": len(free4),
+        "snap_kernel_free_parameters": len(snap_free),
+        "fifth_order_projected_vector": [str(x) for x in fifth],
+        "fifth_order_projection_vanishes": bool(fifth_zero),
+        "checks": {
+            "candidate_velocity_in_kernel": J*velocity == Matrix.zeros(120, 1),
+            "T334_seven_plane_reconstructed": len(accel_free) == 7,
+            "T335_fourth_order_locus_proper": not any(p.as_expr() == 1 for p in gb4.polys),
+            "selected_point_satisfies_fourth_order": L*fourth_sample == Matrix.zeros(9, 1),
+            "snap_solves_fourth_order_equations": J*snap_sample + fourth_sample == Matrix.zeros(120, 1),
+            "all_24_hinges_used": len(records) == 24,
+        },
+        "interpretation": (
+            "A zero fifth-order projection gives an exact fifth-order jet witness "
+            "for this selected point on the T335 locus. A nonzero vector rejects "
+            "only this canonical sample, not the full fourth-order locus. Neither "
+            "outcome proves a convergent formal series or a finite M_T-to-M_O path."
+        ),
+    }
+    if not all(result["checks"].values()):
+        result["status"] = "FAIL"
+    return result
+
+
+if __name__ == "__main__":
+    report = audit()
+    print(json.dumps(report, indent=2))
+    if report["status"] != "PASS":
+        raise SystemExit("T336 exact fifth-order computation failed its invariant checks")
