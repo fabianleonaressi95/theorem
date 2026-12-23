@@ -156,7 +156,8 @@ Labels:
 - **EXACT_CERTIFICATE:** 4×3 toroidal triangulation incidence, coherent orientation, Newton polygon lattice counts, Fermat cubic smoothness and nine boundary points.
 - **EXACT_CERTIFICATE (existing audits, rerun in CI):** stated rational Artinian, socle, stress and 9×9 Lefschetz witness data.
 - **PROVED:** genus-one compactification and the dimension obstruction to a direct graded isomorphism, under the stated Giesler mixed-Hodge identification.
-- **OPEN:** any canonical rank-one comparison map; any product/period compatibility; any transfer of Adiprasito's Lefschetz element to Giesler's period map.
+- **CHOICE-DEPENDENT:** the marked rank-one paired subquotient and its normalized identification with the two Fermat-cubic Hodge lines.
+- **OPEN:** a canonical marking-independent comparison; product/period compatibility under variation; any transfer of Adiprasito's Lefschetz element to Giesler's period map.
 - **NOT CLAIMED:** Giesler ITT for n=2, an Adiprasito–Giesler algebra isomorphism, or a Möbius equivalence between the toric hypersurface and the Kabai/Jessen circle families.
 
 ## Primary references
