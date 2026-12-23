@@ -1,6 +1,7 @@
 import numpy as np
 
 from src.q6_guadagnuolo_audit import (
+    anisotropic_bochner_sheaf_example,
     anisotropic_gremban_walk_audit,
     bochner_forman_q6_audit,
     cheeger_frustration_audit,
@@ -78,9 +79,17 @@ def test_cheeger_frustration_and_gremban_walk_on_q6():
     assert ch_curved["lambda_min_normalized_B"] > 0.05
 
     walk = anisotropic_gremban_walk_audit(curved, n_steps=30)
+    assert walk["is_isotropic_Dv"] is True
     assert walk["max_transition_prob_sum_error"] < 1e-13
     assert walk["max_orientation_norm_drift"] < 1e-13
     assert walk["isotropic_expectation_match_error"] < 1e-13
+
+    # Genuinely anisotropic GL(2) sheaf (D_v not proportional to I_2)
+    aniso = anisotropic_bochner_sheaf_example()
+    walk_aniso = anisotropic_gremban_walk_audit(aniso, n_steps=30)
+    assert walk_aniso["is_isotropic_Dv"] is False
+    assert walk_aniso["max_transition_prob_sum_error"] < 1e-13
+    assert walk_aniso["max_orientation_norm_drift"] < 1e-13
 
 
 def test_trained_sheaf_mpnn_conviction_score_interventions():

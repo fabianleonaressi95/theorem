@@ -140,7 +140,11 @@ def random_partition_conformality_audit(seed: int = 20261223, k: int = 3) -> dic
 
 def random_partition_conformality_residual(seed: int = 20261223, k: int = 3) -> float:
     """Backward-compatible scalar: mean variance with zero counts retained."""
-    return random_partition_conformality_audit(seed=seed, k=k)
+    return float(
+        random_partition_conformality_audit(seed=seed, k=k)[
+            "mean_exit_count_variance_including_zeros"
+        ]
+    )
 
 
 def _polar_factors(B: np.ndarray, r: int) -> tuple[dict[tuple[int, int], np.ndarray], dict[tuple[int, int], np.ndarray], list[np.ndarray]]:
@@ -206,6 +210,10 @@ def cheeger_frustration_audit(sheaf: Q6VectorSheaf, seed: int = 20261223) -> dic
 
     # Rayleigh quotient gives lambda_min_B <= eta_B (up to optimization/tolerance)
     return {
+        "epistemic_status": (
+            "PARTIAL / OPEN (normalized spectrum in [0,2] and BFGS sphere frustration "
+            "upper bound verified; full Theorems 4.2-4.4 anisotropy/companion/O(d) bounds OPEN)"
+        ),
         "rank": r,
         "q6_combinatorial_cheeger_h": 1.0 / 6.0,
         "lambda_min_normalized_B": lambda_min_B,
@@ -216,21 +224,55 @@ def cheeger_frustration_audit(sheaf: Q6VectorSheaf, seed: int = 20261223) -> dic
     }
 
 
+def anisotropic_bochner_sheaf_example(seed: int = 26102) -> Q6VectorSheaf:
+    """Construct a genuinely anisotropic Q6 vector sheaf (GL(2) restrictions, M_vu not proportional to I)."""
+    rng = np.random.default_rng(seed)
+    d0_int, d1_int, _ = __import__(
+        "src.q6_cubical_complex", fromlist=["cubical_coboundaries_exact"]
+    ).cubical_coboundaries_exact()
+    edge_r: dict[tuple[int, int], np.ndarray] = {}
+    for ei, (u, v, _) in enumerate(q6_edges()):
+        # Distinct anisotropic scaling + rotation at each endpoint
+        s_u = np.diag(rng.uniform(0.6, 1.8, size=2))
+        q_u, _ = np.linalg.qr(rng.normal(size=(2, 2)))
+        s_v = np.diag(rng.uniform(0.6, 1.8, size=2))
+        q_v, _ = np.linalg.qr(rng.normal(size=(2, 2)))
+        edge_r[(u, ei)] = s_u @ q_u
+        edge_r[(v, ei)] = s_v @ q_v
+    face_r = {
+        (int(ei), fi): np.eye(2)
+        for fi in range(d1_int.shape[0])
+        for ei in np.nonzero(d1_int[fi])[0]
+    }
+    return Q6VectorSheaf(rank=2, edge_restrictions=edge_r, face_restrictions=face_r)
+
+
 def anisotropic_gremban_walk_audit(
     sheaf: Q6VectorSheaf,
     n_steps: int = 20,
     seed: int = 20261223,
 ) -> dict:
-    """Verify the generalized Gremban random walk on V x S^{r-1} (arXiv:2610.28455 Sec 4.3).
+    """Verify the generalized Gremban random walk on V x S^{r-1} (arXiv:2610.28455v3 Sec 4.3).
 
-    From (v, xi), transition to neighbor u ~ v with probability
-        p(u | v, xi) = (xi^T M_{vu} xi) / (xi^T D_v xi)
+    Uses the exact paper transition matrix:
+        P_{vu} = D_v^{-1/2} M_{vu} D_v^{-1/2},
+        p(u | v, xi) = xi^T P_{vu} xi,
     and parallel-transport orientation xi' = W_{vu} xi.
     """
     r = sheaf.rank
     L0 = sheaf.assemble_laplacians()[0]
     B = block_bochner_weitzenboeck(L0, block_size=r).bochner
     M_map, W_map, D_list = _polar_factors(B, r)
+
+    # Precompute D_v^{-1/2} and P_{vu} = D_v^{-1/2} M_{vu} D_v^{-1/2}
+    D_inv_sqrt = []
+    for v in range(64):
+        ev, vec = np.linalg.eigh(0.5 * (D_list[v] + D_list[v].T))
+        D_inv_sqrt.append((vec / np.sqrt(np.maximum(ev, 1e-12))) @ vec.T)
+    P_map = {
+        (v, u): D_inv_sqrt[v] @ M_map[(v, u)] @ D_inv_sqrt[v]
+        for (v, u) in M_map
+    }
 
     adj: list[list[int]] = [[] for _ in range(64)]
     for u, v, _ in q6_edges():
@@ -245,16 +287,16 @@ def anisotropic_gremban_walk_audit(
     xi_curr = rng.normal(size=r)
     xi_curr /= np.linalg.norm(xi_curr)
 
-    # Also test exact 1-step expectation: sum_u p(u|v,xi) * (W_{vu} xi)^T x_u
     x_test = rng.normal(size=(64, r))
     for _ in range(n_steps):
-        denom = float(xi_curr @ (D_list[v_curr] @ xi_curr))
         nbrs = adj[v_curr]
         probs = np.array([
-            float(xi_curr @ (M_map[(v_curr, u)] @ xi_curr)) / denom
+            float(xi_curr @ (P_map[(v_curr, u)] @ xi_curr))
             for u in nbrs
         ])
         max_prob_sum_err = max(max_prob_sum_err, abs(float(np.sum(probs)) - 1.0))
+        probs = np.clip(probs, 0.0, None)
+        probs /= np.sum(probs)
 
         idx = int(rng.choice(len(nbrs), p=probs))
         u_next = nbrs[idx]
@@ -262,29 +304,30 @@ def anisotropic_gremban_walk_audit(
         max_norm_drift = max(max_norm_drift, abs(float(np.linalg.norm(xi_next)) - 1.0))
         v_curr, xi_curr = u_next, xi_next
 
-    # Exact expectation check for isotropic/degree-scalar D_v = d_v I
-    # When M_{vu} = w_{vu} I, sum_u p(u|v,xi) x_u^T (W_{vu} xi) == ((I - Delta_B) x)_v^T xi
+    # Check anisotropy: whether D_v is non-scalar
     ev_D = np.linalg.eigvalsh(D_list[0])
     is_isotropic_Dv = bool(np.allclose(D_list[0], ev_D[0] * np.eye(r), atol=1e-9))
+
+    # Exact expectation check in isotropic case: sum_u p(u|v,xi) x_u^T (W_{vu} xi) == ((I - Delta_B) x)_v^T xi
     iso_expectation_err = None
     if is_isotropic_Dv:
         xi0 = rng.normal(size=r)
         xi0 /= np.linalg.norm(xi0)
         v0 = 5
-        denom = float(xi0 @ (D_list[v0] @ xi0))
-        exp_val = 0.0
-        for u in adj[v0]:
-            p_u = float(xi0 @ (M_map[(v0, u)] @ xi0)) / denom
-            exp_val += p_u * float(x_test[u] @ (W_map[(v0, u)] @ xi0))
-        # Compare with ((I - D^{-1} B) x)_v0^T xi0
-        B_row_x = np.zeros(r)
-        for u in adj[v0]:
-            B_row_x += B[v0 * r:(v0 + 1) * r, u * r:(u + 1) * r] @ x_test[u]
+        exp_val = sum(
+            float(xi0 @ (P_map[(v0, u)] @ xi0)) * float(x_test[u] @ (W_map[(v0, u)] @ xi0))
+            for u in adj[v0]
+        )
+        B_row_x = sum(
+            B[v0 * r:(v0 + 1) * r, u * r:(u + 1) * r] @ x_test[u]
+            for u in adj[v0]
+        )
         pred = float((np.linalg.solve(D_list[v0], -B_row_x)) @ xi0)
         iso_expectation_err = abs(exp_val - pred)
 
     return {
         "state_space": f"V(Q6) x S^{r - 1}",
+        "is_isotropic_Dv": is_isotropic_Dv,
         "steps_simulated": n_steps,
         "max_transition_prob_sum_error": max_prob_sum_err,
         "max_orientation_norm_drift": max_norm_drift,
@@ -349,12 +392,8 @@ def train_q6_sheaf_mpnn_conviction_audit(seed: int = 20261223) -> dict:
     split = block_bochner_weitzenboeck(L0_learned, block_size=2)
     forman_traces = [float(np.trace(blk)) for blk in split.forman_blocks]
 
-    # Node-level conviction score: norm of post-diffusion stalk weighted by Bochner degree block D_v
-    conviction = np.zeros(64, dtype=float)
-    for v in range(64):
-        Dv = split.bochner[2 * v:2 * v + 2, 2 * v:2 * v + 2]
-        hv = H_learned[v]
-        conviction[v] = float(np.sqrt(max(0.0, hv @ (Dv @ hv))))
+    # Node-level conviction score per arXiv:2610.28455v3 Sec 6: c_t(u) = ||X_t[u]||_F
+    conviction = np.linalg.norm(H_learned, axis=1)
 
     # Frozen-model intervention: zero out top-k vs random-k vs bottom-k nodes in X_in
     k_remove = 12
@@ -373,6 +412,9 @@ def train_q6_sheaf_mpnn_conviction_audit(seed: int = 20261223) -> dict:
         return {"bce_loss": bce_m, "accuracy": acc_m, "loss_increase": bce_m - loss_full}
 
     return {
+        "epistemic_status": "NUMERIC / SYNTHETIC (1-layer prototype on synthetic Q6 parity task, not a full benchmark reproduction)",
+        "conviction_definition": "c_t(u) = ||H_learned[u]||_F (arXiv:2610.28455v3 Sec 6)",
+        "forman_profile_note": "orthogonal SO(2) transports yield zero degree-0 Forman term",
         "task": "synthetic_q6_heterophilic_parity",
         "trained_accuracy": acc_full,
         "trained_loss": loss_full,

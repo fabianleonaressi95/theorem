@@ -12,9 +12,9 @@
       "kernel_dim": 2,
       "laplacian_min_eig": -3.2752324616888405e-15,
       "bochner_min_eig": -3.2752324616888405e-15,
-      "forman_min_eig": 0,
-      "forman_max_eig": 0,
-      "reconstruction_error_fro": 0
+      "forman_min_eig": 0.0,
+      "forman_max_eig": 0.0,
+      "reconstruction_error_fro": 0.0
     },
     "flat_r2_deg1": {
       "degree": 1,
@@ -23,9 +23,9 @@
       "kernel_dim": 0,
       "laplacian_min_eig": 1.9999999999999876,
       "bochner_min_eig": -7.67190817216475e-15,
-      "forman_min_eig": 2,
-      "forman_max_eig": 2,
-      "reconstruction_error_fro": 0
+      "forman_min_eig": 2.0,
+      "forman_max_eig": 2.0,
+      "reconstruction_error_fro": 0.0
     },
     "flat_r2_deg2": {
       "degree": 2,
@@ -34,9 +34,9 @@
       "kernel_dim": 0,
       "laplacian_min_eig": 3.999999999999999,
       "bochner_min_eig": -5.785302792382652e-16,
-      "forman_min_eig": 4,
-      "forman_max_eig": 4,
-      "reconstruction_error_fro": 0
+      "forman_min_eig": 4.0,
+      "forman_max_eig": 4.0,
+      "reconstruction_error_fro": 0.0
     },
     "curved_r2_deg0": {
       "degree": 0,
@@ -47,7 +47,7 @@
       "bochner_min_eig": 1.3138789096479944,
       "forman_min_eig": -1.783259208671509e-15,
       "forman_max_eig": 1.809505125131664e-15,
-      "reconstruction_error_fro": 0
+      "reconstruction_error_fro": 0.0
     },
     "curved_r2_deg1": {
       "degree": 1,
@@ -58,7 +58,7 @@
       "bochner_min_eig": 2.055392379419347,
       "forman_min_eig": -4.568694233016261,
       "forman_max_eig": 1.9999999999999991,
-      "reconstruction_error_fro": 0
+      "reconstruction_error_fro": 0.0
     },
     "curved_r2_deg2": {
       "degree": 2,
@@ -69,7 +69,7 @@
       "bochner_min_eig": 11.999999999999977,
       "forman_min_eig": -12.000000000000005,
       "forman_max_eig": -11.999999999999991,
-      "reconstruction_error_fro": 0
+      "reconstruction_error_fro": 0.0
     }
   },
   "harmonic_morphisms_q6": {
@@ -81,7 +81,7 @@
       "weak_homomorphism": true,
       "horizontally_conformal": true,
       "constant_exit_multiplicity": 1,
-      "rw_laplacian_intertwining_fro": 2.220446049250313e-16,
+      "rw_laplacian_intertwining_fro": 1.2560739669470201e-15,
       "time_rescaling_factor": 0.16666666666666666
     },
     "Q6_to_Q2": {
@@ -93,7 +93,7 @@
       "weak_homomorphism": true,
       "horizontally_conformal": true,
       "constant_exit_multiplicity": 1,
-      "rw_laplacian_intertwining_fro": 4.440892098500626e-16,
+      "rw_laplacian_intertwining_fro": 1.2560739669470201e-15,
       "time_rescaling_factor": 0.3333333333333333
     },
     "Q6_to_Q3": {
@@ -106,7 +106,7 @@
       "weak_homomorphism": true,
       "horizontally_conformal": true,
       "constant_exit_multiplicity": 1,
-      "rw_laplacian_intertwining_fro": 0,
+      "rw_laplacian_intertwining_fro": 8.308148362110449e-16,
       "time_rescaling_factor": 0.5
     },
     "Q6_to_Q4": {
@@ -148,7 +148,7 @@
       "weak_homomorphism": true,
       "horizontally_conformal": true,
       "constant_exit_multiplicity": 1,
-      "rw_laplacian_intertwining_fro": 0,
+      "rw_laplacian_intertwining_fro": 8.308148362110449e-16,
       "time_rescaling_factor": 0.5
     },
     "Q6_to_Q3_nonconsecutive": {
@@ -161,7 +161,7 @@
       "weak_homomorphism": true,
       "horizontally_conformal": true,
       "constant_exit_multiplicity": 1,
-      "rw_laplacian_intertwining_fro": 0,
+      "rw_laplacian_intertwining_fro": 8.308148362110449e-16,
       "time_rescaling_factor": 0.5
     },
     "random_balanced_partition_negative_control": {
@@ -177,6 +177,7 @@
   },
   "cheeger_and_frustration_q6": {
     "flat_r2": {
+      "epistemic_status": "PARTIAL / OPEN (normalized spectrum in [0,2] and BFGS sphere frustration upper bound verified; full Theorems 4.2-4.4 anisotropy/companion/O(d) bounds OPEN)",
       "rank": 2,
       "q6_combinatorial_cheeger_h": 0.16666666666666666,
       "lambda_min_normalized_B": -5.788547377571709e-16,
@@ -186,6 +187,7 @@
       "spectrum_in_0_2": true
     },
     "curved_r2": {
+      "epistemic_status": "PARTIAL / OPEN (normalized spectrum in [0,2] and BFGS sphere frustration upper bound verified; full Theorems 4.2-4.4 anisotropy/companion/O(d) bounds OPEN)",
       "rank": 2,
       "q6_combinatorial_cheeger_h": 0.16666666666666666,
       "lambda_min_normalized_B": 0.21897981827466606,
@@ -198,40 +200,53 @@
   "gremban_random_walk_q6": {
     "flat_r2": {
       "state_space": "V(Q6) x S^1",
+      "is_isotropic_Dv": true,
       "steps_simulated": 50,
-      "max_transition_prob_sum_error": 1.1102230246251565e-16,
-      "max_orientation_norm_drift": 0,
-      "isotropic_expectation_match_error": 0
+      "max_transition_prob_sum_error": 2.220446049250313e-16,
+      "max_orientation_norm_drift": 0.0,
+      "isotropic_expectation_match_error": 1.1102230246251565e-16
     },
-    "curved_r2": {
+    "curved_r2_isotropic": {
       "state_space": "V(Q6) x S^1",
+      "is_isotropic_Dv": true,
       "steps_simulated": 50,
-      "max_transition_prob_sum_error": 4.440892098500626e-16,
+      "max_transition_prob_sum_error": 1.5543122344752192e-15,
       "max_orientation_norm_drift": 4.440892098500626e-16,
-      "isotropic_expectation_match_error": 2.7755575615628914e-17
+      "isotropic_expectation_match_error": 1.1102230246251565e-16
+    },
+    "anisotropic_gl2": {
+      "state_space": "V(Q6) x S^1",
+      "is_isotropic_Dv": false,
+      "steps_simulated": 50,
+      "max_transition_prob_sum_error": 3.1086244689504383e-15,
+      "max_orientation_norm_drift": 1.5543122344752192e-15,
+      "isotropic_expectation_match_error": null
     }
   },
   "conviction_score_sheaf_mpnn_q6": {
+    "epistemic_status": "NUMERIC / SYNTHETIC (1-layer prototype on synthetic Q6 parity task, not a full benchmark reproduction)",
+    "conviction_definition": "c_t(u) = ||H_learned[u]||_F (arXiv:2610.28455v3 Sec 6)",
+    "forman_profile_note": "orthogonal SO(2) transports yield zero degree-0 Forman term",
     "task": "synthetic_q6_heterophilic_parity",
-    "trained_accuracy": 1,
+    "trained_accuracy": 1.0,
     "trained_loss": 0.0015580530612597575,
     "forman_profile_mean_trace": -1.5543122344752192e-15,
-    "conviction_min": 4.4161960400071605,
-    "conviction_max": 18.648157887715634,
+    "conviction_min": 1.802904483686205,
+    "conviction_max": 7.613078577960111,
     "intervention_k": 12,
     "remove_top_k_conviction": {
       "bce_loss": 0.03258154375785175,
-      "accuracy": 1,
+      "accuracy": 1.0,
       "loss_increase": 0.031023490696591993
     },
     "remove_random_k": {
       "bce_loss": 0.012792991897995033,
-      "accuracy": 1,
+      "accuracy": 1.0,
       "loss_increase": 0.011234938836735275
     },
     "remove_bottom_k_conviction": {
       "bce_loss": 0.012391596018525868,
-      "accuracy": 1,
+      "accuracy": 1.0,
       "loss_increase": 0.01083354295726611
     }
   }
