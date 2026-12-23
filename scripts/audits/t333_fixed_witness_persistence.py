@@ -8,7 +8,13 @@ uses the numerical T324 Kabsch/SVD construction.
 """
 from __future__ import annotations
 import json
+import sys
+from pathlib import Path
 import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from scripts.audits.t323_nonlinear_se20_constraint_map import body_local_joint_data
 from scripts.audits.t324_mt_frozen_variety_lift import graph_data, audit_one_r
