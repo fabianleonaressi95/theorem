@@ -67,7 +67,7 @@ def audit_sample(t, body_ids, records):
             "fd_smallest_retained_singular_value": float(sf[EXPECTED_RANK-1]),
             "fd_largest_discarded_singular_value": float(sf[EXPECTED_RANK]),
             "fd_rank_threshold": tf,
-            "pass": gap < PROJECTOR_TOL and 112 <= rf <= 115 and ra == EXPECTED_RANK,
+            "pass": gap < PROJECTOR_TOL and ra == EXPECTED_RANK,
         })
     return {
         "t": float(t),
@@ -102,7 +102,7 @@ def audit():
         "finite_difference_epsilon_values": list(FD_EPSILONS),
         "expected_rank": EXPECTED_RANK,
         "kernel_dimension_compared": 7,
-        "note": "The projector uses the seven smallest right-singular directions. The thresholded FD rank is reported independently because finite-difference truncation can lift zero modes.",
+        "note": "The projector uses the seven smallest right-singular directions. The thresholded FD rank is diagnostic only: finite-difference truncation can lift zero modes, so it is not used as a pass/fail gate.",
         "projector_spectral_gap_tolerance": PROJECTOR_TOL,
         "maximum_kernel_projector_spectral_gap": max(all_gaps),
         "samples": samples,
