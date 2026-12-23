@@ -28,7 +28,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y gap
-          GAP_VERSION="$(printf 'Print(GAPInfo.Version, "\\n"); QUIT;\\n' | gap -q | tail -n 1)"
+          GAP_VERSION="$(printf 'Print(GAPInfo.Version); QUIT;\n' | gap -q | tail -n 1)"
           echo "GAP version: $GAP_VERSION"
           test "$GAP_VERSION" = "4.11.1"
       - name: Reconstruct and verify the embedded W36 swap
