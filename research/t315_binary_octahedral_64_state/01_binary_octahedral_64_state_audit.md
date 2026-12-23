@@ -407,3 +407,61 @@ of each Hom basis, and verifies all ranks, kernels, images, and both zero
 compositions over GF(2). The construction remains a finite S4-module result;
 it does not assert an identification with Q6 graph adjacency or a physical
 PSU mechanism.
+
+
+## 14. Transported Ext-class comparison for the reciprocal T/T bridge
+
+The rank-three cross-Hom maps do more than identify the two three-dimensional
+end-modules. They canonically transport the chosen end identifications of
+the cube-face extension to the distinguished Q6 filtration. Both modules
+then fit
+\[
+0\longrightarrow T\longrightarrow M\longrightarrow T\longrightarrow0,
+\qquad T=\mathbf1\oplus S.
+\]
+Here the Q6 submodule is the distinguished \(U_{\rm pair,T}\), and its
+quotient is identified with \(U_{\rm face}\) by the reverse rank-three
+map. The identifications are induced by the bridge maps, not selected
+independently.
+
+Using these identifications, the two extension cocycles were expressed in
+one common \(T\)-basis. The cocycle identity was checked for all 576
+ordered pairs in \(S_4\), and the difference class was tested against
+coboundaries in each of the four one-dimensional summands of
+\[
+\operatorname{Ext}^1_{S_4}(T,T)
+\cong H^1(S_4,\operatorname{End}(T))
+\cong \mathbb F_2^4.
+\]
+
+| Coefficient block | Face class nonzero | Q6 T/T class nonzero | Difference is a coboundary |
+|---|---:|---:|---:|
+| \(\operatorname{Hom}(1,1)\) | yes | no | no |
+| \(\operatorname{Hom}(S,1)\) | yes | yes | yes |
+| \(\operatorname{Hom}(1,S)\) | yes | yes | yes |
+| \(\operatorname{End}(S)\) | yes | yes | yes |
+
+Thus the two transported extension classes agree in three components and
+differ in exactly one:
+\[
+\boxed{[\xi_{\rm face}]-[\xi_{\rm Q6,T/T}]
+=(1,0,0,0)}
+\]
+relative to the displayed decomposition and the bridge-induced
+identifications (over \(\mathbb F_2\), subtraction equals addition).
+
+This is a sharper conclusion than merely saying the extensions are
+different: the cross-Hom bridge matches the three mixed/standard blocks,
+while the trivial-to-trivial component is the sole obstruction to equality.
+It does **not** identify the original Q6 extension
+\(0\to E^*\to M_{\rm pair}\to E\to0\), whose Ext space is
+one-dimensional, with the distinguished T/T filtration. These are two
+different filtrations of the same six-dimensional permutation module.
+
+The audit is:
+
+    python3 scripts/audits/t316_s4_ext_transport_face_q6.py
+
+It is part of the T316 CI workflow and computes the bridge-induced
+identifications, both cocycles, all four cohomology blocks, and the
+coboundary test for their difference using exact GF(2) row reduction.
