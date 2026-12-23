@@ -1,0 +1,25 @@
+name: T316 Fano-trigram-sign-seven bridge
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audits/t316_fano_trigram_sign_seven_bridge.py"
+      - "scripts/audits/t316_q6_sign_isotypic_multiplicity.py"
+      - "tests/test_t316_fano_trigram_sign_seven_bridge.py"
+      - ".github/workflows/t316-fano-trigram-sign-seven-bridge.yml"
+  push:
+    branches:
+      - research/t316-fano-trigram-sign-seven-bridge
+
+jobs:
+  exact-bridge-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact Fano and Q6 sign bridge
+        run: python3 scripts/audits/t316_fano_trigram_sign_seven_bridge.py
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -p "test_t316_fano_trigram_sign_seven_bridge.py" -v
