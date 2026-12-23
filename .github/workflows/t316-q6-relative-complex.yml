@@ -1,0 +1,26 @@
+name: T316 Q6 relative complex
+on:
+  push:
+    paths:
+      - "scripts/audits/t316_q6_relative_complex.py"
+      - "tests/test_t316_q6_relative_complex.py"
+      - "research/T316_Q6_RELATIVE_COMPLEX.md"
+      - ".github/workflows/t316-q6-relative-complex.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t316_q6_relative_complex.py"
+      - "tests/test_t316_q6_relative_complex.py"
+      - "research/T316_Q6_RELATIVE_COMPLEX.md"
+      - ".github/workflows/t316-q6-relative-complex.yml"
+jobs:
+  exact-relative-complex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact relative audit
+        run: python scripts/audits/t316_q6_relative_complex.py
+      - name: Run unit tests
+        run: python -m unittest tests.test_t316_q6_relative_complex -v
