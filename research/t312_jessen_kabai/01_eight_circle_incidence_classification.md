@@ -157,6 +157,7 @@ The script uses integer matrices and exact finite enumeration only; it checks gr
 | Independent verification against the complete Cloud notebook's final graphics assembly | CONDITIONAL / OPEN |
 | Möbius/projective equivalence with Kabai's actual construction | OPEN |
 | Equivariant S4 action on the supplied Kabai face-circle model and Jessen/EJ vertex set | EXACT_CERTIFICATE |
-| Fixed S4-equivariant action on the generic continuous EJ vertex branch | EXACT_CERTIFICATE |\n| Identification of moving panels/hinges with Kabai circles | OPEN |
+| Fixed S4-equivariant action on the generic continuous EJ vertex branch | EXACT_CERTIFICATE |
+| Identification of moving panels/hinges with Kabai circles | OPEN |
 
 No full geometric equivalence or physical interpretation is asserted.
