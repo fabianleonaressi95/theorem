@@ -1,0 +1,51 @@
+name: T316 cube-pennant spin-cover audits
+
+on:
+  push:
+    branches:
+      - recovery/t316-s4-cross-hom-extension-2026-12-23
+    paths:
+      - "research/t315_binary_octahedral_64_state/**"
+      - "research/T316_*.md"
+      - "scripts/audits/t315_binary_octahedral_64_state.py"
+      - "scripts/audits/t316_*.py"
+      - ".github/workflows/t316-cube-pennant-spin-cover.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "research/t315_binary_octahedral_64_state/**"
+      - "research/T316_*.md"
+      - "scripts/audits/t315_binary_octahedral_64_state.py"
+      - "scripts/audits/t316_*.py"
+      - ".github/workflows/t316-cube-pennant-spin-cover.yml"
+
+jobs:
+  exact-python-audits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Audit binary-octahedral 64-state lift
+        run: python scripts/audits/t315_binary_octahedral_64_state.py
+      - name: Audit cube face-vertex incidence
+        run: python scripts/audits/t316_cube_face_vertex_incidence.py
+      - name: Compare S4 permutation modules
+        run: python scripts/audits/t316_s4_permutation_module_comparison.py
+      - name: Restrict natural and dual 3D modules to S4
+        run: python scripts/audits/t316_s4_natural_dual_restriction.py
+      - name: Identify exact 6D-to-3D S4 subquotients
+        run: python scripts/audits/t316_s4_sixdimensional_subquotients.py
+      - name: Compute the S4 extension class in Ext1
+        run: python scripts/audits/t316_s4_extension_class.py
+      - name: Classify the cube-face extension class in Ext1(T,T)
+        run: python scripts/audits/t316_s4_face_extension_class.py
+      - name: Compute cross-Hom bridge between face and Q6 modules
+        run: python scripts/audits/t316_s4_cross_hom_bridge.py
+      - name: Compare transported face and Q6 T/T extension classes
+        run: python scripts/audits/t316_s4_ext_transport_face_q6.py
+      - name: Identify Hom(1,1) obstruction with S4 sign character
+        run: python scripts/audits/t316_s4_hom11_sign_character.py
