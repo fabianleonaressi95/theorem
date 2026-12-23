@@ -82,6 +82,15 @@ def scale_matrix(a, scalar):
     return tuple(tuple(scalar * x for x in row) for row in a)
 
 
+def compose_permutations(p, q):
+    """Composition p after q, with zero-based image notation."""
+    return tuple(p[q[i]] for i in range(4))
+
+
+def proper_rotation_matrix(p):
+    return scale_matrix(permutation_matrix(p), permutation_sign(p))
+
+
 def circle_family():
     return tuple((i, eps) for i in range(4) for eps in (-1, 1))
 
@@ -115,17 +124,23 @@ def audit():
         assert all(eps == 1 and i != j for i, eps in opposite_hits)
 
     group_rows = []
-    for p in permutations(range(4)):
+    all_perms = tuple(permutations(range(4)))
+    rho_by_perm = {}
+    for p in all_perms:
         sign = permutation_sign(p)
         q = permutation_matrix(p)
         assert mat_mul(mat_transpose(q), q) == IDENTITY
         assert det3(q) == sign
-        rho = scale_matrix(q, sign)
+        rho = proper_rotation_matrix(p)
         assert mat_mul(mat_transpose(rho), rho) == IDENTITY
         assert det3(rho) == F(1)
+        rho_by_perm[p] = rho
         for i in range(4):
             image_normal = mat_vec(rho, VERTICES[i])
             assert image_normal == tuple(sign * x for x in VERTICES[p[i]])
+            # The plane v_i.x=eps maps to v_{p(i)}.y=sign*eps.
+            for eps in (-1, 1):
+                assert (p[i], int(sign * eps)) in circle_family()
         group_rows.append({
             "permutation": list(p),
             "sign": int(sign),
@@ -133,7 +148,16 @@ def audit():
             "det_rho": int(det3(rho)),
         })
 
+    # Exhaustively check the representation law rho(p)rho(q)=rho(p after q).
+    product_checks = 0
+    for p in all_perms:
+        for q in all_perms:
+            composed = compose_permutations(p, q)
+            assert mat_mul(rho_by_perm[p], rho_by_perm[q]) == rho_by_perm[composed]
+            product_checks += 1
+
     assert len(group_rows) == 24
+    assert product_checks == 24 * 24
     return {
         "certificate": "T308_KABAI_EIGHT_CIRCLES_S4",
         "model_status": "EXACT_CANDIDATE_MODEL_NOT_YET_MATCHED_TO_CLOUD_NOTEBOOK",
@@ -150,6 +174,7 @@ def audit():
         "antipodal_circle_incidence": "each antipodal vertex lies on 3 positive-offset circles",
         "circles_per_tetra_vertex": 3,
         "s4_permutations_checked": len(group_rows),
+        "s4_representation_product_checks": product_checks,
         "orthogonal_vertex_permutation_representation": "Q_sigma in O(3), det(Q_sigma)=sgn(sigma)",
         "proper_rotation_representation": "rho(sigma)=sgn(sigma) Q_sigma in SO(3)",
         "proper_rotation_s4_circle_invariance": True,
