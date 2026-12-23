@@ -120,16 +120,16 @@ def signed_trace_audit():
         "common_d":"(2*r-1)/sqrt(q)",
         "unit_triangle_forms":"both identically q/q = 1",
         "M_T_signed_trace_relations":["a2=-b1","b2=-a1"],
-        "M_O_intersection_on_physical_M_T_interval":"EMPTY",
-        "reason":"M_O requires a1=a2 and b1=b2; each equality would require 1=0. On 0<=r<=1, a1,b1 are nonnegative, whereas the algebraic intersection requires a1=-b1!=0.",
-        "algebraic_intersection":"±(1,-1,1,-1)/sqrt(3) lies on the signed algebraic continuation, outside the physical segment-fraction interval r in [0,1].",
+        "physical_M_T_fraction_interval":"0<=r<=1/2 (r=1/2 is the octahedral endpoint)",\n        "M_O_intersection_on_physical_M_T_interval":"EMPTY",
+        "reason":"M_O requires a1=a2 and b1=b2; each equality would require 1=0. On the physical M_T interval 0<=r<=1/2, a1,b1 are nonnegative, whereas the algebraic intersection requires a1=-b1!=0.",
+        "algebraic_intersection":"±(1,-1,1,-1)/sqrt(3) lies on the signed algebraic continuation, outside the physical segment-fraction interval r in [0,1/2].",
         "epistemic_status":"EXACT_TRACE_PARAMETERIZATION_AND_SIGN_DOMAIN_OBSTRUCTION"
     }
 
 def audit(r=0.37,samples=100):
     max_side_err=max_parallel_err=max_dot_err=0.0
     ref=None
-    for r0 in np.linspace(1e-5,1-1e-5,samples):
+    for r0 in np.linspace(1e-5,0.5-1e-5,samples):
         panels,joints,ell=build(float(r0))
         if len(panels)!=8 or len(joints)!=12: raise AssertionError("body/joint count")
         for p in panels.values():
@@ -164,7 +164,7 @@ def audit(r=0.37,samples=100):
     assert max_parallel_err<1e-9
     trace=signed_trace_audit()
     return {"status":"PASS","branch":"Stachel M_T tetrahedral branch coordinate model",
-        "samples":samples,"panel_bodies":8,"DAP_bodies":12,"revolute_incidences":24,
+        "samples":samples,"sampled_fraction_interval":"(0,1/2)", "panel_bodies":8,"DAP_bodies":12,"revolute_incidences":24,
         "max_panel_side_error":max_side_err,"max_panel_axis_local_error":max_parallel_err,
         "max_DAP_axis_dot_error_from_1_over_3":max_dot_err,
         "panel_side_formula":"L*sqrt(3*r^2-3*r+1), with L=1/sqrt(3*r^2-3*r+1)",
