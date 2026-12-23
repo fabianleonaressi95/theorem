@@ -1142,3 +1142,131 @@ The next proof step belongs on this #1828 branch and is limited to the left, **r
 6. After the one-step module statement is secure, return to the iterated \(\Delta_i\) and railway projections.
 
 **Status:** the literature comparison and PR dependency audit are recorded. The absolute cone-I star naturality is established in §20. The relative cone-II restriction square, its trace/Weil pairing compatibility, and the global railway/§8 transfer remain OPEN. Theorem 9.2 is not claimed independently proved.
+
+
+## 22. Relative Cone-II restriction square: one-step naturality
+
+This section proves the local restriction square for the relative north-cone map, in the compatible projected-coordinate model of Lemma 7.6. It is the relative counterpart of the absolute cone-I square in §20. The proof uses the relative-pair restriction map and the stress-space interpretation of Cone lemma II; it does not identify \(\mathcal K\) with a naive monomial ideal.
+
+### 22.1. The relative pairs and the restriction maps
+
+Let
+\[
+X=\operatorname{susp}\Sigma=n*\Sigma\cup s*\Sigma,
+\qquad A=s*\Sigma,
+\qquad Y=n*\Delta\cup s*\Sigma,
+\]
+where \(\Delta\subseteq\Sigma\). Thus \(A\subseteq Y\subseteq X\), and the relative north-cone pair is \((X,A)\), while its restriction to \(Y\) is \((Y,A)\). The latter is precisely the relative cone pair \((n*\Delta,\Delta)\) after removing the common south-cone part.
+
+Write \(R[X,A]\) for the relative face module, realized as
+\[
+R[X,A]=\ker\bigl(R[X]\longrightarrow R[A]\bigr),
+\]
+and similarly for \(R[Y,A]\). The inclusion \(Y\subseteq X\), identity on \(A\), induces the natural relative restriction
+\[
+q_{X,Y}:R[X,A]\longrightarrow R[Y,A].
+\]
+On the base, write \(q_{\Sigma,\Delta}:R[\Sigma]\to R[\Delta]\) for the ordinary face-ring restriction. These maps are compatible with the same projected coordinate system: the north variable \(x_n\) is retained, and every parameter on \(\Delta\) is the restriction of the corresponding parameter on \(\Sigma\). Hence they descend to the indicated Artinian/stress reductions wherever those reductions are defined.
+
+The ring-side relative cone map is multiplication by the north class:
+\[
+m_n:R^k[\Sigma]\longrightarrow R^{k+1}[X,A],
+\qquad a\longmapsto x_n a.
+\]
+The two routes agree on every representative:
+\[
+q_{X,Y}(x_n a)=x_n q_{\Sigma,\Delta}(a).
+\tag{22.1}
+\]
+Therefore the relative face-module square commutes:
+\[
+\begin{array}{ccc}
+R^k[\Sigma]&\xrightarrow{\ m_n\ }&R^{k+1}[X,A]\\
+\downarrow q_{\Sigma,\Delta}&&\downarrow q_{X,Y}\\
+R^k[\Delta]&\xrightarrow{\ m_n\ }&R^{k+1}[Y,A].
+\end{array}
+\tag{22.2}
+\]
+This is an equality of maps, not a dimension comparison.
+
+### 22.2. The same square in the stress convention
+
+Adiprasito's Cone lemma II identifies the relative north-star stress space with the absolute north-star stress space by the partial derivative
+\[
+\partial_n=\frac{\partial}{\partial x_n}:
+\mathcal A_{k+1}(\operatorname{st}^{\circ}_nX)
+\xrightarrow{\sim}
+\mathcal A_k(\operatorname{st}_nX).
+\tag{22.3}
+\]
+The relative restriction of \((X,A)\) to \((Y,A)\) preserves the north coordinate and is induced by the same quotient/restriction of face variables. On polynomial representatives its compatibility with the Cone-II operator is the identity
+\[
+q_{X,Y}(\partial_n p)
+=
+\partial_n(q_{X,Y}p).
+\tag{22.4}
+\]
+Indeed, restriction changes only the coefficients/variables belonging to faces removed by \(Y\subseteq X\), while \(\partial_n\) differentiates only in the retained variable \(x_n\). Equivalently, (22.4) is the dual stress-space form of the ring identity (22.1). Thus the stress square commutes:
+\[
+\begin{array}{ccc}
+\mathcal A_{k+1}(\operatorname{st}^{\circ}_nX)
+&\xrightarrow{\ \partial_n\ }&
+\mathcal A_k(\operatorname{st}_nX)\\
+\downarrow r^{\mathrm{rel}}_{X,Y}
+&&\downarrow r^{\mathrm{abs}}_{X,Y}\\
+\mathcal A_{k+1}(\operatorname{st}^{\circ}_nY)
+&\xrightarrow{\ \partial_n\ }&
+\mathcal A_k(\operatorname{st}_nY).
+\end{array}
+\tag{22.5}
+\]
+Here \(\operatorname{st}^{\circ}_nY\) is interpreted as the relative star pair \((\operatorname{st}_nY,\operatorname{st}_nY-n)\); because \(Y=n*\Delta\cup A\), its north-relative part is exactly the cone pair over \(\Delta\). The horizontal arrows are the Cone-II isomorphisms of Lemma 3.3, on the source and restricted pair respectively.
+
+The same calculation applies star by star. For every \(\sigma\in\Sigma\setminus\Delta\), the external face is \(n*\sigma\), and
+\[
+\operatorname{st}_{n*\sigma}X=n*(\operatorname{st}_\sigma\Sigma).
+\]
+Restricting (22.5) to this star gives the local pair
+\[
+\bigl(n*\operatorname{st}_\sigma\Sigma,
+      \operatorname{st}_\sigma\Sigma\bigr)
+\]
+and the same partial derivative \(\partial_n\). Hence the local restriction square commutes for every generator of the partitioned star space. Taking spans gives the corresponding star-space transport; no direct-sum assertion is needed.
+
+### 22.3. Consequence for the restriction-kernel modules
+
+Let \(r_\Delta\) and \(r_Y\) denote the restriction maps defining the relevant unbarred modules, after passage to the interior-socle quotients:
+\[
+\mathcal K^k(\Sigma,\Delta)=\ker r_\Delta,
+\qquad
+\mathcal K^{k+1}(X,Y)=\ker r_Y.
+\]
+The socle splitting in §14 identifies the source and target quotients with the base and relative north-star summands. Equation (22.2), respectively its induced quotient square, gives
+\[
+r_Y\,T_n=T_{n,\Delta}\,r_\Delta,
+\tag{22.6}
+\]
+where \(T_n\) is the relative Cone-II isomorphism and \(T_{n,\Delta}\) is its restriction to \((Y,A)\). Both horizontal maps are isomorphisms by Cone lemma II and the same compatible coordinate choice. Therefore
+\[
+T_n(\mathcal K^k(\Sigma,\Delta))
+=T_n(\ker r_\Delta)
+=\ker r_Y
+=\mathcal K^{k+1}(X,Y).
+\tag{22.7}
+\]
+The reverse inclusion is valid because both horizontal maps are isomorphisms. This proves equality of the restriction kernels, not merely inclusion.
+
+For the barred/star-kernel version, the same argument is applied to the direct sum of the local restrictions indexed by \(\sigma\notin\Delta\). The corrected face calculation (19.1) identifies these indices bijectively with the external faces \(n*\sigma\) of \((X,Y)\). Equation (22.5) commutes on each summand, so its direct sum commutes, and the kernels are carried isomorphically. This is the precise module statement needed for the unbarred and barred restriction-kernel transports; it does not use the withdrawn monomial-generator formula from §15.
+
+### 22.4. What is now proved, and the remaining pairing issue
+
+- **PROVED (one-step relative restriction square):** (22.2) on relative face modules, and (22.5) on the Cone-II stress spaces, in the common projected-coordinate realization.
+- **PROVED (one-step kernel transport):** (22.7), provided the restriction targets are the source's induced relative restriction/stress modules and the Artinian reductions are chosen compatibly under restriction.
+- **PROVED (barred star-kernel transport):** the direct-sum star restriction square commutes componentwise for the external north-cone faces.
+- **SOURCE-VERIFIED:** Cone lemma II is the partial derivative isomorphism; relative stars of manifolds with boundary are defined pairwise; the suspension splitting commutes with the socle decomposition.
+- **STILL OPEN:** the explicit scalar of the Weil/Poincaré trace under the relative Cone-II map and the matching orthogonal-complement identification for the barred Hall–Laman pairing. The restriction square alone does not prove that the pairing is preserved up to a nonzero scalar.
+- **STILL OPEN:** compatibility of these one-step squares with all iterated \(\Delta_i\), radial railway injections (5′)–(6′), and the §8 induction.
+
+Thus the relative cone-II module naturality is now closed at one suspension step in the stated compatible-coordinate model. Theorem 9.2 is not claimed complete: its trace/Weil-duality and manifold railway dependencies remain.
+
+**Source locations:** Adiprasito v4, cone lemmas 3.2–3.3 and the stress interpretation of \(\mathcal A_k\), PDF lines 411–429 and 578–601; relative-star convention for manifolds with boundary, lines 1283–1289; Lemma 7.5 and its cone diagram, lines 1946–1989; Lemma 9.3 and the socle splitting, lines 2734–2776.
