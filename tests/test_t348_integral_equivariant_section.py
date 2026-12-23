@@ -12,10 +12,11 @@ class T348IntegralEquivariantSectionTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         expected = [
             "group_order=24",
-            "unknown_matrix_shape=(15, 9)",
-            "integer_unknown_count=135",
-            "equation_count=3321",
-            "decision_method=exact column-Hermite-normal-form lattice membership",
+            "pairing_smith_invariants=[1, 1, 1, 1, 1, 1, 1, 1, 1]",
+            "unknown_matrix_shape=(6, 9)",
+            "integer_unknown_count=54",
+            "equivariance_equation_count=3240",
+            "decision_method=exact column-Hermite-normal-form lattice membership after Smith parametrization",
             "rational_rank_test_used_as_decision=False",
             "classification=EXACT_CERTIFICATE",
             "PASS",
