@@ -1,0 +1,28 @@
+name: T338 M_O branch derivative cross-check
+on:
+  push:
+    paths:
+      - "scripts/audits/t338_branch_tangent_witness_crosscheck.py"
+      - "scripts/audits/t337_tangent_witness_invariance.py"
+      - "scripts/audit_vesica_jitterbug_revolute_jacobian.py"
+      - "scripts/audits/t323_nonlinear_se20_constraint_map.py"
+      - ".github/workflows/t338-branch-tangent-witness-crosscheck.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t338_branch_tangent_witness_crosscheck.py"
+      - "scripts/audits/t337_tangent_witness_invariance.py"
+      - "scripts/audit_vesica_jitterbug_revolute_jacobian.py"
+      - "scripts/audits/t323_nonlinear_se20_constraint_map.py"
+      - ".github/workflows/t338-branch-tangent-witness-crosscheck.yml"
+jobs:
+  branch-crosscheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install numerical dependency
+        run: python -m pip install numpy==2.2.6
+      - name: Run independent M_O branch derivative cross-check
+        run: python scripts/audits/t338_branch_tangent_witness_crosscheck.py
