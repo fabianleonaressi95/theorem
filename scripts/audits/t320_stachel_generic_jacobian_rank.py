@@ -93,7 +93,7 @@ def factor_data(poly_expr):
         poly = sp.Poly(factor, t, domain=sp.QQ)
         data.append({
             "factor": str(poly.as_expr()),
-            "degree": poly.degree(),
+            "degree": int(poly.degree()),
             "multiplicity": multiplicity,
         })
     return data
@@ -150,7 +150,7 @@ def audit():
         "selected_minor_2_determinant": str(det2),
         "selected_minor_2_factorization": factor_data(det2),
         "gcd_of_two_maximal_minor_determinants": str(common.as_expr()),
-        "gcd_degree": common.degree(),
+        "gcd_degree": int(common.degree()),
         "exact_rational_specialization_ranks": sample_ranks,
         "constant_rank_on_all_parameter_values_proved": all_parameter_rank_proved,
         "proof_explanation": (
