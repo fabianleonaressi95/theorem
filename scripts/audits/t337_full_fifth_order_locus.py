@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""T337: exact fifth-order equations on the full T335 locus.
+"""T337: exact fifth-order equations on the full fourteen-parameter T335 locus.
 
-Starting from the real internal tangent [1:1:1], choose the canonical
-zero-free-parameter point on the T335 fourth-order compatibility locus,
-solve for a compatible fourth pose derivative (snap), and project the
-fifth-order forcing to ker(J.T). A zero projection is an exact fifth-order
-jet witness for this selected fourth-order point. A nonzero projection only
-rejects this selected point; it does not reject the whole T335 locus.
+Starting from the real internal tangent [1:1:1], reconstruct the complete
+fourth-order compatibility locus, parameterize all fourteen free coordinates,
+solve for a compatible fourth pose derivative (snap) over that locus, and
+project the fifth-order forcing to ker(J.T). The resulting Groebner ideal is
+computed over QQ in all fourteen parameters. A unit ideal excludes every
+fifth-order extension on this affine locus; a proper ideal gives only a
+necessary compatibility locus, not nonlinear integrability or a finite path.
 """
 from __future__ import annotations
 
