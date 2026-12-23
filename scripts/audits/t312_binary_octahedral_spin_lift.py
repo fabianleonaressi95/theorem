@@ -122,6 +122,12 @@ def audit():
     units=quaternion_units()
     assert len(units)==48
     assert all(qnorm(q)==ONE for q in units)
+    closure_checks=0
+    for x in units:
+        for y in units:
+            assert qmul(x,y) in units
+            closure_checks+=1
+    assert all(qconj(q) in units for q in units)
     matrices={q_matrix(q) for q in units}
     assert len(matrices)==24
 
@@ -183,7 +189,7 @@ def audit():
       "status":"PASS",
       "binary_octahedral_group_order":len(units),
       "proper_cube_rotation_group_order":len(matrices),
-      "projection_fibre_size":2,
+      "binary_group_closure_checks":closure_checks,\n      "projection_fibre_size":2,
       "kernel":["+1","-1"],
       "same_T306_T312_SO3_image":True,
       "deterministic_section_defined":len(lift)==24,
