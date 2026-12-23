@@ -57,6 +57,7 @@ def audit():
         orientation = signs[0]*signs[1]*signs[2]
         assert all(zero(cross[i] - sp.Rational(orientation,2)*signs[i]) for i in range(3))
         assert all(zero(cross[i] - orientation*sqrt3/2*expected_normal[i]) for i in range(3))
+        assert zero(centroid.dot(expected_normal) - sqrt2/(2*sqrt3*scale))
         normal_checks += 1
         for a,b in ((0,1),(1,2),(2,0)):
             assert zero((v[a]-v[b]).dot(v[a]-v[b]) - 1)
