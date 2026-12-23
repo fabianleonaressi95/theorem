@@ -669,13 +669,13 @@ Here \(\mathcal B^*(M)\) is the Artinian reduction modulo mobile/interior socle 
 
 The Poincaré-dual/Weil-dual partner of \(\mathcal K^*(M,\Delta)\) is described by the partitioned subspace
 \[
-\mathcal B^*(M)|_\Delta
+\mathcal B_*(M)|_{\bar\Delta}
 :=
 \left\langle
-\mathcal A^*(\operatorname{st}_\sigma M):
+\mathcal A_*(\operatorname{st}_\sigma M):
 \sigma\in M,\ \sigma\notin\Delta
 \right\rangle
-\subseteq\mathcal B^*(M).
+\subseteq\mathcal B_*(M).
 \tag{16.2}
 \]
 This is the span of partitionable star classes. In particular, it is not justified to replace (16.1) by an asserted squarefree face-generator ideal without proving an additional identification.
@@ -1173,7 +1173,7 @@ F_M=M\setminus E_M,
 \]
 and the partitioned subspace is
 \[
-\mathcal B^*(M)|_{E_M}
+\mathcal B_*(M)|_{\bar E_M}
 =\operatorname{im}\rho_M^{F_M}.
 \tag{21.11}
 \]
@@ -1597,27 +1597,30 @@ where the target is written in the source as
 Here \(\mathcal B^*(M)\) is the face ring modulo the Artinian reduction and the interior socle. Formula (26.2) is reproduced in the source's own quotient notation. In particular, this reconstruction does **not** replace its denominator by
 \(\rho_{M,\Delta}(\ker^\circ(\cdots))\), nor does it posit a new map \(\rho_{M,\Delta}\) to manufacture such an image. Any concrete realization of (26.2) as a quotient of a subspace of \(\mathcal A^*(\Delta)\) must respect the source's definition and be proved separately.
 
-The source's partitioned (Weil-dual) subspace is
+The source's partitioned (Weil-dual) subspace is the stress-space object
 \[
 \boxed{
-\mathcal B^*(M)|_\Delta
+\mathcal B_*(M)|_{\bar\Delta}
 :=
 \left\langle
-\mathcal A^*(\operatorname{st}_\sigma M):
+\mathcal A_*(\operatorname{st}_\sigma M):
 \sigma\in M,\ \sigma\notin\Delta
 \right\rangle
-\subseteq\mathcal B^*(M).
+\subseteq\mathcal B_*(M).
 }
 \tag{26.3}
 \]
-It is the image of the natural map
+It is the image of the ambient restriction map
 \[
-\mathcal B^*(M)\longrightarrow
+\rho_M^{M\setminus\Delta}:\mathcal B^*(M)\longrightarrow
 \bigoplus_{\substack{\sigma\in M\\\sigma\notin\Delta}}
-\mathcal A^*(\operatorname{st}_\sigma M).
+\mathcal A_*(\operatorname{st}_\sigma M),
+\qquad
+\mathcal B_*(M)|_{\bar\Delta}
+=\operatorname{im}\rho_M^{M\setminus\Delta}.
 \tag{26.4}
 \]
-The source explicitly describes (26.3) as the partitioned subspace and as the Poincaré-dual partner of the \(\mathcal K\)-module in the relevant setting. Thus it is a generated image/subspace, not a direct sum of independently chosen polynomial restrictions.
+Thus the domain is the ambient cohomological quotient \(\mathcal B^*(M)\), while the target and image are in the Weil-dual stress spaces. It is not a span of cohomological star algebras inside \(\mathcal B^*(M)\), nor a direct sum of independently chosen polynomial restrictions.
 
 ### 26.2. The two pairs in the suspension lemma
 
@@ -1663,30 +1666,43 @@ X\setminus E_+
 \tag{26.7}
 \]
 Thus the indexing faces for the partitioned subspace correspond bijectively under
-\(\sigma\mapsto n*\sigma\). The absolute cone-I star calculation in §21 verifies the corresponding local coordinate map and its restriction square on the absolute star algebras. This is genuine progress for the partitioned family on the \(E_+\)-side.
+\(\sigma\mapsto n*\sigma\). The absolute cone-I star calculation in §21 verifies the corresponding local coordinate map on the face-ring side, and its stress-dual map on the Weil-dual side.
 
-It does **not** by itself prove the full source-defined statement (26.4): one must still show that the induced map descends through the interior-socle quotient defining \(\mathcal B^*(M)\), and that the image of the map to the direct sum of star algebras is carried onto the corresponding image. In symbols, for the relevant cone map \(T\), the remaining assertion is
+The source-exact partitioned object is not a span of the cohomological star algebras inside \(\mathcal B^*(M)\). It is the **stress-space image**
 \[
-T\!\left(\operatorname{im}
-\left[\mathcal B^*(\pi\Sigma)\to
-\bigoplus_{\sigma\notin\pi\Delta}
-\mathcal A^*(\operatorname{st}_\sigma\pi\Sigma)\right]\right)
+\boxed{
+\mathcal B_*(X)|_{\bar E_+}
 =
-\operatorname{im}
-\left[\mathcal B^*(X)\to
-\bigoplus_{\tau\notin E_+}
-\mathcal A^*(\operatorname{st}_\tau X)\right].
+\operatorname{im}\rho_X^{F_X},
+\qquad
+\rho_X^{F_X}:\mathcal B^*(X)
+\longrightarrow
+\bigoplus_{\tau\in F_X}\mathcal A_*(\operatorname{st}_\tau X),
+\quad F_X=X\setminus E_+.
+}
 \tag{26.8}
 \]
-The star-by-star coordinate identity is the local component of (26.8), not a substitute for checking the quotient and the image.
+This is the Weil-dual partitioned subspace in §4.8. The maps on the local cohomological star algebras induce the corresponding maps on their stress duals; equality of the local star algebras alone does not establish equality of the global restriction images.
 
-For the \(E_-\)-side, the external faces and their star algebras are indexed by
+Accordingly, the remaining unbarred assertion is
 \[
-X\setminus E_-=
-\{\text{faces of }X\text{ not contained in }n*\Delta\}.
+(\oplus_{\sigma\in F}T_{n,\sigma,*})
+\bigl(\operatorname{im}\rho_{\pi\Sigma}^{F}\bigr)
+=
+\operatorname{im}\rho_X^{F_X},
+\qquad
+F=\Sigma\setminus\Delta,\quad F_X=X\setminus E_+.
 \tag{26.9}
 \]
-This is not the north-cone-only family in (26.7). Its partitioned-space transport must be checked using the source's barred module and the actual star maps for this complementary indexing set. The §21 north-cone star calculation does not prove that second equality.
+One must prove that the local stress-dual maps assemble into the relative restriction square of §21.3 and that the relative target is the source's \(\mathcal B_*(X)|_{E_+}\). The star-by-star coordinate identity is the local component of this assertion, not a substitute for checking the quotient and the image.
+
+For the \(E_-\)-side, the external faces are indexed by
+\[
+X\setminus E_-=
+\{\tau\in X:\tau\notin n*\Delta\}.
+\tag{26.10}
+\]
+This is not the north-cone-only family in (26.7). Its partitioned stress-space image must be checked using the source's barred module and the actual star maps for this complementary indexing set. The §21 north-cone star calculation does not prove that second equality.
 
 ### 26.4. The exact quotient/naturality obligations
 
@@ -1694,10 +1710,10 @@ The one-step argument now has four distinct algebraic checks:
 
 1. **Interior-socle descent.** Show that the cone maps preserve the source-defined interior-socle subspaces, so they induce maps on \(\mathcal B^*(M)\) and on the target (26.2).
 2. **Unbarred restriction kernel.** Show that the induced maps make the restriction square for (26.1) commute. If both vertical maps are isomorphisms, the formal kernel argument in §19 then gives transport of \(\mathcal K^*(X,E_+)\).
-3. **Unbarred partitioned image.** Complete (26.8), including the quotient by interior socle. The star-index bijection and local cone-I calculation are already established in §§20–21, but the image equality is not yet established.
+3. **Unbarred partitioned stress image.** Complete (26.9), including the quotient by interior socle and the relative restriction map. The star-index bijection and local cone-I calculation are already established in §§20–21, but the global image equality is not yet established.
 4. **Barred partner.** Independently prove the corresponding image/orthogonal-complement transport for \(\overline{\mathcal K}^{\,*}(X,E_-)\). It cannot be inferred by replacing \(E_-\) with \(E_+\), or by using the north-cone-only indexing from (26.7).
 
-The trace normalization in §25 supplies the ambient nonzero pairing scalar. It does not imply any of these quotient or image equalities.
+The trace normalization in §25 supplies the ambient nonzero pairing scalar. It does not imply any of these restriction-image equalities. In particular, adjointness of multiplication by \(x_n\) and \(\partial_n\) identifies dual maps, but does not by itself construct the selected-family relative restriction map or identify its image with the absolute partitioned stress space.
 
 **Status after corrected §26**
 - **SOURCE-VERIFIED:** (26.1)–(26.4), including the exact \(\ker^\circ\)-denominator and the partitioned image definition.
@@ -1709,3 +1725,79 @@ The trace normalization in §25 supplies the ambient nonzero pairing scalar. It 
 - **OPEN:** iteration through the actual \(\Delta_i\), the radial railway injections (5′)–(6′), and the §8 induction. Theorem 9.2 is not claimed independently proved.
 
 **Source check:** Adiprasito, *Combinatorial Lefschetz theorems beyond positivity*, §4.8, PDF pp. 32–33 (definitions of \(\mathcal K\), \(\mathcal B^*(\Delta\subset M)\), and partitioned spaces), and Lemma 7.5, PDF p. 63. In the earlier v4 draft used elsewhere in this audit, numbering may differ; the mathematical pairs and symbols must be matched by statement, not by lemma number alone.
+
+
+## 27. Exact Čech obstruction for the external restriction image
+
+This section isolates the precise gluing statement needed in §21.3. It is a finite-dimensional criterion; it does not assume the relative restriction theorem that remains to be proved.
+
+Let \(F\) be the selected external-face family in a simplicial complex \(M\), equipped with a fixed total order. For a nonempty finite index set \(I=\{\sigma_0,\ldots,\sigma_q\}\subseteq F\), put
+\[
+\eta_I=\bigcup_{\sigma\in I}\sigma.
+\]
+If \(\eta_I\) is a face, the open-star intersection identity gives
+\[
+U_I:=\bigcap_{\sigma\in I}\operatorname{ost}_\sigma M
+=\operatorname{ost}_{\eta_I}M,
+\qquad
+W_I:=\mathcal A_*(\operatorname{st}_{\eta_I}M).
+\]
+If \(\eta_I\) is not a face, set \(U_I=\varnothing\) and \(W_I=0\). The restriction maps between star stress spaces define the alternating Čech differential
+\[
+\delta^q:C^q_F(M)\longrightarrow C^{q+1}_F(M),
+\qquad
+C^q_F(M):=
+\bigoplus_{\substack{I\subseteq F,\ |I|=q+1\\ \eta_I\in M}}W_I.
+\]
+In degree zero,
+\[
+C^0_F(M)=\bigoplus_{\sigma\in F}\mathcal A_*(\operatorname{st}_\sigma M),
+\qquad
+C^1_F(M)=
+\bigoplus_{\substack{\sigma,\tau\in F,\ \sigma<\tau\\
+\sigma\cup\tau\in M}}
+\mathcal A_*(\operatorname{st}_{\sigma\cup\tau}M).
+\]
+The ambient restriction map is the augmentation
+\[
+\rho_M^F:\mathcal B^*(M)\longrightarrow C^0_F(M).
+\]
+Functoriality of restriction gives the necessary identity
+\[
+\delta^0\circ\rho_M^F=0.
+\]
+Hence the quotient
+\[
+\mathfrak D_F(M):=
+\ker(\delta^0:C^0_F(M)\to C^1_F(M))
+\big/
+\operatorname{im}\rho_M^F
+\tag{27.1}
+\]
+is well-defined. It is the **degree-zero gluing defect**: compatible local external-star stresses that do not arise by restricting a global ambient class.
+
+The source-defined partitioned stress image is exactly the compatible-local-stress space if and only if
+\[
+\boxed{\mathfrak D_F(M)=0.}
+\tag{27.2}
+\]
+Indeed, \(\operatorname{im}\rho_M^F\subseteq\ker\delta^0\) follows from the displayed functoriality identity, and equality is equivalent to the vanishing of the quotient (27.1). This proves the criterion without assuming any Čech-acyclicity theorem.
+
+For the north-cone correspondence \(P(\sigma)=n*\sigma\), the termwise maps \(T_{n,\eta,*}\) from §21.2 commute with all star restrictions. They therefore induce an isomorphism of the unaugmented Čech complexes \(C^\bullet_F(\pi\Sigma)\) and \(C^\bullet_{F_X}(X)\), and in particular an isomorphism of their degree-zero cocycle spaces. This fact alone does **not** transport the partitioned images: one must additionally prove that the ambient augmentations commute,
+\[
+\left(\bigoplus_{\sigma\in F}T_{n,\sigma,*}\right)
+\circ\rho_{\pi\Sigma}^{F}
+=
+\rho_{X,\mathrm{rel}}^{F_X}
+\circ\overline C_{\mathrm{II}},
+\tag{27.3}
+\]
+with \(\rho_{X,\mathrm{rel}}^{F_X}\) constructed from the relative/absolute Poincaré pairing and identified with the source's absolute partitioned stress image for \(E_+\).
+
+Thus there are two logically separate obligations:
+1. construct the relative augmentation and prove (27.3);
+2. if one wants to identify the image with all compatible local stresses, prove \(\mathfrak D_F(\pi\Sigma)=0\) and the corresponding relative vanishing on \(X\).
+
+Equation (25.3), the adjointness of multiplication by \(x_n\) and \(\partial_n\), supplies the local duality needed to define candidate component maps. It does not prove (27.3), nor does it force the gluing defect (27.1) to vanish.
+
+**Status:** the Čech complex, the inclusion \(\operatorname{im}\rho\subseteq\ker\delta^0\), and the equivalence (27.2) are **PROVED FORMALLY**. The vanishing of the external gluing defect and the relative augmentation identity (27.3) are **OPEN**. Consequently the image equality in (21.12)/(26.9), the barred \(E_-\) transport, and the subsequent railway/§8 induction remain **OPEN**. Theorem 9.2 is not claimed proved.
