@@ -1319,21 +1319,26 @@ Thus the lower-right absolute cone term and lower-left relative cone term in the
 
 ### 24.2. Exact adjointness of multiplication and the Cone-II differential
 
-The relative face module and relative stress module are paired by the differential action. In the notation of §3.2, this pairing is perfect after Artinian reduction:
-\[
-\mathcal A^{r}(M^\circ)\times
-\mathcal A_{r}(M^\circ)\longrightarrow\mathbb R.
-\]
-The action of the variable \(x_n\) on stresses is, by definition, the partial differential \(\partial_n=\partial/\partial x_n\). Consequently, for every relative face class \(f\) and relative stress \(\tau\) in complementary dual degrees,
-\[
-\boxed{
-\langle x_n f,\tau\rangle_{M^\circ}
+The relative face module and relative stress module are paired by the differential action. In the notation of §3.2, this pairing is perfect after Artinian reduction. The Cone-II map on face classes is
+\\[
+m_n:A^k(M)\\longrightarrow A^{k+1}(M^\\circ),
+\\qquad f\\longmapsto x_n f,
+\\]
+and the dual Cone-II map on stresses is
+\\[
+\\partial_n:A_{k+1}(M^\\circ)\\longrightarrow A_k(M),
+\\qquad \\tau\\longmapsto\\frac{\\partial\\tau}{\\partial x_n}.
+\\]
+By the defining multiplication/differential action, these maps are adjoint:
+\\[
+\\boxed{
+\\langle x_n f,\\tau\\rangle_{M^\\circ}
 =
-\langle f,\partial_n\tau\rangle_{M^\circ}.
+\\langle f,\\partial_n\\tau\\rangle_M.
 }
-\tag{24.3}
-\]
-This is an exact identity, with scalar \(+1\): it is the defining adjointness of multiplication and the dual differential action, not an orientation guess. It is the pairing-level content of Cone lemma II.
+\\tag{24.3}
+\\]
+Here \\(f\\) is an absolute face class and \\(\\tau\\) a relative stress. This is an exact identity, with scalar \\(+1\\): it is the defining adjointness of multiplication and the dual differential action, not an orientation guess. It is the pairing-level content of Cone lemma II.
 
 Let
 \[
