@@ -1,0 +1,20 @@
+name: T281 H3 full commutant
+on:
+  pull_request:
+    paths:
+      - "audits/t279_h3_q6_plaquette_intertwiner.py"
+      - "audits/t280_h3_q6_induced_operator_algebra.py"
+      - "audits/t281_h3_q6_full_commutant.py"
+      - "tests/test_t281_h3_q6_full_commutant.py"
+      - ".github/workflows/t281-h3-q6-full-commutant.yml"
+  workflow_dispatch:
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m audits.t281_h3_q6_full_commutant
+      - run: python -m unittest tests.test_t281_h3_q6_full_commutant -v
