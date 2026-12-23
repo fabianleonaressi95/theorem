@@ -75,11 +75,11 @@ def build_jacobian():
 
 
 def exact_domain_rank(A):
-    return DomainMatrix.from_Matrix(A).convert_to_field().rank()
+    return DomainMatrix.from_Matrix(A).to_field().rank()
 
 
 def exact_pivots(A):
-    _, pivots = DomainMatrix.from_Matrix(A).convert_to_field().rref()
+    _, pivots = DomainMatrix.from_Matrix(A).to_field().rref()
     return list(pivots)
 
 
