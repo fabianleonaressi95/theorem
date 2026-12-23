@@ -797,3 +797,111 @@ Thus the socle argument proves compatibility of the ambient quotient, while the 
 This is a narrower and more accurate conclusion than saying that cone naturality has been independently proved. It separates the source's stated lemma from the additional verification required for a repository-level proof audit.
 
 **Source locations:** Adiprasito v4, cone lemmas 3.2–3.3 at PDF lines 521–529; definitions of the stress-kernel and partitioned Weil-dual modules at lines 1036–1064; Lemma 7.6 at lines 2118–2147; Lemma 9.3 and the socle quotient discussion at lines 3143–3181.
+
+
+## 18. Kernel and partitioned-space naturality: the exact criterion
+
+This section turns the informal phrase “restricting to ideals and their Poincaré duals” in Lemma 7.6 into two separate functorial conditions. It does not assert that the geometric identifications below have already been checked in every iterated manifold stage.
+
+### 18.1. Kernel transport is a commutative-square statement
+
+Write the restriction maps from §4.7 as
+\[
+r_{M,\Delta}:\mathcal B^*(M)\longrightarrow
+\mathcal B^*(\Delta\subset M),
+\qquad
+\mathcal K^*(M,\Delta)=\ker r_{M,\Delta}.
+\]
+Suppose the cone comparison supplies graded isomorphisms
+\[
+T:\mathcal B^*(M)\overset{\sim}{\longrightarrow}\mathcal B^*(M'),
+\qquad
+T_\Delta:\mathcal B^*(\Delta\subset M)
+\overset{\sim}{\longrightarrow}
+\mathcal B^*(\Delta'\subset M')
+\]
+and the restriction square commutes:
+\[
+r_{M',\Delta'}T=T_\Delta r_{M,\Delta}.
+\tag{18.1}
+\]
+Then
+\[
+T(\mathcal K^*(M,\Delta))
+=T(\ker r_{M,\Delta})
+=\ker(r_{M',\Delta'} )
+=\mathcal K^*(M',\Delta').
+\tag{18.2}
+\]
+The reverse inclusion uses that \(T\) and \(T_\Delta\) are isomorphisms, not merely injective maps. This is the complete linear-algebra argument for the unbarred kernel module once (18.1) is established.
+
+For the left arrow of Lemma 7.6, the source's map is the composite
+\[
+A^k(\pi\Sigma)\cong A^k(n*\Sigma)
+\xrightarrow{\;x_n\;}
+A^{k+1}(\operatorname{susp}\Sigma,s*\Sigma).
+\]
+The restriction square must therefore be formed for this relative cone-II composite, with the corresponding relative restriction target. For the right arrow it is formed for the cone-I isomorphism. The two squares are distinct; a proof for the absolute cone-I map does not automatically prove the relative cone-II square.
+
+### 18.2. Partitioned-space transport is a star-generator statement
+
+For a pair \((M,\Delta)\), recall
+\[
+\mathcal B^*(M)|_\Delta
+=
+\left\langle
+\mathcal A^*(\operatorname{st}_\sigma M):
+\sigma\in M,\ \sigma\notin\Delta
+\right\rangle.
+\]
+Let \(P\) be the face correspondence induced by the relevant cone/projection construction. A sufficient star-level condition is
+\[
+T\!\left(\mathcal A^*(\operatorname{st}_\sigma M)\right)
+=
+\mathcal A^*(\operatorname{st}_{P(\sigma)}M')
+\quad
+\text{for every }\sigma\notin\Delta,
+\tag{18.3}
+\]
+with \(P\) taking the indexing faces outside \(\Delta\) bijectively onto the indexing faces outside \(\Delta'\). Then, taking spans,
+\[
+T\!\left(\mathcal B^*(M)|_\Delta\right)
+=\mathcal B^*(M')|_{\Delta'}.
+\tag{18.4}
+\]
+If a cone map sends one star summand to a sum of star summands rather than to a single one, the exact replacement for (18.3) is equality of the two generated spans; mere containment is not enough for an isomorphism of the Weil-dual partners.
+
+For the suspension diagram, the candidate face correspondence is the north-cone correspondence \(\sigma\mapsto n*\sigma\). The check must be made on the actual star algebras (or their stress/Minkowski-weight models), including faces of dimension zero and the empty face convention. The relative south-cone quotient must be included on the left side. It is not enough to check only that the face variables are renamed or that the ambient graded dimensions agree.
+
+### 18.3. Pairing compatibility completes the dual statement
+
+Let \(\langle-,-\rangle_M\) and \(\langle-,-\rangle_{M'}\) denote the relevant Weil/Poincaré pairings. If
+\[
+\langle T(a),T(b)\rangle_{M'}
+=c\,\langle a,b\rangle_M,\qquad c\ne0,
+\tag{18.5}
+\]
+then \(T\) transports orthogonal complements:
+\[
+T(W^\perp)=T(W)^\perp.
+\tag{18.6}
+\]
+Combining (18.4) and (18.5) identifies the partitioned star space with the Weil-dual partner of the transported kernel module. The scalar \(c\) may depend on the orientation normalization, but it must be nonzero and independent of \(a,b\) in the paired degrees. A degree-dependent or vector-dependent factor would not establish (18.6).
+
+### 18.4. What the source supplies and what remains to be checked
+
+The source supplies:
+- Cone lemma I and cone lemma II as isomorphisms of the indicated stress algebras.
+- The ambient multiplication diagram and the assertion that restricting to ideals and their Poincaré duals gives the Hall–Laman equivalence in Lemma 7.6.
+- The definitions of the restriction-kernel modules and partitioned star spaces in §4.7.
+
+The repository-level verification still has to exhibit, for each vertical arrow:
+1. the induced map on the relative restriction target and the commutative square (18.1);
+2. the face/star correspondence or equality of generated spans in (18.3)–(18.4);
+3. the nonzero trace normalization in (18.5).
+
+The first two checks are module-theoretic and combinatorial; the third is the pairing/Weil-duality check. They should be recorded independently, since one does not imply the others.
+
+**Status:** (18.2), (18.4), and (18.6) are proved formal implications under their displayed hypotheses. The geometric verification of those hypotheses for both cone maps, and their compatibility with the interior-socle quotient at every suspension stage, remains OPEN. This section therefore sharpens the proof obligation without claiming to have completed Lemma 7.6 independently.
+
+**Source locations:** Adiprasito v4, cone lemmas 3.2–3.3, PDF lines 510–529; stress-kernel and partitioned-space definitions, lines 1036–1064; Lemma 7.6, lines 2112–2147; manifold suspension version, Lemma 9.3, lines 3140–3181.
