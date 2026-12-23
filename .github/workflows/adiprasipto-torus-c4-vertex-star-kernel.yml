@@ -29,5 +29,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install --disable-pip-version-check sympy
-      - name: Run exact rational vertex-star audit
+      - name: Run exact rational degree-one vertex-star audit
         run: python scripts/audits/adiprasipto_torus_c4_vertex_star_kernel.py
+      - name: Run exact rational degree-two vertex-star audit
+        run: python scripts/audits/adiprasipto_torus_c4_vertex_star_kernel_degree2.py
