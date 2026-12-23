@@ -17,6 +17,7 @@ on:
   pull_request:
     paths:
       - "data/psu_fibre_connection_matrices.npz"
+      - "scripts/audit_t150_complement_gauge_obstruction.py"
       - "scripts/audit_t143b_original_archive_q6_plaquettes.py"
       - "scripts/audit_t148_original_q6_plaquette_curvature.py"
       - "scripts/audit_t150_antitwin_edge_equivariance.py"
