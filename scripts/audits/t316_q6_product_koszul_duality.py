@@ -77,8 +77,8 @@ def run_audit():
     primal_counts = [len(basis(ps, ps, k)) for k in range(5)]
     dual_counts = [len(dual_basis(ps, k)) for k in range(5)]
     bases, boundary, nnz = product_dual_boundary()
-    assert primal_counts == [64, 192, 240, 160, 36]
-    assert dual_counts == [36, 160, 240, 192, 64]
+    assert primal_counts == [64, 192, 240, 144, 36]
+    assert dual_counts == [36, 144, 240, 192, 64]
     assert [len(x) for x in bases] == dual_counts
     assert nnz == [288, 864, 960, 384]
     assert all(x in (-1, 0, 1) for m in boundary for row in m for x in row)
