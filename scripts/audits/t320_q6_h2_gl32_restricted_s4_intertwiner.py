@@ -123,9 +123,9 @@ def build_gl32_representations(t318, t7, t8):
 
 def build_audit():
     t319=load("t319_q6_h2_s4_isotypic_basis.py")
-    t318=load("t318_explicit_gl32_six_dimensional_modules.py")
-    t7=load("t316_explicit_gl32_seven_dimensional_module.py")
-    t8=load("t316_explicit_gl32_eight_dimensional_module.py")
+    t318=load("t320_dep_gl32_six_dimensional_modules.py")
+    t7=load("t320_dep_gl32_seven_dimensional_module.py")
+    t8=load("t320_dep_gl32_eight_dimensional_module.py")
 
     group,rep6a,rep6b,rep7,rep8=build_gl32_representations(t318,t7,t8)
     s4=t319["S4"]
