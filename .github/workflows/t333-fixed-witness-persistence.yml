@@ -1,0 +1,21 @@
+name: T333 fixed scalar witness persistence
+on:
+  push:
+    branches:
+      - research/t333-fixed-witness-persistence
+  pull_request:
+    branches:
+      - research/t332-global-invariant-witness-sweep
+jobs:
+  fixed-witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install numerical dependency
+        run: python -m pip install numpy==2.2.6
+      - name: Run T333 fixed-witness persistence audit
+        run: python scripts/audits/t333_fixed_witness_persistence.py
