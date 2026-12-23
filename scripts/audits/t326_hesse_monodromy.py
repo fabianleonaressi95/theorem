@@ -14,7 +14,7 @@ def audit():
     # The homogeneous Hesse discriminant, up to a nonzero scalar.
     discriminant = s**3 * (s**3 - t**3)**3
     expected_factorization = s**3 * (s - t)**3 * (s**2 + s*t + t**2)**3
-    assert sp.factor(discriminant) == expected_factorization
+    assert sp.expand(discriminant - expected_factorization) == 0
     assert sp.Poly(discriminant, s, t).total_degree() == 12
     factors = sp.factor_list(discriminant)[1]
     assert sorted((sp.Poly(f, s, t).total_degree(), multiplicity) for f, multiplicity in factors) == [(1, 3), (1, 3), (2, 3)]
@@ -26,7 +26,7 @@ def audit():
     assert sp.Poly(j_num, s, t).total_degree() == 12
     assert sp.Poly(j_den, s, t).total_degree() == 12
     expected_j_den_factorization = s**3 * (t - s)**3 * (t**2 + t*s + s**2)**3
-    assert sp.factor(j_den) == expected_j_den_factorization
+    assert sp.expand(j_den - expected_j_den_factorization) == 0
     assert sp.gcd(j_num, j_den) == 1
 
     return {
@@ -34,6 +34,7 @@ def audit():
         "discriminant_up_to_nonzero_scalar": "s^3*(s^3-t^3)^3",
         "singular_parameter_count": 4,
         "discriminant_multiplicity_each": 3,
+        "j_pole_divisor_matches_discriminant": True,
         "fiber_configuration_after_resolving_base_points": "I3 + I3 + I3 + I3",
         "local_monodromy_conjugacy_class": "conjugate in SL(2,Z) to [[1,3],[0,1]]",
         "global_fundamental_group_relation": "product of four ordered positive local monodromies = I",
