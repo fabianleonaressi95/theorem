@@ -1,0 +1,28 @@
+name: Hessenberg synthetic incidence audit
+
+on:
+  push:
+    paths:
+      - "research/hessenberg/**"
+      - "scripts/audits/audit_hessenberg_synthetic_trace.py"
+      - "tests/test_hessenberg_synthetic_trace.py"
+      - ".github/workflows/hessenberg-synthetic-incidence-audit.yml"
+  pull_request:
+    paths:
+      - "research/hessenberg/**"
+      - "scripts/audits/audit_hessenberg_synthetic_trace.py"
+      - "tests/test_hessenberg_synthetic_trace.py"
+      - ".github/workflows/hessenberg-synthetic-incidence-audit.yml"
+
+jobs:
+  synthetic-trace-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit incidence proof architecture
+        run: python scripts/audits/audit_hessenberg_synthetic_trace.py
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -p 'test_hessenberg_synthetic_trace.py'
