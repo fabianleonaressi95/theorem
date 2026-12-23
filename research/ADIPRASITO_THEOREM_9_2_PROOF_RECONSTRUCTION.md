@@ -1876,3 +1876,68 @@ The next executable audit must record, for each degree:
 - the induced check on the interior-socle quotient, not just on unreduced face modules.
 
 **Current status: OPEN.** The repository currently records the abstract maps and the adjointness identity (25.3), but does not yet supply these source-derived finite bases and matrices for the relative external family. Therefore no exact matrix test has been run and no commutativity claim is made. The next mathematical input needed is the explicit basis-level realization of the relative quotient and its restriction components from Adiprasito's definitions; only then can the rank-zero certificate be computed. Theorem 9.2 remains OPEN.
+
+
+## 29. Exact relative-envelope calibration: the disk cone over C4
+
+The repository already contains an executable rational audit in
+`scripts/audits/adiprasipto_c4_cone_disk_envelope.py`. It gives a useful
+basis-level calibration for the restriction/extension convention in §28,
+but it is **not** the relative Cone-II square (27.3).
+
+Let (C_4) be the four-cycle with vertices (0,1,2,3), and let
+(E=C_4*\{a\}) be its simplicial cone, with apex (a=4). The four
+triangles are ((0,1,a),(1,2,a),(2,3,a),(3,0,a)). The exact combinatorial
+checks give
+[
+f(E)=(5,8,4),\qquad \partial E=C_4,\qquad \chi(E)=1.
+]
+The vertex and edge links in the script certify that (E) is a PL
+2-manifold with boundary; each of its four triangles has rank three in the
+specified rational realization in (mathbb Q^3).
+
+### 29.1. Exact stress bases and the induced map
+
+Use the degree-two monomial order specified in the script: first the vertex
+squares, then the edges. For (E), the relation matrix has shape (15\times13)
+and exact rank (12), so its geometric stress kernel is one-dimensional.
+For (C_4), the restricted relation matrix has shape (8\times8) and exact
+rank (7), also giving a one-dimensional stress kernel.
+
+In those declared coordinate orders the exact basis vectors are
+[
+s_E=(0,0,0,0,0,1,1,1,1,0,0,0,0)^t,
+\qquad
+s_{C_4}=(0,0,0,0,1,1,1,1)^t.
+]
+The four nonzero coordinates are precisely the four boundary edges.
+Extension by zero sends (s_{C_4}) to (s_E), and restriction sends
+(s_E) back to (s_{C_4}). Thus the stress-side restriction/extension
+map is represented by the (1\times1) matrix ([1]), an exact
+isomorphism. The script checks the relation-kernel equations over
+(mathbb Q), not by floating-point tolerance.
+
+### 29.2. What this calibrates—and what it does not
+
+This is an **EXACT_CERTIFICATE** for one explicit PL disk envelope and its
+degree-two stress map. It confirms the coordinate convention that the
+stress map is dual to restriction on the Artinian face-module side. It is
+also a useful regression fixture for any later implementation of the
+relative restriction matrices.
+
+It does **not** provide the four spaces (B_0,B_1,C_0,C_1) of §28 for
+Adiprasito's suspension pair, does not identify a source-defined Cone-II
+map (C_{II}), and does not establish (27.3), the external Čech
+augmentation, or the hereditary railway conditions. In particular, the
+rank-one disk calculation must not be relabelled as a proof of the
+general relative augmentation identity.
+
+**Next exact task:** use the disk fixture to test the orientation and
+basis conventions of the stress/face pairing, then construct the
+suspension-relative bases from the source definitions independently.
+Only after those bases exist should the audit form
+(D=TR_0-R_1C_{II}) and test whether (\operatorname{rank}_{mathbb Q}D=0).
+
+**Status:** disk envelope and its degree-two stress isomorphism —
+**EXACT_CERTIFICATE** (existing executable audit); relative Cone-II
+augmentation and Theorem 9.2 — **OPEN**.
