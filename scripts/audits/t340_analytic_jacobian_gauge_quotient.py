@@ -112,7 +112,10 @@ def numerical_rank_and_kernel(J):
 def quotient_internal_direction(null_basis, gauge_basis):
     # The nullspace contains the six-dimensional global SE(3) orbit.
     # Its orthogonal complement to that orbit should be one-dimensional.
-    residual = null_basis - gauge_basis @ (gauge_basis.T @ null_basis)
+    # SVD returns a row-basis (7, 120); transpose it to column
+    # vectors before projecting away the six-dimensional gauge subspace.
+    kernel_basis = null_basis.T
+    residual = kernel_basis - gauge_basis @ (gauge_basis.T @ kernel_basis)
     u, s, _ = np.linalg.svd(residual, full_matrices=False)
     if len(s) != 7 or s[0] < 1.0e-8 or s[1] > 1.0e-7 * s[0]:
         raise AssertionError(f"kernel/gauge quotient is not one-dimensional: {s}")
