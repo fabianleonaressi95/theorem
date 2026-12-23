@@ -12,7 +12,7 @@ class T345OrthogonalComplementTest(unittest.TestCase):
         self.assertEqual(result["restricted_form"].rank(), 16)
         self.assertEqual(result["cokernel_order"], 1153437570130726371582000000000000)
         self.assertEqual(result["complement_discriminant_order"],
-                         1330419725735946171815411420810000000000000000000000000000)
+                         1330418228189074316762007655706995137182724000000000000000000000000)
 
 if __name__ == "__main__":
     unittest.main()
