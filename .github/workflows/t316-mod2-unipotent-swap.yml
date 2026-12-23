@@ -1,0 +1,32 @@
+name: T316 mod-2 unipotent factor swap
+on:
+  push:
+    paths:
+      - "scripts/audits/t316_mod2_unipotent_swap.py"
+      - "scripts/audits/t316_integral_swap_eigensublattices.py"
+      - "scripts/audits/t316_relative_factor_swap.py"
+      - "scripts/audits/t316_relative_class_representatives.py"
+      - "tests/test_t316_mod2_unipotent_swap.py"
+      - "research/T316_MOD2_UNIPOTENT_SWAP.md"
+      - ".github/workflows/t316-mod2-unipotent-swap.yml"
+  pull_request:
+    paths:
+      - "scripts/audits/t316_mod2_unipotent_swap.py"
+      - "scripts/audits/t316_integral_swap_eigensublattices.py"
+      - "scripts/audits/t316_relative_factor_swap.py"
+      - "scripts/audits/t316_relative_class_representatives.py"
+      - "tests/test_t316_mod2_unipotent_swap.py"
+      - "research/T316_MOD2_UNIPOTENT_SWAP.md"
+      - ".github/workflows/t316-mod2-unipotent-swap.yml"
+jobs:
+  exact-mod2-structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact mod-2 audit
+        run: python scripts/audits/t316_mod2_unipotent_swap.py
+      - name: Run unit tests
+        run: python -m unittest tests.test_t316_mod2_unipotent_swap -v
