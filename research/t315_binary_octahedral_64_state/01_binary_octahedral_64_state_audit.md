@@ -197,10 +197,52 @@ These are opposite extension orientations, not direct sums. The exact audit cons
 
     python3 scripts/audits/t316_s4_natural_dual_restriction.py
 
-This sharpens, but does not overstate, the relation to the 6D permutation modules. Their previously established composition-factor dimensions are (1,1,2,2), while the restricted 3D constituents each have factors (1,2), in opposite nonsplit orders. This is compatible with a filtration of a 6D restriction by two such 3D pieces, but **does not by itself construct such a filtration or identify either 6D permutation module with a direct sum or an extension of these restrictions**. An actual 6D-to-3D subquotient identification still requires an explicit invariant subspace and an intertwiner.
+This sharpens, but does not overstate, the relation to the 6D permutation modules. Their previously established composition-factor dimensions are (1,1,2,2), while the restricted 3D constituents each have factors (1,2), in opposite nonsplit orders. The actual invariant subspaces, quotient representations, and invertible intertwiners are constructed in Section 9 below.
 
 
-## 9. What this does and does not establish
+## 9. Explicit 6D-to-3D subquotients: the module bridge is now constructed
+
+The previous sections identified the two six-point S4 permutation modules as nonisomorphic and described the nonsplit 3D natural/dual restrictions. We now construct their actual 3D submodules and quotient modules over GF(2), rather than merely observing that their composition-factor dimensions agree.
+
+Write E for the faithful 3D natural S4-module obtained from the even-weight subspace of F₂⁴, and E* for its contragredient. Write S₂ for the 2D simple factor and
+\[
+T=\mathbf 1\oplus S_2.
+\]
+
+The new audit enumerates every invariant subspace of each 6D module, extracts every 3D invariant subspace, constructs restricted and quotient matrices, and solves the full intertwiner equations
+\[
+XA_g=B_gX\qquad(g\in S_4)
+\]
+over GF(2). It tests all linear combinations in each Hom-space basis, so an isomorphism is accepted only when an explicit intertwiner has rank 3.
+
+### Six directed cube-face normals
+
+There is exactly one 3D invariant submodule U_F. Both U_F and the quotient M_F/U_F are isomorphic to T. The 2D factor is checked to be simple, and an invertible intertwiner between the two 3D ends is found. Thus
+\[
+\boxed{0\longrightarrow T\longrightarrow M_{\rm face}
+\longrightarrow T\longrightarrow0.}
+\]
+The 6D sequence is **nonsplit**: exhaustive enumeration finds no invariant 3D complement to U_F. Notice the distinction: its 3D submodule and quotient are each split modules, while their 6D extension is not split.
+
+### Six Q6 2-subsets
+
+There are exactly three 3D invariant submodules. Two distinct ones are isomorphic to E*, and for each the quotient is isomorphic to E. The audit constructs rank-3 intertwiners for both identifications. Therefore
+\[
+\boxed{0\longrightarrow E^*\longrightarrow M_{\rm 2-subsets}
+\longrightarrow E\longrightarrow0.}
+\]
+This 6D sequence is also **nonsplit**: neither E* submodule has an invariant 3D complement. The third 3D submodule is isomorphic to T and its quotient is also T; that extension is nonsplit as well.
+
+This is the concrete bridge sought in the preceding section. The Q6 six-point permutation module really does contain the natural/dual 3D restrictions as a submodule and quotient, in the indicated order. The cube-face module does not: its unique 3D submodule and quotient are instead T=1⊕S₂. This gives a module-theoretic explanation for why the two six-point actions have the same composition-factor dimensions (1,1,2,2), yet different extension structures and different 4-cycle fixed-space dimensions.
+
+The exact finite computation is implemented in:
+
+    python3 scripts/audits/t316_s4_sixdimensional_subquotients.py
+
+It checks all 24 S4 matrices, the complete invariant-subspace lattices (7 for faces, 9 for 2-subsets), all 3D submodules, quotient actions, simplicity of the 2D factors, full Hom-spaces, invertible intertwiners, and the absence of 3D complements. This remains a finite representation-theoretic statement; it does not identify either permutation module with the standard Q6 adjacency graph.
+
+
+## 10. What this does and does not establish
 
 **Established:** a concrete, equivariant, finite 64-state construction tied to the six cube-face pennants and eight cube vertices; the central spin sign is a free deck involution.
 
