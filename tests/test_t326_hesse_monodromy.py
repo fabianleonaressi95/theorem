@@ -10,6 +10,7 @@ class T326HesseMonodromyTests(unittest.TestCase):
         data = audit()
         self.assertEqual(data["singular_parameter_count"], 4)
         self.assertEqual(data["discriminant_multiplicity_each"], 3)
+        self.assertTrue(data["j_pole_divisor_matches_discriminant"])
         self.assertEqual(data["fiber_configuration_after_resolving_base_points"], "I3 + I3 + I3 + I3")
 
     def test_local_monodromy_class(self):
