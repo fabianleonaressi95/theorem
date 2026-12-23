@@ -3,8 +3,8 @@ name: Adiprasito north-cone star naturality matrix audit
 on:
   pull_request:
     paths:
-      - "scripts/audits/adiprasito_north_cone_star_naturality.py"
-      - ".github/workflows/adiprasito-north-cone-star-naturality.yml"
+      - "scripts/audits/adiprasipto_north_cone_star_naturality.py"
+      - ".github/workflows/adiprasipto-north-cone-star-naturality.yml"
   push:
     branches: [main]
     paths:
@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: adiprasipto-north-cone-star-naturality
+  group: adiprasito-north-cone-star-naturality
   cancel-in-progress: false
 
 jobs:
