@@ -1,0 +1,24 @@
+name: T316 GL(3,2) extension obstruction
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audits/t316_gl32_extension_obstruction.py"
+      - "tests/test_t316_gl32_extension_obstruction.py"
+      - ".github/workflows/t316-gl32-extension-obstruction.yml"
+  push:
+    branches:
+      - research/t316-gl3-2-extension-obstruction
+
+jobs:
+  exact-group-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact finite group obstruction
+        run: python3 scripts/audits/t316_gl32_extension_obstruction.py
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -p "test_t316_gl32_extension_obstruction.py" -v
