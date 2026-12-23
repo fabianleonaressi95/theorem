@@ -761,3 +761,75 @@ The decomposition is canonical relative to the chosen ordered suspension directi
 - **OPEN (railway transfer):** verify the radial railway injections and all §8 hypotheses for the final suspension, then transport them through the projections.
 
 **Source check:** Adiprasito v4, Lemma 9.3 and the displayed suspension/socle splitting, §9.4, PDF pp. 80–81 (lines 3594–3654). The condition in (17.1) is applied with the current base dimension at each one-step suspension, not with the original dimension held fixed.
+
+
+## 18. Literature comparison: Adiprasito–Papadakis–Petrotou
+
+This section records what the later paper actually supplies, and what it does not supply for the exact formulation of Theorem 9.2.
+
+**Reference:** K. Adiprasito, S. A. Papadakis, V. Petrotou, *Anisotropy, biased pairings, and the Lefschetz property for pseudomanifolds and cycles*, arXiv:2101.07245, version 3 (17 December 2026), especially §§2–5. The version inspected for this comparison is [arXiv:2101.07245v3](https://arxiv.org/abs/2101.07245).
+
+### 18.1. Exact later results
+
+The paper proves the following statements.
+
+1. **Theorem I (characteristic two):** for an infinite field of characteristic two and any simplicial cycle \(\mu\) of dimension \(d-1\), there is an Artinian reduction \(\mathcal A(\mu)\) and a degree-one element \(\ell\) such that
+   \[
+   \mathcal B^k(\mu)\xrightarrow{\,\ell^{d-2k}\,}\mathcal B^{d-k}(\mu)
+   \]
+   is an isomorphism for every \(k\le d/2\). Here \(\mathcal B\) is the Gorensteinification defined by quotienting by the annihilator of the chosen fundamental cycle.
+
+2. **Corollary II:** the same existence-form Lefschetz conclusion holds for orientable, connected pseudomanifolds over an infinite field of characteristic two.
+
+3. **Corollary III:** for PL spheres, the familiar Lefschetz conclusion is obtained over infinite fields of characteristic two or zero.
+
+4. **Theorem IV:** a total \(p\)-anisotropy result is proved after a suitable field extension in characteristic \(p>0\). The paper explicitly distinguishes this transcendence-based choice from the Zariski-open-dense genericity assertion in Theorem I.
+
+5. **§4.2, Lemma 4.4 (suspension trick):** for the indicated suspension realization and \(k<d/2\), the Hall–Laman condition for the north-cone ideal \(\mathcal I x_{\mathbf n}\), with respect to \(x_{\mathbf n}\), is equivalent to the Hall–Laman condition for \(\mathcal I\), with respect to the height class \(\vartheta\).
+
+6. **§4.3, Lemma 4.5:** the Kronecker perturbation lemma gives a generic linear-combination kernel formula under the stated transversality condition. The following discussion explains how biased pairing on vertex links supplies the transversal-prime step in the Lefschetz construction.
+
+These are substantive later results, not merely a restatement of the 2019 paper.
+
+### 18.2. Comparison with Adiprasito's Theorem 9.2
+
+The overlap is strong but not identity.
+
+- Both arguments use Gorensteinified face-ring algebras, Poincaré pairings restricted to monomial ideals, Hall–Laman/biased-pairing non-degeneracy, suspension, and generic perturbation.
+- Lemma 4.4 is a later explicit formulation of the one-step suspension mechanism underlying the earlier Lemma 7.5. It is therefore a direct comparison point for §§15–16 above.
+- The later Theorem I is an **existence** statement for a suitable Artinian reduction and Lefschetz element in characteristic two. It is not, as stated, the full real/rational genericity theorem of 2019.
+- The later paper's characteristic-two corollary for orientable connected pseudomanifolds does not by itself establish the 2019 theorem's full open-dense statement for Artinian reductions and Lefschetz elements over the original coefficient field.
+- The later paper's Theorem IV concerns anisotropy after a field extension. Its own text explicitly says that these Artinian reductions are not selected from a Zariski-open-dense subset. It must not be used as a substitute for the genericity quantifiers in Theorem 9.2.
+- The later article's abstract describes biased-pairing results in general characteristic that imply generic Lefschetz properties. This supports a broader comparison, but each theorem's field, cycle/pseudomanifold hypotheses, and quantifiers must be checked separately before transferring it to the exact manifold statement of Theorem 9.2.
+
+### 18.3. Dependency map for this reconstruction
+
+| Existing obligation | Later source | What can be reused | What remains to check here |
+|---|---|---|---|
+| One-step suspension and Hall–Laman transfer | APP §4.2, Lemma 4.4 | The equivalence between the north-cone ideal problem and the projected height-class problem | Match the precise relative pair, barred annihilator, socle quotient, and trace conventions of Lemma 9.3 |
+| Barred ideal / Poincaré dual | APP §4.1, Proposition 4.1 and Corollaries 4.2–4.3 | Equivalent injectivity, surjectivity, and biased-pairing formulations | Verify that the specific face ideal in each iterated manifold stage is the one to which these equivalences are applied |
+| Generic Lefschetz element | APP §4.3, Lemma 4.5 and transversal-prime discussion | Perturbation mechanism once the link-level biased pairings and transversality are available | Establish the required link hypotheses and compatibility of the generic parameter loci for the original manifold |
+| Manifold railway and ambient homology injections | Adiprasito 2019 §§7–9 | No automatic replacement identified in APP's suspension lemma | Radial railway conditions (5′)–(6′), their homology injections, and the §8 induction remain explicit obligations |
+| Exact Theorem 9.2 quantifiers | Adiprasito 2019 Theorem 9.2 | Later results provide related existence/generic Lefschetz theorems in specified settings | Prove the open-dense Artinian-reduction and Lefschetz-element assertions, plus the stated Hall–Laman conclusion, in the exact manifold setting |
+
+### 18.4. Revised proof strategy
+
+Do not re-prove the abstract suspension equivalence from scratch. Use APP Lemma 4.4 as the cited one-step Hall–Laman transfer, and use Proposition 4.1 / Corollaries 4.2–4.3 to move between the annihilator, quotient-injectivity, and biased-pairing formulations.
+
+The remaining work should be narrowed to a **hypothesis-matching audit**:
+
+1. Write the exact substitution from the pair \((M_{r-1},\Delta_{r-1}*M)\) in Lemma 9.3 to the pair/ideal notation of APP Lemma 4.4. Do not assume the symbols \(\mathcal I\), \(\mathcal K\), and \(\overline{\mathcal K}\) are interchangeable without this identification.
+2. Check that the north-cone map and height-class map preserve the relevant Gorensteinified trace pairing and the chosen relative orientation. The one-step trace normalization in §16 is the local calculation to compare against.
+3. Prove that the nested subcomplex and face ideal at stage \(r\) are exactly the projected objects required at stage \(r-1\). APP Lemma 4.4 supplies the local equivalence; it does not by itself establish this global iterated identification for the manifold railway.
+4. Use the perturbation lemma only after the link-level biased-pairing hypotheses are established. Then prove that the resulting non-vanishing conditions define the open-dense loci required by Theorem 9.2.
+5. Keep the radial railway and §8 homology-induction argument as a separate geometric dependency unless a later source is found that proves the same ambient injection statement under the present hypotheses.
+
+### 18.5. Status correction
+
+- **LITERATURE-VERIFIED:** APP Theorem I and Corollary II give the stated characteristic-two existence theorem for cycles and orientable connected pseudomanifolds.
+- **LITERATURE-VERIFIED:** APP Lemma 4.4 gives the one-step suspension Hall–Laman equivalence in its stated setting.
+- **LITERATURE-VERIFIED:** APP Lemma 4.5 supplies the generic perturbation criterion.
+- **NOT ESTABLISHED BY THESE CITATIONS ALONE:** the full open-dense formulation and all Hall–Laman conclusions of Adiprasito Theorem 9.2 for the general triangulated rational manifold in the exact 2019 statement.
+- **OPEN IN THIS RECONSTRUCTION:** nested ideal/annihilator identification through every manifold suspension stage; radial railway homology injections; §8 induction and compatibility of genericity loci.
+
+This comparison reduces the algebraic work: the local suspension and perturbation principles can be cited rather than independently reconstructed. It does not close the manifold-specific geometric transfer or justify upgrading the full Theorem 9.2 proof status.
