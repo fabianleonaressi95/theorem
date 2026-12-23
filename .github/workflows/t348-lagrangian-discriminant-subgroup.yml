@@ -1,0 +1,37 @@
+name: T348 Lagrangian discriminant subgroup
+on:
+  push:
+    branches:
+      - research/t348-lagrangian-discriminant-subgroup
+  pull_request:
+    paths:
+      - "scripts/audits/t348_lagrangian_discriminant_subgroup.py"
+      - "scripts/audits/t347_finite_discriminant_linking_form.py"
+      - "scripts/audits/t346_radical_saturation_symplectic_quotient.py"
+      - "scripts/audits/t345_orthogonal_complement_discriminant.py"
+      - "scripts/audits/t344_primitive_unit_pairing_class.py"
+      - "scripts/audits/t342_pairing_cokernel_discriminant.py"
+      - "scripts/audits/t341_integral_perfect_pairing.py"
+      - "scripts/audits/t340_integral_carrier_lattice.py"
+      - "scripts/audits/t326_rank_one_paired_subquotient.py"
+      - "scripts/audits/adiprasito_torus_c4_degree3_pairing.py"
+      - "tests/test_t348_*.py"
+      - "research/t348_lagrangian_discriminant_subgroup/**"
+      - ".github/workflows/t348-lagrangian-discriminant-subgroup.yml"
+permissions:
+  contents: read
+jobs:
+  exact-lagrangian:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact arithmetic dependency
+        run: python -m pip install sympy
+      - name: Run T348 exact Lagrangian audit
+        run: python scripts/audits/t348_lagrangian_discriminant_subgroup.py
+      - name: Run T348 regression test
+        run: python -m unittest discover -s tests -p 'test_t348_*.py'
