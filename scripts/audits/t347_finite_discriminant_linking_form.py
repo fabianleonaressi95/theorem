@@ -51,13 +51,13 @@ def run_audit():
 
     expected_primary = {
         2: [4, 4, 4, 4, 8, 8, 8, 8, 8, 8],
-        3: [3, 3, 3, 3, 3, 3, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9],
+        3: [3, 3, 3, 3, 3, 3] + [9] * 10,
         5: [25] * 12,
         7: [7] * 16,
         13: [13] * 14,
     }
     assert primary == expected_primary
-    assert factorization == {2: 18, 3: 24, 5: 24, 7: 16, 13: 14}
+    assert factorization == {2: 26, 3: 26, 5: 24, 7: 16, 13: 14}
 
     print("T347 EXACT FINITE DISCRIMINANT / LINKING-FORM AUDIT")
     print(f"quotient_form_shape={J.shape}; determinant_abs={abs(int(J.det()))}")
