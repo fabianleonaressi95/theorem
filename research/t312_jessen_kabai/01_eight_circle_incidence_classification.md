@@ -124,8 +124,8 @@ a(s)-b(s)=\sqrt{\frac23}\sin s>0.
 The signed-permutation orbit of \((a(s),b(s),0)\) therefore has 24 distinct vertices. The same 24 determinant-+1 signed permutation matrices act freely and transitively on that vertex set. Hence the S4 action is not restricted to the single phase \(210^\circ\): it is a fixed, parameter-independent, S4-equivariant action on the entire open Extended Jitterbug vertex branch \(180^\circ<\theta<240^\circ\).
 
 At the two endpoints the orbit stratifies:
-- \(s=0\) (\(\theta=180^\circ\)): \(a=b=1/\sqrt2\), so the distinct vertex set has 12 elements.
-- \(s=\pi/3\) (\(\theta=240^\circ\)): \(b=0\), so the distinct vertex set has 6 elements.
+- \(s=0\) (\(\theta=180^\circ\)): \(a=b=1/\sqrt2\), so the distinct vertex set has 12 elements and the S4 stabilizer has order 2.
+- \(s=\pi/3\) (\(\theta=240^\circ\)): \(b=0\), so the distinct vertex set has 6 elements and the S4 stabilizer has order 4.
 
 Thus the generic 24-point S4 torsor degenerates at the endpoint configurations. This is an exact statement about the moving vertex set. It still does **not** identify individual Jitterbug panels, hinges, or their trajectories with Kabai's eight circles.
 
