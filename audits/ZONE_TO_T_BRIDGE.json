@@ -1,0 +1,50 @@
+{
+  "map": "zone idx -> (band_hi,band_lo,v_sign) in F_2^3",
+  "band_edges": [
+    0.1721325810826458,
+    0.32589719895117975,
+    0.5186336044143227
+  ],
+  "B1_bijection": "zone index 0..7 <-> F_2^3 by construction",
+  "B2_sector_dims": {
+    "1": 1,
+    "7_L": 7,
+    "7_R": 7,
+    "49": 49
+  },
+  "B2_expected": {
+    "1": 1,
+    "7_L": 7,
+    "7_R": 7,
+    "49": 49
+  },
+  "B2_matches": true,
+  "scene_sector_hist": {
+    "1": 511,
+    "49": 3489
+  },
+  "distinct_states_reached": 8,
+  "B3_stability": {
+    "perturbation": "5% position noise",
+    "zone_flip_rate": 0.0725,
+    "note": "flip rate ~ boundary density; zones near edges are intrinsically unstable -- expected"
+  },
+  "B4_bridge_scope": {
+    "addresses": [
+      "P3 canonical zone->T map: EXPLICIT product map built",
+      "P1 stability: measurable flip rate (partial)"
+    ],
+    "leaves_open": [
+      "P2 Panum physiological validation (needs real data)",
+      "P4 sector-preserving transducer (automaton still open)",
+      "P5 ideal observer noise model (separate construction)",
+      "P6 full Hodge k>=1 + continuum convergence"
+    ],
+    "key_point": "the map makes zone->T canonical BY the product layout (band,v)->F_2^3; sectors follow from group structure, not fitted"
+  },
+  "verdict": {
+    "bridge": "zone->T canonical map via cube-vertex layout",
+    "sector_structure": "1+7+7+49 exact by construction",
+    "status": "canonicality ACHIEVED for the map itself; remaining problems are downstream (transducer, physiology, Hodge)"
+  }
+}

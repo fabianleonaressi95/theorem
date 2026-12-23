@@ -1,0 +1,45 @@
+name: T279 H3 Q6 regular plaquette intertwiner
+
+on:
+  push:
+    paths:
+      - "audits/t279_h3_q6_plaquette_intertwiner.py"
+      - "tests/test_t279_h3_q6_plaquette_intertwiner.py"
+      - "research/T279_H3_Q6_REGULAR_PLAQUETTE_INTERTWINER.md"
+      - "audits/t279bis_dh5_cartan_restriction.py"
+      - "research/T279BIS_DH5_CARTAN_RESTRICTION.md"
+      - "tests/test_t279bis_dh5_cartan_restriction.py"
+      - "research/T279BIS_DH5_CARTAN_RESTRICTION.md"
+      - ".github/workflows/t279-h3-q6-plaquette-intertwiner.yml"
+  pull_request:
+    paths:
+      - "audits/t279_h3_q6_plaquette_intertwiner.py"
+      - "tests/test_t279_h3_q6_plaquette_intertwiner.py"
+      - "research/T279_H3_Q6_REGULAR_PLAQUETTE_INTERTWINER.md"
+      - "audits/t279bis_dh5_cartan_restriction.py"
+      - "tests/test_t279bis_dh5_cartan_restriction.py"
+      - ".github/workflows/t279-h3-q6-plaquette-intertwiner.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install numeric dependency for q=5 cochain operator
+        run: python -m pip install numpy
+      - name: Run exact H3-Q6 intertwiner audit
+        run: python -m audits.t279_h3_q6_plaquette_intertwiner
+      - name: Run T279-bis exact period-5 restriction audit
+        run: python -m audits.t279bis_dh5_cartan_restriction
+      - name: Run T279 regression tests
+        run: python -m unittest tests.test_t279_h3_q6_plaquette_intertwiner -v
+      - name: Run T279-bis regression tests
+        run: python -m unittest tests.test_t279bis_dh5_cartan_restriction -v
+      - name: Run exact H3-Q6 intertwiner audit
+        run: python -m audits.t279_h3_q6_plaquette_intertwiner
+      - name: Run regression tests
+        run: python -m unittest tests.test_t279_h3_q6_plaquette_intertwiner -v

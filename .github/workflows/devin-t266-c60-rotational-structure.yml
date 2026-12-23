@@ -1,0 +1,30 @@
+name: T266 C60 rotational structure
+
+on:
+  push:
+    paths:
+      - 'scripts/audits/t266_c60_rotational_structure.py'
+      - 'tests/test_t266_c60_rotational_structure.py'
+      - 'research/T266_C60_ROTATIONAL_STRUCTURE.md'
+      - 'research/T266_C60_ROTATIONAL_STRUCTURE.json'
+      - '.github/workflows/devin-t266-c60-rotational-structure.yml'
+  pull_request:
+    paths:
+      - 'scripts/audits/t266_c60_rotational_structure.py'
+      - 'tests/test_t266_c60_rotational_structure.py'
+      - 'research/T266_C60_ROTATIONAL_STRUCTURE.md'
+      - 'research/T266_C60_ROTATIONAL_STRUCTURE.json'
+      - '.github/workflows/devin-t266-c60-rotational-structure.yml'
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pytest
+      - run: PYTHONPATH=. python3 scripts/audits/t266_c60_rotational_structure.py --output research/T266_C60_ROTATIONAL_STRUCTURE.json
+      - run: PYTHONPATH=. python3 -m unittest tests.test_t266_c60_rotational_structure -v

@@ -1,0 +1,48 @@
+name: Q6 balanced relative-boundary family audit
+
+on:
+  push:
+    branches:
+      - research/q6-kitaev-balanced-boundary-family-v01
+    paths:
+      - 'scripts/audit_q6_kitaev_balanced_boundary_family.py'
+      - 'tests/test_q6_kitaev_balanced_boundary_family.py'
+  pull_request:
+    paths:
+      - 'scripts/audit_q6_kitaev_balanced_boundary_family.py'
+      - 'tests/test_q6_kitaev_balanced_boundary_family.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: q6-balanced-boundary-family-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exact-audit:
+    name: Exact balanced-family relative-chain and CSS audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test runner
+        run: python -m pip install --upgrade pytest
+      - name: Run regression tests
+        run: python -m pytest -q tests/test_q6_kitaev_balanced_boundary_family.py
+      - name: Run exact audit and save JSON
+        run: |
+          mkdir -p audit-artifacts
+          python scripts/audit_q6_kitaev_balanced_boundary_family.py | tee audit-artifacts/q6-balanced-boundary-family-audit.json
+      - name: Upload audit result
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-balanced-boundary-family-audit
+          path: audit-artifacts/q6-balanced-boundary-family-audit.json
+          if-no-files-found: error

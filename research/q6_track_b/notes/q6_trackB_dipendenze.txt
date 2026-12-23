@@ -1,0 +1,285 @@
+Q6 Track B - Mappa completa delle dipendenze (nota unificata RGS-PRISM, 10 dic
+
+  
+ 
+
+   
+  
+
+condizionale/in corsd tb/da certifiearepliba - - > datayimadeisso --. > ponte aperto
+
+  
+
+ 
+
+ 
+
+     
+ 
+
+SEZIONE | - SETUP E TEOREMI TRACK B SEZIONE Il - EQUAZIONI RGS-06 (84) SEZIONI IV-V - CAFENA-DI ADIPRASI I
+C Y C Y_ (C Y
+Dati archiviati (81) T197 - Complesso cubico
+JA, JB E R{188x3}; Q_tangent E RA{192x188} 4.1 Due triplette (numerico) #-(64,192,240,160,60,12,1)
+B1 operatore di integrazione sugli spigoli ZZZ  TT—i rk JA=3, rk JB=3, rk[JAIJB, B(2-scheletro)=(1,0,111)
+
+ 
+
+.7e-16
+
+Rada EER lee
+_
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+   
+
+        
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+         
+  
+
+  
+ 
+
+x
+\ )
+vY
+( \ (C \_( \
+Track A: M 129(8!xS2)
+Î solo Ho
+NENTI ; ; ; 148, |E|=576
+T1 - Rappresentazione discreta T3 - Sopravvivenza dei 6 modi ;
+rkYA=rkYB=3,rkY=6= due sottospazi Y_r= Lr[JA|JB], Lr= p_{1,r} rt E1B10 È Ca einer (ESITO)
+3-dim distinti e indipendenti in C* sopravvivono « rk Y_1 « ker Y_r= {0} “= J spec K=(u-a,u,u+a) > tr D°=2a?, det D=0 2244.
+= spettri riportati: A=(1/2,3/5,7/10), B=(4/5,9/10,1) \ pa == nL.
+a=1/10, tr D==1/50, dist(iA,1B)=1/10 (da certificare) > e / =
+=. VA et
+x, 207 .
+DIC ) N AT Cert Ho(A) = Cert H:(B)
+ba LT
+di
+} I x SI 2, se
+( II (Cf Y N (C
+G1 varioteri 62 tabula + G3 railway/meétro: (1) SDR (2) regolarità àu_m
+»tfilisa, orient. ordine vej (3) link terminali (4) iniettività H_j (5-61)
+T2 - Decomposizione energia di Hodge » T4 - Equivalenza Gram-Hodge . N
+G = YTM:Y = [[GA, CAB],[CABT, GB]] per ogni M_{1,r} > 4.3 Separazione sottospazi Yjassico)
+
+ 
+
+rkY=6=G> 0; CAB=0 + Hodge-ortogonali Y_TM_{1,r} Yar> 0&rkY_r=6 KOJA=JAKA, KOJB=JBKB, JATK! Dai >
+V=imJA @ im JB, dim6 N,
+N
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+AT QLTI, A*(T) A2 B*=A*/Soc_int
+N =0171/(0) ASK(U)=A%K(A)
+
+A4 Teor. 9.2
+
+   
+ 
+
+van
+
+ 
+
+ 
+
+    
+  
+
+ 
+
+T6 - Persistenza quantitativa (tensori)
+bound inferiore su D_{A,r}, D_{B,r} (devianti):
+anisotropia genvina # solo rango
+Dimostrato sotto ipotesi tensoriali da precisare
+
+T5 - Eccesso di energia FEEC 4.4-4.5 Metric leaka 7
+2sso 44. ge £_M(T;X)
+AGr=Y"(4T M_{1,} h- MY max su 016_h: A 0.99583, B 0.99627, AB 0.98656
+(ONDIZIONALE: ipotesi di compatibilità R blocchi |R_AB]=0.31097, IR_BAJ=
+‘n-- geometrica e FEEC N, Stab_G(im XA)=Stab(im XB)=Stab(im XAB)={I} (numerico)
+
+     
+
+ 
+
+     
+
+     
+
+ 
+
+ 
+
+ 
+
+  
+
+ 
+
+ 
+
+DR géatto del complemento (PR #1283);
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+   
+
+ 
+
+ 
+
+    
+ 
+
+ 
+     
+
+    
+
+ 
+
+ 
+
+   
+
+ 
+
+ 
+
+ 
+
+ 
+
+     
+
+ 
+
+   
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+_ _ Prefissi/meétro (305 prefissi real
+) input di T3-T7 (Y_r, MAT, ALT) € 63 e p_{1,r}
+>
+_
+T7 - Persistenza sotto restrizione ai prefissi a \
+T_{s,r} = G_{s,r}-!K_{s,r}, dev(T)=T-tr(1)/3-1 \ ,4-@\Qperatore di Hodge generalizzato
+[dev T_{s,r}]= dev T_{s,*}l- |dev(T_{s,r}-T_{s "Dl — 9 | G_s=YSTM:YSY SAYSTANYS, T_s=G-'K, H_s=G*{-1/2}KG*{-1/2}
+nte: [dev(A)] < |dev T_{s,*}] (dimostrato, non necessario) = spec(HA)=(4.938,.293,5.884); spec(HB)=(5.298,5.628,5.897) . , ce Gi
+x n_AB=0.04017 (dA ION confondere con spec(KA),spec(KB)) Ramo AHK / matroide booleano Ramo ipersuperficie / Giesley
+2° x Ur,32@63Ue,e 3I_ASIA*(Bs) Me>f3R_Int,f>Kodaira-SpenceyfTorelli
+2 x Hilb=(1,57,302,302,57,1), deg D°=155520 R_Int,f * A*(Be); R_Int,f -» B*(W7 [APERTO,
+77 x Ponte ©:A*(Be)>B*(M9) [APERTO] ostruzione esatta in
+\ )
+/ _ )
+/ “N
+2
+OBIETTIVO (83, 87.3): inf_{rattivo} |dev T_{s,r}|_F>0 pers=A,B (uniforme su 305 prefissi) 4.7 Perturbazione H'=H+E
+Catena cercata: rappresentazione = indipendenza lineare > positività di Hodge = controllo energia > persistenza anisotropa [dev H"] = [dev HI] — [dev Ell Catena cubica 06 / FEEC / Weitzenbick Altre leggi parallele
+(Game am La) 9 T173 settori Hamming R°4=@V_k T171 risposta baricentrica: de/dt=x(1g
+Y T177 eccesso FEEC: Ex,f(11x)=E,c(x)+[Rx|? T212 Hard Lefschetz su T°: ja2+a3a4+a5a6
+G_n=f_n(Ax) numerico n=2..5 [esatto APERTO] 1238-1239 trasferimento a due fogli,
+T242- : AV = A_conn + R [APERTO, 540 coppie] rivestimento di genere 11
+_ f / \ J
+a > C )
+Tre ingredienti necessari (il métro da solo NON li dà) 4.8 Quantità da certificare
+® stime uniformi di restrizione: o_min(Y_{s,r}) dal basso "k, spettri A/B, naro, blocchi AB/BA, n_AB:
+® compatibilità di Hodge: controllo di G_{s,r}-! (restrizione, trasferimento, M_{1,r}) tutti NUMERICI; solo tr D°=1/50 è conseguenza esatta TENSIONI DI COERENZA (87.2)
+@ stabilità deviatorica: |dev(T_{s,r}-T_{s,*})]| uniforme inr fel in) N î i 5 î A e
+SienZlc6, ® registro 66.5: interpretazione 3+3 RIFIUTATA (dim E_low&{6,15)) vs Track B che poggia su due settori 3+3 (A,JB) > chiarire
+® spettri/leakage/stabilizzatori numerici: 1/50 e 1/10 esatti solo se certificati
+® TS condizionale; T6 ipotesi da precisare @ T7 richiede |dev T_{s,*}|>O: scegliere * che lo massimizza
+_ ) \_ 1 )
+C Y_\ )
+(C NY Y
+( N
+\ 4
+Sezione III - Survey priorità (preliminare)
+i Audit implementato (PR #1283, aperta, non fusa; CI in coda) invariante 2a?: classico - separazione: Stewart-Sun
+scripts/audits/q6_track_b_anisotropic_prefix_transport.py > per prefisso e settore: CERTIFIED _NONISOTROPIC / NOT_CERTIFIED / OPEN Yeakage: noto - stabilizzatore 016: Licht (candidato più interessante) PROSSIMI PASSI (87.3-7.4): certificare esattamente matrici sorgente - verificare elementi di 016_h (classificazione stabilizzatori) -
+‘test: perturbazioni piccole, perturbazioni isotropizzanti, shift scalari di energia - registro: UNIFIED_LAWS_REGISTER.md i ii controlli bibliografici A, B, C - replay sui 305 prefissi con archivi e matrici di Hodge reali - bound uniforme inf_r |dev T_{s,r}]>O
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+

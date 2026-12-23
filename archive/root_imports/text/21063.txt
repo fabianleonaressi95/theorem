@@ -1,0 +1,86 @@
+ 
+
+ 
+
+Tavola 10 — Hodge e Bochner-Weitzenbòck
+
+ 
+
+1. Complesso cellulare con flussi e variazioni
+=e 08
+
+   
+ 
+ 
+   
+
+flussi sugli
+spigoli
+
+ 
+
+ 
+
+0.2
+2. Componenti esatte / coesatte / armoniche
+Esatta (da) Coesatta (58) Armonica (Y)
+ta Ci
+% o =
+
+flusso rotazionale
+ortogonale all'esatto
+
+flusso che deriva da un
+potenziale sui vertici
+
+flusso in equilibrio
+globale, Ay = 0
+
+ 
+
+variazione su facce
+(2-simplici)
+
+3. Laplaciano: decomposizione e termine di Bochner
+
+ 
+
+Parte di trasporto / derivazione
+
+A = trasporto
+derivazione + termine geometrico di Bochner
+
+Termine di Bochner-Weitzenbòck 7
+
+(struttura differenziale) (struttura geometrica) *
+hr ha
+i ms
+——+ — h hs)
+— ——
+—_— —-
+—-+ —+ da grafi di adiacenza pesati
+uni — 2
+— —_
+——+» trasporto/ >» ==
+flussoin derivazione flussoin
+ingresso lungolocigolo uscita
+3
+
+usa differenze e co-differenze
+sulle catene cellulari (d e)
+
+olonomie lungo i cicli
+
+ 
+
+? termine geometrico Qg
+in costruzione
+
+Il termine di Bochner-Weitzenbéck mette in relazione la curvatura locale
+(attraverso olonomie e adiacenze) con la norma del laplaciano.
+La forma esatta di Q; è aperta (questione Q6).
+
+ 
+
+ 
+

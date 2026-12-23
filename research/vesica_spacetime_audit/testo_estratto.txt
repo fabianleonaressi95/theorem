@@ -1,0 +1,1059 @@
+NARRAZIONE GEOMETRICA, VISIVA E FISICA
+
+
+
+
+Dalla Vesica Piscis alla
+percezione dello spazio-tempo
+
+Un solo percorso: dal punto assoluto al pallone che si muove nello spazio-tempo
+
+
+Per Baldi e Guadagnuolo
+
+     DIMOSTRATO           MODELLO DA VERIFICARE        IPOTESI FISICA
+IL PERCORSO
+
+
+Undici passaggi, un solo filo
+
+         1                  2                      3                 4                       5                   6
+       Punto             Relazione            Circonferenze        Vesica                Due occhi           Stereopsi
+
+
+
+
+                                         8                                        10
+                  7                                           9                                       11
+                                     Fibonacci e                             Pallone nello
+               Zernike                                        Q6                                 PSU–Anti-Twin
+                                     Zeckendorf                             spazio-tempo
+                                                                                                            DIMOSTRATO
+
+
+PARTE I · IL PUNTO
+
+
+Il punto come primitivo
+                                                                        P₀ è il punto da cui parte tutta la costruzione.
+                                                                        Punto ontologico: l'ente che esiste nella
+                                                                        costruzione.
+                                                                        Punto geometrico: la sua rappresentazione con una
+                                                                        posizione.
+
+
+
+
+Il punto assoluto P₀ esiste prima di coordinate, metrica e relazioni.
+                                                                         DIMOSTRATO
+
+
+PARTE I · IL PUNTO
+
+
+Le relazioni generano la distanza
+
+                                                         d(A,B) ≥ 0
+                                                            positività
+
+
+
+
+Due punti non bastano: servono relazioni e una misura.
+                                                                                                      DIMOSTRATO
+
+
+PARTE I · IL PUNTO
+
+
+Coordinate nello spazio XYZ
+
+                                                                       P = (x, y, z)
+                                                                        punto in tre dimensioni
+
+
+
+
+                                                               d(P,Q) = √((Δx)² + (Δy)² + (Δz)²)
+
+
+                                                                     distanza euclidea nello spazio
+
+
+
+
+Dal punto alla sfera, alla vesica e a Q6, in coordinate XYZ.
+                                                                                                                      DIMOSTRATO
+
+
+PARTE I · IL PUNTO
+
+
+Rappresentabile non vuol dire costruibile
+
+
+                                                                        Rappresentabile
+                                                                        Ogni coordinata reale individua un punto: è la geometria
+                                                                        analitica.
+
+
+
+
+                                                                        Costruibile con riga e compasso
+                                                                        Solo i numeri ottenibili con somme, prodotti, quozienti e
+                                                                        radici quadrate.
+
+
+Riga e compasso: le operazioni elementari della costruzione euclidea.
+                                                                                                                   DIMOSTRATO
+
+
+PARTE I · IL PUNTO
+
+
+Cosa si costruisce con riga e compasso
+
+
+                                                                     Costruibili
+                                                                     √3 e φ = (1+√5)/2: radici di equazioni di grado 2.
+
+
+
+
+                                                                     Non costruibili
+                                                                     ∛2 e ψ ≈ 1,4655: radici di grado 3 su Q.
+
+
+
+√3 e φ si costruiscono; ∛2 e la super-aurea ψ non si costruiscono.
+                                                                                                DIMOSTRATO
+
+
+PARTE I · IL PUNTO
+
+
+Dalla circonferenza alla sfera
+
+                                                                     x² + y² = R²
+                                                                      circonferenza nel piano
+
+
+
+
+                                                                   x² + y² + z² = R²
+                                                                        sfera nello spazio
+
+
+
+
+La circonferenza è il luogo dei punti a distanza R da un centro.
+                                                                                          DIMOSTRATO
+
+
+PARTE II · LA VESICA COME INTERSEZIONE
+
+
+Due circonferenze congruenti
+
+                                                                     d=R
+                                                                    il caso di partenza
+
+
+
+
+                                                   R: raggio comune dei due cerchi.
+                                                   d: distanza fra i centri.
+                                                   La vesica è la regione comune dei due cerchi.
+
+
+
+
+Due cerchi di raggio R, con centri a distanza d.
+                                                                              DIMOSTRATO
+
+
+PARTE II · LA VESICA COME INTERSEZIONE
+
+
+La corda della vesica
+
+                                             L = 2√(R² − d²/4)
+                                             lunghezza della corda comune
+
+
+
+
+                                            d=R      ⇒ L = √3 · R
+                                              il rapporto geometrico esatto
+
+
+
+
+Il triangolo ABC: con d = R è equilatero.
+                                                                                         DIMOSTRATO
+
+
+PARTE II · LA VESICA COME INTERSEZIONE
+
+
+Dalle circonferenze alle sfere
+                                                 Due sfere di raggio R, con centri a distanza d.
+                                                 La loro intersezione è un cerchio di raggio r = √(R²
+                                                 − d²/4).
+                                                 Per d = R: r = (√3/2)·R.
+
+
+
+
+                                                            r = √(R² − d²/4)
+
+Stessa costruzione, con una dimensione in più.
+                                                                                                         DIMOSTRATO
+
+
+PARTE II · LA VESICA COME INTERSEZIONE
+
+
+La vesica come lente nello spazio
+                                                                 La vesica seleziona la parte comune delle due
+                                                                 sfere.
+                                                                 Il cerchio d'intersezione giace sul piano radicale.
+                                                                 È una descrizione geometrica, non anatomica.
+
+
+
+
+La regione comune delle due sfere è una lente tridimensionale.
+                                                                                   DIMOSTRATO
+
+
+PARTE II · LA VESICA COME INTERSEZIONE
+
+
+Cinque oggetti da non confondere
+
+                                         due punti C e C′, nel piano
+Intersezione delle circonferenze
+
+
+                                         il segmento CC′, lungo L = 2r
+Corda comune
+
+
+                                         un cerchio nello spazio
+Intersezione delle superfici sferiche
+
+
+                                         raggio r = √(R² − d²/4)
+Cerchio di intersezione delle sfere
+
+
+                                         a metà fra i centri, perpendicolare alla loro retta
+Piano radicale
+                                                                                                                              DIMOSTRATO
+
+
+PARTE II · LA VESICA COME INTERSEZIONE
+
+
+Il ponte tra vesica e sfera
+
+                                                                                 L_vesica(d) = 2 · r_sfera(d/2)
+
+                                                                                          il collegamento tra i due oggetti
+
+
+
+
+                                                                             Un cerchio di sezione di una sfera, a quota h = d/2.
+                                                                             Il ponte è una corrispondenza di costruzione, verificata
+                                                                             dalla formula.
+
+
+
+
+La corda comune della vesica è il diametro del cerchio di sezione: L = 2r.
+                                                                                                              MODELLO DA VERIFICARE
+
+
+PARTE III · DUE OCCHI, DUE PROSPETTIVE
+
+
+Un pallone, due occhi
+                                               Pallone P                        Ogni occhio vede il pallone da una posizione diversa.
+                                                                                La disparità è la differenza fra le due proiezioni
+                                                                                retiniche.
+                                                                                La convergenza è l'angolo con cui i due occhi si
+                                                                                orientano verso F.
+                                                                                La stereopsi usa queste differenze per stimare la
+                                                                                profondità.
+     Occhio sinistro                                            Occhio destro
+
+
+                                               Punto di fissazione F
+convergenza θ
+
+
+
+
+retina sinistra                                         retina destra
+
+           la disparità binoculare è la differenza tra le due proiezioni
+                                                                                                MODELLO DA VERIFICARE
+
+
+PARTE III · DUE OCCHI, DUE PROSPETTIVE
+
+
+Disparità e convergenza
+                                                                  La stereopsi usa δ per ricavare la profondità.
+
+                   δ = x_L − x_R                                  δ cresce allontanandosi dal punto di fissazione.
+                                                                  Non è una misura diretta della distanza: è un'inferenza
+                                                                  del sistema visivo.
+             disparità retinica: zero sul punto di fissazione
+                                                                  La Vesica resta un modello geometrico, non la forma
+                                                                  anatomica della stereopsi.
+
+
+            θ = 2 · arctan(b / 2D)
+             b: distanza tra i centri oculari; D: distanza di F
+                                                                                          MODELLO DA VERIFICARE
+
+
+PARTE III · DUE OCCHI, DUE PROSPETTIVE
+
+
+Dominanza oculare: una preferenza
+                                                             Due occhi con pesi percettivi diversi, con somma pari
+                                                             a 1.
+      Occhio sinistro                        Occhio destro   Il peso cambia in funzione del compito: lettura, mira,
+         peso w_L                                peso w_R    inseguimento.
+                                                             Non è una legge fissa e universale: è una variazione
+                                                             da misurare.
+
+
+
+             w_L(c) + w_R(c) = 1
+                c = il compito che si sta svolgendo
+                                                                                                           MODELLO DA VERIFICARE
+
+
+PARTE III · DUE OCCHI, DUE PROSPETTIVE
+
+
+Integrazione binoculare
+
+                          P(c,t) = w_L(c) · P_L(t) + w_R(c) · P_R(t)
+                                         percezione integrata del punto P, al variare del compito c
+
+
+
+
+   Il cervello integra le due immagini in una percezione unitaria.
+   La media pesata è una semplificazione: la fusione reale dipende da disparità, contrasto e attenzione.
+   Stimare i pesi nei diversi compiti è un programma sperimentale, non un risultato.
+                                                                                                  MODELLO DA VERIFICARE
+
+
+PARTE IV · ZERNIKE: DALLE IMMAGINI AI MODI
+
+
+Zernike: la base sul disco
+                                                                      Zernike è una base su un disco bidimensionale:
+                                                                      scompone una distribuzione in modi.
+                                                                      Ogni modo ha un ordine n e una frequenza angolare m.
+                                                                      Un disco per occhio: i coefficienti si possono
+                                                                      confrontare.
+                                                                      Non è una base 4D già dimostrata.
+
+
+
+
+        I_L(ρ,θ,t)                           I_R(ρ,θ,t)
+    I_L = Σ a^L_nm(t) · Z^m_n(ρ,θ) · I_R = Σ a^R_nm(t) · Z^m_n(ρ,θ)
+                                                                                                           MODELLO DA VERIFICARE
+
+
+PARTE IV · ZERNIKE: DALLE IMMAGINI AI MODI
+
+
+Coefficienti e confronto
+
+
+                                     I_L(ρ,θ,t) = Σ a^L_nm(t) · Z^m_n(ρ,θ)
+
+
+
+                                     I_R(ρ,θ,t) = Σ a^R_nm(t) · Z^m_n(ρ,θ)
+
+
+   I coefficienti rappresentano i modi della distribuzione visiva.
+   Le due rappresentazioni si confrontano modo per modo, per esempio con una correlazione tra a^L e a^R.
+                                                                                                              MODELLO DA VERIFICARE
+
+
+PARTE IV · ZERNIKE: DALLE IMMAGINI AI MODI
+
+
+Sette modi per canale
+
+
+
+
+ modo 1       modo 2       modo 3       modo 4       modo 5       modo 6       modo 7
+
+
+
+
+                                    Canale sinistro: 7 modi · Canale destro: 7 modi
+
+          Il troncamento a sette modi per canale è una scelta di modello. Va verificata, non è un fatto fisiologico stabilito.
+                                                                                                                                     DIMOSTRATO
+
+
+PARTE V · FIBONACCI, ZECKENDORF, CONCENTRICHE
+
+
+Circonferenze concentriche
+
+                                                                                             F_(n+2) = F_(n+1) + F_n
+                                                                                                        la ricorrenza di Fibonacci
+
+
+
+
+                                                                                        La successione: 1, 2, 3, 5, 8, 13.
+                                                                                        Ogni termine è la somma dei due precedenti.
+                                                                                        I numeri indicano livelli, non il numero di cerchi.
+
+
+
+
+1, 2, 3, 5, 8, 13: livelli della costruzione, non il numero di cerchi in ogni figura.
+                                                                                                             DIMOSTRATO
+
+
+PARTE V · FIBONACCI, ZECKENDORF, CONCENTRICHE
+
+
+Ogni livello somma i due precedenti
+
+
+                5                                          8                                         13
+            =2+3                                       =5+3                                       =8+5
+
+
+Ogni livello nasce dalla somma dei due precedenti. È la struttura che collega la successione alla costruzione concentrica.
+                                                                                                            DIMOSTRATO
+
+
+PARTE V · FIBONACCI, ZECKENDORF, CONCENTRICHE
+
+
+Due gruppi, non due sette
+
+  G_F: sei valori Fibonacci                               G_Z: sette interi complementari
+
+
+
+
+     1        2         3         5        8         13     4        6        7        9       10      11         12
+
+
+
+  Cardinalità 6. Il gruppo contiene 1, 2, 3, 5, 8, 13.    Cardinalità 7. Insieme con G_F copre 1–13.
+                                                                                                 DIMOSTRATO
+
+
+PARTE V · FIBONACCI, ZECKENDORF, CONCENTRICHE
+
+
+Zeckendorf: somme senza vicini
+
+  4=3+1                                            10 = 8 + 2
+
+
+  6=5+1                                            11 = 8 + 3
+
+
+  7=5+2                                            12 = 8 + 3 + 1
+
+                                                Ogni somma usa Fibonacci non consecutivi: è la codifica di
+  9=8+1                                         Zeckendorf.
+                                                                                       MODELLO DA VERIFICARE
+
+
+PARTE V · FIBONACCI, ZECKENDORF, CONCENTRICHE
+
+
+Dal conteggio ai settori di Q6
+
+
+                          G_F = {1, 2, 3, 5, 8, 13} · G_Z = {4, 6, 7, 9, 10, 11, 12}
+
+
+   G_F ha 6 elementi e G_Z ne ha 7: non sono due gruppi di sette.
+   Il rapporto con i due settori di Q6 è un collegamento da formalizzare.
+   Non è un'identità già provata: va dimostrato prima di essere usato.
+                                                                                                         DIMOSTRATO
+
+
+PARTE VI · Q6 E I DUE CANALI
+
+
+Q6 = T × T
+
+                                                                        Q6 = T × T
+                                                               prodotto cartesiano di due insiemi di trigrammi
+
+
+
+
+                                                                        8 × 8 = 64
+                                                                               configurazioni
+
+
+
+
+Q6 come configurazione tridimensionale e struttura discreta.
+                                                                                                                                   DIMOSTRATO
+
+
+PARTE VI · Q6 E I DUE CANALI
+
+
+64 = 1 + 7 + 7 + 49
+1 · comune   7 · canale sinistro               7 · canale destro                      1: modo di riferimento comune.
+                                                                                      7 e 7: i due sottospazi non costanti.
+                                                                                      49: le interazioni fra i due sottospazi.
+
+
+
+
+                                   49 · interazioni fra i due sottospazi
+
+                                   Matrice 7 × 7: ogni cella è una coppia, una riga
+                                   del canale sinistro e una colonna del canale                1 + 7 + 7 + 49 = 64
+                                   destro.
+
+                                                                                                    decomposizione da preservare
+                                                                                                           MODELLO DA VERIFICARE
+
+
+PARTE VI · Q6 E I DUE CANALI
+
+
+Due canali, una struttura
+                                                                             Interpretazione modellistica da verificare: i due sette
+                                                                             come canali di osservazione.
+                                                                             Non identifichiamo i 64 stati con i 60 vertici del
+                                                                             pallone: la corrispondenza va dimostrata.
+
+
+
+
+Decomposizione 64 = 1 + 7 + 7 + 49: riferimento, due canali e interazioni.
+                                                                                                        MODELLO DA VERIFICARE
+
+
+PARTE VII · IL PALLONE NELLO SPAZIO-TEMPO
+
+
+Il pallone visto da più giocatori
+                                                                             Ogni giocatore ha una posizione nello spazio.
+                                                                             Una prospettiva e una coppia di immagini retiniche.
+                                                                             Una stima della profondità.
+                                                                             Un istante di osservazione.
+
+
+
+
+Osservatori sul campo: direzioni di osservazione e proiezioni del pallone.
+                                                                                              DIMOSTRATO
+
+
+PARTE VII · IL PALLONE NELLO SPAZIO-TEMPO
+
+
+La linea di universo
+
+                                                    X(t) = (ct, x(t), y(t), z(t))
+
+                                                        la linea di universo del baricentro
+
+
+
+
+                                            Il tempo è la prima coordinata, non una quarta direzione
+                                            spaziale.
+                                            Il pallone è un solo oggetto: la sua storia è una linea.
+
+
+
+
+Il pallone come linea nello spazio-tempo.
+                                                                                          MODELLO DA VERIFICARE
+
+
+PARTE VII · IL PALLONE NELLO SPAZIO-TEMPO
+
+
+Campionare la traiettoria
+                                                               I momenti temporali sono campionamenti della
+                                                               traiettoria.
+                                                               Ogni campione può dare configurazioni percettive
+                                                               diverse.
+                                                               Il campionamento è una scelta di descrizione: non
+                                                               cambia la traiettoria.
+
+
+
+
+I fotogrammi sono campionamenti di una traiettoria continua.
+                                                                                   MODELLO DA VERIFICARE
+
+
+PARTE VII · IL PALLONE NELLO SPAZIO-TEMPO
+
+
+Il modello dinamico
+
+                                                       m r̈ = mg + F_D + F_M
+
+
+                                                            F_D = −½ C_D ρ A |v| v
+
+
+
+
+                                                                  F_M = k (ω × v)
+
+
+                                            La resistenza frena il moto; l'effetto Magnus devia la traiettoria.
+Dinamica tridimensionale del pallone.
+                                                                                                    MODELLO DA VERIFICARE
+
+
+PARTE VII · IL PALLONE NELLO SPAZIO-TEMPO
+
+
+L'effetto Magnus
+
+                                                                                   F_M = k (ω × v)
+
+                                                                       Lo spin devia la traiettoria perpendicolarmente a v e a
+                                                                       ω.
+                                                                       k dipende da densità, raggio e spin: va misurato.
+
+
+
+
+La forza di Magnus è perpendicolare sia alla velocità sia allo spin.
+                                                                                                    DIMOSTRATO
+
+
+PARTE VII · IL PALLONE NELLO SPAZIO-TEMPO
+
+
+Lo stato di quiete
+
+                                                                 p^μ = (E/c, 0)
+                                                                quadrimomento nel sistema proprio
+
+
+
+
+                                                                       E = mc²
+                                                                         energia a riposo
+
+
+
+
+Nella quiete il baricentro coincide con il centro geometrico.
+                                                                                               MODELLO DA VERIFICARE
+
+
+PARTE VII · IL PALLONE NELLO SPAZIO-TEMPO
+
+
+L'impulso avvia il moto
+
+                                                                       Δp = ∫ F dt = m · v₀
+                                                                    l'impulso è la variazione di quantità di moto
+
+
+
+
+                                                            Il piede trasferisce quantità di moto al pallone.
+                                                            Lo stato di quiete finisce e parte la linea di universo del
+                                                            baricentro.
+                                                            Il contatto come forza F(t) è una semplificazione del
+                                                            modello.
+
+
+
+Il piede trasferisce quantità di moto: il moto ha inizio.
+                                                                                   DIMOSTRATO
+
+
+PARTE VIII · LA STRUTTURA ICOSAEDRICA
+
+
+Il pallone: 12, 20, 60, 90
+
+                                                 12                            20
+                                               pentagoni                       esagoni
+
+
+
+
+                                                60                             90
+                                                vertici                        spigoli
+
+
+
+                                                           V−E+F=2
+
+                                               Difetto 12° per vertice: 60 × 12° = 720°
+Icosaedro troncato nella sfera circoscritta.
+                                                                                                DIMOSTRATO
+
+
+PARTE VIII · LA STRUTTURA ICOSAEDRICA
+
+
+Simmetrie icosaedriche
+
+                                                   1 + 24 + 20 + 15 = 60
+                                                       identità, ordine 5, ordine 3, ordine 2
+
+
+
+
+                                            Il gruppo delle rotazioni è A₅, di ordine 60.
+                                            24 rotazioni di ordine 5 intorno a 6 assi.
+
+
+
+
+Il gruppo delle rotazioni dell'icosaedro.
+                                                                                                          MODELLO DA VERIFICARE
+
+
+PARTE VIII · LA STRUTTURA ICOSAEDRICA
+
+
+Conteggio e corrispondenza
+
+
+                                                                Corrispondenza geometrica
+Conteggio
+                                                                Non ancora dimostrata: nessuna applicazione tra vertici e rotazioni
+60 vertici e 60 elementi di A₅: i numeri coincidono.
+                                                                è costruita.
+
+
+
+
+                                      Azione di A₅ sulle configurazioni: da verificare.
+                                                                                                                           IPOTESI FISICA
+
+
+PARTE IX · OLOGRAFIA E ORCH OR
+
+
+Quattro piani da non confondere
+
+  Principio olografico                                                Modelli olografici della percezione
+
+  In fisica teorica, in alcuni modelli (per esempio AdS/CFT) la       Ipotesi di ricerca, non consolidate: parlano di rappresentazioni
+  descrizione di un volume è codificata sul suo bordo. Non riguarda   distribuite della scena.
+  la percezione.
+
+
+
+
+  Integrazione distribuita                                            Orch OR (Penrose e Hameroff)
+
+  L'integrazione delle informazioni dai due occhi è studiata nel      Teoria controversa della coscienza. Non è una spiegazione
+  cervello; i meccanismi precisi restano aperti.                      accertata della stereopsi.
+                                                                                                              IPOTESI FISICA
+
+
+PARTE IX · OLOGRAFIA E ORCH OR
+
+
+Un parallelismo concettuale
+
+
+
+                                                                     Informazione
+       Due prospettive                 Interazione                                              Percezione unitaria
+                                                                        comune
+
+
+
+
+       Un'analogia concettuale, non una dimostrazione: la Vesica non dimostra Orch OR, né una teoria olografica della
+                                                        percezione.
+                                                                                                                IPOTESI FISICA
+
+
+PARTE X · PSU–ANTI-TWIN
+
+
+Due settori e una gola
+
+                                                                Settore PSU
+                                                                Settore primario, con forza collettiva f_PSU.
+
+
+
+
+                                                                Settore Anti-Twin
+                                                                Settore di riflesso, con forza f_AT.
+
+
+
+
+                                                                Gola
+                                                                Regione di raccordo fra i due settori.
+Il campo come spazio delle fasi, con i due settori e la gola.
+                                                                                                      IPOTESI FISICA
+
+
+PARTE X · PSU–ANTI-TWIN
+
+
+La coordinata radiale l
+
+                            La coordinata radiale l distingue tre regimi.
+
+
+
+
+                 l<0                                 l=0                                        l>0
+                                              regione di raccordo
+
+
+
+                                             g_± = g_c ± g_r
+
+                          Lo scambio e la conservazione delle grandezze sono da formalizzare.
+                                                                                                IPOTESI FISICA
+
+
+PARTE X · PSU–ANTI-TWIN
+
+
+Anti-Twin come riflesso
+
+
+                                                             f_AT = duale / riflesso di f_PSU
+
+
+
+                                                          PSU: la squadra reale, Anti-Twin la sua immagine
+                                                          speculare.
+                                                          Stessa configurazione, descrizione simmetrica.
+                                                          La forma esatta del duale va ancora definita.
+
+
+
+
+La stessa configurazione, descritta in modo simmetrico.
+                                                                                                            IPOTESI FISICA
+
+
+PARTE X · PSU–ANTI-TWIN
+
+
+Scambio attraverso la gola
+                                                                      Il quadrimomento è conservato nella relatività: il
+                                                                      modello lo usa come canale.
+                                                                      Il trasferimento attraverso la gola è un'ipotesi di
+                                                                      lavoro.
+                                                                      Non è un fenomeno dimostrato, né un wormhole.
+
+
+
+
+Ipotesi di lavoro: lo scambio attraverso la gola è da formalizzare.
+CONCLUSIONI
+
+
+Tre livelli di certezza
+
+  DIMOSTRATO                                MODELLO DA VERIFICARE              IPOTESI FISICA
+
+
+    L = 2√(R² − d²/4); L = √3·R per d = R     Stereopsi e vesica                 Interpretazione PSU–Anti-Twin
+    Conteggi: 12, 20, 60, 90; Eulero          Dominanza oculare e pesi           Gola e trasferimento di
+    1 + 7 + 7 + 49 = 64                       Zernike e troncamento a 7 modi     quadrimomento
+    Fibonacci e Zeckendorf                    Collegamento Fibonacci–Q6          Olografia e Orch OR
+    Doppio ricoprimento 2I → A₅               Corrispondenza vertici–A₅
+CONCLUSIONI
+
+
+Programma di verifica
+   Correggere nell'immagine del pallone i raggi r_p e r_h.
+   Correggere in 24 le rotazioni di ordine 5 nella tavola dell'icosaedro.
+   Dimostrare la corrispondenza fra i 60 vertici e A₅, o escluderla.
+   Formalizzare il collegamento fra Fibonacci e i settori di Q6.
+   Misurare pesi visivi e coefficienti Zernike su dati reali.
+   Definire l'azione di A₅ e lo scambio attraverso la gola.
+APPENDICE
+
+
+Tavole di approfondimento
+
+   Sezione aurea e super-aurea   Momento angolare
+   Costruibilità cartesiana      Distribuzione dei quadrimomenti
+   I tre centri direzionali      Dinamica collettiva
+   Metafora calcistica           Sintesi del percorso
+   Leggi di conservazione
+                                                                                                                             DIMOSTRATO
+
+
+APPENDICE
+
+
+Sezione aurea e super-aurea
+
+                                                                                                 ψ³ − ψ² − 1 = 0
+
+
+
+                                                                                   φ = (1+√5)/2 ≈ 1,618.
+                                                                                   ψ ≈ 1,465571, radice reale positiva.
+                                                                                   q = ψ − 1 ≈ 0,465571: la tavola riporta 0,682328, valore
+                                                                                   errato.
+
+
+
+
+La super-aurea ψ e la sezione aurea φ: costanti diverse, nessuna identificazione
+geometrica dimostrata.
+                                                                                                                      DIMOSTRATO
+
+
+APPENDICE
+
+
+Costruibilità cartesiana
+                                                                             La curva z = x³ − x² − 1 interseca il piano z = 0.
+                                                                             ψ ≈ 1,4655712319 ha grado 3 su Q.
+                                                                             Quindi non è costruibile con riga e compasso.
+
+
+
+
+ψ è rappresentabile in coordinate, ma non costruibile con riga e compasso.
+                                                                                            IPOTESI FISICA
+
+
+APPENDICE
+
+
+I tre centri direzionali
+                                                      Tre centri direzionali e la loro intersezione.
+                                                      δ = d / R₀ è un rapporto da verificare
+                                                      sperimentalmente.
+
+
+
+
+Ipotesi da verificare sperimentalmente: δ = d / R₀.
+                                                                     MODELLO DA VERIFICARE
+
+
+APPENDICE
+
+
+Metafora calcistica
+                                          Squadre, campo e gola come mappa di lettura.
+                                          Ogni elemento va ricondotto alla sua definizione
+                                          prima di essere usato come argomento.
+
+
+
+
+Una metafora di lettura, non una prova.
+                                                                                       MODELLO DA VERIFICARE
+
+
+APPENDICE
+
+
+Leggi di conservazione
+                                                           Energia-impulso e numero di particelle: fisica
+                                                           standard.
+                                                           La loro applicazione al modello è un'ipotesi.
+
+
+
+
+Conservazione di energia-impulso e numero di particelle.
+                                                                                         MODELLO DA VERIFICARE
+
+
+APPENDICE
+
+
+Momento angolare
+                                                              Il momento orbitale cresce con la distanza, ma è un
+                                                              limite matematico.
+                                                              Lo spin S = Iω si conserva senza coppie esterne.
+
+
+
+
+Lo spin si conserva nel vuoto in assenza di coppie esterne.
+                                                                         MODELLO DA VERIFICARE
+
+
+APPENDICE
+
+
+Distribuzione dei quadrimomenti
+                                               Corrente N^μ e tensore energia-impulso T^μν
+                                               come momenti di f.
+                                               L'applicazione al pallone è un modello.
+
+
+
+
+Primo e secondo momento della distribuzione.
+                                                                                                   MODELLO DA VERIFICARE
+
+
+APPENDICE
+
+
+Dinamica collettiva
+                                                                       Coordinate XYZ dei giocatori e traiettorie.
+                                                                       Il baricentro della squadra come riferimento
+                                                                       dinamico.
+
+
+
+
+Coordinate dei giocatori, traiettorie 3D e baricentro della squadra.
+                                                                                           MODELLO DA VERIFICARE
+
+
+APPENDICE
+
+
+Sintesi del percorso
+                                                             Meccanica e relatività ristretta sono risultati
+                                                             consolidati.
+                                                             I modelli del fluido e i rapporti con le ipotesi restano
+                                                             da verificare.
+
+
+
+
+Dal moto del pallone alla fisica dei fluidi relativistici.
+

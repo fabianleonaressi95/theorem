@@ -1,0 +1,84 @@
+{
+  "structure": "T = F_2^3 with + and d_H; Q6 = T x T",
+  "groups": {
+    "Aut_additive_GL32": {
+      "order": 168,
+      "elements": "168"
+    },
+    "Aut_hamming_B3": {
+      "order": 48,
+      "elements": "48 affine cube isometries v->Pv+t"
+    },
+    "Aut_enriched_S3": {
+      "order": 6,
+      "elements": "6 = permutation matrices; linear AND weight-preserving"
+    }
+  },
+  "intersection_check": {
+    "GL32_preserving_hamming": 6,
+    "claim": "GL(3,2) n B3 = S3 (order 6)",
+    "verified": true
+  },
+  "orbits_on_T": {
+    "GL32": [
+      1,
+      7
+    ],
+    "B3": [
+      8
+    ],
+    "S3": [
+      1,
+      1,
+      3,
+      3
+    ]
+  },
+  "orbits_on_TxT_product": {
+    "GL32_x_GL32": [
+      1,
+      7,
+      7,
+      49
+    ],
+    "B3_x_B3": [
+      64
+    ],
+    "S3_x_S3": [
+      1,
+      1,
+      1,
+      1,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  "deviation_partition_1_7_7_49": {
+    "preserved_by_GL32_diagonal": true,
+    "preserved_by_S3_diagonal": true,
+    "preserved_by_GL32_x_GL32_independent": true,
+    "preserved_by_B3_affine_on_one_factor": "6/48",
+    "swap_LR_preserves_partition": true,
+    "swap_LR_blockwise_invariant": false,
+    "swap_note": "swap exchanges the two 7-blocks: preserves the partition up to relabeling, fixes only the 1- and 49-blocks setwise",
+    "note": "linear maps fix 0 hence preserve deviation blocks; affine translations move the reference and break the combinatorial partition"
+  },
+  "common_invariants_of_S3": {
+    "on_7_deviants": "Hamming weight partition 3+3+1 AND Fano lines preserved setwise (S3 < GL(3,2))",
+    "interpretation": "S3 is the largest subgroup preserving BOTH the metric and the incidence structure -- the 'diagonal' symmetry"
+  },
+  "verdict": {
+    "enriched_automorphism_group": "S3 of order 6",
+    "reading": "Q6 as (T,+,d_H) has only S3 as exact automorphism; GL(3,2) and B3 are the two partial symmetry groups of the two structures. The layered theory is forced: no single larger group preserves everything."
+  }
+}

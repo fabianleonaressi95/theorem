@@ -1,0 +1,42 @@
+name: Csaszar torus exact Lefschetz witness
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/audits/q6_torus_lefschetz_exact_witness.py"
+      - ".github/workflows/q6-torus-lefschetz-exact-witness.yml"
+  push:
+    branches: [main, "research/**"]
+    paths:
+      - "scripts/audits/q6_torus_lefschetz_exact_witness.py"
+      - ".github/workflows/q6-torus-lefschetz-exact-witness.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-rational-witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install SymPy
+        run: python -m pip install sympy
+      - name: Compute exact Artinian quotient, interior socle and Lefschetz witness
+        run: python scripts/audits/q6_torus_lefschetz_exact_witness.py | tee q6-torus-lefschetz-exact-witness.txt
+      - name: Validate JSON certificate
+        run: python -m json.tool audits/Q6_TORUS_LEFSCHETZ_EXACT_WITNESS.json > /dev/null
+      - name: Upload exact certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-torus-lefschetz-exact-rational-witness
+          path: |
+            q6-torus-lefschetz-exact-witness.txt
+            audits/Q6_TORUS_LEFSCHETZ_EXACT_WITNESS.json
+          if-no-files-found: error
+          retention-days: 30

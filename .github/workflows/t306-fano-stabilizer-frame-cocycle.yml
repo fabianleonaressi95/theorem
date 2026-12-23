@@ -1,0 +1,21 @@
+name: T306 Fano stabilizer frame cocycle
+on:
+  pull_request:
+    paths:
+      - "scripts/audit_t306_fano_stabilizer_frame_cocycle.py"
+      - "tests/test_t306_fano_stabilizer_frame_cocycle.py"
+      - "research/T306_FANO_STABILIZER_FRAME_COCYCLE.md"
+      - ".github/workflows/t306-fano-stabilizer-frame-cocycle.yml"
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact local stabilizer and cocycle audit
+        run: python scripts/audit_t306_fano_stabilizer_frame_cocycle.py
+      - name: Unit tests
+        run: python -m unittest tests.test_t306_fano_stabilizer_frame_cocycle -v

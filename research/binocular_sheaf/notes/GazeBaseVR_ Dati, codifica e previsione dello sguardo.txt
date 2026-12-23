@@ -1,0 +1,30 @@
+G azeBaseVR Dal laboratorio matematico
+alla sperimentazione concreta
+
+Dati reali di eye tracking, codifica Q6 e previsione
+
+Il dataset Codifica Q6 Risultati: previsione dello sguardo
+
+Due occhi, una rappresentazione congjunta
+
+ 
+   
+
+Persistenza Cambio Baseline
+| (stesso stato) (stato diverso) (marginale)
+>
+0,887 0,517 0,287
+o stati Accuratezza Accuratezza Accuratezza
+(63 occupati)
+e@@ 407 partecipanti unici O n
+TODD (502 subject-round) Ò DI
+© 5.020csv BS n MI(L,R) =
+> (2 sessioni x 5 task) È M 0,22bit
+i D Q6 gated
+I Intesritavenficata n (| +23 punti percentuali
+(MDS, SHA-256, CRC) ENSESNENZEZE nella previsione del cambiamento
+63/64 Ì 0,22 bit © Zi Risultato NUMERIC,
+stati visitati li informazione mutua &9 split per partecipante non validazione fisiologica
+
+Q6 contiene informazione predittiva reale sullo sguardo, soprattutto quando avviene un X
+

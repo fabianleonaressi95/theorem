@@ -1,0 +1,62 @@
+{
+  "reference": {
+    "fixation_point": [0.0, 0.0, 4.0],
+    "raw_eye_labels_at_F": [1, 1],
+    "relative_eye_labels_at_F": [0, 0],
+    "relabel_rule": "a_rel=(a_raw-a_F) mod 8; b_rel=(b_raw-b_F) mod 8"
+  },
+  "sample": {"seed": 31, "points": 20000},
+  "octants": {
+    "counts": {"0":2226,"1":2842,"2":2157,"3":2855,"4":2202,"5":2762,"6":2208,"7":2748},
+    "all_eight_occupied": true
+  },
+  "per_eye_octant_zone_contingencies": {
+    "left_eye": [
+      {"octant":0,"counts_by_relative_zone":{"0":90,"1":58,"2":161,"3":32,"4":353,"6":1465,"7":67},"distinct_zones":7},
+      {"octant":1,"counts_by_relative_zone":{"0":63,"2":584,"4":1144,"6":1051},"distinct_zones":4},
+      {"octant":2,"counts_by_relative_zone":{"0":75,"1":75,"2":59,"3":165,"4":30,"5":342,"6":1,"7":1410},"distinct_zones":8},
+      {"octant":3,"counts_by_relative_zone":{"1":59,"3":582,"5":1190,"7":1024},"distinct_zones":4},
+      {"octant":4,"counts_by_relative_zone":{"1":146,"3":382,"5":1639,"7":35},"distinct_zones":4},
+      {"octant":5,"counts_by_relative_zone":{"0":215,"1":590,"2":6,"3":1184,"5":494,"7":273},"distinct_zones":6},
+      {"octant":6,"counts_by_relative_zone":{"0":31,"2":140,"4":379,"6":1658},"distinct_zones":4},
+      {"octant":7,"counts_by_relative_zone":{"0":248,"1":200,"2":583,"3":16,"4":1190,"6":511},"distinct_zones":6}
+    ],
+    "right_eye": [
+      {"octant":0,"counts_by_relative_zone":{"0":25,"2":111,"4":406,"6":1684},"distinct_zones":4},
+      {"octant":1,"counts_by_relative_zone":{"0":313,"1":12,"2":600,"4":1220,"6":461,"7":236},"distinct_zones":6},
+      {"octant":2,"counts_by_relative_zone":{"1":22,"3":139,"5":361,"7":1635},"distinct_zones":4},
+      {"octant":3,"counts_by_relative_zone":{"0":202,"1":339,"2":10,"3":620,"5":1236,"7":448},"distinct_zones":6},
+      {"octant":4,"counts_by_relative_zone":{"0":72,"1":184,"2":61,"3":352,"4":30,"5":1411,"7":92},"distinct_zones":7},
+      {"octant":5,"counts_by_relative_zone":{"1":528,"3":1128,"5":1035,"7":71},"distinct_zones":4},
+      {"octant":6,"counts_by_relative_zone":{"0":91,"1":74,"2":184,"3":52,"4":369,"5":24,"6":1412,"7":2},"distinct_zones":8},
+      {"octant":7,"counts_by_relative_zone":{"0":69,"2":478,"4":1122,"6":1079},"distinct_zones":4}
+    ],
+    "information": [
+      {"mutual_information_bits":1.1595510380997718,"conditional_entropy_zone_given_octant_bits":1.648840761231102},
+      {"mutual_information_bits":1.1457601346448385,"conditional_entropy_zone_given_octant_bits":1.6551663179239178}
+    ]
+  },
+  "joint_q6_after_fixation_relabel": {
+    "states_reached":63,
+    "states_possible":64,
+    "missing_states":[[5,6]],
+    "surjective_on_sample":false,
+    "sample_counts_by_ANOVA_sector":{"reference_1":89,"left_only_7":683,"right_only_7":633,"mixed_49":18595}
+  },
+  "octant_to_pair_relation": {
+    "0":{"distinct_q6_pairs":20,"top_pairs":[[[6,6],1456],[[4,4],216],[[4,6],137],[[2,4],90],[[2,2],42],[[0,2],35],[[0,4],30],[[2,6],29],[[1,6],24],[[7,2],23]]},
+    "1":{"distinct_q6_pairs":11,"top_pairs":[[[4,4],630],[[6,4],590],[[4,2],483],[[6,6],461],[[2,0],254],[[2,7],201],[[2,2],117],[[0,7],35],[[4,0],31],[[0,0],28]]},
+    "2":{"distinct_q6_pairs":21,"top_pairs":[[[7,7],1408],[[5,5],192],[[5,7],150],[[3,5],84],[[3,3],52],[[0,3],34],[[1,3],31],[[3,7],29],[[1,5],29],[[2,3],22]]},
+    "3":{"distinct_q6_pairs":11,"top_pairs":[[[5,5],660],[[7,5],576],[[5,3],491],[[7,7],448],[[3,1],271],[[3,0],172],[[3,3],129],[[5,1],39],[[1,0],30],[[1,1],29]]},
+    "4":{"distinct_q6_pairs":21,"top_pairs":[[[5,5],1404],[[3,3],208],[[5,3],143],[[3,1],88],[[1,1],60],[[1,7],43],[[5,1],36],[[3,2],31],[[1,0],26],[[3,7],19]]},
+    "5":{"distinct_q6_pairs":11,"top_pairs":[[[3,3],643],[[3,5],541],[[5,5],494],[[1,3],466],[[7,1],228],[[0,1],170],[[1,1],124],[[0,7],45],[[7,7],26],[[7,3],19]]},
+    "6":{"distinct_q6_pairs":21,"top_pairs":[[[6,6],1402],[[4,4],200],[[6,4],169],[[4,2],88],[[2,2],57],[[2,0],40],[[6,2],39],[[2,1],27],[[4,0],26],[[4,1],22]]},
+    "7":{"distinct_q6_pairs":11,"top_pairs":[[[4,4],622],[[4,6],568],[[6,6],511],[[2,4],471],[[0,2],191],[[1,2],159],[[2,2],112],[[1,0],41],[[0,4],29],[[0,0],28]]}
+  },
+  "conclusion": {
+    "fixation_origin_alignment":"EXACT: F maps to (0,0) after cyclic relabeling",
+    "octant_to_single_eye_zone":"NOT_FUNCTION: multiple ocular zones occur within each spatial octant",
+    "octant_to_q6_pair":"NOT_FUNCTION: multiple Q6 pairs occur within each spatial octant",
+    "interpretation":"the 1+7+7+49 split is a product-space decomposition relative to the fixation label; it is not an identification of the 7+7 labels with seven spatial octants"
+  }
+}

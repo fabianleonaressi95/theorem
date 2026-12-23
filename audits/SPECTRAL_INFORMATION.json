@@ -1,0 +1,51 @@
+{
+  "lambda_grid": [
+    380,
+    780,
+    81
+  ],
+  "sensitivities": "model LMS",
+  "metamerism": {
+    "cone_LMS_base": [
+      0.8864790962673135,
+      0.9083369359801102,
+      0.3731098748114825
+    ],
+    "cone_LMS_perturbed": [
+      0.8864790962673135,
+      0.9083369359801102,
+      0.3731098748114825
+    ],
+    "cone_diff_norm": 0.0,
+    "spectral_L2_diff": 2.4941454094026265,
+    "interpretation": "nonzero spectral difference with ~zero cone difference = metamer pair"
+  },
+  "cone_projection": {
+    "input_dim_lambda": 81,
+    "output_dim": 3,
+    "rank": 3,
+    "spectral_dof_surviving": "3/81 = 3.7%",
+    "metameric_nullity": 78
+  },
+  "discriminability": {
+    "mean_mahalanobis_d2_cone_space": 7.106978904637193
+  },
+  "stage_losses": {
+    "light_to_cones": "81 lambda bins -> 3 cone dims; metameric nullspace dim 78",
+    "cones_to_images": "spectral info fully collapsed; only geometry survives",
+    "images_to_fusion": "binocular spectral diff lost if eyes share spectrum (they do for distant sources)",
+    "images_to_Q6": "3 bits/eye; zone-rule dependent",
+    "total": "Q6 preserves GEOMETRIC/deviation info, NOT spectral info -- spectra are invisible beyond cone space"
+  },
+  "ideal_observer": {
+    "spectral_fisher_info_cone_space": 0.10059839671782725,
+    "note": "ideal observer can discriminate spectra ONLY through 3-dim cone space; metamers are fundamentally indistinguishable",
+    "status": "Geisler framework applied: information budget quantified; Q6 downstream of cones inherits only geometric information"
+  },
+  "verdict": {
+    "metamerism_demonstrated": true,
+    "spectral_survival": "3/81 dims",
+    "Q6_carries": "geometric/disparity info only; spectral content truncated at cones",
+    "status": "spectral->Q6 chain audited; metamerism is structural, not a defect; ideal observer bounds discrimination"
+  }
+}

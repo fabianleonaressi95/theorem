@@ -1,0 +1,185 @@
+{
+  "gl32_order": 168,
+  "conjugacy_classes": [
+    {
+      "size": 1,
+      "element_order": 1,
+      "fix_on_T": 8
+    },
+    {
+      "size": 21,
+      "element_order": 2,
+      "fix_on_T": 4
+    },
+    {
+      "size": 56,
+      "element_order": 3,
+      "fix_on_T": 2
+    },
+    {
+      "size": 42,
+      "element_order": 4,
+      "fix_on_T": 2
+    },
+    {
+      "size": 24,
+      "element_order": 7,
+      "fix_on_T": 1
+    },
+    {
+      "size": 24,
+      "element_order": 7,
+      "fix_on_T": 1
+    }
+  ],
+  "character_table_GL32": {
+    "classes": [
+      "1A",
+      "2A",
+      "3A",
+      "4A",
+      "7A",
+      "7B"
+    ],
+    "irreps": {
+      "1": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "3": [
+        "3",
+        "-1",
+        "0",
+        "1",
+        "(-0.5+1.3228756555322954j)",
+        "(-0.5-1.3228756555322954j)"
+      ],
+      "3b": [
+        "3",
+        "-1",
+        "0",
+        "1",
+        "(-0.5-1.3228756555322954j)",
+        "(-0.5+1.3228756555322954j)"
+      ],
+      "6": [
+        "6",
+        "2",
+        "0",
+        "0",
+        "-1",
+        "-1"
+      ],
+      "7": [
+        "7",
+        "-1",
+        "1",
+        "-1",
+        "0",
+        "0"
+      ],
+      "8": [
+        "8",
+        "0",
+        "-1",
+        "0",
+        "1",
+        "1"
+      ]
+    },
+    "orthogonality_selfcheck": "PASS"
+  },
+  "actions": {
+    "A0_Z2cube_regular_per_factor": {
+      "group": "Z2^3 x Z2^3 (order 64), regular on T x T",
+      "orbitals_on_64pts": 64.0,
+      "decomposition": "64 one-dimensional characters; swap L<->R pairs (a,b)<->(b,a): 8 diagonal chars fixed, 28 pairs induce 2-dim orbit reps"
+    },
+    "A1_GL32_on_F2cube": {
+      "group": "GL(3,2) = PSL(2,7), order 168, fixes ref 0",
+      "orbitals_on_T": 5.0,
+      "C_T_decomposition": {
+        "1": 2.0,
+        "6": 1.0
+      },
+      "C_T_dim_check": "2*1 + 1*6 = 8"
+    },
+    "A2_product_independent": {
+      "group": "GL(3,2) x GL(3,2), order 28224",
+      "orbitals_on_64pts": 25.0,
+      "decomposition": {
+        "(1,1)": {
+          "mult": 4.0,
+          "dim": 1
+        },
+        "(1,6)": {
+          "mult": 2.0,
+          "dim": 6
+        },
+        "(6,1)": {
+          "mult": 2.0,
+          "dim": 6
+        },
+        "(6,6)": {
+          "mult": 1.0,
+          "dim": 36
+        }
+      },
+      "dim_check": 64.0,
+      "note": "4 + 12 + 12 + 36 = 64: same numbers as the S7xS7 auxiliary model, different irreps"
+    },
+    "A3_diagonal_simultaneous": {
+      "group": "GL(3,2) diagonal in both factors, order 168",
+      "orbitals_on_64pts": 66.0,
+      "decomposition_C_T_tensor_C_T": {
+        "1": 5.0,
+        "6": 6.0,
+        "7": 1.0,
+        "8": 2.0
+      },
+      "decomposition_V6_tensor_V6": {
+        "1": 1.0,
+        "6": 2.0,
+        "7": 1.0,
+        "8": 2.0
+      },
+      "dim_check": 64.0
+    },
+    "A4_swap_LR": {
+      "group": "(GL(3,2) x GL(3,2)) .| Z2",
+      "effect": "exchanges the two 7-blocks; fuses the (V6,1) and (1,V6) isotypic components into swap-orbits; (V6,V6) splits into symmetric/antisymmetric parts"
+    },
+    "B3_certified_isometry": {
+      "group": "S4 x Z2, order 48 (exact isometry group of embedded carrier, T199)",
+      "source": "audits/Q6_SYMMETRY_REP.json",
+      "decomposition": "4*1+ + 4*1- + 2*2+ + 2*2- + 6*3+ + 2*3- + 2*3'+ + 6*3'-",
+      "dim_check": 64,
+      "note": "B3 has NO 7-dim irrep: the 7-blocks are invariant subspaces, not isotypic components"
+    },
+    "S7xS7_auxiliary": {
+      "group": "S7 x S7 (NOT a project action)",
+      "C7_decomposition": "1 + V6_standard",
+      "decomposition": "4*1 + 2*(V6,1) + 2*(1,V6) + (V6,V6)",
+      "dim_check": "4+12+12+36 = 64",
+      "status": "auxiliary model reproducing the pasted analysis; same dimensions as GL(3,2)xGL(3,2) but different groups/irreps"
+    }
+  },
+  "permutation_module_obstruction": {
+    "statement": "for ANY permutation action on the 7 non-reference states, u = sum e_i is fixed; each 7-sector contains a trivial subrep and is therefore reducible as a permutation module",
+    "verified_on_GL32": true,
+    "consequence": "1+7+7+49 cannot be a decomposition into irreducible PERMUTATION modules; irreducible readings need non-permutation actions"
+  },
+  "verdict": {
+    "partition_1_7_7_49": "EXACT as set partition (PR #1342)",
+    "irreducible_reading": "action-dependent; NO permutation action makes the 7-blocks irreducible",
+    "closest_natural_actions": [
+      "GL(3,2) on F2^3 (Fano plane on the 7 deviating states): C[T]=2*1+V6, product gives 4+12+12+36",
+      "B3=S4xZ2 certified isometry: no 7-dim irreps at all"
+    ],
+    "open": "which action (if any) the physics uses is NOT determined by the partition; needs a declared symmetry principle, not a fit"
+  }
+}

@@ -1,0 +1,23 @@
+name: T276-I C60-Q6 3-axis radial partition
+on:
+  push:
+    branches: [research/t276i-c60-q6-3axes-radial-partition]
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/audit_t276i_c60_q6_3axes_radial.py"
+      - "tests/test_t276i_c60_q6_3axes_radial.py"
+      - "research/T276I_C60_Q6_3AXES_RADIAL.md"
+      - ".github/workflows/t276i-c60-q6-3axes-radial.yml"
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact audit
+        run: python -m scripts.audit_t276i_c60_q6_3axes_radial
+      - name: Run unit tests
+        run: python -m unittest tests.test_t276i_c60_q6_3axes_radial -v

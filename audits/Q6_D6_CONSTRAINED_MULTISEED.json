@@ -1,0 +1,640 @@
+{
+  "epistemic_limits": {
+    "49_sector_mechanism": "NOT_ESTABLISHED",
+    "bootstrap_unit": "synthetic stimuli nested within five independently seeded datasets; this does not replace independent human participants",
+    "human_eye_tracking": "NOT_USED",
+    "neural_data": "NOT_USED",
+    "physiological_claim": "NOT_MADE",
+    "synthetic_only": true
+  },
+  "mean_shared_forman_frobenius_norm": 6.9277383745811605,
+  "mean_test_metrics_across_seeds": {
+    "direction_shared_12_parameter": {
+      "test_log_rmse": 0.16936756991622084,
+      "test_mean_absolute_relative_error": 0.11978840256911441,
+      "test_median_absolute_relative_error": 0.08385966788959795
+    },
+    "edgewise_learned_384_parameter": {
+      "test_log_rmse": 0.17056372622860727,
+      "test_mean_absolute_relative_error": 0.12180281947679894,
+      "test_median_absolute_relative_error": 0.08714168202068115
+    },
+    "ordinary_graph": {
+      "test_log_rmse": 0.16905737649004396,
+      "test_mean_absolute_relative_error": 0.11924040652358499,
+      "test_median_absolute_relative_error": 0.08336306151525429
+    },
+    "orthogonal_spherical_sheaf": {
+      "test_log_rmse": 0.16905343015479818,
+      "test_mean_absolute_relative_error": 0.11924573071939948,
+      "test_median_absolute_relative_error": 0.08338133659339719
+    }
+  },
+  "per_seed": [
+    {
+      "candidate_validation_log_rmse": [
+        {
+          "regularization": 2,
+          "validation_log_rmse": 0.15787880338949767
+        },
+        {
+          "regularization": 1,
+          "validation_log_rmse": 0.15792008796189574
+        },
+        {
+          "regularization": 0.5,
+          "validation_log_rmse": 0.157986911272279
+        },
+        {
+          "regularization": 0.2,
+          "validation_log_rmse": 0.15808754864712612
+        },
+        {
+          "regularization": 0.05,
+          "validation_log_rmse": 0.1581116340462536
+        }
+      ],
+      "metrics": {
+        "direction_shared_12_parameter": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.1751094209572695,
+          "test_mean_absolute_relative_error": 0.1216440205477592,
+          "test_median_absolute_relative_error": 0.08135599438728226,
+          "validation_log_rmse": 0.15787880338949767
+        },
+        "edgewise_learned_384_parameter": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.17662986520145274,
+          "test_mean_absolute_relative_error": 0.12340622978744521,
+          "test_median_absolute_relative_error": 0.08604360381736983,
+          "validation_log_rmse": 0.159883994483623
+        },
+        "ordinary_graph": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.17495153751087772,
+          "test_mean_absolute_relative_error": 0.12139138850070738,
+          "test_median_absolute_relative_error": 0.08190534861501458,
+          "validation_log_rmse": 0.15760481583826985
+        },
+        "orthogonal_spherical_sheaf": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.17494771193870295,
+          "test_mean_absolute_relative_error": 0.12139312891486145,
+          "test_median_absolute_relative_error": 0.08190027681155498,
+          "validation_log_rmse": 0.15760219671549272
+        }
+      },
+      "operator": {
+        "bochner_min_eigenvalue": -7.859665769012557e-15,
+        "decomposition_reconstruction_error": 0,
+        "direction_t_values": [
+          [
+            0.006558000874804348,
+            0.002362065508227762
+          ],
+          [
+            -0.046596022200732,
+            -0.07466139553887158
+          ],
+          [
+            -0.051484104888273874,
+            -0.05628631805413242
+          ],
+          [
+            0.006846501958994333,
+            0.003373124767141189
+          ],
+          [
+            -0.04493436272102769,
+            -0.07422196603118913
+          ],
+          [
+            -0.050548390936451304,
+            -0.05589207157282833
+          ]
+        ],
+        "edgewise_reference_filter_tau": 0.06394025335796329,
+        "forman_frobenius_norm": 2.6422123639437554,
+        "forman_nonzero_vertex_blocks": 64,
+        "gain_max": 1.0746613955388715,
+        "gain_min": 0.9253386044611284,
+        "laplacian_max_eigenvalue": 12.034784509628606,
+        "laplacian_min_eigenvalue": 6.977305959295603e-15,
+        "parameter_count": 12,
+        "shared_filter_tau": 0.07478322518196664
+      },
+      "sector_49_training_mass_fraction": 0.7841637261820749,
+      "seed": 20261215,
+      "selected_shared_regularization": 2,
+      "selected_validation_log_rmse": 0.15787880338949767,
+      "split_sizes": {
+        "test": 305,
+        "train": 1417,
+        "validation": 303
+      },
+      "stimuli_skipped": 0,
+      "stimuli_used": 2025,
+      "training_states_observed": 58,
+      "training_states_unobserved": 6
+    },
+    {
+      "candidate_validation_log_rmse": [
+        {
+          "regularization": 0.05,
+          "validation_log_rmse": 0.1640521321229637
+        },
+        {
+          "regularization": 0.2,
+          "validation_log_rmse": 0.16413171929585763
+        },
+        {
+          "regularization": 0.5,
+          "validation_log_rmse": 0.1642001679559672
+        },
+        {
+          "regularization": 1,
+          "validation_log_rmse": 0.16424086907368185
+        },
+        {
+          "regularization": 2,
+          "validation_log_rmse": 0.16428744650498794
+        }
+      ],
+      "metrics": {
+        "direction_shared_12_parameter": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.1717925444208376,
+          "test_mean_absolute_relative_error": 0.11879121251248832,
+          "test_median_absolute_relative_error": 0.07863799045681698,
+          "validation_log_rmse": 0.1640521321229637
+        },
+        "edgewise_learned_384_parameter": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.1736295567760037,
+          "test_mean_absolute_relative_error": 0.12126218617349044,
+          "test_median_absolute_relative_error": 0.08878422012139428,
+          "validation_log_rmse": 0.16742165777824902
+        },
+        "ordinary_graph": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.17138347304230628,
+          "test_mean_absolute_relative_error": 0.11804602218203758,
+          "test_median_absolute_relative_error": 0.07793127081623365,
+          "validation_log_rmse": 0.16398846647163007
+        },
+        "orthogonal_spherical_sheaf": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.17137759230723562,
+          "test_mean_absolute_relative_error": 0.11804430807551337,
+          "test_median_absolute_relative_error": 0.07793831724477117,
+          "validation_log_rmse": 0.16398698899466807
+        }
+      },
+      "operator": {
+        "bochner_min_eigenvalue": -4.884981308350689e-15,
+        "decomposition_reconstruction_error": 0,
+        "direction_t_values": [
+          [
+            0.011797419203445791,
+            -0.016750060029002034
+          ],
+          [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ],
+          [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ],
+          [
+            0.018083984350996174,
+            -0.008591646626715743
+          ],
+          [
+            -0.1984577161352996,
+            -0.19999999999999996
+          ],
+          [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ]
+        ],
+        "edgewise_reference_filter_tau": 0.06400780044703225,
+        "forman_frobenius_norm": 9.751762306669294,
+        "forman_nonzero_vertex_blocks": 64,
+        "gain_max": 1.2,
+        "gain_min": 0.8,
+        "laplacian_max_eigenvalue": 12.320708761805466,
+        "laplacian_min_eigenvalue": 1.7347233998862195e-15,
+        "parameter_count": 12,
+        "shared_filter_tau": 0.07304774566135551
+      },
+      "sector_49_training_mass_fraction": 0.7894001411432604,
+      "seed": 20261216,
+      "selected_shared_regularization": 0.05,
+      "selected_validation_log_rmse": 0.1640521321229637,
+      "split_sizes": {
+        "test": 305,
+        "train": 1417,
+        "validation": 303
+      },
+      "stimuli_skipped": 0,
+      "stimuli_used": 2025,
+      "training_states_observed": 59,
+      "training_states_unobserved": 5
+    },
+    {
+      "candidate_validation_log_rmse": [
+        {
+          "regularization": 0.05,
+          "validation_log_rmse": 0.18159810119994624
+        },
+        {
+          "regularization": 0.2,
+          "validation_log_rmse": 0.18160485715099475
+        },
+        {
+          "regularization": 0.5,
+          "validation_log_rmse": 0.18161078499874453
+        },
+        {
+          "regularization": 1,
+          "validation_log_rmse": 0.18161465083396355
+        },
+        {
+          "regularization": 2,
+          "validation_log_rmse": 0.18162629289223126
+        }
+      ],
+      "metrics": {
+        "direction_shared_12_parameter": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.15970818251157992,
+          "test_mean_absolute_relative_error": 0.11714462748308334,
+          "test_median_absolute_relative_error": 0.08765873912362195,
+          "validation_log_rmse": 0.18159810119994624
+        },
+        "edgewise_learned_384_parameter": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.1611739341514085,
+          "test_mean_absolute_relative_error": 0.11814719759225523,
+          "test_median_absolute_relative_error": 0.08658890558168371,
+          "validation_log_rmse": 0.18292991922004312
+        },
+        "ordinary_graph": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.1592347976657118,
+          "test_mean_absolute_relative_error": 0.11627719361689663,
+          "test_median_absolute_relative_error": 0.0872631211362268,
+          "validation_log_rmse": 0.18150660212370792
+        },
+        "orthogonal_spherical_sheaf": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.15922703373903102,
+          "test_mean_absolute_relative_error": 0.11628248505328685,
+          "test_median_absolute_relative_error": 0.08732518420513045,
+          "validation_log_rmse": 0.18149970757207126
+        }
+      },
+      "operator": {
+        "bochner_min_eigenvalue": 5.851764385556013e-15,
+        "decomposition_reconstruction_error": 0,
+        "direction_t_values": [
+          [
+            0.012183977614866004,
+            -0.01776887215486861
+          ],
+          [
+            -0.19438868636199041,
+            -0.19999999999999996
+          ],
+          [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ],
+          [
+            0.011903948637478345,
+            -0.031628084239809784
+          ],
+          [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ],
+          [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ]
+        ],
+        "edgewise_reference_filter_tau": 0.06337689038670237,
+        "forman_frobenius_norm": 9.737737644431236,
+        "forman_nonzero_vertex_blocks": 64,
+        "gain_max": 1.2,
+        "gain_min": 0.8,
+        "laplacian_max_eigenvalue": 12.322632137060685,
+        "laplacian_min_eigenvalue": -5.1041527775186485e-15,
+        "parameter_count": 12,
+        "shared_filter_tau": 0.07303634402046484
+      },
+      "sector_49_training_mass_fraction": 0.7821383203952011,
+      "seed": 20261217,
+      "selected_shared_regularization": 0.05,
+      "selected_validation_log_rmse": 0.18159810119994624,
+      "split_sizes": {
+        "test": 305,
+        "train": 1417,
+        "validation": 303
+      },
+      "stimuli_skipped": 0,
+      "stimuli_used": 2025,
+      "training_states_observed": 59,
+      "training_states_unobserved": 5
+    },
+    {
+      "candidate_validation_log_rmse": [
+        {
+          "regularization": 2,
+          "validation_log_rmse": 0.16173014433028204
+        },
+        {
+          "regularization": 1,
+          "validation_log_rmse": 0.1617664670108028
+        },
+        {
+          "regularization": 0.5,
+          "validation_log_rmse": 0.1618403670198487
+        },
+        {
+          "regularization": 0.2,
+          "validation_log_rmse": 0.16187253564021212
+        },
+        {
+          "regularization": 0.05,
+          "validation_log_rmse": 0.1618813718571954
+        }
+      ],
+      "metrics": {
+        "direction_shared_12_parameter": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.17232506317559595,
+          "test_mean_absolute_relative_error": 0.12252295163988831,
+          "test_median_absolute_relative_error": 0.08784430165816264,
+          "validation_log_rmse": 0.16173014433028204
+        },
+        "edgewise_learned_384_parameter": {
+          "selected_ridge_alpha": 0.0001,
+          "test_log_rmse": 0.17258726649849165,
+          "test_mean_absolute_relative_error": 0.12630632269530367,
+          "test_median_absolute_relative_error": 0.09093846351185363,
+          "validation_log_rmse": 0.16460641780218765
+        },
+        "ordinary_graph": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.17211018585454044,
+          "test_mean_absolute_relative_error": 0.12220011717577302,
+          "test_median_absolute_relative_error": 0.0862952900927608,
+          "validation_log_rmse": 0.16121037997214638
+        },
+        "orthogonal_spherical_sheaf": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.17210777633843022,
+          "test_mean_absolute_relative_error": 0.1222102008354071,
+          "test_median_absolute_relative_error": 0.08633053314160408,
+          "validation_log_rmse": 0.16119508645543015
+        }
+      },
+      "operator": {
+        "bochner_min_eigenvalue": -7.218392854555932e-15,
+        "decomposition_reconstruction_error": 0,
+        "direction_t_values": [
+          [
+            -0.00062808429376493,
+            -0.0011611361917607255
+          ],
+          [
+            -0.047720547547519254,
+            -0.07850297909825565
+          ],
+          [
+            -0.05820260110008196,
+            -0.06431126679903393
+          ],
+          [
+            -0.0009800934385748028,
+            -0.0009183574347856882
+          ],
+          [
+            -0.04574260620362297,
+            -0.07481589156516039
+          ],
+          [
+            -0.05391682229418948,
+            -0.06335651655054453
+          ]
+        ],
+        "edgewise_reference_filter_tau": 0.06405942290776392,
+        "forman_frobenius_norm": 2.821092070950647,
+        "forman_nonzero_vertex_blocks": 64,
+        "gain_max": 1.0785029790982557,
+        "gain_min": 0.9214970209017443,
+        "laplacian_max_eigenvalue": 12.039824628404682,
+        "laplacian_min_eigenvalue": -4.010680678517961e-15,
+        "parameter_count": 12,
+        "shared_filter_tau": 0.07475191938233847
+      },
+      "sector_49_training_mass_fraction": 0.7722371206774876,
+      "seed": 20261218,
+      "selected_shared_regularization": 2,
+      "selected_validation_log_rmse": 0.16173014433028204,
+      "split_sizes": {
+        "test": 305,
+        "train": 1417,
+        "validation": 303
+      },
+      "stimuli_skipped": 0,
+      "stimuli_used": 2025,
+      "training_states_observed": 58,
+      "training_states_unobserved": 6
+    },
+    {
+      "candidate_validation_log_rmse": [
+        {
+          "regularization": 0.05,
+          "validation_log_rmse": 0.1862647120702077
+        },
+        {
+          "regularization": 0.5,
+          "validation_log_rmse": 0.18628797149369522
+        },
+        {
+          "regularization": 1,
+          "validation_log_rmse": 0.1862901726125772
+        },
+        {
+          "regularization": 0.2,
+          "validation_log_rmse": 0.18629263747360753
+        },
+        {
+          "regularization": 2,
+          "validation_log_rmse": 0.1863023059627132
+        }
+      ],
+      "metrics": {
+        "direction_shared_12_parameter": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.1679026385158212,
+          "test_mean_absolute_relative_error": 0.11883920066235289,
+          "test_median_absolute_relative_error": 0.08380131382210587,
+          "validation_log_rmse": 0.1862647120702077
+        },
+        "edgewise_learned_384_parameter": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.16879800851567978,
+          "test_mean_absolute_relative_error": 0.11989216113550018,
+          "test_median_absolute_relative_error": 0.0833532170711043,
+          "validation_log_rmse": 0.18703069426189453
+        },
+        "ordinary_graph": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.16760688837678367,
+          "test_mean_absolute_relative_error": 0.11828731114251036,
+          "test_median_absolute_relative_error": 0.08342027691603567,
+          "validation_log_rmse": 0.1862384968745282
+        },
+        "orthogonal_spherical_sheaf": {
+          "selected_ridge_alpha": 0.01,
+          "test_log_rmse": 0.16760703645059113,
+          "test_mean_absolute_relative_error": 0.11829853071792863,
+          "test_median_absolute_relative_error": 0.08341237156392523,
+          "validation_log_rmse": 0.1862370636222407
+        }
+      },
+      "operator": {
+        "bochner_min_eigenvalue": 2.7478019859472624e-15,
+        "decomposition_reconstruction_error": 0,
+        "direction_t_values": [
+          [
+            -0.0059776127969402015,
+            -0.008514140521948266
+          ],
+          [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ],
+          [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ],
+          [
+            -0.003817114409967015,
+            -0.008424070434288833
+          ],
+          [
+            -0.19029608081260413,
+            -0.19999999999999996
+          ],
+          [
+            -0.19999999999999996,
+            -0.19999999999999996
+          ]
+        ],
+        "edgewise_reference_filter_tau": 0.06409631113577674,
+        "forman_frobenius_norm": 9.685887486910868,
+        "forman_nonzero_vertex_blocks": 64,
+        "gain_max": 1.2,
+        "gain_min": 0.8,
+        "laplacian_max_eigenvalue": 12.320286911103025,
+        "laplacian_min_eigenvalue": -4.155129279145699e-15,
+        "parameter_count": 12,
+        "shared_filter_tau": 0.07305024684034925
+      },
+      "sector_49_training_mass_fraction": 0.7762738179251941,
+      "seed": 20261219,
+      "selected_shared_regularization": 0.05,
+      "selected_validation_log_rmse": 0.1862647120702077,
+      "split_sizes": {
+        "test": 305,
+        "train": 1417,
+        "validation": 303
+      },
+      "stimuli_skipped": 0,
+      "stimuli_used": 2025,
+      "training_states_observed": 58,
+      "training_states_unobserved": 6
+    }
+  ],
+  "protocol": {
+    "bootstrap": "hierarchical paired bootstrap over seeds and held-out stimuli",
+    "max_gain_deviation": 0.2,
+    "noise_sigma_rad": 0.05,
+    "observations_per_stimulus": 100,
+    "readout": "same validation-selected ridge protocol as base D6 audit",
+    "regularization_grid": [
+      0.05,
+      0.2,
+      0.5,
+      1,
+      2
+    ],
+    "regularization_selection": "validation log-RMSE only",
+    "restriction_fit": "training only",
+    "seeds": [
+      20261215,
+      20261216,
+      20261217,
+      20261218,
+      20261219
+    ],
+    "shared_parameterization": "six direction classes, two diagonal stalk coordinates per class; 12 total parameters",
+    "split": "70/15/15 by stimulus, independently permuted for each seed",
+    "stimuli_per_seed": 2025,
+    "symmetric_gauge": "A_e=diag(1+t_k), B_e=diag(1-t_k)"
+  },
+  "q6": {
+    "edges": 192,
+    "partition": [
+      1,
+      7,
+      7,
+      49
+    ],
+    "vertices": 64
+  },
+  "scope": "D6 binocular synthetic observations -> Q6 local tangent features -> learned sheaf diffusion -> depth ridge readout",
+  "selected_regularization_by_seed": [
+    2,
+    0.05,
+    0.05,
+    2,
+    0.05
+  ],
+  "shared_minus_reference_relative_error": {
+    "edgewise": {
+      "bootstrap_replicates": 4000,
+      "hierarchical_bootstrap_95_percentile_CI": [
+        -0.003311737300654769,
+        -0.0009783793097922957
+      ],
+      "mean_shared_minus_reference_relative_error": -0.0020144169076845323,
+      "resampling": "seeds with replacement, then test stimuli within each sampled seed"
+    },
+    "graph": {
+      "bootstrap_replicates": 4000,
+      "hierarchical_bootstrap_95_percentile_CI": [
+        0.00031878582241156233,
+        0.0008015481617864923
+      ],
+      "mean_shared_minus_reference_relative_error": 0.0005479960455294097,
+      "resampling": "seeds with replacement, then test stimuli within each sampled seed"
+    },
+    "spherical": {
+      "bootstrap_replicates": 4000,
+      "hierarchical_bootstrap_95_percentile_CI": [
+        0.00030697474604598243,
+        0.0008005878658216675
+      ],
+      "mean_shared_minus_reference_relative_error": 0.0005426718497149299,
+      "resampling": "seeds with replacement, then test stimuli within each sampled seed"
+    }
+  },
+  "status": "NUMERIC_FIVE_SEED_SYNTHETIC_BENCHMARK"
+}

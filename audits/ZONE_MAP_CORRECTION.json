@@ -1,0 +1,70 @@
+{
+  "map_fix": {
+    "old": "idx=(zh%4)*2+v collapsed 4 bands->2",
+    "new": "idx=band*2+v_sign, band in 0..3 -> ALL bands kept",
+    "bits": "(band_hi,band_lo,v_sign) = F_2^3",
+    "band_edges": [
+      0.16835871803629107,
+      0.32732595961597327,
+      0.533915971298763
+    ]
+  },
+  "bijection": {
+    "zone_to_idx": "8 zones -> 8 indices, bijective",
+    "idx_to_F23": "idx bits ARE the F_2^3 coords",
+    "bands_preserved": 4
+  },
+  "binocular_states": {
+    "n_samples": 6000,
+    "distinct_states_reached": 32,
+    "max_possible": 64,
+    "off_diagonal_fraction": 0.35133333333333333,
+    "note": "per-eye zones now independent -> off-diagonal pairs (a,b) a!=b reachable; previous zL=zR only saw diagonal",
+    "sector_histogram": {
+      "49": 5014,
+      "7_L": 239,
+      "1": 537,
+      "7_R": 210
+    },
+    "sector_dims_by_construction": {
+      "1": 1,
+      "7_L": 7,
+      "7_R": 7,
+      "49": 49
+    },
+    "sector_dims_correct": {
+      "1": 1,
+      "7_L": 7,
+      "7_R": 7,
+      "49": 49
+    },
+    "dims_match": true
+  },
+  "mutual_information": {
+    "stimulus_space": "uniform (h,v) grid 25x17=425",
+    "noise_sigma": 0.05,
+    "obs_per_stim": 400,
+    "H_zone_bits": 2.9463247837327464,
+    "H_zone_given_stim_bits": 0.7651637628844818,
+    "I_stim_zone_bits": 2.181161020848265,
+    "note": "TRUE mutual information (was conditional entropy of single stimulus in #1383 -- corrected)",
+    "max_possible_bits": 3.0
+  },
+  "panum_check": {
+    "fusion_rates_by_eccentricity": {
+      "0-0.1": 0.08018327605956473,
+      "0.1-0.2": 0.07049891540130152,
+      "0.2-0.4": 0.036228023441662226,
+      "0.4-0.8": 0.05493863237872589
+    },
+    "monotone_decreasing": false,
+    "note": "reviewer was right: rates 8.5/7.2/3.9/5.4% are NOT monotone -- fusion model oversimplified; reported honestly as model-inconsistent"
+  },
+  "verdict": {
+    "map_bijective": "FIXED -- all 4 bands preserved",
+    "binocular": "FIXED -- off-diagonal states reachable",
+    "mutual_information": "FIXED -- true I(S;Z) computed",
+    "panum": "NOT monotone -- model needs revision",
+    "status": "correction audit complete; canonical map now geometrically honest"
+  }
+}

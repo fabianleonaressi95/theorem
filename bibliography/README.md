@@ -36,3 +36,7 @@ Stati: **VERIFICATA** (metadati controllati); **IDENTIFICATA** (titolo/autori re
 
 ## Regola
 Ogni voce deve riportare titolo, autori, anno, sede, DOI/URL, uso previsto nel progetto e stato di verifica. Una fonte citata non prova automaticamente il modello interno. Non inventare metadati mancanti.
+
+## Dossier D1–D6
+- [Bibliografia tematica D1–D6](SIX_LEVEL_D1_D6_BIBLIOGRAPHY.md): geometria, relatività, Maxwell/ottica, informazione e problemi inversi, visione binoculare/Panum, FEEC e filosofia.
+- [Quadro di ricerca D1–D6](../docs/research/SIX_LEVEL_GEOMETRIC_INFORMATIONAL_FRAMEWORK.md): formalizzazione, stati epistemici, collegamenti Q6 e programma di verifica.

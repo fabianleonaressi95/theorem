@@ -1,0 +1,260 @@
+{
+  "fibonacci_counts": {
+    "1": {
+      "count": 2,
+      "F_{L+2}": 3
+    },
+    "2": {
+      "count": 3,
+      "F_{L+2}": 5
+    },
+    "3": {
+      "count": 5,
+      "F_{L+2}": 8
+    },
+    "4": {
+      "count": 8,
+      "F_{L+2}": 13
+    },
+    "5": {
+      "count": 13,
+      "F_{L+2}": 21
+    },
+    "6": {
+      "count": 21,
+      "F_{L+2}": 34
+    },
+    "7": {
+      "count": 34,
+      "F_{L+2}": 55
+    },
+    "8": {
+      "count": 55,
+      "F_{L+2}": 89
+    }
+  },
+  "trigram_bijection": {
+    "valid_strings_L4": 8,
+    "values_covered": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "bijective_onto_0_7": true,
+    "tautology_warning": "V(s)=s by construction; phi_Z reduces to binary encoding 8a+b",
+    "map": {
+      "0": {
+        "string": "0000",
+        "value": 0
+      },
+      "1": {
+        "string": "1000",
+        "value": 1
+      },
+      "2": {
+        "string": "0100",
+        "value": 2
+      },
+      "3": {
+        "string": "0010",
+        "value": 3
+      },
+      "4": {
+        "string": "1010",
+        "value": 4
+      },
+      "5": {
+        "string": "0001",
+        "value": 5
+      },
+      "6": {
+        "string": "1001",
+        "value": 6
+      },
+      "7": {
+        "string": "0101",
+        "value": 7
+      }
+    }
+  },
+  "lex_variant": {
+    "V_prime_is_permutation": true,
+    "V_prime": {
+      "0": 0,
+      "1": 5,
+      "2": 3,
+      "3": 2,
+      "4": 7,
+      "5": 1,
+      "6": 6,
+      "7": 4
+    },
+    "note": "genuine relabeling; sector shadow persists (interval structure is a property of the product encoding 8f(a)+g(b), not of Zeckendorf)"
+  },
+  "phi_injective": true,
+  "sector_phi_values": {
+    "1": [
+      0
+    ],
+    "7_L": [
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56
+    ],
+    "7_R": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "49": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+    ]
+  },
+  "sector_sizes": {
+    "1": 1,
+    "7_L": 7,
+    "7_R": 7,
+    "49": 49
+  },
+  "zeckendorf_weight_by_sector": {
+    "1": {
+      "mean_weight": 0.0,
+      "min": 0,
+      "max": 0,
+      "weights_hist": {
+        "0": 1
+      }
+    },
+    "7_L": {
+      "mean_weight": 2.2857142857142856,
+      "min": 1,
+      "max": 3,
+      "weights_hist": {
+        "1": 1,
+        "2": 3,
+        "3": 3
+      }
+    },
+    "7_R": {
+      "mean_weight": 1.1428571428571428,
+      "min": 1,
+      "max": 2,
+      "weights_hist": {
+        "1": 6,
+        "2": 1
+      }
+    },
+    "49": {
+      "mean_weight": 2.122448979591837,
+      "min": 1,
+      "max": 4,
+      "weights_hist": {
+        "1": 8,
+        "2": 28,
+        "3": 12,
+        "4": 1
+      }
+    }
+  },
+  "tautology_check": "phi_Z(a,b)+1 == a*8+b+1 for all (a,b): the two 'encodings' are literally the same map",
+  "zeckendorf_weight_by_sector_binary_encoding": {
+    "1": {
+      "mean_weight": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    "7_L": {
+      "mean_weight": 2.2857142857142856,
+      "min": 1,
+      "max": 3
+    },
+    "7_R": {
+      "mean_weight": 1.1428571428571428,
+      "min": 1,
+      "max": 2
+    },
+    "49": {
+      "mean_weight": 2.122448979591837,
+      "min": 1,
+      "max": 4
+    }
+  },
+  "positional_sector_shadow": {
+    "rule": "under n = 8a+b: sector 1 -> {0}; 7_R -> {1..7}; 7_L -> {8,16,...,56} (multiples of 8); 49 -> non-multiples of 8 in 8..63",
+    "meaning": "the deviation partition has an exact arithmetic shadow in binary positional encoding: 'second factor at reference' <=> divisible by 8; 'first factor at reference' <=> n < 8",
+    "caveat": "property of ANY product encoding 8f(a)+g(b); not specific to Zeckendorf"
+  },
+  "xor_addition_obstruction": {
+    "additive_hits": 81,
+    "trials": 256
+  },
+  "verdict": {
+    "counting_match": "F_6 = 8 = |T| is EXACT (strings of length 4 without consecutive 1s); no Fibonacci number equals 64 so T x T admits no single-string Zeckendorf code",
+    "explicit_map": "injective maps T x T -> {0..63} exist trivially; the Zeckendorf-value labeling collapses to binary positional encoding (tautology)",
+    "real_finding": "positional sector shadow: under n=8a+b the deviation partition reads arithmetically -- b=0 iff 8|n, a=0 iff n<8. Exact but encoding-generic",
+    "zeckendorf_weight": "NOT a sector invariant (weights 1-4 spread across all sectors)",
+    "xor_obstruction": "F_2^3 XOR vs integer addition incompatible (partial hits only, no homomorphism possible: F_2^3 exponent 2 vs Z_64 exponent 64)",
+    "status": "M8: explicit injective map EXISTS (positional); a CANONICAL Zeckendorf-based coding respecting the group law or the sector partition non-trivially remains OPEN"
+  }
+}

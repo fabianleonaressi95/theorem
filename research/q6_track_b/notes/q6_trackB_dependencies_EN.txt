@@ -1,0 +1,280 @@
+Q6 Track B - Complete Dependency Map (RGS-PRISM unified note, 10 Dec 20
+
+  
+ 
+
+cond|tional / in progress 10 certify rical
+
+  
+
+ 
+
+ 
+
+      
+
+    
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+PART | - SETUP AND TRACK B THEOREMS PART Il - RGS-Q6 COEFFICIENTS (84) PARTS IV-V - ADÎPRA "S CHAIN A ICHES solid: implies - daslîed- Î  dotted red: open bridge
+( ) C \_ ( d
+Archived data (81) T197 - Cubical complex
+JA, JB E R{188x3}; Q_tangent € RA{192x188} 4.1 The two triplets (numerica!) {= (64,192,240,160,60,12,1)
+BI oriented edge-integration operator rKJA=3, rkJB=3, rk[JA]JB] = 6 B(2-skeleton) = (1,0,111)
+Y=B1 0 [JA|JB] = [YAIYB] € R*{192x6} |VATJB] = 1.80-16; |JATKOJB] = 5.76-16
+invariance defects = 6.9e-15, 8.0e-15 IT
+_ )
+_ ) Y
+\ ) ( \
+J Y
+Ta \ (A a Cr Y
+
+ 
+    
+
+#129(S1xS?)
+d=4, dimA=1, k=2, Ho only
+core |V|=448, |ÉI=576
+
+     
+
+ 
+
+     
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+    
+  
+
+ 
+
+ 
+
+   
+   
+   
+
+Thm 1 - Discrete representation Thm 3 - Survival of the six modes , ie invari denti
+rkYA=rkYB=3,rkY=6= two distinct, Y_r= L_r[JA|JB], Lr= p_{1,} rt E1B1Q ‘e. 5 sie Ce To rca nenti) A
+independent 3-dim subspaces of C' survive © rk Y_r= 6 © ker Y.r= {0} SI sa Za Gi 2-4] -----__
+reported spectra: A = (1/2, 3/5, 7/10), B= (4/5, 9/10, 1) 77 =n_
+a=1/10, tr D? = 1/50, dist(14,1B) = 1/10 (to certify) n > O ) =
+= 7
+=. 7 ui »
+DINAG ) 3 AT Cert Ho(A) = Cert H:(B)
+dat
+di
+4 ll ° ) sei
+Ta NIC ® (C
+G1 closed Ptr” G3 railway/meétro: (1) SDR (2) 2U_m regularity
+e" fanifold (3) terminal links (4) injectivity H_j (54-6)
+Thm 2 - Anisotropic Hodge energy » Thm 4 - Gram-Hodge equivalence . .
+G = YTM:Y = [[GA, CAB],[CABT, GB]] for every M_{1,r} > 0: 4.3 Subspace separation ( x ssical)
+rkY=6=G> 0; CAB=0 + Hodge-orthogonal Y_rTM_{1h,m} Yar> 0 rkYar=6 KOJA = JAKA, KOJB = JBKB, JATK&/B=0>
+
+ 
+
+ 
+
+V=imJA ® im JB, dimé N
+x,
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+  
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+  
+
+ 
+
+    
+
+ 
+
+ 
+
+ 
+
+ 
+
+L L )
+J J _ v ) ( D
+7 \ (C A QLT], A*(T) A2 B*= A*/Soc_int A4Thm 9.2
+
+=Q1Ti/(0) A*k(U) = A°K(A) IMd-2k}: Bk = BA{d-K}
+
+eative persi L
+
+Thm 6 - Quantitative persistence (tensor form) Thm 5 - FEEC energy excess )
+lower bound on deviators D_{A,1}, D_{B,r}: AG5= Y"(lm M_{1,0} h- MY max over GÎ6_ht A 0.99589, È 0.99687/ AB 0.98656
+genuine anisotropy # mere rank preservation CONDITIONAL: needs geometric and blocks [R_AB] = 0.31097, |R BAJ = 0.31163
+Proved under tensor hypotheses still to be made precise “PERC aQmPAtibility hypotheses Stablim XA) Stab(in xB} = Stab(im XAR) = dl} (numerical) 4
+N
+MI n 4 n li
+L \ Prefixes / métro (305 real prefixes): exacp'SDR of the complement (PR #1283);
+
+ 
+
+ 
+
+inputs to Thm 3-7 (Y_r, M_{11r}, A£(1,r}) come from G3 and p_{1,r}
+
+Y Î .
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+    
+
+ 
+
+  
+ 
+
+   
+
+     
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+      
+
+       
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+    
+
+ 
+
+>
+_
+Thm 7 - Persistence under prefix restriction Ì x Ta
+T_{s,M = G_{s,M-!K_{s,}, dev(T) = T - tr(7)/3-1 \ , *$ Generalised Hodge operator
+[dev T_{s,r}] = [dev T_{s,*}] - |dev(T_{s,r}-T_{s,*bI| =, I] G_s= Ys"M:Ys}M.s NS'A:Ys, T_s = GK, H_s = G%{-1/2}KG4{-1/2}
+Sufficient: |dev(A)] < [dev T_{s,*}] (proved; not necessary) > spec(HA) = (4.936.293, 5.884); spec(HB) = (5.298, 5.628, 5.897) — .
+N_AB = 0.04017dA{o be confused with spec KA, KE) AHK / Boolean matroid branch Permutohedral / Giesler bran
+7 N Ui,32@6 > Ug,e 3 I_A5 > A*(Be) Ms > f > R_Int,f > Kodaira-Spencgf/ Torelli
+di x Hilb =(1,57,302,302,57,1), deg D3 = 155 520 R_Int,f »* A*(Bs); R_Int,f -» B*y9) (OPEN;
+7 Bridge ©: A*(Be) > B*(M°) [OPEN] ‘exact obstruction in
+_ )
+/ _ )
+N
+Xx (C n
+GOAL (83, 87.3): inf over active r of |dev T_{s,r}|_F> 0 for s = A, B (uniform over the 305 prefixes) 4.7 Perturbation H' = H+E
+Sought chain: representation > linear independence > Hodge positivity > energy control > anisotropic persistence [dev H"] = [dev HI — |dev Ell Cubical 06 / FEEC / Weitzenbéck chain Other parallel laws
+(same structure as Thm 7 with T_{s,r}) ", T173 Hamming sectors R9*= @V_k T171 covariance-mediated response: dc/dt = I(t)g
+y T177 FEEC excess: Ex,f(1x) = E,c(x) + [Rx]? 1212 Hard Lefschetz on T“: W = ala2+a3a4+a526
+G_n=f_n(Ay) numerical n=2..5 [exact OPEN] 1238-7239 two-sheeted transfer,
+T242-T243: AV = A_conn + R [OPEN, 540 pairs] oriented genus-11 cover
+_ Î / \ J x
+(C n (C )
+S
+Three essential ingredients (the métro alone does NOT provide them) 4.8 Quantities to certify
+® uniform restriction estimates: lower bounds on 0_min(Y_{s,r}) ranke, i n iene
+® Hodge compatibility: control of G_{s,r}-! (restriction, transfer, M_{1,m) = A c CONSISTENCY TENSIONS
+iatori x i î if the rational spectra are certified (87.2)
+® deviatoric stability: |dev(T_{s,r}-T_{s,*})I| bounded uniformly in r ( id ) ® register 6.5: 3+3 interpretation REJECTED (dim E_low € {6,15}) vs Track B resting on two 348 sectors (JA, JB) > clarify
+® numerical spectra/leakage/stabilisers: 1/50 and 1/10 exact only if certified
+® Thm 5 conditional; Thm 6 hypotheses to be made precise ® Thm 7 needs |dev T_{s,*}I > 0: choose * to maximise it
+_ ) _ I )
+( \_ \ 2
+Cr NY Y
+( \
+\
+Part Il - Priority survey (preliminary)
+i Implemented audit (PR #1283, open, not merged; CI queved) invariant 2a?: classical - separation: Stewart-Sun
+scripts/audits/q6_track_b_anisotropic_prefix_transport.py > per prefix and sector: CERTIFIED_NONISOTROPIC / NOT_CERTIFIED / OPEN leakage: known - 016_h stabiliser: Licht (best candidate) NEXT STEPS (87.3-7.4): certify source matrices exactly - verify 016_h elements (stabiliser classification) -
+‘tests: small perturbations, isotropising perturbations, scalar energy shifts - register: UNIFIED_LAWS_REGISTER.md i e I bibliographic checks A, B, C - replay on the 305 prefixes with archives and actual Hodge matrices - uniform bound inf_r |dev T_{s,r}|> 0
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+

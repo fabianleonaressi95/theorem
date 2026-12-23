@@ -1,0 +1,85 @@
+{
+  "model": "cubical 6-cube = T_L x T_R, Q6 = F_2^3 x F_2^3",
+  "vertex_level": {
+    "U": {
+      "max_commutator": 0.0,
+      "per_sector": {
+        "1": 0.0,
+        "7_L": 0.0,
+        "7_R": 0.0,
+        "49": 0.0
+      },
+      "preserves": true
+    },
+    "D": {
+      "max_commutator": 2.793781717603963e-15,
+      "per_sector": {
+        "1": 5.072516540831925e-16,
+        "7_L": 1.4946190626693996e-15,
+        "7_R": 1.6537875057045006e-15,
+        "49": 2.793781717603963e-15
+      },
+      "preserves": true
+    },
+    "F": {
+      "max_commutator": 4.905881413112913e-15,
+      "per_sector": {
+        "1": 8.050163676360873e-16,
+        "7_L": 2.363841935472695e-15,
+        "7_R": 2.9466125506308334e-15,
+        "49": 4.905881413112913e-15
+      },
+      "preserves": true
+    },
+    "O": {
+      "max_commutator": 3.3941125496954245,
+      "per_sector": {
+        "1": 1.51566791800351e-15,
+        "7_L": 2.3999999999999972,
+        "7_R": 2.3999999999999986,
+        "49": 3.3941125496954245
+      },
+      "preserves": false
+    },
+    "R": {
+      "max_commutator": 3.5456391285187165,
+      "per_sector": {
+        "1": 7.165856912408805e-16,
+        "7_L": 2.4148158248534033,
+        "7_R": 2.5961936294738384,
+        "49": 3.5456391285187165
+      },
+      "preserves": false
+    },
+    "criterion": "sector preserved iff edge weights do not depend on the OTHER factor's coordinates (same-factor dependence OK)"
+  },
+  "edge_level_k1": {
+    "U": {
+      "max_commutator": 0.0,
+      "preserves": true
+    },
+    "D": {
+      "max_commutator": 1.5059797815742444e-15,
+      "preserves": true
+    },
+    "F": {
+      "max_commutator": 1.1644117316690922e-15,
+      "preserves": true
+    },
+    "O": {
+      "max_commutator": 1.630819315913467,
+      "preserves": false
+    },
+    "R": {
+      "max_commutator": 6.325893110791991,
+      "preserves": false
+    },
+    "criterion": "edge purity grading preserved under the same factor-respecting weight condition"
+  },
+  "verdict": {
+    "vertex": "ANOVA sectors {1,7L,7R,49} preserved iff weights avoid other-factor dependence -- see vertex_level table",
+    "edge": "purity grading {same,mixed}x{L,R} preserved under factor-respecting anisotropy -- see edge_level_k1 table",
+    "anisotropic_transport_theorem": "factor-structured anisotropy (weights constant on each factor's coordinates) transports the sector decomposition EXACTLY; generic position-dependent anisotropy leaks across sectors -- the transport defect is precisely the other-factor weight dependence",
+    "literature": "FEEC diagonal Hodge/Laplacian (Arnold-Falk-Winther); anisotropic diffusion tensors preserve product grading iff block-diagonal w.r.t. factors"
+  }
+}

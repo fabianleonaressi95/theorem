@@ -1,0 +1,48 @@
+name: Q6 antipodal 32-syndrome qubit isometry audit
+
+on:
+  push:
+    branches:
+      - research/q6-antipodal-qubit-isometry-v01
+    paths:
+      - 'scripts/audit_q6_antipodal_isometry.py'
+      - 'tests/test_q6_antipodal_isometry.py'
+  pull_request:
+    paths:
+      - 'scripts/audit_q6_antipodal_isometry.py'
+      - 'tests/test_q6_antipodal_isometry.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: q6-antipodal-isometry-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exact-isometry-audit:
+    name: Exact GF(2) syndrome-sector and isometry audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test runner
+        run: python -m pip install --upgrade pytest
+      - name: Run regression tests
+        run: python -m pytest -q tests/test_q6_antipodal_isometry.py
+      - name: Run exact audit and save JSON
+        run: |
+          mkdir -p audit-artifacts
+          python scripts/audit_q6_antipodal_isometry.py | tee audit-artifacts/q6-antipodal-qubit-isometry.json
+      - name: Upload audit result
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-antipodal-qubit-isometry
+          path: audit-artifacts/q6-antipodal-qubit-isometry.json
+          if-no-files-found: error

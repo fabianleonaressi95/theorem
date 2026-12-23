@@ -1,0 +1,22 @@
+name: T286 H3-Q6 exact spectral decomposition
+on:
+  push:
+    paths:
+      - "audits/t286_h3_q6_exact_spectral_decomposition.py"
+      - "tests/test_t286_h3_q6_exact_spectral_decomposition.py"
+      - ".github/workflows/t286-h3-q6-exact-spectral-decomposition.yml"
+  pull_request:
+    paths:
+      - "audits/t286_h3_q6_exact_spectral_decomposition.py"
+      - "tests/test_t286_h3_q6_exact_spectral_decomposition.py"
+jobs:
+  exact-spectral-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy
+      - run: python -m audits.t286_h3_q6_exact_spectral_decomposition
+      - run: python -m unittest tests.test_t286_h3_q6_exact_spectral_decomposition -v

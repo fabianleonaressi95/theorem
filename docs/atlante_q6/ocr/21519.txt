@@ -1,0 +1,334 @@
+TAVOLA D: LA MATRICE Q6 (8 x 8) E 1 64 ESAGRAMMI
+
+Spazio combinatorio a 6 bit: L (b,, bz, bs) x R (b4, bs, bg) = 64 configurazioni
+
+000
+
+001
+
+010
+
+on
+
+100
+
+101
+
+110
+
+111
+
+=
+
+—
+
+=
+
+—
+
+Kien
+
+Tui
+
+Chen
+
+Sun
+
+Kan
+
+Ken
+
+Kun
+
+AVVERTENZA SCIENTIFICA:
+
+000
+
+—
+
+Distinguere lo spazio combinatorio
+
+Kien
+
+o1b;
+
+teorico di 64 stati dalle
+
+000000
+
+Orbzbbbsbe
+
+oobsbybsbabe
+
+Oobsbsb sb
+
+onbabbebabs
+
+010; bb
+
+be
+
+000;5bibsbs
+
+configurazioni binoculari
+
+——
+
+==
+
+==
+
+=
+
+Ss
+
+effettivamente realizzabili
+
+(vincolate dalla geometria della
+
+001
+
+visione)
+
+Tui
+
+bybsbabe
+
+bbsbababs
+
+bsbsbabbs
+
+ibid: babe
+
+OOnbsbcbabe
+
+conb:bibsbs
+
+000bbsbebs
+
+COnby bebe bs
+
+=
+
+=
+
+=
+
+=
+
+Codifica:
+
+010
+
+Gbit = 2 gruppi di 3 bit.
+
+Li
+
+bbsbibsbibe
+
+orbsbabababs
+
+omabebabs
+
+otte
+
+omsbbsd,
+
+onsbybibsbs
+
+a10bsbibsbe
+
+1b pbibabs
+
+L= (by, ba, bs) per l'occhio sinistro,
+
+__
+
+=
+
+R = (by bs, bs) per locchio destro.
+
+=
+
+—
+
+==
+
+—
+
+==
+
+==
+
+=
+
+==
+
+==
+
+2° = 64 combinazioni
+
+011
+
+==
+
+Chen
+
+bibsbibabsbs
+
+Obsbsbibsbs
+
+Oribababeds
+
+onbbabads
+
+onsbsbdads
+
+Ortabybsbsbs
+
+Omnbsbebsbe
+
+Ombra
+
+Legenda:
+
+==
+
+—
+
+=
+
+==
+
+=
+
+=
+
+Sstato base
+
+100
+
+Sun
+
+bpsbsbibibs
+
+Oibbsb.babs
+
+Mbsbybabids
+
+1Obsbsbabibs
+
+'obsbybsbabs
+
+106,bsbab;be
+
+Ob, bebsbs
+
+Yon bybubsbe
+
+=
+
+=
+
+=
+
+Pure Left states
+
+__
+
+(7 modei, L only)
+
+101
+
+==
+
+Kan
+
+Pure Right states
+
+bibsbababibs
+
+Oibsbababsbs
+
+Mzbababade
+
+1bsbybsbsbe
+
+ODIO
+
+Tonbpbads
+
+101 bb,
+
+Ion;
+
+(7 modes, R only)
+
+Mixed binocular modes
+
+110
+
+(49 modi misti L x R)
+
+Ken
+
+bbababibabe
+
+Oibsbybabide
+
+Mzbsbabade
+
+Mozbabibsds
+
+obabisbs
+
+‘MOzbsbadsbs
+
+4
+
+Osbb. bid
+
+Osbybsbsbs
+
+=
+
+=
+
+=
+
+=
+
+35
+
+=
+
+=
+
+ss
+
+111
+
+==
+
+=
+
+SE
+
+==
+
+Kun
+
+bbabibibabs
+
+Oib,bsbibxbs
+
+fibababubibo
+
+gb;bbxb | bb, | Ibid,
+
+mbb bb,
+
+abb,
+
+La matrice 8x8 rappresenta la totalità dello spazio combinatorio binario discreto Q6
+

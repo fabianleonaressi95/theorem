@@ -1,0 +1,32 @@
+name: 600-cell boundary chain versus Q6
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "audits/q6_600cell_boundary_chain.py"
+      - "tests/test_q6_600cell_boundary_chain.py"
+      - "audits/q6_600cell_to_q6_chain_map.py"
+      - "tests/test_q6_600cell_to_q6_chain_map.py"
+      - ".github/workflows/q6-600cell-boundary-chain.yml"
+  pull_request:
+    paths:
+      - "audits/q6_600cell_boundary_chain.py"
+      - "tests/test_q6_600cell_boundary_chain.py"
+      - "audits/q6_600cell_to_q6_chain_map.py"
+      - "tests/test_q6_600cell_to_q6_chain_map.py"
+      - ".github/workflows/q6-600cell-boundary-chain.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-boundary-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip sympy pytest
+      - run: python audits/q6_600cell_boundary_chain.py
+      - run: python audits/q6_600cell_to_q6_chain_map.py
+      - run: python -m pytest tests/test_q6_600cell_boundary_chain.py tests/test_q6_600cell_to_q6_chain_map.py -q

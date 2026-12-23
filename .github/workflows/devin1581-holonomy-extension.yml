@@ -1,0 +1,44 @@
+name: Devin 1581 P3 holonomy extension
+
+on:
+  push:
+    branches:
+      - research/devin-1581-p3-holonomy-extension
+    paths:
+      - 'scripts/audits/devin1581_holonomy_extension.py'
+      - 'tests/test_devin1581_holonomy_extension.py'
+      - 'research/issue_1581/P3_holonomy_extension_criterion.md'
+      - '.github/workflows/devin1581-holonomy-extension.yml'
+  pull_request:
+    branches:
+      - research/q6-mobius-permutohedral-bridge-t247
+      - main
+    paths:
+      - 'scripts/audits/devin1581_holonomy_extension.py'
+      - 'tests/test_devin1581_holonomy_extension.py'
+      - 'research/issue_1581/P3_holonomy_extension_criterion.md'
+      - '.github/workflows/devin1581-holonomy-extension.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  holonomy-extension:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependency
+        run: python -m pip install --upgrade pip pytest
+      - name: Run holonomy extension tests
+        env:
+          PYTHONPATH: .
+        run: python -m pytest tests/test_devin1581_holonomy_extension.py -q
+      - name: Emit reproducible audit
+        env:
+          PYTHONPATH: .
+        run: python scripts/audits/devin1581_holonomy_extension.py

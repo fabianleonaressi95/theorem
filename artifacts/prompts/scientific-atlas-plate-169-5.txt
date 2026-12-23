@@ -1,0 +1,51 @@
+de
+
+ 
+
+TAVOLA 5 — La Vesica piscis
+
+ 
+
+ 
+
+ 
+
+ 
+
+Formula per la lunghezza della corda comune (L):
+
+pe _&
+L=2x/R 7
+
+R = raggio di ciascuno dei due cerchi
+d = distanza tra i centri A e B
+
+L = lunghezza della corda comune PQ (vesica piscis)
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+Quando la distanza tra i centri è uguale al raggio:
+
+P
+CASO PARTICOLARE: d = R In questo caso:
+i F( L=V3R (doev3=1732)
+€
+
+Costruzione di Euclidea: Elementi, Libro III, Proposizione 1 e Proposizione 10.
+
+ 
+
+Ho
+
+ 
+
+ 
+

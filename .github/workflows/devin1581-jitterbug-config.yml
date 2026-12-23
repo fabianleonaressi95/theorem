@@ -1,0 +1,49 @@
+name: Devin 1581 P1 Jitterbug configuration space
+
+on:
+  push:
+    branches:
+      - research/devin-1581-p1-jitterbug-config
+    paths:
+      - 'scripts/audits/devin1581_jitterbug_configuration_space.py'
+      - 'tests/test_devin1581_jitterbug_configuration_space.py'
+      - 'research/issue_1581/P1_jitterbug_configuration_space.md'
+      - '.github/workflows/devin1581-jitterbug-config.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'scripts/audits/devin1581_jitterbug_configuration_space.py'
+      - 'tests/test_devin1581_jitterbug_configuration_space.py'
+      - 'research/issue_1581/P1_jitterbug_configuration_space.md'
+      - '.github/workflows/devin1581-jitterbug-config.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  jitterbug-config:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip numpy pytest
+      - name: Run P1 configuration-space tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest tests.test_devin1581_jitterbug_configuration_space -v
+      - name: Emit certificate
+        env:
+          PYTHONPATH: .
+        run: python scripts/audits/devin1581_jitterbug_configuration_space.py --output reports/DEVIN1581_P1_JITTERBUG_CONFIGURATION_SPACE.json
+      - name: Upload certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: DEVIN1581-P1-JITTERBUG-CONFIG
+          path: reports/DEVIN1581_P1_JITTERBUG_CONFIGURATION_SPACE.json
+          if-no-files-found: error

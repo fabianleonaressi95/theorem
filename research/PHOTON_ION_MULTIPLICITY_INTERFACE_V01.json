@@ -1,0 +1,13 @@
+{
+  "artifact":"photon-ion-multiplicity-interface-v0.1",
+  "source_preprint":"arXiv:2612.18912v1",
+  "source_title":"Experimental Demonstration of Long-Distance Air-to-Ground Photon-Ion Interaction",
+  "status":"EVIDENCE_GAP_AUDIT_NOT_EXPERIMENTAL_FIT",
+  "reported_link_loss_db":55.0,
+  "nominal_power_transmission":3.162277660168379e-6,
+  "observed_interface":"935 nm repumping from metastable 2D3/2 dark state toward 2S1/2 bright state; 369.5 nm fluorescence readout",
+  "coherent_qubit_memory_demonstrated":false,
+  "candidate_C2_carriers":["ion Zeeman pair (hypothesis)","two polarization modes (not demonstrated through complete chain)","two spatial modes (hypothesis)"],
+  "required_validation":["coherent preparation","noncommuting qubit rotations","three-basis readout","qubit process tomography","process fidelity","CP/TP checks","leakage and coherence","background and detuning controls"],
+  "q6_64_state_encoding":"OPEN"
+}

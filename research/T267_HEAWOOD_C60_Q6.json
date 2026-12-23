@@ -1,0 +1,249 @@
+{
+  "a4_orbits": {
+    "on_6_axes": [
+      6
+    ],
+    "on_c60_vertices_60": [
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "on_heawood_14": [
+      1,
+      3,
+      4,
+      6
+    ],
+    "on_q6_64": [
+      1,
+      1,
+      3,
+      3,
+      4,
+      4,
+      6,
+      6,
+      6,
+      6,
+      12,
+      12
+    ]
+  },
+  "a5_orbits": {
+    "distinct_axis_perms": 60,
+    "on_6_c5_axes": "transitive (exotic A5<=S6 action)",
+    "on_c60_vertices": "regular: single orbit 60",
+    "on_icosa_vertices": "orbits 12 (pentagon centres) consistent with T266"
+  },
+  "c60_triangulation": {
+    "diagonals": 84,
+    "diagonals_disjoint_from_edges": true,
+    "edges_total": 174,
+    "euler": 2,
+    "fano_plane_inside_triangulation": "OPEN (no canonical 7-point/7-triple system; equivariant version REFUTED by group obstruction)",
+    "i_invariant": false,
+    "i_invariant_triangulation_exists": "OPEN",
+    "max_diagonal_preservation": 0.6666666666666666,
+    "mean_diagonal_preservation": 0.341404358353511,
+    "method": "canonical fan triangulation (pentagon->3, hexagon->4)",
+    "triangles": 116
+  },
+  "common_subgroups": {
+    "a4_element_orders_c60": [
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "a4_in_a5": "tetrahedral subgroup (stabilizer of inscribed octahedron)",
+    "a4_in_psl27": "index-2 (even) subgroup of point stabilizer S4",
+    "a4_order_verified": true,
+    "a5_in_aut_heawood_336": "REFUTED (60 does not divide 336; A5 simple => only trivial homomorphism)",
+    "a5_in_psl27_168": "REFUTED (60 does not divide 168)",
+    "a5_order": 60,
+    "maximal_common_subgroup": "A4 order 12"
+  },
+  "epistemic_status": {
+    "60_plus_4_q6_hypothesis": "REFUTED",
+    "a4_common_subgroup": "EXACT_CERTIFICATE",
+    "a5_action_on_q6_orbits": "EXACT_CERTIFICATE",
+    "a5_obstruction_to_heawood_and_psl27": "PROVED (Lagrange + simplicity)",
+    "aut_group_orders_and_orbits": "EXACT_CERTIFICATE",
+    "c60_triangulation_counts": "EXACT_CERTIFICATE",
+    "equivariant_c60_to_heawood_maps": "REFUTED (only constant)",
+    "fano_plane_inside_c60_triangulation": "OPEN",
+    "heawood_fano_construction": "EXACT_CERTIFICATE",
+    "jitterbug_fano_lift": "OPEN",
+    "q6_canonical_fano_identification": "OPEN",
+    "triangulation_i_invariance": "REFUTED for canonical fan; OPEN in general"
+  },
+  "equivariant_maps_c60_to_heawood": {
+    "a5_action_on_c60_vertices": "regular (orbit 60, trivial stabilizer) - T266",
+    "a5_action_on_heawood": "trivial only (REFUTED nontrivial action)",
+    "conclusion": "REFUTED as incidence bridge: only constant map is equivariant",
+    "equivariant_maps": "only_constant",
+    "non_equivariant_maps": "OPEN (no incidence-preserving map certified; classification not attempted)"
+  },
+  "heawood_fano": {
+    "bipartite": true,
+    "collineations_PGL32_order": 168,
+    "degrees": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "edges": 21,
+    "fano_axioms_verified": true,
+    "full_aut_order": 336,
+    "girth": 6,
+    "incidence_matrix_7x7": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    ],
+    "parts": {
+      "lines": 7,
+      "points": 7
+    },
+    "point_stabilizer_order": 24,
+    "vertex_orbits_under_collineations": [
+      7,
+      7
+    ],
+    "vertices": 14
+  },
+  "jitterbug_link": {
+    "c60_shares_Ih_with": [
+      "icosahedron",
+      "cuboctahedron",
+      "Jessen"
+    ],
+    "fano_incidence_under_jitterbug": "OPEN (no canonical lift of Fano incidence through Jitterbug maps)",
+    "triangulation_not_covariant": true
+  },
+  "q6_fano_channel": {
+    "canonical_identification": "OPEN (existing audit does not assert it)",
+    "heawood_14_equals_two_7_blocks": true,
+    "partition": "1 + 7 + 7 + 49",
+    "sign_triple_8_labels_T265": "different structure; no forced 7<->8 correspondence"
+  },
+  "q6_hypercube": {
+    "a4_orbits_on_64": [
+      1,
+      1,
+      3,
+      3,
+      4,
+      4,
+      6,
+      6,
+      6,
+      6,
+      12,
+      12
+    ],
+    "a5_embedding": "A5 <= S6 (exotic, via 6 C5 axes) <= B6 = Aut(Q6)",
+    "a5_fixed_vertices": [
+      0,
+      63
+    ],
+    "a5_orbits_on_64": [
+      1,
+      1,
+      6,
+      6,
+      10,
+      10,
+      15,
+      15
+    ],
+    "aut_group": "B6 = 2^6 . S6, order 46080",
+    "conclusion": "REFUTED: no 60-orbit; fixed vertices = 2",
+    "embedding_is_hypercube_automorphisms": true,
+    "hypothesis_60_orbit_plus_4_fixed": false,
+    "model": "6-cube: 64 vertices, Hamming-1 adjacency, 192 edges",
+    "orbit_of_size_60_exists": false
+  },
+  "status": "PASS_HEAWOOD_C60_Q6_EQUIVARIANT_AUDIT"
+}

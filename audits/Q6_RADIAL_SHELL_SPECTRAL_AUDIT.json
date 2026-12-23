@@ -1,0 +1,141 @@
+{
+  "metadata": {
+    "model": "ideal calibrated pinhole stereo; F=(0,0,4), eyes at (+/-0.5,0,0)",
+    "shell_radii": "rho=0.1*k, k=1..13, centered at fixation F",
+    "directions": 2048,
+    "angular_distribution": "uniform solid angle in 25-degree forward spherical cap; same directions on every shell",
+    "seed": 20261215,
+    "max_angular_order": 8,
+    "bessel_radial_frequency_grid": "0..60, step 1",
+    "fibonacci_indices": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      13
+    ],
+    "non_fibonacci_indices": [
+      4,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12
+    ],
+    "warning": "synthetic pinhole geometry; no PSF, aberrations, retina sampling, neural processing, or measured data"
+  },
+  "shells": [
+    {
+      "index": 1,
+      "radius": 0.1,
+      "zeckendorf_class": "F",
+      "left_right_bessel_cross_spectral_energy_m1_8": 0.0005909677314636194,
+      "dominant_radial_frequency": 60
+    },
+    {
+      "index": 2,
+      "radius": 0.2,
+      "zeckendorf_class": "F",
+      "left_right_bessel_cross_spectral_energy_m1_8": 0.005697812674941777,
+      "dominant_radial_frequency": 60
+    },
+    {
+      "index": 3,
+      "radius": 0.30000000000000004,
+      "zeckendorf_class": "F",
+      "left_right_bessel_cross_spectral_energy_m1_8": 0.01389463939398258,
+      "dominant_radial_frequency": 60
+    },
+    {
+      "index": 4,
+      "radius": 0.4,
+      "zeckendorf_class": "N",
+      "left_right_bessel_cross_spectral_energy_m1_8": 0.018082296949969462,
+      "dominant_radial_frequency": 46
+    },
+    {
+      "index": 5,
+      "radius": 0.5,
+      "zeckendorf_class": "F",
+      "left_right_bessel_cross_spectral_energy_m1_8": 0.0172759509869598,
+      "dominant_radial_frequency": 38
+    },
+    {
+      "index": 6,
+      "radius": 0.6000000000000001,
+      "zeckendorf_class": "N",
+      "left_right_bessel_cross_spectral_energy_m1_8": 0.014998346248800223,
+      "dominant_radial_frequency": 32
+    },
+    {
+      "index": 7,
+      "radius": 0.7000000000000001,
+      "zeckendorf_class": "N",
+      "left_right_bessel_cross_spectral_energy_m1_8": 0.01310772712294886,
+      "dominant_radial_frequency": 28
+    },
+    {
+      "index": 8,
+      "radius": 0.8,
+      "zeckendorf_class": "F",
+      "left_right_bessel_cross_spectral_energy_m1_8": 0.011691805823625332,
+      "dominant_radial_frequency": 25
+    },
+    {
+      "index": 9,
+      "radius": 0.9,
+      "zeckendorf_class": "N",
+      "left_right_bessel_cross_spectral_energy_m1_8": 0.010661070274913946,
+      "dominant_radial_frequency": 23
+    },
+    {
+      "index": 10,
+      "radius": 1,
+      "zeckendorf_class": "N",
+      "left_right_bessel_cross_spectral_energy_m1_8": 0.00993216606543611,
+      "dominant_radial_frequency": 21
+    },
+    {
+      "index": 11,
+      "radius": 1.1,
+      "zeckendorf_class": "N",
+      "left_right_bessel_cross_spectral_energy_m1_8": 0.009340475728264939,
+      "dominant_radial_frequency": 19
+    },
+    {
+      "index": 12,
+      "radius": 1.2000000000000002,
+      "zeckendorf_class": "N",
+      "left_right_bessel_cross_spectral_energy_m1_8": 0.008784586482073541,
+      "dominant_radial_frequency": 18
+    },
+    {
+      "index": 13,
+      "radius": 1.3,
+      "zeckendorf_class": "F",
+      "left_right_bessel_cross_spectral_energy_m1_8": 0.0082649341495823,
+      "dominant_radial_frequency": 17
+    }
+  ],
+  "group_summary": {
+    "mean_bessel_cross_spectral_energy_F": 0.009569351793425902,
+    "mean_radius_F": 0.5333333333333333,
+    "mean_bessel_cross_spectral_energy_N": 0.012129524124629584,
+    "mean_radius_N": 0.8428571428571429,
+    "ratio_F_over_N": 0.7889305215193786,
+    "warning": "raw group means are confounded by unequal radius distributions"
+  },
+  "inversion_parity": {
+    "max_error": 1.134355298878496e-16,
+    "passed": true,
+    "identity": "c_m(r) -> (-1)^m c_m(r) under a 180-degree image-plane rotation"
+  },
+  "verdict": {
+    "shell_projection": "NUMERIC controlled synthetic geometry",
+    "Fibonacci_spectral_preference": "NOT ESTABLISHED; group means confounded by unequal radius distributions",
+    "physiological_validation": "OPEN",
+    "canonical_Q6_quantizer": "OPEN"
+  }
+}

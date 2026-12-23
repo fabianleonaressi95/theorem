@@ -1,0 +1,50 @@
+{
+  "dimensions": {
+    "F_D": "kg/m3 * m2 * (m/s)2 = kg m/s2 = N  OK",
+    "F_M": "k * (rad/s) * (m/s) = k * m/s2 -> [k] = kg (effective mass; see note)",
+    "impulse": "N s = kg m/s = m v  OK",
+    "angular_momentum_orbital": "kg m2/s, grows with lever arm r",
+    "spin": "I omega, I = (2/5) m r2 for solid sphere"
+  },
+  "directions": {
+    "F_M_dot_v": 0.0,
+    "F_M_dot_omega": 0.0,
+    "F_D_dot_v": -125.0,
+    "note": "F_M perp to both v and omega; F_D antiparallel to v"
+  },
+  "magnus_coefficient": {
+    "k_eff_kg_at_V0": 0.0035291666666666666,
+    "compare_ball_mass": 0.43,
+    "ratio_k_over_m": 0.008207364341085271,
+    "note": "k has units of mass; k_eff/m ~ 0.008 means Magnus acceleration ~ 118.3% of g at V0"
+  },
+  "trajectory": {
+    "range_no_magnus_m": 31.588516890465225,
+    "range_topspin_m": 24.822221028933583,
+    "range_backspin_m": 30.270461586843112,
+    "apex_no_magnus_m": 10.382895590618713,
+    "apex_topspin_m": 6.663670545950525,
+    "apex_backspin_m": 16.218083471375905,
+    "note": "topspin shortens carry, backspin extends it; magnus acts in the flight plane for lateral-axis spin (curl needs sidespin about the vertical axis)"
+  },
+  "k_constancy": {
+    "k_eff_min": 0.000625815928408467,
+    "k_eff_max": 0.0035260832576020328,
+    "spread_pct": 193.99283309161402,
+    "verdict": "CONDITIONAL: linear k(omega x v) is exact only if C_L*A*v/omega is constant; over a real flight speeds vary so k_eff varies by the spread above"
+  },
+  "impulse": {
+    "contact_time_s": 0.008,
+    "peak_force_N": 2687.5,
+    "int_F_dt": 10.75,
+    "m_v0": 10.75,
+    "rel_error": 0.0,
+    "status": "PROVED (Newton's second law); numeric check only"
+  },
+  "angular_momentum": {
+    "orbital_L_at_1m_kg_m2_s": 10.75,
+    "spin_S_kg_m2_s": 0.1176890873517194,
+    "ratio_orbital_over_spin": 91.34236862482514,
+    "note": "deck claim 'orbital L grows with distance' is a trivial lever-arm fact; spin conserved only absent external torque \u2014 both standard mechanics"
+  }
+}

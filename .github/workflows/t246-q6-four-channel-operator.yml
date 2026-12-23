@@ -1,0 +1,36 @@
+name: T246 Q6 four-channel operator audit
+
+on:
+  push:
+    paths:
+      - "scripts/audit_t246_q6_four_channel_operator.py"
+      - "tests/test_t246_q6_four_channel_operator.py"
+      - "theorems/T246-q6-four-channel-coupling-operator.md"
+      - "research/vesica_spacetime_audit/72_q6_four_channel_operator.md"
+      - ".github/workflows/t246-q6-four-channel-operator.yml"
+  pull_request:
+    paths:
+      - "scripts/audit_t246_q6_four_channel_operator.py"
+      - "tests/test_t246_q6_four_channel_operator.py"
+      - "theorems/T246-q6-four-channel-coupling-operator.md"
+      - "research/vesica_spacetime_audit/72_q6_four_channel_operator.md"
+      - ".github/workflows/t246-q6-four-channel-operator.yml"
+  workflow_dispatch:
+
+jobs:
+  t246:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m unittest tests.test_t246_q6_four_channel_operator
+      - name: Emit machine-readable audit
+        run: |
+          python scripts/audit_t246_q6_four_channel_operator.py --output reports/T246_Q6_FOUR_CHANNEL_OPERATOR.json
+          cat reports/T246_Q6_FOUR_CHANNEL_OPERATOR.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: T246-Q6-four-channel-operator
+          path: reports/T246_Q6_FOUR_CHANNEL_OPERATOR.json

@@ -1,0 +1,44 @@
+{
+  "construction": "fixed_binocular_fano_characters_q6_translation_orbits",
+  "local_fano_data": {
+    "character": [0, 0, 1],
+    "kernel_nonzero": [[1,0,0],[0,1,0],[1,1,0]],
+    "complement": [[0,0,1],[1,0,1],[0,1,1],[1,1,1]],
+    "kernel_size_nonzero": 3,
+    "complement_size": 4
+  },
+  "group": {
+    "GL3_2_order": 168,
+    "character_stabilizer_order": 24,
+    "character_stabilizer_orbits": {"kernel_nonzero": 3, "complement": 4},
+    "product_stabilizer_order": 576
+  },
+  "global_constraint": "chi_L(v_L)+chi_R(v_R)=1 over F2",
+  "candidate_counts": {
+    "all_nonzero_v_with_global_character_one": 32,
+    "mixed": 24,
+    "pure_left": 4,
+    "pure_right": 4
+  },
+  "mixed_orbits": [
+    {"name":"A","description":"outside_L x kernel_nonzero_R","representative":[[0,0,1],[1,0,0]],"size":12,"imbalance_D":1},
+    {"name":"B","description":"kernel_nonzero_L x outside_R","representative":[[1,0,0],[0,0,1]],"size":12,"imbalance_D":-1}
+  ],
+  "eye_exchange": "A <-> B",
+  "quaternionic_scope": {
+    "internal_multiplication_selects_A_or_B": false,
+    "status": "NO_SELECTOR_FROM_LOCAL_QUATERNION_MULTIPLICATION",
+    "qualification": "No cross-factor multiplication is specified; Fano incidence alone does not fix multiplication signs."
+  },
+  "epistemic_status": {
+    "finite_orbit_classification": "EXACT_CERTIFICATE",
+    "quaternionic_nonselection": "STRUCTURAL_CONCLUSION_WITHIN_THE_SPECIFIED_LOCAL_ALGEBRA",
+    "physical_or_dynamical_branch_selection": "OPEN",
+    "relation_to_existing_css_isometry_choice": "OPEN_NOT_IDENTIFIED"
+  },
+  "verification": {
+    "status": "CODED_NOT_EXECUTED",
+    "tests": "NOT_RUN",
+    "workflow": "NOT_RUN"
+  }
+}

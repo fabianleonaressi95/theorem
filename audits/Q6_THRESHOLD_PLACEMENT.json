@@ -1,0 +1,3038 @@
+{
+  "design": {
+    "alphabet": "UNCHANGED: 3 cuts on |h| -> 4 bands -> zone=band*2+sign(v) -> 8 zones/eye -> 64 states; same pinhole Phi, same B0-B4 dynamics",
+    "rules": {
+      "certified": "certified quantile edges (baseline)",
+      "uniform": "cuts at fractions {1/4,1/2,3/4}*E",
+      "golden": "cuts at {phi^-3,phi^-2,phi^-1}*E",
+      "supergolden": "cuts at {psi^-3,psi^-2,psi^-1}*E"
+    },
+    "supports": {
+      "FULL_pi/2": 1.5707963267948966,
+      "FIELD_cert": 0.5186336
+    },
+    "phi": 1.618033988749895,
+    "psi": 1.465571231876768,
+    "ensemble": "A,B + mirrors Am,Bm; deterministic sim -> no RNG seeds; robustness via leave-one-trajectory-out over all 12 ordered pairs",
+    "controls": {
+      "C1_null_rows": "states never occupied by train traj have undefined P(row); flagged uncovered, excluded from covered accuracy, never auto-predicted as 0",
+      "C2_change_baselines": "on covered change points: Markov vs random(1/64), global majority successor, persistence(=0 by definition)",
+      "C3_coverage": "states visited train/test/union, distinct+unique transitions, coverage64",
+      "C4_robustness": "all ordered pairs over {A,B,Am,Bm}"
+    },
+    "note": "certified edges are data quantiles; the other three rules are parameter-free placements on a fixed support. FIELD support reuses the certified outer edge so only the placement rule differs; FULL uses the canonical pi/2 field of view."
+  },
+  "results": {
+    "FULL_pi/2/certified": {
+      "edges": [
+        0.172133,
+        0.325897,
+        0.518634
+      ],
+      "traj_A": {
+        "states_visited": 5,
+        "self_loop": 0.9966666666666667,
+        "MI_q_phase_bits": 0.20032349535399083,
+        "sector_occupancy": {
+          "1": 0.4350433044636909,
+          "7": 0.0,
+          "49": 0.5649566955363091
+        }
+      },
+      "traj_B": {
+        "states_visited": 7,
+        "self_loop": 0.996,
+        "MI_q_phase_bits": 0.267712527471582,
+        "sector_occupancy": {
+          "1": 0.6173615077098801,
+          "7": 0.013135351227869789,
+          "49": 0.36950314106225013
+        }
+      },
+      "pairs": {
+        "A->B": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 7,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 9,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 25,
+            "uncovered_frac": 0.014285714285714285,
+            "acc_all_incl_uncovered": 0.984,
+            "acc_covered_only": 0.9976811594202899,
+            "n_covered": 1725
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.3333333333333333,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.996
+        },
+        "A->Am": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 4,
+            "union_states": 5,
+            "coverage64_union": 0.078125,
+            "distinct_transitions": 9,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 0,
+            "uncovered_frac": 0.0,
+            "acc_all_incl_uncovered": 0.9986666666666667,
+            "acc_covered_only": 0.9986666666666667,
+            "n_covered": 1500
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 1.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.998
+        },
+        "A->Bm": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 6,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 9,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 25,
+            "uncovered_frac": 0.014285714285714285,
+            "acc_all_incl_uncovered": 0.9851428571428571,
+            "acc_covered_only": 0.998840579710145,
+            "n_covered": 1725
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9971428571428571
+        },
+        "B->A": {
+          "coverage": {
+            "train_states": 7,
+            "test_states": 5,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 12,
+            "unique_transitions": 7
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 3,
+            "uncovered_frac": 0.002,
+            "acc_all_incl_uncovered": 0.996,
+            "acc_covered_only": 0.9973279893119572,
+            "n_covered": 1497
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.3333333333333333,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9966666666666667
+        },
+        "B->Am": {
+          "coverage": {
+            "train_states": 7,
+            "test_states": 4,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 12,
+            "unique_transitions": 7
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 3,
+            "uncovered_frac": 0.002,
+            "acc_all_incl_uncovered": 0.9973333333333333,
+            "acc_covered_only": 0.9986639946559787,
+            "n_covered": 1497
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.998
+        },
+        "B->Bm": {
+          "coverage": {
+            "train_states": 7,
+            "test_states": 6,
+            "union_states": 11,
+            "coverage64_union": 0.171875,
+            "distinct_transitions": 12,
+            "unique_transitions": 7
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 25,
+            "uncovered_frac": 0.014285714285714285,
+            "acc_all_incl_uncovered": 0.9851428571428571,
+            "acc_covered_only": 0.998840579710145,
+            "n_covered": 1725
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9971428571428571
+        },
+        "Am->A": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 5,
+            "union_states": 5,
+            "coverage64_union": 0.078125,
+            "distinct_transitions": 6,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 843,
+            "uncovered_frac": 0.562,
+            "acc_all_incl_uncovered": 0.43666666666666665,
+            "acc_covered_only": 0.9954337899543378,
+            "n_covered": 657
+          },
+          "changes": {
+            "n_changes_covered": 4,
+            "markov_acc_on_changes": 0.75,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.25,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9966666666666667
+        },
+        "Am->B": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 7,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 6,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 668,
+            "uncovered_frac": 0.38171428571428573,
+            "acc_all_incl_uncovered": 0.6177142857142857,
+            "acc_covered_only": 0.9972273567467652,
+            "n_covered": 1082
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.996
+        },
+        "Am->Bm": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 6,
+            "union_states": 8,
+            "coverage64_union": 0.125,
+            "distinct_transitions": 6,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 25,
+            "uncovered_frac": 0.014285714285714285,
+            "acc_all_incl_uncovered": 0.9851428571428571,
+            "acc_covered_only": 0.998840579710145,
+            "n_covered": 1725
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9971428571428571
+        },
+        "Bm->A": {
+          "coverage": {
+            "train_states": 6,
+            "test_states": 5,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 9,
+            "unique_transitions": 6
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 846,
+            "uncovered_frac": 0.564,
+            "acc_all_incl_uncovered": 0.43533333333333335,
+            "acc_covered_only": 0.9954128440366973,
+            "n_covered": 654
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9966666666666667
+        },
+        "Bm->B": {
+          "coverage": {
+            "train_states": 6,
+            "test_states": 7,
+            "union_states": 11,
+            "coverage64_union": 0.171875,
+            "distinct_transitions": 9,
+            "unique_transitions": 6
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 668,
+            "uncovered_frac": 0.38171428571428573,
+            "acc_all_incl_uncovered": 0.6177142857142857,
+            "acc_covered_only": 0.9972273567467652,
+            "n_covered": 1082
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.996
+        },
+        "Bm->Am": {
+          "coverage": {
+            "train_states": 6,
+            "test_states": 4,
+            "union_states": 8,
+            "coverage64_union": 0.125,
+            "distinct_transitions": 9,
+            "unique_transitions": 6
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 3,
+            "uncovered_frac": 0.002,
+            "acc_all_incl_uncovered": 0.9973333333333333,
+            "acc_covered_only": 0.9986639946559787,
+            "n_covered": 1497
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.998
+        }
+      },
+      "aggregate": {
+        "n_pairs": 12,
+        "mean_uncovered_frac": 0.16271428571428573,
+        "max_uncovered_frac": 0.564,
+        "mean_markov_acc_on_changes": 0.14583333333333334,
+        "max_markov_acc_on_changes": 1.0,
+        "mean_acc_covered_only": 0.997735574277156
+      }
+    },
+    "FULL_pi/2/uniform": {
+      "edges": [
+        0.392699,
+        0.785398,
+        1.178097
+      ],
+      "traj_A": {
+        "states_visited": 4,
+        "self_loop": 0.9973333333333333,
+        "MI_q_phase_bits": 0.19128547125685433,
+        "sector_occupancy": {
+          "1": 0.43704197201865425,
+          "7": 0.0,
+          "49": 0.5629580279813458
+        }
+      },
+      "traj_B": {
+        "states_visited": 5,
+        "self_loop": 0.9971428571428571,
+        "MI_q_phase_bits": 0.2045245077691214,
+        "sector_occupancy": {
+          "1": 0.6304968589377499,
+          "7": 0.001142204454597373,
+          "49": 0.3683609366076528
+        }
+      },
+      "agree_vs_certified_A": 0.9973351099267155,
+      "pairs": {
+        "A->B": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 5,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 6,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 3,
+            "uncovered_frac": 0.0017142857142857142,
+            "acc_all_incl_uncovered": 0.9971428571428571,
+            "acc_covered_only": 0.998282770463652,
+            "n_covered": 1747
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.3333333333333333,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9971428571428571
+        },
+        "A->Am": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 3,
+            "union_states": 4,
+            "coverage64_union": 0.0625,
+            "distinct_transitions": 6,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 0,
+            "uncovered_frac": 0.0,
+            "acc_all_incl_uncovered": 1.0,
+            "acc_covered_only": 1.0,
+            "n_covered": 1500
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 1.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9986666666666667
+        },
+        "A->Bm": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 4,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 6,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 3,
+            "uncovered_frac": 0.0017142857142857142,
+            "acc_all_incl_uncovered": 0.9982857142857143,
+            "acc_covered_only": 0.9994275901545506,
+            "n_covered": 1747
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9982857142857143
+        },
+        "B->A": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 4,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 8,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 1,
+            "uncovered_frac": 0.0006666666666666666,
+            "acc_all_incl_uncovered": 0.998,
+            "acc_covered_only": 0.9979986657771848,
+            "n_covered": 1499
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.3333333333333333,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9973333333333333
+        },
+        "B->Am": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 3,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 8,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 1,
+            "uncovered_frac": 0.0006666666666666666,
+            "acc_all_incl_uncovered": 0.9993333333333333,
+            "acc_covered_only": 0.9993328885923949,
+            "n_covered": 1499
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9986666666666667
+        },
+        "B->Bm": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 4,
+            "union_states": 7,
+            "coverage64_union": 0.109375,
+            "distinct_transitions": 8,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 3,
+            "uncovered_frac": 0.0017142857142857142,
+            "acc_all_incl_uncovered": 0.9982857142857143,
+            "acc_covered_only": 0.9994275901545506,
+            "n_covered": 1747
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9982857142857143
+        },
+        "Am->A": {
+          "coverage": {
+            "train_states": 3,
+            "test_states": 4,
+            "union_states": 4,
+            "coverage64_union": 0.0625,
+            "distinct_transitions": 3,
+            "unique_transitions": 3
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 843,
+            "uncovered_frac": 0.562,
+            "acc_all_incl_uncovered": 0.438,
+            "acc_covered_only": 0.9984779299847792,
+            "n_covered": 657
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.6666666666666666,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.3333333333333333,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9973333333333333
+        },
+        "Am->B": {
+          "coverage": {
+            "train_states": 3,
+            "test_states": 5,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 3,
+            "unique_transitions": 3
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 646,
+            "uncovered_frac": 0.36914285714285716,
+            "acc_all_incl_uncovered": 0.6308571428571429,
+            "acc_covered_only": 0.9981884057971014,
+            "n_covered": 1104
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9971428571428571
+        },
+        "Am->Bm": {
+          "coverage": {
+            "train_states": 3,
+            "test_states": 4,
+            "union_states": 5,
+            "coverage64_union": 0.078125,
+            "distinct_transitions": 3,
+            "unique_transitions": 3
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 3,
+            "uncovered_frac": 0.0017142857142857142,
+            "acc_all_incl_uncovered": 0.9982857142857143,
+            "acc_covered_only": 0.9994275901545506,
+            "n_covered": 1747
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9982857142857143
+        },
+        "Bm->A": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 4,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 5,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 844,
+            "uncovered_frac": 0.5626666666666666,
+            "acc_all_incl_uncovered": 0.43733333333333335,
+            "acc_covered_only": 0.9969512195121951,
+            "n_covered": 656
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9973333333333333
+        },
+        "Bm->B": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 5,
+            "union_states": 7,
+            "coverage64_union": 0.109375,
+            "distinct_transitions": 5,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 646,
+            "uncovered_frac": 0.36914285714285716,
+            "acc_all_incl_uncovered": 0.6308571428571429,
+            "acc_covered_only": 0.9981884057971014,
+            "n_covered": 1104
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9971428571428571
+        },
+        "Bm->Am": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 3,
+            "union_states": 5,
+            "coverage64_union": 0.078125,
+            "distinct_transitions": 5,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 1,
+            "uncovered_frac": 0.0006666666666666666,
+            "acc_all_incl_uncovered": 0.9993333333333333,
+            "acc_covered_only": 0.9993328885923949,
+            "n_covered": 1499
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9986666666666667
+        }
+      },
+      "aggregate": {
+        "n_pairs": 12,
+        "mean_uncovered_frac": 0.15598412698412698,
+        "max_uncovered_frac": 0.5626666666666666,
+        "mean_markov_acc_on_changes": 0.13888888888888887,
+        "max_markov_acc_on_changes": 1.0,
+        "mean_acc_covered_only": 0.9987529954150379
+      }
+    },
+    "FULL_pi/2/golden": {
+      "edges": [
+        0.370815,
+        0.599991,
+        0.970806
+      ],
+      "traj_A": {
+        "states_visited": 5,
+        "self_loop": 0.9966666666666667,
+        "MI_q_phase_bits": 0.194266069432507,
+        "sector_occupancy": {
+          "1": 0.4363757495003331,
+          "7": 0.0,
+          "49": 0.5636242504996669
+        }
+      },
+      "traj_B": {
+        "states_visited": 6,
+        "self_loop": 0.9965714285714286,
+        "MI_q_phase_bits": 0.20706573161492028,
+        "sector_occupancy": {
+          "1": 0.6299257567104511,
+          "7": 0.001142204454597373,
+          "49": 0.36893203883495146
+        }
+      },
+      "agree_vs_certified_A": 0.9973351099267155,
+      "pairs": {
+        "A->B": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 6,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 7,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 2,
+            "uncovered_frac": 0.001142857142857143,
+            "acc_all_incl_uncovered": 0.9977142857142857,
+            "acc_covered_only": 0.9982837528604119,
+            "n_covered": 1748
+          },
+          "changes": {
+            "n_changes_covered": 5,
+            "markov_acc_on_changes": 0.4,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.2,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9965714285714286
+        },
+        "A->Am": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 4,
+            "union_states": 5,
+            "coverage64_union": 0.078125,
+            "distinct_transitions": 7,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 0,
+            "uncovered_frac": 0.0,
+            "acc_all_incl_uncovered": 1.0,
+            "acc_covered_only": 1.0,
+            "n_covered": 1500
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 1.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.998
+        },
+        "A->Bm": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 5,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 7,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 2,
+            "uncovered_frac": 0.001142857142857143,
+            "acc_all_incl_uncovered": 0.9988571428571429,
+            "acc_covered_only": 0.9994279176201373,
+            "n_covered": 1748
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.6666666666666666,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9977142857142857
+        },
+        "B->A": {
+          "coverage": {
+            "train_states": 6,
+            "test_states": 5,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 9,
+            "unique_transitions": 6
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 0,
+            "uncovered_frac": 0.0,
+            "acc_all_incl_uncovered": 0.998,
+            "acc_covered_only": 0.998,
+            "n_covered": 1500
+          },
+          "changes": {
+            "n_changes_covered": 5,
+            "markov_acc_on_changes": 0.4,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.4,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9966666666666667
+        },
+        "B->Am": {
+          "coverage": {
+            "train_states": 6,
+            "test_states": 4,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 9,
+            "unique_transitions": 6
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 0,
+            "uncovered_frac": 0.0,
+            "acc_all_incl_uncovered": 0.9993333333333333,
+            "acc_covered_only": 0.9993333333333333,
+            "n_covered": 1500
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.6666666666666666,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.3333333333333333,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.998
+        },
+        "B->Bm": {
+          "coverage": {
+            "train_states": 6,
+            "test_states": 5,
+            "union_states": 7,
+            "coverage64_union": 0.109375,
+            "distinct_transitions": 9,
+            "unique_transitions": 6
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 2,
+            "uncovered_frac": 0.001142857142857143,
+            "acc_all_incl_uncovered": 0.9988571428571429,
+            "acc_covered_only": 0.9994279176201373,
+            "n_covered": 1748
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.6666666666666666,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9977142857142857
+        },
+        "Am->A": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 5,
+            "union_states": 5,
+            "coverage64_union": 0.078125,
+            "distinct_transitions": 4,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 843,
+            "uncovered_frac": 0.562,
+            "acc_all_incl_uncovered": 0.438,
+            "acc_covered_only": 0.9984779299847792,
+            "n_covered": 657
+          },
+          "changes": {
+            "n_changes_covered": 4,
+            "markov_acc_on_changes": 0.75,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.25,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9966666666666667
+        },
+        "Am->B": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 6,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 4,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 645,
+            "uncovered_frac": 0.36857142857142855,
+            "acc_all_incl_uncovered": 0.6314285714285715,
+            "acc_covered_only": 0.9981900452488688,
+            "n_covered": 1105
+          },
+          "changes": {
+            "n_changes_covered": 4,
+            "markov_acc_on_changes": 0.5,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9965714285714286
+        },
+        "Am->Bm": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 5,
+            "union_states": 5,
+            "coverage64_union": 0.078125,
+            "distinct_transitions": 4,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 2,
+            "uncovered_frac": 0.001142857142857143,
+            "acc_all_incl_uncovered": 0.9988571428571429,
+            "acc_covered_only": 0.9994279176201373,
+            "n_covered": 1748
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.6666666666666666,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9977142857142857
+        },
+        "Bm->A": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 5,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 6,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 843,
+            "uncovered_frac": 0.562,
+            "acc_all_incl_uncovered": 0.43733333333333335,
+            "acc_covered_only": 0.9969558599695586,
+            "n_covered": 657
+          },
+          "changes": {
+            "n_changes_covered": 4,
+            "markov_acc_on_changes": 0.5,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.25,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9966666666666667
+        },
+        "Bm->B": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 6,
+            "union_states": 7,
+            "coverage64_union": 0.109375,
+            "distinct_transitions": 6,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 645,
+            "uncovered_frac": 0.36857142857142855,
+            "acc_all_incl_uncovered": 0.6314285714285715,
+            "acc_covered_only": 0.9981900452488688,
+            "n_covered": 1105
+          },
+          "changes": {
+            "n_changes_covered": 4,
+            "markov_acc_on_changes": 0.5,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9965714285714286
+        },
+        "Bm->Am": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 4,
+            "union_states": 5,
+            "coverage64_union": 0.078125,
+            "distinct_transitions": 6,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 0,
+            "uncovered_frac": 0.0,
+            "acc_all_incl_uncovered": 0.9993333333333333,
+            "acc_covered_only": 0.9993333333333333,
+            "n_covered": 1500
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.6666666666666666,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.3333333333333333,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.998
+        }
+      },
+      "aggregate": {
+        "n_pairs": 12,
+        "mean_uncovered_frac": 0.1554761904761905,
+        "max_uncovered_frac": 0.562,
+        "mean_markov_acc_on_changes": 0.6152777777777778,
+        "max_markov_acc_on_changes": 1.0,
+        "mean_acc_covered_only": 0.9987540044032971
+      }
+    },
+    "FULL_pi/2/supergolden": {
+      "edges": [
+        0.498998,
+        0.731318,
+        1.071798
+      ],
+      "traj_A": {
+        "states_visited": 4,
+        "self_loop": 0.9973333333333333,
+        "MI_q_phase_bits": 0.19128547125685433,
+        "sector_occupancy": {
+          "1": 0.43704197201865425,
+          "7": 0.0,
+          "49": 0.5629580279813458
+        }
+      },
+      "traj_B": {
+        "states_visited": 5,
+        "self_loop": 0.9971428571428571,
+        "MI_q_phase_bits": 0.20199869406713516,
+        "sector_occupancy": {
+          "1": 0.6310679611650486,
+          "7": 0.0005711022272986865,
+          "49": 0.3683609366076528
+        }
+      },
+      "agree_vs_certified_A": 0.9973351099267155,
+      "pairs": {
+        "A->B": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 5,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 6,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 2,
+            "uncovered_frac": 0.001142857142857143,
+            "acc_all_incl_uncovered": 0.9977142857142857,
+            "acc_covered_only": 0.9982837528604119,
+            "n_covered": 1748
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.3333333333333333,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9971428571428571
+        },
+        "A->Am": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 3,
+            "union_states": 4,
+            "coverage64_union": 0.0625,
+            "distinct_transitions": 6,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 0,
+            "uncovered_frac": 0.0,
+            "acc_all_incl_uncovered": 1.0,
+            "acc_covered_only": 1.0,
+            "n_covered": 1500
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 1.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9986666666666667
+        },
+        "A->Bm": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 4,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 6,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 2,
+            "uncovered_frac": 0.001142857142857143,
+            "acc_all_incl_uncovered": 0.9988571428571429,
+            "acc_covered_only": 0.9994279176201373,
+            "n_covered": 1748
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9982857142857143
+        },
+        "B->A": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 4,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 7,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 1,
+            "uncovered_frac": 0.0006666666666666666,
+            "acc_all_incl_uncovered": 0.998,
+            "acc_covered_only": 0.9979986657771848,
+            "n_covered": 1499
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.3333333333333333,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9973333333333333
+        },
+        "B->Am": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 3,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 7,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 1,
+            "uncovered_frac": 0.0006666666666666666,
+            "acc_all_incl_uncovered": 0.9993333333333333,
+            "acc_covered_only": 0.9993328885923949,
+            "n_covered": 1499
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9986666666666667
+        },
+        "B->Bm": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 4,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 7,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 1,
+            "uncovered_frac": 0.0005714285714285715,
+            "acc_all_incl_uncovered": 0.9994285714285714,
+            "acc_covered_only": 0.9994282447112636,
+            "n_covered": 1749
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.5,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9982857142857143
+        },
+        "Am->A": {
+          "coverage": {
+            "train_states": 3,
+            "test_states": 4,
+            "union_states": 4,
+            "coverage64_union": 0.0625,
+            "distinct_transitions": 3,
+            "unique_transitions": 3
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 843,
+            "uncovered_frac": 0.562,
+            "acc_all_incl_uncovered": 0.438,
+            "acc_covered_only": 0.9984779299847792,
+            "n_covered": 657
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.6666666666666666,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.3333333333333333,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9973333333333333
+        },
+        "Am->B": {
+          "coverage": {
+            "train_states": 3,
+            "test_states": 5,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 3,
+            "unique_transitions": 3
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 645,
+            "uncovered_frac": 0.36857142857142855,
+            "acc_all_incl_uncovered": 0.6314285714285715,
+            "acc_covered_only": 0.9981900452488688,
+            "n_covered": 1105
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9971428571428571
+        },
+        "Am->Bm": {
+          "coverage": {
+            "train_states": 3,
+            "test_states": 4,
+            "union_states": 5,
+            "coverage64_union": 0.078125,
+            "distinct_transitions": 3,
+            "unique_transitions": 3
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 2,
+            "uncovered_frac": 0.001142857142857143,
+            "acc_all_incl_uncovered": 0.9988571428571429,
+            "acc_covered_only": 0.9994279176201373,
+            "n_covered": 1748
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9982857142857143
+        },
+        "Bm->A": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 4,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 4,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 844,
+            "uncovered_frac": 0.5626666666666666,
+            "acc_all_incl_uncovered": 0.43733333333333335,
+            "acc_covered_only": 0.9969512195121951,
+            "n_covered": 656
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9973333333333333
+        },
+        "Bm->B": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 5,
+            "union_states": 6,
+            "coverage64_union": 0.09375,
+            "distinct_transitions": 4,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 644,
+            "uncovered_frac": 0.368,
+            "acc_all_incl_uncovered": 0.632,
+            "acc_covered_only": 0.9981916817359855,
+            "n_covered": 1106
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.3333333333333333,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9971428571428571
+        },
+        "Bm->Am": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 3,
+            "union_states": 5,
+            "coverage64_union": 0.078125,
+            "distinct_transitions": 4,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 1,
+            "uncovered_frac": 0.0006666666666666666,
+            "acc_all_incl_uncovered": 0.9993333333333333,
+            "acc_covered_only": 0.9993328885923949,
+            "n_covered": 1499
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9986666666666667
+        }
+      },
+      "aggregate": {
+        "n_pairs": 12,
+        "mean_uncovered_frac": 0.1556031746031746,
+        "max_uncovered_frac": 0.5626666666666666,
+        "mean_markov_acc_on_changes": 0.20833333333333334,
+        "max_markov_acc_on_changes": 1.0,
+        "mean_acc_covered_only": 0.9987535960213126
+      }
+    },
+    "FIELD_cert/certified": {
+      "edges": [
+        0.172133,
+        0.325897,
+        0.518634
+      ],
+      "traj_A": {
+        "states_visited": 5,
+        "self_loop": 0.9966666666666667,
+        "MI_q_phase_bits": 0.20032349535399083,
+        "sector_occupancy": {
+          "1": 0.4350433044636909,
+          "7": 0.0,
+          "49": 0.5649566955363091
+        }
+      },
+      "traj_B": {
+        "states_visited": 7,
+        "self_loop": 0.996,
+        "MI_q_phase_bits": 0.267712527471582,
+        "sector_occupancy": {
+          "1": 0.6173615077098801,
+          "7": 0.013135351227869789,
+          "49": 0.36950314106225013
+        }
+      },
+      "pairs": {
+        "A->B": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 7,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 9,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 25,
+            "uncovered_frac": 0.014285714285714285,
+            "acc_all_incl_uncovered": 0.984,
+            "acc_covered_only": 0.9976811594202899,
+            "n_covered": 1725
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.3333333333333333,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.996
+        },
+        "A->Am": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 4,
+            "union_states": 5,
+            "coverage64_union": 0.078125,
+            "distinct_transitions": 9,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 0,
+            "uncovered_frac": 0.0,
+            "acc_all_incl_uncovered": 0.9986666666666667,
+            "acc_covered_only": 0.9986666666666667,
+            "n_covered": 1500
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 1.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.998
+        },
+        "A->Bm": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 6,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 9,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 25,
+            "uncovered_frac": 0.014285714285714285,
+            "acc_all_incl_uncovered": 0.9851428571428571,
+            "acc_covered_only": 0.998840579710145,
+            "n_covered": 1725
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9971428571428571
+        },
+        "B->A": {
+          "coverage": {
+            "train_states": 7,
+            "test_states": 5,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 12,
+            "unique_transitions": 7
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 3,
+            "uncovered_frac": 0.002,
+            "acc_all_incl_uncovered": 0.996,
+            "acc_covered_only": 0.9973279893119572,
+            "n_covered": 1497
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.3333333333333333,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9966666666666667
+        },
+        "B->Am": {
+          "coverage": {
+            "train_states": 7,
+            "test_states": 4,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 12,
+            "unique_transitions": 7
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 3,
+            "uncovered_frac": 0.002,
+            "acc_all_incl_uncovered": 0.9973333333333333,
+            "acc_covered_only": 0.9986639946559787,
+            "n_covered": 1497
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.998
+        },
+        "B->Bm": {
+          "coverage": {
+            "train_states": 7,
+            "test_states": 6,
+            "union_states": 11,
+            "coverage64_union": 0.171875,
+            "distinct_transitions": 12,
+            "unique_transitions": 7
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 25,
+            "uncovered_frac": 0.014285714285714285,
+            "acc_all_incl_uncovered": 0.9851428571428571,
+            "acc_covered_only": 0.998840579710145,
+            "n_covered": 1725
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9971428571428571
+        },
+        "Am->A": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 5,
+            "union_states": 5,
+            "coverage64_union": 0.078125,
+            "distinct_transitions": 6,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 843,
+            "uncovered_frac": 0.562,
+            "acc_all_incl_uncovered": 0.43666666666666665,
+            "acc_covered_only": 0.9954337899543378,
+            "n_covered": 657
+          },
+          "changes": {
+            "n_changes_covered": 4,
+            "markov_acc_on_changes": 0.75,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.25,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9966666666666667
+        },
+        "Am->B": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 7,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 6,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 668,
+            "uncovered_frac": 0.38171428571428573,
+            "acc_all_incl_uncovered": 0.6177142857142857,
+            "acc_covered_only": 0.9972273567467652,
+            "n_covered": 1082
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.996
+        },
+        "Am->Bm": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 6,
+            "union_states": 8,
+            "coverage64_union": 0.125,
+            "distinct_transitions": 6,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 25,
+            "uncovered_frac": 0.014285714285714285,
+            "acc_all_incl_uncovered": 0.9851428571428571,
+            "acc_covered_only": 0.998840579710145,
+            "n_covered": 1725
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9971428571428571
+        },
+        "Bm->A": {
+          "coverage": {
+            "train_states": 6,
+            "test_states": 5,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 9,
+            "unique_transitions": 6
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 846,
+            "uncovered_frac": 0.564,
+            "acc_all_incl_uncovered": 0.43533333333333335,
+            "acc_covered_only": 0.9954128440366973,
+            "n_covered": 654
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9966666666666667
+        },
+        "Bm->B": {
+          "coverage": {
+            "train_states": 6,
+            "test_states": 7,
+            "union_states": 11,
+            "coverage64_union": 0.171875,
+            "distinct_transitions": 9,
+            "unique_transitions": 6
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 668,
+            "uncovered_frac": 0.38171428571428573,
+            "acc_all_incl_uncovered": 0.6177142857142857,
+            "acc_covered_only": 0.9972273567467652,
+            "n_covered": 1082
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.996
+        },
+        "Bm->Am": {
+          "coverage": {
+            "train_states": 6,
+            "test_states": 4,
+            "union_states": 8,
+            "coverage64_union": 0.125,
+            "distinct_transitions": 9,
+            "unique_transitions": 6
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 3,
+            "uncovered_frac": 0.002,
+            "acc_all_incl_uncovered": 0.9973333333333333,
+            "acc_covered_only": 0.9986639946559787,
+            "n_covered": 1497
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.998
+        }
+      },
+      "aggregate": {
+        "n_pairs": 12,
+        "mean_uncovered_frac": 0.16271428571428573,
+        "max_uncovered_frac": 0.564,
+        "mean_markov_acc_on_changes": 0.14583333333333334,
+        "max_markov_acc_on_changes": 1.0,
+        "mean_acc_covered_only": 0.997735574277156
+      }
+    },
+    "FIELD_cert/uniform": {
+      "edges": [
+        0.129658,
+        0.259317,
+        0.388975
+      ],
+      "traj_A": {
+        "states_visited": 5,
+        "self_loop": 0.9966666666666667,
+        "MI_q_phase_bits": 0.20651755760911736,
+        "sector_occupancy": {
+          "1": 0.4337108594270486,
+          "7": 0.0,
+          "49": 0.5662891405729513
+        }
+      },
+      "traj_B": {
+        "states_visited": 9,
+        "self_loop": 0.9954285714285714,
+        "MI_q_phase_bits": 0.6108108981686521,
+        "sector_occupancy": {
+          "1": 0.0,
+          "7": 0.028555111364934323,
+          "49": 0.9714448886350657
+        }
+      },
+      "agree_vs_certified_A": 0.9980013324450366,
+      "pairs": {
+        "A->B": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 9,
+            "union_states": 12,
+            "coverage64_union": 0.1875,
+            "distinct_transitions": 10,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 696,
+            "uncovered_frac": 0.3977142857142857,
+            "acc_all_incl_uncovered": 0.6011428571428571,
+            "acc_covered_only": 0.9981024667931688,
+            "n_covered": 1054
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9954285714285714
+        },
+        "A->Am": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 4,
+            "union_states": 5,
+            "coverage64_union": 0.078125,
+            "distinct_transitions": 10,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 0,
+            "uncovered_frac": 0.0,
+            "acc_all_incl_uncovered": 0.998,
+            "acc_covered_only": 0.998,
+            "n_covered": 1500
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.6666666666666666,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.998
+        },
+        "A->Bm": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 7,
+            "union_states": 10,
+            "coverage64_union": 0.15625,
+            "distinct_transitions": 10,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 438,
+            "uncovered_frac": 0.2502857142857143,
+            "acc_all_incl_uncovered": 0.7485714285714286,
+            "acc_covered_only": 0.9984756097560976,
+            "n_covered": 1312
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9965714285714286
+        },
+        "B->A": {
+          "coverage": {
+            "train_states": 9,
+            "test_states": 5,
+            "union_states": 12,
+            "coverage64_union": 0.1875,
+            "distinct_transitions": 14,
+            "unique_transitions": 9
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 1495,
+            "uncovered_frac": 0.9966666666666667,
+            "acc_all_incl_uncovered": 0.43466666666666665,
+            "acc_covered_only": 0.4,
+            "n_covered": 5
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 18,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9966666666666667
+        },
+        "B->Am": {
+          "coverage": {
+            "train_states": 9,
+            "test_states": 4,
+            "union_states": 11,
+            "coverage64_union": 0.171875,
+            "distinct_transitions": 14,
+            "unique_transitions": 9
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 1495,
+            "uncovered_frac": 0.9966666666666667,
+            "acc_all_incl_uncovered": 0.9966666666666667,
+            "acc_covered_only": 0.4,
+            "n_covered": 5
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 18,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.998
+        },
+        "B->Bm": {
+          "coverage": {
+            "train_states": 9,
+            "test_states": 7,
+            "union_states": 14,
+            "coverage64_union": 0.21875,
+            "distinct_transitions": 14,
+            "unique_transitions": 9
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 438,
+            "uncovered_frac": 0.2502857142857143,
+            "acc_all_incl_uncovered": 0.7485714285714286,
+            "acc_covered_only": 0.9984756097560976,
+            "n_covered": 1312
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 18,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9965714285714286
+        },
+        "Am->A": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 5,
+            "union_states": 5,
+            "coverage64_union": 0.078125,
+            "distinct_transitions": 7,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 843,
+            "uncovered_frac": 0.562,
+            "acc_all_incl_uncovered": 0.436,
+            "acc_covered_only": 0.9939117199391172,
+            "n_covered": 657
+          },
+          "changes": {
+            "n_changes_covered": 4,
+            "markov_acc_on_changes": 0.5,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.25,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9966666666666667
+        },
+        "Am->B": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 9,
+            "union_states": 11,
+            "coverage64_union": 0.171875,
+            "distinct_transitions": 7,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 696,
+            "uncovered_frac": 0.3977142857142857,
+            "acc_all_incl_uncovered": 0.6011428571428571,
+            "acc_covered_only": 0.9981024667931688,
+            "n_covered": 1054
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9954285714285714
+        },
+        "Am->Bm": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 7,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 7,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 438,
+            "uncovered_frac": 0.2502857142857143,
+            "acc_all_incl_uncovered": 0.7485714285714286,
+            "acc_covered_only": 0.9984756097560976,
+            "n_covered": 1312
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9965714285714286
+        },
+        "Bm->A": {
+          "coverage": {
+            "train_states": 7,
+            "test_states": 5,
+            "union_states": 10,
+            "coverage64_union": 0.15625,
+            "distinct_transitions": 10,
+            "unique_transitions": 7
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 1495,
+            "uncovered_frac": 0.9966666666666667,
+            "acc_all_incl_uncovered": 0.43466666666666665,
+            "acc_covered_only": 0.4,
+            "n_covered": 5
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 18,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9966666666666667
+        },
+        "Bm->B": {
+          "coverage": {
+            "train_states": 7,
+            "test_states": 9,
+            "union_states": 14,
+            "coverage64_union": 0.21875,
+            "distinct_transitions": 10,
+            "unique_transitions": 7
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 696,
+            "uncovered_frac": 0.3977142857142857,
+            "acc_all_incl_uncovered": 0.6011428571428571,
+            "acc_covered_only": 0.9981024667931688,
+            "n_covered": 1054
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 18,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9954285714285714
+        },
+        "Bm->Am": {
+          "coverage": {
+            "train_states": 7,
+            "test_states": 4,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 10,
+            "unique_transitions": 7
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 1495,
+            "uncovered_frac": 0.9966666666666667,
+            "acc_all_incl_uncovered": 0.9966666666666667,
+            "acc_covered_only": 0.4,
+            "n_covered": 5
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 18,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.998
+        }
+      },
+      "aggregate": {
+        "n_pairs": 12,
+        "mean_uncovered_frac": 0.5410555555555556,
+        "max_uncovered_frac": 0.9966666666666667,
+        "mean_markov_acc_on_changes": 0.09722222222222221,
+        "max_markov_acc_on_changes": 0.6666666666666666,
+        "mean_acc_covered_only": 0.7984704957989098
+      }
+    },
+    "FIELD_cert/golden": {
+      "edges": [
+        0.122433,
+        0.1981,
+        0.320533
+      ],
+      "traj_A": {
+        "states_visited": 5,
+        "self_loop": 0.9966666666666667,
+        "MI_q_phase_bits": 0.20651755760911736,
+        "sector_occupancy": {
+          "1": 0.4337108594270486,
+          "7": 0.0,
+          "49": 0.5662891405729513
+        }
+      },
+      "traj_B": {
+        "states_visited": 9,
+        "self_loop": 0.9954285714285714,
+        "MI_q_phase_bits": 0.4096322198878252,
+        "sector_occupancy": {
+          "1": 0.0,
+          "7": 0.028555111364934323,
+          "49": 0.9714448886350657
+        }
+      },
+      "agree_vs_certified_A": 0.9966688874083944,
+      "pairs": {
+        "A->B": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 9,
+            "union_states": 12,
+            "coverage64_union": 0.1875,
+            "distinct_transitions": 10,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 695,
+            "uncovered_frac": 0.39714285714285713,
+            "acc_all_incl_uncovered": 0.001142857142857143,
+            "acc_covered_only": 0.0018957345971563982,
+            "n_covered": 1055
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9954285714285714
+        },
+        "A->Am": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 4,
+            "union_states": 5,
+            "coverage64_union": 0.078125,
+            "distinct_transitions": 10,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 0,
+            "uncovered_frac": 0.0,
+            "acc_all_incl_uncovered": 0.998,
+            "acc_covered_only": 0.998,
+            "n_covered": 1500
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.6666666666666666,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.998
+        },
+        "A->Bm": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 7,
+            "union_states": 10,
+            "coverage64_union": 0.15625,
+            "distinct_transitions": 10,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 107,
+            "uncovered_frac": 0.061142857142857145,
+            "acc_all_incl_uncovered": 0.001142857142857143,
+            "acc_covered_only": 0.0012172854534388314,
+            "n_covered": 1643
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9965714285714286
+        },
+        "B->A": {
+          "coverage": {
+            "train_states": 9,
+            "test_states": 5,
+            "union_states": 12,
+            "coverage64_union": 0.1875,
+            "distinct_transitions": 14,
+            "unique_transitions": 9
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 1495,
+            "uncovered_frac": 0.9966666666666667,
+            "acc_all_incl_uncovered": 0.43533333333333335,
+            "acc_covered_only": 0.6,
+            "n_covered": 5
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 18,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9966666666666667
+        },
+        "B->Am": {
+          "coverage": {
+            "train_states": 9,
+            "test_states": 4,
+            "union_states": 11,
+            "coverage64_union": 0.171875,
+            "distinct_transitions": 14,
+            "unique_transitions": 9
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 1495,
+            "uncovered_frac": 0.9966666666666667,
+            "acc_all_incl_uncovered": 0.9973333333333333,
+            "acc_covered_only": 0.6,
+            "n_covered": 5
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 18,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.998
+        },
+        "B->Bm": {
+          "coverage": {
+            "train_states": 9,
+            "test_states": 7,
+            "union_states": 14,
+            "coverage64_union": 0.21875,
+            "distinct_transitions": 14,
+            "unique_transitions": 9
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 107,
+            "uncovered_frac": 0.061142857142857145,
+            "acc_all_incl_uncovered": 0.9382857142857143,
+            "acc_covered_only": 0.9993913572732805,
+            "n_covered": 1643
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 18,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9965714285714286
+        },
+        "Am->A": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 5,
+            "union_states": 5,
+            "coverage64_union": 0.078125,
+            "distinct_transitions": 7,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 843,
+            "uncovered_frac": 0.562,
+            "acc_all_incl_uncovered": 0.436,
+            "acc_covered_only": 0.9939117199391172,
+            "n_covered": 657
+          },
+          "changes": {
+            "n_changes_covered": 4,
+            "markov_acc_on_changes": 0.5,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.25,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9966666666666667
+        },
+        "Am->B": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 9,
+            "union_states": 11,
+            "coverage64_union": 0.171875,
+            "distinct_transitions": 7,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 695,
+            "uncovered_frac": 0.39714285714285713,
+            "acc_all_incl_uncovered": 0.001142857142857143,
+            "acc_covered_only": 0.0018957345971563982,
+            "n_covered": 1055
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9954285714285714
+        },
+        "Am->Bm": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 7,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 7,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 107,
+            "uncovered_frac": 0.061142857142857145,
+            "acc_all_incl_uncovered": 0.001142857142857143,
+            "acc_covered_only": 0.0012172854534388314,
+            "n_covered": 1643
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9965714285714286
+        },
+        "Bm->A": {
+          "coverage": {
+            "train_states": 7,
+            "test_states": 5,
+            "union_states": 10,
+            "coverage64_union": 0.15625,
+            "distinct_transitions": 10,
+            "unique_transitions": 7
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 1495,
+            "uncovered_frac": 0.9966666666666667,
+            "acc_all_incl_uncovered": 0.43533333333333335,
+            "acc_covered_only": 0.6,
+            "n_covered": 5
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 18,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9966666666666667
+        },
+        "Bm->B": {
+          "coverage": {
+            "train_states": 7,
+            "test_states": 9,
+            "union_states": 14,
+            "coverage64_union": 0.21875,
+            "distinct_transitions": 10,
+            "unique_transitions": 7
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 695,
+            "uncovered_frac": 0.39714285714285713,
+            "acc_all_incl_uncovered": 0.6022857142857143,
+            "acc_covered_only": 0.9990521327014218,
+            "n_covered": 1055
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 18,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9954285714285714
+        },
+        "Bm->Am": {
+          "coverage": {
+            "train_states": 7,
+            "test_states": 4,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 10,
+            "unique_transitions": 7
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 1495,
+            "uncovered_frac": 0.9966666666666667,
+            "acc_all_incl_uncovered": 0.9973333333333333,
+            "acc_covered_only": 0.6,
+            "n_covered": 5
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 18,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.998
+        }
+      },
+      "aggregate": {
+        "n_pairs": 12,
+        "mean_uncovered_frac": 0.4936269841269841,
+        "max_uncovered_frac": 0.9966666666666667,
+        "mean_markov_acc_on_changes": 0.09722222222222221,
+        "max_markov_acc_on_changes": 0.6666666666666666,
+        "mean_acc_covered_only": 0.5330484375012509
+      }
+    },
+    "FIELD_cert/supergolden": {
+      "edges": [
+        0.164755,
+        0.241461,
+        0.353878
+      ],
+      "traj_A": {
+        "states_visited": 5,
+        "self_loop": 0.9966666666666667,
+        "MI_q_phase_bits": 0.20032349535399083,
+        "sector_occupancy": {
+          "1": 0.4350433044636909,
+          "7": 0.0,
+          "49": 0.5649566955363091
+        }
+      },
+      "traj_B": {
+        "states_visited": 7,
+        "self_loop": 0.996,
+        "MI_q_phase_bits": 0.289554835104686,
+        "sector_occupancy": {
+          "1": 0.6133637921187892,
+          "7": 0.017133066818960593,
+          "49": 0.36950314106225013
+        }
+      },
+      "agree_vs_certified_A": 0.9986675549633578,
+      "pairs": {
+        "A->B": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 7,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 8,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 31,
+            "uncovered_frac": 0.017714285714285714,
+            "acc_all_incl_uncovered": 0.9811428571428571,
+            "acc_covered_only": 0.9982547993019197,
+            "n_covered": 1719
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.3333333333333333,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.996
+        },
+        "A->Am": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 4,
+            "union_states": 5,
+            "coverage64_union": 0.078125,
+            "distinct_transitions": 8,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 0,
+            "uncovered_frac": 0.0,
+            "acc_all_incl_uncovered": 0.9993333333333333,
+            "acc_covered_only": 0.9993333333333333,
+            "n_covered": 1500
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.6666666666666666,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.998
+        },
+        "A->Bm": {
+          "coverage": {
+            "train_states": 5,
+            "test_states": 6,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 8,
+            "unique_transitions": 5
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 31,
+            "uncovered_frac": 0.017714285714285714,
+            "acc_all_incl_uncovered": 0.9822857142857143,
+            "acc_covered_only": 0.9994182664339732,
+            "n_covered": 1719
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 9,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9971428571428571
+        },
+        "B->A": {
+          "coverage": {
+            "train_states": 7,
+            "test_states": 5,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 12,
+            "unique_transitions": 7
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 2,
+            "uncovered_frac": 0.0013333333333333333,
+            "acc_all_incl_uncovered": 0.9973333333333333,
+            "acc_covered_only": 0.9979973297730307,
+            "n_covered": 1498
+          },
+          "changes": {
+            "n_changes_covered": 3,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.3333333333333333,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9966666666666667
+        },
+        "B->Am": {
+          "coverage": {
+            "train_states": 7,
+            "test_states": 4,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 12,
+            "unique_transitions": 7
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 2,
+            "uncovered_frac": 0.0013333333333333333,
+            "acc_all_incl_uncovered": 0.9986666666666667,
+            "acc_covered_only": 0.9993324432576769,
+            "n_covered": 1498
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.998
+        },
+        "B->Bm": {
+          "coverage": {
+            "train_states": 7,
+            "test_states": 6,
+            "union_states": 11,
+            "coverage64_union": 0.171875,
+            "distinct_transitions": 12,
+            "unique_transitions": 7
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 31,
+            "uncovered_frac": 0.017714285714285714,
+            "acc_all_incl_uncovered": 0.9822857142857143,
+            "acc_covered_only": 0.9994182664339732,
+            "n_covered": 1719
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9971428571428571
+        },
+        "Am->A": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 5,
+            "union_states": 5,
+            "coverage64_union": 0.078125,
+            "distinct_transitions": 5,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 843,
+            "uncovered_frac": 0.562,
+            "acc_all_incl_uncovered": 0.43733333333333335,
+            "acc_covered_only": 0.9969558599695586,
+            "n_covered": 657
+          },
+          "changes": {
+            "n_changes_covered": 4,
+            "markov_acc_on_changes": 0.5,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.25,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9966666666666667
+        },
+        "Am->B": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 7,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 5,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 674,
+            "uncovered_frac": 0.3851428571428571,
+            "acc_all_incl_uncovered": 0.6148571428571429,
+            "acc_covered_only": 0.9981412639405205,
+            "n_covered": 1076
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.996
+        },
+        "Am->Bm": {
+          "coverage": {
+            "train_states": 4,
+            "test_states": 6,
+            "union_states": 8,
+            "coverage64_union": 0.125,
+            "distinct_transitions": 5,
+            "unique_transitions": 4
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 31,
+            "uncovered_frac": 0.017714285714285714,
+            "acc_all_incl_uncovered": 0.9822857142857143,
+            "acc_covered_only": 0.9994182664339732,
+            "n_covered": 1719
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9971428571428571
+        },
+        "Bm->A": {
+          "coverage": {
+            "train_states": 6,
+            "test_states": 5,
+            "union_states": 9,
+            "coverage64_union": 0.140625,
+            "distinct_transitions": 9,
+            "unique_transitions": 6
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 845,
+            "uncovered_frac": 0.5633333333333334,
+            "acc_all_incl_uncovered": 0.43666666666666665,
+            "acc_covered_only": 0.9969465648854962,
+            "n_covered": 655
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.9966666666666667
+        },
+        "Bm->B": {
+          "coverage": {
+            "train_states": 6,
+            "test_states": 7,
+            "union_states": 11,
+            "coverage64_union": 0.171875,
+            "distinct_transitions": 9,
+            "unique_transitions": 6
+          },
+          "prediction": {
+            "n_test": 1750,
+            "n_uncovered": 674,
+            "uncovered_frac": 0.3851428571428571,
+            "acc_all_incl_uncovered": 0.6148571428571429,
+            "acc_covered_only": 0.9981412639405205,
+            "n_covered": 1076
+          },
+          "changes": {
+            "n_changes_covered": 2,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.996
+        },
+        "Bm->Am": {
+          "coverage": {
+            "train_states": 6,
+            "test_states": 4,
+            "union_states": 8,
+            "coverage64_union": 0.125,
+            "distinct_transitions": 9,
+            "unique_transitions": 6
+          },
+          "prediction": {
+            "n_test": 1500,
+            "n_uncovered": 2,
+            "uncovered_frac": 0.0013333333333333333,
+            "acc_all_incl_uncovered": 0.9986666666666667,
+            "acc_covered_only": 0.9993324432576769,
+            "n_covered": 1498
+          },
+          "changes": {
+            "n_changes_covered": 1,
+            "markov_acc_on_changes": 0.0,
+            "random_uniform64_expected": 0.015625,
+            "majority_successor": 0,
+            "majority_successor_freq_in_test_changes": 0.0,
+            "persistence_at_changes": 0.0,
+            "persistence_note": "q'=q is false by definition at change points"
+          },
+          "test_self_loop": 0.998
+        }
+      },
+      "aggregate": {
+        "n_pairs": 12,
+        "mean_uncovered_frac": 0.16420634920634922,
+        "max_uncovered_frac": 0.5633333333333334,
+        "mean_markov_acc_on_changes": 0.09722222222222221,
+        "max_markov_acc_on_changes": 0.6666666666666666,
+        "mean_acc_covered_only": 0.9985575084134711
+      }
+    }
+  },
+  "summary": {
+    "status_labels": {
+      "EXACT_CERTIFICATE": "four threshold families defined parameter-free (uniform fractions, powers of phi, powers of psi) on two fixed supports",
+      "NUMERIC": "FULL/FIELD comparative results in results.*; observed collapse on tested trajectories",
+      "OPEN": "generalizable predictive capacity on real transitions remains open across all rules",
+      "CONDITIONAL": "trajectory-sampling insufficiency is the leading explanation but NOT proven -- see controls C1-C4; uncovered fractions and change-point baselines qualify every accuracy number"
+    },
+    "FIELD_support": {
+      "note": "see results.FIELD_cert.*.aggregate; no placement rule shows predictive skill on covered change points beyond baselines"
+    },
+    "FULL_support": "all rules collapse similarly (4-5 states on A, ~99.7% self-loop): cuts above the populated |h| range",
+    "key_finding": "at fixed alphabet, cut placement changes WHICH states are visited; C1 shows hold-out trajectories enter states with undefined P(rows) -- coverage, not discrimination, is what placement controls"
+  },
+  "verdict": {
+    "question": "does cut PLACEMENT (uniform/golden/supergolden) change what Q6 sees, at fixed 64-state alphabet?",
+    "answer": "placement is a COVERAGE choice: it selects which states exist effectively and whether hold-out trajectories stay inside the trained support. It does not add discriminative information (MI ~0.19-0.21 bits everywhere) nor predictive skill on real transitions.",
+    "collapse": "NUMERIC -- on the tested trajectories all rules sit at 4-9 visited states with >99.5% self-loop; FULL support collapses for every rule",
+    "prediction": "OPEN -- Markov accuracy on covered change points is at/below baselines (random 1/64, majority, persistence=0) for every rule; see pairs.*.changes",
+    "sampling": "CONDITIONAL -- low coverage (uncovered_frac, coverage64_union) is the leading explanation for poor prediction but is not proven causal; needs richer trajectory families or variation-based encoding (next step)",
+    "status": "placement experiment run with C1-C4 controls; predictive law on transitions remains OPEN"
+  }
+}

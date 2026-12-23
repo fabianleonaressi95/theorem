@@ -1,0 +1,83 @@
+{
+  "audit": "T006_T007_Q6_REAL_MATRIX_EXACT_AUDIT",
+  "status": "EXACT_CERTIFICATE",
+  "base_field": "Q (integer input matrices; exact rational nullspace/rank)",
+  "q6": {
+    "vertices": 64,
+    "edges": 192,
+    "square_faces": 240,
+    "D1_shape": [
+      240,
+      192
+    ],
+    "rank_D0": 63,
+    "rank_D1": 129,
+    "D1_D0_zero_exact": true,
+    "D0_cochain_shape": [
+      192,
+      64
+    ],
+    "D0_boundary_shape": [
+      64,
+      192
+    ],
+    "boundary_annihilates_cycle_basis_exact": true
+  },
+  "cycle_lattice": {
+    "basis_shape": [
+      129,
+      192
+    ],
+    "rank": 129,
+    "integer_gauss_law_exact": true,
+    "fundamental_chord_block_identity": true,
+    "rank_Z1": 129,
+    "basis_sha256": "756aeb270c45f8c24932fe8b056b11ecde4b03a3d3d3579495fb11eb875d44a0",
+    "Z1_saturated_in_Z192": true
+  },
+  "d5_mode_map": {
+    "operator": "D1^T D1",
+    "eigenvalue": 12,
+    "eigenspace_dimension_exact": 5,
+    "eigen_equation_exact": true,
+    "contained_in_cycle_space_exact": true,
+    "cycle_to_mode_matrix_shape": [
+      129,
+      5
+    ],
+    "cycle_to_mode_rank_Q": 5,
+    "integer_kernel_rank": 124,
+    "integer_kernel_witnesses_annihilated_exact": true,
+    "kernel_saturated": true,
+    "quotient_rank": 5,
+    "quotient_torsion_free": true,
+    "mode_map_sha256": "9173b9624074541976cb7fe3761de7e2196e62b6d0105b5c0d5bded20af486b0",
+    "interpretation": "Z^129/K_Z embeds as a rank-five subgroup of Q^5; the annihilator quotient H_L/G is therefore a connected 5-torus.",
+    "L_saturated_in_Z192": true
+  },
+  "scope": {
+    "certified": [
+      "exact Q6 real/integer incidence matrices and ranks",
+      "exact 12-eigenspace dimension five over Q",
+      "exact cycle-to-mode rank five",
+      "exact rational kernel dimension 124",
+      "full integral fundamental cycle basis",
+      "saturation and torsion-freeness by kernel argument"
+    ],
+    "not_certified": [
+      "numerical evaluation of the complete rank-124 Wilson fibre sum",
+      "a Wilson-to-Hua/Bergman density limit",
+      "a physical 3+1-dimensional reduction"
+    ]
+  },
+  "provenance": {
+    "reconstructed_from_main_sources": [
+      "src/rgs_q6_equivariant_cochains.py",
+      "src/rgs_q6_u1_character_electric_flux.py",
+      "src/rgs_q6_d5_integer_fiber_quotient.py"
+    ],
+    "method": "Independent exact SymPy reconstruction in this session; the local commit 0797ff0d was not available from the remote repository.",
+    "matrix_convention": "Repository cochain convention: D0_cochain is 192x64; the vertex-edge boundary matrix used in T006/T007 is D0_boundary = D0_cochain^T, 64x192.",
+    "saturation_argument": "Z1 is the kernel of the integer boundary map Z^192 -> Z^64, hence saturated; the fundamental-cycle matrix identifies Z^129 with Z1. K_Z is the kernel of the rational mode map Z^129 -> Q^5, hence saturated. Therefore L=K_Z*C is saturated in Z^192."
+  }
+}

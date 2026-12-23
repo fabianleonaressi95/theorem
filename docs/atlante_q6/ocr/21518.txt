@@ -1,0 +1,80 @@
+TAVOLA C: LO SPAZIO RS DELLE CONFIGURAZIONI
+
+Sei coordinate organizzate in due gruppi da tre: non dimensioni fisiche, ma spazio di stato binoculare
+
+IMPORTANTE: R$ non rappresenta sei dimensioni spaziali fisiche, ma lo spazio delle configurazioni
+
+congiunte delle due osservazioni 3D: P
+
+(xu Yu ZL XR: Yi Zr) E RS
+
+Canale Sinistro L € R?
+
+Canale Destro R € R°
+
+Spazio di Configurazione Binoculare
+
+RS = Rî x R$
+
+ZL
+
+ZR
+
+PL = (XL Yur 21)
+
+Pr = (Xp Yer Zk)
+
+DOT
+
+©
+
+P= po Yur ZL Xev e Zp)
+
+Yt
+
+Vincoli Geometrici e Epipolari
+
+yr
+
+XL
+
+(Constraints)
+
+XR
+
+A
+
+Rigid baseline constraint:
+
+Spherical object constraint:
+
+|IPL - Pall = (interocular distance)
+
+(K- Xo)? + (y - yo)? + (2 - 20)? = 1?
+
+C3
+
+bd
+
+Sottovarietà dei punti fisicamente realizzabili
+
+Epipolar constraint:
+
+(Vincolo di corrispondenza):
+
+PI.E-P,=
+
+Only un bass-dimensional manifold in RS is physically
+
+possible due to visual constraints.
+
+Occhio Sinistro L: (x, yL, ZL)
+
+L'osservazione simultanea vincola le coordinate:
+
+Occhio Destro R: (xg, Yr, Ze)
+
+P= (XL, Yur Zi Xp Yer Ze) € Ri
+
+la disparità riduce i gradi di libertà effettivi
+

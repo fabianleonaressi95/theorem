@@ -40,11 +40,19 @@ def anisotropy_persistence_bound(reference_operator, current_operator, *, tolera
     dev_norm = float(np.linalg.norm(dev_ref, "fro"))
     perturbation = float(np.linalg.norm(dev_delta, "fro"))
     lower = dev_norm - perturbation
+    # Spectral spread (lambda_max - lambda_min) of the symmetric part of
+    # the deviatoric reference, lower-bounded under the perturbation:
+    # |spread(A)-spread(B)| <= 2 ||A-B||_2 <= 2 ||A-B||_F (Weyl).
+    w_ref = np.linalg.eigvalsh(_sym(dev_ref))
+    spread_ref = float(w_ref[-1] - w_ref[0])
+    spread_lower = spread_ref - 2.0 * perturbation
     return {
         "status": "CERTIFIED_NONISOTROPIC" if lower > tolerance else "NOT_CERTIFIED",
         "reference_deviatoric_frobenius": dev_norm,
         "deviatoric_perturbation_frobenius": perturbation,
         "deviatoric_norm_lower_bound": lower,
+        "reference_deviatoric_spectral_spread": spread_ref,
+        "spectral_spread_lower_bound": spread_lower,
         "tolerance": float(tolerance),
         "comparison_gauge": "fixed archived J_A/J_B coefficient basis; T=G^{-1}K",
     }

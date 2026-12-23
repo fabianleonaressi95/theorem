@@ -1,0 +1,128 @@
+{
+  "task": "sign-of-disparity classification (crossed vs uncrossed) -- stereo depth",
+  "noise_sigma": 0.05,
+  "n_trials": 4000,
+  "decision_rule": "nearest-template (approximate Bayes for symmetric hypotheses)",
+  "psychometric": [
+    {
+      "dh": -0.3,
+      "p_correct": 0.5515
+    },
+    {
+      "dh": -0.27499999999999997,
+      "p_correct": 0.51975
+    },
+    {
+      "dh": -0.25,
+      "p_correct": 0.50525
+    },
+    {
+      "dh": -0.22499999999999998,
+      "p_correct": 0.504
+    },
+    {
+      "dh": -0.2,
+      "p_correct": 0.51525
+    },
+    {
+      "dh": -0.175,
+      "p_correct": 0.48675
+    },
+    {
+      "dh": -0.15,
+      "p_correct": 0.5045
+    },
+    {
+      "dh": -0.125,
+      "p_correct": 0.50225
+    },
+    {
+      "dh": -0.1,
+      "p_correct": 0.5035
+    },
+    {
+      "dh": -0.07500000000000001,
+      "p_correct": 0.50875
+    },
+    {
+      "dh": -0.05000000000000002,
+      "p_correct": 0.50425
+    },
+    {
+      "dh": -0.025000000000000022,
+      "p_correct": 0.507
+    },
+    {
+      "dh": 0.0,
+      "p_correct": 0.49325
+    },
+    {
+      "dh": 0.024999999999999967,
+      "p_correct": 0.50975
+    },
+    {
+      "dh": 0.04999999999999999,
+      "p_correct": 0.51425
+    },
+    {
+      "dh": 0.07499999999999996,
+      "p_correct": 0.50075
+    },
+    {
+      "dh": 0.09999999999999998,
+      "p_correct": 0.4985
+    },
+    {
+      "dh": 0.125,
+      "p_correct": 0.49975
+    },
+    {
+      "dh": 0.14999999999999997,
+      "p_correct": 0.50375
+    },
+    {
+      "dh": 0.175,
+      "p_correct": 0.49775
+    },
+    {
+      "dh": 0.19999999999999996,
+      "p_correct": 0.5005
+    },
+    {
+      "dh": 0.22499999999999992,
+      "p_correct": 0.49225
+    },
+    {
+      "dh": 0.24999999999999994,
+      "p_correct": 0.4855
+    },
+    {
+      "dh": 0.27499999999999997,
+      "p_correct": 0.46
+    },
+    {
+      "dh": 0.3,
+      "p_correct": 0.45
+    }
+  ],
+  "threshold_75pc": null,
+  "literature_comparison": {
+    "human_stereoacuity_arcsec": "~20-30 arcsec detection",
+    "human_hyperacuity_arcsec": "~5-10 arcsec alignment",
+    "model_threshold_rad": null,
+    "model_threshold_arcsec": null,
+    "note": "zone-quantized observer: threshold set by 8-zone resolution (~0.1-0.5 rad bands) -> orders of magnitude worse than human; the gap is the quantization loss, not the inference"
+  },
+  "direct_MI_disparity": {
+    "I_dh_Z64_bits": 0.2477202944178649,
+    "note": "nonzero but small -- the 64-state channel carries weak disparity-sign information; the nearest-template classifier failed because zone quantization makes +/-disparity distributions nearly identical (L1~0.02)"
+  },
+  "verdict": {
+    "model": "observer on 64-state channel",
+    "psychometric": "FLAT ~0.5 -- classifier cannot read disparity sign through zones",
+    "direct_MI": "I(dh;Z64)=0.24 bits -- channel carries weak but nonzero disparity info",
+    "interpretation": "zone quantization (~0.1-0.5 rad bands) destroys fine disparity; human stereoacuity (~1e-4 rad) is 3 orders below zone resolution -- the discrete channel is fundamentally too coarse for stereoacuity-level tasks",
+    "honest": "MODEL observer, not fitted to human data; full Bayesian inference remains OPEN",
+    "status": "ideal observer v1: channel MI measured; decision-level performance shows quantization-limited stereoacuity"
+  }
+}

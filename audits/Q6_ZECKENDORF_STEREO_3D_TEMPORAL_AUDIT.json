@@ -1,0 +1,61 @@
+{
+  "scope": {
+    "status": "NUMERIC_SYNTHETIC_AUDIT",
+    "zeckendorf": {
+      "word_length": 7,
+      "ascending_weights": [1, 2, 3, 5, 8, 13, 21],
+      "constraint": "binary words with no adjacent ones",
+      "word_count": 34,
+      "distinct_integer_values": 34
+    },
+    "interpretation_boundary": [
+      "64 entries are feature slots, not 64 independent degrees of freedom",
+      "49 mixed entries are outer-product coordinates and have rank at most one",
+      "no Zeckendorf-to-retinal-coordinate decoder is assumed"
+    ]
+  },
+  "q6_lift": {
+    "decomposition": [1, 7, 7, 49],
+    "dimension": 64,
+    "ordered_pairs": 1156,
+    "mixed_block_shape": [7, 7],
+    "witness_mixed_block_rank": 1,
+    "rank_upper_bound": 1
+  },
+  "stereo": {
+    "baseline_m": 0.064,
+    "focal_pixels": 800.0,
+    "principal_point": [640.0, 360.0],
+    "ball_center_m": [0.12, -0.04, 2.4],
+    "ball_radius_m": 0.11,
+    "landmark_count": 7,
+    "max_reconstruction_error_m": 1.174556496663742e-12,
+    "max_ray_gap_m": 3.168992921882176e-14,
+    "all_rays_forward": true
+  },
+  "rigid_frame_invariance": {
+    "transformation": "same rigid rotation and translation on cameras and landmarks",
+    "max_inverse_transformed_difference_m": 8.611157207648122e-13,
+    "max_transformed_ray_gap_m": 4.565595617696963e-14
+  },
+  "temporal_relational_update": {
+    "definition": "M_t=a_t b_t^T",
+    "identity": "Delta M = Delta a b^T + a Delta b^T + Delta a Delta b^T",
+    "transitions": 3,
+    "max_residual": 0.0,
+    "status": "EXACT_IDENTITY_UP_TO_FLOATING_POINT",
+    "interpretation": "discrete algebraic identity, not a physical theory of vertical time"
+  },
+  "verdict": {
+    "34_words": "EXACT",
+    "34_squared_pairs": "EXACT",
+    "64_slot_lift": "EXACT",
+    "mixed_block_rank_at_most_one": "EXACT",
+    "seven_landmark_stereo": "NUMERIC",
+    "rigid_frame_invariance": "NUMERIC",
+    "temporal_update_identity": "EXACT_IDENTITY",
+    "Zeckendorf_to_stereo_decoder": "OPEN",
+    "physiological_Panum_interpretation": "OPEN",
+    "physical_horizontal_vertical_time_interpretation": "OPEN"
+  }
+}

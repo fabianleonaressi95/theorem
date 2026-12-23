@@ -1,0 +1,101 @@
+{
+  "scope": "cross-audit of submitted PR heads #1374, #1375, #1376",
+  "pr_heads": {
+    "1374": "9aafe0ecbdd120667264691bdbe4f1b51c06493d",
+    "1375": "851fc8c8bac5dd5900c04c594aeb41f8b857961c",
+    "1376": "dab4db1d7ee5e375ee3521b5cc2dff3df5404dc1"
+  },
+  "cyclopean_zone_rule": {
+    "status": "COORDINATE_IDENTITY_CONFIRMED_PHYSIOLOGICAL_PANUM_OPEN",
+    "cyclopean_zone_match": 1.0,
+    "match_interpretation": "The 1.000 score follows from copying the same cyclopean labels to both eyes. It certifies coordinate-label consistency, not independent validation of Panum fusional tolerance.",
+    "lambda_sweep_labels": {
+      "0.0": [
+        0,
+        1,
+        1
+      ],
+      "0.5": [
+        0,
+        1,
+        1
+      ],
+      "2.0": [
+        0,
+        1,
+        1
+      ],
+      "8.0": [
+        0,
+        1,
+        1
+      ]
+    },
+    "lambda_sweep_finding": "The code multiplies every centroid distance for a given sample by the same positive scalar. The argmin is invariant, so this lambda sweep does not explore a genuine Pareto trade-off.",
+    "stability": "NOT_TESTED_IN_CYCLOPEAN_SCRIPT",
+    "q6_zone_to_T_map": "OPEN",
+    "panum_physiology": "OPEN: no calibrated fusional-area validation."
+  },
+  "zeckendorf_automaton": {
+    "status": "NO_GO_NOT_ESTABLISHED",
+    "codes_0_to_7": {
+      "0": "0",
+      "1": "100000",
+      "2": "10000",
+      "3": "1000",
+      "4": "101000",
+      "5": "100",
+      "6": "100100",
+      "7": "10100"
+    },
+    "max_code_length": 6,
+    "finite_operation_table_entries": 64,
+    "observed_influence_on_fixed_domain": 6,
+    "conclusion": "A finite maximum on the fixed 0..7 domain is not evidence of unbounded propagation. Any operation on 8 symbols has a finite lookup transducer; with 3-bit F2^3 labels, XOR is letter-to-letter. A nontrivial theorem must specify an unbounded Zeckendorf domain and one uniform transducer model.",
+    "still_open": [
+      "canonical zone-to-F2^3 map preserving the desired ANOVA sectors",
+      "constrained/minimal transducer preserving sector structure",
+      "uniform transducer for an explicitly unbounded Zeckendorf relation"
+    ]
+  },
+  "spectral_information": {
+    "status": "EXACT_LINEAR_MODEL_METAMER_CERTIFICATE__INFORMATION_THEORY_OPEN",
+    "spectral_samples": 81,
+    "lms_output_dimension": 3,
+    "matrix_rank": 3,
+    "kernel_dimension": 78,
+    "alternative_spectrum_minimum": 0.00093478331,
+    "spectral_l2_difference": 2.494145409403,
+    "lms_difference_norm": 0.0,
+    "exact_claim": "For the specified 3x81 model sensitivity matrix, rank is 3 and kernel dimension is 78. The constructed pair is nonnegative, spectrally distinct, and LMS-identical to numerical precision.",
+    "not_established": [
+      "3/81 is a rank ratio, not a Shannon-information fraction",
+      "image formation is not modeled; zero chromatic information in images is not proved",
+      "the Fisher-like scalar is not calibrated ideal-observer information without a noise model and parameter derivative",
+      "the model sensitivities are not measured observer-specific fundamentals"
+    ]
+  },
+  "workflow_status": "No pull_request workflow runs were returned for the three original PR head commits at audit time.",
+  "overall": {
+    "certified_within_model": [
+      "shared cyclopean labels yield exact left/right label equality by construction",
+      "the 81-to-3 LMS linear map has rank 3 and kernel dimension 78",
+      "a nonnegative metamer pair exists for the submitted model sensitivity curves",
+      "the fixed 8-zone XOR operation admits a finite lookup implementation"
+    ],
+    "must_be_revised": [
+      "remove the unbounded-carry NO-GO conclusion from the fixed-width 0..7 test",
+      "do not call the cyclopean match score an independent Panum validation",
+      "do not interpret 3/81 as an information-theoretic survival fraction",
+      "do not claim zero chromatic information in images from the cone-map rank calculation"
+    ],
+    "open": [
+      "stability under independently perturbed scenes and eye geometry",
+      "a physically calibrated Panum/oropter validation",
+      "canonical zone-to-T mapping and sector preservation",
+      "uniform transducer properties for an explicitly unbounded Zeckendorf domain",
+      "noise-calibrated ideal-observer analysis and end-to-end image/Q6 information transport",
+      "full Hodge k>=1 and continuum convergence"
+    ]
+  }
+}
