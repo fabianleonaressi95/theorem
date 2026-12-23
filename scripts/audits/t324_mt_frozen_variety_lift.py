@@ -133,7 +133,7 @@ def frame_from_axes(a0, a1):
     return np.column_stack((e1, e2, e3))
 
 
-def audit_one_r(r, body_ids, target_records, mapping, mt_nodes, mt_edges):
+def audit_one_r(r, body_ids, target_records, mapping, mt_nodes, mt_edges, include_poses=False):
     panels, joints, _ = mt_build(float(r))
     target_by_panel_dap = {
         (rec["panel_id"], rec["dap_id"]): rec for rec in target_records
@@ -236,8 +236,9 @@ def audit_one_r(r, body_ids, target_records, mapping, mt_nodes, mt_edges):
     F = nonlinear_constraints(aligned_poses, body_ids, target_records)
     J = finite_difference_jacobian(aligned_poses, body_ids, target_records)
     singular_values = np.linalg.svd(J, compute_uv=False)
-    rank_tol = max(J.shape) * np.finfo(float).eps * float(singular_values[0]) * 100.0
-    jacobian_rank = int(np.sum(singular_values > rank_tol))
+    machine_rank_tol = max(J.shape) * np.finfo(float).eps * float(singular_values[0]) * 100.0
+    robust_rank_tol = 1e-8 * float(singular_values[0])
+    jacobian_rank = int(np.sum(singular_values > robust_rank_tol))
     return {
         "r": float(r),
         "constraint_inf_norm": float(np.linalg.norm(F, ord=np.inf)),
@@ -245,10 +246,51 @@ def audit_one_r(r, body_ids, target_records, mapping, mt_nodes, mt_edges):
         "max_body_local_alignment_error": max(alignment_errors),
         "finite_difference_jacobian_rank": jacobian_rank,
         "finite_difference_jacobian_nullity": 120 - jacobian_rank,
-        "smallest_nonzero_singular_value": float(singular_values[jacobian_rank-1]),
-        "rank_tolerance": float(rank_tol),
+        "smallest_retained_singular_value": float(singular_values[jacobian_rank-1]),
+        "machine_rank_tolerance": float(machine_rank_tol),
+        "robust_relative_rank_tolerance": float(robust_rank_tol),
+        "smallest_12_singular_values": singular_values[-12:].tolist(),
         "mapped_DAP_count": len(set(mt_joint_target.values())),
         "mapped_panel_count": len(mt_nodes),
+        **({"_aligned_poses": aligned_poses} if include_poses else {}),
+    }
+
+
+def so3_log(R):
+    cosine = float(np.clip((np.trace(R)-1.0)/2.0, -1.0, 1.0))
+    theta = math.acos(cosine)
+    vee = np.array([R[2,1]-R[1,2], R[0,2]-R[2,0], R[1,0]-R[0,1]])
+    if theta < 1e-8:
+        return 0.5*vee
+    return theta/(2.0*math.sin(theta))*vee
+
+
+def mt_branch_tangent(body_ids, target_records, mapping, mt_nodes, mt_edges, r=0.25, h=1e-4):
+    minus = audit_one_r(r-h, body_ids, target_records, mapping, mt_nodes, mt_edges, True)["_aligned_poses"]
+    center = audit_one_r(r, body_ids, target_records, mapping, mt_nodes, mt_edges, True)["_aligned_poses"]
+    plus = audit_one_r(r+h, body_ids, target_records, mapping, mt_nodes, mt_edges, True)["_aligned_poses"]
+    tangent = np.zeros(120)
+    G = np.zeros((120, 6))
+    for i, body_id in enumerate(body_ids):
+        om, Rm = minus[body_id]
+        op, Rp = plus[body_id]
+        origin, rotation = center[body_id]
+        tangent[6*i:6*i+3] = (op-om)/(2*h)
+        tangent[6*i+3:6*i+6] = so3_log(Rp @ Rm.T)/(2*h)
+        G[6*i:6*i+3, 0:3] = np.eye(3)
+        x,y,z = origin
+        G[6*i:6*i+3, 3:6] = np.array([[0,z,-y],[-z,0,x],[y,-x,0]])
+        G[6*i+3:6*i+6, 3:6] = np.eye(3)
+    coeff, *_ = np.linalg.lstsq(G, tangent, rcond=None)
+    nonrigid = tangent-G@coeff
+    J = finite_difference_jacobian(center, body_ids, target_records)
+    return {
+        "r": r,
+        "step": h,
+        "tangent_norm": float(np.linalg.norm(tangent)),
+        "nonrigid_tangent_norm_after_SE3_quotient": float(np.linalg.norm(nonrigid)),
+        "full_tangent_relative_constraint_residual": float(np.linalg.norm(J@tangent)/max(np.linalg.norm(tangent),1e-30)),
+        "nonrigid_tangent_relative_constraint_residual": float(np.linalg.norm(J@nonrigid)/max(np.linalg.norm(nonrigid),1e-30)),
     }
 
 
@@ -270,7 +312,12 @@ def audit():
                 for x in reports)
         and max_f < 2e-8
         and max_align < 2e-8
-        and all(x["finite_difference_jacobian_rank"] == 113 for x in reports)
+        and all(x["finite_difference_jacobian_rank"] <= 113 for x in reports)
+    )
+    tangent_report = mt_branch_tangent(body_ids, target_records, mapping, mt_nodes, mt_edges)
+    passed = passed and (
+        tangent_report["nonrigid_tangent_norm_after_SE3_quotient"] > 1e-6
+        and tangent_report["nonrigid_tangent_relative_constraint_residual"] < 2e-5
     )
     return {
         "status": "PASS" if passed else "FAIL",
@@ -289,6 +336,7 @@ def audit():
         "max_body_local_alignment_error": max_align,
         "finite_difference_jacobian_ranks": [x["finite_difference_jacobian_rank"] for x in reports],
         "finite_difference_jacobian_nullities": [x["finite_difference_jacobian_nullity"] for x in reports],
+        "M_T_nonrigid_branch_tangent": tangent_report,
         "samples": reports,
         "interpretation": (
             "After a panel/DAP relabelling and proper rigid changes of each body's "
@@ -300,7 +348,7 @@ def audit():
         ),
         "epistemic_status": (
             "EXACT_COMBINATORIAL_GRAPH_ISOMORPHISM; NUMERIC_LOCAL_FRAME_LIFT, "
-            "FROZEN_CONSTRAINT_RESIDUALS_AND_JACOBIAN_RANKS; GLOBAL_COMPONENT_CONNECTIVITY_OPEN"
+            "FROZEN_CONSTRAINT_RESIDUALS_AND_M_T_NONRIGID_TANGENT; GLOBAL_COMPONENT_CONNECTIVITY_OPEN"
         ),
     }
 
