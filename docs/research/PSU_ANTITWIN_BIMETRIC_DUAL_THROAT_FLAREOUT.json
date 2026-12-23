@@ -1,0 +1,38 @@
+{
+  "status": "EXACT_ALGEBRAIC_FLAREOUT_COMPLEMENTARITY_CI_VERIFIED",
+  "assumptions": [
+    "diagonal spherical Hassan-Rosen metrics",
+    "common stationary areal-radius point",
+    "positive principal square-root eigenvalues",
+    "positive interaction scales",
+    "dual coefficients beta_tilde_n=beta_(4-n)",
+    "same signed field-equation convention in both metric sectors"
+  ],
+  "identity": "R_g'' R_f'' = -(mu_g^2 mu_f^2 L_0^2 b_g b_f / 4) * ((x_t-x_l)^2 P^2/(x_t x_l x_omega^2)) <= 0",
+  "P": "-beta_1 + 2 beta_2 x_omega - beta_3 x_omega^2",
+  "dual_P": "P/x_omega^2",
+  "consequence": "No simultaneous strict flare-out minima at a common throat in the interaction-only model.",
+  "not_ruled_out": [
+    "single physical-metric throat",
+    "non-coincident throats",
+    "additional sources or modified interactions",
+    "other square-root/sign branches"
+  ],
+  "open": [
+    "global solution",
+    "PSU source derivation",
+    "perturbative stability"
+  ],
+  "ci": {
+    "run_id": 50483712197,
+    "run_number": 1,
+    "conclusion": "success",
+    "tested_commit": "963082c513ce042cb9113d606b77c5fa9a789d4e",
+    "pytest": "5 passed in 0.11s",
+    "audit": "success",
+    "max_abs_product_identity_residual": 1.3877787807814457e-17,
+    "artifact_id": 17307249657,
+    "artifact_sha256": "b44d2f5a2919c1653cd8c1600d5439d8aef86219056e728b92a9e0ab0b467a17"
+  },
+  "note": "The finite samples verify algebraic identities only; they are not asserted to satisfy the global field equations or constitute global bimetric solutions."
+}
