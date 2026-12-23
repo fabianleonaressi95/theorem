@@ -120,7 +120,8 @@ def signed_trace_audit():
         "common_d":"(2*r-1)/sqrt(q)",
         "unit_triangle_forms":"both identically q/q = 1",
         "M_T_signed_trace_relations":["a2=-b1","b2=-a1"],
-        "physical_M_T_fraction_interval":"0<=r<=1/2 (r=1/2 is the octahedral endpoint)",\n        "M_O_intersection_on_physical_M_T_interval":"EMPTY",
+        "physical_M_T_fraction_interval":"0<=r<=1/2 (r=1/2 is the octahedral endpoint)",
+        "M_O_intersection_on_physical_M_T_interval":"EMPTY",
         "reason":"M_O requires a1=a2 and b1=b2; each equality would require 1=0. On the physical M_T interval 0<=r<=1/2, a1,b1 are nonnegative, whereas the algebraic intersection requires a1=-b1!=0.",
         "algebraic_intersection":"±(1,-1,1,-1)/sqrt(3) lies on the signed algebraic continuation, outside the physical segment-fraction interval r in [0,1/2].",
         "epistemic_status":"EXACT_TRACE_PARAMETERIZATION_AND_SIGN_DOMAIN_OBSTRUCTION"
