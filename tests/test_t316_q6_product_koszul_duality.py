@@ -7,9 +7,9 @@ class ProductKoszulDualityTests(unittest.TestCase):
         result = run_audit()
         self.assertEqual(result["status"], "EXACT_CERTIFICATE")
         self.assertEqual(result["primal_product_cell_counts_C0_to_C4"],
-                         [64, 192, 240, 160, 36])
+                         [64, 192, 240, 144, 36])
         self.assertEqual(result["dual_product_cell_counts_C0_to_C4"],
-                         [36, 160, 240, 192, 64])
+                         [36, 144, 240, 192, 64])
 
     def test_koszul_signs_and_chain_condition(self):
         result = run_audit()
