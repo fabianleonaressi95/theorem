@@ -7,9 +7,9 @@ on:
   pull_request:
     paths:
       - "scripts/audits/t336_adiprasito_hyperbolic_rank_two_carrier.py"
-      - "tests/test_t336_adiprasipto_hyperbolic_rank_two_carrier.py"
+      - "tests/test_t336_adiprasito_hyperbolic_rank_two_carrier.py"
       - "research/t336_adiprasito_hyperbolic_rank_two_carrier/**"
-      - ".github/workflows/t336-adiprasipto-hyperbolic-rank-two-carrier.yml"
+      - ".github/workflows/t336-adiprasito-hyperbolic-rank-two-carrier.yml"
   workflow_dispatch:
 
 permissions:
