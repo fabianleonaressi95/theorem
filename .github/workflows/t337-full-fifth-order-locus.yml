@@ -1,0 +1,16 @@
+name: T337 full fifth-order locus
+on:
+  push:
+    branches: [research/t337-full-fifth-order-locus]
+  pull_request:
+    branches: [research/t337-full-fifth-order-locus]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install sympy
+      - run: python -m scripts.audits.t337_full_fifth_order_locus
