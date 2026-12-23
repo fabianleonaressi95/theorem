@@ -70,7 +70,7 @@ def reduced_diagnostic(poses, body_ids, records):
 def audit():
     body_ids, records = body_local_joint_data(0.5)
     mt_nodes, mt_edges, cube_nodes, cube_edges, mapping, iso_count = graph_data()
-    mt_parameters = [1e-4, 1e-3, 1e-2, 0.05, 0.125, 0.25, 1/3, 0.375, 0.49, 0.499, 0.4999]
+    mt_parameters = [1e-4, 1e-3, 1e-2, 0.05, 0.125, 0.25, 1/3, 0.375, 0.48, 0.49, 0.499]
     mt_reports = []
     for r in mt_parameters:
         report = audit_one_r(r, body_ids, records, mapping, mt_nodes, mt_edges,
